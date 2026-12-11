@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796968236;
-	b=dLTlKkrRzEugS2fOKchew386GZLe62Q7xXuQkw3erA6tfp5vIX4haOVj4Iom9uyB/WMP
-	 +VLh3eKGZaVC1X2GYgPbipC7Z/djv/TeXK/owdlYkas6tMtSUw9bOUZby+QYXDAUFW6HM
-	 SmErQDCAfVHSouh8JO8nu7kUwhql9fbg0pPbDOY0/XhFPBdHarCGjtGpo0QDrLeb7aGoM
-	 kyHmR+483hLaXvMkktJINW11H+HKZAkIiQCkl4eC834COg1WLsLUxiE4HCN5dkNIE/tsm
-	 kfQ1keYO+eLMXaVa8ATMtl0lpBDteeMMM1eALMl8TcFh7Y3bSE3rJXcxyFdSI5p8GLw==
+	t=1796968239;
+	b=KxTwqA0IbTBbiwvVsksuQXDwNQ5Mrq6SK7FXJ4hyV94eFmZTmiMIJKAsOlyjP2vE/BjV
+	 xY2QQ7NXDeq8J/5XcMqIEkqGrUC/e2hTY5EgTJSn3EzJYeFHOsLxc0w7CNwE9NRn13Kyp
+	 XTPZ2LyJaOFk+WuPYfFJOyBPMeMM2tA0P/1wxDZNSxKuNCwwV8oM8kyLHSTj/u0jbGNvl
+	 FEIIAHtpvLCxvQ5hfiK0KzF3F0rhgA2BbYED3lSacA4MwX9KDYZuviqaQ3+4ZXdObSW82
+	 BabzItxUVosbBrUhARO90/5plAMXRPOsv2+160icgjBz5Wzo6n+6M9LxQ968u2ZtdCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796968236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796968239;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=2ylgeHe+jRSCvjZi5MLzeRZFUnT54dqT6mt09u/PNJk=;
-	b=s6eVRW6exXTVXHKa8Fb5eh4GkX2IIu8cOVCqCWlRhA1OiA619UhSDzx2cjh3wAcAszw6
-	 DtaW5fdZLB5QC6qbBmpyEYXEQ8zu+NAsrovfoPxN869vGBEWJd/PGF/syRHSElmTnNfyw
-	 vjShSuJqbZ4OaWty/N29NU3Ej8e63po/2qxWr1pfZg/rNathOSJ5NXt+gQY7j9kbU36Cy
-	 SEP2X0POYztZLt2r2UbafcCx37xCxXYbTwEVahmftbA6Kj9a0fg9NXUmnSaqnFgSVrJ2G
-	 3ORs6R6awriKRt9o1Moh7X6xAP5Jk/YHvaxK2B/gtZeR3NOlRbMBk8onWLHf9WTqm5g==
+	bh=Fb4fbR2P9GXDS10uHT3dqIzb00PXQQaeuMh1QNJko0M=;
+	b=eOBTg0KHtG1mu4vX4DYEt1PHGz90/wLoWVp55nWhYbjC1t+Wk0oJpm5Ps19uS0fuwJ9P
+	 mJz4mZdxe++JnSyf4sHeh6ChJvqanpjtoAJk0qmjorgMMfbOwyDxR856OdBd0UwlFPTfG
+	 VzDBKmJy/TrrlnhhwINS/ARRh0TYezv122JsFj6ETAEUydwTVCFE4d7H6kGg8hlccobgi
+	 R3bSLPddb/yL5I+VC3OELw9lfH4NLoLF6czEQlFqz+qt8eXqgxh4WaDUfp+qapWuLuZPm
+	 H4LEB77WtLndDG4PUkI1UjlNIXWRuqcOlleRM4qOWSgpE9/u9Zc7lDEP9IU6EU/4CHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmpAT2dz;
-	arc=none smtp.remote-ip=74.125.231.136
-Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GyvyfIM6;
+	arc=none smtp.remote-ip=74.125.231.132
+Received: from mail-oo2-f4.google.com (mail-oo2-f4.google.com [74.125.231.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA56606A31A
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 05:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCA56606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFDDB606A325
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 05:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFDDB606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmpAT2dz
-Received: by mail-oo2-f8.google.com with SMTP id 46e09a7af769-860f0ac44a9so256605a34.0
-        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 21:50:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GyvyfIM6
+Received: by mail-oo2-f4.google.com with SMTP id 46e09a7af769-8643e3f135bso106744a34.1
+        for <bpf@vger.kernel.org>; Thu, 10 Dec 2026 21:50:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796968235; x=1797573035; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796968238; x=1797573038; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2ylgeHe+jRSCvjZi5MLzeRZFUnT54dqT6mt09u/PNJk=;
-        b=QmpAT2dzY2NUShg628/oTb2Zf8B9BA9wKCQztloVQMeXdfS+YbGpxPb/9zI3PBb6ai
-         8iQlGHnuWsB+KHfDExznQpy4uZp6KQnIf2VTySleLdFEEsJalnb5w0nKNEFHIgKIAqMn
-         dOQaVMPxqXBJ/i3p3Vv46UteyIJVmCcpnVV9jraPA5EGxgQXqSWeS0DKttj9TjNDu/2m
-         yG4Fly/uZmxtKL8zQZiDvs/4r2TQeUbIGw514+33a+muh5lqHJ6cL+0v9MUdHN+RjRCF
-         7uFquEKoRXhF/PXkWnchTThqSDAHLuGfvom3tjhjDYCkK/8QyJqQf8fgTf2qulvhK3bP
-         CDmg==
+        bh=Fb4fbR2P9GXDS10uHT3dqIzb00PXQQaeuMh1QNJko0M=;
+        b=GyvyfIM6IJiVaiIYPmkmVT9D5fx7SBTU09QZNUjOoV3E7RjdxIiBPHvAJ/PCYEDExc
+         1C5k+pRmCJkIpAj7N+u8r+PxslnQfeGiKG+bL2KaR1u0m4cRud7FLGRBnR0KsQLJNP05
+         uVSSWgAyglL5lQBJL6eMggKq0Wjs8vMwwGeFYSsctdiIT6wWHCzNea8cS245X3K76JFE
+         1fQzxlKr3Egaw7Gy6MuXJXLt085rm7iwuREuURxNdzJxMR/XIlwvDmp+m1+uJTB2z1W+
+         bGFU+Ql4F0YRt9YPVydpu1tTUBNKeLQi5T5W4rX1C9VnojbIZdB8YtjtxzZk1uwpSnOz
+         RyWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796968235; x=1797573035;
+        d=1e100.net; s=20260707; t=1796968238; x=1797573038;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2ylgeHe+jRSCvjZi5MLzeRZFUnT54dqT6mt09u/PNJk=;
-        b=CsJPbxtx0339tj5MM9rFHq40Oesh0uBBfR+kIQT/FkVCpWPsgOX6kowXb+OPIZV6Lm
-         4a+r3zfL5415Bg6R7L/f39YvYt4MTib4TqhNN6XhmfeJSRLGS0RRcVJNLOT7RN4wFXTO
-         /3vLpu16OB/przGEclQXUtBD9ZTismIWvoKTTh1sLJjYicoVfNPYupVx0tXC97uR2cZZ
-         CeOZr++uFQRw7o9U9RbDA5vNfjxg18jylIjja70BCYedJljf2ISVVABZWOhzHhzacKDL
-         XRn4cRT+NpE5pCALrN+sr82Q35aekvDTi4MLXegGa1HVmEJP+1RLlW5YrVTUnTKibbFi
-         yRCQ==
-X-Gm-Message-State: APuU4Z9i5aN80QHGfpCQUR+Wi8YZrb6ie68AwfcnmI/TIsVvRKYFTfhz
-	9MI5wNT/r1xXDgbpBpuAGnCU/5U+OSaEW9zLOe6kYFmdMnoPdkw/yE9zrBt7bghX/Tw=
-X-Gm-Gg: AZFdTZchMItgad5OrWZ3qi5b8++4nev5zQZoru1JueYFaa6rlsK9neH5KrWRX6N5oNi
-	TRE9jtm6SbFcgPncpw74ZVm0+QmD0ox5gO1BAlqRJRie0x4lJb6fiHsQAxPy67SvmqQ+YnFqNuQ
-	/qiqh19o+iklKC2HPP4nRsTACnVdFVf8JVgrSL5QuCB0TGG+hz9BL8COI/P5tP/PBbTrORqcgz9
-	Ib09bonW6//ycDDy0cg32gmfWwiw5E8sIFyrJazTeSpSiIHF5/tZLmqFmNM+tUmUsfollzEbLkB
-	cjWaX93VmPRRgEFTYmHLFr+mrAwtodA3J9x2fJ1O9QG8k6oIqGcKZREs5kQH7HPmhsTLVFUvozc
-	pgP987IPLcgQmr/hNkv/vkVe4pp3gU5TW2kxwvlDgD+me36NVUi/wRG7IpsKwYgo1AfuQNgHul7
-	82aqvROaZJ09rpBi1Y097LO0m2IT6puSdNptytmucMmcUAGVtKX/Ro2e/IGppQDj2g7I3UxzwKr
-	hXBUeDIeZvFIIgVEr9JCFOgqSu1O23qU9pwCgliq2isU8C6MIhjZu5f7vlsemhz97RNnNnVgkpB
-	jstsnR7Ipg5HaSjQHHeEbE4pZ7XTdHRwma/50XEKqCgjmOsHZIfuaFJ3pkbtJ1xLKofcs9BaIrv
-	JRp366+4tKmFtEj3h1voP9pXW6Q2m2CytKMub
-X-Received: by 2002:a05:6830:3149:b0:864:5334:70e7 with SMTP id 46e09a7af769-8645bff1976mr2133018a34.21.1796968234776;
-        Thu, 10 Dec 2026 21:50:34 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:58::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460cd42f9sm667547a34.6.2026.12.10.21.50.32
+        bh=Fb4fbR2P9GXDS10uHT3dqIzb00PXQQaeuMh1QNJko0M=;
+        b=vTNNbuFTFPYDmAkxdoubiz+1rY50ku4LGv0skje2Or9u5QGTQwy1SiuGs4hn5omohT
+         YEYZFNDXsjPt/dhPj9vidq9b50mX9DU6b3hSkQ4szap+0NQYszQVFA8b0WbMdtrT5tOR
+         fIkf61v8vybDNSMAIzsOAEMLFeQLZqlk08QDZO1NW5ZPfxiqSTaNQRgi/s4NSzZNCymb
+         yqMZQaLqdEmWr8kxYnLVVx6I3IWurHOS7s8t7/YFISgfo4jWgqvER7KaEAMrbVSj9zz9
+         PkAEQTWmY/5yfQcHrjryC2bDMBYOe8uM1q9bWcHCJy/eNd1Rs92MQ5lcSUHrJuz3XWD3
+         VR9A==
+X-Gm-Message-State: APuU4Z8AB8RPPLTOS1u9dCr2xXNocBJwdEiDOFx8QDkGe10s3UWk2FAr
+	j+Kza+zprhjkd1GQVWapeOEdvG2lWhaVa+mxUX/xs308ne6l3rhK597u+0TQU9Krco0=
+X-Gm-Gg: AZFdTZc/eq6LSlLIF4IrUinAd/OCt4vtTLFEgDj0NX0TFsDcjECmuL5bvCYmeYkUOBh
+	sy2n667nBDgu0kEMucvvoc+fKAtE34fx3OeNzTDNO0bhTGINcur3k7dAaTSSa/279dfZsojIP0A
+	uz30Py+yY6ZwK03e89f6SABrVEAJwqsB1TvIdNpeLxF/hO01GPqee71teM0a8HTwCcWXYuU36PK
+	8i8HD0mkAFgwCKcD9P5qeBmdCE8Cuirdo09WdbsMxRE8Y9gc6PRwWJZsFJ7yNj3aOtH4F8h+Vr7
+	j2Wp1diqbBbFYeChEQcNsjiWZt5pB3ajLU1u88QeGlaHCufv0unX72lg6TnaTgmRSh8Z4KXRbVc
+	eKF1HfEsZRERkQsq6bZPgmA9ocIYnx5Q8QoaR0l1JvFh3ylkx450VSE/VOezS2S2NjPdld8iGAl
+	Q2fW7R6qV7pHs644iHdUVsg+fvoCMfqWwOrK37GLUlqPVUIsFHVAQ/2Ww/qjk1KMyQCqHgS/Hrc
+	AgMm5ye79UITdj2SfKWDcXS0e81kHJ3bgRfNVXPtbHG+AAeF63InALzstKyCpGVOM36jjC9HUWf
+	bj7V/2UMR1481vG5YojHQfTuVhzFAkHHD7+bp6DdrIk33hqjSsWydZvmSkOB0+lpVs4GPSvu74/
+	HKm/k5ItfDEG+mf8I0oUDOad1nNZqL9NztrWl
+X-Received: by 2002:a05:6830:914:b0:864:5046:a412 with SMTP id 46e09a7af769-8645bef7d4bmr2168001a34.10.1796968237807;
+        Thu, 10 Dec 2026 21:50:37 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:51::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460ac76b6sm623964a34.2.2026.12.10.21.50.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 21:50:33 -0800 (PST)
+        Thu, 10 Dec 2026 21:50:36 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: BPF CI <bot+bpf-ci@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -89,9 +90,9 @@ Cc: BPF CI <bot+bpf-ci@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 01/12] bpf: Ask for a hand-over when a frame holds too much at a call
-Date: Fri, 11 Dec 2026 06:50:16 +0100
-Message-ID: <bc4323c2686c263da4552f092ce038f1b7a534a2.1796968068.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 02/12] bpf: Don't repeat a pass for a site that the main program keeps
+Date: Fri, 11 Dec 2026 06:50:17 +0100
+Message-ID: <1577e93e214a7c7d7ec14889154bb6745ad41dd7.1796968068.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1796968068.git.memxor@gmail.com>
 References: <cover.1796968068.git.memxor@gmail.com>
@@ -104,96 +105,59 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4320; h=from:subject:message-id; bh=4JeUU36w4ba+mMI9AoAYkrF0Q6gu0LAxSUA/xLHuBDg=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVu6r/XPpKwsPXb5MyJPtp29kPDIrK3tXZTs8yWdB6pv1Ip1 JOh0lLIwiHExyIopspT838dkfKLyd6DtMm6YOaxMIEMYuDgFYCIOJxj+J5q1rxXs+MF0Vrb/p9WeCp 5Ynx5vva5jnDp8X0U7erK2M/wPcTkascvndlPT44vF7+NfrZi3W+tp0E2lFgPnzwmP7urwAgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2325; h=from:subject:message-id; bh=vxC3jBqPTdhXbd79vy/FjbyQBZDsghuT1+8z2Kbl5fo=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVu6r/VfZvpEXfb6ifMuNS3+Ee+04pLgtFqOBWY6q/7lb16x 2ji4o5SFQYyLQVZMkaXk/z4m4xOVvwNtl3HDzGFlAhnCwMUpABPxO8vwP9qhhtmAS1bM3oZTLmtByp 23hh1/5zl5sh0xWH1zl9S+rwz/bBpmnT+nzOQ069OV2nxOUzavv+z3Jk9g9cpkePd0aWYANwA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-A landing pad has at most eight releases (BPF_PAD_MAX_ENTS). A program
-that holds nine references at a call is rejected, also when the callee
-releases one of them and the caller keeps no copy of it:
+A pass is repeated although nothing is found late, in a program without
+an arena whose main program keeps a site and calls a global subprog with
+a counted loop:
 
-    eight iterators in the stack
-    t = bpf_task_from_pid(1);
-    if (t)
-            wait_and_release(t);    /* a loop, then bpf_task_release(t) */
+    __noinline int count(void)          main:
+    {                                     count();
+            for (i = 0; i < 10; i++)      while (!ready)
+                    ;                             ;
+            return i;                     return 1;
+    }
 
-    landing pad of call at 44: conflict: too much is held
+At log level 2 the load shows "pass 1" after a first run without an
+error, and the program costs twice the insns.
 
-With seven iterators the program loads. The pad of the call has no place
-for t there, so wait_and_release() asks for its argument: from the next
-pass on the call hands t over, the landing pads of the callee release
-it, and the caller holds one reference less at the call.
+The first run takes the edge of may_goto in the loop of count() before
+it has the trip count, so a state leaves the global subprog cancelled
+and sets pads_late. settle_late_unwinds() then asks which subprogs
+still cancel when the guessed may_goto is gone: count() does not, but
+bpf_mark_subprogs_that_unwind() also marks subprog 0, for the loop that
+the main program keeps. Subprog 0 is global by its BTF, and its
+did_cancel is never carried to the next run, so it counts as a subprog
+that is cancelled late.
 
-With eight iterators visit_refs() ends at its count of what the frame
-holds, with BPF_CONFLICT_TOO_MUCH. conflict_of_ref() does not take that
-for a conflict about a reference, so note_causes() lets no callee ask
-for an argument, and try_more() has nothing to try.
+Leave main programs out of that test: subprog 0, and the other entries
+of a load that has more than one. A main program leaves with exit and
+has no caller that would have to expect anything.
 
-Make conflict_of_ref() return true for BPF_CONFLICT_TOO_MUCH. A frame
-that is in more sections than a pad leaves has the same value today, and
-no hand-over changes the sections of a frame: give that case a value of
-its own, BPF_CONFLICT_TOO_MANY_SECTIONS, with the same text in the log.
-A program that holds too much after the hand-over is rejected as before.
-
-Fixes: 1ca549a0e11c ("bpf: Find at a site that a frame holds more than a landing pad releases")
+Fixes: ea1cf56c9174 ("bpf: Refuse freplace on a function that can unwind")
 Reported-by: BPF CI <bot+bpf-ci@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- include/linux/bpf_verifier.h | 1 +
- kernel/bpf/pads.c            | 8 ++++++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ kernel/bpf/verifier.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index afb6fb2ba7ef..682114eec65b 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -505,6 +505,7 @@ enum bpf_pad_conflict {
- 	BPF_NO_CONFLICT,
- 	BPF_CONFLICT_SECTIONS_DIFFER,
- 	BPF_CONFLICT_TOO_MUCH,		/* one state holds more than a pad releases */
-+	BPF_CONFLICT_TOO_MANY_SECTIONS,	/* one state is in more sections than a pad leaves */
- 	BPF_CONFLICT_PLAN_FULL,		/* the states together hold more different things */
- 	BPF_CONFLICT_SLOTS_FULL,	/* the function has more hidden slots than a pad releases */
- 	BPF_CONFLICT_NO_RELEASE,
-diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-index 25455fd508d8..78ee643ac2d1 100644
---- a/kernel/bpf/pads.c
-+++ b/kernel/bpf/pads.c
-@@ -1469,7 +1469,7 @@ struct bpf_pad_plan *bpf_pad_visit(struct bpf_verifier_env *env,
- 		nr = frame_sections(st, class);
- 		out = sleeps ? caller_sections(st, class) : 0;
- 		if (abs(nr) + 2 * out > BPF_PAD_MAX_SECTIONS)
--			plan->conflict = BPF_CONFLICT_TOO_MUCH;
-+			plan->conflict = BPF_CONFLICT_TOO_MANY_SECTIONS;
- 		else if (plan->visited && plan->sections[class] != nr)
- 			plan->sections_differ |= BIT(class);
- 		/* no hidden slot tells how many sections of its callers a frame is in */
-@@ -2751,13 +2751,16 @@ static u8 plan_needs_slots(struct bpf_verifier_env *env, const struct bpf_pad_pl
- /*
-  * Is the pad of @plan impossible because of a reference, BPF_PAD_GROUP_REFS: no location holds the
-  * pointer, or nothing tells whether it is held? 'no_place' is always about a pointer. Otherwise the
-- * reason is that of the first release at which settle_plan() stopped.
-+ * reason is that of the first release at which settle_plan() stopped. A frame that holds more than
-+ * a pad releases counts too: it holds one reference less if its call hands a pointer over.
-  */
- static bool conflict_of_ref(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan)
- {
- 	int i;
- 
- 	switch (plan->conflict) {
-+	case BPF_CONFLICT_TOO_MUCH:
-+		return true;
- 	case BPF_CONFLICT_NO_PLACE:
- 		return plan->no_place;
- 	case BPF_CONFLICT_CALLER_SAVED:
-@@ -3302,6 +3305,7 @@ static void print_plan(struct bpf_verifier_env *env, int i, const struct bpf_pad
- 	static const char * const why[] = {
- 		[BPF_CONFLICT_SECTIONS_DIFFER]	= "the number of sections differs",
- 		[BPF_CONFLICT_TOO_MUCH]		= "too much is held",
-+		[BPF_CONFLICT_TOO_MANY_SECTIONS] = "too much is held",
- 		[BPF_CONFLICT_PLAN_FULL]	=
- 			"the paths to the site hold more different things than a pad releases",
- 		[BPF_CONFLICT_SLOTS_FULL]	=
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 6f25a6bb9780..fc5015bbf18f 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -25063,7 +25063,8 @@ static int settle_late_unwinds(struct bpf_verifier_env *env, const struct bpf_sn
+ 		/* The walk did not finish: keep what the states of the pass found. */
+ 		if (err || !env->calls.marks[s])
+ 			continue;
+-		late |= bpf_subprog_is_global(env, s) &&
++		/* A main program is marked as well, and has no caller that expects anything. */
++		late |= !sub->main && bpf_subprog_is_global(env, s) &&
+ 			((unwinds && !initial->subprogs[s].did_unwind) ||
+ 			 (cancels && !initial->subprogs[s].did_cancel));
+ 		sub->did_unwind = unwinds;
 -- 
 2.53.1-Meta
 
