@@ -1,57 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003314;
-	b=PWciejKXPNd9GcheMR+YNpKNexnW41qsf9ePfWfI0zrZ0UslB9HWCe8Jz+QlAwu65UbD
-	 G67HbMnj3Q1hwhOlpT6/BtReeWK3SdMMHha4jksvTaHJhgBZ+N4uD1PCk1b9lGFh2GpIu
-	 W2JakCmmrDwzPj+OTQOdix66n4qwtuXRx208D3WxADdncQ5XU1nMu5KSoadsZytHm0/LB
-	 mV4ey9J58IA/FCKmrGwIndrs1tDGFMbynarlingFHJAbHJkV2e2m8NuPahcT1OTp54yeF
-	 PBG1x85fT0NynxB3WE66IjnktHCfRDX14P/4O0Xr+OJPESE6+DdOP7YVbNhgog2cWjw==
+	t=1797003356;
+	b=RtuFabsyDPlkhipMko2rRSwZL5P5i0LZ+3aJkTecG1l9WZoXsKcaMBBKzsIjabSZObgw
+	 Kblv45omSCtIbpUDGxm15iBC+1mMGLXstwNaVx6wjqy2dumdQlVJqhC0zs0QDY5e4cTiN
+	 N/GwelthsWRKbJuznFFXOwkSpO6rF8eGuyjRlEQpxzOMOHrxknGWgEg8YoqBrpQRCq/Zg
+	 f9V+yPH/IT78qoA7Cn8CNxU0CBjL3pFVeIe2nLbH7wWmfxapAlQpH75b80VRrAxhc4IwD
+	 XVXoCtJrMrI6IXfYOQZVODZ4UvvUMLB/OhLxpLnRUa5Kum3LME0elHvC4+7uo/7yozA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003314;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1jBiMe9Yl44ImRs6xfyozS5psy/jPmA/NqN/7ncI2Bs=;
-	b=3vVhAezci6p9TpFzdis9XpR3AtW67dhaEdwlLxFp9V9N9Y/5Y4h3se1yVYgWBOuBPz6+
-	 pgvCdCUGQZTCnHeB53vAN/RhHnPvtkYt4/DSOokzmcSWre27KqhMVKuCZiA9IJRcfoa8t
-	 p5Da6h/DWNIC6VAd6l4ZadMIq95AaTe4W1KT4aABv5vWRJm3Mncx3VZbeUZHsLncJ4eba
-	 n+Mp71uW3/r6231z1b2lZiP+R6F9gsm3F3a/Fg68Hrbcc4fqRiU4rM1p28zQ8PT0ZPWat
-	 fVsOuY8XvbAsgEkLsv5haLxtA+I44vhusJG8JaVmL8ns9TB01pnxXlaGfUTGazvDOQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003356;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=;
+	b=zQgBfHMPEjXfQPA6hOMr1440dCI+S2iP1t3HrbtmEG+1tgh9AeH8PtNdOqP71YYCIlfG
+	 SRFxIISOHA4jqJhAVPjUQiZ9RO0CZ2YPHyS9jMD8u8NgDrGblnWzTpFkFoQlLUTIPGLC0
+	 qubxM+a1lm5xffXDNWrxAr2Za4EWP/jsaNL1IMGWjUCNIuR4aahZWgpgRTbrdFq8Y3M11
+	 iQXIQxW0R9f32sk8HbHomWf+QJIKqw08X2PCODZJ3SKJfTBLPwhJY7slpfUvsnFklc799
+	 CHGL7Lq79uGDMjxJO07BH6ZKp+1ToVf68k4BGkZkgfh8R7MoDgZYyMPNhIAakPVQM6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J52Ewu01;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ekv5uaKa;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zhEez3Ud;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99E2606A32D
-	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 15:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E78606A31A
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 15:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9E78606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J52Ewu01
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BC021F01563;
-	Fri, 11 Dec 2026 15:35:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003314;
-	bh=1jBiMe9Yl44ImRs6xfyozS5psy/jPmA/NqN/7ncI2Bs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J52Ewu01bZHb0x3Zs474HGiGCwtIluet1DoiCb7qb+E5SWxpkaldYyZK8Pj/QQVgB
-	 89IYkXMHTB6MN6EFEN8+XQ8XnyEaZ8mZi/Ho5G0lzIwsk7D8HS2Mh9hjePnV0bqyeZ
-	 TfJKfcblFFCSqiAM7PMTs8fNsEEVCWbEZH7ru4/ifuiqEjowh2eLprfB/zWHI5cClr
-	 Rp1arkfHRecnv7k1DTmgGxW+Fnqh38HHL0MOLPScqhUZOK56eSeYi8/6q5OL+u5y1E
-	 iuwqcs1Axx4MGx/kXj4VTh5oHgtQssA9t8wTV4WwjI9vwsQO1wPssZlV4q4X3rT+/n
-	 ICvuHd9M5FxVA==
-Message-ID: <sashiko-outbox-263837@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v8 6/6] igb: only allow runtime PM if the device can
- wake up
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Antonio Quartulli" <antonio@mandelbit.com>, intel-wired-lan@lists.osuosl.org
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261210153450.1913294-7-antonio@mandelbit.com>
-References: <20261210153450.1913294-1-antonio@mandelbit.com>
- <20261210153450.1913294-7-antonio@mandelbit.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ekv5uaKa;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zhEez3Ud
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id A0FF71D0030E
+	for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 10:35:54 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 10:35:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797003336;
+	 x=1797089736; bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=; b=
+	ekv5uaKar9J1Ex+HGX953DtdF1ftwRw67Cy6VDRAOiI55UTFCuFjnum4aI+p6y8Y
+	QSwJYggthGuHFiRmGXhpK+2A0C3dwDHbkhbrY0pCTmOHW5bZu6MxzXeGUOl3eJIv
+	7vqSiHxZKlOnxunWsUf8QeF+eEPsW8D6vE59eUtIDlT9dPlJJ7/CNEKEYm32KrH/
+	sMNoyb8WcwtumQcgHWnC3gLMN41fW9a8u28rX4/jnddimEh/kzFipJHCTr9BkIrK
+	pl9XNAoTwSO3/DWso+7Ijzk5l6PeDN0cvA+kd+XGg82IlbNs7mYvwT6nRE4zHb80
+	eLeRkKPL+6vnD5lvOLXDzw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797003336; x=
+	1797089736; bh=G95JVsVyTi5Cbe7ScnFQHrJq5p+KQ+FgerBo7IniFDA=; b=z
+	hEez3Udb9p6vaxFjtFW2eKlldnYb/RIr5/W3EqWVxTTUjc7hSu3qDTpDfSzSmWRl
+	ZZwQvwrAhJ2DYOsF30vk7PvPtBdcIratmq12r6H3yN+7czbVPPbKq1qLysH+rvG9
+	AUci65mdaB5Z4a5jXFsbkRXHvgXgF694EbDUg27+4F9hf1+Ex+WT77wljEHgPyJx
+	71KONlBa1FLIP/ly8y/ZQo6TwUnJJOqXhA4paC67IYPTFZBwbfu1uMyd4yiMKjuQ
+	riokqrr5vDPGL9g53xEUbAw02R7l7Gs/4iO22gExTokR78t5WmAxt3s/bG3P9UfS
+	/DRf2oJu70C2+hQPINl3g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797003336; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PGJwZkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:LQiwF3YQUq7ukP8Bexy6+1TQLvrO5ig1VQMFh+8FOVE7wnM
+	/OjiMj9d/CqjVo5O/Xt7QtJDz4WVHwrVH2emPu2nOdBoskEGM0OCgcoZyRytO6s6
+	G5+dZwzOVI5ojHsDe3I/54bLiUWWB0+pQLp75oXTbyxjgyPSwlAwPH3K5F6Wxoai
+	olEb/XkBfs17tbF/bHRGB+C9Cl975AqOadBZTg9V5VCPIMdHR7DwN3fvknnatciV
+	DF0ZivimFvHzibMfvq1duue43y8XGcfbeQUcInoM5TlGMZTzPdI9wCu78kwLjpvR
+	7tm8y66Ne2FoG2q6U6W5olMg9jv9fQ+fy9KSK0w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:VIrmWrVCNDpG90AnNiK7GSq90cSs/Z5cmP4D6dUVuT0=:EKBzvZ7SOmO978QtM0gS2I60KClhGkYtKunxa1OEBas=;
+X-ME-Sender: <xms:Phgca1HmsvJNn6sqZ1Yv5AjFT2JP3YDSjEFhXOAQrtBxEBxpOvgI1Q>
+    <xme:Phgca1KqU33gHK-LAz7f1KZqDCNqVSzWYpImRreO4Jgf5B44qukIburiypvynL9qv
+    LExn2OaMDr8liHoVrL69WWAIguDmUqW8jwACtMwt5QWnA7VCTSpQiVK>
+X-ME-Proxy-Cause: dmFkZTGeO2WhjtE90leM6zqAOzrl8qBp43vtjMVxFLFe+B8X5PyhYsEW6IXvTkgnG0XYFc
+    PhExiOWJK8nBBNokR6wUINbhtYopyTVcRZqLSZz3cmnd36H/cOWC9+9VF5uPB41cELqfwU
+    v06qbnbudgxO0+uU7m4vto89j5RFLJ1sDSxFcxm4ihgpCOkPXbDN8rwp6f2QPgs272Jo04
+    9kVz1lwxMvP+a4w7kfC9iyrI08U9b3yZ/ZMWhJqs8tu2dveylSltZ7FaXGwOfN2m7Fa+ZX
+    EPLjaJKU9/HHEpPKqHKBiNVxnsjWRYE0epeASEYi42sCkb8+VqWPxnKMNGhfgdwPQ5dJgJ
+    VukOcEEzYG8xgJPDrzN7ybycyJ3nK95cIgp7e381/laKllbfmGEkOwHs6pnfAivfHChGvZ
+    oYXNyUnyuiB96ukaFukTvgcTq2cLlHEWVn88sY84UHt0cz8bF15hzGhhzBRhk0BIm18fE6
+    Sv8CVTdquh32JS52jnYRz4V5Af4sDxNcWbaOib8I70gzA7wDpAHv6/o8sDI1nE84o0kSjM
+    Cx5uN4pg/Ck+4dddhLvYlluhujaxeU2qOVRFHD0teSnqrg2c6B5C8Jhfz5xX43cSsPSA7N
+    3dmTfmiyJhrq7s7v6SDgAniMrwOaUmI50O1n6WhPd8K1Z/DLwjK+KsBwOUFw
+X-ME-Proxy: <xmx:Qxgcaz8pATNsAk3lmY8WG5rkz_G41R7K93sanlsz4VKYtPFW5CIE5A>
+    <xmx:Qxgca5G74Y612v6vcuWtzieRx3gecqeDlfzxA3gtbZTWV7l-XSUKgg>
+    <xmx:Qxgca6Khb1vuSyvMziaeWNgNxKj9A_k5U96tzWYCwTS6UrlzXMIWAg>
+    <xmx:QxgcayeM9PEUG1N8tpo79zxECpJJn4zRi2zJMOrWKkABUTZI0LKHQg>
+    <xmx:SBgca7iSye0haGi1skgdAv1K60I86WgzfZvV8DMOerh6rODJQrWnNVvi>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id CAF3E32A009C; Fri, 11 Dec 2026 10:35:26 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,76 +114,88 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 15:35:14 +0000
+X-ThreadId: A3GrfuC-YVK7
+Date: Fri, 11 Dec 2026 16:35:06 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "James Houghton" <jthoughton@google.com>
+Cc: "David Laight" <david.laight.linux@gmail.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Sean Christopherson" <seanjc@google.com>,
+ "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>, "Christophe Leroy" <chleroy@kernel.org>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
+ "Dinh Nguyen" <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
+ "Peter Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <af2c6268-c084-4d50-9b49-560262d4dd79@app.fastmail.com>
+In-Reply-To: 
+ <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-8-jthoughton@google.com>
+ <20261210100636.08ecfdc4@pumpkin>
+ <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
+ <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
+ <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when current->mm is
+ NULL
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] igb: TOCTOU race between pci_dev_run_wake() check and
-  igb_runtime_suspend()
---
+On Fri, Dec 11, 2026, at 16:32, James Houghton wrote:
+> On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> =
+wrote:
+>>
+>> On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
+>> >
+>> > If we could make "runnable without an mm" compile-time enforceable,
+>> > then I could get behind the static analysis argument. might_sleep()=
+ is
+>> > a useful preexisting analogue. If might_sleep() could be made
+>> > compile-time-enforceable, then we could make the current->mm check
+>> > compile-time-enforceable too.
+>>
+>> I think I'd also prefer a compile time option here, but perhaps
+>> one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
+>> turned off in distros and mostly used for debugging, while
+>> CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
+>> and by kernel/configs/hardening.config, though the default is off.
+>>
+>> I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
+>> itself, as both the current->mm check and the object size check
+>> deal with runtime detection of usercopy bugs that can lead
+>> to data corruption.
+>
+> Putting the new check behind a Kconfig (that generally =3Dy) makes sen=
+se.
+>
+> CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
+> on failure (and its checks are more expensive). I think many
+> production kernels will leave CONFIG_HARDENED_USERCOPY off but would
+> want the new check.
+>
+> So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
+> EXPERT, default y, in security/Kconfig.hardening) is probably best.
+>
+> (To be clear: this Kconfig only applies to patches 7-9, *not* patch 6,
+> which adds the current->mm check to the nofault helpers. The nofault
+> helpers are meant to be callable in any context, including without an
+> mm. So the check must be there.)
 
-commit 4b371c361ad5a5eced376c561f667c399da24e33
-Author: Antonio Quartulli <antonio@mandelbit.com>
+Sounds good to me.
 
-igb: only allow runtime PM if the device can wake up
-
-This commit adds igb_schedule_runtime_suspend() to check
-pci_dev_run_wake() before calling pm_schedule_suspend(), avoiding runtime
-suspend on devices that cannot signal wake-up from D3.
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethe=
-rnet/intel/igb/igb_main.c
-> index 2907a78b97c9b..8bd2f504be38d 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-> @@ -5658,6 +5658,15 @@ static void igb_watchdog(struct timer_list *t)
->  	schedule_work(&adapter->watchdog_task);
->  }
-> =20
-> +/* A device that can't wake up wouldn't notice the link coming back while
-> + * runtime suspended
-> + */
-> +static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
-> +{
-> +	if (pci_dev_run_wake(adapter->pdev))
-> +		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
-> +}
-> +
->  static void igb_watchdog_task(struct work_struct *work)
->  {
->  	struct igb_adapter *adapter =3D container_of(work,
-
-[Severity: Low]
-Can pci_dev_run_wake() become false between this check and the actual
-runtime suspend?
-
-On a device that can wake up from D3hot but not D3cold, root enabling
-d3cold_allowed via sysfs can race with igb_schedule_runtime_suspend():
-
-CPU0                                  CPU1
-igb_schedule_runtime_suspend()
-  pci_dev_run_wake(pdev) -> true
-                                      d3cold_allowed_store()
-                                        pdev->d3cold_allowed =3D 1
-                                        pm_runtime_resume(dev) /* no-op */
-  pm_schedule_suspend(dev, ...)
-  ... (5s later) ...
-  igb_runtime_suspend()
-    __igb_shutdown() -> 0
-  pci_finish_runtime_suspend()
-    pci_dev_run_wake() -> false
-    __pci_enable_wake(..., false)     <-- D3cold without wake-up
-
-Because runtime_status is still RPM_ACTIVE and no suspend timer is armed
-when d3cold_allowed_store() runs, pm_runtime_resume() returns immediately.
-igb_runtime_suspend() does not re-check pci_dev_run_wake(), so the device
-enters D3cold without wake-up and misses link-up until manually resumed.
-
-Re-checking pci_dev_run_wake() in igb_runtime_suspend() and returning
--EBUSY would close this window, since a d3cold_allowed_store() arriving
-once RPM_SUSPENDING is set waits in rpm_resume() and immediately resumes
-the device.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210153450.1913=
-294-1-antonio@mandelbit.com?part=3D6
+     Arnd
