@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070543;
-	b=FNZFm7IC/ruYa2Pp7A5m+lYuPL7+1q/1j3wcrQd++5TcKzFLcTRWSOmUg2mkS+3ZK+BQ
-	 xsTYJZKlCt0UuqzOxr8oU/8+Xjt8rTGCOCJX3ydxXAkX+lv7A94Ik82OXuKR42EhV0hmi
-	 dcOnOw7XRRM64dXX50UBcuRK942StQlG4Nf8UspOh986ALmx2yduHz9AOeWbP+SnZlipX
-	 hB3lifwwSsGbXchLRADlgnmsfnsdeGp08s6KjuiFdfPQhfJaJa0muYFZ4Opd5WUJzB1I4
-	 lnifHLN5PcBJc1pR5CuQCzumOPMQxGh1XRasWA5mnbRjm7IrO/CqyyRVKeSHjMpDMIA==
+	t=1797071574;
+	b=Swj130JW+rMXmiNwmRfmjGGZYRV/I9SqNYcysoKeTuIdWgspr+N7S5mg5E1mS/gp6Hrw
+	 E6aAoPK8XTtGIqSmejiUPbXrA7CZcm4UdbgkwU/j0HJlxS2+Xu4lbcqMboNFChDzgLhqq
+	 F4gGAKkOBgGAwPNvpBCNo/naisUJFfGd8Zhz0I4aJrv2YYYr0ZytiNsaHCfLzmoQpXVpa
+	 aUKoK6v7xt29NFzcmuNXGgzZFG42RqmHevsEDJS75U99hksJD9KYJpNz803hcEGIA4p7U
+	 XjvibdlV9HXqRE6ZtPad3F2JfXLmWwJibjvJVOVm6ZLTZ7Gx92Ye9GMZQBXrWSNHdkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070543;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5r1A3Rv1ZoqDHlTG36Yovq1kq9MtAeVY/lDDj03Pqmk=;
-	b=yqIbbN+ztF+D7ItQony6AtatP7zt59rWdG/VSrrA51W7z7gB72SvsYM+fVltIgZWM5L5
-	 FEiPnC8yJ2TM+QNS85zPFJHiXMaNkF05d8Ht2NrwPlUzCwGu0I4dC4VBykAJQsTcv+W7f
-	 Ve2uwwcfKGGUyeYgwGRoWqhO9pS9q8ZqDjndn63l19zNWpiuvb8OhZybRcXSYk79fT8Jk
-	 HNRopK3w0eQOnOF56Z1pen+xU+wobdoTmyKVUtk6h5/rDU7JveTsetwgb+uCFZo0/nYAE
-	 acF/I5tM2xfPhVJmUNlvEWXioNyPmq+DRaPMS6fgqkxQz9ycRO9VXKHWN1BILskBFtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071574;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=y2XngPjfNFVtSZ1YPPQqaN5zCQC2v2lQEpfGnSU5j4E=;
+	b=daXPEDK3T5RinCFdXVCuVxbWR7VTst47tQLbFM4Yu0GmVgfY3E4ocMm9C/JVYstKHW4d
+	 wU+3qRbNmFqV/yVczMwz/9XGByrdgoGWUyh5mm5TIzcCCRNwkwXie8kWGs5nH5zPl6DDC
+	 H0IQ0NelXkQYt/QCRhy/ixKB3pCgO4SpZoBSGQnOWqEtsPBDat+VHK38N+O5ynlXjYXmi
+	 ohoc1NLTefv43RNI3xdI9aJ6F6HyclHCUGRm4bd7z7OEfaxSmyzdBUqujt18X34FWYkcw
+	 lxZMdKjSNosKUfiDHiTHYkZZW6mgw4YmKCso+LBkjy70OYSXeZJnx8TjDowe+E27sdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=fUNbEos1;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzCG8gQM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BA2606A31D
-	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 10:15:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64BA2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEACF606A31A
+	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 10:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=fUNbEos1
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so13924545e9.1
-        for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 02:15:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797070541; x=1797675341; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5r1A3Rv1ZoqDHlTG36Yovq1kq9MtAeVY/lDDj03Pqmk=;
-        b=fUNbEos1qsQte2jN03f0TpkFBWTl++eTEb2IJBYXdDwDkXfnPvGvgADpJ2yfWT/DLA
-         u10mHEiaaVT9kRRrY0DTu3KSfWniWn+zKwIZvAnS7/BBq7JWx5biOzQdUFHqhjmZQ3S5
-         BVm001Bbdh8pu401CRdMi7YWzeKpYRgBNSQlQMLCpYAdLAlx7MQFUocnbhQdBXYU7GMy
-         U60RXWRukoNfyfRAi5v9ZFir8c9urZ9OLCv2vGn8W2Lt/V/AO90B8dXinTCkKejH7lmR
-         XNN8I8a+VABqBDZ1rrQA1httQl443MW3w0o+Wt5ugmNACvvvyNDsz1Cca3tP2wS3101Y
-         1v8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797070541; x=1797675341;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5r1A3Rv1ZoqDHlTG36Yovq1kq9MtAeVY/lDDj03Pqmk=;
-        b=t8DCFk/PuIfumOI7R8NCrYjLBFuNugwfamnIAmOR3x+Rzjot51XEbE99gcHIuyVsqf
-         ZTrQ1Oizgd9UcV1RIMqq942DxCM/4LUc/zw7KgOKE23vC4QR9GlbSOVnYEQYtvRxhq16
-         3yg64esCd5sxytnFWgDzrTeBPhu9AeNT5qURMGZuYvG6kjuv/bmln+ZI2Y9Z0+uaUGXU
-         JU34AltYoJD5R1emGwBBTxaySGqQWxTxzhCR0uCbm+iwDWTJq17kVyr6beONIrlUIxYQ
-         oQPRuzWm8CNigFfc3LbgA9JQa8YCHcKEuid04hoO8psbwb8MEAceFll/qFUDpBLwLRus
-         uv/g==
-X-Forwarded-Encrypted: i=1; AL+hErGzXHmip/62RlhFCWyhK4dgRtRPFfXl87GrZ5lv/h192YsxHJiASbYRGdTcDxSzrgkM378=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9y1+o2yEaL5BvQKi3RZbNaYKb9w2coGnqD5HyTfctxutL8MMNZ
-	1RYJH13365pwVo4c5v8eHS3UhHUiuJHg4R+W5Hs9cIqDN0+IAty2fRDCes748aKdoag=
-X-Gm-Gg: AZFdTZeIaOWzMedyADfQXvSSWLSeJWFXEVUifa16Jq1AhFC3V4o6332d4QMM14ydkjV
-	tO7iYCDawLhsQAU/DKmJbhbIU8ZE0WDCP0bObCzr1ZtNa3MX7SRVA2w1C8FsX884JnEOxuyJk9N
-	ZF3zlMjqF4AkBUsEB6npsjJwptzCf+hT9dh7dj+TYknj8RDgck4M9aveFMaPNic+iX7pfWP6Q2x
-	0I267wmQ9tSR/KDuSsQEsrxsEmtwISl3hgir2qqcZaqyXmuEZK0hDGGqp66sLf0FvJ4GiPocAuA
-	vUYd+Vc+K3/+316s83QMV0eDR5KSf3WPwhkw0Zfb4wyRV2VVAPLLZzWH+PfxfBwV3Plq4axgBQf
-	3lY9nB44P2ZTUrfVmrC7pZhWubMm4qZSKr62X9keH2hRYGvuN1m+PC0LNsHweksw/Sfxhp2kNmg
-	IFBMUU3yTHkjdEWl++scPg/zstRUboZdjCtmrr3S1aqBQtkxZkG1G6b8VijtGeJS7OByGhJIIjQ
-	oGw9ER7SMZJ9JKYFy7ios9FGEJwMK/3iOrnKL3ASONBqoE9hdwuIfoEJrrAdY90NUL8dm70PlfP
-	WqFvQVyUkp8ca36HAirD8XsrhtD4ySWHhwnn+ZDUlzKnBf2lt88AWcLkMJM=
-X-Received: by 2002:a05:600c:310f:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bc368b27afmr11343625e9.31.1797070540606;
-        Sat, 12 Dec 2026 02:15:40 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7a178sm11643939f8f.22.2026.12.12.02.15.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 02:15:40 -0800 (PST)
-Message-ID: <b4bff8f3-143d-428c-9265-0acd6b6b8895@blackwall.org>
-Date: Sat, 12 Dec 2026 12:15:39 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzCG8gQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7231F00936;
+	Sat, 12 Dec 2026 10:32:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797071573;
+	bh=y2XngPjfNFVtSZ1YPPQqaN5zCQC2v2lQEpfGnSU5j4E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FzCG8gQMVFVLI0/7Gyk+mGXZiuZy+ppKTFe2ICO/uGVEK4UirReoeuLFnVwpbAv7r
+	 OmN3pzOM4NMHR8I8vsTRnzchzbRlvO6KgQ/cFt/drUEXKBrqyJcyy7Nl/898uCwJOe
+	 RbcFDECgqXZaKX4Oiwi1LqB6YGg60rrTtPx//HBDXertzkmUdxeTmN/4Lh1Fvx4jFT
+	 zJIuS/J0ZMcde/hFw5TFo+47fmk25ilYBj+W1S3DZRg38W8PdyoYx+N3qlH/EEb5hr
+	 tMDXXrTH0Ew3QMkLzxZpkvudGECd+4g+nLZiPKby15YJOnAaSnK1eivsCLBN2b1yrz
+	 CNxHohq1+E/QQ==
+Message-ID: <sashiko-outbox-265383@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v15 5/5] net: stmmac: rework stmmac_rx to
+ support XDP rx multi-buff
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lorenzo Bianconi" <lorenzo.bianconi@oss.qualcomm.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261211-stmmac-rx-mb-v15-5-ab1c157583c7@oss.qualcomm.com>
+References: <20261211-stmmac-rx-mb-v15-0-ab1c157583c7@oss.qualcomm.com>
+ <20261211-stmmac-rx-mb-v15-5-ab1c157583c7@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,68 +61,116 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] netkit: Add software tx timestamping
-Content-Language: en-US, bg
-To: Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org,
- willemb@google.com
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- bpf@vger.kernel.org
-References: <20261212085133.146378-1-jiayuan.chen@linux.dev>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261212085133.146378-1-jiayuan.chen@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Sat, 12 Dec 2026 10:32:53 +0000
 
-On 12/12/2026 10:51, Jiayuan Chen wrote:
-> veth calls skb_tx_timestamp() in its xmit, netkit does not. A socket in
-> a netkit pod that asks for SOF_TIMESTAMPING_TX_SOFTWARE gets no
-> SCM_TSTAMP_SND for traffic that stays on the node, e.g. pod to pod, as
-> no other driver xmit is on that path. Same for the SND callback of BPF
-> tx timestamping. Traffic redirected to a NIC still gets one from the
-> NIC driver, since skb->sk survives the redirect.
-> 
-> Do the same as veth: call skb_tx_timestamp() in netkit_xmit() before
-> the BPF program runs, and report the capability via ethtool. Traffic
-> redirected to a NIC now gets two reports, one per device, same as veth
-> with a tc redirect.
-> 
-> Doing it only for NETKIT_PASS was considered too, to get one report per
-> packet, but a redirect with BPF_F_INGRESS would still get none then.
-> 
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-> ---
->   drivers/net/netkit.c | 2 ++
->   1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-> index 82e608e733d9..f076ab63c82c 100644
-> --- a/drivers/net/netkit.c
-> +++ b/drivers/net/netkit.c
-> @@ -106,6 +106,7 @@ static netdev_tx_t netkit_xmit(struct sk_buff *skb, struct net_device *dev)
->   		     !pskb_may_pull(skb, ETH_HLEN) ||
->   		     skb_orphan_frags(skb, GFP_ATOMIC)))
->   		goto drop;
-> +	skb_tx_timestamp(skb);
->   	netkit_prep_forward(skb, !net_eq(dev_net(dev), dev_net(peer)),
->   			    nk->scrub);
->   	eth_skb_pkt_type(skb, peer);
-> @@ -353,6 +354,7 @@ static void netkit_get_drvinfo(struct net_device *dev,
->   
->   static const struct ethtool_ops netkit_ethtool_ops = {
->   	.get_drvinfo		= netkit_get_drvinfo,
-> +	.get_ts_info		= ethtool_op_get_ts_info,
->   };
->   
->   static int netkit_queue_create(struct net_device *dev,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] net: stmmac: TX descriptor length overflow in
+  stmmac_xdp_xmit_xdpf()
+- [Low] net: stmmac: stale xdp_frags_truesize after
+  xdp_buff_shrink_tail()
+--
 
-Do you have a concrete workload in mind with this or actual need for it?
-Note that skb_tx_timestamp() is not free, especially if CONFIG_NETWORK_PHY_TIMESTAMPING=y.
-But let's first establish for what purpose do you need it and also why measuring via ebpf
-wouldn't work for it.
+commit 044f810601a0470c044579244ba47600cb00338b
+Author: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
+net: stmmac: rework stmmac_rx to support XDP rx multi-buff
 
+This commit reworks stmmac_rx() to accumulate multi-descriptor and
+multi-buffer RX frames in an xdp_buff before running the XDP program and
+building the skb with xdp_build_skb_from_buff(), and registers the page
+pool fragment size via __xdp_rxq_info_reg().
 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
+net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 69eb78a7fcc77..d6c9bfa25338b 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+
+[ ... ]
+
+> @@ -2353,6 +2351,10 @@ static int __alloc_dma_rx_desc_resources(struct st=
+mmac_priv *priv,
+>  		goto err_free_buf_pool;
+>  	}
+> =20
+> +	rx_q->queue_index =3D queue;
+> +	rx_q->priv_data =3D priv;
+> +	rx_q->napi_skb_frag_size =3D PAGE_SIZE << pp_params.order;
+> +
+>  	if (priv->extend_desc)
+>  		rx_q->dma_erx =3D addr;
+>  	else
+> @@ -2364,7 +2366,8 @@ static int __alloc_dma_rx_desc_resources(struct stm=
+mac_priv *priv,
+>  	else
+>  		napi_id =3D ch->rx_napi.napi_id;
+> =20
+> -	ret =3D xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id);
+> +	ret =3D __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id,
+> +				 rx_q->napi_skb_frag_size);
+
+[Severity: Medium]
+As reported by Willem de Bruijn on v14 [1], can registering
+rx_q->napi_skb_frag_size with __xdp_rxq_info_reg() let an XDP program grow
+a fragment past what a TX descriptor can describe?
+
+On 16K-page (or 64K-page) kernels, rxq->frag_size is 16384 (or 65536), so
+bpf_xdp_frags_increase_tail() can grow an offset-0 secondary buffer
+fragment to that size.  On XDP_TX, stmmac_xdp_xmit_xdpf() passes segment
+and total lengths to stmmac_prepare_tx_desc() without bounds checks.
+
+On GMAC4 and XGMAC, dwmac4_rd_prepare_tx_desc() and
+dwxgmac2_prepare_tx_desc() mask buffer length to 14 bits (wrapping 16384
+to 0) and total frame length to 15 bits, causing malformed frames or TX
+DMA errors.
+
+On legacy ring-mode descriptors, lengths above 2047 or 4096 bytes also
+program BUFFER2_SIZE even though stmmac_xdp_xmit_xdpf() never sets a
+buffer-2 DMA address.
+
+[ ... ]
+
+> @@ -5885,6 +5889,25 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, =
+int limit, u32 queue)
+>  	return failure ? limit : (int)count;
+>  }
+> =20
+> +static bool stmmac_build_xdp_frags(struct stmmac_priv *priv,
+> +				   struct stmmac_rx_queue *rx_q,
+> +				   unsigned int len, struct page *page,
+> +				   unsigned int offset,
+> +				   enum dma_data_direction dma_dir,
+> +				   struct xdp_buff *xdp)
+> +{
+> +	dma_addr_t dma_addr =3D page_pool_get_dma_addr(page) + offset;
+> +
+> +	dma_sync_single_for_cpu(priv->device, dma_addr, len, dma_dir);
+> +	if (!xdp_buff_add_frag(xdp, page_to_netmem(page), offset, len,
+> +			       xdp->frame_sz)) {
+> +		page_pool_put_full_page(rx_q->page_pool, page, true);
+> +		return false;
+> +	}
+> +
+> +	return true;
+> +}
+
+[Severity: Low]
+Does passing xdp->frame_sz to xdp_buff_add_frag() leave
+sinfo->xdp_frags_truesize overstated after FCS stripping?
+
+When a multi-fragment frame spills 1 to 4 FCS bytes into a trailing
+fragment, xdp_buff_shrink_tail() in stmmac_rx() frees that fragment via
+xdp_frags_shrink_tail() and decrements sinfo->nr_frags without adjusting
+sinfo->xdp_frags_truesize.
+
+Because xdp_build_skb_from_buff() uses sinfo->xdp_frags_truesize when
+non-zero instead of nr_frags * xdp->frame_sz, skb->truesize is overcharged
+by one page_pool allocation whenever at least one fragment remains.
+Passing 0 here avoids this since all stmmac fragments share xdp->frame_sz.
+
+[1] https://lore.kernel.org/r/willemb.2f46da59961e7@google.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-stmmac-rx-=
+mb-v15-0-ab1c157583c7@oss.qualcomm.com?part=3D5
