@@ -1,61 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039039;
-	b=Q9te+pLkwIUoeKGRlQK2zeZSaovQPOqYOpAjZNEi7arbOmPAWKojOdTvmnuqAxDW5cN+
-	 egRghLt6WYPIjXXyTMD9o9QvllvklzxlfswwfgRohMEq5UJbxXWYsZHKKnP6R1Uc5rnL1
-	 dDZEsTishA7ivk2Qb0EcY+/aNVumSgV9gmLNma7XSkaCIb2rwcLPtf7eZjFfVIV9e6guB
-	 350VVTbEgYyOr1NFDGkaEIHj+tzMTIVCSz9zULC1Kp1h4MCoO99qc2IlBa5nvIHtZxYa4
-	 KxgjvKpXzO5y/fv5dtHu5cRBnxyUDi/zN0fncohswT1gsia/ap+GrLue9ds46tIhdqQ==
+	t=1797041058;
+	b=1J+3kR/Fn0X3xY8Bb5oq4XHWaUFyfeLTFuPyHup6GUjZfV82fPT2m5zQRiZ0/hhOA8Wh
+	 dxRjsl/cYc2RglPaGvLj35AnOzHmGTRLUMlfGn6hX8Aobjs+mEdlWsIjYhZ99DViEYVAv
+	 IGbW0moQvPNIeZyo4rUACbGpDSjuu+WN7WQBQYX8Fl1KYl5ZRAESBWQCAerywh60X/Q62
+	 7MOILlWE457vGz7UqyF3BZW89Kd0eeUsqMyLDWfeD/fB/vWt9cwU99x6OX7yKmfqijIzv
+	 ROOoz5HR9suIvX7juSUTjXT0rgy/Mqhu9fZ2huVeTUZzKSjtn9L9KF/pqis+JQmfI9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039039;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=e2u/othkU1iyC1pN7OtnMjC6loT+334SedVsFWhc/I8=;
-	b=tp1JQhHoWKkmCe2H+DKYZ+jcykh8cNX08z/rGmZBZGYfZ9ZVUOvRSW1MQKELPSQj8PxZ
-	 kLT1WuU8pC+CtLABD2Osj21/E+x/BfcWwqFMhshhiAAqpFiq8Pv9+eOvOglGbPXo6prhi
-	 E3C0qAARke0HRwPEJc07w81AR/6xWK26ux2PY7h3Kz57FUE2YYKugudNFAe+bGwU581Eo
-	 8CPQ3e/Rbj1ReENdnEHBFRDzIMPKUJEOU8/eszHhjupGlXvUV2x7uKILUoku8LYt1al9d
-	 +dH5jWdDZEX293+4KhKHV+fvMsQwlJHNsoi1stWLH7O8aQYWj0c+/+FPvaN+9ctkLYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797041058;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=et7hbHlTXs9GzfMegHF3bHJaV+nkG1s/Jkqe9FDjCL8=;
+	b=NNj9FQGAYqJgvRDBya/jno6ysSUtol/lXwh6Rw01MwfnA86FnglYzPEp4LQTV8Ii25r4
+	 G/brO/yUTeBhK8Olj1zsZJmpESwRmFmBNMdor4ZR9/pikUQx7dOJN/idwjwSl1UlU4TDu
+	 SoLDXGJ+eWE3/yO8C5LCgvvsR3XQ2F72V+hObmPe1hGzUdbyWBOsU4exG8doh/fynFvmc
+	 ETn9ga51wnisV4boVn3W+DEWHJDffIjSDPvuUol+D8NFyu8TeDexL/GPceTFyV++jlyYX
+	 8PEW2WduxURekM/WX6oAkgpKfh2DQ+KDc4OQzKFQCrMGsvesxYNjSIABAPSS1AwTZ6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FJ/Qrc3Y";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXCrZkE1;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D995B60A3814;
-	Sat, 12 Dec 2026 01:30:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C54606A325
+	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 02:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C54606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJ/Qrc3Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883C61F01805;
-	Sat, 12 Dec 2026 01:30:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039039;
-	bh=e2u/othkU1iyC1pN7OtnMjC6loT+334SedVsFWhc/I8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FJ/Qrc3YM2Vpw3txYVoTrjT2cqvtjcBpsXrnfj4OyWcdELMf+qCrhNbG9Ic6QfkEe
-	 6rZCN8DppPtQW4hScg0qPHknljGtCk747oBK3YE+P7kjg6eAsAz4xjRoebduP5zBFX
-	 ay0an361kht/WIy2a6m4eIE2lON1q+xWSbl60rUIoCNTDRzG3FIq5Mi+T9dX1m+3cw
-	 9qtjVZIwSIvfGrlhhOYAm7+DjunUAgks8jkkFjyTJcnFAHQqvaSmFWD7BP0c7ALTaz
-	 DE8jx5T6+f3rKhN3zCXrIMRhTQN/8Y9J/tGihGcQHiouYbyQedZd/C5BquennBDit9
-	 ukzKtpmoWL33w==
-From: Tejun Heo <tj@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Oleg Nesterov <oleg@redhat.com>,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 10/13] cgroup: Show the cgroups of the process in /proc/PID/cgroup
-Date: Fri, 11 Dec 2026 15:30:25 -1000
-Message-ID: <20261212013028.2105011-11-tj@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
-References: <20261212013028.2105011-1-tj@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXCrZkE1
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b413997581so841769a91.2
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 18:04:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797041057; x=1797645857; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=et7hbHlTXs9GzfMegHF3bHJaV+nkG1s/Jkqe9FDjCL8=;
+        b=rXCrZkE1ZZWMBmGDc5f1747lwsFPthxY6Q/d7ivm03ANJSYCMlIcPNf6SmfZhQXUgq
+         aEbcQWQkoXMUm4bFKdVJpNPj0fACWkH390xCazTCjA+6kXF93VoujqagGhqOM5RUaHZ3
+         Fazk2GfV3nk2sApS37h05sY2oRdD216ytJy95nDEC++i8Si2foC1FVTNla7H3+RzA4a8
+         x7W9sQeZVTEc6WGNsyhKIYyFLnktvg/M3ZN18kCcVoERHdLFs1Xu6gwvdS33su5cqkB8
+         ojQJv4zE6EIILQTfv+3EgTOnUa1WpMO6peH93a0KchKikWmmWImbx1tlHQEPk+k9pFrG
+         6zcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797041057; x=1797645857;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=et7hbHlTXs9GzfMegHF3bHJaV+nkG1s/Jkqe9FDjCL8=;
+        b=St4pCjmUakOGRLu31RShTgka1cgtLJL/oXXah5l/Ihb+WuNruWiuT60ZkRPlGuvs43
+         a59XOppmhgiTNAipoxLgr8vdO1pBs649bAK1oNsETV5jXu//eD1pK6Go7oH2cRu2ql30
+         tO9tCJH1FxFcZ28WwK52LCJzE8RHtnVKicdP75ttZ7wbNHSFcE8LEDlwFTcMKW/YyOhm
+         YVQqjBNi7+1/LAH1F1rxKfgJrwOJ76/DaHQWgPkC//cJ9sWcRE+D4iHJAk34z03A7R/p
+         nKsxIJ90I++5W+vgTjoi8kvmMUXk0vYo2n/8c544jfLQmuNDWIKA/iYzIpn9oax8vdNz
+         Em5Q==
+X-Gm-Message-State: AB4q+uGSUP4MLy96zfxM8a+4uSJCdC+6x/VKHKQ6zbBMUplL2hG5utct
+	vogAKhXQIuaSDrxi0nRPux2L8pu80rumpm1u9HZIpyUUcObf+TArDzxi
+X-Gm-Gg: AZFdTZep+h2aVLn72EMEk3IGCQ7oXmXsc/4XJdZ49vFciK3XCSlS43Q84dx3JOYJ8mJ
+	PyXr4L1jMyXvdr45DT7c4kKvMKTT0Jilwg11EBVdhsNeDx77W/RWeOASZQT/disDEMAia/vR1SV
+	3DzDBGrN7wx5GUzjy7Sp8JB/O23vpxQsts7lppFgykpHb8/G7JxeS2U3aFMYUrrHu1DvJs1raBt
+	CJsiB4n4v19vTPlqr5mp5yYzbRoVBeL4LdZ4nF+TVyRNsE20Pjea0XLE6rDsbwhD82jm8kfJ3LV
+	PwEaL90Lq10d8vcOf6gc7dYttIPeYyf1Sc0md4BXktzAtmhSieCpgD4E2cL7yDmURSEI7JJ9L4A
+	ppaLwaXn6KOMuTVpoWs+zYPwnTYhJdqEGHbVTc7FjAHsE1yyvgIyAW6tkTg/QveIA3SCIMx/ob3
+	Lx2t+1O8fiF3v8Ika0Gg+S+LNP27vIIc82kmX9S7bQo3udzh53Pbq5EGJprR6neVhH8KkyH+P0+
+	VboJBmFioXa4dXqyo5gjIZMEdXxsM3cPTBwU7Zpj7B4XksFgH6iFV6cUrdR7rRbKcmxOmmS+Rck
+	pFZSf4do3oFTk0RXavX1Ngof73q3zzZQYgMfFy/XfqD0A+ADhBZHs4m3cKEWwwImJK+G5EfEaO1
+	TX7QHw5D4c71BpwKYKBmZprtkdvVDQfuIekNbUMob0UwYv0KGur4Xn6o=
+X-Received: by 2002:a17:90b:2f84:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b8e063afc3mr366404a91.24.1797041057132;
+        Fri, 11 Dec 2026 18:04:17 -0800 (PST)
+Received: from localhost ([153.61.198.255])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf507f8esm5992628a91.14.2026.12.11.18.04.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 18:04:16 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 12 Dec 2026 02:04:16 +0000
+Message-Id: <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com>
+Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>,
+ <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
+ <saeedm@nvidia.com>, <leonro@nvidia.com>, <tariqt@nvidia.com>,
+ <mbloch@nvidia.com>
+Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Andrew Lunn" <andrew@lunn.ch>
+In-Reply-To: <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,148 +103,62 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-/proc/PID/cgroup shows the cgroups of the thread group leader. On the
-default hierarchy, that is not always the cgroup which the process is in and
-cgroup.procs lists it in.
+On Fri, Dec 11, 2026 at 03:52 PM Andrew Lunn <andrew@lunn.ch> wrote:
+> Do NICs actually crash the kernel or corrupt its memory? You say there
+> have been a large number of fixes to drivers, but how many of them are
+> memory issues? Driver writers tend to get that right, because it
+> generally works, or it fails very quickly in obvious ways. Moving
+> frames around is the boring bit which just works.
 
-- When a process is migrated after its leader started exiting, the leader,
-  exiting or already a zombie, stays in the old cgroup. cgroup.procs now
-  lists the process in the cgroup it was migrated to while /proc/PID/cgroup
-  keeps showing the one it left.
+I gave couple examples from the last few month in my reply to Stan.
+More broad over the last 2 years in drivers/net/ethernet:
 
-- In a threaded subtree, the process is in the thread root while the leader
-  can be in any cgroup of the subtree.
+  the log mentions                               commits
+  ---------------------------------------------  -------
+  use after free, out of bounds, double free        ~185
+  NULL pointer or another oops                      ~190
+  lockup or deadlock                                 ~45
+  all fixes                                         2136
 
-Show the cgroups which the process belongs to. /proc/PID/task/TID/cgroup
-keeps showing the cgroups of the task, the leader's included. Nothing
-changes for a process with a live leader outside of threaded subtrees.
-Document it.
 
-The same applies on cgroup1 hierarchies, where it only matters for a process
-whose threads were moved to different cgroups one by one.
+> I expect the majority of bugs are in the rest of the code, the bits
+> not actually dealing with frames. How do you plan to handle that in
+> BPF?
 
-Signed-off-by: Tejun Heo <tj@kernel.org>
----
- Documentation/admin-guide/cgroup-v2.rst |  4 +++
- fs/proc/base.c                          |  2 +-
- include/linux/cgroup.h                  |  2 ++
- kernel/cgroup/cgroup.c                  | 34 ++++++++++++++++++++-----
- 4 files changed, 35 insertions(+), 7 deletions(-)
+It's not about frames. The bugs can be anywhere within the driver
+and they're all contained, since the whole driver is bpf,
+not just xmit/poll().
+probe(), open(), configure() and service() are there too.
+They talk to the firmware and set up the queues, steering, etc. 
+A NULL pointer there restarts the driver.
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 0c4f50e19aed..58d5593329c7 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -401,6 +401,10 @@ and the writer needs write access to "cgroup.procs" of the threaded
- domain cgroup. Threads can be moved inside a delegated part of a
- threaded subtree through "cgroup.threads".
- 
-+Likewise, "/proc/$PID/cgroup" shows the threaded domain cgroup for a
-+process in a threaded subtree. "/proc/$PID/task/$TID/cgroup" shows the
-+cgroup which each of its threads is in.
-+
- Only threaded controllers can be enabled in a threaded subtree.  When
- a threaded controller is enabled inside a threaded subtree, it only
- accounts for and controls resource consumptions associated with the
-diff --git a/fs/proc/base.c b/fs/proc/base.c
-index c9aebee0a338..4eb5c703a667 100644
---- a/fs/proc/base.c
-+++ b/fs/proc/base.c
-@@ -3705,7 +3705,7 @@ static const struct pid_entry tid_base_stuff[] = {
- 	ONE("cpuset",    S_IRUGO, proc_cpuset_show),
- #endif
- #ifdef CONFIG_CGROUPS
--	ONE("cgroup",  S_IRUGO, proc_cgroup_show),
-+	ONE("cgroup",  S_IRUGO, proc_task_cgroup_show),
- #endif
- #ifdef CONFIG_PROC_CPU_RESCTRL
- 	ONE("cpu_resctrl_groups", S_IRUGO, proc_resctrl_show),
-diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index 9ee92daf6c9f..e6c15e904bd9 100644
---- a/include/linux/cgroup.h
-+++ b/include/linux/cgroup.h
-@@ -200,6 +200,8 @@ void cgroup_file_show(struct cgroup_file *cfile, bool show);
- int cgroupstats_build(struct cgroupstats *stats, struct dentry *dentry);
- int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
- 		     struct pid *pid, struct task_struct *tsk);
-+int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
-+			  struct task_struct *tsk);
- 
- void cgroup_fork(struct task_struct *p);
- extern int cgroup_can_fork(struct task_struct *p,
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index b17fd0dd13dd..c288d68ae941 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -7188,16 +7188,16 @@ struct cgroup *cgroup_get_from_id(u64 id)
- EXPORT_SYMBOL_GPL(cgroup_get_from_id);
- 
- /*
-- * proc_cgroup_show()
-- *  - Print task's cgroup paths into seq_file, one line for each hierarchy
-- *  - Used for /proc/<pid>/cgroup.
-+ * Print the cgroup paths of @tsk into @m, one line for each hierarchy. If
-+ * @proc, show the cgroups which the process of @tsk belongs to instead of
-+ * @tsk's own.
-  */
--int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
--		     struct pid *pid, struct task_struct *tsk)
-+static int __proc_cgroup_show(struct seq_file *m, struct task_struct *tsk, bool proc)
- {
- 	char *buf;
- 	int retval;
- 	struct cgroup_root *root;
-+	struct css_set *cset;
- 
- 	retval = -ENOMEM;
- 	buf = kmalloc(PATH_MAX, GFP_KERNEL);
-@@ -7207,6 +7207,8 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
- 	rcu_read_lock();
- 	spin_lock_irq(&css_set_lock);
- 
-+	cset = proc ? signal_css_set(tsk->signal) : task_css_set(tsk);
-+
- 	for_each_root(root) {
- 		struct cgroup_subsys *ss;
- 		struct cgroup *cgrp;
-@@ -7215,7 +7217,7 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
- 		if (root == &cgrp_dfl_root && !READ_ONCE(cgrp_dfl_visible))
- 			continue;
- 
--		cgrp = task_cgroup_from_root(tsk, root);
-+		cgrp = cset_cgroup_from_root(cset, root);
- 		/* The root has already been unmounted. */
- 		if (!cgrp)
- 			continue;
-@@ -7267,6 +7269,26 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
- 	return retval;
- }
- 
-+/*
-+ * /proc/PID/cgroup shows the cgroups which the process belongs to, see
-+ * signal_css_set(). On the default hierarchy, that is the cgroup whose
-+ * "cgroup.procs" lists it. It differs from the leader's own cgroup in a
-+ * threaded subtree, where the process is in the thread root, and when the
-+ * leader, exiting or already a zombie, was left behind by a migration.
-+ */
-+int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
-+		     struct task_struct *tsk)
-+{
-+	return __proc_cgroup_show(m, tsk, true);
-+}
-+
-+/* /proc/PID/task/TID/cgroup shows the cgroups of the task */
-+int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
-+			  struct task_struct *tsk)
-+{
-+	return __proc_cgroup_show(m, tsk, false);
-+}
-+
- /**
-  * cgroup_fork - initialize cgroup related fields during copy_process()
-  * @child: pointer to task_struct of forking parent process.
--- 
-2.56.1
+> How do you plan to control the medium? Are you going to add a BPF
+> binding to phylink?
 
+Not in this series. igb and mlx5_core don't use phylink.
+mlx5: the firmware owns the port. service() reads PTYS and calls
+bpf_nic_set_link(nic, up, speed).
+
+bpf_nic struct-ops can be extended for a card with an external PHY.
+It just wasn't necessary so far.
+I suspect phylink, phylib and sfp will stay in C.
+bpf_nic will interface to them.
+
+> Driver writers always get flow control wrong. The bugs don't cause
+> crashes, the hardware just does not work as expected, the wrong
+> packets get dropped on overflow conditions. How will BPF help with
+> that?
+
+If you're talking about fw bugs, then bpf_nic doesn't help, of course,
+but iommu requirement makes things better, since broken fw
+won't be dma-ing across the kernel memory. That's of course
+not bpf_nic specific. It's a combination of tools/mechanisms
+that bpf_nic adopts to make the whole thing safer.
+
+> How do you plan to interface to ethtool?
+
+The ethtool_ops will be added into bpf_nic, so from kernel
+and user space side there won't be any difference.
+I have a working prototype, but I wanted to initial series
+to be minimal.
