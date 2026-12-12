@@ -1,45 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036733;
-	b=d19oZX2XP38gPFHY2WwBbMNg2mu2xxGV3Brf+jqy5AqMnvYfLs6zxCgFM2lzm5JyopdI
-	 oB/zplDMS2DrqNeq85NLpjTXY9MWYMsiMWhd+3RiHaish+SqTpgiZMZg9RmWIkPPqG6MJ
-	 rVaTR8XbHiwpewsLXYZcGcY7fYd6LVZ+8clSJOXRQm64ZRVITCYplrkDChWQB0Jfvsf6k
-	 /18e6cfnh9spBwwGe8dbznrxaVzmVeSd4zIjdFRYDx0RvBljNpWflI2ahZczcsqUNc0VG
-	 ljE0mzowsF18XxpFbyJXLp/S+EzoEbup/2fW6iakutgvemdxh19KJfv/1VWDF6bhwpA==
+	t=1797037673;
+	b=c+YHDrVDR0vd4x+RDWt53MPFen7W9uqMpbATarmAt5t0ZVUl91sHFGy2zEO1yM8wURdN
+	 h/sXvtoHiuTgJCAyBWaAtXH8DbdbTxs6QTLmOaU5camVGFwsHJdTIFrUqIeBwgVgpqOCy
+	 rU6g2i2nqrNKQqqPX5oBW9sieFwlnFfqDj/ecicsmitKOx28ILpQhlPkxoVXGc/16AD0+
+	 I0c65SyaeAr06LAHkOMIP7E+bjyJ6Mzcc9yIqHJ7W/ydsagT7PalvYGDJH849z22SjSKO
+	 4IICs8HzLFjorn5v6RWLynM9V0vX0cUCa57i1C6ctKSdtqw5aZuGqHIcn5Qn7w7jPVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036733;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=AqxAyZTLhmzBPDeQ8asHnX9ZQKjitdf8LxXEQnnFNTs=;
-	b=NAAj40zmiHMHH26J6J45gPcfE2qIdPpNdXUNexO73ZT3y4DdaJIls8PzPAVsO4PunncB
-	 rhtqIohlVadz5l2EZuEIZy2oQWi8UxfryfOj8IBv1AoJQnXNz1k3Pmot6ipobxHiKWdhe
-	 ybfkCa1K2Np1QoMX4ov8qyLGnYTJOhnYb96gmKnv50dZ5VAM7JJ8OlEeHFEKwuA/ZUqcs
-	 jnzoLJtR5J6FQ1K391+vl2s3H10tIFe61xhivUo9ST+Tc7T78IxLtlxGO3OkZWnHWB5S1
-	 m2MCCwz22NL9mKhVnQupQRiba2Ry3rfqkgvrkvYQ4ZBLDH/napiaOXBwcbMh60RpjAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037673;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=cs+JCsK4u+eM2/Fp+H31R/Xsv8Lo9hG0CkJg5uVoV6c=;
+	b=DHGKcLKG1w44PW8j8dN2myBe7ndeZukjnkphA2uSNMkSK2n/C1CEn5Jh9dX1rW0Dj8FU
+	 bC9fQceXL9ge842Rm4iQhojVgmWcAQgdyCFmfYIk+SEKQpbGR83PsWLq5ykK82G+/NSRU
+	 ivE4yLPBcaToKDB4kVMPpSizy2tUUy7hMN8JPEP+qFQY6DS//9WL1K+q66XRhdX4ZL18q
+	 4bQ2cZOX0tV8scDxRCpIn8RZ2s4Ag6P/EXxOKEBAumv0lCuyhXGlMZVhOYPEISFuMrkbS
+	 YY++FNzlr1dDAon6RSJaKl6DfitBzejFihyLHxeYDPjP11MJLq9AMJCpizbNLjIAK+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnjeSfId;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIVwwHuw;
+	arc=none smtp.remote-ip=209.85.222.45
+Received: from mail-ua1-f45.google.com (mail-ua1-f45.google.com [209.85.222.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B57606A31A
-	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 00:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0559606A31A
+	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 01:07:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0559606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnjeSfId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634961F00936;
-	Sat, 12 Dec 2026 00:52:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797036733;
-	bh=AqxAyZTLhmzBPDeQ8asHnX9ZQKjitdf8LxXEQnnFNTs=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=FnjeSfIdZHxLiENRUUGr0X5zNbVIQfuFzTS3iLmAAjihoYQgi7/GbviLXSYlXUR+U
-	 Sh9BHX5xEOpMBnS5sDQIvVP/j0MsKgyaVnkqdnzgvvw+7dTJobcHMKpbWFe6Ny+kqs
-	 T0E+sm98C2rTthkfEiQyaZGw0hma8/plkh6isWhoWWDWsGAXdnVzmq1apJP3XsBS9V
-	 ZSKRo9J87SBhMiipZnqlBgdL8hY2GpohMbN5rtmE7xeeUY/ATR+iXx+VUc25z4KxrC
-	 UR5QlVfjz5v/XE6WcVljYFheVPPH0x2/aH5vbyk4zxk92WMNvbhJXtRecnpK2w5eTG
-	 Xto9LqDUXlVFw==
-Content-Type: multipart/mixed; boundary="===============0051762456981320334=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIVwwHuw
+Received: by mail-ua1-f45.google.com with SMTP id a1e0cc1a2514c-9a0f2916d29so431675241.1
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 17:07:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797037672; x=1797642472; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cs+JCsK4u+eM2/Fp+H31R/Xsv8Lo9hG0CkJg5uVoV6c=;
+        b=rIVwwHuwQ0xJqBziOy/GJn7yyH9X03q5jnt6e6Rep2oVGTcYEncnZXPGw7UjGVoI6L
+         hcx8OTm4CIMU2PvgfWy0soWS+2EhVTALvLyBbK99mrwY+W22co45vt05IapTCVZ7HLKx
+         IogeycG6GcUX7DaIFFbVkC7MmXXZqrwA0c/1CB7Efx4SkaXJ/Ho3TgoC4i2JHNtG75uf
+         UIGcz3SPqzvwE/UsTEMqkGWhlww61iyiPIkVeriHELiSiHn2Jpq1CZbKQYkppnoxH1c/
+         qv8BM+z5flz2ZbI+OFLsHUckSlYg/srIAkU0ggx+HiYOqWyCcEm3flImC0EVrJl6gwq/
+         ANwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797037672; x=1797642472;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cs+JCsK4u+eM2/Fp+H31R/Xsv8Lo9hG0CkJg5uVoV6c=;
+        b=TPxKCozNCStAc8+HFmriI2XJGgQozYiFagO5D2zSUf0sZ5JB/unzsWuyqxOgGWADJR
+         48NycuDfDfMXOovBa1/G8NhbPd9OMFa0n0ffqUQWxJJJLCHnfxjC8RccHXLsiXDdcaCJ
+         50Wpqp2XuLstki/slf6eaMZsfDSsbDopAaCXEOjd53M32IIMgKzFTZpgOyNGoH3rw3KT
+         fNsNhGZeHnn7l4Vq93mEI91gOL+FqEoqlzNe2Qi/pt5MoY7RIokUpYc4uDbkHfq4U81S
+         yMcg9om+da6z71x7Kf8CQGehUIGIq19KfGjL5gtLrux7eeUwaPlTxDdl4wgucerGV933
+         1mKA==
+X-Forwarded-Encrypted: i=1; AL+hErEO6W/xw9QkPE1l0o4/w0vxSgSyPWbaPGBT5m4YiFGLwuhGRfmPi57sr5I8wNydzp92PvQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmgp1TnOUvY8u042rFNXZCKIJANZfjSMMimt+HPic0WrpgjCYT
+	tm836OgyFMM45LVi1NnAfpva4fRFle3YlgzFhriJQ6hYSwEIJzE8UOl2
+X-Gm-Gg: AZFdTZcCbf+7B4a9H1mQhEhYxqeXNNmlv5443vzcJPOAIebkvft2ViTRlKjzfbJkOrw
+	ME+V5OCCdEHTnBk3fOPXF1tJcgA3b+c/wm8MdXDzqKMwLC1tcP7LDhWBci4TW9aTlGoUPRcjHf5
+	FJKEWp36VFUNW3Y6ICGX5N5XH1gRwxfCvQ8VUiTS/VQuqfWxv5Lr2gTr3Iv5B53W121n2+Ui2EM
+	VjjWi1YjDbRjJoGZvI9DkfhyyKRsQtiugRL+Fqy7L3NKArv//VfQxRMfBffyAMXB8mq8W1QyMvM
+	ITYVTdQvkJ/HW65nhH2DL23fcsKUn97yiIXDk5ddUBoxMKMxrEz1jZoN+olV98K8fOs9AAn56Yp
+	Gb/+EDrM/KfBbv8NEWQVf1elbBhb3/h4MkQvHYdXIdaFGZw1FPjm/ZZPUqPIt57VJ25d8tIbVnH
+	o+eqs5onmKG2YOWGtAIk8hkjISkCHvgC18GhRmuNUIKgN9pl8Iv6rAdsM1PWqqm19vbCGDsimpe
+	4CsUyKX1pKF1/5WuJm2DVkoqSLpWmsrCzSCgibiZvfzUMfxudEH3KCbxlTvdDbtQzz5mKhFeW73
+	37Lxpz84/tjxD+D3skr5asLUMixSOtwviHBnnJpEf5eB0oZM1s0ThB289j8Kd/e4pDUPKmDG//h
+	vLUg+F2Vn7K/SmoO93cxdcqHGCFeu/VN6cw==
+X-Received: by 2002:a05:6102:e12:b0:7c3:8150:83e7 with SMTP id ada2fe7eead31-7db731004demr3494898137.9.1797037671701;
+        Fri, 11 Dec 2026 17:07:51 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db72e46727sm1556906137.7.2026.12.11.17.07.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 17:07:51 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 17:07:48 -0800
+Message-Id: <DNICOS0WVM58.2E0XE400Y9U6K@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, <bpf@vger.kernel.org>
+Cc: "Andrii Nakryiko" <andrii@kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, <kkd@meta.com>, <kernel-team@meta.com>
+Subject: Re: [PATCH bpf-next v3 00/12] Follow ups for cancellations
+In-Reply-To: <cover.1797033492.git.memxor@gmail.com>
+References: <cover.1797033492.git.memxor@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,93 +102,19 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <b26e666e805bb6cb1692055e5c8070db2de9a63a08bcba2aac6634c9583085c6@mail.kernel.org>
-In-Reply-To: <28302b461a81d2450530467f6763f72e0c216253.1797033492.git.memxor@gmail.com>
-References: <28302b461a81d2450530467f6763f72e0c216253.1797033492.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v3 09/12] HID: bpf: Fail the operation when the kernel cancels a program
-From: bot+bpf-ci@kernel.org
-To: memxor@gmail.com,bpf@vger.kernel.org
-Cc: bot+bpf-ci@kernel.org,bentiss@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat, 12 Dec 2026 00:52:11 +0000 (UTC)
 
---===============0051762456981320334==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Fri, Dec 11, 2026 at 04:09 PM Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
+> A bunch of miscellaneous fixups and improvements.
 
-> HID: bpf: Fail the operation when the kernel cancels a program
+veristat shows no verdict changes. The same selftest regresses as in v2.
+144 builds of bpfjailer and krie progs change too. The biggest changes:
 
-TL;DR: A cancelled program returning -ECANCELED may not stop the report:
-hid-haptic's play_effect() falls back to hid_hw_raw_request() on any error and
-may still send the partly rewritten buffer. Is the claim too strong?
+  prog                              insns                   states
+  --------------------------------  ----------------------  -------------
+  res_spin_lock_test_held_lock_max  30645 -> 47719 (+56%)   8817 -> 13355
+  bpfj_fs_inode_mknod, 3 similar    25648 -> 25189 (-1.8%)  8586 ->  8494
+  bpfj_bpf_map_check                 6638 ->  6545 (-1.4%)  2257 ->  2260
 
-> diff --git a/drivers/hid/bpf/hid_bpf_struct_ops.c b/drivers/hid/bpf/hid_bpf_struct_ops.c
-> --- a/drivers/hid/bpf/hid_bpf_struct_ops.c
-> +++ b/drivers/hid/bpf/hid_bpf_struct_ops.c
+The other progs change by 29 insns or less.
 
-[ ... ]
-
-> @@ -277,6 +277,23 @@ static void hid_bpf_unreg(void *kdata, struct bpf_link *link)
->  	hid_put_device(hdev);
->  }
->
-> +/*
-> + * What a program returns when the kernel cancels it, which ends the program
-> [ ... ]
-> + * ->hid_hw_request()		the request is not sent to the device, and its
-> + *				caller gets the error.
-> + * ->hid_hw_output_report()	the same for the output report.
-> + */
-> +static int hid_bpf_cancelled_retval(const struct bpf_prog *prog)
-> +{
-> +	return -ECANCELED;
-> +}
-
-The commit message says "hidraw and hid-input fall back to SET_REPORT only
-on -ENOSYS, so the report does not reach the device some other way", and
-the comment above says the output report is not sent to the device.
-
-Is that true for every caller of hid_hw_output_report()?  The haptic
-driver falls back on any negative error:
-
-drivers/hid/hid-haptic.c:play_effect() {
-    ...
-        ret = hid_hw_output_report(hdev, effect->report_buf,
-                                   haptic->manual_trigger_report_len);
-        if (ret < 0) {
-                ret = hid_hw_raw_request(hdev,
-                                         haptic->manual_trigger_report->id,
-                                         effect->report_buf,
-                                         haptic->manual_trigger_report_len,
-                                         HID_OUTPUT_REPORT, HID_REQ_SET_REPORT);
-        }
-    ...
-}
-
-The call chain is haptic_work_handler() -> play_effect() ->
-hid_hw_output_report() -> __hid_hw_output_report() ->
-dispatch_hid_bpf_output_report().  The buffer the program writes to is
-effect->report_buf.
-
-When the program is cancelled it returns -ECANCELED, and play_effect()
-then sends the same partly rewritten buffer through hid_hw_raw_request(),
-which reaches ll_driver->raw_request() unless a hid_hw_request program
-stops it.  So on a haptic device the report still reaches the device,
-which is what this patch is meant to prevent.
-
-Before the patch the same buffer went out through ->output_report(), so
-this does not make anything worse.
-
-Should play_effect() fall back only on -ENOSYS, as hid-input and
-hid-google-hammer do, or should the comment and commit message narrow the
-claim?  The other in-tree callers of hid_hw_output_report() that also call
-hid_hw_raw_request() (hid-cp2112, hid-sony, hid-logitech-hidpp) choose the
-path by report type or quirk.
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48905891287
---===============0051762456981320334==--
+Will apply when CI finishes.
