@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797071574;
-	b=Swj130JW+rMXmiNwmRfmjGGZYRV/I9SqNYcysoKeTuIdWgspr+N7S5mg5E1mS/gp6Hrw
-	 E6aAoPK8XTtGIqSmejiUPbXrA7CZcm4UdbgkwU/j0HJlxS2+Xu4lbcqMboNFChDzgLhqq
-	 F4gGAKkOBgGAwPNvpBCNo/naisUJFfGd8Zhz0I4aJrv2YYYr0ZytiNsaHCfLzmoQpXVpa
-	 aUKoK6v7xt29NFzcmuNXGgzZFG42RqmHevsEDJS75U99hksJD9KYJpNz803hcEGIA4p7U
-	 XjvibdlV9HXqRE6ZtPad3F2JfXLmWwJibjvJVOVm6ZLTZ7Gx92Ye9GMZQBXrWSNHdkg==
+	b=p1mzkm4TPrJ18DtYrSaA05QEPzAB71UuhBvxHbAUKZ7yWvJBHi0HFlL6fOYdprR/DnC5
+	 gbzJ0tBaQxo6xfTcll3wEO/CF5CTG0NU5hMgRVD7Npxb4rHXTXMmiw4CqA02duB45IQJx
+	 k3qAlVuJXJq5OxhGrUxcmaxbi1bdywuVHvyaesTS+LXckdr5bwPkYGO9XCMl3kzgnVLOf
+	 f3Di0eQlPdClWr47zFtrsaj6uiE8i6eA6Bqh2l1Nxt8nudGXoNCdNwIRxg2IQJFsABH4Y
+	 BH6Au+l4buadcPssWOdrbpsLDt2t5mYx0LIvZWwUtdM4Nnuw9PZfaD6lZcA4C5wCV7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797071574;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=y2XngPjfNFVtSZ1YPPQqaN5zCQC2v2lQEpfGnSU5j4E=;
-	b=daXPEDK3T5RinCFdXVCuVxbWR7VTst47tQLbFM4Yu0GmVgfY3E4ocMm9C/JVYstKHW4d
-	 wU+3qRbNmFqV/yVczMwz/9XGByrdgoGWUyh5mm5TIzcCCRNwkwXie8kWGs5nH5zPl6DDC
-	 H0IQ0NelXkQYt/QCRhy/ixKB3pCgO4SpZoBSGQnOWqEtsPBDat+VHK38N+O5ynlXjYXmi
-	 ohoc1NLTefv43RNI3xdI9aJ6F6HyclHCUGRm4bd7z7OEfaxSmyzdBUqujt18X34FWYkcw
-	 lxZMdKjSNosKUfiDHiTHYkZZW6mgw4YmKCso+LBkjy70OYSXeZJnx8TjDowe+E27sdA==
+	bh=S0px47aDsx1N/gqm35LJ0Gm9jUm8JpfIssxSFXiRd78=;
+	b=psdQlViX+hkw5h51CTds6zhbaYk7Gf8BTyP96W5PZyNNasaWJSefJvnoKKzTJbqtzj5f
+	 TVSOYgULysMzDCgVkWYz8cuKHa+oyeYXemLsCyPshifIDvK0AVHXXsDeQoIx8WealwIF3
+	 BQgcdaRQApLSr3tKK89DjPEnNCzQH56Wn+9FKm61IWB7I2SKLWjqacqVOC3hqqao/F1rt
+	 gEospeVgTfWx9bIeLJ3qv66cJGdtKNxLk1Cn1MQFzZ5JFz58K7KVkxhA/ZZRH6Ra4q3qZ
+	 6huEIqyl+wBREspFMUb4ayiYzlS2hYqOlCSIGrYEknoBM68QS/Gk2x2XuExfWe02S4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzCG8gQM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5G95s9P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEACF606A31A
-	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 10:32:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CD3606A32C;
+	Sat, 12 Dec 2026 10:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzCG8gQM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7231F00936;
-	Sat, 12 Dec 2026 10:32:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5G95s9P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E49B1F00936;
+	Sat, 12 Dec 2026 10:32:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797071573;
-	bh=y2XngPjfNFVtSZ1YPPQqaN5zCQC2v2lQEpfGnSU5j4E=;
+	s=k20260515; t=1797071574;
+	bh=S0px47aDsx1N/gqm35LJ0Gm9jUm8JpfIssxSFXiRd78=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FzCG8gQMVFVLI0/7Gyk+mGXZiuZy+ppKTFe2ICO/uGVEK4UirReoeuLFnVwpbAv7r
-	 OmN3pzOM4NMHR8I8vsTRnzchzbRlvO6KgQ/cFt/drUEXKBrqyJcyy7Nl/898uCwJOe
-	 RbcFDECgqXZaKX4Oiwi1LqB6YGg60rrTtPx//HBDXertzkmUdxeTmN/4Lh1Fvx4jFT
-	 zJIuS/J0ZMcde/hFw5TFo+47fmk25ilYBj+W1S3DZRg38W8PdyoYx+N3qlH/EEb5hr
-	 tMDXXrTH0Ew3QMkLzxZpkvudGECd+4g+nLZiPKby15YJOnAaSnK1eivsCLBN2b1yrz
-	 CNxHohq1+E/QQ==
-Message-ID: <sashiko-outbox-265383@kernel.org>
+	b=J5G95s9PpVc5XUWzH8bPeghDzGiRq6FJnhmM2qqXEu7arn1yO1g+6hg2LfqeD8gDY
+	 6Tu4HidoHDUBwCbC1NPhANeCOG6XTeN5F8aXTkuv1GDqM0xa1B9dugKTZyiVE6Z6Pe
+	 qIQLsj70uTXI3eF7gF9gTknsjlRTG+OEh1ZyfIFZ8I8c5M2ePKpdH83dKYQU22JkGx
+	 cpGoIou+8JxEaQ8f9NFRqM0ytoJWdF5+Qoh7ZIboH2q7c3k/+/FDo8CVraW4JYmDcA
+	 b8V/KmzZHE4y9PN1HR6+nKvMItIAvvbKuYjCQ1VweFxL4StaTWJ7SUZbWQObors4X9
+	 f0If289Nb338A==
+Message-ID: <sashiko-outbox-265384@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v15 5/5] net: stmmac: rework stmmac_rx to
- support XDP rx multi-buff
+Subject: Re: [PATCH net-next v3] net/mlx5e: Prefetch the packet a few
+ strides ahead in the linear MPWQE path
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lorenzo Bianconi" <lorenzo.bianconi@oss.qualcomm.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261211-stmmac-rx-mb-v15-5-ab1c157583c7@oss.qualcomm.com>
-References: <20261211-stmmac-rx-mb-v15-0-ab1c157583c7@oss.qualcomm.com>
- <20261211-stmmac-rx-mb-v15-5-ab1c157583c7@oss.qualcomm.com>
+To: "Antonio Quartulli" <antonio@mandelbit.com>
+Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
+In-Reply-To: <20261211103028.119482-1-antonio@mandelbit.com>
+References: <20261211103028.119482-1-antonio@mandelbit.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -63,114 +62,80 @@ Precedence: list
 MIME-Version: 1.0
 Date: Sat, 12 Dec 2026 10:32:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: stmmac: TX descriptor length overflow in
-  stmmac_xdp_xmit_xdpf()
-- [Low] net: stmmac: stale xdp_frags_truesize after
-  xdp_buff_shrink_tail()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net/mlx5e: mlx5e_mpwrq_linear_prefetch() prefetches DMA
+  buffers before sync
 --
 
-commit 044f810601a0470c044579244ba47600cb00338b
-Author: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+commit 1ebf9e49431d9000908ce10181553b563c4d1e20
+Author: Antonio Quartulli <antonio@mandelbit.com>
 
-net: stmmac: rework stmmac_rx to support XDP rx multi-buff
+net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
 
-This commit reworks stmmac_rx() to accumulate multi-descriptor and
-multi-buffer RX frames in an xdp_buff before running the XDP program and
-building the skb with xdp_build_skb_from_buff(), and registers the page
-pool fragment size via __xdp_rxq_info_reg().
+This commit adds mlx5e_mpwrq_linear_prefetch() to prefetch the page,
+packet headers, and estimated skb_shared_info cache line four strides
+ahead in the linear MPWQE RX path.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 69eb78a7fcc77..d6c9bfa25338b 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
-> @@ -2353,6 +2351,10 @@ static int __alloc_dma_rx_desc_resources(struct st=
-mmac_priv *priv,
->  		goto err_free_buf_pool;
->  	}
-> =20
-> +	rx_q->queue_index =3D queue;
-> +	rx_q->priv_data =3D priv;
-> +	rx_q->napi_skb_frag_size =3D PAGE_SIZE << pp_params.order;
-> +
->  	if (priv->extend_desc)
->  		rx_q->dma_erx =3D addr;
->  	else
-> @@ -2364,7 +2366,8 @@ static int __alloc_dma_rx_desc_resources(struct stm=
-mac_priv *priv,
->  	else
->  		napi_id =3D ch->rx_napi.napi_id;
-> =20
-> -	ret =3D xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id);
-> +	ret =3D __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id,
-> +				 rx_q->napi_skb_frag_size);
-
-[Severity: Medium]
-As reported by Willem de Bruijn on v14 [1], can registering
-rx_q->napi_skb_frag_size with __xdp_rxq_info_reg() let an XDP program grow
-a fragment past what a TX descriptor can describe?
-
-On 16K-page (or 64K-page) kernels, rxq->frag_size is 16384 (or 65536), so
-bpf_xdp_frags_increase_tail() can grow an offset-0 secondary buffer
-fragment to that size.  On XDP_TX, stmmac_xdp_xmit_xdpf() passes segment
-and total lengths to stmmac_prepare_tx_desc() without bounds checks.
-
-On GMAC4 and XGMAC, dwmac4_rd_prepare_tx_desc() and
-dwxgmac2_prepare_tx_desc() mask buffer length to 14 bits (wrapping 16384
-to 0) and total frame length to 15 bits, causing malformed frames or TX
-DMA errors.
-
-On legacy ring-mode descriptors, lengths above 2047 or 4096 bytes also
-program BUFFER2_SIZE even though stmmac_xdp_xmit_xdpf() never sets a
-buffer-2 DMA address.
-
-[ ... ]
-
-> @@ -5885,6 +5889,25 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, =
-int limit, u32 queue)
->  	return failure ? limit : (int)count;
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/ne=
+t/ethernet/mellanox/mlx5/core/en_rx.c
+> index 1586cb2404c01..f43ce25036d84 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> @@ -2094,6 +2094,36 @@ mlx5e_skb_from_cqe_mpwrq_nonlinear(struct mlx5e_rq=
+ *rq, struct mlx5e_mpw_info *w
+>  	return skb;
 >  }
 > =20
-> +static bool stmmac_build_xdp_frags(struct stmmac_priv *priv,
-> +				   struct stmmac_rx_queue *rx_q,
-> +				   unsigned int len, struct page *page,
-> +				   unsigned int offset,
-> +				   enum dma_data_direction dma_dir,
-> +				   struct xdp_buff *xdp)
+> +#define MLX5E_RX_PREFETCH_DIST	4
+> +
+> +/* A packet that fits the MTU takes one stride of a linear MPWQE, and the
+> + * device fills the strides in order: prefetch the packet
+> + * MLX5E_RX_PREFETCH_DIST strides ahead, and the line its skb_shared_info
+> + * will use if it has the length of the current one, as in a bulk flow.
+> + */
+> +static void mlx5e_mpwrq_linear_prefetch(struct mlx5e_rq *rq,
+> +					struct mlx5e_mpw_info *wi,
+> +					u32 head_offset, u32 page_idx,
+> +					u16 cqe_bcnt)
 > +{
-> +	dma_addr_t dma_addr =3D page_pool_get_dma_addr(page) + offset;
+> +	struct mlx5e_frag_page *frag_page;
+> +	void *va;
 > +
-> +	dma_sync_single_for_cpu(priv->device, dma_addr, len, dma_dir);
-> +	if (!xdp_buff_add_frag(xdp, page_to_netmem(page), offset, len,
-> +			       xdp->frame_sz)) {
-> +		page_pool_put_full_page(rx_q->page_pool, page, true);
-> +		return false;
-> +	}
+> +	head_offset +=3D MLX5E_RX_PREFETCH_DIST << rq->mpwqe.log_stride_sz;
+> +	page_idx +=3D head_offset >> rq->mpwqe.page_shift;
+> +	if (page_idx >=3D rq->mpwqe.pages_per_wqe)
+> +		return;
 > +
-> +	return true;
+> +	head_offset &=3D (1 << rq->mpwqe.page_shift) - 1;
+> +	frag_page =3D &wi->alloc_units.frag_pages[page_idx];
+> +	va =3D netmem_address(frag_page->netmem) + head_offset;
+> +	prefetch(netmem_to_page(frag_page->netmem));
+> +	net_prefetch(va + rq->buff.headroom);
+> +	/* with XDP the packet may not become an skb */
+> +	if (!rcu_access_pointer(rq->xdp_prog))
+> +		prefetchw(va + SKB_DATA_ALIGN(rq->buff.headroom + cqe_bcnt));
 > +}
 
-[Severity: Low]
-Does passing xdp->frame_sz to xdp_buff_add_frag() leave
-sinfo->xdp_frags_truesize overstated after FCS stripping?
+[Severity: Medium]
+Can prefetching va here corrupt RX packet data on non-DMA-coherent
+platforms?
 
-When a multi-fragment frame spills 1 to 4 FCS bytes into a trailing
-fragment, xdp_buff_shrink_tail() in stmmac_rx() frees that fragment via
-xdp_frags_shrink_tail() and decrements sinfo->nr_frags without adjusting
-sinfo->xdp_frags_truesize.
+mlx5e_mpwrq_linear_prefetch() issues net_prefetch() and prefetchw() on a
+stride four positions ahead while the buffer is still device-owned, before
+DMA completes and before mlx5e_skb_from_cqe_mpwrq_linear() calls
+dma_sync_single_range_for_cpu().
 
-Because xdp_build_skb_from_buff() uses sinfo->xdp_frags_truesize when
-non-zero instead of nr_frags * xdp->frame_sz, skb->truesize is overcharged
-by one page_pool allocation whenever at least one fragment remains.
-Passing 0 here avoids this since all stmmac fragments share xdp->frame_sz.
+On non-coherent platforms where arch_sync_dma_for_cpu() skips L1
+invalidation (such as MIPS when cpu_needs_post_dma_flush() is false,
+ARMv5, or SH4), hardware prefetches pull stale lines before DMA completes
+and sync never invalidates them, silently corrupting received packets.
 
-[1] https://lore.kernel.org/r/willemb.2f46da59961e7@google.com
+Gating the va prefetches on !dma_dev_need_sync(rq->pdev), as
+mlx5e_post_rx_wqes() already does, avoids both this corruption and wasted
+pre-sync prefetches on other non-coherent or SWIOTLB systems, while
+keeping the prefetch of netmem_to_page(frag_page->netmem).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-stmmac-rx-=
-mb-v15-0-ab1c157583c7@oss.qualcomm.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211103028.1194=
+82-1-antonio@mandelbit.com?part=3D1
