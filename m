@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797075187;
-	b=FzOj1rOjK7R3um4cAyjRyTWTJSEs2My5zYCh4p5LJNms6RAhpBKCgK/kSD+y04G864bK
-	 XQlPgSYXmiKSrHfq6qxBLDpY6s9SU2MQN+/LGlNskkDf/I8hBHq7sUsPCyOvCclTePRbE
-	 nGXUCGF9LKg4KBEltUKTwDINIASnldG4cKtaIxOv5bmjp8ohv1X18MxmrjMdzIvpcUWJA
-	 dHjFg5lHAC3z5HZ/T05oMYEmjHW9Ix/zZ1HsXqNFD1q+AbwPTgAvUKFzEvqELlxFBu2c4
-	 phHRzNHdqCPdHyYAYvCQVRvP3AJ2gtLBU4I84C8WTeTdkEB2k2CzK4lWRlhUudyOYnA==
+	t=1797075447;
+	b=Kf1ihsFuPeZGfegfb76kpOR7JCYN3Nq4kkk7dS1uFeZQPy2OPPfIYx6OpEQqrpny9lj2
+	 UB4lEJqN3EGwUb51lRzFIJlOu0NCssOs+ABc9QadqnJpUvWf6qdg6cjjKWoDdx/32COER
+	 QNE8nOZCIh+mUcY4yiJxFkqy98UGxyDg10Hhf3RXldZVj2J2114h5A7wwM8pnIQGyNKcO
+	 bGhvcE3wW63WxAppxMUe9n+1plb1NZ6LC9vzP26R3P7FywX3OV9ry++1mg9eUN9b5aDOE
+	 I9KWuGyyo2d9MbXrOYZtv4HoxZ5FSfYJcsC0SRPm8Tip+SAy6dY1LsXKJNRkunxnNJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075187;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CUYBeGRVaz3yJLrNDGak0x0kgARXlGu+Qrsntl4OtVc=;
-	b=pNb9Gpp1fxw7jZ9Qs5nyjr+vv0vF8oNHr2TmnU+JWOeuGGFpBReZg5tXQZ9JHrxijxFi
-	 Vfzm2Wunnn/tvs9kpy3u4zLFNWqnrvbbHvBEeP+OxjkhoLpmtyzDKEKNi1NN0QIc/epDR
-	 l5LKljkegNBoTnM5CF8SkClrHDSNk5ZUC7XgqRsFjcc2gi/pmZFhyaGwIPVWGQZNR8cWj
-	 cb0WJW67El+527kS/b5NHSPUnXuHVshcYJ6brV0BvWPz/iPpZVYPymVl/s9tc8HfPbG7Y
-	 DxN6z5bDvx8xO1PxCrsdv6apGjQ5mIG34dfNYA2IPH9CqgiOTHCp5aLnxM64GovstXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075447;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=bOwHQUX2Em+ruafxEoywNvWC0ITwz8Rdvfe4mxxcoVg=;
+	b=S/tQev9+1b0eZ/aTzUA31PnhGb3AdJUNPPYoSWC3MSvS8sKVGJbWT6c+eq9Q9ddvqKeA
+	 x5dr85uOz1WQuPk7HxLD0ZOn+EqADteLYa469CYqYPwZYtms0yPplStIQQLtLapX8SxYB
+	 68qGfIMuGd+b2lfitXLGiEzJeW6eo7XDSczyBskKjEkerAJmW2Xruw7MdLILY6/sdqNMB
+	 /PNFFzOiOX7NfnTN3SrPWV/uLIxNL12VVbybVE3XrvuKcI5KO5UCrczV3JWT2z2RgNgck
+	 VDuPBU5vHUYz1niSLHu4WED7aNarprmX4VKFJTOSgDCmqZwLpDQWAlQ5h2sbQJOLy+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCfyRQwH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4jrpAeK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11062606A325;
-	Sat, 12 Dec 2026 11:33:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0338606A31A;
+	Sat, 12 Dec 2026 11:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCfyRQwH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 571691F00936;
-	Sat, 12 Dec 2026 11:33:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4jrpAeK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 306961F00936;
+	Sat, 12 Dec 2026 11:37:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797075186;
-	bh=CUYBeGRVaz3yJLrNDGak0x0kgARXlGu+Qrsntl4OtVc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TCfyRQwHffjBBTUuRUHUVATdTQrslL3ZocN4qcsg1CxKlDzALUXyhVfybPRhGCCp/
-	 87HHpkhqdYOwMx5KxVipxQ15yV6CkWKFs3TfSTPFzbFeEOsORZ0rcrqEc4ADraG0fY
-	 TdXzOGIJ7B2KHfH0CkZkbKhS2A2QmkpeuiLPwQF0b98xx9s2hdPOinWZShTxQ+Ex5i
-	 U23pacve9AJUAawEHKJMlINH4QULjhIkdsciKfEmlBRmkrcWY5r8U0PKePAOT8/Mig
-	 PBTRRnAt7r7zx2RKYIqQjj5O+hzScSYfN6W7XNoyWv1OI6fwADjnVlQXtLY+QLIPf7
-	 XrHhKuK66BSuw==
-Message-ID: <982a1666-e295-44a0-8bf2-8ba1528e10d5@kernel.org>
-Date: Sat, 12 Dec 2026 11:32:57 +0000
+	s=k20260515; t=1797075447;
+	bh=bOwHQUX2Em+ruafxEoywNvWC0ITwz8Rdvfe4mxxcoVg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=F4jrpAeK0gsTTmiozSXZZLGPv2/kegpqZkjjPUf9O9zF/0RezTBSBP+4OF9VVlniL
+	 DVCsa2wXqF6T3U3TOORV4aOV8rDVNCZy+CZU2nqParvUoDdmAXx7socnliIvdklokw
+	 nj7hxk+qOTarybwuW4VagcBAm5bspa27NBry+9YXEgdj9KrT8Y9Gqhk1aD+iOS9ot8
+	 0nAI+C3LcvO8n7UmcSjlIIEs9Sz4qHomAWiMzk1nlAZW3jMiYaqlzuRH6JANJGUbP0
+	 Y0qGCdFtkhkMgpRNNMyRbw29eu+8kEa4EbNg3TG/B9hPtswiQm97sb8fNgZjIZ37f/
+	 XHdsqthYxGEaw==
+From: Tejun Heo <tj@kernel.org>
+To: Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Oleg Nesterov <oleg@redhat.com>,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH v2 10/13] cgroup: Show the cgroups of the process in /proc/PID/cgroup
+Date: Sat, 12 Dec 2026 01:37:26 -1000
+Message-ID: <20261212113726.2771882-1-tj@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212013028.2105011-11-tj@kernel.org>
+References: <20261212013028.2105011-11-tj@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,183 +65,156 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-kbuild@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-modules@vger.kernel.org
-Cc: Aaron Tomlin <atomlin@atomlin.com>, Alexei Starovoitov <ast@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiri Olsa <jolsa@kernel.org>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Omar Sandoval <osandov@osandov.com>,
- Petr Pavlu <petr.pavlu@suse.com>, Sami Tolvanen <samitolvanen@google.com>,
- Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>
-References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
- <DNIAZTT95UD4.1J6ULN184XUFE@gmail.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <DNIAZTT95UD4.1J6ULN184XUFE@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 11:48 PM, Alexei Starovoitov wrote:
-> On Fri Dec 11, 2026 at 10:46 AM PST, Stephen Brennan wrote:
->> The ".inline" BTF may soon contain more data than just inline function
->> call sites. To reflect this, adjust the component naming to use "extra"
->> rather than "inline". This means:
->>
->>  * The ELF section becomes .BTF.extra
->>  * The kernel module name becomes btf_vmlinux_extra
->>  * The sysfs file suffix becomes .extra
->>  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
->>
+/proc/PID/cgroup shows the cgroups of the thread group leader. On the
+default hierarchy, that is not always the cgroup which the process is in and
+cgroup.procs lists it in.
 
-Thanks for doing this Stephen!
+- When a process is migrated after its leader started exiting, the leader,
+  exiting or already a zombie, stays in the old cgroup. cgroup.procs now
+  lists the process in the cgroup it was migrated to while /proc/PID/cgroup
+  keeps showing the one it left.
 
->> In addition to these global renames, adjust local variable names and
->> comments to refer to "extra" BTF rather than "inline" where appropriate.
->> There are no intended changes to the BTF itself. This is just a rename.
->>
->> Note that the config name is changed without a transitional step to
->> migrate old configurations. Users who built a config on the old
->> BTF_INLINE name will need to update it.
->>
->> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
->> ---
->>
->> Hi Alexei, Andri, Alan,
->>
->> Although the discussion on the BTF global variable approach [1] is
->> ongoing, it seems like there is concensus that .BTF.inline should have a
->> more broad name like ".BTF.extras", and that this should happen soon --
->> before tools begin consuming it. This patch does that rename.
->>
->> It is based on Linus's master (applies on bpf tree master as well), as
->> my understanding is that we'd want the rename to occur before v7.4 is
->> released. It does unfortunately conflict with commit 6a82d647cfdd9
->> ("resolve_btfids: Exclude the code of kernel/bpf and of the JIT")
->> currently in bpf-next. Thankfully the conflict is minor, just context
->> lines changing.
->>
->> I've compile tested y/m/n on Fedora-based configs, booted all of them,
->> and am working on running BPF selftests now.
->>
->> [1]: https://lore.kernel.org/bpf/20261208010400.2462647-1-stephen.s.brennan@oracle.com/
->>
->> Stephen
->>
->>  .gitignore                                    |   2 +-
->>  Makefile                                      |   2 +-
->>  include/asm-generic/vmlinux.lds.h             |  26 +--
->>  include/linux/btf.h                           |   2 +-
->>  include/linux/module.h                        |   6 +-
->>  kernel/bpf/Makefile                           |   2 +-
->>  kernel/bpf/btf.c                              | 174 +++++++++---------
->>  kernel/bpf/btf_vmlinux_extra.c                |  29 +++
->>  kernel/bpf/btf_vmlinux_inline.c               |  29 ---
->>  kernel/module/main.c                          |  10 +-
->>  lib/Kconfig.debug                             |  14 +-
->>  scripts/Makefile.btf                          |  10 +-
->>  scripts/gen-btf.sh                            |  36 ++--
->>  scripts/link-vmlinux.sh                       |   4 +-
->>  scripts/package/kernel.spec                   |   4 +-
->>  tools/bpf/resolve_btfids/btf_colors.c         |  22 +--
->>  tools/bpf/resolve_btfids/btf_colors.h         |   2 +-
->>  tools/bpf/resolve_btfids/main.c               |  38 ++--
->>  tools/testing/selftests/bpf/config            |   2 +-
->>  .../selftests/bpf/prog_tests/btf_inline.c     |   2 +-
->>  .../selftests/bpf/prog_tests/btf_sysfs.c      |   2 +-
->>  21 files changed, 209 insertions(+), 209 deletions(-)
-> 
-> This is huge. All that is not necessary to do in bpf tree.
-> 
->> diff --git a/.gitignore b/.gitignore
->> index f3efefe2db77a..0f76aae80596e 100644
->> --- a/.gitignore
->> +++ b/.gitignore
->> @@ -73,7 +73,7 @@ modules.order
->>  /vmlinux.symvers
->>  /vmlinux.thinlto-index
->>  /vmlinux.unstripped
->> -/vmlinux.BTF.inline
->> +/vmlinux.BTF.extra
->>  /vmlinux-gdb.py
->>  /vmlinuz
->>  /System.map
->> diff --git a/Makefile b/Makefile
->> index f60562fdd64b3..50653a3655bd9 100644
->> --- a/Makefile
->> +++ b/Makefile
->> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
->>  CLEAN_FILES += vmlinux.symvers modules-only.symvers \
->>  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
->>  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
->> -	       vmlinux.BTF.inline \
->> +	       vmlinux.BTF.extra \
-> 
-> this can stay.
-> 
->> -#ifdef CONFIG_DEBUG_INFO_BTF_INLINE
->> -#define BTF_INLINE							\
->> +#ifdef CONFIG_DEBUG_INFO_BTF_EXTRA
-> 
-> rename can be done in bpf-next.
-> 
->> -	vmlinux_inline_attr = sysfs_btf_add("vmlinux.inline", NULL,
->> -					    vmlinux_inline_link->btf_size, true,
->> -					    vmlinux_inline_link->module_name);
->> -	if (IS_ERR(vmlinux_inline_attr)) {
->> -		pr_warn("failed to register vmlinux inline BTF in sysfs: %ld\n",
->> -			PTR_ERR(vmlinux_inline_attr));
->> -		vmlinux_inline_attr = NULL;
->> +	vmlinux_extra_attr = sysfs_btf_add("vmlinux.extra", NULL,
-> 
-> only this one is needed.
-> 
->> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_inline.c b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
->> index e630e5f0f5fa5..aa274fe3a7dcb 100644
->> --- a/tools/testing/selftests/bpf/prog_tests/btf_inline.c
->> +++ b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
->> @@ -6,7 +6,7 @@
->>  #include <bpf/libbpf.h>
->>  
->>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
->> -#define BTF_INLINE_SUFFIX	".inline"
->> +#define BTF_INLINE_SUFFIX	".extra"
->>  
->>  /*
->>   * For a specific inline site, verify we have the right function,
->> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
->> index 3fde8598189f4..76834fa31e188 100644
->> --- a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
->> +++ b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
->> @@ -11,7 +11,7 @@
->>  #include <unistd.h>
->>  
->>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
->> -#define BTF_INLINE_SUFFIX	".inline"
->> +#define BTF_INLINE_SUFFIX	".extra"
-> 
-> and selftest changes.
-> 
-> pw-bot: cr
+- In a threaded subtree, the process is in the thread root while the leader
+  can be in any cgroup of the subtree.
 
-I think we should rename the ELF sections to .BTF.extra too as in Stephen's
-patch; it is likely tools will want to read a .BTF.extra section in modules/vmlinux
-files at some point so keeping name consistent there too has value IMO. So concretely
-that would require the vmlinux.lds.h change, the kernel/module/main.c change, the
-kernel.spec change preserving the section and the few related changes in gen-btf.sh.
+Show the cgroups which the process belongs to. /proc/PID/task/TID/cgroup
+keeps showing the cgroups of the task, the leader's included. Nothing
+changes for a process with a live leader outside of threaded subtrees.
+Document it.
 
-I reviewed/tested the original patch, so feel free to add
+The same applies on cgroup1 hierarchies, where it only matters for a process
+whose threads were moved to different cgroups one by one.
 
-Reviewed-by: Alan Maguire <almagui@kernel.org>
-Tested-by: Alan Maguire <almagui@kernel.org>
+/proc/TID/cgroup of a thread which isn't the leader keeps showing the
+cgroups of that thread.
+
+v2: Show the cgroups of the thread for /proc/TID/cgroup of a non-leader.
+
+Signed-off-by: Tejun Heo <tj@kernel.org>
+---
+ Documentation/admin-guide/cgroup-v2.rst |  4 +++
+ fs/proc/base.c                          |  2 +-
+ include/linux/cgroup.h                  |  2 ++
+ kernel/cgroup/cgroup.c                  | 37 +++++++++++++++++++++----
+ 4 files changed, 38 insertions(+), 7 deletions(-)
+
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 0c4f50e19aed..58d5593329c7 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -401,6 +401,10 @@ and the writer needs write access to "cgroup.procs" of the threaded
+ domain cgroup. Threads can be moved inside a delegated part of a
+ threaded subtree through "cgroup.threads".
+ 
++Likewise, "/proc/$PID/cgroup" shows the threaded domain cgroup for a
++process in a threaded subtree. "/proc/$PID/task/$TID/cgroup" shows the
++cgroup which each of its threads is in.
++
+ Only threaded controllers can be enabled in a threaded subtree.  When
+ a threaded controller is enabled inside a threaded subtree, it only
+ accounts for and controls resource consumptions associated with the
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index c9aebee0a338..4eb5c703a667 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -3705,7 +3705,7 @@ static const struct pid_entry tid_base_stuff[] = {
+ 	ONE("cpuset",    S_IRUGO, proc_cpuset_show),
+ #endif
+ #ifdef CONFIG_CGROUPS
+-	ONE("cgroup",  S_IRUGO, proc_cgroup_show),
++	ONE("cgroup",  S_IRUGO, proc_task_cgroup_show),
+ #endif
+ #ifdef CONFIG_PROC_CPU_RESCTRL
+ 	ONE("cpu_resctrl_groups", S_IRUGO, proc_resctrl_show),
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index 9ee92daf6c9f..e6c15e904bd9 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -200,6 +200,8 @@ void cgroup_file_show(struct cgroup_file *cfile, bool show);
+ int cgroupstats_build(struct cgroupstats *stats, struct dentry *dentry);
+ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 		     struct pid *pid, struct task_struct *tsk);
++int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++			  struct task_struct *tsk);
+ 
+ void cgroup_fork(struct task_struct *p);
+ extern int cgroup_can_fork(struct task_struct *p,
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index b17fd0dd13dd..2ff432cf4e4a 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -7188,16 +7188,16 @@ struct cgroup *cgroup_get_from_id(u64 id)
+ EXPORT_SYMBOL_GPL(cgroup_get_from_id);
+ 
+ /*
+- * proc_cgroup_show()
+- *  - Print task's cgroup paths into seq_file, one line for each hierarchy
+- *  - Used for /proc/<pid>/cgroup.
++ * Print the cgroup paths of @tsk into @m, one line for each hierarchy. If
++ * @proc, show the cgroups which the process of @tsk belongs to instead of
++ * @tsk's own.
+  */
+-int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+-		     struct pid *pid, struct task_struct *tsk)
++static int __proc_cgroup_show(struct seq_file *m, struct task_struct *tsk, bool proc)
+ {
+ 	char *buf;
+ 	int retval;
+ 	struct cgroup_root *root;
++	struct css_set *cset;
+ 
+ 	retval = -ENOMEM;
+ 	buf = kmalloc(PATH_MAX, GFP_KERNEL);
+@@ -7207,6 +7207,8 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 	rcu_read_lock();
+ 	spin_lock_irq(&css_set_lock);
+ 
++	cset = proc ? signal_css_set(tsk->signal) : task_css_set(tsk);
++
+ 	for_each_root(root) {
+ 		struct cgroup_subsys *ss;
+ 		struct cgroup *cgrp;
+@@ -7215,7 +7217,7 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 		if (root == &cgrp_dfl_root && !READ_ONCE(cgrp_dfl_visible))
+ 			continue;
+ 
+-		cgrp = task_cgroup_from_root(tsk, root);
++		cgrp = cset_cgroup_from_root(cset, root);
+ 		/* The root has already been unmounted. */
+ 		if (!cgrp)
+ 			continue;
+@@ -7267,6 +7269,29 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 	return retval;
+ }
+ 
++/*
++ * /proc/PID/cgroup shows the cgroups which the process belongs to, see
++ * signal_css_set(). On the default hierarchy, that is the cgroup whose
++ * "cgroup.procs" lists it. It differs from the leader's own cgroup in a
++ * threaded subtree, where the process is in the thread root, and when the
++ * leader, exiting or already a zombie, was left behind by a migration.
++ *
++ * The file can also be opened with the ID of a thread which isn't the leader,
++ * and then shows the cgroups of that thread.
++ */
++int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++		     struct task_struct *tsk)
++{
++	return __proc_cgroup_show(m, tsk, thread_group_leader(tsk));
++}
++
++/* /proc/PID/task/TID/cgroup shows the cgroups of the task */
++int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++			  struct task_struct *tsk)
++{
++	return __proc_cgroup_show(m, tsk, false);
++}
++
+ /**
+  * cgroup_fork - initialize cgroup related fields during copy_process()
+  * @child: pointer to task_struct of forking parent process.
+-- 
+2.56.1
+
