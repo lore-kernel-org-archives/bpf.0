@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039041;
-	b=sEdhihkR7mE7SWRQpzbQJ2y+e/grrzQYOxQHT6qM0HLeCzupBr4ps9Y/itjV2im/ZLfE
-	 Ox0qQkVdf3YluGLdE2MCyAYzM9Fw0gZ8tyPB8b1oHWSOXWt8dvcsA99lhhm9fG9apbm+T
-	 Py/t99VC16camZbBc7agS4gU4jGTheN+mJWalNskYua7KuLJIQXpvnwiwFSd9mhkrCuCW
-	 +VyTYnsyPtdD0ETqFoqiN9GHlrVIdlDcABfnFHt52T1uR1ceAWek1dspLUJpVsvFZ+W54
-	 lDx81kogxSrXFI+IL1xEyS+NxM2tO5Mx6qqCCO/33os1LmcN8+/8upqebXkwNjeOhLw==
+	t=1797039042;
+	b=Hqw+xUGOQajupN6rGZAvwolHY1SAg1ZyJ/dBkfMwVljLygfymP0BindKmQWkH26I+3J1
+	 7ei/kO34pggdFt5aRkd24Vcte05OKLj8qCtxL/3IoBFj5Gu3L11J9gRdkggtwrFkc1Lmq
+	 pSTyCwqQpBN58YB/81q6NmLEs4alQfLAp6k47jUjqrIY6cdgulI31oOTVAR1uolF6zz2M
+	 tU/VPYY2eKHFA4Jk4CSJ8nhq0VVwI4sTR2zdTeCbYfI3QFWlHQxkXsGKiU0BHqpI3NIol
+	 aiinvWs4U5TJZLNinRBXFv7rM/2Nlfhvlah9E+lpngOBYkBZK53f/78lCXzNu4gmrJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039042;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ImDOmUXHi29scdmtVb9AqPoQXsanU3Cl6hDW2Yt4mXU=;
-	b=5Hvus5pId/YM8Bh3lmRJDgYFoDbpORqPNenj4FFdTmL0QMl5hRINHfsotyULGt1XtGBG
-	 Bdwv8hW51+S7jt/YoB8kFIjF8Id5c1kJjVxnTJmgo8pV1wUMiwxbxYsyWDgditDwEJbxH
-	 +YwcqbRXQsCis+woMLhzWuXAB+LAOrfsGYwO2sTFGEBXXxPyQnveDU5DTZpn0habuuL/d
-	 f5IndhM4Vk6qBuRvX9Z4OmtTf+EOJxKvIB3EHFQiwL7xdM8x+9rkF1AWlnmb6gmzFks/N
-	 s7E/zdAkOsg6nOBywWCQ31kbHVdjHeQG/Vb3JFKv9bcRcsw9MnZPXhwVhKML7R+imSg==
+	bh=Ru4x2bCwR7iFZNF/Bzj6QB6BpqKr/iHwKXUPXujI/5g=;
+	b=0ZwDG2ViRoBwK0eTNQ7xv+iPDzhFG5h5p2r1kll86TwjoHCzVKEb4A94jQnJ3d25LzOL
+	 VTW5iapxfHFab0d1I+sX4ZbA/jDzHzXNSxb1Tk+DCero7AQllvTci3Hmq4QchFveo6zuQ
+	 WZKB/Wd6GDRe9S10zHspoS3eCXd4fwzrg8SJi6P/ErQcptgIWpGjTNfHC7MM75c8n4+Fv
+	 RWcYQaq/QwufBBs3v64gL3bHjS35L5k81LfdkP01zoEOpmewd5DF+EKJNxhZG3In6I/sf
+	 WauItAZ2AnAeIvMIt+fayNQhtLP9PYkdBbkYCWETUS31LOyptNV+Q+fPtg/HLhBcj+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7LJaclp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4gwLEMx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFF3606A690;
-	Sat, 12 Dec 2026 01:30:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6BD60A260E;
+	Sat, 12 Dec 2026 01:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7LJaclp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9054F1F01801;
-	Sat, 12 Dec 2026 01:30:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f4gwLEMx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E2A51F01576;
+	Sat, 12 Dec 2026 01:30:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039040;
-	bh=ImDOmUXHi29scdmtVb9AqPoQXsanU3Cl6hDW2Yt4mXU=;
+	s=k20260515; t=1797039041;
+	bh=Ru4x2bCwR7iFZNF/Bzj6QB6BpqKr/iHwKXUPXujI/5g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z7LJaclp7v6eFI2VV90XGLXEAfufPJzge2qCgBajcKAN+zkGxwRhIfbcOU3mH5mix
-	 IfC8v94wxwJ2t3ivUVwlnf355gIu4RlL7KgfbMpRhYaODE+ih6SIvtSqDCC1WVT+Fn
-	 sJow+Idm+LSSdSYWVixon/xT3guJjHVs3/e1+AbOKcbi7PC48A1d5BlvmcjK8Mq2IU
-	 35Xhf5aWSB2cTxyfCDoE1xGLREpz2DnDP9G3mEozdAWREYwwvqlbckoEB1PG4gmYUZ
-	 YoYC+Gm0N1noK2/miKCcsoyb98Ki/rfYxsQBEGguZxR+hGES0nykp7+v1hsrczimBC
-	 xkls+tjbrYFvQ==
+	b=f4gwLEMxzx6aUttGeTPMMzwb0//1+EtUF/uasRkLoJ/zr1Wpy0oFykORka4oTrPPZ
+	 mi2p4mRxTr0jpnbnfw/+CHFARe5MBs71kN2ChwDWggEvHrYZe54VVGOFkB8Q92qWn0
+	 sQVJC1B9U946nfZUPITc2WO557eWxCWjNQaUw+Qt8D4FH30dBQxyUYaKX/4vxDnuxB
+	 3InxsZwzbTl4NGAzqcZzv9utSORm2fLk29kEOmZUsIWG+ZjGNopVellMpwqj7oqIHi
+	 gYxk/Kx1yO/x5OEw9737bxtJaDDV5vi8wxjVsczjXw8UOwyBIqIlOxBE2jh5dEh/vZ
+	 gPAb2OO/3gf0A==
 From: Tejun Heo <tj@kernel.org>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
@@ -50,14 +50,15 @@ Cc: cgroups@vger.kernel.org,
 	Oleg Nesterov <oleg@redhat.com>,
 	Zhan Xusheng <zhanxusheng@xiaomi.com>,
 	Tejun Heo <tj@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: [PATCH 11/13] mm/memcontrol: Walk processes with css_proc_iter in OOM scans
-Date: Fri, 11 Dec 2026 15:30:26 -1000
-Message-ID: <20261212013028.2105011-12-tj@kernel.org>
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Chuyi Zhou <zhouchuyi@bytedance.com>
+Subject: [PATCH 12/13] bpf: Add the css_proc iterator and drop CSS_TASK_ITER_PROCS from css_task
+Date: Fri, 11 Dec 2026 15:30:27 -1000
+Message-ID: <20261212013028.2105011-13-tj@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
 References: <20261212013028.2105011-1-tj@kernel.org>
@@ -72,108 +73,421 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mem_cgroup_scan_tasks() walks the leaders in a memcg. A process whose leader
-was left behind exiting by a migration is found in the memcg it left and not
-in the one its threads are in. An OOM in the new memcg doesn't see it, and
-one in the old memcg can pick it.
+A walk of a css's tasks with CSS_TASK_ITER_PROCS returns the thread group
+leaders in it, and that is how cgroup.procs and the memcg OOM killer listed
+processes. It is wrong for a process which is migrated while its leader is
+exiting. The leader is left behind, so the process is found in the old
+cgroup and not where its threads run.
 
-Walk the processes that belong to the memcg with css_proc_iter, and hand
-each one's leader to the callback as before. The memcg an OOM victim's
-process belongs to can differ from the victim's own if the victim is an
-exited leader, so look up memory.oom.group and report task_memcg through the
-process's css.
+cgroup now tracks which css_set a process belongs to through its
+signal_struct, and the kernel users walk processes with css_proc_iter.
+CSS_TASK_ITER_PROCS is going away, and the following patch removes it. The
+css_task BPF iterator takes the flag, has the same problem, and is its last
+user. Keeping it would also mean keeping css_set->dying_tasks, which holds
+exited tasks only so that a walk can find a dead leader with live threads.
 
-On cgroup1, the threads of a process can be moved to different memcgs one by
-one. The scans found such a process in its leader's memcg and now find it in
-the memcg of the thread which was moved last. Neither is right for a process
-which is spread over memcgs, and the memory is charged to the memcg of
-mm->owner either way.
+Add the css_proc open-coded iterator on top of css_proc_iter. It yields the
+signal_struct of each process, as the leader may be gone, and
+bpf_task_from_signal() returns the leader of one if it is still there. The
+iterator takes css_set_lock like css_task does and is allowed in the same
+program types.
+
+The css_task iterator no longer takes any flags. bpf_for_each() ignores a
+failing constructor, so a loop which passes CSS_TASK_ITER_PROCS would
+silently run zero times if the flag were only rejected at run time. Have the
+verifier reject it so that such a program fails to load with a message which
+points to css_proc. The selftests are the only users in the tree and are
+converted.
 
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Zhan Xusheng <zhanxusheng@xiaomi.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Alexei Starovoitov <ast@kernel.org>
+Cc: Daniel Borkmann <daniel@iogearbox.net>
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Eduard Zingerman <eddyz87@gmail.com>
+Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Chuyi Zhou <zhouchuyi@bytedance.com>
 ---
- mm/memcontrol.c | 32 ++++++++++++++++++++------------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ kernel/bpf/helpers.c                          | 22 +++++++
+ kernel/bpf/task_iter.c                        | 58 ++++++++++++++++---
+ kernel/bpf/verifier.c                         | 35 ++++++++---
+ .../testing/selftests/bpf/bpf_experimental.h  |  7 +++
+ .../selftests/bpf/progs/iters_css_task.c      | 41 ++++++++-----
+ .../selftests/bpf/progs/iters_task_failure.c  | 22 ++++++-
+ 6 files changed, 157 insertions(+), 28 deletions(-)
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index a05d9a8baa1b..f510c8b0b97a 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -1429,13 +1429,13 @@ static void invalidate_reclaim_iterators(struct mem_cgroup *dead_memcg)
- /**
-  * mem_cgroup_scan_tasks - iterate over tasks of a memory cgroup hierarchy
-  * @memcg: hierarchy root
-- * @fn: function to call for each task
-+ * @fn: function to call for the leader of each process
-  * @arg: argument passed to @fn
-  *
-- * This function iterates over tasks attached to @memcg or to any of its
-- * descendants and calls @fn for each task. If @fn returns a non-zero
-- * value, the function breaks the iteration loop. Otherwise, it will iterate
-- * over all tasks and return 0.
-+ * This function iterates over the processes which belong to @memcg or to any of
-+ * its descendants and calls @fn for the leader of each. If @fn returns a
-+ * non-zero value, the function breaks the iteration loop. Otherwise, it will
-+ * iterate over all processes and return 0.
-  *
-  * This function must not be called for the root memory cgroup.
-  */
-@@ -1448,16 +1448,21 @@ void mem_cgroup_scan_tasks(struct mem_cgroup *memcg,
- 	BUG_ON(mem_cgroup_is_root(memcg));
- 
- 	for_each_mem_cgroup_tree(iter, memcg) {
--		struct css_task_iter it;
-+		struct css_proc_iter it;
-+		struct signal_struct *sig;
- 		struct task_struct *task;
- 
--		css_task_iter_start(&iter->css, CSS_TASK_ITER_PROCS, &it);
--		while (!ret && (task = css_task_iter_next(&it))) {
--			ret = fn(task, arg);
-+		css_proc_iter_start(&iter->css, 0, &it);
-+		while (!ret && (sig = css_proc_iter_next(&it))) {
-+			task = signal_get_leader(sig);
-+			if (task) {
-+				ret = fn(task, arg);
-+				put_task_struct(task);
-+			}
- 			/* Avoid potential softlockup warning */
- 			cond_resched();
- 		}
--		css_task_iter_end(&it);
-+		css_proc_iter_end(&it);
- 		if (ret) {
- 			mem_cgroup_iter_break(memcg, iter);
- 			break;
-@@ -1842,8 +1847,10 @@ void mem_cgroup_print_oom_context(const struct mem_cgroup *memcg,
- 	} else
- 		pr_cont(",global_oom");
- 	if (p) {
-+		struct css_set *cset = signal_css_set(p->signal);
-+
- 		pr_cont(",task_memcg=");
--		pr_cont_cgroup_path(task_cgroup(p, memory_cgrp_id));
-+		pr_cont_cgroup_path(cset->subsys[memory_cgrp_id]->cgroup);
- 	}
- 	rcu_read_unlock();
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index 58e357302850..adcb2ce17ab4 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -3065,6 +3065,24 @@ __bpf_kfunc struct task_struct *bpf_task_from_vpid(s32 vpid)
+ 	return p;
  }
-@@ -2023,7 +2030,8 @@ struct mem_cgroup *mem_cgroup_get_oom_group(struct task_struct *victim,
  
- 	rcu_read_lock();
++/**
++ * bpf_task_from_signal - Find the leader task of the process which a
++ * signal_struct represents. If a task is returned, it must either be stored in
++ * a map, or released with bpf_task_release().
++ * @sig: The signal_struct of the process.
++ */
++__bpf_kfunc struct task_struct *bpf_task_from_signal(struct signal_struct *sig)
++{
++	struct task_struct *p;
++
++	guard(rcu)();
++	p = pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
++	if (p)
++		p = bpf_task_acquire(p);
++
++	return p;
++}
++
+ /**
+  * bpf_dynptr_slice() - Obtain a read-only pointer to the dynptr data.
+  * @p: The dynptr whose data slice to retrieve
+@@ -5120,6 +5138,7 @@ BTF_ID_FLAGS(func, bpf_task_get_cgroup1, KF_ACQUIRE | KF_RCU | KF_RET_NULL)
+ #endif
+ BTF_ID_FLAGS(func, bpf_task_from_pid, KF_ACQUIRE | KF_RET_NULL)
+ BTF_ID_FLAGS(func, bpf_task_from_vpid, KF_ACQUIRE | KF_RET_NULL)
++BTF_ID_FLAGS(func, bpf_task_from_signal, KF_ACQUIRE | KF_RET_NULL)
+ BTF_ID_FLAGS(func, bpf_throw)
+ #ifdef CONFIG_BPF_EVENTS
+ BTF_ID_FLAGS(func, bpf_send_signal_task)
+@@ -5167,6 +5186,9 @@ BTF_ID_FLAGS(func, bpf_iter_task_vma_destroy, KF_ITER_DESTROY)
+ BTF_ID_FLAGS(func, bpf_iter_css_task_new, KF_ITER_NEW)
+ BTF_ID_FLAGS(func, bpf_iter_css_task_next, KF_ITER_NEXT | KF_RET_NULL)
+ BTF_ID_FLAGS(func, bpf_iter_css_task_destroy, KF_ITER_DESTROY)
++BTF_ID_FLAGS(func, bpf_iter_css_proc_new, KF_ITER_NEW)
++BTF_ID_FLAGS(func, bpf_iter_css_proc_next, KF_ITER_NEXT | KF_RET_NULL)
++BTF_ID_FLAGS(func, bpf_iter_css_proc_destroy, KF_ITER_DESTROY)
+ BTF_ID_FLAGS(func, bpf_iter_css_new, KF_ITER_NEW | KF_RCU_PROTECTED)
+ BTF_ID_FLAGS(func, bpf_iter_css_next, KF_ITER_NEXT | KF_RET_NULL)
+ BTF_ID_FLAGS(func, bpf_iter_css_destroy, KF_ITER_DESTROY)
+diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
+index 2ee7b3b3c10b..e58fc1a424ad 100644
+--- a/kernel/bpf/task_iter.c
++++ b/kernel/bpf/task_iter.c
+@@ -1067,14 +1067,8 @@ __bpf_kfunc int bpf_iter_css_task_new(struct bpf_iter_css_task *it,
+ 	BUILD_BUG_ON(__alignof__(struct bpf_iter_css_task_kern) !=
+ 					__alignof__(struct bpf_iter_css_task));
+ 	kit->css_it = NULL;
+-	switch (flags) {
+-	case CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED:
+-	case CSS_TASK_ITER_PROCS:
+-	case 0:
+-		break;
+-	default:
++	if (flags)
+ 		return -EINVAL;
+-	}
  
--	memcg = mem_cgroup_from_task(victim);
-+	/* @victim's own cgroup is not its process's if it's an exited leader */
-+	memcg = mem_cgroup_from_css(signal_css_set(victim->signal)->subsys[memory_cgrp_id]);
- 	if (mem_cgroup_is_root(memcg))
- 		goto out;
+ 	kit->css_it = bpf_mem_alloc(&bpf_global_ma, sizeof(struct css_task_iter));
+ 	if (!kit->css_it)
+@@ -1104,6 +1098,56 @@ __bpf_kfunc void bpf_iter_css_task_destroy(struct bpf_iter_css_task *it)
  
+ __bpf_kfunc_end_defs();
+ 
++struct bpf_iter_css_proc {
++	__u64 __opaque[1];
++} __attribute__((aligned(8)));
++
++struct bpf_iter_css_proc_kern {
++	struct css_proc_iter *css_it;
++} __attribute__((aligned(8)));
++
++__bpf_kfunc_start_defs();
++
++__bpf_kfunc int bpf_iter_css_proc_new(struct bpf_iter_css_proc *it,
++		struct cgroup_subsys_state *css, unsigned int flags)
++{
++	struct bpf_iter_css_proc_kern *kit = (void *)it;
++
++	BUILD_BUG_ON(sizeof(struct bpf_iter_css_proc_kern) != sizeof(struct bpf_iter_css_proc));
++	BUILD_BUG_ON(__alignof__(struct bpf_iter_css_proc_kern) !=
++					__alignof__(struct bpf_iter_css_proc));
++	kit->css_it = NULL;
++	if (flags & ~CSS_PROC_ITER_WITH_DEAD)
++		return -EINVAL;
++
++	kit->css_it = bpf_mem_alloc(&bpf_global_ma, sizeof(struct css_proc_iter));
++	if (!kit->css_it)
++		return -ENOMEM;
++	css_proc_iter_start(css, flags, kit->css_it);
++	return 0;
++}
++
++__bpf_kfunc struct signal_struct *bpf_iter_css_proc_next(struct bpf_iter_css_proc *it)
++{
++	struct bpf_iter_css_proc_kern *kit = (void *)it;
++
++	if (!kit->css_it)
++		return NULL;
++	return css_proc_iter_next(kit->css_it);
++}
++
++__bpf_kfunc void bpf_iter_css_proc_destroy(struct bpf_iter_css_proc *it)
++{
++	struct bpf_iter_css_proc_kern *kit = (void *)it;
++
++	if (!kit->css_it)
++		return;
++	css_proc_iter_end(kit->css_it);
++	bpf_mem_free(&bpf_global_ma, kit->css_it);
++}
++
++__bpf_kfunc_end_defs();
++
+ #endif /* CONFIG_CGROUPS */
+ 
+ struct bpf_iter_task {
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 26a5ee0708a3..87b50a826784 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -9096,6 +9096,7 @@ static bool is_kfunc_arg_scalar_with_name(const struct btf *btf,
+ static bool is_bpf_cast_to_kern_ctx_kfunc(const struct bpf_call_arg_meta *meta);
+ static bool is_bpf_dynptr_clone_kfunc(const struct bpf_call_arg_meta *meta);
+ static bool is_bpf_iter_css_task_new_kfunc(const struct bpf_call_arg_meta *meta);
++static bool is_bpf_iter_css_proc_new_kfunc(const struct bpf_call_arg_meta *meta);
+ static bool is_kfunc_dynptr_write(struct bpf_call_arg_meta *meta);
+ static bool is_bpf_obj_drop_kfunc(u32 func_id);
+ static bool is_bpf_percpu_obj_drop_kfunc(u32 func_id);
+@@ -9121,7 +9122,8 @@ static int process_kf_arg_ptr_to_rbtree_node(struct bpf_verifier_env *env,
+ 					     struct bpf_reg_state *reg,
+ 					     argno_t argno,
+ 					     struct bpf_call_arg_meta *meta);
+-static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env);
++static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env,
++					  struct bpf_call_arg_meta *meta);
+ 
+ struct bpf_reg_types {
+ 	const enum bpf_reg_type types[10];
+@@ -10179,11 +10181,10 @@ static int check_func_arg(struct bpf_verifier_env *env, u32 arg, u32 slot, u32 p
+ 		break;
+ 	}
+ 	case ARG_PTR_TO_ITER:
+-		if (is_bpf_iter_css_task_new_kfunc(meta) &&
+-		    !check_css_task_iter_allowlist(env)) {
+-			verbose(env, "css_task_iter is only allowed in bpf_lsm, bpf_iter and sleepable progs\n");
++		if ((is_bpf_iter_css_task_new_kfunc(meta) ||
++		     is_bpf_iter_css_proc_new_kfunc(meta)) &&
++		    !check_css_task_iter_allowlist(env, meta))
+ 			return -EINVAL;
+-		}
+ 		err = process_iter_arg(env, reg, arg, argno, insn_idx, meta);
+ 		if (err < 0)
+ 			return err;
+@@ -13667,6 +13668,7 @@ enum special_kfunc_type {
+ 	KF_bpf_preempt_disable,
+ 	KF_bpf_preempt_enable,
+ 	KF_bpf_iter_css_task_new,
++	KF_bpf_iter_css_proc_new,
+ 	KF_bpf_session_cookie,
+ 	KF_bpf_get_kmem_cache,
+ 	KF_bpf_local_irq_save,
+@@ -13747,8 +13749,10 @@ BTF_ID(func, bpf_preempt_disable)
+ BTF_ID(func, bpf_preempt_enable)
+ #ifdef CONFIG_CGROUPS
+ BTF_ID(func, bpf_iter_css_task_new)
++BTF_ID(func, bpf_iter_css_proc_new)
+ #else
+ BTF_ID_UNUSED
++BTF_ID_UNUSED
+ #endif
+ #ifdef CONFIG_BPF_EVENTS
+ BTF_ID(func, bpf_session_cookie)
+@@ -13807,6 +13811,11 @@ static bool is_bpf_iter_css_task_new_kfunc(const struct bpf_call_arg_meta *meta)
+ 	return is_kfunc_call(meta, special_kfunc_list[KF_bpf_iter_css_task_new]);
+ }
+ 
++static bool is_bpf_iter_css_proc_new_kfunc(const struct bpf_call_arg_meta *meta)
++{
++	return is_kfunc_call(meta, special_kfunc_list[KF_bpf_iter_css_proc_new]);
++}
++
+ static bool is_bpf_obj_new_kfunc(u32 func_id)
+ {
+ 	return func_id == special_kfunc_list[KF_bpf_obj_new] ||
+@@ -14884,9 +14893,17 @@ static int process_kf_arg_ptr_to_rbtree_node(struct bpf_verifier_env *env,
+  * Any sleepable progs are also safe since bpf_check_attach_target() enforce
+  * them can only be attached to some specific hook points.
+  */
+-static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
++static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env,
++					  struct bpf_call_arg_meta *meta)
+ {
+ 	enum bpf_prog_type prog_type = resolve_prog_type(env->prog);
++	bool is_task = is_bpf_iter_css_task_new_kfunc(meta);
++
++	/* bpf_for_each() ignores a failing constructor, deny the flags here */
++	if (is_task && !tnum_equals_const(cur_regs(env)[BPF_REG_3].var_off, 0)) {
++		verbose(env, "css_task_iter no longer supports CSS_TASK_ITER_PROCS and CSS_TASK_ITER_THREADED, use css_proc_iter\n");
++		return false;
++	}
+ 
+ 	switch (prog_type) {
+ 	case BPF_PROG_TYPE_LSM:
+@@ -14896,7 +14913,11 @@ static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
+ 			return true;
+ 		fallthrough;
+ 	default:
+-		return in_sleepable(env);
++		if (in_sleepable(env))
++			return true;
++		verbose(env, "%s is only allowed in bpf_lsm, bpf_iter and sleepable progs\n",
++			is_task ? "css_task_iter" : "css_proc_iter");
++		return false;
+ 	}
+ }
+ 
+diff --git a/tools/testing/selftests/bpf/bpf_experimental.h b/tools/testing/selftests/bpf/bpf_experimental.h
+index 2893bf06ff25..3f3536053ca9 100644
+--- a/tools/testing/selftests/bpf/bpf_experimental.h
++++ b/tools/testing/selftests/bpf/bpf_experimental.h
+@@ -336,6 +336,13 @@ extern int bpf_iter_css_task_new(struct bpf_iter_css_task *it,
+ extern struct task_struct *bpf_iter_css_task_next(struct bpf_iter_css_task *it) __weak __ksym;
+ extern void bpf_iter_css_task_destroy(struct bpf_iter_css_task *it) __weak __ksym;
+ 
++struct bpf_iter_css_proc;
++extern int bpf_iter_css_proc_new(struct bpf_iter_css_proc *it,
++		struct cgroup_subsys_state *css, unsigned int flags) __weak __ksym;
++extern struct signal_struct *
++bpf_iter_css_proc_next(struct bpf_iter_css_proc *it) __weak __ksym;
++extern void bpf_iter_css_proc_destroy(struct bpf_iter_css_proc *it) __weak __ksym;
++
+ struct bpf_iter_task;
+ extern int bpf_iter_task_new(struct bpf_iter_task *it,
+ 		struct task_struct *task, unsigned int flags) __weak __ksym;
+diff --git a/tools/testing/selftests/bpf/progs/iters_css_task.c b/tools/testing/selftests/bpf/progs/iters_css_task.c
+index 9ac758649cb8..625304658842 100644
+--- a/tools/testing/selftests/bpf/progs/iters_css_task.c
++++ b/tools/testing/selftests/bpf/progs/iters_css_task.c
+@@ -13,18 +13,38 @@ char _license[] SEC("license") = "GPL";
+ struct cgroup *bpf_cgroup_acquire(struct cgroup *p) __ksym;
+ struct cgroup *bpf_cgroup_from_id(u64 cgid) __ksym;
+ void bpf_cgroup_release(struct cgroup *p) __ksym;
++struct task_struct *bpf_task_from_signal(struct signal_struct *sig) __ksym;
++void bpf_task_release(struct task_struct *p) __ksym;
+ 
+ pid_t target_pid;
+ int css_task_cnt;
+ u64 cg_id;
+ 
++/* count the processes in @css whose leader is target_pid */
++static int count_target_procs(struct cgroup_subsys_state *css)
++{
++	struct signal_struct *sig;
++	struct task_struct *task;
++	int cnt = 0;
++
++	bpf_for_each(css_proc, sig, css, 0) {
++		task = bpf_task_from_signal(sig);
++		if (!task)
++			continue;
++		if (task->pid == target_pid)
++			cnt++;
++		bpf_task_release(task);
++	}
++
++	return cnt;
++}
++
+ SEC("lsm/file_mprotect")
+ int BPF_PROG(iter_css_task_for_each, struct vm_area_struct *vma,
+ 	    unsigned long reqprot, unsigned long prot, int ret)
+ {
+ 	struct task_struct *cur_task = bpf_get_current_task_btf();
+ 	struct cgroup_subsys_state *css;
+-	struct task_struct *task;
+ 	struct cgroup *cgrp;
+ 
+ 	if (cur_task->pid != target_pid)
+@@ -36,11 +56,7 @@ int BPF_PROG(iter_css_task_for_each, struct vm_area_struct *vma,
+ 		return -EPERM;
+ 
+ 	css = &cgrp->self;
+-	css_task_cnt = 0;
+-
+-	bpf_for_each(css_task, task, css, CSS_TASK_ITER_PROCS)
+-		if (task->pid == target_pid)
+-			css_task_cnt++;
++	css_task_cnt = count_target_procs(css);
+ 
+ 	bpf_cgroup_release(cgrp);
+ 
+@@ -58,7 +74,6 @@ int cgroup_id_printer(struct bpf_iter__cgroup *ctx)
+ 	struct seq_file *seq = ctx->meta->seq;
+ 	struct cgroup *cgrp = ctx->cgroup;
+ 	struct cgroup_subsys_state *css;
+-	struct task_struct *task;
+ 
+ 	/* epilogue */
+ 	if (cgrp == NULL) {
+@@ -73,11 +88,7 @@ int cgroup_id_printer(struct bpf_iter__cgroup *ctx)
+ 	BPF_SEQ_PRINTF(seq, "%8llu\n", cgroup_id(cgrp));
+ 
+ 	css = &cgrp->self;
+-	css_task_cnt = 0;
+-	bpf_for_each(css_task, task, css, CSS_TASK_ITER_PROCS) {
+-		if (task->pid == target_pid)
+-			css_task_cnt++;
+-	}
++	css_task_cnt = count_target_procs(css);
+ 
+ 	return 0;
+ }
+@@ -88,13 +99,17 @@ int BPF_PROG(iter_css_task_for_each_sleep)
+ 	u64 cgrp_id = bpf_get_current_cgroup_id();
+ 	struct cgroup *cgrp = bpf_cgroup_from_id(cgrp_id);
+ 	struct cgroup_subsys_state *css;
++	struct signal_struct *sig;
+ 	struct task_struct *task;
+ 
+ 	if (cgrp == NULL)
+ 		return 0;
+ 	css = &cgrp->self;
+ 
+-	bpf_for_each(css_task, task, css, CSS_TASK_ITER_PROCS) {
++	bpf_for_each(css_task, task, css, 0) {
++
++	}
++	bpf_for_each(css_proc, sig, css, 0) {
+ 
+ 	}
+ 	bpf_cgroup_release(cgrp);
+diff --git a/tools/testing/selftests/bpf/progs/iters_task_failure.c b/tools/testing/selftests/bpf/progs/iters_task_failure.c
+index 566a1d3dffea..bdbea5e91cd3 100644
+--- a/tools/testing/selftests/bpf/progs/iters_task_failure.c
++++ b/tools/testing/selftests/bpf/progs/iters_task_failure.c
+@@ -143,7 +143,27 @@ int BPF_PROG(iter_css_task_for_each)
+ 		return 0;
+ 	css = &cgrp->self;
+ 
+-	bpf_for_each(css_task, task, css, CSS_TASK_ITER_PROCS) {
++	bpf_for_each(css_task, task, css, 0) {
++
++	}
++	bpf_cgroup_release(cgrp);
++	return 0;
++}
++
++SEC("?fentry/" SYS_PREFIX "sys_getpgid")
++__failure __msg("css_proc_iter is only allowed in bpf_lsm, bpf_iter and sleepable progs")
++int BPF_PROG(iter_css_proc_for_each)
++{
++	u64 cg_id = bpf_get_current_cgroup_id();
++	struct cgroup *cgrp = bpf_cgroup_from_id(cg_id);
++	struct cgroup_subsys_state *css;
++	struct signal_struct *sig;
++
++	if (cgrp == NULL)
++		return 0;
++	css = &cgrp->self;
++
++	bpf_for_each(css_proc, sig, css, 0) {
+ 
+ 	}
+ 	bpf_cgroup_release(cgrp);
 -- 
 2.56.1
 
