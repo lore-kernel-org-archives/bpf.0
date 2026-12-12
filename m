@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797084428;
-	b=RRxvX3I77MpabE/5FSGFwa77+Y5HTfzThdTSPSfhL6ln/8Zm3uUOxhvvtP1X/yx4RUor
-	 WBJ32PA/92pbl/hXdYdRXDEq0AAffleupOu9kqtnszBRYNvwwHgshZDXIJzwFwFhNu5c/
-	 RBlvqskRr1F+tSlbwMkrw/B/gAU26XC2CtgYzgND2Q7MHcXin6oFWwvUXn0PDrxQWUkXB
-	 +8+lgADVITDmhbABVS/rWuzMlhZJwoBqlpK5QONEUf8oRD/hEpkXQgr4LR0x4dHyu6Ieg
-	 T6gf+1OLzxY/phTPYaw+TYT8q2m2ME/Coih2rgywsNJfmhkhdkwsj3Dwnjn84Hhp4xw==
+	b=J5LCfsX/tc0XO2dE+sg0rjvB6FSPC1zdGUu8EiD81Ncc+reVGAGGa3AWOYm8oGxe/xf2
+	 AZiukkPwhxqYraTrssXpwFdjuBnl8nlkEOvEm3q/AkeK85muucMjB1Mize/hSq++3GmR2
+	 fBegwwwgmiORLCGm5Ai20J/Fz5m6gEiNORHq2UtUqLfpTi472+NnB7EvbJepU1xvm3m+L
+	 m1FpRgTID4ngP5BA5axq/RNB9EgZUmnHkHTpcGTsxbhr+ls+696NDd2TCOxm5p1HYMXOA
+	 hjyn7AQ7wFk2yzuhzDzEs9LPRo6qY18KbYq2Mhx2R4bDmvvxbANWEth7ZycLLF1yLHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797084428;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vafonTT8hpdqRT89RJChyCAoqx80v6X3tD91HidICac=;
-	b=u+XHZ67pxor1tle3g4bHzEgV3ZhOQC7eVCTYeI4l6e26GIxwaYzChAF9AQAj7lxHt4jm
-	 xopFSFYXTEQ8qaX0k2sSSkCyYdiwchgABpAq49hAx35/jCVzYv9ERi4Fy7oqNiaLOYFgD
-	 RLFRx13Fg3NAma/dl2mZBX+Lvk6ilWGBDs32z8ulvov1YRgyb1Gf7GRdDAcOE3W745HB7
-	 o7mguFesNqqj9nykWv2v9gM9npn49gwI2/7rsu/+QvXjzyW6186cg/fZlfcN+9O/6f1yj
-	 KCQPo5NdVclCqI+Xvxra0tuFe3VtjKdPe96PuTEjYxTNUVOaN7FjdpuVits8dAbtp6Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AUhp0EzvJFAqITzKcTxBaRu62E7gsoflPhWsXpqbBm8=;
+	b=RF0BLeWQ1W96k5qR4+c94fA4SsUmOIjK9xaAJKDCBJMGNGMEScvEzqG9P/37cQ5ScIGh
+	 B32UbMERfx3jF8aPpKwd+N2usSGs26ERi2P1hz6XjvRW/0W8vGBOJbAH0/Rvin7tnI1Y6
+	 ZLwh+eber0/+dnYVGwwc8a5+6uMoWBdiHPvNBc3RCw7vAcMhAhR7rs8w031tJvSbuykhR
+	 liUpxgYMbl1JHCveIQOJ0SvEqVDhHkGCnGdJfk3lyvnCZdmWmbC8cCS5APAOzERz8hh8H
+	 KHQ02dCg2xIwm6dTDzrvAUBwg5e2RTW1jSsrzIRCxHc1VIkz0TzwSpHOtG8vIOJwS7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=XQQFZiF3;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85AA1606A329;
-	Sat, 12 Dec 2026 14:07:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85AA1606A329
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=TVKfhTti;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47510606A327;
+	Sat, 12 Dec 2026 14:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47510606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=XQQFZiF3
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=TVKfhTti
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=XQQFZiF3ujOjgKBmPk+OGmkACJTbL/x/xcuMdMjvXYkh8RfRVFn204TEID4iquQvIlSbZsgVslH53
-	 WxJKf1MQHyAtWSWSDwvrsftwPKkycveW/QrRMic/a6qGq6SDK27Bqwr5migbqgCvjRgVsFRcFjRiah
-	 ibKbCHAr88x7EEWU=
+	b=TVKfhTti7aKUHyzidVKNuDVbk8cJjzUQ3SrEHNQIYdBxooRjslPkCmZ/zC8/zyOMBuuzhS0DJNj60
+	 kRfqa2q1rHjD5AdIwXjzie7CZUKPxekwYS0GACXlaIzIuf7MDd6v/bag7mpWnUOV7hqr/b9paQPMLM
+	 eoQBd+asiMptkWEE=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b1d5500e24-8e16b;
-	Sat, 12 Dec 2026 22:06:56 +0800 (CST)
-X-RM-TRANSID:2ee46b1d5500e24-8e16b
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b1d5502b29-ee90c;
+	Sat, 12 Dec 2026 22:06:58 +0800 (CST)
+X-RM-TRANSID:2ee76b1d5502b29-ee90c
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1d54f1c17-de72e;
-	Sat, 12 Dec 2026 22:06:56 +0800 (CST)
-X-RM-TRANSID:2ee96b1d54f1c17-de72e
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1d54f1c17-de735;
+	Sat, 12 Dec 2026 22:06:58 +0800 (CST)
+X-RM-TRANSID:2ee96b1d54f1c17-de735
 From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 To: netdev@vger.kernel.org
 Cc: "Michael S. Tsirkin" <mst@redhat.com>,
@@ -68,11 +68,10 @@ Cc: "Michael S. Tsirkin" <mst@redhat.com>,
 	Stanislav Fomichev <sdf@fomichev.me>,
 	virtualization@lists.linux.dev,
 	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v2 1/3] virtio_net: restore the MAC address on resume
-Date: Sat, 12 Dec 2026 06:06:39 -0800
-Message-ID: <20261212140643.47640-2-yanhaishuang@cmss.chinamobile.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 3/3] virtio_net: keep the XDP program across suspend
+Date: Sat, 12 Dec 2026 06:06:41 -0800
+Message-ID: <20261212140643.47640-4-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
 References: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
@@ -85,133 +84,123 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suspend resets the device, which puts its MAC address back to the
-default. virtnet_restore() doesn't send the user's address again, so
-the device drops unicast packets for the interface. Since commit
-123470748205 ("virtio_net: atomically disable rx mode work") this shows
-up right after resume; before, QEMU's device stayed promiscuous until
-the next rx mode update and hid it.
+virtnet_freeze() drops the XDP program with the receive queues, and
+virtnet_restore() never installs it again. After resume packets bypass
+the program, so e.g. an XDP_DROP filter stops dropping. Detaching it
+then leaves vi->xdp_enabled set, and "ethtool -K eth0 rx-gro-hw off"
+fails with -EBUSY.
 
-Send the address again before the queues are enabled, using a helper
-split out of virtnet_set_mac_address().
+Keep a reference to the program at freeze and install it on all queues
+before the device is opened at restore. Clear the guest offloads again,
+as the reset turned them back on, and drop the queue references if
+virtnet_open() fails.
 
-Found by code review and reproduced in QEMU: after setting a new MAC
-and an s2idle cycle, unicast ARP requests got no reply. With the fix
-all are answered, also with S3, hibernation and legacy devices with and
-without VIRTIO_NET_F_CTRL_MAC_ADDR. The virtio_net selftest passes.
+Found by code review and reproduced in QEMU. With the fix, XDP_DROP
+still drops and XDP_PASS still sees every packet after resume (s2idle
+on arm64 with 1 and 4 queue pairs, S3 and hibernation on x86), and
+rx-gro-hw can be turned off after detaching.
 
-Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Fixes: f600b6905015 ("virtio_net: Add XDP support")
 Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
- drivers/net/virtio_net.c | 63 +++++++++++++++++++++++-----------------
- 1 file changed, 37 insertions(+), 26 deletions(-)
+ drivers/net/virtio_net.c | 40 ++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 38 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 1cd64f9e12e7..cb336f9cc5b3 100644
+index fea8ce256eed..158a6171b072 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -3667,45 +3667,54 @@ static bool virtnet_send_command(struct virtnet_info *vi, u8 class, u8 cmd,
- 	return virtnet_send_command_reply(vi, class, cmd, out, NULL);
+@@ -401,6 +401,9 @@ struct virtnet_info {
+ 	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
+ 	bool xdp_enabled;
+ 
++	/* XDP program kept across freeze/restore */
++	struct bpf_prog *frozen_xdp_prog;
++
+ 	/* I like... big packets and I cannot lie! */
+ 	bool big_packets;
+ 
+@@ -5806,6 +5809,25 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
  }
  
--static int virtnet_set_mac_address(struct net_device *dev, void *p)
-+static int virtnet_send_mac_address(struct virtnet_info *vi, const u8 *addr)
+ static int init_vqs(struct virtnet_info *vi);
++static int virtnet_clear_guest_offloads(struct virtnet_info *vi);
++static void free_receive_bufs(struct virtnet_info *vi);
++
++static void virtnet_restore_xdp(struct virtnet_info *vi)
++{
++	struct bpf_prog *prog = vi->frozen_xdp_prog;
++	int i;
++
++	if (!prog)
++		return;
++
++	vi->frozen_xdp_prog = NULL;
++	bpf_prog_add(prog, vi->max_queue_pairs - 1);
++	for (i = 0; i < vi->max_queue_pairs; i++)
++		rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
++
++	/* The reset turned the guest offloads back on */
++	virtnet_clear_guest_offloads(vi);
++}
+ 
+ static int virtnet_restore_up(struct virtio_device *vdev)
  {
--	struct virtnet_info *vi = netdev_priv(dev);
- 	struct virtio_device *vdev = vi->vdev;
--	int ret;
--	struct sockaddr *addr;
- 	struct scatterlist sg;
+@@ -5825,12 +5847,13 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	rtnl_lock();
  
--	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
--		return -EOPNOTSUPP;
--
--	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
--	if (!addr)
--		return -ENOMEM;
--
--	ret = eth_prepare_mac_addr_change(dev, addr);
--	if (ret)
--		goto out;
--
- 	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_MAC_ADDR)) {
--		sg_init_one(&sg, addr->sa_data, dev->addr_len);
-+		sg_init_one(&sg, addr, ETH_ALEN);
- 		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
- 					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
- 			dev_warn(&vdev->dev,
- 				 "Failed to set mac address by vq command.\n");
--			ret = -EINVAL;
--			goto out;
-+			return -EINVAL;
+ 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
++	virtnet_restore_xdp(vi);
+ 
+ 	if (netif_running(vi->dev)) {
+ 		err = virtnet_open(vi->dev);
+ 		if (err) {
+ 			rtnl_unlock();
+-			goto err_destroy_pools;
++			goto err_free_bufs;
  		}
- 	} else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
- 		   !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
- 		unsigned int i;
- 
- 		/* Naturally, this has an atomicity problem. */
--		for (i = 0; i < dev->addr_len; i++)
-+		for (i = 0; i < ETH_ALEN; i++)
- 			virtio_cwrite8(vdev,
- 				       offsetof(struct virtio_net_config, mac) +
--				       i, addr->sa_data[i]);
-+				       i, addr[i]);
  	}
  
-+	return 0;
-+}
-+
-+static int virtnet_set_mac_address(struct net_device *dev, void *p)
-+{
-+	struct virtnet_info *vi = netdev_priv(dev);
-+	int ret;
-+	struct sockaddr *addr;
-+
-+	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
-+		return -EOPNOTSUPP;
-+
-+	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
-+	if (!addr)
-+		return -ENOMEM;
-+
-+	ret = eth_prepare_mac_addr_change(dev, addr);
-+	if (ret)
-+		goto out;
-+
-+	ret = virtnet_send_mac_address(vi, addr->sa_data);
-+	if (ret)
-+		goto out;
-+
- 	eth_commit_mac_addr_change(dev, p);
- 	ret = 0;
+@@ -5846,9 +5869,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	enable_rx_mode_work(vi);
+ 	return 0;
  
-@@ -5813,13 +5822,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+-err_destroy_pools:
++err_free_bufs:
+ 	virtio_reset_device(vdev);
+ 	free_unused_bufs(vi);
++	free_receive_bufs(vi);
+ 	virtnet_destroy_page_pools(vi);
+ 	virtnet_del_vqs(vi);
+ 	return err;
+@@ -5856,6 +5880,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ err_del_vqs:
+ 	virtio_reset_device(vdev);
+ 	virtnet_del_vqs(vi);
++	if (vi->frozen_xdp_prog) {
++		bpf_prog_put(vi->frozen_xdp_prog);
++		vi->frozen_xdp_prog = NULL;
++	}
+ 	return err;
+ }
  
- 	virtio_device_ready(vdev);
+@@ -7275,6 +7303,14 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
  
--	if (netif_running(vi->dev)) {
--		rtnl_lock();
+ 	virtnet_cpu_notif_remove(vi);
+ 	virtnet_freeze_down(vdev);
++
++	/* remove_vq_common() drops the XDP program, keep it for restore */
 +	rtnl_lock();
-+
-+	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-+
-+	if (netif_running(vi->dev))
- 		err = virtnet_open(vi->dev);
--		rtnl_unlock();
--		if (err)
--			goto err_destroy_pools;
--	}
++	vi->frozen_xdp_prog = rtnl_dereference(vi->rq[0].xdp_prog);
++	if (vi->frozen_xdp_prog)
++		bpf_prog_inc(vi->frozen_xdp_prog);
 +	rtnl_unlock();
-+	if (err)
-+		goto err_destroy_pools;
++
+ 	remove_vq_common(vi);
  
- 	netif_tx_lock_bh(vi->dev);
- 	netif_device_attach(vi->dev);
+ 	return 0;
 -- 
 2.43.0
 
