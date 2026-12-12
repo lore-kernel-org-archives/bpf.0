@@ -1,87 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797111571;
-	b=G/3C9g5kazmRzVoDDnQ9b3Hq51Aw3nKDQ1uZrRGDdKniKjVqFBFa1N5f6MiChJe2jhjK
-	 b3eCwIzg3DHkOD+y/MQqvGNWX/fUo6n6EQ5Dm1+nIIvkcjzks/4VJi7vr91+1rbyBs4pc
-	 Axs00LwdR2Lwy4M91KNhLiWDgs2mE1qzJ5i7apj2gRwG8vxemGYCZYFoFoUMyUgPQvx4k
-	 mIYbptkDqC3Mth5zh6nbyB8PsoSPsKQ2aibaQk7GKN0yGAs8pBmDVOqvxuZRhKXzIIjQ7
-	 G8V9XxPiheXVryeuk5veY3621Dy+fWgNWHDId4yaUbMEsRD+OcN0l589F4KD+mTXrSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797111571;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FeGOi62Hzju2/gJMK1cETmWlgFFXLH/wbqaUyec6W6A=;
-	b=0m/0OSSLIfKd+tKmjgw6AOT1KiMOMU/B6faE/MvQceTarW8Sd9oJpogyTLev7BZh5ICc
-	 h3fu203khTRznsZeiuObY55Gk//zFEHksRDIm+VxBWA7qRq3B+fSwdPLzno7HSWJ9g83Y
-	 0wJN9p6h/sO4f+GDtsg6Gui+N/1c27s63H2RzGcX9sn74YwqP0zZByNRPQgkYviuu7hoc
-	 8n8AEl5AbcEs/YX4doU9Rd3vDpD7KlYW3S6wJrtPU/wpQtIrMW8gh/YsP36JCNx1pzy+o
-	 YPy1U2DLpw7mApv5XqfnZ3S04C1fAIdK1lNH6qMnwhy0p8g2hfLAfizzbbbhuJPK0lA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=lyLtyAsC;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797116548;
+	b=SrV12B0+8Rg1H+Yef3nj/bP7yy6qp5xdzzbBLAjaNrdPUzrOb/yZDWScwpo7CeP2yny3
+	 BQ5OjYqD51Zz5AkarwZMYtxoTAZ1vSXNUdwrJ0rGDcMVDC+sNfa3uE+W+b7Etnapa6nHu
+	 JI7jnftR42p90Lm3jOu2fI9+5wRzvk7hGG8UXwO33nb/77KC0TBnIsraJzrMaCOFWNdKf
+	 ZOC/IMM3JCZeSvpxuN4jLi+0ItzVz95wHtSSjF2kGuzbRLGM2k7EZAzKzXXXbU3KKGSbo
+	 BA7qcp6t+XjytBzdbivZx99D8UFoQkWD2QNQrxVWrTHIVCqQxZuF5q0RYivwiYMqmVQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797116548;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
+	b=bHhB46DWHqZ3QrYldQn1UBhrZoNEIHuqnpP2vKvwyRqTgSdnowjBEqoC95atEYeSk10A
+	 hw2x+rsC7YD9Hns0UsQcidrgAtGGWoQYGOg6xaq7IWGzziUqCHOTmzF91iVV0axi0KTPB
+	 BBOABRKOrORJX4+XsB4zIQzQg4lSeigphZe2bQKFh9t49q6koRj0TzVPXud/6fHp3tSXi
+	 d9XSZhLeUT0OHbLdEJHtCRV1VsaSSo+GfUi2CvgnFaXb7jVhrALWioHDJgCWHaItQZzry
+	 PuW+LqiYwTm88orTb3NvhsDH+wBLN6LqB2RQ4V2k1AVDW284vr3MhWQoupaIsxh99xQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b30e7OV9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26743606A696;
+	Sat, 12 Dec 2026 23:02:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b30e7OV9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797116547;
+	b=B2nyNWUMEGJzU3P1Ep8Blh6kFhzWgkSgIAuFIrhc0PphbZhaa26mkBPnunbp/dGh5QBc
+	 wH+YCg8taXDeV/N0h0I81NHerMKlwk94KPnTF5uUP5L3LZ9iW67lOlsQYG6Gvxte9BdJg
+	 mI4jPuJkQv0ZzEu75tUKZTrYiZn1oFMQqIgIOQYT7G9i8HsrngdpO4PyU2UB+FwZ2oy8i
+	 Cu19erH4IXDxcKJptwnNlPnnazeEHbLp3xiealVjOXuJ7Q2lDi0FCZhK09YeYYrXzNPEO
+	 Oj1wTvLzy19svIWWEByP58y42Yuz5ImoNUzuhSO4uqbe4kTKzslT85WKUewoqmPK6vA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797116547;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
+	b=UZM1oz5Nasg7p8jIvWur+aBDe8b9D/GXH5pQVGb2/D6iwfP6+Y8dZC/ZTRIkLYAneCEY
+	 awtsFlnYcjTv/09nSoGH/KMioSEiF6HNlK2ZyPgxZdVtD502CJNL1Mo42r8TgVoIVbkX3
+	 /uUTkZNWSIoyXt+aTfsqs5YGUeK94SWTVlFCyw1lys5xMX1ODANSfWgvnKzIPJ8uDi7Mv
+	 AezqfD+yRjzlRw7Fyc+6PL2M288K8rSlZeHiknN4pIA29AVmirWrSGGCLS9I+uW5sZtxO
+	 3tZeHcdWecbTjRFhD9Jn7QChCE6bebEDQ+ozjamVLB1aNdzp8aJ5WFq+h9ezfN3IA8A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76F0606A31D
-	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 21:39:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C76F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=lyLtyAsC
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1102216f8f.2
-        for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 13:39:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797111569; x=1797716369; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FeGOi62Hzju2/gJMK1cETmWlgFFXLH/wbqaUyec6W6A=;
-        b=lyLtyAsCUb2Z4+ys0mRObmDh813stl6NnmWf7e3dN8FzMaBghzsLHLHGDTDC7AA+FY
-         UnZTSqG/d5GhtJZwWNfpGH/T6oZwtOq2daZvIVJjtIkiSwRc2jDv+WIWXvTw/2rJ/lVc
-         gnzzk/+0hJJ4aEFituVYSypGsgbKj4QzbM/Zcy9+kVFJfEO2eOZf1V99Ft+gquLYvS4V
-         LwM2UnKKQPF7opnzAdptF3lQJTVBCjGrPPjo3ljxPe1bLHKN5wbk6wixB15EjA3PgTQf
-         xDkKvuXYliG3QnmLnUBSRnZk9D9f0ZjaGd2UqyCy1MLI9hH/mct6JtpPDkg4WB7zWh2+
-         ByIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797111569; x=1797716369;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FeGOi62Hzju2/gJMK1cETmWlgFFXLH/wbqaUyec6W6A=;
-        b=v3xmS4BD+o2yFJpiGEe1zm0453EnUNADYh87HP4mYhWw9OHRcNEDUxgqaZ6GBpN35r
-         oGWMlQ9ZaLODd0XO3/XxYm7NES8XNsA12bp1hL6DnNNwVEG92ZukTnWnUUAeR7NMFYR6
-         BXybI32HzBRGcapMp1BAqDR6FLlW5xvfCKudovJcxgUgTLHYHIDnv4RXuURpiYFi/BuY
-         3ixfKB7o91S2/vdNPFCYaxYfLXuBOKa98kdfhH6pEf4OmkrHCDVR1sU3aWWFcztxt5Y8
-         UJlyQV43iKXxaAfwdSNDfOY8CKlqMD9FBSqTrKQXTas1qc5kNF1CUYjYRKKqDV3IAN7l
-         ETug==
-X-Forwarded-Encrypted: i=1; AL+hErGxMbeMwCnhn9E4fH3BaN0G64HQLeVSC3JLKKfdpHoZEjnsUe0RzSPGU9YauY+PnIAFylY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZx9UxGxhVjYZvyGbI++6Tu1Va05yIr2y0Pdo4thpjQRYR0/Z7
-	Fe+RnVZ9WHQW1q/6JotGhRLQFKv1WDSOGYOTrMXkhsAtQjyzQNJNbeA3ixUB7/tzQ+E=
-X-Gm-Gg: AZFdTZc9z2Cu5wBuyPvQnLSD3fJ7wep73e2HJxkKzPGig9zDesXumcsY2PL9YfDO8Mx
-	HecvCBtK94l7ylAYgfgQlgPrWohjxPkYVFCapGZPMurFIJaH+6Y17FWxb2euW5YuT952NX4YtTQ
-	b8ceNim4DKV8nkKEIxdeOa9Cp4wUgisbuo6BBXSUMVndS8H3DiTECK3Tk3ME834JgQjUEzTLC99
-	l9bdY7XMV/hZVkA+A8cuV5AJREiOvOjgDOD84OrrQsNjy9olT2WNYnA1L9uGExu3pEykk5XkpE8
-	2vWZNEerBxDpwSJ69hShky0HgiuFSHJYSBVz6O5gs4/GjAcOMvSePv7x8u4QHQDzIikvp1fdXiO
-	SWaWaxeiEWXv1iydWvMigZf11S1+3usSVr7Z/NE07P4dCw3sia53YIR8NZt9POBq31SgP5XGR72
-	gX4/Y7YJeFSmosm8LcN3SAqeniE2qssgbOOgDY0WYbg/L+nm5Qg1CPYjsxFaoGaG11NxMk1m2Xj
-	wkSClWcI0uF9EAPmexvZL98A5kypwZ//YDttH4NTZW+r4OvVx+HHB4CKxod6MNxc/8BLhdUhbCZ
-	UbL6yaTKMoVuxrOw3mfPwVPQSfxPiYaubcKM5piMfHU5UaCIZDoWytl0OFk=
-X-Received: by 2002:a05:6000:1a8f:b0:4d4:1345:611c with SMTP id ffacd0b85a97d-4e555142dffmr3376892f8f.2.1797111569191;
-        Sat, 12 Dec 2026 13:39:29 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e61b3ff5f4sm819396f8f.13.2026.12.12.13.39.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 13:39:28 -0800 (PST)
-Message-ID: <f6bf778d-0dc4-47c9-95c9-0d0ef48fcf33@blackwall.org>
-Date: Sat, 12 Dec 2026 23:39:27 +0200
+	by smtp.kernel.org (Postfix) with ESMTPS id EC2421F01564;
+	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797116547;
+	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=b30e7OV99z5m2BgKb6NTseqCQT2H+e1kIkGR9S/9ve5jRgtDiJsQa5y1ResoVcBkM
+	 eoUnOfHg2iawxk62EEtX32MKXg6HVxZsIUOLT8NPHulQ+0u/KVrRAcSB+eL4N4yjKk
+	 Ef3ANrzeJiCwsZQRD+9LikUAg8+LgS+W1r7QtdKAtkCsXk2Uh8g2kCXKCRLvnS9wZY
+	 Dqskn/HtdknOVP2Hv33pjfVcWCHG9O9HOsSEgMhf88s77G5g7nBDZ0oSc7o5F3XCVo
+	 pzfQU5mBszIDClpUmiAZAiYnYe6xGqehah4qa20FHXYMseKujjnkIkGqBMJM70VzP1
+	 oNMi9mx2DuHKA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 77C8A53106;
+	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
+From: Zhengyi Zhang via B4 Relay <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org>
+Date: Sun, 13 Dec 2026 08:02:19 +0900
+Subject: [PATCH 1/2] uprobes/x86: Emulate ENDBR as NOP
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,43 +82,125 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 02/15] net: track XDP activity through the
- installed program
-Content-Language: en-US, bg
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-References: <20261211123044.4037985-1-razor@blackwall.org>
- <20261211123044.4037985-3-razor@blackwall.org>
- <DNI7Q9JEWZ0N.2N99E4SQKRC0C@gmail.com>
- <d531f323-f2b3-4f7a-8fc8-579b433bb745@blackwall.org>
- <ae4fe65c-5c7f-4165-934a-93243ed16d7b@blackwall.org>
- <DNIXKCSQJXEM.289WHLVGSEZWD@gmail.com>
- <37fb0dbb-a3f3-48d5-94fe-3359ab88acbf@blackwall.org>
- <DNJ2JIZMMP5E.1HS37R8WKPWRD@gmail.com>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <DNJ2JIZMMP5E.1HS37R8WKPWRD@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-uprobe-endbr-v1-1-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+In-Reply-To: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+To: Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797116544; l=3353;
+ i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; s=20261213;
+ h=from:subject:message-id;
+ bh=WEIoX6Nz6TanKT0Uqyo61HUawhQQyNMNKbrHeF/TQg8=;
+ b=43WsqO6TROGQluRZHKy5x9ntgP8+Rnc6cUp3xtaeawPBUgK31OMfKK5oEdiBK6WhRsZfOTCSe
+ Aon5Qjd3vYdBhsVo33gaBy8qrXsONM8sK4jA3cEu4gPNr5sBu25vS+8
+X-Developer-Key: i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; a=ed25519;
+ pk=aKfDhjcFRLCdA0l1j8nexj59aNDwIexoZawys+SGsOM=
+X-Endpoint-Received: by B4 Relay for
+ zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp/20261213 with auth_id=1858
+X-Original-From: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
+Reply-To: zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp
 Content-Transfer-Encoding: 7bit
 
-On 12/12/2026 23:23, Alexei Starovoitov wrote:
-> Well, can you just move them to a different spot, so they don't overlap?
+From: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
 
-duh sorry, I was definitely wrong earlier and on second look the conflict is actually avoidable.
-I had only looked at moving the new code around and missed that keeping  dev_xdp_install
-itself untouched is enough. In v2 it stays where it is - static and with its signature
-unchanged and only gains an early return after the device checks when it is called without a driver
-callback. The set now merges with net-next without conflicts and v2 will have it.
+With -fcf-protection, which Fedora and Ubuntu build their packages with,
+most functions start with ENDBR64, so a uprobe on a function entry lands
+on it. branch_setup_xol_ops() does not handle ENDBR, so every hit
+single-steps it out of line and takes a second trap.
 
-I'll rebase, re-test and send it out tomorrow.
+User space IBT is not supported, so ENDBR executes as a NOP there.
+Emulate it as one, like the NOPs handled since commit 610f6e14c29d
+("uprobes/x86: Add support to emulate NOP instructions"). Commit
+e7ed9d9bd037 ("uprobes/x86: Emulate push insns for uprobe on x86") made
+entry probes cheap for functions starting with "push %rbp"; with ENDBR64
+in front of the push, that no longer applies.
 
-Sorry for the noise, somehow I missed that it could be resolved earlier.
+Check for ENDBR here rather than in insn_is_nop(), which is also used
+for kernel text, where ENDBR matters. If user space IBT is ever
+supported, uprobes must not put INT3 on ENDBR in IBT-enabled tasks; the
+comment notes this.
 
-Thanks,
-  Nik
+trig-uprobe-endbr and trig-uretprobe-endbr (next patch), M/s, KVM guest
+on an i5-1240P host:
+
+                    before   after
+  uprobe-endbr        0.38    3.15
+  uprobe-nop          3.12    3.15
+  uretprobe-endbr     0.34    2.03
+  uretprobe-nop       2.02    2.03
+
+On the bare-metal host (Linux 6.12, unpatched), uprobe-endbr runs at
+0.90 M/s against 2.79 M/s for uprobe-nop.
+
+Signed-off-by: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
+---
+ arch/x86/kernel/uprobes.c | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+index fc07bcd0f4627c7bd32bf32155dedeb9617e5114..7c2d8bb81573f389d83e3ad6a2ff2dc48ae6a1e3 100644
+--- a/arch/x86/kernel/uprobes.c
++++ b/arch/x86/kernel/uprobes.c
+@@ -1484,13 +1484,41 @@ static const struct uprobe_xol_ops push_xol_ops = {
+ 	.emulate  = push_emulate_op,
+ };
+ 
++/*
++ * ENDBR64 (f3 0f 1e fa) and ENDBR32 (f3 0f 1e fb) have an effect only when
++ * indirect branch tracking is enabled for the task, which the kernel does not
++ * support for user space; until then they execute as NOPs. Code built with
++ * -fcf-protection starts most functions with ENDBR, so this is where function
++ * entry uprobes land. Emulate it like a NOP rather than single-stepping it out
++ * of line.
++ *
++ * If user space IBT is ever supported, a uprobe must not replace ENDBR with
++ * INT3 in an IBT-enabled task (an indirect branch would raise #CP before the
++ * uprobe runs), so this needs to be revisited then.
++ */
++static bool insn_is_endbr(struct insn *insn)
++{
++	/*
++	 * Match the decoded fields, not the four raw bytes: a compare against
++	 * the 0xfa1e0ff3 immediate would put an ENDBR64 into kernel text.
++	 */
++	return insn->length == 4 &&
++	       insn->prefixes.nbytes == 1 &&
++	       insn->prefixes.bytes[0] == 0xf3 &&
++	       insn->opcode.nbytes == 2 &&
++	       OPCODE1(insn) == 0x0f &&
++	       OPCODE2(insn) == 0x1e &&
++	       insn->modrm.nbytes == 1 &&
++	       (insn->modrm.value == 0xfa || insn->modrm.value == 0xfb);
++}
++
+ /* Returns -ENOSYS if branch_xol_ops doesn't handle this insn */
+ static int branch_setup_xol_ops(struct arch_uprobe *auprobe, struct insn *insn)
+ {
+ 	u8 opc1 = OPCODE1(insn);
+ 	insn_byte_t p;
+ 
+-	if (insn_is_nop(insn))
++	if (insn_is_nop(insn) || insn_is_endbr(insn))
+ 		goto setup;
+ 
+ 	switch (opc1) {
+
+-- 
+2.47.3
+
 
