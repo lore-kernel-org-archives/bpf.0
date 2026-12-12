@@ -1,73 +1,98 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797107095;
-	b=yJ6kHQNTpr98AVMoHK/oZk7ewg1hKWAEny4G8olbJFeGz72lMtuYvZEeXvk940fSnmz0
-	 NMuk6ZTgSxCED5MP45/sYHtIlmNCoVF58miX6weJNCVuMoiPxzKOBE6aod2euslwICe1q
-	 vUl7lmUVVdmnh+zgmvgsVhhInyvFckO1hkdYnOFfXfMNP/A542dxj8PuCtcXEDWR2Ii5e
-	 sJJKhPFuC+SGfhi24qhXk72XJuJ/jCzlMmr9nnJW/wOAWT2VoW1xIk1FSz1Mq98yETXZv
-	 2coqM6B0yELNAesfzdjRc0MQyqYvOND1RLg75ttvKJ0lwOaNJ7H7FIrM8u0oVDVxgHw==
+	t=1797108119;
+	b=kFCtSwTEh0Nf2yUx4I2gYj/ie5zIgCN24colkqnue34sji3AZmG+ilMHQZHrmwzgFMSu
+	 T13iuKO9jfuh5z7YlKP+krbdg7dMcKXVjPlP4+JbBG9MZE1d4FKFroa25yuRsYAxEmF38
+	 f3qfJkMEagFV/8tQCtQtxJYyE71Zqbh3ACOerGXmHnCPnQYwdUEJJMrap/I0YVWPw08eV
+	 Anff5eW8Sq30Vm7wTCTfaBrVpTUtHRoDqJVxe43LGWrSm7q/Y7MUCqhRdRCmLEILI834m
+	 7aQpNkoMvCuJ+3eGhuSTysLxTg/mURYNDWyzmOtnkrffqO+VyPW9HPoP/tvUzIblmqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797107095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108119;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
-	b=UTctBZtNhTVe+gr5FnwTTARy9zXxrEJvnPLlkV2MNBDh+aJxgm3luI3oZp0zvyvk/Cxr
-	 8FZ6tjvm0LcukChuW4YdshpeJzl7vFX7EojO/8MyOKMCCqCqdudczoUqt5hAn0QHz69b1
-	 M+KbRho7uYmSbQmldF4ukabG8Le9W6Rvvd7+ageCZsbsl6s9esiyBgbmWJFJ2M+1GO+wv
-	 bjeByuzj8aPZSWZW72+HfHYoCP6HfjFUuTP0Xue1MhPyZ/FGJ1+Lsce4E8jsmQ60Dkgdg
-	 A7ToR8TzrjuxZRpxu1crxeLhvmRcdaqVK+C4J9Qo6UWzKCtLW1rWvAmu55WfIf87WiQ==
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
+	b=iirl/HkiJjx1xqDkcqkUbxYEYzpR8l8eUIAP47vMhGOFeh3I2R4t3SgIbO0QgBd8BUE6
+	 Y7DA5srA0UMo38nnn7fF+tkveAUEA3X9nSeAmBSruyyRh1OJKRdkwYxM6GwsFcJjbLLyU
+	 AKyg25+yYyTzHXnS+e96VPARu22I3CmQxEcHS85OzsWVqdGGAENdm/FwRKDrWBA7S+lrB
+	 sM6PGJZfhSlHAPsO2tM+tDmASULcg4zCqZe00qmynZWWfo9YG/K1rObUijGs7CoV1vcs3
+	 /bbcRoQOLTSwGhZ28slgysltzgJwxRNE/uzrJ9UboXegwHMD+HidT50MNyzlzfh2MqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52477606A31A;
-	Sat, 12 Dec 2026 20:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 14218606A31A;
+	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163101F00936;
-	Sat, 12 Dec 2026 20:24:53 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 15E671F01562;
+	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797107094;
-	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
+	s=k20260515; t=1797108118;
+	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Re88Ynm41e9bPbceiOxhKT/nixDs5nzMhkSKyPThiVvwnlUZZ/D7AsI3pnsyMdJZB
-	 +xHjnmkI0b0KEcJlHHrrys8RQiT9arcYLDkCgetZVW+eC/DvLS0q9k7YYCE+4Z/gD6
-	 57vecSOyIjuMoTdsW9GRKePK/PAVhHnwFhN/b8lgNF1jZxA5gaRgT4ko9htoHvhPOM
-	 MMjxFU7LJs5sCE0fk+DgwDK4KMK8tdpdc2YV1iGlnIu6Dnd3V+0udZTaNRWPAwzYma
-	 sX35sXXjXVSfH1B/ePX1jBJ+5oykHJ7baKDujs5g1RpZIDHzFIe1CzwxeapTs1IuVP
-	 36b15GSyoTofQ==
-Date: Sat, 12 Dec 2026 12:24:51 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
-	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-	samitolvanen@google.com, atomlin@atomlin.com,
-	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
-	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <20261212202451.GA8422@quark>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261209030904.GC2380@sol>
- <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
- <20261210214330.GA1983@quark>
- <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+	b=k1paWQwhlUWNjhmcoxEgspGb7K6ydRyRCp/8+p5XmBgJUjiByIpW77WOZRBTXvAu9
+	 9DwQ9XwoXz1kDPgD+xq9+FYLabnHISV3pQYo0Ys/RgzXbRY22VMMGatIMJeJxc/9aS
+	 GPNZWMHJVv7+Qk3yiudhdczNH8n/4GdGTtDXCGkXgdfjP8MDTEmHzkev/oedwV0idp
+	 ZhGudbMj7SlmPhCYS3Lfh2EzL30s2YbPGTvzpHdSiu/ZqLq686gEzUVEP1QGY6OjPR
+	 +6omRtlrZUX/rEFwvjbe1eMwgj7cK+d5UsJbL8Q9ZQwGkXag4EaKDrIO0F5Ck7vPCC
+	 guWefd991fm7g==
+Date: Sat, 12 Dec 2026 21:41:21 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Stephen Brennan <stephen.s.brennan@oracle.com>
+Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
+Message-ID: <ax2xcUEG8504_-T1@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
+	Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>
+References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -77,120 +102,98 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jhL2h6T8ts/zYF9n"
+Content-Disposition: inline
+In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
+
+
+--jhL2h6T8ts/zYF9n
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 12:10:42AM +0100, Roberto Sassu wrote:
-> > Opening files from the kernel is almost never a good idea.
-> 
-> Yet, we do a kernel read in the following cases:
-> 
-> 	id(FIRMWARE, firmware)		\
-> 	id(MODULE, kernel-module)		\
-> 	id(KEXEC_IMAGE, kexec-image)		\
-> 	id(KEXEC_INITRAMFS, kexec-initramfs)	\
-> 	id(POLICY, security-policy)		\
-> 	id(X509_CERTIFICATE, x509-certificate)	\
-> 	id(MODULE_COMPRESSED, kernel-module-compressed) \
-> 
-> FIRMWARE, POLICY and X509_CERTIFICATE are opened by the kernel itself.
+On Fri, Dec 11, 2026 at 10:46:55AM -0800, Stephen Brennan wrote:
+> The ".inline" BTF may soon contain more data than just inline function
+> call sites. To reflect this, adjust the component naming to use "extra"
+> rather than "inline". This means:
+>=20
+>  * The ELF section becomes .BTF.extra
+>  * The kernel module name becomes btf_vmlinux_extra
+>  * The sysfs file suffix becomes .extra
+>  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
+>=20
+> In addition to these global renames, adjust local variable names and
+> comments to refer to "extra" BTF rather than "inline" where appropriate.
+> There are no intended changes to the BTF itself. This is just a rename.
+>=20
+> Note that the config name is changed without a transitional step to
+> migrate old configurations. Users who built a config on the old
+> BTF_INLINE name will need to update it.
+>=20
+> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
+> ---
+>=20
+> Hi Alexei, Andri, Alan,
+>=20
+> Although the discussion on the BTF global variable approach [1] is
+> ongoing, it seems like there is concensus that .BTF.inline should have a
+> more broad name like ".BTF.extras", and that this should happen soon --
+> before tools begin consuming it. This patch does that rename.
+>=20
 
-Those are loaded at well-defined points (driver init, boot, or an
-explicit administrative request), and some are legacy use cases that
-should have done something else.
+[...]
+> diff --git a/.gitignore b/.gitignore
+> index f3efefe2db77a..0f76aae80596e 100644
+> --- a/.gitignore
+> +++ b/.gitignore
+> @@ -73,7 +73,7 @@ modules.order
+>  /vmlinux.symvers
+>  /vmlinux.thinlto-index
+>  /vmlinux.unstripped
+> -/vmlinux.BTF.inline
+> +/vmlinux.BTF.extra
+>  /vmlinux-gdb.py
+>  /vmlinuz
+>  /System.map
+> diff --git a/Makefile b/Makefile
+> index f60562fdd64b3..50653a3655bd9 100644
+> --- a/Makefile
+> +++ b/Makefile
+> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
+>  CLEAN_FILES +=3D vmlinux.symvers modules-only.symvers \
+>  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
+>  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
+> -	       vmlinux.BTF.inline \
+> +	       vmlinux.BTF.extra \
 
-This series opens files, iterates directories, loads kernel modules,
-etc. inside arbitrary VFS/LSM hooks (file_post_open, bprm_check,
-mmap_file) triggered by file operations by arbitrary tasks.
+iff this renaming will take place after v7.4, please keep the old entry
+in .gitignore and add a line for vmlinux.BTF.inline to
+scripts/remove-stale-files.
 
-That naturally causes a lot of reentrancy and locking problems, along
-with hacks to try to work around those problems.
+Thanks.
 
-> > > > If this feature is really needed it should work via a "push" model
-> > > > instead, where userspace explicitly loads this data ahead of time via a
-> > > > UAPI for that purpose.  That's how everything else works.
-> > > 
-> > > That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
-> > > the most efficient design, because it forces you to load all the digest
-> > > lists in memory, since you don't know which ones will be used.
-> > > 
-> > > The Integrity Digest Cache solves this problem by loading the digest lists
-> > > on demand, and by making them evictable at any time together with the
-> > > inodes.
-> > 
-> > Mutable files on a live filesystem should not be treated as an in-kernel
-> > security database.
-> 
-> Sure, digest lists can be protected by fsverity, and this is actually how
-> IPE verifies them. For IMA, fsnotify takes care of invalidating the
-> integrity evaluations done with the modified digest lists.
+--=20
+Nicolas
 
-I was not suggesting using fsverity for this.  It protects only the
-file's contents, not what file exists at the path -- resulting in this
-series using fsnotify marks, xattr generation counters, etc.
+--jhL2h6T8ts/zYF9n
+Content-Type: application/pgp-signature; name="signature.asc"
 
-And even if immutable, it's still a file on a live filesystem that the
-kernel should not be pulling security policy from.
+-----BEGIN PGP SIGNATURE-----
 
-> > Your Documentation/filesystems/digest_cache/performance.rst cites
-> > ~124000 files across 1883 packages on a Fedora VM.  A flat array of
-> > SHA-256 digests would be under 4 MiB, which is not prohibitive.
-> 
-> It is not the memory that worries me, even if we should always care, it is
-> more the overhead at boot, while all digest lists are sequentially parsed. I
-> already tried that route [1], and from my experience the system gets stuck
-> for a few seconds at boot before it moves forward.
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsdsWAACgkQB1IKcBYm
+EmkfPxAAgXNysjxipsi9/r3jbMkfREwbOm01rd+gmF2WW6oAlCOiWtd0Njo3VykA
+eWgkVLR1lgyHijleh1C7hdM2Bj/az0FAVrObU9GNBPZaPZKh1nV/4LPSOhLhYRvT
+TWDABw9DsMWI2VlMxDH9D9Ry+L/DKpvZMdjhF5XxWhFmAJu2LdOYIRkGdL7Ldsaw
+056oTHruY4Kqt3ZZnVYCA6+OQdSPSezWZ2/qljJ8S9//hdxHFodkTB7A42nCaiNw
+PlFR03R1HYrpDuY0MhEeyMF3aYg9iziSIgVs8dNAnUnBamo1CZGXyPascNFfoe+U
+LO8q+oUT0v+GEvVzzI8CG+OQDQMOpV/A0DWV7KlGef/yYV7smPrB8jL3lTo7CQVl
+7UrpHtJi4pJJzsdsmW688Zj/DHtRsHvMa3NXTfIi2bUfLvuyD8T3gmMkugjDi3nP
+wcnu+hGXpEpdcjDBuyY5ediZTNcZm4ZrLt7s67jqtUBHYKuXFNz7XwjP7DIUhwhD
+bEFgfN7ASOS0rxnGr+cuoiJ7ZKXuHHE7xCwPuDZjRXwZnqNo4cl8VRtNA+4jlNhx
+t9/+76mQzgwjYOhs+9eT0SySbMgEGy8wkrjO1Sdf8ei7P0QEid6qOJJKDMxRn4nb
+m7YXDKpwd+CAcYjZs+nBGzuihsh1E0HttSADzVnYxxF+Ou0Wlhw=
+=DP83
+-----END PGP SIGNATURE-----
 
-That isn't inherent to a push model.  That 2019 prototype processed
-~1900 separate lists, and it did a kmalloc(), lookup, and insert in a
-hash table for each of ~124000 digests.  That hash table was
-substantially undersized, and the chosen hash function considered only
-the first byte of each digest, so there were at most 256 hash buckets,
-degenerating into linked lists of length ~500.  When measuring, it also
-did a TPM extend per list.  (practical_examples.rst likewise notes that
-measuring all the digest lists causes a noticeable boot delay.)
-
-As a flat array, loading and sorting 124000 SHA-256 digests would take
-milliseconds, and lookups are just a binary search.
-
-The per-list costs (signature verification, TPM extend) come from
-splitting the digests across ~1900 separate lists rather than from using
-a push model.
-
-On-demand loading doesn't save much memory either.  Per performance.rst,
-each cached digest costs 64 bytes (vs. 32 in a flat array) plus a
-128-byte mark per accessed inode.
-
-> > As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
-> > module loader) to support an out-of-tree module is a non-starter.
-> > 
-> > More fundamentally, package-manager formats like RPM headers do not
-> > belong in the kernel at all, whether in-tree or out-of-tree.  If this
-> > feature is added, the kernel should accept a single, simple, flat binary
-> > digest-list format whose parser is tiny and always built in.
-> > 
-> > Converting distribution metadata into that format belongs in userspace /
-> > build tooling, not in the kernel.
-> 
-> That means that a system administrator is always involved in doing the
-> conversion in user space, signing the converted digest list with their own
-> key and loading that key in the MOK keyring. Would you trust this process in
-> the same way you trust software vendors signing their packages with their
-> HSM? Would RPM maintainers/Linux distribution vendors be willing to generate
-> a custom digest list for every package and inject it into the RPM?
-
-As your use_cases.rst notes, verifying the vendor's signature on an RPM
-header requires in-kernel PGP key and signature support, which isn't
-upstream.  So practical_examples.rst already does exactly what you
-describe: it generates a TLV digest list locally and relies on a local
-key.
-
-Reusing vendor RPM signatures would require in-kernel PGP, plus either
-an in-kernel RPM parser or in-tree hooks for an out-of-tree one.  The
-latter two have already been rejected.
-
-Vendors who want to vouch for files can sign a simple digest list, or
-ship per-file signatures, which Fedora/RHEL already do.
-
-- Eric
+--jhL2h6T8ts/zYF9n--
