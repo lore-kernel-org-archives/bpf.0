@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797041623;
-	b=HyZ4tOLeMOXOevmrWEV1Nei4mDjTHuZlP2jCj1mYyUdNkS+mFOWDY112QrNjy1aN++bO
-	 TU2JcyeuD+2GrqJEEqo2xOu+VosSpBjYFFh9zIqsyswSaBNlZeuL4qLv9acS6DFbO48HY
-	 OLPzeFSKUAqcO6V2u9aMuSmnoe+quHzZ7a+PZE1Wp8M3HM8K7iZ/XIIatND042jwTdSPX
-	 bK0qRtTjbEHLOWT6UA6g85kHnaQjmprFLk65f3Mv8mZtmtQlQ+rCnAnyspYHnD7eONWdP
-	 8dZkcIzmyxzFvhS29W2/smYdNT4lotsvWOJtX/2woTq5bGwdoO3bpKqSIDJNs82KbXQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797041623;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=EyR2BNG5YXmW8jNsFw+0zxj63ds8jHAnlJnt3w7WHl8=;
-	b=rAJZG0xTI6znQdyobniBSlc5IHrPrinOQyJSKkj0HcUVqlaSDLVlf/SsnF4l6XnNKLag
-	 XhnP60sRKUlE/mTHiS2NnxWfJ6tflCORWeILKx5FPidpRts7xbkhmP4cyGDv6+04R7OFB
-	 +ARGEu1EPU9oVCTtPHfi5+1f3dbYKnR3H/3e5+aFfiXNAuQvPRqGKYToNDjgqiIPG1vPr
-	 8X7QCCfqqil3K0Ek0MjLEeIVNw7wASveENxMjY5GmrFvc34i/jli68vHFMEhdOFsQLgu3
-	 JS/3HObXjtWqvqvbi/264JDhRXoCUiAIEMGu+vz7BN0DEEaZawVXtNTBzEWq2nKBuGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ADHFqsnm;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797042069;
+	b=34pNb2eUtVHgmbz2xiInQhAMmE2NInLqMkOWS4UB/tUFchDRjZCCtYZ8UDfEyMFNUhs2
+	 9ipeF52cprQVdorzRvkDO49/c8B3dn6WwUe9WofAMh+6hSoEP0OEtn7W3rFgj8T1IxEav
+	 u37KRXyrLLnDmtC2OifFw8eI3KYfIQcLpyONnag0tyWBTxXzhNTLFL8BBZeXyUvD6Af08
+	 +q5N8W3IW8ljqx4A6uOFsWhbpPiUicFy4ZLl/nwd3YqLvhIFpea+0Fc+m0d7kUA7ImrgW
+	 R8iwQ+kcr7eGknrtMcGTaQm2g0Q8rHy0E1Lq4oMfBZLfHMVCZrMt/0HxZPhM0hq/5xA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797042069;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=nkWkLt19cIeG2HEHQWghfEiaGvkHAdwzf5bdRBooOCI=;
+	b=sEPH1bRKTN6QAn8jEIhQSJtwrMv3QreH8oVsx/Oi+uiJ3pzjYDtiRxAbbkDocNNQdF0K
+	 +Z7IZwh5tA4HpzV8yj8e2MUYf/JuRhhb+BpgPvSfUT82mZevs2fP8qqqWtPwWwd2z3EJ1
+	 lrSyxGspAV6jMUZMuZA7h+ImCpJbBpzUuc5wqbtYr1DjYMvZuTzgT1wSjirZeWL+ESSxt
+	 vwXXHwmv2mRSH2JTEX7tpeE1h6Pz7C8b7Lc3gUvDQvZlc1xWgMr1Vr4M2G+RxVqEC+PHR
+	 YWcDt4B1bgY3YeWi6eewMPOPlMqMzTCivCRn8M87A5a2bq2mRLnpUEDbEBpX9/4FeJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXd2W9on;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA9B7606A31A;
+	Sat, 12 Dec 2026 02:21:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXd2W9on
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797042069;
+	b=Gh7KDbA8z16OCtSKr6N/4zeekPjegGk32ZTbo2jbUkZUFTVdZAybB89uyrldrkYndmDi
+	 ttIfCaptoUKca0GZhD4yqr3wKB2ntAfJp+wmGcOXc/REHCCG7cW1i4rh5BcL/ma8KzNkW
+	 0ncR1GJd9RbFkfyfU+1Zh5E+XHOCrst/wLVMsyEsqDjs0dwdtjMmbCysgs/tUl9M8SzpD
+	 b4+RDYrZD4W2qJ3mFEhj8ECvGSw5pd/CMKSWmV7vTrfeAvCh0+l90PE/CKqpiI0ap6Ba/
+	 R+mmgSsltV8zELff3iBjATppIeTc50jarF9XTLVEFwERYmClbmFzwQRWNWkMa5wM0Gg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797042069;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=nkWkLt19cIeG2HEHQWghfEiaGvkHAdwzf5bdRBooOCI=;
+	b=pvKtPzieV3ewHAO0VbNS87dSP/11TUaOLckqeccRnMQPQiUqvyTq2t6hzIVozURAXfry
+	 56kvSkZ84JkDQ7OSuRJx5LhFHGgBuOw2jM4ITzuZQOTLRJEzy2tMrfl6CEapnsV9VnAT3
+	 X6emL0zNOI1YyPAp9i37CICo6FhVHh7KTnGsVq1MKvfRqT0ye54ggrODa0L8FJxw9WM8j
+	 O+IdjLYWslHkjdM2b9Kb0UJoTWE/mhSiTOmVAWRahbhnF7f/2VNJmFDOczky4AXIVseJu
+	 pxhFkr1vDo0YsJ1vzQepCi6ouLEOQG5txSX2P5kmdP0V7EvEVhRYyfHbJwYC2y/fD1w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF02A606A325
-	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 02:13:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF02A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ADHFqsnm
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce14f644f55so675369a12.3
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 18:13:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797041622; x=1797646422; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EyR2BNG5YXmW8jNsFw+0zxj63ds8jHAnlJnt3w7WHl8=;
-        b=ADHFqsnmRignFkVd99Gz45p+fIzCfCBQGxo6Yev9psxrz7TdTU29D45YOxYNJk/DWV
-         ixDjKjuekqr1+1OthnX2y76dWE3eMHgs7ksc6VfXVbgm0MXUv2i+/IUxiLlJ07BC7nEp
-         GfGAeZuWUSB8vdaFbuZ+7ATpR4eY83xclVteUfnofMFIJ+fNJJ/vmc5yoFaPIHyAvlYg
-         pFpo5ic+/4YzHRKP2cGRHr/RJ43QsoyKgwpQsUl7zJzbgWjmGH8hzO1/E3cwgLMVKdpW
-         zXb2LnCSme16O0Uc6hkd7e+QSSUdSl/q46dnk9D/dgQgEMRKa1CaL9oCrn0i6TIgwz1+
-         u8iQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797041622; x=1797646422;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EyR2BNG5YXmW8jNsFw+0zxj63ds8jHAnlJnt3w7WHl8=;
-        b=UGUf0ivcGHXpcACdb7k3uy44c3gTFSv4pedjvNu8Undc3ZUD1likdvmde6Vvn9UxGP
-         oRWkEcL5+AWQyPg7Vh9i3zcGW2zLH7MMmBdQv0CQTUhef8hHUDCIdRztw7HvuVJUhlqx
-         C0RZLxg2iLjowlpGeuAolQ8kS+XuPmRsoJo4k+kGmjufcaBfj6u2BSZ9JkaDfquDttPj
-         o051XcO26tjPx8aM0hAIcr1/OC7tBLT4Q1VtBDiCMixCHSyW2jRJf9f3vq3jX5S+18Bj
-         kdJ/X8Qwwca2IMkCh87gktDx/I9dtbiB8nLqwqrUN3npZKoVgNB2vyhrTO7/A+nqvhYu
-         9I0g==
-X-Forwarded-Encrypted: i=1; AL+hErGm0rjq9uB5XXZiq5IOCZimMHPiXv6RvESTV0qZ5jsxWv0Hx/7xnxsxd7I3PZd/chlMfT0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGlWRzLMY1VfXJg/HXba7kY4lYjOYCvPCrzDFybIUq0nzY39Lvi
-	8gaKiZ4io/MFw6tEILDPJNXgCp10kTrwavk9y3srwGjHfsstUWw5kgPK
-X-Gm-Gg: AZFdTZcYvILZOhTqHJxZNktspssxTsHja1f1Uk2qtOQKS3hret7qQzFa8cc4Ng86JDT
-	lNqHa/wQ6a+nyWaRzh3UcMF01cTXhxzE8sh+08vpB3hTgfG2X5GZvzym14YWqE/P2TewgzetKc0
-	fRsxFyU9ddeUQopO8BZcS1fgcb9h3h5qRozjTDZYr/c4aH+b9WMY83Xp/xMQ600CcOL93d3NyJn
-	/nNoGWaVuYR6XZstyzRepzZTq6cpgRt+Zqsh5rcO0FzRlvaW6Rfjl9aD39HY+WimGr8N0x7DJYd
-	Y2hy6xwUDnqgRQSG7m4dUjBgTZU0BulP8pHuHZp7PsIMNf08YEVxb6PnlyPY6eqmFk5Jjxi31hl
-	V9NvygmrNnyOfbgpY0hZTmDupPn3DETMqfI8dLIOI8ADNZyu0LLzqVv3yeAuVbLc/cPW8p7hAxK
-	FNhpyY3J9Wq86sGqhzGBbvAUxodB2HkwJNoMQCoD7yIKGxfC10YShjJLbfflSfg2DQuq8ORDJ2F
-	8iuQWf2DgUFVuuzIugS8RbbGtM+teFthTD8XA1/DQlloSXfV2D7b9DD3RvNAoOib9c7WuQxl4bq
-	YNJ/lr7+LVjwKwD/7dsmugXPRz4IRylwvy347GYsBRnGoimgFA3Nk2fP4vOz98nA3ntMutmf7P4
-	vT+S/HLom130zy1bm591ACFNmz1dFag0JB7TGYWvQxb+KEFuwb2fhjuM=
-X-Received: by 2002:a17:90b:2e47:b0:3b3:b621:4026 with SMTP id 98e67ed59e1d1-3b8ba01bebemr3143081a91.0.1797041621989;
-        Fri, 11 Dec 2026 18:13:41 -0800 (PST)
-Received: from localhost ([153.61.198.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf504783sm5997678a91.13.2026.12.11.18.13.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 18:13:41 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 02:13:41 +0000
-Message-Id: <DNIE37UTIXRU.2AZ8VFTA3M6F9@gmail.com>
-Cc: "Alice Mikityanska" <alice.kernel@fastmail.im>, <bpf@vger.kernel.org>,
- "Tariq Toukan" <tariqt@nvidia.com>, "Gal Pressman" <gal@nvidia.com>,
- <dtatulea@nvidia.com>, <noren@nvidia.com>, <netdev@vger.kernel.org>,
- <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
- <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>, "Jakub
- Kicinski" <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
- "Saeed Mahameed" <saeedm@nvidia.com>, <leonro@nvidia.com>, "Mark Bloch"
- <mbloch@nvidia.com>
-Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Andrew Lunn" <andrew@lunn.ch>
-In-Reply-To: <36dd9228-a594-4f16-b5a3-486e84bcedfb@lunn.ch>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-12-alexei.starovoitov@gmail.com> <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com> <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com> <36dd9228-a594-4f16-b5a3-486e84bcedfb@lunn.ch>
-Content-Transfer-Encoding: 8bit
+	by smtp.kernel.org (Postfix) with ESMTPS id 1B0641F00936;
+	Sat, 12 Dec 2026 02:21:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797042069;
+	bh=nkWkLt19cIeG2HEHQWghfEiaGvkHAdwzf5bdRBooOCI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=kXd2W9onk9EH5q4b1ajWB5mduUR8ao+XVseaMhy+psg8naZKtBDqOkIvdgmhmX0vr
+	 BRZFiL9LfnqOVbz7VpTvx47iRSKf7ZbSwjpU+X28oqviGJ7vCVXMjEkVA2dZn6xu+l
+	 z064B8BZk+TVpHoc6FGTDbT7hSIT0iXfdntj7nBq15tYwk1lGG63FfT9Qw/1x0VD0E
+	 8UejcF17hiUjxsQlevHfL1vGqiLuEeuKH30253nxIlQIv43COditDPWFCxchia7pOw
+	 Ope+lgmExMHteFEItTngh/TTm7oYZpqjzHYM8fNvXRpLC0wFc8znGRVCSzfUMgZm3I
+	 Oe9N99vrk+Uqg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9DBE952BF8;
+	Sat, 12 Dec 2026 02:21:08 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Subject: [PATCH 6.18.y 0/2] Two BPF fixes for 6.18.y
+Date: Sat, 12 Dec 2026 02:19:46 +0000
+Message-Id: <20261212-bpfjit-618-v1-0-7e65b6197763@certik.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,25 +83,63 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEKvHGsC/0WNzQ7CIBCEX6XZs1SXNIi+ivHAz9ZuY6ABNJqm7
+ y7oweN8mflmhUyJKcO5WyHRkzPHUAPuOnCTCTcS7GsGeZAKJUphl3HmIhRq4QjNiYajpsFDHSy
+ JRn59ZRdQPer+Ddcfzw87kyvN1JrWZBI2meCmhjIFX2K8i8b3/wfYtg/lO5XBoQAAAA==
+X-Change-ID: 20261212-bpfjit-618-ce1a9e478e4d
+To: stable@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ bpf@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797041986; l=1374;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=64ORYK0R5MKCTpeUAYm+ZZmlRhhcAzmSGRR+Oo8AyoY=;
+ b=wUivq+yLGehVXt0yYlcLy1owqWlBF3JaMoPL18Mll0RZ/I5THhJM8L1kjXKVxzB1FIA0EN/7k
+ zgZBuxYYAHODwZpNDLtrfAuXQvncDAlJ6TtEvYLjS6dVcleZ/AgKxQa
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-On Fri, Dec 11, 2026 at 04:08 PM Andrew Lunn <andrew@lunn.ch> wrote:
->> things working. I recall few debates from the past where some
->> people argued strongly that it's impossible or very hard to do
->
-> If it is hard to do, why do most new drivers actually do it correctly?
+These fix CVE-2026-98816 and CVE-2026-98813. The first rejects a blinded
+jump whose offset no longer fits in s16 instead of truncating it. The
+second takes a reference on the map BTF for the hash map's allocator
+destructor context, since that context can outlive the map.
 
-It's not hard to write. It's hard to test when code runs only when
-an allocation fails.
-I don't recall drivers adopting fail_malloc hooks.
+Tested on v6.18.67: allmodconfig W=1 builds of kernel/bpf/core.o and
+kernel/bpf/hashtab.o, base vs patched, no new warnings. Both kernels
+boot under QEMU/KVM with KASAN. A 32,772-instruction program with a long
+backward jump triggers a KASAN use-after-free in the x86 JIT on base;
+the patched kernel rejects it (ENOTSUPP). Hash maps with graph and timer
+BTF fields are created and freed without KASAN reports on the patched
+kernel.
 
-> I don't see why a BPF NIC should be any different.
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
 
-The recovery after ENOMEM is easy.
-It's hard for the other failures. Like when the kernel cancels a bpf_nic op that
-faults in the arena or spins for too long. The driver cannot unwind, and the state
-of the card is unknown.
-Such scenario doesn't exist in normal NIC, since fault there is a kernel crash,
-but bpf_nic has to deal with it in a safer way,
-so it resets the card and starts the driver again with old config.
-There is no analogy to that in a traditional NIC.
+---
+Alexei Starovoitov (1):
+      bpf: Fix overflow of jump offset in constant blinding
+
+Kumar Kartikeya Dwivedi (1):
+      bpf: Hold map BTF for the memory allocator destructor record
+
+ kernel/bpf/core.c    | 11 +++++++++--
+ kernel/bpf/hashtab.c | 17 ++++++++++++++++-
+ 2 files changed, 25 insertions(+), 3 deletions(-)
+---
+base-commit: 18432203ad73e7a43af5a25973d8c8f0746a8121
+change-id: 20261212-bpfjit-618-ce1a9e478e4d
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
