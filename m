@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034221;
-	b=WJ3/lQEbG/91VM3YTuNpEHE+oqDcuDrJWhJjZ7PdoJg/MGcaYdwbW4D3T3u3spwy+ITH
-	 5boISxoP2b1lPuk0d1J1toaQqUodev7AoiOyHdrmJ+SQQN9AeYCGZ9/BFSF1lGkEt3Kgd
-	 Wb7lj+fugmQS+Qy0npO8mR/gC+yYsAnnzVS42DuSSlP4bHTJDhv4k4GjUedqi6wuVOayU
-	 JmnPT0+7AP2m/eQ0PyyKt7YLZSQSaB2MkkHN4YFMo8pKFduHa6WyfW/f7ccIGnyeX4ETK
-	 mLt6kIlLkoESpcBIzuVLvy4dAa++4zmF8olC/Pp0ot2CpovSnG7JMiaf7IuJ7JFH5pA==
+	t=1797034223;
+	b=UkUWefoMDuYhLXK2sNvpNDYAPGSn2HTJAdzSCJuOBtfPN4YfGhsJybRKolzde5m+bEVa
+	 1oZ3ftr5TrcvMlkU0nEK80K1O9Frx01kGWT8X0kI03KKTmKZypS38jUQ+NxjwLI6IyvsY
+	 YeviWLVHdJvJSrAlnIbae/441geDTLiWagh7qQqWlEUDz4Eo30oy+b+TjBi/+xhRIxJYk
+	 CRyL0xCipeuAPyjcJyubzS5PIJIKvbyZGQCsHvYHjtuyWJfGts82tWtZaLt/uoez+e4av
+	 ar07y5KNxG99frBtmai90wKJUpxEG/xkxzWyT4/ZaylI5mddcUqqgRx2tJELExQKSSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034223;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=eTcqVOPzl5QW8cVYEBv+rew1c7lqirmkipSUrRhEL5k=;
-	b=kGDirfhvonG8xVM+HB0tmZG+NRFFNnvxnkaT2JRwMtui/Qjykp2YvcVANfwV5Y75l185
-	 xsJ8Z3Zk1O5f99Bn14zttqwR3P0Pimg7rGzMCKhuK6U1dKsjpvnM6oVJKy0zgJRpfabzl
-	 amPnSy7i+mOmCZjmwcNp+DJYTluISWqdZd5/hVqEnKLVaJq4QRsRdBc2OtiidTNkmd7Ai
-	 Hwdsn2+9IO7I4kMyiLJpuvhQIfdnnqdgsAji9YGM5Xf+I/E7kyj218DHKw9xujXsaURsi
-	 23bYtANcOn4bn802JaXDydLcoCaHqdyZYAQFFim/OV9XiPOUJjBBAihVgWlKRNu7g2Q==
+	bh=T3fTVkFLbSAaM1AfU+Au5a5aiPwkNDm/WFxmBVdZWNk=;
+	b=UQ3WhAgJXRIWXbZsE+hpdCY68ZvgauVijy4fIPcYzPLcOaUExn1EM7gpxQumf1nh+e5M
+	 nD+ZeLk6rdpXYj8t7ohD5k4hfkkdSEOVb7qlBf15RmOfRbf7QAksv0BCwwzUgZZofDJob
+	 iQJWySbHNzXidxV2tKOB8A0LZUpw791Z/VHmArGU18h6YlZpF/yfyKSM3kuLh7zxPA0IA
+	 x/eaQql2ea3ccQul0OjCi+mH1vkL8hpz0R7lSAwdsO0SwVv3oURmOUb6BYkJpfspMPlhO
+	 u0/9JXhJ5/Hi/LYfu9hyWk+ySkDA817BNWlV2rb/LdAlemV6MRJJYyGEglv+o47hFZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUnbwRUf;
-	arc=none smtp.remote-ip=74.125.231.136
-Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PkcJiqUk;
+	arc=none smtp.remote-ip=74.125.231.134
+Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17471606A31A
-	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 00:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17471606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E49606A31A
+	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 00:10:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E49606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUnbwRUf
-Received: by mail-oo2-f8.google.com with SMTP id 46e09a7af769-860f0ac44a9so607754a34.0
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:10:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PkcJiqUk
+Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-862990b7bbbso572507a34.0
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:10:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797034220; x=1797639020; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797034222; x=1797639022; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eTcqVOPzl5QW8cVYEBv+rew1c7lqirmkipSUrRhEL5k=;
-        b=gUnbwRUfspVpPyj/pYm0hNtN2t9W4ifrkCjn6Vfg6QFJ28YiXmsAfuHDxiXYdjquKt
-         1DdeSUnMBPxbYZwOnoC56ZYLfPtkB6DisBmcYqkYwLQRgrD9SeyhvjC2vjZ2BR533hUo
-         XdrKPdI/68P8t4uC2HGbjDi1pENxLU6wKfbLFKSO0XBY4WphUZ/w/49SztGiv+RrIPLe
-         P3JtgwCdqZXqiQL+kH0h/N4UsT5XQ51SE5CBsdsNP+qpZnMHoKs35YmVLWhup6M8Oikg
-         4ZFundiAmAj+pGTFT1PK+izArHVYEW8Qcyyo+yTxzNLY6Urh5Lzc+PYdY8AypXvUW4Sh
-         Zn4A==
+        bh=T3fTVkFLbSAaM1AfU+Au5a5aiPwkNDm/WFxmBVdZWNk=;
+        b=PkcJiqUkWycSMwyhF4qopeOqh+b5kvO2vb9uMucIORP3Do/IVGP3AL+fhBoFH22Xis
+         bPpJML6IJz2f07s/T2SAsGI7/AU+j5CQbqRFbgcf3bIhgsDcPRSxoA88c0xNHAjilokA
+         h9SaP5X54ymtdXh+7hWrxE+09Iytg3nArcLX1kTn65GHQd7gIXgvvij0EOKuoG9fl4DW
+         0HWbqdGnhbcf5CAr2u9l96BD+HnWLftoMBAAFpHA34sEkPgJox+MI/qyov5wxCW9ggez
+         K5h97dWlySxfKo9chaCtsEsc3mezA1pTAUOVGCxvW1yZEAF04o02tQVEA/cZqrKZiKk3
+         f13Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797034220; x=1797639020;
+        d=1e100.net; s=20260707; t=1797034222; x=1797639022;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eTcqVOPzl5QW8cVYEBv+rew1c7lqirmkipSUrRhEL5k=;
-        b=o+J5ESGrYnlUsAW2OgWURTRFxJg37S/Y+UR1YGBtdvrzdX9+69tjwxY2zNZ666jAV+
-         h9yA+YEX2/WmWg3BaGHH/3dWd5WgsFW1WyVNrGaXwO3KWDQnDBxHxMfqdZ0rS0Hk/nRV
-         0l6F5DA82OcmcWCTrdVlDvrpm5oG2yiaJ5Boh1vBZ6qwac+98c0k0AVh3GP0S0m++qLw
-         lw03E1FdEzpAlygCpQvqd+6YYer5DXj9U3Rx9s2PXGO8RJ748arToWQ3SkGZoj3qkCrM
-         vagyMho8L73QAVmY72Tjco+HBaKTB+2Pl2O/UtYVJpz0kudijADC/SIXcPriDzeAiKee
-         J6ow==
-X-Gm-Message-State: APuU4Z/KjX8cCvpMLMCWYmAwW+kpdrEs/h5tXiZzrBErLZ9rtSAz7Zi6
-	2sVoKTKzXevZDKYFEsMvPpHj3bF2yvJrR5zoxEfbLqZZXELt0Qp4wWMWd/bZ0DC71Nk=
-X-Gm-Gg: AZFdTZeu3G8V8ru4qDZtfghLFNDTAfpv1uagLFz+wpCGFzN5pkR6x+XA1E/+izR6B/O
-	bsK6DW3GbWNsGrXz9qGDWD7zDYZ7nw4OmV3xKOzIoGeWdzuaugGJxIOeAl8RG6Sln4MifR6fyfC
-	5mraShWyHqL9OZpwcKlNqD7RwJrq711V1PBE3JVqRmGBxKHkIUaUZa9U8Hx0byARbG29pZFlCfv
-	/hGhqU1LXKKCUhTPTrPfni3R1p9xHaLo80Ji0inJsENrDJl6s0cYeJnZQMtZe1Ff3rgWSE2LAkK
-	hmCCwiDnfNlrUEJtTZ9NC97qJtYodVg4s2epUr/IBiUq6zsZsJva1JVvBgQMgSrOyI7WpeKOXXI
-	lp43j1uuontPaDLFbOGU4nu4VWzCbUIYhtxjkPXIeFesmyUoLpD3e8EFbu9EOo6+ZB5OGBJ1Qna
-	8aXLQ3cuQx2iDvwJXMkFsgih+6cxkhdKz7g7ORCktJWh4DpzYYSWog3sRoJQVUvCQnvTC7VgxV+
-	pMJ+qlq9GubShdDt+BGrznQwRFdBCuvSvIg+tzCtQjTfh0AGVIrVYTqr8Cm4oH1Rox9N8pVFHyx
-	wkK2iBHFUO9R19UwJBzgcGzomWnDbwr0tRvMW3FcexE0ULvtRrCNmKGhS4XDqKeIqPQViEbiU/u
-	v5FjgRP5v3Z+XM44d9dls/F3N/pxmve6GID0B
-X-Received: by 2002:a05:6820:198e:b0:6b7:8415:d790 with SMTP id 006d021491bc7-71c4cf7ad02mr4227243eaf.59.1797034219948;
-        Fri, 11 Dec 2026 16:10:19 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:54::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd67559sm105928a34.16.2026.12.11.16.10.17
+        bh=T3fTVkFLbSAaM1AfU+Au5a5aiPwkNDm/WFxmBVdZWNk=;
+        b=Kmf0kR/N/aWrkwxrjsrFkpZ3KmLgoImvsqohPHtBumoROsZuOd34xz+r+YX44A45dj
+         Y1XgLu+hkSX6H63PreDdJ2SOD46EFJbMCXTQ+5M9PPeAfhKw4oz65BIPijaIXYvPwwMR
+         R3+CK1GOMxDEzzfg174Iv0cVc8dC1QgyGwEKMoZkBR8Ub+e9otYDo9opKCAQQ5HqpbYL
+         I9gX3Tn9L4fUy9PA1g7WH91E5rq5kyog0IFo7zyIVUOhwWsqhHfZvDaQp+Int1XtyLes
+         18k+0AnrajRXB91vHmnVorfKPeLgd9rOVw426kYck8wiXbjGUYR/n7dij/arRSUcCMmD
+         eEzw==
+X-Gm-Message-State: APuU4Z8jouwg06iYeKED4HXoPfDe9vFwZlSQs1md809ynqGdB6Oszr5E
+	vES5CHYnFyhBhKSvfXEwcEEudND3SLqgk2U3oe2U6gW45GMgDcKTSceUavVH36wVk04=
+X-Gm-Gg: AZFdTZfPr2opuJvhrTMsWZB5G6urJGukYyOM/log6+23b2Vk1o2oEh06mEW2INbKt/R
+	lNSnhS7RvisxgzWYEE6Ygw22b4ZLfu/tcFkXFMyKRIlxODNdKuQrt31Rl0i2CU+tR/clDlstXRq
+	kNmWW+T+fN/ZX2K/diYm3Qt5TiM9TxMm0svbqvegsovV2/JyH816KBWqddREwCoyFLI2gmHkHn1
+	Tk/zKYco2eJISMni8J8ckgb33vYQrYZnakcIGyu8gl2VvQMnEZ5huNsFgwl0oynymV8bw6jEFQJ
+	rJ7IATFYAooXVW+wBf0TdXL0NurRVaL4R6sVKdRveEYdehWRZdt2ugP0WBf86ge+L7Pgq3Anh3e
+	WN0bhsXtIPuvBEpqo1Qa4ZJq/7eWQc2KHaiDFjj3Ho5uAALT4YBFwfvW9fRx3uNtkUnvDZxbW5S
+	mYMrUCJoAgEHQFtfnhnoVkSbayfy7wYiR858a+v5+KMbpXYObjqsyonf2BkTo4EhJPlOGqM0hsA
+	VHj0kQcsQ3RxA5CFfFs5t0ualfaSk8RE+7tVx05m1VQ4/rL2U9ndY3Dd32I/OU6Uj0iIny+Pex6
+	i821cTVDW7UdjEr/na+XYyiH+mXazNrFdzJqEWlEtwStS/thz9y3nJs/OhD9Dmbm9rnSo9mTzkH
+	OyPpyYURPycwzf1wwoHIdLnoT8xKan8I1lyW0
+X-Received: by 2002:a05:6820:221a:b0:71b:7787:a1ea with SMTP id 006d021491bc7-71c4cf97e63mr3329791eaf.62.1797034222201;
+        Fri, 11 Dec 2026 16:10:22 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:4f::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5dcf3db6sm258231eaf.14.2026.12.11.16.10.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:10:18 -0800 (PST)
+        Fri, 11 Dec 2026 16:10:21 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v3 11/12] bpf: Drop the unused aux data buffer of bpf_insert_sites()
-Date: Sat, 12 Dec 2026 01:09:45 +0100
-Message-ID: <3041b823e33c738d4bfc9ba874a749c0c51ede61.1797033492.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v3 12/12] bpf: Raise the limit of releases in a landing pad to 64
+Date: Sat, 12 Dec 2026 01:09:46 +0100
+Message-ID: <f69f5699ef25707b13b1a2cf61fd9f73c78d5b26.1797033492.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797033492.git.memxor@gmail.com>
 References: <cover.1797033492.git.memxor@gmail.com>
@@ -103,180 +103,290 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8215; h=from:subject:message-id; bh=aCATvHrL2EBBtiiPdrAIJ7HX4WU07fWmUAryXyl+ngU=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVumT2xrdWRkwopnV/VmP1i2MZU30TnLN9mIL2jzP52Mg5U2 9swdpSwMYlwMsmKKLCX/9zEZn6j8HWi7jBtmDisTyBAGLk4BmIjteob/MRv0Q7ifOus/P99VIWBueG fr+gvTPESaL536U8Vaff+ZGyPDhSWTH1V+2yurdGiB/fLdWy87fZHiNktlOFfX3RV0c4IUNwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13142; h=from:subject:message-id; bh=0bB9raP+AWTyU7/aY6gezpFdy/eKYOVtEVjZ1BPFFDs=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVumT8zo2AHpvzYG3E0i80p/Z9xbVMOdkvn7+k7dPMtrp8qT qw91lLIwiHExyIopspT838dkfKLyd6DtMm6YOaxMIEMYuDgFYCKv5jP8FVpb0uizM4GtQW+dU25zec 3MM7y9f1p3919ZkRC4aebkQIb/uXp7fl24fLygPUtmThpH6CF5ibln3n2ftefjf+eZxk3tXAA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-bpf_insert_sites() allocates two scratch buffers for collect_pads(): one
-for the insns of a landing pad, and pad_aux for the aux data of these
-insns. collect_pads() emits the pad of each site into them to find the
-sites that can share a pad, and it only compares the insns. Nothing
-reads pad_aux: once the pads are in the program, bpf_insert_sites()
-emits each pad again, straight into the aux data of the program.
+A landing pad can release at most eight resources (BPF_PAD_MAX_ENTS),
+and a program whose frame holds more than that at a site is rejected:
 
-pad_aux holds one struct bpf_insn_aux_data for every insn that a pad can
-have, about 21 KB, and every program load allocates it, also for a
-program without landing pads.
+    landing pad of call at 44: conflict: too much is held
 
-Remove the buffer and let collect_pads() pass NULL. load_handle() and
-release_ents() skip the aux data then. release_ents() now takes the
-index of the next insn instead of pointers into the two buffers, so that
-it does not offset a NULL pointer.
+The verifier has no other limit on how much a frame can hold. A program
+that holds nine references, iterators, dynptrs, locks or saved irq flags
+at a may_goto, or across a call to a function that can be cancelled,
+used to load before there were landing pads.
 
-The program that is generated does not change.
+The limit of eight is not fundamental. It comes from how the releases of
+a site are stored: their order is kept in one byte of bits per release
+in struct bpf_pad_plan, and the array of releases is allocated at its
+full size, 124 bytes per release, as soon as a site has one.
+
+Raise the limit to 64. Move the order bits into a u64 in struct
+bpf_pad_ent, where order_ents() swaps them together with the release.
+Turn 'rcu' and 'always' into bit-fields so that a release is 128 bytes,
+and grow the array by one release at a time: krealloc() keeps the object
+until its kmalloc bucket is full, so the room in the array need not be
+tracked. A site with one release now uses 128 bytes for it instead of
+1 KB, and a site with eight still uses 1 KB.
+
+order_ents() picks the next release by scanning all remaining ones for
+each candidate, which is 89440 bit tests for 64 releases. Collect the
+bits of the remaining releases once per step instead, which takes 4160
+steps. bpf_pads_settle() sorts the releases of every site in one loop,
+so add a resched point there, as in the loop that follows it.
+collect_pads() compares each new pad with the pads that its function
+already has, and a pad can now be eight times as long, so add a resched
+point there too.
+
+put_before() keeps the order transitively closed, so it has nothing to
+do when the two releases are already ordered. Return early in that case.
+visit_refs() matches every reference of a state against the releases of
+the site, and the releases against each other, which is up to 64 times
+more work at the new limit. Charge it to the cost of the load, together
+with the walk over the registers and stack slots of the state that
+ref_ent() does for each reference.
+
+Everything that is sized by the limit grows with it. A pad can have up
+to 408 insns before the one that leaves the frame, and the stores for
+the hidden slots at one call up to 589, so the buffer that
+bpf_insert_sites() allocates for them grows from 680 to 4712 bytes. A
+function can have 64 hidden slots if its stack has room for them, and
+subprog_take_slots() and insert_slot_stores() each keep 64 pointers on
+the kernel stack.
+
+Each hidden slot is a release at every site of its function, so
+subprog_take_slots() can now add up to 8 KB to the record of each site,
+and it does not check the memory limit of the load while it does so.
+Call bpf_check_limits() in that loop.
+
+res_spin_lock_test_held_lock_max, whose loops hold up to 34 locks, now
+takes 47714 insns to verify instead of 30645. The may_goto sites of
+these loops end in a conflict as before, but visit_refs() no longer
+fails at the ninth lock, so more of each loop is verified before the
+conflict is found.
 
 Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- kernel/bpf/fixups.c | 17 +++++++----------
- kernel/bpf/pads.c   | 28 ++++++++++++++++------------
- 2 files changed, 23 insertions(+), 22 deletions(-)
+ Documentation/bpf/verifier.rst |  2 +-
+ include/linux/bpf_verifier.h   | 14 ++++-----
+ kernel/bpf/fixups.c            |  2 ++
+ kernel/bpf/pads.c              | 55 ++++++++++++++++++++--------------
+ 4 files changed, 42 insertions(+), 31 deletions(-)
 
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index 82eb9185c3a8..241699c2e70d 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -630,7 +630,7 @@ static int emit_pad(struct bpf_verifier_env *env, int s, const struct bpf_pad_pl
- 	int cb = env->exception_callback_subprog;
- 	int n = 0;
+diff --git a/Documentation/bpf/verifier.rst b/Documentation/bpf/verifier.rst
+index dbe61497acc1..d6af2f6308b3 100644
+--- a/Documentation/bpf/verifier.rst
++++ b/Documentation/bpf/verifier.rst
+@@ -976,7 +976,7 @@ Landing pads
  
--	n += bpf_pad_insns(env, plan, s, buf + n, aux + n);
-+	n += bpf_pad_insns(env, plan, s, buf, aux);
- 	if (bpf_subprog_is_main(env, s) && cb) {
- 		bool cancels = bpf_subprog_cancels(&env->subprog_info[cb]);
- 
-@@ -762,11 +762,10 @@ static struct bpf_pad_plan *unvisited_plan(struct bpf_verifier_env *env, int i,
+ A state that gets to a site leaves its frame there, see ``unwind_frame()``. The
+ verifier does not check the insns of the landing pad. The pad is a fixed list
+-of calls, so it has to be right for all states at its site. It makes at most 8
++of calls, so it has to be right for all states at its site. It makes at most 64
+ releases, and it calls only what the program could call at the site, for
+ example under a lock of a caller. For each release the pad has to know two
+ things:
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index 9ff88b5e1323..1de208632d06 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -531,13 +531,14 @@ enum bpf_stuck_by {
+ };
  
  /*
-  * The landing pads of the sites of subprog @s go after its last insn. Sites whose pads have the
-- * same insns share one. @new and @new_aux have room for a pad. Returns the insns in @pads and
-- * their number.
-+ * same insns share one. @new has room for a pad. Returns the insns in @pads and their number.
+- * The limits of a landing pad. BPF_PAD_MAX_INSNS: a release is two insns per argument, a test and
+- * the call. The 8 are two insns that save the value, three that tell the struct_ops, two that
++ * The limits of a landing pad. BPF_PAD_MAX_ENTS: a release has one bit for each other release, see
++ * 'before' of struct bpf_pad_ent. BPF_PAD_MAX_INSNS: a release is two insns per argument, a test
++ * and the call. The 8 are two insns that save the value, three that tell the struct_ops, two that
+  * load the value, and 'r2 = 0'. emit_pad() adds the insn that leaves the frame, or the call of
+  * the exception callback.
   */
- static int collect_pads(struct bpf_verifier_env *env, int s, struct bpf_insn *new,
--			struct bpf_insn_aux_data *new_aux, struct bpf_insn **pads)
-+			struct bpf_insn **pads)
- {
- 	int last = env->subprog_info[s + 1].start - 1, cnt = 0, i, n, pad, len;
- 	struct bpf_insn_aux_data *aux = env->insn_aux_data;
-@@ -794,7 +793,7 @@ static int collect_pads(struct bpf_verifier_env *env, int s, struct bpf_insn *ne
+ #define BPF_PAD_MAX_SECTIONS	8
+-#define BPF_PAD_MAX_ENTS	8
++#define BPF_PAD_MAX_ENTS	64
+ #define BPF_PAD_MAX_ARGS	2
+ #define BPF_PAD_MAX_INSNS	(BPF_PAD_MAX_ENTS * (2 * BPF_PAD_MAX_ARGS + 2) + \
+ 				 BPF_PAD_NR_SECTIONS * BPF_PAD_MAX_SECTIONS + 8)
+@@ -577,10 +578,11 @@ struct bpf_pad_ent {
+ 	u32 origin;		/* the lowest 'origin' of the references that it stands for */
+ 	int ref;		/* its index in refs[] of the state that is being recorded, or -1 */
+ 	struct bpf_insn release; /* the call that releases it */
++	u64 before;		/* bits of the releases that it stands before, see put_before() */
+ 	u32 obj_type;		/* the BTF id of the type, if it is an object of the program */
+ 	u8 class;		/* enum bpf_pad_class */
+-	bool rcu;		/* an iterator that RCU protects: it is destroyed first */
+-	bool always;		/* all states hold it */
++	bool rcu:1;		/* an iterator that RCU protects: it is destroyed first */
++	bool always:1;		/* all states hold it */
+ 	/* per argument of the call: the locations that all states share. The pad uses the first. */
+ 	u8 nr_cands[BPF_PAD_MAX_ARGS];
+ 	struct bpf_pad_place cand[BPF_PAD_MAX_ARGS][BPF_PAD_MAX_CANDS];
+@@ -620,8 +622,6 @@ struct bpf_pad_plan {
+ 	u8 nr_ents;
+ 	bool ordered;			/* see order_ents() */
+ 	struct bpf_pad_ent *ents;	/* oldest first. The pad releases the last one first. */
+-	/* before[i]: bits of the entries that entry i must stand before, see put_before() */
+-	u8 before[BPF_PAD_MAX_ENTS];
+ 	struct bpf_pad_nulls nulls;	/* in all states so far */
+ 	/* the subprogs that came back to the call in the way of 'kind', in ascending order */
+ 	u32 *callee;
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index 241699c2e70d..2acb07f92746 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -793,6 +793,8 @@ static int collect_pads(struct bpf_verifier_env *env, int s, struct bpf_insn *ne
  			if (verifier_bug_if(!plan->used || plan->conflict, env,
  					    "the landing pad of insn %d was not settled", i))
  				return -EFAULT;
--			n = emit_pad(env, s, plan, new, new_aux);
-+			n = emit_pad(env, s, plan, new, NULL);
++			if (bpf_must_abort())
++				return -EINTR;
+ 			n = emit_pad(env, s, plan, new, NULL);
  			for (pad = bpf_pad_can_be_shared(plan) ? 0 : cnt; pad < cnt; pad += len) {
  				for (len = 1; buf[pad + len - 1].code != (BPF_JMP | BPF_EXIT);
- 				     len++)
-@@ -1018,7 +1017,7 @@ static int insert_slot_stores(struct bpf_verifier_env *env, struct bpf_insn *buf
- int bpf_insert_sites(struct bpf_verifier_env *env)
- {
- 	struct bpf_insn patch[2] = { BPF_RAW_INSN(BPF_JMP | BPF_JCOND, 0, 0, 0, 0) };
--	struct bpf_insn_aux_data *aux = env->insn_aux_data, *pad_aux;
-+	struct bpf_insn_aux_data *aux = env->insn_aux_data;
- 	struct bpf_insn *pads = NULL, *new, *insn;
- 	const struct bpf_pad_plan *plan;
- 	struct bpf_subprog_info *sub;
-@@ -1029,8 +1028,7 @@ int bpf_insert_sites(struct bpf_verifier_env *env)
- 	added = kvzalloc_objs(int, env->subprog_cnt, BPF_VERIFIER_GFP);
- 	new = kvzalloc_objs(*new, max(BPF_PAD_MAX_INSNS + 2, BPF_PAD_MAX_SLOT_INSNS),
- 			    BPF_VERIFIER_GFP);
--	pad_aux = kvzalloc_objs(*pad_aux, BPF_PAD_MAX_INSNS + 2, BPF_VERIFIER_GFP);
--	if (!added || !new || !pad_aux) {
-+	if (!added || !new) {
- 		err = -ENOMEM;
- 		goto out;
- 	}
-@@ -1041,7 +1039,7 @@ int bpf_insert_sites(struct bpf_verifier_env *env)
- 				     env->subprog_info[0].can_cancel;
- 	for (s = 0; s < env->subprog_cnt && !err; s++) {
- 		sub = &env->subprog_info[s];
--		cnt = collect_pads(env, s, new, pad_aux, &pads);
-+		cnt = collect_pads(env, s, new, &pads);
- 		if (cnt < 0) {
- 			err = cnt;
- 			break;
-@@ -1104,7 +1102,6 @@ int bpf_insert_sites(struct bpf_verifier_env *env)
- out:
- 	kvfree(added);
- 	kvfree(new);
--	kvfree(pad_aux);
- 	kvfree(pads);
- 	return err;
- }
 diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-index 6bdbf542c6b9..2d7fbdf1a26c 100644
+index 2d7fbdf1a26c..b7cb5186fd8c 100644
 --- a/kernel/bpf/pads.c
 +++ b/kernel/bpf/pads.c
-@@ -2254,8 +2254,10 @@ static int load_handle(struct bpf_verifier_env *env, struct bpf_insn *buf,
- 		map = env->used_maps[place->at];
- 		map->ops->map_direct_value_addr(map, &addr, -place->delta);
- 		addr -= place->delta;
--		aux[n].map_index = place->at;
--		aux[n].map_off = -place->delta;
-+		if (aux) {
-+			aux[n].map_index = place->at;
-+			aux[n].map_off = -place->delta;
-+		}
- 		buf[n++] = BPF_RAW_INSN(BPF_LD | BPF_DW | BPF_IMM, reg, BPF_PSEUDO_MAP_VALUE, 0,
- 					(u32)addr);
- 		buf[n++] = BPF_RAW_INSN(0, 0, 0, 0, addr >> 32);
-@@ -2309,12 +2311,13 @@ static int pad_enters(const struct bpf_pad_plan *plan, enum bpf_pad_class class)
- 	return max(-plan->sections[class], 0) + plan->outside[class];
+@@ -379,8 +379,7 @@ static void charge_plan(struct bpf_verifier_env *env, struct bpf_pad_plan *plan)
+ {
+ 	u32 bytes = sizeof(*plan);
+ 
+-	if (plan->ents)
+-		bytes += BPF_PAD_MAX_ENTS * sizeof(*plan->ents);
++	bytes += kmalloc_size_roundup(plan->nr_ents * sizeof(*plan->ents));
+ 	if (plan->nr_callees)
+ 		bytes += roundup_pow_of_two(plan->nr_callees) * sizeof(*plan->callee);
+ 	env->mem += bytes - (s64)plan->bytes;
+@@ -502,7 +501,7 @@ static int copy_plans(struct bpf_verifier_env *env, struct bpf_pad_plan **to,
+ 		env->mem += plan->bytes;
+ 		(*to)->next = NULL;
+ 		(*to)->ents = !plan->ents ? NULL :
+-			kmemdup_array(plan->ents, BPF_PAD_MAX_ENTS, sizeof(*plan->ents),
++			kmemdup_array(plan->ents, plan->nr_ents, sizeof(*plan->ents),
+ 				      BPF_VERIFIER_GFP);
+ 		(*to)->callee = !plan->callee ? NULL :
+ 			kmemdup_array(plan->callee, roundup_pow_of_two(plan->nr_callees),
+@@ -1159,10 +1158,11 @@ static struct bpf_pad_ent *add_ent(struct bpf_pad_plan *plan, const struct bpf_p
+ 	struct bpf_pad_ent *ent;
+ 	int i;
+ 
+-	if (!plan->ents)
+-		plan->ents = kzalloc_objs(*plan->ents, BPF_PAD_MAX_ENTS, BPF_VERIFIER_GFP);
+-	if (!plan->ents)
++	/* krealloc() keeps the object until its kmalloc bucket is full */
++	ent = krealloc_array(plan->ents, plan->nr_ents + 1, sizeof(*ent), BPF_VERIFIER_GFP);
++	if (!ent)
+ 		return NULL;
++	plan->ents = ent;
+ 	ent = &plan->ents[pos];
+ 	memmove(ent + 1, ent, (plan->nr_ents++ - pos) * sizeof(*ent));
+ 	*ent = *new;
+@@ -1182,13 +1182,18 @@ static struct bpf_pad_ent *add_ent(struct bpf_pad_plan *plan, const struct bpf_p
+  */
+ static bool put_before(struct bpf_pad_plan *plan, int a, int b)
+ {
++	struct bpf_pad_ent *ents = plan->ents;
+ 	int i;
+ 
+-	if (plan->before[b] & BIT(a))
++	BUILD_BUG_ON(BPF_PAD_MAX_ENTS > BITS_PER_TYPE(ents->before));
++	if (ents[b].before & BIT_ULL(a))
+ 		return false;
++	/* already recorded, along with everything that follows from it */
++	if (ents[a].before & BIT_ULL(b))
++		return true;
+ 	for (i = 0; i < plan->nr_ents; i++)
+-		if (i == a || (plan->before[i] & BIT(a)))
+-			plan->before[i] |= BIT(b) | plan->before[b];
++		if (i == a || (ents[i].before & BIT_ULL(a)))
++			ents[i].before |= BIT_ULL(b) | ents[b].before;
+ 	return true;
  }
  
--/* Emit the releases of @plan whose turn it is, the last one first. Returns the number of insns. */
-+/* Emit at @n the releases of @plan whose turn it is, the last one first. Returns the new @n. */
- static int release_ents(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan,
--			enum pad_turn turn, struct bpf_insn *buf, struct bpf_insn_aux_data *aux)
-+			enum pad_turn turn, struct bpf_insn *buf, struct bpf_insn_aux_data *aux,
-+			int n)
- {
- 	const struct bpf_pad_ent *ent;
--	int i, arg, first, n = 0;
-+	int i, arg, first;
- 
- 	for (i = plan->nr_ents - 1; i >= 0; i--) {
- 		ent = &plan->ents[i];
-@@ -2322,9 +2325,9 @@ static int release_ents(struct bpf_verifier_env *env, const struct bpf_pad_plan
- 			continue;
- 		first = n;
- 		for (arg = 0; arg < BPF_PAD_MAX_ARGS && ent->nr_cands[arg]; arg++)
--			n += load_handle(env, &buf[n], &aux[n], BPF_REG_1 + arg, &ent->cand[arg][0],
--					 !arg && ent_is_tested(ent));
--		if (is_obj_drop(&ent->release))
-+			n += load_handle(env, &buf[n], aux ? &aux[n] : NULL, BPF_REG_1 + arg,
-+					 &ent->cand[arg][0], !arg && ent_is_tested(ent));
-+		if (aux && is_obj_drop(&ent->release))
- 			aux[n].kptr_struct_meta = btf_find_struct_meta(env->prog->aux->btf,
- 								       ent->obj_type);
- 		buf[n++] = ent->release;
-@@ -2377,7 +2380,8 @@ static bool plan_saves_value(struct bpf_verifier_env *env, const struct bpf_pad_
- /*
-  * Emit the insns of the pad of @plan, a site in @subprog, except the last one, which leaves the
-  * frame. The main pass does not see these insns, so the aux data that later passes look up for them
-- * goes to @aux, one element per insn. Returns the number of insns, at most BPF_PAD_MAX_INSNS.
-+ * goes to @aux, one element per insn. @aux is NULL if only the insns are needed, see
-+ * collect_pads(). Returns the number of insns, at most BPF_PAD_MAX_INSNS.
+@@ -1227,34 +1232,32 @@ static bool ent_stands_before(const struct bpf_pad_ent *a, const struct bpf_pad_
   */
- int bpf_pad_insns(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan, int subprog,
- 		  struct bpf_insn *buf, struct bpf_insn_aux_data *aux)
-@@ -2400,12 +2404,12 @@ int bpf_pad_insns(struct bpf_verifier_env *env, const struct bpf_pad_plan *plan,
- 			buf[n++] = BPF_STX_MEM(BPF_DW, BPF_REG_FP, BPF_REG_2,
- 					       value_off + BPF_REG_SIZE);
+ static int order_ents(struct bpf_verifier_env *env, struct bpf_pad_plan *plan)
+ {
+-	int i, j, k, n = plan->nr_ents, next;
+-	u8 row, bit;
++	int i, k, n = plan->nr_ents, next;
++	u64 row, bit, after;
+ 
+ 	if (plan->ordered)
+ 		return 0;
+ 	plan->ordered = true;
+ 	for (k = 0; k < n; k++) {
++		/* what the releases that are left stand before */
++		for (i = k, after = 0; i < n; i++)
++			after |= plan->ents[i].before;
+ 		next = -1;
+-		for (i = k; i < n; i++) {
+-			for (j = k; j < n; j++)
+-				if (plan->before[j] & BIT(i))
+-					break;
+-			if (j == n && (next < 0 ||
+-				       ent_stands_before(&plan->ents[i], &plan->ents[next])))
++		for (i = k; i < n; i++)
++			if (!(after & BIT_ULL(i)) && (next < 0 ||
++			    ent_stands_before(&plan->ents[i], &plan->ents[next])))
+ 				next = i;
+-		}
+ 		/* put_before() keeps cycles out */
+ 		if (verifier_bug_if(next < 0, env, "the entries of a landing pad have no order"))
+ 			return -EFAULT;
+ 		if (next == k)
+ 			continue;
+-		/* swap the two releases, and their rows and columns in 'before' */
++		/* swap the two releases, and their bits in 'before' of each release */
+ 		swap(plan->ents[k], plan->ents[next]);
+-		swap(plan->before[k], plan->before[next]);
+ 		for (i = 0; i < n; i++) {
+-			row = plan->before[i];
+-			bit = (!!(row & BIT(k)) << next) | (!!(row & BIT(next)) << k);
+-			plan->before[i] = (row & ~(BIT(k) | BIT(next))) | bit;
++			row = plan->ents[i].before;
++			bit = ((row >> k & 1) << next) | ((row >> next & 1) << k);
++			plan->ents[i].before = (row & ~(BIT_ULL(k) | BIT_ULL(next))) | bit;
+ 		}
  	}
--	n += release_ents(env, plan, PAD_TURN_RCU_ITERS, &buf[n], &aux[n]);
--	n += release_ents(env, plan, PAD_TURN_LOCKS, &buf[n], &aux[n]);
-+	n = release_ents(env, plan, PAD_TURN_RCU_ITERS, buf, aux, n);
-+	n = release_ents(env, plan, PAD_TURN_LOCKS, buf, aux, n);
- 	for (class = 0; class < BPF_PAD_NR_SECTIONS; class++)
- 		for (i = 0; i < pad_leaves(plan, class); i++)
- 			buf[n++] = release_call(class);
--	n += release_ents(env, plan, PAD_TURN_POINTERS, &buf[n], &aux[n]);
-+	n = release_ents(env, plan, PAD_TURN_POINTERS, buf, aux, n);
- 	/* the sections of the callers: last, a release of a pointer may sleep */
- 	for (class = 0; class < BPF_PAD_NR_SECTIONS; class++)
- 		for (i = 0; i < pad_enters(plan, class); i++)
+ 	return 0;
+@@ -1310,6 +1313,7 @@ static int visit_refs(struct bpf_verifier_env *env, struct bpf_pad_plan *plan,
+ 				continue;
+ 			if (held_ent(plan, i))
+ 				continue;
++			bpf_add_cost(env, bpf_xreg_cnt(st), BPF_COST_SCAN);
+ 			err = ref_ent(env, &new, st, insn_idx, ref);
+ 			/* no location: a hidden slot may hold it, see plan_needs_slots() */
+ 			if (ref->type == REF_TYPE_PTR &&
+@@ -1343,6 +1347,8 @@ static int visit_refs(struct bpf_verifier_env *env, struct bpf_pad_plan *plan,
+ 				ent->nr_cands[arg] = common_cands(ent, &new, arg, ent->cand[arg]);
+ 		}
+ 	}
++	/* each reference was matched against the releases, and each release against the others */
++	bpf_add_cost(env, (pos + plan->nr_ents) * plan->nr_ents, BPF_COST_SCAN);
+ 	prev = NULL;
+ 	for (i = st->frame[st->curframe]->entry_refs; i < st->acquired_refs; i++) {
+ 		ent = held_ent(plan, i);
+@@ -2963,6 +2969,7 @@ static int subprog_take_slots(struct bpf_verifier_env *env, int s, int group)
+ 			err = plan_has_slots(plan) ?
+ 			      plan_take_slots(plan, group, notes, nr, all_ptrs) : 0;
+ 			charge_plan(env, plan);
++			err = err ?: bpf_check_limits(env);
+ 			if (err)
+ 				return err;
+ 		}
+@@ -3507,6 +3514,8 @@ int bpf_pads_settle(struct bpf_verifier_env *env)
+ 		return err;
+ 	/* sort the releases first: hidden slots are inserted into that order */
+ 	bpf_for_each_pass_insn(env, i) {
++		if (env->insn_aux_data[i].pad_plans && bpf_must_abort())
++			return -EINTR;
+ 		for (plan = env->insn_aux_data[i].pad_plans; plan; plan = plan->next) {
+ 			err = order_ents(env, plan);
+ 			if (err)
 -- 
 2.53.1-Meta
 
