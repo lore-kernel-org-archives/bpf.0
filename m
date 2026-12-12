@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084437;
-	b=PKw3qPqszu/tWy7EvO2CNQMo3guvo+rzHaxqaInLgtWE3ienEeCrXv00l4SKFj4MiON7
-	 5DXpeuxwPJhMbsn09YYlj6GJ3BvSm+PKrk8HQHJygb6CGngAvhg+lG5qAITny+SMoq9sq
-	 5lKJAzS7QLvG9YAKKjbUpqaVKr7WVgdgJL7KcOo/yg+vQbhi4AA6XUGaKwhqhNuTteyn+
-	 CdrxOZVe/VG2MuZDZnsKvzPZGyfofSpr148SyMKXRuHNG6WTD81/TYj2flcLCKC+1JTI8
-	 +xUwjw+4kdE3CdjfQs8JCPqpyxmhRtWyIrQxjXM3QQL1ZCBO/hmjF/zp1PwMXKWtNMg==
+	t=1797084586;
+	b=POa7MedKX5r42E1eX7l9QlDSSjeHilrDGxXTbHENagmt468jQm2TIxLG34/XFPjbWcMa
+	 NswtHzvCI0ipOfuBm2p/YZbNlU4y+98yw2ozF/2k6VBWcqR5gvKxWKKSQc3rHOIoE6xos
+	 ki6GdLMDZm/a2ufYVjaRqgLsNNpjkBezZgaP8iyR2Bu+UvgmZRtB7XAUFxtnC4K9iWL4W
+	 MoVRaNZVbLqAhT/ltJ/TPTIyrWnkl4n53fPV0yn7WFFrGXU3WFSSnU8h2omNPdLvubTXM
+	 rpUDtH6uAG1Gf10qZV3Z4W+Dj0inJAw7VLow5cFEmakbaIbpVGuN+Wjd2UCrBXjXAjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084437;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=A3U69c6FHx+piED4/hVW4881RjW6GDgMCF6ZfcJaDFs=;
-	b=kyYeM7cboy5idv3+Q5KcFOAsIUgHocTRXUJyqySTGaKpDS8EzZqGjNF2xQ/P+DQlF9ph
-	 Ej79S/J9mtQPORCblrgUdzIh58FJdT0VAY2z8537hkYcqMLy/QbT9XdLrmFtfwZx2Ggf8
-	 gkyXMyMUy0vLjYMLIrubut49xWukfNYUdNoumKzMuTJWPqBM6VW9Mc3+q+Js8Oa8KydiJ
-	 vTsbiSkjJ0yVe4faaRu/Vq8duZLAXs3OO3qlOXmHviNat5LzgnXWqIsn5T/VzqNvIL1R4
-	 hxlGyBVKrFz8z/oZksChYTVocgLmIk7hPtSxQHaSkobixnuAaK5s1TWtvvHQm5xnftw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084586;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CP00CMuUcf33zxOV9qK3PZQ71se+VjjIXQ4aB0dEesY=;
+	b=W75antKqJKIVeGxIdAIAelWN34HtAoeVD4mAAu6MkPRvcGNLf4ROVzv+WL+VHrsZ3SbQ
+	 N218VKiPTkfrMT+MfL8xCJOz2rq2FhgRUfiKmZMXU2/jeGrll3LbrfDfKyaRRZq9qkdEv
+	 sAQ7p483V6ISJth4IEZAm4T7HWLiQCyLn0IYIytG2IIqbig+w3j/LOJErbsLg5c0tB3km
+	 JBc0EHgkUc855g9wR8w8T3ptKHAyu2Ph2+20PskQ/QYFZvdDWFEm9YTA0FyhTsInhHyKB
+	 Qigq8fGe1pR74hLr82xCKEYKZtebbjTc/GT43SOlpdFtBqUqWTiU4gv7ZKaMxdvWMOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Cimxwwhb;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39CD7606A33F;
-	Sat, 12 Dec 2026 14:07:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39CD7606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="xKaTi/cu";
+	arc=none smtp.remote-ip=95.215.58.195
+Received: from mta1.migadu.com (out-195.mta1.migadu.com [95.215.58.195])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62AC6606A31D
+	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 14:09:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62AC6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Cimxwwhb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=Cimxwwhb25qEoLlcPIpt909anqBIn2VfFhZS9aIVqfFfxdfVtrGbz4XxE+11Ri9P/tEVCqWzetY7M
-	 biQauesbsgrvFOU8+m2hv26WrHi0DcAdLEL0JBWgJANDf2pAjGhG8amXmSBiCeiVZUvOpP0r32Z0MH
-	 QfToErIWq+/TaQUc=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b1d5501ace-8dfd7;
-	Sat, 12 Dec 2026 22:06:57 +0800 (CST)
-X-RM-TRANSID:2ee86b1d5501ace-8dfd7
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1d54f1c17-de731;
-	Sat, 12 Dec 2026 22:06:57 +0800 (CST)
-X-RM-TRANSID:2ee96b1d54f1c17-de731
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v2 2/3] virtio_net: restore the VLAN filter table on resume
-Date: Sat, 12 Dec 2026 06:06:40 -0800
-Message-ID: <20261212140643.47640-3-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xKaTi/cu
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MgoXU9rBVLxZqGNsyEvfpQSYRamwCUWv/bASwFWR15Y=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797084582; v=1; x=1797689382;
+ b=xKaTi/cueQXSKnR0EOnTEb2vnAXJT4fi+Tu+mRmOyx3se0AyqEczp0qCawCOvPMgG1s6mGNc
+ XqmCTOFTxBuVY0S0mUeyz3grZ4CryTCUKvXa6kUJDP3of+2h0zwFksvx0H5AVOEquYF0mjgr9dM
+ 1RDVoluewD59UC6cFFAyRyIU=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 05c1d642e55fc484;
+	Sat, 12 Dec 2026 14:09:42 +0000
+X-Mizu-Trace-ID: 05c1d642e55fc484
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9e868153-3313-4117-914a-02cf0a7cb102@linux.dev>
+Date: Sat, 12 Dec 2026 22:09:24 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -85,62 +58,107 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] netkit: Add software tx timestamping
+To: Nikolay Aleksandrov <razor@blackwall.org>, netdev@vger.kernel.org,
+ willemb@google.com
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ bpf@vger.kernel.org
+References: <20261212085133.146378-1-jiayuan.chen@linux.dev>
+ <b4bff8f3-143d-428c-9265-0acd6b6b8895@blackwall.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <b4bff8f3-143d-428c-9265-0acd6b6b8895@blackwall.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suspend resets the device, which empties its VLAN filter table, and
-virtnet_restore() doesn't add the VLAN IDs again, so the device drops
-tagged packets once promiscuous mode is off.
 
-Push the 802.1Q VLAN IDs again with vlan_get_rx_ctag_filter_info().
-It needs the device present, so attach it before dropping RTNL; this
-also stops a VLAN deleted right after resume from staying in the table.
 
-Found by code review and reproduced in QEMU: after an s2idle cycle, ARP
-on VLAN 100 got no reply. With the fix all are answered, also with eth0
-down during suspend and with S3 and hibernation, and an 802.1ad VLAN is
-not added. The virtio_net selftest passes.
+On 12/12/26 6:15 PM, Nikolay Aleksandrov wrote:
+> On 12/12/2026 10:51, Jiayuan Chen wrote:
+>> veth calls skb_tx_timestamp() in its xmit, netkit does not. A socket in
+>> a netkit pod that asks for SOF_TIMESTAMPING_TX_SOFTWARE gets no
+>> SCM_TSTAMP_SND for traffic that stays on the node, e.g. pod to pod, as
+>> no other driver xmit is on that path. Same for the SND callback of BPF
+>> tx timestamping. Traffic redirected to a NIC still gets one from the
+>> NIC driver, since skb->sk survives the redirect.
+>>
+>> Do the same as veth: call skb_tx_timestamp() in netkit_xmit() before
+>> the BPF program runs, and report the capability via ethtool. Traffic
+>> redirected to a NIC now gets two reports, one per device, same as veth
+>> with a tc redirect.
+>>
+>> Doing it only for NETKIT_PASS was considered too, to get one report per
+>> packet, but a redirect with BPF_F_INGRESS would still get none then.
+>>
+>> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+>> ---
+>>   drivers/net/netkit.c | 2 ++
+>>   1 file changed, 2 insertions(+)
+>>
+>> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
+>> index 82e608e733d9..f076ab63c82c 100644
+>> --- a/drivers/net/netkit.c
+>> +++ b/drivers/net/netkit.c
+>> @@ -106,6 +106,7 @@ static netdev_tx_t netkit_xmit(struct sk_buff *skb, struct net_device *dev)
+>>                !pskb_may_pull(skb, ETH_HLEN) ||
+>>                skb_orphan_frags(skb, GFP_ATOMIC)))
+>>           goto drop;
+>> +    skb_tx_timestamp(skb);
+>>       netkit_prep_forward(skb, !net_eq(dev_net(dev), dev_net(peer)),
+>>                   nk->scrub);
+>>       eth_skb_pkt_type(skb, peer);
+>> @@ -353,6 +354,7 @@ static void netkit_get_drvinfo(struct net_device *dev,
+>>     static const struct ethtool_ops netkit_ethtool_ops = {
+>>       .get_drvinfo        = netkit_get_drvinfo,
+>> +    .get_ts_info        = ethtool_op_get_ts_info,
+>>   };
+>>     static int netkit_queue_create(struct net_device *dev,
+> 
 
-Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
- drivers/net/virtio_net.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Hi Nikolay,
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index cb336f9cc5b3..fea8ce256eed 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -5826,16 +5826,23 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
- 
--	if (netif_running(vi->dev))
-+	if (netif_running(vi->dev)) {
- 		err = virtnet_open(vi->dev);
--	rtnl_unlock();
--	if (err)
--		goto err_destroy_pools;
-+		if (err) {
-+			rtnl_unlock();
-+			goto err_destroy_pools;
-+		}
-+	}
- 
- 	netif_tx_lock_bh(vi->dev);
- 	netif_device_attach(vi->dev);
- 	netif_tx_unlock_bh(vi->dev);
- 
-+	/* Needs netif_device_present(), so do it after attaching */
-+	if (vlan_get_rx_ctag_filter_info(vi->dev))
-+		netdev_warn(vi->dev, "Failed to restore VLAN filters\n");
-+	rtnl_unlock();
-+
- 	enable_rx_mode_work(vi);
- 	return 0;
- 
--- 
-2.43.0
+Thanks you for your comment.
 
+
+> Do you have a concrete workload in mind with this or actual need for it?
+
+The need is BPF tx timestamping (SK_BPF_CB_TX_TIMESTAMPING), not apps
+calling setsockopt() themselves. It is turned on from the host to debug
+tx latency of a pod's socket, no change to the app. Its SND callback is
+called from skb_tx_timestamp(), so for pod to pod traffic over netkit we
+get SCHED and ACK but never SND. With veth we get all three.
+
+
+> Note that skb_tx_timestamp() is not free, especially if CONFIG_NETWORK_PHY_TIMESTAMPING=y.
+> But let's first establish for what purpose do you need it and also why measuring via ebpf
+> wouldn't work for it.
+
+A fentry/kprobe on netkit_xmit() only sees the skb. The timestamping callbacks
+come with the socket and the tskey, so SCHED/SND/ACK of the same
+sendmsg() can be matched by (cookie, tskey). Doing that from the skb
+means going back from the TCP seq and dealing with GSO and retransmits.
+A fentry also runs for every packet of every netkit device, while the
+timestamp is only taken for skbs that were flagged. And the same sockops
+prog already works on veth and NICs, netkit is the only one that would
+need its own hook.
+
+Regarding the cost:
+With timestamping off there should be no difference: netkit has no
+hwprov and no phydev, so skb_clone_tx_timestamp() returns right away,
+then one test of tx_flags. netkit_xmit() grows by 10 instructions.
+
+I measured it anyway, CONFIG_NETWORK_PHY_TIMESTAMPING=y, pod to pod over
+netkit with a BPF redirect, TCP_RR 1 byte, 16 runs of 5s each,
+mean +- stddev in trans/s:
+
+unpatched            17383 +- 601
+patched, tstamp off  17272 +- 566
+patched, tstamp on   15252 +- 609
+
+Off is within noise. On is SO_TIMESTAMPING tx software with the two
+reports per packet read from the error queue.
 
 
