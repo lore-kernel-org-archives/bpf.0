@@ -1,55 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065380;
-	b=mwQnG286simdQMUOuiCny0Cyj9qRUeYsmeskeS9omgeWrx7Fl9vFR2hB4cBZpOLQgXA5
-	 HqIoQHVmNC8AoS1o1B3DZfURKnA5JeAdpR5qURIQAhzs6a+bjhDmGvBEVhz2yt9TPTnoF
-	 VKtuTMj7uREFTKtRhPh5KqzOG/mzUftVYAJnPpdpHDf/sHd9aG0/G0OjVIPkcjJMTzgDC
-	 ZOlfe46BvExrIVXzwPP9jyUZsJ14qjFUjlI21By8X+zRVNc2xcBEbeAKhgScYcMgFtnjZ
-	 9OwrEzLB4oJ4EXjTNqd3E3W3rjyfoRryTLoLSDYXo7L2+zJAy//2pveZHgkjjpByKUQ==
+	t=1797065505;
+	b=BzNIybcy44ZhlShYhzXUg/wmtf2+b6hb15UeoA9aBbBTxNeB38dlJf/01i+vQWEyV+me
+	 yyQ48Gah5ORJ0FTmDNCO2FvfYxXyPlDNeS/1NzgLgtXAuJlxCZ5knwZE//gZ3IIDyDPR7
+	 VfowZEyPSazh80UsP+/5tvJwBOKsNhPWBn/Fvk4AG/wlBPHc0tZxpFg92hB49KLkPgCyX
+	 RgWEE9tH2FNfUKjpr7GFB6h7vLkSOCX6M4nLvZckz7NQmL2p6Ll/iCuGPreFwBiRRHUwi
+	 Onf0LzicNjcheYyTyitZWIe+FuGoZxeQbkjbeuBmSE7bWsWMSrJrDPKXRAnviGvzEbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065380;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=stEouwXTZWdt/bWFW5Rkajy0RQbbOqmvYL5QhUCdFxo=;
-	b=VoieyujquUSBPTy8163gYs3LIcxk85O5APKYIfU8lgiuQ2xnsItNYLbMVYZ+B5jGgEFA
-	 7SwTh4S1ps227ulIYQUcXdBBUV79gdMd4l03AXpaF6XwaS3n19IASuNaJJnVcC167GoO9
-	 9rSouL6w4hLxfPt8NOCCEK5wfk02yEUOp7kRqX+Q0DPkm8EN3T7qLoYPQ77vcgrmpQXLm
-	 x8I/8WY806LpS3Q26hvTVjXo+DtXdQAnQgwvO0y2i/QCE+ttHCVCc5FCZGwHr6cSIbFyQ
-	 MS6OtBH5MMiCAyepiu7kgCCbt4MLnyYkcNOXtcG/vVzkqydnET/4o6Md86SNEFSpSrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065505;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CTLcl6GqrWOfqcy4PKUC22BUfWQauklcZYFtil5CjW4=;
+	b=rjDczMAIXOA5NaFG0OSl3dvxhZMRfIJIjHEfIg0wICxQeWOrDBC2Nnc4B3JV3ZxXfnE8
+	 6lU8Vxr3T0t6nozYxOSSdeH02N3nmaK4WNbt/Q1gXXpd+gQkuIwmhUmdi5KxlU3fp3lgq
+	 6cI6OSrnHaGNi5bdPBZPaFJkgXibgUb6AVuwqPAFo6FscQM/MwRQ4gBFW2l8Qx+X4TV5J
+	 2tG/G/eoxsneZywHWg69SeJVnrL2EBzz2dFY4+L3BOiSvYDVJ8vV5SynsP1aYaCnxHQr/
+	 kztJGEyeuGJx9zYh3MgloouCrWIkzGioElqwvIFixmACBWk3uC6mE9/55xe7XJxWeoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZpTCvTYZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="mm/QxpUK";
+	arc=none smtp.remote-ip=95.215.58.187
+Received: from mta1.migadu.com (out-187.mta1.migadu.com [95.215.58.187])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B40606A31A
-	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 08:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B46606A329
+	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 08:51:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2B46606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZpTCvTYZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 511FF1F00936;
-	Sat, 12 Dec 2026 08:49:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797065379;
-	bh=stEouwXTZWdt/bWFW5Rkajy0RQbbOqmvYL5QhUCdFxo=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=ZpTCvTYZPCi3+gz3N9K+2N2Yhur1AIOb8C66TzCQBAVwuiCh/9OoouRagcJvS3YOR
-	 LbGBtJ7tnKe1WYdthIsjPIiw6DAt6ohU0VRQA8hKMu4NsElvPOuPORBQEQpd0JJ5kJ
-	 HADyc0R/V/dzQ3ANUgfyKfoIZhFtIHLkrrq2m52tzo/auwxlKEsoJWQSoD0QXNJWe9
-	 VNJ7imDwwCF3bkHGu7Ccpd0qI4ycuZJ2V5J18r3dgh2ZyzxPwMKG8IUkc4tEbOn7qE
-	 xenuNP7Pxg/S94lULXbXqVIoNgij6Yon2IoVdZCKnB/Yp75G2zdblH9/C/n9vGsUiG
-	 WLeTmwsSQmFBQ==
-Message-ID: <sashiko-outbox-265242@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf v3 2/2] selftests/bpf: Cover RHASH batch cursor loss
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tianyi Chen" <hi@tychen.cc>, bpf@vger.kernel.org
-In-Reply-To: <bc40dbc571be7e1dcf93b179e5017e1bfc670f32.1797064657.git.hi@tychen.cc>
-References: <cover.1797064657.git.hi@tychen.cc>
- <bc40dbc571be7e1dcf93b179e5017e1bfc670f32.1797064657.git.hi@tychen.cc>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mm/QxpUK
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=WGpn3iNQIVdIWG9499nN1p1lmrQHEnuTff5y3WDGINM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797065501; v=1; x=1797670301;
+ b=mm/QxpUKWQI8sUrYi8QBjnFgTLtroOaxMgWyUQQmBxkoUU3VwieeIMeZwXxcUShUW67clzaa
+ fXGI5zxNl4uUg4WxjSFvnq1A7j/HgqO4PtG0BzHOy1M51yC1TZ92p/qd/XLSnM8MBJlqM2fg6qD
+ aGBm+VjQgND6vSOKRIQojxPY=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 12402102cbf486ae;
+	Sat, 12 Dec 2026 08:51:41 +0000
+X-Mizu-Trace-ID: 12402102cbf486ae
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: netdev@vger.kernel.org,
+	willemb@google.com
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	bpf@vger.kernel.org
+Subject: [PATCH net-next] netkit: Add software tx timestamping
+Date: Sat, 12 Dec 2026 16:51:32 +0800
+Message-ID: <20261212085133.146378-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,127 +71,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 08:49:36 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests/bpf: excessive PASS logging in
-  rhash_batch_concurrent_delete()
-- [Low] selftests/bpf: missing thread startup sync in
-  rhash_batch_concurrent_delete()
---
+veth calls skb_tx_timestamp() in its xmit, netkit does not. A socket in
+a netkit pod that asks for SOF_TIMESTAMPING_TX_SOFTWARE gets no
+SCM_TSTAMP_SND for traffic that stays on the node, e.g. pod to pod, as
+no other driver xmit is on that path. Same for the SND callback of BPF
+tx timestamping. Traffic redirected to a NIC still gets one from the
+NIC driver, since skb->sk survives the redirect.
 
-commit e830df911d93d05a249a55648de77bfcaf292947
-Author: Tianyi Chen <hi@tychen.cc>
+Do the same as veth: call skb_tx_timestamp() in netkit_xmit() before
+the BPF program runs, and report the capability via ethtool. Traffic
+redirected to a NIC now gets two reports, one per device, same as veth
+with a tc redirect.
 
-selftests/bpf: Cover RHASH batch cursor loss
+Doing it only for NETKIT_PASS was considered too, to get one report per
+packet, but a redirect with BPF_F_INGRESS would still get none then.
 
-This commit adds BPF selftest subtests for RHASH batch lookup and
-lookup-and-delete operations, covering normal completion, missing input
-cursors, and concurrent key deletion during batch walks.
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+ drivers/net/netkit.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/rhash.c b/tools/testi=
-ng/selftests/bpf/prog_tests/rhash.c
-> index 0641bd5b0a9ee..f272838efa805 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/rhash.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/rhash.c
+diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
+index 82e608e733d9..f076ab63c82c 100644
+--- a/drivers/net/netkit.c
++++ b/drivers/net/netkit.c
+@@ -106,6 +106,7 @@ static netdev_tx_t netkit_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		     !pskb_may_pull(skb, ETH_HLEN) ||
+ 		     skb_orphan_frags(skb, GFP_ATOMIC)))
+ 		goto drop;
++	skb_tx_timestamp(skb);
+ 	netkit_prep_forward(skb, !net_eq(dev_net(dev), dev_net(peer)),
+ 			    nk->scrub);
+ 	eth_skb_pkt_type(skb, peer);
+@@ -353,6 +354,7 @@ static void netkit_get_drvinfo(struct net_device *dev,
+ 
+ static const struct ethtool_ops netkit_ethtool_ops = {
+ 	.get_drvinfo		= netkit_get_drvinfo,
++	.get_ts_info		= ethtool_op_get_ts_info,
+ };
+ 
+ static int netkit_queue_create(struct net_device *dev,
+-- 
+2.43.0
 
-[ ... ]
-
-> +static void *rhash_batch_update_key(void *arg)
-> +{
-> +	struct batch_race_ctx *ctx =3D arg;
-> +	char value[BATCH_VALUE_SIZE] =3D {};
-> +
-> +	while (!__atomic_load_n(&ctx->stop, __ATOMIC_RELAXED)) {
-> +		ctx->err =3D bpf_map_delete_elem(ctx->fd, &ctx->key);
-> +		if (ctx->err)
-> +			break;
-> +		ctx->err =3D bpf_map_update_elem(ctx->fd, &ctx->key, value,
-> +					       BPF_ANY);
-> +		if (ctx->err)
-> +			break;
-> +		ctx->updates++;
-> +	}
-> +	return NULL;
-> +}
-
-[ ... ]
-
-> +	if (!ASSERT_OK(pthread_create(&thread, NULL,
-> +				      rhash_batch_update_key, &ctx),
-> +		       "thread_create"))
-> +		goto out;
-> +	/* Only the first key changes; no resize is needed at this load. */
-> +	for (attempt =3D 0; attempt < 5000; attempt++) {
-> +		count =3D BATCH_ENTRIES;
-> +		err =3D bpf_map_lookup_batch(ctx.fd, in, &cursor, keys, values,
-> +					   &count, NULL);
-> +		if (err =3D=3D -EAGAIN) {
-> +			in =3D NULL;
-> +			seen =3D 0;
-> +			continue;
-> +		}
-> +		if (!ASSERT_TRUE(!err || err =3D=3D -ENOENT, "batch_result"))
-> +			break;
-> +		for (i =3D 0; i < count; i++) {
-> +			if (!ASSERT_LT(keys[i], BATCH_ENTRIES, "key_range"))
-> +				goto stop;
-> +			seen |=3D 1ULL << keys[i];
-> +		}
-> +		if (err =3D=3D -ENOENT) {
-> +			if (!ASSERT_EQ(seen & expected, expected,
-> +				       "persistent_keys"))
-> +				break;
-> +			completed++;
-> +			in =3D NULL;
-> +			seen =3D 0;
-> +		} else {
-> +			in =3D &cursor;
-> +		}
-> +	}
-
-[Severity: Low]
-Will calling ASSERT_TRUE(), ASSERT_LT(), and ASSERT_EQ() unconditionally
-inside this 5000 x 64 nested loop flood the subtest log buffer?
-
-Every passing ASSERT_*() expands to _CHECK() in test_progs.h, which writes
-a pass line to stdout.  Because test_progs buffers subtest stdout with
-open_memstream(), a single run emits up to ~330,000 lines (~17 MB),
-slowing the loop and flooding verbose, JSON, or failure output.
-
-Checking the error condition first and calling ASSERT_*() only on failure
-would avoid the log bloat while keeping the failure diagnostics.
-
-> +stop:
-> +	__atomic_store_n(&ctx.stop, true, __ATOMIC_RELAXED);
-> +	pthread_join(thread, NULL);
-> +	ASSERT_OK(ctx.err, "writer_result");
-> +	ASSERT_GT(ctx.updates, 0, "concurrent_updates");
-
-[Severity: Low]
-Can ASSERT_GT(ctx.updates, 0, "concurrent_updates") fail if the writer
-thread is delayed until after ctx.stop is set?
-
-main thread                       rhash_batch_update_key()
-pthread_create(...)
-for (attempt =3D 0; attempt < 5000; ...)
-  bpf_map_lookup_batch(...)
-ctx.stop =3D true
-                                  while (!ctx->stop)  <-- exits immediately
-pthread_join(...)
-ASSERT_GT(ctx.updates, 0, ...)  <-- fails (ctx.updates =3D=3D 0)
-
-Because the main thread enters the lookup loop immediately after
-pthread_create(), CPU contention (such as parallel test_progs -j runs or
-single-vCPU VMs) can delay rhash_batch_update_key() until ctx.stop is
-already true, running the lookups without concurrent updates and failing
-the assertion.
-
-Synchronizing startup with a pthread_barrier_t or a readiness flag before
-starting the lookup loop would ensure concurrent execution and avoid
-scheduling-dependent flakes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797064657.gi=
-t.hi@tychen.cc?part=3D2
