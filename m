@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034202;
-	b=N6DqnWj7i2Ap+H9C/PfzI0/jLtPbWrrEgG7af/2OQ+6hsJF46OaRDDt7sD9gX6VnKziJ
-	 mmfz0jq1nWe4cMrwCpdIoQlFlMlkcRcTe6uUTS/ZgZS7eScTUEBgd1JsgjrRC4nrFmRKx
-	 JrtYyNbD/TtfpgVH4CSrYsBNEYhbRHYG+mTp8g3O84ONKT5dGRCf2sdcKpwH8W07bo1ZI
-	 tHlJcYH19fXsby+AhKVn68iAlX96k7Mxq+DTvkjX9bU2uKxjeqvHjpyonNGyrafYk94z5
-	 hIYWlmyZL3YaXBqbrj+DcgOo19x9YjE8OoWOtMiWRMqYIc7MBUoXpvfe8MTFSiHu7Ew==
+	t=1797034205;
+	b=yfZreOnihYJ2MwwggoFmi8to8s+/s79pw14+n8huf9UPne3RXM87OwUV1Bv2tNK0w7GY
+	 lJHi9mF2Z7Q8uSDAs8azYTxbDl8d9a07pshpFDrso4VOw/DT3/ByEI5MFr6JqVC15iTi9
+	 jZfrP0jh8zsC3l1TxIPILAjPoxWAqQSa5Nedx3yMtGc+O2QZskXXK3gueqAOVdBLPaQDg
+	 8k9E5RFqpimfEAALERbic+qNjRjOK0Y+N3idM0ji5gFId1UIojI9IkO6nqhTmxBEh2YVN
+	 cZmOnmKXWEG0jp1UXUdeYNSKgCtQyFZzJ2V0IKUf2hTwbMFEnUlGMyU8kueuOOc8ytA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034205;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=fD2bY24jtkhHvvaBWJCgEpJTmAh5x4WA7hiZj2jN0gM=;
-	b=vivp76my3tgiH3VZGM5Weh/sacg4JcjSrAowa/h0FBtSnCNeSlImVmA34p2IJ32Ao686
-	 z98/iZLYKKUv+WmyeBKxMM/nflRup83ICHNUGgOdwC3rX9TaSHftbSeFAvHU6JmCkbouc
-	 +N2/N1ngPhAPxI06hzTAq91GDplQETQudwWuN5QTeiYUsQyrrg7/PlisHsm8C6mOi5JoI
-	 w0pWrpAe3bbluauXJUcVHXc8gL5zrHOS/Z3gSRHSm0wWCd9xlRc6FN/Oa2hmetwsj1I3t
-	 QhBOa7IWXVRb0W4dmVed52pjLT6r4xLUXm8FvghcJ85febrriPpOFoD4f80PcjBeCkA==
+	bh=s3zEdoYMsjXdAYQ75mGC2rt3IPTKUksKX4h1UP4m2Pg=;
+	b=VYBhXCasEzimW72P+aEV83F5tV4k9Xwk+1gr2+VykTGg+x2JTD/nFh5mcKqdXcpEPAcv
+	 bLYxWWMejcFQBd6V1OKyXkFp2EpHxV6qLT137qUIOhlBXesZ2otoirPeM+Ozw+tquzuRU
+	 KwWjvwQ0GmDykTdywtP42sPDux08lOkwfa1uJPOh02GVIaL5J4fqfelH16TtbU+qh2SRA
+	 uBHeq4Hu75r3GzEOKAi7DR0rxolRV/E6e+RWzLjiMGLOGjWmZmwZKUQpNeKu6UCoVG9DR
+	 uKMk+m2c85qlnH4EC3gOmtThaBMIq2fe8unDpoEUG9iDvDdf/KsQQfm23GHRIzzNiIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0zsP/pSh";
-	arc=none smtp.remote-ip=74.125.231.130
-Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oSjBR3uf;
+	arc=none smtp.remote-ip=209.85.210.67
+Received: from mail-ot1-f67.google.com (mail-ot1-f67.google.com [209.85.210.67])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790E8606A31A
-	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 00:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 790E8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B954A606A33F
+	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 00:10:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B954A606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0zsP/pSh
-Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-862a5ac28e9so523783a34.1
-        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:10:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oSjBR3uf
+Received: by mail-ot1-f67.google.com with SMTP id 46e09a7af769-86156cf8a7eso924894a34.1
+        for <bpf@vger.kernel.org>; Fri, 11 Dec 2026 16:10:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797034201; x=1797639001; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797034203; x=1797639003; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fD2bY24jtkhHvvaBWJCgEpJTmAh5x4WA7hiZj2jN0gM=;
-        b=0zsP/pShpoYMRJfgDtEfv8uBoP/yJByO0VMcGVBUi2odx8rbisiL1tH+8n4cWXpCIi
-         wCrsM2MOgrtjuhqAZzegfhvixLFvfKYT8JRu5+MTsmTBuvUwYibJ3f9RVuV65dBp7vy7
-         +hL7gIbNDyyRrl6A9z3BARPnKNWNTFeRW+Bkmjwv47cSl1qYGdZePdT4sOn7RirQDLMb
-         XRC+ZPGqunnKYWLQF/aWcG/yxRFIV/+COJkV09xbbRipN0alh0bOZ8WrUWyZGcDQSSfw
-         1Ap7YQTKXJV9aZdUdZAN0Qevb/vepoDLiT+g7Nl91nerJYNt0PIwoxn7HpuRu7+fgSb+
-         gr/g==
+        bh=s3zEdoYMsjXdAYQ75mGC2rt3IPTKUksKX4h1UP4m2Pg=;
+        b=oSjBR3ufZmeeJAUA8isHRQI99sKImozjRJWwuCaUCCHqsJiBniAHxW/1d+cS5A62P3
+         vuOmJkFUHTeXbE+C4kfntDPuqS6F334A+CB9V18LtAVDrciwoOjTH2lJw92yCkiKAgcr
+         Tb/D6dNMXozj+EHUg+TZRq1Uk/n9aKCMsnFn0A2HFA/AA/f9AegjLa6OdSwem7cmw66k
+         rOjNa81GZMJxsLjmYM+OwAxhyJmqD6qDbWPaLaacM15FB6Lq5QmFAl5SrP/vSGXZrOAI
+         A1/FUMu8Nh97WI2EQEaIvpKUEzMrc8ja9VmwffAil/hJhc+NywWgCtBz2upfSK6HnM4t
+         T1Tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797034201; x=1797639001;
+        d=1e100.net; s=20260707; t=1797034203; x=1797639003;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fD2bY24jtkhHvvaBWJCgEpJTmAh5x4WA7hiZj2jN0gM=;
-        b=lh81O8FpwCoXQOmTGfDtKUBSVzvWIBsFJ5PVfjIymudixG3VMZpqD+tJ+RVKiXdj1x
-         VkbEyUGNp6yNVGuus1HviLFyp2RSlkJHxvUA4sxREv64zkPlLua5HsekJfs2nL2JkeH3
-         WxzX7Lm8R6RrjBD8ikdldhoAkvi74ALzkILbhmuKjkAYTFsO6E4TtqXi6hhy/nBqKhuD
-         8yRFTkjOBqNyCQfrjDn0EpHd4sPGd1XAbJzb7UTv3x7zyi8YHYDiE3ZAMVMRDeed1CgX
-         962CVLTcBD1aJgND2XLh7FrGFOKVrDZhOcUUC9t4DdtuiEk13yc8ISdt7kV3/0pVQuiQ
-         S1sg==
-X-Gm-Message-State: APuU4Z9l9mgWQHO6VqWHj3VOVoaR8EfV1iiqKM9KhQLwJiTtcDKu2xCe
-	+XAHykbRuHALFkO7T5ZfQNcx+nZaV4PjNZiK9OWZVW3sIhaHbyN3zY3xZw+j+7rd7Cs=
-X-Gm-Gg: AZFdTZfALfWM8ZB3Mtal8v1dekT6UXIv6q/g71JmFdi4nK4Uyyu+zzqcadQLEQR4wB5
-	CWb6enX4acBNjebEjh8LC/pHeugFOFZQDb1PsB9kMD6jQ3vtMcArWEXCrwu4+hAPeS14KgxQkcT
-	SRfJiiSjgvn4czuIHUCG8JAQuSd6teYukHDwDHpfLP6ZLJSruCGmLi7MKQ4Xn/bHi6jhhkSxveB
-	vQ1pSGI52A/uQtqwDjYbiBhI3UOXCoRcPweOCMeTOwgDCk1Uux8/Oadkfkw0mPO5xxVz9hiFfz2
-	RxNHomk/DyonWqQuNGPS5Cl+84bfUcX6nYtf1+EpQY0QYFU0SphI6jn4nk66gVvdCnzLdxJ6Utl
-	ga+XZeENaqlTqVkAL+JCv/7PnV7YHXJi6wwQr1L2tKIcuCzGIiolOJKPns0XFFACn3lzTiEcrZZ
-	WqGHl/PUrX5C2ZAjVtdy6LQ+/VSkmvSd7aPtnq4rvaDtB/Hk5163zbaDwS5VWsXyCnXWccA/JMT
-	fZ0tb92QAJ63I7iuD/SDMrvxyektodmsK1VRh7SIyvFA9Vn0+oiZZhJOH6qjipIa/fe0d6lFWen
-	rP1p+CT4ydUHqufPcwlkJ7BuIH6VNG9Yvv1UR1ZuRPakfy2E4L2ZlL9Y9dHAsVpWUs3rUXZYyj+
-	AUp0DFHl1Qc9DlQim77lSRgqtI7TR/TAV5mQo
-X-Received: by 2002:a05:6808:3208:b0:572:82c4:55b5 with SMTP id 5614622812f47-57fc625c838mr5015791b6e.33.1797034201419;
-        Fri, 11 Dec 2026 16:10:01 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:48::])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57fe71b0e78sm107218b6e.11.2026.12.11.16.09.59
+        bh=s3zEdoYMsjXdAYQ75mGC2rt3IPTKUksKX4h1UP4m2Pg=;
+        b=Lbbi/TZCeNDZ7H8VL56n0X9QOZX4jS2KvQ5mYjg4QjnPxBkd/phiM0deRjAwUgosyu
+         Q6vQ+tuleyBD/O/0rjCX1xPPHfKgrqpIrx8B+5OVz331pDIDhkHDGWzZmiy2iUmiSRe5
+         sujN3PINOAfI++rR6gxfRBSjRC+JGtAuVngKC/2eUB6ZGxTmYn+DeRVY7Q4Xs38X2oYm
+         9X0jh8mVYgf3vNbi0RUgUbF4Rqb6whtO0/zoRbgtdItaZdl9hW+sIme8XHBPlCYIAy2p
+         XcCmu5f1LqI1iS1FmePQqZHXl06rvF+LVSZ7ePeKfkFJ5pYDe5AHggVcOjLr1jgJOM47
+         VAVA==
+X-Gm-Message-State: APuU4Z/8bgAvrbdqheg2snZmFAfFcFmspJaZQeMa3pi3nIOagdte2In0
+	pnIPZ8ALsfFp8wr54L5vWAphC4/IDIgaoE4g7DQm+ybgHvtwyWQunzJDwVrYQl4sGTY=
+X-Gm-Gg: AZFdTZcvY4r4VFe+6FHkjr90brOMQnukyBAq4s+phq1TNbvOTasGUOQSXfI7HDiUiJ/
+	IE96w26aU6Nwr1ha6kxDTrqyikcVXYMp8arykxIQPY9eHSr0xWG5htjq4QN3ne2mmOigezcwSHB
+	afnTYkBvk87kHtGYeOMTPzA8lMzq3Hu51N7Y7F2NzBzIUREH4rwokz4Nx6BqAgEDQ4xlKuQfr1W
+	LirLjyS815/0EG+ewnNob8HbTJ0xRu1roLZ3iYXmn2WNHYNppTtJs3QCVjipls/y2gXKuTixzgf
+	1t4Q0gFPHadew4qLXa7tk44ClZCLwElOI57WSBcJVOeze6o191v/HoNRu+XQZf4cbydYVwHrACH
+	l+I2xqnKcOmZe+xKhUl24/42QTvTlKQLa0QZze2UlpEeUxx6aHU0bOzQO+chriyXA/sC4jEG863
+	3ujzMMO3UyCAFPpuo0sdHR5+D96ki+MhbPxxCCdf6SMyFTC+q8NyW8wCeSEIAFfqmzbjQh3RAct
+	TZs2bOjIZce8zPJ4SgordV7sARXOjC+2t1w9LqKQkW6wduEhDT1QXvAIkQQe//IdafuOD9+aOuo
+	apyqUX7GyNftZKybqehLdsT8G5gtO38KDSo3jjf8Z2rEYsojSOFQRqjSzRhCTzoAccJSG3PRkzQ
+	GlZpG4dSWGYah0YDkUQcAMeMtqZHbuJ0xCWz1
+X-Received: by 2002:a05:6830:84c3:10b0:864:4cab:5dc3 with SMTP id 46e09a7af769-8646c020f7amr516544a34.13.1797034203626;
+        Fri, 11 Dec 2026 16:10:03 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:5a::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd10208sm118948a34.8.2026.12.11.16.10.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:10:00 -0800 (PST)
+        Fri, 11 Dec 2026 16:10:02 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
-Cc: BPF CI <bot+bpf-ci@kernel.org>,
+Cc: Sashiko <sashiko-bot@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -89,9 +89,9 @@ Cc: BPF CI <bot+bpf-ci@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v3 04/12] bpf: Don't log a limit that a failed pass did not hit
-Date: Sat, 12 Dec 2026 01:09:38 +0100
-Message-ID: <dc0eb9a05ec3d0a8ee9a3c4588d88f002a9789ff.1797033492.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v3 05/12] bpf: Keep the cache of checked unwind labels across passes
+Date: Sat, 12 Dec 2026 01:09:39 +0100
+Message-ID: <3d151ecee69d987371e28ce80fa32a4744b608d8.1797033492.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797033492.git.memxor@gmail.com>
 References: <cover.1797033492.git.memxor@gmail.com>
@@ -104,70 +104,57 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2510; h=from:subject:message-id; bh=soZmEFTskROSNGDatp1ks76s21sN72gvQILdEGwikHw=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVumTzTq7dqTrY92fWWeunuTTeia+fPzvOffc8v6PNFBSIix f8PZjlIWBjEuBlkxRZaS//uYjE9U/g60XcYNM4eVCWQIAxenAExk2WdGhhcfbztF/PfdHxPsOt1ofb PikpZ+CxVx7RepiTP7DDVjGhgZmo/2mtVLCos/3TJ993sNv/Pbbn01c72/zqrnirTN/5PFTAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2409; h=from:subject:message-id; bh=cZ4oQV0WklenHxIb/8ybxje73B9jhfHOn1R1uiyYwng=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVumT3Q628+9LZybb85TWphz82ffdEP/G+ufSBnyH+OT6Vu+ m2lNRykLgxgXg6yYIkvJ/31MxicqfwfaLuOGmcPKBDKEgYtTACayJJaRYWvIlaWyFyYLbbxs9H9/1s fulV8kJm1zXnXIoUEyzjHoxyyGf8YbVr9h13xqtWuu+o1pW+fGB/vMmJQirXF+uwAzx9e7dzkB
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-At log level 2, a pass that fails can end with a "too complex" line even
-though the program is below the limit that the line reports:
+check_cb_pad() verifies that a helper or kfunc which is listed as having
+an unwind label really has one, by searching the exception table for an
+entry of bpf_call_cb() in that function. Functions that pass are
+remembered in cb_pads[] of the verifier env, so that each one is checked
+only once per load.
 
-  pass 1
-  ...
-  R4 !read_ok
-  BPF program is too complex: cost 2630826 of 4520302, memory 59178 of
-  271657168
-  pass 2
+The two fields of this cache sit in the part of the env that
+check_funcs() restores from the first snapshot before every pass. So
+each pass starts with an empty cache and searches the table again. A
+program that calls bpf_loop() and needs four passes does the search four
+times.
 
-The first error of a pass turns the log off and lowers the cost limit
-for the rest of that pass. If the pass then goes over the lowered limit,
-bpf_check_limits() sets over_limit and prints nothing. Once the pass is
-done, check_funcs() turns the log back on and removes the limit of the
-pass, and bpf_pads_note_causes() calls bpf_check_limits() once more.
-That call finds over_limit still set and prints the line with the limit
-of the whole load, which the cost has not reached. do_check_all() already
-leaves out its own message about a limit for a pass that had an error.
+The result only depends on the code of the kernel, or of a module that
+the load holds a reference on, so it stays valid across passes. Move the
+two fields out of the per-pass part of the env.
 
-A program that fails twice in pass 0 triggers it:
-
-  r0 = *(u64 *)(r4 + 0)         <- on one branch, R4 is not set
-  ...
-  14 times: if (bit i of r8) { r6 += 1 << i; r7 += 1; }
-  if r7 != 0 goto out
-  r0 = *(u8 *)(map_value + r6)  <- fine if the values of r6 are kept apart
-
-Pass 1 keeps the 1 << 14 values of r6 apart. It fails on the first read
-again and then runs out of its budget.
-
-Call bpf_check_limits() from bpf_pads_note_causes() only if the pass is
-not over a limit already. It then reports what it is there for: the walk
-in bpf_pads_note_causes() itself taking the load over its limit.
-
-Fixes: 3cb2e97f646c ("bpf: Record why a callee is cancelled when its call gets no landing pad")
-Reported-by: BPF CI <bot+bpf-ci@kernel.org>
+Fixes: 6e2b51cb4ccf ("bpf: Check that a helper whose callback may unwind has an unwind label")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- kernel/bpf/pads.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ include/linux/bpf_verifier.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-index 25455fd508d8..b1556dd16c3b 100644
---- a/kernel/bpf/pads.c
-+++ b/kernel/bpf/pads.c
-@@ -3760,8 +3760,12 @@ void bpf_pads_note_causes(struct bpf_verifier_env *env)
- 			if (plan->failed || (plan->used && plan_rejects(env, plan)))
- 				note_causes(env, i, plan);
- 	note_causes_below(env);
--	/* The caller checks the limits before the next pass. This is for a load that ends here. */
--	bpf_check_limits(env);
-+	/*
-+	 * The caller checks the limits before the next pass. This is for a load that ends here. A
-+	 * pass that went over a limit after its first error has that error in the log, not the limit.
-+	 */
-+	if (!env->over_limit)
-+		bpf_check_limits(env);
- }
- 
- /*
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index afb6fb2ba7ef..7e5e93963b16 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -1954,6 +1954,9 @@ struct bpf_verifier_env {
+ 	bool aborted;			/* a thaw does not take it back */
+ 	bool no_mem;			/* a table cannot grow, see bpf_check_limits() */
+ 	u32 pad_skip_gen;		/* see 'skip_gen' of struct bpf_subprog_info */
++	/* the helpers and kfuncs whose unwind label was found, see check_cb_pad() */
++	unsigned long cb_pads[8];
++	u8 cb_pad_cnt;
+ 	/* What a pass writes. Each pass starts from the snapshot. */
+ 	struct_group_tagged(bpf_env_per_pass, per_pass,
+ 	int err;			/* the first error */
+@@ -1965,9 +1968,6 @@ struct bpf_verifier_env {
+ 	bool run_over_budget;		/* in one of its functions, see find_failing_path() */
+ 	bool restart;			/* see bpf_flow_next_is_no_bound() */
+ 	bool guards_late;		/* see bpf_flow_needs_guard() */
+-	/* the helpers and kfuncs whose unwind label was found, see check_cb_pad() */
+-	unsigned long cb_pads[8];
+-	u8 cb_pad_cnt;
+ 	bool pads_late;			/* a global subprog unwinds: see settle_late_unwinds() */
+ 	bool faults_late;		/* a site is not what it seemed: see check_arena_site() */
+ 	bool pad_releases;		/* see release_frame_resources() */
 -- 
 2.53.1-Meta
 
