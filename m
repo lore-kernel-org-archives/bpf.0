@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797035565;
-	b=jY+asdimzwSQlQOY1A83EYMOxDU9gPnmE0tdtJL+hAy1iwXq82VeF++eHPJ0nSSSoC3J
-	 7jv7y51yy/fmMeIux5HmdKGxjIoXQkliXfiugDVrZK4SCfmcK+N4tt5V71D2xS8VjnQdV
-	 F6X9Cwz+FIkapbby6A0u+c2hsvzCuGmzeW5WaCJzZSJaHJ5SfOfUdiLWIczR7ks93bBbX
-	 IsR8v+VEO4E5YOzxej0cMi7tpOndv/jaqqOJRu5uv32NA9DW5qvo/Ly1IQLq+AoQsIDZH
-	 X+toBa5NCK9rNvaiFtawdcpfqzjRyX8qS38iDsr8WZH6U/fR+h6ltsjiX1pmOzpFETQ==
+	t=1797036730;
+	b=0Bb+Fon/iY728GA9JAJfeECLCUE5LeNUXcYFYQ7qQ7/hujW6JkNu1g8OlonBqpoMw44n
+	 0W6w+I2wickDqJNogZz6ohkQorj8VjoQgWOYm8kN2HdYQFemveSDyiSnusIDyviAupujM
+	 qYIlO5f0iu8Phdjkf8GjKKGE54dcgYiNPLgPXbQdwIWoyxzps4BBarfNm1nb45Wz1K+/6
+	 4JJu/vPu9bH+mpCMa5jQhwPdiwhbi8RFId7SfgiI+rQv2yMSV6SX1miKC80Z3sL3yp179
+	 YUVk0zcrry+iSPh7q7hcDNxt/j5EfDDo99+9A0vf46+HfxdFry+RxxrZjp2ziNSjTwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797035565;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Mnw5/iLQJymgYUchdEbIkK55bI+Qj9Eo7lcpdfmjtJc=;
-	b=4CTAIEozau3EWfWsbA93Q8nfEriOB0DVVhll2ZYzSIM4SgPeLuQG2NlIe0xrmHO7gqQi
-	 vrFosec6WNYLpPB0/eSn3SvIEGe2mtebrBMO1bnW35I728jp1wrlxDyxc3GTKSBBG4Wuj
-	 VX5shZ8RlPiRu3tiJKRgNo/D/u6m9MNYWZFwxW0Z9ww+QKR5WsVlMtKEdW1I+ERFpX9vz
-	 18AJt1RdvDQyC+1SNw/1aLU9cgFeJ7DmNaJye3SpPCavchlul6ZG0L/m3TbOihltQHNlo
-	 9MeCBr/iSdbOnU8g3eqT2Us3+GrfpkE+o9LnNedm01eQlDoE1akW4FykSrdbVrnuiNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036730;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=bTXuJWMwt+dWGJ+hWGEmhXkkpGvoK2UyJ7TAhzVmz7Q=;
+	b=Pkz93g8IUyLvPuAd6JWGkjVUKDamYT2dlqH7G9r1SkBiifDrcfp+W8fYTK42i/yzzCRi
+	 rO9TDSKiBSzTPUH8WltJNty4Uc6vmB/2IM2/tzwCT1rm/59b+WdPhTQpFViUVYHLo4+k4
+	 UmYZXSPzAwvr+kcjaIYLuwD3znwSkw/eQgFu1ruiKOJwBLS/Ud4rrZvvtsLvxhFw4k1cZ
+	 N5830L9Kswy7RunSV+tgAht6voFXn4Khy0jYlaoFFGSaCjbJGkDYXyBZh6gvYNttF+58k
+	 6uoW4p9OioDUj0RuWfcMF1k1wHSgG2m4P2H4/TlrQW1yTlNwgDLUWUBwe07JLV+Zoew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=alcs2v8R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gbiglRA/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22F5606A31A
-	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 00:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E50CD606A31A
+	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 00:52:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=alcs2v8R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B982A1F00936;
-	Sat, 12 Dec 2026 00:32:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbiglRA/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C018D1F00936;
+	Sat, 12 Dec 2026 00:52:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797035564;
-	bh=Mnw5/iLQJymgYUchdEbIkK55bI+Qj9Eo7lcpdfmjtJc=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=alcs2v8RXn0AR2CIrNWtC7T0QU/QmNVDvStLCMyALt3q5MSzwcSSqJfSlbCYlRDoY
-	 7G9y+bmOU1RyzuiPKYvIWi7dTGXDzCKZXquNFnFL7iFCqII3pROY3FalAjPO3A4b8a
-	 ZNRQvYG4MC1j8XO+9lgqAhtKLrIIC2zDsTfOF9pRalHloHwKpiukd4zQ4G/WdBkx9M
-	 yu4zkrJJzKl9NL1y9opwLEukWM6y0CJMQGcZn6F+MDg27Kbc/gSlK3tR/GOoAWWUHA
-	 q04UeQa5ghW5XdVRs1vjcemac1mS3fODUx3w8jrSg0GL2g+NUjymP89wAksT1AIixz
-	 V/ZnEG4F5R5IA==
-Message-ID: <sashiko-outbox-264815@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v3 12/12] bpf: Raise the limit of releases in a
- landing pad to 64
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <f69f5699ef25707b13b1a2cf61fd9f73c78d5b26.1797033492.git.memxor@gmail.com>
-References: <cover.1797033492.git.memxor@gmail.com>
- <f69f5699ef25707b13b1a2cf61fd9f73c78d5b26.1797033492.git.memxor@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797036729;
+	bh=bTXuJWMwt+dWGJ+hWGEmhXkkpGvoK2UyJ7TAhzVmz7Q=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=gbiglRA/IMMBzuPKYywkgkAAb2WSdXPgrOHHGoHSY8yPTIM9Y6aQZC4u1NZxyG7LJ
+	 YfHNB8AsQQJWlSxGUk5mK0dql5sMEk1DwSej5gOIT5sd/kEgZqhf+cE2nxnn8IBwpK
+	 cb2cD9KpIsolNMAUBHgZhVRfo9w/42y7pMZ3Iww8i3sgfz1EOdE5KPcqQagM5XupPs
+	 mlehJzN5NOKlc6PS7hewhgPU+NyLl5MvXDX1oTqA27Hm3UGZFjFUunqtQcFgf/O0eE
+	 0Sd0z8K9aCAh4uZgtWvR1TtNUNsAh9R+iNFwrO7N7UKGKAcq6Sr/upVmy0PdZH4Hgr
+	 0ODK3DekrIoVg==
+Content-Type: multipart/mixed; boundary="===============3358859813705217810=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,54 +49,53 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 00:32:44 +0000
+Message-Id: <c678ce3e6ee74f7213d4c4157bcc0c2db4625c536795268267587f051d36450d@mail.kernel.org>
+In-Reply-To: <ffcbb1d0d5b9e036cca6122c40bd76f4ff9f77a4.1797033492.git.memxor@gmail.com>
+References: <ffcbb1d0d5b9e036cca6122c40bd76f4ff9f77a4.1797033492.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v3 01/12] bpf: Don't repeat a pass because the main program can be cancelled
+From: bot+bpf-ci@kernel.org
+To: memxor@gmail.com,bpf@vger.kernel.org
+Cc: bot+bpf-ci@kernel.org,sashiko-bot@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sat, 12 Dec 2026 00:52:07 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: charge_plan() under-accounts retained slab memory in
-  env->mem
---
+--===============3358859813705217810==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 7cbb278b7677b3ad253b9d5bb628cd1fe662f6b9
-Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+> bpf: Don't repeat a pass because the main program can be cancelled
 
-bpf: Raise the limit of releases in a landing pad to 64
+TL;DR: Commit message only: the Fixes: tag may point at the wrong commit
+(ea1cf56c9174 only touched a comment); dff82cb24ee4 appears to have added the
+code being fixed.
 
-This commit raises BPF_PAD_MAX_ENTS from 8 to 64, moves the ordering bitmask
-into struct bpf_pad_ent, and grows plan->ents incrementally with
-krealloc_array(). It also optimizes order_ents() and adds resched points and
-verifier cost/memory limit checks for the larger plans.
+>     bpf: Don't repeat a pass because the main program can be cancelled
+>
+>     [ ... ]
+>
+>     Skip main programs in that check: subprog 0 and, in a load with several
+>     programs, the other entry points. A main program returns to the kernel,
+>     so it has no caller that needs to be checked again.
+>     Fixes: ea1cf56c9174 ("bpf: Refuse freplace on a function that can unwind")
+>     [ ... ]
+>     Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-> diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-> index 2d7fbdf1a26cc..b7cb5186fd8c1 100644
-> --- a/kernel/bpf/pads.c
-> +++ b/kernel/bpf/pads.c
-> @@ -379,8 +379,7 @@ static void charge_plan(struct bpf_verifier_env *env,=
- struct bpf_pad_plan *plan)
->  {
->  	u32 bytes =3D sizeof(*plan);
-> =20
-> -	if (plan->ents)
-> -		bytes +=3D BPF_PAD_MAX_ENTS * sizeof(*plan->ents);
-> +	bytes +=3D kmalloc_size_roundup(plan->nr_ents * sizeof(*plan->ents));
->  	if (plan->nr_callees)
->  		bytes +=3D roundup_pow_of_two(plan->nr_callees) * sizeof(*plan->callee=
-);
->  	env->mem +=3D bytes - (s64)plan->bytes;
+Is the Fixes: tag pointing at the right commit?
 
-[Severity: Medium]
-Can charge_plan() under-account retained slab memory in env->mem when
-plan->nr_ents shrinks?
+ea1cf56c9174 ("bpf: Refuse freplace on a function that can unwind") only
+touched a comment mentioning settle_late_unwinds(), and did not introduce
+the late computation.
 
-When plan_take_slots() replaces a group of 33 to 64 entries with fewer
-hidden slots (for example, one shared lock slot), add_ent() calls
-krealloc_array() which retains the existing 8192-byte slab object in place.
-charge_plan() then credits up to 8064 bytes per plan back to env->mem.
+The (cancels && !did_cancel) term in settle_late_unwinds() that makes the
+main program trigger a repeated pass was added by dff82cb24ee4.  Should the
+tag be:
 
-This allows subsequent allocations in subprog_take_slots() to bypass
-env->max_mem by up to roughly 2x during bpf_pads_settle(). Using
-ksize(plan->ents) here would keep env->mem aligned with actual slab usage.
+  Fixes: dff82cb24ee4 ("bpf: Use cancel_exit to leave a frame that the kernel cancels")
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797033492.gi=
-t.memxor@gmail.com?part=3D12
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48905891287
+--===============3358859813705217810==--
