@@ -1,98 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108119;
-	b=kFCtSwTEh0Nf2yUx4I2gYj/ie5zIgCN24colkqnue34sji3AZmG+ilMHQZHrmwzgFMSu
-	 T13iuKO9jfuh5z7YlKP+krbdg7dMcKXVjPlP4+JbBG9MZE1d4FKFroa25yuRsYAxEmF38
-	 f3qfJkMEagFV/8tQCtQtxJYyE71Zqbh3ACOerGXmHnCPnQYwdUEJJMrap/I0YVWPw08eV
-	 Anff5eW8Sq30Vm7wTCTfaBrVpTUtHRoDqJVxe43LGWrSm7q/Y7MUCqhRdRCmLEILI834m
-	 7aQpNkoMvCuJ+3eGhuSTysLxTg/mURYNDWyzmOtnkrffqO+VyPW9HPoP/tvUzIblmqQ==
+	t=1797108166;
+	b=oqrFYQxO9BTw/QBmHDhDdaIt+HQsJTkl75NlCx1kd7+s7Pr+cYJxDCNBV+nBGz4OKL79
+	 yDUBxYKO4ncFFoFN1YXmkI3+94QY3rxUf+9aUvQGYsWl3VXth476es/j30eCbNMcxFS/R
+	 4EDpypQZDIU9We4r4c5hfihWxupkcGAh2vXp+LszqbFKddkfZpi/hY4tzYAcKa4j616Zq
+	 NRmeCICmoW7MehSAQdSxuIalGBExHGWlP9fQpY0jflB0DZLBZvUqZ2ZzMvpIjkV5L7uYf
+	 r7ZmPRNWlfH8jLN4RZuOaVUqIXOyYNqW+jIfBXbIlL2wjPMLiTseCYlFtSFszLCFG3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108119;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
-	b=iirl/HkiJjx1xqDkcqkUbxYEYzpR8l8eUIAP47vMhGOFeh3I2R4t3SgIbO0QgBd8BUE6
-	 Y7DA5srA0UMo38nnn7fF+tkveAUEA3X9nSeAmBSruyyRh1OJKRdkwYxM6GwsFcJjbLLyU
-	 AKyg25+yYyTzHXnS+e96VPARu22I3CmQxEcHS85OzsWVqdGGAENdm/FwRKDrWBA7S+lrB
-	 sM6PGJZfhSlHAPsO2tM+tDmASULcg4zCqZe00qmynZWWfo9YG/K1rObUijGs7CoV1vcs3
-	 /bbcRoQOLTSwGhZ28slgysltzgJwxRNE/uzrJ9UboXegwHMD+HidT50MNyzlzfh2MqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108166;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fmDKhVTI+v8GlFh68YGaQNZ9MXKCrxpjCdMAoTY1Hys=;
+	b=0fB9RGzsoaclmxtFF/P4YybZsH8KaV1FGgDX7EsTiiLg6cS7iL8Dl94tNs3/7lVG33GP
+	 76L9ylv7z9w7+ni8csp79HVq5YEBElFq3NP1uFqLUHpQ4suoLpJARtFvKI+yXIIabp9zI
+	 5NGl//roSl3maxMjdl/xO4sIdESiC1pxnP79rlETMBuyrQvrqpIlmUYbDL5/LflcRbxas
+	 dL7n2hxiXzIlIb0JFu8F9DouKD3e/e+N7CHABagxxF1WEOLjCutv+3G+bw6JE/dOpu+bj
+	 du5oQg1l9/fZMNy6KKjuHLsESNhJFwcm9xrmcfCb3Q9AkW2QKsRzUdTaKCFs1yg7ZoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LpGnEv9u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 14218606A31A;
-	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACF3606A31A
+	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 20:42:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1paWQwh
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 15E671F01562;
-	Sat, 12 Dec 2026 20:41:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LpGnEv9u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3BC41F00936;
+	Sat, 12 Dec 2026 20:42:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797108118;
-	bh=qYQNKWVsxmE5gylBcCx51kfb3lMdg8Vpk4e4kMHyvfE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k1paWQwhlUWNjhmcoxEgspGb7K6ydRyRCp/8+p5XmBgJUjiByIpW77WOZRBTXvAu9
-	 9DwQ9XwoXz1kDPgD+xq9+FYLabnHISV3pQYo0Ys/RgzXbRY22VMMGatIMJeJxc/9aS
-	 GPNZWMHJVv7+Qk3yiudhdczNH8n/4GdGTtDXCGkXgdfjP8MDTEmHzkev/oedwV0idp
-	 ZhGudbMj7SlmPhCYS3Lfh2EzL30s2YbPGTvzpHdSiu/ZqLq686gEzUVEP1QGY6OjPR
-	 +6omRtlrZUX/rEFwvjbe1eMwgj7cK+d5UsJbL8Q9ZQwGkXag4EaKDrIO0F5Ck7vPCC
-	 guWefd991fm7g==
-Date: Sat, 12 Dec 2026 21:41:21 +0100
-From: Nicolas Schier <nsc@kernel.org>
-To: Stephen Brennan <stephen.s.brennan@oracle.com>
-Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Alan Maguire <almagui@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Omar Sandoval <osandov@osandov.com>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>
-Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
-Message-ID: <ax2xcUEG8504_-T1@levanger>
-Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
-	Alan Maguire <almagui@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Omar Sandoval <osandov@osandov.com>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>
-References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
+	s=k20260515; t=1797108165;
+	bh=fmDKhVTI+v8GlFh68YGaQNZ9MXKCrxpjCdMAoTY1Hys=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LpGnEv9u+B9m+G6mcNcsmkbcsHLh2uNWHV1a73MKTwgcNhAyA8g9iLHdmUZWQ2A6J
+	 u4F5owG/GZDHJ/TUSvNmXgAh/XGs4v3NoE7MBViv7GRCAopFDwOKYnB4xwPsa9Inxd
+	 VuW4SND16keuufOCpDsplgXi7oQE2i0UWjx1XNRfG1LEcN7LJ1no08WfTJT/qET/9c
+	 GyLtHOzLMYCXVoolDDbxdlz+oZdEj8tgiXQmlRaPhmLfNe/ZfbCm5shMB7f9ZSDhm4
+	 4iS0iQbsOn2wrLsLuOHYKnyhBlHRnm8530Qt+G7Yweucf9Xmc+YjMs4HGqYe9hnmKP
+	 Zkewcd2W/vsuA==
+Message-ID: <sashiko-outbox-265999@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net/sched: act_mirred: orphan a prefetched socket
+ before redirect
+Reply-To: sashiko-reviews@lists.linux.dev
+To: shirzady1934 <shirzady.1934@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261211204225.478672-1-shirzady.1934@gmail.com>
+References: <20261211204225.478672-1-shirzady.1934@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,98 +60,57 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jhL2h6T8ts/zYF9n"
-Content-Disposition: inline
-In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
+Date: Sat, 12 Dec 2026 20:42:45 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] net/sched: act_mirred: comment and commit message contradict
+  dont_clone path
+--
 
---jhL2h6T8ts/zYF9n
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+commit 2ebe8330d0cb969e983b6268fc66ea437b529976
+Author: shirzady1934 <shirzady.1934@gmail.com>
 
-On Fri, Dec 11, 2026 at 10:46:55AM -0800, Stephen Brennan wrote:
-> The ".inline" BTF may soon contain more data than just inline function
-> call sites. To reflect this, adjust the component naming to use "extra"
-> rather than "inline". This means:
->=20
->  * The ELF section becomes .BTF.extra
->  * The kernel module name becomes btf_vmlinux_extra
->  * The sysfs file suffix becomes .extra
->  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
->=20
-> In addition to these global renames, adjust local variable names and
-> comments to refer to "extra" BTF rather than "inline" where appropriate.
-> There are no intended changes to the BTF itself. This is just a rename.
->=20
-> Note that the config name is changed without a transitional step to
-> migrate old configurations. Users who built a config on the old
-> BTF_INLINE name will need to update it.
->=20
-> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
-> ---
->=20
-> Hi Alexei, Andri, Alan,
->=20
-> Although the discussion on the BTF global variable approach [1] is
-> ongoing, it seems like there is concensus that .BTF.inline should have a
-> more broad name like ".BTF.extras", and that this should happen soon --
-> before tools begin consuming it. This patch does that rename.
->=20
+net/sched: act_mirred: orphan a prefetched socket before redirect
 
-[...]
-> diff --git a/.gitignore b/.gitignore
-> index f3efefe2db77a..0f76aae80596e 100644
-> --- a/.gitignore
-> +++ b/.gitignore
-> @@ -73,7 +73,7 @@ modules.order
->  /vmlinux.symvers
->  /vmlinux.thinlto-index
->  /vmlinux.unstripped
-> -/vmlinux.BTF.inline
-> +/vmlinux.BTF.extra
->  /vmlinux-gdb.py
->  /vmlinuz
->  /System.map
-> diff --git a/Makefile b/Makefile
-> index f60562fdd64b3..50653a3655bd9 100644
-> --- a/Makefile
-> +++ b/Makefile
-> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
->  CLEAN_FILES +=3D vmlinux.symvers modules-only.symvers \
->  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
->  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
-> -	       vmlinux.BTF.inline \
-> +	       vmlinux.BTF.extra \
+This commit orphans an skb with a prefetched socket in tcf_mirred_to_dev()
+when the original skb is reinserted without cloning before forwarding.
 
-iff this renaming will take place after v7.4, please keep the old entry
-in .gitignore and add a line for vmlinux.BTF.inline to
-scripts/remove-stale-files.
+> diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
+> index 1c98e4d81ebe6..2505967334761 100644
+> --- a/net/sched/act_mirred.c
+> +++ b/net/sched/act_mirred.c
 
-Thanks.
+[ ... ]
+
+> @@ -297,6 +298,16 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, st=
+ruct tcf_mirred *m,
+>  			goto err_cant_do;
+>  	}
+> =20
+> +	/* When the original skb is reinserted (dont_clone), a redirect can
+> +	 * queue it (dev_queue_xmit(), or netif_rx() for egress -> ingress) and
+> +	 * outlive the RCU protection of a socket prefetched via bpf_sk_assign()
+> +	 * at ingress, which may be an RCU-borrowed listener held without a
+> +	 * refcount. Orphan it before forwarding, as skb_do_redirect() does.
+> +	 * A clone never carries a socket.
+> +	 */
+
+[Severity: Low]
+Is the mention of netif_rx() for egress -> ingress accurate here and in the
+commit message?
+
+In tcf_mirred_to_dev(), dont_clone requires skb_at_tc_ingress(skb), so an
+egress -> ingress redirect always clones the skb and never reaches netif_rx=
+()
+with the reinserted original.
+
+On the reachable ingress -> ingress dont_clone path, tcf_mirred_forward()
+calls netif_receive_skb(), where netif_receive_skb_internal() can still def=
+er
+or enqueue the skb via skb_defer_rx_timestamp() or enqueue_to_backlog().
+Should the comment and commit message cite that path instead?
 
 --=20
-Nicolas
-
---jhL2h6T8ts/zYF9n
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsdsWAACgkQB1IKcBYm
-EmkfPxAAgXNysjxipsi9/r3jbMkfREwbOm01rd+gmF2WW6oAlCOiWtd0Njo3VykA
-eWgkVLR1lgyHijleh1C7hdM2Bj/az0FAVrObU9GNBPZaPZKh1nV/4LPSOhLhYRvT
-TWDABw9DsMWI2VlMxDH9D9Ry+L/DKpvZMdjhF5XxWhFmAJu2LdOYIRkGdL7Ldsaw
-056oTHruY4Kqt3ZZnVYCA6+OQdSPSezWZ2/qljJ8S9//hdxHFodkTB7A42nCaiNw
-PlFR03R1HYrpDuY0MhEeyMF3aYg9iziSIgVs8dNAnUnBamo1CZGXyPascNFfoe+U
-LO8q+oUT0v+GEvVzzI8CG+OQDQMOpV/A0DWV7KlGef/yYV7smPrB8jL3lTo7CQVl
-7UrpHtJi4pJJzsdsmW688Zj/DHtRsHvMa3NXTfIi2bUfLvuyD8T3gmMkugjDi3nP
-wcnu+hGXpEpdcjDBuyY5ediZTNcZm4ZrLt7s67jqtUBHYKuXFNz7XwjP7DIUhwhD
-bEFgfN7ASOS0rxnGr+cuoiJ7ZKXuHHE7xCwPuDZjRXwZnqNo4cl8VRtNA+4jlNhx
-t9/+76mQzgwjYOhs+9eT0SySbMgEGy8wkrjO1Sdf8ei7P0QEid6qOJJKDMxRn4nb
-m7YXDKpwd+CAcYjZs+nBGzuihsh1E0HttSADzVnYxxF+Ou0Wlhw=
-=DP83
------END PGP SIGNATURE-----
-
---jhL2h6T8ts/zYF9n--
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211204225.4786=
+72-1-shirzady.1934@gmail.com?part=3D1
