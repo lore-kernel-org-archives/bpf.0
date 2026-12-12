@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066039;
-	b=lxKyPYVkctzoMIxr8LezdP15/LLr/5nsuZAUZ2p/R8U5Ai+iU/4qBOejNIeK0F4r5yvk
-	 TuOSQqAYJmMjunw6pCBW0tYs+znml30GafJSFNL7hCehddECN14Dy1Ecca/DeI+0c/obX
-	 0fVEBd4JX2ly5q6JNQ/uTGSI+5bPgmD+VMA9GrQgDCGLQmlARbt5gkfXPBhi4WbCV0z8p
-	 xGnPVWE0+4JvQKGJml7fAXz5u6S2F+sa94CVuChA5FexAEakl/Kk0kylo7fZGOHgergV3
-	 Jl9HmLJjp/Bzn4x4AugqYeAyhVuGWJjGQ6S8cIzRwFLUHEKUN+p5XNUaKYH6FkdTXkg==
+	t=1797068474;
+	b=OiiIrEVy6XwvKlekiYACcobNFjNOsXBlO1J1yXGxb+0UAs1JbHNeNwICWVKIhetICW8i
+	 XRR2WtuvWX47TPkxTXJo4y47dpN0KjfM147eASc7jAboP++xanAfimBwnlwryHr4inSbK
+	 AAnmMgRFVjT1fFMU7ATAUJgHVh6jAh7X1+ek57EO7FtBSZyr4a5lOYkjmdU9Rd7VuoO3V
+	 glIhN+R9T2nToGGdc1AGgZHkPz2kEN4M2bdkED/cJgHGQ/5IAuayojqCHXqfoT7b45OPJ
+	 YryG9LeUQfjKXZzYbXQ+cKKlBO9QR1fAfGRoAD9lJ0rxU3wj+ycpda9kAmY2dVoiJYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068474;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
-	b=KgF1TNzuwvA2gjhB5rv1/r4LlYoQWjXi8A9BsZziMI6GCnRfZQM157XpsdIQ6LNFMWSZ
-	 930Rqg1OEEi+yMi4xRiNkyJtW86i3tyOoe5rUXKA/Q35Vpvehyoqdk2ErYW0MmD0JJwMn
-	 2wIpbm3qQAt0F1hMPTDwzUF7+xRGrxsdEjWkexZBLBfqRdEnFdJ331PGt89YYq8MPvdTB
-	 xxji7Muf0DfnPfVtGW+2Rwcu/0zytaG7cRMHP36Hyu5KKKNIvLtvaWuPkWI3FyJat/GvP
-	 s4rnQnCrJtDvALlBUskKq9KqXPs52NizjFrYMB+y2cEUiFYc+43OoyxUqoH45ryo8qg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=o/RwcPteLPeZBmIpXRAnm/mYQGUEBb6oBxHJfahyuqQ=;
+	b=xNO9p36Df2PDy6VoiM424grfxroECrHzyqUspUoC53kq4sAzZnw94m6RC+zznKrv80ug
+	 KtYVqEZmcfrz5AUNUfCZGlzsITgucqS4Rp/IY9yGyi4DwLj/M5pCTjraQciia3aVvr6gv
+	 Viq9shT4KVEffYNNdTVDiahm/vE+GvVJf8mb+C0RtLzfnD+A7S4HLCxGn8NKQpgPU6tYS
+	 dCKpMGowMZ00N0nY/LPYWHDCtv9bZhVkXvgVOqL/DWq50TeC2498kTh/sAD+n7X8vc1EK
+	 hIBVVYVxiZKVkeSkRKTU9K3rofuFgo0hXJkX7EWjYjWRDrlW7Zmd4O4VXUa0RlhCUeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX0SQAVR;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=WVpzwIRb;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF92606A327
-	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 09:00:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF92606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C03A9606A31A
+	for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 09:41:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C03A9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX0SQAVR
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so40856a91.0
-        for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 01:00:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=WVpzwIRb
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so16595795e9.3
+        for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 01:41:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797066038; x=1797670838; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
-        b=JX0SQAVRecVGrGAu1E9TqxH2X6cKLaZ3ZRuuPxA6pj25tw5IYGaGRWx4RK6d/+TAxr
-         BsW92cCIMxlbg+LJlJvVWu1/6ORPNLmLuzMk+jEf11U9rj0NFKUibnGRWl1vYO1a6RaN
-         7C6ejyyRp03wd3bUdsUiY2aacHcVgTNjXqWSRz1jCnC/RgiSySf6XFq4FHHxOFZBSBPg
-         AGRmPAQ+wHRuk2Z+4CN3hqQd0vd29BA/e65kySRwFIJC5TPgmkfP0H9jDpYMTgvygit4
-         xGW6D71x73OwY0c2UAS+YV5nMTK2tTPTrDvXyegWbf6l+4zjlE/kzmGOvCSZmMDsJREL
-         3kmA==
+        d=blackwall.org; s=google; t=1797068472; x=1797673272; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o/RwcPteLPeZBmIpXRAnm/mYQGUEBb6oBxHJfahyuqQ=;
+        b=WVpzwIRbfHz6yV3QpW86ASYSSjIvfK+29KGZtk1ERl8XTxNAPCePekztPgUlbuAi++
+         sHPg+uUK23UbddRIHbsFoaJR9nZeiBPtxtYsZCq15EGJW+7la1mI0uzW4pbess0iw6wy
+         vIjEptR2z+tP1oN62oS3KHM0lTdTCu6Z+mQg3wV+DpJGkn6KMf4VZ9jR9zJrOAvpul3N
+         JX0x/uW1QIixATDuUJjcD8POpWHl8uonLuxsVIx4CR94JpNRYaANJyj0cXimPln9UqgF
+         CMPMABZb0/shK+WSTv0XYCmDv7Qxxnr5vYbTuWGDNQigJ5vuBo4WSH5rwJ6e00zz292B
+         Z4mA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797066038; x=1797670838;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
-        b=qt292YzmZdyqr9UMjcDEL9/UxXRMGM+rkj3u/RkP/FU7WMj85JPq+2lOThiZTuKR0Q
-         CVPYOnxRyWLIh7otkAtzElFTBcuxJyElQrrLin1CSWKTDnZSdpWSokeIeJbCDnsl/Cx3
-         y+QBaIukJ5gEzRGFmE+Oju4nHq87A4scf54guJIyvvTpITC3lpTHGAmwghCK0CXdkV2B
-         q1cLeEtiZfgx5NqaLNJdrLAnGN74ToMbp9Ahvab8ms9s/lgq7rBIbA/rlf5f53b63KsE
-         diydsKwzjKlSe/K68B2CEBXclLu6kcom66Vs3lyNByWVyHF18cWNYLYKOhgX+piodpnk
-         OfPA==
-X-Forwarded-Encrypted: i=1; AL+hErEBf02UjLPMEZuQqCdpD8ctuH1/CJOddx8wG0wqmZM4KdVzFj/XDe/FRgX35O/bXUFnM5g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqxNnQPRZ0GAY44vHKFAYJ0LixUs8qbq99zKXY4OHTJvk/6zgH
-	zn3/55R+TjhB85Q0V8IyMoUboBkabHXAQraUmyKJyIFV1aemotBL61dq
-X-Gm-Gg: AZFdTZcejiv3Vq7HWWIIe9oaAqew0KUZXwuog27mB0wbR2WLUkjAznwizTElM1jxndV
-	iT/CD4rVR9wL0uuwKIGFNLTVv7jWSImsEMzKNqtxVwzuv/IT8PXVgw/1lkp1fUNk6AIUOHndVko
-	ZBS3tWj1d4FhS5pVnTIFZKhlbm6sSJ/nmVGfmBwdHHF1IkeiVfZ6K3BNmBXWeGLQTqDEWhGF8Pt
-	cnVvn3DT5EIe4JtQGepak+Vnz+kyucwQAI/UwdpKRW8JHEwq39dASl6XB+WGSI1mXPPPR6UFVQg
-	FdbyMp3fQjRfwfbDTSyKpzRmnkQJ0NmloK9yFuDJi+O/BK1rXfLa/wa83+JDFokbPd1yk65Tk8I
-	mcV5gfIBIOj77CweCJIfyq4RzLw/vhzV97RlKxOZJd5b/parPlhCIUNSx7J+O71asd7YZ3+F7lY
-	yiwqV6jre49SxmAW1oNQ8+P7PMKTFNsPxKb0tFTKGoRwsy5B2qn70eYA2T3TlT86L7v/kTpTHxP
-	KsCz3s8ZOYuzno6fnGIU5QotFLkZFuTAnDdQTTP2v7VG54TgvpjaM986eUo9oKkojJ1hb5vV4oS
-	3ppUcrGcT7t708FRfZc2+ckj1+nfYNiTMav/jEjuF7g4fztwKEVA4/maiSfT4Pp26xg=
-X-Received: by 2002:a17:90b:5247:b0:3b0:a1af:e4fa with SMTP id 98e67ed59e1d1-3b8ea001e14mr206847a91.24.1797066038335;
-        Sat, 12 Dec 2026 01:00:38 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90b9cb2sm4495919a91.0.2026.12.12.01.00.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 01:00:37 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: tj@kernel.org
-Cc: hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	oleg@redhat.com,
-	zhanxusheng@xiaomi.com
-Subject: Re: [PATCHSET cgroup/for-7.5] cgroup: Give processes their own cgroup membership
-Date: Sat, 12 Dec 2026 17:00:33 +0800
-Message-ID: <20261212090033.2034608-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
-References: <20261212013028.2105011-1-tj@kernel.org>
+        d=1e100.net; s=20260707; t=1797068472; x=1797673272;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o/RwcPteLPeZBmIpXRAnm/mYQGUEBb6oBxHJfahyuqQ=;
+        b=zXW2SXS6apl/zALgH0h8MR/snW3VR5xVnzrb09tbGvhyGP/VMuZhtfgKyLH65IydXA
+         zLn+T81jXByKYcbe4qSCp/NUG64l5cbjtgPjcskTWtTVsmApULJgyVzRq4dzNzEA6Xsa
+         FS6vcbqGhFAlG7McL82981B+ut1pSB3i4iX+tl3RZxB1k1iEdAtAj+J6MrfNDgnTBAGn
+         UUmfmq7iIZwc0ZygaHpdD/HS3qb1JluUFs3HiMIq8unHrVEw1mnadhKiyUs7QNnENzik
+         vaqusXCXGAScHLLU6W+GF7UtLt/ITxF1Ap5nutHZqc13MGxMy0aysuI87SrRq9q7Pd4j
+         w+LQ==
+X-Forwarded-Encrypted: i=1; AL+hErG7akkVxBwL5qAurmP8Zf7SRIGg6/+BNUAk4SZKAa8Gu37pTFufCHtsnoau4U32DkDzxbE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8kONaJOVtj8hhSVBoA1WdUPrFLEjRHZZgWtqTigjs2qnyWsOaD
+	t/ci8rQEgOdrpfIJsjNiOcq4VEADLIzi1iwogv7IXR95IWDSY6OdHE0zrAo8hr7sta8=
+X-Gm-Gg: AZFdTZfDAK9sE5MmrxTp2c97CovgU2eH6ObbkWkSIPSttu2SaJldipAMRavp+rPxFxD
+	o/gJyc3OF/QSytyElYpnYkJTjNRJd/qhNJcoZ9rI0MW0JmjkRQVriSoXA957KTX7yu1b69ctpS0
+	dN7+gSzoVwGjD03az/kpsgWN+V/B2wXaYfF2A0YixJn6tRoVDVHxo+lef4n1oYlPqpxuGL7YfG9
+	G4X7+nDakwNsuGU0iscJyrV8JJsFI3D/zppG8RFECEBV2RedF5QDia7eckYYtVrm7kYiNhDjXQM
+	UtoaQjFjISlJvPD8YfUGHWX5cyF+3TQC/BtV5IHSIrgpK6xHtD71hPkvmK4d24OYV7pabMPvo5m
+	Vs1tI7ZyYBtjmApv/AAGF9K8ZZJQWyTF9HbN9riMh96S21dkMjgp7XOvEeAGb0kp4q1I0wz2TsO
+	hWDiz/HeS4V9AJkCYUXLh9f4rZ9qp8AR9vgUXlxmPy0TWQCHiJN7A8nFWA+HuC+GXacd2314nvX
+	BN0ZAPcLw/QFFjJd2gH8H1MnOM020XB4rUaymbZ4imSV0EWYYABDOpdd0Zo3TJqqWHsZkfMR5VX
+	nBeti6Er8q48gQpYzZQJZ39VMYIL4HNQqZgpGHPnx2x0XTg8KwyIjdmkHmeQeH5etYtu+9uLC9P
+	kJNZu
+X-Received: by 2002:a05:600d:82d3:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bc3686ef7dmr13397165e9.5.1797068471526;
+        Sat, 12 Dec 2026 01:41:11 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4960absm160527615e9.8.2026.12.12.01.41.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 01:41:10 -0800 (PST)
+Message-ID: <d030c052-62d2-44fb-ae84-f54dd792cd83@blackwall.org>
+Date: Sat, 12 Dec 2026 11:41:09 +0200
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,41 +92,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 00/15] bpf, xdp: multi-program XDP attachment
+Content-Language: en-US, bg
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
+ <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
+References: <20261211123044.4037985-1-razor@blackwall.org>
+ <DNI7XRXJC8DD.1YDP0NO26JNQQ@gmail.com>
+ <792a37f9-147c-4215-8b47-5b4480140304@blackwall.org>
+ <DNIEB6OZF3BR.10FIRPB11BCP2@gmail.com>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <DNIEB6OZF3BR.10FIRPB11BCP2@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Tejun,
+On 12/12/2026 04:24, Alexei Starovoitov wrote:
+> On Fri, Dec 11, 2026 at 02:58 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+>>     loop, members in dispatcher   9.0  13.4  22.1  31.1
+>>     v1 image                     10.8  14.3  21.8  29.6
+>>     image w/o redirect clear      9.0  10.9  15.2  19.0
+> 
+> Thanks for benchmarking it.
+> That's more or less what I expected.
+> 
+>> chain is freed when removing the wrapper fails. If you'd still rather
+>> start without the image, I can drop patches 4,5 and the snapshots and
+>> bring it back together with tcx/netkit.
+> 
+> Though it's faster I would start without the image,
+> only to avoid churn when it's adopted to run tcx/netkit later.
+> Then in one go one patch set will add image to xdp/tcx/netkit.
+> Does it make sense?
+> 
 
-I ran my tests from [1] and a few new ones on f7169534fa0c and on its
-base 18bafb4ca447, in a 2-CPU guest with KASAN and lockdep.  The
-process has an exited leader and two live threads, and one thread ID
-is written to dst/cgroup.procs:
-
-                                      base           series
-  dst/cgroup.procs                    empty          lists it
-  /proc/PID/cgroup                    src            dst
-  OOM in dst                          no victim      killed
-  OOM in dst, oom.group, another      only the       both
-  process in dst                      other killed   killed
-  OOM in src                          picks it       leaves it
-  test_cgkill_exited_leader_migrated  fails 5/5      passes 5/5
-
-Also with the series:
-
-- When a non-leader thread execs after the move, the process is in
-  dst before and after the exec.  Base has it there only after.
-- In a threaded subtree, /proc/PID/cgroup shows the thread root and
-  /proc/PID/task/TID/cgroup each thread's cgroup, as documented.
-- With del/ delegated to uid 1000, uid 1000 can move such a process
-  from del/x to del/y.  Base fails with EACCES.
-
-test_core, test_freezer, test_pids and test_memcontrol match base.  A
-150 second stress run of migrations, controller toggles, exec from
-non-leader threads, cgroup.kill and reads of cgroup.procs and
-/proc/*/cgroup gave no reports.
-
-Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-
-[1] https://lore.kernel.org/all/20261124033547.2373352-1-zhanxusheng1024@gmail.com/
+Yeah, of course. Let's focus on the core change, we can always do
+the optimizations later. It is pretty self-contained anyway.
+I'll prepare v2 without the image patches.
 
 Thanks,
-Zhan Xusheng
+  Nik
+
