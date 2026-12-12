@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797111131;
-	b=3kma7xPhicoQ+6yb1eE552QQAY44DMU/I1Ue3SAyW9gmPWQ57sbWjBAXnRFPzrM4hUvY
-	 ZgTKqPonsUh79agp0ir7vVGGZaXw98hieZHYzeZOcwiZ2FHJzjxEDMrfU3Wkzytij7dom
-	 WB5Lflj84jtQv19DP9N9DvPPoJIJL36bDFN/TdbGUVPOHPqB0khtRB7Dyx7L5jsCz/Pto
-	 Sf5vFmM4CRLcm2ApwEkkrCcBxehekwhYD4s4f7kYHxKi2Ee0X442So/obbnXBUk//8NsE
-	 4+X1HTDrOXm5qExYetzZmb0MFTqPAl2zpIkLD7Nz/t6SI4QxZ3JlU6Ixwa9lwelwYFg==
+	t=1797111132;
+	b=V6RuGrkWREZH4tqL32aTwy4Xurx8s84CLARhbYEAkuuSJ8Bi3s0ePl3hM/tefiqtosUQ
+	 XsJSTL2v71Cfsq5cQTFXagcDJ5RZgeQmlrJaIdJChincgEumL2K8o8FgtulUjnHAtfQkg
+	 Tvfx15077Gezdy3JR0x0W8OC2uNe5GSnxUCBAvOK6MAXsVavsvHY2Nf81MVfjUTZ1aMiF
+	 NcAQPglTHBvlYZTyY5QIyC7g0OHwo5pBDENuZA3N3naA/gf9N870D0JL1PQB7E5buaFH7
+	 bwwp0UtiOFeG8b5QWoCFc4aKq067kKxAe6Pd3gQKhPONHDItLAa2noShonxME6dkWAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797111131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797111132;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=51A+/95mkCqUjffaZsOMNRR0IFDXvP1MGT2G+JoZK7A=;
-	b=cfxDg4MNCL2UGdA5Qriz0B1H42rZr7R1iw7rsxXsdlt9+q1gicIf73GDjgw9b3hGSdKF
-	 N3Xaw74VvBaYwaWWy84vZOzU/qKcDqArGqiof0dd8DohmYDvT2JBv7k7B7ixspkdp4Ctt
-	 MBhDchm9W9oSQujFzsVAaAENYLd454Ag9rpZTHYIGq9lbzsS91BK52hk245KfrD//TKxK
-	 ExIRgpNlBYH6WVAWpRN3+9bnm5BXP3DxcmNRe5AOZa5bPJ5mnlfIhGce2uWuKLnJ7/2oU
-	 o7eD/v48RZjYXQ6qmAgjRr7cCPMij78E+PBLmDyq0KmY1tzVhWi2MoEvmR7bTSgpQ+g==
+	bh=pnAhFd/CkKh4Ffqn07QTlRQ1e4ZHibDwfo275cslkP8=;
+	b=otlsuNYHyCSDjgBCMu/rRLRDW4HIZBJMM3EF6vB37ZBrk57GZ2uG7xkQRFCi6B05XcVH
+	 6J7J3qokKgKMxxEwqqhlvB1u1pwnyFlh7BfkIokW9ixnhrpaLqIYqAXth6yBq5cTqqdZY
+	 zYAN9/6hVKQuEQHDx2fPEF3JIoPwPx7EwpXgoe642oixJPGFERQUmPYRqzY4CsMMEm3ZT
+	 u3VIHC8L1ZJbq1cp+NtnHPrZck3msYXghtTyf0m53Qh056YZ2wj7rz17q8NqHRR2PZ9Qh
+	 7DH8K0qO/0qLgIydAWazpSIgY8OnBmLWkEUmjfwz6yfzrl4uU1slNOzcuYHf+46+KkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQ7YAjJF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keqqRDmK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45144606A31A;
-	Sat, 12 Dec 2026 21:32:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B15606A687;
+	Sat, 12 Dec 2026 21:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQ7YAjJF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B258F1F00936;
-	Sat, 12 Dec 2026 21:32:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keqqRDmK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CADF1F00936;
+	Sat, 12 Dec 2026 21:32:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797111130;
-	bh=51A+/95mkCqUjffaZsOMNRR0IFDXvP1MGT2G+JoZK7A=;
+	s=k20260515; t=1797111132;
+	bh=pnAhFd/CkKh4Ffqn07QTlRQ1e4ZHibDwfo275cslkP8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NQ7YAjJFpa6c+NKvQhiLkdl5Nj9DyTtPUEGp3InrYpPpCwLqLDxJZ1r0UUgTeb49J
-	 nOqx71Nf3KxP8GM+UiSlgFaM1YUvQKOteGUoGfeqyNF5AMhDfGTB/ioJTD0BmGFLe2
-	 f55oBPwLUHcXhS6CMgQvp0gKDyR7Fanne7GOBcyL52uAWRpQa/TjGnyIFiSMVHXf31
-	 qT/5Q9Rhd9cggLKyk/hwgb9YtzLpe75lN0ZZY7zs8mTAVCP8lpPfVPep8OjzvqwSo/
-	 yyNcEQaUNKUHrORdjy4xirpUhy87scfSr89GjEEYh8PXWa1McsdEf/Lg/aAuQ/XoG3
-	 LKpeoI0olnvQQ==
-Subject: Re: [PATCH net-next v8 1/4] net: dql: add completion coalescing for
- software interfaces
+	b=keqqRDmKt5aP+CjsQVwDq4sY7WZyBlebgLMvduygwprvV1dLGKgG3afKepvWrbGVO
+	 AaAUUqFUVc9okpo6or4tYEBR0qjU8doFrptYnZGkp0HhOJV100DwZr5gKr9i5yy7Pn
+	 KBbIyij48rOXTaSBdzsl/bp73VsHVygW+r64bnYqDNC0AcCR6cnCZZYq8dt1hEJDLP
+	 SL+GH2JKgxpYOdQToWMGjsWFP4HqYyY4+Ta/pVj5O0eHfA1W3HdLvAfLOZZ83ykCig
+	 HD7FjiKyOEt05Do/1wjYCvurcn/2dBYZFz/tJeINTu1Qssq0f15HwI4ssmgTzb8O8x
+	 JYLG64WQqM7OQ==
+Subject: Re: [PATCH net-next v8 2/4] net: add dev->bql flag to allow BQL sysfs
+ for IFF_NO_QUEUE/lltx devices
 From: netdev-bot+sashiko@kernel.org
 To: simon.schippers@tu-dortmund.de
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
  sdf@fomichev.me, j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org,
  linux-doc@vger.kernel.org, bpf@vger.kernel.org
-Date: Sat, 12 Dec 2026 21:32:09 +0000
-Message-ID: <179711112920.3136.7253013997088099027@kernel.org>
-In-Reply-To: <20261208190531.72492-2-simon.schippers@tu-dortmund.de>
-References: <20261208190531.72492-2-simon.schippers@tu-dortmund.de>
+Date: Sat, 12 Dec 2026 21:32:11 +0000
+Message-ID: <179711113106.3136.15092323523589870852@kernel.org>
+In-Reply-To: <20261208190531.72492-3-simon.schippers@tu-dortmund.de>
+References: <20261208190531.72492-3-simon.schippers@tu-dortmund.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,104 +74,108 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The flush path of __dql_completed_batched()
-  (lib/dynamic_queue_limits.c) can leave coal_step_shift non-zero after…
+- [Low] Concern: the new dev->bql flag has no writer in this commit, so
+  the override in netdev_uses_bql() (net/core/net-sysfs.c) is dead code.
+- [Low] Concern: netdev_uses_bql() is evaluated three separate times, in
+  netdev_queue_add_kobject(), tx_queue_change_owner() and…
 
 --
 
-net: dql: add completion coalescing for software interfaces
+net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
 
-This adds dql_completed_batched() for software interfaces such as veth
-and tun, which complete packets one at a time. Completions build up in
-coal_pending and are passed to dql_completed() once the per-queue
-coal_usecs window has elapsed or more than limit objects are pending.
-When stall detection is enabled, the step shift is forced to 0 so that
-last_reap stays current.
+This adds a bql bitfield to struct net_device. When it is set,
+netdev_uses_bql() skips the IFF_NO_QUEUE/lltx exclusion, so the
+byte_queue_limits sysfs group is created for those devices. The check
+is still gated on CONFIG_BQL.
 
-> diff --git a/lib/dynamic_queue_limits.c b/lib/dynamic_queue_limits.c
-> index acef6a35ba3dd..78107b4c7866b 100644
-> --- a/lib/dynamic_queue_limits.c
-> +++ b/lib/dynamic_queue_limits.c
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index 694b6d29f6807..d59ed08e89891 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
 
 [ ... ]
 
-> @@ -187,6 +188,79 @@ void dql_completed(struct dql *dql, unsigned int count)
-
-[ ... ]
-
-> +bool __dql_completed_batched(struct dql *dql, unsigned int pending)
-> +{
-
-[ ... ]
-
-> +	/* Check the window once per step of limit/16 to limit/8 objects,
-> +	 * which is often enough relative to the limit. Without a window the
-> +	 * step is 1, so that every object is flushed. With stall detection it
-> +	 * is 1 as well, so that every object takes this slow path and keeps
-> +	 * ->last_reap current. Each then reads the clock, so stall detection
-> +	 * makes completions slower. Setting stall_thrs, or coal_usecs to 0,
-> +	 * in sysfs also sets the shift to 0.
-> +	 */
-> +	if (usecs && !READ_ONCE(dql->stall_thrs))
-> +		WRITE_ONCE(dql->coal_step_shift, fls(dql->limit >> 4));
-> +	else
-> +		WRITE_ONCE(dql->coal_step_shift, 0);
+> @@ -2537,6 +2538,7 @@ struct net_device {
+>  	 *	upper and can't be replaced or removed through this device.
+>  	 */
+>  	unsigned long		xdp_from_upper:1;
+> +	unsigned long		bql:1;
 
 [Severity: Low]
-Can this read-then-write of coal_step_shift overwrite the reset done by
-the sysfs stall_thrs writer?
+This isn't a bug, but nothing in this commit sets dev->bql. Until a
+driver sets it, the new override branch in netdev_uses_bql() can't be
+reached.
 
-The comment says that setting stall_thrs in sysfs also sets the shift to
-0. That reset comes later in the series, in "net: bql: provide support
-for dql coalescing for software interfaces", in bql_set_stall_thrs().
-That change makes the comment accurate:
+Later in the series, "veth: implement Byte Queue Limits (BQL) for
+latency reduction" sets it in veth_setup():
 
-    dql->stall_thrs = value;
+drivers/net/veth.c:veth_setup() {
     ...
-    if (value)
-        WRITE_ONCE(dql->coal_step_shift, 0);
+	dev->lltx = true;
+	dev->bql = true;
+    ...
+}
 
-The race itself is still there at the end of the series. Nothing orders
-that store against the flush here, so this interleaving looks possible:
+That gives the flag its user. Could the changelog mention that the veth
+patch is the intended consumer?
 
-CPU0 (veth NAPI, flush in __dql_completed_batched())
-    READ_ONCE(dql->stall_thrs) returns 0
+>  
+>  	struct list_head	net_notifier_list;
+>  
+> diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+> index 5c0402389c6d1..33561b46b592c 100644
+> --- a/net/core/net-sysfs.c
+> +++ b/net/core/net-sysfs.c
+> @@ -1977,10 +1977,16 @@ static const struct kobj_type netdev_queue_ktype = {
+>  
+>  static bool netdev_uses_bql(const struct net_device *dev)
+>  {
+> +	if (!IS_ENABLED(CONFIG_BQL))
+> +		return false;
+> +
+> +	if (dev->bql)
+> +		return true;
 
-CPU1 (sysfs, bql_set_stall_thrs())
-    dql->last_reap = jiffies;
-    dql->stall_thrs = X;
-    WRITE_ONCE(dql->coal_step_shift, 0);
+[Severity: Low]
+This isn't a bug with the current users, but netdev_uses_bql() is
+evaluated separately at three points, and it now depends on the
+writable dev->bql bit.
 
-CPU0
-    WRITE_ONCE(dql->coal_step_shift, fls(dql->limit >> 4));
+The group is created in netdev_queue_add_kobject():
 
-Until the next flush, this leaves stall_thrs non-zero while the shift is
-also non-zero.
+	if (netdev_uses_bql(dev)) {
+		error = sysfs_create_group(kobj, &dql_group);
 
-In that state, completions inside a step stay on the inline fast path
-of dql_completed_batched() and never touch last_reap. When a step is
-crossed inside the window, the hold path also skips both the last_reap
-refresh and the stall-gap flush, because of this check:
+Its ownership is changed in tx_queue_change_owner():
 
-    now_j = jiffies;
-    if (!READ_ONCE(dql->coal_step_shift) && dql->last_reap != now_j) {
+	if (netdev_uses_bql(ndev))
+		error = sysfs_group_change_owner(kobj, &dql_group, kuid, kgid);
 
-Take a slow trickle after a burst, with the limit still large. The next
-flush could then come several stall_thrs periods later. Would
-dql_check_stall() then compare against the stale last_reap from the
-sysfs write? It would then increment stall_cnt, update stall_max and
-fire trace_dql_stall_detected, even though completions kept arriving
-the whole time.
+And it is removed in netdev_queue_update_kobjects():
 
-The commit message gives this false stall as the reason for using a
-step of 1 under stall detection. Since the next flush sets the shift
-back to 0, the effect seems limited to one spurious stall report.
+		if (netdev_uses_bql(dev))
+			sysfs_remove_group(&queue->kobj, &dql_group);
+
+If a driver flipped dev->bql after the tx-<n> kobjects exist, these
+results could disagree. In that case sysfs_group_change_owner() could
+run on a dql_group that was never created, return -ENOENT, and trigger
+a WARN during a netns move.
+
+The only writer at the end of the series is veth_setup(). It runs from
+alloc_netdev_mqs() through setup(dev), before register_netdevice(), so
+none of the code in the series can hit this. dev->lltx and IFF_NO_QUEUE
+follow the same unwritten convention of being set in setup().
+
+Would it be worth noting in the @bql kernel-doc that the bit has to be
+set before register_netdevice()?
 
 > +
+>  	if (dev->lltx || (dev->priv_flags & IFF_NO_QUEUE))
+>  		return false;
+>  
+> -	return IS_ENABLED(CONFIG_BQL);
 > +	return true;
-> +
-
-[ ... ]
+>  }
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208190531.72492-1-simon.schippers%40tu-dortmund.de
