@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797201769;
-	b=q62IcZ4L/tBu/J40FzvyAv7Z2WXCcgphmgi4OOQ5U2UzxwAGm3l5B17aknHcR0W55tOb
-	 P40z6fEVN1YBVtLR7jaqUnlrxis6H0aPCEYvtB0dlKxqtEScozfp4x1BDS3aVji4Gu7y3
-	 86szaCm0u9J7T8FAOAI6rbd9/152Z1TjITzepaju+3F93Jo5aLzRBV9JzZ+/h9M9kO7qm
-	 /HGWdUhHnBgxeAT4VRK6xoBUxM7VntWrle7z9j7RTAfCklKwRFGnpeVmUaIFdi1ICpjZF
-	 46k6sYRPXVgNxSYi25QJMMncd63UqTnXLIhaBkUzDYLUEwScN7EM9/lelssMVSv86HQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201769;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:From:
-	 MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Hp+ApDLXgVPyuTcRSsO71HJkt06znJnHjndM2092yO4=;
-	b=d2dyGxaVcCixA4zW3A+dgRI/d2WF+5z9DzW5HP+2BqlgObMk3pTWhwfZJimCtGbh6269
-	 I4+wNq+D7TzYfRcGwKgUeR5Tu37ifKPmLFMEQRSEGLSN8ujkKmBPCzh/mgEH6FxKpk4iG
-	 S6z7EZaOg9Kau5g37YtX4PWoSDKbB2ReIG8BoLGbDHkOaCIMw+birsDGqG+GcOmnfocj2
-	 Tm9GfQgSkLl0zrY03HIKCB5YEYvssVfz3yVeQbuKI7FMFCLuVxrp6Rbasddew8tpJCycY
-	 2UIHjCY1J1QfiiWuWYnmNyjwHQYv8KxYHlos4I/KhUxkKUcrJz//OmFWKzKscFAwBLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LG0iybAB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797201896;
+	b=s+r1zC+/rZByT1FIQPbfHaA2qPKp7LmXHjiVFRt5Zn9TW2Cf2Dh6YHVmR5w+FqCX2cW8
+	 st4iuIk2A6V+M7jepTqRQR7GFKeZ9VD7jEkQrZkGeY44f0P8vjW1dqoyGJCXH3u+u9O7l
+	 4q70kr2r6SSTR1jF9VK6UobECm8TaAKQOcIEuC7TqwRdNgGlin7Tvnv4eX/X28y4baNBK
+	 z8KFf7YcEynE04A+RvaUDfoTHL7hTwfSMbFQnb12RkVrwrKrMkj7oS7hWRwvhXO7rUpaj
+	 jxaWcp1C9D6v1/LZMKFv9Q51scSsIUwtCQR90NoqRynBCrAkS7V2pqYuN603h+7XtQg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201896;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lRheWA6RMkCfFSP6KzU+83Z1+A8nVYJ+KoBjiEmYUrY=;
+	b=sseUbGrDUg7QY9hKnwae2PxYRB/K0P5z0EYvJHP6HSbNa69JG8rC1MkE03RsCiU4iSjE
+	 jOf1gFnz66rpMo6spJZMrZvc5V4n/OwtDRMxZwj7+gOblTTB/hPKzFsWVXHovvExtxKwe
+	 NXwghj/4TZKkun6HmY+3/ezG4cycnZ/P+tCTZy5sQsJayHY+x8xcNFYRVj0DqBLEBjOFg
+	 OLgZJn5/8fqdyAg98Xkd8V9D976VfIjM/RdwLtm2taKADc/njE0dgPaCCzHXKNzvLPKvm
+	 pZrHrCEr666tRDbp30WRZdxxmpHXI54xxugCkEmlB4Hr5Tv/NWz7gLduLT9mdSVkFRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AsUOJXe/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E60E606A31D
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 22:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E60E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473C9606A31D
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 22:44:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LG0iybAB
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f0462fc534so1520730e0c.3
-        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 14:42:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797201768; cv=none;
-        d=google.com; s=arc-20260327;
-        b=l/et5CqMowZ9A+mzSo15+i23uIE/iMY6Q05K88hRdSCpwQiJ4eMte9QelCixbBQjaC
-         AhbxAmHxqO+R5aq3enLKVvBGLQuKPpt0cz12Jxq7fF1JekIA9ctWu4jdyPV/uAR3rJwc
-         uHiTwy7UDPzdPKj4CclfPs9jmIALw7SatZkbfvPDAdBdF6lHpsnnc8yJe/5DDVTgeG/I
-         8YC5PXUemN3BYvtak4gJRpxoabzHdI7rutgm+8Ii6QqtELpw+4QoftPAqTtj/bt46VJp
-         UayUANRbFGMcB/Dai6y4hgfmJvZ4t+29CcWQyfueUJ1jU0xLsjI40TTskHNL2GWm13l1
-         UDyA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=Hp+ApDLXgVPyuTcRSsO71HJkt06znJnHjndM2092yO4=;
-        fh=DF7wuetHk2ZKJLjua6264ZuZhM47W6K7OhYNvKkaBxA=;
-        b=SjHhjc8rTnza8dxIHjiL+ASpXPI+11fmmtFW7QJBJxSAAt2sDYvJazGg9qG3xAuS2P
-         y6oqhL+YpWe37QZhOQJsWcjZsbKhh/yJBWw8lWNngV8CMdRcyDx6AX9PCZugT+N5tM0F
-         zptwzl70hHn/rH9ihql7n8gnWmdisWEhY13/IduLZe+u/aJ5JhKgqA65keCjuggTwzVW
-         WHmMRc1WTTzHiqlJiHRb9RFu325JqC5iJ5b+JYUpht5rRIWxvrnQBODC0RSt02zv7q42
-         zTs4UJZVq64T3aZP9ML8Pa1tlsMPdFOTAPyihkJFnr6ukgLYYcyeZiMkpmzEDTMFWmMm
-         jTCw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797201768; x=1797806568; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hp+ApDLXgVPyuTcRSsO71HJkt06znJnHjndM2092yO4=;
-        b=LG0iybABMkoUhkLvmkwXsp8c/BcU0yQzT9kmDKBCV2tXEXg6g9GwJcSFNSTDd+yV5r
-         8e0AIg+yZaCybHBZ3s5jX7t55f/JcJcXU7wtpZBAzIX2jGsk1idk5v6giZaUq+CP3uaC
-         odWZJWB0uTmHvv9hJsjog3jAJYRFakb/U2VHQo65dWXIob5iGMJaXvx5EyDkG0kXMq9H
-         04kRniyWA+KK+Fs8ca1f0mxJr4fvKXGuv/bhRXgeJevZ2jXCjJbe+HPY1835PZmkHx/J
-         ZnS4LI4nmcirV2EllX44j0BQ08NUrPQfx4/6Bn7Td1QpuDd6jBEYpqvXyZLr0NrpN67E
-         hG3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797201768; x=1797806568;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Hp+ApDLXgVPyuTcRSsO71HJkt06znJnHjndM2092yO4=;
-        b=L120gr7M8MMqCr7OFyf6qPQ9PQl49Idwd+hpNBC6dF+TSWx9RgPUWgxMlCpxKa2u6N
-         W3J3smjb6rIpgr62g2H61zWnqTvu3MYQiWvZDwAkHVHGH3ob4RoUjnWB/R3OO+ZclbK1
-         UoXEUTC3l/Ml/sxtvYpSAzbcUCaJBMbM/z4Ho9f4S3Re9fDOSf2ml0t+bERn/uQPlYDm
-         wISrcetz6XnQie2VuvQGH/cLzOum+b5jeydNxpo2d8Zf1f09ZKYlnseBjyNUV29Ktiuk
-         9+oM4goLbOU+x0BDTk+t3wTi+6u4FUrU7HwFwKPxPKA8i2g6iQ/x7fUcm3LME5uYnf3B
-         otZg==
-X-Gm-Message-State: AB4q+uFlKnORS3MwOoDbG/Ql7Gb3IzUSs4uieXD6npwieynwBOpyrhEX
-	ZmdUi/RbiIGY9g7xMgw0SZvH3nYGsenx1hASS5+X0v1ueV0v4DjjltF4B7F0cjauohp660axbk4
-	dPHnnFY9kf2MvPnrtzCWBBHBZrGd1jvVruiP1g0w=
-X-Gm-Gg: AZFdTZfVvGPUHwua2FPtCsrws9xiG+vHtsR15Z7/M74iSWkX0upbNJWJSMFwzM39kSh
-	WmK1Df7l7ZP+eQ7LC5oFbAgCjQLFqLIN8y3O1J6vOWZT4WDh8j6txo5zkDF2Pxl32HhnK73zNgQ
-	nzqIVryce22DkB6NvhZtqNlZAkSnq09DG1F68jgkp0NvJ/CTK+dgfa9gRGLO22ymAlFCaJuH1rw
-	u7MzURzRKLfFQzezNmbnaowTkGUtQw/n5jP4Epl/ARzJQcyowr42+lyb0Xg2S0lGkKmb1FzJyBE
-	wmSzTFTLis8f6xujVpdyoHa+5UGbTiCG1KKFkJhoxVlQWmmbWhXwAgEz4zTvUTD7N+kEvZRAbRm
-	kemy35gkryDLzgAsMeSuLgl8QUIOxzRI9xNP1yLdTNfmyGKvGRKv3UWnhsbvJRWf4gZiw1wfs52
-	QDEd5dq0/aaj+/8YJnaqy69ZIdC875o37RNMOmsRmctu838vukjWKKxg5ar57gqNBncEhG/BULX
-	4DXHD0=
-X-Received: by 2002:a05:6122:134a:b0:5f0:460c:c48b with SMTP id
- 71dfb90a1353d-5f17eaaf29cmr3086587e0c.18.1797201768430; Sun, 13 Dec 2026
- 14:42:48 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 13 Dec 2026 17:42:48 -0500
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 13 Dec 2026 17:42:37 -0500
-From: "Mac K." <mackontny@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsUOJXe/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F2D71F00936;
+	Sun, 13 Dec 2026 22:44:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797201896;
+	bh=lRheWA6RMkCfFSP6KzU+83Z1+A8nVYJ+KoBjiEmYUrY=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=AsUOJXe/OqBeiCO2F7ejTvEBtUzIsnuLt/krwjSj8ZXtZQu3kcLmiSLtd1DMsq+E1
+	 QNXb731mkSOBR3t0FoWrVIz/QKuBiQVWWgfIQODa0oGH/cGH73dSTI6iB1nrZEzxwK
+	 kxrGUl5VcSqrFVD6hQ3FI2KGelz2plANR/BnOGOuxcnIqIpYN8z01MaA1fbPd1LXiQ
+	 jw7fN1QAF/Rc5YjSy+LX03aR3mL0yXqOmK8gT2mJjlJiTRi14dAYZAyobBn1x8hbTu
+	 3xsAXpPI35gyXSISN/Pkf2mIjrimT8KTy+PFbIXhLC5v/mQcM4+i/2JHJOXAM/ur8R
+	 /TJOIjUwcU3YA==
+Message-ID: <sashiko-outbox-267365@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 08/22] resolve_btfids: Follow an errno through
+ a spill
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <20261213223126.3689016-9-alexei.starovoitov@gmail.com>
+References: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
+ <20261213223126.3689016-9-alexei.starovoitov@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,53 +60,150 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:42:48 -0500
-X-Gm-Features: Aa3M54omdcmlnYca18vPIPkJHEvmtMgwFUV1w3kiLSDBs5MIowGDEsAw9xzJ_c0
-Message-ID: <CABbdYBPEGxoUjcmsKzW-Z5Xh_Ms5s=T42o0o7zZieJW995YWKg@mail.gmail.com>
-Subject: [PATCH bpf] libbpf: reject reserved st_shndx for STT_SECTION symbols
- in linker
-To: bpf@vger.kernel.org
-Cc: andrii@kernel.org, eddyz87@gmail.com, ihor.solodrai@linux.dev, 
-	ast@kernel.org, daniel@iogearbox.net
-Content-Type: text/plain; charset="UTF-8"
+Date: Sun, 13 Dec 2026 22:44:55 +0000
 
-linker_sanity_check_elf_symtab() validates section indices only when
-st_shndx < SHN_LORESERVE, allowing STT_SECTION symbols with reserved
-indices such as SHN_ABS (0xfff1) or SHN_COMMON (0xfff2) to pass.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] bpf: x86 MEM() ignores index and segment causing false taint
+  and aliasing
+- [Medium] bpf: simulate_insn() fails to invalidate MEM_SLOT on base reg
+  write
+- [Medium] bpf: merge_state() ignores last_store and prunes distinct
+  spill paths
+--
 
-Later, linker_append_elf_relos() indexes obj->secs[src_sym->st_shndx]
-directly whenever a relocation references an STT_SECTION symbol,
-causing an out-of-bounds read and SEGV on malformed ELF inputs.
+commit ab3a79a87777ea157cea45dcc827ec142e496ddb
+Author: Alexei Starovoitov <ast@kernel.org>
 
-Reject STT_SECTION symbols with st_shndx >= SHN_LORESERVE during symtab
-sanity checking. Verified with a minimal crafted EM_BPF object under
-ASan/UBSan: linking now fails cleanly with -EINVAL while a matching
-object with a valid section index still links and finalizes cleanly.
+resolve_btfids: Follow an errno through a spill
 
-Fixes: faf6ed321cf6 ("libbpf: Add BPF static linker APIs")
-Signed-off-by: Maciej Kontny <mackontny@gmail.com>
----
- tools/lib/bpf/linker.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+This commit extends the resolve_btfids instruction decoder to record base
+register and offset information for common x86-64 and arm64 loads and
+stores, and tracks the last memory address where a failed call's return
+value was stored in text_retval.c using a MEM_SLOT pseudo-register.
 
-diff --git a/tools/lib/bpf/linker.c b/tools/lib/bpf/linker.c
-index d537388..b112d53 100644
---- a/tools/lib/bpf/linker.c
-+++ b/tools/lib/bpf/linker.c
-@@ -973,8 +973,11 @@ static int linker_sanity_check_elf_symtab(struct
-src_obj *obj, struct src_sec *s
- 			return -EINVAL;
- 		}
- 		if (sym_type == STT_SECTION) {
--			if (sym->st_value != 0)
-+			if (sym->st_shndx >= SHN_LORESERVE || sym->st_value != 0) {
-+				pr_warn("ELF sym #%d in section #%zu has invalid section index
-#%zu or value in %s\n",
-+					i, sec->sec_idx, (size_t)sym->st_shndx, obj->filename);
- 				return -EINVAL;
-+			}
- 			continue;
- 		}
- 	}
--- 
-2.47.0
+> diff --git a/tools/bpf/resolve_btfids/text_mc_x86.c b/tools/bpf/resolve_b=
+tfids/text_mc_x86.c
+> index 0d50f4adbe63f..8852f5c68acad 100644
+> --- a/tools/bpf/resolve_btfids/text_mc_x86.c
+> +++ b/tools/bpf/resolve_btfids/text_mc_x86.c
+> @@ -9,6 +9,8 @@
+>  enum { RAX, RCX, RDX, RBX, RSP, RBP, RSI, RDI, R8, R9, R10, R11 };
+> =20
+>  #define I	MC_IMPLICIT
+> +/* From operand N on: base, scale, index, displacement. The index and th=
+e segment are ignored */
+> +#define MEM(n)	ADDRESS(n, n + 3, 1)
+> =20
+>  static const struct mc_pattern x86_patterns[] =3D {
+>  	/* A 64-bit immediate, MOV64ri, may be a runtime constant, which the ke=
+rnel patches */
+> @@ -45,6 +47,9 @@ static const struct mc_pattern x86_patterns[] =3D {
+>  	{ "TEST64rr",		TEXT_CMP_IMM, VALUE(0), .predicates =3D { SAME_REG(0, 1)=
+ } },
+>  	{ "JCC_1", COND(1) }, { "JCC_4", COND(1) },
+>  	{ "CMOV32rr", COND(3) }, { "CMOV64rr", COND(3) },
+> +	{ "MOV32rm", MEM(1) }, { "MOV64rm", MEM(1) }, { "MOVSX64rm32", MEM(1) },
+> +	{ "MOV32mr", MEM(0) }, { "MOV64mr", MEM(0) },
+> +	{ "MOV32mi", MEM(0) }, { "MOV64mi32", MEM(0) },
+>  	{ "LOCK_PREFIX",	TEXT_OTHER },
+>  	{ "NOOPL",		TEXT_OTHER, .nop =3D true },
+>  	{ "NOOPW",		TEXT_OTHER, .nop =3D true },
+
+[Severity: Medium]
+Can ignoring the SIB index and segment operands in MEM() cause false taint
+and aliasing?
+
+Because uses_of() includes the SIB index register in insn->uses and
+simulate_insn() treats uses & ~insn->base as the stored value, an indexed
+store like movl $0, (%rbx,%rax,4) when %rax holds the return value sets
+s->last_store to (%rbx, 0) and taints MEM_SLOT even though $0 was stored.
+A later load from 0(%rbx) then falsely inherits the return value.
+
+Similarly, an indexed store such as mov %edx, 12(%rsp,%rcx,8) or a %gs:
+per-CPU store sharing the same (base, off) as a real spill matches
+s->last_store and clears MEM_SLOT, losing the spilled errno, while a
+matching indexed or segmented load falsely taints its destination.  This
+causes resolve_btfids to mis-prune valid bpf_fmodret_retval tags or miss
+unsafe ones.  Checking that the index and segment operands are absent in
+MEM() would avoid both.
+
+[ ... ]
+
+> diff --git a/tools/bpf/resolve_btfids/text_retval.c b/tools/bpf/resolve_b=
+tfids/text_retval.c
+> index 89513c8846217..419e546783e51 100644
+> --- a/tools/bpf/resolve_btfids/text_retval.c
+> +++ b/tools/bpf/resolve_btfids/text_retval.c
+> @@ -9,11 +9,14 @@
+>  #include "text_flow.h"
+> =20
+>  #define FLAGS_UNKNOWN	0xff
+> +/* Pseudo register: the memory location where the error was last stored =
+*/
+> +#define MEM_SLOT	BIT_ULL(TEXT_MAX_REGS)
+> =20
+>  struct path_state {
+>  	u64 retval_regs;	/* the registers which hold the return value */
+>  	u8 flags;		/* possible results of the last compare */
+>  	bool err_branch;	/* the error determined the last conditional branch */
+> +	const struct text_insn *last_store;	/* to MEM_SLOT */
+>  };
+> =20
+>  struct walk_ctx {
+
+[Severity: Medium]
+Does merge_state() drop paths when two branches spill to different
+addresses?
+
+walk_path() gates traversal on merge_state(), which only checks and merges
+retval_regs, flags, and err_branch while ignoring last_store.  If one path
+reaches a join point with MEM_SLOT set for 12(%rsp), a second path reaching
+the same instruction with MEM_SLOT set for 16(%rsp) and identical flags and
+err_branch sees no new bits in visited->retval_regs and is pruned before
+its fill is simulated.
+
+Missing that fill can drop a downstream return or use of the errno and
+leave an unsafe bpf_fmodret_retval tag unpruned.
+
+[ ... ]
+
+> @@ -89,6 +92,13 @@ static void simulate_insn(struct walk_ctx *w, struct p=
+ath_state *s, const struct
+>  	}
+>  	if (s->retval_regs & uses)
+>  		w->use->used =3D true;
+> +	if (insn->store && insn->base && s->retval_regs & uses & ~insn->base)
+> +		s->last_store =3D insn;
+> +	if (s->last_store && insn->base =3D=3D s->last_store->base &&
+> +	    insn->off =3D=3D s->last_store->off) {
+> +		src_regs =3D insn->load ? MEM_SLOT : uses & ~insn->base;
+> +		dst_regs =3D insn->store ? MEM_SLOT : dst_regs;
+> +	}
+>  	s->retval_regs =3D s->retval_regs & src_regs ? s->retval_regs | dst_reg=
+s :
+>  						     s->retval_regs & ~dst_regs;
+>  }
+
+[Severity: Medium]
+Should simulate_insn() invalidate s->last_store and MEM_SLOT when the base
+register is overwritten?
+
+dst_regs from text_flow_defs() only covers the 32 architectural registers,
+so overwriting s->last_store->base leaves MEM_SLOT set in s->retval_regs
+and s->last_store active.  For example, storing the return value via a
+caller-saved pointer such as mov %eax, 8(%rdi) followed by a call and a
+reload of %rdi with another pointer leaves (RDI, 8) tracked, so a later
+mov 8(%rdi), %eax falsely inherits MEM_SLOT.
+
+Stack pointer adjustments (push, pop, sub, or add on RSP/SP) have the same
+problem: while the stack pointer is shifted, an unrelated store to 12(%rsp)
+clears MEM_SLOT and loses the live spill, or a load falsely taints its
+destination.  This can either mis-prune valid bpf_fmodret_retval tags or
+leave unsafe ones unpruned.  Clearing MEM_SLOT and resetting s->last_store
+to NULL whenever dst_regs overlaps s->last_store->base (after any matching
+load reads MEM_SLOT) would prevent stale tracking.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213223126.3689=
+016-1-alexei.starovoitov@gmail.com?part=3D8
