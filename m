@@ -1,104 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161839;
-	b=Z4shNrwlMP/i8aK9jW9MY5Zg/ZlM2Md8przvoPIQoim/TajNt0OaXL/PaG+fuQXJhNr+
-	 GXAJY4GYGWQ/2kDBuKY9GCbLaf773Y5Js+duIbqHlCBUBzT2rEgMFplFAvKrLjwKVRZGG
-	 GaVV8/zotXo3S3nH7JG89xK27nhp+pDZgC/DD+EScWSgwVMXiY871HY/AkYN/JDp6hAJG
-	 3uzit5Del/luXdcWp1FMscOwj8QDDU0ysWQMK/rYmKRBBvo4aGZOhoHWl5w7bP+PQBkXy
-	 zQ1BLMF3G3b21CNk3A8MBfLdBm41byh7YN1T4lBS9R8eTdrqjeo8ihXoOpNBeBnjraQ==
+	t=1797168466;
+	b=wtoV5BtMz/EBH6daKEwsOLM5n16TEOE8lDikphXw4j+mX14qJFjd0e8LAC1o7UgmCl0r
+	 K2Zv3EKrctTepFLvz5sK3Cbatfc73gb/NrkBSWcD9a8SZMFlMrJq9HzVNv/DxrF42v3Dt
+	 JIm5zHrWCKIAUFKdbOEvcUqYQU/z/nC9+qIvoL4eVKTE8eSWIUgRuziTOF8WK4E/vheCU
+	 hI9tu1CTJ8D6xXtCblBD/ruw2n8hBjZCglGoj+Oj3HUKoM1owX1N+8eVqgrCg1ZWRDQsM
+	 O4GZLce3KmGdWkg8P+P/nEDu0aRZV+wNjJY/TnjtVC/f0PHxpJgNi1FWMVGL9sQYKnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161839;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Bi9hsfWswbzqIrf7hvtvqB/rHauDCS6iGhkOLb3JRWQ=;
-	b=w3SmWsKsbkF5TGqX8d7JXIMgzpZvXDHkZw0QA0VUClfCbrw4ZjuYF4+jUmE8IRE790WU
-	 /qdh4nD6Paorvx0MAc2tDT7kKzRNpQCJWwCp2gkXQqnVaH+sCLEJk6SPrGOOfAtTDgGiw
-	 vGpso0Pk7ivxbi3oR6+4puJ2U8D7cGcevXv0o7vmCFR70A5QDiZbIEPOV3HdPX5qMOl0o
-	 L0SODpW8D6BsOOz9CYu5YZR1I2lZfweLGimp7t6rHbmIvBNPQm2bql4IzHqvuzhd27WlY
-	 Lq0CeaJZGJdgKypEogMVW4Z0qL2euKstQb4q0/n2jWo1zdIyHKCdka29aSvnKdwSoxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168466;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BlALXM/KUpsYDBq1l05jlnXG/eP4ZIXn+7C3DRYwm+Q=;
+	b=RlwsZyUn0RksKrZ8mK2mEN2oweIvgBh+C52SvjVZ11Tp52Kvs7ibTLrPk1k/kjxGqIZp
+	 PspfYcFW2/aiZLETl7XjBpFRyebPjWHVbDHQA9giqKaRPa6gnNBugFRqql+oNxFCN9EVr
+	 GHgAOZDA+wDaw8hB5ySRjKgU5K9PENXV+1jio5sbx5jLU4sZ4u7hltY2jOC/IR1NPNSpd
+	 CVyRVpydnZ5GKYXYfy1zrkrr+WBM5GGTEGBjY8y2HLeYL+e6V7NncNlWyLWE25WPmmbqY
+	 xF4z3gO+Yicc7erKbP0vqbDP6p7wRCWDouzwQbQNAa/rSrunJ9Qhj35C19ye0athdiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Htxcbtmo;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFvJgNx1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14526606A32C
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 11:37:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14526606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F56606A31D;
+	Sun, 13 Dec 2026 13:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Htxcbtmo
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso1888052f8f.2
-        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 03:37:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161837; x=1797766637; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Bi9hsfWswbzqIrf7hvtvqB/rHauDCS6iGhkOLb3JRWQ=;
-        b=Htxcbtmo1FKJXVFEvA/RUyjffSV0WSCAaBdRlTlh2cux8E50bAhK9KDwKCQBhaTotq
-         0Hxha51l0JueVemFNVPeYYsD7w+Sb3AUt/Q6n7s83+AUVuV44SriSR4zaiamy90JzUDT
-         O5Z2cOqvQNpF4cmL+8h7i3B9AFTAxtlXOw0TKmqdQFglxUzGvi1VXwJyIPv6cX2c3u7T
-         EztvSYbj/Vjk2xC1bhdE8J6lEwMztdaZJ2RWT9QWpknotjF1Ap5yCDIMX01ukTKva/o7
-         oSIjA+8oQdgMTBLCkskjWt7YRkNIbc1B5t6clpc4ojcm1rQfNlWKYssKJSdOUN4S8IFI
-         Uuew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161837; x=1797766637;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Bi9hsfWswbzqIrf7hvtvqB/rHauDCS6iGhkOLb3JRWQ=;
-        b=SVevDwUDL0wBICv14nTX/rbhG3M8GjqkNlTEuNus1+cTAVh2hp7XkLSxpeYURy5H8M
-         gKoWqXv8uNNSPpAnJB0HusIXOuJaqWJxApRpUjfzFDk6n4CWsss8aafAvV66bFBWMUzc
-         YeNkiZ77dZ9Xd/mV6uXjPduaXz1nYnb5LMcxrK4tDbnf6RWq5T5OAuwdkEjyS0deI0/n
-         BP0pGOhtL5ZtlpECaHLyURNT3HNNN6b9qGGiGd2UVC+uU2hg+0uCxCddbE677c8ataEi
-         TcBhgjOsSrvGBavGJ/dmd8cBr5knjdDWr5prOdnvqjl5cYGOUhiu4sA6uZhE0WrEuVhZ
-         AISQ==
-X-Forwarded-Encrypted: i=1; AL+hErFiIyxQkvZHcNZzzElvVfE8V+4qetvLOAWMrOtJy0RLQgy866Cvtiyi4IZOVrrR57+C2Q8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdmT+uMa/e4xrHGYryE5qzLnDZCXXNg6H2Bz0ZI+O0gzWUmphI
-	mdOkmEcaDaHPj37DskBKKAqkPRMjfPusdAf6437ZKWF1JQQ5IdWxU3Bq
-X-Gm-Gg: AZFdTZfOJGmshHyUiA2MTzukPd4tk1UUOd9dliObt13ZEALyJvCD67AYo1zZU+65idD
-	Vq4V5MNwuIsUZq+7FjascHyopfnYiW/KX350gTBDOqM1po6gJynrnNNRrf80+ywGY/fH4wvNFyt
-	84aZceWXZhS+OXGzMfg61IeNS/p5QXRKEAnjFAqfbQQEqsJXTna9lMl6SA3nWnvHUCboKxF0pYV
-	UpEIqwJ/MWM/W4BruUKUtVQkkVtT1CmYwfgKmBQLoEW7hC5rYjxqPBeZdIIkiYiEhE3YAa8SXjc
-	MJzRSA5P68UjscxC5+k9vOPX9mcKlZZDkkpASRbllbr1GFSM7himHABKCzyCnT3R59J3FckQFX0
-	GTXFAJXKYwpRL5FpHskTjJAWEKWR+Ho4G5zasPd0zHgHJUylACBcdEpVa46pcxmzSpPhA/sv53V
-	OFIfI7We+/8P/j37RNIAv6kiHK0I5ADEMAJKovSRAqwk4WNxZwPHVfzEHt2xIVTTnQu/IQPglsb
-	SxH4oPgLNXyUv5G6yQj+5pqa9zWctyLGctsVK4ONfeE27qpFEcSbylKPmP61WwchjjdIQZkDhZz
-	ZEbnTASb1DTSC8KzCxj+0WdGP3QcjheG6O4fXNqTMogL+hruZofl4m/pO876UvZAbQ==
-X-Received: by 2002:a5d:5886:0:b0:48d:db77:d124 with SMTP id ffacd0b85a97d-4e55710067amr5303313f8f.6.1797161837422;
-        Sun, 13 Dec 2026 03:37:17 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d6439a1sm3590809f8f.54.2026.12.13.03.37.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:37:17 -0800 (PST)
-Date: Sun, 13 Dec 2026 11:37:16 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Simon Schippers <simon.schippers@tu-dortmund.de>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org,
- akpm@linux-foundation.org, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- j.koeppeler@tu-berlin.de,
- wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- bpf@vger.kernel.org
-Subject: Re: [PATCH net-next v9 4/4] veth: implement Byte Queue Limits (BQL)
- for latency reduction
-Message-ID: <20261213113716.51f50737@pumpkin>
-In-Reply-To: <20261213103051.48342-5-simon.schippers@tu-dortmund.de>
-References: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
-	<20261213103051.48342-5-simon.schippers@tu-dortmund.de>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFvJgNx1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF2581F00936;
+	Sun, 13 Dec 2026 13:27:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797168466;
+	bh=BlALXM/KUpsYDBq1l05jlnXG/eP4ZIXn+7C3DRYwm+Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=UFvJgNx1zctDPGrq1aRlcistcQtOfhENvXEbmwvQS20EldAp97pOlVPh6od7hGfyb
+	 MkX2ypdytYCcd6usR0o95ghpRbxDrAfg/r6GNQ2pe4qiKidvycsC1crIwsTjqOXRM2
+	 UVkCuHUYKlQZWbp03JJ5cn9DjMXzqGaQ3W9+K0AKoNxz98dwt17c5MYIQoqi4hijki
+	 kHVyf1MA0z73fgAYpQtkXyOHPgsTCIIqg445vciSH9uJn8ZcFlkj6f5mh5To/BxiQS
+	 PiJdD2q0CC9jS14rqnfnTHZIo/WxSzserHwSycsTK5HyJ2O5Ut4OVdz/GTnnyB+WB1
+	 +mnKuWgfH3w/A==
+Message-ID: <c2a10c07-d2f7-482c-8f8c-beacc0c74536@kernel.org>
+Date: Sun, 13 Dec 2026 13:27:39 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -108,15 +51,135 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] bpf: rename sysfs BTF .inline to .extra
+To: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiri Olsa <jolsa@kernel.org>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Shuah Khan <shuah@kernel.org>,
+ Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+ Nicolas Schier <nsc@kernel.org>, Nathan Chancellor <nathan@kernel.org>
+References: <20261213062634.1865373-1-stephen.s.brennan@oracle.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261213062634.1865373-1-stephen.s.brennan@oracle.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 11:30:51 +0100
-Simon Schippers <simon.schippers@tu-dortmund.de> wrote:
+On 12/13/26 6:26 AM, Stephen Brennan wrote:
+> The ".inline" BTF may soon contain more data than just inline function
+> call sites, so its name should not be so narrow. Rename the sysfs files
+> before v7.4 so the userspace interface won't need to change. The rest of
+> the renames (kernel config, linked filenames, variable names, etc) will
+> be done in bpf-next.
+> 
+> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
 
-> +				netdev_tx_completed_queue_batched(peer_txq,
-> +								  1, 1);
+Reviewed-by: Alan Maguire <almagui@kernel.org>
+Tested-by: Alan Maguire <almagui@kernel.org>
 
-With the current rules there is no need for that line break.
+> ---
+> 
+> Hi Alexei,
+> 
+> Here is v2 of the rename with just the bare minimum: renaming the sysfs
+> files from .inline to .extra, no kconfigs. I've done the normal build &
+> boot testing for all three configs, and ran bpf CI:
+> https://github.com/kernel-patches/bpf/pull/15313
+> Hope this will be sufficient, and sorry for this being close to the wire.
+> 
+> v1: https://lore.kernel.org/bpf/20261211184657.924216-1-stephen.s.brennan@oracle.com/
+> 
+> Thanks,
+> Stephen
+> 
+>  kernel/bpf/btf.c                                    | 6 +++---
+>  kernel/bpf/btf_vmlinux_inline.c                     | 2 +-
+>  lib/Kconfig.debug                                   | 2 +-
+>  tools/testing/selftests/bpf/prog_tests/btf_inline.c | 2 +-
+>  tools/testing/selftests/bpf/prog_tests/btf_sysfs.c  | 2 +-
+>  5 files changed, 7 insertions(+), 7 deletions(-)
+> 
+> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+> index 23e8977164e79..4e5a31d83fe2e 100644
+> --- a/kernel/bpf/btf.c
+> +++ b/kernel/bpf/btf.c
+> @@ -9418,7 +9418,7 @@ static void btf_vmlinux_inline_lazy_init(void)
+>  		pr_warn("invalid vmlinux inline BTF link\n");
+>  		return;
+>  	}
+> -	vmlinux_inline_attr = sysfs_btf_add("vmlinux.inline", NULL,
+> +	vmlinux_inline_attr = sysfs_btf_add("vmlinux.extra", NULL,
+>  					    vmlinux_inline_link->btf_size, true,
+>  					    vmlinux_inline_link->module_name);
+>  	if (IS_ERR(vmlinux_inline_attr)) {
+> @@ -9546,9 +9546,9 @@ static int btf_module_notify(struct notifier_block *nb, unsigned long op,
+>  		btf_mod->sysfs_attr = attr;
+>  
+>  		if (relocated_inline_data) {
+> -			char name[MODULE_NAME_LEN + sizeof(".inline")];
+> +			char name[MODULE_NAME_LEN + sizeof(".extra")];
+>  
+> -			snprintf(name, sizeof(name), "%s.inline", mod->name);
+> +			snprintf(name, sizeof(name), "%s.extra", mod->name);
+>  			attr = sysfs_btf_add(name, relocated_inline_data,
+>  					     inline_data_size, false, NULL);
+>  			if (IS_ERR(attr)) {
+> diff --git a/kernel/bpf/btf_vmlinux_inline.c b/kernel/bpf/btf_vmlinux_inline.c
+> index d5c599d9f7295..d795ce3d9cb63 100644
+> --- a/kernel/bpf/btf_vmlinux_inline.c
+> +++ b/kernel/bpf/btf_vmlinux_inline.c
+> @@ -19,7 +19,7 @@ static int __init btf_vmlinux_inline_init(void)
+>  	size_t data_size = __stop_BTF_inline - __start_BTF_inline;
+>  
+>  	if (data_size)
+> -		sysfs_btf_add("vmlinux.inline", __start_BTF_inline, data_size, true, NULL);
+> +		sysfs_btf_add("vmlinux.extra", __start_BTF_inline, data_size, true, NULL);
+>  #endif
+>  	return 0;
+>  }
+> diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+> index 2d22638ec13a6..71ac7d226a529 100644
+> --- a/lib/Kconfig.debug
+> +++ b/lib/Kconfig.debug
+> @@ -446,7 +446,7 @@ config DEBUG_INFO_BTF_INLINE
+>  	help
+>  	  Generate information about inline sites in .BTF.inline sections.
+>  	  These sections contain split BTF relative to the kernel or module BTF
+> -	  and are made available in /sys/kernel/btf with a ".inline" suffix.
+> +	  and are made available in /sys/kernel/btf with a ".extra" suffix.
+>  	  The information describes inline locations and how to retrieve their
+>  	  associated parameters.
+>  
+> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_inline.c b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
+> index e630e5f0f5fa5..aa274fe3a7dcb 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/btf_inline.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
+> @@ -6,7 +6,7 @@
+>  #include <bpf/libbpf.h>
+>  
+>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
+> -#define BTF_INLINE_SUFFIX	".inline"
+> +#define BTF_INLINE_SUFFIX	".extra"
+>  
+>  /*
+>   * For a specific inline site, verify we have the right function,
+> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
+> index 3fde8598189f4..76834fa31e188 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
+> @@ -11,7 +11,7 @@
+>  #include <unistd.h>
+>  
+>  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
+> -#define BTF_INLINE_SUFFIX	".inline"
+> +#define BTF_INLINE_SUFFIX	".extra"
+>  
+>  static void test_btf_mmap_sysfs(const char *path, struct btf *base)
+>  {
 
-David
