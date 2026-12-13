@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196443;
-	b=ITN46QE/U27g1Wy3AlT2UaJWSvz1W8vF0qs2D+Jy46eDgCG6wdnPQNv7o3YY2nS3xyZ0
-	 rOeEJ9kr760wAHiD125ymFaAeITEOYIWpOiKlBIlopkzwe3TUh4YgdtVFm7hV76lLIoFq
-	 HdMIZ/II0NyXKiyF5uD/NjsTqDTzegO92g5C3Zc+CwAOE21OG2XOOlPLqf0zs695SLbTB
-	 Ut0FowvPRX3KmdvdIsS7pv21ZhrzBDLbptzF6CecJxKfiPPsiaqagQSUMeD0JcM/vKeDg
-	 sTXzXTXeVJIaSf7+ap6Z1pwE8s/y3dPmBx/e5DcGblfdy1Rnky9aX5tQvabozFDVSvg==
+	t=1797196444;
+	b=ryCCexpHRcFSAhNyPMgK4tpuCdRA2eHTpVTCIDBhvZfYfbvjQzU4wZlXLtYhZAZwR00o
+	 cyoMlKWKGxYEnhdEvgOqA4tR/cK1IsTXfRoYEOTLfbd0GQaGLq1Tx8HipcKzZI9G/XJqJ
+	 BB+mDZfdaUrSwnHVG5fk7yfAA/Oto/qKDpiT4eeeJevuCCc0Vtvg2TgXnrfHauqVjbXud
+	 j94KXBH1HnY8tnES+JN7FZubVm6Wn1FjNAL1uILjzh1KGfD56SLsf4rS3o8zt/7O28Ztq
+	 fbZfuK0Wot6Lf9cS/SHuf5taCbRU4oMJmQdtloUxzssy/rj2ru5yDZ7+xF1NXaAhlFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196444;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=l5bB8W5LKHQHc6bnEyM9TwcUpkSDHVkSrFNKsME7p2E=;
-	b=KuVxq7384fn+8Rw9lEreucBHB1Q/LSK5GHaocFgwY5cMVTr3zklehyzEaqryMbzNvwou
-	 UxJMHTq5Wbdu0VcmGsFbWkBonQKPFGPDrEZhHNR+b3Jw8pqTaI0JtHSjqyqhv0f1QNoh0
-	 inqaa5l/IqkK2ozQNN79ACLOtjNWlq7zv5rlIon8QjGEHV5jWq+pQipoTUp9j+mAvoJKi
-	 8tjuKtnRaJhwQOkEqdoWLEfB+7S2q0WGS05OXUm6IhY77/zD5pNGzsPWjazNSr6J+M8dU
-	 Tog6maY4ZOUqHE+iOXhS0cHn6zHWxmsL7w4PojXUVP4WisdSwbrrG56WvzKsxA16BJA==
+	bh=Pzo3rNLNBTYpxcl5CMmJm17o1rSyEMLPxxnnVf1CMp4=;
+	b=3Tt2kxBMgiTboIp7VDt6Ju4R50qzPujA1itA0hcLTS4RoPMIlipO9Sdq8xUkNfqDYsco
+	 JE1calZl5lU9fdTDWyBl2oKnAUjiKpSxdO1AHASFVXISM7dQ+13XtGtX1ubmFiT1guWX/
+	 VkWVk+Qg6VWf1BpFHAc1MKIs4ZOthf+J/rtQ6LAAzZFpMZB0S1zQpkqHyH9p174gRfMud
+	 5J4yCMqg+xZ8rk1+BoWRR5xWjZeQ1fk3isery8dv8THFFimNaf/aRjLNCsD+A+WcYgJjx
+	 kbthNC/1cAeNGOZJtGNyjEYWg9gx+RMy54T/nVvIchdNUT+qnX6IDzBeAe9MgqPUCZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=blackwall.org;
 	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=CPe7xlmQ;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=gSMWLVe9;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E61EE606A68B
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 21:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E61EE606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC852606A6A6
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 21:14:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC852606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=CPe7xlmQ
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so1832916f8f.0
-        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 13:14:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=gSMWLVe9
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc36c77d2cso8204605e9.2
+        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 13:14:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797196440; x=1797801240; darn=vger.kernel.org;
+        d=blackwall.org; s=google; t=1797196442; x=1797801242; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=l5bB8W5LKHQHc6bnEyM9TwcUpkSDHVkSrFNKsME7p2E=;
-        b=CPe7xlmQsEVphmxH3jcicu/mISMp6KGosKiH2i/jzqQUvxjpab9dVTbCCMKmYmGl9T
-         50u5CbiUMRSEi6WaZhZbtKQoLRuQX1VgPIoYKwUZSuJONmxVb7EvvltCuh2ZVPZhSo9I
-         r0TchTIBMjqkdMfpRIeqVZ0P54YE40K3TfMkTLuFxx81d1yBFP3Ao7yzeubTPGrSCMk7
-         JYAK6vBofF4LTZVnVK35XQ1Df+Z5AeljRmXK7GjwyfZKCEa17sPSXDrJJNWa8JoD/8JR
-         4qmsu4hiB+IYIVvJsoO5TjIx7JdrnyOWuLUNkEK4GxQoxHgOaL35FXXb7a6t8SkLP9D7
-         d1kg==
+        bh=Pzo3rNLNBTYpxcl5CMmJm17o1rSyEMLPxxnnVf1CMp4=;
+        b=gSMWLVe9ff7NNVppdLG8NpFm16cdinu+hkGKBjy7+Ja+uIrqUN/444mwpyOTjwLNWq
+         q8RxD3vCBjTC9rE3iMMSB9gMB0YJEcEIGtzRBh7xjYGU+HOq6rrfQCKJb8GDFpL85UyD
+         zuZUKCcAz4JCRyykDAEV+g7SO2NGSPrvqdXDjlyRPd8bXZwAyyA02JJxV+NZEsQqDAA9
+         CPMo+DY+iFpESvw6ffLFSfRtqNt89CZxYs6pTEDafcx9J/dKU1lautbMWpU7a7oNJB5o
+         KKPI9aFe/8FSxv4l9AqbG7N2Eex6IESgx+rYuitexvRJHbySixcMjgre6m4LkFJDZpkO
+         qDYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797196440; x=1797801240;
+        d=1e100.net; s=20260707; t=1797196442; x=1797801242;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=l5bB8W5LKHQHc6bnEyM9TwcUpkSDHVkSrFNKsME7p2E=;
-        b=YuSQUrYZP9YJZjQeWkHtFSL5/d5O8AGwJlmED9z/TvIOByM66jl8J+RId79PG7vbNZ
-         yHvhYkQaqSaYvUMBTpJJUFY7v6QXcPnU6sI3Lu5It64zNMrJc8wSMdjib2CqDZi/1oRE
-         D7uyGoRW4aYayre8K+Ay2iudAWaIdMppuMKvxXuPQUAvjAP2g9LI46MIxEML1aVtr96n
-         nQQfySUPwlW6Ml1eu4UJ++Y1cG6RYWAnGbHsUsq2iTGilCmWdIwoZeGlslO/SIWuHLyR
-         9LKBISRGpTf1d4vUHn2VzIOoMUPJ9xy1KMFLkBx2UlMyGHX4B426OrFe5dxr0rl9BLuM
-         mS2g==
-X-Gm-Message-State: AB4q+uExUkq0LEI6wv+A3Z6Qco46AE9tQLKHbpl+YrpggIE5miv9xktq
-	VjocKy7kX15JENqh3zEWcRxticyUh6LyNaNF8k9GwxsGDwuRVBZTwbM7rncj10VeSTEvDxvUxD9
-	kkCutSVw=
-X-Gm-Gg: AZFdTZeSXj9HB+5ODXgNXFYc2I1XdfSJYFekrnDw98Y15/2CdWLodcFJoaoKFsXTvHV
-	G6aPlW7GsMzYYvMaKg08oAua9qctQyOzrU4ExqHGNh+uBDTQ2kxPPgs3Zu7WCPr5/48g9ZMgqeV
-	OKCyDbdl474lgaaAAQpcr2WyNxETDZlqprPmX7utHUAF8a3EXWLqh6IyBgkmWMz9QCwoc1isRRk
-	U68i0TXDfxDYMWYOoikjZZfiD9ir05pKz3N57xXCDfD7qKtxs2x1XsRxlys+XVndQn+WSUH67Fe
-	RHE+mbLliFxzWgbe8HKdj/iDiVymSTPxyddbYpUvil3j+5NvC4/fhDHflT8yYLV4nCBkEyKyyM2
-	TZVC4rVk5bUntNUpsfprWEHk7PGtxDMsURQhkhMka4pd6xTAosWv4vJU69PN9A3gh/nWPMAdRGT
-	SGv4UruyGiTiKfn+uQn4kq2oa1/qZ2guRYa1sWsLYjMxnJ8tVV/35xEQIdefmxkmXZoEwxOX6kc
-	dyMTi7Un2JBr9jPcH0d8i7/Lim9T6r7bAWZE6WRQhakCb+raJdReiCFyo2wd1gjMVM8n6B339Px
-	YFSNW0LrSv1nmFcMQlhvhpKA4Yc+9cuYH/24XDWyeRy6A5wxKZa7NDsrRd8gOa4iHQftIJmy
-X-Received: by 2002:a05:6000:4713:b0:4a7:518f:bebc with SMTP id ffacd0b85a97d-4e4e6e6a9c1mr8585782f8f.25.1797196440206;
-        Sun, 13 Dec 2026 13:14:00 -0800 (PST)
+        bh=Pzo3rNLNBTYpxcl5CMmJm17o1rSyEMLPxxnnVf1CMp4=;
+        b=OSWMJWJ14iDFy+FPUPXzj9uH5mn+C7guH/b9mHvR5Rj/yqwT5Bphm9TWdFvdu51u0B
+         7xUUv1nKP9WgbZmw3s5cAlBW/zmewNFsSkkDzDAtPo6mAHQCZ1tTtsqgtW1NCL3U+SGr
+         BWPDHwIv2ZGcbAKsIyfXCTf8FT7CEOur+pgxJquDaNqM3PLa2Cm9iXt+9XJq1v30G1RU
+         M937eoq18GCCz/4SkVNYikytcqFQUlaRYJEhoELxq1ikPfSjg8xwFaLFW71RC2W117wf
+         0miijg9aww6DZsiD/m//2V6l9G9Zp0jPsBkIlPBvG0VnkjnXm16OERXoY8NkN2cBCzkz
+         /aVg==
+X-Gm-Message-State: APuU4Z9KtDKPJ6RkjDuq5iErgod809Masvq+j6WAd6h0aBsrgy8QhrZm
+	6RUGZjQ0hlBzqJKYBtR8NNitgTbxvuxEgkWss2AQ10xmcTYeeGMXxh9JutAZi/s5cBg2TeRSEAV
+	T2ABHf/E=
+X-Gm-Gg: AZFdTZdPhHSr63qUcd+zfXJd3WnPjZsK0ePygJ629NwtW1415Pc6pxH4gwQ8QLCyyNI
+	dXNmNAJccYrodYtTBrdcKqowkIhnu66bSy/3OpiBMAiPEQ+NOLPk/Z+q0dehL5ltJlOixwKJ85Z
+	lzZGxwq7ciPpLPDsk7/3zjTYKd9J4fMc13KaHi9F6qWYVbAMx0LWJ5ShQRVTg/Xw+PG6/aNJdDE
+	bnqeWDXpl9uMVMOVZtkFbdm43IyaAG2UBNFAPYmlrix0SrF/9vNmZA9X5jULNFWIhhEWma2W8cy
+	kcg7O5ZnE6J7lzmuQaU38+odzwldO1rV+VnHhGfoYyQTd+NNd5yTEfspAutnlIXQmjl9z5f0oy/
+	SjerkkXPOphKqJo15W8KHCRJzBZpbEGy4ADp1Nxtzx3bizXFJ0F9hRrTjpiqgp4VVdTKKPBSuxP
+	jkWzLJoDrEdqYpKSjJKaLstPu8raMwnjI29Gb0jVIqljqnhGsoOBsYvNotEC5Z2OwcVko4ooyUu
+	2bkPGLwVF4CkJYnakxDuuXoy+HgZ0n9CtT+chUq+ZRQvYJnD4BX2xSAw3UM/iJUe1wK2MJGC96o
+	b+pF60F08lqKYrJffQIifAcvHQshTqJjdsUXCdNk8BDfviMvN+o6v+xuHlrqw9bNQ852FRGD
+X-Received: by 2002:a05:600c:c093:b0:4bc:9068:fc57 with SMTP id 5b1f17b1804b1-4bc9068fe53mr41718805e9.14.1797196442279;
+        Sun, 13 Dec 2026 13:14:02 -0800 (PST)
 Received: from localhost (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e736202375sm1893898f8f.19.2026.12.13.13.13.59
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc28ad69fesm138549445e9.2.2026.12.13.13.14.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:13:59 -0800 (PST)
+        Sun, 13 Dec 2026 13:14:00 -0800 (PST)
 From: Nikolay Aleksandrov <razor@blackwall.org>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -91,9 +91,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	netdev@vger.kernel.org,
 	Nikolay Aleksandrov <razor@blackwall.org>
-Subject: [PATCH bpf-next v2 11/12] selftests/bpf: test XDP multi attachments
-Date: Sun, 13 Dec 2026 23:13:33 +0200
-Message-ID: <20261213211334.3483437-12-razor@blackwall.org>
+Subject: [PATCH bpf-next v2 12/12] Documentation: bpf: describe XDP multi attachment
+Date: Sun, 13 Dec 2026 23:13:34 +0200
+Message-ID: <20261213211334.3483437-13-razor@blackwall.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261213211334.3483437-1-razor@blackwall.org>
 References: <20261213211334.3483437-1-razor@blackwall.org>
@@ -108,669 +108,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Exercise XDP multi links in generic and native mode on a veth pair:
-ordering and revision checks, XDP_NEXT and legacy verdict semantics,
-link update, query output and bounds, per-member statistics, redirects
-and XDP_NEXT as the bpf_redirect_map() lookup failure action, fragment
-length and contents, chain teardown and device unregister.
-
-Members record their position in the chain and count the frames they
-see. Checks that a frame was dropped send a marker frame of another
-ethertype afterwards, which every member passes, and wait for it at TC
-ingress. The test pins itself to one CPU, so in generic mode both frames
-go through the same backlog queue and the marker arrives only after the
-earlier frame was processed. Native veth XDP uses a single receive ring
-and keeps the order as well. IPv6 is disabled in the test namespace, so
-the test is the only sender and XDP always runs on its CPU. The jumbo
-MTU is derived from the page size and exceeds the linear limit of veth
-on pages of up to 64 KiB. On larger pages the maximum MTU fits in the
-linear area, so the fragment test, a native subtest of its own, is
-skipped there.
+Document the attachment, ordering, verdict and query semantics of
+BPF_XDP_INGRESS links, including how they interact with the legacy XDP
+program.
 
 Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
 ---
 v2:
- - Check that the chain is gone once only the legacy program remains,
-   which the reinstall of the legacy program on the last detach
-   provides (sashiko)
- - Disable IPv6 in the test namespace and fail if that does not work.
-   DAD and MLD packets could leave the veth NAPI scheduled on another
-   CPU, where the relaxed counter updates are not ordered against the
-   test's reads (sashiko)
- - Test XDP_NEXT as the bpf_redirect_map() lookup failure action
-   instead of a discarded redirect, and expect only multi links in the
-   query (Alexei)
- - Compare every ID returned by the bounded query, check that a
-   redirected frame is not also delivered at the original ingress,
-   and move the fragment test into its own native_frags subtest,
-   skipped with a message on pages larger than 64 KiB, where the
-   maximum MTU fits in the linear area of veth (sashiko)
- - Check the errno of every refused attach (sashiko)
-
-Notes to Sashiko:
- - env_init() fails instead of skipping without network namespaces
-   or veth. Required by the BPF selftest configs (CONFIG_VETH=y on all
-   architectures); other prog_tests create veths the same way.
- - The CPU pinning uses a fixed size cpu_set_t, which limits the test
-   to hosts with at most CPU_SETSIZE CPUs. Same as the other BPF
-   selftests that pin themselves (percpu_alloc, wq, exe_ctx).
- - env_init() fails when IPv6 cannot be disabled, as on a kernel
-   without IPv6. Required by the BPF selftest config
-   (CONFIG_IPV6=y); lwt_redirect sets the same sysctl with SYS().
+ - The revision and the fragment support of a native chain reset when
+   the last multi link is removed, since the legacy program is
+   reinstalled then (sashiko)
+ - Describe the query of multi links only, XDP_NEXT as the
+   bpf_redirect_map() lookup failure action, and drop the CAP_NET_ADMIN
+   requirement (Alexei)
 ---
- .../selftests/bpf/prog_tests/xdp_multi.c      | 476 ++++++++++++++++++
- .../selftests/bpf/progs/test_xdp_multi.c      | 119 +++++
- 2 files changed, 595 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/xdp_multi.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_xdp_multi.c
+ Documentation/bpf/index.rst     |   1 +
+ Documentation/bpf/xdp-multi.rst | 102 ++++++++++++++++++++++++++++++++
+ 2 files changed, 103 insertions(+)
+ create mode 100644 Documentation/bpf/xdp-multi.rst
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_multi.c b/tools/testing/selftests/bpf/prog_tests/xdp_multi.c
+diff --git a/Documentation/bpf/index.rst b/Documentation/bpf/index.rst
+index 638a00d42bc2..8a4bb28ecffa 100644
+--- a/Documentation/bpf/index.rst
++++ b/Documentation/bpf/index.rst
+@@ -34,6 +34,7 @@ that goes into great technical depth about the BPF Architecture.
+    linux-notes
+    other
+    redirect
++   xdp-multi
+ 
+ .. Links:
+ .. _BPF and XDP Reference Guide: https://docs.cilium.io/en/latest/bpf/
+diff --git a/Documentation/bpf/xdp-multi.rst b/Documentation/bpf/xdp-multi.rst
 new file mode 100644
-index 000000000000..ed01cde172ca
+index 000000000000..fa984a6a06f2
 --- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/xdp_multi.c
-@@ -0,0 +1,476 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <net/if.h>
-+#include <sched.h>
-+#include <linux/if_ether.h>
-+#include <linux/if_link.h>
-+#include <linux/if_packet.h>
-+#include <sys/socket.h>
-+#include <test_progs.h>
-+#include "test_xdp_multi.skel.h"
++++ b/Documentation/bpf/xdp-multi.rst
+@@ -0,0 +1,102 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++====================
++XDP multi attachment
++====================
++
++The ``BPF_XDP_INGRESS`` attach type lets several applications attach XDP
++programs to the receive path of one network device. Each attachment is a
++``BPF_LINK_TYPE_XDP`` multi link. The existing netlink and ``BPF_XDP`` link
++interfaces keep managing a single legacy program on the same device and mode.
++Their ``XDP_FLAGS_UPDATE_IF_NOEXIST`` and ``XDP_FLAGS_REPLACE`` flags only
++apply to the legacy program, and removing the legacy program leaves the multi
++links attached.
++
++Attaching
++=========
++
++Use ``BPF_LINK_CREATE`` with ``BPF_XDP_INGRESS`` and the device's ifindex.
++Set ``link_create.xdp.mode`` to ``XDP_FLAGS_SKB_MODE`` for generic XDP or
++``XDP_FLAGS_DRV_MODE`` for native XDP. Native mode requires a driver with XDP
++support. Stacked devices propagate the attachment to their
++lower devices in the same way as a legacy native program.
++
++A link is appended by default. ``BPF_F_BEFORE`` and ``BPF_F_AFTER`` place it
++relative to another multi link or program, given by ``relative_fd`` or, with
++``BPF_F_ID``, by ``relative_id``. Set ``BPF_F_LINK`` if the reference names a
++link. ``expected_revision`` rejects the request with ``ESTALE`` if the
++attachments changed since the revision was queried. Zero skips the check.
++
++``BPF_LINK_UPDATE`` replaces a link's program in place. A link is released
++with ``BPF_LINK_DETACH`` or when its last reference is dropped. A chain holds
++up to 63 links.
++
++Execution order
++===============
++
++Multi links run in their attached order, followed by the legacy program if
++one is attached. A program returns ``XDP_NEXT`` to continue with the next
++program. ``XDP_NEXT`` from the last multi link, with no legacy program,
++results in ``XDP_PASS``. Any other verdict ends the chain. Each program sees
++the packet geometry changes made by the programs before it. ``XDP_NEXT`` is
++also accepted as the lookup failure action of ``bpf_redirect_map()``, so a
++program can redirect to an ``AF_XDP`` socket or device when the map has an
++entry and let the chain continue otherwise.
++
++The legacy program keeps its original verdict semantics: whatever it returns
++is the final verdict, including a return value of ``XDP_NEXT``, which drivers
++treat as an invalid action.
++
++Native members and the legacy program must agree on fragment support. The
++first multi link fixes the fragment support of the chain until the last
++multi link is removed. Generic mode chains require linear packets, so they
++cannot be attached while TCP header-data split is enabled on the device, and
++header-data split cannot be enabled while one is attached.
++
++Unregistering the device detaches all multi links. Open or pinned links can
++still be inspected afterwards, but no longer report a device or mode.
++
++While multi links are attached, drivers run an internal chain program.
++Invalid-action warnings and XDP tracepoints raised by drivers report that
++program, which has no ID or name, rather than the program that returned the
++verdict. Attach ``fexit`` to a member program to see its verdicts.
++
++Query
++=====
++
++``BPF_PROG_QUERY`` with ``BPF_XDP_INGRESS`` reports the multi links of a
++device in execution order, in the same format as tcx. Native and generic XDP
++cannot be active on a device at the same time, so the query reports the mode
++that has multi links. The legacy program is reported by rtnetlink as before.
++
++``revision`` changes when multi links are attached, detached or updated. It
++starts at one and restarts when the last multi link of the device is removed.
++
++rtnetlink reports a mode as attached while it has multi links. The program
++ID attributes are only present for a legacy program, so a device with only
++multi links reports an attached mode without a program ID.
++
++``bpf_link_info.xdp.attach_type`` is ``BPF_XDP_INGRESS`` for a multi link and
++``BPF_XDP`` for a legacy link. ``bpf_link_info.xdp.mode`` is
++``XDP_FLAGS_SKB_MODE``, ``XDP_FLAGS_DRV_MODE`` or ``XDP_FLAGS_HW_MODE``, and
++zero once the link has no device. The link's fdinfo shows the same values.
++
++libbpf
++======
++
++``bpf_program__attach_xdp_multi()`` creates a multi link. ``mode`` selects
++``XDP_FLAGS_SKB_MODE`` or ``XDP_FLAGS_DRV_MODE``.
++
++.. code-block:: c
++
++    #include <bpf/libbpf.h>
++    #include <linux/if_link.h>
++
++    struct bpf_link *attach_first(struct bpf_program *prog, int ifindex)
++    {
++	    LIBBPF_OPTS(bpf_xdp_multi_opts, opts,
++			.flags = BPF_F_BEFORE,
++			.mode = XDP_FLAGS_DRV_MODE);
 +
-+#define TEST_PROTO 0x88b5
-+#define MARK_PROTO 0x88b6
-+#define TEST_LEN 64
-+#define TX_MAC "02:00:00:00:00:01"
-+#define RX_MAC "02:00:00:00:00:02"
-+
-+struct xdp_multi_env {
-+	struct test_xdp_multi *skel;
-+	struct netns_obj *netns;
-+	struct bpf_link *tc_link;
-+	cpu_set_t cpus;
-+	int tx_ifindex;
-+	bool pinned;
-+	int ifindex;
-+	__u32 mode;
-+	int sock;
-+};
-+
-+static struct bpf_prog_info prog_info(const struct bpf_program *prog)
-+{
-+	struct bpf_prog_info info = {};
-+	__u32 len = sizeof(info);
-+
-+	ASSERT_OK(bpf_prog_get_info_by_fd(bpf_program__fd(prog), &info, &len),
-+		  "prog info");
-+	return info;
-+}
-+
-+static struct bpf_link *attach(struct xdp_multi_env *env,
-+			       struct bpf_program *prog, int ifindex,
-+			       __u32 flags, int relative_fd, __u64 revision)
-+{
-+	LIBBPF_OPTS(bpf_xdp_multi_opts, opts,
-+		    .flags = flags,
-+		    .relative_fd = relative_fd,
-+		    .mode = env->mode,
-+		    .expected_revision = revision);
-+
-+	return bpf_program__attach_xdp_multi(prog, ifindex, &opts);
-+}
-+
-+static int attach_fails(struct xdp_multi_env *env, struct bpf_program *prog,
-+			__u32 flags, int relative_fd, __u64 revision,
-+			const char *name)
-+{
-+	struct bpf_link *link;
-+	int err;
-+
-+	link = attach(env, prog, env->ifindex, flags, relative_fd, revision);
-+	err = errno;
-+	if (!ASSERT_ERR_PTR(link, name)) {
-+		bpf_link__destroy(link);
-+		return 0;
-+	}
-+	return err;
-+}
-+
-+static bool wait_for(__u64 *counter, __u64 want)
-+{
-+	int i;
-+
-+	for (i = 0; i < 200; i++) {
-+		if (READ_ONCE(*counter) >= want)
-+			return true;
-+		usleep(5000);
-+	}
-+	return false;
-+}
-+
-+static void send_proto(struct xdp_multi_env *env, int len, __u16 proto)
-+{
-+	unsigned char dst[ETH_ALEN] = { 0x02, 0, 0, 0, 0, 0x02 };
-+	unsigned char src[ETH_ALEN] = { 0x02, 0, 0, 0, 0, 0x01 };
-+	static unsigned char frame[ETH_MAX_MTU];
-+	struct sockaddr_ll addr = {
-+		.sll_family = AF_PACKET,
-+		.sll_protocol = htons(proto),
-+		.sll_ifindex = env->tx_ifindex,
-+		.sll_halen = ETH_ALEN,
-+	};
-+	int i;
-+
-+	memcpy(frame, dst, ETH_ALEN);
-+	memcpy(frame + ETH_ALEN, src, ETH_ALEN);
-+	frame[12] = proto >> 8;
-+	frame[13] = proto & 0xff;
-+	for (i = ETH_HLEN; i < len; i++)
-+		frame[i] = i;
-+	ASSERT_EQ(sendto(env->sock, frame, len, 0, (void *)&addr,
-+			 sizeof(addr)), len, "sendto");
-+}
-+
-+static void send_frame(struct xdp_multi_env *env, int len)
-+{
-+	send_proto(env, len, TEST_PROTO);
-+}
-+
-+static void sync_rx(struct xdp_multi_env *env)
-+{
-+	__u64 *marks = &env->skel->bss->marks;
-+	__u64 want = READ_ONCE(*marks) + 1;
-+
-+	send_proto(env, TEST_LEN, MARK_PROTO);
-+	ASSERT_TRUE(wait_for(marks, want), "rx synced");
-+}
-+
-+static void expect_run(struct xdp_multi_env *env, int len, int last,
-+		       bool pass)
-+{
-+	__u64 *passed = &env->skel->bss->passed[0];
-+	__u64 *hits = &env->skel->bss->hits[last];
-+	__u64 want_hits, want_passed;
-+
-+	want_hits = READ_ONCE(*hits) + 1;
-+	want_passed = READ_ONCE(*passed) + 1;
-+
-+	send_frame(env, len);
-+	ASSERT_TRUE(wait_for(hits, want_hits), "last member ran");
-+	if (pass) {
-+		ASSERT_TRUE(wait_for(passed, want_passed), "passed");
-+		return;
-+	}
-+	sync_rx(env);
-+	ASSERT_EQ(READ_ONCE(*passed), want_passed - 1, "not passed");
-+}
-+
-+static void check_query(struct xdp_multi_env *env, __u32 count,
-+			const __u32 *ids, __u64 *revision)
-+{
-+	__u32 prog_ids[8] = {};
-+	LIBBPF_OPTS(bpf_prog_query_opts, opts,
-+		    .prog_ids = prog_ids,
-+		    .count = ARRAY_SIZE(prog_ids));
-+	int err;
-+	__u32 i;
-+
-+	err = bpf_prog_query_opts(env->ifindex, BPF_XDP_INGRESS, &opts);
-+	if (!ASSERT_OK(err, "query"))
-+		return;
-+	if (!ASSERT_EQ(opts.count, count, "query count"))
-+		return;
-+	for (i = 0; i < count; i++)
-+		ASSERT_EQ(prog_ids[i], ids[i], "query prog id");
-+	if (revision)
-+		*revision = opts.revision;
-+	if (count < 2)
-+		return;
-+	memset(prog_ids, 0, sizeof(prog_ids));
-+	opts.count = count - 1;
-+	ASSERT_EQ(bpf_prog_query_opts(env->ifindex, BPF_XDP_INGRESS, &opts),
-+		  -ENOSPC, "query enospc");
-+	ASSERT_EQ(opts.count, count, "query required count");
-+	for (i = 0; i < count - 1; i++)
-+		ASSERT_EQ(prog_ids[i], ids[i], "query prefix");
-+}
-+
-+static int env_init(struct xdp_multi_env *env, __u32 mode)
-+{
-+	cpu_set_t cpu;
-+	int cpu_id;
-+
-+	memset(env, 0, sizeof(*env));
-+	env->mode = mode;
-+	env->sock = -1;
-+	if (!ASSERT_OK(sched_getaffinity(0, sizeof(env->cpus), &env->cpus),
-+		       "getaffinity"))
-+		return -1;
-+	cpu_id = sched_getcpu();
-+	if (!ASSERT_GE(cpu_id, 0, "getcpu"))
-+		return -1;
-+	CPU_ZERO(&cpu);
-+	CPU_SET(cpu_id, &cpu);
-+	if (!ASSERT_OK(sched_setaffinity(0, sizeof(cpu), &cpu), "pin cpu"))
-+		return -1;
-+	env->pinned = true;
-+	env->netns = netns_new("xdp_multi_ns", true);
-+	if (!ASSERT_OK_PTR(env->netns, "netns_new"))
-+		return -1;
-+	SYS(fail, "sysctl -qw net.ipv6.conf.default.disable_ipv6=1");
-+	SYS(fail, "ip link add xdpm0 address %s type veth peer name xdpm1 address %s",
-+	    TX_MAC, RX_MAC);
-+	SYS(fail, "ip link set xdpm0 up");
-+	SYS(fail, "ip link set xdpm1 up");
-+	env->tx_ifindex = if_nametoindex("xdpm0");
-+	env->ifindex = if_nametoindex("xdpm1");
-+	if (!ASSERT_GT(env->ifindex, 0, "ifindex"))
-+		goto fail;
-+	env->sock = socket(AF_PACKET, SOCK_RAW | SOCK_CLOEXEC, 0);
-+	if (!ASSERT_GE(env->sock, 0, "socket"))
-+		goto fail;
-+	env->skel = test_xdp_multi__open_and_load();
-+	if (!ASSERT_OK_PTR(env->skel, "skel"))
-+		goto fail;
-+	env->tc_link = bpf_program__attach_tcx(env->skel->progs.tc_count,
-+					       env->ifindex, NULL);
-+	if (!ASSERT_OK_PTR(env->tc_link, "tc_count"))
-+		goto fail;
-+	return 0;
-+fail:
-+	return -1;
-+}
-+
-+static void env_fini(struct xdp_multi_env *env)
-+{
-+	if (env->sock >= 0)
-+		close(env->sock);
-+	bpf_link__destroy(env->tc_link);
-+	test_xdp_multi__destroy(env->skel);
-+	netns_free(env->netns);
-+	if (env->pinned)
-+		sched_setaffinity(0, sizeof(env->cpus), &env->cpus);
-+}
-+
-+static void test_chain(struct xdp_multi_env *env)
-+{
-+	struct bpf_link *link_a = NULL, *link_b = NULL, *link_c = NULL;
-+	struct test_xdp_multi *skel = env->skel;
-+	__u64 revision = 0, cnt;
-+	int legacy_fd;
-+	int stats_fd;
-+	__u32 ids[3];
-+
-+	legacy_fd = bpf_program__fd(skel->progs.xdp_legacy);
-+
-+	skel->bss->verdict[0] = XDP_NEXT;
-+	skel->bss->verdict[1] = XDP_NEXT;
-+	skel->bss->verdict[2] = XDP_NEXT;
-+	skel->bss->verdict[3] = XDP_PASS;
-+
-+	check_query(env, 0, NULL, &revision);
-+	ASSERT_EQ(revision, 1, "empty revision");
-+
-+	if (!ASSERT_OK(bpf_xdp_attach(env->ifindex, legacy_fd, env->mode, NULL),
-+		       "legacy attach"))
-+		return;
-+	check_query(env, 0, NULL, NULL);
-+
-+	link_a = attach(env, skel->progs.xdp_a, env->ifindex, 0, 0, 0);
-+	if (!ASSERT_OK_PTR(link_a, "link a"))
-+		goto out;
-+	ASSERT_EQ(attach_fails(env, skel->progs.xdp_legacy, 0, 0, 0,
-+			       "legacy prog as link"), EEXIST, "legacy errno");
-+	ASSERT_EQ(attach_fails(env, skel->progs.xdp_b, 0, 0, 1,
-+			       "stale revision"), ESTALE, "stale errno");
-+	link_b = attach(env, skel->progs.xdp_b, env->ifindex, 0, 0, 2);
-+	if (!ASSERT_OK_PTR(link_b, "link b"))
-+		goto out;
-+	link_c = attach(env, skel->progs.xdp_c, env->ifindex,
-+			BPF_F_BEFORE | BPF_F_LINK, bpf_link__fd(link_a), 0);
-+	if (!ASSERT_OK_PTR(link_c, "link c"))
-+		goto out;
-+
-+	ids[0] = prog_info(skel->progs.xdp_c).id;
-+	ids[1] = prog_info(skel->progs.xdp_a).id;
-+	ids[2] = prog_info(skel->progs.xdp_b).id;
-+	check_query(env, 3, ids, &revision);
-+	ASSERT_EQ(revision, 4, "revision");
-+
-+	expect_run(env, TEST_LEN, 3, true);
-+	ASSERT_EQ(skel->bss->hits[0], skel->bss->hits[3], "a ran");
-+	ASSERT_EQ(skel->bss->hits[2], skel->bss->hits[3], "c ran");
-+	ASSERT_LT(skel->bss->order[2], skel->bss->order[0], "c before a");
-+	ASSERT_LT(skel->bss->order[0], skel->bss->order[1], "a before b");
-+	ASSERT_LT(skel->bss->order[1], skel->bss->order[3], "b before legacy");
-+
-+	skel->bss->verdict[1] = XDP_DROP;
-+	expect_run(env, TEST_LEN, 1, false);
-+	skel->bss->verdict[1] = XDP_NEXT;
-+
-+	skel->bss->verdict[3] = XDP_NEXT;
-+	expect_run(env, TEST_LEN, 3, false);
-+	skel->bss->verdict[3] = XDP_PASS;
-+
-+	ASSERT_EQ(bpf_link__update_program(link_c, skel->progs.xdp_b), -EEXIST,
-+		  "update to existing member");
-+
-+	stats_fd = bpf_enable_stats(BPF_STATS_RUN_TIME);
-+	if (ASSERT_GE(stats_fd, 0, "enable stats")) {
-+		cnt = prog_info(skel->progs.xdp_a).run_cnt;
-+		expect_run(env, TEST_LEN, 3, true);
-+		ASSERT_GT(prog_info(skel->progs.xdp_a).run_cnt, cnt,
-+			  "member stats");
-+		close(stats_fd);
-+	}
-+
-+	bpf_link__destroy(link_c);
-+	bpf_link__destroy(link_a);
-+	bpf_link__destroy(link_b);
-+	link_a = link_b = link_c = NULL;
-+	check_query(env, 0, NULL, &revision);
-+	ASSERT_EQ(revision, 1, "legacy reinstalled");
-+	expect_run(env, TEST_LEN, 3, true);
-+
-+	ASSERT_OK(bpf_xdp_detach(env->ifindex, env->mode, NULL),
-+		  "legacy detach");
-+
-+	link_a = attach(env, skel->progs.xdp_a, env->ifindex, 0, 0, 0);
-+	if (!ASSERT_OK_PTR(link_a, "link a alone"))
-+		goto out;
-+	expect_run(env, TEST_LEN, 0, true);
-+out:
-+	bpf_link__destroy(link_c);
-+	bpf_link__destroy(link_b);
-+	bpf_link__destroy(link_a);
-+	bpf_xdp_detach(env->ifindex, env->mode, NULL);
-+}
-+
-+static void test_redirect(struct xdp_multi_env *env)
-+{
-+	struct bpf_link *first = NULL, *last = NULL, *tc = NULL;
-+	__u64 *next_hits = &env->skel->bss->next_hits;
-+	struct test_xdp_multi *skel = env->skel;
-+	__u64 *passed = &skel->bss->passed[0];
-+	__u64 *out = &skel->bss->passed[1];
-+	__u64 *hits = &skel->bss->hits[1];
-+	__u64 before, delivered, ran;
-+	int out_ifindex;
-+	__u64 next_ran;
-+
-+	SYS(fail, "ip link add xp0 type veth peer name xp1");
-+	SYS(fail, "ip link set xp0 up");
-+	SYS(fail, "ip link set xp1 up");
-+	out_ifindex = if_nametoindex("xp1");
-+	skel->bss->out_ifindex = out_ifindex;
-+	skel->bss->redirect_ifindex = if_nametoindex("xp0");
-+	skel->bss->verdict[1] = XDP_PASS;
-+	skel->bss->verdict[2] = XDP_PASS;
-+	tc = bpf_program__attach_tcx(skel->progs.tc_count, out_ifindex, NULL);
-+	if (!ASSERT_OK_PTR(tc, "tc_count out"))
-+		goto fail;
-+	if (env->mode == XDP_FLAGS_DRV_MODE &&
-+	    !ASSERT_OK(bpf_xdp_attach(out_ifindex,
-+				      bpf_program__fd(skel->progs.xdp_c),
-+				      env->mode, NULL), "peer xdp"))
-+		goto fail;
-+
-+	first = attach(env, skel->progs.xdp_redirect_next, env->ifindex, 0, 0,
-+		       0);
-+	last = attach(env, skel->progs.xdp_b, env->ifindex, 0, 0, 0);
-+	if (!ASSERT_OK_PTR(first, "first") || !ASSERT_OK_PTR(last, "last"))
-+		goto out;
-+
-+	before = READ_ONCE(*out);
-+	delivered = READ_ONCE(*passed);
-+	next_ran = READ_ONCE(*next_hits);
-+	ran = READ_ONCE(*hits);
-+	send_frame(env, TEST_LEN);
-+	ASSERT_TRUE(wait_for(next_hits, next_ran + 1), "first member ran");
-+	ASSERT_TRUE(wait_for(hits, ran + 1), "lookup failure continues");
-+	ASSERT_TRUE(wait_for(passed, delivered + 1), "delivered");
-+
-+	if (!ASSERT_OK(bpf_link__update_program(last, skel->progs.xdp_redirect),
-+		       "update last"))
-+		goto out;
-+	send_frame(env, TEST_LEN);
-+	ASSERT_TRUE(wait_for(out, before + 1), "redirected");
-+	sync_rx(env);
-+	ASSERT_EQ(READ_ONCE(*passed), delivered + 1, "not delivered at ingress");
-+out:
-+	bpf_link__destroy(first);
-+	bpf_link__destroy(last);
-+fail:
-+	bpf_link__destroy(tc);
-+	SYS_NOFAIL("ip link del xp0");
-+}
-+
-+static void test_frags(struct xdp_multi_env *env)
-+{
-+	int mtu = min(2 * getpagesize(), (int)ETH_MAX_MTU);
-+	struct bpf_link *first = NULL, *last = NULL;
-+	struct test_xdp_multi *skel = env->skel;
-+
-+	if (getpagesize() > 64 * 1024) {
-+		printf("%s:SKIP:page size %d keeps the maximum MTU linear\n",
-+		       __func__, getpagesize());
-+		test__skip();
-+		return;
-+	}
-+	SYS(out, "ip link set xdpm0 mtu %d", mtu);
-+	SYS(out, "ip link set xdpm1 mtu %d", mtu);
-+	skel->bss->verdict[0] = XDP_NEXT;
-+	skel->bss->verdict[1] = XDP_PASS;
-+
-+	ASSERT_EQ(attach_fails(env, skel->progs.xdp_a, 0, 0, 0,
-+			       "linear member on jumbo mtu"), ERANGE,
-+		  "linear errno");
-+	first = attach(env, skel->progs.xdp_frags_a, env->ifindex, 0, 0, 0);
-+	if (!ASSERT_OK_PTR(first, "frags member"))
-+		goto out;
-+	ASSERT_EQ(attach_fails(env, skel->progs.xdp_a, 0, 0, 0,
-+			       "mismatched member"), EINVAL, "mismatched errno");
-+	ASSERT_EQ(bpf_link__update_program(first, skel->progs.xdp_a), -EINVAL,
-+		  "mismatched update");
-+	ASSERT_EQ(bpf_xdp_attach(env->ifindex,
-+				 bpf_program__fd(skel->progs.xdp_legacy),
-+				 env->mode, NULL), -EINVAL,
-+		  "mismatched legacy");
-+	last = attach(env, skel->progs.xdp_frags_b, env->ifindex, 0, 0, 0);
-+	if (!ASSERT_OK_PTR(last, "second frags member"))
-+		goto out;
-+	expect_run(env, mtu, 1, true);
-+	ASSERT_EQ(skel->bss->frags_len, mtu, "frags len");
-+	ASSERT_EQ(skel->bss->frags_last, (__u8)(mtu - 1), "frags last byte");
-+out:
-+	bpf_link__destroy(first);
-+	bpf_link__destroy(last);
-+	SYS_NOFAIL("ip link set xdpm1 mtu 1500");
-+	SYS_NOFAIL("ip link set xdpm0 mtu 1500");
-+}
-+
-+static void test_unregister(struct xdp_multi_env *env)
-+{
-+	struct test_xdp_multi *skel = env->skel;
-+	struct bpf_link_info info = {};
-+	__u32 len = sizeof(info);
-+	struct bpf_link *link;
-+	int fd;
-+
-+	if (!ASSERT_OK(bpf_xdp_attach(env->ifindex,
-+				      bpf_program__fd(skel->progs.xdp_legacy),
-+				      env->mode, NULL), "legacy attach"))
-+		return;
-+	link = attach(env, skel->progs.xdp_a, env->ifindex, 0, 0, 0);
-+	if (!ASSERT_OK_PTR(link, "link"))
-+		return;
-+	fd = bpf_link__fd(link);
-+	if (ASSERT_OK(bpf_link_get_info_by_fd(fd, &info, &len), "info")) {
-+		ASSERT_EQ(info.xdp.attach_type, BPF_XDP_INGRESS, "attach type");
-+		ASSERT_EQ(info.xdp.ifindex, env->ifindex, "ifindex");
-+		ASSERT_EQ(info.xdp.mode, env->mode, "mode");
-+	}
-+	SYS(out, "ip link del xdpm1");
-+	memset(&info, 0, sizeof(info));
-+	if (ASSERT_OK(bpf_link_get_info_by_fd(fd, &info, &len), "info gone")) {
-+		ASSERT_EQ(info.xdp.ifindex, 0, "ifindex gone");
-+		ASSERT_EQ(info.xdp.mode, 0, "mode gone");
-+	}
-+	ASSERT_EQ(bpf_link__update_program(link, skel->progs.xdp_b), -ENOLINK,
-+		  "update after unregister");
-+out:
-+	bpf_link__destroy(link);
-+}
-+
-+void test_xdp_multi(void)
-+{
-+	static const __u32 modes[] = { XDP_FLAGS_SKB_MODE, XDP_FLAGS_DRV_MODE };
-+	static const char * const names[] = { "generic", "native" };
-+	struct xdp_multi_env env;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(modes); i++) {
-+		if (!test__start_subtest(names[i]))
-+			continue;
-+		if (!env_init(&env, modes[i])) {
-+			test_chain(&env);
-+			test_redirect(&env);
-+			test_unregister(&env);
-+		}
-+		env_fini(&env);
-+	}
-+	if (test__start_subtest("native_frags")) {
-+		if (!env_init(&env, XDP_FLAGS_DRV_MODE))
-+			test_frags(&env);
-+		env_fini(&env);
-+	}
-+}
-diff --git a/tools/testing/selftests/bpf/progs/test_xdp_multi.c b/tools/testing/selftests/bpf/progs/test_xdp_multi.c
-new file mode 100644
-index 000000000000..b0128daa8eb8
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_xdp_multi.c
-@@ -0,0 +1,119 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/bpf.h>
-+#include <linux/if_ether.h>
-+#include <linux/pkt_cls.h>
-+#include <bpf/bpf_endian.h>
-+#include <bpf/bpf_helpers.h>
-+
-+#define TEST_PROTO 0x88b5
-+#define MARK_PROTO 0x88b6
-+
-+__u32 verdict[4];
-+__u64 hits[4];
-+__u32 order[4];
-+__u32 seq;
-+__u64 passed[2];
-+__u64 marks;
-+__u64 next_hits;
-+__u32 frags_len;
-+__u8 frags_last;
-+__u32 redirect_ifindex;
-+__u32 out_ifindex;
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_DEVMAP);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__type(value, __u32);
-+} empty_devmap SEC(".maps");
-+
-+static __always_inline int is_test(struct xdp_md *ctx)
-+{
-+	void *data_end = (void *)(long)ctx->data_end;
-+	struct ethhdr *eth = (void *)(long)ctx->data;
-+
-+	return (void *)(eth + 1) <= data_end &&
-+	       eth->h_proto == bpf_htons(TEST_PROTO);
-+}
-+
-+static __always_inline int run(struct xdp_md *ctx, int idx)
-+{
-+	__u32 ret;
-+
-+	if (!is_test(ctx))
-+		return XDP_PASS;
-+	ret = verdict[idx];
-+	order[idx] = ++seq;
-+	__sync_fetch_and_add(&hits[idx], 1);
-+	return ret;
-+}
-+
-+SEC("xdp")
-+int xdp_a(struct xdp_md *ctx)
-+{
-+	return run(ctx, 0);
-+}
-+
-+SEC("xdp")
-+int xdp_b(struct xdp_md *ctx)
-+{
-+	return run(ctx, 1);
-+}
-+
-+SEC("xdp")
-+int xdp_c(struct xdp_md *ctx)
-+{
-+	return run(ctx, 2);
-+}
-+
-+SEC("xdp")
-+int xdp_legacy(struct xdp_md *ctx)
-+{
-+	return run(ctx, 3);
-+}
-+
-+SEC("xdp.frags")
-+int xdp_frags_a(struct xdp_md *ctx)
-+{
-+	return run(ctx, 0);
-+}
-+
-+SEC("xdp.frags")
-+int xdp_frags_b(struct xdp_md *ctx)
-+{
-+	__u32 len = bpf_xdp_get_buff_len(ctx);
-+	__u8 last = 0;
-+
-+	if (is_test(ctx) && len &&
-+	    !bpf_xdp_load_bytes(ctx, len - 1, &last, 1)) {
-+		frags_len = len;
-+		frags_last = last;
-+	}
-+	return run(ctx, 1);
-+}
-+
-+SEC("xdp")
-+int xdp_redirect(struct xdp_md *ctx)
-+{
-+	return bpf_redirect(redirect_ifindex, 0);
-+}
-+
-+SEC("xdp")
-+int xdp_redirect_next(struct xdp_md *ctx)
-+{
-+	if (is_test(ctx))
-+		__sync_fetch_and_add(&next_hits, 1);
-+	return bpf_redirect_map(&empty_devmap, 0, XDP_NEXT);
-+}
-+
-+SEC("tcx/ingress")
-+int tc_count(struct __sk_buff *skb)
-+{
-+	if (skb->protocol == bpf_htons(TEST_PROTO))
-+		__sync_fetch_and_add(&passed[skb->ifindex == out_ifindex], 1);
-+	else if (skb->protocol == bpf_htons(MARK_PROTO))
-+		__sync_fetch_and_add(&marks, 1);
-+	return TCX_PASS;
-+}
-+
-+char _license[] SEC("license") = "GPL";
++	    return bpf_program__attach_xdp_multi(prog, ifindex, &opts);
++    }
 -- 
 2.47.3
 
