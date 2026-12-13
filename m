@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205241;
-	b=qEiuxMvESx5vJWwpCsMY/Z1FV1kz02zdTDm/3LotyDouDntfwTXlZ74aPCOuZ2EeoQc2
-	 87LiBKeuOgxPEWNKfoyufDw3w9XTuALA5lzhsDQeAbTPgr7AeCAmWL2QNhG1KoM/zc8Wd
-	 uHNFjsrsJTdopt1LMOixbh71E8uk6zeOEu48RQKDA8KrbwZszjs2zjPpQK2HiU84iT94a
-	 IY4a7avzAro2T9Iiakp7nQTFYwXNlWSivIHMqcSJU2sxgykel33m3UP4mEsZ/C0sBl+L0
-	 B62Pm1o2960NxE/SHDae46gL5uWVKz0X1Nw3QFDkThhQoWnO1h87FTYw3u6VQn0X90g==
+	t=1797205246;
+	b=qj8WgLC23+mEjF616esAm27LnXpFPGge4AG9F0kqTyA/Cnzl4ox7sWEH65AErFWGJCSe
+	 jcbS9nYqP0R+WHES9YIXz3lP2kF26N4JmWuL+X7kAc+ZQR/sMod9I1JltdpkHUSsp+Thk
+	 dcHP2bo2XZk31NMwJMqU/8gTmKIx8VWlMkaiO2TLUpo8jn8WAexMHL9YfbgDXegsrv+T6
+	 GTLyAd+zAxk7IIOMKBRX+wjiCN8l2Cmecs3CLX9CeSufgIqofWZFQTfDHSMdsHFPyKZt0
+	 wLhhR9SOnTJgWtKcB3yMy1UkVLgYQ+KYNe0IDFSj1uV/4beCTnTlM3VfmTBdk0zTCOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205246;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=5DetWRRsP3oRpAH3HSQIdhxF0PrmSejjFw0yceVPxvc=;
-	b=EklqJQXkwfk3aEgV6NJ4rFx4QZFnFhlqVRjUEyE/yLnrk3TVsObvpSOv+fs6kSzNZKwO
-	 qD+frzlqst90h4srqVdIymzTW+ca0xycoLb+3hSE6CPQeFMShgLNadg6O5RsXXyAhhbn5
-	 Ye2fDhbsxGGzScQdt9+beiO7r79EWLAGcav4JZytK01k9VwqRjky+hAUpaxbIE4P5aqjT
-	 upZ6BQHnIE7gdRxDpBc8rsj5U0H97O2TRwlReMlJvfw4hS0h3zY4KR9bLijryjSG0zwYA
-	 dUE8p8sjfG5BvLpB7tEgZI6BM3Mg1fCJOnv1VBZApP7FRJZSypvFTlKTyQlCLBjyfeQ==
+	bh=Qbv2tfW1G9WiBS3azGjNn7ryZAKW/t6KF78B5Rig4P4=;
+	b=gIJKRkmRaLT1nbjz+HDQcrYk4hsfxuutyGgvMURW7mFzw3Ax050x/yPI2IlAoiMd/HaS
+	 h+0p/3SHFm4Yg1hN3vARfmelXiOOi67rQNbrYOV/Ft1/CnYP7EnDRk4ohkUQ3OJvpXEIF
+	 uqnJFNjgU6m5zgdrhtU1pBUo1zbWP8UJ2zW5IHzT5n5a/u/sNQlKtwW+pYOFlKBlQRsuy
+	 xlVbpc7SWIMhi/JlF9OVedsPf6HI8PLS7XzU9le8KwpzZL6lPEvXif8LWWDct14Rt2ZIF
+	 Cc+5TK9XjLqUQuzLg+/97jB2d4/CODPxfqqLVbNKtJs//cTkweFIYaEX9SdVHvblngg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="egNOOLs/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftgTKaSW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A4A606A31D;
-	Sun, 13 Dec 2026 23:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75132606A327;
+	Sun, 13 Dec 2026 23:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egNOOLs/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1F411F00936;
-	Sun, 13 Dec 2026 23:40:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftgTKaSW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 080701F00936;
+	Sun, 13 Dec 2026 23:40:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205241;
-	bh=5DetWRRsP3oRpAH3HSQIdhxF0PrmSejjFw0yceVPxvc=;
+	s=k20260515; t=1797205246;
+	bh=Qbv2tfW1G9WiBS3azGjNn7ryZAKW/t6KF78B5Rig4P4=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=egNOOLs/B8l6hAOGPGD8J0JPL0dI0+QtJtduP/lwExi2DkaiO6XHXAbPFJ1ikenJy
-	 rbVVOgh3Wb1vtc5I+c9bDw5uu1W5wJYtq7F5ZdpGOKhS9idAkdDrcrWH4yLpE9LGJA
-	 Wlf+d6maYnHq4/O0s5XY6zRS0LtK+EnRGkD4THgQueRriaVqyfOoE9vjaXO1MLeSGL
-	 p7eF8P2YMnAhPOcX/E13tOupDNG93RvHa+b+c9Kw2cw+J3C7LTZC3Ie1yghUia2bl+
-	 WKLPLrwlPqv4IJ4XM3LqsGZ2L8mXJ9lCJ0EHHoLdJFH0ZtURwmN+aifK1gccYJZ8oD
-	 SuaTnTYUCpkrQ==
-Content-Type: multipart/mixed; boundary="===============3353697960469347247=="
+	b=ftgTKaSW7S8FKjHoyV29vYG4kuSonB2s1L1Cp2jyYKKwCRykwPQ0tIo2WDLDNrP+V
+	 wM9WMngih4ztEb+/Cg5R3uOMOQA85BeCGM46hdhYQg85JqRUHMEfMCJkqP2aTKmEjS
+	 ODu+VbsSntdmHhqW3IEZhAgHvUHfCkonGaj6cXeZvgo26/6XtXGU9uHKiTnj9JJ+H7
+	 rMXeUh66cbDge6C6LVy4KU/dQS7cLdTu3KsxDK7NcWsgL04JXQZm5/m40JgJV+NxMH
+	 qWlTTTl+WBLbn+nMXuXxIIZBHxqR63Eo3Nr6GvBjHmi/k2MAQXME9ywD8yDudoD0Uz
+	 +/lpilmqE5u2w==
+Content-Type: multipart/mixed; boundary="===============3774244116261275541=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,80 +49,57 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <4d6a390eb5e98eaceea808c1e968a369c843fb39a8907cb1a04fae4ca0e2e1e1@mail.kernel.org>
-In-Reply-To: <20261213-kasan-sparse-shadow-v1-2-9d0de5194925@enzoventuri.com>
-References: <20261213-kasan-sparse-shadow-v1-2-9d0de5194925@enzoventuri.com>
-Subject: Re: [PATCH 2/4] mm/vmalloc: use shared shadow for sparse areas
+Message-Id: <d22d01bdbc84621ad44b3099e986ab8b7073c8a5bab5998ad089c6862fdd5190@mail.kernel.org>
+In-Reply-To: <20261213-kasan-sparse-shadow-v1-3-9d0de5194925@enzoventuri.com>
+References: <20261213-kasan-sparse-shadow-v1-3-9d0de5194925@enzoventuri.com>
+Subject: Re: [PATCH 3/4] kasan: test shared vmalloc shadow
 From: bot+bpf-ci@kernel.org
 To: rx@enzoventuri.com,ryabinin.a.a@gmail.com,glider@google.com,andreyknvl@gmail.com,dvyukov@google.com,vincenzo.frascino@arm.com,akpm@linux-foundation.org,corbet@lwn.net,rdunlap@infradead.org,urezki@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org
 Cc: kasan-dev@googlegroups.com,linux-mm@kvack.org,linux-doc@vger.kernel.org,linux-kernel@vger.kernel.org,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,rx@enzoventuri.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 13 Dec 2026 23:40:37 +0000 (UTC)
+Date: Sun, 13 Dec 2026 23:40:42 +0000 (UTC)
 
---===============3353697960469347247==
+--===============3774244116261275541==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> mm/vmalloc: use shared shadow for sparse areas
+> kasan: test shared vmalloc shadow
 
-TL;DR: Commit message only: it should open with the problem (large sparse
-reservations' KASAN shadow cost), drop the function-by-function walkthrough,
-and explain the eligibility mask and why the shared page is read-only.
+TL;DR: Commit message only: the body is one long nine-line sentence and should
+be split. It should also say the KUnit tests compile out (unreported) when
+KASAN KUnit is built as a module, and explain the direct poison call and page
+pins.
 
-> mm/vmalloc: use shared shadow for sparse areas
+> kasan: test shared vmalloc shadow
 >
-> Use reservation-private shared KASAN shadow pages for externally backed
-> VM_SPARSE reservations without adding a public vmalloc flag or modifying
-> existing sparse callers (BPF arenas and s390 ultravisor variable
-> storage).
-> Restrict eligibility to VM_SPARSE reservations that exclude VM_ALLOC,
-> VM_MAP, VM_IOREMAP, VM_DMA_COHERENT, VM_KASAN, VM_FLUSH_RESET_PERMS, and
-> VM_MAP_PUT_PAGES. Reservations that require per-subrange shadow updates
-> (such as VM_SPARSE | VM_ALLOC) retain ordinary writable shadow.
-> Track installed shared backing with an internal VMAP_KASAN_SHARED bit
-> (0x4) in vmap_area->flags, outside VMAP_FLAGS_MASK and below the encoded
-> vmap_node ID, published under vn->busy.lock so fallback to ordinary
-> shadow remains unambiguous across activation, removal, and purge. Reuse
-> struct vmap_area's state-dependent union without growing the object
-> (72 B object_size, 104 B slab_size, 39 objs_per_slab): subtree_max_size
-> in the free tree, vm in the busy tree, and kasan_shared_shadow on the
-> lazy and purge lists.
-> In remove_vm_area(), after unlinking va from the busy tree, store the
-> page returned by kasan_poison_vmalloc_shared() in
-> va->kasan_shared_shadow. In purge_vmap_node(), release that owner
-> reference inside the existing purge_list loop after
-> kasan_release_vmalloc_node() clears the alias PTEs and flushes shadow
-> TLBs.
-> On x86-64 Generic KASAN (page_owner=on), private leaf shadow per 4 GiB
-> BPF arena drops from 131,106 pages (512.1 MiB) to 2 pages (8 KiB).
+> Add KUnit tests under Generic KASAN with CONFIG_KASAN_VMALLOC covering
+> shared shadow backing for eligible VM_SPARSE reservations: layout and
+> fallbacks (VM_SPARSE | VM_ALLOC retaining distinct writable shadow,
+> empty-interior fallback, partial-granule tail redzones, guard pages, and
+> VM_NO_GUARD), cross-reservation isolation and local/remote CPU poisoning
+> while reservations remain live, neighbor survival across teardown and
+> purge, and mapping/owner reference release verified via explicit page
+> pins after vm_unmap_aliases() without post-free shadow accesses or VA
+> reuse assumptions.
 >
 > Signed-off-by: Enzo Venturi <rx@enzoventuri.com>
 
-this isn't a bug, but could the changelog open with the problem being
-solved?
+this isn't a bug, but the body is a single nine-line sentence with nested
+parentheticals.  Could it be split into a few short sentences?
 
-The cost for large VM_SPARSE reservations only shows up as a measurement in
-the last paragraph:
+The tests are also only built under:
 
-> On x86-64 Generic KASAN (page_owner=on), private leaf shadow per 4 GiB
-> BPF arena drops from 131,106 pages (512.1 MiB) to 2 pages (8 KiB).
+  #if !defined(MODULE) && defined(CONFIG_KASAN_GENERIC) && \
+      defined(CONFIG_KASAN_VMALLOC) && !defined(CONFIG_UML)
 
-while the middle of the message walks through which function stores and
-releases the page:
+so with CONFIG_KASAN_KUNIT_TEST=m they are compiled out without being
+reported as skipped.  Could the changelog mention that these cases only
+build when the KASAN KUnit test is built in, because the vmalloc sparse
+helpers are not exported?
 
-> In remove_vm_area(), after unlinking va from the busy tree, store the
-> page returned by kasan_poison_vmalloc_shared() in
-> va->kasan_shared_shadow. In purge_vmap_node(), release that owner
-> reference inside the existing purge_list loop after
-> kasan_release_vmalloc_node() clears the alias PTEs and flushes shadow
-> TLBs.
-
-Could the remove_vm_area()/purge_vmap_node() walk-through be replaced with
-the reasons behind the eligibility mask?
-
-For example, the message never says why the shared page has to be
-read-only, or why VM_FLUSH_RESET_PERMS and VM_MAP_PUT_PAGES make a
-reservation ineligible.
+Could it also say why the poisoning test calls kasan_poison_vmalloc_shared()
+directly on a live reservation, and why page pins are used instead of
+inspecting shadow after free?
 
 
 ---
@@ -130,4 +107,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49177752880
---===============3353697960469347247==--
+--===============3774244116261275541==--
