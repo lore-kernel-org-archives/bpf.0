@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170847;
-	b=IHWbGyuGEzg7cfj+pqcfLEXyNmD3nRw42YCcVorQu0RLnmA3MMGTGAvhPuhI6vqApLza
-	 wwo4rlGVJaZoCQt4S1Ct1ztboQMee/O6snxZVKV74PnAvsvH4TMfeY+DgntJmCoW7CLhV
-	 5xPB4ovnarBahYkCIJw/RGWDTQmUfbB3LzG3B3lU8y7Tr9NwKNDPPvRntnDFeNG6e9IT7
-	 GuxgfjmK3ohy9jdG6JqAMGnukai1DL4zjwgA1GQ/iK1jCDQ26BatBufVdb7WaV4+qwwbF
-	 YJfOUDz/L5ko4yrxF3JJubKeZx1imXnAda5greu9E1Ut2Mfj//DVbz1N8MD1gNDhUbg==
+	t=1797171781;
+	b=rVdlqKwxCLHiokz+8RuzeceeNbjGj9C8T7I1Xo5E4WoRkPAY1WNEneQEZ/yewZS5589W
+	 pu9SPTMeURDEHgujgVJ4Tb4FWoOKmcgsd801tFTH/OJsa7mvwjEWFyHJN+95WYkijm9L6
+	 NRqkCY9+t032YHIXWJwDt2zjvBQUTOTh5B0hOnW0LlXWSxYm8KnP2mazXYIaDLb7g1Mqj
+	 JmE1H6gaV8ppZ/tRA8SPfWCu71xvuFVP2j8m0cbyV+63K5cCDjJlIc0wYuHXdRcillpj9
+	 Aul/0EFqn5jNXiyfr7yq+zZsMrUe5lyANqT3P6+ySX46q3x8DIgybVLhyn9BEX31jyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170847;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BmH8kvB7/oHp0RCpPiQ8yiPBUQ3/GFzKZJzLjg5XINI=;
-	b=f6T9LmGIqf+ywEHEMobexm1XWZ/Ph0CF4wAmbLbyvrXfJtovhmoAw+il4+E3mUTD/CEv
-	 vSegSzskp62dSNrhGD3rsSJH1GWQL7ow20siCN1jf4dhqatLqUff4QqMzPB+pZQJD1UP/
-	 Tnpvuq4WaMyvwUEyIvrKZz2esb5Zs458dHJM+RjghAgeSPwhDHjLTszwbFV6bnpF4R7HB
-	 xq2I1E0C6Wr/yIaIoIRenm1MThjKoLLzYlA4BlqSg2hfig95QA/UoABwPNYZHeYnjBK2E
-	 U9f7TtGMnKHrKCwgJ8BH3ln+ZHM4b0+oq0GhXbjHDC4/7m8iCZC1acgVyleMhRJ5oRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171781;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Hj8fjFR6L24KR7D+EItUxj7bcAn0AsBzP+bH3ewpKDQ=;
+	b=pNJL8tngm5/CdQjuBXZ6P6jBAWJaEsHbrdBTYW9OCCMkHmjKxcUCRuvB1i/ItV5q0tvx
+	 ETaWDdvGHw7UL9vWIQibQ14ZWi4nruyQdLqAo3p6hcb9sD7/bNTCq1QYch8qH3bwNong6
+	 Y2IJ7Q/uvrOoEwDDc6O6wrbTpC2pDAsjOZIEkSSK+5g9lOFWMvUW1jlJpwI/E0Ngy8ljP
+	 BAFXLrGrMA2T9jbcIwdoJ/YSGlI4ld4jPGIab6Kbq9pZUrrl7Pcdl9HmTP08K+7XEWk7L
+	 bS0hfbS5/ua87wMX8/M1ZhwIDXaWs0Rtlqnz/RuLuNkGPxKn49BdNkPjcPAUVq288aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrsYuFhc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQKk60Ln;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874A9606A32D;
-	Sun, 13 Dec 2026 14:07:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB45B606A32E;
+	Sun, 13 Dec 2026 14:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrsYuFhc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EA911F00936;
-	Sun, 13 Dec 2026 14:07:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQKk60Ln
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639711F01565;
+	Sun, 13 Dec 2026 14:23:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797170847;
-	bh=BmH8kvB7/oHp0RCpPiQ8yiPBUQ3/GFzKZJzLjg5XINI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TrsYuFhchBVeX+yS4MXnC4d9k6JDGI42D/ZrbS9pcyHurMEJYGqLMngOMaQ+As4ft
-	 Gv12Zr2acBrywh8qlvId7D1qO/xqme2qnja7q5DOGH7bF5u6XR14y250l5mqjRmz92
-	 Cf2FtQAg1P4965LSuL4D/m/cOEiOhxKavEw2uQwJKFhqKiYaotZGJmXXijX3iKN28Z
-	 MiXCBMow9yjVl0+TniJdRaZpi0LCFxoVG2B3THALTHMfcEs8zAkKloleeL/7lj9Gie
-	 5UK2SGNZ7KbU9yqwUHtDsaBpm5lX/cgmGvfkk8twWKOre2J3QZrFqVI0AR8UiRblS5
-	 SUsaRoaVfYoYg==
-Message-ID: <sashiko-outbox-266848@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 3/3] virtio_net: keep the XDP program across
- suspend
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
-Cc: virtualization@lists.linux.dev, bpf@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261212140643.47640-4-yanhaishuang@cmss.chinamobile.com>
-References: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
- <20261212140643.47640-4-yanhaishuang@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797171781;
+	bh=Hj8fjFR6L24KR7D+EItUxj7bcAn0AsBzP+bH3ewpKDQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bQKk60LnAQvedPlgMh6oc5yJgX7QeriR+pQ1pWVZ0Zy4WTLeT9B3M71Wxd0c20C37
+	 TD6lmITXwNn5NCywtYjH5/aPjLZVmUWAsLpHRdRwhfNeGDKUdNDbiFizebiKfWnQtb
+	 zl2qbKkpA7kTHkj7SJ98gfJ4bKN0dp3IFMmYpVX6QhcbPy99gTiNcHSctLVHi5Ris0
+	 llNU0k1ivx17ZHTcIW17JFJwULHoHH96+QnT+VbC3L6wjlcGRciv+9qkKmf9uxMaM2
+	 ka9iCWzS4YhiWitzMQbwII28qxw87qgP0S+A71k30F3GhImGbO1PVdup7c+2FEmPih
+	 AwVYUOTvrNLXw==
+Subject:
+ Re: [PATCH net v2 2/3] virtio_net: restore the VLAN filter table on resume
+From: netdev-bot+sashiko@kernel.org
+To: yanhaishuang@cmss.chinamobile.com
+Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
+ eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, virtualization@lists.linux.dev,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Sun, 13 Dec 2026 14:22:59 +0000
+Message-ID: <179717177978.3136.7142241138654896973@kernel.org>
+In-Reply-To: <20261212140643.47640-3-yanhaishuang@cmss.chinamobile.com>
+References: <20261212140643.47640-3-yanhaishuang@cmss.chinamobile.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,225 +66,151 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 14:07:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] virtio_net: leak frozen_xdp_prog ref on init_vqs() or early
-  restore failure
-- [Medium] virtio_net: UAF and race in virtnet_xdp_xmit() during
-  virtnet_restore_up()
-- [Medium] virtio_net: race with bpf_xdp_link_release() resurrects
-  detached XDP prog
-- [Medium] virtio_net: unchecked virtnet_clear_guest_offloads() in
-  virtnet_restore_xdp()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] virtio_net: vlan_get_rx_ctag_filter_info() skips restore
+  without 8021q.ko
+- [Low] The commit message for "virtio_net: restore the VLAN filter table
+  on resume" makes a side claim that does not hold.
+
 --
 
-commit 1dc1dbfd4c7843dc73d87a2f6a0854b3bf2e95bf
-Author: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+virtio_net: restore the VLAN filter table on resume
 
-virtio_net: keep the XDP program across suspend
+This patch makes virtnet_restore_up() push the 802.1Q VLAN IDs back to
+the device with vlan_get_rx_ctag_filter_info() after resume. The device
+reset during suspend clears its VLAN filter table. The patch also moves
+netif_device_attach() inside the RTNL section so the push sees
+netif_device_present().
 
-This commit saves a reference to the attached XDP program during
-virtnet_freeze() and reinstalls it onto all receive queues during
-virtnet_restore_up(), clearing guest offloads again and freeing the
-queue references if virtnet_open() fails.
+> Push the 802.1Q VLAN IDs again with vlan_get_rx_ctag_filter_info().
+> It needs the device present, so attach it before dropping RTNL; this
+> also stops a VLAN deleted right after resume from staying in the table.
+
+[Severity: Low]
+
+Is the last part of this paragraph accurate? The first paragraph says the
+reset empties the device's VLAN filter table. If so, how can a deleted VLAN
+stay in that table?
+
+A delete goes through vlan_vid_del()->__vlan_vid_del(). That function
+removes the VID from vid_list even when the kill fails with -ENODEV because
+the device is not present yet:
+
+net/8021q/vlan_core.c:__vlan_vid_del() {
+    ...
+	err = vlan_kill_rx_filter_info(dev, proto, vid);
+	if (err && dev->reg_state != NETREG_UNREGISTERING)
+		netdev_warn(dev, "failed to kill vid %04x/%d\n", proto, vid);
+
+	list_del(&vid_info->list);
+    ...
+}
+
+With the old ordering (rtnl_unlock() and then netif_device_attach()), a
+delete in that window finds a table that is already empty, and nothing
+pushes the VIDs back.
+
+The push could also go after unlock, attach and re-taking RTNL. In that
+case a delete before the attach removes the VID from vid_list, so the VID
+is never pushed. A delete after the attach reaches a device that is
+present. Neither case leaves a stale entry.
+
+The reordering seems to matter for adds instead. vlan_add_rx_filter_info()
+returns -ENODEV when the device is not present:
+
+	if (netif_device_present(dev))
+		return dev->netdev_ops->ndo_vlan_rx_add_vid(dev, proto, vid);
+	else
+		return -ENODEV;
+
+With the old unlock-to-attach window, a VLAN added right after resume could
+fail. The patch closes that window by keeping the attach under RTNL.
+
+This patch is tagged for stable. Could the commit message describe the
+add-side race instead? The next patch in the series ("virtio_net: keep the
+XDP program across suspend") keeps the same attach, push and unlock order,
+so this rationale is not corrected later in the series.
+
+[ ... ]
 
 > diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index fea8ce256eed0..158a6171b0720 100644
 > --- a/drivers/net/virtio_net.c
 > +++ b/drivers/net/virtio_net.c
-
-[ ... ]
-
-> @@ -5806,6 +5809,25 @@ static void virtnet_freeze_down(struct virtio_devi=
-ce *vdev)
->  }
-> =20
->  static int init_vqs(struct virtnet_info *vi);
-> +static int virtnet_clear_guest_offloads(struct virtnet_info *vi);
-> +static void free_receive_bufs(struct virtnet_info *vi);
-> +
-> +static void virtnet_restore_xdp(struct virtnet_info *vi)
-> +{
-> +	struct bpf_prog *prog =3D vi->frozen_xdp_prog;
-> +	int i;
-> +
-> +	if (!prog)
-> +		return;
-> +
-> +	vi->frozen_xdp_prog =3D NULL;
-> +	bpf_prog_add(prog, vi->max_queue_pairs - 1);
-> +	for (i =3D 0; i < vi->max_queue_pairs; i++)
-> +		rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
-> +
-> +	/* The reset turned the guest offloads back on */
-> +	virtnet_clear_guest_offloads(vi);
-> +}
-
-[Severity: Medium]
-Should virtnet_restore_xdp() check the return value of
-virtnet_clear_guest_offloads()?
-
-virtnet_set_guest_offloads() can fail with -ENOMEM from kzalloc_obj()
-(without logging a warning) or -EINVAL if the control virtqueue command
-fails.  Ignoring the error leaves negotiated guest offloads enabled in
-hardware while XDP is active, so incoming GSO and partially checksummed
-packets are silently dropped in receive_small_xdp() and
-mergeable_xdp_get_buf().
-
-> @@ -5825,12 +5847,13 @@ static int virtnet_restore_up(struct virtio_devic=
-e *vdev)
->  	rtnl_lock();
-> =20
+> @@ -5826,16 +5826,23 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+>  
 >  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-> +	virtnet_restore_xdp(vi);
-> =20
->  	if (netif_running(vi->dev)) {
->  		err =3D virtnet_open(vi->dev);
->  		if (err) {
->  			rtnl_unlock();
-> -			goto err_destroy_pools;
-> +			goto err_free_bufs;
->  		}
->  	}
-
-[ ... ]
-
-> @@ -5846,9 +5869,10 @@ static int virtnet_restore_up(struct virtio_device=
- *vdev)
->  	enable_rx_mode_work(vi);
->  	return 0;
-> =20
-> -err_destroy_pools:
-> +err_free_bufs:
->  	virtio_reset_device(vdev);
->  	free_unused_bufs(vi);
-> +	free_receive_bufs(vi);
->  	virtnet_destroy_page_pools(vi);
->  	virtnet_del_vqs(vi);
->  	return err;
-
-[Severity: Medium]
-Can publishing rq[i].xdp_prog before virtnet_open() trigger a
-use-after-free of sq->vq in virtnet_xdp_xmit() if virtnet_open() fails?
-
-Across freeze/restore, IFF_UP and NETDEV_XDP_ACT_NDO_XMIT remain set,
-and devmap's __xdp_enqueue() does not check netif_device_present().
-Another active NIC redirecting frames via devmap can therefore call
-virtnet_xdp_xmit(), which gates solely on rq[0].xdp_prog:
-
-CPU0                              CPU1
-virtnet_restore_up()
-  virtnet_restore_xdp()
-    rq[i].xdp_prog =3D prog
-  virtnet_open() -> err
-                                  bq_xmit_all()  (BH disabled)
-                                    virtnet_xdp_xmit()
-                                      rq[0].xdp_prog !=3D NULL
-  err_free_bufs:
-    virtio_reset_device()
-    free_unused_bufs()
-    free_receive_bufs()
-      rq[i].xdp_prog =3D NULL
-    virtnet_del_vqs()
-      vdev->config->del_vqs()
-                                      sq =3D virtnet_xdp_get_sq()
-                                      __virtnet_xdp_xmit_one(sq)
-                                        <-- use-after-free of sq->vq
-
-virtnet_del_vqs() frees every struct virtqueue via del_vqs() before
-virtnet_free_queues() runs synchronize_net(), so an in-flight
-virtnet_xdp_xmit() can access a freed sq->vq.  Before free_receive_bufs()
-runs, virtnet_xdp_xmit() can also race on sq->vq with
-virtio_reset_device() and free_unused_bufs(), or transmit onto unopened
-and unconfigured TX queues before virtnet_open() and
-virtnet_set_queues().
-
-> @@ -5856,6 +5880,10 @@ static int virtnet_restore_up(struct virtio_device=
- *vdev)
->  err_del_vqs:
->  	virtio_reset_device(vdev);
->  	virtnet_del_vqs(vi);
-> +	if (vi->frozen_xdp_prog) {
-> +		bpf_prog_put(vi->frozen_xdp_prog);
-> +		vi->frozen_xdp_prog =3D NULL;
+>  
+> -	if (netif_running(vi->dev))
+> +	if (netif_running(vi->dev)) {
+>  		err = virtnet_open(vi->dev);
+> -	rtnl_unlock();
+> -	if (err)
+> -		goto err_destroy_pools;
+> +		if (err) {
+> +			rtnl_unlock();
+> +			goto err_destroy_pools;
+> +		}
 > +	}
->  	return err;
->  }
-
-[Severity: Medium]
-Does virtnet_restore_up() leak the vi->frozen_xdp_prog reference if
-init_vqs() fails?
-
-init_vqs() returns directly on error, bypassing the bpf_prog_put() under
-err_del_vqs.  The same leak happens if resume fails before
-virtnet_restore() is called (for example, virtio_features_ok() failing in
-virtio_device_restore_priv()) or if the device is removed while frozen,
-because virtnet_remove() never releases vi->frozen_xdp_prog.
-
-Jumping to a shared cleanup label on init_vqs() failure and putting any
-remaining vi->frozen_xdp_prog in virtnet_remove() would cover both paths.
-
-[ ... ]
-
-> @@ -7275,6 +7303,14 @@ static __maybe_unused int virtnet_freeze(struct vi=
-rtio_device *vdev)
-> =20
->  	virtnet_cpu_notif_remove(vi);
->  	virtnet_freeze_down(vdev);
-> +
-> +	/* remove_vq_common() drops the XDP program, keep it for restore */
-> +	rtnl_lock();
-> +	vi->frozen_xdp_prog =3D rtnl_dereference(vi->rq[0].xdp_prog);
-> +	if (vi->frozen_xdp_prog)
-> +		bpf_prog_inc(vi->frozen_xdp_prog);
+>  
+>  	netif_tx_lock_bh(vi->dev);
+>  	netif_device_attach(vi->dev);
+>  	netif_tx_unlock_bh(vi->dev);
+>  
+> +	/* Needs netif_device_present(), so do it after attaching */
+> +	if (vlan_get_rx_ctag_filter_info(vi->dev))
+> +		netdev_warn(vi->dev, "Failed to restore VLAN filters\n");
 > +	rtnl_unlock();
 > +
->  	remove_vq_common(vi);
-> =20
+>  	enable_rx_mode_work(vi);
 >  	return 0;
+>  
 
 [Severity: Medium]
-Can a concurrent bpf_xdp_link_release() race with this snapshot and end
-up resurrecting a detached XDP program on resume?
+Does this restore anything when 8021q is built as a module and is not
+loaded?
 
-bpf_link_put() schedules bpf_link_put_deferred() on system_percpu_wq,
-which is not WQ_FREEZABLE, and bpf_xdp_link_release() detaches the XDP
-link under rtnl_lock() without checking netif_device_present():
+vlan_get_rx_ctag_filter_info() only sends NETDEV_CVLAN_FILTER_PUSH_INFO
+down the netdevice notifier chain. The only handler for that event is
+vlan_device_event() in net/8021q/vlan.c, which calls
+vlan_filter_push_vids(). vlan_notifier_block is registered in
+vlan_proto_init(), so the handler only exists while 8021q.ko is loaded.
 
-CPU0                              kworker (system_percpu_wq)
-virtnet_freeze()
-  rtnl_lock()
-  vi->frozen_xdp_prog =3D rq[0].xdp_prog
-  bpf_prog_inc(vi->frozen_xdp_prog)
-  rtnl_unlock()
-                                  bpf_xdp_link_release()
-                                    rtnl_lock()
-                                    dev_xdp_detach_link()
-                                      virtnet_xdp_set(dev, NULL, ...)
-                                        rq[i].xdp_prog =3D NULL
-                                        vi->xdp_enabled =3D false
-                                    rtnl_unlock()
-  remove_vq_common()
-...
-virtnet_restore_up()
-  virtnet_restore_xdp()
-    rq[i].xdp_prog =3D frozen_xdp_prog  <-- resurrects detached prog
+With CONFIG_VLAN_8021Q=m, vlan_core.o is still built into vmlinux, and
+that is where vlan_vid_add() lives. A VLAN-filtering bridge calls
+vlan_vid_add() from __vlan_vid_add() in net/bridge/br_vlan.c, and DSA
+and HSR do the same. Those VIDs land in dev->vlan_info->vid_list and
+are programmed through virtnet_vlan_rx_add_vid() without 8021q.ko ever
+being loaded. The module can also be unloaded after the last 802.1Q
+VLAN netdev goes away while a bridge port still holds VIDs.
 
-When !netif_running(dev), virtnet_xdp_set() completes cleanly while
-vi->frozen_xdp_prog still holds the detached program; if
-netif_running(dev) is true in this window, virtnet_xdp_set() calls
-napi_disable() on queues already disabled by virtnet_close() and hangs.
-A similar window exists in virtnet_restore_up() between init_vqs()
-(which allocates zeroed vi->rq) and rtnl_lock(), where virtnet_xdp_set()
-sees old_prog =3D=3D NULL and returns 0 early without clearing
-vi->frozen_xdp_prog or vi->xdp_enabled.
+In that setup nothing handles the event, call_netdevice_notifiers()
+returns NOTIFY_DONE and notifier_to_errno() turns that into 0.
+virtnet_restore_up() then returns success without the netdev_warn(),
+and the device's filter table stays empty after the reset. Tagged
+traffic on a VLAN-filtering bridge port is still dropped once
+promiscuous mode is off, which is the symptom this patch sets out to
+fix, and nothing is logged.
 
-After resume, the detached program runs on all RX queues while netdev
-core has no XDP program attached, so userspace can neither observe nor
-detach it.
+The QEMU test in the commit message presumably used a VLAN netdev on
+eth0, which pulls in 8021q.ko, so it would not show this.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212140643.4764=
-0-1-yanhaishuang@cmss.chinamobile.com?part=3D3
+Should the replay avoid depending on the 8021q notifier? For example,
+virtio_net could record the VIDs passed to virtnet_vlan_rx_add_vid()
+and virtnet_vlan_rx_kill_vid() and replay them here, or vlan_core.c
+could provide a built-in helper that pushes dev->vlan_info directly.
+Would one of those work for you? The next patch in the series keeps
+this call unchanged, so the gap is not closed later either.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212140643.47640-1-yanhaishuang%40cmss.chinamobile.com
