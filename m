@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201132;
-	b=Q21Q0KSprIgVppX3DrImV3gG0rmGER3yR5QxNZ/sk643RaLO6N2vddpowPux33BbjQeL
-	 zUpQ5+aip5944FYG9jqiAn2oX232BKK5Vz4pWQrJhdXTOPFRdjpnKvQiqKTOIdeNyxWcL
-	 kfu/aD+QNnL3RmJYkNFZs/UpY4CB/UVH7hBAGz6VnHJvtgbQPKqotX+n9SvPtDOcKk/L3
-	 /IBv4o/Lw4nghgFL1GcfxJOleR/EzQT/KwPFZYQCFAKRliVRiuAU5t8BbdmL/ip3DgohK
-	 4FouiT7u+RrAgcbDEyZkEfgpC+e8E0QuqOzz8tVrQX37ckIwqZpAucNb6/2fd7U6mSA==
+	t=1797201138;
+	b=ZAHUUxPJZLgCSsEJr2x+SFHipbonWSd+ZQLX7HUt+dZZINGwhsxlCO+gjc6kBIS92bEP
+	 6PfXbGicjkXUeO2durWGMFSkEI8raU4iNPXrKl2jbcuzefUFNwG+zEvDL+ioupPt837nz
+	 AXdfzSnSpZzFPOFaIyg6SbZUCdH78LTNd33WB6gTDLawn/V+Ivipr7VYRanr2lrEhdj0u
+	 CZ6cgeLJdMo/8c2X2F7UagO/gpUYvnMREmVnescwwTN1sf4ynLfKac0OOtxrkI8vFLXYC
+	 6UY0V4TOPoL7ysgOrY1x24DGDIRzGi5jLClX39kGRXuxyqt008J4xbsxfqyCufQuPWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201138;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=inspMzHjq7tsjYG3qTogQsnrgVpKSWZjE4lPEiWeXsA=;
-	b=ovCokHMzSEvSyMZhoUptb8InKqAGHh0srXNpatMwvCxvXSvxOwUKSxxZFrmkt7kX5RxG
-	 KJ8vyADBU70aQYelDMVKIHXbXBQp0USJyrXHEQs/9yycJm//xSYIpymdl/ueFghi6p+WS
-	 JX/k471gDla2mZEixU07AnM5k0Idgvnj6UUnm8dsngwsZpmV0bVLQaJThSeXiMH/WH7Wi
-	 6UVYOgFmU6xekp8CRSX3ViXfbxWSIwb1NlKYKjmFtz0bqto8wFYeeAnwUu7ly3FH0BE99
-	 zfKJD9yP6e1PsOTI+thmNl3EGfYspftIE1eg+KTs/VopCyEOqMeERyCIcxr5Ooxdwfw==
+	bh=wPgLNRyKleeMiq1sm/5B60j2HStT5c+0K7XyoxjAqGc=;
+	b=laX/Ssu8B1Dwj5O5pJPZLMfibr8f/c+UQoQ0K9z1xx2tpohNNimcTcWhCTa9fN2zzYJu
+	 /VCajkEPz5cUpVg9Z0ZQ9Jz8PQrO43yqivolU1U6m9KVR8LTYV6o6AD6fkasasQKq0vci
+	 ZpS84xXBwRBe1mFrrlJg9tko+HGGPAb9bzal0SPcCGtm6SlglQExdH+YoIR8WN2oRzfdT
+	 xSN0zm2r5pBUOKYE8toFRnSrLYsamlGLH/1ZK/p216aCDnnjhmsg6UOFPH7bXJ1hHWWDX
+	 eLtUMsdDb6gnXY+Axz/kK7ftX/qooC40YKrdGKBsusm6ouwTVDnbPdV+mhAVnbgzIAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="v9fvaq/K";
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VTTA3iKu;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3D6606A31D
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 22:32:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A3D6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC9D606A31D
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 22:32:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC9D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v9fvaq/K
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso1108684a12.3
-        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 14:32:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VTTA3iKu
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f020d0169eso13073725ad.0
+        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 14:32:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797201131; x=1797805931; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797201137; x=1797805937; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=inspMzHjq7tsjYG3qTogQsnrgVpKSWZjE4lPEiWeXsA=;
-        b=v9fvaq/KAQ2pH61m3iz7pB+4KDPv70JRwSY8gVsD7EsARpyj4ItUNv+UXPHLXBbOc4
-         92VPzsoR8add4JDm5yIdjCfTnnjLkjh//rUGFuk0v/m7xgZOKNn2rJxAm7CV7K96odGg
-         1ATGJEj7PJNX4zX1nPGw2vIzHkP7aBmUZqqW7HYeFTTNUvN0P4aOb2Av2ukFLLfZaVGq
-         uFPCFNkOG7POqfRrfLg0+c3F8iXMxYSCE5i5Cvy9IQFybMkolGrKL5KSweLGt2fh64NF
-         rNii4ydlkfiOYdvQHEP5XH+M8+af0ipkLj1zauujwhrBkdyOSX8lIPS+IpKlp3Y34AIi
-         Rf4A==
+        bh=wPgLNRyKleeMiq1sm/5B60j2HStT5c+0K7XyoxjAqGc=;
+        b=VTTA3iKuoIrX+cxFCYliGrbwjO7kUtkj7N2m1dd+lv50K5PmH4/IxASaPN83TOpCcp
+         mYqgj6f061e3ZVfnuqOjPzeWcTsQpqK+JB7vKUCiJTCQecAc10IMba7P1WZcRyMIyS21
+         y7ECESTNwXX6tB0puhMKU2udi02AGfmN/fz/or3ZFFQ9UyT0W5fMHslf5WDusQkn5OYM
+         nWBfkg0lJvOwq32r6GHkcGxcDeRJgNiAFUnjGh09l2RxAmsgAdk1NIyj7aATpyGS5Ur0
+         4niKjnm9U8awYn1OyMYhk3eLETax6JtGXvyPqJD2kMhpKIriLS6jpw/usqmV5235uUod
+         2Qng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797201131; x=1797805931;
+        d=1e100.net; s=20260707; t=1797201137; x=1797805937;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=inspMzHjq7tsjYG3qTogQsnrgVpKSWZjE4lPEiWeXsA=;
-        b=SQOu7nuus+AKnP8sPmWCgtmsncvDFQBcROnV8I52bFUvSv1+mQU54pUhEuxRo/uEIg
-         54ZGW0rZhmARZwRAmLJAVPuw4QXitt8ToLDglt73MrJBzJiS6wK3v0dfvjYuQE0tqtko
-         hTqOgJCzmS2AS3ibEyAgNYX1xgsDdp4OCB+8eGfj7EgtWf6ZvCGFiocHRw+41qf+625x
-         kAzgzBMKs2CKsdeLtvLQGP3GInPaJ0N3kxnwwO9Q75/rV0qet+dRYaF/rVH2Iudil7Hr
-         OGA2e7lbtZTW78Wla7JaRaX4s1RqmLZOLljRWQr+g4kVWXbcmaEpNpN+QwENzDh4Mm2n
-         809Q==
-X-Gm-Message-State: APuU4Z9kpvKx5f9gNvTErBQ/v4TP7cYfCERg3jJNP+TYtGvy9BtQ7JzD
-	r/03bjkWGICA3pYFi2XzDueKeplTeOQ8H+I81rOoLgjckqtFo5wZPKLlWK7zzw==
-X-Gm-Gg: AZFdTZdUvpQWuBf0xENTmwt4ndpxW1G2sn4gBEDbiPBoErBhFIz2WKBF0KoRhgrHXXn
-	ko19jfbkQBfdRq2ZUkM9joryis8/mucmTWgiFfiK4oLmaixzkZgRQmRZIF/bbZZKP9O3ydOxB7H
-	KI9LailxVrnPfykBiceOlT591OGiRAs8ScWyqhDuOLUgdQVrfVDQMyVYpMY04+EKpicCMdhsBiH
-	o+eLm3QlTBPRYx0E7p3J58NPkkdjqQQ8dHiiXZ4utQdtsww35+LGKVLwiyQVsdoeGuEO7QR+YKv
-	FSJAiubomM9C75CsLG/CHXw2r3sRxWSa/r4HXy3LX6clflTDUbWr+1q0Su/CsB/NOzGltaDB0Rd
-	dHfAfIK5UYPdd0mXO9HbKdw/PK5hyb5bzPOirycBTlS37NmSTJlMVyH84eK4s9dh5Df+u89bjrP
-	0htupoyg9PyclsMfv+NdgvFD9870FcjsvwjAQTohkgYKeIB+TQ5rEQTFsi3KaU/gZ0MO46F9yKF
-	EVMJEMjBSgTG2tbEFnnTdgEX513YGaqKTrfsw8/m3jLIPdwrRiOfIYVwvXIT/cmVnLnqSlH/nnj
-	r+U3Kgh8l2xc2dFTiv4x1PwkTmcF5eah2YDdMRV8FB3mW4Xed7qkffVPAe2pm4r8Ph//+DRdJGa
-	R0DZ980mGqEUnngye6jDTaNApuauMFkwAcdcJMgrP+CmFja6sb0g0lp0Cddf2qQCFKClrSCIByw
-	==
-X-Received: by 2002:a05:6a20:e292:b0:424:7416:6e19 with SMTP id adf61e73a8af0-424741671c7mr1607258637.37.1797201131053;
-        Sun, 13 Dec 2026 14:32:11 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.241])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbb6e25dsm1632239a12.3.2026.12.13.14.32.10
+        bh=wPgLNRyKleeMiq1sm/5B60j2HStT5c+0K7XyoxjAqGc=;
+        b=PGuDiUHkPKGlzmWN4HMteBju3TovisgIjnxY/WVNR+2uVlrS/Jmt2Hmi3i1X+J9YCg
+         pw6oao3JnSTa00UZ8XuskIXbd8gNRgRN96xi2M//A+T5OBaF8WbhJZ7wNSwUg1wzGJF7
+         T07Fe79G1t+F0sl4FQbwBxA2cb0aEpP2JrIT9z2Da4qzYMGlUn9NGmUrpYz4jvmltjUD
+         ntu1mLLYqOqJmopK4rGraAUPQnQtebUy83mi8LoNAlTFfvsJJY3N4KSO7EFk45L+2zx6
+         ee0V0U68WR0BKHUKhGzu2IqsMz1jTLpgaVicIG8LmxLdkWJxUoPvtKtRh4zRFeOVZPkp
+         ZJVw==
+X-Gm-Message-State: AB4q+uEvHqXnIgmGx6j2GdmXvDNvIm0VECjhVKk7OEhusfatByCDT0nE
+	VUHPs5IWAbwy1FMv1WqMDwkMW5ueYzdrrMTmEx56nk3B1bwiNZllLIo6BNHT6w==
+X-Gm-Gg: AZFdTZd2RaAGrw6b4BPoMIanGpHjC2jYzb/p2QsHbAao8S7FV/oGYCdu6KBoa/C4Ld4
+	35/9lEZjsMxCpNTbvk7JykcfB/UVHMqmHZQeEyjbSTG2HJPv9HdB+iw1DWu1Q/X/Vvt0dgt+V9G
+	ssVr3Qwu+bluUynvZ+Zil6nW/p26KmI+diXOKV0aegXf7jGIfS4uCYvY6GxfGipSQctCLaT3v/J
+	FFsCmBG3pXfQHDaz4+1CJWhXtjnG9H/Lvu2xzJaUB0OprBLIvy0c3y7dCbpBIYiTEkbz2tqcNgk
+	YMQxjAMfOVRd50C4n/Ttk/Fg+jFaWsnFG++eZ2bSTVQqAfERTugTkJJBbnIZH4jqFu0HShiNDQe
+	LoJUaCsBW20G5icISGOVkjfk6eY8Aa6X6yFgWK7j5l48xqcKigfstRqz69PECMjrxHuPfl86tOM
+	brWuYhy58+ZHXlWHoKsy2YNivWss5C8zc76oLLlnRMSjoc1JmRdUHYvnZmvCL8hTTPRPUCAEDkV
+	5KYzOwMKIj2nj3rRg2mjV7VgaTmpgkBmVYjS0qfJGhDheH/rNZ+XyhWG6ZXSxyiCtQM+9rTJEAd
+	vkjKsHSS5apqj/+Leg2TA3D6d3JRAb92Jg/ZQnq56y54C/pDFFBgRf4uChQUIkS5AxRPshnGeao
+	Ml2a3ww1gW6tfw/P3enrxO/67L7N+YQF0dwO1/RNJH8H+J8aSPCK1wd7nuCzNXPlfI6QYBpX/5Z
+	A=
+X-Received: by 2002:a17:903:2a85:b0:2e9:460e:ca57 with SMTP id d9443c01a7336-2f4a929a2e4mr31530755ad.15.1797201136825;
+        Sun, 13 Dec 2026 14:32:16 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.242])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b307b73asm23556045ad.15.2026.12.13.14.32.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:32:10 -0800 (PST)
+        Sun, 13 Dec 2026 14:32:16 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
@@ -86,9 +86,9 @@ Cc: daniel@iogearbox.net,
 	eddyz87@gmail.com,
 	memxor@gmail.com,
 	a.s.protopopov@gmail.com
-Subject: [PATCH bpf-next 06/22] resolve_btfids: Untag functions that must not fail
-Date: Sun, 13 Dec 2026 22:31:10 +0000
-Message-ID: <20261213223126.3689016-7-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 07/22] resolve_btfids: Remove the status errnos that a caller tests for
+Date: Sun, 13 Dec 2026 22:31:11 +0000
+Message-ID: <20261213223126.3689016-8-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
 References: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
@@ -105,246 +105,209 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-Some callers check the result, but cannot handle a failure:
+Some errnos report a status, not a failure. The caller tests for the errno
+and continues. After a skip the status can be false. For example, in a
+tmpfs rename:
 
-  rawv6_push_pending_frames()
-    BUG_ON(skb_store_bits());       <- a skip crashes the kernel
+  err = simple_offset_add();
+  if (err == -EBUSY)       <- status: "the dentry already has an offset"
+          had_offset = true;
+  else if (err)            <- failure
+          return err;
 
-  cgroup_destroy_root()
-    WARN_ON(rebind_subsystems());   <- after a skip the root is in use
-    cgroup_free_root();
+  skip with -ENOSPC  ->  the rename fails cleanly
+  skip with -EBUSY   ->  the rename continues  ->  use after free
 
-  while (f())                       <- skips make an endless loop
-    ;
+If a caller tests for one of these status errnos, remove that errno from
+the tag of the callee:
 
-Untag f() if a caller does this, with no other check in between:
+  errno      example of a skip         damage
+  -ENOENT    btrfs_sb_log_location()   fsync writes no superblock
+  -EBUSY     simple_offset_add()       use after free in tmpfs
+  -ENOSPC    sk_msg_alloc()            oops in TLS
+  -EBADMSG   xlog_recover_process()    XFS discards good log records
+  -EUCLEAN   xlog_valid_rec_header()   XFS discards good log records
+  -ESTALE    ovl_index_upper()         overlayfs deletes file data
 
-  f() fails  ->  check the result  ->  WARN(), BUG() or retry f()
+If the callee returns the errno of a second function, remove the errno
+there too. If a tag has no other errno, remove the tag.
 
-The rule misses a compare with one errno or with a variable, such as
-WARN_ON(err == -EINVAL) or BUG_ON(ret != len).
+Keep the errno in these cases:
 
-This removes 125 of 18947 tags on x86-64 with clang.
+ - No caller tests for it. So simple_offset_add() keeps -ENOSPC.
+ - The callee is an entry point.
+ - It is not in the list above. A skip with such an errno, like -EINVAL,
+   usually only fails the call.
+
+On x86-64 with clang this removes 80 of 18822 tags. Another 108 tags
+lose some errnos.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- tools/bpf/resolve_btfids/fmodret_calls.c |  4 ++++
- tools/bpf/resolve_btfids/fmodret_scan.c  |  3 +++
- tools/bpf/resolve_btfids/fmodret_scan.h  |  1 +
- tools/bpf/resolve_btfids/text_flow.h     |  1 +
- tools/bpf/resolve_btfids/text_insn.h     |  3 +++
- tools/bpf/resolve_btfids/text_mc.cpp     |  5 +++--
- tools/bpf/resolve_btfids/text_mc_arm64.c |  2 +-
- tools/bpf/resolve_btfids/text_mc_x86.c   |  3 ++-
- tools/bpf/resolve_btfids/text_retval.c   | 14 +++++++++++---
- 9 files changed, 29 insertions(+), 7 deletions(-)
+ tools/bpf/resolve_btfids/fmodret_calls.c | 40 +++++++++++++++++++++---
+ tools/bpf/resolve_btfids/fmodret_scan.h  |  2 +-
+ tools/bpf/resolve_btfids/text_flow.h     |  6 +++-
+ tools/bpf/resolve_btfids/text_retval.c   |  2 ++
+ 4 files changed, 44 insertions(+), 6 deletions(-)
 
 diff --git a/tools/bpf/resolve_btfids/fmodret_calls.c b/tools/bpf/resolve_btfids/fmodret_calls.c
-index c782220bb274..d0b1ccfdd5bb 100644
+index d0b1ccfdd5bb..109f745383d4 100644
 --- a/tools/bpf/resolve_btfids/fmodret_calls.c
 +++ b/tools/bpf/resolve_btfids/fmodret_calls.c
-@@ -6,6 +6,8 @@
-  *	unregister(obj);	The result is ignored: prune all errors.
-  *	kfree(obj);
+@@ -8,6 +8,11 @@
   *
-+ *	WARN_ON(restore());	It must not fail: prune all errors.
+  *	WARN_ON(restore());	It must not fail: prune all errors.
+  *
++ *	err = lookup();		The error is a status, and after a skip it can be
++ *	if (err == -ENOENT)	false: prune this error. See status_errnos[].
++ *		err = create();
++ *	return err;
 + *
   * What holds for a function holds for each callee whose error it returns, unless the
   * callee is in a table.
   *
-@@ -104,6 +106,8 @@ static void check_call_site(const struct func *caller, const struct call_site *c
+@@ -19,8 +24,12 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ 
++#include <linux/kernel.h>
++
+ #include "fmodret_scan.h"
+ 
++#define ALL_ERRNOS	0
++
+ struct call_site {
+ 	struct func *callee;
+ 	struct text_retval_use retval;
+@@ -31,9 +40,23 @@ struct prune_ctx {
+ 	const struct func *caller;
+ 	const struct call_site *call;
+ 	const char *reason;
++	int error;	/* positive, or ALL_ERRNOS */
+ 	bool verbose;
+ };
+ 
++/*
++ * A caller that tests for one of these errnos often continues. The numbers come from
++ * asm-generic, because the errno.h of the build host can differ.
++ */
++static const int status_errnos[] = {
++	2,	/* ENOENT */
++	16,	/* EBUSY */
++	28,	/* ENOSPC */
++	74,	/* EBADMSG */
++	116,	/* ESTALE */
++	117,	/* EUCLEAN */
++};
++
+ /* Fill in where instruction I of F goes. Return false unless it calls something with a result */
+ static bool find_callee(const struct scan *s, const struct func *f, u32 i, struct call_site *call)
+ {
+@@ -72,6 +95,8 @@ static void remove_errnos(const struct prune_ctx *ctx, struct func *f)
+ 	u32 i;
+ 
+ 	for (i = f->nr_values; i--; ) {
++		if (ctx->error != ALL_ERRNOS && (s32)f->values[i] != -ctx->error)
++			continue;
+ 		if (ctx->verbose)
+ 			fprintf(stderr, "fmodret-prune: %s %d %s %s %s\n", f->sym->name,
+ 				(s32)f->values[i], ctx->caller->sym->name, ctx->reason,
+@@ -87,13 +112,13 @@ static void prune_callee(const struct prune_ctx *ctx, const struct call_site *ca
+ 
+ 	/*
+ 	 * The entry points are in tables: syscalls, and the handlers of ioctls, socket
+-	 * options and netlink. Do not give one up for a distant user in the kernel.
++	 * options and netlink. Do not give one up for a distant user in the kernel,
++	 * or an error of one because a caller compares with it.
+ 	 */
+-	if (f->fptr_mask && call != ctx->call)
++	if (f->fptr_mask && (call != ctx->call || ctx->error != ALL_ERRNOS))
+ 		return;
+-	if (f->pruned)
++	if (test_bit(ALL_ERRNOS, f->pruned) || __test_and_set_bit(ctx->error, f->pruned))
+ 		return;
+-	f->pruned = true;
+ 	remove_errnos(ctx, f);
+ 	for (i = 0; i < f->nr_calls; i++)
+ 		if (f->calls[i].retval.returned)
+@@ -103,6 +128,7 @@ static void prune_callee(const struct prune_ctx *ctx, const struct call_site *ca
+ static void check_call_site(const struct func *caller, const struct call_site *call, bool verbose)
+ {
+ 	struct prune_ctx ctx = { .caller = caller, .call = call, .verbose = verbose };
++	unsigned int i;
  
  	if (!call->retval.used && !call->retval.returned)
  		ctx.reason = "ignored";
-+	else if (call->retval.trap_or_retry)
-+		ctx.reason = "trap_or_retry";
+@@ -110,6 +136,12 @@ static void check_call_site(const struct func *caller, const struct call_site *c
+ 		ctx.reason = "trap_or_retry";
  	if (ctx.reason)
  		prune_callee(&ctx, call, call->callee);
++	ctx.reason = "errno_compared";
++	for (i = 0; i < ARRAY_SIZE(status_errnos); i++) {
++		ctx.error = status_errnos[i];
++		if (test_bit(ctx.error, call->retval.cmp_errnos))
++			prune_callee(&ctx, call, call->callee);
++	}
  }
-diff --git a/tools/bpf/resolve_btfids/fmodret_scan.c b/tools/bpf/resolve_btfids/fmodret_scan.c
-index 484f63b0db50..5f90c0317bf0 100644
---- a/tools/bpf/resolve_btfids/fmodret_scan.c
-+++ b/tools/bpf/resolve_btfids/fmodret_scan.c
-@@ -109,6 +109,7 @@ static int decode(struct scan *s, uint64_t addr, uint64_t size)
- 			insn->kind = TEXT_OTHER;
- 			insn->nop = true;
- 		}
-+		insn->trap = insn->imm && insn->imm == s->warn_thunk;
- 		if (insn->kind != TEXT_CALL)
- 			continue;
- 		callee = scan_func_at(s, insn->imm);
-@@ -349,6 +350,8 @@ struct scan *scan_open(const struct image *img)
- 	s->img = img;
- 	if (s->flow.arch->return_thunk)
- 		s->return_thunk = image_symbol(img, s->flow.arch->return_thunk);
-+	if (s->flow.arch->warn_thunk)
-+		s->warn_thunk = image_symbol(img, s->flow.arch->warn_thunk);
- 	if (s->flow.arch->entry_hook)
- 		s->entry_hook = image_symbol(img, s->flow.arch->entry_hook);
- 	s->funcs = calloc(img->nr_funcs, sizeof(*s->funcs));
+ 
+ void prune_errnos(const struct scan *s, bool verbose)
 diff --git a/tools/bpf/resolve_btfids/fmodret_scan.h b/tools/bpf/resolve_btfids/fmodret_scan.h
-index a150a7edf3ff..51477efaf2a7 100644
+index 51477efaf2a7..c7f3bc22c5e8 100644
 --- a/tools/bpf/resolve_btfids/fmodret_scan.h
 +++ b/tools/bpf/resolve_btfids/fmodret_scan.h
-@@ -35,6 +35,7 @@ struct func {
- struct scan {
- 	const struct image *img;
- 	uint64_t return_thunk;
-+	uint64_t warn_thunk;
- 	uint64_t entry_hook;
- 	struct func *funcs;	/* one for each of img->funcs, sorted by address */
- 	size_t *next_func;	/* the first one which no thread has taken */
+@@ -28,7 +28,7 @@ struct func {
+ 	/* For fmodret_calls.c */
+ 	struct call_site *calls;
+ 	u32 nr_calls;
+-	bool pruned;
++	DECLARE_BITMAP(pruned, TEXT_NR_ERRNOS);
+ };
+ 
+ /* Each thread works on a copy */
 diff --git a/tools/bpf/resolve_btfids/text_flow.h b/tools/bpf/resolve_btfids/text_flow.h
-index b0de95ff0a59..1cf619b9a498 100644
+index 1cf619b9a498..3923efcad065 100644
 --- a/tools/bpf/resolve_btfids/text_flow.h
 +++ b/tools/bpf/resolve_btfids/text_flow.h
-@@ -76,6 +76,7 @@ struct text_flow {
- struct text_retval_use {
+@@ -2,7 +2,7 @@
+ #ifndef __TEXT_FLOW_H
+ #define __TEXT_FLOW_H
+ 
+-#include <linux/bits.h>
++#include <linux/bitmap.h>
+ 
+ #include "text_insn.h"
+ 
+@@ -68,6 +68,9 @@ struct text_flow {
+ 	struct text_reach *reach;
+ };
+ 
++/* More than asm-generic/errno.h has */
++#define TEXT_NR_ERRNOS	192
++
+ /*
+  * How a function uses the return value of a failed call. The value is an errno which
+  * the code does not compare with, and is tracked through copies along direct branches.
+@@ -77,6 +80,7 @@ struct text_retval_use {
  	bool used;		/* tested, used as an operand, stored or passed to a call */
  	bool returned;
-+	bool trap_or_retry;	/* its test leads straight to a trap, or back to the call */
+ 	bool trap_or_retry;	/* its test leads straight to a trap, or back to the call */
++	DECLARE_BITMAP(cmp_errnos, TEXT_NR_ERRNOS);	/* bit N: compared with -N */
  };
  
  /* Set the targets of the branches. That comes first */
-diff --git a/tools/bpf/resolve_btfids/text_insn.h b/tools/bpf/resolve_btfids/text_insn.h
-index 65e93c3ad6a8..6a06cd228be6 100644
---- a/tools/bpf/resolve_btfids/text_insn.h
-+++ b/tools/bpf/resolve_btfids/text_insn.h
-@@ -65,6 +65,7 @@ struct text_insn {
- 	/* The registers which it reads. TEXT_ALL_REGS if the decoder does not know it */
- 	u32 uses;
- 	bool load;	/* It reads memory */
-+	bool trap;	/* BUG() or WARN() */
- 	bool sets_flags;
- 	/*
- 	 * The compare results for which it branches, or selects src. 0 if that is not known.
-@@ -89,6 +90,8 @@ struct text_arch {
- 	u32 stack_pointer;	/* a mask, 0 if it is not one of the registers */
- 	/* A branch to this symbol is a return */
- 	const char *return_thunk;
-+	/* A call of this symbol is a WARN() */
-+	const char *warn_thunk;
- 	/*
- 	 * The build may leave a call of this symbol where ftrace patches a nop, at
- 	 * the entry of a function. It writes no register.
-diff --git a/tools/bpf/resolve_btfids/text_mc.cpp b/tools/bpf/resolve_btfids/text_mc.cpp
-index 4cf99f4a23ee..9f0ed9a82e1c 100644
---- a/tools/bpf/resolve_btfids/text_mc.cpp
-+++ b/tools/bpf/resolve_btfids/text_mc.cpp
-@@ -405,6 +405,7 @@ int decode(const void *code, unsigned int len, u64 addr, text_insn *ti)
- 	ti->defs = defs_of(inst, o);
- 	ti->uses = uses_of(inst, o);
- 	ti->load = d.MII->get(inst.getOpcode()).mayLoad();
-+	ti->trap = d.MII->get(inst.getOpcode()).isTrap();
- 	ti->sets_flags = o.sets_flags;
- 	ti->cond = cond_of(inst, o);
- 	for (const mc_pattern *pattern : o.patterns) {
-@@ -427,7 +428,7 @@ void print(raw_ostream &os, const text_insn &ti)
- 	   << " defs " << format_hex(ti.defs, 1) << " imm " << format_hex(ti.imm, 1)
- 	   << " imm2 " << format_hex(ti.imm2, 1);
- 	os << " uses " << format_hex(ti.uses, 1) << " load " << ti.load;
--	os << " cond " << format_hex(ti.cond, 1);
-+	os << " cond " << format_hex(ti.cond, 1) << " trap " << ti.trap;
- }
- 
- bool run_tests()
-@@ -444,7 +445,7 @@ bool run_tests()
- 		while (in >> std::hex >> byte)
- 			code.push_back(byte);
- 		if (!decode(code.data(), code.size(), MC_TEST_ADDR, &ti) && ti.len == code.size() &&
--		    ti.nop == want.nop &&
-+		    ti.nop == want.nop && ti.trap == want.trap &&
- 		    ti.kind == want.kind && ti.is32 == want.is32 && ti.dst == want.dst &&
- 		    ti.src == want.src && ti.src2 == want.src2 &&
- 		    ti.op == want.op &&
-diff --git a/tools/bpf/resolve_btfids/text_mc_arm64.c b/tools/bpf/resolve_btfids/text_mc_arm64.c
-index 639f2f7f33e2..96375c57c7ba 100644
---- a/tools/bpf/resolve_btfids/text_mc_arm64.c
-+++ b/tools/bpf/resolve_btfids/text_mc_arm64.c
-@@ -85,7 +85,7 @@ static const struct mc_test arm64_tests[] = {
- 	T("20 00 80 f9", TEXT_OTHER),					/* prfm pldl1keep, [x1] */
- 	T("bf 3b 03 d5", TEXT_OTHER),					/* dmb ish */
- 	/* The brk of BUG() has no next instruction. No return value passes a brk, like ud2 */
--	T("00 00 21 d4", TEXT_OTHER, .defs = TEXT_ALL_REGS),		/* brk #0x800 */
-+	T("00 00 21 d4", TEXT_OTHER, .defs = TEXT_ALL_REGS, .trap = true),	/* brk #0x800 */
- 	T("80 d0 38 d5", TEXT_OTHER, .defs = BIT(0)),			/* mrs x0, tpidr_el1 */
- 	T("80 d0 18 d5", TEXT_OTHER),					/* msr tpidr_el1, x0 */
- 	T("20 fc 9f 08", TEXT_OTHER),					/* stlrb w0, [x1] */
-diff --git a/tools/bpf/resolve_btfids/text_mc_x86.c b/tools/bpf/resolve_btfids/text_mc_x86.c
-index 785e1ac82a24..0d50f4adbe63 100644
---- a/tools/bpf/resolve_btfids/text_mc_x86.c
-+++ b/tools/bpf/resolve_btfids/text_mc_x86.c
-@@ -98,7 +98,7 @@ static const struct mc_test x86_tests[] = {
- 	/* hasUnmodeledSideEffects() */
- 	T("f3 48 a5",		  TEXT_OTHER, .defs = TEXT_ALL_REGS),		/* rep movsq */
- 	T("0f 05",		  TEXT_OTHER, .defs = TEXT_ALL_REGS),		/* syscall */
--	T("0f 0b",		  TEXT_OTHER, .defs = TEXT_ALL_REGS),		/* ud2 */
-+	T("0f 0b",		  TEXT_OTHER, .defs = TEXT_ALL_REGS, .trap = true),	/* ud2 */
- 	/* A write of these which is missed would change the errors of a function in some kernel */
- 	T("31 d8",		  TEXT_OTHER, .defs = BIT(RAX)),		/* xor %ebx, %eax */
- 	T("8b 03",		  TEXT_OTHER, .defs = BIT(RAX)),		/* mov (%rbx), %eax */
-@@ -152,6 +152,7 @@ const struct mc_arch mc_arch = {
- 				BIT(R8) | BIT(R9) | BIT(R10) | BIT(R11),
- 		.stack_pointer = BIT(RSP),
- 		.return_thunk = "__x86_return_thunk",
-+		.warn_thunk = "__SCT__WARN_trap",
- 		.entry_hook = "__fentry__",
- 	},
- 	.machine = EM_X86_64,
 diff --git a/tools/bpf/resolve_btfids/text_retval.c b/tools/bpf/resolve_btfids/text_retval.c
-index 9ac2ff1f453b..2235a6a3834e 100644
+index 2235a6a3834e..89513c884621 100644
 --- a/tools/bpf/resolve_btfids/text_retval.c
 +++ b/tools/bpf/resolve_btfids/text_retval.c
-@@ -13,6 +13,7 @@
- struct path_state {
- 	u64 retval_regs;	/* the registers which hold the return value */
- 	u8 flags;		/* possible results of the last compare */
-+	bool err_branch;	/* the error determined the last conditional branch */
- };
- 
- struct walk_ctx {
-@@ -20,16 +21,19 @@ struct walk_ctx {
- 	struct text_retval_use *use;
- 	struct path_state *visited;	/* the union of the paths to each instruction */
- 	u32 arg_regs;
-+	u32 call_idx;
- };
- 
- /* Merge S into VISITED. Return true if that changed it and S still depends on the error */
- static bool merge_state(struct path_state *visited, const struct path_state *s)
- {
--	bool changed = s->retval_regs & ~visited->retval_regs || s->flags & ~visited->flags;
-+	bool changed = s->retval_regs & ~visited->retval_regs || s->flags & ~visited->flags ||
-+		       s->err_branch > visited->err_branch;
- 
- 	visited->retval_regs |= s->retval_regs;
- 	visited->flags |= s->flags;
--	return changed && (s->retval_regs || s->flags != FLAGS_UNKNOWN);
-+	visited->err_branch |= s->err_branch;
-+	return changed && (s->retval_regs || s->flags != FLAGS_UNKNOWN || s->err_branch);
+@@ -45,6 +45,8 @@ static u8 eval_cmp(struct walk_ctx *w, const struct path_state *s, u32 reg, s32
+ 		w->use->used = true;
+ 		return imm >= 0 ? TEXT_LT_ABOVE : TEXT_GT_ABOVE;
+ 	}
++	if (-imm < TEXT_NR_ERRNOS)
++		__set_bit(-imm, w->use->cmp_errnos);
+ 	/* IMM is another error */
+ 	return TEXT_LT_BELOW | TEXT_GT_ABOVE;
  }
- 
- /* Return the possible results of comparing the register with the mask REG to IMM */
-@@ -100,6 +104,10 @@ static void walk_path(struct walk_ctx *w, u32 i, struct path_state s)
- 		/* "err == -N" does not tell the error from a success, "err < -N" may */
- 		if (insn->cond && flags != FLAGS_UNKNOWN && may_be_true && may_be_false)
- 			w->use->used = true;
-+		if (s.err_branch && (insn->trap || i == w->call_idx))
-+			w->use->trap_or_retry = true;
-+		if (cond_branch)
-+			s.err_branch = may_be_true != may_be_false;
- 		simulate_insn(w, &s, insn, may_be_true, may_be_false);
- 		if (may_be_true)
- 			walk_path(w, insn->target, s);
-@@ -111,7 +119,7 @@ static void walk_path(struct walk_ctx *w, u32 i, struct path_state s)
- int text_flow_track_retval(const struct text_flow *flow, u32 call_idx, struct text_retval_use *use)
- {
- 	struct path_state s = { .retval_regs = BIT(flow->arch->retval), .flags = FLAGS_UNKNOWN };
--	struct walk_ctx w = { .flow = flow, .use = use };
-+	struct walk_ctx w = { .flow = flow, .use = use, .call_idx = call_idx };
- 	unsigned int i;
- 
- 	*use = (struct text_retval_use){ .returned = flow->insns[call_idx].kind != TEXT_CALL };
 -- 
 2.55.0
 
