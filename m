@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203598;
-	b=v1j2fn6lgQ/mQQXAC7ym+iive8IEwhV3884Emcoze5Ry7SzYFaAIEGpf8VVC3slx/acJ
-	 3yX6dQnOaMsErotpyLaeR6phHCO4+JlH8581ivcH4egdWh7K89/xKi4ouj/QsyIDTBMG9
-	 eGkHJP3fG2uD9ZSEQGd889oE3zA+naBny5z6cnRklv2uCgXQ8n0nt+hvDs0q2zRaru4cg
-	 uJIU3vrGNvSCXL+LAwciatftgNp8qQVdH6151H6tDFlGe/uXkQu/VzfdyXsQz/YPYv5jT
-	 tyTw5Wa9g1lmYipKp6EmPRyCpdBNaR5GyKyC2E5HCXWHOMj3H9e0XM3M6o3D3V4JbXQ==
+	t=1797203602;
+	b=N80IIctvXr3lV7jEK2nGJztt17tjaQ3UjMyEK5j0Tey7R6LiPgxDcI74GAfkAfmLJqmC
+	 /WUh2UnNvN6qoau/GUzYjUkqpmkxxoB91+l2BZgm430Jcf0jRQh63Eq8mHAOWUY49ZgGI
+	 ZTbpT3kQBIYr7xn66aVTSbJ3qAVB4CN/e65VMk1gnhXO+AAx9MnPfXP8P2wU14+YVfno8
+	 /p9gZk1lQ747dv2FobwaY7Fm9nDKDk7xLMfzsM21ZEdROJAU+y6WJm61x15FbowifYlJS
+	 qoh8J0AaFWOleksjul2piINsc0hMGbQBqJyQhQQ93rXeI9eo4MoLjcdJEujIXKWR8gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203602;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=RUwLbAUHx64bL8s84Ez95eolzwU+T+31vAHrAoXKYgw=;
-	b=L/pnQCZA263enWer8gnIABCDo09vwwvYt4TGi+TKn2PZVwisA6yoa9gyaWdx25mcZOe/
-	 h8ArLdXcPJ+Nub8ZzbaNn6OmqgpeO9rUJORqUUxuHqgFnYQtv/qnfBWYncbBqnkoCU4yA
-	 t8Y9QtghLRo1NO+/EI9JZ/iiIByULTMqAQJjEbtfn16Kwpba81/elBvzHt7xpDdy4cpyR
-	 28Ub/kxygPgGxidSqSoxG/SoeSO7aYEe+m+DL97XFJBfMxGZVNaI5XTg+hS5vU+jnbnyh
-	 xh4XlHoLp2I+39jcMzGQXUe7J+Lu0e5ISJvlNOjw5QoDxhXmClLm32jkTbJ152yQThQ==
+	bh=eofrZ75pcGXhCibtKea5hSOdUmzxX5Td3MbaeeOm1cs=;
+	b=hUgdlHf9FfvBFXm86RLWJNTByyPv0KsABY1U+f2Yv6wUuv8T6SxOQ46p4n5hIyvn3TGO
+	 PMti26MdFwVH0vGRQHeGiUkmXNbP+8mp43pVTgKOfvdkdTpVHT8qw/tHSkER2T/4BwelD
+	 xHigo9SPSOyf3owHR2elpk1MenAzsnzxsq/NI/KFR4rgRfgxkcq8WADla34LWHh47Dgf4
+	 7AM2p39kQT8IS3wQCkImUhc0jNkKw1jXvPwSee3Jz5IkW46hb6em57Q8DMRDhO7E3XqRR
+	 fnnFT8Z00CUA+qbAOpoFBHV/E2zg+wWX4ABxriCylaki/py0sMcE3w7hb5FzlxO9gKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fqQ/afSt";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Yq3d/K3i";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2839606A31D
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 23:13:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12720606A31D
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 23:13:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqQ/afSt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B7A91F00936;
-	Sun, 13 Dec 2026 23:13:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq3d/K3i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E2F51F00936;
+	Sun, 13 Dec 2026 23:13:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797203598;
-	bh=RUwLbAUHx64bL8s84Ez95eolzwU+T+31vAHrAoXKYgw=;
+	s=k20260515; t=1797203601;
+	bh=eofrZ75pcGXhCibtKea5hSOdUmzxX5Td3MbaeeOm1cs=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=fqQ/afStv7KezWTOqrQHPupcxuLJxPdSLbOI0+2qmUYM8qyosslCdDafvhcC2kXV+
-	 rJo2QDYEcsLyvDTM0h9OTAU9l59VMbjaOWyDuQL46tY84Aca8hfQmbJW0DEgbK8yAF
-	 GumsKOWqmPEZCE8YNO70oOZwnfBAk7q/wR4N35YxaeFk0N9M699COBAsTO1IHlkXQG
-	 sffjFLrSH4FiyWEhB/K3/YWG+BNuookzvwbWhD+8FAKc5ZmR8U+RO7uN2T0ve/gFbC
-	 HqmbIN+FgMGZvhvIV5lN6/PZ6qd6n4FyQFj4gHu+2uCY3yDpSwhnNgAZc0bbzokNhY
-	 FkJKzsMF2V2vg==
-Content-Type: multipart/mixed; boundary="===============6469299544538379421=="
+	b=Yq3d/K3ionUW07KDPJoMJ5ntCjv4kRdmi32mXHMhz12Kie1YehDWQs8dahfRdriCI
+	 wXCyJ+uvXl8olmdmPQHOkjRsl627qRSj8yA+UeGZwSlPyv4eVQdc90GARcbsDqBCn7
+	 JQ2Oyb9XmEAY1TG0GCnqNKg0DTPzA1y9VGDZHGRoYkLm2YbYi2K6mPkZ/gsj3tFEL/
+	 s6C139QuT+X0fUmCwqlLuEhNDqS4BtU6+TQd+ogaau0sZ3X5fU4Kxek/NRZ4Z6Adix
+	 0qZnipxzE6CWVO1G3KBc2lpql9ZwtIt2ILJXh1a9lZPd2adg+q0H8Oj2s/Y2jEGqhE
+	 /NXBGoqx4cNzw==
+Content-Type: multipart/mixed; boundary="===============3190002096538474372=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,64 +49,58 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <13ee6c6feb3d97b9cc0c96a5ebc6fc177a88627cf5d25534690946a5fa7e8d9a@mail.kernel.org>
-In-Reply-To: <20261213223126.3689016-7-alexei.starovoitov@gmail.com>
-References: <20261213223126.3689016-7-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 06/22] resolve_btfids: Untag functions that must not fail
+Message-Id: <fb9b96a6dc689cc8e87542be99b3dabc52dc30aa526a75da42e60709b8bf566e@mail.kernel.org>
+In-Reply-To: <20261213223126.3689016-5-alexei.starovoitov@gmail.com>
+References: <20261213223126.3689016-5-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 04/22] resolve_btfids: Untag functions whose result is ignored
 From: bot+bpf-ci@kernel.org
 To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,a.s.protopopov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 13 Dec 2026 23:13:17 +0000 (UTC)
+Date: Sun, 13 Dec 2026 23:13:20 +0000 (UTC)
 
---===============6469299544538379421==
+--===============3190002096538474372==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> resolve_btfids: Untag functions that must not fail
+> resolve_btfids: Untag functions whose result is ignored
 
-TL;DR: Comment nit in text_insn.h: the new "trap" field is described as BUG()
-or WARN(), but it also covers CFI and UBSAN traps. Suggests rewording the
-comment; no functional problem.
+TL;DR: Commit message only: the list of functions still attachable by fmod_ret
+after untagging may be incomplete, since functions in explicit fmodret BTF ID
+sets stay attachable too.
 
-> diff --git a/tools/bpf/resolve_btfids/text_insn.h b/tools/bpf/resolve_btfids/text_insn.h
-> --- a/tools/bpf/resolve_btfids/text_insn.h
-> +++ b/tools/bpf/resolve_btfids/text_insn.h
+>     resolve_btfids: Untag functions whose result is ignored
+>
+>     A caller that ignores a result continues as if the call was successful:
+>       sctp_outq_init()
+>         sctp_sched_set_sched();   <- skipped: the queue has no scheduler
+>       sctp_stream_init()
+>         sched->unsched_all();     <- NULL dereference
+>     [ ... ]
+>     An fmod_ret program cannot attach to an untagged function. The exceptions
+>     are syscalls, security_*() and ALLOW_ERROR_INJECTION() functions.
+>     [ ... ]
+>     Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 
-[ ... ]
+Is this list of exceptions complete?
 
-> @@ -65,6 +65,7 @@ struct text_insn {
->  	/* The registers which it reads. TEXT_ALL_REGS if the decoder does not know it */
->  	u32 uses;
->  	bool load;	/* It reads memory */
-> +	bool trap;	/* BUG() or WARN() */
->  	bool sets_flags;
+In bpf_check_attach_target(), BPF_MODIFY_RETURN is also allowed through
+btf_kfunc_is_modify_return() before the decl tag is consulted:
 
-This isn't a bug, but is this comment accurate?
+    if (btf_kfunc_is_modify_return(btf, btf_id, prog) ||
+        !check_attach_modify_return(addr, tname))
+            ret = 0;
+    if (ret) {
+            /* Nobody declared it as a target. Has the build tagged it? */
+            tgt_info->fmodret_retvals =
+                    btf_find_func_tag_value(btf, btf_id, "bpf_fmodret_retval:");
 
-text_mc.cpp decode() fills the field from LLVM's instruction class, which
-covers every trap instruction:
+Functions registered with register_btf_fmodret_id_set(), such as the sets in
+net/bpf/test_run.c (bpf_test_modify_return_set) and net/mptcp/bpf.c
+(bpf_mptcp_fmodret_set), stay attachable whether or not they are untagged.
 
-    ti->trap = d.MII->get(inst.getOpcode()).isTrap();
-
-The kernel also uses those instructions for traps that are neither BUG()
-nor WARN().  On x86 the kCFI check traps with ud2 and clang UBSAN uses
-ud1.  On arm64 these are all brk, for example BUG_BRK_IMM, KASAN_BRK_IMM,
-UBSAN_BRK_IMM and CFI_BRK_IMM_BASE.
-
-The trap_or_retry rule in walk_path() still works for them, because a CFI
-or sanitizer trap is reached through its own conditional branch on flags
-that do not come from the tracked return value, and that branch resets
-err_branch.
-
-Code that trusts the comment would treat a CFI or sanitizer trap as a
-WARN().  The later commit 829e085daf80 ("resolve_btfids: Untag functions
-that are not expected to fail") had to add is_cfi_trap() ("Do not treat
-the trap of a CFI check as a WARN()") when it used insn->trap for its
-first-WARN rule.
-
-Could the comment say something like "a trap instruction, e.g. of BUG(),
-WARN(), CFI or UBSAN"?
+Could the commit message also name the explicit fmodret BTF ID sets as an
+exception?
 
 
 ---
@@ -114,4 +108,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49174511310
---===============6469299544538379421==--
+--===============3190002096538474372==--
