@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203602;
-	b=N80IIctvXr3lV7jEK2nGJztt17tjaQ3UjMyEK5j0Tey7R6LiPgxDcI74GAfkAfmLJqmC
-	 /WUh2UnNvN6qoau/GUzYjUkqpmkxxoB91+l2BZgm430Jcf0jRQh63Eq8mHAOWUY49ZgGI
-	 ZTbpT3kQBIYr7xn66aVTSbJ3qAVB4CN/e65VMk1gnhXO+AAx9MnPfXP8P2wU14+YVfno8
-	 /p9gZk1lQ747dv2FobwaY7Fm9nDKDk7xLMfzsM21ZEdROJAU+y6WJm61x15FbowifYlJS
-	 qoh8J0AaFWOleksjul2piINsc0hMGbQBqJyQhQQ93rXeI9eo4MoLjcdJEujIXKWR8gw==
+	t=1797203605;
+	b=wzK8s0y0O69GD5v2h/S7i2A4lVeVjmtdGof1yXMcmQkhxNGmT3agOU1g6Uu4lbIMsik/
+	 YDYpZ+YX1k6N/vomBVPxLZfr99vRqFVmmmRjdTgeriIlWWuqrvRD38EF60MbcEhkyynh3
+	 p3huemmB/jQn1C0GOs4WBlqUTxjqZ9AUMMk8jGYt8nQpqPU9iSha44wG/ob925MzI7+sb
+	 gDEuAijS7QJIOlrylySzx6G7OXzPluZFab+W480JQwW46PFQAlD/mlDTofI48Fxit4odn
+	 jIguAwn4qEIZTupz1bZaOZ+AfrBiz2IBHIITEvjlQSr/XaKt7BicULR6A0wYSEWZ/CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203605;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=eofrZ75pcGXhCibtKea5hSOdUmzxX5Td3MbaeeOm1cs=;
-	b=hUgdlHf9FfvBFXm86RLWJNTByyPv0KsABY1U+f2Yv6wUuv8T6SxOQ46p4n5hIyvn3TGO
-	 PMti26MdFwVH0vGRQHeGiUkmXNbP+8mp43pVTgKOfvdkdTpVHT8qw/tHSkER2T/4BwelD
-	 xHigo9SPSOyf3owHR2elpk1MenAzsnzxsq/NI/KFR4rgRfgxkcq8WADla34LWHh47Dgf4
-	 7AM2p39kQT8IS3wQCkImUhc0jNkKw1jXvPwSee3Jz5IkW46hb6em57Q8DMRDhO7E3XqRR
-	 fnnFT8Z00CUA+qbAOpoFBHV/E2zg+wWX4ABxriCylaki/py0sMcE3w7hb5FzlxO9gKA==
+	bh=RbS9YZff+JK877KL4V0i98s5jGWxKh405Cy8M3dBh2Q=;
+	b=zdSHSVk2uDyUbivY04qjSGbD0TbdfwSvjy1k0Xfh/mX/HDKKnz8/YKQ9njzZGcjPeeJO
+	 0+SEec3EIZNf9B5EBJcG3hmbGejyC/POBAx5bB6oYmldYkJNzb+nShYlu+wKPReezgPx6
+	 z/+jXwMmenlQ4baDX9pnuS8UnbYXhby9gfaSTsfGhezOa2lL5jWSGKgeXPheAn8Caf+wb
+	 qcOCDofMg9W93CLdfeeQvjM2vPRCM/XNTBk3v34kYKZdQUtOd7R7bJVCkMg/05NyUcTn3
+	 lm38ZNVtYTEzou0LGN+MdxTVn9ydILfPPU00kXzaqIIoafgc4nipapeCSBS47mH1yLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Yq3d/K3i";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRvkJPnX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12720606A31D
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 23:13:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86B4606A31D
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 23:13:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yq3d/K3i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E2F51F00936;
-	Sun, 13 Dec 2026 23:13:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRvkJPnX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65D441F01562;
+	Sun, 13 Dec 2026 23:13:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797203601;
-	bh=eofrZ75pcGXhCibtKea5hSOdUmzxX5Td3MbaeeOm1cs=;
+	s=k20260515; t=1797203604;
+	bh=RbS9YZff+JK877KL4V0i98s5jGWxKh405Cy8M3dBh2Q=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Yq3d/K3ionUW07KDPJoMJ5ntCjv4kRdmi32mXHMhz12Kie1YehDWQs8dahfRdriCI
-	 wXCyJ+uvXl8olmdmPQHOkjRsl627qRSj8yA+UeGZwSlPyv4eVQdc90GARcbsDqBCn7
-	 JQ2Oyb9XmEAY1TG0GCnqNKg0DTPzA1y9VGDZHGRoYkLm2YbYi2K6mPkZ/gsj3tFEL/
-	 s6C139QuT+X0fUmCwqlLuEhNDqS4BtU6+TQd+ogaau0sZ3X5fU4Kxek/NRZ4Z6Adix
-	 0qZnipxzE6CWVO1G3KBc2lpql9ZwtIt2ILJXh1a9lZPd2adg+q0H8Oj2s/Y2jEGqhE
-	 /NXBGoqx4cNzw==
-Content-Type: multipart/mixed; boundary="===============3190002096538474372=="
+	b=CRvkJPnXq8tz1DyO98Vs7xF2Iqfz+A6Mf5vRs6q0oLzXTr9BUiW1JZkrAfLOi95G1
+	 3N6quwETrfPKnT5gDu8EZXhZR5EFvosML5YjDS7c05n5+S6Hq58/V09SrlcLss5q4o
+	 jdgtPP75aKjfGpbs5pkwAhUjP9lDehSZ1sIoE+X1nWd0XCZPVvb1naRI+3RrWl2Fjl
+	 HDFhaHFFhhMxVkxTngsV5iHDxL7cYLfqXsnJBxtZ8QpWCCng+gz7cq0988j1cpuike
+	 /2C+E3WdsV/CUMJnIIDzWBOoCVrPLIwzd71KNVhyvZ0myD5NDsUiHUDUf2DCT2FOLB
+	 FnlLRLVBM59rg==
+Content-Type: multipart/mixed; boundary="===============5946321241874991350=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,58 +49,95 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <fb9b96a6dc689cc8e87542be99b3dabc52dc30aa526a75da42e60709b8bf566e@mail.kernel.org>
-In-Reply-To: <20261213223126.3689016-5-alexei.starovoitov@gmail.com>
-References: <20261213223126.3689016-5-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 04/22] resolve_btfids: Untag functions whose result is ignored
+Message-Id: <d2c7ce4b8cf3c8138abf4b72c73825954bd486154856701725c28a48bd9a3b82@mail.kernel.org>
+In-Reply-To: <20261213223126.3689016-18-alexei.starovoitov@gmail.com>
+References: <20261213223126.3689016-18-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 17/22] resolve_btfids: Untag functions that are not expected to fail
 From: bot+bpf-ci@kernel.org
 To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,a.s.protopopov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 13 Dec 2026 23:13:20 +0000 (UTC)
+Date: Sun, 13 Dec 2026 23:13:23 +0000 (UTC)
 
---===============3190002096538474372==
+--===============5946321241874991350==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> resolve_btfids: Untag functions whose result is ignored
+> resolve_btfids: Untag functions that are not expected to fail
 
-TL;DR: Commit message only: the list of functions still attachable by fmod_ret
-after untagging may be incomplete, since functions in explicit fmodret BTF ID
-sets stay attachable too.
+TL;DR: The zero-return walk in resolve_btfids may wrongly stop at a join, so a
+callee whose WARN() can fire on return 0 could be untagged, losing fmod_ret
+coverage, possibly varying by compiler.
 
->     resolve_btfids: Untag functions whose result is ignored
->
->     A caller that ignores a result continues as if the call was successful:
->       sctp_outq_init()
->         sctp_sched_set_sched();   <- skipped: the queue has no scheduler
->       sctp_stream_init()
->         sched->unsched_all();     <- NULL dereference
->     [ ... ]
->     An fmod_ret program cannot attach to an untagged function. The exceptions
->     are syscalls, security_*() and ALLOW_ERROR_INJECTION() functions.
->     [ ... ]
->     Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+> diff --git a/tools/bpf/resolve_btfids/text_retval.c b/tools/bpf/resolve_btfids/text_retval.c
+> --- a/tools/bpf/resolve_btfids/text_retval.c
+> +++ b/tools/bpf/resolve_btfids/text_retval.c
 
-Is this list of exceptions complete?
+[ ... ]
 
-In bpf_check_attach_target(), BPF_MODIFY_RETURN is also allowed through
-btf_kfunc_is_modify_return() before the decl tag is consulted:
+> @@ -143,6 +160,15 @@ int text_flow_track_retval(const struct text_flow *flow, u32 call_idx, struct te
+>  	for (i = 0; i < flow->arch->nr_args; i++)
+>  		w.arg_regs |= BIT(flow->arch->args[i]);
+>  	walk_path(&w, text_flow_fallthrough(flow, call_idx), s);
+> +	if (w.trap_idx) {
+> +		struct text_retval_use unused = {};
+> +
+> +		w.use = &unused;
+> +		s.retval_regs |= RETVAL_ZERO;
+> +		memset(w.visited, 0, flow->nr_insns * sizeof(*w.visited));
+> +		walk_path(&w, text_flow_fallthrough(flow, call_idx), s);
+> +		use->trap_on_error = !w.visited[w.trap_idx].retval_regs;
+> +	}
+>  	free(w.visited);
+>  	return 0;
+>  }
 
-    if (btf_kfunc_is_modify_return(btf, btf_id, prog) ||
-        !check_attach_modify_return(addr, tname))
-            ret = 0;
-    if (ret) {
-            /* Nobody declared it as a target. Has the build tagged it? */
-            tgt_info->fmodret_retvals =
-                    btf_find_func_tag_value(btf, btf_id, "bpf_fmodret_retval:");
+The second walk is meant to answer whether the trap can be reached when the
+callee returns 0, but it reuses merge_state(), which is the right join for
+the error walk and not for this question:
 
-Functions registered with register_btf_fmodret_id_set(), such as the sets in
-net/bpf/test_run.c (bpf_test_modify_return_set) and net/mptcp/bpf.c
-(bpf_mptcp_fmodret_set), stay attachable whether or not they are untagged.
+    bool changed = s->retval_regs & ~visited->retval_regs ||
+                   s->flags & ~visited->flags ||
+                   s->err_branch > visited->err_branch;
 
-Could the commit message also name the explicit fmodret BTF ID sets as an
-exception?
+In the zero walk, eval_cmp() treats every register in retval_regs as
+holding exactly 0 and drops the branch that 0 cannot take.  A path that
+reaches an instruction with fewer zero registers is less constrained, but
+merge_state() sees it as already covered and stops it.  walk_path() also
+explores the taken target first, so which path survives depends on block
+layout.
+
+Can this untag a callee whose WARN() does fire when it returns 0?
+Consider a void caller:
+
+    err = f(obj);
+    if (!err && obj->flag)
+        err = g(obj);
+    WARN_ON(err && obj->busy);
+    obj->value = err;
+
+Suppose the compiler emits "je .Lj" for !flag.  The zero walk first
+reaches .Lj with {eax/ebp, RETVAL_ZERO}, where the test sees 0 and skips
+the WARN.  The second path goes through "call g", which clobbers the
+register, and arrives at .Lj with only {RETVAL_ZERO}.  Its flags
+(FLAGS_UNKNOWN) and err_branch (false) match the first path, so
+merge_state() returns false and the walk stops.  The ud2 is never reached,
+w.visited[w.trap_idx].retval_regs stays 0, and trap_on_error is set.
+
+apply_heuristics() then prunes f() with reason "trap_on_error", yet the
+WARN fires when f() returns 0, flag is set, g() fails and busy is set.
+That is the case the commit message says keeps the tag:
+
+    the WARN() can also fire when f() returns 0  ->  keep the tag
+
+TEXT_SELECT looks to have the same problem, since dst stays in
+retval_regs when only one input holds 0 and eval_cmp() then treats it as
+definitely 0.
+
+The effect is only extra untagging, so fmod_ret coverage is lost, but the
+result can differ between compilers for the same source.  Would tracking
+which registers must hold 0 (an intersection at joins), or not cutting a
+path whose register set shrank, match the stated rule better?
 
 
 ---
@@ -108,4 +145,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49174511310
---===============3190002096538474372==--
+--===============5946321241874991350==--
