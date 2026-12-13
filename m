@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797202918;
-	b=G03jUUi8UUt+MqBy3vKeDB7NQGS1vsuaPeaBt9LgUQmlS8HTqcZYtc3zXNT4m2dF4z0m
-	 UPcjTpX42fsqkmvHQMxpyvjmC6scUZJw1H0IzS9ik7SWwNJIxqVereYTU60zthxYKfcuA
-	 u2p5gLXjYaaGJk6A9sUGBWGMEwKCUJqhyJXFJxKt9irC0bzPy29SILGmoenlE0OzzJLjd
-	 4iTg9H5zj8YH6YCIIozUxkB2QwG17pKIPahzcGAzjt7sLfz5MCi8SDB4qhNa6jSyfxNYt
-	 h9/Z8frh42h4Pj0qAIlJkM1ea+koMN9pZwN8mjM9+J1jBiH1RmsSQsKCOfPTJglK3ig==
+	t=1797202917;
+	b=ohUOCRhrUGeB7EnyZT0hXR6II7lJ85b80xkmKaoQJgZ7rg+WSWO65MmEhBHgIUaFrKW/
+	 2PVQh/47IO9KKqD+7g32naXaT02L6n+nmBZNA6K/ktspLvyG2q48DlmqkrMtNIbpiXJxR
+	 87fSzZLA4tHsD7noNdugus6W+bsosxXOUAKrSrr8qMAn6+27DsP5viAy29YdHZJOHWhO8
+	 zPodBheUZh8GkgOyN/WeOCCTRWSIRgkZaucAZ4H2Jjk4q9NiSPHhfOllOgBDNGq6T7kdn
+	 Nw6YYlIE3eFeMU4e6N/vqnIIqe85nUrgY4NxPLnTLgyfIsJHPsMhCovJ3XOdsxKR+UQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202917;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OUyghDar3K+9fQfdVwacgrvazlMghMDunrNQKwNBu2A=;
-	b=hEJVM06LUTM4QNJwrjCmxCfhl1QIeF/iFDZGr/z3+1KAiMRKv/7Th/Hvbm8Rohrj2V20
-	 DlWUrNNi+0lN955HalCL41/U46Y85/sOSzmnG67KF3FzHX9A8IpGGc1mfG0m7I++VDVIE
-	 /wLFWVfYogNkuqhI5PeHSA6JZZ5OjEDWVJ4d8N6ALR8R/52fLyY7vMFAlm2ujrNTNeGy1
-	 67P7HaRPz2aAgy3Mxo7DhFx0/O8XDQwlZAO7JpIJzUGuUEmJy8aS+3XlBw8o7vXovkPn0
-	 kkxnwT6pf/YcgSjlTPQ/fmHiuruIwdidZPwFzOWDoos+8YGp0WAGXttqfSab/mW1IQg==
+	bh=DPRB7eAXmiKE7pWtKmWYceYROPGSRhQmtiCdJ3KZrU8=;
+	b=MpMry0lEUPu2JxDlb7cKMEnTkB0lx9bWp8/zBr8C5B+grytQlHZI05IDy4xWz/ftkViW
+	 yeweNw/gTsfJXW/0Z1/FRvhIfZ/i+JTix4Hg7jBwwqVX5dyFSfx8kxck5cj9Orfy9OTKk
+	 jx/PyPRUrKu60Gf7nvqHr38k6xXVbX1exmxt2DRCC8hpvydnBkgX81ejlvcfTmtRHNRsM
+	 kbk5KEZ1vcH5a92ijCA5wiLl1UL25IJLyK67Qpm9344XcSFslfuVouTu7lQSfWnlDyqnZ
+	 Aw1jjXIxvauJfJ/QfDoqGb4sTxpVN4f/z2qMhOMZmLhgl6uSBBGFaxbq3Yt/48zlZuQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+t6me5b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TggBzDMG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE564606A68D;
-	Sun, 13 Dec 2026 23:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB07606A336;
+	Sun, 13 Dec 2026 23:01:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+t6me5b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TggBzDMG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797202918;
-	b=BxF0mTO9S/kcfuOSVq9EZ3i+AvtRCcku4Lj2lcUzs3hf7bCR+ceFGzdEd0Yr0HpqLE4n
-	 fr/Q5n2blF9oSEo8ddlBbsprcRwQdGADl3f46+GwQ7Li1QY4oA2550tG8zIp8+115SnJd
-	 M/Gee4nuR95LS9JaZi9fquiuMqEQz48jTFzVHshjngql3gahoTsOmklZZPi1rid2uVwrc
-	 Rt3xfCCg4neW5yjUCYwDAboqjuOwH4+TqWCxgFMNMULB0UOIcXI/NBarTGX4oI6doUY/A
-	 kbnT6aLaa9SHMf/sGeLI9Ap0NIjs8KGj9lLv4wWaJgk3iCIh1bj/1vOUmui29LDQJzw==
+	t=1797202917;
+	b=lKOqaLLLafMO5uLvigWrFz6O2uRUWg2x+jXNvUIYmvuWbgbkYcVZSB+5vLbAzpPdM4kX
+	 PRCVhwdV6QWTm83ruRziFYYwJU21ZeYT4PgBIKypjRj0V8LCPSxcEcl/xzkfWgkJhQD3C
+	 3g8EXtgKZwbEHylRGJoNmTQlXGe3b5BmFW8cfEyGwx2c6n3zfJVIXmYNsWVSUWQjU9mha
+	 +8yiGXjgXJPsxL8L8eS2fDCoepyZQD5GnDxWDoRkBvubvSXKJXpL9l0E6q/vb08+ERr38
+	 NM1aN+tzlLdsgM7raIZ5Ey8UyrKBumeGm/cOQS0zXOqcT7wXbmW3XHebXCY5crjPBRw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797202918;
+	c=relaxed/relaxed; t=1797202917;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OUyghDar3K+9fQfdVwacgrvazlMghMDunrNQKwNBu2A=;
-	b=cLTu3XPOrlJ6nkV3zr9qE3DE03eE6mA3WXivyd0FxjdRZ2vuUDEkT/BILHKyKlFq8EPl
-	 8LcPZ20wlu9f1nZwRa8sWgNuofsSxvQgmLSqky0bK/PkY77S6nvSgWelKpDXDFgCWqCqJ
-	 yL+LUYv7O1UK1vDgnNZhlVdKotmMdXv7K7Vkvq2CVhdgypnOikIl9dEXBg5jNMP3Msehq
-	 wpxC/GT0oBatGXPpoQkwQuC29UIdAc2yLcjAV1VUDHrp4E0CR1RY1icywIc8gROCF+Mlg
-	 vEjknmWDb7iuHnDT5gNXttMzeAMQ1E8RDLxU+evkSIhDP5BHTB1Di+SHxyneAZ0PzoA==
+	bh=DPRB7eAXmiKE7pWtKmWYceYROPGSRhQmtiCdJ3KZrU8=;
+	b=QznOY8jy/dpUbA83JFpO0631Yb/aruiA2fRtdpBdl2xJwr/448dRTHfKphNSmk7mMJxO
+	 R3hyVJeBE5TyHNslGnEzPhFon/yj2LFMQH6IwJ8opQR6l6IdxuY1pH53QxzYjdCtQAiyj
+	 pUnMB8cVGugTT2qyGWVznkgnYedEMcEqPSUfUBvzY7rV/p5+mu3gPAKd+TOAomjAxYexL
+	 d0xATRD2A6FGyZLGelqqAenx3MVXEWJMAOPxsX9QIKAmNdcM4kbgWXW5MEEXRbHr/MESJ
+	 +JHFeNa2ml5onwFluwkOs9tsbFj6koCUUBQI8XCcx6F5Jz4YQ471R1O9ROHpy+YbCEA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B6BAF1F01566;
+	by smtp.kernel.org (Postfix) with ESMTPS id 505B51F01563;
 	Sun, 13 Dec 2026 23:01:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202918;
-	bh=OUyghDar3K+9fQfdVwacgrvazlMghMDunrNQKwNBu2A=;
+	s=k20260515; t=1797202917;
+	bh=DPRB7eAXmiKE7pWtKmWYceYROPGSRhQmtiCdJ3KZrU8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=H+t6me5bbMLEfSeMT52ZdHMraeJnomxI8OvBl555gpWNSyjdYpRvju9hLO8LPrs6/
-	 I4gmaww9nzoUsoWaTICJ/qbJVtOLKEfrBmCzzpjG99NqOaxsNJivDHDU9sERNfK9LK
-	 KkP9g9dHfRuECsesWs7LhTBmUmrCyiBkJGNwBIRebWSnkrSt1qww941kYOfD5Pe6Y9
-	 E96BsxTQvGcqFOQu2uDKwkFEGbBKrAg24XfF5DZpgPk0xsJ565nlu+CTTKpv+6yHr2
-	 KpIaqx793OlRcp0Wawhx+acvEEKz6+ZJLJ+9yrw31laHfFX3bez5iraRrxcwZxG8rr
-	 7xQ1QAiui6Rtg==
+	b=TggBzDMG/3EtrvPqDsc3hZY6eQlqGFKkiuHWpePOQhMARucVfwce+nYh/iLPMixak
+	 ezUMLu1TAy5p5rpgg2q4kKenknLwTLovR7SpIKuWgeEN1lQ+IfU28dCphk5pioiPZK
+	 EvJSrml3mybTDsJIqjQmvGufuxcapRlmpFSFR2loeTIkCYfHoJGSCmWb0eyDXyzvkZ
+	 21V/33QDbaVcN+9OnLBnsI+VD1O6E18eyzIDmPlGQKgBpgVEaF0ms7Iy1RQhRhqCkX
+	 IlWWxyhUQMft30rrwQAZMpSk2FJof5KJ5iiOuAwa3Iwvb+P2VjH2nosIrndqLqyEmu
+	 EhNBhNJwUG9KA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 41BB653770;
-	Sun, 13 Dec 2026 23:01:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CF95B53768;
+	Sun, 13 Dec 2026 23:01:55 +0000 (UTC)
 From: Enzo Venturi via B4 Relay <devnull+rx.enzoventuri.com@kernel.org>
-Date: Sun, 13 Dec 2026 17:59:51 -0500
-Subject: [PATCH 4/4] selftests/bpf: test arenas with shared KASAN shadow
+Date: Sun, 13 Dec 2026 17:59:49 -0500
+Subject: [PATCH 2/4] mm/vmalloc: use shared shadow for sparse areas
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-kasan-sparse-shadow-v1-4-9d0de5194925@enzoventuri.com>
+Message-Id: <20261213-kasan-sparse-shadow-v1-2-9d0de5194925@enzoventuri.com>
 References: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
 In-Reply-To: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
 To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
@@ -104,13 +104,13 @@ Cc: kasan-dev@googlegroups.com, linux-mm@kvack.org,
  bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
  Enzo Venturi <rx@enzoventuri.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5879; i=rx@enzoventuri.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8262; i=rx@enzoventuri.com;
  h=from:subject:message-id;
- bh=XDYnk3ToQVdXNMs7xPXv0ulvf3gWthJODB+fiIDEeTU=;
- b=owGbwMvMwCUWa2A3rdeuehnjabUkhmx55Sme2qFGu+4FalolT7VnW2oe7jzvPB/vqw1VN7+xS
- hbsM6zqmMjCIMbFYCmmyPL5+yK32X/yJ/W2PFKCmcPKBDJEWqSBAQhYGPhyE/NKjXSM9Ey1DfUM
- gQwdIwYuTgGYapXdjAwfZzfe28udKfpLLtyYZ+3nLYG8XztyV8+Z77LHyFozYmoKwz/FohWn+04
- sP5DKKNSnWs6sPPObfbDTNl6GG0fXXUlYwMcAAA==
+ bh=vfXY42GFHN44+67mzQ0uuj+4t4eljjs41T6B/RawwBo=;
+ b=owGbwMvMwCUWa2A3rdeuehnjabUkhmx55SlyF45fUBMybbJZ7HI0YrdP9H4d/SulYdNr2s4f0
+ Uzgqn/UMZGFQYyLwVJMkeXz90Vus//kT+pteaQEM4eVCWSItEgDAxCwMPDlJuaVGukY6ZlqG+oZ
+ Ahk6RgxcnAIw1TFVDP9DG3kyN+7be/DZ0mXxCg3sEbsf/H2qOEPFcPIqdpXSfDERhn/WKsJ3f53
+ e+2G7xP/9OwJME4MuH6jy+PvmYJUk70ab6B3MAA==
 X-Developer-Key: i=rx@enzoventuri.com; a=openpgp;
  fpr=6610CDB0C745DECA18C5BECAD65DC95183336518
 X-Endpoint-Received: by B4 Relay for rx@enzoventuri.com/default with
@@ -121,218 +121,210 @@ Content-Transfer-Encoding: 7bit
 
 From: Enzo Venturi <rx@enzoventuri.com>
 
-Add a serial BPF selftest covering two concurrent arenas with user mmap
-accesses across boundary and interior shadow buckets, kfunc reads and
-writes on allocated pages, scratch-page recovery on an unpopulated
-interior offset (64 pages past allocation), and page free/reallocation
-reuse under shared KASAN shadow backing.
+Use reservation-private shared KASAN shadow pages for externally backed
+VM_SPARSE reservations without adding a public vmalloc flag or modifying
+existing sparse callers (BPF arenas and s390 ultravisor variable
+storage).
 
-Keep the test serial and limited to two concurrent arenas so it stays
-within memory limits when shared shadow is unavailable, and skip when
-BPF arenas are unsupported.
+Restrict eligibility to VM_SPARSE reservations that exclude VM_ALLOC,
+VM_MAP, VM_IOREMAP, VM_DMA_COHERENT, VM_KASAN, VM_FLUSH_RESET_PERMS, and
+VM_MAP_PUT_PAGES. Reservations that require per-subrange shadow updates
+(such as VM_SPARSE | VM_ALLOC) retain ordinary writable shadow.
+
+Track installed shared backing with an internal VMAP_KASAN_SHARED bit
+(0x4) in vmap_area->flags, outside VMAP_FLAGS_MASK and below the encoded
+vmap_node ID, published under vn->busy.lock so fallback to ordinary
+shadow remains unambiguous across activation, removal, and purge. Reuse
+struct vmap_area's state-dependent union without growing the object
+(72 B object_size, 104 B slab_size, 39 objs_per_slab): subtree_max_size
+in the free tree, vm in the busy tree, and kasan_shared_shadow on the
+lazy and purge lists.
+
+In remove_vm_area(), after unlinking va from the busy tree, store the
+page returned by kasan_poison_vmalloc_shared() in
+va->kasan_shared_shadow. In purge_vmap_node(), release that owner
+reference inside the existing purge_list loop after
+kasan_release_vmalloc_node() clears the alias PTEs and flushes shadow
+TLBs.
+
+On x86-64 Generic KASAN (page_owner=on), private leaf shadow per 4 GiB
+BPF arena drops from 131,106 pages (512.1 MiB) to 2 pages (8 KiB).
 
 Signed-off-by: Enzo Venturi <rx@enzoventuri.com>
 ---
- .../selftests/bpf/prog_tests/arena_shadow.c        | 118 +++++++++++++++++++++
- tools/testing/selftests/bpf/progs/arena_shadow.c   |  66 ++++++++++++
- 2 files changed, 184 insertions(+)
+ Documentation/dev-tools/kasan.rst | 19 ++++++++++++
+ include/linux/vmalloc.h           | 15 +++++++---
+ mm/vmalloc.c                      | 61 +++++++++++++++++++++++++++++++++++----
+ 3 files changed, 86 insertions(+), 9 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/arena_shadow.c b/tools/testing/selftests/bpf/prog_tests/arena_shadow.c
-new file mode 100644
-index 000000000..0f526ebf4
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/arena_shadow.c
-@@ -0,0 +1,118 @@
-+// SPDX-License-Identifier: GPL-2.0
+diff --git a/Documentation/dev-tools/kasan.rst b/Documentation/dev-tools/kasan.rst
+index 4968b2aa6..d0d6dbbb6 100644
+--- a/Documentation/dev-tools/kasan.rst
++++ b/Documentation/dev-tools/kasan.rst
+@@ -461,6 +461,25 @@ This will require changes in arch-specific code.
+ This allows ``VMAP_STACK`` support on x86 and can simplify support of
+ architectures that do not have a fixed module region.
+ 
++Under Generic KASAN with ``CONFIG_KASAN_VMALLOC`` on architectures without
++aliasing data caches (``!cpu_dcache_is_aliasing()``), externally backed
++``VM_SPARSE`` reservations (excluding ``VM_ALLOC``, ``VM_MAP``, ``VM_IOREMAP``,
++``VM_DMA_COHERENT``, ``VM_KASAN``, ``VM_FLUSH_RESET_PERMS``, and
++``VM_MAP_PUT_PAGES``) may back the shadow-page-aligned interior of their
++requested range with a single reservation-private, reference-counted shadow
++page mapped read-only across all interior shadow PTEs. Unaligned boundaries,
++partial-granule tail redzones, and guard pages keep ordinary writable shadow
++and neighbor sharing.
 +
-+#include <sys/mman.h>
-+#include <test_progs.h>
-+#ifndef PAGE_SIZE /* on some archs it comes in sys/user.h */
-+#include <unistd.h>
-+#define PAGE_SIZE getpagesize()
++Because interior shadow PTEs alias one backing page, eligible ``VM_SPARSE``
++reservations must not perform independent per-subrange interior KASAN shadow
++updates; callers requiring mutable interior shadow (such as
++``VM_SPARSE | VM_ALLOC``) retain ordinary writable shadow. Activation and
++removal update the reservation-private page in place through its direct
++mapping without replacing shadow PTEs, and lazy vmap purge releases the
++reservation-owned reference after clearing the alias PTEs and flushing shadow
++TLBs.
++
+ For developers
+ --------------
+ 
+diff --git a/include/linux/vmalloc.h b/include/linux/vmalloc.h
+index 034a69377..5cd963c10 100644
+--- a/include/linux/vmalloc.h
++++ b/include/linux/vmalloc.h
+@@ -38,7 +38,12 @@ struct iov_iter;		/* in uio.h */
+ #else
+ #define VM_DEFER_KMEMLEAK	0
+ #endif
+-#define VM_SPARSE		0x00001000	/* sparse vm_area. not all pages are present. */
++/*
++ * sparse vm_area. not all pages are present. Externally backed VM_SPARSE
++ * reservations without VM_ALLOC may share one interior KASAN shadow page and
++ * must not perform per-subrange interior KASAN shadow updates.
++ */
++#define VM_SPARSE		0x00001000
+ #define VM_REQUIRE_HUGE_VMAP	0x00002000	/* huge page mapping or nothing */
+ 
+ /* bits [20..32] reserved for arch specific ioremap internals */
+@@ -78,14 +83,16 @@ struct vmap_area {
+ 	struct list_head list;          /* address sorted list */
+ 
+ 	/*
+-	 * The following two variables can be packed, because
+-	 * a vmap_area object can be either:
++	 * The following variables can be packed, because a vmap_area object
++	 * can be in only one state at a time:
+ 	 *    1) in "free" tree (root is free_vmap_area_root)
+-	 *    2) or "busy" tree (root is vmap_area_root)
++	 *    2) in "busy" tree (root is vn->busy.root)
++	 *    3) in "lazy" / "purge" list (vn->lazy / vn->purge_list)
+ 	 */
+ 	union {
+ 		unsigned long subtree_max_size; /* in "free" tree */
+ 		struct vm_struct *vm;           /* in "busy" tree */
++		struct page *kasan_shared_shadow; /* in "lazy" / "purge" list */
+ 	};
+ 	unsigned long flags; /* mark type of vm_map_ram area */
+ };
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index a4c22c569..aef9cc992 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -1080,6 +1080,25 @@ va_size(struct vmap_area *va)
+ 	return (va->va_end - va->va_start);
+ }
+ 
++#if defined(CONFIG_KASAN_GENERIC) && defined(CONFIG_KASAN_VMALLOC) && \
++	!defined(CONFIG_UML)
++/*
++ * Stored in the low byte of vmap_area->flags outside VMAP_FLAGS_MASK (0x3)
++ * and below the node ID encoded at bit BITS_PER_BYTE.
++ */
++#define VMAP_KASAN_SHARED	0x4
++#else
++#define VMAP_KASAN_SHARED	0
 +#endif
 +
-+#include "arena_shadow.skel.h"
-+
-+/*
-+ * Verify two concurrent BPF arenas with user mmap and page accesses spanning
-+ * both boundary pages and multiple shared-shadow interior buckets.
-+ */
-+static void test_basic_lifecycle(void)
++static inline bool vm_eligible_kasan_shared(const struct vm_struct *vm)
 +{
-+	const int nr_arenas = 2;
-+	const size_t nr_pages = 128;
-+	const size_t offsets[] = { 0, 1, 16, 64, 127 };
-+	int fds[2] = { -1, -1 };
-+	void *maps[2] = { MAP_FAILED, MAP_FAILED };
-+	size_t map_sz = nr_pages * PAGE_SIZE;
-+	int i, j;
-+
-+	for (i = 0; i < nr_arenas; i++) {
-+		LIBBPF_OPTS(bpf_map_create_opts, opts,
-+			    .map_flags = BPF_F_MMAPABLE,
-+		);
-+
-+		fds[i] = bpf_map_create(BPF_MAP_TYPE_ARENA, NULL, 0, 0,
-+					nr_pages, &opts);
-+		if (fds[i] == -EOPNOTSUPP) {
-+			test__skip();
-+			goto cleanup;
-+		}
-+		if (!ASSERT_GE(fds[i], 0, "arena_create"))
-+			goto cleanup;
-+
-+		maps[i] = mmap(NULL, map_sz, PROT_READ | PROT_WRITE,
-+			       MAP_SHARED, fds[i], 0);
-+		if (!ASSERT_NEQ(maps[i], MAP_FAILED, "arena_mmap"))
-+			goto cleanup;
-+
-+		for (j = 0; j < ARRAY_SIZE(offsets); j++) {
-+			__u64 *p = (__u64 *)((char *)maps[i] +
-+					     offsets[j] * PAGE_SIZE);
-+			__u64 val = 0x1000ULL + ((__u64)i << 16) + offsets[j];
-+
-+			WRITE_ONCE(*p, val);
-+			ASSERT_EQ(READ_ONCE(*p), val, "arena_rw");
-+		}
-+	}
-+
-+cleanup:
-+	for (i = 0; i < nr_arenas; i++) {
-+		if (maps[i] != MAP_FAILED)
-+			munmap(maps[i], map_sz);
-+		if (fds[i] >= 0)
-+			close(fds[i]);
-+	}
++	return VMAP_KASAN_SHARED && vm && (vm->flags & VM_SPARSE) &&
++	       !(vm->flags & (VM_ALLOC | VM_MAP | VM_IOREMAP |
++			      VM_DMA_COHERENT | VM_KASAN |
++			      VM_FLUSH_RESET_PERMS | VM_MAP_PUT_PAGES));
 +}
 +
-+/*
-+ * Verify kfunc reads/writes on allocated arena pages, scratch-page recovery on
-+ * an unpopulated interior offset, and page allocation/free reuse.
-+ */
-+static void test_kfunc_shared_shadow(void)
-+{
-+	struct bpf_test_run_opts opts = { .sz = sizeof(opts) };
-+	struct arena_shadow *skel;
-+	int err;
+ static __always_inline unsigned long
+ get_subtree_max_size(struct rb_node *node)
+ {
+@@ -2148,7 +2167,20 @@ static struct vmap_area *alloc_vmap_area(unsigned long size,
+ 	BUG_ON(va->va_start < vstart);
+ 	BUG_ON(va->va_end > vend);
+ 
+-	ret = kasan_populate_vmalloc(addr, size, gfp_mask);
++	if (vm_eligible_kasan_shared(vm)) {
++		bool shared = false;
 +
-+#if !defined(__x86_64__) && !defined(__aarch64__)
-+	test__skip();
-+	return;
-+#endif
-+	if (!env.has_testmod) {
-+		test__skip();
-+		return;
++		ret = kasan_populate_vmalloc_shared(addr, size,
++						    vm->requested_size,
++						    gfp_mask, &shared);
++		if (!ret && shared) {
++			spin_lock(&vn->busy.lock);
++			va->flags |= VMAP_KASAN_SHARED;
++			spin_unlock(&vn->busy.lock);
++		}
++	} else {
++		ret = kasan_populate_vmalloc(addr, size, gfp_mask);
 +	}
+ 	if (ret) {
+ 		free_vmap_area(va);
+ 		return ERR_PTR(ret);
+@@ -2339,6 +2371,13 @@ static void purge_vmap_node(struct work_struct *work)
+ 		unsigned long nr = va_size(va) >> PAGE_SHIFT;
+ 		unsigned int vn_id = decode_vn_id(va->flags);
+ 
++		if (va->flags & VMAP_KASAN_SHARED) {
++			if (va->kasan_shared_shadow)
++				__free_page(va->kasan_shared_shadow);
++			va->kasan_shared_shadow = NULL;
++			va->flags &= ~VMAP_KASAN_SHARED;
++		}
 +
-+	skel = arena_shadow__open();
-+	if (!ASSERT_OK_PTR(skel, "open"))
-+		return;
-+
-+	err = bpf_program__set_autoload(skel->progs.kfunc_shared_shadow, true);
-+	if (!ASSERT_OK(err, "autoload"))
-+		goto out;
-+
-+	err = arena_shadow__load(skel);
-+	if (err == -EOPNOTSUPP) {
-+		test__skip();
-+		goto out;
+ 		list_del_init(&va->list);
+ 
+ 		nr_purged_pages += nr;
+@@ -3292,9 +3331,15 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
+ 	 * With hardware tag-based KASAN, marking is skipped for
+ 	 * non-VM_ALLOC mappings, see __kasan_unpoison_vmalloc().
+ 	 */
+-	if (!(flags & VM_ALLOC))
+-		area->addr = kasan_unpoison_vmalloc(area->addr, requested_size,
+-						    KASAN_VMALLOC_PROT_NORMAL);
++	if (!(flags & VM_ALLOC)) {
++		if (va->flags & VMAP_KASAN_SHARED)
++			kasan_unpoison_vmalloc_shared(area->addr,
++						      requested_size);
++		else
++			area->addr = kasan_unpoison_vmalloc(area->addr,
++							    requested_size,
++							    KASAN_VMALLOC_PROT_NORMAL);
 +	}
-+	if (!ASSERT_OK(err, "load"))
-+		goto out;
-+
-+	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.kfunc_shared_shadow),
-+				     &opts);
-+	if (!ASSERT_OK(err, "kfunc_run"))
-+		goto out;
-+	if (skel->bss->skip)
-+		test__skip();
+ 
+ 	return area;
+ }
+@@ -3384,7 +3429,13 @@ struct vm_struct *remove_vm_area(const void *addr)
+ 	debug_check_no_locks_freed(vm->addr, get_vm_area_size(vm));
+ 	debug_check_no_obj_freed(vm->addr, get_vm_area_size(vm));
+ 	kasan_free_module_shadow(vm);
+-	kasan_poison_vmalloc(vm->addr, get_vm_area_size(vm));
++	if (va->flags & VMAP_KASAN_SHARED)
++		va->kasan_shared_shadow =
++			kasan_poison_vmalloc_shared(vm->addr,
++						    get_vm_area_size(vm),
++						    vm->requested_size);
 +	else
-+		ASSERT_OK(opts.retval, "kfunc_ret");
-+
-+out:
-+	arena_shadow__destroy(skel);
-+}
-+
-+void serial_test_arena_shadow(void)
-+{
-+	if (test__start_subtest("basic_lifecycle"))
-+		test_basic_lifecycle();
-+	if (test__start_subtest("kfunc_shared_shadow"))
-+		test_kfunc_shared_shadow();
-+}
-diff --git a/tools/testing/selftests/bpf/progs/arena_shadow.c b/tools/testing/selftests/bpf/progs/arena_shadow.c
-new file mode 100644
-index 000000000..bb0da7f3f
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/arena_shadow.c
-@@ -0,0 +1,66 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+#define BPF_NO_KFUNC_PROTOTYPES
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+#include "bpf_experimental.h"
-+#include <bpf_arena_common.h>
-+
-+extern __u64 bpf_kfunc_arena_arg_test(__u64 *val__arena) __weak __ksym;
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARENA);
-+	__uint(map_flags, BPF_F_MMAPABLE);
-+	__uint(max_entries, 128);
-+#ifdef __TARGET_ARCH_arm64
-+	__ulong(map_extra, 0x1ull << 32);
-+#else
-+	__ulong(map_extra, 0x1ull << 44);
-+#endif
-+} arena SEC(".maps");
-+
-+bool skip;
-+volatile u64 stash;
-+
-+SEC("?syscall")
-+int kfunc_shared_shadow(void *ctx)
-+{
-+#ifdef __BPF_FEATURE_ADDR_SPACE_CAST
-+	u64 __arena *val;
-+	u64 old;
-+
-+	val = bpf_arena_alloc_pages(&arena, NULL, 1, NUMA_NO_NODE, 0);
-+	if (!val)
-+		return 1;
-+
-+	*val = 0x55;
-+	old = bpf_kfunc_arena_arg_test((u64 *)val);
-+	if (old != 0x55 || *val != 0x56) {
-+		bpf_arena_free_pages(&arena, val, 1);
-+		return 2;
-+	}
-+
-+	/* Unpopulated interior offset must pass KASAN and recover via scratch. */
-+	stash = (u64)val + 64ULL * PAGE_SIZE;
-+	bpf_kfunc_arena_arg_test((u64 *)stash);
-+
-+	/* Release and reallocate to verify allocation/free lifecycle. */
-+	bpf_arena_free_pages(&arena, val, 1);
-+
-+	val = bpf_arena_alloc_pages(&arena, NULL, 1, NUMA_NO_NODE, 0);
-+	if (!val)
-+		return 3;
-+	*val = 0xaa;
-+	old = bpf_kfunc_arena_arg_test((u64 *)val);
-+	bpf_arena_free_pages(&arena, val, 1);
-+	if (old != 0xaa)
-+		return 4;
-+
-+	return 0;
-+#else
-+	skip = true;
-+	return 0;
-+#endif
-+}
-+
-+char _license[] SEC("license") = "GPL";
++		kasan_poison_vmalloc(vm->addr, get_vm_area_size(vm));
+ 
+ 	free_unmap_vmap_area(va);
+ 	return vm;
 
 -- 
 2.56.1
