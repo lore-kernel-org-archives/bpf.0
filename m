@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179120;
-	b=CiTzNwIq08Exd4Lpt9xUXr29BMBRbenTwZKVWYdZTm4i7yBMaC9hAwbSbhM0V9Mbijsx
-	 yBQEox7lMavXiAKQp03PS0fQWyewoSsf/aXx2HLftjeZNJApUO0u+Xsk4smzCgNHUgraQ
-	 Wxi1XzgHsZa9v3b1Uv7gP3EXbIWnD/BrRa17uaZAlUeGrhUAuhGarP2T3JXfWtykS4HWU
-	 1NoUEKzhG5X3XqEucmade3S0ZJCJG19qeLC0D5Ho1EdxNIzqsEGkHBbbX1YBzllvV6fxx
-	 XCMKjOsfbI7mkXeB1zC9iY16QFEMhMKSjS59nNvoKfLGbjYk2i5PtBYgtZHeNjBw8RQ==
+	t=1797179222;
+	b=daxeALEbtwK/miCPbcshyah/yh4dqkqsPNMj1SBVONpnu8/Y6dOGofLG4icWZtn9iPYc
+	 04i4qJUyqcuImbYpXgTENSfJRdMS3I6H5IAg/A3Y8iqLKyL2wiaVYpVsBmCXVEVyOvrL6
+	 oem1pvxGqSMsi/gzl0vfrCK8LEgrwFU13IFksBT7Twvl2dGGPUX/mih1AonLDiR/JaMEt
+	 +9bqESRB51m6loNcaP4HxUWLBh0Web6egy/zS2JWoNY/FQwOnhBOhCiNVAqvOsYTBPLhq
+	 AEBq1+PLVNF0wQMyTutNL0FMBHd6qDpUBSaGFlvWx8a+faFB6joNQA+09Acspp3kiuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179120;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=C3IFJIQbt+/WMlUW1S6vhlPfFiQwKWOg3PqYF3iU4+4=;
-	b=Ve7JZjvrHsSsHDhfCMFFrP4aId0DNI0zUK52QT7vyIUkWhr4WUjVY8i6MQ6Vw/wg/xSM
-	 tuVSbVsQyDL6T1P0NczpVFDODwDMFSB2AD4JlZcjupW/y2i8zWO7xrhB3papFCxVkiTRW
-	 RzLplEysLIrCOb9p46e/ePp8FuMg+nsmEL3S1qCKGOFNLkuEjX7Wgnf42I9N3sbaJ5oK/
-	 2Z/y56wjPtd9H3i0kWER4459j1tFEdCaWxCIV8rvn9fQhk9k+JfCUYo8iD8IRdw4HXxKn
-	 gs/LeIph+DMTED6QU9DWeDlnSXmvHkWHFZHQnIGNaxF3u8I0BwkEihD8IxD6iCI/W2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179222;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=M4taM23H0bvg3CPJ36bflpDBtXf+LKrfymWwW+xYaLc=;
+	b=X6nHA576xXgUfyBymwWCVJ7KmXCJSlvq7rL6X+Sm2zukJtTZXQ+W7/6m21tMFTFGVx8n
+	 g7OnaEsL7+F8bGdOXZxxx/i7/J59RJNa/Rjm9KO3NEgbMZVaDAZrGJ/iPQWgidJrEe5CP
+	 GzvOejMwJ7pwTyWecLO2Rb2n5jEH1EwliQyRYhwQcQ6Hj7+EoCaj4QLmNK3y+BMYke06U
+	 SSI3VxWZXL4Jrs3YsRs1+BilakVuC3N9msz9OwtTorD5syOKf27RS3VwTBfVpiYSeDSLs
+	 +KM5xt1KGNVJuh3s6mS5PY3rVEvOYbrIOM0fvhOjmc2EZrQy/AiAkgHyXbRRc+kDxSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFEVcQ2x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5NcAf4V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989AD606A31D;
-	Sun, 13 Dec 2026 16:25:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 681A1606A327;
+	Sun, 13 Dec 2026 16:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFEVcQ2x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6021F00936;
-	Sun, 13 Dec 2026 16:25:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5NcAf4V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FACB1F00936;
+	Sun, 13 Dec 2026 16:27:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179120;
-	bh=C3IFJIQbt+/WMlUW1S6vhlPfFiQwKWOg3PqYF3iU4+4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EFEVcQ2xJNw1gPoVWMIn1vOoTgjvCS1Bmeft5sl+PUVc1SKjyqudOsd8iIqfQTzhm
-	 VEMkz1qmkfNhcaEgNLSbqR06g+pGxn1kA5Ml+Je1oBrn8sToNnIEZ2Io0QaYRUcZqX
-	 52A/ZDfcRR7sM+YDFDLlkACZZYP8ShWJe9dNunakzubS8JvuFo6eQ9HlrJBrMbWQ6o
-	 8j7agtZSt/YEuF69yVO5Jp8k7Dn/OiBdV1Q7h5SF4T7SYBw5Er8YCuMjlnch48HeIE
-	 pcjFITFeHvNQDYkFFC1OfxjUynaf7LQ53dwOn0elbxFFRBds/5wje4CsUDE2lEOe5p
-	 tD20/wAeaxb4g==
-Message-ID: <sashiko-outbox-266954@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v7 1/3] xfrm: make the head private before the
- output path writes to it
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julius Bairaktaris" <julius@bairaktaris.de>
-Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261212162501.3576906-2-julius@bairaktaris.de>
-References: <20261212162501.3576906-1-julius@bairaktaris.de>
- <20261212162501.3576906-2-julius@bairaktaris.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797179222;
+	bh=M4taM23H0bvg3CPJ36bflpDBtXf+LKrfymWwW+xYaLc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=L5NcAf4VUNwhaDvRH2CKZ0LrcM8y2nZKHSMoAVpZhE9lS53OBlACVv3ysCZa0msYu
+	 +ZNXwg9+RzAPAdABEsz5s8OPwqTPF7snz7Nm/EvAzQuKPuZdVs6K/3I1r1RMohiqOW
+	 GXeJBPUO3aWz/RxGTAedLRTVKxVMuXBjRt3NvalTrPYwvfaxkyGSY0rQXKyAZz5zex
+	 QNBUcRX+06zeahgbwePLmv9TTRPy9ABD0wydfZ0C0eWzUPQebS2D7nNeasdgMVqDoV
+	 9BdKpOhXXVQMkGGz8itcOZ2Pz9GqUQUfYH8A6hB6zOvSlguLWE4XdLFX1gAo2IEA7Z
+	 vlGXs8cefVM4g==
+Subject: Re: [PATCH net v2 2/5] geneve: restore inner protocol after GRO-hint
+ decapsulation
+From: netdev-bot+sashiko@kernel.org
+To: kyuwoncho18@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
+ horms@kernel.org, i.maximets@ovn.org, jbenc@redhat.com, ecree@solarflare.com,
+ ecree.xilinx@gmail.com, julius@bairaktaris.de, andrew+netdev@lunn.ch,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me,
+ david.lebrun@uclouvain.be, alex.aring@gmail.com, nhudson@akamai.com,
+ m.xhonneux@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org
+Date: Sun, 13 Dec 2026 16:26:59 +0000
+Message-ID: <179717921980.3136.9828052222336027994@kernel.org>
+In-Reply-To: <24cee3924d3b97573cdd5b22c30c2f4a4e3ea615.1797024885.git.kyuwoncho18@gmail.com>
+References: <24cee3924d3b97573cdd5b22c30c2f4a4e3ea615.1797024885.git.kyuwoncho18@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,91 +70,112 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 16:25:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] xfrm: double pskb_expand_head() on header-cloned GSO packets
-  in xfrm_output()
-- [Low] xfrm: missing Fixes trailers for standalone skb header
-  corruption fix
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In geneve_post_decap_hint() (drivers/net/geneve.c:631), the
+  new skb_set_inner_protocol(skb, p) assumes the inner header offsets…
+
 --
 
-commit ec8f5feb8559df1dfa562e99158bbab4cea472a3
-Author: Julius Bairaktaris <julius@bairaktaris.de>
+geneve: restore inner protocol after GRO-hint decapsulation
 
-> xfrm: make the head private before the output path writes to it
->
-> xfrm_output_one() writes into the head of the packet it transforms: the
-> BEET mode output writes the new IP header over the start of the old one,
-> the transport mode output moves the IP header towards the head to make
-> room for ESP, and ESP writes its header behind it. xfrm_output() also
-> ORs SKB_GSO_ESP into the shared info of a GSO packet for crypto offload.
-> xfrm_skb_check_space() expands the head only when headroom or tailroom
-> is short, so a packet that arrives header-cloned is rewritten under its
-> clone.
->
-> An xfrm interface hands the packet it transmits to dst_output(), and a
-> packet socket on the interface has taken a clone of it in
-> dev_queue_xmit_nit() just before. A packet forwarded into the interface
-> keeps the headroom it arrived with, and when it is not CHECKSUM_PARTIAL
-> nothing unclones it on the way. With a BEET mode SA, a packet socket
-> without a ring then reads IPv4 and IPv6 headers that start with the
-> outer destination address and the ESP header.
->
-> Let xfrm_skb_check_space() expand a header-cloned head as well. It runs
-> before every mode output, type output and offload encapsulation, for
-> every mode, family and transform of a bundle. Unclone the GSO packet of
-> the crypto offload path before its gso_type is changed, after the
-> xfrm_output_gso() return, which segments the packet and frees it.
->
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+This commit makes geneve_post_decap_hint() restore skb->inner_protocol
+from the ethertype carried in the GRO hint option. Decapsulation now
+invalidates the inner protocol along with the outer encapsulation state.
+The inner header offsets are left unchanged, on the assumption that they
+still describe the packet that GRO aggregated.
 
-[Severity: Low]
-This fixes shared-buffer corruption on header-cloned skbs in the xfrm
-output path.  Should this include:
+Closes: https://lore.kernel.org/netdev/179680550482.3148.3977482052125443948@kernel.org/
 
-  Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-  Fixes: d77e38e612a0 ("xfrm: Add an IPsec hardware offloading API")
-
-> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index 60ffe9549c094..318a4873bbe65 100644
-> --- a/net/xfrm/xfrm_output.c
-> +++ b/net/xfrm/xfrm_output.c
-
-[ ... ]
-
-> @@ -814,6 +815,10 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->  			if (skb->inner_protocol && x->props.mode =3D=3D XFRM_MODE_TUNNEL)
->  				return xfrm_output_gso(net, sk, skb);
-> =20
-> +			/* The GSO type is in the shared info */
-> +			err =3D skb_header_unclone(skb, GFP_ATOMIC);
-> +			if (err)
-> +				goto error;
->  			skb_shinfo(skb)->gso_type |=3D SKB_GSO_ESP;
->  			goto out;
->  		}
+> diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
+> index 0ab729f055ea0..d638da6d0529e 100644
+> --- a/drivers/net/geneve.c
+> +++ b/drivers/net/geneve.c
+> @@ -628,6 +628,7 @@ static int geneve_post_decap_hint(const struct sock *sk, struct sk_buff *skb,
+>  	 * After stripping the outer encap, the packet still carries a
+>  	 * tunnel encapsulation: the nested one.
+>  	 */
+> +	skb_set_inner_protocol(skb, p);
+>  	skb->encapsulation = 1;
 
 [Severity: Medium]
-Can this cause a double pskb_expand_head() on header-cloned GSO packets
-that need extra headroom or tailroom?
 
-skb_header_unclone() calls pskb_expand_head(skb, 0, 0, GFP_ATOMIC)
-without reserving space.  After goto out, xfrm_output2() ->
-xfrm_output_resume() -> xfrm_output_one() -> xfrm_skb_check_space() calls
-pskb_expand_head() again when nhead > 0 or ntail > 0, freeing that head.
+Does this assumption also hold for SKB_GSO_DODGY skbs? The commit message
+says:
 
-Because xfrm_dev_offload_ok() returns true for software ESP GSO as well
-as hardware crypto offload, this doubles GFP_ATOMIC head allocations and
-linear copies on cloned GSO packets such as forwarded GRO traffic over an
-xfrm interface with a packet socket attached.
+  "The inner header offsets still describe the packet aggregated by GRO
+  and remain unchanged."
 
-Since nothing reads skb_shinfo(skb)->gso_type before
-xfrm_skb_check_space(), setting SKB_GSO_ESP after xfrm_skb_check_space()
-in xfrm_output_one() would handle both uncloning and space expansion in a
-single pskb_expand_head() call.
+However, geneve_post_decap_hint() also accepts DODGY skbs from tun, tap or
+vhost:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212162501.3576=
-906-1-julius@bairaktaris.de?part=3D1
+	if (unlikely(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY &&
+		     !geneve_opt_gro_hint_validate(skb->data, gro_hint)))
+		return -EINVAL;
+
+For those skbs, virtio_net_hdr_tnl_to_skb() sets the inner offsets. It
+sets an L3 inner protocol and points inner_mac_header at the innermost IP
+header:
+
+	skb_set_inner_protocol(skb, inner_isv6 ? htons(ETH_P_IPV6) :
+						 htons(ETH_P_IP));
+	...
+	skb->inner_network_header = inner_nh + skb_headroom(skb);
+	skb->inner_mac_header = inner_nh + skb_headroom(skb);
+
+Consider a guest that runs VXLAN inside Geneve with the GRO hint. It
+builds the hint from skb->inner_protocol, and VXLAN TX set that to
+ETH_P_TEB. So inner_proto_id is 0, and geneve_opt_gro_hint_off() returns
+p = ETH_P_TEB:
+
+	*type = proto_id_map[id];
+
+After the added line, the skb has inner_protocol == ETH_P_TEB, but
+inner_mac_header points at an IP header, not an Ethernet header.
+
+Suppose this nested-tunnel GSO skb is then forwarded and segmented in
+software:
+
+skb_udp_tunnel_segment()
+  protocol = skb->inner_protocol;    /* ETH_P_TEB */
+  __skb_udp_tunnel_segment()
+    mac_len = skb_inner_network_offset() == 0
+    skb_mac_gso_segment()
+      skb_network_protocol()
+        eth = (struct ethhdr *)skb->data;   /* really the IP header */
+        type = eth->h_proto;
+
+For IPv4, h_proto would be the first two bytes of the source address.
+
+Wouldn't segmentation then usually fail with -EPROTONOSUPPORT and drop the
+packet, or pick the wrong GSO handler?
+
+The same misreading could happen with hardware offload. Some drivers'
+features_check reads inner_eth_hdr(skb)->h_proto when inner_protocol is
+ETH_P_TEB.
+
+Before this patch, the ETH_P_IP or ETH_P_IPV6 value set by the source
+survived iptunnel_pull_header() on this path, and segmentation worked.
+Later in the series, iptunnel_pull_offloads() clears inner_protocol
+through skb_clear_encap(). That leaves this line as the only thing that
+sets the value on the hint path.
+
+A mismatched hint gives the same problem on the L3 side, for example an
+inner_proto_id that selects IPv4 when the inner packet is TCPV6.
+
+For DODGY skbs, should the hinted ethertype be checked against the skb's
+existing inner offsets? Or should it only be applied when GRO built the
+skb?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797024885.git.kyuwoncho18%40gmail.com
