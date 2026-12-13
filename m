@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797175078;
-	b=VQAuoIh4mKEXNgEuv/Uohxm+ISgclNNcczZzSIM8CBTxUIRFjkZaKsfOThINyboYWl0O
-	 O0jKqt5gVsGmFGSaQb8TOYYb7kgEmpBpUNOhQgS3VkjK3KUDt4bn/AlFffw/TtpiGmUmQ
-	 6XyX7j5B/UZzkTWwKgtIlFBj1xaIEJd1ZlZycVa1bWgeY7dST+TJ8ICk9A4H2R6MNnYju
-	 ow86dRkY9+VHzU7hc4qGdXsL2Idj6jNb1407e0JAwuXEzgVrJIkvjVKsGbLIDTJcht2KX
-	 j0kS+4izuC1pfrdOJ8AL1vSxncF7zACHkP9UkCsAqWaljou2ehdRQLtlhcyaCakAS1Q==
+	t=1797175085;
+	b=anjChHv1HZchLs9XgAPhjOohMyGLwL92mOmTyYt1krlBlOZa9MXtRI7upLGAJQUSSwnw
+	 ZEyw2mcUWAOeT1rdPdAIPpZI03cB5jZbeub0uLU+NLzNG+LFlOuY8FXL1eLIB8rQaavsE
+	 UcA3LXCe6qTtYZ3YnrJ4a3pVeYxOGa/5OzaI9fSJ9Ycu5H7l8vY1PzDmi3s275cLAaVSz
+	 gii4er5wOWOAnn5b9KwY3xjy0hOjf+EehD/tnyto1PnEnCNNj39Ni0hrFIHGwE6ZSi54c
+	 6VhrE1Hxfp0OSV0RlIcvqQGgogtoE6aBXG6En7vhsPAgD8OqdtTja01GD6s1Y1Gw8tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175085;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=4TXG3y9/HdGdirwqm2WHtpH+TNLVwqD0t2fQQ1BygtQ=;
-	b=axDPyDPexGMOLvrLP1KgVXvP+W07LmAkfzxNIGomGXXAdHqilbcSNanwQrv1dihiD2Zr
-	 u52lljO/o/FjBS2C10j0HF3PO1FPGnnGNI0GLqjoqPVWBopLZpCgM71oZZTGakkTUGLXi
-	 Dud/D38oWKpPLvUB47tjWqDrPk3rdewg5DTneoCkt297yT02sIppFbQ+1nk41vfJsQb7f
-	 guVJ99mnMHnKSWaz/OPXrOXJfNTNz1ODb2qOja4VFjko0EG1zIRi1hgV50fmoS/VKaEKx
-	 7Ja9b5BrYfJGi+MT5ZVtEaWs/VZAhGO2fMlEaaQLfVoh0v07o1661kUMwc5MfczgAhA==
+	bh=C/ZzHLKTghBazyiNkHXUcpSKq5xx1OFTk7AnyZcihVw=;
+	b=VDaO9O5aDV650q32vEgaG8m+RvPewdTwPQvpnbcn7PIuGzDW8OmhZGBF17DKrLoR+Dlu
+	 zhMrjAMhiLVvxCUNQJRCZwElI3EMYx66uFXP9HylzS4XLPL7efEqSjWanOVmdyENBwXKP
+	 v8uQwKVJEKy/G4J4FyBhH7YQRhSnsUsHOI5jq+r76FA71bQrLkdN49RJioC1z5tlnNQ2D
+	 wGpATmC1s1mLfwnWWgfHNpNjBUIAu2JNjabXwS+Cw7lSALvIdov1ri4hWsFbzv5xMOf8X
+	 F9CiwcOdARpyA+q8OHZPepzEagJqoO6yvhrlTtgLKKfW+XxMi/dn/TLk0PHeawv7pSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJZfDTIf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxlYJgC4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 671E8606A327;
-	Sun, 13 Dec 2026 15:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586EF606A6B4;
+	Sun, 13 Dec 2026 15:18:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJZfDTIf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B23341F00936;
-	Sun, 13 Dec 2026 15:17:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxlYJgC4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EB901F01562;
+	Sun, 13 Dec 2026 15:18:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797175078;
-	bh=4TXG3y9/HdGdirwqm2WHtpH+TNLVwqD0t2fQQ1BygtQ=;
+	s=k20260515; t=1797175085;
+	bh=C/ZzHLKTghBazyiNkHXUcpSKq5xx1OFTk7AnyZcihVw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EJZfDTIfqFVtiy7FwZCe/Kz8tjQz44URACpt8KAjzPRSGKPy8K+usOspy4hxMUh9v
-	 /N0v49AULPT8jXPWJJjutcbvtt65/XZvmcI6FOr5HX++0hEeDNxcKJtErMDaSTflOa
-	 GAG5fAJLpFLsttCOrCtj18B/Cj26/Xl9Dr0x//7XedaQRNKvyiLc+bI+azxgJuXBal
-	 +SyhHRR1Ci19aNP622QduTMDO0hbhvtfSldLa+e6OQh4Tc7ABhsJ+e2cz6wWAOzOt6
-	 l1D1ncwYrsF9WwNDSeCeZS13VEhZw+IaRw0ipCbk/YHCYoyoKcJYWGKh7prXPyhUGp
-	 J6stiTuqwCW3g==
-Subject: Re: [PATCH net v3 03/10] ice: stop the LAN Tx queues when
- ice_vsi_open() fails
+	b=CxlYJgC4B1Q9LV7aLac+yaQPV535WeqM0T0QGR4l3gg9tIukFKyECLBPJ73ZiuPZN
+	 Ob3aYY/2uqAAasbyoSvRyENWIjReysgc/WbdWPhnCJi/o4cvdvzKV3/0vt8IfU8ZD1
+	 ge/R/Cyemc5kiXf/0hiQm5WqYnwAGqBxnx3dSiDj+YOpuip2oqPXN5QNJdAh+uVAjI
+	 i65jSb1+VMEKBIX1qIbTIuqDJgUGX5nPCX+Gh4jPiW2Dx+tAOzrUyjCk1P/WmhdskJ
+	 QlqETwcZTI2gE/4UXReaQ/ACDScxd6l9dmUgXcFc8AxFLilfb/J9TncoGszi5SeMv2
+	 fwkmLkzOrMqcQ==
+Subject: Re: [PATCH net v3 09/10] ice: program multicast magic wake before
+ tearing down the main VSI
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
@@ -55,11 +55,11 @@ Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
  stephen@networkplumber.org, intel-wired-lan@lists.osuosl.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, alexander.nowlin@intel.com,
  ivecera@redhat.com, aleksandr.loktionov@intel.com
-Date: Sun, 13 Dec 2026 15:17:56 +0000
-Message-ID: <179717507627.3136.17022585698513714543@kernel.org>
-In-Reply-To: <20261209143152.1367868-4-poros@redhat.com>
-References: <20261209143152.1367868-4-poros@redhat.com>
-X-sashiko-severity: High
+Date: Sun, 13 Dec 2026 15:18:02 +0000
+Message-ID: <179717508293.3136.13109358955133917705@kernel.org>
+In-Reply-To: <20261209143152.1367868-10-poros@redhat.com>
+References: <20261209143152.1367868-10-poros@redhat.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -75,7 +75,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -83,98 +83,105 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] A failed ice_up_complete() hangs ice_vsi_open() forever, with
-  RTNL held.
+- [Medium] On bonded or teamed ice ports, the WoL setup that this patch
+  now programs early in ice_remove() can be overwritten before the PF…
 
 --
 
-ice: stop the LAN Tx queues when ice_vsi_open() fails
+ice: program multicast magic wake before tearing down the main VSI
 
-This commit stops the LAN and XDP Tx queues on the ice_vsi_open() error
-paths that run after ice_vsi_cfg_lan(). Without that, a later open fails
-when it tries to add the same queues again. The ice_up_complete() failure
-path keeps using ice_down(), then frees the IRQs and jumps past the new
-Tx stop step.
+This patch moves the ice_setup_mc_magic_wake() call in ice_remove() so it
+runs before the devlink, netdev and VSI teardown. Before the patch it ran
+after ice_deinit() had freed pf->vsi, so the Manage MAC Write command was
+never sent on shutdown with WoL enabled.
 
 > diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index e00f3fa8e88b2..3824823a499cd 100644
+> index ea2bac7df4ac7..c698d8bfa79f1 100644
 > --- a/drivers/net/ethernet/intel/ice/ice_main.c
 > +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-
-[ ... ]
-
-> @@ -7533,8 +7533,14 @@ int ice_vsi_open(struct ice_vsi *vsi)
+> @@ -5394,6 +5394,8 @@ static void ice_remove(struct pci_dev *pdev)
+>  	if (!ice_is_safe_mode(pf))
+>  		ice_remove_arfs(pf);
 >  
->  err_up_complete:
->  	ice_down(vsi);
-> +	ice_vsi_free_irq(vsi);
-> +	goto err_setup_rx;
+> +	ice_setup_mc_magic_wake(pf);
+> +
 
-[Severity: High]
+[Severity: Medium]
+
+On a bonded or teamed port, can the Manage MAC Write sent here be
+overwritten before the PF reset?
+
+At this point the netdev is still registered and ICE_DOWN is still
+clear. ICE_DOWN is only set later, in ice_deinit():
+
+ice_deinit() {
+	set_bit(ICE_SERVICE_DIS, pf->state);
+	set_bit(ICE_DOWN, pf->state);
+	...
+}
+
+If the ice netdev is a bond slave, the ice_unload() call that follows
+leads to a MAC restore:
+
+ice_unload()
+  ice_unregister_netdev()
+    unregister_netdev()
+      NETDEV_UNREGISTER
+        bond_slave_netdev_event()
+          __bond_release_one(bond_dev, slave_dev, false, true)
+            dev_set_mac_address(slave_dev, &ss, NULL)
+              ice_set_mac_address()
+
+__bond_release_one() restores the permanent MAC in every case except
+active-backup with fail_over_mac=active. netif_set_mac_address() calls
+the ndo whenever dev_addr differs from the permanent address. That is
+true for every slave except the one whose MAC the bond took, and for all
+slaves if the bond MAC was set by hand. The team driver restores the MAC
+the same way when a port is removed.
+
+ice_set_mac_address() only refuses the change when ICE_DOWN is set or a
+reset is in progress:
+
+	if (test_bit(ICE_DOWN, pf->state) ||
+	    ice_is_reset_in_progress(pf->state)) {
+		...
+		return -EBUSY;
+	}
+
+Neither is true here, so it goes on to send a second 0x0108 command. That
+command carries the permanent MAC and only UPDATE_LAA_WOL:
+
+	flags = ICE_AQC_MAN_MAC_UPDATE_LAA_WOL;
+	err = ice_aq_manage_mac_write(hw, mac, flags, NULL);
+
+This write comes after ice_setup_mc_magic_wake() and before
+ice_reset(&pf->hw, ICE_RESET_PFR) in ice_deinit_dev().
+
+The driver code doesn't show whether the firmware clears MC_MAG_EN and
+WOL_LAA_PFR_KEEP when a later write leaves them out. Either way, the WoL
+LAA ends up set back to the permanent MAC after the setup.
 
 The commit message says:
 
-  "The ice_up_complete() failure path already does it through ice_down(),
-  so let it skip the new step."
+  "Program it before the netdev and the VSIs are torn down, as it was
+  done before that commit, so the current netdev address is used again."
 
-Can this path actually get past ice_down()?
+Before 5b246e533d01, ice_remove() set ICE_DOWN before calling
+ice_setup_mc_magic_wake() and before unregistering the netdev. The MAC
+restore during unregister then failed with -EBUSY and could not overwrite
+the setup. This patch moves the call but not the ICE_DOWN ordering, and
+ice_main.c is not changed later in the series either.
 
-ice_up_complete() fails in only one place, and that is before NAPI is
-enabled:
+Should ICE_DOWN, or another flag that ice_set_mac_address() checks, be
+set before this call? Another option is to call ice_setup_mc_magic_wake()
+after ice_unregister_netdev() but before ice_decfg_netdev() and the VSI
+teardown.
 
-ice_up_complete() {
-    ...
-	err = ice_vsi_start_all_rx_rings(vsi);
-	if (err)
-		return err;
+>  	devl_lock(priv_to_devlink(pf));
+>  	ice_dealloc_all_dynamic_ports(pf);
+>  	ice_deinit_devlink(pf);
 
-	clear_bit(ICE_VSI_DOWN, vsi->state);
-	ice_napi_enable_all(vsi);
-    ...
-}
-
-ice_up_complete() is the only caller of ice_napi_enable_all(). On this
-path the q_vector NAPI instances are therefore still disabled. Their
-SCHED and NPSVC bits are still set, either by netif_napi_add() or by the
-napi_disable() from the previous close.
-
-ice_down() then calls ice_napi_disable_all(). That function calls
-napi_disable() on every q_vector that has rings and does not check
-whether NAPI was ever enabled:
-
-		if (q_vector->rx.rx_ring || q_vector->tx.tx_ring)
-			napi_disable(&q_vector->napi);
-
-napi_disable_locked() then waits here:
-
-		while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
-			usleep_range(20, 200);
-			val = READ_ONCE(n->state);
-		}
-
-Would this loop run forever when ice_pf_rxq_wait() returns -ETIMEDOUT
-during ice_vsi_start_all_rx_rings()? RTNL is held at that point, both
-from ice_open()->ice_open_internal()->ice_vsi_open() and from the reset
-rebuild path through ice_ena_vsi().
-
-If so, the new ice_vsi_free_irq() and goto err_setup_rx after ice_down()
-are never reached. The hang was already there with the old
-err_up_complete: ice_down(vsi) code. This patch, though, depends on that
-same path to clean up the Tx queues.
-
-Could this label drop ice_down() and use the explicit steps instead?
-That would mean freeing the IRQs, stopping the Tx queues and stopping
-the Rx rings directly.
-
->  err_set_qs:
->  	ice_vsi_free_irq(vsi);
-> +stop_tx:
-> +	ice_vsi_stop_lan_tx_rings(vsi, ICE_NO_RESET, 0);
-> +	if (vsi->xdp_rings)
-> +		ice_vsi_stop_xdp_tx_rings(vsi);
->  err_setup_rx:
->  	ice_vsi_free_rx_rings(vsi);
->  err_setup_tx:
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209143152.1367868-1-poros%40redhat.com
