@@ -1,63 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177715;
-	b=yIQScHmUkfuCcK/ZG/uqgp60WOUsE3Xq8YU92KOMMNid9Kfw8m0BEELjRKlRdAYJuXgA
-	 wI4MvAEXoVin+tRi/iERrhTxqF4KJ6bXKreOEkM1wR7yPQn1pAEt16H+n89FAUTGCHi8X
-	 Kj2IH1rGFbBtTTEfiqhFJMB3OFs+f9FtsqWc6kXOFu6oXHiiq3q6yqN73JisZH3z6tNM8
-	 cCqok9n2/msC2ac7Oczs38407yGecPNhmvkgaB0J18H92a+tcfwdwfOyGrqlk7i1uJoOx
-	 nqkhUwdqJSfnLgerMAfjTK2ACr9jU7fxfSiJKI1wyAQFsaofjqrY3Nq95rQmt2k2ZMg==
+	t=1797178579;
+	b=lw5Lmqp0OlpLzIAJXewc80OplImSptCT7zWkeCrI91G0bn8Xi84ekct/jJUQLfGfUgIG
+	 vOEXNA8aDi3FHB6xIM+OdH0ZpMLNr2vS24m4UIdtMrlf+kQp4AEkNL9cJ/wzBRo4hrkWK
+	 NoS26ZHOTU4ToU23MgQtTY1pmMJImUCM9MkAucitM1EW9O/t/ySCvX+xvpr2Xg0EPZprB
+	 fT6WulGLwbaK2Lcisj28UaJsxiY8M6x6u5GLmgMt04kyoGPd0u60ee3dtXe2sWuyxVCE/
+	 I4X5cKOS8bKkehqvsbQv1mPZlDo5XgnThTkdPf/WXSkScEdBo+Al2Nokr7OnGtI068Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177715;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=jQMozNy3aD4CPwX8RxMvAlwVpCBckCePzviTYYDZ3Zc=;
-	b=0GB4dZieaQYkbPhEuUwLrepqGAfGfJbpo7f79tXRR4Uhhxf9kfnL4RTMuB9CBNDAHz3c
-	 xAJf02FZmGKJp+N5c3bvOr0mW1qAnq9KoVh9cL3qJNcrTIh37hpSsj2x5M9+FKxyklFre
-	 zYa1ADJ/hToQ5WFi7tb2Kz21KRaMgLcEop8PHxWU4V1Ks9+429Im5bG8ibhAg7UsqRiTl
-	 CkS1zPSbdHvzie4gedeR2NYgmQT2fuQKZO0F3h141UbsJaTVJph/4hNx2vGEPj6Ccykoc
-	 WMbfVepSqIOQE4/Ef1pi5NLCGXXHX51xWSbrwq+HKAZT1TgJmp2FJqO7kX7G3E2/TSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178579;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QizeHDU7qiAzJ7vcT4rfkecbDLunU6K6kUETWYC6I4g=;
+	b=Zk3107pPbXAZcT3dgs3kUze4OVy0gLTcQtV4zxFux7g/IfReR8GN7JI1FvcxX791eyKX
+	 wUHw0biaZQ922s92BTU2VlrNnXeId43cwHPsSL9Uq08NkOwsCWno/An1T1VI31GdWR8sv
+	 pDSZXrcmpF7ZxGZ/GDy2j+kCzYG4yWyCMFfMeCVDR4sntiOSKFFbwGRB3HzsIDp/z3zhl
+	 ptAxS5qFZqdTid/RmLTof76qxBoUFUMNryBgW6Y6AIB68fEW/kmAYhcdStmm4rhJJ15D+
+	 CQfMWC7GTWSj2zoSs2E+PZSbnRWUAsdcSKupxOv4AwvPzn92YyWfjV8hmo18PgLPQxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ifg3L7OX;
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgqX4Jtp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBC1606A31D;
-	Sun, 13 Dec 2026 16:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A26C7606A32E;
+	Sun, 13 Dec 2026 16:16:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ifg3L7OX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AE391F01562;
-	Sun, 13 Dec 2026 16:01:53 +0000 (UTC)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgqX4Jtp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63AE51F01569;
+	Sun, 13 Dec 2026 16:16:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797177714;
-	bh=jQMozNy3aD4CPwX8RxMvAlwVpCBckCePzviTYYDZ3Zc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ifg3L7OXu38Z+PbcT4Xsg7nN5yUbMmDBHLna9XrmvMO5QHXcweGuHoNuDwA++bOm5
-	 AKkyjCTCh6jd9k5uBuSON2zk0tuRNfBp6FcCqRLwo6NdcYTVtUFmA4HcfXNyMQxdL9
-	 ub5/wmMMX1KkjkUgbRXH4OvFabS7waRk7bY5gx4tFux3R4cB0QEXUXOufb43VSOPF1
-	 qncSZgF86Ga6b4zDvmxXtkYn2hLDypfQmRg5mqh+hjbwMWytlvsWOi+93+ytW6MaHg
-	 7OUDDe+DE6w/7zH/4lvJDA76j9NXKautcG4YG60l695sh0j3JX7qyAmx6d3LNqJ+4Z
-	 N/h13bRXsNFfg==
-Subject: Re: [PATCH net v2 3/3] bnxt_en: Return XDP_TX fragments when freeing
- a TX ring
-From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, sdf@fomichev.me, ajit.khaparde@broadcom.com,
- somnath.kotur@broadcom.com, michal.swiatkowski@linux.intel.com,
- horms@kernel.org, dw@davidwei.uk
-Date: Sun, 13 Dec 2026 16:01:53 +0000
-Message-ID: <179717771312.3136.8113771795459418265@kernel.org>
-In-Reply-To: <20261210165050.3047125-4-bjorn@kernel.org>
-References: <20261210165050.3047125-4-bjorn@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797178579;
+	bh=QizeHDU7qiAzJ7vcT4rfkecbDLunU6K6kUETWYC6I4g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XgqX4Jtp7/G/zgVCCA0Hxpm+KlwaCqWsQRwzZ7/K0thfJa6CHgm0X8+UvDtK/6Jjo
+	 plurojzoWrXoB02rPjpXMy3raake7qZSKm0Wg1Ana6Z15XrT/YYs3kyeZZTeHH7Ntf
+	 9i1O3c5EbvgYd3Ko7dJy7ufjhPn0RAIMqryWNUmyU0LYKO/p/OZrt89r3krUgVQc7B
+	 261T/5AKTRufOUfMvgjOEC8Q8cSRRoSXZ5LEZX8cEwwSzmxUa19O6L7dYi+SDpDo7n
+	 wXstZuEC7Y0CUAIaYCSIq6kQK/lTqNfZD1c9oJRv3+UNAsWu7+Hzc48jnFRSWTefZN
+	 znBX09GaQIxAw==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: ZHANG Zhengyi <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
+Cc: David Laight <david.laight.linux@gmail.com>, Oleg Nesterov <oleg@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "x86@kernel.org" <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-trace-kernel@vger.kernel.org" <linux-trace-kernel@vger.kernel.org>, "bpf@vger.kernel.org" <bpf@vger.kernel.org>, "linux-kselftest@vger.kernel.org" <
+ linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
+Date: Mon, 14 Dec 2026 01:16:12 +0900
+Message-ID: <undine-1797178572571097212-cb9a69d0d3916ce4@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <OS7P286MB7762220945023E9A2207F47D98512@OS7P286MB7762.JPNP286.PROD.OUTLOOK.COM>
+References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp> <20261213102315.73cf36b3@pumpkin> <OS7P286MB7762220945023E9A2207F47D98512@OS7P286MB7762.JPNP286.PROD.OUTLOOK.COM>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,114 +59,50 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Sun, 13 Dec 2026 13:40:26 +0000, ZHANG Zhengyi <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp> wrote:
+> On 2026/12/13 7:23 PM, David Laight wrote:
+>
+> > Did you consider detecting the ENDBR when adding the uprobe itself?
+> > If there put the actual trap on the following instruction.
+> > That ought to be a lot simpler and will work if/when the kernel supports
+> > user space IBT.
+> > 
+> > I guess Fedora wants anything it builds to still work if/when the kernel
+> > supports userspace IBT.
+>
+> Thanks, that makes sense, and it is the direction I was asking about.
+> I have withdrawn this series in another reply, which may not show up
+> in this thread: please consider it dropped.
+>
+> It would need to keep reporting the original address to users of the
+> probe, cope with a second uprobe placed directly after the ENDBR, and
+> make is_uprobe_at_func_entry() treat a moved probe as a function entry,
+> since it would then see the following instruction.
+>
+> Oleg, Peter, Masami: would you take a patch along those lines? If so, I
+> may give it a try when I have time.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Yes, basically putting uprobes on ENDBR is not a good idea because ENDBR is
+for detecting illigal (maybe malformed) indirect call by #CP. If we put an
+INT3 on it, it does not work.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+It can be moved to the next instruction automatically as same as kprobes
+does. But it will change the reporting regs->ip value and need to tweak
+offset. (also there could be some corner cases, e.g. if a branch in the
+function which jumps into the next instruction of ENDBR, and what if there
+is another uprobe on that instruction.)
 
-- [Medium] The commit message and the Fixes tag describe this as a bug in
-  the TPH queue-restart path only, but the main hunk changes behaviour…
+We can just reject probing on ENDBR, and improve userspace tools to point
+it to the next instruction. That is another way. Note that the reason why
+I made kprobes to move the probe address automatically, is that the kernel
+already knows the function boundary. In uprobes, we don't know actual
+function boundary in the kernel, this means we are not sure where is the
+actual next instruction. So it seems better here to make the user-space
+analysis tools smarter.
 
---
-
-bnxt_en: Return XDP_TX fragments when freeing a TX ring
-
-With this patch, bnxt_free_one_tx_ring_skbs() returns the fragments of
-in-flight multi-buffer XDP_TX frames to the page pool of their RX ring.
-In the TPH queue restart path, the TX completion ring free and the TX
-ring walk now run in bnxt_queue_stop() after napi_disable_locked().
-Only the HWRM TX ring free stays in bnxt_tx_queue_stop().
-
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index 00a2d5b36c111..5e8ce7cffe861 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnxt *bp,
->  			continue;
->  		}
->  
-> +		/* The head of an XDP_TX frame stays on the RX ring, but its
-> +		 * fragments go back to the page pool only on completion, see
-> +		 * bnxt_tx_int_xdp()
-> +		 */
-> +		if (idx < bp->tx_nr_rings_xdp && tx_buf->action == XDP_TX) {
-> +			struct page_pool *pool = txr->bnapi->rx_ring->page_pool;
-> +
-> +			last = tx_buf->nr_frags;
-> +			tx_buf->action = 0;
-> +			for (j = 1; j <= last; j++) {
-> +				tx_buf = &txr->tx_buf_ring[(i + j) &
-> +							   bp->tx_ring_mask];
-> +				page_pool_put_full_page(pool, tx_buf->page,
-> +							false);
-> +				tx_buf->page = NULL;
-> +			}
-> +			i += last + 1;
-> +			continue;
-> +		}
-> +
-
-[Severity: Medium]
-
-The TPH queue restart path is not the only caller of
-bnxt_free_one_tx_ring_skbs(). bnxt_free_tx_skbs() also calls it:
-
-bnxt_free_skbs()
-  bnxt_free_tx_skbs()
-    bnxt_free_one_tx_ring_skbs(bp, txr, i);
-
-bnxt_free_skbs() is reached from __bnxt_close_nic(),
-bnxt_half_close_nic(), and the error paths of __bnxt_open_nic() and
-bnxt_half_open_nic(). So this branch also changes what happens on every
-ifdown, reset and ring reconfiguration. The commit message doesn't
-mention this.
-
-Doesn't the reasoning in the commit message apply to close as well?
-
-In __bnxt_close_nic(), the TX rings are freed while NAPI is still
-enabled:
-
-__bnxt_close_nic()
-  bnxt_shutdown_nic()
-    bnxt_hwrm_resource_free()
-      bnxt_hwrm_ring_free()
-        bnxt_hwrm_tx_ring_free()
-  bnxt_disable_napi()
-  ...
-  bnxt_free_skbs()
-
-Until bnxt_disable_napi() runs, NAPI can keep handling RX completions
-and XDP_TX them onto the XDP TX ring that was already freed. The XDP_TX
-path in bnxt_xdp.c has no dev_state check; only bnxt_xdp_xmit() checks
-it.
-
-Before this patch, bnxt_free_one_tx_ring_skbs() skipped entries left
-with action == XDP_TX, because skb/xdpf is NULL for them.
-
-This gap looks like it goes back to a7559bc8c17c ("bnxt: support
-transmit and free of aggregation buffers"). At that commit,
-bnxt_free_tx_skbs() already handled only XDP_REDIRECT frames and skbs.
-
-The tag here is:
-
-    Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
-
-That commit only added the TX ring free to queue stop. With this tag,
-would stable trees from 5.19 through 6.13 miss the helper change that
-covers the close and reset path?
-
-Could the commit message describe the effect on close and reset? Should
-a Fixes: a7559bc8c17c tag be added, or the message explain why close is
-not affected?
-
-[ ... ]
-
+Thank you,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210165050.3047125-1-bjorn%40kernel.org
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
