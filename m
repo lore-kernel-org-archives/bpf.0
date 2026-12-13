@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797126875;
-	b=mg0ypINO/L2B8wYifBeey3nJA7523gTmp6cGLuAax4kvSmA23cDV72NAXeV2eGPKg3z9
-	 wLp2/lEtWIdZE4ICavZlV0Hn+KRplSQZUny0ULAxQUR3wjhF1m7WazjwBGRehId0OvDIG
-	 ct3mJeNHFJ6xRBe2hNcrGD7CANEAN06bMMpU3ojGIOdpiSlha7p0vSggu21LlQsHPbkkU
-	 6QqUlkCb9UN2f689G92rjGT34QOvCujZfNJ+WArZw7sKnkNSu8Kty6ZGUSmSsFYb3XAH+
-	 pYWnHx99FRTeYIkrWGM3hwwGQcpZHLMO13A0eWTO1U6GCSE+DXCGOKOhwkyZ+3IuUYw==
+	t=1797128097;
+	b=RLkQYmz8kQb1t7HVP1O6UBY1ybTzZ+7YzQXHQbl6kxLFCNGZTECmxgGGkK+gwNirUV/2
+	 vA7JmkST9+rFN6smXBBQrqFj3Qy+7ZAUjSD/Ld61hywx2/7ZtcTeclYK6PMXZqHofTjZY
+	 /TcDTLJie/JWGnK49J0tGFBTSEqEzoNaNNqKRB7chY++cEoUMVrYBc2sRBLbV/OPnsO7s
+	 lI/2DVfDYlnXKGkYaqbm0Wtz1FHY72DOVwymo9h1gQ+COMZaKSF+7Y7v79Zro7eJ3eCF5
+	 oIPEwWM8HMU7sXK9Qo7Pt2dPIDvgzIi/R9U6RzfpdIhwhmqzNP8TDcGXBfqYnzt5WTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797126875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797128097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=BbyOzSrwYICJFCKbA3R8e5bgbj2MrY9tTKuqnSn/a3M=;
-	b=FrYmkDY7wK3895VBmW5tXyBx9wyzHtYoH9/9jLddrYeNkkjVwj1/wtqP4gGpshAT70zb
-	 wkoDpwfNYmjCw/zE+oxjTG+kZInDFHyr+3RHvdAEpCgOYR6c7Nw49pJtevOEzfz4dRPG7
-	 bRR5x4q3p7BicmrD9fXay53Gb+8ER3DSncSWATwhFC2cOWMEDRGJEKi9xjLKzJ3Qr+Cm2
-	 gwFJ8COe8wyiz5FdHeAmcdAEyYXcNHcmLxW1JWlIU7DYxc/AJrxrIvbfKAA1WR/IVqkz5
-	 e5UuxPz8S7S/2jTZJ2ciqyMJVIzRXKpMP2YGPme9wsF6OIcwTi8g3Y2GCQOsDJPQ8ug==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=s4bOwRl/s4KPnG22RUvvynrCledqpkPVqhwR64l5cfI=;
+	b=gS2/4H8rHJZMtuH2utDLPSxJF2lpEBgP7uBAWIRb1c1aIF69rVCAAobl1e1TeoeNR6Sw
+	 WmgxQzskEjMZ5w/VhqT8Xv3P8zFSM1xkOzmc8Qeed9scYwQrW56rLTQlJ3SpFGlbcrrlO
+	 GL0UjkefLUwxnCpSQ8UHh5bAra5O5xZS5fmA8N8Bd3VckdhBcz1D5fV4OdwKA7E6A1ZjP
+	 8XSUgtrpdG90V4pKgOsshzJ9zrWbxBWVEKAZuf6ljQYFvedYLA2uX00nvbvUh/idI+huq
+	 R4xqM/hbMIkWqr102rdYGvRIudJv98av6wmu/9Bqz0sqKuLLKPfvKaneq4yI2h0AAKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahU6SkyX;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ggcuJZZY;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3483606A33E
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 01:54:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3483606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7337D606A327
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 02:14:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7337D606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahU6SkyX
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f49818eafcso7063345ad.0
-        for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 17:54:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ggcuJZZY
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so68151a12.1
+        for <bpf@vger.kernel.org>; Sat, 12 Dec 2026 18:14:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797126874; x=1797731674; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BbyOzSrwYICJFCKbA3R8e5bgbj2MrY9tTKuqnSn/a3M=;
-        b=ahU6SkyX9MEMVveRSa0JZ34N5z7yPN5rnTTEJEnY0Mwv/CdEtOPJx3HHuHTt/PkBs9
-         isrPFPdD9YHLrqYmzcS6/nwPjxhmaLq+3pVOZlXv0jiNduw7EeOXKuFwoaRD1K008Frf
-         rtYG4ftn41Xwfw1VI0LuTzJrdroXXMpB2gZwjsbdb+a5bG3fxGf8YaR3xpxfzZQGHfaJ
-         PiEdlIBbAP6G3nHQPjiXQhTGZYaJMRj6jygAOFf/Yrzh4c1b0zkELCdANQ6iync1tAxh
-         8J0xWHtdn4XDMcMf0sr006eiO4i3EOKHPoOKYHnIQI33Ie7AGgg4fWon3b7XNrS+rWwD
-         zbKg==
+        d=gmail.com; s=20260707; t=1797128097; x=1797732897; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=s4bOwRl/s4KPnG22RUvvynrCledqpkPVqhwR64l5cfI=;
+        b=ggcuJZZY4LhKksvxRyXkUu079sTzxJx4wDkUwFojVRiudFtc9ssB2x71h29H1EArmz
+         FM8tC8YSyLockT4sOxsuU7+qYWxe5FkknMNYhacHGBZNxrCKqrQdaRfLrfMiGp19roX9
+         N7CLf1CN9ZhPUt1KLmH3X7OUAaJ1Dua47mrtJm6ceEJzVN/mabfRCmWUNzItXC6XBkJM
+         S/5QC2GATs6nx/EzBuzTRnMbUNz+PUj9+y4jpZsvAy4PDUyB663W6x7W3XEqNDDe4151
+         Xr9i5vamZ8EJxN5cO34ydhTtZmkfyZt+ba8d3LUe+vCS+na2BVFn1eqfFSKyeVAUil64
+         bKLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797126874; x=1797731674;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1797128097; x=1797732897;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BbyOzSrwYICJFCKbA3R8e5bgbj2MrY9tTKuqnSn/a3M=;
-        b=qqZeScunQrDeAHWHnkq/83HnMGuevR8hX8MEExrMOHgEC2QI9pCnFpzah6q5UrjpzN
-         T+jOjgXK3ZTsdZDSQ/zV7Wre3QIEOGpIEClhBOidUIv/SUolZyiBzuWTo4AIvjaUYPLd
-         gW9VEuasRpNSH19vhZotRTVSJmsXC+kE5EVcdJAWrxLST2UY3WO90CNRhXsFDCJp9mOp
-         WdqKVqPpq1qrT7fkP18U4vos5ziclL7xU0p5UxxMtxBsCcIaU+YZI3DfbyKaPWtKZ9dL
-         90gnnIpMdPSrigpsR3OIPaxQe/ZPQ6/CwN6QzixlpJhsC83t+RnQbzukWuZOrMFdYsBC
-         DfKg==
-X-Forwarded-Encrypted: i=1; AL+hErEGHtF7vAo1iW5iSquayvmP5D9SBHIszfbN7IlqpPfwiaAuFo6Mz0xacOFnWlLqBmjtGho=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7JaYU6XbtvOa984kO8bXFadZB3oCohHT12k2wrXVWF2rRzJnE
-	u9J5E8QWbopClgUTz7oZwMmLbysQSjLsBDt7rb4fQ3h3vLxm0/3bMW6E
-X-Gm-Gg: AZFdTZflSkPWRt9ytCTLXEAJFjzYT6kpGcrffuHpAOote93y+ij3797Y8S3CLr+SNhG
-	lfD2bp0uqyMj8msop0OYHvyW1cxO1Dhfrduid7VaptxHYyw809ZRIDtFdfRGuP3cZP3r7eb2512
-	9pTyetZX5itWekGU+33wQA2joCmEz1ipbt0gTR4P1TDP/jWjsOZk8LBg2qadkwFNRIsbqTyAMDd
-	lnGBf5RHdCleItbxT0hfcapEjvw8/LNLIuS1YlahJK4dqygxO3/tzkaGZB8FzthahZQpeGvMe0k
-	mwIoT39A67Fh+j8aKyZ+tXkaxrLimqAtIREvNNAj4gMZmuRs7Z/DVmn61qb1zzFxyJhPiHqXGer
-	q340NpSjPd2NUhVqJ8aKFzxiEEzCEMvte5hVm1yvkqYwAC//5VEYG2HzVmGklaDSUHUzAh1NI/5
-	5ne2zYiS7Zz/qw+Vn9zmH7qjcVIXlYGzkxciSnSbzEEz1mba5g089LwApIcvP0ichX+A5KAxudQ
-	dVwO2z1ehnaBIqjCXMuiwVpydyEldo8ViN9pd+SG+zy/7l3uTFdvwAuLF0mpHCYBKYoLtlFQB9G
-	HpdPhjIJPX6VwPYcP1fw9niXhQ+RrWgPtBNXQECTQLh+9O9sXW8v1aG+3MsbTVSpAUY2KsNsQJ9
-	SClawkSg7p39C15K/UjnRTIksUzWutYWWBQ==
-X-Received: by 2002:a17:90b:3f10:b0:3b3:bb55:d9c with SMTP id 98e67ed59e1d1-3b8e9d2c08emr1854160a91.2.1797126874104;
-        Sat, 12 Dec 2026 17:54:34 -0800 (PST)
+        bh=s4bOwRl/s4KPnG22RUvvynrCledqpkPVqhwR64l5cfI=;
+        b=FJ0Ww8sDVlj2u7hjkhNdk55ASC3cRL4ZrAiq0p9gV4GGFZ1O3PeL4kQu74jZ6yLAkt
+         Ro0R556mT9Rpci9t9J6a4Trkzqo3CnHghdU/XcvXBDJHJjd0A0hQ7vO8fj9zv0JRCEAI
+         TpVrnkm1sJUBxn+77PlBigwo2v8OnQzwzDGWOL7R9tJCUiJaBzyAD7TwA3S5qj6orYfI
+         YK+rWk2cFpnG71KFqKjhinAnpLmxY2A2YRXjX/7hHPJBPQtPGpI6CuoY2abCMMTaPwNY
+         kjAC5Wgl9lc0TRcPr6JTLup+llZyBFXSwA0LCNxQoCXfh5bQGExJRcSzCm7vUhoOVQGK
+         HWhg==
+X-Gm-Message-State: APuU4Z+sWISK/XDog9xzehwVVR0aIM6GlASscFBoYo6W7FQ4CMtUJJ8U
+	sJ4O75rYQszMKuKIHNhXW8Ju61QodRFZtbzkDkR0scHHiIxBtAOBvGmA
+X-Gm-Gg: AZFdTZdUVT5Z5nGKmBTBcgkxsVx2Pi/Mr6fOWHuI8yXyvWOKJ1RgD9qh8FMF9ltq+/V
+	/dl/6gwa52+ud3bccgFgPrXRTgNUM70lf7GHBsafifYW1VQ2dC7ochiuN1uXTk/yJdZshbPsVXv
+	LaqwzVQRJmaUpGauo2nGxvL2rXluYAXRQIoeYnqgOQgjrT7u+oDkMUYoi1O4aMn+agLzetGCZSr
+	IqbnBoGaPDdjzVZ0vSrK4NOuAfm+dscDolwRe0xMfPBLyUG7ykVklCkyLD4MlCXYhy3JILQfuOr
+	6RJtHUsbDS4NNB3BG772aJJiNovctO2PD7/IFIZUzA9ys9kIfAktk5tXwtDBNQK3/DNgXRJBbMZ
+	GlcnRT4lMmLn8Zm+PyOxrcjoKp+T+xEVy1pBL5lKhpePXiWlgQRQGbEm9gdrqkQeUkNCGHfHgPe
+	G1bkCMjhrcaeZxRGtcuOrL+74Iw7pTrTrH/sLz+IvlIFdokjd5joH4630vPSwcdx6ULMvVHZK0y
+	Ncuuejq7tdbzBB3WUm8QVNLedtZeKdjn6Runrks5NXNt/7nEGcoCIw3wVITrFP2Xw+t+CuezG5X
+	sWCOZbeRiCYooCju5Ztjilzpa0+D5Js/nZa7sXWMBXX8sW/6F/mygL13ovFlFStwqxP3HwJdsnB
+	qrvgrWi4Yt21wcMsW/8K3iE3ztMuklQrnaYQ=
+X-Received: by 2002:a05:6a20:244a:b0:3fa:2a08:8fb3 with SMTP id adf61e73a8af0-42340b2aademr1841712637.17.1797128096526;
+        Sat, 12 Dec 2026 18:14:56 -0800 (PST)
 Received: from localhost ([153.61.198.250])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4897a2sm9833947a91.7.2026.12.12.17.54.33
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbb6e8fasm239380a12.1.2026.12.12.18.14.55
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 17:54:33 -0800 (PST)
+        Sat, 12 Dec 2026 18:14:56 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 01:54:33 +0000
-Message-Id: <DNJ8B44JLISI.1RNTU4W4IHU2K@gmail.com>
-To: "Andrew Lunn" <andrew@lunn.ch>
-Cc: "Alice Mikityanska" <alice.kernel@fastmail.im>, <bpf@vger.kernel.org>,
- "Tariq Toukan" <tariqt@nvidia.com>, "Gal Pressman" <gal@nvidia.com>,
- <dtatulea@nvidia.com>, <noren@nvidia.com>, <netdev@vger.kernel.org>,
+Date: Sun, 13 Dec 2026 02:14:55 +0000
+Message-Id: <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
+Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
  <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
- <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>, "Jakub
- Kicinski" <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
- "Saeed Mahameed" <saeedm@nvidia.com>, <leonro@nvidia.com>, "Mark Bloch"
+ <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>,
+ <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
+ <saeedm@nvidia.com>, <leonro@nvidia.com>, <tariqt@nvidia.com>,
  <mbloch@nvidia.com>
-Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
+Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
 From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <13fa3c06-bc3e-4f40-a228-63e0017bb8c5@lunn.ch>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <20261207205900.4033348-12-alexei.starovoitov@gmail.com> <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com> <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com> <36dd9228-a594-4f16-b5a3-486e84bcedfb@lunn.ch> <DNIE37UTIXRU.2AZ8VFTA3M6F9@gmail.com> <13fa3c06-bc3e-4f40-a228-63e0017bb8c5@lunn.ch>
+To: "Andrew Lunn" <andrew@lunn.ch>
+In-Reply-To: <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch> <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com> <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -107,33 +104,78 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Sat, Dec 12, 2026 at 08:45 AM Andrew Lunn <andrew@lunn.ch> wrote:
-> Which is an interesting area to explore. Are you trading one set of
-> bugs for another, or are there less bugs overall? From the users
-> perspective, the kernel cancelling a bpf_nic op is a bug, even if it
-> does not cause a crash. The MAC stops working.
+On Sat, Dec 12, 2026 at 08:36 AM Andrew Lunn <andrew@lunn.ch> wrote:
+> Without statistics about the bugs, you cannot say you are addressing
+> the problem areas. I also don't have statistics, but i do review a
+> number of bug fixes, and my gut tells me, they are not in the packet
+> path, but everything else.
 
-MAC stops working _for_a_second_, the hosts stays up and TCP conncetions
-surive. That's a big difference.
-If the bug fires after every restart then yeah,
-the MAC is down until a fixed driver is loaded.
-A driver in bpf_nic doesn't mean that you can be sloppy in writing drivers.
-It prevents attacks on the drivers that developers didn't think about.
+ok. I crunched the numbers.
+You're correct, that 1/6 bugs in the packet path,
+and the largest group is setup and teardown.
 
-> You will need a fuller coverage of the API calls in the MAC driver
-> before you can answer that, one that allows you to reconfigure the
-> rings, change the MTU, etc, which then gets you into the territory
-> where you can see an ENOMEM and need to do a role back.
+The point is that bpf_nic covers that too!
 
-MTU change is already there. It doesn't reallocate anything,
-since rx buffers fit max_mtu.
+A rough split of the same two years, with lockups counted as crashes:
 
-Ring resize is not in this series to make things minimal as I explained
-in the previous email, but since you brought up it again...
-I found an example to what I was saying earlier: "It's hard to test"....
-i40e allocates the new rings first, as netdev driver philosophy demands...
-year for nine years its ENOMEM rollback could free the live tx rings and
-panic the kernel. 
-Commit 4957f668681a fixed that last month.
-And i40e as bpf_nic would have prevented the crash. See?
+  area                                 fixes  crashes  in this series
+  -----------------------------------  -----  -------  ----------------
+  probe, open, close, reset, firmware   ~730     ~145  in bpf_nic
+  tc, switchdev, IPsec, SR-IOV          ~490     ~100  not yet
+  packet path, XDP                      ~350      ~60  bpf_nic except XDP
+  ethtool, statistics, debugfs          ~190      ~40  not yet, prototype ready
+  PTP                                   ~170      ~30  no plans
+  link, PHY, pause                      ~140      ~10  no plans
+
+Obviously bpf_nic by itself cannot prevent logic bugs.
+rust-bpf with Verus might be able to.
+As I said earlier I'm going to implement drivers with rust-bpf
+keeping bpf_nic shim in C as you see it in this set.
+Then Verus is a trivial step on top.
+And it will reduce logic bugs a lot.
+
+> I do expect phylink to stay in C, but can you provide a good interface
+> to it which reduces the number of bugs in the glue code?
+
+I think so, but I'm not an expert in that area and I would need help.
+We'll iterate on the design together. What gives me confidence is that existing
+layering is clean.
+Long ago when we introduced bpf struct-ops for the first time we did
+it for TCP congestion control. Why? Because it had clean layering and
+established api. bpf_tcp_cc just plugged in.
+sched_ext was much harder to do, since layering wasn't well established
+and kernel resisted pluggable schedulers.
+Here the NIC driver API is rock solid and was there for 20 years or so.
+So bpf_nic wasn't hard to do at all. The struct_ops API is no brainer imo.
+What I know about phy fits this model. Adding phy struct-ops should be
+straight forward too for a person who understand 80% phylink API and 20% of bpf.
+
+> What about the NIC statistics via ethtool? Are there bugs in that
+> code? Can your solution avoid them? And the other ethtool calls.
+
+Ok. I did the digging. Few examples:
+mlx5 (9a24799e219b), iavf (fecacfc95f19) and macb (72d96e4e24bb)
+crash the kernel while dealing with stats.
+The last 2 wrote past the end of the ethtool -S buffer.
+
+Once I add struct_ops for ethtool in bpf_nic the driver won't
+be able to crrash.
+
+> No, ksetting_set, set_pauseparam. The MAC driver needs to implement
+> these cases. And in general, those MAC which use firmware are more
+> likely to get it wrong than those which have Linux driving the
+> hardware.
+
+I see where you're going. Right, bpf_nic doesn't catch these bugs.
+With firmware, a bpf_nic driver can get them wrong just like C driver.
+
+> Also, most MACs don't actually use firmware to drive the hardware,
+> Linux does. You happened to pick two which do, but that is not a
+> representative set. Maybe get a LAN78xxx based USB-Ethernet dongle,
+> and something using stmmac. That will give you a wider range of
+
+Agree that the set is narrow. The goal is to improve security
+of NICs that are facing the internet or facing the untrusted workloads.
+bpf_nic may or may nor help security of usb-ethernet things.
+I didn't investigate.
 
