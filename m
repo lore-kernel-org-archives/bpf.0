@@ -1,45 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203605;
-	b=wzK8s0y0O69GD5v2h/S7i2A4lVeVjmtdGof1yXMcmQkhxNGmT3agOU1g6Uu4lbIMsik/
-	 YDYpZ+YX1k6N/vomBVPxLZfr99vRqFVmmmRjdTgeriIlWWuqrvRD38EF60MbcEhkyynh3
-	 p3huemmB/jQn1C0GOs4WBlqUTxjqZ9AUMMk8jGYt8nQpqPU9iSha44wG/ob925MzI7+sb
-	 gDEuAijS7QJIOlrylySzx6G7OXzPluZFab+W480JQwW46PFQAlD/mlDTofI48Fxit4odn
-	 jIguAwn4qEIZTupz1bZaOZ+AfrBiz2IBHIITEvjlQSr/XaKt7BicULR6A0wYSEWZ/CA==
+	t=1797203820;
+	b=haGd6O3JYO+yCfgmQJFOCCWrZVEOTXBvMCbC/gnjUXAa1zI4eLGTgpF2/C3rSJ3QFvzJ
+	 V1ZJL8eGaiMx6rSGpaLsZL9re2EET0jOLxA5xdhwE1o4MksVNmzz18VKUs3yLQg6Xt0yT
+	 h/BYhXlZIdD1qTZCgwtZL62pymmdvL4dsYy1X6Q9e8y/aSYEGKwURTtDgD3um12RPIpOF
+	 zBl+8WoAqdVee0MqwAb35tp9Ytxc68gXAsliAPOQHbsYuPpKg/WGLou6UjSCofxtFI+yb
+	 LuEfjnkQldtDKR00eNDMqgoi94ZCYc6z1YZlFkwMlLB9PO0rnANWzT1QkRSbTtJD0/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203605;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=RbS9YZff+JK877KL4V0i98s5jGWxKh405Cy8M3dBh2Q=;
-	b=zdSHSVk2uDyUbivY04qjSGbD0TbdfwSvjy1k0Xfh/mX/HDKKnz8/YKQ9njzZGcjPeeJO
-	 0+SEec3EIZNf9B5EBJcG3hmbGejyC/POBAx5bB6oYmldYkJNzb+nShYlu+wKPReezgPx6
-	 z/+jXwMmenlQ4baDX9pnuS8UnbYXhby9gfaSTsfGhezOa2lL5jWSGKgeXPheAn8Caf+wb
-	 qcOCDofMg9W93CLdfeeQvjM2vPRCM/XNTBk3v34kYKZdQUtOd7R7bJVCkMg/05NyUcTn3
-	 lm38ZNVtYTEzou0LGN+MdxTVn9ydILfPPU00kXzaqIIoafgc4nipapeCSBS47mH1yLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203820;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6Veu4iMJciHRfMY7aU+cjvsi+68QBFCLbrMLAM2NlkQ=;
+	b=W0h1PeVo3BT4+5nGy8zD650nXezB52ky2bAKX7FOnEAdUPOdX+hQMsaFSM8iqonTGLnE
+	 /+mgqsErffV4k11nXEHHVoBH+ZcTBPnzmv1GAM7BgXWDUux+mTx2a9qJE4CC1TidPm6FN
+	 3Dxskyjt69DO0luNidUcsWkEZsFWtLGHo6J8ANLQIQYPe4U0NTzdfwOknc/QjcFfZ5M1+
+	 pXHAN8Veun00WF8MCk92/Cu2/ILx/metufPuxqd8AKDa1+OVRKSDTqFbvjIZO1WMSTxw6
+	 BfUUUTV27pwnZKkIGBn3v42dPJqq934Y13ws+XdGNwqj+vYAvXAqwLAx8KDGvw1utww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRvkJPnX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhItJZzH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86B4606A31D
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 23:13:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C02606A31D
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 23:16:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRvkJPnX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65D441F01562;
-	Sun, 13 Dec 2026 23:13:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhItJZzH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D79D1F00936;
+	Sun, 13 Dec 2026 23:16:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797203604;
-	bh=RbS9YZff+JK877KL4V0i98s5jGWxKh405Cy8M3dBh2Q=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=CRvkJPnXq8tz1DyO98Vs7xF2Iqfz+A6Mf5vRs6q0oLzXTr9BUiW1JZkrAfLOi95G1
-	 3N6quwETrfPKnT5gDu8EZXhZR5EFvosML5YjDS7c05n5+S6Hq58/V09SrlcLss5q4o
-	 jdgtPP75aKjfGpbs5pkwAhUjP9lDehSZ1sIoE+X1nWd0XCZPVvb1naRI+3RrWl2Fjl
-	 HDFhaHFFhhMxVkxTngsV5iHDxL7cYLfqXsnJBxtZ8QpWCCng+gz7cq0988j1cpuike
-	 /2C+E3WdsV/CUMJnIIDzWBOoCVrPLIwzd71KNVhyvZ0myD5NDsUiHUDUf2DCT2FOLB
-	 FnlLRLVBM59rg==
-Content-Type: multipart/mixed; boundary="===============5946321241874991350=="
+	s=k20260515; t=1797203819;
+	bh=6Veu4iMJciHRfMY7aU+cjvsi+68QBFCLbrMLAM2NlkQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QhItJZzHqG8OIrDZIRfY1Vm6Simh2+w7Lz1ec0lLk3b2/vRHHEP/vdf7AQnEwBq25
+	 oO+NIUZYyZW4vSmFc2EVLa9q5ip4+/WZYjsi+uUKEuctF15vflIWl5J8TCNdBqS1rz
+	 DEQyLhEaVNEkipwDX8xNtopWd3DPzDpnCmfthtBtH5PJM0HiilooSxpu4rLm8gdPQQ
+	 TG73KW3jycAxk7rlDLIYsMnoYxHzEjxhQJpjl0nUhxKEeWo2XOQg75WhCFwdYuGeMG
+	 f/VnDzgyNQg9POFxzZNuhL2g3HVx94PXbyNzDuXN5EKULbHxDRrOjMgYvfCNkxb9Ms
+	 myHG61rdcZ2vw==
+Message-ID: <sashiko-outbox-267426@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/4] kasan: support shared vmalloc shadow pages
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Enzo Venturi" <rx@enzoventuri.com>, "Andrey Ryabinin" <ryabinin.a.a@gmail.com>, "Alexander
+ Potapenko" <glider@google.com>, "Andrey Konovalov" <andreyknvl@gmail.com>, "Dmitry
+ Vyukov" <dvyukov@google.com>, "Vincenzo Frascino" <vincenzo.frascino@arm.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Jonathan Corbet" <corbet@lwn.net>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Alexei
+ Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
+ Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
+ Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Shuah Khan" <shuah@kernel.org>
+Cc: kasan-dev@googlegroups.com, linux-mm@kvack.org, bpf@vger.kernel.org
+In-Reply-To: <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
+References: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
+ <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,100 +70,98 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <d2c7ce4b8cf3c8138abf4b72c73825954bd486154856701725c28a48bd9a3b82@mail.kernel.org>
-In-Reply-To: <20261213223126.3689016-18-alexei.starovoitov@gmail.com>
-References: <20261213223126.3689016-18-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 17/22] resolve_btfids: Untag functions that are not expected to fail
-From: bot+bpf-ci@kernel.org
-To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
-Cc: daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,a.s.protopopov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 13 Dec 2026 23:13:23 +0000 (UTC)
+Date: Sun, 13 Dec 2026 23:16:57 +0000
 
---===============5946321241874991350==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] kasan: over-broad TLB flush in
+  kasan_reap_stale_vmalloc_shadow()
+- [Medium] kasan: unchunked PTE walks without cond_resched() in shared
+  vmalloc shadow
+--
 
-> resolve_btfids: Untag functions that are not expected to fail
+commit 808c276c4f565b54caa2c5bb6a212ae0aa3608ec
+Author: Enzo Venturi <rx@enzoventuri.com>
 
-TL;DR: The zero-return walk in resolve_btfids may wrongly stop at a join, so a
-callee whose WARN() can fire on return 0 could be untagged, losing fmod_ret
-coverage, possibly varying by compiler.
+kasan: support shared vmalloc shadow pages
 
-> diff --git a/tools/bpf/resolve_btfids/text_retval.c b/tools/bpf/resolve_btfids/text_retval.c
-> --- a/tools/bpf/resolve_btfids/text_retval.c
-> +++ b/tools/bpf/resolve_btfids/text_retval.c
+This commit adds Generic KASAN helpers to back the shadow-page-aligned
+interior of a sparse vmalloc reservation with a single reference-counted
+shadow page mapped read-only across its interior shadow PTEs.
+
+> diff --git a/mm/kasan/shadow.c b/mm/kasan/shadow.c
+> index d286e0a045437..d2781e5405913 100644
+> --- a/mm/kasan/shadow.c
+> +++ b/mm/kasan/shadow.c
 
 [ ... ]
 
-> @@ -143,6 +160,15 @@ int text_flow_track_retval(const struct text_flow *flow, u32 call_idx, struct te
->  	for (i = 0; i < flow->arch->nr_args; i++)
->  		w.arg_regs |= BIT(flow->arch->args[i]);
->  	walk_path(&w, text_flow_fallthrough(flow, call_idx), s);
-> +	if (w.trap_idx) {
-> +		struct text_retval_use unused = {};
+> +static void kasan_reap_stale_vmalloc_shadow(unsigned long shadow_start,
+> +					    unsigned long shadow_end)
+> +{
+> +	struct vmalloc_reap_data reap =3D {
+> +		.pages =3D LIST_HEAD_INIT(reap.pages),
+> +	};
+> +	struct page *page, *next;
 > +
-> +		w.use = &unused;
-> +		s.retval_regs |= RETVAL_ZERO;
-> +		memset(w.visited, 0, flow->nr_insns * sizeof(*w.visited));
-> +		walk_path(&w, text_flow_fallthrough(flow, call_idx), s);
-> +		use->trap_on_error = !w.visited[w.trap_idx].retval_regs;
-> +	}
->  	free(w.visited);
->  	return 0;
->  }
+> +	apply_to_existing_page_range(&init_mm, shadow_start,
+> +				     shadow_end - shadow_start,
+> +				     kasan_depopulate_vmalloc_pte, &reap);
+> +	if (!reap.cleared)
+> +		return;
+> +
+> +	flush_tlb_kernel_range(shadow_start, shadow_end);
 
-The second walk is meant to answer whether the trap can be reached when the
-callee returns 0, but it reuses merge_state(), which is the right join for
-the error walk and not for this question:
+[Severity: Medium]
+Should this flush only the reaped shadow PTEs rather than the entire
+[shadow_start, shadow_end) range?
 
-    bool changed = s->retval_regs & ~visited->retval_regs ||
-                   s->flags & ~visited->flags ||
-                   s->err_branch > visited->err_branch;
+When a large sparse reservation such as a 4 GiB BPF arena reuses vmalloc
+space from an unaligned allocation, kasan_release_vmalloc_node() leaves
+boundary shadow PTEs mapped.
 
-In the zero walk, eval_cmp() treats every register in retval_regs as
-holding exactly 0 and drops the branch that 0 cannot take.  A path that
-reaches an instruction with fewer zero registers is less constrained, but
-merge_state() sees it as already covered and stops it.  walk_path() also
-explores the taken target first, so which path survives depends on block
-layout.
+Reaping even one stale PTE then passes the full interior to
+flush_tlb_kernel_range(), exceeding the single-page flush ceiling on x86
+(33 pages) and arm64 and escalating to a full-system TLB flush.
 
-Can this untag a callee whose WARN() does fire when it returns 0?
-Consider a void caller:
+Tracking the cleared bounds, or flushing individual reaped pages when few
+PTEs are cleared, would avoid the shootdown.
 
-    err = f(obj);
-    if (!err && obj->flag)
-        err = g(obj);
-    WARN_ON(err && obj->busy);
-    obj->value = err;
+[ ... ]
 
-Suppose the compiler emits "je .Lj" for !flag.  The zero walk first
-reaches .Lj with {eax/ebp, RETVAL_ZERO}, where the test sees 0 and skips
-the WARN.  The second path goes through "call g", which clobbers the
-register, and arrives at .Lj with only {RETVAL_ZERO}.  Its flags
-(FLAGS_UNKNOWN) and err_branch (false) match the first path, so
-merge_state() returns false and the walk stops.  The ud2 is never reached,
-w.visited[w.trap_idx].retval_regs stays 0, and trap_on_error is set.
+> +	kasan_reap_stale_vmalloc_shadow(sh_shared_start, sh_shared_end);
+> +
+> +	data.page =3D page;
+> +	data.pte =3D pte_wrprotect(pfn_pte(page_to_pfn(page), PAGE_KERNEL));
+> +	data.mapped_end =3D sh_shared_start;
+> +
+> +	flags =3D memalloc_apply_gfp_scope(gfp_mask);
+> +	ret =3D apply_to_page_range(&init_mm, sh_shared_start,
+> +				  sh_shared_end - sh_shared_start,
+> +				  kasan_populate_vmalloc_shared_pte, &data);
 
-apply_heuristics() then prunes f() with reason "trap_on_error", yet the
-WARN fires when f() returns 0, flag is set, g() fails and busy is set.
-That is the case the commit message says keeps the tag:
+[Severity: Medium]
+Can these unchunked walks over [sh_shared_start, sh_shared_end) cause
+scheduling latency spikes or softlockups under PREEMPT_NONE and
+PREEMPT_VOLUNTARY?
 
-    the WARN() can also fire when f() returns 0  ->  keep the tag
+Unlike __kasan_populate_vmalloc_do(), which processes 512-page batches with
+might_alloc() between them, kasan_reap_stale_vmalloc_shadow(), this
+apply_to_page_range() call, and the error rollback walk the full interior
+without a cond_resched().
 
-TEXT_SELECT looks to have the same problem, since dst stays in
-retval_regs when only one input holds 0 and eval_cmp() then treats it as
-definitely 0.
+When PTE tables already exist in init_mm from earlier vmalloc ranges,
+pte_alloc_kernel_track() skips __pte_alloc_kernel(), removing even
+incidental might_alloc() preemption points.
 
-The effect is only extra untagging, so fmod_ret coverage is lost, but the
-result can differ between compilers for the same source.  Would tracking
-which registers must hold 0 (an intersection at joins), or not cutting a
-path whose register set shrank, match the stated rule better?
+For a 4 GiB BPF arena in arena_map_alloc(), the CPU runs 131,072 PTE checks
+and then 131,072 try_get_page() and init_mm.page_table_lock acquisitions
+without yielding, risking RCU stalls or softlockups.
 
+Chunking these walks and calling cond_resched() between chunks when
+gfpflags_allow_blocking(gfp_mask) is true would bound the non-preemptible
+window.
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49174511310
---===============5946321241874991350==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-kasan-spar=
+se-shadow-v1-0-9d0de5194925@enzoventuri.com?part=3D1
