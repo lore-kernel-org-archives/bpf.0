@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797128977;
-	b=Wy0Ojj64gt7SA4DN0GxDy9lWS91v7eTTG0rC1ZvmfO4ljMxI/upUR7H9g1gvJ5dB2CMm
-	 WM3EEPq55rkYyd3N3R4R4xHAiwYyf3zNtgzFBWgNbbhqWWt27TeHjVWxV+6kRNsDuOp/z
-	 kG1i0G+nSVH9YOJPKk2dcpU7u8N59U5dBoZxfZB1gg88ZAWxaAQa+HIrQzTkqfFCiPWUM
-	 5lLNN0Bonu7PkcuMdkVvNQ13Cpsn3/62Fw2dZkUM5Ue3OG41nXNXeEPXDgeN1kOW+m8+O
-	 Pur652zamZo1KTo6hRZOxbwlZlJggt5Smuihf6tfqaDQmH3kMEzDMv5NX8R0swVR2NQ==
+	b=Pl0DIjpHknIZEpm7GE3xDLnmkXxYoYbAAEr9Q7A+5CSG0VFzv2Si8qZ22W7l3mJNuB92
+	 XVHJB3d3t2a/MZzJJLcKIAxcY4uPBcSIczk9N5Z81S/2754JEyUDZgqZjSc9dUjtIuAFE
+	 wZZbjOkMpNf1hq5FBe0Ezk/WQDkkY5f7UhZBJxA7dqo6erCwqJcsaDBTTN4IVmWmBsTcL
+	 dIAmLlQbWZ0ALmE8zqKHKcF6WzlmaZnlLsLqxkzgQYpy359o02LFd9uJMPCYwC121EumB
+	 umh8NrObh2NcioN2zp3REIj6ZlnnWVWbA06iAyEo45Ut1/+5n6jiH5gbtk5HGGDar5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797128977;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GGKrUl4cbD3b2ZcRV/dhL1QdeCzwmFTAdy6yGA/VWYg=;
-	b=nHssMmRa7KL+p53OQ9/aAAYgSlAb3LD05Eh/a+Wf1Jwdpu042OzrQDJAl0IStK8YYbfx
-	 REoIsHia/jsL9VafRySpES94lL/U8vj6xlE0yUXDRy4JGT/81tDvfwqbW0Sml2b9RNhPx
-	 M11dmsYBCrWTV7wCLLjO9H4UA11Cdh8ufy/LZ3oU1/UWztJMIRE2g1QNW+t+I7fXzVO9J
-	 ON+z49GqX9pu2sHPv+x5EJZb2r0Spbq8Nk0ldkTf9TfxcS9qwOdlCcJTfYcvCHMLo1cZ9
-	 NJXshMSvU9RgpO4vzIjhA748g0vWUH/sOGRqMJy1QZJBZpFkBJZ8QKaQhBUD7lVHxuw==
+	bh=EgKLlPrF8FWdOIGYoQiEN1oKlQApJ6SB9bHe5xcyC2o=;
+	b=rTqB2LA5sumJ0xun/Q4/t2kFTX45J6ejjrgVrqrSCfCb/jJihz52WJO6G4OaT9wszB3s
+	 kRnvp+o7bx91Di9YU+NQMuwzYou960ONVLyM4ZEhUp7qH/yxtEmh1H1DNCBxn0g1JPSsN
+	 IEWW0rKgCefFybSC10bGXaXPwmWvwacR+P2JuTOYFKu++4ZhP9pGjBIj4gmhzYlZG76k3
+	 GNZKqiOMeH/0YZb+nY+suw3psOnyhHfFdHOTd2znCAmRk3ZzpGZVHsMgIVvSQD+kWVqkD
+	 mM6EGZGg5zJp9iB8XLBYo12E5QsRPEgZiXu6ULA+PTR9mS1aXpHRqOoGd253Rap9OLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksGZiFHm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a3C4bi/w";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D5E606A32F
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 02:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA824606A334
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 02:29:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksGZiFHm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4AFA1F00936;
-	Sun, 13 Dec 2026 02:29:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3C4bi/w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B7191F00936;
+	Sun, 13 Dec 2026 02:29:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797128976;
-	bh=GGKrUl4cbD3b2ZcRV/dhL1QdeCzwmFTAdy6yGA/VWYg=;
+	s=k20260515; t=1797128977;
+	bh=EgKLlPrF8FWdOIGYoQiEN1oKlQApJ6SB9bHe5xcyC2o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ksGZiFHmMEGKaJw0dj6WObt+fDbqzTAZMvaJzgH/WqwRZ0sTJl1Fz092h8pKidup4
-	 McyNxF7VOy9JxFlv9xQxv5dWE8vdZoaPF8Dx2mTQdnO7XynX8FF5rSxxA3Ecg6SBTp
-	 +KAEh4BiuzFZ7wP8HLUpVCMgm/a96ICmriz5KFKncAydl4ybaGZzVCo2I8JDN8CnGI
-	 CN42AP+CYn2qHZ5Gu3m0y4zgDG7kFuptSNRC0by4/OzejMCkNUoUIygPESjF7jkeBB
-	 JqHw6ElW8WrKZS93Zug4QPDvZ5DDXNqShTdH5emFtfFpj8uQOH5HFFAGMjAOgPF0jb
-	 w5w1WivUOVnIg==
-Message-ID: <sashiko-outbox-266227@kernel.org>
+	b=a3C4bi/wx2b/IPQ+XlwdaHLFclM4zF15UWpXVBkMPzVuOUP7ygTzI9wli6EuvhlLv
+	 mz9YtLi6dluMVKSH+nZaK9ZAvRnHC3KqHx54OIGERNGcFsuMYRgZPW39ji/F45clDR
+	 ei1EWW0GT3xiOd40vkG6AQgEBRWbupBAWV/+azCkF7ZJayR5BjLGDAyheIgco2c8mr
+	 QNC+yy27veklwhBxlE6FvbctP17Yf0NbYV4wURoSEp2+Nt0qm7M2w8X9o/JQdpiKDq
+	 0WZc6wdf9gKrjQFtuwYNxQRH9cOqIoeP3pUxIY5g0A2wSgrri5cJyTwCR16smpiAY5
+	 32O5XApPL/cbQ==
+Message-ID: <sashiko-outbox-266230@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v4 6/9] net: skbuff, skmsg, strparser: reject
- unreadable frags
+Subject: Re: [PATCH net v4 9/9] net: kunit: test unreadable net_iov defrag
+ and skb helpers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Octavian Purdila" <tavip@google.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <a6163c52c7d179697f5159f68dccc42fa455dd90.1797037761.git.tavip@google.com>
+In-Reply-To: <ba53c9ca2277696c8bf1f2748543a1e1f3e8f69a.1797037761.git.tavip@google.com>
 References: <cover.1797037761.git.tavip@google.com>
- <a6163c52c7d179697f5159f68dccc42fa455dd90.1797037761.git.tavip@google.com>
+ <ba53c9ca2277696c8bf1f2748543a1e1f3e8f69a.1797037761.git.tavip@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -65,53 +65,86 @@ Date: Sun, 13 Dec 2026 02:29:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] skmsg: dead skb_frags_readable() check in
-  sk_psock_skb_ingress_enqueue()
+- [Low] net: kunit: TOCTOU race with ip_expire() in IPv4 defrag helpers
 --
 
-commit 54809adcbc5452cf4567705747a38d2b24085921
+commit 1ba13deb6d8413ef18e2c21ac09af3e1893ec43b
 Author: Octavian Purdila <tavip@google.com>
 
-net: skbuff, skmsg, strparser: reject unreadable frags
+net: kunit: test unreadable net_iov defrag and skb helpers
 
-This commit rejects skbs with unreadable fragments in __skb_to_sgvec(),
-__skb_send_sock(), sk_psock_skb_ingress_enqueue(), strp_recv(), and
-skb_try_coalesce().
+This commit adds KUnit tests in net_test for unreadable net_iov handling
+across IPv4/IPv6 fragment reassembly and fragmentation, skb_to_sgvec(),
+skb_send_sock_locked(), skb_try_coalesce(), and strparser.
 
-> diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-> index 4089901a95812..9818f1703c267 100644
-> --- a/net/core/skmsg.c
-> +++ b/net/core/skmsg.c
-> @@ -554,16 +554,22 @@ static int sk_psock_skb_ingress_enqueue(struct sk_b=
-uff *skb,
->  {
->  	int num_sge, copied;
-> =20
-> -	/* skb_to_sgvec will fail when the total number of fragments in
-> -	 * frag_list and frags exceeds MAX_MSG_FRAGS. For example, the
-> -	 * caller may aggregate multiple skbs.
-> +	/* skb_to_sgvec will fail with -EMSGSIZE when the total number of
-> +	 * fragments in frag_list and frags exceeds MAX_MSG_FRAGS, or with
-> +	 * -EFAULT when the range touches unreadable fragments.
->  	 */
->  	num_sge =3D skb_to_sgvec(skb, msg->sg.data, off, len);
->  	if (num_sge < 0) {
-> +		if (num_sge !=3D -EMSGSIZE)
-> +			return num_sge;
+> diff --git a/net/core/net_test.c b/net/core/net_test.c
+> index 2b087c0e0919a..84f300980586b 100644
+> --- a/net/core/net_test.c
+> +++ b/net/core/net_test.c
+
+[ ... ]
+
+> +static struct sk_buff *run_ipv4_defrag_pair(struct kunit *test, u16 id,
+> +					    struct sk_buff *frag1,
+> +					    struct sk_buff *frag2)
+> +{
+> +	struct inet_frag_queue *q1 =3D NULL;
+> +	int err1, err2 =3D -EINVAL;
 > +
-> +		if (!skb_frags_readable(skb))
-> +			return -EFAULT;
+> +	local_bh_disable();
+> +	err1 =3D ip_defrag(&init_net, frag1, IP_DEFRAG_LOCAL_DELIVER);
+> +	if (err1 =3D=3D -EINPROGRESS) {
+> +		q1 =3D lookup_ipv4_frag_queue(id);
+> +		err2 =3D ip_defrag(&init_net, frag2, IP_DEFRAG_LOCAL_DELIVER);
+> +	}
+> +	local_bh_enable();
+> +
+> +	if (err1 !=3D -EINPROGRESS) {
+> +		if (!err1)
+> +			consume_skb(frag1);
+> +		consume_skb(frag2);
+> +		kill_frag_queue_ref(lookup_ipv4_frag_queue(id));
+> +		KUNIT_FAIL_AND_ABORT(test, "frag1 ip_defrag failed: %d", err1);
+> +	}
+> +
+> +	if (err2) {
+> +		kill_frag_queue_ref(q1);
+> +		kill_frag_queue_ref(lookup_ipv4_frag_queue(id));
+> +		KUNIT_FAIL_AND_ABORT(test, "frag2 ip_defrag failed: %d", err2);
+> +	}
 
 [Severity: Low]
-Is this !skb_frags_readable(skb) check reachable?
+Can ip_expire() race with lookup_ipv4_frag_queue() here and free frag1
+after env is torn down?
 
-skb_to_sgvec() calls __skb_to_sgvec() with recursion_level =3D 0, so on an
-unreadable skb it either finishes in the linear head or returns -EFAULT
-before the nr_frags and frag_list loops that can return -EMSGSIZE.
+local_bh_disable() only disables softirqs on the current CPU, and the
+entry check on init_net.ipv4.fqdir->timeout in
+netmem_unreadable_test_ip_defrag() does not stop a concurrent
+net.ipv4.ipfrag_time sysctl write from lowering timeout to 0.  If
+ip_expire() fires on another CPU between ip_defrag(frag1) and
+lookup_ipv4_frag_queue(id), it unhashes the queue before freeing frag1:
 
-Because num_sge !=3D -EMSGSIZE already returns that -EFAULT, this branch is
-unreachable dead code.
+CPU0                                CPU1
+run_ipv4_defrag_pair()
+  ip_defrag(&init_net, frag1, ...)
+                                    ip_expire()
+                                      inet_frag_kill(&qp->q, ...)
+                                      head =3D inet_frag_pull_head(...)
+  q1 =3D lookup_ipv4_frag_queue(id)
+    /* NULL: already unhashed */
+  ip_defrag(&init_net, frag2, ...)
+  kill_frag_queue_ref(q1) /* no-op */
+  KUNIT_FAIL_AND_ABORT(...)
+    netmem_unreadable_env_cleanup()
+      page_pool_destroy(env->pool)
+                                      kfree_skb_reason(head, ...)
+                                        <-- use-after-free
+
+Because lookup_ipv4_frag_queue() returns NULL once the queue is unhashed,
+kill_frag_queue_ref(q1) skips timer_delete_sync(), leaving ip_expire() to
+free frag1 against a destroyed env->pool and freed env.
+run_ipv4_defrag_expect_reject() has the same race when q1 comes back NULL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797037761.gi=
-t.tavip@google.com?part=3D6
+t.tavip@google.com?part=3D9
