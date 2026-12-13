@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797132027;
-	b=H3J9achQ+39EbEnkP56BqGExYjX+VZXlrFv5OzfE1mwTOAWWVnhLkV6iIlsxa7Ouf9eQ
-	 18rlTy7eAcAsqUq+cF/OYk9UA7ahhpt8hDmi6vEqGcb5uTMGJQB31N5R7ZjpUxSrdQ5Pi
-	 hRvfCeyjtvzWwf3+egJkwFJcSNzpnGo9VEogLX0VT5/32pHTc1UjY2OEEpgOWiOsNidSS
-	 0KJj6C/Q/JqigHSAPhItZGtMQe7sm6MbrnGejfc/440NFtVd8cmGNcAg0CAgHFsrOQcYT
-	 irsKBkS4U8JXg5rjaPp34YGum0wo4MciQ6BzqWj9mqtECEDB8abtEK7j16+Rp+31TdA==
+	t=1797132031;
+	b=syysgpOYqhl9dUSed2f4+6hfaJDh9RKbfMsnIyU0D0rp4mREDK8U+LRUXTe+s27MGnXL
+	 0PYOtVRIMbrZ3UbPr0Q6xAVgVT2QEk8959Q7XFcxAOCJlxbu77IVqvZfSmqPG7CY5nMJq
+	 3z/o1IGemu00zO2GJ83YYWbMFxwcdtLjFwUGn8hodg3eQXSo0Pge2XSuJ6CCbBqIzHFpo
+	 OUFgaYtN8NLOaMh0lw6h/PvzGQ7iEVoiVTuxG/od3s79ijEjim5OnWhdg330TYelE2zAi
+	 bHJ3SAzqqtNI0vu5rrs6m34H9e1s/ogbNUsCRqm4JJynCOWELxnlJkQ4OP2XEL0QRcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797132027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797132031;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6uyu7IEcDTldavKfH/cv1HwBny2W/k4IE48VUnki4Sg=;
-	b=Kc7FAcY5US07Lef03XNcusTHYFUOo1XQEcYr+gYFtJNjHsgy61YLPHsaubVaUfu9HeiB
-	 kGsz4dlPS5/OrhF0E+xTOQ1yLX5MQGrpmeQ5AOhWl9GMUwXH0s6xdNiHIE2kpnFbAON+h
-	 CSVPAFZFP7JMcnsLb3m3lga9AiYRvayVLivOygHVoDI9Wa+geOufODntNzn6FGloxbJYo
-	 4rfQpfTgjnfyoAGVD8iQxHg33IkQ5eAUbv/nhakbXAuMcP6vHOenj6VrMBbxGxpgS2v3n
-	 u914WZeWM+GdBGHbLZL2mqkKj+79RDvTu9GJCqgzrFYF4CErukVoct7hxHqtxjyZqaA==
+	bh=c1meufMlY9lMugegwMNHSaz0Oeocn4HfYNX6vTQGT7A=;
+	b=iDgUWrtn1TUjTv6lDZINKknHuhsa4N+jglFBRRMHXwiQukOGEZugvp7qOfy4XKx9odKL
+	 UzdgPtbpGStvUvdgFKn2eHEMfOSpDn4mqePT9TaZfuajtztk/fGN+sQRGSXBg+7Xq2oj7
+	 ebxCeQL8BMtM2xBUoZaMQLygr5HEwyfZ1/UgCZtnYIQaHwkyVLG+3n3HFqXlpMvUtDX/P
+	 yZwnyUQwYZ15cs/tNTQTLoDqO8v0y5yfflR/SeXpgLtkdZopyj8EptkVjzkubJ6jRLO1/
+	 fsL1QA+nkJZBSjpz9fHEjpnbundlM6Fq+5+oF3xacnNYWprBMy1SvbsBTSvEB7ljIUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzAWA+6F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceNsk5kI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962F1606A31D;
-	Sun, 13 Dec 2026 03:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3CB7606A329;
+	Sun, 13 Dec 2026 03:20:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzAWA+6F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257EA1F00936;
-	Sun, 13 Dec 2026 03:20:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceNsk5kI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0697E1F00936;
+	Sun, 13 Dec 2026 03:20:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797132027;
-	bh=6uyu7IEcDTldavKfH/cv1HwBny2W/k4IE48VUnki4Sg=;
+	s=k20260515; t=1797132031;
+	bh=c1meufMlY9lMugegwMNHSaz0Oeocn4HfYNX6vTQGT7A=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HzAWA+6FK9alaQD6Eg5MIMGK1Jj1ixOOXdz24ISaUb9DcaJzBcZnRJQ4usfJgpmf2
-	 QvPb4h3555JfuPw88tskNRwnYAVjAHwjh0zrO3ukny6+iqSbd0VxNsh9gh3d51SlF1
-	 7WkIRIr6V1VehY1Y6kas1musuAQ8z9RcjW1QcXZnMuPBK99QC1DWMtjeNZqZfw2HPz
-	 GzPra1qlk+dRem2oPHAkAV8UfON7NRaV42o3VVBu1XNZl/MOz13irqcJ1osmRMawuI
-	 1OQHue7d6pJDBBh7kNWvFlyiA4gp4iF3Z9uzVrT1BLluovx2jGiiiFnMAeK0kq0ixa
-	 FZdNK3r/smAQw==
-Subject:
- Re: [PATCH net v4 6/9] net: skbuff, skmsg, strparser: reject unreadable frags
+	b=ceNsk5kIFacEKHfIA3tq4VTvFA+ap3WG7cODJT6bTREIJLYkwMUxe9KT9WPJIZIl3
+	 cC8vKZmtVd4BEV+cj7My1RkuH/flqBtqrWYW6c8GvwGtXmnfRxnE4t8O2EeKuiasLX
+	 IfKp3pypHten1Ii4GR6d8K1Q3/+s4/nk0POJFD/pgNWFnwyQxCGDyUt9knxDNZoWzS
+	 gcHlKWB51UHUp39Guj6KOV2YnpgCv/g0zLyCfRApP7qywtVas+mo+Col3Mzgk78ENU
+	 t1qCFF3wsv7eg1Zfq9ZBtbPBFGKcOHlStcSPJY6OSfYGO6ib9FDxzISNaPVIsqFWwd
+	 vXav04pJNasVw==
+Subject: Re: [PATCH net v4 9/9] net: kunit: test unreadable net_iov defrag and
+ skb helpers
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  john.fastabend@gmail.com, jakub@cloudflare.com, jiayuan.chen@linux.dev,
  sd@queasysnail.net, ilias.apalodimas@linaro.org, hawk@kernel.org,
  herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, bpf@vger.kernel.org
-Date: Sun, 13 Dec 2026 03:20:25 +0000
-Message-ID: <179713202568.3136.2154727809799606907@kernel.org>
-In-Reply-To: <a6163c52c7d179697f5159f68dccc42fa455dd90.1797037761.git.tavip@google.com>
-References: <a6163c52c7d179697f5159f68dccc42fa455dd90.1797037761.git.tavip@google.com>
+Date: Sun, 13 Dec 2026 03:20:29 +0000
+Message-ID: <179713202955.3136.10231935607890082127@kernel.org>
+In-Reply-To: <ba53c9ca2277696c8bf1f2748543a1e1f3e8f69a.1797037761.git.tavip@google.com>
+References: <ba53c9ca2277696c8bf1f2748543a1e1f3e8f69a.1797037761.git.tavip@google.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,159 +74,83 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The kernel-doc for skb_to_sgvec() in net/core/skbuff.c still says
-  the function "Returns either the number of scatterlist items used, or…
-- [Low] skmsg: dead skb_frags_readable() check in
-  sk_psock_skb_ingress_enqueue()
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the same bug
-  class it fixes stays open on the TCP-MD5 and TCP-AO receive paths.
+- [Low] Several tests promised by the commit message are compiled out or
+  skipped in common KUnit configurations, and the commit message does…
 
 --
 
-net: skbuff, skmsg, strparser: reject unreadable frags
+net: kunit: test unreadable net_iov defrag and skb helpers
 
-This patch stops __skb_to_sgvec(), __skb_send_sock(), sockmap ingress,
-strparser and skb_try_coalesce() from treating net_iov frags as
-CPU-accessible struct pages. On unreadable skbs these paths now return
--EFAULT or refuse to proceed. The goal is to keep skb->unreadable uniform
-across an skb and its frag_list.
+This adds KUnit regression tests to net_test for unreadable net_iov
+handling. They cover IPv4 defrag, IPv4/IPv6 slow-path fragmentation,
+skb_to_sgvec(), skb_send_sock_locked(), skb_try_coalesce() and strparser.
+Each test also checks that page_pool and devmem binding refcounts are
+balanced.
 
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 8ac7ad1378a12..351cb65237047 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
+> diff --git a/net/core/net_test.c b/net/core/net_test.c
+> index 2b087c0e0919a..84f300980586b 100644
+> --- a/net/core/net_test.c
+> +++ b/net/core/net_test.c
 
 [ ... ]
 
-> @@ -5391,6 +5395,9 @@ __skb_to_sgvec(struct sk_buff *skb, struct scatterlist *sg, int offset, int len,
->  		offset += copy;
->  	}
->
-> +	if (unlikely(!skb_frags_readable(skb)))
-> +		return -EFAULT;
-> +
+> +static void netmem_unreadable_test_strp(struct kunit *test)
+> +{
+> +#if !IS_REACHABLE(CONFIG_STREAM_PARSER)
+> +	kunit_skip(test, "CONFIG_STREAM_PARSER not reachable");
 
 [Severity: Low]
-Should the kernel-doc for skb_to_sgvec() be updated to cover this new
-return value? It still says:
+Will this test run in a typical KUnit configuration? STREAM_PARSER is
+declared in net/strparser/Kconfig as:
 
- *	region of the buffer space attached to a socket buffer. Returns either
- *	the number of scatterlist items used, or -EMSGSIZE if the contents
- *	could not fit.
+config STREAM_PARSER
+	def_bool n
 
-skb_to_sgvec() passes the -EFAULT through unchanged:
+So it is only enabled when another option selects it: BPF_STREAM_PARSER,
+INET_ESPINTCP, INET6_ESPINTCP or AF_KCM. NET_TEST only depends on KUNIT,
+and tools/testing/kunit/configs/all_tests.config enables none of these.
+In a plain kunit.py run --alltests this case therefore always reports
+SKIP.
 
-	if (nsg <= 0)
-		return nsg;
+The commit message says:
 
-sk_psock_skb_ingress_enqueue() now relies on telling -EMSGSIZE apart from
-other errors. Going only by the documented contract, its
-num_sge != -EMSGSIZE branch would look like dead code.
+  - strparser unreadable skb handling, verifying -EFAULT abort both when
+    appending an skb with mismatched readability and on mid-message
+    non-zero offset pskb_pull() failure.
 
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch. The same
-class of bug looks like it is still open on the TCP-MD5 and TCP-AO receive
-paths.
+The earlier commit "net: skbuff, skmsg, strparser: reject unreadable
+frags" also says its helpers are covered by the accompanying net_test
+KUnit tests. Without one of the options above, the strparser part of that
+fix is never run.
 
-tcp_md5_hash_skb_data() in net/ipv4/tcp.c walks every paged frag and
-kmaps it without checking skb_frags_readable():
+The IPv6 part of netmem_unreadable_test_ip_defrag() has a similar gap:
 
-	skb_frag_foreach_page(f, skb_frag_off(f), skb_frag_size(f),
-			      p, p_off, p_len, copied) {
-		vaddr = kmap_local_page(p);
-		md5_update(ctx, vaddr + p_off, p_len);
-		kunmap_local(vaddr);
+#if IS_REACHABLE(CONFIG_IPV6)
+	{
+		struct ip6_frag_state state6;
+		...
+		out = ip6_frag_next(frag1, &state6);
+		...
 	}
+#endif
 
-tcp_ao_hash_skb_data() in net/ipv4/tcp_ao.c does the same thing and passes
-the result to tcp_ao_mac_update().
+With CONFIG_NET_TEST=y and CONFIG_IPV6=m, the ip6_frag_next() check is
+compiled out and no SKIP is reported. The commit message still lists
+"Slow-path IPv4 and IPv6 fragmentation via ip_frag_next() and
+ip6_frag_next()".
 
-For a net_iov frag, skb_frag_page() returns NULL. That means p is a NULL
-struct page plus a page offset, and kmap_local_page(p) turns it into a wild
-kernel virtual address that is then read.
+Could the commit message list the configs these tests need? That would be
+one of CONFIG_BPF_STREAM_PARSER, CONFIG_INET_ESPINTCP or CONFIG_AF_KCM,
+plus IPv6 built in or NET_TEST=m. Alternatively, could the test
+configuration enable these dependencies?
 
-tcp_inbound_md5_hash() computes the hash over the whole received skb before
-it compares the signature:
+For IPv6, would a separate case that calls kunit_skip() work better than
+compiling the check out silently?
 
-	if (family == AF_INET)
-		tcp_v4_md5_hash_skb(newhash, key, NULL, skb);
-	else
-		tp->af_specific->calc_md5_hash(newhash, key, NULL, skb);
-	if (crypto_memneq(hash_location, newhash, 16)) {
-
-The call chain is:
-
-tcp_v4_rcv()/tcp_v6_rcv()
-  tcp_inbound_hash()
-    tcp_inbound_md5_hash()
-      tcp_v4_md5_hash_skb()
-        tcp_md5_hash_skb_data()
-          kmap_local_page(p)
-
-For TCP-AO, tcp_ao_hash_skb() reaches tcp_ao_hash_skb_data() the same way.
-
-Take a devmem or io_uring zcrx steered flow with header split, where the
-payload sits in net_iov frags, and a socket in that flow that has an MD5 or
-AO key. Could a remote peer oops the machine in softirq just by sending a
-payload-carrying segment with a bogus MD5 option? The signature is only
-checked after the frag walk.
-
-The series covers __skb_to_sgvec(), __skb_send_sock(), skmsg, strparser,
-GRO, defrag, ip_frag_next and tls_strp, but not these hashing helpers.
-Should tcp_md5_hash_skb_data() and tcp_ao_hash_skb_data() also bail out on
-unreadable skbs?
-
-[ ... ]
-
-> diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-> index 4089901a95812..9818f1703c267 100644
-> --- a/net/core/skmsg.c
-> +++ b/net/core/skmsg.c
-> @@ -554,16 +554,22 @@ static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,
->  {
->  	int num_sge, copied;
->
-> -	/* skb_to_sgvec will fail when the total number of fragments in
-> -	 * frag_list and frags exceeds MAX_MSG_FRAGS. For example, the
-> -	 * caller may aggregate multiple skbs.
-> +	/* skb_to_sgvec will fail with -EMSGSIZE when the total number of
-> +	 * fragments in frag_list and frags exceeds MAX_MSG_FRAGS, or with
-> +	 * -EFAULT when the range touches unreadable fragments.
->  	 */
->  	num_sge = skb_to_sgvec(skb, msg->sg.data, off, len);
->  	if (num_sge < 0) {
-> +		if (num_sge != -EMSGSIZE)
-> +			return num_sge;
-> +
-
-[Severity: Low]
-Can this check ever trigger?
-
-skb_to_sgvec() always calls __skb_to_sgvec() with recursion_level 0,
-so the recursion_level >= 24 test cannot fire at the top level. For an
-unreadable skb, __skb_to_sgvec() then has only two outcomes:
-
- - the whole range fits in the linear head, and it returns a positive
-   count, or
- - it reaches the new skb_frags_readable() test and returns -EFAULT.
-
-The only other sources of -EMSGSIZE are the sg_is_last() checks in the
-nr_frags and frag_list loops, and both loops sit behind that test.
-
-So when num_sge == -EMSGSIZE reaches this point, skb_frags_readable(skb)
-is already known to be true, and the -EFAULT return here cannot be hit.
-For an unreadable skb, the num_sge != -EMSGSIZE branch just above has
-already passed the -EFAULT back to the caller.
-
-There is no runtime effect. However, the check suggests to readers that
-skb_to_sgvec() can return -EMSGSIZE for an unreadable skb, and the
-__skb_to_sgvec() change in this same patch rules that out.
-
-Was this meant as a guard to keep skb_linearize() away from net_iov
-frags in case __skb_to_sgvec() changes later? If so, would a short
-comment saying that help? Otherwise, could the check simply be dropped?
+> +#else
+> +	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
+> +	struct test_strp_ctx *ctx;
+> +	struct sk_buff *skb1, *skb2;
 
 [ ... ]
 
