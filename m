@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201096;
-	b=x7DVDPowwcYQLrE/LMlg0WMsiS0atr+d9sc4mUjdIRWaibAnHWR0iW3CRflz6OBBwI2u
-	 csfBiuHJHXCGomb7WwRkdmxpFGWnL4QG1HXnVeCHaUmYlzzThvrJPiwiK1yaNfMLsLjIX
-	 kuYPJnE9e5Mt8b2ia1GNKO60DO0YFbetm3dQPkjYrwpihZUhYFVA7OTZwUGFH3XtvpN2U
-	 gDUycpq06T48aA07fHyx6zmCKqePuHrksTjhOTQPr2Bym1rKKDH9prSEg/b1HmLa/Uy3/
-	 LeY7uX8RziUam/SScTEPXCGn7RQVZjqvuFuBzT5xuA/km2Zq7CN2MB+1S7/dlun8GZQ==
+	t=1797201102;
+	b=X6XbGhZNoj8G8k+W8DyWO4ZU3SOFKSl97MnPUZ4L2a8F8vrga72TR65Xm+go2dHr/srU
+	 rElLPeiSaI8aJ+6a5/kHLQkcWe/1TDuiEsbzGNCLczJAw/iy6eny2xghDGxX0jP4uf9Qi
+	 TKmFPuHr45vjM/BxAxZAZpfz5C0C3a5G7INJYuQVIUgJFqL1HvIyHTW7AKTBvCwXJJ+Y4
+	 8loWo/rR2DTQK9W0fj/v/YqOwv2nL2C9YVcfHlnybkA8g+zQBvAfqsv8R1O88xtY9O443
+	 h7FwJHKaQTUKuAcju57/yLN20Vn50/EpB8E+bSwOGdsFK21GDSYGUzsVXlGpeYpNeqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=PffXx1SkYrxGhrlUDJF1FKy1+BS4lZq+4r1YEKmYUeY=;
-	b=39zjF6drJM619aFXrPdqNMZaxXMd7VwjWPbCfbDds1sD9IGV/gQ0w1pG89FMv+zM2uBf
-	 j0xtKDsc6gT72Mm6VlU55dB7BYTXpyeeTUt8WeEnsfpGnE1TAVpj8WO/sDbtt1QSPZvD6
-	 KkrpI+OneDS7c7lg1RjtykWCLtY1QgQhIdSekDHMMhklxhx39ZJVutOQXk6pgs1gn6eQT
-	 DQhdEfpC5wKJHw8anJ+d06EZ8q4/5mfdFmU2BXalIbNCWo/1OVVlE4OP5x49k+cEIGXyn
-	 /vRMCMptkYzDiAjN/9jKMCcHmU1EEKXkgOjhArk+CMiTHm5H95qBdqEm/Nad/5dXJjA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qbXKy4HmD0vaQdzT2L3v/5tF6ja9OGE2pd93OoLFaxU=;
+	b=TiiHHUOpVGrHt8ciBUOX0OuqqpNKx2qJwHdqWILV0GBj0tA/C37x2CdXUaYUmLbSIwHH
+	 sfQIf/oEo12t6DkXikuDDqjxzOSKdummotQN1Utho7UoznN21PcL3z0OkqngAazu57wCJ
+	 3FsXr0CsO+oYMdYE43PTUyrS64PEA+HLvWQUPWsRP0y3QK3rhTFhppm5bzwmHlMSHpokc
+	 W0Q0VSKCH5OfDA+kz1YfEDQp1hcGT36HuvZxjCZDqFbCd8PeaFDm8uZ2jPnN0+53+DpoB
+	 qSvbwX8qVr9/KP7KGGsWu3Drp+WV0usR34NIcsxD4sSFDFfrmb4mjiGMzoQKk9rvubQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NqWplUUD;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ey4t+mMd;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B7A606A329
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 22:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B7A606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EA4606A32C
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 22:31:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9EA4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NqWplUUD
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so1212105b3a.0
-        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 14:31:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ey4t+mMd
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1221423b3a.2
+        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 14:31:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797201095; x=1797805895; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PffXx1SkYrxGhrlUDJF1FKy1+BS4lZq+4r1YEKmYUeY=;
-        b=NqWplUUD1LGsSc+YVtqAEqxUe2ychmEEklAmsE268wya28CUKRTLOLFcs1RioUoXDO
-         o+IuaGovT89ZaGNFqmW9HxECnDVOe7583PNbNDCnvzTNTMDAYz0jO5ttWjaPvbb6a75h
-         ZbJYGiZ44ZrGZIRvGG4bdkFpJ1aZxmsjyW6dPPQYMcxAQ+CSHW69vyJnfCX8uX4JdCZ6
-         Au/B/pdO2JxGHNf/EKEdg/GlIkeuZqq0qd5Nl5tiJoxTblQPJ7rfZ/oYXyxA3Wfikx3o
-         Kmx1kwOxHeOLiFjXIzsSBDmV8rfFXBzAPKX8uH9TTbsYP7cniNDLGPTMDlX7CGXGAtOT
-         W8zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797201095; x=1797805895;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797201101; x=1797805901; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PffXx1SkYrxGhrlUDJF1FKy1+BS4lZq+4r1YEKmYUeY=;
-        b=nBXmNxHZDY2eMr2HiAS2NQgGPE2N2zZiW/5kNSeIQNmb5gGy/did6WfSzXABboeM1R
-         o5salzEYYxmKjagYBwXb+j/ukrjJ/JdyYNIhpuv2M47t5THVkz3LIu3Lx/D5I8P22Ed3
-         4Xj2qu9GTakKmHhO3GAj/2JOx94FzmcWD400hOkhBJkusBAbR4rZMe/Pd/OeJABRhPJX
-         OWRqAZ2IfS9RP+Y8N6kZrOV5RNGcMMagKlZbslmQG4VcxaA8ejUYDdJXqDLDVeBtpJPP
-         ilJjmb86lyn8YvSl1kwmB/1CUKqfFPvw49A9Uwu3leXoYgvFbb2uZcUMtGAiFVia+tzR
-         iHAA==
-X-Gm-Message-State: AB4q+uFGd4GTgTzlw0xoWZFka9FVPTGFqMUxSOuFlw4idC+c1ZXWItmN
-	g42kU2Kuka1HgG0PkwYmvbM3VTZNPLIg4ztMYaccJ2fF8ETq+OiUbrpBssgSMQ==
-X-Gm-Gg: AZFdTZfCa7PYgRM0Bs95WFA/YRbn5KOxnLtvh2aBx6P36Qb7DXdtGQLP7gRpdgj3JE5
-	hjq+TT0ph9EeZKse24AwkpEcOA1pMJSgHmIVro1RLYqZxqnyr6naMwX+XpRk0RV2pe/Lk0cpwjr
-	brNElsgcdomlBq7sjjuCUbTLKPOF3VD8qbEkCbluJmRgp/bObxhBomsKZYXP8951+pWcUPFyqBO
-	Y/2Lp4OPcJ5YZcXA/3x8SHIMSwyMbNx8zAgWOXxoJxn4FlSaC40E/FJBNLCh8jtBgnlJ5tXuAMB
-	fmoXZ4/95woPU/6NGZGZQELwdAaTU1S4xniQjyIvhMGNFHjn+QaQGMl8M6fX50KZoBRG5ns0meJ
-	4x+XMLJFOUxVMtegB0RP8g3OPtUAonITxrM0CztSJoNMMjl/TTGWcCMWJ7Af5Y62axBpcttJCej
-	cyp6Ybpy48/EMaJPpAtS6wfVALnUvoG/WtDhg90qDMtcRokfw4s5cW9+eyEtkt6+UGkAhWBok9d
-	lv542kK90YjbsALGdofxWE/EaP3xEl9Ccof2P3ybWQbIvN1BMopNPrqbZP0RlQ1Z1+I2s9mej5h
-	YoclUXKcFwBzx/jt4sAb7hlBqIu/0WaN3oXhMRHGF3cVeix48GjOs6EOPT+jli/KoFUyBTCWeky
-	82qkcW7oo3zfjUls8/ySTbtKDT0FF4mtOzRG7zyMKWWoRCeuCgtiyAoyOGzJ/B1D4W35KPN7gsh
-	KKrRC4YcMlLN4NKetMqBc=
-X-Received: by 2002:a05:6a00:32c3:b0:881:158b:ea8c with SMTP id d2e1a72fcca58-8e9ea9c67f3mr2892235b3a.26.1797201095128;
-        Sun, 13 Dec 2026 14:31:35 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.242])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff157sm1920130b3a.1.2026.12.13.14.31.34
+        bh=qbXKy4HmD0vaQdzT2L3v/5tF6ja9OGE2pd93OoLFaxU=;
+        b=Ey4t+mMd8ujrPfamdlkdzO4Ua3BUVqpOR2cL1UhMODXae3zHh4f8jENp80aAGSGm7b
+         X3gckUVlCZjU4Vk75AIpa/Kh3Mt/5Z/JlqnKuA7ppnESOYdhtXLd2ic5zLPkH2uXmEtw
+         6kD8QXejC0kdVWdu6LhOm1OmnuEJji5Q8SzrHw66sagUcMLP5veOZbNl03ZicrByZg3k
+         3FpfdvZdrM+xL/DXKC/7dZpOckZSCiCKji3WUsnneXKHWfeHPSuH/zocniTvVd2A5Q9y
+         qOwamSIbkhxM0Jp8RHe6yncKNPd5q1uF8t84ovKJ+M8pb67Lm5UGi7s3ak2AvGZ8kS9b
+         R0Sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797201101; x=1797805901;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qbXKy4HmD0vaQdzT2L3v/5tF6ja9OGE2pd93OoLFaxU=;
+        b=DHNNSXSHZz+C+eoIv/qx1y6VThvOav/s+pBAUF2mPjxGL7PNsA+iyBvHFin8J7g1rk
+         /jyG7r5vRU30EhARDfUP6X5k7hmSPfPwxTWJKYZPw2y2hSuTHJgit7dUG7sDmG8Z5TGO
+         8SC9LlwDhTET7M26L3iF11x9//qMMBmr0wDaUzK3rdaBW/V0Nt0oVhBTVHvzMvg03sBz
+         +LXAb/fP7nHBBlSh6nEIV7hVL565IlmoSb0LhNNG6TDTUwU21yV6HQnQwRofaST+eToJ
+         JeHKsyEzdU0bsNdaTEHfn0ZjPtYOQSkQTwzp1FhqcExfjkRBag4gnx9Yy/+3qtrPfm1V
+         WV3A==
+X-Gm-Message-State: AB4q+uFDpYa8QoFTc6UorLm09oMX/FF4X0hL2/9PPjabje/FbpUT+rTv
+	wI2AtmfrK7KKeMm9Hx3F4XC++1nf8CFVkrKnZRV0neceGYpQeN0q8CsJcWeBGg==
+X-Gm-Gg: AZFdTZe+x74lLTmw//yO0++FsAmeaohyEHo4db9SM0UQissOegQOol/H/HEBd8w0i6l
+	bTivvBd5AVuVu1McvB6i00cuZvcHbdaUweFBUM0Wn0yy/g79zGVB2pVdbTRjhZNFltgU9sEBNNi
+	RMat+hbkJK3wtcl7vYmOoAr92TZTjYJXXAWOcnvfuXqH6pHnml6LYoiul9pKg8saOuWKGdhMVd0
+	sl5HjAoHqMg1xg+VXoL3lzlBOD6W3m2Hc3NIxkfOo8I2uo/r4Fis80wXL/vO2Z0311ZEfRABQfO
+	TUb6WavS/3M7v41Mnp/3d/uTtWojZrKwr8FxX4HRBfXZ4OFvik8t/MHFFLaVLXrm8Q5eYEJrlA2
+	AHuRLmwRAhC0juhVjjoCNW0iew54dTKXGYoHx0W2eUHA7B+ZGFWE7gsIy1wfMdGo1kiJaLMUkja
+	mhAUsg30L6UQjmwoFPDOz2cLcvZvVMcXDS0cCHgnCPX6XklzartRliELN8WKfmA9GKm4RkSbFdt
+	RKfynJnQHtk6nAGIneyM5y0qJpwUFVJ4FlVS/N3K4xfog4bONpr8wt9Pwuf2WTnk0rAphN4SVet
+	f1v0loEnp468eSnh9DJJXfYMub37Es+rf9JCgOCTOhCTplzdlpBhZxhVE6n1gSF4FDuwCmW2+us
+	cbx8nzej9TZcmA6QvC7EQK/GhuRFxTTEoIWdZoY+FO2z1ZAEtIUR5HjM+7Pr+fqdJfduXFXYAU8
+	k=
+X-Received: by 2002:a05:6a00:4091:b0:8a3:df84:4c14 with SMTP id d2e1a72fcca58-8e986141ad1mr3522987b3a.57.1797201101014;
+        Sun, 13 Dec 2026 14:31:41 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.252])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff558sm1929471b3a.4.2026.12.13.14.31.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:31:34 -0800 (PST)
+        Sun, 13 Dec 2026 14:31:40 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
@@ -84,10 +86,12 @@ Cc: daniel@iogearbox.net,
 	eddyz87@gmail.com,
 	memxor@gmail.com,
 	a.s.protopopov@gmail.com
-Subject: [PATCH bpf-next 00/22] resolve_btfids: Untag fmod_ret targets that are unsafe to skip
-Date: Sun, 13 Dec 2026 22:31:04 +0000
-Message-ID: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 01/22] resolve_btfids: Ignore padding symbols
+Date: Sun, 13 Dec 2026 22:31:05 +0000
+Message-ID: <20261213223126.3689016-2-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
+References: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -101,145 +105,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-An fmod_ret program can skip a kernel function and return an errno
-instead. Some skips crash the kernel. With this series the verifier
-rejects many of the unsafe programs.
+On x86 each function has a second symbol for the padding before it:
 
-1. How it works today
+  __pfx_foo:  nop; nop; ...   <- padding (__cfi_foo with CFI)
+  foo:        ...             <- the function
 
-With CONFIG_BPF_FMODRET_SCAN, resolve_btfids scans the machine code of
-the kernel. It writes the errnos that a function returns into a BTF tag.
-The verifier reads the tag:
+resolve_btfids treats both symbols as functions. This doubles the arrays
+that it sorts and searches. The next patches decode all functions, so
+they would decode the padding too.
 
-  f() has a tag   ->  a program can return 0 or an errno from the tag
-  f() has no tag  ->  a program cannot attach to f()
-
-Syscalls, security_*() and ALLOW_ERROR_INJECTION() functions do not need
-a tag. This series does not affect them.
-
-2. The problem
-
-The scan looks only at f(). But some callers do not expect f() to fail:
-
-  cgroup_destroy_root()
-    WARN_ON(rebind_subsystems());  <- a program skips it with -EBUSY
-    cgroup_free_root();            <- frees a root that is still in use
-
-A test can skip a function only if the workload calls it. The workload
-in VMs called 4325 tagged functions, about 20% of all. The test skipped
-them one at a time. 42 skips crashed the kernel and 29 skips hung it.
-
-3. The fix
-
-Add rules that look at f() and at its callers. The rules remove unsafe
-errnos from the tag. If all errnos of f() are unsafe, the rules remove
-the whole tag ("untag" f). Then a program cannot attach to f():
-
-                         tag before         tag after
-  viommu_probe_device()  -ENODEV, -ENOMEM   -ENOMEM
-  rebind_subsystems()    -EBUSY             no tag, cannot attach
-
-The rules (the patches give the exceptions):
-
-  if                                      remove            patch
-  a caller ignores the result of f()      the tag           4, 10
-  a caller WARNs, BUGs or retries         the tag           6, 10, 17
-  a caller tests for a status errno (1)   that errno        7
-  f() stores to *arg, then returns -EFOO  -EFOO             9
-  f() returns an unsigned type            the tag           11, 17
-  f() returns -EINTR or -EEXIST           these errnos      12
-  f() is in the deny list (183 names)     the tag           13, 22
-  f() has a name like foo_free()          the tag           16
-  f() returns a generic errno (2)         the other errnos  18
-  f() has an fs transaction parameter     the tag           20
-  f() has a writeback parameter           the tag           20
-
-  (1) -ENOENT, -EBUSY, -ENOSPC, -EBADMSG, -ESTALE or -EUCLEAN. The errno
-      reports a fact, such as "no such file". The caller trusts the fact
-      and continues. After a skip the fact can be false.
-  (2) -ENOMEM, -EACCES, -EFAULT or -EINVAL. The tag also keeps -EPERM.
-
-The series changes only resolve_btfids and the selftests.
-
-4. The cost
-
-A big x86-64 config with clang:
-
-                               before     after
-  tagged functions              21613     16256
-  resolve_btfids, 8 CPUs        1.8 s     1.3 s
-  resolve_btfids, 1 CPU         1.8 s     2.7 s
-  max RSS                      145 MB    180 MB
-
-A program that uses a removed tag or a removed errno no longer loads.
-The tags depend on the config and on the compiler.
-
-5. The limits
-
-The rules are heuristics. They untag some functions that are safe to
-skip. Also, a tag does not prove that a skip is safe:
-
- - The scan does not see a caller in a different module.
- - The scan does not see a bug in the error path of a caller.
- - The VM test reached only about 20% of the tagged functions.
-
-Tested on x86-64 with GCC and clang. arm64 was built but not booted.
+Ignore the padding symbols. The fmod_ret tags do not change.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+---
+ tools/bpf/resolve_btfids/image.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Alexei Starovoitov (22):
-  resolve_btfids: Ignore padding symbols
-  resolve_btfids: Scan the functions in threads
-  resolve_btfids: Decode compares and conditions
-  resolve_btfids: Untag functions whose result is ignored
-  resolve_btfids: Keep the tags of entry points
-  resolve_btfids: Untag functions that must not fail
-  resolve_btfids: Remove the status errnos that a caller tests for
-  resolve_btfids: Follow an errno through a spill
-  resolve_btfids: Treat a store through an argument as a side effect
-  resolve_btfids: Check indirect call sites
-  resolve_btfids: Do not tag functions that return size_t
-  resolve_btfids: Remove -EINTR and -EEXIST from all tags
-  resolve_btfids: Move the excluded names to a deny list file
-  selftests/bpf: Test the rules that remove errnos from fmod_ret tags
-  selftests/bpf: Prepare the fmod_ret tag tests for more rules
-  resolve_btfids: Untag teardown and completion functions
-  resolve_btfids: Untag functions that are not expected to fail
-  resolve_btfids: Prefer generic errnos
-  selftests/bpf: Test the heuristics for fmod_ret tags
-  resolve_btfids: Untag filesystem transaction and writeback functions
-  selftests/bpf: Test fmod_ret tags in transactions and writeback
-  resolve_btfids: Add more functions to the fmod_ret deny list
-
- tools/bpf/resolve_btfids/.gitignore           |   1 +
- tools/bpf/resolve_btfids/Build                |   9 +
- tools/bpf/resolve_btfids/Makefile             |   3 +-
- tools/bpf/resolve_btfids/fmodret.c            |  82 +--
- tools/bpf/resolve_btfids/fmodret_calls.c      | 511 ++++++++++++++++++
- tools/bpf/resolve_btfids/fmodret_deny.list    | 307 +++++++++++
- tools/bpf/resolve_btfids/fmodret_scan.c       | 254 ++++++---
- tools/bpf/resolve_btfids/fmodret_scan.h       |  72 ++-
- tools/bpf/resolve_btfids/image.c              |  43 +-
- tools/bpf/resolve_btfids/image.h              |   8 +-
- tools/bpf/resolve_btfids/text_flow.c          |  56 +-
- tools/bpf/resolve_btfids/text_flow.h          |  30 +-
- tools/bpf/resolve_btfids/text_insn.h          |  31 +-
- tools/bpf/resolve_btfids/text_mc.cpp          |  95 +++-
- tools/bpf/resolve_btfids/text_mc.h            |  18 +-
- tools/bpf/resolve_btfids/text_mc_arm64.c      |  39 +-
- tools/bpf/resolve_btfids/text_mc_x86.c        |  46 +-
- tools/bpf/resolve_btfids/text_retval.c        | 174 ++++++
- .../selftests/bpf/prog_tests/fmodret_retval.c |  61 ++-
- .../bpf/prog_tests/fmodret_untagged.c         |   8 +-
- .../selftests/bpf/progs/fmodret_retval.c      |  20 +-
- .../bpf/test_kmods/bpf_testmod_retval.c       | 295 +++++++++-
- 22 files changed, 1949 insertions(+), 214 deletions(-)
- create mode 100644 tools/bpf/resolve_btfids/fmodret_calls.c
- create mode 100644 tools/bpf/resolve_btfids/fmodret_deny.list
- create mode 100644 tools/bpf/resolve_btfids/text_retval.c
-
-
-base-commit: 54e3802a0d7f58b8f0c0a79a58d01814961da899
+diff --git a/tools/bpf/resolve_btfids/image.c b/tools/bpf/resolve_btfids/image.c
+index 7a97a49e5364..a0752714be5f 100644
+--- a/tools/bpf/resolve_btfids/image.c
++++ b/tools/bpf/resolve_btfids/image.c
+@@ -141,6 +141,9 @@ static int read_funcs(struct image *img)
+ 		f->name = elf_strptr(img->elf, img->strndx, sym.st_name);
+ 		if (!f->name)
+ 			return -EINVAL;
++		/* The padding before a function */
++		if (!strncmp(f->name, "__pfx_", 6) || !strncmp(f->name, "__cfi_", 6))
++			continue;
+ 		f->section = img->sections[sym.st_shndx].name ?: "";
+ 		f->addr = symbol_address(img, i, &sym);
+ 		f->size = sym.st_size;
 -- 
 2.55.0
 
