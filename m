@@ -1,66 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797175087;
-	b=fB5e5oiVhoHA5IaDs+oUUqq6blKPT0c0mSqd88muU+jGWibZ23bKMNhFU6rsVdZ4JUei
-	 deu/jQh2hGNWaRMgylNMDK3IT83K9FlNL2J4FnG5bX9Uo6jHrGnGDFccEI6wrAheC1hn6
-	 o/MM1Li4pOn7HZyZQN/ywjMnjmlf7vFOflm3XRM2l9W6H9YmR6oMbtEclCzs5iwagxbdX
-	 Zcb57VMVswIWEZbcTXqAMdPzc1llfVJ1FFFsjppIc4PmuLxyulR6NaDdDl2G9gUWB9CV/
-	 lbytIphx9xzHcYffLcxgHZiQbiycdSAyh32l0c7ie/2M2fM5vBX6Ydu2UMMJkhFDm/Q==
+	t=1797176273;
+	b=u/piN7H1+8ShZ05Qi/SRjpMAPaa81pZOugNhPvJwT8mT5zwAfiDD6RkDnuh5nohnqpM3
+	 /D2gTW9eXfLkQkbwcpZaH+O+t6e/SMjHpu30/7vA0stIwC+Q6XuRbN7UXcVF+YR4FJYTp
+	 PIMtklUU9e3EFTQD63qfTV21Ok/ZL5xdqxkqpAszPjNDNxnwbwgUgIKsVzdQ8siQXLpyb
+	 tKOc7EKNyDfN2Yb19EHDIUzUfkYUU1B+J5SgX5TFjdix/XtqlwGXsipWXxM1Nd2MSDEZF
+	 PoSAAbCTYvD3gGhlkixXYH0p87M2OypKVd3Q99ZhlRNlBGCNJg4IpcAdLyIkgUrMsCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175087;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=tM8gshtGiG0h29bKuOecvFvHRIAFb1bINBwqWJjyOhQ=;
-	b=Cy7KUS90I1hiITQC3a2qKUurHAo3v1GMGsjFAP0wb7JREUNBO+MJPnQgO8gi2rRkpCEu
-	 dPQbWZpPxINGkstvw88w7A6BJB0vcyuMaDkBeh5mM58Z+ecBKU4DfaBr3P9tHG/fJjwtW
-	 HeYEcObMiy259skaeyxh5uns/7ngM0BJG8DqYhiWRtr5MQbgZor8P8hcwKHfmk0sQxuxy
-	 KABZkewosY0s16jO/DjEdGQGI3JEigUkJWfSi4cRPGwb5bF3jlF2W4T4ewYjbBFM2nqEZ
-	 ndEnyvSiY6dJToP5+QjOSX1hJ7zYXy62U2XqaRN0WqY1en7TD9dKFQTOf0gONdPAjig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176273;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=N71qteNzsyT9WZFeSZg67yU/7/YCmuEkvWZJuZC3IrY=;
+	b=H9R5aiH/MwdXLC9PU3+UDix/PzG2zHzy2q4A/HjW/J2a8fv+A4V6wJwfh8hdE6jmAz1u
+	 mGons6i66Ffdn4IMiDJFGWdPKIUxM23DFHvrTc/9kXLlVU3vd1h9suaKgdNAIre5P1ukC
+	 Dpe4+BszJ/ygoPAnEJx5IkaH4W204vmjFPnW9rUyvso8LMzTyWd9ZPw9nFmuIkZ/T4nww
+	 Ab30kOUF3UNF1snTvSK5hWoh81MoqmHE/cIvjx2XmmPInPKvMOE6Y+oJxHt8VaUxj4Bw3
+	 3iTa4cL5aM+lVkbH6SvFLZ4we+fXYemZ36WfmYElWziEBHOreiPsmgNEPsZmmmKz4Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDfpguYv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BFm1ASj/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450C5606A6A5;
-	Sun, 13 Dec 2026 15:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E77F4606A329
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 15:37:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDfpguYv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 882271F0156F;
-	Sun, 13 Dec 2026 15:18:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFm1ASj/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6476F1F00936;
+	Sun, 13 Dec 2026 15:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797175087;
-	bh=tM8gshtGiG0h29bKuOecvFvHRIAFb1bINBwqWJjyOhQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QDfpguYvDF1x8m4laPFKlKfbAHHEiZsNbxRO0hMcMfOUc/QY0PIDP6raE/augpQ0h
-	 f9rXGpQ/g/3mDzZK2MDcMPSxdTuVgHU0+FZ5EjW1ExCSEr3sIiWNAwsWmDReylK/wa
-	 i2YI2fEdR+lsERKX0szUJj+w7VAw13V1JerSqLxSjmh60jETW34VcFNcbzBDHA36KF
-	 EKpBrbHtOBvCbAVv9T1jV8HGm2WNiAkeyUlDZ+uRh3HFkpo8q2aLkw9Ot0b6VSZraH
-	 tCLfiu+UjF4QTcZ3oiUjFLcPTT5poV5/7cxiG2RHuTbat0hz4GSkbp5m50qf4jx9+t
-	 BGIChimLh8dHA==
-Subject: Re: [PATCH net v3 10/10] ice: fix unsigned stat widths
-From: netdev-bot+sashiko@kernel.org
-To: poros@redhat.com
-Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- henry.w.tieman@intel.com, anirudh.venkataramanan@intel.com,
- michal.swiatkowski@linux.intel.com, jbrandeb@kernel.org,
- preethi.banala@intel.com, kiran.patil@intel.com, dan.nowlin@intel.com,
- stephen@networkplumber.org, intel-wired-lan@lists.osuosl.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, alexander.nowlin@intel.com,
- ivecera@redhat.com, aleksandr.loktionov@intel.com
-Date: Sun, 13 Dec 2026 15:18:05 +0000
-Message-ID: <179717508513.3136.17980250204393524564@kernel.org>
-In-Reply-To: <20261209143152.1367868-11-poros@redhat.com>
-References: <20261209143152.1367868-11-poros@redhat.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797176272;
+	bh=N71qteNzsyT9WZFeSZg67yU/7/YCmuEkvWZJuZC3IrY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BFm1ASj/A+DzYpu5GpR/6EGbIhjVC3+/rlNInM3duHkDT2kWfR4DkBRTdKb8Gx12I
+	 jTTjEWmHEbT5xSIB+b15+5/nVaG3MVx2NnzSioS1aG4/0Ptc93jInEFDJS5c5iPRO2
+	 2D4CuawlaJEKQkePGL5tqd5o2AaWLmfdH9+MPwZlXh93obp9Lu+21wrjCa7Ec8bmoH
+	 c/bY10+AzUVff8VcdDTP3crilCzvWBUwZb11u7qVaEmCUltZYkDYGoOMLszp+c1j4Z
+	 7TwB4+pkNjqPLcZ4yZ+SalkK65H7/zje8GtSUTO1dLLzBXhyJG9eKj5FQQLP1uYsnP
+	 vErQlZJbsPVrQ==
+Message-ID: <sashiko-outbox-266897@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2 2/5] geneve: restore inner protocol after
+ GRO-hint decapsulation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kyuwon Cho" <kyuwoncho18@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <24cee3924d3b97573cdd5b22c30c2f4a4e3ea615.1797024885.git.kyuwoncho18@gmail.com>
+References: <cover.1797024885.git.kyuwoncho18@gmail.com>
+ <24cee3924d3b97573cdd5b22c30c2f4a4e3ea615.1797024885.git.kyuwoncho18@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -70,100 +61,61 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Sun, 13 Dec 2026 15:37:52 +0000
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
-
-Low priority / nit picks for your consideration:
-
-- [Low] This patch widens four fields in struct ice_vsi from u32 to u64:
-  tx_restart, tx_busy, rx_buf_failed and rx_page_failed.
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] geneve: geneve_post_decap_hint() corrupts inner_protocol on
+  virtio/tun GSO
 --
 
-ice: fix unsigned stat widths
+commit 708807f3f8ab7fd795fa83f6a193a5f67a251297
+Author: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-This commit changes four struct ice_vsi fields (tx_restart, tx_busy,
-rx_buf_failed and rx_page_failed) from u32 to u64. They are filled from
-sums of the 64-bit per-ring counters, and as u32 they were truncated.
-It mirrors the i40e fix in commit 3b8428b84539.
+geneve: restore inner protocol after GRO-hint decapsulation
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-> index 432da05c48c08..a14e290ef27af 100644
-> --- a/drivers/net/ethernet/intel/ice/ice.h
-> +++ b/drivers/net/ethernet/intel/ice/ice.h
-> @@ -345,10 +345,10 @@ struct ice_vsi {
->  	u64 tx_linearize;
->  	DECLARE_BITMAP(state, ICE_VSI_STATE_NBITS);
->  	unsigned int current_netdev_flags;
-> -	u32 tx_restart;
-> -	u32 tx_busy;
-> -	u32 rx_buf_failed;
-> -	u32 rx_page_failed;
-> +	u64 tx_restart;
-> +	u64 tx_busy;
-> +	u64 rx_buf_failed;
-> +	u64 rx_page_failed;
+This commit restores skb->inner_protocol from the GRO hint in
+geneve_post_decap_hint() before re-enabling skb->encapsulation.
 
-[Severity: Low]
-Can these widened counters tear on 32-bit kernels?
+> diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
+> index 0ab729f055ea0..d638da6d0529e 100644
+> --- a/drivers/net/geneve.c
+> +++ b/drivers/net/geneve.c
+> @@ -628,6 +628,7 @@ static int geneve_post_decap_hint(const struct sock *=
+sk, struct sk_buff *skb,
+>  	 * After stripping the outer encap, the packet still carries a
+>  	 * tunnel encapsulation: the nested one.
+>  	 */
+> +	skb_set_inner_protocol(skb, p);
+>  	skb->encapsulation =3D 1;
+> =20
+>  	/* GSO expect a valid transpor header, move it to the current one. */
 
-ice_update_vsi_ring_stats() in ice_main.c writes them with plain stores
-after rcu_read_unlock(). No lock or u64_stats_sync is held:
+[Severity: High]
+Can this corrupt skb->inner_protocol for UDP-tunnel GSO packets arriving
+through virtio_net or tun/tap?
 
-drivers/net/ethernet/intel/ice/ice_main.c:ice_update_vsi_ring_stats() {
-    ...
-	rcu_read_unlock();
+virtio_net_hdr_tnl_to_skb() sets inner_mac_header =3D=3D inner_network_head=
+er
+(at the inner IP header), sets inner_protocol to ETH_P_IP or ETH_P_IPV6,
+and sets SKB_GSO_DODGY.  Because dev_gro_receive() flushes SKB_GSO_DODGY
+packets, geneve_gro_complete() never adjusts inner_mac_header.
 
-	/* Save non-netdev (extended) stats */
-	vsi->tx_restart = tx_stats.tx_restart_q;
-	vsi->tx_busy = tx_stats.tx_busy;
-	vsi->tx_linearize = tx_stats.tx_linearize;
-	vsi->rx_buf_failed = rx_stats.rx_buf_failed;
-	vsi->rx_page_failed = rx_stats.rx_page_failed;
-    ...
-}
+For nested Ethernet-in-UDP tunnels (such as VXLAN), geneve_sk_gro_hint_off()
+returns htons(ETH_P_TEB).  Overwriting inner_protocol with ETH_P_TEB makes
+__skb_udp_tunnel_segment() -> skb_network_protocol() read bytes 12..13 of
+the inner IP header as eth->h_proto, dropping the packets (-EPROTONOSUPPORT=
+).
 
-ICE_STAT() uses sizeof_field(). Because of that, this change also switches
-the reader in __ice_get_ethtool_stats() in ice_ethtool.c to a plain 64-bit
-load, with no fetch/retry loop:
+In addition, geneve_opt_gro_hint_validate() never checks
+gro_hint->inner_proto_id on SKB_GSO_DODGY packets, so an untrusted sender
+can spoof inner_protocol (such as ETH_P_IPV6 on a TCPv4 GSO packet) and
+dispatch to the wrong L3 GSO segmenter.
 
-drivers/net/ethernet/intel/ice/ice_ethtool.c:__ice_get_ethtool_stats() {
-    ...
-	for (j = 0; j < ICE_VSI_STATS_LEN; j++) {
-		p = (char *)vsi + ice_gstrings_vsi_stats[j].stat_offset;
-		data[i++] = (ice_gstrings_vsi_stats[j].sizeof_stat ==
-			     sizeof(u64)) ? *(u64 *)p : *(u32 *)p;
-	}
-    ...
-}
+Should geneve_post_decap_hint() keep the L3 inner_protocol when
+inner_mac_header =3D=3D inner_network_header and validate inner_proto_id for
+SKB_GSO_DODGY packets?
 
-Several paths can write these fields at the same time:
-
-  ice_watchdog_subtask()->ice_update_vsi_stats()->ice_update_vsi_ring_stats()
-    (service task, no rtnl)
-  __ice_get_ethtool_stats()->ice_update_vsi_stats()
-    (under rtnl)
-  ice_get_stats64()->ice_update_vsi_ring_stats()
-    (from dev_get_stats(), e.g. /proc/net/dev, under RCU only)
-
-On a 32-bit build, a u64 store or load is done as two 32-bit accesses. An
-ethtool -S read can land between the two halves of a store, or two writers
-can interleave their halves. If the low word is carrying at that moment,
-the reported value would be off by about 2^32 until the next service task
-update.
-
-The ice Kconfig has no 64BIT dependency, so 32-bit builds are possible.
-As u32, each of these fields was a single-word access and could not tear.
-
-tx_linearize and vsi->net_stats already use the same unprotected pattern.
-Should these counters be covered by u64_stats_sync, as the networking
-driver guidelines suggest for 64-bit stats?
-
->  	u16 num_q_vectors;
->  	/* tell if only dynamic irq allocation is allowed */
->  	bool irq_dyn_alloc;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209143152.1367868-1-poros%40redhat.com
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797024885.gi=
+t.kyuwoncho18@gmail.com?part=3D2
