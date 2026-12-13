@@ -1,102 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196444;
-	b=ryCCexpHRcFSAhNyPMgK4tpuCdRA2eHTpVTCIDBhvZfYfbvjQzU4wZlXLtYhZAZwR00o
-	 cyoMlKWKGxYEnhdEvgOqA4tR/cK1IsTXfRoYEOTLfbd0GQaGLq1Tx8HipcKzZI9G/XJqJ
-	 BB+mDZfdaUrSwnHVG5fk7yfAA/Oto/qKDpiT4eeeJevuCCc0Vtvg2TgXnrfHauqVjbXud
-	 j94KXBH1HnY8tnES+JN7FZubVm6Wn1FjNAL1uILjzh1KGfD56SLsf4rS3o8zt/7O28Ztq
-	 fbZfuK0Wot6Lf9cS/SHuf5taCbRU4oMJmQdtloUxzssy/rj2ru5yDZ7+xF1NXaAhlFg==
+	t=1797197266;
+	b=nmAP/AG+HFUfW8zyQd4b6MSTwda9V9EpLln4O7ejc2V+/4byONqUjVNhlSZsB5W2RuEV
+	 a1ZJgc73FCNzlavPXXDf1A6qUmGxhkV+uuQnQuwe6wRpVOcq+oyVX8t/6lbzmSo6TeDlx
+	 1tBbuQo9kXyPBHuXesuzdzboTP+w3u/2katPW2dlRacFyo3VRfWdiBCYCQA0zVAWTn9c8
+	 VOvcQurqAyi7RmJaRnNfEkvNToAEOPOvjo+uC1V0Lex88T1EM7w7Y0Ds+cbYLiep1JNYP
+	 7KIac4tk4dGi9AdJ/tqCxg5xNXQ6rHDT1CpOnhldfivVZzSXjUoF207AwgfwUKugJqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196444;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Pzo3rNLNBTYpxcl5CMmJm17o1rSyEMLPxxnnVf1CMp4=;
-	b=3Tt2kxBMgiTboIp7VDt6Ju4R50qzPujA1itA0hcLTS4RoPMIlipO9Sdq8xUkNfqDYsco
-	 JE1calZl5lU9fdTDWyBl2oKnAUjiKpSxdO1AHASFVXISM7dQ+13XtGtX1ubmFiT1guWX/
-	 VkWVk+Qg6VWf1BpFHAc1MKIs4ZOthf+J/rtQ6LAAzZFpMZB0S1zQpkqHyH9p174gRfMud
-	 5J4yCMqg+xZ8rk1+BoWRR5xWjZeQ1fk3isery8dv8THFFimNaf/aRjLNCsD+A+WcYgJjx
-	 kbthNC/1cAeNGOZJtGNyjEYWg9gx+RMy54T/nVvIchdNUT+qnX6IDzBeAe9MgqPUCZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197266;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Cuk0NAcgjSqhiPLSYSyFXR+dXvx88Q36XfjgpsaAzt4=;
+	b=z9BuV5KUN7W/uZ//qlgjLeO3tXccgsVHD742OCB2b37ID5mYuQ24dXxrNyz3WYKkCjDm
+	 sCgAAmDGlnO4YGDp0nZRS5UqPNch4yTFK4Ez4HJ4YwsjlIs9/y0sApiwXfkzJuFH/lZPq
+	 rdtmVYffin3EeSmC4d/6DlBrjrpPbgUXivR7LilDfBsMj5NPSqKAZy4nyN9VkKO4bsfyW
+	 RBt6RHWuo853oY2xtPcXY1SGJdKeybP3n4k9zFW26glpAU3qX+lm6p9uwq1x7359irhmR
+	 2xTws3s23AqMhGwdCxjblRMVEoBm0znN7ISOB32RWVoLH9pmAONbzVQZN3EQVAMKgdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=gSMWLVe9;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aa2GvIjl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC852606A6A6
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 21:14:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC852606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9848B606A31D
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 21:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=gSMWLVe9
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc36c77d2cso8204605e9.2
-        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 13:14:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797196442; x=1797801242; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Pzo3rNLNBTYpxcl5CMmJm17o1rSyEMLPxxnnVf1CMp4=;
-        b=gSMWLVe9ff7NNVppdLG8NpFm16cdinu+hkGKBjy7+Ja+uIrqUN/444mwpyOTjwLNWq
-         q8RxD3vCBjTC9rE3iMMSB9gMB0YJEcEIGtzRBh7xjYGU+HOq6rrfQCKJb8GDFpL85UyD
-         zuZUKCcAz4JCRyykDAEV+g7SO2NGSPrvqdXDjlyRPd8bXZwAyyA02JJxV+NZEsQqDAA9
-         CPMo+DY+iFpESvw6ffLFSfRtqNt89CZxYs6pTEDafcx9J/dKU1lautbMWpU7a7oNJB5o
-         KKPI9aFe/8FSxv4l9AqbG7N2Eex6IESgx+rYuitexvRJHbySixcMjgre6m4LkFJDZpkO
-         qDYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797196442; x=1797801242;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pzo3rNLNBTYpxcl5CMmJm17o1rSyEMLPxxnnVf1CMp4=;
-        b=OSWMJWJ14iDFy+FPUPXzj9uH5mn+C7guH/b9mHvR5Rj/yqwT5Bphm9TWdFvdu51u0B
-         7xUUv1nKP9WgbZmw3s5cAlBW/zmewNFsSkkDzDAtPo6mAHQCZ1tTtsqgtW1NCL3U+SGr
-         BWPDHwIv2ZGcbAKsIyfXCTf8FT7CEOur+pgxJquDaNqM3PLa2Cm9iXt+9XJq1v30G1RU
-         M937eoq18GCCz/4SkVNYikytcqFQUlaRYJEhoELxq1ikPfSjg8xwFaLFW71RC2W117wf
-         0miijg9aww6DZsiD/m//2V6l9G9Zp0jPsBkIlPBvG0VnkjnXm16OERXoY8NkN2cBCzkz
-         /aVg==
-X-Gm-Message-State: APuU4Z9KtDKPJ6RkjDuq5iErgod809Masvq+j6WAd6h0aBsrgy8QhrZm
-	6RUGZjQ0hlBzqJKYBtR8NNitgTbxvuxEgkWss2AQ10xmcTYeeGMXxh9JutAZi/s5cBg2TeRSEAV
-	T2ABHf/E=
-X-Gm-Gg: AZFdTZdPhHSr63qUcd+zfXJd3WnPjZsK0ePygJ629NwtW1415Pc6pxH4gwQ8QLCyyNI
-	dXNmNAJccYrodYtTBrdcKqowkIhnu66bSy/3OpiBMAiPEQ+NOLPk/Z+q0dehL5ltJlOixwKJ85Z
-	lzZGxwq7ciPpLPDsk7/3zjTYKd9J4fMc13KaHi9F6qWYVbAMx0LWJ5ShQRVTg/Xw+PG6/aNJdDE
-	bnqeWDXpl9uMVMOVZtkFbdm43IyaAG2UBNFAPYmlrix0SrF/9vNmZA9X5jULNFWIhhEWma2W8cy
-	kcg7O5ZnE6J7lzmuQaU38+odzwldO1rV+VnHhGfoYyQTd+NNd5yTEfspAutnlIXQmjl9z5f0oy/
-	SjerkkXPOphKqJo15W8KHCRJzBZpbEGy4ADp1Nxtzx3bizXFJ0F9hRrTjpiqgp4VVdTKKPBSuxP
-	jkWzLJoDrEdqYpKSjJKaLstPu8raMwnjI29Gb0jVIqljqnhGsoOBsYvNotEC5Z2OwcVko4ooyUu
-	2bkPGLwVF4CkJYnakxDuuXoy+HgZ0n9CtT+chUq+ZRQvYJnD4BX2xSAw3UM/iJUe1wK2MJGC96o
-	b+pF60F08lqKYrJffQIifAcvHQshTqJjdsUXCdNk8BDfviMvN+o6v+xuHlrqw9bNQ852FRGD
-X-Received: by 2002:a05:600c:c093:b0:4bc:9068:fc57 with SMTP id 5b1f17b1804b1-4bc9068fe53mr41718805e9.14.1797196442279;
-        Sun, 13 Dec 2026 13:14:02 -0800 (PST)
-Received: from localhost (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc28ad69fesm138549445e9.2.2026.12.13.13.14.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:14:00 -0800 (PST)
-From: Nikolay Aleksandrov <razor@blackwall.org>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Mykola Lysenko <mykolal@meta.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	Nikolay Aleksandrov <razor@blackwall.org>
-Subject: [PATCH bpf-next v2 12/12] Documentation: bpf: describe XDP multi attachment
-Date: Sun, 13 Dec 2026 23:13:34 +0200
-Message-ID: <20261213211334.3483437-13-razor@blackwall.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261213211334.3483437-1-razor@blackwall.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aa2GvIjl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1F91F00936;
+	Sun, 13 Dec 2026 21:27:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797197266;
+	bh=Cuk0NAcgjSqhiPLSYSyFXR+dXvx88Q36XfjgpsaAzt4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Aa2GvIjl3fmSpqjfLoBM7uaSe2JSaYGeGcv0vYUDeZy5F03viFNBUUfcTHcyhgTeB
+	 24tYa8VzHS6t0lx4rVKT6DVbx2L6TBU614oWAOJEJzaVnIgNxKxcDt4OkYSeoB0Qpr
+	 dmvZ0VNmSu7Qu8Q9z4+qhZELtrBakPVVuT1JmsLY3VLAa8XDs9D9Tztu8zbhM5TvfL
+	 J9xR84LcQXjmirox0dy+yqv9FW5sRby4HHCf5xlOIe72fl0nFD+ox8qbEblpln18DD
+	 l+GMup3kYmSfrnDUy9HVUOfat3c9WVkumEyuEc5Qkwj0TDLl3EHBIo09J3JRrpO0NN
+	 4vfnADeCk4s4Q==
+Message-ID: <sashiko-outbox-267286@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v2 11/12] selftests/bpf: test XDP multi
+ attachments
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nikolay Aleksandrov" <razor@blackwall.org>, bpf@vger.kernel.org
+In-Reply-To: <20261213211334.3483437-12-razor@blackwall.org>
 References: <20261213211334.3483437-1-razor@blackwall.org>
+ <20261213211334.3483437-12-razor@blackwall.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,147 +60,73 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 21:27:46 +0000
 
-Document the attachment, ordering, verdict and query semantics of
-BPF_XDP_INGRESS links, including how they interact with the legacy XDP
-program.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/bpf: xdp_redirect() redirects sync_rx() marker in
+  test_redirect()
+--
 
-Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
----
-v2:
- - The revision and the fragment support of a native chain reset when
-   the last multi link is removed, since the legacy program is
-   reinstalled then (sashiko)
- - Describe the query of multi links only, XDP_NEXT as the
-   bpf_redirect_map() lookup failure action, and drop the CAP_NET_ADMIN
-   requirement (Alexei)
----
- Documentation/bpf/index.rst     |   1 +
- Documentation/bpf/xdp-multi.rst | 102 ++++++++++++++++++++++++++++++++
- 2 files changed, 103 insertions(+)
- create mode 100644 Documentation/bpf/xdp-multi.rst
+commit bf5d9cf6653e234aacb54ec3b0dc81baa3a745d7
+Author: Nikolay Aleksandrov <razor@blackwall.org>
 
-diff --git a/Documentation/bpf/index.rst b/Documentation/bpf/index.rst
-index 638a00d42bc2..8a4bb28ecffa 100644
---- a/Documentation/bpf/index.rst
-+++ b/Documentation/bpf/index.rst
-@@ -34,6 +34,7 @@ that goes into great technical depth about the BPF Architecture.
-    linux-notes
-    other
-    redirect
-+   xdp-multi
- 
- .. Links:
- .. _BPF and XDP Reference Guide: https://docs.cilium.io/en/latest/bpf/
-diff --git a/Documentation/bpf/xdp-multi.rst b/Documentation/bpf/xdp-multi.rst
-new file mode 100644
-index 000000000000..fa984a6a06f2
---- /dev/null
-+++ b/Documentation/bpf/xdp-multi.rst
-@@ -0,0 +1,102 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+====================
-+XDP multi attachment
-+====================
-+
-+The ``BPF_XDP_INGRESS`` attach type lets several applications attach XDP
-+programs to the receive path of one network device. Each attachment is a
-+``BPF_LINK_TYPE_XDP`` multi link. The existing netlink and ``BPF_XDP`` link
-+interfaces keep managing a single legacy program on the same device and mode.
-+Their ``XDP_FLAGS_UPDATE_IF_NOEXIST`` and ``XDP_FLAGS_REPLACE`` flags only
-+apply to the legacy program, and removing the legacy program leaves the multi
-+links attached.
-+
-+Attaching
-+=========
-+
-+Use ``BPF_LINK_CREATE`` with ``BPF_XDP_INGRESS`` and the device's ifindex.
-+Set ``link_create.xdp.mode`` to ``XDP_FLAGS_SKB_MODE`` for generic XDP or
-+``XDP_FLAGS_DRV_MODE`` for native XDP. Native mode requires a driver with XDP
-+support. Stacked devices propagate the attachment to their
-+lower devices in the same way as a legacy native program.
-+
-+A link is appended by default. ``BPF_F_BEFORE`` and ``BPF_F_AFTER`` place it
-+relative to another multi link or program, given by ``relative_fd`` or, with
-+``BPF_F_ID``, by ``relative_id``. Set ``BPF_F_LINK`` if the reference names a
-+link. ``expected_revision`` rejects the request with ``ESTALE`` if the
-+attachments changed since the revision was queried. Zero skips the check.
-+
-+``BPF_LINK_UPDATE`` replaces a link's program in place. A link is released
-+with ``BPF_LINK_DETACH`` or when its last reference is dropped. A chain holds
-+up to 63 links.
-+
-+Execution order
-+===============
-+
-+Multi links run in their attached order, followed by the legacy program if
-+one is attached. A program returns ``XDP_NEXT`` to continue with the next
-+program. ``XDP_NEXT`` from the last multi link, with no legacy program,
-+results in ``XDP_PASS``. Any other verdict ends the chain. Each program sees
-+the packet geometry changes made by the programs before it. ``XDP_NEXT`` is
-+also accepted as the lookup failure action of ``bpf_redirect_map()``, so a
-+program can redirect to an ``AF_XDP`` socket or device when the map has an
-+entry and let the chain continue otherwise.
-+
-+The legacy program keeps its original verdict semantics: whatever it returns
-+is the final verdict, including a return value of ``XDP_NEXT``, which drivers
-+treat as an invalid action.
-+
-+Native members and the legacy program must agree on fragment support. The
-+first multi link fixes the fragment support of the chain until the last
-+multi link is removed. Generic mode chains require linear packets, so they
-+cannot be attached while TCP header-data split is enabled on the device, and
-+header-data split cannot be enabled while one is attached.
-+
-+Unregistering the device detaches all multi links. Open or pinned links can
-+still be inspected afterwards, but no longer report a device or mode.
-+
-+While multi links are attached, drivers run an internal chain program.
-+Invalid-action warnings and XDP tracepoints raised by drivers report that
-+program, which has no ID or name, rather than the program that returned the
-+verdict. Attach ``fexit`` to a member program to see its verdicts.
-+
-+Query
-+=====
-+
-+``BPF_PROG_QUERY`` with ``BPF_XDP_INGRESS`` reports the multi links of a
-+device in execution order, in the same format as tcx. Native and generic XDP
-+cannot be active on a device at the same time, so the query reports the mode
-+that has multi links. The legacy program is reported by rtnetlink as before.
-+
-+``revision`` changes when multi links are attached, detached or updated. It
-+starts at one and restarts when the last multi link of the device is removed.
-+
-+rtnetlink reports a mode as attached while it has multi links. The program
-+ID attributes are only present for a legacy program, so a device with only
-+multi links reports an attached mode without a program ID.
-+
-+``bpf_link_info.xdp.attach_type`` is ``BPF_XDP_INGRESS`` for a multi link and
-+``BPF_XDP`` for a legacy link. ``bpf_link_info.xdp.mode`` is
-+``XDP_FLAGS_SKB_MODE``, ``XDP_FLAGS_DRV_MODE`` or ``XDP_FLAGS_HW_MODE``, and
-+zero once the link has no device. The link's fdinfo shows the same values.
-+
-+libbpf
-+======
-+
-+``bpf_program__attach_xdp_multi()`` creates a multi link. ``mode`` selects
-+``XDP_FLAGS_SKB_MODE`` or ``XDP_FLAGS_DRV_MODE``.
-+
-+.. code-block:: c
-+
-+    #include <bpf/libbpf.h>
-+    #include <linux/if_link.h>
-+
-+    struct bpf_link *attach_first(struct bpf_program *prog, int ifindex)
-+    {
-+	    LIBBPF_OPTS(bpf_xdp_multi_opts, opts,
-+			.flags = BPF_F_BEFORE,
-+			.mode = XDP_FLAGS_DRV_MODE);
-+
-+	    return bpf_program__attach_xdp_multi(prog, ifindex, &opts);
-+    }
--- 
-2.47.3
+selftests/bpf: test XDP multi attachments
 
+This commit adds BPF selftests exercising XDP multi link attachments,
+ordering, queries, updates, redirects, fragments, and teardown on a veth
+pair.
+
+> diff --git a/tools/testing/selftests/bpf/progs/test_xdp_multi.c b/tools/t=
+esting/selftests/bpf/progs/test_xdp_multi.c
+> new file mode 100644
+> index 0000000000000..b0128daa8eb87
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/progs/test_xdp_multi.c
+
+[ ... ]
+
+> +SEC("xdp")
+> +int xdp_redirect(struct xdp_md *ctx)
+> +{
+> +	return bpf_redirect(redirect_ifindex, 0);
+> +}
+> +
+> +SEC("xdp")
+> +int xdp_redirect_next(struct xdp_md *ctx)
+> +{
+> +	if (is_test(ctx))
+> +		__sync_fetch_and_add(&next_hits, 1);
+> +	return bpf_redirect_map(&empty_devmap, 0, XDP_NEXT);
+> +}
+> +
+> +SEC("tcx/ingress")
+> +int tc_count(struct __sk_buff *skb)
+> +{
+> +	if (skb->protocol =3D=3D bpf_htons(TEST_PROTO))
+> +		__sync_fetch_and_add(&passed[skb->ifindex =3D=3D out_ifindex], 1);
+> +	else if (skb->protocol =3D=3D bpf_htons(MARK_PROTO))
+> +		__sync_fetch_and_add(&marks, 1);
+> +	return TCX_PASS;
+> +}
+
+[Severity: Medium]
+Does xdp_redirect() divert the sync_rx() MARK_PROTO frame to xp0 instead
+of letting it pass to xdpm1 TC ingress?
+
+In test_redirect(), xdp_redirect() runs after xdp_redirect_next() on
+xdpm1, and tc_count() is attached to both xdpm1 and xp1.  Because
+xdp_redirect() does not check is_test(ctx), the MARK_PROTO frame sent by
+sync_rx() is redirected to xp0 instead of reaching xdpm1 TC ingress.
+
+tc_count() then increments marks on xp1 without checking
+skb->ifindex !=3D out_ifindex, so sync_rx() completes without draining
+xdpm1 TC ingress before the not-delivered-at-ingress check.
+
+Returning XDP_PASS when !is_test(ctx) in xdp_redirect() and only
+counting marks when skb->ifindex !=3D out_ifindex in tc_count() would keep
+the synchronization barrier on xdpm1.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213211334.3483=
+437-1-razor@blackwall.org?part=3D11
