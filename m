@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797202918;
-	b=A//EOmbOMBYOUyWn5DpwjOFE7D8+YPy/M/nIVyZth/rgYj84vKxef5IXO50N8HUNg/gR
-	 3OQ0tk/J9vv6EaeNJ0uEa5BbXgLfRzUmL3huUuAhiJl6Jzx9xtHeNh42C4sdxvvskotmI
-	 +7chZwWnvLH02I9mYBrQEDS420zptnmzuCfrCi2WpfZ1K1dnXanW3B9Nc0gUfkO/xJ963
-	 b7c9LhFJq8gPOhcctKOeXKUTyrP2ta6CqwkMyJ12OFkmazTgQtm5Se8Hdnv6qzmB56nF8
-	 Ncv0Dl+UYcFbqyZwRq4LFNKIBXkNbEUcUDJ5cETisAArGYDzHKh+5rtPPD+CTIbNcrA==
+	t=1797203204;
+	b=soj1BWKDpAeHmXsf1ZPKFkWAUzsOdk1IGxph2ewzCKIxIa+A0uQ9C/6Q4CBAhKA6jEDa
+	 sbBhMi603NyfABWd6ff5KPY0yNbDQcHEWUYlVw+dJAPiLySXM3BA1suMUCxtfafKc6Wti
+	 HDdZ0bHBhI48OSsb9EqcWRmKHg+HpxcZaTbKhM5FczHvjxuzWRtTTEZr1FqaIPx6I1SDi
+	 6GlpOpZfqo63L0fiKEkWiX5RPc06maAt0gDyS0Yr9+UwHosWYncEnEC68cIUMfOJvn5gt
+	 DmpDczDujgQjuidy6s89d34MvVA1lzC0NxIQuExgslAozYAP8YeK6XuDu55tb2/aIZg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202918;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GNsQBRQtrYJotHB9FcC0uvCFPBbXxLtiI3izHhylwyI=;
-	b=5WeSGTXTrVz+YPMzzco6Vd4IYB8UBJ3FuMqacPvoEoOOJ9lBMlA01kOSFxyCWFx0pHre
-	 NlEEJwfZMUVdgR+T9NbtE69273yLGxDOvQOSMX3bv4JLyh5notybLOU2rK5/hG/FQIEGp
-	 0GNxYYb6AbsemBN+BdNVD8pMcEx0XeBojqnMCN4GmIYEJzQgIuem1aWQ6Y+LExHVekJJZ
-	 YiWDF2yA2EsVKHgJsMOojeorwt0j8enm1/3dFk6rKuk8BYpleeco+23NFtG9Z5nBaUNZQ
-	 ifMKmcNmwA0gUGii3KuGZA7FDTonVX1DpZzMKpHvHGR9EXTZ64DusxEASuW158wIXdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203204;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=d7h1eT3fFCZAEe0l+1j8NNgTBxnM6rm72R/XbsZRQSU=;
+	b=xUfyJzwiylDNGwJ4MtWrZ16mjVdgHeSeQ369bc27u8NQMaUt+bwFvQh3H9OwHb/T4ZpR
+	 hFm2z1QkYMxs2NjjSC2jH1cHXJ6XVlS10XCGjV5Sppbvn0ajHUxBTbkk+E/BCRfa3s2Vg
+	 W3PJCO0KB2bm8HAe7kdtBRu0hV+AccYTB36Sp0PzuHQKVulLhkwmCgJliyVuYVRut+9Ex
+	 hYu0EQrKZTtpIo1yLfVft8cJCjw2PKrqArrle3PL7ja31w9Q3/92ZR3XM1Gund5xUlqmU
+	 kJlzu6KYnPHUAy9IsEQGXKM8PVVUZVSLb84JYUd9gcAHRU0gNTfIYr6Kqq3WPnHgd6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXHktJPN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CA63606A682;
-	Sun, 13 Dec 2026 23:01:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXHktJPN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797202918;
-	b=XOXc6dRD0QLJCNka7dFGD/kFiU24h+bJHSzT2tXdvf9qgRpAM9OmbbVp5o4UXU/Dyq4R
-	 WiKW+dOMLBuHzdbRrHL6UGnxGslgitWa1+24/lFT3ahCRDIZ+g9L/ext6h0H+AjqqmEZc
-	 fF5hcnCUUWX2JeAcAGgS0q7pDnKrodS9SkNblCrPrm9CStUc0ugE8dYdARReOtSOuwqEf
-	 M4jS8HCK7VnnHe2DLvOkQK0PxcRBzns8Fx7DseQ8Zq1c2yK2+JIwj4jaNFpstKfB6FS97
-	 DNZGEjtO2XDTJ4v9NMhU83iXclh7IgFgEi2R8SNCARgYo+p9aspOjJpMGAsIh4Upy3g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797202918;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GNsQBRQtrYJotHB9FcC0uvCFPBbXxLtiI3izHhylwyI=;
-	b=llDUN5eN2M7V44jRFzciwoxjEaldFUN9eKeearthqJC9LORPm6llHm795sjt4kBq9Llq
-	 nihhLO6RkaqyJX87DWYhOgxqBDm+ev+mYtOWUichVP3pQKGpyochZMzF/YQtLv7W6TvWl
-	 O7XWUDDEMXHGWF4ZyNslhhzQaxMy6ZjREsNHc3KIDLKbYKHTMB6tZT5sVnxyeVTsSltYT
-	 MFyjF+y5qSGUYOGsAKM4PwzTC/z+BvhkRRQThMdJh44fIvzIE+Gj4ZkFyKjegQafbsATD
-	 eowuPLgxUgce7zVFGju4hjWRRYKKS1kvqOdl/1yXdrLVasHwbPFLsQ5qaH0xsmghOKA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O/c1F5LW";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 84CEF1F01565;
-	Sun, 13 Dec 2026 23:01:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202918;
-	bh=GNsQBRQtrYJotHB9FcC0uvCFPBbXxLtiI3izHhylwyI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NXHktJPN6Pg41iHSto8mSPhvdsW63P5At0hItChaopc7yTIPxdv4ZF+VRDfz01KRw
-	 aZpQZPl8kfWbFopF5YSkRSFYvbNW6exvse64FN69CXjDPZQ97yzmtWIikMZayDa2nH
-	 vVoGzgzIea2X0+jJvX7opoclJGwx/8jGxrcj1Mp5ZByRcl6/DhQhGfHCrlfHtcTdiz
-	 u1xsBFMjpEIYvofJtKrgVSUfGop/AE+kwF+32wxcjZETA2KLo+Br6FjSnX1MlxsL3E
-	 uvfmZOet8NYJBS3XepiT6zO16UG3nQOT1ihds5z6oGULbnCLrv/kgxR5BSos5/SbR0
-	 gQkRYLbGbpIVA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0D1EF5376C;
-	Sun, 13 Dec 2026 23:01:56 +0000 (UTC)
-From: Enzo Venturi via B4 Relay <devnull+rx.enzoventuri.com@kernel.org>
-Date: Sun, 13 Dec 2026 17:59:50 -0500
-Subject: [PATCH 3/4] kasan: test shared vmalloc shadow
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8246C606A31D
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 23:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8246C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O/c1F5LW
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f04cf66b67so845335e0c.3
+        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 15:06:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797203202; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bX1JAhN65EinCvhftk2qBcB8iGZC7x48R7BrIxmPqmfV4osElvxXLppj0oq3uETHVX
+         Sl1cL9OcOPuzoF6xB8Iyi70GmdVgIVI/coLPXheMGVb4U1apnUDBFLpB4EZUY+52FAHH
+         d50gFT4CkXk4crgAjRyeAiov+OQ7bAVe9IhsrAA5hMPmO3Pa8sYUwicAtRdIeTG6O5ax
+         MDP7mKibz7aWcLOvZZklpFfIjUP9aVW921CITIonXT26Gh/OWFqcm33D5/fJjlju7Nr+
+         cLIx0WxzC7nTVWMvJYzxkDkkarDYX7aMrzUZREQ3y9NCir3Y65uOWBqeS7XUdLW+jYWg
+         Afxw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=d7h1eT3fFCZAEe0l+1j8NNgTBxnM6rm72R/XbsZRQSU=;
+        fh=DF7wuetHk2ZKJLjua6264ZuZhM47W6K7OhYNvKkaBxA=;
+        b=kvZDRlcMweehDNznhUS16Tb/7lZvX9EpP4/1lhvkzLTr5P9JbFnsSrgYS99aDe7uO5
+         tDr/+7yYXnWHA26BWZFnlceKdR66bD+6bSNb7EK+KR7//+a0OB1wYZHBjhUUeBeHo3Pe
+         +Qfik01bthdCDezTM2NpmrMq4ABTtNr2w3wpuzbCtz7qMLFGt9RFebvuykwPZDLo67qo
+         Dtpfc2Z7G3NzjmxybJdg01mSgf4H16b9ci17JX5kmf5XAWilgJiowTdUl0yF3N8T/9eN
+         62rlvcDNTV+xstqmDgMYTRbaMi9lKegXxeuBxUM/5W4ufhK/cNreOnjV/q+D5gLNFYme
+         QEig==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797203202; x=1797808002; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d7h1eT3fFCZAEe0l+1j8NNgTBxnM6rm72R/XbsZRQSU=;
+        b=O/c1F5LWt+1+u2HBcT25Bn/YH20Q8kWNmwTopmyv7ErnDZ9ofMYTVzprqRoUoRR8+L
+         XJi1Ku+l4Ftvr2aLW6MG6yVW0i6E7BUp7xb13iX1hV84wKHR2wPOCtGpIUSYzAHB0Ec0
+         8AEkrZhYb+K9F9h8LJk0cVs9eCmHJgYMt68v+ow/10SL1i32KcdGxr4f8U+8r7ZPt0sB
+         /GtLCMUopfvR6iPgMcFThHhp+9dtgyVQFRF7n67z/AMrKVe+a9KemQdDWouBPnCSWh43
+         uLNNWv6rwnWdM4LR7QR9iTV/fSmr75BTvG1gLMHaDs2vkZlOJQEALXfCJOqnEb0Dr+/P
+         x8Ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797203202; x=1797808002;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=d7h1eT3fFCZAEe0l+1j8NNgTBxnM6rm72R/XbsZRQSU=;
+        b=XADTDQV/5bU7e+XKIE0AXf6dH2CdtZw2MSNnC4J3HsrgzkVKZQ28b49GyjH226UlcJ
+         ErEdrIn4gkwQYIhiyTegACAo9P6AzXYc/2KUT9+W/ribwObi8YbLdTIY0A/UUxS7zk1U
+         z6E29gKjBs/ULPD8deRNlOrzdq5pJLl6ysCSIwovRfsN6DQ0wtLFwz7WO4KOIlf63ZKL
+         reQYltSKtJawC2Vy69l70gs8alNizSftwJIu1Szac5am228Ml5Y4d/VejzFbI+rDZOff
+         ZtY8a3nIuG6/731KtmknoKAnZYVjMql084lA4jkNjER0nVzWoy2nGZuq2dpqUCi0Jvb+
+         077w==
+X-Gm-Message-State: AB4q+uGblGZ95MUC5Ya7c8ZyzMwJjubDaHDXOQh6F/0RsviRT6W+QEkY
+	lH6FNrJ6UQO30re+V6Y2PIqXe1Vjlv7Xx9HmPeb7Gx+qb95gmadjfMqVVsuwAOycMaM3dDHpdrY
+	MFdsJsaBZSfaPpsVtmOYnX9eRCSQody38Dis4Qzg=
+X-Gm-Gg: AZFdTZeGBfiIvKQz9L/ilyPaNREqnsO/nezmKQeHhzi/jSvJzO6CQoAtkcFb3TmIuT/
+	x/HZikub+cmPMWMUPLCidbv8XuxPJI3zQwQcZqGv9xryBKynWbZSx7EW+RcFp9SMMAzxMPaK0pT
+	LWe+vwsE7mO85yvwa/8R4MV3O/AHiTb8uH8OAga9ICNHmzHSuv1AE7Nk0HoZDmGVSiY0fZCNly0
+	N/RtaLyXETrlTBXDV8ZPpExJb7pvd+6uNhZkjErpCqb7opRXEcPP7y9djIkP0WTm+rJ8pCKqbXF
+	wGg4zw63gIA5LuQiX3zM4ZUZDdvl30ZCFFzZE+ZGgqSH5L/J+vAOZ2AwwSSnKpbQby1DgWlIcTL
+	HIL98Hh6jBQqZhIlDgqwue2R/kVkEKQJxAI8KhzaVBaQIvpCHHE+FhTgNHOlwepXqA4Oa4UzUpR
+	dnXiuAvJX85Rtloj3YxpNr5PJ1R8tGEujHEw7PAv8cjNrbp9LBVVCjMYAhHl5CggSV28m+VyNDB
+	DbySnM=
+X-Received: by 2002:a05:6122:7ce:b0:5f0:494a:2672 with SMTP id
+ 71dfb90a1353d-5f1802192ddmr2493236e0c.4.1797203202290; Sun, 13 Dec 2026
+ 15:06:42 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 13 Dec 2026 17:06:41 -0600
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 13 Dec 2026 18:06:25 -0500
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -82,522 +105,55 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-kasan-sparse-shadow-v1-3-9d0de5194925@enzoventuri.com>
-References: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
-In-Reply-To: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
-To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
- Alexander Potapenko <glider@google.com>, 
- Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
- Vincenzo Frascino <vincenzo.frascino@arm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, 
- Randy Dunlap <rdunlap@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>
-Cc: kasan-dev@googlegroups.com, linux-mm@kvack.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Enzo Venturi <rx@enzoventuri.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=17080;
- i=rx@enzoventuri.com; h=from:subject:message-id;
- bh=7BcMdXGFM0rGIWWVi+ju709aVrwYugY7PFQtM5rjSa0=;
- b=owGbwMvMwCUWa2A3rdeuehnjabUkhmx55SmfY327mPIyf+e1NIpXePmzbP29jWGCxJLpZ5Z95
- eMPb77fMZGFQYyLwVJMkeXz90Vus//kT+pteaQEM4eVCWSItEgDAxCwMPDlJuaVGukY6ZlqG+oZ
- Ahk6RgxcnAIw1ZFMDH94oj8dub3zc/ndzvDfUTMyWhb4T3W/cbXK6eS5N4oeqxffZvifX75mSsR
- 6UYOg752x8mdM17YtO7yvsMvvxCJbBUOpoBVcAA==
-X-Developer-Key: i=rx@enzoventuri.com; a=openpgp;
- fpr=6610CDB0C745DECA18C5BECAD65DC95183336518
-X-Endpoint-Received: by B4 Relay for rx@enzoventuri.com/default with
- auth_id=1866
-X-Original-From: Enzo Venturi <rx@enzoventuri.com>
-Reply-To: rx@enzoventuri.com
-Content-Transfer-Encoding: 7bit
+From: "Mac K." <mackontny@gmail.com>
+Date: Sun, 13 Dec 2026 17:06:41 -0600
+X-Gm-Features: Aa3M54ry0D9vCfzKD2wJHd1KI9XyP-kMSQtOR5HEXRRFzXujJ24bXBQyhCNq5UU
+Message-ID: <CABbdYBNf7EruhAMeEk2hhB+-mVh9L=hVtdBkHKa-f1FHdoPWiw@mail.gmail.com>
+Subject: [PATCH bpf v2] libbpf: reject reserved st_shndx for STT_SECTION
+ symbols in linker
+To: bpf@vger.kernel.org
+Cc: andrii@kernel.org, eddyz87@gmail.com, ihor.solodrai@linux.dev, 
+	ast@kernel.org, daniel@iogearbox.net
+Content-Type: text/plain; charset="UTF-8"
 
-From: Enzo Venturi <rx@enzoventuri.com>
+linker_sanity_check_elf_symtab() validates section indices only when
+st_shndx < SHN_LORESERVE, allowing STT_SECTION symbols with reserved
+indices such as SHN_ABS (0xfff1) or SHN_COMMON (0xfff2) to pass.
 
-Add KUnit tests under Generic KASAN with CONFIG_KASAN_VMALLOC covering
-shared shadow backing for eligible VM_SPARSE reservations: layout and
-fallbacks (VM_SPARSE | VM_ALLOC retaining distinct writable shadow,
-empty-interior fallback, partial-granule tail redzones, guard pages, and
-VM_NO_GUARD), cross-reservation isolation and local/remote CPU poisoning
-while reservations remain live, neighbor survival across teardown and
-purge, and mapping/owner reference release verified via explicit page
-pins after vm_unmap_aliases() without post-free shadow accesses or VA
-reuse assumptions.
+Later, linker_append_elf_relos() indexes obj->secs[src_sym->st_shndx]
+directly whenever a relocation references an STT_SECTION symbol,
+causing an out-of-bounds read and SEGV on malformed ELF inputs.
 
-Signed-off-by: Enzo Venturi <rx@enzoventuri.com>
+Reject STT_SECTION symbols with st_shndx >= SHN_LORESERVE during symtab
+sanity checking. Verified with a minimal crafted EM_BPF object under
+ASan/UBSan: linking now fails cleanly with -EINVAL while a matching
+object with a valid section index still links and finalizes cleanly.
+
+Fixes: faf6ed321cf6 ("libbpf: Add BPF static linker APIs")
+Signed-off-by: Maciej Kontny <mackontny@gmail.com>
 ---
- mm/kasan/kasan_test_c.c | 424 ++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 424 insertions(+)
+v2:
+- Keep all diff lines under 72 chars to avoid mail client line wrapping.
 
-diff --git a/mm/kasan/kasan_test_c.c b/mm/kasan/kasan_test_c.c
-index 3c9ffee80..71cf59cb4 100644
---- a/mm/kasan/kasan_test_c.c
-+++ b/mm/kasan/kasan_test_c.c
-@@ -9,6 +9,8 @@
- 
- #include <kunit/test.h>
- #include <linux/bitops.h>
-+#include <linux/cacheinfo.h>
-+#include <linux/cpumask.h>
- #include <linux/delay.h>
- #include <linux/io.h>
- #include <linux/kasan.h>
-@@ -21,10 +23,12 @@
- #include <linux/random.h>
- #include <linux/set_memory.h>
- #include <linux/slab.h>
-+#include <linux/smp.h>
- #include <linux/string.h>
- #include <linux/tracepoint.h>
- #include <linux/uaccess.h>
- #include <linux/vmalloc.h>
-+#include <linux/workqueue.h>
- #include <trace/events/printk.h>
- 
- #include <asm/page.h>
-@@ -2054,6 +2058,419 @@ static void vmalloc_oob(struct kunit *test)
- 	 */
- }
- 
-+#if !defined(MODULE) && defined(CONFIG_KASAN_GENERIC) && \
-+	defined(CONFIG_KASAN_VMALLOC) && !defined(CONFIG_UML)
-+static bool shadow_pte_info(unsigned long addr, bool *is_ro, unsigned long *pfn)
-+{
-+	unsigned long shadow = (unsigned long)kasan_mem_to_shadow((void *)addr);
-+	pgd_t *pgdp = pgd_offset_k(shadow);
-+	p4d_t *p4dp;
-+	pud_t *pudp;
-+	pmd_t *pmdp;
-+	pte_t *ptep, pte;
-+
-+	if (pgd_none(*pgdp))
-+		return false;
-+	p4dp = p4d_offset(pgdp, shadow);
-+	if (p4d_none(*p4dp))
-+		return false;
-+	pudp = pud_offset(p4dp, shadow);
-+	if (pud_none(*pudp) || pud_leaf(*pudp))
-+		return false;
-+	pmdp = pmd_offset(pudp, shadow);
-+	if (pmd_none(*pmdp) || pmd_leaf(*pmdp))
-+		return false;
-+	ptep = pte_offset_kernel(pmdp, shadow);
-+	pte = ptep_get(ptep);
-+	if (pte_none(pte))
-+		return false;
-+	if (is_ro)
-+		*is_ro = !pte_write(pte);
-+	if (pfn)
-+		*pfn = pte_pfn(pte);
-+	return true;
-+}
-+
-+static void expect_shadow_ro(struct kunit *test, unsigned long addr,
-+			     bool expect_ro, unsigned long *pfn)
-+{
-+	bool is_ro = !expect_ro;
-+
-+	KUNIT_ASSERT_TRUE(test, shadow_pte_info(addr, &is_ro, pfn));
-+	KUNIT_ASSERT_EQ(test, is_ro, expect_ro);
-+}
-+
-+static void expect_kasan_read_fail(struct kunit *test, unsigned long addr)
-+{
-+	KUNIT_EXPECT_KASAN_FAIL(test,
-+				kasan_int_result = kasan_check_read((void *)addr, 1));
-+	KUNIT_EXPECT_FALSE(test, kasan_int_result);
-+}
-+
-+static void vmalloc_kasan_shared_shadow_layout(struct kunit *test)
-+{
-+	const unsigned long gran = KASAN_MEMORY_PER_SHADOW_PAGE;
-+	unsigned long addr, req, u_start, u_end, nr_interior;
-+	unsigned long pfn0, pfn1;
-+	struct vm_struct *area;
-+	struct page *page;
-+
-+	if (cpu_dcache_is_aliasing())
-+		kunit_skip(test, "Shared shadow disabled on aliasing D-cache");
-+
-+	/* VM_SPARSE | VM_ALLOC retains ordinary writable shadow with distinct pages. */
-+	area = get_vm_area(3 * gran, VM_SPARSE | VM_ALLOC);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, area);
-+	u_start = ALIGN((unsigned long)area->addr, gran);
-+	expect_shadow_ro(test, u_start, false, &pfn0);
-+	expect_shadow_ro(test, u_start + gran, false, &pfn1);
-+	KUNIT_EXPECT_NE(test, pfn0, pfn1);
-+	free_vm_area(area);
-+
-+	/* Small VM_SPARSE (empty interior) falls back to ordinary writable shadow. */
-+	area = get_vm_area(PAGE_SIZE, VM_SPARSE);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, area);
-+	addr = (unsigned long)area->addr;
-+	expect_shadow_ro(test, addr, false, NULL);
-+	expect_shadow_ro(test, addr + PAGE_SIZE, false, NULL);
-+	KUNIT_EXPECT_TRUE(test, kasan_check_read((void *)addr, 1));
-+	expect_kasan_read_fail(test, addr + PAGE_SIZE);
-+	free_vm_area(area);
-+
-+	/* Partial-granule tail redzone and guard page diagnostics. */
-+	req = 3 * gran + PAGE_SIZE / 2 - 5;
-+	area = get_vm_area(req, VM_SPARSE);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, area);
-+	addr = (unsigned long)area->addr;
-+	u_start = ALIGN(addr, gran);
-+	u_end = ALIGN_DOWN(addr + req, gran);
-+	KUNIT_ASSERT_GE(test, u_end - u_start, 2 * gran);
-+	if (u_start > addr)
-+		expect_shadow_ro(test, addr, false, NULL);
-+	expect_shadow_ro(test, u_start, true, &pfn0);
-+	expect_shadow_ro(test, u_end - gran, true, &pfn1);
-+	KUNIT_EXPECT_EQ(test, pfn0, pfn1);
-+	expect_shadow_ro(test, u_end, false, NULL);
-+	expect_shadow_ro(test, addr + PAGE_ALIGN(req), false, NULL);
-+
-+	page = alloc_page(GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, page);
-+	{
-+		unsigned long tail_page = addr + ALIGN_DOWN(req, PAGE_SIZE);
-+		char *buf = area->addr;
-+
-+		KUNIT_ASSERT_EQ(test,
-+				vm_area_map_pages(area, tail_page,
-+						  tail_page + PAGE_SIZE, &page),
-+				0);
-+		OPTIMIZER_HIDE_VAR(buf);
-+		buf[req - 1] = 0x5a;
-+		KUNIT_EXPECT_EQ(test, buf[req - 1], (char)0x5a);
-+		KUNIT_EXPECT_KASAN_FAIL(test,
-+					kasan_int_result = ((volatile char *)buf)[req]);
-+		expect_kasan_read_fail(test, addr + PAGE_ALIGN(req));
-+		vm_area_unmap_pages(area, tail_page, tail_page + PAGE_SIZE);
-+	}
-+	__free_page(page);
-+	free_vm_area(area);
-+
-+	/* VM_NO_GUARD preserves requested size and backs interior with one RO page. */
-+	area = get_vm_area(4 * gran, VM_SPARSE | VM_NO_GUARD);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, area);
-+	addr = (unsigned long)area->addr;
-+	KUNIT_EXPECT_EQ(test, area->size, 4 * gran);
-+	u_start = ALIGN(addr, gran);
-+	u_end = ALIGN_DOWN(addr + 4 * gran, gran);
-+	nr_interior = (u_end - u_start) / gran;
-+	KUNIT_ASSERT_GE(test, nr_interior, 3UL);
-+	expect_shadow_ro(test, u_start, true, &pfn0);
-+	expect_shadow_ro(test, u_end - gran, true, &pfn1);
-+	KUNIT_EXPECT_EQ(test, pfn0, pfn1);
-+	KUNIT_EXPECT_GE(test, page_ref_count(pfn_to_page(pfn0)),
-+			(int)(nr_interior + 1));
-+	KUNIT_EXPECT_EQ(test, READ_ONCE(*(u8 *)kasan_mem_to_shadow((void *)u_start)), 0);
-+	free_vm_area(area);
-+	vm_unmap_aliases();
-+}
-+
-+struct shared_remote_check {
-+	struct work_struct work;
-+	unsigned long poison_a1;
-+	unsigned long poison_a2;
-+	unsigned long live_b;
-+	u8 shadow_a1;
-+	u8 shadow_a2;
-+	bool check_a1;
-+	bool check_b;
-+};
-+
-+static void shared_remote_check_work(struct work_struct *work)
-+{
-+	struct shared_remote_check *c =
-+		container_of(work, struct shared_remote_check, work);
-+
-+	c->shadow_a1 = READ_ONCE(*(u8 *)kasan_mem_to_shadow((void *)c->poison_a1));
-+	c->shadow_a2 = READ_ONCE(*(u8 *)kasan_mem_to_shadow((void *)c->poison_a2));
-+	c->check_b = kasan_check_read((void *)c->live_b, 1);
-+	c->check_a1 = kasan_check_read((void *)c->poison_a1, 1);
-+}
-+
-+static void run_shared_remote_check(int cpu, struct shared_remote_check *rc)
-+{
-+	schedule_work_on(cpu, &rc->work);
-+	flush_work(&rc->work);
-+}
-+
-+static void vmalloc_kasan_shared_shadow_poisoning(struct kunit *test)
-+{
-+	const unsigned long gran = KASAN_MEMORY_PER_SHADOW_PAGE;
-+	const unsigned long early_pfn = PFN_DOWN(__pa_symbol(kasan_early_shadow_page));
-+	unsigned long a_start, a_end, b_start, b_end;
-+	unsigned long a_first, a_last, b_first, b_last;
-+	unsigned long pfn_a1, pfn_a2, pfn_b1, pfn_b2;
-+	struct vm_struct *area_a, *area_b;
-+	struct page *page_a, *poisoned, *data_page;
-+	unsigned long nr_a, nr_b;
-+	int cur_cpu, remote_cpu;
-+
-+	if (cpu_dcache_is_aliasing())
-+		kunit_skip(test, "Shared shadow disabled on aliasing D-cache");
-+
-+	area_a = get_vm_area(4 * gran, VM_SPARSE);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, area_a);
-+	area_b = get_vm_area(4 * gran, VM_SPARSE);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, area_b);
-+
-+	a_start = ALIGN((unsigned long)area_a->addr, gran);
-+	a_end = ALIGN_DOWN((unsigned long)area_a->addr + 4 * gran, gran);
-+	b_start = ALIGN((unsigned long)area_b->addr, gran);
-+	b_end = ALIGN_DOWN((unsigned long)area_b->addr + 4 * gran, gran);
-+	nr_a = (a_end - a_start) / gran;
-+	nr_b = (b_end - b_start) / gran;
-+	KUNIT_ASSERT_GE(test, nr_a, 3UL);
-+	KUNIT_ASSERT_GE(test, nr_b, 3UL);
-+
-+	a_first = a_start;
-+	a_last = a_end - gran;
-+	b_first = b_start;
-+	b_last = b_end - gran;
-+
-+	/* Each reservation shares one private RO page; A and B never share. */
-+	expect_shadow_ro(test, a_first, true, &pfn_a1);
-+	expect_shadow_ro(test, a_last, true, &pfn_a2);
-+	KUNIT_EXPECT_EQ(test, pfn_a1, pfn_a2);
-+	KUNIT_EXPECT_NE(test, pfn_a1, early_pfn);
-+
-+	expect_shadow_ro(test, b_first, true, &pfn_b1);
-+	expect_shadow_ro(test, b_last, true, &pfn_b2);
-+	KUNIT_EXPECT_EQ(test, pfn_b1, pfn_b2);
-+	KUNIT_EXPECT_NE(test, pfn_b1, early_pfn);
-+	KUNIT_EXPECT_NE(test, pfn_a1, pfn_b1);
-+
-+	/* Pin A's backing page so reclamation can be verified safely after purge. */
-+	page_a = pfn_to_page(pfn_a1);
-+	get_page(page_a);
-+	KUNIT_EXPECT_GE(test, page_ref_count(page_a), (int)(nr_a + 2));
-+	KUNIT_EXPECT_GE(test, page_ref_count(pfn_to_page(pfn_b1)),
-+			(int)(nr_b + 1));
-+
-+	/* Active interior allows instrumented access. */
-+	data_page = alloc_page(GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, data_page);
-+	KUNIT_ASSERT_EQ(test,
-+			vm_area_map_pages(area_a, a_first, a_first + PAGE_SIZE,
-+					  &data_page),
-+			0);
-+	WRITE_ONCE(*(char *)a_first, 0x3c);
-+	KUNIT_EXPECT_EQ(test, READ_ONCE(*(char *)a_first), (char)0x3c);
-+	KUNIT_EXPECT_TRUE(test, kasan_check_read((void *)b_first, 1));
-+	vm_area_unmap_pages(area_a, a_first, a_first + PAGE_SIZE);
-+	__free_page(data_page);
-+
-+	/*
-+	 * Poison A while it is still live so its shadow mappings have a
-+	 * guaranteed lifetime and cannot race with asynchronous lazy purge.
-+	 */
-+	poisoned = kasan_poison_vmalloc_shared(area_a->addr,
-+					       get_vm_area_size(area_a),
-+					       area_a->requested_size);
-+	KUNIT_EXPECT_PTR_EQ(test, poisoned, page_a);
-+	KUNIT_EXPECT_EQ(test,
-+			READ_ONCE(*(u8 *)kasan_mem_to_shadow((void *)a_first)),
-+			(u8)KASAN_VMALLOC_INVALID);
-+	KUNIT_EXPECT_EQ(test,
-+			READ_ONCE(*(u8 *)kasan_mem_to_shadow((void *)a_last)),
-+			(u8)KASAN_VMALLOC_INVALID);
-+
-+	expect_kasan_read_fail(test, a_first);
-+	expect_kasan_read_fail(test, a_last);
-+	KUNIT_EXPECT_KASAN_FAIL(test,
-+				kasan_int_result = kasan_check_write((void *)a_first, 1));
-+	KUNIT_EXPECT_FALSE(test, kasan_int_result);
-+
-+	/* Reservation B remains completely unpoisoned. */
-+	KUNIT_EXPECT_EQ(test,
-+			READ_ONCE(*(u8 *)kasan_mem_to_shadow((void *)b_first)), 0);
-+	KUNIT_EXPECT_EQ(test,
-+			READ_ONCE(*(u8 *)kasan_mem_to_shadow((void *)b_last)), 0);
-+	KUNIT_EXPECT_TRUE(test, kasan_check_read((void *)b_first, 1));
-+	KUNIT_EXPECT_TRUE(test, kasan_check_read((void *)b_last, 1));
-+
-+	/* Remote CPU must observe A poisoned and B live. */
-+	cur_cpu = get_cpu();
-+	remote_cpu = cpumask_any_but(cpu_online_mask, cur_cpu);
-+	put_cpu();
-+	if (remote_cpu < nr_cpu_ids) {
-+		struct shared_remote_check rc = {
-+			.poison_a1 = a_first,
-+			.poison_a2 = a_last,
-+			.live_b = b_first,
-+		};
-+
-+		INIT_WORK_ONSTACK(&rc.work, shared_remote_check_work);
-+		KUNIT_EXPECT_KASAN_FAIL(test,
-+					run_shared_remote_check(remote_cpu, &rc));
-+		destroy_work_on_stack(&rc.work);
-+		KUNIT_EXPECT_EQ(test, rc.shadow_a1, (u8)KASAN_VMALLOC_INVALID);
-+		KUNIT_EXPECT_EQ(test, rc.shadow_a2, (u8)KASAN_VMALLOC_INVALID);
-+		KUNIT_EXPECT_TRUE(test, rc.check_b);
-+		KUNIT_EXPECT_FALSE(test, rc.check_a1);
-+	}
-+
-+	/* Freeing and purging A drops all mapping refs and the owner ref. */
-+	free_vm_area(area_a);
-+	vm_unmap_aliases();
-+	KUNIT_EXPECT_EQ(test, page_ref_count(page_a), 1);
-+	put_page(page_a);
-+
-+	/* Reservation B remains intact after A is purged. */
-+	expect_shadow_ro(test, b_first, true, &pfn_b2);
-+	KUNIT_EXPECT_EQ(test, pfn_b1, pfn_b2);
-+	KUNIT_EXPECT_TRUE(test, kasan_check_read((void *)b_first, 1));
-+
-+	free_vm_area(area_b);
-+	vm_unmap_aliases();
-+}
-+
-+static void vmalloc_kasan_shared_shadow_neighbors(struct kunit *test)
-+{
-+	const unsigned long gran = KASAN_MEMORY_PER_SHADOW_PAGE;
-+	unsigned long pfn1, pfn2, surv_pfn;
-+	struct vm_struct *first, *second;
-+	size_t ord_req = PAGE_SIZE / 2 - 5;
-+	char *ord;
-+
-+	if (cpu_dcache_is_aliasing())
-+		kunit_skip(test, "Shared shadow disabled on aliasing D-cache");
-+
-+	/* Ordinary vmalloc redzone survives sparse shared-shadow teardown and purge. */
-+	ord = vmalloc(ord_req);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ord);
-+	OPTIMIZER_HIDE_VAR(ord);
-+
-+	first = get_vm_area(3 * gran, VM_SPARSE);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, first);
-+	expect_shadow_ro(test, (unsigned long)ord, false, NULL);
-+	expect_shadow_ro(test, ALIGN((unsigned long)first->addr, gran), true, NULL);
-+
-+	KUNIT_EXPECT_KASAN_FAIL(test, ((volatile char *)ord)[ord_req]);
-+	free_vm_area(first);
-+	vm_unmap_aliases();
-+	KUNIT_EXPECT_KASAN_FAIL(test, ((volatile char *)ord)[ord_req]);
-+	vfree(ord);
-+	vm_unmap_aliases();
-+
-+	/* Two sparse shared-shadow reservations survive teardown in either order. */
-+	for (int free_first = 0; free_first < 2; free_first++) {
-+		unsigned long u1, u2;
-+
-+		first = get_vm_area(3 * gran + PAGE_SIZE, VM_SPARSE);
-+		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, first);
-+		second = get_vm_area(3 * gran + PAGE_SIZE, VM_SPARSE);
-+		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, second);
-+
-+		u1 = ALIGN((unsigned long)first->addr, gran);
-+		u2 = ALIGN((unsigned long)second->addr, gran);
-+		expect_shadow_ro(test, u1, true, &pfn1);
-+		expect_shadow_ro(test, u2, true, &pfn2);
-+		KUNIT_EXPECT_NE(test, pfn1, pfn2);
-+
-+		if (free_first) {
-+			free_vm_area(first);
-+			vm_unmap_aliases();
-+			expect_shadow_ro(test, u2, true, &surv_pfn);
-+			KUNIT_EXPECT_EQ(test, surv_pfn, pfn2);
-+			KUNIT_EXPECT_TRUE(test, kasan_check_read(second->addr, 1));
-+			KUNIT_EXPECT_TRUE(test, kasan_check_read((void *)u2, 1));
-+			free_vm_area(second);
-+		} else {
-+			free_vm_area(second);
-+			vm_unmap_aliases();
-+			expect_shadow_ro(test, u1, true, &surv_pfn);
-+			KUNIT_EXPECT_EQ(test, surv_pfn, pfn1);
-+			KUNIT_EXPECT_TRUE(test, kasan_check_read(first->addr, 1));
-+			KUNIT_EXPECT_TRUE(test, kasan_check_read((void *)u1, 1));
-+			free_vm_area(first);
-+		}
-+		vm_unmap_aliases();
-+	}
-+}
-+
-+static void vmalloc_kasan_shared_shadow_lifecycle(struct kunit *test)
-+{
-+	const unsigned long gran = KASAN_MEMORY_PER_SHADOW_PAGE;
-+	struct vm_struct *areas[4];
-+	struct page *pages[4];
-+	unsigned long pfns[4];
-+	int i, j;
-+
-+	if (cpu_dcache_is_aliasing())
-+		kunit_skip(test, "Shared shadow disabled on aliasing D-cache");
-+
-+	/* Batched multi-reservation purge releases every owner and mapping ref. */
-+	for (i = 0; i < ARRAY_SIZE(areas); i++) {
-+		unsigned long interior;
-+
-+		areas[i] = get_vm_area(3 * gran, VM_SPARSE);
-+		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, areas[i]);
-+		interior = ALIGN((unsigned long)areas[i]->addr, gran);
-+		expect_shadow_ro(test, interior, true, &pfns[i]);
-+		for (j = 0; j < i; j++)
-+			KUNIT_EXPECT_NE(test, pfns[i], pfns[j]);
-+		pages[i] = pfn_to_page(pfns[i]);
-+		get_page(pages[i]);
-+	}
-+	for (i = 0; i < ARRAY_SIZE(areas); i++)
-+		free_vm_area(areas[i]);
-+	vm_unmap_aliases();
-+	for (i = 0; i < ARRAY_SIZE(areas); i++) {
-+		KUNIT_EXPECT_EQ(test, page_ref_count(pages[i]), 1);
-+		put_page(pages[i]);
-+	}
-+
-+	/* Repeated create/remove/purge cycles release backing pages cleanly. */
-+	for (i = 0; i < 8; i++) {
-+		struct vm_struct *area;
-+		unsigned long u_start, u_end, nr, pfn;
-+		struct page *page;
-+
-+		area = get_vm_area(3 * gran, VM_SPARSE);
-+		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, area);
-+		u_start = ALIGN((unsigned long)area->addr, gran);
-+		u_end = ALIGN_DOWN((unsigned long)area->addr + 3 * gran, gran);
-+		nr = (u_end - u_start) / gran;
-+		expect_shadow_ro(test, u_start, true, &pfn);
-+		page = pfn_to_page(pfn);
-+		get_page(page);
-+		KUNIT_EXPECT_GE(test, page_ref_count(page), (int)(nr + 2));
-+		free_vm_area(area);
-+		vm_unmap_aliases();
-+		KUNIT_EXPECT_EQ(test, page_ref_count(page), 1);
-+		put_page(page);
-+	}
-+}
-+#endif /* !MODULE && CONFIG_KASAN_GENERIC && CONFIG_KASAN_VMALLOC && !CONFIG_UML */
-+
- static void vmap_tags(struct kunit *test)
- {
- 	char *p_ptr, *v_ptr;
-@@ -2409,6 +2826,13 @@ static struct kunit_case kasan_kunit_test_cases[] = {
- 	KUNIT_CASE_SLOW(kasan_atomics),
- 	KUNIT_CASE(vmalloc_helpers_tags),
- 	KUNIT_CASE(vmalloc_oob),
-+#if !defined(MODULE) && defined(CONFIG_KASAN_GENERIC) && \
-+	defined(CONFIG_KASAN_VMALLOC) && !defined(CONFIG_UML)
-+	KUNIT_CASE(vmalloc_kasan_shared_shadow_layout),
-+	KUNIT_CASE(vmalloc_kasan_shared_shadow_poisoning),
-+	KUNIT_CASE(vmalloc_kasan_shared_shadow_neighbors),
-+	KUNIT_CASE(vmalloc_kasan_shared_shadow_lifecycle),
-+#endif
- 	KUNIT_CASE(vmap_tags),
- 	KUNIT_CASE(vm_map_ram_tags),
- 	KUNIT_CASE(match_all_not_assigned),
+ tools/lib/bpf/linker.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
+diff --git a/tools/lib/bpf/linker.c b/tools/lib/bpf/linker.c
+index f3f71c4..5ee3ae9 100644
+--- a/tools/lib/bpf/linker.c
++++ b/tools/lib/bpf/linker.c
+@@ -973,8 +973,11 @@ static int linker_sanity_check_elf_symtab(
+ 			return -EINVAL;
+ 		}
+ 		if (sym_type == STT_SECTION) {
+-			if (sym->st_value != 0)
++			if (sym->st_shndx >= SHN_LORESERVE || sym->st_value != 0) {
++				pr_warn("ELF sym #%d invalid STT_SECTION in %s\n",
++					i, obj->filename);
+ 				return -EINVAL;
++			}
+ 			continue;
+ 		}
+ 	}
 -- 
-2.56.1
-
-
+2.47.0
