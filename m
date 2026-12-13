@@ -1,49 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129015;
-	b=MF/hl4wkZg+AR5kM5P3J+JzNORaouFJomgdiKGwe8gWVvon9HWk2oz5Hcr2qcx/atKnJ
-	 2RHd0+SHzNwFVXvOnnGe+ThNo7Qt0DZVAyA8bIxevVASD5OS4NviZpqf48v0CJZag1gud
-	 B2l81M4q/QtNVHq0jrUod0qRcvISaaD2dabPCm92txXqQgaH2M/Rb9W+WcoCcIwbUGfn7
-	 WfsHHzXPvxZ1YPmFKS8GUeSEXYevqcE55uoOZ9MWl0ygy9jsZG2LkStAnCtHdzFkGV6NF
-	 LN0pPBgRfWgc88jB+zTvL/znly+RqG/9sE6UA7y5D+AcAc+khQyX3aPWUsNz2HrHqog==
+	t=1797132025;
+	b=ahh2VDRmcZqRcaAnG8qqkIsycYmHRz33S5fUeqsmW4mVzjhRiBBF+0Lc+Cvl/h/K6Hhd
+	 gOsyGBRU/K8KG0I2gUkKhZBcmpVUTF9fMLpEYoffQWdlz8V7opJPs5g0IsWZoC4t1/66k
+	 mUOxcFLUPns6z/ASQ6w+AVi1leCUXB97zeWQe7U0iZVUg8eB8PAEZrkgux0nhjtNl3ECB
+	 4r9lwhREaCkl0LC3pbeiSlr/KV37ChG3sjC2mvhEcrC6qRQA5vfMZ/4ONNIcARC0Nl8k3
+	 pXzc8dTWaoKiB2/JvOlMZBT++HwCkbVc6sZXq1vs6nQsxvs7dl+3K3GHsuoXQOtlapA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129015;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=16R8/W5ZsdEHmwrFyPhoFFB7+lpsWaruOqyrpshHQ7A=;
-	b=HDrWPFCf1OVI/g2cdUVCQBvwNxHQEePX8VBaEqUTJzkOVgDh7hRTum+IzJOxiEIz0XyK
-	 5gcYoGaullPfk6gRjUzjEHTCWhqsZ0T0dI4EXU/uu31MuPL/8nyO+eqG3CXaUl3oTK3hI
-	 AKoSpHv4mFNKE1hnv5h9I0aHpBjoOrFeg9vR+K/7cU9zatrEk1LcsQHRUAt/wuf5205+f
-	 0+I6QfLHmMz4uETvI5xT8xg778uRWKs9DjohySAmbSJYHa7NYhxCS4EqTSIZU+q6oJ3Qp
-	 u43Ul6c10EpIYXC3TVb8FSBZnubqfGsF1qJmA17SzYSMetqr5wjn3oSrGdgSTvEs2DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797132025;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=amuMCRG2r5KjYGnXPujcSjgYARBmp/Jdh6mEo6H9a9Q=;
+	b=0auffZOzGI7yGeHbTDAxdUIUcCdf045S0LZe2RYwKDlZlsxx6PYvBoNte57WAEtqb1cv
+	 B83MpF1JWDr/mtR9F6zVpB2UnQTBr6+H4v00c4h0JHEenv4sZKT0WJV6m9wF+UkKE/t3L
+	 2XRILdDBXZP2krslQ+jWWc6tFGGisdgscN6/+p4V+bCdPQ5NWWMH0VZ/p0tooPch40IKD
+	 S2MXv0TA+Or4xEE2ETAQzFURUEu7ypbJMzByZ4Wn1vZqGTyUrXciTUnlH1jJ8do42NBZx
+	 PnRJBMbEYeG+2SGrRJf60dPe15m9RLp82TFGTQD4/qh0h6qrbo5e7/1ByIETriaY9/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPyF7au0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBFYkp2A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2506B606A681;
-	Sun, 13 Dec 2026 02:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D315C606A31D;
+	Sun, 13 Dec 2026 03:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPyF7au0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4E8F1F01565;
-	Sun, 13 Dec 2026 02:30:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBFYkp2A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FA191F01567;
+	Sun, 13 Dec 2026 03:20:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129015;
-	bh=16R8/W5ZsdEHmwrFyPhoFFB7+lpsWaruOqyrpshHQ7A=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MPyF7au0ZT5nORPtAXd5VAP3SNNpa+3Feg4Fe9aZzBt1jDn9xY0ow1/wYkYe9OgHk
-	 +5IvW+SIaDAec0lGtmLb0R3CRxaj18oWbz4VE4T3VIk4h3KHBvImCt+SUuZS/0AbJB
-	 AaQZiDxL/ilMhNg9a3MMlOv8VpKiczUPN7ezZg6sUz8ixjpXwpTvSK2NxyhrN2kcv5
-	 ixhAIUU7xGRnH0oSe1HSnQtEdfd5kqHcDSnWq/eixTqu+qweuPHz0oha24jKOw002D
-	 SpTp9cf5qQzRQsm2nk3r09WCsl+QJvQfPJUKVT9ty3JvJM1VQwp9Q8MqMIWgq1xeVe
-	 h+2MqgsBKtl7g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3CE43808236;
-	Sun, 13 Dec 2026 02:30:14 +0000 (UTC)
+	s=k20260515; t=1797132025;
+	bh=amuMCRG2r5KjYGnXPujcSjgYARBmp/Jdh6mEo6H9a9Q=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BBFYkp2A6frJAYpFc7zkZuZmtTGqbDEDcgTf3xD81TvKHU2zWPfhHXBtl437EfuT2
+	 0cggFd9GzPFcLyAuUR+Daz22YZqUdm81v1mL6KwWndcHeG6SsGxx2iUVv3PnX34jl+
+	 N48nZFII2YpXtcmdtpJ48Apcba6+Eyii0ywNmXPmG8g3xD14OydtCXB4TM8TyH5PUh
+	 G8LiAJdozp5s4Wia1NOkkSySusk4RUwpgvYiaU+Jq2awhsiaETKkMreSMYERdLuGkw
+	 A+CfI5rcYoqZRKSOqwmgs7x9MK6pCibxy29UujubGkA76HAuknCxoqo5J/BY4sttFa
+	 8hYRnLGqRwmSw==
+Subject: Re: [PATCH net v4 4/9] inet: frag: reject fragments with mismatched
+ readability
+From: netdev-bot+sashiko@kernel.org
+To: tavip@google.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ almasrymina@google.com, narcisav.kernel@gmail.com, sdf@fomichev.me,
+ kaiyuanz@google.com, dsahern@kernel.org, idosch@nvidia.com,
+ john.fastabend@gmail.com, jakub@cloudflare.com, jiayuan.chen@linux.dev,
+ sd@queasysnail.net, ilias.apalodimas@linaro.org, hawk@kernel.org,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, bpf@vger.kernel.org
+Date: Sun, 13 Dec 2026 03:20:23 +0000
+Message-ID: <179713202362.3136.5850079906231045332@kernel.org>
+In-Reply-To: <526b63a1e35cf690cd8219c928a135d89d18c902.1797037761.git.tavip@google.com>
+References: <526b63a1e35cf690cd8219c928a135d89d18c902.1797037761.git.tavip@google.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,50 +67,85 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] veth: disable preemption between the NAPI mark and
- its wake-up
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179712901340.1592911.647156567237942054.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 02:30:13 +0000
-References: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
-In-Reply-To: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
-To: Florent Carli <fcarli@gmail.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, bigeasy@linutronix.de,
- clrkwllms@kernel.org, rostedt@goodmis.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- bpf@vger.kernel.org, toshiaki.makita1@gmail.com, stable@vger.kernel.org
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On Mon, 07 Dec 2026 15:12:39 +0100 you wrote:
-> From: Florent Carli <fcarli@gmail.com>
-> 
-> On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
-> BH-disabled sections of the transmit path leave preemption enabled
-> there. A producer can be preempted after napi_schedule_prep() has
-> marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
-> up. Every later producer then sees rx_notify_masked or
-> NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns.
-> When the peer runs threaded NAPI, its thread then sleeps until the
-> preempted producer runs again. The other producers do not block on a
-> lock, so priority inheritance cannot shorten the wait.
-> 
-> [...]
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Here is the summary with links:
-  - [net,v2] veth: disable preemption between the NAPI mark and its wake-up
-    https://git.kernel.org/netdev/net-next/c/ff60ff141a3c
+- [Medium] inet: inet_frag_queue_insert() drops mixed-readability zcrx
+  TCP fragments
 
-You are awesome, thank you!
+--
+
+> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+> --- a/net/ipv4/inet_fragment.c
+> +++ b/net/ipv4/inet_fragment.c
+> @@ -444,9 +444,15 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+>  {
+>  	struct sk_buff *last = q->fragments_tail;
+>  
+> -	/* The reassembled skb keeps the first fragment's secpath. */
+> -	if (last && !secpath_equal(last, skb))
+> -		return IPFRAG_MIXED_SECPATH;
+> +	/* The reassembled skb keeps the first fragment's secpath and
+> +	 * readability state.
+> +	 */
+> +	if (last) {
+> +		if (!secpath_equal(last, skb))
+> +			return IPFRAG_MIXED_SECPATH;
+> +		if (skb_frags_readable(last) != skb_frags_readable(skb))
+> +			return IPFRAG_MIXED_READABILITY;
+> +	}
+>  
+>  	if (skb->truesize > INET_FRAG_MAX_TRUESIZE - q->truesize)
+>  		return IPFRAG_TOOBIG;
+
+[Severity: Medium]
+Does this regress io_uring zcrx for fragmented TCP? The check
+rejects both directions of the mismatch, but the changelog only
+describes one of them as the crash: a readable head with an
+unreadable frag_list member.
+
+The reverse case is common with zcrx. In the usual zcrx setup an
+ntuple rule on the TCP dst port steers fragment 0, which carries the
+TCP header, to the zcrx queue. It arrives with unreadable set. The
+non-initial fragments have no L4 header, so they miss the filter and
+land on a readable RSS queue.
+
+The drivers can produce the same split on their own. fbnic clamps
+hds_thresh to FBNIC_HDR_BYTES_MIN, and mlx5 SHAMPO behaves similarly.
+Both can place a small trailing fragment entirely in the readable
+header buffer while the large first fragment gets net_iov frags.
+
+Before this patch those queues reassembled with head->unreadable set.
+That meant:
+
+- callers gating on skb_frags_readable(head) took the conservative
+  path;
+- CHECKSUM_COMPLETE was validated from the csum summed in
+  inet_frag_reasm_finish();
+- io_zcrx_recv_skb() walked the frag_list and copied the readable
+  members through io_zcrx_copy_chunk() and io_zcrx_copy_frag().
+
+With this patch inet_frag_queue_insert() returns
+IPFRAG_MIXED_READABILITY. ip_frag_queue(), ip6_frag_queue() and
+nf_ct_frag6_queue() then kill the queue. Retransmissions are
+fragmented and steered the same way, so every retry is dropped too
+and the connection stalls.
+
+The changelog does not mention this behaviour change. Would it be
+enough to reject only the readable-head plus unreadable-tail case?
+Alternatively, could inet_frag_reasm_finish() mark the head with
+head->unreadable |= fp->unreadable, alongside the clone fix in
+inet_frag_reasm_prepare()? Or is there a reason that marking the head
+unreadable is not safe here?
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797037761.git.tavip%40google.com
