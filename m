@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201213;
-	b=VMyJGx6Mu2u+gK71gQvKXIEuixLPCB70AM2IGCuv4RBTJmv0/vTUqJHvQu18xXGlI9rH
-	 HSz4htkTX0SdWK7o3f+EqYBq0Sjaedm9ugbTIc6IcRxKJfBzdynnaG2raesjF0nFhfd2h
-	 FDt8ZEfqNMqNQdJU7eyLoE8aw5vK1Nv97LOFuBokyCKnuH0ZHZh1bbzqXzNKndsrlws7r
-	 QwEJDk1jr+MObWmL6CatmH+gQL9IdaTcrsYmLbwEr96bePgI4/G4XRw8D6uZsNZg0johq
-	 k3wuw3q5ExW/avo2Xj1/MNhsptT6zN4Tb3v0LxegKGKtqHIRSOV9zyL7rTfHTNsV1RA==
+	t=1797201219;
+	b=BQcqkFOrRyMbfQwV9kGHlhfoZBu4rLhfOMshPldbcnHt8ABY48RAG4S+h9yg/WYrnLRX
+	 B6djSlAdKV+lsrluDumAtE7WmHkYDzKn7H4jHcFBaFyxBaYuL51Y/AKf2ENLoV3CEBwfj
+	 cVuCHJdPzI9SPb1yFQqwb4vNFDBSlZO4HJ7fq0aMu8Ubyr/GArdn2lhLvYxm5dSPSlphw
+	 XNLdi/JzukmFrLEVr/enbi5nf6lAHygEy3DjoC/JNQyYaRwZYFASKRDXqET3hpHhr8/yP
+	 8Bi5+pvWyOlNG+DidLBumWiZmus3wP2zyKXVprVyopA7TU0Id6EfDMw/NTOSn+LjdzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tOLd/TfiomdHzHXGH3tazdQAK5xNTrtwGbg1NFz4KYw=;
-	b=dk1hpwN3MiSioNmvV765Ol1or6dk+lfrXhtAqLKm0OeadcZ+Z0WgPqFCdk6QPu/7XcEc
-	 HrjFNzoLlHllqCxSnOaWj5yJCitzYAGbJzPJPFT6/ZqMB4GalV9Y3WJzCV/vcef68PXbW
-	 3Jd4NyaITMuymuEsRZ6uqReo8+HkYhgQ8xpFAm43AoagrnlfQJS9snuIp9LcgDzydoe+b
-	 WCiauLFjzMRcRxubOag+uATaUKS2N3L/FePLRwLeRV28nqPxbk/8AcLw9CKWioz/WDO6D
-	 ZwdbbpkWeotiu2b4T1T4x6Qf8NfeUFo/9BQzvG/lQkeILtK+1qDgvsxWB2tglOO0o6w==
+	bh=eitF0iQY50/Jm9gH1+FzZ/wjMFdQu6+MMkxGVx1rbho=;
+	b=WGmOvCDj5n8QJXJfQk3magpQWlebaCYrKehL++d/Der98C9J6Dck3CC1+rBwD1K+L1bv
+	 a/8xa6PSRdE7EcHQOXh5ff/nOWf3p3iTqBQlcQZR43EXvWaRwZFSAyIvQ6HE+oc4MJk9t
+	 /YJ98oyOdC8UnA7KTrKXOMTcaVKWz104JeNBoNQxzlZFZUY2kvlyV3FtNBKwvoKOzy0gQ
+	 lglL8X3HIgC7TUUPj/VCndxJb8gk5sydGyPu9f2GaRq/HDUKeigfQgPe8qRZ7j1aUYngm
+	 jusFxDxlfCX30TS61T9Ch1r+PlnB5UQmO3m5wlPdwLw/PjXcmDbxqOVJ99HRM5eGSIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SZxJWRFA;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mrDFqcwR;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED19606A327
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 22:33:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED19606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A98606A31D
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 22:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A98606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SZxJWRFA
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1307684a91.1
-        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 14:33:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mrDFqcwR
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f49f3fe7fbso6171335ad.2
+        for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 14:33:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797201213; x=1797806013; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797201219; x=1797806019; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tOLd/TfiomdHzHXGH3tazdQAK5xNTrtwGbg1NFz4KYw=;
-        b=SZxJWRFAujBaEBrLD/CmrHN2Jq5J1G9Sr3Ow0W4QqDjI4Xkl4xvZjshsTzMHSxwoOd
-         zf7CCw+yNpWIn8Dbne+MgKIjQuYxg+3Ew5p2y5j6he4A426tjKhHppzm/0Rq3qF3iuSk
-         9HKrD0fHGnwXaJpD+5BN3JzUgTgEInXsxqqvo7YPKZiKJUqOy9lvB0Ucnv820N8YjrGO
-         fpmm7GtGDd82hecRxIZ5pUN0pTKvWACML1h2dwdF1kkmKOA7hzCFZv7ldTs4Ffr9VFTi
-         T28sLeHUYGGTrUmdDqeZepDg4HOcPC4A6M7tYMEwVqfwHPeizbgfamrpxL22empulH0Z
-         sVmA==
+        bh=eitF0iQY50/Jm9gH1+FzZ/wjMFdQu6+MMkxGVx1rbho=;
+        b=mrDFqcwRL9YouiXQzhORFTsfcpRe0xl51inFA97ubPqSe9ld9D3dVVUircuo4nyYk1
+         ExLPPlcy//NkboqA6ZMs+ozH0VEDa9K4xgSC4oJSPIch2BMEnif1t7LEUeeTnxL926Xp
+         sgoGwTX7j21rRiZPkIQTyOLMJRUmXQFENM3GZ9BO1nfjs+C++qIkoIdjyc/eWeV+JV4A
+         AQo4832DnL5r88Hi7YTv4bSO2Ss9YX391Z+SJyNOY37bF4yeCGqypkUycyN2lQkh6ZWs
+         nFFe4MhJ/DjQWZ94iTZrA2nw/jVPbQdWePnvHlEYWENeM9VBgOz3ohTyv/DhcIhgq+5V
+         rI9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797201213; x=1797806013;
+        d=1e100.net; s=20260707; t=1797201219; x=1797806019;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tOLd/TfiomdHzHXGH3tazdQAK5xNTrtwGbg1NFz4KYw=;
-        b=To5KjjwEkRX7t5krFtP+QtksENe4y3yinKlmPvDtiICQyxBJ+nO1NEkpCGalB/1Ahf
-         a6GoSzq2u4TeOktwhxgS+Frm89/hUB3qwNqoREt09ENBdQZ3OsUe4YRmsf7kmrr40WiF
-         sEYHnuoqLDAtSszFJlQLBmWwIwW0lnCO/vCktRr4yfVhZxSNIlrjNFXgr9X3MDV/WBlE
-         uKfLY5KAZuqjsBz4hSahX5k+MvaiVROk5D/99D0M1mLx13l4x0Zu99cJstmc5+ngwlnn
-         QhfqM+i+VL80rk8wht6wfj/AVvJt9+2SpZr5uhRHr0mBccS7zoYu8tIFJ0wSJq55jdlr
-         1OnA==
-X-Gm-Message-State: AB4q+uH3rSWC6C4pVRoN+LTDmbIToDue+lCJ7a+a7VS6JEI7bTzgGoV7
-	dWBwxyI0LG4wwNDyVjAuLQkgT5NmkxeNhtnvPCALYjGFIgx2wWz3bIIT2b+CoA==
-X-Gm-Gg: AZFdTZdNe+/3/2dCDjpH0YcT5i/3cCzoLAlvksK0eWESHM3WzpvjSF0HBN4sKW8xc5k
-	ppl1EyEJxWkE7f9b/HtXSpMiLI6LyYQkZVlRf8HbSQrsyChaIQLciekGNn8OQ21AV+v4UsNvtkl
-	H/sTeAgVbPNToUAiNtyk1dw2duUoRQbTNGr2QwBFHhuEZtSywDW8FkrgZMI0T09gBjW5ySMEhV+
-	r706cnvMcuH4w3oXd//WFlOrI2Mirn53RWyBxK2R41y28qEfz5PlLp6xG3BgVVrYTPvveKrUDvB
-	pNh1+RcJwoCbhPczliYmGkklp0ta1Endds+p1/9NPCIdjD4k+ZDbBaMwo0qTJ4aUjThjGIkMZKA
-	xzCcMeTNXOwbDpRCdv+fpu2e1ylyZfF+BDm9SURbRrgv4Fc5V2pSvxFnPlNSHJmX8brXaxx1zZe
-	dAkY8aAYdcdu5Nqx7Ce3CRz7iSc8cQg6sZW/briddn7HARCpcweArRXhPkMSH1A9SBV7Y73oacl
-	ksV/ylYH92jhW2Ij62vPJultTchHN097tImP5KxampAFwLi3CAbl+2UXHU+uKywVkxp7bUgXSvK
-	hgQm47v5K1G5J9ZHo5Mvpx0UxswXuQEY4u5ZiD1EdLoqbUX/4bX4PyIUtQXOSwzLTvQ9nzi6vAk
-	IC9P+fa2tUmah4k8nQEDmDx1eUx1ZmQr7jVon6/d5hqACCivGd9yNRO1an0TYgejQc5SDiVmGZh
-	o=
-X-Received: by 2002:a17:90a:c88f:b0:3ab:31e6:12fc with SMTP id 98e67ed59e1d1-3b8e9b8ebecmr3163505a91.0.1797201212760;
-        Sun, 13 Dec 2026 14:33:32 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.240])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b926ca34sm8118529a91.1.2026.12.13.14.33.32
+        bh=eitF0iQY50/Jm9gH1+FzZ/wjMFdQu6+MMkxGVx1rbho=;
+        b=h+0RRxRQwkDILHqZoGRNYP4RxIpNTExJS+rqIrTTsB3Byxl+L7bCSJ2sJaazawWBFA
+         +BWwKttziAa3JksJStMIyassJY+5KdsGccPTyEIAEj68Y/u4tzhR3IyaQJ0iz+njOCp2
+         kF1gHbGqWANWkaAoqW1FxbPExIOL5OHcxCQ/pZjSDck85ds3PnVi4IIw5p5iAaDoRLEk
+         YCvjEUdpA50noAcqMMjMCV2ZLFTPgiSxshUv0b4/CWYgxLcUha4KVy2TM+4Ftavpup6S
+         i+8dBhl0ZRqd32h3t8KGgn2OdAOnLs4CALN0yO7NrIGMgYzzroUHRX+MBkzvNmNP/ZTO
+         xJkw==
+X-Gm-Message-State: AB4q+uGARyJsrqCbz1NAIU33zCThdqVkl1VM02fGupa/VvEXCNzCxPQn
+	ogAl3hyy+pdr1Jd0uPPDRAXx6GQ4aSpGaWxCSKVH+df/kC+nHd7g6apCpDLmIA==
+X-Gm-Gg: AZFdTZflw3jo0jvw/Rzb4jroNA40ojO6Ev8pReefuSpv69L+/CSwX+qFk3btr0BghnR
+	tiHt2kbleE9cFUDPOpPBEbC8LrKrtmKWh9eBTkilaJibjv62N2RZV7RSWOy6e0ULtcsKPAljAyA
+	mFhTifecXbQ7IVQvTZYyv6mmQbJzQl5JxtVwHzHkr4HBZZgWafHFU6d/KPSv5pUpG/KGi/ijYgg
+	By41gEHZwkUvQhWJMLjc74nQDiA7/4hegkujlRboKpmbQ2fVyC+Z5QqX80pMs0NOgEwkGJ+dt+n
+	eosc/bHd3oKLxxu7aESE/77gAAp/4VzPG+0YDL6toNxw1OqQjQ2caImETyxhBm4cWfpsLSXnSgd
+	O6KpebN7+8zQDZeMsnR0HjuCbCwlvt2EEEPX+2tEVM2sQWI51qa03VPpdjaNY44c7A+X5abFDW3
+	paUdgnMeDHees9ryHRVDpVo3zZacKPYd9/J//gLk3xUK/dXC+b5khU5lF1mxN+s6Q89BHpHy0XB
+	jd4/7bcerrBp6js/Drm6ugcnx1fxR98VGDbnKuVkqz8FzrkrUhf/R8HUDvwI2JHr+9rZ26xIypp
+	ln+vUmL4RPbj5d9ok+fsjQkpj4vqQY8nQmi1MlNOoAML87P6g+plrpGCWfphPQ/EBfN5jX7/mlZ
+	Gb9DtYBN91Yh2n5LkSFjxj/2CL99HwxaZFauWrVbgVKf3H13vOVI7MIabrfPsjtssnlG67Qs33g
+	==
+X-Received: by 2002:a17:903:2ac5:b0:2f1:9311:2da5 with SMTP id d9443c01a7336-2f49f5ae654mr42009085ad.45.1797201218593;
+        Sun, 13 Dec 2026 14:33:38 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.242])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9c03fsm22919015ad.60.2026.12.13.14.33.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:33:32 -0800 (PST)
+        Sun, 13 Dec 2026 14:33:38 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: daniel@iogearbox.net,
@@ -86,9 +86,9 @@ Cc: daniel@iogearbox.net,
 	eddyz87@gmail.com,
 	memxor@gmail.com,
 	a.s.protopopov@gmail.com
-Subject: [PATCH bpf-next 20/22] resolve_btfids: Untag filesystem transaction and writeback functions
-Date: Sun, 13 Dec 2026 22:31:24 +0000
-Message-ID: <20261213223126.3689016-21-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 21/22] selftests/bpf: Test fmod_ret tags in transactions and writeback
+Date: Sun, 13 Dec 2026 22:31:25 +0000
+Message-ID: <20261213223126.3689016-22-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
 References: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
@@ -105,134 +105,132 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-A filesystem often cannot recover from a failure in a transaction or in
-writeback:
+Add these test functions:
 
-  skip __btrfs_unlink_inode()  ->  a rename aborts the transaction
-  skip run_delalloc_nocow()    ->  the folios stay locked
-
-Untag f() if it has one of these parameters:
-
- - a btrfs, jbd2 or XFS transaction
- - a writeback context, such as struct writeback_control
-
-Untag f() even if its errno goes to user space. If f() returns the errno
-of a callee, untag that callee too:
-
-  f(struct xfs_trans *tp)             <- untag
-    +-> a callee not in a table       <- untag
-    +-> a callback in a table         <- untag: xfs_bmbt_alloc_block()
-    +-> a request handler in a table  <- keep the tag
-
-The rule looks only at the parameter type. So it also matches an optional
-transaction, as in xfs_readdir(), and an output parameter, as in
-xfs_trans_alloc_icreate().
-
-This removes 208 of 16567 tags on x86-64 with clang.
+  a ->writepages() callback                  no tag
+  f() with a jbd2 handle parameter           no tag
+    f() handles the errno of
+      +-> a callee                           keeps the tag
+    f() returns the errno of
+      +-> a callee not in a table            no tag
+      +-> a callback in a table              no tag
+      +-> a request handler in a table       keeps the tag
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- tools/bpf/resolve_btfids/fmodret_calls.c | 34 +++++++++++++++++++++---
- tools/bpf/resolve_btfids/fmodret_scan.h  |  1 +
- 2 files changed, 31 insertions(+), 4 deletions(-)
+ .../selftests/bpf/prog_tests/fmodret_retval.c |  6 +++
+ .../bpf/test_kmods/bpf_testmod_retval.c       | 47 +++++++++++++++++++
+ 2 files changed, 53 insertions(+)
 
-diff --git a/tools/bpf/resolve_btfids/fmodret_calls.c b/tools/bpf/resolve_btfids/fmodret_calls.c
-index 54b30b9ce41c..ae569b432a0b 100644
---- a/tools/bpf/resolve_btfids/fmodret_calls.c
-+++ b/tools/bpf/resolve_btfids/fmodret_calls.c
-@@ -14,7 +14,7 @@
-  *	return err;
-  *
-  * What holds for a function holds for each callee whose error it returns, unless the
-- * callee is in a table.
-+ * callee is in a table. Only check_fs_commit() follows tables.
-  *
-  * This is a heuristic. It prunes a call which is a best effort as well. It does not
-  * see a caller in another image, or one which tests the result and then goes on.
-@@ -47,6 +47,7 @@ struct prune_ctx {
- 	const char *reason;
- 	int error;	/* positive, or ALL_ERRNOS */
- 	bool skip_user_visible;
-+	bool follow_tables;	/* of the functions in tables, skip only the request handlers */
- 	bool verbose;
+diff --git a/tools/testing/selftests/bpf/prog_tests/fmodret_retval.c b/tools/testing/selftests/bpf/prog_tests/fmodret_retval.c
+index 19712456bcc8..1dd9588c95e2 100644
+--- a/tools/testing/selftests/bpf/prog_tests/fmodret_retval.c
++++ b/tools/testing/selftests/bpf/prog_tests/fmodret_retval.c
+@@ -50,6 +50,12 @@ static const struct {
+ 	{ "bpf_testmod_retval_user_visible",	"-34,-2" },
+ 	{ "bpf_testmod_retval_cond_warn",	"" },
+ 	{ "bpf_testmod_retval_release",		"" },
++	{ "bpf_testmod_retval_trans",		"" },
++	{ "bpf_testmod_retval_trans_returned",	"" },
++	{ "bpf_testmod_retval_trans_handled",	"-34,-2" },
++	{ "bpf_testmod_retval_trans_callback",	"" },
++	{ "bpf_testmod_retval_trans_request",	"-19" },
++	{ "bpf_testmod_retval_writepages",	"" },
+ 	{ "bpf_testmod_retval_err_ptr",		"-22,-14" },
+ 	{ "bpf_testmod_retval_no_branch",	"-14" },
+ 	{ "bpf_testmod_retval_pointer",		"-22" },
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_retval.c b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_retval.c
+index 8ebefe7f6781..df3aff63e724 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_retval.c
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_retval.c
+@@ -5,6 +5,8 @@
+  * which it expects. A part of bpf_testmod.c.
+  */
+ 
++#include <linux/jbd2.h>
++
+ /* bpf_testmod_test_write() calls it and returns what it gets */
+ static noinline int bpf_testmod_retval_called(size_t len)
+ {
+@@ -174,6 +176,7 @@ struct retval_ops {
+ 	int (*open)(struct retval_obj *obj);
+ 	int (*reset)(struct retval_obj *obj);
+ 	int (*stop)(struct retval_obj *obj);
++	int (*update)(struct retval_obj *obj);
  };
  
-@@ -82,6 +83,12 @@ static const char *const teardown_tokens[] = {
- /* A callback that runs on close() takes one of these. Its error does not go to user space */
- static const char *const release_types[] = { "inode", "socket", "rdma_remove_reason", NULL };
+ /* Their callers decide which errors are left. __LINE__ keeps GCC from merging them */
+@@ -209,11 +212,15 @@ RETVAL_CALLEE(wrapper_name)
+ RETVAL_CALLEE(wrapper_u32)
+ RETVAL_CALLEE(user_visible)
+ RETVAL_CALLEE(cond_warn)
++RETVAL_CALLEE(trans_returned)
++RETVAL_CALLEE(trans_handled)
++RETVAL_CALLEE(trans_callback)
  
-+/* An error in a transaction may abort the filesystem, one in writeback may lose data */
-+static const char *const fs_commit_types[] = {
-+	"btrfs_trans_handle", "handle_t", "xfs_trans", "xfs_trans_t",
-+	"writeback_control", "iomap_writepage_ctx", NULL
-+};
-+
- /* Possible targets of indirect calls, keyed by proto_hash */
- static DEFINE_HASHTABLE(callbacks, 12);
+ static __used const struct retval_ops bpf_testmod_retval_ops = {
+ 	.open = bpf_testmod_retval_open,
+ 	.reset = bpf_testmod_retval_embedded,
+ 	.stop = bpf_testmod_retval_stop,
++	.update = bpf_testmod_retval_trans_callback,
+ };
  
-@@ -269,7 +276,8 @@ static void prune_callee(const struct prune_ctx *ctx, const struct call_site *ca
- 	 * options and netlink. Do not give one up for a distant user in the kernel,
- 	 * or an error of one because a caller compares with it.
- 	 */
--	if (f->fptr_mask && (call != ctx->call || ctx->error != ALL_ERRNOS))
-+	if (f->fptr_mask && (call != ctx->call || ctx->error != ALL_ERRNOS) &&
-+	    (!ctx->follow_tables || f->request_handler))
- 		return;
- 	if (ctx->skip_user_visible && f->user_visible)
- 		return;
-@@ -418,6 +426,19 @@ static bool returns_unsigned(const struct btf *btf, const struct func *f)
- 	return t && btf_is_int(t) && !(btf_int_encoding(t) & BTF_INT_SIGNED);
+ /* Its result is ignored. That does not count for a callee which is in a table */
+@@ -294,7 +301,13 @@ static noinline int bpf_testmod_retval_release(struct inode *inode, struct file
+ 	return file->private_data ? 0 : -ENODEV;
  }
  
-+/* This holds for a user_visible function too: returning the error does not undo an abort */
-+static void check_fs_commit(const struct btf *btf, struct func *f, bool verbose)
++static __used noinline int bpf_testmod_retval_trans_request(struct file *file, fl_owner_t id)
 +{
-+	const struct call_site self_call = { .callee = f };
-+	const struct prune_ctx ctx = {
-+		.caller = f, .call = &self_call, .reason = "fs_commit", .follow_tables = true,
-+		.verbose = verbose
-+	};
-+
-+	if (has_param_type(btf, f, fs_commit_types))
-+		prune_call_targets(&ctx, &self_call);
++	return file == id ? 0 : -ENODEV;
 +}
 +
- /* F runs a request of user space. Follow the direct calls whose error it returns */
- static void mark_user_visible(struct func *f)
- {
-@@ -470,13 +491,18 @@ void prune_errnos(const struct scan *s, bool verbose)
- 	u32 i;
+ static __used const struct file_operations bpf_testmod_retval_fops = {
++	.flush = bpf_testmod_retval_trans_request,
+ 	.release = bpf_testmod_retval_release,
+ };
  
- 	find_callbacks(s);
-+	for_each_func(s, f)
-+		f->request_handler = !fnmatch("__*_sys_*", f->sym->name, 0) ||
-+				     has_param_type(s->btf, f, request_types);
-+	/* Must be first: only it follows tables, and prune_callee() visits a function once */
-+	for_each_func(s, f)
-+		check_fs_commit(s->btf, f, verbose);
- 	for_each_func(s, f)
- 		for (i = 0; i < f->nr_calls; i++)
- 			check_call_site(f, &f->calls[i], verbose);
- 	apply_deny_list(s, verbose);
- 	for_each_func(s, f)
--		if (!fnmatch("__*_sys_*", f->sym->name, 0) ||
--		    has_param_type(s->btf, f, request_types))
-+		if (f->request_handler)
- 			mark_user_visible(f);
- 	/* Must be last: it stops at user_visible, and prune_callee() visits a function once */
- 	for_each_func(s, f)
-diff --git a/tools/bpf/resolve_btfids/fmodret_scan.h b/tools/bpf/resolve_btfids/fmodret_scan.h
-index 366c72cf7488..6c184ae7fbad 100644
---- a/tools/bpf/resolve_btfids/fmodret_scan.h
-+++ b/tools/bpf/resolve_btfids/fmodret_scan.h
-@@ -30,6 +30,7 @@ struct func {
- 	u32 nr_calls;
- 	DECLARE_BITMAP(pruned, TEXT_NR_ERRNOS);
- 	bool has_direct_caller;
-+	bool request_handler;	/* It is a syscall, or takes one of request_types[] */
- 	bool user_visible;	/* Its error goes to user space, see mark_user_visible() */
- 	u64 proto_hash;
- 	struct hlist_node node;
+@@ -316,6 +329,40 @@ static __used noinline void bpf_testmod_retval_warn_unrelated(struct retval_obj
+ 	WRITE_ONCE(obj->value, err);
+ }
+ 
++/* It runs in a transaction. The file makes it a request too, which does not keep the tags */
++static __used noinline int bpf_testmod_retval_trans(handle_t *handle, struct file *file,
++						    struct retval_obj *obj)
++{
++	if (!handle)
++		return -EINVAL;
++	WRITE_ONCE(obj->value, bpf_testmod_retval_trans_handled(obj));
++	return bpf_testmod_retval_trans_returned(obj);
++}
++
++/* Nor does an entry in a table */
++static noinline int bpf_testmod_retval_writepages(struct address_space *mapping,
++						  struct writeback_control *wbc)
++{
++	return mapping->host ? 0 : -ENOSPC;
++}
++
++static __used const struct address_space_operations bpf_testmod_retval_aops = {
++	.writepages = bpf_testmod_retval_writepages,
++};
++
++/* In a transaction, a callee which is in a table keeps its tag only if it takes a request */
++static __used noinline __no_sanitize_address __no_sanitize_thread
++int bpf_testmod_retval_trans_ops(handle_t *handle, struct file *file, struct retval_obj *obj)
++{
++	return obj->ops->update(obj) ?: bpf_testmod_retval_trans_request(file, handle);
++}
++
++/* The pruning for an ignored result stops at a table. It must not hide the callback above */
++static __used noinline void bpf_testmod_retval_trans_caller(struct file *file)
++{
++	bpf_testmod_retval_trans_ops(journal_current_handle(), file, file->private_data);
++}
++
+ /* PTR_ERR() of the ERR_PTR() of an inlined helper */
+ static __always_inline int *bpf_testmod_retval_slot(int *buf, int idx)
+ {
 -- 
 2.55.0
 
