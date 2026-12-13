@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797132025;
-	b=ahh2VDRmcZqRcaAnG8qqkIsycYmHRz33S5fUeqsmW4mVzjhRiBBF+0Lc+Cvl/h/K6Hhd
-	 gOsyGBRU/K8KG0I2gUkKhZBcmpVUTF9fMLpEYoffQWdlz8V7opJPs5g0IsWZoC4t1/66k
-	 mUOxcFLUPns6z/ASQ6w+AVi1leCUXB97zeWQe7U0iZVUg8eB8PAEZrkgux0nhjtNl3ECB
-	 4r9lwhREaCkl0LC3pbeiSlr/KV37ChG3sjC2mvhEcrC6qRQA5vfMZ/4ONNIcARC0Nl8k3
-	 pXzc8dTWaoKiB2/JvOlMZBT++HwCkbVc6sZXq1vs6nQsxvs7dl+3K3GHsuoXQOtlapA==
+	t=1797132027;
+	b=H3J9achQ+39EbEnkP56BqGExYjX+VZXlrFv5OzfE1mwTOAWWVnhLkV6iIlsxa7Ouf9eQ
+	 18rlTy7eAcAsqUq+cF/OYk9UA7ahhpt8hDmi6vEqGcb5uTMGJQB31N5R7ZjpUxSrdQ5Pi
+	 hRvfCeyjtvzWwf3+egJkwFJcSNzpnGo9VEogLX0VT5/32pHTc1UjY2OEEpgOWiOsNidSS
+	 0KJj6C/Q/JqigHSAPhItZGtMQe7sm6MbrnGejfc/440NFtVd8cmGNcAg0CAgHFsrOQcYT
+	 irsKBkS4U8JXg5rjaPp34YGum0wo4MciQ6BzqWj9mqtECEDB8abtEK7j16+Rp+31TdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797132025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797132027;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=amuMCRG2r5KjYGnXPujcSjgYARBmp/Jdh6mEo6H9a9Q=;
-	b=0auffZOzGI7yGeHbTDAxdUIUcCdf045S0LZe2RYwKDlZlsxx6PYvBoNte57WAEtqb1cv
-	 B83MpF1JWDr/mtR9F6zVpB2UnQTBr6+H4v00c4h0JHEenv4sZKT0WJV6m9wF+UkKE/t3L
-	 2XRILdDBXZP2krslQ+jWWc6tFGGisdgscN6/+p4V+bCdPQ5NWWMH0VZ/p0tooPch40IKD
-	 S2MXv0TA+Or4xEE2ETAQzFURUEu7ypbJMzByZ4Wn1vZqGTyUrXciTUnlH1jJ8do42NBZx
-	 PnRJBMbEYeG+2SGrRJf60dPe15m9RLp82TFGTQD4/qh0h6qrbo5e7/1ByIETriaY9/g==
+	bh=6uyu7IEcDTldavKfH/cv1HwBny2W/k4IE48VUnki4Sg=;
+	b=Kc7FAcY5US07Lef03XNcusTHYFUOo1XQEcYr+gYFtJNjHsgy61YLPHsaubVaUfu9HeiB
+	 kGsz4dlPS5/OrhF0E+xTOQ1yLX5MQGrpmeQ5AOhWl9GMUwXH0s6xdNiHIE2kpnFbAON+h
+	 CSVPAFZFP7JMcnsLb3m3lga9AiYRvayVLivOygHVoDI9Wa+geOufODntNzn6FGloxbJYo
+	 4rfQpfTgjnfyoAGVD8iQxHg33IkQ5eAUbv/nhakbXAuMcP6vHOenj6VrMBbxGxpgS2v3n
+	 u914WZeWM+GdBGHbLZL2mqkKj+79RDvTu9GJCqgzrFYF4CErukVoct7hxHqtxjyZqaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBFYkp2A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzAWA+6F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D315C606A31D;
-	Sun, 13 Dec 2026 03:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962F1606A31D;
+	Sun, 13 Dec 2026 03:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBFYkp2A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FA191F01567;
-	Sun, 13 Dec 2026 03:20:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzAWA+6F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257EA1F00936;
+	Sun, 13 Dec 2026 03:20:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797132025;
-	bh=amuMCRG2r5KjYGnXPujcSjgYARBmp/Jdh6mEo6H9a9Q=;
+	s=k20260515; t=1797132027;
+	bh=6uyu7IEcDTldavKfH/cv1HwBny2W/k4IE48VUnki4Sg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BBFYkp2A6frJAYpFc7zkZuZmtTGqbDEDcgTf3xD81TvKHU2zWPfhHXBtl437EfuT2
-	 0cggFd9GzPFcLyAuUR+Daz22YZqUdm81v1mL6KwWndcHeG6SsGxx2iUVv3PnX34jl+
-	 N48nZFII2YpXtcmdtpJ48Apcba6+Eyii0ywNmXPmG8g3xD14OydtCXB4TM8TyH5PUh
-	 G8LiAJdozp5s4Wia1NOkkSySusk4RUwpgvYiaU+Jq2awhsiaETKkMreSMYERdLuGkw
-	 A+CfI5rcYoqZRKSOqwmgs7x9MK6pCibxy29UujubGkA76HAuknCxoqo5J/BY4sttFa
-	 8hYRnLGqRwmSw==
-Subject: Re: [PATCH net v4 4/9] inet: frag: reject fragments with mismatched
- readability
+	b=HzAWA+6FK9alaQD6Eg5MIMGK1Jj1ixOOXdz24ISaUb9DcaJzBcZnRJQ4usfJgpmf2
+	 QvPb4h3555JfuPw88tskNRwnYAVjAHwjh0zrO3ukny6+iqSbd0VxNsh9gh3d51SlF1
+	 7WkIRIr6V1VehY1Y6kas1musuAQ8z9RcjW1QcXZnMuPBK99QC1DWMtjeNZqZfw2HPz
+	 GzPra1qlk+dRem2oPHAkAV8UfON7NRaV42o3VVBu1XNZl/MOz13irqcJ1osmRMawuI
+	 1OQHue7d6pJDBBh7kNWvFlyiA4gp4iF3Z9uzVrT1BLluovx2jGiiiFnMAeK0kq0ixa
+	 FZdNK3r/smAQw==
+Subject:
+ Re: [PATCH net v4 6/9] net: skbuff, skmsg, strparser: reject unreadable frags
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -51,11 +51,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  john.fastabend@gmail.com, jakub@cloudflare.com, jiayuan.chen@linux.dev,
  sd@queasysnail.net, ilias.apalodimas@linaro.org, hawk@kernel.org,
  herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, bpf@vger.kernel.org
-Date: Sun, 13 Dec 2026 03:20:23 +0000
-Message-ID: <179713202362.3136.5850079906231045332@kernel.org>
-In-Reply-To: <526b63a1e35cf690cd8219c928a135d89d18c902.1797037761.git.tavip@google.com>
-References: <526b63a1e35cf690cd8219c928a135d89d18c902.1797037761.git.tavip@google.com>
-X-sashiko-severity: Medium
+Date: Sun, 13 Dec 2026 03:20:25 +0000
+Message-ID: <179713202568.3136.2154727809799606907@kernel.org>
+In-Reply-To: <a6163c52c7d179697f5159f68dccc42fa455dd90.1797037761.git.tavip@google.com>
+References: <a6163c52c7d179697f5159f68dccc42fa455dd90.1797037761.git.tavip@google.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -68,84 +68,167 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] The kernel-doc for skb_to_sgvec() in net/core/skbuff.c still says
+  the function "Returns either the number of scatterlist items used, or…
+- [Low] skmsg: dead skb_frags_readable() check in
+  sk_psock_skb_ingress_enqueue()
 
-- [Medium] inet: inet_frag_queue_insert() drops mixed-readability zcrx
-  TCP fragments
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the same bug
+  class it fixes stays open on the TCP-MD5 and TCP-AO receive paths.
 
 --
 
-> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-> --- a/net/ipv4/inet_fragment.c
-> +++ b/net/ipv4/inet_fragment.c
-> @@ -444,9 +444,15 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+net: skbuff, skmsg, strparser: reject unreadable frags
+
+This patch stops __skb_to_sgvec(), __skb_send_sock(), sockmap ingress,
+strparser and skb_try_coalesce() from treating net_iov frags as
+CPU-accessible struct pages. On unreadable skbs these paths now return
+-EFAULT or refuse to proceed. The goal is to keep skb->unreadable uniform
+across an skb and its frag_list.
+
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..351cb65237047 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+
+[ ... ]
+
+> @@ -5391,6 +5395,9 @@ __skb_to_sgvec(struct sk_buff *skb, struct scatterlist *sg, int offset, int len,
+>  		offset += copy;
+>  	}
+>
+> +	if (unlikely(!skb_frags_readable(skb)))
+> +		return -EFAULT;
+> +
+
+[Severity: Low]
+Should the kernel-doc for skb_to_sgvec() be updated to cover this new
+return value? It still says:
+
+ *	region of the buffer space attached to a socket buffer. Returns either
+ *	the number of scatterlist items used, or -EMSGSIZE if the contents
+ *	could not fit.
+
+skb_to_sgvec() passes the -EFAULT through unchanged:
+
+	if (nsg <= 0)
+		return nsg;
+
+sk_psock_skb_ingress_enqueue() now relies on telling -EMSGSIZE apart from
+other errors. Going only by the documented contract, its
+num_sge != -EMSGSIZE branch would look like dead code.
+
+[Severity: High]
+This is a pre-existing issue, not one introduced by this patch. The same
+class of bug looks like it is still open on the TCP-MD5 and TCP-AO receive
+paths.
+
+tcp_md5_hash_skb_data() in net/ipv4/tcp.c walks every paged frag and
+kmaps it without checking skb_frags_readable():
+
+	skb_frag_foreach_page(f, skb_frag_off(f), skb_frag_size(f),
+			      p, p_off, p_len, copied) {
+		vaddr = kmap_local_page(p);
+		md5_update(ctx, vaddr + p_off, p_len);
+		kunmap_local(vaddr);
+	}
+
+tcp_ao_hash_skb_data() in net/ipv4/tcp_ao.c does the same thing and passes
+the result to tcp_ao_mac_update().
+
+For a net_iov frag, skb_frag_page() returns NULL. That means p is a NULL
+struct page plus a page offset, and kmap_local_page(p) turns it into a wild
+kernel virtual address that is then read.
+
+tcp_inbound_md5_hash() computes the hash over the whole received skb before
+it compares the signature:
+
+	if (family == AF_INET)
+		tcp_v4_md5_hash_skb(newhash, key, NULL, skb);
+	else
+		tp->af_specific->calc_md5_hash(newhash, key, NULL, skb);
+	if (crypto_memneq(hash_location, newhash, 16)) {
+
+The call chain is:
+
+tcp_v4_rcv()/tcp_v6_rcv()
+  tcp_inbound_hash()
+    tcp_inbound_md5_hash()
+      tcp_v4_md5_hash_skb()
+        tcp_md5_hash_skb_data()
+          kmap_local_page(p)
+
+For TCP-AO, tcp_ao_hash_skb() reaches tcp_ao_hash_skb_data() the same way.
+
+Take a devmem or io_uring zcrx steered flow with header split, where the
+payload sits in net_iov frags, and a socket in that flow that has an MD5 or
+AO key. Could a remote peer oops the machine in softirq just by sending a
+payload-carrying segment with a bogus MD5 option? The signature is only
+checked after the frag walk.
+
+The series covers __skb_to_sgvec(), __skb_send_sock(), skmsg, strparser,
+GRO, defrag, ip_frag_next and tls_strp, but not these hashing helpers.
+Should tcp_md5_hash_skb_data() and tcp_ao_hash_skb_data() also bail out on
+unreadable skbs?
+
+[ ... ]
+
+> diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+> index 4089901a95812..9818f1703c267 100644
+> --- a/net/core/skmsg.c
+> +++ b/net/core/skmsg.c
+> @@ -554,16 +554,22 @@ static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,
 >  {
->  	struct sk_buff *last = q->fragments_tail;
->  
-> -	/* The reassembled skb keeps the first fragment's secpath. */
-> -	if (last && !secpath_equal(last, skb))
-> -		return IPFRAG_MIXED_SECPATH;
-> +	/* The reassembled skb keeps the first fragment's secpath and
-> +	 * readability state.
-> +	 */
-> +	if (last) {
-> +		if (!secpath_equal(last, skb))
-> +			return IPFRAG_MIXED_SECPATH;
-> +		if (skb_frags_readable(last) != skb_frags_readable(skb))
-> +			return IPFRAG_MIXED_READABILITY;
-> +	}
->  
->  	if (skb->truesize > INET_FRAG_MAX_TRUESIZE - q->truesize)
->  		return IPFRAG_TOOBIG;
+>  	int num_sge, copied;
+>
+> -	/* skb_to_sgvec will fail when the total number of fragments in
+> -	 * frag_list and frags exceeds MAX_MSG_FRAGS. For example, the
+> -	 * caller may aggregate multiple skbs.
+> +	/* skb_to_sgvec will fail with -EMSGSIZE when the total number of
+> +	 * fragments in frag_list and frags exceeds MAX_MSG_FRAGS, or with
+> +	 * -EFAULT when the range touches unreadable fragments.
+>  	 */
+>  	num_sge = skb_to_sgvec(skb, msg->sg.data, off, len);
+>  	if (num_sge < 0) {
+> +		if (num_sge != -EMSGSIZE)
+> +			return num_sge;
+> +
 
-[Severity: Medium]
-Does this regress io_uring zcrx for fragmented TCP? The check
-rejects both directions of the mismatch, but the changelog only
-describes one of them as the crash: a readable head with an
-unreadable frag_list member.
+[Severity: Low]
+Can this check ever trigger?
 
-The reverse case is common with zcrx. In the usual zcrx setup an
-ntuple rule on the TCP dst port steers fragment 0, which carries the
-TCP header, to the zcrx queue. It arrives with unreadable set. The
-non-initial fragments have no L4 header, so they miss the filter and
-land on a readable RSS queue.
+skb_to_sgvec() always calls __skb_to_sgvec() with recursion_level 0,
+so the recursion_level >= 24 test cannot fire at the top level. For an
+unreadable skb, __skb_to_sgvec() then has only two outcomes:
 
-The drivers can produce the same split on their own. fbnic clamps
-hds_thresh to FBNIC_HDR_BYTES_MIN, and mlx5 SHAMPO behaves similarly.
-Both can place a small trailing fragment entirely in the readable
-header buffer while the large first fragment gets net_iov frags.
+ - the whole range fits in the linear head, and it returns a positive
+   count, or
+ - it reaches the new skb_frags_readable() test and returns -EFAULT.
 
-Before this patch those queues reassembled with head->unreadable set.
-That meant:
+The only other sources of -EMSGSIZE are the sg_is_last() checks in the
+nr_frags and frag_list loops, and both loops sit behind that test.
 
-- callers gating on skb_frags_readable(head) took the conservative
-  path;
-- CHECKSUM_COMPLETE was validated from the csum summed in
-  inet_frag_reasm_finish();
-- io_zcrx_recv_skb() walked the frag_list and copied the readable
-  members through io_zcrx_copy_chunk() and io_zcrx_copy_frag().
+So when num_sge == -EMSGSIZE reaches this point, skb_frags_readable(skb)
+is already known to be true, and the -EFAULT return here cannot be hit.
+For an unreadable skb, the num_sge != -EMSGSIZE branch just above has
+already passed the -EFAULT back to the caller.
 
-With this patch inet_frag_queue_insert() returns
-IPFRAG_MIXED_READABILITY. ip_frag_queue(), ip6_frag_queue() and
-nf_ct_frag6_queue() then kill the queue. Retransmissions are
-fragmented and steered the same way, so every retry is dropped too
-and the connection stalls.
+There is no runtime effect. However, the check suggests to readers that
+skb_to_sgvec() can return -EMSGSIZE for an unreadable skb, and the
+__skb_to_sgvec() change in this same patch rules that out.
 
-The changelog does not mention this behaviour change. Would it be
-enough to reject only the readable-head plus unreadable-tail case?
-Alternatively, could inet_frag_reasm_finish() mark the head with
-head->unreadable |= fp->unreadable, alongside the clone fix in
-inet_frag_reasm_prepare()? Or is there a reason that marking the head
-unreadable is not safe here?
+Was this meant as a guard to keep skb_linearize() away from net_iov
+frags in case __skb_to_sgvec() changes later? If so, would a short
+comment saying that help? Otherwise, could the check simply be dropped?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797037761.git.tavip%40google.com
