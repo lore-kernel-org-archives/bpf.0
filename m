@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797202164;
-	b=NdzNcs9cuIFMlMqDNFLDEALzNXszv5LaZQT9T6bic9JGWONH5SU6G6OQ6s8PHZMkSs13
-	 cJMkXdtd7LtdNgVsgc4R51p19dmNA9LaVRmalY46KVZgsL5QqMYsdTp0IMO+O31xZLYFD
-	 lzYOYq3+Qh+/b+IFp44HpCvy61RotDMoE1hFcmF7DB3/zAlPamzzWYAMbesDc+QqJifg1
-	 Y35MznCpAee6F4/3GxD1ISyGrynYu92lgkAuK+hAvbdLKt+xqTCaH9Ibte0FUf+3yJqr2
-	 WHgrAzjkidE8uQai9E8FsHADNq+UaapEuIUolfvP52lpvoqN9ZoIUmXPLDfYC5e8EXw==
+	t=1797202285;
+	b=NdKb+WpwdlgdR/0PbIQ4KHrwdgWLO4tfAbFyFSKtGv888CS65QRzijlItyAddOhCdfAJ
+	 WNz2V0CIBwuH1N6b1Q7B4w160oZB8N0wJi6CI416Q8uCBNHzy4OzQvzH7PmIiHOiM0gLz
+	 e6YNoFsfsf1VykPS3pktNBoQbyHQnOOLYkWjpCN73FS7Logs+Gddj+9PcBZtKaVPXMWq4
+	 qCFKgUaGiN1EJg0kWTKevg6XwJJeLWsUjpjylChj2Je13svcEBkAgqAaRNJMpCw/i45iP
+	 jxkNSIDVD1uAKbALsFOoBlXDiT2CutWanOLQcdCI1mw1PRftzoV6Gh7DLX9l7s48pdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797202164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202285;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2FhUr2fcEdloDEYtUgUzcHBZ+L4167F5pN7IaSnb7+Q=;
-	b=fTUGVUFUbX3HYcOsoRSsW+FSfdXhaUNyvyyYJxFLeYfEYqI5KKVOzPAM3PK9Yea3dUva
-	 L9wuohWLa8ZGG047dxg7DTY3H08ZlVMgk8x587c4SgafdFAm0CcgG8k1rsIsLgLtDmEH+
-	 4bcE6bMVtCTsJ7nvm6XJRT39bh4w3avoqSc606FTFVNWZtTELbiKNe0QfjL7uB4jZCnfN
-	 svYz/1MKpldQEyGbKjh+lhIzbLIUf5o7H0Z1j8BVqllZuWzLqY9fa9wAJ30ea7jZ21Not
-	 Wmpwl5V0+fboflEilMt6kqO4m0fzIpo62ZKmzGL90zlhWOhNVt7U5DtmTvGfCEld9nw==
+	bh=WRvrK70aAYCiGmzAH9zUN1B1qmdpqado+6YzyHkHMr8=;
+	b=H9qzT/QOdKlkCFiZPNNQMfaMis7U1d1L+X34AFMNt1iPh20/+zHM13MgHQq0aoPJUFDR
+	 YPB8yUijEhr35Brdct/23uCOFyjtQr+WKG7KFkyNIHTlEGOsoPVHC3uCEPCwxGoG276EM
+	 XweLWwejeCrRM9y6m/c/+1Fp2dIcuf2Ve5Lb3i2+o67+8KNVE99dF3hrIkhfuvvshKheN
+	 DFr3y7YKSgYgZirczjTwUG9K2pDnO7J8r1C+Is3E/jBRJfbR7GOUAXljO3iUeir+OA0/H
+	 r2hQlJRJek/syfL6IXUvbrGcmcvPcWpM0xRsZYLf7gjGNxSetv+zYUx0+G9Yk7eU80Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOTzuWeA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzUkd0jv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F91606A327
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 22:49:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4111A606A31D
+	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 22:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOTzuWeA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214C41F00936;
-	Sun, 13 Dec 2026 22:49:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzUkd0jv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0D41F00936;
+	Sun, 13 Dec 2026 22:51:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797202164;
-	bh=2FhUr2fcEdloDEYtUgUzcHBZ+L4167F5pN7IaSnb7+Q=;
+	s=k20260515; t=1797202284;
+	bh=WRvrK70aAYCiGmzAH9zUN1B1qmdpqado+6YzyHkHMr8=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=YOTzuWeAkO3H8aUDkk03EHsFHrK93WTKSm4kZMYtpADu+Q9xNFU2wdHUS37h1ByyV
-	 1rjSZudadrjiitCVqLaTHMB6UDxzXKdh8lpTHCa0rxLHZa3CXQ3zSAR9tdpj5sjUDl
-	 FN6TTBxwxzmweZSdAww59PL3dA6u/SaOZhiIi9MWL+GTughu0cAz9PEPpftByedQrU
-	 dqAhbd+yE7ugjjVuTgOne/1tO+Thla/mZZ64Vm3gadAbfm5Z6LjwjZqNXHv8szc+9I
-	 J+4TgrvcJvnLZ1V9zCYihFgp1LD8ySW8K/DvrrZ8xyE23Omm4lEfVhhpaiGph+PTuU
-	 cPmlrfFHq1qmQ==
-Message-ID: <sashiko-outbox-267378@kernel.org>
+	b=AzUkd0jvldM4ioNFyO/7y8WLk8AkaJECyj+fdjl4AY14JntOpnDynVYAAGDpDNIZ1
+	 5dLLAvQxgaKbEoRMPEBfbHZRZTrB6/X2mBNAKRv4WisQhKs2WW2f1q3ebwgU7hSKKv
+	 9/XwyXvIYBxExtm7vyapHFyTu9o0PONRxjRCsvDdS3dZRSu8IeZF8jvBwWARXqKgY4
+	 SgxitVabDw4ViWM89ufpqZFwq22Nu3e34opJHq9lE5bMesQ1ClJbU58ptxGeiXhV1D
+	 rTQD2r8BrhN/5VUlnbFQoTrvpK1UDBleV6O1jZAlX3K35WVbTQCY4ar8fddc+B1ItW
+	 N2erEQFxxmzQw==
+Message-ID: <sashiko-outbox-267383@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 04/22] resolve_btfids: Untag functions whose
- result is ignored
+Subject: Re: [PATCH bpf-next 05/22] resolve_btfids: Keep the tags of entry
+ points
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261213223126.3689016-5-alexei.starovoitov@gmail.com>
+In-Reply-To: <20261213223126.3689016-6-alexei.starovoitov@gmail.com>
 References: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
- <20261213223126.3689016-5-alexei.starovoitov@gmail.com>
+ <20261213223126.3689016-6-alexei.starovoitov@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,324 +60,246 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 22:49:23 +0000
+Date: Sun, 13 Dec 2026 22:51:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] bpf: resolve_btfids decode() skips insn->no_args on tail-call
-  branches
-- [Medium] bpf: resolve_btfids: merge_state() poisons visited flags with
-  FLAGS_UNKNOWN
-- [Medium] bpf: resolve_btfids: simulate_insn() mismodels arm64 ANDWrs
-  and CSINCWr
-- [Medium] bpf: resolve_btfids: simulate_insn() marks untaken cond tail
-  call args used
-- [Low] bpf: resolve_btfids mis-models __put_user_[1248] RAX input and
-  RCX clobber
-- [Low] bpf: resolve_btfids returns_void() treats NULL proto helpers as
-  non-void
-- [Low] bpf: resolve_btfids is_parent_func() re-decodes duplicate
-  functions O(K*M)
-- [Low] bpf: resolve_btfids: unbounded recursion in walk_path() can
-  exhaust stack
-- [Low] bpf: resolve_btfids: per-call-site calloc/free in
-  text_flow_track_retval()
+- [Medium] bpf: read_relocs() parses .rela.dyn without filtering type or
+  symtab
+- [Medium] bpf: decode() calls image_reloc() on non-relocatable images
+- [Medium] bpf: scan_func_ptrs() marks NOKPROBE_SYMBOL and init/exit
+  data as tables
+- [Low] bpf: scan_func_ptrs() runs redundant per-word searches
+  single-threaded
+- [Low] tools/bpf/resolve_btfids: missing SHN_LORESERVE check in
+  image_data_symbol()
+- [Low] tools/bpf/resolve_btfids: excess module reloc loading and linear
+  realloc()
 --
 
-commit 05487efec4ff5410bbffd6f00beaffb8f1c158b9
+commit 841303aa232a33930e0e1a8b407250c4749c374d
 Author: Alexei Starovoitov <ast@kernel.org>
 
-resolve_btfids: Untag functions whose result is ignored
+resolve_btfids: Keep the tags of entry points
 
-This commit tracks how callers use the return value of each direct call
-during --fmodret_scan and prunes bpf_fmodret_retval tags from functions
-whose result is ignored on all paths, as well as callees whose errors
-they propagate.
-
-> diff --git a/tools/bpf/resolve_btfids/fmodret_calls.c b/tools/bpf/resolve=
-_btfids/fmodret_calls.c
-> new file mode 100644
-> index 0000000000000..6ac855c36ace1
-> --- /dev/null
-> +++ b/tools/bpf/resolve_btfids/fmodret_calls.c
-> @@ -0,0 +1,112 @@
+This commit scans initialized data symbols for function pointers to mark
+functions referenced in tables, and stops transitive error-return pruning in
+prune_callee() at those functions.  It also extends image_open() to load
+SHF_ALLOC data sections and .rela.dyn relocations so pointer values can be
+read on both vmlinux and modules.
 
 [ ... ]
-
-> +static bool find_callee(const struct scan *s, const struct func *f, u32 =
-i, struct call_site *call)
-> +{
-> +	const struct text_insn *insn =3D &s->flow.insns[i];
-> +
-> +	if (insn->kind < TEXT_BRANCH || insn->kind =3D=3D TEXT_RETURN || insn->=
-target !=3D TEXT_NO_INSN)
-> +		return false;
-> +	call->callee =3D scan_func_at(s, insn->imm);
-> +	return call->callee && !returns_void(call->callee);
-> +}
-> +
-> +int collect_call_sites(const struct scan *s, struct func *f)
-> +{
-> +	u32 i;
-> +
-> +	for (i =3D 0; i < s->flow.nr_insns; i++) {
-> +		struct call_site call =3D {}, *calls;
-> +
-> +		if (!find_callee(s, f, i, &call))
-> +			continue;
-> +		if (text_flow_track_retval(&s->flow, i, &call.retval))
-> +			return -ENOMEM;
-> +		if (returns_void(f))
-> +			call.retval.returned =3D false;
-
-[Severity: Low]
-Can returns_void() misclassify void helpers that have f->proto =3D=3D NULL,
-such as compiler .isra/.constprop/.part clones or duplicate-named static
-functions?
-
-returns_void() evaluates f->proto && !f->proto->type, so it returns false
-when f->proto is NULL.  If such a void helper checks a callee's error and
-returns early with the error still in the return register,
-call.retval.returned stays true; callers of the void helper ignore its
-return register, so prune_callee() then transitively strips valid tags
-from the properly checked callee.
 
 > diff --git a/tools/bpf/resolve_btfids/fmodret_scan.c b/tools/bpf/resolve_=
 btfids/fmodret_scan.c
-> index 6a40b1b035cbc..73225c46c9021 100644
+> index 73225c46c9021..484f63b0db50f 100644
 > --- a/tools/bpf/resolve_btfids/fmodret_scan.c
 > +++ b/tools/bpf/resolve_btfids/fmodret_scan.c
-
-[ ... ]
-
-> @@ -112,6 +114,12 @@ static int decode(struct scan *s, uint64_t addr, uin=
-t64_t size)
->  		callee =3D scan_func_at(s, insn->imm);
->  		if (callee && returns_void(callee))
->  			insn->pointers =3D callee->pointers;
-> +		insn->no_args =3D callee && callee->proto && !btf_vlen(callee->proto);
-
-[Severity: Medium]
-Does the `if (insn->kind !=3D TEXT_CALL) continue;` check right above this
-leave insn->no_args always false for tail-call branches?
-
-simulate_insn() expects insn->no_args to suppress w->arg_regs usage on
-external TEXT_BRANCH and TEXT_COND_BRANCH tail calls as well.  On arm64,
-X0 is both retval and args[0], so a caller that ignores foo()'s return
-value and tail-calls a zero-argument function like rcu_read_unlock()
-falsely marks X0 as used and fails to untag foo().  (insn->noreturn
-should stay limited to TEXT_CALL so conditional tail branches keep their
-fallthrough.)
-
-> +		/* There are more, but they are rarely on an error path */
-> +		insn->noreturn =3D callee && (!strcmp(callee->sym->name, "__stack_chk_=
-fail") ||
-> +					    !strcmp(callee->sym->name, "panic"));
-> +		/* put_user() calls it from an asm, and values stay in caller-saved re=
-gisters */
-> +		insn->preserve_all =3D callee && !fnmatch("__put_user_[1248]", callee-=
->sym->name, 0);
-
-[Severity: Low]
-Does setting only preserve_all mismodel the register ABI of
-__put_user_[1248] on x86-64?
-
-Per arch/x86/lib/putuser.S, __put_user_[1248] takes the data value in
-RAX/EAX and the address in RCX, returns 0 or -EFAULT in ECX, and clobbers
-RBX.  Because simulate_insn() only adds w->arg_regs (which excludes RAX)
-to uses, put_user(foo(), uptr) misses the RAX use and falsely prunes
-foo() as ignored.  Also, forcing dst_regs to 0 fails to clear RCX from
-s->retval_regs, so return put_user(0, get_uptr()) falsely propagates
-returned =3D true to get_uptr().
-
-[ ... ]
-
-> +/* Static functions can share a name. Then subfunction G is that of the =
-F which branches to it */
-> +static bool is_parent_func(struct scan *s, const struct image_func *f, c=
-onst struct image_func *g)
-> +{
-> +	u32 i;
-> +
-> +	s->flow.nr_insns =3D 0;
-> +	if (image_func(s->img, f->name) || decode(s, f->addr, f->size))
-> +		return true;
-> +	for (i =3D 0; i < s->flow.nr_insns; i++)
-> +		if (s->flow.insns[i].kind >=3D TEXT_BRANCH &&
-> +		    s->flow.insns[i].imm - g->addr < g->size)
-> +			return true;
-> +	return false;
-> +}
-> +
->  /*
->   * Decode F and its cold subfunctions: compilers move unlikely blocks of=
- F to a
->   * symbol of their own, F.cold or F.__part.1. By name they follow F.
-> @@ -135,9 +163,10 @@ static int decode_func(struct scan *s, const struct =
-image_func *f)
->  	unsigned int nr =3D 1, i;
->  	int err =3D 0;
+> @@ -273,6 +273,24 @@ static void *scan_thread(void *arg)
+>  	return NULL;
+>  }
 > =20
-> -	for (g =3D f + 1; g < end && !strncmp(g->name, f->name, len) && g->name=
-[len] =3D=3D '.'; g++)
-> +	for (g =3D f + 1; g < end && !strncmp(g->name, f->name, len) && g->name=
-[len] <=3D '.'; g++)
->  		if (nr <=3D MAX_SUBFUNCS &&
-> -		    (!strncmp(g->name + len, ".cold", 5) || !strncmp(g->name + len, ".=
-__part.", 8)))
-> +		    (!strncmp(g->name + len, ".cold", 5) ||
-> +		     !strncmp(g->name + len, ".__part.", 8)) && is_parent_func(s, f, g=
-))
->  			funcs[nr++] =3D g;
->  	qsort(funcs, nr, sizeof(*funcs), cmp_addr);
->  	s->flow.nr_insns =3D 0;
-
-[Severity: Low]
-Can is_parent_func() re-decode the same duplicate-named static function f
-on every candidate .cold/.__part. subfunction g?
-
-When K static functions share a name, image_func(s->img, f->name) returns
-NULL, so is_parent_func() runs a full decode() of f for each of the M
-matching subfunctions, and decode_func() decodes f once more after the
-loop.  Decoding f lazily once per decode_func() call would avoid O(K * M)
-redundant disassemblies.
-
-> diff --git a/tools/bpf/resolve_btfids/text_retval.c b/tools/bpf/resolve_b=
-tfids/text_retval.c
-> new file mode 100644
-> index 0000000000000..9ac2ff1f453be
-> --- /dev/null
-> +++ b/tools/bpf/resolve_btfids/text_retval.c
-> @@ -0,0 +1,128 @@
-
-[ ... ]
-
-> +/* Merge S into VISITED. Return true if that changed it and S still depe=
-nds on the error */
-> +static bool merge_state(struct path_state *visited, const struct path_st=
-ate *s)
+> +/* A table is a variable which is initialized with pointers to functions=
+ */
+> +static void scan_func_ptrs(struct scan *s)
 > +{
-> +	bool changed =3D s->retval_regs & ~visited->retval_regs || s->flags & ~=
-visited->flags;
+> +	uint64_t addr, size, off, ptr;
+> +	struct func *f;
+> +	size_t i;
 > +
-> +	visited->retval_regs |=3D s->retval_regs;
-> +	visited->flags |=3D s->flags;
-> +	return changed && (s->retval_regs || s->flags !=3D FLAGS_UNKNOWN);
-> +}
-
-[Severity: Medium]
-Does ORing FLAGS_UNKNOWN (0xff) into visited->flags poison subsequent
-paths that reach the same join instruction with concrete error-derived
-flags?
-
-If a path arrives with flags =3D=3D FLAGS_UNKNOWN (even a dead path with
-retval_regs =3D=3D 0 where merge_state() returns false without walking the
-instruction), visited->flags becomes 0xff.  When another path later
-reaches that instruction with specific flags from eval_cmp() (such as
-TEXT_LT_BELOW | TEXT_GT_ABOVE), s->flags & ~visited->flags is 0, so the
-path is dropped before walk_path() can test flags !=3D FLAGS_UNKNOWN and
-mark w->use->used =3D true, falsely untagging the callee.
-
-[ ... ]
-
-> +	case TEXT_MOV:
-> +	case TEXT_SEXT32:
-> +	case TEXT_SELECT:
-> +	case TEXT_SELECT_IMM:
-> +		src_regs =3D (may_be_true ? BIT(insn->src) : 0) |
-> +			   (may_be_false ? uses & ~BIT(insn->src) : 0);
-> +		uses =3D 0;
-> +		break;
-
-[Severity: Medium]
-Does this mismodel arm64 ANDWrs and CSINCWr instructions?
-
-In tools/bpf/resolve_btfids/text_mc_arm64.c, ANDWrs (with asr #31) and
-CSINCWr are decoded as TEXT_SELECT with src =3D=3D src2 =3D=3D rn and cond =
-=3D=3D 0,
-while operand rm remains in insn->uses.  Because may_be_false is true,
-uses & ~BIT(insn->src) puts BIT(rm) into src_regs and clears uses to 0.
-When rm holds a callee's return value (such as return err < 0 ? x : 0),
-simulate_insn() fails to set w->use->used =3D true and falsely propagates
-retval_regs into rd, causing callers to transitively prune the callee as
-if its error were returned unmodified.
-
-[ ... ]
-
-> +	case TEXT_BRANCH:
-> +	case TEXT_COND_BRANCH:
-> +	case TEXT_CALL:
-> +		if (insn->target =3D=3D TEXT_NO_INSN && !insn->no_args)
-> +			uses |=3D w->arg_regs;
-> +		break;
-
-[Severity: Medium]
-Should TEXT_COND_BRANCH gate `uses |=3D w->arg_regs` on may_be_true?
-
-For a caller like `int err =3D foo(); if (err =3D=3D -EBUSY) handle_ebusy(e=
-rr);`,
-eval_cmp() sets flags =3D TEXT_LT_BELOW | TEXT_GT_ABOVE, so at the
-conditional tail call to handle_ebusy may_be_true is false and all other
-errnos fall through ignoring err.  Adding w->arg_regs unconditionally
-falsely sets w->use->used =3D true and leaves foo() tagged even though only
-a single errno was checked.
-
-[ ... ]
-
-> +		simulate_insn(w, &s, insn, may_be_true, may_be_false);
-> +		if (may_be_true)
-> +			walk_path(w, insn->target, s);
-> +		if (cond_branch && !may_be_false)
-> +			return;
+> +	for (i =3D 1; i < s->img->nr_symbols; i++) {
+> +		size =3D image_data_symbol(s->img, i, &addr);
+> +		for (off =3D 0; off + sizeof(ptr) <=3D size; off +=3D sizeof(ptr)) {
+> +			ptr =3D image_read_ptr(s->img, addr + off);
+> +			f =3D ptr ? scan_func_at(s, ptr) : NULL;
+> +			if (f)
+> +				f->fptr_mask |=3D FPTR_BIT(off);
+> +		}
 > +	}
 > +}
+> +
+>  int scan_run(struct scan *s)
+>  {
+>  	pthread_t threads[MAX_THREADS];
+> @@ -282,6 +300,7 @@ int scan_run(struct scan *s)
+>  	cpu_set_t cpus;
+>  	struct func *f;
+> =20
+> +	scan_func_ptrs(s);
+>  	/* The build waits for vmlinux, while make does the modules in parallel=
+ */
 
 [Severity: Low]
-Can unbounded recursion in walk_path() overflow the stack on large or
-heavily instrumented functions?
+Can scan_func_ptrs() avoid redundant per-word lookups and single-threaded
+scanning?
 
-walk_path() recurses for every taken branch, including unconditional
-TEXT_BRANCH jumps where the call to text_flow_fallthrough() prevents
-tail-call elimination.  scan_run() raises the stack size to 8 MiB only
-for worker threads 1..n-1, leaving thread 0 and single-threaded module
-scans on the host RLIMIT_STACK.  An explicit heap worklist (iterating
-directly on unconditional branches) would avoid stack exhaustion and the
-pthread_attr_setstacksize() workaround.
+This runs serially before the worker threads start and visits every 8-byte
+word of every STT_OBJECT symbol on vmlinux and modules.  On each word,
+image_read_ptr() binary-searches img->relocs and linearly scans
+img->sections in image_bytes() (even when a relocation matched), and
+scan_func_at() binary-searches s->funcs for every non-zero word including
+strings and integers.  On relocatable modules, image_read_ptr() ignores
+section bytes, so stepping every 8 bytes through large zero-reloc data
+arrays is unnecessary.
 
-> +
-> +int text_flow_track_retval(const struct text_flow *flow, u32 call_idx, s=
-truct text_retval_use *use)
+Resolving the section slice once per symbol, advancing a relocation cursor
+over [addr, addr + size) (or iterating only relocations on modules), and
+range-checking ptr against s->funcs before calling bsearch() would remove
+most of this build-time overhead.
+
+[ ... ]
+
+> diff --git a/tools/bpf/resolve_btfids/image.c b/tools/bpf/resolve_btfids/=
+image.c
+> index a0752714be5fa..8e0b7e7211bf2 100644
+> --- a/tools/bpf/resolve_btfids/image.c
+> +++ b/tools/bpf/resolve_btfids/image.c
+
+[ ... ]
+
+> @@ -86,6 +87,30 @@ const struct image_reloc *image_reloc(const struct ima=
+ge *img, uint64_t addr, si
+>  	return lo < img->nr_relocs && img->relocs[lo].addr - addr < len ? &img-=
+>relocs[lo] : NULL;
+>  }
+> =20
+> +uint64_t image_data_symbol(const struct image *img, size_t idx, uint64_t=
+ *addr)
 > +{
-> +	struct path_state s =3D { .retval_regs =3D BIT(flow->arch->retval), .fl=
-ags =3D FLAGS_UNKNOWN };
-> +	struct walk_ctx w =3D { .flow =3D flow, .use =3D use };
-> +	unsigned int i;
+> +	GElf_Sym sym;
 > +
-> +	*use =3D (struct text_retval_use){ .returned =3D flow->insns[call_idx].=
-kind !=3D TEXT_CALL };
-> +	if (use->returned)
+> +	if (!gelf_getsym(img->symbols, idx, &sym) || GELF_ST_TYPE(sym.st_info) =
+!=3D STT_OBJECT ||
+> +	    sym.st_shndx >=3D img->nr_sections || !img->sections[sym.st_shndx].=
+size)
 > +		return 0;
-> +	w.visited =3D calloc(flow->nr_insns, sizeof(*w.visited));
-> +	if (!w.visited)
-> +		return -ENOMEM;
-> +	for (i =3D 0; i < flow->arch->nr_args; i++)
-> +		w.arg_regs |=3D BIT(flow->arch->args[i]);
-> +	walk_path(&w, text_flow_fallthrough(flow, call_idx), s);
-> +	free(w.visited);
-> +	return 0;
+> +	*addr =3D symbol_address(img, idx, &sym);
+> +	return sym.st_size;
 > +}
 
-[Severity: Low]
-Does allocating and zeroing w.visited for every call site add avoidable
-O(C * N) overhead in the --fmodret_scan inner loop?
+[Severity: Medium]
+Should image_data_symbol() exclude non-table metadata and init/exit
+sections?
 
-Even when a callee's return value is tested or clobbered right after the
-call, calloc() zeroes the entire flow->nr_insns array on each call site,
-and on musl hosts large functions incur per-call-site mmap/munmap across
-worker threads.  Reusing a per-thread scratch buffer alongside
-flow->facts and flow->reach (clearing only touched entries or using a
-generation tag) would eliminate the allocator churn and O(C * N) zeroing.
+NOKPROBE_SYMBOL() emits a static unsigned long STT_OBJECT in
+_kprobe_blacklist (merged into .init.data in vmlinux), and .init.data,
+.init.rodata, and .exit.data are all recorded as SHF_ALLOC SHT_PROGBITS
+sections.  While scan_thread() skips .init.text, scan_func_ptrs() scans
+these symbols and sets f->fptr_mask on the referenced functions, stopping
+prune_callee() from transitively pruning kprobe-blacklisted functions and
+init/exit references as if they were dispatch-table entry points.
+
+[Severity: Low]
+Is a sym.st_shndx >=3D SHN_LORESERVE check missing here?
+
+In an ELF object with more than SHN_LORESERVE (65280) sections, an
+STT_OBJECT symbol with a reserved section index (such as SHN_ABS,
+SHN_COMMON, or SHN_XINDEX) passes sym.st_shndx >=3D img->nr_sections and
+indexes an unrelated section in img->sections[].  If that section has a
+non-zero size, symbol_address() returns 0 while image_data_symbol() returns
+sym.st_size, causing scan_func_ptrs() to scan sym.st_size bytes starting at
+address 0.
+
+[ ... ]
+
+> @@ -114,7 +139,7 @@ static int read_relocs(struct image *img, Elf_Scn *sc=
+n, const GElf_Shdr *shdr)
+>  		    !gelf_getsym(img->symbols, GELF_R_SYM(rela.r_info), &sym))
+>  			return -EINVAL;
+>  		s =3D symbol_address(img, GELF_R_SYM(rela.r_info), &sym);
+> -		if (!s)
+> +		if (!s && img->relocatable)
+>  			continue;
+>  		relocs[img->nr_relocs].addr =3D image_address(img, shdr->sh_info, rela=
+.r_offset);
+>  		relocs[img->nr_relocs++].target =3D s + rela.r_addend;
+
+[Severity: Medium]
+Can read_relocs() parse .rela.dyn safely without checking the relocation
+type and symbol table?
+
+On arm64 vmlinux builds with CONFIG_RELOCATABLE=3Dy, vmlinux.lds.S discards
+.dynsym, so any non-R_AARCH64_RELATIVE entry in .rela.dyn with a non-zero
+symbol index (such as R_AARCH64_ABS64 for an undefined weak symbol) is
+looked up in .symtab via img->symbols.  That either resolves an unrelated
+symbol or fails gelf_getsym() with -EINVAL and aborts the build.
+
+Relaxing the skip condition to !s && img->relocatable also keeps
+R_AARCH64_NONE entries (sym 0, addend 0), which can match in
+image_read_ptr() and mask valid in-place pointers with 0.  On relocatable
+modules, non-64-bit relocations at 8-byte aligned offsets in STT_OBJECT
+symbols are also treated as 64-bit function pointers.
+
+For !img->relocatable, filtering for relative dynamic relocations (such as
+R_AARCH64_RELATIVE with symbol index 0) and using rela.r_addend directly
+would match arch/arm64/kernel/pi/relocate.c, and modules can filter for
+pointer-sized absolute relocations when resolving data pointers.
+
+> @@ -186,7 +211,7 @@ int image_open(struct image *img, Elf *elf)
+>  			img->nr_symbols =3D shdr.sh_size / shdr.sh_entsize;
+>  			img->strndx =3D shdr.sh_link;
+>  		}
+> -		if (!(shdr.sh_flags & SHF_EXECINSTR) || shdr.sh_type !=3D SHT_PROGBITS)
+> +		if (!(shdr.sh_flags & SHF_ALLOC) || shdr.sh_type !=3D SHT_PROGBITS)
+>  			continue;
+>  		data =3D elf_getdata(scn, NULL);
+>  		if (!data || data->d_size !=3D shdr.sh_size)
+
+[Severity: Low]
+Does loading relocations for every SHF_ALLOC SHT_PROGBITS section cause
+avoidable build-time overhead on modules?
+
+Broadening this check causes the SHT_RELA loop on relocatable modules to
+load relocations for large metadata sections that contain no STT_OBJECT
+tables (such as __mcount_loc, .orc_unwind_ip, __jump_table, and
+__bug_table).  Because read_relocs() grows img->relocs with an exact-size
+realloc(img->relocs, (img->nr_relocs + nr) * sizeof(*relocs)) per section,
+this causes quadratic reallocation copying and inflates the subsequent
+qsort() and image_reloc() searches.
+
+> @@ -201,11 +226,15 @@ int image_open(struct image *img, Elf *elf)
+>  	if (err)
+>  		return err;
+> =20
+> -	for (i =3D 1; img->relocatable && i < img->nr_sections; i++) {
+> +	for (i =3D 1; i < img->nr_sections; i++) {
+>  		scn =3D elf_getscn(elf, i);
+>  		if (!gelf_getshdr(scn, &shdr))
+>  			return -EINVAL;
+> -		if (shdr.sh_type !=3D SHT_RELA || !img->sections[shdr.sh_info].size)
+> +		if (shdr.sh_type !=3D SHT_RELA || !shdr.sh_size)
+> +			continue;
+> +		/* The vmlinux of arm64 may have its pointers only in .rela.dyn */
+> +		if (!(shdr.sh_flags & SHF_ALLOC) &&
+> +		    !(img->relocatable && img->sections[shdr.sh_info].size))
+>  			continue;
+>  		err =3D read_relocs(img, scn, &shdr);
+>  		if (err)
+
+[Severity: Medium]
+Now that img->relocs is populated from .rela.dyn on arm64 vmlinux, does
+decode() still need an s->img->relocatable guard?
+
+tools/bpf/resolve_btfids/fmodret_scan.c:decode() {
+	...
+		if (insn->kind < TEXT_BRANCH || !insn->imm)
+			continue;
+		/* The field is relative to its own address, and 0 in a relocatable file =
+*/
+		reloc =3D image_reloc(s->img, insn->addr, insn->len);
+		if (reloc)
+			insn->imm +=3D reloc->target - reloc->addr;
+	...
+}
+
+arch/arm64/Makefile links relocatable vmlinux with -z notext, which allows
+.rela.dyn entries inside executable sections; if one overlaps a decoded
+branch or call with non-zero insn->imm, decode() corrupts its already-final
+target immediate, violating the image.h contract.  Even without an overlap,
+every branch and call decoded across arm64 vmlinux now runs a binary search
+over the full .rela.dyn array instead of returning in O(1).  Guarding the
+lookup in decode() with s->img->relocatable would prevent both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213223126.3689=
-016-1-alexei.starovoitov@gmail.com?part=3D4
+016-1-alexei.starovoitov@gmail.com?part=3D5
