@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797152385;
-	b=NM4SO5kHAzg9cK6DfWiyp2cn51D//G7+q0d9D7pgy1S+eQgpt6M8ZAHcNzUZai/3TD6+
-	 SKFebojGd5llkU1iUCCE+ZGrNUlbEOGa+X+6LZ7NaEJ2hFKgqvX7RWMPQp/RTfBa9Bs9z
-	 qLK4WB6l9qeXZLtmgLFb8Nr8OmsivY57QPfs1wFhRNzYEt/ooHsBm+eJxSid88Xi7yXd/
-	 8NRogJDmZrHOpkLkxAi9Y30INexmUXrro05BOQ9KmFwO5Exj9tvR+BU4eXsxt0HLzGrI5
-	 4NP+Wh8JPezczcVHqjeCXK7KWkvp2/FqZzv/zP2z9V8X2QcpBCX8t+ni4ADEbeECahg==
+	t=1797153865;
+	b=1MwBB09E7RB1TkpJ/ZeNb9OkHQHpSzSz53ibN0GRXnPJO87ymTGRCnfy4TFDrWluO4iF
+	 zSO0rYfe0y+Or++Bw1c7wt8VFeI3Dd4EkTTWYJUv6RhRh8TZrWW6oo3RFIViHVqLdUoad
+	 m6W7zb6YAkhVYLe4uuE0nImwgQMnm4Xbu8YVe6wE1ugqMYZN1VDaRs/iNzPjMO9yv8jQx
+	 n2pYwp+gtVIGByMspicd68xgr1zVGs7U5m3drtL2+W1yYEUFakjRrSI4+3wQJ3ZCVUckN
+	 Mhs1d0GeAakkhpLnGYcmkoCAV7mwAx1HVZrluqRW0vqP3h4dQCGy8oALZ6f+b0q+xlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797152385;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=q4/YweZw42MskAUFdDaqBZbmCEGM3g5gx50O08IEDjE=;
-	b=opilZ6uZaeLiEzTdNp/FvMxqSKkIWejaef8M4o+LqS+2lKyA0plDtfFGUUgR6iX2Hcxj
-	 BHtPHseiaZBx7sLt7U6LxdUBjDjv5hcHc+54x2d+Q6D5ur0mFlE+h6kV2qcytqnsYse8n
-	 lFhWRpe+bWFyytjEuaG4UYc5M4IuXW3NiNRCrcSoRflLiT8uAXf/fFnkuYT29ijvKqoj6
-	 yC2vXsMAemf8Y4D8glLD85C0Wyj6Yxy3Cj4lNhoOXyuy9lu/5Xz2xzLiKAatMto1cPzXB
-	 /lwkj5WFsh5Zo27GufSxKe3awX/kn9BSo7S4F3RXsN6xVvQPPbl1BpCnSd9soGLnGkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153865;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=jwE4YD2ThVGDj/M453dTZBtOVZJeNwN7/rfZFrMUrRM=;
+	b=Ed5rYvupba84GBELt+sbE/Bmgl/7JhzXthIDnhhDZLRGQiaAMjdGMS7xu7PTG1U2q2uj
+	 mkU5HCvVlHTHuSjWv8DXpx+U4tB3qyM0+ITFo90R4jZorcVslTIGVAl+Qjcx33QwN0cXr
+	 zdv2XwIw7AHsMw3Wql2UoRTCOqA38yvKj9YYGT00MoNyuVr9ZUHwgcrxmVDRvRCCQRA4m
+	 2QhhyqKOXd4wVYLvo2zlZR27+o3JADJEeMqpixvYksK2Onac1WnYlIacpIkMoYnbTi8eE
+	 aXNgUlSn7LeKVEBKq+zNemfxOkloXIMd5UT4q+H3XD26dI9qOeRKjiFYfsHmANXuo4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOSNXGCC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SysvrNEp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A98E606A31D
-	for <bpf@vger.kernel.org>; Sun, 13 Dec 2026 08:59:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0644606A31D;
+	Sun, 13 Dec 2026 09:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOSNXGCC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90D21F00936;
-	Sun, 13 Dec 2026 08:59:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SysvrNEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 593081F00936;
+	Sun, 13 Dec 2026 09:24:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797152385;
-	bh=q4/YweZw42MskAUFdDaqBZbmCEGM3g5gx50O08IEDjE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YOSNXGCC5/mPjQG7anFFr3aZciQmNVMBizjkH4Jy8zSh8YUlZGN/iOVh0758GZ7vp
-	 T7sq8iFQZKLrdV5cayBsD8Ra/G3lFmLTzzKOHbvNATtmYW5dS4N1QyGF26EmYmltda
-	 pwcyY61yRLNE1+gUYHfluWwHla5ATxGTu6ktzHaMGRVSiBBUAjYDhaD8h6/J37ka9P
-	 BVI6tJ8xZ3/I7ksLezQJ4aCKMFxJV6Sz+R5ZwawVj390dN6r/CAQGHcnXTy9TBpFoa
-	 u9PFQ4GnH4UPegFDkcKFgnTPeR9on40pam1OLi7Ts+b0RafR0yL8fUaNN35emYFXhB
-	 SwGB0+nnbdMPg==
-Message-ID: <sashiko-outbox-266507@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] LoongArch: BPF: Fit the return value of a prog to the
- return type
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "George Guo" <dongtai.guo@linux.dev>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261213084828.176663-1-dongtai.guo@linux.dev>
-References: <20261213084828.176663-1-dongtai.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797153864;
+	bh=jwE4YD2ThVGDj/M453dTZBtOVZJeNwN7/rfZFrMUrRM=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=SysvrNEpxZiftwg5J0MOttRXHqGbXii+IKgVNh1EuaX0n6mQlTEuW0bS40bHxN0Il
+	 4Hesu6Rrn+91/Bmzsr+Iu4Fg0i/AKBp8lMNUZ4pYlQ+Oxxpumo1GoP3SI2LWDCCdNn
+	 nqaK7YR33NUGVOvGPHmPXVNxOc36PY8tPVf4Hzr7/Y2Kcdu02O/9ILNvid3XtfXN6L
+	 O0AYMTezQiy4cP9ul1KWi7l4ksi7jp/2E2IwjJJ3tljP6k/SDKsbe+KUoAnp7OecHA
+	 dIlDRhdPWv9rD3hVS3LgCCieqlle9oE6YmnYAFfXkaDaG/ASaJhnIdT9KVVj/Vl+0I
+	 FprxZA6DqI6pw==
+Content-Type: multipart/mixed; boundary="===============0190792949709002332=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,117 +49,79 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:59:42 +0000
+Message-Id: <1f63fe1b0be9304a7297fdfdc456c51194d98026276ab1d2f3455c959f53e1c8@mail.kernel.org>
+In-Reply-To: <20261213084828.176663-1-dongtai.guo@linux.dev>
+References: <20261213084828.176663-1-dongtai.guo@linux.dev>
+Subject: Re: [PATCH] LoongArch: BPF: Fit the return value of a prog to the return type
+From: bot+bpf-ci@kernel.org
+To: dongtai.guo@linux.dev,chenhuacai@kernel.org,yangtiezhu@loongson.cn
+Cc: hengqi.chen@gmail.com,guodongtai@kylinos.cn,bpf@vger.kernel.org,loongarch@lists.linux.dev,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sun, 13 Dec 2026 09:24:23 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] LoongArch: BPF: emit_narrow_ret() corrupts non-JITed program
-  return values
-- [Low] LoongArch: BPF: emit_narrow_ret() duplicates sign_extend() on
-  struct_ops exit
---
+--===============0190792949709002332==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit b1ef117350e8716fb585d3d6996834d428f2d165
-Author: George Guo <guodongtai@kylinos.cn>
+> LoongArch: BPF: Fit the return value of a prog to the return type
 
-LoongArch: BPF: Fit the return value of a prog to the return type
+TL;DR: Test issue: modify_return_width is still guarded to x86_64/aarch64, so
+the LoongArch results quoted in the commit message can't be reproduced and the
+new code isn't tested. Should __loongarch__ be added?
 
-This commit adds emit_narrow_ret() to normalize 1-byte and 2-byte BPF
-program return values in a5 and a0 according to the LoongArch psABI
-before saving them in the BPF trampoline.
+>     LoongArch: BPF: Fit the return value of a prog to the return type
+>
+>     Enabling the BPF selftest modify_return_width on LoongArch exposes
+>     failures in the bool return cases:
+>
+>         $ sudo ./test_progs -t modify_return
+>         #282     modify_return:OK
+>         ...
+>         serial_test_modify_return_width:FAIL:bool_ret unexpected bool_ret: actual 256 != expected 0
+>         ...
+>         #283     modify_return_width:FAIL
+>         ...
+>         Summary: 1/0 PASSED, 0 SKIPPED, 1/0 FAILED
+>
+>     [ ... ]
+>
+>     Fix this on LoongArch by adding emit_narrow_ret() to normalize narrow
+>     return values in both a5 and a0 before saving them in the trampoline.
+>     For bool, truncate the return value to eight bits before converting
+>     it to 0 or 1.
+>
+>     With this patch, both selftests pass on LoongArch:
+>
+>         $ sudo ./test_progs -t modify_return
+>         #282     modify_return:OK
+>         #283     modify_return_width:OK
+>         Summary: 2/0 PASSED, 0 SKIPPED, 0/0 FAILED
+>
+>     Fixes: f9b6b41f0cf3 ("LoongArch: BPF: Add basic bpf trampoline support")
+>     Fixes: 8b51b11b3d81 ("LoongArch: BPF: Sign-extend struct ops return values properly")
+>     Signed-off-by: George Guo <guodongtai@kylinos.cn>
 
-> diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-> index 15af1abb5cb69..79c118b5d9a48 100644
-> --- a/arch/loongarch/net/bpf_jit.c
-> +++ b/arch/loongarch/net/bpf_jit.c
-> @@ -1765,7 +1765,44 @@ static void restore_stk_args(struct jit_ctx *ctx, =
-int nr_stk_args, int args_off,
->  	}
->  }
-> =20
-> +/*
-> + * The epilogue of a prog sign-extends a5 from bit 31 into a0. For a boo=
-l,
-> + * char or short return type, extend a5 and a0 from bit 7 or bit 15 as t=
-he
-> + * ABI says, and make a bool 0 or 1
-> + */
-> +static void emit_narrow_ret(struct jit_ctx *ctx, const struct btf_func_m=
-odel *m)
-> +{
-> +	enum loongarch_gpr r0 =3D regmap[BPF_REG_0];
-> +
-> +	switch (m->ret_size) {
-> +	case 1:
-> +		if (m->ret_flags & BTF_FMODEL_SIGNED_ARG) {
-> +			emit_insn(ctx, extwb, r0, r0);
-> +		} else {
-> +			emit_insn(ctx, andi, r0, r0, 0xff);
-> +			if (m->ret_flags & BTF_FMODEL_BOOL_RET) {
-> +				/* the caller may assume that a bool is 0 or 1 */
-> +				emit_insn(ctx, sltui, r0, r0, 1);
-> +				emit_insn(ctx, xori, r0, r0, 1);
-> +			}
-> +		}
-> +		break;
-> +	case 2:
-> +		if (m->ret_flags & BTF_FMODEL_SIGNED_ARG)
-> +			emit_insn(ctx, extwh, r0, r0);
-> +		else
-> +			emit_insn(ctx, bstrpickd, r0, r0, 15, 0);
-> +		break;
-> +	default:
-> +		/* keep a0 as the epilogue set it */
-> +		return;
-> +	}
-> +
-> +	move_reg(ctx, LOONGARCH_GPR_A0, r0);
-> +}
+The commit message says modify_return_width was enabled and passes on
+LoongArch, but serial_test_modify_return_width() in
+tools/testing/selftests/bpf/prog_tests/modify_return.c is still guarded
+by:
 
-[Severity: Medium]
-Can emit_narrow_ret() corrupt the return value of a non-JITed BPF program?
+    #if defined(__x86_64__) || defined(__aarch64__)
 
-invoke_bpf_prog() supports interpreted (!p->jited) programs, and
-bpf_check_attach_target() only sets jit_required for BPF_MODIFY_RETURN
-when ret_size =3D=3D 8, so 1-byte and 2-byte fmod_ret programs can run via
-the C interpreter when JIT is disabled or falls back.
+and falls through to test__skip() on other architectures.
 
-Under the LoongArch C ABI, the interpreter returns its result in a0 while
-a5 (regmap[BPF_REG_0]) is a caller-saved register holding arbitrary state.
-Narrowing a5 and copying it into a0 overwrites the valid return value
-with garbage and breaks the fmod_ret skip check.
+This patch is the only commit in the series and does not touch the
+selftest, so the new emit_narrow_ret() code is not exercised by the
+in-tree selftests on LoongArch, and the result quoted above cannot be
+reproduced from the tree.
 
-Since __build_epilogue() already sign-extends the low 32 bits of a5 into
-a0 for JITed programs, narrowing a0 and copying it into a5 instead would
-preserve interpreted return values as well.
+Should __loongarch__ be added to that guard, either in this patch or in a
+companion selftest patch?
 
-[ ... ]
 
-> @@ -1812,6 +1849,7 @@ static int invoke_bpf_prog(struct jit_ctx *ctx, str=
-uct bpf_tramp_image *im,
->  		return ret;
-> =20
->  	if (save_ret) {
-> +		emit_narrow_ret(ctx, m);
->  		emit_insn(ctx, std, LOONGARCH_GPR_A0, LOONGARCH_GPR_FP, -retval_off);
->  		emit_insn(ctx, std, regmap[BPF_REG_0], LOONGARCH_GPR_FP, -(retval_off =
-- 8));
->  	}
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-[Severity: Low]
-Does this duplicate the return-value extension already done by
-sign_extend() on the struct_ops exit path?
-
-__arch_prepare_bpf_trampoline() is the only caller of sign_extend(), so
-signed char and short struct_ops callbacks now emit extwb or extwh twice,
-while sign_extend() silently relies on emit_narrow_ret() having already
-zero-extended unsigned 1- and 2-byte values in a5.
-
-Handling ret_size =3D=3D 8 in emit_narrow_ret() as well would leave
--retval_off with the ABI-compliant return value for all sizes and allow
-sign_extend() and the is_struct_ops branch at trampoline exit to be
-removed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213084828.1766=
-63-1-dongtai.guo@linux.dev?part=3D1
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49090504045
+--===============0190792949709002332==--
