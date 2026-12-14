@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290491;
-	b=pfrAB4sp5wDr2vJRR94emrVYVbaDO4Y46YqMcrbThYIBZTwpx7B5b2zHL53HEHXpxCsW
-	 2qTT9kwgyS2Rtt8h6A0brJTS+WUW37Qmc3PheFpHhkRGUvMCHmqpiu43z6UMPE3nZb3/g
-	 6Ml599FFsRTLImQ+FxT5V/fqUgu5kwpxJCXKlD4dVDOyAxzB8cePhMVSrX1GrMewOCZcz
-	 xeKoQpiqMIP1DnY3qNgzMZ96jiKsaeJT+EgU5Bzg60wzX2h3ORJl2McJ4K3GtbhY1tyGL
-	 UrxST2MFqxsP4r5GHhXk9DpREwZy7RjZ7GxyrOGQXgTP3PcsL6jOyjz4Sfgp/C4N4IA==
+	t=1797290486;
+	b=Zad/rX86OjfcGmu1vZuPCPXb8nBF7wG6gNZ/vx15dxadKTlrW6eRgikDk5l4KHK/5Ey/
+	 K838rMQuvgOifCnBEArBbvrRCaqmCVaxUMPo1dYjbkm1w0TOVJ3iZNCILog4F0h2HybVB
+	 /CVqPmV38SHw78empBsPNip76IwZ1PM85JnTeyfDrZGBm9A4lTX6KXNY2mcqoP1cgS210
+	 tDX1M2DwalcMwF/GbrBrG4/Ell4O3lfLQe6lmElp8G8hPxAEbsHdGuL6myaoBFRlb7xls
+	 Reh15yq06Gw8Q/31X4zliGS5effzR57MhPMgqi/wfyIrgPONl4qZa9Wwx5S9nd0UNpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290486;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=SiklhoAML348K74Hil703EoyPxl3PNHOGqIhikc283A=;
-	b=iftIk3GCjcFqlU2fv5wk3dYImueVIPlcKLLsCVpfdN+kwQmGW23mRe+6xxa5CvQ0so/5
-	 TYgzt22ozWs2nwrE0vkAOG6Q/CLLTX6NVep0qvf8fEcuuhXFccXj+OLx8AXn1/P19L/eK
-	 AA3jl8AqN4QoJPBh8ACZv5U7QjbPog2tgs+Tp7Eg9w7Fu4WKOB8K1LpORkTl4r+gou4//
-	 ubyxHMQ/NUfddujRGRY5BFB9JjO9mF+Naw+/yLtYicXnkXSPJS2/rQnR972E70bQInyvo
-	 jWDGZuAZog7rewT0Um4PMb/AG9DdWDzMxJ2K/JOOSIiE78slZtKfcOcScKyxbyzOdqg==
+	bh=hvKNgnishQClwDWbGj++me8k9nPqL7SOoeeQMKFVtjE=;
+	b=YWkUMyVwqSPbg7XHJsII6XgkpEW1VsFCTdsUVtyCgAg/WG8CGPXUQmIhS0iKdXwy8Tj3
+	 sG2rPqZFVhIWsoYm8jqEY6NK93GlD8a0ze5nSqhDRydsNCncC/7McL3X3hbx2CWvMmApq
+	 vMcmyslSVVp18w6uj0m73zzSM7HEIThs+1wMG70/Qla5OoXuhO6R7zsJLeu5IAHcdF8Nh
+	 hgb4F/EW5nGG9t+Enyjxnl82JEIEmpyQZPaR4F08tF+jFvaumQZu/8S+UjOCVJzfAD+m7
+	 Lm1SqISmfb38DjPkh6e7kakXVfB7IMjdNgGki2NzZ4lkUUJ7veHTVg1vy6G97CMov+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf6MKY8i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpyjlfgf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FB4606A321;
-	Mon, 14 Dec 2026 23:21:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85CC606A326;
+	Mon, 14 Dec 2026 23:21:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf6MKY8i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230801F0156F;
-	Mon, 14 Dec 2026 23:21:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpyjlfgf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68DA1F0156A;
+	Mon, 14 Dec 2026 23:21:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290491;
-	bh=SiklhoAML348K74Hil703EoyPxl3PNHOGqIhikc283A=;
+	s=k20260515; t=1797290486;
+	bh=hvKNgnishQClwDWbGj++me8k9nPqL7SOoeeQMKFVtjE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Lf6MKY8ip96vJqvIizZjMJ5BQzQ54GTnMQQwySooO/ba0Vo/FOyg7m9A5T1ktaTcv
-	 FfUkBo/zqbax3jVGkYfXRzMnHqrjgnsF7CN0rFKt5bme3Uu2ehrufc/HuX05JxAoiN
-	 Bjn48RGB2nsPzqi903RButcfpSxcH4IN53LcJc0twN6kJqBBLiLR8ou6Gc7kshLpsX
-	 Bmsf0jXm+FbLLHb4HLHSQhBFFE9YyxEY76G4sdO6jSkiLdAe3o2/pR1qECFrlsrtGJ
-	 5tNZMelfvyADyuN491Kk1vUS+w2FU418KXsglfeugMzK+KTs/XFetpgAMZ30HTa6Pr
-	 6k1bLRDyeWfPA==
-Subject: Re: [PATCH net-next v4 06/13] bpf, tcx: Set tx_extra_headroom from a
- decl tag on egress programs
+	b=jpyjlfgf90GkAnRwVVX4sbFMQuL+Yuska0NnagX4afuWLoqk4xunqMk23Mr850M1u
+	 PXz/NpmiJte+kyWM9+R/VzcfBxSN3IMj4Qa+UccWZPftkn0e5Sy3ZYHk1VIFv3ycmR
+	 cDCL7cnQFJym1l+a1u8RzclavNE8psf3VtMQlZ21G1uf8ifxDTvAgEG8AQGbLUFaSz
+	 cf5FA6IQiLTIWMJuJHZQAHV1T7tVoygvIqz930cvC3SvnW+wRa4hHfYKUvzagpjU/D
+	 OFNfPx2187IwGuYVE5Ui1P9MCWdEjycc9L55JhZfYKgTXit0XGyQGeCTZvnCrNEotG
+	 N5IhOI82RH3wg==
+Subject: Re: [PATCH net-next v4 04/13] selftests: net: add an option to send a
+ frame in xdp_helper
 From: netdev-bot+sashiko@kernel.org
 To: tianyi@cloudflare.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
@@ -68,10 +68,10 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  song@kernel.org, linux@leemhuis.info, wang.zhan@smartx.com,
  yonghong.song@linux.dev, n0ps1edzz@gmail.com, bigeasy@linutronix.de,
  jlayton@kernel.org, tianyi.gao@linux.dev
-Date: Mon, 14 Dec 2026 23:21:26 +0000
-Message-ID: <179729048667.3136.13402032805728700837@kernel.org>
-In-Reply-To: <9caa82147903cad8fc443d620bd8810675fabc6a.1796916434.git.tianyi@cloudflare.com>
-References: <9caa82147903cad8fc443d620bd8810675fabc6a.1796916434.git.tianyi@cloudflare.com>
+Date: Mon, 14 Dec 2026 23:21:22 +0000
+Message-ID: <179729048222.3136.10788599485773761473@kernel.org>
+In-Reply-To: <84e158f712dba8efe10ae24add474656008841ce.1796916434.git.tianyi@cloudflare.com>
+References: <84e158f712dba8efe10ae24add474656008841ce.1796916434.git.tianyi@cloudflare.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -91,79 +91,215 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch adds three fields named `tx_extra_headroom` that use
-  two different units.
+- [Low] In tools/testing/selftests/net/lib/xdp_helper.c, main() accepts
+  -z and -t together, but that combination can never work.
+- [Low] parse_frame() in tools/testing/selftests/net/lib/xdp_helper.c
+  checks each byte pair with `sscanf(hex + 2 * i, "%2hhx", &buf[i]) !=…
+- [Low] selftests: net: 32-bit off_t overflow in send_frame() mmap() of
+  TX ring
 
 --
 
-bpf, tcx: Set tx_extra_headroom from a decl tag on egress programs
+selftests: net: add an option to send a frame in xdp_helper
 
-This patch lets a tcx egress program declare how many bytes of headroom it
-pushes, using a "tx_extra_headroom:" BTF decl tag that the verifier parses
-into bpf_prog_aux. On each tcx attach, detach or replace, the tags of the
-egress programs are added up, rounded up to 4 bytes, and folded into the
-device's tx_extra_headroom. tcx keeps its own share in struct tcx_entry.
+This adds a -t option to xdp_helper. It takes one Ethernet frame in hex,
+creates a TX ring, binds the socket in copy mode, sends the frame and
+exits. Options are now parsed with getopt() and still come after ifindex
+and queue_id.
+
+> diff --git a/tools/testing/selftests/net/lib/xdp_helper.c b/tools/testing/selftests/net/lib/xdp_helper.c
+> index eb025a9f35b18..87b45f0538ee9 100644
+> --- a/tools/testing/selftests/net/lib/xdp_helper.c
+> +++ b/tools/testing/selftests/net/lib/xdp_helper.c
+> @@ -19,15 +19,65 @@
+>  
+>  static void print_usage(const char *bin)
+>  {
+> -	fprintf(stderr, "Usage: %s ifindex queue_id [-z]\n\n"
+> -		"where:\n\t-z: force zerocopy mode", bin);
+> +	fprintf(stderr, "Usage: %s ifindex queue_id [-z] [-t frame_hex]\n\n"
+> +		"where:\n\t-z: force zerocopy mode\n"
+> +		"\t-t: send one frame, given in hex, and exit\n", bin);
+> +}
+> +
+> +static int parse_frame(unsigned char *buf, const char *hex)
+> +{
+> +	size_t len = strlen(hex) / 2;
+> +	size_t i;
+> +
+> +	if (!len || len > 2048 || strlen(hex) % 2)
+> +		return -1;
+> +	for (i = 0; i < len; i++)
+> +		if (sscanf(hex + 2 * i, "%2hhx", &buf[i]) != 1)
+> +			return -1;
+
+[Severity: Low]
+Does this check reject malformed hex? The %x conversion skips leading
+whitespace, and that whitespace does not count toward the field width. It
+also accepts a '+' or '-' sign and succeeds after a single hex digit. So
+sscanf() still returns 1 for input like this:
+
+  "1g"   -> 0x01, the 'g' is ignored
+  "-1"   -> 0xff
+  " 123" -> reads "12", then "23" on the next pass
+
+In each case parse_frame() sends a different frame instead of returning
+-1.
+
+Would it make sense to check each character with isxdigit() before
+converting?
+
+> +	return len;
+> +}
+> +
 
 [ ... ]
 
-> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-> index a6976776e90b6..eeb2f1a76ae61 100644
-> --- a/include/linux/bpf.h
-> +++ b/include/linux/bpf.h
-> @@ -1965,6 +1965,7 @@ struct bpf_prog_aux {
->  	u64 (*bpf_exception_cb)(u64 cookie, u64 sp, u64 bp, u64, u64);
->  	u16 stack_arg_sp_adjust;
->  	u16 freplace_link_cnt; /* counts freplace links extending this prog */
-> +	u16 tx_extra_headroom; /* from the "tx_extra_headroom:" decl tag */
->  #ifdef CONFIG_SECURITY
->  	void *security;
->  #endif
-> diff --git a/include/net/tcx.h b/include/net/tcx.h
-> index 23a61af13547b..192ebcb474e4c 100644
-> --- a/include/net/tcx.h
-> +++ b/include/net/tcx.h
-> @@ -14,6 +14,7 @@ struct tcx_entry {
->  	struct mini_Qdisc __rcu *miniq;
->  	struct bpf_mprog_bundle bundle;
->  	u32 miniq_active;
-> +	u8 tx_extra_headroom;
->  	struct rcu_head rcu;
->  };
+> @@ -94,13 +148,37 @@ int main(int argc, char **argv)
+>  	sxdp.sxdp_queue_id = queue;
+>  	sxdp.sxdp_flags = 0;
+>  
+> -	if (argc > 3) {
+> -		if (!strcmp(argv[3], "-z")) {
+> -			sxdp.sxdp_flags = XDP_ZEROCOPY;
+> -		} else {
+> +	optind = 3; /* skip ifindex and queue_id */
+> +	while ((opt = getopt(argc, argv, "zt:")) != -1) {
+> +		switch (opt) {
+> +		case 'z':
+> +			sxdp.sxdp_flags |= XDP_ZEROCOPY;
+> +			break;
+> +		case 't':
+> +			sxdp.sxdp_flags |= XDP_COPY;
+> +			frame = optarg;
+> +			break;
 
 [Severity: Low]
-This isn't a bug, but could the units of these two new fields be
-documented?
+What happens when -z and -t are passed together? Both flags end up in
+sxdp.sxdp_flags, and the kernel always rejects that pair:
 
-This patch ends up with three fields named tx_extra_headroom that use two
-different units:
-
-  bpf_prog_aux->tx_extra_headroom   bytes (the decl tag value)
-  tcx_entry->tx_extra_headroom      units of 4 bytes
-  net_device->tx_extra_headroom     units of 4 bytes
-
-The net_device field's kernel-doc says "in units of 4 bytes". The later
-veth patch in this series marks its own field the same way:
-
-    u8 tx_extra_headroom; /* in units of 4 bytes */
-
-The new tcx_entry field has no comment. The bpf_prog_aux comment does not
-say bytes.
-
-Bytes are converted to 4-byte units in only one place, and the conversion
-is implicit, in tcx_set_tx_extra_headroom():
-
-    unsigned int base = dev->tx_extra_headroom - tcx->tx_extra_headroom;
+net/xdp/xsk_buff_pool.c:xp_assign_dev() {
     ...
-    headroom = min(DIV_ROUND_UP(headroom, 4),
-                   NETDEV_TX_EXTRA_HEADROOM_MAX / 4 - base);
+	force_zc = flags & XDP_ZEROCOPY;
+	force_copy = flags & XDP_COPY;
 
-The base subtraction works only because the tcx_entry and net_device
-fields use the same unit. The commit message expects more contributors to
-dev->tx_extra_headroom. Code that mixes the byte value from prog->aux with
-the 4-byte fields would be off by a factor of 4 without any warning.
+	if (force_zc && force_copy)
+		return -EINVAL;
+    ...
+}
 
-Would a unit comment on both new fields help here? Another option would be
-a name that includes the unit for the bpf_prog_aux one.
+As a result, "xdp_helper IFINDEX Q -z -t HEX" gets through option
+parsing and parse_frame(). It sets up the TX ring and then exits with
+"bind failed: Invalid argument" and status 1. That error looks like a
+driver or kernel problem rather than a usage error.
+
+print_usage() also lists [-z] [-t frame_hex] as independent options. It
+does not say that -t forces copy mode or that it conflicts with -z. That
+is only explained in the commit message.
+
+Could main() reject this combination with print_usage()? Could the usage
+text also say that -t uses copy mode?
+
+> +		default:
+> +			print_usage(argv[0]);
+> +			return 1;
+> +		}
+> +	}
+
+[ ... ]
+
+> @@ -19,15 +19,65 @@
+>  
+>  static void print_usage(const char *bin)
+>  {
+> -	fprintf(stderr, "Usage: %s ifindex queue_id [-z]\n\n"
+> -		"where:\n\t-z: force zerocopy mode", bin);
+> +	fprintf(stderr, "Usage: %s ifindex queue_id [-z] [-t frame_hex]\n\n"
+> +		"where:\n\t-z: force zerocopy mode\n"
+> +		"\t-t: send one frame, given in hex, and exit\n", bin);
+> +}
+> +
+> +static int parse_frame(unsigned char *buf, const char *hex)
+> +{
+> +	size_t len = strlen(hex) / 2;
+> +	size_t i;
+> +
+> +	if (!len || len > 2048 || strlen(hex) % 2)
+> +		return -1;
+> +	for (i = 0; i < len; i++)
+> +		if (sscanf(hex + 2 * i, "%2hhx", &buf[i]) != 1)
+> +			return -1;
+> +	return len;
+> +}
+> +
+> +static int send_frame(int sock_fd, __u32 len)
+> +{
+> +	struct xdp_mmap_offsets off;
+> +	socklen_t optlen = sizeof(off);
+> +	struct xdp_desc *desc;
+> +	size_t tx_sz;
+> +	int ret = 0;
+> +	char *tx;
+> +
+> +	if (getsockopt(sock_fd, SOL_XDP, XDP_MMAP_OFFSETS, &off, &optlen)) {
+> +		perror("getsockopt failed");
+> +		return 1;
+> +	}
+> +
+> +	tx_sz = off.tx.desc + NUM_DESC * sizeof(*desc);
+> +	tx = mmap(NULL, tx_sz, PROT_READ | PROT_WRITE, MAP_SHARED, sock_fd,
+> +		  XDP_PGOFF_TX_RING);
+> +	if (tx == MAP_FAILED) {
+> +		perror("TX ring mmap failed");
+> +		return 1;
+> +	}
+> +
+> +	desc = (struct xdp_desc *)(tx + off.tx.desc);
+> +	desc->addr = 0;
+> +	desc->len = len;
+> +	__atomic_store_n((__u32 *)(tx + off.tx.producer), 1, __ATOMIC_RELEASE);
+> +
+> +	if (sendto(sock_fd, NULL, 0, MSG_DONTWAIT, NULL, 0) < 0) {
+> +		perror("sendto failed");
+> +		ret = 1;
+> +	}
+> +
+> +	munmap(tx, tx_sz);
+> +	return ret;
+>  }
+>  
+>  /* this is a simple helper program that creates an XDP socket and does the
+>   * minimum necessary to get bind() to succeed.
+>   *
+> - * this test program is not intended to actually process packets, but could be
+> - * extended in the future if that is actually needed.
+> + * without -t it does not process packets. with -t it sends one frame
+> + * through the TX ring and exits.
+>   *
+>   * it is used by queues.py to ensure the xsk netlinux attribute is set
+>   * correctly.
+
+[Severity: Low]
+XDP_PGOFF_TX_RING is 0x80000000, which does not fit in a signed 32-bit
+off_t. Neither xdp_helper.c nor net/lib/Makefile defines
+_FILE_OFFSET_BITS=64. On a 32-bit glibc build (i386, armhf) the
+offset therefore reaches mmap() as INT_MIN.
+
+If the libc sign-extends that value when it builds the 64-bit or
+mmap2 page offset, xsk_mmap() reconstructs a byte offset from
+vm_pgoff that no longer equals XDP_PGOFF_TX_RING. It then returns
+-EINVAL, send_frame() fails with "TX ring mmap failed", and any
+test using -t fails on those targets.
+
+The commit message cites xsk.c as precedent. However, xsk.c passes
+the same offsets the same way, so it has the same exposure. It does
+not show that this is safe.
+
+Was -t tried on a 32-bit build? Would it be simpler to call mmap64()
+here, which is already visible since lib.mk sets _GNU_SOURCE? Or
+could xdp_helper be built with -D_FILE_OFFSET_BITS=64 in
+net/lib/Makefile? Either way, the result would not depend on how the
+libc converts the offset.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796916434.git.tianyi%40cloudflare.com
