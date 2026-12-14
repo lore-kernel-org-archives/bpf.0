@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290478;
-	b=AHoKmuXcysGW6nnWv00/u3nkeoQn+5drZ5ltwxfvdxlnLXoF3BTPtEHlUKSIojGKL9/6
-	 3jPKsmlpoKl5ykxAmf8hmS7gjNr4n9358GdfX2HjXlmFhPdWdqKMC8hp7gvblK/wp6P6s
-	 c3Q5WwOoBOgzXPgbMc225EuesZhA5DPmyewPdjFee9LgZlzRw9mmGzI5v9tRqKc3aMOx4
-	 Ml08UHejmljHW6pmtkqajaalo97dYT9yT5TQY7ELHxj3YZVbdDfeCcaYeLxjTnlAOinDm
-	 yoTe1FHZTXz3r5bAdN/rPgkmKhpCaV54aEJrHGNXmyGls+Vdhyb+KEjQrKTmwctK1iA==
+	t=1797290482;
+	b=iSu3cuZX1ykkzp5zNJnkxXtaiXb7ZB8fFhi2rrfCXWw2H/CtTqgtsZrxFUM2PYphUZeV
+	 mGCA3UShvFFBMAllsVlZzaJar7qSRHDqIB03DNtAtOezcvHOmKbmbmU6EycDlgeDsP7LZ
+	 Qo4VVRF9ANuK8vh74A/rCEi6RBMEPNM5Ggw3jdyJgTZs4LJZ6Hxs4dkkbdCfyZKAftcQP
+	 Oi8yfexEuGun4jA0tRXu6mHauL1vrsz5NhiXlBa0AW3P/v4ag5vBChr6YKtOm6WPJxNaP
+	 qbhCVsZ0loRFyT8reTkZ6Np5raLyGvvTZxGDng1TAZKUv2oYhZ6j8VOTfRbsYeYE/fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290482;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=zIGYJJ+qaEW+SdmymfCWDR9wnjmpMwNRbB4QppqRcng=;
-	b=GK4A41e+iKTgR+PBBfA2fTM7BdtaSh/Q459iUVTyqltzGvy4i215EQvJ54ilV5N30W6Y
-	 X8fW43hrizuNR54g/9Q83IdrXRJdMZsHgqiAuNcWbrMjoX8KaW07hGAA3S1oe0H1Pb3Fc
-	 jjpm7X56bX/yWZ2fLwDanHaJZ5jTLUfOQ7O0elIqsub1o5skxRTmJHrJVqKvGRWYUNHWA
-	 PupLFrMuTiuPVUjrJQvZUW1YtyMGWk+Vr5gzm87LMkFtduwPvb3LInwxYs5R2WKb2FQBK
-	 QZ0+cODkGjmK9Btf2bI8zya3/eeNyJcxxxViVyzffWhCmNGR3WMTNBROvQBJq/glDLw==
+	bh=K7sdKHFEm+ZKp1jWeQCjjbKyllMfAt3BR0Pp1bS4QqE=;
+	b=wDH5T093zRXcrD90Ojz5VJ4Biw/izkW0sGzq+cXcvVzxt/49tPoBr4IEwsg4bDAga06Z
+	 U5YpvZr2n9MuKQ8BB+usqMRh9qe5LKfH2F79PuUtQED0ixoHGzM9MWVWNYjmW1rHRvkoj
+	 NZ/WTUjDwuUuqx8xcQkkyLTD4Y+m1GxBKBxzlUsEcAuZyaeTVfoI/+XkudnSF+RaV+i7J
+	 DfZP8ovkwWFX9w5M4Esz0SsVn4TrAirmq/kIP3PyM8pha3hp7QVPcUGM97twIDjNN8kKJ
+	 /eVOPwm/4EpKPMbfG5DFaJvMCnHghUVEF1t73t2stoL5J3am56UjV9ZpO7IvsOwb+JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J++VZbZ2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doTQC59Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A3C606A321;
-	Mon, 14 Dec 2026 23:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A856606A31D;
+	Mon, 14 Dec 2026 23:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J++VZbZ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 137091F00936;
-	Mon, 14 Dec 2026 23:21:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doTQC59Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C52D1F01569;
+	Mon, 14 Dec 2026 23:21:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290478;
-	bh=zIGYJJ+qaEW+SdmymfCWDR9wnjmpMwNRbB4QppqRcng=;
+	s=k20260515; t=1797290482;
+	bh=K7sdKHFEm+ZKp1jWeQCjjbKyllMfAt3BR0Pp1bS4QqE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=J++VZbZ2b5Ew3LxprHZQfjyudtSMeCTrWSiJUz7eZMm+PcJ7l+/U1RKNRoaodSlYE
-	 eFDOeX2I96Jp+2bbFXoz/MUwKb45Q2o9vWbPRiuIGsJIqdQ1DU+xiRmMIWgZ2PGM8o
-	 YWAi20dk95hEiSREJ/OAFpXpWUjWQbVKQoh03PFP7Q0HK8QH5SnrF8QCV7ZlXlAuUE
-	 /5Lt7KOgLa3DuZdw4ZW2X2hk4ywFi8ojdfIokki5Et0OqY5jAt7wdbNCixsDcRJ1eW
-	 vINEb91SvXHf5aXa1+K0NlMlTIzEkw4WhrBb+g59d2JF7+q4YBl2aMFcaS2zUjYC0n
-	 f695Ju47zAv7Q==
+	b=doTQC59QvvHoGOharD2Uh8FLhaDPC4+dTWPVCEYcP2+oycNFJ6AlrGr8jAsEtyXf0
+	 V+UMvTGQA0XrzZOwwXG4XxRJjjGSCbBF9VAg2pZWrhm11Th1EyvvOEXs9xLHPLE4Y3
+	 NblLAims7HTf6fBnVXJ61mdU44MvyQQ6hE5TS0dvRRqGVRZoU2Mj/v1RclAQ+aZhIf
+	 4uXZEzjbyTVZi4zBTSf/o7lL59DQorb0TNGylHEdOiQAu/08yNGhUz12dt0yLZYv83
+	 vo/x+JGfThwT1iErlbwOe997h1lJ3IVTUH5afpPRYjeapFB69fCGOczi0NXT6SczfY
+	 TC3PqRpHOHl/Q==
 Subject:
- Re: [PATCH net-next v4 02/13] net: reserve extra TX headroom for local egress
+ Re: [PATCH net-next v4 03/13] net: set xdp_headroom of the peer on XDP attach
 From: netdev-bot+sashiko@kernel.org
 To: tianyi@cloudflare.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
@@ -68,11 +68,11 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  song@kernel.org, linux@leemhuis.info, wang.zhan@smartx.com,
  yonghong.song@linux.dev, n0ps1edzz@gmail.com, bigeasy@linutronix.de,
  jlayton@kernel.org, tianyi.gao@linux.dev
-Date: Mon, 14 Dec 2026 23:21:13 +0000
-Message-ID: <179729047357.3136.17414301059599206774@kernel.org>
-In-Reply-To: <09fe7ed045866211a272bc3cd028e5b77ece90ed.1796916434.git.tianyi@cloudflare.com>
-References: <09fe7ed045866211a272bc3cd028e5b77ece90ed.1796916434.git.tianyi@cloudflare.com>
-X-sashiko-severity: Low
+Date: Mon, 14 Dec 2026 23:21:18 +0000
+Message-ID: <179729047815.3136.4024444524071025990@kernel.org>
+In-Reply-To: <5479a891cd715c147233b9013d84ddadf06f4fc5.1796916434.git.tianyi@cloudflare.com>
+References: <5479a891cd715c147233b9013d84ddadf06f4fc5.1796916434.git.tianyi@cloudflare.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -85,118 +85,162 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] The commit message understates the memory cost of the new
-  reservation.
-- [Low] The general description of tx_extra_headroom is broader than the
-  code.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] dev_xdp_set_peer_headroom() (net/core/dev.c) sets the peer's
+  xdp_headroom to XDP_PACKET_HEADROOM/4 for every XDP mode.
+- [Low] The new paragraph in Documentation/networking/netdevices.rst ('TX
+  headroom reservation') says "The kernel sets ``xdp_headroom`` of the…
 
 --
 
-net: reserve extra TX headroom for local egress
+net: set xdp_headroom of the peer on XDP attach
 
-This commit changes several local transmit paths to reserve
-tx_extra_headroom through the netdev_get_alloc_headroom*() helpers.
-Before, they used LL_RESERVED_SPACE() or needed_headroom. The paths are
-the IPv4/IPv6 append_data paths, the IP_HDRINCL raw send paths, the
-three AF_PACKET transmit paths and AF_XDP copy mode. The commit also
-documents which packets get the extra reservation.
-
-> AF_XDP and AF_PACKET with PACKET_QDISC_BYPASS skip TC egress, so they
-> do not use the headroom of tcx programs. They reserve it anyway, so that
-> the reservation depends only on the device. needed_headroom does the
-> same, for example when a bridge sets the largest value of its ports on
-> every port. This wastes up to 512 bytes per packet on these paths.
-
-[Severity: Low]
-Is "up to 512 bytes per packet" the real cost here?
-
-The skb head is allocated with kmalloc. kmalloc_reserve_size() rounds the
-request up to the next slab bucket with kmalloc_size_roundup().
-__alloc_skb() then charges the rounded size to truesize, and so to
-sk_wmem_alloc.
-
-Take a 1514-byte Ethernet frame in xsk_build_skb():
-
-    hr = netdev_get_alloc_needed_headroom(dev);
-    hr = max(NET_SKB_PAD, L1_CACHE_ALIGN(hr));
-    tr = dev->needed_tailroom;
-    skb = sock_alloc_send_skb(&xs->sk, hr + len + tr, 1, &err);
-
-Today hr is 64, so SKB_HEAD_ALIGN(1578) is 1600 + 320 = 1920 bytes, which
-fits in kmalloc-2k. With tx_extra_headroom at 512, hr becomes 512.
-SKB_HEAD_ALIGN(2026) is then 2048 + 320 = 2368 bytes, which goes to
-kmalloc-4k.
-
-__ip_append_data() behaves the same way for a 1500-byte fragment. hh_len
-goes from 16 to 528, and the request grows from about 1856 to about 2368
-bytes. The jump to the next bucket happens once the extra headroom is
-larger than roughly 190 bytes.
-
-So a near-MTU packet can use about 2KB more slab memory, and its
-SO_SNDBUF charge nearly doubles. The same rounding applies on every
-converted path:
-
-  raw_send_hdrinc()
-  rawv6_send_hdrinc()
-  the three AF_PACKET paths
-  xsk_build_skb_zerocopy()
-  xsk_build_skb()
-
-This includes packets that the egress program never encapsulates.
-
-Could the commit message describe the cost in terms of the kmalloc
-bucket and the truesize charge, rather than as 512 bytes?
+This adds an xdp_headroom field to struct net_device. The field is set on
+the peer of a veth or netkit device while that device has an XDP program.
+netdev_get_tx_extra_headroom() then reserves the part of
+XDP_PACKET_HEADROOM that needed_headroom does not cover, so generic XDP
+can avoid copying locally generated packets.
 
 > diff --git a/Documentation/networking/netdevices.rst b/Documentation/networking/netdevices.rst
-> index f593b242da9cc..d728d26076c6e 100644
+> index d728d26076c6e..ce42128128227 100644
 > --- a/Documentation/networking/netdevices.rst
 > +++ b/Documentation/networking/netdevices.rst
-> @@ -454,6 +454,10 @@ devices do not inherit it. It is not part of ``LL_RESERVED_SPACE()``, so a
->  packet that reaches the device with less headroom, such as a forwarded
->  packet, is not reallocated because of it.
+> @@ -458,6 +458,17 @@ Packets built by ``__ip_append_data()`` or ``__ip6_append_data()``, raw
+>  packets with ``IP_HDRINCL``, AF_PACKET and AF_XDP copy-mode packets reserve
+>  ``tx_extra_headroom``.
 >  
-> +Packets built by ``__ip_append_data()`` or ``__ip6_append_data()``, raw
-> +packets with ``IP_HDRINCL``, AF_PACKET and AF_XDP copy-mode packets reserve
-> +``tx_extra_headroom``.
-> +
+> +When the peer of a veth or netkit device has an XDP program, these
+> +packets also reserve the part of ``XDP_PACKET_HEADROOM`` (256 bytes) that
+> +``needed_headroom`` does not cover. The kernel sets ``xdp_headroom`` of the
+> +device to ``XDP_PACKET_HEADROOM`` when an XDP program is attached to the
 
 [Severity: Low]
-Should this paragraph also say which locally generated packets do not
-get the reservation?
+This isn't a bug, but is this sentence accurate about the stored value?
 
-The start of the "TX headroom reservation" section says:
+The new kernel-doc for struct net_device says the field is in units of
+4 bytes:
 
-    tx_extra_headroom is extra headroom for locally generated packets. The
-    stack adds it when it allocates such a packet for the device, so that
-    headers pushed later, for example at TC egress, fit without a
-    reallocation.
+  @xdp_headroom: Headroom that XDP on the peer needs, in units of 4 bytes
 
-The @tx_extra_headroom kernel-doc in include/linux/netdevice.h has the
-same wording: "Extra headroom for locally generated packets".
+dev_xdp_set_peer_headroom() also stores XDP_PACKET_HEADROOM / 4, which is
+64. netdev_get_tx_extra_headroom() then multiplies it by 4.
 
-Even at the end of the series, several paths still allocate locally
-generated packets for a specific device without the extra headroom:
+Someone who reads the field directly with drgn, crash, or a BPF tracing
+program would expect 256 from this text and find 64. Could the rst say
+that the value is in units of 4 bytes?
 
-  arp_create() in net/ipv4/arp.c
-  igmpv3_newpack() and igmp_send_report() in net/ipv4/igmp.c
-  the MLD send paths in net/ipv6/mcast.c
-  ndisc_alloc_skb() in net/ipv6/ndisc.c
+> +peer, and to 0 when it is detached. Stacked devices do not inherit
+> +``xdp_headroom`` either. This part is computed at each allocation, so
 
-All of them still do:
+[ ... ]
 
-    int hlen = LL_RESERVED_SPACE(dev);
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index 084fb1d282596..8669b01e38d6c 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
 
-TCP sizes its headroom with MAX_TCP_HEADER, which does not depend on the
-device. The series also adds a selftest that checks TCP is unchanged.
+[ ... ]
 
-Could the documentation and the kernel-doc say that TCP, ARP, IGMP, MLD
-and NDISC packets are not covered?
+> @@ -2783,7 +2785,13 @@ struct netdev_queue *netdev_core_pick_tx(struct net_device *dev,
+>  static inline unsigned int
+>  netdev_get_tx_extra_headroom(const struct net_device *dev)
+>  {
+> -	return READ_ONCE(dev->tx_extra_headroom) * 4;
+> +	unsigned int needed_headroom = READ_ONCE(dev->needed_headroom);
+> +	unsigned int xdp_headroom = READ_ONCE(dev->xdp_headroom) * 4;
+> +	unsigned int headroom = READ_ONCE(dev->tx_extra_headroom) * 4;
+> +
+> +	if (needed_headroom < xdp_headroom)
+> +		headroom += xdp_headroom - needed_headroom;
+> +	return min(headroom, NETDEV_TX_EXTRA_HEADROOM_MAX);
+>  }
+
+[ ... ]
+
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index d44e7a24c1ac2..d984d8abb9a21 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+> @@ -10638,6 +10638,21 @@ static void dev_xdp_set_prog(struct net_device *dev, enum bpf_xdp_mode mode,
+>  	dev->xdp_state[mode].prog = prog;
+>  }
+>  
+> +static void dev_xdp_set_peer_headroom(struct net_device *dev)
+> +{
+> +	struct net_device *peer;
+> +
+> +	if (!dev->netdev_ops->ndo_get_peer_dev)
+> +		return;
+> +
+> +	rcu_read_lock();
+> +	peer = dev->netdev_ops->ndo_get_peer_dev(dev);
+> +	if (peer)
+> +		WRITE_ONCE(peer->xdp_headroom, dev_xdp_prog_count(dev) ?
+> +			   XDP_PACKET_HEADROOM / 4 : 0);
+
+[Severity: Medium]
+Should this only apply when the XDP program runs in generic (SKB) mode?
+
+dev_xdp_prog_count() counts SKB, DRV and HW mode programs the same way.
+When no mode flag is given, dev_xdp_mode() picks XDP_MODE_DRV for veth,
+because veth has ndo_bpf. netif_xdp_propagate() also always installs in
+XDP_MODE_DRV.
+
+In native mode the extra headroom does not avoid the copy.
+veth_convert_skb_to_xdp_buff() in drivers/net/veth.c still does:
+
+	if (skb_shared(skb) || skb_head_is_locked(skb) ||
+	    skb_is_nonlinear(skb) ||
+	    skb_headroom(skb) < XDP_PACKET_HEADROOM) {
+		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
+
+skb_head_is_locked() is true for every kmalloc head. That includes
+packets from __ip_append_data(), __ip6_append_data(), raw IP_HDRINCL,
+AF_PACKET and AF_XDP copy mode, because sock_alloc_send_skb() gives them
+kmalloc heads.
+
+The path would look like this:
+
+  ip link set veth1 xdp obj prog.o   (no flags, so DRV mode)
+    dev_xdp_attach()
+      dev_xdp_set_peer_headroom()    veth0->xdp_headroom = 64
+
+  sendto() on a UDP socket routed via veth0
+    __ip_append_data()
+      netdev_get_alloc_headroom(veth0)
+        netdev_get_tx_extra_headroom()   adds 256
+    veth_xmit()
+      veth_xdp_rcv_skb()
+        veth_convert_skb_to_xdp_buff()
+          skb_pp_cow_data()              frees the larger head
+
+With needed_headroom 0, the reserved headroom goes from 16 to 272 bytes.
+A full-MTU IPv4 UDP packet then needs about 1500 + 272 + 15 bytes plus
+skb_shared_info. That moves the head from kmalloc-2048 to kmalloc-4096,
+which is the same bucket move the commit message gives as a reason for
+its design.
+
+No patch in this series changes veth_convert_skb_to_xdp_buff(). The
+commit message says "the XDP part only makes the head larger". It points
+to a veth follow-up that is not part of this series, and to an external
+RFC. Until one of those lands, isn't this a memory and performance
+regression for native XDP on veth and for bond ports?
+
+> +	rcu_read_unlock();
+> +}
+> +
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796916434.git.tianyi%40cloudflare.com
