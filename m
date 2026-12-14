@@ -1,64 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290292;
-	b=AELPtUrAmAf29TFlKotFBBRgzmSMSIK4o+4n315qIEC/i5OBYRgDGFXJRs3ufD8QVXGt
-	 LLQiKEZMM3BRXWkQ8xw6eB3O9fsvrgUEQNWkitaNwHbGMxnHWRQapRtF92a8/50bLzenf
-	 xMPp/t4H0C0D8Dj5zQRaHBoEyRCxIrVXICSDBK01zXo7HqVWjhLXo5owdVKfHOBtB71pQ
-	 JmE54XJ8smjgPpH8y3gGd4ppoE/MRMz72FZ8oujgdI/XKDoZo44tUVnURD4zd3OobdfwP
-	 A5eNqWWqUaniWTwaqwwL8ahWJ7S08p6/VffsY/n+0v5D8YMAwdJRbs6ILry94sv8Wqw==
+	t=1797290303;
+	b=dIxlwik2gZc9xHqrl9Huv3rRw4MvhafdcKYfWd/w4r4i7mzcooXCy74VgVrhySQ3NV5s
+	 sXvOlPO8mWtmdKpxJU9lcZ7ydc57QrpnmFZsU/pvl8ROAqzuQh0fx0MTo/u6nAd8UJRnn
+	 Uo8WM+zBcRhKasRZKktiL0XznZMm9hq/TiHq1hgJ98O/WNO1YotIMJv5lwKxwSpJtQvp0
+	 3xQVM/6ZrS26RqBmPq4ysM9NDlXF7SSSNHIpCOurX7LHwiJJl+io4MqrjC5eYx0k9T4Sg
+	 zqjP+NbU9S3zqvPOgqPckOMKc/3P931RFiee9jISYjger5wNykDBcdR11InT1e5VFTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290292;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=beOfE+VYEH9K6E9onpur8dNTGowFX3QtaKCbNowoF4o=;
-	b=hTxirAF2lCVBHSY30UlINSp5qlvQGrn3PLGot63ciFOp22FwuviybY7fez1zfy4EmdPz
-	 0jfBVmOTZZPRszYawlV/feAFKOtpZXP4OuHwh2vA6n1EHHkBUPstT18qoIkupFou/D5yt
-	 w0ep9RhaPhj3aqkCk1yN+wU8ZpdqYWqaAXIZpPtWd7uHc0Ox84rcQdRsAxt4WcgGUhBP1
-	 bb7SdL5Ept6w4W8HK8ynlzMMwgBgrbHqzrXrSvwWy9TQEDKnPQNb3pYsJqVfoT8keE68e
-	 V/BRpZ2QwdWeVUb7Q3VBg1IsjpGRj9hm08j2Pl0bSSu6QgF7xZneUh/KdpzWXICkcUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290303;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To;
+	bh=FnNWQ/2uiF2FlG4+s+rHInt8fpiBHhqmQDqOsS3an04=;
+	b=vuAxEo+3lNu/N4eLklVkxak0QhnGRls9XZsX34P8AdkqKZIBOqQFWZwT/cbSCchfkS9N
+	 mf6iL00vPEpf8GpEjtNYTG31NcSwsPgMNWAOpCplHZOCfIkWtwznc8kmpXz+6cCnY1O2+
+	 t5M/2rIOVsKkkVbatkGa9gn9kOibKwf1LQGHK2zGwEF3+1zKJ5Kv/SP2M/1c1uTwx4kf0
+	 De6v8khzCBlpQEPT3By5OnK9D9pFyZuQ1VGZtvyGK0mwjjEH3XvVCPU5DY7EkDmNFpO2C
+	 s7a/gZZ6wkt1BWDeUjxeAONWBiDolyv+sAuehDwKvYqhz1XVZeRHmlPHl0vhaJr/2DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/DRDLTF";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgN8nElN;
+	arc=none smtp.remote-ip=209.85.217.43
+Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB499606A31D;
-	Mon, 14 Dec 2026 23:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B53B606A31D
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 23:18:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B53B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/DRDLTF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C888E1F00936;
-	Mon, 14 Dec 2026 23:18:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290291;
-	bh=beOfE+VYEH9K6E9onpur8dNTGowFX3QtaKCbNowoF4o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O/DRDLTFV8rJrtgBwntUU+CoWQex3zgLeIb/QP62n7stOYkG/R5XspR4W7F2I8HNh
-	 OJljT+CEB485u0pywf5kICX63tsK/yN17fHDZSvQ3sWQ/Kx04/oMqNVH2CGWH1TPVP
-	 vV5oxcKSO/X+RgG+rMrtG4vKiQ0zmduRBfhqzdcBcTP0iTGuAG9OxypjEw4Ct7mF+q
-	 4BmAT3inppEVppuhyJxRdrx3Qa2/RvuzOQr8IdqwLp1+e5NT70CrVCdbd8akL66obR
-	 Qn9LtikjTBfX5fpSiNePpBRJAyvI+S94VXaKUJJ5wOHTNgFSmSLzlqmu88qCSD72Rd
-	 Zow7Tzv+g92NQ==
-Date: Tue, 15 Dec 2026 00:18:05 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
- locks
-Message-ID: <20261215-decken-erzwingen-schmolzen-924408a3e1da@brauner>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
- <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
- <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
- <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
- <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
- <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgN8nElN
+Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-74ab99038afso27068137.3
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:18:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797290302; x=1797895102; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FnNWQ/2uiF2FlG4+s+rHInt8fpiBHhqmQDqOsS3an04=;
+        b=QgN8nElNw6ccNlwywjV12yD86uue8z2mJ/cLiq4/jMZanrHs/1z50NF199WOuKntlq
+         x18LRXp8xs+v+DCJBPUZU2o5GleGzqMWwsf5BhL6vHXsu4qvNL7SeoPjpxYES9cCperZ
+         OooAMYxdTK862ktzW8RPzExyZf0vnbn8X714tvLeFhpxXMbzZJ9/xBhpXAujOHHuMgxP
+         ccU4HDx4iOvyExF5SSqBXNf3D0lD1/ZzbPrOmvaKX1Xwd9ocIR5+JwZmK8rc2O+gLEA2
+         0QF9ns7MsuAmWprxE2p2kDVDtvojBd0TjDi72gbsn90GMqKgSXxzquGHjEnXh+Da9A51
+         +LJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797290302; x=1797895102;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FnNWQ/2uiF2FlG4+s+rHInt8fpiBHhqmQDqOsS3an04=;
+        b=ytVI385er2TPNeMj3Yyf+E9peimSAinPTuXpsB20vx+bOWqn0AlYJe/ipFNC0gBpol
+         wdkz87SuEgurZvhk4EOtw3xeZvOL/Tc6qXtNfK7NsPr8kqu4ebHvPEzOylvLQqixa9ni
+         LC7dt10jIaCbFMOaQirpTnWabFsDRVR80JtLflq2zhVd6E/iMQCk0V5WjQm06wwkWp50
+         N2wHRppDM1KqKCjnbPxUq5yvs+tCg1tHqt8xfm3sfLMNVTyKMYutNLxleSa4ltZe3A1U
+         Ph9CfH67vwUdDaqQsv4iMtQ+69ILI9xuv0JDi7tcmvAHW882VP1RruG0ozEre+kQcfVC
+         nMMA==
+X-Gm-Message-State: AB4q+uG3J+M5LCp/KqpmyD3xbm95M6yahdjSAsJqx4uj5wi1XfJK4TTS
+	SxdV6gG+IZ9eW3aQP/2k1lgwTH52xDbSUHxp7dWLaZ5a1N1gYyPKqN2L
+X-Gm-Gg: AZFdTZfxybvvJ/pfSb7iB8ck0UNOyg5q0GTYSmktK2Y6uwYFao89mT5EugG5MOG4cy5
+	Gx1jvoOZ4/7jTMbipceRZxVHjvtpSYdFCk+BBP09uj3IyfqVPrQcZIFbKwc3AVzBpd7DiSW/93e
+	oMlKwQXSuKO41fvHsyakO7YRRxHXWoY8HvqQrMf1Pl03t7zk43M2wBSwT+kqqSCsVivX06rFuSw
+	vsQBluwzMI7hgJCBSzk3hNrXFPkA5yd4zfN/z/4pgsshbuJFi0i1xZnctyoz8IggdQdiepzi1jn
+	l/rdRRN0SEa9at6A3ry5EpFAmvaowE+4eMyg5eLdr4cP5/EjkW2S2FFLKCqvZMCCQYc6JkJI5+n
+	xAXMFUmAaEzN+//EErwaVAgjwn4FjZEpldWzEj28mqRf5lhmUx8/dv6R48FhWCt3hhQ8whr7lSO
+	pBD5tmLDobZ6mtTO/MvuJj1sFusYlPAf0yFmCTAhj15MGpznck0GrOON11nLrwvZ0rHIFy622ca
+	XTFcN0RKlfk+m3Hxq0mHVAWho5KWu1fJytgglI4BEn2j3RW+mCUftxgFNWudeE0WZNLLtk5srSQ
+	TOql/wlWNYZ7I5RGbmqUgpd2kWBZ+oVW0VWuE8gBt2RsEs95keH8SEtwPfVX8cqAcSjSnElml0n
+	tMIcXvHENtGG2MLhXNgyxQuYf34b6oZBA6w==
+X-Received: by 2002:a05:6102:1625:b0:7db:bdd9:4ad2 with SMTP id ada2fe7eead31-7dbbf3a6458mr109559137.30.1797290301810;
+        Mon, 14 Dec 2026 15:18:21 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a16ff5a32dsm46483241.0.2026.12.14.15.18.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 15:18:20 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,41 +87,59 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 15:17:59 -0800
+Message-Id: <DNKU8BS52BB7.1DXD2AWEICGPV@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Anton Protopopov" <a.s.protopopov@gmail.com>
+Cc: <bpf@vger.kernel.org>, <daniel@iogearbox.net>, <andrii@kernel.org>,
+ <eddyz87@gmail.com>, <memxor@gmail.com>
+Subject: Re: [PATCH bpf-next 18/22] resolve_btfids: Prefer generic errnos
+X-Mailer: aerc 0.22.0
+References: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
+ <20261213223126.3689016-19-alexei.starovoitov@gmail.com>
+ <CAGn_itx3wZ_37WihCPy0vO=LDyw-DNSp7LdsiXFymx0ax-90ug@mail.gmail.com>
+In-Reply-To: <CAGn_itx3wZ_37WihCPy0vO=LDyw-DNSp7LdsiXFymx0ax-90ug@mail.gmail.com>
 
-On Tue, Dec 15, 2026 at 12:13:32AM +0100, Christian Brauner wrote:
-> On Mon, Dec 14, 2026 at 03:08:56PM -0800, Linus Torvalds wrote:
-> > Look what it also points out based on reading your notes:
-> > 
-> >  - exec_update_lock: proc_ns_readlink() copies the name out with
-> > readlink_copy() while holding the target's exec_update_lock. name[] is
-> > already a stack buffer, so the fix is to move one line after
-> > up_read(). Christian's planned lockdep marking of this lock would
-> 
-> I already fixed that. This is part of my ongoing big exec_update_lock
-> rework in https://patch.msgid.link/20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org
-> You're Cced there as well afaict. In any case, after my pull request for
-> v7.5 land and the exec_update_lock work linked above lands for v7.6
-> nothing holds exec_update_lock over anything anymore that involves page
-> faults or other unbounded fs work such as closing or revalidation of
-> files. I can also pick it for v7.6 up to you.
+On Mon Dec 14, 2026 at 5:56 AM PST, Anton Protopopov wrote:
+> On Sun, Dec 13, 2026 at 11:33=E2=80=AFPM Alexei Starovoitov
+> <alexei.starovoitov@gmail.com> wrote:
+>>
+>> From: Alexei Starovoitov <ast@kernel.org>
+>>
+>> Some errnos have a special meaning for a caller. A generic errno usually
+>> means only "the call failed":
+>>
+>>   viommu_probe_device()
+>>     -ENODEV  ->  "the device has no IOMMU", the caller continues
+>>     -ENOMEM  ->  the probe fails
+>>
+>> A program needs only one errno to fail a call. So prefer the generic
+>> errnos, which are -ENOMEM, -EACCES, -EFAULT and -EINVAL:
+>>
+>>   the tag has a generic errno   ->  keep only generic errnos and -EPERM
+>>   the tag has no generic errno  ->  keep all errnos
+>>
+>> This removes no tag. On x86-64 with clang, 4262 of 16567 tags lose some
+>> errnos. A program that returns a removed errno no longer loads.
+>
+> What do you think about auto-transforming errors returned by a
+> program? Say, for foo F we have tag
+> bpf_fmodret_retval:-EINVAL,-EFAULT. If a prog returns one of them or
+> zero, we propagate, if smth else, we return the first one listed in
+> the tag or so? Then no further change like in this patch will break
+> any progs. (In most cases policy doesn't care which error to return,
+> so we can advise all the progs which want to just inject any error to
+> return -EPERM, which will be either propagated or transformed to smth
+> acceptable.)
 
-Oh, forgot:
+Like the verifier would patch R0 on exit with acceptable errnos?
+Are you trying to make user space job easier at the expense of the
+kernel? I think bpf prog should pick valid errno. Sanitizing by kernel
+doesn't feel right.
 
-> >  - cred_guard_mutex, a regression from this year: 4a9b16541ad3 ("lsm:
-> > hold cred_guard_mutex for lsm_set_self_attr()", May 2026, Cc stable)
-> > wraps security_setselfattr() in the mutex "just as
-> > proc_pid_attr_write() already does". But security_setselfattr() does
-> > memdup_user() internally, while proc_pid_attr_write() copies before
-> > taking the mutex. So the locking was copied but not the order. This is
-> > exactly the "people keep reintroducing these" problem.
+I guess your bigger point that this patch 18 could be harmful.
+I'll do some testing with/without and might drop it.
 
-That's a whole different beast. Basically we still hold cred_guard_mutex
-for ptrace around all of exec. It is the worst offender of all locks
-that exist in the kernel. It basically spleeps completely unbounded over
-everything including closing of files. It's not salvagable short of
-removing it and it has deadlocks with ptrace(). But the fact that it got
-new users is a cardinal sin.
