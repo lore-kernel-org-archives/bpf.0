@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236776;
-	b=YZzQ5khDHO5Bq2stDPGjtFqqJkFiIOCH62dKMwMZJBXytJBCODxFWAwQbofn6HuoUP/f
-	 t0gMgLQ/F12XRRGgvX0PUnmHDT45XNwusaw6Ri/vhmdfvfa6M9I1abPsITpb69isw+/BG
-	 TlufP/tTfFPkLbPOBW+oCxfIQ5OoHAmZymD6F82EUC4gUUaOGHwwwSgGEDjGMjf4Fbk4h
-	 bs9FJtde5DMEmNHyz+ayKidViSAgR7TozYwhbCTaeCSpZQ22Oeh4ovk9SV4gZLWHdPWn9
-	 kteQ1E8pg89rvixZkmaq2zwKBJ0u8c+0xc4uQiyEiexmLvoC5qRBQepAlmvROHt3DuA==
+	t=1797237363;
+	b=gl2TSXv8F668C7VQ/w9ftJDkc03SzlltkA8+z0AUNXVtCTrHQa3nIxcoyFpCguItmBgy
+	 PYolZ8l9/d1dvNWC83H33yA74djJ4s5t9cZ4/DMXlU1CL3RV9gZecWfygwhWkLkKBBgSz
+	 Njurl0YA9/l2YxlUy+VlNv/Gq5gcayy7rUYBNT4hhi/4DQJsbcyTU7Cod1bfhg8PGv88V
+	 x9r/HFpybOZvzkS8cZG9UfaUsXXeIi3PboZq4MIfWcjh211P6sm6BqVkZKY8us6CnKQqi
+	 8h2AvhdVdkxAj5iRM7cvhni7pTADiasK0UnAQCt76hJQnc6rXGzIJK44KQmRdi6dbZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236776;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=EwmAON2Kyk0GfrH2h5twuMZXpj+JYByCclE8Xd+2bFE=;
-	b=H8UG/1RNHUkpg+lMWZdUiYiM1wywycJ+3Pp6fLb88Sh+CWySIF0fC7/GZ2RyoemK45hy
-	 g59Htb4yiCvzlsI3U6WtQaDw3fTQpWu72AV34IcMWZ7MBGq409wqhvsLOibn/jX/qFxMg
-	 FU6UDXMBEv5J1u4esPT5KIZzYVfB45VZyeVeYqVlqiUE1qgAaW2bPlgJIYxwYHhNSFQZ+
-	 RN71xMGNXYN+cmF611luoyx/HBBvufps5XOGU/ET3mToJxTT2cplUhlNy+xKPLuOl/o+D
-	 Mo7N25vWvV4qRu4L0Pa8Ms9kwmiDsMrazTtPd86WGQNtP5TVgECqXFQOIQnr3o7L46Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237363;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YpnLe4BVzLiZPEkX/+43saJAccE8TO9Ao3AlLPHrlDo=;
+	b=Rr7odK+0i3P4vBoN5FPt+FPa1BElpw7pyvEgGS5qhh/0bSTwc7FShrXH+B/i0D3cslyD
+	 SS9gK7mGgolg+UZ6tlPuYTdDfwkEGyBSWZc5KGbAjNbzaqv3+i7eLS7zUk6Ni5WZKZEFW
+	 GyBXC3OtnM2QamTOt8pebWfo9h7J9CRVUJWNY2jn74zuMzIO0dYtgU78hr4g4fszoyIIj
+	 HUyoNHqBsDCfajbp+BLdjm+Y1Hsse5ythnDLEsEW45bM5gmoRXOka3uClPLNqvmuREX41
+	 W8DbZGGrpF4YYi+0ZtmlNNWFMPPwU1Ucsy0TJ+j2g2W/d/TkraPRy/t3zZUIr2zchcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=UHHRWSR4;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66C52606A327;
-	Mon, 14 Dec 2026 08:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C52606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pvEA2RvL;
+	arc=none smtp.remote-ip=91.218.175.169
+Received: from mta0.migadu.com (out-169.mta0.migadu.com [91.218.175.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC361606A327
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 08:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC361606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=UHHRWSR4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=UHHRWSR4tbcFSMPG3K9Tum/wQfiNY/iT6NFdON8CaTj2lqN4nApcQPk/rKXh2InhAiJhMgoPYAfUi
-	 ana8Na7BYep5RwbsQ48uwCV754igrZ8hC4zLiXjl8EBX6KtebKXlt3Z3m82k2gjoLoo6fdKmMjz0dy
-	 NJWS2c9FB1TCC5JA=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b1fa77be41-9b458;
-	Mon, 14 Dec 2026 16:23:23 +0800 (CST)
-X-RM-TRANSID:2ee86b1fa77be41-9b458
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b1fa772188-d70e5;
-	Mon, 14 Dec 2026 16:23:23 +0800 (CST)
-X-RM-TRANSID:2ee46b1fa772188-d70e5
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v3 2/3] virtio_net: restore the VLAN filter table on resume
-Date: Mon, 14 Dec 2026 00:23:10 -0800
-Message-ID: <20261214082314.15115-3-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pvEA2RvL
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wt4+FISpAvzEHcWqui5dO1SGGRBQL9GKZdMbxBvIqiM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797237361; v=1; x=1797842161;
+ b=pvEA2RvLgGAjadKcHQ76ujWNUX88T+5XrGpr+/6EGgTnfMw6C/L5jj1RnyhOVCDXogOPVlAc
+ Jzzyi02VV29A27i8nOvpnFTqz4IItPe7MCX0DAYtDfE8qXzc6+cQJtKW6rWj3lMZEqwf13KoLyX
+ kkdVCF7NyOKDK5jYJbpx+wFE=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id faeb637ede2a074b;
+	Mon, 14 Dec 2026 08:35:36 +0000
+X-Mizu-Trace-ID: faeb637ede2a074b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <11f6177f-7442-47cc-b59b-41d2ecd643f2@linux.dev>
+Date: Mon, 14 Dec 2026 16:35:01 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -85,87 +58,126 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v4 06/13] bpf, tcx: Set tx_extra_headroom from a
+ decl tag on egress programs
+To: Tianyi Gao <tianyi@cloudflare.com>, netdev@vger.kernel.org,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>,
+ David Keogh <dkeogh@amazon.com>, Jesper Dangaard Brouer <hawk@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, David Woodhouse
+ <dwmw2@infradead.org>, Dragos Tatulea <dtatulea@nvidia.com>,
+ Nimrod Oren <noren@nvidia.com>, Alasdair McWilliam <alasdair@mcwilliam.dev>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, David Ahern
+ <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Alexei Starovoitov <ast@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Breno Leitao <leitao@debian.org>,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Danielle Ratson <danieller@nvidia.com>, Kuniyuki Iwashima
+ <kuniyu@google.com>, bpf@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, kernel-team@cloudflare.com,
+ nh-open-source@amazon.com, Stephen Hemminger <stephen@networkplumber.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ "Remy D. Farley" <one-d-wide@protonmail.com>,
+ Amery Hung <ameryhung@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Andy Roulin <aroulin@nvidia.com>,
+ Anil Kaushik <anilkaushikwireless@gmail.com>,
+ Demos Ra <demosthenes.ra@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
+ Emil Tsalapatis <emil@etsalapatis.com>, Hangbin Liu <hangbin.liu@linux.dev>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiayuan Chen <jiayuan.chen@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Joe Damato <joe@dama.to>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Li RongQing <lirongqing@baidu.com>, Louis Scalbert
+ <louis.scalbert@6wind.com>, Marc Kleine-Budde <mkl@pengutronix.de>,
+ Martin KaFai Lau <martin.lau@linux.dev>,
+ Martin Karsten <mkarsten@uwaterloo.ca>,
+ Matt Bobrowski <mattbobrowski@google.com>,
+ Michael Bommarito <michael.bommarito@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Runyu Xiao
+ <runyu.xiao@seu.edu.cn>, Song Liu <song@kernel.org>,
+ Thorsten Leemhuis <linux@leemhuis.info>, Wang Zhan <wang.zhan@smartx.com>,
+ Yonghong Song <yonghong.song@linux.dev>, Zhou Qiuyue <n0ps1edzz@gmail.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Jeff Layton <jlayton@kernel.org>, Tianyi Gao <tianyi.gao@linux.dev>
+References: <cover.1796916434.git.tianyi@cloudflare.com>
+ <9caa82147903cad8fc443d620bd8810675fabc6a.1796916434.git.tianyi@cloudflare.com>
+Content-Language: en-US
+From: Leon Hwang <leon.hwang@linux.dev>
+In-Reply-To: <9caa82147903cad8fc443d620bd8810675fabc6a.1796916434.git.tianyi@cloudflare.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Suspend resets the device, which empties its VLAN filter table, and
-virtnet_restore() doesn't add the VLAN IDs again, so the device drops
-tagged packets once promiscuous mode is off.
+On 11/12/26 04:30, Tianyi Gao wrote:
+[...]
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> index 85fec1f38927..44cf8cf1fd28 100644
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
+> @@ -2684,6 +2684,36 @@ static int add_subprog(struct bpf_verifier_env *env, int off)
+>  	return i;
+>  }
+>  
+> +static int bpf_find_tx_extra_headroom(struct bpf_verifier_env *env)
+> +{
+> +	struct bpf_prog_aux *aux = env->prog->aux;
+> +	const struct btf_type *t;
+> +	const char *value;
+> +	u16 headroom;
+> +	int ret;
+> +
+> +	if (!aux->func_info_cnt)
+> +		return 0;
+> +	t = btf_type_by_id(aux->btf, aux->func_info[0].type_id);
 
-Track the IDs added through ndo_vlan_rx_add_vid() and add them again
-before the queues are enabled. The core's VLAN list can't be used: it
-is only pushed through 8021q.ko, which a VLAN-filtering bridge does not
-load, and it also holds 802.1ad IDs that virtio_net never sees.
+This only checks the main subprog, so a tag on any other subprog is
+silently ignored. Can we reject the tag on non-main subprogs so a
+misplaced tag fails at load time?
 
-Found by code review and reproduced in QEMU: after an s2idle cycle, ARP
-on VLAN 100 got no reply. With the fix all are answered.
+> +	value = btf_find_decl_tag_value(aux->btf, t, -1, "tx_extra_headroom:");
+> +	if (IS_ERR(value)) {
+> +		ret = PTR_ERR(value);
+> +		if (ret == -ENOENT)
+> +			ret = 0;
+> +		else if (ret == -EEXIST)
+> +			verbose(env,
+> +				"multiple tx_extra_headroom tags for main subprog\n");
+> +		return ret;
+> +	}
+> +	if (!isdigit(*value) || kstrtou16(value, 10, &headroom) ||
+> +	    headroom > NETDEV_TX_EXTRA_HEADROOM_MAX) {
+> +		verbose(env, "invalid tx_extra_headroom tag '%s'\n", value);
+> +		return -EINVAL;
+> +	}
 
-Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
- drivers/net/virtio_net.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+The verifier parses this tag for freplace progs even though it has no
+effect there. Can we reject the tag on progs other than TCX and XDP?
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index cb336f9cc5b3..2e854fd7f8b7 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -401,6 +401,9 @@ struct virtnet_info {
- 	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
- 	bool xdp_enabled;
- 
-+	/* VLAN IDs in the device filter table, added again after a reset */
-+	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
-+
- 	/* I like... big packets and I cannot lie! */
- 	bool big_packets;
- 
-@@ -3996,6 +3999,7 @@ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
- 	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
- 				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
- 		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
-+	set_bit(vid, vi->active_vlans);
- 	return 0;
- }
- 
-@@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
- 	__virtio16 *_vid __free(kfree) = NULL;
- 	struct scatterlist sg;
- 
-+	clear_bit(vid, vi->active_vlans);
-+
- 	_vid = kzalloc_obj(*_vid);
- 	if (!_vid)
- 		return -ENOMEM;
-@@ -5807,6 +5813,18 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
- 
- static int init_vqs(struct virtnet_info *vi);
- 
-+static void virtnet_restore_vlans(struct virtnet_info *vi)
-+{
-+	unsigned int vid;
-+
-+	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
-+		if (virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid)) {
-+			netdev_warn(vi->dev, "Failed to restore VLAN filters\n");
-+			return;
-+		}
-+	}
-+}
-+
- static int virtnet_restore_up(struct virtio_device *vdev)
- {
- 	struct virtnet_info *vi = vdev->priv;
-@@ -5825,6 +5843,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 	rtnl_lock();
- 
- 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-+	virtnet_restore_vlans(vi);
- 
- 	if (netif_running(vi->dev))
- 		err = virtnet_open(vi->dev);
--- 
-2.43.0
+Thanks,
+Leon
 
-
+> +	aux->tx_extra_headroom = headroom;
+> +	return 0;
+> +}
+> +
+>  static int bpf_find_exception_callback_insn_off(struct bpf_verifier_env *env)
+>  {
+>  	struct bpf_prog_aux *aux = env->prog->aux;
+> @@ -3265,6 +3295,10 @@ static int add_subprogs(struct bpf_verifier_env *env)
+>  		}
+>  	}
+>  
+> +	ret = bpf_find_tx_extra_headroom(env);
+> +	if (ret < 0)
+> +		return ret;> +
+>  	ret = bpf_find_exception_callback_insn_off(env);
+>  	if (ret < 0)
+>  		return ret;
 
