@@ -1,52 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.72.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281317;
-	b=ad/WUPprcSCIFK5xg2c8ADX0g6mYJsI4v2XSGtZxt/w9dE9+DHqAm39kUHhirLBNdxSh
-	 gCaYFK3pWbXzEJyhYUYZB953D27SgS/o3yvyKnJNKnN6zuc3L+iDELvc4tRt1XtRQ8D/t
-	 QEdTKcFw3hSZJ3/l6USYYky8lXrZ3/qFwwRTaaM1eOGTX9oTtBWUaOmdKnaIQ1nDfD83u
-	 +ncvCyujQ6/pW6oh2YxevQUDjcRhgkAXQ4VEfPxJE1O8f4bPfO7BDRQG3DaYod/fVFJB/
-	 7yga2xT/zrsiGEdVFXOF47OFRE9hkUlXTIQ+ps4lPE+0NGKZYRncWK1CmA6YAWtsZVw==
+	t=1797281593;
+	b=DiEh61oH9Sp9o+X0596x5q+BaC/GE1BA8McR3GczYun/YJSPvu+J/pAbaPIYLHNT/MKF
+	 0mDlgjA2PNrBUZkGnqMLUO+ub/ItWi7EJMa62fupulPzGT7NkIBtI0oTXm1pzOR+qrbTz
+	 JhAtMYrmrkigY1DvFkmU0/1FODEA5Q1T0Ns5J2zpk9Rk7pIyphGV09tZSXRDRY9FDeUHw
+	 DePO03cvbXu+BUa/PcWD05b8W7q713S+rU10lSXfaikwR+V3JkdQITOootAJFKsRQXtBE
+	 zOM3Z6/8eb9u6lX3Vh76nQpxQu64+nfwkysrcxpzNRIuuiiVo14sFUFJcr58wCTY7SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281317;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:To:Cc:References:Subject:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-ORIG-GUID:X-JNJ;
-	bh=rHmnYtoK8zQk1f2znTV3Oov3BwLSnh3vmml7bI/LjV8=;
-	b=F4BuYvlNFCenvwph0lpFdc2r0jSBNxqIqJYuBm5BxRelIn496nSMWtD8CLc2Ik6nksqC
-	 psnPLCUbgx97AXyllmmOgRhIJYy06rpzEAYwLXTTSdpChQH4qwlSPP/k7Zm7zgtBO/Bf2
-	 qZqNfFWLcAZR2bAtfS7gA5oMNRIPseGgmaYOkyijaz3EIZDT7bJ5wOhmtzsvchniIdyVn
-	 MxDaoGVLj6yAXSsX7ZGGpGosWHIaZgXFAN6gsQrDGFvpEi/L9Q0dxVi/2lJrgvGJ+tT3H
-	 svIfMAv5bimJv3plEly55Iv1s/v4c6AFJR83MrK4/bsPIAwWtKAWcmA+sNZnAdai/2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281593;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=foTvaFFqBk53HoKXoQjNbEcDhWbrlSlY0Up572Zbb4E=;
+	b=qZXT3Jvl1mS9EFQcbSQ8KxZU7jVphMyMGBq0D5gQ+z2EHwBEoXeZ9JwaCmL3NLn9goLP
+	 uFH8Z3YmAuwiVjt9pOlEQWArkMdcsIJExlRwMq4+tajFwaDQusKOx0hgR6+zoC7YICZrS
+	 csxGyiX1FawrYkckJ0U3M5685467UqOTN1GaTGQYqw3bqA32xccBCj5NwU357/buaZIRb
+	 0HTSSE5m0/ijpDJ8sz/5pfNNgxvbW24UEGeVZQ5kVLJ/SJz9ru+dCiNqOcLL+TBXiCLN7
+	 Rx9pQ/oI9lQItEjxMUQB8t2AYv80ZHEq91w0KbNqj/LnRbTQGksKRTs4kpMTrChjlnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kvasnytskyi.net;
-	spf=pass smtp.mailfrom=kvasnytskyi.net;
-	dkim=pass header.d=kvasnytskyi.net header.i=@kvasnytskyi.net header.a=rsa-sha256 header.s=sig1 header.b=UD2rI+6Z;
-	arc=none smtp.remote-ip=57.103.72.222
-Received: from outbound.ms.icloud.com (ms-2003l-snip4-1.eps.apple.com [57.103.72.222])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6xj8BwH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB42606A331
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 20:48:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB42606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kvasnytskyi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kvasnytskyi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E69606A33B;
+	Mon, 14 Dec 2026 20:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kvasnytskyi.net header.i=@kvasnytskyi.net header.a=rsa-sha256 header.s=sig1 header.b=UD2rI+6Z
-Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-3a-100-percent-0 (Postfix) with ESMTPS id 2EC0618002CA;
-	Mon, 14 Dec 2026 20:48:29 +0000 (UTC)
-X-ICL-RepId: 01a27650-6525-7141-8f5a-c4bda79ae9ff
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kvasnytskyi.net; s=sig1; t=1797281313; x=1828817313; bh=rHmnYtoK8zQk1f2znTV3Oov3BwLSnh3vmml7bI/LjV8=; h=Message-ID:Date:MIME-Version:To:Subject:From:Content-Type:x-icloud-hme; b=UD2rI+6ZCazsdg36W8Axinu6PDDH9XPRu6Lyyw4GkyNt0CGus/zs+DI0Y2yHrVbvDNOXDTOCHlaZpQTiJsKGPEGYLzrx6P0n2dFlXbKTJsz8+cwTsc6QorJgXmnGu9DGdAobyhI2sEwrCZiEm2UAawyG0wDplyxT/D6GDRghSQ/0XzjPl6GKW8/lpVECFCxBpMfyJjG6gjNNIRI/2Mnhdir9X4WB7FydfMSHHqklbV56I3k2ngjz4gQfsachFQxDpxxiyFFz1Cd7Ajstz+9IDJXfO1LU/lXJYfF/Fjlv7h8uze+9uYBnoy6RxrCD+D64k+WQBir8dKexGxWSBc7Waw==
-mail-alias-created-date: 1743450725635
-Received: from [192.168.1.38] (unknown [17.156.208.39])
-	by p00-icloudmta-asmtp-us-west-3a-100-percent-0 (Postfix) with ESMTPSA id BDA731800AF6;
-	Mon, 14 Dec 2026 20:48:26 +0000 (UTC)
-Message-ID: <a497055d-ff49-4697-be34-c8e953406ee1@kvasnytskyi.net>
-Date: Mon, 14 Dec 2026 21:48:24 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6xj8BwH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACEEC1F01565;
+	Mon, 14 Dec 2026 20:53:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797281593;
+	bh=foTvaFFqBk53HoKXoQjNbEcDhWbrlSlY0Up572Zbb4E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G6xj8BwHsYOmvr8zwfU7oBjTT73LHuWM8TYA0g65xE6A/mgaza/ppGGyMmbYr9WN2
+	 rXoZiQL8u0hEfIOdG9kYAHfKIGQDv0T0sjJFBjads33+AIk2npzCdKpKSe9r96u+o+
+	 snw7hg68UQ25c/d0ZXHRyCoLhXwRPN1B4l8h7DTvSnIFqN5WId00dI/uIop5w3BiXa
+	 dtjOAZrTNacrkT7qqIA+m8NfuQERPBZBBeGinLNy0rQv3DVkNGOH3ES+dX50MdpoXr
+	 QQ15eQqz/Pl1Cir1DuJ3OVkYSx4NvoyWuftHS2+V6uI9OGdl1P68oJbPUjtBcxu2Pi
+	 eKivZUEpFeurw==
+Date: Mon, 14 Dec 2026 21:53:07 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Message-ID: <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -56,69 +63,53 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: alexei.starovoitov@gmail.com
-Cc: andrii@kernel.org, bpf@vger.kernel.org, daniel@iogearbox.net,
- eddyz87@gmail.com, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- jolsa@kernel.org, martin.lau@linux.dev, memxor@gmail.com,
- mfleming@cloudflare.com, roman@kvasnytskyi.net, song@kernel.org,
- yonghong.song@linux.dev
-References: <DNJSWBIYB2TT.2380X63HKL3JL@gmail.com>
-Subject: Re: [PATCH bpf-next] bpf: Free LPM trie nodes in a single traversal
-Content-Language: en-US
-From: Roman Kvasnytskyi <roman@kvasnytskyi.net>
-In-Reply-To: <DNJSWBIYB2TT.2380X63HKL3JL@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4MiBTYWx0ZWRfX9TjVqI4RPeN9
- 9xwdnLejBvqGSjsJKTdMnfSwzKpqwASpxpvZBnDQyGoD/mvklUrH6r/qxl2nMyEKcV0EYx1WY+d
- XUYGp6JFb3JIHyu/Z8HAcANHKGi2bwZddvYC7PADy7OtNiCPemse7UnNEhlBiR1ZidIeKP3Updi
- 6CNQIAqnJND/y18ubRbD/DQjduiZAanKViaZVnNdNbQgCfd9j82S8HMADJwgxt+nEuHNLBBl1YR
- mur+0A5KxoMbPVIOjOl/FBIgHJU0Xq5aQDRug9Y3bp2gnPFuE6ptt7hIfr1zrUzInltyQlyoEMK
- uWGTFPVbbfj2ZB6U9aP2DTEaS68EoylIwiEwb9cF9c9AK7UiX+Hdq2tpJXpqwU=
-X-Proofpoint-GUID: B6j3Eiw_jhVzbzNPU0snnLvL2ARrCHvb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4MiBTYWx0ZWRfXx2EfYgmCptR8
- ofDh2rLTMN1YPdqZHVWK8b0wtjFN+jWhS4SI3xC2sF3DpyPM+xarAHet+S8jP8bMJ8IrraRYvJR
- /wtaL2EwUfzhGJHZHX5aCQx3dbY4ivg=
-X-Authority-Info-Out: v=2.4 cv=N728hG9B c=1 sm=1 tr=0 ts=6b20561f
- cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
- a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22 a=0OSefl1wAvM1iDVUJ7Ah:22
- a=O-U1rHYUKQ-qBiGzMtsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: B6j3Eiw_jhVzbzNPU0snnLvL2ARrCHvb
-X-JNJ: AAAAAAABnPF6ktQ+FT02gIe1bxSlOcMgHphnZVXfGOhR3tCW9ejBMH1J7wBIo6FIWzcavj
- QtyTQrYAd7roOIBF4o5mre/WjXdhc6WQ+IcK2YAuIQEeZxQTBraa1E+GoB6/VWFLRU2vw6
- Uodi3aXAv9ygYqFkYLBPy0GdK7saqYjzN/hIa674TS+YljVdSoImRj9+uaYYZgemgKbA39
- Jq/fxPCC4kVWy8raAja2RdMUQC37Nhd5T2D817kINy5wNnNU4Emgfx+nlFiYXr+ED4SxOY
- RatnqRQtBGIFJbUaYmNjU0nl8JrnJaAOG0V/85T3MaoQ/5pRwbM5b4VtdDVonFMk47bHAB
- 0SVD2ZX4tkHmtn8i7kxPRva3ngTkIGoXas8FErPlcdADQRfA3cjTF1yGykdtjY/sOwSyLS
- frsDEZ0LdCUeXO0clC3G48Kk/X2VSetkYwRHStCUfq+iBSysh5YFZRVFdQ5lcz8WhC4v0E
- ENxY2vUi4zNkTo8CEy72ym1F5214t80nt9rVWO+VZPnkHKZ8zDoDDeo8WE0/SNZ284J8QC
- M4oi/P0Qh1YaV94wdT7ZzQ+HvvOn/LzjGFDvqUJHJU+uwUMh41qX/o11oyoyc/dMP5V4ZW
- VzATL9nmu+1ehBSqoXnGWXkNGGNC6ciEWdYJCggkYfTcgdDpYW1ImSM8bk3Ca1pe9ajKjK
- /LFqUzW/GYzg8aFZUaShzelpOCb+KFyQAhVfFnsOmR0QY2CBZT+3AsWVrLJE6M8NyZ41LO
- lYAEv51Pw165Pvykt69nK2An1wLtJXaojPVbGKrCF4/PN6jtmcrhFnG5S5Da87oCMVp+yb
- PnlgZV2EMAwz7iNUabqYnhffN1Nrn0ern/by/cos2mmJNCc2cxD4vAiFHo5a/kw95MSTcG
- TNJF1ZAubBDzqbaGolu9NHmpYTZk/CVSdRH3zI6cLOJFUZHT1fwVhexz4aelWI8eZ0muQQ
- j9W28ZXfTtnYQSfnIfogRpImHERminYsJa/Ak/+tMcW6gE5KnNttHHqRWuazGvulDQIQ1T
- 52hbXtOq7b5CIpTvOaKJd0kHO+rsm8Mq/D3oYJrqjg8juaWZr3qlTfraSn46CYstpgdOrf
- dz3IR8+nPASdPcE/jVZ4AS17mmBbcaxGzuJ14JZoMcyBU9xT+Hvdc5fmdEzjhMZ0DswZmw
- t0G3qqcA2gQYqzNTzVdhxIF3Q0aCtITrAV7Zx4U6jMbRNRyefDIwGf+DgDSQ61ozOGKCyT
- rbDcMcJzdMIzmqJS4LEbANdBZuuT7M1OSuXoeH1YbcbeHvb7ZNbtrCKrtEnw2b/44g6WDU
- xAgdTq9/qpXmKdHOGs4qVSrepMSpCkZgzCkKjvD42r+bjjT+OBav+0bQUQI4AsPMUf46V2
- CcuMqoT+d/Zbe66H/vvoUR4=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
 
-    > A path has at most max_prefixlen + 1 nodes,
-    > so it's O(n * depth). An IPv4 trie is at most 33 nodes deep.
+On Mon, Dec 14, 2026 at 10:52:39AM -0800, Linus Torvalds wrote:
+> On Mon, 14 Dec 2026 at 10:39, Christian Brauner <brauner@kernel.org> wrote:
+> >
+> > I'm not attached to how we solve this. This was the most obvious
+> > approach to me but I'm not a lockdep expert. So guidance welcome.
+> 
+> Honestly, I'd prefer something that works on a source code level
+> rather than with lockdep.
+> 
+> Don't get me wrong - lockdep has been an integral part to getting our
+> lock ordering working at all, but at the same time the whole "test at
+> runtime" has always been a source of serious holes in the coverage
+> because it only gets those common paths that actually get test
+> coverage.
+> 
+> So it would be really nice to have some *static* checks that don't
+> depend on particular hardware or configurations.
+> 
+> The whole "lockdep didn't know about X" is just one random example of
+> that kind of lack of coverage.
+> 
+> I wonder if we could have our automated friend simply build a full map
+> of "this functions XYZZY calls functions A, B and C while holdsing
+> locks X, Y and Z", and then just generate a complete lock map across
+> all architectures (and all drivers).
+> 
+> And then statically see "look, function Q  does a user access, and it
+> was called from P -> R, and P took lock X which you should *not* be
+> holding over a user access".
+> 
+> It wouldn't have to cover all locks - you wanted to mark the
+> particular locks you wanted checked anyway.
+> 
+> Hmm? Wouldn't it be nice to also catch those random ioctl calls that
+> nobody actually tests because they are special cases that are only
+> used for some odd thing that isn't run on the test servers?
 
-    Thanks for correction. I was describing the single chain case,
-    but I should have stated bound in terms of both number of
-    nodes and depth.
+It would be great if we could get this. But I have zero idea how likely
+it is that this gets done in a workable state in a reasonable amount of
+time and I'm swamped enough as it is.
 
-    > Pls put it through the same benchmark:
-
-    I tried similar rotation in earlier version, but it wasn't
-    the same as your diff. I'll run your version along with the original
-    code and the posted patch using the same workloads, and follow up 
-with the results.
-
+So can we maybe do this in the interim? It's very painful to chase after
+people introducing more of these issues. And syzbot and so on is pretty
+good at excercising even rather odd cases. I would gladly take a
+heuristic know and will happily git rm -rf it as soon as we have
+something as pleasant as you describe.
