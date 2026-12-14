@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255316;
-	b=OUCfDh64uuJVBIBZwyS3O1Hyd2pfVXAFtBNJTRg9yLH1DcE33cWPKlMc136xiVLBK5C6
-	 S88pKph2kmigSHK94jJRaf3gNvAhBPOlkB3oWBfUyB7+DcyPfn+9drKeF+d1pkWHFWQlc
-	 TZDvpSCjon/QLISzACjcHFPsVnECmcMA0Xf93YkPL5m6Q5sxmTsRxeFKhbOJ3DCxwRCZN
-	 70myXejC+ff4Ie2+qaXiB6BLuGgtaj/69MGpCjGfDP9Mx0TVDXIGv67qTqVSGaPpsLpyi
-	 /ujKsb3CfP3gaKYmFxJgP332CMtBAOk2DTSYztcVAXzZIWVbGT80zlRzsXs2AQsdVVg==
+	t=1797255311;
+	b=3AKu/AeUm2O1LiYWL/3W1/vuefYuWmzCPer51a+GBy8w7leymnt4nBP9EfGxmO4l/RgB
+	 q1XcGOvvgj8J0nMgHVU3HIOj3EYiRQENuIYAOYrnBx1cfYBgkU3r+r3ozj1YqIszlJhKL
+	 a0EJqvMmaUwZGlUqVXRfMWQ3MKpJY00AA6nfXwVamzpb0LIldr4Oeh4ZL5HJmdlxuXQNo
+	 i7w9/dLFiD+EffYymsCq6y9sOp603FmsMJKVAH9JTS9TEesTGq90aRQqxapoSL6tn118M
+	 9HjNWkNHzTElHDJsQ4bC93H7WMB+9gSjCiqeTcIc1Cc8plo5i+AzSSBAF5Pvz2o97sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255311;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=hbZ8EhjZsL0RNzUnIeLa3/OLsG++vS43W116ERn+QMM=;
-	b=JcAdjTLvZ5KBcnFp5tUX+8Vts1M8NGDU7M0prdVJDkcUBgpjvRCEY2jZ5taoRTA0T8Er
-	 QB+DpAUOmDUPwpIp4xo6IKck+cP0GOsJtX8ojGsyFFzj0XESD9FA/OqPsqBx374qrYzXp
-	 bh3RCSSvfsiZ+1JiMznKXS0IJcZ6k6CkJoMKMEy+jsDml5BUIw3szVfhkC7lul1TUkwrc
-	 8TKVoBCDoDbJ8RkliJnv1ijuNyNOQWb+xHJXerwB6wUt6Z1UAHGblhC1tVPlnhvxeoGs1
-	 J/xWIe7AO+Z5jAhCJ4rYa4pV5YdO0H+T4OkA89UHoi6scMkObkAFAJ2RExCeKdIQE7Q==
+	bh=0hyyBqiZDtkCxvFDTWeTKiJ5K/stBxJ3rdBzS8JhcoE=;
+	b=I+dFD0HLb8BXV8yFaSgwml0I88wIqw/b7IcgRqmxNoXX6vsOKdl3LvAzDJnvHfW9cStT
+	 E7p2hVXLlUHbIQmkTCsSKkwktkQKNUr9ndde2WbEPN6swdMG0VxHb5y+81pMDXCIeN1CO
+	 W4fbMxxnv9XOu0Lmxnp0M7fN7gbf09kv/5Hrw1R6gHAEJN4OQP98YHprGjwOUyQR+Qw2T
+	 rj5HcA0wUBsFQbJ8kfdAzetgTQJ2KepJ/xz0RiLgwpQwB53YCjrf5fHb8+w2p5W/AWt/o
+	 B2PMxPb6DxKl+mC86ul0luJE+WBME8xi04kYU8SRJCPeecai0HYKzbXR3z0ZAPGv8EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKhbElcK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="faGdTS/o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34FC606A31D;
-	Mon, 14 Dec 2026 13:35:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKhbElcK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36B61F00936;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF4F606A327;
 	Mon, 14 Dec 2026 13:35:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGdTS/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C60D41F00936;
+	Mon, 14 Dec 2026 13:35:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255315;
-	bh=hbZ8EhjZsL0RNzUnIeLa3/OLsG++vS43W116ERn+QMM=;
+	s=k20260515; t=1797255311;
+	bh=0hyyBqiZDtkCxvFDTWeTKiJ5K/stBxJ3rdBzS8JhcoE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WKhbElcKx325HSCgy2bWewh4VCVXwhip4WqkAM8D7za5/K5t7zasbi/swN25PdEHF
-	 U/Pqve1pmYC/ihoB980DR3nsZtfYSsaXssIbcFgsOflgKanJgi+97gZEwT2WgV9wXQ
-	 /0xLUDM9f7zi7kLX5zbAWwuoLiyTwLIkQdis0BgMSgJxl9bZKfsbPkBD8yR5NtEnVU
-	 UY1q6UM4vu/WRrpsTA1GmKAN3xD4OxJWGKQfyp1OVch7RZ3X3obi9y4rWYnqPjMkur
-	 RPSIvz1L9X6IN/YwCijtdziTt5LbjNDFrkTg+OlmdSQIsxuRBc9gLRheuHLSEMHayT
-	 6jK59mh7FSBWw==
+	b=faGdTS/oqE1mUHf00G6660x8ovnRcg8hWI8ZupvFObdluYctPQ/Vx3onEHMXEhuEJ
+	 b4TNklfvMNJ89PFg8CdKIGM3LpB6Hzlh3bcETtiQZuR9DfbHTKtLo9i32y9CLV6x63
+	 Na1xJ4WyAihZcAIMizrpjHPJDrviB+WtX9M7UwnmRlBYzRRCIMPM+pCwQWb7meKSBv
+	 MYcq+N/I9YolLxnjt6UqIrpHuQSf3IO86y3GoG9cKuEBKQHMsqy0Wl8sICq0hASwbt
+	 StsBnuHkssKU8VgZg1FLgZgARzvopWnHMf9GIBRzNKuTb5TwSb7Y6/BAnXJ+N1qkxH
+	 hNTwh9P9/RBJA==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: Michael Chan <michael.chan@broadcom.com>,
 	Pavan Chebbi <pavan.chebbi@broadcom.com>,
@@ -61,9 +61,9 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Somnath Kotur <somnath.kotur@broadcom.com>,
 	Simon Horman <horms@kernel.org>,
 	David Wei <dw@davidwei.uk>
-Subject: [PATCH net v3 3/3] bnxt_en: Return XDP_TX fragments when freeing a TX ring
-Date: Mon, 14 Dec 2026 14:34:40 +0100
-Message-ID: <20261214133447.3099126-4-bjorn@kernel.org>
+Subject: [PATCH net v3 2/3] bnxt_en: Restart queues without unused AGG rings
+Date: Mon, 14 Dec 2026 14:34:39 +0100
+Message-ID: <20261214133447.3099126-3-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214133447.3099126-1-bjorn@kernel.org>
 References: <20261214133447.3099126-1-bjorn@kernel.org>
@@ -79,98 +79,51 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bnxt sends the fragments of a multi-buffer XDP_TX frame from pages of
-the RX page pool, and returns them when the frame completes. With TPH,
-a queue restart, as bnxt_tph_update() does, frees the TX ring, so
-frames still in flight never complete. bnxt_free_one_tx_ring_skbs()
-frees only skbs and XDP_REDIRECT frames, so their fragments stay in
-flight, and the old page pool is never released.
+bnxt_queue_start() allocates an aggregation ring in firmware whether
+or not the device uses them. It does not at a 1500 byte MTU with
+hardware GRO, LRO and header split off, nor with XDP in page mode up
+to a 3.5K MTU. Such a ring was never reserved and has no ring memory,
+so the request carries a stale DMA address and length. Firmware
+accepts it, but after enough of them fails the next ring reservation:
 
-Return the fragments to the page pool of their RX ring. Close, reset
-and a failed open run the same walk, with the NAPI disabled or never
-enabled. Like the one for skbs, it must not race with the NAPI
-completing the same frames, but the restart walks the TX ring before
-it disables the NAPI. Free only the TX ring while the NAPI runs, as
-the ring free waits for a completion that the NAPI handles. Free the
-completion ring and walk the TX ring once the NAPI is disabled. A
-failed ring free is handled as before.
+  bnxt_en 0000:01:00.0 eth0: hwrm req_type 0x17 seq id 0xfbd3 error 0xf
+  bnxt_en 0000:01:00.0 eth0: ring reservation/IRQ init failure rc: -5
+  bnxt_en 0000:01:00.0 eth0: nic open fail (rc: fffffffb)
 
-On a BCM57504 at MTU 9000, a link partner sent 8062-byte UDP frames at
-49.9 Gb/s, which XDP_TX returned, so the XDP ring was full. 300 RX
-queue restarts from a test-only debugfs hook left 154 page pools with
-47764 pages in flight. With this patch, none, also under KASAN,
-kmemleak and lockdep.
+The device stays closed until it is reset. bnxt_tph_update() restarts
+an RX queue when its IRQ moves to a CPU with another steering tag.
 
-Fixes: fe96d717d38e ("bnxt_en: Extend queue stop/start for TX rings")
+Allocate the aggregation ring on queue start only if the device uses
+aggregation rings, as bnxt_hwrm_ring_alloc() does on open.
+bnxt_queue_stop() already frees only rings that were allocated.
+
+On a BCM57504, 75 RX queue restarts through that path, from a
+test-only debugfs hook, made the next XDP attach fail as above. With
+this patch, 300 restarts and 12 XDP attach and detach rounds passed.
+
+Fixes: 2d694c27d32e ("bnxt_en: implement netdev_queue_mgmt_ops")
 Reviewed-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 34 +++++++++++++++++++++--
- 1 file changed, 31 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 00a2d5b36c11..5e8ce7cffe86 100644
+index 7d4a0b232d2f..00a2d5b36c11 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnxt *bp,
- 			continue;
- 		}
- 
-+		/* The head of an XDP_TX frame stays on the RX ring, but its
-+		 * fragments go back to the page pool only on completion, see
-+		 * bnxt_tx_int_xdp()
-+		 */
-+		if (idx < bp->tx_nr_rings_xdp && tx_buf->action == XDP_TX) {
-+			struct page_pool *pool = txr->bnapi->rx_ring->page_pool;
-+
-+			last = tx_buf->nr_frags;
-+			tx_buf->action = 0;
-+			for (j = 1; j <= last; j++) {
-+				tx_buf = &txr->tx_buf_ring[(i + j) &
-+							   bp->tx_ring_mask];
-+				page_pool_put_full_page(pool, tx_buf->page,
-+							false);
-+				tx_buf->page = NULL;
-+			}
-+			i += last + 1;
-+			continue;
-+		}
-+
- 		skb = tx_buf->skb;
- 		if (!skb) {
- 			i++;
-@@ -11913,9 +11933,6 @@ static void bnxt_tx_queue_stop(struct bnxt *bp, int idx)
- 			continue;
- 
- 		bnxt_hwrm_tx_ring_free(bp, txr, true);
--		bnxt_hwrm_cp_ring_free(bp, txr->tx_cpr);
--		bnxt_free_one_tx_ring_skbs(bp, txr, txr - bp->tx_ring);
--		bnxt_clear_one_cp_ring(bp, txr->tx_cpr);
+@@ -16766,9 +16766,11 @@ static int bnxt_queue_start(struct net_device *dev,
+ 				    rc);
  	}
- }
  
-@@ -16809,6 +16826,7 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
- {
- 	struct bnxt *bp = netdev_priv(dev);
- 	struct bnxt_rx_ring_info *rxr;
-+	struct bnxt_tx_ring_info *txr;
- 	struct bnxt_cp_ring_info *cpr;
- 	struct bnxt_vnic_info *vnic;
- 	struct bnxt_napi *bnapi;
-@@ -16842,6 +16860,16 @@ static int bnxt_queue_stop(struct net_device *dev, void *qmem, int idx)
- 	napi_disable_locked(&bnapi->napi);
+-	rc = bnxt_hwrm_rx_agg_ring_alloc(bp, rxr);
+-	if (rc)
+-		goto err_reset;
++	if (bp->flags & BNXT_FLAG_AGG_RINGS) {
++		rc = bnxt_hwrm_rx_agg_ring_alloc(bp, rxr);
++		if (rc)
++			goto err_reset;
++	}
  
- 	if (bp->tph_mode) {
-+		/* With the NAPI disabled, nothing else uses the TX rings
-+		 * bnxt_tx_queue_stop() freed or their completion rings.
-+		 */
-+		if (bp->flags & BNXT_FLAG_SHARED_RINGS)
-+			bnxt_for_each_napi_tx(i, bnapi, txr) {
-+				bnxt_hwrm_cp_ring_free(bp, txr->tx_cpr);
-+				bnxt_free_one_tx_ring_skbs(bp, txr,
-+							   txr - bp->tx_ring);
-+				bnxt_clear_one_cp_ring(bp, txr->tx_cpr);
-+			}
- 		bnxt_hwrm_cp_ring_free(bp, rxr->rx_cpr);
- 		bnxt_clear_one_cp_ring(bp, rxr->rx_cpr);
- 	}
+ 	bnxt_db_write(bp, &rxr->rx_db, rxr->rx_prod);
+ 	if (bp->flags & BNXT_FLAG_AGG_RINGS)
