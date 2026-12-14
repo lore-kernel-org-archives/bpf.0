@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274408;
-	b=gYXlSarLEquOtTjrrlDAAsJa8keQy+fleSxQ8qzbpcG5e0xORMXQd80uLhvjAjYQ4H1B
-	 JcAYcavOoRURahipCmLGxLR0K40gjqu525cUwzMVGCE/zSImA0jjOUDkOZuu2WM6/C9v/
-	 icYFtSpu2K/KKnLYLTpDz+d9q168PBsIWxK6PxgnWVrB2gJAZPu2cyYqhisKMw+oD9zFF
-	 Tgcjp+iXj+W3CoQNzVncoSvNxpmCMIGmvUbxRy3WPuwm/ykai4oyRSsbdcV82/M6vm16g
-	 S8G2tEZmaH7lZpSyjKnK55A6kBQRTf9D/tcF0gclXeVvhZ3VDzwCflo9mVUtoBIL9RA==
+	t=1797274685;
+	b=mwxQ1rOkH6XfTg3Q6njRIvWvNsE9zTAoxVaAGrTmqWD3xMuj852AJ5QOliYnGxuDjTuC
+	 xn7HpOoOoJHKaITekpO0fLftwAJu23TbKZExzGyBTZWrlZz7S0GPWeqZVbu+qXyqfssZD
+	 G7WgqumFkca710CYt+zRQUfh5flL1k2WqZRxgFFHaxmBoEbrKaUUFNTtJvFV4+moKPA7D
+	 Lp9XVl4HaAroDwAYStyF45J5ZmkuPS0CEiExRTWyRwt6oruo+LKswWT60Ip18r/Pt1El/
+	 4mWFll3wqFZ8sTTlPY6A4NQJYfTUFcSzFFsw1VOyzKsi8CLnThfJl4wH4Yraq9aZNiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274685;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lWJLrOWVt58Zk1YnM7pbjCQLfR2G2synnUiMksb4dlw=;
-	b=1wA99yIVPsJ2J0tQiocogOujvHFyRB7YG1vAblXbcMeXgPAVLhmMKeT6z6C6bmrV7qPy
-	 qOPjz/2X4qGifS9kT/UvmByedrm5BMxt9OHTTfpLlOJofP2mMOk+euAD0yGaRKnkCbfS5
-	 AWIv1NTiENPRirQJEZR7Pa/cX6K3T9m+pgRDgaRZ3NW02uv/8XSMCu9trT10Az7r8FsFZ
-	 i6NjNOcWthO6rxvA4QLWd7TcoTaBE10B2IL1OUvHZFUXBp2XbmUZfJl/+emK6CO6In9hx
-	 luchzcLl20aNphjIqPGer6+CPvxj/p1dI4rxdTmGhBzZ0oldmGssMHpi0B8pg0tyXfg==
+	bh=YFY0cpXqgOwztD+QbFUtMADZE8QSBAIlWjJzK0A9XAg=;
+	b=OD6uNmew2Jox7Vq4MFtvBeqo4ju3HQ0WBfiKxA5Jtk2wqr/wgx9netqRIZDdwZab9Iio
+	 gx8qzum/HeoFM9nL1Zvyq0B0c/z+cJyW1qLVaSzSlrf6DqtON02syicg2BqMLlzdwCNPT
+	 pJhS8w4PxHsBSgGKHD1ygEIXzkhacJH3vsS3p2QkPRkMQTq8pVKmWj6luQnRHoTlW6kow
+	 BU4ZDz5TmxrXoE3XDN621SDgMEAbZ53teAiD7nLgHBNxu8518De2USq5ZPZyRMVvrw4di
+	 FNajBTZGmNuVw2DFLGTOG6d3tDV0YPYjhrLFn5iVIEhmFl7UX4nzR/74b90Qd0wZyEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7y8+xNd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThtUyk6P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A8F606A31D;
-	Mon, 14 Dec 2026 18:53:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D142606A31D;
+	Mon, 14 Dec 2026 18:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7y8+xNd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF6C61F00936;
-	Mon, 14 Dec 2026 18:53:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThtUyk6P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 601011F00936;
+	Mon, 14 Dec 2026 18:58:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274408;
-	bh=lWJLrOWVt58Zk1YnM7pbjCQLfR2G2synnUiMksb4dlw=;
+	s=k20260515; t=1797274685;
+	bh=YFY0cpXqgOwztD+QbFUtMADZE8QSBAIlWjJzK0A9XAg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O7y8+xNdwJeKksJNh3x3JkwjMNM4ep9YcCox6VQj9YakxRQKqRjF3urubxcnBntrL
-	 Dl6m+44JLB2LXvllBDdRwTv2oesf32jrMRTHsGJPa+V1el62IukSugINLiiOdmW6XT
-	 trV6mujTaz83GwACaGbpUoPS6fjrneCTWj8soX6fsxsCgOVV8PX/WNr9xuEZ923QMz
-	 WNB6QDtFOlPEITmVTGOd1IDvMw7P0EYuvE8w11ek9E5blZB/ygq212yx3bd7v57skN
-	 G66zZt+AYCAPGcDoYVhDrFAt/pEtGpt+3MxvNfD78i+2ojyKO/4lpDJLpd1kz/fzXl
-	 Mlz8fHM5Dxf0Q==
-Message-ID: <sashiko-outbox-269309@kernel.org>
+	b=ThtUyk6Pwzq5nev+/eTU9dzpjAUY6PB3QHz9wjBDBRK8tpIxt+D20DqvwM4SDG67X
+	 SIeHwIm1mASq9AS9ZM4tYW9A0gDWjmclvt1J2CssXCJukcfEN9gYsKBBtD81jEPaC4
+	 B/E8041DkSFYlm6ja6Br/5fD0TYCgUUwj2qIMoGMzl9r3WGPZQCnPMk65ri0Co6B+7
+	 35X8MGRDz2BN/1YyLnyakmXasfcYSIIXaO412b/BbNW6pwO8OiBPg5Ck+RtKg4Ht2B
+	 k2MknrUO9F8eqYSLta3BONlqNXDi0oKNme0v0sch0w1VTCRA4C1k0qZB4Rph5B56Xr
+	 Zx8zTzS6VO48w==
+Message-ID: <sashiko-outbox-269315@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 07/10] lockdep: add lockdep_set_nofault()
+Subject: Re: [PATCH RFC 10/10] namespace: don't allow page faults under
+ namespace_sem
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Jan
  Kara" <jack@suse.cz>
@@ -50,9 +51,9 @@ Cc: "Josef Bacik" <josef@toxicpanda.com>, "Chris Mason" <mason@kernel.org>, "Tho
  Gleixner" <tglx@kernel.org>, x86@kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "David
  Hildenbrand" <david@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Alexander
  Viro" <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, "Linus Torvalds" <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261214-work-lockdep-nofault-v1-7-0c9180dc78a5@kernel.org>
+In-Reply-To: <20261214-work-lockdep-nofault-v1-10-0c9180dc78a5@kernel.org>
 References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-7-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-10-0c9180dc78a5@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -64,110 +65,77 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:53:26 +0000
+Date: Mon, 14 Dec 2026 18:58:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] lockdep: missing graph_lock() in lockdep_set_lock_nofault()
-  loses wait_type
-- [Low] lockdep: unmarked class wait_type writes in
-  lockdep_set_lock_nofault()
-- [Low] lockdep: lockdep_set_lock_nofault() dirties shared lock_class
-  cacheline
+- [Medium] fs/namespace: lockdep_set_nofault() splats on sleepable BPF
+  LSM hooks
+- [Low] fs/namespace: nofault namespace_sem splats on
+  btrfs_search_slot() tracing
 --
 
-commit 80caa41abf99e797073db3e2e97d1af356fa0d4f
+commit 0631a39e9f5a74cd05766effda3cbfb6b80da3c2
 Author: Christian Brauner <brauner@kernel.org>
 
-lockdep: add lockdep_set_nofault()
+namespace: don't allow page faults under namespace_sem
 
-This commit adds lockdep_set_wait_type() to change a lock's wait type
-before first use and lockdep_set_nofault() to mark sleeping locks that
-must not allow page faults while held, updating any already-registered
-lock classes for the lock.
+This commit marks namespace_sem with lockdep_set_nofault() in mnt_init()
+so lockdep catches page faults taken while namespace_sem is held.
 
-> diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
-> index c3dc84a7cef26..f86768f33666a 100644
-> --- a/kernel/locking/lockdep.c
-> +++ b/kernel/locking/lockdep.c
-> @@ -5040,6 +5040,38 @@ void lockdep_init_map_type(struct lockdep_map *loc=
-k, const char *name,
-
-[ ... ]
-
-> +void lockdep_set_lock_nofault(struct lockdep_map *lock)
-> +{
-> +	unsigned long flags;
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index 25e196c051263..7f15b4f206f4d 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
+> @@ -6481,6 +6481,8 @@ void __init mnt_init(void)
+>  {
+>  	int err;
+> =20
+> +	lockdep_set_nofault(&namespace_sem);
 > +
-> +	lockdep_set_lock_wait_type(lock, LD_WAIT_SLEEP);
-> +
-> +	if (unlikely(!debug_locks))
-> +		return;
-> +
-> +	raw_local_irq_save(flags);
-> +	lockdep_recursion_inc();
-> +	for (int i =3D 0; i < MAX_LOCKDEP_SUBCLASSES; i++) {
-> +		struct lock_class *class =3D look_up_lock_class(lock, i);
+>  	mnt_cache =3D kmem_cache_create("mnt_cache", sizeof(struct mount),
+>  			0, SLAB_HWCACHE_ALIGN|SLAB_PANIC|SLAB_ACCOUNT, NULL);
+
+[Severity: Medium]
+Will lockdep_set_nofault(&namespace_sem) trigger a lockdep splat on any
+sleepable bpf lsm program attached to sb_statfs or sb_show_options, even
+when the program does not read user memory?
+
+Both hooks remain in sleepable_lsm_hooks and run under namespace_sem,
+such as in do_statmount() -> security_sb_statfs().  On entry,
+__bpf_prog_enter_sleepable_recur() and __bpf_prog_enter_sleepable()
+unconditionally call might_fault() before running the program:
+
+kernel/bpf/trampoline.c:__bpf_prog_enter_sleepable_recur() {
+	...
+	rcu_read_lock_trace();
+	migrate_disable();
+	might_fault();
+	...
+}
+
+__might_fault() calls might_lock_read(&current->mm->mmap_lock), so even a
+sleepable program that never touches user memory will hit an invalid wait
+context splat and disable lockdep, contradicting the commit message.
 
 [Severity: Low]
-Can this loop miss a lock class that is being registered concurrently on
-another CPU?
+Can sleepable bpf tracing programs attached to btrfs_search_slot() also
+trigger a lockdep wait-context splat under namespace_sem?
 
-register_lock_class() copies lock->wait_type_inner and
-lock->wait_type_outer under graph_lock() before hlist_add_head_rcu()
-publishes the class into classhash_table.  Because
-lockdep_set_lock_nofault() walks the hash table without graph_lock(), it
-can race with a concurrent registration:
+Reading /proc/<pid>/mounts or calling statmount() on a non-top-level
+btrfs subvolume holds namespace_sem across btrfs_show_options() ->
+btrfs_get_subvol_name_from_objectid() -> btrfs_search_backwards() ->
+btrfs_search_slot().
 
-CPU0                              CPU1
-                                  register_lock_class()
-                                    graph_lock()
-                                    class->wait_type_* =3D LD_WAIT_FAULT
-lockdep_set_lock_nofault()
-  lockdep_set_lock_wait_type(...)
-  look_up_lock_class() -> NULL
-                                    hlist_add_head_rcu(...)
-                                      <-- published with LD_WAIT_FAULT
-                                    graph_unlock()
+Because btrfs_search_slot() is in the error-injection list and not in
+btf_non_sleepable_error_inject, check_attach_sleepable() allows sleepable
+tracing programs to attach to it.
 
-The newly registered class then stays at LD_WAIT_FAULT, silently defeating
-page-fault wait-context validation for that lock class.  Acquiring
-graph_lock() around the subclass loop, as lockdep_reset_lock_reg() does,
-serializes the update against register_lock_class().
-
-> +
-> +		if (class) {
-> +			class->wait_type_inner =3D LD_WAIT_SLEEP;
-> +			class->wait_type_outer =3D LD_WAIT_SLEEP;
-> +		}
-
-[Severity: Low]
-Are these plain writes to class->wait_type_inner and
-class->wait_type_outer safe against lockless readers?
-
-check_wait_context() and print_lock_name() read both fields locklessly
-without graph_lock(), and print_lock_name() reads wait_type_inner twice.
-Mutating a published struct lock_class with plain stores creates a data
-race that can trigger KCSAN reports or torn output in print_lock_name().
-
-Even with graph_lock() serializing writers, these stores need WRITE_ONCE()
-paired with READ_ONCE() in check_wait_context() and print_lock_name(),
-loading wait_type_inner once in print_lock_name().
-
-[Severity: Low]
-Does writing LD_WAIT_SLEEP unconditionally here dirty the shared
-struct lock_class cacheline on repeated calls?
-
-When dynamic per-object locks call mutex_init() followed by
-lockdep_set_nofault(), every initialization writes to the read-mostly
-struct lock_class that check_wait_context() reads on every acquisition,
-causing avoidable cross-CPU cacheline bouncing.
-
-Checking whether wait_type_inner or wait_type_outer differs from
-LD_WAIT_SLEEP before writing (and before taking graph_lock()), as
-mark_lock() does for usage_mask, avoids dirtying the cacheline once the
-class is updated.
+Entering the sleepable trampoline calls might_fault(), which triggers an
+invalid wait context splat and disables lockdep; those programs can also
+call faulting helpers like bpf_copy_from_user() while namespace_sem is
+held.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-work-lockd=
-ep-nofault-v1-0-0c9180dc78a5@kernel.org?part=3D7
+ep-nofault-v1-0-0c9180dc78a5@kernel.org?part=3D10
