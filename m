@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.187.191.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264360;
-	b=SDFR315PDttgevTmLVOo4Zs9AKeZH7sZ166yOnbB0n6MscCh/xo9idPAw1lRSifY2f8Y
-	 y+ddsVg8frCHhgx0loB+/E5qXWCercoFmvPbuSAJPoQM+kO2M0PrCQFkUuZxoOBE8ulzS
-	 P29smJwIr+g8xSr34BEH1va/gv3wMnyQOZ2lVklGr5uOWLuHy1uw7RVAeZzyCMAli+vBY
-	 hJ6+FbHLojWgtaLyyaizsRzM4/JgAdQEq8Axc6lXtNdzKZR5vJFYKEmC4x506675/qbh+
-	 gkjWAnrYMPJzSU/kGtP55hUuZAvv8eABx57ADMg6KywFEZQLhExe8U5sSCKugOZ6ehA==
+	t=1797264513;
+	b=kOMGaibx4XO5AB2lCAPiT/WE1SRM4I+7w3jcY8Zzl2EDS59A4X5FTaCwpLDka39BVOFi
+	 WdHDBUL63k1of38DRh0PPQVf7DP8Lx6rge7MkByw/L8Ck0+6goIHnJvO8vH8VCmWQQ216
+	 YM6K6PZUFVtiHEXUvVpBfJOp0XU42pSqOoUeAB+QEikCYZdv1U4myc07VDB/EHqXrD1kf
+	 7rbBc/XcS0O02y5KWV5K9BVf2VjwLpUOlUTGM8/DKgL+8ucZZgHOUb1JhPUPDPwGw4/83
+	 FEhrnK9y8RkBNdN9kH2HH0mX8N25O03iAD1EEi5U7jU0y0lkCQwSl8qsdRFUtDqImVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264360;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wVFoRnDZYSDRJ85PLsRzhmplYAXyTpp4HWrUPfQL6v0=;
-	b=DK7v4LgFUSfI3u5IoUg9PxFwvRwX0//yNW4mMMpv/wSMYR21eKI5Q04D04VwlfvwFqHN
-	 ZdYbXQvqqN7fe6wX5pRnr+QZimjmo3IYVBLAAehp7vs8JE9Wl/l1uyNROHm4SoKFQPCLj
-	 MDJSEgJaZkgDJKLNHJNEuOGVxITGkmdZZQboEWkoJUhwWojSqjrLJ9rMGDBR3JnvbGHLf
-	 7+YeLrFKb2OB/nd6kxRNrqUueRTm8wFChhpo2ZUsUks5WoSEEQZRzEKV+PMoOAknxTFJj
-	 QkOqMHAnmKAKgED5qgEqxlqXMfnHg4EqeKnjCftuINx5R0AL/BOSqe9rQmV8+fPtC/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264513;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:In-Reply-To:References:
+	 Emacs:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 X-DCC--Metrics;
+	bh=LhP36PSUrehLX8FJXFMURkNz+2uZIahAYnBHpqLHO0U=;
+	b=BgTrs2GhsFNBOlSPqp4ltbD46Vd/1nZq3klrO08mOOGmdxTPdTab15j4fB6obnozZlbT
+	 hR015YGG1REgwFxrcFoYozhLcun++5ioYR12nTKfivMf8oEAi0mvOzuxh/rz3ilkxIXWZ
+	 UXCD8+AaY58fp4rQDxeQTp/bEeCINgoSRZMaeP2sLWbGKDrLE8nzMuKzcCdzl4GTY5XSM
+	 FxnB/aQ9CWg4PDizt7+4v5qrT366HxXEPABR4BVCxLzgyu9NxxfSB0xL2yPQl5UWmb6rs
+	 eVHNlNOWZksgOSiZATAT6gakdPQl23N5C9pTc32bz1st02U7/uysX64Ene+1pJy0oyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MATF+7TY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=esperi.org.uk;
+	spf=pass smtp.mailfrom=esperi.org.uk;
+	arc=none smtp.remote-ip=81.187.191.129
+Received: from mail.esperi.org.uk (icebox.esperi.org.uk [81.187.191.129])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE24606A32C;
-	Mon, 14 Dec 2026 16:05:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MATF+7TY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772471F01564;
-	Mon, 14 Dec 2026 16:05:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264359;
-	bh=wVFoRnDZYSDRJ85PLsRzhmplYAXyTpp4HWrUPfQL6v0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MATF+7TYJEMxOeW2r4nhMw1A5ngRGj/JwHlAmBtAgYLAierI5oud7xhY8Qre91c8P
-	 ywF+rSc4ZDy0Dikuk8DgTzNy2BtIjXfipju2h0JTFb4NfTgErKq8qj4XiQlQbDjChi
-	 9Zq2FfgDLITzUj4WuHWRJbN2DrpDTgAFJvTKdi52Y+0/FeTiLtgC8SVg6aKAabOX/U
-	 xwGPfCAwt6Izgb9gpZqPwj58xIC6JBYxiY2PDPKrFiReVOUR/ph5Db9u7SsjBRcJLx
-	 1kvCp9EfXmIYWALU59/QGQqnEjf0lkykGz8vsnE1m8udYeeAfPxnAoh+DmSfTrJygm
-	 8rTDSzyMKM2Cg==
-Date: Mon, 14 Dec 2026 16:05:53 +0000
-From: Will Deacon <will@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>, bpf <bpf@vger.kernel.org>,
-	Networking <netdev@vger.kernel.org>,
-	Ada Couprie Diaz <ada.coupriediaz@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: manual merge of the bpf-next tree with the arm64 tree
-Message-ID: <ayAT4fGf1ZAq5Pxn@willie-the-truck>
-References: <ayAPBqgTKrRA8nLB@sirena.org.uk>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9BC606A69C
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 16:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9BC606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=esperi.org.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=esperi.org.uk
+Received: from loom (nix@sidle.srvr.nix [192.168.14.8])
+	by mail.esperi.org.uk (8.17.2/8.17.2) with ESMTPS id 6BEG8KKg004315
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Mon, 14 Dec 2026 16:08:21 GMT
+From: Nick Alcock <nix@esperi.org.uk>
+To: "Can H. Tartanoglu" <can@tartanoglu.com>
+Cc: <bpf@vger.kernel.org>, "Jose E. Marchesi" <jemarch@gnu.org>,
+        "David
+ Faust" <david.faust@oss.qualcomm.com>,
+        "Bruce McCulloch"
+ <bruce.mcculloch64@gmail.com>,
+        "Alexei Starovoitov" <ast@kernel.org>, <daniel@iogearbox.net>,
+        <andrii@kernel.org>, <eddyz87@gmail.com>, <memxor@gmail.com>,
+        <martin.lau@linux.dev>, <song@kernel.org>, <yonghong.song@linux.dev>,
+        <jolsa@kernel.org>, <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>,
+        <alan.maguire@oracle.com>, <acme@kernel.org>, <nathan@kernel.org>,
+        <nsc@kernel.org>, <linux-kbuild@vger.kernel.org>,
+        <dwarves@vger.kernel.org>, <llvm@lists.linux.dev>
+Subject: Re: RFC: vmlinux BTF from clang -gbtf, stock lld and a libbpf tool
+In-Reply-To: <20261213085513.64b2f4e61a8e@tartanoglu.com>
+References: <20261121205803.b46d9bd1a88c@tartanoglu.com>
+	<87fqwmspyg.fsf@gnu.org> <87ecc6fjvy.fsf@esperi.org.uk>
+	<20261213085513.64b2f4e61a8e@tartanoglu.com>
+Emacs: ed  ::  20-megaton hydrogen bomb : firecracker
+Date: Mon, 14 Dec 2026 16:08:20 +0000
+Message-ID: <87h5gfq1zf.fsf@esperi.org.uk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,38 +66,53 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayAPBqgTKrRA8nLB@sirena.org.uk>
+Content-Type: text/plain
+X-DCC--Metrics: loom 1102; Body=23 Fuz1=23 Fuz2=23 rep=100%
 
-On Mon, Dec 14, 2026 at 03:45:10PM +0000, Mark Brown wrote:
-> Hi all,
-> 
-> Today's linux-next merge of the bpf-next tree got a conflict in:
-> 
->   arch/arm64/include/asm/insn.h
-> 
-> between commit:
-> 
->   91df52e0ba0a9 ("arm64: insn: clean-up memory barrier types")
-> 
-> from the arm64 tree and commit:
-> 
->   5e78ba604d50e ("arm64, insn: Drop the unused outer shareable barrier types")
-> 
-> from the bpf-next tree.  This kept Ada's version of _MB_OSH, there was a 
-> case statement referencing it and they're both cleanups so it seemed the
-> better side to err on.
-> 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
+On 13 Dec 2026, Can H. Tartanoglu said:
 
-Ideally, changes to the arm64 instruction encoder/decoder logic would
-go through the arm64 tree, then the bpf folks could just pull a shared
-branch from us. I don't think this was stuff was even reviewed. Oh well...
+> On Fri, Nov 27, 2026 at 02:07:13PM +0000, Nick Alcock wrote:
+>> the deduplicator also
+>> avoids emitting forwards unless no concrate definition is visible, and
+>> by the time it emits anything it's already seen everything there is to
+>> see.)
+>
+> Nick, the e1000 case shows why it helps to keep the definition before
+> we get to dedup. The old compiler emitted only a forward declaration for
+> e1000_shadow_ram in e1000_hw.o, even though the definition was available
+> in that translation unit. After dedup the pointer referred to e1000e's
+> different struct of the same name.
 
-Will
+Yeah -- that's not a problem the libctf deduplicator has, since it
+always uses full structural equivalence when deduplicating: in the case
+above, each TU had a distinct struct, and libctf's deduplicator would
+not have unified them. (It only unifies a forward with some name with
+same-named structs found in other TUs if all structs with that name
+across the entire link have the same transitive definition, or are
+forwards.)
+
+> I've changed Clang [1] to retain pointee definitions by default on
+> non-BPF ELF targets. BPF keeps its pruning default. On separate kernel
+> compiles I now get full definitions for e1000_shadow_ram, ahci_cmd_hdr
+> and vring_used. I haven't checked all 132 forward-only types from the
+> original comparison [2] or rerun the kernel with this change.
+> 
+> When a translation unit really has only a forward declaration and two
+> other units supply conflicting definitions, would you keep the forward
+> unresolved or diagnose the ambiguity at merge time?
+
+This is where the BTF concatenated-archive thing comes in handy. The
+libctf deduplicator emits a forward in the shared parent and structs
+with suitable definitions in each child TU (-> module) in which they are
+in scope. (The kernel-side wrapper that calls it would scan for such
+child dicts and complain about all types found in any of them, since all
+such types are necessarily ambiguously defined, and the kernel doesn't
+know what to do with them.)
+
+> I'm keeping the compiler work separate from the kernel questions about
+> post-optimization function signatures and final DATASEC offsets.
+
+Sensible! Among other things, it's entirely plausible that some users
+might want only the former, since the function signature stuff
+(particularly if combined with Alan's inline stuff) might hugely expand
+the BTF volume, so not everyone might want it.
