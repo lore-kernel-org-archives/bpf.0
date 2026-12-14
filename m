@@ -1,87 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289208;
-	b=hJUkDTQ86LXEkk2WcAv9q9t25b38GWxu7MzJfTxbHCMNc2SrzAF2jG9tut0PO00RVgFe
-	 rGEmkwuHWDLd0mdLWH+XtnM+uqCoqR07ohDCJjtXu0JHS1f/tMYjU8XZ2kouDETiLUIRW
-	 i+7QWBcAIBf1bsQ1mNB1xYwjdlXjPrluNhXSjwUcJASgmZx/Dr1ZgwDLQsoDJlZzBuKlb
-	 AB5qluBFnH2Xn9pV7kgTjw4QIJuAKNt3ihrcvoRqxsahy3l7WpJcyL+JtZwoITOIatkMf
-	 wqgoHNCU84dTio4PeOo4yUlFcg2If32XUaboaExvVbcWFK3jDtjfiBUa8tFAE36GCSg==
+	t=1797289756;
+	b=F05U7GBnyWnziWXTSLay5aZyEwZjVCyPc1FIsZtqmgpcAmu05EZEh213wdvIPvmVg1v4
+	 nfzFsw2HZnxg4wBcM2Mhm4gXBIBMBetFJuGL47eAh96D/S+41BqzzFsf6J2bz+NRCR/Qk
+	 KTTiOYyJPT4BO2Q9xQr337joFQKRGMcAcax0zstfaSnXquOKcGfRf1CWdqpMxqAqyNqfh
+	 8ios8JBly4PzIDGe0iE7uN+WSx9kawNRm8UXKn+lrQRvOU7IXL4m/mcGEyMPETBA1BbAI
+	 waYuYES1xR+39j6fCfglfyqaiKzAq2qlddfe57km6S+pLWqIKGVCYHuDgk12YvKA6Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289208;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=thVWuILMrB7b9J7ckwUZKJNMNYCKMb97gxYfK7a4Gmw=;
-	b=HJeHXMKFx27uYtjrOr0DB8zIoLc5bvfxYQ5YnALsnvO6kmTkFtuWz4Vyi+U6vZcXWRhs
-	 lP6cCiGREShUI6vGVIIizj2MpLpSLjv4Ci14fWobPcDjBIEaVj1+3HZk9ugYiGqdiBhap
-	 1cI+UtXzl1PqJDa/NCgVn9U9auMw8GyIT1ObHqacGWL2wPfva95kCh31tlNMPyuWggEff
-	 xr1aNuOPzlj0VocBXu31877E89IuL0PoUvRYuzbzcr0GFHEZ/XlF374Prs2FMXkYYCeqS
-	 yiGeNxkP7XWRhIulxJZRc1aUOYW7uhkeiOEg3pMz6Eafm1K+gUJSlCK7IKqWA6yDUpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289756;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=y9vbM/xGR3d07mmQandtqwykeaPqAPwykANF27ZFwo0=;
+	b=uBWZzeK3I7XtfP/xyDZwEXG46MCX0bNAkssoeeqMqZ4gVB9+jVIs4rc5ztGjhtySJCGX
+	 8JvgPvNoD2hMG74RLWVYllZ9iLcNEIIbUjQwzSAAtZSoAr71q007ZZUn5LFrzFc0YqoaE
+	 NTWoEQ4iwUVVxmSdaB8WE2gFxmY30a59PjIHg4IhK/IoLIwhDaIxP/Vj+HzfEesnAJ43K
+	 w3O3EkjoghusxVSFgBUrmWCEN1ItLEVZ5RXBSLGAuBLSaL/rY+u4yg0zn8ttZ+8jqZ9MG
+	 f1VHVcR+hqWFCoPOPo9p9B1l4nJi+9gpbBLAkffbvoNyFwMO3SzibQey8euuXJhoBhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=G9WNtFw4;
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=hFSiT95m;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A06B606A31D;
-	Mon, 14 Dec 2026 23:00:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A06B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD92E606A31F
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 23:09:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD92E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=G9WNtFw4
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=hFSiT95m
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5588e01920so101983466b.0
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:09:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797289208; x=1828825208;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=thVWuILMrB7b9J7ckwUZKJNMNYCKMb97gxYfK7a4Gmw=;
-  b=G9WNtFw4diKAeImJ0I/cB/LU+KX8jDAUWZkIonagOUSbWsZ7kvLmZtJk
-   W6QJKyyqSJbESgspqzFUjGvpJU41+Zk2YEp7o3XVAE7WG0BESvRXVKWaB
-   BUYjUp6N7f8wsoOc3M3SulMihXQQQx5KGuztrjGUXuy0sNPpBKHO+GUTN
-   c4tbSvYs84EBevIqLHtWHMddha3xGcpGPetL9XetEPg8RjCd+fxdU7qQX
-   xKWIqYzsX8bwTjss3FxOSz0leUbxYj1TMC2jwKGv0rPy+OKUchoqT++ZB
-   ryMqFe6bFH5IBv8Qe6pzs87H+xm5kA0iKlABo3gbELC4tRCQrX2761z3P
-   w==;
-X-CSE-ConnectionGUID: YtmgMFeBTWaN7clYsQKeCg==
-X-CSE-MsgGUID: ozQI3oPEStmDmC34D1+17w==
-X-IronPort-AV: E=Sophos;i="6.29,101,1794873600"; 
-   d="scan'208";a="37021813"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 23:00:01 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:24034]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.58.158:2525] with esmtp (Farcaster)
- id cc28b404-be36-4867-8804-bf230f88db0f; Mon, 14 Dec 2026 23:00:00 +0000 (UTC)
-X-Farcaster-Flow-ID: cc28b404-be36-4867-8804-bf230f88db0f
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 14 Dec 2026 23:00:00 +0000
-Received: from dev-dsk-aarnahmd-2a-95203392.us-west-2.amazon.com
- (172.19.38.251) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Mon, 14 Dec 2026
- 23:00:00 +0000
-From: Aaron Ahmed <aarnahmd@amazon.com>
-To: <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-CC: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
-	<daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, "John
- Fastabend" <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>,
-	Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Maciej Fijalkowski
-	<maciej.fijalkowski@intel.com>, Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Lorenz Brun
-	<lorenz@monogon.tech>, <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<intel-wired-lan@lists.osuosl.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH net] xdp: make room for skb_shared_info in xdp_build_skb_from_zc()
-Date: Mon, 14 Dec 2026 22:59:59 +0000
-Message-ID: <20261214225959.31720-1-aarnahmd@amazon.com>
-X-Mailer: git-send-email 2.47.3
+        d=linux-foundation.org; s=google; t=1797289754; x=1797894554; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y9vbM/xGR3d07mmQandtqwykeaPqAPwykANF27ZFwo0=;
+        b=hFSiT95mAbc7g6hC+bjwbyT1tL0qSg0KQqzW3KYQLUQdVdBMlzmaYKVT6HMWywKkGC
+         lK2q8OJtRoFdU2YnaXq5qhwK8i7eJj7dm62DFydxpAFDhqimQvZqOQHm1pzHEy8EAOPt
+         jrbYWrnh4EUjBl7g5ZRuKausf++Ei0tGdb67s=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797289754; x=1797894554;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y9vbM/xGR3d07mmQandtqwykeaPqAPwykANF27ZFwo0=;
+        b=AExsdqQtl9H4qvgpqbjsNszVxI0Q6lpDBCdy+IEkSOKdg9pJPAMFWZMUuf9V9VzSXq
+         fgrqWvd8HBv3WqCZsViwpBye5OVe16x+wotxJ0b5sfPNIQ0AJ+iQhrhq1Q8LmU8YXbhk
+         NixO0WEM5Tmn+8OuI3cwOCrSAReiB/kIuxxjSzFFPwWgwz1XypPCgp5oGCy5Vd2gweDk
+         B+fMweidx3Qz8tXann7fUjxVJzgLXyptjukh8dhiuJ1SZ+rFx25o/DFcpKCmacmOeQ2K
+         sTp1V380w/mekSGwMK0FP/x0lAwT0kT6Zgx+7tSAAhvQNX3a5qQ6QMHVCE3saldo6i/2
+         dyKg==
+X-Forwarded-Encrypted: i=1; AL+hErGQX/mhiHfNI/uXgkD1w1A/H4SeeXfzi08Kj2O7nKhLn1usQQ+k9ePqXpbWZWfIG7lGckI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mJrW5V2TaW33MGHxQkghBbFTutI1uOux2iiaugDKW6vzQN0+z
+	dlYOhAqCYlutvGzqOi+dw4qEmfA0pzKTqwuhPijmnUEaNYj0O2Q4iKY5KM7TphvPjUk5njtLjLl
+	I4WWgkLA=
+X-Gm-Gg: AZFdTZeYjvKSy5KV8zr9r+Amt+sRjIWEjkLZsoW/Uz6F9u5RgDjdsy+BO7g86PX6N9i
+	mlmOLmAo7i6BmHghftlXMn/etcadXtPS48djzwZ6I3ULNXp+noaFJcGqHl4jgfQzHzK8nNcdHLP
+	zLNeepXQ5EPtTeo39EtwYgIIdtu5Ov2VDQ/avu7iSlWaJqUevkI+74I+yuNK+K8uCiKNQqyFbEa
+	otJSFYLJ0V6gWN4C1im7ERXlYJ/19PL4nmxHdlPC3dfe5J0pERIPcDBBO+rk1abA++Ae9yVe9+A
+	EIrDW+WrvoQ9JI9F0nAhrfLLEf8rKsZCJRoq+d3VFU/vWCYykGWEdZWnrT38neXrB1eoVQyo8ad
+	1J5Hpw60kmVBn7jYnBDZCpYYJZj7GymKf+WNLhVN5MeBLHgyvQ+jUgN5JMazAa7ATBiX/RYv4XU
+	qhYBgk4c19SxilEAKxfH4wwf2/wP4zA8sgjvmSjHMLoexbTN+wHImL5qD3nk3/TpsWGNf8aWKUG
+	RrpPVkx6N4ZTcsTrSURzvXDU62DJqLMphCtdY5D7EJEKzWPLeV1obxSHtC4+kP5uv6keNO823Hm
+	8rbKjccfH1JyXyk45h+5XDGY14w9YXCQJsasXgdEWtOw7Jy656uoA20HC0qCTX3Sn5eWnIJyjjB
+	AxmmqWEVI6fYF23iz+Hpb4LLB
+X-Received: by 2002:a17:907:b90:b0:c55:c0e1:ef2a with SMTP id a640c23a62f3a-c564b36ebdbmr27719766b.24.1797289754012;
+        Mon, 14 Dec 2026 15:09:14 -0800 (PST)
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com. [209.85.208.48])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5651115fd8sm3667266b.87.2026.12.14.15.09.13
+        for <bpf@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 15:09:13 -0800 (PST)
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c36a47e20fso79220a12.0
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:09:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEhajaseL77Jr0pvNRulnnKdEabNGyNab2tWp/S79a07mkaucvkFJmvmTo77yh1uEo+RwQ=@vger.kernel.org
+X-Received: by 2002:a05:6402:c742:b0:6bb:82a:eb9 with SMTP id
+ 4fb4d7f45d1cf-6c7c5fdb4c5mr292523a12.5.1797289753457; Mon, 14 Dec 2026
+ 15:09:13 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,83 +95,103 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+ <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner> <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+ <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+In-Reply-To: <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Mon, 14 Dec 2026 15:08:56 -0800
+X-Gmail-Original-Message-ID: <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+X-Gm-Features: Aa3M54rrlXzloHepkaK1TiTCyOO6FWyUhzuCTx_wc7LfB3WdzqoVKydby9lXH1k
+Message-ID: <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-napi_build_skb() puts struct skb_shared_info at the tail of the buffer,
-but xdp_build_skb_from_zc() sizes the buffer with xdp->frame_sz, which
-only describes the XSk chunk and leaves no room for it. With a large
-enough packet the copy overwrites the shared info with packet data.
+On Mon, 14 Dec 2026 at 14:45, Christian Brauner <brauner@kernel.org> wrote:
+>
+> Great, if you're doing this I'm all here for it.
 
-This was hit on an Intel E810 (ice) with AF_XDP zero-copy, 2048 byte UMEM
-chunks and MTU 1500, with the XDP program passing full-size TCP frames to
-the stack:
+So the first prototype was a fairly simple python script that scans
+the whole kernel from the git tree - so you can scan different
+versions without checking things out - and caches things by git blob
+ID so that it doesn't have to re-do all the work every time.
 
-Oops: general protection fault, probably for non-canonical address 0x36316e6f6d6d6f43: 0000 [#1] SMP NOPTI
-RIP: 0010:skb_release_data+0x7d/0x120
-Call Trace:
- <IRQ>
- sk_skb_reason_drop+0x4c/0x120
- ip_local_deliver_finish+0xdf/0x100
- ip_sublist_rcv_finish+0x80/0x90
- ip_sublist_rcv+0x19c/0x230
- ip_list_rcv+0x122/0x150
- __netif_receive_skb_list_core+0x295/0x2c0
- netif_receive_skb_list_internal+0x1c2/0x300
- ? ice_clean_rx_irq_zc+0x528/0x760 [ice]
- napi_complete_done+0x79/0x190
- ice_napi_poll+0xf7/0x290 [ice]
- __napi_poll+0x2a/0x1e0
- net_rx_action+0x131/0x2f0
+It takes under a minute to scan the whole tree (ok, my git tree is
+always in memory, so no IO) to generate the cscope-like list of calls,
+and then a few minutes to analyze it. Part of that is scanning can be
+done in parallel, the analysis is single-threaded.
 
-Make sure the headroom, the copy and the shared info all fit, growing
-the buffer if needed.
+It took your known bugs that you had mentioned, and verified that the
+tool found the bug before the commit, and didn't mark it afterwards.
 
-Fixes: 560d958c6c68 ("xsk: add generic XSk &xdp_buff -> skb conversion")
-Reported-by: Lorenz Brun <lorenz@monogon.tech>
-Closes: https://lore.kernel.org/all/20260512152658.2818805-1-lorenz@monogon.tech/
-Cc: stable@vger.kernel.org
-Signed-off-by: Aaron Ahmed <aarnahmd@amazon.com>
----
-Tested on an Intel E810 with the ice driver, AF_XDP zero-copy, 2048 byte UMEM
-chunks and MTU 1500: panics without this change, runs without a panic with it.
+It follows the known operation structures, and also knows about the
+special seq_operations rules.
 
-"xsk: respect tailroom for ZC setups" (1ee1605138fc) is already present and
-does not cover this case, as it only reserves tailroom for multi-buffer pools.
+Let my try to make it a bit more generic - right now it was *only*
+looking for that namespace_sem -> user access pattern. And as you
+already thought, it didn't find any remaining ones, at least with the
+normal call sequence rules.
 
- net/core/xdp.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+(Note: that tool does not find stranger patterns like the ones we have
+where we do token pasting to generate the function names - things that
+tracing and bpf etc do, for example)
 
-diff --git a/net/core/xdp.c b/net/core/xdp.c
-index 1d679e8fd..dc421a61d 100644
---- a/net/core/xdp.c
-+++ b/net/core/xdp.c
-@@ -740,15 +740,22 @@ struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp)
- {
- 	const struct xdp_rxq_info *rxq = xdp->rxq;
- 	u32 len = xdp->data_end - xdp->data_meta;
--	u32 truesize = xdp->frame_sz;
- 	struct sk_buff *skb = NULL;
- 	struct page_pool *pp;
-+	u32 truesize;
- 	int metalen;
- 	void *data;
- 
- 	if (!IS_ENABLED(CONFIG_PAGE_POOL))
- 		return NULL;
- 
-+	/* frame_sz leaves no room for skb_shared_info, make sure it fits */
-+	truesize = max_t(u32, xdp->frame_sz,
-+			 SKB_HEAD_ALIGN(xdp->data_meta - xdp->data_hard_start +
-+					LARGEST_ALIGN(len)));
-+	if (unlikely(truesize > PAGE_SIZE))
-+		return NULL;
-+
- 	local_lock_nested_bh(&system_page_pool.bh_lock);
- 	pp = this_cpu_read(system_page_pool.pool);
- 	data = page_pool_dev_alloc_va(pp, &truesize);
--- 
-2.50.1
+But I already made it find a few other global locks, notably RTNL:
 
+ - getsockopt(IP_MSFILTER / MCAST_MSFILTER): do_ip_getsockopt() takes
+rtnl_lock() and then does copy_from_sockptr()/copy_to_sockptr() on the
+user buffer. This dates from 87e9f0315952 (2015, a fix for a
+lock-order deadlock). IPv6's MCAST_MSFILTER takes only the socket
+lock.
+
+ - ioctl(SIOCGIFCONF): dev_ifconf() =E2=86=92 rtnl_net_lock() (which is
+rtnl_lock() plus a per-netns lock) =E2=86=92 inet_gifconf() does a
+copy_to_user per address.
+
+ - ioctl(SIOCGIFBR, BRCTL_GET_BRIDGES): br_ioctl_stub() takes
+rtnl_lock(), then copies the arguments in and the index list out.
+There's no capability check, and the bridge module is autoloaded.
+
+ - With ns_capable(CAP_NET_ADMIN): the SIOCADDRT device-name copy and
+the ethtool setters. The capability is per-namespace, but RTNL is
+still global.
+
+So honestly, I think that tool is *already* better than hacking up
+some random lockdep test and then running things to try to find them.
+It found exactly the kinds of things I mentioned: random ioctl calls
+(or getsockopt) that may or may not be things that then get run in
+testing.
+
+This is why I like a static approach: it may miss call sequences that
+it doesn't undserstand when the code is written to be too grotty, but
+for the kinds of things it finds it doesn't require you to know to run
+them.
+
+Look what it also points out based on reading your notes:
+
+ - exec_update_lock: proc_ns_readlink() copies the name out with
+readlink_copy() while holding the target's exec_update_lock. name[] is
+already a stack buffer, so the fix is to move one line after
+up_read(). Christian's planned lockdep marking of this lock would
+splat here first, so he should know.
+
+ - cred_guard_mutex, a regression from this year: 4a9b16541ad3 ("lsm:
+hold cred_guard_mutex for lsm_set_self_attr()", May 2026, Cc stable)
+wraps security_setselfattr() in the mutex "just as
+proc_pid_attr_write() already does". But security_setselfattr() does
+memdup_user() internally, while proc_pid_attr_write() copies before
+taking the mutex. So the locking was copied but not the order. This is
+exactly the "people keep reintroducing these" problem.
+
+Let me see if I can make it something that would be usable in general.
+
+               Linus
