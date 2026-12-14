@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270450;
-	b=M3p6ekdK77q/v4VWwyHDYHU4MhPvQqY+ZmBc50yk/+gEHig6Qds5LmhQCF9BfVEFDYhv
-	 7IRruyODz1iNmAQ+M8Wr5XqPo+dCELntCTAOJuyYMQKHB+D0Vc+tckEx7/PLTeDU0UoS0
-	 SG71jkek51P7rawayCIUczdm1R02YlAQAtOQnA/i7p9kTz/gj0zUcxlYLVFP30EHcW2hf
-	 miVn37Qp4cXNUTLZEndeDt8lEMuXDP94aiS7DjfjbOqdThD11GcrBUFUcss0EuKBJ1lFH
-	 i68KsBfVRFhmbYI3DmyUmAOx7UyM75C2Bx1V5ZvjbbRZrE7e1t878nUuuLdGrw/UAMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270450;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797271482;
+	b=gqWr9WXsu291IzpLfuf2KIoiFSXAS3Z5/CqLNS8UVOaYlIFLydQDDMJ6LNyVLbCzk4tm
+	 6QrN6up8/EJfi+3k6LvSKSjZgvrq8MW+XKX3BradQriAjSigHGbcowS10c8xHwkNAOUe8
+	 KKLYjvri3EZoleEVubzNXaNNyh2fGBR/TsVgMCe5lanp5yx9cEFOyfwiNSsPARpyJzznS
+	 41b4qodsiQWhZf8JFnVBH8ujO9DoFxefWsAp/OHrLD27vCs5CJY8lPY8oyfdG/oql6vjB
+	 zNcUsMQf8zXn5zFH+uzlXonc0BYGwwQfSeyk4ZbVO3ofO4zOHWpsDLfF4jQBsq8boxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271482;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=RG8Poyuqkkltsr0CQMg0N51ar50L586tW+MU2UXQO9s=;
-	b=sKxSS8j8+k1LqCOxsYJi7DB8cITPyKIeHQ/8RjT1ZppLKyhREHx8t9I5WdwE2jPC8v1u
-	 2smwnpIoJpA7h+4JWIVSBGRCAYiTDPjEO9Rl8zQn9ZAGv45O6i/PAeb02ZlYjNdjSTr/Z
-	 9jJ7x0rBNFr1L+TPPrE+hVpHzuNTMlTDO96prQYgcUUaYQN/TZbzYwbrA1V14D5Sc+ewb
-	 63Tr6LCQqbwXiq47x9J7SUHv2NcA94F+GPg7ILTQKmJSDauMTicoDyPSt/cRm9w8TVqzg
-	 1F6/aWdeycI7xWntgUI6numBUcZrQ3TtftkpKjV67NEOhaePtahzZJH5ZNnq3z6xE7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QHWBF+XpGYdKAuvQxrKHygkgNTHqsiwf+y0hY6l2+R8=;
+	b=tFGYwAIBFeXSWyuOZ4AqOHgUxtCnQtLmAA6Vwz+9b9Fnz8bhOW3CVhkPieeQFhkQgDG6
+	 RHgBEMqrr5oE+tMTv0lc1DobhBwpaMcK/nWYM6i2dFSN4GjnYvLAqld7BXyhLsvXE2D4B
+	 4IIUtUg4lW+xGed5S9w9p4MpJ+nzlzv5LSh7sFau+AY97GsSajaZO5++7m1Ng6xyYR3V4
+	 xBUzU5UCXsI9NVyAQ7Z3ePEoyoyeNRtlIBrlvk3Z5jQP/0jlUzgdY8jSSEN796g76J+8w
+	 rMAVZS6cMQ6dLL8N5kd89aHLwT0lVkRqYN4edsArMMdSYmdDpDrfob+znaT0Eg65hgQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RqkEfZY;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PuBZaR50;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B25A606A326
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 17:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B25A606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5F9606A31D
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 18:04:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D5F9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RqkEfZY
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f066274caeso23487645ad.2
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 09:47:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PuBZaR50
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b595601695so33975867b3.3
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 10:04:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797271481; cv=none;
+        d=google.com; s=arc-20260327;
+        b=K+p6L01UxYmJVGCnYxZ/xyftsWWBsw/GUN9LgIshqch3SweLAH6qWCc79Ag20PAFDK
+         HgZGHBPb69FpF4YZCS4jSyhQ1SjdzDMwNGN2mjfnf3fUcU/ZD8AdfGcmhM8Vfu+YWoVx
+         e0i5BiG5wOdRp0GbK+PuqWI2KfEsc5Pyg6hXBmsXVBAwu8acazX0Z2xTI1c4rPLaM6pg
+         XkmHBtGAGuKaCKaZF9mP5zboW5JDXZbF1gC4Qm79fnAXZqZWstQmCIZ1EE7pyzFBK4+N
+         EIRxAVp/PCIyWCsPdypm4MRrZVrFou5B1AK2q7vOsGNYJ598As2LBNFFXVFSNAGBWLY2
+         tkWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QHWBF+XpGYdKAuvQxrKHygkgNTHqsiwf+y0hY6l2+R8=;
+        fh=BsKRZ7lIyzxG1B21xc29MTszQI9CObcnhgb2IXWD8Lc=;
+        b=bEgXfuUaS9/AqjbFBhA3EF31HUUpkc5yURI7epwxqWOtOQYI2qb4lneGUsTv8A+U1O
+         iYAWOA3ECil/bcbUgCrhzy1tSB2Mh989DJtGfbk+wgCYy/Ke/TQdjiTVmEeve3m3LKp5
+         2TWyX//UHnGyGUOo49rzebrwb+e7McZZEZFkXBR37HR63zusatyonoTypuWht+sVMHXT
+         B3uM+LLR/VBC8Ws8ZBSxTW3zdQdOK9SvQj+q09oUDpebn0SzqnhEpDs1mkLXTkgAT7lR
+         RQazjW5+0r2MYpRMQd1Ng0r6Tp3aT4PjAPvQzdnduouZr1JsUm7OeEoO3rA+gMJ0jmpb
+         GJKQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797270450; x=1797875250; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=RG8Poyuqkkltsr0CQMg0N51ar50L586tW+MU2UXQO9s=;
-        b=0RqkEfZYMYjmkyBrby6D9K4gHj/4KY0Lo3tmGtkUbH3soMNnHkQ79KOPYbZFO+yFxe
-         Ue8JhwmQLfsPsjIF6PDywluC450lAfJ8nyMTvbPYzff8gipcwsOBTYmz2IOS0jWKVIZv
-         M38fJN+lQy4Qxoev4DjDvpBxNIghnU1I0tHuo0MDSa1ErS1tGHJLsKTkuVMwSwohFT4O
-         h4uETZDIrHwzV7DkK9kTP98fx1Uy5szfPNdpjKn4/G0cCpN2+mdHMbpm83G0aathQkEy
-         Uwv2/LAgBottjzfBCuC5za2kPmEN46TrCBCzw3u1Q2gFsewy1bgOCDgFtZp6iyexdVfQ
-         amPw==
+        d=gmail.com; s=20260707; t=1797271481; x=1797876281; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QHWBF+XpGYdKAuvQxrKHygkgNTHqsiwf+y0hY6l2+R8=;
+        b=PuBZaR50OPQZf135z1hWljBsjxvSSDFmA96PivkYO2ojz8qFlM+Rmaq24yhIowwbIP
+         nvVxukNCK0DXFtAOoS9PX7GN6rgItYsto1JleMhIqJg4zQQSlI9IqrrJ82W33e1DECPz
+         3aO+TeQ9Z3HXGWeQGGZ3D7lvWaeD3PolvG+Xh0AHXKpnUp9C4DRF+lmUc+IIQ16y31JB
+         FT/OK1qHYhDtiWyeE840QAYWTK++uG8cfrxh0lq+GnCfuP46XKRSmWPe7nz9UcOnsv2M
+         EJZtdN5fpkYv7plkQdR3a8vrjSamqMIBwrzvJlTonYA+zRyA/DY9ENBbMIhRm61zsU6q
+         /dMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797270450; x=1797875250;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1797271481; x=1797876281;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RG8Poyuqkkltsr0CQMg0N51ar50L586tW+MU2UXQO9s=;
-        b=qt18z6/CfWtmyx5h2tTlAolFYtxYE2ygVVYXKcxxxiSaH47r1qZ7ONIF8YzeUWBEZz
-         DWTQrajlZfePQNhmkUPKlqWvYKUppYZDMXQkMge4hyS4/Z1e+F3Tum5B1jejKZp74A6J
-         gpv/+CBjblBxnP70Y/vvKMVe9awRZQUxa68bteCC/G9MEKWh8Kdm8cJ0TfxVwYv92Y22
-         CPNcoBjll31SiZmVvoC7iMSfwXlzfvvmhNpD1k43vyIz04DA7xPPq0rgTBJs2SDF0dcd
-         WzXzjBw3MlO7THpLME3W3yfUFGV4rCwBQfCWslDrO6mz+YLqCR3fY3K2wOkO8W0rxluN
-         ONKA==
-X-Forwarded-Encrypted: i=1; AL+hErGOb1mZYtC7vJnU1mIJ3bLW/2Sb1yVJMhr2L7QQGFYPWmAaM1PkCQhRzjclGZT+b0vB/sU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Vh2ZoFhaj6p0Z9TsQ6Te9sdWiSCXBkd2dF2apNLN5iiJtlEvx
-	LOPJs2MMRRD6pmsNTvDyqUhuPJALvYGeW/xFqgzG+IYxtoolzqDmacUsEen/l9OX
-X-Gm-Gg: AZFdTZee141ibYlhUAkGUgJ1LY6KygQ5oPj/lANSfqH5cAHumHlXrFvRgD08ih0jRtA
-	ZKbhb7upkl9mGFwwaLLeaqRPfqODVUIAi4CP3OFbSAa04lrhpqXEWs/IXtND0vIsvxkFrYHw49K
-	CCoau5hYuR0QmLVpDPNQXZDh96z97YA2I4rUXRKShA8n81BmJH31UU+E4xwBNGOqR67PTTltdrk
-	LgksB3tq52dpJG2+I/MtDrU+VUzbYZPfcDTlRQgFOTVGeuij/RXbM0cQxiEstTbhEEBdigSpwgS
-	CzUK8OM9qm6nUT/VrGT2Tu+ZdU30WARN4A77JW1690C8tIefnMcGEjshvY0kXo9WKcbdjFPkTi8
-	VzogZIJjSD2dGrYOFJpr7pkGcfsoatkvOB/g1F8My9QvYi/bB94xxQ77ZyVWp7sPn6zoy5YEPeq
-	wcl6aRWIDrNNjdTjgsnpxJuvmb9cAg9N7h3gXvcQPPp3wCKGghegQjb9KWXFeMsVso81gMm1OZJ
-	jh3rbZCa3S+FGPBS7uMA4Jj42ZQPNd7wJKF6T85l+R3kBikAtYYc6Iztrnb4R02CHp/ZLdZm5Zg
-	ejcs2c0P/oleVa1N6D4eikhSSawPG2j7iYSNUOsNUDkE4RPLwk/VQSuXrA==
-X-Received: by 2002:a17:902:fd8f:b0:2e6:1828:59fa with SMTP id d9443c01a7336-2f4a92b13b3mr59652515ad.18.1797270449669;
-        Mon, 14 Dec 2026 09:47:29 -0800 (PST)
-Received: from [192.168.0.226] ([38.34.87.7])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9c320sm50059745ad.64.2026.12.14.09.47.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:47:29 -0800 (PST)
-Message-ID: <776c17ab04c306fa22115c825b280b571da9820e.camel@gmail.com>
-Subject: Re: [REGRESSION] bpf: SCEV loop widening rejects packet access
- through pkt_ptr + loop counter
-From: Eduard Zingerman <eddyz87@gmail.com>
-To: =?ISO-8859-1?Q?Aur=E9lien?= Deroide <aurelien.deroide@exoscale.ch>, 
-	bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>
-Cc: regressions@lists.linux.dev, Daniel Borkmann <daniel@iogearbox.net>, 
- Andrii Nakryiko <andrii@kernel.org>
-Date: Mon, 14 Dec 2026 10:47:27 -0700
-In-Reply-To: <20261214100104.4015511-1-aurelien.deroide@exoscale.ch>
-References: <20261214100104.4015511-1-aurelien.deroide@exoscale.ch>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+        bh=QHWBF+XpGYdKAuvQxrKHygkgNTHqsiwf+y0hY6l2+R8=;
+        b=AkP2/hZjf/DuJ8hrmfUBGmZnbzHZy527P1EZ5vU6ibpjYw32JYZwujh8X3x4LnWEnl
+         8zzi0nNjmw+h0Kk2nT4n7iODPFS9r2T3nte/gmkKeKjaBN7au6HE4hfGtgSEpq6BUHks
+         0ogX1+Ks9lHNYqzHvMHFHEhaC4o95Uc+lJY2Z2pSfAde04EpR/sIe2XC152dcn895QJ9
+         Hr0k/9ZhoSczc26Dy4EPuYNuuWQugW/dF6yvOGd/jcpcCqvhhDnCq+xBlBElYHqi0NjT
+         durGkL3X2B85o8Eu+/D7dz555KnSqsRSLdZqUUhF6uL1/81sZtUWvuONIKTfBJTmMeTv
+         2+9Q==
+X-Forwarded-Encrypted: i=1; AL+hErHiNLygYyixNmq5Df0zqfi8P71aCGuXw2qVEdzXbgcF8v2rhMtETz0Qq6CRXVfEDPt7Y/U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8MyvjxpVF5BgqAEABgmvWwyG5kGR2QZyamKuLyJ5gOZ/+VE9p
+	T0tjPKl+O8V0AHLF1WvwQqcGN1EBdLD+BJo4Vy+KG/XcCNiVFx8r4ZOJ4pc+MHV+9FLYHo+r4zF
+	FR5r6ZNnScBMYomvuNvaTZ0r8KOPC/5Q=
+X-Gm-Gg: AZFdTZe1tibiF0ePTEdRb/XJcMdH+A9RL9TMziP/vwxTuVxFhqjCy8jg30QeCbRTPXn
+	v7MNRfRrZ+/010VcyGE8dHeJ0qwiIh6prs0Mdji5rULmWWcWpn/sWoOvrSI6CSySW9QndBII3iZ
+	7CthW0vlUrifoLsa/sbMJVrHFRbLjipTktC5KEqA3KPnOV4TqL9DQ4G9x26PjT4j3CtCOBIf6Iz
+	jZNoCM708IJ3fGhbJy+hN8zGDnpvwLJQeSx3G/VafGHrmCLW40YxJvnE4o2gvtxjjLRjrtCiTKH
+	Hrp0Y//mIJ/y3iSYDrBty3i42DsP5UthdkEfwbRi1XkVMC0cacqL/Zowi5899x0d5sKJGg4Vy/M
+	sPqMU3sGob+skfeb7WHUXV2CauWhJYCn0SXaI1PYY9PqDBuicEuJLvWHk/KY=
+X-Received: by 2002:a05:690c:a20e:10b0:8b0:b1dd:c096 with SMTP id
+ 00721157ae682-8b77761b3f3mr15172967b3.45.1797271481072; Mon, 14 Dec 2026
+ 10:04:41 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,80 +104,200 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261207162225.83915-1-a.s.protopopov@gmail.com>
+ <20261207162225.83915-2-a.s.protopopov@gmail.com> <CAEf4BzYbRSDBWTWbyYA5z47fJHpq-gGbSnvd8v6igi1Tn3ruCQ@mail.gmail.com>
+ <CAGn_itywDOF=Tvfjg_5sb7JkmFPgpRtbrUaW1ShJZDqO5g_EuA@mail.gmail.com>
+ <CAEf4Bzb9fxHw5r+Kb+zwnfQscs=vOAERaEgk91E_+C4dHNJ8_Q@mail.gmail.com>
+ <CAGn_itwA2Z3uVMB3Trq_64mJeuxZ0sHdKUkegLmiAmdPh5X1nw@mail.gmail.com>
+ <CAEf4Bzae_Gu2FdJ0c9ExPN_Ef-D3Vp7aeaGJd_KPeQ06SrGtXA@mail.gmail.com>
+ <axp3GQQnzpJ4FOcK@krava> <CAGn_ityMVyePDcazRaFctjCtA-X2pWwqOhq1AVk4KGu_UuVnKA@mail.gmail.com>
+ <CAEf4BzbsqhL2Mz5v+hWuyZpQCPSd03+hARfPH+F8BxoN9qtpYQ@mail.gmail.com> <CAGn_itxUzjnja5WwrJRNs_-G2DqeENcvm0Vu=FU2yC9GzJuruA@mail.gmail.com>
+In-Reply-To: <CAGn_itxUzjnja5WwrJRNs_-G2DqeENcvm0Vu=FU2yC9GzJuruA@mail.gmail.com>
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+Date: Mon, 14 Dec 2026 19:04:29 +0100
+X-Gm-Features: Aa3M54r_9Mvk9OArd4MiKZTPavO2HZRKY-gOfcitDnoNvq696x98XM_5isoGCJg
+Message-ID: <CAGn_ity5LgzvbDz3bNB0OJoF7Wn-HKpxvUjSdcVqHSDMKGyqOA@mail.gmail.com>
+Subject: Re: [PATCH v3 bpf-next 1/5] bpf: Use the prototype of a module
+ function for a vmlinux ID
+To: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Cc: Jiri Olsa <olsajiri@gmail.com>, bpf@vger.kernel.org, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, 
+	Viktor Malik <vmalik@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 2026-12-14 at 11:00 +0100, Aur=C3=A9lien Deroide wrote:
-> Hi,
->=20
-> Since v7.4-rc1 the verifier rejects XDP programs that v7.3 accepts. This
-> happens when a loop adds its counter to a packet pointer that was
-> checked against data_end before the loop. This is the shape of the
-> memcpy()/memset()/memmove() loops that aya-ebpf provides for Rust BPF
-> programs, so copies within a packet using these fail to load:
->=20
->   invalid access to packet, off=3D70 size=3D1, R4(id=3D1,off=3D70,r=3D0)
->   R4 min value is outside of the allowed memory range
->=20
-> We hit this in CI, where we load an XDP program written in Rust with
-> aya, as root, on upstream kernels. The program loads on v7.3, and
-> is rejected from v7.4-rc1 to v7.4-rc6. The program also loads correctly
-> on bpf-next.
->=20
-> Minimal reproducer
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> This is the loop of aya-ebpf's memcpy(), 'for i in 0..n { *dest.add(i)
-> =3D *src.add(i) }', for a 6-byte copy from pkt+70 to pkt+0:
->=20
->   0: r2 =3D *(u32 *)(r1 + 0)       ; xdp->data
->   1: r3 =3D *(u32 *)(r1 + 4)       ; xdp->data_end
->   2: r4 =3D r2
->   3: r4 +=3D 76
->   4: if r4 > r3 goto 16          ; 76 bytes are in the packet
->   5: r1 =3D r2                     ; dst =3D pkt + 0
->   6: r2 +=3D 70                    ; src =3D pkt + 70
->   7: r3 =3D 0                      ; i =3D 0
->   8: r4 =3D r2                     ; loop head
->   9: r4 +=3D r3                    ; src + i
->  10: r5 =3D *(u8 *)(r4 + 0)        ; reads pkt[70..75]
->  11: r4 =3D r1
->  12: r4 +=3D r3                    ; dst + i
->  13: *(u8 *)(r4 + 0) =3D r5        ; writes pkt[0..5]
->  14: r3 +=3D 1
->  15: if r3 < 6 goto 8
->  16: r0 =3D 0
->  17: exit
->=20
-> Every access is within the 76 bytes checked at insn 4. The same
-> program is below as a selftest for verifier_scev.c.
->=20
-> As a control program, the same 6-byte copy written with incrementing
-> pointers instead of a counter added to them still loads on v7.4-rc6.
-> Insns 0-7 are the same as above, except that insn 4 jumps to the end of
-> this shorter program:
->=20
->   8: r5 =3D *(u8 *)(r2 + 0)        ; loop head
->   9: *(u8 *)(r1 + 0) =3D r5
->  10: r2 +=3D 1                     ; src++
->  11: r1 +=3D 1                     ; dst++
->  12: r3 +=3D 1
->  13: if r3 < 6 goto 8
->=20
-> This loop is widened too, but the widened registers are the packet
-> pointers themselves, and they keep their range. With log_level 2:
->=20
->   loop header at 8, widening r2 to 70..75 step 1
->   8: ... R2=3Dpkt(id=3D2,r=3D76,smin=3Dumin=3Dsmin32=3Dumin32=3D70,smax=
-=3Dumax=3Dsmax32=3Dumax32=3D75,...)
->=20
-> r2 has the same offsets 70..75 as r4 at insn 10 of the reproducer, with
-> r=3D76 instead of r=3D0. What breaks is a widened scalar added to a packe=
-t
-> pointer that does not change in the loop.
+On Fri, Dec 11, 2026 at 9:26=E2=80=AFPM Anton Protopopov
+<a.s.protopopov@gmail.com> wrote:
+>
+> On Fri, Dec 11, 2026 at 7:27=E2=80=AFPM Andrii Nakryiko
+> <andrii.nakryiko@gmail.com> wrote:
+> >
+> > On Thu, Dec 10, 2026 at 5:10=E2=80=AFAM Anton Protopopov
+> > <a.s.protopopov@gmail.com> wrote:
+> > >
+> > > On Thu, Dec 10, 2026 at 10:55=E2=80=AFAM Jiri Olsa <olsajiri@gmail.co=
+m> wrote:
+> > > >
+> > > > On Wed, Dec 09, 2026 at 04:47:20PM -0800, Andrii Nakryiko wrote:
+> > > > > On Wed, Dec 9, 2026 at 12:44=E2=80=AFPM Anton Protopopov
+> > > > > <a.s.protopopov@gmail.com> wrote:
+> > > > > >
+> > > > > > On Wed, Dec 9, 2026 at 7:45=E2=80=AFPM Andrii Nakryiko
+> > > > > > <andrii.nakryiko@gmail.com> wrote:
+> > > > > > >
+> > > > > > > On Mon, Dec 7, 2026 at 11:56=E2=80=AFPM Anton Protopopov
+> > > > > > > <a.s.protopopov@gmail.com> wrote:
+> > > > > > > >
+> > > > > > > > On Tue, Dec 8, 2026 at 12:20=E2=80=AFAM Andrii Nakryiko
+> > > > > > > > <andrii.nakryiko@gmail.com> wrote:
+> > > > > > > > >
+> > > > > > > > > On Mon, Dec 7, 2026 at 8:10=E2=80=AFAM Anton Protopopov
+> > > > > > > > > <a.s.protopopov@gmail.com> wrote:
+> > > > > > > > > >
+> > > > > > > > > > A program can be loaded with the BTF of a module and th=
+e ID of a
+> > > > > > > > > > vmlinux function. It then attaches to the function of t=
+he same name
+> > > > > > > > > > in the module, but with the prototype of the vmlinux on=
+e. When the
+> > > > > > > > > > two prototypes differ the program reads the arguments a=
+s wrong
+> > > > > > > > > > types. And if the module function takes more arguments =
+the
+> > > > > > > > > > trampoline doesn't save them, so the BPF programs can c=
+lobber them.
+> > > > > > > > > > libbpf passes such an ID for "mod:func" when vmlinux ha=
+s a function
+> > > > > > > > > > of that name.
+> > > > > > > > >
+> > > > > > > > > I'm sorry if I'm being slow, but I'm trying to understand=
+ why we do
+> > > > > > > > > this workaround in the kernel if it should be userspace s=
+pecifying
+> > > > > > > > > correct target type? I get the situations with dedup reus=
+ing FUNC type
+> > > > > > > > > from vmlinux BTF, if their protos really match. In that c=
+ase we should
+> > > > > > > > > get module BTF FD + vmlinux type ID, it's still correct, =
+right?
+> > > > > > > >
+> > > > > > > > Right. That case doesn't change. The module has no FUNC of =
+that name,
+> > > > > > > > so the vmlinux ID stays.
+> > > > > > > >
+> > > > > > > > > And if user erroneously specified module BTF FD + vmlinux=
+ BTF ID
+> > > > > > > > > *while* module's FUNC is unique and actually is in module=
+ BTF itself,
+> > > > > > > > > isn't that an error? Why are we trying to fix it up for u=
+ser?
+> > > > > > > >
+> > > > > > > > It is an error, and v1 and v2 refused it. But libbpf itself=
+ makes this
+> > > > > > > > pair for "mod:func" since 8f8a024272f3, because its lookup =
+searches
+> > > > > > > > the types of vmlinux first. So every binary with a libbpf f=
+rom the
+> > > > > > > > last years passes the vmlinux ID when vmlinux has a functio=
+n of that
+> > > > > > > > name.
+> > > > > > >
+> > > > > > > We pretty much always had an assumption that updating libbpf =
+to the
+> > > > > > > latest non-buggy version is what people will/should do, so wh=
+atever
+> > > > > > > libbpf bugs there are we'd just fix them in libbpf and not tr=
+y to work
+> > > > > > > around in the kernel. I still think it's a sensible approach.
+> > > > > >
+> > > > > > Yes, but any loader (not only libbpf) can pass a vmlinux ID wit=
+h the
+> > > > > > BTF of a module, and then the kernel attaches a program with a
+> > > > > > prototype which doesn't match the function. So the kernel has t=
+o
+> > > > > > refuse the pair or fix it in any case.
+> > > > >
+> > > > > yeah, I'm in the refuse camp, if that wasn't clear...
+> > > >
+> > > > so only users that attach with "mod:func" to a module function whic=
+h
+> > > > has a vmlinux function of the same name would break, right? and onl=
+y
+> > > > when the module has its own FUNC for it, the deduped ones keep work=
+ing..
+> > > > are there many of those?
+> > > >
+> > > > maybe we could ease it up and check the prototype of the vmlinux fu=
+nc
+> > > > ID against the module one first, instead of just refusing it, so:
+> > > >
+> > > >   - accept if the module has no FUNC of its own of that name
+> > > >   - accept if the module has its own FUNC and its prototype is the
+> > > >     same as the vmlinux one apart from parameter names.. either ID
+> > > >     then gives the same verifier types and the same trampoline
+> > > >   - refuse otherwise
+> > > >
+> > > >
+> > > > fwiw it seems like refusing wouldn't break cilium/ebpf because it
+> > > > never passes a vmlinux id together with module BTF
+> > > >
+> > > > iiuc it looks the function up in vmlinux BTF first and if it's ther=
+e,
+> > > > it loads the program against vmlinux, with no module BTF fd.. modul=
+es
+> > > > are searched only when vmlinux has no function of that name, and th=
+en
+> > > > it passes the module BTF fd with the module's own ID
+> > > >
+> > > > the downside is it can't attach to a module function that has the s=
+ame
+> > > > name as a vmlinux one, but that's a separate problem
+> > >
+> > > Is this safe to assume that everyone is agree that pahole/libbpf need=
+s
+> > > to be patched to not dedup module functions against vmlinux? Then the
+> > > decision becomes "(foo, foo_id) can be attached iff they belong to th=
+e
+> > > same object". If yes, then I can first do this, wait until it settles=
+,
+> > > then respin this series with more restrictions and without
+> > > transformation.
+> >
+> > It would be good to quickly prototype this and see what does it take
+> > in terms of API changes throughout libbpf (dedup API) and pahole, and
+> > how many modules and functions are we talking about. I presume not
+> > that much, but having some data points to go off of would be a better
+> > conversation starter...
+>
+> I will do this next week. I haven't actually looked at how many
+> functions are deduplicated... What I recall is that for my build there
+> were 6 or 7 functions which had different prototypes with same names
+> (and 2 or 3 of them were different only by parameter name).
 
-Bacporting [1] to the `bpf` branch helps.
-Alexei, how would you like to handle this?
+On arm64 (defconfig + selftests configs), 4453 of 168871 module
+functions (2.6%) in 1721 modules are merged into vmlinux FUNCs.
+Namely,
 
-[1] 45d59681f3cc ("bpf: Keep the range of a packet pointer when a number >=
-=3D 0 is added")
-    https://patch.msgid.link/20261103234104.208239-2-alexei.starovoitov@gma=
-il.com
+  * 991 modules have at least one, usually a handful (most: btrfs 57,
+mlx5_core 56, msm 41, bridge 39)
+
+  * 281 distinct names: ~200 header inlines (_kzalloc_noprof,
+clk_prepare_enable, refcount_inc), ~60 unrelated functions which share
+a name (name_show, xts_encrypt, rockchip_pcie_probe)
+
+Keeping them in the module costs ~53 KB over all modules.
+
+Good things we get from this (besides proper "namespacing"):
+
+  * Merged module functions become fmod_ret targets, each copy keeps
+its own tags.
+
+  * A module's BTF lists all of its functions.
+
+> >
+> > >
+> > > > jirka
