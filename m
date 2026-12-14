@@ -1,125 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264825;
-	b=QMiEFOmE2a2EE2TiPuQXLH4oXrN3lRswGldHseCjaB5N59/YQvkIJTv0IPpkBGjmp7Ot
-	 ZfUXzr71ujYWgrVSNOb/MFwr+Z0+QaPytwiIbauXiv4cDt4DQlnKxmsQufmh0/BCX7gmf
-	 chgvBxru2tpD1vuDjdChUzE03QISTYCDlRtcfdFYiXI1enBoCjBFExCMnyC71HFJkuT3e
-	 K4cXXlMOAMTBFTdc9v+LTnMTrSxyef9oqfMn6MY7Kq1VJl38hL48uLOCymQvbRKI0rUQz
-	 8/NolVOYXgcUtSTcftw2hmrzW4/dztTS+w0YXr3zFTlqSD9S2xBolBRGIkGhCZCCDJw==
+	t=1797264916;
+	b=JwUbVOiqOAHDDPBrAXVuNriyXH6+uA8z5/Ou/1+AN3smQTeL9y3DxmzDkvKNslxdzGE7
+	 G5e7VEdU1yZ9gHrSEmTqF3hJ+H53WVG3z+xI/ZLTP8Wlw5LWOwAZdjVDxx7j5nPpbGz0k
+	 2pwuBuzMj7YYSrY5wJfaU4QND3WQ5IuuWIvDQ7QmsFQnbR8Frqb8ALFkHl7cEpXqSNeHQ
+	 X8S9SZWpMPtaM7VRM6oiKyY0ccgRtsNiINvq7YfUQsAFcANUDNgUqL/fBC1uyxQQq8kAN
+	 W5LPeULK7yuKJ3M5ipXd0BsKGnFzgq++qUTaSLvIoryw1rdaC4mPIJ04X43fABBeTwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264825;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=i/a5g4270r9Kl0ebwV6qWUADR+B8Y5ltQorLul0PQ/I=;
-	b=qJwnhEvIpczDUvmWg003YVkTFm+6r3dcX/FO65pt5uJOfo2AY+Xq9p22lMbNrboVzz90
-	 j33UQxem+c8Dq1SKk+OcdW+OJYlt+p6GEDZWV3a0VUqxn0HX//K4Rv5ITy587vUIuy64R
-	 Oyr2gDXHQuDyANJ/XTbr7CM/YjliriULtcrLcl+9aU5X1GAHOCZDch/qNEPND83MGHHlG
-	 8shqQGIaClVAcYyzVlZZNopAfY03J5+FbfKqTc+MLcHUuO/sE0tYiSPlCTxxvIza/v10y
-	 V568+YAI15dROZGAfQDtkD5BHqHowubfQaS7B+CSMH1et/fGSR7qy44KXCqATfBTkhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264916;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
+	b=LTcBl/81RoFw289HqYqvD7F2uKMZRfQSTUXrC4ojtwOUGX2eHuRYKiNlrNDoOZ8/oBrY
+	 uK5HfvtSXQTF3ODFTslxmO6mbETrSbkZIQEf0qJcXf38EFXpgOKIV1jLgNbYAFsKiyXEZ
+	 ecXQqzrnTvkQ26YJ+iilDeYaJmuFfPVVEbzT3fltTVaD11Apm5KhzmbZPy1swcEli7IMG
+	 tiOF387Y6qDQ1gXsbruSVw8K363PF5ZAFIyBP0lJHzBZLYflexS4cbKVgTaaA7Jd6Jorr
+	 zm7/OgfB43fD5qFwHDZiuKww5LCk9KIqOdmogNGo1X0xPxGdWBj2se4J1QXG27BFe7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vLBoQNX2;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNvybTrA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12789606A329
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 16:13:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12789606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86A2606A32C;
+	Mon, 14 Dec 2026 16:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vLBoQNX2
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387609bc451so173386eec.1
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 08:13:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797264824; x=1797869624; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i/a5g4270r9Kl0ebwV6qWUADR+B8Y5ltQorLul0PQ/I=;
-        b=vLBoQNX2uThFYtSpwWISLEcTbTYNJd4uOx70hPGHSPCkkr+jI9kYObFQAAOxfKMpnT
-         IxVsgqy3inX0zA4EMqdz7puAN9PVcJCYGYd5ZzsAlfF3mc1CoheCjpKDGrUn8LHoQqZ+
-         K/mHMK7wzVXeFnHH5+9Fs0Be4L0tHRvktJrEYJ92ASrOiBYvZ8nzRnfe0Sy9gVYSuPOG
-         300LusSAgtXcWMmn9jG989nTI6QlI8Dirs7ZNMl3dhgb374VYg+sA2pnTbEDHzUUz51P
-         MI1bzVtDp7eZVn0wTSryDRQAN1Ho1D1GF70yZA7nYgZ7TaRaFVYdnePyw46tOfIHWK7W
-         LP+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797264824; x=1797869624;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i/a5g4270r9Kl0ebwV6qWUADR+B8Y5ltQorLul0PQ/I=;
-        b=TXHlWe7YrpDVV9qTAuEjb4i1yzRN1VAcwv5TA8QJry5Vk/3d4G+y/xsWFAbYXD4qKO
-         xYZSqHB0hQIGY+8TR0WgG+eHB1qbaog8uU+pjbF08p7ICJnJYqWRtyUJnSJsMgtlwZ4L
-         BoUn4CWRNF/BvoHD/W+aJFkWUiDc0949LHGfa6wDe95/fh+2HnGCPMTuNQBSPZv6drrG
-         26KHBzV/Qyi6laGBLs74aasDgun9tNtZjBfs6mWcbo2igOb28Isux78wiTa2SqFiKX2G
-         Ebz/XMRB2Wba9CB8Uq3dlgAAIttpU6uTRM+mzy9/pPSDq61s3ab7hFWlr1/rL1mFkxes
-         oudg==
-X-Forwarded-Encrypted: i=1; AL+hErHVKzY3MADRO4gpeWVxQxVuQTocvpDDh0AILjoHHxEbrKc9bprajbWs73w/ZbjlqsfoQ2Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzF072wek8uATFI4RxK5C3Pc3mFMLN519FRQmga1H2JR5iPGa8
-	nCJTF+IK2Vb5RnkZuqKESUjy+faMk/StflZKLkg89f9AqKnSOMVWwJzN
-X-Gm-Gg: AZFdTZeUZ0qWLc2gzBBM1RZGjKjgXgsn0l8EGsC+N7AgPvnaHpMU6VVKmar8/37PAAi
-	F3616lQVS/sKZcTayAmGi1rKHqL13O4bYpKYpUg/gZuNFkHl2xSb0dXZox8Y2OpXyv17iop9aV+
-	w82Zv0mCtovsOKk5kOe9XZVF1tPGM0r5Yo3KXLysfHcpxFyLVYrPTUqPFw3ktF+Vufj6Pn9Q3Ht
-	6Y1SNc3WIzDE7tQE+P/YTqk/Y8rqz62LU20c6UEQ/fynaLVFZL7/X8O/f/n6QO+nZpKMYrS++NN
-	2lWJjZ4AHTKGesVV1YenITILxoz9eFpV2PaJtekYcR5PqqaKKs1JkEEnEye9xnqBcOPnL3Svlk8
-	9APbsdmKPUH5NVpozX8AUzn32fKXJJhN3ryM3IIJxu0Kt5EXNy3qytPynaAAmvKLp3rAdfq2cKp
-	IwIatojTJxs/csyG6CnJYNxCqvbKtmKKJ24DMEEJ36bxC8Hl/GBYN4Q2MrK3nTbKzPDg1J/d2CP
-	ZwzXMt/9hCvFYO1KHg/1LJv7vWrGwOU1llbXCLCIe5PqTWa9XWpQdM8mXP3ZqBmFzgf3foFxq18
-	RDZdpjGk/6tEQCsIYjeSVRapEYiXVRsnI/d7qlUNwOo6k8daTTSA52CPRR9aVV+yD8Q=
-X-Received: by 2002:a05:7301:1c0f:b0:386:a75c:4a78 with SMTP id 5a478bee46e88-38a372fcbc8mr371432eec.15.1797264823901;
-        Mon, 14 Dec 2026 08:13:43 -0800 (PST)
-Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76aad68sm25985135eec.12.2026.12.14.08.13.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 08:13:43 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	Jiri Benc <jbenc@redhat.com>,
-	Edward Cree <ecree@solarflare.com>,
-	Edward Cree <ecree.xilinx@gmail.com>,
-	Jesse Gross <jesse@kernel.org>,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	David Lebrun <david.lebrun@uclouvain.be>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Nick Hudson <nhudson@akamai.com>,
-	Max Tottenham <mtottenh@akamai.com>,
-	Anna Glasgall <aglasgal@akamai.com>,
-	Mathieu Xhonneux <m.xhonneux@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: [PATCH net v3 5/5] bpf: clear encapsulation metadata after decapsulation
-Date: Tue, 15 Dec 2026 01:13:02 +0900
-Message-ID: <3e51e024c5bf5dd4846b440df46011e0c166326c.1797260836.git.kyuwoncho18@gmail.com>
-In-Reply-To: <cover.1797260836.git.kyuwoncho18@gmail.com>
-References: <cover.1797260836.git.kyuwoncho18@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNvybTrA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28BF21F00936;
+	Mon, 14 Dec 2026 16:15:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797264916;
+	bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gNvybTrAX01Ju9kPxZMwoA/DV+DrGM+bp2vgSn8xC8O0fJkXetOmI55YLPrwzuU9C
+	 UStqzh/IN8V5/ykE5MZROFJACnADkPDRG9TmM1aOvyrDcz/4FBKI6L4SU+zd8zThFd
+	 uS4YUb2GX8F5vtdnacnJYx0KJks4xLRUdptmhR809Ln2dd71iwyu+7ImxPkG/qrl0X
+	 i+HCjR3rvNDWo1Tw2VHeHOoTAi62r0HZbvMLClCWL+MFXgOrKsIWq4/ktKmzsPSRrD
+	 8xThKcpCo+uYhIeYlA6Ye/ji+ohapsqvAJ2ZaOvjVDu8C8cuf6VFX9/XbVE8UlcTYl
+	 /954Dt45OXnbA==
+Subject:
+ Re: [PATCH net v8 1/6] igb: don't wait for RTNL when runtime suspending
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
+ kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
+ joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
+ netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 14 Dec 2026 16:15:14 +0000
+Message-ID: <179726491466.3136.1758559415457845252@kernel.org>
+In-Reply-To: <20261210153450.1913294-2-antonio@mandelbit.com>
+References: <20261210153450.1913294-2-antonio@mandelbit.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -129,66 +69,133 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-BPF skb room decapsulation clears skb->encapsulation after removing the
-tunnel layer named by the BPF_F_ADJ_ROOM_DECAP_L4_* or _IPXIP* flags,
-but leaves the inner protocol and checksum metadata behind.  The End.DT6
-action likewise clears only the bit after pulling the outer IPv6 and SRH
-headers.  Use skb_clear_encap() in both places.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-A non-GSO packet can also carry an inner header record while
-skb->encapsulation is clear, left by an earlier tunnel transmit.  A
-shrink without those decap flags, with only BPF_F_ADJ_ROOM_DECAP_L3_* or
-with none, never touches it.  After two such removals on nested IPIP,
-inner_network_header precedes skb->data; an MPLS push then keeps the
-stale offset and OVS fragmentation uses it as a negative length.  Such a
-record is not used by GSO or checksum offload while skb->encapsulation
-is clear, so drop it on every shrink of a packet without active
-encapsulation; adjust_room cannot tell which layer an unflagged shrink
-removed.
+Low priority / nit picks for your consideration:
 
-Fixes: ec20dee2f2c4 ("bpf: Clear decap state on skb_adjust_room shrink path")
-Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179680550482.3148.3977482052125443948@kernel.org/
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
----
- net/core/filter.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+- [Low] igb: igb_rpm_retry_task() can wake an already runtime-suspended
+  device
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 4e1e1b71049c..8faca16950f8 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -3789,7 +3789,7 @@ static void bpf_skb_clear_encap(struct sk_buff *skb, u32 off)
- 	thoff = max(skb->inner_transport_header, skb->transport_header) -
- 		skb_headroom(skb);
- 	skb_set_transport_header(skb, max_t(int, thoff, off));
--	skb->encapsulation = 0;
-+	skb_clear_encap(skb);
- }
- 
- static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
-@@ -3826,6 +3826,9 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
- 	if (unlikely(ret < 0))
- 		return ret;
- 
-+	if (!skb->encapsulation)
-+		skb_clear_encap(skb);
-+
- 	if (decap) {
- 		/* Match skb->protocol to new outer l3 protocol */
- 		if (flags & BPF_F_ADJ_ROOM_DECAP_L3_IPV6)
-@@ -7177,7 +7180,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
- 		skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
- 		skb_reset_network_header(skb);
- 		skb_reset_transport_header(skb);
--		skb->encapsulation = 0;
-+		skb_clear_encap(skb);
- 
- 		bpf_compute_data_pointers(skb);
- 		bpf_update_srh_state(skb);
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but igc (the
+  driver derived from igb) has the same runtime-suspend/RTNL ABBA…
+
+--
+
+igb: don't wait for RTNL when runtime suspending
+
+When runtime suspending, __igb_shutdown() now uses rtnl_trylock() instead
+of rtnl_lock(). If RTNL is already held, it returns -EBUSY and schedules
+a work item that resumes and releases the device so a new suspend is
+attempted. This avoids a deadlock between an RTNL holder waiting for an
+in-progress suspend and the suspend waiting for RTNL.
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 131df3e09ba14..2fb9615d3bab3 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+
+[ ... ]
+
+> @@ -9500,7 +9503,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+>  	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
+>  	bool wake;
+>  
+> -	rtnl_lock();
+> +	/* The PM core marks the device as suspending before a runtime
+> +	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
+> +	 * waits for the suspend to end: waiting for RTNL here would deadlock.
+> +	 * Only try to take it: -EBUSY keeps the device active, and
+> +	 * igb_rpm_retry_task() schedules a new suspend.
+> +	 */
+> +	if (!runtime) {
+> +		rtnl_lock();
+> +	} else if (!rtnl_trylock()) {
+> +		schedule_work(&adapter->rpm_retry_task);
+> +		return -EBUSY;
+> +	}
+
+[Severity: Low]
+Can igb_rpm_retry_task() end up waking a device that has already been
+runtime suspended again?
+
+When rtnl_trylock() fails, __igb_shutdown() queues rpm_retry_task with
+schedule_work() and returns -EBUSY, and rpm_suspend() puts the device
+back to RPM_ACTIVE. If the RTNL holder is one of the paths that took a
+runtime PM reference (ethtool, igb_open(), igb_close()), its
+pm_runtime_put() runs igb_runtime_idle(). That arms a new suspend
+via pm_schedule_suspend() 5 seconds later. The new suspend runs from
+pm_wq, independently of the system workqueue the retry was queued on.
+
+If the retry work is delayed past that point, the second suspend can
+already be in RPM_SUSPENDING or RPM_SUSPENDED by the time
+igb_rpm_retry_task() runs. pm_runtime_get_sync() then waits for the
+suspend to complete and calls igb_runtime_resume() ->
+__igb_resume(dev, true). That brings the PCI device back to D0,
+reallocates the interrupt scheme and rings and resets the hardware,
+only for pm_runtime_put() to schedule yet another suspend. The resume
+also runs without RTNL, so it reopens the existing RTNL-less
+__igb_resume() window for no reason.
+
+The timing is unlikely, and the end result is only a spurious
+wake/suspend cycle. Still, the retry seems to only need to kick the
+idle check while the device is still active. Would something like
+pm_runtime_barrier() followed by pm_request_idle() work here?
+pm_request_idle() only queues an idle request when the device is
+RPM_ACTIVE, so it would never resume an already suspended device.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does igc have the same
+runtime suspend vs RTNL deadlock? Nothing in this series touches
+drivers/net/ethernet/intel/igc/.
+
+igc_runtime_suspend() calls __igc_shutdown(pdev, NULL, 1), which takes
+RTNL unconditionally while the PM core has the device marked
+RPM_SUSPENDING:
+
+drivers/net/ethernet/intel/igc/igc_main.c:__igc_shutdown() {
+    ...
+	rtnl_lock();
+	netif_device_detach(netdev);
+    ...
+}
+
+Meanwhile, RTNL holders can resume the device synchronously. One example
+is dev_ethtool()->__dev_ethtool():
+
+	if (dev->dev.parent)
+		pm_runtime_get_sync(dev->dev.parent);
+
+Another is __igc_open() with resuming == false:
+
+	if (!resuming)
+		pm_runtime_get_sync(&pdev->dev);
+
+__igc_close() does the same when suspending is false, and
+ethnl_ops_begin() follows the same pattern for ethtool netlink.
+
+Because the status is RPM_SUSPENDING, rpm_resume() waits for the suspend
+to finish, and igc_runtime_suspend() waits for RTNL. Wouldn't both
+threads hang with RTNL held, as in igb before this patch?
+
+The suspend is scheduled via pm_schedule_suspend() from
+igc_runtime_idle() and from the watchdog when the link is down and
+runtime PM is enabled. Local users can issue the ethtool queries.
+
+igc already has the matching resume-side handling, since __igc_resume()
+only takes RTNL when !rpm. That suggests igc shares this history with igb.
+
+Should igc get the same rtnl_trylock() handling? If not, could the commit
+message say whether igc is affected?
+
+>  	netif_device_detach(netdev);
+>  
+>  	if (netif_running(netdev))
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210153450.1913294-1-antonio%40mandelbit.com
