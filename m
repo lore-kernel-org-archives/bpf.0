@@ -1,99 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797256616;
-	b=xHFSTjQfraq5lsnFIQ9gcgXWTrUpXuwvpgeMAIL5FmH92oJvfa3PHYa7BP2lfv7hL/Ak
-	 wx/r60v66XWU/JaISxvvHtt5M2hhKyQaKfJcuyGgXGCJjVmjDNhOH5XH/3/HCOkOPvWnQ
-	 uJTg4C3cXxLmhwNSCDpsnLbBQkiNxaxoFNKq4nfMl9Tz20cAohBIlp/vipI/RgPb58hP/
-	 gd8m1T4IkQMsrDoSuszlBjTU416gOU9ySUwvjhyINJ6E1uswE8QXVuYwDsxXhuZwTrxuw
-	 CF1lLFbD+Djcug7AW82WcdXP8Ba1Fr5Bze1Q9pJ9t67dXosL+J1qRbKj6k4+o3PB68Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256616;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5Y7PyBhggVPO2NeryDnuosH8Q2beksi1uFJZAXXNRM4=;
-	b=IKQ0AKaQvNvUzipYDQ5cEovgqjW2EpYphV49KiRc1vw/V1V1js4vy0CrO3g656FNYY3M
-	 jSe/AIbKpjSzx4NAu1kPh+4gzNCZWcW2gl5KthZQlI1uZYYuHsT3LtANDAacN+ZZS+SWT
-	 1buhWAcN1vtazJduONEj8i94QeHi97YwwO81I1zbtFVNvX3+IaRWuWkGw5H+X3GdePxSl
-	 y2ykb19M61Z/oI0nwxZwdDhLPVarzFuyZq1/FrEPiPbtPI/ojnw3wKPdGejdR7/yWbQZo
-	 C/dJ+1KzQHOyvy7z1zFwTL8FWPiYZ5sUdW6If+TDVnLMsLnKv11HWv8wzIOtjLCQ2KA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lqw7UW8g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797257043;
+	b=ZHd9+yyEynoiRVfoyf2wq3Gjb1r5653DzU9gjf+oB3nW3VrJVupdWWxDc4DxUxgPK0S7
+	 +uJC+X9uPZ7bfbtCPP23hPYoWXVBjab/HeUvGTGWZredSLP0yxdorw4tZk3BTIeXR34CK
+	 j2Nbqhy246HwjQWw0F9iI09LVp40G6iu8YnrPVKlvBLYrCg5A4dsMEnIYnFXaaFlwe1cD
+	 aBkvqfWj0LsGa3Sw76xucFCahcygj3as/otNrCAtOrFHlPE4656kFv9QRetlB6kQlkuak
+	 +0/lzhOHBhLDBvMJZPK5feF6w399jgNTcI0we0+SmINNiU4hWA1E716S8+3mIfZlSgQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257043;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=E2ogpMpDghb5KN+DVB8cSKkG6jI4VR6CwexzzZkUVfs=;
+	b=BuTjnu+i4/VWY90Cwj2gQxa3xuK5quMe1DCNjrF3IKO+PSwI1HVsmjc8CnFMO9ybnIWH
+	 t2wZVNDGBu7JT7rUDh7cH0aBUJNwPP6wBjniYcwHzb9hAoWMcb0YVx76IG5x/mOxt0FIp
+	 0/UmYdF7+XGmKwaM7crz72FvWSeCpj2FX3+4lzCcKq9p85XtWY5jUWvqmekNdbTVuMqNg
+	 KlM2Fs0B077GmohDfDGjVK1fpa2u26bHuu1zugS14me/QsuOPZGHN6W1eyn2fsxrzrGkA
+	 Pp42/OYL3gl9fGbzbnAm7PoB5I/RLhWDUilEZmubuiiBD5szNw5EcY2yMlgOuaWZcQQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=tq3oupg8;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFC4606A329
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 13:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BFC4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0E9606A31D;
+	Mon, 14 Dec 2026 14:04:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF0E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lqw7UW8g
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b335eeb340so31645887b3.0
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 05:56:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797256615; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Jnov1fr43889yIiv/hbWdCB1r6iDuJrj5XJLmPN0viJ4dT9C+H3c50DaAOjmfl0moo
-         haaCUNZs+FcHMXiU/lq57cZ6Tsz3+2JU2WLVTZVKXGHj5xosy8F4HkPFuE3GQzbAfDOz
-         bjz4n8tO7AwPzrBzcAGEW3HmS3MU0BRHTZYAW+qURWovoQMX/p7DbQNJ7M95kk04SSuu
-         w4Fv6TpNeV7ohrKUytOHKzOf3E9JXDIQTHv0Zadh/y+oge6FO7qh8GeB7PVD8QUiE1RC
-         DPf5xFbNC4+LW9RCLzxaYEaOzBmmble2BLCKUU9UEgbPpbRujcuk/uOO5KbdHZJBLBzq
-         dPJw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5Y7PyBhggVPO2NeryDnuosH8Q2beksi1uFJZAXXNRM4=;
-        fh=R8BU2yF4CrhD2szyM+OdVFJqHyACMniUSKqaOjdXodo=;
-        b=BZ6u6sY/g7P3881rLsDeUty4yL5UIgQeb38t3uE1raGm4pF0i0D/evvaGAXqAhcP79
-         zKBxmiuI8nSfRCc5pMIRjecopmWagGuYm/1/4KL6ECwh1bWkZO31F8LOz73FewGXeMVQ
-         ni2xMAUeXq/PgjsSO8NrmvTEoCkAN0xP9jQ4Lj4q3TzVKx6XTwg+7eYLOoQcuJln8W+0
-         mTc3rGYKWTZcFll5ll72qftzFe/zFFxR8BrFD00n/OeL0GVGAk6eVCrvwMr4tx3QsABQ
-         MllOtaLu3bmfjGxDoXkg0irwr11puNsCFvEv4G6PseqxNIf1ugBUQUjjeaNjUKOlx6TO
-         txDA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797256615; x=1797861415; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5Y7PyBhggVPO2NeryDnuosH8Q2beksi1uFJZAXXNRM4=;
-        b=Lqw7UW8gJKhqSG38EXhnTMp6NPFbNt7y5paju6jl0tGZC9rCLrtne7tUOhu2PnIFgR
-         FjPK9l6Itj5mPQXQZsE+V2kB3KLVzb8Rv7DMgoSnz2QasTPYXLPlFa51c3W0w785RmV/
-         wv3vDjo/afauwSdwUq2yrg25PAVJoD0rLhE9/fW2piTkxMEGXUAZ072xhhSXVZdO/fz7
-         YcWWGOrHajpZHwDtjV/L6H44zx/rIeY8E2TTfxVwsF5aLg7WWdIM9b1eQ+y+2AVi1EB4
-         7hfX4YO66cw1PcoThsJotKJt1iwhNVB3dg4sIe4rGqorxdOQrfZgBmrxclJB60tqAqL8
-         7H0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797256615; x=1797861415;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5Y7PyBhggVPO2NeryDnuosH8Q2beksi1uFJZAXXNRM4=;
-        b=KNdQ1/b3Mj8Y0idgs5236XsETM+WEabBsHpGltL7En3WhWT4YVX54gVcp/ajVRAOVF
-         h0EjICXs/Wnug3rVhreeVOsROcD5iVXtKZxfDlaq23ZzbEk6fsPtUe4Ggxu3e7OQ2Cma
-         V01Z0Y26jjNThGWjccURU6i7lLyJWeSxYdoYqP+CDushDQkF4qiSd1MkXEzq78gk7iF0
-         L0p5I1FNuXJn3Ecp0DBLrmKIeBFsYZHDJAy/rwdF0alzCvWcetnWmVRMG+ldXiU4G6W1
-         aLKow5+3gFjByDXX9ZJRz8CxgV9OsG5BEIL3TDIzbYK2SV0KmylmIsladN8TqItFJhwL
-         /K9A==
-X-Gm-Message-State: AB4q+uGQtGf2AUG4StyL+iqnWMWDkfvXfYjt34jDZRCgqhJM06pH6Cyy
-	sDUXdaPWiQvZEisUqlvGlRrbKYyNEb+dpzdMvvq9Af5AbVOO5zDRHArw9dRxLEnehcllqRJxaP0
-	rBbYx8sqAgrgky+DgBoghbrcLVHeF7VI=
-X-Gm-Gg: AZFdTZdn8nkShXVz8MhenFBVarzKfoAwqlmgI5WJCEhUPcUtS3Szb7TscH1D1bR3FrO
-	UUvhPrhGv6HjJi/R5QlycfeStDSF9LV/BcAYfDRIXfXftq0z5weJTHTvPt9ye4gQ9V6PfT0yTQk
-	vgYgn+WaK4juSSy6iJvhrC8dCDXfoHIIM8hjH9ew0BmomhEVXzLZAxuCfmgpLmRLXwCqjHQbxAe
-	+DOwk4AgXPtLPbNC37Z8NxKjN6X1KaPj8BTj+e4Q95aQu9kOnsIG9bk7DzuW6bObKpaC9wZdiyo
-	zQuPs5E5AWhFeCjv6YdwTrSJa2hGZZe8XBDYgvAAVTz27ggV68jsc2ptK5NMK1Vc6Oy77c8lxTA
-	uQ7AljP0Za7B5AcKRpW2GkwB7OSrlFJho7FJRyaub6eDuZjYsqWHb36Qxs2o=
-X-Received: by 2002:a05:690c:4392:b0:8b3:4b5d:b27e with SMTP id
- 00721157ae682-8b7777afdcemr19011537b3.97.1797256615038; Mon, 14 Dec 2026
- 05:56:55 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=tq3oupg8
+Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id B5CC01C1D90;
+	Mon, 14 Dec 2026 14:03:52 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id 114B43C;
+	Mon, 14 Dec 2026 14:03:46 +0000 (UTC)
+Date: Mon, 14 Dec 2026 09:03:40 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>, ZHANG Zhengyi
+ <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>, David Laight
+ <david.laight.linux@gmail.com>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "x86@kernel.org" <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan
+ <shuah@kernel.org>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>, "linux-trace-kernel@vger.kernel.org"
+ <linux-trace-kernel@vger.kernel.org>, "bpf@vger.kernel.org"
+ <bpf@vger.kernel.org>, "linux-kselftest@vger.kernel.org"
+ <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
+Message-ID: <20261214090340.10fe8f2a@gandalf.local.home>
+In-Reply-To: <ax70Xfpy41pA5Iom@redhat.com>
+References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+	<20261213102315.73cf36b3@pumpkin>
+	<OS7P286MB7762220945023E9A2207F47D98512@OS7P286MB7762.JPNP286.PROD.OUTLOOK.COM>
+	<undine-1797178572571097212-cb9a69d0d3916ce4@undined.local>
+	<ax70Xfpy41pA5Iom@redhat.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,114 +78,33 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213223126.3689016-1-alexei.starovoitov@gmail.com> <20261213223126.3689016-19-alexei.starovoitov@gmail.com>
-In-Reply-To: <20261213223126.3689016-19-alexei.starovoitov@gmail.com>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Mon, 14 Dec 2026 14:56:43 +0100
-X-Gm-Features: Aa3M54phvVGlAoPezDT7MyhvgK1iMGSclkOEH0NjaidkGGEg7tfJxVEPf5iiIO0
-Message-ID: <CAGn_itx3wZ_37WihCPy0vO=LDyw-DNSp7LdsiXFymx0ax-90ug@mail.gmail.com>
-Subject: Re: [PATCH bpf-next 18/22] resolve_btfids: Prefer generic errnos
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	eddyz87@gmail.com, memxor@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 114B43C
+X-Stat-Signature: aaus1htje383rpodba78gk4ww85kc86h
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18vNZxVLRt3zkgtInbdeMouBHHrrhJYRA4=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=E2ogpMpDghb5KN+DVB8cSKkG6jI4VR6CwexzzZkUVfs=; b=tq3oupg8k7PI5TuYfvk6a6J6BTp3+xpjobgPw8dUtQcv5l8LrLJc5fQf9uLLZmOKNsU3OoZs7r2AlLdjN5TkwGuwIYDMPDrihfvlWOkv1QIIzEZQmijc27xMeX99cMiax8LuquMNIm7qfTj95vwe338alobaECwFsY7XS5zF/W4=
+X-HE-Tag: 1797257026-194651
+X-HE-Meta: U2FsdGVkX1902zb29LObxMgb8JVb7H1gKYVmq6M5wm/0awKpxncVq6fBHa/8SwpA05pBci6k9SjADI8FNmG2tKyE+UqrdeHJ9Oxi73bw9UzepaXQdtFCkhRdaLD0waPyq2YzhOIvuKs7TA4G9dsFH6rM993NVXfvM6JShuaSK3Vz6lTOnsxasEKds7Om0jBuUjFMKuVVXkbaAQXPYg5X6jWF02jAQarkZQKTxOPHse0vw7Vf7zJ4dBPkfn6OoKNSZwtxe6ANcWtMNvK1ST+7HBBSV9UO+vscOPHOq6OoHv1RSyLPOWDTJcVxkCc7QExMiF30NVIaE38ZtnvGk5KwuZOldRuzzc0I
 
-On Sun, Dec 13, 2026 at 11:33=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> From: Alexei Starovoitov <ast@kernel.org>
->
-> Some errnos have a special meaning for a caller. A generic errno usually
-> means only "the call failed":
->
->   viommu_probe_device()
->     -ENODEV  ->  "the device has no IOMMU", the caller continues
->     -ENOMEM  ->  the probe fails
->
-> A program needs only one errno to fail a call. So prefer the generic
-> errnos, which are -ENOMEM, -EACCES, -EFAULT and -EINVAL:
->
->   the tag has a generic errno   ->  keep only generic errnos and -EPERM
->   the tag has no generic errno  ->  keep all errnos
->
-> This removes no tag. On x86-64 with clang, 4262 of 16567 tags lose some
-> errnos. A program that returns a removed errno no longer loads.
+On Sun, 13 Dec 2026 20:39:09 +0100
+Oleg Nesterov <oleg@redhat.com> wrote:
 
-What do you think about auto-transforming errors returned by a
-program? Say, for foo F we have tag
-bpf_fmodret_retval:-EINVAL,-EFAULT. If a prog returns one of them or
-zero, we propagate, if smth else, we return the first one listed in
-the tag or so? Then no further change like in this patch will break
-any progs. (In most cases policy doesn't care which error to return,
-so we can advise all the progs which want to just inject any error to
-return -EPERM, which will be either propagated or transformed to smth
-acceptable.)
+> On 12/14, Masami Hiramatsu (Google) wrote:
+> >
+> > We can just reject probing on ENDBR, and improve userspace tools to point
+> > it to the next instruction. That is another way. Note that the reason why
+> > I made kprobes to move the probe address automatically, is that the kernel
+> > already knows the function boundary. In uprobes, we don't know actual
+> > function boundary in the kernel, this means we are not sure where is the
+> > actual next instruction. So it seems better here to make the user-space
+> > analysis tools smarter.  
+> 
+> IMO, this seems like the only sane option.
+> 
 
-> The scan can find different errnos with each compiler. For example, in
-> __sys_connect():
->
->           tag before                            tag after
->   GCC     -EBADF                                -EBADF
->   clang   -EBADF, -ENOTSOCK, -EFAULT, -EINVAL   -EFAULT, -EINVAL
->
-> Then a program cannot use the same errno on both kernels. The number of
-> functions with this problem goes from 8 to 164.
->
-> Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-> ---
->  tools/bpf/resolve_btfids/fmodret.c | 24 ++++++++++++++++++++++++
->  1 file changed, 24 insertions(+)
->
-> diff --git a/tools/bpf/resolve_btfids/fmodret.c b/tools/bpf/resolve_btfid=
-s/fmodret.c
-> index 17c74a65e12c..a6794394f3b5 100644
-> --- a/tools/bpf/resolve_btfids/fmodret.c
-> +++ b/tools/bpf/resolve_btfids/fmodret.c
-> @@ -171,6 +171,29 @@ static bool means_failure(int error, bool async)
->                error !=3D -4 && error !=3D -17;
->  }
->
-> +/*
-> + * -ENOMEM, -EACCES, -EFAULT and -EINVAL are generic failures. A caller =
-may treat another
-> + * errno, such as -ENOENT, -EBUSY or -EOPNOTSUPP, as a status code.
-> + */
-> +static bool is_generic_errno(int error)
-> +{
-> +       return error =3D=3D -12 || error =3D=3D -13 || error =3D=3D -14 |=
-| error =3D=3D -22;
-> +}
-> +
-> +/* If one of the NR ERRORS is generic, keep only those and -EPERM. Retur=
-n how many are left */
-> +static size_t prefer_generic_errnos(int *errors, size_t nr)
-> +{
-> +       bool has_generic =3D false;
-> +       size_t i, n =3D 0;
-> +
-> +       for (i =3D 0; i < nr; i++)
-> +               has_generic |=3D is_generic_errno(errors[i]);
-> +       for (i =3D 0; i < nr; i++)
-> +               if (!has_generic || is_generic_errno(errors[i]) || errors=
-[i] =3D=3D -1)
-> +                       errors[n++] =3D errors[i];
-> +       return n;
-> +}
-> +
->  static int cmp_error(const void *va, const void *vb)
->  {
->         return *(const int *)va - *(const int *)vb;
-> @@ -197,6 +220,7 @@ static bool format_tag(char *tag, const int64_t *valu=
-es, size_t nr, __u32 size,
->                 if ((size =3D=3D 4 || values[i] =3D=3D error) && means_fa=
-ilure(error, async))
->                         errors[n++] =3D error;
->         }
-> +       n =3D prefer_generic_errnos(errors, n);
->         qsort(errors, n, sizeof(*errors), cmp_error);
->         tag +=3D sprintf(tag, TAG);
->         for (i =3D 0; i < n; i++)
-> --
-> 2.55.0
->
+Ack
+
+-- Steve
