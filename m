@@ -1,121 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797243897;
-	b=ImzgIt3n1dqr5UJDFTnVPrpy694vPFH6ENd1zjU4AalMFKZIFxqfGqy5axYLeDxAI6Jx
-	 HEtWdjdPMuVcXJFjv1jpJrcytXXBZWIb9hh4NRX1gic+Z9lMib99Pqhav9dUIj/eWAajG
-	 yXNL3GkkrTLfKYVlA/vPdOjBZha98wXNxJLlwcRXRDAbQ5nzeuOFPfiosquEy/QcgtU32
-	 G9ezOZQ1DkWB0Rg9aFBwIeAO6a1Y9Kf29mEendplUVkk+u81fkO1CYEYIk24YHI8b0rbn
-	 5Q5Y8EC2CvbVoPijyNaP6I/9Gb3lgXiTf9Tu88CIiqVT+OWJH9GPsFhhVMPfbugct/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243897;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pq864e2wi8HhfTGByZghTUx23Bgx70EuIBGDi71db8c=;
-	b=FjauwuJWmv+FnSDCBkYz9QZaNIAT7g5PIIy+gD0unP1zJlwudxjTg76R27mpR6natEte
-	 ZixS8F/DdqeQ/M8Niz8P3uz/iWjhddEFb976T4CQs92bG0Bxi9AEKiBnZEoMZhGNeIhoz
-	 0RNFRRn+FZsOnpwbF9f7XKtYGas0xFoer1o4Vg/zKdKW/492unGDXDUljkJoSVbVEzR8E
-	 3T93tLhzFZI34fm/23kcc8NsmlCx8bBXNnqUuuACE+bBB5nD0f7E+56Itk++bve607RDu
-	 GkW7ptGxTNUI/AzcyeNe8NJrDrfLApnVltnUWVAKs0V7s69CIdaCAPb8JpK2rB1n6XQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gxLBLyUo;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FASUGAPz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797244331;
+	b=sWWbaIykHMKvvnpNJW36j4PRxB+ksarYlvf/RsjPHcQx/t+6FHKmDziYwLUq0gnGO7LD
+	 xYvD+ICS2nmq7Pn/pKpML7fraVs2lewipXuF7+dYE4BygnV4pzOVllW1TnHlDWXog73zp
+	 OH3JC/A8Gy3JjzP7E3nn/B1ibJGjVbI5RQc0xmjv/Ib9fKReV0UjU0Y1wXKc7mnMF+WaE
+	 JbWge8X5zRUc7mtPxZqa2WIpFUC/rrkNVnjfMxGAOjFG8Pq3SxAlH65vVFOoEsUrc6VpY
+	 5lWdqPPbF3LpVp0vjYlQTK8iAGE7vyunEwZ3hM/28uyO4HVYPl6AWwNtrVDVkz3ZW3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244331;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xzK9KlqmoaxLfw8kZBDHYLxG/JjjvbXnyc6vzpS4J+I=;
+	b=ZjPWQ/WkBZT8OZ8jEf9uZJ1QhatWx6EVyfl+PEdgcoS5VH/zL3QiBdTG1tUnqtnsCj6l
+	 8F0vn1YsQhnkKoYS3/cbeV/zMshjuJnVNdC45NhOp4/R70dIUz7GVYNxamgCueF8mfymL
+	 PgibnyksurCh35ny076UK2aBDCxu6MGz2HjFobz238d8P282RkbMXOsp5jhFhyl13BgcP
+	 rPSSNBe1FceCrD3KsP6ZJtU56iDEUzfuYsMzzJNrO9A6/sWppC4qGWIXyRgF65bxkg+pJ
+	 NeNNir7Sjvdym41NeiGXXJTkPyKUjCEuOOpAmzqE6syD6vNREG/doWf6kIfNIS/MNGQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cpX/Ckp8";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7986D606A31D
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 10:24:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7986D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CED5606A33A
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 10:32:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gxLBLyUo;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FASUGAPz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797243895;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pq864e2wi8HhfTGByZghTUx23Bgx70EuIBGDi71db8c=;
-	b=gxLBLyUoM3O1ValebbTYR8KYJZo6WTLRCLUlAIs9sQ1p8YgbfuSkem267pLXiAdTZHgxH8
-	Ixt2QkRx63BdfxghbgD+70PoNlNDGJxWQ0RlopG0Y83B2sFjjAhN+Ak1POuAueVTae6eMS
-	iJXrTndtqvpBPxbGIP/jTecrQRKB4JI=
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
- [209.85.210.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-650-aMRCUXZQOheCYiANSn8LuQ-1; Mon, 14 Dec 2026 10:24:53 +0000
-X-MC-Unique: aMRCUXZQOheCYiANSn8LuQ-1
-X-Mimecast-MFC-AGG-ID: aMRCUXZQOheCYiANSn8LuQ_1797243892
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e0f756c8d0so1872119b3a.0
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 02:24:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797243892; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ssv2CX7HRYbBCIK+F4yDuniV2jr2ue0tfRd3sLLWoSXOjGAcBNe5G1FS9qEIhM3aFs
-         1SeBPCutR/y618ZxUfSKy1HjH4PfJwBtTu6VBsHNkWogbgbEgQRoYHB6u75gAhCyrTwO
-         sXUUOBBlEvbex++Vh5atsWv9Xz9zEaOISzd0IX48asCNutwAxrpFfGB0eQSuwyvA4Alc
-         XXvqHTiFzqgrtatctlw9mWOibUO8+1wVBruSBMqSlFxZRJWbGf66g9/TMncy8beHa2yV
-         6s13DoFXM7p04GCqXvkoNWPcsASLjd9JJMDVNnvN2qPYLSQEllN+Qlcde8DVqagIyroE
-         aDLw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pq864e2wi8HhfTGByZghTUx23Bgx70EuIBGDi71db8c=;
-        fh=jYCrwtcicSJES1F/kJ5Me8cLHP8UiejZFlRS7Bqdafk=;
-        b=E/n61oK8D6bqCy5F5HxiepoByqCwulK2TpRNXUs+AEbE9lLwmUoCgGMKtlQ2vRxLtQ
-         TefJJ7I1snrDfrpRb7qPcTE8uOO5IiZBVS6xwAvxzVWQtk/zDtOQyNq/GSwpNV0GClKF
-         r5gTMXJMXUb09d/EXEFi898bgMs/1SI0rXKKltdylaw9ckUv269FjLDQnmTTRKZStRAq
-         ubr/KUTV4w99WN1DGU6CEOnjJx4SfZf3bwCF+FSZ5pnfYdZRpUMJtkKrGIPtRnTC5B7A
-         i7be6prYExCMsEzTYdOHbYiAKm/HNhDQqsDfNgE9PgKg3o3z9BgSyie0LW8+LS8hj15f
-         9UJg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797243892; x=1797848692; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pq864e2wi8HhfTGByZghTUx23Bgx70EuIBGDi71db8c=;
-        b=FASUGAPzuiZlreTBelFy77HMBKOufR697oziCiZjanTf1XGqXa3YDvvEJakOL8uiGg
-         zA0JOAMQmKx46enUSRb+rRKVAgkSlBMaVvS+DQM4wcd4zhqei+2owsOFhbes3MDBmPti
-         O3SZ8+n9jlyAytPREaInP+I0udpY6jH5+cWzK5f/htfXUkEAQd9PKq4f8BbnKBwcJ9G/
-         1iqemm2p87fam2oMxMZTtL6R6trrbLIMi4nSTHf3JMlbKobkwXV53ss8hbF1vrgWQzoJ
-         0eAgr0etEj0LEYvIK/bohmgPnNC8No70XBnEp61kW4csrrkiG6xLhHZF+cDc1O9Oy+Mr
-         rRuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797243892; x=1797848692;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pq864e2wi8HhfTGByZghTUx23Bgx70EuIBGDi71db8c=;
-        b=gVjuy6tdsxtKwdwJBSxiU/cii/qsOqJzoPHaMCnLsNeSgSzpiPuZlBdF0QAe2X2gkz
-         ktcuj/xY55GbXm/LoSVBKJ7n9X4JlBqXouS3p2IbSoiZxjvqnTTT49KVDaodhGU0jaia
-         r5Erk2+tBJXQbWUknG3ILoNm8jmGA+/A/aibNJ795jOHe4M/b1f37qyR1PpbPt+EVaFW
-         h5Ph+er0vupevchC/c2ju0jGr2XZVgW7+7h6eyRqJEt8Ecb2dd6rnkQsgztgEE+x3uaC
-         6Ga7J83bVOqHKrFUGOsVQDtRrkM4oM888YVZVnn5Bb97uGS9TxyV32p7/q168iuu5l4X
-         TWWg==
-X-Forwarded-Encrypted: i=1; AL+hErGVuF24DGKI5Aylx/L+P5Crh+DlHRGqJeAd62Vq6oyHE7TEeTK5UidbYx4AbH3vqmjfFgA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7yUQdpU+IaBF4iCHEPToPzns41kDQe38/lm3k8B1WKzcP1R1R
-	Ms4MCQpBzYDv9pEBoPTBFhoj4mipRBZjYFsCpnd49vEClCShOiSD0Tln3YMQ8ieeA1wQq74hTGO
-	JMp2FURmEnyJWhYRZE3GSPNd7OfEuaZx9YZc8VYq5FjG1y1ATGRHY8sHoWjI+nFxI8feJLZLzZJ
-	qXaW8VApn9jD4epBxk9LJTuRIwMPf9
-X-Gm-Gg: AZFdTZeTdjLC1Wp/sAxjuvr5rH5BhGT0Ae30TOVPsuD+9V9nw0AA8XmWIWcNFWJ7gU4
-	66VQm5AEmPyNtjxzVxONk3diOtJBZDB1KqQFjzQF9NKc/j9KLv8iwGmSh1ZsfVftKdhNVOzQ/wV
-	WXNY9q7jb0hrJCEFQuVp28H7O2dEgfGpYY66y+0WDvObEEvrAhjeec72QockovVTTGEm4WOEUn5
-	QP39Pd9q7wC072BrRw8iwSZaw==
-X-Received: by 2002:a05:6a00:a804:b0:884:831e:d0e3 with SMTP id d2e1a72fcca58-8e945cdcbc6mr4052221b3a.17.1797243892102;
-        Mon, 14 Dec 2026 02:24:52 -0800 (PST)
-X-Received: by 2002:a05:6a00:a804:b0:884:831e:d0e3 with SMTP id
- d2e1a72fcca58-8e945cdcbc6mr4052199b3a.17.1797243891643; Mon, 14 Dec 2026
- 02:24:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpX/Ckp8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10F0E1F01565;
+	Mon, 14 Dec 2026 10:32:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797244331;
+	bh=xzK9KlqmoaxLfw8kZBDHYLxG/JjjvbXnyc6vzpS4J+I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cpX/Ckp8XBM/xiY4R78NMEtBB41tb5j1ZiY4RB4kpRfye3ooKAsf8AJMmZpAY0V8Z
+	 KjqWQ6CkC5dDh/d9wpMqJfJq6mogHcr4HkuY9mb4W+qUcZwIwrDexKymGrejnFoyl1
+	 hWYyNc9M5seKAuMMQVGvCUAPqCVGooSiFabLLbzIX+ctFQ9VZxzoJcPJa9QW+6VCEA
+	 V0bATS4rqDUqpuE/70yuhbEDIU9wK4YFxAZJgWJtt8kMmV4q8ScjypTRbJsTbXdMuh
+	 3B2KmmtfemhzdWTp7TjnAC0ZexEVA0XLGoonj1wJx7/dYlH43rOvZbURQ+c01UDirW
+	 aBjRd1yZuEceQ==
+Message-ID: <sashiko-outbox-268308@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v9 1/4] net: dql: add completion coalescing for
+ software interfaces
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Simon Schippers" <simon.schippers@tu-dortmund.de>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261213103051.48342-2-simon.schippers@tu-dortmund.de>
+References: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
+ <20261213103051.48342-2-simon.schippers@tu-dortmund.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -125,90 +61,131 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796999810.git.vmalik@redhat.com> <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
- <DNII70NNQ3TZ.2JAR26TBGNRTP@gmail.com>
-In-Reply-To: <DNII70NNQ3TZ.2JAR26TBGNRTP@gmail.com>
-From: Tomas Glozar <tglozar@redhat.com>
-Date: Mon, 14 Dec 2026 11:24:40 +0100
-X-Gm-Features: Aa3M54r_ge4U8NR7i-q4BavWBIBbzeAQSrNjV5O_dfVMRCWp4MAcbnVQtluVYlk
-Message-ID: <CAP4=nvQ5dgSiZPsM858z7v+Tpj=F8YYnh3Cxnzb7ycF+862vaw@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before
- classic progs on nohz_full CPUs
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Viktor Malik <vmalik@redhat.com>, bpf@vger.kernel.org, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>, Peter Zijlstra <peterz@infradead.org>, 
-	Josh Poimboeuf <jpoimboe@kernel.org>, Pawan Gupta <pawan.kumar.gupta@linux.intel.com>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Valentin Schneider <vschneid@redhat.com>, 
-	Anna-Maria Behnsen <anna-maria@linutronix.de>, Frederic Weisbecker <frederic@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Mon, 14 Dec 2026 10:32:10 +0000
 
-Hi Alexei,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] net: dql: race on last_reap between __dql_completed_batched()
+  and stall_thrs
+- [Low] net: dql: redundant smp_mb() and stall_thrs re-read on
+  steady-state flushes
+- [Low] net: dql: unconditional volatile jiffies load on
+  __dql_completed_batched() hold
+--
 
-On Sat, Dec 12, 2026 at 6:27=E2=80=AFAM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
-> [...]
->
-> In the v1 thread you said it's more efficient than separate packs.
-> I don't think so. A socket filter does IBPB for every packet.
-> A seccomp filter does it for every syscall that misses seccomp cache.
->
-> Let's give unprivileged cBPF its own packs. eBPF never gets into them.
-> Then it's enough to mark the CPU in the epilogue of unprivileged cBPF.
->
-> What a nohz_full CPU pays:
->
->                             today       v2       diff below
->   ------------------------  ----------  -------  --------------------
->   eBPF run                  -           3 insns  -
->   unprivileged cBPF run     -           IBPB     1 store
->   cBPF reuses dirty chunks  IPI + IBPB  -        IPI + IBPB if marked
->   cBPF needs a new pack     IPI + IBPB  -        IPI + IBPB
->
+commit a7c19c94e79c87cedb0d240aa3ccd0b1a7e588ce
+Author: Simon Schippers <simon.schippers@tu-dortmund.de>
 
-A real-time workload running under nohz_full tickless should not be
-interrupted by the kernel while in user space. When running inside a
-container, syscalls during the workload's setup phase call a seccomp
-filter, which sets the dirty flag. Subsequently, the nohz_full CPU
-will enter the real-time user space only part, and will receive an
-IBPB flush IPI once a different CPU re-uses the cBPF dirty chunks.
+net: dql: add completion coalescing for software interfaces
 
-There will be only 1 such IPI (unlike the current state), but because
-it arrives non-deterministically, it will disrupt the workload.
-Penalizing every cBPF run seems to be the lesser evil than the dirty
-flag approach in that regard: it brings the IBPB flush IPI count in
-user space to zero, and nohz_full penalizes kernel entry regardless by
-design - so that is not that big of a concern, I believe. About socket
-filters: as far as I know, nohz_full CPUs should not be running those
-in a properly tuned system.
+This commit adds dql_completed_batched() and __dql_completed_batched() to
+batch single-object completions before calling dql_completed(), along with
+the supporting coalescing fields in struct dql.
 
-> A new pack does flush_tlb_all() in set_memory_rox() anyway.
-> bpf_mt() can migrate when nft_compat calls it, so the diff pins it.
->
-> No need for unpriv_cbpf, the 2nd static call and the exports.
->
-> There are no numbers in v1 or v2.
-> Pls add max latency on the nohz_full CPU, before and after.
+> diff --git a/lib/dynamic_queue_limits.c b/lib/dynamic_queue_limits.c
+> index acef6a35ba3dd..028761e7adef4 100644
+> --- a/lib/dynamic_queue_limits.c
+> +++ b/lib/dynamic_queue_limits.c
+> @@ -187,6 +188,90 @@ void dql_completed(struct dql *dql, unsigned int cou=
+nt)
 
-This also raises the related question of how significant the IBPB
-flush IPI latency is compared to the pre-existing latency from
-BPF-related text poke and TLB flush IPIs. There is parallel work to
-mitigate those two kinds of interference by deferring them until
-kernel entry from Valentin [1]; assuming that lands, the dirty flag
-approach noise would stand out again regardless, I assume.
+[ ... ]
 
-[1] https://lore.kernel.org/all/20260505082355.1982003-1-vschneid@redhat.co=
-m/
+> +bool __dql_completed_batched(struct dql *dql, unsigned int pending)
+> +{
 
+[ ... ]
 
+> +	if (!usecs || READ_ONCE(dql->stall_thrs)) {
+> +		WRITE_ONCE(dql->coal_step_shift, 0);
+> +		return true;
+> +	}
+> +
+> +	WRITE_ONCE(dql->coal_step_shift, fls(dql->limit >> 4));
+> +
+> +	/* sysfs may have changed a setting and reset the shift since the
+> +	 * settings were read, so read them again. Pairs with the smp_mb() in
+> +	 * the sysfs setters: either their reset comes after the store above,
+> +	 * or the new setting is seen here.
+> +	 */
+> +	smp_mb();
+> +	if (!READ_ONCE(dql->coal_usecs) || READ_ONCE(dql->stall_thrs))
+> +		WRITE_ONCE(dql->coal_step_shift, 0);
 
+[Severity: Low]
+Can steady-state flushes skip the coal_step_shift write, smp_mb(), and
+stall_thrs re-read when fls(dql->limit >> 4) is unchanged or zero?
 
+Every flush currently issues a full barrier right before completion wrappers
+such as netdev_tx_completed_queue() issue their own smp_mb(), and re-reads
+dql->stall_thrs from the enqueue cacheline that dql_queued() dirties.
+Skipping the store and barrier when the new shift matches the current one or
+is zero avoids both without racing against sysfs resets to zero.
 
+[ ... ]
 
-Tomas
+> +hold:
+> +	/* With stall detection, which sets the shift to 0, keep last_reap
+> +	 * current for dql_check_stall(), once per jiffy. After a gap that
+> +	 * counts as a stall, flush instead so that it is detected.
+> +	 */
+> +	now_j =3D jiffies;
+> +	if (!READ_ONCE(dql->coal_step_shift) && dql->last_reap !=3D now_j) {
+
+[Severity: Low]
+Can loading jiffies wait until !READ_ONCE(dql->coal_step_shift) is true?
+
+Because jiffies is volatile, the compiler cannot sink the load into the
+branch, so every step-crossing hold with coalescing enabled and stall
+detection disabled touches the global jiffies cacheline only to discard the
+value.
+
+> +		unsigned short stall_thrs =3D READ_ONCE(dql->stall_thrs);
+> +
+> +		if (unlikely(stall_thrs) &&
+> +		    time_after_eq(now_j, dql->last_reap + stall_thrs)) {
+> +			dql->coal_last_flush =3D now;
+> +			goto flush;
+> +		}
+> +		dql->last_reap =3D now_j;
+> +	}
+
+[Severity: Medium]
+Is there a data race on dql->last_reap between this hold path and
+bql_set_stall_thrs() when stall detection is enabled?
+
+When coal_step_shift is zero (for example when dql->limit < 16 or after
+dql_reset()), this path samples jiffies before reading stall_thrs and writes
+dql->last_reap unconditionally even while stall_thrs is zero.  Concurrent
+enabling via sysfs writes dql->last_reap without completion locking:
+
+CPU0 (bql_set_stall_thrs)          CPU1 (__dql_completed_batched)
+                                   now_j =3D jiffies;  /* T */
+/* jiffies advances to T + 1 */
+dql->last_reap =3D jiffies; /* T+1 */
+smp_wmb();
+dql->stall_thrs =3D 4;
+/* packet queued at T + 1 */
+                                   if (!coal_step_shift &&
+                                       last_reap !=3D now_j)
+                                     stall_thrs =3D READ_ONCE(...); /* 4 */
+                                     /* time_after_eq(T, T+5) is false */
+                                     dql->last_reap =3D T; <-- rewinds
+
+At T + 4 (only 3 jiffies after the packet was queued), the next completion
+flushes to dql_check_stall(), finds the packet from T + 1 in dql->history,
+and falsely reports a stall.
+
+In addition, dql->last_reap is read before READ_ONCE(dql->stall_thrs) with
+no smp_rmb() or READ_ONCE() before time_after_eq() to pair with the
+smp_wmb() in bql_set_stall_thrs(), so a newly enabled stall_thrs can see a
+stale last_reap and trigger a spurious flush.
+
+Checking READ_ONCE(dql->stall_thrs) first, pairing it with smp_rmb() before
+reading dql->last_reap and jiffies, and only writing dql->last_reap when
+stall_thrs is non-zero and time_after(now_j, last_reap) would avoid both
+races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213103051.4834=
+2-1-simon.schippers@tu-dortmund.de?part=3D1
