@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797258928;
-	b=Va0iia/99h/mj1XvFnMxNi5ACL6zt16fsLEHaUL85aymheZPJ89SfoeL8ShoZi4o2QTT
-	 ZGK+q+VAKwyPRJ+GiYKqMdmhPS0Erul9Omq3Q754yzNZ6PC5fPfdx+B/BG5+8zsHzROo7
-	 LbyU8boC/17Lh8WJBXTv5MunKSZGx42kI+SufsXLpjXY93KPSWDVli3MIu52jh7yTzLln
-	 SMvg4e+emYIACsWbB3kaKBnRJgZG4aEVWsO9kBeTU0OoXzJO1eQRKaaMBCAHNIEx6r1Gh
-	 sSxdnENThVkb5ZtP5E3l41/bvInsmNF3v2tMHdR3msgVfMVhFy1dseEntCM3xldWNDA==
+	b=F1MfE+wt2PGQby3oFo2NklBWlqbMQMqJTazu26+yGmVoZiMMr7rBWPgvD7HiJOAV7AZc
+	 DQeX4M5/mGfi2x2kwhA5q1W5GhAnLiUdTz0c14NOZSzOMSCNzErGTC0VNi4Q8ZJi1yA6+
+	 kBHf2WzBZNWf231XI3Odr97/QKGSXvIES4rkG2v5F5smR2gi1/dYPHAvsL32UOYOZBPYb
+	 s/okDizEyOX/MQOpGlnSC4SHXlY5jwhbRMiuA6o0kpsmZ/jQohjOZ6WoE28eyKUUykMbs
+	 2mfuCQFjPEPeGrEdx8AnJLjKgMIS7UFljDQPuDJwKnR1M4ONBx2YjFBZlvIKCRds0bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797258928;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=bvD9HNix6zRqBNep14zNzqmaKPO3QRnX0UA8qAAnA1s=;
-	b=WF/JMQxZUoC4ehT88Tn3iJty8xcgcNdatbRdq2R1Jd7Z+As0/piq5IPv/Pn5hsahLM4N
-	 OEOuCWvw/gh3BxfQ4ZT3AMsEPaZsbSd2kX6xGs2qqZuDHBj6gCIp9i4Tyf81+jfSusJhu
-	 c36gsgWPJkY9+3+E17mhmk2qTy7jnM597WU2p4szjND1H5yv7FNqNGdt+IHcI1c0JKzaz
-	 h/VYtAo2Pnb+iEbCvMBuBruWCew4QZB3a1j0ZpfeJ/XfFeSMukPhZTrgLFmR22GCVDMYx
-	 ExRNIFKzvIW6TsBp35BiIIhhB/4BqP5usFW1n7zUmwFJECc2V3TAfd2s6DSGS+/mp8w==
+	bh=K8ybhu/gn4r2CQ1JLiYdK316Eukp77J5e/Ff3U7gjiI=;
+	b=1W9xE5pHAy+orZCOua8ZcVjGd570MJl644H9Ry5YrAo4VNZjuS8tZUrK9TMACjFijOys
+	 eELdwUryw4MEbhSJoB0Wy9ECNa5dHDY0rxF6bRtt3qifpEfwbyjIqoDwSp2vajPmCXSC6
+	 aDu0tWajxJhqRETs/J1ZOf6fiwNRur0s36buojicw2IAJkk6oCilKjZk8NF2ZGjk/51V5
+	 1ks05eKR6iMou584BJ6t59es+wyuY/svkwIAhSsY/8bvbTfOMN7JHMhiP3xuJfVgz16T3
+	 PTlaRp+3NVliygu8HmaRp+OgHoVhT3n1f1fdIXs+2fLcrEH+VEargpDltoxSWHnsfew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDZPYhLX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SplpytzH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CEDC606A33E
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 14:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24E9606A32D
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 14:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDZPYhLX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5ABE1F01568;
-	Mon, 14 Dec 2026 14:35:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SplpytzH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F1341F01563;
+	Mon, 14 Dec 2026 14:35:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258927;
-	bh=bvD9HNix6zRqBNep14zNzqmaKPO3QRnX0UA8qAAnA1s=;
+	s=k20260515; t=1797258928;
+	bh=K8ybhu/gn4r2CQ1JLiYdK316Eukp77J5e/Ff3U7gjiI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LDZPYhLXJLiGL6NztCSN9wDwiLQShfzn+9GrGEjWmPU97uihAqB1mZSS23thPEB6P
-	 7bJLVZE7x835qct5hEpM2G/h98pE3jaiCwim9l1FuJejS0dWhyyB9OEO/XQixFxSkT
-	 7UOyI9u0Kcefaeu17k+UxhK3eZ93OtgofktgIuMdIifDHUkjv927ToXfFBcsI2nmMR
-	 HdyD7vwEC3uSfGJ6j923sqo65md2e0BUH9ZF+qk9+vksMDbteDWWj3sTVrTAZUF+oP
-	 NsJrOUe/ZBHyt8fwClvy5DerGTW0dcp1bhbsivZGknGid1rH0IZ4r/dpR9Hx38foOL
-	 6dE0fS2Sxbzag==
-Message-ID: <sashiko-outbox-268708@kernel.org>
+	b=SplpytzHs7snDw83YtS0boAswUw4KOUtWZBEIacFBajLp8cVV3zuF9dPzn4PHkVDe
+	 UFYAEHELjPl4eOfy7SoDpeUYaZwDCk+nyRof9pNyZhWLw6xFTrsYo22aLke041c97k
+	 7LxVM046kMWJlisnIYVHpSHt9SLAPIFBFF7dfD2WeLn2irqy9H12nfy/IxB+Npjq8h
+	 8JHZmM5fl082JgPL2DzYKs9ry2dy8h+rbUZV/vD7jArba347Kasn2PsM32of3Pbsv4
+	 z/xKIpA60QDqXaNlN6rnIcuKkhwQ/mPDwdIb9mx/Rj4aFB+8+g07l8sqH/IJKDnyb/
+	 1hHrLiJxjVLwA==
+Message-ID: <sashiko-outbox-268710@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 02/16] net: core: add IPv4 fallback stubs
- and guards for CONFIG_IPV4=n
+Subject: Re: [PATCH net-next v5 04/16] tcp: move protocol agnostic TCP
+ functions out of tcp_ipv4.c
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fernando Fernandez Mancera" <fmancera@suse.de>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261213142444.4623-3-fmancera@suse.de>
+In-Reply-To: <20261213142444.4623-5-fmancera@suse.de>
 References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-3-fmancera@suse.de>
+ <20261213142444.4623-5-fmancera@suse.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,64 +61,37 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:35:26 +0000
+Date: Mon, 14 Dec 2026 14:35:27 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] net: INDIRECT_CALL_INET() drops inet6_ehashfn() in
-  inet6_lookup_reuseport()
+- [Low] tcp: duplicate include of linux/skbuff_ref.h in net/ipv4/tcp.c
 --
 
-commit 36d17d5f7055af32227197d17ac3591a417634f6
+commit b432be41f12c5efa95b1fd2c0a83bde8ae828386
 Author: Fernando Fernandez Mancera <fmancera@suse.de>
 
-net: core: add IPv4 fallback stubs and guards for CONFIG_IPV4=3Dn
+tcp: move protocol agnostic TCP functions out of tcp_ipv4.c
 
-This commit adds static inline IPv4 fallback stubs and CONFIG_IPV4 guards in
-core networking headers and code to support building with CONFIG_IPV4=3Dn.
+This commit moves protocol-agnostic TCP code from net/ipv4/tcp_ipv4.c
+to net/ipv4/tcp.c, renames tcp_v4_destroy_sock() to tcp_destroy_sock(),
+and guards IPv4-only paths in TCP and procfs with CONFIG_IPV4.
 
-> diff --git a/include/linux/indirect_call_wrapper.h b/include/linux/indire=
-ct_call_wrapper.h
-> index 0e4340ecd857a..edb97427164fe 100644
-> --- a/include/linux/indirect_call_wrapper.h
-> +++ b/include/linux/indirect_call_wrapper.h
-> @@ -57,11 +57,13 @@
->   * builtin, this macro simplify dealing with indirect calls with only ip=
-v4/ipv6
->   * alternatives
->   */
-> -#if IS_ENABLED(CONFIG_IPV6)
-> +#if IS_ENABLED(CONFIG_IPV4) && IS_ENABLED(CONFIG_IPV6)
->  #define INDIRECT_CALL_INET(f, f2, f1, ...) \
->  	INDIRECT_CALL_2(f, f2, f1, __VA_ARGS__)
-> -#elif IS_ENABLED(CONFIG_INET)
-> +#elif IS_ENABLED(CONFIG_IPV4)
->  #define INDIRECT_CALL_INET(f, f2, f1, ...) INDIRECT_CALL_1(f, f1, __VA_A=
-RGS__)
-> +#elif IS_ENABLED(CONFIG_IPV6)
-> +#define INDIRECT_CALL_INET(f, f2, f1, ...) INDIRECT_CALL_1(f, f2, __VA_A=
-RGS__)
->  #else
->  #define INDIRECT_CALL_INET(f, f2, f1, ...) f(__VA_ARGS__)
->  #endif
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index 5f1bee0d5f87a..b32f906903904 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -268,6 +268,8 @@
+>  #include <linux/errqueue.h>
+>  #include <linux/static_key.h>
+>  #include <linux/btf.h>
+> +#include <linux/proc_fs.h>
+> +#include <linux/skbuff_ref.h>
 
-[Severity: Medium]
-Does dropping f1 under CONFIG_IPV4=3Dn && CONFIG_IPV6=3Dy regress
-inet6_lookup_reuseport()?
-
-In net/ipv6/inet6_hashtables.c, inet6_lookup_reuseport() calls
-INDIRECT_CALL_INET(ehashfn, udp6_ehashfn, inet6_ehashfn, ...), passing two
-IPv6 functions rather than an IPv6/IPv4 pair.
-
-With CONFIG_IPV4=3Dn and CONFIG_IPV6=3Dy, INDIRECT_CALL_INET() now drops
-inet6_ehashfn and expands to INDIRECT_CALL_1(ehashfn, udp6_ehashfn, ...),
-so TCPv6 SO_REUSEPORT listener lookups via inet6_lhash2_lookup() mispredict
-and fall back to an indirect call.
-
-Since net/ipv6/inet6_hashtables.c is only built when CONFIG_IPV6 is enabled,
-inet6_lookup_reuseport() can use INDIRECT_CALL_2() directly, matching
-inet_lookup_reuseport().
+[Severity: Low]
+linux/skbuff_ref.h is already included earlier in net/ipv4/tcp.c right
+after linux/skbuff.h, so this second include is redundant.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213142444.4623=
--1-fmancera@suse.de?part=3D2
+-1-fmancera@suse.de?part=3D4
