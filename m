@@ -1,123 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246279;
-	b=LcLVr2+Zr0BGNzzgcoSyq0msoMYf5VAhqShANYiUKeI9TOkYxZr7xGXrL1RmQ+noqZDT
-	 0vVFNjlx73GPynO5cMYo8OJ50XTcYwyCnh8K5lJU871v3p7mQoNZxEvil800SVwoG51lE
-	 j35RJ9xxj5LDL//IHGMCwK+xOdGkdPMCIb3eIKWmkUW2cc4/5koqHxVlkIn9VMHG4yohL
-	 hGvXGZ707hrmwgvn+GNom0zLqMfKrzrV6+a12DobhSIHV0tFT79BWv/73BMv5H/SciJ5l
-	 oy3HGluE/y5ZqQUq/xNeDOSzluVFHUXsMbzG+GmjBWQbIKinEayKSjONsfz5L0//MXQ==
+	t=1797246680;
+	b=UFi4DI+XKQ/cZ8QZBUgmYTTotviz6ZvWLlMZcGjSvq/f3NIu5GH7j9alC9nyLRVz1StR
+	 T2vknQECrb/jxmFGYejJLz4QXYVPheVffP6Kj4PevtS2yIGJsbv4NljgnXZnlyEYX5Ei0
+	 IYfNqBiBodC39o8x93dCDsZ2DqROG9e7smH0DzNFv/Hkcte5HKimfO56bHwiTxGArY6sm
+	 /r+zO3KEFZJafRDWEPyvIiqJU56o9P1P3R/pMLMmONWdfLoYCfvTtEzVmGFtdlU7HlPlf
+	 0B7Sjy1hvcV/8Ojxcg8jeY80gGPRFtGsdesY/pIo/C8PyjcHgPu6RIu4mzITL1icw3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246279;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xbBI/oNgICTtmYFaOYpXsuWzASNWDZ8igFeavkvQpN8=;
-	b=otkc6IEAG1VHCFrgk7q7k5DNsa2+qgVut7MEVMQaSRbe9FhHHJxolsw5CK54zSSNg3/7
-	 rjQmOupL58HTN54oBHDtp82WofKUOTHsDd7yIy/rJywQcGDeyPh9TLAkRfKwW7Nof9Nkz
-	 8P301VwUiETG+MYCQ9GvcqKuVqHtfrL46gCpbyE8a8T19ih+06gJqnuRRWBNIM/3s9DVI
-	 /S+YAYbA6Zu/3u2MZ6ZK9qFv8w6kd8/2JgdVmgeP1uvQXRvy1t1AODqkpQPTQD+cLpuPw
-	 dbW6eMOFmtV558pzgixViOtqGQE5CiCYG6u8YTTzmWBrUqQOiCDCmQMXKGQ8NBHhYNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246680;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=f60cErMcNV/SGvZIohPJaKq7RyrozGCwe6o+0UMosio=;
+	b=vyVTGbyh0MpAubRGlAPsKofgU8qHyJ/BrIEENOa/X3fcvyThNnWQG8tIbuCyP/Ci0016
+	 F3G7NGQevmwh0HJtTiXUr/YCXwnIAQ4kh2QTD5nA6rsJiC46KQaVr0/YhPb/y4Xwdq2YO
+	 +kXfVC3XMuRBZ7ufQf8TvGnf2BVegaOvpJksjplgivuIkcqOdYcTjo8M/L17ry+Eh8pS4
+	 pSjwrFIqfKid9rdG1vgt4KbPWoprxG4KfVHszE7JvFa5bQAo6Aqv7nh1E/FM0QF3Itkr1
+	 OXZcR8D7vQAjCjF4zNOD6erC6ZLOq4ZbXl3mel86wa/Th0Ez9oOqqYwS6YbEXo0ybrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=C0IO+Oy5;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zVDBOXSt;
-	arc=none smtp.remote-ip=103.168.172.140
-Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=KtgQ34Lw;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D4A606A33C
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 11:04:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D4A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C802606A339;
+	Mon, 14 Dec 2026 11:11:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C802606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=C0IO+Oy5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zVDBOXSt
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 3BE331380276
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 06:04:36 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 06:04:36 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797246275; x=1797253475; bh=xbBI/oNgIC
-	TtmYFaOYpXsuWzASNWDZ8igFeavkvQpN8=; b=C0IO+Oy5oMCDHH8PIYppe2mL8L
-	bAlisnqboZZscVKJukC6WHYc08PjXdVePSNvV4hhdqLyaJYzmcNezMfuqWXencOP
-	dVlNoPeP0kFLSKnAtk7ZcAQaovzlgjqIbkdp5pIFPVjKfdww8QxCjTB2YB1miUsH
-	ZEBGF88AuppXuaaIr54oTo7dkSBstWwslqzRjf2oEygwvVZPy1R+d6yDfjtncugv
-	aEVdBGd0xV25GRS1tTVrrk6svOLwI2eVUCIR08Wt3t5hq7w7bprZARda4HM/KK5O
-	/d9rnKHYjs8D/YO7/PpfCT252IULsQ9QyMDiKVXTnL4GP4vLxObBP2dL/8FA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797246275; x=1797253475; bh=xbBI/oNgICTtmYFaOYpXsuWzASNWDZ8igFe
-	avkvQpN8=; b=zVDBOXStnQbH10uKLhcUFa0/yUdpyqNbgWxAVwWft9JuBk4jiVX
-	8nEGkVxeIb4CLnFz2Bz5o51xY1Icb5tHmfYjW3wpZLF9Of68FBuXGfGU1+L/rRoT
-	BnQOoVmo5XwDUMDaWZDQdhZq1EtLnIz2qCHKLC75n8xypVB4D83r4JCqkoOsEqeq
-	C7XTkewJ7pXvVWB9V48/ZWmbwJSEcBUdZz6dEkSFnw9H/3KRuJ770UITpNR/owTw
-	pwE5e6nCyUEAmT8ls7ePUg1NiMkifwhZt6LrPPht8nGmUaEV6hN1aqQH/+eKIr3+
-	Q/6NzJCIHm5WlNJD+ilNbK8FRgzUTCGKDYw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797246275; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==; rt=PGJwZkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:aZzkQR+4Ds6nMzt+3q93Yz/YdAqKmrUFjNPKKhWuONWllDR
-	3eZNa3dtAh6GfVPEr6+BHIzUneLsBRVkSozm0z0gCcAj98AlQtUu3rWcGdvr5eDA
-	oeG9GsgMyUutx5t+Sv2tr53EsTHuMqdSXicBgSwOYlV9PFUf/FnqzIfiI0Z1hVUg
-	o48JdvbHX4lTNNkNdzDM5qyom9iITPKSWCA/yGmrj2YgmcUvQKzNOj1WX8j/d0gj
-	M4UbIRLANn7xSN602zfZUNrDIToqcEhcT8OKgnjhC0TAyu0OyiEJfm6qBNyhd4P8
-	Q1AM006ezDhXj3MH1ZXEvdrqGWmz+kcXSJtke/g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:1Ffl0L8Z9qkSsu6MWCP34oPiqyOP70eIUw5FKSQccCg=:7U7kV4UNw4d7M3r4zsMP6wzqxpClyomjIOb4wh8vLBM=;
-X-ME-Sender: <xms:Qs0fa9IUuh5G5LH9KugJdmJaZ4QIwfHI53cV6i6togxPlcGXjVx4ww>
-    <xme:Qs0fa1TUZZznJVxKyhaIoijWppoXopqMNKzo7V8AeEuO1FZXFyoVDncyWLw6V43HD
-    1AUcVcwOKCDwhapbRVOBWTiahVLKjyVSokuFnFqlV2Ifp-dWpi1>
-X-ME-Received: <xmr:Qs0fa-_742YSC6l15sG30ZFs9hWfnrg9NaKsw_-3KWrLydxK6tIW3qbjstxH7V7Zxv3OHcI8pCacC_PwUE4wCBIU>
-X-ME-Proxy-Cause: dmFkZTEF3WIgqxyGkiZwvi+Kml4bTT2fT3SYAVvDgGeA6MzSZU9Qs7mb388gX5Fh72zfVv
-    X+rfCEJi5GdcvlTQ4PSieBwuE93SXYuBwxtLqww0jNKbf+RcmqgyfXSSDoMtHEJnzO6lYk
-    yfsc8gVBDh7quJaR+tKg0X0pUAYL3klblxCoRcR4cddk1fSYzRVzGeDc6Ae8M37BBAoV4T
-    0ZPpvNbD/jE/xGVG5nmAeqaVqbEJYcuhbqDAiKLyoV3hsw0npVuXYp6MO3Z1QSKr+mHBbC
-    atfiJeFnzLEJj4TNJxqX+yHBrjBff4TlCioZ3efCsesAgFZLFlTe0rW0VzcpcZsD0JyYn9
-    u+IRGIIt7ZkyG8sm6TBDf6JaShkmdHRDJDUk6peDeuECI5mtFX5OGTw9QoVRvJW3irO128
-    Q7yvxXe4+pGHWzysD8H8A9qrEq44OuMfzvKjZsVrhw6f+TYur/lG7UXn9a1AFQgUx0rkEg
-    DWyJWMNrgowp9WOVRNqUpJw6s9/y4zTlcwuTVc/6U4nPilhcHKLMmOKbTappdAS2dXSJxz
-    aGwVYZ/XAYWOKjzgqrgXSeRJHxK9BldKBS9Nwaq4Uw1hi3jADswP0k5hMYwk9+kMlHNSYG
-    qk6/bF3Tgtcex2N8phf3zQVF2prW7vb+fgrmT8MKvgU8ojE2h8gtZHj4fbEQ
-X-ME-Proxy: <xmx:Qs0fa9djonnEH6iwhlWx6Oml-O58tJngx_u_D02nhcNdSLXE1A1_lQ>
-    <xmx:Qs0fa4mji4LirE2dqHouwRXHrlgsusEYsSMANG9a2f0ZV5-WbbdbAg>
-    <xmx:Qs0fayisj2_1LshYedJy5MqFIbG1oySAXS_1Pk_5kvPFl6K6QUZmpw>
-    <xmx:Qs0fa6q_gpv7mN9IBZyry4blfHu0PMesdFy0B_zIhzdXTvuPSbBGRQ>
-    <xmx:Q80fa6sucWkDgel1IYorC7rZPKjWopJUu29XPsVaTkiM59igtYU9E96y>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 06:04:34 -0500 (EST)
-Date: Mon, 14 Dec 2026 11:59:02 +0100
-From: Greg KH <greg@kroah.com>
-To: Dominique Martinet <asmadeus@codewreck.org>
-Cc: stable@vger.kernel.org, Alan Maguire <alan.maguire@oracle.com>,
-	andrii@kernel.org, eddyz87@gmail.com, ast@kernel.org,
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, memxor@gmail.com,
-	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
-	jolsa@kernel.org, emil@etsalapatis.com, dwarves@vger.kernel.org,
-	bpf@vger.kernel.org, Alan Maguire <almagui@kernel.org>
-Subject: Re: [PATCH 5.10-6.18 v2] libbpf: fix cross-endian build with newer
- libbpf
-Message-ID: <2026121411-implicit-elephant-f3d4@gregkh>
-References: <20261116233301.1531563-1-asmadeus@codewreck.org>
- <2026112357-corncob-exclude-7266@gregkh>
- <awQElOwB_C7UzMXF@codewreck.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=KtgQ34Lw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=f60cErMcNV/SGvZIohPJaKq7RyrozGCwe6o+0UMosio=; b=KtgQ34LwOPs0GDGUQPRxg6Ow58
+	HmhH+rlZbXm1s3XaO0J5bJdzd/zyOo2Vij/9PPgMCZ2F/FG2SfUJvEfLi8YNutBxvsOUb1LHkIOc/
+	TzqxVaOXzz+Tr4mBTG1O5yU7ACGny2SWiZMPxp+9nbHi8rp/dZHw87r3IIEA32bIWLVy9mgnMA1pK
+	Rw70PrECr/O0NS0hbv0Cs9IbxLW8ZpnccEhsPGwBfpCl8hmA221B0Ksy/V1550NFUILGgX3OLUJPg
+	+1vWjzOr2KekUnF4hCtEYu1dariloI29NLBm28dVKbT3Nnf5s65ocIqsmDitfvRzMiyEAGnqfuFVJ
+	+jjlnuYg==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd3xY-00000004ZyB-416A;
+	Mon, 14 Dec 2026 11:11:12 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 56814300462; Mon, 14 Dec 2026 12:11:11 +0100 (CET)
+Date: Mon, 14 Dec 2026 12:11:11 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 1/2] uprobes/x86: Emulate ENDBR as NOP
+Message-ID: <20261214111111.GP2668804@noisy.programming.kicks-ass.net>
+References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+ <20261213-uprobe-endbr-v1-1-fc7927b91c41@s.mail.nagoya-u.ac.jp>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -129,74 +85,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <awQElOwB_C7UzMXF@codewreck.org>
+In-Reply-To: <20261213-uprobe-endbr-v1-1-fc7927b91c41@s.mail.nagoya-u.ac.jp>
 
-On Mon, Nov 23, 2026 at 06:17:08PM +0900, Dominique Martinet wrote:
-> Greg KH wrote on Mon, Nov 23, 2026 at 08:01:33AM +0100:
-> > On Tue, Nov 17, 2026 at 08:33:01AM +0900, Dominique Martinet wrote:
-> > > commit 087f3964f4b3 ("libbpf: Support layout section handling in BTF")
-> > > added extra data to the BTF header.
-> > > 
-> > > This extra data is ignored in the native case, but when building with
-> > > different endianness the bswap code in old libbpf would check for strict
-> > > size equality, leading to build failures such as this when BTF data is
-> > > generated with a newer version of libbpf (through pahole)
-> > >     BTFIDS  vmlinux.unstripped
-> > >   libbpf: Can't load BTF with non-native endianness due to unsupported header length 32
-> > >   FAILED: load BTF from vmlinux.unstripped: Operation not supported
-> > >   make[2]: *** [../scripts/Makefile.vmlinux:72: vmlinux.unstripped] Error 255
-> > > 
-> > > Newer libbpf versions also properly ignore trailing data in the bswap
-> > > case, but the patch is too intrusive to backport, so take the header 
-> > > length comparison fix from it instead.
-> > 
-> > Why not always just use the libbpf version from newer kernels?
+On Sun, Dec 13, 2026 at 08:02:19AM +0900, Zhengyi Zhang via B4 Relay wrote:
+> From: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
 > 
-> I'm a simple user as far as this part of the tree goes, but the build
-> system uses two libbpf versions:
-> - indirectly, whatever was used to build pahole to generate BTF
-> debuginfos
-> - directly, what is in the build tree to generate BTFIDs from the above
-> BTF debuginfos (tools/bpf/resolve_btfids)
+> With -fcf-protection, which Fedora and Ubuntu build their packages with,
+> most functions start with ENDBR64, so a uprobe on a function entry lands
+> on it. branch_setup_xol_ops() does not handle ENDBR, so every hit
+> single-steps it out of line and takes a second trap.
 > 
-> This build failure happens if pahole uses a newer libbpf version, that
-> the libbpf version in the kernel isn't able to parse because of a too
-> strict check in the cross-endian case.
+> User space IBT is not supported, so ENDBR executes as a NOP there.
+> Emulate it as one, like the NOPs handled since commit 610f6e14c29d
+> ("uprobes/x86: Add support to emulate NOP instructions"). Commit
+> e7ed9d9bd037 ("uprobes/x86: Emulate push insns for uprobe on x86") made
+> entry probes cheap for functions starting with "push %rbp"; with ENDBR64
+> in front of the push, that no longer applies.
 > 
-> Technically resolve_btfids could probably be built with the system
-> libbpf instead of the one in the kernel tree but then we'd need to
-> backport potential build failures instead if the libbpf API changes, I'm
-> not sure it'd be less work in the long run.
+> Check for ENDBR here rather than in insn_is_nop(), which is also used
+> for kernel text, where ENDBR matters. If user space IBT is ever
+> supported, uprobes must not put INT3 on ENDBR in IBT-enabled tasks; the
+> comment notes this.
 > 
+> trig-uprobe-endbr and trig-uretprobe-endbr (next patch), M/s, KVM guest
+> on an i5-1240P host:
 > 
-> > And why not backport the full series, one-off are almost always more
-> > work over time.
+>                     before   after
+>   uprobe-endbr        0.38    3.15
+>   uprobe-nop          3.12    3.15
+>   uretprobe-endbr     0.34    2.03
+>   uretprobe-nop       2.02    2.03
 > 
-> Happy to send a revert of the above patch + full series backport if
-> that's what you/libbpf maintainers prefer...
-> In this case the current code already supports newer libbpf versions and
-> the bug was only in a corner case with cross-endian handling (e.g. I'm
-> not expecting further fixes to be needed in that area), so it seemed
-> simpler to just backport that part of the patch instead of backporting a
-> "feature patch", but I'm not fussy.
-> 
-> I'd argue that the cross-endian fix should have been a separate commit
-> instead of being part of a new feature commit in the first place, but
-> hindsight 20/20 and it probably wasn't obvious that it'd cause build
-> failures at the time...
-> 
-> Anyway, I stand by my opinion that minimal patch sounds better to me,
-> but just say the word and I can look at backporting the full layout
-> section handling code instead. Not sure I'd be able to get prereqs right
-> for very old kernels but 5.10/5.15 are gone next month anyway...
+> On the bare-metal host (Linux 6.12, unpatched), uprobe-endbr runs at
+> 0.90 M/s against 2.79 M/s for uprobe-nop.
 
-Just use a newer version of libbpf :)
+NAK
 
-Or if you really want to do this, yes, backport the original commits
-to the older kernels please, but really, using the latest libbpf,
-especially for systems that are mixed endian, is the best solution as
-they are quite rare.
-
-thanks,
-
-greg k-h
+https://patch.msgid.link/20261112080406.GA2668804%40noisy.programming.kicks-ass.net
