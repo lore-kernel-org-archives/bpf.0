@@ -1,60 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240961;
-	b=wrNoeW8iDG+UOjOL14HoETLTJQvGLYZ1wAie78e6Q+R/k78WUKu2BhshE0Al7GisnLr7
-	 P0HgHLuATd/nZB/qWoWvqNpGAP+T+0VCi529HZ+sHPzcKCbKFaAjarPUPpRHT5jmHMWXI
-	 Nj4f3AKBeiuZRn22IscJwP6Lt8jkh6GJsUXBdhQNZU3Bhp6d/YJgCm/fcpu5upLJFOYs4
-	 nSf9pGhVyRkmOwSA9qFboHDLoBhNJlYzkB88KrFaNCWpG6fSx5z9ChF1SAKSREKgbiVNK
-	 jPhN92JT6jUa0siRd7hGHwXN/K6Fn0mWWzXvqUKi9d8X09ncwb2HPlANotfNADM71zA==
+	t=1797242206;
+	b=ODE5AeuijdwWdsVL20C1aapZeVn5KhPj53rUyLUNOnxc2NMKwlwQGynWqa2PODcE6i7C
+	 QKcupAczH3fYSTmPGkgk0DkYYx+9crHEEprXytLds+DNpxBbRm7ogmh0eVi2YKUjv756V
+	 IUbWVJL2yedzUAXht/aghy58QFXRx7wa5P21+DPTSNNuoI6cu/0qkGn6erHc86SLdtwI4
+	 VEqPPKO+G5l73Ep4Id2GBuLEGNAfYM5NAAmglGJkDOdSEJCu4slEX4c3gyyfHsl8rM6BV
+	 CCElxOUsKKhVG6lvtYZbrLbXekFyLYFovbt1csxRmrw7Qo1UzOKnkjA5flgyx1Q7/ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240961;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=3l7rWgcG7kcZVeVzERa3heCRO05d/tVrM22YwFD/mIc=;
-	b=eHZSYQXBXZ3coRU/5JEwfDtTM2JEnOvGVZCBSgGA9IR0S4R7kMdVdHYT/6jA9pnVK650
-	 PRpTct/mt3BaH4+dHQmGlbFk/HlWYprKk+mctIaS10Qu57Yr72XH05CLoKpzL1RLOXmPs
-	 KTHPPKtu/p+7bOAhmBYvPKrZwjsIQlvvD+dV2+ie7LIR6z/UhOA/r2aAupF91PBhjucqm
-	 WNCX7ZjCP2oG3g5DRppZoLdb5aStWOXWlA7FGbs+wQj9uxmcneng83WG581IQRsiw19lu
-	 oc9Xf4JoVTduVNgfA629jDjXx+wF40OS5QeAlcAX/jhW6xpCZhyKqOI1cZHq+hopWXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242206;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2RvLm02GDi1ZdMmeQBV71GIzWAfU5W4DOOJ6akM1liI=;
+	b=B30hrGK+s9oM+Sy/CWmj9t94zMbaTcUzPhMVXCbAUtmoPv2J61vjQRs89fazHcsdM9e5
+	 +ggWC1AqKGMWTC0zFfWyAcYvpKDOXGbJ5oJMuFZmEuk1O9GQmEWLg5qJWmUvH0pqDePf9
+	 yP3uWPEvInmKgGbKRpe8oZbghdtnIdkr8EboDa6tLIJJZOrmFzQJmQoJwyHfNHTBi4Iud
+	 kHWktetXE2z0zDby3VRjcfVhlFvd5C5wYjL9MFBaXhRQPvi3CLjw0yvVWcYSr7PGU7Woz
+	 uKiuU+nw40UNg6bjsPCmQ/Ab67sNQtgb0ZnSn2Nhwpvv2o6ZkrUchEISn7F2Yzti8tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9OtIFeq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J12ZoALq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2E7606A688;
-	Mon, 14 Dec 2026 09:36:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64540606A31D;
+	Mon, 14 Dec 2026 09:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9OtIFeq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65CD81F01563;
-	Mon, 14 Dec 2026 09:36:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J12ZoALq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57FA1F00936;
+	Mon, 14 Dec 2026 09:56:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240961;
-	bh=3l7rWgcG7kcZVeVzERa3heCRO05d/tVrM22YwFD/mIc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=J9OtIFeqOigOn8tYtOvUDllVZEJ+1rMrA7ZwMezWFZKqREUkFcOLphG8WgxlezEmQ
-	 49Z8b4V7OfXb1oTqKlHAsAvW2HZC5T5l61xY6yjXlmgmgFchvyTOkFkgDROxAX88+I
-	 6R2WN/a2zC+Wl4itNo9qs2zU8J/KNgHUQEQS8YRY8KA/0oSSkJ3arDMJF7GRowa9CA
-	 Ll9U1OwtY8Gp3mIplWsuMYPmWJwD5VmisgOq8GmQldx3cRUCWiWiqxPcJsnh3ixFtg
-	 Zms+srbasoLM3xVwJfAmIOB+hhExv96u5vtrBmRPImS90w0LJp7bMuOCyaRdFmK01k
-	 2U2GCW+apC82w==
-Subject:
- Re: [PATCH v2 2/3] bpf, sockmap: Fix recvmsg() stall on an empty UDP datagram
-From: netdev-bot+sashiko@kernel.org
-To: yangfeng59949@163.com
-Cc: john.fastabend@gmail.com, jakub@cloudflare.com, jiayuan.chen@linux.dev,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, cong.wang@bytedance.com, ast@kernel.org,
- netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Mon, 14 Dec 2026 09:35:59 +0000
-Message-ID: <179724095998.3136.15110620811826047@kernel.org>
-In-Reply-To: <20261210080717.714793-3-yangfeng59949@163.com>
-References: <20261210080717.714793-3-yangfeng59949@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797242206;
+	bh=2RvLm02GDi1ZdMmeQBV71GIzWAfU5W4DOOJ6akM1liI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=J12ZoALqOQtJ66Idl7yQwZqRR1bWOTgwlbtPA+nBPYMgttsWh1TBZGXWeXLQj0uRd
+	 2dsEeIXZzOxcmP+QN2zUJ73wyqseSGownwFHVlXyOgJGIVEnZCJoxesv9wdaeIsp+6
+	 ZuGd+otR6WSNU0I0V7n+NeDJ8GpNuQUgg3Caks3S8/LYfquWpkBjLUzsSTDwHpnePs
+	 lL8wABAiMs91DIvVdfjQ1qJnksHno+8XiPqYZoUL4tQ4kCtwqnHvYXmLlMutyON+0r
+	 BQloaMyrLGT7JUp773ynoL/skOsxrZ9lNWPjFWOC6FEoEVllyZkxr5GPjdxeG+AK0o
+	 c0APZDtg3lSKQ==
+Message-ID: <457550bc-0a19-4250-a58b-69c8b07daa45@kernel.org>
+Date: Mon, 14 Dec 2026 10:56:32 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,221 +51,107 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v2 1/6] tcp: avoid a stack canary in
+ __tcp_select_window()
+Content-Language: fr
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
+ David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Mat Martineau
+ <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+ <20261214020143.1677305-2-xuanqiang.luo@linux.dev>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261214020143.1677305-2-xuanqiang.luo@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Xuanqiang,
 
-Critical: 0 · High: 2 (1) · Medium: 0 · Low: 0
+On 14/12/2026 03:01, Xuanqiang Luo wrote:
+> __tcp_select_window() passes the address of two locals to
+> mptcp_space(), but only for MPTCP subflows.
+> 
+> With CONFIG_STACKPROTECTOR_STRONG=y, this forces a stack canary in
+> __tcp_select_window() for all TCP sockets.
+> 
+> Return both values in a small structure instead, following commit
+> 7a4cd71fa451 ("net: add vlan_get_protocol_offset_inline() helper"). On
+> ABIs that do not return 8-byte structures in registers, the compiler
+> uses a hidden stack return slot instead of passing two out-pointers.
+> 
+> While we are at it, do not compute tcp_space() and tcp_full_space()
+> for MPTCP subflows, their values were overwritten.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thank you for looking at that!
 
-- [High] The fix is UDP-only, but the same stall is still reachable on
-  AF_UNIX sockets, including through an empty UDP datagram.
-- [High] An empty UDP datagram that a sk_skb verdict program redirects
-  with BPF_F_INGRESS to a TCP socket in a sockmap still stalls that TCP…
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the commit
-  message relies on the same hazard.
-
---
-
-bpf, sockmap: Fix recvmsg() stall on an empty UDP datagram
-
-With this commit, udp_bpf_recvmsg() consumes a zero length sk_msg at the
-head of psock->ingress_msg when sk_msg_recvmsg() returns -EFAULT, and
-reports it as a zero length read. With MSG_PEEK the message stays
-queued. sk_msg_recvmsg() itself is not changed, so the TCP FIN handling
-keeps working.
-
-> diff --git a/net/ipv4/udp_bpf.c b/net/ipv4/udp_bpf.c
-> index ad57c4c9eaab6..454f2d1b56ff2 100644
-> --- a/net/ipv4/udp_bpf.c
-> +++ b/net/ipv4/udp_bpf.c
-> @@ -84,6 +84,19 @@ static int udp_bpf_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
->  	lock_sock(sk);
->  msg_bytes_ready:
->  	copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
-> +	if (copied == -EFAULT) {
-> +		struct sk_msg *msg_rx = sk_psock_peek_msg(psock);
-> +
-> +		if (msg_rx && !msg_rx->sg.size) {
-> +			if (!(flags & MSG_PEEK)) {
-> +				msg_rx = sk_psock_dequeue_msg(psock);
-> +				kfree_sk_msg(msg_rx);
-> +			}
-> +			release_sock(sk);
-> +			ret = 0;
-> +			goto out;
-> +		}
-> +	}
-
-[Severity: High]
-The empty sk_msg is only handled in udp_bpf_recvmsg(). Can the same
-stall still happen on AF_UNIX sockets in a sockmap?
-
-unix_bpf_recvmsg() in net/unix/unix_bpf.c calls the same helper on the
-same psock->ingress_msg queue. It only handles a zero return:
-
-net/unix/unix_bpf.c:unix_bpf_recvmsg() {
-    ...
-msg_bytes_ready:
-	copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
-	if (!copied) {
-    ...
-	mutex_unlock(&u->iolock);
-	sk_psock_put(sk, psock);
-	return copied;
-}
-
-So the -EFAULT from __sk_msg_recvmsg() goes straight back to userspace,
-and the empty message stays at the head of the queue.
-
-An empty sk_msg seems to have two ways to get there. First, a native
-AF_UNIX SOCK_DGRAM sender can send len == 0. unix_read_skb() passes the
-skb to the verdict path without checking its length:
-
-unix_read_skb()
-  sk_psock_verdict_recv()
-    sk_psock_verdict_apply()     /* SK_PASS */
-      sk_psock_skb_ingress_self(psock, skb, 0, 0)
-        sk_psock_skb_ingress_enqueue()   /* sg.size == 0 */
-
-Second, a remote peer can send an empty UDP datagram that gets
-redirected with BPF_F_INGRESS to a connected AF_UNIX dgram socket.
-bpf_sk_redirect_map() only requires TCP_ESTABLISHED for non-TCP
-targets. sk_psock_backlog() then calls sk_psock_skb_ingress() with
-len == 0, which queues the empty sk_msg on the unix socket. With the
-preceding "bpf, sockmap: Do not stop forwarding on a skb without data"
-patch, later datagrams keep queueing up behind it.
-
-Either way, three things follow:
-
-- the !sk_psock_queue_empty() check keeps __unix_recvmsg() from being
-  used;
-- sk_msg_is_readable() keeps poll() reporting POLLIN;
-- nothing behind the empty message can be read until close().
-
-The commit message says "UDP has no such convention". Doesn't that
-reasoning apply to AF_UNIX as well?
-
-vsock_bpf_recvmsg() in net/vmw_vsock/vsock_bpf.c has the same pattern:
-
-	copied = sk_msg_recvmsg(sk, psock, msg, len, flags);
-	while (copied == 0) {
-
-That case is less certain. It would need a zero length virtio-vsock
-OP_RW packet to reach virtio_transport_read_skb() on a stream or
-seqpacket socket.
-
-Would it make more sense to handle this once, instead of special casing
-each protocol wrapper? One option is to handle it in __sk_msg_recvmsg()
-with an exception for the TCP FIN case. Another is to not enqueue zero
-length sk_msgs for datagram sockets at all.
-
-[Severity: High]
-The commit message says:
-
-    sk_msg_recvmsg() is left untouched so the TCP is_fin handling keeps
-    working.
-
-Does that still hold when the empty message on a TCP socket came from a
-UDP datagram through a sockmap redirect?
-
-bpf_sk_redirect_map() allows a BPF_F_INGRESS redirect to any non-LISTEN
-TCP socket. For a zero length UDP skb the path is:
-
-sk_psock_skb_redirect()
-  sk_psock_backlog()
-    sk_psock_handle_skb(ingress)
-      sk_psock_skb_ingress(psock, skb, 0, 0)
-        sk_psock_skb_ingress_enqueue()  /* sg.size == 0, UDP skb */
-
-With the preceding sk_psock_backlog() patch, this counts as processed:
-
-				if (!ret && !len)
-					break;
-
-So later data queues up behind the empty message on the TCP socket.
-
-If the target psock has no verdict program, tcp_bpf_recvmsg() is used.
-It returns the -EFAULT from sk_msg_recvmsg() on every call and never
-dequeues the message.
-
-If the target has a verdict program, tcp_bpf_recvmsg_parser() relies on
-is_next_msg_fin():
-
-		if (skb && TCP_SKB_CB(skb)->tcp_flags & TCPHDR_FIN)
-			return true;
-
-For a UDP skb, that byte of skb->cb belongs to inet_skb_parm (or
-inet6_skb_parm for IPv6), not to the TCP flags. On typical little endian
-IPv4 the FIN bit would not be seen, so -EFAULT comes back on every call.
-
-If the aliased bit does happen to be set, wouldn't recvmsg() return 0 (a
-false EOF) on every call? Wouldn't it also advance tp->copied_seq for a
-FIN that doesn't exist?
-
->  	if (!copied) {
->  		long timeo;
->  		int data;
-
-[Severity: High]
-This is a pre-existing issue and this patch didn't introduce it, but the
-commit message depends on it:
-
-    Without it an empty skb is left at the head of psock->ingress_skb
-    with SK_PSOCK_TX_ENABLED cleared, and once the empty sk_msg is
-    consumed here psock_has_data() stays true forever, so
-    udp_msg_wait_data() reports data without ever sleeping and a
-    blocking recvmsg() spins on msg_bytes_ready while holding
-    lock_sock().
-
-The preceding patch avoids this only for zero length skbs. Can other
-hard errors in sk_psock_backlog() still leave an skb stuck in
-psock->ingress_skb?
-
-net/core/skmsg.c:sk_psock_backlog() {
-    ...
-				/* Hard errors break pipe and stop xmit. */
-				sk_psock_report_error(psock, ret ? -ret : EPIPE);
-				sk_psock_clear_state(psock, SK_PSOCK_TX_ENABLED);
-				goto end;
-    ...
-}
-
-The skb is not dequeued here. Once SK_PSOCK_TX_ENABLED is cleared, the
-worker never drains it.
-
-One way to get there is an egress redirect (flags == 0) to a connected
-UDP socket where skb_send_sock() -> udp_sendmsg() fails. Some examples:
-
-- -EMSGSIZE under IP_PMTUDISC_DO;
-- -EPERM from a netfilter OUTPUT drop, an LSM denial or a cgroup hook;
-- -ENETUNREACH after a route change;
-- -EDESTADDRREQ after the target disconnects.
-
-A blocking recvmsg() on that socket then loops:
-
-udp_bpf_recvmsg()
-  lock_sock(sk)
-  sk_msg_recvmsg()            /* 0, ingress_msg empty */
-  udp_msg_wait_data()
-    udp_msg_has_data()        /* 1, ingress_skb not empty, no sleep */
-  if (psock_has_data(psock))
-      goto msg_bytes_ready;
-
-The loop has no cond_resched(), no signal check and no sk_err check.
-Wouldn't that leave the task spinning and unkillable?
-
-close() would block as well, since sock_map_close() takes lock_sock().
-Removing the socket from the map doesn't purge ingress_skb either,
-because the spinning thread holds a psock reference from
-sk_psock_get().
-
+Cheers,
+Matt
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210080717.714793-1-yangfeng59949%40163.com
+Sponsored by the NGI0 Core fund.
+
