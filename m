@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290500;
-	b=ykfQaXGxIUwLs//ahiHs4u2AKz12JCPLbvBPOumyVrzz/sHRglKzIj/SA9FTuE8QWPQ+
-	 /HfXb6txSflPSTb03867/UzaioquZ/SuA+WPjrFzDCo4l78lqycM+nmH1RxRdMbyxf2A+
-	 EksjMJr8IfVj9XWnI32wYSDkUo1ycXMZ2ZbzVXMFfQ3tcGY/OkGVTOOTsCbEjInuzgDE2
-	 sI50XUUB8XXdTUWv7s22UoRljsPdcjLjhwjmSyqB9GEf84Q0I/j9aiDTbWOSDb/RLf1Ld
-	 pMQ2RZ13LrI1knT/TCSJrHtaTfW3NCb+gcu7Y8bl27zg/1VRJJa7Wb/f1EsNrXP053A==
+	t=1797290603;
+	b=OAqGym+h/NstMBev86Mu/BoCW5PdFin0eBJf49Jf6qv3vpQE/eCxU90qaMfkNP6G9sb3
+	 OXIVkhUQR8IQJoBaIw25ww4MTjQwjsf5/rFX5UYOXN5/GJi+nNA8c7wrExDShUcIB+Mut
+	 9xE74P0YrfsSXJtfhwWQo8C8r2romhCJkrRgr4Lu9Kdrx3Mop94EOehXJJsfGBYu/0i8o
+	 15JsM4f7ME4AEd34NOX2bB1MFtStB9FCyJo3CB86rmsnvRBGUVYhXeaU1eD963gW1XtcK
+	 Ua8ORKkN9RiZrhKZLSQ1dOGFLNj8rB86VxeuHfN6W2DLyXgkcNbS7HlF3Briotbn4Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290500;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=jhYeLN+i1NWEGr1L4MzBfSnZUMO+MqG300qBflpC0LI=;
-	b=GAmy+Z3/nuhJy9U9jcPVqcT6uPJnaUpXv4x9W1J8/EPfP6xxym33f6bmK1lxGbNvk4Bz
-	 Lx5sfz4dU1Yokoxo9n2bBIbA23/nH9gUbwql3t176fBpJuH0in6TRTg7inlVb5uaSrmtD
-	 FInUxt4nZfDkTXv0gsf4PPG2chVuFAeTt+Dk5O4zfyhbarqJITglFS3R54I4pup8uKNCN
-	 HAsoLkgOg1JGcgPggRYZDu8MKo+JUuaV4q0r3Sf3472Eby63y67QvlEGdIpQfKcf6AIpU
-	 VMdJ8l8YTB2vX/ysG/inMkLdjM6jPg3PW//fcirSZ+TxfMC7l3FjCfvDeUJiN9v3e4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290603;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=ejr11EKNY7VTwwgXegEbvE4xC3sRrKMPwLXypztQvKA=;
+	b=bx2H2uG02JdMfgrjh5EW2v1iQsEEluFGZEH3gh/Kw6OxNnNGzWE2XK5ZLJmwhVCsmnLQ
+	 3NCEG6k8KPFXcXsgc8+sqGjCoLbB4Y8ekyRYptGPeDPBNcUkcx23LRMEfy0hWH+1swk++
+	 txl78GNBUJcuheqZNtjyUOL8dCsfulUoKrBA5rZlmwQ12LRAEvLfTOhrb8X8uLMGIkjx+
+	 k7O+i+isOPj7KDfb/txc2As7W3PDwMsfTQh4geB/g+FyMD5itFbf5pj3WxDfbYdEKXx5o
+	 uOFSrys7NHhNlP0CNvb6Rxcbs/FZH5rsifyfMBT92AVfCSG8XkPSw9a3n+JH+zHHZvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SfzRCFV/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E5iEUIoh;
+	arc=none smtp.remote-ip=209.85.222.46
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B25606A31D;
-	Mon, 14 Dec 2026 23:21:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CA3606A31D
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 23:23:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8CA3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfzRCFV/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC611F00936;
-	Mon, 14 Dec 2026 23:21:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290499;
-	bh=jhYeLN+i1NWEGr1L4MzBfSnZUMO+MqG300qBflpC0LI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SfzRCFV/lRw2UCzsgfMM33BOB4Dag8a/GrmM/MdVnB6kG/I5VvuQDnCFgQYlnwGvF
-	 Ifvf3wh6ljFCNlvy/T7SI/LfeTsAUwVlDIowt1GLZhXKhXrhXV/QURmKbUP+WIYoqw
-	 2UXchyaC/SvNuWxzGDs2+ot5C7hwl1mgGqAcml8R62Nd7kBOcXQvvHLhMwCSNKn7Lv
-	 5ogE3MdTkL5I8Z3JvNlxHSLJF8G3WDn+Oe4E4UzSsE6uP9gQIgtiKobY26D7MA/Hye
-	 Vkvz/z/NlwJaGzM6KJnsjfl7pJcE15eZf6O7E0KWCDzd6XGhLENe/bLz5eNqeLV467
-	 fMr0zefqHWLzQ==
-Subject: Re: [PATCH net-next v4 09/13] selftests: net: tx_extra_headroom: test
- a push at TC egress
-From: netdev-bot+sashiko@kernel.org
-To: tianyi@cloudflare.com
-Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, willemb@google.com, davem@davemloft.net,
- horms@kernel.org, dkeogh@amazon.com, hawk@kernel.org, daniel@iogearbox.net,
- dwmw2@infradead.org, dtatulea@nvidia.com, noren@nvidia.com,
- alasdair@mcwilliam.dev, willemdebruijn.kernel@gmail.com,
- maciej.fijalkowski@intel.com, sdf@fomichev.me, magnus.karlsson@intel.com,
- dsahern@kernel.org, idosch@nvidia.com, ast@kernel.org,
- john.fastabend@gmail.com, donald.hunter@gmail.com, andrew+netdev@lunn.ch,
- corbet@lwn.net, skhan@linuxfoundation.org, shuah@kernel.org,
- rdunlap@infradead.org, leitao@debian.org, ast@fiberby.net,
- danieller@nvidia.com, kuniyu@google.com, bpf@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- kernel-team@cloudflare.com, nh-open-source@amazon.com,
- stephen@networkplumber.org, gustavoars@kernel.org, one-d-wide@protonmail.com,
- ameryhung@gmail.com, andrii@kernel.org, aroulin@nvidia.com,
- anilkaushikwireless@gmail.com, demosthenes.ra@gmail.com, eddyz87@gmail.com,
- emil@etsalapatis.com, hangbin.liu@linux.dev, ihor.solodrai@linux.dev,
- jiayuan.chen@linux.dev, jolsa@kernel.org, joe@dama.to, memxor@gmail.com,
- lirongqing@baidu.com, louis.scalbert@6wind.com, mkl@pengutronix.de,
- martin.lau@linux.dev, mkarsten@uwaterloo.ca, mattbobrowski@google.com,
- michael.bommarito@gmail.com, razor@blackwall.org, runyu.xiao@seu.edu.cn,
- song@kernel.org, linux@leemhuis.info, wang.zhan@smartx.com,
- yonghong.song@linux.dev, n0ps1edzz@gmail.com, bigeasy@linutronix.de,
- jlayton@kernel.org, tianyi.gao@linux.dev
-Date: Mon, 14 Dec 2026 23:21:35 +0000
-Message-ID: <179729049528.3136.4670996369631559972@kernel.org>
-In-Reply-To: <dd3737a673e88a8fa0a6bb6aa48193825165d36e.1796916434.git.tianyi@cloudflare.com>
-References: <dd3737a673e88a8fa0a6bb6aa48193825165d36e.1796916434.git.tianyi@cloudflare.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E5iEUIoh
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-99e156fe905so410366241.1
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:23:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797290601; x=1797895401; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ejr11EKNY7VTwwgXegEbvE4xC3sRrKMPwLXypztQvKA=;
+        b=E5iEUIohzynEOtNCvidGZqy3uNrwwFS0z0SA6VXEHt457C1wot8Sqn3xMgaM91WJfl
+         /Bh95K2XwsvxB9s5d0Dses3o/G98wwhKLP0MeAVQobbqX6aA0mU6SsLqOkH3SElQT8cG
+         3kr1jd1EoDhqXGDeVUVGO+ulAJfk/R5bMMD85s/CLOscyjW5GKGgyrUwIr1cLpu6fera
+         Fmj1prxDhY5jqgldpnnc810uPGc+kdnA+7Sib2cBZbsgjXE7RWw1pGffG42h9DGELUFT
+         gyCMSiUrgopisOfABFqC6lp9ccPECsnPRtDMXbJaFufJHJVHCoSnfFLwVUU9J5+Mhhhc
+         QJVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797290601; x=1797895401;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ejr11EKNY7VTwwgXegEbvE4xC3sRrKMPwLXypztQvKA=;
+        b=IzJrLs+smPz2AtHfwRE56octSWJPLbAamG83XaL5NdrtOBktgCjcjefjZkRqgbMRD8
+         ACnZOq2KkP7HjxoP9tqggnacoZnK+VK/JDe+VqMd3ieWOSQ5aglf4x4guR1w0ih/2gDO
+         SD0T3i/c6dtXuXQ9utlgjyUggQvcKwY+Xiypb0bjjl+HXiZ/OTrdmR3Y13YedrZHWdQY
+         GollOeoJ2aQvyzod9lv+YwK9V+fgG5kYwxx+8R6DAqvSwwce6c0e9FaEThcyU4+Syv4i
+         YFotGIS3o9FFE4gkEUs79O+eg6YxxRxhIRGuAFLSJ7/uLoKTTVqoEaYqaATCdahtVJz1
+         lJcw==
+X-Forwarded-Encrypted: i=1; AL+hErFNG95tkLgBXEW9YB0dyAC492p8QP7denXUQj2ai6TPPhGPJ955vjdq5Q45kmj4ViyySU4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4Qkvg5zj52WAG/DQRW/InHrgfMnwnG5IsqD+W1h/HJ6f3CjB2
+	UPfXCjN+c5DFWkyk5zEwv23zM1BY58WeO35l5doPS76HbRu1Oyfl++DxuNsXVQ==
+X-Gm-Gg: AZFdTZeA/MZmmfinzaHtbibclbWeoO8wHv8HP2DTSVnjpYFcaSSbO6A4ZjKoCzjFQAp
+	UFu00LBKcvbxSP1i/JANS0RnlaXu2DhB3qEFm1wfmUnAI7nOM0rYwSycTQ17DBZXcVJ0zpvJBki
+	tRqlyPyoK381K7Bz6W1lHXRkGjmPWqYHK4FcUFnTyw7DiLxScqM1SLgsqgmyNn6a7WH082b+cbG
+	/cpjSUPhFvWuPzi+xnXHyuTNWbdW5NEF6e6lPiiOvCw4u5+gSTzo4DqmG296QJJ7EyaJ/FzhbkF
+	kBedt/aIIRhRHbx5nGGwVSLP57RJntCbAbUkfLrHKpG47sff196iYeGFv0OG9Gfssxea39OA5g2
+	MJZDpir4pAbTCh7U3/Bh513kGfmC3oSsf557mmkKakhv9cPGFLPltOLIHFyL3HzKRX5/LWGcda8
+	G7aVMStL84Ti1CBJaCxPbUG/NiMprzhp9vqeZjXDXb+1nPyrUbpYo1j1V7GAxn5tKC/KNqVTyN8
+	pN0cw6PBTpzlGBFvJlmyB/9t3jfPNzZLFOWM79OUG/6bwjOYbzun9nAx606WI+q50PH4yo0FWZE
+	Nihx2WQiD+sZb/wOS2VwrWaEbbGYUyOKevFyWVBz4YmoGUD7wsXi5+PJugNW60heS3d4lRrXDYs
+	1PrxXD4Y4+goyYOf7T60MVwFm3X5O0ARTqz1k4b5JQpd6dVKMwYUOG/g=
+X-Received: by 2002:a05:6102:38c6:b0:7db:13da:e314 with SMTP id ada2fe7eead31-7dbbd347189mr133399137.2.1797290601428;
+        Mon, 14 Dec 2026 15:23:21 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbc0803235sm29469137.9.2026.12.14.15.23.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 15:23:20 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 15:22:58 -0800
+Message-Id: <DNKUC59U73KV.3JSTON7FGXUJ4@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Mac K." <mackontny@gmail.com>, <bpf@vger.kernel.org>
+Cc: <andrii@kernel.org>, <eddyz87@gmail.com>, <ihor.solodrai@linux.dev>,
+ <daniel@iogearbox.net>
+Subject: Re: [PATCH bpf v2] libbpf: reject reserved st_shndx for STT_SECTION
+ symbols in linker
+In-Reply-To: <CABbdYBNf7EruhAMeEk2hhB+-mVh9L=hVtdBkHKa-f1FHdoPWiw@mail.gmail.com>
+References: <CABbdYBNf7EruhAMeEk2hhB+-mVh9L=hVtdBkHKa-f1FHdoPWiw@mail.gmail.com>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -85,86 +102,11 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Sun, Dec 13, 2026 at 05:06 PM Mac K. <mackontny@gmail.com> wrote:
+> Later, linker_append_elf_relos() indexes obj->secs[src_sym->st_shndx]
+> directly whenever a relocation references an STT_SECTION symbol,
+> causing an out-of-bounds read and SEGV on malformed ELF inputs.
 
-Low priority / nit picks for your consideration:
+That's not a bug. libbpf trusts ELF.
 
-- [Low] No test in the series covers the tcx bpf_link paths that the
-  commit "bpf, tcx: Set tx_extra_headroom from a decl tag on egress…
-
---
-
-selftests: net: tx_extra_headroom: test a push at TC egress
-
-This adds test cases for the "tx_extra_headroom:<bytes>" decl tag on tcx
-egress programs. New BPF programs push 20 or 102 bytes after the MAC
-header with bpf_skb_adjust_room() and record whether skb->head was
-reallocated. The Python cases check the untagged and tagged pushes,
-detach, XDP on the peer, two tagged programs, and the 512 byte limit.
-
-> diff --git a/tools/testing/selftests/net/tx_extra_headroom.py b/tools/testing/selftests/net/tx_extra_headroom.py
-> index b8e7304bf9332..3974cea5ee6fe 100755
-> --- a/tools/testing/selftests/net/tx_extra_headroom.py
-> +++ b/tools/testing/selftests/net/tx_extra_headroom.py
-
-[ ... ]
-
-> +def test_push_detach() -> None:
-> +    """Check that detaching the tagged program clears tx_extra_headroom."""
-> +    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
-> +        _setup_veth(peer_ns)
-> +        map_id = _load_progs()
-> +        _attach_tcx("veth0", "egress", "record")
-> +        _attach_tcx("veth0", "egress", "push_tagged")
-> +        _send_udp4()
-> +        ksft_eq(_read_bss(map_id)["tx_extra_headroom"], PUSH_LEN)
-> +        # Without a program argument, bpftool detaches the last program.
-> +        bpftool("net detach tcx_egress dev veth0")
-
-[Severity: Low]
-Every new case attaches through _attach_tcx(), which runs:
-
-    bpftool(f"net attach tcx_{direction} pinned {PIN_DIR}/{prog} dev {dev}")
-
-This detach also goes through bpftool. In bpftool these calls become
-do_attach_tcx()->bpf_prog_attach() and do_detach_tcx()->bpf_prog_detach().
-That means the only callers of tcx_set_tx_extra_headroom() in
-kernel/bpf/tcx.c that get exercised are tcx_prog_attach() and
-tcx_prog_detach().
-
-The other three callers are on the bpf_link side:
-
-    tcx_link_prog_attach()
-    tcx_link_release()
-    tcx_link_update()
-
-As far as I can tell, nothing in the series runs any of them. The
-selftests/bpf patch only adds verifier load tests in
-verifier_tx_extra_headroom.c and attaches nothing. The later patches use
-the same bpftool helpers.
-
-tcx_link_release() runs when the link fd is closed or the owning process
-exits. If the base were recomputed wrongly there, the tag's headroom
-would stay in dev->tx_extra_headroom, and no test would catch it.
-
-Could the link paths get coverage too?
-
-The notes below the cut say:
-
-  Replacing a program with BPF_F_REPLACE or BPF_LINK_UPDATE is not
-  tested, because bpftool cannot do either.
-
-They don't mention that link attach and link release are also untested.
-test_progs can already create, update and release tcx links with libbpf,
-for example prog_tests/tc_links.c using bpf_program__attach_tcx(). Would
-a small test there cover all three link paths?
-
-> +        _send_udp4()
-> +        ksft_eq(_read_bss(map_id)["tx_extra_headroom"], 0)
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796916434.git.tianyi%40cloudflare.com
+pw-bot: cr
