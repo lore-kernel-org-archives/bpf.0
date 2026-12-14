@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263913;
-	b=chUu/Y2064K/bf1P/YqeY61Q9UQClbdPFYiC0S3wxO1UZOUsi/N36k1pmipS7tOXu8tx
-	 mk8VN2KJ0BY+dlfnGaztThXCFYUIo2t+dO6imvjoQJulloecDwBuCm4jWdC6+u+KMYmBh
-	 wHWRP//riwn9wM7anteD0h5fR71x2nKFKG0sXLxKAvoUwJ/HI0wvG73Ua/gAQ2OM1qqB6
-	 edS7zlLXAiCqFS27fKySPry3Eo7SzQe8hXTBOpVXaw9RceWQddkM3VRqGnqsx669AQR/g
-	 OnMFxVIXpDzAig1oh48tAmNAC6IjC+yCCvwW5GjAOzapQeGlEmEurJiuLo0NIjFX5eQ==
+	t=1797263915;
+	b=NATdm+NuBQxAGYTxEf0Mx/b2OruyqVpy1GaAD1UsHuLB8lxWIomS8rS5qdy+bcGAfXLl
+	 WT7XjZMxFo+JueHMh2lj1J9rLr1wFwfq9Er9W3GBAixjuGq38V9TNSjM9ne1lTfw7R8eP
+	 IpyjlJa2kkZDUx6Yl3mkjr1M4kpl+/Ie4otuHO+eUsXGIY3F7J4xNrD/9wPt99okrcoj0
+	 cDUtzxkY98DNmGitmizYk2tQ8FvIa1mKgKa/XkC5Tbf//NOw1gs35Y5aQAdok1h7qIZwU
+	 2RQSWSV1deItOH5FxZXpIe3IpfHSjh3xUYEapoDXmlEuDifryFBw+MjxIk1WrSfya6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263915;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=PU4J5a1QGba0xBteNmuNeZ/Y5MPqjk1YAs0mk5VY9hA=;
-	b=IKyXmDLgAwHXHp5Zy1u9um1xAvDxLpFe69tAcF6g9QjIO16DfrWvOdlZP3GI5kjp7Yuz
-	 iZl/klISfGErI21OrULudiKYgf8zy55BkVH24t/aovcmlGgKDbilL8YINTblfjYs6FMdl
-	 Vx3kyNO0Dxd6KygMe28Gb92ixlL+G9c+bYcaySoK2vDz+ZhdG0dLvBdTrM4vDQ6Gr0lzH
-	 HxOk3HKbjkeks+jZfwX2EWNHQq9FV7EebK1WmeEEQE984pIomRD1RgNIAqzwVUvB1l+wm
-	 Q3q8YiZFkX+5Kt9/khgHtDOYTbSVwibyMAyelhWe+k1f4ZujVDwum0wTmds+LtLKfTg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QL6grfyR//fkpXMyN0Bl+uGM1NQzJjdUIClLhSG9vog=;
+	b=bOHx3Iox/8H2B0lMnnQ8W2zDLNgKAe0R4xnogOZc9Uczszu3VEm283RugmT0RA3gKpF4
+	 YHcx0pANsA0zK0XmJ23zaf5uRIoEzQHensD9+T7O6VimW69O19+2YqGSsFlrkuPhXT1rL
+	 qXmrEZhAKEK18+5l+MclZxcCwWwwIJPf2Bv8bwuuXo+acbsE/oRE0UXD4TrA11Hyighvp
+	 M0wPjY7kG5WYjJAVI7xxrbn+UO5CspEXUmx8qvC/8fOAJzJz3oX1x8PzOH8/VEbAi2NtJ
+	 9dGcLaviQpDkadEVVbict+FdHQugbtJn2yTpesGQZ7SujbSLE3Bq/2j5AK7hgmX41UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vnnLpDtL;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKhebW6e;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3610606A329
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:58:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3610606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD9A606A329
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:58:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CD9A606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vnnLpDtL
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so2563174f8f.0
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 07:58:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKhebW6e
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso18807385e9.3
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 07:58:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797263911; x=1797868711; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PU4J5a1QGba0xBteNmuNeZ/Y5MPqjk1YAs0mk5VY9hA=;
-        b=vnnLpDtLwJg8VF98hMkB9SarqD8fyRIGY3ACa9LpR9snNGf29jzjXq9fFS9d3uT1Aa
-         Mp8s57RdL5DYNeFKBKTMfHVPUBUtBqraHe607Gv3FiEwiGw5dQGPWvExqWk7qlsGNgIk
-         lWFft2OykqEsbZanoF8tYoHf1k+ehZnkNAMyz1NS7HkTIOqx/etaWpq0bd4FPlK1LcBW
-         OWQhmPNbaNfJBVSxTSxlSlbJUsOhWU3OutKU9i52qGybV2Yhs9L+COurKLHvVKOeq2yb
-         v9rXOs9Us92HJscmt+OV4X2vCsgVxZnhGf3mTrzx1yKlu113bP/rcCtyoFNnWH/0Bm06
-         CvSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263911; x=1797868711;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797263914; x=1797868714; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PU4J5a1QGba0xBteNmuNeZ/Y5MPqjk1YAs0mk5VY9hA=;
-        b=Gq2rTbbHmHCWSyMoitI1XVJgT0trlL26T+Ts5ApGH6ucpLD2HEnFXm6ziBKWDnOm1F
-         b0g4ZXQERq5AdsXjxfVHJ2/KYCtFzcmGEsFovotpJw9K8yUhpyP0U8h+BsLNqZUGKK5w
-         M+EKeeqV8vZukylm9lLTk9Xj/z7TEXaYKGn7q6R0O+B8EQeGqIRxQnp0zWp67I+8v8bq
-         FJfNZgGFwT/Ea0s789dqOj8Mjb66iDO51bqZUsAFBNpz02Zhy1NE3isK0fSGkm93I/uh
-         lGaR/KMNYjODEa2RN/E26UU2ffMC7JNc09F05VojbfsTgCLGD0Vr9w9l7mCHYl26Gq29
-         HBcw==
-X-Gm-Message-State: AB4q+uHCr+hCqDSLhS9RNdnfXq0zmAzPPPj15enJyT/W7M1+R/ePyOhM
-	LSa6ROLxDnCTlJ9FwCbFH+fu0EMAYEcROiM3QBreRoY+1xV2uWKVymbjDb/GkrB+
-X-Gm-Gg: AZFdTZc4MP0id9DEmvHiTE6Uxj9STKSWTx0/HBiwa6Wq6XgLxwWzlri+LfJZLj7g5/N
-	v+X7ygdzIXUF7DZprevTcTVQTopU8JWhAeTZOS0w90YaGQrZ3WU4ssmjweFh4/eaK+ATPLeOSKo
-	rmznEuLDecQnbCk6Jvy8245sgz+YDzAe04ydAgdT0LcCMlCIx6ByUmTvjjr54FuHEbw8Sk/f9BH
-	lhtQX5CAv8bim4NVvXHOOSwbEkd23JhCGaUxf2A4aWxsgNgIhfdPHthRogsrAY2/9T4fTInfqV+
-	BRVq1i4TK7wv6M06AACs5ZVYIttSktAkWgPhkPGt7Awe6cBJmlxEh3NfvGFWwFxQXvMyyqPy10x
-	rJy/1KgHBT8HzlxCoANIsZN5E/UdEUkv+0/AsbEZPR4sjEuuIFVEgFE2dVO/pAK3ZXd6Xj4RzFT
-	w/6NLAW3ivEr5ennNicR3Wqtm637rSm7CtcRz92JdPzcgpFW93c9D7iopLY884u+etkSKiS71LJ
-	VHS4e2mTyviNq8JPI65AtTEkHF0lvRngUgc666+Og3fLMywYmrCx5egFNvbBgx0/EVsblDtL0bq
-	CEvYJGW6e6l/ucwx/9hTIKZPdeaPFa9nXChh/9+F7x4ijy8=
-X-Received: by 2002:a05:6000:2c0a:b0:4e0:2b75:635c with SMTP id ffacd0b85a97d-4e5593b0e13mr9440494f8f.16.1797263911027;
-        Mon, 14 Dec 2026 07:58:31 -0800 (PST)
+        bh=QL6grfyR//fkpXMyN0Bl+uGM1NQzJjdUIClLhSG9vog=;
+        b=KKhebW6eEeXYJy3tBiMOWQODD7i80fKhRfnha4SjERSFex/gY5ORv+3qZzdOueX8PN
+         B52v4yIykm01fETAhhPC3c4Dh1WRIxGMm5xvN13ZifpEPScNbmFzujliUATIF2NpQJzK
+         WDFK3Ll1LnPcUkannPhivpiq699obk17SAETdwYYQKcCTxFv2Q67gjd1UYh20V+sxjhv
+         735+yYZUPDim6mDdOOeg9sEXSU7zVkvmFVpuZoQs1OZcsWh1+OZg0mZI8PgZgMzB1zAh
+         XjhWuSHZ/xtBhNFco+756+HUv0M6ZW0q4iQwBPXTW+sIi/ARpsp5kyeWhyw6zfmaguCR
+         Isfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797263914; x=1797868714;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QL6grfyR//fkpXMyN0Bl+uGM1NQzJjdUIClLhSG9vog=;
+        b=SUspk7zV3sKefB6qXnalreWfZgyizV73k99y5KQD5dAF7cUrYwPE1SBERzjU9w4SYn
+         H08/klEJzJ3iB4/7wNpWnibOwyJt1WbxX2djaBjsBL7ilOae/B6oZAWbyzrE399QJqAM
+         tw13wuDDvJ8xxOIqk8Cal9jKRt0tuIM67vKL7MaLVL5LmkTVuSqClh6McrB8z0V58vPJ
+         nEIllZYCu9tROx8hNXEpTApOcKUoqLENAJ3iZDNhsUuY0gPj1/i/YGY4Mw4FQi4TdPe+
+         4oxtGzrL3fBEbm8ZL5ffkP9fF20/y6yN4AsaukAX8fHC4FGCrvOt0FfwlNdNoDlM8t3w
+         OIqA==
+X-Gm-Message-State: APuU4Z+eONEyuAs5PO17Zu4fuL9cUwwXaJazQtHMvXAmK1emER8uo4PJ
+	QJUmwJbioMWF/XWdUL+6l87IV9GLk60H/tV37P3H6IstdxXjtXdM0NydxSl91GIC
+X-Gm-Gg: AZFdTZdupbubDCZ2gqLIp3xu9DxPkkn3sQY2wJE6qmSSQkwXzSW78CpBLSHWgtJpt37
+	lqYDvzfb175dyXJz0tOF0gkuiLfmGlyXRlpLMGB0XINLLJoQVvPqTcX9hscPZlhIhAh1bH6GmhQ
+	b14VD/1UqQ5A+DU0qtaYwNe56cTXMPV4vYyz2teen/S4vOKpcKsZwH7QlWMQICbwq7EKDzK1gHf
+	zgyPuzWsFzg7YVojNSdPADB24q8HxS9uIYfZFS6CI0wfqu4uDMyuw2bQZrIvbDBS5hmOHE/dNTc
+	UD4bOynJWAgXfxYMAy0cuLhxwJWtdvNbN4oNmJONGCTbB8CKibXo+P7Qn+eKbZ9iVwwHAMC8RvN
+	IwJmhK8ghK6o6pAHqUE47qKxxBSHIuFoA1WNIe4mH45cG+RgzSBJFmFG6hUmfa3YhiX3A/WLsfH
+	zFYXkAEY8RDLEKeP/8E3F4sTfogm/Og68lRDeZCO0QIhEa2EmBBPuhxKi5x+EQGiDQXJE/u9nVC
+	DZQbyg16L3ZQRQ3Ax4gALi4VbP6rxVLYTwzsNBtEHAUTboWwt1as1pBmfWKJ8rskVCddozT0Wm2
+	+Sp6acbfHBvar57SZsdSKPjTwXnm8UnGXDtFuGn9WoZ/A+8=
+X-Received: by 2002:a05:600c:3e0f:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bc34d620dcmr132729775e9.16.1797263913696;
+        Mon, 14 Dec 2026 07:58:33 -0800 (PST)
 Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e674706b57sm10959583f8f.30.2026.12.14.07.58.30
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e674706b57sm10959583f8f.30.2026.12.14.07.58.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:58:30 -0800 (PST)
+        Mon, 14 Dec 2026 07:58:33 -0800 (PST)
 From: Anton Protopopov <a.s.protopopov@gmail.com>
 To: bpf@vger.kernel.org,
 	Alexei Starovoitov <ast@kernel.org>,
@@ -91,10 +93,12 @@ To: bpf@vger.kernel.org,
 	John Fastabend <john.fastabend@gmail.com>,
 	KP Singh <kpsingh@kernel.org>
 Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH bpf-next 1/2] bpf: Reject fmod_ret programs on functions which return void
-Date: Mon, 14 Dec 2026 16:10:22 +0000
-Message-ID: <20261214161027.186610-1-a.s.protopopov@gmail.com>
+Subject: [PATCH bpf-next 2/2] selftests/bpf: Test fmod_ret on a security hook which returns void
+Date: Mon, 14 Dec 2026 16:10:23 +0000
+Message-ID: <20261214161027.186610-2-a.s.protopopov@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214161027.186610-1-a.s.protopopov@gmail.com>
+References: <20261214161027.186610-1-a.s.protopopov@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,46 +110,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An fmod_ret program can attach to any function with the "security_"
-prefix. Some of them return void, for example security_task_free(). A
-program which returns a nonzero value skips such a function. Its
-caller cannot see the skip and goes on as if the function had run.
-Commit 6ba43b761c41 ("bpf: Attachment verification for
-BPF_MODIFY_RETURN") meant to allow only functions which return an
-int. Reject fmod_ret programs on functions which return void.
+Check that an fmod_ret program is rejected on security_file_free(),
+which returns void.
 
-Fixes: 6ba43b761c41 ("bpf: Attachment verification for BPF_MODIFY_RETURN")
 Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 ---
- kernel/bpf/verifier.c | 11 +++++++++++
+ tools/testing/selftests/bpf/progs/verifier_lsm.c | 11 +++++++++++
  1 file changed, 11 insertions(+)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 7ed3721194b2..d508763eb9e5 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -26253,6 +26253,11 @@ static int check_ext_args(struct bpf_verifier_log *log, const struct bpf_prog *p
- 	return 0;
+diff --git a/tools/testing/selftests/bpf/progs/verifier_lsm.c b/tools/testing/selftests/bpf/progs/verifier_lsm.c
+index 8fbf7862265f..4b2879edadf3 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_lsm.c
++++ b/tools/testing/selftests/bpf/progs/verifier_lsm.c
+@@ -127,6 +127,17 @@ __naked int void_retval_test2(void *ctx)
+ 	::: __clobber_all);
  }
  
-+static bool func_model_returns_void(const struct btf_func_model *m)
++SEC("fmod_ret/security_file_free")
++__failure __msg("security_file_free() returns void and is not modifiable")
++__description("fmod_ret bpf prog on a hook which returns void")
++__naked int fmod_ret_void_hook(void *ctx)
 +{
-+	return !m->ret_size;
++	asm volatile (
++	"r0 = 0;"
++	"exit;"
++	::: __clobber_all);
 +}
 +
- int bpf_check_attach_target(struct bpf_verifier_log *log,
- 			    const struct bpf_prog *prog,
- 			    const struct bpf_prog *tgt_prog,
-@@ -26617,6 +26622,12 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
- 			return -EOPNOTSUPP;
- 		}
- 
-+		if (prog->expected_attach_type == BPF_MODIFY_RETURN &&
-+		    func_model_returns_void(&tgt_info->fmodel)) {
-+			bpf_log(log, "%s() returns void and is not modifiable\n", tname);
-+			return -EINVAL;
-+		}
-+
- 		/*
- 		 * *.multi programs don't need an address during program
- 		 * verification, we just take the module ref if needed.
+ SEC("lsm/getprocattr")
+ __description("lsm disabled hook: getprocattr")
+ __failure __msg("points to disabled hook")
