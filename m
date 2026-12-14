@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263115;
-	b=GyKMB2E8cipJPhaAIhx2MviV9GIql9ggDV7PvpvPh+FcLwb/hdLE7yjVXDxgt13vSqYO
-	 DZby/d7t75vfkIaoUegq9I1vxWd6jauTNfRmRlhECd1zTN7QfQDtnpVRhBfvkJeC0lZ5s
-	 hyN/hkHBOLhwsBcJBvwzViTyjFFlKI7N9hJgbDdYbjJEfIz4KcelfKwS4ifCCi9/qZfHA
-	 xHwurY0pncC886Ixj7hyOWpqwS8RmvJovB8f2dGKWZi29N8BETVDnIApcsFWwSMRLzu4u
-	 JuxbkTmpfA5LVmjiLl6ZG12GLV60lqJzgYNyV90B8GxS5+zQxNVmTwTzdu5UAXamMNA==
+	t=1797263913;
+	b=chUu/Y2064K/bf1P/YqeY61Q9UQClbdPFYiC0S3wxO1UZOUsi/N36k1pmipS7tOXu8tx
+	 mk8VN2KJ0BY+dlfnGaztThXCFYUIo2t+dO6imvjoQJulloecDwBuCm4jWdC6+u+KMYmBh
+	 wHWRP//riwn9wM7anteD0h5fR71x2nKFKG0sXLxKAvoUwJ/HI0wvG73Ua/gAQ2OM1qqB6
+	 edS7zlLXAiCqFS27fKySPry3Eo7SzQe8hXTBOpVXaw9RceWQddkM3VRqGnqsx669AQR/g
+	 OnMFxVIXpDzAig1oh48tAmNAC6IjC+yCCvwW5GjAOzapQeGlEmEurJiuLo0NIjFX5eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263115;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=2h4cGhzyNEwzzUMW5GHVCLXerYs0z/SfADej3KsD0Fs=;
-	b=haDoduClsp/IHaIwVjoBwGkOVJsi8enRApNrnHPu3cF1XJqof1pBVw+bgfwSmsQl/f8x
-	 d/9sflw9diMaV+m9jOzafm+F4QSTqz3nnk1QDabyHruEKxSyJd+C9x/zufac14D9i+CbE
-	 GbSKtw5X1RVF87C5jxXC9EAEMbZurcOLhWsi986KwL9PwbI2rFuLpyq4NyT+Uw2D1YAFK
-	 D9qoSeFI/WsBtuF3/oIj9xFLLG+G/A1XUpYofx4RL4YMw8kcARHsnhkUcTFFCd0DI2YS6
-	 vPbrbMpEOQZKIE9V8b6vTTvNAkpfvJ5kpvgrko9dm3/6dDBSzXm6wOVhDAX4PMglXKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263913;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=PU4J5a1QGba0xBteNmuNeZ/Y5MPqjk1YAs0mk5VY9hA=;
+	b=IKyXmDLgAwHXHp5Zy1u9um1xAvDxLpFe69tAcF6g9QjIO16DfrWvOdlZP3GI5kjp7Yuz
+	 iZl/klISfGErI21OrULudiKYgf8zy55BkVH24t/aovcmlGgKDbilL8YINTblfjYs6FMdl
+	 Vx3kyNO0Dxd6KygMe28Gb92ixlL+G9c+bYcaySoK2vDz+ZhdG0dLvBdTrM4vDQ6Gr0lzH
+	 HxOk3HKbjkeks+jZfwX2EWNHQq9FV7EebK1WmeEEQE984pIomRD1RgNIAqzwVUvB1l+wm
+	 Q3q8YiZFkX+5Kt9/khgHtDOYTbSVwibyMAyelhWe+k1f4ZujVDwum0wTmds+LtLKfTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ues0YjZk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vnnLpDtL;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC25606A31D;
-	Mon, 14 Dec 2026 15:45:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3610606A329
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:58:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3610606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ues0YjZk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA701F00936;
-	Mon, 14 Dec 2026 15:45:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263115;
-	bh=2h4cGhzyNEwzzUMW5GHVCLXerYs0z/SfADej3KsD0Fs=;
-	h=Date:From:To:Cc:Subject;
-	b=Ues0YjZkTnsyiv5hlmTPmGshHvKpgZ5WtXrv3cxwVzj2cfScfzPWSVcLmyQwF9RVT
-	 aD0OS3Iviu0wzbxHJBPSXB/eueNJQ1H3wUDjycckrVAWXZ5MZxPtTrrcZfYJA9Ajef
-	 LJnMn7pccjZ2aqiUgca6GwYsAi+j3U5zT5811qAz/mggxDJKcorHjRyGEiKh//nrto
-	 12LcSXZiSWWb+yZIvCRczYPGTKLqHyXcXM33yQxP62tIb1kuXKoRBr2ontm7lRgZJ2
-	 kYutCDc3T+yN5YrWhre4Hwe2p8vj/t7g+9YfCcCjQM+a5o9V9qlqxQgzT2MkJGMt0A
-	 NrMoYHdJzpAcA==
-Date: Mon, 14 Dec 2026 15:45:10 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vnnLpDtL
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so2563174f8f.0
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 07:58:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797263911; x=1797868711; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PU4J5a1QGba0xBteNmuNeZ/Y5MPqjk1YAs0mk5VY9hA=;
+        b=vnnLpDtLwJg8VF98hMkB9SarqD8fyRIGY3ACa9LpR9snNGf29jzjXq9fFS9d3uT1Aa
+         Mp8s57RdL5DYNeFKBKTMfHVPUBUtBqraHe607Gv3FiEwiGw5dQGPWvExqWk7qlsGNgIk
+         lWFft2OykqEsbZanoF8tYoHf1k+ehZnkNAMyz1NS7HkTIOqx/etaWpq0bd4FPlK1LcBW
+         OWQhmPNbaNfJBVSxTSxlSlbJUsOhWU3OutKU9i52qGybV2Yhs9L+COurKLHvVKOeq2yb
+         v9rXOs9Us92HJscmt+OV4X2vCsgVxZnhGf3mTrzx1yKlu113bP/rcCtyoFNnWH/0Bm06
+         CvSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797263911; x=1797868711;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PU4J5a1QGba0xBteNmuNeZ/Y5MPqjk1YAs0mk5VY9hA=;
+        b=Gq2rTbbHmHCWSyMoitI1XVJgT0trlL26T+Ts5ApGH6ucpLD2HEnFXm6ziBKWDnOm1F
+         b0g4ZXQERq5AdsXjxfVHJ2/KYCtFzcmGEsFovotpJw9K8yUhpyP0U8h+BsLNqZUGKK5w
+         M+EKeeqV8vZukylm9lLTk9Xj/z7TEXaYKGn7q6R0O+B8EQeGqIRxQnp0zWp67I+8v8bq
+         FJfNZgGFwT/Ea0s789dqOj8Mjb66iDO51bqZUsAFBNpz02Zhy1NE3isK0fSGkm93I/uh
+         lGaR/KMNYjODEa2RN/E26UU2ffMC7JNc09F05VojbfsTgCLGD0Vr9w9l7mCHYl26Gq29
+         HBcw==
+X-Gm-Message-State: AB4q+uHCr+hCqDSLhS9RNdnfXq0zmAzPPPj15enJyT/W7M1+R/ePyOhM
+	LSa6ROLxDnCTlJ9FwCbFH+fu0EMAYEcROiM3QBreRoY+1xV2uWKVymbjDb/GkrB+
+X-Gm-Gg: AZFdTZc4MP0id9DEmvHiTE6Uxj9STKSWTx0/HBiwa6Wq6XgLxwWzlri+LfJZLj7g5/N
+	v+X7ygdzIXUF7DZprevTcTVQTopU8JWhAeTZOS0w90YaGQrZ3WU4ssmjweFh4/eaK+ATPLeOSKo
+	rmznEuLDecQnbCk6Jvy8245sgz+YDzAe04ydAgdT0LcCMlCIx6ByUmTvjjr54FuHEbw8Sk/f9BH
+	lhtQX5CAv8bim4NVvXHOOSwbEkd23JhCGaUxf2A4aWxsgNgIhfdPHthRogsrAY2/9T4fTInfqV+
+	BRVq1i4TK7wv6M06AACs5ZVYIttSktAkWgPhkPGt7Awe6cBJmlxEh3NfvGFWwFxQXvMyyqPy10x
+	rJy/1KgHBT8HzlxCoANIsZN5E/UdEUkv+0/AsbEZPR4sjEuuIFVEgFE2dVO/pAK3ZXd6Xj4RzFT
+	w/6NLAW3ivEr5ennNicR3Wqtm637rSm7CtcRz92JdPzcgpFW93c9D7iopLY884u+etkSKiS71LJ
+	VHS4e2mTyviNq8JPI65AtTEkHF0lvRngUgc666+Og3fLMywYmrCx5egFNvbBgx0/EVsblDtL0bq
+	CEvYJGW6e6l/ucwx/9hTIKZPdeaPFa9nXChh/9+F7x4ijy8=
+X-Received: by 2002:a05:6000:2c0a:b0:4e0:2b75:635c with SMTP id ffacd0b85a97d-4e5593b0e13mr9440494f8f.16.1797263911027;
+        Mon, 14 Dec 2026 07:58:31 -0800 (PST)
+Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e674706b57sm10959583f8f.30.2026.12.14.07.58.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 07:58:30 -0800 (PST)
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+To: bpf@vger.kernel.org,
 	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>, bpf <bpf@vger.kernel.org>,
-	Networking <netdev@vger.kernel.org>
-Cc: Ada Couprie Diaz <ada.coupriediaz@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Will Deacon <will@kernel.org>
-Subject: linux-next: manual merge of the bpf-next tree with the arm64 tree
-Message-ID: <ayAPBqgTKrRA8nLB@sirena.org.uk>
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	KP Singh <kpsingh@kernel.org>
+Cc: Anton Protopopov <a.s.protopopov@gmail.com>
+Subject: [PATCH bpf-next 1/2] bpf: Reject fmod_ret programs on functions which return void
+Date: Mon, 14 Dec 2026 16:10:22 +0000
+Message-ID: <20261214161027.186610-1-a.s.protopopov@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -63,313 +104,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="RpwjCUMvyWm6bZKx"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+An fmod_ret program can attach to any function with the "security_"
+prefix. Some of them return void, for example security_task_free(). A
+program which returns a nonzero value skips such a function. Its
+caller cannot see the skip and goes on as if the function had run.
+Commit 6ba43b761c41 ("bpf: Attachment verification for
+BPF_MODIFY_RETURN") meant to allow only functions which return an
+int. Reject fmod_ret programs on functions which return void.
 
---RpwjCUMvyWm6bZKx
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Fixes: 6ba43b761c41 ("bpf: Attachment verification for BPF_MODIFY_RETURN")
+Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+---
+ kernel/bpf/verifier.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Hi all,
-
-Today's linux-next merge of the bpf-next tree got a conflict in:
-
-  arch/arm64/include/asm/insn.h
-
-between commit:
-
-  91df52e0ba0a9 ("arm64: insn: clean-up memory barrier types")
-
-=66rom the arm64 tree and commit:
-
-  5e78ba604d50e ("arm64, insn: Drop the unused outer shareable barrier type=
-s")
-
-=66rom the bpf-next tree.  This kept Ada's version of _MB_OSH, there was a=
-=20
-case statement referencing it and they're both cleanups so it seemed the
-better side to err on.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --combined arch/arm64/include/asm/insn.h
-index 32e3f842b258d,b14979eea9220..0000000000000
---- a/arch/arm64/include/asm/insn.h
-+++ b/arch/arm64/include/asm/insn.h
-@@@ -7,12 -7,10 +7,12 @@@
-   */
-  #ifndef	__ASM_INSN_H
-  #define	__ASM_INSN_H
- +#include <linux/bits.h>
-  #include <linux/build_bug.h>
-  #include <linux/types.h>
- =20
-  #include <asm/insn-def.h>
- +#include <asm/sysreg.h>
- =20
-  #ifndef __ASSEMBLER__
- =20
-@@@ -114,22 -112,34 +114,22 @@@ enum aarch64_insn_register=20
-  	AARCH64_INSN_REG_SP =3D 31  /* Stack pointer: as load/store base reg */
-  };
- =20
- -enum aarch64_insn_special_register {
- -	AARCH64_INSN_SPCLREG_SPSR_EL1	=3D 0xC200,
- -	AARCH64_INSN_SPCLREG_ELR_EL1	=3D 0xC201,
- -	AARCH64_INSN_SPCLREG_SP_EL0	=3D 0xC208,
- -	AARCH64_INSN_SPCLREG_SPSEL	=3D 0xC210,
- -	AARCH64_INSN_SPCLREG_CURRENTEL	=3D 0xC212,
- -	AARCH64_INSN_SPCLREG_DAIF	=3D 0xDA11,
- -	AARCH64_INSN_SPCLREG_NZCV	=3D 0xDA10,
- -	AARCH64_INSN_SPCLREG_FPCR	=3D 0xDA20,
- -	AARCH64_INSN_SPCLREG_DSPSR_EL0	=3D 0xDA28,
- -	AARCH64_INSN_SPCLREG_DLR_EL0	=3D 0xDA29,
- -	AARCH64_INSN_SPCLREG_SPSR_EL2	=3D 0xE200,
- -	AARCH64_INSN_SPCLREG_ELR_EL2	=3D 0xE201,
- -	AARCH64_INSN_SPCLREG_SP_EL1	=3D 0xE208,
- -	AARCH64_INSN_SPCLREG_SPSR_INQ	=3D 0xE218,
- -	AARCH64_INSN_SPCLREG_SPSR_ABT	=3D 0xE219,
- -	AARCH64_INSN_SPCLREG_SPSR_UND	=3D 0xE21A,
- -	AARCH64_INSN_SPCLREG_SPSR_FIQ	=3D 0xE21B,
- -	AARCH64_INSN_SPCLREG_SPSR_EL3	=3D 0xF200,
- -	AARCH64_INSN_SPCLREG_ELR_EL3	=3D 0xF201,
- -	AARCH64_INSN_SPCLREG_SP_EL2	=3D 0xF210
- +/* System register encoding for MRS/MSR (register) instructions. */
- +#define AARCH64_INSN_SYSREG_OFFSET	5
- +#define AARCH64_INSN_SYSREG_MASK	GENMASK(20, AARCH64_INSN_SYSREG_OFFSET)
- +#define __AARCH64_INSN_SYSREG_FROM_DEF(sysreg) \
- +	AARCH64_INSN_SYSREG_##sysreg =3D SYS_##sysreg
- +
- +
- +/* Do not duplicate encodings: we already define them in <asm/sysreg.h> */
- +enum aarch64_insn_system_register {
- +	__AARCH64_INSN_SYSREG_FROM_DEF(SP_EL0),
- +	__AARCH64_INSN_SYSREG_FROM_DEF(TPIDR_EL1),
- +	__AARCH64_INSN_SYSREG_FROM_DEF(DAIF),
- +	__AARCH64_INSN_SYSREG_FROM_DEF(TPIDR_EL2),
-  };
- =20
- -enum aarch64_insn_system_register {
- -	AARCH64_INSN_SYSREG_TPIDR_EL1	=3D 0x4684,
- -	AARCH64_INSN_SYSREG_TPIDR_EL2	=3D 0x6682,
- -	AARCH64_INSN_SYSREG_SP_EL0	=3D 0x4208,
- -};
- +#undef __AARCH64_INSN_SYSREG_FROM_DEF
- =20
-  enum aarch64_insn_variant {
-  	AARCH64_INSN_VARIANT_32BIT,
-@@@ -160,6 -170,8 +160,8 @@@ enum aarch64_insn_branch_type=20
-  	AARCH64_INSN_BRANCH_RETURN,
-  	AARCH64_INSN_BRANCH_COMP_ZERO,
-  	AARCH64_INSN_BRANCH_COMP_NONZERO,
-+ 	AARCH64_INSN_BRANCH_TEST_ZERO,
-+ 	AARCH64_INSN_BRANCH_TEST_NONZERO,
-  };
- =20
-  enum aarch64_insn_size_type {
-@@@ -178,6 -190,8 +180,8 @@@ enum aarch64_insn_ldst_type=20
-  	AARCH64_INSN_LDST_STORE_PAIR_PRE_INDEX,
-  	AARCH64_INSN_LDST_LOAD_PAIR_POST_INDEX,
-  	AARCH64_INSN_LDST_STORE_PAIR_POST_INDEX,
-+ 	AARCH64_INSN_LDST_LOAD_PAIR_OFFSET,
-+ 	AARCH64_INSN_LDST_STORE_PAIR_OFFSET,
-  	AARCH64_INSN_LDST_LOAD_ACQ,
-  	AARCH64_INSN_LDST_LOAD_EX,
-  	AARCH64_INSN_LDST_LOAD_ACQ_EX,
-@@@ -186,6 -200,9 +190,9 @@@
-  	AARCH64_INSN_LDST_STORE_REL_EX,
-  	AARCH64_INSN_LDST_SIGNED_LOAD_IMM_OFFSET,
-  	AARCH64_INSN_LDST_SIGNED_LOAD_REG_OFFSET,
-+ 	AARCH64_INSN_LDST_LOAD_UNSCALED_IMM_OFFSET,
-+ 	AARCH64_INSN_LDST_STORE_UNSCALED_IMM_OFFSET,
-+ 	AARCH64_INSN_LDST_SIGNED_LOAD_UNSCALED_IMM_OFFSET,
-  };
- =20
-  enum aarch64_insn_adsb_type {
-@@@ -195,7 -212,7 +202,7 @@@
-  	AARCH64_INSN_ADSB_SUB_SETFLAGS
-  };
- =20
-- /* option field of add/sub (extended register) */
-+ /* option field of add/sub (extended register) and load/store (register) =
-*/
-  enum aarch64_insn_extend_type {
-  	AARCH64_INSN_EXTEND_UXTB,
-  	AARCH64_INSN_EXTEND_UXTH,
-@@@ -237,6 -254,8 +244,8 @@@ enum aarch64_insn_data2_type=20
-  enum aarch64_insn_data3_type {
-  	AARCH64_INSN_DATA3_MADD,
-  	AARCH64_INSN_DATA3_MSUB,
-+ 	AARCH64_INSN_DATA3_SMULH,
-+ 	AARCH64_INSN_DATA3_UMULH,
-  };
- =20
-  enum aarch64_insn_logic_type {
-@@@ -287,16 -306,16 +296,16 @@@ enum aarch64_insn_mem_order_type=20
-  	AARCH64_INSN_MEM_ORDER_ACQREL,
-  };
- =20
- +#define AARCH64_INSN_MB_TYPE_OFFSET 8
- +#define AARCH64_INSN_MB_TYPE_MASK GENMASK(11, AARCH64_INSN_MB_TYPE_OFFSET)
- +
-  enum aarch64_insn_mb_type {
- -	AARCH64_INSN_MB_SY,
- -	AARCH64_INSN_MB_ST,
- -	AARCH64_INSN_MB_LD,
- -	AARCH64_INSN_MB_ISH,
- -	AARCH64_INSN_MB_ISHST,
- -	AARCH64_INSN_MB_ISHLD,
- -	AARCH64_INSN_MB_NSH,
- -	AARCH64_INSN_MB_NSHST,
- -	AARCH64_INSN_MB_NSHLD,
- +	AARCH64_INSN_MB_OSH	=3D 0b0011 << AARCH64_INSN_MB_TYPE_OFFSET,
- +	AARCH64_INSN_MB_NSH	=3D 0b0111 << AARCH64_INSN_MB_TYPE_OFFSET,
- +	AARCH64_INSN_MB_ISH	=3D 0b1011 << AARCH64_INSN_MB_TYPE_OFFSET,
- +	AARCH64_INSN_MB_LD	=3D 0b1101 << AARCH64_INSN_MB_TYPE_OFFSET,
- +	AARCH64_INSN_MB_ST	=3D 0b1110 << AARCH64_INSN_MB_TYPE_OFFSET,
- +	AARCH64_INSN_MB_SY	=3D 0b1111 << AARCH64_INSN_MB_TYPE_OFFSET,
-  };
- =20
-  #define	__AARCH64_INSN_FUNCS(abbr, mask, val)				\
-@@@ -340,6 -359,9 +349,9 @@@ __AARCH64_INSN_FUNCS(store_post,	0x3FE0
-  __AARCH64_INSN_FUNCS(load_post,	0x3FE00C00, 0x38400400)
-  __AARCH64_INSN_FUNCS(str_reg,	0x3FE0EC00, 0x38206800)
-  __AARCH64_INSN_FUNCS(str_imm,	0x3FC00000, 0x39000000)
-+ __AARCH64_INSN_FUNCS(stur,	0x3FE00C00, 0x38000000)
-+ __AARCH64_INSN_FUNCS(ldur,	0x3FE00C00, 0x38400000)
-+ __AARCH64_INSN_FUNCS(signed_ldur, 0x3FE00C00, 0x38800000)
-  __AARCH64_INSN_FUNCS(ldadd,	0x3F20FC00, 0x38200000)
-  __AARCH64_INSN_FUNCS(ldclr,	0x3F20FC00, 0x38201000)
-  __AARCH64_INSN_FUNCS(ldeor,	0x3F20FC00, 0x38202000)
-@@@ -383,6 -405,8 +395,8 @@@ __AARCH64_INSN_FUNCS(sub_ext,	0x7FE0000
-  __AARCH64_INSN_FUNCS(subs_ext,	0x7FE00000, 0x6B200000)
-  __AARCH64_INSN_FUNCS(madd,	0x7FE08000, 0x1B000000)
-  __AARCH64_INSN_FUNCS(msub,	0x7FE08000, 0x1B008000)
-+ __AARCH64_INSN_FUNCS(smulh,	0x7FE0FC00, 0x1B407C00)
-+ __AARCH64_INSN_FUNCS(umulh,	0x7FE0FC00, 0x1BC07C00)
-  __AARCH64_INSN_FUNCS(udiv,	0x7FE0FC00, 0x1AC00800)
-  __AARCH64_INSN_FUNCS(sdiv,	0x7FE0FC00, 0x1AC00C00)
-  __AARCH64_INSN_FUNCS(lslv,	0x7FE0FC00, 0x1AC02000)
-@@@ -569,6 -593,10 +583,10 @@@ u32 aarch64_insn_gen_comp_branch_imm(un
-  				     enum aarch64_insn_register reg,
-  				     enum aarch64_insn_variant variant,
-  				     enum aarch64_insn_branch_type type);
-+ u32 aarch64_insn_gen_test_branch_imm(unsigned long pc, unsigned long addr,
-+ 				     enum aarch64_insn_register reg,
-+ 				     int bit,
-+ 				     enum aarch64_insn_branch_type type);
-  u32 aarch64_insn_gen_cond_branch_imm(unsigned long pc, unsigned long addr,
-  				     enum aarch64_insn_condition cond);
- =20
-@@@ -593,6 -621,8 +611,8 @@@ u32 aarch64_insn_gen_branch_reg(enum aa
-  u32 aarch64_insn_gen_load_store_reg(enum aarch64_insn_register reg,
-  				    enum aarch64_insn_register base,
-  				    enum aarch64_insn_register offset,
-+ 				    enum aarch64_insn_extend_type extend,
-+ 				    int shift,
-  				    enum aarch64_insn_size_type size,
-  				    enum aarch64_insn_ldst_type type);
-  u32 aarch64_insn_gen_load_store_imm(enum aarch64_insn_register reg,
-@@@ -600,6 -630,11 +620,11 @@@
-  				    unsigned int imm,
-  				    enum aarch64_insn_size_type size,
-  				    enum aarch64_insn_ldst_type type);
-+ u32 aarch64_insn_gen_load_store_unscaled(enum aarch64_insn_register reg,
-+ 					 enum aarch64_insn_register base,
-+ 					 int imm,
-+ 					 enum aarch64_insn_size_type size,
-+ 					 enum aarch64_insn_ldst_type type);
-  u32 aarch64_insn_gen_load_literal(unsigned long pc, unsigned long addr,
-  				  enum aarch64_insn_register reg,
-  				  bool is64bit);
-@@@ -692,58 -727,16 +717,58 @@@ u32 aarch64_insn_gen_cas(enum aarch64_i
-  			 enum aarch64_insn_register value,
-  			 enum aarch64_insn_size_type size,
-  			 enum aarch64_insn_mem_order_type order);
- -u32 aarch64_insn_gen_dmb(enum aarch64_insn_mb_type type);
- -u32 aarch64_insn_gen_dsb(enum aarch64_insn_mb_type type);
- +
- +static __always_inline u32 aarch64_insn_gen_dmb(enum aarch64_insn_mb_type=
- type)
- +{
- +	u32 insn;
- +
- +	switch (type) {
- +	case AARCH64_INSN_MB_LD:
- +	case AARCH64_INSN_MB_ST:
- +	case AARCH64_INSN_MB_SY:
- +		break;
- +	default:
- +		BUILD_BUG_ON_MSG(1, "invalid dmb type");
- +	}
- +
- +	insn =3D aarch64_insn_get_dmb_value();
- +	insn &=3D ~AARCH64_INSN_MB_TYPE_MASK;
- +	insn |=3D type;
- +
- +	return insn;
- +}
- +
- +static __always_inline u32 aarch64_insn_gen_dsb(enum aarch64_insn_mb_type=
- type)
- +{
- +	u32 insn;
- +
- +	switch (type) {
- +	case AARCH64_INSN_MB_OSH:
- +	case AARCH64_INSN_MB_NSH:
- +	case AARCH64_INSN_MB_ISH:
- +	case AARCH64_INSN_MB_LD:
- +	case AARCH64_INSN_MB_ST:
- +	case AARCH64_INSN_MB_SY:
- +		break;
- +	default:
- +		BUILD_BUG_ON_MSG(1, "invalid dsb type");
- +	}
- +
- +	insn =3D aarch64_insn_get_dsb_base_value();
- +	insn &=3D ~AARCH64_INSN_MB_TYPE_MASK;
- +	insn |=3D type;
- +
- +	return insn;
- +}
- +
-  u32 aarch64_insn_gen_mrs(enum aarch64_insn_register result,
-  			 enum aarch64_insn_system_register sysreg);
- =20
-  s32 aarch64_get_branch_offset(u32 insn);
-- u32 aarch64_set_branch_offset(u32 insn, s32 offset);
-+ u32 aarch64_set_branch_offset(u32 insn, s64 offset);
- =20
-- s32 aarch64_insn_adrp_get_offset(u32 insn);
-- u32 aarch64_insn_adrp_set_offset(u32 insn, s32 offset);
-+ s64 aarch64_insn_adrp_get_offset(u32 insn);
-+ u32 aarch64_insn_adrp_set_offset(u32 insn, s64 offset);
- =20
-  bool aarch32_insn_is_wide(u32 insn);
- =20
-
---RpwjCUMvyWm6bZKx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgDwUACgkQJNaLcl1U
-h9Ci9wf+JVN4ugcWOo2MCqOeTABXELRoqBDm/0jtp4GiMKkSRkcZInw1AxVwET1m
-QGRFLvVUNOkFmLa8y5mMzRZF3GCGPmeno3hz2QzzzCZQ3SAUvuuAoMaHlA5QbMt9
-ORjqnM6i+ie0cMKUOZXFRXeZQlOqpQ9eiJUeLg14zfvORI4JaSX8PNc2EVEyz8QU
-lv3gViChjA7Dwbj1y6PzbqoG6PO11HLmZzi6oap8u46u4SD+ZToDwriZVwAqavx+
-nUh22yneiO8CrukKQOQSJsnaNkwEHtDhqtO1oQHd7480/4xMy7uY6SERbAwBtTvk
-nOLNAOsq5dOQ0vyYms3sIL9jyyvcoQ==
-=q5mB
------END PGP SIGNATURE-----
-
---RpwjCUMvyWm6bZKx--
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 7ed3721194b2..d508763eb9e5 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -26253,6 +26253,11 @@ static int check_ext_args(struct bpf_verifier_log *log, const struct bpf_prog *p
+ 	return 0;
+ }
+ 
++static bool func_model_returns_void(const struct btf_func_model *m)
++{
++	return !m->ret_size;
++}
++
+ int bpf_check_attach_target(struct bpf_verifier_log *log,
+ 			    const struct bpf_prog *prog,
+ 			    const struct bpf_prog *tgt_prog,
+@@ -26617,6 +26622,12 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
+ 			return -EOPNOTSUPP;
+ 		}
+ 
++		if (prog->expected_attach_type == BPF_MODIFY_RETURN &&
++		    func_model_returns_void(&tgt_info->fmodel)) {
++			bpf_log(log, "%s() returns void and is not modifiable\n", tname);
++			return -EINVAL;
++		}
++
+ 		/*
+ 		 * *.multi programs don't need an address during program
+ 		 * verification, we just take the module ref if needed.
