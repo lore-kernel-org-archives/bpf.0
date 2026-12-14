@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264924;
-	b=nxBxDSG3J6iZ8pBDUTH1p5QbSyjD/5xitQkEsMD60FtNzD9OPOh7KXTZxUKMsZKQdgcQ
-	 RLipVO7hMg1OJI8jLqNUZZuflFTGuX4oY77iaZi5nud0zOo70AsyZFid2wt7fWZrQfIkJ
-	 qkWrUfjONbjJbQKZKrzMNBjTavRmm4y2I/6Xr7CJZPohDYs2CafkApxY6xGP0aBNTMIZK
-	 ZylcHm1FXPM0FhFyHQjf3jQakqGRSTXJmX+FLmShkEwtBN5i/p7L2htFcMsvspSWt1ptN
-	 N54XbWx6/3W7KsayClWX6VOKU08oE68ZSMfrV5IwvkOkIVy2ZXb4aqbgposRB2o/Cfw==
+	t=1797265272;
+	b=jfR+QfXfE3Y18/SOeB49Ra2IF2lHp+SVhEViyWN2xwFsoIGlnYli7DPN9xtFr7JpK/jJ
+	 W86wmJg06q7KoNDC1lwRaaB/EyIGGshTSB8vhXPGxKk6UDyU+5gJH7oZajQByakIzox2x
+	 aqfxEOdvlNfE5Rxfy0z6J+irACRzHt2/OLjcUrIjpfYKD6D6Sltb89/x3cjpcb7XsGwAs
+	 P/xGiP1gK1HumGRH1RjgGCJaEDrbqZ2Ct33/SD+JzLypRJU46P8DJJxCyW03iNQMFI2AQ
+	 yGzEkoxRbWMx5FC2ne3cIOW6T2uxc2kVihe0O05UeL3QBMeSuSUKTf9BvcWUitg7TuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264924;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CjEPjQ5D2AAN/qYzklYq0h1Z3ynxC7V6RRhRGF+HJyg=;
-	b=A2R1yRpzinxla6L8Wj/PxC3b/ilA5nREgyxvrAwQyFljMeF/7MijtAfQQMZubX3U64gK
-	 kJM2+a/MYC/wW2aju2FWM0pD+HG+TSGUWrUPjz4Om3XRl62ZJ9luXb6P+Zj6p1/J9f2uG
-	 l/Ypx3MN1oyIS9ervU7xiVB312c2Pva//PM4WJxqbwCQdCded+4cnlOUYqLf7jfFWP7Mo
-	 V2FxvvxgzDLrGYiUv62RmVRsf9+a15ULhW5ItpbdKHMdgst1fBfnWnYJQogmNfQDZX8/M
-	 Rrk5rOab35a3A43VYrPcJu1vNdP0KqmebC2t1AkRu91lfgCNO4uKVDMBcMGZVSnIBmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265272;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=QqqPJ0NUC5HO/A2bBIDeQP51129Xq4uKIepisaiR+NA=;
+	b=ql2fUZqPNMFbGlge6Iuv8RbCPx8GMJamNmuf0V4h5bH2ZUNhl/Mz4t8f/3Jn+d/EsUTJ
+	 b4bqiItMFJor8miatMUCxA9kcEf03sl/RyaeviwmEihziPfwFh2M6s3NXhfCHg6hVPwBi
+	 CYOm4YPWe2s8fZVifb6Hs+JyrqkmhT2mFwyaMHIwJn/e4w5sXdODQxaCkt4cR45icboIt
+	 CQcoFGtiRtehX91WrTSEYUDgGjSG5yShnUQ/rXM99hIeDxQ5gGqlmkv4YKZiPVauNh8Vl
+	 Bk171B5jfgmYY+/N55u392llU5XQfqLEfENwByypyHJ1uDRDoKJwScuMg3/ve24uTvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IjSaC/5o";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GStIoBkL;
+	arc=none smtp.remote-ip=91.218.175.199
+Received: from mta0.migadu.com (out-199.mta0.migadu.com [91.218.175.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D778A606A68D;
-	Mon, 14 Dec 2026 16:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A40606A31D
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 16:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22A40606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjSaC/5o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0381F01568;
-	Mon, 14 Dec 2026 16:15:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264924;
-	bh=CjEPjQ5D2AAN/qYzklYq0h1Z3ynxC7V6RRhRGF+HJyg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IjSaC/5om80VYNwexmJKMM7FgSMXD39/v3HcnA5VjgEn4mLc0KU8nC6lDl++y5uOy
-	 UYqZnpg+ojta7IpfNVx35SriOntcQd3Qz18Ihm6HyceNFQ7lGHapf4cpSWwPV9pjwU
-	 k7qd7xMCa4SVWs3XMHDrlGC0ltSIUojl7pnUDUkRF5XYTWh8kJDzNsd2keaoU2zkyU
-	 fNJOPwt9TXcRq1Gh1/i4RCSUBQdRMGIOimOO3zW5i+mpxV2pVq0/jNaiIBdfRkkjXr
-	 cSaFHJ5xwpHfy78Qlm4ObbnG4iXlpwDbAyJopWRINgnv/O21xeUdShFP4G21YhZEbd
-	 A+DZNdyBpF8Wg==
-Subject: Re: [PATCH net v8 5/6] igb: resume the device before changing XDP or
- XSK settings
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
- kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
- joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
- netdev@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 16:15:22 +0000
-Message-ID: <179726492279.3136.16286847411072227958@kernel.org>
-In-Reply-To: <20261210153450.1913294-6-antonio@mandelbit.com>
-References: <20261210153450.1913294-6-antonio@mandelbit.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GStIoBkL
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jAVHRfvCAMy+2kP70iOAV+gCGpvOYXc5QPFB9z3S7CU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797265267; v=1; x=1797870067;
+ b=GStIoBkLHdUIdKe/ntOiOG4cLZOFGrm3gw999WrhO5PQPGEBenEECG0BN/w9SD9bKGYqCE2n
+ Vj25/eh/CtoRfLIbds6g3YagPrGyQUySqxniPC2ny5OVHhw/z+V/hkuZjUH55BPPNc6glkZnWfL
+ KJtBZ2YxoFpePU5ngQfXJPF8=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 513f4f787b2bd337;
+	Mon, 14 Dec 2026 16:20:49 +0000
+X-Mizu-Trace-ID: 513f4f787b2bd337
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: [PATCH bpf-next v2 0/3] Avoid tasks-trace grace periods when
+ releasing kprobe and uprobe events
+Date: Mon, 14 Dec 2026 11:20:34 -0500
+Message-Id: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-0-b14fc1b976d5@linux.dev>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,216 +61,77 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFIXIGsC/42NQQ6CMBBFr0Jm7RhasFVX3sOwKHSAiaY0LVYM4
+ e5WTuDy/5f//gqRAlOEa7FCoMSRJ5eDPBTQjcYNhGxzBllKJWSp8c0eW9+jpdl0Iz58mFrCIZc
+ OddVqqq2S4tRCNvhAPS+7/Q6/kaNlhiaTkeM8hc9+m8TO/3pIAks8G2NsrSp9Ufb2ZPdajpYSN
+ Nu2fQFm5D2S0AAAAA==
+To: Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Andrii Nakryiko <andrii@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Jann Horn <jannh@google.com>, Oleg Nesterov <oleg@redhat.com>, 
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Releasing a kprobe or uprobe perf event that has a BPF program attached
+waits for two tasks-trace RCU grace periods: one in
+perf_event_detach_bpf_prog() and one in perf_trace_event_unreg(). Each
+takes about 20 ms, which adds up when a tool that attached probes one by
+one through perf exits.
 
-Low priority / nit picks for your consideration:
+Patch 1 frees programs attached to uprobes and tracepoints after a
+tasks-trace grace period instead of waiting in the detach. Patch 2
+waits for a normal RCU grace period in perf_trace_event_unreg() for
+kprobes, whose handlers run with preemption disabled, and patch 3 skips
+the wait there for uprobes, whose unregister already waited for their
+handlers. Patches 2 and 3 touch tracing code and need an ack from the
+tracing side.
 
-- [Low] The commit message describes the pre-patch runtime-suspended XDP
-  case only as having "opened it twice".
+Exit time of bpftrace after SIGINT with N probes attached through perf
+links on a 32 vCPU VM, kernels without and with the series among four
+kernels rotating over 3 rounds of 3 runs each, median of the per-round
+medians, range of the per-round medians in parentheses:
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  igb_xdp_setup() ignores the return value of igb_open(dev) after a…
-- [High] This problem wasn't introduced by this patch, but it is the same
-  double-open and napi_disable()-hang class the patch fixes for failed…
+  probes        before (ms)        after (ms)   change
+  1 kprobe     190 (189-190)     160 (160-170)     -16%
+  20 kprobes   969 (960-969)     579 (570-579)     -40%
+  60 kprobes  2579 (2540-2629)  1430 (1430-1439)   -45%
+  1 uprobe     200 (189-200)     159 (159-159)     -20%
+  20 uprobes  1500 (1500-1500)   780 (780-780)     -48%
 
---
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V1 -> V2:
+- Free programs attached to uprobes and tracepoints after a tasks-trace
+  grace period instead of skipping the wait in
+  perf_event_detach_bpf_prog() for kprobes only
+- Skip the tracepoint unregister wait for uprobe events (new patch 3)
+- Rebase on the current bpf-next and remeasure
 
-igb: resume the device before changing XDP or XSK settings
+v1: https://lore.kernel.org/r/20261207-wip-bpf-detach-kprobe-gp-bn-v1-0-8aaad463796d@linux.dev
 
-This patch holds a runtime PM reference for the duration of igb_xdp(), so
-XDP and XSK changes no longer race with __igb_resume() rebuilding the
-rings. After a failed resume, the XSK paths skip rings without resources,
-and igb_xdp_setup() only updates the software state. Rings without
-resources are also checked against the largest Rx buffer they can get
-when a program is added or the MTU is changed.
+---
+Qiliang Yuan (3):
+      bpf: Defer the tasks-trace wait of perf detach to program free
+      tracing/perf: Wait for a normal RCU grace period on kprobe unregister
+      tracing/perf: Skip the tracepoint unregister wait for uprobe events
 
-> Changing the XDP
-> program of a runtime suspended device also opened it twice.
+ include/linux/bpf.h             |  1 +
+ kernel/bpf/syscall.c            |  4 ++--
+ kernel/trace/bpf_trace.c        | 17 ++++++++---------
+ kernel/trace/trace_event_perf.c | 10 ++++++++--
+ kernel/trace/trace_kprobe.c     |  5 ++---
+ 5 files changed, 21 insertions(+), 16 deletions(-)
+---
+base-commit: 54e3802a0d7f58b8f0c0a79a58d01814961da899
+change-id: 20261207-wip-bpf-detach-kprobe-gp-bn-73b7e4d6215b
 
-[ ... ]
-
-> suspended; the latter no longer warns in __netif_napi_del_locked()
-> because of the double open.
-
-[Severity: Low]
-Does "opened it twice" describe the whole pre-patch impact? This patch is
-Cc: stable, and the actual consequences look worse than that.
-
-Before this patch, on a runtime suspended device, igb_close() in
-igb_xdp_setup() returns 0 without closing anything, because
-netif_device_present() is false. Then:
-
-igb_open()
-  __igb_open(netdev, false, true)
-    pm_runtime_get_sync()
-      __igb_resume(dev, true)
-        __igb_open(netdev, true, ...)  <- first full open
-    igb_setup_all_tx_resources()       <- overwrites ring->desc, leaks it
-    igb_setup_all_rx_resources()
-    igb_request_irq()                  <- IRQs are already held
-
-With MSI-X, the first request fails with -EBUSY. The fallback then calls
-igb_clear_interrupt_scheme(), which deletes enabled NAPIs (this is the
-__netif_napi_del_locked() warning seen in testing). It also frees
-q_vectors whose MSI-X IRQ actions are still registered.
-
-With MSI or INTx, the fallback to shared INTx can succeed. napi_enable()
-then runs on NAPIs that are already enabled and hits the BUG_ON() in
-napi_enable_locked().
-
-igb_xdp_setup() also discards the return value of igb_open().
-
-Could the commit message mention the leaked rings, the IRQ and q_vector
-state, and the possible BUG? The code change looks fine for this case.
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 6800aea1a9beb..2907a78b97c9b 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-
-[ ... ]
-
-> @@ -2896,15 +2906,29 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
->  	bool running = netif_running(dev);
->  	bool need_reset;
->  
-> -	/* verify igb ring attributes are sufficient for XDP */
-> -	for (i = 0; i < adapter->num_rx_queues; i++) {
-> +	/* After a failed resume the device is detached and its rings have no
-> +	 * resources, and igb_close() wouldn't close it: only update the
-> +	 * software state
-> +	 */
-> +	if (running && !netif_device_present(dev) &&
-> +	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
-> +		running = false;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but what happens when the
-igb_open() at the end of igb_xdp_setup() fails?
-
-drivers/net/ethernet/intel/igb/igb_main.c:igb_xdp_setup() {
-    ...
-	if (running)
-		igb_open(dev);
-
-	return 0;
-}
-
-When a program is added to or removed from a running interface,
-igb_close() fully closes the device: NAPIs are disabled and the IRQs and
-rings are freed.
-
-__igb_open() can then fail with -ENOMEM from igb_setup_all_tx_resources()
-or igb_setup_all_rx_resources(), or with an igb_request_irq() error. All
-of its error exits come before the napi_enable() loop. igb_xdp_setup()
-still returns 0.
-
-That leaves the netdev running and present, with no ring resources and
-every NAPI still disabled. The new check above only covers a detached
-device, so it doesn't catch this state.
-
-A later "ip link set dev down", another XDP change that needs a reset, or
-an automatic runtime suspend from igb_runtime_idle() all reach:
-
-__igb_close()
-  igb_down()
-    napi_disable(&adapter->q_vector[i]->napi);
-
-NAPI_STATE_SCHED is still set from the earlier igb_down(). Can
-napi_disable_locked() then loop in usleep_range() forever with RTNL held?
-
-This goes back to 9cbc948b5a20 ("igb: add XDP support").
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-> index b6234e349ef20..e70f8184debe6 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-> @@ -120,6 +120,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
->  	    qid >= netdev->real_num_tx_queues)
->  		return -EINVAL;
->  
-> +	/* After a failed resume the rings have no resources */
-> +	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
-> +		return -ENODEV;
-> +
-
-[ ... ]
-
-> @@ -160,11 +164,11 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
->  	rx_ring = adapter->rx_ring[qid];
->  	/* The stack can know more queues than the device has, e.g. while
->  	 * runtime suspended, which frees the rings: skip the rings it
-> -	 * doesn't have.
-> +	 * doesn't have, or that have no resources after a failed resume.
->  	 */
->  	if_running = netif_running(adapter->netdev) &&
->  		     igb_xdp_is_enabled(adapter) &&
-> -		     qid < adapter->num_rx_queues;
-> +		     qid < adapter->num_rx_queues && rx_ring->desc;
->  	if (if_running)
->  		igb_txrx_ring_disable(adapter, qid);
-
-[Severity: High]
-This is a pre-existing issue, but the commit message says PCI error
-recovery isn't changed, and the desc-based checks can't tell that state
-apart from a live device. Can the same napi_disable() hang still happen
-during recovery?
-
-igb_io_error_detected() detaches the device. For NEED_RESET it then calls
-igb_down(), which disables all NAPIs but keeps the descriptor rings:
-
-drivers/net/ethernet/intel/igb/igb_main.c:igb_io_error_detected() {
-    ...
-	netif_device_detach(netdev);
-
-	if (state == pci_channel_io_perm_failure)
-		return PCI_ERS_RESULT_DISCONNECT;
-
-	rtnl_lock();
-	if (netif_running(netdev))
-		igb_down(adapter);
-	rtnl_unlock();
-    ...
-}
-
-rx_ring->desc stays non-NULL until igb_free_rx_resources(). Suppose a
-zero-copy AF_XDP socket is closed or set up before igb_io_resume() runs.
-igb_xsk_pool_disable() sees if_running as true, and igb_xsk_pool_enable()
-passes the new desc check. Both reach:
-
-igb_txrx_ring_disable()
-  napi_disable(&rx_ring->q_vector->napi);
-
-on a NAPI that igb_down() has already disabled. Would this spin forever
-with RTNL held, which would also block the rtnl_lock() in
-igb_io_resume()?
-
-The XDP program path has a similar gap. In igb_xdp_setup(),
-rx_ring[0]->desc is non-NULL in both the NEED_RESET and the perm_failure
-states, so running stays true. igb_close() does nothing because the
-device isn't present, and igb_open() then opens the device a second time.
-
-That leaks the existing rings and requests IRQs that are still held. The
-outcomes are the same as in the runtime suspend case: q_vectors freed
-under registered MSI-X actions, or the napi_enable() BUG_ON().
-
-If that second open clears __IGB_DOWN, igb_io_resume() takes this path
-and never calls netif_device_attach():
-
-	if (netif_running(netdev)) {
-		if (!test_bit(__IGB_DOWN, &adapter->state)) {
-			dev_dbg(&pdev->dev, "Resuming from non-fatal error, do nothing.\n");
-			rtnl_unlock();
-			return;
-		}
-
-Does the device then stay detached for good?
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210153450.1913294-1-antonio%40mandelbit.com
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
