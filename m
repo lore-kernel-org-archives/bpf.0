@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273550;
-	b=uR2vMgEaw3cj7eri5nE5SXvIZ6GsM0lWZGXA9dFZGlDO6JqW7UmfXDvF/pWUAd6+d/Ip
-	 XYfogth30V6ygj1hP1XjH5FMmIvSQYiDYR9rWeogcWHQAPposD2wkU+PrbQO9Zk45nSM7
-	 teKfYn1Ba1pWU8LTrl6ipHpFaAFWrgW7LbhkyfD+l2ObV5uVtpfC2hGnFHoXnvtdhKUx5
-	 o3v0P9+kd1PISbzLwVQ6ZuJEag4s2wh2sZ7rmKMUGaphaiQbIkDc5hH896Q+bHX64WQhN
-	 KdwRFjbpkAARnRH6WWxD+ZBLgamygxFLTmBFBmA1/NvlsGK0K6b9Id7QSiwYeVAiR5g==
+	t=1797273545;
+	b=RBN1yHBE5GZFsv/d3lqP0eDg76W3uulGtZ+r6U3GSlLJ/Ifj+YPTdMwp3T30eISV1stC
+	 RyPfYRwOnpTbTW4fDj17z/HtJsF4eEq0fy86wxgN6CDDEO9rf79Bg8oszapglT17MkPBJ
+	 qADzJOk34L9ESqrM1hVfRrqtARLP1eDySSvHowNXfH0Ur72b96LG001X4mjWwuUvCZMUh
+	 /tWxswoqQAP0FfoDKhfXM7YCcICC4bXmpxajI5kHICwNqtzOoD30Oy3Ot1cgYbSQJjUSf
+	 Ako+0mR5dIhk65JgIFp/BlQ29SoSt9N06USqHk/Ovdlj+mPsud7G/t5ihC4FMNQ48RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273545;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mObAVQ2Arny2yyGFw/X9jaLGbIFWRkJIx2FDFHdxNME=;
-	b=c03y4/0k9ZPeD96vAmX/NViq/HTZATXnnF6qM+VYQmxbhfmBmEPZpiQOaw06NzyNb4F2
-	 UF1UAKi/+hC/T7Mn782pg9u3T2sDIZE+8EoYmu795SZbi5rbw0x/39FyLJW+H8j2+1tAw
-	 1lsgLQ+wLTscXUdV4n8CoL1HiPmvJ3yGst9BeZ6z7SHfR4A+QLadDA8s+kRsR2pBmK2Ft
-	 DI3CAsUizRAog/ByODB7skMCy5XNzpWpwSDV6mliln07H1KTCYsuWQ+XfilK3DIojYlbb
-	 +5nlaANRUifSro91yt6PJFWrfY2Pi8i0uUhfXKxx86fNMHLP9pNln9cyygvzpu2QeMQ==
+	bh=DMnOm0my1ivJ9zNJwFS00pmClgJ4WhxjSgo8rFOss6U=;
+	b=QLA9bS19amGvK67TwUCG0HNJRzRQ+57YRdECgzAF8cvqIgKAwWMCD+HoRYwpOhcMbTYr
+	 PJ/solw7mMJB4PwI/8kt3qzqtgKRZn3CKliWP9WFW2fz6a0RL5wehtEwafv8j6NN5ebMN
+	 LCXw0reM0oOMgl85JKWqI/t8DcmI6A+2w+HX6jl2NdSzOG4zpye8JJ0SKLLXBbWQSVoOe
+	 XbpA7wWTAIZQWdWqKp6EwEOM59YjAcV/VkUEWNAzcPviJupym5zrtOjnhxU/SDPuJ1rhT
+	 wBiVrGjAOX3Xbu5tvKoE6WyO7JVoVcQeufR5k//XVzmLfqXOfsSYJpfD1qpTqq/ShXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P31stlk+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeVyYlhG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13DDD606A327;
-	Mon, 14 Dec 2026 18:39:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P31stlk+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63FD71F01568;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5988A606A31D;
 	Mon, 14 Dec 2026 18:39:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeVyYlhG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 488FA1F0156B;
+	Mon, 14 Dec 2026 18:39:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273549;
-	bh=mObAVQ2Arny2yyGFw/X9jaLGbIFWRkJIx2FDFHdxNME=;
+	s=k20260515; t=1797273544;
+	bh=DMnOm0my1ivJ9zNJwFS00pmClgJ4WhxjSgo8rFOss6U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=P31stlk+Hji6r0WZylGLTgMvD83GhXze8LDKw3nj5NZfI1vJ4rqThHPfM5oh3bXeb
-	 kDkUC065akXV/upJB8pX48qL3hJeIhIkFmPt8/whEC1dq4AsOXw6JK+LPaegG17n/9
-	 8wmCWrWwLXvTNZf9Bo4J0lxTuqKxtxwlE7jUwCdaKW/D9jy7vewyQXAi+3qzQjep/U
-	 b2A4yUxSeyUwuSk1Kc9eqhXOHypHD3Jt/k2IGqG2eNFiQzBmR9MslrmzUBi/mhJ4Ui
-	 44apzD0DQY5EPFhNOb51oA5DjydB1VOnS7kqnl102Yp4NNIZtX3F1y52UNV150bAFS
-	 FF3PK7/yNpmiQ==
+	b=CeVyYlhGWiynbTtwhplfdi5QDRuG5Xr684ijmq/eGmp7e4gz3PoR/U5Rp765hptYL
+	 sMrEhYmhYsA5Fj//v3QazdwMuteNnfoQMdKPX/qQEB0N3UwMVP2udYS3okObwLNZBr
+	 MLhoX3513G4G2PyMt8I2MHIW0I4Kpz32UDK5o4Ng+tg6iBXD3G7c1Ff2pn/2xydy/b
+	 aDXCBxYAMEb4wEQ0gEzaK+6o45Z23Mdt5boqZ5fmRhFK33Ex01am8liWB7N37wmIB8
+	 riid0FleIGcd2V/jPOemdZwAqXlAYrXWvyxmC9VuBMDaTa/IalpLRB5ctZ+P2doOKz
+	 p1H3PNJPdYswg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 19:38:16 +0100
-Subject: [PATCH RFC 03/10] arm64: uaccess: add might_fault() to
+Date: Mon, 14 Dec 2026 19:38:15 +0100
+Subject: [PATCH RFC 02/10] x86/uaccess: add might_fault() to
  user_access_begin()
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-lockdep-nofault-v1-3-0c9180dc78a5@kernel.org>
+Message-Id: <20261214-work-lockdep-nofault-v1-2-0c9180dc78a5@kernel.org>
 References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
@@ -69,43 +69,58 @@ Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>,
  bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=711; i=brauner@kernel.org;
- h=from:subject:message-id; bh=xm26giZi6WB0G3pLrq+J09zVAlJ0uC/sffZURLDenxY=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDet4U9FyjJkRcVMgkdeMNzGUrqfytGUJDapn
- CMZwS0eKaSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3rQAKCRCOsFbVPuyx
- LT/rD/9XjdkAMkH5jlJh47Znv+P8Sg40ecozNsUOuhNraWvdvEwxWmVn1RlHh7owS1U8Lfs7091
- 6W25m/DldWrAFc1OrQ0ezZL4ht8JuhpGlpzNBj2CQjBykl+ZJdEq6oyhx2PBKXcn4YSW8dCn1f6
- DHGrUr9A52PndvlIyR5LgNG2DF6y7xaHvFKx/6P8eexSv5ZhSOIPHNvTEh7txhfXr5M3f0IR+RL
- 6uLygcyR1Hua+L13lToY7/3X8/ddHEARaQeU9HZ5dMQogVyAo+GKBEGTh4+zRPsx55GZ3sz8+Ib
- 2HR/S28PrX8emU1lCUwooQ2mkGrx/XcdDVI4txb5MHuxNuV0QhTcMpCuVy+XSqmWsqSx4Jl2FRW
- UwjOE9gnTeUi8aX+XK27v0Pk21LAS9tGQcYf8GbFgIWLdrv9++tgNIgIY5SVylEGxe8YYZ5G7JN
- 1/3Zn4vWd3T+CExLq9clGgeFOIIyw+lRXt7ZIGGN5GmgjWdOTIQ83xhIu0JbQluw7wAYtHA0YOd
- Eu7nJGOI32kpZLlWYdZdkZQkpD9OiYKdXmnq7vTQzvLVCDt5xsOxZTG28U+ewd3nBMsRPYIUWup
- 7kEHEs3VjAq3XOnJOBuI/oEycgEuzAuK7dPYcbUemoXon9oeCd8LHf722hThMq3piGMxXWX959w
- HaVF4LVJKd/Sn2w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1334; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=LlkFw82qdtg7lPRV5rhKaTqI44njAh1G3iqWRmOrxOM=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDerSWlUf45ko6MFJy8cgisMr/1+/Is1UDmpT
+ TNS+aSXdFSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3qwAKCRCOsFbVPuyx
+ LQZlEADn0B9DlyoHql4BrPhsO6BycbNLNInQxcUf/EcVBvRzvavmKrqym7lqYMD8K3jEOTNiuv0
+ ULIipe73rYSt1GbKbksEa/rW+5x9aXZYABZ7WtXroPBMc+x4l1kNGUGK1Hza+FNr4p7mTvNPpdQ
+ 8SV8yxkkad0Fiku3liONKp6n6DkZo1JKuWJROz5kehhv2TCmAT1khlBsd1WNeLfNY1139ARbRRe
+ h1wm12VgfNeib8jinmV9PQj9oTxi2wNNMUfFvRAgEcrTys5UWyQSCIspluWP2P6gBf05xKYQFrz
+ a8+BKq1wSZVQKUzlJJ1/LuPunBo09SwXzRFvpMP7pBWdJ1pXi+VPAyq3E0jBiNMLHelqrrODZ2z
+ VA6FXBWa4V2he41x7GgTF4Ko7nDftyF/Friq8c1sQGiZgaWJ/IbO/v2LzNTjPsywcBjsEU66RU2
+ iV9gcWKvBX1jE9DnNKMIJpQPTHRODFjutEVkqWFHGKnaR+EbqVKYE2V8oyWuV0/DMhMPZCIawBk
+ QUhSPYsaG0zF0MZYfebyW3lz8t0wOgDDcuGMTKGITq5DuhCzgyhI75M8RnXIhnpcWmr6sIqn9Kl
+ Hf5pEsMrt4U5f1HVZTsdf1LYbqGm2fhadM+qjZ5nHV0wGQdyhR90uUhLUyaOrDMqGHYTqcw3WAF
+ TBFCvgpYD2SwR9g==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Call might_fault() in user_access_begin() so that lockdep sees the user
-accesses that are done with the unsafe accessors.
+Call might_fault() in user_access_begin() and in
+masked_user_access_begin() so that lockdep sees the user accesses that
+are done with the unsafe accessors. It has to happen before user access
+is enabled.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- arch/arm64/include/asm/uaccess.h | 1 +
- 1 file changed, 1 insertion(+)
+ arch/x86/include/asm/uaccess.h    | 1 +
+ arch/x86/include/asm/uaccess_64.h | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uaccess.h
-index 9f5bd9c69c24..9f5472dd7e0c 100644
---- a/arch/arm64/include/asm/uaccess.h
-+++ b/arch/arm64/include/asm/uaccess.h
-@@ -415,6 +415,7 @@ static __must_check __always_inline bool user_access_begin(const void __user *pt
+diff --git a/arch/x86/include/asm/uaccess.h b/arch/x86/include/asm/uaccess.h
+index f4700ad6b5ec..d876982d3de8 100644
+--- a/arch/x86/include/asm/uaccess.h
++++ b/arch/x86/include/asm/uaccess.h
+@@ -465,6 +465,7 @@ static __must_check __always_inline bool user_access_begin(const void __user *pt
  {
  	if (unlikely(!access_ok(ptr,len)))
  		return 0;
 +	might_fault();
- 	uaccess_ttbr0_enable();
+ 	__uaccess_begin_nospec();
  	return 1;
  }
+diff --git a/arch/x86/include/asm/uaccess_64.h b/arch/x86/include/asm/uaccess_64.h
+index 20de34cc9aa6..39bfa2fb2587 100644
+--- a/arch/x86/include/asm/uaccess_64.h
++++ b/arch/x86/include/asm/uaccess_64.h
+@@ -74,6 +74,7 @@ static inline void __user *mask_user_address(const void __user *ptr)
+ #define masked_user_access_begin(x) ({				\
+ 	auto __masked_ptr = (x);				\
+ 	__masked_ptr = mask_user_address(__masked_ptr);		\
++	might_fault();						\
+ 	__uaccess_begin(); __masked_ptr; })
+ 
+ /*
 
 -- 
 2.53.0
