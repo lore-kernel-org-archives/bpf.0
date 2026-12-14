@@ -1,66 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260077;
-	b=2HDPPTK8zeGQlMSHB78+d7Tiw0ajONr69IfhnikQjYVTPwPNFqNcjP1uazlZQi+7eEFD
-	 9hHasQA2Y31e5c+wMQKKsnJq1YYYHWn6/kvXHcZNcpx0SUH4cSaX8Ks4Oas3ee8YH81I2
-	 HJews+drrioYY8TW9W1T/DnAOYqfo+t9T5MljQ6t9offYkEko0n7+6faOF+fIWLHp2QVf
-	 zGdqyJ8BnddAH/7/21kwPVZUdG59sjf9JY0qVpacvKKNnaCTpxE/B9QbKv3ZgawVqQOEB
-	 OBwadDCty67smONlEfh4q/cvf7H97/HsFWpOouESzMulTlAhQlnfft/tq78CJBd8vCA==
+	t=1797260988;
+	b=bMZCNFMRCtUtPod9yniogdVKXycraXk9YN7uxPPzUtrDAH4XfSs2943gvaoxPWgSpK+H
+	 yEKaxXxb5CK20LZhs45BGulvnl5KKIhql1LMbFI41OumlnVyNTl0wvxzm5JntfZrzH8fV
+	 ekat/WcDMdpvUJYlHxdAtCjcJ/OWgrebMzMV3OipyWBDE1h8Ey1CJgELZgLON+VkW7pc3
+	 2M5hz5u2BfUW7K2J8yF7+DBQIC1qHGDZxYmPyk+twxTrpDdsrwGUkTFNh31pT7mNW13Iu
+	 P8AGbHTknwsJW2KNvDjRBDqiaGRMFQwr/0uEJQehdT1qyO33bfbHgk/kczQYctzmYDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260077;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=3ysfh6GFqfEe3Ldo41GqSLwdaZztuAczJGVLNMEeB/s=;
-	b=3tjXG4PqYL7zD9G5/FP59r9VEZQ9/ryKwW34l2ljDbxYSMOjkp0oDH186j5o9xCMBvLO
-	 KcSB2lsGnQyITwcVEPGrA7Y2HPS/gSgWCw1G7mK4WJncoS+CgZlwvu4G0ufTKX+qmHRSD
-	 lt9bKRY0wnomxG75FfRsZrcHZqzV7Kua5EtEouPDq0NL/0jjdgs6GJ4DSBJ//tdHLg/aZ
-	 R57rYf7/5aS1MV3viKxb5S9RIoSQrKTXp6JrygXCw9GTEhuKsvsRimjcL8cWSF+i5zBgT
-	 PqB2ZwHE2jVR9jdX0OJieb8jrbCaWoXEw4PK93fhEQ0cdtv1utYGy/ibRp4I+ODJLhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260988;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0KpK5EgBvk6j/OxLiuilNbQZcpVEc0exZo2A2GFaBoc=;
+	b=jpQmAi6Uq6ymlDh8zC6dlTT2rEvHxW/Y3/MUiyAldrwDJV/mf+FHQafpM6UAmzVz3+qD
+	 9T9ODQyaqLz06vgDzOchgA17Q+tzT2+4GG1nl1eOrfxXZIpbH7hUSOdln489VPITiVmQt
+	 xDa5oQR3WwbKJEG0OZ9CFiVBatTzxyNL8+6NMmXwWbOZAVaRS7ny0aFpMALTM8RbUN6or
+	 XgRO5Nh/vo5a2ofej2AVuTV385bVUvbjsOsvfBnIPTLKsARfyQd1josCRGjv8oDs/saRp
+	 2jbQsNZfskGHOLr2xHG07sMFUBq9j/LCq4SCHYrIxN8fVDFMMcRfhHPHILPShqoAFhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ZAPNIoVu;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=KfV4CyX8;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Rqj7Orha;
+	arc=none smtp.remote-ip=103.168.172.137
+Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A18606A690;
-	Mon, 14 Dec 2026 14:54:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68A18606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7CF606A31D
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:09:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC7CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ZAPNIoVu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=3ysfh6GFqfEe3Ldo41GqSLwdaZztuAczJGVLNMEeB/s=; b=ZAPNIoVuvEwQUhkAOQVsKVHPDo
-	23A4EW0k7vCTI+bkr7AaZS5HcZk+rBSonf8FoKOeS3Zy42h6HyaDJqo7nOm8Rb4R7oB8wiRmJYLpS
-	hzgMFGeNtMDAeWf2Vvt5v09d5IuxdOV8AIjsZ/qkagc6a7Td9NCIrnM39bPiwEZePSj8=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xd7Ri-0056Pa-7a; Mon, 14 Dec 2026 15:54:34 +0100
-Date: Mon, 14 Dec 2026 15:54:34 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, torvalds@linux-foundation.org,
-	gregkh@linuxfoundation.org, kuba@kernel.org, bhelgaas@google.com,
-	robin.murphy@arm.com, saeedm@nvidia.com, leonro@nvidia.com,
-	tariqt@nvidia.com, mbloch@nvidia.com
-Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
-Message-ID: <6649f3b9-9e0a-484e-8d2b-f4466cd0fb13@lunn.ch>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
- <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com>
- <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch>
- <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
- <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
- <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=KfV4CyX8;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Rqj7Orha
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.phl.internal (Postfix) with ESMTP id 1139313802C9
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 10:09:47 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 10:09:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797260986; x=1797264586; bh=0K
+	pK5EgBvk6j/OxLiuilNbQZcpVEc0exZo2A2GFaBoc=; b=KfV4CyX8qcbdZ8BpaA
+	mwEEfgNPVAt0MMLmk5Tcc/m9GAEA3LotIbtwuiUV+TOmnac6hG/SK/DV9AgWUSHY
+	qis048tBE9nHBwSzvVVsMbunYtnJ1hR1w7WmexWw/wG9x5oEM/3CYQXaZNIZ66ld
+	QSzdoHAyG8DuSKILsz3V/YjmctD0cIqrJFHhX0IyKLiMyFGLWWqpUjoJ9+lI5EOT
+	Neq6nj2e0drlO26Rk5rBKcsY//gsgyG1FZ7cJWi+okN3Th1E/RFA72ChHmlwOsYY
+	/y0LZQMx2X4dZWwCs20fr1APvuvjekxqcCS2oiSfh9MnvURZ5FjMFqNY8HpkzcR9
+	kfDw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797260986; x=1797264586; bh=0KpK5EgBvk6j/OxLiuilNbQZcpVE
+	c0exZo2A2GFaBoc=; b=Rqj7OrhaymG9KtFF7cxhAi3ISpNPftc9FQU9HZM8DKPz
+	rohcmuV6aSfALMmRGymPwXNAWGXMULD6y/97W4PzjZtRwkHyHG7hXZw4GWA59c2e
+	sDaH0XWZswj1PYo3uxTbA2cAVyE1IaIBkRgBIM66W9yn932reqxHsGb1pSX8ERvq
+	AFhO2+bIBatMgidF1eOxD+Oal8qgr7YabtyYfcNyDAf9CZxXDl7N0Aj7PUacQf+x
+	6bf/FOLdRVw46Ru0rDYbu7vi6i+MDJK7gPKAozLXC2Bhtlsp9SqJtlgSzKgRwL7Z
+	ul2JRoAvKIASQ2lCdVFjsHqOgf6e0XCTpdZCR0KedQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797260986; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==; rt=PGJwZkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:Zn3p7XcZ3Kdi3JLYecdQN3tq3J/Pm/+NDqlzElezRt8yBIX
+	5evYCmZtkfI4Y8RN2a01+qXry1lr4ifKkgfaAitfDOUm4V/tqWzEVHtR+eD38ySZ
+	kLgQ42+Zv+3WKzQr0Dj7k/3JBJcqGgEVoeZ7RF0QlnNdcYLSwtnmEzsoDfAfU8dr
+	3YcdO/7DOSjiHS75to1tIttj2IDMI1L0NpzjJovc4EHgOIjI0aQklv2SAlBX0QXx
+	u0RFcZKIe4vVPEIKw1iPGQ6N8+25HAen7XEbrVd12jXGCDjLbRmVxoxcFhDJ0Wdj
+	EyY2RGwE7zYTHsX+jNnxMBF4ErWXFWqEuxCTP5A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:Z3xclXFIrxUPuBjOyU8AoT6nGh0eMLOUxvP3BZW5kAc=:QIvjB5UrcGuTekVB9+LgUUc1cksB//nxfUH1SXvODj4=;
+X-ME-Sender: <xms:uQYga9cefZOnkIn5HfvNsHaHGObB2wD0uajIJ4GedAFmXYQ4QuPfsA>
+    <xme:uQYga2AfvvGG3t_VkKow1s1xZlZKHMLhlsHgdKCOmCrHQ-xyWkeoubVoR1yCihhwx
+    kbpg_m6xLf3UGTyTUkEWAAf04Itcwaovag2O39T7C5Ja3bUNya7YN8>
+X-ME-Proxy-Cause: dmFkZTERtR6QjeMJr57pqfnnzs6tdBrOPDYnPdBrA8hAGcYpVYsJ6Zg8yziugHiFCSA/7t
+    Ys1uQRRSJpNMpAbHjqf6MUs/ub8XBXWhy3DvV/C1mP/EsYdsxxNMZklFTi10gj6bOXKeDv
+    5/jIti0CR/97XS5KirLZf1ndJemapwvM6cv2mV/7QclzepI4+8se3KL/RX7PbKD0NcTmUO
+    O0I1nGWAWp25TYurw+KzdCStaMHA2AcmJsCL+91RfC1hsRxVUcA3+wSHeWZvj/S1WR/Edl
+    cFOdZEf6ZlBHNY3xFCtgAbwzNpMXx1P/EamvzBZ/zbPo5emgHSdrRtPo1JqvflvncZytp2
+    k0r7Er4TSqM2IjJ2gMjMMY212IWQEE3WsXs+b5th2dMbUQ1UFIK17MzBCTDu0//jmNycl0
+    5YLVfdcZo/mOLTMziFQsyPoHKuSQlLAOu+ZTmUcUpKvgHm1vFoKfajdZtpQypfJtYfwLoX
+    6Gn2aWvcf6zOAxnd/jiPX5ZmQ8ofMwlIf5SFwqs8UrttMpws7sS2lQf/XEHh/HRnLZjqrg
+    HgBws1UhyO4NL6Rnora0Hm9Jdfy5u2TpFwLPNQdIXQtc+Obv/muSSaL29YYGDoCGkwf1Lj
+    UxrzS3+NoXlbfkD7JvQicqpYzGgNPJRZPVbl+qmvqAjDXQLkIccNMgBi+Hkg
+X-ME-Proxy: <xmx:ugYga-dU2e2vnBKa8C2FJqMzHfhw-UtvZHeJOpszXsVtupSVulSuwQ>
+    <xmx:ugYga9GjFSHzBadbDlNYoMPXw9FGW_qIqA1VwKvR9aG5XLdbnVFLXw>
+    <xmx:ugYga9GWPCL8iMIBAKRMFc-JrIXm0JD_sVqYzZdrLCD17nY3I3bYxA>
+    <xmx:ugYga-DMmlbeMBknuLv0YYFImfxQ1CaeQfKhRELEqkmgul0CzS70aA>
+    <xmx:ugYga8w679T-hnGd-aH6xc81qEp2HcHLStBVhT71XJibXJ69HPcfqC1v>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id DF3AFB6006E; Mon, 14 Dec 2026 10:09:45 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -70,104 +113,81 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
+X-ThreadId: ALwhaNyRGprN
+Date: Mon, 14 Dec 2026 10:09:25 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>,
+ "Mykyta Yatsenko" <yatsenko@meta.com>,
+ "Shakeel Butt" <shakeel.butt@linux.dev>,
+ "Christoph Hellwig" <hch@infradead.org>,
+ "Matthew Wilcox" <willy@infradead.org>,
+ "Darrick J. Wong" <djwong@kernel.org>,
+ "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>,
+ "Shuah Khan" <shuah@kernel.org>, bpf@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261211-b4-bpf-file-readahead-v2-0-4a0e6325a0fb@bacik.io>
+Subject: [PATCH bpf-next v2 0/2] bpf: add a kfunc that starts readahead
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-> That's an argument for bpf_nic. Nothing in it is specific to data centers.
-> A PCIe NIC behind an IOMMU in a home PC is no different.
+v1: https://lore.kernel.org/all/20261210-b4-bpf-file-readahead-v1-0-16e5cdd35dfd@bacik.io/
 
-But why a PCIe NIC behind an IOMMU? That is niche, look at MAC
-drivers, only a few have this.
+v1->v2:
+- The selftest calls fstat() before it unlinks the file.  After that it
+  fails on 9p with an older QEMU, which is what happened in the BPF CI.
+- The selftest doesn't unlink the file twice any more.
 
-> 
-> > The point is, you need to show the framework is not specific to one
-> > class of device. A USB-dongle would show that message passing
-> > transports including I2C, SPI, etc are possible. These are seen in
-> > automotive networking.
-> 
-> No. The framework is generic. The ops are what every NIC driver does:
-> probe, open, close, configure, xmit, poll.
-> Rings, descriptors and buffers are up to the driver.
+--- Original email ---
 
-I've not looked at the code much yet, but i would say this is the
-wrong model. Why do drivers have bugs? Because driver writers write
-code, rather than us existing, well tested and debugged helpers.
+Hello,
 
-I would say the framework should have an abstraction of rings,
-descriptors and buffers. The framework should allocate them. The
-driver then just needs to provide a set of ops to write a descriptor,
-read a descriptor, link in a buffer, unlink a buffer etc. Take a look at:
+I want systing [1] to run without root.  It can't open the programs of
+other users then, so it has to read their symbols from BPF, with
+bpf_dynptr_from_file().  If a sleepable program does that, it waits for
+the file system under rcu_read_lock_trace(), and everybody who wants to
+detach a kprobe waits with it.  If the file is on FUSE and the server
+doesn't answer, that's forever.
 
-https://elixir.bootlin.com/linux/v7.3.6/source/drivers/net/ethernet/stmicro/stmmac/hwif.h#L167
+The program can also create the dynptr under bpf_rcu_read_lock().  Then it
+only reads what's in the page cache, so it never waits, but with a cold
+cache we only had symbols for about 30% of the user space frames.
 
-stmmac supports a few different generations of hardware, each with
-different DMA interface layouts. So there is an abstraction. The core
-of the stmmac driver handles all the allocations and frees, and it
-uses these op structures to interface to the hardware.
+So add bpf_file_readahead(), which has a worker start readahead, just like
+readahead(2), and let the program try again later.  With this we have
+symbols for 98% of the frames.
 
-I would say, bpf_nic should be similar. Let bpf_nic do all the memory
-allocations, handling of the rings etc, and just call the driver
-provided ops to interact with the hardware. The amount of driver code
-goes down, there are less bugs.
+IOCB_NOWAIT would be simpler, but it doesn't guarantee that we never wait
+[2], and FUSE doesn't support it.  A bpf_wq doesn't help either, because
+its callback runs under rcu_read_lock_trace() as well.
 
-Changing the MTU is then mostly a bpf_nic problem. It can allocate the
-new data structures, use the ops to stop the DMA, wait for everything
-to drain, unlink the buffers, rewrite the descriptors, call an op to
-let the hardware know the new MTU, set the DMAs going again, and then
-free the old structures.
+The file_reader selftests pass on ext4 and xfs.
 
-I really think you need to study 10 different MAC drivers, see what is
-common, and put as much as possible into bpf_nic. Maybe it is C code,
-maybe it is a BPF library shared by drivers. It does not matter, the
-point is, making the drivers smaller will reduce the number of bugs.
+[1] https://github.com/josefbacik/systing
+[2] https://lore.kernel.org/all/aRxunCkc4VomEUdo@infradead.org/
 
-> If you think the design is not generic, it's on you to show why.
-> Which part of it cannot work for which device?
+This is against bpf-next.  Thanks,
 
-I think this is an interesting research area. How do we make Ethernet
-drivers less bugs. BPF with its guarantees of no out of bounds access
-is one part of that. But there is a lot more to it.
+Josef
 
-I think more library code doing common things is another. We have
-already seen that in action. Back to pause/flow control. For the MAC
-it is basically two bits you need to program into the hardware. But
-the logic to get to those two bits is complex. I only have guess based
-statistics from reviewing drivers. But any MAC driver not using
-phylib/phylink is 90% likely broken on first post. The phylib API is
-not great, it does some of the work for MAC drivers, so i guess 50% of
-MAC drivers using phylib are broken on first post. Russell King looked
-at the problem when implementing phylink and put all the business
-logic in phylink. The MAC driver just directs the ethtool call to
-phylink, and phylink provides those two bits at the time they are
-needed. As a result, i guess 90% of MAC drivers using phylink get
-pause correct on first review.
+---
+Josef Bacik (2):
+      bpf: add bpf_file_readahead()
+      selftests/bpf: test bpf_file_readahead()
 
-We need more similar analysis. What do MAC drivers get wrong? How can
-we take that code out of the driver writers hands and replace it with
-a well tested library which is hard to use wrongly?
-
-> > stmmac is probably the most used ethernet
-> > driver, since it is used in so many different embedded system, and
-> > embedded system outnumber data centre devices.
-> 
-> You asked me to look at where the bugs are. In the last two years mlx5
-> had 47 fixes that mention a memory bug, ice 22, idpf 16. stmmac had 6.
-
-Which is interesting. What is stmmac doing correct, which other
-drivers are doing wrong? stmmac is actually poorly written, and
-ideally needs a rewrite. Yet it has less bugs. Why? What can we learn
-from it?
-
-> stmmac behind an IOMMU fits the same design. Without an IOMMU a wrong
-> address in a descriptor corrupts the kernel, whether the driver is in C,
-> rust or bpf. That's a limit of the hardware.
-
-And this is an argument for having an abstraction over the descriptors
-and buffers etc. If you model it correctly, the BPF checker, or the
-rust compiler won't let you put wrong addresses into the descriptors.
-Looking at rust code flying around, getting that model correct is not
-easy. I assume BPF is the same. So we want to do it once, and then all
-MAC drivers should share it.
-
-    Andrew
+ kernel/bpf/helpers.c                               | 190 +++++++++++++++++++++
+ .../testing/selftests/bpf/prog_tests/file_reader.c | 175 +++++++++++++++++++
+ tools/testing/selftests/bpf/progs/file_reader.c    |  63 +++++++
+ .../testing/selftests/bpf/progs/file_reader_fail.c |  39 +++++
+ 4 files changed, 467 insertions(+)
+---
+base-commit: b44c1fbc3808f72bebf59bad1cc1a00594b7d715
+change-id: 20261210-b4-bpf-file-readahead-6fa464647987
