@@ -1,61 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279660;
-	b=TW5kfA+OKa5j5yyNDa1HYukS4fYFsNZuJf7TOCAtUQPhJ2iSBkGYHDH7mVE0vXao06M1
-	 7BY+y2/14zHtVaTw/CHxZN7rowN2d3IyfnMatXI6G84GSfHKBcUOh7+Q2EvHsyruxnPrj
-	 Sta5whTFf0TzFvmfyeupk2uUkJFAMAQJsCZq3McSRQR1mhC/YYeZ0VLsyq91lr6QwTZVC
-	 RLgzYY4XD6ItZuOq0VfI4EoOJD8bU9BQ8efiKsUhCA3FQ4Ny36nXzJxME1O2uvHcxYSUL
-	 ZDwKWgMSSsL+ebAvndgSfTPDXQ5kHshvuwqKt15f3CYP/k7ErIgoU+faa8R/c9bCURQ==
+	t=1797280057;
+	b=JH8xQM4T+EkA5E0q8P7o41yyfhMYJIk+KXka+dEyBXeyAXv2nGo/+Iq1rmIsjsikjRiW
+	 H9WTOuHSz31JoSMeWvzCwnLn07fopdzei497NxGuUo70UiX1pzcsYHAkNmoMX0mSe7fJ2
+	 kXaI6lUjeCeHmL5dNmC1JJnhdyxk1sb4UEneKJ1smx5iIIyMhRjf2M8p8bAZDZctfh2ff
+	 mHZyeNt2ep4cqqqrd7YWkbqsdtod1bgkhcH3qVf8KTiRuQJRQYg5WWPApYUMpdfz2dFN2
+	 y2VYxiACnbO/muIi/mk0ekOhg7kdQJe3iK/IdYGMOYH5wSxXldIdwYjeraUzxq0kQEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279660;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CtnydXUtgGbQKWjCGV9J2b5/jRCjMkmGkqfSzFzcR/8=;
-	b=5axFdZ5C6kkTD/1+lcaMrYER0oaQVWLzVGmSueHcWoVIgRBWa3Tc6KGYCixp3HpGDBXz
-	 FkJp52Ntm5zORD1Ag5TjI7YinoMoS3BrXEL3F9/Qig14xbUl5vB1cjfBPAqYxJOSnh8jO
-	 E+aP6I605xjvRboknE0kgO3cCeimXe7ZryJ8U1clprCuqTaRgjYIM6WtvhytBiAGEcyIf
-	 OfowPlY1dTiy0LV6SMNeKkyNyjCv212jr91UXosSOTcCJkqadA0fty8GSX8mUpvyie7Ik
-	 a7gn8iu0YS86/fk5QqnrQiejoYOv3JMhzoBwSua7I52hdBFvTE9QZD8ABv++NhURafQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280057;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=T/u6jg1z3iEKDHl0CsJ5KOldd8y+M6O8xZVD6qsLyzQ=;
+	b=YuXzNq4LX6CmUuq83WTWDgrlKo63kyd9MzXG9QWMGlg8SHYpPO4Vtc1zXHfhtriCWbQc
+	 5TdPmfAdohBePnngBVRPdAjgWZYEjudLscBdV0VBwRbq/Zjbzt74UyvFNya5seSFVuJSP
+	 5nxIKsoM1HBNGDGplqHkxZ+lUvxKCZ8R3TqECn0t/pQGIfHRuhU13wSYXoEPf3ZoBV/3P
+	 4bLI1sqwBW2pO8fNTfRX/fmPYxOMTwwElymTRkjfvAhZ7WZjrgYdHMzyWhPOqg7WEzCi4
+	 r0A4I6JhfXksO5unrVqZ/spXNt43Q8Tl2yOp1Fp0iYinqdard7CK/Hg7bRz/sT8KH+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8nZE4Gj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=zb4s9ZwD;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B282E606A31D;
-	Mon, 14 Dec 2026 20:21:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5970606A326;
+	Mon, 14 Dec 2026 20:27:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5970606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8nZE4Gj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DC0B1F00936;
-	Mon, 14 Dec 2026 20:21:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279660;
-	bh=CtnydXUtgGbQKWjCGV9J2b5/jRCjMkmGkqfSzFzcR/8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U8nZE4GjbYmgQIC9UVWeDvYjtnVvL1oEvjuUllUoWJqtcvMiIzQ60F67IgusFwJNL
-	 BhDPxnSwpRY5S1UOcyBniN5WAxSpgfDVQi73/fFq5P9QtzJxfLNZx8jR0fSGmV2lue
-	 +uUon72yHPApe/GnF9xmbHaNjTBdgyglxRGKsqisKgPrim8lNYfuys/mbNtCTZRWIV
-	 SriouclhXJjpoqMuxpqKFuwBMBuwNvdRLRMjKmLXj5yyDvNCBcnWmrCdjJFtD3XOku
-	 wnK/E27ZItz7ku+l4OjHxVkqxGuqc0VtkZGfGcF3Af7xEFiKdVvunQSPLLw0z87UyI
-	 KDtXNYuO+piNA==
-From: Andrii Nakryiko <andrii@kernel.org>
-To: bpf@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	linux-perf-users@vger.kernel.org,
-	peterz@infradead.org,
-	jolsa@kernel.org,
-	rostedt@goodmis.org,
-	Andrii Nakryiko <andrii@kernel.org>
-Subject: [PATCH bpf-next v4 3/3] selftests/bpf: Run stacktrace_ips raw_tp, tp and fentry tests on arm64
-Date: Mon, 14 Dec 2026 12:20:49 -0800
-Message-ID: <20261214202049.2647021-4-andrii@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261214202049.2647021-1-andrii@kernel.org>
-References: <20261214202049.2647021-1-andrii@kernel.org>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=zb4s9ZwD
+Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id CB952160B7E;
+	Mon, 14 Dec 2026 20:27:32 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id 3D67F1B;
+	Mon, 14 Dec 2026 20:27:10 +0000 (UTC)
+Date: Mon, 14 Dec 2026 15:27:08 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
+ mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org,
+ ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, x86@kernel.org, Juergen Gross <jgross@suse.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ bpf@vger.kernel.org, "Paul E. McKenney" <paulmck@kernel.org>, Frederic
+ Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, Tejun Heo
+ <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon
+ <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, linux-arm-kernel@lists.infradead.org, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, Huacai Chen <chenhuacai@kernel.org>, WANG
+ Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, Russell King
+ <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>,
+ Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz
+ <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, Arnd Bergmann
+ <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org,
+ Michal Simek <monstr@monstr.eu>, "James E.J. Bottomley"
+ <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>,
+ linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, Chris Zankel
+ <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, David Hildenbrand
+ <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, Anup
+ Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+Message-ID: <20261214152708.56270e66@gandalf.local.home>
+In-Reply-To: <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+References: <20261208212023.2149318-1-song@kernel.org>
+	<CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+	<CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,102 +90,44 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: ghauert6e41nppt185k1fbdkw5cri8h5
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: 3D67F1B
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19r8n2jPt165Omq+sxdDy939uDdbY8PB/Q=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=T/u6jg1z3iEKDHl0CsJ5KOldd8y+M6O8xZVD6qsLyzQ=; b=zb4s9ZwDoK1mfG05JX/BjK9KsAM2Gz5DTl+DCvCfioXLS5CC70l8gdSkCzWu4Ji0b5jGv6c5KT1RcaWP+olEebyKIj//IZ5iuaXiUv2NebC85D+fl8/HqAKU37kCjplD5yrv47ZvULz5jVR97YLkC5DxUoanAZqlrKUlq179aWU=
+X-HE-Tag: 1797280030-478856
+X-HE-Meta: U2FsdGVkX1/x95XFJNRrt6GluZTjKEs+1NIfpmeYlx4VRJ+Oy728YxsWOcFMSOYkAsJ1A1dvClNwRpWtGEdDIF7iEnX53sm5xMqn11u9faDuOd28VeTOE0EsYwAA54ucWApOG0qY8OI2qhlGEtOIA4Ieoa4pkg0lzr5r9QohM0xqQHcQiEuccChfU6hivzvPt7qRLRmf6RmOtvwm4yXZtbUGC8y4ulSOiUVseK887ACRLj0WZA5TkkRMZBQgLYHMsltTu9N8HJWveARhhG/Lb2qr46+9oxqPacGXsSfCT9fekqLhA/0aG/IbG47Fi/Vit+ZVQb4aOeqlnpJTk5RxCVMIMd+NINKC
 
-The raw_tp, tp and fentry subtests check stacks unwound from
-perf_fetch_caller_regs() regs. Now that arm64 perf_callchain_kernel()
-no longer reports the caller twice for such regs, run these subtests on
-arm64 as well, where kernel stacks are always unwound through frame
-records.
+On Mon, 14 Dec 2026 10:48:15 -0800
+Song Liu <song@kernel.org> wrote:
 
-Leave the kprobe, kretprobe, kprobe_multi, kretprobe_multi and fexit
-subtests x86-only: on arm64, kprobes at function entry miss the probed
-function's caller, and fexit stacks have an extra entry for the traced
-function. The kretprobe subtests pass on arm64, but don't use
-perf_fetch_caller_regs() regs.
+> On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrote:
+> >
+> > Hi Masami,
+> >
+> > Could you please review this version?
+> >
+> > Hi Steven,
+> >
+> > How should we proceed from here? We are already at 7.4-rc6. Shall
+> > we add this to linux-next soon? =20
+>=20
+> Hi Steven and Masami,
+>=20
+> Could you please share your thoughts on the plan for this work? If we
+> decide to delay the set, maybe we should land some of these
+> s/inline/__always_inline/ changes soon?
 
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
----
- .../selftests/bpf/prog_tests/stacktrace_ips.c     | 15 +++++++++++----
- .../testing/selftests/bpf/progs/stacktrace_ips.c  |  5 +++--
- 2 files changed, 14 insertions(+), 6 deletions(-)
+I would rather have each of the subsystem maintainers pull in their own
+changes. I could take the ftrace ones now too.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c b/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
-index a03d4c10c469..aee46543f390 100644
---- a/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
-+++ b/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
-@@ -2,7 +2,7 @@
- #include <test_progs.h>
- #include "stacktrace_ips.skel.h"
- 
--#ifdef __x86_64__
-+#if defined(__x86_64__) || defined(__aarch64__)
- static int check_stacktrace_ips(int fd, __u32 key, int cnt, ...)
- {
- 	__u64 ips[PERF_MAX_STACK_DEPTH];
-@@ -47,6 +47,12 @@ static int check_stacktrace_ips(int fd, __u32 key, int cnt, ...)
- 	return err;
- }
- 
-+/* arm64 always unwinds kernel stacks through frame records */
-+static bool unwinder_ok(struct stacktrace_ips *skel)
-+{
-+	return skel->kconfig->CONFIG_UNWINDER_ORC || skel->kconfig->CONFIG_ARM64;
-+}
-+
- static void test_stacktrace_ips_kprobe_multi(bool retprobe)
- {
- 	LIBBPF_OPTS(bpf_kprobe_multi_opts, opts,
-@@ -106,7 +112,7 @@ static void test_stacktrace_ips_raw_tp(void)
- 	if (!ASSERT_OK_PTR(skel, "stacktrace_ips__open_and_load"))
- 		return;
- 
--	if (!skel->kconfig->CONFIG_UNWINDER_ORC) {
-+	if (!unwinder_ok(skel)) {
- 		test__skip();
- 		goto cleanup;
- 	}
-@@ -149,7 +155,7 @@ static void test_stacktrace_ips_tp(void)
- 	if (!ASSERT_OK_PTR(skel, "stacktrace_ips__open_and_load"))
- 		return;
- 
--	if (!skel->kconfig->CONFIG_UNWINDER_ORC) {
-+	if (!unwinder_ok(skel)) {
- 		test__skip();
- 		goto cleanup;
- 	}
-@@ -244,7 +250,8 @@ static void test_stacktrace_ips_trampoline(bool retprobe)
- 	if (!ASSERT_OK_PTR(skel, "stacktrace_ips__open_and_load"))
- 		return;
- 
--	if (!skel->kconfig->CONFIG_UNWINDER_ORC) {
-+	/* on arm64, fexit stacks also have a frame for the traced function */
-+	if ((retprobe && !skel->kconfig->CONFIG_UNWINDER_ORC) || !unwinder_ok(skel)) {
- 		test__skip();
- 		goto cleanup;
- 	}
-diff --git a/tools/testing/selftests/bpf/progs/stacktrace_ips.c b/tools/testing/selftests/bpf/progs/stacktrace_ips.c
-index df10ef3cb14d..11dfebd4ddb2 100644
---- a/tools/testing/selftests/bpf/progs/stacktrace_ips.c
-+++ b/tools/testing/selftests/bpf/progs/stacktrace_ips.c
-@@ -19,14 +19,15 @@ struct {
- } stackmap SEC(".maps");
- 
- extern bool CONFIG_UNWINDER_ORC __kconfig __weak;
-+extern bool CONFIG_ARM64 __kconfig __weak;
- 
- /*
-- * This function is here to have CONFIG_UNWINDER_ORC
-+ * This function is here to have CONFIG_UNWINDER_ORC and CONFIG_ARM64
-  * used and added to object BTF.
-  */
- int unused(void)
- {
--	return CONFIG_UNWINDER_ORC ? 0 : 1;
-+	return CONFIG_UNWINDER_ORC || CONFIG_ARM64 ? 0 : 1;
- }
- 
- __u32 stack_key;
--- 
-2.53.1-Meta
+If they do not and they have no objection, I could get this ready for after
+the merge window and make a release shortly after -rc1 or -rc2 comes out.
+Then we can give the maintainers the rest of the release cycle to complain
+about it.
+
+-- Steve
 
