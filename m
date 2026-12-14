@@ -1,97 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290603;
-	b=OAqGym+h/NstMBev86Mu/BoCW5PdFin0eBJf49Jf6qv3vpQE/eCxU90qaMfkNP6G9sb3
-	 OXIVkhUQR8IQJoBaIw25ww4MTjQwjsf5/rFX5UYOXN5/GJi+nNA8c7wrExDShUcIB+Mut
-	 9xE74P0YrfsSXJtfhwWQo8C8r2romhCJkrRgr4Lu9Kdrx3Mop94EOehXJJsfGBYu/0i8o
-	 15JsM4f7ME4AEd34NOX2bB1MFtStB9FCyJo3CB86rmsnvRBGUVYhXeaU1eD963gW1XtcK
-	 Ua8ORKkN9RiZrhKZLSQ1dOGFLNj8rB86VxeuHfN6W2DLyXgkcNbS7HlF3Briotbn4Rw==
+	t=1797290885;
+	b=g5xMb70bWHNDNTsV/BKn3vmmlB+fKZALrz82iM5dpYtwYy9ah8S3++I7cq06P+ZRDGGj
+	 q2R2uZMpcUTAF75S6ceX0vjSdR+5JVCdJVgtJXb4wnrYB6CqBjLhCXmnACbYCelj5zVKk
+	 2w5Evsk+1TMa4g78BmzvxhpxNelVGhprocBEPpdLQ3NcKpXVKIboMU3rWhKhatOuxjo5O
+	 mh/mnQF1MZF5VxEOPhF0xnD7AM2spqy2PaNg+HImkAVZDKS5WdgMzPasSqs5XKsd07N6T
+	 GWpNmmwmPIWYaH+88SEXd80aWzS8RG9CUnGnw7Hbnwwf4dy8racL53XjpP5mVx0v0Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290603;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=ejr11EKNY7VTwwgXegEbvE4xC3sRrKMPwLXypztQvKA=;
-	b=bx2H2uG02JdMfgrjh5EW2v1iQsEEluFGZEH3gh/Kw6OxNnNGzWE2XK5ZLJmwhVCsmnLQ
-	 3NCEG6k8KPFXcXsgc8+sqGjCoLbB4Y8ekyRYptGPeDPBNcUkcx23LRMEfy0hWH+1swk++
-	 txl78GNBUJcuheqZNtjyUOL8dCsfulUoKrBA5rZlmwQ12LRAEvLfTOhrb8X8uLMGIkjx+
-	 k7O+i+isOPj7KDfb/txc2As7W3PDwMsfTQh4geB/g+FyMD5itFbf5pj3WxDfbYdEKXx5o
-	 uOFSrys7NHhNlP0CNvb6Rxcbs/FZH5rsifyfMBT92AVfCSG8XkPSw9a3n+JH+zHHZvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290885;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=xYh8YgB76ouhzafuDFL9RwaHkap+zF4Vz2NxD+mDcn8=;
+	b=hv2/+q20R1Hu1q5NYG4xJCg5EXuKF3aEQMchHRu7dcMgJ3UFZ2tDdWyNhohYLF6vYZVv
+	 oq1Gw7yugOa9AyJn7N0Z3vqNeMOv+SMLXpB4VywsDZi4Sw/NZb66/vtSRLLHyccD5PV12
+	 5eGasbcAkdHXVIe7tigWVj/cq3wgVWEu0gcoF4TwDqof5KipvWi/2dSl6hxJce7ROdody
+	 +irz3t4s6T8k9jRG5OP2UqzlOadUOiA0D+nq7aFbOuYiXb0gTueetxxRJymXZtRqFdcT+
+	 N9LM7hsFJ0U90z2swXjQr7Mg5xhkF6euoi9rw4o0HIjjHgHjOeKUDvj/04EV7DxKbcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E5iEUIoh;
-	arc=none smtp.remote-ip=209.85.222.46
-Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJrAcNaI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CA3606A31D
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 23:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8CA3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1052B606A31D
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 23:28:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E5iEUIoh
-Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-99e156fe905so410366241.1
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:23:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797290601; x=1797895401; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ejr11EKNY7VTwwgXegEbvE4xC3sRrKMPwLXypztQvKA=;
-        b=E5iEUIohzynEOtNCvidGZqy3uNrwwFS0z0SA6VXEHt457C1wot8Sqn3xMgaM91WJfl
-         /Bh95K2XwsvxB9s5d0Dses3o/G98wwhKLP0MeAVQobbqX6aA0mU6SsLqOkH3SElQT8cG
-         3kr1jd1EoDhqXGDeVUVGO+ulAJfk/R5bMMD85s/CLOscyjW5GKGgyrUwIr1cLpu6fera
-         Fmj1prxDhY5jqgldpnnc810uPGc+kdnA+7Sib2cBZbsgjXE7RWw1pGffG42h9DGELUFT
-         gyCMSiUrgopisOfABFqC6lp9ccPECsnPRtDMXbJaFufJHJVHCoSnfFLwVUU9J5+Mhhhc
-         QJVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797290601; x=1797895401;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ejr11EKNY7VTwwgXegEbvE4xC3sRrKMPwLXypztQvKA=;
-        b=IzJrLs+smPz2AtHfwRE56octSWJPLbAamG83XaL5NdrtOBktgCjcjefjZkRqgbMRD8
-         ACnZOq2KkP7HjxoP9tqggnacoZnK+VK/JDe+VqMd3ieWOSQ5aglf4x4guR1w0ih/2gDO
-         SD0T3i/c6dtXuXQ9utlgjyUggQvcKwY+Xiypb0bjjl+HXiZ/OTrdmR3Y13YedrZHWdQY
-         GollOeoJ2aQvyzod9lv+YwK9V+fgG5kYwxx+8R6DAqvSwwce6c0e9FaEThcyU4+Syv4i
-         YFotGIS3o9FFE4gkEUs79O+eg6YxxRxhIRGuAFLSJ7/uLoKTTVqoEaYqaATCdahtVJz1
-         lJcw==
-X-Forwarded-Encrypted: i=1; AL+hErFNG95tkLgBXEW9YB0dyAC492p8QP7denXUQj2ai6TPPhGPJ955vjdq5Q45kmj4ViyySU4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4Qkvg5zj52WAG/DQRW/InHrgfMnwnG5IsqD+W1h/HJ6f3CjB2
-	UPfXCjN+c5DFWkyk5zEwv23zM1BY58WeO35l5doPS76HbRu1Oyfl++DxuNsXVQ==
-X-Gm-Gg: AZFdTZeA/MZmmfinzaHtbibclbWeoO8wHv8HP2DTSVnjpYFcaSSbO6A4ZjKoCzjFQAp
-	UFu00LBKcvbxSP1i/JANS0RnlaXu2DhB3qEFm1wfmUnAI7nOM0rYwSycTQ17DBZXcVJ0zpvJBki
-	tRqlyPyoK381K7Bz6W1lHXRkGjmPWqYHK4FcUFnTyw7DiLxScqM1SLgsqgmyNn6a7WH082b+cbG
-	/cpjSUPhFvWuPzi+xnXHyuTNWbdW5NEF6e6lPiiOvCw4u5+gSTzo4DqmG296QJJ7EyaJ/FzhbkF
-	kBedt/aIIRhRHbx5nGGwVSLP57RJntCbAbUkfLrHKpG47sff196iYeGFv0OG9Gfssxea39OA5g2
-	MJZDpir4pAbTCh7U3/Bh513kGfmC3oSsf557mmkKakhv9cPGFLPltOLIHFyL3HzKRX5/LWGcda8
-	G7aVMStL84Ti1CBJaCxPbUG/NiMprzhp9vqeZjXDXb+1nPyrUbpYo1j1V7GAxn5tKC/KNqVTyN8
-	pN0cw6PBTpzlGBFvJlmyB/9t3jfPNzZLFOWM79OUG/6bwjOYbzun9nAx606WI+q50PH4yo0FWZE
-	Nihx2WQiD+sZb/wOS2VwrWaEbbGYUyOKevFyWVBz4YmoGUD7wsXi5+PJugNW60heS3d4lRrXDYs
-	1PrxXD4Y4+goyYOf7T60MVwFm3X5O0ARTqz1k4b5JQpd6dVKMwYUOG/g=
-X-Received: by 2002:a05:6102:38c6:b0:7db:13da:e314 with SMTP id ada2fe7eead31-7dbbd347189mr133399137.2.1797290601428;
-        Mon, 14 Dec 2026 15:23:21 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbc0803235sm29469137.9.2026.12.14.15.23.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:23:20 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 15:22:58 -0800
-Message-Id: <DNKUC59U73KV.3JSTON7FGXUJ4@gmail.com>
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Mac K." <mackontny@gmail.com>, <bpf@vger.kernel.org>
-Cc: <andrii@kernel.org>, <eddyz87@gmail.com>, <ihor.solodrai@linux.dev>,
- <daniel@iogearbox.net>
-Subject: Re: [PATCH bpf v2] libbpf: reject reserved st_shndx for STT_SECTION
- symbols in linker
-In-Reply-To: <CABbdYBNf7EruhAMeEk2hhB+-mVh9L=hVtdBkHKa-f1FHdoPWiw@mail.gmail.com>
-References: <CABbdYBNf7EruhAMeEk2hhB+-mVh9L=hVtdBkHKa-f1FHdoPWiw@mail.gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJrAcNaI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B12F1F00936;
+	Mon, 14 Dec 2026 23:28:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797290884;
+	bh=xYh8YgB76ouhzafuDFL9RwaHkap+zF4Vz2NxD+mDcn8=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=MJrAcNaI4iJTWb1eTy6VIf5mO7KnHUrfNumbbG1HaiA7fyr3o8YX6VKqWstLY/IBH
+	 dfDGUsbnSbd4BtmOhmJf4DNp8Ru6wylfENiC0HKRwnO7IksaJsJsRcDmY9c/Tg6u6h
+	 9HVDvjtUHMw2uuu8ZI2TpN1dxeqLG+PiBsFV7xncdOlJyGme5IZ1Unw0Dz87KT0Q88
+	 EpEP/OSnQnxFOxRPTpE4LxHtYPq2ikWOJ4iF/fR577CPzFCy9AEgtWThAjFAeMkJf9
+	 EnhViQNtoH3aX6yd5WnQpffoJmOyOBtPkTRPHMekIpDImlCQQv8yDXwOXLuL9DAQo+
+	 dibj0h/mcAJkA==
+Content-Type: multipart/mixed; boundary="===============4813212159011456193=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -101,12 +49,70 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Message-Id: <8281f6a4cee76f812cd2703934d9af006dede14afdb62166996f1db33973c613@mail.kernel.org>
+In-Reply-To: <20261214224538.483666-2-langston@galois.com>
+References: <20261214224538.483666-2-langston@galois.com>
+Subject: Re: [PATCH bpf-next v5 1/3] bpf: Preserve stack depth reserved for tail callers
+From: bot+bpf-ci@kernel.org
+To: langston@galois.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
+Cc: langston@galois.com,bpf@vger.kernel.org,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,langston.barrett@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon, 14 Dec 2026 23:28:02 +0000 (UTC)
 
-On Sun, Dec 13, 2026 at 05:06 PM Mac K. <mackontny@gmail.com> wrote:
-> Later, linker_append_elf_relos() indexes obj->secs[src_sym->st_shndx]
-> directly whenever a relocation references an STT_SECTION symbol,
-> causing an out-of-bounds read and SEGV on malformed ELF inputs.
+--===============4813212159011456193==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-That's not a bug. libbpf trusts ELF.
+> bpf: Preserve stack depth reserved for tail callers
 
-pw-bot: cr
+TL;DR: Commit message only: the Fixes: tag may point to the wrong commit
+(may_goto); the stack_depth overwrite appears to come from 1ade23711971
+(bpf_loop inlining). The fix itself isn't questioned.
+
+> bpf: Preserve stack depth reserved for tail callers
+>
+> A tail call reuses the caller's stack space. The verifier initially
+> reserves MAX_BPF_STACK for a tail caller, but this value is later
+> overwritten. In the interpreter, and in JITs that don't support tail
+> calls from subprogs, such as x86_32 and arm32, a tail callee can then
+> perform OOB writes to the kernel stack. With the interpreter:
+>   BUG: KASAN: stack-out-of-bounds in ___bpf_prog_run+0x9f52/0xb4a0
+>   Write of size 8 at addr ffa0000000c8f638 by task test_progs/118
+>   Call Trace:
+>    ___bpf_prog_run+0x9f52/0xb4a0
+>    __bpf_prog_run32+0xc3/0x100
+>    bpf_test_run+0x428/0xaa0
+>    bpf_prog_test_run_skb+0x11e4/0x2e40
+> This affects kernels built with the interpreter, i.e. with
+> CONFIG_BPF_JIT_ALWAYS_ON=n, when net.core.bpf_jit_enable=0 or on
+> architectures without a JIT, and kernels using a JIT that doesn't
+> support tail calls from subprogs, such as x86_32 and arm32. x86_64 and
+> arm64 always use a JIT that supports them. Loading the programs
+> generally requires privileges, but once attached, e.g. as a socket
+> filter, they may run on packets received from the network.
+> Keep the larger depth when finalizing the main program's stack depth.
+> The bug was found by Claude Opus 5.5, which also helped write and test
+> this fix.
+> Fixes: 011832b97b31 ("bpf: Introduce may_goto instruction")
+> Signed-off-by: Langston Barrett <langston.barrett@gmail.com>
+
+The Fixes: tag names 011832b97b31 ("bpf: Introduce may_goto instruction"),
+but before that commit do_misc_fixups() already ended with:
+
+  env->prog->aux->stack_depth = env->subprog_info[0].stack_depth;
+
+That assignment was added by 1ade23711971 and is what overwrites the
+MAX_BPF_STACK value set earlier in the function for bpf_tail_call.  The
+may_goto commit only moved this line into its rewritten loop.
+
+Should the tag be:
+
+  Fixes: 1ade23711971 ("bpf: Inline calls to bpf_loop when callback is known")
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49415172610
+--===============4813212159011456193==--
