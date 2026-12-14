@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.188.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262473;
-	b=2RFdn7q1chCAXX1TzSs/hJt8oLZ4KS+QUgC307ZgMoFVUIOpkox7u7fFDpjCRCkCX/cS
-	 v3L2TylUBA/Lu0UBIOqot8pV7Toc0b9tYuamjgdmkYSV8DiORLKH4l9c26C/UfWBAVUHf
-	 JE82micPiDi+IHYg//r4t/3R3NXuoQi1OGtfmtfCvrnCX+Ztmiii5GR522lKK+Wq4RAoM
-	 4kwk9O7XbMtLBnmcran9Yqro/sjCrEzfY+TMHUUNItc6P1BIs/73yPDSStlG4TzUx0ji7
-	 SJwquDuS14QRKcIYAk2LKffR5UlLTPxKEcCiA3nDnSH8CurKLMeIK/dXlrh2rahGoOg==
+	t=1797263115;
+	b=GyKMB2E8cipJPhaAIhx2MviV9GIql9ggDV7PvpvPh+FcLwb/hdLE7yjVXDxgt13vSqYO
+	 DZby/d7t75vfkIaoUegq9I1vxWd6jauTNfRmRlhECd1zTN7QfQDtnpVRhBfvkJeC0lZ5s
+	 hyN/hkHBOLhwsBcJBvwzViTyjFFlKI7N9hJgbDdYbjJEfIz4KcelfKwS4ifCCi9/qZfHA
+	 xHwurY0pncC886Ixj7hyOWpqwS8RmvJovB8f2dGKWZi29N8BETVDnIApcsFWwSMRLzu4u
+	 JuxbkTmpfA5LVmjiLl6ZG12GLV60lqJzgYNyV90B8GxS5+zQxNVmTwTzdu5UAXamMNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262473;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=UY3xj0Lj5SfUT2dDyXbnx9wvCtDMLt0aIDZnGHB26FY=;
-	b=QI20dtb58XXrBtR9hyfbY2ZFtpJ83uwy8oXyfcjD8tUVx0tCNzjN0gCZ2akjtYxuUNdb
-	 /avsZ/ogjkF6vAsex8VJb/+0mxJHr91ASVuF6kScpshcZRBHvRgGDVUSu/M6Nc/BxP6/y
-	 WsSL4kTv+7No+1FPSoZePpZPx06MTZXAcfLTo+wvp4ube/Bb2ppB8w36Y/zuqqzA+XZ11
-	 tVQeB08kylDVAoAY2Z34iQrMT+8IYclowVyngTo0QPX9YRyznujcsiY6uysSW9d1YcxX5
-	 B1c/+UX8ELSE0CnFFQOMdxon5SVrb66ANF/T8dCsiSDmigyGs2IPSidNCDmMIKZYW9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263115;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=2h4cGhzyNEwzzUMW5GHVCLXerYs0z/SfADej3KsD0Fs=;
+	b=haDoduClsp/IHaIwVjoBwGkOVJsi8enRApNrnHPu3cF1XJqof1pBVw+bgfwSmsQl/f8x
+	 d/9sflw9diMaV+m9jOzafm+F4QSTqz3nnk1QDabyHruEKxSyJd+C9x/zufac14D9i+CbE
+	 GbSKtw5X1RVF87C5jxXC9EAEMbZurcOLhWsi986KwL9PwbI2rFuLpyq4NyT+Uw2D1YAFK
+	 D9qoSeFI/WsBtuF3/oIj9xFLLG+G/A1XUpYofx4RL4YMw8kcARHsnhkUcTFFCd0DI2YS6
+	 vPbrbMpEOQZKIE9V8b6vTTvNAkpfvJ5kpvgrko9dm3/6dDBSzXm6wOVhDAX4PMglXKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.cyber.gouv.fr;
-	spf=pass smtp.mailfrom=oss.cyber.gouv.fr;
-	dkim=pass header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=C3yLfzd4;
-	arc=none smtp.remote-ip=51.159.188.251
-Received: from oss.cyber.gouv.fr (oss.cyber.gouv.fr [51.159.188.251])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ues0YjZk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE867606A31D;
-	Mon, 14 Dec 2026 15:34:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE867606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cyber.gouv.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cyber.gouv.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC25606A31D;
+	Mon, 14 Dec 2026 15:45:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=C3yLfzd4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=oss.cyber.gouv.fr; s=default; h=Message-Id:Date:References:In-Reply-To:Cc:
-	To:From:Subject:Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:
-	Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=UY3xj0Lj5SfUT2dDyXbnx9wvCtDMLt0aIDZnGHB26FY=; b=C3yLfzd4SU+31zPeb0lAGKIlIn
-	ZWeDFdTurRn3nKehSDC9Mbrlc9lA16cfzEXrkDC2ZSAaSn2dPkhtKvB1Hu8kDQZSAb3qxyemnw7Ce
-	HL10VDYbAmcGMxAYhp5HxNz2il9Hiu2T6F8nsinSyciWtC8KkBeyEnStFgNtpLnkTp52RoRbrzZkK
-	+sz3u7gxReC0CL1xTSkIwCYBLQ5x7GjytjVmgMHJj38VQtHuswsJhM18/hUxgYAhQpRhX1Lobx9Ao
-	l/bfYoHFwwH6ivEL4VulBEoYWZvEv6R8TBl94IcJzanSLM1GBQAZCachAMsLE0ZmiQXuS2XEIuY+Z
-	bTshg8fQ==;
-Received: from laubervilliers-658-1-215-187.w90-63.abo.wanadoo.fr ([90.63.246.187]:39965 helo=archlinux.local)
-	by pf-012.whm.fr-par.scw.cloud with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <nicolas.bouchinet@oss.cyber.gouv.fr>)
-	id 1xd84G-00000002PSz-48up;
-	Mon, 14 Dec 2026 16:34:24 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ues0YjZk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA701F00936;
+	Mon, 14 Dec 2026 15:45:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797263115;
+	bh=2h4cGhzyNEwzzUMW5GHVCLXerYs0z/SfADej3KsD0Fs=;
+	h=Date:From:To:Cc:Subject;
+	b=Ues0YjZkTnsyiv5hlmTPmGshHvKpgZ5WtXrv3cxwVzj2cfScfzPWSVcLmyQwF9RVT
+	 aD0OS3Iviu0wzbxHJBPSXB/eueNJQ1H3wUDjycckrVAWXZ5MZxPtTrrcZfYJA9Ajef
+	 LJnMn7pccjZ2aqiUgca6GwYsAi+j3U5zT5811qAz/mggxDJKcorHjRyGEiKh//nrto
+	 12LcSXZiSWWb+yZIvCRczYPGTKLqHyXcXM33yQxP62tIb1kuXKoRBr2ontm7lRgZJ2
+	 kYutCDc3T+yN5YrWhre4Hwe2p8vj/t7g+9YfCcCjQM+a5o9V9qlqxQgzT2MkJGMt0A
+	 NrMoYHdJzpAcA==
+Date: Mon, 14 Dec 2026 15:45:10 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>, bpf <bpf@vger.kernel.org>,
+	Networking <netdev@vger.kernel.org>
+Cc: Ada Couprie Diaz <ada.coupriediaz@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Will Deacon <will@kernel.org>
+Subject: linux-next: manual merge of the bpf-next tree with the arm64 tree
+Message-ID: <ayAPBqgTKrRA8nLB@sirena.org.uk>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,147 +63,313 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 8/8] selftests/lsm: add lockdown securityfs test
-From: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
-To: Cai Xinchen <caixinchen1@huawei.com>
-Cc: nicolas.bouchinet@oss.cyber.gouv.fr, xiujianfeng@huawei.com, 
- paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, shuah@kernel.org, 
- kalevi@kolttonen.fi, maguicai@kylinos.cn, 
- linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, lujialin4@huawei.com
-In-Reply-To: <20261207114433.2340643-9-caixinchen1@huawei.com>
-References: <20261207114433.2340643-1-caixinchen1@huawei.com>
- <20261207114433.2340643-9-caixinchen1@huawei.com>
-Date: Mon, 14 Dec 2026 16:34:15 +0100
-Message-Id: <179726245502.18249.10059870315159407014.b4-review@b4>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3072;
- i=nicolas.bouchinet@oss.cyber.gouv.fr; h=from:subject:message-id;
- bh=4AYhq1yA+r8nVO2IPxYvqsotx1OGz7qDMH1b6bn/l68=;
- b=owGbwMvMwCU2peIRu9mVXWKMp9WSGLIVeKqMRfjUt336GVX35K7Aw7myq96c5Xj1uV6MpfS/P
- fuWlwEJHaUsDGJcDLJiiiyb3M71zc5VfuTyu+0gzBxWJpAhDFycAjCR5QEM/xMOetRtEpe34c+v
- MFr6qHFFAdv341+9L+5eEdn/d9fbH2GMDN3FRjdOFlltflfVZ3F5Ua5G2gHWJU1Wu0xPPG42F6i
- KZQUA
-X-Developer-Key: i=nicolas.bouchinet@oss.cyber.gouv.fr; a=openpgp;
- fpr=FB48DC6D172A3DE30BA94B0DA548BF06BE454ED7
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - pf-012.whm.fr-par.scw.cloud
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - oss.cyber.gouv.fr
-X-Get-Message-Sender-Via: pf-012.whm.fr-par.scw.cloud: authenticated_id: nicolas.bouchinet@oss.cyber.gouv.fr
-X-Authenticated-Sender: pf-012.whm.fr-par.scw.cloud: nicolas.bouchinet@oss.cyber.gouv.fr
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="RpwjCUMvyWm6bZKx"
+Content-Disposition: inline
 
-On Mon, 07 Dec 2026 19:44:33 +0800, Cai Xinchen <caixinchen1@huawei.com> wrote:
 
-Hi Cai,
+--RpwjCUMvyWm6bZKx
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I'm sorry I didn't have time to review this last week.
-I think this is going well, I still have few small comments though.
+Hi all,
 
-Xiu do you have anything else to add ?
-Paul, would you prefer if we move those tests in a separated directory
-or is tools/testing/selftests/lsm/ fine with you ?
+Today's linux-next merge of the bpf-next tree got a conflict in:
 
->
-> diff --git a/tools/testing/selftests/lsm/lockdown_test.c b/tools/testing/selftests/lsm/lockdown_test.c
-> new file mode 100644
-> index 0000000000000..885c5fa5091b9
-> --- /dev/null
-> +++ b/tools/testing/selftests/lsm/lockdown_test.c
-> @@ -0,0 +1,202 @@
-> [ ... skip 39 lines ... ]
-> +	[LOCKDOWN_NONE] = "[none] integrity confidentiality\n",
-> +	[LOCKDOWN_INTEGRITY] = "none [integrity] confidentiality\n",
-> +	[LOCKDOWN_CONFIDENTIALITY] = "none integrity [confidentiality]\n",
-> +};
-> +
-> +static int write_status(const char *value)
+  arch/arm64/include/asm/insn.h
 
-Could you name this function `write_lockdown_status` to keep it consistent
-with `read_lockdown_status` ? Same with other functions.
+between commit:
 
-> [ ... skip 14 lines ... ]
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int status_writable(void)
+  91df52e0ba0a9 ("arm64: insn: clean-up memory barrier types")
 
-The function name makes me think it is a boolean
-returning function and thus the reading looks weird :
+=66rom the arm64 tree and commit:
 
-Is status_writable ? yes -> error :
+  5e78ba604d50e ("arm64, insn: Drop the unused outer shareable barrier type=
+s")
 
-```C
-if (status_writable())
-	SKIP(return, "cannot open %s for writing: %s",
-	     LOCKDOWN_PATH, strerror(errno));
-```
+=66rom the bpf-next tree.  This kept Ada's version of _MB_OSH, there was a=
+=20
+case statement referencing it and they're both cleanups so it seemed the
+better side to err on.
 
-Could you invert the return values so it makes sense when reading
-conditions (or invert the function name logic) ?
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
 
-> [ ... skip 24 lines ... ]
-> +{
-> +	errno = 0;
-> +	if (!read_file(LOCKDOWN_PATH, buf, size))
-> +		return 0;
-> +
-> +	return errno == ENOENT ? 1 : -1;
+diff --combined arch/arm64/include/asm/insn.h
+index 32e3f842b258d,b14979eea9220..0000000000000
+--- a/arch/arm64/include/asm/insn.h
++++ b/arch/arm64/include/asm/insn.h
+@@@ -7,12 -7,10 +7,12 @@@
+   */
+  #ifndef	__ASM_INSN_H
+  #define	__ASM_INSN_H
+ +#include <linux/bits.h>
+  #include <linux/build_bug.h>
+  #include <linux/types.h>
+ =20
+  #include <asm/insn-def.h>
+ +#include <asm/sysreg.h>
+ =20
+  #ifndef __ASSEMBLER__
+ =20
+@@@ -114,22 -112,34 +114,22 @@@ enum aarch64_insn_register=20
+  	AARCH64_INSN_REG_SP =3D 31  /* Stack pointer: as load/store base reg */
+  };
+ =20
+ -enum aarch64_insn_special_register {
+ -	AARCH64_INSN_SPCLREG_SPSR_EL1	=3D 0xC200,
+ -	AARCH64_INSN_SPCLREG_ELR_EL1	=3D 0xC201,
+ -	AARCH64_INSN_SPCLREG_SP_EL0	=3D 0xC208,
+ -	AARCH64_INSN_SPCLREG_SPSEL	=3D 0xC210,
+ -	AARCH64_INSN_SPCLREG_CURRENTEL	=3D 0xC212,
+ -	AARCH64_INSN_SPCLREG_DAIF	=3D 0xDA11,
+ -	AARCH64_INSN_SPCLREG_NZCV	=3D 0xDA10,
+ -	AARCH64_INSN_SPCLREG_FPCR	=3D 0xDA20,
+ -	AARCH64_INSN_SPCLREG_DSPSR_EL0	=3D 0xDA28,
+ -	AARCH64_INSN_SPCLREG_DLR_EL0	=3D 0xDA29,
+ -	AARCH64_INSN_SPCLREG_SPSR_EL2	=3D 0xE200,
+ -	AARCH64_INSN_SPCLREG_ELR_EL2	=3D 0xE201,
+ -	AARCH64_INSN_SPCLREG_SP_EL1	=3D 0xE208,
+ -	AARCH64_INSN_SPCLREG_SPSR_INQ	=3D 0xE218,
+ -	AARCH64_INSN_SPCLREG_SPSR_ABT	=3D 0xE219,
+ -	AARCH64_INSN_SPCLREG_SPSR_UND	=3D 0xE21A,
+ -	AARCH64_INSN_SPCLREG_SPSR_FIQ	=3D 0xE21B,
+ -	AARCH64_INSN_SPCLREG_SPSR_EL3	=3D 0xF200,
+ -	AARCH64_INSN_SPCLREG_ELR_EL3	=3D 0xF201,
+ -	AARCH64_INSN_SPCLREG_SP_EL2	=3D 0xF210
+ +/* System register encoding for MRS/MSR (register) instructions. */
+ +#define AARCH64_INSN_SYSREG_OFFSET	5
+ +#define AARCH64_INSN_SYSREG_MASK	GENMASK(20, AARCH64_INSN_SYSREG_OFFSET)
+ +#define __AARCH64_INSN_SYSREG_FROM_DEF(sysreg) \
+ +	AARCH64_INSN_SYSREG_##sysreg =3D SYS_##sysreg
+ +
+ +
+ +/* Do not duplicate encodings: we already define them in <asm/sysreg.h> */
+ +enum aarch64_insn_system_register {
+ +	__AARCH64_INSN_SYSREG_FROM_DEF(SP_EL0),
+ +	__AARCH64_INSN_SYSREG_FROM_DEF(TPIDR_EL1),
+ +	__AARCH64_INSN_SYSREG_FROM_DEF(DAIF),
+ +	__AARCH64_INSN_SYSREG_FROM_DEF(TPIDR_EL2),
+  };
+ =20
+ -enum aarch64_insn_system_register {
+ -	AARCH64_INSN_SYSREG_TPIDR_EL1	=3D 0x4684,
+ -	AARCH64_INSN_SYSREG_TPIDR_EL2	=3D 0x6682,
+ -	AARCH64_INSN_SYSREG_SP_EL0	=3D 0x4208,
+ -};
+ +#undef __AARCH64_INSN_SYSREG_FROM_DEF
+ =20
+  enum aarch64_insn_variant {
+  	AARCH64_INSN_VARIANT_32BIT,
+@@@ -160,6 -170,8 +160,8 @@@ enum aarch64_insn_branch_type=20
+  	AARCH64_INSN_BRANCH_RETURN,
+  	AARCH64_INSN_BRANCH_COMP_ZERO,
+  	AARCH64_INSN_BRANCH_COMP_NONZERO,
++ 	AARCH64_INSN_BRANCH_TEST_ZERO,
++ 	AARCH64_INSN_BRANCH_TEST_NONZERO,
+  };
+ =20
+  enum aarch64_insn_size_type {
+@@@ -178,6 -190,8 +180,8 @@@ enum aarch64_insn_ldst_type=20
+  	AARCH64_INSN_LDST_STORE_PAIR_PRE_INDEX,
+  	AARCH64_INSN_LDST_LOAD_PAIR_POST_INDEX,
+  	AARCH64_INSN_LDST_STORE_PAIR_POST_INDEX,
++ 	AARCH64_INSN_LDST_LOAD_PAIR_OFFSET,
++ 	AARCH64_INSN_LDST_STORE_PAIR_OFFSET,
+  	AARCH64_INSN_LDST_LOAD_ACQ,
+  	AARCH64_INSN_LDST_LOAD_EX,
+  	AARCH64_INSN_LDST_LOAD_ACQ_EX,
+@@@ -186,6 -200,9 +190,9 @@@
+  	AARCH64_INSN_LDST_STORE_REL_EX,
+  	AARCH64_INSN_LDST_SIGNED_LOAD_IMM_OFFSET,
+  	AARCH64_INSN_LDST_SIGNED_LOAD_REG_OFFSET,
++ 	AARCH64_INSN_LDST_LOAD_UNSCALED_IMM_OFFSET,
++ 	AARCH64_INSN_LDST_STORE_UNSCALED_IMM_OFFSET,
++ 	AARCH64_INSN_LDST_SIGNED_LOAD_UNSCALED_IMM_OFFSET,
+  };
+ =20
+  enum aarch64_insn_adsb_type {
+@@@ -195,7 -212,7 +202,7 @@@
+  	AARCH64_INSN_ADSB_SUB_SETFLAGS
+  };
+ =20
+- /* option field of add/sub (extended register) */
++ /* option field of add/sub (extended register) and load/store (register) =
+*/
+  enum aarch64_insn_extend_type {
+  	AARCH64_INSN_EXTEND_UXTB,
+  	AARCH64_INSN_EXTEND_UXTH,
+@@@ -237,6 -254,8 +244,8 @@@ enum aarch64_insn_data2_type=20
+  enum aarch64_insn_data3_type {
+  	AARCH64_INSN_DATA3_MADD,
+  	AARCH64_INSN_DATA3_MSUB,
++ 	AARCH64_INSN_DATA3_SMULH,
++ 	AARCH64_INSN_DATA3_UMULH,
+  };
+ =20
+  enum aarch64_insn_logic_type {
+@@@ -287,16 -306,16 +296,16 @@@ enum aarch64_insn_mem_order_type=20
+  	AARCH64_INSN_MEM_ORDER_ACQREL,
+  };
+ =20
+ +#define AARCH64_INSN_MB_TYPE_OFFSET 8
+ +#define AARCH64_INSN_MB_TYPE_MASK GENMASK(11, AARCH64_INSN_MB_TYPE_OFFSET)
+ +
+  enum aarch64_insn_mb_type {
+ -	AARCH64_INSN_MB_SY,
+ -	AARCH64_INSN_MB_ST,
+ -	AARCH64_INSN_MB_LD,
+ -	AARCH64_INSN_MB_ISH,
+ -	AARCH64_INSN_MB_ISHST,
+ -	AARCH64_INSN_MB_ISHLD,
+ -	AARCH64_INSN_MB_NSH,
+ -	AARCH64_INSN_MB_NSHST,
+ -	AARCH64_INSN_MB_NSHLD,
+ +	AARCH64_INSN_MB_OSH	=3D 0b0011 << AARCH64_INSN_MB_TYPE_OFFSET,
+ +	AARCH64_INSN_MB_NSH	=3D 0b0111 << AARCH64_INSN_MB_TYPE_OFFSET,
+ +	AARCH64_INSN_MB_ISH	=3D 0b1011 << AARCH64_INSN_MB_TYPE_OFFSET,
+ +	AARCH64_INSN_MB_LD	=3D 0b1101 << AARCH64_INSN_MB_TYPE_OFFSET,
+ +	AARCH64_INSN_MB_ST	=3D 0b1110 << AARCH64_INSN_MB_TYPE_OFFSET,
+ +	AARCH64_INSN_MB_SY	=3D 0b1111 << AARCH64_INSN_MB_TYPE_OFFSET,
+  };
+ =20
+  #define	__AARCH64_INSN_FUNCS(abbr, mask, val)				\
+@@@ -340,6 -359,9 +349,9 @@@ __AARCH64_INSN_FUNCS(store_post,	0x3FE0
+  __AARCH64_INSN_FUNCS(load_post,	0x3FE00C00, 0x38400400)
+  __AARCH64_INSN_FUNCS(str_reg,	0x3FE0EC00, 0x38206800)
+  __AARCH64_INSN_FUNCS(str_imm,	0x3FC00000, 0x39000000)
++ __AARCH64_INSN_FUNCS(stur,	0x3FE00C00, 0x38000000)
++ __AARCH64_INSN_FUNCS(ldur,	0x3FE00C00, 0x38400000)
++ __AARCH64_INSN_FUNCS(signed_ldur, 0x3FE00C00, 0x38800000)
+  __AARCH64_INSN_FUNCS(ldadd,	0x3F20FC00, 0x38200000)
+  __AARCH64_INSN_FUNCS(ldclr,	0x3F20FC00, 0x38201000)
+  __AARCH64_INSN_FUNCS(ldeor,	0x3F20FC00, 0x38202000)
+@@@ -383,6 -405,8 +395,8 @@@ __AARCH64_INSN_FUNCS(sub_ext,	0x7FE0000
+  __AARCH64_INSN_FUNCS(subs_ext,	0x7FE00000, 0x6B200000)
+  __AARCH64_INSN_FUNCS(madd,	0x7FE08000, 0x1B000000)
+  __AARCH64_INSN_FUNCS(msub,	0x7FE08000, 0x1B008000)
++ __AARCH64_INSN_FUNCS(smulh,	0x7FE0FC00, 0x1B407C00)
++ __AARCH64_INSN_FUNCS(umulh,	0x7FE0FC00, 0x1BC07C00)
+  __AARCH64_INSN_FUNCS(udiv,	0x7FE0FC00, 0x1AC00800)
+  __AARCH64_INSN_FUNCS(sdiv,	0x7FE0FC00, 0x1AC00C00)
+  __AARCH64_INSN_FUNCS(lslv,	0x7FE0FC00, 0x1AC02000)
+@@@ -569,6 -593,10 +583,10 @@@ u32 aarch64_insn_gen_comp_branch_imm(un
+  				     enum aarch64_insn_register reg,
+  				     enum aarch64_insn_variant variant,
+  				     enum aarch64_insn_branch_type type);
++ u32 aarch64_insn_gen_test_branch_imm(unsigned long pc, unsigned long addr,
++ 				     enum aarch64_insn_register reg,
++ 				     int bit,
++ 				     enum aarch64_insn_branch_type type);
+  u32 aarch64_insn_gen_cond_branch_imm(unsigned long pc, unsigned long addr,
+  				     enum aarch64_insn_condition cond);
+ =20
+@@@ -593,6 -621,8 +611,8 @@@ u32 aarch64_insn_gen_branch_reg(enum aa
+  u32 aarch64_insn_gen_load_store_reg(enum aarch64_insn_register reg,
+  				    enum aarch64_insn_register base,
+  				    enum aarch64_insn_register offset,
++ 				    enum aarch64_insn_extend_type extend,
++ 				    int shift,
+  				    enum aarch64_insn_size_type size,
+  				    enum aarch64_insn_ldst_type type);
+  u32 aarch64_insn_gen_load_store_imm(enum aarch64_insn_register reg,
+@@@ -600,6 -630,11 +620,11 @@@
+  				    unsigned int imm,
+  				    enum aarch64_insn_size_type size,
+  				    enum aarch64_insn_ldst_type type);
++ u32 aarch64_insn_gen_load_store_unscaled(enum aarch64_insn_register reg,
++ 					 enum aarch64_insn_register base,
++ 					 int imm,
++ 					 enum aarch64_insn_size_type size,
++ 					 enum aarch64_insn_ldst_type type);
+  u32 aarch64_insn_gen_load_literal(unsigned long pc, unsigned long addr,
+  				  enum aarch64_insn_register reg,
+  				  bool is64bit);
+@@@ -692,58 -727,16 +717,58 @@@ u32 aarch64_insn_gen_cas(enum aarch64_i
+  			 enum aarch64_insn_register value,
+  			 enum aarch64_insn_size_type size,
+  			 enum aarch64_insn_mem_order_type order);
+ -u32 aarch64_insn_gen_dmb(enum aarch64_insn_mb_type type);
+ -u32 aarch64_insn_gen_dsb(enum aarch64_insn_mb_type type);
+ +
+ +static __always_inline u32 aarch64_insn_gen_dmb(enum aarch64_insn_mb_type=
+ type)
+ +{
+ +	u32 insn;
+ +
+ +	switch (type) {
+ +	case AARCH64_INSN_MB_LD:
+ +	case AARCH64_INSN_MB_ST:
+ +	case AARCH64_INSN_MB_SY:
+ +		break;
+ +	default:
+ +		BUILD_BUG_ON_MSG(1, "invalid dmb type");
+ +	}
+ +
+ +	insn =3D aarch64_insn_get_dmb_value();
+ +	insn &=3D ~AARCH64_INSN_MB_TYPE_MASK;
+ +	insn |=3D type;
+ +
+ +	return insn;
+ +}
+ +
+ +static __always_inline u32 aarch64_insn_gen_dsb(enum aarch64_insn_mb_type=
+ type)
+ +{
+ +	u32 insn;
+ +
+ +	switch (type) {
+ +	case AARCH64_INSN_MB_OSH:
+ +	case AARCH64_INSN_MB_NSH:
+ +	case AARCH64_INSN_MB_ISH:
+ +	case AARCH64_INSN_MB_LD:
+ +	case AARCH64_INSN_MB_ST:
+ +	case AARCH64_INSN_MB_SY:
+ +		break;
+ +	default:
+ +		BUILD_BUG_ON_MSG(1, "invalid dsb type");
+ +	}
+ +
+ +	insn =3D aarch64_insn_get_dsb_base_value();
+ +	insn &=3D ~AARCH64_INSN_MB_TYPE_MASK;
+ +	insn |=3D type;
+ +
+ +	return insn;
+ +}
+ +
+  u32 aarch64_insn_gen_mrs(enum aarch64_insn_register result,
+  			 enum aarch64_insn_system_register sysreg);
+ =20
+  s32 aarch64_get_branch_offset(u32 insn);
+- u32 aarch64_set_branch_offset(u32 insn, s32 offset);
++ u32 aarch64_set_branch_offset(u32 insn, s64 offset);
+ =20
+- s32 aarch64_insn_adrp_get_offset(u32 insn);
+- u32 aarch64_insn_adrp_set_offset(u32 insn, s32 offset);
++ s64 aarch64_insn_adrp_get_offset(u32 insn);
++ u32 aarch64_insn_adrp_set_offset(u32 insn, s64 offset);
+ =20
+  bool aarch32_insn_is_wide(u32 insn);
+ =20
 
-Why don't you just return errno in this case ?
+--RpwjCUMvyWm6bZKx
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> [ ... skip 12 lines ... ]
-> +	ret = read_lockdown_status(self->status, sizeof(self->status));
-> +	if (ret) {
-> +		if (ret > 0)
-> +			SKIP(return, "%s is not present", LOCKDOWN_PATH);
-> +		if (errno)
-> +			SKIP(return, "cannot read %s: %s", LOCKDOWN_PATH, strerror(errno));
+-----BEGIN PGP SIGNATURE-----
 
-I think you could just call the second SKIP if errno is set.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgDwUACgkQJNaLcl1U
+h9Ci9wf+JVN4ugcWOo2MCqOeTABXELRoqBDm/0jtp4GiMKkSRkcZInw1AxVwET1m
+QGRFLvVUNOkFmLa8y5mMzRZF3GCGPmeno3hz2QzzzCZQ3SAUvuuAoMaHlA5QbMt9
+ORjqnM6i+ie0cMKUOZXFRXeZQlOqpQ9eiJUeLg14zfvORI4JaSX8PNc2EVEyz8QU
+lv3gViChjA7Dwbj1y6PzbqoG6PO11HLmZzi6oap8u46u4SD+ZToDwriZVwAqavx+
+nUh22yneiO8CrukKQOQSJsnaNkwEHtDhqtO1oQHd7480/4xMy7uY6SERbAwBtTvk
+nOLNAOsq5dOQ0vyYms3sIL9jyyvcoQ==
+=q5mB
+-----END PGP SIGNATURE-----
 
-> +		SKIP(return, "cannot read %s", LOCKDOWN_PATH);
-
-IIUC the only scenario where read_lockdown_status returns an error
-without filling errno is the following :
-
-```C
-if (!len || len == (ssize_t)size)
-	return -1;
-```
-
-The error message does thus not seems to be appropriate.
-
-> [ ... skip 43 lines ... ]
-> +	int next;
-> +	char after[128];
-> +
-> +	upgrade = getenv("LOCKDOWN_TEST_UPGRADE");
-> +	if (!upgrade || strcmp(upgrade, "1"))
-> +		SKIP(return, "set LOCKDOWN_TEST_UPGRADE=1 to run the destructive test");
-
-It really doe not seem common to send environment variables to selftests
-to avoid them to be executed. I think I prefer the previous approach.
-
-> [ ... skip 33 lines ... ]
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_STREQ(self->status, after);
-> +}
-> +
-> +TEST_HARNESS_MAIN
-
-Best regards,
-
-Nicolas
-
--- 
-Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+--RpwjCUMvyWm6bZKx--
