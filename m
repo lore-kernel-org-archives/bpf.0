@@ -1,45 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290892;
-	b=pmGWmDYRuPr3jN1Uz/4lc8MYkAf5ke1uuwIjUsdaenOne1Zfht31qOLJ1+Rbm44kVI+K
-	 qxOH4BeGe93rFEQ4gLBWc//5CL5gMzN9UlkcNocc4uAunPgiVFWZNizT7bQvhpHB7L75/
-	 mQgDwSr6y7f2c+2Wpd7tunNQb0NR1i1q620gvgR5Db6Mc3BfW1ftQ6IHSFfDmdWpXmGgh
-	 jlctM8kL7qCFZowsU00mQh66wsktUt6pTBOxKe/hubOR7TK4H6g1BAGWD9RbfH1T6a2vV
-	 QNPFNhspqAPzR/NDl4u3+ylWbmW+ZxeoQyTsZYfiApOLJjhX5JMZ86PQF9RdsbrR0TQ==
+	t=1797291379;
+	b=uB+g743RgOQUdqu5HV0WdeL3LzRShL0mq5eC1gud+NBWRDOYZ2MhVjMATckiDxoJ6SfY
+	 asuw/W6JZYGs7+bfCsMqTuoVkH/J8mDP517IvRqjP3wvTb2MklmaVqfbccRAmANEz52kh
+	 aZs2hvwGq/87Oq/WOo67OJGoXyGqpQXWgreW/4P5sK9/r3aKzTjDDnDrxGdY3aOlUVESz
+	 wJsVa7KQaGo7N03k8ZebHmT+jbmirX90xh38WrRt1ITBnQT36R4LOq3zZB20+/9kzPM/x
+	 Nze5ZGGB8bB5LYy061A+fYVQ5Y9oXVq/Wm2+ni7QQN5D0EgLSs0kY88p1/qUJbhVKzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290892;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=0uzSG21i/sdgQAYx7KhAVE/G01v+CXpdyjhwtUtbVNw=;
-	b=0SaDVQP3iy+MmG8YQLwZEp6xHWLQ68AFMEd4cU9tajy1gfRcLAZawvKCIjyqr9m1x7KW
-	 A/wErrUSEzzF0gxJr2DR+Nn7Pki5g0lrUOeUl7l+rptzoV/uS8MEN75LOrkzs7cAAEQKF
-	 HVocNxICssMOSO7kF7lAWSvdkA7yfq4+gcGmjVpEucOD8WwOgiGIdUGpIQwzveS1jx3/L
-	 QFpr5oXptW3xPRwLZoPcvndKh6iLz7euCmUAEIDz1hPfeyWlCV99bd6CcxCX645ahIC/y
-	 KEFwxn+IjRKpCXo33WRtDnMdOLcBH/YTO9xvXhMoWjsswBVMpPzhjLYEZGVgpR1B1dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291379;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Qq26lLNci+pKOALdj0/Q6cJ/U8AsBOFOH9tbK+lN/Uc=;
+	b=Dh/hFBwSq9WoNMYmFrspbICASZTwNsCewljd0bCx2p+8ACPIpDkXuHgu0blSqygU3Hu+
+	 BCCAnFramSwt4dbjklYfDS+fO/qfsN2rsC8z9QQRUidfqhO+Lid4Uvd74YmQzPTqQSwKd
+	 YzcgFcE192dOBhA2Kb32iPndnaOzoWNSjZN5qzeL4tPDasw7byOkcz2v6HXeiRV2iu1op
+	 P5I2a0m15FFlMqsLJhy+hh27Dnnb33Vcfiz6nftA/X4nnSEYuWVcphw/6EaelZXknwzqu
+	 EtymPxSnzmskLtQ1mpYoUoD4b820l4yQY7LtEIJnJWcSBZh+NohcnrpPoyb1fhF/2ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKzdIdme;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=FGHhRYxp;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C3B606A31D
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 23:28:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDA7606A31F
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 23:36:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CDA7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKzdIdme
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 284511F01569;
-	Mon, 14 Dec 2026 23:28:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290892;
-	bh=0uzSG21i/sdgQAYx7KhAVE/G01v+CXpdyjhwtUtbVNw=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=eKzdIdmeWXFm64u/YstcpSJcW00A6s3NJHLom9kX6v36iqbFi9SVJtJQgzI9lXBqN
-	 KXONsvRyR1BuKc2itX4/gA/n94Tfi12XqINPDZgnmZVSP8IE3w7YVBW47jZiBLviXD
-	 cUuR/CxM7qkZU25Zu9zQGl/iZPXkIB+noa3Pc4GEHgVwCJp1dpRbughuBHOx2zFbdm
-	 5KbV/1gqfm5Gx557jaMQG5Gw5aFPUPvMJ1qnGu7SpKBt9o4eBatsuZRw15gVii1JLJ
-	 o9Vv4WTpZ1+xIsKnh4mrqRSkNBTYYh/c/Mb6BThBLfNRXHRnibLDR7KJ5X6neEa3JX
-	 P3PYoFLiGfjcg==
-Content-Type: multipart/mixed; boundary="===============3100408778486257580=="
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=FGHhRYxp
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c530a7692bcso24824366b.2
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:36:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797291376; x=1797896176; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qq26lLNci+pKOALdj0/Q6cJ/U8AsBOFOH9tbK+lN/Uc=;
+        b=FGHhRYxpwCyDm3bjFPcQ8aNC17egz72Lukcz7f3YlgJfrtEccZWu8aDwl2ORS+KToy
+         pu0k5gZB+LbhERbYuIWBfejy8+4yyvzTClqT6Un1Mx+cXsWBHgpMGyQOodit4AvrzXgl
+         cLeHNVgcwWLQLy4TOuqxKBLLKa8BgEEMVVjN0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797291376; x=1797896176;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Qq26lLNci+pKOALdj0/Q6cJ/U8AsBOFOH9tbK+lN/Uc=;
+        b=pspzMut1Y40e+Se0y9LcV1ywp9Wke1ckBT+3EDxslh/W81CJmBhU5TlF1A0+2zCYcG
+         0E3Vp0oGQCHtTXpS206KxLG+iFiDK95MdC1DHXIECLL/zhJoY1oMbkKOQFCw6UrTYilW
+         KYnJ7wyw72MdV4uE4ypfhYGtEtBunred2kSRm1vpd7XGijvzvIA6rwGx950UYUHJMLkb
+         F6JswZaOYD2wWrVAT9wPPJUb7BTYK3UWNccgxwSzCb7wl1HT00VZV2BYxIIjqrTMynVw
+         e03YDy/afl0Htz7Rm0iey1K1yRAzxGCSj29SPy+UrNfSKXu55jeFdi1l6zL/3RJ+/qcl
+         +50A==
+X-Forwarded-Encrypted: i=1; AL+hErE8HKU+sPQCWRMHTzCrwT7MSFmB1dG2esvUDDNeg3lvEy4kJMsXrRIzJs41pxJ6f6WJJr0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFl28uaCfkQn1aMMebI7n0KMzSCUt1qZYRbqK72soJiDObmLr5m
+	gm6QHEU71i4JrJZV5HagIQ3WvEGxxNiEqH9w+ftmtpmreNlNtRAH/2kgybluNMq28HaoGyEu5xs
+	ika0/G34=
+X-Gm-Gg: AZFdTZd1JpOeuScbMjjaF6oAxTkUfIvz4CIuTsDm6r1rAt+TuVsgM/uevtCVFIauYSu
+	7idQqvNKcnJ/zX92f5W8JYWBDAu3KnM6pVs2pLqanJ5m1f7efFp6+j+4ULrKyP7m6iG/s/49BX2
+	ST0LNYIgGUqeweGrsrsm7dvjLxkjALU47A4SYmQqSBI0ufF0sfUvG5UuezoiFB1vpTPZCgS4ZjH
+	wPfZx9/E7z5OkTSsZk3Y/Rc38XU+QijttrfeW58ae1KNJ38fgUjQx3/HuUKTMXs+82Q6JI2R1fO
+	D8TCvvRz1Zsv08rcDW4P3H8GHZHQ8wVaFuAG4NDaa/d9ZsZSuqxfRu7HeQNEsQ7IiV98i0+8r/i
+	qy1QGS1kkmy52M4tAzAj8B/yvfkesQTQ0goBDadT1wcY6Gtf+ivGEhcGjA1k4rebLJxU1E4/N/j
+	6A7B7kDw4r0PaPVl2HjyGWLc1vYbogRLYVXIQaTclTfcMimN7O4+Q/dunLQjCZyXuz+fqrd12bR
+	0I/wVLeRFyQzct6FYe1l90wyLY5cbnTRXB6IDqe+SVHl2hPrxXtAYGL49uqdX+u2TONPpOKFgmF
+	ga8DXDIXh0dt/YPReSkXV6t65lMaM7HSzzgCtqFpLZ0uwDfY4qMxUxkDGdgD0zSc5aO1WUGRYcL
+	0gIU=
+X-Received: by 2002:a17:907:9624:b0:c2d:c739:30e1 with SMTP id a640c23a62f3a-c55f3b5213bmr474957466b.32.1797291376673;
+        Mon, 14 Dec 2026 15:36:16 -0800 (PST)
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com. [209.85.218.50])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56510c51c5sm7019766b.50.2026.12.14.15.36.16
+        for <bpf@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 15:36:16 -0800 (PST)
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55410acdb0so25457966b.1
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:36:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErELQSiPagMOynOuynWSBRp3xONGT0B3iJYMkjEavcAlFfm3kK78CFY8BaRGTPNIVMdGdA0=@vger.kernel.org
+X-Received: by 2002:a17:907:c392:b0:c52:4d8d:cdd1 with SMTP id
+ a640c23a62f3a-c55f3bf0a9fmr496807466b.41.1797291376379; Mon, 14 Dec 2026
+ 15:36:16 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,95 +94,42 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <7b1bdb49add358d8e21231cb18ec1e119e0d8bc4de95823e5947586b2b857f93@mail.kernel.org>
-In-Reply-To: <20261214224538.483666-4-langston@galois.com>
-References: <20261214224538.483666-4-langston@galois.com>
-Subject: Re: [PATCH bpf-next v5 3/3] bpf: Reject tail call targets too deep for their caller's frame
-From: bot+bpf-ci@kernel.org
-To: langston@galois.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
-Cc: langston@galois.com,bpf@vger.kernel.org,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,langston.barrett@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon, 14 Dec 2026 23:28:10 +0000 (UTC)
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+ <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner> <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+ <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner> <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+ <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+In-Reply-To: <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Mon, 14 Dec 2026 15:36:00 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qpbs1webEZzH5IISlVBtbSDN59LiXXrckdiqlWO_BGwyIhZG14B2qVPrk
+Message-ID: <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
---===============3100408778486257580==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Mon, 14 Dec 2026 at 15:13, Christian Brauner <brauner@kernel.org> wrote:
+>
+> On Mon, Dec 14, 2026 at 03:08:56PM -0800, Linus Torvalds wrote:
+> > Look what it also points out based on reading your notes:
+> >
+> >  - exec_update_lock: proc_ns_readlink() copies the name out with
+> > readlink_copy() while holding the target's exec_update_lock. name[] is
+> > already a stack buffer, so the fix is to move one line after
+> > up_read(). Christian's planned lockdep marking of this lock would
+>
+> I already fixed that.
 
-> bpf: Reject tail call targets too deep for their caller's frame
+Yeah, the point was not that it was a bug - the point was that the
+tool ended up able to flag it.
 
-TL;DR: Possible out-of-bounds stack write: if JIT fails and a tail-calling
-program falls back to the interpreter, its caller's frame may not be reserved,
-so the new stack_depth check can pass a target that overruns it.
+All without running any kernel, and without any lockdep hackery.
 
-> diff --git a/kernel/bpf/arraymap.c b/kernel/bpf/arraymap.c
-> --- a/kernel/bpf/arraymap.c
-> +++ b/kernel/bpf/arraymap.c
-
-[ ... ]
-
-> +/*
-> + * The interpreter, and JITs without tail calls from subprogs, run a tail
-> + * call target in its caller's frame, which is MAX_BPF_STACK deep.
-> + */
-> +static bool prog_fits_tail_call_frame(const struct bpf_prog *prog)
-> +{
-> +	if (prog->jited && bpf_jit_supports_subprog_tailcalls())
-> +		return true;
-> +	return prog->aux->stack_depth <= MAX_BPF_STACK;
-> +}
-
-The comment says the caller's frame is MAX_BPF_STACK deep.  Is that always
-true?
-
-bpf_do_misc_fixups() only reserves that frame when the verifier expects no
-subprog tail call JIT:
-
-    if (!bpf_allow_tail_call_in_subprogs(env))
-        prog->aux->stack_depth = MAX_BPF_STACK;
-
-bpf_allow_tail_call_in_subprogs() is evaluated before the program is
-JITed.  On an arch with bpf_jit_supports_subprog_tailcalls() and
-CONFIG_BPF_JIT_ALWAYS_ON=n, a single-function caller that does a tail call
-and has jit_requested set does not get its frame reserved, and its
-stack_depth stays small.
-
-__bpf_prog_select_runtime() then picks an interpreter based on that small
-depth and tries the JIT.  If bpf_int_jit_compile() fails, for example
-because bpf_jit_binary_pack_alloc() returns NULL, or because
-bpf_jit_charge_modmem() returns -EPERM once bpf_jit_limit is exceeded, the
-program is still accepted as interpreted since tail calls do not set
-jit_required:
-
-    if (!fp->jited && jit_needed) { *err = -ENOTSUPP; return fp; }
-
-An unjited target with stack_depth up to 512 then passes
-prog_fits_tail_call_frame(), since prog->jited is false and
-512 <= MAX_BPF_STACK.  It also passes __bpf_prog_map_compatible(), because
-owner->jited == fp->jited == 0.
-
-In ___bpf_prog_run(), JMP_TAIL_CALL only does 'insn = prog->insnsi; goto
-select_insn;' and keeps the caller's FP, so the target's FP-512 stores can
-land up to 480 bytes below the caller's 32-byte stack[].  Isn't that the
-same out-of-bounds stack write that "bpf: Preserve stack depth reserved for
-tail callers" addresses for the bpf_jit_enable=0 case?  That commit's
-message says "x86_64 and arm64 always use a JIT that supports them", but
-the JIT failure fallback above seems to contradict it.
-
-Since __bpf_prog_map_compatible() forces the caller and target to agree on
-->jited, a check that only looks at the target can't see this case.
-
-Could the reservation follow the runtime that is actually chosen, for
-example by keeping the MAX_BPF_STACK reservation for any program with a
-tail call that could end up interpreted?  Or could the fallback refuse a
-tail-calling program whose frame was not reserved?  At the least, should
-the comment avoid claiming the frame is always MAX_BPF_STACK deep?
-
-No later commit in the reviewed range addresses this.
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49415172610
---===============3100408778486257580==--
+              Linus
