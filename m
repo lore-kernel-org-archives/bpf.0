@@ -1,57 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244332;
-	b=bKU8fJq5GG9Lxj1plYwGWIE3nCI4SCYCXLWF2Tm2XCx+FmPPT5GtEXmoVSpmQp7Mxduy
-	 TnstMqQ0H39oiJaV9mLJb7bCLJG6QhPMkKMaNovY2rZDH/kHKQLpj4C5RM+1yyTNmpqvw
-	 PtKTYCqUlarwOMNrjByxb0CA2RVznJnCf4jnJ1C7t0YEz40wDGjdNuT4IpDyHPZyggWNB
-	 7ENNBpamwx+PiYySN1lSaL82Zo4dAfFdYFxlPvlQDAWCM896Q4UNDNIDojbp1hcOhVEJ/
-	 SAWQswT3Ss7UEkk2K701A6wCdNtm3vYj2vnxG4M5So6JWX8PQr4bMukNDeNix38XWGQ==
+	t=1797246279;
+	b=LcLVr2+Zr0BGNzzgcoSyq0msoMYf5VAhqShANYiUKeI9TOkYxZr7xGXrL1RmQ+noqZDT
+	 0vVFNjlx73GPynO5cMYo8OJ50XTcYwyCnh8K5lJU871v3p7mQoNZxEvil800SVwoG51lE
+	 j35RJ9xxj5LDL//IHGMCwK+xOdGkdPMCIb3eIKWmkUW2cc4/5koqHxVlkIn9VMHG4yohL
+	 hGvXGZ707hrmwgvn+GNom0zLqMfKrzrV6+a12DobhSIHV0tFT79BWv/73BMv5H/SciJ5l
+	 oy3HGluE/y5ZqQUq/xNeDOSzluVFHUXsMbzG+GmjBWQbIKinEayKSjONsfz5L0//MXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244332;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cuKacbS8X2xz+96u0DqdnKKv/d9vzdcTSTsxyrztbhI=;
-	b=DNPFszOrG0Dv0DdZN7r4udvL55qyAz6hf1dwJYi0w+Eyj4cHaKw+UQNQ3jX8E7JCnW+M
-	 aTcBf/B4jJ3Whn5xUwRn/LQOnvYH0s2gx4uDF8gnwsc3z94ftiCHZAoJyHSSJDoQjm9Zb
-	 u0KVem0RhRt/SRLPPXazYAj23JeY61ExubEPaj0DreaNqbTQ7bibncV5r2bZnMFR2pZqJ
-	 c035KJvAeUpwUo/muZ98A05OAdJDYL9PZXqoaPEvi0Sfj360xMY2FmDMJZFwkdZE0dt7w
-	 UdAdKj9MAksp8aYbQk6IRMlmN5FsxYDxUUeneZ/ezx8L9gF+a038+rHCAxuHj1/Tv3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246279;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=xbBI/oNgICTtmYFaOYpXsuWzASNWDZ8igFeavkvQpN8=;
+	b=otkc6IEAG1VHCFrgk7q7k5DNsa2+qgVut7MEVMQaSRbe9FhHHJxolsw5CK54zSSNg3/7
+	 rjQmOupL58HTN54oBHDtp82WofKUOTHsDd7yIy/rJywQcGDeyPh9TLAkRfKwW7Nof9Nkz
+	 8P301VwUiETG+MYCQ9GvcqKuVqHtfrL46gCpbyE8a8T19ih+06gJqnuRRWBNIM/3s9DVI
+	 /S+YAYbA6Zu/3u2MZ6ZK9qFv8w6kd8/2JgdVmgeP1uvQXRvy1t1AODqkpQPTQD+cLpuPw
+	 dbW6eMOFmtV558pzgixViOtqGQE5CiCYG6u8YTTzmWBrUqQOiCDCmQMXKGQ8NBHhYNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NX0tZWMg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=C0IO+Oy5;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zVDBOXSt;
+	arc=none smtp.remote-ip=103.168.172.140
+Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F48606A33C
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 10:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D4A606A33C
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 11:04:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D4A606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NX0tZWMg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20EAC1F01565;
-	Mon, 14 Dec 2026 10:32:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797244332;
-	bh=cuKacbS8X2xz+96u0DqdnKKv/d9vzdcTSTsxyrztbhI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NX0tZWMgB7xFvWpbIxD488C33FCzrBnPXiBcnYDFzef7UjiJr4VfA5amk91PF8+hg
-	 TMtaOvc+759fxO6pHO4dFeEak33ZSHrp25CqcGAA7+EC3SNYyrzTvFA06R7tbSI0VY
-	 STBgzgx6bkzGPMMTxf03O7TozNP/sBPlMzs6Yq7YxJtRVWgvyGum9/6uWveQwRP3MO
-	 1/Gc9BgyoFCTunuubQ9mI0wpgwx2uonMLNKerhZ4/tezYum5rXLAXvOZgBEN1+TA4F
-	 ArTYhNO0wYPrD6KyFn3Joi/VhUvmB4PUf9uxqqn0NuuWedoJdQJz38nl5TsAjOTnvr
-	 7g9SKAYPwbsVw==
-Message-ID: <sashiko-outbox-268311@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v9 4/4] veth: implement Byte Queue Limits (BQL)
- for latency reduction
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Simon Schippers" <simon.schippers@tu-dortmund.de>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261213103051.48342-5-simon.schippers@tu-dortmund.de>
-References: <20261213103051.48342-1-simon.schippers@tu-dortmund.de>
- <20261213103051.48342-5-simon.schippers@tu-dortmund.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=C0IO+Oy5;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zVDBOXSt
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.phl.internal (Postfix) with ESMTP id 3BE331380276
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 06:04:36 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 06:04:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797246275; x=1797253475; bh=xbBI/oNgIC
+	TtmYFaOYpXsuWzASNWDZ8igFeavkvQpN8=; b=C0IO+Oy5oMCDHH8PIYppe2mL8L
+	bAlisnqboZZscVKJukC6WHYc08PjXdVePSNvV4hhdqLyaJYzmcNezMfuqWXencOP
+	dVlNoPeP0kFLSKnAtk7ZcAQaovzlgjqIbkdp5pIFPVjKfdww8QxCjTB2YB1miUsH
+	ZEBGF88AuppXuaaIr54oTo7dkSBstWwslqzRjf2oEygwvVZPy1R+d6yDfjtncugv
+	aEVdBGd0xV25GRS1tTVrrk6svOLwI2eVUCIR08Wt3t5hq7w7bprZARda4HM/KK5O
+	/d9rnKHYjs8D/YO7/PpfCT252IULsQ9QyMDiKVXTnL4GP4vLxObBP2dL/8FA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797246275; x=1797253475; bh=xbBI/oNgICTtmYFaOYpXsuWzASNWDZ8igFe
+	avkvQpN8=; b=zVDBOXStnQbH10uKLhcUFa0/yUdpyqNbgWxAVwWft9JuBk4jiVX
+	8nEGkVxeIb4CLnFz2Bz5o51xY1Icb5tHmfYjW3wpZLF9Of68FBuXGfGU1+L/rRoT
+	BnQOoVmo5XwDUMDaWZDQdhZq1EtLnIz2qCHKLC75n8xypVB4D83r4JCqkoOsEqeq
+	C7XTkewJ7pXvVWB9V48/ZWmbwJSEcBUdZz6dEkSFnw9H/3KRuJ770UITpNR/owTw
+	pwE5e6nCyUEAmT8ls7ePUg1NiMkifwhZt6LrPPht8nGmUaEV6hN1aqQH/+eKIr3+
+	Q/6NzJCIHm5WlNJD+ilNbK8FRgzUTCGKDYw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797246275; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==; rt=PGJwZkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:aZzkQR+4Ds6nMzt+3q93Yz/YdAqKmrUFjNPKKhWuONWllDR
+	3eZNa3dtAh6GfVPEr6+BHIzUneLsBRVkSozm0z0gCcAj98AlQtUu3rWcGdvr5eDA
+	oeG9GsgMyUutx5t+Sv2tr53EsTHuMqdSXicBgSwOYlV9PFUf/FnqzIfiI0Z1hVUg
+	o48JdvbHX4lTNNkNdzDM5qyom9iITPKSWCA/yGmrj2YgmcUvQKzNOj1WX8j/d0gj
+	M4UbIRLANn7xSN602zfZUNrDIToqcEhcT8OKgnjhC0TAyu0OyiEJfm6qBNyhd4P8
+	Q1AM006ezDhXj3MH1ZXEvdrqGWmz+kcXSJtke/g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:1Ffl0L8Z9qkSsu6MWCP34oPiqyOP70eIUw5FKSQccCg=:7U7kV4UNw4d7M3r4zsMP6wzqxpClyomjIOb4wh8vLBM=;
+X-ME-Sender: <xms:Qs0fa9IUuh5G5LH9KugJdmJaZ4QIwfHI53cV6i6togxPlcGXjVx4ww>
+    <xme:Qs0fa1TUZZznJVxKyhaIoijWppoXopqMNKzo7V8AeEuO1FZXFyoVDncyWLw6V43HD
+    1AUcVcwOKCDwhapbRVOBWTiahVLKjyVSokuFnFqlV2Ifp-dWpi1>
+X-ME-Received: <xmr:Qs0fa-_742YSC6l15sG30ZFs9hWfnrg9NaKsw_-3KWrLydxK6tIW3qbjstxH7V7Zxv3OHcI8pCacC_PwUE4wCBIU>
+X-ME-Proxy-Cause: dmFkZTEF3WIgqxyGkiZwvi+Kml4bTT2fT3SYAVvDgGeA6MzSZU9Qs7mb388gX5Fh72zfVv
+    X+rfCEJi5GdcvlTQ4PSieBwuE93SXYuBwxtLqww0jNKbf+RcmqgyfXSSDoMtHEJnzO6lYk
+    yfsc8gVBDh7quJaR+tKg0X0pUAYL3klblxCoRcR4cddk1fSYzRVzGeDc6Ae8M37BBAoV4T
+    0ZPpvNbD/jE/xGVG5nmAeqaVqbEJYcuhbqDAiKLyoV3hsw0npVuXYp6MO3Z1QSKr+mHBbC
+    atfiJeFnzLEJj4TNJxqX+yHBrjBff4TlCioZ3efCsesAgFZLFlTe0rW0VzcpcZsD0JyYn9
+    u+IRGIIt7ZkyG8sm6TBDf6JaShkmdHRDJDUk6peDeuECI5mtFX5OGTw9QoVRvJW3irO128
+    Q7yvxXe4+pGHWzysD8H8A9qrEq44OuMfzvKjZsVrhw6f+TYur/lG7UXn9a1AFQgUx0rkEg
+    DWyJWMNrgowp9WOVRNqUpJw6s9/y4zTlcwuTVc/6U4nPilhcHKLMmOKbTappdAS2dXSJxz
+    aGwVYZ/XAYWOKjzgqrgXSeRJHxK9BldKBS9Nwaq4Uw1hi3jADswP0k5hMYwk9+kMlHNSYG
+    qk6/bF3Tgtcex2N8phf3zQVF2prW7vb+fgrmT8MKvgU8ojE2h8gtZHj4fbEQ
+X-ME-Proxy: <xmx:Qs0fa9djonnEH6iwhlWx6Oml-O58tJngx_u_D02nhcNdSLXE1A1_lQ>
+    <xmx:Qs0fa4mji4LirE2dqHouwRXHrlgsusEYsSMANG9a2f0ZV5-WbbdbAg>
+    <xmx:Qs0fayisj2_1LshYedJy5MqFIbG1oySAXS_1Pk_5kvPFl6K6QUZmpw>
+    <xmx:Qs0fa6q_gpv7mN9IBZyry4blfHu0PMesdFy0B_zIhzdXTvuPSbBGRQ>
+    <xmx:Q80fa6sucWkDgel1IYorC7rZPKjWopJUu29XPsVaTkiM59igtYU9E96y>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 06:04:34 -0500 (EST)
+Date: Mon, 14 Dec 2026 11:59:02 +0100
+From: Greg KH <greg@kroah.com>
+To: Dominique Martinet <asmadeus@codewreck.org>
+Cc: stable@vger.kernel.org, Alan Maguire <alan.maguire@oracle.com>,
+	andrii@kernel.org, eddyz87@gmail.com, ast@kernel.org,
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, memxor@gmail.com,
+	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+	jolsa@kernel.org, emil@etsalapatis.com, dwarves@vger.kernel.org,
+	bpf@vger.kernel.org, Alan Maguire <almagui@kernel.org>
+Subject: Re: [PATCH 5.10-6.18 v2] libbpf: fix cross-endian build with newer
+ libbpf
+Message-ID: <2026121411-implicit-elephant-f3d4@gregkh>
+References: <20261116233301.1531563-1-asmadeus@codewreck.org>
+ <2026112357-corncob-exclude-7266@gregkh>
+ <awQElOwB_C7UzMXF@codewreck.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,74 +127,76 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:32:11 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awQElOwB_C7UzMXF@codewreck.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] veth: byte_queue_limits sysfs and BQL API overloaded with
-  packet counts
---
+On Mon, Nov 23, 2026 at 06:17:08PM +0900, Dominique Martinet wrote:
+> Greg KH wrote on Mon, Nov 23, 2026 at 08:01:33AM +0100:
+> > On Tue, Nov 17, 2026 at 08:33:01AM +0900, Dominique Martinet wrote:
+> > > commit 087f3964f4b3 ("libbpf: Support layout section handling in BTF")
+> > > added extra data to the BTF header.
+> > > 
+> > > This extra data is ignored in the native case, but when building with
+> > > different endianness the bswap code in old libbpf would check for strict
+> > > size equality, leading to build failures such as this when BTF data is
+> > > generated with a newer version of libbpf (through pahole)
+> > >     BTFIDS  vmlinux.unstripped
+> > >   libbpf: Can't load BTF with non-native endianness due to unsupported header length 32
+> > >   FAILED: load BTF from vmlinux.unstripped: Operation not supported
+> > >   make[2]: *** [../scripts/Makefile.vmlinux:72: vmlinux.unstripped] Error 255
+> > > 
+> > > Newer libbpf versions also properly ignore trailing data in the bswap
+> > > case, but the patch is too intrusive to backport, so take the header 
+> > > length comparison fix from it instead.
+> > 
+> > Why not always just use the libbpf version from newer kernels?
+> 
+> I'm a simple user as far as this part of the tree goes, but the build
+> system uses two libbpf versions:
+> - indirectly, whatever was used to build pahole to generate BTF
+> debuginfos
+> - directly, what is in the build tree to generate BTFIDs from the above
+> BTF debuginfos (tools/bpf/resolve_btfids)
+> 
+> This build failure happens if pahole uses a newer libbpf version, that
+> the libbpf version in the kernel isn't able to parse because of a too
+> strict check in the cross-endian case.
+> 
+> Technically resolve_btfids could probably be built with the system
+> libbpf instead of the one in the kernel tree but then we'd need to
+> backport potential build failures instead if the libbpf API changes, I'm
+> not sure it'd be less work in the long run.
+> 
+> 
+> > And why not backport the full series, one-off are almost always more
+> > work over time.
+> 
+> Happy to send a revert of the above patch + full series backport if
+> that's what you/libbpf maintainers prefer...
+> In this case the current code already supports newer libbpf versions and
+> the bug was only in a corner case with cross-endian handling (e.g. I'm
+> not expecting further fixes to be needed in that area), so it seemed
+> simpler to just backport that part of the patch instead of backporting a
+> "feature patch", but I'm not fussy.
+> 
+> I'd argue that the cross-endian fix should have been a separate commit
+> instead of being part of a new feature commit in the first place, but
+> hindsight 20/20 and it probably wasn't obvious that it'd cause build
+> failures at the time...
+> 
+> Anyway, I stand by my opinion that minimal patch sounds better to me,
+> but just say the word and I can look at backporting the full layout
+> section handling code instead. Not sure I'd be able to get prereqs right
+> for very old kernels but 5.10/5.15 are gone next month anyway...
 
-commit 1d047b5832a33e5b2a7e5573b4bac8c8ad0511e2
-Author: Simon Schippers <simon.schippers@tu-dortmund.de>
+Just use a newer version of libbpf :)
 
-veth: implement Byte Queue Limits (BQL) for latency reduction
+Or if you really want to do this, yes, backport the original commits
+to the older kernels please, but really, using the latest libbpf,
+especially for systems that are mixed endian, is the best solution as
+they are quite rare.
 
-This commit adds Byte Queue Limits support to veth when NAPI and a qdisc
-are active, accounting one unit per packet with a 100 us default
-completion coalescing window.
+thanks,
 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> index 601019ea1e824..ecbfe6ca8f59d 100644
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-
-[ ... ]
-
-> @@ -322,15 +354,28 @@ static void __veth_xdp_flush(struct veth_rq *rq)
->  	preempt_enable_nested();
->  }
-> =20
-> -static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-> +static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb, bool do_=
-bql,
-> +		       struct netdev_queue *txq)
->  {
->  	struct ptr_ring *ring =3D &rq->xdp_ring;
->  	int ret =3D NET_RX_SUCCESS; /* same as NETDEV_TX_OK */
-> =20
->  	spin_lock(&ring->producer_lock);
-> -	if (__ptr_ring_produce(ring, skb))
-> -		ret =3D NETDEV_TX_BUSY; /* signal qdisc layer */
-> -	else if (__ptr_ring_check_produce(ring) =3D=3D -ENOSPC)
-> +	if (__ptr_ring_check_produce(ring)) {
-> +		spin_unlock(&ring->producer_lock);
-> +		return NETDEV_TX_BUSY; /* signal qdisc layer */
-> +	}
-> +
-> +	if (do_bql)
-> +		netdev_tx_sent_queue(txq, 1); /* one unit per packet */
-
-[Severity: Medium]
-As reported by David Laight on v8 [1], should veth charge bytes instead of
-packets into BQL, or expose a machine-readable unit indicator in sysfs?
-
-Setting dev->bql =3D true exposes byte_queue_limits/ in sysfs, where every
-other BQL driver and netdev_tx_sent_queue() account bytes.  With no unit
-attribute in net/core/net-sysfs.c (and inflight, limit_max and limit_min
-still documented as bytes), userspace cannot detect packet-counted queues.
-
-Monitoring agents will report packet counts as bytes, and tuning scripts
-writing typical byte bounds (such as limit_min =3D 1500) will configure
-packet limits far above VETH_RING_SIZE (256), effectively disabling BQL
-latency control.
-
-In addition, try_bulk_dequeue_skb() in net/sched/sch_generic.c subtracts
-byte skb->len directly from packet-unit dql_avail(&txq->dql), which
-suppresses bulk dequeue until packet headroom exceeds the frame length.
-
-[1] https://lore.kernel.org/r/20261209110320.09c32dce@pumpkin
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213103051.4834=
-2-1-simon.schippers@tu-dortmund.de?part=3D4
+greg k-h
