@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258606;
-	b=DZPLip8relCePctE6s78UQDJzGfubc32IQv+/EQ3wVqd1az6KNwiGkwm5CuX/17BOsKD
-	 +K9+RzIuS2dCE4peNeEaOlV7kYMyl/Jj8O2ZAxD6BNTX0/AX2Veoq3NW9hEbMJH3xoXvV
-	 brEI82swp0fhGQPCcyEwMkXGV/fhxEPNXGNFXFOnNghVE+aWKHDc37K0XqnmjjqcA2zjd
-	 1D2lODbM0F1YMx8fnKJr/+542bx5cDXsqeUqsbcem/78ZsmVtl6cyDJ6uPviYr+rvB2sY
-	 quDrOjkJPb7KQ4A2QZoxpmPsGvddGlun5liMpcaC5McYpLlrvUrDXvS0gFEHcG22FkA==
+	t=1797258928;
+	b=Va0iia/99h/mj1XvFnMxNi5ACL6zt16fsLEHaUL85aymheZPJ89SfoeL8ShoZi4o2QTT
+	 ZGK+q+VAKwyPRJ+GiYKqMdmhPS0Erul9Omq3Q754yzNZ6PC5fPfdx+B/BG5+8zsHzROo7
+	 LbyU8boC/17Lh8WJBXTv5MunKSZGx42kI+SufsXLpjXY93KPSWDVli3MIu52jh7yTzLln
+	 SMvg4e+emYIACsWbB3kaKBnRJgZG4aEVWsO9kBeTU0OoXzJO1eQRKaaMBCAHNIEx6r1Gh
+	 sSxdnENThVkb5ZtP5E3l41/bvInsmNF3v2tMHdR3msgVfMVhFy1dseEntCM3xldWNDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=WoMcxHxdRYuWK81N2gaGIewegkGsLCLXE3e1dlxuzcs=;
-	b=fIkO8FFFhrhD7KJ1yYWyAVJxjDkB7sEUdw0PRkMXyiT07rcJRt9q8TBFg8ibPzAbEYmv
-	 n7/y3lBLucBHig6CbIJOwiNuQoE9Yv2nVbEK/2RXki2HtbkK+9saobw7ybtlBpIBq8Qc4
-	 Ssv7KMtc+CstoxTz+TcOfQbHQdZGR00IaHy/MXsxr1O9zgX0NrugTYn/MvB7ge859DxFt
-	 LhUyXYLNUHADI/4rIKOApyzdf37s0ZQ3VNcWL6gaFPcjzGBXoJcd6KM415zCWsNBuhxvC
-	 5mmGB4eWsz7AyB+yMBuBVBc8YPJJ3c2QVnxn0L//igUir2x5NNQ3ZccAGCwK9zmnIcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258928;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bvD9HNix6zRqBNep14zNzqmaKPO3QRnX0UA8qAAnA1s=;
+	b=WF/JMQxZUoC4ehT88Tn3iJty8xcgcNdatbRdq2R1Jd7Z+As0/piq5IPv/Pn5hsahLM4N
+	 OEOuCWvw/gh3BxfQ4ZT3AMsEPaZsbSd2kX6xGs2qqZuDHBj6gCIp9i4Tyf81+jfSusJhu
+	 c36gsgWPJkY9+3+E17mhmk2qTy7jnM597WU2p4szjND1H5yv7FNqNGdt+IHcI1c0JKzaz
+	 h/VYtAo2Pnb+iEbCvMBuBruWCew4QZB3a1j0ZpfeJ/XfFeSMukPhZTrgLFmR22GCVDMYx
+	 ExRNIFKzvIW6TsBp35BiIIhhB/4BqP5usFW1n7zUmwFJECc2V3TAfd2s6DSGS+/mp8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NO8TVBN7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDZPYhLX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F27E606A32E;
-	Mon, 14 Dec 2026 14:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CEDC606A33E
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 14:35:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NO8TVBN7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34CF1F0156D;
-	Mon, 14 Dec 2026 14:30:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDZPYhLX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5ABE1F01568;
+	Mon, 14 Dec 2026 14:35:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258606;
-	bh=WoMcxHxdRYuWK81N2gaGIewegkGsLCLXE3e1dlxuzcs=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NO8TVBN7iXMVsZ4FCxPQQ01oSccMid81cP1JPqpth2mEI0t3O1fJTMkFgCDXIt4IV
-	 Q13zGHgQzPxeKQfJ78yH0FLhXOtLMvQtkRW7kQpRccOGvHEHJYcCD2xUBpZrkSel9W
-	 w6A6avAcTcoo3+RCDqxoO95IvXIwogVz5NjZJzWvzgP1+jx00po+ZuJc5YE6rsC/wO
-	 FMDWNbK+FNvI+sdkQ5cQENa28Iuxk6drOv9+KZSXlVek4d4Ef+Rl+GW17KdLiz6x0b
-	 G3Mg1ZfAnCjkDihAXxst/t2bBG7jyBePYGf23zDQaNJ0ud8JRVgC4GVWq4dNrUAuQb
-	 2jSmQcRTCEKzQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BED3808236;
-	Mon, 14 Dec 2026 14:30:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797258927;
+	bh=bvD9HNix6zRqBNep14zNzqmaKPO3QRnX0UA8qAAnA1s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LDZPYhLXJLiGL6NztCSN9wDwiLQShfzn+9GrGEjWmPU97uihAqB1mZSS23thPEB6P
+	 7bJLVZE7x835qct5hEpM2G/h98pE3jaiCwim9l1FuJejS0dWhyyB9OEO/XQixFxSkT
+	 7UOyI9u0Kcefaeu17k+UxhK3eZ93OtgofktgIuMdIifDHUkjv927ToXfFBcsI2nmMR
+	 HdyD7vwEC3uSfGJ6j923sqo65md2e0BUH9ZF+qk9+vksMDbteDWWj3sTVrTAZUF+oP
+	 NsJrOUe/ZBHyt8fwClvy5DerGTW0dcp1bhbsivZGknGid1rH0IZ4r/dpR9Hx38foOL
+	 6dE0fS2Sxbzag==
+Message-ID: <sashiko-outbox-268708@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v5 02/16] net: core: add IPv4 fallback stubs
+ and guards for CONFIG_IPV4=n
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fernando Fernandez Mancera" <fmancera@suse.de>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261213142444.4623-3-fmancera@suse.de>
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-3-fmancera@suse.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,45 +61,64 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] xsk: Annotate the lockless accesses of
- cached_need_wakeup
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179725860466.2952054.1209496540675821459.git-patchwork-notify@kernel.org>
-Date: Mon, 14 Dec 2026 14:30:04 +0000
-References: <20261209062415.1395606-1-bjorn@kernel.org>
-In-Reply-To: <20261209062415.1395606-1-bjorn@kernel.org>
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
- sdf@fomichev.me, horms@kernel.org, jonathan.lemon@gmail.com,
- kerneljasonxing@gmail.com
+Date: Mon, 14 Dec 2026 14:35:26 +0000
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: INDIRECT_CALL_INET() drops inet6_ehashfn() in
+  inet6_lookup_reuseport()
+--
 
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+commit 36d17d5f7055af32227197d17ac3591a417634f6
+Author: Fernando Fernandez Mancera <fmancera@suse.de>
 
-On Wed,  9 Dec 2026 07:24:14 +0100 you wrote:
-> Drivers set and clear the need_wakeup flags of a buffer pool from
-> their NAPI, while sendmsg, recvmsg and poll read them without a lock.
-> Currently, the RX and TX flags share one byte, and all accesses are
-> plain. RX and TX may run in different NAPIs, as on igb with separate
-> RX and TX vectors. Then the helpers of one direction read the byte
-> while the other changes it, and two updates at once could lose one.
-> 
-> [...]
+net: core: add IPv4 fallback stubs and guards for CONFIG_IPV4=3Dn
 
-Here is the summary with links:
-  - [net,v2] xsk: Annotate the lockless accesses of cached_need_wakeup
-    https://git.kernel.org/netdev/net/c/548a0565220f
+This commit adds static inline IPv4 fallback stubs and CONFIG_IPV4 guards in
+core networking headers and code to support building with CONFIG_IPV4=3Dn.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/include/linux/indirect_call_wrapper.h b/include/linux/indire=
+ct_call_wrapper.h
+> index 0e4340ecd857a..edb97427164fe 100644
+> --- a/include/linux/indirect_call_wrapper.h
+> +++ b/include/linux/indirect_call_wrapper.h
+> @@ -57,11 +57,13 @@
+>   * builtin, this macro simplify dealing with indirect calls with only ip=
+v4/ipv6
+>   * alternatives
+>   */
+> -#if IS_ENABLED(CONFIG_IPV6)
+> +#if IS_ENABLED(CONFIG_IPV4) && IS_ENABLED(CONFIG_IPV6)
+>  #define INDIRECT_CALL_INET(f, f2, f1, ...) \
+>  	INDIRECT_CALL_2(f, f2, f1, __VA_ARGS__)
+> -#elif IS_ENABLED(CONFIG_INET)
+> +#elif IS_ENABLED(CONFIG_IPV4)
+>  #define INDIRECT_CALL_INET(f, f2, f1, ...) INDIRECT_CALL_1(f, f1, __VA_A=
+RGS__)
+> +#elif IS_ENABLED(CONFIG_IPV6)
+> +#define INDIRECT_CALL_INET(f, f2, f1, ...) INDIRECT_CALL_1(f, f2, __VA_A=
+RGS__)
+>  #else
+>  #define INDIRECT_CALL_INET(f, f2, f1, ...) f(__VA_ARGS__)
+>  #endif
 
+[Severity: Medium]
+Does dropping f1 under CONFIG_IPV4=3Dn && CONFIG_IPV6=3Dy regress
+inet6_lookup_reuseport()?
 
+In net/ipv6/inet6_hashtables.c, inet6_lookup_reuseport() calls
+INDIRECT_CALL_INET(ehashfn, udp6_ehashfn, inet6_ehashfn, ...), passing two
+IPv6 functions rather than an IPv6/IPv4 pair.
+
+With CONFIG_IPV4=3Dn and CONFIG_IPV6=3Dy, INDIRECT_CALL_INET() now drops
+inet6_ehashfn and expands to INDIRECT_CALL_1(ehashfn, udp6_ehashfn, ...),
+so TCPv6 SO_REUSEPORT listener lookups via inet6_lhash2_lookup() mispredict
+and fall back to an indirect call.
+
+Since net/ipv6/inet6_hashtables.c is only built when CONFIG_IPV6 is enabled,
+inet6_lookup_reuseport() can use INDIRECT_CALL_2() directly, matching
+inet_lookup_reuseport().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213142444.4623=
+-1-fmancera@suse.de?part=3D2
