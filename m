@@ -1,62 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252946;
-	b=iNbyubTK5oQyTbhkdr2L6X3c7gDHROBkjEXMkJ47xoOEo9xjrWlTbdDOH5AvV8I5fCc1
-	 8Syh3uX3yq0sa9Lyldv8qJbMsVvKf6RMOqF16SWQsVaLybTDb+Rcilgl+5AErH3eP636J
-	 L08MZwCC1LJjMu/xmYL+mStZfx37y3p94i3I2iYG9pZBJ+nYODM5oMkWboGYQ5hZQD8Od
-	 +jyK+ozDbsUatVUS6g78twuwfRBijHJBTNoKPfxdWf46fJaDPPNFSLNQkT3pp+ZGIgLia
-	 bOPbkYpVtq2ymo5gGmv5ek2aMHcotXrAhjTpCoIFch1TUGQ66MvXKh6cGq3lZSJBAxA==
+	t=1797253569;
+	b=kHzyvmm5+th1zSyq8mgZNxlmxTK7fVWdLsuhGon0goUrCWFA0KGeTHEUNl0tk1aOA1Se
+	 nEgOC6G5qeeS0deeDoTw5QPpQIFnZxnRzqNffP0fQ8heU67Z+Is6BxCNJUMx+mhfCuiFT
+	 QGlVnWIMA3u4C32sV6OqYDjtVxb7jeMJYgWvbY7+QbZ2sVbSexh9LA+nPfoKFqR4d4PZ+
+	 d88o1NHQ3DJZz6U8p2BEPmkvGSHog1pBwLDfNGEGwal4ICLHb91XdKfeESG28oRt/Azpw
+	 Xk0ruR9VUOW8VwkFsTyI1XbRNZkouX4jV+SZoIypR45G70vrVg6xWSvFNbMInYjwidw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252946;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Sa3AcaHxoNoGnUEL+Rf6PmeW6eIr9TbtFsJIPy8HuNs=;
-	b=z5J1pTQQniGdCZvpVBRg6ph0rddlfjYxBFo/8VCk1DuxpJFj9MO6F3I/nBh8/VkEHPd+
-	 lc2Wv6xzKB7tD+20Zk4UIcIB8B3uKWSuS56ymubHz7a0NeQBrnFsPBPzb8vhAgHskngam
-	 wwD6XrgBMuOVukqNO0fW0xQrtj6Yz++wqCMvjJkVvdH4HnRiPix4dqYZGQ7YXtpBj/Q/d
-	 V0cGyAjn0T1BomauNIKZl0nf+oU4ymDcSz1b6rjGPtYWbR+zsB5WA74rILqg5KAuC3zk6
-	 w0gE9zs4KoVxwoxJ5YBiudfWJZhgYxOOSHZvmpBBt29dx4E4Ql4Gk3ccL72JSRJhBTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253569;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=+KhKsgKRLjvqHqsEEQ1att8fNLgdStabWZYUGuiiLLM=;
+	b=sQd17SJYjVZKRjWS6tys+h09Vqx13RyoNEwz8CSjBA6Pudf59qFc1Db/VFROe9JN3Uic
+	 C3Hb3V6W3uogocSZ4IUWPAZ8q28bAS/mJfN7wXctISkLx0xSnULJaRvIx03x6RIlCn86n
+	 6nFreSTUwtX06j4CiGaeWYK4uZrfh+qItCo+g1xJjGNqDywAdododRPcRvyauuayOdN2A
+	 /2RhlTIVW9bzujjjDk5mlymb5JBqmUKD3CtIzNy4XhXgkDHA315dTOPKhfOok/gxBAq36
+	 xeUT8cifbs8zeI5m6JSc6m3IlqSKFNWuGlq/NB2SoLPQvJoSlXgORpqXUS48zQRKI8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3VWWavZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gcrmI0Rg;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DDA6606A68B;
-	Mon, 14 Dec 2026 12:55:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE84C606A31D
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 13:06:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE84C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3VWWavZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65EB1F00936;
-	Mon, 14 Dec 2026 12:55:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797252945;
-	bh=Sa3AcaHxoNoGnUEL+Rf6PmeW6eIr9TbtFsJIPy8HuNs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j3VWWavZBXeXXKMNMNLtPu85e39HBZfat81z6yJG4qPruC1MT/NVm5o79/usHpR4T
-	 3tn3jt2clgCaP7Lm6cIAkKCYz3OXmxTz1fqCXVNmZRbrygeuUnYk30IIcYp2GuzEeb
-	 fOsBIrLLw3L1St/GRd0ZNyRca6PVLW2KONMBnCB1jbzjwEp0z2XBf8QHzJJsRF+htV
-	 LH06P57R7PnzyWDXUSg4lP2k157aWsmkdeaJa5XHhdWlWB1PcHhByS8GR43LsxkTWJ
-	 YI0GDPP3ZXUj4cwtD8ImbvRjLj4tGNzdgNaD8dMYbHsPVpS/6nxhLeVS/o42DFsgmq
-	 SynknWRwnAgEA==
-Date: Mon, 14 Dec 2026 12:55:36 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
-	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH 3/4] mm/vma: add trylock_next_vma() for iterating without
- mmap_lock
-Message-ID: <ax_k8ttX9QFZuWpX@gremlin>
-References: <20261214022125.150073-1-surenb@google.com>
- <20261214022125.150073-4-surenb@google.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gcrmI0Rg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797253567;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+KhKsgKRLjvqHqsEEQ1att8fNLgdStabWZYUGuiiLLM=;
+	b=gcrmI0RgF2g0g/ZL0BTBkb/eXTbSXBojbPZ8E/7XnyQ0AJYPupn2YRhlW35QWHHUNuXiO8
+	jTM3HqGD3KgPg53SJdlxxmYKB7iww6/VI8BWaGF+g8Mr++BSy/CJeAUVU7wijXbH7GEkih
+	kdpXr4Vca1RqeGE+mANFgrJPKsYChBc=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-132-YDLs5WVRNaqxM1OCYRuMCg-1; Mon,
+ 14 Dec 2026 13:06:01 +0000
+X-MC-Unique: YDLs5WVRNaqxM1OCYRuMCg-1
+X-Mimecast-MFC-AGG-ID: YDLs5WVRNaqxM1OCYRuMCg_1797253560
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4D798195608F;
+	Mon, 14 Dec 2026 13:05:59 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 479B830002D3;
+	Mon, 14 Dec 2026 13:05:55 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Mon, 14 Dec 2026 14:05:58 +0100 (CET)
+Date: Mon, 14 Dec 2026 14:05:54 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, bpf@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>
+Subject: Re: [PATCH 01/13] sched/signal: Add helpers for using signal_struct
+ to refer to a process
+Message-ID: <ax_psgvWUO5g8MqB@redhat.com>
+References: <20261212013028.2105011-1-tj@kernel.org>
+ <20261212013028.2105011-2-tj@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -68,300 +86,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214022125.150073-4-surenb@google.com>
+In-Reply-To: <20261212013028.2105011-2-tj@kernel.org>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Sun, Dec 13, 2026 at 06:21:24PM -0800, Suren Baghdasaryan wrote:
-> The BPF task_vma iterator cannot use lock_next_vma() because it can
-> be called from contexts which must not sleep and which might have
-> interrupted a holder of the mmap lock, so it cannot fall back to that
-> lock.
+On 12/11, Tejun Heo wrote:
 >
-> bpf_iter_task_vma_find_next() therefore reimplements the lookup without
-> the fallback, by walking the VMA tree under RCU, remembering the bounds of
-> the VMA it found and then looking it up again by address with
-> lock_vma_under_rcu(). It reads vm_start and vm_end of a VMA it does not
-> hold a lock on, has to step by PAGE_SIZE when those turn out to be stale,
-> and has none of the checks lock_next_vma() performs to avoid missing
-> VMAs when the address space is modified concurrently.
+> signal_struct is shared by all threads of a process and lasts as long as the
+> thread group does, but nothing uses it to refer to a process. Only the tasks
+> of the thread group hold references on it, put_signal_struct() is static to
+> fork.c, and there is no way to get from one to the leader.
 >
-> Provide trylock_next_vma(), which is lock_next_vma() without
-> the fallback. It never drops the RCU read lock. Where lock_next_vma()
-> would take the mmap lock it returns an error instead:
-> - -EBUSY or -EOVERFLOW if the next VMA could not be locked, with the
->   iterator left at that VMA so that the caller can skip it using the
->   new vma_rcu_iter_last_end();
-> - -EAGAIN if the VMA tree changed during the lookup and it should be
->   repeated.
+> cgroup is going to track which cgroup a process is in through its
+> signal_struct and walk the processes of a cgroup through them. Prepare for
+> it by adding the helpers it needs.
 >
-> lock_next_vma() is now a wrapper around it which adds the mmap lock
-> fallback. In lock_next_vma() the vma_end_read() (vma_refcount_put())
-> is now called before the RCU read lock is dropped when falling back,
-> rather than after. This is safe, vma_start_read() does the same
-> (calls vma_refcount_put()) on its own error paths.
+> - get_signal_struct() and put_signal_struct(), now available outside fork.c,
+>   to pin the signal_struct a walk is at.
 >
-> Convert the BPF task_vma iterator. It keeps its policy of skipping VMAs
-> it cannot lock, but now takes the end of the skipped VMA from the VMA
-> tree instead of from the unlocked VMA, and retries the lookup instead of
-> returning a VMA when one might have been missed.
+> - signal_get_leader() for the leader with a reference, or NULL if it was
+>   reaped.
 >
-> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-> ---
->  include/linux/mmap_lock.h | 12 ++++++++
->  kernel/bpf/task_iter.c    | 55 ++++++++++++++-------------------
->  mm/mmap_lock.c            | 65 +++++++++++++++++++++++++++++++--------
->  3 files changed, 87 insertions(+), 45 deletions(-)
->
-> diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
-> index e42f391a8ab7..cd5cf930c457 100644
-> --- a/include/linux/mmap_lock.h
-> +++ b/include/linux/mmap_lock.h
-> @@ -549,6 +549,18 @@ static inline void vma_rcu_iter_init(struct vma_rcu_iter *rvmi,
->   */
->  struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
->  				     unsigned long from_addr);
-> +struct vm_area_struct *trylock_next_vma(struct vma_rcu_iter *rvmi,
-> +					unsigned long from_addr);
-> +
-> +/*
-> + * The end of the range occupied by the VMA the iterator looked at last. Meant
-> + * for skipping a VMA which trylock_next_vma() could not lock.
-> + */
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Cc: Oleg Nesterov <oleg@redhat.com>
 
-Should be a kdoc if we're exposing this as part of the API.
+Tejun, this is the only patch in this series I can understand ;)
+And it looks obviously fine to me.
 
-> +static inline unsigned long
-> +vma_rcu_iter_last_end(const struct vma_rcu_iter *rvmi)
+Acked-by: Oleg Nesterov <oleg@redhat.com>
+
+
+> +static inline struct task_struct *signal_get_leader(struct signal_struct *sig)
 > +{
-> +	return rvmi->vmi->mas.last + 1;
-> +}
->
->  static inline void vma_assert_can_modify(struct vm_area_struct *vma)
->  {
-> diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
-> index 2ee7b3b3c10b..202c715b7a2a 100644
-> --- a/kernel/bpf/task_iter.c
-> +++ b/kernel/bpf/task_iter.c
-> @@ -944,48 +944,39 @@ __bpf_kfunc int bpf_iter_task_vma_new(struct bpf_iter_task_vma *it,
->  /*
->   * Find and lock the next VMA at or after data->next_addr.
->   *
-> - * lock_vma_under_rcu() is a point lookup (mas_walk): it finds the VMA
-> - * containing a given address but cannot iterate. An RCU-protected
-> - * maple tree walk with vma_next() (mas_find) is needed first to locate
-> - * the next VMA's vm_start across any gap.
-> + * This can be called from contexts which cannot sleep and which might have
-> + * interrupted a holder of the mmap lock, so lock_next_vma() with its
-> + * mmap lock fallback is not an option. Use trylock_next_vma() and deal
-> + * with its failures here instead:
-
-I think we don't need to talk about what function was considered and rejected,
-that made more sense when BPF rolled its own, but now they'll be using an API we
-provide I don't think it's really necessary.
-
->   *
-> - * Between the RCU walk and the lock, the VMA may be removed, shrunk,
-> - * or write-locked. On failure, advance past it using vm_end from the
-> - * RCU walk. SLAB_TYPESAFE_BY_RCU can make vm_end stale, so fall back
-> - * to PAGE_SIZE advancement to guarantee forward progress.
-> + * - If the address space changed under the lookup (-EAGAIN), look again. This
-> + *   only repeats for as long as VMAs in the range keep changing.
-> + *
-> + * - If the VMA cannot be locked because it is write-locked or has too many
-> + *   readers, we cannot wait for it, so skip it. The end of the VMA is taken
-> + *   from the VMA tree rather than from the VMA itself, which is not stable
-> + *   without the lock, and is always above next_addr, so this is guaranteed to
-> + *   make forward progress.
-
-Good to make that explicit!
-
->   */
->  static struct vm_area_struct *
->  bpf_iter_task_vma_find_next(struct bpf_iter_task_vma_kern_data *data)
->  {
->  	struct vm_area_struct *vma;
-> +	struct vma_rcu_iter rvmi;
->  	struct vma_iterator vmi;
-> -	unsigned long start, end;
->
-> -retry:
-> +repeat:
-
-Nit, but this feels like an unnecessary rename?
-
->  	rcu_read_lock();
-> -	vma_iter_init(&vmi, data->mm, data->next_addr);
-> -	vma = vma_next(&vmi);
-> -	if (!vma) {
-> -		rcu_read_unlock();
-> -		return NULL;
-> -	}
-> -	start = vma->vm_start;
-> -	end = vma->vm_end;
-> +	vma_rcu_iter_init(&rvmi, data->mm, &vmi, data->next_addr);
-> +	vma = trylock_next_vma(&rvmi, data->next_addr);
->  	rcu_read_unlock();
->
-> -	vma = lock_vma_under_rcu(data->mm, start);
-> -	if (!vma) {
-> -		if (end <= data->next_addr)
-> -			data->next_addr += PAGE_SIZE;
-> -		else
-> -			data->next_addr = end;
-> -		goto retry;
-> -	}
-> +	if (IS_ERR(vma)) {
-> +		/* Skip the VMA if it can't be locked. */
-> +		if (PTR_ERR(vma) != -EAGAIN)
-> +			data->next_addr = vma_rcu_iter_last_end(&rvmi);
->
-> -	if (unlikely(vma->vm_end <= data->next_addr)) {
-> -		data->next_addr += PAGE_SIZE;
-> -		vma_end_read(vma);
-> -		goto retry;
-> +		goto repeat;
->  	}
->
->  	return vma;
-> @@ -1020,8 +1011,8 @@ __bpf_kfunc struct vm_area_struct *bpf_iter_task_vma_next(struct bpf_iter_task_v
->  	/*
->  	 * The verifier only trusts vm_mm and vm_file (see
->  	 * BTF_TYPE_SAFE_TRUSTED_OR_NULL in verifier.c). Take a reference
-> -	 * on vm_file; vm_mm is already correct because lock_vma_under_rcu()
-> -	 * verifies vma->vm_mm == mm. All other pointers are untrusted by
-> +	 * on vm_file; vm_mm is already correct because taking the VMA read
-> +	 * lock verifies vma->vm_mm == mm. All other pointers are untrusted by
->  	 * the verifier and left as-is.
->  	 */
->  	if (snap->vm_file)
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index 83dda71b59c4..259fa11d96b0 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
-> @@ -456,8 +456,34 @@ static bool vma_rcu_iter_may_have_skipped(const struct vma_rcu_iter *rvmi,
->  	       !vma_range_is_empty(rvmi->mm, from, to);
->  }
->
-> -struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
-> -				     unsigned long from_addr)
-> +/**
-> + * trylock_next_vma() - Read-lock the next VMA without falling back to
-> + * the mmap lock.
-> + * @rvmi: the RCU VMA iterator, see vma_rcu_iter_init()
-> + * @from_addr: the address to continue from, normally the end of the previously
-> + *             returned VMA
-> + *
-> + * Finds the first VMA which ends above @from_addr and read-locks it, confirming
-> + * that no VMA between @from_addr and the returned one could have been missed
-> + * due to concurrent modification of the address space.
-> + *
-> + * Never sleeps and never takes the mmap lock, so it is usable where
-> + * lock_next_vma() is not. In exchange the caller has to deal with the
-> + * cases which that function resolves by taking the mmap lock.
-> + *
-> + * Context: The RCU read lock must be held.
-> + *
-> + * Return: The read-locked VMA, NULL if there are no more VMAs, or
-> + *
-
-Unnecessary blank line? :)
-
-> + * ERR_PTR(-EBUSY) if the next VMA is write-locked, or ERR_PTR(-EOVERFLOW) if it
-> + * has too many readers. The iterator is left at that VMA, so the caller may
-> + * skip it by continuing from vma_rcu_iter_last_end().
-> + *
-> + * ERR_PTR(-EAGAIN) if the address space changed during the lookup in a way
-> + * which could have made it miss a VMA. The caller should repeat the call.
-> + */
-
-Yeah, again I really don't love ERR_PTR(), it's just begging for people to screw
-it up.
-
-I know lock_next_vma() already does this, and actually I'd love to see an
-additional patch in the series address this for that too, but can we just have
-this return an error code, and provide an output parameter?
-
-Like:
-
-	int lock_next_vma(struct vma_rcu_iter *rvmi, unsigned long from_addr,
-			struct vm_area_struct **vma);
-
-	int trylock_next_vma(struct vma_rcu_iter *rvmi, unsigned long from_addr,
-			struct vm_area_struct **vma);
-
-> +struct vm_area_struct *trylock_next_vma(struct vma_rcu_iter *rvmi,
-> +					unsigned long from_addr)
->  {
->  	struct mm_struct *mm = rvmi->mm;
->  	struct vma_iterator *vmi = rvmi->vmi;
-> @@ -472,11 +498,11 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
->  	}
->  	vma = vma_next(vmi);
->  	if (!vma) {
-> -		/* No reason to fallback if nothing left in range. */
-> +		/* We are done if there is nothing left in the range. */
->  		if (!vma_rcu_iter_may_have_skipped(rvmi, from_addr, ULONG_MAX))
->  			return NULL;
->
-> -		goto fallback;
-> +		return ERR_PTR(-EAGAIN);
->  	}
->
->  	vma = vma_start_read(mm, vma);
-> @@ -492,12 +518,14 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
->  			goto retry;
->  		}
->
-> -		goto fallback;
-> +		return vma;
->  	}
->
->  	/* Verify the vma is not behind the last search position. */
-> -	if (unlikely(from_addr >= vma->vm_end))
-> -		goto fallback;
-> +	if (unlikely(from_addr >= vma->vm_end)) {
-> +		vma_end_read(vma);
-> +		return ERR_PTR(-EAGAIN);
-> +	}
->
->  	/*
->  	 * vma can be ahead of the last search position but we need to verify
-> @@ -506,16 +534,27 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
->  	 * not be there.
->  	 */
->  	if (from_addr < vma->vm_start &&
-> -	    vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start - 1))
-> -		goto fallback;
-> +	    vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start - 1)) {
-> +		vma_end_read(vma);
-> +		return ERR_PTR(-EAGAIN);
-> +	}
->
->  	return vma;
-> +}
+> +	struct task_struct *leader;
 > +
-> +struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
-> +				     unsigned long from_addr)
-> +{
-> +	struct vma_iterator *vmi = rvmi->vmi;
-> +	struct vm_area_struct *vma;
->
-> -fallback:
-> +	vma = trylock_next_vma(rvmi, from_addr);
-> +	if (!IS_ERR(vma))
-> +		return vma;
-> +
-> +	/* Wait for the writers to finish by taking the mmap lock. */
->  	rcu_read_unlock();
-> -	if (!IS_ERR_OR_NULL(vma))
-> -		vma_end_read(vma);
-> -	vma = lock_next_vma_under_mmap_lock(mm, vmi, from_addr);
-> +	vma = lock_next_vma_under_mmap_lock(rvmi->mm, vmi, from_addr);
->  	rcu_read_lock();
->  	/* Reinitialize the iterator after re-entering rcu read section */
->  	vma_iter_set(vmi, IS_ERR_OR_NULL(vma) ? from_addr : vma->vm_end);
-> --
-> 2.56.1.987.g2ec0ab4260-goog
->
+> +	guard(rcu)();
+> +	leader = pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
+> +	if (leader)
+> +		get_task_struct(leader);
+> +	return leader;
 
---
-Cheers, Lorenzo
+Or simply
+
+	return get_pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
+
+Oleg.
+
