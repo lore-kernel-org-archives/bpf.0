@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263915;
-	b=NATdm+NuBQxAGYTxEf0Mx/b2OruyqVpy1GaAD1UsHuLB8lxWIomS8rS5qdy+bcGAfXLl
-	 WT7XjZMxFo+JueHMh2lj1J9rLr1wFwfq9Er9W3GBAixjuGq38V9TNSjM9ne1lTfw7R8eP
-	 IpyjlJa2kkZDUx6Yl3mkjr1M4kpl+/Ie4otuHO+eUsXGIY3F7J4xNrD/9wPt99okrcoj0
-	 cDUtzxkY98DNmGitmizYk2tQ8FvIa1mKgKa/XkC5Tbf//NOw1gs35Y5aQAdok1h7qIZwU
-	 2RQSWSV1deItOH5FxZXpIe3IpfHSjh3xUYEapoDXmlEuDifryFBw+MjxIk1WrSfya6Q==
+	t=1797264360;
+	b=SDFR315PDttgevTmLVOo4Zs9AKeZH7sZ166yOnbB0n6MscCh/xo9idPAw1lRSifY2f8Y
+	 y+ddsVg8frCHhgx0loB+/E5qXWCercoFmvPbuSAJPoQM+kO2M0PrCQFkUuZxoOBE8ulzS
+	 P29smJwIr+g8xSr34BEH1va/gv3wMnyQOZ2lVklGr5uOWLuHy1uw7RVAeZzyCMAli+vBY
+	 hJ6+FbHLojWgtaLyyaizsRzM4/JgAdQEq8Axc6lXtNdzKZR5vJFYKEmC4x506675/qbh+
+	 gkjWAnrYMPJzSU/kGtP55hUuZAvv8eABx57ADMg6KywFEZQLhExe8U5sSCKugOZ6ehA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263915;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QL6grfyR//fkpXMyN0Bl+uGM1NQzJjdUIClLhSG9vog=;
-	b=bOHx3Iox/8H2B0lMnnQ8W2zDLNgKAe0R4xnogOZc9Uczszu3VEm283RugmT0RA3gKpF4
-	 YHcx0pANsA0zK0XmJ23zaf5uRIoEzQHensD9+T7O6VimW69O19+2YqGSsFlrkuPhXT1rL
-	 qXmrEZhAKEK18+5l+MclZxcCwWwwIJPf2Bv8bwuuXo+acbsE/oRE0UXD4TrA11Hyighvp
-	 M0wPjY7kG5WYjJAVI7xxrbn+UO5CspEXUmx8qvC/8fOAJzJz3oX1x8PzOH8/VEbAi2NtJ
-	 9dGcLaviQpDkadEVVbict+FdHQugbtJn2yTpesGQZ7SujbSLE3Bq/2j5AK7hgmX41UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264360;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wVFoRnDZYSDRJ85PLsRzhmplYAXyTpp4HWrUPfQL6v0=;
+	b=DK7v4LgFUSfI3u5IoUg9PxFwvRwX0//yNW4mMMpv/wSMYR21eKI5Q04D04VwlfvwFqHN
+	 ZdYbXQvqqN7fe6wX5pRnr+QZimjmo3IYVBLAAehp7vs8JE9Wl/l1uyNROHm4SoKFQPCLj
+	 MDJSEgJaZkgDJKLNHJNEuOGVxITGkmdZZQboEWkoJUhwWojSqjrLJ9rMGDBR3JnvbGHLf
+	 7+YeLrFKb2OB/nd6kxRNrqUueRTm8wFChhpo2ZUsUks5WoSEEQZRzEKV+PMoOAknxTFJj
+	 QkOqMHAnmKAKgED5qgEqxlqXMfnHg4EqeKnjCftuINx5R0AL/BOSqe9rQmV8+fPtC/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKhebW6e;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MATF+7TY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD9A606A329
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 15:58:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CD9A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE24606A32C;
+	Mon, 14 Dec 2026 16:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKhebW6e
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso18807385e9.3
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 07:58:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797263914; x=1797868714; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QL6grfyR//fkpXMyN0Bl+uGM1NQzJjdUIClLhSG9vog=;
-        b=KKhebW6eEeXYJy3tBiMOWQODD7i80fKhRfnha4SjERSFex/gY5ORv+3qZzdOueX8PN
-         B52v4yIykm01fETAhhPC3c4Dh1WRIxGMm5xvN13ZifpEPScNbmFzujliUATIF2NpQJzK
-         WDFK3Ll1LnPcUkannPhivpiq699obk17SAETdwYYQKcCTxFv2Q67gjd1UYh20V+sxjhv
-         735+yYZUPDim6mDdOOeg9sEXSU7zVkvmFVpuZoQs1OZcsWh1+OZg0mZI8PgZgMzB1zAh
-         XjhWuSHZ/xtBhNFco+756+HUv0M6ZW0q4iQwBPXTW+sIi/ARpsp5kyeWhyw6zfmaguCR
-         Isfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263914; x=1797868714;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QL6grfyR//fkpXMyN0Bl+uGM1NQzJjdUIClLhSG9vog=;
-        b=SUspk7zV3sKefB6qXnalreWfZgyizV73k99y5KQD5dAF7cUrYwPE1SBERzjU9w4SYn
-         H08/klEJzJ3iB4/7wNpWnibOwyJt1WbxX2djaBjsBL7ilOae/B6oZAWbyzrE399QJqAM
-         tw13wuDDvJ8xxOIqk8Cal9jKRt0tuIM67vKL7MaLVL5LmkTVuSqClh6McrB8z0V58vPJ
-         nEIllZYCu9tROx8hNXEpTApOcKUoqLENAJ3iZDNhsUuY0gPj1/i/YGY4Mw4FQi4TdPe+
-         4oxtGzrL3fBEbm8ZL5ffkP9fF20/y6yN4AsaukAX8fHC4FGCrvOt0FfwlNdNoDlM8t3w
-         OIqA==
-X-Gm-Message-State: APuU4Z+eONEyuAs5PO17Zu4fuL9cUwwXaJazQtHMvXAmK1emER8uo4PJ
-	QJUmwJbioMWF/XWdUL+6l87IV9GLk60H/tV37P3H6IstdxXjtXdM0NydxSl91GIC
-X-Gm-Gg: AZFdTZdupbubDCZ2gqLIp3xu9DxPkkn3sQY2wJE6qmSSQkwXzSW78CpBLSHWgtJpt37
-	lqYDvzfb175dyXJz0tOF0gkuiLfmGlyXRlpLMGB0XINLLJoQVvPqTcX9hscPZlhIhAh1bH6GmhQ
-	b14VD/1UqQ5A+DU0qtaYwNe56cTXMPV4vYyz2teen/S4vOKpcKsZwH7QlWMQICbwq7EKDzK1gHf
-	zgyPuzWsFzg7YVojNSdPADB24q8HxS9uIYfZFS6CI0wfqu4uDMyuw2bQZrIvbDBS5hmOHE/dNTc
-	UD4bOynJWAgXfxYMAy0cuLhxwJWtdvNbN4oNmJONGCTbB8CKibXo+P7Qn+eKbZ9iVwwHAMC8RvN
-	IwJmhK8ghK6o6pAHqUE47qKxxBSHIuFoA1WNIe4mH45cG+RgzSBJFmFG6hUmfa3YhiX3A/WLsfH
-	zFYXkAEY8RDLEKeP/8E3F4sTfogm/Og68lRDeZCO0QIhEa2EmBBPuhxKi5x+EQGiDQXJE/u9nVC
-	DZQbyg16L3ZQRQ3Ax4gALi4VbP6rxVLYTwzsNBtEHAUTboWwt1as1pBmfWKJ8rskVCddozT0Wm2
-	+Sp6acbfHBvar57SZsdSKPjTwXnm8UnGXDtFuGn9WoZ/A+8=
-X-Received: by 2002:a05:600c:3e0f:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bc34d620dcmr132729775e9.16.1797263913696;
-        Mon, 14 Dec 2026 07:58:33 -0800 (PST)
-Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e674706b57sm10959583f8f.30.2026.12.14.07.58.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:58:33 -0800 (PST)
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: bpf@vger.kernel.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MATF+7TY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772471F01564;
+	Mon, 14 Dec 2026 16:05:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797264359;
+	bh=wVFoRnDZYSDRJ85PLsRzhmplYAXyTpp4HWrUPfQL6v0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MATF+7TYJEMxOeW2r4nhMw1A5ngRGj/JwHlAmBtAgYLAierI5oud7xhY8Qre91c8P
+	 ywF+rSc4ZDy0Dikuk8DgTzNy2BtIjXfipju2h0JTFb4NfTgErKq8qj4XiQlQbDjChi
+	 9Zq2FfgDLITzUj4WuHWRJbN2DrpDTgAFJvTKdi52Y+0/FeTiLtgC8SVg6aKAabOX/U
+	 xwGPfCAwt6Izgb9gpZqPwj58xIC6JBYxiY2PDPKrFiReVOUR/ph5Db9u7SsjBRcJLx
+	 1kvCp9EfXmIYWALU59/QGQqnEjf0lkykGz8vsnE1m8udYeeAfPxnAoh+DmSfTrJygm
+	 8rTDSzyMKM2Cg==
+Date: Mon, 14 Dec 2026 16:05:53 +0000
+From: Will Deacon <will@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	KP Singh <kpsingh@kernel.org>
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH bpf-next 2/2] selftests/bpf: Test fmod_ret on a security hook which returns void
-Date: Mon, 14 Dec 2026 16:10:23 +0000
-Message-ID: <20261214161027.186610-2-a.s.protopopov@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214161027.186610-1-a.s.protopopov@gmail.com>
-References: <20261214161027.186610-1-a.s.protopopov@gmail.com>
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>, bpf <bpf@vger.kernel.org>,
+	Networking <netdev@vger.kernel.org>,
+	Ada Couprie Diaz <ada.coupriediaz@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: manual merge of the bpf-next tree with the arm64 tree
+Message-ID: <ayAT4fGf1ZAq5Pxn@willie-the-truck>
+References: <ayAPBqgTKrRA8nLB@sirena.org.uk>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -108,35 +64,38 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayAPBqgTKrRA8nLB@sirena.org.uk>
 
-Check that an fmod_ret program is rejected on security_file_free(),
-which returns void.
+On Mon, Dec 14, 2026 at 03:45:10PM +0000, Mark Brown wrote:
+> Hi all,
+> 
+> Today's linux-next merge of the bpf-next tree got a conflict in:
+> 
+>   arch/arm64/include/asm/insn.h
+> 
+> between commit:
+> 
+>   91df52e0ba0a9 ("arm64: insn: clean-up memory barrier types")
+> 
+> from the arm64 tree and commit:
+> 
+>   5e78ba604d50e ("arm64, insn: Drop the unused outer shareable barrier types")
+> 
+> from the bpf-next tree.  This kept Ada's version of _MB_OSH, there was a 
+> case statement referencing it and they're both cleanups so it seemed the
+> better side to err on.
+> 
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
----
- tools/testing/selftests/bpf/progs/verifier_lsm.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Ideally, changes to the arm64 instruction encoder/decoder logic would
+go through the arm64 tree, then the bpf folks could just pull a shared
+branch from us. I don't think this was stuff was even reviewed. Oh well...
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_lsm.c b/tools/testing/selftests/bpf/progs/verifier_lsm.c
-index 8fbf7862265f..4b2879edadf3 100644
---- a/tools/testing/selftests/bpf/progs/verifier_lsm.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_lsm.c
-@@ -127,6 +127,17 @@ __naked int void_retval_test2(void *ctx)
- 	::: __clobber_all);
- }
- 
-+SEC("fmod_ret/security_file_free")
-+__failure __msg("security_file_free() returns void and is not modifiable")
-+__description("fmod_ret bpf prog on a hook which returns void")
-+__naked int fmod_ret_void_hook(void *ctx)
-+{
-+	asm volatile (
-+	"r0 = 0;"
-+	"exit;"
-+	::: __clobber_all);
-+}
-+
- SEC("lsm/getprocattr")
- __description("lsm disabled hook: getprocattr")
- __failure __msg("points to disabled hook")
+Will
