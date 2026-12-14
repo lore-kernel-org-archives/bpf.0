@@ -1,45 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205251;
-	b=WhPR/oWVXDOajIf3q+fOZURDEL1kWv2GU/9fsMSbtysYYOOCzib09zTxsGgtJQghf/Xn
-	 7PMCNyuJwTEdbZlaEsvNKupkgcFPvzamgRU41Ik0sJO+d8n6uPIk2fUAskxzmd8yTJDM+
-	 yFB+wSDMZKvrQcSz9u73uCGzuJkT5rwJaeymMGDFI/p3olBfItsUV8GW4f9jEN8WxUMyG
-	 xr38qWvC8h7C1wn8gi3J/psbyDiBj6pshzToY0nTjG7TEcMAsHZC2kJUoWzfYUPPAbfwd
-	 yhyloGxLAF/yxE3xhRosRMRwxJ1l9eKJ7tCPyLCB2kiHoFzLxJNSmhr+zt4kUsNu1Pg==
+	t=1797213743;
+	b=CeocvbwZ1f/W7o9DsAZkl6kcVboBJ4IGqrEhw0TVYRd9A4vwkgL5VwG3Vy47/tOQOtni
+	 6wht817ZXzumYHtEBgsfS5L0WcgR/2Dg9dQZC1vtJ2OuIhU8Rph3bfOiuW5QuSCXYC1K9
+	 RJW/IRM5AYD+ZzD4c8XcKW00a7cQ9THXDS3JDOk/sCUWWpLhloEWj6zpfUim1FP7Ec9Bo
+	 0Px/0IGSO77bV6oMcK0K5LBJqu23q4L8Na/5+kzIQS4WI+xtN5YdXlKXQ4HLURsfq9qMJ
+	 yFSambHep0IN2JQh/Pu/fpO934RIqIqPG+dLgk3ADtOg0LyF8/DwDuAr0K4nGjpbezw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205251;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=frRVHmS10WbRIzfNgKW4Q0SOUBFPe70Ipo7wkYSbKxc=;
-	b=QNhrACqc8PE3ja47HPdXMXrC+BVKDA4LN0X3cYkLcNnosw96GvVKuiBWHkppFumSL2uY
-	 cjAb6JIT6VgmcTW/K187WdsjrGc74blPlUGtpBYQDRU2LbEdEOqqyciTZxKr4RXLmEFVP
-	 3qQST5rbK6R+VmDUC4uWIhR61Lo/d6YF62htAQmRbTWWEUyQDsb6T+B6naHGch/lthTbI
-	 MvxmdFhAqjbLFjKsPI5lLDuoj0Y/mAin9k8RylEiJzXYCc0aROPzLr4IZBs731ew2X1wP
-	 5dyTBuqF0hU88neEn4w16z4uPrxGjlmhmFf0NXiqWVhlZBp4L5ZYBOcNkcV9OZaPwzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213743;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rvWvB425bll8LxgRqLd2wJiHaiCMOZ++G3djFdoJ2jM=;
+	b=v2qws7x49FOBzSijUFDdVkEzlCBmOVWWFewvi9xXATbY+ljLpgJ/JEBvnWRw1Zrjckbi
+	 g6xGHl4mxvtn9IN0G4TioBcGhquygrWQ/V+JTWpu91PSlc3m3b9TY3YzQDbTMTDOiZV3N
+	 hiItXb2uAuQrGDd+gRAnPfU5qDTNwngfIanS5vQ1NqN86hTzhBcUL2kNjiShlowVsLcqI
+	 mryD5NdTbiWtXjWPsl6zhYPWi8gPegsae+kL/HCuLsCwiTD7FennyliqfdPQ2tfActWNp
+	 OnMOnbyvMG2cLW/XK2pwxRv2QkgTmpn2jHVzg28BikgTArueFZrdj835VZ/pQjNQWCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFN+3sm4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W2aA0RqG;
+	arc=none smtp.remote-ip=95.215.58.72
+Received: from mta1.migadu.com (out-72.mta1.migadu.com [95.215.58.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE750606A334;
-	Sun, 13 Dec 2026 23:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89655606A327
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 02:02:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89655606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFN+3sm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1648A1F00936;
-	Sun, 13 Dec 2026 23:40:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205251;
-	bh=frRVHmS10WbRIzfNgKW4Q0SOUBFPe70Ipo7wkYSbKxc=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=JFN+3sm45zRwqQY80LGuKgzhadh1pXQaJ4BjXUhYqT++HZjpVln+oJUG4mJgOmexm
-	 b4JKyIwUxTyzhzFohhjVo34mvDpbT4pRnE8hcuILUxuNRdegj+ILCuu7BcM3y7jkub
-	 uRKVp1zKXaadl34sRTm+J9Gdf1paI301KDLdozHZvWNmSEdTAe1unCADj6GP5mNtJZ
-	 zClv5Xy3ziZlW8/iXRoplxiAXs9yyAd/Wl8Cs1H/5X9DyyTPr1Bw2QVHa7sJJv79JH
-	 tevivdU7lLEln1y+JDUmIJKdwJHQmBuIPVoesGKkNOLqwSEscc8Y2TkvKtHjz+SD5l
-	 8oCTAxUYO1vNQ==
-Content-Type: multipart/mixed; boundary="===============5999653936722224670=="
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W2aA0RqG
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=H4fV5prBW4flYJKuUoGb87Zw2kPFJBnlOsi8+qmlgVY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797213740; v=1; x=1797818540;
+ b=W2aA0RqGUOJHCanmc+qNHVSAS6JR8s3ld/JHDYLOXRw0WxcZoVRaA1lCpiJLOSikel2sW3cx
+ jOEJlHcuHSpy2n8l42kfSmiRkHGMKiDbw4dpsxwc23hJ6vo1bgYpycBuSCj4bRJFi1sKblUUZrL
+ zM0zG97Y7W3U3AsZZRJYDYWk=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e2e2d4ae04c0b63e;
+	Mon, 14 Dec 2026 02:02:20 +0000
+X-Mizu-Trace-ID: e2e2d4ae04c0b63e
+X-Migadu-Flow: FLOW_OUT
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+To: netdev@vger.kernel.org,
+	Simon Horman <horms@kernel.org>,
+	David Laight <david.laight.linux@gmail.com>,
+	Gang Yan <gang.yan@linux.dev>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mptcp@lists.linux.dev,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: [PATCH net-next v2 0/6] net: avoid stack canaries in TCP/IPv4 fast paths
+Date: Mon, 14 Dec 2026 11:01:37 +0900
+Message-ID: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,71 +97,106 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <353ba4914f38e41d37154dfc248dd13af47dc81a53aae8c43a515584613fe92f@mail.kernel.org>
-In-Reply-To: <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
-References: <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
-Subject: Re: [PATCH 1/4] kasan: support shared vmalloc shadow pages
-From: bot+bpf-ci@kernel.org
-To: rx@enzoventuri.com,ryabinin.a.a@gmail.com,glider@google.com,andreyknvl@gmail.com,dvyukov@google.com,vincenzo.frascino@arm.com,akpm@linux-foundation.org,corbet@lwn.net,rdunlap@infradead.org,urezki@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org
-Cc: kasan-dev@googlegroups.com,linux-mm@kvack.org,linux-doc@vger.kernel.org,linux-kernel@vger.kernel.org,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,rx@enzoventuri.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 13 Dec 2026 23:40:48 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============5999653936722224670==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-> kasan: support shared vmalloc shadow pages
+With CONFIG_STACKPROTECTOR_STRONG=y, a function that has a local array or
+passes the address of one of its locals to another function needs a stack
+canary. The canary is set up and checked on every call, also when the
+local is only used on a path that almost never runs.
 
-TL;DR: Nit only: the address-wrap checks in kasan_vmalloc_shared_interior()
-may be unnecessary for vmalloc/module addresses, along with the unused 'end'
-variable; they could possibly be removed.
+This series removes the canary from functions of the TCP/IPv4 fast paths,
+by returning results by value, by using storage that is not on the stack,
+or by not calling a function that has nothing to do.
 
-> diff --git a/mm/kasan/shadow.c b/mm/kasan/shadow.c
-> index d286e0a04543..d2781e540591 100644
-> --- a/mm/kasan/shadow.c
-> +++ b/mm/kasan/shadow.c
+Patch 1 returns the two mptcp_space() values in a structure, so that
+__tcp_select_window() no longer needs a canary.
 
-[ ... ]
+Patch 2 changes ip_neigh_gw4() to take a pointer to the address, like
+ip_neigh_gw6(), so that ip_finish_output2() no longer needs a canary.
 
-> @@ -480,14 +487,198 @@ static int kasan_depopulate_vmalloc_pte(pte_t *ptep, unsigned long addr,
+Patch 3 uses pskb_may_pull() in icmp_filter(), so that
+raw_local_deliver() no longer needs a canary.
 
-[ ... ]
+Patch 4 turns skb_try_coalesce() into an inline wrapper over a function
+returning its results by value, so that its callers no longer need a
+canary because of it.
 
-> +static bool kasan_vmalloc_shared_interior(unsigned long addr,
-> +					  unsigned long size,
-> +					  unsigned long requested_size,
-> +					  unsigned long *shared_start,
-> +					  unsigned long *shared_end)
-> +{
-> +	unsigned long end, req_end, start;
-> +
-> +	if (!requested_size || requested_size > size)
-> +		return false;
-> +
-> +	if (check_add_overflow(addr, size, &end))
-> +		return false;
-> +
-> +	req_end = addr + requested_size;
-> +	start = ALIGN(addr, KASAN_MEMORY_PER_SHADOW_PAGE);
-> +	if (start < addr)
-> +		return false;
+Patch 5 returns the result of the TCP receive coalescing by value, so
+that tcp_rcv_established() and tcp_data_queue() no longer need a canary.
 
-This isn't a bug, but can these two wrap checks fail for a vmalloc or
-module address?
+Patch 6 calls bpf_skops_write_hdr_opt(), which needs a canary, only if a
+BPF program reserved room for TCP options.
 
-All three callers run is_vmalloc_or_module_addr() on addr first, and the
-sizes come from alloc_vmap_area() or the vm_struct.  The neighbouring
-__kasan_populate_vmalloc() and __kasan_release_vmalloc() do the same
-addr + size and ALIGN() arithmetic without wrap checks.
+The bloat-o-meter numbers are from gcc 16.2 on x86_64. The functions
+named in patches 1 to 5 also lose their canary with clang 23.1.6 on
+x86_64, with and without ThinLTO, and on arm64.
 
-If they cannot fail, could they go, along with the 'end' variable that
-is never read after check_add_overflow()?
-
+On v1 (x86_64, gcc 12.3, CONFIG_STACKPROTECTOR_STRONG=y), single-CPU
+loopback 1-byte TCP_RR showed -151.8 instructions:k/tx (-0.45%, CV 0.01%)
+and -23.5 branches:k/tx (-0.31%), with bpf_skops_write_hdr_opt() dropping
+from 0.04-0.12% to 0.00% in perf profiles; wall-clock tps/cycles (~0.5%)
+were within code-alignment noise (details in the v1 thread).
 
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Changes:
+v2:
+  - Rebase onto latest net-next and refresh bloat-o-meter numbers.
+  - Collect Reviewed-by from Simon Horman for the series.
+  - Summarize the v1 runtime perf measurements in the cover letter.
+    (Gang Yan)
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49177752880
---===============5999653936722224670==--
+  Patch 1:
+  - Document the ABI trade-off on architectures that return 8-byte
+    structures via a hidden stack return slot instead of registers.
+    (David Laight)
+
+  Patch 2:
+  - Pass a static const __be32 holding INADDR_ANY to the new
+    ip_neigh_gw4() call in bpf_out_neigh_v4() introduced by commit
+    c1b5decc7314 ("bpf: Take a neighbour of the L3 master in
+    bpf_redirect_neigh()"), and note static storage in the commit
+    message.
+
+  Patch 3:
+  - Move const struct iphdr *iph into the sk_for_each_rcu() loop scope
+    in raw_v4_input() to preserve reverse Christmas tree ordering.
+    (Simon Horman)
+
+  Patch 4:
+  - Adapt __skb_try_coalesce() to commit c4c0e59c6b75 ("net: skbuff:
+    limit folio refcount when rearranging skb frags").
+  - Document the ABI trade-off on architectures that return 8-byte
+    structures via a hidden stack return slot instead of registers.
+    (David Laight)
+
+v1: https://lore.kernel.org/all/20261124130631.1886963-1-xuanqiang.luo@linux.dev/
+
+Xuanqiang Luo (6):
+  tcp: avoid a stack canary in __tcp_select_window()
+  ipv4: avoid a stack canary in ip_finish_output2()
+  ipv4: raw: do not use skb_header_pointer() in icmp_filter()
+  net: avoid stack canaries in skb_try_coalesce() callers
+  tcp: avoid a stack canary in tcp_rcv_established()
+  tcp: do not call bpf_skops_write_hdr_opt() unless needed
+
+ include/linux/filter.h           |  2 +-
+ include/linux/skbuff.h           | 35 ++++++++++-
+ include/net/mptcp.h              | 13 ++++-
+ include/net/route.h              | 16 +++---
+ net/core/filter.c                |  6 +-
+ net/core/skbuff.c                | 52 +++++++++--------
+ net/ipv4/raw.c                   | 25 ++++----
+ net/ipv4/route.c                 | 15 +++--
+ net/ipv4/tcp_input.c             | 99 +++++++++++++++++---------------
+ net/ipv4/tcp_output.c            | 25 ++++----
+ net/mptcp/subflow.c              |  9 ++-
+ net/netfilter/nf_flow_table_ip.c |  4 +-
+ 12 files changed, 182 insertions(+), 119 deletions(-)
+
+
+base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
+-- 
+2.43.0
+
