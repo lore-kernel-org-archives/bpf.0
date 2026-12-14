@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290495;
-	b=fprBbK+APaYEUi90QYUnZ6OXoxqL1CbscANr2BElL51ZXRpW/d7fTr/dN0yXa+79q+WE
-	 zijFvf17NQZt2FDtw3LuMaYbzINOgi4powMIGnIPKv/zjl0/SkyiGaqiwB4KJk8u/Hdu4
-	 v/jhDoWewFuGkpupg8zriRcqjbTJl0Aj02ZrwmzovIgbf8TJ0LnlLIG779+F7Ufvw1C4Q
-	 3me2HlMDzyC74GI4IGhAM4/VUcKWSZLLcBIUaLGkfVkfJE0F2kbmTKlhIQew6a7aDpDWK
-	 zhSUrog2dCmSQ6EQBfw2mjimq4IDe5kFXLfdWvPhsANk6CqQRF2DrfY+gw+WbwhbICA==
+	t=1797290500;
+	b=ykfQaXGxIUwLs//ahiHs4u2AKz12JCPLbvBPOumyVrzz/sHRglKzIj/SA9FTuE8QWPQ+
+	 /HfXb6txSflPSTb03867/UzaioquZ/SuA+WPjrFzDCo4l78lqycM+nmH1RxRdMbyxf2A+
+	 EksjMJr8IfVj9XWnI32wYSDkUo1ycXMZ2ZbzVXMFfQ3tcGY/OkGVTOOTsCbEjInuzgDE2
+	 sI50XUUB8XXdTUWv7s22UoRljsPdcjLjhwjmSyqB9GEf84Q0I/j9aiDTbWOSDb/RLf1Ld
+	 pMQ2RZ13LrI1knT/TCSJrHtaTfW3NCb+gcu7Y8bl27zg/1VRJJa7Wb/f1EsNrXP053A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290500;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+9daq+D6kUfBjb7A/uDTMOQ3PY03UtpIaYwC/elKLRQ=;
-	b=J1J84bFE4apep8YpoX/0Ek8pVzm4iueKKJ0kjZkjm2C80kPc1vIpN2pCLq+YJeUCDFob
-	 SOtW3cj4BMvmIO7csVH+K5XEWEPHulB1wcy2Vmmzc1uflZUUZt045Sg8YFotRPGJN8byC
-	 homjV4sxXfmkqDRCeRXtV1pbCM13x4cYS/jqLhRH99/cYQRMoJH390z5eyTauf7mfSIP9
-	 UQUVUXZ1KQQNB28nRuEnW7JxXifM75s278F/1FSqL6rt23Wa98Y3wyIUC5hZeu1MXkszz
-	 Pwn7n83mI0M2sHeQFn/KAwfL8ZvaopJiAaA3LcSfiyGtKk8p6qZPxIhkyYqvun9Cuxg==
+	bh=jhYeLN+i1NWEGr1L4MzBfSnZUMO+MqG300qBflpC0LI=;
+	b=GAmy+Z3/nuhJy9U9jcPVqcT6uPJnaUpXv4x9W1J8/EPfP6xxym33f6bmK1lxGbNvk4Bz
+	 Lx5sfz4dU1Yokoxo9n2bBIbA23/nH9gUbwql3t176fBpJuH0in6TRTg7inlVb5uaSrmtD
+	 FInUxt4nZfDkTXv0gsf4PPG2chVuFAeTt+Dk5O4zfyhbarqJITglFS3R54I4pup8uKNCN
+	 HAsoLkgOg1JGcgPggRYZDu8MKo+JUuaV4q0r3Sf3472Eby63y67QvlEGdIpQfKcf6AIpU
+	 VMdJ8l8YTB2vX/ysG/inMkLdjM6jPg3PW//fcirSZ+TxfMC7l3FjCfvDeUJiN9v3e4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAmbFjJl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SfzRCFV/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EAD5606A321;
-	Mon, 14 Dec 2026 23:21:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B25606A31D;
+	Mon, 14 Dec 2026 23:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAmbFjJl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8081F01568;
-	Mon, 14 Dec 2026 23:21:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfzRCFV/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC611F00936;
+	Mon, 14 Dec 2026 23:21:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290495;
-	bh=+9daq+D6kUfBjb7A/uDTMOQ3PY03UtpIaYwC/elKLRQ=;
+	s=k20260515; t=1797290499;
+	bh=jhYeLN+i1NWEGr1L4MzBfSnZUMO+MqG300qBflpC0LI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LAmbFjJlQaDde3LybVwVQMBfherwqXZcv7VcRRAczcSOFmNjb+Kx/Xt/5RSf6DCKJ
-	 dO5wYHuddsvUYgfn44fXfVQUZWYzniRtzpa7Vl+K1NZWq3/0wo0j1vfRpMog0MFGiy
-	 jHzzf82Snw/2jwqsWDvcfxHn5LykYfF/FGbjL/xkq+8xuBIHQwrvBFJ78sBdO4bwrd
-	 +JysoYzAuUIobeWi1KHP0DPTw43xLQQbTIvbrHrHky1NTVs/BbL956xFOZaT3d4/98
-	 EqPjTxeZl8Qad/GyUl/PlpnmFanIFYNHyqhX/DJaKdUHd9RHQuBIhX7KbOJjqH8d3Z
-	 tfZDKYYNyCcYA==
-Subject: Re: [PATCH net-next v4 07/13] libbpf: Add __tx_extra_headroom() macro
+	b=SfzRCFV/lRw2UCzsgfMM33BOB4Dag8a/GrmM/MdVnB6kG/I5VvuQDnCFgQYlnwGvF
+	 Ifvf3wh6ljFCNlvy/T7SI/LfeTsAUwVlDIowt1GLZhXKhXrhXV/QURmKbUP+WIYoqw
+	 2UXchyaC/SvNuWxzGDs2+ot5C7hwl1mgGqAcml8R62Nd7kBOcXQvvHLhMwCSNKn7Lv
+	 5ogE3MdTkL5I8Z3JvNlxHSLJF8G3WDn+Oe4E4UzSsE6uP9gQIgtiKobY26D7MA/Hye
+	 Vkvz/z/NlwJaGzM6KJnsjfl7pJcE15eZf6O7E0KWCDzd6XGhLENe/bLz5eNqeLV467
+	 fMr0zefqHWLzQ==
+Subject: Re: [PATCH net-next v4 09/13] selftests: net: tx_extra_headroom: test
+ a push at TC egress
 From: netdev-bot+sashiko@kernel.org
 To: tianyi@cloudflare.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
@@ -67,10 +68,10 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  song@kernel.org, linux@leemhuis.info, wang.zhan@smartx.com,
  yonghong.song@linux.dev, n0ps1edzz@gmail.com, bigeasy@linutronix.de,
  jlayton@kernel.org, tianyi.gao@linux.dev
-Date: Mon, 14 Dec 2026 23:21:31 +0000
-Message-ID: <179729049122.3136.12605539738974555846@kernel.org>
-In-Reply-To: <634b8c2dc142d585b868f8b96ec5aa803899ce10.1796916434.git.tianyi@cloudflare.com>
-References: <634b8c2dc142d585b868f8b96ec5aa803899ce10.1796916434.git.tianyi@cloudflare.com>
+Date: Mon, 14 Dec 2026 23:21:35 +0000
+Message-ID: <179729049528.3136.4670996369631559972@kernel.org>
+In-Reply-To: <dd3737a673e88a8fa0a6bb6aa48193825165d36e.1796916434.git.tianyi@cloudflare.com>
+References: <dd3737a673e88a8fa0a6bb6aa48193825165d36e.1796916434.git.tianyi@cloudflare.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -90,83 +91,80 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] In tools/lib/bpf/bpf_helpers.h, __tx_extra_headroom(bytes) is
-  defined as `__attribute__((btf_decl_tag("tx_extra_headroom:"…
+- [Low] No test in the series covers the tcx bpf_link paths that the
+  commit "bpf, tcx: Set tx_extra_headroom from a decl tag on egress…
 
 --
 
-libbpf: Add __tx_extra_headroom() macro
+selftests: net: tx_extra_headroom: test a push at TC egress
 
-This adds a __tx_extra_headroom() macro to bpf_helpers.h. The macro emits
-the "tx_extra_headroom:<bytes>" BTF decl tag for tcx egress programs. It
-also mentions the macro in Documentation/networking/netdevices.rst.
+This adds test cases for the "tx_extra_headroom:<bytes>" decl tag on tcx
+egress programs. New BPF programs push 20 or 102 bytes after the MAC
+header with bpf_skb_adjust_room() and record whether skb->head was
+reallocated. The Python cases check the untagged and tagged pushes,
+detach, XDP on the peer, two tagged programs, and the 512 byte limit.
 
-> diff --git a/Documentation/networking/netdevices.rst b/Documentation/networking/netdevices.rst
-> index c44e380b7e1b1..2c886d5d43937 100644
-> --- a/Documentation/networking/netdevices.rst
-> +++ b/Documentation/networking/netdevices.rst
-> @@ -490,6 +490,8 @@ main function. The value is a decimal number of bytes:
->    __attribute__((btf_decl_tag("tx_extra_headroom:64")))
->    int prog(struct __sk_buff *skb)
->  
-> +libbpf provides ``__tx_extra_headroom(64)`` for this tag.
-> +
+> diff --git a/tools/testing/selftests/net/tx_extra_headroom.py b/tools/testing/selftests/net/tx_extra_headroom.py
+> index b8e7304bf9332..3974cea5ee6fe 100755
+> --- a/tools/testing/selftests/net/tx_extra_headroom.py
+> +++ b/tools/testing/selftests/net/tx_extra_headroom.py
 
 [ ... ]
 
-> diff --git a/tools/lib/bpf/bpf_helpers.h b/tools/lib/bpf/bpf_helpers.h
-> index 9d160b5b9c0ee..c31a8837ac5ec 100644
-> --- a/tools/lib/bpf/bpf_helpers.h
-> +++ b/tools/lib/bpf/bpf_helpers.h
-> @@ -217,6 +217,8 @@ enum libbpf_tristate {
->  #define __arg_trusted __attribute((btf_decl_tag("arg:trusted")))
->  #define __arg_untrusted __attribute((btf_decl_tag("arg:untrusted")))
->  #define __arg_arena __attribute((btf_decl_tag("arg:arena")))
-> +#define __tx_extra_headroom(bytes) \
-> +	__attribute__((btf_decl_tag("tx_extra_headroom:" #bytes)))
+> +def test_push_detach() -> None:
+> +    """Check that detaching the tagged program clears tx_extra_headroom."""
+> +    with NetNS() as send_ns, NetNS() as peer_ns, NetNSEnter(str(send_ns)):
+> +        _setup_veth(peer_ns)
+> +        map_id = _load_progs()
+> +        _attach_tcx("veth0", "egress", "record")
+> +        _attach_tcx("veth0", "egress", "push_tagged")
+> +        _send_udp4()
+> +        ksft_eq(_read_bss(map_id)["tx_extra_headroom"], PUSH_LEN)
+> +        # Without a program argument, bpftool detaches the last program.
+> +        bpftool("net detach tcx_egress dev veth0")
 
 [Severity: Low]
-The single # stringifies the argument exactly as written, without macro
-expansion. Is it intended that a named constant can't be used here?
+Every new case attaches through _attach_tcx(), which runs:
 
-For example, with "#define ENCAP_LEN 64", the call
-__tx_extra_headroom(ENCAP_LEN) emits "tx_extra_headroom:ENCAP_LEN". The
-same happens with 64U, 0x40 or sizeof(struct iphdr) + 8. Each of these
-compiles cleanly, and then the program fails to load in
-bpf_find_tx_extra_headroom():
+    bpftool(f"net attach tcx_{direction} pinned {PIN_DIR}/{prog} dev {dev}")
 
-kernel/bpf/verifier.c:bpf_find_tx_extra_headroom() {
-    ...
-	if (!isdigit(*value) || kstrtou16(value, 10, &headroom) ||
-	    headroom > NETDEV_TX_EXTRA_HEADROOM_MAX) {
-		verbose(env, "invalid tx_extra_headroom tag '%s'\n", value);
-		return -EINVAL;
-	}
-    ...
-}
+This detach also goes through bpftool. In bpftool these calls become
+do_attach_tcx()->bpf_prog_attach() and do_detach_tcx()->bpf_prog_detach().
+That means the only callers of tcx_set_tx_extra_headroom() in
+kernel/bpf/tcx.c that get exercised are tcx_prog_attach() and
+tcx_prog_detach().
 
-The series' own selftest runs into this. It defines PUSH_LEN 20 and
-PUSH_LONG_LEN 102 in tools/testing/selftests/net/tx_extra_headroom.bpf.c,
-but it still has to spell out the literals:
+The other three callers are on the bpf_link side:
 
-__tx_extra_headroom(20)
-int push_tagged(struct __sk_buff *skb)
-{
-	return push(skb, PUSH_LEN);
-}
+    tcx_link_prog_attach()
+    tcx_link_release()
+    tcx_link_update()
 
-Would a two-level stringify work better here? It would allow
-__tx_extra_headroom(PUSH_LEN).
+As far as I can tell, nothing in the series runs any of them. The
+selftests/bpf patch only adds verifier load tests in
+verifier_tx_extra_headroom.c and attaches nothing. The later patches use
+the same bpftool helpers.
 
-If the literal-only behaviour is meant to stay, could it be documented?
-At the moment only the commit message says "The argument goes into the
-tag as written". There is no comment next to the macro, and the new line
-in netdevices.rst does not mention that the argument must be a literal
-decimal token.
+tcx_link_release() runs when the link fd is closed or the owning process
+exits. If the base were recomputed wrongly there, the tag's headroom
+would stay in dev->tx_extra_headroom, and no test would catch it.
 
->  
->  #ifndef ___bpf_concat
->  #define ___bpf_concat(a, b) a ## b
+Could the link paths get coverage too?
+
+The notes below the cut say:
+
+  Replacing a program with BPF_F_REPLACE or BPF_LINK_UPDATE is not
+  tested, because bpftool cannot do either.
+
+They don't mention that link attach and link release are also untested.
+test_progs can already create, update and release tcx links with libbpf,
+for example prog_tests/tc_links.c using bpf_program__attach_tcx(). Would
+a small test there cover all three link paths?
+
+> +        _send_udp4()
+> +        ksft_eq(_read_bss(map_id)["tx_extra_headroom"], 0)
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796916434.git.tianyi%40cloudflare.com
