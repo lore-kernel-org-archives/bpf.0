@@ -1,72 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255311;
-	b=3AKu/AeUm2O1LiYWL/3W1/vuefYuWmzCPer51a+GBy8w7leymnt4nBP9EfGxmO4l/RgB
-	 q1XcGOvvgj8J0nMgHVU3HIOj3EYiRQENuIYAOYrnBx1cfYBgkU3r+r3ozj1YqIszlJhKL
-	 a0EJqvMmaUwZGlUqVXRfMWQ3MKpJY00AA6nfXwVamzpb0LIldr4Oeh4ZL5HJmdlxuXQNo
-	 i7w9/dLFiD+EffYymsCq6y9sOp603FmsMJKVAH9JTS9TEesTGq90aRQqxapoSL6tn118M
-	 9HjNWkNHzTElHDJsQ4bC93H7WMB+9gSjCiqeTcIc1Cc8plo5i+AzSSBAF5Pvz2o97sg==
+	t=1797255411;
+	b=vFhnWxDLhmgTeg1SWvECV3o8f2cPh4yZYZzmRCtZgYxAaSlU/MkmELwDkPf7Rx4T4sdj
+	 +NVMRVY/fhS2Oocy+wypDvzg+zrtouWOjvNWrx8H2KZ043WnVFoJ5Z/zZWMf9svK/D5t0
+	 1gMv3DuJ8Fp7zlN0PDEcL9QXXXFOWx86c2RysvXEha/s9tPtaYgfYmQaCqWRO8h1kDDv/
+	 U5dInl4d9EAl11G12DvAKnF4mlyQRxR3919YCERoh8zWwM060gho9SaPMgK2sLcDBJsMa
+	 IQgJS6TuOBGMF9c/RzqWZfAAsL3flFgd3hKEdcw8tZvz8nGVeyHjbCLlgVPCC/8CnYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255311;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0hyyBqiZDtkCxvFDTWeTKiJ5K/stBxJ3rdBzS8JhcoE=;
-	b=I+dFD0HLb8BXV8yFaSgwml0I88wIqw/b7IcgRqmxNoXX6vsOKdl3LvAzDJnvHfW9cStT
-	 E7p2hVXLlUHbIQmkTCsSKkwktkQKNUr9ndde2WbEPN6swdMG0VxHb5y+81pMDXCIeN1CO
-	 W4fbMxxnv9XOu0Lmxnp0M7fN7gbf09kv/5Hrw1R6gHAEJN4OQP98YHprGjwOUyQR+Qw2T
-	 rj5HcA0wUBsFQbJ8kfdAzetgTQJ2KepJ/xz0RiLgwpQwB53YCjrf5fHb8+w2p5W/AWt/o
-	 B2PMxPb6DxKl+mC86ul0luJE+WBME8xi04kYU8SRJCPeecai0HYKzbXR3z0ZAPGv8EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255411;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=ErI3wDePyE4x2cXH6qaDaLGKdKNlGnGtIFZdpNhRcgk=;
+	b=SPLIb9Q3WAq3On8t50ctH4QHeV4/cdFoDzAJktPlXP2X5D2We+qi6+9k7T0GWhfwaIyP
+	 QIWkjz1FSyEmWZrb4z87cbul9ULIgoCBtd4I5JLnOs6UQhrNh6cmIvYC1CJRgX3eJusuk
+	 eig6wV4E50Ld4AGbLL/MsyBjuvSXbSCZGe7ZvPskzC5bTbuvXW9ZE0N9vEacd+jVHJ6fB
+	 vU7Os/+UB/1y4V3nxKO5sfOlqxTvHA6/ItHocm9+aIeiH2BcvLUbRSNQXgsoVSfoZkFRh
+	 9g0faSd3C1cM3HC9p4jNQPCQCh00RIq/CdVnLGQXK7LQ56ubiQhWfa+ewGv9ywNoArw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="faGdTS/o";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RblDzXso;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF4F606A327;
-	Mon, 14 Dec 2026 13:35:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BCA9606A32E
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 13:36:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BCA9606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faGdTS/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C60D41F00936;
-	Mon, 14 Dec 2026 13:35:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255311;
-	bh=0hyyBqiZDtkCxvFDTWeTKiJ5K/stBxJ3rdBzS8JhcoE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=faGdTS/oqE1mUHf00G6660x8ovnRcg8hWI8ZupvFObdluYctPQ/Vx3onEHMXEhuEJ
-	 b4TNklfvMNJ89PFg8CdKIGM3LpB6Hzlh3bcETtiQZuR9DfbHTKtLo9i32y9CLV6x63
-	 Na1xJ4WyAihZcAIMizrpjHPJDrviB+WtX9M7UwnmRlBYzRRCIMPM+pCwQWb7meKSBv
-	 MYcq+N/I9YolLxnjt6UqIrpHuQSf3IO86y3GoG9cKuEBKQHMsqy0Wl8sICq0hASwbt
-	 StsBnuHkssKU8VgZg1FLgZgARzvopWnHMf9GIBRzNKuTb5TwSb7Y6/BAnXJ+N1qkxH
-	 hNTwh9P9/RBJA==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Michael Chan <michael.chan@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Ajit Khaparde <ajit.khaparde@broadcom.com>,
-	Somnath Kotur <somnath.kotur@broadcom.com>,
-	Simon Horman <horms@kernel.org>,
-	David Wei <dw@davidwei.uk>
-Subject: [PATCH net v3 2/3] bnxt_en: Restart queues without unused AGG rings
-Date: Mon, 14 Dec 2026 14:34:39 +0100
-Message-ID: <20261214133447.3099126-3-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214133447.3099126-1-bjorn@kernel.org>
-References: <20261214133447.3099126-1-bjorn@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RblDzXso
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797255410;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ErI3wDePyE4x2cXH6qaDaLGKdKNlGnGtIFZdpNhRcgk=;
+	b=RblDzXsouOUYIt7maPf0b9Rv+d+arfQ6AvXK9iRZ2q8cI8aHDsyVlSBWeUU6q6zZz2YP6J
+	hlNpChmoVozgs0cns2UeZjLt3P/ehYFDXrPSwdE9qirxxx1FCDkSPKloyZ5Cz5FXtxRUWl
+	UcW4a7HKkgWEjb4u/c8ezxjctR9NWvU=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-612-_am3OJtXNRWrJGOX9_iaeA-1; Mon,
+ 14 Dec 2026 13:36:44 +0000
+X-MC-Unique: _am3OJtXNRWrJGOX9_iaeA-1
+X-Mimecast-MFC-AGG-ID: _am3OJtXNRWrJGOX9_iaeA_1797255403
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D86FE18003FD;
+	Mon, 14 Dec 2026 13:36:42 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id EB2C8180034F;
+	Mon, 14 Dec 2026 13:36:39 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Mon, 14 Dec 2026 14:36:42 +0100 (CET)
+Date: Mon, 14 Dec 2026 14:36:38 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, bpf@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>
+Subject: Re: [PATCH 02/13] cgroup: Use signal_struct to track which css_set a
+ process belongs to
+Message-ID: <ax_w5jaYeSvV_I2S@redhat.com>
+References: <20261212013028.2105011-1-tj@kernel.org>
+ <20261212013028.2105011-3-tj@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -76,54 +84,43 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212013028.2105011-3-tj@kernel.org>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-bnxt_queue_start() allocates an aggregation ring in firmware whether
-or not the device uses them. It does not at a 1500 byte MTU with
-hardware GRO, LRO and header split off, nor with XDP in page mode up
-to a 3.5K MTU. Such a ring was never reserved and has no ring memory,
-so the request carries a stale DMA address and length. Firmware
-accepts it, but after enough of them fails the next ring reservation:
+On 12/11, Tejun Heo wrote:
+>
+> +static inline void cgroup_signal_fork(struct signal_struct *sig)
+> +{
+> +	RCU_INIT_POINTER(sig->css_set, &init_css_set);
+> +	INIT_LIST_HEAD(&sig->cset_node);
+> +}
 
-  bnxt_en 0000:01:00.0 eth0: hwrm req_type 0x17 seq id 0xfbd3 error 0xf
-  bnxt_en 0000:01:00.0 eth0: ring reservation/IRQ init failure rc: -5
-  bnxt_en 0000:01:00.0 eth0: nic open fail (rc: fffffffb)
+...
 
-The device stays closed until it is reset. bnxt_tph_update() restarts
-an RX queue when its IRQ moves to a CPU with another steering tag.
+> @@ -6756,6 +6792,7 @@ int __init cgroup_init_early(void)
+>  	cgrp_dfl_root.cgrp.self.flags |= CSS_NO_REF;
+>
+>  	RCU_INIT_POINTER(init_task.cgroups, &init_css_set);
+> +	cgroup_signal_fork(init_task.signal);
 
-Allocate the aggregation ring on queue start only if the device uses
-aggregation rings, as bnxt_hwrm_ring_alloc() does on open.
-bnxt_queue_stop() already frees only rings that were allocated.
+...
 
-On a BCM57504, 75 RX queue restarts through that path, from a
-test-only debugfs hook, made the next XDP attach fail as above. With
-this patch, 300 restarts and 12 XDP attach and detach rounds passed.
+> @@ -1791,6 +1792,7 @@ static int copy_signal(u64 clone_flags, struct task_struct *tsk)
+>  #ifdef CONFIG_CGROUPS
+>  	init_rwsem(&sig->cgroup_threadgroup_rwsem);
+>  #endif
+> +	cgroup_signal_fork(sig);
 
-Fixes: 2d694c27d32e ("bnxt_en: implement netdev_queue_mgmt_ops")
-Reviewed-by: Michael Chan <michael.chan@broadcom.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+it seems that cgroup_signal_fork() can absorb init_rwsem() above,
+and we can remove
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 7d4a0b232d2f..00a2d5b36c11 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -16766,9 +16766,11 @@ static int bnxt_queue_start(struct net_device *dev,
- 				    rc);
- 	}
- 
--	rc = bnxt_hwrm_rx_agg_ring_alloc(bp, rxr);
--	if (rc)
--		goto err_reset;
-+	if (bp->flags & BNXT_FLAG_AGG_RINGS) {
-+		rc = bnxt_hwrm_rx_agg_ring_alloc(bp, rxr);
-+		if (rc)
-+			goto err_reset;
-+	}
- 
- 	bnxt_db_write(bp, &rxr->rx_db, rxr->rx_prod);
- 	if (bp->flags & BNXT_FLAG_AGG_RINGS)
+	#ifdef CONFIG_CGROUPS
+		.cgroup_threadgroup_rwsem       = __RWSEM_INITIALIZER(init_signals.cgroup_threadgroup_rwsem),
+	#endif
+
+from "struct signal_struct init_signals".
+
+Oleg.
+
