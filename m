@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258929;
-	b=acKn6SCxyYKxqV2KUfmtD+VN0+Vy8Yxaq0lHKZa0lcc4c1z/OUsYAPl/c/Wze6KyDVw7
-	 KYwhsLA+q83fvTPgVr2qs0lAytQUb0bDYbM4BaIDgU2aHW+29L06MXUjClNRwGT+KTHgD
-	 Brg5iIXqzs4DXYu3RmgyOtXAbBYtF308yHhq5hAVQnx9reyW4/TGyfCptLDYV8zZCvU63
-	 5EMA0EER/UCTxOPxArCW7DvqDD3HP6swNcTBe4dLFm0XO0dSnyWeVYzNffaABsedZUn2I
-	 27KJQ/vGbe2Lsj408D2iJ6fn9ydzFSYQ85/2XFaFbvZIq8mjkCmI4Qwen7JuFBRaMWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258929;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6lRWThkDx8BQeaMo9yCpAs8Sf+17gxk7qtTE59ZchTA=;
-	b=O2zHpRFMynNxQO6UToUFHFKWmL4qeMayM9CmDSKXrFoklBINqFQNmoORr5DWvPLpabem
-	 RfdvJnVAaZV+AFvKdsgQNm8LjHPMPmJiHimBnLnidFi+7415qwfSGhppyO3FjslnB45Ve
-	 AXR/lrv7v8O8l2ua1PDavGI3I94GairYpcpAnLFkCdUThlEsTooTk1V+EZtB6iqbKc3Oi
-	 RmaiH65AEelKSyxUgOq+UZNANYqqpnrWWXh/wvWfWBH9T6vyUtx3rHRhqr+oDqgZnNKGr
-	 UWizVUuKF5eALpTGDaaVtMCtNSocvd0Ih0dE1MYtBg+/AWoSmGno+tfNkt7YITdm3Zg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n38C4g7B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797259766;
+	b=Mxwlj9zG1cxCc9H8t9yjsBgkqvsMLw265ddKJcCRDwk+J4q6KpR0uslFrJoaClmVqARI
+	 7e2tK9c3ws/aXkO0ctyX3dVI47RNS3Cs5cohc1kBM+b1QHSSu+6QS46xiYAQ2NuOXfL3y
+	 2hTzV28HbxoWuVqQvV2pFw6nUUQgYcik6QBHNYYIlRCEb7QMpRjyyy00mmrgYgxjgT9zG
+	 i5OPtQsCxENKPf3c4aV47ZLczlO4a2de9l/Zz/VjsukCxWEDM0jit0qEA/Q4roAvsEw61
+	 KypG0KbKltmHnWvPlH7HOaxT9cdXWsAU/ZpcX0wLD9rmzPvFMc+O62Ss0nuig0XHZ/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259766;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
+	b=BlQhyWE+dSwR4/Dk9VKob/ciZJ9W/TwVHt0M6xNWlEufVjqpKgAJSrJ3mQPOslC9mxTV
+	 Jf8QtDTuE57wRD0SxDLlLzT3Ijwo6CgMTiGpyiEfzq4WJZBzO+F9V/B3ykoBTOhlwv/lg
+	 ot+ozYsVt1037/gEiZZW0G/ZcXUbF1OoyqakgxleIxpmnfcXT4ZiYrViM6dz+5nGfbYft
+	 qCwBt1IjVLPNxkrYbLh4KvpLnG5e855La+0/XLQjNnH6g0gzQKhAjsWFE+qlCZLE823AI
+	 y3o6+UgcRkk7NzkbccqbQo6uQCIMLNClQIjPVT9RMn+ZU5jVNFHxS36x8Y/WFlQCbsA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZ9jtnL8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D553606A339
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 14:35:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D3F606AA32
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 14:49:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D3F606AA32
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n38C4g7B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 658211F00936;
-	Mon, 14 Dec 2026 14:35:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258929;
-	bh=6lRWThkDx8BQeaMo9yCpAs8Sf+17gxk7qtTE59ZchTA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n38C4g7Bd5WMb5I0TEmt0p0rqb6vZracmN84AKYWVv33qX0/XOz36Q2TNihsgDVpw
-	 Qtq0Z5Ro7plTnm1y2b7QjxTZcN3clB8fQvJrg56u+dzgLuHlGkLy5q2Qe0YfPjaksy
-	 O7VN4SgDN07OA9iHqjyCXVbBQgiZvAzNErDKMi2tzKp2NxYazwp0FP5BchbzFxU7lS
-	 D1vaZ+PBxe/JY6Wp4ikxcDAwKuexkIzr3gLP9Zo94L7Mgd0GjNPitvmmMAQ/H6N8jl
-	 VUJ0ZNbV71gX4CuXl4+4nm5EQ5cy2mZlYFvZ5y0xP9mIOTvWBZia4N6gS6+Z4qH6JY
-	 CQ05eyDrQbcjA==
-Message-ID: <sashiko-outbox-268715@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 09/16] ipv4: fib: split common nexthop logic
- to fib_core.c
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fernando Fernandez Mancera" <fmancera@suse.de>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261213142444.4623-10-fmancera@suse.de>
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-10-fmancera@suse.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZ9jtnL8
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b439e37813so1957679a91.3
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 06:49:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797259765; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nGvrDDbDfjHlwE4BlJSTlv+ZRFhAikpjEZkDQD6zpJw6qbtuc0OJs9APv8Gii18LoI
+         zzg/fsUuzG/sTj6epL+YdHqdTVTtSYVnIokE2En+nuBwvRGYLm4lqP5SP6XyeWUp0u0t
+         2USV4Lor68kV9ol+HxKdszOFH8a6me2O6WqHnHOft1vGg0yVNjAiV2g4tJJkFI6BYnR6
+         qyu1MVLoTUN9hsFwQFZQOv5k7njvqCmR+sg2MRbkUbDyluIKvvUzjHHENbO9bkgo+84R
+         7R4RMWT7mvAykpgxTNB/4UeLYvILQ6CpXkD7RQnh/6lK57/qULltypU8a6sW437fq6mZ
+         IshQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
+        fh=5fxp+BoMf6xDYlqn51lwlhqo/3bJsW0FAEey+MvvmlA=;
+        b=i45NuI1P5ev1/VYAROLRBdvQvC+CBL4zSuOx9P323DpCf0Xzw11IAJdXbnSigFxXnO
+         UmCAOeyywyv6WiVjEBomDAaLQnY1ltZDXvapVO/kLCKBrTZnVmpDwDF+RQHHFtaDnoOU
+         6yUzY87cmG5xHLjkQSeQhQn8rPrnOomwFbQxGcOhe6MtH/EnbqNG6vqCyhK97lz0Q6dC
+         VBCFQCOb0HuKG6kbRIh9zyljol1a97w5C+EK/mZ6L4RVVc1/QOqjbQmIqsSa4j5qHkv9
+         fEhDgLx4rUgMToNiPCtDrf5HFO/UNj2LZ1kI+u15d7A4lJKLqwuCqFbej8udiSky3wys
+         y28A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797259765; x=1797864565; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
+        b=QZ9jtnL8xuE7VBFWrypUi55GbSShjb2oUhnez/VUy1QhbN3OWgD/yQ5HvqPqPYnIYD
+         1ZX1NvtTvDobbdRElVs61hgUigX4tIFdKAOPkleUBP1vCpkcSFhevGP4TXhMr7gWJXGl
+         aNGXPKqmGlpsSg80/JxEt4cvDY3iTAN93VfoRDn4Tn22QPATAe0qEDBl4mbHDbGBz3pJ
+         c02GZfbTI/p0IiPFkEBMzrm+Hp0Rb64YDcTm0SlBMP9ugdNArq/dZ9hew84trAtSV3cR
+         xbYo/sz4owi0PgBQ6F9HBDNUvlfYoK+8FS4y19Y8xbnKHg25rjnmtsIzm9AGSZrJaEVP
+         gr+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797259765; x=1797864565;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
+        b=HmjNVX6eU71OiKg3qfymIj4JshTeAFM8LfTnnoX22tLVEnBzjngFo/EYz4PKOSsUXV
+         zSS7mClUba0yPSIdXLHhK+2GEd8/d/7zp9N549SHx4UoWSQlwBNNXzgz0MaU1bjeTrso
+         H9Z68mWzt7a3BOFSNfH+opHdyskpACZ2/MQyGreggMNt4sI2W6pSspumkXkzXTXVW+P8
+         P1uQDZRCZwqpEtUg7/c93STsZd9hC3kKvsztgLHjweVsHOHSiFDHv3S5AnNw86X33h+f
+         78N3jhfQKC9ImrPTMrv/fmqIc2sYwW3mqj6m4UJrVLVsxsM9pppKycOrEwDMBm6HKdMe
+         ToSw==
+X-Forwarded-Encrypted: i=1; AL+hErFilA5h6LYxcQWxD2uLQBfgP9hk9H4lKVAMUIUqphzVQWLNaGVOvcp5k06qIi2midk9KhQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtwJQRbBzGCKuqe1zncJshz6nz1bLulcVa+0gnT4Z1mQ6s+Ulu
+	3HmafTW24jb146cUb0vL50FNgCq5izeurBkn6ssGbEhUp1c477i38dq5EepDy8IWZqOgvFaZBPn
+	UDq9ClIbBek4Uunu2xd3z+n8Pc+xrDaA=
+X-Gm-Gg: AZFdTZeuYROH/YX3rAwDctpy4rNGS2HUEsA6c99r3kEtX01/XbDI5nEnxta84wgYz7l
+	zXA6B9D4o2/02fwpSjfuKe+OmEstftTtwtANUwDN/s01ozX2af3OkvGtmzUkyU/iM64CNF0ogUA
+	8Zg7FBUGTatpeQrIySqxlVUKdzvWze3AaXFWji5SXkvrKJP+D8vL1Iz0FBDFlQ6KDh5umweond2
+	L2p2IlOMZhMmIjJH+lQeeHyqR9TOVgRKRK7/LC1KXCIRgCpIGHv/nDFZrYneRVKoJyRCzfZO8rw
+	jk3wKJ+pu73+5eeLNubrcIJ9TevDxTaoeBnlrFE8pivcfPW1omuMhqzn/p7s8sHvSYJHPOVKY9K
+	AgQfVky4tt1IEKbu13haI+FhhnCHZ5IYqLePOHFVpJWPovbDr0g4AnbUfShtX
+X-Received: by 2002:a17:90b:5590:b0:3b4:ab19:ae01 with SMTP id
+ 98e67ed59e1d1-3b8e0648d9dmr5289057a91.21.1797259765059; Mon, 14 Dec 2026
+ 06:49:25 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,128 +104,169 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:35:29 +0000
+References: <20261210075229.2611142-1-bjorn@kernel.org>
+In-Reply-To: <20261210075229.2611142-1-bjorn@kernel.org>
+From: Magnus Karlsson <magnus.karlsson@gmail.com>
+Date: Mon, 14 Dec 2026 15:49:11 +0100
+X-Gm-Features: Aa3M54pOxYJ5Pxj5wVjhyTzRxbmIlow2iWsmJR50rJNRRTXtUhQ00YjMBNE6yUw
+Message-ID: <CAJ8uoz2si5xpEmPhprhQwmTzCQATWGo=riHRyycduxQua7xtcw@mail.gmail.com>
+Subject: Re: [PATCH net v7 0/4] xsk: Keep the shared info of zero-copy buffers
+ in kernel memory
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: Magnus Karlsson <magnus.karlsson@intel.com>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+	netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	intel-wired-lan@lists.osuosl.org, =?UTF-8?Q?Cl=C3=A9ment_Lecigne?= <clecigne@google.com>, 
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>, 
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>, 
+	Michal Kubiak <michal.kubiak@intel.com>, Dragos Tatulea <dtatulea@nvidia.com>, 
+	Jason Xing <kerneljasonxing@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] ipv4: nexthop: nh_create_ipv4() relies on inlining to drop
-  unstubbed calls
-- [Low] net: core: fib_core.o built unconditionally via obj-y when
-  CONFIG_INET=3Dn
-- [Low] net: fib_core.c narrows SPDX license from GPL-2.0-or-later to
-  GPL-2.0-only
-- [Low] net: fib_core.c missing direct linux/export.h include for
-  EXPORT_SYMBOL_GPL
---
+On Thu, 10 Dec 2026 at 08:56, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wrot=
+e:
+>
+> A packet that AF_XDP receives in zero-copy mode over several buffers
+> keeps its shared info, the fragment list and its count, in the UMEM,
+> which userspace can write while the kernel uses it. A rewritten list
+> or count makes the kernel read and write out of bounds.
+>
+> Patch 4 moves the shared info into the buffer pool. Patch 1 makes
+> libeth count XSk XDP_TX buffers one by one, as it read the shared info
+> at a later bulk flush. Patches 2 and 3 fix skb builders that relied on
+> a tailroom that single-buffer pools do not reserve. The generic one
+> sized the skb head from the frame size, and i40e, igb, igc and ixgbe
+> read past the data.
+>
+> Sashiko found the issues [1], Cl=C3=A9ment the one of patch 2 earlier [2]=
+.
+> Patch 3 was reproduced on igb in QEMU.
+>
+> v7 was tested on igb and veth in QEMU with KASAN and kmemleak. The
+> AF_XDP selftests give the same results as on net/main, and the patch 3
+> reproducer faults without that patch and passes with it. v2 was also
+> tested on virtio-net and on mlx5 hardware. None covers multi-buffer
+> zero copy, XDP_TX on idpf or the generic skb builder, so i40e, ice,
+> idpf and gve are only build-tested, patch 1 included. Intel folks,
+> could you run your multi-buffer zero-copy and XDP_TX tests on them?
+>
+> Also found and not touched here: libeth may send only the first
+> buffers of a multi-buffer XDP_TX or .ndo_xdp_xmit frame when the XDPSQ
+> fills up, and drops the rest. The head stays on the ring without its
+> last descriptor. Patch 1 fixes the count of such a frame for XSk
+> XDP_TX, but for the other two the head still counts the whole frame.
+>
+> libeth can also leave the frags flag on the head of an XSk XDP_TX frame
+> when a bulk flush fails partway, and free that head later with
+> whatever fragment list the pool holds by then. That predates this
+> series, and the libeth folks will fix it separately.
 
-commit a054702380a3e00cfeb01732c878148d322acf2b
-Author: Fernando Fernandez Mancera <fmancera@suse.de>
+Thanks for this fix Bj=C3=B6rn!
 
-ipv4: fib: split common nexthop logic to fib_core.c
+Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
 
-This commit moves shared FIB and nexthop helpers from net/ipv4/fib_frontend=
-.c
-and net/ipv4/fib_semantics.c into a new net/core/fib_core.c file, and adds
-CONFIG_IPV4=3Dn stubs and guards so INET can be built without IPv4.
-
-> diff --git a/include/net/ip_fib.h b/include/net/ip_fib.h
-> index d0b4f261585a0..d1d7204f40799 100644
-> --- a/include/net/ip_fib.h
-> +++ b/include/net/ip_fib.h
-
-[ ... ]
-
-> @@ -579,10 +584,26 @@ void fib_select_multipath(struct fib_result *res, i=
-nt hash,
->  void fib_select_path(struct net *net, struct fib_result *res,
->  		     struct flowi4 *fl4, const struct sk_buff *skb);
-> =20
-> +#if IS_ENABLED(CONFIG_IPV4)
->  int fib_nh_init(struct net *net, struct fib_nh *fib_nh,
->  		struct fib_config *cfg, int nh_weight,
->  		struct netlink_ext_ack *extack);
->  void fib_nh_release(struct net *net, struct fib_nh *fib_nh);
-> +#else
-> +static inline int fib_nh_init(struct net *net, struct fib_nh *fib_nh,
-> +			      struct fib_config *cfg, int nh_weight,
-> +			      struct netlink_ext_ack *extack)
-> +{
-> +	return -EAFNOSUPPORT;
-> +}
-> +
-> +static inline void fib_nh_release(struct net *net, struct fib_nh *fib_nh)
-> +{
-> +}
-> +#endif
-
-[Severity: Low]
-Can nh_create_ipv4() fail to link with CONFIG_INET=3Dy and CONFIG_IPV4=3Dn =
-if the
-compiler does not inline fib_nh_init()?
-
-net/ipv4/nexthop.c is built under CONFIG_INET=3Dy, and nh_create_ipv4() cal=
-ls
-fib_check_nh() and fib_info_update_nhc_saddr() without CONFIG_IPV4=3Dn stubs
-or an IS_ENABLED(CONFIG_IPV4) guard.  Because inline does not force inlinin=
-g,
-linking relies on the compiler inlining fib_nh_init() to drop those calls.
-
-Also, unlike the sibling fib6_nh_init() stub in include/net/ip6_fib.h, this
-stub returns -EAFNOSUPPORT without setting an extack message via
-NL_SET_ERR_MSG().
-
-[ ... ]
-
-> diff --git a/net/core/Makefile b/net/core/Makefile
-> index c20e520358b8e..315e437a49d8c 100644
-> --- a/net/core/Makefile
-> +++ b/net/core/Makefile
-> @@ -12,7 +12,7 @@ obj-$(CONFIG_SYSCTL) +=3D sysctl_net_core.o
->  obj-y		     +=3D dev.o dev_api.o dev_addr_lists.o dst.o netevent.o \
->  			neighbour.o rtnetlink.o utils.o link_watch.o filter.o \
->  			sock_diag.o dev_ioctl.o tso.o sock_reuseport.o \
-> -			fib_notifier.o xdp.o flow_offload.o gro.o \
-> +			fib_notifier.o fib_core.o xdp.o flow_offload.o gro.o \
->  			netdev-genl.o netdev-genl-gen.o netdev_work.o gso.o
-
-[Severity: Low]
-Should fib_core.o be gated on CONFIG_INET instead of being added to obj-y?
-
-All callers of the symbols in net/core/fib_core.c require CONFIG_INET=3Dy
-(including mpls_valid_fib_dump_req(), which guards its call with
-IS_ENABLED(CONFIG_INET)), so obj-y links dead code and an unused
-ip_valid_fib_dump_req export into CONFIG_INET=3Dn kernels.
-
-> diff --git a/net/core/fib_core.c b/net/core/fib_core.c
-> new file mode 100644
-> index 0000000000000..6f59ee43ccbbc
-> --- /dev/null
-> +++ b/net/core/fib_core.c
-> @@ -0,0 +1,307 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +#include <linux/inetdevice.h>
-> +#include <linux/types.h>
-> +#include <net/addrconf.h>
-> +#include <net/lwtunnel.h>
-> +#include <net/route.h>
-
-[Severity: Low]
-Should this file keep GPL-2.0-or-later to match the files the code came fro=
-m?
-
-The functions and data moved verbatim into net/core/fib_core.c came from
-net/ipv4/fib_semantics.c and net/ipv4/fib_frontend.c, which both use
-GPL-2.0-or-later, so GPL-2.0-only unintentionally narrows the license tag.
-
-[ ... ]
-
-> +EXPORT_SYMBOL_GPL(ip_valid_fib_dump_req);
-
-[Severity: Low]
-Does net/core/fib_core.c need a direct #include <linux/export.h> for
-EXPORT_SYMBOL_GPL()?  Omitting it relies on transitive header inclusion and
-triggers a W=3D2 warning from scripts/misc-check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213142444.4623=
--1-fmancera@suse.de?part=3D9
+> Changes in v7:
+> - Patch 4: do not reset the fragment count on free. With the shared
+>   info in the pool, a late free of a libeth XDP_TX head would write
+>   the count of the packet the pool builds next. The first fragment of
+>   a packet sets it (Sashiko)
+> - Add Jason's reviews, rebase on net
+>
+> Changes in v6:
+> - Patch 4: keep the tailroom of multi-buffer pools and the UMEM
+>   headroom limit, and say that a backport needs only patch 1. Handing
+>   the whole chunk to the device moves to net-next (Dragos)
+> - Patches 2 and 3: drop the sentence about the last patch
+> - Patch 3: give a reproducer without tail growth, as v6 no longer
+>   lets the tail grow to the end of a chunk
+> - Add Dragos's acks, rebase on net
+>
+> Changes in v5:
+> - Same code as v3, with the messages and tags of v4
+> - Drop v4 patch 1, which made libeth count completed XDP_TX buffers
+>   up. With an exact count, a partly sent non-XSk XDP_TX frame can
+>   bring the in-flight count of idpf to 0 too early, and idpf then
+>   completes XDP_TX buffers as XSk xmit frames. An idpf XDPSQ shared
+>   with XSk xmit needs a wider idpf and libeth fix (Sashiko)
+> - Patch 1: keep the old sign, as acked on v3
+> - Rebase on net
+>
+> Changes in v4:
+> - New patch 1: count completed XDP_TX buffers up in libeth. v2 left
+>   it for a separate fix, but patch 2 depends on it (Sashiko)
+> - Patch 2: count up after patch 1, and describe a frame cut short by
+>   a full XDPSQ (Sashiko)
+> - Patch 3: give the worst case, the whole shared info (Sashiko)
+> - Patch 5: state what a forged shared info allows, and the privilege
+>   it needs (Sashiko)
+> - Add Maciej's reviews, rebase on net
+>
+> Changes in v3:
+> - Patch 2: describe the 2K chunk case and its impact (Sashiko)
+> - Patch 4: give the shared info of the pool its own cache lines after
+>   the data path members (Maciej)
+> - Patch 4: say that backports need patches 1 to 3 (Sashiko)
+> - Add Olek's acks, rebase on net
+>
+> Changes in v2:
+> - New patches 2 and 3 (Sashiko, Cl=C3=A9ment)
+> - Patches 1 and 4: kernel-doc, buffer flag and ordering fixes
+>   (Sashiko)
+> - Drop the selftest patch, it goes to net-next (Maciej)
+>
+> v6: https://lore.kernel.org/netdev/20261209065904.1420738-1-bjorn@kernel.=
+org/
+> v5: https://lore.kernel.org/netdev/20261207103558.3530745-1-bjorn@kernel.=
+org/
+> v4: https://lore.kernel.org/netdev/20261204142030.626820-1-bjorn@kernel.o=
+rg/
+> v3: https://lore.kernel.org/netdev/20261203095647.3448925-1-bjorn@kernel.=
+org/
+> v2: https://lore.kernel.org/netdev/20261130123737.125432-1-bjorn@kernel.o=
+rg/
+> v1: https://lore.kernel.org/netdev/20261127142131.3527737-1-bjorn@kernel.=
+org/
+>
+> [1] https://lore.kernel.org/netdev/179561567996.3135.9952128421877275714@=
+kernel.org/
+> [2] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.=
+com/
+>
+> Bj=C3=B6rn T=C3=B6pel (4):
+>   libeth: xsk: Count each XDP_TX buffer on its own
+>   xdp: Size zero-copy skbs from the data, not the frame size
+>   intel: Copy the exact length of XSk packets to skbs
+>   xsk: Keep the shared info of zero-copy buffers in kernel memory
+>
+>  drivers/net/ethernet/intel/i40e/i40e_xsk.c   |  3 +-
+>  drivers/net/ethernet/intel/igb/igb_xsk.c     |  3 +-
+>  drivers/net/ethernet/intel/igc/igc_main.c    |  3 +-
+>  drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c |  3 +-
+>  include/net/libeth/tx.h                      |  8 ++--
+>  include/net/libeth/xdp.h                     |  9 ++++-
+>  include/net/libeth/xsk.h                     |  6 ++-
+>  include/net/xdp.h                            | 13 +++++++
+>  include/net/xdp_sock_drv.h                   |  8 ++--
+>  include/net/xsk_buff_pool.h                  |  2 +
+>  net/core/xdp.c                               | 40 ++++++++++++++------
+>  net/xdp/xsk_buff_pool.c                      | 13 ++++++-
+>  12 files changed, 80 insertions(+), 31 deletions(-)
+>
+>
+> base-commit: f19082084d60cac532a1be84a9a1d95fadc5416f
+> --
+> 2.56.1
+>
+>
