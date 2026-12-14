@@ -1,100 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797259766;
-	b=Mxwlj9zG1cxCc9H8t9yjsBgkqvsMLw265ddKJcCRDwk+J4q6KpR0uslFrJoaClmVqARI
-	 7e2tK9c3ws/aXkO0ctyX3dVI47RNS3Cs5cohc1kBM+b1QHSSu+6QS46xiYAQ2NuOXfL3y
-	 2hTzV28HbxoWuVqQvV2pFw6nUUQgYcik6QBHNYYIlRCEb7QMpRjyyy00mmrgYgxjgT9zG
-	 i5OPtQsCxENKPf3c4aV47ZLczlO4a2de9l/Zz/VjsukCxWEDM0jit0qEA/Q4roAvsEw61
-	 KypG0KbKltmHnWvPlH7HOaxT9cdXWsAU/ZpcX0wLD9rmzPvFMc+O62Ss0nuig0XHZ/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259766;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
-	b=BlQhyWE+dSwR4/Dk9VKob/ciZJ9W/TwVHt0M6xNWlEufVjqpKgAJSrJ3mQPOslC9mxTV
-	 Jf8QtDTuE57wRD0SxDLlLzT3Ijwo6CgMTiGpyiEfzq4WJZBzO+F9V/B3ykoBTOhlwv/lg
-	 ot+ozYsVt1037/gEiZZW0G/ZcXUbF1OoyqakgxleIxpmnfcXT4ZiYrViM6dz+5nGfbYft
-	 qCwBt1IjVLPNxkrYbLh4KvpLnG5e855La+0/XLQjNnH6g0gzQKhAjsWFE+qlCZLE823AI
-	 y3o6+UgcRkk7NzkbccqbQo6uQCIMLNClQIjPVT9RMn+ZU5jVNFHxS36x8Y/WFlQCbsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZ9jtnL8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797260077;
+	b=2HDPPTK8zeGQlMSHB78+d7Tiw0ajONr69IfhnikQjYVTPwPNFqNcjP1uazlZQi+7eEFD
+	 9hHasQA2Y31e5c+wMQKKsnJq1YYYHWn6/kvXHcZNcpx0SUH4cSaX8Ks4Oas3ee8YH81I2
+	 HJews+drrioYY8TW9W1T/DnAOYqfo+t9T5MljQ6t9offYkEko0n7+6faOF+fIWLHp2QVf
+	 zGdqyJ8BnddAH/7/21kwPVZUdG59sjf9JY0qVpacvKKNnaCTpxE/B9QbKv3ZgawVqQOEB
+	 OBwadDCty67smONlEfh4q/cvf7H97/HsFWpOouESzMulTlAhQlnfft/tq78CJBd8vCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260077;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=3ysfh6GFqfEe3Ldo41GqSLwdaZztuAczJGVLNMEeB/s=;
+	b=3tjXG4PqYL7zD9G5/FP59r9VEZQ9/ryKwW34l2ljDbxYSMOjkp0oDH186j5o9xCMBvLO
+	 KcSB2lsGnQyITwcVEPGrA7Y2HPS/gSgWCw1G7mK4WJncoS+CgZlwvu4G0ufTKX+qmHRSD
+	 lt9bKRY0wnomxG75FfRsZrcHZqzV7Kua5EtEouPDq0NL/0jjdgs6GJ4DSBJ//tdHLg/aZ
+	 R57rYf7/5aS1MV3viKxb5S9RIoSQrKTXp6JrygXCw9GTEhuKsvsRimjcL8cWSF+i5zBgT
+	 PqB2ZwHE2jVR9jdX0OJieb8jrbCaWoXEw4PK93fhEQ0cdtv1utYGy/ibRp4I+ODJLhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ZAPNIoVu;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D3F606AA32
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 14:49:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D3F606AA32
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A18606A690;
+	Mon, 14 Dec 2026 14:54:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68A18606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZ9jtnL8
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b439e37813so1957679a91.3
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 06:49:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797259765; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nGvrDDbDfjHlwE4BlJSTlv+ZRFhAikpjEZkDQD6zpJw6qbtuc0OJs9APv8Gii18LoI
-         zzg/fsUuzG/sTj6epL+YdHqdTVTtSYVnIokE2En+nuBwvRGYLm4lqP5SP6XyeWUp0u0t
-         2USV4Lor68kV9ol+HxKdszOFH8a6me2O6WqHnHOft1vGg0yVNjAiV2g4tJJkFI6BYnR6
-         qyu1MVLoTUN9hsFwQFZQOv5k7njvqCmR+sg2MRbkUbDyluIKvvUzjHHENbO9bkgo+84R
-         7R4RMWT7mvAykpgxTNB/4UeLYvILQ6CpXkD7RQnh/6lK57/qULltypU8a6sW437fq6mZ
-         IshQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
-        fh=5fxp+BoMf6xDYlqn51lwlhqo/3bJsW0FAEey+MvvmlA=;
-        b=i45NuI1P5ev1/VYAROLRBdvQvC+CBL4zSuOx9P323DpCf0Xzw11IAJdXbnSigFxXnO
-         UmCAOeyywyv6WiVjEBomDAaLQnY1ltZDXvapVO/kLCKBrTZnVmpDwDF+RQHHFtaDnoOU
-         6yUzY87cmG5xHLjkQSeQhQn8rPrnOomwFbQxGcOhe6MtH/EnbqNG6vqCyhK97lz0Q6dC
-         VBCFQCOb0HuKG6kbRIh9zyljol1a97w5C+EK/mZ6L4RVVc1/QOqjbQmIqsSa4j5qHkv9
-         fEhDgLx4rUgMToNiPCtDrf5HFO/UNj2LZ1kI+u15d7A4lJKLqwuCqFbej8udiSky3wys
-         y28A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797259765; x=1797864565; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
-        b=QZ9jtnL8xuE7VBFWrypUi55GbSShjb2oUhnez/VUy1QhbN3OWgD/yQ5HvqPqPYnIYD
-         1ZX1NvtTvDobbdRElVs61hgUigX4tIFdKAOPkleUBP1vCpkcSFhevGP4TXhMr7gWJXGl
-         aNGXPKqmGlpsSg80/JxEt4cvDY3iTAN93VfoRDn4Tn22QPATAe0qEDBl4mbHDbGBz3pJ
-         c02GZfbTI/p0IiPFkEBMzrm+Hp0Rb64YDcTm0SlBMP9ugdNArq/dZ9hew84trAtSV3cR
-         xbYo/sz4owi0PgBQ6F9HBDNUvlfYoK+8FS4y19Y8xbnKHg25rjnmtsIzm9AGSZrJaEVP
-         gr+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797259765; x=1797864565;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vHb/6u+VWkfmRciA03BBI3syFF79AkbogOXtkAltnHg=;
-        b=HmjNVX6eU71OiKg3qfymIj4JshTeAFM8LfTnnoX22tLVEnBzjngFo/EYz4PKOSsUXV
-         zSS7mClUba0yPSIdXLHhK+2GEd8/d/7zp9N549SHx4UoWSQlwBNNXzgz0MaU1bjeTrso
-         H9Z68mWzt7a3BOFSNfH+opHdyskpACZ2/MQyGreggMNt4sI2W6pSspumkXkzXTXVW+P8
-         P1uQDZRCZwqpEtUg7/c93STsZd9hC3kKvsztgLHjweVsHOHSiFDHv3S5AnNw86X33h+f
-         78N3jhfQKC9ImrPTMrv/fmqIc2sYwW3mqj6m4UJrVLVsxsM9pppKycOrEwDMBm6HKdMe
-         ToSw==
-X-Forwarded-Encrypted: i=1; AL+hErFilA5h6LYxcQWxD2uLQBfgP9hk9H4lKVAMUIUqphzVQWLNaGVOvcp5k06qIi2midk9KhQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtwJQRbBzGCKuqe1zncJshz6nz1bLulcVa+0gnT4Z1mQ6s+Ulu
-	3HmafTW24jb146cUb0vL50FNgCq5izeurBkn6ssGbEhUp1c477i38dq5EepDy8IWZqOgvFaZBPn
-	UDq9ClIbBek4Uunu2xd3z+n8Pc+xrDaA=
-X-Gm-Gg: AZFdTZeuYROH/YX3rAwDctpy4rNGS2HUEsA6c99r3kEtX01/XbDI5nEnxta84wgYz7l
-	zXA6B9D4o2/02fwpSjfuKe+OmEstftTtwtANUwDN/s01ozX2af3OkvGtmzUkyU/iM64CNF0ogUA
-	8Zg7FBUGTatpeQrIySqxlVUKdzvWze3AaXFWji5SXkvrKJP+D8vL1Iz0FBDFlQ6KDh5umweond2
-	L2p2IlOMZhMmIjJH+lQeeHyqR9TOVgRKRK7/LC1KXCIRgCpIGHv/nDFZrYneRVKoJyRCzfZO8rw
-	jk3wKJ+pu73+5eeLNubrcIJ9TevDxTaoeBnlrFE8pivcfPW1omuMhqzn/p7s8sHvSYJHPOVKY9K
-	AgQfVky4tt1IEKbu13haI+FhhnCHZ5IYqLePOHFVpJWPovbDr0g4AnbUfShtX
-X-Received: by 2002:a17:90b:5590:b0:3b4:ab19:ae01 with SMTP id
- 98e67ed59e1d1-3b8e0648d9dmr5289057a91.21.1797259765059; Mon, 14 Dec 2026
- 06:49:25 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ZAPNIoVu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=3ysfh6GFqfEe3Ldo41GqSLwdaZztuAczJGVLNMEeB/s=; b=ZAPNIoVuvEwQUhkAOQVsKVHPDo
+	23A4EW0k7vCTI+bkr7AaZS5HcZk+rBSonf8FoKOeS3Zy42h6HyaDJqo7nOm8Rb4R7oB8wiRmJYLpS
+	hzgMFGeNtMDAeWf2Vvt5v09d5IuxdOV8AIjsZ/qkagc6a7Td9NCIrnM39bPiwEZePSj8=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xd7Ri-0056Pa-7a; Mon, 14 Dec 2026 15:54:34 +0100
+Date: Mon, 14 Dec 2026 15:54:34 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, torvalds@linux-foundation.org,
+	gregkh@linuxfoundation.org, kuba@kernel.org, bhelgaas@google.com,
+	robin.murphy@arm.com, saeedm@nvidia.com, leonro@nvidia.com,
+	tariqt@nvidia.com, mbloch@nvidia.com
+Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
+Message-ID: <6649f3b9-9e0a-484e-8d2b-f4466cd0fb13@lunn.ch>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
+ <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com>
+ <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch>
+ <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
+ <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
+ <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,169 +70,104 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210075229.2611142-1-bjorn@kernel.org>
-In-Reply-To: <20261210075229.2611142-1-bjorn@kernel.org>
-From: Magnus Karlsson <magnus.karlsson@gmail.com>
-Date: Mon, 14 Dec 2026 15:49:11 +0100
-X-Gm-Features: Aa3M54pOxYJ5Pxj5wVjhyTzRxbmIlow2iWsmJR50rJNRRTXtUhQ00YjMBNE6yUw
-Message-ID: <CAJ8uoz2si5xpEmPhprhQwmTzCQATWGo=riHRyycduxQua7xtcw@mail.gmail.com>
-Subject: Re: [PATCH net v7 0/4] xsk: Keep the shared info of zero-copy buffers
- in kernel memory
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
-	netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	intel-wired-lan@lists.osuosl.org, =?UTF-8?Q?Cl=C3=A9ment_Lecigne?= <clecigne@google.com>, 
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>, 
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>, 
-	Michal Kubiak <michal.kubiak@intel.com>, Dragos Tatulea <dtatulea@nvidia.com>, 
-	Jason Xing <kerneljasonxing@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
 
-On Thu, 10 Dec 2026 at 08:56, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wrot=
-e:
->
-> A packet that AF_XDP receives in zero-copy mode over several buffers
-> keeps its shared info, the fragment list and its count, in the UMEM,
-> which userspace can write while the kernel uses it. A rewritten list
-> or count makes the kernel read and write out of bounds.
->
-> Patch 4 moves the shared info into the buffer pool. Patch 1 makes
-> libeth count XSk XDP_TX buffers one by one, as it read the shared info
-> at a later bulk flush. Patches 2 and 3 fix skb builders that relied on
-> a tailroom that single-buffer pools do not reserve. The generic one
-> sized the skb head from the frame size, and i40e, igb, igc and ixgbe
-> read past the data.
->
-> Sashiko found the issues [1], Cl=C3=A9ment the one of patch 2 earlier [2]=
-.
-> Patch 3 was reproduced on igb in QEMU.
->
-> v7 was tested on igb and veth in QEMU with KASAN and kmemleak. The
-> AF_XDP selftests give the same results as on net/main, and the patch 3
-> reproducer faults without that patch and passes with it. v2 was also
-> tested on virtio-net and on mlx5 hardware. None covers multi-buffer
-> zero copy, XDP_TX on idpf or the generic skb builder, so i40e, ice,
-> idpf and gve are only build-tested, patch 1 included. Intel folks,
-> could you run your multi-buffer zero-copy and XDP_TX tests on them?
->
-> Also found and not touched here: libeth may send only the first
-> buffers of a multi-buffer XDP_TX or .ndo_xdp_xmit frame when the XDPSQ
-> fills up, and drops the rest. The head stays on the ring without its
-> last descriptor. Patch 1 fixes the count of such a frame for XSk
-> XDP_TX, but for the other two the head still counts the whole frame.
->
-> libeth can also leave the frags flag on the head of an XSk XDP_TX frame
-> when a bulk flush fails partway, and free that head later with
-> whatever fragment list the pool holds by then. That predates this
-> series, and the libeth folks will fix it separately.
+> That's an argument for bpf_nic. Nothing in it is specific to data centers.
+> A PCIe NIC behind an IOMMU in a home PC is no different.
 
-Thanks for this fix Bj=C3=B6rn!
+But why a PCIe NIC behind an IOMMU? That is niche, look at MAC
+drivers, only a few have this.
 
-Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
+> 
+> > The point is, you need to show the framework is not specific to one
+> > class of device. A USB-dongle would show that message passing
+> > transports including I2C, SPI, etc are possible. These are seen in
+> > automotive networking.
+> 
+> No. The framework is generic. The ops are what every NIC driver does:
+> probe, open, close, configure, xmit, poll.
+> Rings, descriptors and buffers are up to the driver.
 
-> Changes in v7:
-> - Patch 4: do not reset the fragment count on free. With the shared
->   info in the pool, a late free of a libeth XDP_TX head would write
->   the count of the packet the pool builds next. The first fragment of
->   a packet sets it (Sashiko)
-> - Add Jason's reviews, rebase on net
->
-> Changes in v6:
-> - Patch 4: keep the tailroom of multi-buffer pools and the UMEM
->   headroom limit, and say that a backport needs only patch 1. Handing
->   the whole chunk to the device moves to net-next (Dragos)
-> - Patches 2 and 3: drop the sentence about the last patch
-> - Patch 3: give a reproducer without tail growth, as v6 no longer
->   lets the tail grow to the end of a chunk
-> - Add Dragos's acks, rebase on net
->
-> Changes in v5:
-> - Same code as v3, with the messages and tags of v4
-> - Drop v4 patch 1, which made libeth count completed XDP_TX buffers
->   up. With an exact count, a partly sent non-XSk XDP_TX frame can
->   bring the in-flight count of idpf to 0 too early, and idpf then
->   completes XDP_TX buffers as XSk xmit frames. An idpf XDPSQ shared
->   with XSk xmit needs a wider idpf and libeth fix (Sashiko)
-> - Patch 1: keep the old sign, as acked on v3
-> - Rebase on net
->
-> Changes in v4:
-> - New patch 1: count completed XDP_TX buffers up in libeth. v2 left
->   it for a separate fix, but patch 2 depends on it (Sashiko)
-> - Patch 2: count up after patch 1, and describe a frame cut short by
->   a full XDPSQ (Sashiko)
-> - Patch 3: give the worst case, the whole shared info (Sashiko)
-> - Patch 5: state what a forged shared info allows, and the privilege
->   it needs (Sashiko)
-> - Add Maciej's reviews, rebase on net
->
-> Changes in v3:
-> - Patch 2: describe the 2K chunk case and its impact (Sashiko)
-> - Patch 4: give the shared info of the pool its own cache lines after
->   the data path members (Maciej)
-> - Patch 4: say that backports need patches 1 to 3 (Sashiko)
-> - Add Olek's acks, rebase on net
->
-> Changes in v2:
-> - New patches 2 and 3 (Sashiko, Cl=C3=A9ment)
-> - Patches 1 and 4: kernel-doc, buffer flag and ordering fixes
->   (Sashiko)
-> - Drop the selftest patch, it goes to net-next (Maciej)
->
-> v6: https://lore.kernel.org/netdev/20261209065904.1420738-1-bjorn@kernel.=
-org/
-> v5: https://lore.kernel.org/netdev/20261207103558.3530745-1-bjorn@kernel.=
-org/
-> v4: https://lore.kernel.org/netdev/20261204142030.626820-1-bjorn@kernel.o=
-rg/
-> v3: https://lore.kernel.org/netdev/20261203095647.3448925-1-bjorn@kernel.=
-org/
-> v2: https://lore.kernel.org/netdev/20261130123737.125432-1-bjorn@kernel.o=
-rg/
-> v1: https://lore.kernel.org/netdev/20261127142131.3527737-1-bjorn@kernel.=
-org/
->
-> [1] https://lore.kernel.org/netdev/179561567996.3135.9952128421877275714@=
-kernel.org/
-> [2] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.=
-com/
->
-> Bj=C3=B6rn T=C3=B6pel (4):
->   libeth: xsk: Count each XDP_TX buffer on its own
->   xdp: Size zero-copy skbs from the data, not the frame size
->   intel: Copy the exact length of XSk packets to skbs
->   xsk: Keep the shared info of zero-copy buffers in kernel memory
->
->  drivers/net/ethernet/intel/i40e/i40e_xsk.c   |  3 +-
->  drivers/net/ethernet/intel/igb/igb_xsk.c     |  3 +-
->  drivers/net/ethernet/intel/igc/igc_main.c    |  3 +-
->  drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c |  3 +-
->  include/net/libeth/tx.h                      |  8 ++--
->  include/net/libeth/xdp.h                     |  9 ++++-
->  include/net/libeth/xsk.h                     |  6 ++-
->  include/net/xdp.h                            | 13 +++++++
->  include/net/xdp_sock_drv.h                   |  8 ++--
->  include/net/xsk_buff_pool.h                  |  2 +
->  net/core/xdp.c                               | 40 ++++++++++++++------
->  net/xdp/xsk_buff_pool.c                      | 13 ++++++-
->  12 files changed, 80 insertions(+), 31 deletions(-)
->
->
-> base-commit: f19082084d60cac532a1be84a9a1d95fadc5416f
-> --
-> 2.56.1
->
->
+I've not looked at the code much yet, but i would say this is the
+wrong model. Why do drivers have bugs? Because driver writers write
+code, rather than us existing, well tested and debugged helpers.
+
+I would say the framework should have an abstraction of rings,
+descriptors and buffers. The framework should allocate them. The
+driver then just needs to provide a set of ops to write a descriptor,
+read a descriptor, link in a buffer, unlink a buffer etc. Take a look at:
+
+https://elixir.bootlin.com/linux/v7.3.6/source/drivers/net/ethernet/stmicro/stmmac/hwif.h#L167
+
+stmmac supports a few different generations of hardware, each with
+different DMA interface layouts. So there is an abstraction. The core
+of the stmmac driver handles all the allocations and frees, and it
+uses these op structures to interface to the hardware.
+
+I would say, bpf_nic should be similar. Let bpf_nic do all the memory
+allocations, handling of the rings etc, and just call the driver
+provided ops to interact with the hardware. The amount of driver code
+goes down, there are less bugs.
+
+Changing the MTU is then mostly a bpf_nic problem. It can allocate the
+new data structures, use the ops to stop the DMA, wait for everything
+to drain, unlink the buffers, rewrite the descriptors, call an op to
+let the hardware know the new MTU, set the DMAs going again, and then
+free the old structures.
+
+I really think you need to study 10 different MAC drivers, see what is
+common, and put as much as possible into bpf_nic. Maybe it is C code,
+maybe it is a BPF library shared by drivers. It does not matter, the
+point is, making the drivers smaller will reduce the number of bugs.
+
+> If you think the design is not generic, it's on you to show why.
+> Which part of it cannot work for which device?
+
+I think this is an interesting research area. How do we make Ethernet
+drivers less bugs. BPF with its guarantees of no out of bounds access
+is one part of that. But there is a lot more to it.
+
+I think more library code doing common things is another. We have
+already seen that in action. Back to pause/flow control. For the MAC
+it is basically two bits you need to program into the hardware. But
+the logic to get to those two bits is complex. I only have guess based
+statistics from reviewing drivers. But any MAC driver not using
+phylib/phylink is 90% likely broken on first post. The phylib API is
+not great, it does some of the work for MAC drivers, so i guess 50% of
+MAC drivers using phylib are broken on first post. Russell King looked
+at the problem when implementing phylink and put all the business
+logic in phylink. The MAC driver just directs the ethtool call to
+phylink, and phylink provides those two bits at the time they are
+needed. As a result, i guess 90% of MAC drivers using phylink get
+pause correct on first review.
+
+We need more similar analysis. What do MAC drivers get wrong? How can
+we take that code out of the driver writers hands and replace it with
+a well tested library which is hard to use wrongly?
+
+> > stmmac is probably the most used ethernet
+> > driver, since it is used in so many different embedded system, and
+> > embedded system outnumber data centre devices.
+> 
+> You asked me to look at where the bugs are. In the last two years mlx5
+> had 47 fixes that mention a memory bug, ice 22, idpf 16. stmmac had 6.
+
+Which is interesting. What is stmmac doing correct, which other
+drivers are doing wrong? stmmac is actually poorly written, and
+ideally needs a rewrite. Yet it has less bugs. Why? What can we learn
+from it?
+
+> stmmac behind an IOMMU fits the same design. Without an IOMMU a wrong
+> address in a descriptor corrupts the kernel, whether the driver is in C,
+> rust or bpf. That's a limit of the hardware.
+
+And this is an argument for having an abstraction over the descriptors
+and buffers etc. If you model it correctly, the BPF checker, or the
+rust compiler won't let you put wrong addresses into the descriptors.
+Looking at rust code flying around, getting that model correct is not
+easy. I assume BPF is the same. So we want to do it once, and then all
+MAC drivers should share it.
+
+    Andrew
