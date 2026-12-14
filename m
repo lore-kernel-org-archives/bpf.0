@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284426;
-	b=xqll8XlXAyyenileEfGoEI0lZdUZsNRgyGI1K0Td3tu7UJEkNecEbh4cbSTZT6+9uA9V
-	 WY+7GSWF6tXWCMMfssCKhF9m0/qrII9Caf+WT0A6pYEzAHtfkzj581rE2z0s5uSw/N6fg
-	 pvvWBzcdEusQ0gLRsXzP2zTwbJAt9P17namb3GI7mCPQiZYy66RYAL9n8w39R8zCp8Xh6
-	 QjpDCDLzLX7cLMP18rZE9ehSRqnIbyyFJ6FWeFllXDJ8IVmnSmAEivTiLxUbvDOLu4TOZ
-	 rytW1XkKyN4Cwb3nZHtzVQaEKTjQLyaTSthd+oJ/rQdZTlsm0C4NMrzoaoF2tDogIdQ==
+	t=1797284609;
+	b=YwM3d/NCxG9Iy7Soihn3+ynoxRuAalNnjofJOVlPCdRGFyl72fLwr256T+hUeJq2UhRz
+	 OiCEJjziZrLXgvuFaJnGdL4EPFxAFj5LOBiw+pIRCK5pWqhlRMoRzxdMexD30yip1yNW+
+	 89ZouxIfdhbU5E9keXhsR3NE2p3lelN4Q4AOWEWVP5dfnCbaFjbafIOe5jtE+NhWQ4w6z
+	 3q7hz6QJ5A2xThBERuwKCcO/l08+vUYOivfmFVzNg/qQNiyXLHhSvnl3vpVFpRzofv3H7
+	 +XcXLKGe3evZjLIKgqcq75mSiktEhOjpr3JpUFVe5dEmYOOqRElEPCfEJya8MYZ1CzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284609;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=faFvpxSd40zr+tzonOpnGw23ToJnxgRJcSWEVcvfI28=;
-	b=IypLacOcLx/OjIstQmvtWXODK5lUTySO9qtzf4Em5iJLiwN6kg8qKEyGRfaNtTaJB3MO
-	 pL/2WdbBiyCi9+QDsNiB2pthI8DyyP63/eEb/ib8QDN1WwI+Nqa/faSKpVFy2AIsyxAwR
-	 ijYfoLE8nYPv6a/EfrJqtvJHZxz8YYNHZRyr5lZZk4qfe2aJWrLDB3B7YTC6/VhIl/zH/
-	 PnCxC2LLQTFgPaP4mxiG6ePUxrHjrrsxRhswSKUQjSoc6wte0a7D3rInCcMqwcXpYcAaC
-	 gOi7lvA8zO4/KctYd0YP/NR9V87tD3sZoAWin5KrpGDV9kRX3KQMIKw7DsSLXWSC5xQ==
+	bh=ZZoT4Owifb21plGn3uKEsLPQRWimjr0q/09GH4I0BDk=;
+	b=XJka6+7z4C2icibTDjRhWVSQNdiU4+REUkzYDjBupAu9S2B6bXmDcHdIzA81M8VNRW7o
+	 6IrUUs8B4at637bqVzMIbKLRNs8q36EmLETIXfik/XtG+NYQC4SS7nw2sTjwf86GwPiM9
+	 UwQg+qTW9xMwMFym21Zx2UurpP0oklROk/iGjvntp8ln5VRzBAX6VsA8UhrgfkmwMkCzm
+	 wOkSCOqgsGrN11/XUno3HzLYqDmWZHhgXBgV9ccHEsMy2DmhNWYL2NP9DDgwNuj4f0m77
+	 adJC2xV607yRzvJIBrpQk1RxyfeSBLBdycyXBN0m+EyNbb0cLJSlWuFKCAlEVZ3KNZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJM9tX+a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnqqJlIS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A04606A688
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 21:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4C7606A338
+	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 21:43:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJM9tX+a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E884C1F01564;
-	Mon, 14 Dec 2026 21:40:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnqqJlIS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DC5A1F00936;
+	Mon, 14 Dec 2026 21:43:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284426;
-	bh=faFvpxSd40zr+tzonOpnGw23ToJnxgRJcSWEVcvfI28=;
+	s=k20260515; t=1797284609;
+	bh=ZZoT4Owifb21plGn3uKEsLPQRWimjr0q/09GH4I0BDk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QJM9tX+aCV9U5lZPpI0UHOogRdXniKCJNXhHnY06ydnSljvmUJqOq7hxKlykHzMwl
-	 o+opgBdVBNyiDBeRXx8YNME9u7nebGu9jEfKRD/Accdoox9R8N9j+00NTsgzmgq8Rj
-	 Bq6ot7dgT3xvsW1AzqtK53nPW62VwvSCDvDEVyUKWBvYRJ9rC7QR/vxCWIOB0jTbRp
-	 NzLsz5gEF4P7kc1IxhR/gNM9h6AzkxDwmTcFkRa9dO2bsitasU6P2jIzW41P9eC7EB
-	 4UoMmTiGZBvnEvojHsYFim/jknmeRhsZFbnlZe1pdC0PO7tUN6iPWDjzQjLSEWzm5S
-	 VyXcGtyqlu55w==
-Message-ID: <sashiko-outbox-269502@kernel.org>
+	b=cnqqJlISmn06zzoX4LqaeYbvPOTz8D+SnelNstcjufKumf+XgaPOqCnTW99bjmo/x
+	 htKaa6aA8Ap2Dr4qOnfC/55XkcR6He5Vv3Y9DgHRKIrg2LqOy7XmwzO1v2le6l5xL3
+	 VMZagJTJ4xfe+fODH9YpoWmY97PcTZjE6dEEgq05FiOPFSLygl+A9V7P8UTlFOMSKl
+	 weZ/WUqfnyyLGRMO7i+DwAdZtghWgxqkfsM/tp8M98zNXyuUd+eNR9NQrIVUAT2dPH
+	 zkGRSVUVN1Ee9thtIh3ucYpmMoBJNUKqCAT/DpO98IF+hc+5/dtkVTJEarO3lvPlin
+	 CntnK5mnAd2gw==
+Message-ID: <sashiko-outbox-269506@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 4/6] bpftool: Show section of section-relative
- address location
+Subject: Re: [PATCH bpf-next 2/6] bpf: Allow dereference of
+ BTF_KIND_LOC_PARAM address
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiri Olsa" <jolsa@kernel.org>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261214213350.856157-5-jolsa@kernel.org>
+In-Reply-To: <20261214213350.856157-3-jolsa@kernel.org>
 References: <20261214213350.856157-1-jolsa@kernel.org>
- <20261214213350.856157-5-jolsa@kernel.org>
+ <20261214213350.856157-3-jolsa@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,57 +61,54 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 21:40:25 +0000
+Date: Mon, 14 Dec 2026 21:43:25 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] bpftool: double sign in btf_loc_param_str() for negative section
-  address
+- [Low] bpf: Fixes trailer cites 33c5a3278bdb instead of a3df11403e8c
 --
 
-commit 34dc4ffa7211f97a9606ecc613941f59d7f16078
+commit d070ab1cda43f5da86b9ec9724d843414b81ed67
 Author: Jiri Olsa <jolsa@kernel.org>
 
-bpftool: Show section of section-relative address location
-
-This commit updates btf_loc_param_str() to include the section name
-stored in t->name_off when formatting section-relative BTF_KIND_LOC_PARAM
-addresses.
-
-> diff --git a/tools/bpf/bpftool/btf.c b/tools/bpf/bpftool/btf.c
-> index 71e8043c1ffc5..5104875831295 100644
-> --- a/tools/bpf/bpftool/btf.c
-> +++ b/tools/bpf/bpftool/btf.c
-
-[ ... ]
-
-> @@ -248,9 +253,11 @@ static void btf_loc_param_str(const struct btf_type =
-*t, char *str, size_t sz)
->  	if (num[0])
->  		op =3D regs[0] ? (negative ? " - " : " + ") : negative ? "-" : "";
-> =20
-> -	snprintf(str, sz, "%s%s%s%s%s%s",
-> +	snprintf(str, sz, "%s%s%s%s%s%s%s%s",
->  		 p->flags & BTF_LOC_PARAM_DEREF ? "*(" : "",
->  		 prefix,
-> +		 sec,
-> +		 sec[0] ? "+" : "",
->  		 regs,
->  		 op,
->  		 num,
+> bpf: Allow dereference of BTF_KIND_LOC_PARAM address
+>
+> The BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST location describes
+> a parameter whose value is an address. Many inlined calls instead
+> take the value of a global or static variable, so the parameter
+> has to be read from the memory at the variable's address.
+>
+> Allow the BTF_LOC_PARAM_DEREF flag for the address location to
+> describe that, so pahole can emit such parameters instead of leaving
+> them without a location.
+>
+> As with the register dereference, the size is the size of the value
+> stored at the address, so it does not determine the number of value
+> words. The address is stored in one or two words regardless of size.
+>
+> The section name is allowed for the dereferenced address as well.
+>
+> The 7.4 kernel rejects the dereferenced address as invalid, so BTF
+> generated by newer pahole that emits it fails to load there. Allow it
+> in 7.4 as well, so it stays compatible with such BTF.
+>
+> Fixes: 33c5a3278bdb ("btf: Extend UAPI to support BTF location (inline si=
+te) info")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Alan Maguire <alan.maguire@oracle.com>
+> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 
 [Severity: Low]
-Can this print a double sign such as "address .data+-0x10" for a negative
-section-relative address?
+Should the Fixes tag point to a3df11403e8c ("bpf: Verify BTF_KIND_LOC_PARAM
+vlen, flags") instead?
 
-When a BTF_KIND_LOC_PARAM has BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_ADDR |
-BTF_LOC_PARAM_SIGNED (which btf_loc_param_check_meta() allows with a
-section name) and a negative offset, op is set to "-" while
-sec[0] ? "+" : "" still emits "+".
+btf_loc_param_check_meta() in 33c5a3278bdb ("btf: Extend UAPI to support BTF
+location (inline site) info") did not validate p->flags.  The
+switch (p->flags) allowlist that rejects dereferenced address locations was
+introduced by a3df11403e8c ("bpf: Verify BTF_KIND_LOC_PARAM vlen, flags"):
 
-Folding the section "+" into op when !negative would avoid the double
-sign.
+  Fixes: a3df11403e8c ("bpf: Verify BTF_KIND_LOC_PARAM vlen, flags")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214213350.8561=
-57-1-jolsa@kernel.org?part=3D4
+57-1-jolsa@kernel.org?part=3D2
