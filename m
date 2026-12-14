@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797266327;
-	b=FKY8+VGTiKnyDoRg33fNRns0Pfk8PL8+Poc64Fnp6aVUBSyWe4O1iIt+jcjKG2ZB1VUD
-	 zUpEUoV5h8WUi1pujlW7HNEVASZHs/L46FN/UXKYcsH9hShrBdUYoD5Wdi4FnblaBLMYS
-	 dIUdY4CRvKQuu7kXuZ074aBKXl30DmN2u9gLsjaNPJ52go567t186n1bDB9SqdCWMOWFT
-	 1xrrTdEjUxXnwPry2tswu6HWk/i8M02vlh5g8unfB492Z87BDlosOCTYliSh9I+13lnTp
-	 c3i70SQ+mLn3UCdlZIY4624CPEErYj6bANGMOkE+5LS7HKlOArnY0dvnTNNc+pLBfAQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266327;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4BZXr4LTqbgmHCNwNzNcV/s0Yxcrkl0z/+WaNvM6A9I=;
-	b=OJUNLECGFWAF2z9d2i0Cnl56K4WLphdXDy3EP+a+n/0bBdogSdTcG4dzGuojsoEPbZ2r
-	 vIPRakfeR3xDjS/leZ0eynqC4fIaziObOEe3q0qkzzJS/IRI7BGS33AmGN40e4lkV6f2c
-	 P/Tt01UXSNyBMIX7+sQKpveG1RJUTMofpiG6KGP0OdTN3SWjdZJFM80bLLdtjJ3O2/lZU
-	 XjOgKL4FI3RpL3HiWwxao3nl8a3RvP+qg0Sg1xm0g3h2fXoooK8P+t/Dlty3+mVv7IVG3
-	 djgAQA1R9JJYircMVgNoowXGmbVgWWZqWir+3YLOsjucZurNaj+/HXowGuy7d3+bGGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="eU/nXHCa";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797266532;
+	b=aOXDToHzO1Pg9ms/yhm0mwgy78ZqjGjES8tIxf42Uoa+OCgOXNWhyMXh26/ARo4fZvpF
+	 b1P2Qm6UkAFA/SkNvq+8w71hJLD7zTItXL8zFPk4AcU8SlnE3oWrvpn5HjBnEbZKUhGo5
+	 6v/MzJxPbHFm5xT96f1ak2WjOn7sLwxASNOkrznsYLijrDzqtweVUJX2fJo7RURmvpJY1
+	 O3LYiwvb3Czgq1n58rzkWErbZWdZaIf+ZGTMrnxYOU59FnVCIbg0bUR2QFOH725o9lvJG
+	 U87jQ9mKl0jJx+4gVttd2BOiqRqSz25+MDk16WinnfifauFxDo5xusiMJUZZolGoJ0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266532;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=z9hyfxI+StICDJ39tkKp3tznlT4XEKZ4Q4kzZhBTTNU=;
+	b=kGZFlANF5GYkTk2E/RqYoJuBlfIbyVSROCCQJqEc7YXPNelV1J0d/gxUaHPeUg4Wf1Xu
+	 dKG2K0GzQMYp2rBdsrgZEJJVydAoJF+PLEDDmjmJQDGiitVUz/LC8Ih4/WNeLADO4wjCo
+	 Kigvs0njxSv843b1nBUzz4wiZiwnGlAawRBOBZUVEoh1jiiL8Bv8Al11BhBFWi369qsni
+	 JJZ5YAODj0ZE/7hgYp47EN7FGp1mykq2sUW8auvW6VnBn2rnfvRsrgj4UH16xBSI5QU6A
+	 jjblJfi2tpTlGA1iWQju4Ytre7kCJ9tGvxP0mXqyotUubcoQ+NCHcivD6VMS1m4Oeeg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BCAB606A327
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 16:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BCAB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eU/nXHCa
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-54492d8a988so20401cf.0
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 08:38:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797266326; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BkbkV1/9Pwd7IC2mTNlDNspTYGMoTxuTqmq8rbG9gJjk/rDwOfsJeUIEeRCZOmxWGr
-         0b0UfNCBfjVBjz4pgfVBzoybgb4v27i0b2tqFkakXNt5+varFRaQ7We2aXwnvNVN/mED
-         /Za0HprILmXC2j7gOIwA+TU/Fa1GlYD8EYMQBu+UJBQ8S6BpD91Fde5jG3B0YgBHakd3
-         XBqgrwvS5TsiSNlM1JUpenWrsm9Hx23KNA3VsluOtBjtqBF9WbQOFij+p9aBPA9rnFjI
-         /8PtLfI1vKnPElmvjH1v+d/KMNM7tjOW/XQHw+OMuUHiiKZFZ1KJ2YwiIXxftAe5HStl
-         LuRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4BZXr4LTqbgmHCNwNzNcV/s0Yxcrkl0z/+WaNvM6A9I=;
-        fh=3GMKzo0C4+dzRcVgSV0rZZvcxUUs4SqCTvpXR1xeWJI=;
-        b=pcKkuorpDTePT7UC0ugsAIx5tiKRRUbPiQGdaz9kK68cMUEb1hAf67HIWkCRHwGFYj
-         d7Vq6shjwIkVZmcQsceDLuerEYeQjDiY48SDitLpBUbnyhv3an45xs2ic/2yBsr9fCgx
-         D49vdhzr8I56rh/eWx405pppJcKEiJpPP7OO9mIYBHr7eM2qT+AcvwGT/15Uzi4Z7gNu
-         5eVcmA/Eh3/iS4XnNkRfrXApyG7+agHxkDA/SxKHtduYG4ohJg20RrqEi38aXqtmNG+M
-         87hBkjpwQMrO7S+++643XbqzKGSq0deuKkTZ4LEJDz3q230vCcjZzKOBiX9UxNCE5WdW
-         7lZg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797266326; x=1797871126; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4BZXr4LTqbgmHCNwNzNcV/s0Yxcrkl0z/+WaNvM6A9I=;
-        b=eU/nXHCaOFt+Drfk1Ja+3/c51IeSIFiRHOcoRY78G7rKklMOgG9Hv+kIwAHpFOhc13
-         rkUm+90iqRbfgl29sooYEMRbwvNb3Ik14gN0cGx1NqXqklZ8wT02NOgxWRMgUpBtbJ6n
-         YT1sOVWGx6Vc+fWll0Utn9mhLjHEL5rmAChLNFnVFu5Ff+q0L49NSQGhCiKq/usKc/bK
-         f6GcNyjfbCYRfjXIaL7aCmadbnQKdkQYF7LY06M4ykSymuIbTUWPZj4wO9the1llke8k
-         +XCbTvs2glAcOr6/LqVfOHhw4VlNP9XcIJ+BkoGrmBBCJsouTzD2TNH8UALvi9KIlRW1
-         LmBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797266326; x=1797871126;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4BZXr4LTqbgmHCNwNzNcV/s0Yxcrkl0z/+WaNvM6A9I=;
-        b=PuaDb1h11f1c6KtPz7YIg/SLp9LtY+xW842HU4SpQjIJNXp0RMUDdXg2SIE2/Wf1R3
-         wmnU87THyf80cQYaXhUwkYSijz9VT0l4IpAm/tX07bvb0F6ckqpvztZLYNGf8uU5ddgB
-         /Y6O4o8sKrF3xltFLFThrnXEqLTnAb5WPfsBP2F79JrEEcxkH12Rwsr1fCz182AUpZ1D
-         A32AhSnW0UwRm9h3NNr8vNmFusppesvENjEs74/3fhZU/XQjmTsnGTGvGF6ECVj7kE7/
-         6p/22NjhVf1o4QqzA8D/hlxWS12t0c+z8rYUE6RmCkwQGfhCZ9JI95MlW+1NxPSbEVAC
-         6QCA==
-X-Forwarded-Encrypted: i=1; AL+hErG59CBT6hE8y+zdqZrOJHnvMW6RYQys6bZzTnt+x7WO3OoGAK/GDNJxBHp8zbPVKi33DY0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BHaqM+jCa1dIqB9CinOknhN67WymCSFx3ctX4MNALmmRUUmoA
-	mQYd70jXhlCKosr8/91DjZGcbmKJnZOPGltlxk1BAnhEDfMOqEWxvK967ujdPwJ9kMNhtZDRJFs
-	4D3K6wr4gRTiG1VfSRdeI4h/yh2LhaHe7CobLHO56
-X-Gm-Gg: AZFdTZfCmBKf8oE8g+yH0ORrcGI/lNgjgTieINOyode3iH3Mj/TcLCSH02llLnD9NoQ
-	zQKj2eZFBKwEOCCsAhWXHRcVFmgLG3C+BHpjN9Chk/a3AlDQwUbwS8SlP1XlM8fjX9eF0YyCVUP
-	T8jFY+zsBJNgy02gxs3V7K9LXNL7s6t3t2dZipAyXdc5FnAztR3wmC7/igUWodo4Ogd7ZtoEGSs
-	Fuo16JPjfepp9NITMmZTPOqVr25oIHmhp7iHBLPHBy925btXDnkUbts30Clw03p3BcS6f7WaR3X
-	FZCY9LP7/T8VoAbPieT+V4lvWO3iO2/zV2zvMweTCf3BK0stmkGdhivNg3B5R+44WdKpl+qolva
-	s29I6XUjRw5WBBNNzbBzX4LdR83KMjshgrBPs6ljqPP5b5SBiFsKsY7T86Pz0XkK0jlZSP4kYiB
-	bEJ/5XXdE8dKhf/ch4DxMoukCBRC5NNWqYxt08OQ==
-X-Received: by 2002:ac8:6f1b:0:b0:560:21c1:cbce with SMTP id
- d75a77b69052e-5602cdd7d23mr552371cf.13.1797266325435; Mon, 14 Dec 2026
- 08:38:45 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1350606A327;
+	Mon, 14 Dec 2026 16:42:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1350606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+Received: from simon-Latitude-5450.fritz.box ([129.217.186.90])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BEGfdTA027513
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 17:41:44 +0100 (CET)
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
+        Simon Schippers <simon.schippers@tu-dortmund.de>
+Subject: [PATCH net-next v10 4/4] veth: implement Byte Queue Limits (BQL) for latency reduction
+Date: Mon, 14 Dec 2026 17:41:13 +0100
+Message-ID: <20261214164113.34508-5-simon.schippers@tu-dortmund.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
+References: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,380 +62,327 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214022125.150073-1-surenb@google.com> <20261214022125.150073-4-surenb@google.com>
- <ax_k8ttX9QFZuWpX@gremlin>
-In-Reply-To: <ax_k8ttX9QFZuWpX@gremlin>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Mon, 14 Dec 2026 08:38:30 -0800
-X-Gm-Features: Aa3M54r4Kos0URt3br7Aj6PVj7rvstk1RjyP-PwUxzMRPV2ikdK-G2UpELp0GUI
-Message-ID: <CAJuCfpECm3Za5_YcONw_5zfQMa8HY6YMoAOftw1Pxcz5dWdAEw@mail.gmail.com>
-Subject: Re: [PATCH 3/4] mm/vma: add trylock_next_vma() for iterating without mmap_lock
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, 
-	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
-	yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, 
-	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 4:55=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
-rg> wrote:
->
-> On Sun, Dec 13, 2026 at 06:21:24PM -0800, Suren Baghdasaryan wrote:
-> > The BPF task_vma iterator cannot use lock_next_vma() because it can
-> > be called from contexts which must not sleep and which might have
-> > interrupted a holder of the mmap lock, so it cannot fall back to that
-> > lock.
-> >
-> > bpf_iter_task_vma_find_next() therefore reimplements the lookup without
-> > the fallback, by walking the VMA tree under RCU, remembering the bounds=
- of
-> > the VMA it found and then looking it up again by address with
-> > lock_vma_under_rcu(). It reads vm_start and vm_end of a VMA it does not
-> > hold a lock on, has to step by PAGE_SIZE when those turn out to be stal=
-e,
-> > and has none of the checks lock_next_vma() performs to avoid missing
-> > VMAs when the address space is modified concurrently.
-> >
-> > Provide trylock_next_vma(), which is lock_next_vma() without
-> > the fallback. It never drops the RCU read lock. Where lock_next_vma()
-> > would take the mmap lock it returns an error instead:
-> > - -EBUSY or -EOVERFLOW if the next VMA could not be locked, with the
-> >   iterator left at that VMA so that the caller can skip it using the
-> >   new vma_rcu_iter_last_end();
-> > - -EAGAIN if the VMA tree changed during the lookup and it should be
-> >   repeated.
-> >
-> > lock_next_vma() is now a wrapper around it which adds the mmap lock
-> > fallback. In lock_next_vma() the vma_end_read() (vma_refcount_put())
-> > is now called before the RCU read lock is dropped when falling back,
-> > rather than after. This is safe, vma_start_read() does the same
-> > (calls vma_refcount_put()) on its own error paths.
-> >
-> > Convert the BPF task_vma iterator. It keeps its policy of skipping VMAs
-> > it cannot lock, but now takes the end of the skipped VMA from the VMA
-> > tree instead of from the unlocked VMA, and retries the lookup instead o=
-f
-> > returning a VMA when one might have been missed.
-> >
-> > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-> > ---
-> >  include/linux/mmap_lock.h | 12 ++++++++
-> >  kernel/bpf/task_iter.c    | 55 ++++++++++++++-------------------
-> >  mm/mmap_lock.c            | 65 +++++++++++++++++++++++++++++++--------
-> >  3 files changed, 87 insertions(+), 45 deletions(-)
-> >
-> > diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
-> > index e42f391a8ab7..cd5cf930c457 100644
-> > --- a/include/linux/mmap_lock.h
-> > +++ b/include/linux/mmap_lock.h
-> > @@ -549,6 +549,18 @@ static inline void vma_rcu_iter_init(struct vma_rc=
-u_iter *rvmi,
-> >   */
-> >  struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
-> >                                    unsigned long from_addr);
-> > +struct vm_area_struct *trylock_next_vma(struct vma_rcu_iter *rvmi,
-> > +                                     unsigned long from_addr);
-> > +
-> > +/*
-> > + * The end of the range occupied by the VMA the iterator looked at las=
-t. Meant
-> > + * for skipping a VMA which trylock_next_vma() could not lock.
-> > + */
->
-> Should be a kdoc if we're exposing this as part of the API.
+Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
+ptr_ring to reduce TX drops") a qdisc on veth gets backpressure, but only
+once the 256-entry ptr_ring is full. Until then the ring is a dark buffer
+in front of the qdisc. Add BQL so the qdisc gets feedback much earlier.
 
-Ack.
+BQL charges one unit per packet instead of skb->len, as veth takes about
+the same time per packet regardless of its size. On veth, the limit,
+limit_min, limit_max and inflight files in byte_queue_limits therefore
+count packets. Qdisc bulk dequeue subtracts skb->len from the units BQL
+leaves, so it takes fewer packets than the limit allows, never more.
 
->
-> > +static inline unsigned long
-> > +vma_rcu_iter_last_end(const struct vma_rcu_iter *rvmi)
-> > +{
-> > +     return rvmi->vmi->mas.last + 1;
-> > +}
-> >
-> >  static inline void vma_assert_can_modify(struct vm_area_struct *vma)
-> >  {
-> > diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
-> > index 2ee7b3b3c10b..202c715b7a2a 100644
-> > --- a/kernel/bpf/task_iter.c
-> > +++ b/kernel/bpf/task_iter.c
-> > @@ -944,48 +944,39 @@ __bpf_kfunc int bpf_iter_task_vma_new(struct bpf_=
-iter_task_vma *it,
-> >  /*
-> >   * Find and lock the next VMA at or after data->next_addr.
-> >   *
-> > - * lock_vma_under_rcu() is a point lookup (mas_walk): it finds the VMA
-> > - * containing a given address but cannot iterate. An RCU-protected
-> > - * maple tree walk with vma_next() (mas_find) is needed first to locat=
-e
-> > - * the next VMA's vm_start across any gap.
-> > + * This can be called from contexts which cannot sleep and which might=
- have
-> > + * interrupted a holder of the mmap lock, so lock_next_vma() with its
-> > + * mmap lock fallback is not an option. Use trylock_next_vma() and dea=
-l
-> > + * with its failures here instead:
->
-> I think we don't need to talk about what function was considered and reje=
-cted,
-> that made more sense when BPF rolled its own, but now they'll be using an=
- API we
-> provide I don't think it's really necessary.
+veth_xdp_rx() charges under the producer_lock, after the ring-full check
+and before the produce, as the peer NAPI can complete the skb as soon as it
+is visible. The lock also serializes dql_queued(), as each txq feeds one
+peer rq. The smp_wmb() in __ptr_ring_produce() orders the charge before the
+entry and pairs with the smp_rmb() in __dql_completed_batched(). Charged
+skbs carry VETH_BQL_FLAG in the ring entry, so a qdisc replaced while they
+are in flight does not change how they are completed. BQL is only used
+with NAPI and a real qdisc. veth_xmit() now only looks up a txq below
+real_num_tx_queues, so an skb still mapped beyond it after a TX channel
+shrink is dropped on a full ring instead of being requeued.
 
-Ack.
+veth_xdp_rcv() completes each consumed skb through
+netdev_tx_completed_queue_batched(), with a coalescing window of 100 us by
+default.
 
->
-> >   *
-> > - * Between the RCU walk and the lock, the VMA may be removed, shrunk,
-> > - * or write-locked. On failure, advance past it using vm_end from the
-> > - * RCU walk. SLAB_TYPESAFE_BY_RCU can make vm_end stale, so fall back
-> > - * to PAGE_SIZE advancement to guarantee forward progress.
-> > + * - If the address space changed under the lookup (-EAGAIN), look aga=
-in. This
-> > + *   only repeats for as long as VMAs in the range keep changing.
-> > + *
-> > + * - If the VMA cannot be locked because it is write-locked or has too=
- many
-> > + *   readers, we cannot wait for it, so skip it. The end of the VMA is=
- taken
-> > + *   from the VMA tree rather than from the VMA itself, which is not s=
-table
-> > + *   without the lock, and is always above next_addr, so this is guara=
-nteed to
-> > + *   make forward progress.
->
-> Good to make that explicit!
->
-> >   */
-> >  static struct vm_area_struct *
-> >  bpf_iter_task_vma_find_next(struct bpf_iter_task_vma_kern_data *data)
-> >  {
-> >       struct vm_area_struct *vma;
-> > +     struct vma_rcu_iter rvmi;
-> >       struct vma_iterator vmi;
-> > -     unsigned long start, end;
-> >
-> > -retry:
-> > +repeat:
->
-> Nit, but this feels like an unnecessary rename?
+At teardown, veth_napi_del_range() drains the ring once NAPI is gone and
+reports the charges of the drained skbs before it wakes the peer txq.
+Coalescing may hold them back, but only while at most limit are pending,
+so BQL cannot have stopped the txq. They then stay in inflight until a
+later poll applies them. This avoids netdev_tx_reset_queue(), whose
+dql_reset() would race with a producer.
 
-Oh, missed this after refactoring the code several times. Will remove.
+The table compares BQL with the unpatched kernel, with fq_codel and
+threaded NAPI, in a VM on isolated host CPUs at a fixed frequency, over
+10 alternating boots per kernel. iptables rules in the peer's netns slow
+down the consumer, and ping measures the RTT through the same qdisc:
 
->
-> >       rcu_read_lock();
-> > -     vma_iter_init(&vmi, data->mm, data->next_addr);
-> > -     vma =3D vma_next(&vmi);
-> > -     if (!vma) {
-> > -             rcu_read_unlock();
-> > -             return NULL;
-> > -     }
-> > -     start =3D vma->vm_start;
-> > -     end =3D vma->vm_end;
-> > +     vma_rcu_iter_init(&rvmi, data->mm, &vmi, data->next_addr);
-> > +     vma =3D trylock_next_vma(&rvmi, data->next_addr);
-> >       rcu_read_unlock();
-> >
-> > -     vma =3D lock_vma_under_rcu(data->mm, start);
-> > -     if (!vma) {
-> > -             if (end <=3D data->next_addr)
-> > -                     data->next_addr +=3D PAGE_SIZE;
-> > -             else
-> > -                     data->next_addr =3D end;
-> > -             goto retry;
-> > -     }
-> > +     if (IS_ERR(vma)) {
-> > +             /* Skip the VMA if it can't be locked. */
-> > +             if (PTR_ERR(vma) !=3D -EAGAIN)
-> > +                     data->next_addr =3D vma_rcu_iter_last_end(&rvmi);
-> >
-> > -     if (unlikely(vma->vm_end <=3D data->next_addr)) {
-> > -             data->next_addr +=3D PAGE_SIZE;
-> > -             vma_end_read(vma);
-> > -             goto retry;
-> > +             goto repeat;
-> >       }
-> >
-> >       return vma;
-> > @@ -1020,8 +1011,8 @@ __bpf_kfunc struct vm_area_struct *bpf_iter_task_=
-vma_next(struct bpf_iter_task_v
-> >       /*
-> >        * The verifier only trusts vm_mm and vm_file (see
-> >        * BTF_TYPE_SAFE_TRUSTED_OR_NULL in verifier.c). Take a reference
-> > -      * on vm_file; vm_mm is already correct because lock_vma_under_rc=
-u()
-> > -      * verifies vma->vm_mm =3D=3D mm. All other pointers are untruste=
-d by
-> > +      * on vm_file; vm_mm is already correct because taking the VMA re=
-ad
-> > +      * lock verifies vma->vm_mm =3D=3D mm. All other pointers are unt=
-rusted by
-> >        * the verifier and left as-is.
-> >        */
-> >       if (snap->vm_file)
-> > diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> > index 83dda71b59c4..259fa11d96b0 100644
-> > --- a/mm/mmap_lock.c
-> > +++ b/mm/mmap_lock.c
-> > @@ -456,8 +456,34 @@ static bool vma_rcu_iter_may_have_skipped(const st=
-ruct vma_rcu_iter *rvmi,
-> >              !vma_range_is_empty(rvmi->mm, from, to);
-> >  }
-> >
-> > -struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
-> > -                                  unsigned long from_addr)
-> > +/**
-> > + * trylock_next_vma() - Read-lock the next VMA without falling back to
-> > + * the mmap lock.
-> > + * @rvmi: the RCU VMA iterator, see vma_rcu_iter_init()
-> > + * @from_addr: the address to continue from, normally the end of the p=
-reviously
-> > + *             returned VMA
-> > + *
-> > + * Finds the first VMA which ends above @from_addr and read-locks it, =
-confirming
-> > + * that no VMA between @from_addr and the returned one could have been=
- missed
-> > + * due to concurrent modification of the address space.
-> > + *
-> > + * Never sleeps and never takes the mmap lock, so it is usable where
-> > + * lock_next_vma() is not. In exchange the caller has to deal with the
-> > + * cases which that function resolves by taking the mmap lock.
-> > + *
-> > + * Context: The RCU read lock must be held.
-> > + *
-> > + * Return: The read-locked VMA, NULL if there are no more VMAs, or
-> > + *
->
-> Unnecessary blank line? :)
+                                   unpatched           BQL
+                                   RTT avg  RTT p99    RTT avg  RTT p99
+  one 64 byte UDP stream,
+  3500 rules                       13.1 ms  13.4 ms    0.79 ms  1.02 ms
+  pktgen, 1000 rules               3.25 ms  3.69 ms    0.24 ms  0.30 ms
+  pktgen, 100 rules                0.38 ms  0.44 ms    0.19 ms  0.25 ms
+  two UDP streams, 100 rules       0.60 ms  0.69 ms    0.30 ms  0.68 ms
 
-Ack.
+With rules, pktgen loses at most 1.0% packets/s and the two streams at
+most 3.2% throughput. With softirq NAPI the consumer runs on the
+producer's CPU, and BQL lowers the RTT avg at 1000 rules from 6.3 to
+3.6 ms.
 
->
-> > + * ERR_PTR(-EBUSY) if the next VMA is write-locked, or ERR_PTR(-EOVERF=
-LOW) if it
-> > + * has too many readers. The iterator is left at that VMA, so the call=
-er may
-> > + * skip it by continuing from vma_rcu_iter_last_end().
-> > + *
-> > + * ERR_PTR(-EAGAIN) if the address space changed during the lookup in =
-a way
-> > + * which could have made it miss a VMA. The caller should repeat the c=
-all.
-> > + */
->
-> Yeah, again I really don't love ERR_PTR(), it's just begging for people t=
-o screw
-> it up.
->
-> I know lock_next_vma() already does this, and actually I'd love to see an
-> additional patch in the series address this for that too, but can we just=
- have
-> this return an error code, and provide an output parameter?
->
-> Like:
->
->         int lock_next_vma(struct vma_rcu_iter *rvmi, unsigned long from_a=
-ddr,
->                         struct vm_area_struct **vma);
->
->         int trylock_next_vma(struct vma_rcu_iter *rvmi, unsigned long fro=
-m_addr,
->                         struct vm_area_struct **vma);
+Without rules the limit grows beyond the 256 ring entries, so the txq
+is mostly stopped by a full ring rather than by BQL, and the queue does
+not get shorter. pktgen then loses 1.4 +-0.6% packets/s with threaded
+and 1.0 +-0.7% with softirq NAPI (95% confidence intervals), about as
+much as with a limit_min so high that BQL only counts. So this is the
+cost of the accounting. iperf3 throughput with one or two streams drops
+by at most 3.3%, and noqueue, which does not use BQL, changes by up to
+1.7%.
 
-Sure, will change.
+The benchmark and the commands for these runs are at
+https://github.com/simoschip2000/veth-txq-wake-bench/tree/main/veth-bql
 
->
-> > +struct vm_area_struct *trylock_next_vma(struct vma_rcu_iter *rvmi,
-> > +                                     unsigned long from_addr)
-> >  {
-> >       struct mm_struct *mm =3D rvmi->mm;
-> >       struct vma_iterator *vmi =3D rvmi->vmi;
-> > @@ -472,11 +498,11 @@ struct vm_area_struct *lock_next_vma(struct vma_r=
-cu_iter *rvmi,
-> >       }
-> >       vma =3D vma_next(vmi);
-> >       if (!vma) {
-> > -             /* No reason to fallback if nothing left in range. */
-> > +             /* We are done if there is nothing left in the range. */
-> >               if (!vma_rcu_iter_may_have_skipped(rvmi, from_addr, ULONG=
-_MAX))
-> >                       return NULL;
-> >
-> > -             goto fallback;
-> > +             return ERR_PTR(-EAGAIN);
-> >       }
-> >
-> >       vma =3D vma_start_read(mm, vma);
-> > @@ -492,12 +518,14 @@ struct vm_area_struct *lock_next_vma(struct vma_r=
-cu_iter *rvmi,
-> >                       goto retry;
-> >               }
-> >
-> > -             goto fallback;
-> > +             return vma;
-> >       }
-> >
-> >       /* Verify the vma is not behind the last search position. */
-> > -     if (unlikely(from_addr >=3D vma->vm_end))
-> > -             goto fallback;
-> > +     if (unlikely(from_addr >=3D vma->vm_end)) {
-> > +             vma_end_read(vma);
-> > +             return ERR_PTR(-EAGAIN);
-> > +     }
-> >
-> >       /*
-> >        * vma can be ahead of the last search position but we need to ve=
-rify
-> > @@ -506,16 +534,27 @@ struct vm_area_struct *lock_next_vma(struct vma_r=
-cu_iter *rvmi,
-> >        * not be there.
-> >        */
-> >       if (from_addr < vma->vm_start &&
-> > -         vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start =
-- 1))
-> > -             goto fallback;
-> > +         vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start =
-- 1)) {
-> > +             vma_end_read(vma);
-> > +             return ERR_PTR(-EAGAIN);
-> > +     }
-> >
-> >       return vma;
-> > +}
-> > +
-> > +struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
-> > +                                  unsigned long from_addr)
-> > +{
-> > +     struct vma_iterator *vmi =3D rvmi->vmi;
-> > +     struct vm_area_struct *vma;
-> >
-> > -fallback:
-> > +     vma =3D trylock_next_vma(rvmi, from_addr);
-> > +     if (!IS_ERR(vma))
-> > +             return vma;
-> > +
-> > +     /* Wait for the writers to finish by taking the mmap lock. */
-> >       rcu_read_unlock();
-> > -     if (!IS_ERR_OR_NULL(vma))
-> > -             vma_end_read(vma);
-> > -     vma =3D lock_next_vma_under_mmap_lock(mm, vmi, from_addr);
-> > +     vma =3D lock_next_vma_under_mmap_lock(rvmi->mm, vmi, from_addr);
-> >       rcu_read_lock();
-> >       /* Reinitialize the iterator after re-entering rcu read section *=
-/
-> >       vma_iter_set(vmi, IS_ERR_OR_NULL(vma) ? from_addr : vma->vm_end);
-> > --
-> > 2.56.1.987.g2ec0ab4260-goog
-> >
->
-> --
-> Cheers, Lorenzo
+Co-developed-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Co-developed-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
+Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
+---
+ .../ABI/testing/sysfs-class-net-queues        |   4 +-
+ drivers/net/veth.c                            | 104 +++++++++++++++---
+ 2 files changed, 90 insertions(+), 18 deletions(-)
+
+diff --git a/Documentation/ABI/testing/sysfs-class-net-queues b/Documentation/ABI/testing/sysfs-class-net-queues
+index de0732fd9102f..e72f77baa731c 100644
+--- a/Documentation/ABI/testing/sysfs-class-net-queues
++++ b/Documentation/ABI/testing/sysfs-class-net-queues
+@@ -79,7 +79,9 @@ Description:
+ 		on this network device transmit queue. This value is clamped
+ 		to be within the bounds defined by limit_max and limit_min.
+ 		Read-only if the driver supports completion coalescing, see
+-		coal_usecs.
++		coal_usecs. veth counts packets instead of bytes, here and in
++		inflight, limit_max and limit_min, as it takes about the same
++		time per packet regardless of its size.
+ 
+ What:		/sys/class/net/<iface>/queues/tx-<queue>/byte_queue_limits/limit_max
+ Date:		November 2011
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 601019ea1e824..ecbfe6ca8f59d 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -34,9 +34,12 @@
+ #define DRV_VERSION	"1.0"
+ 
+ #define VETH_XDP_FLAG		BIT(0)
++#define VETH_BQL_FLAG		BIT(1)
+ #define VETH_RING_SIZE		256
+ #define VETH_XDP_HEADROOM	(XDP_PACKET_HEADROOM + NET_IP_ALIGN)
+ 
++#define VETH_BQL_COAL_USECS	100
++
+ #define VETH_XDP_TX_BULK_SIZE	16
+ #define VETH_XDP_BATCH		16
+ 
+@@ -286,6 +289,21 @@ static bool veth_is_xdp_frame(void *ptr)
+ 	return (unsigned long)ptr & VETH_XDP_FLAG;
+ }
+ 
++static bool veth_ptr_is_bql(void *ptr)
++{
++	return (unsigned long)ptr & VETH_BQL_FLAG;
++}
++
++static struct sk_buff *veth_ptr_to_skb(void *ptr)
++{
++	return (void *)((unsigned long)ptr & ~VETH_BQL_FLAG);
++}
++
++static void *veth_skb_to_ptr(struct sk_buff *skb, bool bql)
++{
++	return bql ? (void *)((unsigned long)skb | VETH_BQL_FLAG) : skb;
++}
++
+ static struct xdp_frame *veth_ptr_to_xdp(void *ptr)
+ {
+ 	return (void *)((unsigned long)ptr & ~VETH_XDP_FLAG);
+@@ -301,7 +319,21 @@ static void veth_ptr_free(void *ptr)
+ 	if (veth_is_xdp_frame(ptr))
+ 		xdp_return_frame(veth_ptr_to_xdp(ptr));
+ 	else
+-		kfree_skb(ptr);
++		kfree_skb(veth_ptr_to_skb(ptr));
++}
++
++static unsigned int veth_ptr_ring_drain(struct ptr_ring *ring)
++{
++	unsigned int n_bql = 0;
++	void *ptr;
++
++	while ((ptr = ptr_ring_consume(ring))) {
++		if (!veth_is_xdp_frame(ptr) && veth_ptr_is_bql(ptr))
++			n_bql++;
++		veth_ptr_free(ptr);
++	}
++
++	return n_bql;
+ }
+ 
+ static void __veth_xdp_flush(struct veth_rq *rq)
+@@ -322,15 +354,28 @@ static void __veth_xdp_flush(struct veth_rq *rq)
+ 	preempt_enable_nested();
+ }
+ 
+-static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
++static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb, bool do_bql,
++		       struct netdev_queue *txq)
+ {
+ 	struct ptr_ring *ring = &rq->xdp_ring;
+ 	int ret = NET_RX_SUCCESS; /* same as NETDEV_TX_OK */
+ 
+ 	spin_lock(&ring->producer_lock);
+-	if (__ptr_ring_produce(ring, skb))
+-		ret = NETDEV_TX_BUSY; /* signal qdisc layer */
+-	else if (__ptr_ring_check_produce(ring) == -ENOSPC)
++	if (__ptr_ring_check_produce(ring)) {
++		spin_unlock(&ring->producer_lock);
++		return NETDEV_TX_BUSY; /* signal qdisc layer */
++	}
++
++	if (do_bql)
++		netdev_tx_sent_queue(txq, 1); /* one unit per packet */
++
++	/* __ptr_ring_produce() cannot fail here, as the slot was checked
++	 * above under the lock. Its smp_wmb() orders the BQL charge ahead of
++	 * the entry, so the peer NAPI cannot see the skb without its charge.
++	 * Pairs with the smp_rmb() in __dql_completed_batched().
++	 */
++	__ptr_ring_produce(ring, veth_skb_to_ptr(skb, do_bql));
++	if (__ptr_ring_check_produce(ring) == -ENOSPC)
+ 		ret = VETH_RING_FULL;
+ 	spin_unlock(&ring->producer_lock);
+ 
+@@ -338,10 +383,11 @@ static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
+ }
+ 
+ static int veth_forward_skb(struct net_device *dev, struct sk_buff *skb,
+-			    struct veth_rq *rq, bool xdp)
++			    struct veth_rq *rq, bool xdp, bool do_bql,
++			    struct netdev_queue *txq)
+ {
+ 	return __dev_forward_skb(dev, skb) ?: xdp ?
+-		veth_xdp_rx(rq, skb) :
++		veth_xdp_rx(rq, skb, do_bql, txq) :
+ 		__netif_rx(skb);
+ }
+ 
+@@ -367,11 +413,12 @@ static bool veth_skb_is_eligible_for_gro(const struct net_device *dev,
+ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ {
+ 	struct veth_priv *rcv_priv, *priv = netdev_priv(dev);
++	struct netdev_queue *txq = NULL;
+ 	struct veth_rq *rq = NULL;
+-	struct netdev_queue *txq;
+ 	struct net_device *rcv;
+ 	int length = skb->len;
+ 	bool use_napi = false;
++	bool do_bql = false;
+ 	int ret, rxq;
+ 
+ 	rcu_read_lock();
+@@ -396,10 +443,15 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 	skb_tx_timestamp(skb);
+ 
++	if (rxq < dev->real_num_tx_queues) {
++		txq = netdev_get_tx_queue(dev, rxq);
++		do_bql = use_napi && !qdisc_txq_has_no_queue(txq);
++	}
++
+ 	/* tx queue index of this device, meaningless as rx queue of the peer */
+ 	skb_set_queue_mapping(skb, 0);
+ 
+-	ret = veth_forward_skb(rcv, skb, rq, use_napi);
++	ret = veth_forward_skb(rcv, skb, rq, use_napi, do_bql, txq);
+ 	switch (ret) {
+ 	case NET_RX_SUCCESS: /* same as NETDEV_TX_OK */
+ 		if (!use_napi)
+@@ -408,8 +460,7 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 			__veth_xdp_flush(rq);
+ 		break;
+ 	case VETH_RING_FULL:
+-		txq = netdev_get_tx_queue(dev, rxq);
+-		if (!qdisc_txq_has_no_queue(txq))
++		if (txq && !qdisc_txq_has_no_queue(txq))
+ 			netif_tx_stop_queue(txq);
+ 		__veth_xdp_flush(rq);
+ 		ret = NETDEV_TX_OK;
+@@ -418,9 +469,7 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		/* If a qdisc is attached to our virtual device, returning
+ 		 * NETDEV_TX_BUSY is allowed.
+ 		 */
+-		txq = netdev_get_tx_queue(dev, rxq);
+-
+-		if (qdisc_txq_has_no_queue(txq)) {
++		if (!txq || qdisc_txq_has_no_queue(txq)) {
+ 			dev_kfree_skb_any(skb);
+ 			goto drop;
+ 		}
+@@ -974,9 +1023,14 @@ static int veth_xdp_rcv(struct veth_rq *rq, int budget,
+ 			}
+ 		} else {
+ 			/* ndo_start_xmit */
+-			struct sk_buff *skb = ptr;
++			struct sk_buff *skb = veth_ptr_to_skb(ptr);
++			bool bql_charged = veth_ptr_is_bql(ptr);
+ 
+ 			stats->xdp_bytes += skb->len;
++			if (peer_txq && bql_charged)
++				netdev_tx_completed_queue_batched(peer_txq,
++								  1, 1);
++
+ 			skb = veth_xdp_rcv_skb(rq, skb, bq, stats);
+ 			if (skb) {
+ 				if (skb_shared(skb) || skb_unclone(skb, GFP_ATOMIC))
+@@ -1153,13 +1207,24 @@ static void veth_napi_del_range(struct net_device *dev, int start, int end)
+ 
+ 	for (i = start; i < end; i++) {
+ 		struct veth_rq *rq = &priv->rq[i];
++		struct netdev_queue *txq;
++		unsigned int n_bql;
+ 
+ 		rq->rx_notify_masked = false;
++
++		/* Drain leftover frames, counting the BQL-charged skbs */
++		n_bql = veth_ptr_ring_drain(&rq->xdp_ring);
+ 		ptr_ring_cleanup(&rq->xdp_ring, veth_ptr_free);
+ 
++		if (!peer || i >= peer->num_tx_queues)
++			continue;
++
++		txq = netdev_get_tx_queue(peer, i);
++		if (n_bql)
++			netdev_tx_completed_queue_batched(txq, n_bql, n_bql);
++
+ 		/* veth_poll() can no longer wake a txq stopped on a full ring */
+-		if (peer && i < peer->num_tx_queues)
+-			netif_wake_subqueue(peer, i);
++		netif_wake_subqueue(peer, i);
+ 	}
+ 
+ 	for (i = start; i < end; i++) {
+@@ -1769,6 +1834,7 @@ static void veth_setup(struct net_device *dev)
+ 	dev->priv_flags |= IFF_PHONY_HEADROOM;
+ 	dev->priv_flags |= IFF_DISABLE_NETPOLL;
+ 	dev->lltx = true;
++	dev->bql = true;
+ 
+ 	dev->netdev_ops = &veth_netdev_ops;
+ 	dev->xdp_metadata_ops = &veth_xdp_metadata_ops;
+@@ -1890,6 +1956,8 @@ static int veth_newlink(struct net_device *dev,
+ 	if (err)
+ 		goto err_register_peer;
+ 
++	netif_set_bql_coalesce_usecs(peer, VETH_BQL_COAL_USECS);
++
+ 	err = register_netdevice(peer);
+ 	if (err < 0)
+ 		goto err_register_peer;
+@@ -1923,6 +1991,8 @@ static int veth_newlink(struct net_device *dev,
+ 	if (err)
+ 		goto err_register_dev;
+ 
++	netif_set_bql_coalesce_usecs(dev, VETH_BQL_COAL_USECS);
++
+ 	err = register_netdevice(dev);
+ 	if (err < 0)
+ 		goto err_register_dev;
+-- 
+2.43.0
+
