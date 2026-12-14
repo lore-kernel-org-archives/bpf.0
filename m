@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264916;
-	b=JwUbVOiqOAHDDPBrAXVuNriyXH6+uA8z5/Ou/1+AN3smQTeL9y3DxmzDkvKNslxdzGE7
-	 G5e7VEdU1yZ9gHrSEmTqF3hJ+H53WVG3z+xI/ZLTP8Wlw5LWOwAZdjVDxx7j5nPpbGz0k
-	 2pwuBuzMj7YYSrY5wJfaU4QND3WQ5IuuWIvDQ7QmsFQnbR8Frqb8ALFkHl7cEpXqSNeHQ
-	 X8S9SZWpMPtaM7VRM6oiKyY0ccgRtsNiINvq7YfUQsAFcANUDNgUqL/fBC1uyxQQq8kAN
-	 W5LPeULK7yuKJ3M5ipXd0BsKGnFzgq++qUTaSLvIoryw1rdaC4mPIJ04X43fABBeTwg==
+	t=1797264922;
+	b=3RpOHgul8H3nKi0XdirAUusN5pnKWpcHSxmPWDH7I4WG9V5LZjJxq33TbeRndtQVexU8
+	 n3IzHBAUB9NWExyc3Och82YVSb2UKk0wl9iIbX8HorikHGATq2YTjyEsPupZMGMSqNBKT
+	 h5WSZ9/5UjZcV0Cpv6i43y+ZyLC87GqSqTqaW1HU5IDZbCY3oyfXhZwPaKjaYjmppNNVm
+	 GGj35ZO/UFs3UbwYdFKhMxNhSJHCgyQW/Ud1W/+VSsbRdZO/xCPLrZBA5RsCytlc9acaS
+	 e8iHqtf2V1Rapcs+ISZLMSBjtnI8dFvda+F6NamPgjRaD5V5hZBorg3KBnWNIb0CWFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264922;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
-	b=LTcBl/81RoFw289HqYqvD7F2uKMZRfQSTUXrC4ojtwOUGX2eHuRYKiNlrNDoOZ8/oBrY
-	 uK5HfvtSXQTF3ODFTslxmO6mbETrSbkZIQEf0qJcXf38EFXpgOKIV1jLgNbYAFsKiyXEZ
-	 ecXQqzrnTvkQ26YJ+iilDeYaJmuFfPVVEbzT3fltTVaD11Apm5KhzmbZPy1swcEli7IMG
-	 tiOF387Y6qDQ1gXsbruSVw8K363PF5ZAFIyBP0lJHzBZLYflexS4cbKVgTaaA7Jd6Jorr
-	 zm7/OgfB43fD5qFwHDZiuKww5LCk9KIqOdmogNGo1X0xPxGdWBj2se4J1QXG27BFe7w==
+	bh=uBKlpMpN0SXE8tvBfa58+O/RsS49o3tfDiwA7WCICZ4=;
+	b=zCowc7xKYF/BMISvME0R8vA29M+o0e7XUq8IC/hyfE+tgglqMYcTSxJ5hE2aCDOFMFIz
+	 gUe9jwcqaaP6Oe/n7VZ8wNS0QC1AAamqnzaN7KjQO4pweU2ET+DcutudPoYsQ2nMwst/7
+	 JLkUzh83y2yihHB01Vnmg2w5jJDSCRywb3gj1cjxa8RpKl2V0YZg5vDAJqPH6fH6t+va/
+	 tQos9ws3kRDo/FWnf5VqR2GpLl3FvsLFs9IGTuix4xHo4GWRFMRA8RdtW6W88htWnlzuc
+	 jOXG/6Z+TGyZuHe4aKmdPi7JG26CMqg25DYYVfXhSE3ev50V9+3UN/apYS2fdllSx1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNvybTrA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1LTahgF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86A2606A32C;
-	Mon, 14 Dec 2026 16:15:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8197606A68E;
+	Mon, 14 Dec 2026 16:15:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNvybTrA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28BF21F00936;
-	Mon, 14 Dec 2026 16:15:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1LTahgF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3405D1F01564;
+	Mon, 14 Dec 2026 16:15:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264916;
-	bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
+	s=k20260515; t=1797264922;
+	bh=uBKlpMpN0SXE8tvBfa58+O/RsS49o3tfDiwA7WCICZ4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gNvybTrAX01Ju9kPxZMwoA/DV+DrGM+bp2vgSn8xC8O0fJkXetOmI55YLPrwzuU9C
-	 UStqzh/IN8V5/ykE5MZROFJACnADkPDRG9TmM1aOvyrDcz/4FBKI6L4SU+zd8zThFd
-	 uS4YUb2GX8F5vtdnacnJYx0KJks4xLRUdptmhR809Ln2dd71iwyu+7ImxPkG/qrl0X
-	 i+HCjR3rvNDWo1Tw2VHeHOoTAi62r0HZbvMLClCWL+MFXgOrKsIWq4/ktKmzsPSRrD
-	 8xThKcpCo+uYhIeYlA6Ye/ji+ohapsqvAJ2ZaOvjVDu8C8cuf6VFX9/XbVE8UlcTYl
-	 /954Dt45OXnbA==
-Subject:
- Re: [PATCH net v8 1/6] igb: don't wait for RTNL when runtime suspending
+	b=K1LTahgFtLtUifWCwcih7akZKvUoJbd3QJ35OpOxMbdhNihAcEvb1bzklxcnof7Au
+	 Pm2A/lUCl0B0ou5eNESBDMmItbxCFwPjib6K4ilE6jZsVEKSKf0rSEQ5FCGuu3GdqX
+	 iN+ACQMjwtWUgjmvpu5A9DenRuvvjiNXK0ibVvbSGphCtY+HPNXwFOha7l3xX+BDug
+	 2BOybn7xHyC9QM4b5q8EvdSkBnmlRkxHJdjv2zwc/em+eGtDNKbk3z9irkCjzELXW9
+	 2NxCnsG5APyMvEz4CwvZkkHKoeNQ3mvz5GwXHL6Nn4SC0bzcfXKhnIj9wzdAtD4qBh
+	 fWTFdYcR1Ap+A==
+Subject: Re: [PATCH net v8 4/6] igb: keep the stack's Rx queues that still
+ have an XSK pool
 From: netdev-bot+sashiko@kernel.org
 To: antonio@mandelbit.com
 Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
@@ -53,10 +53,10 @@ Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
  joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
  netdev@vger.kernel.org, linux-pm@vger.kernel.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 16:15:14 +0000
-Message-ID: <179726491466.3136.1758559415457845252@kernel.org>
-In-Reply-To: <20261210153450.1913294-2-antonio@mandelbit.com>
-References: <20261210153450.1913294-2-antonio@mandelbit.com>
+Date: Mon, 14 Dec 2026 16:15:20 +0000
+Message-ID: <179726492077.3136.16885153671533017453@kernel.org>
+In-Reply-To: <20261210153450.1913294-5-antonio@mandelbit.com>
+References: <20261210153450.1913294-5-antonio@mandelbit.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,126 +76,150 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] igb: igb_rpm_retry_task() can wake an already runtime-suspended
-  device
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but igc (the
-  driver derived from igb) has the same runtime-suspend/RTNL ABBA…
+- [Low] The comment rewritten in __igb_open()
+  (drivers/net/ethernet/intel/igb/igb_main.c) says the stack is told the…
+- [Low] (Baseline: not confirmed as a bug.) The concern is that this
+  patch only works on top of commit "igb: don't touch rings that don't…
+- [Low] igb: igb_set_real_num_queues() reaches into internal
+  pool->umem->zc
 
 --
 
-igb: don't wait for RTNL when runtime suspending
+igb: keep the stack's Rx queues that still have an XSK pool
 
-When runtime suspending, __igb_shutdown() now uses rtnl_trylock() instead
-of rtnl_lock(). If RTNL is already held, it returns -EBUSY and schedules
-a work item that resumes and releases the device so a new suspend is
-attempted. This avoids a deadlock between an RTNL holder waiting for an
-in-progress suspend and the suspend waiting for RTNL.
+This patch adds igb_set_real_num_queues(). When igb lowers its own queue
+counts, it keeps netdev->real_num_rx_queues up to the highest queue that
+still has a zero-copy XSK pool. That way xsk_get_pool_from_qid() can
+still find the pool and disable it, which avoids the "Failed to disable
+zero-copy!" warning and the leaked DMA mappings.
+
+Closes: https://lore.kernel.org/netdev/xupy6jbpnziq2qji54zjbvm7neggrwkxg3sfrhlolmrd6ysifl@zptk6ynkbu5f/
 
 > diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 131df3e09ba14..2fb9615d3bab3 100644
+> index 739926cf4847d..6800aea1a9beb 100644
 > --- a/drivers/net/ethernet/intel/igb/igb_main.c
 > +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-
-[ ... ]
-
-> @@ -9500,7 +9503,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
->  	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
->  	bool wake;
+> @@ -4128,6 +4128,29 @@ static int igb_sw_init(struct igb_adapter *adapter)
+>  	return 0;
+>  }
 >  
-> -	rtnl_lock();
-> +	/* The PM core marks the device as suspending before a runtime
-> +	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
-> +	 * waits for the suspend to end: waiting for RTNL here would deadlock.
-> +	 * Only try to take it: -EBUSY keeps the device active, and
-> +	 * igb_rpm_retry_task() schedules a new suspend.
-> +	 */
-> +	if (!runtime) {
-> +		rtnl_lock();
-> +	} else if (!rtnl_trylock()) {
-> +		schedule_work(&adapter->rpm_retry_task);
-> +		return -EBUSY;
+> +/* ethtool refuses to remove a queue that still has an XSK pool. igb can't
+> + * refuse when it lowers its queue counts by itself, so keep the stack's Rx
+> + * queue instead, or a zero-copy pool couldn't be disabled anymore: lower the
+> + * count once it's gone, at the next open.
+> + */
+> +static int igb_set_real_num_queues(struct igb_adapter *adapter)
+> +{
+> +	struct net_device *netdev = adapter->netdev;
+> +	unsigned int rxq = adapter->num_rx_queues;
+> +	struct xsk_buff_pool *pool;
+> +	unsigned int i;
+> +
+> +	for (i = netdev->real_num_rx_queues; i > rxq; i--) {
+> +		pool = xsk_get_pool_from_qid(netdev, i - 1);
+> +		if (pool && pool->umem->zc) {
+> +			rxq = i;
+> +			break;
+> +		}
 > +	}
+> +
+> +	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
+> +}
 
 [Severity: Low]
-Can igb_rpm_retry_task() end up waking a device that has already been
-runtime suspended again?
+This isn't a bug, but igb_set_real_num_queues() tells zero-copy pools
+apart from copy-mode ones by reading pool->umem->zc. struct xdp_umem is
+defined in include/net/xdp_sock.h with the AF_XDP internals. As far as
+I can see, no other driver under drivers/net/ dereferences umem->zc
+directly.
 
-When rtnl_trylock() fails, __igb_shutdown() queues rpm_retry_task with
-schedule_work() and returns -EBUSY, and rpm_suspend() puts the device
-back to RPM_ACTIVE. If the RTNL holder is one of the paths that took a
-runtime PM reference (ethtool, igb_open(), igb_close()), its
-pm_runtime_put() runs igb_runtime_idle(). That arms a new suspend
-via pm_schedule_suspend() 5 seconds later. The new suspend runs from
-pm_wq, independently of the system workqueue the retry was queued on.
+igb already makes this distinction elsewhere. igb_xsk_pool() in
+igb_xsk.c treats a pool as zero-copy only when it has a device:
 
-If the retry work is delayed past that point, the second suspend can
-already be in RPM_SUSPENDING or RPM_SUSPENDED by the time
-igb_rpm_retry_task() runs. pm_runtime_get_sync() then waits for the
-suspend to complete and calls igb_runtime_resume() ->
-__igb_resume(dev, true). That brings the PCI device back to D0,
-reallocates the interrupt scheme and rings and resets the hardware,
-only for pm_runtime_put() to schedule yet another suspend. The resume
-also runs without RTNL, so it reopens the existing RTNL-less
-__igb_resume() window for no reason.
+    return (pool && pool->dev) ? pool : NULL;
 
-The timing is unlikely, and the end result is only a spurious
-wake/suspend cycle. Still, the retry seems to only need to kick the
-idle check while the device is still active. Would something like
-pm_runtime_barrier() followed by pm_request_idle() work here?
-pm_request_idle() only queues an idle request when the device is
-RPM_ACTIVE, so it would never resume an already suspended device.
+pool->dev is set only after the driver DMA maps the pool through
+xsk_pool_dma_map(), and xsk_pool_dma_unmap() clears it again. A
+copy-mode pool is never mapped, so pool->dev stays NULL. The map, the
+unmap and igb_set_real_num_queues() all run under RTNL, so pool->dev
+can't change while the loop looks at it.
 
-[Severity: High]
-This isn't a bug introduced by this patch, but does igc have the same
-runtime suspend vs RTNL deadlock? Nothing in this series touches
-drivers/net/ethernet/intel/igc/.
+With the umem->zc test, igb now has two different zero-copy checks.
+That ties the driver to an AF_XDP core internal field, and the two
+checks could drift apart later.
 
-igc_runtime_suspend() calls __igc_shutdown(pdev, NULL, 1), which takes
-RTNL unconditionally while the PM core has the device marked
-RPM_SUSPENDING:
+Could this use the same pool->dev test as igb_xsk_pool(), so the driver
+stays on fields it already relies on? Or is there a case I'm missing
+where umem->zc and pool->dev disagree for a queue kept here?
 
-drivers/net/ethernet/intel/igc/igc_main.c:__igc_shutdown() {
-    ...
-	rtnl_lock();
-	netif_device_detach(netdev);
-    ...
-}
+[Severity: Low]
+This isn't a bug in the series as posted, but should the commit message
+name its prerequisite?
 
-Meanwhile, RTNL holders can resume the device synchronously. One example
-is dev_ethtool()->__dev_ethtool():
+With this helper, real_num_rx_queues can stay above
+adapter->num_rx_queues. xsk_get_pool_from_qid() then returns a pool for
+a queue that has no ring. igb_reset_q_vector() has already cleared that
+queue's ring slot:
 
-	if (dev->dev.parent)
-		pm_runtime_get_sync(dev->dev.parent);
+    adapter->rx_ring[q_vector->rx.ring->queue_index] = NULL;
 
-Another is __igc_open() with resuming == false:
+This only works because of the earlier commit "igb: don't touch rings
+that don't exist when disabling an XSK pool". That commit added a gate
+in igb_xsk_pool_disable():
 
-	if (!resuming)
-		pm_runtime_get_sync(&pdev->dev);
+    if_running = netif_running(adapter->netdev) &&
+                 igb_xdp_is_enabled(adapter) &&
+                 qid < adapter->num_rx_queues;
 
-__igc_close() does the same when suspending is false, and
-ethnl_ops_begin() follows the same pattern for ethtool netlink.
+Without it, igb_xsk_pool_disable()->igb_txrx_ring_disable() would
+dereference the NULL adapter->tx_ring[qid] and adapter->rx_ring[qid].
+Closing a zero-copy socket on a kept queue would then oops instead of
+warning.
 
-Because the status is RPM_SUSPENDING, rpm_resume() waits for the suspend
-to finish, and igc_runtime_suspend() waits for RTNL. Wouldn't both
-threads hang with RTNL held, as in igb before this patch?
+Both patches have the same Fixes: and Cc: stable # 6.14+ tags. This
+patch also depends on "igb: fix RTNL assertions when resuming from
+runtime suspend" for igb_rtnl_resume_task() and the rtnl_held branch.
+So a clean backport without the prerequisite is unlikely.
 
-The suspend is scheduled via pm_schedule_suspend() from
-igc_runtime_idle() and from the watchdog when the link is down and
-runtime PM is enabled. Local users can issue the ethtool queries.
+Would it still help backporters to say explicitly that this patch
+depends on the XSK ring commit?
 
-igc already has the matching resume-side handling, since __igc_resume()
-only takes RTNL when !rpm. That suggests igc shares this history with igb.
-
-Should igc get the same rtnl_trylock() handling? If not, could the commit
-message say whether igc is affected?
-
->  	netif_device_detach(netdev);
->  
->  	if (netif_running(netdev))
+>  static void igb_link_queue_napis(struct igb_adapter *adapter)
+>  {
+>  	int i;
 
 [ ... ]
+
+> @@ -4219,12 +4240,12 @@ static int __igb_open(struct net_device *netdev, bool resuming,
+>  	if (err)
+>  		goto err_req_irq;
+>  
+> -	/* Notify the stack of the actual queue counts. This needs RTNL: on
+> -	 * runtime resume igb_rtnl_resume_task() does it.
+> +	/* Notify the stack of the queue counts, keeping Rx queues that still
+> +	 * have an XSK pool. This needs RTNL: on runtime resume
+> +	 * igb_rtnl_resume_task() does it.
+>  	 */
+
+[Severity: Low]
+This isn't a bug, but this comment says Rx queues that still have any
+XSK pool are kept. igb_set_real_num_queues() only keeps a queue when the
+pool is zero-copy:
+
+    if (pool && pool->umem->zc) {
+
+Copy-mode pools are also returned by xsk_get_pool_from_qid(), but the
+loop skips them. The helper's own block comment does say "zero-copy".
+
+Could this comment say "zero-copy XSK pool" so the two comments agree?
+
+>  	if (rtnl_held) {
+> -		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
+> -						adapter->num_rx_queues);
+> +		err = igb_set_real_num_queues(adapter);
+>  		if (err)
+>  			goto err_set_queues;
+>  	}
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210153450.1913294-1-antonio%40mandelbit.com
