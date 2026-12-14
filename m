@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264921;
-	b=pcDWhvcMoDhU/Oer73Tyb1Jd48YhnDrTptcO7v9CmNNqq+oYC3oPcpIjSEtY0RqM7fkm
-	 oDE1qpgG9oAFc0WqZUY5+A0T7g1Hr5tqxZWrCy25njTfj1eqYl6rG5X/mlw2ehHboig0o
-	 dFCzg+sKzh2WsgJWWfB9xJ5oeVdCbbcl0g31FkybYplszszuCs0qHra+vlUZOhbk0Ldkg
-	 yl70SNRyvUEQ8vAnihGddjkJgKgX97dzIKSc58cZGF5mbGm55aBuVGCLV3oxO3VpTPZeZ
-	 N4nW+ETEFLAjhMMPpt8g8X/nZV6Er7VIB1fZLwzY8BwhZvC3fh/VmIv8HeJc3FtVthg==
+	t=1797264927;
+	b=0SpG3KB9vT+RUjUvgemLQLigM/LwsmHLvQ7lNbWYymsHu00ZWxCtDo8jVPWgZzDtYrW1
+	 eB8tI4M8fHX7oRSHCQXkL2x9GoNOdN6mP/ZThI3RzY0JPqVz52i5kL6U4aaw47SBdNHu7
+	 oYXp6Q/GVoUvebvGqw6XDf/5N2OIiMlVvM3TyvBtIzKNBFw6dBuY/nKbh8q7v8yGsm7Pt
+	 e0xhmcx7YzmCj0TCsYlohUx4JPFWu/PCah7JWvgS/EhmtEG9/6FxSpPQCazI6mqqlKqbc
+	 XhOIERw4pbIUQ35Uzdq4u3kN3wrJeDum9+TzY4UYwaFYhTXPT2WHFP7OlFl43sd8Fhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264927;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2nJon5Yxw8Vyfp7Ne9ldhGPJA38pEqIerZbx9W6KoJk=;
-	b=dFGvbXNFLCX8xFNJsG4DsovvsiK1oz+dOJbbTodawJpw5qm0aTk0MsU+oiXGOQFVnChC
-	 FgQThZX72N/EISt2V3ZI4lT8QEdTJ3qQp9UW7gAUyCBLoYlLZga+yax6eMxsXtyAKTmee
-	 bZpvFpnJzFtZErhcMzt/+M6+IC3xiUlZSC8c4G1m5e69NjMFcoityaSfhmP1uq1+WVEbZ
-	 LsphotSdrdgvJbAAQVEjLZ34fgSJ5o7zrUeiA8Ppb+TiNdUdMcLtOQrSmWoL7eQmJu13X
-	 j09rNG7s1u9iyu3iPQK7j36pJvJKltaGVEAWWmURnZo5Z/KVvrXc8WOswcQ4JFrkqeA==
+	bh=9MOt7twsElrgEeySyaxgTb7qvOGlqRuiRptDN+7eqBM=;
+	b=ovt9fqd0tPY8phOVeNZcxusroAIxmEq7ObxE/1SGL5oZRS79ZPKp7XCqCpR1VU7tAJ0H
+	 Sv/ku2DE7omP5dF5attkMuXe3wPUy93DOUnl87IwQ2QI8LG1+dLsvWvBj+ZKXlydMZcYP
+	 SEwJTT9ZNRG5CYe+5SgszVFzA3NTeSMIElm9lVhwq8tPMwzC69I7lZK/mZEf2yBvulvTP
+	 cjkZdmvJAEqMUNPX3szC0BzlXxTV01JDU8IZIsvJfMi7tejc4CCnsfVVyz7lHE4U6lR9X
+	 QuHtzZIh5skSunjSiMKQan2lPe1+Ze+j/bBK6w1kPpGeZ7R4NlY6CsgqIvrz3/kUcPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kwy9AM/1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkkOwvG+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7C5606A33F;
-	Mon, 14 Dec 2026 16:15:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39110606A327;
+	Mon, 14 Dec 2026 16:15:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwy9AM/1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40A971F00936;
-	Mon, 14 Dec 2026 16:15:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkkOwvG+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 564511F01568;
+	Mon, 14 Dec 2026 16:15:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264920;
-	bh=2nJon5Yxw8Vyfp7Ne9ldhGPJA38pEqIerZbx9W6KoJk=;
+	s=k20260515; t=1797264926;
+	bh=9MOt7twsElrgEeySyaxgTb7qvOGlqRuiRptDN+7eqBM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kwy9AM/1ylYWHPiwMLLdUcDYHwOVJMaTVk+dgIrsaGL+yr7OZkBNuWMjdmv+vKSX5
-	 KeQ3T3NoOop9OH7Qk2wG15eDtS1iQlB/7d3TtPi5ZjWM3+cCPfnDtnBSlesJgZN35w
-	 pr4+zq85yHtgw7h2FbvOtkUfBHH7Ne+Y2bSRqDANxc7fQLsGbjpCYvl9uY5vGEv3ww
-	 /XCI/0NGm/PshzPaf/oPap/g8KtvTcsGbx9CqnslL91nSpWg5wDfLmifOUP/QI/ox6
-	 LlN9PfKpfxr3D4+dqe5RlBtJvFQlkaBg5NMdJuvwjo444r4IaEWYJdTfKI775KsMRp
-	 WV3cogHqBayFg==
-Subject: Re: [PATCH net v8 3/6] igb: fix RTNL assertions when resuming from
- runtime suspend
+	b=dkkOwvG+ttMd6fvciJlKZIu55cl2RMu/CDBchsFZfel30GVnxRbju0PvDp3dnvuwV
+	 U8EbIEb575pjE2/Dv9KCxbMY3hK/Yp/L6bPzg0LqN5xFLtSrBEKagFeB+CA+AhQ0wq
+	 ePiVZJqeP3PkhjRM36fSLGQ+r2uRQJmMu6jCKke7SiLaMie67SgLFKM1Qyyd8f0zhF
+	 NXGhG9OK/8AtFqGBxGG7FBKq7rCeMaD/OZoOk3E7XDcUrKJXIxr8Y1+cOV5o0qln2b
+	 b6trWSejF5x8ONMS56haQbn/BrtD6pYkfISvFS7eAz9Egti1H0LuGR4KaoS+XuJ8w2
+	 /gDoTmWkQ4lHg==
+Subject:
+ Re: [PATCH net v8 6/6] igb: only allow runtime PM if the device can wake up
 From: netdev-bot+sashiko@kernel.org
 To: antonio@mandelbit.com
 Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
@@ -53,11 +53,11 @@ Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
  joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
  netdev@vger.kernel.org, linux-pm@vger.kernel.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 16:15:18 +0000
-Message-ID: <179726491883.3136.7682180599729390562@kernel.org>
-In-Reply-To: <20261210153450.1913294-4-antonio@mandelbit.com>
-References: <20261210153450.1913294-4-antonio@mandelbit.com>
-X-sashiko-severity: Medium
+Date: Mon, 14 Dec 2026 16:15:24 +0000
+Message-ID: <179726492490.3136.13972234952777317949@kernel.org>
+In-Reply-To: <20261210153450.1913294-7-antonio@mandelbit.com>
+References: <20261210153450.1913294-7-antonio@mandelbit.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -70,185 +70,88 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] igb_rtnl_resume_task() is the only place that sets the stack's
-  real queue counts after a runtime resume.
-- [Medium] igb: runtime resume still triggers ASSERT_RTNL() in
-  igb_write_rss_key()
-- [Low] On runtime resume, __igb_open(netdev, true, false) now brings the
-  hardware fully up for the new adapter->num_rx_queues/num_tx_queues.
+- [Low] The comment this patch edited in __igb_shutdown()
+  (drivers/net/ethernet/intel/igb/igb_main.c) says that…
 
 --
 
-igb: fix RTNL assertions when resuming from runtime suspend
+igb: only allow runtime PM if the device can wake up
 
-On runtime resume, RTNL isn't held. This patch moves the real queue count
-update and the NAPI queue linking out of __igb_open() into a new work
-item, igb_rtnl_resume_task(). It also makes igb_xmit_frame() drop packets
-whose queue_mapping is beyond adapter->num_tx_queues, instead of folding
-them onto a ring with a modulo.
+This patch adds igb_schedule_runtime_suspend(), which schedules a runtime
+suspend only when pci_dev_run_wake() is true. The watchdog task and
+igb_runtime_idle() now call it. Devices that can't signal a wake-up from
+D3 therefore stay active and still notice the link coming back.
+
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
 
 > diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 2fb9615d3bab3..739926cf4847d 100644
+> index 2907a78b97c9b..8bd2f504be38d 100644
 > --- a/drivers/net/ethernet/intel/igb/igb_main.c
 > +++ b/drivers/net/ethernet/intel/igb/igb_main.c
 
 [ ... ]
 
-> @@ -4125,10 +4128,44 @@ static int igb_sw_init(struct igb_adapter *adapter)
-
-[ ... ]
-
-> +static void igb_rtnl_resume_task(struct work_struct *work)
-> +{
-> +	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
-> +						   rtnl_resume_task);
-> +
-> +	rtnl_lock();
-> +	pm_runtime_get_sync(&adapter->pdev->dev);
-> +	if (!test_bit(__IGB_DOWN, &adapter->state) &&
-> +	    netif_running(adapter->netdev)) {
-
-[Severity: Medium]
-Can the queue count update be lost if __IGB_DOWN is set when this work
-runs?
-
-After a runtime resume, this work item is now the only place that updates
-real_num_tx_queues and real_num_rx_queues. Nothing schedules it again if
-this check fails.
-
-The PCI error recovery path sets __IGB_DOWN and releases RTNL while the bit
-is still set:
-
-igb_io_error_detected()
-    rtnl_lock();
-    if (netif_running(netdev))
-        igb_down(adapter);
-    rtnl_unlock();
-
-Consider this sequence:
-
-- A runtime resume falls back from MSI-X to MSI. adapter->num_tx_queues
-  goes from N to 1, dev->real_num_tx_queues stays N, and __igb_resume()
-  schedules rtnl_resume_task.
-- An AER error arrives, and igb_io_error_detected() runs igb_down() before
-  the work gets RTNL.
-- The work takes RTNL. pm_runtime_get_sync() returns at once because the
-  device is RPM_ACTIVE. The work sees __IGB_DOWN and returns without
-  calling netif_set_real_num_queues().
-- igb_io_resume() brings the device back with igb_up(), which starts all
-  tx queues but doesn't update the real queue counts.
-
-After that, wouldn't the new check in igb_xmit_frame() drop every packet
-the stack hashes onto queues 1..N-1?
-
-    if (unlikely(skb->queue_mapping >= adapter->num_tx_queues)) {
-        dev_kfree_skb_any(skb);
-        dev_core_stats_tx_dropped_inc(netdev);
-        return NETDEV_TX_OK;
-    }
-
-Before this patch, __igb_open() set the counts directly on runtime resume.
-igb_tx_queue_mapping() also folded out of range indexes with a modulo.
-
-With the link up, igb_runtime_idle() won't suspend the device again. The
-drops would then last until the interface is closed and reopened.
-
-> +		if (netif_set_real_num_queues(adapter->netdev,
-> +					      adapter->num_tx_queues,
-> +					      adapter->num_rx_queues))
-> +			netdev_err(adapter->netdev,
-> +				   "error setting real queue count\n");
-> +		igb_link_queue_napis(adapter);
+> @@ -9612,7 +9620,7 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+>  	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
+>  	 * waits for the suspend to end: waiting for RTNL here would deadlock.
+>  	 * Only try to take it: -EBUSY keeps the device active, and
+> -	 * igb_rpm_retry_task() schedules a new suspend.
+> +	 * igb_rpm_retry_task() schedules a new suspend if it can still wake up.
 
 [Severity: Low]
-What state is the device left in if this netif_set_real_num_queues() call
-fails?
+This isn't a bug, but the comment gives only one of the two conditions
+for rescheduling the suspend. Should it also mention the link state?
 
-On runtime resume, __igb_open(netdev, true, false) has already programmed
-RSS/MRQC and the rings through igb_configure(). That setup uses the new
-adapter->num_rx_queues and num_tx_queues. Here the failure is only logged,
-the NAPIs are linked anyway, and nothing retries the update.
+igb_rpm_retry_task() doesn't schedule anything itself. It calls
+pm_runtime_get_sync() and pm_runtime_put(), and the put runs
+igb_runtime_idle(), which only reschedules when the link is down:
 
-netif_set_real_num_queues() can only fail when the counts go up. That
-happens, for example, when an earlier open or resume fell back to MSI with
-1 queue and this runtime resume gets MSI-X with N queues. Creating the new
-queue kobjects can then return -ENOMEM.
+igb_runtime_idle() {
+    ...
+	if (!igb_has_link(adapter))
+		igb_schedule_runtime_suspend(adapter);
+    ...
+}
 
-Before this patch, the same failure on runtime resume took the
-err_set_queues path in __igb_open() and failed the resume. Now the
-hardware spreads rx across N rings, but the stack keeps real_num_rx_queues
-and real_num_tx_queues at 1.
+If the link comes back up during the retry, no new suspend is scheduled,
+even on a device that can wake up.
 
-Rx packets on rings >= 1 then carry a queue index with no per-queue RPS
-state. Tx rings 1..N-1 stay unused until the next RTNL-held open or
-channel change.
+The comment above igb_rpm_retry_task(), which this patch also edits,
+gives both conditions ("if the link is still down and the device can
+wake up"), so the two comments now disagree.
 
-Should this failure be handled or retried, rather than only logged?
+Perhaps something like "schedules a new suspend if the link is still
+down and it can still wake up", or just a reference to
+igb_runtime_idle()?
 
-> +	}
-> +	pm_runtime_put(&adapter->pdev->dev);
-> +	rtnl_unlock();
-> +}
+>  	 */
+>  	if (!runtime) {
+>  		rtnl_lock();
 
 [ ... ]
 
-> @@ -9653,8 +9697,11 @@ static int __igb_resume(struct device *dev, bool rpm)
+> @@ -9782,13 +9790,13 @@ static int igb_runtime_idle(struct device *dev)
+>  	struct igb_adapter *adapter = netdev_priv(netdev);
 >  
->  	if (!rpm)
->  		rtnl_lock();
-> -	if (!err && netif_running(netdev))
-> -		err = __igb_open(netdev, true);
-> +	if (!err && netif_running(netdev)) {
-> +		err = __igb_open(netdev, true, !rpm);
-> +		if (!err && rpm)
-> +			schedule_work(&adapter->rtnl_resume_task);
-> +	}
+>  	if (!igb_has_link(adapter))
+> -		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
+> +		igb_schedule_runtime_suspend(adapter);
 >  
->  	if (!err)
->  		netif_device_attach(netdev);
-
-[Severity: Medium]
-Does runtime resume still hit an RTNL assertion here?
-
-With rpm set, __igb_resume() skips rtnl_lock() and calls
-__igb_open(netdev, true, false). The new rtnl_held argument guards
-netif_set_real_num_queues() and igb_set_queue_napi(), but before those
-__igb_open() still calls igb_configure() unconditionally:
-
-__igb_open()
-    igb_configure()
-        igb_setup_mrqc()
-            igb_write_rss_key()
-                ASSERT_RTNL();
-
-igb_write_rss_key() in igb_ethtool.c asserts RTNL on every call. The
-first runtime resume of a running interface, for example a PME wakeup
-when the link comes back, still prints "RTNL: assertion failed" with a
-WARN backtrace. With panic_on_warn it panics.
-
-That is the same splat the commit message says this patch removes.
-Nothing later in the series seems to touch this path either.
-
-Is the ASSERT_RTNL() in igb_write_rss_key() actually needed on the
-resume path? The ethtool callers that change adapter->rss_key hold RTNL
-and go through igb_ethtool_begin(), which resumes the device first. So
-it looks like the key can't change under a runtime resume.
-
-If that's right, would it make sense to move the assertion to the
-ethtool callers, or to pass rtnl_held down, rather than leave this one
-in place? Otherwise the RTNL-less resume path from ac8c58f5b535 still
-warns after this fix.
+>  	return -EBUSY;
+>  }
+>  
+>  /* Resuming and releasing the device runs igb_runtime_idle(), which schedules
+> - * a new suspend if the link is still down
+> + * a new suspend if the link is still down and the device can wake up
+>   */
+>  static void igb_rpm_retry_task(struct work_struct *work)
+>  {
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210153450.1913294-1-antonio%40mandelbit.com
