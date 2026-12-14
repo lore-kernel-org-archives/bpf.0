@@ -1,80 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232199;
-	b=aZv1408YUlH8bH+LmcFSVzLkJqP86fgI0rFzTdqnqXkttw1Hr429XSCIzpHVBtADDkkC
-	 RcgHyVq4Su0n3Kh5VHbJSGEbwlbmZ8HO7cll93V4rwDihI+9bo9Xg6XGuvhxmtO0SF6pR
-	 x2P8mt3sef78DG5ncMjMbJF5LRoe344gLHvRvqH4FpP/XM6wHE65nPAmgM+VBKJX9OJn8
-	 9cIItm0D8K160h8sW/xDd45SvUljBX2+zaqgxYzcz3YrdUYevxl65I72cpOlVRpx6SzV9
-	 rwK43sLhBfyzDEocdbkPkUn78r3KMLe5HpMZfWpe/b9U5Y8Kn8V6wqFyBaQMiSUByrg==
+	t=1797234240;
+	b=NuZYjJByYYucVqQv4skSHyPP/xzPFGtzVFGk2OouKD0ZJC3WpTWA94wnMGXMc+UDaLVT
+	 D7bjK/t97oAeQLP5s2kbcHhpuGD0KmId9UFlp3xjm9KvUwk3ANJYTEH3hG8a1FS4z7Xnq
+	 FQffiKbEfPK0931zAtX5i2VB0tk/i2GQ2QJbnfxQPACSc1wmZQZ+SvqXoPSe5PTdLKzuE
+	 XS2MgLf5zy4C33mmz0TSdEu942Ff1+QYXqpv+aZ3DPnN6PT1iqlPHj3pCnC3X6OmBC7fo
+	 8yPqHR5Pw2FzP0YgCvsAWuJJX2LGhvO8fIxJrWiSWYxEqbXROp4rcMWpbToUHMTLUvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232199;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ReWEkgjNUkTshNJMQNI8y6rB8VsKYN5gIZ5tmla0JJ8=;
-	b=Phd/h07rXyaZkiVsAnks0PqHIKO9+VBMTrxcHHiOx7fh0KqXTo+MlHRetaXKimmz4sm0
-	 bd1c/TspufTWu0O8uGOFsDGldRlsXiX0RxTsFJlbGcQSJm24nn8QgTqmjigVlBOxgMubS
-	 QrdOiVDQ8T5zSF/dViQFrcqwpTEDrUMnqtrujAJZoUI9w5nfsnzadqJF3EX4jlOLpXETf
-	 Y5UTB64Aq/+OR8CM+xpjRTA6Y1cZsxmU8wPw/2A8mgKsC2FzDmNtAxUr+SJoNqwjvnbwL
-	 DzKWCufXsvVUsNGgpJwyg9uctV+P1x3bsGeQGtnTkCQUKQeB2rNeZjN7QjnCCOLOrhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234240;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AE8ShWLix3Z+C68396OwyCvAtqgVG3ICGnotPOnzj2c=;
+	b=cysnKGSL3/ExTMBCEA5aFYfekpoFzIU9XsH7fVtxwHiGbjN06KOYT00eR1gwRlwYXWA+
+	 DCEvbFKUhzvIaIadq0Nom/JMs0OfP7+3U+zZTvYgu/jB4ohbGDuwCITeV44YsZdILFq+O
+	 FX37C3yAfwUWDFxuT/1i9LV80XAX5NtjclCXGpOmJ2zMp9OGHQ54941i0rlbpXxZ9LjLY
+	 VeMbUDZbu4NY1oNwlb634/iMBgPWhQe3cIKB+Fpww+Tlew7BD+CxBVGPwXc1VzEOR+SGA
+	 JxQ69HTZxiy/EIKknX4T+KtSZBPErUAtgFseuETmj8i/loNcnHgrROohypUgFknckWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IrP3Cvv+;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB8C5606A31D;
-	Mon, 14 Dec 2026 07:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB8C5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LmS90gji;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 501C5606A31D;
+	Mon, 14 Dec 2026 07:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IrP3Cvv+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=IrP3Cvv+KoxM/WIr5f6DeH8XOYk89rxYE6zrRxcr3BgEkND/1GygPOcuMp/aPGUZBd2RDSMd+IzLL
-	 R9L52ZJ3nENd1/YVwk+3UROkRAhzanBI6TfYwKWxNMtUKcehsG+n7A7LvZ86w6fIqgbisg0suNr3gr
-	 4ZV69DHoRt34mq1E=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b1f963d374-35884;
-	Mon, 14 Dec 2026 15:09:50 +0800 (CST)
-X-RM-TRANSID:2ee26b1f963d374-35884
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1f962925b-22429;
-	Mon, 14 Dec 2026 15:09:50 +0800 (CST)
-X-RM-TRANSID:2ee76b1f962925b-22429
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 0/3] virtio_net: restore the receive filters and XDP on resume
-Date: Sun, 13 Dec 2026 23:09:26 -0800
-Message-ID: <20261214070929.42151-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LmS90gji
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 497EA1F00936;
+	Mon, 14 Dec 2026 07:43:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797234239;
+	bh=AE8ShWLix3Z+C68396OwyCvAtqgVG3ICGnotPOnzj2c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LmS90gji+lYdtQKG5iv+AY1RBBbY2Q5fwPHA8xW0Vx2eOTOPpMhFB3ZvJMerZ/vib
+	 7i+fNfDjvtO9tEvjA2SHCumXZOZt4pBG73fQMbkSFDU0M7SDGBtTpai/l7qiml9Yib
+	 MFw1LuKUN8SmOSmdqSZVmJVy9ZwkPBaDBPT5xR58=
+Date: Mon, 14 Dec 2026 08:39:24 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, bpf@vger.kernel.org,
+	netdev@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, torvalds@linux-foundation.org,
+	kuba@kernel.org, bhelgaas@google.com, robin.murphy@arm.com,
+	saeedm@nvidia.com, leonro@nvidia.com, tariqt@nvidia.com,
+	mbloch@nvidia.com
+Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
+Message-ID: <2026121448-octagon-guide-d87e@gregkh>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
+ <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com>
+ <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch>
+ <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com>
+ <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
+ <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -84,14 +63,31 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
 
-Sashiko's review of patches 2 and 3 is right: the VLAN push does
-nothing when 8021q.ko is not loaded, e.g. on a VLAN-filtering bridge
-port (reproduced), and the kept XDP program leaks on some restore
-failures. I'll send v3.
+On Sun, Dec 13, 2026 at 06:17:07PM +0000, Alexei Starovoitov wrote:
+> > The point is, you need to show the framework is not specific to one
+> > class of device. A USB-dongle would show that message passing
+> > transports including I2C, SPI, etc are possible. These are seen in
+> > automotive networking.
+> 
+> No. The framework is generic. The ops are what every NIC driver does:
+> probe, open, close, configure, xmit, poll.
+> Rings, descriptors and buffers are up to the driver.
+> igb is programmed through registers, mlx5 through messages to the
+> firmware. Both run on the same ops.
+> 
+> This series has shim for PCI. USB or SPI would be similar shim and kfuncs.
+> That's just a bit more code, not a differenet design.
 
-pw-bot: cr
+Side-note, I would _LOVE_ to see USB drivers in bpf, and/or in rust, and
+strongly support any efforts to do that going forward (and if you could
+write them in rust and compile to bpf, that's even better!).  Especially
+for USB nic drivers, there's been loads of issues with them over the
+years...
 
+thanks,
 
+greg k-h
