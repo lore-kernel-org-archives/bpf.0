@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274375;
-	b=QEIZMig0JiJynwgVDjNmYwJ1NLwArvitFE6SH8djuCbM6i2m7aMxzwTdYErt8H1IYYod
-	 V/JzCleOh0fmSOLet85I5fjHyLw+Qs9AEDir4x4+bDcVfGyMS6XxblWxt91U4MTRs2yNy
-	 hRiS4ZYS6zQU9YhrE03qh5GmMZo30ojO6COyXGf1jb4Ep2i2OoOWqGzTEYAWGyGna8z+M
-	 2yvxN6rZ21EeHHR/vevwW2coQwCfSioWFjAf1yIPjMVXUDzH2+6RiNekF+WXLG/WWyo/I
-	 Xi6VrKoAQHrVkMk3IQY4X9Bp+pMenZeZz0CZt4IpSMz2nVdzq7EruhcjcS+8YIoCt0A==
+	t=1797274408;
+	b=gYXlSarLEquOtTjrrlDAAsJa8keQy+fleSxQ8qzbpcG5e0xORMXQd80uLhvjAjYQ4H1B
+	 JcAYcavOoRURahipCmLGxLR0K40gjqu525cUwzMVGCE/zSImA0jjOUDkOZuu2WM6/C9v/
+	 icYFtSpu2K/KKnLYLTpDz+d9q168PBsIWxK6PxgnWVrB2gJAZPu2cyYqhisKMw+oD9zFF
+	 Tgcjp+iXj+W3CoQNzVncoSvNxpmCMIGmvUbxRy3WPuwm/ykai4oyRSsbdcV82/M6vm16g
+	 S8G2tEZmaH7lZpSyjKnK55A6kBQRTf9D/tcF0gclXeVvhZ3VDzwCflo9mVUtoBIL9RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274408;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HrmYH+Jkp7WP3y8IUEu0Fq0PN1Z1SKQXOekwxSxjrGU=;
-	b=bjTW6OrlzuNdW3T7ZvsaCAXjs+1Z6ceZGcyCIxkg5VdsGCMWNqabX9+1RO478S/OuvSv
-	 1kNnEaV9xkReMYbITbtLZVLVfSWViWGQS2/rS3T+gs7Qm4Y9MX3lx0gqXedv1OeZJCW+M
-	 DBhkAa6tyB/mVyF/tLwOeBwSOM6DmuzSYrE2+xRduoyhV9zBcdDAP04VTV/+/rYHpLqud
-	 4IZcaEUr7mN1TWlLNUJRP8hi01n+faotep5OnwALr1oLhm/xkWVvDsrxzHA66wSTB2nPW
-	 BC5bKKMeRc4VXVFpG78UfsxvE0m9FaYwyO9/UlBtTUpxklc00VRhCgXtAOguvW97pyw==
+	bh=lWJLrOWVt58Zk1YnM7pbjCQLfR2G2synnUiMksb4dlw=;
+	b=1wA99yIVPsJ2J0tQiocogOujvHFyRB7YG1vAblXbcMeXgPAVLhmMKeT6z6C6bmrV7qPy
+	 qOPjz/2X4qGifS9kT/UvmByedrm5BMxt9OHTTfpLlOJofP2mMOk+euAD0yGaRKnkCbfS5
+	 AWIv1NTiENPRirQJEZR7Pa/cX6K3T9m+pgRDgaRZ3NW02uv/8XSMCu9trT10Az7r8FsFZ
+	 i6NjNOcWthO6rxvA4QLWd7TcoTaBE10B2IL1OUvHZFUXBp2XbmUZfJl/+emK6CO6In9hx
+	 luchzcLl20aNphjIqPGer6+CPvxj/p1dI4rxdTmGhBzZ0oldmGssMHpi0B8pg0tyXfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oyfl28/l";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7y8+xNd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA36606A31D;
-	Mon, 14 Dec 2026 18:52:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A8F606A31D;
+	Mon, 14 Dec 2026 18:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyfl28/l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5DCD1F01564;
-	Mon, 14 Dec 2026 18:52:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7y8+xNd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF6C61F00936;
+	Mon, 14 Dec 2026 18:53:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274374;
-	bh=HrmYH+Jkp7WP3y8IUEu0Fq0PN1Z1SKQXOekwxSxjrGU=;
+	s=k20260515; t=1797274408;
+	bh=lWJLrOWVt58Zk1YnM7pbjCQLfR2G2synnUiMksb4dlw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oyfl28/ljgKi01/Mw6NnN/5AdAW4+r1lzPG8jDwQWU2vqFXxahaPS40b+1SrL5I4Y
-	 9tfjDydTOoKn06JD0I4Ki21XiSp4Kd5ybObeWCYIL+sjxMbufMGKtdtBbmIg4OGrbA
-	 b4DZJspUy5l6lUz/Ask6CB/LUB6nhg01zbebweqXG/tFy9p9qI1Lbyi4pqfdMTQIg7
-	 U5gjtobAalNBPSQ1cim10cafzr91Heb/pwi4jokU/sskMycW+CBupRUNgSfBJMNmMs
-	 9D+0NSgFcqYiJIbIMY8wn20/EbGVtrVEabl0h9akl3h4xMr9bRky/JuHDu5cbuvDQk
-	 2k/T6BpC0B6xA==
-Message-ID: <sashiko-outbox-269305@kernel.org>
+	b=O7y8+xNdwJeKksJNh3x3JkwjMNM4ep9YcCox6VQj9YakxRQKqRjF3urubxcnBntrL
+	 Dl6m+44JLB2LXvllBDdRwTv2oesf32jrMRTHsGJPa+V1el62IukSugINLiiOdmW6XT
+	 trV6mujTaz83GwACaGbpUoPS6fjrneCTWj8soX6fsxsCgOVV8PX/WNr9xuEZ923QMz
+	 WNB6QDtFOlPEITmVTGOd1IDvMw7P0EYuvE8w11ek9E5blZB/ygq212yx3bd7v57skN
+	 G66zZt+AYCAPGcDoYVhDrFAt/pEtGpt+3MxvNfD78i+2ojyKO/4lpDJLpd1kz/fzXl
+	 Mlz8fHM5Dxf0Q==
+Message-ID: <sashiko-outbox-269309@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 05/10] mm: tell lockdep about page faults in kernel
- mode
+Subject: Re: [PATCH RFC 07/10] lockdep: add lockdep_set_nofault()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Jan
  Kara" <jack@suse.cz>
@@ -51,9 +50,9 @@ Cc: "Josef Bacik" <josef@toxicpanda.com>, "Chris Mason" <mason@kernel.org>, "Tho
  Gleixner" <tglx@kernel.org>, x86@kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "David
  Hildenbrand" <david@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Alexander
  Viro" <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, "Linus Torvalds" <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
+In-Reply-To: <20261214-work-lockdep-nofault-v1-7-0c9180dc78a5@kernel.org>
 References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-7-0c9180dc78a5@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -65,81 +64,110 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:52:53 +0000
+Date: Mon, 14 Dec 2026 18:53:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] mm: might_lock_read() runs before search_exception_tables()
-  check
-- [Low] mm: get_mmap_lock_carefully() skips might_lock_read() when regs
-  is NULL
-- [Low] mm: arch fault handlers miss might_lock_read() on kernel faults
+- [Low] lockdep: missing graph_lock() in lockdep_set_lock_nofault()
+  loses wait_type
+- [Low] lockdep: unmarked class wait_type writes in
+  lockdep_set_lock_nofault()
+- [Low] lockdep: lockdep_set_lock_nofault() dirties shared lock_class
+  cacheline
 --
 
-commit a08e750ce21a018937bdbc2143398d50c93367d3
+commit 80caa41abf99e797073db3e2e97d1af356fa0d4f
 Author: Christian Brauner <brauner@kernel.org>
 
-mm: tell lockdep about page faults in kernel mode
+lockdep: add lockdep_set_nofault()
 
-This commit adds a might_lock_read(&mm->mmap_lock) call before
-mmap_read_trylock() in get_mmap_lock_carefully() for kernel-mode faults so
-lockdep records dependencies against mmap_lock even when the trylock
-succeeds.
+This commit adds lockdep_set_wait_type() to change a lock's wait type
+before first use and lockdep_set_nofault() to mark sleeping locks that
+must not allow page faults while held, updating any already-registered
+lock classes for the lock.
 
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index 83b7d3ded0dc7..9cf9706c872b2 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
-> @@ -536,6 +536,10 @@ EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
-> =20
->  static inline bool get_mmap_lock_carefully(struct mm_struct *mm, struct =
-pt_regs *regs)
->  {
-> +	/* A fault in kernel mode sleeps on mmap_lock if the trylock fails. */
-> +	if (regs && !user_mode(regs))
-> +		might_lock_read(&mm->mmap_lock);
+> diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
+> index c3dc84a7cef26..f86768f33666a 100644
+> --- a/kernel/locking/lockdep.c
+> +++ b/kernel/locking/lockdep.c
+> @@ -5040,6 +5040,38 @@ void lockdep_init_map_type(struct lockdep_map *loc=
+k, const char *name,
+
+[ ... ]
+
+> +void lockdep_set_lock_nofault(struct lockdep_map *lock)
+> +{
+> +	unsigned long flags;
 > +
->  	if (likely(mmap_read_trylock(mm)))
->  		return true;
-
-[Severity: Medium]
-Can calling might_lock_read(&mm->mmap_lock) before
-search_exception_tables(exception_ip(regs)) trigger false lockdep warnings
-on unexpected kernel faults?
-
-Non-extable kernel faults return false on trylock failure and never sleep
-in mmap_read_lock_killable(), so faulting while holding mmap_lock does not
-deadlock.  Because might_lock_read() runs blocking deadlock and wait-context
-checks, it can fire a spurious lockdep splat or panic under panic_on_warn.
-
-On 64-bit RISC-V, even recoverable KFENCE guard-page faults enter
-handle_page_fault() -> lock_mm_and_find_vma() before reaching no_context()
--> kfence_handle_page_fault().
-
-Guarding might_lock_read() with IS_ENABLED(CONFIG_PROVE_LOCKING) and
-search_exception_tables(exception_ip(regs)) would limit it to kernel faults
-that can actually sleep on mmap_lock.
+> +	lockdep_set_lock_wait_type(lock, LD_WAIT_SLEEP);
+> +
+> +	if (unlikely(!debug_locks))
+> +		return;
+> +
+> +	raw_local_irq_save(flags);
+> +	lockdep_recursion_inc();
+> +	for (int i =3D 0; i < MAX_LOCKDEP_SUBCLASSES; i++) {
+> +		struct lock_class *class =3D look_up_lock_class(lock, i);
 
 [Severity: Low]
-Should this also call might_lock_read(&mm->mmap_lock) when regs is NULL?
+Can this loop miss a lock class that is being registered concurrently on
+another CPU?
 
-When regs is NULL, trylock failure skips the exception-table check and
-sleeps in mmap_read_lock_killable().  Callers such as
-copro_handle_mm_fault() on powerpc and force_user_fault() on sparc32 pass
-regs =3D=3D NULL, so lockdep still misses them on the uncontended fast path.
+register_lock_class() copies lock->wait_type_inner and
+lock->wait_type_outer under graph_lock() before hlist_add_head_rcu()
+publishes the class into classhash_table.  Because
+lockdep_set_lock_nofault() walks the hash table without graph_lock(), it
+can race with a concurrent registration:
+
+CPU0                              CPU1
+                                  register_lock_class()
+                                    graph_lock()
+                                    class->wait_type_* =3D LD_WAIT_FAULT
+lockdep_set_lock_nofault()
+  lockdep_set_lock_wait_type(...)
+  look_up_lock_class() -> NULL
+                                    hlist_add_head_rcu(...)
+                                      <-- published with LD_WAIT_FAULT
+                                    graph_unlock()
+
+The newly registered class then stays at LD_WAIT_FAULT, silently defeating
+page-fault wait-context validation for that lock class.  Acquiring
+graph_lock() around the subclass loop, as lockdep_reset_lock_reg() does,
+serializes the update against register_lock_class().
+
+> +
+> +		if (class) {
+> +			class->wait_type_inner =3D LD_WAIT_SLEEP;
+> +			class->wait_type_outer =3D LD_WAIT_SLEEP;
+> +		}
 
 [Severity: Low]
-Do the open-coded fault handlers on sparc64, microblaze, and UML need the
-same might_lock_read(&mm->mmap_lock) annotation?
+Are these plain writes to class->wait_type_inner and
+class->wait_type_outer safe against lockless readers?
 
-All three enable CONFIG_LOCKDEP_SUPPORT without selecting
-CONFIG_LOCK_MM_AND_FIND_VMA, so uncontended kernel-mode faults still miss
-lockdep tracking in do_sparc64_fault() (arch/sparc/mm/fault_64.c) and
-do_page_fault() (arch/microblaze/mm/fault.c).
+check_wait_context() and print_lock_name() read both fields locklessly
+without graph_lock(), and print_lock_name() reads wait_type_inner twice.
+Mutating a published struct lock_class with plain stores creates a data
+race that can trigger KCSAN reports or torn output in print_lock_name().
 
-The same applies to get_mmap_lock_carefully() in arch/um/kernel/trap-mmu.c,
-which UML kernel uaccess reaches with is_user set via maybe_map().
+Even with graph_lock() serializing writers, these stores need WRITE_ONCE()
+paired with READ_ONCE() in check_wait_context() and print_lock_name(),
+loading wait_type_inner once in print_lock_name().
+
+[Severity: Low]
+Does writing LD_WAIT_SLEEP unconditionally here dirty the shared
+struct lock_class cacheline on repeated calls?
+
+When dynamic per-object locks call mutex_init() followed by
+lockdep_set_nofault(), every initialization writes to the read-mostly
+struct lock_class that check_wait_context() reads on every acquisition,
+causing avoidable cross-CPU cacheline bouncing.
+
+Checking whether wait_type_inner or wait_type_outer differs from
+LD_WAIT_SLEEP before writing (and before taking graph_lock()), as
+mark_lock() does for usage_mask, avoids dirtying the cacheline once the
+class is updated.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-work-lockd=
-ep-nofault-v1-0-0c9180dc78a5@kernel.org?part=3D5
+ep-nofault-v1-0-0c9180dc78a5@kernel.org?part=3D7
