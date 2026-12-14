@@ -1,85 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272726;
-	b=utAKU640gB5RVnNrit+4U2UhKP3mgFK/epAYKK6WEnfYTLfuP1sa39E9pMCGWT14bYU9
-	 gjCWp4bKKrlkjq/rHMu6CzbWMCQ6gTipIPzWnt/1YYk4s4f5uFzv1MfI9QbUmhACZ7ifL
-	 9GfEj3uA20W77FWyrHQkiFtW78ZQt1kyHvRDdnePNdds4QKpKDFjBhFbkCzy0vP+v1peo
-	 t2Y1zqnYbrUsNxZTRZo7Ugovm14yhQ1ete9qhMr+7L3bg46UyrsvV3bD7BnNJwxT4q2j4
-	 7gt5UjrLa/FiXzUS1YVD6+8V/MrzFJ8IOvNUmaMYS0XKDfRFZSoxBlAynlyooTJgG7Q==
+	t=1797273541;
+	b=136iT68bC3gJi/7R2VEmf52r2PQC8N3loJi+Vnu3/pzyuN79q4eaW35kkegIjoaYEmPG
+	 DIqm/4fERFVFuZ/2CujjOF35S2BCQ7fFpyb9mknnG92cYVSTY7h/AKW5v8mXtk8PAsb+0
+	 LtZA5yPgDjhN/6ES4E6AAIK1NDX2hcD+GpdopCiy+lPvNkz628MOnuzaNbJ0Pxyk0D3JP
+	 RNq+Nj9XhiPbdDvIB5bVRhCSbiuAmVBS6nvarACvobqzxFDGKgzR0hrlJhCVOS06pvmMg
+	 Yn8pq8vkMuRuxxp6jCs4nGSzPmHhk1hyT/P0+kOQIeRgQDbNGur3s7HmQX8p7CqA8wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272726;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=xkK5wMHRUnfFfzC/P6wEl2cRs6QO/K5Y/OZ8Jsxtj4E=;
-	b=NgZBxpqj/IlRq2wTsmcVHqNU4j+Ns6QnW39h1b5RbXh6e0+vwb78zSqWiqQHfug5X8am
-	 0uPGBxLRlgn85FkHUbrxkHEtVHkGA+lsswm2tg+ODJc9Dx9b1+jnTQWapPr5c2f3uMCZk
-	 +kplTdmYUrr4CP78nAd+b0V+X/nA20/f36h0FM+wEbU5uqMBW0ZElnYsQfviZ8pHa5P7Z
-	 9hWJK+4UETdyaqKC4HsW3tDYXgaqSW2ZXTNcB2MWRls9ENRXvcpwEE/uH9aAtbG4IYcX2
-	 aTtAPKzAMICkVUrbQc9k509KLdQ0Ds49D/ah0154/9I0+1B2XRPlz+gbxy9wJU0LeeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273541;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=RcvWDp6+HufGXNIyRDEOectjQXhO7+DIZM43I7S/lUs=;
+	b=Frpa+Qx78W+yGMgy95O+OmTx2uHjxp/ezcqUWbD6pfiM3QSQ0BD3NsQy8ylfYIm8wlJ6
+	 ZVxlsZq3SiiSP6+JSZACYMMM6n47I6pY3OqAmmoaBbM352Rj32WzI87AYTUXeRIaP1iYJ
+	 pIw0m6IJjguKb23A+McN+5/SM1AB0N9tjdn2jZ+/m9NrZsGT8Mi4cOF0Iei4/t0RqCxIf
+	 nPu+bYNPLIyfDK4jCz2uywSEvlp9R7IxjHhqO5KEqWEn1HH0tZn7ehnCzUaBqjoxe/u0/
+	 gwkjcyQA7OoxPk2cyEurqW9RtbEpAfRlyGe8+VO3NbGgMlwhG/J9FEWdDd1GteRkM/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Djg9Ytvy;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXTMXEwJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD68606A321
-	for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 18:25:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD68606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA9D606A337;
+	Mon, 14 Dec 2026 18:39:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Djg9Ytvy
-Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f04824c47bso11326985ad.1
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 10:25:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272726; x=1797877526; darn=vger.kernel.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xkK5wMHRUnfFfzC/P6wEl2cRs6QO/K5Y/OZ8Jsxtj4E=;
-        b=Djg9YtvyCibzjlpdXaxtdeCc1Ef4IymDDXSg26MgFijbX5zUlqyJzSmDTIJ/wWek+w
-         WecHiomGaYN4BiZuXsdONh+yeyzbUO3v5IQgN+W/9FfMTKcgSKi9NbnTv/lLxHbn4uaE
-         fekzZOQ2IiKxsXPTcTUt4xmBpR7fHdWvVdVtJ8U0B1c735ScwP5H0R/TYsoxku8FvR+6
-         pNIWfR6D0mKE0lXBK4u0p12YGQnZMgwoLBcL5UNUDtPP5/Z6yv0ZOUVQwXzNVd651jW1
-         zHQiwegwKCN7AXi7KrD2YykUrqvmNRBnzKww4rmCxoekf4GEn9XnVBZbYsys9JVWzpVK
-         GQgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272726; x=1797877526;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xkK5wMHRUnfFfzC/P6wEl2cRs6QO/K5Y/OZ8Jsxtj4E=;
-        b=xXS1FGw53SyxBcHMT2Y1P/R+snzrU+dhKENPQ2pvtn3eYJ+xQHFp+qOQ0OyRThOyn7
-         yEcZ8Ft1v7S2BS+VzjB5ZjV5wNAhW8kpxWZCRwS7SroiDcM9mQpI+A0KwZVuab5EJBoK
-         tWZIOXvRMJUYWfxbNwlqEYwH9ZKhONwD8wYUC488Vkk6taOn1PPOdIPIFuSggPoRiGFl
-         mK6ZaQIYkfbsDhI1fE95PBexyJb/bfhU1Ndh0duTgIj/NtXzhJcKuzrks+LcHWcKBm2F
-         XJM3J0EBfYVusqEdLL/pPmX5L4D8/m52uVShagrNUVecpbxBNdJASJRdZoHgxKlmQEwn
-         HIog==
-X-Forwarded-Encrypted: i=1; AL+hErFez0vQFCWnQrdJRAoCg1ItrmAh79Ns+76M12vLOLA5Fc2HlzMy8QwRoG51xEqr2c9v+7M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bEu0GBQTSUzrxI37oVgJ0PkYVcX2K9SRT1fB3AWN7KezWs4nc
-	AuBuQNQ/VTQW/qAXDuua4vseYxh0nAObMzZpmWkHK6IgwVJdt5b8J1nz
-X-Gm-Gg: AZFdTZdhSkpaeoQANIrjACA2CvH5IE6mUfmP7bim4OVY9y65B/oYmfE76TsLO5hCos5
-	Fx7tJjKwi0EM43D3nB4UINdXXPR4c18/6lqbZcKn2fQYA59/XU23OiO62qwLEbK6NyXyvf6XK3b
-	C8HFG1ER7lmcQTT1HvWiR2TecSTjETUdkBOLtDX5atcj/5KA7axtoFkF3lqkMUSIVL7/WpBQ/+d
-	dgZO0C6khqrrK4jgVAhB6xd8+Uh4mHOnjreZikVLKva7VVJXZt+kWe7KtkjnJAnQpynSCzlX9Jg
-	Y47tiDn1OpDrtRSSnwdd/mFsphAVcauvU+YRIz9fPWa8tayHrLToPGP+h51f2JLhyH66eBMZQci
-	S0bQKN6kFrTc4UI/en9rG6mp81EEP6jp6HvgISH1qdlg+8Xh7HO7r+ImTSyu7nOnyXoRFFVVvwz
-	qhvfi99NzizONOgEBiR1LPlozyyMMo5ykGLPFhEbI7nvJM4nxAazzfc1xkVXgndRC3DEYKKhooQ
-	JgVAoM0Vk8yfIoBDlsRZ+H9BC1QkbW3tuRTOj/S1lvlx5Em9iIZF5Uv2Sr137GIgUD27m4T/KD1
-	fn7wY7LY6hzQlxiKQUMJ44+NQMLRBMoi5ca4SAYcQr7VlF6iaEFSF66Ik3Tj8ccoYVTiV5A0rwv
-	9FykZJafLn7vQMIReElMKRK++2htTQYYqcVXo07L+mHVq+/dLsrmNgKQpnX39SQ==
-X-Received: by 2002:a05:6a21:2d98:b0:3f9:9114:8048 with SMTP id adf61e73a8af0-42341815de5mr6873212637.43.1797272725864;
-        Mon, 14 Dec 2026 10:25:25 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbda42asm4133066a12.16.2026.12.14.10.25.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:25:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXTMXEwJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA42E1F00936;
+	Mon, 14 Dec 2026 18:38:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797273540;
+	bh=RcvWDp6+HufGXNIyRDEOectjQXhO7+DIZM43I7S/lUs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=dXTMXEwJbdf9vUpek+5RGiZdu9szEvxqejWT+YrfrPzkpVY0gKxuSpGhxPD07sOAx
+	 Fa8DdyOG6wj+O5lE7DMfzx2S9uMyA92R2lyGMqxkRx9d2/8zfL+EUYoThCiteUgRDk
+	 9bpqTAc5TTJR0u7ZkGNn7OBbPOSzV7lTIQ+4o9GMwEb+902Vvo5D2KizByuqwa0G+o
+	 fvyNBSIjBCH4V2YfB67priiVU9VDvUCbp3osDSLwtPBClkzlPtudIh7EG0WlHlIGbP
+	 XaR9xqkgp5b0zBH0ycX0KdYz3pomgXKBBDOBE0uGjoLUjLFupkJawlb7fN6qbiAnqu
+	 xz8ftlRX9hBQQ==
+From: Christian Brauner <brauner@kernel.org>
+Date: Mon, 14 Dec 2026 19:38:14 +0100
+Subject: [PATCH RFC 01/10] uaccess: add might_fault() to
+ user_access_begin()
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,45 +55,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC PATCH v2 34/43] mm/damon/lru_sort: Initialise the stub
- access pattern at boot
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Tue, 15 Dec 2026 05:06:06 +1100
-Message-Id: <179727156668.65.8932680672245043091.b4-reply@b4>
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Alexandre Ghiti <alex@ghiti.fr>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Ard Biesheuvel <ardb@kernel.org>, 
- bpf@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
- damon@lists.linux.dev, "David Hildenbrand (Arm)" <david@kernel.org>, 
- Eric Curtin <eric.curtin@docker.com>, 
- Greg Marsden <greg.marsden@oracle.com>, Guo Ren <guoren@kernel.org>, 
- Ivan Ivanov <ivan.ivanov@suse.com>, Kalesh Singh <kaleshsingh@google.com>, 
- linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- linux-riscv@lists.infradead.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
- Miroslav Benes <mbenes@suse.cz>, Matthias Brugger <mbrugger@suse.com>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
- Ryan Roberts <ryan.roberts@arm.com>, SJ Park <sj@kernel.org>, 
- Vlastimil Babka <vbabka@suse.cz>, Will Deacon <will@kernel.org>
-In-Reply-To: <20261201015240.1017259-35-ericcurtin17@gmail.com>
-References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
- <20261201015240.1017259-35-ericcurtin17@gmail.com>
-X-Mailer: b4 0.16.0
+Message-Id: <20261214-work-lockdep-nofault-v1-1-0c9180dc78a5@kernel.org>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+ linux-fsdevel@vger.kernel.org
+Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, 
+ linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+ x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+ linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+ Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1744; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=3HbNuylaozcjz+WwRxuy4l68jzrMFVBvSrjkJtpqYzE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDeqpkeN6LLHJ7qnNfSH0XLc4A2hhfFYwGl5L
+ +xetzcbQiiJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3qgAKCRCOsFbVPuyx
+ LRycEACc3I74fCR5uf/hGlyZ0cH7T31mmA1PN6lpAwBzqnTGZSkxIP3mCiJZkSZugz2mcGkpaU+
+ Ne52okWrsM/p+8W2wya7G/K8lBms8ut8LeSOvqZPZsT6+xjZOu2ICxUQ9LOzDAOopEIa3OuwcWm
+ mBfkyWTpNLE3NrRkSHmlAdwwRsXmB1d6gtxiuruJxfhCZ7lpX5UsnI2JZAmHpWTOCz0imh+aoWa
+ i43GcDc66fA/rH9uKKZvBQ5IXLwPAwtBNBaPOKHDkI6adzrFC6o0enFy4gyohAK9PO2Dd+Awf0F
+ UrVT73wgwbN8sGdBW6uZhgX4prBa2p2vGe7q0/dZ6VU5TeJtxwMNjgE3epaTYGgDQyhnKWEu4ys
+ bjB+txlDb3Ho5kTzMJ/NIy4gxc4GD2b6MqiICqRWwgtf/Q4ebiVm5GgsB9B6HFR7/WALSpWJ5Zq
+ vpa3QDKSJpEkwBmGDlGR6wKmXdzFP+c1i7sx6c6sc66mZqWKZkgg+EirELn0wlfkztD7K2bOk1e
+ DqQY8Tp7MOpdHLT9b6tI1ha0te4MRe6CpEUMU45xeIx+WdErYnJlgyrdW0/9ECrFRf72otY+l4i
+ YUbIKBpShtUIV1MA4A3WGHGWa8mrBnYJ2ZesKVkx651a+CIwBu19TUf+IS1Nnbs1GFOUld4PUsF
+ yVgjm9yJQxCXjSA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Hi Eric and Ryan,
+get_user(), put_user() and copy_{to,from}_user() call might_fault(). So
+lockdep knows that the locks the caller holds might be held across a
+page fault. The unsafe accessors don't. A user access that is opened
+with user_access_begin() and done with unsafe_get_user() and friends is
+invisible to lockdep unless it really faults and the fault has to sleep
+on mmap_lock.
 
-On Tue, 01 Dec 2026 01:52:06 +0000 Eric Curtin wrote:
+filldir() does that so getdents() isn't covered. Neither are poll(),
+the signal frame setup, rseq and everything else that uses the scoped
+user access helpers.
 
-> Define the pattern with DEFINE_GLOBAL_PAGE_SIZE_VAR(), which keeps the
-> plain initialiser for a fixed page size and otherwise fills it in once
-> the page size is known at boot.
+powerpc has had might_fault() in its user_access_begin() since
+commit 7d506ca97b66 ("powerpc/uaccess: Avoid might_fault() when user
+access is enabled"). Do the same for the generic fallback. The
+architectures that have their own user_access_begin() follow.
 
-The DAMON change looks good to me.
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ include/linux/uaccess.h | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
+index 67cdb0a4f583..35bee9c92581 100644
+--- a/include/linux/uaccess.h
++++ b/include/linux/uaccess.h
+@@ -685,7 +685,14 @@ do {							\
+ #endif /* arch_unsafe_get_user */
+ 
+ #else /* user_access_begin */
+-#define user_access_begin(ptr,len) access_ok(ptr, len)
++static __must_check __always_inline bool user_access_begin(const void __user *ptr, size_t len)
++{
++	if (unlikely(!access_ok(ptr, len)))
++		return false;
++	might_fault();
++	return true;
++}
++#define user_access_begin user_access_begin
+ #define user_access_end() do { } while (0)
+ #define unsafe_op_wrap(op, err) do { if (unlikely(op)) goto err; } while (0)
+ #define unsafe_get_user(x,p,e) unsafe_op_wrap(__get_user(x,p),e)
 
-Thanks,
-Aveline Noir
+-- 
+2.53.0
+
