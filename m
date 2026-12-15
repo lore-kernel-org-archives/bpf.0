@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797315489;
-	b=ZUd+PXOmcZQf3Px1S8XUptz5LoO7iBX+2eUK0P/qNnjaLpCyp4+uSmoUeZiU7fAPQQ75
-	 hJcKT3sJyzzZ3rHrKQ2pUm0XenjIx8kk7f8lfaXTz9iaC16GvMv7n+76oAuF4802/r7Ya
-	 nQI4h0vajIZbIt8+O6yxR4cLv0Lrpmkw4sSoTQpNz1St7rs/MF8NMoNzTzoHi995SiE+O
-	 UYxhzE7hxT0Cenrgf8qhobQiFM3HM2aR1+zNklR6HyuDh2Eu2HUn66N7Kv19/kaKbiUl3
-	 /juihLJidTl4J38UYhRsTdy9P/1qAWUWbEbN/zhvW9e2Ec2oTnfcmslZ95hW1cByf1w==
+	t=1797318050;
+	b=3drr983b+1wNAWD19tJ2UP5BlrMik1W+/TVcK36ntaa4KTxKn0FubYrAr7qcjYZNSsmG
+	 eBZoDa9TfIN74+SpvVaWag3c3b9MqcuJhY8eiOt18YRkMSAQu4Cb/du7A9ulMMJZIogtt
+	 9idRf+YQ9VWdmdEtRVH36zvTuam1YEDzbw+elT2NBk4qzHQ93HLFpaZ4BAyOc7JPQfkB9
+	 uYVl+Cvu5NDVJ6t0hW1Db9v6zrFbKHmJi99lH4AtIUvdalNvN5dP9WZ3gLEoW9Tl+GwZc
+	 eFoU5d2i+lL9ocPxuP8XeEzNudaQyq/wD1UpdsBxhaG7ptKIY3ISDG3pvhT+U4qE8+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797315489;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uPGGk50XD6qyGwh6ivVQN87i6ii582LlS4ikU4KVrmg=;
-	b=TsxWVBuQ6/D4QAGRcLIEA41FjMNnjkjAAncnymLejHfZ8B5Lz/MlAa5CDl0/aFRtF+/g
-	 tkBdvM8puew3/31ms67IKVYp/HL50zXrPdljpoPWur/4LaMN38xpW2DRar+Bau1GlBc9Y
-	 lSid1DRjz7mwvPIuxALpnC5ac5EGX9KfwysFuzTwrnfSqV05bdhmc4EyEdI7rQzLTIq+S
-	 qeJ45XZhJzpAwnxsCpJx2gr9mE5SCeUup6lRmmTGTtvQOoryT7/92hUuQtk7Z2Gl14E9j
-	 VaYsYKIv0Jx+SJ6A9opev/uzo38SRp1ByS+HWd/Jv2Uj4FFce+QFwNbDL6EmrlF70Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318050;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 CC:References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=/8ylhxZwMZSV8/SzWvynNPmlQHTvHbf7YxwjNrBoRlU=;
+	b=FMul9YduuOh5soJKkfYIGb2lNwP9/a8nXSJy/VsXDKeeFBuzKhIrIUJjobsjUnHZ3n53
+	 m+KZkMSTTahTBuV0xthtWJECv8qik/r6hFJXWorcP6tRIxvNDHa5EEB5V7kP1SZeAkXzw
+	 77yGRfyGhSWlr22vTRcFalbrpvEc59yp2NfzdZN3hfOJtoLFTz3UnMzd5E/PSiqPEJHFe
+	 JLADtt+FpKR4Bt+H59tYuA8ZZNazfqZtGpcP7ObQIxvxCwlh5tS27Oz05/31XOkLoqmbM
+	 CYlp5S5riinjSGJxg9tQXjkWcBRXdnq51AQIu/R06og97JOkxE+4YnEQEsDdbtv9CIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lf78p7It;
-	arc=none smtp.remote-ip=91.218.175.226
-Received: from mta0.migadu.com (out-226.mta0.migadu.com [91.218.175.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=V96jM+J5;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD9B606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 06:18:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CD9B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8078606A32E;
+	Tue, 15 Dec 2026 07:00:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8078606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lf78p7It
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=nLWHSh3bzOgl9CKRAhTxfa4Q2yVUocDNP+aNY6apBnU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797315486; v=1; x=1797920286;
- b=lf78p7ItUtDSLsg0z79aJGZsdFyjt7c3MhIYQBH9kl63Lw6Z+hi3kj71rAxb5HH5jgqjxzOq
- FHep/+vsGYuEXFVB5/3uqgiTLec8fpfo4TYxL3XFtEzQ6cUcwiNcDeC7r8iJycQQ/sbhJtIhWH1
- GZ+7QkI4upeablcu4O2fUFAM=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 027f68608908fde8;
-	Tue, 15 Dec 2026 06:18:06 +0000
-X-Mizu-Trace-ID: 027f68608908fde8
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <55544957-8236-4c62-be11-82c7b18be821@linux.dev>
-Date: Tue, 15 Dec 2026 14:17:55 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=V96jM+J5
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=/8ylhxZwMZSV8/SzWvynNPmlQHTvHbf7YxwjNrBoRlU=;
+	b=V96jM+J579TWCkpmymRNzb1VUgG3P6oP0A4E/UTgBl65nmXviWrx/XoV+Tmpn3At+NY5QlOjV
+	fRa44zzMy9rTf1FOMZpbcIHjJYw7+8Mmx+lOlNlF/e2l8yNWEtucOzyPUJrXDlPXoGyFGlwV5NB
+	HxCTS7T+7VTNHOI5VZhDfOU=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jpSZN5gM2zcbWy;
+	Tue, 15 Dec 2026 14:58:52 +0800 (CST)
+Received: from dggpemr200006.china.huawei.com (unknown [7.185.36.167])
+	by mail.maildlp.com (Postfix) with ESMTPS id 051874057D;
+	Tue, 15 Dec 2026 15:00:35 +0800 (CST)
+Received: from whupemq100006.china.huawei.com (7.152.184.206) by
+ dggpemr200006.china.huawei.com (7.185.36.167) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 15:00:34 +0800
+Received: from [10.67.110.154] (10.67.110.154) by
+ whupemq100006.china.huawei.com (7.152.184.206) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 15:00:33 +0800
+Message-ID: <bed64350-78fe-4606-b8e7-7bb428aa4abf@huawei.com>
+Date: Tue, 15 Dec 2026 15:00:32 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,81 +67,132 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 1/2] bpf: Reject fmod_ret programs on functions
- which return void
-To: Anton Protopopov <a.s.protopopov@gmail.com>, bpf@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>, KP Singh <kpsingh@kernel.org>
-References: <20261214161027.186610-1-a.s.protopopov@gmail.com>
+Subject: Re: [PATCH bpf-next] bpf: Drop rcu_work from struct bpf_prog_aux
 Content-Language: en-US
-From: Leon Hwang <leon.hwang@linux.dev>
-In-Reply-To: <20261214161027.186610-1-a.s.protopopov@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+To: Leon Hwang <leon.hwang@linux.dev>, Pu Lehui <pulehui@huaweicloud.com>,
+	<bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+CC: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+	<daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman
+	<eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, "Martin
+ KaFai Lau" <martin.lau@linux.dev>, Yonghong Song <yonghong.song@linux.dev>,
+	Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+	<emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>
+References: <20261215021124.3640150-1-pulehui@huaweicloud.com>
+ <9838d2ff-6022-420c-9948-759436f9b28e@linux.dev>
+From: Pu Lehui <pulehui@huawei.com>
+In-Reply-To: <9838d2ff-6022-420c-9948-759436f9b28e@linux.dev>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemq100006.china.huawei.com (7.152.184.206)
 
-On 15/12/26 00:10, Anton Protopopov wrote:
-> An fmod_ret program can attach to any function with the "security_"
-> prefix. Some of them return void, for example security_task_free(). A
-> program which returns a nonzero value skips such a function. Its
-> caller cannot see the skip and goes on as if the function had run.
-> Commit 6ba43b761c41 ("bpf: Attachment verification for
-> BPF_MODIFY_RETURN") meant to allow only functions which return an
-> int. Reject fmod_ret programs on functions which return void.
+
+
+On 2026/12/15 13:14, Leon Hwang wrote:
+> On 15/12/26 10:11, Pu Lehui wrote:
+>> From: Pu Lehui <pulehui@huawei.com>
+>>
+>> Commit 4eaf4d71b91a ("bpf: Keep the symbols of a program until it has
+>> ended") added `struct rcu_work rwork` to the anonymous union in `struct
+>> bpf_prog_aux`. On 64-bit architectures without lockdep, `struct
+>> rcu_work` is 56 bytes compared to 32 bytes for `struct work_struct`,
+>> growing `struct bpf_prog_aux` by 24 bytes.
 > 
-> Fixes: 6ba43b761c41 ("bpf: Attachment verification for BPF_MODIFY_RETURN")
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-> ---
->  kernel/bpf/verifier.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
+> Nice to see the memory footprint reduced.
 > 
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> index 7ed3721194b2..d508763eb9e5 100644
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-> @@ -26253,6 +26253,11 @@ static int check_ext_args(struct bpf_verifier_log *log, const struct bpf_prog *p
->  	return 0;
->  }
->  
-> +static bool func_model_returns_void(const struct btf_func_model *m)
-> +{
-> +	return !m->ret_size;
-> +}
-> +
->  int bpf_check_attach_target(struct bpf_verifier_log *log,
->  			    const struct bpf_prog *prog,
->  			    const struct bpf_prog *tgt_prog,
-> @@ -26617,6 +26622,12 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
->  			return -EOPNOTSUPP;
->  		}
->  
-> +		if (prog->expected_attach_type == BPF_MODIFY_RETURN &&
-> +		    func_model_returns_void(&tgt_info->fmodel)) {
-> +			bpf_log(log, "%s() returns void and is not modifiable\n", tname);
-> +			return -EINVAL;
-> +		}
-> +
+>>
+>> In `bpf_prog_free_deferred()`, the program's last reference is already
+>> gone, there is no concurrent requeueing, and nothing ever calls
+>> `flush_rcu_work()` on `aux->rwork`. Drop the unnecessary `rwork` member
+>> to reduce `struct bpf_prog_aux` size, and reuse the existing `aux->rcu`
+>> and `aux->work` fields by calling `call_rcu()` and scheduling
+>> `bpf_prog_free_images()` on `bpf_prog_free_wq` in the RCU callback. This
+>> follows the same union reuse pattern already used by
+>> `__bpf_prog_put_noref()` and `bpf_prog_free()`.
+>>
+>> Signed-off-by: Pu Lehui <pulehui@huawei.com>
+>> ---
+>>   include/linux/bpf.h |  1 -
+>>   kernel/bpf/core.c   | 15 +++++++++++----
+>>   2 files changed, 11 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+>> index 2b2d7df14575..40335120ba8c 100644
+>> --- a/include/linux/bpf.h
+>> +++ b/include/linux/bpf.h
+>> @@ -2073,7 +2073,6 @@ struct bpf_prog_aux {
+>>   	union {
+>>   		struct work_struct work;
+>>   		struct rcu_head	rcu;
+>> -		struct rcu_work rwork;
+>>   	};
+>>   	struct bpf_stream *stream[2];
+>>   	spinlock_t st_ops_assoc_lock; /* protects st_ops_assoc */
+>> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+>> index dc000a6e137f..663808b39ce8 100644
+>> --- a/kernel/bpf/core.c
+>> +++ b/kernel/bpf/core.c
+>> @@ -3645,7 +3645,7 @@ static void bpf_prog_free_images(struct work_struct *work)
+>>   	struct bpf_prog_aux *aux;
+>>   	int i;
+>>   
+>> -	aux = container_of(to_rcu_work(work), struct bpf_prog_aux, rwork);
+>> +	aux = container_of(work, struct bpf_prog_aux, work);
+>>   	for (i = 0; i < aux->func_cnt; i++) {
+>>   		/* We can just unlink the subprog poke descriptor table as
+>>   		 * it was originally linked to the main program and is also
+>> @@ -3666,6 +3666,14 @@ static void bpf_prog_free_images(struct work_struct *work)
+>>   	}
+>>   }
+>>   
+>> +static void bpf_prog_free_images_rcu(struct rcu_head *rcu)
+>> +{
+>> +	struct bpf_prog_aux *aux = container_of(rcu, struct bpf_prog_aux, rcu);
+>> +
+>> +	INIT_WORK(&aux->work, bpf_prog_free_images);
+>> +	queue_work(bpf_prog_free_wq, &aux->work);
+>> +}
+>> +
+>>   /* Nobody calls the function any more. The image goes with the owner */
+>>   static void bpf_prog_kallsyms_del_entry(struct bpf_prog *entry)
+>>   {
+>> @@ -3713,11 +3721,10 @@ static void bpf_prog_free_deferred(struct work_struct *work)
+>>   	if (aux->dst_trampoline)
+>>   		bpf_trampoline_put(aux->dst_trampoline);
+>>   	/* The symbols are looked up under rcu_read_lock() */
+>> -	INIT_RCU_WORK(&aux->rwork, bpf_prog_free_images);
+>>   	if (ksyms)
+>> -		queue_rcu_work(bpf_prog_free_wq, &aux->rwork);
+>> +		call_rcu(&aux->rcu, bpf_prog_free_images_rcu);
+> 
+> 
+> Should call 'call_rcu_hurry()' here instead of 'call_rcu()'?
+> 'queue_rcu_work()' internally calls 'call_rcu_hurry()'.
 
-The fix looks good to me.
+Thanks for reviewing.
 
-Acked-by: Leon Hwang <leon.hwang@linux.dev>
+Since this path is purely asynchronous freeing with no flush_rcu_work()
+or synchronous waiters, and __bpf_prog_put_noref() already uses
+call_rcu() earlier in the same teardown chain, call_rcu() should be
+sufficient and consistent here.
 
-We already switch on prog->expected_attach_type above. I wonder if
-we could factor out the common checks into a helper to avoid testing
-the attach type again. The fsession check could benefit from this
-as well.
+Let me know if you still prefer call_rcu_hurry() to strictly match
+queue_rcu_work() under CONFIG_RCU_LAZY, and I can switch to it in v2.
 
-Anyway, this can be a separate cleanup.
-
-Thanks,
-Leon
-
->  		/*
->  		 * *.multi programs don't need an address during program
->  		 * verification, we just take the module ref if needed.
-
+> 
+> Other than this nit,
+> 
+> Acked-by: Leon Hwang <leon.hwang@linux.dev>
+> 
+> Thanks,
+> Leon
+> 
+>>   	else
+>> -		bpf_prog_free_images(&aux->rwork.work);
+>> +		bpf_prog_free_images(work);
+>>   }
+>>   
+>>   void bpf_prog_free(struct bpf_prog *fp)
+> 
+> 
+> 
