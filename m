@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343099;
-	b=32fQcah2PR4WiUI6utdbkfATr6zP2z7lDuhLZ7Mhy/3p6SXS3iGfQVX4tLMrqr2PbOqD
-	 ekdYnJa69RdhE56RqOkrZy76+efrpGr0YKA5NOa54vu9va+Vwa75x5VMc+gPbC9wgRJla
-	 I77yDLLlD1oAQK1COfZb4mbZmYLspxckrMpYdmlHkKNpCJ1wU3mtiqlvRf7H1SD4YP5nD
-	 NTpG9j4/8+9767MPy5WmQXG7kd3aPau5VIIbxpHe+oiWrqT0G5Z1bx4mMNQVkHzcHeXSL
-	 WJgeypSNlANLPH8uQMSgphfprdwcwRy+RzboyyW+SNnT/n+fK2BPH5qLxYzpDbUy0Fg==
+	t=1797343101;
+	b=vWkfZfCk+7jwtH1ZmKz1G/I932J2Am9CWpY332rpD6+dp0ukpbNP25Ukr3sii6IR+OYw
+	 U7F4n9iAvQXEhAbtICNfRMJJe9HhV/FiisBQPxuxUFocJKmGepXnmXwEiGCN3zvD+ZhBI
+	 52GhU+te32z3iwHmcobFdn/IV9h2umi33K+sHau5Bn23bOihCNvkdWaDw+nd45f4cVnt+
+	 /M0hqkFQUSwmRo3R2tIOmduUxjYlPmD+XRUk+IRsuP+ycD09TsPdrPdFJVBgc6DnFBP87
+	 emyhqs5OoxttrGso6CzckU+BgTVnImf4F/SvaCRT14lQMHVzEqEW84CR8CrgoKT4x3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343101;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=ev3uYG80kzb7jf2I4rj+huFy/Abwyf15EY4ffdnZU68=;
-	b=CZ/mI739LkNkAbTFZrBlq9z9iQjypjzITDpVhu+F0Wk4LtuohaIVKpTfZhlAT82J8PsI
-	 JwC/M4jBTRiYDiKALR/1tcegM2sXKP2JwEmbDSKC9Wg4w/KdyO+MgKGiu8zohOJvBSuNo
-	 AAqyluIKTp153zZ5Z1RI8UrbKIIf96aVLbiMcdgu1a16e+WX9eRiA9zSCun7zaql2n4Gy
-	 iV1PwpnJ+tw/NUtq7lTgMlw9oZrlQWuxoPGk2syOBny3YhUrgYec6uA0+I+rDNlUNVP7d
-	 PZv8C3ti08PhioJH1Afu1Z5ntEaoLr6KCQBljn0ksSQo5ke0n/roXjnB/DxuyvGTIXQ==
+	bh=n2yVed7fMW8VmI6MNLnrEb6A7PXFyy4i8+9TGoMbcSs=;
+	b=jlDla6E3YSZkLeu378lZulosLgayGaxbPTOBq0bISvn7O0rgm3FbU0FyU03pH3gmkpfY
+	 aAgQH7SVt4EynifKjgw4DfdWfNH/AaK0hrJpCrARzKAmljGR/NEHV6Ll//yA+oAY9jSUI
+	 OiRLL5eyd9cr8NrfVlX3k+hnrN9fVnfrnkKgAFi1St4NIyX6HHOSxG5+6O/laX0OLTUA3
+	 t2Rd8OuoO/8jABVAZDgq+2ZSzJhqmttV2Lj/Sui3Hm/zfZNv7bwN0TJ1lTV503D213pl1
+	 ZLstyRirYOXy5zcCeq6+fCZemv6doHRHC0nvT75L0tflQ9Zwlp+R16D+LFJOMqIVCiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ev8VZOiU;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ddVuiNTv;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E43E606A324
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 13:58:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E43E606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A91E606A326
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 13:58:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A91E606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ev8VZOiU
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ddVuiNTv
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B4DDA1A1AC9;
-	Tue, 15 Dec 2026 13:58:16 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 7E3C0C08CBD;
+	Tue, 15 Dec 2026 13:58:36 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 856CE60080;
-	Tue, 15 Dec 2026 13:58:16 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 40A55103C1415;
-	Tue, 15 Dec 2026 14:58:11 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AE3B860080;
+	Tue, 15 Dec 2026 13:58:19 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 34482103C1B8D;
+	Tue, 15 Dec 2026 14:58:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797343094; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797343098; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=ev3uYG80kzb7jf2I4rj+huFy/Abwyf15EY4ffdnZU68=;
-	b=ev8VZOiUn14YPhEA5yxfT/2yJvnKb6+CPgW/se6JO/PCs/KWLprKnRbHmoJGgSbAoQM4Ne
-	3UvYkoxivVXJEyuxSsSE2gD17Z3r2rlZhUfpqYI77ha1XXSDxJtJTi2ScndIRErgNb7d1+
-	YuGiIw2dWR5/0vXy2AOUX/bLfRNB5h5OjM0wFsvLgT0YmXWfp+oy9B/76VKKZzL1f/V3g7
-	E1FFLPW0FVQQFM1YIW9s0xC4/g577eEHSbyN6//Q/6Kn0i1rYtkynMKPQtccXkMIWTXjqf
-	KR/5E9sro4fAp8QunKCFTXzD8NDfvlQp3L36GC1IZZ2DE3PaSOvdaKEFwHw2xg==
+	bh=n2yVed7fMW8VmI6MNLnrEb6A7PXFyy4i8+9TGoMbcSs=;
+	b=ddVuiNTvSlV+VxbsjIgJUzp1AW+WTDsuvSg9E6VKoT1QoldiYdRLGQfVlbjjo6bd8XyROO
+	SmP1aYENAQbgmVn+48kXGuEzl1K3KIxKlM0tGE8zGiANnbGr0VcrntK0ZGCSFNprAYVRgL
+	DEZcCcUOST6IOhWjsrwJy+mzn9gvVdRNWYpbEkwKN4mAh8VSizMUqaTPl8MtKSzTUqwMw+
+	MG/I8vELEudxM2bZJ7R2T1bLJ+/49ZDHeFIkZ0zRPyeH4SkcWWvdV7CKpI9QfdWVAVWfn9
+	nW1AX9C8pOi2UIrXrJ8LFhCDO17g0DhsonIAkvLTmidwLJbTeIYJbSmBlZzeIA==
 From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-Date: Tue, 15 Dec 2026 14:57:55 +0100
-Subject: [PATCH bpf-next 3/6] selftests/bpf: Add tests for other bpf_perf_
- helpers
+Date: Tue, 15 Dec 2026 14:57:56 +0100
+Subject: [PATCH bpf-next 4/6] samples/bpf: drop the trace_event sample
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-clean_bpf_samples-v1-3-2095cdeda6a4@bootlin.com>
+Message-Id: <20261215-clean_bpf_samples-v1-4-2095cdeda6a4@bootlin.com>
 References: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
 In-Reply-To: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
 To: Alexei Starovoitov <ast@kernel.org>, 
@@ -86,230 +85,523 @@ Cc: ebpf@linuxfoundation.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-bpf_perf_event_read() and bpf_perf_prog_read_value have no selftest
-coverage, even though they are showcased in some samples in sample/bpf;
-only bpf_perf_event_read_value variant is exercised.
+The trace_event sample attaches a perf_event program on various perf
+events:
+- HW CPU cycles
+- SW CPU clock
+- HW cache L1D
+- HW cache branch misses
+- retired instructions
+- intel lock loads
 
-Add two small subtests in perf_event_helpers to validate the basic
-behavior of those helpers.
-- bpf_perf_event_read can be used in raw_tp programs, so make the test
-  similar to those already existing in test_perf_event_helpers, and use
-  BPF_PROG_TEST_RUN to execute the test
-- bpf_perf_prog_read_value can only be used in a perf_event program, so
-  create a dedicated perf_event program and run it for real, ensure that
-  it is indeed triggered and able to retrieve a counter value with
-  bbpf_perf_prog_read_value.
+The BPF part then retrieves some info about the execution context, like
+task name, user and kernel stacks and perf event value. Those info are
+passed to userspace through some maps (hash map and stack map).
 
-Refactor the existing test method to share it between subtests, and
-while at it, use proper ASSERT macros.
+The bpf features exercized by this sample are already covered in
+selftests:
+- the selftests contain many perf event programs attached on a variety
+  of perf events
+- bpf_get_current_comm is used in various selftests, iters.c checks that
+  we are reading the beginning of "test_progs" in the returned comm name
+- bpf_get_stackid are exercized in various selftests, like
+  perf_event_stackmap
+- bpf_perf_prog_read_value has a basic test in perf_event_helpers.c
+- hashmap manipulations are the base of many selftests
+
+Drop the overlapping sample.
 
 Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
 ---
- .../selftests/bpf/prog_tests/perf_event_helpers.c  | 112 ++++++++++++++++-----
- .../selftests/bpf/progs/test_perf_event_helpers.c  |  33 ++++++
- 2 files changed, 119 insertions(+), 26 deletions(-)
+ samples/bpf/.gitignore         |   1 -
+ samples/bpf/Makefile           |   3 -
+ samples/bpf/trace_event_kern.c |  79 ---------
+ samples/bpf/trace_event_user.c | 352 -----------------------------------------
+ 4 files changed, 435 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-index 9721f5bbd37a..5cefd135109d 100644
---- a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-+++ b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-@@ -4,12 +4,10 @@
- #include <linux/bpf.h>
- #include "test_perf_event_helpers.skel.h"
- 
--static int duration;
+diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
+index 1f79ab39ced2..a9e918b3bbd3 100644
+--- a/samples/bpf/.gitignore
++++ b/samples/bpf/.gitignore
+@@ -27,7 +27,6 @@ test_current_task_under_cgroup
+ test_lru_dist
+ test_map_in_map
+ test_probe_write_user
+-trace_event
+ trace_output
+ tracex1
+ tracex2
+diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
+index 702d4850b063..c01c5eb6e66a 100644
+--- a/samples/bpf/Makefile
++++ b/samples/bpf/Makefile
+@@ -23,7 +23,6 @@ tprogs-y += offwaketime
+ tprogs-y += spintest
+ tprogs-y += map_perf_test
+ tprogs-y += xdp_router_ipv4
+-tprogs-y += trace_event
+ tprogs-y += sampleip
+ tprogs-y += tc_l2_redirect
+ tprogs-y += lwt_len_hist
+@@ -63,7 +62,6 @@ lathist-objs := lathist_user.o
+ offwaketime-objs := offwaketime_user.o $(TRACE_HELPERS)
+ spintest-objs := spintest_user.o $(TRACE_HELPERS)
+ map_perf_test-objs := map_perf_test_user.o
+-trace_event-objs := trace_event_user.o $(TRACE_HELPERS)
+ sampleip-objs := sampleip_user.o $(TRACE_HELPERS)
+ tc_l2_redirect-objs := tc_l2_redirect_user.o
+ lwt_len_hist-objs := lwt_len_hist_user.o
+@@ -98,7 +96,6 @@ always-y += offwaketime.bpf.o
+ always-y += spintest.bpf.o
+ always-y += map_perf_test.bpf.o
+ always-y += parse_varlen.o parse_simple.o parse_ldabs.o
+-always-y += trace_event_kern.o
+ always-y += sampleip_kern.o
+ always-y += lwt_len_hist.bpf.o
+ always-y += xdp_tx_iptunnel_kern.o
+diff --git a/samples/bpf/trace_event_kern.c b/samples/bpf/trace_event_kern.c
+deleted file mode 100644
+index 0bba5fcd7d24..000000000000
+--- a/samples/bpf/trace_event_kern.c
++++ /dev/null
+@@ -1,79 +0,0 @@
+-/* Copyright (c) 2016 Facebook
+- *
+- * This program is free software; you can redistribute it and/or
+- * modify it under the terms of version 2 of the GNU General Public
+- * License as published by the Free Software Foundation.
+- */
+-#include <linux/ptrace.h>
+-#include <uapi/linux/bpf.h>
+-#include <uapi/linux/bpf_perf_event.h>
+-#include <uapi/linux/perf_event.h>
+-#include <bpf/bpf_helpers.h>
+-#include <bpf/bpf_tracing.h>
 -
--static void test_one_map(struct bpf_map *map, struct bpf_program *prog,
--			 bool has_share_pe)
-+static int setup_and_run(struct bpf_map *map, struct bpf_program *prog,
-+			 int *prog_retval)
- {
--	int err, key = 0, pfd = -1, mfd = bpf_map__fd(map);
-+	int err, key = 0, pfd = -1;
- 	DECLARE_LIBBPF_OPTS(bpf_test_run_opts, opts);
- 	struct perf_event_attr attr = {
- 		.size = sizeof(struct perf_event_attr),
-@@ -19,36 +17,92 @@ static void test_one_map(struct bpf_map *map, struct bpf_program *prog,
- 
- 	pfd = syscall(__NR_perf_event_open, &attr, 0 /* pid */,
- 		      -1 /* cpu 0 */, -1 /* group id */, 0 /* flags */);
--	if (CHECK(pfd < 0, "perf_event_open", "failed\n"))
+-struct key_t {
+-	char comm[TASK_COMM_LEN];
+-	u32 kernstack;
+-	u32 userstack;
+-};
+-
+-struct {
+-	__uint(type, BPF_MAP_TYPE_HASH);
+-	__type(key, struct key_t);
+-	__type(value, u64);
+-	__uint(max_entries, 10000);
+-} counts SEC(".maps");
+-
+-struct {
+-	__uint(type, BPF_MAP_TYPE_STACK_TRACE);
+-	__uint(key_size, sizeof(u32));
+-	__uint(value_size, PERF_MAX_STACK_DEPTH * sizeof(u64));
+-	__uint(max_entries, 10000);
+-} stackmap SEC(".maps");
+-
+-#define KERN_STACKID_FLAGS (0 | BPF_F_FAST_STACK_CMP)
+-#define USER_STACKID_FLAGS (0 | BPF_F_FAST_STACK_CMP | BPF_F_USER_STACK)
+-
+-SEC("perf_event")
+-int bpf_prog1(struct bpf_perf_event_data *ctx)
+-{
+-	char time_fmt1[] = "Time Enabled: %llu, Time Running: %llu";
+-	char time_fmt2[] = "Get Time Failed, ErrCode: %d";
+-	char addr_fmt[] = "Address recorded on event: %llx";
+-	char fmt[] = "CPU-%d period %lld ip %llx";
+-	u32 cpu = bpf_get_smp_processor_id();
+-	struct bpf_perf_event_value value_buf;
+-	struct key_t key;
+-	u64 *val, one = 1;
+-	int ret;
+-
+-	if (ctx->sample_period < 10000)
+-		/* ignore warmup */
+-		return 0;
+-	bpf_get_current_comm(&key.comm, sizeof(key.comm));
+-	key.kernstack = bpf_get_stackid(ctx, &stackmap, KERN_STACKID_FLAGS);
+-	key.userstack = bpf_get_stackid(ctx, &stackmap, USER_STACKID_FLAGS);
+-	if ((int)key.kernstack < 0 && (int)key.userstack < 0) {
+-		bpf_trace_printk(fmt, sizeof(fmt), cpu, ctx->sample_period,
+-				 PT_REGS_IP(&ctx->regs));
+-		return 0;
+-	}
+-
+-	ret = bpf_perf_prog_read_value(ctx, (void *)&value_buf, sizeof(struct bpf_perf_event_value));
+-	if (!ret)
+-	  bpf_trace_printk(time_fmt1, sizeof(time_fmt1), value_buf.enabled, value_buf.running);
+-	else
+-	  bpf_trace_printk(time_fmt2, sizeof(time_fmt2), ret);
+-
+-	if (ctx->addr != 0)
+-	  bpf_trace_printk(addr_fmt, sizeof(addr_fmt), ctx->addr);
+-
+-	val = bpf_map_lookup_elem(&counts, &key);
+-	if (val)
+-		(*val)++;
+-	else
+-		bpf_map_update_elem(&counts, &key, &one, BPF_NOEXIST);
+-	return 0;
+-}
+-
+-char _license[] SEC("license") = "GPL";
+diff --git a/samples/bpf/trace_event_user.c b/samples/bpf/trace_event_user.c
+deleted file mode 100644
+index 9664749bf618..000000000000
+--- a/samples/bpf/trace_event_user.c
++++ /dev/null
+@@ -1,352 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-only
+-/* Copyright (c) 2016 Facebook
+- */
+-#include <stdio.h>
+-#include <unistd.h>
+-#include <stdlib.h>
+-#include <stdbool.h>
+-#include <string.h>
+-#include <linux/perf_event.h>
+-#include <linux/bpf.h>
+-#include <signal.h>
+-#include <errno.h>
+-#include <sys/resource.h>
+-#include <bpf/bpf.h>
+-#include <bpf/libbpf.h>
+-#include "perf-sys.h"
+-#include "trace_helpers.h"
+-
+-#define SAMPLE_FREQ 50
+-
+-static int pid;
+-/* counts, stackmap */
+-static int map_fd[2];
+-struct bpf_program *prog;
+-static bool sys_read_seen, sys_write_seen;
+-
+-static void print_ksym(__u64 addr)
+-{
+-	struct ksym *sym;
+-
+-	if (!addr)
 -		return;
-+	if (!ASSERT_GT(pfd, 0, "perf_event_open"))
-+		return pfd;
- 
--	err = bpf_map_update_elem(mfd, &key, &pfd, BPF_ANY);
-+	err = bpf_map_update_elem(bpf_map__fd(map), &key, &pfd, BPF_ANY);
- 	close(pfd);
--	if (CHECK(err < 0, "bpf_map_update_elem", "failed\n"))
+-	sym = ksym_search(addr);
+-	if (!sym) {
+-		printf("ksym not found. Is kallsyms loaded?\n");
 -		return;
-+	if (!ASSERT_OK(err, "bpf_map_update_elem"))
-+		return err;
- 
- 	err = bpf_prog_test_run_opts(bpf_program__fd(prog), &opts);
--	if (CHECK(err < 0, "bpf_prog_test_run_opts", "failed\n"))
+-	}
+-
+-	printf("%s;", sym->name);
+-	if (!strstr(sym->name, "sys_read"))
+-		sys_read_seen = true;
+-	else if (!strstr(sym->name, "sys_write"))
+-		sys_write_seen = true;
+-}
+-
+-static void print_addr(__u64 addr)
+-{
+-	if (!addr)
 -		return;
--	if (CHECK(opts.retval != 0, "bpf_perf_event_read_value",
--		  "failed with %d\n", opts.retval))
-+	if (!err)
-+		*prog_retval = opts.retval;
-+
-+	return err;
-+}
-+
-+static void test_one_map(struct bpf_map *map, struct bpf_program *prog,
-+			 bool has_share_pe)
-+{
-+	int err, prog_retval;
-+	DECLARE_LIBBPF_OPTS(bpf_test_run_opts, opts);
-+
-+	err = setup_and_run(map, prog, &prog_retval);
-+	if (!ASSERT_EQ(err, 0, "bpf run syscall") ||
-+	    !ASSERT_EQ(prog_retval, 0, "bpf_perf_event_read_value prog_retval"))
- 		return;
- 
- 	/* closing mfd, prog still holds a reference on map */
--	close(mfd);
-+	close(bpf_map__fd(map));
- 
- 	err = bpf_prog_test_run_opts(bpf_program__fd(prog), &opts);
--	if (CHECK(err < 0, "bpf_prog_test_run_opts", "failed\n"))
-+	if (!ASSERT_OK(err, "bpf_prog_test_run_opts"))
- 		return;
- 
--	if (has_share_pe) {
--		CHECK(opts.retval != 0, "bpf_perf_event_read_value",
--		      "failed with %d\n", opts.retval);
+-	printf("%llx;", addr);
+-}
+-
+-#define TASK_COMM_LEN 16
+-
+-struct key_t {
+-	char comm[TASK_COMM_LEN];
+-	__u32 kernstack;
+-	__u32 userstack;
+-};
+-
+-static void print_stack(struct key_t *key, __u64 count)
+-{
+-	__u64 ip[PERF_MAX_STACK_DEPTH] = {};
+-	static bool warned;
+-	int i;
+-
+-	printf("%3lld %s;", count, key->comm);
+-	if (bpf_map_lookup_elem(map_fd[1], &key->kernstack, ip) != 0) {
+-		printf("---;");
 -	} else {
--		CHECK(opts.retval != -ENOENT, "bpf_perf_event_read_value",
--		      "should have failed with %d, but got %d\n", -ENOENT,
--		      opts.retval);
-+	if (has_share_pe)
-+		ASSERT_OK(opts.retval, "bpf_perf_event_read_value");
-+	else
-+		ASSERT_EQ(opts.retval, -ENOENT, "bpf_perf_event_read_value");
-+}
-+
-+/* bpf_perf_event_read() returns the counter value directly, not an error. */
-+static void test_legacy_read(struct bpf_map *map, struct bpf_program *prog)
-+{
-+	int err, prog_retval;
-+
-+	err = setup_and_run(map, prog, &prog_retval);
-+
-+	if (ASSERT_EQ(err, 0, "bpf run syscall"))
-+		ASSERT_GT(prog_retval, 0, "bpf_perf_event_read retval");
-+}
-+
-+static void test_prog_read_value(struct test_perf_event_helpers *skel)
-+{
-+	struct perf_event_attr attr = {
-+		.size = sizeof(struct perf_event_attr),
-+		.type = PERF_TYPE_SOFTWARE,
-+		.config = PERF_COUNT_SW_CPU_CLOCK,
-+		.sample_type = PERF_SAMPLE_IP,
-+		.freq = 1,
-+		.sample_freq = read_perf_max_sample_freq(),
-+	};
-+	struct bpf_link *link;
-+	int pfd;
-+
-+	pfd = syscall(__NR_perf_event_open, &attr, -1 /* pid */,
-+		      0 /* cpu */, -1 /* group id */, 0 /* flags */);
-+	if (pfd < 0) {
-+		printf("%s:SKIP:perf_event_open failed (errno %d)\n", __func__, errno);
-+		test__skip();
-+		return;
- 	}
-+
-+	link = bpf_program__attach_perf_event(skel->progs.read_prog_value, pfd);
-+	if (!ASSERT_OK_PTR(link, "attach_perf_event")) {
-+		close(pfd);
-+		return;
-+	}
-+
-+	usleep(100);
-+
-+	ASSERT_OK(skel->data->read_prog_value_ret, "bpf_perf_prog_read_value");
-+	ASSERT_GT(skel->bss->read_prog_value_counter, 0, "read_prog_value_counter");
-+	ASSERT_GT(skel->bss->read_prog_value_enabled, 0, "read_prog_value_enabled");
-+	ASSERT_GT(skel->bss->read_prog_value_running, 0, "read_prog_value_running");
-+
-+	bpf_link__destroy(link);
-+	close(pfd);
- }
- 
- void test_perf_event_helpers(void)
-@@ -56,11 +110,17 @@ void test_perf_event_helpers(void)
- 	struct test_perf_event_helpers *skel;
- 
- 	skel = test_perf_event_helpers__open_and_load();
--	if (CHECK(!skel, "skel_open", "failed to open skeleton\n"))
-+	if (!ASSERT_OK_PTR(skel, "skel_open"))
- 		return;
- 
--	test_one_map(skel->maps.array_1, skel->progs.read_array_1, false);
--	test_one_map(skel->maps.array_2, skel->progs.read_array_2, true);
-+	if (test__start_subtest("preserve_elems")) {
-+		test_one_map(skel->maps.array_1, skel->progs.read_array_1, false);
-+		test_one_map(skel->maps.array_2, skel->progs.read_array_2, true);
-+	}
-+	if (test__start_subtest("legacy_read"))
-+		test_legacy_read(skel->maps.array_3, skel->progs.read_array_1_legacy);
-+	if (test__start_subtest("prog_read_value"))
-+		test_prog_read_value(skel);
- 
- 	test_perf_event_helpers__destroy(skel);
- }
-diff --git a/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c b/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c
-index 1249a945699f..2fc926327a87 100644
---- a/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c
-+++ b/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c
-@@ -19,6 +19,13 @@ struct {
- 	__uint(map_flags, BPF_F_PRESERVE_ELEMS);
- } array_2 SEC(".maps");
- 
-+struct {
-+	__uint(type, BPF_MAP_TYPE_PERF_EVENT_ARRAY);
-+	__uint(max_entries, 1);
-+	__type(key, int);
-+	__type(value, int);
-+} array_3 SEC(".maps");
-+
- SEC("raw_tp/sched_switch")
- int BPF_PROG(read_array_1)
- {
-@@ -35,4 +42,30 @@ int BPF_PROG(read_array_2)
- 	return bpf_perf_event_read_value(&array_2, 0, &val, sizeof(val));
- }
- 
-+SEC("raw_tp/sched_switch")
-+int BPF_PROG(read_array_1_legacy)
-+{
-+	return bpf_perf_event_read(&array_3, 0);
-+}
-+
-+long read_prog_value_ret = 1;
-+long read_prog_value_counter = 0;
-+long read_prog_value_enabled = 0;
-+long read_prog_value_running = 0;
-+
-+SEC("perf_event")
-+int read_prog_value(struct bpf_perf_event_data *ctx)
-+{
-+	struct bpf_perf_event_value value;
-+
-+	read_prog_value_ret =
-+		bpf_perf_prog_read_value(ctx, &value, sizeof(value));
-+	if (!read_prog_value_ret) {
-+		read_prog_value_counter = value.counter;
-+		read_prog_value_enabled = value.enabled;
-+		read_prog_value_running = value.running;
-+	}
-+	return 0;
-+}
-+
- char LICENSE[] SEC("license") = "GPL";
+-		for (i = PERF_MAX_STACK_DEPTH - 1; i >= 0; i--)
+-			print_ksym(ip[i]);
+-	}
+-	printf("-;");
+-	if (bpf_map_lookup_elem(map_fd[1], &key->userstack, ip) != 0) {
+-		printf("---;");
+-	} else {
+-		for (i = PERF_MAX_STACK_DEPTH - 1; i >= 0; i--)
+-			print_addr(ip[i]);
+-	}
+-	if (count < 6)
+-		printf("\r");
+-	else
+-		printf("\n");
+-
+-	if (key->kernstack == -EEXIST && !warned) {
+-		printf("stackmap collisions seen. Consider increasing size\n");
+-		warned = true;
+-	} else if ((int)key->kernstack < 0 && (int)key->userstack < 0) {
+-		printf("err stackid %d %d\n", key->kernstack, key->userstack);
+-	}
+-}
+-
+-static void err_exit(int err)
+-{
+-	kill(pid, SIGKILL);
+-	exit(err);
+-}
+-
+-static void print_stacks(void)
+-{
+-	struct key_t key = {}, next_key;
+-	__u64 value;
+-	__u32 stackid = 0, next_id;
+-	int error = 1, fd = map_fd[0], stack_map = map_fd[1];
+-
+-	sys_read_seen = sys_write_seen = false;
+-	while (bpf_map_get_next_key(fd, &key, &next_key) == 0) {
+-		bpf_map_lookup_elem(fd, &next_key, &value);
+-		print_stack(&next_key, value);
+-		bpf_map_delete_elem(fd, &next_key);
+-		key = next_key;
+-	}
+-	printf("\n");
+-	if (!sys_read_seen || !sys_write_seen) {
+-		printf("BUG kernel stack doesn't contain sys_read() and sys_write()\n");
+-		err_exit(error);
+-	}
+-
+-	/* clear stack map */
+-	while (bpf_map_get_next_key(stack_map, &stackid, &next_id) == 0) {
+-		bpf_map_delete_elem(stack_map, &next_id);
+-		stackid = next_id;
+-	}
+-}
+-
+-static inline int generate_load(void)
+-{
+-	if (system("dd if=/dev/zero of=/dev/null count=5000k status=none") < 0) {
+-		printf("failed to generate some load with dd: %s\n", strerror(errno));
+-		return -1;
+-	}
+-
+-	return 0;
+-}
+-
+-static void test_perf_event_all_cpu(struct perf_event_attr *attr)
+-{
+-	int nr_cpus = sysconf(_SC_NPROCESSORS_ONLN);
+-	struct bpf_link **links = calloc(nr_cpus, sizeof(struct bpf_link *));
+-	int i, pmu_fd, error = 1;
+-
+-	if (!links) {
+-		printf("malloc of links failed\n");
+-		goto err;
+-	}
+-
+-	/* system wide perf event, no need to inherit */
+-	attr->inherit = 0;
+-
+-	/* open perf_event on all cpus */
+-	for (i = 0; i < nr_cpus; i++) {
+-		pmu_fd = sys_perf_event_open(attr, -1, i, -1, 0);
+-		if (pmu_fd < 0) {
+-			printf("sys_perf_event_open failed\n");
+-			goto all_cpu_err;
+-		}
+-		links[i] = bpf_program__attach_perf_event(prog, pmu_fd);
+-		if (libbpf_get_error(links[i])) {
+-			printf("bpf_program__attach_perf_event failed\n");
+-			links[i] = NULL;
+-			close(pmu_fd);
+-			goto all_cpu_err;
+-		}
+-	}
+-
+-	if (generate_load() < 0)
+-		goto all_cpu_err;
+-
+-	print_stacks();
+-	error = 0;
+-all_cpu_err:
+-	for (i--; i >= 0; i--)
+-		bpf_link__destroy(links[i]);
+-err:
+-	free(links);
+-	if (error)
+-		err_exit(error);
+-}
+-
+-static void test_perf_event_task(struct perf_event_attr *attr)
+-{
+-	struct bpf_link *link = NULL;
+-	int pmu_fd, error = 1;
+-
+-	/* per task perf event, enable inherit so the "dd ..." command can be traced properly.
+-	 * Enabling inherit will cause bpf_perf_prog_read_time helper failure.
+-	 */
+-	attr->inherit = 1;
+-
+-	/* open task bound event */
+-	pmu_fd = sys_perf_event_open(attr, 0, -1, -1, 0);
+-	if (pmu_fd < 0) {
+-		printf("sys_perf_event_open failed\n");
+-		goto err;
+-	}
+-	link = bpf_program__attach_perf_event(prog, pmu_fd);
+-	if (libbpf_get_error(link)) {
+-		printf("bpf_program__attach_perf_event failed\n");
+-		link = NULL;
+-		close(pmu_fd);
+-		goto err;
+-	}
+-
+-	if (generate_load() < 0)
+-		goto err;
+-
+-	print_stacks();
+-	error = 0;
+-err:
+-	bpf_link__destroy(link);
+-	if (error)
+-		err_exit(error);
+-}
+-
+-static void test_bpf_perf_event(void)
+-{
+-	struct perf_event_attr attr_type_hw = {
+-		.sample_freq = SAMPLE_FREQ,
+-		.freq = 1,
+-		.type = PERF_TYPE_HARDWARE,
+-		.config = PERF_COUNT_HW_CPU_CYCLES,
+-	};
+-	struct perf_event_attr attr_type_sw = {
+-		.sample_freq = SAMPLE_FREQ,
+-		.freq = 1,
+-		.type = PERF_TYPE_SOFTWARE,
+-		.config = PERF_COUNT_SW_CPU_CLOCK,
+-	};
+-	struct perf_event_attr attr_hw_cache_l1d = {
+-		.sample_freq = SAMPLE_FREQ,
+-		.freq = 1,
+-		.type = PERF_TYPE_HW_CACHE,
+-		.config =
+-			PERF_COUNT_HW_CACHE_L1D |
+-			(PERF_COUNT_HW_CACHE_OP_READ << 8) |
+-			(PERF_COUNT_HW_CACHE_RESULT_ACCESS << 16),
+-	};
+-	struct perf_event_attr attr_hw_cache_branch_miss = {
+-		.sample_freq = SAMPLE_FREQ,
+-		.freq = 1,
+-		.type = PERF_TYPE_HW_CACHE,
+-		.config =
+-			PERF_COUNT_HW_CACHE_BPU |
+-			(PERF_COUNT_HW_CACHE_OP_READ << 8) |
+-			(PERF_COUNT_HW_CACHE_RESULT_MISS << 16),
+-	};
+-	struct perf_event_attr attr_type_raw = {
+-		.sample_freq = SAMPLE_FREQ,
+-		.freq = 1,
+-		.type = PERF_TYPE_RAW,
+-		/* Intel Instruction Retired */
+-		.config = 0xc0,
+-	};
+-	struct perf_event_attr attr_type_raw_lock_load = {
+-		.sample_freq = SAMPLE_FREQ,
+-		.freq = 1,
+-		.type = PERF_TYPE_RAW,
+-		/* Intel MEM_UOPS_RETIRED.LOCK_LOADS */
+-		.config = 0x21d0,
+-		/* Request to record lock address from PEBS */
+-		.sample_type = PERF_SAMPLE_ADDR,
+-		/* Record address value requires precise event */
+-		.precise_ip = 2,
+-	};
+-
+-	printf("Test HW_CPU_CYCLES\n");
+-	test_perf_event_all_cpu(&attr_type_hw);
+-	test_perf_event_task(&attr_type_hw);
+-
+-	printf("Test SW_CPU_CLOCK\n");
+-	test_perf_event_all_cpu(&attr_type_sw);
+-	test_perf_event_task(&attr_type_sw);
+-
+-	printf("Test HW_CACHE_L1D\n");
+-	test_perf_event_all_cpu(&attr_hw_cache_l1d);
+-	test_perf_event_task(&attr_hw_cache_l1d);
+-
+-	printf("Test HW_CACHE_BPU\n");
+-	test_perf_event_all_cpu(&attr_hw_cache_branch_miss);
+-	test_perf_event_task(&attr_hw_cache_branch_miss);
+-
+-	printf("Test Instruction Retired\n");
+-	test_perf_event_all_cpu(&attr_type_raw);
+-	test_perf_event_task(&attr_type_raw);
+-
+-	printf("Test Lock Load\n");
+-	test_perf_event_all_cpu(&attr_type_raw_lock_load);
+-	test_perf_event_task(&attr_type_raw_lock_load);
+-
+-	printf("*** PASS ***\n");
+-}
+-
+-
+-int main(int argc, char **argv)
+-{
+-	struct bpf_object *obj = NULL;
+-	char filename[256];
+-	int error = 1;
+-
+-	snprintf(filename, sizeof(filename), "%s_kern.o", argv[0]);
+-
+-	signal(SIGINT, err_exit);
+-	signal(SIGTERM, err_exit);
+-
+-	if (load_kallsyms()) {
+-		printf("failed to process /proc/kallsyms\n");
+-		goto cleanup;
+-	}
+-
+-	obj = bpf_object__open_file(filename, NULL);
+-	if (libbpf_get_error(obj)) {
+-		printf("opening BPF object file failed\n");
+-		obj = NULL;
+-		goto cleanup;
+-	}
+-
+-	prog = bpf_object__find_program_by_name(obj, "bpf_prog1");
+-	if (!prog) {
+-		printf("finding a prog in obj file failed\n");
+-		goto cleanup;
+-	}
+-
+-	/* load BPF program */
+-	if (bpf_object__load(obj)) {
+-		printf("loading BPF object file failed\n");
+-		goto cleanup;
+-	}
+-
+-	map_fd[0] = bpf_object__find_map_fd_by_name(obj, "counts");
+-	map_fd[1] = bpf_object__find_map_fd_by_name(obj, "stackmap");
+-	if (map_fd[0] < 0 || map_fd[1] < 0) {
+-		printf("finding a counts/stackmap map in obj file failed\n");
+-		goto cleanup;
+-	}
+-
+-	pid = fork();
+-	if (pid == 0) {
+-		read_trace_pipe();
+-		return 0;
+-	} else if (pid == -1) {
+-		printf("couldn't spawn process\n");
+-		goto cleanup;
+-	}
+-
+-	test_bpf_perf_event();
+-	error = 0;
+-
+-cleanup:
+-	bpf_object__close(obj);
+-	err_exit(error);
+-}
 
 -- 
 2.56.1
