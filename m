@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351237;
-	b=KFvO9UaUoiqy5Mb7vKZaq8hInDB8goCdgsd9IeVD/cIDuYhxmTJzAfsSpTq89mmuvuSE
-	 ly1n8+LILg5ZfUb4UQVx4O8tszNJDgX4ZoXBubHXV8XzfGOJt24bUtcPHDow8erQBbTqP
-	 /zlUFIeGy73Ychm6cSTcZgtUP25E6LuYU7BQWCEN9ht9MLd7M5nVwI3DsfSvcG9ymI+kh
-	 4zSUS/jsdBeSY8F9y3kh/tg5larFbmTCZfvnAHSN1cwL1dlwa2OTlunXgAn1z4cFsqjFL
-	 gMfRgC9SS5jjFE6yi5Rz9VI1OD0H36LYaxAoQCIbTQsFylvhQew3WFCBxoQLbgact7w==
+	t=1797351250;
+	b=PwYVtc5oXd4AZ4t4v9w/TELpk0JXZIL67cSqC6iK80xz3faZAwshBPwA8Who+ZvBy4jW
+	 XZLzfFURA+1rHecfrLuAqXZhwd4+QQR5LC//ZqW+f/TK2cdL+wSH2rj5ZdbO+fhUTTSBm
+	 LquWnmz5imVIWD4Opqebx0G3G6GbwmhMXEMlb/wNqKRSfwsVUOfvUxq3rpEfWdTQBCs1g
+	 U5gF2v4KfTRRXTVnxEvQ/Se2iAaHX2GHFgAqw3bRQ2EekFtjE0Z+kZ1I4GzKoIBvUpYMu
+	 zUBHqWNRhkJlB+YroV2Q16kYWFKnlw3qyoZ20lnuN8CC+af5zvpVziJ69eTK7ornLFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351237;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RJpE+w9j8HBErKH5TB/1moOWoC8pvTK0nOQQUnk2kLk=;
-	b=gwqPum3ELn7qp/usBBNBgc0Gmdla9XmpJoMmHFeW3m6XG8dJ121nnruSrr+6zFbHp1pz
-	 L6mrtO1tyFJWaofOSrrCo4naKvaNBTzmm6qplSgT2c5up3YprwA0FWpPrnlco9G1KNI3i
-	 xxVCWkYnEwvxc1ngatbhGebkR5YLJGzwWUtyNH8a7aAOMHsPmXeUAr076nsWFwTBvern8
-	 LMDZKSGS9+2kOYY2qaHOlTTHJJE7rro8qyt0FEnJwmTIggivBAL8D/Ss+reJ2ZKSGYvYE
-	 6trKksltaBN8iqWT2wBaepWx2ml/4wcdKGqHP/j3kL5QxPEymqjNsrsC9btIRU9/yoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351250;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=OGtPi5lk2TqWgrL8LptlG9FHMsUAbVQ1vXQX3PAVZlM=;
+	b=Pl821DTrewc1qtyw7yAIkzzV8p13NdYEAxqlPhlHnJHizOdy/UWcfmEZAlje5Fg8B/7L
+	 eV0V7WkF51ax7bcX60NlZpmdun4MNItjgIeaFkZRV0oLz5BSfA1c99asNmmEsn7USySaO
+	 qCZ/163zJydWcpSjwTbdIWK4BsBPXRql40TMDAUOqt04jMCGaluVBa+zd1RxgKYU3CRLc
+	 40irDEKarAbh+oJf1m+CD6ejdGVXVfL+Ps65bFbQBhqMG+D2xsK3pgH4NYKYazSfHTEkU
+	 TUjC8QClQIzIOPpTTaiJC6WZBfg1Eu4F51whR0iO9QKodvL6e2R4BmZrQQs/kJq1Zhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEtR8UYd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=U8IwR19r;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDCB606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:13:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6F1606A326;
+	Tue, 15 Dec 2026 16:14:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6F1606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEtR8UYd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F391F00936;
-	Tue, 15 Dec 2026 16:13:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797351236;
-	bh=RJpE+w9j8HBErKH5TB/1moOWoC8pvTK0nOQQUnk2kLk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EEtR8UYdSFHc2HocYkojkvUQI+iSktOAXUFPsP4NR2ZT95IZXyn5MKbAi4uw5p7XQ
-	 qxpCqEKWwLDSiWP5hRWfpRvUCYWkgEtly1Ie5AvGWLPDLlM6Denabi805iUHM1DoTU
-	 iOPrDlHiodw7FRtzEQ6v3f/M3Tqnd1ilGq9f/b/jy8LKiiKm2jrMqiyCqVz4p4CjkN
-	 UE+Cug8IwZCWdwaNSrUJ23waAKh7TE7uOKWi3Jlr4WUvgobrSXkuFk1DmVPCD79EZN
-	 BUBXKeZdbuvQfVZywKJnSQX+Df7jHIuV+JPPWFd4hDsvNfhdEhEwzX6gNLDlwa/ZKL
-	 r9m4BC9TsPQQw==
-Message-ID: <sashiko-outbox-271057@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 2/5] geneve: restore inner protocol after
- GRO-hint decapsulation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyuwon Cho" <kyuwoncho18@gmail.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <8dc29511d9b7d948a19834d200019ebd379fe5f5.1797260836.git.kyuwoncho18@gmail.com>
-References: <cover.1797260836.git.kyuwoncho18@gmail.com>
- <8dc29511d9b7d948a19834d200019ebd379fe5f5.1797260836.git.kyuwoncho18@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=U8IwR19r
+Received: from omf08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7223C1C4048;
+	Tue, 15 Dec 2026 16:14:07 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf08.hostedemail.com (Postfix) with ESMTPA id 2DC6D20027;
+	Tue, 15 Dec 2026 16:14:04 +0000 (UTC)
+Date: Tue, 15 Dec 2026 11:14:02 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Ihor Solodrai <ihor.solodrai@linux.dev>, Mathieu
+ Desnoyers <mathieu.desnoyers@efficios.com>, Jann Horn <jannh@google.com>,
+ Oleg Nesterov <oleg@redhat.com>, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v2 2/3] tracing/perf: Wait for a normal RCU
+ grace period on kprobe unregister
+Message-ID: <20261215111402.7fa17921@gandalf.local.home>
+In-Reply-To: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-2-b14fc1b976d5@linux.dev>
+References: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-0-b14fc1b976d5@linux.dev>
+	<20261214-wip-bpf-detach-kprobe-gp-bn-v2-2-b14fc1b976d5@linux.dev>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,70 +66,41 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:13:54 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 2DC6D20027
+X-Stat-Signature: 9736idxscu9u98ktx7jmdya4au7445dg
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18AUBR6Jn3tGnhNoh0yzCEcIzKqFXBTeAs=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=OGtPi5lk2TqWgrL8LptlG9FHMsUAbVQ1vXQX3PAVZlM=; b=U8IwR19r4u+E0m51YwPFhx3ymxHyMIUR0Wnd66/R7a0tVxgMNOppiZFnZKdDnoumH/aGIRuOatHXyteJPC5rO3hBhsAQIF9BY+qqLJUEp3WUajLrepkqrtlWFplX5zNXFLlKIVELICPq6Xfw/eBlaRqGRJAeGvPmPjAYSUKK2Eo=
+X-HE-Tag: 1797351244-883013
+X-HE-Meta: U2FsdGVkX18gtW31uATgD7G5KpyEzSH4Cs0K8EWWeCEJy9ywQYDwHJEMREAZaqxo36vnzIaIo8Hsp8Frw6DQMT0G+B2UbxrY6HiQwgAk8Wl+nkwMk4o7LpAdUmjD2Lh1eQRyOQ98TJeeCJ6pR++kejrhuj44ENxPL98dBj6lI9/cvPKxDePZrcIbD5HdZWd2LJgLVNSLznnoWn3Jfn4BY9fxsL6SkMx/JugOodjAfKo40uL8M+2g0q9o5gDnywB34vZCcfea+EO3uhwIpLbFoEfM3bWhvKoMTDactYe7F5EJ1PrqX3KCFeJmbYkgv7ii
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] geneve: geneve_post_decap_hint() drops skb->inner_protocol_type
---
+On Mon, 14 Dec 2026 11:20:36 -0500
+Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
 
-commit d14548b2a4b8ea16fc9fed04b1b7a7653d994e30
-Author: Kyuwon Cho <kyuwoncho18@gmail.com>
-
-geneve: restore inner protocol after GRO-hint decapsulation
-
-This commit saves skb->inner_protocol before iptunnel_pull_header() in
-geneve_udp_encap_recv() and restores it in geneve_post_decap_hint() before
-setting skb->encapsulation.
-
-> diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
-> index 0ab729f055ea0..ee60449ffdbdd 100644
-> --- a/drivers/net/geneve.c
-> +++ b/drivers/net/geneve.c
-
-[ ... ]
-
-> @@ -628,6 +628,7 @@ static int geneve_post_decap_hint(const struct sock *=
-sk, struct sk_buff *skb,
->  	 * After stripping the outer encap, the packet still carries a
->  	 * tunnel encapsulation: the nested one.
+> diff --git a/kernel/trace/trace_event_perf.c b/kernel/trace/trace_event_perf.c
+> index a549897ee408f..51eed24fd58b4 100644
+> --- a/kernel/trace/trace_event_perf.c
+> +++ b/kernel/trace/trace_event_perf.c
+> @@ -163,9 +163,13 @@ static void perf_trace_event_unreg(struct perf_event *p_event)
+>  
+>  	/*
+>  	 * Ensure our callback won't be called anymore. The buffers
+> -	 * will be freed after that.
+> +	 * will be freed after that. Kprobe handlers run with preemption
+> +	 * disabled, so a normal RCU grace period is enough for them.
 >  	 */
-> +	skb_set_inner_protocol(skb, nested_proto);
->  	skb->encapsulation =3D 1;
-> =20
->  	/* GSO expect a valid transpor header, move it to the current one. */
+> -	tracepoint_synchronize_unregister();
+> +	if (tp_event->flags & TRACE_EVENT_FL_KPROBE)
+> +		synchronize_rcu();
+> +	else
+> +		tracepoint_synchronize_unregister();
+>  
+>  	free_percpu(tp_event->perf_events);
+>  	tp_event->perf_events = NULL;
 
-[ ... ]
+I wonder if a better solution is to allow batching of freeing perf events?
 
-> @@ -701,6 +702,7 @@ static int geneve_udp_encap_recv(struct sock *sk, str=
-uct sk_buff *skb)
->  	}
-> =20
->  	opts_len =3D geneveh->opt_len * 4;
-> +	nested_proto =3D skb->inner_protocol;
->  	if (iptunnel_pull_header(skb, GENEVE_BASE_HLEN + opts_len, inner_proto,
->  				 !net_eq(geneve->net, dev_net(geneve->dev)))) {
->  		dev_dstats_rx_dropped(geneve->dev);
-
-[Severity: Low]
-Does saving only skb->inner_protocol and restoring it with
-skb_set_inner_protocol() drop skb->inner_protocol_type when the incoming
-GSO packet uses ENCAP_TYPE_IPPROTO?
-
-When a GSO packet from an ipip tunnel over FOU/GUE is encapsulated in a
-collect_md Geneve tunnel with a supplied GRO hint option and forwarded over
-veth, geneve_build_skb() preserves ENCAP_TYPE_IPPROTO and
-skb->inner_ipproto into geneve_udp_encap_recv().
-
-skb_set_inner_protocol() unconditionally sets skb->inner_protocol_type to
-ENCAP_TYPE_ETHER, reinterpreting inner_ipproto as an EtherType.  Downstream
-callers like xfrm_get_inner_ipproto() then parse skb_inner_mac_header(skb)
-as an Ethernet header instead of an IP header, corrupting xo->inner_ipproto.
-
-Saving skb->inner_protocol_type alongside the union value and calling
-skb_set_inner_ipproto() when it is ENCAP_TYPE_IPPROTO would preserve the
-discriminator.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797260836.gi=
-t.kyuwoncho18@gmail.com?part=3D2
+-- Steve
