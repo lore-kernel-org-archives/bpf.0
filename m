@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797311490;
-	b=TPALEh0Z9MxaBTTAkjjAoMWTT/FHdPOjp41msJKGuPgiNq0IauPrBNIqpe+oZNHgJAek
-	 PBcmFsSrksg2Tliz0fZCNzD3iciqM2VLBHAKMhJIKqn3xAjfgMqGEdwA2Ffi2d0iB3q2t
-	 gRzSv3Dcj0u6nKr8aOR+dsQdf3V1KxS0oR4aQfs0MFDxnDOUTVbVcnpVoGiOSK9fKW0CW
-	 l+VyheGHv1m08CCMTiRTgbbGCd+TA1GkBKPVRnrpE5Byy7vGee1xlwtaq2jt5evkrPnux
-	 wL0dil/3/5gyeUXLOtrkGynon/xzAOhTOgbWJgvqG6ZVWokFzua1oMlAwHz/wVgL9+g==
+	t=1797311541;
+	b=3TdIks1Lhs4CyvR0p/FAVGJoBnwMsUFiI8FZs2llt4z0QVEoTXEBdL73+hI3z9Re0xaj
+	 sJEL0GDM/Y1Lm12XqdnimF/B1aXKL46GJKUNZJYNEmYjGTd7SQB3p3NLN3d7PSF+Dsm+v
+	 Cw8MEscAgm942j+DKN7+NE+p+smWRr/Ntd+ABZ5BAkFevBDPqIbWYiBEU92wsgHupIzi+
+	 n/4KZEAikCRkTDO/y+OgrYIbg1s4+ZQyDJbkgdTJ63NNxUB8yqPJbhRUGtP6A0mG/vJEz
+	 ikPz8OxuWFvwuN6iPxi9QrJFPCa7JPscIxNFwoMg43Tp/GFJ+q6G6cb07OsROKTtHOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797311490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797311541;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kYiVMkncAO60xVwumG9RPvyiP0QgaxDOzQNnqLTw31E=;
-	b=eVvJn6YjxX27YEYar0MDbhQ9PH0Lr1+ouB6oLCnujs9aayH2wZDSHtRd/T2DtPEAVtWZ
-	 lLqQ7w2fvkf7u/yO8tCaVr4Les0rP3DXp2Ut2/Gzd+cx2m6n2bNYeNhf7qpOwT7P0iCk2
-	 FG/MPvsKpDeRfY8yWerLiJeb3nPAvDXdibBJ0Fzo+wEYOKfk1M6gKemt1YzxrWNaH0JQp
-	 fsQnhlfEtpXooyljtZvaRdFvo5YdCJgQfr1ArGNwQdKMgIxWgAc8zQHv85yBB7e3BF/Rf
-	 dlAl2/w4vY6TVr1G5tQDQzL9wtRKrgwXS+icWZE+RXuWGuCcwYhW7wj/8zF2Kv2Qh3w==
+	bh=pixhGHcf8AvZruLLygZ1EHsfSWdfrAap+9sEwdkW6jI=;
+	b=VVFtfbobm2Dyt822tkVTf9cqQ6NJQ2FqxfVlWQ7xS4JaNLLbPwPhmh7LUajKeK2ZLR4e
+	 kURqgxhoyo1dguAdYeYlTrw0IAPu8qlIRG8GpT9Nj2GYL8O8uEMOW0Qz+v8v577+z2VRS
+	 zkuNnngzS77MG+vxjgV1uibdk2Dc+o/qHLP4Y6HreoqrVgdkPwF4t4ryFUrBPjXD8Qca9
+	 KGMjwt9m7d1DFADEUHWrRy1/uxGF2daa25mjJHoO7ksMkEnoU+XJAD6DBiU3rv7o4vPXn
+	 T+k2c1cviniL2cTlw0jBM0Hkrcekmcg+RaKwnMzYMXzVJ60c3S8pni0gUNg+ibzKVmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InTa1qn3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkwEtlVa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797D4606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 05:11:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F5C606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 05:12:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InTa1qn3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4400E1F00936;
-	Tue, 15 Dec 2026 05:11:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkwEtlVa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAFEC1F01564;
+	Tue, 15 Dec 2026 05:12:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797311490;
-	bh=kYiVMkncAO60xVwumG9RPvyiP0QgaxDOzQNnqLTw31E=;
+	s=k20260515; t=1797311541;
+	bh=pixhGHcf8AvZruLLygZ1EHsfSWdfrAap+9sEwdkW6jI=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=InTa1qn3i/0rCRPPhzDVq/wuytp9bgBQxRvzOIOvSXiO9Sd9084olwjf2+Sjm8aNS
-	 lmhv6WS0eGcmuZhxqr7l4U9RKPgshVLtQbWGaX+Ycyd7a4BsI6RXP7WpVE1oiHIbWA
-	 LVzRbIwPa/DA4GdW1q8QGeeFdO/HuGx32PdYvUNEwvDwQz9zRl6gYDVQ05S8K6+VPi
-	 iu0hYexJDoYYLQ5LA0/WXaJt7dcZthATFYNAb5Ws4urGmI5d9+DtHgfYnzS7AwGq+P
-	 vyFfFlMkRZgVfM3VkDYTNorFe0KtfqSbLUsLa7CvSDZ3Qg1L7HhyHx2B7Lfz5HhCDW
-	 ig2i4V9O4EWug==
-Message-ID: <sashiko-outbox-269999@kernel.org>
+	b=XkwEtlVaXF/zUgZnBvXnGjdNx07tdBykxfBih3CSoh3X74ErPIGfJAWD8SPhIZICh
+	 yqx3L69eEdZLpEKHRAAbBekN2+xYUrZXS0EEeO4f49rF1I5m8G88O4xmw0jHpGMsd6
+	 gZxgmX0bs96tntcVTfH5mjIrC2dcGyQS6+6od/eYXvj2zQ0iIKz5aXrJIqUUVs+Zlm
+	 z0+9TaUhE+aJkkCLCjhzFFNB+cQsqjIRZYzSjfZErnPVHJ/36wKO8usDMyw215BnrN
+	 aH6KCKk9nxL4EHgm5DlS4PjhKGK8pzx7kI0cHrGPS8AguCwLn86dGfGUrVSjYid+F3
+	 l+RT2efAZbrlA==
+Message-ID: <sashiko-outbox-270000@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 2/2] selftests/bpf: Test BTF dedup of a
- recursive typedef
+Subject: Re: [PATCH bpf-next 1/2] libbpf: Count modifier steps in
+ btf_dedup_identical_types() depth
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ahmad Wicaksono" <supersonix03@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261215050257.8235-3-supersonix03@gmail.com>
+In-Reply-To: <20261215050257.8235-2-supersonix03@gmail.com>
 References: <20261215050257.8235-1-supersonix03@gmail.com>
- <20261215050257.8235-3-supersonix03@gmail.com>
+ <20261215050257.8235-2-supersonix03@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,63 +60,58 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 05:11:29 +0000
+Date: Tue, 15 Dec 2026 05:12:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] selftests/bpf: non-split BTF dedup test placed in
-  btf_dedup_split.c
+- [Low] libbpf: missing id1 =3D=3D id2 short-circuit in
+  btf_dedup_identical_types()
 --
 
-commit 93f9b32a057ac7be506894b46a0da53bfe172fa3
+commit fdff0495caa460ef6de9d48717ef4c5347aa9a45
 Author: Ahmad Wicaksono <supersonix03@gmail.com>
 
-selftests/bpf: Test BTF dedup of a recursive typedef
+libbpf: Count modifier steps in btf_dedup_identical_types() depth
 
-This commit adds a dedup_typedef_cycle subtest to btf_dedup_split that
-runs btf__dedup() on a BTF containing a self-referential typedef cycle
-and validates the resulting types.
+This commit decrements depth before jumping to recur for modifier, pointer,
+typedef, and func types in btf_dedup_identical_types() so that cycles made
+only of those types hit the depth limit and terminate.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c b/t=
-ools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
-> index 5c15a6b7f4fb9..c183ff3752ca7 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
-> @@ -668,6 +668,59 @@ static void test_split_loc(void)
->  	btf__free(btf1);
->  }
-> =20
-> +/*
-> + * Go can form a type cycle through a typedef, e.g. "type P *P". Struct =
-[5]
-> + * is checked against struct [4] before the copies of P are deduped: mem=
-ber
-> + * 'a' records [6] as the hypothetical equivalent of [2], so member 'b'
-> + * compares [6] with [8] structurally, following P -> PTR -> P.
-> + */
-> +static void test_dedup_typedef_cycle(void)
-> +{
-> +	struct btf *btf;
-> +	int err;
-> +
-> +	btf =3D btf__new_empty();
-> +	if (!ASSERT_OK_PTR(btf, "empty_btf"))
-> +		return;
-> +
-> +	btf__add_int(btf, "int", 4, BTF_INT_SIGNED);	/* [1] int */
+> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+> index 189d0496db3b1..671bbf9974f64 100644
+> --- a/tools/lib/bpf/btf.c
+> +++ b/tools/lib/bpf/btf.c
+> @@ -5191,6 +5191,7 @@ static bool btf_dedup_identical_types(struct btf_de=
+dup *d, __u32 id1, __u32 id2,
+>  			return false;
+>  		id1 =3D t1->type;
+>  		id2 =3D t2->type;
+> +		depth--;
+>  		goto recur;
 
 [Severity: Low]
-Should test_dedup_typedef_cycle() live in dedup_tests[] in
-tools/testing/selftests/bpf/prog_tests/btf.c instead of btf_dedup_split.c?
+Should this short-circuit and return true when id1 =3D=3D id2 before decrem=
+enting
+depth and jumping to recur?
 
-Every other subtest in btf_dedup_split.c exercises split BTF, while this
-test only deduplicates a standalone BTF created with btf__new_empty().
-Standalone BTF dedup cases (including "dedup: recursive typedef") live in
-dedup_tests[] in prog_tests/btf.c, so running ./test_progs -t btf/dedup
-will miss this test.
+Without that check, duplicate modifiers or pointers with matching info and
+name_off pointing to the same type ID now return false at depth =3D=3D 1, s=
+ince
+recur rejects depth <=3D 0.  Unlike the array, struct/union, and func_proto
+branches, this regression fails to short-circuit equal child type IDs.
 
-Also, the added "int" type is unused by the rest of the test.
+It also causes duplicate pointers or modifiers referencing the same recursi=
+ve
+typedef cycle (e.g., ptr1 -> P and ptr2 -> P where typedef P -> ptr3 -> P) =
+to
+loop on (P, P) until depth runs out and return false, leaving identical typ=
+es
+un-deduplicated.
+
+Returning true when id1 =3D=3D id2 before depth-- (or at recur before check=
+ing
+depth <=3D 0) avoids both false negatives.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215050257.8235=
--1-supersonix03@gmail.com?part=3D2
+-1-supersonix03@gmail.com?part=3D1
