@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371929;
-	b=nCn3dZJqlptczlaDmkI1ONXbNTPPNSBMRIlJ4M5B8wj6pMRb/yO7MF9xQQ6VfwLmzTgJ
-	 i06xSKTpcRn9Dzwst70GbzqvKkSE884ZZBHAHtrq9xwCwtDUQPnJnvasXO4tQFarnhCBV
-	 QSg9K+6UIXzrvWBDTHwe2FcWGX9LMGor5yY80trcF9f0uGsa6L+jN0iwOpFH+EJyz0flb
-	 ZvdvXJzJvDu6FK8FbFlwR9cI/Wczy0NwSZwBEFGpwk6b4E75u8Y9DZ7ytXjJbqbjOv9t3
-	 ID4JiJd8Z5NcAhEUb7AyOKQzp+vXpSksZXC2nxiuBtcCvo2r6uxwfhkQhiFuXmfLHBA==
+	t=1797371924;
+	b=fiZdVQlZlAUPJIglduEi6N7BSL6RqnTtLjcN1n011r1umEtht4Nb6+/ZOofRETIH3dJz
+	 6LRCCHOBzANpOHPg+60i4JpqrQidZ9o0L5wAakOnHgGOjCTtPCYnXUvXODrmUcMpEa4Q9
+	 +82WzEPKTJLoYyYZX9c2lloh2BQ/en1J0377crBs1HtlYVpas7BaNa67Z0uTKGXh9z3va
+	 HChNYKGYNAd4ULYkdiTGl4Jnokrdjp9PfjW58co33NUGsNbFGwcg0s2Rv//3RXLLWh2XY
+	 gbXmESuqOg7pMj2+9ANS27wdOQe50E1bo4DoQTto8gLv7S7A696WX2vOt2uR330g0xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+gkDwb7PISvepgr9YROxPIbYVdyrD6XmHugiIEPdo8I=;
-	b=hQiRIsfQYb0lSKLc1c9AmeDDqpJtVv+Xtj91JYR8iBq8OMpbsxc3OZ4BIclS+ldOd4ko
-	 zr2F73jU0PyjsWy/SAdbkW+eApyfymmy2BaM7X72+PfW7G2zzQvCgIM9LMYjcHHhzbWpb
-	 x+tNYiFTCYXojzGGKoZ+sOUUid7m8oU+j0c4UNCjA9aQoIc18bOu5O0hVNmdDXPqp3439
-	 irhEQGuWU2dtJKpCmsDWXoTBKuoZkmWsyZCTdIixrd6SLW2xuPYYQ2Jor+7Er0BKSGSQm
-	 ijUINd0CfWHvSH2IypNyJI3iCzqckXi6rrlUWBl9OuYpGWoGYhw7CdjGgu+CtE82iJQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=D+faNRwxXbtBrLqiOJJUandcYXKmQvetBd0QcIa06Dk=;
+	b=hdOjdAzX2bcYY0vhitfs5cAXBq7GZf3+XmFuuED+6FLsUKKG7L4IlgX7ByqUUM4Bej+M
+	 CDlU2KYCLqVNWaSt2eZK7oJ+gy39QsQz2xMCcJtTkvWmbTL5P1ifzVEAmIiMHyVI85/kt
+	 sA2SPAJQ/Tv1vWbYiK1cFQEjLRgXQsoMOmzAi9dwats77JosBomiQq7HVIPXFeTlmdG8A
+	 wnNr4Mlkr0OvDBRmLZb6+uwhWzKvCJaUJkZWwURN6m1UvWBQoV1yorJylIMTM/Lq5336d
+	 7FTTy8S4T+kAzVXmscE4p6GZudZn9UevHBlDFUh8jLQcgpQFeUIN7Q1kiGywJqwwshQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DevcqWJh;
-	arc=none smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gtIqNcoD;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C57F2606A33C
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 21:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C57F2606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F173F606A321
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 21:58:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F173F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DevcqWJh
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so1113742e87.3
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 13:58:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gtIqNcoD
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b023d545d6so11538131fa.3
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 13:58:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797371927; x=1797976727; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+gkDwb7PISvepgr9YROxPIbYVdyrD6XmHugiIEPdo8I=;
-        b=DevcqWJhRmBNwt7CH+lKZ/wl7SACvgjT6I1g0amVnl14N22R5p8KEqWuOQ4kFIuE+H
-         MsyINam+ZkdJQNXJyQSRItl9RVhtyoLdc6lZS+pg/l8zRYop7QEwyIXFZKlgG2nnOD/0
-         V9e2bvgVCP5xcoElbu2YHlqCgmbHNUgsFsrlDrsw7fDjWwm4zqDrdhRy5avOQ9Ad5pjm
-         M0i4krWOFKQGMfAeW+OtpiwE0V8nArGSMvj1iYbdev8VBqrjvlEhL8YmJC1o0JXo1Sl2
-         qxrxuTrJC6dK/xLtq4KC00OhwxJ3Rs16Vqe3hkRYd2ojS0bOigkIAsnURemmHjEaymj/
-         8nIw==
+        d=gmail.com; s=20260707; t=1797371922; x=1797976722; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D+faNRwxXbtBrLqiOJJUandcYXKmQvetBd0QcIa06Dk=;
+        b=gtIqNcoD2pXfpYtCL/6zoqTAC2iGyYIM3nmZ9FyBubKmepJjFa55Ioe9PUv1FKi9o2
+         aEza0H2qsmx/+XIF1/BrUn63nVz/7o90EANFJwmuoB/9nTPS6UlWi1EEzdOni8V6uV1w
+         k74t8tneGlTSEm2cMSdlf4nuGBeLJEJ1VAdiaU3NYn4DM/HU8vnWF6b57L54q3B/NgWQ
+         Qq4ORKwsdc5j7OwWT8TWmFsNyH5KjnMrmZ7AdmBEoRa7Uz5PMjlIyo60Wn/Nt4TxigcR
+         m/bn0+LlHvvIfm/CZ5L88hLEKBX9e7ebBu4sOYOkV6Ffi552PXxHEIWb4LlWMwVsK/yw
+         9dWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371927; x=1797976727;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+gkDwb7PISvepgr9YROxPIbYVdyrD6XmHugiIEPdo8I=;
-        b=CgN2MhpTA1wEBsrtkdR7DGgI7fBjZ1rz5lAO0RNKT+C0fqmri2dlyAYuRAoGLtzqqD
-         NGFBDoIWdMF1+L9UZxRpJVLbbYyG0sj13/ygSHUPGQEJEatOH0pDyFMY4cmSHw7A6dEW
-         g0DOV12PbfwdMBs3XPRA6NIPCYh7mhuohbujLA4ExT7tZrWrKa92mwxeFCHzfcLGYb9b
-         8p1eD6Agvoo1oazqeDxyblxVbxIAhzcfgja79fjM938+HWQQVzrlFJvPShtZaK9eDxhp
-         h36wx/vuTMLYmUNGTfO7OulwL6q/WNYWpf4Xy/kAaHB/mjaEs5xRf1VAZgKuQ56zXAmR
-         ZZIQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnPMogCwFNeGf/XKBCSXy7vlwfcW3tYP07AbY6J5EfSePw87CZAVuMuO7uxRjVPYe1yJM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXxwP2FCpXk3ZyP0+AUmq/B2OGYPzIqjvAQkCGEtGyyFxlMKBn
-	6PQpUhBCMe6371R4SgqNbGsVlhpuoCUKxPcMkT1+Pf6c5nm8fycDHGmN
-X-Gm-Gg: AZFdTZfxjOLIT7pIeo7azHmxyFSiDv5+EKCYeEBrVZ8K7tiy0NoZb2+SlBJfc/cpOxJ
-	aUx1kX1rslJZi3hJuUjijM+j3Ud8y9tYeLzXKNQI7OZPKweup3CvyI6mtAZYe4tnCHrB24esWGp
-	zJnCXGXkRhivjS/X4mICrgj38F1IMSpVZ37S5z7QkDME5wP4AzouSlDqiB+SuadICDsFhLBrSu6
-	5WGTN638JixFBFYvE0dSYKqjSOUfnR+56UAolAS0XTi6nwoAJmWTwXt58r4rmb83NXcIIBRq8ER
-	pWETGJlzz2nhhJR+luoze2M9Advwe2sFLeMmC+pgRkQJGl7AkdnLS9tsgtbasSvWD210Nk+hzn1
-	i6d6nq/M+RLmDc0AI0cQxIaY3eVJeeaHY9MWSTBm8zUv41BHYYjS/IovDwUp+dl31m91HIRV55c
-	GFIxVDr0cpwzksQGIEIqSDE3j4x3cAoiN/bqIkHCwZJw6Gj3QqqqkFpY3VlQElz7PMjzcvpKk66
-	rWLwCoKcP5zmK31E5+lfZeCQv4jyltItQxncmMZfu+hP1+YwDcpxt5bre9A48HONPgNjH5wq+J8
-	IzQ8AXPgynKGYYoe9BDWmdf9caht7YJu5hw1AhRbXFrk1pcObXDucOLK8zxKJvmMsZqy+aJXUNi
-	7lIlBFeFHxLxERKHyaIsPgg==
-X-Received: by 2002:a05:6512:838b:b0:5b8:9ee1:10fd with SMTP id 2adb3069b0e04-5c54bee07c7mr105657e87.32.1797371926888;
-        Tue, 15 Dec 2026 13:58:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797371922; x=1797976722;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D+faNRwxXbtBrLqiOJJUandcYXKmQvetBd0QcIa06Dk=;
+        b=itnDVuJQnCFPtiU0ZP/Tb11P7roSJ15B6u/IvhkNqtMqxEOFuDzfpRiKWfrpmWFYVE
+         Xh3FHODcXpTdcT+v7YY7FfVcUeCbxtBChMQ8FtUX8oBy1bVW6hH/v/uUJ9VbP+A1AXDS
+         ajeGbjOL+SIho04/FKdf5wCrF0FrAWcGdKEj3BqhIkVCM89+JoSTQeEEuvC+PwZ0fgt4
+         2Al/Go5R3OtSP05vptpKZYKxCfBm+7oywk4vn5I2x2ovA7M344JLxkDwsinUEiiyt+cu
+         4ybwJJDaWf3wYPjuyXjsIWPFT9cQ3l/9lpNXqB1sdQmOGRhD76+Lz2sv+eTWqa+++WcX
+         Wj0Q==
+X-Forwarded-Encrypted: i=1; AL+hErErVHSXkTyun0R2LI+UcKTMzzN0BOXUsLZwqzs4oNJn0/yynNAd4f+4PIinS7RgMrWTfRQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3ZBU/0lmQlO9qfdnm20cS3IHDV1JOF5JKu7V81Ss+aVYW8sQF
+	W6OHmj9eFree0Echh64eQ56Is1Qvk5wsKJbffedzkgAW/UrnHV6sVXcL
+X-Gm-Gg: AZFdTZdDqXfCUUbZxfAtiDx9P/5luPhAGtXseozvLcYF6v0hgnJnYVzMOFlPjsjBJsK
+	RbTIzawyF2qKt4WumUrVIlyDdJHHv1rdUNsIlyM+AAWEzm+DdKuMp8LLHjgN0F49vw9PYysV0VF
+	zmkxH5YeImnr2PxiBg7kublmRqKTTJxprkejEqY0A2QKUaqs/KXulZ5GAxKUQbn5AU4bE1NICkE
+	GUnN0bKMZVxW4vNJpDeYKdAhvASu1uhdwWWuIOsisGqZvjmacrWMEdUBmrL2d+540wQYHCxtSVw
+	47VuB8Qk3k/AqVpnccEM+2ji4rXdUmDPaldadc2EgXihvG0M9NVCG1VmQj91Veyu0Kk/FTNaSEE
+	wb5AeOutkZt5sSlvvj8/dVCJ9A3qs+BAB91X+IXVvhHq0naQXJGlMrSbZQK4cb9yMtSCd0cKxzD
+	ai7BBwNAqJJV559L2LbATN79G8qpZ5JVRyFaEsMZ9ENqNAz80sYRbNzKNxYTseWvKP1RTE+TS8/
+	uBgzYeRC+TGmdF8mqHmDKMYqsyMscOzRTPIbcRdjvsd/cKDOxELAfF2tzTfvTsAkO4wX+G+uXys
+	iS1AGMvlPRtwrYpUPImp7M1E9Amn+ZWMZENM/C5dHU61pV0rt6VN/TqhlQRqVokRHT5HtY9wige
+	bnSaL9kQFt3INJ5DqoEPXoA==
+X-Received: by 2002:a05:651c:2103:b0:3b0:3d29:b7d0 with SMTP id 38308e7fff4ca-3ba07bdb7f2mr220851fa.9.1797371921880;
+        Tue, 15 Dec 2026 13:58:41 -0800 (PST)
 Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9def7e4c7sm1245611fa.36.2026.12.15.13.58.44
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9def7e4c7sm1245611fa.36.2026.12.15.13.58.39
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 13:58:45 -0800 (PST)
+        Tue, 15 Dec 2026 13:58:41 -0800 (PST)
 From: Odin Bjerke <od.bjerke@gmail.com>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -100,12 +99,10 @@ Cc: Odin Bjerke <od.bjerke@gmail.com>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Emil Tsalapatis <emil@etsalapatis.com>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>
-Subject: [PATCH bpf-next 2/3] bpf: Remove inherited uprobe_multi breakpoints outside the target
-Date: Tue, 15 Dec 2026 22:58:34 +0100
-Message-ID: <20261215215837.43356-3-od.bjerke@gmail.com>
+Subject: [PATCH bpf-next 0/3] bpf: Remove uprobe_multi breakpoints from forked children
+Date: Tue, 15 Dec 2026 22:58:32 +0100
+Message-ID: <20261215215837.43356-1-od.bjerke@gmail.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261215215837.43356-1-od.bjerke@gmail.com>
-References: <20261215215837.43356-1-od.bjerke@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -117,52 +114,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A uprobe_multi link with a pid installs its breakpoints in the target
-only, but a child forked from the target inherits them. The program
-never runs in the child, as uprobe_prog_run() checks the thread group,
-yet the child traps at every hit for as long as it runs.
+A uprobe_multi link with a pid installs its breakpoints in the target,
+and children the target forks inherit them. The program never runs in
+those children, but every hit still traps. Patch 2 has the child remove
+them at its first hit, as perf does. Jiri suggested this in [1].
 
-UPROBE_HANDLER_REMOVE exists for this, and perf has returned it when its
-filter rejects current->mm since commit f42d24a1d20d ("uprobes/perf:
-Teach trace_uprobe/perf code to use UPROBE_HANDLER_REMOVE"). Do the
-same, so the child removes the breakpoint at its first hit, unless
-another consumer still wants it. Programs see no difference, as they
-never ran in the child.
+That only works if the pid filter accepts the target's own mm, and it
+doesn't once the thread group leader has exited. The target then gets no
+new breakpoints, and with patch 2 alone it would also remove the ones it
+has. Patch 1 fixes the filter, as Oleg suggested in [2]. It's a fix on
+its own, and patch 2 depends on it.
 
-The target must keep its breakpoints, so this relies on the filter
-accepting its mm, which the previous patch fixes for when the thread
-group leader has exited. A vfork() child shares that mm, and keeps the
-breakpoint too.
+Patch 3 adds a test for each. Both fail on bpf-next.
 
-The filter now also runs at each hit in the target. That's one
-iteration under rcu_read_lock(), unless the leader has exited.
+Links with only return probes still trap in forked children. They have
+no entry handler to return UPROBE_HANDLER_REMOVE from, and giving them
+one would make them sessions in handler_chain().
 
-Suggested-by: Jiri Olsa <jolsa@kernel.org>
-Link: https://lore.kernel.org/all/ahNzlAfUnymDDGOR@krava/
-Signed-off-by: Odin Bjerke <od.bjerke@gmail.com>
----
- kernel/trace/bpf_trace.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+A forked child calling the probed function 100000 times, on an arm64 VM:
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index a098307c63e1..1cf56dce128e 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -3225,6 +3225,14 @@ uprobe_multi_link_handler(struct uprobe_consumer *con, struct pt_regs *regs,
- 	int ret;
- 
- 	uprobe = container_of(con, struct bpf_uprobe, consumer);
-+	/*
-+	 * A child forked from the target inherits the breakpoint, but the
-+	 * program never runs there. It's a pointless trap, and we should
-+	 * have it removed.
-+	 */
-+	if (uprobe->link->task && !uprobe_multi_link_filter(con, current->mm))
-+		return UPROBE_HANDLER_REMOVE;
-+
- 	ret = uprobe_prog_run(uprobe, instruction_pointer(regs), regs, false, data);
- 	if (uprobe->session)
- 		return ret ? UPROBE_HANDLER_IGNORE : 0;
+  bpf-next      75481 us
+  this series     188 us
+
+[1] https://lore.kernel.org/all/ahNzlAfUnymDDGOR@krava/
+[2] https://lore.kernel.org/all/20240827104052.GD30765@redhat.com/
+
+Odin Bjerke (3):
+  bpf: Fix uprobe_multi pid filter once the thread group leader exits
+  bpf: Remove inherited uprobe_multi breakpoints outside the target
+  selftests/bpf: Add uprobe_multi pid filter tests for fork and leader
+    exit
+
+ kernel/trace/bpf_trace.c                      |  27 +++-
+ .../bpf/prog_tests/uprobe_multi_test.c        | 145 ++++++++++++++++++
+ 2 files changed, 171 insertions(+), 1 deletion(-)
+
+
+base-commit: cadbaaefcdbca2eaa437ea4b3b94bc821d146690
 -- 
 2.50.1 (Apple Git-155)
 
