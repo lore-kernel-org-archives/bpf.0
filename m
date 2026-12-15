@@ -1,47 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354346;
-	b=toBjUETKBuqS7tMc07hsAHBP1ZcNREtkrn4MeL26SxGJy+V6jRIEVS2yIMw8zWSL1pHB
-	 Ie8+9/LCXqfFtbDE9PVFgGfno4vgQx65tUec2ErXN/r9lG/ME24ayYS0/VpBNlwXI456S
-	 PdYXK1XXczKx+iRNhysajdbAc+UPwTgD08EGZ0/TUo+6yBq314B4KS4sQvo54Tzi8dvS/
-	 Go9q1hkT9dcckRYDKtvRYPogpKFPvfDZaC6ed1RcNzmfPqhVRSjjooFdDNkuPOqu4nUaW
-	 rqpv5K+0FI5x1mys6VhEVdPrLbV7PWas5tteqq4cEBMb3sn9iDer5HyTSIQZIzYB2xA==
+	t=1797354432;
+	b=QVeiFNQuY4d+xN+9BJCmKaNrVMjdoHLuYhsByrThT3ZOkKW1ca1CNwmy9yAcbss2dsTv
+	 w12rfRhfshtgvDTBgZGzQsIHj8kbf0xwN8JSJiSDV7KkD64L0YJLkkYHANTnRuHY2YRKM
+	 r9U+g5UyXLw8H2aCWoIRfNcY8CdnTpw00w9FSEnxjkKw8TMKWHlzby7uVqJDAi9TS8qDN
+	 mcfU+JNxIzkqhkigQIW082wwHD9Cg22WBbnrt94HocObTYjFjF3ZtCfPo2bBPhW4mXrBA
+	 kOtaQy/oT0bli9HflTPzMpJ5Omwe+R/kOxsMbB21Tu5dYf4+L0PFAYh00AyDE5qEDiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354346;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=39XI6pUls9okc4DrMpmoW3SQRW5MCuMPMBKsp8+iMWU=;
-	b=PTVbQydY0fIW/vksW1oGXSvahDOxgZfrTUD9PzMLBjQmXcXDnQqPcdaWR59B01D4T5dC
-	 tJzcYSwDtD3m3usKfmnMNN9Jk4YN+W+RH26LjobkfNBeWAF1q5n7Hx7gqGBiPmDgwnXKM
-	 jF2zXO5KLVaWim++Vj8d/PAsxk7wD1JD35gMP2WjMC+0E4xdHDoBZ+MGVY2/DEssoVgyU
-	 kalpNsFUZgS9RBGIejdJChC6SpX3RaBIGrGWgW3np9LnMTM47uk0kUBbeHSjSBWBmKVW7
-	 TFNn4w24iwnuF3ll4Wr5LyEOz0sOJ14dO/NWDaICXYh5uyToC22InyFInA2usZ3WaQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354432;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=V/EC1ZBgN7iIAMcg8TGIX7a1P63jX8Db/V27yTw3C4E=;
+	b=FNC2L/pUGcXE3XJZEzYt+1wQXOPG3v+sFxCy0HKeFttHNkWxyaDhfPbn/ttmsUuVjhY0
+	 HCHV70HupYF3QaPqNfc9ga9TEXGUwaj2Iotf1FNLa1pfajmC8g0E20J8f2s3rTogKZQjD
+	 j1Ohh4u5bBFnOSwGXbWkhcarvXw5bkZBpTsE9uGzjIRmmSYIqZe+We3pAU5z2cb+s7eAt
+	 sV3jHG6cqdPQqd3JNUgSoYetMPWUbDmLs87jjL4n/x01SRE6TH7EsDSHTUedknfRHd6Ve
+	 atL7uSg1Jd0wN5ytwWLXxjqE6EQ93/aKfbIFnG6ERB68eM7TOuMOkuEmFL3xXrkWUew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCbBceTG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=FJ2COg+M;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=N29NE91f;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2BA606A31D;
-	Tue, 15 Dec 2026 17:05:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA81F606A31F
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 17:07:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA81F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCbBceTG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A0F31F00936;
-	Tue, 15 Dec 2026 17:05:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797354346;
-	bh=39XI6pUls9okc4DrMpmoW3SQRW5MCuMPMBKsp8+iMWU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kCbBceTGWFBwijMfcFVNPskvQWYaeksMJ8EsYuw50dZh5w1yfvXn2XWUpuk8FmfT2
-	 jMyywbZzMzRyCd/IX/2vnpM2pg+rlu7yLCjwCcTGFxnP6TWP0xeZO+RA4+5/hIgRI2
-	 M4+v5gl/9qhqfHmRohtno/7AlPmnRrTPc9bK4GrnPKOAAvCqQ3dSmuqQXNsjukZHuv
-	 xuNypaOPhrV7w0ewkjHrLuNvx+wkAneF3H9yq3W0uM362oo5QuO8pOVcRF5qewKDXs
-	 oUAc9whrV2Idy8DtJm+t+RkaJB45jEysofq1vbzhgBEzKXa2+vKbFT2YgOVHC4TfyS
-	 dexQmhgjVOmqg==
-Message-ID: <047bbdc2-aee9-47cf-baf2-ef96df9fb949@kernel.org>
-Date: Tue, 15 Dec 2026 17:05:41 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=FJ2COg+M;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=N29NE91f
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 341977A00AD
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 12:07:11 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Tue, 15 Dec 2026 12:07:11 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797354430; x=1797440830; bh=V/EC1ZBgN7
+	iIAMcg8TGIX7a1P63jX8Db/V27yTw3C4E=; b=FJ2COg+MEQSjfXOEYdy0qC06jP
+	tP2gzjrSh40E48uL/LswHa1YnY4R8Tsrb2jao6xRjNh/LSTjMgFBYgV4d/e/aCQs
+	enRDV2R9CQm1sEcp2DSIHDTPJcOPhknrfui0MpKHGumngbjgXz9Yn+lMrMGXYEsZ
+	2ne2AwfWf4FXPdJF4gB35pF8uvedrPKfWF0MpEt9jVBV0aWV9uCC1KgUSAFOb8Ld
+	VOdyl6bL6zIOFdQTl6P8A687EJWv6TOH/Mi9ZBR0RbrVlWfNFWYicJlx8qViO2Qr
+	1pW7SzZtkTaUQxFZ8FqUGEou3AfI/pkvxE9tVPF3MwoCIftWGv02kgDKy/8w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797354430; x=1797440830; bh=V/EC1ZBgN7iIAMcg8TGIX7a1P63jX8Db/V2
+	7yTw3C4E=; b=N29NE91fHa163KZeLVfY0KQSGQyM9uFwNgJ6lIPOpebvKOpYx2r
+	Cww4haeoxXTTHh/O49wnjzlL1Z5pPUv0a6QjCzKKapPXQkyeC+4g30PVt6TCxpoy
+	zsBOsPQTzGixKmz+wa9KXnv9iR8nGwZNw0mvOxjTFDdrS2+KZIfwG/bKVYhoGt6c
+	Fk/0lBGP9gUo2jCc8YF0+D4f2L/4D3KkeudbAI06cU85GLCssKjRdIT7RcCD4Rt9
+	7C8d+E3quO7hlrlKjhiND7tktXeUz/TMz3znR1FDsWKwKsNXlqBGgqOFwW7JuMX4
+	qWrKb2ghGCFFvQtN+gE89qW8ldeCdM3qtyw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797354430; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==; rt=PGJwZkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:MmfRpfyOqcdWfgv28+ZtQv3vK3ZA6groY1pVxqARn5clQxs
+	BqOIFJ2YHt9tHDkoI9OTU1F4CrZQIUZZJ9nr+d0Lcb+TK/wvWS4HdPdE90uJJHtQ
+	gJb3yzqcucBl0vYjXIqO87PtcVEbcTtfAW8TmCxCPdHV9ssyE6r3iB8zXwPpRiD6
+	P5P1Sii20W3PwhxRJR6h80Wj5VRD+95POq9m/kNUBLYCXclNu6RNQCtfnqfzM+K5
+	VYxfdGldz44xdQaNGIbFh2qK0K/NYqZlAqV8gXe5xBOokbCGKwqRaQrFNUGV924c
+	d1hHF/osU/U4rKZkTC2ltr8tEqPp9QHFlXTdKbg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:QcGCVPX7pmc0FxmZ/Ei6JmR7GDvRioRmFdf2TCtQ6ms=:T1kvn4PtYgZd5OXXWdCwY67mfnZ/2DIb0SvxS+cq9yE=;
+X-ME-Sender: <xms:vnMhazDfI95UHtxb2X6ibsFG_IuPCi2RLmdkvLLHCg5j-RmkaYpE3Q>
+    <xme:vnMhaxs4ffKyamLE705BlUYE4RJ5jaJgcp4qcf8pHj11blNMUPcP81TfBBwY2n6n0
+    63sciTYycZ4ZMS_FwBamGTcUrERk5Cc05QjhlwV2j_A1c5RR1U>
+X-ME-Received: <xmr:vnMha6LnF2wwLPPlISVV6wTKPRlqzxdTPn_K-SeVqQ6VOzGRFIZ6x-BsIKQIUFMxvsLYdsTj6bBH5rUlXyHZ7pvG>
+X-ME-Proxy-Cause: dmFkZTEHBQ1Yi6L3+IaZbdpnVlbwQcUrwpuY979LtiwVGHX+VJF+wJ8tqSN/7GnedNGzot
+    81YWCnlwhAh3GBmiXTUUnjiBPPbPzxOtZaNqE4b6JMJ9Tz69uGtd0uwmM8gFVY8kl3h3BC
+    Tu8/vCIDdmjBxKBl3TW8LpP8dCGTUPbcfhSquTQH7ZwTDNMo88+wDZUSLGDsvG/sriWeV5
+    pI2Z1wAZQwMCLQ/J4WaQy1B3IJ4kIxiswrTdFk/VMM89lYerYNhuqZuZNA4bDo9/hMJhFd
+    FXootYt7j4a5lfBGT4B3ppx+LNFQdZJ5VdjuAhBZhMvFBQBK9u0M9TaC47lwqCXulc1rZ2
+    OfDRdkeDFFjL62J0Ks6PKL6cY5t7jUZAIrOD7LAqUozciFdP9SHLoMr1S+CnccTHLSemed
+    XY4Rvmu+o5HDevbwxy4zwP0Rynx52/lEDDVvkprvFyxnvSeZsLSXStR1/+auSpVtAfvAxp
+    EKy4ZssiIU+LTCw6rUsTNbdcnvysbqqmnCnEc+2bf26rworgvyRlbWrwykB6O5RLeCN0yh
+    rWObBskHOVGTl3rFf0nv2gP9YB1jDDcVMT2zhw1j4FuORTBmaWs61aYPbE4dpCuW9gqvVO
+    t9uJRJ/qKcFH6yR0IBN5jBxYwutI6/SEqlTnzhFB4V9gDuK4ps7Hh52KeH2A
+X-ME-Proxy: <xmx:vnMhawayGei-wTDavHrSfAvzEeevtPybo_R70YdJdS8-t5z90bqUYA>
+    <xmx:vnMha0B0uDG04d0aEvnC_jPYkrsXrP8TsFNzlEY0prPe24QzhDXqfg>
+    <xmx:vnMhaybS34WCzxudvCIifyNDq31GVNRh7_fAmrUP6kBRQccnP60ZCA>
+    <xmx:vnMha0m57ZU520XFY54jhtbiCmjm3oi5T2aP50K4y5mv2XoFhdPxQA>
+    <xmx:vnMha1vh9tOooW2NH0gBWWncTy-W40R7hs5rTYT0uoOM0zRRKx000y4r>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 12:07:09 -0500 (EST)
+Date: Tue, 15 Dec 2026 18:06:56 +0100
+From: Greg KH <greg@kroah.com>
+To: Wijnand Modderman-Lenstra <maze@maze.io>
+Cc: stable@vger.kernel.org, bpf@vger.kernel.org,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>
+Subject: Re: 6.1.y: ld_abs subprog exit backtracking fix (CVE-2026-98085)
+ missing
+Message-ID: <2026121549-eclair-swear-0013@gregkh>
+References: <c38806ca-f061-4315-955c-b42e101105e5@maze.io>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,120 +122,24 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 2/6] bpf: Allow dereference of BTF_KIND_LOC_PARAM
- address
-To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
-Cc: stable@vger.kernel.org, Alan Maguire <alan.maguire@oracle.com>,
- bpf@vger.kernel.org, Martin KaFai Lau <martin.lau@linux.dev>,
- Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
-References: <20261214213350.856157-1-jolsa@kernel.org>
- <20261214213350.856157-3-jolsa@kernel.org>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <20261214213350.856157-3-jolsa@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c38806ca-f061-4315-955c-b42e101105e5@maze.io>
 
-On 12/14/26 9:33 PM, Jiri Olsa wrote:
-> The BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST location describes
-> a parameter whose value is an address. Many inlined calls instead
-> take the value of a global or static variable, so the parameter
-> has to be read from the memory at the variable's address.
+On Tue, Dec 15, 2026 at 05:49:39PM +0100, Wijnand Modderman-Lenstra wrote:
+> Hi,
 > 
-> Allow the BTF_LOC_PARAM_DEREF flag for the address location to
-> describe that, so pahole can emit such parameters instead of leaving
-> them without a location.
-> 
-> As with the register dereference, the size is the size of the value
-> stored at the address, so it does not determine the number of value
-> words. The address is stored in one or two words regardless of size.
-> 
-> The section name is allowed for the dereferenced address as well.
-> 
-> The 7.4 kernel rejects the dereferenced address as invalid, so BTF
-> generated by newer pahole that emits it fails to load there. Allow it
-> in 7.4 as well, so it stays compatible with such BTF.
-> 
-> Fixes: 33c5a3278bdb ("btf: Extend UAPI to support BTF location (inline site) info")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Alan Maguire <alan.maguire@oracle.com>
-> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
+> 6.1.y has carried commit ee861486e377 ("bpf: Fix ld_{abs,ind} failure
+> path analysis in subprogs") since 6.1.183, as de1055e7f9e6. It does
+> not have the follow-up 387b1baefbb7 ("bpf: backtrack_insn(): Handle
+> ld_{abs,ind} subprog exit edge", CVE-2026-98085), which went to 6.6.160,
+> 6.12.114, 6.18.57 and 7.2.7. I assume it was left out because it does
+> not apply: 6.1 has no backtrack.c, no bt_subprog_enter() and no
+> per-frame backtracking masks.
 
-Acked-by: Alan Maguire <almagui@kernel.org>
+That is correct, so what exactly is the problem?  Please send a fix for
+what you feel is needed.
 
-thanks for fixing this!> ---
->  Documentation/bpf/btf.rst      | 5 +++++
->  include/uapi/linux/btf.h       | 4 ++++
->  kernel/bpf/btf.c               | 8 ++++++++
->  tools/include/uapi/linux/btf.h | 4 ++++
->  4 files changed, 21 insertions(+)
-> 
-> diff --git a/Documentation/bpf/btf.rst b/Documentation/bpf/btf.rst
-> index c3b8edfc9a8d..43857f525e00 100644
-> --- a/Documentation/bpf/btf.rst
-> +++ b/Documentation/bpf/btf.rst
-> @@ -598,6 +598,11 @@ The ``flags`` field describes how to interpret ``values``:
->      address of the whole object. For example, a ``BTF_KIND_LOC_PARAM`` named
->      ``.data`` with value ``0x40`` is the address ``0x40`` bytes from the start
->      of the loaded ``.data`` section.
-> +  * ``BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_DEREF``
-> +    dereferences the address described above; the parameter is the value
-> +    stored at that address, for example the value of a global variable. In
-> +    this case ``size`` is the size of that value and the address is stored in
-> +    one or two value words.
->    * ``BTF_LOC_PARAM_REG`` with one word describes a register number; with two
->      words it describes a multi-register parameter.
->    * ``BTF_LOC_PARAM_REG | BTF_LOC_PARAM_OFFSET`` describes an address held in
-> diff --git a/include/uapi/linux/btf.h b/include/uapi/linux/btf.h
-> index 54399b43466e..2fba9a3b35a3 100644
-> --- a/include/uapi/linux/btf.h
-> +++ b/include/uapi/linux/btf.h
-> @@ -237,6 +237,10 @@ struct btf_loc_param {
->   *   respect to the runtime base address of that section instead. That's the
->   *   case for relocatable objects like kernel modules, where sections are
->   *   loaded separately and there's no base address for the whole object.
-> + * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST|BTF_LOC_PARAM_DEREF dereferences
-> + *   the address above, the parameter is the value stored at that address.
-> + *   The size describes the represented parameter, while the address has
-> + *   the width of the value words.
->   * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
->   *   with vlen 2 it is a multi-register parameter.  Register numbers are
->   *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
-> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-> index 4a4ee0296084..5cf222a7d485 100644
-> --- a/kernel/bpf/btf.c
-> +++ b/kernel/bpf/btf.c
-> @@ -4874,6 +4874,14 @@ static s32 btf_loc_param_check_meta(struct btf_verifier_env *env,
->  		if (vlen != (size > sizeof(__u32) ? 2 : 1))
->  			goto invalid_vlen;
->  		break;
-> +	case BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_DEREF:
-> +		/*
-> +		 * The size is the size of the value stored at the address,
-> +		 * so it does not determine the vlen of the address.
-> +		 */
-> +		if (vlen > 2)
-> +			goto invalid_vlen;
-> +		break;
->  	case BTF_LOC_PARAM_REG:
->  		/* Reg or reg/reg pair */
->  		if (vlen > 2)
-> diff --git a/tools/include/uapi/linux/btf.h b/tools/include/uapi/linux/btf.h
-> index 54399b43466e..2fba9a3b35a3 100644
-> --- a/tools/include/uapi/linux/btf.h
-> +++ b/tools/include/uapi/linux/btf.h
-> @@ -237,6 +237,10 @@ struct btf_loc_param {
->   *   respect to the runtime base address of that section instead. That's the
->   *   case for relocatable objects like kernel modules, where sections are
->   *   loaded separately and there's no base address for the whole object.
-> + * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST|BTF_LOC_PARAM_DEREF dereferences
-> + *   the address above, the parameter is the value stored at that address.
-> + *   The size describes the represented parameter, while the address has
-> + *   the width of the value words.
->   * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
->   *   with vlen 2 it is a multi-register parameter.  Register numbers are
->   *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
+thanks,
 
+greg k-h
