@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365074;
-	b=XoSES/0URdbouQW5ciRwMDWY10R17h/indE7jVHCOFX/XsGTTmTB+9fxlx5DVtfGgogp
-	 Bmgie6QX3gp7GRqigNkHCmKHPrYcW1UXMpwp+1TLvXmRGPn22MmkxGuTng9V2jutYSstA
-	 BlfajKsuG6/yHWsiSE969jqUh3jzKbKEoZmgpujgMKgZVi0G0Vs/CjEvYSbHou6RnUex3
-	 ai/W2rHaW0Op0Dze9WwClbmAjW4td2YqR4GWrtyU2j4Mhl9V102lWHj6iBbg4pG+8u71I
-	 yaNWAeKXw/1PBF+07tsb1rW0SEfkdW5o/sxlfwckWKcAevDPsCvCAhHXZqgipZz9RIw==
+	t=1797365180;
+	b=br+S0ahHVdV/S0sm1xpC0bVWYt3ngWibfsEyVrChHKEEs51HxRsswPuQAO6ff4IEbPVc
+	 fT/+3rP07YmjAMwNSQ6uep4oGXGSm5gfeJeuGeyxctVDfQgzoU17jA+5MnIT8Dim70Iog
+	 1thAU0+LvTfMIDUwzIPCa3NQidUA2t2B6cNbukykP/M2ARveSXFn9BXf4hJKdfNS967iy
+	 9H149sC3MC5BZuucqn7G+8DmcrgY6tClXEl18CW4XhKXSsk+pSwTaAeUb9Au91tbfpP35
+	 jm6j9WwGKJW/b+JGm3TtuoPrlh856RUpGVgr/n1nsOGVv8EVe6EB71Hz32xTZluaLeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365180;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=YZf2DA4ACCcEu92+8ubfdatsH/17Mpl5BRItQa954rI=;
-	b=h5QBW4p2FVpKJhbbJ5tSe7CcDs2k3qZiqSZwjclz4kuJs7AP7HErzghuK9K9E3H4WL3R
-	 BvHIEk9B75uyHjbRHTKeLaaSVEbx6be4JWEPqMIsokri6Es9SZeObUXFKhmHa4isdsqbg
-	 C39HOyuhfhTUjC8Rug5VMpS51dzrdlxj8BKe4rz8/VOvH7A+MBiU8iBTzG8vEcaDKX1G3
-	 c8o2ZDZKSKdIzrcO4lEDQEaSG7AGHZ8jFY2bOxDCZxpZqvlqy62q0Vl9+G6N1Nrev1Kjs
-	 hI+xh6NyxAeT7HoKk1VzaqA5VEmJSBuo5ZPYORG9RT4bMRe28YxqpsHOrRBr2XGv0sQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LEPgdXzdwaGYnoUOIoTdQL/mAsv6rAf+16kIQMZNKOw=;
+	b=S4DN/oUTjpHVhBz+D3v2TitoxvZHUFIgQ4H6PQET2FbH/46saBllEwLEEgqqoKqZvqEQ
+	 O9LtJGZynKJEgxiSY5iXMd3Owma8zguQc1ttOBC3giqN4Iilp9vPg3wFCgD4e5O2LNUJo
+	 p/Njm8bM3WLiX9Ea3Dpx3AeMaVaGDBsYfbQGIX/wxUr6Q3Q4ncymGCkor++WhiGbtB5XZ
+	 KN3EGNolG1Qt0o6QPWTDVENrHi1pyRLD6XdY78JHS+HoiVzkMCkxAInkOqDiRiDqWoh7n
+	 V0PjjtWudgtU7uk8ECMQ1ddnIZr6RCAPdBWcEoaU1sLaOS857r/6GwGU/nHzIzOAofw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyx11ium;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ReXKEKZC;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75ACE606A327
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 20:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75ACE606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66870606A31F
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 20:06:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66870606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyx11ium
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so10191665e9.3
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 12:04:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ReXKEKZC
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a9be758734so783944f8f.1
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 12:06:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365073; x=1797969873; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
+        d=gmail.com; s=20260707; t=1797365179; x=1797969979; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YZf2DA4ACCcEu92+8ubfdatsH/17Mpl5BRItQa954rI=;
-        b=dyx11iumJVOySXmukANbMf9ZEFhv0CZTXzg2khe1AYdnrgS6awHXnDub4MPuJikN0w
-         PYOgjxipYkddU5nYIsp6qO0hjMDKJrdNQ+oWCSrVRq89bhMh2FmXYm/IvvGnOZJQT89f
-         XdLhjbFinNXrQNzSpYDYTX2+bfZbugdi5fzroni2jFVaCpRfk7PVwZysCwiUMtj2w6s+
-         GTRrXejyrVOmBbTyH7co0Ewef3q8XeF1+2yP6EDU1bRlnjSTdy6C/Gppfx6rrOklk4yf
-         tnGscLLXXPTkcPTU2z7hMmKZBpCNAVAfrkhBfRzGaN/INXX/bJtLm4yM0xnN9uS+/v90
-         EyCQ==
+        bh=LEPgdXzdwaGYnoUOIoTdQL/mAsv6rAf+16kIQMZNKOw=;
+        b=ReXKEKZC5KBDPtutzCGc94cmsPhhwxbxXgpAzy7xxFSB1Z5lYlE27AZLf1SGAOVmBP
+         GpRG2GuGfcbSPzr6t/pc7jr5r0ioMOLZKSV1C5fc2bto5CuQV8W1vrRcGD8wNtbIJX6Z
+         s7f0fP+iN705+n05AfJy3ZXw5Zgsl42VJ+cHpDwN0D1PSza/JJE2rJXVpi+XN/FBk++d
+         GvvYs9/xxDMS4ShrheRXJOe/HkEgB4AIsiA+o7cppbHn4KzokSMS1kIW2RKCDuQPfGX5
+         uY7onZmPC0KGnUegPYjGFgqnONHshNqSVFdtV49Gi5jL+hKUkFSOQAcL//z7nJLMn3GX
+         Akvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365073; x=1797969873;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
+        d=1e100.net; s=20260707; t=1797365179; x=1797969979;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YZf2DA4ACCcEu92+8ubfdatsH/17Mpl5BRItQa954rI=;
-        b=vdEEfVGjoDCPusFdW1La13pNmPTh6MCT9PEnh7NNKmw+lZGQl+HMB3cUvyGZBO1W6C
-         6nS7aQ5m/vMMOlf5mUdCzCK5r9j9cCnYOEbb1Beq4CTubo8UfjVFcszSV6MmnavbV0f2
-         R3tctVSaSqi1IvV0Kj1OfttMNfoeqx1j+DANEVgReJoNGTabGi+QuXNJ5lMYnZ+0qgkW
-         PIBLAcfyTGURO7FTzw385sjPxqFhAW6zDi0BNoAhnHb2j5C6eYi5XJ5VxT11gGVElGG/
-         Pm7ZZdGyrauMTlYoNhZuqF9HGsE3Q1hL/LVaiG7Cvolz+ZQyVm3WDUaDRZLsFnBqXWIz
-         uXcA==
-X-Gm-Message-State: AB4q+uGVDnO15ual1mug50V37+TbNSryZj+uNwqZDwBb6ATvmfVtRN2u
-	S0QHENaDqm8Qlc24+NLOxvo7sPlTz9iaiGfmQGBB7Pr1MM0IDUo7yyTMeMgQhHFDpgM=
-X-Gm-Gg: AZFdTZdj2A6i+QWtX0PA6UQsZcms4qBwWzq5Faks3uoVIxbfSrJyPifKa2Gj96o8iT3
-	GivVqptrwVJOoTBiwKmd1mIGBc6vt1ej4OOASwgDFQDyokz4vVqp378p+ID19Fv1ECqO3wFscSr
-	/Wjs/DTZI+j2zOjYN4PxsX4ah0LewaPyVWUu10NbhLTTxggayOgULsDFG+jlSNECMePDEI86qoV
-	GmomA60vREgcI5hLZdMCoiEGjg+J7CCrbmDAPvXWYRF/Rq/HS98egQfKdjNwGYwyasVMUb2n327
-	i4k7yoat5tdylwDwzS9lHPKYKQdJs05HILlXk0MaGultpbd1rNEpDA77C1pWMZg5HJdYqrEdQWm
-	J8kN5qJEneW/owSbwzUfjuKqkCtow/2T8PKzmnuLW/ZDXQBHQoknAQ+99Xo7s/m0rbnDfHQGsuv
-	XtG14xQmRMYLA78Tw+mp4T0mjErNh93vlhRKbQCw61BL2ODlgUvaa4KQzIdBtgqwbr+PT+AT/Cd
-	V2uk4bRc68o0mA/cv7TnlEcIQJ+zYWuFj0goRE3M+7N/8qOSYpre2sr8gKkIVwc7lxKpk1PYvu/
-	qhNn3P9ogYuCqe1OI6BZSwIBzXzpgAMfBRgBNwGJcsnBTd1m53IHHRxNqjSTAo7XPII=
-X-Received: by 2002:a05:600c:3e83:b0:4bc:549a:d69 with SMTP id 5b1f17b1804b1-4bd936afaafmr1218705e9.8.1797365072603;
-        Tue, 15 Dec 2026 12:04:32 -0800 (PST)
+        bh=LEPgdXzdwaGYnoUOIoTdQL/mAsv6rAf+16kIQMZNKOw=;
+        b=PTNzxhm/lzl58B3HpoyXb63nBrnmiJQaJPJPRsEUuTgLC1R9MjIBa9qhVF3eUSOIs5
+         0DBVI4CdqbpoMBToXnNBcI24MXNM92/cVMPRDCGyEgrC0TOufuY0lD6beb3CipyqSvYy
+         6kfHGrhKlorvybLkdpSgB0Bta+5FQbU+HkBC2O9v7cTR921vkrPoujmex2j5ejfxtoKz
+         SdkKTWtrFV4DGYss//mZeaKyQ/BvRoO0xjc3QNz6sl2+6IkXjUYYSyWOujlaYo17RBSw
+         ca4nEpqB/0rIlVd12uZqXH/tvPVi2WzWXJks3zr/4iPNu0T3i1UHFa7hYoqBSKQ2TeXq
+         wFAg==
+X-Forwarded-Encrypted: i=1; AL+hErHJq5MZqI57L2U8QHDctlL5dTMmpRXfXU1QfI9jtoLnwIqtpDcoGzXHRWZycuJT4x/p3kQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS2vKyvhXByKq+gkHVY5OoN3RcKvz289GzWqy4xyP8b6pxcUtQ
+	LwHYhmRzNarARoc8kY5Eew6z8R6zY6OiDT4BB8tiH2LqqJPjf0fA1jUa
+X-Gm-Gg: AZFdTZdfsv27vH6GgGB7CmokJ2p04TCJMRTohTh3BCVusHo3kerK+PB/D4im0Oh4Xts
+	QSS7lh99L/ypZpw/mVzVZDru6ZlC2Q9sLKlln8wZBv/POTmrUu3aBpVWXz3A3z8+QZ8OWoofnOw
+	0OxjUEG+46D/ABP6GZA7Hd0AXZs7RT3DxD4YRRVKysdLIPeVEizis3MGAXXdgZy7vp5aXpj5Ryk
+	KtB7lRPIQS13BqYBPo/JyISqzNTOEintkBn1E1pLa3Su/gs+WMupDj/mZvzGp7E50MbAS1rlehr
+	3USYiGxmurgraBFsXi4j81H1Xgcez+yXcA+dKzUWiZoVEQDOzQMzmhFKQjaAz4a02SSn+JHP3gV
+	BtVDr3QlLizC5WdoEtq8e0c+9/DWcU2t0jDiSWPPdYcMMYC/+Wdq7GF7TCeBHEK5bJILeqG8x/h
+	JxMpT1vvrLObX4qUv03G7AzbWpPtxl2zxZS+NvFJYFS+vy+mi4t5RCViL1cju+5QoWZxwNkWXIZ
+	AhuMH3agsno9Bug9IrIkiNsq6C4Ir0JbRthCTdo8R0Axrf43QB9s1ByYg8RNDhV+7eudLi4S2A3
+	tMUTW+N9IPL2CYuIpt7iWtIggkR3yD4BqyA6qY+aKoMWVZ14tBKK875B/5D262Yv75o=
+X-Received: by 2002:a5d:6f0b:0:b0:4ca:79b7:2a5d with SMTP id ffacd0b85a97d-4ea5d282ccbmr606470f8f.26.1797365178627;
+        Tue, 15 Dec 2026 12:06:18 -0800 (PST)
 Received: from [192.168.1.107] (122.37.152.10.bcube.co.uk. [152.37.122.10])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd92e49c51sm5409655e9.6.2026.12.15.12.04.30
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea554761dbsm716208f8f.0.2026.12.15.12.06.18
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 12:04:32 -0800 (PST)
-Message-ID: <02682e97-14d5-4ff1-9565-42173c275756@gmail.com>
-Date: Tue, 15 Dec 2026 20:04:30 +0000
+        Tue, 15 Dec 2026 12:06:18 -0800 (PST)
+Message-ID: <d266dcae-7827-418b-bc51-cf14ca0ccd91@gmail.com>
+Date: Tue, 15 Dec 2026 20:06:17 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,82 +94,69 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH bpf-next] libbpf: Fix double munmap() of vmlinux BTF on a
  parse error
-From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-To: bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org,
- daniel@iogearbox.net, kernel-team@meta.com, eddyz87@gmail.com,
- almagui@kernel.org
-Cc: Mykyta Yatsenko <yatsenko@meta.com>
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
 References: <20261215-btf_mmap_munmap-v1-1-a0cfc7d929a6@meta.com>
+ <sashiko-outbox-271409@kernel.org>
 Content-Language: en-US
-In-Reply-To: <20261215-btf_mmap_munmap-v1-1-a0cfc7d929a6@meta.com>
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+In-Reply-To: <sashiko-outbox-271409@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/15/26 7:46 PM, Mykyta Yatsenko wrote:
-> From: Mykyta Yatsenko <yatsenko@meta.com>
+On 12/15/26 7:57 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] libbpf: btf_new() clearing raw_data breaks pre-7.1 stable
+>   backports
+> --
 > 
-> If btf_new() fails to parse mmap()-ed vmlinux BTF, btf__free() unmaps
-> the data, and then btf_parse_raw_mmap() unmaps the same range again.
-> In a process with threads, another thread can map memory at this
-> address between the two calls. The second munmap() then removes the
-> new mapping, and the other thread gets SIGSEGV when it uses it.
+> commit bf9f13ab8b272ae5f72576d15b20eeedbb41b898
+> Author: Mykyta Yatsenko <yatsenko@meta.com>
 > 
-> On failure, let only the caller unmap the data, as on a calloc()
-> failure in btf_new().
+> libbpf: Fix double munmap() of vmlinux BTF on a parse error
 > 
-> Fixes: 3c0421c93ce4 ("libbpf: Use mmap to parse vmlinux BTF from sysfs")
-> Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
-> ---
+> This commit clears btf->raw_data and btf->raw_data_is_mmap on error in
+> btf_new() so btf__free() skips munmap() and leaves unmapping to the
+> caller.
+> 
+>> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+>> index 189d0496db3b1..bd0c69eb0a500 100644
+>> --- a/tools/lib/bpf/btf.c
+>> +++ b/tools/lib/bpf/btf.c
+>> @@ -1409,6 +1409,11 @@ static struct btf *btf_new(const void *data, __u32 size, struct btf *base_btf, b
+>>  
+>>  done:
+>>  	if (err) {
+>> +		/* the caller unmaps mmap()-ed data on error */
+>> +		if (is_mmap) {
+>> +			btf->raw_data = NULL;
+>> +			btf->raw_data_is_mmap = false;
+>> +		}
+>>  		btf__free(btf);
+>>  		return ERR_PTR(err);
+>>  	}
+> 
+> [Severity: Medium]
+> Will clearing btf->raw_data here break stable backports?
+> 
+> With Fixes: 3c0421c93ce4 ("libbpf: Use mmap to parse vmlinux BTF from
+> sysfs"), this patch will be backported to kernels prior to commit
+> 087f3964f4b3 ("libbpf: Support layout section handling in BTF"), such as
+> v6.18.y, where it applies and compiles cleanly.
 
-I forgot b4 concats cover letter into the commit, text below
-was sent by mistake.
+I'll remove fixes tag in v2.
 
-> The bug is in libbpf since v6.16 and needs a parse error of
-> /sys/kernel/btf/vmlinux. It is not urgent, so the target is bpf-next.
 > 
-> Testing:
-> - A harness that calls btf_parse_raw_mmap() on a bad BTF file shows two
->   munmap() calls for the same range before the patch, and one after it
->   (strace).
-> - A variant of the harness with a second thread, which maps and writes
->   memory in a loop, gets SIGSEGV in less than 200 parses before the
->   patch. After the patch, three runs of 20 seconds (more than 600000
->   parses each) have no SIGSEGV.
-> - "./test_progs -t btf" passes in vng.
+> On those trees, btf_is_modifiable() checks (void *)btf->hdr !=
+> btf->raw_data.  Setting btf->raw_data to NULL while btf->hdr still
+> points to the mmap()-ed buffer makes btf__free() call free(btf->hdr)
+> and free(btf->types_data) on mmap()-ed memory on any parse error.
 > 
-> There is no selftest, because the bug is too narrow.
+> Having btf_new() take ownership of the mapping unconditionally (calling
+> munmap() if calloc() fails) and dropping the munmap() on error in
+> btf_parse_raw_mmap() would work safely on both mainline and older stable
+> trees.
 > 
-> An AI agent (Metamate) found this bug in a review of another libbpf
-> series. The agent also wrote the patch and this text, and ran the tests
-> above.
-> ---
->  tools/lib/bpf/btf.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-> index 189d0496db3b1..bd0c69eb0a500 100644
-> --- a/tools/lib/bpf/btf.c
-> +++ b/tools/lib/bpf/btf.c
-> @@ -1409,6 +1409,11 @@ static struct btf *btf_new(const void *data, __u32 size, struct btf *base_btf, b
->  
->  done:
->  	if (err) {
-> +		/* the caller unmaps mmap()-ed data on error */
-> +		if (is_mmap) {
-> +			btf->raw_data = NULL;
-> +			btf->raw_data_is_mmap = false;
-> +		}
->  		btf__free(btf);
->  		return ERR_PTR(err);
->  	}
-> 
-> ---
-> base-commit: 28807e62a3406e8711b2ca7e5d89b2824bb463e5
-> change-id: 20261215-btf_mmap_munmap-5cc25eb64092
-> 
-> Best regards,
-> --  
-> Mykyta Yatsenko <yatsenko@meta.com>
 
