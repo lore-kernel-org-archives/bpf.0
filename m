@@ -1,76 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797306745;
-	b=RpbcYHbfRWzPT590KPwjZsMRJB9aOBnqDt/3ZulfIdM+RciHI2tVeM71tAmg/LeR8Cun
-	 deWoCbLeqJDYBj/fQlIi1aZ1i1fTs15tmpD9H3OROXeVKznOgUVDDmzDiEVXsWl3FCjuh
-	 4OII3Y38Wed5v/llYJRgcD6Rh50woYufyRtTmKY+tEdhxOobbjOAUqLcNTgx8hPh68yyi
-	 CPLrVXf+X63ddTHTx8ehsEKHx53ulYmsfcQMMWcelxG2A6ewwSecCLISrRdn9ZNxqTfvv
-	 nVkFRz5ChXa1MX9+ohrdNOu51tevUmFIoprxt7C9UxIBari/ncF/iqBFoFMsHcXYrpQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306745;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797308280;
+	b=evRapu5qozXVNPnrtt9iFZVf+/snWwnUWqlvZcUteI7FBqZ0hqokY6rxARDZKSH0p95p
+	 1+IltzfbhCmK/yCz1zCfDUgHt8eZ5ThjlMoh27Hvw6STIyLNc38O10LeXQrHheIEh/8Hf
+	 hGfbSfx+A4RrZvBpE85Zya0PYaGQd4p6TbvuxWBteED0Ht9TXGRQ+OfF8SgQVxrNTn7iV
+	 T5n+fAy1esYYhBSn7MLBFlpeYnDlfrjssJ+A2PxdbY+3YtrEiQAM16/+FWtjGUXbIbR4Z
+	 MdBKI5h32mhozVINZkkOlGLYViz0xr3mLG89yetB+V+WCNGbuFnonM4skRVHPtbyVwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308280;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=f1VfZvRYMtYxWhDBBfh5wBmxf2KgqXNtJ+MdcLDctvw=;
-	b=huobJluUX/weCg2v+L/nK0mzkiWJ7Tuevsq04dJtyxMg0tKaoaQMhabcZgZrcAV32Jp8
-	 sF3FJ5YFrSuff53KqHraW5TJjmS5E+jSxw4pniJRiI+vCV17n3i/8EUfCnutwQVAKIE6P
-	 Jp8HzKYI7+CnfoBt5142ZVFO6xzMhY/k7ENbBQZYtBpLj2ruTO504AJxQopwhA0GGUL2n
-	 051Fl45DsL8tjcpJWnk29Xuj2FYoqgtHPkOnXWz46bSTJNT5d2KyYwpfYGMZ4lWdTdurW
-	 WPTRjeD51pCQUhDyYLnnqCw1sfHujIdIuLQMja6xQKs2/YdmgvcCB/NxzCJhBysPSng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IGCZ1rfH;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Es0M4X+2xb3IljhAXbH2gOdKhxc4XkmPsi2w1YZNIO8=;
+	b=vfrGFo9xGsTFNgqUq6NuQ0rXysS0djjpc+ks4xy6WvFHRYoP4DxcJUxcGAOaaW0a9Ci7
+	 L+M53WPTjDSyT4MLfYEfOQLxKYoaUNavBxot0dRG/IUlIYU4Z2/j3UVd6yHz7wRqVcyAz
+	 DXcsMAC8SyZCmCt/PLtz9xy/o/1heEecoV1f6vBspNxGwC4aACvCW9yqrfXbZkuY4X6eX
+	 xqZqk13aaqEBdEeHz5NRKLyZvDf1ckX3REsJ8yezR9gX7dGUpErll2LUBbIrjWvGMIOQb
+	 8DX9ilCScvAt/UMtqYhls3iBIq4/jv3hZGWvKoJzIMzolyxly7jQ+Q4uflDrRtYweOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZcmRK3Rq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1640F606A327
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 03:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1640F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A9C606A31F
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 04:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A9C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IGCZ1rfH
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93909014c85so25819785a.0
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 19:52:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZcmRK3Rq
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ffcf160dso306266c88.1
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 20:17:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797308278; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KPfN5eOOjbLkmypAfABKG4whpiYaRZCKcKqoCSA2MbKIQ5rVX2u7RgSdYpdbVo5R1h
+         DFvvOC33RXSwXEmFlXkDMwSQqMcWzysRVj/taNhpWd4LFTP9r5Qm9bug7Un7ZD5vEuBi
+         k8u7SdLINSpdpwDop0XuRQ/r2QIanHdYLIFLDrpUcN0azt+R7MaDxPpH5z2dVwslu+3Z
+         MbJmpBTfUqM6nC0jst3VAPcott8V+XoJXxfBmzC0TjOQngKC5vJUUjzHhvfh6y0SKMSr
+         FdH87EWq8b9G6TL7FGrAY//FHx20SeVUGyOh299xH1yHlkg4X3KCYmD8dqvRh03JBXjU
+         Rpog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=Es0M4X+2xb3IljhAXbH2gOdKhxc4XkmPsi2w1YZNIO8=;
+        fh=vup9Du34wbNhw3hVVrILXIKjaJaPI/jtmmVvZ8IUCR0=;
+        b=EuVpefvtOhk6wte+wNQZux+B/nv8BqyseqaSajwkUj0tIlOrICDNejZft2P++uqSkA
+         SNvOmUqkqB3nK8C9h9gs4/gKKhLWuLxKQuZODh0YjPT2E97f/dI2w1Ex/O4JY2YvlHEP
+         vZul05zKG21zvIgiZW4G3LgEvWu6tKH6FUcebQtmheqpyw1qPI1w6qbDxcEeFrFujxLA
+         u9IpDJM/3H2H1s8CPrRlX2dPEj3UbsNaKcfeiPxSsfqqZ9qGgwK9MApuCqL6GKa5QYp9
+         efQjEvejANYRYFJbbP5y87GCwrZs+CmebqA9BqE/3Yd3rz3QvS5jGycYMnYeDCUyIygl
+         +DLw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797306744; x=1797911544; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=f1VfZvRYMtYxWhDBBfh5wBmxf2KgqXNtJ+MdcLDctvw=;
-        b=IGCZ1rfHNpS2a7T9VdgycCcky2zJedcCghVKQD5Gpo4QaPKjgU4Ey6UB+v+lkOaXtV
-         uahz7e3wt1vQN2eDZmsWKp44/Z8tMDMXg3S0SM2xe620oxKgKv26bNmTc8Sdzqs4kq/+
-         BKit+XHeAOAH1VsE2vUCA4zqfgSFppPPJP3C89r+x3yXLBBJWXBw/dVRxdWdQYPTygSe
-         14bjqqRh5plzH68b3N8smCM942RWHMF54W64b5p63DDJOXP3DhAiD6fZehCt5OGpMGwR
-         kPJGedWI/BI1E+VBIv1d9A7LzndfVSlN5gCOvHZxI/G2t64Cpq1VG0hm4mERonqZv3dc
-         aubA==
+        d=gmail.com; s=20260707; t=1797308278; x=1797913078; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Es0M4X+2xb3IljhAXbH2gOdKhxc4XkmPsi2w1YZNIO8=;
+        b=ZcmRK3Rqp3XRvzLtAj8bLNV9GgiL3gcIfusBkUtiQoc5uhjOm/GS2xV2p/Yl2LQcwt
+         p32R2XLLAIB8lJGKKUElp71XPQgqWwJpqlbsMHuS0CScsZ8si+PhnTNPGL8gwH1dUhht
+         lcIc8zL7g4fKGVxbJ1gHki1Xwdlwl2Ief2oGYErmM6x6G9G4QoNx0OUWdAbnv/cK4zlC
+         xCrHjNSCxxxCCIBviK55FKlHScedt5n7Tuw9zKL3VXr0tK/8JHfCSaZv8pcorCM32zKv
+         T0N20iOR9SNWDT1aUHngNMcSsTS6C859I01MEAMxHTmgx0ayGGqcBx5QUN0p0ngABmEm
+         r1wQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797306744; x=1797911544;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f1VfZvRYMtYxWhDBBfh5wBmxf2KgqXNtJ+MdcLDctvw=;
-        b=J7MHT3MYBejaCP3eR4vAXhtHmwWW8XIUOw+owUJnfM9j6+coFaxoOD8jr8Gp6WnRIS
-         VFzHI91pNtW28zNmLWuxQE/qw21o+x42ROiIyywGdTp2UXhhzxvsFHsh0ca1pB/zp2cQ
-         8ohbHN0R0Ma6q7OgXB3LUWQuMV470bgXckpvejDqomDqW4zOKnR3vo+xSRtFqCfEWTia
-         v703Oix4QYzLw20MP+PlGy1H28l7yc0Dv2zgv4LHQjzdS4JgQ5lA4auOW8e4qk2pKWQh
-         f3GwcuB/WkDFYlvjPO5GQgs9fQ3y2nyBYuG/tlGqM0bBFuABR4YJx62j8Ps9g3WuK6Z4
-         +Umg==
-X-Forwarded-Encrypted: i=1; AL+hErH+ijOUkAuB3dGSP+5bOx6nc2Am19kM9RVCobNqyXkN6sy1KuJrmTZjK3rqNFLW89o2d0w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CsB8Cn6OhVyOZvLvKkJhcOJvMG1PIg0PBwjPwv8CoHIlNxOuk
-	5NxJskKrTgUXZ1zDmUuyVGGz/ONpKYXSeOIaxSNqe4ajUkFIX1bH0RP4AJYaqb7slQAeW4+WXQI
-	POgpZWP/5UA==
-X-Received: from qkgl20.prod.google.com ([2002:ae9:f014:0:b0:943:ff11:dd9f])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:c44:b0:93f:31bb:e3c
- with SMTP id af79cd13be357-94caec471dbmr153766585a.68.1797306743807; Mon, 14
- Dec 2026 19:52:23 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:52:22 -0500
-In-Reply-To: <DNHWAEEB964P.2T97L7ZV2UHEZ@gmail.com>
+        d=1e100.net; s=20260707; t=1797308278; x=1797913078;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Es0M4X+2xb3IljhAXbH2gOdKhxc4XkmPsi2w1YZNIO8=;
+        b=0oCBLFw58mpgw9JfC4DSTym7Qj1Q6aLohiCd3hC2eHxnZIncEKdBqaWfgKGvFCWNwL
+         q8qgTv7kCCJonEam2m8fYNXLKV/9AkHQk/ZRmtJlCfb5pKIA5Dw53PHAzNBjw3IMs66P
+         GWjjbdnCOFE0FXEZX7gGni4UuTcBYtsZFCur3y4fbgs5ZMd/LZBLMs0ne8pnecXIgZh6
+         Vf7RMBJ0zbKxGN5PGUZGV2XUyCO7AkdWf1TbgM0tuz/Fy+fjhs5iJDKswy3wVasidDGn
+         SreibgA68qDysmPGzUpLVD7HTlEVj/Ng2X9os8uMyJ/50Az9s3kM+yBNP52rvBp+aoys
+         lXOQ==
+X-Forwarded-Encrypted: i=1; AL+hErHmhN2r1CK7pNx/n9BVRwC6PD+A8Bjy/xF81zdTNEQig8z4vPXIYIhfHXju56wTJXqAP5g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9oEpZJVg2uo5k5NiQ3jr/3jvJaSqxhy5NmiOeEUraSCfIu70kO
+	KYp/L3XC3iRt5Mvffpw51O802+3lw/ZMad1B7qYR/qcqiKZmiwpilBYyQhssTK9z9SwNeQpD9kw
+	sjVLT/avEGE5CzZBdNELDxxDkUk/c4lU=
+X-Gm-Gg: AZFdTZfCZqEF728kSUGtKl5KtO8WPa7XV4b/QfhqWphI7BSi//vjA5yTZAJrNg2P42/
+	gNS48Zed5aBqMGaWwZ/UvDvBZ8FXd2sQcawKSEVonuqGFeuF/GWjBq4sSGmFqFXRdKaEr6RYslA
+	6poOSihcWpEf7LBYKLHPQ68CniFm7CS7nj7RkufJF+TWsrAzfX3bIW1leo3UAW7m3VtT1DHuZny
+	thyJ5fQ6m/uNp9jpbqXHxnHeC0fvZk75g8D1Fvz8TKkOnZCYwxVo4aXBOqQFNZDdMAnmuT3AJql
+	SrIkxuehe6k2ZvcoUdalcPymj0egycYpN8og08aKOrg448nB3u9gsVWpPcHZCUYQ9r8M7Bv5J6/
+	uSbhm+mJWW9Ux9XQYIqlkDs4wluORlyglt7lwrcSnpByV/a0o0BHUZ9BWtJwznWm85KcBL0k2xj
+	FCqqGd
+X-Received: by 2002:a05:701a:cc9c:10b0:1b5:8f84:57c1 with SMTP id
+ a92af1059eb24-1b62532bdaamr6184022c88.21.1797308278435; Mon, 14 Dec 2026
+ 20:17:58 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 14 Dec 2026 20:17:57 -0800
+From: Uphold Justice <justiceupholdyqm@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -79,109 +104,144 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209-mpnic-rss-v1-4-76f5baa71327@gmail.com>
- <179698941606.3148.4300978971225346464@kernel.org> <DNHWAEEB964P.2T97L7ZV2UHEZ@gmail.com>
-Message-ID: <willemb.353fa43ef41f2@google.com>
-Subject: Re: [PATCH net-next 4/4] eth: mpnic: support configuring the RSS hash fields
-From: Willem de Bruijn <willemb@google.com>
-To: Daniel Zahka <daniel.zahka@gmail.com>, netdev-bot+sashiko@kernel.org
-Cc: alexanderduyck@fb.com, kuba@kernel.org, kernel-team@meta.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, pabeni@redhat.com, ast@kernel.org, 
-	daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com, 
-	sdf@fomichev.me, dimitri.daskalakis1@gmail.com, mohsin.bashr@gmail.com, 
-	edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org, daskald@meta.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Date: Mon, 14 Dec 2026 20:17:57 -0800
+X-Gm-Features: Aa3M54p8H1EbLFPxFIEixtMxGTZMhsEzdUiF0y2dmqyhteg0RaoJG5cHwSzm5xc
+Message-ID: <CA+TLk-7HHEkMC1cb05PdU0cz+qaxKWZhk4WoNCgeCBFhHeiCzw@mail.gmail.com>
+Subject: [PATCH] perf/core: drop oversized PERF_SAMPLE_RAW records
+To: linux-perf-users@vger.kernel.org
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Yonghong Song <yonghong.song@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
 
-Daniel Zahka wrote:
-> On Fri Dec 11, 2026 at 6:43 AM EST, netdev-bot+sashiko wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue(s) to consider.
-> >
-> > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
-> >
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >
-> > - [Medium] mpnic: exact flow_hash check in mpnic_rss_write() drops L4
-> >   hash type
-> >
-> > --
-> >
-> >> diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c b/drivers/net=
-/ethernet/meta/mpnic/mpnic_rpc.c
-> >> --- a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
-> >> +++ b/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
-> >> @@ -172,6 +172,8 @@ static u64 mpnic_flow_hash_to_rss_en(u32 flow_hash=
-)
-> >>  		en |=3D MPNIC_RSS_ENA_L4_SRC;
-> >>  	if (flow_hash & RXH_L4_B_2_3)
-> >>  		en |=3D MPNIC_RSS_ENA_L4_DST;
-> >> +	if (flow_hash & RXH_IP6_FL)
-> >> +		en |=3D MPNIC_RSS_ENA_IV6_FL_LBL | MPNIC_RSS_ENA_OV6_FL_LBL;
-> >> =20
-> >>  	return en;
-> >>  }
-> >>
-> >
-> > [Severity: Medium]
-> > With this patch the user can configure supersets of the 4-tuple, for
-> > example rx-flow-hash tcp6 sdfnl (l4_fields | RXH_IP6_FL), or the
+perf_event_header.size is a 16-bit field, but the size of a
+PERF_SAMPLE_RAW record is added to data->dyn_size without checking
+that the total still fits.  perf_prepare_header() truncates the size
+when it stores it in the header, while perf_output_sample() writes
+the full raw payload into the ring buffer.  The record no longer
+matches its header: the ring buffer is advanced by the truncated
+size and userspace consumers parse the payload as subsequent bogus
+records.
 
-This is intentionally accepted per commit f22cc6f766f8 ("net: ethtool:
-support including Flow Label in the flow hash for RSS")
+In-tree, the raw payload only gets arbitrarily large through the BPF
+perf_event_output() helper.  Its size argument is bounded by the
+verifier to the memory region it points at, but not by the perf
+sample size, so a BPF program with a large map value can overflow the
+16-bit size.
 
-    Willem notes [1] that Flow Label is defined as identifying the flow
-    and therefore including both the flow label _and_ the L4 header
-    fields is not generally necessary. But it should not hurt so
-    it's not explicitly prevented if the driver supports hashing
-    on both at the same time.
+Reject raw records larger than PERF_MAX_TRACE_SIZE in the helper.
+Tracepoint raw records already use that limit, and the remaining
+sample fields are either bounded or clamped against the header size,
+so the sample stays representable.
 
-> > 4-tuple plus RXH_L2DA. mpnic_rss_write() was not updated for that.
-> > It still uses an exact comparison, flow_hash =3D=3D l4_fields, to decid=
-e
-> > whether to set the packet type bits in mpn->rss_l4_hash_mask. As soon
-> > as the flow label or L2DA is added on top of the 4-tuple, the TCP/UDP
-> > bits are dropped from the mask.
-> >
-> > mpnic_rx_hash() then reports the hash as PKT_HASH_TYPE_NONE, so
-> > skb->l4_hash stays 0. Every skb_get_hash() user (RPS/RFS, fq,
-> > fq_codel, tunnels, etc.) then throws away the hardware hash and
-> > re-dissects and re-hashes each packet in software. There is no
-> > correctness problem, but it is a silent performance regression. The
-> > flow label case is the standard PLB setup that rss_flow_label.py
-> > exercises, so it is not an exotic configuration.
-> >
-> > The software path already treats a flow label as enough for l4_hash
-> > (see flow_keys_have_l4()), and other RXH_IP6_FL drivers keep
-> > reporting L4 hashes in this case.
-> >
-> > Would checking (flow_hash & l4_fields) =3D=3D l4_fields in
-> > mpnic_rss_write() be correct here? Or is there a hardware reason the
-> > hash should not be reported as L4 when extra fields are mixed in?
->=20
-> I went back and forth on this after local sashiko run. The way skbuff.h
-> describes the l4_hash field made me go the route I did:
->=20
->     @l4_hash: indicate hash is a canonical 4-tuple hash over transport
->         ports.
->=20
->     PKT_HASH_TYPE_L4,  /* Input: src_IP, dst_IP, src_port, dst_port */
->=20
-> However the way skb_get_hash() is implemented suggests that the l4 hash
-> is less strict, and could perhaps not include the l4 ports at all if the
-> ip6 flow label is present. I'll hold off on respinning for now.
+As a safety net for raw records saved by other paths, drop an
+already-saved raw payload when the sample would overflow the 16-bit
+size.  This has to happen before the stack and AUX sample sizes are
+computed, since those are clamped against the current header size.
+The record is emitted with an empty raw field.
 
-Indeed, when it commes to hash entropy the flowlabel can been taken to
-contain the L4 bits.
+Fixes: a43eec304259 ("bpf: introduce bpf_perf_event_output() helper")
+Assisted-by: LLM
+Signed-off-by: Hanyang Zhou <JusticeUphold@gmail.com>
+---
+The overflow was reproduced on 5.15.0-198 with a CAP_BPF/CAP_PERFMON
+program; the affected code paths are unchanged in current tip.  This
+patch is compile-tested on v7.3.9: kernel/events/core.o and
+kernel/trace/bpf_trace.o build cleanly with it applied.
 
-So IMHO the less strict interpretation holds. As indeed seen in
-flow_keys_have_l4.
+The helper size limit is a behaviour change: a raw record larger than
+PERF_MAX_TRACE_SIZE now fails with -E2BIG.  This matches the limit
+enforced by perf_trace_buf_alloc() for tracepoint raw data, and can
+be changed to a dedicated PERF_MAX_RAW_SIZE if you prefer.
 
+Hanyang Zhou
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -1421,6 +1421,20 @@
+ 	data->sample_flags |= PERF_SAMPLE_RAW;
+ }
+
++static inline void perf_sample_clear_raw_data(struct perf_sample_data *data)
++{
++	struct perf_raw_record *raw = data->raw;
++	u64 size;
++
++	if (!raw)
++		return;
++
++	size = round_up((u64)raw->size + sizeof(u32), sizeof(u64));
++	data->dyn_size -= size;
++	data->dyn_size += sizeof(u64); /* empty raw record */
++	data->raw = NULL;
++}
++
+ static inline bool has_branch_stack(struct perf_event *event)
+ {
+ 	return event->attr.sample_type & PERF_SAMPLE_BRANCH_STACK;
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -8839,6 +8839,20 @@
+ 	return size;
+ }
+
++static __always_inline void
++perf_sample_check_size(struct perf_event *event, struct perf_sample_data *data)
++{
++	if (unlikely(perf_sample_data_size(data, event) > U16_MAX)) {
++		perf_sample_clear_raw_data(data);
++		/*
++		 * If this still overflows, some other sample type has
++		 * exceeded the remaining space; the stack and AUX limits
++		 * should have prevented that.
++		 */
++		WARN_ON_ONCE(perf_sample_data_size(data, event) > U16_MAX);
++	}
++}
++
+ void perf_prepare_sample(struct perf_sample_data *data,
+ 			 struct perf_event *event,
+ 			 struct pt_regs *regs)
+@@ -8862,6 +8876,7 @@
+ 	if (filtered_sample_type == 0) {
+ 		/* Make sure it has the correct data->type for output */
+ 		data->type = event->attr.sample_type;
++		perf_sample_check_size(event, data);
+ 		return;
+ 	}
+
+@@ -8881,6 +8896,13 @@
+ 		data->sample_flags |= PERF_SAMPLE_RAW;
+ 	}
+
++	/*
++	 * A raw record saved by the PMU (or BPF) can be large enough to
++	 * overflow the 16-bit header::size.  Drop it before the stack and
++	 * AUX sizes are computed from the header size.
++	 */
++	perf_sample_check_size(event, data);
++
+ 	if (filtered_sample_type & PERF_SAMPLE_BRANCH_STACK) {
+ 		data->br_stack = NULL;
+ 		data->dyn_size += sizeof(u64);
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -699,6 +699,9 @@
+ 	struct perf_sample_data *sd;
+ 	int nest_level, err;
+
++	if (unlikely(size > PERF_MAX_TRACE_SIZE))
++		return -E2BIG;
++
+ 	preempt_disable();
+ 	sds = this_cpu_ptr(&bpf_trace_sds);
+ 	nest_level = this_cpu_inc_return(bpf_trace_nest_level);
