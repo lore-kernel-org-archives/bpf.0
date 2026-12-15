@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374066;
-	b=F5IWLogZMvaa91u0IGwZCLJCxvap1phkb0IqRHz8j0g2SC/Ek6ykAxC4ygaogLNfAuTm
-	 bi/wEirBrQrn5qojxd7WTbJd0sT1cXjn5iraHBjPrwZl7KKGKwp5z9RTuuKH8Hq2Jhdo+
-	 SkiQC5pwNKAJHP+tOVEoEAATH01vJGZbKqzq5gaR32BuKNw34ni4/tuJ0ulvuJdu0h8cJ
-	 nFs4hNaa18I06CXoUSiGL59xFDzMyPjZWmRfbsX9acQJHzCZgf8N3Dm3nbJNrk8POuJlN
-	 vNZY7FQqcqb1R3gcMYTXyClwXWXQqLKdoxfkRTdIqNYDzd1+vOjOapq2X7dtDXdFUBw==
+	t=1797375620;
+	b=jt9sgePN3UDu24s15zpeO7ygjETXgotbOhMHPFCEDD/pgwvvQnro/lqGoHN4WAT2hoS8
+	 SAEaJuD0M6Vk7b4vlIHSUt1b6iGnTO8kBwLJDoQ5V2OO9GlImJ+VG+b74qPQuRMoY3Ss9
+	 H7eKXiKxKbKaJ0K+XBCVrzQrZL8H0tEeG0oDs6UqDtXTpoJLHZG8BLWr+bl+RmV7La0dH
+	 UzQhbyF8tEO435IW6wyr4WoJxBjn6jjLAuVxzsDBPD7NKuzHXf4Wi8r+PT1r4fJAtkjSJ
+	 HNhg/Q+lH6Ww4WzbBqBmaF2yEpDLfIDy5ebfSPLHM9+kuJZT7g16qZg5TK72J0Iv6iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374066;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=mRR0WXtr6G4/5zljUGl37yEKiBzfE/Izt4gsz38UneI=;
-	b=HkkT8Nh9ASp4mlUl6CQjbEVyqrZHF5zeMSiBXw2bUZ+RfOSNemM5OvztACeuroTD6Wbf
-	 CO29DEXHKu+TLIfimUYmbifIv5jICr545STpSxcdss0Nm9C2UUcyJcrhI1+f158drVa2Q
-	 Wr4oIHio0h8sg/CxbgxVSLZYiqHyuC3cHuD8Wx99K75otiAjlRPZ2ktJZb1jeOZ/yg95E
-	 UjL4IqhuEEdtszKzVS2JDO6iNBxWMoQWasw+S4EqzzAZPGOwGGZOLrhVpFE+IGyzzSv9m
-	 2uRZMVZTE5lFCQo7sIIa4S3yJ4iQt6J7tU9h2W0Wj7rVwuGy+Th1she9RBT2btssJZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375620;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=i34c2Y7S2VuB5Tyu5RgxXGHIRQtEG9+bezFRG3QwCZI=;
+	b=2OJN3f6PaUhBV9Okh0JcOJU/1hQlXz3cd9qZc8WlLO6uk3JfO14tVn5nFguwOk6FM2bI
+	 4ocRtEjAtCd5BSXRM4b+2nif/vb79CY/pz1toNxP3zqR9cZV8g4mjpHhMBppQjn68GQUj
+	 QmSTpuR+EWAfI15RVk0ul5q4JswTQ8Ao5uoaLO56Kv94wJ1p8Ybb546haZasmvzUHImSc
+	 gVMQa8VDB3Rcn8F5l4RiK5QW2fnDRgpyyfrDq5+bCgQqT54CH1fvu5ODGHWB6B/S4jKJU
+	 i5MFbsa3YtGHg0k6JBGSlsDL42/s/j5uNDzJUPkzI7Hx1LNQmRyMmX3+/DkKGk7IrPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcW9+8Sr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOzFr9U9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA36606A31D;
-	Tue, 15 Dec 2026 22:34:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833CA606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 23:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcW9+8Sr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F04581F00936;
-	Tue, 15 Dec 2026 22:34:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOzFr9U9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FCCE1F00936;
+	Tue, 15 Dec 2026 23:00:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797374066;
-	bh=mRR0WXtr6G4/5zljUGl37yEKiBzfE/Izt4gsz38UneI=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=ZcW9+8SrZ/pYZ8ddD5LSDr+4G5EXXgdsiNYbuyeGRs+R6QHloWqp9LSUJw94Ya+eb
-	 bylw6A5RtK6jwJWUtCeS3vwUzzgOGFjLVnVHFTMLqT8sZ4Ns84sERfXPA0+li7HJkU
-	 LJ+tRJdZ65h47fQsYMR2kXiS+Gm1ryC8Unq0JAAzk5pIuClgfg01YZ4Umxb3MmA2p2
-	 pqrI8qVzZC7Xi6zlKW7xYQxs9rA50bkFaZX/40+KEcWdGNNYUGrNOOwUFiIP3T/41U
-	 z2I7L/9VBtpBsUC3SYnv6mnOKs+/AhuXehYX2qdatKrsZ+UQIX09AxSQHkjUohypLB
-	 l6Dz6YxuWFI0w==
-Content-Type: multipart/mixed; boundary="===============8013128116684391077=="
+	s=k20260515; t=1797375620;
+	bh=i34c2Y7S2VuB5Tyu5RgxXGHIRQtEG9+bezFRG3QwCZI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HOzFr9U9CcmjIM71xmIG2eiZpAmHflftoh7hgr8Eg+ETM7JtKPOO2BS4R9kJu8Q0k
+	 XLW0EGOA+bN7d6bpnFT9hCcHVHTlSXwirk+taOMsNcR4D6SkdBDsDdkokhccZBdUkH
+	 +/C7ZXE7Ez4PR/jSECcswajVOdjsX4xnayJ4/+FcGpJUnfgU6l7/7IT7EkdF9zeN/W
+	 HOF+BZiU50I1wSIqzJA6ydmQJIC9Ykjyvxrk/2GxK77zuXYtoMihcdk8gZO84pj1QD
+	 KePmhSy1n/qiDDRL4k2chbM9fyXLiQ8GOXDOi2KmIrRcUkw1akQdmiTZJtCbZG/LN3
+	 KNMNpkmTe2JYA==
+Message-ID: <sashiko-outbox-271558@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] xdp: make room for skb_shared_info in
+ xdp_build_skb_from_zc()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aaron Ahmed" <aarnahmd@amazon.com>
+Cc: bpf@vger.kernel.org, intel-wired-lan@lists.osuosl.org
+In-Reply-To: <20261214225959.31720-1-aarnahmd@amazon.com>
+References: <20261214225959.31720-1-aarnahmd@amazon.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,64 +60,78 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c50e437d7c0ea7ef2008742ad1d2d2dcd8b23771a1f575ef8a03b4a54396ae52@mail.kernel.org>
-In-Reply-To: <20261215215837.43356-2-od.bjerke@gmail.com>
-References: <20261215215837.43356-2-od.bjerke@gmail.com>
-Subject: Re: [PATCH bpf-next 1/3] bpf: Fix uprobe_multi pid filter once the thread group leader exits
-From: bot+bpf-ci@kernel.org
-To: od.bjerke@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org
-Cc: od.bjerke@gmail.com,bpf@vger.kernel.org,linux-trace-kernel@vger.kernel.org,linux-kernel@vger.kernel.org,jolsa@kernel.org,oleg@redhat.com,mhiramat@kernel.org,rostedt@goodmis.org,mathieu.desnoyers@efficios.com,peterz@infradead.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,emil@etsalapatis.com,ihor.solodrai@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue, 15 Dec 2026 22:34:23 +0000 (UTC)
+Date: Tue, 15 Dec 2026 23:00:19 +0000
 
---===============8013128116684391077==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] xdp: xdp_build_skb_from_zc() drops valid frames over
+  PAGE_SIZE
+- [Medium] xdp: xdp_build_skb_from_zc() demotes 1500B frames to
+  full-page allocs
+--
 
-> bpf: Fix uprobe_multi pid filter once the thread group leader exits
+commit b5a59419eb7aa043480741442c645071da138ae1
+Author: Aaron Ahmed <aarnahmd@amazon.com>
 
-TL;DR: Commit message only: the Fixes: tag may point at the wrong commit
-(46ba0e49b642); the buggy mm check likely came from b733eeade420, the original
-uprobe_multi pid filter support.
+xdp: make room for skb_shared_info in xdp_build_skb_from_zc()
 
->     bpf: Fix uprobe_multi pid filter once the thread group leader exits
->
->     Since commit 46ba0e49b642 ("bpf: fix multi-uprobe PID filtering logic"),
->     uprobe_multi_link_filter() accepts an mm only if it's that of
->     link->task, the thread group leader. The leader can exit before the rest
->     of the process, for example when main() calls pthread_exit(), or when
->     another thread calls execve(). Its ->mm is NULL from then on, so the
->     filter rejects the target's mm too, and the target gets no new
->     breakpoints, whether on attach or in new mappings.
->
->     Compare with the mm of the first thread that still has one, as Oleg
->     suggested in [1].
->
->     [1] https://lore.kernel.org/all/20240827104052.GD30765@redhat.com/
->
->     Fixes: 46ba0e49b642 ("bpf: fix multi-uprobe PID filtering logic")
->     Suggested-by: Oleg Nesterov <oleg@redhat.com>
->     Signed-off-by: Odin Bjerke <od.bjerke@gmail.com>
+This commit expands the buffer size allocated in xdp_build_skb_from_zc()
+to ensure the headroom, copied packet data, and struct skb_shared_info
+all fit, returning NULL if the resulting size exceeds PAGE_SIZE.
 
-Is the Fixes: tag pointing at the right commit?
+> diff --git a/net/core/xdp.c b/net/core/xdp.c
+> index 1d679e8fd6493..dc421a61db3a0 100644
+> --- a/net/core/xdp.c
+> +++ b/net/core/xdp.c
+> @@ -740,15 +740,22 @@ struct sk_buff *xdp_build_skb_from_zc(struct xdp_bu=
+ff *xdp)
+>  {
+>  	const struct xdp_rxq_info *rxq =3D xdp->rxq;
+>  	u32 len =3D xdp->data_end - xdp->data_meta;
+> -	u32 truesize =3D xdp->frame_sz;
+>  	struct sk_buff *skb =3D NULL;
+>  	struct page_pool *pp;
+> +	u32 truesize;
+>  	int metalen;
+>  	void *data;
+> =20
+>  	if (!IS_ENABLED(CONFIG_PAGE_POOL))
+>  		return NULL;
+> =20
+> +	/* frame_sz leaves no room for skb_shared_info, make sure it fits */
+> +	truesize =3D max_t(u32, xdp->frame_sz,
+> +			 SKB_HEAD_ALIGN(xdp->data_meta - xdp->data_hard_start +
+> +					LARGEST_ALIGN(len)));
 
-Commit 46ba0e49b642 only changed the check in uprobe_prog_run() and added
-the early pid < 0 check in bpf_uprobe_multi_link_attach().  Its own commit
-message says the check in uprobe_multi_link_filter() was already correct.
+[Severity: Medium]
+Does preserving the full XDP headroom here force standard 1500-byte MTU
+frames into full-page allocations?
 
-The line this patch replaces:
+With 256 bytes of XDP_PACKET_HEADROOM and a 1514-byte Ethernet frame,
+truesize becomes 2112 bytes, exceeding PAGE_SIZE / 2.  Because
+system_page_pool uses order-0 pages, page_pool_alloc_netmem() promotes
+the allocation to a full 4096-byte page instead of two buffers per page.
 
-    return uprobe->link->task->mm == mm;
+That halves the pool's effective packet capacity and nearly doubles
+skb->truesize for socket receive accounting.  Since the bytes before
+xdp->data_meta are never copied, reserving NET_SKB_PAD instead of the
+full XDP headroom keeps MTU 1500 frames at 1920 bytes.
 
-came from the original pid filter support for uprobe_multi links.  Should
-this be:
+> +	if (unlikely(truesize > PAGE_SIZE))
+> +		return NULL;
 
-  Fixes: b733eeade420 ("bpf: Add pid filter support for uprobe_multi link")
+[Severity: Medium]
+Will this drop valid AF_XDP zero-copy frames when using 4096-byte UMEM
+chunks?
 
+Single-buffer zero-copy pools reserve no tailroom, allowing frames up
+to 3840 bytes in a 4096-byte chunk via xsk_pool_get_rx_frame_size().
+With 256 bytes of headroom and 320 bytes of skb_shared_info, any frame
+over 3520 bytes exceeds PAGE_SIZE and is dropped by the caller.
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Falling back to __alloc_skb() when the required buffer exceeds
+PAGE_SIZE, as napi_alloc_skb() does, would avoid dropping these frames.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49659866043
---===============8013128116684391077==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214225959.3172=
+0-1-aarnahmd@amazon.com?part=3D1
