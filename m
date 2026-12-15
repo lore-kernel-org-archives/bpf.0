@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297609;
-	b=nI30iSRmsJBLBOxoGXgcMbVf5qmmrgRsGCMuKosK1gPBvCZM2utEINBDcpI5KzK7RZF3
-	 yoP+cDsGgZ9vFU4C7s2fe59NMXor47+1vHFre2pN3KGwvGT2OMla3w1lxIvICYyoDYXy+
-	 JNwiKPQUoohDgOLwsFRbG6R8C0T+iLEv2rmAHxMpy47eS4V8wlxZ3dF6UIoH9J6Rv0KT8
-	 680yqGwYc/xPfpth77zp0S5Msk0CgzT551k8eG96jP0LZmSugpzsFoNIw5uALE5nA+WuG
-	 6/jRSZ6Ua3/W3jjdgBmwQ1a1yHQbi5SWy+DbbxBQwOg9NLGlO4Li8zfOwIW8qSsv+Qw==
+	t=1797297842;
+	b=FUVptcy7coPBsHueu4CdGhxxfxfeSmvFlbSDUCgbIxOmz5aREYjE09gHC+69EdWkpET+
+	 WzlSExWbE2zgJefm1OEGx5NNYX+gs2l9vgfw2klto+WkOe2sQb3sl7YDUwwLueVbTEeQC
+	 OU44XA2I4LsfpkFvW7X/VboPguzF6TWw9N6VtobOcWq6Vm1XhQ2lU/FDXcq3NvIlm+Y4R
+	 moJLRaHnAZEXcBOH0Jo8XdmjiODliRbGItSXlmL8VOru9AchDWCEoLS06ZV75x4bX0R6T
+	 co4oweCfEOZyU9qz+zwz7+/IKmHe5IyT3LrJ4Q2MODeR2EcFae7BjaBo7JblMnkK0uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297609;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
-	b=fkggxMEdTIv/QT2Ds10awoj7N8GuWyqj1tlAkcAFek18WDjtzJFuuc9rLV9chU4chF8X
-	 FN9sRteU1e28ijI+bhDXMNEifMvUZdahN3j9hLMcxuaMKwz5PwwAqO83nZlThcHWwZZ+s
-	 /XtI7F6bOfoq3oK/4+VQhwIUFsQnl/Atbg7V7+JWkfnM+JRyx8oo6exVYSmvkrSw5CH8R
-	 LGAsKWcgI9R00RljT1Q68itktelXezZZPoXElLeaY55WGFsPUPTmHBr1GD7t7g1ImoqJB
-	 PhnVignTM/sjhlAWjAVOUgagHp0zGnHprjCyKqWlbes9/ROu1fRN7N/ZrC/r6vElkCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297842;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UAJ5wDoj2LjqrBL23BOmarZl4+3GNYqUxOr+fEFcPss=;
+	b=0vrBjz1k+Z4MjBCslpx3DDUiebamtdzsEc3hJso8//cm0UH1zB6evi0i7am49EDlUf2Z
+	 djQgT4YHSGmGZwgfJHgvvdGDFdbdsr10atYVoUauI9js19mefIC1+AucyepG8uk6HlA+C
+	 6QYCGzfRf7xXXz/eMYgi/3IuR3n5aeZ1I7qNyRFZhqwjRLVHUhXhWVc0VXM1rHttupsPC
+	 zOxgkUTdjgry/CfDguYNh8YjjdWdsds8sQYrqnXofMojzAgso352nXDQylVUWn6d5Z71V
+	 QlL9+QygSkojslfaQgMxN0JeL1DF/TcIAaS6cKxnzdvgkXPTba1VZ4ZfbVesfKD3hNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVHJkN8E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dybUntmm;
+	arc=none smtp.remote-ip=91.218.175.125
+Received: from mta0.migadu.com (out-125.mta0.migadu.com [91.218.175.125])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA47606A31D;
-	Tue, 15 Dec 2026 01:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E673606A329
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 01:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E673606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVHJkN8E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1BF91F00936;
-	Tue, 15 Dec 2026 01:20:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797297609;
-	bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=lVHJkN8E9NxAqcACOhCCF+IULm0UKnI7PNnVnYL6Sggu/Hlg4k6h+Uc8mSMtmJuRI
-	 tJGUVr6cVL2jk3UhmjncWNluAiNwKDIl4MAuwZwN0cNpq2D7QmRtRUUCPoPDohDD/z
-	 3nU2zmKfTzu1/PLbYn0tsAq1Mem4z/Eo/RNAu4r5SI0PrR6tXjleKWmWqdiMuVPn7U
-	 7kA+DhYR7QQ65raUBXSSgJ2GImjtfZNFJibOkn+QvPYeQ1+RrdFoTqq4xvBZ4dTza1
-	 mhwtQracUJGPxuaqIKKqLXfwcxVte8LMTuv3TLLQ+V+hwYNwAjRdvAA46K+t4Ck67E
-	 9j7CENO/BCIgA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D543805DAD;
-	Tue, 15 Dec 2026 01:20:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dybUntmm
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=RJVkCYqrOFEn7efwJytHJOzowSQnUfFC4UW1VXU/1nI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797297839; v=1; x=1797902639;
+ b=dybUntmmgx/4YYCICqH6uGkkJSP5iz9U/WqT4As5K0WgIYbeUSlCYuBjj60n9itfikII6bjV
+ 2wGbTk9ZPA7GwxgUKltBFOGoAnBrt15C1qSqxXex4bqnETfergZP3yzTpS45OKwt8po1QTbfiTv
+ 4MaIer12spUOJ+c1U1HYPYko=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 7781d002dd6693dc;
+	Tue, 15 Dec 2026 01:23:58 +0000
+X-Mizu-Trace-ID: 7781d002dd6693dc
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 09:23:44 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Ilya Maximets <i.maximets@ovn.org>,
+	Jiri Benc <jbenc@redhat.com>, Edward Cree <ecree@solarflare.com>,
+	Edward Cree <ecree.xilinx@gmail.com>,
+	Jesse Gross <jesse@kernel.org>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	David Lebrun <david.lebrun@uclouvain.be>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Nick Hudson <nhudson@akamai.com>,
+	Max Tottenham <mtottenh@akamai.com>,
+	Anna Glasgall <aglasgal@akamai.com>,
+	Mathieu Xhonneux <m.xhonneux@gmail.com>, netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v3 4/5] ipv6: clear encapsulation metadata after SRH
+ decapsulation
+Message-ID: <ayCWoKtToenIAVxk@fedora>
+References: <cover.1797260836.git.kyuwoncho18@gmail.com>
+ <5394d52ad7a1d297db74fd491cc453578304ba2c.1797260836.git.kyuwoncho18@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,64 +93,54 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v7 0/4] xsk: Keep the shared info of zero-copy buffers
- in
- kernel memory
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179729760765.3778592.16492620200612408690.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 01:20:07 +0000
-References: <20261210075229.2611142-1-bjorn@kernel.org>
-In-Reply-To: <20261210075229.2611142-1-bjorn@kernel.org>
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- andrew+netdev@lunn.ch, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
- horms@kernel.org, sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
- clecigne@google.com, michal.swiatkowski@linux.intel.com,
- sriram.yagnaraman@ericsson.com, kurt@linutronix.de, michal.kubiak@intel.com,
- dtatulea@nvidia.com, kerneljasonxing@gmail.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5394d52ad7a1d297db74fd491cc453578304ba2c.1797260836.git.kyuwoncho18@gmail.com>
 
-Hello:
-
-This series was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Thu, 10 Dec 2026 08:52:22 +0100 you wrote:
-> A packet that AF_XDP receives in zero-copy mode over several buffers
-> keeps its shared info, the fragment list and its count, in the UMEM,
-> which userspace can write while the kernel uses it. A rewritten list
-> or count makes the kernel read and write out of bounds.
+On Tue, Dec 15, 2026 at 01:13:01AM +0900, Kyuwon Cho wrote:
+> The SRv6 and RPL receive paths clear skb->encapsulation after removing an
+> encapsulating routing header, but leave the inner protocol record behind.
+> Nested encapsulation can therefore leave inner_network_header before
+> skb->data after the second decapsulation.
 > 
-> Patch 4 moves the shared info into the buffer pool. Patch 1 makes
-> libeth count XSk XDP_TX buffers one by one, as it read the shared info
-> at a later bulk flush. Patches 2 and 3 fix skb builders that relied on
-> a tailroom that single-buffer pools do not reserve. The generic one
-> sized the skb head from the frame size, and i40e, igb, igc and ixgbe
-> read past the data.
+> The stale record can later be reused by an MPLS push and reach
+> ovs_fragment() as a negative network offset.  Use skb_clear_encap() so
+> both routing-header receive paths invalidate all encapsulation metadata
+> when they expose the inner packet.
 > 
-> [...]
+> Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+> Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/netdev/179680550482.3148.3977482052125443948@kernel.org/
+> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+> ---
+>  net/ipv6/exthdrs.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index 843f78d2c6c0..ed4d45c6db1c 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+> @@ -406,7 +406,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  
+>  			skb_reset_network_header(skb);
+>  			skb_reset_transport_header(skb);
+> -			skb->encapsulation = 0;
+> +			skb_clear_encap(skb);
+>  			if (hdr->nexthdr == NEXTHDR_IPV4)
+>  				skb->protocol = htons(ETH_P_IP);
+>  			__skb_tunnel_rx(skb, skb->dev, net);
+> @@ -514,7 +514,7 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  
+>  			skb_reset_network_header(skb);
+>  			skb_reset_transport_header(skb);
+> -			skb->encapsulation = 0;
+> +			skb_clear_encap(skb);
+>  
+>  			__skb_tunnel_rx(skb, skb->dev, net);
+>  
+> -- 
+> 2.43.0
+> 
 
-Here is the summary with links:
-  - [net,v7,1/4] libeth: xsk: Count each XDP_TX buffer on its own
-    https://git.kernel.org/netdev/net/c/c6bbbc54589a
-  - [net,v7,2/4] xdp: Size zero-copy skbs from the data, not the frame size
-    https://git.kernel.org/netdev/net/c/23a1fa73d5ad
-  - [net,v7,3/4] intel: Copy the exact length of XSk packets to skbs
-    https://git.kernel.org/netdev/net/c/8bf94d7d3979
-  - [net,v7,4/4] xsk: Keep the shared info of zero-copy buffers in kernel memory
-    https://git.kernel.org/netdev/net/c/4c75f44bd87d
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
