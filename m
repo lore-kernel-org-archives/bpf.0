@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797300314;
-	b=qoOGDd2o++o+HMs2L3aEjfhvyichto87igvvXvvjkKOURT4ppa+iW0wQsTwApt7CZ8pW
-	 Yam3CU036TjQIb0doE02HykSdsSvZyCh27in7SaT6mi2Fa832R/Cg2E2KM3WbpdujYBDs
-	 epGg/DabDcDtNths1zHhwV3ToZFJYvMOxBDHg3Kpi2gYLVeqbPZ+tY2lQyqhbKgyKW9uY
-	 7+ztSMfMXHqwvwNWXGtfKcpmKkkE6FuSli7ca4K7m+f6gClZCUJvnggfdaZttnxDsaL2A
-	 o3pRjLcs4CAyS/K+zzqGcOP08M9aT8KdTRXkqMnvbrXd5lhAPtl/sm8kz98SP/JzLcw==
+	t=1797300395;
+	b=iEH5/HV3hHl8IJOOwYxAUjbtsUmpVof7N3mz7kUkf2pQebT/ZViG3uLengnL8UO1vxUO
+	 +j5mc5rmkVtahP/jIemlcKx11TxhqtuYzfQMXm1TgZVkasQzlitdoe94qk09MiOVB8K7s
+	 q4IDlhOVDDOjRVIpFacU6o4MUhWJ7dS3uyaZN0DermNvvYf6xaxd5k31rjVtmEH9+Kh3J
+	 goEDtFFJ63i+PV0m8Yg/XqKI6T1IJ6om0ppeMWhaHLeCEQZ5bMQmvksPvwY0ynp9OOdWH
+	 4SiBEWrb/055DNoyVa7ibw0YpAp8nILgYj8KUwicaPjhEgTwxPC+gD+BTg3UCjTCkcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300314;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SkaqhdCHv+PlF6AjCzpPcZaf7HzK0jBUB+lBT0I2k0E=;
-	b=CkiCb6rr4bCXdgd02TtIzxhK4HhG7cToGf53nNNqU1ukmEacEFNr3r6+w/eleH2qhF8y
-	 avbPPOq30PRfkRwsDzd/ZHl6ULwNgrcRWUXkkVXAwfmPY+is4WtczCulghoqLh210QskX
-	 hO4k4nqmLQx24mlsb4GCiz1nr40sscpJAwJAMMNMiOibKcF6U6i6Y+F6GYrBPRjp590mK
-	 zBM49/5ouYJPvEORFNbvKJbLYoCw+2UaLAabPWKlVZDpBCWOGKDl6Im76rcI/nMaDQWD6
-	 9ZyBL2Q78DONV6ZoWI8hfi7Sz6Q2idzP/zzaLKxj8RFAOGmuLvIyVDR5OVNdJ+a1++Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300395;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=p+Y7mpaEIm/ak6xtmDXpdnz3xwwwPkz7Vb6PWccdKUc=;
+	b=BU+bT0EB9At93ul1prZ3fS6GRwPxTzvhNSiC6bc5XXWAgIDr9xOxs47Agti+nPxSmsvw
+	 8LDz7BXDH6XhGSp8Dbgq/m22k6n8rc5nYBkpxvs1CiSxcUOu784z0OmV9xuCZllSboc9T
+	 8mV998cEd/1ey4m0ErgI1tf5shPBvHwrMxJu8rsdqFh3Wc0nlq4zVEU7gSgsnO9BxYj8w
+	 EE7AI2ar6SSsdjJX04ym+bT2RrPfKjQQ1z6/gcbd7YqQ0SLFbP2w9a+k3NKihleVNKKM8
+	 JIxjxR13Q1jlkAtBIxUWEp65mZr5ceXq1E80G84ld/bACkIgXQNAZiiF7mMXEVRw8Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laIOVPwK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FF6606A31D;
-	Tue, 15 Dec 2026 02:05:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laIOVPwK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B33391F00936;
-	Tue, 15 Dec 2026 02:05:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797300313;
-	bh=SkaqhdCHv+PlF6AjCzpPcZaf7HzK0jBUB+lBT0I2k0E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=laIOVPwK1hV2TKXu7Wz3F3NAejLqV5XKpmjDWyYd+1i0rGfy4zAocTa64Wv6EysAO
-	 ueC9joAblhgcsexplodawWFAptz5SNKW/J6nkeUE2LWz3dR/M8oM7gvO2CRtNh6LvJ
-	 p5xBmPj51EpCRuyzCYJqK51bYg1CuKrSMtyIyG41H6a33vDxils2YAUoVeYPvtmh4k
-	 /nyUztOvZgUpff6SA3GnyidteA2apwSN42Q+9UQM99kHo3oKynpL4bVccQluaTuJ4m
-	 eDcXg2s4Rx9YvUq6uIqEk1i7Q1TXZhrQXTCvZKHj4TaE7ix3rIQpMXaY5QPGEZPb99
-	 XrsEIelQ7dNWA==
-Message-ID: <sashiko-outbox-269810@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in
- ip_finish_output2()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xuanqiang Luo" <xuanqiang.luo@linux.dev>
-Cc: bpf@vger.kernel.org, mptcp@lists.linux.dev
-In-Reply-To: <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
-References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
- <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54AF6606A31D;
+	Tue, 15 Dec 2026 02:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54AF6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jpL4G6CGFz1ypj;
+	Tue, 15 Dec 2026 10:05:50 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id BF6CB40715;
+	Tue, 15 Dec 2026 10:06:29 +0800 (CST)
+Received: from ultra.huawei.com (unknown [10.90.53.71])
+	by APP1 (Coremail) with UTF8SMTPA id cCh0CgDXvpWkoCBrDUd7BA--.2665S2;
+	Tue, 15 Dec 2026 10:06:29 +0800 (CST)
+From: Pu Lehui <pulehui@huaweicloud.com>
+To: bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Pu Lehui <pulehui@huawei.com>,
+	Pu Lehui <pulehui@huaweicloud.com>
+Subject: [PATCH bpf-next] bpf: Drop rcu_work from struct bpf_prog_aux
+Date: Tue, 15 Dec 2026 02:11:24 +0000
+Message-Id: <20261215021124.3640150-1-pulehui@huaweicloud.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,112 +68,103 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 02:05:13 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgDXvpWkoCBrDUd7BA--.2665S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF1rtFWUCF47WF15Ww45Wrg_yoW5CrW3pF
+	Z8J34UAr4UWr4UWr4kJa1jvry3KF42g34rGrWUG34F9ryFqryvg3WkCFsYyF1Y9rWkGr1f
+	Z3ZrKrnxJ340v3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Y14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
+	CE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E
+	2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJV
+	W8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2
+	Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2
+	zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF
+	4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
+	CwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCT
+	nIWIevJa73UjIFyTuYvjfUonmRUUUUU
+X-CM-SenderInfo: psxovxtxl6x35dzhxuhorxvhhfrp/
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ipv4: ip_neigh_gw4() passes mutable &rt->rt_gw4 to
-  __neigh_create()
---
+From: Pu Lehui <pulehui@huawei.com>
 
-commit d73e182c4d06e38086e6192ce8761bafe6d89649
-Author: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Commit 4eaf4d71b91a ("bpf: Keep the symbols of a program until it has
+ended") added `struct rcu_work rwork` to the anonymous union in `struct
+bpf_prog_aux`. On 64-bit architectures without lockdep, `struct
+rcu_work` is 56 bytes compared to 32 bytes for `struct work_struct`,
+growing `struct bpf_prog_aux` by 24 bytes.
 
-ipv4: avoid a stack canary in ip_finish_output2()
+In `bpf_prog_free_deferred()`, the program's last reference is already
+gone, there is no concurrent requeueing, and nothing ever calls
+`flush_rcu_work()` on `aux->rwork`. Drop the unnecessary `rwork` member
+to reduce `struct bpf_prog_aux` size, and reuse the existing `aux->rcu`
+and `aux->work` fields by calling `call_rcu()` and scheduling
+`bpf_prog_free_images()` on `bpf_prog_free_wq` in the RCU callback. This
+follows the same union reuse pattern already used by
+`__bpf_prog_put_noref()` and `bpf_prog_free()`.
 
-This commit changes ip_neigh_gw4() to accept a pointer to the IPv4 address
-rather than passing it by value, avoiding a stack canary in callers such as
-ip_finish_output2() when __neigh_create() is inlined.  Callers are updated =
-to
-pass pointers to existing address storage and to call ip_neigh_gw4() once.
+Signed-off-by: Pu Lehui <pulehui@huawei.com>
+---
+ include/linux/bpf.h |  1 -
+ kernel/bpf/core.c   | 15 +++++++++++----
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-> diff --git a/include/net/route.h b/include/net/route.h
-> index 3fccd31eb74df..1571e1c6082cc 100644
-> --- a/include/net/route.h
-> +++ b/include/net/route.h
-> @@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst=
-_entry *dst)
->  }
-> =20
->  static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
-> -					     __be32 daddr)
-> +					     const __be32 *daddr)
->  {
->  	struct neighbour *neigh;
-> =20
-> -	neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
-> +	neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
->  	if (unlikely(!neigh)) {
->  		struct neigh_table *tbl =3D arp_table(dev_net(dev));
-> =20
-> -		neigh =3D __neigh_create(tbl, &daddr, dev, false);
-> +		neigh =3D __neigh_create(tbl, daddr, dev, false);
->  	}
-> =20
->  	return neigh;
-> @@ -425,17 +425,17 @@ static inline struct neighbour *ip_neigh_for_gw(str=
-uct rtable *rt,
->  						bool *is_v6gw)
->  {
->  	struct net_device *dev =3D rt->dst.dev;
-> -	struct neighbour *neigh;
-> +	const __be32 *daddr;
-> =20
->  	if (likely(rt->rt_gw_family =3D=3D AF_INET)) {
-> -		neigh =3D ip_neigh_gw4(dev, rt->rt_gw4);
-> +		daddr =3D &rt->rt_gw4;
->  	} else if (rt->rt_gw_family =3D=3D AF_INET6) {
-> -		neigh =3D ip_neigh_gw6(dev, &rt->rt_gw6);
->  		*is_v6gw =3D true;
-> +		return ip_neigh_gw6(dev, &rt->rt_gw6);
->  	} else {
-> -		neigh =3D ip_neigh_gw4(dev, ip_hdr(skb)->daddr);
-> +		daddr =3D &ip_hdr(skb)->daddr;
->  	}
-> -	return neigh;
-> +	return ip_neigh_gw4(dev, daddr);
->  }
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 2b2d7df14575..40335120ba8c 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -2073,7 +2073,6 @@ struct bpf_prog_aux {
+ 	union {
+ 		struct work_struct work;
+ 		struct rcu_head	rcu;
+-		struct rcu_work rwork;
+ 	};
+ 	struct bpf_stream *stream[2];
+ 	spinlock_t st_ops_assoc_lock; /* protects st_ops_assoc */
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index dc000a6e137f..663808b39ce8 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -3645,7 +3645,7 @@ static void bpf_prog_free_images(struct work_struct *work)
+ 	struct bpf_prog_aux *aux;
+ 	int i;
+ 
+-	aux = container_of(to_rcu_work(work), struct bpf_prog_aux, rwork);
++	aux = container_of(work, struct bpf_prog_aux, work);
+ 	for (i = 0; i < aux->func_cnt; i++) {
+ 		/* We can just unlink the subprog poke descriptor table as
+ 		 * it was originally linked to the main program and is also
+@@ -3666,6 +3666,14 @@ static void bpf_prog_free_images(struct work_struct *work)
+ 	}
+ }
+ 
++static void bpf_prog_free_images_rcu(struct rcu_head *rcu)
++{
++	struct bpf_prog_aux *aux = container_of(rcu, struct bpf_prog_aux, rcu);
++
++	INIT_WORK(&aux->work, bpf_prog_free_images);
++	queue_work(bpf_prog_free_wq, &aux->work);
++}
++
+ /* Nobody calls the function any more. The image goes with the owner */
+ static void bpf_prog_kallsyms_del_entry(struct bpf_prog *entry)
+ {
+@@ -3713,11 +3721,10 @@ static void bpf_prog_free_deferred(struct work_struct *work)
+ 	if (aux->dst_trampoline)
+ 		bpf_trampoline_put(aux->dst_trampoline);
+ 	/* The symbols are looked up under rcu_read_lock() */
+-	INIT_RCU_WORK(&aux->rwork, bpf_prog_free_images);
+ 	if (ksyms)
+-		queue_rcu_work(bpf_prog_free_wq, &aux->rwork);
++		call_rcu(&aux->rcu, bpf_prog_free_images_rcu);
+ 	else
+-		bpf_prog_free_images(&aux->rwork.work);
++		bpf_prog_free_images(work);
+ }
+ 
+ void bpf_prog_free(struct bpf_prog *fp)
+-- 
+2.34.1
 
-[Severity: Medium]
-Can passing &rt->rt_gw4 directly to __neigh_create() race with in-place
-updates to rt->rt_gw4 on live cached routes?
-
-Previously, ip_neigh_gw4() took daddr by value, so rt->rt_gw4 was copied on=
-to
-the stack before __neigh_create() took its address.  Now ip_neigh_for_gw()
-(as well as ipv4_dst_neigh_lookup() and nf_flow_queue_xmit4()) passes
-&rt->rt_gw4 directly to __neigh_create().
-
-Unlike IPv6 routes, IPv4 cached routes (fnhe->fnhe_rth_input and
-fnhe->fnhe_rth_output) have rt->rt_gw4 updated in place under fnhe_lock when
-an ICMP Redirect arrives, while transmit and lookup callers only hold
-rcu_read_lock():
-
-CPU0                                CPU1
-ip_finish_output2()
-  ip_neigh_for_gw(rt, skb, ...)
-    ip_neigh_gw4(dev, &rt->rt_gw4)
-      __ipv4_neigh_lookup_noref(...)
-      __neigh_create(tbl, &rt->rt_gw4, ...)
-        ___neigh_create(...)
-                                    __ip_do_redirect()
-                                      update_or_create_fnhe()
-                                        fill_route_from_fnhe()
-                                          rt->rt_gw4 =3D fnhe->fnhe_gw
-          memcpy(n->primary_key, pkey, key_len)  <-- data race / torn read
-
-Because key_len is a runtime value, ___neigh_create() copies it with an
-out-of-line memcpy() (such as byte-oriented rep movsb on x86_64 with FSRM),
-which provides no 32-bit single-copy atomicity.
-
-A concurrent write to rt->rt_gw4 can tear the 4-byte address, bypassing the
-memcmp() deduplication in ___neigh_create() and inserting a bogus neighbour
-entry into arp_tbl, in addition to causing a KCSAN data race.
-
-Moving the slow-path __neigh_create() call into a noinline helper that takes
-__be32 daddr by value would keep the stack canary out of ip_finish_output2()
-without exposing a live &rt->rt_gw4 pointer to ___neigh_create().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214020143.1677=
-305-1-xuanqiang.luo@linux.dev?part=3D2
