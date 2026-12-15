@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343107;
-	b=B6WeW4fNx6sKUoH8PRP76JnslUURgKHStvGVK/rX+9pNJPn9N1dkg6sRJqP3LGFb4/3l
-	 4S+EJDllct3fCCkh8Tcvyr7FeoFyuO4qPhN5bQMZK7T92VZCo4niSqwLsF+v2MwAG9zqw
-	 krlFwyBfdpLEOvHfQ48fIABPVnMkPkrG3IxYoJ8FJg5ZYEN8HIkRq2nw9FhnJ7yCeOtjt
-	 wDI58B0pnZ5KDbXHOR5NYIAtISopEL5heSW74l1mutIEddygTB1oEewYgiP3SM5MMGp6w
-	 pGy8Efwu0L+1erzv525ETXGawFJ2IbBTvHonzPYBzaqlWuPfg00J6+6SavV0jNvA/zQ==
+	t=1797343659;
+	b=OxdczSVFcHN04T5shAIweK4VDvBCkBAyL+HQVXiMGwDjMrmvurVQbjroQWhBIoOM/MW2
+	 WyBNPlp7yWGHOA7DJe+Qhotmkz11dYEkQ/QMvcxo+KOYU7qU1uqbZt7pTg329h9XJJ1BR
+	 UuNL1Vwv4kFDhiK4E/c/AOUA1Ilpo3z/UlU0Khc0UpoBBrfkND7NL8kXaPwtYmbYg2i74
+	 WD25kfvZ2E9IpeCLYn/bicARqSBA0uo2kTepoWMbzhBMQN3lx+wVLvDnewMWPmzoM7KYk
+	 sjTk2Bf6Y3ffLU/jKAqWZcgtlWzwuzpFa1OIge5r6hjbK3QXNbe2BBY2GG5ISlOC88Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343107;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=YkeCfyeSTYno4kH4dVWMtUy1kDjsMOEKMwjsS1iazNM=;
-	b=4kj3c/RofB/M9DlbrJEA/TtCVX3UNL4lIFCynrfcVRcmR2wSKl5iu4IPg9l4f/wWZ5ht
-	 7XFmsL1RDINRycsuGjyfHG0twsK3cxgtpGw4VZwaSREcrZd/W5stcPayRpoxZy0xU3biO
-	 eCqBwF+XJYDFNZRN8WI37gg7UQqlm+zdll/rdkitaRkg7HOmsJv3dxd1QzzKBD0qaCbj8
-	 ebUgfBnQ1W1r0RFviVcE68u309HnccgGAmh65kLVg8OFUo729LjNVypaYs3Fk878KtK0d
-	 hCubheQf+aa6jteH0Sz+/xHOyM8nyIjr3miepmO/5NjVJBYiazc083PAK3Q0jm/k9RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343659;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BzqZUCIW89wntopZBSwkPYuhTlyHV8vlN2rJX4nlbOE=;
+	b=0Ri02BqwWck5who//+xYzjvoxQcYHW8A6a2BJcIjBDHqEV/j/XFU5UgeEkXMyYi8fOkX
+	 Z0aOGYLS1x2v0SmTQx7g4X96TIXaY+DFY7R8kliKLoqcumGpoRpJcTjKs0GnauTLJVL74
+	 +ZQeviW6bRFV/cVlruFKTzM9y7DgNxMHPegRX81tNblORCzbM0J0WS2+khxQXRA2MfWBL
+	 8y8udZC3v9zw9F4Be80izcbSMt9Y3aAsM9ZSD03mmGuFeBr2Gjb4pwIyDK3Mg9sjNcTui
+	 x2ONMemQC3IQOkeUQ8Z//VUWrBhBRD2aOtRv1/zJXBjGjXcSgqMI9rHtKJm0mRQgaSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qemYNoxb;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnCvduhF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D44606A332;
-	Tue, 15 Dec 2026 13:58:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D44606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420F8606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 14:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qemYNoxb
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 6FB7EC08CBD;
-	Tue, 15 Dec 2026 13:58:42 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B713560080;
-	Tue, 15 Dec 2026 13:58:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C4D89103C1BF7;
-	Tue, 15 Dec 2026 14:58:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797343104; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=YkeCfyeSTYno4kH4dVWMtUy1kDjsMOEKMwjsS1iazNM=;
-	b=qemYNoxbVhnSK162UR8mmvqgihKn1jDVmF7uuHfXKIFsDAbsJQdi3h6/Kzt+QDMRjtAJZr
-	M9I9UnYfdUH3jaaHuZYON58mFuV8fJ2rAO9Ia4o+DHXohLLjbtcDR60ww/dPqpvXuCfUUQ
-	9MMqYMyHktSOG8Ps5yaZsZU01iFY0orlWopcMzyp+P5ruGdqVVfrdTJh/NoxHKq+Y/eTzE
-	6+pfLTa8YVcMkExRyiPV+ctzIJgTMJ15/U+qPe2yhlHAX5h4b+xDA6fFsXMhoVKMjh2+tm
-	J5cAj0Vrxte+DZwzocMOUF4Xkiu05PwFkVPfj+bOPy9enOs4uyNzOHrpf8ldzg==
-From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-Date: Tue, 15 Dec 2026 14:57:58 +0100
-Subject: [PATCH bpf-next 6/6] samples/bpf: drop sampleip example
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnCvduhF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1AF01F00936;
+	Tue, 15 Dec 2026 14:07:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797343658;
+	bh=BzqZUCIW89wntopZBSwkPYuhTlyHV8vlN2rJX4nlbOE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KnCvduhFsNI1OkpIPrrf3X6dgnRs2rZWfIMFWppS2mO8Me9ENUIp7LxCMRlO4XWa6
+	 Qk25EA8ZWBbmE4dDMUBGD8/hwxHw6zY4+JIaJIWyhTe4KcGJidyNtN0+p24+d1WfMs
+	 +p5Gonj5czW75/dpM0UxPnjQ6ZeNBnesCJ213T2LFLGfvIjsZG6R3ZeylQ1LvxbPSK
+	 NFkI4WsE7hacJrIxnUd9TMhFour4Oq1GAHBdYupy3YfewRbPCdhW22Jq+0p3UK5Fv+
+	 hKx0s7zxlkB1KeWkoqRbjWyky8K0g06SeyXb0OgZPn7cOJKlM/w0hDBGMO2C8NYsrh
+	 JAzpLY43GgpRA==
+Message-ID: <sashiko-outbox-270773@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 3/6] selftests/bpf: Add tests for other
+ bpf_perf_ helpers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QWxleGlzIExvdGhvcsOpIChlQlBGIEZvdW5kYXRpb24p?= <alexis.lothore@bootlin.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261215-clean_bpf_samples-v1-3-2095cdeda6a4@bootlin.com>
+References: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
+ <20261215-clean_bpf_samples-v1-3-2095cdeda6a4@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -63,371 +61,203 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-clean_bpf_samples-v1-6-2095cdeda6a4@bootlin.com>
-References: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
-In-Reply-To: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- "Daniel T. Lee" <danieltimlee@gmail.com>, Shuah Khan <shuah@kernel.org>
-Cc: ebpf@linuxfoundation.org, 
- Bastien Curutchet <bastien.curutchet@bootlin.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, bpf@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Tue, 15 Dec 2026 14:07:38 +0000
 
-The sampleip sample shows how to attach a perf_event program and to
-profile functions. The sample behavior is already covered by
-selftests:
-- the perf_event_stackmap already involves an perf_event program
-- PT_REGS_IP is used in a few selftests (test_perf_skip, bpf_iter_tasks,
-  rc_read_lock)
-- the map manipulation isn't really specific to perf
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] selftests/bpf: long BPF globals break skeleton layout on
+  32-bit userspace
+- [Medium] selftests/bpf: usleep(100) in test_prog_read_value() too
+  short for hrtimer
+- [Low] selftests/bpf: test_prog_read_value() skips on any
+  perf_event_open() error
+- [Low] selftests/bpf: read_array_1_legacy() truncates 64-bit counter to
+  signed int
+- [Low] selftests/bpf: ASSERT_GT(pfd, 0) in setup_and_run() rejects fd 0
+- [Low] selftests/bpf: test_prog_read_value() double-closes pfd after
+  link destroy
+- [Low] selftests/bpf: test_prog_read_value() races with active
+  perf_event program
+--
 
-As the sample features are already covered by selftests, drop it.
+commit d8b5c7599acdc550af426a0b3edaf71c0df02b13
+Author: Alexis Lothor=C3=A9 (eBPF Foundation) <alexis.lothore@bootlin.com>
 
-Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
----
- samples/bpf/.gitignore      |   1 -
- samples/bpf/Makefile        |   3 -
- samples/bpf/sampleip_kern.c |  38 -------
- samples/bpf/sampleip_user.c | 234 --------------------------------------------
- 4 files changed, 276 deletions(-)
+selftests/bpf: Add tests for other bpf_perf_ helpers
 
-diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
-index aff7715a981f..298124e90c04 100644
---- a/samples/bpf/.gitignore
-+++ b/samples/bpf/.gitignore
-@@ -8,7 +8,6 @@ lwt_len_hist
- map_perf_test
- offwaketime
- per_socket_stats_example
--sampleip
- sock_example
- sockex1
- sockex2
-diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
-index 0111b98080e7..314026493e8c 100644
---- a/samples/bpf/Makefile
-+++ b/samples/bpf/Makefile
-@@ -22,7 +22,6 @@ tprogs-y += offwaketime
- tprogs-y += spintest
- tprogs-y += map_perf_test
- tprogs-y += xdp_router_ipv4
--tprogs-y += sampleip
- tprogs-y += tc_l2_redirect
- tprogs-y += lwt_len_hist
- tprogs-y += xdp_tx_iptunnel
-@@ -60,7 +59,6 @@ lathist-objs := lathist_user.o
- offwaketime-objs := offwaketime_user.o $(TRACE_HELPERS)
- spintest-objs := spintest_user.o $(TRACE_HELPERS)
- map_perf_test-objs := map_perf_test_user.o
--sampleip-objs := sampleip_user.o $(TRACE_HELPERS)
- tc_l2_redirect-objs := tc_l2_redirect_user.o
- lwt_len_hist-objs := lwt_len_hist_user.o
- xdp_tx_iptunnel-objs := xdp_tx_iptunnel_user.o
-@@ -93,7 +91,6 @@ always-y += offwaketime.bpf.o
- always-y += spintest.bpf.o
- always-y += map_perf_test.bpf.o
- always-y += parse_varlen.o parse_simple.o parse_ldabs.o
--always-y += sampleip_kern.o
- always-y += lwt_len_hist.bpf.o
- always-y += xdp_tx_iptunnel_kern.o
- always-y += test_map_in_map.bpf.o
-diff --git a/samples/bpf/sampleip_kern.c b/samples/bpf/sampleip_kern.c
-deleted file mode 100644
-index a3f8a3998e0a..000000000000
---- a/samples/bpf/sampleip_kern.c
-+++ /dev/null
-@@ -1,38 +0,0 @@
--/* Copyright 2016 Netflix, Inc.
-- *
-- * This program is free software; you can redistribute it and/or
-- * modify it under the terms of version 2 of the GNU General Public
-- * License as published by the Free Software Foundation.
-- */
--#include <linux/ptrace.h>
--#include <uapi/linux/bpf.h>
--#include <uapi/linux/bpf_perf_event.h>
--#include <bpf/bpf_helpers.h>
--#include <bpf/bpf_tracing.h>
--
--#define MAX_IPS		8192
--
--struct {
--	__uint(type, BPF_MAP_TYPE_HASH);
--	__type(key, u64);
--	__type(value, u32);
--	__uint(max_entries, MAX_IPS);
--} ip_map SEC(".maps");
--
--SEC("perf_event")
--int do_sample(struct bpf_perf_event_data *ctx)
--{
--	u64 ip;
--	u32 *value, init_val = 1;
--
--	ip = PT_REGS_IP(&ctx->regs);
--	value = bpf_map_lookup_elem(&ip_map, &ip);
--	if (value)
--		*value += 1;
--	else
--		/* E2BIG not tested for this example only */
--		bpf_map_update_elem(&ip_map, &ip, &init_val, BPF_NOEXIST);
--
--	return 0;
--}
--char _license[] SEC("license") = "GPL";
-diff --git a/samples/bpf/sampleip_user.c b/samples/bpf/sampleip_user.c
-deleted file mode 100644
-index 9283f47844fb..000000000000
---- a/samples/bpf/sampleip_user.c
-+++ /dev/null
-@@ -1,234 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-only
--/*
-- * sampleip: sample instruction pointer and frequency count in a BPF map.
-- *
-- * Copyright 2016 Netflix, Inc.
-- */
--#include <stdio.h>
--#include <stdlib.h>
--#include <unistd.h>
--#include <errno.h>
--#include <signal.h>
--#include <string.h>
--#include <linux/perf_event.h>
--#include <linux/ptrace.h>
--#include <linux/bpf.h>
--#include <bpf/bpf.h>
--#include <bpf/libbpf.h>
--#include "perf-sys.h"
--#include "trace_helpers.h"
--
--#define DEFAULT_FREQ	99
--#define DEFAULT_SECS	5
--#define MAX_IPS		8192
--
--static int map_fd;
--static int nr_cpus;
--static long _text_addr;
--
--static void usage(void)
--{
--	printf("USAGE: sampleip [-F freq] [duration]\n");
--	printf("       -F freq    # sample frequency (Hertz), default 99\n");
--	printf("       duration   # sampling duration (seconds), default 5\n");
--}
--
--static int sampling_start(int freq, struct bpf_program *prog,
--			  struct bpf_link *links[])
--{
--	int i, pmu_fd;
--
--	struct perf_event_attr pe_sample_attr = {
--		.type = PERF_TYPE_SOFTWARE,
--		.freq = 1,
--		.sample_period = freq,
--		.config = PERF_COUNT_SW_CPU_CLOCK,
--		.inherit = 1,
--	};
--
--	for (i = 0; i < nr_cpus; i++) {
--		pmu_fd = sys_perf_event_open(&pe_sample_attr, -1 /* pid */, i,
--					    -1 /* group_fd */, 0 /* flags */);
--		if (pmu_fd < 0) {
--			fprintf(stderr, "ERROR: Initializing perf sampling\n");
--			return 1;
--		}
--		links[i] = bpf_program__attach_perf_event(prog, pmu_fd);
--		if (libbpf_get_error(links[i])) {
--			fprintf(stderr, "ERROR: Attach perf event\n");
--			links[i] = NULL;
--			close(pmu_fd);
--			return 1;
--		}
--	}
--
--	return 0;
--}
--
--static void sampling_end(struct bpf_link *links[])
--{
--	int i;
--
--	for (i = 0; i < nr_cpus; i++)
--		bpf_link__destroy(links[i]);
--}
--
--struct ipcount {
--	__u64 ip;
--	__u32 count;
--};
--
--/* used for sorting */
--struct ipcount counts[MAX_IPS];
--
--static int count_cmp(const void *p1, const void *p2)
--{
--	return ((struct ipcount *)p1)->count - ((struct ipcount *)p2)->count;
--}
--
--static void print_ip_map(int fd)
--{
--	struct ksym *sym;
--	__u64 key, next_key;
--	__u32 value;
--	int i, max;
--
--	printf("%-19s %-32s %s\n", "ADDR", "KSYM", "COUNT");
--
--	/* fetch IPs and counts */
--	key = 0, i = 0;
--	while (bpf_map_get_next_key(fd, &key, &next_key) == 0) {
--		bpf_map_lookup_elem(fd, &next_key, &value);
--		counts[i].ip = next_key;
--		counts[i++].count = value;
--		key = next_key;
--	}
--	max = i;
--
--	/* sort and print */
--	qsort(counts, max, sizeof(struct ipcount), count_cmp);
--	for (i = 0; i < max; i++) {
--		if (counts[i].ip > _text_addr) {
--			sym = ksym_search(counts[i].ip);
--			if (!sym) {
--				printf("ksym not found. Is kallsyms loaded?\n");
--				continue;
--			}
--
--			printf("0x%-17llx %-32s %u\n", counts[i].ip, sym->name,
--			       counts[i].count);
--		} else {
--			printf("0x%-17llx %-32s %u\n", counts[i].ip, "(user)",
--			       counts[i].count);
--		}
--	}
--
--	if (max == MAX_IPS) {
--		printf("WARNING: IP hash was full (max %d entries); ", max);
--		printf("may have dropped samples\n");
--	}
--}
--
--static void int_exit(int sig)
--{
--	printf("\n");
--	print_ip_map(map_fd);
--	exit(0);
--}
--
--int main(int argc, char **argv)
--{
--	int opt, freq = DEFAULT_FREQ, secs = DEFAULT_SECS, error = 1;
--	struct bpf_object *obj = NULL;
--	struct bpf_program *prog;
--	struct bpf_link **links;
--	char filename[256];
--
--	/* process arguments */
--	while ((opt = getopt(argc, argv, "F:h")) != -1) {
--		switch (opt) {
--		case 'F':
--			freq = atoi(optarg);
--			break;
--		case 'h':
--		default:
--			usage();
--			return 0;
--		}
--	}
--	if (argc - optind == 1)
--		secs = atoi(argv[optind]);
--	if (freq == 0 || secs == 0) {
--		usage();
--		return 1;
--	}
--
--	/* initialize kernel symbol translation */
--	if (load_kallsyms()) {
--		fprintf(stderr, "ERROR: loading /proc/kallsyms\n");
--		return 2;
--	}
--
--	/* used to determine whether the address is kernel space */
--	_text_addr = ksym_get_addr("_text");
--	if (!_text_addr) {
--		fprintf(stderr, "ERROR: no '_text' in /proc/kallsyms\n");
--		return 3;
--	}
--
--	/* create perf FDs for each CPU */
--	nr_cpus = sysconf(_SC_NPROCESSORS_ONLN);
--	links = calloc(nr_cpus, sizeof(struct bpf_link *));
--	if (!links) {
--		fprintf(stderr, "ERROR: malloc of links\n");
--		goto cleanup;
--	}
--
--	snprintf(filename, sizeof(filename), "%s_kern.o", argv[0]);
--	obj = bpf_object__open_file(filename, NULL);
--	if (libbpf_get_error(obj)) {
--		fprintf(stderr, "ERROR: opening BPF object file failed\n");
--		obj = NULL;
--		goto cleanup;
--	}
--
--	prog = bpf_object__find_program_by_name(obj, "do_sample");
--	if (!prog) {
--		fprintf(stderr, "ERROR: finding a prog in obj file failed\n");
--		goto cleanup;
--	}
--
--	/* load BPF program */
--	if (bpf_object__load(obj)) {
--		fprintf(stderr, "ERROR: loading BPF object file failed\n");
--		goto cleanup;
--	}
--
--	map_fd = bpf_object__find_map_fd_by_name(obj, "ip_map");
--	if (map_fd < 0) {
--		fprintf(stderr, "ERROR: finding a map in obj file failed\n");
--		goto cleanup;
--	}
--
--	signal(SIGINT, int_exit);
--	signal(SIGTERM, int_exit);
--
--	/* do sampling */
--	printf("Sampling at %d Hertz for %d seconds. Ctrl-C also ends.\n",
--	       freq, secs);
--	if (sampling_start(freq, prog, links) != 0)
--		goto cleanup;
--
--	sleep(secs);
--	error = 0;
--
--cleanup:
--	sampling_end(links);
--	/* output sample counts */
--	if (!error)
--		print_ip_map(map_fd);
--
--	free(links);
--	bpf_object__close(obj);
--	return error;
--}
+This commit adds selftest subtests for bpf_perf_event_read() and
+bpf_perf_prog_read_value() in perf_event_helpers, refactors the shared
+setup helper, and converts existing CHECK() calls to ASSERT_*() macros.
 
--- 
-2.56.1
+> diff --git a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c =
+b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
+> index 9721f5bbd37a2..5cefd135109d5 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
 
+[ ... ]
+
+> @@ -19,36 +17,92 @@ static void test_one_map(struct bpf_map *map, struct =
+bpf_program *prog,
+> =20
+>  	pfd =3D syscall(__NR_perf_event_open, &attr, 0 /* pid */,
+>  		      -1 /* cpu 0 */, -1 /* group id */, 0 /* flags */);
+> -	if (CHECK(pfd < 0, "perf_event_open", "failed\n"))
+> -		return;
+> +	if (!ASSERT_GT(pfd, 0, "perf_event_open"))
+> +		return pfd;
+
+[Severity: Low]
+Can perf_event_open() return fd 0 here?  ASSERT_GT(pfd, 0, ...) rejects
+fd 0, leaks it without calling close(pfd), and returns 0 without setting
+*prog_retval, causing test_one_map() and test_legacy_read() to read an
+uninitialized prog_retval.  Using ASSERT_OK_FD() accepts fd 0 and ensures
+error returns are negative.
+
+[ ... ]
+
+> +static void test_prog_read_value(struct test_perf_event_helpers *skel)
+> +{
+> +	struct perf_event_attr attr =3D {
+> +		.size =3D sizeof(struct perf_event_attr),
+> +		.type =3D PERF_TYPE_SOFTWARE,
+> +		.config =3D PERF_COUNT_SW_CPU_CLOCK,
+> +		.sample_type =3D PERF_SAMPLE_IP,
+> +		.freq =3D 1,
+> +		.sample_freq =3D read_perf_max_sample_freq(),
+> +	};
+> +	struct bpf_link *link;
+> +	int pfd;
+> +
+> +	pfd =3D syscall(__NR_perf_event_open, &attr, -1 /* pid */,
+> +		      0 /* cpu */, -1 /* group id */, 0 /* flags */);
+> +	if (pfd < 0) {
+> +		printf("%s:SKIP:perf_event_open failed (errno %d)\n", __func__, errno);
+> +		test__skip();
+> +		return;
+>  	}
+
+[Severity: Low]
+Should test_prog_read_value() fail instead of skipping when
+perf_event_open() returns an error?  PERF_COUNT_SW_CPU_CLOCK is a software
+event already required unconditionally by setup_and_run(), so turning any
+error into a skip masks genuine failures such as -EINVAL when sample_freq
+exceeds a dynamically throttled sysctl_perf_event_sample_rate or -ENODEV
+if CPU 0 is offline.
+
+> +
+> +	link =3D bpf_program__attach_perf_event(skel->progs.read_prog_value, pf=
+d);
+> +	if (!ASSERT_OK_PTR(link, "attach_perf_event")) {
+> +		close(pfd);
+> +		return;
+> +	}
+> +
+> +	usleep(100);
+
+[Severity: Medium]
+Is usleep(100) long enough for the PERF_COUNT_SW_CPU_CLOCK hrtimer on
+CPU 0 to fire once?
+
+perf_swevent_init_hrtimer() sets the timer period to NSEC_PER_SEC / freq,
+which exceeds 100 us whenever sample_freq is below 10000 Hz, for example
+when sysctl_perf_event_sample_rate is throttled down on a VM or debug
+kernel, or when read_perf_max_sample_freq() falls back to 5000 Hz.
+Polling with a bounded timeout until the BPF program signals completion
+would avoid flaky failures.
+
+> +
+> +	ASSERT_OK(skel->data->read_prog_value_ret, "bpf_perf_prog_read_value");
+> +	ASSERT_GT(skel->bss->read_prog_value_counter, 0, "read_prog_value_count=
+er");
+> +	ASSERT_GT(skel->bss->read_prog_value_enabled, 0, "read_prog_value_enabl=
+ed");
+> +	ASSERT_GT(skel->bss->read_prog_value_running, 0, "read_prog_value_runni=
+ng");
+
+[Severity: Low]
+Can these assertions race with read_prog_value() still running in hardirq
+context on CPU 0?
+
+read_prog_value() writes read_prog_value_ret before storing the three .bss
+fields with no synchronization, while test_prog_read_value() checks them
+before bpf_link__destroy(link) stops the perf event:
+
+CPU0 (hardirq)                    CPU1 (test thread)
+read_prog_value()
+  read_prog_value_ret =3D 0
+                                  usleep(100) returns
+                                  ASSERT_OK(read_prog_value_ret)
+                                  ASSERT_GT(read_prog_value_counter, 0)
+                                    <-- still 0, fails assertion
+  read_prog_value_counter =3D ...
+
+Calling bpf_link__destroy(link) before the assertions disables the perf
+event on CPU 0 via PERF_EVENT_IOC_DISABLE and ensures no callback is in
+flight.
+
+> +
+> +	bpf_link__destroy(link);
+> +	close(pfd);
+>  }
+
+[Severity: Low]
+Does close(pfd) double-close the perf event descriptor?
+bpf_program__attach_perf_event() takes ownership of pfd on success, and
+bpf_link__destroy() -> bpf_link_perf_detach() already closes it, so this
+close(pfd) fails with EBADF or closes a reused descriptor.
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c =
+b/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c
+> index 1249a945699fd..2fc926327a879 100644
+> --- a/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c
+> +++ b/tools/testing/selftests/bpf/progs/test_perf_event_helpers.c
+
+[ ... ]
+
+> @@ -35,4 +42,30 @@ int BPF_PROG(read_array_2)
+>  	return bpf_perf_event_read_value(&array_2, 0, &val, sizeof(val));
+>  }
+> =20
+> +SEC("raw_tp/sched_switch")
+> +int BPF_PROG(read_array_1_legacy)
+> +{
+> +	return bpf_perf_event_read(&array_3, 0);
+> +}
+
+[Severity: Low]
+Does returning bpf_perf_event_read() directly from read_array_1_legacy()
+truncate the 64-bit counter?
+
+bpf_perf_event_read() returns a u64 counter value, but BPF_PROG_TEST_RUN
+only copies 32 bits into opts.retval, which setup_and_run() stores in a
+signed int.  If bit 31 of the counter is set or the lower 32 bits wrap to
+0, ASSERT_GT(prog_retval, 0, ...) in test_legacy_read() fails spuriously.
+Storing the result in a 64-bit global variable would preserve the full
+return value.
+
+> +
+> +long read_prog_value_ret =3D 1;
+> +long read_prog_value_counter =3D 0;
+> +long read_prog_value_enabled =3D 0;
+> +long read_prog_value_running =3D 0;
+
+[Severity: Medium]
+Will declaring these skeleton globals as long break the skeleton layout on
+32-bit userspace?
+
+On the 64-bit BPF target each long is 8 bytes, and bpftool's
+codegen_datasec_def() emits long verbatim without inserting padding for
+32-bit hosts where sizeof(long) is 4.  On 32-bit little-endian userspace,
+skel->bss->read_prog_value_enabled reads the upper 32 bits of counter (0)
+and fails ASSERT_GT; on 32-bit big-endian userspace,
+skel->data->read_prog_value_ret reads the upper 32 bits of 1 (0) and
+falsely passes ASSERT_OK even if read_prog_value() never ran.  Using __s64
+(or int) for read_prog_value_ret and __u64 for the three value fields
+matches struct bpf_perf_event_value and keeps the layout fixed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-clean_bpf_=
+samples-v1-0-2095cdeda6a4@bootlin.com?part=3D3
