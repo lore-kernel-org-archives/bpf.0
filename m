@@ -1,103 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333619;
-	b=edL+w5TWwLOgn4HIPH5ly4ZmRt20LRSDhf+4XnvnMxX7dy7JQ81gTyfKV/ElV4yUJE+I
-	 qZVyfwhq3V025ahqm8ZtC6pETmEFSw+NMdGFS+kSt+BTwxMvwCij71F6YUxAhXLIcD5FX
-	 g00hDFTvMzZ0VwYJE8P1pbwkC856kwEgSTVqNJlJ0TyiggCS9uC8xC44siKrfaoLz7L4i
-	 GkvQpYqVYDeWITKxNrVPkW4yLu0rrIbhdsnkQc3t5hp1pt7RJJk3zqPP+PHQfVRsDE8jc
-	 fwydc/HiCe0pE0oDSSzsZok3pSqiLjSu4q9MucJYCQjCij1TftG4MH3Zc0ygdzGNlsw==
+	t=1797333668;
+	b=K4TjPqPMTDnHE6xgLRGQXFYEfoj7FFmXkKu9JcW49qLmKCNAB+RFMu2edm4g5sFMpBI3
+	 Kpxod/zbNKTl2B94kyvObM0jDJDEfkedvZ8OzEv6MDMYyNt9UOR3f+jHRBvKm3rBZJLmH
+	 9s1Pz15HIpZyWhOIuk6qfTbUdcHY9zuvQDMOSlb//31nOHNoNEbw/SJq9DJMyadMv28lC
+	 qsm+mZ//T4oLlOjg6hgi7KkNMlMwh4gLT3BuJoOsQGvK/80a3NeD6X2Y2AHDD1PURM2BT
+	 i5k96416cCSvza339rCfiCqlzUPMmcgTQgzVQn4aFzKBY8FzetQg9ewAC3d4SOwa2tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333668;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=uuNcfHZx/jTcFha82nuUAjyMT7tHRxpYAhNJTZEI+1A=;
-	b=c67U9hFqSNDfTuwbSxLDklUFtrMbPSwtQwVSbeyHG6dFPNHP2Ps16X8iESejK3jDDHCQ
-	 R8JJ2vCzycyZ0/vTb2/xX6+Ov0s6/84whSPALnWIzkIcEISrIEQ5ADTY7kvoAIdgs9M/D
-	 lk+lrz/De8h5f4uWQ46/8pnU1KnijQYPhcCXdeCh3o8l9EIv2mSCO3SPQdFYnZS59UzZ2
-	 hFpdAGBtrMd9SnIYnos04K++xi0l8sQDEvYAaBgwwdKm8C/pEsT+YkfeIEcDAsdkGlYUf
-	 IWvd5/tjrdGbGw0C2sjS4JamZSVvjvJgvtGoDD5snTXCd0cvqW2wXVeSNhWrVJGZi3w==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer;
+	bh=LdTUcNcmycl2h0wV1F7OLK2QsfL6CQHpOlvBGdmT2yA=;
+	b=o5693tvvGT7fI/YSo/Hdd5T8o3/srPGReO5h3LAMUjExV+Xtf2Hp9SXicPsrJ9ZEBo0A
+	 2jJmNqhQGxlEi61YLYsyN7vouClZvXCSuD6Ug6yBefYlU57t1TCATn3ChQc2MGh4t2zuD
+	 D2sa8W60PeuWZsyY58U12R/iC8rDY44y68RbhNbRrXI/zJAlkhfdrphhYI05pfxzPBRyP
+	 Yq/Xd4vkSKfcHYPpMRZJJ6GvwOECno7pdGF/DQJzd9Br3pOmdJAUUr2ucvHoYooK066lx
+	 O0tjKGRuJPJLt8518aJ/vrM1frMMZl93H5xP9gDcp0BDYullgZ13dypVGmy6/AMTFkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSj3fmIf;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ispbBFKs;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1CC606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 11:20:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F1CC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 613B9606A321
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 11:21:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 613B9606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSj3fmIf
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso5805455e9.0
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 03:20:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ispbBFKs
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94c93485068so46744685a.2
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 03:21:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797333617; x=1797938417; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uuNcfHZx/jTcFha82nuUAjyMT7tHRxpYAhNJTZEI+1A=;
-        b=nSj3fmIfvYeaso//TK19eFAQZZzHmsinQw5CnlJrV4aGg6T4oZuk4RUEEKMi+QWWgK
-         HtyHLLJknqU/tkJAsjgjocpR579w0ASAdpxVwU/YP2L5SGRP5SJy6zhZuOC3WceBMsH6
-         6CsKdZ/PrKBTySU6vWBBPuTuifEaJ7h/wN9vbjTacgr5My+g5w1ileBK8rqDEGHqBBt/
-         XpiNZS8YErqBEU7y+3UkgESOBanDrljblChqGnd0umlUyKmHymQ9D7/QtHSDCdnHzVMZ
-         WxbCRxGA93AM8MDcj7xFIJSw6kDOn+76HX11B9Z34RxjrmFzo0I2ToPw1n0s7sKjD0tV
-         oRUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797333617; x=1797938417;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1797333667; x=1797938467; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=uuNcfHZx/jTcFha82nuUAjyMT7tHRxpYAhNJTZEI+1A=;
-        b=jgKuk3hXntVxix4ChWzPzFYrIrQnqoTeQ79wrbeAggd+ogTDxGpj4CCjkKPRw64KMf
-         hjyPaSaD/rELA+HWBO6cIrBckr/PZ2tfBDfRfyF74jxciJuoypqLyKCkml5XDl/O2GZD
-         3MT9tw3GdhQRyS/ewUiS0uRhtwTbBPgelvPFs4NWVUm3cZL2x2dHhsOJcFFDfcyrV6Qw
-         r8t7dS1FGqYACTbzK3gD0x810UuW4Qn8YGGrGvjJdxDiHVvOgUdNKpBLxDq6j0A9QajE
-         zzCHNdKndnK6k5vA6Lb72rhF2N4JYjx+Iadax5DOpsX1qrsDZybss+0Oa8meKwDbbTTQ
-         nTaQ==
-X-Forwarded-Encrypted: i=1; AL+hErFgHRfa5lPOK2zXmI0iwaluKbr20DKPfTe/KPsXvcqAzld0SgYV8w0m2Nmorh708cfPCBM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwFhthxr6ktpzE+Up6xHpNtNx5hV0/T1edjdb1sisU8JyzP/e+
-	/ME0CBQ2Xez4DAsC8KPX8nlkX2bwEZlHdi2nXUjLyThCgHV9ejbzgPro
-X-Gm-Gg: AZFdTZcbZbonUk0BfMOs2NgaItEHyxdHaKCiDFu7Hat2Y4o3K/nTvMdCYWGjDp2Tx7R
-	Vljo885X8WhKAip9rTQXz1LZAk2JsSC0W2KOC8N/7A6DXqBHJxUL4OHgq599ygL34UkrOCsZbuS
-	S2I8mRhxfP342bxLL7HLYERuoYmmaMt02W6VTzn3rw20rBxnyjeEffECqHujYshQfDsOOp1Nz84
-	dkwoJq/QgCIHmhGhgqo6r/IyXHEdwx2gjG0bLEKmtlkK2FSDyGRjRp3K+9G04zQaaCwbpe9GL2Q
-	D4VlQ+NnIN/u+uRFd++6aa36ls3WPUcZGuBlDna553GylGIYAyHkutuyOMGG2y7Yb0kIs+eYXet
-	Q0VAaZZK4oBAhpoNi+peA/bBn9W8w1Y+Wu9t0rdJpoIUTBWMEz7sodGVfEqHg4Qky9c5aSSXai1
-	kzwza5GLWS6BLRW2Du+wWLclBSwbyjP81yVwCnw+m2Ck1NoDGmcF0N5d6OtYmZt8eZz2fASPXff
-	dOBRZoFGUUFhmqeykLQD0QK+gS1z18R2+hZdkYeqPJuQDp+6kLm6kcY9fpyhqgo2oTB+Qasa9Fk
-	JeIdjXSODyD9kSdySQ==
-X-Received: by 2002:a05:600c:8b0e:b0:4bb:5e8c:13bc with SMTP id 5b1f17b1804b1-4bd8b815fdbmr39313005e9.7.1797333617392;
-        Tue, 15 Dec 2026 03:20:17 -0800 (PST)
-Received: from krava ([176.74.159.170])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edc7070sm3132801f8f.42.2026.12.15.03.20.16
+        bh=LdTUcNcmycl2h0wV1F7OLK2QsfL6CQHpOlvBGdmT2yA=;
+        b=ispbBFKsjrDw91XA7NM9Nlj8zwl/NERwWSwoRfDRN3oAtD9YuDpg4gcLZL3unbVSFX
+         pOwYIJY89H8jguCS1IDCMofHdopsNZIVGnWxnvXvGzMWqLhyc9BU5wZFg+xML3IimDBA
+         EAzZn3HUvw8lDX1qMwecRxFDoI8vrv1VODXueSsdGXe+F3wtgqpuWyNEnct28QplAoep
+         e78TGk3yFG1ZB2iENVE+edQOaEb/BoEBwF0e/o0oFENDXtoVbFfVH/O6danZ8p8PKqNE
+         8YbUaN0AMYFyzgNMXZexDO96Gf/2Z8hIzS+c879VGHjX1l1RxknGZeuRbJjrzAw3CDqQ
+         WLxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797333667; x=1797938467;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LdTUcNcmycl2h0wV1F7OLK2QsfL6CQHpOlvBGdmT2yA=;
+        b=WKmbBxw2ZkBq5Xqj6j56Jrx0knege1g1rbVBCdCEmjyD/uRzzyUrXn7ugYAt06qrS+
+         UU2PvXq1Q22P0Ywm39fmVZh/n8CmO9F3j9zAaSlUmIiqV177Z0KsNqdxTtOvzDqQRpGI
+         rXzD8VwHw3aNFBslD696H3iz6m/EJB3sAfrAsAaghyaQTJ2FWxUzGnRNzD0Y0lgwYXYZ
+         0MtXVk/85XxGh0SkgtxzgaYkHGPr3DbSrhhrwKG11HLgHDHuwQWYnyIK//4e716T5AYz
+         Tl1jWBK0To+RtnWqwnwKi1uXMeL/d/O09MKraWk0zIWinhvxZ2H+y+CE7bZO9iF9yA8u
+         ASuQ==
+X-Forwarded-Encrypted: i=1; AL+hErGd+UzdvrF7sCjGJINfr5nkh+thmjoyLGuKPiAj1WnNaB7rAzGVa6mDtstRhpEeXDQKDFc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEG03xQWxQNadVeZKPjPmfdACOydqzWow/nh+xtHJwrBpcb6jNz
+	jymxGVhN+xJZc2YsquEyfmzl6fvNXNThC9lvq2MorYLmCtbtBYqBr0YU
+X-Gm-Gg: AZFdTZcVTj9Ot/7UGySsdfOH2CgMQKKRp4Cpzdj1YkW829SZMSICCGDePzV15TdKYcR
+	odSIwHLukPnks4uSik1Fz+w6Ngh2xQ1CfQ1FPYgeykDE2p7Nb5pAS7cIEpZr1bRQIwBOk3ZSUpB
+	vbWGfI0XqOPMRQifjjtJvPrFar2KrUjhGcWh4LV0oIcA40TYeDB44vIcZBxwCAexZBEX+T2dP1O
+	3UxbwzWRker8AMRVYMaAUVBox2hdwWi+Ohq6EnH7tbM0VnXr210rfKXFNamJkGAYEjMMp61VwPC
+	qNzom2miGWciyBlm+ify/pm3vk7APgI0LUjH2+PQydUCd2w6NEGNyzAi10sYKG0XPfBeM1LAN72
+	+/7aZFXOVAZ0kYzwmF2SwPJYjAiRiEZe4mM3zKSRvGFBxyQyXhDNxam4+0apnlDYmNemuhxk3mV
+	pScOwXYS/wrIZnWkzuSlS95CMvfu0SbhHRpn+ledjPROr9+y5hM7PWTG8P9Qz6KS2vDp0I+88Mg
+	P56WhzxU2BitkDfWAMSTPqUPCwpkrfW2UMC4yywp/+E/jrQG2EQzQjNhKv+98HKnDumJc2JeSiR
+	tyVt6OicfioULQUzd5e5WC8qeF4zwObH2lAMU0IHYQAC//8j
+X-Received: by 2002:a05:620a:7004:b0:949:bed0:b895 with SMTP id af79cd13be357-94b003a7b97mr1730387085a.72.1797333667164;
+        Tue, 15 Dec 2026 03:21:07 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:42::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb2ef9a9bsm93823185a.18.2026.12.15.03.21.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 03:20:16 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Tue, 15 Dec 2026 12:20:15 +0100
-To: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Alan Maguire <alan.maguire@oracle.com>, bpf@vger.kernel.org,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Quentin Monnet <qmo@kernel.org>, Alan Maguire <almagui@kernel.org>
-Subject: Re: [PATCH bpf-next 3/6] libbpf: Add btf__add_loc_param_named
- function
-Message-ID: <ayEibzZaBCpRdcpO@krava>
-References: <20261214213350.856157-1-jolsa@kernel.org>
- <20261214213350.856157-4-jolsa@kernel.org>
- <CAEf4BzaWmG7O+_cP_=u+iRZExXiS7W1LsZ9ZAxmqgEap7QjOWg@mail.gmail.com>
+        Tue, 15 Dec 2026 03:21:06 -0800 (PST)
+From: Daniel Zahka <daniel.zahka@gmail.com>
+Subject: [PATCH net-next v2 0/4] eth: mpnic: default RSS context
+Date: Tue, 15 Dec 2026 03:20:59 -0800
+Message-Id: <20261215-mpnic-rss-v2-0-3cf8fa0481f4@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,64 +91,80 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAEf4BzaWmG7O+_cP_=u+iRZExXiS7W1LsZ9ZAxmqgEap7QjOWg@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJsiIWsC/02NQQqDMBBFryKz7pQkorFdeY/iIo2jDjRREgkW8
+ e4NWXX5eJ/3T4gUmCI8qxMCJY68+gzqVoFdjJ8JecwMSqhWSiXQbZ4thhiRhO20rhsjuhHyfgs
+ 08VFaL/C0o6djhyGbheO+hm85SbL40lPi8ddLEgXqdmrexmhZK93PzvDnblcHw3VdP+poLqGsA
+ AAA
+To: Alexander Duyck <alexanderduyck@fb.com>, 
+ Jakub Kicinski <kuba@kernel.org>, kernel-team@meta.com, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>, 
+ Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>, 
+ Mohsin Bashir <mohsin.bashr@gmail.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ bpf@vger.kernel.org, Dimitri Daskalakis <daskald@meta.com>, 
+ Mohsin Bashir <hmohsin@meta.com>
+X-Mailer: b4 0.13.0
 
-On Mon, Dec 14, 2026 at 02:01:55PM -0800, Andrii Nakryiko wrote:
-> On Mon, Dec 14, 2026 at 1:34 PM Jiri Olsa <jolsa@kernel.org> wrote:
-> >
-> > The BTF_KIND_LOC_PARAM address can have a name, which is the name of
-> > the ELF section the address is relative to, but there's no interface
-> > to set it, btf__add_loc_param always adds the type without a name.
-> >
-> > Adding btf__add_loc_param_named function that takes the name as an
-> > extra argument. The name is allowed only for the BTF_LOC_PARAM_ADDR
-> > location, which is what the kernel accepts.
-> >
-> > The btf__add_loc_param function stays and adds the type without
-> > a name as before.
-> >
-> > Suggested-by: Alan Maguire <alan.maguire@oracle.com>
-> > Signed-off-by: Jiri Olsa <jolsa@kernel.org>
-> > ---
-> >  tools/lib/bpf/btf.c      | 39 ++++++++++++++++++++++++++++++++++-----
-> >  tools/lib/bpf/btf.h      |  3 +++
-> >  tools/lib/bpf/libbpf.map |  1 +
-> >  3 files changed, 38 insertions(+), 5 deletions(-)
-> >
-> > diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-> > index 189d0496db3b..fd7cb55ec0e5 100644
-> > --- a/tools/lib/bpf/btf.c
-> > +++ b/tools/lib/bpf/btf.c
-> > @@ -3414,9 +3414,11 @@ int btf__add_decl_attr(struct btf *btf, const char *value, int ref_type_id,
-> >  }
-> >
-> >  /*
-> > - * Append new BTF_KIND_LOC_PARAM with specified size and flags.  Values are
-> > - * added via btf__add_loc_param_value().
-> > + * Append new BTF_KIND_LOC_PARAM with specified name, size and flags.  Values
-> > + * are added via btf__add_loc_param_value().
-> >   *
-> > + * - *name* - name of the ELF section the address is relative to, allowed
-> > + *   only for BTF_LOC_PARAM_ADDR location, can be NULL or empty;
-> >   * - *byte_sz* - size of the type, in bytes (1 through 16);
-> >   * - *flags* - combination of enum btf_loc_param_flags values
-> >   *
-> > @@ -3424,15 +3426,20 @@ int btf__add_decl_attr(struct btf *btf, const char *value, int ref_type_id,
-> >   *   -  >0, type ID of newly added BTF type;
-> >   *   - <0, on error.
-> >   */
-> > -int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
-> > +int btf__add_loc_param_named(struct btf *btf, const char *name, __u32 byte_sz,
-> > +                            __u32 flags)
-> 
-> 
-> maybe btf__add_loc_param_opts() and move flags and name (whatever are
-> not always required fields) to opts
+This series hashes received frames over the active Rx queues with a
+default RSS context. Until now the device delivered everything to Rx
+queue 0.
 
-ok, will change
+The RSS parameters for a received frame are computed by the device's Rx
+action metadata pipeline. A baseline set of actions is applied to all
+frames, and then select actions can be overwritten as a result of TCAM
+or table lookups with configurable priority. The device can store 64
+426b RSS keys, and a flat 2^14 entry indirection table. The action setup
+used to implement default RSS is to have key id 0, and indir offset 0
+and current size be applied to the default action set. Then the mask of
+hash fields is selected by a higher priority table lookup keyed by the
+packet type.
 
-thanks,
-jirka
+The raw 32b hash and 4b packet type are included in Rx completion
+fields, which are used to set skb hash fields if NETIF_F_RXHASH is
+active.
+
+Lastly, ethtool support for configuring the default RSS key, indirection
+table, and per flow hash fields is provided.
+
+Signed-off-by: Daniel Zahka <daniel.zahka@gmail.com>
+---
+Changes in v2:
+- eth: mpnic: report per-skb Rx hashes
+  - report PKT_HASH_TYPE_L4 when the hash fields are a superset of the
+    4-tuple, e.g. with the flow label added
+- Link to v1: https://lore.kernel.org/r/20261209-mpnic-rss-v1-0-76f5baa71327@gmail.com
+
+---
+Daniel Zahka (1):
+      eth: mpnic: support configuring the RSS key and indirection table
+
+Dimitri Daskalakis (3):
+      eth: mpnic: hash received frames over the Rx queues
+      eth: mpnic: report per-skb Rx hashes
+      eth: mpnic: support configuring the RSS hash fields
+
+ drivers/net/ethernet/meta/mpnic/Makefile        |   1 +
+ drivers/net/ethernet/meta/mpnic/mpnic_csr.h     | 102 +++++++++++++++
+ drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c | 167 ++++++++++++++++++++++++
+ drivers/net/ethernet/meta/mpnic/mpnic_init.c    |   7 +
+ drivers/net/ethernet/meta/mpnic/mpnic_netdev.c  |   6 +
+ drivers/net/ethernet/meta/mpnic/mpnic_netdev.h  |  10 ++
+ drivers/net/ethernet/meta/mpnic/mpnic_rpc.c     | 147 +++++++++++++++++++++
+ drivers/net/ethernet/meta/mpnic/mpnic_rpc.h     |  16 +++
+ drivers/net/ethernet/meta/mpnic/mpnic_txrx.c    |  16 +++
+ 9 files changed, 472 insertions(+)
+---
+base-commit: 8bfefbc8a65696fc8ce2beb5b981bc3bfb298a7b
+change-id: 20261120-mpnic-rss-e0c87735a08d
+
+Best regards,
+-- 
+Daniel Zahka <daniel.zahka@gmail.com>
+
