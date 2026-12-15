@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349956;
-	b=sXeovIl3blgvQ3VCKBbEl6nCBZS2HgNwhCe8kAIOTjYYFq5483JfxX2f4KuXn4lGDIgI
-	 baF9ih6x7GxY1jgxLJ4PWKMTY7bW8QVFfLv6WfIkiagYdpVR5T5tpl1s+nvegbvQn6Cqr
-	 5Ld3ZbTq/PTEH/ScfrpeR1BFNgI/tsYGrxF2XyKsE0ELIVQerH2Qe6cCZF24C1WufCdbx
-	 CKxjLPLGtaTR5blyhXbYFfxinQGGBbQLhykc9UEIPUtElV9hHfKMWt8fGxbv9vuU3XBP8
-	 mKeiAq6KFVb/Q4M+ZaHCD4P8lW2NJ1wxPOCH/m+nPu7y8WdP0qleCvMJcv2ypBqVAGw==
+	t=1797349957;
+	b=BtY77vR2N0rtIETge35iE37pmDy7C4w+xFV068dOrLfAM333tYuNESlXHtU7fpztC4cN
+	 C/dhhum/Ccq11UicuD7wNNoaBzZXp8DDMTcmegT5Yu4EvAT7EtT7Qu+2Sa1hTDWCiVf01
+	 ytjmnvKfldcOwhztx7PaMhIYGr6ggvvyvDG6vpWIK/CZ4kTGWK9U8BDpC7hAkFfqyGE/h
+	 swdpplyt821JkJPlD+Sv17yyVuCQe1h9F5/vz/W8lHRMxCf9I/BwJBtLRzycSwqoah6KN
+	 SlUYVFiiAr02yQJEF5wIkwqJCwBlVvR/0kzC9SLz2JdYttFss/mnATmNKqj2E8lltOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349957;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=Tw/WzGSM0JepjM4HpgDAMcuMT1TSQgEQfRXaONaEsNE=;
-	b=FPxYherGhmZ/iizYeYGPonIViNyhoNXRAuB1Ygb9nFmcmAbs1aN2c5adfBVSR2Ru5Mpm
-	 mLQrc5SleLe07jgvWF4pZDD+2iAegYfFEvyRGmrs0j3a4lnb3MYsG89wwNGW2QTiJTErJ
-	 IdfnXyBSGcblVsa7R+K4TwVBTtCarCIhARN+ssYOMO9c8wKMXHCXvbX7jk3zRnJcqNl2p
-	 WoT4rMKTkfFYD2EIDyo9GbHvPQ1xf2Sc6JY+afwagWAdYek2o2qsEV0sIK+q2FOO6b3dW
-	 OE9LH6N7V9V57RBymQXtmiV8ekrh0JAgFy71xIhniDVYUHusbbeMJcR/BydIf9UNJ5A==
+	bh=8AcUSdDaAqs06twVJlQzv4GI6y0tybK3jc1unjfwrEI=;
+	b=BtiN1BNx7SvDbxCVjSadFtJI1KlZEdtP59JD65Ko3nrYdCLvTRokPnAlLN08+Zpx1CIo
+	 9Gfu/RaU6Os4kUuqNXNHUJnAiskrcafBOdG0SmYkEgzfniR0Hua05q05IzhGtsE1d2HCD
+	 i+BGIHWO88ZdjKF1TUCPYfHkSM3cON7I01nyj6uRyBNO8kchkUuLgCipsB108zQ3e21dy
+	 6/F946tpNb2G2CqIDsyq0mWEqT3xDFPBC2U6h6mcNGkri2N6w/KZK00l7WtsYZEj5cALO
+	 e6TPiX3cqdof6sZ1wt44IRz4FNa0+8jCaMqmROxHWRhtXncEByVCCtfoqydhzk03CQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBYCm6oF;
-	arc=none smtp.remote-ip=74.125.230.193
-Received: from mail-qk2-f1.google.com (mail-qk2-f1.google.com [74.125.230.193])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WYcI+FYD;
+	arc=none smtp.remote-ip=74.125.230.203
+Received: from mail-qk2-f11.google.com (mail-qk2-f11.google.com [74.125.230.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38D3606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 15:52:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E38D3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAA3606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 15:52:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DAA3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBYCm6oF
-Received: by mail-qk2-f1.google.com with SMTP id d75a77b69052e-55e6e1f4d95so4261021cf.0
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 07:52:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WYcI+FYD
+Received: by mail-qk2-f11.google.com with SMTP id d75a77b69052e-5364605e711so2224781cf.0
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 07:52:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797349955; x=1797954755; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797349956; x=1797954756; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Tw/WzGSM0JepjM4HpgDAMcuMT1TSQgEQfRXaONaEsNE=;
-        b=SBYCm6oF3o41g/e0gfi+pCK6+9pf8HM+qRqmgRkdxQUTH2lBvcDAr6UqgGuUpGOZlm
-         JJOuLybiG3ftIkifWKNe5sW7saKR9fU/7zDorFnpiKgFqiPhslLkwQ9eUuQi3RpZAQOs
-         aui9UaR8L5c+bmtRqt77lvZOiw7KSmg/VU3u99PekN2lpa7bAJdhoC1NwQhTNHV4XTSQ
-         zGsRIVosktPPrPBLOio3Mr/gbw2bVUEnJ5TJMgOfcv9A56rtHB8sfy3UKvG8If+8vqD3
-         DJ+Z2f/vP5NxxCPOj/kUu5S98ZJ3TYE0myfTOBG0288LatxnvPzn1RkDKlAGcTp7DviR
-         ZeUw==
+        bh=8AcUSdDaAqs06twVJlQzv4GI6y0tybK3jc1unjfwrEI=;
+        b=WYcI+FYDLCW1gN6SePI5xHfjs1YNOU7sqV/lkARdnfboxt2/dK3VRQHeiSb5fxQ5cX
+         Hxfczhqnag/k2gvsZauVs/yU6YkfL6DDa/GQPsObrSUPtYCDhHJhzzQohvKC/BXhB5Z+
+         3rIp/2mRqAmf9o6/2hgUYHEiIoFeJRcMCpn4Gjqg6ca7rY6jteAlCGxCcOEFGXGan6om
+         8EEYi4GDllxUrp9IvsKCCfkVytHtzeGzdjw/EdEol3CVRh2Mc1HOJcYgNK9pyB482Z6q
+         mGWHxE1v7HsSsm8KrwhdOiWOQGNGBqhb0l7qXV4l12Dha4kRiQljfM0TUYKqC501piFi
+         zGaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349955; x=1797954755;
+        d=1e100.net; s=20260707; t=1797349956; x=1797954756;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Tw/WzGSM0JepjM4HpgDAMcuMT1TSQgEQfRXaONaEsNE=;
-        b=y2d44sy8kuEp4NmU6y7BQxP2GgPM/fFCg+Gp90NfAwy4R1OA3EO6pwF6eH3xyiHdOw
-         b3OPUTRMY5HfcmmupCph1bFOCwavJsH3p6va9pCFyNUIcE6MccfG64D2w/DH+IIZo97H
-         RLynAUfUjJJR3qOETLu6YlBjzkoKFrbIpPB6tBsl8PJF9EVra4OTl9aC3hCV64hlQZaa
-         /SXRs2EwBjqxhz4EBzew3Bk6T/PYb36ZlHyP1Nrh26ckiwnFMbcuC+cQzbIcuCvf6oO+
-         cPe4+aGp9hZ6WDYAy3S6D1/8cQzJ9b6g1LYcWZbKfIbnRMlbgKOOKWleLB3R/BNb+uLv
-         L3Kw==
-X-Gm-Message-State: AB4q+uHqyLbsDD5vdi4AxQojl3fbDXmtv+3IAXKns2KZl45pDoZ/puNQ
-	xpfosPdI7sgg87WVGEBeNn06Itb6apP21ann0Q+i6e/CkWng7pTjZy30pmJ1oAP7P5M=
-X-Gm-Gg: AZFdTZdjpyC0Q+JZLBdr66buC5cyz1EJxs9tKl3AyIpmgZEjPs2R4yX2GLJqODB2nOD
-	bDell/XeDiHt0RvOrqsuKbwJ5t3yrKmPt0Yw7T3Td1RiZujLyAiPGNEeZM2O2/uQ09uJ6Da4h7I
-	/wyw/TU1+ZOlfrQotWWBZxBUtIn3yTzbc2sVTbVCBaW4u26Ka6q+BZhQEXWL0WnqlWsnxSwRgY/
-	Cuk+OqGtUoJw2qci6nYJ0FI2ZaJy11lC9PrdeVRhWh1UF1EII0kpBxG4utNHTavOsfXAhpd9GN/
-	taqKAakduQgWgCCTHLvAXFQrZMAEDevqhrNz4zhpVVVMFL6aLvsuUatprtr8d0FCV572eJJIvAR
-	2x393CxMDyR8rlW2Y2+ZYZJzl7U4GBbe977ZRKmiI7d9J10fSeY2Cn64Ypkro534MHTGVBGPeAJ
-	DF4/qXQA9fHmjaYjbdXgAXr0OpfKvv8GU7uIC2aNYeT0X92His9+7eB5Z7fMrc//7sfCWGty2Ki
-	ijX0GOo/zxr/lawBAnsIrLrA6yrNab8C7JK7sF1cUPBjvt6q8mC9o56UsulvzXIFYAbDCHItr8z
-	NGwkqiAvSf3MqND/FJD11Qp5LkX5QGO0NZQKb+WGUbupga1aZP40x0F2SKCfe6qV+vVoky2GUgG
-	uTTgUPYqb/HABi+sQ8m8xYfRfjW8FYVW319vElt+X2u+LqJNnCcIJw1ycxw==
-X-Received: by 2002:ac8:6a15:0:b0:55d:c011:7a7f with SMTP id d75a77b69052e-5602fda3cc2mr36955761cf.22.1797349954653;
-        Tue, 15 Dec 2026 07:52:34 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:21::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603314a10esm14101861cf.10.2026.12.15.07.52.34
+        bh=8AcUSdDaAqs06twVJlQzv4GI6y0tybK3jc1unjfwrEI=;
+        b=oPbl39TDx95tEcILBdeMMCNisdZOGKeVvOFqBO5QR2bGCFDhT5kZNh+0e87fYuzz55
+         p2cinMwXEoLOEo8iwPNUddnfY10LgbJ1C5wSmZpvpwMHPReHXR2zy2ijcdSuy4nBxVW/
+         NZxW6o9PBBpdkCw7vgwPNbdcxs2KwEV8oUYoY5RnUHMZWHpFrz+lqKtxF+/ftUZ57LbK
+         Bh1SJzvDVCcY1PgE/b7ZOclD9K8CdZLrQgNmFwNB5RtbEeQUwLDqtISg4HJZXn+4S5+M
+         bNsbiHh3IxKkbsEq7LpLR+SxaeKrHaXvBP78T/hJiHSSm6zj8VG1HYDaXVMTfG4i8h21
+         nehQ==
+X-Gm-Message-State: AB4q+uFBucKxWzC8Vh7gldAbsMKRr3LU4gGGfCBVLgkMVVDZ8C5SimXI
+	uNbcYhrycrl8UFYMimJeAFWN21hbfJGDnIQWOx4uEaCTdiVpHwrwBzi2wxjYtlABFYw=
+X-Gm-Gg: AZFdTZfF3CbmhswV/fe6R5Gttcw6m+T6eyYaFGk/xOMkHN6CMTmjiFKnpGqILL8+mq8
+	IQRuRMrfeKcAC22ban8DfewCs+YocAlj6cg37nN4XFHYNZr5dsplIR8BqxHnfjMSoG15Vm1dpdI
+	jOmPcQsH2untVUGqkglQbLx1qE7ATe2Xw/w+lzfA5Jw94KTYmWN6rOa8m+eV5sUGExMFMfob0yM
+	RPZuifOSv16nU+78zGMT6s679uebFa3J8aCrq9qL09HBB4X5jd3VaKibS+uSGAKAaRGCcR10nY7
+	0sO0bZ4R9N+heOJcwc2GT4qYrIYk4L8NLqw34XZvz+J7aipHOJ/CyogN4IZ6s4lWUn9Y2XzRjaj
+	dYC0uxtVPML7/0q7KrEJxMGXjI6DEtl8LxL+9m+JdC8o5VdoYraPwX9y45FZ1brt0GrGtObZ5am
+	tC0xYqFBTvh35wt8SOU+Y91ciXz8OesWOkEHE/ggd0ftkth6Dny/q73vjhTv/8VHCf0VQQFYP+U
+	oQ+yRoUaosvTSap8g0Usz+ujjNe5/wXRPHvcHISdYk8BSs2o32IDDH7F4x5kbWuDUb3tmaAvRNB
+	DD7tBRgjcWrVbj/wMRoqaPeJjqdgY3U2DbZKOPTBKAn1NSAjsvpulv9TAsIQzqnUEquvJI031mr
+	66abDMS6T7WTy2f5OI5L1epeRYNTaGfX/64J274gO6by9HkiCvbQLena2bA==
+X-Received: by 2002:a05:622a:83cb:b0:560:324b:92e6 with SMTP id d75a77b69052e-560324b9558mr30468741cf.26.1797349956175;
+        Tue, 15 Dec 2026 07:52:36 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:5f::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603314ac27sm14341721cf.15.2026.12.15.07.52.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:52:34 -0800 (PST)
+        Tue, 15 Dec 2026 07:52:35 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -90,9 +90,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	kernel-team@meta.com,
 	Tamir Duberstein <tamird@kernel.org>,
 	Xu Kuohai <xukuohai@huaweicloud.com>
-Subject: [PATCH bpf-next v2 08/10] libbpf: Split ring setup out of ring_buffer__add()
-Date: Tue, 15 Dec 2026 16:52:16 +0100
-Message-ID: <9c3cdbb763b45939b94b2324527d40a2cf58586a.1797349889.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v2 09/10] libbpf: Add ring__new() and ring__free()
+Date: Tue, 15 Dec 2026 16:52:17 +0100
+Message-ID: <c31878d8f5e275ebc7a0d6a8212779d8e264a6a2.1797349889.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797349889.git.memxor@gmail.com>
 References: <cover.1797349889.git.memxor@gmail.com>
@@ -105,209 +105,155 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5884; h=from:subject:message-id; bh=VEYca60JCLeXjjw1RsVOVh4VIsnbhGTApPYhtBpYWMY=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVsxiflszK2zOsIZV4rkf6m+F4q3XJBcenxt3jSZrSr/fE9Z /GXrKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZQIYwcHEKwEQEqhgZrjw3X2Z85IaxgZ4tq37Y3M 5jZieOrD2/3Sgo7Oz7SxH8yQz/jFVCJL3fFrd8qw+W+v/KcvuW5Ozcy1p7/irIrDJZdVCUHQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4509; h=from:subject:message-id; bh=fYqAh/VzLZ63jPnIG855tlsu8IaMmPTVrMjvtHXp9bU=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVsxifmYdrew+ppnu0sPipy546j1Y25y5ezc9qb3T80X9gjc efC1o5SFQYyLQVZMkaXk/z4m4xOVvwNtl3HDzGFlAhnCwMUpABPpEWT4w3nqPIO6lKOF0wVWrrKMgI RG5fiVKqfeNvd+u8lenfJcj+G/u+2iKxLPL2580695uCQ3Q3vVWS9xo94nvYfvLni473ghMwA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-Move the part of ring_buffer__add() that validates and mmap()s the ring
-buffer map into ringbuf_map_ring(), and store the page size in struct ring
-instead of taking it from the ring_buffer manager. This way a ring can be
-set up and freed without a manager.
+Currently, a struct ring can only be obtained from a ring_buffer manager,
+which creates an epoll instance and owns all its rings. An application
+that consumes a single ring buffer with ring__next() and polls the map fd
+in its own event loop doesn't need the manager.
 
-No functional changes intended.
+Add ring__new() to create a struct ring directly from a ring buffer map
+fd, and ring__free() to free it:
+
+        r = ring__new(map_fd, NULL);
+        epoll_ctl(epfd, EPOLL_CTL_ADD, ring__map_fd(r), &ev);
+        for (;;) {
+                epoll_wait(epfd, &ev, 1, -1);
+                do {
+                        while ((rec = ring__next(r)))
+                                handle(rec->data, rec->len);
+                } while (ring__release(r) > 0);
+        }
+
+Rings that belong to a ring_buffer manager are still freed by
+ring_buffer__free() and must not be passed to ring__free(). It is an easy
+mistake to make and hard to debug, so ring__free() prints a warning and
+does nothing for such a ring.
+
+ring__new() takes an opts struct for future extensibility, like
+ring_buffer__new() and user_ring_buffer__new().
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- tools/lib/bpf/ringbuf.c | 92 ++++++++++++++++++++++++-----------------
- 1 file changed, 55 insertions(+), 37 deletions(-)
+ tools/lib/bpf/libbpf.h   | 29 +++++++++++++++++++++++++++++
+ tools/lib/bpf/libbpf.map |  2 ++
+ tools/lib/bpf/ringbuf.c  | 40 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 71 insertions(+)
 
+diff --git a/tools/lib/bpf/libbpf.h b/tools/lib/bpf/libbpf.h
+index b2115d1e16eb..a062d0109099 100644
+--- a/tools/lib/bpf/libbpf.h
++++ b/tools/lib/bpf/libbpf.h
+@@ -1594,6 +1594,35 @@ LIBBPF_API int ring_buffer__epoll_fd(const struct ring_buffer *rb);
+ LIBBPF_API struct ring *ring_buffer__ring(struct ring_buffer *rb,
+ 					  unsigned int idx);
+ 
++struct ring_opts {
++	size_t sz;
++	size_t :0;
++};
++#define ring_opts__last_field sz
++
++/**
++ * @brief **ring__new()** creates a ringbuffer object for a single
++ * BPF_MAP_TYPE_RINGBUF map, without a ringbuffer manager.
++ *
++ * The ring has no sample callback, so it can only be consumed with
++ * **ring__next()**. Free it with **ring__free()**. To wait for data, poll
++ * *map_fd*.
++ *
++ * @param map_fd File descriptor of a BPF_MAP_TYPE_RINGBUF map.
++ * @param opts Options, can be NULL.
++ * @return A ringbuffer object on success; NULL and errno set on error.
++ */
++LIBBPF_API struct ring *ring__new(int map_fd, const struct ring_opts *opts);
++
++/**
++ * @brief **ring__free()** frees a ringbuffer object created with
++ * **ring__new()**. Rings returned by **ring_buffer__ring()** are freed by
++ * **ring_buffer__free()** and must not be passed to this function.
++ *
++ * @param r A ringbuffer object, can be NULL.
++ */
++LIBBPF_API void ring__free(struct ring *r);
++
+ /**
+  * @brief **ring__consumer_pos()** returns the current consumer position in the
+  * given ringbuffer.
+diff --git a/tools/lib/bpf/libbpf.map b/tools/lib/bpf/libbpf.map
+index c9945da72ac3..a8ad65e0a88e 100644
+--- a/tools/lib/bpf/libbpf.map
++++ b/tools/lib/bpf/libbpf.map
+@@ -480,7 +480,9 @@ LIBBPF_1.9.0 {
+ 		bpf_program__load;
+ 		bpf_program__load_strategy;
+ 		bpf_program__set_load_strategy;
++		ring__free;
+ 		ring__invalidated;
++		ring__new;
+ 		ring__next;
+ 		ring__release;
+ 		ring__rewind;
 diff --git a/tools/lib/bpf/ringbuf.c b/tools/lib/bpf/ringbuf.c
-index a86e2c9b1861..d5d0fbd41c96 100644
+index d5d0fbd41c96..b1a385126f6d 100644
 --- a/tools/lib/bpf/ringbuf.c
 +++ b/tools/lib/bpf/ringbuf.c
-@@ -37,6 +37,7 @@ struct ring {
- 	/* ring__next() state: position of the next record and cached producer_pos */
- 	unsigned long next_pos;
- 	unsigned long prod_pos;
-+	size_t page_size;
+@@ -40,6 +40,8 @@ struct ring {
+ 	size_t page_size;
  	int map_fd;
  	bool overwrite;
++	/* created by ring__new(), not owned by a ring_buffer */
++	bool standalone;
  };
-@@ -66,14 +67,14 @@ struct ringbuf_hdr {
- 	__u32 pad;
- };
  
--static void ringbuf_free_ring(struct ring_buffer *rb, struct ring *r)
-+static void ringbuf_free_ring(struct ring *r)
- {
- 	if (r->consumer_pos) {
--		munmap(r->consumer_pos, rb->page_size);
-+		munmap(r->consumer_pos, r->page_size);
- 		r->consumer_pos = NULL;
- 	}
- 	if (r->producer_pos) {
--		munmap(r->producer_pos, rb->page_size + 2 * (r->mask + 1));
-+		munmap(r->producer_pos, r->page_size + 2 * (r->mask + 1));
- 		r->producer_pos = NULL;
- 	}
- 
-@@ -123,14 +124,10 @@ static unsigned long *ringbuf_overwrite_pos(const struct ring *r)
- 	return (void *)r->producer_pos + 2 * long_sz;
- }
- 
--/* Add extra RINGBUF maps to this ring buffer manager */
--int ring_buffer__add(struct ring_buffer *rb, int map_fd,
--		     ring_buffer_sample_fn sample_cb, void *ctx)
-+static int ringbuf_map_ring(struct ring *r, int map_fd)
- {
- 	struct bpf_map_info info;
- 	__u32 len = sizeof(info);
--	struct epoll_event *e;
--	struct ring *r;
- 	__u64 mmap_sz;
- 	void *tmp;
- 	int err;
-@@ -142,43 +139,26 @@ int ring_buffer__add(struct ring_buffer *rb, int map_fd,
- 		err = -errno;
- 		pr_warn("ringbuf: failed to get map info for fd=%d: %s\n",
- 			map_fd, errstr(err));
--		return libbpf_err(err);
-+		return err;
- 	}
- 
- 	if (info.type != BPF_MAP_TYPE_RINGBUF) {
- 		pr_warn("ringbuf: map fd=%d is not BPF_MAP_TYPE_RINGBUF\n",
- 			map_fd);
--		return libbpf_err(-EINVAL);
-+		return -EINVAL;
- 	}
- 
--	tmp = libbpf_reallocarray(rb->rings, rb->ring_cnt + 1, sizeof(*rb->rings));
--	if (!tmp)
--		return libbpf_err(-ENOMEM);
--	rb->rings = tmp;
--
--	tmp = libbpf_reallocarray(rb->events, rb->ring_cnt + 1, sizeof(*rb->events));
--	if (!tmp)
--		return libbpf_err(-ENOMEM);
--	rb->events = tmp;
--
--	r = calloc(1, sizeof(*r));
--	if (!r)
--		return libbpf_err(-ENOMEM);
--	rb->rings[rb->ring_cnt] = r;
--
- 	r->map_fd = map_fd;
--	r->sample_cb = sample_cb;
--	r->ctx = ctx;
- 	r->mask = info.max_entries - 1;
- 	r->overwrite = info.map_flags & BPF_F_RB_OVERWRITE;
- 
- 	/* Map writable consumer page */
--	tmp = mmap(NULL, rb->page_size, PROT_READ | PROT_WRITE, MAP_SHARED, map_fd, 0);
-+	tmp = mmap(NULL, r->page_size, PROT_READ | PROT_WRITE, MAP_SHARED, map_fd, 0);
- 	if (tmp == MAP_FAILED) {
- 		err = -errno;
- 		pr_warn("ringbuf: failed to mmap consumer page for map fd=%d: %s\n",
- 			map_fd, errstr(err));
--		goto err_out;
-+		return err;
- 	}
- 	r->consumer_pos = tmp;
- 
-@@ -186,26 +166,63 @@ int ring_buffer__add(struct ring_buffer *rb, int map_fd,
- 	 * data size to allow simple reading of samples that wrap around the
- 	 * end of a ring buffer. See kernel implementation for details.
- 	 */
--	mmap_sz = rb->page_size + 2 * (__u64)info.max_entries;
-+	mmap_sz = r->page_size + 2 * (__u64)info.max_entries;
- 	if (mmap_sz != (__u64)(size_t)mmap_sz) {
--		err = -E2BIG;
- 		pr_warn("ringbuf: ring buffer size (%u) is too big\n", info.max_entries);
--		goto err_out;
-+		return -E2BIG;
- 	}
--	tmp = mmap(NULL, (size_t)mmap_sz, PROT_READ, MAP_SHARED, map_fd, rb->page_size);
-+	tmp = mmap(NULL, (size_t)mmap_sz, PROT_READ, MAP_SHARED, map_fd, r->page_size);
- 	if (tmp == MAP_FAILED) {
- 		err = -errno;
- 		pr_warn("ringbuf: failed to mmap data pages for map fd=%d: %s\n",
- 			map_fd, errstr(err));
--		goto err_out;
-+		return err;
- 	}
- 	r->producer_pos = tmp;
--	r->data = tmp + rb->page_size;
-+	r->data = tmp + r->page_size;
- 	if (r->overwrite)
- 		r->overwrite_pos = ringbuf_overwrite_pos(r);
- 	r->next_pos = smp_load_acquire(r->consumer_pos);
- 	r->prod_pos = r->next_pos;
- 
-+	return 0;
-+}
-+
-+/* Add extra RINGBUF maps to this ring buffer manager */
-+int ring_buffer__add(struct ring_buffer *rb, int map_fd,
-+		     ring_buffer_sample_fn sample_cb, void *ctx)
-+{
-+	struct epoll_event *e;
-+	struct ring *r;
-+	void *tmp;
-+	int err;
-+
-+	r = calloc(1, sizeof(*r));
-+	if (!r)
-+		return libbpf_err(-ENOMEM);
-+
-+	r->page_size = rb->page_size;
-+	r->sample_cb = sample_cb;
-+	r->ctx = ctx;
-+
-+	err = ringbuf_map_ring(r, map_fd);
-+	if (err)
-+		goto err_out;
-+
-+	tmp = libbpf_reallocarray(rb->rings, rb->ring_cnt + 1, sizeof(*rb->rings));
-+	if (!tmp) {
-+		err = -ENOMEM;
-+		goto err_out;
-+	}
-+	rb->rings = tmp;
-+
-+	tmp = libbpf_reallocarray(rb->events, rb->ring_cnt + 1, sizeof(*rb->events));
-+	if (!tmp) {
-+		err = -ENOMEM;
-+		goto err_out;
-+	}
-+	rb->events = tmp;
-+
- 	e = &rb->events[rb->ring_cnt];
- 	memset(e, 0, sizeof(*e));
- 
-@@ -218,11 +235,12 @@ int ring_buffer__add(struct ring_buffer *rb, int map_fd,
- 		goto err_out;
- 	}
- 
-+	rb->rings[rb->ring_cnt] = r;
- 	rb->ring_cnt++;
- 	return 0;
- 
- err_out:
--	ringbuf_free_ring(rb, r);
-+	ringbuf_free_ring(r);
+ struct ring_buffer {
+@@ -244,6 +246,44 @@ int ring_buffer__add(struct ring_buffer *rb, int map_fd,
  	return libbpf_err(err);
  }
  
-@@ -234,7 +252,7 @@ void ring_buffer__free(struct ring_buffer *rb)
- 		return;
- 
- 	for (i = 0; i < rb->ring_cnt; ++i)
--		ringbuf_free_ring(rb, rb->rings[i]);
-+		ringbuf_free_ring(rb->rings[i]);
- 	if (rb->epoll_fd >= 0)
- 		close(rb->epoll_fd);
- 
++struct ring *ring__new(int map_fd, const struct ring_opts *opts)
++{
++	struct ring *r;
++	int err;
++
++	if (!OPTS_VALID(opts, ring_opts))
++		return errno = EINVAL, NULL;
++
++	r = calloc(1, sizeof(*r));
++	if (!r)
++		return errno = ENOMEM, NULL;
++
++	r->page_size = getpagesize();
++	r->standalone = true;
++
++	err = ringbuf_map_ring(r, map_fd);
++	if (err) {
++		ringbuf_free_ring(r);
++		return errno = -err, NULL;
++	}
++
++	return r;
++}
++
++void ring__free(struct ring *r)
++{
++	if (!r)
++		return;
++
++	if (!r->standalone) {
++		pr_warn("ringbuf: ring__free() called for a ring owned by ring_buffer, map fd=%d\n",
++			r->map_fd);
++		return;
++	}
++
++	ringbuf_free_ring(r);
++}
++
+ void ring_buffer__free(struct ring_buffer *rb)
+ {
+ 	int i;
 -- 
 2.53.1-Meta
 
