@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330790;
-	b=DJCDGFrRwt0kRbbWCynNaK3YnjdBpzVZyqDczzxm2t8IpX2w2K8lqYt/uPMi3uxevTAt
-	 ZqMXyPFQeVluIRRocjTRs/baZZxTI+9rUYv+e/6/aAZyIHNHDj7nWwwTw2/VN2QoBS1q0
-	 m78lZ7DU+4YCIR7F5zSOTYFhY64jwleFiBZQF1XE5DenofMxFt/NvAQnbWvqRpyPLAWo9
-	 uPYm+AAPWsoO32VRZLNXj+7o3HOFiuPCprX9LPaBY6qG2PnJs8DnzsXas9a/Jqt6QXy63
-	 L+WMHU/2KjyoMEnkIIf6C5irxpCHGX69rZqV9sAusiRU7hgATxsl1yies/gvhLzajEQ==
+	t=1797332702;
+	b=04Wk6YRk/YsNvLeRDEePNRwHd0R3bXRf0/EjJMXPoh/vFH3ytp6KN/ps2q73vohQ8Yqc
+	 C2yn7GKDbrprqB0+KPc1UgNGbHw/2ezGh/nIg4cwaNSS+GabVXLdP2olsrBvDpp5tdEo8
+	 DvOk0xrw+mw2pO7hXTi1seBaWblugV1g3E14Bt52hiOlYH1iuyFLAFw6cuCmHarmTYw3l
+	 pItRDjDnT03wW01yYUXvOp9Cze94sqkzUUA77GZeY6DXzN2+NOaxhsdL3GvUO7rIN5CK9
+	 JNi8KGhBw0lJ+GHPL+CZ9TeLf+5Z/vuWqBvcjJ9Xs718pfo7T0mpnhH4r1PXQ6XRKCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330790;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=v7HMH3Tzb7N96jOUNMwZvYqiBj8EzYUtAYLPrIotlF8=;
-	b=a0aHpY7Rxj+DKC/uPV6Lk2o7aWOq+esMTfoYhvb8eUcLlOapzIqYxCM6Dz0KvAT+47NE
-	 ovvxvP5doochsy85IYsLObPq23Y7EbG47Pnj7+zxXSJ2ZlwNNgb3qlF306EQ6AxJUxzIs
-	 MbqkOBiax5lLTeazpZOxxPaF85OqiT6SN0tmXfsHJa17W3qCVXky3KhYmjYnlMT33C7dm
-	 TumZSn70pTIh1IfG0nj3n/nENzj1BAdF/1hQILarPbrnw9xWUyjGeisfwSn3vLwrGgTf9
-	 fw2Zcaz8fzIxprW6e7oZA5OEoWXGmHl6yS4KJ+YcucQAvkFRsunyubT3gDfT0Ni6lSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332702;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=M3X3h4Dm0cTDJuQYn4cMA3Mz2AReBPcl58y97hma72w=;
+	b=ETIViodNOBRuN3VM0BNx/oKWjnqvBW8Tpvc1mFfUjQmuaZvjB+onIPvEp+Ijk18TzWTV
+	 A380yGSnkJ5bLk9ywwhTR7kBuwYMpifEnrKyiGD/YdsH7GwVb7AIFXkhh12727M3ShvOS
+	 cyqHcCqZDB5LY/5scqR1I5/WMzS/YzUUu5j3fO0DwH98zP3AjWd5BpHOuJEspRP0rSfPs
+	 dwpsc8AIVqY55kGZgsScsaF28OJjYhOMsDvsEyOLS8yAr0xiNb8KRsizq7ywu+6Y1H1Rs
+	 1CV5dNVI1UMO26MJ1AjgwgiFoWXKD7bbyJQ+u5aU4L1o/0qCvghzmjxIlvFz7QsnzYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5U8lVgr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YevAFfqY;
+	arc=none smtp.remote-ip=74.125.229.136
+Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13426606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 10:33:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FD4606A327
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 11:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FD4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5U8lVgr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B6D31F00936;
-	Tue, 15 Dec 2026 10:33:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797330789;
-	bh=v7HMH3Tzb7N96jOUNMwZvYqiBj8EzYUtAYLPrIotlF8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=M5U8lVgrjLSU7U3mAmx8HlS2ihPy3vqVOfL2eXuA4DHcqoPDKeoAOg0lswTTZDQFh
-	 kEhkqGOG88xXgL094JXyGD+cB3skSJBKwI52cqgHytlLIfL3KjyXYDkcIA9K6yeLpU
-	 JeamEoiy4MaYMn89JlDPNSibcqTxDr5yAH2o2/CSYUcxy2xrX1443keLxa7pzYnmFW
-	 VQVtMVGg2i1avK0lPU5U+BtfIgGZITUnfwgPXxo/bvvWEsem8uGc9RDabjasJrRDQx
-	 hMjtFE0e4cgBeRNNocR9eWfRstJpjRqpHuItgAAJK30MHiqFzqUhfmR2HBEIy4Ktap
-	 offTC6vEd8lBA==
-Message-ID: <sashiko-outbox-270386@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 4/4] bpftool: Show struct_ops attached to a
- cgroup
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiayuan Chen" <jiayuan.chen@linux.dev>, bpf@vger.kernel.org
-In-Reply-To: <20261215101923.12874-5-jiayuan.chen@linux.dev>
-References: <20261215101923.12874-1-jiayuan.chen@linux.dev>
- <20261215101923.12874-5-jiayuan.chen@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YevAFfqY
+Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so136575c88.1
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 03:05:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797332701; x=1797937501; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=M3X3h4Dm0cTDJuQYn4cMA3Mz2AReBPcl58y97hma72w=;
+        b=YevAFfqYNLEBjOcK4YvydpvkuoYh50DaroVZIT4VcMsdHVVilI/PhpZA2d+QozSb1l
+         nvRwvuInrDBIiFn73DC2tWUU9Y63Ty0cCpDkKWjVxT6ElIAKaR+VQQs9J32bAOgUV3a4
+         ZOEJLX1BTQjbMtvvNkJ6urPuOaAdEK4z3Ch2k6DA8DVn1TQt4DHNIj38VpY3ggPB7xVd
+         rONTWJalWohz+3t/zLH7zHynNt9TuyN2JKGhEwZyan+zpt3YBxHrFqxn6euVOJYkG0Qx
+         GThHorOK1IEWW+cz+GZEx6vrf+BFPFeyAeBEBjTpK1nAuVVvS0qv66jmFIgHOIjuw7dS
+         pvqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797332701; x=1797937501;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=M3X3h4Dm0cTDJuQYn4cMA3Mz2AReBPcl58y97hma72w=;
+        b=AItsUTI0pEpzUrwZnbzt8qA/fBPke4UsOgSc9EOOedUN38nqJLuxQ15BebScSN67TW
+         lmm9mDPZjIY4eQ6YaVXvINNcWyNIGfxzNB/MpBcGRcR60e4D45GFbkE5Sxclzwd3l/qU
+         7U8oIk0XPOWGMvqINXcprMR0M7aKVihLVfxotVQw7jZjRHrRhyt2S06XmVTbLgfeTxzO
+         7YHfTdqDiFgycrR89l0C5mdHkfFsJ9CyZP6dr8igyRvXTkSjHNZSU6M7efq5K4tl3Cnx
+         wXYMMeJydCLN8nsgf+3p1x924eWCYCtW6OvbWsx2HZlOJS7P1vhsM5i/2cDcc8xMo+HR
+         nPpA==
+X-Forwarded-Encrypted: i=1; AL+hErGpzMSSPCS9m7O1SKClbG+K8GnUP2x/EG6cvZRNT5c47cdgu+bxWWO23O28L9ZE5YREtt8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHb65AezN+YtXVMafcrkDBqmGCSFciy9M3tufa4k+RbURQZooQA
+	Fr6NiQNg4MEvVoLmvtmYPoto30MpqVJ5A516wIVJQ+TfGDKqaIOucsZ3
+X-Gm-Gg: AZFdTZcMvwipvXZrRJv+7vnE/z5iF/lirl9e4ZfVvNHOqJP/Lj62sl+LRVymtIFAnHJ
+	KDSqiaQmNQb6r14AjTUBmget/Zhytf871mqc3caAN1f82MoOls7HwtGpxoMHfmi0gN+GUN3AG/H
+	AtbeiUNEQUrR2gDEe+ulfiQ24eLp1UtZ/FrGqJ2nwvX3ZOtdufVBbG/bINQ64M5uYZrYID9DSQi
+	peMA3TzU/NtuOHaipmYJe5BRaRUOhrZa/Ae/fcT1gDq305MKsiDOVHIPhHNBLC5fqZ4nLlzqqQA
+	kFcYgaLRbqZeaYfGgokCqsXKV1wEiiyfGEDoJn7KZFQrYycsTYLZhJbfwwqLZ8lqpgImkTpVipT
+	oSvgap+PL4CGxR8xA4f41ksNNmkUMgLETcxHhRG1oy4TdECwITZ98TSQq60X1mFf66Ef9DZZRnh
+	alql01zwKJdRc3x5n/U6j5/yNJ42W/hzfOaiZ1KDjMloKTjk18qWyQourWf3mNqFSVcy4UcFoeP
+	pnRlr3+Q/2OAn5XNEm8TFkVHEiJ8OMl0HGgCxSGFUD9CiNhA5Hd4I095ZitHOeBDH9afwpIduIq
+	YL7jsSQ7yIwHuz3hu6tESFzhoWarKO8VvlfsZ3EH34gUATCM6xTkTMSVxOYacy3kjH1u1b+Cn4M
+	L1s8/bc9wTA==
+X-Received: by 2002:a05:7023:a4c:b0:1b6:2693:9d1d with SMTP id a92af1059eb24-1b62693a184mr6752523c88.29.1797332701361;
+        Tue, 15 Dec 2026 03:05:01 -0800 (PST)
+Received: from [127.0.1.1] ([108.181.4.107])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm3394741c88.2.2026.12.15.03.04.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 03:05:00 -0800 (PST)
+From: Zixin Wang <w1355457260@gmail.com>
+Subject: [RFC PATCH 0/3] io_uring/net: expose sockaddr filter context for
+ SENDMSG and BIND
+Date: Tue, 15 Dec 2026 03:03:55 -0800
+Message-Id: <20261215-b4-io-uring-sendmsg-bind-v1-0-cfc3b2e4a8c2@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,127 +93,71 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:33:09 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6Xs2YUkRAVvUhCPUryJB5Ns4gqmk
+ m1FKP13Uz3Oe8xMIFSYBHbNBIXeLNznCnrVgL/fciLkUBmMMhtttEVnkXscC+eEQjk8JaHjHFC
+ Z6KNdq61zBFV/FYr8+aUv0B3aZTvtz+0Rrv9XRvcgPyx1mOcv65SAW4oAAAA=
+X-Change-ID: 20261214-b4-io-uring-sendmsg-bind-02fcf4507bbe
+To: io-uring@vger.kernel.org
+Cc: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>, 
+ linux-api@vger.kernel.org, Christian Brauner <brauner@kernel.org>, 
+ bpf@vger.kernel.org, Shouvik Kar <auxcorelabs@gmail.com>
+X-Mailer: b4 0.15.2
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] bpftool: missing validation and OOB read in
-  struct_ops_type_name()
-- [Low] bpftool: show_struct_ops() silently drops output on ENOSPC or
-  query error
---
+Hi,
 
-commit d58f0a44c7c30ac2a9753aa671bb6cf93f81c604
-Author: Jiayuan Chen <jiayuan.chen@linux.dev>
+This is an RFC. The cBPF admission filters currently expose a sockaddr
+context for CONNECT and open_how for OPENAT/OPENAT2, plus socket
+creation fields for SOCKET. Two opcodes that carry a sockaddr are still
+invisible to filters: SENDMSG/SENDMSG_ZC can pass a destination via
+msg_name, and BIND passes the local address.
 
-bpftool: Show struct_ops attached to a cgroup
+That means a policy that constrains CONNECT destinations can be bypassed
+by using SENDMSG on an unconnected socket, and BIND cannot be filtered
+by local address at all. The RFC patches extend the existing filter
+context to those opcodes.
 
-This patch extends bpftool cgroup show and tree to query and display
-BPF_STRUCT_OPS maps attached to cgroups alongside regular cgroup BPF
-programs, in both plain and JSON output.
+Design points I'd like feedback on:
 
-> diff --git a/tools/bpf/bpftool/cgroup.c b/tools/bpf/bpftool/cgroup.c
-> index fee1a260f6d1a..1f571fa597111 100644
-> --- a/tools/bpf/bpftool/cgroup.c
-> +++ b/tools/bpf/bpftool/cgroup.c
+1. Reuse the CONNECT sockaddr layout via a shared
+   struct io_uring_bpf_sockaddr and add sendmsg/bind union members. The
+   layout and size of struct io_uring_bpf_ctx are unchanged. Is this
+   UAPI shape acceptable?
+2. SENDMSG with no msg_name leaves the context zeroed, since the
+   destination is the socket's already connected peer and is not part of
+   the request. Is that the behavior you'd expect from a filter?
+3. Should BIND be part of this series, or kept separate?
+4. Longer term, is extending per-opcode context the right direction, or
+   would you prefer a different model for opcodes whose arguments cannot
+   be safely or sufficiently exposed (e.g., paths, uring_cmd)?
 
-[ ... ]
+Known limitation: like CONNECT today, non-INET families are family-only;
+AF_UNIX paths and similar data are not exposed.
 
-> @@ -284,6 +286,87 @@ static int count_attached_bpf_progs(int cgroup_fd, e=
-num bpf_attach_type type)
->  	return prog_cnt;
->  }
-> =20
-> +static const char *struct_ops_type_name(const struct bpf_map_info *info)
-> +{
-> +	__u32 id =3D info->btf_vmlinux_value_type_id;
-> +	const struct btf_type *t;
-> +
-> +	if (!btf_vmlinux || id >=3D btf__type_cnt(btf_vmlinux))
-> +		return "<unknown>";
-> +
-> +	t =3D btf__type_by_id(btf_vmlinux, id);
-> +	return btf__name_by_offset(btf_vmlinux, t->name_off) +
-> +	       strlen(STRUCT_OPS_VALUE_PREFIX);
-> +}
-> +
-> +static int show_struct_ops_map(__u32 id, __u32 attach_flags, int level)
-> +{
-> +	const char *attach_type_str =3D libbpf_bpf_attach_type_str(BPF_STRUCT_O=
-PS);
-> +	struct bpf_map_info info =3D {};
-> +	__u32 info_len =3D sizeof(info);
-> +	char attach_flags_str[64];
-> +	int map_fd;
-> +
-> +	map_fd =3D bpf_map_get_fd_by_id(id);
-> +	if (map_fd < 0)
-> +		return -1;
-> +
-> +	if (bpf_map_get_info_by_fd(map_fd, &info, &info_len)) {
-> +		close(map_fd);
-> +		return -1;
-> +	}
-> +	close(map_fd);
+The patches are RFC/POC and not intended for merge as-is. I have
+liburing tests prototyped (SENDMSG destination allowed/denied, no
+msg_name, SENDMSG_ZC denial, BIND explicit port vs port 0) that ran
+against a patched 7.4-rc5 kernel in QEMU. I will post them with the
+formal series once the direction is agreed.
 
-[Severity: Low]
-Can struct_ops_type_name() read out of bounds in the BTF string table or
-dereference NULL + 15?
+Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+---
+Zixin Wang (3):
+      io_uring/net: add shared sockaddr filter context
+      io_uring/net: allow filtering on SENDMSG destination
+      io_uring/net: allow filtering on BIND address
 
-show_struct_ops_map() does not check info.type =3D=3D BPF_MAP_TYPE_STRUCT_O=
-PS,
-so a reused map ID from a non-struct_ops map passes id =3D=3D 0 here.
-btf__type_by_id(btf_vmlinux, 0) returns &btf_void (name_off =3D=3D 0), so
-adding strlen(STRUCT_OPS_VALUE_PREFIX) skips past the NUL terminator.
+ include/uapi/linux/io_uring/bpf_filter.h | 41 +++++++++++++--------
+ io_uring/net.c                           | 61 +++++++++++++++++++++++---------
+ io_uring/net.h                           | 12 +++++++
+ io_uring/opdef.c                         |  6 ++++
+ 4 files changed, 90 insertions(+), 30 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261214-b4-io-uring-sendmsg-bind-02fcf4507bbe
 
-struct_ops_type_name() also omits a NULL check on btf__name_by_offset(),
-does not check info->btf_vmlinux_id against btf_vmlinux_id, and does not
-verify the bpf_struct_ops_ prefix before advancing the pointer.
+Best regards,
+--  
+Zixin Wang <w1355457260@gmail.com>
 
-Checking info.type, rejecting id =3D=3D 0, verifying btf_vmlinux_id, and
-checking name with strncmp() before stripping the prefix would prevent
-these issues.
-
-[ ... ]
-
-> +/* Without a type_id the kernel returns the maps of all struct_ops types=
-. */
-> +static void show_struct_ops(int cgroup_fd, int level)
-> +{
-> +	LIBBPF_OPTS(bpf_prog_query_opts, p);
-> +	__u32 attach_flags[1024] =3D {0};
-> +	__u32 map_ids[1024] =3D {0};
-> +	int saved_errno =3D errno;
-> +	__u32 iter;
-> +
-> +	p.query_flags =3D query_flags;
-> +	p.prog_cnt =3D ARRAY_SIZE(map_ids);
-> +	p.prog_ids =3D map_ids;
-> +	if (!(query_flags & BPF_F_QUERY_EFFECTIVE))
-> +		p.prog_attach_flags =3D attach_flags;
-> +
-> +	if (!bpf_prog_query_opts(cgroup_fd, BPF_STRUCT_OPS, &p)) {
-> +		for (iter =3D 0; iter < p.prog_cnt; iter++)
-> +			show_struct_ops_map(map_ids[iter], attach_flags[iter],
-> +					    level);
-> +	}
-> +
-> +	errno =3D saved_errno;
-> +}
-
-[Severity: Low]
-Will show_struct_ops() silently drop all struct_ops output if
-bpf_prog_query_opts() returns -ENOSPC or another error?
-
-compute_effective_progs() in kernel/bpf/cgroup.c aggregates up to
-BPF_CGROUP_MAX_PROGS (64) maps per cgroup across the ancestor chain, so
-__cgroup_bpf_query() returns -ENOSPC when more than 1024 maps match and
-writes the needed count to p.prog_cnt.
-
-Because show_struct_ops() only iterates when bpf_prog_query_opts() returns
-0 and restores errno without reporting an error or retrying with a larger
-buffer, bpftool prints no struct_ops maps and still exits 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215101923.1287=
-4-1-jiayuan.chen@linux.dev?part=3D4
