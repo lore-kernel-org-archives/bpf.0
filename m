@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358911;
-	b=xM6xMGGEhVL1yraDOzrGddyq+uqqfQFR2JGyXPPcTFtRWXTNnmcwZi4afuEPmm1TcKMc
-	 3ERQxqy4i4mwuh5OUgEeNQSZoSgkaNhgkWaJExacLNNeOp8FSwlqXaOfC/UgEfjDbKMuQ
-	 jjOjkTRrZ9AX0s4ifhCrCiYTMOBUgjP+Cmw+WkVkIbJPi2A76+ilRZ20VxKExd0PRt/T4
-	 s+iUMmQJUJBvVJ8TWfF7IIYcKLPcA4ams/LKLkvEjdh+kNuH5p2H27D5icoLfED7J+aoD
-	 vfczarTOATIujOYI6nUk11K7NHr7KXaADJRxiltQpWmibDv6Fu+IXsJpd/9vM/mUGiA==
+	t=1797361206;
+	b=2DAIORO0sNdIW4ZW28u07KPmDINmCqUW2/cuisVZDX/mR2V8/9MtLAYPLqvgeqtvVT8w
+	 UuMrv7vnHhoSPJUNguMzCi6LTTRX5KKe/aa2LJqhs6EzU4vMv/7esw+xCwymyU4PVXHG9
+	 +dn7b2DO2Waqg/Uhj5/kHXaUDlQVyt8cj7YoTKX7OaY9M8G0TC8GaxOvzkpyzYXhN6yGk
+	 MaLarvfjsJy4CpwgQDcGW1/mJj/ClCqWA64+3HFnzEGSV/KsHHztjnEoDAXF1G94FTxwl
+	 Zl5PUKk6JW1vZkK9oE51TbTxyUwKD65hQKoCD/jR9GcK4KSB9rZidR5QO3Os70scOzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358911;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Wf/tztQdIILlpV2abv+uEk+/RiocjtYMkstxf/Y5RlI=;
-	b=k+fuK44P9Cny+6caQ/djpMXVHu+nMuduViHOcYvRxL32nqAMSp5ZWE7pf3b33ECEori7
-	 tCF8twlHL5sjLLucLpx62W5pRaLKriIMAyTIneET+uk2DjhUeAPBE/ALXEtM8/Xik4j4m
-	 0tACzcdTOwtt0A5A+jCkGpk0wbOlqPmjsBOmD6Zn923EEetrhmtKb/R82y0qHFbJYNAZz
-	 rgU7qzswk7QpIwfX4ECn22a2BbRPpbC59DbdYJxPe/RS/Tujp041dyXER4JuGYieFmFiL
-	 H55LlgOW6S4j46/Qdomlq1R7gcxNurJo5o9g84jjEchP+TnStH8za214mx+Dm3ORMEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361206;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=u+Ou8kKY4goS2mQNY64Z8I6zG2KjYFX1Y00KbfTZfEY=;
+	b=akHLmjWmLuNENILSix7Ts1gsJ8jvJ9F58vuKlvFs3RV0GA5dZGVVXgrHOqhmQzoMcIhN
+	 pwWlvQHmG0ZefJDyDKcHJaSumIyNVqJxqjTVbvTCfaR62ss1wR23c3AZVifXJhsi9tzFF
+	 J9iE+hv5s3sT2LEhQXpGX2xLoz34XlbqYLx8HhVO3e5eYdYdwpBXKoJGJUudi5/SEaK59
+	 CjnzPC+n6yveeIX+8yRO+mQFRJKXL5snzvh8JiO8JWXPiDFvvn41nDU1opTy+pZdqz0Hp
+	 3AuKUKVWGsxu9ycg0aqdcryNh5vS77Dyz3TJQpSUwf9LaAVG+mjwJ7wb7xTHYu9NFcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+mKsiOw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGnzYq7K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52494606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 18:21:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926AD606A31D;
+	Tue, 15 Dec 2026 19:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+mKsiOw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFF101F00936;
-	Tue, 15 Dec 2026 18:21:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGnzYq7K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6654A1F01564;
+	Tue, 15 Dec 2026 19:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797358910;
-	bh=Wf/tztQdIILlpV2abv+uEk+/RiocjtYMkstxf/Y5RlI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I+mKsiOwv6LYSx+a6EUlaV7b+7KjOYj/9meaVcjiWb6smEjq1CZb0o2PUc+U9XzB3
-	 izzOI9E/crSxyXxJbNA8vOiet7CR4dOUHcZPUjPZ/kfYdd3fqIads7o67iAumCAJ9g
-	 krJMyCfQ4B200Yw+Xtc02seciLSKv+XPEr8GxxZKDciD/Bz7/hyR2GvOy4ok/X0aNo
-	 iui11MrzmDVpHl9WssBDiP5IzE1G3hY7V8h579dQR3Fc6VMtRwJqo5ICIb6L/qRUEX
-	 f1Irgvpg+xxJr3PEOjBKnhT/paZhXvOOUF7GHtu3V2NOeUKEEn55swRlnns21HAdAj
-	 PNRXPgBuC/Tvw==
-Message-ID: <sashiko-outbox-271224@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.18 2/2] bpf: Mark pending zero extension of arena ptrs
- before pruning a state
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tamir Duberstein" <tamird@kernel.org>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261215-bpf-zext-6-18-v1-2-d32a88172720@kernel.org>
-References: <20261215-bpf-zext-6-18-v1-0-d32a88172720@kernel.org>
- <20261215-bpf-zext-6-18-v1-2-d32a88172720@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797361206;
+	bh=u+Ou8kKY4goS2mQNY64Z8I6zG2KjYFX1Y00KbfTZfEY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=UGnzYq7KaL5xCvZtOWhFer9A6ptCcsqZNUe/asjQCnahUqEa71Bq6Z/5twsaclGY0
+	 PLvE++vpTiJ9wM8BBscoZlzxZ2yaOrDjIhasHPXFEeXl2p9yKz2JXVzhI+HWen557h
+	 O6o5dpJe2OHNd1IIT6BYsT3c4QnkG8ake849SKnfee8MegiaQWVim6Y+yZh8z5aqWX
+	 k2QE9PGC10uUZv5XpS8dIK0ogiuvGfiMZYUBD9OI9S8ZY7PRmAz7RYT9p9IsoiWjfl
+	 c8DMxiapx+CRUGhOoo/r/WJIm+/IUfwK7ByKR6D1onuofGavkGqRVMvtjkxqZC1mH1
+	 lyNKwkSV5TMSw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A79392ED15;
+	Tue, 15 Dec 2026 19:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,80 +53,50 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:21:50 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf 0/2] bpf: Reject a pointer as the offset register of
+ BPF_LD_IND
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179736120489.607535.11089707053517981048.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 19:00:04 +0000
+References: <20261215112147.1966114-1-luis.gerhorst@fau.de>
+In-Reply-To: <20261215112147.1966114-1-luis.gerhorst@fau.de>
+To: Luis Gerhorst <luis.gerhorst@fau.de>
+Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, shuah@kernel.org,
+ john.fastabend@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, davem@davemloft.net, bpf@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] bpf: bpf_mark_live_subregs_zext() skips 32-bit BTF/MEM pointer
-  loads
-- [Low] bpf: commit message misstates riscv64 and s390 cast_kern zext
-  behavior
---
+Hello:
 
-commit f2e3da56d19a8f8506eaeaebd3a6b7162f901f82
-Author: Daniel Borkmann <daniel@iogearbox.net>
+This series was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-bpf: Mark pending zero extension of arena ptrs before pruning a state
+On Tue, 15 Dec 2026 12:21:45 +0100 you wrote:
+> check_ld_abs() lets a program without allow_ptr_leaks use a pointer as
+> the source register of BPF_LD | BPF_IND. A socket filter then observes
+> on its own socket whether the load at (int)(src + imm) succeeds, which
+> reveals the low 32 bits of a kernel address. This needs CAP_BPF, or no
+> capability if kernel.unprivileged_bpf_disabled is 0.
+> 
+> Patch 1 rejects such a program with -EACCES, as the other pointer leak
+> checks do. Patch 2 adds a selftest, its unprivileged variant fails
+> without patch 1.
+> 
+> [...]
 
-This commit extends bpf_mark_live_subregs_zext() to also mark pending
-sub-register zero extensions for live PTR_TO_ARENA registers before
-pruning a verifier state.
+Here is the summary with links:
+  - [bpf,1/2] bpf: Reject a pointer as the offset register of BPF_LD_IND
+    https://git.kernel.org/bpf/bpf-next/c/fbcf1d1eb51f
+  - [bpf,2/2] selftests/bpf: Test a pointer as the offset register of BPF_LD_IND
+    https://git.kernel.org/bpf/bpf-next/c/1ab2b4b0c533
 
-> On x86-64 and riscv64 that upper half is cleared regardless of the mark:
-> x86-64 zero extends natively, and the riscv64 JIT emits its own zextw for
-> the cast. On a pure bpf_jit_needs_zext() architecture such as s390 the
-> cast_kern emits nothing and relies solely on the mark driven BPF_ZEXT_REG.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[Severity: Low]
-Is this description of riscv64 and s390 cast_kern zero extension inverted?
 
-do_misc_fixups() rewrites cast_kern into a plain 32-bit move (BPF_ALU |
-BPF_MOV | BPF_X with off =3D 0) before JIT compilation.  On riscv64,
-bpf_jit_emit_insn() skips emit_zextw() when aux->verifier_zext is true, so
-riscv64 relies on mark-driven BPF_ZEXT_REG for cast_kern.
-
-On s390, bpf_jit_insn() unconditionally emits llgfr for BPF_ALU | BPF_MOV |
-BPF_X, always zero-extending the cast.  The PTR_TO_ARENA path on s390 that
-relies on mark-driven BPF_ZEXT_REG is 32-bit ALU arithmetic recorded in
-adjust_reg_min_max_vals().
-
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> index 99c012e60bf3f..e1b6c7ec46fbd 100644
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-
-[ ... ]
-
-> @@ -3860,7 +3863,8 @@ static void bpf_mark_live_subregs_zext(struct bpf_v=
-erifier_env *env,
->  		for (j =3D 0; j < BPF_REG_FP; j++) {
->  			if (!(live_regs & BIT(j)))
->  				continue;
-> -			if (func->regs[j].type !=3D SCALAR_VALUE)
-> +			if (func->regs[j].type !=3D SCALAR_VALUE &&
-> +			    func->regs[j].type !=3D PTR_TO_ARENA)
->  				continue;
->  			mark_insn_zext(env, &func->regs[j]);
->  		}
-
-[Severity: High]
-Can this allowlist still miss PTR_TO_BTF_ID and PTR_TO_MEM registers with a
-pending subreg_def on 32-bit architectures?
-
-On 32-bit kernels, loading a pointer field from BTF or a map uses a 32-bit
-BPF_LDX | BPF_MEM | BPF_W.  check_load_mem() records subreg_def via
-check_reg_arg(), and mark_btf_ld_reg() assigns PTR_TO_BTF_ID or PTR_TO_MEM
-without clearing subreg_def.  If is_state_visited() prunes the path before
-a 64-bit read, this check skips the register and leaves zext_dst false.
-
-On 32-bit JITs with verifier_zext enabled (such as x86-32 and arm32), the
-load then leaves stale upper 32 bits in the destination register.  A later
-64-bit NULL check on a NULL pointer sees a non-zero register and takes the
-non-NULL branch, causing a kernel NULL pointer dereference.
-
-Skipping only NOT_INIT instead of allowlisting register types would cover
-all pointer types with a pending subreg_def.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-bpf-zext-6=
--18-v1-0-d32a88172720@kernel.org?part=3D2
