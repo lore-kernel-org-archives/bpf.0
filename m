@@ -1,63 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298341;
-	b=VAeNg8hiTwEUxLBvleXUwvWIqlS4kBA+b7205FnVGIWURo28MtbGLRuF6ZXh0DPhca40
-	 1SL1y7UXh6BDaI667tXWIawAcWX9N5w5Y96ww/qJGVobXN27poiWSm8QagpHjYjr0oddg
-	 0UhYlns7JSYTxiRsbKVHWUBKUN7qQgnh3JPvrgIuEIwYE3J4QWeqyk09bVBvYYPTnNiHK
-	 HrnWNntW5NHrEjZiIQAPtvuJHRu/NPkSr5W1FieeqPeD/Lbp9nIIR2s9uGCE+GCp5SK/O
-	 n0ihnUdD5cZJjGwzqQcsebL8sDqJfTIIZ14KuAs/I0XMntkPHLScDNIi55gkDtovGuQ==
+	t=1797298859;
+	b=ArRR9HAmabDxgFg4dq/hPiPzrbmQ390fEiJLED9UmxajvvhHl7SeyW0ZUERemLfxf+G5
+	 dL4X+Opgk1BYheqPeNJebkX9QXZkwZZIAnJMl4Mtf+2GBi0KktDULfh+ko2XWOxahbzQD
+	 fq7N8CeZk71fZWLYgrz4+cwlYwXhoq3CChUS6CG/KxISUn8HWzIIzyQbst3DxwwuAGLPR
+	 5Sbe2le2v2OZ1EBs0NYM4OvF+wWycUmcVTcLqm7EU5ptDN1YD0UHU3rbPoBFM0R80YaKD
+	 5qZVAPEsCK3uLfclkdwbrlMa89KokbjJaBSK+3EnIyDfONhcSSurD1Ieu1pUsDuajaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298341;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xQrJ56MSyh6e+kGmQsdi52rcqlDgdWCWdB+o1hzvDcg=;
-	b=NHlsZt0VaaKdNqp/YYholDxuA+m9ZN9/UEKE1/RVdNLslGYL6OnucrI2yy8QYg0Yavqj
-	 ajVE/GpmE8H5x41mdsToEUp5i4LFNiGe3MDQAc+ZBrBAPb/HTJLyad1Ae84jPxNfPbnP+
-	 /uprK+NO7tdvtfIhbOpUZizfi26NRZNTtytRP/h0AwKMqHwhQ61tNayc+j5vwsO04QciD
-	 zOw6GCYP81ZiDgNNKklSRkfgrAUYCkvKMOK9z8gAbEK8IeCrpfbZXrd01xLmUAadmfTLz
-	 lRaUmO9Tng48nfLzXNPLtdGpal+X3s9v86LKQrV9F8ikBBZFytMpeC0JkdASTVBG1bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298859;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hSfIhUjriCAZQs65llhHrK49kDbpfCJqreH8AesSHYE=;
+	b=iQIKqz1Nf5Ke8ed0m2AN43eRnv4jrNK5XYETMMlNmjbO4uJ1oYWwNMPwc6jVY7FM2eN0
+	 paAuoskmqy039adrC4eqzGCMjNYGiiiPFDVSaw54cOH9GO+y0n6ccIZ3YeqHJTraMSJET
+	 gt3bLzTOP7t5okJAoRORfDjLj2UUUsgZIz4ISjk7lo7fsOrt7SoFmKQ0mSxxBQ3mGrUew
+	 9Hw5vUkZVrDXqhz7ptZBjJ9XCYzAOpx09XH0dXeuPDtFsmHLq78VKxR62Faxky82f/6q5
+	 ZDqCmZt/V0MUNZ2zprYkl1jzn1YONwhqU1KWUIV0L+tUMJTy8/w7IL3+qywMOWkCqgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLYrGv9i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DSIPTaNg;
+	arc=none smtp.remote-ip=95.215.58.131
+Received: from mta1.migadu.com (out-131.mta1.migadu.com [95.215.58.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D92606A31D;
-	Tue, 15 Dec 2026 01:32:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012E0606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 01:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 012E0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLYrGv9i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6F3A1F00936;
-	Tue, 15 Dec 2026 01:32:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298340;
-	bh=xQrJ56MSyh6e+kGmQsdi52rcqlDgdWCWdB+o1hzvDcg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CLYrGv9i0qq1lOE/iWQvi1KZnl7xOMGn88LdOEinsWYsJfXbC4HU+qmZK1s0XEEca
-	 eX19SAkvSF800icj9bEirzQnx1HP/Tr+EWehjTkUYcv8JqmECBSPxPpvN0RcDE6raG
-	 qA65pJ0xXigM2c4JpxOGSq9uqb10i2c0LSRt9/hHxcfgPa2gzURfzG6cm6IsTuyJTL
-	 DgxhAQgIp61/yjl13KppQ1UXlQBJkeykcyS/llxzhvwg6qrRxqI9U1IhtJxUvia0p4
-	 UboR3+cDBRRSvEgLakPlRHhfePtT/hynhoMUcYDms6NwRGtioU4gZPn8jw4qbJfBxr
-	 Awo+wbfef1mbw==
-Subject: Re: [PATCH net-next v3] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
- mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
- joe@dama.to, acassen@corp.free.fr, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 01:32:19 +0000
-Message-ID: <179729833935.3136.17273923081272219553@kernel.org>
-In-Reply-To: <20261211103028.119482-1-antonio@mandelbit.com>
-References: <20261211103028.119482-1-antonio@mandelbit.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DSIPTaNg
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zyFaK8xohfdV+7nJD78jeCfdq/EPYjNPuUvky1OdlQ8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797298856; v=1; x=1797903656;
+ b=DSIPTaNgU77qNVmSDtWMU1ILlaLObhFVh4V3elZBeT9F9OjABlGUdc69ihm7Tm3b57lSAuqo
+ a4GRK3FQWn5IHSzyT2LtLBWb+sFPlxDi5QBZ8yhRQPeVTjWjXR3IQ+hDs2ou5ndckjnLhwamI4F
+ MjYn7GYWjOuQZFaKfsm2CSrY=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 9752e7cafd87f074;
+	Tue, 15 Dec 2026 01:40:55 +0000
+X-Mizu-Trace-ID: 9752e7cafd87f074
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 09:40:37 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Ilya Maximets <i.maximets@ovn.org>,
+	Jiri Benc <jbenc@redhat.com>, Edward Cree <ecree@solarflare.com>,
+	Edward Cree <ecree.xilinx@gmail.com>,
+	Jesse Gross <jesse@kernel.org>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	David Lebrun <david.lebrun@uclouvain.be>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Nick Hudson <nhudson@akamai.com>,
+	Max Tottenham <mtottenh@akamai.com>,
+	Anna Glasgall <aglasgal@akamai.com>,
+	Mathieu Xhonneux <m.xhonneux@gmail.com>, netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v3 1/5] skbuff: add skb_clear_encap()
+Message-ID: <ayCalWkagOazLLe9@fedora>
+References: <cover.1797260836.git.kyuwoncho18@gmail.com>
+ <ff5d1c5c2cde5e1296dbdf2afeb02c4bc127b284.1797260836.git.kyuwoncho18@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,163 +92,54 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ff5d1c5c2cde5e1296dbdf2afeb02c4bc127b284.1797260836.git.kyuwoncho18@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] In mlx5e_mpwrq_linear_prefetch()
-  (drivers/net/ethernet/mellanox/mlx5/core/en_rx.c), net_prefetch(va +…
-- [Low] The commit message lists only gains.
-- [Low] The new helper mlx5e_mpwrq_linear_prefetch() downcasts a
-  netmem_ref in driver code with…
-
---
-
-net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
-
-This adds mlx5e_mpwrq_linear_prefetch(), called from
-mlx5e_skb_from_cqe_mpwrq_linear(). It works on the stride
-MLX5E_RX_PREFETCH_DIST (4) strides ahead in the linear striding RQ path,
-and prefetches that packet's headers, its page and its expected
-skb_shared_info line. The goal is to hide DRAM misses on systems without
-cache injection.
-
-> AMD Ryzen 9 9950X, ConnectX-5 Ex, one RX queue on a dedicated CPU,
-> MTU 1500, mean of 3 runs:
-
-[ ... ]
-
->   XDP_DROP reading the packet,
->     NAPI CPU cycles/packet             409          280   -32%
->   XDP_TX, NAPI CPU cycles/packet       829          554   -33%
-
-[Severity: Low]
-This isn't a bug, but could the commit message also list the known
-trade-offs? Right now they are only in the notes after the --- line, and
-git am drops those notes:
-
-- Dragos measured a 6% / 10% regression on ConnectX-8 for XDP_DROP
-  programs that don't touch the packet.
-- The prefetches are issued before the stride ahead is synced for the CPU.
-  At low rates, when the device hasn't written that stride yet, they are
-  wasted.
-- The first MLX5E_RX_PREFETCH_DIST strides of each WQE get no prefetch.
-- Clang x86 builds see no benefit unless Martin Ankerl's separate
-  prefetch() fix is applied.
-
-Someone bisecting a drop-only XDP regression, or a missing gain on a
-clang-built kernel, won't find any of this in git history. A code comment
-on the prefetch-before-sync ordering might also help.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> index 3f6b11da486b2..1b5118d152185 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> @@ -2099,6 +2099,36 @@ mlx5e_skb_from_cqe_mpwrq_nonlinear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *w
->  	return skb;
+Hi Kyuwon,
+On Tue, Dec 15, 2026 at 01:12:58AM +0900, Kyuwon Cho wrote:
+> Several paths clear skb->encapsulation when an outer header stops
+> owning the inner-header record.  Clearing only that bit leaves the
+> protocol union and encapsulation checksum state behind.  In particular,
+> MPLS uses inner_protocol without checking skb->encapsulation.
+> 
+> Add skb_clear_encap() to invalidate the state as one operation.  Clear
+> inner_protocol, which also clears the overlaid inner_ipproto, reset its
+> type discriminator, and clear encap_hdr_csum with the encapsulation bit.
+> Use the helper when skb carving invalidates all header records.
+> 
+> Leave the inner header offsets untouched in the helper.  A decapsulation
+> can expose a remaining nested encapsulation whose GRO metadata is still
+> valid, as with the Geneve GRO hint.  Those offsets cannot be reconstructed
+> generically.  The cleared protocol and encapsulation fields keep them
+> inactive; callers such as skb carving that destroy the referenced bytes
+> must continue to zero the offsets themselves.
+> 
+> Suggested-by: Ilya Maximets <i.maximets@ovn.org>
+> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+> ---
+>  include/linux/skbuff.h | 8 ++++++++
+>  net/core/skbuff.c      | 3 +--
+>  2 files changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+> index cf6a8e64b403..c5c7e5e8cb71 100644
+> --- a/include/linux/skbuff.h
+> +++ b/include/linux/skbuff.h
+> @@ -2985,6 +2985,14 @@ static inline void skb_reset_inner_headers(struct sk_buff *skb)
+>  	skb->inner_transport_header = skb->transport_header;
 >  }
 >  
-> +#define MLX5E_RX_PREFETCH_DIST	4
-> +
-> +/* A packet that fits the MTU takes one stride of a linear MPWQE, and the
-> + * device fills the strides in order: prefetch the packet
-> + * MLX5E_RX_PREFETCH_DIST strides ahead, and the line its skb_shared_info
-> + * will use if it has the length of the current one, as in a bulk flow.
-> + */
-> +static void mlx5e_mpwrq_linear_prefetch(struct mlx5e_rq *rq,
-> +					struct mlx5e_mpw_info *wi,
-> +					u32 head_offset, u32 page_idx,
-> +					u16 cqe_bcnt)
+> +static inline void skb_clear_encap(struct sk_buff *skb)
 > +{
-> +	struct mlx5e_frag_page *frag_page;
-> +	void *va;
-> +
-> +	head_offset += MLX5E_RX_PREFETCH_DIST << rq->mpwqe.log_stride_sz;
-> +	page_idx += head_offset >> rq->mpwqe.page_shift;
-> +	if (page_idx >= rq->mpwqe.pages_per_wqe)
-> +		return;
-> +
-> +	head_offset &= (1 << rq->mpwqe.page_shift) - 1;
-> +	frag_page = &wi->alloc_units.frag_pages[page_idx];
-> +	va = netmem_address(frag_page->netmem) + head_offset;
-> +	prefetch(netmem_to_page(frag_page->netmem));
+> +	skb->encapsulation = 0;
+> +	skb->encap_hdr_csum = 0;
+> +	skb->inner_protocol = 0;
+> +	skb->inner_protocol_type = ENCAP_TYPE_ETHER;
 
-[Severity: Low]
-This isn't a bug, but does this netmem_to_page() downcast follow the
-netmem_ref kernel-doc in include/net/netmem.h?
+The name is skb_clear_encap, but we also set the inner_protocol_type to
+ENCAP_TYPE_ETHER blindly. Is there any possibility that the
+inner_protocol_type is ENCAP_TYPE_IPPROTO?
 
- * netmem_ref rather than struct page or struct net_iov. Downcasting
- * netmem_ref via netmem_to_page() or netmem_to_net_iov() in callers is
- * not allowed unless a code path strictly requires a specific backing
- * type (e.g., kmap_local_page()). In such cases, add a netmem helper here
-
-The linear MPWQE path already uses netmem_address() on the same netmem, so
-it is page-backed only and the WARN_ON_ONCE() in netmem_to_page() can't
-fire. This would also be the only netmem_to_page() call in en_rx.c.
-
-Would __netmem_to_page() work better here, since netmem.h documents it for
-netmem that is always page-backed? Another option is a small prefetch
-helper in netmem.h.
-
-> +	net_prefetch(va + rq->buff.headroom);
-> +	/* with XDP the packet may not become an skb */
-> +	if (!rcu_access_pointer(rq->xdp_prog))
-> +		prefetchw(va + SKB_DATA_ALIGN(rq->buff.headroom + cqe_bcnt));
-
-[Severity: High]
-Can these prefetches load stale packet data into the cache on platforms
-without coherent DMA?
-
-At this point the device still owns the stride MLX5E_RX_PREFETCH_DIST
-ahead. The device may not have written it yet, and no dma_sync_*_for_cpu()
-has been done for it. The patch notes say such prefetches are wasted. That
-is only true if DMA is coherent or if sync_for_cpu invalidates the range.
-
-On MIPS, arch_sync_dma_for_cpu() invalidates only when
-cpu_needs_post_dma_flush() is true:
-
-arch/mips/mm/dma-noncoherent.c:arch_sync_dma_for_cpu() {
-    ...
-	if (cpu_needs_post_dma_flush())
-		dma_sync_phys(paddr, size, dir, false);
-    ...
-}
-
-On other non-coherent MIPS cores this does nothing. The code assumes the
-CPU never fills lines of a buffer the device owns. On MIPS, prefetch() maps
-to __builtin_prefetch and emits a real pref instruction. MLX5_CORE only
-depends on PCI, so it can be built for these platforms.
-
-The sequence would be:
-
-  mlx5e_skb_from_cqe_mpwrq_linear() for stride N
-    mlx5e_mpwrq_linear_prefetch()
-      net_prefetch() / prefetchw() on stride N+4
-        -> old DRAM contents loaded into the cache
-
-  device DMA-writes the new packet into stride N+4 (cache not updated)
-
-  mlx5e_skb_from_cqe_mpwrq_linear() for stride N+4
-    dma_sync_single_range_for_cpu()   <- no-op on these cores
-    net_prefetch(data), XDP program, eth_type_trans() ...
-      -> read the stale cached header lines
-
-Before this patch, the CPU touched packet memory in this path only after
-that stride's sync_for_cpu. Pre-v6 ARM, where dmac_unmap_area is a no-op,
-looks similar.
-
-Could these data prefetches be skipped when !dev_is_dma_coherent(rq->pdev)?
-Another option is to prefetch only strides whose CQE has already been seen.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211103028.119482-1-antonio%40mandelbit.com
+Thanks
+Hangbin
