@@ -1,52 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356911;
-	b=2bx3HGhE6DLpwzz8fZ0kOEupH00VZIOGsFHmhj9ZG+G+qGDy7o9/+EZk3m9Xtw7kLLbE
-	 SMpdJR++OzrLklGOfYoOQUkOCzReMNNFSykSfQoL6ieICpf2Ow7HyhMi5YEN+6SxnKycb
-	 GRxTmJKYkVHKTPf3XoZoEbU8DsAkh3dN68vUcGCtKVa8X4eVNt56Rr8dpkCjkJUIxJL6d
-	 53hcYQx1PSrulkI8nc8VIEz+ZUOFqxvgS2R0pa4PisyTDHuIQd5Q1BQkB9Y0GJ4mY0m7u
-	 Pty7+/+nV/OmrwQ9I0nOETNriJFejU+y+jYV95Ivw7KFl4igKPBOAEvzbP0NlwgU61w==
+	t=1797357792;
+	b=F4GF8dILqLGSpVvoSZ+txyNhZlZXLph+UbA8tLjrpEHz5xCAam1SAu3sqK+QoKpk32mi
+	 MhQZ1+KhWH5VsQGlHZrmv7p/mRctaniW7sfc5tLi4qF52Yq5jGAmnJlYxFk+kuLqZHI2d
+	 M85+qaAcVLc1wCRMPFuaM6vcgyAsEpbBghaVnqFZGbHPJmRgmD6TLioRngB9t2Ox/fCpQ
+	 bmlRYj7rNS1g738CMTHfxqQJg4SMQnhL8ZIdV+VHOK1D9RUt7y/gX8FH4nxRlKf1wZkOR
+	 mlDtPR6gXbBjQJtbIN0Lc6k47wlrunlyVsvIOu+t75lPb5XiGShaqSmdJ7fTiMrnFng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356911;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eRZE+yoNejUMg9KvxZgugePLwlYNLFPelMOsG37+wvo=;
-	b=gu8+AgxYIZmmz9AeqgeuBOJBk56tr/zD6FX5Txha+V683ybwrO2fPHOFbHHlN7MptXZ7
-	 yhhCXQ5q3fN9EDsURvIr5lqDKsCCqayX4fVVM476ObdhW7GDh4vqWBMy7GESHHKnMLUzl
-	 0EE2pfDyBzJkRbLMwD5LmRmGTLT0CY68m5jzx3hclUWD1DPLS29A5q64u6EFATZmquehI
-	 wBNOGhbAx4mUZNaEMtSAq45ZNk+emiquEWE6nwIO32Y4bb2oI8eSfWOqlHLxbN5APn63F
-	 L/oMY7vtziUk/hXsqV4E78xnFjQJ18Skhf4UnS+3Yk5qbewiYC7m3Mp6vhIfbpJOIZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357792;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=JCWhycB8Dava81nqrnq3NHyG0mE0BS1Y4SrZaruIjPI=;
+	b=HwhQfeRT8a92SxaIRdPqyVzIwxcuSOihxYatsqarOrjqM8MLUnjGtPiNJKMumwe7r5nE
+	 LelROrbTr5/JeRjvq3i4qlEsTu5h+ccMG+ETRBfWu9Axy+8yt8v6IJ2V7qAAqtLcqHg5O
+	 cXBHidL1sPhCSI7u6+PWQvmKBAvapxbWEy6xEAyn5s99iE//QOLrkahk0zOo8WDxn7lgH
+	 BM65JWPxkF8wgZr4FAmXdyXiipg7en1q+GhJlUStx2atkwZ4MnhPYcEkTj3HLZacDHDsJ
+	 21Jz0vFs9EAvSyHdLL+D3wdTdVwhKYQXfsC90QYVVCdmcW7YTiV7kLYAIn34BjVftvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=oeR2mKKU;
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmYo2iCu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8251B606A31D;
-	Tue, 15 Dec 2026 17:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8251B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CAF606A31D;
+	Tue, 15 Dec 2026 18:03:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=oeR2mKKU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1797356853;
-	bh=eRZE+yoNejUMg9KvxZgugePLwlYNLFPelMOsG37+wvo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oeR2mKKUurl9Gjhx/9umWC82CXIZfWXE4+OGa/MuXrVOe835JE37Y6hULy++3gDra
-	 n638HQtNQaXMH0ilKoAVhz/lNYE5pCf12qhktGYfVIxuZwpCi21FpV2bcaWykcA+px
-	 uJjAoS1aCEmBhS5tjcc8G6ybojF5DpwI2dW0TfpE=
-Received: from [129.217.186.229] ([129.217.186.229])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BFHlSYT022150
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 18:47:28 +0100 (CET)
-Message-ID: <2520b5f6-0e68-448f-a5c6-a505738727dc@tu-dortmund.de>
-Date: Tue, 15 Dec 2026 18:47:28 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmYo2iCu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680EC1F00936;
+	Tue, 15 Dec 2026 18:03:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797357792;
+	bh=JCWhycB8Dava81nqrnq3NHyG0mE0BS1Y4SrZaruIjPI=;
+	h=From:Subject:Date:To:Cc;
+	b=ZmYo2iCuaMlbokcMHFht8PtXGYEgF/S+c0eZ8UCNR3dNtamPHn1c6lIW2KY4qPyBZ
+	 iH58sG+8GSmUEaJyUahQXBzpKMMayDqZ8x7eghXYcV81boPrWbu6AxG7JEOuOehUIm
+	 Uzhm2uqpstsGdafXqpRoISuS8xI+2z+CKtcXltDtIIpbxz0Cc7hNATA4F9qf9TQSgo
+	 N7B7GjKtjGJEhq+ehLKrh5BIZM8PD8pVTvC6Zy4gHoRbgySkW4/UuFE5FbMn08TWYD
+	 B1XjQ5IDNTjyK/eJXfAGNJAObY045/yRhUvZ1T6QRWxZFyE99QQE6XXiIdfVlW9ipv
+	 sD91dvcsEUMjA==
+From: Tamir Duberstein <tamird@kernel.org>
+Subject: [PATCH 6.18 0/2] bpf: Fix missing zero extensions on pruned paths
+Date: Tue, 15 Dec 2026 13:02:55 -0500
+Message-Id: <20261215-bpf-zext-6-18-v1-0-d32a88172720@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -56,42 +53,60 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v10 0/4] veth: add Byte Queue Limits (BQL)
- support
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
-        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
-        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
-        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
-        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
-        Chris Arges <carges@cloudflare.com>,
-        Mike Freemon <mfreemon@cloudflare.com>,
-        =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com
-References: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
-Content-Language: en-US
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
-In-Reply-To: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMwQrCMBAFf6W8c1fcUELwV8RDN250PdSS1BIs/
+ XejHmdgZkPRbFpw6jZkXa3Yc2rAfYd4H6ebkl0bwx2dZ8cDyZzorXUhTxxoYCcsIYmXiNbMWZP
+ V3+8Mf+CAy9+Wlzw0Lt8V9v0DRY4ceHcAAAA=
+X-Change-ID: 20261214-bpf-zext-6-18-412b1b8fb6bc
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>
+Cc: Eduard Zingerman <eddyz87@gmail.com>, bpf@vger.kernel.org, 
+ netdev@vger.kernel.org, STAR Labs SG <info@starlabs.sg>, 
+ Tamir Duberstein <tamird@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1455; i=tamird@kernel.org;
+ h=from:subject:message-id; bh=zOEgawPSNPOLekcfs2lkMJmu8mFGc6Q3c50gDo81whM=;
+ b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKDddzzJb6KXGX762bGSHq0tIb6ePiwfokO+ZOrL5XW
+ bvR1VMdE1kYxLgYLMUUWRJFD+1NT729Rzbz3XGYOaxMIEOkRRoYgICFgS83Ma/USMdIz1TbUM/Q
+ SMdAx5iBi1MApvp0DcM/1b4pET9Ldq+qXKKyKOOK3VKxbdciU8w31yeURU6yWqdozshwmeHHp9s
+ 1ss9ecxeunZud3uZ498bCKy2pazZeq3JmlTvODgA=
+X-Developer-Key: i=tamird@kernel.org; a=openpgp;
+ fpr=5A6714204D41EC844C50273C19D6FF6092365380
 
-On 12/14/26 17:41, Simon Schippers wrote:
-> This series adds BQL (Byte Queue Limits) to the veth driver, reducing
-> latency by dynamically limiting in-flight packets in the ptr_ring and
-> moving buffering into the qdisc where AQM algorithms can act on it.
+Please queue Daniel Borkmann's two verifier patches [1, 2] for 6.18.y.
+The first fixes zero extension for scalars and the second extends
+the fix to arena pointers.
 
-I looked at the Gemini review [1] and I think no respin is needed:
+Mainline adopted Eduard Zingerman's fix (7ce090afbf72), which tracks
+upper-half liveness separately. Daniel's fix uses the whole-register
+liveness information already available in 6.18.
 
-- Patch 1, stall_thrs read per completion at step 1: these completions
-  take the slow path and read the clock anyway, the consumer is slow
-  then.
-- Patch 4, packets instead of bytes: discussed in v8 [2].
-- The Lows are very unlikely races.
+In 6.18, is_state_visited() and frame_insn_idx() are both local to
+verifier.c, so the new helper can stay local too.
 
-[1] https://sashiko.dev/#/patchset/20261214164113.34508-1-simon.schippers%40tu-dortmund.de
-[2] https://lore.kernel.org/all/c9b2b22c-3f2e-4b27-a9e7-cd179e335c6a@tu-dortmund.de/
+Aya's integration tests exposed stale upper bits on 32-bit Linux 6.18.
+Aya works around this by masking off the upper 32 bits. Without that
+mask, all six array, per-CPU array and map-of-maps cases passed on
+Linux 6.18.68 under ARMv7 QEMU with both fixes applied as one patch.
+
+Codex helped adapt and test the patches and draft this cover letter.
+
+[1] https://lore.kernel.org/bpf/20260805184444.292828-1-daniel@iogearbox.net/
+[2] https://lore.kernel.org/bpf/20260805184444.292828-2-daniel@iogearbox.net/
+
+---
+Daniel Borkmann (2):
+      bpf: Mark pending sub-register zero extension before pruning a state
+      bpf: Mark pending zero extension of arena ptrs before pruning a state
+
+ kernel/bpf/verifier.c | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+---
+base-commit: a3c82e3f4eda6662daba4bc5b67b4078cc76aa60
+change-id: 20261214-bpf-zext-6-18-412b1b8fb6bc
+
+Best regards,
+--  
+Tamir Duberstein <tamird@kernel.org>
+
