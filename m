@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797372579;
-	b=bLiGHgnwn9PN9HBQ4HAjz2DOJWUgmwx6LuCIgeKN5a+p9mGybxxkEb/zRR8fcbrr9igV
-	 GhDoVOBJz8s9n8AHvXwxQ8RZTipKaCKza10qxv50QvW4DidNeRzTv+gd3iCu0aN55RwXb
-	 uboBYvtOZXjga6V3Hr4L/VUNLkdaieyCDOuGqi/S/G8wxkaqUYCJLJZlyzta6zGYYk68v
-	 artV5NeyAnhrpZRciXctp+2wAzuA5hkyB5pHbRI+/FpnKIvQEoz3EjgJnG1+hWYL2beHB
-	 yThwhcEhF0I9ZHyHjOzoWXrls/eP0v6Ehga7W+Z66QtlVu8xCWnRXcV8BPUNPsxna3A==
+	t=1797373024;
+	b=qEsGtArPPBeNM/1VL6j1nJbEoSz9koNiCEplnxKlup4tzOcbVDcX0qNxc3octp6/C6ic
+	 0YMQnUBPR7fM+svj1VMXRbe48fNzPYMWtbXOG42JRWjVGfLhNR+mcGKgAXorG2LvOBIwa
+	 g37oZS5CXNXPHMEXB4JcFRfukSgkY5n92CVXu4v2oFz8aWiwn8A/niZX1EKfTZS+cT9hk
+	 8zjM07NvxA61x40ETO5E+bZ6wCZ93NLHht0b2B0S7MAXNzHiSjYWcWHcCxgIFGXE+eurb
+	 vBUl0EUAYoRaUuj8Iyvrsu3AvWrHWxNL5eT1D/dB427S5fZTOgj7Z7tNX8gT5bonk/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797372579;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FcUkC7xKNjSjBCWZ7eO2YYxEqnT35q5J8p4uWL/1adQ=;
-	b=BEKnh9QGFAz5yF8IUEacNtzvmwkCxqxHNztDo+GIeLi6fq8QsU2ETgwy5Cs0ahsKfNIq
-	 ZO14XpdthQoEn6Oihc7k8X3t39px1th36Koj7xuRWh9KbPWx8nDD5YAvZcIZ3/+5xwq61
-	 l0ha1qEQurwvQrIkom/xOChoooNGuFM2dRXFiYBs+SZHX038h33avYQGHMaYnArCATMoX
-	 WormVsrLt4hPaJTIaDk5So2PjPGASaes6sTyUddu44SPLpj5ZlZsR5GwhYz2pSpFuz0F6
-	 Z2DGwbrXvpidkEIuhAtn67ktiBowsPBDPWyNz43LaDLjLy4RTZF+AcVwFWVOQakVXZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373024;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0e6WAu7OID0EQR3oug75dJPw1EJIJdnNWlzLpLcBrhM=;
+	b=oGMkOvTPRiCXI0CeNTdzaU2OA3SD2LBiWUNz10ym80RM0FoKXYt7iJRf2FOg5l93IX8a
+	 GxHg8qNp3zCnlhiLqAKKtbC9TXSiznreo6nj9ZmUl2Phnb+S5qSXw14bpNT4B8AdXnXa1
+	 OWZnt0wvjiiMuOffQ+6S9tbxEgwjz2WdUHutS9ry+zqU55kvRf2xvssffZVJDaTdM+Bgd
+	 7V/Z5mFM3bjt71wtZ6xwpurf4nJJDf+2zyzprnk6K8yS/g9rbh0BshTuQmZLFB6mUoM5b
+	 07oABJlYdLZORgCNKz4RLz21/Z+TWIk6/9pIQoGpQP1c2KzBDjijBGq93XXZItrHROA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJFf8Kjv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4TzW8GM;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A69E606A322;
-	Tue, 15 Dec 2026 22:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EC5606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 22:17:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2EC5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJFf8Kjv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 482D61F01564;
-	Tue, 15 Dec 2026 22:09:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797372579;
-	bh=FcUkC7xKNjSjBCWZ7eO2YYxEqnT35q5J8p4uWL/1adQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kJFf8KjvdJ8KU4RYoUKYv9sD+WJZ/qa5e5Xi1z2DcmhHgCqJIm9U7me9zTfsgfrcB
-	 i5q0WH0lAcogbdrMHUWXypdSyxHjI80CI6imhgMiFGmzGgwyalxSXIZ0622QsGexDd
-	 28DD0up1MPz3iGRdGMU4xPIylXGnjfj8irIkOBEpVfsviT0rUTgl33VWhyi5v5qUkM
-	 UnlHKtayVrtf5mybhl2mRgQlctjevFf47qV4WeiRNt3YkLRv7dOgzhxPVIKULKEE3B
-	 ZXoILyeyU49QFv2wGt/aLrjcipmyA7SbYrMTgk/YoixmYNjfbU33AvLRZuRNJW1AJO
-	 90TVr62Z7hPgA==
-Message-ID: <sashiko-outbox-271506@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 3/3] selftests/bpf: Add uprobe_multi pid filter
- tests for fork and leader exit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Odin Bjerke" <od.bjerke@gmail.com>
-Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261215215837.43356-4-od.bjerke@gmail.com>
-References: <20261215215837.43356-1-od.bjerke@gmail.com>
- <20261215215837.43356-4-od.bjerke@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4TzW8GM
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-5603d476bc8so4749041cf.1
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 14:17:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797373023; x=1797977823; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0e6WAu7OID0EQR3oug75dJPw1EJIJdnNWlzLpLcBrhM=;
+        b=F4TzW8GMc2sQdMlrpgU3ou0/+T0d6C9uziAWAawI5ayzaZlh81HBUtB0/HM5VEBZ/L
+         lxm+MadOJ8HvystQzWI3lU7kVh1OxoQ0LAOExGA25dktJ3t82/Cct7aFlu8+0LhRGn/r
+         TNWY+ucndhcR7GXRRKWnTVOkI8hTl6H7TEKylJ7u5kIIG0pXmmsSuYOa6RT9w9iK3d91
+         tBaBA4MmI85VA4+2YPtNG/CoXKmbwatZ35iY94Gkbc/dlQubabpTIyLZTV/AQpzv5Zyc
+         dgW+k6KGahyTo89LvHZJ/Ulu42tDUIjWbdjCvLMYyjqE8aPehvY0eAJ78ibZRl4iAmE4
+         yK/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797373023; x=1797977823;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0e6WAu7OID0EQR3oug75dJPw1EJIJdnNWlzLpLcBrhM=;
+        b=fAEFxXHuK+12muAZIZ1WtC7i5RzNjq9KSviQSYVqJPOBucgCOik9aZUtEvlhOqPTm8
+         MaFozcibxPtVAlfiuntEo/W4iZs4rTJ6QYkhVGyfzptbK74/j6HulzeEDc6JXgsGNOvn
+         JNCvwXi2ZInGjo3kRsAxzexkr8XawyVGLO7VdgGj5uzyG7/qH/p/gjWag6PmmpiHNf8+
+         3aaUYyZ3+ElrfMTdeA008hWVPfHTsabNcUVZutjVeYWxLDnhepMUTMIkq0QqVIoVtXZb
+         H4/S3XUGNEy7IHKzBb/L3wykF5ZNe8NqB3zaNQOZxj5YVemKBtDxmtfeIr0wsgTjcDZd
+         kIRA==
+X-Forwarded-Encrypted: i=1; AL+hErGzOVq3FviF6SIIY9m7TN+c/cAcEHa+JDz/C2jH6PIQNCzQtBI973Lv8fbR/v3Rstpiunk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFl/GheXuxs8+b4AYe3CUk9jIlxdHIIYUsuqxV1Mh7oBaCPhx2H
+	HVISOPqLbKGe/twFWYdIe7l32AkiCL6ufEfJ/hwCZUvHzgbPt4HOYxP0
+X-Gm-Gg: AZFdTZc09SnCAE24Rs4A4ku7CUChPcAzyhcY9v4Bg8RiDH0PbLH0Z1wvWxMqNwvwbf6
+	BJBWaG5N5B2qJVaYZmQvQFhPajCFSQItJvaQDeyf3E1qFyVLWDDlVso2Rwji7Ea4NWTb2DDl004
+	Ksi9FQ67wqeRuq/VwVZPW4PWamZLglhLSu63pxzqRPjMuvenKg7IJmdlY0ij8O5HAYt7Arr8fzC
+	9O6RheB2rbU/0MbGJi4Kpa9nuFQPsu/HShGXFqiaYacQvrNigkW24HGds0VvBKyyg54NzhN5xtq
+	fUEfS0J6dEbX2rikzuf+ltzhZmTetGabKF2cp06rQej7ZJxWiZhemGs3vqpVpTGFbewRwGKL+mo
+	PMt+nmm0ksavSQOK+2CnNIHb6a5/i0SQFK1wktrS3nX2gkpoh5AQUDlpiMFDuOIW1Ywz/M0Kbgc
+	N/2NtAa9tgeXj5WmrboeT64kZAlzEb/FG96jmy1zKCjRSxcaWjkwU6iCKRRggGtQt+NEYNR7mcS
+	q5O4bD/fSotwimpEpGxRr8RAAiuU3jA2gC8FjrNAMcEDsuFLlw5z868q/dr1VanRvrUt1n5Qn+m
+	RzgzpEbjpNRYFfMCFsYM5PC3UJ2WqmkUMG/REqe1CY9tBWtQeOQaYwy7+5sOGqWM4S2s4KfKvPr
+	aaab1LsgdURviluL7m/L6ePQZBw==
+X-Received: by 2002:ac8:5d48:0:b0:535:1d90:ebcd with SMTP id d75a77b69052e-5603dd93bc7mr13015451cf.27.1797373023000;
+        Tue, 15 Dec 2026 14:17:03 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e08702fsm4825181cf.7.2026.12.15.14.17.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 14:17:02 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Song Liu <song@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Jiri Olsa <jolsa@kernel.org>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: [PATCH bpf] bpf: Fix 32-bit page offset truncation in stack_map_build_id_offset()
+Date: Wed, 16 Dec 2026 01:17:00 +0300
+Message-ID: <20261215221700.111-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,102 +106,46 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 22:09:38 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests/bpf: pid_filter_fork() races with test_bpf_cookie()
-  under -j
---
+stack_map_build_id_offset() computes the file offset of a user stack entry
+as:
 
-commit 880704d002afad77b746482d663b21b82eb8da9c
-Author: Odin Bjerke <od.bjerke@gmail.com>
+    return (vm_pgoff << PAGE_SHIFT) + ip - vm_start;
 
-selftests/bpf: Add uprobe_multi pid filter tests for fork and leader exit
+The shift is evaluated as unsigned long before promotion to u64.  On
+32-bit kernels unsigned long is 32 bits, so mappings at file offsets at
+or above 4 GiB lose the upper bits and the build ID offset reported for
+that stack frame is wrong.
 
-This commit adds two uprobe_multi pid filter subtests covering breakpoint
-removal after fork and probing a process whose thread group leader has
-exited.
+Cast vm_pgoff to u64 before shifting.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c b=
-/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
-> index 7fbcfddc3cc36..2a93cd8b7fc08 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_multi_test.c
-> @@ -1212,6 +1212,147 @@ static void test_pid_filter_process(bool clone_vm)
->  	uprobe_multi_pid_filter__destroy(skel);
->  }
-> =20
-> +static bool func_1_armed(const char *insn, size_t len)
-> +{
-> +	return memcmp((void *)uprobe_multi_func_1, insn, len);
-> +}
-> +
-> +/*
-> + * The target forks after the attach: the child inherits the breakpoint,=
- and
-> + * has it removed at its first hit. The target keeps it.
-> + */
-> +static int pid_filter_fork(int go, int ready)
-> +{
-> +	char insn[4];
-> +	char c =3D 1;
-> +	int status;
-> +	pid_t pid;
-> +
-> +	memcpy(insn, (void *)uprobe_multi_func_1, sizeof(insn));
-> +	if (write(ready, &c, 1) !=3D 1 || read(go, &c, 1) !=3D 1)
-> +		return 1;
-> +	uprobe_multi_func_1();
-> +
-> +	pid =3D fork();
-> +	if (pid < 0)
-> +		return 2;
-> +	if (pid =3D=3D 0) {
-> +		uprobe_multi_func_1();
-> +		_exit(func_1_armed(insn, sizeof(insn)) ? 3 : 0);
-> +	}
-> +	if (waitpid(pid, &status, 0) !=3D pid)
-> +		return 4;
-> +	if (status)
-> +		return WIFEXITED(status) ? WEXITSTATUS(status) : 5;
-> +	return func_1_armed(insn, sizeof(insn)) ? 0 : 6;
-> +}
+Reproduced on a 32-bit i386 kernel with CONFIG_BPF_SYSCALL=y: a BPF
+perf-event program calls bpf_get_stackid() with BPF_F_USER_STACK into a
+STACK_TRACE map with BPF_F_STACK_BUILD_ID while a child executes code
+mapped at file offset 4 GiB (pgoff 0x100000).  Before the fix, the build
+ID frame for that mapping reports offset 0x5; after the fix, it reports
+0x100000005.
 
-[Severity: Medium]
-Can pid_filter_fork() race with test_bpf_cookie() when test_progs runs in
-parallel with -j?
+Fixes: 615755a77b24 ("bpf: extend stackmap to save binary_build_id+offset instead of address")
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ kernel/bpf/stackmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Both test_uprobe_multi_test() and test_bpf_cookie() are non-serial tests,
-so test_progs -j runs them concurrently in separate processes sharing the
-same /proc/self/exe inode.  In prog_tests/bpf_cookie.c,
-uprobe_multi_attach_api_subtest() attaches global (pid =3D -1) uprobe_multi
-links to uprobe_multi_func_1:
+diff --git a/kernel/bpf/stackmap.c b/kernel/bpf/stackmap.c
+index f25f5585e578..2d59641083a5 100644
+--- a/kernel/bpf/stackmap.c
++++ b/kernel/bpf/stackmap.c
+@@ -162,7 +162,7 @@ static inline void stack_map_build_id_set_ip(struct bpf_stack_build_id *id)
+ static inline u64 stack_map_build_id_offset(unsigned long vm_pgoff,
+ 					    unsigned long vm_start, u64 ip)
+ {
+-	return (vm_pgoff << PAGE_SHIFT) + ip - vm_start;
++	return ((u64)vm_pgoff << PAGE_SHIFT) + ip - vm_start;
+ }
+ 
+ static inline void stack_map_build_id_set_valid(struct bpf_stack_build_id *id,
+-- 
+2.43.0
 
-Worker 0 (uprobe_multi_test)        Worker 1 (bpf_cookie)
-pid_filter_fork()
-  memcpy(insn, uprobe_multi_func_1)
-  attach uprobe_multi (pid=3Dchild)
-  fork()
-                                    uprobe_multi_attach_api_subtest()
-                                      attach uprobe_multi (pid=3D-1)
-  grandchild:
-    uprobe_multi_func_1()
-      handler_chain() -> global
-        consumer keeps breakpoint
-    func_1_armed() -> _exit(3)  <-- spurious failure
-
-Because uprobes are shared per (inode, offset), handler_chain() in
-kernel/events/uprobes.c skips unapply_uprobe() while a global consumer is
-attached, leaving the breakpoint armed in the grandchild and failing the
-test with exit status 3.  If test_bpf_cookie() is already attached when
-pid_filter_fork() runs memcpy(), insn records the breakpoint bytes instead
-of the original instruction, which can also fail the grandchild (status 3)
-or target (status 6).
-
-Probing a dedicated noinline function that no other parallel test attaches
-to globally would avoid this interference.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215215837.4335=
-6-1-od.bjerke@gmail.com?part=3D3
