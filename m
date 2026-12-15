@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368034;
-	b=rowm5LQPG7pmGXQw8HvGgfPQFXckla2/0T/Ik8O0YFpWYTLSRxzWAtxHBOlBNsv9N5EH
-	 vbx6Xc3qtbX3Lenblc345o430LbdOf/RtuyDW7rbgFiZzIypR6/1AkUkcYV6XQVN+WaPf
-	 Sy3x7SjjxQwBQwHJL7W04/pH7vwX2C6Fsvu61yl2Uhkkv0mcCznl8q98d9YDwuk+HUfzv
-	 vYJ3lJh6UKiZXg3dwMk1Z21tGHGYPHEqctPfaAmkl19mAd/fUOD191vUKXAbcPvW50zYc
-	 +D6u7CVvwz/Vr9mVBL7G72F/9nKp9ZISOrL++dziKywO8XMVqy6tG6X6xjj3veJPZSg==
+	t=1797368030;
+	b=p/Ax1JVcjgMmZZkyuB5LeOR0i6UkE9jcDFR9C4osTOETs+nJprEHsDJp3Wqjiy5ap/Pi
+	 1n6gObRPWZ8HVD/P8SQcbmG1nkatrVPzGyST0Fkmv2vpO6Ydsco13M2rCebUG0TMlPQjf
+	 svuH6tC/FbT4ZLfJuW8Sv0IHI/Qzlxxsmy6RkXeauk81jw68/euDtu1xxwMEsOz4Cys4p
+	 QcBV7gZ/AcPummjdObRS+h515AZXQ8pxmGL0h1vZuU0e2mZNUmAV5MrVcaHc0RVHU704m
+	 Jcv/iyo4pRunxo/T5OPgVKnIwAthec7dkvLOFprks6ONK5mPGM9PmbbAmwcnM3GGB6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=j5KixKB4LDKW82DN77zav0d0EuFzEjUydlv3IDMmyWI=;
-	b=Jh8BOoVRki2YCjUEQxmmxYWM/i396ZFUP1tvY3cW6nrrBwxI+algVypwt0CUPkCT8R/p
-	 Bl41Tg+EpHKLKenqA/he+tI+kEb0E55yn0+o/1nZ9yKDutKkYM1kMVse9vuFwq18xLXL1
-	 Gckazv4N04hn9vONON96BCbNaS0dT8jopIPc09o59+iEoWAU+cbOmwvbTNlaEDGQWtDtl
-	 uEwfcP4TA0o/Ewcv24a2OIZaPUXp49FHMeBcTvrK32Hn2aMSF+2Vk4Qm/a5NSiJl49mR4
-	 pbo96CrtFy3ISLixVAdl7iN4o40MYVkLOddAdh6MLGq4zMRVaQ79kOu6Z4Auju7LlLg==
+	bh=Mnc7+8rHPjqXif7HhOGzkaAxvpnmf1YOFPrpZGPyxw8=;
+	b=1/Xry0ZXka+fVM/8/BI1nSRAKvyDlWtIYQh6pswjUgkE8Q0rdRLpijiZYqdYiW6DB8QH
+	 ojOEeUFeo0fXqQK3zl3OZ9TB1zAZL5m1UFFGlG3c544vLgEzPXKz2eOf+Ef/kNofXZSBv
+	 Pi3pDiCqACO1Yqzd9pOd2p21irlHq0qj2zrctcTo/2RGfa7X2/HhHIlL/MYxY0e28iEtC
+	 Wa1Nv2HEKBIJKLNNxAXQr4DKGrnUh2c/KY5nUbjqA3n9iXaCLj1d9MBF/6QiRpAn8Okws
+	 n8bwi1OoF5Ec65WSTmB5jK+nUpY24vmewNuGe3PVjpPXA44G8u3IAvMpivwpqjA44Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3UfoGfr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AyegddXq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B24D1606A32C;
-	Tue, 15 Dec 2026 20:53:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B568D606A69F;
+	Tue, 15 Dec 2026 20:53:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3UfoGfr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268421F0156A;
-	Tue, 15 Dec 2026 20:53:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AyegddXq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4B01F01808;
+	Tue, 15 Dec 2026 20:53:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797368034;
-	bh=j5KixKB4LDKW82DN77zav0d0EuFzEjUydlv3IDMmyWI=;
+	s=k20260515; t=1797368030;
+	bh=Mnc7+8rHPjqXif7HhOGzkaAxvpnmf1YOFPrpZGPyxw8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N3UfoGfrrrDBeyjOiFQcFl05noTFji5DK3gMro98eajYQN696xVx83z7NhVgIKlPq
-	 mvCPBSsvSwjdNVQpYo1r18k29DFsYSS9/DgkfOA6l1UycBKX+UchG2bHbTPaPM6z4y
-	 NaITPjftm3x0n3YHAST9lf7+WxsCK86cPscR6SKgK1/YgMRkJEOxEbHX4N1esMYJnw
-	 GWtpznDlQHMw9iFOHOckRTII9QKAKvxTJkmyqE5CD20L/FjHAeDTBlkxJ30FZjS5G1
-	 gsSaqMmE3qFA0ra8DMaLTP9ypEV7KXq8aP6D/x3Vl9S+uFg7Mpf8Sp+2Lli3RlhoMX
-	 B3kekRQ7+nkPA==
+	b=AyegddXqqRgBUVDF3iHzZnPMcgsign3/2iWWkZiARohuOYrk+goLi+35n0i/Q2BB/
+	 o2t67NhpQ9ZSuRe6xYBP3d0IZgx6t0z6uHBldbyc/6vyYTbGO74yMRUDDyGCxzDFWL
+	 H5S8qsz1r3LvvAUT3XaNSXJ02Vvc4ytTFlUxYwo4HdHvU3JVLckH7lWex9dTESMvAV
+	 zw6AF4LI8ffI3I54iiGqadY00XfS2Q6u3OnLwMAXDkr1XL+/YcpcxyY2S+9OjsQNH7
+	 5ClDaitBAEt9Xt7L2JOZE3kXauTiUBkxh9KW34dhQD/XgNScOZnO6EcWGY/WEvjdcL
+	 A1L3733EAzyQQ==
 From: Tejun Heo <tj@kernel.org>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
@@ -50,15 +50,10 @@ Cc: cgroups@vger.kernel.org,
 	Oleg Nesterov <oleg@redhat.com>,
 	Zhan Xusheng <zhanxusheng@xiaomi.com>,
 	Zhan Xusheng <zhanxusheng1024@gmail.com>,
-	Tejun Heo <tj@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: [PATCH 11/13] mm/memcontrol: Walk processes with css_proc_iter in OOM scans
-Date: Tue, 15 Dec 2026 10:53:40 -1000
-Message-ID: <20261215205342.1042564-12-tj@kernel.org>
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH 07/13] cgroup: Rename the task walking seq_file handlers to cgroup_threads_*()
+Date: Tue, 15 Dec 2026 10:53:36 -1000
+Message-ID: <20261215205342.1042564-8-tj@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215205342.1042564-1-tj@kernel.org>
 References: <20261215205342.1042564-1-tj@kernel.org>
@@ -73,108 +68,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mem_cgroup_scan_tasks() walks the leaders in a memcg. A process whose leader
-was left behind exiting by a migration is found in the memcg it left and not
-in the one its threads are in. An OOM in the new memcg doesn't see it, and
-one in the old memcg can pick it.
-
-Walk the processes that belong to the memcg with css_proc_iter, and hand
-each one's leader to the callback as before. The memcg an OOM victim's
-process belongs to can differ from the victim's own if the victim is an
-exited leader, so look up memory.oom.group and report task_memcg through the
-process's css.
-
-On cgroup1, the threads of a process can be moved to different memcgs one by
-one. The scans found such a process in its leader's memcg and now find it in
-the memcg of the thread which was moved last. Neither is right for a process
-which is spread over memcgs, and the memory is charged to the memcg of
-mm->owner either way.
+cgroup.procs and cgroup.threads share the seq_file handlers which walk
+tasks, and they are named after cgroup.procs. Rename them to
+cgroup_threads_*() to prepare for cgroup.procs getting handlers of its own.
+No functional change.
 
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>
 ---
- mm/memcontrol.c | 32 ++++++++++++++++++++------------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ kernel/cgroup/cgroup.c | 28 +++++++++++++---------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index a05d9a8baa1b..f510c8b0b97a 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -1429,13 +1429,13 @@ static void invalidate_reclaim_iterators(struct mem_cgroup *dead_memcg)
- /**
-  * mem_cgroup_scan_tasks - iterate over tasks of a memory cgroup hierarchy
-  * @memcg: hierarchy root
-- * @fn: function to call for each task
-+ * @fn: function to call for the leader of each process
-  * @arg: argument passed to @fn
-  *
-- * This function iterates over tasks attached to @memcg or to any of its
-- * descendants and calls @fn for each task. If @fn returns a non-zero
-- * value, the function breaks the iteration loop. Otherwise, it will iterate
-- * over all tasks and return 0.
-+ * This function iterates over the processes which belong to @memcg or to any of
-+ * its descendants and calls @fn for the leader of each. If @fn returns a
-+ * non-zero value, the function breaks the iteration loop. Otherwise, it will
-+ * iterate over all processes and return 0.
-  *
-  * This function must not be called for the root memory cgroup.
-  */
-@@ -1448,16 +1448,21 @@ void mem_cgroup_scan_tasks(struct mem_cgroup *memcg,
- 	BUG_ON(mem_cgroup_is_root(memcg));
- 
- 	for_each_mem_cgroup_tree(iter, memcg) {
--		struct css_task_iter it;
-+		struct css_proc_iter it;
-+		struct signal_struct *sig;
- 		struct task_struct *task;
- 
--		css_task_iter_start(&iter->css, CSS_TASK_ITER_PROCS, &it);
--		while (!ret && (task = css_task_iter_next(&it))) {
--			ret = fn(task, arg);
-+		css_proc_iter_start(&iter->css, 0, &it);
-+		while (!ret && (sig = css_proc_iter_next(&it))) {
-+			task = signal_get_leader(sig);
-+			if (task) {
-+				ret = fn(task, arg);
-+				put_task_struct(task);
-+			}
- 			/* Avoid potential softlockup warning */
- 			cond_resched();
- 		}
--		css_task_iter_end(&it);
-+		css_proc_iter_end(&it);
- 		if (ret) {
- 			mem_cgroup_iter_break(memcg, iter);
- 			break;
-@@ -1842,8 +1847,10 @@ void mem_cgroup_print_oom_context(const struct mem_cgroup *memcg,
- 	} else
- 		pr_cont(",global_oom");
- 	if (p) {
-+		struct css_set *cset = signal_css_set(p->signal);
-+
- 		pr_cont(",task_memcg=");
--		pr_cont_cgroup_path(task_cgroup(p, memory_cgrp_id));
-+		pr_cont_cgroup_path(cset->subsys[memory_cgrp_id]->cgroup);
- 	}
- 	rcu_read_unlock();
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index d5618f6c5552..a6816c01550c 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -5635,7 +5635,7 @@ void css_task_iter_end(struct css_task_iter *it)
+ 		put_task_struct(it->cur_task);
  }
-@@ -2023,7 +2030,8 @@ struct mem_cgroup *mem_cgroup_get_oom_group(struct task_struct *victim,
  
- 	rcu_read_lock();
+-static void cgroup_procs_release(struct kernfs_open_file *of)
++static void cgroup_threads_release(struct kernfs_open_file *of)
+ {
+ 	struct cgroup_file_ctx *ctx = of->priv;
  
--	memcg = mem_cgroup_from_task(victim);
-+	/* @victim's own cgroup is not its process's if it's an exited leader */
-+	memcg = mem_cgroup_from_css(signal_css_set(victim->signal)->subsys[memory_cgrp_id]);
- 	if (mem_cgroup_is_root(memcg))
- 		goto out;
+@@ -5643,7 +5643,7 @@ static void cgroup_procs_release(struct kernfs_open_file *of)
+ 		css_task_iter_end(&ctx->procs.iter);
+ }
  
+-static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
++static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+ {
+ 	struct kernfs_open_file *of = s->private;
+ 	struct cgroup_file_ctx *ctx = of->priv;
+@@ -5654,8 +5654,7 @@ static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
+ 	return css_task_iter_next(&ctx->procs.iter);
+ }
+ 
+-static void *__cgroup_procs_start(struct seq_file *s, loff_t *pos,
+-				  unsigned int iter_flags)
++static void *__cgroup_threads_start(struct seq_file *s, loff_t *pos, unsigned int iter_flags)
+ {
+ 	struct kernfs_open_file *of = s->private;
+ 	struct cgroup *cgrp = seq_css(s)->cgroup;
+@@ -5677,7 +5676,7 @@ static void *__cgroup_procs_start(struct seq_file *s, loff_t *pos,
+ 	} else
+ 		return it->cur_task;
+ 
+-	return cgroup_procs_next(s, NULL, NULL);
++	return cgroup_threads_next(s, NULL, NULL);
+ }
+ 
+ static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+@@ -5693,11 +5692,10 @@ static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+ 	if (cgroup_is_threaded(cgrp))
+ 		return ERR_PTR(-EOPNOTSUPP);
+ 
+-	return __cgroup_procs_start(s, pos, CSS_TASK_ITER_PROCS |
+-					    CSS_TASK_ITER_THREADED);
++	return __cgroup_threads_start(s, pos, CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED);
+ }
+ 
+-static int cgroup_procs_show(struct seq_file *s, void *v)
++static int cgroup_threads_show(struct seq_file *s, void *v)
+ {
+ 	seq_printf(s, "%d\n", task_pid_vnr(v));
+ 	return 0;
+@@ -5824,7 +5822,7 @@ static ssize_t cgroup_procs_write(struct kernfs_open_file *of,
+ 
+ static void *cgroup_threads_start(struct seq_file *s, loff_t *pos)
+ {
+-	return __cgroup_procs_start(s, pos, 0);
++	return __cgroup_threads_start(s, pos, 0);
+ }
+ 
+ static ssize_t cgroup_threads_write(struct kernfs_open_file *of,
+@@ -5845,19 +5843,19 @@ static struct cftype cgroup_base_files[] = {
+ 		.name = "cgroup.procs",
+ 		.flags = CFTYPE_NS_DELEGATABLE,
+ 		.file_offset = offsetof(struct cgroup, procs_file),
+-		.release = cgroup_procs_release,
++		.release = cgroup_threads_release,
+ 		.seq_start = cgroup_procs_start,
+-		.seq_next = cgroup_procs_next,
+-		.seq_show = cgroup_procs_show,
++		.seq_next = cgroup_threads_next,
++		.seq_show = cgroup_threads_show,
+ 		.write = cgroup_procs_write,
+ 	},
+ 	{
+ 		.name = "cgroup.threads",
+ 		.flags = CFTYPE_NS_DELEGATABLE,
+-		.release = cgroup_procs_release,
++		.release = cgroup_threads_release,
+ 		.seq_start = cgroup_threads_start,
+-		.seq_next = cgroup_procs_next,
+-		.seq_show = cgroup_procs_show,
++		.seq_next = cgroup_threads_next,
++		.seq_show = cgroup_threads_show,
+ 		.write = cgroup_threads_write,
+ 	},
+ 	{
 -- 
 2.56.1
 
