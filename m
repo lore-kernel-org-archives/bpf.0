@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349944;
-	b=TPxc7j0iplZtWBK3H2dHTZSH36uMhmSmVF1npNjoLrUwdRn/tkJ7Iwr6orB/8jS95otP
-	 VA84176SmtGODH8WhN9Mmv8JCHQGoS+pHgwi9Z0ngHSZDcTzvn2OJ5FPOz04A9RUNHtkl
-	 7tgndB9jHkBQgBytEvJMJFK0aa0JhzSNYjRUps0/pdN752zjbybt+GichtnCn4Z0nkuU9
-	 AMMYj2rTAf40ljbVKbo4mK8ijTQB+8MA9TKmFOO/PSUaU7zuSnJFzXS3Yy6U6hGSpekdV
-	 N0JU2ue5wDamXQ2A5uTexXblDwz2SAn7PsQmycz7sL1f40gzUm+lCPiGj9nNnztwIzw==
+	t=1797349945;
+	b=hsYhpsESlBFwfpXSoks+onA1Uw6FhFFJiYot09uo/dAaqYcLqQsak6Ji2PqbaQssZ/gS
+	 FMC6gK0dnfluyBtAkbgTzzborSAq0Umzn0j2cztkUrtyilptGZ2QDQLFXQWPVYtSWjIEG
+	 Dw4m6RUr8QX6J4Z2ND4Ls8mtyUjEdXhkxQp3Ky/c53/Smw/SoNJyBJFT735GaeE9FrSQn
+	 GoO/4NqI6auBXw6330lzfMIqrMwztllxA+iX8PEhN3gs1HUnD4oY9hl2+1UANIXVFR81c
+	 4XhmopqB0U2C+8j7SmWJ0/oYKp/EOolsAhdYGnBSJL13kBZ1yUGJ3BUa5xpVCDyRxqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349945;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=RQ3LO4bdnCslDTTmNhV/7TwzEEhqcrtYoprVQmd4X4U=;
-	b=wnFOrdFG4queg23KYm6eEaauybpXSFXgXCum9qIaZZjMSJ5lzfyhGwO1RNXJqMUc+4kC
-	 840qIYODsZNZ8Jqm7xTFvInbcKKtun54jH42YDmwEbjHQ+o9xfsD2y7ZWPU/cj5Isuc8k
-	 c5nasm58zjwUpsO4aDTNyO2Nhtw24kQcoUuYTW4smCbRVWY0EeYTiRLmBJ4VFEAKAqpSy
-	 vxbF7z1bqv47Hzllk5QmZ62m3LMk2n0YyqRl2zInRJTtZYjwHBtkfYrb3zhNGEZXbuyWA
-	 yaSe0wVe0Fx8MAvawyobf30Do/BLs7bpE2RR9hSA7xMEz5EB42NzIPntZZcUuq2WWpA==
+	bh=VSjGMIvLP3T6kF0BH61DVVeUr7nfy1xeDfH3f7PQiXk=;
+	b=w/fKrnCiW0/eiIOkl+/n1ROkzfEu+JjtiYpd5z0bxGPbC6lgn/aQx4UZWxFP88Xz7fF2
+	 m+BwpYRBubY+lT+F1zllSuWgnw7MszbBa6lyHWA+CBII5TVwU0+7cW6odWwe4ye9ylqr0
+	 HURJpBwXZXRQ1CiZ41YQ2XUNKTsiwmNEoG+fHvR88jqvp3JCQcU4J+sHrougqvoPrQiAr
+	 sAuBlA/ebU2tK9kOx/SkjeRa507CG5yTiA+Q0p+boUpkPSZlF7AEPgH+lWnDcBrrKp9eg
+	 VG7Yo71m3WzH2xHTnPLsMaL3KW990CrwxN6VfN51uoQwCWfyL6ngvJ02YDbrIHsFhtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4pI9php;
-	arc=none smtp.remote-ip=74.125.230.139
-Received: from mail-qv2-f11.google.com (mail-qv2-f11.google.com [74.125.230.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5kSfi8r;
+	arc=none smtp.remote-ip=74.125.230.200
+Received: from mail-qk2-f8.google.com (mail-qk2-f8.google.com [74.125.230.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B6E606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 15:52:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B6E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CC3606A31F
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 15:52:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CC3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r4pI9php
-Received: by mail-qv2-f11.google.com with SMTP id 6a1803df08f44-91c32f51b76so5055526d6.1
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 07:52:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5kSfi8r
+Received: by mail-qk2-f8.google.com with SMTP id af79cd13be357-9369a6afaf8so57671685a.0
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 07:52:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797349943; x=1797954743; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797349944; x=1797954744; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RQ3LO4bdnCslDTTmNhV/7TwzEEhqcrtYoprVQmd4X4U=;
-        b=r4pI9php1oP9+7UaIv+SVw9HyI+dOwcjw//2S9AL2BmE28h/MsCagQNFRJ1OhUBlhZ
-         4YdhnMTl0vYyjsuucWJGCnnpmrDuM9+2+41kdvEyjbBGtPUM0CeI/YqmOGLvIvznBt5H
-         WrSvqquVbA4F+RyOXtrwMfa9VDpWkbttbZIV3XJW0p7SSa+KOzy9T7/VKCsYPduTcpva
-         416OFmWF0MOFOGPdVpHCQwv3Rri/X+6E2rlusL2iyAbynJodgYfwnmNAIfWBiooNgOcd
-         c/2tPl9QCxnj0vrTtGElKIUZACSuVvk8VakC0ZnZKitQbfHrAnWW6nVfDMDaHb5UJJea
-         i3ig==
+        bh=VSjGMIvLP3T6kF0BH61DVVeUr7nfy1xeDfH3f7PQiXk=;
+        b=v5kSfi8rMQVqYEJrvFoFMhIRv4Bx3YEuVTExdIVGEDcH8AQ0cOo3qdKgRJdofA4SWL
+         Xy/sxyRQN/J5cN2nDNIqpP9DktBxCZ16y790NDY1bsJt2hJYPehUttUgtQq8FnuJhteX
+         tCGl5ZuXMbW31Bns/NYMfzxEoE2jz1/pfI+g9eF3UnLYU7oL0sGflSP6+uUFm2yGlQby
+         bUH3Vp+AcI8/+zipJkimLKtjy0wWcN2pU1X3ScLUtmQ7FLkU3RMnxaY6/D3N6oBUdYlH
+         TfP1AZoS2lgywG/he3c32e4CuAJd0XcFa67gWOp6K+8MIfamhh+nQqJ1/kLUdJDGDUKf
+         caIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349943; x=1797954743;
+        d=1e100.net; s=20260707; t=1797349944; x=1797954744;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RQ3LO4bdnCslDTTmNhV/7TwzEEhqcrtYoprVQmd4X4U=;
-        b=thODJ07w0IqR9omCUEmGAO1G7ktBrTaN96pn5TjZqop76So3clx2Yw/r4Elq6XQMA3
-         5r09zWD4Csx539hc37ADXGmLFcuhGiFT94p2aU8Aa2m3TiZDgyT8NlompMbaMPuf/Zl/
-         dCnLzoZ2XK9qF5Q4Wzo0RAVguqXd7HHIpADSqAAvEFCssC4e6Mjb5T01eZ2rfaTFQdMS
-         L9C0ebKBDD4/pnIid9r/G84mP9CW5egYcuuDkJEdBhwcjcaxr6cPJ9J9wariogcT3Dq+
-         8SOR9h6Mi16s8I7lkW8IT8h9/irRmKTgStiJk74PGcvfm/OYhJhSbrBHAY3aV3sHJ5r2
-         b77w==
-X-Gm-Message-State: AB4q+uHs2O/fbRbPkledfhYODcBLeY8tmouSP5VRaM2Dk2WPSizjeysd
-	elccVEfVB6ghYSTHW5/idBMnh6c8pgGKPspy1fVwZL5ul7nAkwj7bmvFap5/UkLS96k=
-X-Gm-Gg: AZFdTZfxp46N6mFJwxnAtmkCbiYjMBNZpnhljzcfJYeuv8oY+Fn1Ke0DY/16+Ckw8mG
-	MYQs9r9hA64d89L6jZmQ7WhTX31PV9AwWW9DZ1ZdPTFpmN8hwP03n2IreCsg1WtdKUHXF75/PWp
-	n464TdqXpQvawTWoD2qYVdhkFycyog/YTVU6VvHpwSA8T8JPFEFZb6Yx6fpi11YczeXwzfWQOHe
-	X2SQY2b8yRt9MPUW/ZW8kMBazXbOIWCXk/5sIWXu7P4x5qG5Bn0otfsJ1nKGeTiBJSv48ZWdU+O
-	cVMF7MBqwdMP/R0BFdtvfVGot+VohSTVnQBC3szVV2QwM54e83hQo47A1AJ/iBFJDzMTtY/U8bD
-	ve4hSdAO+RQTBPT+L7dTmrudcJbV3KBs6NOwBXfCLR5/KZwlIWHeIV1ezhRLdn6RZsinDKcrEGA
-	MWgKJQlGPo5dVuEMjjTH8AORoJrz8NPKqulzkDKT+jUdQ4ZZRcrh6nbCoVMlqXVD0rn2/834CLh
-	ruAm+9jxP6oD6K0HVlRmGPe/x6VwC/m/+2EiZAntStPD43lHq36qAyQ0DFSFYOWH8BH8xwKzyqG
-	Csib/aoBdyNsC321+HdskvQzRR0+LqcuY+DPX+0kyYTkLKfGWmZz4VO2p9vuKUzT4l/rQNHrb7B
-	iMKOShnk/0zOQJzGTz9BkRF6kGh9CdwhhkOs=
-X-Received: by 2002:a05:6214:53c7:b0:91f:300e:a8d9 with SMTP id 6a1803df08f44-923fc11c836mr187981736d6.21.1797349942573;
-        Tue, 15 Dec 2026 07:52:22 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:a::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9242ef386f5sm4212186d6.27.2026.12.15.07.52.22
+        bh=VSjGMIvLP3T6kF0BH61DVVeUr7nfy1xeDfH3f7PQiXk=;
+        b=EIl/LKoCWwBkPhQkF01Cz+11YmAo5arP/u2pVaKuHVcb2WzkAX2ElR8+eghYjnPzDP
+         HAUjfbLnbBx19BTp+sP4UT/SDoJ5OYkxO/aBHPF3GpSRjo8mYCdKclaaVKV2EKyHpA56
+         3FphBZAyYEPpbK7FKN+LjQp1ueB1b6nYQMk1iooOs4uB1NZWgZUuocP/eAML8JMFKixN
+         APC41auQtBR2SXBzIMQFTKRHaqlirQyUlYxxDXQhPO1dusvcR2t4wGrzfIkbpbgrhYYu
+         ExfiDcaUfzPP2io3fRXi3uUtXQxGxo1lHRqrhrfKPTY54SCPoKwbY0Y0zQj/47BtXEqt
+         g1oA==
+X-Gm-Message-State: AB4q+uH5Jqv235LYtK2kTtCvF0mR6A552zfbPCrC0JUuTPAqMrUViFpU
+	SYDFKNjhavkhyvGVYZI1KydSMPF1yB3AeAbXrLPe+4jGG4WWvJUpnYQetVyVdze3wvQ=
+X-Gm-Gg: AZFdTZd1fqGn7b3l74AZdgLV8OPM2LxCwpoomzL/0Jw+zMrZrAt9/8cL3DOLgW8wqKr
+	HRuj8fsCAVZqvuiwdqd7vJCb7R9XVoh4N+NPpJ3G21zXP0kHSdT0d5ewYv/eL7gvciNJjOW+Y00
+	/QgWJek3HtFI4oOjsaP7QZw79BvKbDI9d/GzUUupShes9Yr2YgTxV9x0Duvaj06mho6OWrQrgXX
+	pv9WQbc+JMnsIbwm2ou0bkx1YUpB9iYBM8Q39PQJhmMMLgo89naGI04nk7W3GS2xETruy9v5UzO
+	0EcD7cshUKJRMHneCVa8dnEFYyBSs9jHdacHwBA6HXP0WSHz6JMDEfL584k00kkFOdrjGm7ZgI9
+	tYCKOdhamVnJqmfvRH34HVUurzWDOXg3if6dZXHlixALFcBZuP26sZBc7RwHK5fcPtgWNk1N4sm
+	rOAF7R66wnf0O0ZdhyeRQY6fpqJkyZr78AyM1JzdWTc53RKTW0AvRbHrpFU+j2wSxMIZLyEb7/6
+	ApKjeD/ougRvgdpYtyUI41cY/IFLJOM5FYLTZO+44e6U79L35HohjcHBjIvvXjG2xkxrhXfQKgt
+	X89Yl1YIkkezREDzyIef8WnJcTqTDW29AT1CKNvQsLjEGVbdS5Xms3v/V+i4kULN44uB72v3pQP
+	6LlX8jlD49h6ABCXLS71GhrhhVS1e/v665mic
+X-Received: by 2002:a05:620a:2991:b0:94c:901c:85cb with SMTP id af79cd13be357-94c901c89a8mr1459343185a.17.1797349944049;
+        Tue, 15 Dec 2026 07:52:24 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:70::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb2f23355sm143786285a.28.2026.12.15.07.52.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:52:22 -0800 (PST)
+        Tue, 15 Dec 2026 07:52:23 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
-Cc: Tamir Duberstein <tamird@kernel.org>,
-	Xu Kuohai <xukuohai@huawei.com>,
+Cc: Andrii Nakryiko <andrii@kernel.org>,
+	Tamir Duberstein <tamird@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
 	Eduard Zingerman <eddyz87@gmail.com>,
 	Emil Tsalapatis <emil@etsalapatis.com>,
@@ -91,9 +90,9 @@ Cc: Tamir Duberstein <tamird@kernel.org>,
 	kkd@meta.com,
 	kernel-team@meta.com,
 	Xu Kuohai <xukuohai@huaweicloud.com>
-Subject: [PATCH bpf-next v2 01/10] bpf: Order record data after the producer position in overwrite mode
-Date: Tue, 15 Dec 2026 16:52:09 +0100
-Message-ID: <ed002b97e87d97f311cf95971e93db77a5a0465d.1797349889.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v2 02/10] bpf: Keep an overwritable ring buffer readable while it is overwritten
+Date: Tue, 15 Dec 2026 16:52:10 +0100
+Message-ID: <2d5debed1c61ffa013f87e0abe779e288347a041.1797349889.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797349889.git.memxor@gmail.com>
 References: <cover.1797349889.git.memxor@gmail.com>
@@ -106,84 +105,97 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2576; h=from:subject:message-id; bh=DZoQJsgKg+Hd3AetGfBFvcUKqEawhYPgDgJkih5qCwo=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVsxiSnL5rxhYcj1GOMPFy8s2rRd6rmRhvrmRlPZh/tcvz7a E3Sio5SFQYyLQVZMkaXk/z4m4xOVvwNtl3HDzGFlAhnCwMUpABNxEWP4H21Q/unDhTsLovQnncwznr lqSSLfDcHDVx/M2535v004dhIjw22rE1N3HX7l/rXunmOs2dqF7dk/1ftCJ7XK/2Kuu2UxhQUA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3904; h=from:subject:message-id; bh=zLYfXqiKhMGNW5glZCGcaDMaf/Z21hAaW5xrNy33ZRg=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVsxiSkwQSdYwejUx/t7xSPeiS1ZGzL1YURt0bMDnX///nAR uT23o5SFQYyLQVZMkaXk/z4m4xOVvwNtl3HDzGFlAhnCwMUpABNx6GZk2PnEoWfuxCVTrhncdiq6qJ YdHRXq1rNo+uH3zQ3z3lk8W8LwV8JiXuOXZd3sG5ZIGq6eHvBO1iRa9o6VXQWP8n29xrJePgA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-In overwrite mode the producer can reuse the memory of a record while the
-consumer is reading it. A consumer can only find out by reading
-producer_pos again after it has read the record: if the producer is less
-than a ring buffer size ahead of the record, the record was not
-overwritten.
+ringbuf_map_poll_kern() reports the ring as readable when
+ringbuf_avail_data_sz() is not zero, which in overwrite mode is
 
-This only works if the consumer cannot see the data of a new record before
-it sees the producer_pos update for that record. __bpf_ringbuf_reserve()
-updates producer_pos with smp_store_release(), and the BPF program writes
-the record data after it returns. smp_store_release() doesn't prevent
-stores after it from being reordered before it, so on weakly ordered
-architectures like arm64 the consumer can read data of the new record,
-then read the old producer_pos, and mistake partially overwritten data for
-a valid record.
+        over_pos = smp_load_acquire(&rb->overwrite_pos);
+        prod_pos = smp_load_acquire(&rb->producer_pos);
+        return min(prod_pos - cons_pos, prod_pos - over_pos);
 
-Add smp_wmb() after the producer_pos update in overwrite mode. It is only
-a compiler barrier on x86.
+__bpf_ringbuf_reserve() stores overwrite_pos before it publishes
+producer_pos. When the new record overwrites every record in the ring, it
+moves overwrite_pos up to the old producer_pos. A poll between the two
+stores computes prod_pos - over_pos == 0 and finds the ring empty, although
+the consumer is behind the producer.
 
-LKMM litmus test, where P0 is the producer and P1 the consumer:
+A consumer that polls at that moment goes back to sleep on unread
+records, and the commit of the new record does not wake it up, because
+bpf_ringbuf_commit() only wakes up the consumer for a record that starts
+at the offset of the consumer position in the ring. With a ring of 4096
+bytes and records that take 2048:
 
-  C rb-overwrite-data-vs-prodpos
+  consumer                            producers
+  consumed up to 0, epoll_wait()
+                                      reserve and commit R1 at 0;
+                                      consumer_pos is 0: wake up
+                                      reserve R2:
+                                        overwrite_pos = 2048
+  woken up, poll looks again:
+    over_pos 2048, prod_pos 2048,
+    nothing to read, sleep
+                                        producer_pos = 4096
+                                      commit R2, at 2048;
+                                      consumer_pos is 0: no wakeup
 
-  {}
+The consumer sleeps until a record starts at offset 0 again, which is the
+next one here.
 
-  P0(int *prod_pos, int *data)
-  {
-        smp_store_release(prod_pos, 1);
-        /* smp_wmb(); */
-        WRITE_ONCE(*data, 1);
-  }
+There is something to read whenever the consumer position is behind the
+producer position, in either mode. Compare those two and leave
+overwrite_pos out of it. bpf_ringbuf_query(BPF_RB_AVAIL_DATA) is
+unchanged.
 
-  P1(int *prod_pos, int *data)
-  {
-        int r0;
-        int r1;
+bpf_ringbuf_commit() needs no change. With this fix a consumer that waits
+in poll() sleeps only when it has caught up with the producer. The next
+record then starts at the consumer position, and its commit wakes the
+consumer up.
 
-        r0 = READ_ONCE(*data);
-        smp_rmb();
-        r1 = smp_load_acquire(prod_pos);
-  }
-
-  exists (1:r0=1 /\ 1:r1=0)
-
-The outcome is allowed without the smp_wmb() and forbidden with it.
+The missed wakeup follows from the code and was not reproduced, but the
+empty poll was. A user space loop that polled an overwritable ring, while a
+program overwrote it with records of more than half its size, occasionally
+found the ring empty. With this change it never did.
 
 Fixes: feeaf1346f80 ("bpf: Add overwrite mode for BPF ring buffer")
+Acked-by: Andrii Nakryiko <andrii@kernel.org>
 Reviewed-by: Tamir Duberstein <tamird@kernel.org>
-Acked-by: Xu Kuohai <xukuohai@huawei.com>
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- kernel/bpf/ringbuf.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ kernel/bpf/ringbuf.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
-index f3c16a464c71..d03d7e7790b1 100644
+index d03d7e7790b1..a12d8d022d57 100644
 --- a/kernel/bpf/ringbuf.c
 +++ b/kernel/bpf/ringbuf.c
-@@ -533,6 +533,16 @@ static void *__bpf_ringbuf_reserve(struct bpf_ringbuf *rb, u64 size)
- 	/* pairs with consumer's smp_load_acquire() */
- 	smp_store_release(&rb->producer_pos, new_prod_pos);
+@@ -337,12 +337,20 @@ static u32 ringbuf_total_data_sz(const struct bpf_ringbuf *rb)
+ static __poll_t ringbuf_map_poll_kern(struct bpf_map *map, struct file *filp,
+ 				      struct poll_table_struct *pts)
+ {
+-	struct bpf_ringbuf_map *rb_map;
++	struct bpf_ringbuf *rb = container_of(map, struct bpf_ringbuf_map, map)->rb;
++	unsigned long cons_pos, prod_pos;
  
-+	if (unlikely(rb->overwrite_mode)) {
-+		/*
-+		 * The consumer reads a record and then checks producer_pos to
-+		 * see if the record was overwritten in the meantime. Make sure
-+		 * it can't see the record data that our caller is going to write
-+		 * before it sees the producer_pos update above.
-+		 */
-+		smp_wmb();
-+	}
-+
- 	raw_res_spin_unlock_irqrestore(&rb->spinlock, flags);
+-	rb_map = container_of(map, struct bpf_ringbuf_map, map);
+-	poll_wait(filp, &rb_map->rb->waitq, pts);
++	poll_wait(filp, &rb->waitq, pts);
  
- 	return (void *)hdr + BPF_RINGBUF_HDR_SZ;
+-	if (ringbuf_avail_data_sz(rb_map->rb))
++	/*
++	 * In overwrite mode ringbuf_avail_data_sz() can return 0 for a ring
++	 * with unread records: a reservation can move overwrite_pos up to
++	 * producer_pos before it updates producer_pos. Check if the consumer
++	 * is behind the producer instead.
++	 */
++	cons_pos = smp_load_acquire(&rb->consumer_pos);
++	prod_pos = smp_load_acquire(&rb->producer_pos);
++	if (prod_pos != cons_pos)
+ 		return EPOLLIN | EPOLLRDNORM;
+ 	return 0;
+ }
 -- 
 2.53.1-Meta
 
