@@ -1,62 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368036;
-	b=2KxNwBZP8JL8JGGCQQ4usL9yOnX6mA/6DxYA8jIn6bA6S2oJcFAJKJEw3xKI+2TC1d4q
-	 YAvKV4qcqKOrBLrzTqsHbEGs61RNdhtm+MFbhKAbeL4zaWh3s29KqS0SsR4SViPrCi7MF
-	 uaSwE2acXC4lE31fD6/1HJ7DArB5nAaUZUFeYBigcmzgM0rGN9m+owvGsUbHc/Zk15aBU
-	 BdQlIoS94AG8fvF+hld6JSNlapVRNgVD8r0RQQMY+/AIXuJ8TQ4dMVM2Wj+CWt+qc7Alx
-	 HC9SegYDjQDkuvtxV5ciVvHaL+8OsZ8u2PbCENWdDJuKFLpRuguwjPP8qUVTcS1r8NQ==
+	t=1797370476;
+	b=0VlLSY/KWAD7+lsutBvGpUqkN51TXhk8HvyBHKOm7eCpP4q9T1S2rRXVWV1QPA1m+3jc
+	 fTjYGdpeyfryJf+sqvF5Dq2MWQ4LE7j2pX2QLRHCoVobaRLpODzxDFsPYXXr8RrbBMU9E
+	 Few6ap0Ae7ovO6/ilGN8/MeSjtJQHYG8sjdDoHPrmoEisSePNb/F98WfCjVC/+qQnI8eD
+	 2azq3SUqj66QKrW2ceynppsZBjAZkO0/YhEtGrDeEjt08vTeieU9J4hlOpW0jWMBN+BrW
+	 i1g77IVkxUgSPzBUmSaAzBW+NDwvj/gkej7gsZFaJmASjZFNBy6lQN/MKvW5B6kmM0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368036;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7AF4KBdIV6CUI+dXnqYiSMQVvzcmoRkOswZ6se6Ob+M=;
-	b=fJW4Gy3qufRwlSk4yRLJyzOOr9nTxUUb+Sq518W5xJK4H9Oz6LOG3nY3B2zF+xvpP/BD
-	 TTJUPe6ArJBc4UfqwLvy59Xghy9ERBqMuYDrzXstBac7OJmBLDKiNNtAk+eM+pE2BDriP
-	 JtOUbT7WF58f7ysLlWMtJIBjd968KpX7Azlp+8rQXjVbolauhETnCREU/85A87VguGpq2
-	 r+T1h2dM1ctyMXGU8BTrnmsAhnKFL5HIcg+dhfgKfTxZsXi0iZ7Dofa4TLowJJud9qSxF
-	 rSYA2D+BFc76FDElQG+VFRHcyF9RYs7MO6ayt0AzQQLvqWm+00Ws89wWpeBEbFWBxgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370476;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PmrDuucF6e3oCv6UVs39ZTaODaKMp60oXG9ZQy81Gd0=;
+	b=DBR6HKLbEa32vkzqAJqSRyfAEs2oOse8+jTkVu+LUtJgTuKxhYBSLJuvmxwbERQdw7J/
+	 02wp9+gTelrmGxHVQpDlYRpmoeGvd6RP1C+6dlv7ZBXE7weSigBSEI2emNzNDvJc68bMF
+	 w6Z0GbtC/HBzkGLOqE4Bk8tdlm5U5je8xS6prNoV/TTqtO1zAeH2irIdydqFuepR4hnMk
+	 MDW1GhaXklgEQ99fLihHas/aNUVeGSxZLHZZ4GMHtfkT5Nm+rTBIoB49iUNPSUrscqiA3
+	 AYAhnvWB1liJVUb7myPHVgQUleHHy0WweUCWH60UOYPeGho0RMFEETkVwqtmLTT1Vmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKoX84tW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kr7B6LSR;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42B7606A69A;
-	Tue, 15 Dec 2026 20:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B50AA606A321
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 21:34:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B50AA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKoX84tW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AFF91F0157C;
-	Tue, 15 Dec 2026 20:53:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797368036;
-	bh=7AF4KBdIV6CUI+dXnqYiSMQVvzcmoRkOswZ6se6Ob+M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WKoX84tW6lpWWNTg7Pkml6rpfmKPChhtomAr/nBsyjhW7DWXlN/dc3gzf0e5mEiS1
-	 12WHsIVgZvKbZkjn9bjzC4WxwJmQaS2yWjPOXEOC+QkzEkfGRGl5AqBnEEVVDMPjdy
-	 3jlB0ZCmIt0SAan6Vni4k39ZXZR4yyJju0fcp/+GVxXvdzCTAtAY4tlOVCg804yYWP
-	 h04Cafl/8v/tHkL2jPplX9OLWpNhf2RSPqcLkiaIHVg5Kcg6CTqMOpwb0WYzNjgC9/
-	 yirc0anpzOAKOXDsumheDWdK7ztkeFs/JqthHAGaF/QUYSEVNCSC8G3KZpsdrXwAmN
-	 r74ApPQNcQqfg==
-From: Tejun Heo <tj@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Oleg Nesterov <oleg@redhat.com>,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 13/13] cgroup: Remove CSS_TASK_ITER_PROCS and css_set->dying_tasks
-Date: Tue, 15 Dec 2026 10:53:42 -1000
-Message-ID: <20261215205342.1042564-14-tj@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215205342.1042564-1-tj@kernel.org>
-References: <20261215205342.1042564-1-tj@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kr7B6LSR
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso765873b3a.1
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 13:34:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797370475; x=1797975275; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PmrDuucF6e3oCv6UVs39ZTaODaKMp60oXG9ZQy81Gd0=;
+        b=kr7B6LSR9v4m0T4yA3q6ZPXVg8yDuL/pUUyckXly0DAhBQ3gU9kjkbLkWgEoYluXl2
+         B3i3dI3JG0jNTdhgKMhPiaWUmlYt0K4Zo8naK37C++ifdNBMoJcZMvY961+uS/gUWLIK
+         5/1Cx7TYWq0iI9Uf2sqz4r6wCrCpb3AonD3sPr6pzMQTdM+CKrmTr4zyB5hhIbfcFJ9E
+         J+EBYkbbyzzlKvIHxnH/d3+45KOhgCGb931kijJkIGXDM+DIKx7+q9ujpb9yHhMiUbhe
+         1MXPXLNHknxpokYj0Pf8tbF7aUh5IJEh01VKsX7ZynNyWuLHLisBS5vFLt2OdwXH65ND
+         GxRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797370475; x=1797975275;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PmrDuucF6e3oCv6UVs39ZTaODaKMp60oXG9ZQy81Gd0=;
+        b=eoty3O084l0WDKWkvUaXChQq7kxvUd0KrWLNSvF3szxLASdnnNpqP0lPilgPhpQt4E
+         1mfcrQztPlJ8uJavHmBqjK/28+fIcgeuvWaCF++/oLmwkWJGDkfqXiSEHHreDi20/naY
+         E7rllSTXv5HrzX1j9xjsGxpwZoixNcQiTQPRZ9uTdyjGRdDmGSh/JYVANCoJVt3UU2g+
+         BHqRir9+hkXKv6OSzWDmxVrNwwu19XY5t7gVGN9fMZ5LNBUCxxskX0okXQZ4/jVLt2x7
+         v7f7Yj2cvniZDtRNlC+/0t6/jQgtsviynRDntQoMk5x88xMPicjd83r1BJXYDJoeDedK
+         dPgw==
+X-Forwarded-Encrypted: i=1; AL+hErGSmVYi5ddxeOu6J5sEXpcYYruGjvYwDWSewnWQdWBRbf+1RSQhM7otZB9Oke6XTfqR6HU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGA8vK3pHXNPp1h5G8ZZWAjbCVc/3G+8PyQJL+ksbxCEy5kLQlv
+	KIBNFljIObKM5j78WgxokLQUHoyLqDigT/L8uYa6lkwhHg5ImXDUYpuz1BEqxs8iH+g=
+X-Gm-Gg: AZFdTZcJQhQ8yPPCkOfX88hqKDwHcngcGYKLfNddMpurXBTbosZZOUYeS9OUTq2YeSU
+	gfW0bHgWJJv3785O0H5I1oKUvkn25T4T9tzZfUKrLWA/IxLGNJSVb1RoU/t7/4kCNjVnzWGMy+A
+	Wu7jGJAzpqw6mjaio/hcvu6HY6+V9agdktVvGmAqX549O5LeYtb1BjmndXDJLsZV9YtgBYGhUJT
+	uzjHcDYArsHf3qfDifJCjmTBnIdXg7xBvwIxeG3e4wAijiTaW8Hui+0ZWm3+aMJV41Lm491i7Gu
+	frOu7IkFqPOZLWNiBjqsNU4fMNV54C89uZI6L0+/MwWiTBEc/ne8vO2fOR8P77gyQR4bZGYs3HW
+	PF+zUzDQcxk0gJx9wNjT4NUwqmQAKmbPL21zY+80zZVMY8kLImB7B8fk3BVm4CFZWp0ODG+jn5k
+	onxFmSxP6CmgXiuXKRtFVHV2CYVroNKxrVU28g5VlYt2F98Txg41pIOxATSUNOEB87EaQD3rehN
+	oFnEVvgMTa6552MTOQ3xvN99mJBZbozYL7oJcktTXdXl9DBSgFcwo3y1aPm56gAxyCNhpQKp9KW
+	ogvUqilV6Kr347NsluAe8pjA0JlKmrRDf3Qyz0uskBFefkRRpiWBPXV2ElU+sl+iI8a24a5z2tO
+	8pitaw+TI0XxPpTlAksNzchTwZz6cgDaD3rDrMdSIgmxALlP7
+X-Received: by 2002:a05:6a00:ac8a:b0:8c6:37f1:16cb with SMTP id d2e1a72fcca58-8f0a3515fc3mr79041b3a.47.1797370474991;
+        Tue, 15 Dec 2026 13:34:34 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703697sm3254896b3a.13.2026.12.15.13.34.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 13:34:34 -0800 (PST)
+Message-ID: <a9f1f15c-adaf-480f-b0ff-a6b90299575d@kernel.dk>
+Date: Tue, 15 Dec 2026 14:34:33 -0700
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,226 +93,50 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/3] io_uring/net: expose sockaddr filter context for
+ SENDMSG and BIND
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Zixin Wang <w1355457260@gmail.com>, io-uring@vger.kernel.org
+Cc: Pavel Begunkov <asml.silence@gmail.com>, linux-api@vger.kernel.org,
+ Christian Brauner <brauner@kernel.org>, bpf@vger.kernel.org,
+ Shouvik Kar <auxcorelabs@gmail.com>
+References: <20261215-b4-io-uring-sendmsg-bind-v1-0-cfc3b2e4a8c2@gmail.com>
+ <DNLGH2EYA9G0.WFF2P9M7T8J6@gmail.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <DNLGH2EYA9G0.WFF2P9M7T8J6@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Processes are walked with css_proc_iter and CSS_TASK_ITER_PROCS has no users
-left. Remove it. css_set->dying_tasks only existed to keep a dead leader
-with live threads visible to such walks, so remove it too. A dead leader now
-leaves the css_set lists like any other task. The remaining walks see the
-same tasks as before, as a walk without the flag always skipped
-->dying_tasks.
+On 12/15/26 9:43 AM, Alexei Starovoitov wrote:
+> On Tue, Dec 15, 2026 at 03:03 AM Zixin Wang <w1355457260@gmail.com> wrote:
+>> That means a policy that constrains CONNECT destinations can be bypassed
+>> by using SENDMSG on an unconnected socket, and BIND cannot be filtered
+>> by local address at all. The RFC patches extend the existing filter
+>> context to those opcodes.
+> 
+> I don't think we need this. cgroup-bpf does it today, for both io_uring
+> and syscalls:
+> 
+>   SEC("cgroup/sendmsg4")
+>   int sendmsg4(struct bpf_sock_addr *ctx)
+>   {
+>           return ctx->user_ip4 == allowed_ip;
+>   }
+> 
+> Same for cgroup/bind4 and cgroup/connect4.
+> 
+> With this series the task can still bypass the filter:
+> 
+>   request                               filter sees     kernel uses
+>   ------------------------------------  --------------  -----------
+>   sendmsg(2) to A                       nothing         A
+>   SEND or SEND_ZC with A in sqe->addr2  no address      A
 
-A task is taken off the lists by cgroup_task_dead() while it is still
-referenced, so a task that css_task_iter_next() finds always has a
-reference. The tryget and the retry loop which 057dac23d329 ("cgroup: Avoid
-iteration of dying tasks with zero refcount") added go back to a plain get.
+You're missing that the io_uring filters are explicitly cbpf so they can
+be used in sandboxes, where ebpf is generally not allowed. cgroup-bpf is
+more of an admin filter, ours are more like seccomp filters.
 
-->cur_tasks_head of css_task_iter only told ->dying_tasks apart and goes
-away too, and with it css_task_iter_advance_css_set(), which is down to
-setting it.
-
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
----
- include/linux/cgroup-defs.h |  1 -
- include/linux/cgroup.h      |  2 -
- kernel/cgroup/cgroup.c      | 88 ++++++-------------------------------
- 3 files changed, 13 insertions(+), 78 deletions(-)
-
-diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index db5bb39a6fed..1eeab85784e2 100644
---- a/include/linux/cgroup-defs.h
-+++ b/include/linux/cgroup-defs.h
-@@ -318,7 +318,6 @@ struct css_set {
- 	 */
- 	struct list_head tasks;
- 	struct list_head mg_tasks;
--	struct list_head dying_tasks;
- 
- 	/*
- 	 * The signal_structs of the processes which belong to this css_set,
-diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index 83780a3fe78a..0e016b7bdd74 100644
---- a/include/linux/cgroup.h
-+++ b/include/linux/cgroup.h
-@@ -52,7 +52,6 @@ struct kernel_clone_args;
- #define CGROUP_HAS_SUBSYS_CONFIG	(CGROUP_SUBSYS_COUNT > 0)
- 
- enum css_task_iter_flags {
--	CSS_TASK_ITER_PROCS    = (1U << 0),  /* walk only threadgroup leaders */
- 	CSS_TASK_ITER_THREADED = (1U << 1),  /* walk all threaded css_sets in the domain */
- 	CSS_TASK_ITER_WITH_DEAD = (1U << 2),  /* include exiting tasks */
- };
-@@ -91,7 +90,6 @@ struct css_task_iter {
- 	struct css_set_iter		csi;
- 	unsigned int			flags;
- 
--	struct list_head		*cur_tasks_head;
- 	struct task_struct		*cur_task;
- };
- 
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index 2ff432cf4e4a..311a0494d56c 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -718,7 +718,6 @@ struct css_set init_css_set = {
- 	.dom_cset		= &init_css_set,
- 	.tasks			= LIST_HEAD_INIT(init_css_set.tasks),
- 	.mg_tasks		= LIST_HEAD_INIT(init_css_set.mg_tasks),
--	.dying_tasks		= LIST_HEAD_INIT(init_css_set.dying_tasks),
- 	.procs			= LIST_HEAD_INIT(init_css_set.procs),
- 	.cset_iters		= LIST_HEAD_INIT(init_css_set.cset_iters),
- 	.threaded_csets		= LIST_HEAD_INIT(init_css_set.threaded_csets),
-@@ -1460,7 +1459,6 @@ static struct css_set *find_css_set(struct css_set *old_cset,
- 	cset->dom_cset = cset;
- 	INIT_LIST_HEAD(&cset->tasks);
- 	INIT_LIST_HEAD(&cset->mg_tasks);
--	INIT_LIST_HEAD(&cset->dying_tasks);
- 	INIT_LIST_HEAD(&cset->procs);
- 	INIT_LIST_HEAD(&cset->cset_iters);
- 	INIT_LIST_HEAD(&cset->threaded_csets);
-@@ -5470,28 +5468,6 @@ static void css_set_iter_end(struct css_set_iter *csi)
- 		put_css_set(csi->cur_dcset);
- }
- 
--/**
-- * css_task_iter_advance_css_set - advance a task iterator to the next css_set
-- * @it: the iterator to advance
-- *
-- * Advance @it to the next css_set to walk.
-- */
--static void css_task_iter_advance_css_set(struct css_task_iter *it)
--{
--	struct css_set *cset;
--
--	lockdep_assert_held(&css_set_lock);
--
--	/*
--	 * This starts @it on ->tasks whether it has tasks or not.
--	 * css_task_iter_advance() moves on from an empty list like it does from
--	 * one it is done with.
--	 */
--	cset = css_set_iter_next(&it->csi);
--	if (cset)
--		it->cur_tasks_head = &cset->tasks;
--}
--
- /**
-  * css_task_iter_advance - Advance a task iterator by one task
-  * @it: the iterator to advance
-@@ -5514,19 +5490,13 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
- 		return NULL;
- 
- 	/*
--	 * We go through cset tasks, mg_tasks and dying_tasks, when consumed we
--	 * move onto the next cset.
-+	 * Walk ->tasks and then ->mg_tasks of the css_set, then move on to the
-+	 * next css_set.
- 	 */
--	if (it->csi.pos == &it->csi.cur_cset->tasks) {
--		it->cur_tasks_head = &it->csi.cur_cset->mg_tasks;
--		it->csi.pos = it->cur_tasks_head->next;
--	}
-+	if (it->csi.pos == &it->csi.cur_cset->tasks)
-+		it->csi.pos = it->csi.cur_cset->mg_tasks.next;
- 	if (it->csi.pos == &it->csi.cur_cset->mg_tasks) {
--		it->cur_tasks_head = &it->csi.cur_cset->dying_tasks;
--		it->csi.pos = it->cur_tasks_head->next;
--	}
--	if (it->csi.pos == &it->csi.cur_cset->dying_tasks) {
--		css_task_iter_advance_css_set(it);
-+		css_set_iter_next(&it->csi);
- 		goto repeat;
- 	}
- 
-@@ -5534,29 +5504,14 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
- 	it->csi.pos = it->csi.pos->next;
- 
- 	/*
--	 * Hide tasks that are exiting but not yet removed by default. Keep
--	 * zombie leaders with live threads visible. Usages that need to walk
--	 * every existing task can opt out via CSS_TASK_ITER_WITH_DEAD.
-+	 * Hide tasks that are exiting but not yet removed by default. Usages
-+	 * that need to walk every existing task can opt out via
-+	 * CSS_TASK_ITER_WITH_DEAD.
- 	 */
- 	if (!(it->flags & CSS_TASK_ITER_WITH_DEAD) &&
- 	    (task->flags & PF_EXITING) && !atomic_read(&task->signal->live))
- 		goto repeat;
- 
--	if (it->flags & CSS_TASK_ITER_PROCS) {
--		/* if PROCS, skip over tasks which aren't group leaders */
--		if (!thread_group_leader(task))
--			goto repeat;
--
--		/* and dying leaders w/o live member threads */
--		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks &&
--		    !atomic_read(&task->signal->live))
--			goto repeat;
--	} else {
--		/* skip all dying ones */
--		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks)
--			goto repeat;
--	}
--
- 	return task;
- }
- 
-@@ -5583,7 +5538,7 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
- 	it->flags = flags;
- 	css_set_iter_start(&it->csi, css, flags & CSS_TASK_ITER_THREADED,
- 			   offsetof(struct css_set, tasks));
--	css_task_iter_advance_css_set(it);
-+	css_set_iter_next(&it->csi);
- 
- 	spin_unlock_irqrestore(&css_set_lock, irqflags);
- }
-@@ -5608,14 +5563,9 @@ struct task_struct *css_task_iter_next(struct css_task_iter *it)
- 
- 	spin_lock_irqsave(&css_set_lock, irqflags);
- 
--	while ((task = css_task_iter_advance(it))) {
--		/* a task on dying_tasks with zero refcount is only valid for
--		 * RCU readers, not even interesting for
--		 * CSS_TASK_ITER_WITH_DEAD, find another one */
--		it->cur_task = tryget_task_struct(task);
--		if (it->cur_task)
--			break;
--	}
-+	task = css_task_iter_advance(it);
-+	if (task)
-+		it->cur_task = get_task_struct(task);
- 
- 	spin_unlock_irqrestore(&css_set_lock, irqflags);
- 
-@@ -7713,9 +7663,6 @@ static void do_cgroup_task_dead(struct task_struct *tsk)
- 	css_set_move_task(tsk, cset, NULL, false);
- 	css_set_add_nr_tasks(cset, -1);
- 	tsk->signal->cset_nr_tasks--;
--	/* matches the signal->live check in css_task_iter_advance() */
--	if (thread_group_leader(tsk) && atomic_read(&tsk->signal->live))
--		list_add_tail(&tsk->cg_list, &cset->dying_tasks);
- 
- 	if (dl_task(tsk))
- 		dec_dl_tasks_cs(tsk);
-@@ -7798,16 +7745,7 @@ void cgroup_task_release(struct task_struct *task)
- 
- void cgroup_task_free(struct task_struct *task)
- {
--	struct css_set *cset = task_css_set(task);
--
--	if (!list_empty(&task->cg_list)) {
--		spin_lock_irq(&css_set_lock);
--		css_set_skip_iters(task_css_set(task), &task->cg_list);
--		list_del_init(&task->cg_list);
--		spin_unlock_irq(&css_set_lock);
--	}
--
--	put_css_set(cset);
-+	put_css_set(task_css_set(task));
- }
- 
- static int __init cgroup_disable(char *str)
 -- 
-2.56.1
-
+Jens Axboe
