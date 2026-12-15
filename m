@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797311541;
-	b=3TdIks1Lhs4CyvR0p/FAVGJoBnwMsUFiI8FZs2llt4z0QVEoTXEBdL73+hI3z9Re0xaj
-	 sJEL0GDM/Y1Lm12XqdnimF/B1aXKL46GJKUNZJYNEmYjGTd7SQB3p3NLN3d7PSF+Dsm+v
-	 Cw8MEscAgm942j+DKN7+NE+p+smWRr/Ntd+ABZ5BAkFevBDPqIbWYiBEU92wsgHupIzi+
-	 n/4KZEAikCRkTDO/y+OgrYIbg1s4+ZQyDJbkgdTJ63NNxUB8yqPJbhRUGtP6A0mG/vJEz
-	 ikPz8OxuWFvwuN6iPxi9QrJFPCa7JPscIxNFwoMg43Tp/GFJ+q6G6cb07OsROKTtHOw==
+	t=1797311658;
+	b=d1paHZanEgWmFld5faawRv4DpUhWQ4U4bncF879HM0jVR5+rvTGwgoBA6E8+W+ExeFcy
+	 Ci91vnxZJCUhAldFWztGPkAR9ZsEgofOLTN6Zy01RTg5Eu5jl/6zNwShDN+8rrJ0f1CSI
+	 Q5PjDjISyt9z0OIaOKu3rngHsRs50J2J3inpYEoSC6HyiUiD5AxpVDoDstKSwbN6M6FS8
+	 X8wFKPmhIZd15j2qS/oQjj+FVpMe3Yyl2uL/JsN8BwkO62lDpQ8SbXVOXKZYYVwZ0vUxV
+	 07Brcy2mujMMBZ8qLG5sBpXHZ9A16PMF7iKRzRjTMa7wl+aJrPIOTfSoItuMFNSSGIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797311541;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pixhGHcf8AvZruLLygZ1EHsfSWdfrAap+9sEwdkW6jI=;
-	b=VVFtfbobm2Dyt822tkVTf9cqQ6NJQ2FqxfVlWQ7xS4JaNLLbPwPhmh7LUajKeK2ZLR4e
-	 kURqgxhoyo1dguAdYeYlTrw0IAPu8qlIRG8GpT9Nj2GYL8O8uEMOW0Qz+v8v577+z2VRS
-	 zkuNnngzS77MG+vxjgV1uibdk2Dc+o/qHLP4Y6HreoqrVgdkPwF4t4ryFUrBPjXD8Qca9
-	 KGMjwt9m7d1DFADEUHWrRy1/uxGF2daa25mjJHoO7ksMkEnoU+XJAD6DBiU3rv7o4vPXn
-	 T+k2c1cviniL2cTlw0jBM0Hkrcekmcg+RaKwnMzYMXzVJ60c3S8pni0gUNg+ibzKVmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797311658;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yI9VhBdME7O0HqubQ9Mdt0kIzCJExtn4uiDt7RT+9gM=;
+	b=KrHt3hQrmL59NmSrixQJxRWOpq670FQuDmXSZRYXfUeOcd2oscqaf1gJ0GH5B9WwIxOL
+	 9wfOoEFBvDvwmJ4nnNZeOPP10cpRo3Bnd5ex8fVQd8jeliK47cqsHz10RMQO6BaDxSReW
+	 cB73lTuijcNAmMDq0hwD2OjG23gGucie2AAAyFKVszQsSaB8juGvOekkq74e2+C5rVSrB
+	 +y3qasxkTIdbcWN87wSrtKsrhBGFYTA3BGNuu6YEmin9Mm1GZhWt3Ip1tQIzOe3WQZAN7
+	 Hy0Dp1f95cg+giFCcejxuA46fI+pLaDy/MBSdjGOXmo3IEB7sRW7tUAWEGQCTSezq8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkwEtlVa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dE++mzsh;
+	arc=none smtp.remote-ip=91.218.175.108
+Received: from mta0.migadu.com (out-108.mta0.migadu.com [91.218.175.108])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F5C606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 05:12:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C641D606A31F
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 05:14:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C641D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkwEtlVa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAFEC1F01564;
-	Tue, 15 Dec 2026 05:12:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797311541;
-	bh=pixhGHcf8AvZruLLygZ1EHsfSWdfrAap+9sEwdkW6jI=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=XkwEtlVaXF/zUgZnBvXnGjdNx07tdBykxfBih3CSoh3X74ErPIGfJAWD8SPhIZICh
-	 yqx3L69eEdZLpEKHRAAbBekN2+xYUrZXS0EEeO4f49rF1I5m8G88O4xmw0jHpGMsd6
-	 gZxgmX0bs96tntcVTfH5mjIrC2dcGyQS6+6od/eYXvj2zQ0iIKz5aXrJIqUUVs+Zlm
-	 z0+9TaUhE+aJkkCLCjhzFFNB+cQsqjIRZYzSjfZErnPVHJ/36wKO8usDMyw215BnrN
-	 aH6KCKk9nxL4EHgm5DlS4PjhKGK8pzx7kI0cHrGPS8AguCwLn86dGfGUrVSjYid+F3
-	 l+RT2efAZbrlA==
-Message-ID: <sashiko-outbox-270000@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 1/2] libbpf: Count modifier steps in
- btf_dedup_identical_types() depth
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ahmad Wicaksono" <supersonix03@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261215050257.8235-2-supersonix03@gmail.com>
-References: <20261215050257.8235-1-supersonix03@gmail.com>
- <20261215050257.8235-2-supersonix03@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dE++mzsh
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=txVdYnrEr9b4SPA3iVJFqKjPdRzfsy9iSXy+vuMEjMg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797311654; v=1; x=1797916454;
+ b=dE++mzshhhFk/nv4a0ldnI0IIugt9iSnfQj7EddRlygVHmJ5EmC+7w/wZRF7eSSNF2kv56xA
+ 2AUcDqPkpR5oPveATpyartXkZnsFQtJMRS0PSL0Xaps0Z/kRX7yxE9w78uBVszjmvU5xJkugNEm
+ iHYT1zcpWRzaBHHwlsEgi++o=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id dcb90b8c71726dc9;
+	Tue, 15 Dec 2026 05:14:14 +0000
+X-Mizu-Trace-ID: dcb90b8c71726dc9
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9838d2ff-6022-420c-9948-759436f9b28e@linux.dev>
+Date: Tue, 15 Dec 2026 13:14:04 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,58 +58,116 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 05:12:20 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next] bpf: Drop rcu_work from struct bpf_prog_aux
+To: Pu Lehui <pulehui@huaweicloud.com>, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>,
+ Yonghong Song <yonghong.song@linux.dev>, Song Liu <song@kernel.org>,
+ Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Pu Lehui <pulehui@huawei.com>
+References: <20261215021124.3640150-1-pulehui@huaweicloud.com>
+Content-Language: en-US
+From: Leon Hwang <leon.hwang@linux.dev>
+In-Reply-To: <20261215021124.3640150-1-pulehui@huaweicloud.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] libbpf: missing id1 =3D=3D id2 short-circuit in
-  btf_dedup_identical_types()
---
+On 15/12/26 10:11, Pu Lehui wrote:
+> From: Pu Lehui <pulehui@huawei.com>
+> 
+> Commit 4eaf4d71b91a ("bpf: Keep the symbols of a program until it has
+> ended") added `struct rcu_work rwork` to the anonymous union in `struct
+> bpf_prog_aux`. On 64-bit architectures without lockdep, `struct
+> rcu_work` is 56 bytes compared to 32 bytes for `struct work_struct`,
+> growing `struct bpf_prog_aux` by 24 bytes.
 
-commit fdff0495caa460ef6de9d48717ef4c5347aa9a45
-Author: Ahmad Wicaksono <supersonix03@gmail.com>
+Nice to see the memory footprint reduced.
 
-libbpf: Count modifier steps in btf_dedup_identical_types() depth
+> 
+> In `bpf_prog_free_deferred()`, the program's last reference is already
+> gone, there is no concurrent requeueing, and nothing ever calls
+> `flush_rcu_work()` on `aux->rwork`. Drop the unnecessary `rwork` member
+> to reduce `struct bpf_prog_aux` size, and reuse the existing `aux->rcu`
+> and `aux->work` fields by calling `call_rcu()` and scheduling
+> `bpf_prog_free_images()` on `bpf_prog_free_wq` in the RCU callback. This
+> follows the same union reuse pattern already used by
+> `__bpf_prog_put_noref()` and `bpf_prog_free()`.
+> 
+> Signed-off-by: Pu Lehui <pulehui@huawei.com>
+> ---
+>  include/linux/bpf.h |  1 -
+>  kernel/bpf/core.c   | 15 +++++++++++----
+>  2 files changed, 11 insertions(+), 5 deletions(-)
+> 
+> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+> index 2b2d7df14575..40335120ba8c 100644
+> --- a/include/linux/bpf.h
+> +++ b/include/linux/bpf.h
+> @@ -2073,7 +2073,6 @@ struct bpf_prog_aux {
+>  	union {
+>  		struct work_struct work;
+>  		struct rcu_head	rcu;
+> -		struct rcu_work rwork;
+>  	};
+>  	struct bpf_stream *stream[2];
+>  	spinlock_t st_ops_assoc_lock; /* protects st_ops_assoc */
+> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+> index dc000a6e137f..663808b39ce8 100644
+> --- a/kernel/bpf/core.c
+> +++ b/kernel/bpf/core.c
+> @@ -3645,7 +3645,7 @@ static void bpf_prog_free_images(struct work_struct *work)
+>  	struct bpf_prog_aux *aux;
+>  	int i;
+>  
+> -	aux = container_of(to_rcu_work(work), struct bpf_prog_aux, rwork);
+> +	aux = container_of(work, struct bpf_prog_aux, work);
+>  	for (i = 0; i < aux->func_cnt; i++) {
+>  		/* We can just unlink the subprog poke descriptor table as
+>  		 * it was originally linked to the main program and is also
+> @@ -3666,6 +3666,14 @@ static void bpf_prog_free_images(struct work_struct *work)
+>  	}
+>  }
+>  
+> +static void bpf_prog_free_images_rcu(struct rcu_head *rcu)
+> +{
+> +	struct bpf_prog_aux *aux = container_of(rcu, struct bpf_prog_aux, rcu);
+> +
+> +	INIT_WORK(&aux->work, bpf_prog_free_images);
+> +	queue_work(bpf_prog_free_wq, &aux->work);
+> +}
+> +
+>  /* Nobody calls the function any more. The image goes with the owner */
+>  static void bpf_prog_kallsyms_del_entry(struct bpf_prog *entry)
+>  {
+> @@ -3713,11 +3721,10 @@ static void bpf_prog_free_deferred(struct work_struct *work)
+>  	if (aux->dst_trampoline)
+>  		bpf_trampoline_put(aux->dst_trampoline);
+>  	/* The symbols are looked up under rcu_read_lock() */
+> -	INIT_RCU_WORK(&aux->rwork, bpf_prog_free_images);
+>  	if (ksyms)
+> -		queue_rcu_work(bpf_prog_free_wq, &aux->rwork);
+> +		call_rcu(&aux->rcu, bpf_prog_free_images_rcu);
 
-This commit decrements depth before jumping to recur for modifier, pointer,
-typedef, and func types in btf_dedup_identical_types() so that cycles made
-only of those types hit the depth limit and terminate.
 
-> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-> index 189d0496db3b1..671bbf9974f64 100644
-> --- a/tools/lib/bpf/btf.c
-> +++ b/tools/lib/bpf/btf.c
-> @@ -5191,6 +5191,7 @@ static bool btf_dedup_identical_types(struct btf_de=
-dup *d, __u32 id1, __u32 id2,
->  			return false;
->  		id1 =3D t1->type;
->  		id2 =3D t2->type;
-> +		depth--;
->  		goto recur;
+Should call 'call_rcu_hurry()' here instead of 'call_rcu()'?
+'queue_rcu_work()' internally calls 'call_rcu_hurry()'.
 
-[Severity: Low]
-Should this short-circuit and return true when id1 =3D=3D id2 before decrem=
-enting
-depth and jumping to recur?
+Other than this nit,
 
-Without that check, duplicate modifiers or pointers with matching info and
-name_off pointing to the same type ID now return false at depth =3D=3D 1, s=
-ince
-recur rejects depth <=3D 0.  Unlike the array, struct/union, and func_proto
-branches, this regression fails to short-circuit equal child type IDs.
+Acked-by: Leon Hwang <leon.hwang@linux.dev>
 
-It also causes duplicate pointers or modifiers referencing the same recursi=
-ve
-typedef cycle (e.g., ptr1 -> P and ptr2 -> P where typedef P -> ptr3 -> P) =
-to
-loop on (P, P) until depth runs out and return false, leaving identical typ=
-es
-un-deduplicated.
+Thanks,
+Leon
 
-Returning true when id1 =3D=3D id2 before depth-- (or at recur before check=
-ing
-depth <=3D 0) avoids both false negatives.
+>  	else
+> -		bpf_prog_free_images(&aux->rwork.work);
+> +		bpf_prog_free_images(work);
+>  }
+>  
+>  void bpf_prog_free(struct bpf_prog *fp)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215050257.8235=
--1-supersonix03@gmail.com?part=3D1
