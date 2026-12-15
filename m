@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350572;
-	b=wBrM+koJkx3iZxfAu6IK1aVkBi5ot/wqQtTKzcUoy7pfplxkJshKKmYlLZR88QeYPpKb
-	 yf3MzlGJE8pBH1T2yN0lx9jkPY4+NEp76gvT7CsBSZWc3P56+VSB2XFcVMHb/pC3Wxyy2
-	 e3+5Xd3sUl4YusRZCwZhKZfXhIFp9VKYqNrNB4MnaNC6Qf2GKuwEYCmQ3Jymjf+vm73nZ
-	 jx3cOnYYKzMWirpYpAgw/iLm2+cmQAXGDV5wXPOspe4lbr5rzcr8MSEF0LhDvXbwAWuM2
-	 foMrIpU1xhx64a8NdJzo+qMPJOCgq1Jy3Qgo4elg1olX8VwsOjAK0Flc0OWaUE9pBaw==
+	t=1797350594;
+	b=smNk+ISpTVbqzkOKcp2M31w387qT7/AKnNJCBz8orS65PjcmciA2u3vXbwj+eUUSpYFG
+	 W0uL7uzQXWk8E+8vk7hUgcguwxc9/euvtDtRzBeRAE87k0R0vykKXkiEqp142eWiF8ruA
+	 v70x/GGcnVBuYQ6oG8wpL6ZCCAqvOErRwMRw0vAaow41LFbXuMfbx/jOaf9kRh+esSu2r
+	 2IgaJQW3vdrf/bOgKO0vs28TMmbxG58jkb9ch8MkuulI5LTq+Od8CHzCqmFbgvbmghFwD
+	 XIp6vBFtvfygXNTV+YPyQseDeylAaOM0+A1fs3g3OP5jFllYItZNgemAnzmsQj0QmHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350572;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tu/68KPdEI1xhfTKqRfy+njZ1fBXKk42f4VkJsYZ3Go=;
-	b=cxR27Edi/lzsoBqWcGa3CxG+30WxqESZQw9X6ybTZ1/sdOr22LxJR1U2EZCHqpVag0tU
-	 0j9DqyPDRdQ18/ylaV+0UwGBPK3f/9TuSM1DDPYtZ/1YELB+QPRbFTfnmtH1kaNGIQcXn
-	 Us7PYOi+nfMO1AECewVQUR85LxD8vpO+ps5z0eaygDoMWFBUhca7aZNoGhpWDh0DPVBzn
-	 DGxyV3VtkuYoKbe4F6tayUkHVaGiQMKwxuhO3//LG4S/jRoInn/VKLt02y0TGus++rzVb
-	 42JJmYUGdY1T8beF1Dm5463l5vYqnIPz05o4HG0Xx3qfXHfjAM7ojx+kK2phazChnDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350594;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=RbZEPDmT0I3XmVpXlEg/lSdx/lQVJsy1kPniUiwAfKA=;
+	b=bzL70zLm1AcaKaPChHUN4UEqKxD7TUY0TTKR4pI9fHeBQqtFi49YyrtBcmqCBpgS+khc
+	 n3ffS04OUkhQ++vTTBWGOmG3ML5Qw4xeJGImOncl7AD8ctq9W0EFpvmHm0fMXSUtj3Ovm
+	 e2foFt8m34ROANtWWSm9Sk+vcmYPX4NomhF6xS417bo/ZdfDrPMcbeAlw6fyp+LOnoAFn
+	 il4nvkjdbDnUyvVoj44EUMYXVPZRGBtVmIPW146ZpAajKwdvyrXGvleoH0kJX34OLowKA
+	 O2pvR/utVLtk70kyB9i5OyujYdVJXdEz4KuVKhIZ7i+IJIaDtf61z0Z6QHebOtTCceQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghQJvHti;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZHw0Ttd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F3C606A322;
-	Tue, 15 Dec 2026 16:02:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A228606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:03:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghQJvHti
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 822241F01564;
-	Tue, 15 Dec 2026 16:02:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZHw0Ttd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94791F00936;
+	Tue, 15 Dec 2026 16:03:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797350572;
-	bh=tu/68KPdEI1xhfTKqRfy+njZ1fBXKk42f4VkJsYZ3Go=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ghQJvHtirXDvJy0ZUIo+eULFGvbB+SZVTnow0zVZ0bqIi8E1ZyLRgjc1OQjdqsF02
-	 z3O8g9UQ1uGM7xNYIHmLSRorx1j9Jhit337/062txYarnW0PHqC4Ef1CDpYIRw739n
-	 7Jdqfp1JtVoKxdWc0MMEkoyFtkBei2rtUqWIJW5JmjLjPLJvoLBHJ46YKIqPye7owJ
-	 WmYu/OF5zhnmzNV4AO5/Xtof3M7c+M0Tz6JXTJS0+uRyntD7YuxlHm9jT1htYoIXEB
-	 RUWWvqJ2ldrzlA+ENFZz8TCqYnZQHKFYbsQDyTIKJALoSkS2CcBdBlxffm9p47tmOH
-	 xkFDLRBpsvqvg==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, sdf@fomichev.me, michal.swiatkowski@linux.intel.com,
- ajit.khaparde@broadcom.com, somnath.kotur@broadcom.com, horms@kernel.org,
- dw@davidwei.uk
-Subject: Re: [PATCH net v3 3/3] bnxt_en: Return XDP_TX fragments when
- freeing a TX ring
-In-Reply-To: <179734177811.3136.11441517660048962287@kernel.org>
-References: <20261214133447.3099126-4-bjorn@kernel.org>
- <179734177811.3136.11441517660048962287@kernel.org>
-Date: Tue, 15 Dec 2026 17:02:49 +0100
-Message-ID: <871p7isf9y.fsf@all.your.base.are.belong.to.us>
+	s=k20260515; t=1797350594;
+	bh=RbZEPDmT0I3XmVpXlEg/lSdx/lQVJsy1kPniUiwAfKA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=bZHw0Ttdtna3sA44rsb7O3qnzuhN3Rv6jSzQ/u4TEu+8/Z++4OzjvxAQ8xEEIqQlI
+	 D1/U5pvLKvctGPyZ+LBqqdFQku9MaTH1x0OjDBXrQb3hIDZ5fFY16FgYxpBh99X4hA
+	 DsO7ooaiHNd0HLlb2c6ToHw+9I/SNskh/4+NcCWisvtl4L/o9+dhEu3034/4Nl2V4B
+	 a5ohu8ph+/uGOy1Nzd+SrjNl+cMyLyoEfNpAqbAnq4jpbqQ2uxSqpzn36MbVG5PqBX
+	 DK5KAs/RyZk+BSbBh6/DTCD08iI5VyQJhZlZlhazrTQ7D8hSFAfQAWF3KaI4EkD9Ms
+	 wqAP03swM0i4w==
+Message-ID: <sashiko-outbox-271037@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v2 04/10] libbpf: Account for the overwrite
+ position in ring__avail_data_size()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <bd23c771481f6d572ec6192571892cdebda38b57.1797349889.git.memxor@gmail.com>
+References: <cover.1797349889.git.memxor@gmail.com>
+ <bd23c771481f6d572ec6192571892cdebda38b57.1797349889.git.memxor@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,90 +60,147 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 16:03:13 +0000
 
-netdev-bot+sashiko@kernel.org writes:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] libbpf: 32-bit truncation in ring__avail_data_size() wraps
+  every 4 GiB
+- [Low] libbpf: ringbuf_overwrite_pos() reads upper 32 bits on
+  big-endian compat
+- [Low] libbpf: ringbuf_kern_long_sz() fails to cache negative vmlinux
+  BTF lookups
+--
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] The commit message and Fixes: tag describe the bug as limited
->   to the TPH queue restart.
->
-> --
->
-> bnxt_en: Return XDP_TX fragments when freeing a TX ring
->
-> This patch makes bnxt_free_one_tx_ring_skbs() return the fragment pages
-> of in-flight multi-buffer XDP_TX frames to the RX page pool. It also
-> changes the TPH queue restart in bnxt_queue_stop(). The TX completion
-> ring free and the TX ring walk now happen after napi_disable_locked().
->
->> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/eth=
-ernet/broadcom/bnxt/bnxt.c
->> index 00a2d5b36c111..5e8ce7cffe861 100644
->> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
->> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
->> @@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnx=
-t *bp,
->>  			continue;
->>  		}
->>=20=20
->> +		/* The head of an XDP_TX frame stays on the RX ring, but its
->> +		 * fragments go back to the page pool only on completion, see
->> +		 * bnxt_tx_int_xdp()
->> +		 */
->> +		if (idx < bp->tx_nr_rings_xdp && tx_buf->action =3D=3D XDP_TX) {
->> +			struct page_pool *pool =3D txr->bnapi->rx_ring->page_pool;
->> +
->> +			last =3D tx_buf->nr_frags;
->> +			tx_buf->action =3D 0;
->> +			for (j =3D 1; j <=3D last; j++) {
->> +				tx_buf =3D &txr->tx_buf_ring[(i + j) &
->> +							   bp->tx_ring_mask];
->> +				page_pool_put_full_page(pool, tx_buf->page,
->> +							false);
->> +				tx_buf->page =3D NULL;
->> +			}
->> +			i +=3D last + 1;
->> +			continue;
->> +		}
->> +
->
-> [Severity: Medium]
-> Does this branch also fix an older leak on the regular close path?
+commit bae552bc14af87203a7733b8e19c836ab7b0a474
+Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-Same question as on v2 [1]. On close, reset and XDP attach or detach,
-the NAPI still runs while bnxt_shutdown_nic() frees the rings, so the
-XDP_TX frames in flight complete and bnxt_tx_int_xdp() returns their
-fragments before the walk runs.
+libbpf: Account for the overwrite position in ring__avail_data_size()
 
-I checked that on a BCM57504 without this series: multi-buffer XDP_TX of
-8058-byte frames at MTU 9000 with the XDP ring full, and closes from
-link down/up, XDP program swaps, ethtool -L, ethtool -G and MTU changes.
+This commit updates ring__avail_data_size() to read overwrite_pos from the
+producer page in overwrite mode and return the minimum of producer_pos -
+consumer_pos and producer_pos - overwrite_pos.  For 32-bit libbpf on a
+64-bit kernel, it queries kernel BTF to determine the kernel unsigned long
+size and locate overwrite_pos.
 
-None of the 439 XDP ring walks found a BD in flight, and no page pool
-was left holding fragments. The restart is different: it frees the TX
-ring with frames in flight that then never complete.
+> diff --git a/tools/lib/bpf/ringbuf.c b/tools/lib/bpf/ringbuf.c
+> index 78fcb3df243f9..8a9d064bfcea8 100644
+> --- a/tools/lib/bpf/ringbuf.c
+> +++ b/tools/lib/bpf/ringbuf.c
 
-So the Fixes tag stays.
+[ ... ]
 
-With this patch the walk handles XDP_TX on every path, so close is
-covered too if a frame ever fails to complete there.
+> @@ -72,6 +74,49 @@ static void ringbuf_free_ring(struct ring_buffer *rb, =
+struct ring *r)
+>  	free(r);
+>  }
+> =20
+> +/*
+> + * A 32-bit libbpf can run on a 64-bit kernel, so it gets the size of the
+> + * kernel's unsigned long from kernel BTF. Returns 0 if kernel BTF is
+> + * unavailable.
+> + */
+> +static size_t ringbuf_kern_long_sz(void)
+> +{
+> +	static size_t kern_long_sz;
+> +	struct btf *btf;
+> +	size_t sz;
+> +
+> +	sz =3D READ_ONCE(kern_long_sz);
+> +	if (sz)
+> +		return sz;
+> +
+> +	btf =3D btf__load_vmlinux_btf();
+> +	if (!btf)
+> +		return 0;
+> +	sz =3D btf__pointer_size(btf);
+> +	btf__free(btf);
+> +	WRITE_ONCE(kern_long_sz, sz);
+> +	return sz;
+> +}
 
-No respin needed.
+[Severity: Low]
+Should ringbuf_kern_long_sz() cache negative lookups when kernel BTF is
+unavailable?
 
+Because 0 is used for both the uninitialized state and the failure return,
+every subsequent ring_buffer__add() for an overwrite ring on 32-bit
+userspace re-runs btf__load_vmlinux_btf(), repeating the sysfs and fallback
+vmlinux probes and emitting pr_warn() messages each time.  Storing a
+distinct sentinel (for example -1 in a ssize_t) would avoid re-probing.
 
-Bj=C3=B6rn
+> +
+> +/*
+> + * overwrite_pos is the third unsigned long in the producer page, after
+> + * producer_pos and pending_pos, so its offset depends on the size of the
+> + * kernel's unsigned long. Returns NULL if a 32-bit libbpf can't find th=
+at
+> + * size.
+> + */
+> +static unsigned long *ringbuf_overwrite_pos(const struct ring *r)
+> +{
+> +	size_t long_sz =3D sizeof(unsigned long);
+> +
+> +	if (long_sz !=3D sizeof(__u64)) {
+> +		long_sz =3D ringbuf_kern_long_sz();
+> +		if (!long_sz)
+> +			return NULL;
+> +	}
+> +
+> +	return (void *)r->producer_pos + 2 * long_sz;
+> +}
 
-[1] https://lore.kernel.org/netdev/87v74wrntc.fsf@all.your.base.are.belong.=
-to.us/
+[Severity: Low]
+Does this point to the upper 32 bits of overwrite_pos on 32-bit big-endian
+userspace running on a 64-bit big-endian kernel?
+
+On a 64-bit big-endian kernel, overwrite_pos occupies bytes 16..23 of the
+producer page with the least-significant 32 bits at bytes 20..23.
+Returning byte offset 16 as a 32-bit unsigned long pointer causes
+ring__avail_data_size() to read the upper 32 bits (which stay 0 until 4 GiB
+have been overwritten), reporting wrong available byte counts.
+
+[ ... ]
+
+> @@ -426,11 +473,19 @@ unsigned long ring__producer_pos(const struct ring =
+*r)
+> =20
+>  size_t ring__avail_data_size(const struct ring *r)
+>  {
+> -	unsigned long cons_pos, prod_pos;
+> +	unsigned long cons_pos, prod_pos, over_pos;
+> =20
+>  	cons_pos =3D ring__consumer_pos(r);
+> +	if (!r->overwrite_pos)
+> +		return ring__producer_pos(r) - cons_pos;
+> +
+> +	/*
+> +	 * Records before overwrite_pos are gone. Load it before producer_pos, =
+like
+> +	 * the kernel does, so that it can't be ahead of producer_pos.
+> +	 */
+> +	over_pos =3D smp_load_acquire(r->overwrite_pos);
+>  	prod_pos =3D ring__producer_pos(r);
+> -	return prod_pos - cons_pos;
+> +	return min(prod_pos - cons_pos, prod_pos - over_pos);
+>  }
+
+[Severity: Medium]
+Can 32-bit truncation in ring__avail_data_size() wrap prod_pos - cons_pos
+every 4 GiB when 32-bit userspace runs on a 64-bit kernel?
+
+In overwrite mode, the kernel lets producer_pos advance past consumer_pos
+without bound.  ring__avail_data_size() still loads cons_pos, over_pos, and
+prod_pos as 32-bit values and computes min(prod_pos - cons_pos, prod_pos -
+over_pos) in 32-bit arithmetic.
+
+For example, on a 4096-byte ring with 64-bit consumer_pos =3D 0, producer_p=
+os
+=3D 0x100000040, and overwrite_pos =3D 0x0fffff040, 32-bit prod_pos - cons_=
+pos
+wraps to 64 (or 0 at 0x100000000), under-reporting a full ring buffer.
+Reading the full 64-bit counters on a 64-bit kernel would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797349889.gi=
+t.memxor@gmail.com?part=3D4
