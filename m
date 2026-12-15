@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352954;
-	b=KqgLEUF5HFvvHIrHJs1DH6ROemFap85WrAUvGqN6z8UclAnGuVZMDeOAnQUOtNvda65I
-	 S4SphX+gPx0rCwto4x4tueLxgNRemwNn+QB6NdAbZhfUqkO5+BvIG0idwapEgEmA22cMB
-	 1yz2GXoUPTEAtfV8oGQC9lalXr26b4y6M3J9Mxk/1ngpnwVSUpGUkbdAvC/hwjETKPPRH
-	 GjIHoV7kjee/ld16Lkqjq60qiLJh7SafChh9nSFHkE7b6wy0sSkevlVeRjOuG63QbeN0J
-	 qsuX6eupyo9fAST9NczUklsaO8RK7W6UV59irJAC0H2WnQBgtKZiU00zScikWUkkS/w==
+	t=1797352955;
+	b=vwxig5hHOyK+ZHjIOt5MzNoVLg5xBzjoWgTP3Xqx6jSX09ikEV8F7c7ZP6GS07HzhnJq
+	 UA7F7F8420DJB4tFnVw8y9CxZpKU8t32wEFIvy43qhcTo2coZx5eEH7GnoH7L5i13cylc
+	 vBkZuYmQhgrNpmLOyLJxaW6TsgzjEDpNHf12R7J3ngnGtOUYNPpzE2AsZkiE4d2R+GM1v
+	 DTVHUvxYPLUJOIlIjDedHeDx1z3eRG3Kyf7ehnRGXLlGIEybbEPHjytl6Yk8KZ+CyKqcn
+	 2uYPKmI9AjQQojN/SSPxhBGA56TVWIUix+evJcYkEvMDz2RwfH1iCEgIvW8Ox6g3caQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352954;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DB+uwxIiei2qXd+jtW4H0XYnIMOIFcVUlPccamqgfBs=;
-	b=Uc6YWvrQFjP+UwwqqdxnqJvTgdfMEuISzvcWT+NuQX17dnVuvkUG6yYHnrpNv42k9+cp
-	 LTIPMSBfetCSr4+j1Ve4bPefR9+MWzildcLVpOdqeiOwst8DMpNG+leiNfKQ3pRL6vOZb
-	 A739jJ6F33mkrgAWuOIm+YFtP959NfUXcWhbGlWXnzL2bNtlg/MEt+bUa6qNPBGxOF0eH
-	 TfMoQSjBIvmiyDY344hOI/VE5FXeKXCZDaZJL/5M/r8qLPaI3aoW2ffTB83DCbmTzoysJ
-	 gQho/cgAEmWdz+UT2SETw8iAqgdxzZ3PMulgCQXzgdoh828A8eTwhskvwOleTaw0gFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352955;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=5Wv6XBV8VRfRvPFwPHfAMVXjUEdM59DTOIuyUQ15u+0=;
+	b=EbUQcmt7p3eADiRD3HyvYF5EpqP4Q/EWCDw6pAGQkDpDjT+f5o494pFYFWVphBJlH4+n
+	 7oHZwAU+jWV2jIbgvwP9vaJwqpTRAJQyAmC6vfeOGGm6t7v7RQZWjBjP6JO2DWNc6AIA4
+	 LnwLptBZiAg1PawyIKmaUrhsUK9MVTTIs2Dh4Rw/EsdVYo6obOJXm5FCfGapk/cOoFeNW
+	 5HDi2bQwcoCdvkX/dqEGM/x2g8HbyQox8NJ2Y6dWdHJ1b8YpvgVJ+Ozv/RfVycUf/J+k0
+	 nehC2mECL+lTw/owCn5DrQw4o60Y9tWreDNDeYF8FgNt7CI3P/9qyszhqKMYX9vbufg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQSb2vB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gPLzuDIM;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D3B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E7C606A32F
 	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:42:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9E7C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQSb2vB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A7681F01564;
-	Tue, 15 Dec 2026 16:42:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797352954;
-	bh=DB+uwxIiei2qXd+jtW4H0XYnIMOIFcVUlPccamqgfBs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OFQSb2vBotbqX0AYzKpSny+gepFZVcZvsgFYodGi39ndBis7vLSQF9OfJ5En3jbUr
-	 zTgcyg/W2kmHccT2f4zd6RMM0/fCEIjGHcLUiG9Kqe5MgpUCS3xl6sqPqCZXtOdH04
-	 cuu83PaXGqnVB4KO4dIArqOSrfmrP/a/FlPUKEmrDrws2H/tAEJt3MgaiwQcRX1aXz
-	 HKOdufXtuNpt9YaZoYtiaXGKzoC5KnygLQJtQDZ2ESJnyrmLjFvA9DTiEJVhB2zSkO
-	 uwxGh5srRrFXa1JjqHsKpVRqgaEBls5slrSq8dJs/G+AYYRM5N1G5O4tcf2mvv72MG
-	 kyGHjPAXtIFgQ==
-Message-ID: <sashiko-outbox-271091@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v10 3/4] net: bql: provide support for dql
- coalescing for software interfaces
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Simon Schippers" <simon.schippers@tu-dortmund.de>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261214164113.34508-4-simon.schippers@tu-dortmund.de>
-References: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
- <20261214164113.34508-4-simon.schippers@tu-dortmund.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gPLzuDIM
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-5361e313e63so8756261cf.3
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 08:42:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797352954; x=1797957754; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5Wv6XBV8VRfRvPFwPHfAMVXjUEdM59DTOIuyUQ15u+0=;
+        b=gPLzuDIMVNOjuaqJs5F3121ZuoL5D6KIOwI6UiRMF31lz1JuqhmknxT+Jq32MGtRwE
+         YvmqyjtZImdUxS1fPUSQZrvKSIL2mMVYv+Uj7mYqLWno8ZC85E+mhImkwnQq3UhpdTjt
+         HLnBG0Oq+oSVUfqY9imbjV1vh2eonNcbgX8Ainfu4ErKsPD7KsWAJOCeRL37plopVwNX
+         v9r6ZETFUsye5OTdWLBa7kxHlJjG9UW6RH3gKLQGS1HGC375CTRMg6LJTAdTo+8iz1ea
+         DAaCDn4RGBYWW962+uMmjT+5Xs3sx4JxOVyU0b7rAxSKfaZWcyhKnzKpwVXl59iS4dho
+         zraQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797352954; x=1797957754;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5Wv6XBV8VRfRvPFwPHfAMVXjUEdM59DTOIuyUQ15u+0=;
+        b=XwgFUQOPM3wsm7Ddje7Kex6x/AKjvxHQ8bXcaKpk0ZZ4x/X0TiOAJWXU9iTec7716D
+         POqV7H3+LmArlozFiZ13ILK6llRTFXEtXkSGm/AlB7rfOFgg8TdINQOwJI2RE4nyM16N
+         AVxCG1ABfxs5C2Dx53bDj48uFkZLYybtLBHdFZ12BlqzOyTJwJlncfBvvdp1LBCtAecY
+         5GWzvICreMFU09l40cBEe43opVGKoRnp5oVDiLX4nBAQt4bsNvzZ+7e8dNNmCfBvKpZe
+         WYw344tIALDfjEjYhBNX3SI/ZPblxCF5GfHMOdllAuaJayn3KOlQFre4r77uWBnCne+r
+         By3A==
+X-Gm-Message-State: AB4q+uFhovE8oY6tvbYrLGgu0pQdZMHzW2iciZMHC8a6JbzGM6rW6dIg
+	KFng+XT4REcxxgPtWgVb/CfrTFf0bRiPfetAI0HrvnZ710XRhMNS8oTW
+X-Gm-Gg: AZFdTZcnjJ7fplFwE0ifiHWWngC670PyJKXYBtIBgXaMTAD6+gHVHmBaIZLvEEUwzE1
+	a2CGM3nxZqQqmM8N0g3ZK8SyOtRpQjKA1uvvMEsCHTDcKIPaswIJCeycPSpWl77ni/Z30DZ2iul
+	xowjQXD7qRbc3xSaZ56efhjI6aVgBKOAxpAGNRfW65jZ80Rd8DijuBf6PPbEcZ0oXGMNpnijIdy
+	sn/WMaaX5HwePo7jbcbtaN9X4c72tTaRI7EybKjP1XyitwoVnDseVmJKzgwokA3ZCTNYHBsoYX2
+	wtsWweNkM3S2MB3KxsDZe+1/ZvTKcRjvsxko3yhEPrS8ER9+GncveiPzqctE1gb1pmynRu1kTJj
+	2/j1vrZrhoJpPXZp1r2HH92AQW5LmeXa9pl0WPXUb5sBB7D6WukOLhGZxMAxhBsUWmgHvkh6bZQ
+	WwTrNmmyjcmdtsLhX97EUJvaA6RqHqpM/dLDEnRY22L4wkOR/dZv+wFN4rUzM/nhifdsBCuNI16
+	DMb0OO6/+ZDHVlggQ0MjJd5LVVmOB2d0OzTzsFx0mD5uMwgZdugZ9+IHA9jDtYqfpl8dE8vuSHI
+	4LggsXzPb12Kuo4BgueCzz/eyFJSUUwyFjvRl3n7ypQ=
+X-Received: by 2002:a05:622a:58a:b0:55e:c53e:6b58 with SMTP id d75a77b69052e-5602fdffaebmr49810781cf.20.1797352953390;
+        Tue, 15 Dec 2026 08:42:33 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:74::])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924269d64f2sm14149356d6.15.2026.12.15.08.42.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:42:33 -0800 (PST)
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+Date: Tue, 15 Dec 2026 08:41:43 -0800
+Subject: [PATCH bpf-next 2/4] libbpf: Do not probe features that are older
+ than BPF tokens
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,131 +92,181 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:42:34 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-token_narrow-v1-2-be792d64622b@meta.com>
+References: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
+In-Reply-To: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
+To: bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org, 
+ daniel@iogearbox.net, kernel-team@meta.com, eddyz87@gmail.com
+Cc: Mykyta Yatsenko <yatsenko@meta.com>
+X-Mailer: b4 0.16-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797352947; l=5665;
+ i=yatsenko@meta.com; s=20260324; h=from:subject:message-id;
+ bh=vNTC8Vas4Ve9XCzQkMjB0iamHm13UmTE6J1lfOYEUEc=;
+ b=zLQolDRmC6pef3Z7ELGWqTfwpsApDhRP9Fvl6fowyuxHIcRu4CD9zaruxUcmINfB2YWZUsUkn
+ OaFQwyFAOIUAo6BGUkP46LwdePixcuFQnhy4FFn12mmiYAyhQRkN/Hd
+X-Developer-Key: i=yatsenko@meta.com; a=ed25519;
+ pk=1zCUBXUa66KmzfjNsG8YNlMj2ckPdqBPvFq2ww3/YaA=
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] net: bql: unlocked bitfield read of dev->bql_coal in
-  bql_set_limit()
-- [Low] net: bql: data race on dql->last_reap and stall_thrs in
-  bql_set_stall_thrs()
---
+From: Mykyta Yatsenko <yatsenko@meta.com>
 
-commit 2805a311d07c9ed927cd4562bcd40c2c4b05869a
-Author: Simon Schippers <simon.schippers@tu-dortmund.de>
+With a BPF token, a feature probe can fail if the token does not allow
+the program type or the attach type of the probe program. libbpf then
+marks the feature as missing, although the kernel has it.
 
-net: bql: provide support for dql coalescing for software interfaces
+A kernel with BPF tokens is v6.9 or later. Thus with a token, libbpf
+does not probe the features that are older than tokens and whose probe
+loads a program. A new column of the feature table marks them. If such
+a feature also needs a map, for example global data, libbpf checks that
+the token allows the map type.
 
-This commit adds BQL support for DQL completion coalescing via
-netdev_tx_completed_queue_batched() and netif_set_bql_coalesce_usecs().
-It exposes the per-queue byte_queue_limits/coal_usecs sysfs attribute,
-makes byte_queue_limits/limit read-only on coalescing devices, and resets
-coal_step_shift when coal_usecs is cleared or stall_thrs is set.
+bpf_prog_load() and bpf_map_create() check program names in the global
+feature cache, which does not use the token. A kernel that takes a
+token also takes names, so they now send the names with a token.
 
-> diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
-> index 5a64f83aac7b2..8d107be0920ee 100644
-> --- a/net/core/net-sysfs.c
-> +++ b/net/core/net-sysfs.c
-> @@ -1639,7 +1639,18 @@ static ssize_t bql_set_stall_thrs(struct kobject *=
-kobj, struct attribute *attr,
->  		dql->last_reap =3D jiffies;
->  	/* Force last_reap to be live */
->  	smp_wmb();
-> -	dql->stall_thrs =3D value;
-> +	WRITE_ONCE(dql->stall_thrs, value);
-> +
-> +	/* Let every completion keep last_reap current from now on, see
-> +	 * dql_completed_batched()
-> +	 */
-> +	if (value) {
-> +		/* Pairs with the smp_mb() in __dql_completed_batched(), so
-> +		 * that it does not undo the reset
-> +		 */
-> +		smp_mb();
-> +		WRITE_ONCE(dql->coal_step_shift, 0);
-> +	}
-> =20
->  	return len;
->  }
+With a token, a program now always keeps its expected attach type. If
+the token does not allow it, the load fails.
 
-[Severity: Low]
-Can the unmarked store to dql->last_reap here race with
-__dql_completed_batched()?
+Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
+---
+ tools/lib/bpf/bpf.c      |  4 ++--
+ tools/lib/bpf/features.c | 45 ++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 46 insertions(+), 3 deletions(-)
 
-When coal_step_shift is 0 (for example after dql_reset() or when
-dql->limit < 16), __dql_completed_batched() reads
-READ_ONCE(dql->last_reap) before checking dql->stall_thrs:
+diff --git a/tools/lib/bpf/bpf.c b/tools/lib/bpf/bpf.c
+index 363e997b327a5..0091514e608ae 100644
+--- a/tools/lib/bpf/bpf.c
++++ b/tools/lib/bpf/bpf.c
+@@ -277,7 +277,7 @@ int bpf_map_create(enum bpf_map_type map_type,
+ 		return libbpf_err(-EINVAL);
+ 
+ 	attr.map_type = map_type;
+-	if (map_name && feat_supported(NULL, FEAT_PROG_NAME))
++	if (map_name && (OPTS_GET(opts, token_fd, 0) || feat_supported(NULL, FEAT_PROG_NAME)))
+ 		libbpf_strlcpy(attr.map_name, map_name, sizeof(attr.map_name));
+ 	attr.key_size = key_size;
+ 	attr.value_size = value_size;
+@@ -365,7 +365,7 @@ int bpf_prog_load(enum bpf_prog_type prog_type,
+ 	attr.kern_version = OPTS_GET(opts, kern_version, 0);
+ 	attr.prog_token_fd = OPTS_GET(opts, token_fd, 0);
+ 
+-	if (prog_name && feat_supported(NULL, FEAT_PROG_NAME))
++	if (prog_name && (attr.prog_token_fd || feat_supported(NULL, FEAT_PROG_NAME)))
+ 		libbpf_strlcpy(attr.prog_name, prog_name, sizeof(attr.prog_name));
+ 	attr.license = ptr_to_u64(license);
+ 
+diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
+index adb5d2e7fdfa2..639c2c2ef79da 100644
+--- a/tools/lib/bpf/features.c
++++ b/tools/lib/bpf/features.c
+@@ -735,12 +735,18 @@ static struct kern_feature_cache feature_cache;
+ static struct kern_feature_desc {
+ 	const char *desc;
+ 	feature_probe_fn probe;
++	/* Older than BPF tokens (v6.9): a kernel with a token has the feature */
++	bool pre_token;
++	/* With a token, the feature also needs a map of this type */
++	enum bpf_map_type map_type;
+ } feature_probes[__FEAT_CNT] = {
+ 	[FEAT_PROG_NAME] = {
+ 		"BPF program name", probe_kern_prog_name,
++		.pre_token = true,
+ 	},
+ 	[FEAT_GLOBAL_DATA] = {
+ 		"global variables", probe_kern_global_data,
++		.pre_token = true, .map_type = BPF_MAP_TYPE_ARRAY,
+ 	},
+ 	[FEAT_BTF] = {
+ 		"minimal BTF", probe_kern_btf,
+@@ -760,12 +766,15 @@ static struct kern_feature_desc {
+ 	[FEAT_EXP_ATTACH_TYPE] = {
+ 		"BPF_PROG_LOAD expected_attach_type attribute",
+ 		probe_kern_exp_attach_type,
++		.pre_token = true,
+ 	},
+ 	[FEAT_PROBE_READ_KERN] = {
+ 		"bpf_probe_read_kernel() helper", probe_kern_probe_read_kernel,
++		.pre_token = true,
+ 	},
+ 	[FEAT_PROG_BIND_MAP] = {
+ 		"BPF_PROG_BIND_MAP support", probe_prog_bind_map,
++		.pre_token = true,
+ 	},
+ 	[FEAT_MODULE_BTF] = {
+ 		"module BTF support", probe_module_btf,
+@@ -775,6 +784,7 @@ static struct kern_feature_desc {
+ 	},
+ 	[FEAT_PERF_LINK] = {
+ 		"BPF perf link support", probe_perf_link,
++		.pre_token = true,
+ 	},
+ 	[FEAT_BTF_DECL_TAG] = {
+ 		"BTF_KIND_DECL_TAG support", probe_kern_btf_decl_tag,
+@@ -787,6 +797,7 @@ static struct kern_feature_desc {
+ 	},
+ 	[FEAT_BPF_COOKIE] = {
+ 		"BPF cookie support", probe_kern_bpf_cookie,
++		.pre_token = true,
+ 	},
+ 	[FEAT_BTF_ENUM64] = {
+ 		"BTF_KIND_ENUM64 support", probe_kern_btf_enum64,
+@@ -799,6 +810,7 @@ static struct kern_feature_desc {
+ 	},
+ 	[FEAT_ARG_CTX_TAG] = {
+ 		"kernel-side __arg_ctx tag", probe_kern_arg_ctx_tag,
++		.pre_token = true,
+ 	},
+ 	[FEAT_BTF_QMARK_DATASEC] = {
+ 		"BTF DATASEC names starting from '?'", probe_kern_btf_qmark_datasec,
+@@ -826,6 +838,34 @@ static struct kern_feature_desc {
+ 	},
+ };
+ 
++/* Check that the BPF token allows a map type */
++static int probe_token_map(enum bpf_map_type map_type, int token_fd)
++{
++	LIBBPF_OPTS(bpf_map_create_opts, opts,
++		.token_fd = token_fd,
++		.map_flags = BPF_F_TOKEN_FD,
++	);
++	int fd;
++
++	fd = bpf_map_create(map_type, "libbpf_token", sizeof(int), sizeof(int), 1, &opts);
++	if (fd < 0)
++		return fd;
++	close(fd);
++	return 1;
++}
++
++/* A token can deny a probe program, so do not probe features older than tokens */
++static int feat_probe_token(enum kern_feature_id feat_id, int token_fd)
++{
++	const struct kern_feature_desc *feat = &feature_probes[feat_id];
++
++	if (!feat->pre_token)
++		return feat->probe(token_fd);
++	if (feat->map_type)
++		return probe_token_map(feat->map_type, token_fd);
++	return 1;
++}
++
+ bool feat_supported(struct kern_feature_cache *cache, enum kern_feature_id feat_id)
+ {
+ 	struct kern_feature_desc *feat = &feature_probes[feat_id];
+@@ -836,7 +876,10 @@ bool feat_supported(struct kern_feature_cache *cache, enum kern_feature_id feat_
+ 		cache = &feature_cache;
+ 
+ 	if (READ_ONCE(cache->res[feat_id]) == FEAT_UNKNOWN) {
+-		ret = feat->probe(cache->token_fd);
++		if (cache->token_fd)
++			ret = feat_probe_token(feat_id, cache->token_fd);
++		else
++			ret = feat->probe(0);
+ 		if (ret > 0) {
+ 			WRITE_ONCE(cache->res[feat_id], FEAT_SUPPORTED);
+ 		} else if (ret == 0) {
 
-CPU0                                CPU1
-__dql_completed_batched()           bql_set_stall_thrs()
-  if (!READ_ONCE(dql->coal_step_shift))
-    READ_ONCE(dql->last_reap)         dql->last_reap =3D jiffies;
-                                        <-- data race
+-- 
+2.53.1-Meta
 
-Because netdev_queue_attr_store() invokes bql_set_stall_thrs() without a
-lock, enabling stall_thrs via sysfs triggers a KCSAN data race on
-dql->last_reap.  Concurrent sysfs writes to stall_thrs also race on the
-unmarked read of dql->stall_thrs right above this hunk, and on the plain
-dql->last_reap =3D now_j write in __dql_completed_batched().
-
-Using READ_ONCE(dql->stall_thrs) and WRITE_ONCE(dql->last_reap, ...) in
-bql_set_stall_thrs() and __dql_completed_batched() would avoid these
-races.
-
-[ ... ]
-
-> @@ -1706,10 +1717,68 @@ static struct netdev_queue_attribute bql_ ## NAME=
- ## _attribute __ro_after_init
->  	=3D __ATTR(NAME, 0644,				\
->  		 bql_show_ ## NAME, bql_set_ ## NAME)
-> =20
-> -BQL_ATTR(limit, limit);
-> +static ssize_t bql_show_limit(struct kobject *kobj, struct attribute *at=
-tr,
-> +			      struct netdev_queue *queue, char *buf)
-> +{
-> +	return bql_show(buf, queue->dql.limit);
-> +}
-> +
-> +static ssize_t bql_set_limit(struct kobject *kobj, struct attribute *att=
-r,
-> +			     struct netdev_queue *queue, const char *buf,
-> +			     size_t len)
-> +{
-> +	/* Read-only with coalescing, see dql_attr_is_visible(). The mode
-> +	 * alone does not enforce this, as it can be changed with chmod.
-> +	 */
-> +	if (queue->dev->bql_coal)
-> +		return -EOPNOTSUPP;
-> +
-> +	return bql_set(buf, len, &queue->dql.limit);
-> +}
-
-[Severity: Low]
-Can this unlocked read of queue->dev->bql_coal race with RTNL updates to
-sibling bitfields in struct net_device?
-
-In struct net_device, bql_coal:1 is packed into the same unsigned long
-bitfield storage unit as xdp_from_upper:1 and netns_immutable:1.  Even
-though bql_coal does not change after register_netdevice(), sibling bits
-in that word are updated under rtnl_lock() via non-atomic
-read-modify-write operations:
-
-CPU0                                CPU1
-netdev_queue_attr_store()           netif_xdp_propagate() [rtnl_lock]
-  bql_set_limit()
-    if (queue->dev->bql_coal)         dev->xdp_from_upper =3D !!bpf->prog;
-                                        <-- data race
-
-Because netdev_queue_attr_store() calls bql_set_limit() without holding
-rtnl_lock(), writing to byte_queue_limits/limit concurrently with an RTNL
-update to xdp_from_upper is a data race on the shared bitfield word and
-triggers KCSAN reports.
-
-Moving bql_coal to a standalone bool or using a separate read-only limit
-attribute with a NULL store callback when coalescing is enabled would
-avoid the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214164113.3450=
-8-1-simon.schippers@tu-dortmund.de?part=3D3
