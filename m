@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350615;
-	b=NqZK/xWNJsL6gnm90kB0oekUb4cjiEHYMBRigBxZJle9+yoIsKdwvwztC9VqxVMsr3Ej
-	 c0r9lynJIWmp8v4wfPw3tdcHc6s5eXPiyMky8XmHgnUPp1bEm7Vt+vJVo/tKQSN8dS2Q8
-	 cthWNhfgZBd0iQcNLenkb41T4bKnjeDTBQbXdmd24uv18NOaVchVYlGvaIZ/VJhYFDwPo
-	 ZdcwfjesGMOf7TvP7pomfBvV8yLFbCByDW7Vdi+M9tng/WTtJpKbzsyA4rjTxtL+pzE2Z
-	 TfkZhrCDGtt36zjz8Gu/KtprpAfY6SNFwOxfObzCUUADmtqU2eFZm0WxgAHvzw0ybYA==
+	t=1797350644;
+	b=lubVBLP/CgSYbhEixkiaN16BmjDnsFy6sg1bzpdETjY8lSNwjiIy3FjYePzNhMVYPPDy
+	 Zc/59wHECBjsPmCvzEu3CcbnbjvNq3MTkuqbyp++4KfdQ8B/skn4eK4KPLmPdgdYiYITE
+	 eSWEepgx9wthcvCHG5e62XObNdrjlzbqiDdTzcRGCvOnubHK5YQbhq+yPrBAs2whkPy8x
+	 5u21pQDU7q3ryl0iPAYrdZW/gPCbXLhQvyXZaxb5aZHWUhtkY9sr1K1jOWyefJXgNXPqk
+	 EfN0+kZTYdJrHdoGIkHF0lyvkmwIF95bBZ3nqYxP0296U/KVBSnB9HjhJfl6AV3NSOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350644;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=w/YokHaLZ+rg02lu+C4XKEduSuOGFoWW3vn1hsrBbm8=;
-	b=cltjTt2jL+UcqWL6yTEe0JbJHD6bQxlM/MP5ABa/fWyU+1KBxis6wVxpxyu8tsAuDKHR
-	 4JH082fNUl9E400uYYi0aS+6NGcgZfgAGmY7tZclNbFhX+d1Ymu/E02iMsvt6cHO8dPTS
-	 av4Y/7N9vQxNo9aDOebc9mGi72sfkDP0ePHYuJseuHcRIbalfiAS2b41KoCQiKiz2bxpg
-	 oh1c/4HdrbVgSNHFyVFEvQ3rAQpVq/HkLVV61cBgBz5izeg1r9Do337XdocdSjM4jiyk9
-	 hBzAB7n6ZOekqRFD1akExpz3efEOtrvJZgS7R5cXvX2Y1NA8mnCiqqkrR2QnPyLfkMg==
+	bh=/OrugelVEEfeqts/dcm5LbgIjQHmspn3ZyytOpk0DnU=;
+	b=sHCEnb1TM/CBzA6EvncAWzqyexKofffiHr19rH3T68hsEkcQOEu7Iasic9Hgm/68W9vu
+	 NrFCMhPtIDojRc0hWt9XJ8++PGD2B5JWweDV14Jhu31OuWMffh4I/Bh+2UNQ80qjJrmnD
+	 bCkCaigRE6dyl9gjoxI+Qb0x6IMLGQ/NyqA0Ptl/dWgaOg/ZN/h0ErU8JitDFM99VQZV+
+	 tzWubCDR4XmnJp1fWob1g8mc+L7N67KacCxuYrCC8eo1/7h5LXtWScCgYt9WstWoX1TGt
+	 wpSVbMdMgx/Zgsv2UcYWr8kEqxUHYYjE4AbBijJMlPQhR/fUd8K1zGgE0EKIFpLZS4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuziX6MI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9C9tU3w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4639A606A321
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323B7606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:04:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuziX6MI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 115191F01564;
-	Tue, 15 Dec 2026 16:03:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9C9tU3w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF1611F00936;
+	Tue, 15 Dec 2026 16:04:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797350615;
-	bh=w/YokHaLZ+rg02lu+C4XKEduSuOGFoWW3vn1hsrBbm8=;
+	s=k20260515; t=1797350644;
+	bh=/OrugelVEEfeqts/dcm5LbgIjQHmspn3ZyytOpk0DnU=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=BuziX6MI6S7iNXYNjND6J5UOuq50BFKs9hONrTK5BJ9LFFJd9/mtKHI9f//Rs/fVc
-	 Em1N8CQONPXY3ayh606o55hYHrh9UQJS2h3yFs/ZuLlEinHUQjkjAtYYRqsezHjP/N
-	 IHdkJlh45ZzoYwBzRFV9lGkPUIdoQ6oNoWTJ+fO2nOursjoHfo0brtYFMaG902yGaF
-	 gC/EEeTi/KM1fDGfTSxSHaLPbdAyCB3P95c9l2ZpvJd5HAJH8KJHQx8jx3G+ncnRRm
-	 lPQtmXiS31no9hFfgr7wrvoMuWzwbt/d8cAXqmWbpUk/Gk7akvPineA0UkwMZzZlY7
-	 GalT2kOCTYOgw==
-Message-ID: <sashiko-outbox-271039@kernel.org>
+	b=M9C9tU3wD7F93fkZLC3WiphNlI+U3omwNjjM9bo5ThIdPbczi+uwNv8wjrm5Q88j3
+	 GfhINVs2VZhFtU0JpwycrcP3HA5+JDIEsjpW7uCJBK65ZN+1NlV7XvbhrygFhFpi53
+	 6JRhQRnbTKVhowd1zUTRWblgcp6VxjzTdDcgaztPyQhs11de3c0OfjnZUyrouO77Nc
+	 RcdRuJ7swEXT+n4wSKqPuJQoi+llTS8Ot3K+RO27AXbgME3tp4PdqVg/kF2t3PBjSU
+	 WJu4t1mNtlc8/bLj89DyqX8QYRYhIt0syRDnPkfI/gk028tRxxds0xFYpqGu1Rc32J
+	 m34skK5KQTn8A==
+Message-ID: <sashiko-outbox-271040@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 01/10] bpf: Order record data after the
- producer position in overwrite mode
+Subject: Re: [PATCH bpf-next v2 07/10] libbpf: Support overwritable ring
+ buffers in the record API
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <ed002b97e87d97f311cf95971e93db77a5a0465d.1797349889.git.memxor@gmail.com>
+In-Reply-To: <e67c9314275f1e9fb259d89794d81c802714d187.1797349889.git.memxor@gmail.com>
 References: <cover.1797349889.git.memxor@gmail.com>
- <ed002b97e87d97f311cf95971e93db77a5a0465d.1797349889.git.memxor@gmail.com>
+ <e67c9314275f1e9fb259d89794d81c802714d187.1797349889.git.memxor@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,57 +60,64 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:03:34 +0000
+Date: Tue, 15 Dec 2026 16:04:03 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] bpf: smp_wmb() executed under rb->spinlock in
-  __bpf_ringbuf_reserve()
+- [Low] libbpf: redundant producer_pos acquires and barriers in
+  overwrite ringbuf
 --
 
-commit 2ce70dcb366164f4ca04e740a7c5b5832a361a6e
+commit 8882ad5405d4ec1d1a77e3aaf53c65a36f649523
 Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-bpf: Order record data after the producer position in overwrite mode
+libbpf: Support overwritable ring buffers in the record API
 
-This commit adds an smp_wmb() after updating rb->producer_pos in
-__bpf_ringbuf_reserve() when overwrite mode is enabled, so that record
-data written by the caller is ordered after the producer_pos update.
+This commit adds support for overwritable BPF ring buffers
+(BPF_F_RB_OVERWRITE) to the libbpf record API by introducing
+ring__invalidated(), adding ringbuf_overwrite_next() for ring__next(),
+and updating ring__release() to handle producer lapping.
 
-> diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
-> index f3c16a464c71b..d03d7e7790b16 100644
-> --- a/kernel/bpf/ringbuf.c
-> +++ b/kernel/bpf/ringbuf.c
-> @@ -533,6 +533,16 @@ static void *__bpf_ringbuf_reserve(struct bpf_ringbu=
-f *rb, u64 size)
->  	/* pairs with consumer's smp_load_acquire() */
->  	smp_store_release(&rb->producer_pos, new_prod_pos);
-> =20
-> +	if (unlikely(rb->overwrite_mode)) {
-> +		/*
-> +		 * The consumer reads a record and then checks producer_pos to
-> +		 * see if the record was overwritten in the meantime. Make sure
-> +		 * it can't see the record data that our caller is going to write
-> +		 * before it sees the producer_pos update above.
-> +		 */
-> +		smp_wmb();
-> +	}
+> diff --git a/tools/lib/bpf/ringbuf.c b/tools/lib/bpf/ringbuf.c
+> index 7845f8734aa9d..a86e2c9b18618 100644
+> --- a/tools/lib/bpf/ringbuf.c
+> +++ b/tools/lib/bpf/ringbuf.c
+> @@ -539,11 +539,79 @@ static int ringbuf_validate_rec_api(const struct ri=
+ng *r)
+
+[ ... ]
+
+> +static bool ringbuf_pos_valid(const struct ring *r, unsigned long pos, u=
+nsigned long *prod_pos)
+> +{
+> +	/* pairs with smp_wmb() after the producer_pos update in the kernel */
+> +	smp_rmb();
+> +	*prod_pos =3D smp_load_acquire(r->producer_pos);
+> +	return *prod_pos - pos <=3D r->mask;
+> +}
 > +
->  	raw_res_spin_unlock_irqrestore(&rb->spinlock, flags);
+> +/* ring__next() for overwritable ring buffers */
+> +static const struct ring_rec *ringbuf_overwrite_next(struct ring *r)
+> +{
+> +	unsigned long pos =3D r->next_pos, prod_pos;
+> +	__u32 *len_ptr, len, rec_sz;
+> +
+> +	prod_pos =3D smp_load_acquire(r->producer_pos);
 
 [Severity: Low]
-Can this smp_wmb() be moved after raw_res_spin_unlock_irqrestore()?
+Can the per-record producer_pos loads and barriers on the overwrite path
+be reduced?
 
-Running smp_wmb() under rb->spinlock with IRQs disabled extends lock hold
-time and IRQ-disabled latency on arm64, powerpc, and riscv.  Because
-res_spin_unlock() already does smp_store_release(), it also emits
-back-to-back fences before lock release on powerpc and riscv.
+ringbuf_pos_valid() runs smp_load_acquire(r->producer_pos) right after
+smp_rmb(), issuing two hardware barriers on weakly-ordered architectures
+and i386.  ring__invalidated() and ring__release() discard prod_pos and
+only need READ_ONCE(*r->producer_pos) after smp_rmb().
 
-The barrier is only needed to order rb->producer_pos before the caller
-writes the record payload after __bpf_ringbuf_reserve() returns.  Moving
-it after raw_res_spin_unlock_irqrestore() preserves that ordering while
-keeping the barrier out of the contended spinlock critical section.
+ringbuf_overwrite_next() also loads r->producer_pos on every call instead
+of reusing r->prod_pos like ring__next(), even though ringbuf_pos_valid()
+reloads it on the same record.  This adds an extra load on the contended
+producer_pos cacheline shared with pending_pos and overwrite_pos.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797349889.gi=
-t.memxor@gmail.com?part=3D1
+t.memxor@gmail.com?part=3D7
