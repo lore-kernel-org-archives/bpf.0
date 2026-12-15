@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313112;
-	b=x2Fhq1YYaqsvr/o0eN33T3zcg0tTpAJM01jNh+lQS9rgWM4dUcqKV8jdbWhiD5+KvEua
-	 Koik6EjzeKj8ftHPP89Euf/XrG0QYWE0uUpSUQrO1ylwrKz2BawXV1ji4MKpyTtXSmxA8
-	 c1xghJC6iKxOhcnZL3bFNrfhdarClxS7KB6nhURWQspbrTrXZCEO97xOrCok6lZ6MluWR
-	 FXQXAk/0BC0GRSdLv15JNc8C0GGfhSR+qduwqRqV1yKWK18HlXRRlkSLQ8x0WM5j4zRTH
-	 FD7L/MrJt4hHtdfRrh3Rc7EhNtPCGMxTDzkGaEycTsSWT1ZBWzwPoLWseYWwQ0TNBDw==
+	t=1797315489;
+	b=ZUd+PXOmcZQf3Px1S8XUptz5LoO7iBX+2eUK0P/qNnjaLpCyp4+uSmoUeZiU7fAPQQ75
+	 hJcKT3sJyzzZ3rHrKQ2pUm0XenjIx8kk7f8lfaXTz9iaC16GvMv7n+76oAuF4802/r7Ya
+	 nQI4h0vajIZbIt8+O6yxR4cLv0Lrpmkw4sSoTQpNz1St7rs/MF8NMoNzTzoHi995SiE+O
+	 UYxhzE7hxT0Cenrgf8qhobQiFM3HM2aR1+zNklR6HyuDh2Eu2HUn66N7Kv19/kaKbiUl3
+	 /juihLJidTl4J38UYhRsTdy9P/1qAWUWbEbN/zhvW9e2Ec2oTnfcmslZ95hW1cByf1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313112;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=wW1J2Df/24iATh7TBz4t6FQe2H3lynAJLEErcczUaco=;
-	b=W2+8swnrf20Rn+G256QuD0ESv26eOYFhcY8fXE0MJszmDUozL6aYBH+nP8IWO+o7llfR
-	 5UFyiDgeLOlU3glX0lNXgh/ZOWhXTddLCK1xrt1aVoxHemFJgSS5WHVwlpy3zKL6PiwU+
-	 t7O7ZcCQsHky4gsLVbmzDHWEPLzL6OaI8a76+5DMswP+L8NHTIOovM1+b/IEbFAnY+RrZ
-	 4GJyBv7/naOmuEHli2eOB0W0jpIQT1AE3SNxCPAg/Rej4AZimH2d0ZankHpSEEHdS/Tk4
-	 LWKi/fVq3vaibTS+yZr15xoBx0p7+Kk8c0TIGvPga532JuV3CldaiXql5N9KCNoIQqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797315489;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uPGGk50XD6qyGwh6ivVQN87i6ii582LlS4ikU4KVrmg=;
+	b=TsxWVBuQ6/D4QAGRcLIEA41FjMNnjkjAAncnymLejHfZ8B5Lz/MlAa5CDl0/aFRtF+/g
+	 tkBdvM8puew3/31ms67IKVYp/HL50zXrPdljpoPWur/4LaMN38xpW2DRar+Bau1GlBc9Y
+	 lSid1DRjz7mwvPIuxALpnC5ac5EGX9KfwysFuzTwrnfSqV05bdhmc4EyEdI7rQzLTIq+S
+	 qeJ45XZhJzpAwnxsCpJx2gr9mE5SCeUup6lRmmTGTtvQOoryT7/92hUuQtk7Z2Gl14E9j
+	 VaYsYKIv0Jx+SJ6A9opev/uzo38SRp1ByS+HWd/Jv2Uj4FFce+QFwNbDL6EmrlF70Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=lP3Hk32M;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lf78p7It;
+	arc=none smtp.remote-ip=91.218.175.226
+Received: from mta0.migadu.com (out-226.mta0.migadu.com [91.218.175.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4632F606A31D;
-	Tue, 15 Dec 2026 05:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4632F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD9B606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 06:18:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CD9B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=lP3Hk32M
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=wW1J2Df/24iATh7TBz4t6FQe2H3lynAJLEErcczUaco=; b=lP3Hk32MHMSPRBEFbMWg0/eVBd
-	5a8wrMuCBPkqTKXw+uKnm4xaSSs6/R/ldlHj27DsoEWC2BUPYD6whFFA8w0KLJBVWO96PLtdQ2Zoy
-	z+sGO9Da5WqcTvNuO9bdICqkxzuKBSFrBvXXdjsANJ3/FLREvadZWnkaUE2bhWpwcaCQfEZanRnAT
-	mVVS5r5y1/9O/4bkfbJ+CPd+78hLpQy02PvPtiDn9eiMce10WfTOPXCJso6JtJ+fzcap9YqehPaXG
-	VWrkncDG2E+nv+ZrgMC4GboS2PVhwkAxg1rExDZBx8jNXxH++x8xpqMf68vjz4FtaRvcEeHqd9XIo
-	RW7vmVdA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdLF1-0000000AbQH-3rT0;
-	Tue, 15 Dec 2026 05:38:24 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id B7A063003C4; Tue, 15 Dec 2026 06:38:22 +0100 (CET)
-Date: Tue, 15 Dec 2026 06:38:22 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Uphold Justice <justiceupholdyqm@gmail.com>,
-	linux-perf-users@vger.kernel.org, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Yonghong Song <yonghong.song@linux.dev>
-Subject: Re: [PATCH] perf/core: drop oversized PERF_SAMPLE_RAW records
-Message-ID: <20261215053822.GV2668804@noisy.programming.kicks-ass.net>
-References: <CA+TLk-7HHEkMC1cb05PdU0cz+qaxKWZhk4WoNCgeCBFhHeiCzw@mail.gmail.com>
- <DNL12OTQJ15E.27VM0UHT4XN7X@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lf78p7It
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=nLWHSh3bzOgl9CKRAhTxfa4Q2yVUocDNP+aNY6apBnU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797315486; v=1; x=1797920286;
+ b=lf78p7ItUtDSLsg0z79aJGZsdFyjt7c3MhIYQBH9kl63Lw6Z+hi3kj71rAxb5HH5jgqjxzOq
+ FHep/+vsGYuEXFVB5/3uqgiTLec8fpfo4TYxL3XFtEzQ6cUcwiNcDeC7r8iJycQQ/sbhJtIhWH1
+ GZ+7QkI4upeablcu4O2fUFAM=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 027f68608908fde8;
+	Tue, 15 Dec 2026 06:18:06 +0000
+X-Mizu-Trace-ID: 027f68608908fde8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <55544957-8236-4c62-be11-82c7b18be821@linux.dev>
+Date: Tue, 15 Dec 2026 14:17:55 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,15 +58,82 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNL12OTQJ15E.27VM0UHT4XN7X@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 1/2] bpf: Reject fmod_ret programs on functions
+ which return void
+To: Anton Protopopov <a.s.protopopov@gmail.com>, bpf@vger.kernel.org,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ John Fastabend <john.fastabend@gmail.com>, KP Singh <kpsingh@kernel.org>
+References: <20261214161027.186610-1-a.s.protopopov@gmail.com>
+Content-Language: en-US
+From: Leon Hwang <leon.hwang@linux.dev>
+In-Reply-To: <20261214161027.186610-1-a.s.protopopov@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 04:39:45AM +0000, Alexei Starovoitov wrote:
-> On Mon, Dec 14, 2026 at 08:17 PM Uphold Justice <justiceupholdyqm@gmail.com> wrote:
-> > Reject raw records larger than PERF_MAX_TRACE_SIZE in the helper.
+On 15/12/26 00:10, Anton Protopopov wrote:
+> An fmod_ret program can attach to any function with the "security_"
+> prefix. Some of them return void, for example security_task_free(). A
+> program which returns a nonzero value skips such a function. Its
+> caller cannot see the skip and goes on as if the function had run.
+> Commit 6ba43b761c41 ("bpf: Attachment verification for
+> BPF_MODIFY_RETURN") meant to allow only functions which return an
+> int. Reject fmod_ret programs on functions which return void.
 > 
-> Nack. This breaks existing progs.
+> Fixes: 6ba43b761c41 ("bpf: Attachment verification for BPF_MODIFY_RETURN")
+> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+> ---
+>  kernel/bpf/verifier.c | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+> 
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> index 7ed3721194b2..d508763eb9e5 100644
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
+> @@ -26253,6 +26253,11 @@ static int check_ext_args(struct bpf_verifier_log *log, const struct bpf_prog *p
+>  	return 0;
+>  }
+>  
+> +static bool func_model_returns_void(const struct btf_func_model *m)
+> +{
+> +	return !m->ret_size;
+> +}
+> +
+>  int bpf_check_attach_target(struct bpf_verifier_log *log,
+>  			    const struct bpf_prog *prog,
+>  			    const struct bpf_prog *tgt_prog,
+> @@ -26617,6 +26622,12 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
+>  			return -EOPNOTSUPP;
+>  		}
+>  
+> +		if (prog->expected_attach_type == BPF_MODIFY_RETURN &&
+> +		    func_model_returns_void(&tgt_info->fmodel)) {
+> +			bpf_log(log, "%s() returns void and is not modifiable\n", tname);
+> +			return -EINVAL;
+> +		}
+> +
 
-But those progs are doing nonsensical things. Breaking then is the right
-thing, surely?
+The fix looks good to me.
+
+Acked-by: Leon Hwang <leon.hwang@linux.dev>
+
+We already switch on prog->expected_attach_type above. I wonder if
+we could factor out the common checks into a helper to avoid testing
+the attach type again. The fsession check could benefit from this
+as well.
+
+Anyway, this can be a separate cleanup.
+
+Thanks,
+Leon
+
+>  		/*
+>  		 * *.multi programs don't need an address during program
+>  		 * verification, we just take the module ref if needed.
+
