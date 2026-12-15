@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797311176;
-	b=j6dXWWhZtc6MJZ64V1ydgNRqINQF0WeDVzlC59sDYb/23tys05tFa6l5YPEytqPbuIph
-	 nOgUHP+fR3nLZniGKESLzan/XF5bLbXWUTUnrW7IRxDX+RkPFNqerxPhNEoN/GawozOba
-	 6pl0NNrZV7eRoEk70Xcp+Q9J1SwvhC+SAJBwd0hoJm7cxdA3M/UMeUHvmVP/dOyVHXAA4
-	 TLcd2VYLUYjfTLI5QMHRffGc8q6ULq6bJzuF/4sESsX/P45BkUAPt0fHL5Y3kiJ6ZymYT
-	 ow2/nADAiLU2Hwi9Qa/mYyb1ALd3PkMucWjPX5micjCkO6ZkvdicSkJ1LAlzJD7p5sw==
+	t=1797311490;
+	b=TPALEh0Z9MxaBTTAkjjAoMWTT/FHdPOjp41msJKGuPgiNq0IauPrBNIqpe+oZNHgJAek
+	 PBcmFsSrksg2Tliz0fZCNzD3iciqM2VLBHAKMhJIKqn3xAjfgMqGEdwA2Ffi2d0iB3q2t
+	 gRzSv3Dcj0u6nKr8aOR+dsQdf3V1KxS0oR4aQfs0MFDxnDOUTVbVcnpVoGiOSK9fKW0CW
+	 l+VyheGHv1m08CCMTiRTgbbGCd+TA1GkBKPVRnrpE5Byy7vGee1xlwtaq2jt5evkrPnux
+	 wL0dil/3/5gyeUXLOtrkGynon/xzAOhTOgbWJgvqG6ZVWokFzua1oMlAwHz/wVgL9+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797311176;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0LuxnNgON779r8fvfP8M0PwIxdMCvRKb4LStpZcn5QU=;
-	b=4FX/iNFgTfx5264SYy5bFjYkyBPNpCt3XNTFEm41BsAFav/h+9SefQSXPOX5pHfzt0gL
-	 F/sFUkbHzSc+fuovvkzwgJkXFF54maSyl1ZlqwKLO5bZFB2dPIa9xw4n80E6yGaazEZG6
-	 JmRHGmZaZ36bGxTMXtyjVCd9gV4yGidpC1eHzRZW+3Lxg2uEkVmYD8U34slnKTWCKB0KK
-	 mhPlrzYqQ0cebwixDVE/PgJWOlc0BSZkQFajX80hyfcApw/BJV7PvkVGlRgHMw5w1vUrk
-	 XnLvZIvziE5RD4rDauQI3rmtyxbbkRJTcPLCqelv5S0kgfzGqe2Ae8UVuoFZcA6HDbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797311490;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kYiVMkncAO60xVwumG9RPvyiP0QgaxDOzQNnqLTw31E=;
+	b=eVvJn6YjxX27YEYar0MDbhQ9PH0Lr1+ouB6oLCnujs9aayH2wZDSHtRd/T2DtPEAVtWZ
+	 lLqQ7w2fvkf7u/yO8tCaVr4Les0rP3DXp2Ut2/Gzd+cx2m6n2bNYeNhf7qpOwT7P0iCk2
+	 FG/MPvsKpDeRfY8yWerLiJeb3nPAvDXdibBJ0Fzo+wEYOKfk1M6gKemt1YzxrWNaH0JQp
+	 fsQnhlfEtpXooyljtZvaRdFvo5YdCJgQfr1ArGNwQdKMgIxWgAc8zQHv85yBB7e3BF/Rf
+	 dlAl2/w4vY6TVr1G5tQDQzL9wtRKrgwXS+icWZE+RXuWGuCcwYhW7wj/8zF2Kv2Qh3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hzVlCtKE;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InTa1qn3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62205606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 05:06:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62205606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797D4606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 05:11:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hzVlCtKE
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b2f59de176so206876b3a.2
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 21:06:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797311176; x=1797915976; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0LuxnNgON779r8fvfP8M0PwIxdMCvRKb4LStpZcn5QU=;
-        b=hzVlCtKE6abgdBPgpHGFUT3JnLdRDyM+RZEDVuJR+nY/RQseJdUf4nRreM3COWfX8h
-         QoChqI28ulW6rEoVbXW1cbELN3gLRL8xWO7yNjCEYBKT1qEK1gx7xU+5McIO1pkiHDhn
-         qYmCKIJv8AMa4/mVD7jLzej/4fPIK41hyi4XdS3JinRFAARwQTBVptvQEmd8hBzSi4oa
-         3Zm0veRx7pD9bAkKi9aj6ouksugQvo6vNBOPJTd8daDza3rkiT+o7c70kpjtJULuDzIK
-         k6ivoDefFXIBjGEAwUbmHwJnwt/4W5aO9D5NE0143i4biss6DfVAa5a3gdLF4PcMFf8E
-         OJiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797311176; x=1797915976;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0LuxnNgON779r8fvfP8M0PwIxdMCvRKb4LStpZcn5QU=;
-        b=EtHlRPJFDm/i0VWAUfAnI+Np/XTOmHZkmBe0r/ve/o+ZLF9yaNJW8p6HSmeYEk2psQ
-         6pxdpbFhW4NLFxeLI0392ZwKMmXXBR3k/L/nhDT3qCUuZckhHBA3TUx8dbElHDebZKOK
-         uuZ9BD245Dr9gSp0PvbLbkLZvRdQg5RWrvp1sOy4o1f8usksLIRTjDu90zKX1zq5EOz9
-         wVEJ3BIMaBDCGf16ov6JJ+OFyUpTNWZJtm9lahlTDB2lGABQk3z4V1pR++eSLjLuQhWw
-         v4z+ROcKiWFUEqn7MTRbkmjI5MrENsHVWm79nh2QO1Zc6SrYotRlDGwiD8hOTs2thXZB
-         LJ6w==
-X-Gm-Message-State: AB4q+uEcvVHTYtL+TQC84MJqT9g9Jm33Wof0Gm9K2PyB70yfTV32pgQS
-	coif24Jkbs5GE+vnSKvdiXuQB4ND2FxzpLIhoqezCCOiueKK447eN0BIiiu+hg==
-X-Gm-Gg: AZFdTZekmW8vmNkgKqzXfUxOblteI4ufHm5KZcgtJXnRAMzq9TVTv4jhfjzOiD0y1Q0
-	50nML0cCn7UkBuvrvdd2AVHoSA5QHrug2WYjoUrTdQnhdjiW6wljgTv3AfJdhjd6GCuFuHULYk5
-	LWATHHVvpllPPpTr4L+pFxQMnTFR8iwV2uPYCOHNuQyNo1nRyVt1eriAoTeGQM6zOgQp6qhFFZ2
-	vArStMtJrqOwSdZ0Uzg+PzkbrKznjTg3QM4DyE0yQwt6kwE7wJVONnU5P8HCoUEdp4WprAASLZP
-	qqwqC7cqh0DYnvn4WW/w8k8AY3vsE+/4WueWWpVrS/zyOg1aWi1Sfua9Lu8adJw79gG7pAPt6WH
-	JSv3IeR5IB4Kabu0t3S+XNWpKwh+ZI+mBM4LZ7Slq2DMeGUTkIz38pIqVCi7SKZUAHL8cTWS6FZ
-	Y6LyRxM9H+ljJxLPC85dfaSP5W0b7mwPWGQyM+d3kbipKpgVC8k3XS9iOjtKP9ZCKHX8ilwCv7b
-	nwiWyxWUlzOzAlbPQh9hNreZToaNtfDAQ/3V/TNKPw9/N6COWRYuYIjkeQ/TMGgO96fhLod8Ron
-	lpO18OHudw5/mGonmSAzPUrQp8sSGkjM7OXEdp0u7bwXrQ==
-X-Received: by 2002:a05:6a00:18a4:b0:8e3:8df6:2d82 with SMTP id d2e1a72fcca58-8e9ea9c5ab5mr6534460b3a.27.1797311175299;
-        Mon, 14 Dec 2026 21:06:15 -0800 (PST)
-Received: from localhost.localdomain ([167.205.22.105])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7ab763bdsm568955b3a.56.2026.12.14.21.06.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 21:06:15 -0800 (PST)
-From: Ahmad Wicaksono <supersonix03@gmail.com>
-To: bpf@vger.kernel.org
-Cc: andrii@kernel.org,
-	eddyz87@gmail.com,
-	ihor.solodrai@linux.dev,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	Ahmad Wicaksono <supersonix03@gmail.com>
-Subject: [PATCH bpf-next] libbpf: Report a value type mismatch of linked maps as such
-Date: Tue, 15 Dec 2026 12:05:12 +0700
-Message-ID: <20261215050513.8307-1-supersonix03@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InTa1qn3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4400E1F00936;
+	Tue, 15 Dec 2026 05:11:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797311490;
+	bh=kYiVMkncAO60xVwumG9RPvyiP0QgaxDOzQNnqLTw31E=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=InTa1qn3i/0rCRPPhzDVq/wuytp9bgBQxRvzOIOvSXiO9Sd9084olwjf2+Sjm8aNS
+	 lmhv6WS0eGcmuZhxqr7l4U9RKPgshVLtQbWGaX+Ycyd7a4BsI6RXP7WpVE1oiHIbWA
+	 LVzRbIwPa/DA4GdW1q8QGeeFdO/HuGx32PdYvUNEwvDwQz9zRl6gYDVQ05S8K6+VPi
+	 iu0hYexJDoYYLQ5LA0/WXaJt7dcZthATFYNAb5Ws4urGmI5d9+DtHgfYnzS7AwGq+P
+	 vyFfFlMkRZgVfM3VkDYTNorFe0KtfqSbLUsLa7CvSDZ3Qg1L7HhyHx2B7Lfz5HhCDW
+	 ig2i4V9O4EWug==
+Message-ID: <sashiko-outbox-269999@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 2/2] selftests/bpf: Test BTF dedup of a
+ recursive typedef
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ahmad Wicaksono" <supersonix03@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <20261215050257.8235-3-supersonix03@gmail.com>
+References: <20261215050257.8235-1-supersonix03@gmail.com>
+ <20261215050257.8235-3-supersonix03@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,46 +60,63 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 05:11:29 +0000
 
-When two objects define the same map with value types that do not
-match, map_defs_match() reports it as a "key type" mismatch. The linker
-then prints "map key type mismatch" although the key types are the
-same, which points the user at the wrong field.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/bpf: non-split BTF dedup test placed in
+  btf_dedup_split.c
+--
 
-Report it as "value type", as the check just before it already does.
+commit 93f9b32a057ac7be506894b46a0da53bfe172fa3
+Author: Ahmad Wicaksono <supersonix03@gmail.com>
 
-Fixes: 0a342457b3bd ("libbpf: Support extern resolution for BTF-defined maps in .maps section")
-Signed-off-by: Ahmad Wicaksono <supersonix03@gmail.com>
----
-Tested by linking two objects that define the same ARRAY map with an int
-key and an int or a float value, with libbpf built from bpf-next with
-and without this patch:
+selftests/bpf: Test BTF dedup of a recursive typedef
 
-  before: libbpf: global 'shared_map': map key type mismatch
-  after:  libbpf: global 'shared_map': map value type mismatch
+This commit adds a dedup_typedef_cycle subtest to btf_dedup_split that
+runs btf__dedup() on a BTF containing a self-referential typedef cycle
+and validates the resulting types.
 
-Linking two identical definitions still succeeds.
+> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c b/t=
+ools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
+> index 5c15a6b7f4fb9..c183ff3752ca7 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
+> @@ -668,6 +668,59 @@ static void test_split_loc(void)
+>  	btf__free(btf1);
+>  }
+> =20
+> +/*
+> + * Go can form a type cycle through a typedef, e.g. "type P *P". Struct =
+[5]
+> + * is checked against struct [4] before the copies of P are deduped: mem=
+ber
+> + * 'a' records [6] as the hypothetical equivalent of [2], so member 'b'
+> + * compares [6] with [8] structurally, following P -> PTR -> P.
+> + */
+> +static void test_dedup_typedef_cycle(void)
+> +{
+> +	struct btf *btf;
+> +	int err;
+> +
+> +	btf =3D btf__new_empty();
+> +	if (!ASSERT_OK_PTR(btf, "empty_btf"))
+> +		return;
+> +
+> +	btf__add_int(btf, "int", 4, BTF_INT_SIGNED);	/* [1] int */
 
+[Severity: Low]
+Should test_dedup_typedef_cycle() live in dedup_tests[] in
+tools/testing/selftests/bpf/prog_tests/btf.c instead of btf_dedup_split.c?
 
- tools/lib/bpf/linker.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Every other subtest in btf_dedup_split.c exercises split BTF, while this
+test only deduplicates a standalone BTF created with btf__new_empty().
+Standalone BTF dedup cases (including "dedup: recursive typedef") live in
+dedup_tests[] in prog_tests/btf.c, so running ./test_progs -t btf/dedup
+will miss this test.
 
-diff --git a/tools/lib/bpf/linker.c b/tools/lib/bpf/linker.c
-index d537388d49..840bcc8e9e 100644
---- a/tools/lib/bpf/linker.c
-+++ b/tools/lib/bpf/linker.c
-@@ -1718,7 +1718,7 @@ static bool map_defs_match(const char *sym_name,
- 	     && !glob_sym_btf_matches(sym_name, true /*exact*/,
- 				      main_btf, main_def->value_type_id,
- 				      extra_btf, extra_def->value_type_id)) {
--		reason = "key type";
-+		reason = "value type";
- 		goto mismatch;
- 	}
- 
+Also, the added "int" type is unused by the rest of the test.
 
-base-commit: 6e5c798392f3189a3e76e5cf52cb917460521052
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215050257.8235=
+-1-supersonix03@gmail.com?part=3D2
