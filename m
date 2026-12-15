@@ -1,123 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.152.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797349333;
-	b=g4XgfOhX/MgNG0hVGLwD0do6rlYCIdUoQsi2KP4BcjGXVSOhF5HoK4bTQRmWOkJxMERT
-	 bkpqXEVfyXhlGwLdg+N3KF3/mCHWdK7Et3ypBfvQdEOFNliAkyWlUUxWtsae7eTBMr6YE
-	 vh4w0yf2C6nrCtEgh7ajZEt3kDzyUebJYo0C2n6oPW+wwzlIFdMkDyfnzYJXHcY1EYp80
-	 DdMuSuG5gKzD2HNJcuCutZXNpmI9ZKXxnLBx15miMgQj57jgeQxSH0qp6f8fGVnFnjNlz
-	 eGhW0xFeLhgSXNYq3utusvv3xXWu+5PbVYWZIFpwAyqTgAZYi+uPTRd6z0O6cq/RJJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349333;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=QL6CFgc04EPZHuNO6xYULdsBVq7+54exa+edShkehXw=;
-	b=PU+fWOUOVMSaVibX/Ige1atLTNzCHg4lAy4AEK9sqoJxhXeB39lmbh9x7Gph/P2JONlx
-	 lJB8eg9DUoyf1nmJ5dlTiiYfLxPZvWDEumHemnI/CcbDttXxnl7U6hJ268SiR6TuHF8jT
-	 QtJdwqOPYsy7fd8KP4ZSBKTRaX/FL/zsqmOxVyF9QFoba/pHh67rN8L9uScKDIx3Qbkp4
-	 u1p5RpaAoazMeSwQ3YPog75eHeEJUyVA3pCcYGLwoR3piwU50kYb36+5R+Kuyh0wKkmco
-	 VXCkoIYDPMdRBxe8ZjD3ULQh41DaE2yEnqiKUJZvTOHDRVVv6c8BiFviCE+0GQERxEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crowdstrike.com;
-	spf=pass smtp.mailfrom=crowdstrike.com;
-	dkim=pass header.d=crowdstrike.com header.i=@crowdstrike.com header.a=rsa-sha256 header.s=default header.b=Bilodbly;
-	dkim=pass header.d=crowdstrike.com header.i=@crowdstrike.com header.a=rsa-sha256 header.s=google header.b=nC3HFnQp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.152.16
-Received: from mx0b-00206402.pphosted.com (mx0b-00206402.pphosted.com [148.163.152.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.133
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797349942;
+	b=yxlrj8j0DWjop0X2lNX+FTsyWChpPHxX5bXh+ArxyMqJx8cVAKZ5KbXIUc3KFmm0wZz0
+	 zPWcyPSFyCxnSEsgNLJgFbTa6cZv2niLoZuJYn/OMjV2BeqbM+3CfB9v4/pLf7QL5afLR
+	 FRcM+NnoWazUb2IqmA38/ApaL4VysNeBA0BIUh7EqZNn/RHt74Ir18EQYqCiZWW6Pq1eu
+	 7pexbHJIXvgjAiyIu6YumEIhI82c92eQLnDdJ5ozHLL2EmatJVADuq47T21dc/PkgocN3
+	 HMPxsskSnpxKyXlp/nhD6n6aCksImOg3AqyCQ5oQuZAkPhVvVZGSvX8ZP/fE3KXclkA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349942;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=XjyBPbquGjRN9VJPghuSQ0zMqPNGj1hYydLYC4IV60k=;
+	b=Bd4CDl5o7M1swOyQ0sbzyCrUM2TgCbL8oW7XzvwSgAvDe4JGxgkgnmYcCC/cnHhPOwEM
+	 yCux2Rbg/9iwRvpmGKw4MtMmC2jMWgWr2iTYpqlVHYTUxY8HXaOzBCjoBXJuLvR7/vmhN
+	 hwVtthWNfIOoRKJMt+WIwuI3ZxQkEzxx8EoblHJHFIA3RPFu1+6nlGp3S407XQ1onVDvH
+	 qCPUFBLAFe7OrBArQOCYqqtW8s3sYhWbBncBMKp1LjlngbaLolfxkckooYuyvOLbL7Ubz
+	 agg5suaAnTCdzzdD+Wb0PxJB5ONtbTTQysyG2rg5FVYUkq9yz/31bCJUgxMMxR1naHw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s5vw9p55;
+	arc=none smtp.remote-ip=74.125.230.133
+Received: from mail-qv2-f5.google.com (mail-qv2-f5.google.com [74.125.230.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD4E606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 15:42:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFD4E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=crowdstrike.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crowdstrike.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA3C606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 15:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA3C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=crowdstrike.com header.i=@crowdstrike.com header.a=rsa-sha256 header.s=default header.b=Bilodbly;
-	dkim=pass (2048-bit key, unprotected) header.d=crowdstrike.com header.i=@crowdstrike.com header.a=rsa-sha256 header.s=google header.b=nC3HFnQp
-Received: from pps.filterd (m0354655.ppops.net [127.0.0.1])
-	by mx0b-00206402.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFCsM0W921150
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 15:42:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=crowdstrike.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	default; bh=QL6CFgc04EPZHuNO6xYULdsBVq7+54exa+edShkehXw=; b=Bilo
-	dblyYinpoF+VA6QdFfIhZcel37dV4NbgboSkSnentg9T1/S8cE9plh26Z2uVtTxI
-	d//zL2oEwiUJWTNHUzFfzCTt7arC88WfQtds49iACKyMW2LzKFrMtc3oC2pWIibN
-	QEHokeb5Y7yrprSsbjNaq1J6Lc5ncW2xpgjukKzgyqfeXX7ynoVt1TZ+csbnPOHW
-	vTyjDAR/nzd8FN/F8DeiLe8uiRdVSQG0UtEqHWyjzCSpsbFibyn0Iz9YlLnVcUXV
-	hvVKm+X4k/Cnvz81dWqoyhYLlFhpRYBbA7OpsnRJn6zFgkbcm4epz3saxr08mQDr
-	k3kB0rOvlRVSqpDStA==
-Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
-	by mx0b-00206402.pphosted.com (PPS) with ESMTPS id 4jjsm435r4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 15:42:06 +0000 (GMT)
-Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-6798fd97f3aso1392126d50.1
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 07:42:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797349326; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LEyUZpn9qAkVTqWjA/fm6SPaJRE/nwnwn8Y+T1J21Vwe+NhBYLOqiaXqtbYkvde/nE
-         qwboFjhEQjMigoMtAgwQkvbT1tWNBPBceWHKpuEKXw4tTVneIkJOKzWkuuxhuBwMOTnL
-         d5gDEYMbRQG/DcFti7Idb3IoIqwdgjHU2NO3zIwsyeMVgm4dG6Im64ZaucNi7UX3/1FP
-         2+bhRN0IwSubFHPwtkp7FR22T/NK8LWCGE4hvqPCVfU/NKAoKHX5EaGA81v/FHzubNzK
-         k3O12C78eQnQ8Mb2VWmllujB/1AkW4xNihYC4JEkXqnSauDpplg1gRQOHeV4ezWSIgcx
-         1PnA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QL6CFgc04EPZHuNO6xYULdsBVq7+54exa+edShkehXw=;
-        fh=ChqHhpwYB0wDTp98BIpku2iyzCQSp0/aXAEV8wFeHN8=;
-        b=LZ8Ty6mnp7a5LalBrcrWfL1W6nNUkyoAIzN0+maHceFbRyGtrs77Hj8n9e7IIMy5AG
-         CP4K3UYNAhkn2AdKimuxGshEcex4tlva1W6Wvwn+FYXISvMfAzDB6CUBzaqUDwWUDLzt
-         ZUJKgQDbnsPdzBDZ3k9PtvKGCTvzUBbMXPUDaC1k/zUaOrgUXucPyBFt4vanI/YIDalI
-         Ct4EhROTQJzzCr1O9Cfmdf7KVZzdvvGebGpAigNyciXXCdY+LMtKevxPdN8+fHwzcu+M
-         9osCsbAYikYQOlNyKFyJJWDssVuw++Yg2Gk3T0Lak8aN4ihozPVK6zH6Nc28i5ieR76X
-         Kfkg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s5vw9p55
+Received: by mail-qv2-f5.google.com with SMTP id 6a1803df08f44-921e3f3a1c9so5049306d6.1
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 07:52:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=crowdstrike.com; s=google; t=1797349326; x=1797954126; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QL6CFgc04EPZHuNO6xYULdsBVq7+54exa+edShkehXw=;
-        b=nC3HFnQp9WSpWHZLLihGG7bnV+qP+904X1/KPF4yIyb0fM5F4v+m/2hKQCjr/WN+x/
-         vYVlVhvNHclXlynPSl6fJHvkUGCX0tQYbQOYs1i3qMs2Zd0GsHhOgnf7ePB3VMMZnuc5
-         Vv3jKfvh++isk6qqeug2+QRAsB/LD8TdmsJzknBI3JBR8NXOJEaR7OH3qdOmy91zqZJ3
-         SYGNPx2DC+rm9eX3jXwCIpSJ3CuZIgoTlaamQkt3XPbPYj181VdFYJZxom+aytcq1k3x
-         juF/hc0gU/ukpU5GHHeXyeobPLo+Z8moXGxrfPGUi6cGyTn3pQhUWv0CczJVb3Deh4Ll
-         o2Cw==
+        d=gmail.com; s=20260707; t=1797349941; x=1797954741; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XjyBPbquGjRN9VJPghuSQ0zMqPNGj1hYydLYC4IV60k=;
+        b=s5vw9p55uGx2UAwHC5sS5dkxpO1vWEBrdgoY9Y2ModzWTsk4Y/AcT0ezrpH5vRmLMh
+         C0Fg0seBQ3qzPrnyxT4fWhgnT0gzwK8qWDij0gHOsBnd3kIEKotCcKANJKJeBEjMGwJZ
+         z/RRjOMz9ZJROH7pGaEhxoJxhI16znLATvXJi10D8eN+uSkwPAE4xvgrXwy+JW3JHBXE
+         1y0sQuoJiE1q2vypZwzHm4uxwI5Z4s+nSJbjG7ZOX0tL5NI+dBe0PIXtHKvND5g1/9HD
+         GAjJMK1vBC1v2weNRtUHZ6cnTvCdPOMD/2JVnpSGqYkxCxjQtDtCko0QV35aePELB3PQ
+         XKHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349326; x=1797954126;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QL6CFgc04EPZHuNO6xYULdsBVq7+54exa+edShkehXw=;
-        b=kwilo/gdQkWC6LMAcwJNxwn14ozOqJM61Z9FEgP7uSnpimLhiXsEbi+zIwc0xEE0dL
-         spLuuxpEG1ccYf2pvw9XbpngZyWPi3KkPysJlZbxumOU9xBo56f0GCAzsP65gRAQeSQI
-         2FsA0k7keGzXhLxHFMgQM9VjhCd4is2TyyBOhcXhKW8Eynkbm52WlQ/aFYXWIseefUTj
-         iWDQRbL8zmWU7CdaxQR2snCLzcaZ7WDKq1M1G4kBoK4rwUdubQK09B1enxLiaqlZm2xh
-         DXWmxYLhcrI1ROCrWrYBzFofVbubr95bIVwG19G9FLg669EaC77+gt5pDFEmpTx9UZOd
-         1I7w==
-X-Forwarded-Encrypted: i=1; AL+hErHa83p89V7ymty7/z+fx3izr0Z1qC5R2PlyJrASDWbU8NxeSzUT8YR1DODpUPuvy4VGH5I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6NgmAAZuSzyk+qUKo6KReTidTEY6foBy3Qi2DE8+QK1Lqjpu+
-	8uZ/3ZbcF3Hf5sWDVy1s9SEcQuvcEm+TBX4vZqhUOmFcAYMspAS70rPi8sZqLDwk82pvssB02Yx
-	R+ABFLz3aSNptBsKP2xkhA7kPO/ff4KdFCfWmWkI8yoxl6NIUPHFfJb8ESCjx+jfBLEZjkyKG6H
-	Li9e5gyNXFIdDLRbTwuKXjD1jdadGP
-X-Gm-Gg: AZFdTZegK5x9oXFg+tY0KYvnYaIJLKDwDI2XRvXqR46fDWeYZ3MH3nB2EnbD0BenutW
-	ZRgDKILVw/+eLp2C8QbrjXbUIOY3mDGFOE7kpVmm5ct1wHZ+eipmTRI9DpIYvTwT17j/5VnxfFI
-	HeDUeluFD3kjMeGeu4HsO8ba6xA5KNL1jK6NHJHQbZVcnXy0l/BA1gjimy
-X-Received: by 2002:a05:690e:4512:20b0:67d:b729:eed3 with SMTP id 956f58d0204a3-68093cf8fdamr659426d50.112.1797349325879;
-        Tue, 15 Dec 2026 07:42:05 -0800 (PST)
-X-Received: by 2002:a05:690e:4512:20b0:67d:b729:eed3 with SMTP id
- 956f58d0204a3-68093cf8fdamr659416d50.112.1797349325013; Tue, 15 Dec 2026
- 07:42:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797349941; x=1797954741;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XjyBPbquGjRN9VJPghuSQ0zMqPNGj1hYydLYC4IV60k=;
+        b=1wu6D31RqJQ5eERyIOYI+iVgCRY4e6oOAs5ukOhXjFQrMnfPQj+fnMJv75YI216sHz
+         cdwDjHm2GIAA6iZCeTtmZNRkuIJktSqzHqIKiLXdnWRHp+EKUjilPsb+WaNnx3b+fZeu
+         YKgTo0fcjqBIMLJgduGFg7t9ofQoaIfiWcrIW+tXtnyK2IDNfirRFUW3OZ/8w3vP6mI7
+         O7thiAWI0ho5X/iLaRHXaKNDGHRGqD0iXCKQMvSoPvXvD5Fyu0qXOu/OTUPupwD+NKOP
+         GsAXmuuSFAvxvH6nQMhcGqQtqUdlvRO8arswshIwP6RP0HT5Oe8ilz/9BpzwWxRP6QVa
+         uPxg==
+X-Gm-Message-State: AB4q+uFRs4v557qV9XiXx2UKY/1KLjAgNyqSMuskWizziyUW1GKGOYr1
+	LBcUrTO9wAOACL52OMW9SgB0fI/B5S1Qow9B7e2ckEcNDdJz2nje3uJjofvfquKh
+X-Gm-Gg: AZFdTZcNRsv6WpQGSB3sgNksUxPP6k/Fggn9oa0l4hOwwr7vRIdALVKKDk649/+cQX8
+	SHP11OY59FpYR4bZJuQ2De1YvTcT0XFEX3u910gRFZL/+3etjrnpyl2GSSdBBGpnTwlLwN0pFKG
+	Es3NgEpA+tUudbIEHGPvejjB1kI/Db52WvU4pZwkhnEismImCth5yppMj48DHEdwe24WyH+ebLO
+	oW2vg+Ggn4vgIDeE1hKALcZdt71NwEN/ZqbKaEY/FZG4HrGScCMKLPXwn8mzc8p0vcAVCJGMeny
+	pFMIOdC0Js9hRP7v8vVOozSCHca8x1rHHRZnXGPG253kecO6J8TFYm2fGcBJRFuOwBVez0luaCR
+	xRNaDHYDriBbW489NIPxfxz2sRtej+9qE37Bdi/nhK3d31mQoOQQxw+701ptkl+3hDVRpar+0ln
+	Wz+VqY2d8s+XQV1F1bov1E4ZxfLKySXwYoXYKGGZTM/v9pdY/NJYSElp15CMbb683FuZ6fpU0sO
+	1/edFAXnwt3pNOo0KhkX9ucGHaqZpOa3tvHaLB4GD4s7F+VtObclsC7yHLa8D6Wd28sGh+RzJPE
+	VDxu2Zn8aLCq4Wzfhpt/oof7yI53S5M9Xpf+PmT2yMP3moqywSY3j3Tz7Nw0X2nD73LkwLybFK0
+	TqskXPhkwyiH51rr7wp4c8FQuIbqJ7AaR7AnD
+X-Received: by 2002:a05:6214:3188:b0:921:1042:c47b with SMTP id 6a1803df08f44-923fbeb803cmr176447436d6.1.1797349941063;
+        Tue, 15 Dec 2026 07:52:21 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:5e::])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924269d643asm13374306d6.13.2026.12.15.07.52.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:52:20 -0800 (PST)
+From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	kkd@meta.com,
+	kernel-team@meta.com,
+	Tamir Duberstein <tamird@kernel.org>,
+	Xu Kuohai <xukuohai@huaweicloud.com>
+Subject: [PATCH bpf-next v2 00/10] Ring Buffer Record API
+Date: Tue, 15 Dec 2026 16:52:08 +0100
+Message-ID: <cover.1797349889.git.memxor@gmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -127,151 +102,165 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214212818.2845650-1-vineet.gupta@linux.dev>
- <20261214212818.2845650-2-vineet.gupta@linux.dev> <sashiko-outbox-269497@kernel.org>
- <06c1f667-7dea-421c-b743-69c30fa2b547@linux.dev>
-In-Reply-To: <06c1f667-7dea-421c-b743-69c30fa2b547@linux.dev>
-From: Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
-Date: Tue, 15 Dec 2026 10:41:53 -0500
-X-Gm-Features: Aa3M54rzpseSGX8WcZT7RhzNeqqqJ00CFSaPtpswwK0g4QUSuEbp5DytEooaeaY
-Message-ID: <CAOu3gNii6Q3ccLLO7RdJcR3NZ6mA5kkZczTPf+ZdTFr4CVBvQQ@mail.gmail.com>
-Subject: Re: [PATCH bpf-next 1/2] libbpf: Set map-in-map slots after all maps
- are created
-To: Vineet Gupta <vineet.gupta@linux.dev>
-Cc: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MiBTYWx0ZWRfX4hczSbACBm3p
- YxoHDDoAbQ2J/lCbNNTVhXClay6ycDiHd/6T0y/ViZQYgs4+YhYcvDFBYjoraCgHcZXWScVQOdj
- M7+Gnq2IpNIrBycDf5fo9BnpccrP4JwC/UYufBGZo0G2kGf0GwVl
-X-Proofpoint-ORIG-GUID: QSnsS_qbHEBVOou8ifyE6--fBrPCKkcZ
-X-Proofpoint-GUID: QSnsS_qbHEBVOou8ifyE6--fBrPCKkcZ
-X-Authority-Analysis: v=2.4 cv=M8nYuCws c=1 sm=1 tr=0 ts=6b215fce cx=c_pps
- a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=KZhmPCYDdY0A:10 a=VkNPw1HP01LnGYTKEx00:22 a=T2KQ53IYiC3MXPrxx8bB:22
- a=vDKVRhTs-M86Ea50iKLw:22 a=VwQbUJbxAAAA:8 a=pl6vuDidAAAA:8
- a=yJNxQjedId5JspvQBXkA:9 a=QEXdDO2ut3YA:10 a=nd2WpGr1bMy9NW-iytEl:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MiBTYWx0ZWRfXytzKULuxLD9D
- xGqj3vvzjtWQEGs9quxKPO3VxQXG0G7QSiEVNROozwkEfxHHTKSfHcigPA7tBpkjsJtGH4R9R0X
- hFTOHchpI8kKBmjRirCn3lP/fIOJqS6Ft+M37Ff02Ot0HiB0F3QartS5WoDVMXOV7zIaubXL0pT
- Oca+xnBqyDEIyeajDf9F2HzvKdiaTBpmnchgxi/QZg57opxq4jTP03tXME0pbwtneIHL2rbo7hP
- 8Kq+M52tuA6swQKvhtnXNuSC10/lRekLK3UUe+5nSh5afd4EYwj2UybRPq/JiPXfPuiYEI0oYgM
- EMeYPjBeQxFn8esw4BAyMityFJHlS3x4yZrjdksSlZhWc2oBnE7Yko0+a9zDoTEvkybxv9TF13w
- YulkL8PVd888h1klNGkhxIalxE6uGNQ3+gxPUgKQ6CrQKsXsKqfcRicKEkugnkIq3CAAvG/IK3V
- ggmqeK+HhXQQo7kAuCw==
-X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11997
- signatures=596817
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 clxscore=1015 priorityscore=1501 spamscore=0
- suspectscore=0 phishscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150062
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5984; h=from:subject:message-id; bh=/Gq2jdc6Zqg7M8T6cL7wxQTwFIEXqWle/aU75I2/msc=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVsxiUn9VInrxfcZYWcL1u+R2L/q3DL+pfP2v6yUNVRi+Lms 4PGzjlIWBjEuBlkxRZaS//uYjE9U/g60XcYNM4eVCWQIAxenAExk9h+Gv2JOKz9FhZ9bfabt7tlrk7 //X3snk/06i89vhROLvjL+3HOX4b/LPOYFvZZPlmvGa1ptYuJkqDl49K7+/T3336ZNn3XbIYMHAA==
+X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 5:24=E2=80=AFPM Vineet Gupta <vineet.gupta@linux.de=
-v> wrote:
->
-> On 12/14/26 1:38 PM, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Medium] libbpf: outer map auto-pinned before map-in-map slots are
-> >    populated
-> > --
-> >
-> > commit 48fdbbc50fd5a03d8d27d01cfbee4f740cac68b9
-> > Author: Vineet Gupta <vineet.gupta@linux.dev>
-> >
-> > libbpf: Set map-in-map slots after all maps are created
-> >
-> > This commit moves init_map_in_map_slots() out of the main map-creation
-> > loop in bpf_object__create_maps() into a second pass so that outer maps
-> > can reference inner maps that appear later in .maps.
-> >
-> >> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> >> index 11768129e5dbf..c8739b8013280 100644
-> >> --- a/tools/lib/bpf/libbpf.c
-> >> +++ b/tools/lib/bpf/libbpf.c
-> >> @@ -5959,11 +5959,6 @@ bpf_object__create_maps(struct bpf_object *obj)
-> >>                                      relocate_arena_ptrs(obj, map);
-> >>                              }
-> >>                      }
-> >> -                    if (map->init_slots_sz && map->def.type !=3D BPF_=
-MAP_TYPE_PROG_ARRAY) {
-> >> -                            err =3D init_map_in_map_slots(obj, map);
-> >> -                            if (err < 0)
-> >> -                                    goto err_out;
-> >> -                    }
-> >>              }
-> >>
-> >>              if (map->pin_path && !map->pinned) {
-> >> @@ -5980,6 +5975,22 @@ bpf_object__create_maps(struct bpf_object *obj)
-> >>              }
-> >>      }
-> >>
-> >> +    /*
-> >> +     * An inner map can come after its outer map in .maps, so set the
-> >> +     * slots only once every map has been created.
-> >> +     */
-> >> +    for (i =3D 0; i < obj->nr_maps; i++) {
-> >> +            map =3D &obj->maps[i];
-> >> +            if (!map->autocreate || map->reused || !map->init_slots_s=
-z ||
-> >> +                map->def.type =3D=3D BPF_MAP_TYPE_PROG_ARRAY)
-> >> +                    continue;
-> >> +            err =3D init_map_in_map_slots(obj, map);
-> >> +            if (err < 0) {
-> >> +                    i =3D obj->nr_maps;
-> >> +                    goto err_out;
-> >> +            }
-> >> +    }
-> > [Severity: Medium]
-> > Can this publish an unpopulated outer map to bpffs before its inner-map
-> > slots are initialized?
-> >
-> > Before this patch, init_map_in_map_slots() ran before bpf_map__pin(), s=
-o
-> > a pinned outer map was only visible in bpffs once its static slots were
-> > set.  Moving slot initialization to the second loop lets pass 1 pin the
-> > empty outer map while remaining maps are still being created.
-> >
-> > Loader 1                          Loader 2
-> > bpf_object__create_maps()
-> >    bpf_object__create_map()
-> >    bpf_map__pin()
-> >                                    bpf_object__create_maps()
-> >                                      bpf_object__reuse_map()
-> >                                        map->reused =3D true
-> >                                      /* skips pass 2: map->reused */
-> >                                      <-- uses empty outer map
-> >    init_map_in_map_slots()
-> >
-> > A concurrent loader that opens the pinned map marks map->reused =3D tru=
-e
-> > and skips the second pass, running its programs against an empty outer
-> > map.  If the first loader then fails and unpins the path, the reused
-> > map stays permanently unpopulated for the concurrent loader.
-> >
-> > Deferring auto-pinning (and its retry/reuse path) for outer maps with
-> > pending init_slots until after init_map_in_map_slots() succeeds would
-> > preserve the previous ordering.
->
-> This is valid and it seems this was also posted as part of a different
-> series. This can be dropped if need, although the improvements with
-> BPF_GCC are worth including from here.
+Currently, libbpf can only consume a BPF ring buffer through a sample callback,
+e.g. via ring_buffer__poll() or ring__consume(). This series adds an API that
+returns records to the caller one by one instead.
 
-Hi Vineet,
+It is needed for overwritable ring buffers (BPF_F_RB_OVERWRITE). There, the
+kernel doesn't wait for the consumer and overwrites the oldest records when the
+ring buffer is full, so a record can be overwritten while it is being read,
+which callback-based consumption cannot handle safely.
 
-Yes, I've already posted a very similar fix as part of my manual maps
-loading work [1]. Since I'm going on vacation for  3 weeks in a few
-days, there's no point in waiting on my series. It makes sense for you
-to proceed with reviews on your version, and I will rebase my work on
-top and drop my patch once yours is accepted.
+The API works for regular ring buffers too, e.g. to process a number of records
+before consuming them, or to consume a ring buffer from the application's own
+event loop without a ring_buffer manager.
 
-Best regards,
-Andrey
+API
+===
 
-[1] - https://lore.kernel.org/bpf/20261208212621.1900721-4-andrey.grodzovsk=
-y@crowdstrike.com/
->
-> Thx,
-> -Vineet
->
+  struct ring_rec {
+	const void *data;
+	unsigned long pos;
+	__u32 len;
+  };
+
+  const struct ring_rec *ring__next(struct ring *r);
+  int ring__release(struct ring *r);
+  void ring__rewind(struct ring *r);
+  bool ring__invalidated(const struct ring *r);
+
+  struct ring *ring__new(int map_fd, const struct ring_opts *opts);
+  void ring__free(struct ring *r);
+
+  int ring_buffer__wait(struct ring_buffer *rb, int timeout_ms);
+
+ring__next() returns the next record without consuming it, or NULL if there is
+nothing to consume (or on error, with errno set). ring__release() consumes all
+records returned since the last release or rewind. It returns 1 if the next
+record is already committed: the kernel sends no wakeup for that record, so the
+caller has to call ring__next() again instead of waiting. In overwrite mode it
+also returns 1 if the producer has lapped the consumer. ring__rewind() rewinds
+to the first unreleased record, so that ring__next() returns the same records
+again.
+
+ring__invalidated() is for overwritable ring buffers. It returns true if the
+record last returned by ring__next() may have been overwritten. The caller has
+to copy record data first, and use the copy only if ring__invalidated() returns
+false afterwards.
+
+ring__new() and ring__free() create and free a ring without a ring_buffer
+manager. ring_buffer__wait() waits for data in any ring managed by a
+ring_buffer without consuming it, regardless of whether the rings have
+callbacks.
+
+ring__next() and ring__release() fail with EINVAL on a ring that has a sample
+callback.
+
+Usage
+=====
+
+Wait with the ring_buffer manager:
+
+	rb = ring_buffer__new(map_fd, NULL, NULL, NULL);
+	r = ring_buffer__ring(rb, 0);
+
+	while (ring_buffer__wait(rb, -1) >= 0) {
+		do {
+			while ((rec = ring__next(r)))
+				handle(rec->data, rec->len);
+		} while (ring__release(r) > 0);
+	}
+
+Wait in the application's event loop:
+
+	r = ring__new(map_fd, NULL);
+	epoll_ctl(epfd, EPOLL_CTL_ADD, ring__map_fd(r), &ev);
+	for (;;) {
+		epoll_wait(epfd, &ev, 1, -1);
+		do {
+			while ((rec = ring__next(r)))
+				handle(rec->data, rec->len);
+		} while (ring__release(r) > 0);
+	}
+
+Consume an overwritable ring buffer:
+
+	do {
+		while ((rec = ring__next(r))) {
+			memcpy(copy, rec->data, rec->len);
+			if (ring__invalidated(r))
+				continue;
+			handle(copy, rec->len);
+		}
+	} while (ring__release(r) > 0);
+
+Dump an overwritable ring buffer without consuming it:
+
+	while ((rec = ring__next(r))) {
+		memcpy(copy, rec->data, rec->len);
+		if (!ring__invalidated(r))
+			dump(copy, rec->len);
+	}
+	ring__rewind(r);
+
+Patches
+=======
+
+Patches 1-2 are kernel fixes for overwrite mode; they don't depend on the rest
+of the series. Patch 3 documents overwrite mode. Patches 4-9 are the libbpf
+changes and patch 10 adds the selftests.
+
+Changelog:
+----------
+v1 -> v2
+v1: https://lore.kernel.org/all/cover.1795467315.git.memxor@gmail.com/
+
+ * Make ring__invalidated() check the record last returned by ring__next(), not
+   the first one returned since the last release or rewind. (Sashiko)
+ * Let a 32-bit libbpf find overwrite_pos using kernel BTF so it can consume
+   overwritable ring buffers. (Andrii)
+ * Load overwrite_pos before producer_pos in ring__avail_data_size(), like the
+   kernel does. (Sashiko)
+ * Don't validate the ring in ring__rewind(), and call ring_buffer__wait() from
+   ring_buffer__poll(). (Tamir)
+ * Clarify overwrite mode in ringbuf.rst: reservation failure, load ordering,
+   busy and discard bits, and per-header checks. (BPF CI)
+ * Check record lengths in the overwrite tests, use READ_ONCE()/WRITE_ONCE() for
+   the producer stop flag, and check the producer thread's result. (Tamir)
+ * Answer Xu's consumer wake up query in patch 2's log.
+ * Rename the series and selftest; v1 was "Ring Buffer Iterator API".
+ * Collect tags.
+ * Other misc changes and rewordings.
+
+Kumar Kartikeya Dwivedi (10):
+  bpf: Order record data after the producer position in overwrite mode
+  bpf: Keep an overwritable ring buffer readable while it is overwritten
+  bpf, docs: Document the overwrite mode of BPF ring buffer
+  libbpf: Account for the overwrite position in ring__avail_data_size()
+  libbpf: Add a record API for consuming BPF ring buffers
+  libbpf: Add ring_buffer__wait()
+  libbpf: Support overwritable ring buffers in the record API
+  libbpf: Split ring setup out of ring_buffer__add()
+  libbpf: Add ring__new() and ring__free()
+  selftests/bpf: Add tests for the ring buffer record API
+
+ Documentation/bpf/ringbuf.rst                 |  46 +-
+ kernel/bpf/ringbuf.c                          |  26 +-
+ tools/lib/bpf/libbpf.h                        | 139 +++-
+ tools/lib/bpf/libbpf.map                      |   7 +
+ tools/lib/bpf/ringbuf.c                       | 385 ++++++++++--
+ .../selftests/bpf/prog_tests/ringbuf_rec.c    | 592 ++++++++++++++++++
+ .../selftests/bpf/progs/test_ringbuf_rec.c    |  66 ++
+ 7 files changed, 1211 insertions(+), 50 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/ringbuf_rec.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_ringbuf_rec.c
+
+
+base-commit: 6e5c798392f3189a3e76e5cf52cb917460521052
+-- 
+2.53.1-Meta
+
