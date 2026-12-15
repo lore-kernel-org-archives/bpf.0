@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=131.188.11.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=131.188.11.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333948;
-	b=n99QvtFh/vAJeV8ECeKxdYciokVqNaO9l4tKS9Uxa90N/vonPDEO0V9pl0zUJu7Kf2F6
-	 PfSyTPdE9hL+U8bLwTznq6QNzjwI5AnvpEqnNOoxpW4LMWcnTEcMgZ/lA7+gMcaf5VbgU
-	 tIuJQNPegG6K06nA+MSjaaQATnKR53QIotcyc1RvrVtAUJSD3GB/RI+sdspXzltiR761/
-	 tplQorgo3OG4bdL9fp83HU0eQU8nSP1Cc25c6yanYsuZN/KBZNirb4QzLeiWmo9HnW/3m
-	 wwO6pG8b4crqJDZkZg06qDL2qpScHfcRyEN/Ems4Ruv5AK6hlsND2ubHQ9vu8pQ898g==
+	t=1797334141;
+	b=zVKqds6Bs7RI9kTpxx0FOQjP8JiXtDe8vYTON5cQHe4tkh7PZwHKN1ThwczqnuNqultZ
+	 awJfXJaXbKqilmMLokBR0WT9f6q9dTnx3G1xDE31tiCCJoUFBQ9y301Vkq2QQgXmSRp4S
+	 1s4aReemBtBr2qX//Yt3mJmVdskSIkGJdrZbdjoPlhZKsONTMwXIZWby3bGTjrwsSUklZ
+	 pUM35Y5XaYTMJq4rJREx59s81eDOVx+N9XCyQ11D/ihYnvN1CXFte598unITnVpIHihbP
+	 qMVtvP5gC/ZJg2xVxtX0I69fuAzDcT9PJx1pIlhkG2uCeRHI/Bx4sBQ2MCAJ/akexxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334141;
 	h=DMARC-Filter:DKIM-Signature:Received:X-Virus-Scanned:X-RRZE-Flag:
 	 X-RRZE-Submit-IP:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=spZj0eES1Dp1etV4w4wI3GI046zec2bMAYSlbKkRNfo=;
-	b=GFtOq7OOvqse6YnVjEjIQLrvmKSZvyR7NcUjKkMQGkmxcnWC5OvURqPIqOdP4042BpPA
-	 fOXEOkBGXv4KjtCOdTxJ0g7vE6OKVSh9Agu8TFBUWB1pg9EfwtLFMARsGFpe9V/9zdQH1
-	 T90wSgeybtVNogaeFF0WTFCSaOQ7X0WKQnwR2cTibHVwEyIYyx8f+3LuYyeo6W/qDxZ6b
-	 9pKYxWCBzO68wvB6jWhO1uoOL3xO2ENqglyD8dnePe4P0cIlQXJfOUJF3Hk/fz71/XfUM
-	 HhjTgFreltxy9WIjHSyJ2+zYW8r6Lh3aEb5Ql8Mwv/+L95zR4IiXI4+ASn5TYRfNqng==
+	bh=N1llZjaaHo/LD5MP0qpnptKdNCyVQYchSGmkmnOnzr0=;
+	b=wsFxHZiSnkg8cquCC7+rDHGzZXAPLImmbSGaACURxvatXGxVpFF+jk7Q6pb479QRN//E
+	 f4apWwi5ENxVVHl+Bg3JrOnlKp1VlY8QeQ9QN2de9dt+jYVDZsXyLXpJI9kfTec5IGFg0
+	 AjHROU/HESlhLJvh5AsZKc17Zql2G99S9RX/0ls/NJpygfs5rqkC7HUl1gOSQFvELhZNu
+	 s7aabtabHJ90aYFw1wz48JTlbFPuPJHzABVyG7waWET2/U2Lud3y855VLtfCbrWH9lxvI
+	 YS6O2bCsHcyExRU14uPxUfU7a8F35tgK+vEQvHhbDs1ae2rJjHN1yJJmX3eUhjGyc6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fau.de;
 	spf=pass smtp.mailfrom=fau.de;
-	dkim=pass header.d=fau.de header.i=@fau.de header.a=rsa-sha256 header.s=fau-2021 header.b="YJybS/3M";
-	arc=none smtp.remote-ip=131.188.11.22
-Received: from mx-rz-3.rrze.uni-erlangen.de (mx-rz-3.rrze.uni-erlangen.de [131.188.11.22])
+	dkim=pass header.d=fau.de header.i=@fau.de header.a=rsa-sha256 header.s=fau-2021 header.b="jg7/Z/oh";
+	arc=none smtp.remote-ip=131.188.11.20
+Received: from mx-rz-1.rrze.uni-erlangen.de (mx-rz-1.rrze.uni-erlangen.de [131.188.11.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB919606A33C;
-	Tue, 15 Dec 2026 11:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB919606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF64606A31D;
+	Tue, 15 Dec 2026 11:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DF64606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fau.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fau.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fau.de header.i=@fau.de header.a=rsa-sha256 header.s=fau-2021 header.b=YJybS/3M
+	dkim=pass (2048-bit key) header.d=fau.de header.i=@fau.de header.a=rsa-sha256 header.s=fau-2021 header.b=jg7/Z/oh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fau.de; s=fau-2021;
-	t=1797333939; bh=spZj0eES1Dp1etV4w4wI3GI046zec2bMAYSlbKkRNfo=;
+	t=1797334132; bh=N1llZjaaHo/LD5MP0qpnptKdNCyVQYchSGmkmnOnzr0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From:To:CC:
 	 Subject;
-	b=YJybS/3MEByFNvb2JnnXU59k5Xn4v93Frt1zYsNaDRnm8V/gtEXnmlQpfwpYVMnmW
-	 A18RvOiu1HFeARNYSKsDEpsGHAZEgIWd8EFf6Vxy8NBKDQw7HVvh3yKYwSjisif06Y
-	 M2CgfrX/it0eCfzN5hVEzIQVsT7mxxgA7kVYIBm4TW0ESaLqMW8cyrZUD4rllfZBGQ
-	 bafl1HLU9mjVwsr18KQzzghpOrSoUqT/kXRc/OseKzvGI/bdDInpUHkS5d8M3IX8wm
-	 iOhboCQu6zfJ1NXAAnIVeLdfLCLOS0QfieECrjc6MtlRn9Sr2yeicvcBh2NpxD76Fp
-	 9FOxmH6hqH3DA==
+	b=jg7/Z/ohob9jadqvIacrAWkO//ASRwHUmX+Uvnt9Fp+87Be60dStbY1MTFeU3OUpT
+	 h54hK38amYeK8TtSHoAlvtF+wYLYMngs+b2X7bCeP8CtM9StZYOtNDgWqRhiGSZQYs
+	 01JYQ1fYNKSKtWEaM7kVocAGvzBe1ynnh1zJn92NpH/hfcNREJML7TD+dJqJhxyl5e
+	 Z8j5Sd5Rg4TFArdOPvLVpaWTKlNEMazzuGFUc4SRrYPWtJVS9yLg5u9MOrwbmQRAWP
+	 UFB0YukRGSIrndqoxyslovgm2ArFDywc2LcPkWsj5q4OkOMuKyn83EguIYmF+wYAqA
+	 fJ8cV5eEnciJA==
 Received: from mx-rz-smart.rrze.uni-erlangen.de (mx-rz-smart.rrze.uni-erlangen.de [IPv6:2001:638:a000:1025::1e])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-rz-3.rrze.uni-erlangen.de (Postfix) with ESMTPS id 4jpZVC3hVLz20j0;
-	Tue, 15 Dec 2026 12:25:39 +0100 (CET)
-X-Virus-Scanned: amavisd-new at boeck5.rrze.uni-erlangen.de (RRZE)
+	by mx-rz-1.rrze.uni-erlangen.de (Postfix) with ESMTPS id 4jpZYw403cz8vB0;
+	Tue, 15 Dec 2026 12:28:52 +0100 (CET)
+X-Virus-Scanned: amavisd-new at boeck4.rrze.uni-erlangen.de (RRZE)
 X-RRZE-Flag: Not-Spam
 X-RRZE-Submit-IP: 2001:620:618:5b8:2:80b3:0:90e
 Received: from luis-tp.epfl.ch (unknown [IPv6:2001:620:618:5b8:2:80b3:0:90e])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: U2FsdGVkX1/Yi/yh2iR/H05w5xYLSTdUBTZREqYTK0M=)
-	by smtp-auth.uni-erlangen.de (Postfix) with ESMTPSA id 4jpZV808kTz20sk;
-	Tue, 15 Dec 2026 12:25:35 +0100 (CET)
+	(Authenticated sender: U2FsdGVkX19HLZ0QFov6f+W5/ZMgz72qt8qICMxaJWc=)
+	by smtp-auth.uni-erlangen.de (Postfix) with ESMTPSA id 4jpZYs4KNXz8tFp;
+	Tue, 15 Dec 2026 12:28:49 +0100 (CET)
 From: Luis Gerhorst <luis.gerhorst@fau.de>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -77,9 +77,9 @@ Cc: John Fastabend <john.fastabend@gmail.com>,
 	bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Luis Gerhorst <luis.gerhorst@fau.de>
-Subject: [PATCH bpf 1/2] bpf: Reject a pointer as the offset register of BPF_LD_IND
-Date: Tue, 15 Dec 2026 12:21:46 +0100
-Message-ID: <20261215112147.1966114-2-luis.gerhorst@fau.de>
+Subject: [PATCH bpf 2/2] selftests/bpf: Test a pointer as the offset register of BPF_LD_IND
+Date: Tue, 15 Dec 2026 12:21:47 +0100
+Message-ID: <20261215112147.1966114-3-luis.gerhorst@fau.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215112147.1966114-1-luis.gerhorst@fau.de>
 References: <20261215112147.1966114-1-luis.gerhorst@fau.de>
@@ -94,57 +94,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Leaking kernel addresses to programs without CAP_PERFMON is generally
-disallowed. For example, the verifier rejects a store of a pointer
-into a map, the context or the packet, a partial copy of a pointer,
-and a pointer as the offset argument of bpf_skb_load_bytes().
-However, check_ld_abs() only requires that the source register of
-BPF_LD | BPF_IND is readable, so the following passes:
+Add a test to verifier_ld_ind that uses the frame pointer as the
+source register of BPF_LD | BPF_IND. A privileged program still loads
+and returns 0. An unprivileged program must be rejected with "R10
+leaks addr as packet offset", because it observes whether the load at
+(int)(src + imm) succeeds. The existing test "ld_ind: check calling
+conv, r7" covers a scalar source register for both.
 
-  0: (bf) r6 = r1
-  1: (48) r0 = *(u16 *)skb[r10 + 4096]
-  2: (b7) r0 = 65535
-  3: (95) exit
+Without the previous patch, the unprivileged variant fails:
 
-bpf_gen_ld_abs() passes (int)(src + imm) to
-bpf_skb_load_helper_16_no_cache() and returns 0 from the current
-function if the load fails. A socket filter that returns 0 drops the
-packet. A user with CAP_BPF, or an unprivileged user if
-kernel.unprivileged_bpf_disabled is 0, can attach such a filter to
-its own socket and send packets to it. The packets that arrive show
-for which imm the low 32 bits of src + imm are a valid offset for the
-load. This leaks the low 32 bits of the address of the kernel stack,
-of a map value or of the skb. In a KVM guest, a linear search over
-imm needed between 108 and 11055 program loads and packets and less
-than 2 seconds to recover each of them.
+  run_subtest:FAIL:unexpected_load_success unexpected success: 0
+  verifier_ld_ind/ld_ind: frame pointer as offset @unpriv:FAIL
 
-Prevent this by checking the source register for pointer types, as
-the other checks do.
+With it, all 24 subtests of verifier_ld_ind pass. test_progs skips
+the unprivileged variant if kernel.unprivileged_bpf_disabled is not 0
+or if the CPU mitigations are off.
 
-Fixes: 1be7f75d1668 ("bpf: enable non-root eBPF programs")
 Assisted-by: Claude:claude-mythos-5-2
 Signed-off-by: Luis Gerhorst <luis.gerhorst@fau.de>
 ---
- kernel/bpf/verifier.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../selftests/bpf/progs/verifier_ld_ind.c     | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 85fec1f38927..8d07857b6071 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -19411,6 +19411,12 @@ static int check_ld_abs(struct bpf_verifier_env *env, struct bpf_insn *insn)
- 		err = check_reg_arg(env, insn->src_reg, SRC_OP);
- 		if (err)
- 			return err;
-+
-+		if (is_pointer_value(env, insn->src_reg)) {
-+			verbose(env, "R%d leaks addr as packet offset\n",
-+				insn->src_reg);
-+			return -EACCES;
-+		}
- 	}
+diff --git a/tools/testing/selftests/bpf/progs/verifier_ld_ind.c b/tools/testing/selftests/bpf/progs/verifier_ld_ind.c
+index 32989f981fb6..cf4c2c512124 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_ld_ind.c
++++ b/tools/testing/selftests/bpf/progs/verifier_ld_ind.c
+@@ -345,4 +345,26 @@ __naked void ld_ind_void_subprog_reject(void)
+ 	::: __clobber_all);
+ }
  
- 	err = check_ptr_off_reg(env, &regs[ctx_reg], ctx_reg);
++/*
++ * The program observes whether the load at (int)(src + imm) succeeds, so
++ * a pointer in the source register of ld_ind reveals address bits. It is
++ * only allowed for programs that may leak pointers.
++ */
++SEC("socket")
++__description("ld_ind: frame pointer as offset")
++__success __failure_unpriv
++__msg_unpriv("R10 leaks addr as packet offset")
++__retval(0)
++__naked void ld_ind_frame_pointer_as_offset(void)
++{
++	asm volatile (
++	"r6 = r1;"
++	".8byte %[ld_ind];"
++	"r0 = 0;"
++	"exit;"
++	:
++	: __imm_insn(ld_ind, BPF_LD_IND(BPF_W, BPF_REG_10, 0))
++	: __clobber_all);
++}
++
+ char _license[] SEC("license") = "GPL";
 -- 
 2.47.3
 
