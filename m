@@ -1,108 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324843;
-	b=IHano4KDyznOil0FlnXkTQjPwpYvySU/IiB665XZmBSg0uRmsH9r+NC2cU0AQP8zV87U
-	 MTYmsfLIgJwOq6pb6ckf14ibxl+xtkr71FGiz+bEh0RukSEMoLYpJ35M6OgsWqorHGeFm
-	 jtUvD30Ck0ZqW2g8BdqudSDTi8P1Fx96rOKxH+bDO3/e2EL0ZuPbPCnLQTFa4lE0t/tpA
-	 9GVcsAh+/QaFo0yHKwW1oe7bddxuv4stfBLuYfRDYMAsAf8m1XR9Ek0NW74tHLUncfEJI
-	 XGxBPnfAfY4dm7DU0jrmJIvgcWYgcG+4kR/cnFT0YsLl54A4B5zHQHUC34biKGTVqRQ==
+	t=1797324978;
+	b=nfGNHihEVv1NA3jfRsMLEI3uegN4UpJr+7Eie440s8aFRKl6wNBT7scrxsTTQzjMzADW
+	 OJqX7RUeu3LOFNeXUus3buXyRNXXbd9uhyPmjDA8hEzSoz2JAFdL5AO9HbgmnCzh4DAo8
+	 F0R9Kt0iUA7cs0zn7LsNqHanbzGrN8gw5q8xu+E1WQxb5L5i3ybbzFQtNpxfVHt0n33RZ
+	 fYAF465RwASd9V8mh6yKDjoaKATO3A9ifDsyicbb4r87NAAti0Ow922jAd/TaRCtB+mKA
+	 +MAtjt3JlJ+O3s5pcJownP+Vj0Hb4JQTbuSG53hu/xRQVhVNBKhpHvJd/uAOqorvAdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324843;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4bc06Wt2GmUe7sOpzpW1J3iQaaQtiSKpsyb8TsZKkfE=;
-	b=upWJwqSRyxidyNJIZDInHZDIFLYn9VJb4UhWpIBP7EPgBvaIARCdP9jwgaxat79FcPHz
-	 pNQVoclDxFRs55YJruom/mFGFcJ/R2dfURPiIjDt/QJlsz+GX9NXFNsjbN1EXZ8d9O2GE
-	 4zdOE2xc38ohnPM+fgK9orhNDGMYZVc2hlj0Xav1vDRmh6LGwI5DeegCL7TqCO/3JErAY
-	 FXCD3ub/5hwsPtcNt/235MeJbMxTaoKb9h7SrPxuep0JYNHmxjHCjXRH3axItT3yUod1x
-	 YCMYowvNegXZ5haSWQpUWDMbabcnPE8S5F/ADyH5AYNwGwNzE9E5b0iGzlAIViAfI9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324978;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=duwgpBDx16d3bqcYFpiCdr595FozkEu5yQ9+VeDn+XU=;
+	b=T8eIr8ZrmurOvUSGaD9bn9wz+dTtJE3n2Kx5eu5XJh0nr4wa9PyizzLpuIkDDmClWRXd
+	 33Nl/J2x0GG7TcS5aV83VBZreESmVj/yhptOZWOeMkchHZTgtcFY43v5s0XONz9p9954z
+	 XTLF9BHZ3qM536LHR8rNsuIpsQKdyxfUz83W3Wejmt106Ujq/JUcg9sXrfLCVTgQAYkzf
+	 xsGGs4F6iqn9oypYsThiiCIl0dlvreOpGctAs36vV7wK5c5oi82UIwqYMvoaKb5wwD6Pe
+	 rst3dtdPwkEFKxE74949BiCpiOzer2jhWwKEwzCVlO8UMiolN45ZzuL3qRR9r+Mh0MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ikricyDD;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BohoJ4Q0;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LBfE4peO;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E056606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 08:54:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E056606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D243F606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 08:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D243F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ikricyDD;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BohoJ4Q0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797324841;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4bc06Wt2GmUe7sOpzpW1J3iQaaQtiSKpsyb8TsZKkfE=;
-	b=ikricyDDkDk6rLojgzD61MW7qrHkPm6wQNSMvmm44eK15yFt9Igi0abtkKO9mDaXoVTITg
-	tS09XtjzuPRNa1BQL8AMreKmLN319Gzcu5mD5EHYD5xdcBXmjnQEmhE0iwVgadIPkFSCSl
-	F0AxB3Wd5WyAi9ZchX4Ccv/qNWGfDE4=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-369-ReSvJsBtNmmPcSzfh4yhjg-1; Tue, 15 Dec 2026 08:53:59 +0000
-X-MC-Unique: ReSvJsBtNmmPcSzfh4yhjg-1
-X-Mimecast-MFC-AGG-ID: ReSvJsBtNmmPcSzfh4yhjg_1797324838
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4d9d71cae48so326570f8f.2
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 00:53:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LBfE4peO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797324838; x=1797929638; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4bc06Wt2GmUe7sOpzpW1J3iQaaQtiSKpsyb8TsZKkfE=;
-        b=BohoJ4Q0q4ZfPKSbODMpV50DJdYMc4msWMsZ5VXtB5K+zRGdldFBBBKHu7tpQVj6or
-         j8D3FvYcrUo3ZhUI5fYElLLL14H/RYPYUeo8uUcmir3uUABGuN3dl6nXYvAVmIFe/xnp
-         awNGKQcRhD8Jlvo5EAKtdRgCBktNSJdD6WaSYmx0Tr82g02Ti9XID8Oh6pSQLxLAeQGU
-         o7/pM8jIdgXK1WJ23byNJovHq5ojalMrwvb6aRZSCq/oCV/sym6UNZChX9LsnW0Os7Uh
-         LQrAGhPhMJcYJZ54nf5bWM22wQj/REKvNGxzn09a3oUK7JbmJP6a3u32xYnskBfVMbJW
-         urpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797324838; x=1797929638;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4bc06Wt2GmUe7sOpzpW1J3iQaaQtiSKpsyb8TsZKkfE=;
-        b=cI5h4yU7gUtseriloJj1fmXx9SF2dYgz5EF0UHRq24h9JzW4CTevyUIbmt2/Hd6Zr9
-         iNem6IeqZg74j2pvsKyJLJ5bBL11vCj1ieDZl2VmswvPHchPHPDA2dX0St5QrBJ20n4D
-         wL41kSH/pCg7l36+kFCB97RXu8sK+bzqsqyGtQmwweBSXymHkhr/iOIoyKbHOqCQ2F+M
-         IdSVGb475jXe76zbnDcB5zblKOhdfv4HvDaNnRPv05SbYwXnCaaMveo+DuvL7ALBlHG1
-         70vk1sg1h5kuPQRbDyUBIjlI4nMXMxEppznyStPOY6LK/pycUvEWzEJi3YgPNxlXDabm
-         FLVg==
-X-Forwarded-Encrypted: i=1; AL+hErHwwK2mPBJ/tU7zohL9JOS9odQkmW0PML0j/VVKRqYUHtX8BoIj4NCWS3noihW6NNnoI3E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+EH3Ytdp8vDVxMwsdgQEWOYfav7wsKktBcF8tiYXTdbOSPg0Ny
-	EjOkRlCkIr60vRJMChMWY6vRv16+W2ukS8CradnuuNAsV77kftWK+5AW81lLNRqn2fQXdOsOwQ1
-	plbUpjKntr6jr41/0vZZrfczT6QGNzGGBkTHDLYWmL8X2EHy3b/Tb4Q==
-X-Gm-Gg: AZFdTZdYiSctm/3YmppjhkcZpH0DT014uzV1ETvlMTS7Q75iJTXh2boTjcy34aZcqiI
-	uBVVsLqdFNh52J+a7vQrz86j9mRgDs6EqAZsJaJnaJC9w3VIfzkuZH7Q1LvIsjlJWHG/mz3Xp1J
-	xPKu+or/oAGVJNLpaUktl97rtbrtWuq2qdZ7doa33j1VIdraYH1xAbJ67jl+bpv4ugiAYJ/mxyp
-	CeAhdJUukraGm09IcsQJUCn6jjM6mrbebdRBFz+vdcayuHOO8x8wqQRJQfsGGFuvSx5NKN0OAdq
-	Pq/9AsvkaWFq5hvrPvl7/WmfjQQJuGu2tQeyAKzAfV88Oy8DimODIUzHf+sYKjfG6cNwYGaxlGj
-	/qMEvBI5NZhMdcARmGvzCyhfocPRCIeQtUCuREvidXstkgKN06+w9zE9ZBPzx7Xp0KxgCUs1SSP
-	9Jpenl52aKIBxpKjEOHDw/RtYdPs4SoPLajP+1Z4Qs94Z6nIhtkX+qm3c=
-X-Received: by 2002:a05:600c:8b63:b0:4bc:2f11:a0a1 with SMTP id 5b1f17b1804b1-4bd8c1cea63mr22581915e9.10.1797324838555;
-        Tue, 15 Dec 2026 00:53:58 -0800 (PST)
-X-Received: by 2002:a05:600c:8b63:b0:4bc:2f11:a0a1 with SMTP id 5b1f17b1804b1-4bd8c1cea63mr22581545e9.10.1797324838184;
-        Tue, 15 Dec 2026 00:53:58 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28af70b3sm318036585e9.5.2026.12.15.00.53.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 00:53:57 -0800 (PST)
-Message-ID: <e23e0354-2297-4cee-958d-cbdf751c05a1@redhat.com>
-Date: Tue, 15 Dec 2026 09:53:56 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797324978; x=1828860978;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=duwgpBDx16d3bqcYFpiCdr595FozkEu5yQ9+VeDn+XU=;
+  b=LBfE4peOx1Mqff7H9qM5Rrwyb81LoGmZbWmVKfphPGEiO2Zwc2gpoWOo
+   SY2NRNmDm74ZGxwHCyPwvOtR7jyXHrNl/DVHt4ZfqnSM7YlDSeOk4/kMC
+   XtP3q3JNrh+KEPf9qAsffEI13TgzwERIFFSs68QxGkr42X1Su6LE1dOEA
+   k7Xz8zX7P05nMgo+qXR8t+TNYnokSXTte5Sgh664+vHJ4fALal9OlS6mP
+   phjYB+XTtieACORxVUfmNahsPZjHxtuVqzFwdRtJT9IA2g+CLNrMt7TK+
+   AI3MlKbR3REmtqK+ieQK7Mikw+Rq7TdovdsUgYNJPRMcb/Dbol71sP4qV
+   Q==;
+X-CSE-ConnectionGUID: 72ysiymCTwGM2aUDV82ZTQ==
+X-CSE-MsgGUID: r+3B4/mSQgio8z6vHFeExQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6291260"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6291260"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:56:17 -0800
+X-CSE-ConnectionGUID: 2GWzsFPETeGjHZlGB5CoVA==
+X-CSE-MsgGUID: fXW57T71QkKxZMsfkGVbpQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16824444"
+Received: from guptapa-desk.jf.intel.com (HELO desk) ([10.165.239.46])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:56:16 -0800
+Date: Tue, 15 Dec 2026 00:56:07 -0800
+From: Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Viktor Malik <vmalik@redhat.com>, bpf@vger.kernel.org, 
+	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, Thomas Gleixner <tglx@kernel.org>, 
+	Borislav Petkov <bp@alien8.de>, Peter Zijlstra <peterz@infradead.org>, 
+	Josh Poimboeuf <jpoimboe@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Valentin Schneider <vschneid@redhat.com>, Tomas Glozar <tglozar@redhat.com>, 
+	Anna-Maria Behnsen <anna-maria@linutronix.de>, Frederic Weisbecker <frederic@kernel.org>
+Subject: Re: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before
+ classic progs on nohz_full CPUs
+Message-ID: <rzcxk5ds6es4axxyc6tzdtjhffywo2owmwww322bpjdo52nt4l@usfapve3khih>
+References: <cover.1796999810.git.vmalik@redhat.com>
+ <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
+ <DNII70NNQ3TZ.2JAR26TBGNRTP@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -112,47 +91,142 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 0/2] net/mlx5e: Count frags freed by XDP on every path
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Dragos Tatulea <dtatulea@nvidia.com>, netdev@vger.kernel.org,
- bpf@vger.kernel.org
-Cc: Stanislav Fomichev <sdf@fomichev.me>, linux-rdma@vger.kernel.org
-References: <20261210192746.3190572-1-bjorn@kernel.org>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261210192746.3190572-1-bjorn@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNII70NNQ3TZ.2JAR26TBGNRTP@gmail.com>
 
-On 12/10/26 20:27, Björn Töpel wrote:
-> An XDP program that frees frags of a multi-buffer packet, with
-> bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), and then drops the
-> packet or passes it without frags, makes mlx5 drain one page reference
-> too many. This is a sibling of the bug that Dragos fixed for transmit,
-> redirect and pass with frags left, in
+On Fri, Dec 11, 2026 at 09:26:43PM -0800, Alexei Starovoitov wrote:
+> On Fri, Dec 11, 2026 at 06:42 AM Viktor Malik <vmalik@redhat.com> wrote:
+> > To address the issue, introduce an alternative mechanism on nohz_full
+> > CPUs - flushing before each unprivileged cBPF program execution in
+> > __bpf_prog_run(). This will allow to omit nohz_full CPUs from broadcast
 > 
->    commit db25c42c2e1f ("net/mlx5e: RX, Fix XDP multi-buf frag counting for striding RQ")
->    commit a6413e6f6c9d ("net/mlx5e: RX, Fix XDP multi-buf frag counting for legacy RQ")
+> This still penalizes eBPF.
+> bpf_pred_flush_enabled is on by default with eIBRS, even without
+> nohz_full. Every run of XDP, tc, cgroup prog now does:
 > 
-> Patch 1 fixes the remaining cases for the striding RQ, patch 2 for the
-> legacy RQ.
+>       jmp   1f                // bpf_pred_flush_enabled
+>   2:  <call the prog>
 > 
-> On the legacy RQ the warning comes from NAPI, once per packet. On a
-> host with a serial console, a burst of them stalled RCU into a panic.
+>   1:  testb $0x4,0x4(%rdx)    // prog->unpriv_cbpf
+>       je    2b
 > 
-> Both were reproduced and tested on ConnectX-7, at MTU 5000, with a
-> program per case, on both RQ types.
-Since both patches here address issues present since day 1, are entirely
-sashiko driven, do not look critical, we are very late in the cycle, I'll
-move this one to net-next.
+> A check in __bpf_prog_run() is not an option.
+> 
+> > flushes while keeping the mitigation in place, since unprivileged cBPF
+> > programs reusing stale branch predictors are the real attack space. For
+> 
+> IBPB before the run is not enough, it seems. The prediction from
+> the last run stays. Say A and B are unprivileged filters:
+> 
+>   nohz_full CPU                        HK CPU
+>   IBPB
+>   sk_filter() calls A
+>                                        free A
+>                                        B reuses the chunks of A
+>                                        IBPB on HK CPUs only
+>   sk_filter() calls root's filter
+>     unpriv_cbpf == 0, no IBPB
+>     predicts A, speculates into B
+> 
+> > +static void bpf_flush_pred_local(const struct bpf_prog *prog);
+> 
+> x86 defconfig doesn't build. The CONFIG_BPF_JIT=n stub is still missing.
+> 
+> >  	cant_migrate();
+> > +	bpf_flush_pred_local(prog);
+> 
+> In the v1 thread you said it's more efficient than separate packs.
+> I don't think so. A socket filter does IBPB for every packet.
+> A seccomp filter does it for every syscall that misses seccomp cache.
+> 
+> Let's give unprivileged cBPF its own packs. eBPF never gets into them.
+> Then it's enough to mark the CPU in the epilogue of unprivileged cBPF.
+> 
+> What a nohz_full CPU pays:
+> 
+>                             today       v2       diff below
+>   ------------------------  ----------  -------  --------------------
+>   eBPF run                  -           3 insns  -
+>   unprivileged cBPF run     -           IBPB     1 store
+>   cBPF reuses dirty chunks  IPI + IBPB  -        IPI + IBPB if marked
+>   cBPF needs a new pack     IPI + IBPB  -        IPI + IBPB
+> 
+> A new pack does flush_tlb_all() in set_memory_rox() anyway.
+> bpf_mt() can migrate when nft_compat calls it, so the diff pins it.
+> 
+> No need for unpriv_cbpf, the 2nd static call and the exports.
+> 
+> There are no numbers in v1 or v2.
+> Pls add max latency on the nohz_full CPU, before and after.
+> 
+> Pls respin with this instead of patches 1-4.
+> 
+> diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
+> index 4ced10c..c6ed7f7 100644
+> --- a/arch/x86/kernel/cpu/bugs.c
+> +++ b/arch/x86/kernel/cpu/bugs.c
+> @@ -13,6 +13,7 @@
+>  #include <linux/module.h>
+>  #include <linux/nospec.h>
+>  #include <linux/prctl.h>
+> +#include <linux/sched/isolation.h>
+>  #include <linux/sched/smt.h>
+>  #include <linux/pgtable.h>
+>  #include <linux/bpf.h>
+> @@ -2253,12 +2254,19 @@ static void __init spectre_v2_update_mitigation(void)
+>  #ifdef CONFIG_BPF_JIT
+>  static void __bpf_arch_ibpb(void *unused)
+>  {
+> +	this_cpu_write(bpf_pred_dirty, false);
+>  	write_ibpb();
+>  }
+>  
+> +static bool bpf_cpu_needs_ibpb(int cpu, void *unused)
+> +{
+> +	return housekeeping_cpu(cpu, HK_TYPE_KERNEL_NOISE) ||
+> +	       READ_ONCE(per_cpu(bpf_pred_dirty, cpu));
 
-/P
+Since now we are already tracking which CPUs ran cBPF, why not just send
+IPIs to only the CPUs that set bpf_pred_dirty?
+
+> +}
+> +
+>  void bpf_arch_ibpb(void)
+>  {
+> -	on_each_cpu(__bpf_arch_ibpb, NULL, 1);
+> +	on_each_cpu_cond(bpf_cpu_needs_ibpb, __bpf_arch_ibpb, NULL, 1);
+>  }
+>  
+>  static bool __init cpu_wants_ibpb_bpf(void)
+> diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+> index 85bae9e..c8d0bc0 100644
+> --- a/arch/x86/net/bpf_jit_comp.c
+> +++ b/arch/x86/net/bpf_jit_comp.c
+> @@ -13,6 +13,7 @@
+>  #include <linux/bpf_unwind.h>
+>  #include <linux/bpf_verifier.h>
+>  #include <linux/memory.h>
+> +#include <linux/sched/isolation.h>
+>  #include <linux/sort.h>
+>  #include <linux/extable.h>
+>  #include <asm/extable.h>
+> @@ -4403,6 +4404,13 @@ emit_jmp:
+>  			    !ns_capable_noaudit(&init_user_ns, CAP_SYS_ADMIN)) {
+>  				if (emit_spectre_bhb_barrier(&prog, ip, bpf_prog))
+>  					return -EINVAL;
+> +				if (static_branch_unlikely(&bpf_pred_flush_enabled) &&
+> +				    housekeeping_enabled(HK_TYPE_KERNEL_NOISE)) {
+
+This(and other) housekeeping conditions can then go away. If a CPU
+(isolated or not) ran a cBPF program, it gets an IBPB, otherwise not?
+
+This should help fix the other regression report (without nohz_full):
+
+https://lore.kernel.org/all/202608191340.98574fe2-lkp@intel.com/
+
+> +					/* mov byte ptr gs:[bpf_pred_dirty], 1 */
+> +					EMIT4_off32(0x65, 0xC6, 0x04, 0x25,
+> +						    (u32)(unsigned long)&bpf_pred_dirty);
+> +					EMIT1(1);
+> +				}
