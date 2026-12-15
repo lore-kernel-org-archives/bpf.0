@@ -1,99 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797354766;
-	b=0AOVC/ha8gZqyyaBndrpqxUaoFwkQQ6wCypZUTWGBRBFnuM0kToLRXTs5VHYvWZilqKS
-	 ifUdCYkkXVYXMxGU3eLE2hwWq5t7Qjw0KbUk51Qi+d4NPpH+Jm7KNTEQ+d4isMeHJ1jrs
-	 0xAqasGzbnhm4sJEkMWjOEgvVqv+FIS52wz9zKmw6Y7NX8NOr6zm1TpJrtBVeeYCGAAv1
-	 +UoNX+mrDtIeXSUAcMuYs8QRqxmYWADqs3Wb66jikAp68Md5/+axYtnTZWjvqUel4YbSP
-	 VMyxfwzodyjJfJ0NmQhSvnlPbb0SmTeLgXAJC3dGoVywyFSdaXUXrvSwPWKsx18EHPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354766;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797355108;
+	b=be1w6a3Bla2O+pCOYWkWfTfYDyEnkKP4KAfdVqGKRAWyhCCIx/N1UxOTZl4CpsxYJ0zF
+	 tVsxH40Oylb4N5jFWqpEY3o6TDO3W6xnLqK5IxwEpp+EhNaHABeb++uPI7Ku5bVewJKD2
+	 3Bt1FOVmpqC5bPAUaQSrAJrsnm6Sc4wpDAcpsdoeo0u/A470GecF+z2z9iqbo8d3zx1tc
+	 vhv064SMQXNT+SvUXLl8A5MDZzkm+3f+f8gv/DjKX9z/W1QObj3H+vNZVJYlotUVlsD9s
+	 USO4d2qc7a0iVE8+4cdiu3T3akA+wp3Vdsis2xYnAKVePlEY5SSLI0DxpVfb7PivgPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355108;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wpQsmWHRG/S49danN+2G/Kq3Jc7GO/6T8w2rG0jzACk=;
-	b=mWA/YvpO4+osUrFzpwlymmNbKC/V9zO98YBUgrNkKX8PGxRjJWYCLnJcmJYsW4N2pWTF
-	 /ZGwO38+nIBGl+EJsDA3wuu5xjkLcD4EXwUe43p0wbhtpWnDY8hQVygJEazm/VDDp3wWT
-	 JxLTI1j8DRFFxy2oa+HMgC/rxFvjDMm6SpZX4bj5IuUGT8pIT/5qbvD4w/iJ/JSg8oz97
-	 jUqtldnbkgZI849h/CiSc/TY8a3CcaEvqeMI8yE4RyK3QR6UOqfrqIdWRMyGiNia6K6rY
-	 yaYzDTuMhWXRLrciso+S5zPsQJojIcOgLbNu9hPIhl2DADy8eYNO1yZk6VMXbnK4QLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WvoBDGrlKEammA12OnBbvv+ypcT4cdOA/LHqKOsXeJE=;
+	b=mCd1yDPPCdysM67/gRgv+H3xDEEr/s62dJKSCvIztyk4A3+QDTXtn45tsOg1n2dnNI6a
+	 t48tnbZehX1VFbbTxiLlZcpsNnNt9u0ZKnEQZfCC6t6O4uTLPb0j/sldEaaAZWHab5rc2
+	 Wqo+cFuxn6dq/MDVyWIdIsRFqfislrgCkcgwqFO8t+UJBmzlIEzhg13ZVV+3RGIh9B9da
+	 TCmCcRDtUn2IXdyiBYfVcM+zzOolXEpyo+OgAb7b9tBQCZnRXaj4EZ0yP93OplY7qDP1J
+	 zMiIOFaJi8IAgFdsQesnLowPZRDmzw+mGhEL48+P3wJGztxgVQhok4G7GROvv5ZG5mg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cBPXZhcH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TkVICOAG;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A3A606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 17:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89A3A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59670606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 17:18:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59670606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cBPXZhcH
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921df7e7f36so11270036d6.3
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 09:12:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797354765; cv=none;
-        d=google.com; s=arc-20260327;
-        b=L6gVZrFXeJoGAiTH5BWxXDjeEm2mD9OufYtU7VuJawxYPRzpUj+uDKkIWiCRW/wiGM
-         jsxcuOwPHvqwqCdHZ8XqFgF5jQIyudTLw8B3K7eCNNxWlIghHWGZTKan6hQyx9YjglnK
-         7q00k9NXpWgRLO97hPITrh3dF6jV+ux2bCaQrAAuuRHinhWN4mnJPSdJXitWqUrrT3jZ
-         eJjmlTEk4qVqvivfcjNjLfr7M4TDMAs+TDuvm9KdA2Vg/Z1MEYU63eGZXzNsQ69eTa1x
-         Gbp7Tpb8D5qu8SSd7k6F/fRRjSxKAFCWrLkHpCMdjv2kodb989iUecXt6/vZ9ZVXGmUP
-         qswA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=wpQsmWHRG/S49danN+2G/Kq3Jc7GO/6T8w2rG0jzACk=;
-        fh=GheExqJTH7N6zcLIqNH/G2Vw6y/RVk0i0QD0zEdvWA0=;
-        b=aV3pBXWV3de71AlUgSJmHr0a+TFECkR8mxo5D6qftsTuRzg8aMlb7jvEPR+KFK5/rC
-         bwI0XkDdUctI4jMCVXBUbglf9yPPoNnxnt2n+uKHUXlgZBwjnp/Oq8KfBgaYEvAHErOe
-         omHkES55vB8U/g4ak8x4UYqvfZJD5e4Emp/YjQogogFuqr05i4OVhFmleqTynUu57szn
-         HLlqiOoQrYW4ZCxMS5chHrBSSogRoFIhWTF0EMBiWdBZHNWJ9S3DpqXSZfyCudGWwIGJ
-         WJNcIOLzsQVSHJicc91QiySvs7qe6l5VRx7O0+lB+4qvvNV1s6/CzhdCyV1EKC2OrqJZ
-         FftQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TkVICOAG
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso764146f8f.2
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 09:18:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797354765; x=1797959565; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wpQsmWHRG/S49danN+2G/Kq3Jc7GO/6T8w2rG0jzACk=;
-        b=cBPXZhcH1Q6HZV1jgpmK0ef6Vgg2IvFL8rTkypJN0pQRg2aXOA1VTJ69/srl/C4xMi
-         tUQt/bvpxz0G5Z71WV81zlXhbCtiTViVboqKAGNqnd1/YT9OZZ7uFYtPOSMW+mvFPJ/X
-         7pu53t+UL720wx+EaYiaKkj28d81oW+3lC8dK1oqF9sKxgKh+6XeX+oEL83elS0V6ydi
-         KdxLApj8QvtYFgVEoMnNZ6+TnZ1tpY8FvobjA0lmhYa53k2AGiqnhpOw7m19YmPEjAL5
-         G9qqIwBPLVGfQyJJ3AOpxJxTZ7rQhgI9gkMeaD2Z9cmbOE5NSHCywm14OmknjYRFudVi
-         /z6Q==
+        d=gmail.com; s=20260707; t=1797355107; x=1797959907; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WvoBDGrlKEammA12OnBbvv+ypcT4cdOA/LHqKOsXeJE=;
+        b=TkVICOAGTO+gmk8tkFRr7eDCUshtO909EdlY4bV+VcljdbfUjW8o+4n45noi5X9v1P
+         XdEblTNa5gOpHF/WyvDZ7GACbHcC3sEBCm978UEvCbLPdUNWCbjiM/yMiGW13NDQhJEy
+         zK7Q017TumwwwmeGAIeZoNT+NFnNt7O+d8l/OgCNTZ3aW4MhiM8Ev6tJ/6IT/CKx51xN
+         T7hAlep9t6aEtGDBxot4p+zR+wv2Dn5Di4RWcksgEB0VWcZflO48aCJg+2J1PJIaVAqv
+         JZpYHXhTfpFgBVYwg363Jm6nP+EU6p/1rWuBZuyI8XBhirvrRRdAy2eVUdU1kC2MfJ7Z
+         UmSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354765; x=1797959565;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wpQsmWHRG/S49danN+2G/Kq3Jc7GO/6T8w2rG0jzACk=;
-        b=m3OfJYXqZlShq1+Ywg7+1ReDWNZ3DHJli9fH6nyqfjBi1Dlu5URk0Hsz+lUjnfeWrP
-         xkRMquur/hLXunVhObTEWzGm/2tp+VIA/ldIFXU5CwfbEEm4WM6jnDSMbA4bJvRQlWFW
-         S9i/i3J9rlzAlp5RKCPxbPJw//m9SE3D6bLJGBa7IMW2NmDd8q14GS93CF7OSD1g3y9F
-         9RODSpXD62FQALe8FebVAm276kAXgVzRWR3SjUM7ubiJe+muViy3AU1RSpgIOAWgyf//
-         qMwqYQjycjNZF1ON91JaIZNZaxIE1fmacszkWDyd/vagI9+6wKOWZEe8XkV1F7uzEDN1
-         eUUg==
-X-Gm-Message-State: AB4q+uFL3iHkkLIm6eqBfquCrDlt64jqretAMueomZG+DA/XhWCo4D9n
-	HCoaJ1UhSU749Bq5yGGY0a4b1uylmgLky9xiO/ZHo4PFD8lmiTLbMKJAPaY7RXKrk1wFSTb8QOO
-	UxYZA4lccxOuhzTqU7jWNS8hKD5QWHPfwi5ob7xs=
-X-Gm-Gg: AZFdTZfuyaydVz2MSQDAKdKJLa3TIfS47kGwZyPFoLyeTc9TN4OMIK/oWivfe1QX26L
-	kwKME1GRjsykePbYeve3dkQxCckOnfJU8DPpm3Q0s83UgUjI12hWW1Hyvl/lnwnLk1hULCB3V10
-	egbwFww2PslGiDGw1DhFRFzmeJKwWHWu2KEcMC4kTnco6eZxTJUtrdneCs+yEcNqU31fuvOXToD
-	NVTaVlP2luwlyIIVoJu+7ztm1ePSAs8vNpurZLyIXvwfjJ1Q9ZkquVxka8vnTf1Z+Nd25eMG9p4
-	Hj40TLrUwL7/JnAZ6YiOcf1zyXodePermmTApyvdDXzpxypV0RIyIjRdnupHQolX1wLohESDEoR
-	Cxg/4iOKUc2nwOeBLDgXmYCo85HaQk1j3utNq8LSWsEdqwppI7w/Qz2E+CvcJu57v/rg=
-X-Received: by 2002:ad4:5ce5:0:b0:91f:288:b3dc with SMTP id
- 6a1803df08f44-9242393a34fmr54871356d6.11.1797354765446; Tue, 15 Dec 2026
- 09:12:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797355107; x=1797959907;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WvoBDGrlKEammA12OnBbvv+ypcT4cdOA/LHqKOsXeJE=;
+        b=Z44uU5zAVZ1gPSGl0a5I6PTnAmJZoHM7Pg11FIBepJ1/kvExbvSI4cV9t0wYK1RdPg
+         9XZX0fvbJfmo8KAiKEI90NmQuy2KZIrOlkocSFfmvO7hi2moeM5wjTinkdRa8hkKFhLh
+         7axt8KwqwTslDUBwFBI9o/uMITGdhe5wjU2ID27bt1aQTWqV2EdLK7WeOKgegxtKgopq
+         a0Uo4Ka4+4MPZhgVwbmC54NXxorBfv05stw6XZ4wdONgoybBvapslyQtqiuU0y3vXVFI
+         8nrBN0ji7ME2OEdhnqc2nVUKgGnr3dAQo6bwZmcdEYFCxxz6TeVSR1LHhcHutkBwvdLq
+         F1yg==
+X-Forwarded-Encrypted: i=1; AL+hErEbb6RlnjbpdirRmc6no7n2lZi6K4iXG8CIUkJiImkj9WImcf+Ll6WXzjRKLwjdaPwfukk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEG3DVaflQtjBYHlTmswqTbnkdDjItWeQ3YDjlyWrQ0lY4SRJ9v
+	jDHe6YBswhQpXgYQyTFoaECyvWXJgsR0LYYWzVsvfwLRjuWdzudv/4Inu4mHgxmw5u8=
+X-Gm-Gg: AZFdTZdaqrtQsH7UhN8nxuJ4v8cQ2rA+RGI/NP49lG62ZmAmWhGcsS32dUcmRa2zBm/
+	2WunFK8EK+sU9DaWCijuUYfCIPevO80Fd6ulE6fGxizoCgN+/2wdcTgQMzY2mktW6WMSBR2ErWk
+	yXQZdYfLwDoQaIGmXioFwi5hvjpYeXAGW5hBUmMytqEN8XyrODnq1pHRBxz2OyKNhKM+tI1qyrh
+	764LXeI6vm9MyIGBnOHgENdUX7Cf9zCIbmcFhgUsK1sk8QdN98yC0HbpRBre//zP3P7aUp1dsIE
+	20ClXGD1ckfmtCDkMU7q0CSC8SetnLxFGmoyZSQlawMIC9ICBo8pX/DSIm5khER6eWD4xCNS+M5
+	XdMQ0HpdLiC9wppj2BnUE4Tms/Q/ZnZig3BmNNQ8YowgZpWaPsv61TiQn17EVWi1Yr/rpBrE/wh
+	K6wWuRmXqulGDpctf9eu+8aRWS9NIJ1Xa1ImJb5YSYh7tbvdIQWnM5qaoaTzOcDKWoNpVFhRplp
+	X4eOb+pnfF8EhMhiVMT5ObnAsVL6f/DzeF8eaMIuDcpK880eulORz2GMR6VZ0Z7foapEHwlF6JA
+	hdGtzEQ8Py3Nsj4gux6uzDY6ZArzTNmEberkxdgtP7fRnZmliTJEgy0c2v6IyZLf+EA=
+X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bc368921aamr190742275e9.18.1797355106583;
+        Tue, 15 Dec 2026 09:18:26 -0800 (PST)
+Received: from [192.168.1.107] (122.37.152.10.bcube.co.uk. [152.37.122.10])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm127661105e9.15.2026.12.15.09.18.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 09:18:26 -0800 (PST)
+Message-ID: <0342db30-e6a9-4012-ac97-8587a04bb768@gmail.com>
+Date: Tue, 15 Dec 2026 17:18:21 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,89 +91,72 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
-In-Reply-To: <20261213223126.3689016-1-alexei.starovoitov@gmail.com>
-From: David Windsor <dwindsor@gmail.com>
-Date: Tue, 15 Dec 2026 12:12:33 -0500
-X-Gm-Features: Aa3M54qlxvFTp1wn8OZq6G1a-8P9hbYUkYRcUJZqQVgVoE6ADOkgRORbnj4xm6A
-Message-ID: <CAEXv5_hC9XTo-yA+EzHK0s4iq0mAsJERZu_fHOZG1=+9AxQ+8Q@mail.gmail.com>
-Subject: Re: [PATCH bpf-next 00/22] resolve_btfids: Untag fmod_ret targets
- that are unsafe to skip
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	eddyz87@gmail.com, memxor@gmail.com, a.s.protopopov@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add per-CPU data, fd_array and arena
+ features to enum bpf_features
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
+ <20261215-token_narrow-v1-1-be792d64622b@meta.com>
+ <sashiko-outbox-271112@kernel.org>
+Content-Language: en-US
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+In-Reply-To: <sashiko-outbox-271112@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 5:31=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> From: Alexei Starovoitov <ast@kernel.org>
->
-> An fmod_ret program can skip a kernel function and return an errno
-> instead. Some skips crash the kernel. With this series the verifier
-> rejects many of the unsafe programs.
->
-> 1. How it works today
->
-> With CONFIG_BPF_FMODRET_SCAN, resolve_btfids scans the machine code of
-> the kernel. It writes the errnos that a function returns into a BTF tag.
-> The verifier reads the tag:
->
->   f() has a tag   ->  a program can return 0 or an errno from the tag
->   f() has no tag  ->  a program cannot attach to f()
->
-> Syscalls, security_*() and ALLOW_ERROR_INJECTION() functions do not need
-> a tag. This series does not affect them.
->
-> 2. The problem
->
-> The scan looks only at f(). But some callers do not expect f() to fail:
->
->   cgroup_destroy_root()
->     WARN_ON(rebind_subsystems());  <- a program skips it with -EBUSY
->     cgroup_free_root();            <- frees a root that is still in use
->
-> A test can skip a function only if the workload calls it. The workload
-> in VMs called 4325 tagged functions, about 20% of all. The test skipped
-> them one at a time. 42 skips crashed the kernel and 29 skips hung it.
->
-> 3. The fix
->
-> Add rules that look at f() and at its callers. The rules remove unsafe
-> errnos from the tag. If all errnos of f() are unsafe, the rules remove
-> the whole tag ("untag" f). Then a program cannot attach to f():
->
->                          tag before         tag after
->   viommu_probe_device()  -ENODEV, -ENOMEM   -ENOMEM
->   rebind_subsystems()    -EBUSY             no tag, cannot attach
->
-> The rules (the patches give the exceptions):
->
->   if                                      remove            patch
->   a caller ignores the result of f()      the tag           4, 10
->   a caller WARNs, BUGs or retries         the tag           6, 10, 17
->   a caller tests for a status errno (1)   that errno        7
->   f() stores to *arg, then returns -EFOO  -EFOO             9
->   f() returns an unsigned type            the tag           11, 17
->   f() returns -EINTR or -EEXIST           these errnos      12
->   f() is in the deny list (183 names)     the tag           13, 22
->   f() has a name like foo_free()          the tag           16
->   f() returns a generic errno (2)         the other errnos  18
->   f() has an fs transaction parameter     the tag           20
->   f() has a writeback parameter           the tag           20
->
->   (1) -ENOENT, -EBUSY, -ENOSPC, -EBADMSG, -ESTALE or -EUCLEAN. The errno
->       reports a fact, such as "no such file". The caller trusts the fact
->       and continues. After a skip the fact can be false.
->   (2) -ENOMEM, -EACCES, -EFAULT or -EINVAL. The tag also keeps -EPERM.
->
 
-Did some testing of this. Interesting case: ima_collect_measurement() is no=
-w a
-valid fmod_ret target, and if we attach there and return -ENOMEM, IMA stops
-measuring all files but still allows reads to succeed.
+On 12/15/26 4:50 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] bpf: BPF_FEAT_PERCPU_DATA unconditionally advertised in enum
+>   bpf_features
+> --
+> 
+> commit e99b95a94230c2dcf898f499c5d8b4ed2d27fc99
+> Author: Mykyta Yatsenko <yatsenko@meta.com>
+> 
+> bpf: Add per-CPU data, fd_array and arena features to enum bpf_features
+> 
+> This commit adds four entries to enum bpf_features in kernel/bpf/verifier.c
+> so that libbpf can detect per-CPU global data, fd_array_cnt, exclusive map
+> checks in fd_array, and full-range arena offsets via kernel BTF instead of
+> probing with a SOCKET_FILTER program.
+> 
+>> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+>> index 7ed3721194b23..8dad1c45e80ec 100644
+>> --- a/kernel/bpf/verifier.c
+>> +++ b/kernel/bpf/verifier.c
+>> @@ -56,8 +56,12 @@ static const struct bpf_verifier_ops * const bpf_verifier_ops[] = {
+>>  };
+>>  
+>>  enum bpf_features {
+>> -	BPF_FEAT_RDONLY_CAST_TO_VOID = 0,
+>> -	BPF_FEAT_STREAMS	     = 1,
+>> +	BPF_FEAT_RDONLY_CAST_TO_VOID	= 0,
+>> +	BPF_FEAT_STREAMS		= 1,
+>> +	BPF_FEAT_PERCPU_DATA		= 2,
+> 
+> [Severity: Medium]
+> Should BPF_FEAT_PERCPU_DATA be advertised unconditionally in
+> enum bpf_features?
+> 
+> bpf_check() emits enum bpf_features into vmlinux BTF unconditionally, so
+> BPF_FEAT_PERCPU_DATA is advertised even when per-CPU global data is not
+> supported.  percpu_array_map_direct_value_addr() returns -EOPNOTSUPP on
+> architectures without per-CPU JIT support or when CONFIG_BPF_JIT=n.
+> 
+> Even on supported architectures, bpf_do_misc_fixups() sets
+> prog->jit_required = true, so bpf_fixup_call_args() rejects the program
+> with -EINVAL when CONFIG_BPF_JIT_ALWAYS_ON=n and net.core.bpf_jit_enable=0
+> at runtime, which a static BTF enum value cannot reflect.
+> 
+> As a result, libbpf (in bpf_object__create_maps()) and BPF CO-RE programs
+> checking BPF_FEAT_PERCPU_DATA will falsely treat per-CPU global data as
+> supported, autocreating .percpu maps and failing on load with -EOPNOTSUPP
+> or -EINVAL instead of falling back cleanly.
+> 
 
-Do we care? If so, perhaps not allow anything in security/ to use
-fmod_ret? Would be an easy way to not have to think about complicated
-security decision stacking etc.
+Good point, but I think it's fine to advertise unconditionally,
+otherwise we are bringing to much complexity into libbpf to
+probe this feature reliably.
+
