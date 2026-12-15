@@ -1,43 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.63
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339396;
-	b=uknQGsbpkyNfPSzQY1ERdvKoiuvNqbUfF/a7nSD5vvo9pSJ+uaUZSjpdhQBiu85h2Q+u
-	 rICRoG2rl0GXknA2s28UFiSBTRlRJNlCPi6m7LOIX2heVLuF27kX09cPuiMveQoPPGTbW
-	 OqtrUtxMEuAVc+GWmpe0EcJ2DJdIKYbzC6IJvOuG3FwAKyPITO02u0G33kmK0uNYosmq8
-	 doEm5L3yHcjMt2v6bCggKqVKiO61W61FOXlwkFo3uoJs3rt/Qplq4ZNakPJEfbzeB1Wd8
-	 AH5vUjXnmK7JOUwhw9XqwtjSUNb24OVlBzZKCFuQxuk/KIaCTn/sn4UI54iBhMiCPMw==
+	t=1797339397;
+	b=OilFq6F/z5z83ciSym5LooGcSf9ONiN0X36r0nN8FxmYdN1n1RevntHvNRyTa0b78jLs
+	 +EHI++z4E2nMe0bPjEZNUnJ+NovMPz2EH/veLei52CjoLardcWQq4EBqWMx44aHjRS9qn
+	 zf9vgurxOXCdFROCGbJIx/STE81As0zjN3saqTPG6ssL/Qt65VCBaYfeA22LCdj+/PHM2
+	 3qppY/jhhhWdm+btKv7S9ekQh195KQi8VJsxdvvsiDzAwoIYNsLE4tx0ZeAzu9QhUrm74
+	 gmWt29+GMWLYPgYAEEim3yMI5Yxx9MsTJSCnfzuRNRGlP9HqKTvgHEb27GYatdHq+vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339397;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 DKIM-Signature;
-	bh=1lJSPEBqmDgTTzYE3OsODMIJpBkzM6dPEGYPtsE0q3o=;
-	b=JcZEByXy4FYZIZbnbDghPOBOQaP4xor6UUz61SfnqwM5XNb/PE3AwyajqFMN4kMxBDSn
-	 tAqk6Yj1O9X+3R+szrscjKJK5squMAOeqUmP/80kS2Kh2T7iv9Z38jXkmRc327k1KNVPa
-	 rzSzTXtP5kHejY5VtANc8N12vXzSiZj/rowQVIHzr4nqLmqSjANRVRcJUhiQwJ+mxNOIG
-	 SqwCdl4Uf7UvAaEIdoBHdrwFOsmsrzVwVigV5alX1+XfNoBiPuKpr8YafCCyyGhz8xWpl
-	 C9DVK1bYaeRlrjJEg0arTO4TV2cmQi75iDlVnWzTWBHsC28kwAJ2DQnWy4AjYv7u/kA==
+	bh=yTO1SCDwxIMoG58wCI3m6sCfKO17CVz0t7P0jVnmenc=;
+	b=sDrqbg30xph4ZH9HsE/SBLzJo70byf3KQrpcKNKKuAgowibF8f3oGWtInYxmb+6dvexd
+	 8nXbU0oK1w0SjSCK4waQX8WaO8hYWeKkZ/SLik/ktrQ7dgMGkWMYMr6mceQCffZUfyI0A
+	 JHFiognN99kal2Cd7p1H3gRJC3se0foZlp0Pb6G+HegOLTOP+dht2iGt+T0oop5TVKOWQ
+	 wLemFM3ZuTBTyr4d1t1wikn0o9nZbObQuCY38rYwJcT+zcujY3H5j56CdbQvyngwGLdle
+	 i0YKwWVssNVoYN/4lBCykUmycj4YOCxCUJTZpDKv7193iE3K2mWqh9GiZy+DyEpKrOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=poczta.fm;
 	spf=pass smtp.mailfrom=poczta.fm;
-	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=DwJn1FW1;
-	arc=none smtp.remote-ip=217.74.67.63
-Received: from smtpo63.interia.pl (smtpo63.interia.pl [217.74.67.63])
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=j6R7EqS0;
+	arc=none smtp.remote-ip=217.74.67.75
+Received: from smtpo75.interia.pl (smtpo75.interia.pl [217.74.67.75])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47ED4606A32D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 12:56:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47ED4606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB26606A33E
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 12:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BB26606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=DwJn1FW1
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=j6R7EqS0
 Received: from localhost (unknown [80.68.231.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
 	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
-	Tue, 15 Dec 2026 13:56:30 +0100 (CET)
+	Tue, 15 Dec 2026 13:56:25 +0100 (CET)
 From: Slawomir Stepien <sst@poczta.fm>
 To: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -75,10 +75,12 @@ Cc: bpf@vger.kernel.org,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	Slawomir Stepien <sst@poczta.fm>,
+	syzbot+ff145014d6b0ce64a173@syzkaller.appspotmail.com,
+	syzbot+237bbeed8dfe0699b7f5@syzkaller.appspotmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH net v10 2/6] bpf: test_run: Set frag_size on a copy of the rxq info
-Date: Tue, 15 Dec 2026 13:56:12 +0100
-Message-ID: <20261215125616.908046-3-sst@poczta.fm>
+Subject: [PATCH net v10 1/6] xdp: run generic XDP on frags with a copy of the rxq info
+Date: Tue, 15 Dec 2026 13:56:11 +0100
+Message-ID: <20261215125616.908046-2-sst@poczta.fm>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215125616.908046-1-sst@poczta.fm>
 References: <20261215125616.908046-1-sst@poczta.fm>
@@ -93,73 +95,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
-	t=1797339393; bh=1lJSPEBqmDgTTzYE3OsODMIJpBkzM6dPEGYPtsE0q3o=;
+	t=1797339389; bh=yTO1SCDwxIMoG58wCI3m6sCfKO17CVz0t7P0jVnmenc=;
 	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=DwJn1FW1Q+hBMQuzDl59hodK2qa8xqOSW6orf3MorstAweWE2Tek47p3OR5kk9Cv/
-	 X6RvZqIGnkgv3yEP06npffCLgnW5BZWRI65AGGJiivFYP37nI0zR7no41RZFJ1O2xx
-	 R2bpdwOoXFGxMlnmzWZNRikKHunm7wqvnX8jMvb8=
+	b=j6R7EqS0Sw3JzklB//omrhfu5lBtn+Bg+AGZRsqjleeOnKPVyDhIHzLyZPW0L4paq
+	 cebJTy+d3E2YQv8rljQngPR91RW7syS6pXmNRbl7AqP2bhZPWKBvg/o7RZ1RdHheu6
+	 oa+Amw1u40BJUivBJNkhq+wYNMyDuZ4BzhQlN+OQ=
 
-bpf_prog_test_run_xdp() runs the program with the rxq info of lo's
-queue 0 and stores frag_size = PAGE_SIZE into it, because the frags it
-allocates are full pages. That rxq info is shared with generic XDP on
-lo, whose frags come from skb_pp_cow_data() and can be a part of a
-page_pool page. After a test run, a generic XDP program on lo can grow
-such a frag with bpf_xdp_adjust_tail() up to the end of the page, over
-the data of the next frag in that page.
+Since commit e6d5dbdd20aa ("xdp: add multi-buff support for xdp running
+in generic mode") generic XDP copies a non-linear skb into page_pool
+memory with skb_pp_cow_data() and gives the program its frags. The
+program still runs with the rxq info of the device queue,
+dev->_rx[i].xdp_rxq, which never has a memory model, so its mem type is
+MEM_TYPE_PAGE_SHARED. When the program shrinks a frag away with
+bpf_xdp_adjust_tail(), bpf_xdp_shrink_data() frees the page_pool page
+with page_frag_free():
 
-The store also comes too early when the test run picks the rxq info of
-another device with ingress_ifindex: xdp_convert_md_to_buff() replaces
-xdp->rxq after it, the frag_size of that rxq info is 0, and growing a
-frag of the test run fails with -EOPNOTSUPP.
+  BUG: Bad page state in process ping  pfn:1f3ae
+  page dumped because: page_pool leak
 
-Keep lo's rxq info as it is. Once xdp_convert_md_to_buff() has chosen
-the rxq info, run the program with a copy of it on the stack that has
-frag_size = PAGE_SIZE.
+and a later free of the same page can hit VM_BUG_ON_PAGE() in
+page_frag_free().
 
-Fixes: 1c1949982524 ("bpf: introduce frags support to bpf_prog_test_run_xdp()")
+The mem type cannot be set in dev->_rx[i].xdp_rxq: it is shared by all
+CPUs that receive on that queue and by BPF_PROG_TEST_RUN, which borrows
+the rxq info of lo's queue 0. For a non-linear skb, run the program with
+a copy of the rxq info on the stack that says MEM_TYPE_PAGE_POOL. The
+frags of such an skb always come from skb_pp_cow_data(): when the copy
+is not possible, the skb is linearized instead. The program cannot free
+the head, so its memory does not matter here. The copy goes out of scope
+when the function returns, so point xdp->rxq back to the device rxq info
+after the program ran.
+
+Fixes: e6d5dbdd20aa ("xdp: add multi-buff support for xdp running in generic mode")
+Reported-by: syzbot+ff145014d6b0ce64a173@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ff145014d6b0ce64a173
+Reported-by: syzbot+237bbeed8dfe0699b7f5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=237bbeed8dfe0699b7f5
 Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/all/sashiko-outbox-223211@kernel.org/
 Link: https://lore.kernel.org/all/DN3QVHST3PUQ.3NINFUW0FL9IW@gmail.com/
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Slawomir Stepien <sst@poczta.fm>
 ---
- net/bpf/test_run.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ net/core/dev.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
-index d6c9dc62182e..1d89b6f71a48 100644
---- a/net/bpf/test_run.c
-+++ b/net/bpf/test_run.c
-@@ -1349,6 +1349,7 @@ int bpf_prog_test_run_xdp(struct bpf_prog *prog, const union bpf_attr *kattr,
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 4697b8197b40..e577cbf646bc 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5689,6 +5689,7 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+ 	void *orig_data, *orig_data_end, *hard_start;
  	struct netdev_rx_queue *rxqueue;
- 	struct skb_shared_info *sinfo;
- 	struct xdp_buff xdp = {};
+ 	bool orig_bcast, orig_host;
 +	struct xdp_rxq_info rxq;
- 	int i, ret = -EINVAL;
- 	struct xdp_md *ctx;
- 	void *data;
-@@ -1417,8 +1418,7 @@ int bpf_prog_test_run_xdp(struct bpf_prog *prog, const union bpf_attr *kattr,
+ 	u32 mac_len, frame_sz;
+ 	__be16 orig_eth_type;
+ 	struct ethhdr *eth;
+@@ -5712,6 +5713,13 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+ 	if (skb_is_nonlinear(skb)) {
+ 		skb_shinfo(skb)->xdp_frags_size = skb->data_len;
+ 		xdp_buff_set_frags_flag(xdp);
++		/*
++		 * The frags came from skb_pp_cow_data(). xdp_rxq is shared
++		 * with other CPUs and with BPF_PROG_TEST_RUN, so use a copy.
++		 */
++		rxq = rxqueue->xdp_rxq;
++		rxq.mem.type = MEM_TYPE_PAGE_POOL;
++		xdp->rxq = &rxq;
+ 	} else {
+ 		xdp_buff_clear_frags_flag(xdp);
  	}
+@@ -5724,6 +5732,7 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, struct xdp_buff *xdp,
+ 	orig_eth_type = eth->h_proto;
  
- 	rxqueue = __netif_get_rx_queue(current->nsproxy->net_ns->loopback_dev, 0);
--	rxqueue->xdp_rxq.frag_size = PAGE_SIZE;
--	xdp_init_buff(&xdp, rxqueue->xdp_rxq.frag_size, &rxqueue->xdp_rxq);
-+	xdp_init_buff(&xdp, PAGE_SIZE, &rxqueue->xdp_rxq);
- 	xdp_prepare_buff(&xdp, data, headroom, linear_sz, true);
- 	sinfo = xdp_get_shared_info_from_buff(&xdp);
+ 	act = bpf_prog_run_xdp(xdp_prog, xdp);
++	xdp->rxq = &rxqueue->xdp_rxq;
  
-@@ -1426,6 +1426,11 @@ int bpf_prog_test_run_xdp(struct bpf_prog *prog, const union bpf_attr *kattr,
- 	if (ret)
- 		goto free_data;
- 
-+	/* generic XDP uses the same rxq and its frags can be smaller */
-+	rxq = *xdp.rxq;
-+	rxq.frag_size = PAGE_SIZE;
-+	xdp.rxq = &rxq;
-+
- 	size = linear_sz;
- 	if (unlikely(kattr->test.data_size_in > size)) {
- 		void __user *data_in = u64_to_user_ptr(kattr->test.data_in);
+ 	/* check if bpf_xdp_adjust_head was used */
+ 	off = xdp->data - orig_data;
 -- 
 2.56.1
 
