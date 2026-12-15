@@ -1,86 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339410;
-	b=N1JXewnEjE4E5YQMCuNFVqbial/x/EmNYG2+C6NmfBVJ343Bd3ubO8GU7xrSGExPphCO
-	 JZUj07Aw/8Pbk6IPJ3CWS0At8JiVrAv+l+fK3DJaVn9UkgJmYhVQjx9jWDmOCtHU+EKZ4
-	 YrCCxWxt5hvCKGFzOG9U5UF6ntl0Zj368gCrftxnCKP0ZwkiM+Fud/ZkT6JjQLBwkZET3
-	 4CSIJG4j/Y3MHEr5jCP2nHU5ApuGPnQaQH0ZHsjVfPM4asE1t2c31jhVBd06VBSbnWuJF
-	 y8DFf6H32LjHSZDjdCVJ+GVWemCqZblcg6rNga/r+LboTFUlCojWUJ/ZGXLpUIZa1Og==
+	t=1797339571;
+	b=OJ8iYjYyWc8R/AjPq1V6QC5tqL32XNyzR+zTTtM6+j6dcfh3AmAYibFkAFbbrjyQ1fKP
+	 Jy4MVhZGO08rMiQWpG0P4rmzDQvBGSqYKTeolZNNwjGarg0DWUL1NGt/gCOmqNVwhfNBX
+	 u6AN86bHO4TOJy5Jm1+FINsn3TXtQhO5ZOa1U/Di8EZoWH4CZb/cm1Pb6o0kKjXpzFP/u
+	 DRRHhIBB8T/Tdwa675n4N3BqSveuLJh6RGrYHvMx/FNGbQAcT7K5oWw8MVNDVYyFPQ8Ml
+	 naygNPDk0RMe1hj43xJk1WO0+O5KTNIdwERtVJo5rTF7lNjmK8ddAw9X6FhxeFE6S6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339410;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 DKIM-Signature;
-	bh=3KtnAksHydmmPQXxdNXNAyt4vUlC0uWBc2zemHDxYDs=;
-	b=UNmb2lCHbkgBOETWT0CouaZek0d73xqvsfRBNKjYBbRwUZEhXDOe4qZIv5TiXvlSknkx
-	 1DkN+PXPhaQqHGj7UBeA5ZMAHPk3Auawd4Jm5LOXrnMrD+ujWjTjw+asv/27E4kMUB70M
-	 59mHfj8V7L2gsFn5GaZyfnxo9wMceD8O6VJXkfAhcoh6Lz6hp6P2sICuR9HUsVRoAI95+
-	 b7QGkejxZrg/6goDdRskO25yNZz2csujzWJR+ZO02lxiJNWRMaeFVGPbs0Wbp8Ndcozq4
-	 WZ7o9Ok1B6c4CtuRY+Awqs1vLNpd3P/b5HhxDJuw2RhAQ9f+m6DNA/m9gjp2IuAvFgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339571;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=EA10dqMZj7UjDseebR/NmDQu8K0lYZYpC+cEU9MV2cw=;
+	b=jWH6JbOUGV1FXVXNyhmO3x7zuu2W7DLb+2ZNwyRgD4gbLE+l1o+OMD/BKGrHgu753BKJ
+	 FUBelua+7l9w9aGKAdme1j2fRv241H9SdQR6RI81oFmgUkauQV1V8Q2X5Nzs718fRJPSC
+	 uqY+d0yw7o9Ab1ik+0MNu1QGQSHtJ7seZOHfcj+D94F+inwnEiwdI9vfpip/yVzheM8jS
+	 AEfS6gqV2glTCO8c1/ZEkevtLWU7B6NiHoKtwn2ARgSpQ1aEWEKvuQgDUUVJyVNURIsSt
+	 Qgspq9B/d8q0sjnNtnKnOxJ0yGGhtHkVvUodJQvrcqFdStCeZPw8lxNcUd6o25/dHcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=poczta.fm;
-	spf=pass smtp.mailfrom=poczta.fm;
-	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=KYiwjkQd;
-	arc=none smtp.remote-ip=217.74.67.75
-Received: from smtpo75.interia.pl (smtpo75.interia.pl [217.74.67.75])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528A1606A32F
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 12:56:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 528A1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=KYiwjkQd
-Received: from localhost (unknown [80.68.231.31])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=P7tiPOpR;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9gAJwT7l;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=WgGv9tht;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C6c4AaDK;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
-	Tue, 15 Dec 2026 13:56:45 +0100 (CET)
-From: Slawomir Stepien <sst@poczta.fm>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>
-Cc: bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Dudu Lu <phx0fer@gmail.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Tianyi Gao <tianyi@cloudflare.com>,
-	Matt Fleming <mfleming@cloudflare.com>,
-	Octavian Purdila <tavip@google.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Slawomir Stepien <sst@poczta.fm>
-Subject: [PATCH net v10 6/6] selftests/bpf: Grow test_run and generic XDP frags after a test run
-Date: Tue, 15 Dec 2026 13:56:16 +0100
-Message-ID: <20261215125616.908046-7-sst@poczta.fm>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215125616.908046-1-sst@poczta.fm>
-References: <20261215125616.908046-1-sst@poczta.fm>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C949606A321;
+	Tue, 15 Dec 2026 12:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C949606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=P7tiPOpR;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9gAJwT7l;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=WgGv9tht;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C6c4AaDK
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id DF045226C3;
+	Tue, 15 Dec 2026 12:59:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797339568; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EA10dqMZj7UjDseebR/NmDQu8K0lYZYpC+cEU9MV2cw=;
+	b=P7tiPOpRmoTP/SifmmLMDvBp6zTHOy5O04NLw7NL1UwG2ZuaH4ynxp8KYlY7NReGZyF7h5
+	gufuOcNlHMCbzgCPazSk84NlT4D/MDE1J9W/6OOda7gZm5tKY0SyWCLli4aKVt8xXex7cQ
+	96SkSET0qXDgSgF+9dx/5LBuClFpbr8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797339568;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EA10dqMZj7UjDseebR/NmDQu8K0lYZYpC+cEU9MV2cw=;
+	b=9gAJwT7lD9tqG9Cw2zQnJI8iTgsgQpfl4yH2QN3XPKCyndihYgBhoGSJqupwpUEkkFnHlJ
+	zIzrZRKQ3M/RH+AA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797339566; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EA10dqMZj7UjDseebR/NmDQu8K0lYZYpC+cEU9MV2cw=;
+	b=WgGv9thtNkIF5kq4U0OBkvWv4n5bgd+31SJMOgOJRNobyQ5ZQ/fCKzMsGWuHgYndZOUPDU
+	EU9AKtHyDeV29ZrEQi1ujim2Gr6TyMFEmWitZ2JP5i6noPBSYJRV9rj4PToZ9jBK3c+mGh
+	3KfNez2a6D9mLny/J5TU8ds995eFF0U=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797339566;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EA10dqMZj7UjDseebR/NmDQu8K0lYZYpC+cEU9MV2cw=;
+	b=C6c4AaDKUX/eEsBJoAKyRt52obWxqEvJnb4S97xQ/uKlJ5fKBqfyVBLFKIycnTAQL8iOL5
+	86MYD3f5FmtsjtBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7D6701344F;
+	Tue, 15 Dec 2026 12:59:26 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 9UEkHK45IWu9fwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 12:59:26 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 2788211E9BA; Tue, 15 Dec 2026 13:59:26 +0100 (CET)
+Date: Tue, 15 Dec 2026 13:59:26 +0100
+From: Jan Kara <jack@suse.cz>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: Jan Kara <jack@suse.cz>, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, viro@zeniv.linux.org.uk, brauner@kernel.org, mcgrof@kernel.org, 
+	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
+	atomlin@atomlin.com, akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com, 
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com, 
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com, 
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org, pbrobinson@gmail.com, 
+	zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org, pmatilai@redhat.com, 
+	jannh@google.com, dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com, 
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com, 
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <h7cter6pymlmpszhs7rebw3diq4jgzok7bzsatlisf6ilx7cyf@ci5gb4kwsreb>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <lf2zt2bdibk7dno5vapw55vxk6scvftwcwgcftdrorajgom6cx@hh4xjowhs2ak>
+ <2b733f25-f6f2-4b21-8925-6a26c98c4285@huaweicloud.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -90,227 +125,124 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
-	t=1797339407; bh=3KtnAksHydmmPQXxdNXNAyt4vUlC0uWBc2zemHDxYDs=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=KYiwjkQdbjWN3Kfh4e7xBn15wZmfxsp+w6Pa8lctg9ZhuR+se9M0WcqA+RFQyq5wR
-	 tCVDOy6wOQhtyXUxqfX47S7uHAYvvWeb83H/G/iOGKlgUzrgO5W/GWHmv/sk1nVgIG
-	 GLVOQoBMdin7ZHWRRhS+B8EKjrm+gsAAA8ucj4Jk=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2b733f25-f6f2-4b21-8925-6a26c98c4285@huaweicloud.com>
+X-Spam-Flag: NO
+X-Spam-Score: -11.30
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCPT_COUNT_TWELVE(0.00)[48];
+	MIME_TRACE(0.00)[0:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_CC(0.00)[suse.cz,lwn.net,linuxfoundation.org,infradead.org,zeniv.linux.org.uk,kernel.org,suse.com,google.com,atomlin.com,linux-foundation.org,paul-moore.com,namei.org,hallyn.com,gmail.com,foss.st.com,vger.kernel.org,linux.ibm.com,oracle.com,in.waw.pl,lst.de,srcf.ucam.org,redhat.com,poettering.net,weissschuh.net,huawei.com];
+	R_RATELIMIT(0.00)[to_ip_from(RLx8k8c1p6asz84zyd41ruo7k9)];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[huawei.com:email,suse.com:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Level: 
 
-Add two xdp_adjust_tail subtests for frag_size of the rxq info a
-program runs with:
+On Thu 10-12-26 22:03:50, Roberto Sassu wrote:
+> On 12/10/2026 6:01 PM, Jan Kara wrote:
+> > On Mon 07-12-26 15:53:05, Roberto Sassu wrote:
+> > > From: Roberto Sassu <roberto.sassu@huawei.com>
+> > > 
+> > > Introduce the Integrity Digest Cache, a component that extracts a set of
+> > > reference digests from a file called digest list, and allows its users
+> > > (e.g. security modules) to query a digest among those reference digests for
+> > > a given inode. The Integrity Digest Cache then determines which digest list
+> > > to use depending on the default path plus the last component stored in the
+> > > trusted.digest_cache.list xattr of that inode (optional).
+> > > 
+> > > Introduce the digest_cache structure, to store in a subsequent patch a set
+> > > of hash tables (one per algorithm and digest type) containing the reference
+> > > digests. For now, store the full path of the digest list the digests were
+> > > extracted from, a reference count, a serial number, a sequence number for
+> > > invalidation on global changes, and an RCU head to free the digest cache
+> > > after a grace period, for the lookups by serial under RCU.
+> > > 
+> > > Introduce the digest_cache_mark structure, to reference the digest_cache
+> > > structures from the inodes, by leveraging the inode marks of fsnotify. The
+> > > dig_owner pointer is set if the inode is the one reference digests are
+> > > extracted from. The dig_mutex mutex protects its check and assignment.
+> > > 
+> > > Introduce a new fsnotify group for the Integrity Digest Cache-specific
+> > > inode marks, and allocate it at module init. Register the fsnotify group
+> > > operations, and set digest_cache_free_mark() as implementation of the
+> > > free_mark method, to release the digest_cache reference when an inode is
+> > > evicted, unlinked or the filesystem is unmounted. Define the mark mask in a
+> > > subsequent patch.
+> > > 
+> > > Introduce digest_cache_get_mark() to get a digest_cache_mark structure for
+> > > a given inode, and allocate it if the alloc parameter is true (the mark
+> > > does not pin the inode). Since there is a window between checking the mark
+> > > and adding it, handle the -EEXIST error when adding own mark by giving up
+> > > on it and by fetching the existing mark. Introduce also
+> > > digest_cache_put_mark() to release the returned reference.
+> > > 
+> > > Allocate the digest_cache_mark structures from a dedicated kmem cache,
+> > > created at module init, so that their size is not rounded up to the next
+> > > kmalloc size, since there can be many of them (up to one per inode).
+> > > 
+> > > Finally, introduce the digest_cache_ref/unref() helpers for increasing
+> > > and decreasing the digest_cache reference count, and
+> > > digest_cache_put/free() to release a reference and free the digest cache if
+> > > the released reference is the last. Export digest_cache_put() to the public
+> > > Debug API.
+> > > 
+> > > digest_cache_ref/unref() and digest_cache_put() are wrappers of the same
+> > > functions with underscore prepended, passing the additional information
+> > > about the caller and line, to diagnose reference count imbalances.
+> > > Introduce also the digest_cache_ref_not_zero() variant, to grab a digest
+> > > cache reference if it is not going to be freed.
+> > > 
+> > > Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
+> > 
+> > AFAICS this just uses fsnotify subsystem as way to attach some arbitrary
+> > information you need to the inode. That looks like a hack. Why don't you
+> > just have some hash table indexed say by the inode pointer where you store
+> > these digest_cache structures? And you'd just need to get some notification
+> > about inode being freed so that you can release your entry in the digest
+> > cache but that's something that should be quite easy to arrange for...
+> 
+> Inode eviction is not the only event the Integrity Digest Cache needs to be
+> notified about. Any change to a digest list, to a digest list directory, or
+> to the label (trusted.digest_cache.list xattr) of the file being verified
+> needs to be taken into account, to invalidate the query results cached for
+> the users of the Integrity Digest Cache (e.g. IMA). fsnotify seems to fit
+> well for this purpose.
 
-- xdp_adjust_frags_tail_grow_ingress_ifindex grows the last frag of a
-  9000 byte test_run packet with ingress_ifindex set to a veth device.
-  test_run allocates PAGE_SIZE frags, so the grow must succeed.
+Yes, sorry. On my first read I've missed the events you watch for and react
+to. Indeed the usecase in principle seems quite similar to e.g. NFSD
+filecache so using fsnotify for that is a sensible choice. Now I don't
+judge whether parsing and caching the content in the kernel Eric is
+objecting to is a sensible choice, that's a separate question, but if the
+cache design is deemed sane, then I agree implementation through fsnotify
+is OK.
 
-- xdp_adjust_frags_tail_grow_lo_after_test_run does a test run, then
-  sends a UDP packet a bit larger than a page over lo with a generic XDP
-  frags program attached, or is skipped with 64K pages. Generic XDP
-  copies the packet into a page_pool head page and a frag, which can be
-  a part of a page, so growing the frag must fail with -EOPNOTSUPP. The
-  program asks for more than any tailroom, so nothing is written even
-  when the grow is allowed.
+> Also, from a quick search, it seems that embedding private data in the mark
+> is what audit does, as an in-kernel user of fsnotify.
 
-Signed-off-by: Slawomir Stepien <sst@poczta.fm>
----
- .../bpf/prog_tests/xdp_adjust_tail.c          | 137 ++++++++++++++++++
- .../test_xdp_adjust_frags_tail_grow_lo.c      |  25 ++++
- 2 files changed, 162 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
+Yep, private data in fsnotify mark is not a problem as such. I was only
+reacting to the lack of fsnotify event processing but that happens later in
+the series.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c b/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-index 43264347e7d7..c7c803fd9241 100644
---- a/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-+++ b/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
-@@ -1,6 +1,10 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <test_progs.h>
- #include <network_helpers.h>
-+#include <linux/if_link.h>
-+#include <net/if.h>
-+#include "test_xdp_adjust_frags_tail_grow_lo.skel.h"
-+#include "test_xdp_adjust_tail_grow.skel.h"
- 
- static void test_xdp_adjust_tail_shrink(void)
- {
-@@ -355,6 +359,135 @@ static void test_xdp_adjust_frags_tail_grow_64k(void)
- 	bpf_object__close(obj);
- }
- 
-+/*
-+ * test_run allocates PAGE_SIZE frags, so a program may grow the last one up
-+ * to the end of its page, also when ingress_ifindex picks the rxq info of
-+ * another device.
-+ */
-+static void test_xdp_adjust_frags_tail_grow_ingress_ifindex(void)
-+{
-+	struct xdp_md ctx = { .data_end = 9000 };
-+	struct test_xdp_adjust_tail_grow *skel;
-+	struct netns_obj *ns = NULL;
-+	int err, ifindex, prog_fd;
-+	__u8 *buf = NULL;
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.ctx_in = &ctx,
-+		.ctx_size_in = sizeof(ctx),
-+	);
-+
-+	if (getpagesize() != 4096) {
-+		test__skip();
-+		return;
-+	}
-+
-+	skel = test_xdp_adjust_tail_grow__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "skel open_and_load"))
-+		return;
-+
-+	ns = netns_new("xdp_adjust_tail_ns", true);
-+	if (!ASSERT_OK_PTR(ns, "netns_new"))
-+		goto out;
-+
-+	SYS(out, "ip link add veth_xat0 type veth peer name veth_xat1");
-+	ifindex = if_nametoindex("veth_xat0");
-+	if (!ASSERT_GT(ifindex, 0, "veth ifindex"))
-+		goto out;
-+	ctx.ingress_ifindex = ifindex;
-+
-+	buf = malloc(16384);
-+	if (!ASSERT_OK_PTR(buf, "alloc buf 16Kb"))
-+		goto out;
-+	memset(buf, 1, 16384);
-+
-+	/* Test case add 10 bytes to last frag */
-+	topts.data_in = buf;
-+	topts.data_out = buf;
-+	topts.data_size_in = 9000;
-+	topts.data_size_out = 16384;
-+	prog_fd = bpf_program__fd(skel->progs._xdp_adjust_tail_grow);
-+	err = bpf_prog_test_run_opts(prog_fd, &topts);
-+
-+	ASSERT_OK(err, "9Kb+10b");
-+	ASSERT_EQ(topts.retval, XDP_TX, "9Kb+10b retval");
-+	ASSERT_EQ(topts.data_size_out, 9000 + 10, "9Kb+10b size");
-+out:
-+	free(buf);
-+	netns_free(ns);
-+	test_xdp_adjust_tail_grow__destroy(skel);
-+}
-+
-+/*
-+ * The frags generic XDP gets from skb_pp_cow_data() can be parts of a
-+ * page_pool page, so its rxq info must not allow growing them. test_run
-+ * must not change that for lo.
-+ */
-+static void test_xdp_adjust_frags_tail_grow_lo_after_test_run(void)
-+{
-+	struct sockaddr_in addr = {
-+		.sin_family = AF_INET,
-+		.sin_addr.s_addr = htonl(INADDR_LOOPBACK),
-+		.sin_port = htons(9),
-+	};
-+	struct test_xdp_adjust_frags_tail_grow_lo *skel;
-+	struct netns_obj *ns = NULL;
-+	static char payload[60000];
-+	int fd = -1, lo, i, len, prog_fd;
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.data_in = &pkt_v4,
-+		.data_size_in = sizeof(pkt_v4),
-+		.repeat = 1,
-+	);
-+
-+	/* larger than the head generic XDP copies the packet into */
-+	len = getpagesize() + 500;
-+	if (len > (int)sizeof(payload)) {
-+		test__skip();
-+		return;
-+	}
-+
-+	skel = test_xdp_adjust_frags_tail_grow_lo__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "skel open_and_load"))
-+		return;
-+
-+	ns = netns_new("xdp_adjust_tail_ns", true);
-+	if (!ASSERT_OK_PTR(ns, "netns_new"))
-+		goto out;
-+
-+	SYS(out, "ip link set dev lo up");
-+	lo = if_nametoindex("lo");
-+	if (!ASSERT_GT(lo, 0, "lo ifindex"))
-+		goto out;
-+
-+	/* a test run in this netns, before generic XDP sees a packet on lo */
-+	prog_fd = bpf_program__fd(skel->progs.xdp_grow_frags);
-+	ASSERT_OK(bpf_prog_test_run_opts(prog_fd, &topts), "test_run");
-+
-+	if (!ASSERT_OK(bpf_xdp_attach(lo, prog_fd, XDP_FLAGS_SKB_MODE, NULL),
-+		       "attach generic XDP"))
-+		goto out;
-+
-+	/*
-+	 * a linear skb with little headroom: generic XDP copies it into a
-+	 * page_pool head page and a frag
-+	 */
-+	fd = socket(AF_INET, SOCK_DGRAM, 0);
-+	if (ASSERT_GE(fd, 0, "socket"))
-+		ASSERT_EQ(sendto(fd, payload, len, 0, (struct sockaddr *)&addr,
-+				 sizeof(addr)), len, "sendto");
-+	for (i = 0; i < 100 && skel->data->grow_ret == 1; i++)
-+		usleep(10000);
-+	bpf_xdp_detach(lo, XDP_FLAGS_SKB_MODE, NULL);
-+
-+	if (ASSERT_TRUE(skel->data->grow_ret != 1, "xdp prog saw frags"))
-+		ASSERT_EQ(skel->data->grow_ret, -EOPNOTSUPP, "grow frag on lo");
-+out:
-+	if (fd >= 0)
-+		close(fd);
-+	netns_free(ns);
-+	test_xdp_adjust_frags_tail_grow_lo__destroy(skel);
-+}
-+
- void test_xdp_adjust_tail(void)
- {
- 	int page_size = getpagesize();
-@@ -373,4 +506,8 @@ void test_xdp_adjust_tail(void)
- 		else
- 			test_xdp_adjust_frags_tail_grow_4k();
- 	}
-+	if (test__start_subtest("xdp_adjust_frags_tail_grow_ingress_ifindex"))
-+		test_xdp_adjust_frags_tail_grow_ingress_ifindex();
-+	if (test__start_subtest("xdp_adjust_frags_tail_grow_lo_after_test_run"))
-+		test_xdp_adjust_frags_tail_grow_lo_after_test_run();
- }
-diff --git a/tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c b/tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
-new file mode 100644
-index 000000000000..207346b14ad8
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
-@@ -0,0 +1,25 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/bpf.h>
-+#include <bpf/bpf_helpers.h>
-+
-+/* 1 until the program saw a packet with frags */
-+int grow_ret = 1;
-+
-+SEC("xdp.frags")
-+int xdp_grow_frags(struct xdp_md *xdp)
-+{
-+	void *data_end = (void *)(long)xdp->data_end;
-+	void *data = (void *)(long)xdp->data;
-+
-+	if (grow_ret != 1 || bpf_xdp_get_buff_len(xdp) <= data_end - data)
-+		return XDP_PASS;
-+
-+	/*
-+	 * More than the tailroom of any frag, so nothing is written: the
-+	 * result only tells if frag_size of the rxq allows a grow at all.
-+	 */
-+	grow_ret = bpf_xdp_adjust_tail(xdp, 0x10000);
-+	return XDP_PASS;
-+}
-+
-+char _license[] SEC("license") = "GPL";
+								Honza
 -- 
-2.56.1
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
