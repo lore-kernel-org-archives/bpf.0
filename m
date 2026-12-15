@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343105;
-	b=yg28vIXMp0SS7Zdn14P+bpiZnHMypoCOVx/PkvNy/MpSuLT6wl19v3e6nSFYbHgoHygE
-	 4qZmItry8LT9M65buxE7M4JK9ocF2ZczMC2zp8hVYJWLZh3wKpTv63xb30y64DNeWOelm
-	 z7whCNzvWQolhBodJOQi7H6FDf+4GmxYrhhlij1iXqxJXDPM/Ae8gfWqGHB7YvPUSRJpo
-	 C/lcHc4GICKZpaK3/X28mHTp/vhRApF3CXasXDM46OjN15TMfM4aojbpJSfrhYh2h0uoA
-	 nJ33Wq4aTWsLso7ILzl4/5A82Cve0vzl3ugUd70FIPMAMy0YCLEYfmguS5BkTphc4Zg==
+	t=1797343107;
+	b=B6WeW4fNx6sKUoH8PRP76JnslUURgKHStvGVK/rX+9pNJPn9N1dkg6sRJqP3LGFb4/3l
+	 4S+EJDllct3fCCkh8Tcvyr7FeoFyuO4qPhN5bQMZK7T92VZCo4niSqwLsF+v2MwAG9zqw
+	 krlFwyBfdpLEOvHfQ48fIABPVnMkPkrG3IxYoJ8FJg5ZYEN8HIkRq2nw9FhnJ7yCeOtjt
+	 wDI58B0pnZ5KDbXHOR5NYIAtISopEL5heSW74l1mutIEddygTB1oEewYgiP3SM5MMGp6w
+	 pGy8Efwu0L+1erzv525ETXGawFJ2IbBTvHonzPYBzaqlWuPfg00J6+6SavV0jNvA/zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343107;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=aZP0zUHS5KlBmJX0Nfc47SaJwetU+g9FswB0e7lACtM=;
-	b=VPxGC8mIFezHMWSgvg6sK7W2jCAY0Uots3JFqM8kSd9Up27LZ6zqTxWW0tMjvQVXPC7U
-	 Vm5DXldCvBW6QHSJW2EWItbx247mzZbG73+KybD6FgVYKr6/44GDTeNXwrTGiK7S4ciqK
-	 2XgklvCQccu1tUS2jnF4sPdSWkVPQ/9ULEl0c2aNcryu4lz5NVanY6Z0nsYcYEkGhwABr
-	 DiaEm5mswGybxl3N12i/kcoYFLa154tqL4nqxJvRxfRw90qC9FOjuvcjoVKEdHKLphoFy
-	 ONj8XY76H+TK8Zd9u8wnYFJI2KL7sAM4hsoqc83rfXCO8g6aLpi3YIgHvSzU+mXFEZQ==
+	bh=YkeCfyeSTYno4kH4dVWMtUy1kDjsMOEKMwjsS1iazNM=;
+	b=4kj3c/RofB/M9DlbrJEA/TtCVX3UNL4lIFCynrfcVRcmR2wSKl5iu4IPg9l4f/wWZ5ht
+	 7XFmsL1RDINRycsuGjyfHG0twsK3cxgtpGw4VZwaSREcrZd/W5stcPayRpoxZy0xU3biO
+	 eCqBwF+XJYDFNZRN8WI37gg7UQqlm+zdll/rdkitaRkg7HOmsJv3dxd1QzzKBD0qaCbj8
+	 ebUgfBnQ1W1r0RFviVcE68u309HnccgGAmh65kLVg8OFUo729LjNVypaYs3Fk878KtK0d
+	 hCubheQf+aa6jteH0Sz+/xHOyM8nyIjr3miepmO/5NjVJBYiazc083PAK3Q0jm/k9RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OWHPiMNL;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qemYNoxb;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595A7606A32C;
-	Tue, 15 Dec 2026 13:58:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 595A7606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D44606A332;
+	Tue, 15 Dec 2026 13:58:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D44606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OWHPiMNL
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qemYNoxb
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 1DDA54E419C9;
-	Tue, 15 Dec 2026 13:58:23 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 6FB7EC08CBD;
+	Tue, 15 Dec 2026 13:58:42 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E3E0060080;
-	Tue, 15 Dec 2026 13:58:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8FFA7103C105F;
-	Tue, 15 Dec 2026 14:58:18 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B713560080;
+	Tue, 15 Dec 2026 13:58:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C4D89103C1BF7;
+	Tue, 15 Dec 2026 14:58:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797343101; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797343104; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=aZP0zUHS5KlBmJX0Nfc47SaJwetU+g9FswB0e7lACtM=;
-	b=OWHPiMNLIngKPNULpvSxkq4eF4kJ02wvlcQ2IQZ8PcHVnwlQnhlTb4CEP1ZfamJkGWK+o3
-	aeLz4ouMZcNi+zoUVd6cbT+8aEpgW+BIyujPIFjXLFd1U74unLk5w3656n4i9bMCb5rEKo
-	XKkpascXqUHirFRJxa8CmFp0K61cepWkNYEqWjUdS+jRjkGJCv/G+YWuxvGMjKOLY1lBwE
-	d4lo+Co6nhB3tsgIFHFBB7wGowvcCZ3kokwKzWmIJK8SdzLBdsYEafET4XTnkvn4Dgw63Z
-	hAdF5wZNBHuydZisu4sdGfRbDewsqw5Txwa2blVVUP6iyPXzx3JONxMQDcyTSA==
+	bh=YkeCfyeSTYno4kH4dVWMtUy1kDjsMOEKMwjsS1iazNM=;
+	b=qemYNoxbVhnSK162UR8mmvqgihKn1jDVmF7uuHfXKIFsDAbsJQdi3h6/Kzt+QDMRjtAJZr
+	M9I9UnYfdUH3jaaHuZYON58mFuV8fJ2rAO9Ia4o+DHXohLLjbtcDR60ww/dPqpvXuCfUUQ
+	9MMqYMyHktSOG8Ps5yaZsZU01iFY0orlWopcMzyp+P5ruGdqVVfrdTJh/NoxHKq+Y/eTzE
+	6+pfLTa8YVcMkExRyiPV+ctzIJgTMJ15/U+qPe2yhlHAX5h4b+xDA6fFsXMhoVKMjh2+tm
+	J5cAj0Vrxte+DZwzocMOUF4Xkiu05PwFkVPfj+bOPy9enOs4uyNzOHrpf8ldzg==
 From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-Date: Tue, 15 Dec 2026 14:57:57 +0100
-Subject: [PATCH bpf-next 5/6] samples/bpf: drop the tracex6 sample
+Date: Tue, 15 Dec 2026 14:57:58 +0100
+Subject: [PATCH bpf-next 6/6] samples/bpf: drop sampleip example
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-clean_bpf_samples-v1-5-2095cdeda6a4@bootlin.com>
+Message-Id: <20261215-clean_bpf_samples-v1-6-2095cdeda6a4@bootlin.com>
 References: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
 In-Reply-To: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
 To: Alexei Starovoitov <ast@kernel.org>, 
@@ -85,342 +85,312 @@ Cc: ebpf@linuxfoundation.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The tracex6 sample attaches 2 kprobe programs and collects perf
-counters through bpf_perf_event_read. The userspace part configures
-through the dedicated map various types of events to collects.
+The sampleip sample shows how to attach a perf_event program and to
+profile functions. The sample behavior is already covered by
+selftests:
+- the perf_event_stackmap already involves an perf_event program
+- PT_REGS_IP is used in a few selftests (test_perf_skip, bpf_iter_tasks,
+  rc_read_lock)
+- the map manipulation isn't really specific to perf
 
-bpf_perf_event_read now has some basic coverage in
-test_perf_event_helpers.c (even though we only run the program through
-BPF_PROG_TEST_RUN, and without counting multiple event types)
+As the sample features are already covered by selftests, drop it.
 
 Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
 ---
- samples/bpf/.gitignore     |   1 -
- samples/bpf/Makefile       |   3 -
- samples/bpf/tracex6.bpf.c  |  81 -----------------
- samples/bpf/tracex6_user.c | 222 ---------------------------------------------
- 4 files changed, 307 deletions(-)
+ samples/bpf/.gitignore      |   1 -
+ samples/bpf/Makefile        |   3 -
+ samples/bpf/sampleip_kern.c |  38 -------
+ samples/bpf/sampleip_user.c | 234 --------------------------------------------
+ 4 files changed, 276 deletions(-)
 
 diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
-index a9e918b3bbd3..aff7715a981f 100644
+index aff7715a981f..298124e90c04 100644
 --- a/samples/bpf/.gitignore
 +++ b/samples/bpf/.gitignore
-@@ -33,7 +33,6 @@ tracex2
- tracex3
- tracex4
- tracex5
--tracex6
- tracex7
- xdp_adjust_tail
- xdp_fwd
+@@ -8,7 +8,6 @@ lwt_len_hist
+ map_perf_test
+ offwaketime
+ per_socket_stats_example
+-sampleip
+ sock_example
+ sockex1
+ sockex2
 diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
-index c01c5eb6e66a..0111b98080e7 100644
+index 0111b98080e7..314026493e8c 100644
 --- a/samples/bpf/Makefile
 +++ b/samples/bpf/Makefile
-@@ -16,7 +16,6 @@ tprogs-y += tracex1
- tprogs-y += tracex3
- tprogs-y += tracex4
- tprogs-y += tracex5
--tprogs-y += tracex6
- tprogs-y += trace_output
- tprogs-y += lathist
- tprogs-y += offwaketime
-@@ -56,7 +55,6 @@ tracex1-objs := tracex1_user.o $(TRACE_HELPERS)
- tracex3-objs := tracex3_user.o
- tracex4-objs := tracex4_user.o
- tracex5-objs := tracex5_user.o $(TRACE_HELPERS)
--tracex6-objs := tracex6_user.o
- trace_output-objs := trace_output_user.o
- lathist-objs := lathist_user.o
+@@ -22,7 +22,6 @@ tprogs-y += offwaketime
+ tprogs-y += spintest
+ tprogs-y += map_perf_test
+ tprogs-y += xdp_router_ipv4
+-tprogs-y += sampleip
+ tprogs-y += tc_l2_redirect
+ tprogs-y += lwt_len_hist
+ tprogs-y += xdp_tx_iptunnel
+@@ -60,7 +59,6 @@ lathist-objs := lathist_user.o
  offwaketime-objs := offwaketime_user.o $(TRACE_HELPERS)
-@@ -87,7 +85,6 @@ always-y += tracex1.bpf.o
- always-y += tracex3.bpf.o
- always-y += tracex4.bpf.o
- always-y += tracex5.bpf.o
--always-y += tracex6.bpf.o
- always-y += trace_output.bpf.o
- always-y += tcbpf1_kern.o
- always-y += tc_l2_redirect_kern.o
-diff --git a/samples/bpf/tracex6.bpf.c b/samples/bpf/tracex6.bpf.c
+ spintest-objs := spintest_user.o $(TRACE_HELPERS)
+ map_perf_test-objs := map_perf_test_user.o
+-sampleip-objs := sampleip_user.o $(TRACE_HELPERS)
+ tc_l2_redirect-objs := tc_l2_redirect_user.o
+ lwt_len_hist-objs := lwt_len_hist_user.o
+ xdp_tx_iptunnel-objs := xdp_tx_iptunnel_user.o
+@@ -93,7 +91,6 @@ always-y += offwaketime.bpf.o
+ always-y += spintest.bpf.o
+ always-y += map_perf_test.bpf.o
+ always-y += parse_varlen.o parse_simple.o parse_ldabs.o
+-always-y += sampleip_kern.o
+ always-y += lwt_len_hist.bpf.o
+ always-y += xdp_tx_iptunnel_kern.o
+ always-y += test_map_in_map.bpf.o
+diff --git a/samples/bpf/sampleip_kern.c b/samples/bpf/sampleip_kern.c
 deleted file mode 100644
-index 9b23b4737cfb..000000000000
---- a/samples/bpf/tracex6.bpf.c
+index a3f8a3998e0a..000000000000
+--- a/samples/bpf/sampleip_kern.c
 +++ /dev/null
-@@ -1,81 +0,0 @@
--#include "vmlinux.h"
--#include <linux/version.h>
+@@ -1,38 +0,0 @@
+-/* Copyright 2016 Netflix, Inc.
+- *
+- * This program is free software; you can redistribute it and/or
+- * modify it under the terms of version 2 of the GNU General Public
+- * License as published by the Free Software Foundation.
+- */
+-#include <linux/ptrace.h>
+-#include <uapi/linux/bpf.h>
+-#include <uapi/linux/bpf_perf_event.h>
 -#include <bpf/bpf_helpers.h>
 -#include <bpf/bpf_tracing.h>
--#include <bpf/bpf_core_read.h>
 -
--struct {
--	__uint(type, BPF_MAP_TYPE_PERF_EVENT_ARRAY);
--	__uint(key_size, sizeof(int));
--	__uint(value_size, sizeof(u32));
--	__uint(max_entries, 64);
--} counters SEC(".maps");
+-#define MAX_IPS		8192
 -
 -struct {
 -	__uint(type, BPF_MAP_TYPE_HASH);
--	__type(key, int);
--	__type(value, u64);
--	__uint(max_entries, 64);
--} values SEC(".maps");
+-	__type(key, u64);
+-	__type(value, u32);
+-	__uint(max_entries, MAX_IPS);
+-} ip_map SEC(".maps");
 -
--struct {
--	__uint(type, BPF_MAP_TYPE_HASH);
--	__type(key, int);
--	__type(value, struct bpf_perf_event_value);
--	__uint(max_entries, 64);
--} values2 SEC(".maps");
--
--SEC("kprobe/htab_map_get_next_key")
--int bpf_prog1(struct pt_regs *ctx)
+-SEC("perf_event")
+-int do_sample(struct bpf_perf_event_data *ctx)
 -{
--	u32 key = bpf_get_smp_processor_id();
--	u64 count, *val;
--	s64 error;
+-	u64 ip;
+-	u32 *value, init_val = 1;
 -
--	count = bpf_perf_event_read(&counters, key);
--	error = (s64)count;
--	if (error <= -2 && error >= -22)
--		return 0;
--
--	val = bpf_map_lookup_elem(&values, &key);
--	if (val)
--		*val = count;
+-	ip = PT_REGS_IP(&ctx->regs);
+-	value = bpf_map_lookup_elem(&ip_map, &ip);
+-	if (value)
+-		*value += 1;
 -	else
--		bpf_map_update_elem(&values, &key, &count, BPF_NOEXIST);
+-		/* E2BIG not tested for this example only */
+-		bpf_map_update_elem(&ip_map, &ip, &init_val, BPF_NOEXIST);
 -
 -	return 0;
 -}
--
--/*
-- * Since *_map_lookup_elem can't be expected to trigger bpf programs
-- * due to potential deadlocks (bpf_disable_instrumentation), this bpf
-- * program will be attached to bpf_map_copy_value (which is called
-- * from map_lookup_elem) and will only filter the hashtable type.
-- */
--SEC("kprobe/bpf_map_copy_value")
--int BPF_KPROBE(bpf_prog2, struct bpf_map *map)
--{
--	u32 key = bpf_get_smp_processor_id();
--	struct bpf_perf_event_value *val, buf;
--	enum bpf_map_type type;
--	int error;
--
--	type = BPF_CORE_READ(map, map_type);
--	if (type != BPF_MAP_TYPE_HASH)
--		return 0;
--
--	error = bpf_perf_event_read_value(&counters, key, &buf, sizeof(buf));
--	if (error)
--		return 0;
--
--	val = bpf_map_lookup_elem(&values2, &key);
--	if (val)
--		*val = buf;
--	else
--		bpf_map_update_elem(&values2, &key, &buf, BPF_NOEXIST);
--
--	return 0;
--}
--
 -char _license[] SEC("license") = "GPL";
--u32 _version SEC("version") = LINUX_VERSION_CODE;
-diff --git a/samples/bpf/tracex6_user.c b/samples/bpf/tracex6_user.c
+diff --git a/samples/bpf/sampleip_user.c b/samples/bpf/sampleip_user.c
 deleted file mode 100644
-index ae811ac83bc2..000000000000
---- a/samples/bpf/tracex6_user.c
+index 9283f47844fb..000000000000
+--- a/samples/bpf/sampleip_user.c
 +++ /dev/null
-@@ -1,222 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--#define _GNU_SOURCE
--
--#include <assert.h>
--#include <fcntl.h>
--#include <linux/perf_event.h>
--#include <sched.h>
+@@ -1,234 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-only
+-/*
+- * sampleip: sample instruction pointer and frequency count in a BPF map.
+- *
+- * Copyright 2016 Netflix, Inc.
+- */
 -#include <stdio.h>
 -#include <stdlib.h>
--#include <sys/ioctl.h>
--#include <sys/time.h>
--#include <sys/types.h>
--#include <sys/wait.h>
 -#include <unistd.h>
--
+-#include <errno.h>
+-#include <signal.h>
+-#include <string.h>
+-#include <linux/perf_event.h>
+-#include <linux/ptrace.h>
+-#include <linux/bpf.h>
 -#include <bpf/bpf.h>
 -#include <bpf/libbpf.h>
 -#include "perf-sys.h"
+-#include "trace_helpers.h"
 -
--#define SAMPLE_PERIOD  0x7fffffffffffffffULL
+-#define DEFAULT_FREQ	99
+-#define DEFAULT_SECS	5
+-#define MAX_IPS		8192
 -
--/* counters, values, values2 */
--static int map_fd[3];
+-static int map_fd;
+-static int nr_cpus;
+-static long _text_addr;
 -
--static void check_on_cpu(int cpu, struct perf_event_attr *attr)
+-static void usage(void)
 -{
--	struct bpf_perf_event_value value2;
--	int pmu_fd, error = 0;
--	cpu_set_t set;
--	__u64 value;
--
--	/* Move to target CPU */
--	CPU_ZERO(&set);
--	CPU_SET(cpu, &set);
--	assert(sched_setaffinity(0, sizeof(set), &set) == 0);
--	/* Open perf event and attach to the perf_event_array */
--	pmu_fd = sys_perf_event_open(attr, -1/*pid*/, cpu/*cpu*/, -1/*group_fd*/, 0);
--	if (pmu_fd < 0) {
--		fprintf(stderr, "sys_perf_event_open failed on CPU %d\n", cpu);
--		error = 1;
--		goto on_exit;
--	}
--	assert(bpf_map_update_elem(map_fd[0], &cpu, &pmu_fd, BPF_ANY) == 0);
--	assert(ioctl(pmu_fd, PERF_EVENT_IOC_ENABLE, 0) == 0);
--	/* Trigger the kprobe */
--	bpf_map_get_next_key(map_fd[1], &cpu, NULL);
--	/* Check the value */
--	if (bpf_map_lookup_elem(map_fd[1], &cpu, &value)) {
--		fprintf(stderr, "Value missing for CPU %d\n", cpu);
--		error = 1;
--		goto on_exit;
--	} else {
--		fprintf(stderr, "CPU %d: %llu\n", cpu, value);
--	}
--	/* The above bpf_map_lookup_elem should trigger the second kprobe */
--	if (bpf_map_lookup_elem(map_fd[2], &cpu, &value2)) {
--		fprintf(stderr, "Value2 missing for CPU %d\n", cpu);
--		error = 1;
--		goto on_exit;
--	} else {
--		fprintf(stderr, "CPU %d: counter: %llu, enabled: %llu, running: %llu\n", cpu,
--			value2.counter, value2.enabled, value2.running);
--	}
--
--on_exit:
--	assert(bpf_map_delete_elem(map_fd[0], &cpu) == 0 || error);
--	assert(ioctl(pmu_fd, PERF_EVENT_IOC_DISABLE, 0) == 0 || error);
--	assert(close(pmu_fd) == 0 || error);
--	assert(bpf_map_delete_elem(map_fd[1], &cpu) == 0 || error);
--	exit(error);
+-	printf("USAGE: sampleip [-F freq] [duration]\n");
+-	printf("       -F freq    # sample frequency (Hertz), default 99\n");
+-	printf("       duration   # sampling duration (seconds), default 5\n");
 -}
 -
--static void test_perf_event_array(struct perf_event_attr *attr,
--				  const char *name)
+-static int sampling_start(int freq, struct bpf_program *prog,
+-			  struct bpf_link *links[])
 -{
--	int i, status, nr_cpus = sysconf(_SC_NPROCESSORS_CONF);
--	pid_t pid[nr_cpus];
--	int err = 0;
+-	int i, pmu_fd;
 -
--	printf("Test reading %s counters\n", name);
+-	struct perf_event_attr pe_sample_attr = {
+-		.type = PERF_TYPE_SOFTWARE,
+-		.freq = 1,
+-		.sample_period = freq,
+-		.config = PERF_COUNT_SW_CPU_CLOCK,
+-		.inherit = 1,
+-	};
 -
 -	for (i = 0; i < nr_cpus; i++) {
--		pid[i] = fork();
--		assert(pid[i] >= 0);
--		if (pid[i] == 0) {
--			check_on_cpu(i, attr);
--			exit(1);
+-		pmu_fd = sys_perf_event_open(&pe_sample_attr, -1 /* pid */, i,
+-					    -1 /* group_fd */, 0 /* flags */);
+-		if (pmu_fd < 0) {
+-			fprintf(stderr, "ERROR: Initializing perf sampling\n");
+-			return 1;
+-		}
+-		links[i] = bpf_program__attach_perf_event(prog, pmu_fd);
+-		if (libbpf_get_error(links[i])) {
+-			fprintf(stderr, "ERROR: Attach perf event\n");
+-			links[i] = NULL;
+-			close(pmu_fd);
+-			return 1;
 -		}
 -	}
 -
--	for (i = 0; i < nr_cpus; i++) {
--		assert(waitpid(pid[i], &status, 0) == pid[i]);
--		err |= status;
--	}
--
--	if (err)
--		printf("Test: %s FAILED\n", name);
+-	return 0;
 -}
 -
--static void test_bpf_perf_event(void)
+-static void sampling_end(struct bpf_link *links[])
 -{
--	struct perf_event_attr attr_cycles = {
--		.freq = 0,
--		.sample_period = SAMPLE_PERIOD,
--		.inherit = 0,
--		.type = PERF_TYPE_HARDWARE,
--		.read_format = 0,
--		.sample_type = 0,
--		.config = PERF_COUNT_HW_CPU_CYCLES,
--	};
--	struct perf_event_attr attr_clock = {
--		.freq = 0,
--		.sample_period = SAMPLE_PERIOD,
--		.inherit = 0,
--		.type = PERF_TYPE_SOFTWARE,
--		.read_format = 0,
--		.sample_type = 0,
--		.config = PERF_COUNT_SW_CPU_CLOCK,
--	};
--	struct perf_event_attr attr_raw = {
--		.freq = 0,
--		.sample_period = SAMPLE_PERIOD,
--		.inherit = 0,
--		.type = PERF_TYPE_RAW,
--		.read_format = 0,
--		.sample_type = 0,
--		/* Intel Instruction Retired */
--		.config = 0xc0,
--	};
--	struct perf_event_attr attr_l1d_load = {
--		.freq = 0,
--		.sample_period = SAMPLE_PERIOD,
--		.inherit = 0,
--		.type = PERF_TYPE_HW_CACHE,
--		.read_format = 0,
--		.sample_type = 0,
--		.config =
--			PERF_COUNT_HW_CACHE_L1D |
--			(PERF_COUNT_HW_CACHE_OP_READ << 8) |
--			(PERF_COUNT_HW_CACHE_RESULT_ACCESS << 16),
--	};
--	struct perf_event_attr attr_llc_miss = {
--		.freq = 0,
--		.sample_period = SAMPLE_PERIOD,
--		.inherit = 0,
--		.type = PERF_TYPE_HW_CACHE,
--		.read_format = 0,
--		.sample_type = 0,
--		.config =
--			PERF_COUNT_HW_CACHE_LL |
--			(PERF_COUNT_HW_CACHE_OP_READ << 8) |
--			(PERF_COUNT_HW_CACHE_RESULT_MISS << 16),
--	};
--	struct perf_event_attr attr_msr_tsc = {
--		.freq = 0,
--		.sample_period = 0,
--		.inherit = 0,
--		/* From /sys/bus/event_source/devices/msr/ */
--		.type = 7,
--		.read_format = 0,
--		.sample_type = 0,
--		.config = 0,
--	};
+-	int i;
 -
--	test_perf_event_array(&attr_cycles, "HARDWARE-cycles");
--	test_perf_event_array(&attr_clock, "SOFTWARE-clock");
--	test_perf_event_array(&attr_raw, "RAW-instruction-retired");
--	test_perf_event_array(&attr_l1d_load, "HW_CACHE-L1D-load");
+-	for (i = 0; i < nr_cpus; i++)
+-		bpf_link__destroy(links[i]);
+-}
 -
--	/* below tests may fail in qemu */
--	test_perf_event_array(&attr_llc_miss, "HW_CACHE-LLC-miss");
--	test_perf_event_array(&attr_msr_tsc, "Dynamic-msr-tsc");
+-struct ipcount {
+-	__u64 ip;
+-	__u32 count;
+-};
+-
+-/* used for sorting */
+-struct ipcount counts[MAX_IPS];
+-
+-static int count_cmp(const void *p1, const void *p2)
+-{
+-	return ((struct ipcount *)p1)->count - ((struct ipcount *)p2)->count;
+-}
+-
+-static void print_ip_map(int fd)
+-{
+-	struct ksym *sym;
+-	__u64 key, next_key;
+-	__u32 value;
+-	int i, max;
+-
+-	printf("%-19s %-32s %s\n", "ADDR", "KSYM", "COUNT");
+-
+-	/* fetch IPs and counts */
+-	key = 0, i = 0;
+-	while (bpf_map_get_next_key(fd, &key, &next_key) == 0) {
+-		bpf_map_lookup_elem(fd, &next_key, &value);
+-		counts[i].ip = next_key;
+-		counts[i++].count = value;
+-		key = next_key;
+-	}
+-	max = i;
+-
+-	/* sort and print */
+-	qsort(counts, max, sizeof(struct ipcount), count_cmp);
+-	for (i = 0; i < max; i++) {
+-		if (counts[i].ip > _text_addr) {
+-			sym = ksym_search(counts[i].ip);
+-			if (!sym) {
+-				printf("ksym not found. Is kallsyms loaded?\n");
+-				continue;
+-			}
+-
+-			printf("0x%-17llx %-32s %u\n", counts[i].ip, sym->name,
+-			       counts[i].count);
+-		} else {
+-			printf("0x%-17llx %-32s %u\n", counts[i].ip, "(user)",
+-			       counts[i].count);
+-		}
+-	}
+-
+-	if (max == MAX_IPS) {
+-		printf("WARNING: IP hash was full (max %d entries); ", max);
+-		printf("may have dropped samples\n");
+-	}
+-}
+-
+-static void int_exit(int sig)
+-{
+-	printf("\n");
+-	print_ip_map(map_fd);
+-	exit(0);
 -}
 -
 -int main(int argc, char **argv)
 -{
--	struct bpf_link *links[2];
+-	int opt, freq = DEFAULT_FREQ, secs = DEFAULT_SECS, error = 1;
+-	struct bpf_object *obj = NULL;
 -	struct bpf_program *prog;
--	struct bpf_object *obj;
+-	struct bpf_link **links;
 -	char filename[256];
--	int i = 0;
 -
--	snprintf(filename, sizeof(filename), "%s.bpf.o", argv[0]);
+-	/* process arguments */
+-	while ((opt = getopt(argc, argv, "F:h")) != -1) {
+-		switch (opt) {
+-		case 'F':
+-			freq = atoi(optarg);
+-			break;
+-		case 'h':
+-		default:
+-			usage();
+-			return 0;
+-		}
+-	}
+-	if (argc - optind == 1)
+-		secs = atoi(argv[optind]);
+-	if (freq == 0 || secs == 0) {
+-		usage();
+-		return 1;
+-	}
+-
+-	/* initialize kernel symbol translation */
+-	if (load_kallsyms()) {
+-		fprintf(stderr, "ERROR: loading /proc/kallsyms\n");
+-		return 2;
+-	}
+-
+-	/* used to determine whether the address is kernel space */
+-	_text_addr = ksym_get_addr("_text");
+-	if (!_text_addr) {
+-		fprintf(stderr, "ERROR: no '_text' in /proc/kallsyms\n");
+-		return 3;
+-	}
+-
+-	/* create perf FDs for each CPU */
+-	nr_cpus = sysconf(_SC_NPROCESSORS_ONLN);
+-	links = calloc(nr_cpus, sizeof(struct bpf_link *));
+-	if (!links) {
+-		fprintf(stderr, "ERROR: malloc of links\n");
+-		goto cleanup;
+-	}
+-
+-	snprintf(filename, sizeof(filename), "%s_kern.o", argv[0]);
 -	obj = bpf_object__open_file(filename, NULL);
 -	if (libbpf_get_error(obj)) {
 -		fprintf(stderr, "ERROR: opening BPF object file failed\n");
--		return 0;
+-		obj = NULL;
+-		goto cleanup;
+-	}
+-
+-	prog = bpf_object__find_program_by_name(obj, "do_sample");
+-	if (!prog) {
+-		fprintf(stderr, "ERROR: finding a prog in obj file failed\n");
+-		goto cleanup;
 -	}
 -
 -	/* load BPF program */
@@ -429,32 +399,33 @@ index ae811ac83bc2..000000000000
 -		goto cleanup;
 -	}
 -
--	map_fd[0] = bpf_object__find_map_fd_by_name(obj, "counters");
--	map_fd[1] = bpf_object__find_map_fd_by_name(obj, "values");
--	map_fd[2] = bpf_object__find_map_fd_by_name(obj, "values2");
--	if (map_fd[0] < 0 || map_fd[1] < 0 || map_fd[2] < 0) {
+-	map_fd = bpf_object__find_map_fd_by_name(obj, "ip_map");
+-	if (map_fd < 0) {
 -		fprintf(stderr, "ERROR: finding a map in obj file failed\n");
 -		goto cleanup;
 -	}
 -
--	bpf_object__for_each_program(prog, obj) {
--		links[i] = bpf_program__attach(prog);
--		if (libbpf_get_error(links[i])) {
--			fprintf(stderr, "ERROR: bpf_program__attach failed\n");
--			links[i] = NULL;
--			goto cleanup;
--		}
--		i++;
--	}
+-	signal(SIGINT, int_exit);
+-	signal(SIGTERM, int_exit);
 -
--	test_bpf_perf_event();
+-	/* do sampling */
+-	printf("Sampling at %d Hertz for %d seconds. Ctrl-C also ends.\n",
+-	       freq, secs);
+-	if (sampling_start(freq, prog, links) != 0)
+-		goto cleanup;
+-
+-	sleep(secs);
+-	error = 0;
 -
 -cleanup:
--	for (i--; i >= 0; i--)
--		bpf_link__destroy(links[i]);
+-	sampling_end(links);
+-	/* output sample counts */
+-	if (!error)
+-		print_ip_map(map_fd);
 -
+-	free(links);
 -	bpf_object__close(obj);
--	return 0;
+-	return error;
 -}
 
 -- 
