@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352957;
-	b=sjwG6kugZm+kbVsbmP42xEcWEhpDqlyK5S8sP1maF6kRkJhsS54PtxnGYI+YUYsIvpjh
-	 HVhxcaZogWqMND4TLHXFkA8TNAQol1pDF6J+lCT9ZxbNY+mkFiqdkMpnkiH31lv0fh5O0
-	 HNWxFZ5S4DMY8mJ7dYTDHKRXQtI3mvrdoJ3ZnfiNyLKAIo7IHv06IfEaZtqCrLgFkS+Bw
-	 sUlEiS3RjmePEgPKuanZ7Mb/TR4rT95tk3PbpmxE749e1Isf18tiU2t5Wq8ZdtHY+EESV
-	 fYM/dFkbX47TMhwnhllTsuefJBRuGOw9XKTNdo8sntcU9yOi0jx9yzxE527qNJSwyyQ==
+	t=1797352959;
+	b=q1MAPilvdjVo4rw/8AOsJ9eyOJLKlXrf0h+4YZUXEby46rkbdG2GRYDADzlINbZNiQEs
+	 a/idiBqzS0PvNAG/9QjE3ZxJ3FFVhyTR3tJ9Eb+dsUJhplPiBZb4q8MOvVHggosa+fqIo
+	 CneWyy6BTGevUkG7zo8M16Zx2qCSs9rvS4zDd5CCjBEBPFCYJjjr9xa0v9a1atPu9CVhw
+	 JQ0hvEqw13qPiSZzzuwPV5eg/CJ1pjlrXw8OS4RqXL3w1Bv3v2k6ptcjCI6iKNpE8ZfQ0
+	 M5NxgPWLwBUHCRazV3SO3B44R/QTKbeZVAI0cACmP2FL7/h3Pz3cjHPjSF4LZwMbB1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352959;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=7kD6Gg0LwQfCDRG1dXNk9vObR904ww/o+BkzHLfxu+8=;
-	b=22Fyw3EfduFc8ypMrHD358H3XNO1Ig+1p13hrc0e72849UMYpB9dEflV5X9NfthZMkyh
-	 NKBPR/CGQh6ysC54sZHBYJO9mREQwActVJg2xnlSEs7oTcRITnOkO9jyeX98zplT4OChy
-	 /Ki4agEmmkNmHm1/Kufj/+PjnDoBssdGInvSLNHEywpcrIZjyxopq6Zi95lY1HGkA9ozE
-	 c/xExP9IwSAjfM5qPx9yYkC7MQUFAJiL8ZiDnV3gu5/mpALS+bzKNislSfth+eB/PfnJp
-	 wRBaIG5E+GGGhjg0DQIDk8aqIOY7v9DUQ4Gwd06JsgmAZU1M1yqzPogtt81iO5qNIbg==
+	bh=u5lbn2FyF3CPt7Z+KME6BgGKNqUBzMwKaL76SVGBWpg=;
+	b=i+x75HAMeqkjnya1sUd8POXztGy952FB0vq5PGynDcXV/sXQfAZl2fUVXXx/ugq7N786
+	 FSTg10mhYA5DYYX2gjVNn8VdtN7CqhXaP+TODKijlf5j8/FxZDqoFHgafcxKxRSQIEWJm
+	 SmvobKaujmFpGt3FGKoJuC/PQh8inF97CUPXwoVh52IfmPr6eg8ssBx6BZGdb5EmP5MpA
+	 3Z1VcZ/Cbmq3lgy4z6S2Xj5oAM8mXxlOkYcRNDNRFEvcM1l9zE+GXuFUeapyXTXd26Wxn
+	 nyHXOCle+tRLZthXtgXQpvDD8DGszXi2i+5xAzkv791LvpJzZTu4RPKzUDEAzD5GD4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1ig0nr0;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QTkonM4C;
+	arc=none smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03610606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:42:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03610606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC09606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC09606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1ig0nr0
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-560292028e5so6773501cf.0
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 08:42:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QTkonM4C
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-91e7af9a67fso5612566d6.2
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 08:42:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797352956; x=1797957756; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797352958; x=1797957758; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7kD6Gg0LwQfCDRG1dXNk9vObR904ww/o+BkzHLfxu+8=;
-        b=B1ig0nr0QX5AlBKnzTCbTUR3lxSJmjgA1pxnbLTbQgpkQ/0Up9H5SFST/UZ/b5ZtmH
-         tJ+pjWefxednlIkWH6so6IV//EccOcez2OkFt3z4QDterGiTNV5DS57JYi2NsOahO0ti
-         Dg75O05FdjYmiBJ2Qtfec5Hd/G6FX2tAWORLNYhZAVhM/7SQysiXoIX+uyR2ywSBNexz
-         ySDDPYzltCQMPKUjBqviOkBUqicSQ1WUAZ5WBMl28Eb69VfSIFwY0Nck6COQQvgypTpC
-         27+OD79KfcT4qDbkHHaqE+APxQQVUEchuJQDshiJZiIT+6DuTy6TbCgEMfcCKXdFiPhM
-         g8HA==
+        bh=u5lbn2FyF3CPt7Z+KME6BgGKNqUBzMwKaL76SVGBWpg=;
+        b=QTkonM4CV7XZWGGcExeoPF7IDDK8u5AAki02W+sZTUqG0LWodS6eMLig815TTLL4U8
+         w9pDkBwJXJAVCucgZQXbSv9LRmu27FaV14Z0/9gLDyStrdQmdCC7DTBlLKMnXok57rOG
+         GkqhlKZNUz4JVc+hm24A0bTfaNi9MaFjwSa8akoGxvTBkjT+Ps0I7Ns4OB1WTft9iwh1
+         sPZvCV+hhwkMtYhqIZNG5ELclMs4irLdSjOXZPcdLzNiEQEpVbDtKY0HAsbsSyeCj5+P
+         o53MNpVhdrmPtFdBum75HyzeM81uRoAdbUcBGcL00fgsknD5+69k2h+E7xesIx8RjPHs
+         xlHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797352956; x=1797957756;
+        d=1e100.net; s=20260707; t=1797352958; x=1797957758;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7kD6Gg0LwQfCDRG1dXNk9vObR904ww/o+BkzHLfxu+8=;
-        b=TTSfObljxbjPX6L3SySAeICFDqmFT8tKhs23gE6rR9m1qjfqvqT+brddWrReGLg5YR
-         umclNZKyCMth5xkpTViBDiHmlJ3BYVcSsEb1/jZLnoViyWP7HX8CkwV/yXinW8LwUWRz
-         3ZNikGWNaYZhFsEVbvjmmyAlAZcfOfZK5LUZoFAZ5ZBJ7QRi3ZbF8OmlX1WiiRhsbx0o
-         MRgaFsMBSS0Yb9eEeh7Md8YhJFsgLbT56AXSd/6Ml1tjyiUBqQisBa3FgJNv3Ifj8Zfl
-         8AQsojig5AU+8VPBZQZrJ26WEHstKzz9ERcllMTUphUX0/AF2B+jJlcYObWGJGscWSdf
-         5u3g==
-X-Gm-Message-State: AB4q+uEHTHzVgDkkbX3PM9Lme/FIl2dlkXavdgOeaOHeIATbSIOz7Qxm
-	PiDYui/RuwCp15q1P8BHW80MytThsdIU8a6pn0lhV+DXoXN/NhXeTssK
-X-Gm-Gg: AZFdTZd9TUUlvQD3dLIWw/4cd61H9iwemo0X6egMWpB9/We2OYCGyko5sJUXxL1c86/
-	hir2Mt/qa8XyqWsB9LoXenNUqADfOwyR79GHoS/DPcGDzaCVsamc9wn2b04v7P5gbUvoE43ktRe
-	Uu/0XB8jf6kLv6M12xDt5k+IEqfcq8REVrBf5DJQZ8wPpp4kicchMp+I4zuMVQBkrmFnKwxbPvX
-	5FjCjLBCS7GErj643UAM5dE/oV2ga/xjR4bK/9415Jt/X6WhEe2loFc0TEKBxbPKGyF4JB236vd
-	rqq1yww2hIrMSfCmdX/rXGTgvihyVbQu6NDUPl6Dxi3Vc2DtiueyZRty6EXmYtStpXQxhYD90Q9
-	VEIjB6jwUKGopBxW5V8ed0DbIcrj/rBEfB7eAGQyh9EBRRZOqx7c52n6sv3gb6USq8Bn7VWHV7J
-	LNDPd401ifveg+Ypm+dxEee3s/26491r+2Mvmya/+5P6il1Ym1fUxfC/KsiNNl5fCZ1Fbu+RtPi
-	gPQSefABQZL0lZ6odkTr7lwg6e6lrf4gYuv6iuakkeXrf4upQdhV9CDi92wQclKAPdTEVpn4DQh
-	kdGdU9CeTHx24rNpKkZf8LCIZk6rXaKcZTtdUkOpaw==
-X-Received: by 2002:ac8:5d48:0:b0:560:30ab:4bbe with SMTP id d75a77b69052e-56030ab503emr41616591cf.22.1797352955632;
-        Tue, 15 Dec 2026 08:42:35 -0800 (PST)
-Received: from localhost ([2a03:2880:30ff:73::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603305ed5bsm15288281cf.2.2026.12.15.08.42.35
+        bh=u5lbn2FyF3CPt7Z+KME6BgGKNqUBzMwKaL76SVGBWpg=;
+        b=f56Mw33N+MZw76+pN/tIRinYpLc26oDaPg3luODb9xMNHBX3HmkkbrD+EHyBigUeYj
+         9u7xqn4r1qD2TfRdyLE3VJ7hK13S5/lH/m3yyc/WgJJUckcQlrCqbgasb8R7kMJbaaJt
+         SsLFTlM1TW7dDyXrV0hpwzNBYmj6AwD/R5gyj3WZ9lij1DV8R3tKJnO2Kge27ZqV/xZ4
+         Ww5oyr9R48RNYI/PAXwYnf47RJVR7MxiVgdd4L6qf6Se62whp0jq/FirlgGvQQXFoU4v
+         OXGIY8WcpY6GrCuoPHcnICkfU3V8VaGIqtEOI4XynP2aTVFiWXgI9EiLJweYd6hrfXDJ
+         bhbA==
+X-Gm-Message-State: AB4q+uG2v37xdy90ItNhB+yne+UJ9s+oioxO7+R6PNBlI7kD2uZxYbgr
+	gg5gE6Z2XCllnwvyXQhOczwDKhIJBBfghPWqdpZWQJnVCyTO5ECDAHRQ
+X-Gm-Gg: AZFdTZfiueX2nJ8KJ7dCX+hYsPNgNiJQcC5a8UMLWL5lb1K8Ki+/WB3jpqhwnkj+QBd
+	GR2jvYzFANNNksXOU7n7VSoBm0gLlDYoFJZp7DFA9kk61xD2p8rVtoDebiJVuWx3kBA313qAiik
+	i+6baQPdL0kWFywXa1g41b+q/IzFU0R+vfJmMGbYN7mOVtr7mbSMFxgST39Wtsn0NNWLyNQF32z
+	5USle4jgM4cDWRvnt9WSk+gzN6MJuQwM45bcxcz/IVxVIxeSYDX/Kf6eGJEraheP+1eoE/e9nPU
+	aDDA/C+M/OiRxAddQm9wGiHOoXowyCY08eV/MQjotU8RAcv3W4QbmWy3J5cquau5q3h8vACOGTd
+	ZM77LZtjxmmVBKXFObZxQNEtwCS8m0Rg9RVhxpO9By8PVYgn3u/GSFICmBllGuyHczL0p4q8r+Q
+	LitOfriU/ZP/g+zJ0gbJZfCT8nSzCSC3aIlEvHTiKnJC28J2hZHuTMbOto/3n81guCz2gEZ4MvD
+	5IDRzboMYFB/s/5avx3krcQCCgZwJ0wgbMmKPB05zgGocumLCaN2n3SC0pCI6aDC+ZtKUlC2+Z5
+	3x2NTROBVRNKLzhMiXb5
+X-Received: by 2002:a05:6214:268b:b0:923:f46e:3b5b with SMTP id 6a1803df08f44-923fc037ce0mr189633146d6.18.1797352957889;
+        Tue, 15 Dec 2026 08:42:37 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:46::])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924269d64fdsm14334206d6.12.2026.12.15.08.42.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:42:35 -0800 (PST)
+        Tue, 15 Dec 2026 08:42:37 -0800 (PST)
 From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-Date: Tue, 15 Dec 2026 08:41:44 -0800
-Subject: [PATCH bpf-next 3/4] libbpf: Check enum bpf_features when a
- feature probe fails with -EPERM
+Date: Tue, 15 Dec 2026 08:41:45 -0800
+Subject: [PATCH bpf-next 4/4] selftests/bpf: Test object loads with a
+ narrow BPF token
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -94,227 +94,176 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-token_narrow-v1-3-be792d64622b@meta.com>
+Message-Id: <20261215-token_narrow-v1-4-be792d64622b@meta.com>
 References: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
 In-Reply-To: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
 To: bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org, 
  daniel@iogearbox.net, kernel-team@meta.com, eddyz87@gmail.com
 Cc: Mykyta Yatsenko <yatsenko@meta.com>
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797352947; l=7181;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797352947; l=5335;
  i=yatsenko@meta.com; s=20260324; h=from:subject:message-id;
- bh=FlGH4+nDc9k5wmKkg7zxVpvRSAXmy7kFHkV4jwBVxlM=;
- b=axOVfG9Rzh0P2TK1oJjB6WFjmTsuf0OkhxZJXJdZ488ZvPoSRElYF/qSJgHSfp61RzJO/hLHY
- skCdxh8ZspKBP1oPid1N19aqv0J8ACl+KHwt+kckpabyl/nEEFu++Z1
+ bh=t3xwIGwCIe6sofhhfo68roRDwT8p80hdWAwsfOvPi/4=;
+ b=erBzcy9qreY5BJ6RD9BiFAs/Rdgju7hHmcuo6vXoi2+KaJA2Up2KPqrWugIDoOSCEJ/vKM95/
+ WhFhsVqIVRuAqU/aw9JZHbLgxdnUljK6tUi39aCRPLA0dz3cwZB35tk
 X-Developer-Key: i=yatsenko@meta.com; a=ed25519;
  pk=1zCUBXUa66KmzfjNsG8YNlMj2ckPdqBPvFq2ww3/YaA=
 
 From: Mykyta Yatsenko <yatsenko@meta.com>
 
-Per-CPU data and the fd_array and arena features are newer than BPF
-tokens, so libbpf still probes them. If the token does not allow the
-program type of a probe program, the load fails with -EPERM. Then look
-for the feature in enum bpf_features of the kernel BTF. For per-CPU
-data, also check that the token allows PERCPU_ARRAY maps. A new column
-of the feature table gives the name in the enum.
-
-libbpf reads the kernel BTF only once in a process.
+The token allows only CGROUP_SKB egress programs, and the subtests
+disable unprivileged BPF, so the probes that the token does not allow
+fail. obj_narrow_pre_token needs the expected attach type, the program
+name and global data. obj_narrow_percpu needs per-CPU data, which
+libbpf must find in enum bpf_features. Without the libbpf changes, both
+subtests fail.
 
 Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
 ---
- tools/lib/bpf/features.c | 100 +++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 89 insertions(+), 11 deletions(-)
+ tools/testing/selftests/bpf/prog_tests/token.c   | 80 ++++++++++++++++++++++++
+ tools/testing/selftests/bpf/progs/token_narrow.c | 24 +++++++
+ 2 files changed, 104 insertions(+)
 
-diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
-index 639c2c2ef79da..a0a36dd3847e1 100644
---- a/tools/lib/bpf/features.c
-+++ b/tools/lib/bpf/features.c
-@@ -103,15 +103,18 @@ static int probe_kern_fd_array_cnt(int token_fd)
- 			     &map_opts);
- 	if (map < 0) {
- 		ret = -errno;
--		pr_warn("Error in %s(): %s. Couldn't create simple array map.\n",
--			__func__, errstr(ret));
-+		/* a BPF token can deny the map type, see feat_probe_token() */
-+		if (ret != -EPERM)
-+			pr_warn("Error in %s(): %s. Couldn't create simple array map.\n",
-+				__func__, errstr(ret));
- 		return ret;
- 	}
+diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testing/selftests/bpf/prog_tests/token.c
+index b16b9b4d3d456..c326ee1040dc2 100644
+--- a/tools/testing/selftests/bpf/prog_tests/token.c
++++ b/tools/testing/selftests/bpf/prog_tests/token.c
+@@ -19,6 +19,7 @@
+ #include "sysctl_helpers.h"
+ #include "test_progs.h"
+ #include "trace_helpers.h"
++#include "unpriv_helpers.h"
  
- 	prog_opts.fd_array = &map;
- 	ret = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, insn_cnt, &prog_opts);
- 	close(map);
--	return probe_fd(ret);
-+	/* a BPF token can deny the program type, see feat_probe_token() */
-+	return ret == -EPERM ? ret : probe_fd(ret);
- }
+ #include "priv_map.skel.h"
+ #include "priv_prog.skel.h"
+@@ -27,6 +28,7 @@
+ #include "token_lsm.skel.h"
+ #include "priv_freplace_prog.skel.h"
+ #include "priv_module.skel.h"
++#include "token_narrow.skel.h"
  
- /*
-@@ -145,12 +148,13 @@ static int probe_kern_excl_map_fd_array_cnt(int token_fd)
- 	map = bpf_map_create(BPF_MAP_TYPE_ARRAY, "libbpf_det_excl", sizeof(int), sizeof(int), 1,
- 			     &map_opts);
- 	if (map < 0)
--		return 0;
-+		return map == -EPERM ? map : 0;
+ static inline int sys_mount(const char *dev_name, const char *dir_name,
+ 			    const char *type, unsigned long flags,
+@@ -1130,6 +1132,80 @@ static int userns_obj_priv_fentry_module(int mnt_fd, struct token_lsm *lsm_skel)
  
- 	prog_opts.fd_array = &map;
- 	ret = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, insn_cnt, &prog_opts);
- 	close(map);
--	return probe_fd(ret);
-+	/* a BPF token can deny the program type, see feat_probe_token() */
-+	return ret == -EPERM ? ret : probe_fd(ret);
- }
+ #define bit(n) (1ULL << (n))
  
- static int probe_kern_btf(int token_fd)
-@@ -606,8 +610,10 @@ static int probe_ldimm64_full_range_off(int token_fd)
- 	map_fd = bpf_map_create(BPF_MAP_TYPE_ARRAY, "arr", sizeof(int), 1, 1, &map_opts);
- 	if (map_fd < 0) {
- 		ret = -errno;
--		pr_warn("Error in %s(): %s. Couldn't create simple array map.\n",
--			__func__, errstr(ret));
-+		/* a BPF token can deny the map type, see feat_probe_token() */
-+		if (ret != -EPERM)
-+			pr_warn("Error in %s(): %s. Couldn't create simple array map.\n",
-+				__func__, errstr(ret));
- 		return ret;
- 	}
- 	insns[0].imm = map_fd;
-@@ -623,6 +629,9 @@ static int probe_ldimm64_full_range_off(int token_fd)
- 		close(prog_fd);
- 		return -EINVAL;
- 	}
-+	/* a BPF token can deny the program type, see feat_probe_token() */
-+	if (ret == -EPERM)
-+		return ret;
- 
- 	/*
- 	 * Feature is allowed if we're not failing with the error message
-@@ -725,7 +734,8 @@ static int probe_kern_percpu_data(int token_fd)
- 
- 	ret = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, insn_cnt, &prog_opts);
- 	close(map);
--	return probe_fd(ret);
-+	/* a BPF token can deny the program type, see feat_probe_token() */
-+	return ret == -EPERM ? ret : probe_fd(ret);
- }
- 
- typedef int (*feature_probe_fn)(int /* token_fd */);
-@@ -739,6 +749,8 @@ static struct kern_feature_desc {
- 	bool pre_token;
- 	/* With a token, the feature also needs a map of this type */
- 	enum bpf_map_type map_type;
-+	/* The name of the feature in enum bpf_features of the kernel BTF */
-+	const char *kern_enum;
- } feature_probes[__FEAT_CNT] = {
- 	[FEAT_PROG_NAME] = {
- 		"BPF program name", probe_kern_prog_name,
-@@ -817,6 +829,7 @@ static struct kern_feature_desc {
- 	},
- 	[FEAT_LDIMM64_FULL_RANGE_OFF] = {
- 		"full range LDIMM64 support", probe_ldimm64_full_range_off,
-+		.kern_enum = "BPF_FEAT_LDIMM64_FULL_RANGE_OFF",
- 	},
- 	[FEAT_UPROBE_SYSCALL] = {
- 		"kernel supports uprobe syscall", probe_uprobe_syscall,
-@@ -829,15 +842,71 @@ static struct kern_feature_desc {
- 	},
- 	[FEAT_PERCPU_DATA] = {
- 		"kernel supports percpu data", probe_kern_percpu_data,
-+		.kern_enum = "BPF_FEAT_PERCPU_DATA", .map_type = BPF_MAP_TYPE_PERCPU_ARRAY,
- 	},
- 	[FEAT_FD_ARRAY_CNT] = {
- 		"continuous fd_array (fd_array_cnt)", probe_kern_fd_array_cnt,
-+		.kern_enum = "BPF_FEAT_FD_ARRAY_CNT",
- 	},
- 	[FEAT_EXCL_MAP_FD_ARRAY_CNT] = {
- 		"exclusive map bound through fd_array_cnt", probe_kern_excl_map_fd_array_cnt,
-+		.kern_enum = "BPF_FEAT_EXCL_MAP_FD_ARRAY_CNT",
- 	},
- };
- 
-+/* Check if the enum or enum64 type @t has a value with @name */
-+static bool btf_enum_has(const struct btf *btf, const struct btf_type *t, const char *name)
-+{
-+	__u32 name_off;
-+	int i;
-+
-+	if (!t || !name)
-+		return false;
-+	for (i = 0; i < btf_vlen(t); i++) {
-+		name_off = btf_is_enum(t) ? btf_enum(t)[i].name_off : btf_enum64(t)[i].name_off;
-+		if (strcmp(btf__name_by_offset(btf, name_off), name) == 0)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+/* Find enum bpf_features in the kernel BTF */
-+static const struct btf_type *btf_find_feat_enum(const struct btf *btf)
-+{
-+	int id;
-+
-+	if (!btf)
-+		return NULL;
-+	id = btf__find_by_name_kind(btf, "bpf_features", BTF_KIND_ENUM);
-+	if (id < 0)
-+		id = btf__find_by_name_kind(btf, "bpf_features", BTF_KIND_ENUM64);
-+	if (id < 0)
-+		return NULL;
-+	return btf__type_by_id(btf, id);
-+}
-+
-+/* Check if the kernel lists a feature in enum bpf_features of its BTF */
-+static bool feat_in_kern_enum(enum kern_feature_id feat_id)
-+{
-+	static enum kern_feature_result res[__FEAT_CNT];
-+	const struct btf_type *t;
-+	struct btf *btf;
-+	bool found;
-+	int i;
-+
-+	if (READ_ONCE(res[feat_id]) != FEAT_UNKNOWN)
-+		return READ_ONCE(res[feat_id]) == FEAT_SUPPORTED;
-+
-+	btf = btf__load_vmlinux_btf();
-+	t = btf_find_feat_enum(btf);
-+	for (i = 0; i < __FEAT_CNT; i++) {
-+		found = btf_enum_has(btf, t, feature_probes[i].kern_enum);
-+		WRITE_ONCE(res[i], found ? FEAT_SUPPORTED : FEAT_MISSING);
-+	}
-+	btf__free(btf);
-+	return READ_ONCE(res[feat_id]) == FEAT_SUPPORTED;
-+}
-+
- /* Check that the BPF token allows a map type */
- static int probe_token_map(enum bpf_map_type map_type, int token_fd)
- {
-@@ -854,13 +923,22 @@ static int probe_token_map(enum bpf_map_type map_type, int token_fd)
- 	return 1;
- }
- 
--/* A token can deny a probe program, so do not probe features older than tokens */
 +/*
-+ * A token can deny a probe program. Do not probe features older than tokens,
-+ * and look for the newer ones in enum bpf_features after -EPERM.
++ * Load @prog_name of token_narrow with a token from the BPF FS at @mnt_fd. With
++ * a token, libbpf must also give the program its name.
 + */
- static int feat_probe_token(enum kern_feature_id feat_id, int token_fd)
++static int narrow_token_load(int mnt_fd, const char *prog_name)
++{
++	LIBBPF_OPTS(bpf_object_open_opts, opts);
++	struct bpf_prog_info info = {};
++	__u32 len = sizeof(info);
++	struct token_narrow *skel;
++	struct bpf_program *prog;
++	int err = -EINVAL;
++	char buf[256];
++
++	snprintf(buf, sizeof(buf), "/proc/self/fd/%d", mnt_fd);
++	opts.bpf_token_path = buf;
++	skel = token_narrow__open_opts(&opts);
++	if (!ASSERT_OK_PTR(skel, "narrow_open"))
++		return -EINVAL;
++
++	prog = bpf_object__find_program_by_name(skel->obj, prog_name);
++	if (!ASSERT_OK_PTR(prog, "narrow_find_prog") ||
++	    !ASSERT_OK(bpf_program__set_autoload(prog, true), "narrow_autoload") ||
++	    !ASSERT_OK(token_narrow__load(skel), "narrow_load") ||
++	    !ASSERT_OK(bpf_prog_get_info_by_fd(bpf_program__fd(prog), &info, &len), "narrow_info"))
++		goto out;
++	if (ASSERT_STREQ(info.name, prog_name, "narrow_name"))
++		err = 0;
++out:
++	token_narrow__destroy(skel);
++	return err;
++}
++
++/*
++ * The token does not allow the FEAT_EXP_ATTACH_TYPE, FEAT_PROG_NAME and
++ * FEAT_GLOBAL_DATA probes, so libbpf must not run them.
++ */
++static int userns_obj_narrow_pre_token(int mnt_fd, struct token_lsm *lsm_skel)
++{
++	return narrow_token_load(mnt_fd, "skb_pre_token");
++}
++
++/*
++ * The token does not allow the per-CPU data probe, so libbpf must find the
++ * feature in enum bpf_features.
++ */
++static int userns_obj_narrow_percpu(int mnt_fd, struct token_lsm *lsm_skel)
++{
++	return narrow_token_load(mnt_fd, "skb_percpu");
++}
++
++/*
++ * Run a subtest with a token for CGROUP_SKB egress programs and ARRAY and
++ * PERCPU_ARRAY maps. Disable unprivileged BPF, so that probes without the token
++ * fail. Values 1 and 2 already disable it, so change only 0, and restore it.
++ */
++static void subtest_narrow(child_callback_fn cb)
++{
++	struct bpffs_opts opts = {
++		.cmds = bit(BPF_MAP_CREATE) | bit(BPF_BTF_LOAD) | bit(BPF_PROG_LOAD),
++		.maps = bit(BPF_MAP_TYPE_ARRAY) | bit(BPF_MAP_TYPE_PERCPU_ARRAY),
++		.progs = bit(BPF_PROG_TYPE_CGROUP_SKB),
++		.attachs = bit(BPF_CGROUP_INET_EGRESS),
++	};
++	bool changed = false;
++
++	if (!get_unpriv_sysctl_disabled())
++		changed = !sysctl_set_or_fail("/proc/sys/" UNPRIV_SYSCTL, NULL, "2");
++	if (ASSERT_TRUE(get_unpriv_sysctl_disabled(), "unpriv_bpf_disabled"))
++		subtest_userns(&opts, cb);
++	if (changed)
++		sysctl_set_or_fail("/proc/sys/" UNPRIV_SYSCTL, NULL, "0");
++}
++
+ static int userns_bpf_token_info(int mnt_fd, struct token_lsm *lsm_skel)
  {
- 	const struct kern_feature_desc *feat = &feature_probes[feat_id];
-+	int ret;
- 
--	if (!feat->pre_token)
--		return feat->probe(token_fd);
-+	if (!feat->pre_token) {
-+		ret = feat->probe(token_fd);
-+		if (ret != -EPERM || !feat->kern_enum)
-+			return ret;
-+		if (!feat_in_kern_enum(feat_id))
-+			return 0;
-+	}
- 	if (feat->map_type)
- 		return probe_token_map(feat->map_type, token_fd);
- 	return 1;
+ 	int err, token_fd = -1;
+@@ -1307,4 +1383,8 @@ void serial_test_token(void)
+ 		if (kptr_restrict_orig[0])
+ 			sysctl_set_or_fail("/proc/sys/kernel/kptr_restrict", NULL, kptr_restrict_orig);
+ 	}
++	if (test__start_subtest("obj_narrow_pre_token"))
++		subtest_narrow(userns_obj_narrow_pre_token);
++	if (test__start_subtest("obj_narrow_percpu"))
++		subtest_narrow(userns_obj_narrow_percpu);
+ }
+diff --git a/tools/testing/selftests/bpf/progs/token_narrow.c b/tools/testing/selftests/bpf/progs/token_narrow.c
+new file mode 100644
+index 0000000000000..22b890c1e8468
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/token_narrow.c
+@@ -0,0 +1,24 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++
++char _license[] SEC("license") = "GPL";
++
++int global_cnt;
++int percpu_cnt SEC(".percpu") = 0;
++
++/* Only egress programs can return 3 (pass and set congestion notification) */
++SEC("?cgroup_skb/egress")
++int skb_pre_token(struct __sk_buff *skb)
++{
++	global_cnt++;
++	return 3;
++}
++
++SEC("?cgroup_skb/egress")
++int skb_percpu(struct __sk_buff *skb)
++{
++	percpu_cnt++;
++	return 1;
++}
 
 -- 
 2.53.1-Meta
