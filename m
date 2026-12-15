@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297386;
-	b=kNZmmhAFylI+4PmDj6qlj0HIJhi2tCxw+QtizMahezsGuM2iEOg0YEOy951TcFRAiL5t
-	 a7z+xOTsntGf10yc68KdDB8RiwEnc8h3TVMqVkjUktQKg7J7g7lMLj5vx9twNFqrQ3Vqm
-	 g8Hryjb1fhYgw/+48UInPxAeE9WUkL4Ry/MXRbQnSRhjfJSJYu/27Z2i42X9O+a58Nv0t
-	 y+ccjdQcEwdsI1i4J40zeguQolCKA17uyOcPVphprhXMhd2pMNFOaVx3Ptmg3vIS56dQQ
-	 YqwX/X9/06x5/Zf0kopM2ypg72J9EsFZRBbBQjM/ryu2LMDZV+HJfC9leuvlyecPTXg==
+	t=1797297609;
+	b=nI30iSRmsJBLBOxoGXgcMbVf5qmmrgRsGCMuKosK1gPBvCZM2utEINBDcpI5KzK7RZF3
+	 yoP+cDsGgZ9vFU4C7s2fe59NMXor47+1vHFre2pN3KGwvGT2OMla3w1lxIvICYyoDYXy+
+	 JNwiKPQUoohDgOLwsFRbG6R8C0T+iLEv2rmAHxMpy47eS4V8wlxZ3dF6UIoH9J6Rv0KT8
+	 680yqGwYc/xPfpth77zp0S5Msk0CgzT551k8eG96jP0LZmSugpzsFoNIw5uALE5nA+WuG
+	 6/jRSZ6Ua3/W3jjdgBmwQ1a1yHQbi5SWy+DbbxBQwOg9NLGlO4Li8zfOwIW8qSsv+Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297386;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=5izLyqOxLvcfPta1E5ISsZ89scSS4vl3csXhzeEG+Q4=;
-	b=OxvcWQjJZlLRA5QEN3KXqKk+CVepe6GufHPEg0K7pwEE02JoAIvGs6sBplRESHtqi5JV
-	 OY7G7+dkIjNg7bdT4M379V18FAn7qg2J7qsYAH4+W+DtB4LVv6/wOfHK08WY0HNOoiToi
-	 cNOJvsydcUdJfn0OMz/WBY4MAgRlWSEe7D6n9V9KJM/0jp1nNm52jBC+AlBrsKZCvt7qb
-	 8ntBxzkDgyxVdebPat35wxyXoy/z74xfZfUu0ZFjueidfl4CHNUBs2nbTxX1r/F1C8bsM
-	 g97MfiOutbuFCY0yndQkxviahwbCAAe7Y9yCOHmQ7A+hbhUNuCssun1X3VESBzxcZhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297609;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
+	b=fkggxMEdTIv/QT2Ds10awoj7N8GuWyqj1tlAkcAFek18WDjtzJFuuc9rLV9chU4chF8X
+	 FN9sRteU1e28ijI+bhDXMNEifMvUZdahN3j9hLMcxuaMKwz5PwwAqO83nZlThcHWwZZ+s
+	 /XtI7F6bOfoq3oK/4+VQhwIUFsQnl/Atbg7V7+JWkfnM+JRyx8oo6exVYSmvkrSw5CH8R
+	 LGAsKWcgI9R00RljT1Q68itktelXezZZPoXElLeaY55WGFsPUPTmHBr1GD7t7g1ImoqJB
+	 PhnVignTM/sjhlAWjAVOUgagHp0zGnHprjCyKqWlbes9/ROu1fRN7N/ZrC/r6vElkCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qStRy4WK;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVHJkN8E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D0F0606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 01:16:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D0F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA47606A31D;
+	Tue, 15 Dec 2026 01:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qStRy4WK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=5izLyqOxLvcfPta1E5ISsZ89scSS4vl3csXhzeEG+Q4=;
-	b=qStRy4WK4dvifjzbnyDTJyAjmcFNRzWrK7h3v09w2wXnx1v/fVlnbJzacLxyBG
-	xWbFI7HANAflhkn8bXWooi5cysf/H76Xb+RGyZXbeM7ut72g6I3zijaT9Izy2334
-	zYOMQkgVXroZ6RQQScOjP/dlooY8lMZLtaKBl/s77EjLo=
-Message-ID: <951da74b-a5ac-42d6-a836-494a1ef9e95a@163.com>
-Date: Tue, 15 Dec 2026 09:16:06 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVHJkN8E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1BF91F00936;
+	Tue, 15 Dec 2026 01:20:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797297609;
+	bh=LqlG0vFQqvTen6gutQMVVvOnoTYlpk8wYFWpWNgohJQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=lVHJkN8E9NxAqcACOhCCF+IULm0UKnI7PNnVnYL6Sggu/Hlg4k6h+Uc8mSMtmJuRI
+	 tJGUVr6cVL2jk3UhmjncWNluAiNwKDIl4MAuwZwN0cNpq2D7QmRtRUUCPoPDohDD/z
+	 3nU2zmKfTzu1/PLbYn0tsAq1Mem4z/Eo/RNAu4r5SI0PrR6tXjleKWmWqdiMuVPn7U
+	 7kA+DhYR7QQ65raUBXSSgJ2GImjtfZNFJibOkn+QvPYeQ1+RrdFoTqq4xvBZ4dTza1
+	 mhwtQracUJGPxuaqIKKqLXfwcxVte8LMTuv3TLLQ+V+hwYNwAjRdvAA46K+t4Ck67E
+	 9j7CENO/BCIgA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D543805DAD;
+	Tue, 15 Dec 2026 01:20:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,71 +53,64 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v1] bpf: unexport sk_attach_filter() and
- sk_detach_filter()
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-References: <20261214023106.57225-1-clementwei90@163.com>
- <sashiko-outbox-267672@kernel.org>
-Content-Language: en-US
-From: Rongguang Wei <clementwei90@163.com>
-In-Reply-To: <sashiko-outbox-267672@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_____wD3HyDXlCBrDXsVOw--.13603S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFW8tw15tr4UCFyrtrykuFg_yoW8CFykpF
-	Wrua1UAr1DWFW8XFs3ZFZ5AryfXw1kWF17ur1Ut3yYvwn0gr18uw429345u3sxAr40ga10
-	vw1jg3W8X34kZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zK2NNhUUUUU=
-X-CM-SenderInfo: 5fohzv5qwzvxizq6il2tof0z/xtbC-Rg+qWsglNg-RQAA3P
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v7 0/4] xsk: Keep the shared info of zero-copy buffers
+ in
+ kernel memory
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179729760765.3778592.16492620200612408690.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 01:20:07 +0000
+References: <20261210075229.2611142-1-bjorn@kernel.org>
+In-Reply-To: <20261210075229.2611142-1-bjorn@kernel.org>
+To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ andrew+netdev@lunn.ch, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ horms@kernel.org, sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
+ clecigne@google.com, michal.swiatkowski@linux.intel.com,
+ sriram.yagnaraman@ericsson.com, kurt@linutronix.de, michal.kubiak@intel.com,
+ dtatulea@nvidia.com, kerneljasonxing@gmail.com
 
+Hello:
 
+This series was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-on 2026/12/14 10:36, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] bpf: unexporting sk_attach_filter() and sk_detach_filter()
->   breaks tun.ko
-> --
+On Thu, 10 Dec 2026 08:52:22 +0100 you wrote:
+> A packet that AF_XDP receives in zero-copy mode over several buffers
+> keeps its shared info, the fragment list and its count, in the UMEM,
+> which userspace can write while the kernel uses it. A rewritten list
+> or count makes the kernel read and write out of bounds.
 > 
-> commit 6a83caa385eb1d506b43ce5fdb365ad45bc9d316
-> Author: Rongguang Wei <weirongguang@kylinos.cn>
+> Patch 4 moves the shared info into the buffer pool. Patch 1 makes
+> libeth count XSk XDP_TX buffers one by one, as it read the shared info
+> at a later bulk flush. Patches 2 and 3 fix skb builders that relied on
+> a tailroom that single-buffer pools do not reserve. The generic one
+> sized the skb head from the frame size, and i40e, igb, igc and ixgbe
+> read past the data.
 > 
-> bpf: unexport sk_attach_filter() and sk_detach_filter()
-> 
-> This commit removes EXPORT_SYMBOL_GPL() for sk_attach_filter() and
-> sk_detach_filter() in net/core/filter.c.
-> 
->> diff --git a/net/core/filter.c b/net/core/filter.c
->> index b87e99ec74411..21c230428a499 100644
->> --- a/net/core/filter.c
->> +++ b/net/core/filter.c
->> @@ -1566,7 +1566,6 @@ int sk_attach_filter(struct sock_fprog *fprog, struct sock *sk)
->>  
->>  	return 0;
->>  }
->> -EXPORT_SYMBOL_GPL(sk_attach_filter);
->>  
->>  int sk_reuseport_attach_filter(struct sock_fprog *fprog, struct sock *sk)
->>  {
->> @@ -11797,7 +11796,6 @@ int sk_detach_filter(struct sock *sk)
->>  
->>  	return ret;
->>  }
->> -EXPORT_SYMBOL_GPL(sk_detach_filter);
-> 
-> [Severity: High]
-> Does removing these exports break modular builds of drivers/net/tun.ko?
-> 
-> Commit 615814dda475 ("tun: keep the socket filter on the device") is not
-> in this branch's history, so drivers/net/tun.c still calls
-> sk_attach_filter() in tun_attach() and tun_attach_filter(), and
-> sk_detach_filter() in tun_detach_filter().  With CONFIG_TUN=m, modpost
-> fails with undefined symbols for tun.ko.
-> 
-> This cleanup needs to wait until 615814dda475 ("tun: keep the socket
-> filter on the device") is merged into this tree.
-> 
-The commit 615814dda475 ("tun: keep the socket filter on the device") is
-already in v7.4-rc7 and the link is https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=615814dda4752c03c7b5d1a942e6051c9d1ce97a
+> [...]
+
+Here is the summary with links:
+  - [net,v7,1/4] libeth: xsk: Count each XDP_TX buffer on its own
+    https://git.kernel.org/netdev/net/c/c6bbbc54589a
+  - [net,v7,2/4] xdp: Size zero-copy skbs from the data, not the frame size
+    https://git.kernel.org/netdev/net/c/23a1fa73d5ad
+  - [net,v7,3/4] intel: Copy the exact length of XSk packets to skbs
+    https://git.kernel.org/netdev/net/c/8bf94d7d3979
+  - [net,v7,4/4] xsk: Keep the shared info of zero-copy buffers in kernel memory
+    https://git.kernel.org/netdev/net/c/4c75f44bd87d
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
