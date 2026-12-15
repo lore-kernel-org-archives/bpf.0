@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351550;
-	b=CiSAwXti9YduCoD2Jgod7IEow1NUe7epLdbJSgXYciVeL5WkRB0ofVuteyxhVqpoZo9G
-	 RfLEa9LtZ4ks2g54kJC+JMaHkvgNDJZM5/93PoGWLta+wDYN9lWyPqYhi68AoMyrtVbgR
-	 /uQq+mTp/i78SF0QTT3zAl32xlP0XJzAlIML0p5kcsqMX3wa7pKegfTx6kocW85ITWI+H
-	 4hY+1JizuJRrLTGNWe4N5wozNjfgQif5aR2XB45iYEe5khgGY12eAbC8uzTmNI0YnHlvB
-	 vxj2lrBjWGonh/7o44oryhOkf5inoRJq1UhLopyd3iJA6iyboQPrVE7USZsVKshRWww==
+	t=1797351810;
+	b=DV/1h7xvuL2r89Smbd1M/vRh+Fl8Yu578ZEpsYosb6B25FqFKGXXdpbX9Vme4FJAFVKY
+	 2fvn1/ovzDWHi8RAqlALIqT0SmodU/8aj56ewIf2mLvCoxaIJfl0XQutnAAvsvBP+IZjn
+	 3u4oTKF6Kg7ac0yE52xPtKu4UG11qerk+t75P+pgHGHXxYHy6ZpGIXIQZc2K6IntNSqga
+	 j++hVOWwwx6ZTt5scgTGqkgRJM/vvJ1KY8BKxYeRLika5Wwvv6ofY9BJSZdw1hPWPHhGB
+	 htLBBvjodvcXPh0eIyyuZY9PIYK89vUbsGbrW9GwYCBJisXzxvQxAlh7LaqAyBblUXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351810;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4hKXFjgnkOb6akMfT2wQwPAAOato/Ahn0wFS9oFHNIg=;
-	b=1EgvKKk72DEiDW2i2kUSXQ63JjxlPdYOuGtBLwfbHqOMJw8+O/Wfqe9mIMRWUsfGG3Z7
-	 ugFA+Qm66GmpvBdkIuCdFEHVFlp0BPa+rPK2YsqRh7py3CqZ7h98szsrYy1MydmqGMIDo
-	 4BoaNUZ5o3O6WknL82KEWtx0/0Nl5k2hg7Y34br0bCbIDeP/t6xglfbJzHGYM1Mdi1wG2
-	 NCmzgQDY+gnodWdZ0ATCC40P7Kcpk4inXQN5mYTepRczV+yK6u3GXr8vB9qD5jSrcsc9Z
-	 S5Fj20B1N2PiSqWfUoFSkX6M9QQ9+ShbuQy7qOcqcRHn+4H8quFDrzlV+gfFbsYVm7Q==
+	bh=/y1/1fTSEYDOPSbu0hO0eA5NA8zgEGm3KrZos8pE1Lk=;
+	b=lrG9Zy3zzKk++o81McnyjrzEd1S96IogyGBu4+J6Aj7IzZRVG/JwRZaBGhT5qF0hLck6
+	 SlpZWO3NotFKOG/kM/sULRQy70puVvVhXVe7xBZzT3YO+KHQ4TrBJ9WaJf0kJ3C3mXx+9
+	 HAjN/9Olb+2oIuMf5gSTpoeshKz0gK9q+YI2u3TLafSArV0XXmOd5ZZ0S8bCOvyy1jwN8
+	 n9XPcv2T+3zLQ+psZIN7bO0TNrqWLDynwG4UsdML+q5Uya+KDg430k3IX6BrLLr2U6AvW
+	 tOj9r1UCBC+DhAYC1hX8KTFtsystNVQzykbekD1OA2rg0iUkd3ByKmCXbY8FpoIgmGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+UCdgQf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntbr08NY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E29CB606A321
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:19:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9123606A336
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:23:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+UCdgQf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A56EE1F00936;
-	Tue, 15 Dec 2026 16:19:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntbr08NY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72A511F01564;
+	Tue, 15 Dec 2026 16:23:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797351549;
-	bh=4hKXFjgnkOb6akMfT2wQwPAAOato/Ahn0wFS9oFHNIg=;
+	s=k20260515; t=1797351810;
+	bh=/y1/1fTSEYDOPSbu0hO0eA5NA8zgEGm3KrZos8pE1Lk=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=n+UCdgQfvqBVD2xzmyU7sms8xtDPog00hp2zMLfro9T0+Sem1CD/bA/vGsLdcYggj
-	 7geIae9QVl5uyRquucr5qxRhksln0IWSkGOj5fNQDSwUWEBbvZqh/yY7SxmZFm4rW+
-	 msHtDzifEEgTELf5ZMka9jZbqMsk+WCPmMUASiUWEshIzxGhBKU2pRTRW9dlactgpL
-	 VEgd4uvKT9SiSff+36pTiziKcskkySqASamcjqLkdnTv19Yaz35cVneXKAk8dK0hxB
-	 QGd2sMCUlOz5AsYYjZE78H4YoJcpfNTeEkJ+K8tZ5kA6B04sqn7W6RMX5qk3NMk1zI
-	 teCVzTmwZhNfA==
-Message-ID: <sashiko-outbox-271068@kernel.org>
+	b=ntbr08NYjanBChFycBiq0a7o9glfrm+eyDLFl+I/8ZDy/Xhpux+0X7qwTCHsvDA5K
+	 bLbPqYiK/jIBTireqO185lH9RSUndjOEon+0kfPXNtPRMJBDWF9AfL8WElJpSl5ULN
+	 fAkYhb3kNydKIvUXJ413NMZZIRUaxDkffHRIQ7n2bfOU/PFKt5bb6UmA/8WWbdx5gP
+	 J8LDlvMLFCBUCuFiDmY3qEEQfInzGYRAcQA5WEzYEOoN4lyIQVVw6DvDSwagQyJhr6
+	 rJkJjJknjSWEhGQ7H5aEkOX589llJQBcTgzwc9RdjmYCLuTC7R58j1n1Zn99bjw30R
+	 7StMaqzVvUYwg==
+Message-ID: <sashiko-outbox-271070@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v3 2/2] selftests/bpf: Test reading user
+Subject: Re: [PATCH bpf-next v3 1/2] bpf: Add kfunc to read user
  floating-point registers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Derek Parker" <deparker@redhat.com>, bpf@vger.kernel.org
-In-Reply-To: <20261215160747.3000160-3-deparker@redhat.com>
+In-Reply-To: <20261215160747.3000160-2-deparker@redhat.com>
 References: <20261215160747.3000160-1-deparker@redhat.com>
- <20261215160747.3000160-3-deparker@redhat.com>
+ <20261215160747.3000160-2-deparker@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,105 +60,89 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:19:09 +0000
+Date: Tue, 15 Dec 2026 16:23:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: missing release ordering on wq_done in wq_cb()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] bpf: bpf_get_user_fpregs() returns stale FP regs on MIPS and
+  C-SKY
+- [Medium] bpf: bpf_get_user_fpregs() allocates and double-copies
+  aligned buffers
 --
 
-commit f120ef0cb89eec879a752e39818f7b32d7210335
+commit 13a4e0bb04c613c014f457bd7e5db9302795caef
 Author: Derek Parker <deparker@redhat.com>
 
-selftests/bpf: Test reading user floating-point registers
+bpf: Add kfunc to read user floating-point registers
 
-This commit adds BPF selftests for bpf_get_user_fpregs(), covering
-uprobe/uretprobe register reads on x86-64 and arm64, rejection from a
-bpf_wq callback, and verifier checks.
+This commit adds the sleepable bpf_get_user_fpregs() kfunc so uprobes can
+read the current task's NT_PRFPREG floating-point register set via
+find_regset() and regset_get_alloc().
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c =
-b/tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c
-> new file mode 100644
-> index 0000000000000..e6f2f484b193f
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_user_fpregs.c
-> @@ -0,0 +1,79 @@
+> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+> index 2031c37273203..5ed4e9bd135e0 100644
+> --- a/kernel/trace/bpf_trace.c
+> +++ b/kernel/trace/bpf_trace.c
 
 [ ... ]
 
-> +/* bpf_wq callbacks run in a kworker, not in the probed task. */
-> +static void subtest_async_cb(struct uprobe_user_fpregs *skel)
+> @@ -3459,6 +3460,41 @@ __bpf_kfunc __u64 *bpf_session_cookie(void *ctx)
+>  	return session_ctx->data;
+>  }
+
+[ ... ]
+
+> +__bpf_kfunc int bpf_get_user_fpregs(void *dst__uninit, u32 dst__sz)
 > +{
-> +	int i;
+> +	const struct user_regset *regset;
+> +	void *buf;
+> +	int ret;
 > +
-> +	user_fpregs_trigger_wq();
-> +	/* bpf_wq_init() needs kmalloc_nolock(), which fails without cmpxchg_do=
-uble */
-> +	if (skel->bss->wq_init_rc =3D=3D -ENOMEM) {
-> +		test__skip();
-> +		return;
-> +	}
-> +	for (i =3D 0; i < 10000; i++) {
-> +		if (__atomic_load_n(&skel->bss->wq_done, __ATOMIC_ACQUIRE))
-> +			break;
-> +		usleep(1000);
-> +	}
-> +	if (!ASSERT_EQ(skel->bss->wq_done, 1, "wq_done"))
-> +		return;
-> +	ASSERT_EQ(skel->bss->wq_rc, -EPERM, "wq_rc");
-> +}
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/progs/uprobe_user_fpregs.c b/too=
-ls/testing/selftests/bpf/progs/uprobe_user_fpregs.c
-> new file mode 100644
-> index 0000000000000..2998472a1bd58
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/progs/uprobe_user_fpregs.c
-> @@ -0,0 +1,86 @@
-
-[ ... ]
-
-> +static int wq_cb(void *map, int *key, void *value)
-> +{
-> +	__u64 val;
+> +	/* bpf_wq and bpf_task_work callbacks don't run in a uprobe */
+> +	if (bpf_in_async_cb())
+> +		return -EPERM;
 > +
-> +	wq_rc =3D bpf_get_user_fpregs(&val, sizeof(val));
-> +	__sync_fetch_and_add(&wq_done, 1);
-> +	return 0;
-> +}
+> +	regset =3D find_regset(task_user_regset_view(current), NT_PRFPREG);
+> +	if (!regset)
+> +		return -EOPNOTSUPP;
+> +
+> +	/* As ptrace does, give the getter an aligned buffer */
+> +	ret =3D regset_get_alloc(current, regset, dst__sz, &buf);
 
-[Severity: Low]
-Does __sync_fetch_and_add(&wq_done, 1) provide release ordering for wq_rc
-on weakly-ordered architectures?
+[Severity: Medium]
+Can this return stale floating-point registers on MIPS and C-SKY?
 
-When the return value of __sync_fetch_and_add() is discarded, Clang emits
-a non-fetching BPF_ADD instruction, which is unordered.  On arm64,
-emit_lse_atomic() lowers it to A64_STADD (and the interpreter runs
-atomic_add()), so subtest_async_cb() has no matching release barrier:
+Both architectures support uprobes and save live FPU state lazily on
+context switch, but their NT_PRFPREG fpr_get() callbacks in
+arch/mips/kernel/ptrace.c and arch/csky/kernel/ptrace.c read thread.fpu
+and thread.user_fp directly without flushing current's live FPU registers.
 
-CPU0 (kworker)                    CPU1 (test_progs)
-wq_cb()                           subtest_async_cb()
-  wq_rc =3D -EPERM
-  BPF_ADD(&wq_done, 1)
-  (wq_done visible before wq_rc)
-                                    __atomic_load_n(&wq_done,
-                                                    __ATOMIC_ACQUIRE)
-                                    ASSERT_EQ(wq_rc, -EPERM)  <-- sees 0
+On MIPS, fpr_get() also skips tsk_used_math(target) while start_thread()
+clears used_math without zeroing thread.fpu, exposing pre-exec contents.
+In both cases bpf_get_user_fpregs() succeeds with a positive byte count
+while silently returning stale register values.
 
-This can cause intermittent failures of ASSERT_EQ(skel->bss->wq_rc, -EPERM,
-"wq_rc") on arm64 and other weakly-ordered SMP systems.
+> +	if (ret > 0)
+> +		memcpy(dst__uninit, buf, ret);
+> +	kvfree(buf);
 
-Separately, if wq_done transitions to 1 during the final usleep(1000) in
-subtest_async_cb(), the post-loop ASSERT_EQ() reads skel->bss->wq_done with
-a plain non-acquire load before checking skel->bss->wq_rc.
+[Severity: Medium]
+Can this avoid the per-call allocation and extra copy when dst__uninit is
+already aligned?
 
-Publishing wq_done with __atomic_store_n(&wq_done, 1, __ATOMIC_RELEASE)
-(or a fetching atomic such as __sync_lock_test_and_set(&wq_done, 1)) and
-reading skel->bss->wq_done with __ATOMIC_ACQUIRE for the post-loop check
-would provide the needed release-acquire pairing.
+regset_get_alloc() unconditionally calls kvzalloc(size, GFP_KERNEL) on
+every uprobe hit (512 bytes on x86-64, 528 bytes from kmalloc-1k on arm64),
+copies into dst__uninit, and frees the buffer even when dst__uninit already
+satisfies regset->align.
+
+Because uprobe_prog_run() runs under rcu_read_lock_trace() and
+migrate_disable(), GFP_KERNEL direct reclaim under memory pressure can
+stall RCU Tasks Trace grace periods while pinned to a CPU.
+
+Calling regset_get() directly when IS_ALIGNED((unsigned long)dst__uninit,
+regset->align) and falling back to regset_get_alloc() only for unaligned
+buffers would avoid the allocation and double copy on the common path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215160747.3000=
-160-1-deparker@redhat.com?part=3D2
+160-1-deparker@redhat.com?part=3D1
