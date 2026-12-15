@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350674;
-	b=VHrCcVckbZ3MLtlVQj9izAAaRs0+EQiZIXAGHhfKyav/xfK9L7S4bTvdN/VNlYTuuMEU
-	 hfC+KdcOWOostB6xZBlZMWI0Odjq5vceWvf0sUjHMoG6Kxg4MK7dzR1TBvn4W4QQkBiSA
-	 Xo/oQMeRZ/2UEi+vmM/r0EPCSjQZuMQmHyghgITWJKWYc2oiRJOpScC6lrwCH+Uq0DTQg
-	 wi05FMuMB/NZfaET7yDYaGTufLkGit1C6WtepCW7LZ+IQqNm946/clt9u1eOs2grhyd6s
-	 PS0dpctGXwap9yRv9CSXW3IQMdBf++DQrlW5i/Kw6d2NlWREaeafQO+fnTKYQaRvPYg==
+	t=1797350817;
+	b=brwhYSh84cLoUU5Gaggxfw9g6Q6a036VLSdSJKoM16eC2Q2Y0808QkP/NHkqF18JNIew
+	 byzV2sGAdGqat502sxMbdjJSOyBUPwHbEHne+5vTPBC6jNw9UvUcs/St/SnHSlBk1Hh6n
+	 4Goud3dEM7omb0joVT1CeZN07MtY4bZ0dt7LHKTzNb2yKXYCRIffCTk4gGGoetlZTNfdd
+	 usACFSfJLANir5iisxU+AsPj8zn+98aJ32A1LdSUikRDJ4e2zGHG8+Caf92ZtNcHy78rU
+	 ZLIfIMOEWHsgzljkpCba0Zh4dqnVhgSewmn8gMNoh+zGKinNyci18DmBGUmAbuyKKSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350817;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BRR5SNjVNa+vBosW9RJ4QAWN4ooUEk0dxR5zT/lcmEc=;
-	b=2f14KuHwve0QWmLGMgRNETNFIrsd/zOT54FtbRaiu18hlrkxz4Ua45sykR6dIh5NSwc2
-	 ho9GoNs2wUXSaHvOq+Lt5CKV5qpWjcaORsy9WvCEserz3dgbWnnDdBHlzqKhkJleh6qTW
-	 erqY/O5PlDtbq+ydaVXzCd9z58BwfeAphPWcuFSOgbXvYOzIRm9QadDR8f5MiUE/+7856
-	 tJQHNS+zLKTzfKOufvCdfmPtHA2R27gah/ymY9lMYpVN8m7ey4BlAIqDSrMDCv22euWM8
-	 M5V8hr6WReAmT1Tqezaew5QiZig+piYBGqmkhpDg4xpAfCd2yJduQ0f816JpMZjMVfw==
+	bh=gTEhDau3wPZH4XdH1m+dBpsCTvfeET/8Dptdu3crSv4=;
+	b=Np2kxbMLNaK9+mL+Be95g6Zwcu9fVnnrEqiXQyc1JWw8jch7dfAIWLsRdaUbBUn3kClh
+	 Ni8XuSxDPf9J6aMFYp5nxoInO8NLTVn4GcT9C5+7SAsUNLmFVZHt4mzBtZKLG/rTU+DZ9
+	 gQslvomcxNlydlTxTjN0g84ZS16SvTDQOv3UYSYj9loeaod17CFKyuekI2S9yEK4O9Hd2
+	 tVuUXfqAEAmST+SoRdo5koCcn2EXO4K1h33VVBmU50dHROgltOqHVZZDq6eapLUJRTvjJ
+	 BZVZwByKtzmIS9wTykd5khuxZyFIr+wUnIM3t2rWW4wlA6wiINZyGobjsJ8DumxUqMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWuj7BaX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9YdJTQ4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D92E3606A327
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:04:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F2D606A32F
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:06:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWuj7BaX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 988ED1F0156A;
-	Tue, 15 Dec 2026 16:04:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9YdJTQ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FED01F01565;
+	Tue, 15 Dec 2026 16:06:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797350674;
-	bh=BRR5SNjVNa+vBosW9RJ4QAWN4ooUEk0dxR5zT/lcmEc=;
+	s=k20260515; t=1797350817;
+	bh=gTEhDau3wPZH4XdH1m+dBpsCTvfeET/8Dptdu3crSv4=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=RWuj7BaXc7cNTteD1CBWcTXuArHaE3QSdTM+y51LgH4VoASP/76ka1AkxmMiqEDBe
-	 fDsdLjrNeobGsJ0Eeq3Dw5L9e6YPnxFLRXH99xtCHAgAY8PjkQu+G5LzYAZgdW6a3f
-	 tM6HJ2L2RkvInNftRhQV5t7XkslR/ZIEqfwrGj0odUxT08gA7nCB/08j0JwR4fBZtW
-	 tAjiU9QTieP2sZ+GQ3NDDAYQtWl3VRRY+tA+5VltpL/XpCehH0UW3UCGnI97WA3S/J
-	 orbtEvVeO5z2BSsSezQCT7odZv6tVOX+ZToGBsMmFyyTFSzs87nQ8FXBGvm64R5Z/w
-	 +9dx4TqrayZZw==
-Message-ID: <sashiko-outbox-271041@kernel.org>
+	b=X9YdJTQ4tiBxJuCbnU7SEGiN2hZLuEfuJZS+m3uMLhiWJP27YxcbvoTyp7SkxMJ1h
+	 bz5tVa6R7qY+0Z+woDt8ytB6UJDSxcPUXjOTcLsi7WIxv7zHzSgeOqKmXWgOmwGu/m
+	 u11be09R42y6TMlm6pKXAXNMVYaGSCh9obMLryaty4WMoL+6fRBNmGVfXSLtCnLNBJ
+	 cYerf9VTfFWY7fVJLmQYkDlpq0TUscLsQ7/I+LKeA8cAkIJRAdkXssbh/sZEVIjN05
+	 HghMm5JDRZBwVpOb4JqHQ9MttHtN/SIQMMoSnRwmxuwXLtm/eUqLuLwpwyu3h3xhrN
+	 +mgT4rfH5iw4A==
+Message-ID: <sashiko-outbox-271043@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 05/10] libbpf: Add a record API for
- consuming BPF ring buffers
+Subject: Re: [PATCH bpf-next v2 03/10] bpf, docs: Document the overwrite
+ mode of BPF ring buffer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <716d3d570aaba7f18e1f3c4310cbaa8b73bf6b0e.1797349889.git.memxor@gmail.com>
+In-Reply-To: <145a37c329ca6ba95db2ed52058e435a96751208.1797349889.git.memxor@gmail.com>
 References: <cover.1797349889.git.memxor@gmail.com>
- <716d3d570aaba7f18e1f3c4310cbaa8b73bf6b0e.1797349889.git.memxor@gmail.com>
+ <145a37c329ca6ba95db2ed52058e435a96751208.1797349889.git.memxor@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,97 +60,133 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:04:34 +0000
+Date: Tue, 15 Dec 2026 16:06:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] libbpf: ring__release() smp_mb() has x86-64 red-zone OOB and
-  compiler fallback
-- [Low] libbpf: unconditional consumer_pos store and smp_mb() in
-  ring__release()
+- [Medium] bpf: missing acquire or read barrier after producer_pos in
+  ringbuf doc
+- [Low] bpf: ambiguous acquire load placement in ringbuf overwrite-mode
+  step 1
+- [Low] bpf: ringbuf overwrite-mode doc omits 32-bit wraparound and
+  contradicts text
+- [Low] bpf: ringbuf overwrite-mode doc omits kernel unsigned long width
+  for compat
 --
 
-commit 0a9b0bc140a9f18ad0ac00803e745343c9acc32a
+commit ba90197cf2048843c48b15ab7fe496282445b254
 Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-libbpf: Add a record API for consuming BPF ring buffers
+bpf, docs: Document the overwrite mode of BPF ring buffer
 
-This patch adds a record-based API (ring__next(), ring__release(), and
-ring__rewind()) to consume BPF ring buffer records one by one without a
-sample callback.
+This commit documents the BPF_F_RB_OVERWRITE ring buffer mode, the layout of
+the producer page, the consumer read protocol, and BPF_RB_OVERWRITE_POS for
+bpf_ringbuf_query().
 
-> diff --git a/tools/lib/bpf/ringbuf.c b/tools/lib/bpf/ringbuf.c
-> index 8a9d064bfcea8..d25e585fd4b60 100644
-> --- a/tools/lib/bpf/ringbuf.c
-> +++ b/tools/lib/bpf/ringbuf.c
-
+> diff --git a/Documentation/bpf/ringbuf.rst b/Documentation/bpf/ringbuf.rst
+> index a99cd05d79d46..07492d6971ab2 100644
+> --- a/Documentation/bpf/ringbuf.rst
+> +++ b/Documentation/bpf/ringbuf.rst
 [ ... ]
-
-> @@ -514,6 +522,86 @@ int ring__consume(struct ring *r)
->  	return ring__consume_n(r, INT_MAX);
->  }
-> =20
-
+> @@ -204,3 +206,41 @@ buffer. For extreme cases, when BPF program wants mo=
+re manual control of
 [ ... ]
-
-> +int ring__release(struct ring *r)
-> +{
-> +	unsigned long pos =3D r->next_pos;
-> +	__u32 len;
-> +	int err;
-> +
-> +	err =3D ringbuf_validate_rec_api(r);
-> +	if (err)
-> +		return libbpf_err(err);
-> +
-> +	smp_store_release(r->consumer_pos, pos);
+> +The read-only page mapped before the data area holds three ``unsigned lo=
+ng``
+> +counters in this order: producer position, pending position (used only by
+> +producers), and overwrite position. The overwrite position is the positi=
+on of
+> +the oldest record that has not been overwritten yet. The producer update=
+s it
+> +before the producer position, and it is always less than a ring buffer s=
+ize
+> +behind the producer position.
 
 [Severity: Low]
-Should this skip the store to r->consumer_pos and the following barrier when
-pos already equals *r->consumer_pos?
+Should this clarify that the counters use the kernel's unsigned long width?
 
-With the documented do/while loop around ring__next() and ring__release(),
-empty polls or epoll wakeups while the head record still has
-BPF_RINGBUF_BUSY_BIT set (ringbuf_map_poll_kern() reports EPOLLIN whenever
-prod_pos !=3D cons_pos) hit this path without advancing pos.  Writing the s=
-ame
-value dirties the shared consumer_pos cacheline across kernel producer CPUs
-reading rb->consumer_pos in __bpf_ringbuf_reserve() and bpf_ringbuf_commit(=
-).
+In struct bpf_ringbuf, producer_pos, pending_pos, and overwrite_pos are
+kernel unsigned long fields.  A 32-bit compat consumer on a 64-bit kernel
+using its own unsigned long stride reads pending_pos at offset 8 instead of
+overwrite_pos at offset 16 (and the upper 32 bits on big-endian kernels).
 
-Guarding the store and barrier with a check that pos differs from
-*r->consumer_pos avoids that contention while keeping the trailing prod_pos
-and busy-bit check intact.
+[ ... ]
 
-> +	/*
-> +	 * bpf_ringbuf_commit() clears the busy bit of a record and then checks
-> +	 * consumer_pos to see if it has to wake us up. We update consumer_pos
-> +	 * and then check the record, so without a full barrier in between both
-> +	 * sides can miss each other's update.
-> +	 */
-> +	smp_mb();
+> +1. Read the overwrite position and then the producer position. The secon=
+d read
+> +   must not be reordered before the first one, so use a load with acquire
+> +   semantics or a read barrier. Start at the consumer position, or at the
+> +   overwrite position if the producer position is a ring buffer size or =
+more
+> +   ahead of the consumer position. If the starting position equals the p=
+roducer
+> +   position, there is nothing to read.
+
+[Severity: Low]
+As reported by bot+bpf-ci@kernel.org on v1 [1], is the acquire placement in
+step 1 unambiguous enough to prevent producer_pos from reordering before
+overwrite_pos?
+
+Because "The second read" is the subject of that sentence, a consumer author
+can put acquire semantics only on producer_pos and leave overwrite_pos
+relaxed.  On weakly-ordered CPUs such as arm64, load-acquire on the second
+read does not stop it from reordering before an earlier relaxed load.
+
+If producer_pos reorders before overwrite_pos, the consumer can observe
+overwrite_pos ahead of producer_pos, bypass the equality check, and read a
+stale committed header from an unreserved slot that still passes step 4.
+Step 1 should specify acquire semantics on the overwrite_pos load (as in
+ringbuf_avail_data_sz()) or a read barrier between the two loads.
+
+> +2. Read the record header with acquire semantics and perform the check in
+> +   step 4. Use the header's length and flags only if the check passes. T=
+he busy
+> +   and discard bits mean the same as in a regular ring buffer.
 
 [Severity: Medium]
-Is smp_mb() safe to call from libbpf here?
+Does step 1 also need acquire semantics or a read barrier after reading
+producer_pos before step 2 reads the record header?
 
-On x86-64, tools/arch/x86/include/asm/barrier.h defines smp_mb() as:
+__bpf_ringbuf_reserve() writes hdr->len with BPF_RINGBUF_BUSY_BIT and
+publishes the reservation with smp_store_release(&rb->producer_pos, ...).
+Step 1 only orders producer_pos after overwrite_pos, leaving producer_pos
+relaxed with no trailing read barrier.
 
-	#define smp_mb()  asm volatile("lock; addl $0,-132(%%rsp)" ::: "memory", "=
-cc")
+Because step 2 derives the header address from consumer_pos or
+overwrite_pos, only a control dependency separates it from producer_pos.
+On arm64, step 2 can speculatively load stale hdr->len bytes without
+BPF_RINGBUF_BUSY_BIT, pass step 4, and read uncommitted or out-of-bounds
+data.
 
-Because the System V AMD64 red zone only extends 128 bytes below %rsp,
-writing at -132(%rsp) is an out-of-bounds stack write.  It fails under
-Valgrind on every call and can fault on tight stacks near a guard page.
+Specifying an acquire load on producer_pos (matching ringbuf_process_ring()
+in tools/lib/bpf/ringbuf.c) or a read barrier before step 2 would close this
+gap.
 
-On architectures not covered by tools/include/asm/barrier.h (such as
-LoongArch), smp_mb() also falls back to tools/include/asm-generic/barrier.h
-where mb() is only barrier(), omitting the hardware fence and allowing
-missed epoll wakeups.
+> +3. Read or copy the record data, without using it yet.
+> +4. Issue a read barrier and read the producer position again. If it is l=
+ess
+> +   than a ring buffer size ahead of the record's position, everything re=
+ad
+> +   from the record is valid. Otherwise the record may have been overwrit=
+ten:
+> +   drop what was read and start again from step 1.
 
-Since ringbuf.c already uses compiler atomic builtins (for example
-__atomic_exchange_n() in user_ringbuf_commit()), using
-__atomic_thread_fence(__ATOMIC_SEQ_CST) here would avoid both issues.
+[Severity: Low]
+Should this section document the 32-bit wraparound limitation and qualify
+the earlier claim in "Design and Implementation" that 32-bit counter
+wraparound is not a problem?
+
+In overwrite mode, bpf_ringbuf_has_space() skips the consumer_pos bound, so
+producer_pos wraps modulo 2^32 after 4 GiB on 32-bit systems.
+
+If a consumer lags by 4 GiB, the modular distance checks in steps 1 and 4
+alias back into range.  The consumer can then read arbitrary payload bytes
+as a record header and read out of bounds unless it also checks that the
+rounded record size does not exceed producer_pos - pos.
+
+[1] https://lore.kernel.org/r/1cdc66100171336f5021638b5b309f3cd5e1852bed647=
+573797a73a1f6ced776@mail.kernel.org
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797349889.gi=
-t.memxor@gmail.com?part=3D5
+t.memxor@gmail.com?part=3D3
