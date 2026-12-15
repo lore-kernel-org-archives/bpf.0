@@ -1,87 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324978;
-	b=nfGNHihEVv1NA3jfRsMLEI3uegN4UpJr+7Eie440s8aFRKl6wNBT7scrxsTTQzjMzADW
-	 OJqX7RUeu3LOFNeXUus3buXyRNXXbd9uhyPmjDA8hEzSoz2JAFdL5AO9HbgmnCzh4DAo8
-	 F0R9Kt0iUA7cs0zn7LsNqHanbzGrN8gw5q8xu+E1WQxb5L5i3ybbzFQtNpxfVHt0n33RZ
-	 fYAF465RwASd9V8mh6yKDjoaKATO3A9ifDsyicbb4r87NAAti0Ow922jAd/TaRCtB+mKA
-	 +MAtjt3JlJ+O3s5pcJownP+Vj0Hb4JQTbuSG53hu/xRQVhVNBKhpHvJd/uAOqorvAdw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324978;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=duwgpBDx16d3bqcYFpiCdr595FozkEu5yQ9+VeDn+XU=;
-	b=T8eIr8ZrmurOvUSGaD9bn9wz+dTtJE3n2Kx5eu5XJh0nr4wa9PyizzLpuIkDDmClWRXd
-	 33Nl/J2x0GG7TcS5aV83VBZreESmVj/yhptOZWOeMkchHZTgtcFY43v5s0XONz9p9954z
-	 XTLF9BHZ3qM536LHR8rNsuIpsQKdyxfUz83W3Wejmt106Ujq/JUcg9sXrfLCVTgQAYkzf
-	 xsGGs4F6iqn9oypYsThiiCIl0dlvreOpGctAs36vV7wK5c5oi82UIwqYMvoaKb5wwD6Pe
-	 rst3dtdPwkEFKxE74949BiCpiOzer2jhWwKEwzCVlO8UMiolN45ZzuL3qRR9r+Mh0MA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LBfE4peO;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797325705;
+	b=pobgmkjyqteA1OI5eqCwesQHRcBH5xz24emASmh2RBZod3MxeWvhxe6vcosJlA4BSePt
+	 budvWchzafqNK+/eOTeNPkDgQDXlqdEHS21js0Fel5w0EtznrT5gfVD1kxvfcW4D7fx5A
+	 4yHtJp4ZLrsHvlz5F7v9obH9XdYhBVeLCwXRAiDI1SzaZRjztyqA57IJG7HaO+2yqkHQO
+	 m7Ktw1erZn6HG+ZpKkq41lvtyw7tdWtAAOphIA/7iG4SNe6MHT/rPOu3h3t+U2shz91Q9
+	 eo20PMF2w/L5oRRYr1Hg/Fp6ZDm0go3M8JaxP4Z9j3PCMqhZr4OsTShSuxIuO/eg1fA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325705;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=br+72a/Yep1zK5MsjNBSoDblprJEJYPTW1KWv481q0E=;
+	b=QRxrXCNlCFfOv8hiuLI4Uzyy7dAB1pp6NBx8vzgzWoQ7QahTMhvGcmjuu3vni7tdJ9Uu
+	 /Seq6fwuyswUgT4GaeQIqVBFdoXwjVLg0UNFYga0mBYQl1Bng20CqnAoMlyf2J1KCAAYZ
+	 ELZfblKbpOqDDWjgSWWagb4UDeuKUwQC5Ytkfv3B6wpO0Ix1xREOLq6/j2MeQCA50H2l7
+	 wrswHvMrmBuR7OG+nt5+Ox5z3bZMfil8Ct6J25gOBFD0xYPJY/Syi3ViaGk6xgMIAzb7K
+	 BDWjgZwTSArrP/lY2yFiWDeY9G4wucbCDG+f0TcCuuB2x9npnwpoxcAaeT5L5xwqV7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YiDlYv4J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.51
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012051.outbound.protection.outlook.com [52.101.53.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D243F606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 08:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D243F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CEC606A31D;
+	Tue, 15 Dec 2026 09:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93CEC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LBfE4peO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797324978; x=1828860978;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=duwgpBDx16d3bqcYFpiCdr595FozkEu5yQ9+VeDn+XU=;
-  b=LBfE4peOx1Mqff7H9qM5Rrwyb81LoGmZbWmVKfphPGEiO2Zwc2gpoWOo
-   SY2NRNmDm74ZGxwHCyPwvOtR7jyXHrNl/DVHt4ZfqnSM7YlDSeOk4/kMC
-   XtP3q3JNrh+KEPf9qAsffEI13TgzwERIFFSs68QxGkr42X1Su6LE1dOEA
-   k7Xz8zX7P05nMgo+qXR8t+TNYnokSXTte5Sgh664+vHJ4fALal9OlS6mP
-   phjYB+XTtieACORxVUfmNahsPZjHxtuVqzFwdRtJT9IA2g+CLNrMt7TK+
-   AI3MlKbR3REmtqK+ieQK7Mikw+Rq7TdovdsUgYNJPRMcb/Dbol71sP4qV
-   Q==;
-X-CSE-ConnectionGUID: 72ysiymCTwGM2aUDV82ZTQ==
-X-CSE-MsgGUID: r+3B4/mSQgio8z6vHFeExQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6291260"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6291260"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:56:17 -0800
-X-CSE-ConnectionGUID: 2GWzsFPETeGjHZlGB5CoVA==
-X-CSE-MsgGUID: fXW57T71QkKxZMsfkGVbpQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16824444"
-Received: from guptapa-desk.jf.intel.com (HELO desk) ([10.165.239.46])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:56:16 -0800
-Date: Tue, 15 Dec 2026 00:56:07 -0800
-From: Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Viktor Malik <vmalik@redhat.com>, bpf@vger.kernel.org, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
-	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, Thomas Gleixner <tglx@kernel.org>, 
-	Borislav Petkov <bp@alien8.de>, Peter Zijlstra <peterz@infradead.org>, 
-	Josh Poimboeuf <jpoimboe@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
-	Valentin Schneider <vschneid@redhat.com>, Tomas Glozar <tglozar@redhat.com>, 
-	Anna-Maria Behnsen <anna-maria@linutronix.de>, Frederic Weisbecker <frederic@kernel.org>
-Subject: Re: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before
- classic progs on nohz_full CPUs
-Message-ID: <rzcxk5ds6es4axxyc6tzdtjhffywo2owmwww322bpjdo52nt4l@usfapve3khih>
-References: <cover.1796999810.git.vmalik@redhat.com>
- <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
- <DNII70NNQ3TZ.2JAR26TBGNRTP@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YiDlYv4J
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lCZ4qVDSX3cLXeaygLKF/Ynqwl2vc5dbkmtTTnU4Sr+fKoWRVF3cguYovvMOluMi/DpGxawqQD5xX2hNaEZ0+4xNhhWmdh5SIxuESp8YAO7I8sqQg3/XGZFGLQnaK45j896WUrs1hpLKeUcWh8VzvWZmtia2pEjlfHbNHh7CD6R60OHlGsUYWO3bU3seaYo2xr3ZojD5PAUeElp8uddF1e6CqVn7+aCScKej1gLAes4sHXxwF9UlSrSMpMoWkSSVr1fwFvojXOD/r0sDlHZnyLtCslHxWX3OMXiSoRhdRv3MsLdf/FoBDnx0DpcrbaJEwVV/C0zR+AlxO0rUoh89Jw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=br+72a/Yep1zK5MsjNBSoDblprJEJYPTW1KWv481q0E=;
+ b=E4EAst96Wt5zT2po5CAQIBU6/rYrb03dumWbakk5WIsHPzYz6+HdGXVJZ41x1mdWhlr7+JAZj9qOiGadGu63CL21cp/R1Fx8tYQltJ1odTgKY8BtgQFDA7ZLEh3uXwszFiBHPs9LQfIj3ryIp/Vn6/xb1fW4B04YAAGQOflpUgtDcCXIe0UX0Laan29cW0sTLW8GROq+SnK9rbFpVeSETckm6dWmPaC0LVSaIqrsEq5VsnBSfwzpTZelhwxXEvi11n7OfuZrfWBQjdgpOsHlchwv7XI0y4c7Uu4TlNYcq4YfFY4t9t79CsPSnXT9MduTloK8qGFu5SWdks+0nZekrA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=br+72a/Yep1zK5MsjNBSoDblprJEJYPTW1KWv481q0E=;
+ b=YiDlYv4JoZ21GZVKqRn9HDOXsnUel+Cuykf+x6LLXy1Z/L7UzC0cgEG+I/FO3ySNhEjj5AqRIJiD4/qJK0Tsicugt0HGoTtEkSc9iCf++C6gZ3Yqt3MgoOW38BWX+8TG31Eoi1PMPHvsaGh0gcEFfLnAsZsfexSsRWdd//vFFcEd0DcGj1ePmzzhZDONhK5pXrx/Pj5VZtqDCKpU/OevhbQZTLPdkhDF+LKYFpfHWFgwWmi1JWbg1fA3xd3Jw3tLUEH5RlDVDqHC8dlBz79A7vBHdEJZeg0/Cw0uD7XdhDb6P2AH23Uoe4Rhi99sAz5kzLz/J4XMnqT/3MOJSb8Z5Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ (2603:10b6:207:12d::15) by IA1PR12MB8335.namprd12.prod.outlook.com
+ (2603:10b6:208:3fa::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
+ 2026 09:08:16 +0000
+Received: from IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
+ ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 09:08:16 +0000
+Message-ID: <e7cbf3cc-96a3-482b-950c-37bfca70e724@nvidia.com>
+Date: Tue, 15 Dec 2026 11:08:12 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 0/2] net/mlx5e: Count frags freed by XDP on every path
+To: Paolo Abeni <pabeni@redhat.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Saeed Mahameed <saeedm@nvidia.com>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Dragos Tatulea <dtatulea@nvidia.com>, netdev@vger.kernel.org,
+ bpf@vger.kernel.org
+Cc: Stanislav Fomichev <sdf@fomichev.me>, linux-rdma@vger.kernel.org
+References: <20261210192746.3190572-1-bjorn@kernel.org>
+ <e23e0354-2297-4cee-958d-cbdf751c05a1@redhat.com>
+Content-Language: en-US
+From: Tariq Toukan <tariqt@nvidia.com>
+In-Reply-To: <e23e0354-2297-4cee-958d-cbdf751c05a1@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL2P290CA0020.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::9)
+ To IA4PR12MB932075.namprd12.prod.outlook.com (2603:10b6:207:12d::15)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,142 +106,100 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNII70NNQ3TZ.2JAR26TBGNRTP@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|IA1PR12MB8335:EE_
+X-MS-Office365-Filtering-Correlation-Id: b2db1b55-db96-4dad-f772-08df5a8af49e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|261021135927099003|261026140227099003|261022075727099003|261026121527099003|261022105027099003|921020|18002099003|22082099003|56012099006|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	RTjaJIF0Qvi29iMClq+EVe3bprxc7J91zIUN23ODhAf/VlSDGVI6e42lQLIYVW9RLanFGk0IkCv3Suia0QgBnAV9wcchx8vCi0t2JpWrwHiKKss7d/HMnFQnJOyBnrQgrSMCFjaSMVTFaeIeiKdA4wkg2hC6yfZlLZEV1VGXY8acm15oCgYBXue2okI8TXvBnsA880f8HeewfvC2cNZaRF0uMuwCXOsvEQGsIirD4F/uCCQEd8XiK9NrDthqWF0JQ8z8AiZddXcg3JA/7ZWUKMqncjcSQ9zyjmigkrr0hnDQUKmTi+icAIkirE7SUTL6iD9lqDZ3eRitScyLD7AljWVeAb+Y87/7bs2BbyNn/qMvWJIPulNxnO6nsKOxbbzXqifxFSbHKzVqfL5/XEgeHOLNLPck9mjT1+lYq7odUeSVCYl38xdsUxMHj2PiOx4Lny4nThx6YnTwK3w5HiwtrDuNPC0w4LdexzR9kAyPXBBeQzJKXIHRsLraTPTULlz43FtoToCtckaUcRmNFdXMHzEKLm3sljyoZ1LClSAXb14q2yko8qqmoLVgKRFTV6FRx8SbZrXq9OvfYpPqkMq4n5wzppLS1uEAO+TP3/yLxp0C0AsEM8CByI26wQGWsX/wEo+0i5hojE2txXGEfzCjmgQdHpqv1KYegd7hUHQRS4/ldMa771J1jol/LlwseWFCAb3YSIn57ODfxuyHuE51Og==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(261021135927099003)(261026140227099003)(261022075727099003)(261026121527099003)(261022105027099003)(921020)(18002099003)(22082099003)(56012099006)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?R3YyNDVwSlMwUkJ2MnloMWloTDBqTG82cHdUb2xGY0Q5SU4vdWRCNUUzejFS?=
+ =?utf-8?B?Q2NrV1QzVnFwZ1NlR1dEVWZmNGtVWUhLU0ZXbWNYVHVTTGtyaTN1S0JtRFd6?=
+ =?utf-8?B?YnlVUFg0MnRDc1FyRVFQSFVQZkRacXh4ekJFNzdNczBTM3RUeWJxcU12bjFO?=
+ =?utf-8?B?QlhwbC9WRFoyVEs1N2FDdnIzaGpJTkh4anVnVFZUYlhCMGxOZk0yVXl6S21N?=
+ =?utf-8?B?emhPTjJmZzVJam56QmhsYlVxd2ZRd0VlNWpFc1VGKzdoUWVKdm1USTM1RmZu?=
+ =?utf-8?B?SWo5VlV5cnNCV05SbHFZQTh2cjFpN0N6L09qdnQrR3ZVVXVYM1NvQkZEbU5Q?=
+ =?utf-8?B?RDA3Y2NXSDU5eEVwVjNxQmx0TFFRcFVBNVkzVjR5N1pGMDQ5enFBVjZYUzRO?=
+ =?utf-8?B?OWQzdXBNTWxsOC9MOGQwT1Q0anRTbEU0dGZMbW9xbGQ2M1RIUXN1RCtkTGRi?=
+ =?utf-8?B?RXlDTUpUR2lzOU8xU3lqM3JacXpPMm9LVnVxaStQYkZodUxaYS9kRUVNS2JR?=
+ =?utf-8?B?WXFZU1I0VllIOG12T0pWTHZ6YmZVK2FqejhpOW5rSC9lNXlVem5JZEUwWnI1?=
+ =?utf-8?B?WWJSZ2VIMnErTWpnU0RWdmFLRmR3WTFmdGZHNHpUcHI3cVFNRE1QSDgvaTlt?=
+ =?utf-8?B?Y3dscDhBeG5XUXIzZFp2d0hWNmVTRlFOV3pXVE9kZE5PTlAzYnlpVFFhU2JB?=
+ =?utf-8?B?UHJkUmZGeUtka2FmaVNEVlVkNG9VTEJEVlBxNWt1TDBVbUJHNlBFckUzUk42?=
+ =?utf-8?B?UEVRWElEaWJjR1RVbXgvMC9TbVVJRmF1TG9heWlHWHJVZVhEM0xISDhCeS81?=
+ =?utf-8?B?UFgyVi9xQmJRY2VudGRhVnptMnJpNUUvRHFDa0JnM0pTUXpvaGthNUNsMFR2?=
+ =?utf-8?B?ZUdvMnJWSFBRTFZ6T2ZTR3hOcUtXa0Ftek9NZHYwS2xKTnI4aFo1eVA4L3RO?=
+ =?utf-8?B?VjlZU3QvdW5rbnhJTmRhQ1A2YllWN0ZuNFRZclN5ZGdQWCs2Uk1BeUFHK3Fq?=
+ =?utf-8?B?TThHWnN4TEE5K0tuaW1OL2l6cVhvdmVvNXBjRzNGczJHWjV1YUFwaUZVd0Y2?=
+ =?utf-8?B?VmlqcUZsVnJYUWxCM3hEODJTZGh0VnExS3ZNTTNOcURGY0VLMW1TRkxkTnVI?=
+ =?utf-8?B?U2ZrdWh1VmNOc3VOSFNnMnk3QnBPbnVMNlNsSFo0SFRKQldhRmFYOElveU95?=
+ =?utf-8?B?V3lTc2t0SkswWmgzWThwUlNObTJ0Y09BOXVzY0YxM1BNdElNR1RWc0xwd0JH?=
+ =?utf-8?B?dUxYbWowc1VvSllmU2h5a0RzTHFYQ0kyYk54YldoVzBSZEQ4WmZuNnhJbERz?=
+ =?utf-8?B?ZnA2eW52VHRkSldOR21YSDZJVS8zcG55TzR5NEs0RTVFNFR4ejIzcVNqTlpB?=
+ =?utf-8?B?SW8xT0dYOFRudDd0QUp3YldBR1dCQ3pIdk5nOVNNb1ZmR3VOYWUraHpGNkcr?=
+ =?utf-8?B?QTVGYWxNRnpSenkxc1BMTGd1SE92TUJndVJQS3hUUE1Pd2ZvLzhCc2FsMVN3?=
+ =?utf-8?B?RFBTaFlkQmJYRExzVjV5eVEzeVVoQVp3cVd5ODJpb2grMnZOT2xBcHBwdy9J?=
+ =?utf-8?B?VUh2bjFZb2RZekFWd0NJTkduRVh3azlvUTU2NDFhZk1WSWFDckFvdytNYU5C?=
+ =?utf-8?B?TjVFa01UVStUM0J5OTJGRk1rRFZkckcyVHJDZWtiUjF3ZEh0Z2Y2b0xncFI2?=
+ =?utf-8?B?R3NOV3ZoVVpYOTdlbWw4ZzdhUHd5eW9mcGtRWExiTDB1Qk5wZXhqcTNSUnZD?=
+ =?utf-8?B?ZEd2RHJMNGNBSHpUaXducndoWGJzcWxUTlJ3bVFRZGhSVW41VFgxajZiQVov?=
+ =?utf-8?B?aitlOUg2RUsxdjV2YjI4ZytlZnZrOFhQaTBhbU5oNE9SdGNIMkdpeWRDQ1lx?=
+ =?utf-8?B?bDRxWUNmODlHYytvWUx5VzlrMjhKRDZQMG5lR1Q5ajZsZVhUK3R3TXQzeVlw?=
+ =?utf-8?B?MjRXSzc2Rld5Q05IUGVCcVhQenQvU2ZtUzB0Qk1xRW9NazZpd3BUOEltVGNV?=
+ =?utf-8?B?K1dHenBob3NQOUdCcEQzU3BGblRnWlVmZFBJbGxuMURNT3g4UlVrL2Z1d2lM?=
+ =?utf-8?B?TnVjZnBpbVJ3Ni95ZXhZR2cyTVBOZk8vRUR2MXc2Z1RlT3ZZZUhmdmR2REtB?=
+ =?utf-8?B?M200eHBod1J5S0FpamxKN0RHWnBKZmc3KzZhbHRjN0RYem04QlcrRTJJVWJW?=
+ =?utf-8?B?UG40RmRXY2E1SEtoTm1mMGNtTjhXL0M5aTkrWG1rNnVRSG1oalY1TWtmN0Fp?=
+ =?utf-8?B?bUVqMVdrRFlJNWRvcS9oWGh4NDhwK283S0YwbmVoQmhMeHJwaUdjNWhCZzMv?=
+ =?utf-8?B?Y3hkeUt2SUNxZmJFTVhrWjBPMUtwR2JaT1ZoTlYrbm1odTBMak1TZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b2db1b55-db96-4dad-f772-08df5a8af49e
+X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:08:16.6648
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: bhCzuJAEaacR4k/d6lWfqzh7H20n8PZb2kNXbIxeKPBzS9EEtbOqkTGmrZaryFhZ0E8vHiiocaWado8nlC1xyw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8335
 
-On Fri, Dec 11, 2026 at 09:26:43PM -0800, Alexei Starovoitov wrote:
-> On Fri, Dec 11, 2026 at 06:42 AM Viktor Malik <vmalik@redhat.com> wrote:
-> > To address the issue, introduce an alternative mechanism on nohz_full
-> > CPUs - flushing before each unprivileged cBPF program execution in
-> > __bpf_prog_run(). This will allow to omit nohz_full CPUs from broadcast
-> 
-> This still penalizes eBPF.
-> bpf_pred_flush_enabled is on by default with eIBRS, even without
-> nohz_full. Every run of XDP, tc, cgroup prog now does:
-> 
->       jmp   1f                // bpf_pred_flush_enabled
->   2:  <call the prog>
-> 
->   1:  testb $0x4,0x4(%rdx)    // prog->unpriv_cbpf
->       je    2b
-> 
-> A check in __bpf_prog_run() is not an option.
-> 
-> > flushes while keeping the mitigation in place, since unprivileged cBPF
-> > programs reusing stale branch predictors are the real attack space. For
-> 
-> IBPB before the run is not enough, it seems. The prediction from
-> the last run stays. Say A and B are unprivileged filters:
-> 
->   nohz_full CPU                        HK CPU
->   IBPB
->   sk_filter() calls A
->                                        free A
->                                        B reuses the chunks of A
->                                        IBPB on HK CPUs only
->   sk_filter() calls root's filter
->     unpriv_cbpf == 0, no IBPB
->     predicts A, speculates into B
-> 
-> > +static void bpf_flush_pred_local(const struct bpf_prog *prog);
-> 
-> x86 defconfig doesn't build. The CONFIG_BPF_JIT=n stub is still missing.
-> 
-> >  	cant_migrate();
-> > +	bpf_flush_pred_local(prog);
-> 
-> In the v1 thread you said it's more efficient than separate packs.
-> I don't think so. A socket filter does IBPB for every packet.
-> A seccomp filter does it for every syscall that misses seccomp cache.
-> 
-> Let's give unprivileged cBPF its own packs. eBPF never gets into them.
-> Then it's enough to mark the CPU in the epilogue of unprivileged cBPF.
-> 
-> What a nohz_full CPU pays:
-> 
->                             today       v2       diff below
->   ------------------------  ----------  -------  --------------------
->   eBPF run                  -           3 insns  -
->   unprivileged cBPF run     -           IBPB     1 store
->   cBPF reuses dirty chunks  IPI + IBPB  -        IPI + IBPB if marked
->   cBPF needs a new pack     IPI + IBPB  -        IPI + IBPB
-> 
-> A new pack does flush_tlb_all() in set_memory_rox() anyway.
-> bpf_mt() can migrate when nft_compat calls it, so the diff pins it.
-> 
-> No need for unpriv_cbpf, the 2nd static call and the exports.
-> 
-> There are no numbers in v1 or v2.
-> Pls add max latency on the nohz_full CPU, before and after.
-> 
-> Pls respin with this instead of patches 1-4.
-> 
-> diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-> index 4ced10c..c6ed7f7 100644
-> --- a/arch/x86/kernel/cpu/bugs.c
-> +++ b/arch/x86/kernel/cpu/bugs.c
-> @@ -13,6 +13,7 @@
->  #include <linux/module.h>
->  #include <linux/nospec.h>
->  #include <linux/prctl.h>
-> +#include <linux/sched/isolation.h>
->  #include <linux/sched/smt.h>
->  #include <linux/pgtable.h>
->  #include <linux/bpf.h>
-> @@ -2253,12 +2254,19 @@ static void __init spectre_v2_update_mitigation(void)
->  #ifdef CONFIG_BPF_JIT
->  static void __bpf_arch_ibpb(void *unused)
->  {
-> +	this_cpu_write(bpf_pred_dirty, false);
->  	write_ibpb();
->  }
->  
-> +static bool bpf_cpu_needs_ibpb(int cpu, void *unused)
-> +{
-> +	return housekeeping_cpu(cpu, HK_TYPE_KERNEL_NOISE) ||
-> +	       READ_ONCE(per_cpu(bpf_pred_dirty, cpu));
 
-Since now we are already tracking which CPUs ran cBPF, why not just send
-IPIs to only the CPUs that set bpf_pred_dirty?
 
-> +}
-> +
->  void bpf_arch_ibpb(void)
->  {
-> -	on_each_cpu(__bpf_arch_ibpb, NULL, 1);
-> +	on_each_cpu_cond(bpf_cpu_needs_ibpb, __bpf_arch_ibpb, NULL, 1);
->  }
->  
->  static bool __init cpu_wants_ibpb_bpf(void)
-> diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-> index 85bae9e..c8d0bc0 100644
-> --- a/arch/x86/net/bpf_jit_comp.c
-> +++ b/arch/x86/net/bpf_jit_comp.c
-> @@ -13,6 +13,7 @@
->  #include <linux/bpf_unwind.h>
->  #include <linux/bpf_verifier.h>
->  #include <linux/memory.h>
-> +#include <linux/sched/isolation.h>
->  #include <linux/sort.h>
->  #include <linux/extable.h>
->  #include <asm/extable.h>
-> @@ -4403,6 +4404,13 @@ emit_jmp:
->  			    !ns_capable_noaudit(&init_user_ns, CAP_SYS_ADMIN)) {
->  				if (emit_spectre_bhb_barrier(&prog, ip, bpf_prog))
->  					return -EINVAL;
-> +				if (static_branch_unlikely(&bpf_pred_flush_enabled) &&
-> +				    housekeeping_enabled(HK_TYPE_KERNEL_NOISE)) {
+On 15/12/2026 10:53, Paolo Abeni wrote:
+> On 12/10/26 20:27, Björn Töpel wrote:
+>> An XDP program that frees frags of a multi-buffer packet, with
+>> bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), and then drops the
+>> packet or passes it without frags, makes mlx5 drain one page reference
+>> too many. This is a sibling of the bug that Dragos fixed for transmit,
+>> redirect and pass with frags left, in
+>>
+>>    commit db25c42c2e1f ("net/mlx5e: RX, Fix XDP multi-buf frag 
+>> counting for striding RQ")
+>>    commit a6413e6f6c9d ("net/mlx5e: RX, Fix XDP multi-buf frag 
+>> counting for legacy RQ")
+>>
+>> Patch 1 fixes the remaining cases for the striding RQ, patch 2 for the
+>> legacy RQ.
+>>
+>> On the legacy RQ the warning comes from NAPI, once per packet. On a
+>> host with a serial console, a burst of them stalled RCU into a panic.
+>>
+>> Both were reproduced and tested on ConnectX-7, at MTU 5000, with a
+>> program per case, on both RQ types.
+> Since both patches here address issues present since day 1, are entirely
+> sashiko driven, do not look critical, we are very late in the cycle, I'll
+> move this one to net-next.
+> 
+> /P
 
-This(and other) housekeeping conditions can then go away. If a CPU
-(isolated or not) ran a cBPF program, it gets an IBPB, otherwise not?
+Sure np.
 
-This should help fix the other regression report (without nohz_full):
-
-https://lore.kernel.org/all/202608191340.98574fe2-lkp@intel.com/
-
-> +					/* mov byte ptr gs:[bpf_pred_dirty], 1 */
-> +					EMIT4_off32(0x65, 0xC6, 0x04, 0x25,
-> +						    (u32)(unsigned long)&bpf_pred_dirty);
-> +					EMIT1(1);
-> +				}
+For the series:
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
