@@ -1,121 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339571;
-	b=OJ8iYjYyWc8R/AjPq1V6QC5tqL32XNyzR+zTTtM6+j6dcfh3AmAYibFkAFbbrjyQ1fKP
-	 Jy4MVhZGO08rMiQWpG0P4rmzDQvBGSqYKTeolZNNwjGarg0DWUL1NGt/gCOmqNVwhfNBX
-	 u6AN86bHO4TOJy5Jm1+FINsn3TXtQhO5ZOa1U/Di8EZoWH4CZb/cm1Pb6o0kKjXpzFP/u
-	 DRRHhIBB8T/Tdwa675n4N3BqSveuLJh6RGrYHvMx/FNGbQAcT7K5oWw8MVNDVYyFPQ8Ml
-	 naygNPDk0RMe1hj43xJk1WO0+O5KTNIdwERtVJo5rTF7lNjmK8ddAw9X6FhxeFE6S6g==
+	t=1797340191;
+	b=lbsEQyX10gSfrULiR3oJg/uXf1zMolISgjVAFC/auW1tfESCU2kUuTArXut4wFh7niCa
+	 sdyIPnCjYAv1yjCB6jf2y2Jm1araNV9a6+gTxCINVQF70w06OawXgv2KzBfIsOKQpIZi+
+	 NBGMpV6XVMi47nRo3jzzvWL5HvVsRITMChWcTjoMpiqqCWAq9HC7pGwj9ZVWmWkgnqp6L
+	 Axaktl3QFygHoNnq8zC6M82wlY9IusrDnFNpM9+cH7tdXGl1DgLRU0p+Zo0d9FIulAEA0
+	 VF8gd2KxwYpCg5bCWJVq5QBinCJbZhryEcE87d7q8PRxT8pFEBA9fbqPd1yB2v3l4bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340191;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=EA10dqMZj7UjDseebR/NmDQu8K0lYZYpC+cEU9MV2cw=;
-	b=jWH6JbOUGV1FXVXNyhmO3x7zuu2W7DLb+2ZNwyRgD4gbLE+l1o+OMD/BKGrHgu753BKJ
-	 FUBelua+7l9w9aGKAdme1j2fRv241H9SdQR6RI81oFmgUkauQV1V8Q2X5Nzs718fRJPSC
-	 uqY+d0yw7o9Ab1ik+0MNu1QGQSHtJ7seZOHfcj+D94F+inwnEiwdI9vfpip/yVzheM8jS
-	 AEfS6gqV2glTCO8c1/ZEkevtLWU7B6NiHoKtwn2ARgSpQ1aEWEKvuQgDUUVJyVNURIsSt
-	 Qgspq9B/d8q0sjnNtnKnOxJ0yGGhtHkVvUodJQvrcqFdStCeZPw8lxNcUd6o25/dHcQ==
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=DWcFw4bVSezS69ZYxK9jjYuNq8b52y6G2bB94RWv9OA=;
+	b=1Ft+a0uA2yyo/0Ek7jOWeWchXhmeSWehqCctn5HvJqj3aNcA4gDVdsbimBgBIdqMLHGZ
+	 qxT1RxHDn3UQUuBxZs7fiDtu1jfouFVf/ixXogiX7Lm2w/F8vgzrkWn2s396nVhKSFcqr
+	 f4lQa1XsRITbv3V5vKOlfQ7NSPS/bMiWj9ekaiiTESUMQyfeqGbq1GQ4hjne4/WVh7Skk
+	 gBrQaZf1Hizjk0SxZZOHybndNAnx8yHdiLAUq0TQtYEdhSB+7SzIUtAf70zQCePe3y975
+	 MnKX1Wd91PEsJHS8dOuOogR1OvsKNaJnMZxozXApRkB9/NdjWWr4l76US6gm/2h+aWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=P7tiPOpR;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9gAJwT7l;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=WgGv9tht;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C6c4AaDK;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=mYfYfxJS;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0EUpUJrZ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lXXk0ipp;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="3Kjby7l/";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C949606A321;
-	Tue, 15 Dec 2026 12:59:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C949606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A40606A31D;
+	Tue, 15 Dec 2026 13:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A40606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=P7tiPOpR;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9gAJwT7l;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=WgGv9tht;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C6c4AaDK
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=mYfYfxJS;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0EUpUJrZ;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=lXXk0ipp;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=3Kjby7l/
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id DF045226C3;
-	Tue, 15 Dec 2026 12:59:26 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 6EDDF1F7A9;
+	Tue, 15 Dec 2026 13:09:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797339568; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797340188; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EA10dqMZj7UjDseebR/NmDQu8K0lYZYpC+cEU9MV2cw=;
-	b=P7tiPOpRmoTP/SifmmLMDvBp6zTHOy5O04NLw7NL1UwG2ZuaH4ynxp8KYlY7NReGZyF7h5
-	gufuOcNlHMCbzgCPazSk84NlT4D/MDE1J9W/6OOda7gZm5tKY0SyWCLli4aKVt8xXex7cQ
-	96SkSET0qXDgSgF+9dx/5LBuClFpbr8=
+	bh=DWcFw4bVSezS69ZYxK9jjYuNq8b52y6G2bB94RWv9OA=;
+	b=mYfYfxJSsasclPNBaPBnI02mlFmbCXRzRCJuRprC9g9jrxI1oMnOQ92NFtCxnq0vUw+hTV
+	5sbUogWeihneijNArcyxhRTqkcAVeyiUdxXWbpnOydS73hScpwKYw+ommUS9XURvmq1FPa
+	Ul4neE84TXzxinP6pCAU9ilwjtVQjRk=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797339568;
+	s=susede2_ed25519; t=1797340188;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EA10dqMZj7UjDseebR/NmDQu8K0lYZYpC+cEU9MV2cw=;
-	b=9gAJwT7lD9tqG9Cw2zQnJI8iTgsgQpfl4yH2QN3XPKCyndihYgBhoGSJqupwpUEkkFnHlJ
-	zIzrZRKQ3M/RH+AA==
-Authentication-Results: smtp-out1.suse.de;
+	bh=DWcFw4bVSezS69ZYxK9jjYuNq8b52y6G2bB94RWv9OA=;
+	b=0EUpUJrZAhbaW6o4L1B03Mth1aFtkKUuiH3a6YvKvhx4ZpIwnhM6KYKGLz68JEhpQhKWl5
+	QJ/qgaM/qx92YRCA==
+Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797339566; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797340187; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EA10dqMZj7UjDseebR/NmDQu8K0lYZYpC+cEU9MV2cw=;
-	b=WgGv9thtNkIF5kq4U0OBkvWv4n5bgd+31SJMOgOJRNobyQ5ZQ/fCKzMsGWuHgYndZOUPDU
-	EU9AKtHyDeV29ZrEQi1ujim2Gr6TyMFEmWitZ2JP5i6noPBSYJRV9rj4PToZ9jBK3c+mGh
-	3KfNez2a6D9mLny/J5TU8ds995eFF0U=
+	bh=DWcFw4bVSezS69ZYxK9jjYuNq8b52y6G2bB94RWv9OA=;
+	b=lXXk0ippX16x2oMY13cfobKTk/nkrVj2Y3BBqPI/wcipoRpdefu2X1uWFHKgwa2PPjvnEZ
+	QqXbLkQH69FhEeYn2G3VtrioxDrK4sVXNQKYBah0bM7qnSyTFrsnaRHvJKouvz2A5iq8up
+	7CyD0xmbmqYXKajXVd5IkmEt9bkKuDk=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797339566;
+	s=susede2_ed25519; t=1797340187;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=EA10dqMZj7UjDseebR/NmDQu8K0lYZYpC+cEU9MV2cw=;
-	b=C6c4AaDKUX/eEsBJoAKyRt52obWxqEvJnb4S97xQ/uKlJ5fKBqfyVBLFKIycnTAQL8iOL5
-	86MYD3f5FmtsjtBQ==
+	bh=DWcFw4bVSezS69ZYxK9jjYuNq8b52y6G2bB94RWv9OA=;
+	b=3Kjby7l/ccG6a5n9rMfJIQ2F8WTmbIDVKwoa4MkaQuaj0/Ly+nbpiMSLAu353yxShuGHzQ
+	I9GrOSfI/N2e3jDA==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7D6701344F;
-	Tue, 15 Dec 2026 12:59:26 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 525CA1344F;
+	Tue, 15 Dec 2026 13:09:47 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 9UEkHK45IWu9fwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 12:59:26 +0000
+	id NqB4ERs8IWsdDAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 13:09:47 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 2788211E9BA; Tue, 15 Dec 2026 13:59:26 +0100 (CET)
-Date: Tue, 15 Dec 2026 13:59:26 +0100
+	id EDB9D11E9C1; Tue, 15 Dec 2026 14:09:46 +0100 (CET)
+Date: Tue, 15 Dec 2026 14:09:46 +0100
 From: Jan Kara <jack@suse.cz>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: Jan Kara <jack@suse.cz>, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, viro@zeniv.linux.org.uk, brauner@kernel.org, mcgrof@kernel.org, 
-	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
-	atomlin@atomlin.com, akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com, 
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com, 
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com, 
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org, pbrobinson@gmail.com, 
-	zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org, pmatilai@redhat.com, 
-	jannh@google.com, dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com, 
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com, 
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 03/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <h7cter6pymlmpszhs7rebw3diq4jgzok7bzsatlisf6ilx7cyf@ci5gb4kwsreb>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <lf2zt2bdibk7dno5vapw55vxk6scvftwcwgcftdrorajgom6cx@hh4xjowhs2ak>
- <2b733f25-f6f2-4b21-8925-6a26c98c4285@huaweicloud.com>
+To: Josef Bacik <josef@bacik.io>
+Cc: Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Mykyta Yatsenko <yatsenko@meta.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Christoph Hellwig <hch@infradead.org>, Matthew Wilcox <willy@infradead.org>, 
+	"Darrick J. Wong" <djwong@kernel.org>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Shuah Khan <shuah@kernel.org>, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next 1/2] bpf: add bpf_file_readahead()
+Message-ID: <zx3uex3w7lguz5chrawvrm6lnffi6ozi3ctu67uevjz5eloswn@rxuxtc5xhw4t>
+References: <20261210-b4-bpf-file-readahead-v1-0-16e5cdd35dfd@bacik.io>
+ <20261210-b4-bpf-file-readahead-v1-1-16e5cdd35dfd@bacik.io>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -127,122 +121,313 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2b733f25-f6f2-4b21-8925-6a26c98c4285@huaweicloud.com>
-X-Spam-Flag: NO
-X-Spam-Score: -11.30
-X-Spamd-Result: default: False [-11.30 / 50.00];
+In-Reply-To: <20261210-b4-bpf-file-readahead-v1-1-16e5cdd35dfd@bacik.io>
+X-Spamd-Result: default: False [-12.80 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	MID_RHS_NOT_FQDN(0.50)[];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_LAST(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[48];
-	MIME_TRACE(0.00)[0:+];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_CC(0.00)[suse.cz,lwn.net,linuxfoundation.org,infradead.org,zeniv.linux.org.uk,kernel.org,suse.com,google.com,atomlin.com,linux-foundation.org,paul-moore.com,namei.org,hallyn.com,gmail.com,foss.st.com,vger.kernel.org,linux.ibm.com,oracle.com,in.waw.pl,lst.de,srcf.ucam.org,redhat.com,poettering.net,weissschuh.net,huawei.com];
-	R_RATELIMIT(0.00)[to_ip_from(RLx8k8c1p6asz84zyd41ruo7k9)];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
 	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[huawei.com:email,suse.com:email,imap1.dmz-prg2.suse.org:helo]
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[24];
+	RCVD_COUNT_THREE(0.00)[3];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[kernel.org,iogearbox.net,gmail.com,linux.dev,etsalapatis.com,meta.com,infradead.org,suse.cz,vger.kernel.org];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,imap1.dmz-prg2.suse.org:helo,plumgrid.com:url,bacik.io:email,suse.com:email]
+X-Spam-Score: -12.80
+X-Spam-Flag: NO
 X-Spam-Level: 
 
-On Thu 10-12-26 22:03:50, Roberto Sassu wrote:
-> On 12/10/2026 6:01 PM, Jan Kara wrote:
-> > On Mon 07-12-26 15:53:05, Roberto Sassu wrote:
-> > > From: Roberto Sassu <roberto.sassu@huawei.com>
-> > > 
-> > > Introduce the Integrity Digest Cache, a component that extracts a set of
-> > > reference digests from a file called digest list, and allows its users
-> > > (e.g. security modules) to query a digest among those reference digests for
-> > > a given inode. The Integrity Digest Cache then determines which digest list
-> > > to use depending on the default path plus the last component stored in the
-> > > trusted.digest_cache.list xattr of that inode (optional).
-> > > 
-> > > Introduce the digest_cache structure, to store in a subsequent patch a set
-> > > of hash tables (one per algorithm and digest type) containing the reference
-> > > digests. For now, store the full path of the digest list the digests were
-> > > extracted from, a reference count, a serial number, a sequence number for
-> > > invalidation on global changes, and an RCU head to free the digest cache
-> > > after a grace period, for the lookups by serial under RCU.
-> > > 
-> > > Introduce the digest_cache_mark structure, to reference the digest_cache
-> > > structures from the inodes, by leveraging the inode marks of fsnotify. The
-> > > dig_owner pointer is set if the inode is the one reference digests are
-> > > extracted from. The dig_mutex mutex protects its check and assignment.
-> > > 
-> > > Introduce a new fsnotify group for the Integrity Digest Cache-specific
-> > > inode marks, and allocate it at module init. Register the fsnotify group
-> > > operations, and set digest_cache_free_mark() as implementation of the
-> > > free_mark method, to release the digest_cache reference when an inode is
-> > > evicted, unlinked or the filesystem is unmounted. Define the mark mask in a
-> > > subsequent patch.
-> > > 
-> > > Introduce digest_cache_get_mark() to get a digest_cache_mark structure for
-> > > a given inode, and allocate it if the alloc parameter is true (the mark
-> > > does not pin the inode). Since there is a window between checking the mark
-> > > and adding it, handle the -EEXIST error when adding own mark by giving up
-> > > on it and by fetching the existing mark. Introduce also
-> > > digest_cache_put_mark() to release the returned reference.
-> > > 
-> > > Allocate the digest_cache_mark structures from a dedicated kmem cache,
-> > > created at module init, so that their size is not rounded up to the next
-> > > kmalloc size, since there can be many of them (up to one per inode).
-> > > 
-> > > Finally, introduce the digest_cache_ref/unref() helpers for increasing
-> > > and decreasing the digest_cache reference count, and
-> > > digest_cache_put/free() to release a reference and free the digest cache if
-> > > the released reference is the last. Export digest_cache_put() to the public
-> > > Debug API.
-> > > 
-> > > digest_cache_ref/unref() and digest_cache_put() are wrappers of the same
-> > > functions with underscore prepended, passing the additional information
-> > > about the caller and line, to diagnose reference count imbalances.
-> > > Introduce also the digest_cache_ref_not_zero() variant, to grab a digest
-> > > cache reference if it is not going to be freed.
-> > > 
-> > > Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
-> > 
-> > AFAICS this just uses fsnotify subsystem as way to attach some arbitrary
-> > information you need to the inode. That looks like a hack. Why don't you
-> > just have some hash table indexed say by the inode pointer where you store
-> > these digest_cache structures? And you'd just need to get some notification
-> > about inode being freed so that you can release your entry in the digest
-> > cache but that's something that should be quite easy to arrange for...
+On Fri 11-12-26 11:19:11, Josef Bacik wrote:
+> If a sleepable program reads a file with bpf_dynptr_from_file(), it waits
+> for the file system under rcu_read_lock_trace().  Until the read is done,
+> no sleepable program gets freed and nobody can detach a kprobe.  That's
+> forever if the file is on FUSE and the server doesn't answer.
 > 
-> Inode eviction is not the only event the Integrity Digest Cache needs to be
-> notified about. Any change to a digest list, to a digest list directory, or
-> to the label (trusted.digest_cache.list xattr) of the file being verified
-> needs to be taken into account, to invalidate the query results cached for
-> the users of the Integrity Digest Cache (e.g. IMA). fsnotify seems to fit
-> well for this purpose.
+> A program that creates the dynptr under bpf_rcu_read_lock() only reads
+> what's in the page cache, so it never waits.  But then there's no way to
+> get the rest of the file into the page cache.
+> 
+> Add bpf_file_readahead(), which has a worker call vfs_fadvise() with
+> POSIX_FADV_WILLNEED, so that the program can try again later.  The worker
+> uses the credentials of the file's opener, and charges the cgroups of the
+> task that the program runs in.
+> 
+> The worker may wait for the file system for a long time too, so there are
+> only 32 work items, and one super block can't have more than 8 of them.
+> If there's none left, bpf_file_readahead() returns -EBUSY.
+> 
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-Yes, sorry. On my first read I've missed the events you watch for and react
-to. Indeed the usecase in principle seems quite similar to e.g. NFSD
-filecache so using fsnotify for that is a sensible choice. Now I don't
-judge whether parsing and caching the content in the kernel Eric is
-objecting to is a sensible choice, that's a separate question, but if the
-cache design is deemed sane, then I agree implementation through fsnotify
-is OK.
+I didn't really review the sanity of the BPF parts of this patch but I'm
+fine with exposing the functionality through BPF so feel free to add:
 
-> Also, from a quick search, it seems that embedding private data in the mark
-> is what audit does, as an in-kernel user of fsnotify.
+Acked-by: Jan Kara <jack@suse.cz>
 
-Yep, private data in fsnotify mark is not a problem as such. I was only
-reacting to the lack of fsnotify event processing but that happens later in
-the series.
+I'd only note that e.g. because you allow only one pending BPF readahead
+per inode, then if you have more programs that try to use this
+functionality, they can easily step on one another's toes. I'll leave it
+upto BPF folks to judge whether that's expected in BPF land or not.
+
 
 								Honza
+
+> ---
+>  kernel/bpf/helpers.c | 190 +++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 190 insertions(+)
+> 
+> diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+> index af452e82949382..5bb80a3ff82881 100644
+> --- a/kernel/bpf/helpers.c
+> +++ b/kernel/bpf/helpers.c
+> @@ -1,6 +1,7 @@
+>  // SPDX-License-Identifier: GPL-2.0-only
+>  /* Copyright (c) 2011-2014 PLUMgrid, http://plumgrid.com
+>   */
+> +#include <linux/backing-dev.h>
+>  #include <linux/bpf.h>
+>  #include <linux/bpf_unwind.h>
+>  #include <linux/btf.h>
+> @@ -15,8 +16,10 @@
+>  #include <linux/uidgid.h>
+>  #include <linux/filter.h>
+>  #include <net/xdp.h>
+> +#include <linux/cred.h>
+>  #include <linux/ctype.h>
+>  #include <linux/jiffies.h>
+> +#include <linux/kthread.h>
+>  #include <linux/pid_namespace.h>
+>  #include <linux/poison.h>
+>  #include <linux/proc_ns.h>
+> @@ -31,9 +34,14 @@
+>  #include <linux/task_work.h>
+>  #include <linux/irq_work.h>
+>  #include <linux/buildid.h>
+> +#include <linux/fadvise.h>
+> +#include <linux/file.h>
+>  #include <linux/mm.h>
+>  #include <linux/mman.h>
+>  #include <linux/limits.h>
+> +#include <linux/memcontrol.h>
+> +#include <linux/sched/mm.h>
+> +#include <linux/sizes.h>
+>  
+>  #include "../../lib/kstrtox.h"
+>  
+> @@ -5182,6 +5190,172 @@ __bpf_kfunc int bpf_dynptr_file_discard(struct bpf_dynptr *dynptr)
+>  	return 0;
+>  }
+>  
+> +/*
+> + * Read-ahead for bpf_file_readahead(). A worker can wait for a long time, for
+> + * a lock of the file system or a FUSE server, so the work items are few and
+> + * have a queue of their own. An inode takes one at a time and a superblock 8 of
+> + * the 32.
+> + */
+> +#define BPF_FILE_RA_NR		32
+> +#define BPF_FILE_RA_PER_SB	8
+> +#define BPF_FILE_RA_MAX_LEN	SZ_64M
+> +
+> +struct bpf_file_ra {
+> +	struct work_struct work;
+> +	/*
+> +	 * Whose work item this is, under bpf_file_ra_lock, NULL if it is free.
+> +	 * The worker's last fput can free them: compare, do not dereference.
+> +	 */
+> +	struct inode *inode;
+> +	struct super_block *sb;
+> +	/* Written before the work is queued, for the worker. */
+> +	struct file *file;
+> +	struct mem_cgroup *memcg;
+> +	struct cgroup_subsys_state *blkcg_css;
+> +	loff_t offset;
+> +	loff_t len;
+> +};
+> +
+> +static struct bpf_file_ra bpf_file_ra_tab[BPF_FILE_RA_NR];
+> +static DEFINE_SPINLOCK(bpf_file_ra_lock);
+> +static struct workqueue_struct *bpf_file_ra_wq;
+> +
+> +static void bpf_file_ra_work(struct work_struct *work)
+> +{
+> +	struct bpf_file_ra *ra = container_of(work, struct bpf_file_ra, work);
+> +	struct cgroup_subsys_state *blkcg_css = ra->blkcg_css;
+> +	struct mem_cgroup *memcg = ra->memcg, *old_memcg;
+> +	loff_t off = round_down(ra->offset, PAGE_SIZE);
+> +	struct file *file = ra->file;
+> +	const struct cred *old_cred;
+> +	loff_t end, step, len;
+> +
+> +	/* vfs_fadvise() reads the larger of ra_pages and the device's I/O size at most. */
+> +	step = (loff_t)max_t(unsigned long, file->f_ra.ra_pages,
+> +			     inode_to_bdi(file->f_mapping->host)->io_pages) << PAGE_SHIFT;
+> +	end = min(ra->offset + ra->len, i_size_read(file_inode(file)));
+> +	if (!step)
+> +		end = off;
+> +
+> +	/*
+> +	 * A FUSE server is sent the ids of whoever asks, so ask as the file's
+> +	 * opener. Charge the pages and the I/O to the cgroups of the task that
+> +	 * the program ran in.
+> +	 */
+> +	old_cred = override_creds(file->f_cred);
+> +	old_memcg = set_active_memcg(memcg);
+> +	if (blkcg_css)
+> +		kthread_associate_blkcg(blkcg_css);
+> +	while (off < end) {
+> +		len = min(end - off, step);
+> +		if (vfs_fadvise(file, off, len, POSIX_FADV_WILLNEED))
+> +			break;
+> +		off += len;
+> +		cond_resched();
+> +	}
+> +	if (blkcg_css)
+> +		kthread_associate_blkcg(NULL);
+> +	set_active_memcg(old_memcg);
+> +	revert_creds(old_cred);
+> +
+> +	/*
+> +	 * A last reference's ->release() can wait for a server. fput() would
+> +	 * leave that to the one work item that runs all of the host's delayed
+> +	 * fputs. Here it stays in the table: this thread holds no lock and
+> +	 * nothing flushes its queue. What ->release() puts in turn still goes there.
+> +	 */
+> +	__fput_sync(file);
+> +	mem_cgroup_put(memcg);
+> +	if (blkcg_css)
+> +		css_put(blkcg_css);
+> +
+> +	spin_lock(&bpf_file_ra_lock);
+> +	ra->inode = NULL;
+> +	spin_unlock(&bpf_file_ra_lock);
+> +}
+> +
+> +/**
+> + * bpf_file_readahead() - Start read-ahead of a part of a file without waiting
+> + * @file: a regular file, the one whose mapping holds its pages
+> + * @offset: where in the file the part starts
+> + * @len: its length in bytes; only the first 64 MiB are read
+> + *
+> + * Has a worker ask for read-ahead the way posix_fadvise(POSIX_FADV_WILLNEED)
+> + * does, and returns without waiting. A later read of a file dynptr that looks
+> + * in the page cache alone can then find the pages. The worker holds a
+> + * reference to @file until it has asked. The pages and the I/O are charged to
+> + * the cgroups of the task that the program runs in, which for a bpf_wq
+> + * callback are the root's.
+> + *
+> + * A vm_file is such a file. A file that was opened by name on a file system
+> + * that keeps its pages in another file is not. Of those only an overlayfs file
+> + * is refused. An erofs file that shares its pages, or a FUSE passthrough file,
+> + * is accepted and its reads go on failing. A read-ahead that fails leaves
+> + * pages that a later call does not read again. So a program should not call
+> + * this for the same pages without end.
+> + *
+> + * Return: 0 if the read-ahead is queued, which does not promise the pages,
+> + * -EALREADY if one for this inode is not done yet and this one is dropped,
+> + * -EBUSY if the work items or the superblock's share of them are in use,
+> + * -EBADF if @file is not open for reading, -EINVAL if it is not a regular file
+> + * or is an overlayfs file, @len is 0 or @offset + @len overflows, -ENOMEM if
+> + * there is no workqueue.
+> + */
+> +__bpf_kfunc int bpf_file_readahead(struct file *file, u64 offset, u64 len)
+> +{
+> +	struct inode *inode = file_inode(file);
+> +	struct bpf_file_ra *ra = NULL;
+> +	int i, ret = 0, sb_cnt = 0;
+> +
+> +	/* An lsm.s/file_open program runs before ->open(), and the worker needs an open file. */
+> +	if (!(file->f_mode & FMODE_OPENED) || !(file->f_mode & FMODE_READ))
+> +		return -EBADF;
+> +	/* overlayfs passes the advice on to a file that the reader of @file does not look in. */
+> +	if (!S_ISREG(inode->i_mode) || (file->f_path.dentry->d_flags & DCACHE_OP_REAL))
+> +		return -EINVAL;
+> +	if (!len || offset > LLONG_MAX || len > LLONG_MAX - offset)
+> +		return -EINVAL;
+> +	if (!bpf_file_ra_wq)
+> +		return -ENOMEM;
+> +	len = min_t(u64, len, BPF_FILE_RA_MAX_LEN);
+> +
+> +	spin_lock(&bpf_file_ra_lock);
+> +	for (i = 0; i < BPF_FILE_RA_NR; i++) {
+> +		struct bpf_file_ra *cur = &bpf_file_ra_tab[i];
+> +
+> +		if (!cur->inode) {
+> +			ra = ra ?: cur;
+> +			continue;
+> +		}
+> +		if (cur->inode == inode) {
+> +			ret = -EALREADY;
+> +			break;
+> +		}
+> +		if (cur->sb == inode->i_sb)
+> +			sb_cnt++;
+> +	}
+> +	if (!ret && (!ra || sb_cnt >= BPF_FILE_RA_PER_SB))
+> +		ret = -EBUSY;
+> +	if (!ret) {
+> +		ra->inode = inode;
+> +		ra->sb = inode->i_sb;
+> +	}
+> +	spin_unlock(&bpf_file_ra_lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The worker isn't queued yet, so it can't read these. */
+> +	ra->file = get_file(file);
+> +	ra->offset = offset;
+> +	ra->len = len;
+> +	ra->memcg = get_mem_cgroup_from_mm(current->mm);
+> +#ifdef CONFIG_BLK_CGROUP
+> +	ra->blkcg_css = task_get_css(current, io_cgrp_id);
+> +#endif
+> +	queue_work(bpf_file_ra_wq, &ra->work);
+> +	return 0;
+> +}
+> +
+>  /**
+>   * bpf_timer_cancel_async - try to deactivate a timer
+>   * @timer:	bpf_timer to stop
+> @@ -5471,6 +5645,7 @@ BTF_ID_FLAGS(func, bpf_call_rcu, KF_IMPLICIT_ARGS)
+>  BTF_ID_FLAGS(func, bpf_call_rcu_tasks_trace, KF_IMPLICIT_ARGS)
+>  BTF_ID_FLAGS(func, bpf_dynptr_from_file)
+>  BTF_ID_FLAGS(func, bpf_dynptr_file_discard, KF_RELEASE)
+> +BTF_ID_FLAGS(func, bpf_file_readahead, KF_SLEEPABLE | KF_PERFMON)
+>  BTF_ID_FLAGS(func, bpf_timer_cancel_async)
+>  BTF_ID_FLAGS(func, bpf_task_real_parent, KF_RCU | KF_RCU_PROTECTED | KF_RET_NULL)
+>  BTF_KFUNCS_END(common_btf_ids)
+> @@ -5480,6 +5655,21 @@ static const struct btf_kfunc_id_set common_kfunc_set = {
+>  	.set   = &common_btf_ids,
+>  };
+>  
+> +static int __init bpf_file_ra_init(void)
+> +{
+> +	int i;
+> +
+> +	for (i = 0; i < BPF_FILE_RA_NR; i++)
+> +		INIT_WORK(&bpf_file_ra_tab[i].work, bpf_file_ra_work);
+> +	bpf_file_ra_wq = alloc_workqueue("bpf_file_ra", WQ_UNBOUND, BPF_FILE_RA_NR);
+> +	if (!bpf_file_ra_wq)
+> +		return -ENOMEM;
+> +	/* A worker that waits must not keep a NUMA node's other items from running. */
+> +	workqueue_set_min_active(bpf_file_ra_wq, BPF_FILE_RA_NR);
+> +	return 0;
+> +}
+> +late_initcall(bpf_file_ra_init);
+> +
+>  static int __init kfunc_init(void)
+>  {
+>  	int ret;
+> 
 -- 
 Jan Kara <jack@suse.com>
 SUSE Labs, CR
