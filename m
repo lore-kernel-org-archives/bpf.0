@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349954;
-	b=D+PW1hTu3bm683aJSgxWFlXZMvoQaFf0pXW/h4enf/cwm7Xdb8UJ0oj0QgvUO/NoQAVg
-	 hSeHueKiYqe/bJUqjEQuXJ0O6gNj5oybewjRF/1n1OehgvYDpQb/O5Gl3QbHEwOJaHTId
-	 oG/Ac/CzMIFxLeErcbmTuQAz310c9ev14OnECGimW7BLaP1wSi5Be4b3VEuNQLxP07QAC
-	 WexQbSiwbW2UQOW3xGNn2I58j+r74gXoATh3uPpjkbnrDJpAfoxMjiM6jjlqOsJhlk8Ot
-	 kJ3Yb8Aj5A27PDZR1rFcf0WR4bGmm7k7/wHQUgw5daaPcaWj/nm6YmSsyIlJfmtVOnQ==
+	t=1797349956;
+	b=sXeovIl3blgvQ3VCKBbEl6nCBZS2HgNwhCe8kAIOTjYYFq5483JfxX2f4KuXn4lGDIgI
+	 baF9ih6x7GxY1jgxLJ4PWKMTY7bW8QVFfLv6WfIkiagYdpVR5T5tpl1s+nvegbvQn6Cqr
+	 5Ld3ZbTq/PTEH/ScfrpeR1BFNgI/tsYGrxF2XyKsE0ELIVQerH2Qe6cCZF24C1WufCdbx
+	 CKxjLPLGtaTR5blyhXbYFfxinQGGBbQLhykc9UEIPUtElV9hHfKMWt8fGxbv9vuU3XBP8
+	 mKeiAq6KFVb/Q4M+ZaHCD4P8lW2NJ1wxPOCH/m+nPu7y8WdP0qleCvMJcv2ypBqVAGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349956;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=m0xIYthAlxXIeUonm/FRoUmdgZlhcW//AiiIdrgCvhM=;
-	b=s/xpcgE9/CNrpYCXm5Y1d+/5e6P7ZnsdqyLMnmc02lprzYj1uXRaNG41lNdQ4MvHz4H2
-	 l+w/4FmcRcP2uDEoiSP2rEX8P2yupEn/7XwU2A75tEhDWsoG5VEq51iUamXBm9KqMziPv
-	 YXKJoMPpl5Ry18CL9WJJ7boBriw+CQpfdw8R78fVco028gcneqO82Ut71bJhDIME2V+0I
-	 nxUfF1iMoUNv1Bqk6vpoGNTCdyBrEdnSVpQSCa9SfFIlbNuxLelYbrtcvhY27DZyjPCmk
-	 9Ymjr2d7yWjs5ztvml3yQKot8Iwwt9btxO6+/tpuIl2VFf3oq2kyrv6XFqFdiTFpJqA==
+	bh=Tw/WzGSM0JepjM4HpgDAMcuMT1TSQgEQfRXaONaEsNE=;
+	b=FPxYherGhmZ/iizYeYGPonIViNyhoNXRAuB1Ygb9nFmcmAbs1aN2c5adfBVSR2Ru5Mpm
+	 mLQrc5SleLe07jgvWF4pZDD+2iAegYfFEvyRGmrs0j3a4lnb3MYsG89wwNGW2QTiJTErJ
+	 IdfnXyBSGcblVsa7R+K4TwVBTtCarCIhARN+ssYOMO9c8wKMXHCXvbX7jk3zRnJcqNl2p
+	 WoT4rMKTkfFYD2EIDyo9GbHvPQ1xf2Sc6JY+afwagWAdYek2o2qsEV0sIK+q2FOO6b3dW
+	 OE9LH6N7V9V57RBymQXtmiV8ekrh0JAgFy71xIhniDVYUHusbbeMJcR/BydIf9UNJ5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k8o6hyh5;
-	arc=none smtp.remote-ip=74.125.230.198
-Received: from mail-qk2-f6.google.com (mail-qk2-f6.google.com [74.125.230.198])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBYCm6oF;
+	arc=none smtp.remote-ip=74.125.230.193
+Received: from mail-qk2-f1.google.com (mail-qk2-f1.google.com [74.125.230.193])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B196606A31F
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 15:52:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B196606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38D3606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 15:52:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E38D3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k8o6hyh5
-Received: by mail-qk2-f6.google.com with SMTP id d75a77b69052e-55eda923c3aso5909441cf.0
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 07:52:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBYCm6oF
+Received: by mail-qk2-f1.google.com with SMTP id d75a77b69052e-55e6e1f4d95so4261021cf.0
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 07:52:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797349953; x=1797954753; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797349955; x=1797954755; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=m0xIYthAlxXIeUonm/FRoUmdgZlhcW//AiiIdrgCvhM=;
-        b=k8o6hyh5B137WZDzK0RFlzy0sF1ZJWrA7MXPYo09AlnIAuRBA9uNW9vhT/bbIMrJF/
-         ClDjjTmqst6taKe7JixhRX+857bMjpVMhGcDfHBh4BfoYmViGshMziitO63EJnr+eVAQ
-         T1bVrgSIxuNFkQemrmljP+z4LgzpCyqQvwXVTr1DkRPaKdkgBwdRrThhBBrzaNz/HGl7
-         GvH5AwJ/vCKK5DobmWFg11gduju67ZmIehtAm+ts+5bVkFQglLWC046kGprs6Lozqsuy
-         GE1m9zzy3NJOYSRyf/NnHDB5h30nuMOsJMEGefYed0Gl0d5KJDPd17aTYgLTtO6gimdC
-         af5A==
+        bh=Tw/WzGSM0JepjM4HpgDAMcuMT1TSQgEQfRXaONaEsNE=;
+        b=SBYCm6oF3o41g/e0gfi+pCK6+9pf8HM+qRqmgRkdxQUTH2lBvcDAr6UqgGuUpGOZlm
+         JJOuLybiG3ftIkifWKNe5sW7saKR9fU/7zDorFnpiKgFqiPhslLkwQ9eUuQi3RpZAQOs
+         aui9UaR8L5c+bmtRqt77lvZOiw7KSmg/VU3u99PekN2lpa7bAJdhoC1NwQhTNHV4XTSQ
+         zGsRIVosktPPrPBLOio3Mr/gbw2bVUEnJ5TJMgOfcv9A56rtHB8sfy3UKvG8If+8vqD3
+         DJ+Z2f/vP5NxxCPOj/kUu5S98ZJ3TYE0myfTOBG0288LatxnvPzn1RkDKlAGcTp7DviR
+         ZeUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349953; x=1797954753;
+        d=1e100.net; s=20260707; t=1797349955; x=1797954755;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m0xIYthAlxXIeUonm/FRoUmdgZlhcW//AiiIdrgCvhM=;
-        b=Eub/9GQst17xHveTX1Ttcl/LKjfGaFzsM7P684OBG9Ddatmp3KI6sEjS4ujKtkhIrX
-         Gw6W5XX18ElxksqiyV/gNQ13T0jygS1F8FsAc6mGAeP9nIS7agU1js3LI7PmvaAqbklh
-         hTBk3CEAL1moI3WVQMunR5osw4FcHONtAi5TNkzTlQPDxwHe1TIeLwWnEc78NAD/wsPh
-         0iGcDw9qrY/03QMhV1Xxq8GmRhBmWjUMkrV0nCmOszZX4fyvMwpPH1tHYTNljwY9rdjU
-         saWlYaydYuIcYGWs6I5UxS/4tm9eNtpsbigF+HyZgJw/atO3PZVJewD+aNrWocABh1r+
-         ZBfA==
-X-Gm-Message-State: AB4q+uEz3HqWJ2CFYC9rDOs7FQoawgz9W4bQP6WDkWh1GkEX9pYJD2N8
-	Ob/wAEPdJgVMHb1wvzRjJK+WHxh8xP8fvaeK/27as/17t27wuh8Uodhi3g1zYKlhLdQ=
-X-Gm-Gg: AZFdTZc9S2AvXJgPJUKgaTnMS8kXfQIWswGK5wg45du2zsZw8Gd7xS7zZkqvO66HHpt
-	aE2qOEu9zvC7yrac0Ic/Vhr2KBxgfqp9JQzyguNsQeanYZ3M6XYPhcPn8mjDNwrBtnbjCAQtsCP
-	hsvxx3Ek0JE+sceZJ+JT/N5HTdx9XRV4qT/0aLuc1Uvgc9rrErNtM8wZsZ2xFDBoqXQ5EdaRELM
-	blBRNelCN67ZpLEXqlJHDiVVk+l6e7gz99sqNA3l6LhQ6fVvd0A50IFXnlUalC9X3kdfmq9v1I4
-	OfHhEB/r896dZqPgwiJN3hkwt4Cgfh26rdvWYmI9E2vZ6TMkWrjjobzekJlH6krYaxvBepcdqHx
-	sdHSObxT3uiAKHXKE0PrfzqlsSgQKDFm9ZB5wiUT3PJxbptbfJAqpz7/4sSv4V5rnuVAYWKcYoV
-	L8xsjQBQv67pztS/wHRe17Urq/9FRJK/kZYNJYmOYC0638K4ZvtYEkyy7kw2xWxmQqsEmXPg/5J
-	21P+kF/tRcEwQcdCSlBeYr+U2w8tve6OWb45IajeweI99eKRvRnV3xbHxblCsWTn03dUKRLMqem
-	4jWxlXm5OciLX0ov4U//0oK3nEJKlEqDITrVF7T1Q5+/lvia1rS51qBmR+PIm2u3Zd2w/ubdpnt
-	zSuUpXuDwQtg/v8C07iSoONQ5ddfxACbko+o=
-X-Received: by 2002:a05:622a:7b87:b0:560:2503:1dd8 with SMTP id d75a77b69052e-5602fe5ada3mr41527261cf.57.1797349953037;
-        Tue, 15 Dec 2026 07:52:33 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:b::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603305e7e0sm14288071cf.1.2026.12.15.07.52.32
+        bh=Tw/WzGSM0JepjM4HpgDAMcuMT1TSQgEQfRXaONaEsNE=;
+        b=y2d44sy8kuEp4NmU6y7BQxP2GgPM/fFCg+Gp90NfAwy4R1OA3EO6pwF6eH3xyiHdOw
+         b3OPUTRMY5HfcmmupCph1bFOCwavJsH3p6va9pCFyNUIcE6MccfG64D2w/DH+IIZo97H
+         RLynAUfUjJJR3qOETLu6YlBjzkoKFrbIpPB6tBsl8PJF9EVra4OTl9aC3hCV64hlQZaa
+         /SXRs2EwBjqxhz4EBzew3Bk6T/PYb36ZlHyP1Nrh26ckiwnFMbcuC+cQzbIcuCvf6oO+
+         cPe4+aGp9hZ6WDYAy3S6D1/8cQzJ9b6g1LYcWZbKfIbnRMlbgKOOKWleLB3R/BNb+uLv
+         L3Kw==
+X-Gm-Message-State: AB4q+uHqyLbsDD5vdi4AxQojl3fbDXmtv+3IAXKns2KZl45pDoZ/puNQ
+	xpfosPdI7sgg87WVGEBeNn06Itb6apP21ann0Q+i6e/CkWng7pTjZy30pmJ1oAP7P5M=
+X-Gm-Gg: AZFdTZdjpyC0Q+JZLBdr66buC5cyz1EJxs9tKl3AyIpmgZEjPs2R4yX2GLJqODB2nOD
+	bDell/XeDiHt0RvOrqsuKbwJ5t3yrKmPt0Yw7T3Td1RiZujLyAiPGNEeZM2O2/uQ09uJ6Da4h7I
+	/wyw/TU1+ZOlfrQotWWBZxBUtIn3yTzbc2sVTbVCBaW4u26Ka6q+BZhQEXWL0WnqlWsnxSwRgY/
+	Cuk+OqGtUoJw2qci6nYJ0FI2ZaJy11lC9PrdeVRhWh1UF1EII0kpBxG4utNHTavOsfXAhpd9GN/
+	taqKAakduQgWgCCTHLvAXFQrZMAEDevqhrNz4zhpVVVMFL6aLvsuUatprtr8d0FCV572eJJIvAR
+	2x393CxMDyR8rlW2Y2+ZYZJzl7U4GBbe977ZRKmiI7d9J10fSeY2Cn64Ypkro534MHTGVBGPeAJ
+	DF4/qXQA9fHmjaYjbdXgAXr0OpfKvv8GU7uIC2aNYeT0X92His9+7eB5Z7fMrc//7sfCWGty2Ki
+	ijX0GOo/zxr/lawBAnsIrLrA6yrNab8C7JK7sF1cUPBjvt6q8mC9o56UsulvzXIFYAbDCHItr8z
+	NGwkqiAvSf3MqND/FJD11Qp5LkX5QGO0NZQKb+WGUbupga1aZP40x0F2SKCfe6qV+vVoky2GUgG
+	uTTgUPYqb/HABi+sQ8m8xYfRfjW8FYVW319vElt+X2u+LqJNnCcIJw1ycxw==
+X-Received: by 2002:ac8:6a15:0:b0:55d:c011:7a7f with SMTP id d75a77b69052e-5602fda3cc2mr36955761cf.22.1797349954653;
+        Tue, 15 Dec 2026 07:52:34 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:21::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603314a10esm14101861cf.10.2026.12.15.07.52.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:52:32 -0800 (PST)
+        Tue, 15 Dec 2026 07:52:34 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -90,9 +90,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	kernel-team@meta.com,
 	Tamir Duberstein <tamird@kernel.org>,
 	Xu Kuohai <xukuohai@huaweicloud.com>
-Subject: [PATCH bpf-next v2 07/10] libbpf: Support overwritable ring buffers in the record API
-Date: Tue, 15 Dec 2026 16:52:15 +0100
-Message-ID: <e67c9314275f1e9fb259d89794d81c802714d187.1797349889.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v2 08/10] libbpf: Split ring setup out of ring_buffer__add()
+Date: Tue, 15 Dec 2026 16:52:16 +0100
+Message-ID: <9c3cdbb763b45939b94b2324527d40a2cf58586a.1797349889.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797349889.git.memxor@gmail.com>
 References: <cover.1797349889.git.memxor@gmail.com>
@@ -105,265 +105,209 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9300; h=from:subject:message-id; bh=5lE+hdhY51dw5QWI6/GIi6A0G0PB4cWDsQmM5/jYnwo=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVsxiflM3mxL49TeHyvs9f6lPOXhK3XXvH3n6Mx+ZktFhXVO nFc7SlkYxLgYZMUUWUr+72MyPlH5O9B2GTfMHFYmkCEMXJwCMBG9yYwMJ4xX2cyd+OtsSmRjONe95s afjf+t1B2vvdv9ryx2b2l6FcP/jFvL38TOuMi1ec6cbuYvrdEOraEF7dMOn3DtVJwSd2orLwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5884; h=from:subject:message-id; bh=VEYca60JCLeXjjw1RsVOVh4VIsnbhGTApPYhtBpYWMY=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVsxiflszK2zOsIZV4rkf6m+F4q3XJBcenxt3jSZrSr/fE9Z /GXrKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZQIYwcHEKwEQEqhgZrjw3X2Z85IaxgZ4tq37Y3M 5jZieOrD2/3Sgo7Oz7SxH8yQz/jFVCJL3fFrd8qw+W+v/KcvuW5Ozcy1p7/irIrDJZdVCUHQA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-In an overwritable ring buffer (BPF_F_RB_OVERWRITE) the kernel doesn't
-wait for the consumer and overwrites the oldest records when the ring
-buffer is full. A record can be overwritten while it is being read, which
-is why such ring buffers can't be consumed through callbacks.
+Move the part of ring_buffer__add() that validates and mmap()s the ring
+buffer map into ringbuf_map_ring(), and store the page size in struct ring
+instead of taking it from the ring_buffer manager. This way a ring can be
+set up and freed without a manager.
 
-Add ring__invalidated(), which returns true if the record last returned by
-ring__next() may have been overwritten. The caller has to copy record data
-first, and use the copy only if ring__invalidated() returns false
-afterwards:
-
-        do {
-                while ((rec = ring__next(r))) {
-                        memcpy(copy, rec->data, rec->len);
-                        if (ring__invalidated(r))
-                                continue;
-                        handle(copy, rec->len);
-                }
-        } while (ring__release(r) > 0);
-
-ring__invalidated() returns false as long as the producer is less than a
-ring buffer size ahead of the record. For regular ring buffers it always
-returns false.
-
-Overwritable ring buffers get their own implementation of ring__next(),
-ringbuf_overwrite_next(), so that the regular path stays unchanged.
-ringbuf_overwrite_next() does the same check for every record header
-before using it, so pos and len of a returned record are valid and only
-record data needs ring__invalidated(). If the check fails, it continues
-from the kernel's overwrite position. There is no retry limit: a producer
-that continuously overwrites records faster than a single header can be
-validated is not expected in practice.
-
-ring__release() now also returns 1 if the producer has lapped the consumer,
-so that the caller calls ring__next() again and continues from the oldest
-record. A gap between the end of one record and rec->pos of the next means
-that records in between were overwritten or discarded.
-
-A 32-bit libbpf needs kernel BTF to find the overwrite position; without
-it, ring__next() and ring__release() fail with EOPNOTSUPP. Its positions
-wrap after 4 GiB of records, so a consumer that falls that far behind the
-producer can get garbage as a record.
+No functional changes intended.
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- tools/lib/bpf/libbpf.h   | 35 ++++++++++++++-
- tools/lib/bpf/libbpf.map |  1 +
- tools/lib/bpf/ringbuf.c  | 96 ++++++++++++++++++++++++++++++++++++++--
- 3 files changed, 126 insertions(+), 6 deletions(-)
+ tools/lib/bpf/ringbuf.c | 92 ++++++++++++++++++++++++-----------------
+ 1 file changed, 55 insertions(+), 37 deletions(-)
 
-diff --git a/tools/lib/bpf/libbpf.h b/tools/lib/bpf/libbpf.h
-index b03ba997723e..b2115d1e16eb 100644
---- a/tools/lib/bpf/libbpf.h
-+++ b/tools/lib/bpf/libbpf.h
-@@ -1692,6 +1692,9 @@ struct ring_rec {
-  * Each call overwrites the previously returned struct ring_rec, so copy the
-  * struct if its fields are needed across calls.
-  *
-+ * In an overwritable ring buffer (BPF_F_RB_OVERWRITE) record data can be
-+ * overwritten at any time; see **ring__invalidated()**.
-+ *
-  * @param r A ringbuffer object.
-  * @return The next record, or NULL if there is nothing to consume or on error
-  * (with errno set; errno is left unchanged when there is nothing to consume).
-@@ -1708,8 +1711,9 @@ LIBBPF_API const struct ring_rec *ring__next(struct ring *r);
-  * in that case, so that the caller can read the record instead of waiting.
-  *
-  * @param r A ringbuffer object.
-- * @return 1 if the next record is already committed, 0 if not, or a negative
-- * error code on failure.
-+ * @return 1 if the next record is already committed (or, in overwrite mode, if
-+ * the producer has lapped the consumer), 0 if not, or a negative error code on
-+ * failure.
-  */
- LIBBPF_API int ring__release(struct ring *r);
- 
-@@ -1721,6 +1725,33 @@ LIBBPF_API int ring__release(struct ring *r);
-  */
- LIBBPF_API void ring__rewind(struct ring *r);
- 
-+/**
-+ * @brief **ring__invalidated()** checks if the record last returned by
-+ * **ring__next()** may have been overwritten.
-+ *
-+ * The kernel can overwrite records of an overwritable ring buffer
-+ * (BPF_F_RB_OVERWRITE) while they are being read. Copy record data first, and
-+ * use the copy only if this function returns false afterwards:
-+ *
-+ *	do {
-+ *		while ((rec = ring__next(r))) {
-+ *			memcpy(copy, rec->data, rec->len);
-+ *			if (ring__invalidated(r))
-+ *				continue;
-+ *			handle(copy, rec->len);
-+ *		}
-+ *	} while (ring__release(r) > 0);
-+ *
-+ * If records were overwritten, **ring__next()** continues from the oldest
-+ * remaining record. *pos* and *len* of a returned record are already validated
-+ * and don't need this check.
-+ *
-+ * @param r A ringbuffer object.
-+ * @return true if the record may have been overwritten, false if not. Always
-+ * false for a ring buffer that is not overwritable.
-+ */
-+LIBBPF_API bool ring__invalidated(const struct ring *r);
-+
- struct user_ring_buffer_opts {
- 	size_t sz; /* size of this struct, for forward/backward compatibility */
- };
-diff --git a/tools/lib/bpf/libbpf.map b/tools/lib/bpf/libbpf.map
-index 49bff9a86883..c9945da72ac3 100644
---- a/tools/lib/bpf/libbpf.map
-+++ b/tools/lib/bpf/libbpf.map
-@@ -480,6 +480,7 @@ LIBBPF_1.9.0 {
- 		bpf_program__load;
- 		bpf_program__load_strategy;
- 		bpf_program__set_load_strategy;
-+		ring__invalidated;
- 		ring__next;
- 		ring__release;
- 		ring__rewind;
 diff --git a/tools/lib/bpf/ringbuf.c b/tools/lib/bpf/ringbuf.c
-index 7845f8734aa9..a86e2c9b1861 100644
+index a86e2c9b1861..d5d0fbd41c96 100644
 --- a/tools/lib/bpf/ringbuf.c
 +++ b/tools/lib/bpf/ringbuf.c
-@@ -539,11 +539,79 @@ static int ringbuf_validate_rec_api(const struct ring *r)
- {
- 	if (unlikely(r->sample_cb))
- 		return -EINVAL;
--	if (unlikely(r->overwrite))
-+	/* a 32-bit libbpf can't find overwrite_pos without kernel BTF */
-+	if (unlikely(r->overwrite && !r->overwrite_pos))
- 		return -EOPNOTSUPP;
- 	return 0;
- }
+@@ -37,6 +37,7 @@ struct ring {
+ 	/* ring__next() state: position of the next record and cached producer_pos */
+ 	unsigned long next_pos;
+ 	unsigned long prod_pos;
++	size_t page_size;
+ 	int map_fd;
+ 	bool overwrite;
+ };
+@@ -66,14 +67,14 @@ struct ringbuf_hdr {
+ 	__u32 pad;
+ };
  
-+/*
-+ * Overwrite mode: check that whatever was read at pos, and at later positions,
-+ * was not overwritten while we were reading it. The producer can overwrite pos
-+ * once producer_pos is at least a ring buffer size ahead of pos.
-+ */
-+static bool ringbuf_pos_valid(const struct ring *r, unsigned long pos, unsigned long *prod_pos)
-+{
-+	/* pairs with smp_wmb() after the producer_pos update in the kernel */
-+	smp_rmb();
-+	*prod_pos = smp_load_acquire(r->producer_pos);
-+	return *prod_pos - pos <= r->mask;
-+}
-+
-+/* ring__next() for overwritable ring buffers */
-+static const struct ring_rec *ringbuf_overwrite_next(struct ring *r)
-+{
-+	unsigned long pos = r->next_pos, prod_pos;
-+	__u32 *len_ptr, len, rec_sz;
-+
-+	prod_pos = smp_load_acquire(r->producer_pos);
-+	for (;;) {
-+		if (prod_pos - pos > r->mask) {
-+			/*
-+			 * The producer lapped us, continue from the oldest record.
-+			 * overwrite_pos is never ahead of a producer_pos that is
-+			 * loaded after it.
-+			 */
-+			pos = smp_load_acquire(r->overwrite_pos);
-+			prod_pos = smp_load_acquire(r->producer_pos);
-+			continue;
-+		}
-+		r->next_pos = pos;
-+		if (pos == prod_pos)
-+			return NULL;
-+
-+		len_ptr = r->data + (pos & r->mask);
-+		len = smp_load_acquire(len_ptr);
-+		/* if the producer lapped us, this is not a record header */
-+		if (!ringbuf_pos_valid(r, pos, &prod_pos))
-+			continue;
-+		/* record is not committed yet */
-+		if (len & BPF_RINGBUF_BUSY_BIT)
-+			return NULL;
-+
-+		rec_sz = roundup_len(len);
-+		/*
-+		 * A record never ends after prod_pos. If this one does, the producer
-+		 * lapped us by 4 GiB on 32-bit and this is not a record header.
-+		 */
-+		if (unlikely(rec_sz > prod_pos - pos)) {
-+			pos = smp_load_acquire(r->overwrite_pos);
-+			prod_pos = smp_load_acquire(r->producer_pos);
-+			continue;
-+		}
-+
-+		r->next_pos = pos + rec_sz;
-+		if (len & BPF_RINGBUF_DISCARD_BIT) {
-+			pos = r->next_pos;
-+			continue;
-+		}
-+		r->rec.data = (void *)len_ptr + BPF_RINGBUF_HDR_SZ;
-+		r->rec.pos = pos;
-+		r->rec.len = len;
-+		return &r->rec;
-+	}
-+}
-+
- const struct ring_rec *ring__next(struct ring *r)
+-static void ringbuf_free_ring(struct ring_buffer *rb, struct ring *r)
++static void ringbuf_free_ring(struct ring *r)
  {
- 	unsigned long pos, prod_pos;
-@@ -554,6 +622,9 @@ const struct ring_rec *ring__next(struct ring *r)
- 	if (err)
- 		return libbpf_err_ptr(err);
- 
-+	if (unlikely(r->overwrite))
-+		return ringbuf_overwrite_next(r);
-+
- 	pos = r->next_pos;
- 	prod_pos = r->prod_pos;
- 	for (;;) {
-@@ -582,9 +653,20 @@ const struct ring_rec *ring__next(struct ring *r)
+ 	if (r->consumer_pos) {
+-		munmap(r->consumer_pos, rb->page_size);
++		munmap(r->consumer_pos, r->page_size);
+ 		r->consumer_pos = NULL;
  	}
+ 	if (r->producer_pos) {
+-		munmap(r->producer_pos, rb->page_size + 2 * (r->mask + 1));
++		munmap(r->producer_pos, r->page_size + 2 * (r->mask + 1));
+ 		r->producer_pos = NULL;
+ 	}
+ 
+@@ -123,14 +124,10 @@ static unsigned long *ringbuf_overwrite_pos(const struct ring *r)
+ 	return (void *)r->producer_pos + 2 * long_sz;
  }
  
-+bool ring__invalidated(const struct ring *r)
-+{
-+	unsigned long prod_pos;
-+
-+	/* rec.data is NULL until ring__next() returns a record */
-+	if (!r->overwrite || !r->rec.data)
-+		return false;
-+
-+	return !ringbuf_pos_valid(r, r->rec.pos, &prod_pos);
+-/* Add extra RINGBUF maps to this ring buffer manager */
+-int ring_buffer__add(struct ring_buffer *rb, int map_fd,
+-		     ring_buffer_sample_fn sample_cb, void *ctx)
++static int ringbuf_map_ring(struct ring *r, int map_fd)
+ {
+ 	struct bpf_map_info info;
+ 	__u32 len = sizeof(info);
+-	struct epoll_event *e;
+-	struct ring *r;
+ 	__u64 mmap_sz;
+ 	void *tmp;
+ 	int err;
+@@ -142,43 +139,26 @@ int ring_buffer__add(struct ring_buffer *rb, int map_fd,
+ 		err = -errno;
+ 		pr_warn("ringbuf: failed to get map info for fd=%d: %s\n",
+ 			map_fd, errstr(err));
+-		return libbpf_err(err);
++		return err;
+ 	}
+ 
+ 	if (info.type != BPF_MAP_TYPE_RINGBUF) {
+ 		pr_warn("ringbuf: map fd=%d is not BPF_MAP_TYPE_RINGBUF\n",
+ 			map_fd);
+-		return libbpf_err(-EINVAL);
++		return -EINVAL;
+ 	}
+ 
+-	tmp = libbpf_reallocarray(rb->rings, rb->ring_cnt + 1, sizeof(*rb->rings));
+-	if (!tmp)
+-		return libbpf_err(-ENOMEM);
+-	rb->rings = tmp;
+-
+-	tmp = libbpf_reallocarray(rb->events, rb->ring_cnt + 1, sizeof(*rb->events));
+-	if (!tmp)
+-		return libbpf_err(-ENOMEM);
+-	rb->events = tmp;
+-
+-	r = calloc(1, sizeof(*r));
+-	if (!r)
+-		return libbpf_err(-ENOMEM);
+-	rb->rings[rb->ring_cnt] = r;
+-
+ 	r->map_fd = map_fd;
+-	r->sample_cb = sample_cb;
+-	r->ctx = ctx;
+ 	r->mask = info.max_entries - 1;
+ 	r->overwrite = info.map_flags & BPF_F_RB_OVERWRITE;
+ 
+ 	/* Map writable consumer page */
+-	tmp = mmap(NULL, rb->page_size, PROT_READ | PROT_WRITE, MAP_SHARED, map_fd, 0);
++	tmp = mmap(NULL, r->page_size, PROT_READ | PROT_WRITE, MAP_SHARED, map_fd, 0);
+ 	if (tmp == MAP_FAILED) {
+ 		err = -errno;
+ 		pr_warn("ringbuf: failed to mmap consumer page for map fd=%d: %s\n",
+ 			map_fd, errstr(err));
+-		goto err_out;
++		return err;
+ 	}
+ 	r->consumer_pos = tmp;
+ 
+@@ -186,26 +166,63 @@ int ring_buffer__add(struct ring_buffer *rb, int map_fd,
+ 	 * data size to allow simple reading of samples that wrap around the
+ 	 * end of a ring buffer. See kernel implementation for details.
+ 	 */
+-	mmap_sz = rb->page_size + 2 * (__u64)info.max_entries;
++	mmap_sz = r->page_size + 2 * (__u64)info.max_entries;
+ 	if (mmap_sz != (__u64)(size_t)mmap_sz) {
+-		err = -E2BIG;
+ 		pr_warn("ringbuf: ring buffer size (%u) is too big\n", info.max_entries);
+-		goto err_out;
++		return -E2BIG;
+ 	}
+-	tmp = mmap(NULL, (size_t)mmap_sz, PROT_READ, MAP_SHARED, map_fd, rb->page_size);
++	tmp = mmap(NULL, (size_t)mmap_sz, PROT_READ, MAP_SHARED, map_fd, r->page_size);
+ 	if (tmp == MAP_FAILED) {
+ 		err = -errno;
+ 		pr_warn("ringbuf: failed to mmap data pages for map fd=%d: %s\n",
+ 			map_fd, errstr(err));
+-		goto err_out;
++		return err;
+ 	}
+ 	r->producer_pos = tmp;
+-	r->data = tmp + rb->page_size;
++	r->data = tmp + r->page_size;
+ 	if (r->overwrite)
+ 		r->overwrite_pos = ringbuf_overwrite_pos(r);
+ 	r->next_pos = smp_load_acquire(r->consumer_pos);
+ 	r->prod_pos = r->next_pos;
+ 
++	return 0;
 +}
 +
- int ring__release(struct ring *r)
- {
--	unsigned long pos = r->next_pos;
-+	unsigned long pos = r->next_pos, prod_pos;
- 	__u32 len;
- 	int err;
++/* Add extra RINGBUF maps to this ring buffer manager */
++int ring_buffer__add(struct ring_buffer *rb, int map_fd,
++		     ring_buffer_sample_fn sample_cb, void *ctx)
++{
++	struct epoll_event *e;
++	struct ring *r;
++	void *tmp;
++	int err;
++
++	r = calloc(1, sizeof(*r));
++	if (!r)
++		return libbpf_err(-ENOMEM);
++
++	r->page_size = rb->page_size;
++	r->sample_cb = sample_cb;
++	r->ctx = ctx;
++
++	err = ringbuf_map_ring(r, map_fd);
++	if (err)
++		goto err_out;
++
++	tmp = libbpf_reallocarray(rb->rings, rb->ring_cnt + 1, sizeof(*rb->rings));
++	if (!tmp) {
++		err = -ENOMEM;
++		goto err_out;
++	}
++	rb->rings = tmp;
++
++	tmp = libbpf_reallocarray(rb->events, rb->ring_cnt + 1, sizeof(*rb->events));
++	if (!tmp) {
++		err = -ENOMEM;
++		goto err_out;
++	}
++	rb->events = tmp;
++
+ 	e = &rb->events[rb->ring_cnt];
+ 	memset(e, 0, sizeof(*e));
  
-@@ -605,8 +687,14 @@ int ring__release(struct ring *r)
- 	if (pos == r->prod_pos)
- 		return 0;
- 	len = smp_load_acquire((__u32 *)(r->data + (pos & r->mask)));
--	/* we get a wakeup when a busy record is committed */
--	return !(len & BPF_RINGBUF_BUSY_BIT);
-+	if (!(len & BPF_RINGBUF_BUSY_BIT))
-+		return 1;
-+	/*
-+	 * A busy record wakes us up when it is committed, so return 0. In
-+	 * overwrite mode return 1 if the producer lapped us, as len was not
-+	 * read from a record header then.
-+	 */
-+	return r->overwrite && !ringbuf_pos_valid(r, pos, &prod_pos);
+@@ -218,11 +235,12 @@ int ring_buffer__add(struct ring_buffer *rb, int map_fd,
+ 		goto err_out;
+ 	}
+ 
++	rb->rings[rb->ring_cnt] = r;
+ 	rb->ring_cnt++;
+ 	return 0;
+ 
+ err_out:
+-	ringbuf_free_ring(rb, r);
++	ringbuf_free_ring(r);
+ 	return libbpf_err(err);
  }
  
- void ring__rewind(struct ring *r)
+@@ -234,7 +252,7 @@ void ring_buffer__free(struct ring_buffer *rb)
+ 		return;
+ 
+ 	for (i = 0; i < rb->ring_cnt; ++i)
+-		ringbuf_free_ring(rb, rb->rings[i]);
++		ringbuf_free_ring(rb->rings[i]);
+ 	if (rb->epoll_fd >= 0)
+ 		close(rb->epoll_fd);
+ 
 -- 
 2.53.1-Meta
 
