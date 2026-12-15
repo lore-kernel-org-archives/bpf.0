@@ -1,59 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339299;
-	b=kKKvi0qRBWAi44ozucV/T9bnsYZBBCHXfh9LoCfL4g0XPO/Oam0nTAkgYMNLDP9IuzLp
-	 PNkr+oSsJku50lQU015S87W6RS4WyEMLYjC3z9jBJvnuIB7bXS7m21U0lTe/ma5Dj9F7u
-	 612pmgp7KT1zWcso8Hoi+L/zPCHhPcW6XzpPICR7YIhaevh16+a2eutIqAAlGjemqEdTb
-	 JBm8LRnodqe9JfLlqXN647F7smkUiVDRCoHbjz/jBHgeDH+PDhiNfqHk0DLjbibFHdQ6u
-	 EkaL4DlYeHLFp8UvigXvwKZDHXPqCosIYk6yFjDhB2KMNeBb+i8OcE9HsKUkf1GGdIQ==
+	t=1797339394;
+	b=4dVRGuyVPwtDA1eMcD9JAtVW3lLvzE24vXUgurKlUwr0doKCWuAWisjAcerWq243g3TZ
+	 JGdR2O1MVDLrK8om8EgENUsyO8Fv+DEH/y9ekPUe056V/GvKtmg6Pui3syTv1Ma6xzhIu
+	 V9cWAO9h0UZ/2rz70R52E8697K+Lt/yDVYegR3qGsmspv0eLbxyEpXTxO+dSmpIdhediN
+	 0576u8jMUJE8qBIorQLM6/T+3hVoJzO0mWwEwKQwiI+VmMk6xGZJuX/c+DiBGVPuKS8iJ
+	 /etRcEnKbiEAGAiwqRuERwQu+e39fTiKJZG8lXj2EL4NadCxgVcU4I/eiYsNWosc0Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339299;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kqJNAiJDuQo1wV6GtnI8apa76VkjEWpq9aPwURZeSNY=;
-	b=akNbOolyJPoCU4k8/w4qOPmZdQf90df8i6RIQ2sm1jKm6MjzaA6xk6qbfb4aOo/34BFd
-	 R9JDFdP/yn809f3BIQT1Knoo1H9ePQe91GqUSe5EBqX6MueCqx9CMujk4JNVe+9u/ookQ
-	 ravmy7YkguInT4bB1UqMiTRAPsXi1EmHHLM0m+mfe+ubNGT02l7sISKOmBYpB0lHpg9qD
-	 eWG7iN42Qe+Ii0nJTnKqC9L9qtMC2MN7Vb8nU6rX/mS7kRkALiibiFKAVXcHqUobrq0Y5
-	 cW4ROzzlnbFBInuwOaQb9OXD4GH++pzMlsgX3kA+89heHD+ty5Dl7ezzqnAsU4X3VKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339394;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=otZ3y4nsLOog4RInXdU+pk14H9kjFUe/CcAgkoWnuL8=;
+	b=Xe/HDvHjBo19P47RUhJ+dx/ba/2hXHAOqPKUm0KOO88XnmK9LO850LL3k7RhZDXUs3kx
+	 5V9+aH9Z+Wphlf+RF5rf/vEsJit9G6GfDxla8whzj3hLK3hsrehmIlhDFiLUimx4KBWhV
+	 uAJHwPmbWLHKSCBRZNu7JaEEjnpLl4pXZAajZvQntwYfTISoTANhPyEMjwUL5K/x1Oii9
+	 uLsq7+9WtgkXdOcn5kD/Ok1EgRcX1BLO03AWLiU9W6TI8cutxUq3HVFR3T5SlR1Nbm1J8
+	 7DndGsKFOr2mtNA+2uw3r50dUZK+n25t+L9Ebi2SbOrsU4QaCyMxaOu7XuRd+p9qM4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoYhAGHf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=pOC5qkWs;
+	arc=none smtp.remote-ip=217.74.67.49
+Received: from smtpo49.interia.pl (smtpo49.interia.pl [217.74.67.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7577606A31D;
-	Tue, 15 Dec 2026 12:54:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AEC4606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 12:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AEC4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoYhAGHf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB051F00936;
-	Tue, 15 Dec 2026 12:54:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339298;
-	bh=kqJNAiJDuQo1wV6GtnI8apa76VkjEWpq9aPwURZeSNY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eoYhAGHfjZ9avCIelh4rB+heZpWb3zwY0XGKSCJy+8pp/pkng36FKfkPjt1/V9K9u
-	 DAb/kjaeuBeNUzpJL/BcuSLI+gmWn4tMSW8fbkKu3NZfm5KQJgYj7ZVIPtE2+72UxP
-	 QNo1wfCRb4JbyQCIEP2Vbp1c5WCtEEofuz9VeJn/pM8wfjVAVMCy1SVCtoPe96vJr2
-	 nI2sRJLymsM9cmWlLDxCMbwyXcR9zQXPzn6/J1uFMCS9JNe5WYzF74VGOkFJjqq4s8
-	 h/KhnSvkiqng0RSAZ78wVCGm90qg0kNpZMQaukWG36Kfj3gZhofNLvzFV1J+CRlhNI
-	 4K5Vv1NNtR50Q==
-Date: Tue, 15 Dec 2026 12:54:50 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH RFC 08/10] mm: give mmap_lock the page fault wait type
-Message-ID: <ayE141yVBHzTEt52@gremlin>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=pOC5qkWs
+Received: from localhost (unknown [80.68.231.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Tue, 15 Dec 2026 13:56:21 +0100 (CET)
+From: Slawomir Stepien <sst@poczta.fm>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>
+Cc: bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Dudu Lu <phx0fer@gmail.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Matt Fleming <mfleming@cloudflare.com>,
+	Octavian Purdila <tavip@google.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Slawomir Stepien <sst@poczta.fm>
+Subject: [PATCH net v10 0/6] xdp: fix page_pool leaks
+Date: Tue, 15 Dec 2026 13:56:10 +0100
+Message-ID: <20261215125616.908046-1-sst@poczta.fm>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -63,68 +87,118 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1797339385; bh=otZ3y4nsLOog4RInXdU+pk14H9kjFUe/CcAgkoWnuL8=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=pOC5qkWsbQag1JI5J3D/B1mZfdGlJM6IUo5RldziDq6ZEer//8o5cHhWsRRjz6/km
+	 8c2cicvp1STbO1hdUDXRsMqlFCWwi3aYDzK7lW0TsS1DcfRJL/0XMwDMRjo+wO8/0z
+	 mgEWjzvCimDUd36oGTVgeEVZDEmI8QvOAvrgJwFU=
 
-On Mon, Dec 14, 2026 at 07:38:21PM +0100, Christian Brauner wrote:
-> might_fault() takes mmap_lock for lockdep and so does everything else
-> that may fault in user memory, e.g., gup. And whoever waits for
+Hi,
 
-I think 'takes mmap_lock for lockdep' isn't really quite accurate, and you
-_really_ have to mention VMA locks here, as it's what most modern systems are
-using for userland page faults now.
+when an XDP program shrinks a frag away with bpf_xdp_adjust_tail(),
+bpf_xdp_shrink_data() frees it according to xdp->rxq->mem.type. Generic
+XDP and veth copy skbs into page_pool memory with skb_pp_cow_data(), but
+run the program with an rxq info that says MEM_TYPE_PAGE_SHARED, so a
+page_pool page is freed with page_frag_free(). syzbot reports it as
+"BUG: Bad page state ... page_pool leak", and it can end in a
+use-after-free.
 
-might_fault() -> __might_fault() does:
+As Alexei suggested on v8, the program now runs with a copy of the rxq
+info on the stack that has the right mem type, and nothing writes into
+the shared rxq info any more. The diff is split per path, as the bugs
+came with different commits:
 
-	if (current->mm)
-		might_lock_read(&current->mm->mmap_lock);
+- patch 1: generic XDP, non-linear skbs
+- patch 2: test_run sets its frag_size on a copy instead of in lo's rxq
+  info, which generic XDP on lo uses too
+- patch 3: veth, xdp_frames: the frame's mem type, set before the
+  program runs
+- patch 4: veth, skbs: MEM_TYPE_PAGE_POOL, and copy every skb that has
+  frags, so that the frags the program sees come from rq->page_pool
+- patch 5: Jiayuan's selftest from [1], used with their permission; it
+  frees page_pool frags on tun (generic XDP) and veth, and now fails on
+  a kernel that sets TAINT_BAD_PAGE
+- patch 6: selftests for patch 2
 
-Which all the userland faulting should call ahead of taking _either_ the VMA
-lock or mmap lock.
+An skb that veth turns into a frame on XDP_TX or XDP_REDIRECT still
+leaves as MEM_TYPE_PAGE_SHARED, as today, so its page_pool pages are
+released instead of recycled. That is not a leak; recycling them comes
+as a net-next follow-up (Maciej).
 
-And slow GUP fallback for GUP-fast in gup_fast_fallback() does:
+Thanks to Octavian and Maciej, who started this series, and to Jiayuan
+[1] and Dudu [2], who posted fixes for the same bug.
 
-	if (!(gup_flags & FOLL_FAST_ONLY))
-		might_lock_read(&current->mm->mmap_lock);
+Testing (x86_64, QEMU via virtme-ng, KASAN + DEBUG_VM + DEBUG_NET), on
+net at 548a0565220f:
+- without the fixes, xdp_shrink_frags/tun and xdp_shrink_frags/veth
+  report "page_pool leak" and fail on TAINT_BAD_PAGE, veth_tx passes,
+  and both subtests of patch 6 fail
+- with the series, all of them pass, and ./test_progs -t ns_xsk,xdp
+  passes (35 tests, 210 subtests), with no splats
+- on v9, which differs only in the copy condition of patch 4 and in
+  patch 5: a reproducer that trims all frags of 8000-byte pings with
+  generic XDP on a veth pair hit "page_pool leak", VM_BUG_ON_PAGE() in
+  page_frag_free() and a panic without the fixes; with them, the
+  reproducers for generic XDP, native veth XDP, XDP_TX and frames
+  trimmed by the peer showed no splats, and full ./test_progs (on
+  bpf/master) had the same failures as without the series
+- not tested: page_pool frames from hardware drivers redirected into
+  veth
 
-So really just needs clarifying that the mmap_lock covers both cases :)
+Once this is in net-next, the XDP_ADJUST_TAIL_SHRINK_MULTI_BUFF entry
+of VETH_XFAIL in tools/testing/selftests/drivers/net/xsk.py can go, as
+Maciej noted in [3].
 
-Actually VMA locks do some lockdep stuff themselves, but the read locks are
-all trylocks (and the canonical way of ENSURING a VMA read lock is to take
-an mmap read lock first then drop it after acquiring the VMA lock, and VMA
-write locks require mmap write lock, so I think the VMA lock-specific
-lockdep stuff can be left alone here.
+v9->v10:
+- rebase on net
+- patch 4: also copy an skb whose frags are all empty, which
+  skb_is_nonlinear() misses; otherwise the program could free such
+  frags, which are not from rq->page_pool, as page_pool memory (Sashiko)
+- patch 5: check TAINT_BAD_PAGE around each subtest, so that tun and veth
+  fail without the fixes, and fail when the program shrank no buff with
+  frags; run the test serially, as the bit is global; reword the
+  comments on why veth copies the ping and on the frame veth_tx bounces,
+  and say in the commit message which subtests fail without the fixes
+  (Sashiko)
 
-> mmap_lock may wait for as long as a page fault of another task takes.
->
-> Give mmap_lock LD_WAIT_FAULT as its wait type. Lockdep now complains
-> when mmap_lock is taken or might_fault() is called under a lock that
-> was marked with lockdep_set_nofault().
->
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> ---
->  kernel/fork.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 8b108ed37152..4ddea7118c6e 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -1083,6 +1083,8 @@ static void mm_init_uprobes_state(struct mm_struct *mm)
->  static void mmap_init_lock(struct mm_struct *mm)
->  {
->  	init_rwsem(&mm->mmap_lock);
-> +	/* Waiting for mmap_lock can take as long as a page fault. */
-> +	lockdep_set_wait_type(&mm->mmap_lock, LD_WAIT_FAULT);
->  	mm_lock_seqcount_init(mm);
->  	rcuwait_init(&mm->vma_writer_wait);
->  }
->
-> --
-> 2.53.0
->
->
+v9: https://lore.kernel.org/netdev/20261127100132.1977890-1-sst@poczta.fm/
+(links to v1-v8 are in its cover letter)
 
---
-Cheers, Lorenzo
+[1] https://lore.kernel.org/bpf/20260911135711.109338-1-jiayuan.chen@linux.dev/
+[2] https://lore.kernel.org/bpf/20261021155645.69120-1-phx0fer@gmail.com/
+[3] https://lore.kernel.org/netdev/aw3POmK%2Fadhq9Eh0@boxer/
+
+This series was prepared with an AI coding assistant (Claude): the code
+of patches 1-4 is Alexei's diff, which the assistant split and wrote
+the commit messages for; it also wrote patch 6, the TAINT_BAD_PAGE
+check of patch 5, and ran the tests.
+
+Jiayuan Chen (1):
+  selftests/bpf: add xdp_shrink_frags
+
+Slawomir Stepien (5):
+  xdp: run generic XDP on frags with a copy of the rxq info
+  bpf: test_run: Set frag_size on a copy of the rxq info
+  veth: use the frame mem type when running XDP on an xdp_frame
+  veth: use the page_pool mem type when running XDP on an skb
+  selftests/bpf: Grow test_run and generic XDP frags after a test run
+
+ drivers/net/veth.c                            |  35 +-
+ net/bpf/test_run.c                            |   9 +-
+ net/core/dev.c                                |   9 +
+ .../bpf/prog_tests/xdp_adjust_tail.c          | 137 ++++++++
+ .../bpf/prog_tests/xdp_shrink_frags.c         | 330 ++++++++++++++++++
+ .../test_xdp_adjust_frags_tail_grow_lo.c      |  25 ++
+ .../selftests/bpf/progs/xdp_shrink_frags.c    |  44 +++
+ 7 files changed, 572 insertions(+), 17 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
+ create mode 100644 tools/testing/selftests/bpf/progs/xdp_shrink_frags.c
+
+
+base-commit: 548a0565220f0d095aa203f03f0c84dd33f5cebc
+-- 
+2.56.1
+
