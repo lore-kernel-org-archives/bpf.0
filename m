@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797298317;
-	b=gdmJUNXj1rIiIYRYQPv7EJ3ORM+OeB6hC0TC5NeLpjGrYBO+bUUC461vJvBvXaTv2Mk0
-	 d//KsyVLDQRC1lLPVZH6yJoXrYC+bG5vP668xuSwJwweZsSovQ0nhmo+4qOY0dQSPRjjo
-	 i7Tv6B+yFQN0OzKRpj8snHkWoayObL+d1BRw+hEn0TSnmmZPvy11aYSkeJgDQI1SX8KmR
-	 NDdG6bhgCJoPpwdAfNPyVU2oEuj61hFRbv5uZVGb0ygiJayBlz1ae6cwW8m/9L53FyeHS
-	 kIEqCfyxi9lWF0yHk0aB2aBf2khfAtUQSrXX8RJk2hZb+o8l8g/dBX+oigP3uN7/JHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298317;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4+tqRszh5DR+IRKRTZTdqFWJM0DfrrNJwzYq6D4qrZw=;
-	b=hTY3yEYTuufq6+QDCreIu8T5zBF4kTVOrb1k3Lw4M2e5Pc07uasHxvQdR2XJsYp3Nh4w
-	 SSktHemx7CNF4F3VlvDsW+fvpehLErijL71GhgqpyJ72e0ZdoBZ6sQzT3XtUgThJqAfuC
-	 h23zhpeW5FNieRu3paRMJLO8abNaUCm2lM/Ui+HJL8fZPyOWepHEkBP8g8YkGwlACiCLv
-	 yDT/1XnEgLmgUqD8zKMFsl2tXjLMVqXkxCvZMeUWQDrFTDkXBv5wOv3HB5phHv1ptfIr4
-	 C4t7j5f1gtZufGUNFMqynUZN8zp+gl8Q0mkzvWkSmuNKrtaybG62uoI9PEu4OOgCMvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aVOmYdio;
-	arc=fail smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797298341;
+	b=VAeNg8hiTwEUxLBvleXUwvWIqlS4kBA+b7205FnVGIWURo28MtbGLRuF6ZXh0DPhca40
+	 1SL1y7UXh6BDaI667tXWIawAcWX9N5w5Y96ww/qJGVobXN27poiWSm8QagpHjYjr0oddg
+	 0UhYlns7JSYTxiRsbKVHWUBKUN7qQgnh3JPvrgIuEIwYE3J4QWeqyk09bVBvYYPTnNiHK
+	 HrnWNntW5NHrEjZiIQAPtvuJHRu/NPkSr5W1FieeqPeD/Lbp9nIIR2s9uGCE+GCp5SK/O
+	 n0ihnUdD5cZJjGwzqQcsebL8sDqJfTIIZ14KuAs/I0XMntkPHLScDNIi55gkDtovGuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298341;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xQrJ56MSyh6e+kGmQsdi52rcqlDgdWCWdB+o1hzvDcg=;
+	b=NHlsZt0VaaKdNqp/YYholDxuA+m9ZN9/UEKE1/RVdNLslGYL6OnucrI2yy8QYg0Yavqj
+	 ajVE/GpmE8H5x41mdsToEUp5i4LFNiGe3MDQAc+ZBrBAPb/HTJLyad1Ae84jPxNfPbnP+
+	 /uprK+NO7tdvtfIhbOpUZizfi26NRZNTtytRP/h0AwKMqHwhQ61tNayc+j5vwsO04QciD
+	 zOw6GCYP81ZiDgNNKklSRkfgrAUYCkvKMOK9z8gAbEK8IeCrpfbZXrd01xLmUAadmfTLz
+	 lRaUmO9Tng48nfLzXNPLtdGpal+X3s9v86LKQrV9F8ikBBZFytMpeC0JkdASTVBG1bA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLYrGv9i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E72606A31F
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 01:31:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E72606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D92606A31D;
+	Tue, 15 Dec 2026 01:32:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aVOmYdio
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b89ba69c7dso218371fa.1
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 17:31:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797298315; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BM07VW4GFQQhMWZ6ALOwQDOc1QSuL6/rWutkqNoL0dlcxybnbf/uuGOkq0mUvuOAhM
-         a8dVfDct4xeuYQMh+c9YI7LWruVASqDfaxN5znUZTwnHY23DWiFQRxn0BLpHYIocQJR7
-         hmwYQDvlbu8Gg61vnq4z56w8rQjUp+5Yt/ATyJj5F+Pth+Zfad9uuWrV2MwvUwDARlet
-         wMXOJhy9tDUozU4gMdA9QF7fVflHALWUPeXXwnj+sH09CMye+kNqrVqJgi6TKzSjFXL9
-         sYB/WByZ5vGnocTT/xgbNr0xQ8gicK83ghBtEbqAlxlS1YbewxdX7bIwUgMlLKxhTK3O
-         KkoA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4+tqRszh5DR+IRKRTZTdqFWJM0DfrrNJwzYq6D4qrZw=;
-        fh=l34uTZAdVeRX4nwJtxBP/1jXFxNDnVczp9CXrZGS5oY=;
-        b=WKYaY6qlbRvGa9iGsNg7AIP9VVXLkISJjGMHXmfaZMxJ3CYquL0NWVsgiiZUVHNOax
-         mT7qVwfWZWxVb01bLcblJdrGWuE/KjfNaFxB/Z0FFxvx89FU4z238+y/Udg/MDgnTk5A
-         klnnbNKDvN1/CHqIFmIjA5+A3v5EqQz4eE9E790iOhfomuNVx5lnDJE+1KrpOic0dHVA
-         PN4s5k00aiWHWU9IJAaqzC8dp21+VZ89gzZVrEyj0Z4reBLjHjBKSyE5MP8keYbaycsa
-         0JV/aKuFoQcBeyL867FwmA0JgbNfGem47FxF9Bi8S7oxX0y+Ok4hBkkh6TVhKRrbD4QJ
-         q/xg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797298315; x=1797903115; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4+tqRszh5DR+IRKRTZTdqFWJM0DfrrNJwzYq6D4qrZw=;
-        b=aVOmYdiod3huai39SFex09NrnKVN9nuveO7fyxE1guTPl796x6AJZUzrtvrOHZpA28
-         vX6Qc1P/n/1cyLFzbjwg+0eOR6kZbzTHmuWtd8L6+MaoS2sJXJQPKZMcw2uAr5vbC5xu
-         lp0LgzYJ9ArVHNeauJPCk+vTyHu9k58L+eh3lphNupQ62rqx5opAGwqQ+qROQKPwyZgE
-         phzdGMlmDlpnxo4vv9SgEOBAf2O/j2/KUIs/9XWjYpbZ2wYWDDsFPKRKDl4PP7r3bHye
-         q8U51IErjXBOO7slXYhwAO5o6JUx7G3PiX7t8bfsJTc0+PVdq9XTuf9BYA+v0d8DNIgQ
-         EDrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797298315; x=1797903115;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4+tqRszh5DR+IRKRTZTdqFWJM0DfrrNJwzYq6D4qrZw=;
-        b=vJUSKgiEZeCO1M1SkfxYywI7F0mFBWrIwLAKE/nnw6a0aIKQ+gfZx8TpL2ZB4Bt8Kp
-         zvzJd9OWbbhvKnbib1BsQPRf1W3esxuMB6V/oSpmI1R7VGgaUIKgpvoQW+0lPgRrL0D6
-         1wQ1FvbieOi85mfvwcB455I6GVtgW3AsIDyapb22iXh4yBy25/uDh5xFluhHpMDjFMAB
-         oUgwfM4Z+81edoyx0sH9LmNkYcknMMSkZcvT3V8Fpg2mqLuGHd2TDaDIJSrPCIJEOIaP
-         NVO5t3N+uhnc9v1xWbJlOUMAf7S04v+q47WR4by8Pgjw+Si6bUNcCp6Zd0cYRDcEJ+hf
-         5G0Q==
-X-Forwarded-Encrypted: i=1; AL+hErFR6J6a+yEq1auCRa+zEGrrv/z1e5vV2RNqKrTviwGwgYCyPVsSixIDIJiDRRhcWkJXwv8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFStwq5g9duRRMp6oY7mrxH5WRHZKdRlaEFd0RA1k2C0FdW+va8
-	ftUQnPzinrc0CD9bMTC03ztJi3P8a52nWnPk0buSQI7M4N8LnxYkDr9slg/3BQBqMZO+/vyebqu
-	UYu48JgF3B9uwMGQdPT6FRKuUNzcU2N8=
-X-Gm-Gg: AZFdTZeraGn7fvBAfJv8nfB6ulhKkMfdj34eJ+fYszfqS6CRi7DiBa3q30HWRpf7LFD
-	almGjpAAMQ8s9dJbQ6OnX78x8EGsRe/0GhiR0qdXdFMmvKVc6/3hFoOIC/4CYMwn1CyFuTSwTXl
-	4sYxAURWnXGd/6ZWhKWh2kw+4q7YJ+b+KnPCVWmFVhvVa+5587Babdv6CFUZXux8yFvVtxkiLTy
-	PtnksfcGBod3XmGEUD9paVIz3bhRQGm3zTDb7Y28fHx2Um5yV+RKk+MhLntAyRVYOXWerpkKvSB
-	pTF/oRKfaBj7WVVN2wunPoSsO+D+UPY9C8EOIK0f0vCdh690F63Bdw7vBP5KhSB4H3Q/EEsoXf5
-	hPfdUMvMG3BL6GVzOdgKgAwuiGwBZpJmSb8YfGw==
-X-Received: by 2002:a05:6512:3095:b0:5c3:9015:772e with SMTP id
- 2adb3069b0e04-5c53f0574f8mr238454e87.1.1797298315346; Mon, 14 Dec 2026
- 17:31:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLYrGv9i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6F3A1F00936;
+	Tue, 15 Dec 2026 01:32:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797298340;
+	bh=xQrJ56MSyh6e+kGmQsdi52rcqlDgdWCWdB+o1hzvDcg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CLYrGv9i0qq1lOE/iWQvi1KZnl7xOMGn88LdOEinsWYsJfXbC4HU+qmZK1s0XEEca
+	 eX19SAkvSF800icj9bEirzQnx1HP/Tr+EWehjTkUYcv8JqmECBSPxPpvN0RcDE6raG
+	 qA65pJ0xXigM2c4JpxOGSq9uqb10i2c0LSRt9/hHxcfgPa2gzURfzG6cm6IsTuyJTL
+	 DgxhAQgIp61/yjl13KppQ1UXlQBJkeykcyS/llxzhvwg6qrRxqI9U1IhtJxUvia0p4
+	 UboR3+cDBRRSvEgLakPlRHhfePtT/hynhoMUcYDms6NwRGtioU4gZPn8jw4qbJfBxr
+	 Awo+wbfef1mbw==
+Subject: Re: [PATCH net-next v3] net/mlx5e: Prefetch the packet a few strides
+ ahead in the linear MPWQE path
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
+ mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
+ joe@dama.to, acassen@corp.free.fr, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 01:32:19 +0000
+Message-ID: <179729833935.3136.17273923081272219553@kernel.org>
+In-Reply-To: <20261211103028.119482-1-antonio@mandelbit.com>
+References: <20261211103028.119482-1-antonio@mandelbit.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,68 +67,163 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214022125.150073-1-surenb@google.com> <20261214022125.150073-2-surenb@google.com>
- <381ad59f-fe30-4889-8267-13d25af2d0fa@kernel.org>
-In-Reply-To: <381ad59f-fe30-4889-8267-13d25af2d0fa@kernel.org>
-From: chuanhua han <hanchuanhua802@gmail.com>
-Date: Tue, 15 Dec 2026 09:31:43 +0800
-X-Gm-Features: Aa3M54plAiferpeTGJtkio0UpF_LWJOZEWFjh-E--CHrI3KB3yRCWEg1JnHKtx4
-Message-ID: <CAD0eUrYGm9KGx5j6wa2-phnp9TBNwrebnM7dVp8GD_i2Am-cSg@mail.gmail.com>
-Subject: Re: [PATCH 1/4] mm/vma: do not drop the RCU read lock in vma_start_read()
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>, akpm@linux-foundation.org, ljs@kernel.org, 
-	liam@infradead.org, vbabka@kernel.org, shakeel.butt@linux.dev, 
-	pfalcato@suse.de, jannh@google.com, rppt@kernel.org, mhocko@suse.com, 
-	baohua@kernel.org, wangzicheng@honor.com, ast@kernel.org, song@kernel.org, 
-	jolsa@kernel.org, ihor.solodrai@linux.dev, daniel@iogearbox.net, 
-	andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
-	yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, 
-	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 12:37=E2=80=AFAM David Hildenbrand (Arm)
-<david@kernel.org> wrote:
->
-> On 12/14/26 03:21, Suren Baghdasaryan wrote:
-> > vma_start_read() must be called with the RCU read lock held, but it
-> > releases that lock if it fails to lock the VMA. Callers therefore
-> > have to track whether they are still inside an RCU read-side critical
-> > section depending on the return value, and the two callers compensate
-> > in different ways: lock_vma_under_rcu() drops the RCU lock only on
-> > success, while lock_next_vma() has to re-acquire it before retrying a
-> > detached VMA.
-> >
-> > The RCU lock was dropped on failure by commit 0b16f8bed19c ("mm: change
-> > vma_start_read() to drop RCU lock on failure") because mmdrop() had to =
-be
-> > called outside of the RCU read-side critical section. In the current
-> > code, the mm is dropped via mmdrop_async(), so this is no longer needed=
-.
-> >
-> > Make vma_start_read() always keep the RCU read lock locked. This makes
-> > the locking simpler. Simplify its users.
-> >
-> > No functional change intended.
-> >
-> > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-> > ---
->
-> Acked-by: David Hildenbrand (Arm) <david@kernel.org>
->
-> --
-> Cheers,
->
-> David
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-LGTM.
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-Reviewed-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [High] In mlx5e_mpwrq_linear_prefetch()
+  (drivers/net/ethernet/mellanox/mlx5/core/en_rx.c), net_prefetch(va +…
+- [Low] The commit message lists only gains.
+- [Low] The new helper mlx5e_mpwrq_linear_prefetch() downcasts a
+  netmem_ref in driver code with…
 
 --
-Thanks,
-Chuanhua
+
+net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
+
+This adds mlx5e_mpwrq_linear_prefetch(), called from
+mlx5e_skb_from_cqe_mpwrq_linear(). It works on the stride
+MLX5E_RX_PREFETCH_DIST (4) strides ahead in the linear striding RQ path,
+and prefetches that packet's headers, its page and its expected
+skb_shared_info line. The goal is to hide DRAM misses on systems without
+cache injection.
+
+> AMD Ryzen 9 9950X, ConnectX-5 Ex, one RX queue on a dedicated CPU,
+> MTU 1500, mean of 3 runs:
+
+[ ... ]
+
+>   XDP_DROP reading the packet,
+>     NAPI CPU cycles/packet             409          280   -32%
+>   XDP_TX, NAPI CPU cycles/packet       829          554   -33%
+
+[Severity: Low]
+This isn't a bug, but could the commit message also list the known
+trade-offs? Right now they are only in the notes after the --- line, and
+git am drops those notes:
+
+- Dragos measured a 6% / 10% regression on ConnectX-8 for XDP_DROP
+  programs that don't touch the packet.
+- The prefetches are issued before the stride ahead is synced for the CPU.
+  At low rates, when the device hasn't written that stride yet, they are
+  wasted.
+- The first MLX5E_RX_PREFETCH_DIST strides of each WQE get no prefetch.
+- Clang x86 builds see no benefit unless Martin Ankerl's separate
+  prefetch() fix is applied.
+
+Someone bisecting a drop-only XDP regression, or a missing gain on a
+clang-built kernel, won't find any of this in git history. A code comment
+on the prefetch-before-sync ordering might also help.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> index 3f6b11da486b2..1b5118d152185 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> @@ -2099,6 +2099,36 @@ mlx5e_skb_from_cqe_mpwrq_nonlinear(struct mlx5e_rq *rq, struct mlx5e_mpw_info *w
+>  	return skb;
+>  }
+>  
+> +#define MLX5E_RX_PREFETCH_DIST	4
+> +
+> +/* A packet that fits the MTU takes one stride of a linear MPWQE, and the
+> + * device fills the strides in order: prefetch the packet
+> + * MLX5E_RX_PREFETCH_DIST strides ahead, and the line its skb_shared_info
+> + * will use if it has the length of the current one, as in a bulk flow.
+> + */
+> +static void mlx5e_mpwrq_linear_prefetch(struct mlx5e_rq *rq,
+> +					struct mlx5e_mpw_info *wi,
+> +					u32 head_offset, u32 page_idx,
+> +					u16 cqe_bcnt)
+> +{
+> +	struct mlx5e_frag_page *frag_page;
+> +	void *va;
+> +
+> +	head_offset += MLX5E_RX_PREFETCH_DIST << rq->mpwqe.log_stride_sz;
+> +	page_idx += head_offset >> rq->mpwqe.page_shift;
+> +	if (page_idx >= rq->mpwqe.pages_per_wqe)
+> +		return;
+> +
+> +	head_offset &= (1 << rq->mpwqe.page_shift) - 1;
+> +	frag_page = &wi->alloc_units.frag_pages[page_idx];
+> +	va = netmem_address(frag_page->netmem) + head_offset;
+> +	prefetch(netmem_to_page(frag_page->netmem));
+
+[Severity: Low]
+This isn't a bug, but does this netmem_to_page() downcast follow the
+netmem_ref kernel-doc in include/net/netmem.h?
+
+ * netmem_ref rather than struct page or struct net_iov. Downcasting
+ * netmem_ref via netmem_to_page() or netmem_to_net_iov() in callers is
+ * not allowed unless a code path strictly requires a specific backing
+ * type (e.g., kmap_local_page()). In such cases, add a netmem helper here
+
+The linear MPWQE path already uses netmem_address() on the same netmem, so
+it is page-backed only and the WARN_ON_ONCE() in netmem_to_page() can't
+fire. This would also be the only netmem_to_page() call in en_rx.c.
+
+Would __netmem_to_page() work better here, since netmem.h documents it for
+netmem that is always page-backed? Another option is a small prefetch
+helper in netmem.h.
+
+> +	net_prefetch(va + rq->buff.headroom);
+> +	/* with XDP the packet may not become an skb */
+> +	if (!rcu_access_pointer(rq->xdp_prog))
+> +		prefetchw(va + SKB_DATA_ALIGN(rq->buff.headroom + cqe_bcnt));
+
+[Severity: High]
+Can these prefetches load stale packet data into the cache on platforms
+without coherent DMA?
+
+At this point the device still owns the stride MLX5E_RX_PREFETCH_DIST
+ahead. The device may not have written it yet, and no dma_sync_*_for_cpu()
+has been done for it. The patch notes say such prefetches are wasted. That
+is only true if DMA is coherent or if sync_for_cpu invalidates the range.
+
+On MIPS, arch_sync_dma_for_cpu() invalidates only when
+cpu_needs_post_dma_flush() is true:
+
+arch/mips/mm/dma-noncoherent.c:arch_sync_dma_for_cpu() {
+    ...
+	if (cpu_needs_post_dma_flush())
+		dma_sync_phys(paddr, size, dir, false);
+    ...
+}
+
+On other non-coherent MIPS cores this does nothing. The code assumes the
+CPU never fills lines of a buffer the device owns. On MIPS, prefetch() maps
+to __builtin_prefetch and emits a real pref instruction. MLX5_CORE only
+depends on PCI, so it can be built for these platforms.
+
+The sequence would be:
+
+  mlx5e_skb_from_cqe_mpwrq_linear() for stride N
+    mlx5e_mpwrq_linear_prefetch()
+      net_prefetch() / prefetchw() on stride N+4
+        -> old DRAM contents loaded into the cache
+
+  device DMA-writes the new packet into stride N+4 (cache not updated)
+
+  mlx5e_skb_from_cqe_mpwrq_linear() for stride N+4
+    dma_sync_single_range_for_cpu()   <- no-op on these cores
+    net_prefetch(data), XDP program, eth_type_trans() ...
+      -> read the stale cached header lines
+
+Before this patch, the CPU touched packet memory in this path only after
+that stride's sync_for_cpu. Pre-v6 ARM, where dmac_unmap_area is a no-op,
+looks similar.
+
+Could these data prefetches be skipped when !dev_is_dma_coherent(rq->pdev)?
+Another option is to prefetch only strides whose CQE has already been seen.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211103028.119482-1-antonio%40mandelbit.com
