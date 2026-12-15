@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350489;
-	b=NAYMghzbFwCeKASX+rUNk1VokHibsKKQ23YL6+t4f+5TjlJsjIXTVGM2KILivlN9CofH
-	 U5n7vUIXv0+yu8PYrML3qTRKJEjLGEzDIZMFvtbnxfEmaRbFj2jl4upqOXFLQgRKI53FV
-	 D4NEgkh/I7TzJeKWQvt+87KsSGzYVC07/5+dnK5AR+lIs9x6vPekjWon2qtYWcIFRjAX6
-	 7WWZn5XB5LNnN/GQhRYDVr1ACSieGjbcbfmdFDtl/n9DRDMmdGJ9/oF5kPFr8HdAyAsgl
-	 XwcfQtt3RATOdr2AML0XCcy0Kty2A6mQmLwm7czUabsx9k/madj4qIcYm58ybx/vqGA==
+	t=1797350572;
+	b=wBrM+koJkx3iZxfAu6IK1aVkBi5ot/wqQtTKzcUoy7pfplxkJshKKmYlLZR88QeYPpKb
+	 yf3MzlGJE8pBH1T2yN0lx9jkPY4+NEp76gvT7CsBSZWc3P56+VSB2XFcVMHb/pC3Wxyy2
+	 e3+5Xd3sUl4YusRZCwZhKZfXhIFp9VKYqNrNB4MnaNC6Qf2GKuwEYCmQ3Jymjf+vm73nZ
+	 jx3cOnYYKzMWirpYpAgw/iLm2+cmQAXGDV5wXPOspe4lbr5rzcr8MSEF0LhDvXbwAWuM2
+	 foMrIpU1xhx64a8NdJzo+qMPJOCgq1Jy3Qgo4elg1olX8VwsOjAK0Flc0OWaUE9pBaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FeBjuTWXqxvi8yLHW1DyuMld6r/KYNXBTsfIKSJ0NA0=;
-	b=sSAj+21Yx+F8agQHaPAWdnv04YLFqD3hmgOHudnOlwLGEPqJhlW/iNtrtHGjAzJCmACJ
-	 t3/CRJxaRMWtjAcc4bhyg+4t5OSCCJX6t2JqXD6Kc1mUg/ZxO0KeSYodqktDlFaU/9OZE
-	 3IoB7laK5mot4/cHUOjGKJw67c3veMupdzQ+doA7lXrWeYqyuOj6STEKBwR2desqZ1QX8
-	 a3gExH/IMSz3KxjSRLTSZoON3Lt/j0TPHg0MWLAwZOm4Gf9mhp0P3nyT3kdWd9EPow+6V
-	 Ub6Hw04126jU39xWemI2crfcKFS0ySrJFZzOpghO4Xr4qvWrg8gOBNQk4kGrf7SyZWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350572;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tu/68KPdEI1xhfTKqRfy+njZ1fBXKk42f4VkJsYZ3Go=;
+	b=cxR27Edi/lzsoBqWcGa3CxG+30WxqESZQw9X6ybTZ1/sdOr22LxJR1U2EZCHqpVag0tU
+	 0j9DqyPDRdQ18/ylaV+0UwGBPK3f/9TuSM1DDPYtZ/1YELB+QPRbFTfnmtH1kaNGIQcXn
+	 Us7PYOi+nfMO1AECewVQUR85LxD8vpO+ps5z0eaygDoMWFBUhca7aZNoGhpWDh0DPVBzn
+	 DGxyV3VtkuYoKbe4F6tayUkHVaGiQMKwxuhO3//LG4S/jRoInn/VKLt02y0TGus++rzVb
+	 42JJmYUGdY1T8beF1Dm5463l5vYqnIPz05o4HG0Xx3qfXHfjAM7ojx+kK2phazChnDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=dcEmY3V5;
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghQJvHti;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E331606A32D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:01:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E331606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F3C606A322;
+	Tue, 15 Dec 2026 16:02:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=dcEmY3V5
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-866154e7ca4so153920a34.0
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 08:01:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797350488; x=1797955288; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FeBjuTWXqxvi8yLHW1DyuMld6r/KYNXBTsfIKSJ0NA0=;
-        b=dcEmY3V5Cb6M4u8kjn/UWlwiyJESPRTIqreCkEbLANMD4CEDinM1WHuJToJefmH8JH
-         pEZhgHkE5rhEDXsdNuvT7aL1L5U7eoYGKIIZ+hQSsm9TiUdMZT7r0jPgnBjbdiZ6uDaz
-         IthWiwHeZbenL+r4Zd7+i/53BR1sKHVMkvfaYrbjZ9e6wgLRpZqFIhzGwH33PzCQtguN
-         Ns8cl7oqVRZtRUdDyauBZ1v00P54/ZshwIhzvR9CyJhh5za2dlMtNcC4JBuGwdm4vtTT
-         uBuUGCo+U3rAfCLtPVbdSCu0HMfrRCvv8k/RcPoPTUZ1tZZZ4hMAUGxj9pwshB8seR2Z
-         Ms0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797350488; x=1797955288;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FeBjuTWXqxvi8yLHW1DyuMld6r/KYNXBTsfIKSJ0NA0=;
-        b=EDtzhhFSg7m8u5X/ag3JzF0AKsK01XJgvsUTghBWy2kefwfLs2fnSEJ8U7jarMLhxe
-         zP1ckB6f/o0HrLfRPogdnBoSf/Z4rCvU7I09FkyJ+jqIwpUPeFbwxyveFNS3Gb+u8Cit
-         7LGMfSsH3YDoMmwdE/ZFjcHqzO8xhfGa6ukG5mYaddLfJCkNrnVKVVR7FfKGvYUbNGLw
-         jIIDYzipvMzvYtMMvDK2iM22umD1+9uA8FwN62srTHX8FI4U+Sg8yfrnzVSnpvP+XJmr
-         wVR/UpdRWNLu3zBun4z0n7tsso9/PcV3nZQCCSLH2mZndvxyswTLH8Z75N9FXoQ7IpIz
-         8x6g==
-X-Forwarded-Encrypted: i=1; AL+hErF1oGc1BmFQcFX6JCbnC1xu2HdivXYqc2wHBUgmjmoqpDI8nPXH6B2q+x5hOZLACNM1yG8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0GHRfe1hRGZpZpuJ2kKZnUVjlYMY/S8YTJ+8wOuM5KUByX9s+
-	BcggcSMb7tVRsEpTYOpMD2nIqsl4FfGcmyehAGJrCbx1dvwNlY2vrcE2WbXnf6YyXUw=
-X-Gm-Gg: AZFdTZfOAoybSCwXIPD+4psdARHC9mhGou05EIut/tWzVSwzu+Mzk0rzAtIF3iy0/cd
-	ZslKcyHf7XriV+F6LQW2TTQrugM/W+7SVyHcXEAO4uH/eBThaeXdKOTs6xSp/ZYS5QZj2wFvk2h
-	e9/CB7vKfll5P425zPAtZA5n+q/YB9y9SSuC/GthpkzvQjPOeIIW3vCyO2tEyB83r2q24CaQmVO
-	T3AhsyPcFWAWC9JbR5YD+s3HwnomYW6w2TXmtcD9zAiY+kFkUMHHL2uIiwFYcWKZ0K6iOSCnrUs
-	gBPW1yEpPmLNSuPQavDTV7DIOnbsD70UnFqt2Q5Bo8C2LuWSOmrXnzWllhEYWYdUURfOd+f5gKt
-	sGtN49EFHWwmnENYVVRxRVzGUS+trT138NCujckGNl2Esyol9zwOeaqOdSjb5zT88NS0Ayw6OBO
-	FsRy5MCkK+MyWMMPeLy+CYqLazVaRCaX61p7RmvOMIvUVFhq5zgJ+8Nt8DhGVCo8zyF0rbvOlmU
-	xKWaaWtcSV5xNB5BP7nAsUHCLynREfnCA56Nm6giYVYzPrJlVWql9Eg3aOObors6qcjln4NKnwM
-	NMGyywXhcyzoykXB7ICUQxI/fBStTSyFINCk2SoPBsrTIK/csQ8TfJQjqWrtEEtkKRFJUnaN7/r
-	WNVe2W23bcTYQo/fBx6bdJs91OLMZvnp5MS+yiz7Gpp8DUWc=
-X-Received: by 2002:a05:6830:4387:b0:821:a94d:3b51 with SMTP id 46e09a7af769-8657991e62bmr2109859a34.25.1797350488003;
-        Tue, 15 Dec 2026 08:01:28 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865920d8692sm2378867a34.3.2026.12.15.08.01.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 08:01:27 -0800 (PST)
-Message-ID: <f7dd9113-b500-43ea-8543-0804d4f8bb81@kernel.dk>
-Date: Tue, 15 Dec 2026 09:01:26 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghQJvHti
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 822241F01564;
+	Tue, 15 Dec 2026 16:02:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797350572;
+	bh=tu/68KPdEI1xhfTKqRfy+njZ1fBXKk42f4VkJsYZ3Go=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=ghQJvHtirXDvJy0ZUIo+eULFGvbB+SZVTnow0zVZ0bqIi8E1ZyLRgjc1OQjdqsF02
+	 z3O8g9UQ1uGM7xNYIHmLSRorx1j9Jhit337/062txYarnW0PHqC4Ef1CDpYIRw739n
+	 7Jdqfp1JtVoKxdWc0MMEkoyFtkBei2rtUqWIJW5JmjLjPLJvoLBHJ46YKIqPye7owJ
+	 WmYu/OF5zhnmzNV4AO5/Xtof3M7c+M0Tz6JXTJS0+uRyntD7YuxlHm9jT1htYoIXEB
+	 RUWWvqJ2ldrzlA+ENFZz8TCqYnZQHKFYbsQDyTIKJALoSkS2CcBdBlxffm9p47tmOH
+	 xkFDLRBpsvqvg==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, sdf@fomichev.me, michal.swiatkowski@linux.intel.com,
+ ajit.khaparde@broadcom.com, somnath.kotur@broadcom.com, horms@kernel.org,
+ dw@davidwei.uk
+Subject: Re: [PATCH net v3 3/3] bnxt_en: Return XDP_TX fragments when
+ freeing a TX ring
+In-Reply-To: <179734177811.3136.11441517660048962287@kernel.org>
+References: <20261214133447.3099126-4-bjorn@kernel.org>
+ <179734177811.3136.11441517660048962287@kernel.org>
+Date: Tue, 15 Dec 2026 17:02:49 +0100
+Message-ID: <871p7isf9y.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,56 +64,90 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] io_uring/bpf-ops: serialize bpf_io_unreg() with ring
- teardown
-To: Pavee <pavee.zheng@gmail.com>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-v1-1-d73c186f46b0@gmail.com>
- <8b826c08-a30b-40aa-983c-4acbd9ff61b0@kernel.dk>
- <CA+razEPsPw5YJ2M1WcVqbOW4eewuynZoCehrk1tNec8h+_RMnQ@mail.gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <CA+razEPsPw5YJ2M1WcVqbOW4eewuynZoCehrk1tNec8h+_RMnQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/15/26 7:12 AM, Pavee wrote:
-> On Sat, Dec 12, 2026 at 02:16:25PM -0700, Jens Axboe wrote:
->> I don't like this patch very much, how about something like the below
->> instead?
-> 
-> Yeah, your version is much cleaner -- no extra field in io_ring_ctx,
-> and rings that already detached BPF ops skip io_bpf_ctrl_mutex too.
-> 
-> Just one small ordering thing on ->bpf_ops:
-> 
->> +     scoped_guard(mutex, &ctx->uring_lock)
->> +             ctx->loop_step = NULL;
+netdev-bot+sashiko@kernel.org writes:
+
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] The commit message and Fixes: tag describe the bug as limited
+>   to the TPH queue restart.
+>
+> --
+>
+> bnxt_en: Return XDP_TX fragments when freeing a TX ring
+>
+> This patch makes bnxt_free_one_tx_ring_skbs() return the fragment pages
+> of in-flight multi-buffer XDP_TX frames to the RX page pool. It also
+> changes the TPH queue restart in bnxt_queue_stop(). The TX completion
+> ring free and the TX ring walk now happen after napi_disable_locked().
+>
+>> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/eth=
+ernet/broadcom/bnxt/bnxt.c
+>> index 00a2d5b36c111..5e8ce7cffe861 100644
+>> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+>> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+>> @@ -3511,6 +3511,26 @@ static void bnxt_free_one_tx_ring_skbs(struct bnx=
+t *bp,
+>>  			continue;
+>>  		}
+>>=20=20
+>> +		/* The head of an XDP_TX frame stays on the RX ring, but its
+>> +		 * fragments go back to the page pool only on completion, see
+>> +		 * bnxt_tx_int_xdp()
+>> +		 */
+>> +		if (idx < bp->tx_nr_rings_xdp && tx_buf->action =3D=3D XDP_TX) {
+>> +			struct page_pool *pool =3D txr->bnapi->rx_ring->page_pool;
 >> +
->>       ops->priv = NULL;
->>       ops->link = NULL;
->> -     ctx->bpf_ops = NULL;
->> -     ctx->loop_step = NULL;
->> +     WRITE_ONCE(ctx->bpf_ops, NULL);
-> ...
->> +     if (!READ_ONCE(ctx->bpf_ops))
->> +             return;
-> 
-> Since mutex_unlock() is only a release, on arm64/weakly ordered archs
-> WRITE_ONCE(ctx->bpf_ops, NULL) can still reorder ahead of the unlock,
-> and READ_ONCE() won't order the rest of io_ring_ctx_free() after it.
-> Swapping those two to smp_store_release() / smp_load_acquire() should
-> make it airtight.
+>> +			last =3D tx_buf->nr_frags;
+>> +			tx_buf->action =3D 0;
+>> +			for (j =3D 1; j <=3D last; j++) {
+>> +				tx_buf =3D &txr->tx_buf_ring[(i + j) &
+>> +							   bp->tx_ring_mask];
+>> +				page_pool_put_full_page(pool, tx_buf->page,
+>> +							false);
+>> +				tx_buf->page =3D NULL;
+>> +			}
+>> +			i +=3D last + 1;
+>> +			continue;
+>> +		}
+>> +
+>
+> [Severity: Medium]
+> Does this branch also fix an older leak on the regular close path?
 
-Agree
+Same question as on v2 [1]. On close, reset and XDP attach or detach,
+the NAPI still runs while bnxt_shutdown_nic() frees the rings, so the
+XDP_TX frames in flight complete and bnxt_tx_int_xdp() returns their
+fragments before the walk runs.
 
-> Happy to spin a v2 with that and re-test, or feel free to just take it
-> directly!
+I checked that on a BCM57504 without this series: multi-buffer XDP_TX of
+8058-byte frames at MTU 9000 with the XDP ring full, and closes from
+link down/up, XDP program swaps, ethtool -L, ethtool -G and MTU changes.
 
-Please do! Thanks.
+None of the 439 XDP ring walks found a BD in flight, and no page pool
+was left holding fragments. The restart is different: it frees the TX
+ring with frames in flight that then never complete.
 
--- 
-Jens Axboe
+So the Fixes tag stays.
 
+With this patch the walk handles XDP_TX on every path, so close is
+covered too if a frame ever fails to complete there.
+
+No respin needed.
+
+
+Bj=C3=B6rn
+
+[1] https://lore.kernel.org/netdev/87v74wrntc.fsf@all.your.base.are.belong.=
+to.us/
