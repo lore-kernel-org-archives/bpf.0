@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353935;
-	b=IwxHSB+4fGO6c1UZeZnKj2ppz7vfiKvVvESqICaPKi2ptUTmPUVgo3IXk7z7a9ThfJU5
-	 r/KAVvJKFylM086IX0l+zUg/3Z4Qc4/fopphsbE/uWdrOZaeniszauQ091QQrePJX0Hbp
-	 I3BSe7EFVim4XjgqoNDMlYycWiTajfoe+ZmfJ0aDwIFglOzQES7rK7A9DJoJK3xAK0dFn
-	 SEVo+z6g53cOFioC6N7iyp2XdVr3Q9uX+CUghBe49UGe6xBoLB6aNrDfK4CKv50bIgUuO
-	 lpwTIfs3EBRd1bSoRAWUnhxbxYB7eu1y/kt54AMXHNvb7KngkSwJzQl/SYov1aU9nuQ==
+	t=1797354299;
+	b=hnmxP8gfYEhnW4rPq1GyN0Lri4YuHyRrxe285AF+MRO/j19zWkp+bDGGnx0Ei6XAejx6
+	 PN7Y6CBgYhF2o6zjxDQk+t6iq87tlwKsKNQWqoJrpD9n0xSauo/z+lkcRgQ4f2CHLFNW2
+	 obMvSHa86jWhBVhEFlnMufWYVXd7FXkI3hQh7yO+LsxrlwW2l2I14mkcVqp8O76z7t9RX
+	 OmDPXYFMLrSpfajtKTwKuCl0l+3KaFe/gkBVNOL4AS6b96Bji32sCcJX7RFi+Tlt0AoJu
+	 ku99zKoeB2J7dVii8vkHGcSdTNe+Al74ECY2Zs9lpRF8z4M1wq8SXczUMfRFgSzW6Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353935;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8lpABDWXli0J/CWeN+TCqBhUgKFXr+0FeyC43twSmAs=;
-	b=SrCV+tg13xy8b2qAmqp4ufoxQaO96WaKMH4QzkL37snczCMWjlJMdMxduG/VsiSwOLdO
-	 z9ayMGzA2F+EWNFXYZ5p23Ugrse7uymzWisPJwuKcxbC2nSLvipLAYdHXeywRfyXwxC6S
-	 /7snrXN8HLB1Z31PJvyC9v8M6Dujse/jiluRlOdTGkgEVQHuPiO46zA8Bc3dGAqqzSIaL
-	 Nr098gfhsmjggH6LCM7z8PsgC1aVmD7FTaIUTaipdBV0Q6G/hYk+HAlsJ6QhNn5Nr50Z/
-	 hBNjcmZeyOTc1wQTnlWjEsqNOOW/mheMtkPZTIsNF6rc+hmeV/BhSu/kd+60hvBT9rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354299;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=paZtdvF6lh+JmrgaDhOgicmPSdK+BEerrQ7OsNCP4f0=;
+	b=0gqfgFuQdYBygAGg/JRczdDNAPlj/GOAQ4hKbBXnj43H/yuj4lD/8u5T2EOpw4DsGyN2
+	 gaKeYkLMkr/jKhZb3WZV7kHcCKbr0s7IjF9k+R7waCPFvwKYLPgWQsKVrq3b7453T+GxY
+	 ZO7EzwNY07DZmQNUNbiUkU3WJNiRFgzjObbgC9hvEaZWALYvEC1BzRps+0SYFDvwdvWE3
+	 MMitdfwKsEEIB+WxJVBh0oGduphtLFaiBf+ytKcmS5/LQHszJ7IFUDLrVMaBOdT6MX5Jp
+	 lFkhQSwtruc0j6xuaR3OgNmQcFtz0o1s6mskvmuViCfBLT/rQf5Q9r2sTTjAE+T148w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2L7AWaT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFcGMdQr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B6D606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:58:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D7A606A31D;
+	Tue, 15 Dec 2026 17:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2L7AWaT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EB971F00936;
-	Tue, 15 Dec 2026 16:58:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFcGMdQr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB2C1F00936;
+	Tue, 15 Dec 2026 17:04:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797353935;
-	bh=8lpABDWXli0J/CWeN+TCqBhUgKFXr+0FeyC43twSmAs=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=U2L7AWaTiB6/b+gwGMpcXuING+5GEnvrWntT060UC8dLZSfvI/yXa6Kk9xwzHiH/R
-	 Jz7oVgH1aN62lhv0oyo56CryxQdJdgifhkIlfOS9cI9Mn3f4CXRZymj2eCgzu67KRk
-	 mJ4zYe5b+MGZnAOiAVvIHN87/Hb2zugq7vepdhbqwcqxFECLAsOEEmLSKydo0wqEEk
-	 ITtNaUKbGodMpBEA1hPaKWcCU0jCbNUsiXIZ+UhuhPtQR3oGdz3AzJs+15aNaHXW6O
-	 6mEsMihoaQTPcKmUW20N0kCykp4LNzy6SjsvKg+ITDyXjhp1oxf3eZ9Mze4Jg2NKhQ
-	 rIyvWP5R/YeXg==
-Message-ID: <sashiko-outbox-271125@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 2/4] libbpf: Do not probe features that are
- older than BPF tokens
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261215-token_narrow-v1-2-be792d64622b@meta.com>
-References: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
- <20261215-token_narrow-v1-2-be792d64622b@meta.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797354299;
+	bh=paZtdvF6lh+JmrgaDhOgicmPSdK+BEerrQ7OsNCP4f0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lFcGMdQrBCHpdVqNuYK2IxIFXmygUNdJIBkUX6yt7e02AGMX5fqN8cVqtA80Ctmya
+	 EFeroYx/FbWQV+5QAqEegwOc5iO1s3ah5gBlLEdPWPPDl63n+FaRzOpzstxzagdu6r
+	 Hl4eupsTNCOfwi/XhP8JF+eq/TA7Ws8707AOEMoaVOvZ+LtC3q460aMBzrkKum+v/K
+	 4QJuSIIn0QYPxAIzJtVGIhyfrNM+TwJ3rKmqyu02ZQU/rud+SHLRIFWO2n1wOFpkR7
+	 dg3XSwPfMk7MCcgiokKpu7bVBvNM3+kAwWkli2YTebMVTf//hwgq4pBOAoNGLXfR7L
+	 VLUD9jke8A8Yw==
+Message-ID: <41a85a8d-c7c7-45a6-85c5-346718d3ddd0@kernel.org>
+Date: Tue, 15 Dec 2026 17:04:55 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,96 +51,141 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:58:54 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 1/6] bpf: Allow section name for
+ BTF_KIND_LOC_PARAM address
+To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
+Cc: stable@vger.kernel.org, bpf@vger.kernel.org,
+ Martin KaFai Lau <martin.lau@linux.dev>, Eduard Zingerman
+ <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
+References: <20261214213350.856157-1-jolsa@kernel.org>
+ <20261214213350.856157-2-jolsa@kernel.org>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261214213350.856157-2-jolsa@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] libbpf: FEAT_PROG_BIND_MAP skips ARRAY map check and binds
-  placeholder fd
-- [Low] libbpf: bpf_map_create() and bpf_prog_load() check token_fd
-  instead of flag
---
+On 12/14/26 9:33 PM, Jiri Olsa wrote:
+> The BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST location describes an
+> address as an offset relative to the base address of the kernel or
+> module image.
+> 
+> That works for vmlinux, but a kernel module is a relocatable object
+> whose sections are loaded separately, so there's no image base the
+> offset could be added to.
+> 
+> Allow such a type to have a name, which is the name of the ELF section
+> the offset is relative to:
+> 
+>   [19] LOC_PARAM '.data' size=8 flags=0x6 vlen=2 values='address 0x40'
+> 
+> A type without a name keeps the current meaning, so there's no change
+> for vmlinux. A name is still rejected for all the other locations.
+> 
+> The name is already handled as a string by btf_field_iter, so both
+> dedup and the relocation of the module BTF work with it.
+> 
+> The BTF_KIND_LOC_PARAM type was added in 7.4, which rejects the name
+> as invalid, so BTF with section-relative addresses generated by newer
+> pahole fails to load there. Allow the name in 7.4 as well, so it stays
+> compatible with such BTF.
+> 
+> Fixes: 33c5a3278bdb ("btf: Extend UAPI to support BTF location (inline site) info")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 
-commit fd41b8c50f1fc21663f40963984ffaac0f9d55ea
-Author: Mykyta Yatsenko <yatsenko@meta.com>
+Acked-by: Alan Maguire <almagui@kernel.org>
 
-libbpf: Do not probe features that are older than BPF tokens
+> ---
+>  Documentation/bpf/btf.rst      | 11 +++++++++--
+>  include/uapi/linux/btf.h       |  6 +++++-
+>  kernel/bpf/btf.c               |  8 +++++++-
+>  tools/include/uapi/linux/btf.h |  6 +++++-
+>  4 files changed, 26 insertions(+), 5 deletions(-)
+> 
+> diff --git a/Documentation/bpf/btf.rst b/Documentation/bpf/btf.rst
+> index 94a81a9e99be..c3b8edfc9a8d 100644
+> --- a/Documentation/bpf/btf.rst
+> +++ b/Documentation/bpf/btf.rst
+> @@ -571,7 +571,8 @@ that value will be sign extended into 8 bytes.
+>  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+>  
+>  ``struct btf_type`` encoding requirement:
+> -  * ``name_off``: 0
+> +  * ``name_off``: 0 or, for ``BTF_LOC_PARAM_ADDR``, offset to a valid ELF
+> +    section name
+>    * ``info.kind_flag``: 0
+>    * ``info.kind``: BTF_KIND_LOC_PARAM
+>    * ``info.vlen``: number of 32-bit location value words
+> @@ -590,7 +591,13 @@ The ``flags`` field describes how to interpret ``values``:
+>    * ``BTF_LOC_PARAM_CONST`` describes a constant; the value is stored in
+>      low-word, high-word order when it requires 64 bits.
+>    * ``BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST`` describes an address offset
+> -    relative to the runtime base address of the kernel or module image.
+> +    relative to the runtime base address of the kernel image. When the type
+> +    has a name, the offset is relative to the runtime base address of the ELF
+> +    section with that name instead. This is used for relocatable objects like
+> +    kernel modules, whose sections are loaded separately, so there is no base
+> +    address of the whole object. For example, a ``BTF_KIND_LOC_PARAM`` named
+> +    ``.data`` with value ``0x40`` is the address ``0x40`` bytes from the start
+> +    of the loaded ``.data`` section.
+>    * ``BTF_LOC_PARAM_REG`` with one word describes a register number; with two
+>      words it describes a multi-register parameter.
+>    * ``BTF_LOC_PARAM_REG | BTF_LOC_PARAM_OFFSET`` describes an address held in
+> diff --git a/include/uapi/linux/btf.h b/include/uapi/linux/btf.h
+> index 11d65871d163..54399b43466e 100644
+> --- a/include/uapi/linux/btf.h
+> +++ b/include/uapi/linux/btf.h
+> @@ -232,7 +232,11 @@ struct btf_loc_param {
+>   *   of size, vlen and _SIGNED flag determines it. If the value requires
+>   *   64 bits it is stored in {lo,hi} order.
+>   * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST is an address that should be
+> - *   normalized with respect to kernel/module base address.
+> + *   normalized with respect to kernel base address. If the type has a name,
+> + *   it is the name of ELF section and the address should be normalized with
+> + *   respect to the runtime base address of that section instead. That's the
+> + *   case for relocatable objects like kernel modules, where sections are
+> + *   loaded separately and there's no base address for the whole object.
+>   * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
+>   *   with vlen 2 it is a multi-register parameter.  Register numbers are
+>   *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
+> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+> index 3597ba1b5594..4a4ee0296084 100644
+> --- a/kernel/bpf/btf.c
+> +++ b/kernel/bpf/btf.c
+> @@ -4837,7 +4837,13 @@ static s32 btf_loc_param_check_meta(struct btf_verifier_env *env,
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (t->name_off) {
+> +	/*
+> +	 * Only an address can have a name, it's the section the address
+> +	 * is relative to.
+> +	 */
+> +	if (t->name_off &&
+> +	    (!(p->flags & BTF_LOC_PARAM_ADDR) ||
+> +	     !btf_name_valid(env, t->name_off))) {
+>  		btf_verifier_log_type(env, t, "Invalid name");
+>  		return -EINVAL;
+>  	}
+> diff --git a/tools/include/uapi/linux/btf.h b/tools/include/uapi/linux/btf.h
+> index 11d65871d163..54399b43466e 100644
+> --- a/tools/include/uapi/linux/btf.h
+> +++ b/tools/include/uapi/linux/btf.h
+> @@ -232,7 +232,11 @@ struct btf_loc_param {
+>   *   of size, vlen and _SIGNED flag determines it. If the value requires
+>   *   64 bits it is stored in {lo,hi} order.
+>   * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST is an address that should be
+> - *   normalized with respect to kernel/module base address.
+> + *   normalized with respect to kernel base address. If the type has a name,
+> + *   it is the name of ELF section and the address should be normalized with
+> + *   respect to the runtime base address of that section instead. That's the
+> + *   case for relocatable objects like kernel modules, where sections are
+> + *   loaded separately and there's no base address for the whole object.
+>   * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
+>   *   with vlen 2 it is a multi-register parameter.  Register numbers are
+>   *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
 
-This commit skips probing kernel features older than BPF tokens when a
-token is present, checking map type support when needed, and allows
-bpf_map_create() and bpf_prog_load() to pass names when using a token.
-
-> diff --git a/tools/lib/bpf/bpf.c b/tools/lib/bpf/bpf.c
-> index 363e997b327a5..0091514e608ae 100644
-> --- a/tools/lib/bpf/bpf.c
-> +++ b/tools/lib/bpf/bpf.c
-> @@ -277,7 +277,7 @@ int bpf_map_create(enum bpf_map_type map_type,
->  		return libbpf_err(-EINVAL);
-> =20
->  	attr.map_type =3D map_type;
-> -	if (map_name && feat_supported(NULL, FEAT_PROG_NAME))
-> +	if (map_name && (OPTS_GET(opts, token_fd, 0) || feat_supported(NULL, FE=
-AT_PROG_NAME)))
->  		libbpf_strlcpy(attr.map_name, map_name, sizeof(attr.map_name));
->  	attr.key_size =3D key_size;
->  	attr.value_size =3D value_size;
-> @@ -365,7 +365,7 @@ int bpf_prog_load(enum bpf_prog_type prog_type,
->  	attr.kern_version =3D OPTS_GET(opts, kern_version, 0);
->  	attr.prog_token_fd =3D OPTS_GET(opts, token_fd, 0);
-> =20
-> -	if (prog_name && feat_supported(NULL, FEAT_PROG_NAME))
-> +	if (prog_name && (attr.prog_token_fd || feat_supported(NULL, FEAT_PROG_=
-NAME)))
->  		libbpf_strlcpy(attr.prog_name, prog_name, sizeof(attr.prog_name));
->  	attr.license =3D ptr_to_u64(license);
-
-[Severity: Low]
-Should these checks test BPF_F_TOKEN_FD in map_flags and prog_flags instead
-of a non-zero token_fd?
-
-The kernel checks BPF_F_TOKEN_FD in map_create() and bpf_prog_alloc_attr()
-so that fd 0 is a valid token descriptor.  If an unprivileged caller passes
-a token on fd 0, this falls back to the tokenless global FEAT_PROG_NAME
-probe, caches FEAT_PROG_NAME as missing, and silently drops the name.
-
-> diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
-> index adb5d2e7fdfa2..639c2c2ef79da 100644
-> --- a/tools/lib/bpf/features.c
-> +++ b/tools/lib/bpf/features.c
-
-[ ... ]
-
-> @@ -760,12 +766,15 @@ static struct kern_feature_desc {
->  	[FEAT_EXP_ATTACH_TYPE] =3D {
->  		"BPF_PROG_LOAD expected_attach_type attribute",
->  		probe_kern_exp_attach_type,
-> +		.pre_token =3D true,
->  	},
->  	[FEAT_PROBE_READ_KERN] =3D {
->  		"bpf_probe_read_kernel() helper", probe_kern_probe_read_kernel,
-> +		.pre_token =3D true,
->  	},
->  	[FEAT_PROG_BIND_MAP] =3D {
->  		"BPF_PROG_BIND_MAP support", probe_prog_bind_map,
-> +		.pre_token =3D true,
->  	},
-
-[Severity: Low]
-Does FEAT_PROG_BIND_MAP also need .map_type =3D BPF_MAP_TYPE_ARRAY?
-
-When loading an object with a .rodata section under a token that denies
-BPF_MAP_TYPE_ARRAY, bpf_object__create_maps() skips creating the .rodata
-map because FEAT_GLOBAL_DATA fails, leaving map->fd as a placeholder memfd
-while obj->has_rodata stays true.
-
-Previously, probe_prog_bind_map() also failed under that token.  Now
-kernel_supports(obj, FEAT_PROG_BIND_MAP) returns true, so
-bpf_object__bind_rodata() calls bpf_prog_bind_map() on the placeholder
-memfd for every loaded program, failing with -EINVAL and logging warnings.
-
-Setting .map_type =3D BPF_MAP_TYPE_ARRAY here (and skipping !map->autocreate
-maps in bpf_object__bind_rodata()) would avoid binding uncreated maps.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-token_narr=
-ow-v1-0-be792d64622b@meta.com?part=3D2
