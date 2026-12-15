@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350984;
-	b=SqiAclUOkGvEjHqRfPgpgVoUf2Idl2eiT47AbjzHzWSP+yXvihvRdGlUZcAYtE1aaFF1
-	 G3GCJ62iUG5RQoHYajbY2Tn0Z3Y0yLP63GpWv83c2gVcU5X4CdJCDbUbE2ffauHIKyqLK
-	 6zioYz0kb/LNIoa74aCuo/XfanWPf5btEEJrMdaKIEdaY7AEnQ+2e8eoC7VUOLRMunFHd
-	 gZLvqBrJQrB40uC6sgH32oLRQuHeBC6moEl8/0e01L6Jw8H37vF/BQy/T3l4ZmmwtUOlp
-	 m6uNaBk6sBp4P9lt5ASiGMVw7oQ7W3z4RMffSDPAL6B9xu5gZU1+TWt1NKowopQdNxA==
+	t=1797351237;
+	b=KFvO9UaUoiqy5Mb7vKZaq8hInDB8goCdgsd9IeVD/cIDuYhxmTJzAfsSpTq89mmuvuSE
+	 ly1n8+LILg5ZfUb4UQVx4O8tszNJDgX4ZoXBubHXV8XzfGOJt24bUtcPHDow8erQBbTqP
+	 /zlUFIeGy73Ychm6cSTcZgtUP25E6LuYU7BQWCEN9ht9MLd7M5nVwI3DsfSvcG9ymI+kh
+	 4zSUS/jsdBeSY8F9y3kh/tg5larFbmTCZfvnAHSN1cwL1dlwa2OTlunXgAn1z4cFsqjFL
+	 gMfRgC9SS5jjFE6yi5Rz9VI1OD0H36LYaxAoQCIbTQsFylvhQew3WFCBxoQLbgact7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350984;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351237;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XzVi240LWl/UWYjpqv0DiW6aBjOWXhrD4igD3TGX5kk=;
-	b=WDk1/o9IzjyjI4xZ08L913TqgND4q37EHmyUSKTPh+nyCWMnG71Qfo36MhzyMhDFdpYP
-	 GUyFUa1hwdWlWgR1msRAVVe5ivu8DO6T7+DuNwCCJ3ouc4U5ToQIYF5XFWrlBguvDdu+D
-	 yu2MBrvKlCOi8XLMBrxlood5gwcoIqxeVhyvRVk7gGOLHfD0HlKgQN3oLm2fQwl+eDC+e
-	 ueP9Kxz3L1ZDbaacPuS5p94yrD8mtZvU0cQGYMzgQJl5O8OE1/kFGigUi1SIKvhMU81WS
-	 evsVpHmZajuALv2Qt8/ZKjO3bz4zZY8r5efuxXhTN7Kh2CClE9YAh5KlJKgizkJCTvw==
+	bh=RJpE+w9j8HBErKH5TB/1moOWoC8pvTK0nOQQUnk2kLk=;
+	b=gwqPum3ELn7qp/usBBNBgc0Gmdla9XmpJoMmHFeW3m6XG8dJ121nnruSrr+6zFbHp1pz
+	 L6mrtO1tyFJWaofOSrrCo4naKvaNBTzmm6qplSgT2c5up3YprwA0FWpPrnlco9G1KNI3i
+	 xxVCWkYnEwvxc1ngatbhGebkR5YLJGzwWUtyNH8a7aAOMHsPmXeUAr076nsWFwTBvern8
+	 LMDZKSGS9+2kOYY2qaHOlTTHJJE7rro8qyt0FEnJwmTIggivBAL8D/Ss+reJ2ZKSGYvYE
+	 6trKksltaBN8iqWT2wBaepWx2ml/4wcdKGqHP/j3kL5QxPEymqjNsrsC9btIRU9/yoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bt3M7zTq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEtR8UYd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D9CD606A31D
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:09:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDCB606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:13:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bt3M7zTq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74DB1F00936;
-	Tue, 15 Dec 2026 16:09:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEtR8UYd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F391F00936;
+	Tue, 15 Dec 2026 16:13:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797350983;
-	bh=XzVi240LWl/UWYjpqv0DiW6aBjOWXhrD4igD3TGX5kk=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Bt3M7zTq0Id0Jz8gnmihwOteK6tK9lQacc/PIttpZj/N8Dm5n1aeoLiz9mARzy9wx
-	 OQ4n/t9p8BythPFr0lBmDdmq6ERsRpYBoi9lqxu1vNB4gk2Q9vPTqtiaTWjppfT/+0
-	 mstuWYS3+9qo2M3ezQXsjq5R9wPy3b2N5Le6m++jEC3obMOOmbJa2TN6UZ3ZyuZpp/
-	 wdKXAIRzuIun8n1STxCmIwX9k38qofQiU36qkaNtwBJnO9x8HJFHNW119cYBzcv91q
-	 xlz8t9qEpLbVPodm1gEn4R+8e7O7nWaxYlmyQiWaInCCa1rr5vkANgfpOIj1z9pOeg
-	 KtjfT0SZUuu8A==
-Message-ID: <sashiko-outbox-271049@kernel.org>
+	s=k20260515; t=1797351236;
+	bh=RJpE+w9j8HBErKH5TB/1moOWoC8pvTK0nOQQUnk2kLk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EEtR8UYdSFHc2HocYkojkvUQI+iSktOAXUFPsP4NR2ZT95IZXyn5MKbAi4uw5p7XQ
+	 qxpCqEKWwLDSiWP5hRWfpRvUCYWkgEtly1Ie5AvGWLPDLlM6Denabi805iUHM1DoTU
+	 iOPrDlHiodw7FRtzEQ6v3f/M3Tqnd1ilGq9f/b/jy8LKiiKm2jrMqiyCqVz4p4CjkN
+	 UE+Cug8IwZCWdwaNSrUJ23waAKh7TE7uOKWi3Jlr4WUvgobrSXkuFk1DmVPCD79EZN
+	 BUBXKeZdbuvQfVZywKJnSQX+Df7jHIuV+JPPWFd4hDsvNfhdEhEwzX6gNLDlwa/ZKL
+	 r9m4BC9TsPQQw==
+Message-ID: <sashiko-outbox-271057@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 10/10] selftests/bpf: Add tests for the ring
- buffer record API
+Subject: Re: [PATCH net v3 2/5] geneve: restore inner protocol after
+ GRO-hint decapsulation
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <517d56c28eba37916fea1b80c01e5eeae4318d31.1797349889.git.memxor@gmail.com>
-References: <cover.1797349889.git.memxor@gmail.com>
- <517d56c28eba37916fea1b80c01e5eeae4318d31.1797349889.git.memxor@gmail.com>
+To: "Kyuwon Cho" <kyuwoncho18@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <8dc29511d9b7d948a19834d200019ebd379fe5f5.1797260836.git.kyuwoncho18@gmail.com>
+References: <cover.1797260836.git.kyuwoncho18@gmail.com>
+ <8dc29511d9b7d948a19834d200019ebd379fe5f5.1797260836.git.kyuwoncho18@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,77 +61,70 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:09:43 +0000
+Date: Tue, 15 Dec 2026 16:13:54 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] selftests/bpf: race with irq_work wakeup in subtest_manager()
-  wait_both
+- [Low] geneve: geneve_post_decap_hint() drops skb->inner_protocol_type
 --
 
-commit 9b0287864c2c1a11c14aa23f8d57e65eb7c70230
-Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+commit d14548b2a4b8ea16fc9fed04b1b7a7653d994e30
+Author: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-selftests/bpf: Add tests for the ring buffer record API
+geneve: restore inner protocol after GRO-hint decapsulation
 
-This commit adds BPF selftests covering the ring buffer record API
-(ring__next(), ring__release(), ring__rewind(), ring__invalidated(),
-ring__new(), ring__free(), and ring_buffer__wait()) for regular and
-overwritable ring buffers.
+This commit saves skb->inner_protocol before iptunnel_pull_header() in
+geneve_udp_encap_recv() and restores it in geneve_post_decap_hint() before
+setting skb->encapsulation.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/ringbuf_rec.c b/tools=
-/testing/selftests/bpf/prog_tests/ringbuf_rec.c
-> new file mode 100644
-> index 0000000000000..b32fa2a9abb10
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/ringbuf_rec.c
+> diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
+> index 0ab729f055ea0..ee60449ffdbdd 100644
+> --- a/drivers/net/geneve.c
+> +++ b/drivers/net/geneve.c
 
 [ ... ]
 
-> +static void subtest_manager(void)
-> +{
+> @@ -628,6 +628,7 @@ static int geneve_post_decap_hint(const struct sock *=
+sk, struct sk_buff *skb,
+>  	 * After stripping the outer encap, the packet still carries a
+>  	 * tunnel encapsulation: the nested one.
+>  	 */
+> +	skb_set_inner_protocol(skb, nested_proto);
+>  	skb->encapsulation =3D 1;
+> =20
+>  	/* GSO expect a valid transpor header, move it to the current one. */
 
 [ ... ]
 
-> +	/* ring_buffer__wait() returns the number of rings with data and consum=
-es nothing. */
-> +	ASSERT_EQ(ring_buffer__wait(rb, 0), 0, "wait_empty");
-> +	if (produce_n(ow_fd, 0, 2, 16))
-> +		goto out_rb;
-> +	ASSERT_EQ(ring_buffer__wait(rb, 1000), 1, "wait_one");
-> +	if (produce_n(normal_fd, 0, 3, 16))
-> +		goto out_rb;
-> +	ASSERT_EQ(ring_buffer__wait(rb, 1000), 2, "wait_both");
+> @@ -701,6 +702,7 @@ static int geneve_udp_encap_recv(struct sock *sk, str=
+uct sk_buff *skb)
+>  	}
+> =20
+>  	opts_len =3D geneveh->opt_len * 4;
+> +	nested_proto =3D skb->inner_protocol;
+>  	if (iptunnel_pull_header(skb, GENEVE_BASE_HLEN + opts_len, inner_proto,
+>  				 !net_eq(geneve->net, dev_net(geneve->dev)))) {
+>  		dev_dstats_rx_dropped(geneve->dev);
 
-[Severity: Medium]
-Can the wait_both check race with r_cb's asynchronous irq_work wakeup and
-fail spuriously?
+[Severity: Low]
+Does saving only skb->inner_protocol and restoring it with
+skb_set_inner_protocol() drop skb->inner_protocol_type when the incoming
+GSO packet uses ENCAP_TYPE_IPPROTO?
 
-Both rings are registered on the epoll fd with level-triggered EPOLLIN.
-After wait_one returns 1, r_ow still has unconsumed records, so
-ep_deliver_event() re-queues r_ow onto ep->rdllist.
+When a GSO packet from an ipip tunnel over FOU/GUE is encapsulated in a
+collect_md Geneve tunnel with a supplied GRO hint option and forwarded over
+veth, geneve_build_skb() preserves ENCAP_TYPE_IPPROTO and
+skb->inner_ipproto into geneve_udp_encap_recv().
 
-produce_n(normal_fd, ...) then commits records to r_cb and queues rb->work
-via irq_work_queue().  Because bpf_ringbuf_alloc() initializes rb->work
-without IRQ_WORK_HARD_IRQ, bpf_ringbuf_notify() runs asynchronously (for
-example via irq_workd under CONFIG_PREEMPT_RT).
+skb_set_inner_protocol() unconditionally sets skb->inner_protocol_type to
+ENCAP_TYPE_ETHER, reinterpreting inner_ipproto as an EtherType.  Downstream
+callers like xfrm_get_inner_ipproto() then parse skb_inner_mac_header(skb)
+as an Ethernet header instead of an IP header, corrupting xo->inner_ipproto.
 
-test task                         irq_workd
-produce_n(ow_fd, ...)
-ring_buffer__wait(rb, 1000) -> 1
-  re-queues r_ow on ep->rdllist
-produce_n(normal_fd, ...)
-  irq_work_queue(&rb_cb->work)
-ring_buffer__wait(rb, 1000)
-  ep_poll() sees r_ow ready
-  returns 1 immediately           <-- wait_both expects 2
-                                  bpf_ringbuf_notify()
-                                    wake_up_all(&rb_cb->waitq)
-
-Because r_ow is already on ep->rdllist, ep_poll() returns 1 immediately
-without waiting for the 1000 ms timeout or for bpf_ringbuf_notify() to add
-r_cb, failing the wait_both assertion.
+Saving skb->inner_protocol_type alongside the union value and calling
+skb_set_inner_ipproto() when it is ENCAP_TYPE_IPPROTO would preserve the
+discriminator.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797349889.gi=
-t.memxor@gmail.com?part=3D10
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797260836.gi=
+t.kyuwoncho18@gmail.com?part=3D2
