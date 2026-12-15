@@ -1,51 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.119.12.212
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353390;
-	b=WxMn1uLHNtj67yNhPMZGBlMbNkAoRGkVK2M9wpwMb49Zc8rV1HSQVuXx8DDKYJpXiCAz
-	 mXrKlpbvuXStJpwlKafmCXv8L+u1Mng4oYbqoSZyHZxnYhLT9OF41iNtYN0DOHCgXcb+F
-	 Avt21LbSyi8206PJ2rGLynddMq2p9VscmJG5ra7mO7og7dFjnt8MkhTfhuDsEtpT1v51J
-	 6D+eAKdZccGiaAU3J3pefjGgndGXMVUYOCgU6HUKOkoguYjz4ASRuXDs9fLEZ8nSmS1gX
-	 jKzv261dR+rPwGaTpf9tS/yPxhFJpq1Vrp3MLBEJBpvZd10srOkKh4JVGMSJHrEjgXg==
+	t=1797353459;
+	b=j+dPY9jJKG/YUXkxEGFJBL4BpMLPqCbquT09H/3+Kcr6qBWApGD1p3OLZLL7x+J2h+Of
+	 CgN5Bj3ON34h9n224qBJa2mbomEp5mzsK1YBP5wvEc5zT2xP7CqAJT9N4HcKOtVC9e3XJ
+	 3ZMqjjNtPPvCsHFCPer/zf57WtQEzkshlY98KCkGp8+WtqZbGeDX3s2oPvN3rvP5b7ERZ
+	 D5SvHnVBcENPoih41VazhkzJKh1hDcYQbcendj5t2M6NPHUkOQfdfG4kaVMXpNLI6Au2k
+	 jHx4EAKbE1KHsEDGis2idCBCzIYPq6Y1lV+tNwTLQt+uERCJPaCAUFWHC01iHpxJqag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353390;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:Cc:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=zQUbfVpE7ZO0CL4TX2L1WuYnsEBV87x6lcyJdWwdUSs=;
-	b=jCcPbxhF8c9SrtyvBZqPJdY/Ip+XrPhlBADOAiP+fehFziw/mBUBwKqUbXqKoiJ2LXJe
-	 20HQDAwVAumsIguwlEXmaN3pPvWBxk4VLCXRU4tsSB3qAwcsQr7WnOw8Oqfbg9pIIEMqZ
-	 AT+9EjOJkCeKPkiSv9msE5bhrmB1d6JT+ZE2XjYxhntdXeifn9Kg5rjNmBfgOIvPIys7H
-	 uhRVZ367eS/evD1V7xIsvarwP9paWgAYbFdaA6TxnplPREqhouAqZpeN74V3V0nRNOAhU
-	 LeEYSZnJeSwzNCdIb5b9xYA+SNrCuUmd8HHFtM1qHCP10q6tA0MDg8bKp2rKF3E2IWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353459;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CHWHR0+L3xbjs7E1IP/2YNLgR71r9zqIJcCwoKLfkQU=;
+	b=ltVVsVaUvFQAqoLZR9mh86WCMA2ziFjH74HLfUQkqp6MuxUP+fcO5aMVl3qRvkpDBYod
+	 T1jK2iMHEiQamdrs1Auchv9m9Fv2v2O9LapjKjoLIwktb9SNw+DU9TsA5Q3XBvc5pVehj
+	 PF+silGUSCgc46HiV45T0NWqfWgEX13qn5FhdXoGLlFjd7E4Ab4e6oJKJtKdLN9bDt9as
+	 ws4Mudn9LtxaWa1fRria0OdQBmaQ4BDQMbVcFySDoaujrG1DRmLWDHG5u4Ut+b4c/oSMF
+	 y2GWc8hFpFvKXHLQdgHE0Ltd7yXkDIs8fo5FxxMMWVjfSVMTgM7HhKOS0nO7q2IejMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maze.io;
-	spf=pass smtp.mailfrom=maze.io;
-	dkim=pass header.d=maze.io header.i=@maze.io header.a=rsa-sha256 header.s=dkim header.b=svQGYeTE;
-	arc=none smtp.remote-ip=93.119.12.212
-Received: from ender.maze.io (ender.maze.io [93.119.12.212])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJz8KsNk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD8A606A326;
-	Tue, 15 Dec 2026 16:49:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD8A606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maze.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maze.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D469606A321
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:50:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maze.io header.i=@maze.io header.a=rsa-sha256 header.s=dkim header.b=svQGYeTE
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 214842B8E2C;
-	Tue, 15 Dec 2026 17:49:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maze.io; s=dkim;
-	t=1797353380; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language;
-	bh=zQUbfVpE7ZO0CL4TX2L1WuYnsEBV87x6lcyJdWwdUSs=;
-	b=svQGYeTE4Jx5+ppuUv0uw1jRIPNnElEeBCtxyDTmfFB1Adh5MBmwVBZrvKIWND7wbTyKdB
-	lWMseCsRcupHuspL9LuNQFjc/f/JGRfIHp+Q0ttSo+1/pbw1KpXRh499bqzlknnxOIFsUr
-	NyyDbqYO3ecgR/Uwda3DpvmEb5xKR4AJHh+pGmif8QI+3o0t1QU8E4loh7VtEos2m6QFXT
-	fVnDo11xE2Sy/lWXPYsSV/WLLaW5JOyWg3TwfkxTdRgIviSKIB+yftAtMNWjol3CpwweB0
-	ZjZhC7Q82MzQzFs1kl8iE2mSeqyPn0LeI1RIpIpAAn8YfLxGSUc0OFBBlIbXGg==
-Message-ID: <c38806ca-f061-4315-955c-b42e101105e5@maze.io>
-Date: Tue, 15 Dec 2026 17:49:39 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJz8KsNk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D2BF1F00936;
+	Tue, 15 Dec 2026 16:50:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797353459;
+	bh=CHWHR0+L3xbjs7E1IP/2YNLgR71r9zqIJcCwoKLfkQU=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=bJz8KsNk5lANesNHzZqNLYTbp7FffnCkYuIrHRj3/usikCDaJpvvye8TRBAjnq7Ph
+	 7bJnD6Simx5g7t9gBh/b2CskbcT7yx+9qiDuiceqm8b+Fzqgv4sv8rDjthhJP9lrDw
+	 1HyTElVm9jJut38LQ4l6Hn60+K8X7ru3SPCxe/9emRBQ/HYfUuGdsF00WaP0M7Fob1
+	 64XFY0ETbmBDQGF5rVFVeLLdaSxSMwBnQh6qGk9NC5ApAK/VzUtFJKtF46K1dv7Z2s
+	 EBhwNYcRW1r7d+BLxe6IDplgi8GTaUqXk8qni2UxZSXQddb+hWO/7LEu3yLFp/pceY
+	 7D8aIl8M18ODg==
+Message-ID: <sashiko-outbox-271112@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add per-CPU data, fd_array and arena
+ features to enum bpf_features
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <20261215-token_narrow-v1-1-be792d64622b@meta.com>
+References: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
+ <20261215-token_narrow-v1-1-be792d64622b@meta.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -55,66 +60,59 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (macOS/Silicon)
-Content-Language: en-US
-To: stable@vger.kernel.org
-Cc: bpf@vger.kernel.org, Eduard Zingerman <eddyz87@gmail.com>,
- Daniel Borkmann <daniel@iogearbox.net>
-From: Wijnand Modderman-Lenstra <maze@maze.io>
-Subject: 6.1.y: ld_abs subprog exit backtracking fix (CVE-2026-98085) missing
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Tue, 15 Dec 2026 16:50:58 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] bpf: BPF_FEAT_PERCPU_DATA unconditionally advertised in enum
+  bpf_features
+--
 
-6.1.y has carried commit ee861486e377 ("bpf: Fix ld_{abs,ind} failure
-path analysis in subprogs") since 6.1.183, as de1055e7f9e6. It does
-not have the follow-up 387b1baefbb7 ("bpf: backtrack_insn(): Handle
-ld_{abs,ind} subprog exit edge", CVE-2026-98085), which went to 6.6.160,
-6.12.114, 6.18.57 and 7.2.7. I assume it was left out because it does
-not apply: 6.1 has no backtrack.c, no bt_subprog_enter() and no
-per-frame backtracking masks.
+commit e99b95a94230c2dcf898f499c5d8b4ed2d27fc99
+Author: Mykyta Yatsenko <yatsenko@meta.com>
 
-6.1 cannot hit the oops the selftest was written for, since it has no
-frame index to underflow. It does still have the other half of the
-problem: after the implicit exit that check_ld_abs() models, precision
-backtracking walks back through callee instructions with the caller's
-register mask. Below is the verifier_subprog_precision selftest
-ld_abs_backtrack_both_paths (from v7.3), loaded with BTF and log_level 2
-on 6.1.194, x86-64 in qemu:
+bpf: Add per-CPU data, fd_array and arena features to enum bpf_features
 
-   2: (bf) r1 = r10                      ; R1_w=fp0 R10=fp0
-   3: (0f) r1 += r7
-   last_idx 3 first_idx 0
-   regs=80 stack=0 before 2: (bf) r1 = r10
-   regs=80 stack=0 before 9: (20) r0 = *(u32 *)skb[0]
-   regs=80 stack=0 before 8: (bf) r7 = r1
-   regs=2 stack=0 before 7: (bf) r6 = r1
-   regs=2 stack=0 before 1: (85) call pc+5
+This commit adds four entries to enum bpf_features in kernel/bpf/verifier.c
+so that libbpf can detect per-CPU global data, fd_array_cnt, exclusive map
+checks in fd_array, and full-range arena offsets via kernel BTF instead of
+probing with a SOCKET_FILTER program.
 
-Insn 8 is the callee's r7 = r1. It is applied to the caller's r7, which
-moves the mark to r1. Here, the walk then reaches the pseudo call, gets
--ENOTSUPP and falls back to mark_all_scalars_precise(), so this program
-is harmless. But if the callee sets r7 to a constant instead, the mask
-empties at that instruction and backtracking stops early. The caller's
-r7 is then never marked precise, which is the unsound pruning the CVE
-describes. 6.6.164 handles the same program correctly (mark_precise:
-frame1: regs= ... before 8, then frame0: regs=r7 before 0).
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> index 7ed3721194b23..8dad1c45e80ec 100644
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
+> @@ -56,8 +56,12 @@ static const struct bpf_verifier_ops * const bpf_verif=
+ier_ops[] =3D {
+>  };
+> =20
+>  enum bpf_features {
+> -	BPF_FEAT_RDONLY_CAST_TO_VOID =3D 0,
+> -	BPF_FEAT_STREAMS	     =3D 1,
+> +	BPF_FEAT_RDONLY_CAST_TO_VOID	=3D 0,
+> +	BPF_FEAT_STREAMS		=3D 1,
+> +	BPF_FEAT_PERCPU_DATA		=3D 2,
 
-Since precision tracking only runs for bpf_capable() loaders on 6.1,
-this needs CAP_BPF.
+[Severity: Medium]
+Should BPF_FEAT_PERCPU_DATA be advertised unconditionally in
+enum bpf_features?
 
-For 6.1, the simplest fix may be to make backtrack_insn() return
--ENOTSUPP for BPF_LD | BPF_{ABS,IND} unconditionally, so that crossing
-it always falls back to marking all scalars precise. The alternative is
-to revert de1055e7f9e6 in 6.1.y. I haven't tested either.
+bpf_check() emits enum bpf_features into vmlinux BTF unconditionally, so
+BPF_FEAT_PERCPU_DATA is advertised even when per-CPU global data is not
+supported.  percpu_array_map_direct_value_addr() returns -EOPNOTSUPP on
+architectures without per-CPU JIT support or when CONFIG_BPF_JIT=3Dn.
 
-5.10.y and 5.15.y also carry ee861486e377 (since 5.10.265 and 5.15.216)
-without the follow-up, but both are now EOL.
+Even on supported architectures, bpf_do_misc_fixups() sets
+prog->jit_required =3D true, so bpf_fixup_call_args() rejects the program
+with -EINVAL when CONFIG_BPF_JIT_ALWAYS_ON=3Dn and net.core.bpf_jit_enable=
+=3D0
+at runtime, which a static BTF enum value cannot reflect.
 
-Thanks,
-~maze
+As a result, libbpf (in bpf_object__create_maps()) and BPF CO-RE programs
+checking BPF_FEAT_PERCPU_DATA will falsely treat per-CPU global data as
+supported, autocreating .percpu maps and failing on load with -EOPNOTSUPP
+or -EINVAL instead of falling back cleanly.
 
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-token_narr=
+ow-v1-0-be792d64622b@meta.com?part=3D1
