@@ -1,55 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309139;
-	b=ChR24R8uIJdRKpbRlPfnMO29v761b8kGsTdJMzkYzLDFEoNkhxrDvIrU+cMsE5fUDXXE
-	 hr15tvh4bFfH1heT29rgN3gmPRJEOf3GYWf+4HiKd+BEomcyjJbYbnNsm7mXVaUsebFEM
-	 XifNVXhM4ycAshne7APXQb8a3No7YfOlYB5tGJ27vbIve8/KlL6HjjRAoufIENNBQle9n
-	 BH84TD/dFNhkDnJQ/wVK18mwPg/rrTRVYm955XPA58OYe8rduVZ/InKUlzO00JZW5Ay1/
-	 21QVE+BjMNmqDcXwfzXBS58Iop9jYsYEJTpSLe2qLuyQUv0PyeS9ybyXuLZxEAedT7w==
+	t=1797309318;
+	b=BpOgLGbQSwYztZhzTrQcedpYHOnVRxSyYR7g/wsCNKi+cf0FV41GVO8KD0yJY5DAAPa4
+	 9W6BHm1BgstNHyNww7GX41g58Zbm2EOxFyOXurn82gAv90F13xNL95txrvryLR9JbcpS2
+	 12CovMXrpVYGeeonaGQmtodMOvnTPtysEZY5VwepY+ssDAPbEcqRxlkTBBQzCtKF9xCNI
+	 3gRp2w3rLmSM/dUB5jNGDW+IACjzAGXGiqRxPZInOOf2SPNjqb9KWC8wmmYctTYdiCWpY
+	 gIxYa+cugeJe/orv30Px2CTh0/ODrMUJDmFRUgWbtjR2TaTRFrAaMUycnHaayE4AA/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309139;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iGh25VWnpwW7azrTdLZQzb7FhLXNXOLmB8wFgiHNIto=;
-	b=ewNvvSxJICYT4s5ef2QwUGjjRxmtUrjmdKRV8eaMubhWTULN4xkVceY+GFkB95ruOjJZ
-	 MNdMyca0boboQdbnkB/DQ+uMrPywcKG/hW67qqFB0+UODqMd3YE6gq7lB0l/TAZLtBMN2
-	 UC6msYG4g5LuoUrxXC93tkodKu6xB6cVSiBW8BkewWjOrKuCXz8rj56bdNKKFPGdhDdju
-	 bhxdyHkS9KxYLfWq9/r7Tfb2U8U9yGqlw1OEGohwaXeTZJ/8Fj2CwsaL8xazNVn0bo47M
-	 qqt53A+2hms1QCbmsuB6tLhLSKnx83+OENFplZTxCD44V+d9K7VqEVKl+lMVcvw4S5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309318;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=yzdiesT3Gxkorp5lfDYoxXfZnzcZ3AiMfPc2PCEMhQY=;
+	b=fYz7mRuWq47J5kba/ss6MpYPiYVZyPQEHy9jWhC9weTL6yEUq5lI5emgVdRBEas/9OEk
+	 +5j1EOmfKN6gk8qIGMmIhtDmGm+QwgDASF5RwQ+b3KzOl1NQBCx5pDxk09H7wqQOlNRhv
+	 aIyUkI/cQg5E6TrD/WViOwVNaOyILWevx2PjwHsJp2etyaZL5kg/rpgJuqkEICvIAeZCS
+	 uQGpMh7fj+enAcAka9KBxEws6Lne0CRBVxP30z6g0Ng7f/uF55fJ1/ZFgBgSAI1HogEIi
+	 e/mE63H/JS5NRPCVJywto9Bqv4IJUEbuawUL3RUQ8j8DFgpEW565lj73RxgB9fruU8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HceH5nfZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1YK1iZD;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D03606A31D;
-	Tue, 15 Dec 2026 04:32:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C10E606A31D
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 04:35:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C10E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HceH5nfZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A55631F00936;
-	Tue, 15 Dec 2026 04:32:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309138;
-	bh=iGh25VWnpwW7azrTdLZQzb7FhLXNXOLmB8wFgiHNIto=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HceH5nfZqBtB5yaMuoYadTVgl+Zjh4na9tQqYkIxgFH6OwciaIWYgE5q7X1pNqIj7
-	 8XfjwmSJxqioJlzW8rWQ5src3yOkDx0yYqbMFb1vBjLp8l+y8FplvDvzBDhewf3H13
-	 jp5EsXOdF9uu2YuFNPDOkpwX0C+WS5IiKtIiBPwI9lHAZ68jUN8Y6p2ajTtOCxvlEM
-	 Ccb1+hfbZW45GpxR7WoMZrd6ufY8z69+PawZ+SWkp8MYqMWoFkX3Ukad8BNfzXSqdB
-	 jk9ekqlH4QRh4wkDfBQ/NVobGPZtUIHg2BtvHWI2RUcenTUWd4xLL7aSbvbrxAJ4M8
-	 Q5f/z2oW+JXNQ==
-Message-ID: <sashiko-outbox-269982@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] perf/core: drop oversized PERF_SAMPLE_RAW records
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Uphold Justice" <justiceupholdyqm@gmail.com>, linux-perf-users@vger.kernel.org
-Cc: bpf@vger.kernel.org
-In-Reply-To: <CA+TLk-7HHEkMC1cb05PdU0cz+qaxKWZhk4WoNCgeCBFhHeiCzw@mail.gmail.com>
-References: <CA+TLk-7HHEkMC1cb05PdU0cz+qaxKWZhk4WoNCgeCBFhHeiCzw@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1YK1iZD
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso147488a91.3
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 20:35:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797309317; x=1797914117; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yzdiesT3Gxkorp5lfDYoxXfZnzcZ3AiMfPc2PCEMhQY=;
+        b=u1YK1iZDKX/O8KhOCN2lL3suup3970xPa4EImaFnsOf+od/bLidbTysE0gfTpw2PLR
+         QNZf60wGcplEx/6OaWAd2pFaplM6GzC/piXXdDlMJE5FSbvWTZ8JlkNJ8rT64U6TAVXz
+         vcu/ks1nC9KIDiJ2B6w1BSFvvk2ZBucSOBvZQulfW0DgHm0xyrhWNnlmTTJ63PgvS5H9
+         AArD2M7zz4pNZUx1Z0IIJVWTDCuNaLiIwGgL6mvLD/ENROgTF95mXbFkC6fLdAsS1MWs
+         h2RswTuJS8OjYB2YqgwTFhk+SEfBu/lN87cknBGiodfCp6yNPOmmB3qxINv9LcCUvM4P
+         51VA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797309317; x=1797914117;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yzdiesT3Gxkorp5lfDYoxXfZnzcZ3AiMfPc2PCEMhQY=;
+        b=U8iX1lOgJAVCUB78LJDF3N3ATak5cY9sgYP0qEmJzHUkFipe+911CMUQtAbut3cx68
+         PLsjqNsfoOY6qzs1/J6ci8orQ0pN1LSNJQq+bxGXGsiONIM+HcGzf72DssJXJe/OfYIH
+         pU6WJTMRbQCOhfUhfTqpy65iShpIo+BMl9wtDYQi7nD5qwpX+lYUkU5wB+vU3qvfHXK3
+         3YD4IYNTiIeTk3RrLY6rUQDcgtCJEx65ZcGik2FA95/wcYe7s+7P6iPjHd/EbupaXHqT
+         26z9ZuvfWxMwwXFefTEzNQa24JnYREQDewqDHafG/SJgMWGJWxf0E4zD4nUe9I8oqznd
+         XZqA==
+X-Forwarded-Encrypted: i=1; AL+hErG56gBFRLMb5tzvh9sQvAhd3Q6cYyvUXibLPb4/bjj0qSOysR/fyeEwkdsL+/cl1Yx1rn8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpDiWGem1VCnVDFaTpWwAiaQR6g5lTLXkllMvfVKggrWvf1VQH
+	nMCHz+YX6PcpySMLKZlCmryj/vLF3d58Htrd0C3F7AdaxhJxXmy31N2w
+X-Gm-Gg: AZFdTZcQqpjlbyVzyjkp7c2AnvBe9G7UUk+ommqhLWaCHKeSnzdYZw0sHXsPpoux8kl
+	DQxZ/m7rj4YZewtgRfntrJp9y8o+9bSFzGZgzwzhRKA5F05EAcaFQHYAAMT5/bwd5JjO91vgUAb
+	jNGs7lPXf6WcePJD00pyR8ydhWPy9j4oTea2IDYnBAgLh8tuRaSsegGQSYnpDjWEDy+eOhy7Ezb
+	L5pw0d6vzTZiinv0yA/XScrUkqhecGTr31p9In/nrJ1neMtvX7+mIZg4rAPHRRSzM4qSzzTReTN
+	Mf9O8hK6ZjLy17oPE0c/17WDuqyQDp+aRyzvJHBW9mRlwPey8WLPQ2mUU4ACKXaMuujfJpOb16e
+	k/ez9BucyEFJALLVAIJ0L12jjTEDBoWAIYZuWwuQgAB+3IfXkagA0VhR24OmbublfQADqeD0Q7I
+	sw0Mk54mQIC7zliUv6Iedc5ofdieKJ58kGDu8TQh2n9Jr6MUpqrfhJ1TvVOMo3jG6VnVSC8Ro/Z
+	G6hIUXNnhgSSsdHlT4sBO6oTeadKzwvDHLWLPBzaxXWYUNNFBmia3wB2k1DHSOiQEjioLOztaOJ
+	Zeteu02CwBSwJOa0PcJX8tDnt6RcM9SzqTIPQ3jR0OdpPkmsLnA90yL0y2Xv9ofd7PD/tzx6OPZ
+	XGc158bn50MfMjlXaFfWQGzaLvKULSjhNRujU48UbE6sFPvIqhf8bZb0=
+X-Received: by 2002:a17:90b:398b:b0:3b0:92b2:2e74 with SMTP id 98e67ed59e1d1-3b8ea05ca76mr7239678a91.62.1797309316763;
+        Mon, 14 Dec 2026 20:35:16 -0800 (PST)
+Received: from localhost ([153.61.198.243])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531975csm1027687a91.15.2026.12.14.20.35.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 20:35:16 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 04:35:15 +0000
+Message-Id: <DNL0Z94SW24G.2CZZL8FKJ0ZEC@gmail.com>
+Cc: "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
+ <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "John Fastabend"
+ <john.fastabend@gmail.com>, "Suren Baghdasaryan" <surenb@google.com>,
+ <martin.lau@kernel.org>, <mason@kernel.org>, <bpf@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next] bpf: Account the map owner allocation to its
+ caller
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Aditya Merchant" <adityamerchant08@gmail.com>, <bot+bpf-ci@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>
+In-Reply-To: <20261214090257.30514-1-adityamerchant08@gmail.com>
+References: <4e7cb8ec070224c89d1f14913a8f564894f1d510182bd20ff82b5e6af2dafff5@mail.kernel.org> <20261214090257.30514-1-adityamerchant08@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,187 +109,13 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 04:32:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] perf/core: uninit/dangling data->raw deref in
-  perf_sample_clear_raw_data()
-- [High] bpf: bpf_event_output() and callers bypass new
-  PERF_MAX_TRACE_SIZE check
-- [High] perf/core: perf_sample_check_size() runs too early in
-  perf_prepare_sample()
-- [High] bpf: PERF_MAX_TRACE_SIZE cap in bpf_perf_event_output() breaks
-  >8 KiB UAPI
-- [Medium] perf/core: perf_sample_check_size() silently drops raw data
-  without failing
---
+On Mon, Dec 14, 2026 at 02:32 PM Aditya Merchant <adityamerchant08@gmail.com> wrote:
+> It is there because Documentation/process/maintainer-netdev.rst asks bug
+> fixes to say how the issue was found and how it was confirmed. If a v2 is
+> needed I can shorten it to one sentence or drop it, whichever the
+> maintainers prefer.
 
-commit d7ad9902c0cc1f6f918733f1b7e73a2d9847b8bf
-Author: Uphold Justice <justiceupholdyqm@gmail.com>
-
-perf/core: drop oversized PERF_SAMPLE_RAW records
-
-This commit caps the raw payload size in bpf_perf_event_output() at
-PERF_MAX_TRACE_SIZE and drops oversized PERF_SAMPLE_RAW records in
-perf_prepare_sample() so perf_event_header.size does not overflow 16 bits.
-
-> diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-> index e1e11500df097..79f79ba348dcc 100644
-> --- a/include/linux/perf_event.h
-> +++ b/include/linux/perf_event.h
-> @@ -1418,6 +1418,20 @@ static inline void perf_sample_save_raw_data(struc=
-t perf_sample_data *data,
->  	data->sample_flags |=3D PERF_SAMPLE_RAW;
->  }
-> =20
-> +static inline void perf_sample_clear_raw_data(struct perf_sample_data *d=
-ata)
-> +{
-> +	struct perf_raw_record *raw =3D data->raw;
-> +	u64 size;
-> +
-> +	if (!raw)
-> +		return;
-> +
-> +	size =3D round_up((u64)raw->size + sizeof(u32), sizeof(u64));
-> +	data->dyn_size -=3D size;
-> +	data->dyn_size +=3D sizeof(u64); /* empty raw record */
-> +	data->raw =3D NULL;
-> +}
-> +
->  static inline bool has_branch_stack(struct perf_event *event)
-
-[Severity: High]
-Can perf_sample_clear_raw_data() dereference an uninitialized or stale
-data->raw when PERF_SAMPLE_RAW is not set?
-
-perf_sample_data_init() leaves data->raw untouched, so events without
-PERF_SAMPLE_RAW leave stack garbage (or a dangling stack pointer in reused
-per-CPU slots like bpf_trace_sds) in data->raw.
-
-If perf_sample_data_size() exceeds U16_MAX -- for example on the second
-perf_prepare_sample() pass after bpf_overflow_handler() for an event with
-PERF_SAMPLE_STACK_USER | PERF_SAMPLE_REGS_INTR -- perf_sample_clear_raw_dat=
-a()
-dereferences raw->size and corrupts data->dyn_size, risking a kernel oops.
-
-Returning early when !(data->sample_flags & PERF_SAMPLE_RAW) would avoid
-touching data->raw when no raw record is present.
-
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 614f9f0e65005..3fe2b2e88f530 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -8792,6 +8792,20 @@ u64 perf_update_xregs_size(struct perf_event *even=
-t, bool intr)
->  	return size;
->  }
-> =20
-> +static __always_inline void
-> +perf_sample_check_size(struct perf_event *event, struct perf_sample_data=
- *data)
-> +{
-> +	if (unlikely(perf_sample_data_size(data, event) > U16_MAX)) {
-> +		perf_sample_clear_raw_data(data);
-> +		/*
-> +		 * If this still overflows, some other sample type has
-> +		 * exceeded the remaining space; the stack and AUX limits
-> +		 * should have prevented that.
-> +		 */
-> +		WARN_ON_ONCE(perf_sample_data_size(data, event) > U16_MAX);
-> +	}
-> +}
-> +
->  void perf_prepare_sample(struct perf_sample_data *data,
-
-[Severity: Medium]
-Should oversized samples be rejected in __perf_event_output() instead of
-silently replacing data->raw with an empty record?
-
-Clearing data->raw makes perf_output_sample() write a synthetic 4-byte zero
-raw payload while __perf_event_output() still returns 0 without incrementing
-lost_samples.
-
-If the sample still exceeds U16_MAX after clearing data->raw, this only
-warns and lets perf_prepare_header() truncate header->size, still corrupting
-ring-buffer framing.  Returning -E2BIG in __perf_event_output() before
-output_begin() when perf_sample_data_size(data, event) > U16_MAX avoids bot=
-h.
-
-[ ... ]
-
-> @@ -8834,6 +8849,13 @@ void perf_prepare_sample(struct perf_sample_data *=
-data,
->  		data->sample_flags |=3D PERF_SAMPLE_RAW;
->  	}
-> =20
-> +	/*
-> +	 * A raw record saved by the PMU (or BPF) can be large enough to
-> +	 * overflow the 16-bit header::size.  Drop it before the stack and
-> +	 * AUX sizes are computed from the header size.
-> +	 */
-> +	perf_sample_check_size(event, data);
-> +
->  	if (filtered_sample_type & PERF_SAMPLE_BRANCH_STACK) {
-
-[Severity: High]
-Is perf_sample_check_size() called too early in perf_prepare_sample() to
-prevent 16-bit header->size overflow?
-
-PERF_SAMPLE_BRANCH_STACK, PERF_SAMPLE_REGS_USER, PERF_SAMPLE_STACK_USER,
-PERF_SAMPLE_REGS_INTR, and PERF_SAMPLE_AUX all add to data->dyn_size after
-this point.  A raw-bearing sample that fits under U16_MAX here can be pushed
-past 65535 bytes by those later fields.
-
-perf_prepare_header() then still truncates header->size while
-perf_output_sample() writes the full payload, corrupting ring-buffer
-framing.  The u16 header_size math in PERF_SAMPLE_STACK_USER and
-PERF_SAMPLE_AUX can also wrap (e.g. 65528 + sizeof(u64) -> 0), defeating
-their size clamping.
-
-> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-> index 2031c37273203..40e7bc0a447fa 100644
-> --- a/kernel/trace/bpf_trace.c
-> +++ b/kernel/trace/bpf_trace.c
-> @@ -698,6 +698,9 @@ BPF_CALL_5(bpf_perf_event_output, struct pt_regs *, r=
-egs, struct bpf_map *, map,
->  	struct perf_sample_data *sd;
->  	int nest_level, err;
-> =20
-> +	if (unlikely(size > PERF_MAX_TRACE_SIZE))
-> +		return -E2BIG;
-> +
->  	preempt_disable();
->  	sds =3D this_cpu_ptr(&bpf_trace_sds);
->  	nest_level =3D this_cpu_inc_return(bpf_trace_nest_level);
-
-[Severity: High]
-Won't capping bpf_perf_event_output() at PERF_MAX_TRACE_SIZE (8192 bytes)
-break existing BPF programs that emit larger perf samples?
-
-PERF_MAX_TRACE_SIZE is the size of ftrace's per-CPU perf_trace_buf scratch
-buffer, which bpf_perf_event_output() does not use.
-
-Existing callers rely on larger payloads -- the in-tree selftest in
-tools/testing/selftests/bpf/progs/profiler.inc.h passes up to 18960 bytes
-(MAX_FILEMOD_PAYLOAD_LEN), and commit a60dd35d2e39 ("bpf: change
-bpf_perf_event_output arg5 type to ARG_CONST_SIZE_OR_ZERO") notes programs
-passing up to 0x7fff bytes -- which will now fail with -E2BIG.
-
-[Severity: High]
-What about bpf_event_output() and its callers, which bypass
-bpf_perf_event_output()?
-
-Although the commit message states that in-tree raw payloads only get
-arbitrarily large through bpf_perf_event_output(), bpf_event_output() calls
-__bpf_perf_event_output() directly with unchecked meta_size and ctx_size for
-bpf_event_output_data(), bpf_skb_event_output(), bpf_xdp_event_output(), and
-nfp_bpf_event_output().
-
-Those paths still omit -E2BIG enforcement and can pass raw payloads just
-under U16_MAX that overflow header->size once later sample fields are added.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/CA+TLk-7HHEkMC1cb05=
-PdU0cz+qaxKWZhk4WoNCgeCBFhHeiCzw@mail.gmail.com?part=3D1
+No need for v2. That's not a fix. Nothing is broken.
+ 
+pw-bot: cr
