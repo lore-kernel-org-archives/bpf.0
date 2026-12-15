@@ -1,101 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797309347;
-	b=s59pCwgel3Bl89XRxpaSy+/UEdG789P9mMCkcviA8fnruN4ZUovKwJnn//SGtIeb4Hsf
-	 udk4wxFOQ5xMSVX64f0BOjxzOT5VlScD/kzdMDG1ILfddYpm/wZtk8wLEmMWNNGaT7ocV
-	 GugX7YIQK7EmVTKqzmeA1zSQcEo59bzx8lXmocJqyxIkaeKkiYs/RBiJSX5fY1sh5oVfJ
-	 lomrRkv44LoFPAf65mrLV5Uhp3epjfIgf7VKPBPgYcI2ewWWu4OswjlRnQmsCPPkDHI+z
-	 w1Aj8r5c9T2sHYculLV4ydnQi5yBGTh/ZRSGAnAOB60eI+QlWQUnpsz8cQzgNDYjEww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309347;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797309379;
+	b=0DziANyGw7rimEQOJOcuywIHz8DeCqXlkxXIZCsUQzSbOB3dsRBB36Q7C8+KgYhBma8S
+	 1Oo7zvOeJlotWwzYhfR1E+CcJ9NVurwDi4UYmWFs7vgSy3l2+XVhaYjCFGaOvwZp/1CIb
+	 8rSEzsTua1haqkO7BoRhlhKFsecXSJPvyIiVCLiYVpBwz4qAleTsYJ8oAa4U7vyFARI7Z
+	 mDwbgyk4+6GEbmxi3LU8abPARhdvHkm0TQRmnNp5+L9pPY5X976ysdWSIKzIm6jXpADXZ
+	 TEZcQ4/OvOeIxZSWSQHkAYMlSjI13ueMHNUVjhLKiEmsyEQr+n7QDQai3R8yU9vuvWw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309379;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Q7KuODFwSP/4ADDFPCT3V5vdAELQV50amJN/iAtSxTo=;
-	b=Bsitndte55R4vkAWIpZlJvNRUxbJc3UY9OrheWQWC7eO1taG4UKZtbLg4GSvK4Eq9+Qa
-	 vijC0EvcaXb85r2nk40aiQebI7kjWGDYT3nTuiKww0Q8S9c5wxiZechr7E0QSRvEEpPBW
-	 EPdDTjF44N+/UrikxXfBfna0tZR9SsMwu0+alvtf5wJODVEHuz6fIwrzg/BuYxle92H65
-	 A0I/igCvGwn0xI+sNww91hgmgneOFaG8tohFQli+f8/5nqW4kcq1DjLOzAEpZ/eMPm3C4
-	 gE+JiIWYZAUT3i5R48MdhOQpi+Vw3fJn2tsBpHBkY90M3oi0E3nkO80qoBnDoh77lJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=IH6hYmYHxzAkBsJFuX+aaXtM5MDQKsR7UnMdUw7p/sQ=;
+	b=afWMc0u6lLaCTxq6WZisf1dF5FhIY5txD8yvJhnkcnNEGuWCE4R27JfbxFjGqmXc3EI4
+	 ZQCAGEgI8vdJfSpxGjqVZO/KUPFcttGEoHljGhr7xOmJFwu0j/rsp9+tYKCcY/WVq7G2G
+	 GSHl0F2D+FEFrCCZhStRfS0/oUI1og5UOqhF8esgqkqv9yseaZe4KWQC0qt+Wsj2THWnS
+	 54+ty5YPI8n1by8+8e6ahRUcvOJwzXTotDcG7OZOjhKQmvVmcZeLpVyU+W+076jYxy7zS
+	 +xwW4n3chf3zqUAqM8F58TtQoBaPDMMY2YB+L7RgYhH8PJwWvAtYviiclLIHeoZzhhw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N9jovpBc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w91ftTi1;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F39606A31F
-	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 04:35:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7F39606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB13606A31F
+	for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 04:36:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB13606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N9jovpBc
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b315dd057bso2430747b3.1
-        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 20:35:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797309346; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lTYjvMBq0UkgqBhJONUzdzCBa3AZru/2KQY9BXkEXxniHwMTTmarEoFSaWfl/KLq7i
-         z637wWWTMk/YPDnKf6uQLCru6rDLhi5aGaAiI7P8uoAGpxm/Zp0AQvZzs4igpKyFxIkl
-         mC6XzJ9qvZMJ8EcdCGVwbFCc9DdvOxrNx1vuS7k+/4llTKJR4ezNQEgnSl3n4UfEaW9r
-         YZc9XhdQB9Z3faGxaAjw7Bdy4oxTKvlP6UVFcPC7zv0EQYN7moqeO7PF7MxsviGC4caG
-         P8XLct66h+HooEBSeVzrWf0ja9wteLHwnjfIGbcYGgZxLNKka6+Ogeh6oy5/gtou7qfP
-         5//Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Q7KuODFwSP/4ADDFPCT3V5vdAELQV50amJN/iAtSxTo=;
-        fh=ln64A/+4rlrqqw+DlcRJtjT9wHL1EzwlKZiDItWvdwQ=;
-        b=RA7CVC8bAmv+YLPffLEIYYC/MeFKXN8i+NyNrUaJFAo1wqEX8BFonvyM9fa9HaQlZp
-         HIt5iQ5d2k2tbbdh3ivk5HWPHg3YiPaZqmyTWqe6UYqd5PSyxFtP/wtuvi+eakL9fuYA
-         J3lq3Pgq8/jgvCcdUA68sxRQjls/6Qnm33n9ZEKGQhSljjbjzYQwGJsdjQaGcRHwI97i
-         H8v4eiUlLyazpBRlPDUi9o4aOliPaw8pMy70rHyxz67VQb4rtZJ74J1RmQtizcg/nF6M
-         NgDBxrtHf6iVjB/JaazYUw5o8qWmbILixinWa/e2q6lKrWADZqsFBuSEfvQi6A4DUoX9
-         zdjg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w91ftTi1
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f47a869962so1750555ad.3
+        for <bpf@vger.kernel.org>; Mon, 14 Dec 2026 20:36:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797309346; x=1797914146; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797309378; x=1797914178; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Q7KuODFwSP/4ADDFPCT3V5vdAELQV50amJN/iAtSxTo=;
-        b=N9jovpBct71JQfVdqjbPzy51uAzCJ998IADNRnaSXEfuy6HuDXO9yaTAeGaZrQInRk
-         pVma/qMl0+895V+Jnil4ZGio60X7vi6oEKcWjOTw1k1atZZ2/N6djWq+uwmTFwZK6Rce
-         iqHonFWlsZKnPYzM85Km3E7KPM2M4wVIDdMnoZ5buqFhA5g5I1RxBcEBGL1DSO+2Cz9K
-         iDmN3DdZ2n+yT1Ce/7iQxi9J52vqkDr3EHU7v5zOrxIeaYEU1rLueZcg4VZpYjD9OnH+
-         EJQAWX2N2+6UIW72paMyFkfanhJhvpZr6+iGvYx6eFnGF20y4VOx8EP/+FinsH2rNGc6
-         oYIg==
+        bh=IH6hYmYHxzAkBsJFuX+aaXtM5MDQKsR7UnMdUw7p/sQ=;
+        b=w91ftTi1rNAJugy2X+FJpysV5Gf7hGb57IDuF7OXne0JsnJv0llsTTrLawFoLiG+vq
+         UQhO9EJluHD/zcQLDjGmrhuP7KxO1IvTtVGp0HRvwXihIQ3DyK2nNlL8up4eVp0Mq3dk
+         TSqS69nEWWAc8fpggtXO22qCSJUOyFVmJHEVIFs/Z38j93PFzVu5zzCnOpWMJUNLi5N7
+         pg9srYfMowtZ0M4BYOjpdyH9BI0pIFRrN+ew7NxlO8GcbjqxnRcyEdB8zdhL2E6K3LmE
+         2cge3PVjtE1gpy2y4qk+gCjnN/l0jOGCsY70MQj8h4i9hW0i/AX2fjbFqwGf2IxYbqXN
+         rzWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797309346; x=1797914146;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797309378; x=1797914178;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Q7KuODFwSP/4ADDFPCT3V5vdAELQV50amJN/iAtSxTo=;
-        b=1KwT7ec5lr3qHF9KWM3pn57pszY/+/VdBg7zsN12nQeV0Wk/pbVG1coZCaCD+Y8O+F
-         go66axbN0Dm8Qnef41NRv9AMysBRolcoCHi59khFwzrs55wP3vYROnxEkFLkznrMqXNW
-         WEUOc9Qxl8zom00Hso/V0VBpSCMP/tHGK5/5czjEjxoWfzFusMTj3e+snIcQ5FQKj8wx
-         a9xJVTGqFYk1l1U4/FG8k1Lntq95zGo+90svV6wRUnkkFBg4dktKc3++F6QZSC7N7e6x
-         wjc2Y3A4D0ouCIO7Lszww8/NO2WjZcmV9pDVhfwKfu9mgiwEGnigHF12PEGGjpPbMEo2
-         0UpA==
-X-Forwarded-Encrypted: i=1; AL+hErGuKa+PhcTtj2khGZgoOun+ejQdsRVSL3dRHzHy3yrIdeuizICmsGTs9aUgVZR2Ogl722k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHknOCUq8Jtqb2K3uZ4E3+E8MWx3yvBcMmgU1CDSBsIbKJ2Ca3Q
-	hS6E+NCu4HjfeoRo3usjtybOH/OmfbRFyHlShIf33vhjZWAPbH1PlHpCIm2GtHMje3qWRLzh/Hj
-	epoVSNzdz2KPl0SzB6vuEv2YkgkcUtXE=
-X-Gm-Gg: AZFdTZeRtLVO345fGC97oVAAW4AexE0M4IJXw9C0RSP1+wIr4TO/X4CHOzASgEfq/m1
-	8A2aqSp+1AhvFMiP0lVqzZHuBNglw74qbDIph6TNSoQrFELQjtkNIUdOSuuzj/3GsKjwrh2Y+li
-	Xexwop2UnMv3z7DJM25gruH6Z760bfHDk7n0LULH1xEevM4UE9rdEcXbw6cyjlly2LOtmFAI8WC
-	SLoah37iE+koYJdiTy7JYMMjEjXldPecJO3PI83k8MNeG9Wi4KrgCXshrc9182+USWHOKwUG9s3
-	f/CybnAWM0/klPBXORgVNRyqJq4pkdYRheLR+wtP37JH4+cVGrq+O+AXBfaieczdbW+xda6VWQ/
-	ZYA0Y8rY9WFmuMsRur27P06eI/l8IjQozbVud1P0UE8PAUynvAjFWrwzndH0WvXLTjB9iuOU+2t
-	XyKlzl+/j7iLcqPQ==
-X-Received: by 2002:a05:690c:38b:b0:8a8:6a39:37e0 with SMTP id
- 00721157ae682-8b777580053mr44494647b3.42.1797309345740; Mon, 14 Dec 2026
- 20:35:45 -0800 (PST)
+        bh=IH6hYmYHxzAkBsJFuX+aaXtM5MDQKsR7UnMdUw7p/sQ=;
+        b=TZNmtTnrFQ165xFWUb8XyiLBK2JS9mIme5Z1Mr67Zong3IwNSP4iH4lLh5BuBv9x6C
+         +EOFqQ5U0PsKG8HMoWpX0d+G5nn2C/iMYncLhMy6/fHrh9sYQHV6Rs+MYH1ejNcp57TO
+         0Fx34B2tjhzAkH2SMFsSya3UmwG0fJTSAbuFR6cxnRyGONNJ8vdjKw7V/zAdlNqZIWm+
+         6YQuOg+gLSMSxN3rrpZKmvJpj8YePc249yeqnAk9vXazta1tPdLdSmh8LR/aPnhF9PCH
+         ZMUDmFYjFw/M3KJvHJbfN3OB7CcwlEXfcb0q67+aSLMBq/DSApNCtBI686Rf6ZyMygZi
+         4g/w==
+X-Forwarded-Encrypted: i=1; AL+hErEG0pwY9Iy7QCh0rHPVzsbYmotxzBjEMlz9cZCn/pei1v8dfy+spvTUVL2HqY+tkvFEB6Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXlZ6sfsjUaHHgvG86Snh37pSSR53qjSJ02TV7k5V24p3eJFE6
+	RNo5scId4ZwVZG0B09NpNhY8PnoJo+oHY7mcTqF98cXb1py7f+h5G5ry
+X-Gm-Gg: AZFdTZdXgFK+0Yd+1rMSOw7RQvAKQKC3Wi6Q7sRiVcf4th6S4oCKCGgUOn4dpmKjiaW
+	/U4xh3hFEp1qHFs8N+Ydbbo9w2dsQptL44x0tBtGgEIrX8SAyF/aotmIvJabFI/KpAD+OAD4r5j
+	JfvV6l0neTpX1rMxbv4Q/dpG+znAqeVuTdP2a1BQogFkfaV9UVqmSDUmZ/rera3FvWonqvAIDm8
+	36hsfudl7pedvGbgwG55MYfpMNH4GU/Krv7zjVfN+NMvk9ebLBc4mdKeifDhJEsPHbF4QkfTuKk
+	KiIeuXjLndYusqNV4FLJmogmwXae3w1g7NR30peaPZVD4M7G8Lgm6vKwZHX10GzXJ0RUeFm+Qb0
+	XjCzpH6wRgs6Hqh3jjYJXGMXwDQeqPHlhsLJPk6Yp+3bIQVv294KSd1uSYvxMcBJxaFVhn9ndu+
+	X+n79ouTMfamg4flaRMC3F1I9eE96g+hs2yk8RX3qZJdHSzPnXDzEMqKp7ILELWXkVU1jLB/fMM
+	mKIbwjxGFHAguWOqFEL/FbKrPD8XEciKpmVRhPbWBjWoZz4FbSPQKvGc70eA47A7IIK1w73PsnH
+	dCpkPgzIm2pS6f2HXaCHTbqpeTQ2PNxfJd4MmJtGC9P6rLZFLpU6pcEcYTJOIRPaSqpLcpbLlGc
+	Lh1fm6PJTL4Hlh7vIgsmuwm2Cu250PtmtjVI0S2EG8KIJr3jo+b5PPSBNbjE8hL2Mne0xjOWMfh
+	/oqw==
+X-Received: by 2002:a17:902:db09:b0:2f0:a586:81d9 with SMTP id d9443c01a7336-2f4a93e1fdcmr73767365ad.50.1797309377369;
+        Mon, 14 Dec 2026 20:36:17 -0800 (PST)
+Received: from localhost ([153.61.198.245])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc9effsm4768345ad.67.2026.12.14.20.36.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 20:36:17 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 04:36:16 +0000
+Message-Id: <DNL100ZAB8EB.1W7WIL156OMDI@gmail.com>
+Cc: <kasan-dev@googlegroups.com>, <linux-mm@kvack.org>,
+ <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <bpf@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH 0/4] kasan: share shadow pages for sparse vmalloc areas
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: <rx@enzoventuri.com>, "Andrey Ryabinin" <ryabinin.a.a@gmail.com>,
+ "Alexander Potapenko" <glider@google.com>, "Andrey Konovalov"
+ <andreyknvl@gmail.com>, "Dmitry Vyukov" <dvyukov@google.com>, "Vincenzo
+ Frascino" <vincenzo.frascino@arm.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, "Jonathan Corbet" <corbet@lwn.net>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>,
+ "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Shuah Khan" <shuah@kernel.org>
+In-Reply-To: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
+References: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,84 +114,230 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207171102.3101477-1-bestswngs@gmail.com> <179683635216.3148.3502435503695202801@kernel.org>
- <willemb.2173878dbfddf@google.com>
-In-Reply-To: <willemb.2173878dbfddf@google.com>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Tue, 15 Dec 2026 12:35:09 +0800
-X-Gm-Features: Aa3M54pldJlrnQwomFzWcRhXoX0uAJP7bbsFkY2ReatRnAEJLuuLu_sKjCdb4Yg
-Message-ID: <CANgPUi19__NT_bkjWhDvHEcoxyNSf3529uoMjAGEdp9iW7bOCQ@mail.gmail.com>
-Subject: Re: [PATCH net v3] net: move security_sk_clone() out of sock_copy()
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev-bot+sashiko@kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, kuniyu@google.com, 
-	ncardwell@google.com, matttbe@kernel.org, martineau@kernel.org, 
-	geliang@kernel.org, marcelo.leitner@gmail.com, lucien.xin@gmail.com, 
-	netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-sctp@vger.kernel.org, 
-	bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, xmei5@asu.edu
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 10:02=E2=80=AFAM Willem de Bruijn <willemb@google.c=
-om> wrote:
->
-> netdev-bot+sashiko@ wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue(s) to consider.
-> >
-> > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
-> >
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >
-> > - [High] The patch moves only the lsm/sk_clone_security call site.
-> >
-> > --
-> >
-> > net: move security_sk_clone() out of sock_copy()
-> >
-> > This patch takes the security_sk_clone() call out of sock_copy(). The
-> > call now happens once the new socket is initialized, in
-> > inet_csk_clone_lock(), mptcp_sk_clone_init() and sctp_clone_sock(). The
-> > goal is to stop a BPF LSM program from creating sk storage on a
-> > half-initialized clone, because sk_clone() later orphans that storage.
-> >
-> > > diff --git a/net/core/sock.c b/net/core/sock.c
-> > > index 5ed63d2d8976f..71096e2700317 100644
-> > > --- a/net/core/sock.c
-> > > +++ b/net/core/sock.c
-> > > @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const s=
-truct sock *osk)
-> > >
-> > >  #ifdef CONFIG_SECURITY_NETWORK
-> > >     nsk->sk_security =3D sptr;
-> > > -   security_sk_clone(osk, nsk);
-> > >  #endif
-> > >  }
-> >
-> > [Severity: High]
-> > This moves the sk_clone_security hook. Can the same use-after-free stil=
-l
-> > be reached through lsm/sk_alloc_security on the clone path?
->
-> Please respond to or address the sashiko finding.
+On Sun, Dec 13, 2026 at 02:59 PM Enzo Venturi via B4 Relay <devnull+rx.enzoventuri.com@kernel.org> wrote:
+> Share a single reservation-private shadow page across the interior of
+> eligible sparse vmalloc areas, retaining ordinary writable shadow at
+> the boundaries. Update the shared page in place during activation and
+> removal, preserving poisoning without replacing PTEs or adding data
+> TLB flushes.
 
-Sorry for the late reply.
+The problem is real. It hurts bpf CI.
+But 1019 lines is way too much for it.
 
-In v2, Kuniyuki suggested dropping the sk_prot_alloc() changes and
-blocking bpf_sk_storage_get() from those hooks in the verifier instead:
-https://lore.kernel.org/netdev/CAAVpQUDdvhwZDaji2e8HgeBzC9Gwp0Gjs0g0nPjhpUk=
-FV0=3D1QQ@mail.gmail.com/
+Why does the page have to be private?
+It differs from a page of zeroes in two windows only:
 
-sk_alloc_security and sk_free_security are already in
-untrusted_lsm_hooks in kernel/bpf/bpf_lsm.c, so we can reject
-bpf_sk_storage_get/delete for untrusted LSM hooks in
-bpf_lsm_func_proto().  I can send a separate patch to bpf if needed.
+  window                           who can hit the poison
+  -------------------------------  -----------------------------------
+  inside get_vm_area()             nobody, the address is not out yet
+  free_vm_area() until the purge   a late access, that's a kernel bug
 
-Thanks,
-Weiming Shi
+KASAN has a read-only page of zeroes: kasan_early_shadow_page.
+kasan_add_zero_shadow() maps it at run time already.
+Without CONFIG_KASAN_VMALLOC it's the shadow of all of vmalloc space.
+Lets map it as the shadow of a VM_SPARSE area.
+Lets also align the area, like MODULE_ALIGN does for modules.
+Then the area doesn't share a page of shadow with a neighbour.
+
+  the series                                 with kasan_early_shadow_page
+  -----------------------------------------  ----------------------------
+  alloc_page() per area                      the page exists since boot
+  try_get_page() per pte, owner reference    no refcount
+  FOLIO_REF_COUNT_LIMIT fallback             gone
+  write via direct map, dcache fallback      nobody writes the page
+  VMAP_KASAN_SHARED, kasan_shared_shadow     the pfn in the pte says it
+  head and tail with writable shadow         the area is aligned
+  unmap, flush, free stale shadow pages      memset() them to zero
+
+The diff loses the KASAN report in the second window.
+The ptes of the area are cleared there. A late access is a page fault,
+unless TLB still has the entry.
+An access to the guard page is a page fault too.
+imo that's fine for VM_SPARSE, but it's a call for KASAN maintainers.
+
+Here is the diff
+
+diff --git a/include/linux/kasan.h b/include/linux/kasan.h
+index c1ac797..e9bffb4 100644
+--- a/include/linux/kasan.h
++++ b/include/linux/kasan.h
+@@ -693,6 +693,34 @@ static inline void kasan_vrealloc(const void *start, unsigned long old_size,
+
+ #endif /* CONFIG_KASAN_VMALLOC */
+
++#if defined(CONFIG_KASAN_VMALLOC) && defined(CONFIG_KASAN_GENERIC) && \
++		!defined(CONFIG_UML)
++
++/* One page of shadow covers that much of vmalloc space. */
++#define KASAN_VMALLOC_ZERO_ALIGN	(PAGE_SIZE << KASAN_SHADOW_SCALE_SHIFT)
++
++int __kasan_populate_vmalloc_zero(unsigned long addr, unsigned long size,
++				  gfp_t gfp_mask);
++static inline int kasan_populate_vmalloc_zero(unsigned long addr,
++					      unsigned long size, gfp_t gfp_mask)
++{
++	if (kasan_enabled())
++		return __kasan_populate_vmalloc_zero(addr, size, gfp_mask);
++	return 0;
++}
++
++#else /* CONFIG_KASAN_VMALLOC && CONFIG_KASAN_GENERIC && !CONFIG_UML */
++
++#define KASAN_VMALLOC_ZERO_ALIGN	0UL
++
++static inline int kasan_populate_vmalloc_zero(unsigned long addr,
++					      unsigned long size, gfp_t gfp_mask)
++{
++	return 0;
++}
++
++#endif /* CONFIG_KASAN_VMALLOC && CONFIG_KASAN_GENERIC && !CONFIG_UML */
++
+ #if (defined(CONFIG_KASAN_GENERIC) || defined(CONFIG_KASAN_SW_TAGS)) && \
+ 		!defined(CONFIG_KASAN_VMALLOC)
+
+diff --git a/mm/kasan/shadow.c b/mm/kasan/shadow.c
+index d286e0a..05313eb 100644
+--- a/mm/kasan/shadow.c
++++ b/mm/kasan/shadow.c
+@@ -465,6 +465,64 @@ int __kasan_populate_vmalloc(unsigned long addr, unsigned long size, gfp_t gfp_m
+ 	return 0;
+ }
+
++#define KASAN_ZERO_PFN	PFN_DOWN(__pa_symbol(kasan_early_shadow_page))
++
++#if defined(CONFIG_KASAN_GENERIC) && !defined(CONFIG_UML)
++static int kasan_populate_vmalloc_zero_pte(pte_t *ptep, unsigned long addr,
++					   void *unused)
++{
++	lazy_mmu_mode_pause();
++
++	/*
++	 * No neighbour shares this page of shadow, hence no lock. An earlier
++	 * area that ended in the middle of it left it mapped and poisoned.
++	 */
++	if (pte_none(ptep_get(ptep)))
++		set_pte_at(&init_mm, addr, ptep,
++			   pte_wrprotect(pfn_pte(KASAN_ZERO_PFN, PAGE_KERNEL)));
++	else
++		__memset((void *)addr, 0, PAGE_SIZE);
++
++	lazy_mmu_mode_resume();
++
++	return 0;
++}
++
++/*
++ * Map kasan_early_shadow_page as the shadow of [addr, addr + size): all of it
++ * is accessible and nothing can poison it. Both addr and size are multiples of
++ * KASAN_VMALLOC_ZERO_ALIGN. kasan_release_vmalloc() undoes it.
++ */
++int __kasan_populate_vmalloc_zero(unsigned long addr, unsigned long size,
++				  gfp_t gfp_mask)
++{
++	unsigned long shadow_start, shadow_size;
++	unsigned int flags;
++	int ret;
++
++	if (!is_vmalloc_or_module_addr((void *)addr))
++		return 0;
++
++	shadow_start = (unsigned long)kasan_mem_to_shadow((void *)addr);
++	shadow_size = size >> KASAN_SHADOW_SCALE_SHIFT;
++
++	flags = memalloc_apply_gfp_scope(gfp_mask);
++	ret = apply_to_page_range(&init_mm, shadow_start, shadow_size,
++				  kasan_populate_vmalloc_zero_pte, NULL);
++	memalloc_restore_scope(flags);
++
++	/* The next area at this address writes to the shadow that it finds. */
++	if (ret)
++		__kasan_release_vmalloc(addr, addr + size, addr, addr + size,
++					KASAN_VMALLOC_PAGE_RANGE |
++					KASAN_VMALLOC_TLB_FLUSH);
++	else
++		flush_cache_vmap(shadow_start, shadow_start + shadow_size);
++
++	return ret;
++}
++#endif
++
+ static int kasan_depopulate_vmalloc_pte(pte_t *ptep, unsigned long addr,
+ 					void *unused)
+ {
+@@ -480,7 +538,7 @@ static int kasan_depopulate_vmalloc_pte(pte_t *ptep, unsigned long addr,
+ 		pte_clear(&init_mm, addr, ptep);
+ 	spin_unlock(&init_mm.page_table_lock);
+
+-	if (likely(!none))
++	if (likely(!none) && pte_pfn(pte) != KASAN_ZERO_PFN)
+ 		__free_page(pfn_to_page(pte_pfn(pte)));
+
+ 	lazy_mmu_mode_resume();
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index a4c22c5..86eb4e8 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -2044,6 +2044,15 @@ static inline void setup_vmalloc_vm(struct vm_struct *vm,
+ 	va->vm = vm;
+ }
+
++/*
++ * Nothing poisons a part of a VM_SPARSE area. Its KASAN shadow is all zeroes
++ * from get_vm_area() to free_vm_area(), and kasan_early_shadow_page backs it.
++ */
++static bool vm_zero_shadow(const struct vm_struct *vm)
++{
++	return KASAN_VMALLOC_ZERO_ALIGN && vm && (vm->flags & VM_SPARSE);
++}
++
+ /*
+  * Allocate a region of KVA of the specified size and alignment, within the
+  * vstart and vend. If vm is passed in, the two will also be bound.
+@@ -2148,7 +2157,10 @@ retry:
+ 	BUG_ON(va->va_start < vstart);
+ 	BUG_ON(va->va_end > vend);
+
+-	ret = kasan_populate_vmalloc(addr, size, gfp_mask);
++	if (vm_zero_shadow(vm))
++		ret = kasan_populate_vmalloc_zero(addr, size, gfp_mask);
++	else
++		ret = kasan_populate_vmalloc(addr, size, gfp_mask);
+ 	if (ret) {
+ 		free_vmap_area(va);
+ 		return ERR_PTR(ret);
+@@ -3278,6 +3290,12 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
+ 	area->caller = caller;
+ 	area->requested_size = requested_size;
+
++	/* Like MODULE_ALIGN: don't share a page of shadow with a neighbour. */
++	if (vm_zero_shadow(area)) {
++		align = max(align, KASAN_VMALLOC_ZERO_ALIGN);
++		size = ALIGN(size, KASAN_VMALLOC_ZERO_ALIGN);
++	}
++
+ 	va = alloc_vmap_area(size, align, start, end, node, gfp_mask, 0, area);
+ 	if (IS_ERR(va)) {
+ 		kfree(area);
+@@ -3292,7 +3310,7 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
+ 	 * With hardware tag-based KASAN, marking is skipped for
+ 	 * non-VM_ALLOC mappings, see __kasan_unpoison_vmalloc().
+ 	 */
+-	if (!(flags & VM_ALLOC))
++	if (!(flags & VM_ALLOC) && !vm_zero_shadow(area))
+ 		area->addr = kasan_unpoison_vmalloc(area->addr, requested_size,
+ 						    KASAN_VMALLOC_PROT_NORMAL);
+
+@@ -3384,7 +3402,8 @@ struct vm_struct *remove_vm_area(const void *addr)
+ 	debug_check_no_locks_freed(vm->addr, get_vm_area_size(vm));
+ 	debug_check_no_obj_freed(vm->addr, get_vm_area_size(vm));
+ 	kasan_free_module_shadow(vm);
+-	kasan_poison_vmalloc(vm->addr, get_vm_area_size(vm));
++	if (!vm_zero_shadow(vm))
++		kasan_poison_vmalloc(vm->addr, get_vm_area_size(vm));
+
+ 	free_unmap_vmap_area(va);
+ 	return vm;
+
+pw-bot: cr
