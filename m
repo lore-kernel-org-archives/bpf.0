@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422048;
-	b=y6i/HSquQShg1Itf1/pBGJnX9vjsn1n+77RhfdF1GEU+uIUhjFmGrJggV4Vvcu5iC0BW
-	 ybCqmgUaDo/br1gswzPb5m/WV2k+i9A+sPxRAlS7UVhR8J3+SwQN9NNhMKuusCHNje8XM
-	 bCnpFSGBONho4Az0EtWZDwCPgqT60Tkm4/dz3yBZ+6AnAmNp/U85h+M7GHuHjW/Xxp8iA
-	 FjlycCYzzjjl/mp1+WWf/534DUqT7Cd3aTcRJxtUiIn8BvPBAssM+gmpRxeZzp6S2mYa0
-	 +pTr7EfUyORu5c8AD5h9Q3r1tG3KwoE+w5/0MxR0chHz1LeWUp8BRXH3c0x6YhlModQ==
+	t=1797422049;
+	b=zlHNwov+ReUCgtCRQ6+d9SWpdIkDvrnbJNcFdLA6RSdBK+SBX5fUI32PkHmnLW4Qv/Qh
+	 3biXnnSRdK7nU5T9SbQ16GCglH6+VkjDOl3E8uv4NQRo17Lx/ud0y1oCZxiiNo7LwFYQO
+	 t++62JiZL7mt8D308W1cuD2d5UAExl8V3rmmO8TZ2K7UdRY4k38nOGbyurNgFrS4j8NwX
+	 TXd+SzZ4H6DpP551HqQ2Rfw+YI1d07jlNwHU5K8nW5u5olXLbUmAvgAJzeoG5RtVP0x34
+	 4JZQu5AJ4Zguz3pt36IoSIgPXAhy724GdUD/NmzAM6iLeeXVjvM7iawXdoPGbFZsYRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422049;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=wnVgevnJ0gmPJ36xxnyG6FeucUwoEqOcGDwXYE7o9Vs=;
-	b=uxXNZVWfAJzp0RsaVCldjcOR3rDewhu/eEDgjZiEZN5BKK884XAepQkOhlkXUGUAbqdv
-	 VdXfROzjrs0Ovd73pCl2PEJIVL91jR++geXalsD5FoqelJltVVia2mpyK57d2mGaWx+Qx
-	 9GG7MnKKBnjeHytMrzbZd4+wJTOoTh24dqWB2C55k9yydMaQOIKLaHpWBCmPuQ8I84EqW
-	 2eiI97wJHtCSKxp4ok7tec73d95wmba5Cw3ZnpiLu2uhQd+gwt42tjzbPA4sGy9rRhs0I
-	 0nrYTcj0oPjon1lasvzv+fmukBfM9ZnYtOsOnZB/YL4hcgh2Wj4Ul/XwXMFZ6f3nQQg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bSV6kpqzGoZGHdUl5yd6ADsWeRFHDA76ifOfqfhDFeQ=;
+	b=paznTo9hNNIW34vBR4snducnhfMGC0LJRTmUptnDRJb9fhfHnUqOq+WqBc3VV9sFDhsd
+	 hSsnkecU9M2p88kT4hPyIKxJOSShhP+Vy34R5hTw8HAkKFpVUAYWk4Y7ra/qY5KToNCDJ
+	 lUrtNwiywKg/VqPhNEDzigP9hWuCQ9opcq8u0G5oUDc7wix9rRmAC5PH5mE4MK3lkW1G+
+	 1TPJ5Y4u6IeuUGzS64BpVrCbqUrq/boYG4hNv2aMnVtLWL5q4HlKuRB1/r48dHeox94/F
+	 wuKK9jVJvwDL72arWJWrxYh804OnPYF+VMWro1V6SlJf8mjdV803YgfzgV+15JhC6Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kkUwxq1y;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tb6Iz5gV;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB05606A322
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 11:54:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EB05606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A19606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 11:54:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A19606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kkUwxq1y
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1524554f8f.0
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 03:54:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tb6Iz5gV
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1492599f8f.2
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 03:54:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797422047; x=1798026847; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wnVgevnJ0gmPJ36xxnyG6FeucUwoEqOcGDwXYE7o9Vs=;
-        b=kkUwxq1ygQc4NedpzuJVRhCkFHeIHelcsRL+EcDeD8SN+8bz/N9ak7KmU/Jtmixe9r
-         3Zd2Xb38YQFYBncJMvZFIYopJRfRo4QaDFxJ7Me4QMayvz7gcCvbTORKEIMLsxhlBD0q
-         YKtf8z1LPeAS1UuCDPfjIrZV+n52KlZTkQfrMNNrspqpzhYKlT5J4QWoEv8V2a6hdUm4
-         iLeL9RArLTYagV5s8+S8TmxdqmKhBrI3Qa9tCBzEXiMuDYQ17c2zKt3PO6Q5vXjwnRwS
-         8POGUxxIKAD0jZ67Ipqd+1uYPUmDOB8tlryFSnGAvGeUPUnBgsWcL9mK6sVUL1dfdv7b
-         SpzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797422047; x=1798026847;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797422048; x=1798026848; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wnVgevnJ0gmPJ36xxnyG6FeucUwoEqOcGDwXYE7o9Vs=;
-        b=23CfM/Q8ry7N8V94TKwDHk3rbGiaR7VIRVOkwWP40VkobBVH502GHl1u7h7Jt+GXZu
-         tzZFrw90H9jbifN4xVP/4bkdsybnscJ3wnIYVrjzSbmAVkeb0Hs0S79j8u3gAOpuvIl7
-         JCe0M7s9rB3KgDqu6r1N3xR0cMLYVC0c0xY9auE/ZKs4x0hfs13h8IFrozEkR5E9R6D9
-         wYMQYQwU9h5VY9o1NSHsHDlvGysvo3BT+6dRCrIqMZ4jx2/91teXvbAkhj0XPKhGfPjT
-         76ZMmqVzVolbh4ZNwgmTPPnImu7ISdB6uFman/g1/XBqvoMr/N1imNDlhBPTN3wtVqcZ
-         8asw==
-X-Gm-Message-State: AB4q+uGWAZ4zqYLfCWNbRutFZ+uzxGf/MPWTaoUXzTPh5n6BbmEQD/iY
-	cZJoKXXCh5Fs968RgMPKSiT8/+V3sbygQPOObjpbm2JpMJPaaQ9gfWNtbgJUVnFb
-X-Gm-Gg: AZFdTZenHs0CcHB9gMTIX+CsuT3R1IsAV6+HK/oRslhAAU9Ka6BVuPLJuIscWl4e/r3
-	V3bOVRH0w44fkg9SYSkxB0o8ipjKuLkD2mJIocW/40AfxD2m3/dWNvk1eNKr28ktwgS11Slk2Kh
-	CP5ZsInqmCNTbJkhY5t8N5Y2lJX7Qc3h5kGJ1uTVEc95/s+vTD5uYSQ0/VILIyxwdUHJUp5mr3o
-	uvqQ5vNmsl9ooCATsoIYvvvoFcCgjfycBf4j6XDbJ+IKZziJkPCqfXDtT15a2Ljv1LMcfyXdmQo
-	Ni0p/9YZltruDFmpIOlVfZHlMMdbe0tjk1Ae3/40HjlNcYTPecOJB8pJLd2+HRTMjOeFkbixPSG
-	GI9FulejYsu1kCQZHeIj2q9s0pcXEhnruFiGD0JEK5fHsRV14PD8LVaZ+8VPPy9y30Fd77Kan4h
-	j/B11We6CCUB62TCBdIYrgs3w+0nr+2IEWQndTWWR/8+YnrfA8xzKhoRV9fnYvm9JpFryv9MC8j
-	YKGU6jRwPkImo9GWTGd8fO31SLfzlvqlOmJQFQbpjPVYfWryVVV7Ov+gR3I49Iow3mMasDs8I//
-	pqx9cj4hvV9aXzfTumSn+Ms6cTHwPVz9ZW/pulEgumcNq7PZarQcHd6clZ8nPrHw91e/
-X-Received: by 2002:a05:6000:2b93:b0:499:527f:ce55 with SMTP id ffacd0b85a97d-4ea7dd699demr2789084f8f.27.1797422046529;
-        Wed, 16 Dec 2026 03:54:06 -0800 (PST)
+        bh=bSV6kpqzGoZGHdUl5yd6ADsWeRFHDA76ifOfqfhDFeQ=;
+        b=Tb6Iz5gVbywIKhR+lISfRpIGGKpr5PE8V+bwJRy8pW1WwB3jiUxC4zM8jR3bCn46OR
+         MzMaz0H3C2oGMuS8noAjqK4iKWaLwmdMEn9qn5H6EsOuW3UxaW1OPk/Cd2lyAWptCwPt
+         89w6O43f5zud74PVD+avtrPQgccFkflajiq60o2z0LXuA5qrigBcC9t6VjVZmg0fOuSv
+         Jy3j4CvtdPebykVy4K+nVxpBevcXzCSnybiV5f8nNWcxtTDW/YqHDFHdfpeTLWGdDwqU
+         tG1l4DZuqmhcAAfmL7uUnOmcfn5Ovl/ozevvWod68PnxddSM1CtE9hit4wUJy08ZXMHU
+         1PaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797422048; x=1798026848;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bSV6kpqzGoZGHdUl5yd6ADsWeRFHDA76ifOfqfhDFeQ=;
+        b=2uOGBUlw647WXe4Ca75XxrKEPa7iXyzqgADa9LHdJBaBIOQ3qFFNICxPyWZV+NLTLq
+         X51fR8dxQIB8pG+kKA8k5LbbH7WU1XDDnjYCgjW423IeXXx6LK1AN0eLJp2XzEEMffew
+         iQcdl3DFcbq1B/b/aU27uFNmLmYG60avNS218DBvCpXaEvKO+8NFcX9Y80qxbc4khzmd
+         XRMRkvkqebHAVLsx1xxG+guxQDDygy6MdKB41k/bbqnFTpD7RArGPWGGS0zySKRdQLRs
+         ZWR0oCheGQUA3g4V16NOjf8NStd5wk/G1+vaWYcua58upZwJWKQHxC6dnpV0rVvuiWSp
+         Hq9g==
+X-Gm-Message-State: AB4q+uHZh1DOTNYxsNMN/JKr4IovLUhjEAF6ZGuY4kEvYfmAIDn3HYc9
+	sAR1aOHUpVseOp1GxN9i288gBxuK5ufb2ffyRREh5eE2NFi9CEGoBp+RvxbMdo3a
+X-Gm-Gg: AZFdTZdIO2fkbNMUxR/aU6KpgQYeCT9fESJeGdjz/t12h8zJQjL0+03oKBj1errm9BR
+	4tHbCCyM8m5r7TmRYcQKuJQLeH6xt6/464sXQMsuSt6h84cYOzBqzAvrNY/VspqglBTDyv5c7JH
+	eP2IJgqeianzTrYQwAad5tLnDVOIvLO1F5gvvIvLoo2igOrAvsiyHoNf/+sMvtbjhmkVBskh7lj
+	11EN6xHQiVeMcS4jigqh/uI9vVJxqaoqZ+wcX2BERzmwQ5hq2pAqwdWXMC+1SOobr4LbE7ekTe3
+	dheGRx6dnxhZyiY8ztW2HBLVpgRWd98apXTGv/LczIEh9OWrFWmFXttJRLJlbybqZB1AV2K79uz
+	dNN0Q25HHny4TNVCe2lqnTvqGO/z7PI79hmUCH9oyPyfUiO2yG34ondNuhMbuXKP8y+j8maHaqS
+	CbjcdsbCKmG0lSCzyBvKWNPtQmz5GA2m1idkDZ0Kvs3wLBOwF5HLFSwGrL1SgWOUB0UPowTLLy/
+	VF9cg2Q1pXTxSWEBPVc3xr+l+2wMkKm6mIjagO5Uwn6egUcXx1/P8IbU3bOOThGQLovX0VLe7JJ
+	6C/6XgtT0+bfp8yfj9B6Vk6+pRpF/qmZpPxKRqoy0WQtPmYZqKmKrDWeuvieO32gJFcA
+X-Received: by 2002:a05:6000:24ca:b0:490:9fe2:6a39 with SMTP id ffacd0b85a97d-4ea5bc7393cmr4284394f8f.20.1797422047527;
+        Wed, 16 Dec 2026 03:54:07 -0800 (PST)
 Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad3csm5250141f8f.6.2026.12.16.03.54.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad3csm5250141f8f.6.2026.12.16.03.54.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:54:06 -0800 (PST)
+        Wed, 16 Dec 2026 03:54:07 -0800 (PST)
 From: Anton Protopopov <a.s.protopopov@gmail.com>
 To: bpf@vger.kernel.org,
 	Alexei Starovoitov <ast@kernel.org>,
@@ -91,10 +93,12 @@ To: bpf@vger.kernel.org,
 	John Fastabend <john.fastabend@gmail.com>,
 	Alan Maguire <alan.maguire@oracle.com>
 Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH bpf-next 1/2] libbpf: Do not merge FUNCs of split BTF into base BTF
-Date: Wed, 16 Dec 2026 12:06:01 +0000
-Message-ID: <20261216120606.15089-1-a.s.protopopov@gmail.com>
+Subject: [PATCH bpf-next 2/2] selftests/bpf: Test FUNCs of split BTF in dedup
+Date: Wed, 16 Dec 2026 12:06:02 +0000
+Message-ID: <20261216120606.15089-2-a.s.protopopov@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216120606.15089-1-a.s.protopopov@gmail.com>
+References: <20261216120606.15089-1-a.s.protopopov@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,78 +110,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btf__dedup() merges a FUNC of split BTF into a FUNC of base BTF with
-the same name and prototype. In the BTF of a module such a FUNC
-describes a function of the module and not the one of vmlinux. The
-fmod_ret scan of resolve_btfids walks only the types of the module and
-never tags it, so the function is never modifiable. Keep the FUNCs of
-split BTF. FUNCs within split BTF are still deduplicated. The new
-option merge_base_funcs restores the old behaviour.
+Check that btf__dedup() keeps a FUNC of split BTF which is identical
+to a FUNC of base BTF, merges duplicate FUNCs within split BTF, and
+merges into base BTF with merge_base_funcs.
 
 Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 ---
- tools/lib/bpf/btf.c | 10 +++++++++-
- tools/lib/bpf/btf.h |  8 +++++++-
- 2 files changed, 16 insertions(+), 2 deletions(-)
+ .../bpf/prog_tests/btf_dedup_split.c          | 77 +++++++++++++++++++
+ 1 file changed, 77 insertions(+)
 
-diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-index 189d0496db3b..54d575ca9bfe 100644
---- a/tools/lib/bpf/btf.c
-+++ b/tools/lib/bpf/btf.c
-@@ -4309,6 +4309,8 @@ struct btf_dedup {
- 	 * BTF is considered to be immutable.
- 	 */
- 	bool hypot_adjust_canon;
-+	/* Merge FUNCs of split BTF into identical FUNCs of base BTF */
-+	bool merge_base_funcs;
- 	/* Various option modifying behavior of algorithm */
- 	struct btf_dedup_opts opts;
- 	/* temporary strings deduplication state */
-@@ -4401,6 +4403,7 @@ static struct btf_dedup *btf_dedup_new(struct btf *btf, const struct btf_dedup_o
+diff --git a/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c b/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
+index 5c15a6b7f4fb..5e0feaf46d17 100644
+--- a/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
++++ b/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
+@@ -668,6 +668,81 @@ static void test_split_loc(void)
+ 	btf__free(btf1);
+ }
  
- 	d->btf = btf;
- 	d->btf_ext = OPTS_GET(opts, btf_ext, NULL);
-+	d->merge_base_funcs = OPTS_GET(opts, merge_base_funcs, false);
- 
- 	d->dedup_table = hashmap__new(hash_fn, btf_dedup_equal_fn, NULL);
- 	if (IS_ERR(d->dedup_table)) {
-@@ -4939,12 +4942,17 @@ static int btf_dedup_prep(struct btf_dedup *d)
- 		case BTF_KIND_LOCSEC:
- 			/* VAR DATASEC and LOCSEC are never hash/deduplicated */
- 			continue;
-+		case BTF_KIND_FUNC:
-+			/* A FUNC of split BTF can't resolve to one which isn't hashed */
-+			if (!d->merge_base_funcs)
-+				continue;
-+			h = btf_hash_common(t);
-+			break;
- 		case BTF_KIND_CONST:
- 		case BTF_KIND_VOLATILE:
- 		case BTF_KIND_RESTRICT:
- 		case BTF_KIND_PTR:
- 		case BTF_KIND_FWD:
--		case BTF_KIND_FUNC:
- 		case BTF_KIND_FLOAT:
- 		case BTF_KIND_TYPE_TAG:
- 			h = btf_hash_common(t);
-diff --git a/tools/lib/bpf/btf.h b/tools/lib/bpf/btf.h
-index d74c92056f0f..fd8284ac2ee0 100644
---- a/tools/lib/bpf/btf.h
-+++ b/tools/lib/bpf/btf.h
-@@ -294,9 +294,15 @@ struct btf_dedup_opts {
- 	struct btf_ext *btf_ext;
- 	/* force hash collisions (used for testing) */
- 	bool force_collisions;
-+	/*
-+	 * merge FUNCs of split BTF into identical FUNCs of base BTF; by
-+	 * default split BTF keeps its own FUNCs, as they describe other
-+	 * functions than those of base BTF
-+	 */
-+	bool merge_base_funcs;
- 	size_t :0;
- };
--#define btf_dedup_opts__last_field force_collisions
-+#define btf_dedup_opts__last_field merge_base_funcs
- 
- LIBBPF_API int btf__dedup(struct btf *btf, const struct btf_dedup_opts *opts);
- 
++static struct btf *btf_new_split_funcs(struct btf *base)
++{
++	struct btf *btf;
++
++	btf = btf__new_empty_split(base);
++	if (!ASSERT_OK_PTR(btf, "empty_split_btf"))
++		return NULL;
++
++	if (!ASSERT_EQ(btf__add_func_proto(btf, 1), 4, "split_proto") ||
++	    !ASSERT_OK(btf__add_func_param(btf, "p1", 1), "split_param") ||
++	    !ASSERT_EQ(btf__add_func(btf, "foo", BTF_FUNC_STATIC, 4), 5, "split_foo1") ||
++	    !ASSERT_EQ(btf__add_func(btf, "foo", BTF_FUNC_STATIC, 4), 6, "split_foo2") ||
++	    !ASSERT_EQ(btf__add_func(btf, "bar", BTF_FUNC_STATIC, 4), 7, "split_bar")) {
++		btf__free(btf);
++		return NULL;
++	}
++
++	return btf;
++}
++
++static void test_split_funcs(void)
++{
++	LIBBPF_OPTS(btf_dedup_opts, opts, .merge_base_funcs = true);
++	struct btf *btf1, *btf2 = NULL;
++	int err;
++
++	btf1 = btf__new_empty();
++	if (!ASSERT_OK_PTR(btf1, "empty_main_btf"))
++		return;
++
++	if (!ASSERT_EQ(btf__add_int(btf1, "int", 4, BTF_INT_SIGNED), 1, "base_int") ||
++	    !ASSERT_EQ(btf__add_func_proto(btf1, 1), 2, "base_proto") ||
++	    !ASSERT_OK(btf__add_func_param(btf1, "p1", 1), "base_param") ||
++	    !ASSERT_EQ(btf__add_func(btf1, "foo", BTF_FUNC_STATIC, 2), 3, "base_foo"))
++		goto cleanup;
++
++	/* Split BTF keeps its own foo, but only one */
++	btf2 = btf_new_split_funcs(btf1);
++	if (!btf2)
++		goto cleanup;
++	err = btf__dedup(btf2, NULL);
++	if (!ASSERT_OK(err, "btf_dedup"))
++		goto cleanup;
++
++	VALIDATE_RAW_BTF(
++		btf2,
++		"[1] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED",
++		"[2] FUNC_PROTO '(anon)' ret_type_id=1 vlen=1\n"
++		"\t'p1' type_id=1",
++		"[3] FUNC 'foo' type_id=2 linkage=static",
++		"[4] FUNC 'foo' type_id=2 linkage=static",
++		"[5] FUNC 'bar' type_id=2 linkage=static");
++	btf__free(btf2);
++
++	/* With merge_base_funcs foo of split BTF is merged into the one of base */
++	btf2 = btf_new_split_funcs(btf1);
++	if (!btf2)
++		goto cleanup;
++	err = btf__dedup(btf2, &opts);
++	if (!ASSERT_OK(err, "btf_dedup_merge_base_funcs"))
++		goto cleanup;
++
++	VALIDATE_RAW_BTF(
++		btf2,
++		"[1] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED",
++		"[2] FUNC_PROTO '(anon)' ret_type_id=1 vlen=1\n"
++		"\t'p1' type_id=1",
++		"[3] FUNC 'foo' type_id=2 linkage=static",
++		"[4] FUNC 'bar' type_id=2 linkage=static");
++
++cleanup:
++	btf__free(btf2);
++	btf__free(btf1);
++}
++
+ void test_btf_dedup_split()
+ {
+ 	if (test__start_subtest("split_simple"))
+@@ -682,4 +757,6 @@ void test_btf_dedup_split()
+ 		test_split_module();
+ 	if (test__start_subtest("split_loc"))
+ 		test_split_loc();
++	if (test__start_subtest("split_funcs"))
++		test_split_funcs();
+ }
