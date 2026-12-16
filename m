@@ -1,49 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441606;
-	b=sBAqQvXX/BtEPCgxJ6Ef+lNLM4oTbrfZMwismSauf1G+UqoYGRCsAQ+Wbvn6D5yicfto
-	 v6xHf1/RmQ5CPCg4K16aR15kDs4QytaopDmmVYBs0sk85IF5uVt+mXVPHYMm6wvK2fyqP
-	 OCfvLy6TjIQGnALDKRaVZnMZzTryJMtMgs1r58oDqScKm5yoTSRqSc8raD4R1/5+GvoOX
-	 jb6BoNuMEAHe1JDouPidxmMby+dMOriJfrJwaNJM9FY2lu5Pa+U2IE6iwXjnKcj4NmP1K
-	 U61u1kWUwrf/jEHbcke9IzpE+au/L5Kn4l4iebMQduNSs10pBhLa5+cDG40togirGcg==
+	t=1797442093;
+	b=gCkGC5k9WV2hsZtB9H5WiPnLRzCTONOMQeXVLypNP3vbv5RsfcZ3E2N9u9ApQ1G6jqCH
+	 5dD9tDWSJblJLwOS7c0rOX9z5dvKUGmybzzqh0IkeanuJZZLkyH32nDrJLS3SPD3l/uyJ
+	 Mk3/KQYmyUiQj37ATo+oXZiPlYiaou8lrImosjsJs1jBEVZXVFQ4bQ6S54VToRyMHZMSu
+	 HqFHo6TE7rhN90JrR4ClhuS/1O7Lknvns2mSi73fMNzgcGU/QgfCqAjMq87G0xz+KKR4o
+	 Np/Nk1kM7GS7ZAUH2bd7V6ypMGIIjF8OuqYwxSA275jXjnXx0uC5QktOUh2DlZwhKqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=t6spNVcH7iy55EaYR7WHjCrSUCrnwRD003XDXTUfM0M=;
-	b=sY09LXF/OsRB40We3pT5ck4rWLO7YIkXVUomNUSow9+M4qHTYkQYyk8Q3mpZVlas1waa
-	 5KIKt9xKsitxY/cjtghwBRaEy1PNRQhCGzbSZAi0Zfk5GV7oww9K0ssjg4tSYH4zGTaC0
-	 6VEP8kN5aogZ5iC0M2lDaEP5WIfDbZ4WdHo21bYrjT4LrDlYuBstCxNfLgm4FlEPM6LXW
-	 DK6VG7W1Y2hxAACRKCdG/Zw6D8u9L1UhCFE3W9b9uYbQyoAaye31j/bw5gwb14o7vpRw7
-	 9JZ9XNVe7BaGy3kFl2YhD6lSHI/EwbVrU2UwjvUFieamO7KgYuwgLH2T2W/XxNACwuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442093;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=D0hCRbGpsvSWiEeaECm9I0Wo+gVquR76Rqmuk+G9Mv0=;
+	b=vKrdr+qlEGBgquCXZgJaaFxjx7M/MTVbMcmA1Aw6FVsMHgKDF9QMGbpBLVDQXG849vWQ
+	 RLDQikpIT4QsSHgjyMSa3ZXSaWteoRP8qtMKdHfP5AaWPt6ps+1huA+/VrkVhe7Ua/SYi
+	 wD2A3qcStOXSYPywymZiYBbk5nicNN2FwZtAErxx0dJz3UbPHRIBHPADf1Tl4SEE4jXPf
+	 l+gdYukv6gDG5g4f9dbzHRyEKkO88XHZulM0ltaJJbrFlwNBc5lcEUT24YePILLWyubSf
+	 UjmAjVYnaIWZ79RI/NKN4j8xp+yGDx4iJJLG0crM6f8C/sRB2ICYTpfp/r6sSU637cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WERhzSIw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNsybG2K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A8AE606A31D;
-	Wed, 16 Dec 2026 17:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B27606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 17:28:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WERhzSIw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631911F01562;
-	Wed, 16 Dec 2026 17:20:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNsybG2K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8771F00936;
+	Wed, 16 Dec 2026 17:28:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797441606;
-	bh=t6spNVcH7iy55EaYR7WHjCrSUCrnwRD003XDXTUfM0M=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=WERhzSIwzbh8q4itXB0A36OdwySoYZs4ItwX/s8Mn/5j8SZfuaHTXQ9q5orz0kN7F
-	 +AWg/AyExpv5Wkr2VXrNODbsFrl3+XloPj5NMMC+JLMCl2e+d+4psGB4V4rs4+Xg2F
-	 CabwEqjajvvsmtDP/V570atejsAH3pB433MbqTkZIARcL/aMMJqxgmulNRc5tMD9sQ
-	 Sq6co7iSHm0maZgZJcYKIa2yENDEX7weOHa5w0hwZ7s40+4nQCGW04GUV6QIg4lFK9
-	 aYd2Il095J0bzz46d+9eGilAdvT4GYFS8OUPxHx7VI3rc/6wMz3nDVFTqj0D2ASKww
-	 0h7Ds4DUt+fvg==
+	s=k20260515; t=1797442093;
+	bh=D0hCRbGpsvSWiEeaECm9I0Wo+gVquR76Rqmuk+G9Mv0=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=eNsybG2KJxUK65r8zWfby1V1dkEQdeFYskW43Pjh7sb9tKSIVnDwG//qMNw0pQJ47
+	 39xV9VcSdU8EwST033HGm/35Dl21JhmPjMJsLBRjwHoMON7yZZ/k6odZCDmwuB4wuA
+	 8y/GTIawebxxtwB9YyPfc97MPyh9TVEB5BcqWGiYp4naJprA/eU9y8Kuu4LtSqR4kt
+	 vCH01mFePPMRe3P8cOGGZaxRy+nyv0smR4apN6/m44a8T+7Cvf3E2jg0qoDPsJeabU
+	 riqcFtQa//qevsJ4IxgLlHjJLkXFHJiFQDwbR0tQR2A5mjEFmNe4LM2BTH3uRSIJGm
+	 gS9WZpLysV/mA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B2D3808236;
-	Wed, 16 Dec 2026 17:20:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1F1593808236;
+	Wed, 16 Dec 2026 17:28:13 +0000 (UTC)
+Subject: Re: [GIT PULL] BPF fix for 7.4-rc7+
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261216165440.1769545-1-alexei.starovoitov@gmail.com>
+References: <20261216165440.1769545-1-alexei.starovoitov@gmail.com>
+X-PR-Tracked-List-Id: <bpf.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261216165440.1769545-1-alexei.starovoitov@gmail.com>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git tags/bpf-fixes
+X-PR-Tracked-Commit-Id: cbea40d5e08a7bd64f5527af71782f965f4f40b2
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+Message-Id: <179744209172.1809233.13867396230526540654.pr-tracker-bot@kernel.org>
+Date: Wed, 16 Dec 2026 17:28:11 +0000
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: torvalds@linux-foundation.org, bpf@vger.kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -52,51 +67,16 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v1 bpf 0/3] bpf: tcp: Don't skip parsing 3WHS ACK of
- Passive
- TFO.
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179744160515.1804848.10437203141033723252.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 17:20:05 +0000
-References: <20261216054342.1697307-1-kuniyu@google.com>
-In-Reply-To: <20261216054342.1697307-1-kuniyu@google.com>
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, edumazet@kernel.org,
- ncardwell@google.com, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, martin.lau@linux.dev,
- ameryhung@gmail.com, horms@kernel.org, kuni1840@gmail.com,
- bpf@vger.kernel.org, netdev@vger.kernel.org
 
-Hello:
+The pull request you sent on Wed, 16 Dec 2026 16:54:40 +0000:
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+> https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git tags/bpf-fixes
 
-On Wed, 16 Dec 2026 14:43:26 +0900 you wrote:
-> Both bpf_tcp_ops and SOCK_OPS skip parsing skb to TCP_SYN_RECV.
-> 
-> However, this misses 3WHS ACK for Passive TFO sk.
-> 
-> We hit this issue as missing data, which should have been parsed
-> in ACK.
-> 
-> [...]
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/db76e4b3b62c3466ba829ce49da26324be6ae1f2
 
-Here is the summary with links:
-  - [v1,bpf,1/3] bpf: tcp: Don't skip bpf_skops_parse_hdr() for 3WHS ACK of Passive TFO.
-    https://git.kernel.org/bpf/bpf-next/c/d02ba0825761
-  - [v1,bpf,2/3] bpf: tcp: Don't skip bpf_tcp_ops_parse_hdr() for 3WHS ACK of Passive TFO.
-    https://git.kernel.org/bpf/bpf-next/c/1563a1e86127
-  - [v1,bpf,3/3] selftest: bpf: Parse 3WHS ACK for Passive TFO.
-    (no matching commit)
+Thank you!
 
-You are awesome, thank you!
 -- 
 Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+https://korg.docs.kernel.org/prtracker.html
