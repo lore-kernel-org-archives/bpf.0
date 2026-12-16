@@ -1,75 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433818;
-	b=QoScbDMtfPosA5D8eRGOxdXBIDQJf1wZ4GbxVInf8YLoqJKad7sGEWO3GxF2yO5qOxoy
-	 e0j/G0qV40JQYeI5hlQ53unm6ytunwK+DvFRi8YlI6i0QQ99Povddv84yq8SrYkfNL2Iw
-	 eulvPYrAMiBzAnj5gNRorWYTaDiv9StjHd2wfyhBfFsmd4xWjcYs1F7KgEBVnS44SMt0N
-	 EsCChwGbphGs8vv4aa6Z+RTuonu5HJ70/C3MLdhRgU2c3fgvEXMIvLtCAWpNbPYVm9A54
-	 TH72K6VhHkIb+G5Y22rtUud6h1Gf9Ib62PlqTLgu/9W2NF7PBYmKQwL3zPFrb4C/0yA==
+	t=1797433902;
+	b=5PlXP1hXnztTavRzXAFdA8pOo4AqwdNea5a//8xshVG+pD1S1xH6v5F5XZohjSjRdy/F
+	 yUnVlC6gzaGd0aBXGdBIyT3vpxLmDMzuURG13dc5xP5SJneBAhrsawWJH3aAzX7eaD8ie
+	 wTBrW1jFWvABaWG8Q7vV60j4WPUjRlieXhmgK3pmquraca9jDJ7VMFL2hj6qpB5KLP3MI
+	 Ua3fTMYLKWoQsWVrfzJQ0r4snuOpUJGOIO4YwQw+PvF6qW94Hk6kvLGVCPp0rsHVxCXnT
+	 QZnWferSWj0O3BGwbZbJiaWunak/9ae2mC8N9mW0ArDkh9sq5cqNy6ZTCpa4Ow2PGJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433818;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=6k+W2ZWKXSjKtZVShU2sGUCao38oGW0WdFVzuR2GMZE=;
-	b=1RuIuNXyF1hAEz1OnkZOafUN5df0FEcN/EHMJyC5EsMBT+/l4LJd1c3tLRIZGG0oo6ci
-	 Ab3BzihKCtBQSGYPCWm8LjKLNiBDuD542lzQ2BrpLCyDLtMyB6/o53xShmhikgypF1s8M
-	 ZeVHtO/gL90Xvej96QakceB/8ttG6ErENy50Kf2GI3FmN//fUjphMujN13ncskYsra2cX
-	 kYUUWfz1Wh7be1qsLbg42nerwaLoYmekYUlfGsuWefp3zK7xpRXAqb2pU7wbg0n5Om29S
-	 hBDEQGoiqDLI0p3bzwDp+iQ3iNkvQALYXNVQJ38XooYAvjYoBR/5e4FY4gRIi8Ruk1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433902;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xXbMZ9hPgkssw9jCVXFSQF2Da9KJAXSK8rBHr/PwOaM=;
+	b=M4xOZIZFKESiCP7S+lQM1xhEaNqMjhfLKcU4stJOC6X/aZ07cdpwfs2fmHRBF5onQNnB
+	 lpkwqycZSRj6UXKIQU37mhmI1AKVEYyTzo1UZlSSmUZxhWjYIMiPcYMAOYRmW1AgQNxzj
+	 Ia7z8b/KNJr1GpZz8rj14U8+PNIV/N0tBa6YlKL0X5qKmVQN48bOZoYjfSU+/PjXsri4M
+	 OPuFTb4s9OdOnvCNDGQtlf5pU6/HAM5wLxmR0g6PqzfAP5P5/cnR56wf1feiT3Po/+pMH
+	 UUHJBXEVB/mxovH2+p4Wv/FtstSq7HFEYwgt5wVR97mdHS+gpLDCKfq18MjLyhsezWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kubik.pl;
-	spf=pass smtp.mailfrom=kubik.pl;
-	arc=none smtp.remote-ip=213.239.133.36
-Received: from mail-e681.seohost-mail.eu (mail-e681.seohost-mail.eu [213.239.133.36])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NirnH7Gk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6245606A322;
-	Wed, 16 Dec 2026 15:10:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6245606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
-Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=localhost)
-	by h84.seohost.pl with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <piotr@kubik.pl>)
-	id 1xdqdq-00000002IZ9-3dBA;
-	Wed, 16 Dec 2026 16:10:06 +0100
-From: Piotr Kubik <piotr@kubik.pl>
-To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Frank Wunderlich <frank-w@public-files.de>,
-	=?UTF-8?q?Ar=C4=B1n=C3=A7=20=C3=9CNAL?= <arinc.unal@arinc9.com>,
-	John Crispin <john@phrozen.org>,
-	Michael Lee <igvtee@gmail.com>,
-	Stefan Roese <sr@denx.de>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	bpf@vger.kernel.org,
-	Piotr Kubik <piotr@kubik.pl>
-Subject: Re: [PATCH net 2/3] net: ethernet: mtk_eth_soc: track DMA ownership per MAC
-Date: Wed, 16 Dec 2026 16:08:53 +0100
-Message-ID: <20261216150853.3120865-1-piotr@kubik.pl>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261215-mtk-eth-resource-fixes-v1-2-e5e84e87f940@gmail.com>
-References: <20261215-mtk-eth-resource-fixes-v1-0-e5e84e87f940@gmail.com> <20261215-mtk-eth-resource-fixes-v1-2-e5e84e87f940@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A083606A322
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:11:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NirnH7Gk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99071F0156B;
+	Wed, 16 Dec 2026 15:11:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797433902;
+	bh=xXbMZ9hPgkssw9jCVXFSQF2Da9KJAXSK8rBHr/PwOaM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=NirnH7GkuZoINhOgiZS3YVAXQZogFt/ifevEpFhXexXmi3UXJTSrkC/MkjRBnbFWG
+	 PTqUgfAu/ZPCxsR+tMWRDLMx36W6Dv21KIoQmQmKqXQD34QITL8o59wJoYAC9JpR2l
+	 p3RQIqJFb2aMP+zqHMXBW4u0A12IVgv+yKlrPVA79ZWZkKVf2bga3n+5oua5F4/p97
+	 Q36m0bX3JyInaV5CfrcxIOIu7sUNAi7StQYIjwdvpAnrQ/Fv1IU6H96fcUislERzxb
+	 orQmfkHaWBOWVmqb1Q8iOhzKXGAiKIAYBQtIPP0sOoRUOD4vy11HWnfF7vMKnK5mp/
+	 aiSHrCiGJwFMg==
+Message-ID: <71d43758-f5a7-44ed-8551-a66b9bd6895a@kernel.org>
+Date: Wed, 16 Dec 2026 15:11:38 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -79,50 +51,174 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: piotr@kubik.pl
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCHv2 bpf-next 3/6] libbpf: Add btf__add_loc_param_opts
+ function
+To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
+Cc: Alan Maguire <alan.maguire@oracle.com>, bpf@vger.kernel.org,
+ Martin KaFai Lau <martin.lau@linux.dev>, Eduard Zingerman
+ <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
+References: <20261216114153.1076562-1-jolsa@kernel.org>
+ <20261216114153.1076562-4-jolsa@kernel.org>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261216114153.1076562-4-jolsa@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, 15 Dec 2026 00:12:32 +0000, Gleb Pesin wrote:
-> MAC keeps its reference and NAPI until its own close. I did not
-> test the failure on multi-MAC hardware or run kernel selftests.
+On 12/16/26 11:41 AM, Jiri Olsa wrote:
+> The BTF_KIND_LOC_PARAM address can have a name, which is the name of
+> the ELF section the address is relative to, but there's no interface
+> to set it, btf__add_loc_param always adds the type without a name.
+> 
+> Adding btf__add_loc_param_opts function that takes the name and
+> flags in the new struct btf_loc_param_opts. The name is allowed only
+> for the BTF_LOC_PARAM_ADDR location, which is what the kernel accepts.
+> 
+> The btf__add_loc_param function stays and adds the type without
+> a name as before.
+> 
+> Suggested-by: Alan Maguire <alan.maguire@oracle.com>
+> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 
-I tested patches 1/3 and 2/3 on an MT7988 board with two running
-GMACs: one with a fixed 10GBASE-R link to an external switch, and one
-USXGMII port with an Aquantia PHY and no link partner. The kernel is a
-vendor 6.18.60 tree with the two patches backported. Its mtk_open()
-and mtk_stop() differ from net (an RSS block and early returns for an
-Ethernet mux), so this is not a test of net itself.
+one small thing, but LGTM
 
-A test-only change makes one step of the reopen in mtk_pending_work()
-fail once, and a local debugfs trigger starts the reset:
+Acked-by: Alan Maguire <almagui@kernel.org>
+> ---
+>  tools/lib/bpf/btf.c      | 52 +++++++++++++++++++++++++++++++++++-----
+>  tools/lib/bpf/btf.h      | 13 ++++++++++
+>  tools/lib/bpf/libbpf.map |  1 +
+>  3 files changed, 60 insertions(+), 6 deletions(-)
+> 
+> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+> index 189d0496db3b..b94d9ef8853e 100644
+> --- a/tools/lib/bpf/btf.c
+> +++ b/tools/lib/bpf/btf.c
+> @@ -3414,25 +3414,41 @@ int btf__add_decl_attr(struct btf *btf, const char *value, int ref_type_id,
+>  }
+>  
+>  /*
+> - * Append new BTF_KIND_LOC_PARAM with specified size and flags.  Values are
+> - * added via btf__add_loc_param_value().
+> + * Append new BTF_KIND_LOC_PARAM with specified size.  Values are added via
+> + * btf__add_loc_param_value().
+>   *
+>   * - *byte_sz* - size of the type, in bytes (1 through 16);
+> - * - *flags* - combination of enum btf_loc_param_flags values
 
-- mtk_open() of the second GMAC returns -ENODEV in place of the PHY
-  connect. Without the patches, the next transmit on the first GMAC
-  oopses in the TX path (pc in mtk_tx_map_set_txd(), a vendor helper
-  called from mtk_start_xmit()) and the kernel panics. With the
-  patches, the first GMAC keeps passing traffic, the second one is
-  closed, and "ip link set <dev> up" opens it again and attaches its
-  PHY.
+nit: since flags are not optional, should they continue to be a parameter rather
+than an opt field?
 
-- mtk_start_dma() returns -ENOMEM. Without the patches, the kernel
-  prints "refcount_t: underflow; use-after-free." and then
-  "refcount_t: saturated; leaking memory.", and the next ifup of the
-  first GMAC panics in the same place. With the patches, no warning
-  appears, and the GMAC passes traffic again after the ifup.
+> + * - *opts* - optional settings:
+> + *   - *flags* - combination of enum btf_loc_param_flags values;
+> + *   - *name* - name of the ELF section the address is relative to, allowed
+> + *     only for BTF_LOC_PARAM_ADDR location, can be NULL or empty;
+>   *
+>   * Returns:
+>   *   -  >0, type ID of newly added BTF type;
+>   *   - <0, on error.
+>   */
+> -int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
+> +int btf__add_loc_param_opts(struct btf *btf, __u32 byte_sz,
+> +			    const struct btf_loc_param_opts *opts)
+>  {
+>  	struct btf_loc_param *p;
+>  	struct btf_type *t;
+> -	int sz, err;
+> +	int sz, err, name_off = 0;
+> +	const char *name;
+> +	__u32 flags;
+> +
+> +	if (!OPTS_VALID(opts, btf_loc_param_opts))
+> +		return libbpf_err(-EINVAL);
+>  
+>  	if (!byte_sz || byte_sz > 16)
+>  		return libbpf_err(-EINVAL);
+>  
+> +	name = OPTS_GET(opts, name, NULL);
+> +	flags = OPTS_GET(opts, flags, 0);
+> +
+> +	/* only the address can have a name */
+> +	if (!str_is_empty(name) && !(flags & BTF_LOC_PARAM_ADDR))
+> +		return libbpf_err(-EINVAL);
+> +
+>  	err = btf_ensure_modifiable(btf);
+>  	if (err)
+>  		return libbpf_err(err);
+> @@ -3442,7 +3458,13 @@ int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
+>  	if (!t)
+>  		return libbpf_err(-ENOMEM);
+>  
+> -	t->name_off = 0;
+> +	if (!str_is_empty(name)) {
+> +		name_off = btf__add_str(btf, name);
+> +		if (name_off < 0)
+> +			return libbpf_err(name_off);
+> +	}
+> +
+> +	t->name_off = name_off;
+>  	t->info = btf_type_info(BTF_KIND_LOC_PARAM, 0, 0);
+>  	t->size = byte_sz;
+>  
+> @@ -3452,6 +3474,24 @@ int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
+>  	return btf_commit_type(btf, sz);
+>  }
+>  
+> +/*
+> + * Append new BTF_KIND_LOC_PARAM with specified size and flags.  Values are
+> + * added via btf__add_loc_param_value().
+> + *
+> + * - *byte_sz* - size of the type, in bytes (1 through 16);
+> + * - *flags* - combination of enum btf_loc_param_flags values
+> + *
+> + * Returns:
+> + *   -  >0, type ID of newly added BTF type;
+> + *   - <0, on error.
+> + */
+> +int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
+> +{
+> +	LIBBPF_OPTS(btf_loc_param_opts, opts, .flags = flags);
+> +
+> +	return btf__add_loc_param_opts(btf, byte_sz, &opts);
+> +}
+> +
+>  /*
+>   * Append *value* to existing BTF_KIND_LOC_PARAM.
+>   *
+> diff --git a/tools/lib/bpf/btf.h b/tools/lib/bpf/btf.h
+> index d74c92056f0f..dae47b16cf5d 100644
+> --- a/tools/lib/bpf/btf.h
+> +++ b/tools/lib/bpf/btf.h
+> @@ -277,6 +277,19 @@ LIBBPF_API int btf__add_decl_attr(struct btf *btf, const char *value, int ref_ty
+>  /* location construction APIs */
+>  LIBBPF_API int btf__add_loc_param(struct btf *btf, __u32 size, __u32 flags);
+>  
+> +struct btf_loc_param_opts {
+> +	size_t sz;
+> +	/* name of the ELF section the BTF_LOC_PARAM_ADDR address is relative to */
+> +	const char *name;
+> +	/* combination of enum btf_loc_param_flags values */
+> +	__u32 flags;
+> +	size_t:0;
+> +};
+> +#define btf_loc_param_opts__last_field flags
+> +
+> +LIBBPF_API int btf__add_loc_param_opts(struct btf *btf, __u32 size,
+> +				       const struct btf_loc_param_opts *opts);
+> +
+>  LIBBPF_API int btf__add_loc_param_value(struct btf *btf, __u32 value);
+>  
+>  LIBBPF_API int btf__add_loc_proto(struct btf *btf);
+> diff --git a/tools/lib/bpf/libbpf.map b/tools/lib/bpf/libbpf.map
+> index 2f257707db6c..d91512dd521b 100644
+> --- a/tools/lib/bpf/libbpf.map
+> +++ b/tools/lib/bpf/libbpf.map
+> @@ -480,4 +480,5 @@ LIBBPF_1.9.0 {
+>  		bpf_program__load;
+>  		bpf_program__load_strategy;
+>  		bpf_program__set_load_strategy;
+> +		btf__add_loc_param_opts;
+>  } LIBBPF_1.8.0;
 
-The code of patch 1/3 runs only on NETSYS v1, so this board does not
-exercise it. Not tested: the XDP path, mtk_remove(), NETSYS v1 and v2
-SoCs, and a real allocation or PHY failure.
-
-An AI code review agent found the same fault in November, while it
-reviewed a local change to the frame-engine reset. The fault was then
-reproduced on the same kind of board with the same fault injection,
-and I had a local patch with the same approach, so I dropped it in
-favour of this series.
-
-The test of this series was done with Claude Code (Claude Opus 5.5)
-under my direction: it ported patches 1/3 and 2/3 to the vendor tree,
-built and flashed the images, ran both cases with and without the
-patches.
-
-Tested-by: Piotr Kubik <piotr@kubik.pl>
