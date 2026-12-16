@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444470;
-	b=P3a86ZKQ2Uy1py95r8kv1PLUStBD2zaMeAApXLnhD5tV7M6eV4zZgDzi7x7zTjrnSO99
-	 T1P/401NnRt5xG4BFtN4Ua/rYz0cjPEvf46uuT6LVFG75ANDe/1yPOPDyvpe4J+j5Zgb6
-	 LY7uMHqIQVHNqBdHbj607uWq1G4t8kx5m84sge46U2VsF+MMlCnMUF3x31vw9Z9PF+Y93
-	 PdGPxWw1c3j8b9FVCUBtLV6ppSohRPdWBwsXYVkwsIBZeIVn66N4qkiqtLGHQhlgfeWzJ
-	 T/GfPiW6uLMnucOkIWTWLrgqltVUeaM9oWPZKdqzd0f+qvAyAAlvGjcYUxVtvYRhN4Q==
+	t=1797444722;
+	b=Oqp/AcbOG+z0HA+DLyCzGlwVQOEsn+NTBBYX3M+AfljH4tmhOumjj253rRMtVy6hj9Ft
+	 VwsKaPCQqLud/q2+bhjSsRS2gdagEVIIdymZ+lS0ZjBaCaE+zroQGyXw13wOc1ldxCM8d
+	 kgV1+MZXdQpwIWAL+sV56AbssbOduqSRNh9I5nGjRwHtCq7Z9zxyXwNZY0bziw+Ce1IXK
+	 i0D1Ly6NYb4UHJevZ/G7dn0wIjCCfpcxmV3YPZTUfaMOlh2BJKdtOWFhcR3ebZsCuf91b
+	 hCHIcliZ6bWbHr90bBz9y2wpdYbqbOfxWRyCRNYXEssMTZtKJ7c933XwgdVNtCO8ITw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444470;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yLTnAUtSpXMzQdgNqL6ppaF+sDu6zlPyHX8MFPWylNs=;
-	b=BkQTzcdHwxC4gD+tWe/AYAX23HEWxaai6A6LNRMhYCWtY4k061iV9Ik5mTPoAcUDxJJt
-	 D6YHml8Oits8IlM3nbcvbfQlsOnsaLnaLCfwLlA4mZ+EvhNYl2mXWF30lFFH/Njx9igQG
-	 fTv3U5BRQLWxhDosuPKV8ZkjqV30yIFS3JEi8pIfCMn8TG3hzjT5FuXc0DThQkwbSqo+Q
-	 P86o+AnU8uacvVVO++biytZ8XiPXiOt5LK8okJapCKc6eYZqW8uqHjbvvfOMO+TxHf5iW
-	 BXmXdZtonWgfVV+ara+dOf+phx74nPrJwR0LK7djEj8mz+0ebhRgvpQJSqBo+4Yqodw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444722;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=D5/VSz1bcX4hj2RilbisY4yZ01jN6+L2Q1BvUvKkE6Q=;
+	b=rLMrQrVAcPZJH1JxPTM95S4C11Pqa44lYunoGMYjZaJzYJXP2MFbmO6uzG9lxxBeS4TA
+	 D7WZ5bRbg3LQm65MO1FH8Q/loX86yiFoZ/Go4HuXTtyUApEsZBNMFRpc9Du+s2Gd8St32
+	 y2nhJ3DEfcdqJCtBFAo/YDfaTJl+c+f4NbObVikXLLGt08gFaubfK/0SbzmJLUyVuKYTY
+	 bMOWm7w5I760RZfXED4/AwW3LmC4bZV70MK1UlgUY0HzEE+rlI3v602hmUx0oDfThzlK5
+	 EfmWIZDTWRJO8lnH1VXunfuXJcmUyaUb21y625OA8Wx1I/YC0pDPeOVtAHWBWtwLgeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TBW8nT+6;
-	arc=none smtp.remote-ip=95.215.58.243
-Received: from mta1.migadu.com (out-243.mta1.migadu.com [95.215.58.243])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMd3sd2n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6E5606A32F
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 18:07:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE6E5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B2F606A687
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 18:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TBW8nT+6
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DpFDTE34fwgOHSn7F/NQK4PUSxu0d9SG9VPtPNXvNes=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797444462; v=1; x=1798049262;
- b=TBW8nT+6N6vKnhcrJ6qWhEnkVbqJG9upB3WEeFnH2Bf6AlXdaw2SmTzgnUqoDyEGzV4PRI8N
- OgfwehQrNFo4aWwvrJyKd4pa66chOnG0pI3rlzxDF1Ox36Ts+XIjWMKIS6l6YZqx2fm4zV92Jk8
- UOU8jah54LfDJ+drmYR41W68=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4333eb7bca931d25;
-	Wed, 16 Dec 2026 18:07:42 +0000
-X-Mizu-Trace-ID: 4333eb7bca931d25
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <46e59c49-9b97-4a82-934c-944022e82c00@linux.dev>
-Date: Wed, 16 Dec 2026 10:07:36 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMd3sd2n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C48B1F01579
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 18:12:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797444722;
+	bh=D5/VSz1bcX4hj2RilbisY4yZ01jN6+L2Q1BvUvKkE6Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=QMd3sd2nwgUOiMkp+GWhyBI1NtrRHFwQshtXLNhaQHYHkvu3M/3BTWpl/1XmOsdDU
+	 ZbMPVoVJ1X+i8mnVySreZWy5kEGQYzKRmPla8n/eU8q+GU8W5R4FYTeTaiyjTlJS25
+	 mowY2ZKC1QdRbKa5M2ZUMJs+6BMbM3wLfwSoQODavQZiSnuAqLN/pJOQ22BQjfqUMM
+	 AX5A09FVEA4SqXMUoQcE5O0zoqSAhpeaIB7ctTuc1hlNyaueE9pmplbJHL8QeULGhB
+	 ebnRuMR6YiAhXPC1Gd0MV/d8FUgOc9Kwp3Nrg6ddSZelpCTM2wdRXMln0DcEAvojmN
+	 c7ET/V4FJUAbA==
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-866154e7ca4so821911a34.0
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 10:12:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFTnpMGfqigCJXnS3h/rPJcQ43++1fLHDQEX7ptRrBBgXWZAEp5CFreS31LBBHnnZNhTsg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtW6qAQ0kqDdXRhj6ig5iyVyWV2krfh1n008on7dtCGHRzbzNt
+	4TtCB15KJ538ZfQMKvd71bZZhW12RYNffVGQUWNHQw5AoveIfwG2LEgIH2sIgQTwCP+sTDd01o5
+	PIwRKrvniZx0qWm2khkfBtfoHRW3bseg=
+X-Received: by 2002:a05:6820:1f13:b0:71c:b9ea:632a with SMTP id
+ 006d021491bc7-71f6bd185bamr2646755eaf.71.1797444721389; Wed, 16 Dec 2026
+ 10:12:01 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,301 +59,182 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 3/4] uprobes: Replace dup_mmap_sem with
- per-file synchronization
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
- peterz@infradead.org, ljs@kernel.org, jannh@google.com
-Cc: alexei.starovoitov@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
- hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
- x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
- andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <20261216034126.786115-4-jp.kobryn@linux.dev>
- <sashiko-outbox-272025@kernel.org>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <sashiko-outbox-272025@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev> <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
+In-Reply-To: <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
+From: Eric Dumazet <edumazet@kernel.org>
+Date: Wed, 16 Dec 2026 19:11:50 +0100
+X-Gmail-Original-Message-ID: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pHcshdPOBDUhrcnqNDTjuy7FwB7moN3ZHEUQIGaAXchKh-exRt_LV7YkI
+Message-ID: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in ip_finish_output2()
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>, 
+	David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>, 
+	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
+	Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mptcp@lists.linux.dev, 
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/15/26 8:00 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
-> issues to consider:
-> - [High] uprobes: unguarded remove_breakpoint() in
->   uprobe_flush_pending_mm()
-> - [High] uprobes: unaccounted GFP_KERNEL fixup amplification in
->   dup_mmap()
-> - [Medium] uprobes: O(M) COW breaks for active probes in
->   uprobe_flush_pending_mm()
-> - [Medium] uprobes: 13-bucket mutex contention in dup_mmap() via
->   uprobe_queue_fixup()
-> - [Low] uprobes: bitwise OR of negative errnos in
->   register_for_each_vma()
-> - [Low] uprobes: packed uprobes_fork_deferred in __read_mostly causes
->   false sharing
-> - [Low] fork: dead if (!err) branch left in dup_mm() error path
-> --
-> 
-> commit 3d961b2087af6c834d2768fa2e734a774962a0fb
-> Author: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
-> 
-> uprobes: Replace dup_mmap_sem with per-file synchronization
-> 
-> This commit removes the global dup_mmap_sem rwsem and replaces it with a
-> per-mapping counter table and per-mm deferred fixup list to synchronize
-> uprobe registration/unregistration with fork().
-> 
->> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
->> index c47b1ee266d51..0cfc65242e1a4 100644
->> --- a/kernel/events/uprobes.c
->> +++ b/kernel/events/uprobes.c
->> @@ -51,7 +50,21 @@ static seqcount_rwlock_t uprobes_seqcount = SEQCNT_RWLOCK_ZERO(uprobes_seqcount,
->>  static struct mutex uprobes_mmap_mutex[UPROBES_HASH_SZ];
->>  #define uprobes_mmap_hash(v)	(&uprobes_mmap_mutex[((unsigned long)(v)) % UPROBES_HASH_SZ])
->>  
->> -DEFINE_STATIC_PERCPU_RWSEM(dup_mmap_sem);
->> +atomic_t uprobes_fork_deferred[1 << UPROBES_FORK_DEFERRED_BITS] __read_mostly;
-> 
-> [Severity: Low]
-> Should uprobes_fork_deferred be kept out of __read_mostly and cacheline
-> aligned?
-> 
-> Putting 256 mutable 4-byte counters in __read_mostly without alignment
-> shares boundary cachelines with unrelated read-mostly globals and packs
-> 16 buckets per 64-byte line.  During a uprobe toggle, atomic_inc() and
-> atomic_dec() bounce those cachelines against concurrent fork() callers
-> checking uprobes_fork_deferred_check() inside i_mmap_lock_write().
+Le lun. 14 d=C3=A9c. 2026 =C3=A0 03:03, Xuanqiang Luo <xuanqiang.luo@linux.=
+dev> a =C3=A9crit :
+>
+> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+>
+> ip_neigh_gw4() passes the address of its by-value @daddr argument to
+> __neigh_create() when the lockless lookup finds no neighbour.
+>
+> Once inlined, this forces a stack canary (CONFIG_STACKPROTECTOR_STRONG=3D=
+y)
+> into its callers, ip_finish_output2() being the one in the transmit path
+> of every IPv4 packet, although creating a neighbour is rare compared to
+> finding one.
+>
+> Change ip_neigh_gw4() to take a pointer to the address, like
+> ip_neigh_gw6(). All callers have the address in the route, in the packet,
+> in static storage or in another object that is not on their stack.
+>
+> Call it only once in ip_neigh_for_gw() and ipv4_dst_neigh_lookup(), so
+> that the lookup and the creation are no longer inlined twice there.
+>
+> Change the type of ipv4_nh in struct bpf_nh_params to __be32, since its
+> address is now given to ip_neigh_gw4().
+>
+> Note that skb_do_redirect() and nf_flow_offload_ip_hook() still need a
+> canary for other reasons.
+>
+> $ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
+> add/remove: 0/0 grow/shrink: 1/5 up/down: 3/-769 (-766)
+> Function                                     old     new   delta
+> nf_flow_offload_ip_hook                     2065    2068      +3
+> ip_do_fragment                              1441    1425     -16
+> skb_do_redirect                             4529    4446     -83
+> ipv4_dst_neigh_lookup                        684     587     -97
+> vrf_finish_output                           1614    1345    -269
+> ip_finish_output2                           1775    1471    -304
+> Total: Before=3D24077656, After=3D24076890, chg -0.00%
+>
+> Reviewed-by: Simon Horman <horms@kernel.org>
+> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> ---
+>  include/linux/filter.h           |  2 +-
+>  include/net/route.h              | 16 ++++++++--------
+>  net/core/filter.c                |  6 ++++--
+>  net/ipv4/route.c                 | 15 +++++++--------
+>  net/netfilter/nf_flow_table_ip.c |  4 +++-
+>  5 files changed, 23 insertions(+), 20 deletions(-)
+>
+> diff --git a/include/linux/filter.h b/include/linux/filter.h
+> index 84d770aea722..71002d80b91d 100644
+> --- a/include/linux/filter.h
+> +++ b/include/linux/filter.h
+> @@ -871,7 +871,7 @@ struct bpf_skb_data_end {
+>  struct bpf_nh_params {
+>         u32 nh_family;
+>         union {
+> -               u32 ipv4_nh;
+> +               __be32 ipv4_nh;
+>                 struct in6_addr ipv6_nh;
+>         };
+>  };
+> diff --git a/include/net/route.h b/include/net/route.h
+> index 3fccd31eb74d..1571e1c6082c 100644
+> --- a/include/net/route.h
+> +++ b/include/net/route.h
+> @@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst=
+_entry *dst)
+>  }
+>
+>  static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
+> -                                            __be32 daddr)
+> +                                            const __be32 *daddr)
+>  {
+>         struct neighbour *neigh;
+>
+> -       neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
+> +       neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
+>         if (unlikely(!neigh)) {
+>                 struct neigh_table *tbl =3D arp_table(dev_net(dev));
+>
+> -               neigh =3D __neigh_create(tbl, &daddr, dev, false);
+> +               neigh =3D __neigh_create(tbl, daddr, dev, false);
+>         }
 
-The thought was fork() being the frequent reader, while
-register_for_each_vma() was the less frequent writer. I can add
-alignment though so it won't share cachelines, and make sure
-to comment as well.
+I think Sashiko is right on this one [1].
 
-> 
-> [ ... ]
-> 
->> +/* Queue the fixup in the associated mm-specific uprobes_state. */
->> +static int __queue_uprobe_fixup(struct uprobe *uprobe,
->> +		struct vm_area_struct *vma, unsigned long vaddr)
->> +{
->> +	struct uprobe_fixup *fixup;
->> +
->> +	mmap_assert_write_locked(vma->vm_mm);
->> +
->> +	fixup = kmalloc_obj(*fixup);
->> +	if (!fixup)
->> +		return -ENOMEM;
->> +
->> +	fixup->uprobe = get_uprobe(uprobe);
->> +	fixup->file = get_file(vma->vm_file);
->> +	fixup->vaddr = vaddr;
->> +	list_add_tail(&fixup->list,
->> +		&vma->vm_mm->uprobes_state.pending_fixups);
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: High]
-> Can an unprivileged user pin gigabytes of unaccounted kernel memory here
-> during fork()?
-> 
-> kmalloc_obj(*fixup) uses GFP_KERNEL instead of GFP_KERNEL_ACCOUNT, so
-> these allocations are not charged to the forking task's memory cgroup.
-> If a shared library has many uprobes attached and a toggle is in flight,
-> a task mapping that file up to vm.max_map_count times allocates one
-> uprobe_fixup per (VMA, uprobe) pair in dup_mmap() -> uprobe_queue_fixup()
-> with no deduplication and no fatal_signal_pending() check, holding all of
-> them until uprobe_flush_pending_mm() runs.
-> 
-> With 65,530 VMAs and 1,000 uprobes, a single fork() pins around 4 GB of
-> unaccounted slab memory, bypassing cgroup limits and risking host OOM.
+rt->rt_gw4 can be changed while we only hold rcu_read_lock():
+when an ICMP redirect is received, update_or_create_fnhe() calls
+fill_route_from_fnhe() on the cached fnhe_rth_input / fnhe_rth_output
+routes, and rt->rt_gw4 is overwritten in place, under fnhe_lock.
 
-Agreed. I'll pursue an alternative deferral mechanism that doesn't
-involve allocation.
+Before this patch, rt->rt_gw4 was read once, and both the lookup and
+___neigh_create() were using this private copy.
 
-> 
-> [ ... ]
-> 
->> @@ -1312,7 +1363,9 @@ register_for_each_vma(struct uprobe *uprobe, struct uprobe_consumer *new)
->>  		    vaddr_to_offset(vma, info->vaddr) != uprobe->offset)
->>  			goto unlock;
->>  
->> -		if (is_register) {
->> +		if (mm->uprobes_state.in_fork) {
->> +			err |= __queue_uprobe_fixup(uprobe, vma, info->vaddr);
->> +		} else if (is_register) {
-> 
-> [Severity: Low]
-> Can bitwise-ORing __queue_uprobe_fixup()'s return value into err corrupt
-> the errno returned by register_for_each_vma()?
-> 
-> When is_register is false, the loop does not stop on the first error, so
-> an -ENOMEM here ORed with an earlier failure such as -EFAULT produces an
-> unrelated errno (-ECHILD) that propagates out of uprobe_apply().
-> Preserving the first error instead of using |= avoids this.
+After it, ___neigh_create() reads rt->rt_gw4 again, in
+trace_neigh_create() and more importantly in
 
-Will fix.
+memcpy(n->primary_key, pkey, key_len);
 
-> 
-> [ ... ]
-> 
->> +int uprobe_queue_fixup(struct vm_area_struct *vma)
->> +{
->> +	struct list_head candidate_uprobes;
->> +	struct uprobe *uprobe, *u;
->> +	struct inode *inode;
->> +	int ret = 0;
->> +
->> +	if (!valid_vma(vma, false))
->> +		return 0;
->> +
->> +	inode = file_inode(vma->vm_file);
->> +	if (!inode)
->> +		return 0;
->> +
->> +	mutex_lock(uprobes_mmap_hash(inode));
->> +	build_probe_list(inode, vma, vma->vm_start, vma->vm_end, &candidate_uprobes);
-> 
-> [Severity: Medium]
-> Can acquiring uprobes_mmap_hash(inode) here stall fork() and the parent's
-> mmap_lock behind unrelated uprobe_mmap() calls?
-> 
-> dup_mmap() calls uprobe_queue_fixup() while holding both oldmm->mmap_lock
-> and mm->mmap_lock for write, even on a 1-in-256 hash collision for a file
-> with no uprobes attached.  uprobes_mmap_mutex[] has only 13 buckets, and
-> uprobe_mmap() holds the same bucket mutex across install_breakpoint()
-> disk I/O and get_user_pages_remote().
-> 
-> While register_for_each_vma() is stalled on another process's busy
-> mmap_lock, uprobes_fork_deferred stays non-zero, so concurrent forks can
-> block on that mutex while holding oldmm->mmap_lock for write.
+key_len is not a constant, so nothing guarantees a single 4-byte load
+here. In theory we could insert in arp_tbl a neighbour for an address
+that is neither the old gateway nor the new one.
 
-This should go away with a different deferral mechanism.
+The window is tiny, but there is no good reason to add this, and a much
+smaller patch avoids both the canary and the issue.
 
-> 
-> [ ... ]
-> 
->> +/* Use after fork to drain pending fixups for given mm. */
->> +void uprobe_flush_pending_mm(struct mm_struct *mm)
->> +{
->> +	struct uprobes_state *state = &mm->uprobes_state;
->> +	struct list_head *fixup_list = &state->pending_fixups;
->> +	struct uprobe_fixup *fixup, *f;
->> +
->> +	mmap_write_lock(mm);
->> +
->> +	list_for_each_entry_safe(fixup, f, fixup_list, list) {
->> +		struct vm_area_struct *vma;
->> +
->> +		vma = find_vma(mm, fixup->vaddr);
->> +		if (!vma || (fixup->vaddr < vma->vm_start) || !valid_vma(vma, false))
->> +			goto loop_discard;
->> +		if (file_inode(vma->vm_file) != fixup->uprobe->inode)
->> +			goto loop_discard;
->> +		if (vaddr_to_offset(vma, fixup->vaddr) != fixup->uprobe->offset)
->> +			goto loop_discard;
->> +
->> +		if (filter_chain(fixup->uprobe, mm)) {
->> +			if (valid_vma(vma, true))
->> +				install_breakpoint(fixup->uprobe, vma, fixup->vaddr);
-> 
-> [Severity: Medium]
-> Does calling install_breakpoint() on every queued fixup break COW for all
-> already-installed uprobes in the forked child?
-> 
-> When uprobes_fork_deferred_check() hits (including on a hash collision),
-> uprobe_queue_fixup() queues every uprobe overlapping the VMA.  During
-> flush, install_breakpoint() -> uprobe_write() passes
-> FOLL_WRITE | FOLL_SPLIT_PMD to get_user_pages_remote() before
-> verify_opcode() checks whether the breakpoint is already present.
-> 
-> Because fork() cleared PageAnonExclusive on the shared probed pages, GUP
-> forces a write fault and 4 KB page copy for every already-active probe in
-> the child, duplicating anonymous RSS even though no opcode changes.
+Please keep the current ip_neigh_gw4(dev, __be32 daddr) prototype, and
+only move the slow path out of line, something like (untested):
 
-I'll have to add a check on the child's page to see if the breakpoint is
-already installed. Then only call install_breakpoint() if not present.
+/* net/ipv4/arp.c */
+struct neighbour *ip_neigh_gw4_create(struct net_device *dev, __be32 daddr)
+{
+return __neigh_create(arp_table(dev_net(dev)), &daddr, dev, false);
+}
+EXPORT_SYMBOL(ip_neigh_gw4_create);
 
-> 
->> +		} else if (remove_breakpoint(fixup->uprobe, vma, fixup->vaddr) &&
->> +				!fatal_signal_pending(current)) {
->> +			uprobe_warn(current, "remove after fork, leaking uprobe");
->> +			get_uprobe(fixup->uprobe);
->> +		}
->> +
->> +loop_discard:
->> +		free_uprobe_fixup(fixup);
->> +	}
-> 
-> [Severity: High]
-> Is it safe to call remove_breakpoint() here without checking
-> MMF_HAS_UPROBES or synchronizing with prepare_uprobe()?
-> 
-> Because build_map_info() prepends VMAs LIFO and dup_mmap() inserts the
-> child VMA after the parent, register_for_each_vma() can queue a fixup on
-> the child before prepare_uprobe() has initialized uprobe->arch on the
-> parent:
-> 
-> CPU0 (register_for_each_vma)        CPU1 (uprobe_flush_pending_mm)
-> build_map_info()
-> mmap_write_lock(newmm)
->   __queue_uprobe_fixup(...)
-> mmap_write_unlock(newmm)
->                                     mmap_write_lock(newmm)
-> mmap_write_lock(oldmm)                filter_chain() -> false
->   install_breakpoint()                remove_breakpoint()
->     prepare_uprobe()                    set_orig_insn()
->       copy_insn() -> arch.insn            reads arch.flags / arch.insn
->       arch_uprobe_analyze_insn()            <-- data race / reads 0x00
-> 
-> Without checking UPROBE_COPY_INSN (with smp_rmb()) and MMF_HAS_UPROBES,
-> set_orig_insn() races with prepare_uprobe() and can pass zeroed or torn
-> bytes to uprobe_write_opcode().  If the child page contains a ptrace or
-> gdb breakpoint, verify_opcode() treats it as ours and overwrites it with
-> 0x00 (or removes a debugger breakpoint in an mm that never had uprobes).
-> 
-> In addition, if remove_breakpoint() fails (for example from an SDT
-> ref_ctr underflow on an mm without uprobes, or a truncated file),
-> get_uprobe() permanently leaks the uprobe in uprobes_tree while
-> free_uprobe_fixup() immediately calls fput(fixup->file), leaving a
-> dangling uprobe->inode pointer once the file is closed.
-> 
-> Similarly, in register_for_each_vma(), the in_fork branch queues fixups
-> without checking MMF_HAS_UPROBES on unregister, so an -ENOMEM there can
-> cause uprobe_unregister_nosync() to leak the uprobe even when the child
-> has no uprobes.
+/* include/net/route.h */
+static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
+    __be32 daddr)
+{
+struct neighbour *neigh;
 
-Good points. I'll add the check for MMF_HAS_UPROBES to avoid
-interfering with non-uprobe breakpoints. Also on the removal path, I'll
-call prepare_uprobe() before remove_breakpoint() to avoid the race with
-register_for_each_vma().
+neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
+if (unlikely(!neigh))
+neigh =3D ip_neigh_gw4_create(dev, daddr);
 
-> 
-> [ ... ]
-> 
->> diff --git a/kernel/fork.c b/kernel/fork.c
->> index 120a56756abcc..de8f997e7f74d 100644
->> --- a/kernel/fork.c
->> +++ b/kernel/fork.c
->> @@ -1566,8 +1566,6 @@ static struct mm_struct *dup_mm(struct task_struct *tsk,
->>  	mmput(mm);
->>  	if (!err)
->>  		return NULL;
->> -fail_uprobe:
->> -	uprobe_end_dup_mmap();
->>  fail_nomem:
->>  	return NULL;
->>  }
-> 
-> [Severity: Low]
-> Can the "if (!err) return NULL;" check be removed now that the
-> fail_uprobe label is gone?  Both branches immediately return NULL.
-> 
+return neigh;
+}
 
-Yes, will remove.
+(The export is needed, ip_neigh_gw4() and ip_neigh_for_gw() are used
+from modules.)
+
+The address of @daddr is only taken in the out of line helper, so
+ip_finish_output2() and friends no longer need a canary, and the
+creation path is no longer duplicated in each caller.
+
+Then there is no need for:
+
+- the static const __be32 in bpf_out_neigh_v4()
+- the bpf_nh_params.ipv4_nh type change
+- open-coding rt_nexthop() in nf_flow_queue_xmit4()
+- the changes in ipv4_dst_neigh_lookup()
+
+Calling ip_neigh_gw4() once in ip_neigh_for_gw() is still fine if this
+helps the generated code, but this could be a separate patch.
+
+[1] https://lore.kernel.org/netdev/179744053738.3136.4752608148687368101@ke=
+rnel.org/
+
+pw-bot: cr
