@@ -1,89 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424279;
-	b=IaS2F74W6MoTFRob+nDvGAIRXX4SWOKtc1Mn9JuGRWu6HTNd2sn5OapAlXpXVGdrIphf
-	 kirD2CN0ggA+iWDBi/6RLmLvsEUGlLNLIJkr4gqndwEBAROqPojFCrg8AKnRA/sptk3wS
-	 hLlHWjCwMl4QE496ty95QgDyFA4GrLka1jzlVScp0U2Rm0OHkaEUVxrL+1VtkJK+ordCw
-	 bLuyH8FXrBYD3RExdG5DyPjvg0mEmgd1F8/Vd2Rvvtoclrk4rEQGH+MJDrur/6IXtRBci
-	 j+5JCay26FuLUljghlWRWVwc9jtHLabMPRYPKN65kYL1LIo6Cy+MPYGZJn9NkBnrwjA==
+	t=1797424280;
+	b=bYCGxWn8Eln4/yZ6UeyzOOz5qqrSLvB/2bn8h3Y9+uV9dFqDWUCWPYcigopET3uzQczQ
+	 2/NkqfYMfmnMdQjZl3tvNp3b27ZlierNBY5HaAPGvFCtcHZtDEWM3NFNWX4BcTDff+yl3
+	 GmZEME402Hzsmk7N/KG9nY/ZiKyWkg11DjAqzuYqr5ocnEeF1uTWD4mPD0HBxkkP0wWmD
+	 z8GEFtYDR94cE8Ey/vrKxYWGIfOfGNSBf3ZYqAiM/O+bsjJzl7cxlPsYpW/+zT90wE2ax
+	 652PR02msvI+CYOxtqJSp+u0zItst76xwH23AxMmaUFKNNSUfkBDrB8murpPSBtHhiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424280;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6gcUH6iddiUah5VqVG6WmAIp4OAJaOcDPLSqTXRnh0A=;
-	b=dAL3BWfH5pEJSnR0CuXooXaDjY3puSiRtP187miu50ZOwXTvcIln3RezAfaYSt5UPtXC
-	 9LCHBOrp1tPSO3d/S+3dlgk6cCWbjaXWWCiC9mCY50cBI8MpDXff4CbqL49O540IbLTAI
-	 uxe3KZqP1pD9nSVmAQCiWqF4+fKrbA/QPkyqkCL/YRdTXGbREzXrioLIxBZwpwmyAbM/9
-	 CFNnzeqYokM3BSAq8sSwAeiaEjD4PTgLbRL9gA8tljQFDzxC/bGqooiU8IfLS8REPkL65
-	 dSDrspyy1Xkpl7VmaLXGiTNAOYLbjMRGWxsPKvrrcntkGdAPEn1HRQGhYqDQsnl9E7w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HpOxRxCv+0e9RQ4ILmNREt3lv1xBmn+ZKxBlxcOGAmU=;
+	b=dzjr+tAB1Xfx5gMMD4ezxfQYePxv2IkPxcnq7lffvTKw+WeXH6mGllnrWo+9rXD4FO6E
+	 LaSLMb2pEiv6n8GMW+cCEbA98s6TdzDxArUfsIKzLWjXGEAKBEx3rKxL71D0vl7UTOJJe
+	 jiW0UpZbKaCrYlrrzjWfLMuwYdJJcMy32FT2enV3/V9LihOxS6zO8PGzTyjgH8OSxTklN
+	 fB+FjNmeH2TGOCbGCZirAsbH2oAsgnxR/kutDHQxODGQkl6s4/mDLIkcqBGjrB20Ho+kK
+	 QhEi/GlJhuoX4XkTQUBeIImZ1Sryjwcq3Xif9Un12mf/YmDObUjcHpgr63OaJWp8zRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="XraBwd/T";
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEcElt2K;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 292F0606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:31:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 292F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F09606A320
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:31:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91F09606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XraBwd/T
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so2678635a12.3
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 04:31:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEcElt2K
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5688a6079fso43768266b.1
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 04:31:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797424277; x=1798029077; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6gcUH6iddiUah5VqVG6WmAIp4OAJaOcDPLSqTXRnh0A=;
-        b=XraBwd/Td6Hi/CDC2enGqxwdj0OrymqIIuDbsMoeGpymQ7PyyKBKz6sOOEPVXWZywl
-         o1xR5Ykl4A58zzvO13kdmYx0JicdGkICDcS0AYOteDaYrXkbTMeKKpOJsq2pCyc0V7hh
-         Kq8P9RsEbElQHp53Lp0q6T1DGolIEfwgGjIdQOCzvsrfXFEav+zzCw8OpPgIBfaKhX/j
-         9fEBN4H3Yia1c7DV7aFxnzGLpiwqW78Yz1jHQgKfA2w2Umv6j39IhXll3se+MyBBkcYK
-         x2BZUEiCwkm16CC6ulveEO5PesnlWRe0joF89OkwEaRJGEwsxkPsfn/KZp+rCM6ffRGB
-         VlbA==
+        d=gmail.com; s=20260707; t=1797424278; x=1798029078; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HpOxRxCv+0e9RQ4ILmNREt3lv1xBmn+ZKxBlxcOGAmU=;
+        b=XEcElt2K+6ZVp8oFb3MZfIDr6IzPsZUy1W50yAhoiPJs5nRGcd4f/KYKOp8jJ5FjKh
+         96S2jxAxgQxo5gDqfuhhRFEiFAWaThqOonV1wgJECzLsIyA8OLtu2dq9D+IuL2fTT2rJ
+         4t8ZW8GlCqvwaTgCsKVErVxKQey8/rq3vXIa1aWHjBHZrDTo45TnUZBgaVk97fFxkVTW
+         Rx21iTWzP5DDLMgsVqdmAN3vgciFzMDATLCodUs8qIdM49O0s13O964QKspNI2YzX0Pp
+         Un7TmOKlzcH6BsEA9MWjwEODQhUXoqHMBkTj/YBBdvCPJUwc0enRkkt6592U2cJZSgq5
+         xfXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797424277; x=1798029077;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6gcUH6iddiUah5VqVG6WmAIp4OAJaOcDPLSqTXRnh0A=;
-        b=w3Ys6ELSA1EMdK14qRoq4BniJEIVx+/NXxubdtHJ3YbN3JjI616+sF7wKDVHuOP8Vm
-         cROcqE3rk4hdO+8tLeV971nb/dwLq7Gz5A7JBADTpvBdqSYtVkAdjTWn+jyBjN/S7qiW
-         2CpbS8DEQHTTpPJxbDj6xFfbRWUYzh+1hUm+gqWLw/4yq1F5t+OwOaFSJ5ZAhjq2xeIm
-         ZX3to1n/J78eV1CKyUuTEDY35zNNbM67ri2Izpyrdcn4d56hj/J5JV+gNLVAOl0Fkfbm
-         DFVvrj6RL3Qh8bIkdGb+gLcAnukaIhSTM0jzhbK/c796pSf1j2NtZp2KIEmNGdQrOSbs
-         YIWQ==
-X-Forwarded-Encrypted: i=1; AL+hErHpBheiJAtFw8RXSUZpogadYvXyYSMCRygygLhKH2yVUh9uZ6wSFwscJ2+0tNu+0uycCDs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpzabAW8IqpDLkCHb4m7mmCa8+fQ5TNd/gLur51FPkdiw8wDfP
-	1UUdOJdNYlc1pgCp859dtAm3cf7heGtnpece0hvzLQ13A8AZngu7e5QoFhQITl3CVdY=
-X-Gm-Gg: AZFdTZdxr/lDTOcH2zCPI2oe10BFno2nXjzGw5YX5KWi3JGX9vYm1crsZN6dMNJRg+d
-	WjCDMARO8DwxQ0aXosFAW+FUOTMPlXXvlSBTLy0oRODbmY08bnd8SLTEmHQToj4HIbu24aGNTmq
-	lK6pBrbPJipf3oLDZ7oziet3eFFYOrXpc6Hg9589FaPhtZC6sCc0Tp6fJjNsx8BWo9ovPb4bk99
-	i+d7g+Om6JFkk1QSdmF3zxNaMucE7v84cl4uzdfJru+OyAQ6ap9lqp2qM6izfyMWrzQuD0QDDb2
-	lSAfGcdvW2Wpn4Q5kcJiwB/8m2mz5CYOY4Xn0JbEBgp0wD/KLqY/jtLXioonHfszyMA5wIRnYEk
-	5oIPwDGI/bNVZju695X0ft8baexmuqO09IFS66r70Vp2ScIv5PR4m7DmYip7MJUu/cX8E/N83go
-	ZFcGnoxBQVDwR81uInWQCBB9mL1HREYj/kxPJCfxt7p3TGy1NPokQVsuhTawoPxS+Yk+rG8zeLi
-	fDE7GF92NQgRH2bu9O0a+vi7PUObSdH90+XxpLXMn2O6wjwukVUCFSIk/DNN2O4PYqihNiT/FGL
-	ys9gu4kr2ckCZsLRKASbw4XI9zjk6wCc4nu3TUg5mRbnCq41abt1xoIdt2JTorPncrfziKcvbqa
-	k5SnVTQ6gNRs=
-X-Received: by 2002:a17:907:3e20:b0:c55:cb9a:e7bd with SMTP id a640c23a62f3a-c56750297a4mr151262166b.21.1797424272481;
-        Wed, 16 Dec 2026 04:31:12 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89efe9sm5256353f8f.20.2026.12.16.04.31.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 04:31:12 -0800 (PST)
-Message-ID: <cd54e333-00f3-4145-b377-b640d8cf6d5c@suse.com>
-Date: Wed, 16 Dec 2026 13:31:11 +0100
+        d=1e100.net; s=20260707; t=1797424278; x=1798029078;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HpOxRxCv+0e9RQ4ILmNREt3lv1xBmn+ZKxBlxcOGAmU=;
+        b=oXIpLAtyU4PQGXz3GO13D3VpMQL5+HHJgBnm6Y2eOEm2PQ0IAFu/5VxvrlpEZVXw61
+         gVZ5n1B0OpTi1m90rc9lWr8a5RHsWFR4zRQopXdgV5LYNA5XYbtTZzy1TP+RzE6catgR
+         v1E7MR4ARcL1yNIYIRKxw+EARFzQ9dxd4PZk95sV+J1Uil/SEt9VIvGR99u0OO5AySBI
+         nnbB06rzMUWXLbjiJQo7yj2Af+bJvegD7HL9XJV2DCmNkKoFHGZIblISFgnqca69mfJF
+         F3dcswrAHHjUkWdvKfEfgXxvz7/nTqzbtg0Z2Dy/XbllI1G3NgIEu8qtj0Z1EqcncZnL
+         Zhdw==
+X-Gm-Message-State: AB4q+uEGgtDGe5Cn3j50CniypD+UdGFhYD1sRxmV18uSe938xf7s0oAA
+	1Nn/9VoO8V0aFaSiSSVrYi3rmLs9dFa1bIgG6oL5PzLJBq+8exQx3M5Yubh76UEM
+X-Gm-Gg: AZFdTZdw38E+aHxG8AithLaG2J41c55vmm4L11hbDIB+pLJ5+uKAE13MbkZrQo8+R0/
+	fo8GtHsRpJjhVvdyw+rby/9kI59rWjmpafhYDBPfS9YTeyVuQ+YfLlF3+czOwvZa4jqsELzO56I
+	wXIIz3Sb4cxWDioaBsMhwAxaI6kvMZ8TZGYdOEz1mpgj8g3MSRjRSiMiiDCy0nUhkBLsDBLTbOG
+	OSD6csZQatsGCCVCpmsTmak73VpiCpzCECYQ3vIpVil4mC3dSXTKJVZ2TQdBt2HoW8h5o91BsOD
+	sr40Hkbi2zp9rpKuDeNg7T8yKr6Jcq31FDK4W1BOzWoFJxZmPtAdSSodjccn3IB+Kj1Uaymwsei
+	MvB3ZEHRBcaJetjtGocgy7s631+RtqAP/nKSTxrZCZ9k4SgKthGzRddP+xSjv4g2mBDNZUFhru1
+	PJb8r77ccW71z8t+3GIH5c8KGAJ5F3SXcDtiaHUrZAaVy283q6hxuEmT308rVQIr780OgjZkZ4+
+	RhGGRDgzF6VDRet9tZfHGjDyWzgYf5OQLskcYoU8OPc4aRNLlV5PGWkkWS20+8lqoN+f3kHOU4T
+	KVFyimBAAY1T7kbgbrfwQYg=
+X-Received: by 2002:a17:907:774d:b0:c4c:9abd:7373 with SMTP id a640c23a62f3a-c567500bd0emr118601266b.33.1797424277703;
+        Wed, 16 Dec 2026 04:31:17 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f2722sm5127541f8f.50.2026.12.16.04.31.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 04:31:17 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Wed, 16 Dec 2026 13:31:15 +0100
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org
+Subject: Re: [PATCHv2 bpf-next 4/6] bpftool: Show section of section-relative
+ address location
+Message-ID: <ayKEk-r44z_kXfcU@krava>
+References: <20261216114153.1076562-1-jolsa@kernel.org>
+ <20261216114153.1076562-5-jolsa@kernel.org>
+ <sashiko-outbox-272930@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,40 +98,55 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/4] module: Move strong_try_module_get() to module.h
-To: Chris Mason <mason@kernel.org>
-Cc: rostedt@goodmis.org, mhiramat@kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
- mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
- ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208005001.15208-1-mason@kernel.org>
- <20261208005001.15208-3-mason@kernel.org>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261208005001.15208-3-mason@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-272930@kernel.org>
 
-On 12/8/26 10:29 PM, Chris Mason wrote:
-> This is a prep patch that allows us to call strong_try_module_get() from
-> tracing code.
+On Wed, Dec 16, 2026 at 11:48:44AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] bpftool: btf_loc_param_str() emits +- for negative signed
+>   section addresses
+> --
 > 
-> The later commit "tracing: Reject event references on coming modules"
-> uses it to refuse references to modules that are still loading.
+> commit 6cf8496b941d6f603b4c1838c2f0d43a42ecb190
+> Author: Jiri Olsa <jolsa@kernel.org>
 > 
-> Signed-off-by: Chris Mason <mason@kernel.org>
+> bpftool: Show section of section-relative address location
+> 
+> This commit updates bpftool to include the ELF section name when
+> formatting section-relative BTF_KIND_LOC_PARAM addresses.
+> 
+> > diff --git a/tools/bpf/bpftool/btf.c b/tools/bpf/bpftool/btf.c
+> > index 71e8043c1ffc5..5104875831295 100644
+> > --- a/tools/bpf/bpftool/btf.c
+> > +++ b/tools/bpf/bpftool/btf.c
+> 
+> [ ... ]
+> 
+> > @@ -248,9 +253,11 @@ static void btf_loc_param_str(const struct btf_type *t, char *str, size_t sz)
+> >  	if (num[0])
+> >  		op = regs[0] ? (negative ? " - " : " + ") : negative ? "-" : "";
+> >  
+> > -	snprintf(str, sz, "%s%s%s%s%s%s",
+> > +	snprintf(str, sz, "%s%s%s%s%s%s%s%s",
+> >  		 p->flags & BTF_LOC_PARAM_DEREF ? "*(" : "",
+> >  		 prefix,
+> > +		 sec,
+> > +		 sec[0] ? "+" : "",
+> >  		 regs,
+> >  		 op,
+> >  		 num,
+> 
+> [Severity: Low]
+> Can this emit "+-" when formatting a negative section-relative address?
+> 
+> btf_loc_param_check_meta() allows the flag combination
+> BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_SIGNED.  When
+> such an entry has a section name and a negative value, op becomes "-"
+> while sec[0] still appends "+", producing output like
+> "address .data+-0x10" instead of "address .data-0x10".
 
-Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
+can't happen, commented in previous version
 
-Clearer documentation providing guidance on when to use
-strong_try_module_get() instead of try_module_get() will likely be
-needed, but this looks ok to me for now.
-
--- 
-Thanks,
-Petr
+jirka
