@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433902;
-	b=5PlXP1hXnztTavRzXAFdA8pOo4AqwdNea5a//8xshVG+pD1S1xH6v5F5XZohjSjRdy/F
-	 yUnVlC6gzaGd0aBXGdBIyT3vpxLmDMzuURG13dc5xP5SJneBAhrsawWJH3aAzX7eaD8ie
-	 wTBrW1jFWvABaWG8Q7vV60j4WPUjRlieXhmgK3pmquraca9jDJ7VMFL2hj6qpB5KLP3MI
-	 Ua3fTMYLKWoQsWVrfzJQ0r4snuOpUJGOIO4YwQw+PvF6qW94Hk6kvLGVCPp0rsHVxCXnT
-	 QZnWferSWj0O3BGwbZbJiaWunak/9ae2mC8N9mW0ArDkh9sq5cqNy6ZTCpa4Ow2PGJQ==
+	t=1797433897;
+	b=ff2faQzkbzdoTk8jZVSWe5N4lAsmxzpNGeWxKaLSEm5KmAEei/A+o71+ECL4eCLT67GT
+	 SbaQnZBMSODc4x/24DiPbZnUbKlD8YzKuyynDUvbfPR6PrjZPqkf4OB5YIHrrc1PjCZ15
+	 ko7NLt+XOh1tRqj5hGXyeMllP3ao2tshKyefR5OFn6XnklR2hjIsYM/qgVRccdC1eHuGf
+	 QBl/7Lt7GvxdLAZcSQz2vbCvrQCI102qrYNCqdPq1gEtQ8EutIHj9t1wqwXNUNSWKpsC5
+	 jk4RfCzBJdjyZlC1/LNyGdy+lH3YdbZ8LZCIc5tIVAdT8R2yo+N58sS28c261CjcuOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433902;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xXbMZ9hPgkssw9jCVXFSQF2Da9KJAXSK8rBHr/PwOaM=;
-	b=M4xOZIZFKESiCP7S+lQM1xhEaNqMjhfLKcU4stJOC6X/aZ07cdpwfs2fmHRBF5onQNnB
-	 lpkwqycZSRj6UXKIQU37mhmI1AKVEYyTzo1UZlSSmUZxhWjYIMiPcYMAOYRmW1AgQNxzj
-	 Ia7z8b/KNJr1GpZz8rj14U8+PNIV/N0tBa6YlKL0X5qKmVQN48bOZoYjfSU+/PjXsri4M
-	 OPuFTb4s9OdOnvCNDGQtlf5pU6/HAM5wLxmR0g6PqzfAP5P5/cnR56wf1feiT3Po/+pMH
-	 UUHJBXEVB/mxovH2+p4Wv/FtstSq7HFEYwgt5wVR97mdHS+gpLDCKfq18MjLyhsezWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433897;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=OA6ACVkbT8sU9yYLHRj/Nf/0VN+eJzcLFBurdyim9gk=;
+	b=wgRwB1K0u0rDXB67nI6wey/9BNjbUzkOm+vaVwM6j0nxE63A3riHx5/ErWhEcdNSmaaX
+	 lm3SWr++qAdyuKTM4dyz9h88xZl6D4GsSeom2S4We0vKKroQnFUTt23kLVVVUTBGAzo4s
+	 Ad2j8r32aQh0UvR2dCAcJqBDaqtcR81TB7Ps6gmqf0P00n7krU4SQZwwHPX6sLMeu0LJL
+	 hQcvQKmVlfB9qC/o/Yi6oFVAlwCjENi4Mx2WN19DW3i09VjBhJqL/Lpt0YqrUS939IC5W
+	 +konTtOTLTP+PHoYH5g3T2odE40BZISvWks6eVjSdnwvK1TJidOLb2wJckgq6oH78qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NirnH7Gk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bmjwt+Ht;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A083606A322
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:11:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1E5606A31D;
+	Wed, 16 Dec 2026 15:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A1E5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NirnH7Gk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99071F0156B;
-	Wed, 16 Dec 2026 15:11:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433902;
-	bh=xXbMZ9hPgkssw9jCVXFSQF2Da9KJAXSK8rBHr/PwOaM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NirnH7GkuZoINhOgiZS3YVAXQZogFt/ifevEpFhXexXmi3UXJTSrkC/MkjRBnbFWG
-	 PTqUgfAu/ZPCxsR+tMWRDLMx36W6Dv21KIoQmQmKqXQD34QITL8o59wJoYAC9JpR2l
-	 p3RQIqJFb2aMP+zqHMXBW4u0A12IVgv+yKlrPVA79ZWZkKVf2bga3n+5oua5F4/p97
-	 Q36m0bX3JyInaV5CfrcxIOIu7sUNAi7StQYIjwdvpAnrQ/Fv1IU6H96fcUislERzxb
-	 orQmfkHaWBOWVmqb1Q8iOhzKXGAiKIAYBQtIPP0sOoRUOD4vy11HWnfF7vMKnK5mp/
-	 aiSHrCiGJwFMg==
-Message-ID: <71d43758-f5a7-44ed-8551-a66b9bd6895a@kernel.org>
-Date: Wed, 16 Dec 2026 15:11:38 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bmjwt+Ht
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B45904E419E4;
+	Wed, 16 Dec 2026 15:11:35 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 674BD60887;
+	Wed, 16 Dec 2026 15:11:35 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7E42C103C1EFA;
+	Wed, 16 Dec 2026 16:11:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797433890; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=OA6ACVkbT8sU9yYLHRj/Nf/0VN+eJzcLFBurdyim9gk=;
+	b=Bmjwt+Ht8cO7F8IZSJ0J8zR19CmPqKgtcdNQ4AjZHp2gFNlPcZ9rxmIsTOxhqKY2b6+V9Z
+	zlVg9pzB+OhE3aiNfih8htf77HSPMFiYJQmFdfvglu4XjB0Ssy7oAPPE+wiy5j6RMcOFMZ
+	xD75iQqF2BiLkoWdvtfxV+582ULO1IyOO3oisHf5txsCxJZVsR0U+8s+0puKQEf0zcSGuO
+	qUu5Bj8ossdyWnS2bKzb/OQbD316IA0zoPqChb3pvlAPNBJWZ/RhBROwE56bU2CEhjHHiA
+	7uUy4/smlgFjz6WC7AFFOuKa1yB7r63H4AbRnUVnqkhVGw36cAVTcBcI3RKlEQ==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tony Ambardar <tony.ambardar@gmail.com>,
+	bjorn@kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	matttbe@kernel.org
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	paul@crapouillou.net,
+	thomas.petazzoni@bootlin.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-mips@vger.kernel.org
+Subject: [PATCH net-next] selftests: net: Add missing system defines for mips to bpf.mk
+Date: Wed, 16 Dec 2026 16:11:01 +0100
+Message-ID: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,174 +84,55 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCHv2 bpf-next 3/6] libbpf: Add btf__add_loc_param_opts
- function
-To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
-Cc: Alan Maguire <alan.maguire@oracle.com>, bpf@vger.kernel.org,
- Martin KaFai Lau <martin.lau@linux.dev>, Eduard Zingerman
- <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
-References: <20261216114153.1076562-1-jolsa@kernel.org>
- <20261216114153.1076562-4-jolsa@kernel.org>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <20261216114153.1076562-4-jolsa@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/16/26 11:41 AM, Jiri Olsa wrote:
-> The BTF_KIND_LOC_PARAM address can have a name, which is the name of
-> the ELF section the address is relative to, but there's no interface
-> to set it, btf__add_loc_param always adds the type without a name.
-> 
-> Adding btf__add_loc_param_opts function that takes the name and
-> flags in the new struct btf_loc_param_opts. The name is allowed only
-> for the BTF_LOC_PARAM_ADDR location, which is what the kernel accepts.
-> 
-> The btf__add_loc_param function stays and adds the type without
-> a name as before.
-> 
-> Suggested-by: Alan Maguire <alan.maguire@oracle.com>
-> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
+Trying to compile programs such as nk_forward.bpf.c for a MIPS platform
+fails, as get_sys_includes is missing some MIPS definitions and fails
+with:
 
-one small thing, but LGTM
+ In file included from nk_forward.bpf.c:5:
+ In file included from usr/include/linux/ipv6.h:9:
+ usr/include/asm/byteorder.h:17:3: error: "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+    17 | # error "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+       |   ^
+ In file included from nk_forward.bpf.c:5:
+ usr/include/linux/ipv6.h:126:2: error:  "Please fix <asm/byteorder.h>"
+   126 | #error  "Please fix <asm/byteorder.h>"
+       |  ^
+ 2 errors generated.
 
-Acked-by: Alan Maguire <almagui@kernel.org>
-> ---
->  tools/lib/bpf/btf.c      | 52 +++++++++++++++++++++++++++++++++++-----
->  tools/lib/bpf/btf.h      | 13 ++++++++++
->  tools/lib/bpf/libbpf.map |  1 +
->  3 files changed, 60 insertions(+), 6 deletions(-)
-> 
-> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-> index 189d0496db3b..b94d9ef8853e 100644
-> --- a/tools/lib/bpf/btf.c
-> +++ b/tools/lib/bpf/btf.c
-> @@ -3414,25 +3414,41 @@ int btf__add_decl_attr(struct btf *btf, const char *value, int ref_type_id,
->  }
->  
->  /*
-> - * Append new BTF_KIND_LOC_PARAM with specified size and flags.  Values are
-> - * added via btf__add_loc_param_value().
-> + * Append new BTF_KIND_LOC_PARAM with specified size.  Values are added via
-> + * btf__add_loc_param_value().
->   *
->   * - *byte_sz* - size of the type, in bytes (1 through 16);
-> - * - *flags* - combination of enum btf_loc_param_flags values
+This is the same issue that's been addressed for the bpf selftests in
+commit c7ad90736763 ("selftests/bpf: Add missing system defines for mips")
 
-nit: since flags are not optional, should they continue to be a parameter rather
-than an opt field?
+Re-use the exact same logic as in the above commit.
 
-> + * - *opts* - optional settings:
-> + *   - *flags* - combination of enum btf_loc_param_flags values;
-> + *   - *name* - name of the ELF section the address is relative to, allowed
-> + *     only for BTF_LOC_PARAM_ADDR location, can be NULL or empty;
->   *
->   * Returns:
->   *   -  >0, type ID of newly added BTF type;
->   *   - <0, on error.
->   */
-> -int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
-> +int btf__add_loc_param_opts(struct btf *btf, __u32 byte_sz,
-> +			    const struct btf_loc_param_opts *opts)
->  {
->  	struct btf_loc_param *p;
->  	struct btf_type *t;
-> -	int sz, err;
-> +	int sz, err, name_off = 0;
-> +	const char *name;
-> +	__u32 flags;
-> +
-> +	if (!OPTS_VALID(opts, btf_loc_param_opts))
-> +		return libbpf_err(-EINVAL);
->  
->  	if (!byte_sz || byte_sz > 16)
->  		return libbpf_err(-EINVAL);
->  
-> +	name = OPTS_GET(opts, name, NULL);
-> +	flags = OPTS_GET(opts, flags, 0);
-> +
-> +	/* only the address can have a name */
-> +	if (!str_is_empty(name) && !(flags & BTF_LOC_PARAM_ADDR))
-> +		return libbpf_err(-EINVAL);
-> +
->  	err = btf_ensure_modifiable(btf);
->  	if (err)
->  		return libbpf_err(err);
-> @@ -3442,7 +3458,13 @@ int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
->  	if (!t)
->  		return libbpf_err(-ENOMEM);
->  
-> -	t->name_off = 0;
-> +	if (!str_is_empty(name)) {
-> +		name_off = btf__add_str(btf, name);
-> +		if (name_off < 0)
-> +			return libbpf_err(name_off);
-> +	}
-> +
-> +	t->name_off = name_off;
->  	t->info = btf_type_info(BTF_KIND_LOC_PARAM, 0, 0);
->  	t->size = byte_sz;
->  
-> @@ -3452,6 +3474,24 @@ int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
->  	return btf_commit_type(btf, sz);
->  }
->  
-> +/*
-> + * Append new BTF_KIND_LOC_PARAM with specified size and flags.  Values are
-> + * added via btf__add_loc_param_value().
-> + *
-> + * - *byte_sz* - size of the type, in bytes (1 through 16);
-> + * - *flags* - combination of enum btf_loc_param_flags values
-> + *
-> + * Returns:
-> + *   -  >0, type ID of newly added BTF type;
-> + *   - <0, on error.
-> + */
-> +int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
-> +{
-> +	LIBBPF_OPTS(btf_loc_param_opts, opts, .flags = flags);
-> +
-> +	return btf__add_loc_param_opts(btf, byte_sz, &opts);
-> +}
-> +
->  /*
->   * Append *value* to existing BTF_KIND_LOC_PARAM.
->   *
-> diff --git a/tools/lib/bpf/btf.h b/tools/lib/bpf/btf.h
-> index d74c92056f0f..dae47b16cf5d 100644
-> --- a/tools/lib/bpf/btf.h
-> +++ b/tools/lib/bpf/btf.h
-> @@ -277,6 +277,19 @@ LIBBPF_API int btf__add_decl_attr(struct btf *btf, const char *value, int ref_ty
->  /* location construction APIs */
->  LIBBPF_API int btf__add_loc_param(struct btf *btf, __u32 size, __u32 flags);
->  
-> +struct btf_loc_param_opts {
-> +	size_t sz;
-> +	/* name of the ELF section the BTF_LOC_PARAM_ADDR address is relative to */
-> +	const char *name;
-> +	/* combination of enum btf_loc_param_flags values */
-> +	__u32 flags;
-> +	size_t:0;
-> +};
-> +#define btf_loc_param_opts__last_field flags
-> +
-> +LIBBPF_API int btf__add_loc_param_opts(struct btf *btf, __u32 size,
-> +				       const struct btf_loc_param_opts *opts);
-> +
->  LIBBPF_API int btf__add_loc_param_value(struct btf *btf, __u32 value);
->  
->  LIBBPF_API int btf__add_loc_proto(struct btf *btf);
-> diff --git a/tools/lib/bpf/libbpf.map b/tools/lib/bpf/libbpf.map
-> index 2f257707db6c..d91512dd521b 100644
-> --- a/tools/lib/bpf/libbpf.map
-> +++ b/tools/lib/bpf/libbpf.map
-> @@ -480,4 +480,5 @@ LIBBPF_1.9.0 {
->  		bpf_program__load;
->  		bpf_program__load_strategy;
->  		bpf_program__set_load_strategy;
-> +		btf__add_loc_param_opts;
->  } LIBBPF_1.8.0;
+This was found when trying to get the net kselftests running on an
+Ingenic X1000 platform for the stmmac runner of the Netdev CI.
+
+The bpf-related network kselftest never built properly for MIPS before,
+at least the ones that require the IP headers, so this patch doesn't carry
+a fixes tag.
+
+Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+---
+ tools/testing/selftests/net/bpf.mk | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/net/bpf.mk b/tools/testing/selftests/net/bpf.mk
+index e0e10cf44af3..1f0248e2812d 100644
+--- a/tools/testing/selftests/net/bpf.mk
++++ b/tools/testing/selftests/net/bpf.mk
+@@ -27,7 +27,8 @@ $(MAKE_DIRS):
+ define get_sys_includes
+ $(shell $(1) $(2) -v -E - </dev/null 2>&1 \
+ 	| sed -n '/<...> search starts here:/,/End of search list./{ s| \(/.*\)|-idirafter \1|p }') \
+-$(shell $(1) $(2) -dM -E - </dev/null | grep '__riscv_xlen ' | awk '{printf("-D__riscv_xlen=%d -D__BITS_PER_LONG=%d", $$3, $$3)}')
++$(shell $(1) $(2) -dM -E - </dev/null | grep '__riscv_xlen ' | awk '{printf("-D__riscv_xlen=%d -D__BITS_PER_LONG=%d", $$3, $$3)}') \
++$(shell $(1) $(2) -dM -E - </dev/null | grep -E 'MIPS(EL|EB)|_MIPS_SZ(PTR|LONG) |_MIPS_SIM |_ABI(O32|N32|64) ' | awk '{printf("-D%s=%s ", $$2, $$3)}')
+ endef
+ 
+ ifneq ($(CROSS_COMPILE),)
+-- 
+2.56.1
 
