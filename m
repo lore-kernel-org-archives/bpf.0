@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464427;
-	b=2h3bqaeS5hHYq3IhM6/BcHVKUps8zn2IgE4fCte0Np5RkZVMLfEq9t4Olqq0HYEd3Ccd
-	 qSA5U07HXyeI3lM0qkyb8OOzb5TCQfrs9xr5BpBztCNfpp6dqDzb/RPV1rQDUPdRHKymj
-	 8vwKG1sndp2Y249s7Qn6cX+OilyCo5HvhgR7Gx27oDQqg9yUVoJC/URZMMBD857LkSmIk
-	 /L8do1ebxEfQd9K1SXgGoJqP2jihjVcMWAby7N1InD1i88GvlSMC64thyGXLQglGRO2qY
-	 7lnswTZBmHdky+oBPxmY/MHwuschpt5984PM0XAnxaoabiVmcuCbIanJaFzJl7L5eMA==
+	t=1797464431;
+	b=ik/MTENvzAzVL12z+HpnNdrbZDsaIoYKFD/zPPEz8dBl/ZGwpOnWZOmYVNHP7V7Pco6m
+	 huSZBfb9BjsoiENE7SrhcFALR10KM2tuDn8VH2F3tn9Coxq+k7tvkic5lJEC2+pTxmtfJ
+	 43+gRV/1UXh4le1W8d8ywsemfmc+OaV8Ma7LX6zZ14dyNmrFQytL6Z9SfuiQnb5tEFnoD
+	 WTj+5hYEDeUlcPoUIW5V842cB3u96+TK+NgOIYg5rj25cSHMf2SXBpSgeLr0L6NKOTlxg
+	 xrpTxhvdprFBUcNMHDk9PLrAN1oqmvqCZm7MdU+nWxsXOPJRRz+gPV9jWyhfu9EsUKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464431;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RiXHNZrCbFJ/aoJtY1C2ZZRZ/Tk2W3+6hbi7gtdkPKQ=;
-	b=EYVyTde5k9vUFxH/hA08VR9l3rmKzrpGebmDvZPclPat59yeuAr8z02A0ZqFcQKfHmZd
-	 1UYbX2D15cNzB1qkZcy1OYHbpVucn9o4YX9ueRCrTsRlpMFGsPxyjomft1QD/KpbPDWMN
-	 K6gRDzi8mnRffa/MfgrNr2qg/WlBMXM/rIBosjeluwANeFCi6vxJ7uGFHJpFBNbVbEc5t
-	 K+HjhQiuyMv3KXnY7AtLZEUhA689H8ayeLtV0EXVSD6WL1zFplcEBkpWwbcoR+d7bAXti
-	 +HrR6o952OrSFPmmNEbgMuCLboEYt9g8h7BjXKmak7umWJoQqmzPcAXPOG7BwPlsMhg==
+	bh=7YAJQfmtb+z6r2TviTFNL/bEgaINbri92+g88yfJkvU=;
+	b=K2JF0xhCM+LqgZYyo/BZ/uYTzlSyJtbKZgWA9IwingcjKMr53XxEnKWOcg5/hkdZ5Adf
+	 oBq9ZsT4KVAFdKxb75ze+qjD3Skzk+YTnX0WjLduo5I+puAIxPEuQbCyoZuSsWqIMO/ch
+	 Swe3xVFwHloChtL+4sU06QWqt113W10K3j+HR0Hr+WCV4j1fPN0zjUE78ZdhL4xWCcInj
+	 g/Bun7hm10jMFx2kmigpEJSRHG2NLEbLXGPMOl/XTd4muPqpiyxmeZyTBlUVfJYSBPgBi
+	 4GTxjn+/yarHapmi1B8UeeXv8ROLIhXqABlC+7HCE/g8Gp+qTZ5Lz6UuxxJzI5fhLZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=NgZF5nTG;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HOu1bG6A;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215F7606A326
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 23:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 215F7606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1070A606A327
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 23:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1070A606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=NgZF5nTG
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c9883dbd62so171349a12.0
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:40:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HOu1bG6A
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so146401a12.2
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:40:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1797464425; x=1798069225; darn=vger.kernel.org;
+        d=cloudflare.com; s=google09082023; t=1797464429; x=1798069229; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RiXHNZrCbFJ/aoJtY1C2ZZRZ/Tk2W3+6hbi7gtdkPKQ=;
-        b=NgZF5nTGdz1nedWTr0qqeXaJ33Tey5rs1plK75836KjwgUoZGSqskK5FYaQcWLmd3M
-         Qzx7RPV77TpENxyIAp1WmcdJJWDZIkzGZYVdPjmmURyzt7UCNPBt1X7TDA98OmLjXhN5
-         JTfpmBsvJ6H2T+VTEyFd2x6dJK16FY2tVKm8LbGkJIOyneh0TWhpF5YjVh0cBic4pLUu
-         ab9aMGnvaFCglPcnOvoeroxHgjIrPdII7Eafzj3aNpxdh46DIVEf57YptWu/ltv9KXiq
-         bYfjiJE7xCqA4BXs5BiDW3lH1B89ofXg8MDz2zZmEhhiIVkoJbVa2cg6IMT929+Xqzfw
-         Qadw==
+        bh=7YAJQfmtb+z6r2TviTFNL/bEgaINbri92+g88yfJkvU=;
+        b=HOu1bG6Ay3ALCWIh+w18QGu8bppUdXkqHgFRuUNJPfcv8YLfPE+pg2ME5arCsP2m2t
+         Xm5o85Y4ecCDNIBexWrmrWn7/5scWl09EjFNW8gcrfrXgqbJRQvSPmRRKy4kbmChMcq4
+         PttHefJp30i8ktEzln2oD2kdNt5Z60Atdb2CbjBuGUU76snllSMFQ23nOcDmj2JJApni
+         0BsjXFyWzpFETyp2veNqi59GjzMrvOSPFokythV+1gHzWWv+C7Y8qsZn/QWYkwRgW31D
+         6iavOGv4neciRNekX1lPKSl9DGVuIboV7gvo8ryaX5/eDHenbg8Iccy6imE/as1TVFt2
+         BsPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797464425; x=1798069225;
+        d=1e100.net; s=20260707; t=1797464429; x=1798069229;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RiXHNZrCbFJ/aoJtY1C2ZZRZ/Tk2W3+6hbi7gtdkPKQ=;
-        b=UBgduYCb+qwvdbITeUKMgET5fhZ0lhZI3Rne400reVdgIEabtWVwLi6v1xwMwkgH7X
-         8S9bSrBZtdmKqZjfLRWPCCWg/t2gHdhZfHHRzRMRc7vTbwI4ydJtO8PE9x9BPwo8XeMs
-         u8bugV/qNJoLzGR4BoBGOynqUZhLpWcVHD2Cz2xiIJHnX9AYGkL8St/jZsZTIwKAWHOU
-         VD0t2hUDaMg6A21QrUnK0f6IHLHv8B+y/lIxKDyAetZoJABBvjQPXbJ88cg+xutQgn1T
-         ffQ64HhjxHfWu700LNtDBzCIYdHRTTo8h0w6xusxrzFIC2ZEvRZ4itiIB6hIHdP1KPXM
-         zIfA==
-X-Forwarded-Encrypted: i=1; AL+hErH0gQZ7NXxiC5Fec9TBlU7wdydBJORdClZelAD2QSAGjsR/lG0ukX2SyxyAksR1PjfrUZM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHTXbXJgBE6Fo2jWk4Vae+y7CvCQZurOLbv/Gn2rWJcKJ90Aky
-	ssZjfExbewUvm+7NYgvVScljCNh3uIYGryRCK4UqX0BTbVzM+77TuGNeG/eDME2rK58=
-X-Gm-Gg: AZFdTZeECGYipGQjgPV0UYtGt+8pey79fBLg0UyjF+EmzmDSA48hZiyUF7j7D+KJwE2
-	YK4cnIN8oXLwS5Cj1ULaUgfMve3n1+4Fol6+7VWOkBjhKEgk5TX7Lt90NXaNPdjHKHAaTioh5X2
-	osffb8KiFxbISxectFPcte/scwqThtSikYbztdVzK9kWoqevH330yH+WhGebJgf2G52DPQAugYc
-	i5lxCdlfAwNLjzahExswbU36E2bIRloKHGwsBnH5TuTCe02K/oKCmx0ng8v/EyByDHXGT6HacbZ
-	MO7wSxHtuxkKaXhmK1KcVb2V9t4buk3RbhCDQSBfDjuCA/bwR8zhLLxXttokfYxIpSRnSWKr5F2
-	oSs8vFXjfuaSPUlyZiR1v5KKvwvX+7TEmBEFyKVG8nIyyh51zkorMkICFEaFK+wgoVQJYHzTMIU
-	DZIrU0M4pex3Lv0wEDuGAz52ElFCFARKVo7MlP1hwS8F9TChvFYsQxEeUN7YEvp4IIR68RquKr2
-	frmzx5I5qNUvSEwuUqCZVGf1soF8wx66vOevDm+3cyTo8kLZFwHTVWRio3CGpUfy0bwfqMecYFg
-	EoHr060/iySe8jtDgot7gifPF05nDcOEcyi+iR6I/QseY3J7oW+fAEB1nFISm08uzJb0
-X-Received: by 2002:a05:6402:11ce:b0:6c3:ad9d:f3d4 with SMTP id 4fb4d7f45d1cf-6cb36247d0cmr55800a12.44.1797464425603;
-        Wed, 16 Dec 2026 15:40:25 -0800 (PST)
+        bh=7YAJQfmtb+z6r2TviTFNL/bEgaINbri92+g88yfJkvU=;
+        b=vHwzk9tjwdKZFARhpc9K6UcgHbNx2r+sdF794pwfHOX7YKmggKoAEWNI+BA5bGaMJa
+         cMxc5qJJTL1S/0y7TICHwk4tmR0vIZ+0LJlgC7OMqpMaBnDrGsjzm0XN2tr2tmAXWzzj
+         PrQGgTS82p7OrwN8iPaCLBPUtlGxZ8FxND83Eo8swSAcaWpYnh6PfRO2PVgELXYhjFap
+         WrrnRVfu7cK5uhyfusFPfaoiQrbU/W48rrOXPAIqSsTU2CnnAonKnQTLr9tXBQ1TEzga
+         agcO2nxNjqgXHI1yfIFI8C2F/htmsMXJsB41TaMlrbYsuZJqPbATqhF9GVA1NXZUwCu4
+         S4Jw==
+X-Forwarded-Encrypted: i=1; AL+hErEjZr9cTUiaw590hus4E/E0cv5P4+VN8bCW5KI9UYG8HiOt5Lr0ovpFgNvT2d2us0YNNF8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGACH0Z4cQCSRTDGUBtkdkgDEWnCTMi+WWV0XLzSYWtmdp1eHkr
+	qOyZiG/bFko3UIAIEoZZFhxI99PGj26T2TbZCaNuUNXDxf+8hT8dSa1jqdcrGQymqIA=
+X-Gm-Gg: AZFdTZepVSYb/vc/+4gbHchQ1e0qed+zRa4LoIgI0xgBr5oDiVZuL9r8K4TM4/sFL49
+	mDscLqgetlA8haVSOHcSX4B8+NkbsOq4mARo3rcc4ZOB869wYAg9xhyKCHC4/SpyAof9E7OEyEk
+	E/K06EQ3PZtUo1Kgbui738aXGAbmPt3iG3Bk5EX8JwAdiNCQB8+l+BoGh5n1z5ngHby961G6UxH
+	KZOFxjrBTgJ0n5jVaobPaYOYH0Kt0H/AcrinWusngnTt0m/ZK+1DtIYiebfjixWHzeSpysF+byL
+	JOSf5dq/obxhPgj2iH6PpxJEMllMMvKCL+NM5o647jA6TCEhUw8EdIeXpiBVkSjK/s57+qi7jLQ
+	3XZmeJZhHqFrc/dEjlg7gUSXznXSRepUqTIs2ppI4ZilBTai8WFGJsgL1aT7zduuemDDRTviFME
+	7WTi7fxdqM+g3/WXgXh3DvB7NjvDAS0zHDjiloLLQAw9OanxmsTSxSLTtRRSmdi2f7zrWg0r39D
+	3hQqGViihpOrIrp3zvbXs/rpdduWvx8O9ynqGgFABYAXXB/5vrdCWYs/3Ray4SsW/xCdlqGGONp
+	5Zhd+3Z7QxzhR1w+h3dM2qqBqTbEZkKWSuvTanYQylyN50Cq2c1mO10YNVMISYQ8Rt4MaXi55E9
+	Yiq2ZjayTzauTOQ==
+X-Received: by 2002:a05:6402:c54b:b0:6bc:4863:5704 with SMTP id 4fb4d7f45d1cf-6cb35f326e2mr47441a12.31.1797464429493;
+        Wed, 16 Dec 2026 15:40:29 -0800 (PST)
 Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:a])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28675sm2215923a12.20.2026.12.16.15.40.21
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28675sm2215923a12.20.2026.12.16.15.40.25
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 15:40:24 -0800 (PST)
+        Wed, 16 Dec 2026 15:40:28 -0800 (PST)
 From: Tianyi Gao <tianyi@cloudflare.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -105,9 +106,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	kernel-team@cloudflare.com,
 	Tianyi Gao <tianyi.gao@linux.dev>,
 	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [RFC PATCH net-next 3/4] veth: copy a kmalloced head only for XDP_TX and XDP_REDIRECT
-Date: Wed, 16 Dec 2026 23:40:07 +0000
-Message-ID: <40121d1897f2d213b3b88f650f30430bb243b107.1797463846.git.tianyi@cloudflare.com>
+Subject: [RFC PATCH net-next 4/4] selftests: net: veth: test native XDP with a kmalloced head
+Date: Wed, 16 Dec 2026 23:40:08 +0000
+Message-ID: <0bfdefbc8354c71d6ebe9b1d752215f5f1c29b22.1797463846.git.tianyi@cloudflare.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1797463846.git.tianyi@cloudflare.com>
 References: <cover.1797463846.git.tianyi@cloudflare.com>
@@ -122,127 +123,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Native XDP on veth copies every locally generated skb into the
-page_pool before the program runs. veth_convert_skb_to_xdp_buff()
-copies an skb when skb_head_is_locked() is true, and this is true for
-every kmalloced head. The copy happens even when the skb already has
-XDP_PACKET_HEADROOM of headroom and the program returns XDP_PASS or
-XDP_DROP.
+Check that native XDP on veth copies a locally generated skb for XDP_TX
+but not for XDP_PASS.
 
-Only XDP_TX and XDP_REDIRECT need the head in a page. They send the
-buffer as an xdp_frame after the skb is freed, so veth_xdp_get() takes
-a page reference on the head (see commit 7c10131803e4 ("veth: Fix use
-after free in XDP_REDIRECT")). XDP_PASS passes the skb up the stack
-and XDP_DROP frees it. Generic XDP also runs programs on a kmalloced
-head.
+The receiving veth takes pages from its page_pool only to copy an skb,
+so the test counts copies with its rx_pp_alloc_fast and rx_pp_alloc_slow
+stats. Without page_pool stats, both cases skip this check.
 
-Copy a kmalloced head after the program instead, and only for XDP_TX and
-XDP_REDIRECT. Before the program, copy only a cloned skb. The copy
-starts from the xdp_buff, so it keeps the changes of the program,
-including the metadata, and the headroom that the program left. If the
-copy fails, veth drops the packet and counts it in rx_drops.
+Add an XDP_PASS case. It pings the peer 5 times and checks that all
+pings get a reply and that veth copies no skb. The case needs the
+headroom that the tx_extra_headroom series reserves in skbs sent to a
+veth with XDP. Without it, veth copies every skb for lack of headroom.
+ARP packets get no such headroom, so the case uses static neighbours.
 
-The copy must fit in one page, so that it stays linear for a program
-without frags support. The program therefore gets XDP_PACKET_HEADROOM
-of headroom and a frame of at most PAGE_SIZE, as after a page_pool
-copy. A kmalloced head that does not fit in a page is still copied
-before the program runs.
-
-This also changes how GRO merges skbs after XDP_PASS. The copy used to
-give each skb a page frag head, and skb_gro_receive() added that head
-as a frag. Without the copy, skb_gro_receive() puts a kmalloced head on
-the frag_list, as it does when no program is attached.
+Extend the XDP_TX case to check that veth copies the frames that it
+sends back.
 
 Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
 ---
- drivers/net/veth.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 43 insertions(+), 3 deletions(-)
+ tools/testing/selftests/net/veth.sh | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 62dedac69d8c..742c8de4f537 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -783,13 +783,22 @@ static void veth_xdp_get(struct xdp_buff *xdp)
- static void veth_xdp_init_buff(struct xdp_buff *xdp,
- 			       struct xdp_rxq_info *rxq, struct sk_buff *skb)
- {
-+	u32 headroom = skb_headroom(skb);
- 	u32 frame_sz;
- 
- 	/* SKB "head" area always have tailroom for skb_shared_info */
- 	frame_sz = skb_end_pointer(skb) - skb->head;
- 	frame_sz += SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
-+	/* A kmalloced head gets the headroom and at most the size of a
-+	 * page_pool copy, so that veth_xdp_copy_head() keeps it linear.
-+	 */
-+	if (!skb->head_frag) {
-+		frame_sz = min_t(u32, frame_sz - headroom + XDP_PACKET_HEADROOM,
-+				 PAGE_SIZE);
-+		headroom = XDP_PACKET_HEADROOM;
-+	}
- 	xdp_init_buff(xdp, frame_sz, rxq);
--	xdp_prepare_buff(xdp, skb->head, skb_headroom(skb),
-+	xdp_prepare_buff(xdp, skb->data - headroom, headroom,
- 			 skb_headlen(skb), true);
- 
- 	if (skb_shinfo(skb)->nr_frags) {
-@@ -806,9 +815,11 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
- {
- 	struct sk_buff *skb = *pskb;
- 
--	if (skb_shared(skb) || skb_head_is_locked(skb) ||
-+	if (skb_shared(skb) || skb_cloned(skb) ||
- 	    skb_is_nonlinear(skb) ||
--	    skb_headroom(skb) < XDP_PACKET_HEADROOM) {
-+	    skb_headroom(skb) < XDP_PACKET_HEADROOM ||
-+	    (!skb->head_frag && skb_headlen(skb) >
-+	     SKB_WITH_OVERHEAD(PAGE_SIZE - XDP_PACKET_HEADROOM))) {
- 		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
- 			goto drop;
- 
-@@ -826,6 +837,29 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
- 	return -ENOMEM;
+diff --git a/tools/testing/selftests/net/veth.sh b/tools/testing/selftests/net/veth.sh
+index a7aa1a677916..94bb307c806f 100755
+--- a/tools/testing/selftests/net/veth.sh
++++ b/tools/testing/selftests/net/veth.sh
+@@ -300,6 +300,14 @@ chk_gro() {
+ 	fi
  }
  
-+/* An xdp_frame holds a page reference on the head, so copy a kmalloced
-+ * head into the page_pool, with the changes made by the program.
-+ */
-+static int veth_xdp_copy_head(struct veth_rq *rq, struct xdp_buff *xdp,
-+			      struct sk_buff **pskb)
-+{
-+	u32 headroom = xdp->data_meta - xdp->data_hard_start;
-+	u32 metalen = xdp->data - xdp->data_meta;
-+	struct sk_buff *skb = *pskb;
-+
-+	/* skb->data_len is 0, see veth_convert_skb_to_xdp_buff() */
-+	skb->data = xdp->data_meta;
-+	skb->len = xdp->data_end - xdp->data_meta;
-+	skb_set_tail_pointer(skb, skb->len);
-+	if (skb_pp_cow_data(rq->page_pool, pskb, headroom))
-+		return -ENOMEM;
-+
-+	veth_xdp_init_buff(xdp, xdp->rxq, *pskb);
-+	xdp->data += metalen;
-+
-+	return 0;
++# veth takes pages from its page_pool only to copy an skb. Prints nothing
++# without page_pool stats.
++get_pp_allocs() {
++	ip netns exec $BASE$1 ethtool -S veth$1 | \
++		awk '/rx_pp_alloc_(fast|slow):/ {n++; s += $2}
++		     END {if (n) print s}'
 +}
 +
- static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
- 					struct sk_buff *skb,
- 					struct veth_xdp_tx_bq *bq,
-@@ -857,6 +891,12 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ __change_channels()
+ {
+ 	local cur_cpu
+@@ -482,6 +490,32 @@ ip netns exec $NS_DST ethtool -K veth$DST rx-udp-gro-forwarding on
+ chk_gro "        - aggregation with TSO off" 1
+ cleanup
  
- 	act = bpf_prog_run_xdp(xdp_prog, xdp);
- 
-+	if ((act == XDP_TX || act == XDP_REDIRECT) && skb_head_is_locked(skb) &&
-+	    veth_xdp_copy_head(rq, xdp, &skb)) {
-+		trace_xdp_exception(rq->dev, xdp_prog, act);
-+		goto drop;
-+	}
++create_ns
++ip netns exec $NS_SRC sysctl -qw net.ipv6.conf.veth$SRC.disable_ipv6=1
++ip netns exec $NS_DST sysctl -qw net.ipv6.conf.veth$DST.disable_ipv6=1
++ip -n $NS_DST link set dev veth$DST xdp object ${BPF_FILE} section xdp
++# ARP packets get no XDP headroom and are copied, so use static neighbours
++mac=`ip netns exec $NS_DST cat /sys/class/net/veth$DST/address`
++ip -n $NS_SRC neigh replace $BM_NET_V4$DST lladdr $mac dev veth$SRC
++mac=`ip netns exec $NS_SRC cat /sys/class/net/veth$SRC/address`
++ip -n $NS_DST neigh replace $BM_NET_V4$SRC lladdr $mac dev veth$DST
++ip netns exec $NS_SRC ping -qc 5 -i 0.01 -W 1 $BM_NET_V4$DST >/dev/null
++rc=$?
++allocs=`get_pp_allocs $DST`
++printf "%-60s" "xdp_pass of locally generated packets"
++if [ $rc -ne 0 ]; then
++	echo " fail - ping did not get 5 replies"
++	ret=1
++elif [ -z "$allocs" ]; then
++	echo " skip - no page_pool stats"
++elif [ $allocs -ne 0 ]; then
++	echo " fail - $allocs copies, expected 0"
++	ret=1
++else
++	echo " ok "
++fi
++cleanup
 +
- 	switch (act) {
- 	case XDP_PASS:
- 		break;
+ create_ns
+ ip netns exec $NS_SRC sysctl -qw net.ipv6.conf.veth$SRC.disable_ipv6=1
+ ip netns exec $NS_DST sysctl -qw net.ipv6.conf.veth$DST.disable_ipv6=1
+@@ -495,6 +529,7 @@ tx=`ip netns exec $NS_DST ethtool -S veth$DST | \
+     awk '/rx_queue_[0-9]+_xdp_tx:/ {s += $2} END {print s + 0}'`
+ rx=`ip netns exec $NS_SRC ethtool -S veth$SRC | \
+     awk '/rx_queue_[0-9]+_xdp_packets:/ {s += $2} END {print s + 0}'`
++allocs=`get_pp_allocs $DST`
+ printf "%-60s" "xdp_tx to peer with gro on"
+ if [ $tx -ne 5 ]; then
+ 	echo " fail - $tx frames sent back, expected 5"
+@@ -502,6 +537,11 @@ if [ $tx -ne 5 ]; then
+ elif [ $rx -ne 5 ]; then
+ 	echo " fail - $rx frames received by the peer NAPI, expected 5"
+ 	ret=1
++elif [ -z "$allocs" ]; then
++	echo " ok - copies not counted, no page_pool stats"
++elif [ $allocs -eq 0 ]; then
++	echo " fail - frames sent back without a copy"
++	ret=1
+ else
+ 	echo " ok "
+ fi
 -- 
 2.56.0
 
