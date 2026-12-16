@@ -1,45 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463341;
-	b=LxqTBJIRkOKBHB9p68JeOBwrsnMJc8FAdOoxeRQj+v1fliSmzfqk50uR12MAKbdmRG2T
-	 Q06Gs249uOsbGopuf2C/s7oX5XR5GXxDyAgD1OORhVDj2i41VjU2fo51mmOq7uwFFPcmn
-	 SFykxu5UkJt7TTB/wkqpf/HwOXzHTdLRJoFHCE3d1QvOa9tsvJmmqjSN+UER3I10hcmrq
-	 FVOs/oLc4no9dXcZ+myakvk6ApQnDZNOkbEsqPEXK6l5Pvsqz0qQo8EtcMeXOb3hcksrc
-	 aVuqEOJxTJ4dHoo1ECsyxSXAEKlaMgWhmgdcEKN8bJ01nMqmyc6YOTI3wxnAA9RJM4Q==
+	t=1797464416;
+	b=KBs5me4YBLRSz+fM6fAhv15xajq87glJ1x+pBikClE6gOEKzrJEz6qPcEAstkwjXanxA
+	 gueG7O7w/gxPXkI5K2eK+51kZwCjNzqfvrG3hhNzCmS5zH7VFL08bHWE4Ap+P5cvJeGyq
+	 wKyc/iaOCwGIpbHR1ahkXAes01GMSQneP8qN5novD4Z9RXG0T6bAnr2CRl27M1EC+pPmu
+	 EPo25NgejzJRZJyAZJG8PRL26anOtTy61mB/nPJz3TeqYXPD38MSxd9Aw0wVjjMSxHa58
+	 MWZIZdmmJmY26sabrmWd6RYML0Kn2p5i+Ue0vBO5bv0DGmXlZZTwqefXM9jUwXzcn2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463341;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=ZDRdUIeR95sLbgax6eVzehimaV3zJqN/LEYkArMuLTg=;
-	b=WnsXTxBXcydJSL7vVWvjtAjaiWqDc3mMLpZn1dQ/shcMTOmBgKT/PO/283i7fuSQt5Tt
-	 bh8Numw7cFW+0RVm14uiMqCPIfCbpBeqnsFJ6TXar7JUb0K7wExDK5qGfpq0nAP1gCZvM
-	 SmgfIMU+reti1WD23kdYUm3GmsztCt8SQ2CTTleu8S2HaerhT2RXLTEtFJ+yUx4GY5tyi
-	 ukC5lbpXXgVXBTNULElUadqVYJephNoDYaoKFU/wySrKFx4BrM+XAGATx9AcNwopugt2H
-	 yc+30vTFASRUx1mlrSI3cXKn4lQuQeHLQwO6a4MzNKBDzt5mfxzLanZJbv1YWDAwhXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464416;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EFLM9zbnbTdDYrByx4/2pu8uRMjVy1LD1VM9G2agE3I=;
+	b=28C1R9j9MG1Z+7InvonQLfYzw/8J2WzI0ybmfwApb4HLOYA/qTIiNZV25ElEggqflXYx
+	 a3A3rYRSkPKmA7qudrKeq2mvqYrl62C8VNuH9XY2kRPvGmrIITGyWoqpVy45D0s8lGsv0
+	 kwmf6hAI0zj+z2OLqPLcjgXB3VmDHCknHI4GTVymvxw3eODUIgvFl61OsOOu6uhdk69LO
+	 WYYLvtJ7iGH8aA5dgyj6Hmuwc745yfFHedC1X86iGzJmOubyw0RUVmnJivH0S3I9yqfPZ
+	 7sGHFhPx1nGsQHmnpYULaDVqP3XDu3HV9bsDfbX2ofBY3KYqiEqI+zzKTDkFSUoe5PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vj2DaYjw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=erO7+zXQ;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958BD606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 23:22:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 161CD606A320
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 23:40:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 161CD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vj2DaYjw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46DC01F00936;
-	Wed, 16 Dec 2026 23:22:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797463341;
-	bh=ZDRdUIeR95sLbgax6eVzehimaV3zJqN/LEYkArMuLTg=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Vj2DaYjwhUBq/RywhPEeQ1PfQo45ehKp8tpbDkHc9HSXFva5bTxBKX9RPkVyydPg7
-	 WC7cjcrzlP5yw9CxSD/DKTGozzX8B4nXgzIh+pj6JpfEN9sYb/LPM0x4c9IBSQWYsx
-	 T3zjAluZq3lgt02xmUtT1fDVFBILLAhNYFUE4Q9FVPjK09VmbKwg3KUX0StYq3aIT3
-	 p42/hzFKqO3OrIeYsBllk6s7OclgicGg86gny4MP3/dcmdGW6OXTVGzf/74TyHAu31
-	 HhEdAyajhEj6snOeX3TUz47HXdQrKwMOu1jaC18vKead4G3mSnMvp/d+i14IAqq6id
-	 EytKiJNjQtZdA==
-Content-Type: multipart/mixed; boundary="===============1126442721994107191=="
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=erO7+zXQ
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so141067a12.3
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:40:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1797464414; x=1798069214; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EFLM9zbnbTdDYrByx4/2pu8uRMjVy1LD1VM9G2agE3I=;
+        b=erO7+zXQrwAk+5B5jV5CLVrUA1RfGW1X98zqcU2Ssv6+5L9m/30xh2wcMjxeYtWcjW
+         NJ7/sGba1XRwSiylqwuM408SoH9jTVC0jT05zF9Na+ByfM5wg0AHktSHrnJAfefl0MFH
+         U1xbqlY9bQty4Q6wqQ3G3A+rXsbBJPUQMwoPpBT8+bQDnUcSIbe4Tr3k31SzgeNU93n8
+         +dvr+G6lIHXkkDDgLbrrLdfQeGjLPQprYTLqhJSG1QvSUyIHjEpGuH3G2h22bekjg6qj
+         cmXJRzz57WcienM6Dd5tmdymASjWHRR7PsG+e5H8N65hPhieJ77lQDxhbO+XfZdT7Vid
+         u7Pw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797464414; x=1798069214;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EFLM9zbnbTdDYrByx4/2pu8uRMjVy1LD1VM9G2agE3I=;
+        b=JYkenyj0zSnDRHWe606IAvDCg/2ofb2VGzXVEimR/plXGIQORZz5TSdg2YfS4vGT34
+         QjWchUk61WKbbNuaIqpKYp83pRC2BTyEob2wPSF/x1ZU5msT/4luLYCkx/QekzqXyBE1
+         I+H0jCCFe7bYzMI0V5AhCje1H5D6ULgG8SqS6eRGZTP9DAPibYByYKAlZHkimOsHO2Zg
+         iJJKSoXv5auQgWee9LDLsCx0lPkw3lApncS5savjm30qZJSIvwg92C+iTs44okXV1qGk
+         rTWNQG9ryuCaHQmq6b2qG3TBSNnxWvOYh6jVFcYK/9eHINTT+TOwoa4VVH9ajjQ5U48h
+         z+OA==
+X-Forwarded-Encrypted: i=1; AL+hErFi0H/aktb84U6GCK6W0ZZ7wAisFuY1XGIPFjit14X4z76RHeV2yJdV9m/S4fFxWR8XzwY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBBawWN0P3XwgsMOoCH7i2E30fhvdAH+NhfGAvqaBR0EsOYreM
+	IQcM+wyyCrf9SRA9nCdScwGnGfJWv95e9wNjruFVuq8b23WuyV0VS6NzgW25ru47rEk=
+X-Gm-Gg: AZFdTZfedsLuGP4pG5gp5igqLX4BgbMG9QPMpjKSu5xU6uYR1aamJiGyI30RAeSvMyh
+	POMRtVdiWJMpYQLvko1R4AAu1nM0cuhYoS1hxNn7TwjiL0+9+wjZZJ48h62xoCaNy1s4zktT82m
+	ELZa+UGHDZQUEnq+vvDhyjoOSumMTOhaj2buyBMghtuziNJmY1jYAk113mZsFZ5gnGAXXt9ZgV0
+	ybO68SoRehguQbBCN5wh4JpihCygJRJDo9927pOyo+f2KOu/cWGDmpWM47fxq85rowT1TIRs/fl
+	hwspDBPNkTaLsOJ6Wg+UILIqi4PpjfpclMPmFPjuJ/lL+yz0ncc4RXXJaJnuOnqrDnIbjebyz0L
+	cU2GnEZJOqnyVst9q9CTM1cUf/yt+s7G14eeuqXYZ5P/GQdgK+w2DlkK32Bzt/i/9OZCrHQ4z8l
+	Tp8sknW8b6xv50K8cEjt9VlcUNqNsDC9PEaxonJ9UVPCNy8N9H14NsK5jlTbu7W78ATlV4dByV5
+	uMMi6l9Rkv7/6ecXJVlBn3h35toTmOjwY1t2HcHUBlZBsye4pPjY4HUiS5Y2c/vgd1Qd4FBbQ1a
+	G2OV/J1r9Asqe4NKh5VEntZ2SKO/9ZcYzQK/WqqfinE+f28v3BQ4ve7khkWHsAqrmoVs
+X-Received: by 2002:a05:6402:1e91:b0:6c1:e2ba:70e0 with SMTP id 4fb4d7f45d1cf-6cb3576d43cmr62758a12.32.1797464414465;
+        Wed, 16 Dec 2026 15:40:14 -0800 (PST)
+Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:a])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28675sm2215923a12.20.2026.12.16.15.40.10
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 15:40:13 -0800 (PST)
+From: Tianyi Gao <tianyi@cloudflare.com>
+To: netdev@vger.kernel.org,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	Slawomir Stepien <sst@poczta.fm>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	kernel-team@cloudflare.com,
+	Tianyi Gao <tianyi.gao@linux.dev>,
+	Tianyi Gao <tianyi@cloudflare.com>
+Subject: [RFC PATCH net-next 0/4] veth: do not copy a kmalloced head for XDP_PASS and XDP_DROP
+Date: Wed, 16 Dec 2026 23:40:04 +0000
+Message-ID: <cover.1797463846.git.tianyi@cloudflare.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,65 +117,76 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <1083f150b335ef637671d22d3fad0afc6207ccc103c6b4d150714ded87859378@mail.kernel.org>
-In-Reply-To: <20261216223623.1795514-2-vineet.gupta@linux.dev>
-References: <20261216223623.1795514-2-vineet.gupta@linux.dev>
-Subject: Re: [PATCH bpf-next v2 1/3] libbpf: Set map-in-map slots after all maps are created
-From: bot+bpf-ci@kernel.org
-To: vineet.gupta@linux.dev,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,martin.lau@linux.dev,eddyz87@gmail.com,memxor@gmail.com,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,andrey.grodzovsky@crowdstrike.com,jemarch@gnu.org,david.faust@oss.qualcomm.com,vineet.gupta@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 16 Dec 2026 23:22:19 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============1126442721994107191==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+The tx_extra_headroom series [1] reserves XDP_PACKET_HEADROOM in a
+locally generated skb when the veth peer has XDP. But native XDP on
+veth still copies the skb into the page_pool before the program runs,
+because skb_head_is_locked() is true for a kmalloced head.
 
-> libbpf: Set map-in-map slots after all maps are created
+Only XDP_TX and XDP_REDIRECT need the head in a page, because the
+xdp_frame takes a page reference on it. This series copies a kmalloced
+head after the program, and only for these two actions. XDP_PASS and
+XDP_DROP no longer copy.
 
-TL;DR: Nit only: the error path in bpf_object__create_maps() uses a convoluted
-nested ternary to pick maps to close, though bpf_object_unload() may already
-close them all, so the loop could be simplified or dropped.
+The benchmark runs on a Xeon E5-2640 v4, with v4 of [1] on net-next at
+b297340771f7. The host sends UDP to a network namespace through a veth
+pair, with native XDP on the namespace side. All numbers come from one
+kernel, with the veth.ko of [1] and the veth.ko of this series loaded in
+turn. Details of the artifacts are in [2].
 
-> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> --- a/tools/lib/bpf/libbpf.c
-> +++ b/tools/lib/bpf/libbpf.c
+test                 [1]        this series
+XDP_PASS, 64B UDP    239 kpps   257 kpps (+7.8%)
+XDP_PASS, 1400B UDP  226 kpps   251 kpps (+11.2%)
+XDP_DROP, 64B UDP    412 kpps   448 kpps (+8.6%)
+XDP_DROP, 1400B UDP  376 kpps   427 kpps (+13.4%)
 
-[ ... ]
+Patch 1 keeps skb_shared_info aligned in skb_pp_cow_data() when the
+headroom is not a multiple of SMP_CACHE_BYTES. Patch 3 needs this,
+because it copies the head with the headroom that the program left.
+Patch 2 moves the xdp_buff setup into a helper, and patch 3 moves the
+copy. Patch 4 extends veth.sh. Its XDP_PASS case needs the headroom
+from [1].
 
-> @@ -5985,8 +5999,17 @@ bpf_object__create_maps(struct bpf_object *obj)
->  err_out:
->  	pr_warn("map '%s': failed to create: %s\n", map->name, errstr(err));
->  	pr_perm_msg(err);
-> -	for (j = 0; j < i; j++)
-> -		zclose(obj->maps[j].fd);
-> +	/*
-> +	 * Close the maps gone over so far. The first round has done the maps
-> +	 * before maps[i] that have no static slots, the second one every map
-> +	 * without static slots and every map before maps[i].
-> +	 */
-> +	for (j = 0; j < obj->nr_maps; j++) {
-> +		bool slots = map_has_static_slots(&obj->maps[j]);
-> +
-> +		if (k < obj->nr_maps ? j < i && !slots : j < i || !slots)
-> +			zclose(obj->maps[j].fd);
-> +	}
->  	return err;
->  }
+When the copy fails on XDP_REDIRECT, the target that the redirect
+helper stored in bpf_redirect_info stays until the next redirect. The
+same happens today when a program calls a redirect helper and returns
+XDP_PASS or XDP_DROP.
 
-This isn't a bug, but since bpf_object_unload() in bpf_object_prepare()
-already closes every obj->maps[].fd when bpf_object__create_maps() fails,
-could this loop just close all the maps, or be dropped?
+A local Sashiko review found that veth_xdp_rcv_skb() keeps
+skb_shinfo()->meta_len after XDP_PASS when the program sets no metadata.
+If the program moved the start of the packet, the old length then covers
+the wrong bytes. veth already does this today for an skb with a page
+frag head. For a kmalloced head, the copy used to reset meta_len. This
+series keeps it, as veth does for a page frag head. Clearing meta_len
+would break metadata that passes through veth today, so this series
+leaves it as is.
 
-The nested ternary and the four-line comment are needed only to pick out
-which maps were already handled, and it also relies on init_map_in_map_slots()
-having reset init_slots_sz so that maps[i] is treated correctly in the
-second round.
-
+[1] https://lore.kernel.org/all/cover.1796916434.git.tianyi@cloudflare.com/
+[2] https://github.com/tgao-cf/tx-extra-headroom-bench/tree/veth-xdp-kmalloc-head
 
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Slawomir Stepien and Maciej Fijalkowski's generic skb XDP handling for
+veth RFC [3] also removes this copy, but it changes how veth sends
+XDP_TX and XDP_REDIRECT. This series keeps the xdp_frame path and
+changes veth.c and one line of skb_pp_cow_data(). If [3] lands later,
+it can drop veth_xdp_copy_head().
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49925732283
---===============1126442721994107191==--
+[3] https://lore.kernel.org/all/20261110101941.1059662-1-sst@poczta.fm/
+
+Tianyi Gao (4):
+  net: keep skb_shared_info aligned in skb_pp_cow_data()
+  veth: move the xdp_buff setup out of veth_convert_skb_to_xdp_buff()
+  veth: copy a kmalloced head only for XDP_TX and XDP_REDIRECT
+  selftests: net: veth: test native XDP with a kmalloced head
+
+ drivers/net/veth.c                  | 77 +++++++++++++++++++++++------
+ net/core/skbuff.c                   |  2 +-
+ tools/testing/selftests/net/veth.sh | 40 +++++++++++++++
+ 3 files changed, 103 insertions(+), 16 deletions(-)
+
+
+base-commit: 8bfefbc8a65696fc8ce2beb5b981bc3bfb298a7b
+-- 
+2.56.0
+
