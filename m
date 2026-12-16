@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447427;
-	b=PgTHBQqZsrfSr1qBKxS7PCYTDP6Ps7RjKxjPsMAAkyv1OJEM0X9PcicBXM6a3Uf6hAS1
-	 qLKFEec/HLCHNbmFzTsPAMg3GopZtp2n4+3cCJ5YYm7NTIbcUAmYPDsGCRcWLm8D6/F02
-	 4hBiPdb00PR6OjdCcx6W+QZ2sFKYEP6yUvReddhulqNOCWK9g2SeyiVZ+qkR3o8Ch5zyl
-	 B4yKCAs4KvBOjvh7i2Dgx+xaOEm7BFNqYiXw297Kw6OOjNYbLWXik+Tzk0arSA4zaWg1V
-	 6qNAqpmBBa4nQknVutuXv7AA+/8JQuXwznGLpYnL3oUwXxwgoq/+dqxMuKVfciYWC5A==
+	t=1797447961;
+	b=wTivStXS2lAnqvFmMW7oIx0FY7lUHl9SmbmckPhSn9P376uflOOQencpyP6rpZx+KC5D
+	 lPj0G5RbX1aEjhk+VB4r4kjNkRy7914+0Qa3O6+HbTlkUaJcOe3e3GlYAI63wogS6gAgo
+	 uxqZSP4zdjI5RYTSIY7p9J5318qaZlDS9O5urBB5y4ERZ2AZ9W9x3hjRdmRS7b/B95XB4
+	 NaJs5lO2PTK2udwXMuc2ZYCoI0EGuPJ7+qSUwumHvCceGxVrpxDWahT5rO9eiTf+pKKQv
+	 T6duTxb1kNPwQAQaRZ9eVesReapwm+EVBS1BP7nlEJJJZ893L1OwJDlZkt5gYDEWVsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447427;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ca+UOiGhcDCEuSWqPKYwumyCZqs+KnNlEocSrDCc7Us=;
-	b=OiEMQOF1By5Nng3zegdI2iq0nywgQ+dcO0M20Vb3AMRUgMoVgY7tjDwN9ddVIgbbqqFc
-	 SkLHesfQRY7y2of6u5ZtBUGoDxEZ3GwGvJwdtnHoPB1/VjJRlusRqicJBDbC81Zjkw8qK
-	 W8WskdYU6P/n1WW/RIlLHGnLa/74yDJOgqmk6sSyDGk1O+6jUsLje5NsqyQ3Da5koTTFU
-	 QkektgwfOMpx6tFCJ8HtKQW0ldCO2/O3f4edTQxozZrH3WbiAoSaYxsNLVtQ5yaY9ekyh
-	 2nY4so22sKYYq0uYA3aM2v8GEAeRImMsNQ45pEUrJ10hjrgnuxYYDA7QiKDBO4cGFJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447961;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EejugM4mHjzUGPcwL5Ldh0fR/TIm426RVjuyml3Lbk8=;
+	b=jG3YjXIbtCz7OWaJmdCC8LjDYT2JfnEB+P0xgOjmnSsZEZSQzJh+a95LjGTZ9g1zAHs4
+	 J8XYkVXpbXA4cslpW4nRSlX6+dKWl/ty1gS6ItC2t4lV6a8+TDEumT/gWUkzLAyjKAdTo
+	 M0a6BXJd6FgeW4cFtTDH3ltOUC39FUwXlfXcw2Q26u+giFdCTpLwsO4C5ON6dcSikFuAA
+	 FqGCRq8bR5hkagj1uURjWElFHga/hoXlspCZ/k7Ppu6LTJLao6AYcx6fS6JVKUaAVUKtI
+	 Ufrtcn2Nrp1jS95Tzv1F1i7cv2cnjUhWS718G/viP7+82pWBER51ccDygcDY4v7YCOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hECF63uy;
-	arc=none smtp.remote-ip=95.215.58.12
-Received: from mta1.migadu.com (out-12.mta1.migadu.com [95.215.58.12])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NijDGDo2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5ED606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 18:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B5ED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1AF606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 19:06:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hECF63uy
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=eMe4M/zsECeht3u4YWqjbcnX9Pxu2loOOGfvJMEfLvg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797447423; v=1; x=1798052223;
- b=hECF63uyOxkH0rCR1ZCNTGIxez1/RRAYasjqN8FdxWlH/V6uHJ7ELNlllwiiiehxaFQxDP/9
- e28GYG6ildxaHnEXy60O/8PfYHfRi/QupHBAhleDskQAbeK2pkVYB0HHefo1t4MMfvE+XXW0ENP
- e82J18mlmzOxVjicdz3+CVbs=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 060422fa41b21b2d;
-	Wed, 16 Dec 2026 18:57:03 +0000
-X-Mizu-Trace-ID: 060422fa41b21b2d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <395d1d72-a90c-4719-ad31-7a3bd136e865@linux.dev>
-Date: Wed, 16 Dec 2026 10:56:56 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NijDGDo2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF4F1F00936;
+	Wed, 16 Dec 2026 19:06:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797447961;
+	bh=EejugM4mHjzUGPcwL5Ldh0fR/TIm426RVjuyml3Lbk8=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=NijDGDo2hna/vyvGPq9MFNTQNROUhu91PqWaWQoDFdIyZYPc3H3PpIO2foakQznoH
+	 C61TW/jcOFK9pMadaik/K6RAI/MkZyop1QXkJZ1aM6uOAKjsaewDZv33ULf9TQn1ml
+	 IU3rsfKGqqsNsXEiPX718QyorSKTEr6ZVf4xKRfMGk4DZQnssBSq+HPW7Kagk6B/BU
+	 sKyxLRmxc0KZtA8ooPlzrHCw68KsqT7yYYgdMtKS0O0CofAQaVcMewoMsy1d8iydIy
+	 XpS1EZFIPiwE4/zw4AkihZ0lKwkPxtC86S1jtTo7OO1oLt2VPZAdnVkaBFfsqcju/b
+	 5f0MANJ4g/zTg==
+Message-ID: <sashiko-outbox-273702@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf 2/9] i40e: free the frame copy when XSK zero-copy
+ XDP_TX fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Graeme Smecher" <gsmecher@t0.technology>, bpf@vger.kernel.org
+In-Reply-To: <20261216185622.5655-3-gsmecher@t0.technology>
+References: <20261216185622.5655-1-gsmecher@t0.technology>
+ <20261216185622.5655-3-gsmecher@t0.technology>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,113 +60,47 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test uprobes and fork()
- with busy mmap_lock
-To: bot+bpf-ci@kernel.org, bpf@vger.kernel.org, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
- peterz@infradead.org, ljs@kernel.org, jannh@google.com
-Cc: alexei.starovoitov@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
- hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
- x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
- andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- martin.lau@kernel.org, yonghong.song@linux.dev, mason@kernel.org,
- ihor.solodrai@linux.dev
-References: <20261216034126.786115-5-jp.kobryn@linux.dev>
- <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 16 Dec 2026 19:06:01 +0000
 
-On 12/15/26 8:27 PM, bot+bpf-ci@kernel.org wrote:
->> selftests/bpf: Test uprobes and fork() with busy mmap_lock
-> 
-> TL;DR: Test issue: the fork_inherit subtest may deadlock, freezing fork()
-> system-wide, on kernels without the dup_mmap_sem fix, and rarely on fixed
-> ones, instead of failing cleanly.
-> 
->> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
->> new file mode 100644
->> index 000000000000..b82f80d17e99
->> --- /dev/null
->> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
-> 
-> [ ... ]
-> 
->> +static void test_fork_inherit(struct uprobe_busy_mm *skel)
->> +{
-> 
-> [ ... ]
-> 
->> +	detacher = fork();
->> +	if (detacher == 0) {
->> +		struct uffd_msg msg;
->> +
->> +		struct pollfd pfd = {
->> +			.fd = uffd,
->> +			.events = POLLIN
->> +		};
->> +
->> +		/* Wait for fork() to stop at UFFD_EVENT_FORK. */
->> +		poll(&pfd, 1, TIMEOUT_NS / 1000000);
->> +		bpf_link__destroy(link);
->> +		/* Resume fork(). */
->> +		_exit(read(uffd, &msg, sizeof(msg)) != sizeof(msg));
->> +	}
-> 
-> [ ... ]
-> 
->> +	child = fork();
->> +	if (child == 0) {
->> +		uprobe_busy_mm_func();
->> +		_exit(0);
->> +	}
-> 
-> On a kernel that does not have 2df4875c5ca8 ("uprobes: Replace
-> dup_mmap_sem with per-file synchronization"), for example an older kernel
-> or one with that commit reverted, can this subtest deadlock instead of
-> failing?
-> 
-> The parent's fork() runs dup_mm(), which takes percpu_down_read(&dup_mmap_sem)
-> via uprobe_start_dup_mmap().  Before the old dup_mm() reaches
-> uprobe_end_dup_mmap(), dup_mmap() ends in dup_userfaultfd_complete(), which
-> sleeps in userfaultfd_event_wait_completion() until the UFFD_EVENT_FORK
-> message is read.
-> 
-> Only the detacher reads it, and it first calls bpf_link__destroy(link):
-> 
-> bpf_link__destroy()
->   bpf_uprobe_multi_link_release()
->     uprobe_unregister_nosync()
->       register_for_each_vma()
->         percpu_down_write(&dup_mmap_sem)
-> 
-> That waits uninterruptibly for the parent's read hold, so the
-> read(uffd, &msg, sizeof(msg)) that would resume fork() is never reached.
-> 
-> The pending writer also blocks every later fork() on the machine in
-> percpu_down_read().  The test_progs watchdog sends SIGSEGV to the main
-> thread on WD_KILL, but main() installs crash_handler for SIGSEGV, and the
-> TASK_KILLABLE wait in userfaultfd_event_wait_completion() is not woken.
-> The run hangs until something sends SIGKILL to test_progs.
-> 
-> The same structure can also hang on a fixed kernel in an unlikely case.
-> If the detacher's poll() times out before the fork event is queued, its
-> read() returns EAGAIN and it exits.  The parent's uffd keeps the context
-> alive, so the later fork() waits forever.
-> 
-> The fork_not_blocked and attach_not_blocked subtests fail cleanly when the
-> behaviour is wrong.  Should fork_inherit also resume fork() regardless of
-> what the detach does?  For example, the detacher could run
-> bpf_link__destroy() in a thread and read the uffd message after a bounded
-> wait, so that an unfixed kernel gives a failed assertion rather than a
-> system-wide fork() freeze.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] i40e: missing Fixes tag for fe63ec97e394 in i40e_xmit_xdp_ring()
+--
 
-Makes sense. I'll adjust so calling destroy can't block the path that
-allows fork() to be resumed.
+commit 40b8b06ed7297113827d257de068092ab0ba75d5
+Author: Graeme Smecher <gsmecher@t0.technology>
+
+> i40e: free the frame copy when XSK zero-copy XDP_TX fails
+>
+> xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new page
+> and releases the original. If i40e_xmit_xdp_ring() then fails, because
+> the ring is full or DMA mapping fails, the copy is leaked. Free it.
+>
+> Also clear tx_head->xdpf if DMA mapping fails. AF_XDP Tx can reuse the
+> slot without overwriting it, and cleanup would free the frame again.
+>
+> Compile-tested only.
+>
+> Fixes: 0a714186d3c0 ("i40e: add AF_XDP zero-copy Rx support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
+
+[Severity: Low]
+Clearing tx_head->xdpf on the unmap path in i40e_xmit_xdp_ring() fixes a
+bug introduced by commit fe63ec97e394 ("i40e: add xdp frags support to
+ndo_xdp_xmit"), which moved tx_head->xdpf =3D xdpf before the DMA mapping
+loop and added the unmap label.
+
+With Cc: stable@vger.kernel.org and only Fixes: 0a714186d3c0 ("i40e: add
+AF_XDP zero-copy Rx support"), backporting to kernels older than v5.19
+will conflict on the unmap hunk and that commit is left untracked.
+
+Should this also include:
+
+  Fixes: fe63ec97e394 ("i40e: add xdp frags support to ndo_xdp_xmit")
+
+or split the tx_head->xdpf fix into a separate commit?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216185622.5655=
+-1-gsmecher@t0.technology?part=3D2
