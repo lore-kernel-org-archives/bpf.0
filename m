@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797423436;
-	b=dOPUeNvaVkzXIOzlxr/g8zRvjj2niAMCTVfOqbXdfapoeMD9Ao6zF+qMaKHBStqkfexh
-	 L9WOgUy4DDloskYNjWBjXYtj3+i6IPXih1EBFGzU81ZutxcOmm6sO4jN7bubc57TVBqNM
-	 1/FWB2CBhlCNHS7ckKEQW+DgtnMYiShuCAYYvIzzJU/22LafCAH66+2M9oD88TTB/wree
-	 q8XbG3qzJfbk6xc3zpxKFlnNxtAsYew7n3HYMXFCzlSNEOU13awfY0x3HcpWND/uecCzv
-	 GhmeWHJLm/ZRfzidYnNZtxiZO+bGtqfhf95aA0e07qd3DogGQMs4e/6TQvL5R3yrgfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423436;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797423692;
+	b=FCJEqdbHFCNH6FSKPihUOTMrqKj0OtLWnbC2mcxA4KtpeamX6h7ucYTkKCrGYTdTFZQg
+	 rvGpkEVuPWngUyeF6NCDZt0vEFJLQYAfH8ivDWGQT/qp2G0XzfqWIRzKNeNrINDCbn+G9
+	 D53iHZZoOMq0ZUBoIlbbLuRZ23CIzfZMp/jLAxCHfIYo2Vvm/pP2qC/f72xUMNVMu0frv
+	 9wP1F3e/NiqqSxmltJsPO3usqLBUzu1ICK2G6dzC3PnG+YaVHfpmtmAY8QJI1ZmAjm0hP
+	 RgGbSLFNtRiZws55PcyVm1yVrOEJ7LKGPqZ2NAnDmiLl3QtXUQqZZ3E/wocOpJiREAw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423692;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ltdpqpqCwGSDALxx0DX8NeCt5+dewBEsvf1a/KhYYqU=;
-	b=3JDRKCLYxOR27T2tkT74Vlydmnxk3tRLFUmhtLUfIualHusiaLPQtLdwSCQs0/pj0E7l
-	 GrUQ4mrG/1gUgXZNyBiVmIntspswONTSz3HiBzV5eAOlhCk+/U5MOmYCpH+TMnN7k8gfg
-	 /00sGNatEWoVYE4ScQDh7nBvRlOYFp/EYUXs72dqh2OmDVBR4yN+okMqC7VPn9W0pwNmK
-	 4Ytgb5pAs7BKCdLG3iwGQ54S7LmkU/tzlwxtBCN+X5jYIhrx35JJbzuYHtOBJxC5BwUbB
-	 DeWg2LDd7nzqwd8mjNaO8V2OTK0AJvpkS6tAxGCiqiy5RiBRvQgvOTrflPYs9IqrcDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=OzOoZf2LxY1YkmB3blUzrgFI0nSxRofxhhbE9GUVOM4=;
+	b=HCaWGCPyuaJ/YEq4KlqkYQFg7P2qsUSzGKvJZcEpIGSbEBjClSyudLOlua2b4P/fXtMD
+	 uvJrCLWZds4V8tOCck8qsGqg8/XNcp+CIRXEoP9RZLi3KSAehxZ9OKevgqP7oY4sGY9O8
+	 /eIVCOb58Z05qEVeoA40PL4pmu7C1JWSVu0ygNDhTKjW9s9rIR+6N2zAgzmthk9YmrnSa
+	 KILFNKvKdxRAGju3DHDRYfl43fIY4hBKOBgDOjx6ykRDgvlrKYFYKfTRrjgiFvHM9t0w5
+	 xF40FHW8IitUY0ZyEaLLGPyHn0gE14eOdyNoeNbqm+jxJDmF2FzTe1m8Nu987TEWHvA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kDMiRK3/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcPhEkLs;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAEC606A320
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:17:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BAEC606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098C3606A336
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 098C3606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kDMiRK3/
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-4877837890fso1017393fac.2
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 04:17:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797423434; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kyhKGWGKBbQwQTwU72kw+WIFjMDAru/XhPrs9HPP4jSgS1ZVD/CuDBMx+33UpGTBQ/
-         MkOvbZBGaB9cTRxkPfNp13LcwC9Ts8joQUNnCTcjORa5jZDf6Y1xNhYfyRWAf3vZjq+6
-         GwK987nQVaCN3WVP/JpqqWn43i+EyrR2dRODqsrM4DAsHqi4rkENvm4QqYa/Hln7Ie05
-         4j53BDgfW6G37gHGQ1wWHyYPolug/jON89j4Y7G+CqcTIVxtnnItFWFpnBvESEnIQpDO
-         ZWgBELcaB8qEBefitcLJWBrLEDj1GgFljufBFUWqrtNUG3gjDHGIFRIzepPdQ2U8ALpE
-         VwIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ltdpqpqCwGSDALxx0DX8NeCt5+dewBEsvf1a/KhYYqU=;
-        fh=vBFpgCxChR+KZ6AHORu1qp4Fw5oOEjy4hJNL7n9P1do=;
-        b=isgWaZhsqb7yN2MGtYQ+SApzMNrNsGnCe8ENXTIiwNn/UCzotbBbRJ5AcKkZFILzWL
-         3JyOEzMv8bmByYIivdyhdxrr75px75p65/krn3++Q1LiALXWZ3fqpEK/HP5Zr3m01HdF
-         e92XOdYhaYnO5nCLgsKpLl2OAOZYTP/gnEsxCfGor8BmGDZbSTsLJq1oPwXBXBS+qw2i
-         XMhebCoGC2H+fD4HOnEP2d8x98LNQkt+H7yYeRq8qBnihbE5CGqxuJV9FalJhctna4Yk
-         wRl+gmFREl5YmVRrGsF8TtxSm1zQ/fPcK8Fs40s9y/uMkDHQCG4jB69HIsWfOVXl534N
-         dYDA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dcPhEkLs
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55eaf398dd6so12449391cf.2
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 04:21:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797423434; x=1798028234; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ltdpqpqCwGSDALxx0DX8NeCt5+dewBEsvf1a/KhYYqU=;
-        b=kDMiRK3/QH6FsyrRzMgjxYkryrS5CARhRAH74BL5u2NTKDnnSX77FbUkheBBYp6/xw
-         l9uQKOiP9YA9Cotpt2I3FXi0DH0i9U4KVSehzmVvSuXTPm2ScMK9ci8gZkc3sxqUM1uG
-         ZVG1ijLq7IJJRq26AJC1e+rqWt7xhmmqHf1nBU/b8I26iuJOXfZDD76LFpFEEN0d9nNm
-         HsE2T9VfD8jfjUug0xnlkro9dmDIuWPo9N4ulV3f2Iqo9btgI2t1XF0vymo8wh5w5Yqw
-         QY/09TQm8lNfGLU1M31kkE3R/V2oAh7OJjobQu2Tj/If4EQRDTPVq2BC54lalm3GzfTQ
-         uNVA==
+        d=gmail.com; s=20260707; t=1797423691; x=1798028491; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OzOoZf2LxY1YkmB3blUzrgFI0nSxRofxhhbE9GUVOM4=;
+        b=dcPhEkLsTODuYKkYrSloIm22v8ZjTXzpPHtXi63L+Ttxj6KD4zVMVvyaTVnJg5On8V
+         e+2LOZFiDj1mLJHZ7Igb2UevmhbA26bDEN21B5ThnmZgbzJ3AcY/r3eXWXUCIB8GkRjv
+         jfg/lRbLThw2y84u3Kv+D8ZYeL4GGShJ40L5qRId2mD5jfBQhnLWTZjJTfcszgIyIMcE
+         MJmTJ4xfz1pVSsOnw7Wc5dkrjVphWZReTPE0+vBBQ2kC4b2kRBvvJefCsmw26abcj2Mh
+         1kwqrGTrHxAq4XAuTJVH+1BFF9o8IZOO1zw0m6O6hm1LtmDkyhOAiOeLZZ7bGgeXV6be
+         enkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797423434; x=1798028234;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ltdpqpqCwGSDALxx0DX8NeCt5+dewBEsvf1a/KhYYqU=;
-        b=cnDTn6qvhbh0GuOeMOdtNzIUqZOsoU11HdR/WBN2Md0/c1GEBiY0J12pvQ3sf8tx9W
-         YouR1YDe494g1jTWQxAiormieBOsix5AcF0Yh1L94gncYzj0qxksQ5kY0EJ7u7qocUZM
-         PtjVA6+1W6DzsPgLfOUaPwqsaUgx9jf7bdiFGYVviFe0KlfJg99AAXp/pazMFdBzu9Lv
-         uG83LIav+IWz47JjfIbu8QOp0/tnKgGVChZTGAqACAzWxIZ/lEjrNY/ku0YRnNMdTPDq
-         B5W4aILRBp20tS3jU781TB/SUc+pLMZdaWtKP52MizZa7mJC5SJ2PRSLtiHqI3x5mHVt
-         AG/Q==
-X-Forwarded-Encrypted: i=1; AL+hErH4MoXnxbet2pRASuJ1u/Hqi28PQuNOA8NKqHXSsV/yYNM4VJ2XWVzsjzDH9ocMHzyl7es=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHD4qdzD/l6ESSRdZoj/Uk4/vqkoY5isHRHC/GLLI82UmBjwE9x
-	w6dTtVDqC9ao1ESAw37MGsIQ/H5UNHzfCrva+mZyhLvnjVvBxY5K+5VtUZLxVkXNW5AXW6TzgLf
-	l2wkQvoGFDMX3y6HF67qDGY/70fiFrRA=
-X-Gm-Gg: AZFdTZc7nQv4ddtaGg3XgNouVLhXtSik0Fofqk0/U4aBlaw7GOZ1zf7hqNChXHpBhBC
-	uB3Hb3tLDe4mHB/8c2hf4UujSTN9ejCJx/Pfnb7xU+CTrGIHEHYUhypccqcwCEYvbSzMMXthH7+
-	5ZspV9OiY4F5jDQJzsJ8nx+c7xd+mEWDDfHZzbSqsZxITW1IwRcqMhHv7Z5j3dHpUOmXUh1LexJ
-	wtbtmqlWIqck26Jk8i/rdERRx78RH4PlfCjpoZ6GMpsjhUGEv49a1XcsDPKkssM7KegzY7BkMAS
-	t93v4UWDyRz3Agl5vG8bC3Qoi0OPl2d/iZRWdeKzPHlGLWXmKJ5+1hRTsVvSdV/QJfVltU9TV7/
-	/yhpBzEymvvQPCKV5xU6xVgqT61YslOqdafI7af7NENW/cxO3uElT/CiOXPJcrA/d2SK6AUYHXN
-	sYvI8rOc8nnptWtJiWYExGUVe4us2zf+1cTOCnrrBONc/Wikh2f/pNBTDkjHnon0TBcHfMpDDT
-X-Received: by 2002:a05:6870:263:b0:4bd:2ba9:81d1 with SMTP id
- 586e51a60fabf-508c4eae97emr2655252fac.39.1797423434332; Wed, 16 Dec 2026
- 04:17:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797423691; x=1798028491;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OzOoZf2LxY1YkmB3blUzrgFI0nSxRofxhhbE9GUVOM4=;
+        b=S/LkPt1hU/gVKDnAPU5pz+YCgMft6gchzXZchdw6E8xyivR/krvdPnHfW6tiIVbwHx
+         KT03XS03pJbJTEkJldZ8dUZ1PuF1jCBNQSgC5/EGcRIfWpOpjY4xWK11X/OR8k7YFqFl
+         6nRX0eTES9+JJVSE9EiSWgPBMLNM4989zcAgzHLvPZcR8NB+rMpnZVsXDaEua31b2fo2
+         n+yblvWqL3l84RTwSvHDLOXDVYhizLmI/HAxyz2A9eax7kWzWuq/Na0hmf/WG4ArwfBB
+         EHtAe5Nc4pGnotKhBsOIXVKW/YF1dhkkrf+TLua4wY2FxNO2XcQr7XCH5tyZT2gXsfCc
+         xJ4Q==
+X-Gm-Message-State: AB4q+uFlASBoYo7EghSjTujHfiZG3dvbZHWUD1K09jU0k6TQ1wy+D+4G
+	Uy1NG582NA2snpmPE0zNv1rBZK+TlKJiQbRH05ajEodwtl+0CZR574uv
+X-Gm-Gg: AZFdTZcZA1ktR6V6elQvQU9DNBxkntvXUUoraggSyNkj36UeJM8nmKN225RS0uNSMIQ
+	KULnWuR0JMltERmHhCl48JKzGiKv8ladoiE0jNcknZaNFUJQFj+79gDO/umGM8UjITpySUVr9p3
+	CN2X88EVaOa1m4hddFheNR5ITqiJnerjzNgO+2zubJCBwtGP6yDz+CBQEIyoBA1b/2yZfnXmsVh
+	oCFRrAfnnJqcx7GwE6mok/pd4HhVMqzxXY5BDryXacdQ4AdIR8qqqjbX5BXMUDDxqZLH62iz/qX
+	Nsx6AJzmJ0fDC3gsQ8x9xF48kejRuCRhMKIe/d1UGMHpfZbv9Dzc+iutDlobXIrC//wavmoGZ3t
+	fPydeMQyZMMfpzvHykbocrPsw6mj10q5Uml6e4BnIEngl7bHIUjeuSrom+TILJd82pyTXGWEMZi
+	KWXtmArYuih/O4X20tD6YNillGySJZe4NNVRMhTWYMuzLv0ZiC3RtcetLGw297rNzrAZxLho81q
+	S3P127Ijq7OQBVBddGqe7jcseNjiXWYwySZa3zolEQmLsouyREzez9awF/4womLBElNPQe6WfGo
+	YOFxyhewZecbuK6BFAPaeEtw1ry2SM3uy5yRAP66EWo11KZbOQ9c80r+QmQ2Wg==
+X-Received: by 2002:a05:622a:90f:b0:560:2999:ed58 with SMTP id d75a77b69052e-5603ff69109mr30436641cf.46.1797423690764;
+        Wed, 16 Dec 2026 04:21:30 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:8::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd8a8dsm18451791cf.2.2026.12.16.04.21.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 04:21:30 -0800 (PST)
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+Subject: [PATCH bpf-next v2 0/4] libbpf: Fix feature detection with a
+ narrow BPF token
+Date: Wed, 16 Dec 2026 04:21:24 -0800
+Message-Id: <20261216-token_narrow-v2-0-fdee7a31c2ae@meta.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,133 +92,81 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210234743.71506-1-kerneljasonxing@gmail.com> <willemb.30e07402be92c@google.com>
-In-Reply-To: <willemb.30e07402be92c@google.com>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Wed, 16 Dec 2026 20:16:36 +0800
-X-Gm-Features: Aa3M54pNOxLF4NJqu08klx2RZuF03TLGCSHnmVyNw_XOijjYybkIqj1ZbrmcIb0
-Message-ID: <CAL+tcoCVe=5rdsrwmDdk5Ssr9WmLSfJfZDyt_n18cKtY1mBFqQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 0/8] xsk: reorganize struct xsk_buff_pool
-To: Willem de Bruijn <willemb@google.com>
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, sdf@fomichev.me, 
-	bjorn@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEWCImsC/1XNQQqDMBBA0auEWZuSGVtts/IeRUqiYw3FRJJgL
+ eLdC3bV9Yf3N0gcHSfQYoPIi0sueNCCCgHdaPyTpetBCyBFFZJCmcOL/cObGMNbYlkrNubaDyV
+ CIWCOPLj14O5g50F6XjO0hYDRpRzi5/gsePQfiZd/ckGppOX6Rn11rohsM3E2py5M0O77/gWzh
+ kaOsQAAAA==
+X-Change-ID: 20261201-token_narrow-1370eaa8df31
+To: bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org, 
+ daniel@iogearbox.net, kernel-team@meta.com, eddyz87@gmail.com
+Cc: Mykyta Yatsenko <yatsenko@meta.com>
+X-Mailer: b4 0.16-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797423688; l=2748;
+ i=yatsenko@meta.com; s=20260324; h=from:subject:message-id;
+ bh=1ji2RblNOiiy3TRNKXKummchK/hrNm/r3DAt2KCgR9w=;
+ b=HW+clMtjNWGMP6Z8Fl88wZiEARcmeZQuinLhN1Qv+2CfDgO1UEBqyaAGJNOF/CuHJNJq8BhWb
+ FyFfNEnyjcZDBY7t7JY6IuCPXTj2iRMQ6B01/EVLKle09t2fchhnIBg
+X-Developer-Key: i=yatsenko@meta.com; a=ed25519;
+ pk=1zCUBXUa66KmzfjNsG8YNlMj2ckPdqBPvFq2ww3/YaA=
 
-On Wed, Dec 16, 2026 at 10:48=E2=80=AFAM Willem de Bruijn <willemb@google.c=
-om> wrote:
->
-> Jason Xing wrote:
-> > struct xsk_buff_pool is shared by the application thread calling
-> > sendmsg()/recvmsg() and the NAPI thread doing the Tx completion and Rx
-> > processing, but its members are laid out in the order they were added.
-> > As a result, read-mostly geometry fields that every packet needs sit
-> > on the same cache line as fields that the other CPU writes.
-> >
-> > The worst case is cq_prod_lock. In copy mode the skb destructor on the
-> > NAPI CPU takes it for every completed packet, while the sending CPU
-> > reads unaligned, tx_sw_csum, tx_metadata_len and addrs from the same
-> > 64 bytes in xp_raw_get_data() and __xsk_generic_xmit().
-> >
-> > perf c2c on net-next shows this line as the hottest shared line of
-> > the whole xdpsock txonly -S run:
-> >
-> >   cache line            : xsk_buff_pool bytes 256-319
-> >   local HITM            : 2476 (15.9% of all local HITM)
-> >   loads (sending CPU)   : +0x27 unaligned     69.2%
-> >                           +0x28 tx_sw_csum    28.0%
-> >                           +0x24 tx_metadata_len, +0x25 cached_need_wake=
-up,
-> >                           +0x30 addrs, +0x08 chunk_size   <3%
-> >   stores (NAPI CPU)     : +0x38 cq_prod_lock, _raw_spin_lock_irqsave 99=
-.99%
-> >
-> > With the application thread on the other NUMA node the same line shows
-> > 1394 remote HITM at roughly 380 cycles each.
-> >
-> > After the series the pool no longer appears in the perf c2c HITM table
-> > in either mode: the cq_prod_lock line is only touched by the NAPI CPU
-> > and the read-mostly lines are only read.
-> >
-> > This series is derived from the previous work[1] that was discovered
-> > when implementing batch xmit. The whole idea was originally from tcp[2]
-> > which is beneficial for different workloads.
-> >
-> > [1]: https://lore.kernel.org/all/20260415082654.21026-13-kerneljasonxin=
-g@gmail.com/
-> > [2]: commit d5fed5addb2b ("tcp: reorganize tcp_sock fast path variables=
-")
-> >
-> > Benchmark
-> > ---------
-> >
-> >   Host      : 2 x Xeon Gold 6330 (Ice Lake), 2 NUMA nodes
-> >   NIC       : ConnectX-6 (mlx5), 100G, rx/tx ring 4096, queue 0
-> >   Workload  : xdpsock -i $IF -t {-S|-z} -s 64 -q 0, 5 s per round,
-> >               10 rounds, mean pps over the 10 rounds
-> >
-> >   copy mode (-S), application on cpu2 (remote NUMA node 0)
-> >     before : 1189320 pps
-> >     after  : 1265621 pps
-> >     delta  : +6.4%
-> >
-> >   copy mode (-S), application on cpu30 (same NUMA node as NAPI)
-> >     before : 2263538 pps
-> >     after  : 2289144 pps
-> >     delta  : +1.1%
-> >
-> >   zero-copy (-z), application on cpu2 (remote NUMA node 0)
-> >     before : 16.82 M pps
-> >     after  : 17.50 M pps
-> >     delta  : +4.0%
-> >
-> >   zero-copy (-z), application on cpu30 (same NUMA node as NAPI)
-> >     before : 19.99 M pps
-> >     after  : 20.38 M pps
-> >     delta  : +2.0%
-> >
-> > ---
-> > V2
-> > Link: https://lore.kernel.org/all/20261209090933.58563-1-kerneljasonxin=
-g@gmail.com/
-> > 1. correct the minor description in patch 2
-> > 2. add acked-by tag from Magnus and reviewed-by tag from Bj=C3=B6rn
-> >
-> > Jason Xing (8):
-> >   xsk: drop unused control buffer fill helpers
-> >   xsk: group control path only members of xsk_buff_pool together
-> >   xsk: group the read-mostly members shared by Tx and Rx in
-> >     xsk_buff_pool
-> >   xsk: group the Tx read-mostly members of xsk_buff_pool
-> >   xsk: group the Rx read-mostly members of xsk_buff_pool
-> >   xsk: group the members of xsk_buff_pool written by the zero-copy NAPI
-> >     threads
-> >   xsk: put cq_prod_lock of xsk_buff_pool on its own cacheline
-> >   xsk: group the Rx read-write members of xsk_buff_pool
-> >
-> >  include/net/xdp_sock_drv.h  | 17 ---------
-> >  include/net/xsk_buff_pool.h | 70 +++++++++++++++++++++++--------------
-> >  net/xdp/xsk.c               | 50 ++++++++++++++++++++++++++
-> >  net/xdp/xsk_buff_pool.c     | 12 -------
-> >  4 files changed, 94 insertions(+), 55 deletions(-)
-> >
-> > --
-> > 2.43.7
-> >
->
-> This now conflicts with pending/net changes in net/xdp/xsk_buff_pool.c
-> and does not apply cleanly. Please rebase onto current net-next as v3.
->
-> pw-bot: cr
+libbpf probes kernel features with fixed program types, for example
+SOCKET_FILTER, CGROUP_SOCK and KPROBE. If a BPF token does not allow the
+program type or the attach type of a probe, the kernel ignores the
+token, and the probe fails. libbpf then marks the feature as missing,
+although the kernel has it. Examples with a token that allows only
+CGROUP_SKB programs:
 
-Right, and there remain two patches staying in the net branch which
-conflicts with the current series.
+- The FEAT_EXP_ATTACH_TYPE probe (CGROUP_SOCK) fails. libbpf then loads
+  egress programs as ingress, and the verifier rejects the programs
+  that return 2 or 3.
+- If unprivileged BPF is disabled, the global data and per-CPU data
+  probes (SOCKET_FILTER) also fail. libbpf then does not create .data,
+  .bss, .rodata and .percpu, and the programs that use them do not load.
 
-I'm not sure if I should solve all of them and send them out now, or
-wait for those two patches to be merged into the net-next branch.
-Either way, V3 is ready now.
+Patch 1 adds per-CPU data, fd_array and arena features to enum
+bpf_features of the kernel BTF. With patch 2, libbpf does not probe the
+features that are older than BPF tokens. With patch 3, libbpf looks for
+a feature in enum bpf_features if its probe fails with -EPERM. Patch 4
+adds selftests.
 
-Thanks,
-Jason
+Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
+---
+Changes in v2:
+- libbpf: send names if BPF_F_TOKEN_FD is set, not if token_fd is not
+  zero (Sashiko)
+- libbpf: with a token, FEAT_PROG_BIND_MAP also needs ARRAY maps
+  (Sashiko)
+- libbpf: no warning if the token does not allow the ARRAY maps that
+  global data and BPF_PROG_BIND_MAP need
+- libbpf: make feat_probe_token() simpler
+- libbpf: per-CPU data probe: no warning and no kernel BTF read if the
+  token does not allow PERCPU_ARRAY maps (Sashiko)
+- libbpf: after a temporary error, read the kernel BTF again on the
+  next call (Sashiko)
+- selftests/bpf: skip obj_narrow_percpu if per-CPU data does not work,
+  for example with the JIT off (Sashiko)
+- Link to v1: https://patch.msgid.link/20261215-token_narrow-v1-0-be792d64622b@meta.com
+
+---
+Mykyta Yatsenko (4):
+      bpf: Add per-CPU data, fd_array and arena features to enum bpf_features
+      libbpf: Do not probe features that are older than BPF tokens
+      libbpf: Check enum bpf_features when a feature probe fails with -EPERM
+      selftests/bpf: Test object loads with a narrow BPF token
+
+ kernel/bpf/verifier.c                            |   8 +-
+ tools/lib/bpf/bpf.c                              |   6 +-
+ tools/lib/bpf/features.c                         | 142 +++++++++++++++++++++--
+ tools/testing/selftests/bpf/prog_tests/token.c   |  87 +++++++++++++-
+ tools/testing/selftests/bpf/progs/token_narrow.c |  24 ++++
+ 5 files changed, 253 insertions(+), 14 deletions(-)
+---
+base-commit: 617f6be55d5f83894951ac07db56d576d8c7781d
+change-id: 20261201-token_narrow-1370eaa8df31
+
+Best regards,
+--  
+Mykyta Yatsenko <yatsenko@meta.com>
+
