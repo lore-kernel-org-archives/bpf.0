@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420075;
-	b=c7gnAcwxbz2NDfKMEieIvXjoTbduNKypSpdPFxm04R/ASj0K/6FOzXm5ObnCGpueepEX
-	 YssVmgim7fCE+5x3cfjVNS0yYCAMaz3172do59GdkxLoaDLEF/BO0Psp0rs9QXe0bJb+p
-	 4eQIQCDbBATxxIiFNWagwtbAcZHgLGbuMIe1UDIb9qd5vm6O29Lsg4dXv4BTacKd8Ne7C
-	 TpQnSr2R7ecQixvIGRN4TTklLUYoai84xlFKq02OwIa4E+KcL2knt5+hMqjHmkhFnz5kd
-	 Wzqx/3pMEn/s/ll3oh/naSldrO4EWj7iUqvDmIKWwmIzSqeqkCyjsvtnneY9278oIiw==
+	t=1797420263;
+	b=i9aDyQlNBplbIIsguZOQC/lx73KkINO2CgXLpssR5lCjvR+Vpf8+w3NYayCfMQEGYWMt
+	 KoPmUxuBA+DV3qzfwtEbNC26aR2YYh+yWlm/ATDI64rE3VffcK/F+Vz2RwQ+l/U3u9TzM
+	 35Bu0ZudgiVGHCm6tXxHocpu1s1hdHCSHJXZRDdLSttx7fI6H2WvvyQLC3bTPvqaZjE6O
+	 33krgJVxPjCSQ72mUREyC28b+662nPr6YSPzCWaIeCOd/Tb0zBDsZ0sAqJ8TYykr+yP1q
+	 Be37fkl0GW9bOBVublzUD/GODzynxqzd1rmckLm3g8L0mUtezpGRd0dGmdsSNwtke/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420075;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=bxrjebzGlZxpS8p2igaf4BPx2blHCHzfXBdOOzMKjFg=;
-	b=c51RxAu5kORvWJsEArimTVK5pQ33y4vvz86JfXiyCq9DnbkfzvlSnXr9CJKpoK6Y2JXG
-	 ShDKPJck63WmlEsM5N38zG96aEWhbYqC6tq3BtiClSrCXaTEVIxlxmW4QZuat+f0YnUrL
-	 HubK5UZJy0zh9T9jpkJIibgh9tE2zY9W1GOultUdoXL5P01LgfnWMDM12vMqZi8mwV9Pn
-	 T2iY/jjFYc0SDPc+sGNLpUazXtC8NNv19Y/NZGIoy9Tsr1C/eF50FH0bn03LQ7y52CUbY
-	 YzuCZc5NcpTkXJCaHIbHTp/f/7xObImQWk0lg3pvst7kv9QDqILv6zgwcBfrwvew3aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420263;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:
+	 From:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=iqxmqdFp2igdj8Ucz9DXQtAbSiAzihnP4+sB/J5JbLs=;
+	b=OQk8Httma7mxoCEiiBKDtxHkGlxXTVK4K34ZMPmY+YS1kWYOJAeoZ7q9vb027Q6WieDh
+	 Sg0Fk2cUopnSESvKzOeWZpRggEsLmsq+cBMVGq2bQPjjfmwRZ20Vlpir0P73o8WhmtMul
+	 S2vx8IoasBcWH73jsKDyZrFKNVkPTNvTm3eLrFYSbPi4VMgHfRgBd/LjkWy/wxEu0J2fo
+	 xKLynUdizaQE+sOfBRGU4MlIJvf8sINvUi0u1Bu8y6gKhPgDCYeLTbaPEoKsOwyRoBsE/
+	 Vv60v2AJCoiCsvCE+oZNMxGxVpxVpS4iHGymn3GGyJNMPZWvTyVArlWHSkQFLx3n/WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V9Ik4KKl;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nxRjfjb9;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC112606A31D;
-	Wed, 16 Dec 2026 11:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC112606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5428D606A69E
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 11:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5428D606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V9Ik4KKl
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jqBLZ4BjCzH6;
-	Wed, 16 Dec 2026 12:21:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797420070;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bxrjebzGlZxpS8p2igaf4BPx2blHCHzfXBdOOzMKjFg=;
-	b=V9Ik4KKlrpM0PFeJCNAvRyDXN7c4KNasT8dQ1X9CHqgVA49ogqnZj5h56OtMI6cs2jCvL9
-	f25BZw5Dy672aP1oZTzV5W2YsaHZKG0kcPJfH2vxBGdtvy5K/f/26ti6eUR/uufYLwr5Gb
-	C06+Ggh4y1LaXWRVbeta9KFvIh/7ifqR2/exifDZLs2DU0xcMRmdgludM1vijl8bbFvOP5
-	sSyP9VkpqswCF+Rs1WN49fSLBD4eHEbeeV82oU1rr133zOtZl1AFE2WcTL0J6d1nfY5NnN
-	0AIUVX4N/4ZQV+dBovtzxJR7BpoX4xY53K9wLqYWBqCGnwPElM0mRC2jPwFwkQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-Message-ID: <2dcc0168-eb2c-4815-b826-659a8ab81064@mandelbit.com>
-Date: Wed, 16 Dec 2026 12:21:05 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nxRjfjb9
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 78FBEC0728E
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 11:24:37 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6436960887;
+	Wed, 16 Dec 2026 11:24:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5A483103C1EF7;
+	Wed, 16 Dec 2026 12:24:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797420256; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=iqxmqdFp2igdj8Ucz9DXQtAbSiAzihnP4+sB/J5JbLs=;
+	b=nxRjfjb9KYXdrUACvnW9I/AMYi2mkH8o4VBWC/cud9JzyroDbtyx0h2Hjccf57EORifDE7
+	lojafXoHdJ6wendyjTbNaR0EWMUntjJZA4XSAg95uRXOZFC+lRrc6N1wkBjY4CK786arc4
+	a5cK3RKOKPORskF8YQm82ZAJ1oSsQyF/qVmNWOzKUF20bZoNwb1dDVl6sGpwkRQGtPE+tS
+	ZQXLuDTTpR/2aOoKBg80uScHF3NX6QNsyds0Xo7MzFK/g9vnVFw+c1cGa03ukDTXibML3B
+	rymn6ghn86yIP2xLhDDGcj9HnitCDqzCzbFrZTQYPpwx62q0AGIzRAdpKBcqPA==
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,205 +58,106 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v9 1/6] igb: don't wait for RTNL when runtime
- suspending
-To: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
-Cc: "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Janis Edvarts Lacis <janislacis06@gmail.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
- Kurt Kanzenbach <kurt@linutronix.de>,
- "Fijalkowski, Maciej" <maciej.fijalkowski@intel.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, Joe Damato <joe@dama.to>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Sven Auhagen <sven.auhagen@voleatech.de>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "bpf@vger.kernel.org" <bpf@vger.kernel.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261216102346.2580138-1-antonio@mandelbit.com>
- <20261216102346.2580138-2-antonio@mandelbit.com>
- <PH0PR11MB590273FE4A427DFF43378C63F05E2@PH0PR11MB5902.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Antonio Quartulli <antonio@mandelbit.com>
-Organization: Mandelbit SRL
-In-Reply-To: <PH0PR11MB590273FE4A427DFF43378C63F05E2@PH0PR11MB5902.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 4jqBLZ4BjCzH6
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 12:24:14 +0100
+Message-Id: <DNM4AXMSJ6K4.QNC1B1MLX1C5@bootlin.com>
+Subject: Re: [PATCH bpf-next 2/3] selftests/bpf: make sure that the tested
+ perf program had the opportunity to run once
+Cc: <bpf@vger.kernel.org>
+From: =?utf-8?q?Alexis_Lothor=C3=A9?= <alexis.lothore@bootlin.com>
+To: <sashiko-reviews@lists.linux.dev>,
+ =?utf-8?b?QWxleGlzIExvdGhvcsOpIChlQlBGIEZvdW5kYXRpb24p?=
+ <alexis.lothore@bootlin.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261216-perf_event_helpers_testing_improvements-v1-0-d2c45b088d44@bootlin.com> <20261216-perf_event_helpers_testing_improvements-v1-2-d2c45b088d44@bootlin.com> <sashiko-outbox-272854@kernel.org>
+In-Reply-To: <sashiko-outbox-272854@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+On Wed Dec 16, 2026 at 12:09 PM CET, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] selftests/bpf: hardcoded sample_freq=3D1000 fails when perf
+>   rate is throttled
+> - [Medium] selftests/bpf: 100M usleep(100) loop hangs
+>   test_prog_read_value() for hours
+> --
+>
+> commit da6e0c0335d6a4bfc98dcf399861786742bee46a
+> Author: Alexis Lothor=C3=A9 (eBPF Foundation) <alexis.lothore@bootlin.com=
+>
+>
+> selftests/bpf: make sure that the tested perf program had the opportunity=
+ to run once
+>
+> This commit changes test_prog_read_value() to poll until the attached
+> perf_event program sets run_cnt instead of sleeping once, and replaces
+> read_perf_max_sample_freq() with a fixed sample_freq of 1000.
+>
+>> diff --git a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c=
+ b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
+>> index deada285c72bc..b8df465f0d87c 100644
+>> --- a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
+>> +++ b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
+>> @@ -75,10 +75,10 @@ static void test_prog_read_value(struct test_perf_ev=
+ent_helpers *skel)
+>>  		.config =3D PERF_COUNT_SW_CPU_CLOCK,
+>>  		.sample_type =3D PERF_SAMPLE_IP,
+>>  		.freq =3D 1,
+>> -		.sample_freq =3D read_perf_max_sample_freq(),
+>> +		.sample_freq =3D 1000
+>>  	};
+>
+> [Severity: Medium]
+> Can hardcoding sample_freq to 1000 cause perf_event_open() to fail with
+> -EINVAL when the kernel throttles the sampling rate?
+>
+> Under high VM load, perf_sample_event_took() can lower
+> sysctl_perf_event_sample_rate down to 1 * HZ (e.g., 100 or 250 on
+> CONFIG_HZ=3D100/250 kernels).  When sample_freq exceeds that limit,
+> perf_event_open() returns -EINVAL and ASSERT_OK_FD() fails the subtest.
+>
+> Clamping against read_perf_max_sample_freq() or configuring a fixed
+> sample_period with freq =3D 0 would avoid this.
+>
+> [ ... ]
 
-On 16/12/2026 12:07, Jagielski, Jedrzej wrote:
-> From: Antonio Quartulli <antonio@mandelbit.com>
-> Sent: Wednesday, December 16, 2026 11:24 AM
-> 
->> The PM core marks the device as suspending before calling
->> igb_runtime_suspend(), which takes RTNL. An RTNL holder that resumes the
->> device meanwhile, e.g. ethtool, igb_open() or igb_close(), waits for the
->> suspend to end, and the suspend waits for RTNL: both hang, with RTNL
->> taken.
->>
->> The suspend still needs RTNL, as it closes the interface and frees the
->> queues. When runtime suspending, only try to take it, and return -EBUSY
->> if it's taken, which keeps the device active. Retry from a work item:
->> once the failed suspend is over, an idle check schedules a new suspend
->> if the link is still down.
->>
->> Fixes: 9474933caf21 ("igb: close/suspend race in netif_device_detach")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
->> ---
->> v9: the retry work waits for the failed suspend and asks for an idle
->> check, instead of resuming the device, which could wake a device
->> suspended meanwhile (Sashiko)
->> v8: move the new work item to the bottom of struct igb_adapter (Sashiko)
->> v7: no changes
->> v6: new patch (Sashiko)
->>
->> drivers/net/ethernet/intel/igb/igb.h      |  2 ++
->> drivers/net/ethernet/intel/igb/igb_main.c | 28 ++++++++++++++++++++++-
->> 2 files changed, 29 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
->> index 8c9b020..55c542f 100644
->> --- a/drivers/net/ethernet/intel/igb/igb.h
->> +++ b/drivers/net/ethernet/intel/igb/igb.h
->> @@ -676,6 +676,8 @@ struct igb_adapter {
->> 	struct vf_mac_filter *vf_mac_list;
->> 	/* lock for VF resources */
->> 	spinlock_t vfs_lock;
->> +
->> +	struct work_struct rpm_retry_task;
->> };
->>
->> /* flags controlling PTP/1588 function */
->> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
->> index d4a897a..40affe4 100644
->> --- a/drivers/net/ethernet/intel/igb/igb_main.c
->> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
->> @@ -119,6 +119,7 @@ static void igb_set_rx_mode(struct net_device *);
->> static void igb_update_phy_info(struct timer_list *);
->> static void igb_watchdog(struct timer_list *);
->> static void igb_watchdog_task(struct work_struct *);
->> +static void igb_rpm_retry_task(struct work_struct *);
->> static netdev_tx_t igb_xmit_frame(struct sk_buff *skb, struct net_device *);
->> static void igb_get_stats64(struct net_device *dev,
->> 			    struct rtnl_link_stats64 *stats);
->> @@ -3426,6 +3427,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->>
->> 	INIT_WORK(&adapter->reset_task, igb_reset_task);
->> 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
->> +	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
-> 
-> Looks like some kind of w/a, not a proper fix. We are covering the
-> deadlock, not eliminating the cause of it. Probably would be better
-> to have proper refactor of runtime_suspend implementation.
-> 
-> Adding dedicated workque for each possible deadlock case is not
-> a direction we want to go i believe
+I'd argue that it is very unlikely that the sampling rate will go so
+low, even in CI.
 
-I agree it can be overkill indeed.
-I was still trying to keep the footprint low for a fix, but I am with 
-you that this would require a proper larger refactoring..
+>> @@ -91,7 +91,8 @@ static void test_prog_read_value(struct test_perf_even=
+t_helpers *skel)
+>>  		return;
+>>  	}
+>> =20
+>> -	usleep(100);
+>> +	for (i =3D 0; i < 100000000 && !*(volatile int *)&skel->bss->run_cnt; =
+++i)
+>> +		usleep(100);
+>
+> [Severity: Medium]
+> Will this loop hang test_prog_read_value() for hours if read_prog_value()
+> never runs?
+>
+> The 100,000,000 iteration bound in test_perf_branches_common() wraps a
+> tight CPU spin (++j), whereas each iteration here calls usleep(100),
+> sleeping at least 10,000 seconds (~2.78 hours).  If the program fails to
+> trigger, the 120-second test_progs watchdog kills the runner with SIGSEGV=
+.
+>
+> Bounding the wait to a few seconds and asserting skel->bss->run_cnt > 0
+> after the loop would distinguish a timeout from a helper error and avoid
+> the stall.
 
-> 
-> Whats the motivation behind this patch? It was added to the series
-> because Sashiko fired with a warning for this as a preexisting one.
+Yes, shame on me, I copy-pasted this value from perf_branches, but
+replaced the ++j with the usleep(100), so it ends up being way too long.
 
-Correct. Sashiko flagged it as preexisting (I think it's there since the 
-10 yo commit 9474933caf21), but since patch 2/6 is adding yet another 
-RTNL holder, I thought it would make sense to attempt fixing it, before 
-risking to make it worse.
+A single second should be enough, I'll update accordingly.
 
-Also, I could reproduce this with ethtool running during a runtime 
-suspend event, therefore it's not so theoretical (although we have lived 
-with it for 10y).
-
-What do you suggest? Should we drop this patch from the series and 
-attempt fixing this specific issue separately later on in net-next with 
-a proper refactoring?
-
-Alternatively, I could rework patch 1 to make igb_runtime_suspend() 
-return -EBUSY when RTNL is taken and let the core auto-reschedule 
-another attempt.
-We'd not be fixing the core issue yet, but at least the workaround is 
-less invasive and we'd avoid the deadlock.
-
-[and thanks for the review! ;)]
-
-Regards,
-
-> 
->>
->> 	/* Initialize link properties that are user-changeable */
->> 	adapter->fc_autoneg = true;
->> @@ -3889,6 +3891,7 @@ static void igb_remove(struct pci_dev *pdev)
->>
->> 	cancel_work_sync(&adapter->reset_task);
->> 	cancel_work_sync(&adapter->watchdog_task);
->> +	cancel_work_sync(&adapter->rpm_retry_task);
->>
->> #ifdef CONFIG_IGB_DCA
->> 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
->> @@ -9501,7 +9504,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
->> 	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
->> 	bool wake;
->>
->> -	rtnl_lock();
->> +	/* The PM core marks the device as suspending before a runtime
->> +	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
->> +	 * waits for the suspend to end: waiting for RTNL here would deadlock.
->> +	 * Only try to take it: -EBUSY keeps the device active, and
->> +	 * igb_rpm_retry_task() retries through igb_runtime_idle().
->> +	 */
->> +	if (!runtime) {
->> +		rtnl_lock();
->> +	} else if (!rtnl_trylock()) {
->> +		schedule_work(&adapter->rpm_retry_task);
->> +		return -EBUSY;
->> +	}
->> 	netif_device_detach(netdev);
->>
->> 	if (netif_running(netdev))
->> @@ -9666,6 +9680,18 @@ static int igb_runtime_idle(struct device *dev)
->> 	return -EBUSY;
->> }
->>
->> +/* Once the failed suspend is over, igb_runtime_idle() schedules a new one if
->> + * the link is still down. A device suspended meanwhile is left alone.
->> + */
->> +static void igb_rpm_retry_task(struct work_struct *work)
->> +{
->> +	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
->> +						   rpm_retry_task);
->> +
->> +	pm_runtime_barrier(&adapter->pdev->dev);
->> +	pm_request_idle(&adapter->pdev->dev);
->> +}
->> +
->> static int igb_runtime_suspend(struct device *dev)
->> {
->> 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
->> -- 
->> 2.56.1
-> 
-
--- 
-Antonio Quartulli
-
-CEO and Co-Founder
-Mandelbit Srl
-https://www.mandelbit.com
+Alexis
+--=20
+Alexis Lothor=C3=A9, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
