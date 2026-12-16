@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425820;
-	b=vOMlebS5maVZfkpCd1n6NN5fs0+or6aTq8ZOG3UVLGcmP/aNWHASyH6DmhcE526YFY9p
-	 UA2JB12nXhUow6ZzAa6d/whgyvXeil32DwIgVADq5y6ANi2kDMw9TbCRV2YhLYthKA0Vv
-	 gDl0XKubLBdAO5bQ8BKCLUbfJnr0e2vn6/Ftv2s1ee5W0dVitMG01ql/H2tMfqun+cmt4
-	 oXnbr4U/zNWOGmuccy6sd1UPI8ZSXkKEwt151IgFx+ldppjFMBHtideCND0V7YBmOfVoW
-	 wMFJNB23QrzS9EqfyhlSFicgrkmBZ60DUZuLBxEtZOTi0CQ9+3E5BrStUOHnZ3D8cVw==
+	t=1797426218;
+	b=V9MWSOMVgOolbfAVXzypPK4ZljBOEVz53R4RegU9j3lS7src7yArJW7MtEvgvBhVp7pN
+	 h/b0q59PM5QsUS1hcC8tbCgieHpq4t+FQ7jgHr8YWVoKj5BkHWje+t8xXAIhiuiu6ZII1
+	 qWvaPSG07M2zUXnxzpKLIW2ssDQvwEBHi5pk7IeRP8HkAtrrRYeKYA2pldZEPdUZXLknx
+	 KCzyb3Twky0lMJM+qybSvVZaAcnV80WUqR0ClaScd1LZnxihiqLC+Wd9f/yiO5MWl/Hko
+	 ANk470741t1pclJr1U5vOZzEnlVR/+fOaWvUXbALOxGeUCPDAcr3qOaof0+nAGSnaBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425820;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GyqipILPZ2FwRxIV8P9bOznA0wlSn3wzd4Du+X9JRlg=;
-	b=oD9gyAsdnAh3MpkFKSSSebez+p2frGZH2gxIqsjKMN6hZX/xYqLoYC5wub2tb3TaTUm0
-	 jCYXD0N9TH8fSd3sUjUTPxC0swFzaN/V0MeeD8WAALSATCnqY+0FlutB5E2z/WkqG7Mzj
-	 yGz2l6h6Nii+Nb2lKJUBSb5FsoefA0dTL/4XY9gt4iHoRjtZGMwQpTnTpPHMy4j2ktD5b
-	 MpwpfIIS/u+kMhMfM598EiPQkX9QuOByZzoPk3yeWbmHdPf9mb7VLA51uM3aP0E1p+rZt
-	 rfUrFvouVzd/VS5wOCTIXdKAiTqGFufPXAXuNM8xKo7kY1ESVNVQ7TXtblP4wfbOkkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426218;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+6qfWEw5csUCcemjbzCuKv4a5evDFWUAvgzFBUQ0yxY=;
+	b=5RVNwIYlgOGKrbbm+WrTOREivvsNovZn464GYpcZE3sWuZQBvm8I6GieXeoAS3svmPAa
+	 b/CY0gsMddKJPWEqtn07ZdiMQvXkZ7ZxJsbSg5zTxD5hRfwDy+84tE8rCfF7uUioOwLxk
+	 59bLAkSX3aIvrBhTVs7C45pzS5YwsyUhQ1LeKTZqQumnZ5uZNTtHMZlbk4tUGaQq8esdt
+	 0FtJNWBcpfeKOLLZStYMsEF6Nx2hsrmPClojCGPlq1MpZEMT0SVtEcd9jJqYtlNq534g6
+	 hSlFmekiFZ9c6xjV8HtEpKYPAIEuNL8A0oD/9FYbQGHKykul8irNQKTNiwpdc3s508A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5u8hYQj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G1jtlX3a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2F5606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF2E606A320;
+	Wed, 16 Dec 2026 13:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5u8hYQj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6001F1F01565;
-	Wed, 16 Dec 2026 12:57:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797425820;
-	bh=GyqipILPZ2FwRxIV8P9bOznA0wlSn3wzd4Du+X9JRlg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L5u8hYQjsPGEGWSuqhIAmiqjEJWp6yFX87zvaoSvya+nl+g0k67ML8qY8IKArtRYf
-	 oTggfLsMjulvFw6O3vIgWpcNh/3529x8R2qu1DREu6q4YBCdtiojA4ZXb7VnTqjgCJ
-	 22zaJje6ni44syQrIIDchCF0G2haLhGwSb8qNlxIIWPrQNXWQckTHD+Lf7tY6cNBxz
-	 hEfQnBt/tUIT3ol05Xbep0J14QjNuckIEbrj+UNPC20RwC6K26jONZQ9QaQ4OrIO2d
-	 JyKcPWIb3RheLkbrSXvTQsc+41Bw50ijeAjmbfdWIvbUO6Opp287jkirknXzym+5b5
-	 ZzDW34lI2YXeg==
-Message-ID: <sashiko-outbox-273041@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v10 5/6] selftests/bpf: add xdp_shrink_frags
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Slawomir Stepien" <sst@poczta.fm>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261215125616.908046-6-sst@poczta.fm>
-References: <20261215125616.908046-1-sst@poczta.fm>
- <20261215125616.908046-6-sst@poczta.fm>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G1jtlX3a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15981F01569;
+	Wed, 16 Dec 2026 13:03:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797426218;
+	bh=+6qfWEw5csUCcemjbzCuKv4a5evDFWUAvgzFBUQ0yxY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G1jtlX3aBreGOGBSCKh4+dmkq09obBrihxDvKmxgVZ2S3AIHRGnzHDweENSmGGGJS
+	 uV7UASc4uaOUKgldyMGro98NKVbMl5xqIm7n0MnFfpL7st73xlLa9vL7LN3UTiKvg3
+	 UbD0rLg6WWrKkNAIiyzbZ6M8eFZJgMbjbfrVjzJk=
+Date: Wed, 16 Dec 2026 13:50:55 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Wijnand Modderman-Lenstra <maze@maze.io>
+Cc: stable@vger.kernel.org, bpf@vger.kernel.org,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>
+Subject: Re: 6.1.y: ld_abs subprog exit backtracking fix (CVE-2026-98085)
+ missing
+Message-ID: <2026121643-uproot-bloomers-0124@gregkh>
+References: <c38806ca-f061-4315-955c-b42e101105e5@maze.io>
+ <2026121549-eclair-swear-0013@gregkh>
+ <3cb42c1d-b03d-4ee9-a7ad-d57fa97e8fc3@maze.io>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,197 +58,99 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 12:56:59 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <3cb42c1d-b03d-4ee9-a7ad-d57fa97e8fc3@maze.io>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] selftests/bpf: run_subtest() falsely passes if TAINT_BAD_PAGE
-  is set
-- [Low] selftests/bpf: bad_page_tainted() ignores
-  /proc/sys/kernel/tainted errors
-- [Low] selftests/bpf: silent test__skip() and open-coded netns in
-  xdp_shrink_frags
-- [Low] selftests/bpf: ordering race between shrink_ran and frags_shrunk
-- [Low] selftests/bpf: veth_cleanup() skips synchronous bpf_xdp_detach()
-- [Low] selftests/bpf: unconditional 6s ping stall in
-  serial_test_xdp_shrink_frags()
---
+On Wed, Dec 16, 2026 at 12:40:30PM +0100, Wijnand Modderman-Lenstra wrote:
+> 
+> On 15/12/2026 18:06, Greg KH wrote:
+> > On Tue, Dec 15, 2026 at 05:49:39PM +0100, Wijnand Modderman-Lenstra wrote:
+> > > Hi,
+> > > 
+> > > 6.1.y has carried commit ee861486e377 ("bpf: Fix ld_{abs,ind} failure
+> > > path analysis in subprogs") since 6.1.183, as de1055e7f9e6. It does
+> > > not have the follow-up 387b1baefbb7 ("bpf: backtrack_insn(): Handle
+> > > ld_{abs,ind} subprog exit edge", CVE-2026-98085), which went to 6.6.160,
+> > > 6.12.114, 6.18.57 and 7.2.7. I assume it was left out because it does
+> > > not apply: 6.1 has no backtrack.c, no bt_subprog_enter() and no
+> > > per-frame backtracking masks.
+> > That is correct, so what exactly is the problem?  Please send a fix for
+> > what you feel is needed.
+> 
+> The 6.1.183 backport de1055e7f9e6 taught check_ld_abs() to model the
+> ld_abs/ld_ind subprog exit as an implicit return, but backtrack_insn() was
+> never taught to stop there, so when a register other than r0 is tracked, the
+> walk crosses that edge still in the caller frame and reads the callee’s
+> insns as the caller’s, so the caller’s register is never marked precise and
+> differing states can be pruned (the unsound-pruning half of CVE-2026-98085;
+> 6.1 can’t hit the oops, having no frame index to underflow).
+> 
+> Upstream’s 387b1baefbb7 switches frames, which 6.1’s backtracker can’t do,
+> so the patch below falls back to mark_all_scalars_precise() for any
+> ld_abs/ld_ind that can reach the implicit exit. Built and tested on 6.1.195
+> (x86-64).
+> 
+> Cheers,
+> 
+> ~maze
+> 
+> |
+> bpf: backtrack_insn(): fall back for ld_{abs,ind} subprog exit edge [6.1
+> only]
+> Since the 6.1.183 backport de1055e7f9e6, check_ld_abs() models the hidden
+> "r0 = 0; exit" of an ld_abs/ld_ind in a subprogram as an implicit return
+> to the caller, but backtrack_insn() never learned about that edge. For
+> ld_abs/ld_ind it returns -ENOTSUPP only when r0 is in the mask; otherwise
+> it returns 0 and keeps walking, so it crosses the implicit exit still in
+> the caller frame and reads the callee's instructions as the caller's. A
+> callee write to the tracked register is taken as the caller's definition,
+> backtracking stops early, and the caller's register is never marked
+> precise, so states that differ in it can be pruned. That is the
+> unsound-pruning half of CVE-2026-98085. 6.1 cannot hit the
+> __mark_chain_precision oops that upstream 387b1baefbb7 fixes, because it
+> has no frame index to underflow.
+> 6.1 has no bt_subprog_enter() to switch to, so fall back to the existing
+> mark_all_scalars_precise() path whenever backtracking crosses an
+> ld_abs/ld_ind that can reach the implicit exit, i.e. one in a subprogram.
+> subprog_info[1].start is the first instruction past the main program (and
+> the end sentinel when there are no subprograms), so the guard stays false
+> for the main program and for straight-line programs.
+> Reaching precision tracking needs CAP_BPF.
+> Tested on 6.1.195 (x86-64). With the v7.3
+> verifier_subprog_precision selftest ld_abs_backtrack_both_paths (callee
+> "r7 = r1" changed to "r7 = 0" so the mask empties on the callee
+> instruction), backtracking the implicit-exit path used to walk into the
+> callee and clear the caller's r7; it now stops at the ld_abs and falls
+> back, and the program still loads. On the v7.3 verifier selftest corpus,
+> the 1515 cases that completed on both patched 6.1.195 and stock 6.1.194
+> gave identical results: same verdict, load outcome and errno in every
+> case.
+> Fixes: de1055e7f9e6 ("bpf: Fix ld_{abs,ind} failure path analysis in
+> subprogs")
+> Signed-off-by: Wijnand Modderman-Lenstra <maze@maze.io>
+> ---
+> kernel/bpf/verifier.c | 9 +++++++++
+> 1 file changed, 9 insertions(+)
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
+> @@ -2720,6 +2720,15 @@
+> */
+> }
+> } else if (class == BPF_LD) {
+> + /* An ld_abs/ld_ind in a subprogram has an implicit subprog-exit
+> + * edge (see check_ld_abs()) that this frame-less backtracker
+> + * cannot follow into the caller, so fall back to marking all
+> + * scalars precise. subprog_info[1].start is the first insn
+> + * after the main program, so the main program is unchanged.
+> + */
+> + if ((mode == BPF_ABS || mode == BPF_IND) &&
+> + idx >= env->subprog_info[1].start)
+> + return -ENOTSUPP;
+> if (!(*reg_mask & dreg))
+> return 0;
+> *reg_mask &= ~dreg;|
+> 
 
-commit a891c25513b80d95f06bd6bf63da13c20a463325
-Author: Jiayuan Chen <jiayuan.chen@linux.dev>
-
-selftests/bpf: add xdp_shrink_frags
-
-This commit adds a serial BPF selftest exercising xdp.frags programs that
-shrink a frag away on tun, veth, and veth XDP_TX paths, checking that
-TAINT_BAD_PAGE is not set.
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c b/=
-tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c
-> new file mode 100644
-> index 0000000000000..252465bd9b465
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c
-
-[ ... ]
-
-> +static bool bad_page_tainted(void)
-> +{
-> +	unsigned long taint =3D 0;
-> +	FILE *f;
-> +
-> +	f =3D fopen("/proc/sys/kernel/tainted", "r");
-> +	if (!f)
-> +		return false;
-> +	if (fscanf(f, "%lu", &taint) !=3D 1)
-> +		taint =3D 0;
-> +	fclose(f);
-> +
-> +	return taint & (1UL << TAINT_BAD_PAGE_BIT);
-> +}
-
-[Severity: Low]
-If /proc/sys/kernel/tainted cannot be opened or parsed, shouldn't
-bad_page_tainted() report an error instead of returning false?
-
-Right now both fopen() and fscanf() failures map to false, so
-run_subtest() passes ASSERT_FALSE(bad_page_tainted(), "TAINT_BAD_PAGE")
-without ever checking kernel taint state.  Returning a negative error on
-open or parse failure (or asserting on fopen() and fscanf()) would prevent
-an unreadable taint sysctl from silently passing the test.
-
-[ ... ]
-
-> +static void run_subtest(void (*fn)(struct xdp_shrink_frags *skel),
-> +			struct xdp_shrink_frags *skel)
-> +{
-> +	bool tainted =3D bad_page_tainted();
-> +
-> +	skel->bss->shrink_ran =3D 0;
-> +	skel->bss->frags_shrunk =3D 0;
-> +
-> +	fn(skel);
-> +
-> +	if (tainted)
-> +		printf("cannot check TAINT_BAD_PAGE, it was set already\n");
-> +	else
-> +		ASSERT_FALSE(bad_page_tainted(), "TAINT_BAD_PAGE");
-> +}
-
-[Severity: Medium]
-When TAINT_BAD_PAGE is already set, does run_subtest() silently report the
-subtest as passing?
-
-Because neither test__skip() nor a failing assertion runs in the tainted
-branch, test_progs counts the subtest as successful (and hides stdout
-unless verbose mode is enabled).  In serial_test_xdp_shrink_frags(), tun
-runs right before veth, so on an unfixed kernel tun sets sticky
-TAINT_BAD_PAGE and causes veth to pass silently instead of failing as the
-commit message describes.  Calling test__skip() when tainted is already
-set would avoid masking failures.
-
-[ ... ]
-
-> +	if (getpagesize() !=3D PAGE_SIZE_4K) {
-> +		test__skip();
-> +		return;
-> +	}
-
-[Severity: Low]
-This silent test__skip() is duplicated across test_tun(), test_veth(), and
-test_veth_tx() without printing why the subtest was skipped (4K pages
-required).  Because the check sits inside fn(skel), run_subtest() also
-still runs its post-subtest taint check after the subtest already skipped;
-moving the check with a skip message into run_subtest() or
-serial_test_xdp_shrink_frags() would avoid both.
-
-Also, veth_setup() and veth_cleanup() open-code ip netns add/del with
-append_tid() instead of reusing netns_new()/netns_free() as test_tun()
-already does.
-
-[ ... ]
-
-> +static void veth_cleanup(const char *ns0, const char *ns1)
-> +{
-> +	/* Dropping the namespaces takes the veth pair and its XDP programs. */
-> +	SYS_NOFAIL("ip netns del %s", ns1);
-> +	SYS_NOFAIL("ip netns del %s", ns0);
-> +}
-
-[Severity: Low]
-Can in-flight packets on the old veth pair still run xdp_shrink() during
-the next subtest because veth_cleanup() skips bpf_xdp_detach()?
-
-Deleting a named netns only unlinks the bind mount; __put_net() queues
-cleanup_net asynchronously onto netns_wq rather than synchronously
-draining veth NAPI.  Since test_veth() sends three pings and
-wait_for_prog() returns after the first one:
-
-CPU0 (userspace)                  CPU1 (veth_poll softirq)
-test_veth()
-  wait_for_prog() returns
-  veth_cleanup()
-    ip netns del ...
-run_subtest(test_veth_tx)
-  skel->bss->shrink_ran =3D 0
-  skel->bss->frags_shrunk =3D 0
-                                  xdp_shrink()
-                                    shrink_ran++  <-- pollutes next subtest
-
-Detaching the XDP programs with bpf_xdp_detach() before veth_cleanup(), as
-test_tun() already does, runs veth_napi_del_range() which synchronously
-waits for napi_disable() and synchronize_net().
-
-[ ... ]
-
-> +	SYS_NOFAIL("ip netns exec %s ping -q -s 5000 -c 3 -W 1 %s",
-> +		   ns1, VETH_LOCAL_IP);
-
-[Severity: Low]
-Does this ping in test_veth() and test_veth_tx() add ~6 seconds of idle
-wait to every passing run of the serial test phase?
-
-Neither subtest can ever receive an ICMP echo reply: in test_veth(),
-xdp_shrink() truncates the packet without updating iph->tot_len so
-ip_rcv_core() drops it, and in test_veth_tx(), xdp_tx() bounces every
-request back.  Each ping therefore waits out three 1-second intervals plus
-the final timeout, and because serial_test_xdp_shrink_frags() runs
-sequentially after parallel workers finish, the full ~6 seconds adds
-directly to test_progs wall-clock time.  Sending a 5000-byte UDP datagram
-with socket()/sendto() (or using a single probe) would avoid the stall.
-
-> diff --git a/tools/testing/selftests/bpf/progs/xdp_shrink_frags.c b/tools=
-/testing/selftests/bpf/progs/xdp_shrink_frags.c
-> new file mode 100644
-> index 0000000000000..36d2f2d3c8dd1
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/progs/xdp_shrink_frags.c
-
-[ ... ]
-
-> +	__sync_fetch_and_add(&shrink_ran, 1);
-> +	if (had_frags)
-> +		__sync_fetch_and_add(&frags_shrunk, 1);
-
-[Severity: Low]
-Can test_veth() and test_veth_tx() spuriously fail ASSERT_GT on
-frags_shrunk because shrink_ran is incremented before frags_shrunk?
-
-On veth, xdp_shrink() runs asynchronously in veth_poll() softirq context
-while wait_for_prog() polls skel->bss->shrink_ran with a plain load:
-
-CPU0 (userspace)                  CPU1 (veth_poll softirq)
-                                  xdp_shrink()
-                                    shrink_ran++
-wait_for_prog() sees shrink_ran
-ASSERT_GT(frags_shrunk, 0)        <-- reads 0, spurious failure
-                                    frags_shrunk++
-
-Incrementing frags_shrunk before shrink_ran and reading
-skel->bss->shrink_ran with __atomic_load_n(..., __ATOMIC_ACQUIRE) in
-wait_for_prog() would close both the store-order window and load
-reordering on weakly-ordered architectures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215125616.9080=
-46-1-sst@poczta.fm?part=3D5
+This obviously can not be applied :(
