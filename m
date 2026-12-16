@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421329;
-	b=bVapsd+PyrDGtOiwz9FO/NmXWjYH8Qn1Gij8iHcmQ6s61ATIEsvvJKf7m31wevFPXV45
-	 xdCUpstNZHrA1XTSrwrQZi31Vnpb2GvnWbiYJ9jSgyZ1yHQAvvyZelyOqyaksk/lFgJin
-	 pQTjMw6pfP34pQsCFz+ESxziuIqGknht5ryb0lFatCZV/edl9nPh0VYtxNw1K8WiWPwOF
-	 eRY8iN6IjvgjVGktczdnDxKUJ6+mgR/ru3xr4Bzdi8/6FuHhFbZjOusMWgK7vhVQhF6lv
-	 25Tgmprm22j+jIynctRIu2AI6gQPGAjI69V5QYQ9pvaiKCZuJ1UWgt78g94+GDgGPFQ==
+	t=1797421339;
+	b=wrRYqtxjcBooT614WWspbPo62ZLGR8WDMR3HV9rPMtGoeobv88tmyQKJ7ecf1U1v7I2j
+	 v++2H9W+CyCNfW4G7vzukD7svuT0GwaUHkGH5sSXj2l5DIqfkLd1E8TANd4YXrx7kv/H4
+	 D8PlS7wiUm3pIsnVqWK7o5eN44wc3xhmz+QiJT0fV5A3W1cKpjLQ9ZLfmlZkrXtkIEYdV
+	 L12j+P+S/rV+Q5YXs+PKzo1z6M3CMUpd5O2Z3ijcYdThej1HlfH8ZsYcv132Z0aKqR7XX
+	 wMo3llmJDv8vzFPmRjO8l9qRI2ZeuN76hC5b9Phwrpx5j5E7pa3a3ZIGOJHe4DXbVoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421339;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zdvSMBUIsFa2rH8qGv5F+/NwZYJm1wqsounifk0ewW4=;
-	b=k9gOkGPNHQb0LqG5KQ7mYO/Ys9532M8mpV0YmWehFcnZCRJ5xdodIK0MWthtCUtgXalc
-	 xiU7pd3ozOLI2i8JhTaFeWR/iGQNMyBGVPl/cShyjIxEgxGDcG3vECmHJBNRvGYLo/hvH
-	 yt5Qa7A0FAtJ6qAxuaiuB+LDoIZT/npJf9a5EHkVQFedbXlnZi64N/KN+YOUzkE1Xsjdh
-	 CzQA+BvGDkOhR+NNhjmPZf3yvBUI+u4NilN0VeP4meajrSNgqfoo9e9QPXYrOCQtKzCd1
-	 oaEptWfUU1f0GSMmLLrRnP4z1pfLl3EdxuvbjasSvRNPU7gvy9Hoqz5l40uh8jVpTRQ==
+	bh=rdrclNnj9LserFYBI2fI1S4dGad0II7w2VyfTq4Pop8=;
+	b=nNC09nS0DXql5DhpgQE+XjRxYG6iIePEYxdTFCRBLdmc1nx2jXqQKlgmFfG79jrl7/v1
+	 +vi4kBig9eyTSBErLcigbB/339fR/rHXkZ0Rk3cZFyhwRxOq94olxRfsy+L+wImEJo9QG
+	 JnY1R75iNoJlZdOj8WgzzOadWLUSgQuRaQrWdycuWu6KZvyLZffK5v0d2epWBdTEN2q4k
+	 Zzc0M7QDbGcPqjY7awKF3s+SHACJ+7vLmQz3ku1P3dQeM1HgnyEaElrSeS+QNPVURNPuC
+	 RUOL9pob/gMxS9OMrJAYsg0T8Dxjukl66S4mAlgx9sYECezQm51AY4dvvc1KBKcfUfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axjC+j21;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KN+nggeK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F1B606A320;
-	Wed, 16 Dec 2026 11:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FD4606A320;
+	Wed, 16 Dec 2026 11:42:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axjC+j21
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50B521F00936;
-	Wed, 16 Dec 2026 11:42:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KN+nggeK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED9D1F00936;
+	Wed, 16 Dec 2026 11:42:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421329;
-	bh=zdvSMBUIsFa2rH8qGv5F+/NwZYJm1wqsounifk0ewW4=;
+	s=k20260515; t=1797421339;
+	bh=rdrclNnj9LserFYBI2fI1S4dGad0II7w2VyfTq4Pop8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=axjC+j213oBu/mPsfczfSk148LfwyDwdjmHfNSrgA+xOOJGr/oBiNogOvJZlp1btU
-	 ZoCpi43SavhBDDgzXJOSGxMrV13lcXnlChZSzs7yBClFnfjp1yhMPJaFTWTeIpdjZl
-	 4qMSyigWxNWpxE1lUDa509IqBhd3iu2X4xpcxvWBceNkPHb62AkhtHqrRFsz8db24u
-	 N9mPNeXdGn5AUIvgYHbwN4GboqSusWiI+DLT5gxUhAujeduZ4/k3dqn//Kdg4059ZK
-	 PGmGzo33uy95zfz119SzOQ+C96Jkwdi13nLckILqGDZbiF+5VUhhKetJlShHggxofF
-	 b3DkIeAr7glPA==
+	b=KN+nggeKS/dYNpauHU4pvfxrUg9p5guoQQDYRKv3uXr8SkoxlU9mgMyCOsLZir4Bk
+	 2dIvGqgkv2MNTXTcnbwys2jU0S9mwTX4/s3zm0L1HdVHSYUo63zZMPjOGUfbXwAiM8
+	 1uSePCJMTleg/XoJlPADJOl1QNAeu2vzgpShx4143z0EfJzGcEhognTjjT97BnwwDE
+	 h0gjeR+O1OnVjFr48Yrm76BP0UdUFT81D0QaqOLVIXFkldoj4qW5lqeqee5e/6f1HX
+	 Pl/ZBr94lX1oZTyngNTszVq5wVvEO4PEqhVfwX3qlWtKsotjKy83B+u4+NqflllaZ0
+	 F/ZCoBVugPPbw==
 From: Jiri Olsa <jolsa@kernel.org>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
 	Andrii Nakryiko <andrii@kernel.org>
 Cc: stable@vger.kernel.org,
+	Alan Maguire <alan.maguire@oracle.com>,
 	Alan Maguire <almagui@kernel.org>,
 	bpf@vger.kernel.org,
 	Martin KaFai Lau <martin.lau@linux.dev>,
@@ -51,9 +52,9 @@ Cc: stable@vger.kernel.org,
 	Song Liu <song@kernel.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Quentin Monnet <qmo@kernel.org>
-Subject: [PATCHv2 bpf-next 1/6] bpf: Allow section name for BTF_KIND_LOC_PARAM address
-Date: Wed, 16 Dec 2026 12:41:48 +0100
-Message-ID: <20261216114153.1076562-2-jolsa@kernel.org>
+Subject: [PATCHv2 bpf-next 2/6] bpf: Allow dereference of BTF_KIND_LOC_PARAM address
+Date: Wed, 16 Dec 2026 12:41:49 +0100
+Message-ID: <20261216114153.1076562-3-jolsa@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216114153.1076562-1-jolsa@kernel.org>
 References: <20261216114153.1076562-1-jolsa@kernel.org>
@@ -68,120 +69,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST location describes an
-address as an offset relative to the base address of the kernel or
-module image.
+The BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST location describes
+a parameter whose value is an address. Many inlined calls instead
+take the value of a global or static variable, so the parameter
+has to be read from the memory at the variable's address.
 
-That works for vmlinux, but a kernel module is a relocatable object
-whose sections are loaded separately, so there's no image base the
-offset could be added to.
+Allow the BTF_LOC_PARAM_DEREF flag for the address location to
+describe that, so pahole can emit such parameters instead of leaving
+them without a location.
 
-Allow such a type to have a name, which is the name of the ELF section
-the offset is relative to:
+As with the register dereference, the size is the size of the value
+stored at the address, so it does not determine the number of value
+words. The address is stored in one or two words regardless of size.
 
-  [19] LOC_PARAM '.data' size=8 flags=0x6 vlen=2 values='address 0x40'
+The section name is allowed for the dereferenced address as well.
 
-A type without a name keeps the current meaning, so there's no change
-for vmlinux. A name is still rejected for all the other locations.
+The 7.4 kernel rejects the dereferenced address as invalid, so BTF
+generated by newer pahole that emits it fails to load there. Allow it
+in 7.4 as well, so it stays compatible with such BTF.
 
-The name is already handled as a string by btf_field_iter, so both
-dedup and the relocation of the module BTF work with it.
-
-The BTF_KIND_LOC_PARAM type was added in 7.4, which rejects the name
-as invalid, so BTF with section-relative addresses generated by newer
-pahole fails to load there. Allow the name in 7.4 as well, so it stays
-compatible with such BTF.
-
-Fixes: 33c5a3278bdb ("btf: Extend UAPI to support BTF location (inline site) info")
+Fixes: a3df11403e8c ("bpf: Verify BTF_KIND_LOC_PARAM vlen, flags")
 Cc: stable@vger.kernel.org
+Suggested-by: Alan Maguire <alan.maguire@oracle.com>
 Acked-by: Alan Maguire <almagui@kernel.org>
 Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 ---
- Documentation/bpf/btf.rst      | 11 +++++++++--
- include/uapi/linux/btf.h       |  6 +++++-
- kernel/bpf/btf.c               |  8 +++++++-
- tools/include/uapi/linux/btf.h |  6 +++++-
- 4 files changed, 26 insertions(+), 5 deletions(-)
+ Documentation/bpf/btf.rst      | 5 +++++
+ include/uapi/linux/btf.h       | 4 ++++
+ kernel/bpf/btf.c               | 8 ++++++++
+ tools/include/uapi/linux/btf.h | 4 ++++
+ 4 files changed, 21 insertions(+)
 
 diff --git a/Documentation/bpf/btf.rst b/Documentation/bpf/btf.rst
-index 94a81a9e99be..c3b8edfc9a8d 100644
+index c3b8edfc9a8d..43857f525e00 100644
 --- a/Documentation/bpf/btf.rst
 +++ b/Documentation/bpf/btf.rst
-@@ -571,7 +571,8 @@ that value will be sign extended into 8 bytes.
- ~~~~~~~~~~~~~~~~~~~~~~~~~~
- 
- ``struct btf_type`` encoding requirement:
--  * ``name_off``: 0
-+  * ``name_off``: 0 or, for ``BTF_LOC_PARAM_ADDR``, offset to a valid ELF
-+    section name
-   * ``info.kind_flag``: 0
-   * ``info.kind``: BTF_KIND_LOC_PARAM
-   * ``info.vlen``: number of 32-bit location value words
-@@ -590,7 +591,13 @@ The ``flags`` field describes how to interpret ``values``:
-   * ``BTF_LOC_PARAM_CONST`` describes a constant; the value is stored in
-     low-word, high-word order when it requires 64 bits.
-   * ``BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST`` describes an address offset
--    relative to the runtime base address of the kernel or module image.
-+    relative to the runtime base address of the kernel image. When the type
-+    has a name, the offset is relative to the runtime base address of the ELF
-+    section with that name instead. This is used for relocatable objects like
-+    kernel modules, whose sections are loaded separately, so there is no base
-+    address of the whole object. For example, a ``BTF_KIND_LOC_PARAM`` named
-+    ``.data`` with value ``0x40`` is the address ``0x40`` bytes from the start
-+    of the loaded ``.data`` section.
+@@ -598,6 +598,11 @@ The ``flags`` field describes how to interpret ``values``:
+     address of the whole object. For example, a ``BTF_KIND_LOC_PARAM`` named
+     ``.data`` with value ``0x40`` is the address ``0x40`` bytes from the start
+     of the loaded ``.data`` section.
++  * ``BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_DEREF``
++    dereferences the address described above; the parameter is the value
++    stored at that address, for example the value of a global variable. In
++    this case ``size`` is the size of that value and the address is stored in
++    one or two value words.
    * ``BTF_LOC_PARAM_REG`` with one word describes a register number; with two
      words it describes a multi-register parameter.
    * ``BTF_LOC_PARAM_REG | BTF_LOC_PARAM_OFFSET`` describes an address held in
 diff --git a/include/uapi/linux/btf.h b/include/uapi/linux/btf.h
-index 11d65871d163..54399b43466e 100644
+index 54399b43466e..2fba9a3b35a3 100644
 --- a/include/uapi/linux/btf.h
 +++ b/include/uapi/linux/btf.h
-@@ -232,7 +232,11 @@ struct btf_loc_param {
-  *   of size, vlen and _SIGNED flag determines it. If the value requires
-  *   64 bits it is stored in {lo,hi} order.
-  * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST is an address that should be
-- *   normalized with respect to kernel/module base address.
-+ *   normalized with respect to kernel base address. If the type has a name,
-+ *   it is the name of ELF section and the address should be normalized with
-+ *   respect to the runtime base address of that section instead. That's the
-+ *   case for relocatable objects like kernel modules, where sections are
-+ *   loaded separately and there's no base address for the whole object.
+@@ -237,6 +237,10 @@ struct btf_loc_param {
+  *   respect to the runtime base address of that section instead. That's the
+  *   case for relocatable objects like kernel modules, where sections are
+  *   loaded separately and there's no base address for the whole object.
++ * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST|BTF_LOC_PARAM_DEREF dereferences
++ *   the address above, the parameter is the value stored at that address.
++ *   The size describes the represented parameter, while the address has
++ *   the width of the value words.
   * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
   *   with vlen 2 it is a multi-register parameter.  Register numbers are
   *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
 diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index 3597ba1b5594..4a4ee0296084 100644
+index 4a4ee0296084..5cf222a7d485 100644
 --- a/kernel/bpf/btf.c
 +++ b/kernel/bpf/btf.c
-@@ -4837,7 +4837,13 @@ static s32 btf_loc_param_check_meta(struct btf_verifier_env *env,
- 		return -EINVAL;
- 	}
- 
--	if (t->name_off) {
-+	/*
-+	 * Only an address can have a name, it's the section the address
-+	 * is relative to.
-+	 */
-+	if (t->name_off &&
-+	    (!(p->flags & BTF_LOC_PARAM_ADDR) ||
-+	     !btf_name_valid(env, t->name_off))) {
- 		btf_verifier_log_type(env, t, "Invalid name");
- 		return -EINVAL;
- 	}
+@@ -4874,6 +4874,14 @@ static s32 btf_loc_param_check_meta(struct btf_verifier_env *env,
+ 		if (vlen != (size > sizeof(__u32) ? 2 : 1))
+ 			goto invalid_vlen;
+ 		break;
++	case BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_DEREF:
++		/*
++		 * The size is the size of the value stored at the address,
++		 * so it does not determine the vlen of the address.
++		 */
++		if (vlen > 2)
++			goto invalid_vlen;
++		break;
+ 	case BTF_LOC_PARAM_REG:
+ 		/* Reg or reg/reg pair */
+ 		if (vlen > 2)
 diff --git a/tools/include/uapi/linux/btf.h b/tools/include/uapi/linux/btf.h
-index 11d65871d163..54399b43466e 100644
+index 54399b43466e..2fba9a3b35a3 100644
 --- a/tools/include/uapi/linux/btf.h
 +++ b/tools/include/uapi/linux/btf.h
-@@ -232,7 +232,11 @@ struct btf_loc_param {
-  *   of size, vlen and _SIGNED flag determines it. If the value requires
-  *   64 bits it is stored in {lo,hi} order.
-  * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST is an address that should be
-- *   normalized with respect to kernel/module base address.
-+ *   normalized with respect to kernel base address. If the type has a name,
-+ *   it is the name of ELF section and the address should be normalized with
-+ *   respect to the runtime base address of that section instead. That's the
-+ *   case for relocatable objects like kernel modules, where sections are
-+ *   loaded separately and there's no base address for the whole object.
+@@ -237,6 +237,10 @@ struct btf_loc_param {
+  *   respect to the runtime base address of that section instead. That's the
+  *   case for relocatable objects like kernel modules, where sections are
+  *   loaded separately and there's no base address for the whole object.
++ * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST|BTF_LOC_PARAM_DEREF dereferences
++ *   the address above, the parameter is the value stored at that address.
++ *   The size describes the represented parameter, while the address has
++ *   the width of the value words.
   * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
   *   with vlen 2 it is a multi-register parameter.  Register numbers are
   *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
