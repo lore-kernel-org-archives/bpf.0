@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382590;
-	b=h1oRAFiwsTG+0uLCpih7qCdRNaeRQcyIGATAYijPXwC40sJOoVR548k5EGP0Tyd77Mq3
-	 KiiIUSIljMyvmaM9KnB7zyQBNtNEl23E3G/uOT/GfTU6hmnDn8WLca9+weo9NNkH9x3pV
-	 3fksiXCWV42jij9V2IF8bWsNzJySxKTIg9ldOJYxurkyocll/f43PDs0NsrPspoAoC/fe
-	 1KgixztZbpoOAXuybEJx4x1no15jpDQTmYs/DlSuULrX092Ikg1KU/SxmMeKkhm6q0g4f
-	 uinO2eNVIYfyVMtjZ0hH1MtHr5RDnfk3SLd0d+s5ipuwDywlN/CHiY/J27+0E8Ex07g==
+	t=1797383010;
+	b=LFSvjAJd1VeVgLmIDq68/YcU9VzNGkCGQcuOHeXVTCaQVTQbA3gq8GiyKR1uHMIBpqdg
+	 hYzEBHc44XPAnmsMOREeFVNOvxuQMcBS5nPHhdv6aT/KC5RwWhIoCmY3HI9jsJmYlI4bZ
+	 Ydb8/HYQdA6ZV1X4ao8bJSh90tmD3WRym3dLGtGGTviWRY1CzhJBnu0ZUO/SJENh5yGdn
+	 TLZeCzxX5B47CfcNPEJ3/eYnJmedMMKr6jpz42itBS0CbytcxyTocr9CjB70o87TcE2qN
+	 K2HmwnRK7aNM7NJUsT8BFGslpuivIkuu6BlFYExbtFJaQ8Di8DTf7zDSZ1uahktH4tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382590;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=eWjAIEQ+7y3HBwLX58qCmqFpQe7z4bwITCU91orIrwY=;
-	b=U+B61MrjTnLqC/UQkIs9nwo9el7ItE2G0VXHOH1WxKqwnIApeThCqy5d7UoboGz1MySb
-	 HXK6nNXfK8Dsjcipx+z7ffXSmbTzZ11pYCxSABw6mX+cvpDSRnBAwJCmmrh+U0M5xP0il
-	 NC0x2RNSSBAnpK410DEoD85iDlbRRRR8ck9uNhW/tcrKYyT4iBH1y437hDejL+YAUl2/a
-	 rASdiH6QtqXSloPSWvariE9QYquJbxdgbd0Iku1y+I2sBaduyGBliXTgPrs/Jtojt8XED
-	 kHTtPmYVPUvczcE/e4h5Vv8RFrVwbdVCbiz+W/dy1wK23IcHouIU75DxBXiEbF/DcJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383010;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Zc71bfDkLCqoyqyRN2UeOxzssCtmAsxvHkNh9tnfTNo=;
+	b=GD+EroWSWS9+HbK141K8v/Q94Y5zpViQ+whHi+JiDhkEd3UfH51hywsXL+jTMxpD3Ok8
+	 ob3HSIgg4k+1zMsdLz7uWm25YvbLMUkJAOPODY68fwm7YZQTfDdUUDrVrxRmUkVZRhJx9
+	 /lXuzEXXgASHd4Sz4LHO3J8h6SdyW2lBsJmZhdElk7e92gbsQyJa/zaBWInwMTNyjJsQA
+	 OJowjzbX5dncXLev48jhXxs02OqmDNwd7lOLtuxm2EyQzDGe82DzYquOLPnbfHJ3Y1Kvi
+	 DULwXip5eLhR73YnHqRSOTpTYi0oU9jxcGIraFrX7f6oLDedFjmlseFjiYGIwEAmDIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAPFyF2d;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL6Ucy90;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DB8606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 00:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32DB8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1BEE606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 01:03:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAPFyF2d
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1841748c88.1
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:56:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797382589; x=1797987389; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eWjAIEQ+7y3HBwLX58qCmqFpQe7z4bwITCU91orIrwY=;
-        b=lAPFyF2dwWFFkEN3GNTiIhc0kE4rj6jWsnwO+G41YIvZyt8qb9zxHMCz2kAe0d5tkD
-         BHwOhEpxBB5ztWDJU6Hu6eWepelNkbFw4yQ8dpxWylOq4oC9FeTIlq6e+ONqApYK+2wd
-         rqHNZ+8kOK4xhqeqQVoN5/lTdiMenblHV4pgmDLsvW83nPFyklYxxCSsQLhhD40Jt3Hn
-         NStcA3GJhLz/WXFJ6tiOtqqyYLn3EjJju1lHLv4nJ6sTy8Z5h+9nAX826ZyoJqd3nADO
-         gZfDCqEAHvXGoyA4VFjv/k5p+Sp38w+I1jXpVjHY+Y5dhmVmOnApUn5ZKdZasxMpo9KX
-         12bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797382589; x=1797987389;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eWjAIEQ+7y3HBwLX58qCmqFpQe7z4bwITCU91orIrwY=;
-        b=Wf2wAlqNaR3zzsdfayezAoZ10rzLrNEDvwZt1OQg5o4GJ1qA3TsanXlObivdiE/5cP
-         urcEPgfsDcyZxclNM5Bo9FT1lPFxnmSMJ8EUxc2l26l7iI7b7MAwn6scIK8pF6h60NTy
-         NIbrB95XK1MHdomvp9/z508cAiLrZm8toQmfVaUC58tmpswkM0aNBxhjyt1uDOnz9XNH
-         kkpsOED40/27A5eGXyUhPkNjhWpmljUU6eWvS+pYnnRx5siBCL2eEYDThm0JMWCZIYb7
-         PJLuu7m3Zk24wfsUdS3UpQRCFS6YbHL20qjO4eIbYzpklciFzL/4QH0En4DiKuJmE/da
-         JyZg==
-X-Gm-Message-State: AB4q+uFanAI4KFZ/uexK4y92dS3lMVdDuyRtLCfKlKpnxgiBNKtice+f
-	2Hx74QzMNPGoEeYux5mgcdi5NOb3em3mN58OfvDtB6DXvQeDO0It4AOKrAO4W9DqrZA=
-X-Gm-Gg: AZFdTZdl2fOX/+zWvCVF7MASsYwXUtM/7NdrB9NMt5bbGwy2JgMHG6CJl53Ukxgt5Qp
-	VguoRfqmPezJBVVkryc/+GlN6l1hLAe+aHr7VrXMZqKl5efgBCClopUVVQM4mNMgpY0z+iuHHJ2
-	Gem1/8uClkpTpXo8+WRxK4UkRYwLOV3rL7dFJCAgcR4d/ExZRY6BHYd4fsM3Q8w74dHFC2NfdaP
-	HlqIkC0fUOh3UjdoWh9RU2yD2dHovmF4Sl6Ib42olvlth9/WCih/JZKokE8eTlIxjhd9MEyLtKm
-	rdYNhAwc0N9x5dCZ2p9psUkbdeY46x7xm9cwr1s9/DFozsHiutHjCW6lIgE762iJqGcMGRvQKQO
-	JTUK1lgwF10aEJvGHbQSXuOOGjblMRCdbbZTkRUqb41nnwmczg8eygmE9V5vVfaQgh1gyirSnM0
-	qEKI8sdQGDRQ5rezvRair5WBwBVwKdGDMEs+sxFKcBFqjivKUC45uR9Kg5glSJYTWeSmn+TKVhf
-	j+u3DL8kdKg0I1GPBLm2vbA6CMn92hU7OZXUcPTsEAZQyZad7n9S9PnMchSHaFnLndRLJyfTNnm
-	Nf2T+Zqh3RfHGPD6pfI52BwxAii2lOwCTI+mo5VZtKIbXIdJ4Qq2RiFJP1qggUkk8lREj/ONcM3
-	IpHHKyDyUdpZQmBZ19KTBp38ZE98XmWw=
-X-Received: by 2002:a05:7023:d208:10b0:1a0:b8f5:872d with SMTP id a92af1059eb24-1b8e706b402mr560593c88.4.1797382588969;
-        Tue, 15 Dec 2026 16:56:28 -0800 (PST)
-Received: from ezingerman-fedora-PF4V722J.thefacebook.com ([2620:10d:c090:500::4:af50])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841f8cb3sm7160959c88.15.2026.12.15.16.56.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:56:28 -0800 (PST)
-From: Eduard Zingerman <eddyz87@gmail.com>
-To: bpf@vger.kernel.org,
-	ast@kernel.org,
-	andrii@kernel.org
-Cc: daniel@iogearbox.net,
-	kernel-team@fb.com,
-	yonghong.song@linux.dev,
-	eddyz87@gmail.com,
-	memxor@gmail.com
-Subject: [PATCH bpf-next] selftests/bpf: increase timeout for timed_may_goto/nested
-Date: Tue, 15 Dec 2026 17:56:16 -0700
-Message-ID: <20261216005616.1503668-1-eddyz87@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL6Ucy90
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 997191F00936;
+	Wed, 16 Dec 2026 01:03:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797383010;
+	bh=Zc71bfDkLCqoyqyRN2UeOxzssCtmAsxvHkNh9tnfTNo=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=AL6Ucy90zItICBfFV6DkaJnIFobQXJ9nta16TspmkPS4cIocaNdDZHbnNm67+DMut
+	 sAGfkA6MxORseWS3sqDgPYKbWq4AYXAAHeixc7LmZcPPA+y0iaOtz+GXdaQL7LtbQ0
+	 ORLHh8iEapi5lZIfpgKz3UzIitzUj1l5ONu0zLSRsZvsl+KFeFbN5y/Rud+WyMjfJz
+	 Tciz7GoQxMWhBb3aPb/JTBL2VxKF/565pjoFFaJttWP4K59kV8vJ2kF3SifbyJojxx
+	 JqblwR4lvNxa/uSMQWqHgKBzyBfBs1pQ6T2j24muPm6d1cg2jrcHnxE52kM5h9bkef
+	 s7UAp5lbPygTA==
+Message-ID: <sashiko-outbox-271757@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next] selftests/bpf: increase timeout for
+ timed_may_goto/nested
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Eduard Zingerman" <eddyz87@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <20261216005616.1503668-1-eddyz87@gmail.com>
+References: <20261216005616.1503668-1-eddyz87@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -98,54 +59,54 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 01:03:30 +0000
 
-The test timed_may_goto/nested is flaky in BPF CI, e.g. see [1].
-The main loop of the prog under test:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/bpf: fragile 10s timeout and unthrottled redirect loop
+  in nests()
+--
 
-    ...
-    nested = 1;
-    while (can_loop) {
-            bpf_clone_redirect(skb, 1, 0);
-            if (bpf_ktime_get_ns() - t0 > 2 s)
-                    break;
-    }
-    return 10;
+commit 944d80f67d75b663d4b0c7b6c16de6267ca3c2d5
+Author: Eduard Zingerman <eddyz87@gmail.com>
 
-The test expectation is for can_loop to expire and cancel the program.
-The test fails on CI and local VM because execution takes the `break`
-path instead.
+selftests/bpf: increase timeout for timed_may_goto/nested
 
-may_goto reads the clock every 65535 trips, and the first read only
-records the start time, so the earliest the cancellation can come is
-after 2 * 65535 iterations. With a 2s timeout that means that
-bpf_clone_redirect() takes at most ~15us. Timing observed on a local
-VM is about 40-50us, leading to cancellation in 5-6s.
+This commit increases the bailout timeout in the timed_may_goto/nested
+selftest program nests() from 2 seconds to 10 seconds.
 
-This commit bumps the timeout to 10s.
+> diff --git a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c b/to=
+ols/testing/selftests/bpf/progs/timed_may_goto_user.c
+> index 709c3a12ea402..ba6496e4afd07 100644
+> --- a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
+> +++ b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
+> @@ -258,7 +258,7 @@ int nests(struct __sk_buff *skb)
+>  	while (can_loop) {
+>  		bpf_clone_redirect(skb, 1, 0);
+>  		/* give up, so that the test fails and doesn't lock up */
+> -		if (bpf_ktime_get_ns() - t0 > 2000 * 1000 * 1000)
+> +		if (bpf_ktime_get_ns() - t0 > 10000ULL * 1000 * 1000)
+>  			break;
+>  	}
+>  	return 10;
 
-[1] https://github.com/kernel-patches/bpf/actions/runs/49465120384/job/152281053074
+[Severity: Low]
+Will a 10-second timeout leave enough margin for timed_may_goto/nested on
+slower CI runners or debug kernels?
 
-Fixes: 97a85c11e9ec ("selftests/bpf: Test may_goto state across calls and clobbers of %r11")
+Because nests() calls bpf_clone_redirect() on every can_loop iteration,
+reaching the 2 * 65535 trips needed for may_goto to expire allows at most
+~76us per redirect before hitting the break path.  That leaves only ~1.5x
+headroom over a 40-50us VM, which lockdep or KASAN kernels can exceed.
 
-Signed-off-by: Eduard Zingerman <eddyz87@gmail.com>
----
- tools/testing/selftests/bpf/progs/timed_may_goto_user.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Each run also spins continuously under local_bh_disable() and
+rcu_read_lock_dont_migrate() in bpf_test_run() for 5-6+ seconds instead of
+the ~250ms budget documented in serial_test_timed_may_goto().
 
-diff --git a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-index 709c3a12ea40..ba6496e4afd0 100644
---- a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-+++ b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
-@@ -258,7 +258,7 @@ int nests(struct __sk_buff *skb)
- 	while (can_loop) {
- 		bpf_clone_redirect(skb, 1, 0);
- 		/* give up, so that the test fails and doesn't lock up */
--		if (bpf_ktime_get_ns() - t0 > 2000 * 1000 * 1000)
-+		if (bpf_ktime_get_ns() - t0 > 10000ULL * 1000 * 1000)
- 			break;
- 	}
- 	return 10;
--- 
-2.56.1
+Calling bpf_clone_redirect() periodically (for example, every N iterations)
+would still exercise nested invocations across may_goto slowpath checks
+while keeping runtime near 250ms and removing VM-speed sensitivity.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216005616.1503=
+668-1-eddyz87@gmail.com?part=3D1
