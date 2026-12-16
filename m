@@ -1,76 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385330;
-	b=W3FiBpKqyqXOUKl2La0IZP37La3wP+EYPaUUM4XD9CutjlcNFhZ5VX8U1gxmFZRTdbG4
-	 gFkMLLgm6uFzdpEsp1b+zEjn5kfh147oVIWSylXaUbAjpUkOoT6mOHG5c/S6r3XYaXQPD
-	 mbegz+v2dl9SqR/42wjQL513b2TXNevJtWC92WT/sCXJkjOvFU6X+ZMl1cdO6YMXPWVsO
-	 PfBSxwZflO7S65cn0cuoUoH8Hhu+wbgR1lTfYPqL+RLBXTlgM6cMroKG+0rSDgnMQ4xR0
-	 BZXremLPah9R7EDUjr1sElKySAutdfExnoHEG5tC5nCSuYMYV4FqWuvfIuyP9d1b08A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385330;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=PEu9Ff+bthd6wmFYG5y9t3IkrYtW3HY1tUr9T/BElNQ=;
-	b=GkiFnQCGqEE7vmLU28Jxr9b8H9njdk6BFsj2N1XlNR7HiTBKkj8zbuivnuapmpp8n8dW
-	 aInm3xJj+XmZCL0xY1O6UByZ0569lpFJJYE4id2gZ/xN/GWABEYibuZ+RTUCCuGAk9kXx
-	 lyGyk8HDHbLgbWI6K4XK3IBJfPs3A09fYRJD0110KA0PfWmuRlJpyfb66gumQ1Wt9JIhc
-	 G/F5/kqrZdePl8O9c0IhhBC1QFezkxdzG6WFQeCbShkhybwEwAOmjMndwA7CDe7nV9EI1
-	 a1mgqBhCqUU/ALKAHemWoOWysyZlZluFOTHUadHmHgWnQErD0OZj+wUQ2CAns0adcyw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797385332;
+	b=VTMe+lm9pf3J+i+6xSjKol+bI/eNttoLZgBogU2iP9Ga+PIQEQ8Tvv6mCHZEnrRmaNA2
+	 vbUfiYhgW4K+A2Nag583m4JGgrvy5i7d7pD7MP9cJXZLNJ1GHV/HAlSbodEG1WbMT6akB
+	 AP5nK6rfL0eHfUZqO0Rfz95Vcf7FdpuVK8TXDlNpS0sUJ/peoiqmapGW9lLMKn/8wdy5o
+	 6DA94U9Zszeqj04mCHcOZX0gQppwXDQf023i1ZFpkkM2eW4gpyqSSYWibnlCfET3Fi3Dj
+	 wp3HIDYvOhGiCwxSTs17heL4hlkLuA15gl44xkx8z0EqGMyrK9ZmOc6gXAN34RkHOWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385332;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YLcHq9sYkHZ2Q1IRv45rRtKRazgrMI48y9HPLMcpnbA=;
+	b=LcrN8jxPl25pX65AQbGpokgSAfrW3HlHLIgjwRbrv3vnILjuESBkCQhcTMy6qzff3ypA
+	 6Fmuq9t/j/q/aoFGBPhWtx6h/wKhu5UtZ4q7vLY2TsLSj7EjRC9qfpdv7woGiak/TNTYm
+	 bqCPqJaI66rXMDvjrYGj4jpsg5sfH5JsQ1QjEd5ZlcOjROopoEkH7wGcJlBek2hmI1mCB
+	 VU/MbzoNp4/3LYJYwIbvFq1mD5RPC/GRQmue0xV2jz7piRHYHb6ZrUA1RHA+sWe9HW7IO
+	 FoGVyLXJe2U9Up1p5oNFCrPsie47XYUzVw8mayQhCVkNC/d6nxoBK2gPVxytaZC2yvA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SnaWBPE4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6FE6606A688
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 01:42:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6FE6606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55eba406428so14477751cf.0
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 17:42:06 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC4D606A6A5
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 01:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC4D606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SnaWBPE4
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1879093c88.1
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 17:42:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797385328; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XnnV4oxRtUYiTnaDz5jg/f/OwOyWrk1beAYiUEQOSJXsw5tzBRkoEM7sLlaza29ecq
+         lwfsyHKMzWu0UXkrKaE+zoasFLK9JxL5D0Uoh4eeUcqsyrt5bEVBzMk4lJzD8habvs4p
+         iFc9zhxiGLBAPSICPrNgpOrOFPrrpwf5sF+gme597XGqFWwrPMrb1vLx8Yj8s/dj7Dh3
+         efbkTDtITrq6kzgawIFlOR5zCz+zmGWtkEJpMjQs/Z41D8l54bZq4GLulcTq/09rY1Dc
+         F25L1JO2ygFtzOpW7k+GtBiDp2meSNXufwZwO0xNx09+P+OcjLSlHcYjr0P/0IXlGy9b
+         5YNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YLcHq9sYkHZ2Q1IRv45rRtKRazgrMI48y9HPLMcpnbA=;
+        fh=3YoVC8JLBDdO59oYmmhZNkhYUEUlvPePUjJYSkZ00wc=;
+        b=RheXBfqsDZZTl20kjngX8Oe8TpQDTZKYDrsBzdFTA5ECchUFOX3/8Tc0omzdBPuTzf
+         5zte6qmksXnJY+13MgxYMU4mC06K4ib0pSDXPxbuAzWe8T2s/5CnJvYu4KjZmjYYkgrq
+         P3Mh7Hyf+cbAFeBUNfSbDTr6RfRnTBpzIthQ4SiDFxCbmM4YoGqRe4MXKQWfvD7R+p9k
+         y5t2DC0f/rjqUpSqG7mjZ/N6B0+kffGBXV8hRvcJf3+x+9FGitipsHbfY0w66F0cw1es
+         NRGxtmKrN6C9ls371bzE8Pe+bsuooBaMNDhED8pwLH3HlnpCADEWMky5Eq04NVfLNUFu
+         z5/A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797385328; x=1797990128; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YLcHq9sYkHZ2Q1IRv45rRtKRazgrMI48y9HPLMcpnbA=;
+        b=SnaWBPE4etOZVU94R3BE5owS6529nQC3GOMesZ3zuLXvZQiYfBtksRfmR5xFup0Le4
+         iMRkjz5riQc6af2k2EYqOMSPCiwGGHJFNvJHNvSJYyzoBx3eIQJ5UFJ6d+3JneYuWM53
+         5ritT667wbJ43yVW0aKLklZW0WKPZUVeF9dqg1+loS5dZ9Q0kTT3JKLNZvb1ubGS6tRG
+         b4rKk6GkEfSDoUnE/2bQzmGcGjO50R/jM9prbsENeIy+LQ9RfniL6cCOxraiddlizUKZ
+         0tzTDKaSYbOS78DR8hLhz+1N7S0Q+QFcf5TTm2JT2v063YT8FFWLsT8Fhz4ydH+tDPCP
+         +rUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797385326; x=1797990126;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797385328; x=1797990128;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PEu9Ff+bthd6wmFYG5y9t3IkrYtW3HY1tUr9T/BElNQ=;
-        b=IYLVqP1K3PoHOOzU86262VzPf/v7R5GpeL7CfNPxKlCTr3NlaqQJ8nIfd776U13cqB
-         X21SuwPjAVG5Crlj8JnWeg9mSu7VQv7y9yo5dEE8JqvfmWMzjirwBPS//e4WHF+mmfJ7
-         djLEoqjCAdnnZR+HqY+Be1ySrg8jTt9tbMdo4y6NLhO3TwZzxzDidvyQZnSkLDvWs95B
-         2qOZXjf4pqm5zhc04nB6Tbuwr1zwWH6mHHVtTULU1mZv2Wq01xJjqNI1Sd+wt9d9gwDx
-         XBPtqaxSXFfUih6xM2P4MmkLr34dc62TFfgkljcYIZnuyiLLIzo2TtrNOFw3A2MWZ8eQ
-         M7TQ==
-X-Forwarded-Encrypted: i=1; AL+hErHPOFLjqr9DNmI8dlUDg2JuRAYTReD5M9T6xcSaTTYpne+vuK0m7zvKmY2rMVqdAWJ6h2Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6CpeToOtTQuOPMalsF6y1/Mt+KzVKQvi+5emr88V1R32nYz8c
-	W4l1jWrMaBANufTAx7FXm0DX+X4j1+1VWnKMur37DmTRqlcbsHuAh/HF
-X-Gm-Gg: AZFdTZf6b4GyrEsUYMj5Wlubx4pAgDXMTNa3nLwh2j8F+XDOz+raSQbmDjDFdbO31xV
-	NlUxO39AqH/kdUlBB0UzR1jMnNKfyWynobWhLwFKIJd7c6TIfYDCeIp8Hm657To5JqCIXVPVUPY
-	ZEw9MLCav503t/4iNJZ/Hzqt9PrxjapgCh3ensot8p32X2M7k5Nzq+Ze+7gcZPDz6ARnMYyrjrw
-	VxZsmUF/e2vVSfnPEgeK0WwwKv+c7bhCR457Xpwlr0HSyLYmf5dID8nmaeHHKBPDW/IEGAJyrSQ
-	YTC6gz9L+5NkeYR+lUDdINIlnyymhmAcwAX6H622dOSEox78jqNPKelsD9xzMk5fRDMrxCvH1Bv
-	AOawEEmt4Mp9OywtwwlUCV1X+E4gsQMuRXedV8CejbNsQ4oFN8W+qBZqGKvxIXLytwQ9fV2hW04
-	EYYoBVxZTiei0sjSaknyGOpxmcNWPCS5RJPFw/YnydziadR/o1TAjHjBoWNqsp6okjdeiUv4o1l
-	OAsZ5Oeg92NjuXD6oGcXHIUEYt6wGD2TN3Ecom5sAKi9TqT6WtMLiJpmknIKYJ/ozDHE5qeI6fp
-	dSPV0Ztz61Sbw6aj0xOoIGccXFN029toeje+sftdEmrSgUbbwwfNyi4H2X8ZIUuDWquCexM8ZeL
-	+FR6nHACByYm4bDi1xnd6IhxYA9m0ndSjbr02PBiwHsykQPUkZTlQvlMG4YTPoJfc+jwxcT9FxA
-	==
-X-Received: by 2002:a05:622a:4c1a:b0:535:a5fb:6459 with SMTP id d75a77b69052e-5603ffb7dd1mr9979221cf.68.1797385325483;
-        Tue, 15 Dec 2026 17:42:05 -0800 (PST)
-Received: from localhost ([199.170.132.196])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09d06bsm8127881cf.15.2026.12.15.17.42.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:42:05 -0800 (PST)
-From: Tamir Duberstein <tamird@kernel.org>
-Date: Tue, 15 Dec 2026 20:40:12 -0500
-Subject: [PATCH bpf-next v4 5/5] selftests/bpf: Verify ringbuf callback
- semantics
+        bh=YLcHq9sYkHZ2Q1IRv45rRtKRazgrMI48y9HPLMcpnbA=;
+        b=Ppe8eYC3gdy3D9NU4CpxtAhhJ2yO8KQSScHm8o9VppFXvWprRSIWqVS8t3R7jNcxsk
+         0RZICnVvMPewlXsoGL0+zSaJezwJajfHVYFl3t8BqZK7k1LmepqyX04PlKASBATrsR9e
+         yxosCK87SLRwJCUMgzH2+unf3B53EFrD5vOE6YILqs1E/39OYfw9ijO+K+BPTZwtjDvl
+         gybo5thsmcz6BYNFXB8EOhB6zi0EJinQTGH8T70eFZR2sFNe0NBOfAOWOExexGMW9Dk7
+         vH2lo1NpjoGxyQrRTcxQX4eqcFUEbyj/wsxD6b59TcgikG2IwSys5E+52/vOI0HTqbEo
+         7FmQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwbN5doJvOxJWHAjtTq7QT9z1u2gOnmnRO24zV2bKQNLukA0sbjMoj2a/VMDqJ25HP+kQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXbCy0J05HuPuX9r8HdXjp9qA0lXOSyZeZylZJrGyM2QT3GFEy
+	dMfvvNNh7CJp0rafUMBfmN/ZXg2ooNs/VMfhOkaAWDehA2RD+Yq1sTZ5zZSF+PlX4B/8SipW9TZ
+	sTDzbeGlXKw2jgcYbTPzLl3/74Phvp1xJI/FQkRnM
+X-Gm-Gg: AZFdTZdVg4RJJUHhn4NOVpL0C8kvhbMAJIbdH0DJNIJUMyVvXWVBEsaLAdHBdhaxiYs
+	1KX2LahSUFwU9hUa7ezePzFn0bJKulD8VHRnT29uK8ny+G3/oLJlv+uNGfyzJ7o/mpsJ+E38bl2
+	xna+kZ3byuJdTL0QAAuMN761jTnq4vwZJkbBmAjJrhKOndGFgtNRo8ofY2rZQ66RknDTly/RIJL
+	lLIlVALgs6rqun0+BAx0DEVcmcPaYIFdhznMXMpI2qXI87V7I+RoRU+2a1xMnliS7EFx2kr8p2U
+	sM4x/rxSW+dPMsCL4a8N2dFkuYp38XrlDZimucgkvmlZaHbky/D8aQBGHluOgU6JniFXXTLuV8R
+	b4aBS3ti0Rs6+Q37ssia0BTqpgsw3dFyEFHip5aCsPIeb1+web1kWvVESYAaGEJcq+9B88Ggf00
+	Wnz1r//gPRTzyFTSBss9xZrJ9XQiqdByo/dnW4U4K6B7/GTgtXezQoWM9ly0yP316BQXQYMgBBV
+	WrBsFCbwMSHNBfLUNfwydO5H7vDxso=
+X-Received: by 2002:a05:701a:cb8d:10b0:1b6:1ee8:4460 with SMTP id
+ a92af1059eb24-1b8eaf7073dmr617477c88.9.1797385327151; Tue, 15 Dec 2026
+ 17:42:07 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -80,132 +106,96 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-bpf-ringbuf-fixes-v4-5-4cf8b13d31ed@kernel.org>
-References: <20261215-bpf-ringbuf-fixes-v4-0-4cf8b13d31ed@kernel.org>
-In-Reply-To: <20261215-bpf-ringbuf-fixes-v4-0-4cf8b13d31ed@kernel.org>
-To: Andrea Righi <arighi@nvidia.com>, Andrii Nakryiko <andrii@kernel.org>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Xu Kuohai <xukuohai@huawei.com>, 
- Bing-Jhong Billy Jheng <billy@starlabs.sg>, 
- Martin KaFai Lau <martin.lau@linux.dev>, 
- Daniel Borkmann <daniel@iogearbox.net>, Song Liu <song@kernel.org>, 
- Jiri Olsa <jolsa@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
- Alexei Starovoitov <ast@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
- Shuah Khan <shuah@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, David Vernet <void@manifault.com>
-Cc: linux-kselftest@vger.kernel.org, Andrii Nakryiko <andriin@fb.com>, 
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
- Andrew Werner <awerner32@gmail.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3319; i=tamird@kernel.org;
- h=from:subject:message-id; bh=fM+AtHHMVF3vlz89cUHYr8aGbQi82HHju3rByrUhDfk=;
- b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKbwKennsndetf7XW7Z1O4FhWffCBekPnNxKGjK+hix
- JT8MrmWjoksDGJcDJZiiiyJoof2pqfe3iOb+e44zBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
- aKRjoGPMwMUpAFNtKcHI8GznUivjMIEDcVtf3LujlvWL66wx391JBj4h15ecL33VeJLhf2yqXeQ
- k+Zl79gj4dT/MzJX9PXfJv5bpATccP+/SKUrjZQAA
-X-Developer-Key: i=tamird@kernel.org; a=openpgp;
- fpr=5A6714204D41EC844C50273C19D6FF6092365380
+References: <20261207171102.3101477-1-bestswngs@gmail.com> <179683635216.3148.3502435503695202801@kernel.org>
+ <willemb.2173878dbfddf@google.com> <CANgPUi19__NT_bkjWhDvHEcoxyNSf3529uoMjAGEdp9iW7bOCQ@mail.gmail.com>
+In-Reply-To: <CANgPUi19__NT_bkjWhDvHEcoxyNSf3529uoMjAGEdp9iW7bOCQ@mail.gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
+Date: Tue, 15 Dec 2026 17:41:55 -0800
+X-Gm-Features: Aa3M54qQ-srwkFBuypkbOQ0ktK3lHbXT7DawZpwg2XpklE34VbQ4U2cRbO4n2F0
+Message-ID: <CAAVpQUC_7Rcv+B5Z46aa-T+DB0ZhXcXM=fyv3U-aRTJmX8ws2Q@mail.gmail.com>
+Subject: Re: [PATCH net v3] net: move security_sk_clone() out of sock_copy()
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Willem de Bruijn <willemb@google.com>, netdev-bot+sashiko@kernel.org, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	ncardwell@google.com, matttbe@kernel.org, martineau@kernel.org, 
+	geliang@kernel.org, marcelo.leitner@gmail.com, lucien.xin@gmail.com, 
+	netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-sctp@vger.kernel.org, 
+	bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, xmei5@asu.edu
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Callback consumption ignores positive return values and publishes each
-record's consumer position before invoking the next callback. Both
-behaviors must survive changes to the consumption core.
+On Mon, Dec 14, 2026 at 8:35=E2=80=AFPM Weiming Shi <bestswngs@gmail.com> w=
+rote:
+>
+> On Tue, Dec 15, 2026 at 10:02=E2=80=AFAM Willem de Bruijn <willemb@google=
+.com> wrote:
+> >
+> > netdev-bot+sashiko@ wrote:
+> > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > issue(s) to consider.
+> > >
+> > > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+> > >
+> > > If you believe none of the issues are legitimate, please reply to eac=
+h
+> > > issue of Medium severity or higher and explain why the AI is wrong.
+> > > If any of them are legitimate and you plan to respin, please let patc=
+hwork
+> > > know by including "pw-bot: cr" as a separate line at the end of your =
+reply
+> > > (one such reply per series is enough).
+> > >
+> > > - [High] The patch moves only the lsm/sk_clone_security call site.
+> > >
+> > > --
+> > >
+> > > net: move security_sk_clone() out of sock_copy()
+> > >
+> > > This patch takes the security_sk_clone() call out of sock_copy(). The
+> > > call now happens once the new socket is initialized, in
+> > > inet_csk_clone_lock(), mptcp_sk_clone_init() and sctp_clone_sock(). T=
+he
+> > > goal is to stop a BPF LSM program from creating sk storage on a
+> > > half-initialized clone, because sk_clone() later orphans that storage=
+.
+> > >
+> > > > diff --git a/net/core/sock.c b/net/core/sock.c
+> > > > index 5ed63d2d8976f..71096e2700317 100644
+> > > > --- a/net/core/sock.c
+> > > > +++ b/net/core/sock.c
+> > > > @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const=
+ struct sock *osk)
+> > > >
+> > > >  #ifdef CONFIG_SECURITY_NETWORK
+> > > >     nsk->sk_security =3D sptr;
+> > > > -   security_sk_clone(osk, nsk);
+> > > >  #endif
+> > > >  }
+> > >
+> > > [Severity: High]
+> > > This moves the sk_clone_security hook. Can the same use-after-free st=
+ill
+> > > be reached through lsm/sk_alloc_security on the clone path?
+> >
+> > Please respond to or address the sashiko finding.
+>
+> Sorry for the late reply.
+>
+> In v2, Kuniyuki suggested dropping the sk_prot_alloc() changes and
+> blocking bpf_sk_storage_get() from those hooks in the verifier instead:
+> https://lore.kernel.org/netdev/CAAVpQUDdvhwZDaji2e8HgeBzC9Gwp0Gjs0g0nPjhp=
+UkFV0=3D1QQ@mail.gmail.com/
 
-Record these behaviors in ringbuf_n. Use an explicitly padded userspace
-sample and a fixed-width BPF global value to match the BPF target's
-64-bit layout on 32-bit systems.
+Sorry, but I meant to forbid both _clone() and _alloc() hook"s" ;)
 
-Signed-off-by: Tamir Duberstein <tamird@kernel.org>
----
- tools/testing/selftests/bpf/prog_tests/ringbuf.c   | 34 +++++++++++++++++++---
- tools/testing/selftests/bpf/progs/test_ringbuf_n.c |  2 +-
- 2 files changed, 31 insertions(+), 5 deletions(-)
+Since sk_storage_get() has never worked on the hooks, no reason
+to support it unless there arises a real use case.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/ringbuf.c b/tools/testing/selftests/bpf/prog_tests/ringbuf.c
-index 2d5f03674df8..6a513037123f 100644
---- a/tools/testing/selftests/bpf/prog_tests/ringbuf.c
-+++ b/tools/testing/selftests/bpf/prog_tests/ringbuf.c
-@@ -472,13 +472,35 @@ static void ringbuf_subtest(void)
- /* Sample value to verify the callback validity */
- #define SAMPLE_VALUE	42L
- 
-+/* Match the BPF target's 64-bit long and padding. */
-+struct sample_n {
-+	int pid;
-+	int pad;
-+	__s64 value;
-+	char comm[16];
-+};
-+
-+struct process_n_ctx {
-+	struct ring *ring;
-+	unsigned long consumer_pos;
-+	int callback_count;
-+};
-+
- static int process_n_sample(void *ctx, void *data, size_t len)
- {
--	struct sample *s = data;
-+	struct process_n_ctx *callback_ctx = ctx;
-+	struct sample_n *s = data;
-+	unsigned long consumer_pos;
- 
- 	ASSERT_EQ(s->value, SAMPLE_VALUE, "sample_value");
--
--	return 0;
-+	consumer_pos = ring__consumer_pos(callback_ctx->ring);
-+	if (callback_ctx->callback_count)
-+		ASSERT_GT(consumer_pos, callback_ctx->consumer_pos,
-+			  "callback_consumer_pos");
-+	callback_ctx->consumer_pos = consumer_pos;
-+	callback_ctx->callback_count++;
-+
-+	return 1;
- }
- 
- static int process_noop_sample(void *ctx, void *data, size_t len)
-@@ -675,8 +697,9 @@ static void ringbuf_n_subtest(void)
- 	if (!ASSERT_OK(err, "test_ringbuf_n_lskel__load"))
- 		return;
- 
-+	struct process_n_ctx callback_ctx = {};
- 	ringbuf = ring_buffer__new(skel_n->maps.ringbuf.map_fd,
--				   process_n_sample, NULL, NULL);
-+				   process_n_sample, &callback_ctx, NULL);
- 	if (!ASSERT_OK_PTR(ringbuf, "ring_buffer__new"))
- 		return;
- 
-@@ -693,6 +716,7 @@ static void ringbuf_n_subtest(void)
- 
- 	if (!ASSERT_OK_PTR(ring, "ring_buffer__ring"))
- 		return;
-+	callback_ctx.ring = ring;
- 
- 	err = ring_buffer__consume_n(ringbuf, 0);
- 	if (!ASSERT_EQ(err, 0, "ringbuf_consume_zero"))
-@@ -708,6 +732,8 @@ static void ringbuf_n_subtest(void)
- 		if (!ASSERT_EQ(err, N_SAMPLES, "rb_consume"))
- 			return;
- 	}
-+	ASSERT_EQ(callback_ctx.callback_count, N_TOT_SAMPLES,
-+		  "positive_callback");
- }
- 
- static int process_map_key_sample(void *ctx, void *data, size_t len)
-diff --git a/tools/testing/selftests/bpf/progs/test_ringbuf_n.c b/tools/testing/selftests/bpf/progs/test_ringbuf_n.c
-index 8669eb42dbe0..a95d4f597175 100644
---- a/tools/testing/selftests/bpf/progs/test_ringbuf_n.c
-+++ b/tools/testing/selftests/bpf/progs/test_ringbuf_n.c
-@@ -22,7 +22,7 @@ struct {
- } ringbuf SEC(".maps");
- 
- int pid = 0;
--long value = 0;
-+__s64 value = 0;
- 
- SEC("fentry/" SYS_PREFIX "sys_getpgid")
- int test_ringbuf_n(void *ctx)
-
--- 
-2.56.1
-
+>
+> sk_alloc_security and sk_free_security are already in
+> untrusted_lsm_hooks in kernel/bpf/bpf_lsm.c, so we can reject
+> bpf_sk_storage_get/delete for untrusted LSM hooks in
+> bpf_lsm_func_proto().  I can send a separate patch to bpf if needed.
+>
+> Thanks,
+> Weiming Shi
