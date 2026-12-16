@@ -1,95 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424272;
-	b=sWQsRuDvA6Btat0B6dOi3i6oommB+awX+MhXjwex/wFRk/E/6QbAom1GBrB8HYz5OC8u
-	 oXSyjVuwKsR1jGidsuH0RFO3X+z+yB/WBYIJ7CQx0P/xR9nMAp8lFs11ZU+I1b8IuYBSx
-	 FWVNoSfy/LQqZPEkQL/j8UQvts56Vt8qJwbnY7H3P5ie/rWIq0IDddNwhLcqDSTuIFqR3
-	 r67oFJ29fOK4l+W1KzRTHkfr1FbX3KwAXs/W8L8fIU0BLG7prd1Vcf28K1GvizJoW0TdE
-	 vguyix7zXSpl0Wk8NGlidgPTeoazZPWI3bMreqCqtt0Er8ybcxIXdygQy9FVPLDmZLA==
+	t=1797424279;
+	b=IaS2F74W6MoTFRob+nDvGAIRXX4SWOKtc1Mn9JuGRWu6HTNd2sn5OapAlXpXVGdrIphf
+	 kirD2CN0ggA+iWDBi/6RLmLvsEUGlLNLIJkr4gqndwEBAROqPojFCrg8AKnRA/sptk3wS
+	 hLlHWjCwMl4QE496ty95QgDyFA4GrLka1jzlVScp0U2Rm0OHkaEUVxrL+1VtkJK+ordCw
+	 bLuyH8FXrBYD3RExdG5DyPjvg0mEmgd1F8/Vd2Rvvtoclrk4rEQGH+MJDrur/6IXtRBci
+	 j+5JCay26FuLUljghlWRWVwc9jtHLabMPRYPKN65kYL1LIo6Cy+MPYGZJn9NkBnrwjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424279;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=AbtCb7RvGNRnpZhf5R6gBplxgmz9Ygsc7uXhQb6tAZA=;
-	b=4vqB2EXWY+0rbNLgLES7EglF/Qqq2TYNuvJozUXnDkHk7OeK036R3TD/aBXMZyfcTZDx
-	 g59FB/T8zmaBvWzVsX3XzzKgDc6vkqox9d6eWQY2EHAQuXF+l9EQEr9+B4fLP3yCoYxgR
-	 app8XGapsTnSrrYME0ODyzVkKaF3r3HMwgqBsr7Dml375qKj6YUeAHS9VsCn/1xoFpWHp
-	 3v5vcdnqmNq3jLRWCwiEnuZdf0+ei/WSda3WlqDjscx82Nlv2Wbh8lArGj4OBvbvRO736
-	 JGU71JjbGN0wC59qjQ21TO7dCMZRQvnjM/SdaiFrPYQifg/55yvAcpbH+jTqOC/ZwuA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6gcUH6iddiUah5VqVG6WmAIp4OAJaOcDPLSqTXRnh0A=;
+	b=dAL3BWfH5pEJSnR0CuXooXaDjY3puSiRtP187miu50ZOwXTvcIln3RezAfaYSt5UPtXC
+	 9LCHBOrp1tPSO3d/S+3dlgk6cCWbjaXWWCiC9mCY50cBI8MpDXff4CbqL49O540IbLTAI
+	 uxe3KZqP1pD9nSVmAQCiWqF4+fKrbA/QPkyqkCL/YRdTXGbREzXrioLIxBZwpwmyAbM/9
+	 CFNnzeqYokM3BSAq8sSwAeiaEjD4PTgLbRL9gA8tljQFDzxC/bGqooiU8IfLS8REPkL65
+	 dSDrspyy1Xkpl7VmaLXGiTNAOYLbjMRGWxsPKvrrcntkGdAPEn1HRQGhYqDQsnl9E7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oc8zMG5j;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="XraBwd/T";
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8381606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8381606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 292F0606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 292F0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oc8zMG5j
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-49d05d51553so14110235e9.2
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 04:31:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=XraBwd/T
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so2678635a12.3
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 04:31:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797424270; x=1798029070; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AbtCb7RvGNRnpZhf5R6gBplxgmz9Ygsc7uXhQb6tAZA=;
-        b=Oc8zMG5j3wglHzpRXGQHv4NoERNeBTUYPcS73WpGumFYnB8QPcYPmMCpolNrrcLBx7
-         LqN7j+9+2JENrN93orDc7tsrv4o1UGHjcNlf/VpnxZRvsEvL8h74zJ/xYaP1oFn1x34j
-         hgWegYVUHikjJHMZADCFq8zyOel/yT7UXIIlLLA9xI+zqSCtAE1FSKs1jylc7DkuUmZ7
-         RG14J24Oxxd9iAD/Bj4Mm9ubmsGzBKyRqBq0A5be3rwBZTXLdKizBMZn3iu6GmBDXRvA
-         uZfGwR5ERmdeUp+jfFWHBQ2Znd7n5NtwF/IwxFhO/KKqz+4t6d58ooMISP1S1PNBoki5
-         fHUQ==
+        d=suse.com; s=google; t=1797424277; x=1798029077; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6gcUH6iddiUah5VqVG6WmAIp4OAJaOcDPLSqTXRnh0A=;
+        b=XraBwd/Td6Hi/CDC2enGqxwdj0OrymqIIuDbsMoeGpymQ7PyyKBKz6sOOEPVXWZywl
+         o1xR5Ykl4A58zzvO13kdmYx0JicdGkICDcS0AYOteDaYrXkbTMeKKpOJsq2pCyc0V7hh
+         Kq8P9RsEbElQHp53Lp0q6T1DGolIEfwgGjIdQOCzvsrfXFEav+zzCw8OpPgIBfaKhX/j
+         9fEBN4H3Yia1c7DV7aFxnzGLpiwqW78Yz1jHQgKfA2w2Umv6j39IhXll3se+MyBBkcYK
+         x2BZUEiCwkm16CC6ulveEO5PesnlWRe0joF89OkwEaRJGEwsxkPsfn/KZp+rCM6ffRGB
+         VlbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797424270; x=1798029070;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=AbtCb7RvGNRnpZhf5R6gBplxgmz9Ygsc7uXhQb6tAZA=;
-        b=NoPIP2ppCu2myKK74+uHOx4sLTg8RXbo9DeT3XXjuHeawuGfqVhCiV77w4fk/id/fG
-         O+WaznI1EJyldosgW8Jq4bqRyuIdzCJaYFGvAi0yI3uWhnk8bwybqQnS1oWmGy7sU2dh
-         y4wKrJZTzxnTdKI8pQ3u4iBsksHpDe6pYfugkiusBs9+BszUQfnpduDmO6q+eHgvSo4y
-         3x8oTsAq9/xCwdvn8KVyeZ92Ql5xrzGWtnzPyzTIbvneuOcVoqpnZOFFeoFVtnut8k56
-         u89wgrwbEFlnPSeHeXibQ+PZ9K9aDwDfA4OnPWNdnFpPLBZOO/3s06VpnOA/cebiXdQB
-         TU1g==
-X-Gm-Message-State: AB4q+uF/F8b2BbcUR5YO/o5iLRxgOwq06kGsx2cy6AvRq4o5jTuZBUxO
-	1yZU96ydsNI3mwNdFuRVjZPYzRPYId8sDn1ccET2dQGWlbzttJkIGsoN
-X-Gm-Gg: AZFdTZcKivP4balqu3OEpX/aKLMYE7GQbEub2IVxR+/gP4zUgRf41k73xPaeJlMHwz7
-	PQSbS7ioKk3Hp8oX+Na24M0PzYxcSdXT/wTe+MPmxUTqRUSED1NYCJv1S4LCXOTFScrAfIi85/w
-	06nmRVSpmZQOCZHMPfmq8wbFc6SW+KBwIsZv0SBcwyZ17HYGEoldYuEk6BPn4OQcRki+RJPPVxf
-	JCb+ttDsEZd8RMkibQ6m6yRvXQmJI8YlStqEinxGnjssxbJWH0WbPSVhVVMLvnJuJf4r5odOKH3
-	tNboME4OcazFM405/8mWDDql8om8PzzNJYxVbyHnzSN5A4xCtADpa4/tt87D+yGPSYYIUt1uojh
-	lHBX2ub+m+T37+6aeg0pD84rSkhaXx62agFiSnh+yc/aibvrlktfigKyYLHX+p9nPgCNrG9ZFec
-	RQi18/feIdcyuGfHGnUk6acTDjTppTmxcBOKHveiAyk9lvJTso4LcBKg8KSZKvogVEUTBCFBh91
-	ryuK7It2snlLNwAKyd93lmFq16eMtuHKUPSj8SRCiGTl3Qcgmwx9LEnO3WI3tGVu31ZspTORbLi
-	y0yznyMTnGWwUW9bkbdT3Eg=
-X-Received: by 2002:a05:600c:4f86:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bd936d290fmr45366555e9.31.1797424269946;
-        Wed, 16 Dec 2026 04:31:09 -0800 (PST)
-Received: from krava ([2a02:8308:a00c:e200::25dc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e75a6sm5187541f8f.52.2026.12.16.04.31.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:31:09 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Wed, 16 Dec 2026 13:31:07 +0100
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Subject: Re: [PATCHv2 bpf-next 3/6] libbpf: Add btf__add_loc_param_opts
- function
-Message-ID: <ayKEi-3b2qhk9Mmt@krava>
-References: <20261216114153.1076562-1-jolsa@kernel.org>
- <20261216114153.1076562-4-jolsa@kernel.org>
- <sashiko-outbox-272932@kernel.org>
+        d=1e100.net; s=20260707; t=1797424277; x=1798029077;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6gcUH6iddiUah5VqVG6WmAIp4OAJaOcDPLSqTXRnh0A=;
+        b=w3Ys6ELSA1EMdK14qRoq4BniJEIVx+/NXxubdtHJ3YbN3JjI616+sF7wKDVHuOP8Vm
+         cROcqE3rk4hdO+8tLeV971nb/dwLq7Gz5A7JBADTpvBdqSYtVkAdjTWn+jyBjN/S7qiW
+         2CpbS8DEQHTTpPJxbDj6xFfbRWUYzh+1hUm+gqWLw/4yq1F5t+OwOaFSJ5ZAhjq2xeIm
+         ZX3to1n/J78eV1CKyUuTEDY35zNNbM67ri2Izpyrdcn4d56hj/J5JV+gNLVAOl0Fkfbm
+         DFVvrj6RL3Qh8bIkdGb+gLcAnukaIhSTM0jzhbK/c796pSf1j2NtZp2KIEmNGdQrOSbs
+         YIWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHpBheiJAtFw8RXSUZpogadYvXyYSMCRygygLhKH2yVUh9uZ6wSFwscJ2+0tNu+0uycCDs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpzabAW8IqpDLkCHb4m7mmCa8+fQ5TNd/gLur51FPkdiw8wDfP
+	1UUdOJdNYlc1pgCp859dtAm3cf7heGtnpece0hvzLQ13A8AZngu7e5QoFhQITl3CVdY=
+X-Gm-Gg: AZFdTZdxr/lDTOcH2zCPI2oe10BFno2nXjzGw5YX5KWi3JGX9vYm1crsZN6dMNJRg+d
+	WjCDMARO8DwxQ0aXosFAW+FUOTMPlXXvlSBTLy0oRODbmY08bnd8SLTEmHQToj4HIbu24aGNTmq
+	lK6pBrbPJipf3oLDZ7oziet3eFFYOrXpc6Hg9589FaPhtZC6sCc0Tp6fJjNsx8BWo9ovPb4bk99
+	i+d7g+Om6JFkk1QSdmF3zxNaMucE7v84cl4uzdfJru+OyAQ6ap9lqp2qM6izfyMWrzQuD0QDDb2
+	lSAfGcdvW2Wpn4Q5kcJiwB/8m2mz5CYOY4Xn0JbEBgp0wD/KLqY/jtLXioonHfszyMA5wIRnYEk
+	5oIPwDGI/bNVZju695X0ft8baexmuqO09IFS66r70Vp2ScIv5PR4m7DmYip7MJUu/cX8E/N83go
+	ZFcGnoxBQVDwR81uInWQCBB9mL1HREYj/kxPJCfxt7p3TGy1NPokQVsuhTawoPxS+Yk+rG8zeLi
+	fDE7GF92NQgRH2bu9O0a+vi7PUObSdH90+XxpLXMn2O6wjwukVUCFSIk/DNN2O4PYqihNiT/FGL
+	ys9gu4kr2ckCZsLRKASbw4XI9zjk6wCc4nu3TUg5mRbnCq41abt1xoIdt2JTorPncrfziKcvbqa
+	k5SnVTQ6gNRs=
+X-Received: by 2002:a17:907:3e20:b0:c55:cb9a:e7bd with SMTP id a640c23a62f3a-c56750297a4mr151262166b.21.1797424272481;
+        Wed, 16 Dec 2026 04:31:12 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89efe9sm5256353f8f.20.2026.12.16.04.31.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 04:31:12 -0800 (PST)
+Message-ID: <cd54e333-00f3-4145-b377-b640d8cf6d5c@suse.com>
+Date: Wed, 16 Dec 2026 13:31:11 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -99,83 +93,40 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-272932@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/4] module: Move strong_try_module_get() to module.h
+To: Chris Mason <mason@kernel.org>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261208005001.15208-1-mason@kernel.org>
+ <20261208005001.15208-3-mason@kernel.org>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261208005001.15208-3-mason@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 11:49:15AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] libbpf: btf__add_loc_param_opts() sets name_off rejected by
->   kernel
-> --
+On 12/8/26 10:29 PM, Chris Mason wrote:
+> This is a prep patch that allows us to call strong_try_module_get() from
+> tracing code.
 > 
-> commit 5988212d9cb08858db35078b4062bd045352ad83
-> Author: Jiri Olsa <jolsa@kernel.org>
+> The later commit "tracing: Reject event references on coming modules"
+> uses it to refuse references to modules that are still loading.
 > 
-> libbpf: Add btf__add_loc_param_opts function
-> 
-> This commit adds btf__add_loc_param_opts() and struct btf_loc_param_opts
-> to set an optional ELF section name on BTF_LOC_PARAM_ADDR entries, while
-> keeping btf__add_loc_param() unchanged.
-> 
-> > diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-> > index 189d0496db3b1..b94d9ef8853ef 100644
-> > --- a/tools/lib/bpf/btf.c
-> > +++ b/tools/lib/bpf/btf.c
-> > @@ -3414,25 +3414,41 @@ int btf__add_decl_attr(struct btf *btf, const char *value, int ref_type_id,
-> [ ... ]
-> > -int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
-> > +int btf__add_loc_param_opts(struct btf *btf, __u32 byte_sz,
-> > +			    const struct btf_loc_param_opts *opts)
-> >  {
-> [ ... ]
-> > +	/* only the address can have a name */
-> > +	if (!str_is_empty(name) && !(flags & BTF_LOC_PARAM_ADDR))
-> > +		return libbpf_err(-EINVAL);
-> >  
-> >  	err = btf_ensure_modifiable(btf);
-> >  	if (err)
-> >  		return libbpf_err(err);
-> > @@ -3442,7 +3458,13 @@ int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
-> >  	if (!t)
-> >  		return libbpf_err(-ENOMEM);
-> >  
-> > -	t->name_off = 0;
-> > +	if (!str_is_empty(name)) {
-> > +		name_off = btf__add_str(btf, name);
-> > +		if (name_off < 0)
-> > +			return libbpf_err(name_off);
-> > +	}
-> > +
-> > +	t->name_off = name_off;
-> 
-> [Severity: Medium]
-> Does the kernel accept a non-zero t->name_off on BTF_KIND_LOC_PARAM?
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-yes, patch 1 allows it
+Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
 
-jirka
+Clearer documentation providing guidance on when to use
+strong_try_module_get() instead of try_module_get() will likely be
+needed, but this looks ok to me for now.
 
-> 
-> btf_loc_param_check_meta() currently rejects any non-zero t->name_off
-> before checking p->flags:
-> 
-> kernel/bpf/btf.c:btf_loc_param_check_meta() {
->     ...
-> 	if (t->name_off) {
-> 		btf_verifier_log_type(env, t, "Invalid name");
-> 		return -EINVAL;
-> 	}
->     ...
-> }
-> 
-> Any BTF built with a non-empty opts->name will fail kernel BTF
-> verification with -EINVAL, and Documentation/bpf/btf.rst still requires
-> name_off to be 0 for BTF_KIND_LOC_PARAM.  This also contradicts the
-> commit message statement that the kernel accepts a name for
-> BTF_LOC_PARAM_ADDR.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261216114153.1076562-4-jolsa@kernel.org?part=1
+-- 
+Thanks,
+Petr
