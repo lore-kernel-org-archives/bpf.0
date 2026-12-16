@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426218;
-	b=V9MWSOMVgOolbfAVXzypPK4ZljBOEVz53R4RegU9j3lS7src7yArJW7MtEvgvBhVp7pN
-	 h/b0q59PM5QsUS1hcC8tbCgieHpq4t+FQ7jgHr8YWVoKj5BkHWje+t8xXAIhiuiu6ZII1
-	 qWvaPSG07M2zUXnxzpKLIW2ssDQvwEBHi5pk7IeRP8HkAtrrRYeKYA2pldZEPdUZXLknx
-	 KCzyb3Twky0lMJM+qybSvVZaAcnV80WUqR0ClaScd1LZnxihiqLC+Wd9f/yiO5MWl/Hko
-	 ANk470741t1pclJr1U5vOZzEnlVR/+fOaWvUXbALOxGeUCPDAcr3qOaof0+nAGSnaBA==
+	t=1797426290;
+	b=xM8k0XQwBnFeLs0SoNMeUls66Y6JrShfNRkiKV8qGWpz81UD2ydCExJeYINHVHuMWhl3
+	 rbmSb52gRKSY34M4Kusics1bFI6Elboqxr9CoJSqg1se4Vqex+ZiIPRjcTZCQoStixlcU
+	 RrJh9+pyxkQCq55WcyHOciGPWAE7PzhFZiRLu5vxd643SrB20errabGP9PR2TsbCtyNiY
+	 ii+F3MH4dx0lJeyhwuaRL2ykjvenuBL8UROhokVr1uMzbVkKQ2EEXpQrOxnvityTpHN4g
+	 2dOEZXqIuRHtNyZ5+OQe+3eW4YnaAvS2wCDqwASZ88LPyWiOd5jGTcD2ymLObORecpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426218;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+6qfWEw5csUCcemjbzCuKv4a5evDFWUAvgzFBUQ0yxY=;
-	b=5RVNwIYlgOGKrbbm+WrTOREivvsNovZn464GYpcZE3sWuZQBvm8I6GieXeoAS3svmPAa
-	 b/CY0gsMddKJPWEqtn07ZdiMQvXkZ7ZxJsbSg5zTxD5hRfwDy+84tE8rCfF7uUioOwLxk
-	 59bLAkSX3aIvrBhTVs7C45pzS5YwsyUhQ1LeKTZqQumnZ5uZNTtHMZlbk4tUGaQq8esdt
-	 0FtJNWBcpfeKOLLZStYMsEF6Nx2hsrmPClojCGPlq1MpZEMT0SVtEcd9jJqYtlNq534g6
-	 hSlFmekiFZ9c6xjV8HtEpKYPAIEuNL8A0oD/9FYbQGHKykul8irNQKTNiwpdc3s508A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426290;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=tJoTNbpoOzGZM+Rrmdh3F6kNt/lKVc5PsuSGd++/vJs=;
+	b=GU7RphGiP9s5JZTVR16azI9V28FyoTXImOWc44ad1fEkcUJibn0CsYuMXCTN8vOkaTlA
+	 uxM1z2mstU8jS38DycxcMKtYu6vnMrZvy85kdTpng528He7bJ+gp519fo89mtC4zBRFLP
+	 ZdgDRM4pMShjuhvnRb2cV5nv+oX1cE77R9nvQm9lnVGW1chzxPOtykaAmCOaFfwD25qfb
+	 STS3RTLGOVMJApXy6L40hvDuizzyRg4WDHimlBu55r7oW7Jaq58pUsu7ZkXgWjvEzTfry
+	 cbebj1rODQ+6Exn/v17o2Y1gcXTPQ1O+42p5TaLy4Tv+tRBiN7aNUIsUgUf/t6eoBPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G1jtlX3a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I9Op4ZNI;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF2E606A320;
-	Wed, 16 Dec 2026 13:03:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81139606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 13:04:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81139606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G1jtlX3a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15981F01569;
-	Wed, 16 Dec 2026 13:03:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797426218;
-	bh=+6qfWEw5csUCcemjbzCuKv4a5evDFWUAvgzFBUQ0yxY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G1jtlX3aBreGOGBSCKh4+dmkq09obBrihxDvKmxgVZ2S3AIHRGnzHDweENSmGGGJS
-	 uV7UASc4uaOUKgldyMGro98NKVbMl5xqIm7n0MnFfpL7st73xlLa9vL7LN3UTiKvg3
-	 UbD0rLg6WWrKkNAIiyzbZ6M8eFZJgMbjbfrVjzJk=
-Date: Wed, 16 Dec 2026 13:50:55 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Wijnand Modderman-Lenstra <maze@maze.io>
-Cc: stable@vger.kernel.org, bpf@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I9Op4ZNI
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-491971ac844so1520876f8f.2
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 05:04:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797426288; x=1798031088; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tJoTNbpoOzGZM+Rrmdh3F6kNt/lKVc5PsuSGd++/vJs=;
+        b=I9Op4ZNI2gGEUTUhfznBEWEu1Ran+lTOsxgD7CsrpGU0f7dDB/u8n+nxTGPBX3fyKb
+         T9rnVcRr3wGDntK4BcpNh9X4lRUj/qiJuWj1H6ds0LdPXO8q0FaV//0z7xQMjHc70Sxv
+         L8J87/OLyU2k12F9JiF7Gjl3lCRQxPVP3xIpFh+hfP9dMDzycC7Js3+xXZzKbgzDEgQg
+         WPusp0EYIeNHrtoRKrk2kIWU7D/uYXyWp7x745fpS11H84l8hRC3odtwLiiUC87IZL2E
+         bBDVwLPZzisgX3Uq1zA076Qb63kMI0bKbKxdbj+nPR9P4AWj/FoLSV9Dngh6eDQIq3bT
+         PwGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797426288; x=1798031088;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tJoTNbpoOzGZM+Rrmdh3F6kNt/lKVc5PsuSGd++/vJs=;
+        b=Fxz1MHxSp50pxk2I6TAm096f5+X9WDrbv04If9Sh/fw6XgLjdicEqOLcOMnMrWhAFN
+         laXeKKwMyZcpd17gosi8fIblmioR8YBMsIXMYJc+ZSjyEEAIP7YNRLSUe2I644ueAVZm
+         MjUBnp6AsPbbQuV28O7uqZOVFbhdJsaG7e9YKRhrgaN7oN4RdXBK2NG3L18u4suVCVqu
+         zdJeo4cAdOycQcxnwHblu1ml0CirNvDcM7q8r0Wu53aD1fPiNgMkWOALzl2f2UGWGyaU
+         ZuUzPwpjXrB+nXDAzYqUqPDdT4BK8qHmH+KQiFOS72Z+hdoAfUbaC/kEYQhxi60Q3GjZ
+         Q8cw==
+X-Gm-Message-State: AB4q+uG96N7rI+3cYxWIJwo2pAqgOyMUi6NtXrDJeJs7BmBlak2HtOzp
+	xN3b6JJYEWoJ4JBEhfjdR6uWX7+ZyZODyFAnWNJurpq+uftMnftZSQmYeiG63OtD
+X-Gm-Gg: AZFdTZfoUNsyMANfjmFIOLGgHmdiw7XrZemch7gQDb3c2Bdkvjk7DC/ujWezvlEsoWf
+	LRjANCnTiWLxEwR/X0mNpQmX7BTbAIF3UuWuWtO2pkm+OBdLo9LF9Gah4P386XLfSEcepX9hXLc
+	CU56Ddxcvng93fMOSNNsvsKM35OzYlUSGjn5MJk0wi5nVDDhdICXJxugFph4OkY+VY+bzvR5MPO
+	jL/m14ZTbzAKOQIrLkVzzlk0VtWi2phUv/nldN/Pn4YPQVcZIpPwnjKU1oCu8PD4jEpDMSXnZg7
+	+OjxIMD/FQTJmsQMOPwU14mU5S8hck+O7igydFTvdn1AksNXUexe9CbQvxem6IVEXmwBz/pLFhE
+	yRBfvBk5m7/OJ3NVZXVEBxPYUis6P0gzi1WRZJuVg4/V661jOY+7Z+6oWT8y3rTVvCWdSNkrrkq
+	Zpk9spRgQ+Uj8WGVGYpMplzU43iHmfoXxq4PSTVjx/6M5dwQ1HWkG3bIKp3xpW1xX0OLQcLu/59
+	oH8ZNnzefmkon8tnBc7kBSb15OZNvkzhFPc1q4fJlb4FduwPSr8HaGNke348mG38apevZ0ylFRg
+	3PUoaiELnQX162TiUr6HzULrj1txjgV6Rp1LJjn3V3h7O0IjxdKJZUB0vkFIkfawMKqw
+X-Received: by 2002:a05:6000:2285:b0:492:cd78:7137 with SMTP id ffacd0b85a97d-4ea7ad5e100mr4265147f8f.8.1797426287638;
+        Wed, 16 Dec 2026 05:04:47 -0800 (PST)
+Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e640sm5590294f8f.16.2026.12.16.05.04.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:04:47 -0800 (PST)
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+To: bpf@vger.kernel.org,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	Eduard Zingerman <eddyz87@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>
-Subject: Re: 6.1.y: ld_abs subprog exit backtracking fix (CVE-2026-98085)
- missing
-Message-ID: <2026121643-uproot-bloomers-0124@gregkh>
-References: <c38806ca-f061-4315-955c-b42e101105e5@maze.io>
- <2026121549-eclair-swear-0013@gregkh>
- <3cb42c1d-b03d-4ee9-a7ad-d57fa97e8fc3@maze.io>
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Viktor Malik <vmalik@redhat.com>
+Cc: Anton Protopopov <a.s.protopopov@gmail.com>
+Subject: [PATCH bpf-next v5 0/5] bpf: Use the prototype of a module function for a vmlinux ID
+Date: Wed, 16 Dec 2026 13:16:35 +0000
+Message-ID: <20261216131642.27619-1-a.s.protopopov@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,99 +104,83 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <3cb42c1d-b03d-4ee9-a7ad-d57fa97e8fc3@maze.io>
 
-On Wed, Dec 16, 2026 at 12:40:30PM +0100, Wijnand Modderman-Lenstra wrote:
-> 
-> On 15/12/2026 18:06, Greg KH wrote:
-> > On Tue, Dec 15, 2026 at 05:49:39PM +0100, Wijnand Modderman-Lenstra wrote:
-> > > Hi,
-> > > 
-> > > 6.1.y has carried commit ee861486e377 ("bpf: Fix ld_{abs,ind} failure
-> > > path analysis in subprogs") since 6.1.183, as de1055e7f9e6. It does
-> > > not have the follow-up 387b1baefbb7 ("bpf: backtrack_insn(): Handle
-> > > ld_{abs,ind} subprog exit edge", CVE-2026-98085), which went to 6.6.160,
-> > > 6.12.114, 6.18.57 and 7.2.7. I assume it was left out because it does
-> > > not apply: 6.1 has no backtrack.c, no bt_subprog_enter() and no
-> > > per-frame backtracking masks.
-> > That is correct, so what exactly is the problem?  Please send a fix for
-> > what you feel is needed.
-> 
-> The 6.1.183 backport de1055e7f9e6 taught check_ld_abs() to model the
-> ld_abs/ld_ind subprog exit as an implicit return, but backtrack_insn() was
-> never taught to stop there, so when a register other than r0 is tracked, the
-> walk crosses that edge still in the caller frame and reads the callee’s
-> insns as the caller’s, so the caller’s register is never marked precise and
-> differing states can be pruned (the unsound-pruning half of CVE-2026-98085;
-> 6.1 can’t hit the oops, having no frame index to underflow).
-> 
-> Upstream’s 387b1baefbb7 switches frames, which 6.1’s backtracker can’t do,
-> so the patch below falls back to mark_all_scalars_precise() for any
-> ld_abs/ld_ind that can reach the implicit exit. Built and tested on 6.1.195
-> (x86-64).
-> 
-> Cheers,
-> 
-> ~maze
-> 
-> |
-> bpf: backtrack_insn(): fall back for ld_{abs,ind} subprog exit edge [6.1
-> only]
-> Since the 6.1.183 backport de1055e7f9e6, check_ld_abs() models the hidden
-> "r0 = 0; exit" of an ld_abs/ld_ind in a subprogram as an implicit return
-> to the caller, but backtrack_insn() never learned about that edge. For
-> ld_abs/ld_ind it returns -ENOTSUPP only when r0 is in the mask; otherwise
-> it returns 0 and keeps walking, so it crosses the implicit exit still in
-> the caller frame and reads the callee's instructions as the caller's. A
-> callee write to the tracked register is taken as the caller's definition,
-> backtracking stops early, and the caller's register is never marked
-> precise, so states that differ in it can be pruned. That is the
-> unsound-pruning half of CVE-2026-98085. 6.1 cannot hit the
-> __mark_chain_precision oops that upstream 387b1baefbb7 fixes, because it
-> has no frame index to underflow.
-> 6.1 has no bt_subprog_enter() to switch to, so fall back to the existing
-> mark_all_scalars_precise() path whenever backtracking crosses an
-> ld_abs/ld_ind that can reach the implicit exit, i.e. one in a subprogram.
-> subprog_info[1].start is the first instruction past the main program (and
-> the end sentinel when there are no subprograms), so the guard stays false
-> for the main program and for straight-line programs.
-> Reaching precision tracking needs CAP_BPF.
-> Tested on 6.1.195 (x86-64). With the v7.3
-> verifier_subprog_precision selftest ld_abs_backtrack_both_paths (callee
-> "r7 = r1" changed to "r7 = 0" so the mask empties on the callee
-> instruction), backtracking the implicit-exit path used to walk into the
-> callee and clear the caller's r7; it now stops at the ld_abs and falls
-> back, and the program still loads. On the v7.3 verifier selftest corpus,
-> the 1515 cases that completed on both patched 6.1.195 and stock 6.1.194
-> gave identical results: same verdict, load outcome and errno in every
-> case.
-> Fixes: de1055e7f9e6 ("bpf: Fix ld_{abs,ind} failure path analysis in
-> subprogs")
-> Signed-off-by: Wijnand Modderman-Lenstra <maze@maze.io>
-> ---
-> kernel/bpf/verifier.c | 9 +++++++++
-> 1 file changed, 9 insertions(+)
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-> @@ -2720,6 +2720,15 @@
-> */
-> }
-> } else if (class == BPF_LD) {
-> + /* An ld_abs/ld_ind in a subprogram has an implicit subprog-exit
-> + * edge (see check_ld_abs()) that this frame-less backtracker
-> + * cannot follow into the caller, so fall back to marking all
-> + * scalars precise. subprog_info[1].start is the first insn
-> + * after the main program, so the main program is unchanged.
-> + */
-> + if ((mode == BPF_ABS || mode == BPF_IND) &&
-> + idx >= env->subprog_info[1].start)
-> + return -ENOTSUPP;
-> if (!(*reg_mask & dreg))
-> return 0;
-> *reg_mask &= ~dreg;|
-> 
+A tracing program can be loaded with the BTF of a module and the ID
+of a vmlinux function. The kernel then attaches it to the module
+function but with the vmlinux prototype. If the two prototypes differ
+the program reads the arguments as wrong types. Even worse, if the
+module function takes more arguments the trampoline doesn't save
+them. A tracing multi link has the same problem with its IDs.
+And libbpf makes such pairs itself for "fentry/mod:func" and for
+module globs, since it searches the types of vmlinux first.
 
-This obviously can not be applied :(
+Patches 1 and 2 make the kernel take the FUNC of the module for such
+an ID when the module has a FUNC of that name, at load and at the
+creation of a tracing multi link. Loaders which pass the vmlinux ID
+keep working and get the prototype of the module function. Patch 3
+makes libbpf look up the functions of a module first. Otherwise a
+glob for a module passes both IDs of such a function, which are one
+target now and are refused. Patch 4 is a minor fix: a glob for a
+module also takes the functions of vmlinux which the module doesn't
+have, and the kernel then refuses the whole link. libbpf now skips
+them by the symbols of the module in /proc/kallsyms. Patch 5 tests
+the kernel and libbpf.
+
+The vmlinux ID can't be refused with the BTF of a module, because
+pahole and resolve_btfids dedup the BTF of a module against vmlinux
+and a module function with the name and the prototype of a vmlinux
+function is merged into the vmlinux FUNC. The vmlinux ID is then the
+only way to attach to it. A separate series [1] makes libbpf keep
+such FUNCs in the BTF of a module, which takes effect once pahole is
+built with it.
+
+  [1] https://lore.kernel.org/bpf/20261216120606.15089-1-a.s.protopopov@gmail.com/
+
+v4 -> v5:
+  * Rebase on bpf-next
+
+v3 -> v4: https://lore.kernel.org/bpf/20261208093209.291091-1-a.s.protopopov@gmail.com/
+  * Look up only FUNCs of a module first and keep the single loop
+    over the types in the glob (Andrii)
+  * Reuse libbpf_kallsyms_parse() (Andrii)
+  * Read the symbols only when the glob matches a FUNC of vmlinux,
+    take only function symbols and check read errors
+  * Drop the fentry subtest of module_attach, which can't show the
+    choice of libbpf as the kernel remaps the ID
+
+v2 -> v3: https://lore.kernel.org/bpf/20261207162225.83915-1-a.s.protopopov@gmail.com/
+  * (new patch 4) Skip the functions of vmlinux which the module
+    doesn't have in a glob for a module
+  * Take the FUNC of the module instead of refusing the vmlinux ID (Alexei)
+  * Name the function btf_remap_func_id() (Jiri)
+  * Test that the prototype of the module function is used and that a
+    glob for a module skips the functions of vmlinux which the module
+    doesn't have
+
+v1 -> v2: https://lore.kernel.org/bpf/20261204154705.1411391-1-a.s.protopopov@gmail.com/
+  * Refuse the ID in bpf_check_attach_target(), which logs why, and
+    fix the Fixes tag (patch 1)
+  * Don't search the module twice when it has no function of that
+    name (patch 3)
+
+v1: https://lore.kernel.org/bpf/20261203172617.1137735-1-a.s.protopopov@gmail.com
+
+Anton Protopopov (5):
+  bpf: Use the prototype of a module function for a vmlinux ID
+  bpf: Use the prototype of a module function in multi links
+  libbpf: Look up the functions of a module first
+  libbpf: Take only functions of a module for a module glob
+  selftests/bpf: Test a vmlinux function ID with the BTF of a module
+
+ include/linux/btf.h                           |   1 +
+ kernel/bpf/btf.c                              |  46 +++++--
+ kernel/bpf/syscall.c                          |   1 +
+ kernel/trace/bpf_trace.c                      |   5 +
+ tools/lib/bpf/libbpf.c                        | 130 +++++++++++++++---
+ .../selftests/bpf/prog_tests/module_attach.c  |  22 +++
+ .../bpf/prog_tests/module_fentry_shadow.c     | 119 +++++++++++++++-
+ .../selftests/bpf/progs/test_module_attach.c  |  20 +++
+ .../selftests/bpf/test_kmods/bpf_testmod.c    |  10 ++
+ 9 files changed, 318 insertions(+), 36 deletions(-)
+
