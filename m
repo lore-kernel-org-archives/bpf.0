@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447392;
-	b=E/SUs6+dw3dCqscBiP/luH5u8KSQpeHzTAx7mLg80JLrl6bau1+uqiPdiiWFZOFfjxsC
-	 SiwUbA2r+AsLkb3tKPQd04N8JUtb0gjmUTWKDYH4eRAJQ2PDfN+tCCgSq/Wlq1PDGRQ6s
-	 ZEWcpqayj1DOSJsBkW6MBWdITz+E57wGdbuwzXSzUJWX9WXE7H2bdf0WkOy0rrsCiEVaW
-	 e1olrMmlJMkcZiRQMJGFLP5RmOYCqdgsgf34nRO7fjce2PwB4jpK5af+vprrGljTW+f+/
-	 XflX7fj2LqMZ3wXe3g+jZ0c2vMekd5/vfduMztgnFmF0J2ovVCn8LKPaLyLRaUQ2+gw==
+	t=1797447427;
+	b=PgTHBQqZsrfSr1qBKxS7PCYTDP6Ps7RjKxjPsMAAkyv1OJEM0X9PcicBXM6a3Uf6hAS1
+	 qLKFEec/HLCHNbmFzTsPAMg3GopZtp2n4+3cCJ5YYm7NTIbcUAmYPDsGCRcWLm8D6/F02
+	 4hBiPdb00PR6OjdCcx6W+QZ2sFKYEP6yUvReddhulqNOCWK9g2SeyiVZ+qkR3o8Ch5zyl
+	 B4yKCAs4KvBOjvh7i2Dgx+xaOEm7BFNqYiXw297Kw6OOjNYbLWXik+Tzk0arSA4zaWg1V
+	 6qNAqpmBBa4nQknVutuXv7AA+/8JQuXwznGLpYnL3oUwXxwgoq/+dqxMuKVfciYWC5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447392;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6h0B70ppdrShs8m96/DI0aaMVZnjCmBwkN9ot531hIo=;
-	b=YS6xv/m0O35Qu4je78yPm7pBrFldh2PFFFLn1cPbxoi8bt/hZdaqqKJmpCiKqo0oZDAS
-	 MAwLLwPzg4bSjeNDcn/nceU531MotWIAnwI1Y3lZLvpyvEuBT1V1OxXdDVj0IiY56fnKu
-	 S8h9QY4zC4hQNq8D34r/KhWaPrrfYsj/Q1/K4Zquu1n7bh48itCr8SXPFHHkZsq11jlCR
-	 /BZz0nVxSOQEJI40bDpOIzkx5EH7fJ2c7ylUIW7C64RBJNyOX5fyOdu/gW43jHbqBuZMV
-	 BoErR59dVqBkiuTFfUUjWZiTYROtDLfajHpZQmnqKBfsvRvaqSEQAJaKdC+zKzGF6+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447427;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ca+UOiGhcDCEuSWqPKYwumyCZqs+KnNlEocSrDCc7Us=;
+	b=OiEMQOF1By5Nng3zegdI2iq0nywgQ+dcO0M20Vb3AMRUgMoVgY7tjDwN9ddVIgbbqqFc
+	 SkLHesfQRY7y2of6u5ZtBUGoDxEZ3GwGvJwdtnHoPB1/VjJRlusRqicJBDbC81Zjkw8qK
+	 W8WskdYU6P/n1WW/RIlLHGnLa/74yDJOgqmk6sSyDGk1O+6jUsLje5NsqyQ3Da5koTTFU
+	 QkektgwfOMpx6tFCJ8HtKQW0ldCO2/O3f4edTQxozZrH3WbiAoSaYxsNLVtQ5yaY9ekyh
+	 2nY4so22sKYYq0uYA3aM2v8GEAeRImMsNQ45pEUrJ10hjrgnuxYYDA7QiKDBO4cGFJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t0.technology;
-	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=GPxxRHIo;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hECF63uy;
+	arc=none smtp.remote-ip=95.215.58.12
+Received: from mta1.migadu.com (out-12.mta1.migadu.com [95.215.58.12])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451C2606A6BD
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 18:56:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 451C2606A6BD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5ED606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 18:57:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B5ED606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=GPxxRHIo
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so1205017a91.1
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 10:56:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797447392; x=1798052192; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6h0B70ppdrShs8m96/DI0aaMVZnjCmBwkN9ot531hIo=;
-        b=GPxxRHIoVfQ0VDsnYxxd669lRltNC2+lww+dn/pIMqbWcWgYZJ81okQwn3FTzewH/f
-         n/dPYqXukJKXluMkk5tKDRBF1N6opatRtfj9AAdEklBwxUfVjVrB99nvx5YoXNBQvZin
-         gLmwP2fslF252pnv8Wkxkz7i5aqNXZi271eO/lZ1yY8PZN021QrCQ/1OQhYpH+4TgePJ
-         61oPdmYGUatzbh7FMVrvT0hwupK0rTKm72PfVKx8NJ7qGBonKSaV0YsGXQObr3dqlxV7
-         Yl4PdLwvQgBIctKe2PwIOX4Aw7al8OtNRwv1hIWd3YkGxqjtyUY1CknHO5chk+auZzzY
-         ccGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797447392; x=1798052192;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=6h0B70ppdrShs8m96/DI0aaMVZnjCmBwkN9ot531hIo=;
-        b=De9OtEhvCWfFEAzz8XWFeo571F8K18uw9jglkKcr3pp/nwwK4uLl2M4FxU4eba26py
-         QEdf64RrgTlPQmCCsNupjLzdRic/CsR2GVUxHSst5+9ssAbG58l/0kOifMiCCG+x+MER
-         MSurEImIig/zq3EF0gq4Eij38o/7NBDFV0BQGieJJFsgVQvoA3GZwt4KYRjPzjBS8Xx5
-         sCpPKHbCr6tOxdbR3ktV37eSjpUA1TL87gDAJvjU9nq+vsxG1VYiUL7VIU40Vk9bRvfM
-         Mf4aBAOok+5u8y3j0fBrpjXEaOtYzOekGDLCCTT+9XSjg7hE7NllEBxq7/k/GBosbuOi
-         OzQA==
-X-Forwarded-Encrypted: i=1; AL+hErEnnDjuOS7eK4vYNpTrX1bnqfU1wly+7B4C8fhejY1S2DPZs0wsfpEseoJSm2sjRfnbAJ8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWQayouz+5Ivgx4VK/jHc12Q6HWJxXHpqcCgpzo7ZnrHzeYoKT
-	ig+xBahnxAwoJh8U0M46dXnabv/t1SMKN87RVe5qXdDsVF8Kfk+BB+HXuFfbtmsM0Zg=
-X-Gm-Gg: AZFdTZfKQMzubee8WuU351AhkUEaNT6MkOZUBCQvHsGOlMGUxDnnN/aWkAJtPA+phl+
-	WA6+Z0I3ACpGnyAoz4Xcuczt4+p7uaF9/zC1NyH1dRCdUH8nNgjK34V3t+gHGDE50+z1xRqs8DX
-	gaA3NHjijE9FcX/GYn0LCiWzizSO4dsaQzgbncbDNah32/kDQ1sSvDTzJLT+1mnBEPflmRxvEAo
-	IAWrh/MTrcpLsS1qMi5j/oHyKCoaRWqQHHLGAmIlv2Bzn29rXUROEWkgVH4xAiZN9F11LobP3yY
-	2nNtHgpZU4mpi+Hof7xSdpEyOYU7D3LHl4uytPvGnYCCK7BR96Zd2Qqy5N+eC/R9X05Nd9iLbfc
-	p+PTiCobDnzYOBsBZh2eAWW6Uy/Fta+JpV7Nbqm4vUo8aP6koZOCp0u2Fe4ZmrBVBBRnBFlebUl
-	XyJdmLER22Ufs5scEMBKHypr6FFIvWjjrSZAcSnUM+aT+1WPRcPQS6iOAuLzsOY5ZNI9bNcpXaf
-	c+oA0mdYFBNgJgH0D3Cmo6j7z/OJ6edI2nTpxyaXiKaVedmupIroqnJd9cR1DGJTWdWLrWVoSvS
-	j8a8tewRBtXNOiNYyNjqUPhnmpPu/T9aCd3IAT2jYJTljS5Al+/zi8/9qqC/axst4eTFxgo2Dk+
-	GFXXFmnfpfRBxEy8=
-X-Received: by 2002:a17:90b:3845:b0:3b9:4877:abda with SMTP id 98e67ed59e1d1-3b94c73a09fmr2918336a91.5.1797447391686;
-        Wed, 16 Dec 2026 10:56:31 -0800 (PST)
-Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a66903sm53914515ad.39.2026.12.16.10.56.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:56:31 -0800 (PST)
-From: Graeme Smecher <gsmecher@t0.technology>
-To: gsmecher@t0.technology,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH bpf 9/9] xdp: copy frags when converting an XSK zero-copy buff to an xdp_frame
-Date: Wed, 16 Dec 2026 10:56:22 -0800
-Message-ID: <20261216185622.5655-10-gsmecher@t0.technology>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216185622.5655-1-gsmecher@t0.technology>
-References: <20261216185622.5655-1-gsmecher@t0.technology>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hECF63uy
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=eMe4M/zsECeht3u4YWqjbcnX9Pxu2loOOGfvJMEfLvg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797447423; v=1; x=1798052223;
+ b=hECF63uyOxkH0rCR1ZCNTGIxez1/RRAYasjqN8FdxWlH/V6uHJ7ELNlllwiiiehxaFQxDP/9
+ e28GYG6ildxaHnEXy60O/8PfYHfRi/QupHBAhleDskQAbeK2pkVYB0HHefo1t4MMfvE+XXW0ENP
+ e82J18mlmzOxVjicdz3+CVbs=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 060422fa41b21b2d;
+	Wed, 16 Dec 2026 18:57:03 +0000
+X-Mizu-Trace-ID: 060422fa41b21b2d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <395d1d72-a90c-4719-ad31-7a3bd136e865@linux.dev>
+Date: Wed, 16 Dec 2026 10:56:56 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -98,75 +58,113 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test uprobes and fork()
+ with busy mmap_lock
+To: bot+bpf-ci@kernel.org, bpf@vger.kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
+ peterz@infradead.org, ljs@kernel.org, jannh@google.com
+Cc: alexei.starovoitov@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
+ mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
+ liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
+ hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
+ x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
+ andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
+ linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ martin.lau@kernel.org, yonghong.song@linux.dev, mason@kernel.org,
+ ihor.solodrai@linux.dev
+References: <20261216034126.786115-5-jp.kobryn@linux.dev>
+ <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
+Content-Language: en-US
+From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+In-Reply-To: <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-xdp_convert_zc_to_xdp_frame() copies only the linear part of the buff.
-Multi-buffer packets redirected to a devmap or cpumap are therefore
-silently truncated to their first buffer. On ice with a 9000 byte MTU,
-9014-byte frames arrive as 3712 bytes.
+On 12/15/26 8:27 PM, bot+bpf-ci@kernel.org wrote:
+>> selftests/bpf: Test uprobes and fork() with busy mmap_lock
+> 
+> TL;DR: Test issue: the fork_inherit subtest may deadlock, freezing fork()
+> system-wide, on kernels without the dup_mmap_sem fix, and rarely on fixed
+> ones, instead of failing cleanly.
+> 
+>> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+>> new file mode 100644
+>> index 000000000000..b82f80d17e99
+>> --- /dev/null
+>> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+> 
+> [ ... ]
+> 
+>> +static void test_fork_inherit(struct uprobe_busy_mm *skel)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	detacher = fork();
+>> +	if (detacher == 0) {
+>> +		struct uffd_msg msg;
+>> +
+>> +		struct pollfd pfd = {
+>> +			.fd = uffd,
+>> +			.events = POLLIN
+>> +		};
+>> +
+>> +		/* Wait for fork() to stop at UFFD_EVENT_FORK. */
+>> +		poll(&pfd, 1, TIMEOUT_NS / 1000000);
+>> +		bpf_link__destroy(link);
+>> +		/* Resume fork(). */
+>> +		_exit(read(uffd, &msg, sizeof(msg)) != sizeof(msg));
+>> +	}
+> 
+> [ ... ]
+> 
+>> +	child = fork();
+>> +	if (child == 0) {
+>> +		uprobe_busy_mm_func();
+>> +		_exit(0);
+>> +	}
+> 
+> On a kernel that does not have 2df4875c5ca8 ("uprobes: Replace
+> dup_mmap_sem with per-file synchronization"), for example an older kernel
+> or one with that commit reverted, can this subtest deadlock instead of
+> failing?
+> 
+> The parent's fork() runs dup_mm(), which takes percpu_down_read(&dup_mmap_sem)
+> via uprobe_start_dup_mmap().  Before the old dup_mm() reaches
+> uprobe_end_dup_mmap(), dup_mmap() ends in dup_userfaultfd_complete(), which
+> sleeps in userfaultfd_event_wait_completion() until the UFFD_EVENT_FORK
+> message is read.
+> 
+> Only the detacher reads it, and it first calls bpf_link__destroy(link):
+> 
+> bpf_link__destroy()
+>   bpf_uprobe_multi_link_release()
+>     uprobe_unregister_nosync()
+>       register_for_each_vma()
+>         percpu_down_write(&dup_mmap_sem)
+> 
+> That waits uninterruptibly for the parent's read hold, so the
+> read(uffd, &msg, sizeof(msg)) that would resume fork() is never reached.
+> 
+> The pending writer also blocks every later fork() on the machine in
+> percpu_down_read().  The test_progs watchdog sends SIGSEGV to the main
+> thread on WD_KILL, but main() installs crash_handler for SIGSEGV, and the
+> TASK_KILLABLE wait in userfaultfd_event_wait_completion() is not woken.
+> The run hangs until something sends SIGKILL to test_progs.
+> 
+> The same structure can also hang on a fixed kernel in an unlikely case.
+> If the detacher's poll() times out before the fork event is queued, its
+> read() returns EAGAIN and it exits.  The parent's uffd keeps the context
+> alive, so the later fork() waits forever.
+> 
+> The fork_not_blocked and attach_not_blocked subtests fail cleanly when the
+> behaviour is wrong.  Should fork_inherit also resume fork() regardless of
+> what the detach does?  For example, the detacher could run
+> bpf_link__destroy() in a thread and read the uffd message after a bounded
+> wait, so that an unfixed kernel gives a failed assertion rather than a
+> system-wide fork() freeze.
 
-Copy the frags as well.
-
-Tested on ice (E810): 5000- and 9014-byte frames now arrive intact
-through both devmap and cpumap.
-
-Fixes: 24ea50127ecf ("xsk: support mbuf on ZC RX")
-Cc: stable@vger.kernel.org
-Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
----
- net/core/xdp.c | 39 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
-
-diff --git a/net/core/xdp.c b/net/core/xdp.c
-index 1d679e8fd649..f4c327ac8f45 100644
---- a/net/core/xdp.c
-+++ b/net/core/xdp.c
-@@ -607,6 +607,45 @@ struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
- 	xdpf->frame_sz = PAGE_SIZE;
- 	xdpf->mem_type = MEM_TYPE_PAGE_ORDER0;
- 
-+	if (unlikely(xdp_buff_has_frags(xdp))) {
-+		const struct skb_shared_info *xinfo;
-+		struct skb_shared_info *sinfo;
-+		u32 i, nr_frags;
-+
-+		/* Like the head, copy the frags into order-0 pages, so that
-+		 * xdp_return_frame() releases the whole frame with put_page().
-+		 */
-+		xinfo = xdp_get_shared_info_from_buff(xdp);
-+		sinfo = xdp_get_shared_info_from_frame(xdpf);
-+		nr_frags = xinfo->nr_frags;
-+
-+		for (i = 0; i < nr_frags; i++) {
-+			const skb_frag_t *frag = &xinfo->frags[i];
-+			u32 len = skb_frag_size(frag);
-+
-+			page = dev_alloc_page();
-+			if (unlikely(!page))
-+				break;
-+
-+			memcpy(page_address(page), skb_frag_address(frag), len);
-+			__skb_fill_page_desc_noacc(sinfo, i, page, 0, len);
-+
-+			if (page_is_pfmemalloc(page))
-+				xdpf->flags |= XDP_FLAGS_FRAGS_PF_MEMALLOC;
-+		}
-+
-+		xdpf->flags |= XDP_FLAGS_HAS_FRAGS;
-+		sinfo->nr_frags = i;
-+		sinfo->xdp_frags_size = xinfo->xdp_frags_size;
-+		sinfo->xdp_frags_truesize = i * PAGE_SIZE;
-+
-+		/* On failure, free the head and the frags copied so far. */
-+		if (unlikely(i < nr_frags)) {
-+			xdp_return_frame(xdpf);
-+			return NULL;
-+		}
-+	}
-+
- 	xsk_buff_free(xdp);
- 	return xdpf;
- }
--- 
-2.47.3
-
+Makes sense. I'll adjust so calling destroy can't block the path that
+allows fork() to be resumed.
