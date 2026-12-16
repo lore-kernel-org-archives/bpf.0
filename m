@@ -1,66 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416650;
-	b=ShgPpBvLQ5NMkNrBMSUDFo1+V3atDNCfeUKgYXCHd1RcgCHIDP5CDTH+LZBJxoEBnhfN
-	 imF8wZnllsonhvAMP5YIOF1DrwtpncfmZKgvcefsQ02HRmSB7E30RbQvKKg3PfTEjGd0u
-	 XzOIqvn2vLck6z+VrNtrJfRtHFWGIDZbxCG8BRaGUQ54KbDAv7QKX74Lbpa1uQoaBImHI
-	 2gaenmLh5b7c6OUQgnA+UZCr6e0ecRANEg93gKXE2oTpaRJclAtpnwIQluwjFToabacJ/
-	 r7VwYpyskKsJ2YzmxxRuFs/OSqqWE908j4TUUhvny5RIaT1QUaRB/OIcnSAPDxti+EA==
+	t=1797416646;
+	b=RN1Wr3dP7frhAwrJrA0w9qAMMsTZqDf8KKTLTqdFNVsU6sFxUz23iCuQmq3VuXBxosG8
+	 x9CM2hlxDPQQjvNb9PBw62BbT9umaXzetp0U62jmX7+B3Y90YRAZwwQ0GujpjtNDS5B0r
+	 Y0EqbzA1g+KukmWY9N3zTdFVTyPoxmsWhdOnPcsS+BLJOhtHbjH3w/n8kMsJG1yL0grtZ
+	 P0/vpHh13IZbwVlKDEncvyzQ7YNWsI7UcaBFrIlIykqE2MI13+IJo9D5BeWnQv9jCdQuU
+	 o6nu/zOASRztYOKCwBBPNbCy0+MZa14Fg6gQwwFk83gTi++ryh1DlBTSiRDRsjr/gcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416650;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EQU8CSc0yRYmH0ZsgLxZBSC1Xo0RJ9PUXD93RrRRmEI=;
-	b=D1PnO9Yd9lawh6ApCvEcZnGmvdUSMkCHP9WNIdewr8ZzoNTkezvpZJ9gPFHComY5W319
-	 IZu67HGHl5H0M3wTt2ew9f6o8rE4NlKWLdT17F37kZmYu/IxUqgnrYeWv4aZtUpGKRg+n
-	 0Z4ups2Zc3etlKo7R0kBeokxjIyicUgcUCYDl5lY5XD63HN5znA5PXT+QawkN3xZU+/M7
-	 wDtmQpUV1MHE1OT14kAMZZNDGTF7aImhJVjXn2uQOpkwaeLeVfwrmc6EYmSvD+pYr8T28
-	 RTe3nynwcwDzNZDU5K+2rS85wMpN4ZZ1xv6f5/JiJ0oaCKdrDszjqF1V9vFNA1PVyHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416646;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=YraTwOEVm9McI4pcBTurQAqyXMeEvzVlbeqyNMTGTH0=;
+	b=EsPb3CBTNrAuhKUt4hQ7Hdle7zYmnywyY2AAgOUT9AO98gi8qFDD6pLsPRS8xf07yVkV
+	 vfpn+OjQWF8vWflAtJd+BPa41QlMsdLYghFJmzEqgVGPxoa4EjwJW3vAOHn5xyvclAN6J
+	 0QODgBEHTm0si6o4U/LhHdJ05rng57WQGdy1V/o6Qgh9dD0s+KPotm/q3U8GxFGdCjkXK
+	 DGfkanHvBWG8z8anNXInUzt18tpPPBk21BtnbE0SSF8XEPAlG8cDYEapbJzVnbcQtvSCS
+	 fsDbASXm65dXJM/BIshoAA/t6U/e/ZheuuRlCIWaraajVOL3V3AqBua/UmAPHVdu5sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S3YGtWP/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=IuRC3opY;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BF6606E97F;
-	Wed, 16 Dec 2026 10:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9CCB606E968;
+	Wed, 16 Dec 2026 10:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9CCB606E968
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3YGtWP/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F245C1F01570;
-	Wed, 16 Dec 2026 10:24:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416650;
-	bh=EQU8CSc0yRYmH0ZsgLxZBSC1Xo0RJ9PUXD93RrRRmEI=;
-	h=From:To:Cc:Subject:Date;
-	b=S3YGtWP/+ByupwUj/CAVdH9x+PyZu2Zw0XeQ1Kcm6rQmIiJx8ObfU34TPi+TIWBHv
-	 gWUUc2F8J3ItlUpgVu9WR8cjVuh+WZaP46TEcanJC+kIUJzClKOpIhqxfsjWRsEebx
-	 fRhApbOrk/ChlWZKyp3Z2uuUF23Dwxsk6q6jP/yw2S+eLtzB/Pa1ku/fj/gFY7TXeQ
-	 81vHUp9dAGJjm3KNGhLkJPaSB9wqbr3ihrFnks7mUaspYZHA3lxvV3sO88c2zQEgox
-	 O1vl4BuJXYhnhbFRHPDC37DHb2ZV/QxPKiaNjPbqgXesbMXa4HoQC4/zMxpXRFUiHO
-	 +eDsgifVyUuKg==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=IuRC3opY
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq94f2twlzKnF8;
+	Wed, 16 Dec 2026 11:24:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797416642;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YraTwOEVm9McI4pcBTurQAqyXMeEvzVlbeqyNMTGTH0=;
+	b=IuRC3opYG5N23nDVtF/ztaGhM3tEvsEl6y8oKqiUH0j8IkuHwVLRCGwTwXTMYXOGDsa5tY
+	/yto8mXVlR1CQZXd3UDlS0jG8neiG+rJzozULRW0jhYhLKhQPJ14jOhxpphrqYo6qcJKAM
+	v/cRbOLZwQ8BCDDXqPjCBTcgtjxV1Ybp4NH1C6kaCCuzJO09owO/ukf4/vYkjZHsgvA2sn
+	ukw4cHm4ZaKpvtpW6JMn7tMzfE/xdUGUO66MW7yQFsFQkH9SaOJfyj5IKypM6nGh3CiD2o
+	K5xVDDEKqkWjVncvoAETqpGcWtj7imeSMWYrvTVfgKSpvf5K48WHVPrs47boQw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
 	Jesper Dangaard Brouer <hawk@kernel.org>,
 	John Fastabend <john.fastabend@gmail.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Stanislav Fomichev <sdf@fomichev.me>,
-	Simon Horman <horms@kernel.org>
-Subject: [PATCH net v2] xsk: use pinned UMEM pages for zero-copy Rx frags
-Date: Wed, 16 Dec 2026 11:23:58 +0100
-Message-ID: <20261216102400.1409776-1-bjorn@kernel.org>
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v9 6/6] igb: only allow runtime PM if the device can wake up
+Date: Wed, 16 Dec 2026 11:23:44 +0100
+Message-ID: <20261216102346.2580138-7-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216102346.2580138-1-antonio@mandelbit.com>
+References: <20261216102346.2580138-1-antonio@mandelbit.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -70,163 +97,106 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jq94f2twlzKnF8
 
-From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+igb lets the device be runtime suspended even if it can't signal a
+wake-up from D3. Such a device doesn't notice the link coming back, so
+the port stays down until it is resumed from user space.
 
-xsk_buff_add_frag() passes xdp->data to virt_to_netmem(), but the
-address is in the UMEM vmap(). With CONFIG_DEBUG_VIRTUAL=y, the 9K
-receive case of drivers/net/xsk.py BUGs on E810 and X710 in netdev CI,
-without kernel changes or error injection.
+Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
+that can't wake up no longer runtime suspend, even with power/control
+set to auto. Checking it when scheduling the suspend, rather than at
+probe and remove as e1000e and r8169 do, keeps the runtime PM usage
+count balanced if the result changes while the driver is bound. Check
+it again when suspending, as it can change after the suspend was
+scheduled, e.g. through d3cold_allowed.
 
- kernel BUG at arch/x86/mm/physaddr.c:28!
- RIP: 0010:__phys_addr+0x3a/0x50
- Call Trace:
-  <IRQ>
-  ice_clean_rx_irq_zc+0x16a/0xba0 [ice]
-  ice_napi_poll+0x2b3/0xfa0 [ice]
-  __napi_poll+0x2c/0x1e0
-  net_rx_action+0x122/0x2a0
+Tested with the 82576 emulated by QEMU.
 
-Without the debug check, x86-64 gets the right address by accident. On
-other architectures, XDP helpers and the XDP_PASS copy can access
-unrelated memory.
-
-Look up the pinned page in umem->pgs[] instead. Headroom can push the
-data onto the next page.
-
-Frag consumers use the linear map of that page. Require lowmem, and
-for a frag spanning two pages, adjacent page addresses, which also
-covers KASAN tags. Multi-buffer pools check each fill entry, as any
-can become a frag. Other pools still get oversized frames as chains,
-so check their frags as they arrive.
-
-Leave the DMA contiguity check alone. Tx and pools without
-multi-buffer only need DMA contiguity.
-
-Multi-buffer pools now drop failing fill entries as invalid. On 32-bit
-HIGHMEM, such a pool can run out of buffers. In other pools, a failing
-frag splits the frame, and the rest arrives as a new packet, as with
-too many frags.
-
-Fixes: 51205f841a49 ("xsk: make xsk_buff_add_frag() really add the frag via __xdp_buff_add_frag()")
-Signed-off-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
+Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
+Cc: stable@vger.kernel.org
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
-Changes since v1
-- Keep XSK_NEXT_PG_CONTIG_MASK DMA-only. Check possible frag access
-  during fill validation for multi-buffer zero-copy pools (Björn,
-  Sashiko).
-- Check PageHighMem() and compare tagged linear addresses instead
-  of PFNs. Skip headroom when determining the span (Sashiko).
-- Check frags as they arrive on pools without multi-buffer. They skip
-  the fill check, but still get oversized frames as chains.
-- Describe the possible effect beyond x86-64 (Sashiko).
+v9: check pci_dev_run_wake() again when suspending, as it can change
+meanwhile (Sashiko); comments; dropped Janis's Reviewed-by, as the patch
+changed
+v8: no changes
+v7: mention the wake-up condition in two comments (Sashiko)
+v6: no changes
+v5: check pci_dev_run_wake() when scheduling the suspend rather than
+at probe and remove, which keeps the usage count balanced (Sashiko)
+v4: no changes
+v3: no changes
+v2: no code changes; mention the tested hardware
 
-v1: https://lore.kernel.org/netdev/20261204160411.1167875-1-maciej.fijalkowski@intel.com/
+Note: igc has the same issue: igc_probe() also allows runtime PM
+regardless of pci_dev_run_wake().
 
- include/net/xdp_sock_drv.h | 29 +++++++++++++++++++++++++++--
- net/xdp/xsk_buff_pool.c    | 18 ++++++++++++++++--
- 2 files changed, 43 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/intel/igb/igb_main.c | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-index 4026d6eaa..ff7f96dcf 100644
---- a/include/net/xdp_sock_drv.h
-+++ b/include/net/xdp_sock_drv.h
-@@ -157,22 +157,47 @@ static inline void xsk_buff_free(struct xdp_buff *xdp)
- 	xp_free(xskb);
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index 1e8972f..0e4ce7d 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -5666,6 +5666,15 @@ static void igb_watchdog(struct timer_list *t)
+ 	schedule_work(&adapter->watchdog_task);
  }
  
-+static inline bool xsk_frag_mapped(struct xsk_buff_pool *pool, u64 addr)
++/* A device that can't wake up wouldn't notice the link coming back while
++ * runtime suspended
++ */
++static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
 +{
-+	struct page **pgs = &pool->umem->pgs[addr >> PAGE_SHIFT];
-+
-+	if (PageHighMem(pgs[0]))
-+		return false;
-+	if (offset_in_page(addr) + pool->frame_len <= PAGE_SIZE)
-+		return true;
-+
-+	return !PageHighMem(pgs[1]) &&
-+	       page_address(pgs[0]) + PAGE_SIZE == page_address(pgs[1]);
++	if (pci_dev_run_wake(adapter->pdev))
++		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
 +}
 +
- static inline bool xsk_buff_add_frag(struct xdp_buff *head,
- 				     struct xdp_buff *xdp)
+ static void igb_watchdog_task(struct work_struct *work)
  {
- 	struct xdp_buff_xsk *frag = container_of(xdp, struct xdp_buff_xsk, xdp);
-+	struct xsk_buff_pool *pool = frag->pool;
- 	const void *data = xdp->data;
-+	struct page *page;
-+	u64 addr;
+ 	struct igb_adapter *adapter = container_of(work,
+@@ -5818,8 +5827,7 @@ no_wait:
+ 					return;
+ 				}
+ 			}
+-			pm_schedule_suspend(netdev->dev.parent,
+-					    MSEC_PER_SEC * 5);
++			igb_schedule_runtime_suspend(adapter);
  
- 	/* Duplicate fill ring entries map to the same xskb in aligned mode */
- 	if (unlikely(xdp == head || !list_empty(&frag->list_node)))
- 		return false;
+ 		/* also check for alternate media here */
+ 		} else if (!netif_carrier_ok(netdev) &&
+@@ -9802,13 +9810,14 @@ static int igb_runtime_idle(struct device *dev)
+ 	struct igb_adapter *adapter = netdev_priv(netdev);
  
--	if (!__xdp_buff_add_frag(head, virt_to_netmem(data),
-+	/* data points into the UMEM vmap(). Pools without multi-buffer skip
-+	 * the fill check, but still get oversized frames as chains.
+ 	if (!igb_has_link(adapter))
+-		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
++		igb_schedule_runtime_suspend(adapter);
+ 
+ 	return -EBUSY;
+ }
+ 
+ /* Once the failed suspend is over, igb_runtime_idle() schedules a new one if
+- * the link is still down. A device suspended meanwhile is left alone.
++ * the link is still down and the device can wake up. A device suspended
++ * meanwhile is left alone.
+  */
+ static void igb_rpm_retry_task(struct work_struct *work)
+ {
+@@ -9821,6 +9830,12 @@ static void igb_rpm_retry_task(struct work_struct *work)
+ 
+ static int igb_runtime_suspend(struct device *dev)
+ {
++	/* Whether the device can wake up can change after the suspend was
++	 * scheduled, e.g. through d3cold_allowed
 +	 */
-+	addr = data - pool->addrs;
-+	if (unlikely(!(pool->umem->flags & XDP_UMEM_SG_FLAG)) &&
-+	    !xsk_frag_mapped(pool, addr))
-+		return false;
++	if (!pci_dev_run_wake(to_pci_dev(dev)))
++		return -EBUSY;
 +
-+	page = pool->umem->pgs[addr >> PAGE_SHIFT];
-+	if (!__xdp_buff_add_frag(head, page_to_netmem(page),
- 				 offset_in_page(data), xdp->data_end - data,
- 				 xdp->frame_sz, false))
- 		return false;
- 
--	list_add_tail(&frag->list_node, &frag->pool->xskb_list);
-+	list_add_tail(&frag->list_node, &pool->xskb_list);
- 
- 	return true;
- }
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index a1951582e..55793b1cd 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -557,6 +557,18 @@ static bool xp_addr_crosses_non_contig_pg(struct xsk_buff_pool *pool,
- 	return xp_desc_crosses_non_contig_pg(pool, addr, pool->chunk_size);
+ 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
  }
  
-+static bool xp_check_rx_frag(struct xsk_buff_pool *pool, u64 addr)
-+{
-+	addr += xsk_pool_get_headroom(pool);
-+	if (!IS_ENABLED(CONFIG_HIGHMEM) &&
-+	    offset_in_page(addr) + pool->frame_len <= PAGE_SIZE)
-+		return true;
-+	if (!pool->dma_pages || !(pool->umem->flags & XDP_UMEM_SG_FLAG))
-+		return true;
-+
-+	return xsk_frag_mapped(pool, addr);
-+}
-+
- static bool xp_check_unaligned(struct xsk_buff_pool *pool, u64 *addr)
- {
- 	*addr = xp_unaligned_extract_addr(*addr);
-@@ -564,13 +576,15 @@ static bool xp_check_unaligned(struct xsk_buff_pool *pool, u64 *addr)
- 	    *addr + pool->chunk_size > pool->addrs_cnt ||
- 	    xp_addr_crosses_non_contig_pg(pool, *addr))
- 		return false;
--	return true;
-+	return xp_check_rx_frag(pool, *addr);
- }
- 
- static bool xp_check_aligned(struct xsk_buff_pool *pool, u64 *addr)
- {
- 	*addr = xp_aligned_extract_addr(pool, *addr);
--	return *addr < pool->addrs_cnt;
-+	/* Aligned chunks never cross a page, so only highmem can fail. */
-+	return *addr < pool->addrs_cnt &&
-+	       (!IS_ENABLED(CONFIG_HIGHMEM) || xp_check_rx_frag(pool, *addr));
- }
- 
- static struct xdp_buff_xsk *xp_get_xskb(struct xsk_buff_pool *pool, u64 addr)
-
-base-commit: a219d9ce3b857f5ee15fd9c410213d24e78a56e4
 -- 
-2.53.1
+2.56.1
 
