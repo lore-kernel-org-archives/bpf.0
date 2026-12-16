@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.241
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403994;
-	b=5dbZi+QP+/5cKCcLdNIvLEhINOVFz4ZsZnEShBQqsT+AsU5OMgABB529PqYoU3m+1rlE
-	 ms2/4ClBInhwXHywKR9r/AZ4IknQDOd7eEOHo8V0E7QVunz58oWCmZYIcikc6XEuSc4I3
-	 rxRkgFdeDLHchT5+JbHPTjFqOBZ/XUlWS8Ykl6u9go80KltaC3ZOL1MmauzLWQkfeq2U4
-	 jplY7c7hdaFNosR7jpME2L/kWTx/YoLOaeH51WCIO/lMelvxp66Lze7J+pP/0pAxjZt/+
-	 B+mTBv2utNYQJvvwZOMOolK2HnSl7dynwwxGsd6k0V9ru+oqplIZ4hYOtNjp1ZSozdg==
+	t=1797404783;
+	b=oZJmBIM1nt5PBmN2sWppeU4JBXoCrlOBugosb3+V1MH1fKidxVOF7C6Oz22zrQI2/i+I
+	 ChmSJgVxw8h/m67OoBI3YC4jLwmK3DobFSsS0a44HxQHfiyanNgNMY+mMThouxjzWGIwB
+	 WxgK7B909jgLJtwlT9tJiQQIF503BHoZqeysvHPMxe2RVdZNRhTzRah9TnkIHrTGR0F/O
+	 C/o5ZAPnBwhClpZr1fXCC2vDy1aowmrTTBeWWRDa3LCly4dAA7+u+SA8pNsm8CnUt8qIj
+	 1swZJlNO/P7qFeNm2YqIJJCZBX8PP0bavPkmcQxmeAZ6BvYX7RN2zgZ3EdOubPfF+rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403994;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=toTYO6RdWZqvGJrBljVZ7t5Q8ReLEdRmfHY2M0mJS2U=;
-	b=fkQiB3YfhBLEoGCFHcqNBI/tAbfoW/GFtROm0EsfvohI2cvTiUTNemW51PsKhgPvnavK
-	 3vxZyJe/tjN5342FkuDPiLxN3MOibeRMZeXR/JK++EIXtsQot3y3CGU6YaNkQqTE+0QAx
-	 sPqP6IwF9ewcCeu6LNaPw6Ys4G78i2xlFvb9jMoatdK/iJ1NuW+pV5yluw40xH498ZIIw
-	 Vv8mZAlr7P7QsOtz0HeCGXwWGckZO/4wweiBj0TqmwmCo4IG7CLePFyuptWAFNW2YyDdz
-	 tMqhJub7v8YG1gzYCzXBZq+reMvo+nrfZK7omsk4SQUfut8HMCEAGQxMbQUiv5YDaRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797404783;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uw7y7sJQcThm8aX3aq8jpBF0qnXRuIjMiY7qbSFiK3k=;
+	b=RxyB8pQYzqSJrEciAvCR+ay+mi50R9CTrjjB9zqH2iW68O0JkzzE0vzyNRVhojsG8+FT
+	 uasEMewD50OP7H8ZfPe9fyhn6DQFrEHOxSt6HJlw9WSYNXi/pxMc3UYrSvrfJRrNGR9qO
+	 ggjgrorZDqWKnXHfg/q0aZtqWLEEjECQoSbdHX2rqe9ljhOtgJCgcoI/zC+MCroPKRW6h
+	 CusSR1pahlWwjqLFqlnEbZgoSQiUaajgVFn7t40Dq1lMusXEsIGjlS4p/odO/8IBfEE3k
+	 9ysBpQTsVL04yltt+yukKSy9FeLMTfCnHzT4l1B6WP6iBHpsutuc7cQh8SN5CoHYuJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gwaOPM4P;
+	arc=none smtp.remote-ip=91.218.175.241
+Received: from mta0.migadu.com (out-241.mta0.migadu.com [91.218.175.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C170606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 06:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C170606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jq4NQ6b2Mz1rqw0
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 14:52:22 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id AF1AA406C0
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 14:53:03 +0800 (CST)
-Received: from [10.67.111.192] (unknown [10.67.111.192])
-	by APP4 (Coremail) with UTF8SMTPA id gCh0CgB3nsFONSJr2tchBQ--.60900S2;
-	Wed, 16 Dec 2026 14:53:03 +0800 (CST)
-Message-ID: <8272860e-888d-4842-9b77-af33e535784f@huaweicloud.com>
-Date: Wed, 16 Dec 2026 14:53:02 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECAF606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 07:06:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ECAF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gwaOPM4P
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MhkafTKAmxW9Ulgj2PZVeXWmuRK5lv8KnYCuQifhNrg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797404779; v=1; x=1798009579;
+ b=gwaOPM4Pls881RlKy5IvKWF02iY6bXmud+RaTnFg7WnuWofc7+8eYbPJ727CTVuthVV1KLAR
+ 5gyK10sI3yLa2QSDy6NPydy8SbzL6SUTCpO8wIxcBTJfMhhsgjNvrSI1DC8iOHnsYA+wvDWz0Bv
+ Ty3A2iG3LoU0WIAtOnuoq6kQ=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4c6f130a07eb70ad;
+	Wed, 16 Dec 2026 07:06:19 +0000
+X-Mizu-Trace-ID: 4c6f130a07eb70ad
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <361493ac-39c6-4137-92e2-aa36a8057226@linux.dev>
+Date: Wed, 16 Dec 2026 15:06:06 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -52,110 +59,149 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 03/10] bpf, docs: Document the overwrite mode
- of BPF ring buffer
-Content-Language: en-US
-To: Kumar Kartikeya Dwivedi <memxor@gmail.com>, bpf@vger.kernel.org
-Cc: Tamir Duberstein <tamird@kernel.org>, Alexei Starovoitov
- <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Eduard Zingerman
- <eddyz87@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, kkd@meta.com, kernel-team@meta.com,
- Xu Kuohai <xukuohai@huaweicloud.com>
-References: <cover.1797349889.git.memxor@gmail.com>
- <145a37c329ca6ba95db2ed52058e435a96751208.1797349889.git.memxor@gmail.com>
-From: Xu Kuohai <xukuohai@huaweicloud.com>
-In-Reply-To: <145a37c329ca6ba95db2ed52058e435a96751208.1797349889.git.memxor@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH v1 bpf 3/3] selftest: bpf: Parse 3WHS ACK for Passive TFO.
+To: Kuniyuki Iwashima <kuniyu@google.com>, Alexei Starovoitov
+ <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Amery Hung <ameryhung@gmail.com>,
+ Simon Horman <horms@kernel.org>, Kuniyuki Iwashima <kuni1840@gmail.com>,
+ bpf@vger.kernel.org, netdev@vger.kernel.org
+References: <20261216054342.1697307-1-kuniyu@google.com>
+ <20261216054342.1697307-4-kuniyu@google.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261216054342.1697307-4-kuniyu@google.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:gCh0CgB3nsFONSJr2tchBQ--.60900S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxury7XF18KFWDWF4fXw1DKFg_yoW5Cry3pF
-	WFgw1Fvrsrtwnakw1vqa4xAFy09an8JayrJ3s5Kry8Cws8tr1YvFyrtayag3yakr95Gw10
-	qrWqg34rAFyDAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvK14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
-	Cq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0
-	I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r
-	4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2kI
-	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbV
-	WUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF
-	67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
-	IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF
-	0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxh
-	VjvjDU0xZFpf9x0JUd-B_UUUUU=
-X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
-On 12/15/2026 11:52 PM, Kumar Kartikeya Dwivedi wrote:
 
-[...]
 
-> +Overwrite mode
-> +--------------
+On 12/16/26 1:43 PM, Kuniyuki Iwashima wrote:
+> Currently, no test covers the scenario that preceding commits fixed.
+> 
+> Let's add a test case in bpf_tcp_ops_hdr.c to see if 3WHS ACK for
+> Passive TFO can be parsed.
+> 
+> We could add the same test case for legacy SOCK_OPS later if really
+> needed.
+> 
+> Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+> ---
+>  .../bpf/prog_tests/bpf_tcp_ops_hdr.c          | 92 ++++++++++++++++++-
+>  1 file changed, 91 insertions(+), 1 deletion(-)
+> 
+> diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c b/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
+> index 244605e69e40..4f7302422f4f 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
+> @@ -71,7 +71,97 @@ static void run_hdr_opt(void)
+>  	close(cgroup_fd);
+>  }
+>  
+> +static int wait_for_estab(int fd)
+> +{
+> +	struct tcp_info info;
+> +	socklen_t len;
+> +	int i;
 > +
-> +In a ring buffer created with the ``BPF_F_RB_OVERWRITE`` map flag, a reservation
-> +doesn't fail just because the ring buffer is full. It overwrites the oldest
-> +records instead, so the ring buffer always holds the most recent data. A
-> +reservation still fails if it would have to overwrite an uncommitted record.
+> +	for (i = 0; i < 100; i++) {
+> +		len = sizeof(info);
+> +		if (getsockopt(fd, SOL_TCP, TCP_INFO, &info, &len))
+> +			return -1;
+> +		if (info.tcpi_state == TCP_ESTABLISHED)
+> +			return 0;
+> +		usleep(1000);
+
+
+Please use a busy loop with usleep; the framework has its own watchdog.
+
+Nowadays, the host running BPF CI is under high load, and we have observed many
+connect timeouts even when the timeout is set to 1s. This is especially true for s390x,
+which is just an emulator.
+
+> +	}
 > +
-> +The read-only page mapped before the data area holds three ``unsigned long``
-> +counters in this order: producer position, pending position (used only by
-> +producers), and overwrite position. The overwrite position is the position of
-> +the oldest record that has not been overwritten yet. The producer updates it
-> +before the producer position, and it is always less than a ring buffer size
-> +behind the producer position.
+> +	return -1;
+> +}
 > +
-> +The producer doesn't wait for the consumer, so a record can be overwritten
-> +while it is being read. The consumer has to read first and check afterwards:
+> +static void run_hdr_opt_tfo(void)
+> +{
+> +	int cgroup_fd, lfd = -1, fd = -1, afd = -1;
+> +	struct bpf_tcp_ops_hdr *skel = NULL;
+> +	static const char data[] = "TFO";
+> +	struct bpf_link *link = NULL;
+> +	struct netns_obj *ns = NULL;
+> +	char buf[sizeof(data)] = {};
 > +
-> +1. Read the overwrite position and then the producer position. The second read
-> +   must not be reordered before the first one, so use a load with acquire
-> +   semantics or a read barrier. Start at the consumer position, or at the
-> +   overwrite position if the producer position is a ring buffer size or more
-> +   ahead of the consumer position. If the starting position equals the producer
-> +   position, there is nothing to read.
-> +2. Read the record header with acquire semantics and perform the check in
-> +   step 4. Use the header's length and flags only if the check passes. The busy
-> +   and discard bits mean the same as in a regular ring buffer.
-> +3. Read or copy the record data, without using it yet.
-> +4. Issue a read barrier and read the producer position again. If it is less
-> +   than a ring buffer size ahead of the record's position, everything read
-> +   from the record is valid. Otherwise the record may have been overwritten:
-> +   drop what was read and start again from step 1.
+> +	cgroup_fd = test__join_cgroup(CGROUP_PATH);
+> +	if (!ASSERT_GE(cgroup_fd, 0, "join_cgroup"))
+> +		return;
 > +
-> +Records are overwritten in order, so the data of several records read in a row
-> +can be checked at once: do the check in step 4 for the position of the first
-> +record, after reading the last one. Every header still needs its own check in
-> +step 2.
-
-Should we explicitly mention in step 1 that the load of producer position
-must be ordered before the subsequent load of the record header? Otherwise,
-the consumer could observe the updated producer_pos but still read a stale
-record header, as demonstrated by the following litmus test:
-
-C rb-overwrite-prodpos-vs-header
-
-{}
-
-P0(int *prod_pos, int *hdr)
-{
-     WRITE_ONCE(*hdr, 1);
-     smp_store_release(prod_pos, 1);
-}
-
-P1(int *over_pos, int *prod_pos, int *hdr)
-{
-     r0 = smp_load_acquire(over_pos);
-     r1 = READ_ONCE(*prod_pos);
-
-     if (r1 == 1)
-         r2 = smp_load_acquire(hdr);
-}
-
-exists (1:r1=1 /\ 1:r2=0)
-
-The outcome is allowed with READ_ONCE(*prod_pos) and forbidden when replacing
-it with smp_load_acquire(prod_pos) as ringbuf_overwrite_next() did, or inserting
-an smp_rmb() before smp_load_acquire(hdr).
+> +	ns = netns_new(TEST_NETNS, true);
+> +	if (!ASSERT_OK_PTR(ns, "netns_new"))
+> +		goto done;
+> +
+> +	if (!ASSERT_OK(write_sysctl("/proc/sys/net/ipv4/tcp_fastopen", "1543"),
+> +		       "write_sysctl"))
+> +		goto done;
+> +
+> +	skel = bpf_tcp_ops_hdr__open_and_load();
+> +	if (!ASSERT_OK_PTR(skel, "open_and_load"))
+> +		goto done;
+> +
+> +	link = bpf_map__attach_cgroup_opts(skel->maps.test_hdr_ops, cgroup_fd, NULL);
+> +	if (!ASSERT_OK_PTR(link, "attach_cgroup"))
+> +		goto done;
+> +
+> +	lfd = start_server(AF_INET6, SOCK_STREAM, "::1", 0, 0);
+> +	if (!ASSERT_GE(lfd, 0, "start_server"))
+> +		goto done;
+> +
+> +	fd = fastopen_connect(lfd, data, sizeof(data), 0);
+> +	if (!ASSERT_OK_FD(fd, "fastopen_connect"))
+> +		goto done;
+> +
+> +	afd = accept(lfd, NULL, NULL);
+> +	if (!ASSERT_OK_FD(afd, "accept"))
+> +		goto done;
+> +
+> +	if (!ASSERT_EQ(recv(afd, buf, sizeof(buf), 0), sizeof(data), "recv"))
+> +		goto done;
+> +
+> +	if (!ASSERT_EQ(memcmp(buf, data, sizeof(data)), 0, "recv data"))
+> +		goto done;
+> +
+> +	if (!ASSERT_OK(wait_for_estab(afd), "wait_for_estab"))
+> +		goto done;
+> +
+> +	/* Parse hook ran on the 3WHS ACK in passive TFO and recovered our option. */
+> +	ASSERT_GT(skel->bss->parse_cnt, 0, "parse_cnt");
+> +	ASSERT_GT(skel->bss->found_cnt, 0, "found_cnt");
+> +	ASSERT_EQ(skel->bss->found_d0, TEST_OPT_D0, "found_d0");
+> +	ASSERT_EQ(skel->bss->found_d1, TEST_OPT_D1, "found_d1");
+> +
+> +done:
+> +	if (afd >= 0)
+> +		close(afd);
+> +	if (fd >= 0)
+> +		close(fd);
+> +	if (lfd >= 0)
+> +		close(lfd);
+> +	bpf_link__destroy(link);
+> +	bpf_tcp_ops_hdr__destroy(skel);
+> +	netns_free(ns);
+> +	close(cgroup_fd);
+> +}
+> +
+>  void test_bpf_tcp_ops_hdr(void)
+>  {
+> -	run_hdr_opt();
+> +	if (test__start_subtest("hdr_opt"))
+> +		run_hdr_opt();
+> +	if (test__start_subtest("hdr_opt_tfo"))
+> +		run_hdr_opt_tfo();
+>  }
 
