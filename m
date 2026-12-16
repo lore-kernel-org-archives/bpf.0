@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416640;
-	b=YKfMbIV6NSoGeNRGr0tWeCQkdh+7Y7qMwMi2rNpuDKSSuEIYZrrJWvbe1FYWiBgYcaqP
-	 gCSKVffSfcRqQa+6fDz99pFRXd1jlpGDFHqTR4z632jlCaUPNPIrdILVYMBxaAfN6k1u9
-	 jh8pj68DukxYpTzMKIYDtpRLC7+uo59ffWDlzgojO3N766KZ7fVmjfjz8kZyH4Ua9Yvod
-	 OfXsMPEUpbBtUSN5y40f+ustklWWRS0nq4pSUdoHTfor15q/wgCPu6kMW5I1cG8e1W83Z
-	 Lvo/F3ndxEjJ2LrOgzXf5sGn6t5r5EYeYHZDBmC/O1258U3n/NddFsLqZK/moV3YguA==
+	t=1797416636;
+	b=fVzGjMvngxjgz5DUm543LKFLy0qV/fYaCCHSfMmnYcNZRTdm9+YOcpVN/NUh1DGrgi2o
+	 J1CDKrQwAgmZIiNyQIbKAZ6yQ50EbRP1dYFpLmR0d57HJDeH4moxZL4QRlzxRZz2XS1+S
+	 3GhRZ0krTFISk1rWadYXigU+fW+gE4/sExGRboeOiyD1QCUy5OCoRGUtUyDvDI5t1VERe
+	 tXRc/3H1ybmlt/JV6dAjUxwOqDg85FIbT4B13CTpZoXlsnCKnzvfB4YDPrd+Gas3p6R0e
+	 S4Z22zvtygub20BsiyPq7VYT1/yqV1SYdBowTUMYlpgn428TXufp4CO+k5joxjfYgZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416636;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=9ZKUlXmAd7FNJSzccuMvKWmlWTs2+ZfbQmiFbI+SD94=;
-	b=qtZRa6t1a4rK3fJEtEylIQPBO7HxFwXyDBwwtrKO7SW5TlNChygW13jKrBEqho0K4oit
-	 Lx+ZB3LvCfm1f6cpLWPByZ/iWa/xTRDk8Wsz0hiz3GTDkbbjI6vnfG8roySAriMs08clt
-	 jZJtWLcSY5vd3bgpHcyoxVcmNOnULGIczovCFW2jS4w1oInN1Wzq5VCNybVrl35l+3v4j
-	 QJj6YdXVKx/791ewja+3YcO139inqsRY+u9hjAv4F7gxV5L8T77GKAL9q27DHhEq/a+zM
-	 +WWfEyfBwIEkmVfhQg6zFY0BoHMvn57zYSAGaOQaUuMH2wm3b2UfTpAD8AExRVouOrg==
+	bh=HHE/fMpVIpFjBWxU3EcrMbJiU+L4Uz/PPMBYkUIvGyw=;
+	b=rHMwORyFsBsXbn4niDrLfuVfYVnwT6XEWFapeX96/vq+BgPVOBkxBImLV5L6Ov8SBykD
+	 EM0BNYyeZQbb6nyXL2fMrEFUpIiir5yJtSxjUEgp3Ci6H/n95jqSwOKuS7hLVr8f2n2xX
+	 FLGw2I8YczQALfTUA2BYs6te/4kFBYDCb+DYe+Dn35mR04zRQao5Ragz/XYy9I7D7RmC9
+	 SlHpMXtNJK8VI9F+fU7OQnsbrA7hZM/cCtTrjixG2SNqlsC8RCR2OQq2vsFHKYZt68Emn
+	 CaIFy/1UYi0wI1RT0UzQYU9vuFZVFjMTGSTVp0TIbe6LnrR1Gtd76PiV6vRMDvB2pig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=D1k2uyCB;
-	arc=none smtp.remote-ip=195.10.208.47
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=jua7PkEx;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F05606A321;
-	Wed, 16 Dec 2026 10:23:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F05606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4BA606CB01;
+	Wed, 16 Dec 2026 10:23:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E4BA606CB01
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=D1k2uyCB
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=jua7PkEx
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jq94X2RXGz3wcx;
-	Wed, 16 Dec 2026 11:23:56 +0100 (CET)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq94S2f4bzKmLk;
+	Wed, 16 Dec 2026 11:23:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416636;
+	s=MBO0001; t=1797416632;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=9ZKUlXmAd7FNJSzccuMvKWmlWTs2+ZfbQmiFbI+SD94=;
-	b=D1k2uyCBLN14X3S8CfJ7tfeVX+RDTO80tQ7Fto9r5Dh1muC4rxq4RU4lN6NIBurnguldxJ
-	wpNlq6MtTh4xBMSKksBYrycodZkpyoUvZaAMwVB3sf9dFlsYyRveWyouVcmNXJ7EeMXbbz
-	SgJ3SXL/yrPG0gnan2q+DEyfoSw6Yp+HI54S4HYuiz32Y8EzJJRQ0D2mtigRM2TrkQWVVz
-	kpJuTBx3bBLVKDAdP6DA2xkI0tMdOg8YD0R4hivHkbs8fbSXoBdub500kWSyEs48iWRsyC
-	+eSaO6eyUThFCZ1ehtaccmm1Cykgx9JzXw1qd1kgr6Mq91/xuyFRAQ9FoRLO5w==
+	bh=HHE/fMpVIpFjBWxU3EcrMbJiU+L4Uz/PPMBYkUIvGyw=;
+	b=jua7PkExJzbfunmz2zHTM2pRbEp5rIfAsK1v85CWtdbmRuqPz9AVZ0aoEp2JAISo9cmsRs
+	6ofAh+XFwWMoVF3s8/1QY7aueUiR7m/yDuVzOCe7sQU8xviP7pkBdsoXxfUjBwSRH1HiP+
+	PniOZPsBL1ZJ+3pWsm7RJ/DuGDbS+uLXLMjHE56HZMY/R9z3qj9xGyEyCUK8AmiReswvuK
+	+zz0fwMzHJSYadUAmvYGcFtZxdw+XoE5hQx9fJcayWLC/yjezFFTDb+UtSwK361yzaZJK/
+	KISh/69I4NhJ3dhYHJ3shujsoXtjqJpKcQh1bfsZVpOlkW+WSv3G86oVBhw0Pg==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -82,9 +82,9 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v9 3/6] igb: don't touch rings that don't exist when disabling an XSK pool
-Date: Wed, 16 Dec 2026 11:23:41 +0100
-Message-ID: <20261216102346.2580138-4-antonio@mandelbit.com>
+Subject: [PATCH net v9 1/6] igb: don't wait for RTNL when runtime suspending
+Date: Wed, 16 Dec 2026 11:23:39 +0100
+Message-ID: <20261216102346.2580138-2-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216102346.2580138-1-antonio@mandelbit.com>
 References: <20261216102346.2580138-1-antonio@mandelbit.com>
@@ -98,112 +98,115 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq94X2RXGz3wcx
+X-Rspamd-Queue-Id: 4jq94S2f4bzKmLk
 
-xsk_get_pool_from_qid() checks the queue id against the stack's real
-queue counts, which can be higher than the number of rings the device
-has: on 82576, enabling VFs leaves a single Tx queue while keeping two
-Rx queues. Disabling the pool of a queue bound before enabling VFs,
-e.g. queue 1, then passes a NULL Tx ring to igb_txrx_ring_disable().
+The PM core marks the device as suspending before calling
+igb_runtime_suspend(), which takes RTNL. An RTNL holder that resumes the
+device meanwhile, e.g. ethtool, igb_open() or igb_close(), waits for the
+suspend to end, and the suspend waits for RTNL: both hang, with RTNL
+taken.
 
-Only disable and re-enable the Tx part of the queue if it has a Tx ring,
-so that the Rx ring using the pool still stops using it.
+The suspend still needs RTNL, as it closes the interface and frees the
+queues. When runtime suspending, only try to take it, and return -EBUSY
+if it's taken, which keeps the device active. Retry from a work item:
+once the failed suspend is over, an idle check schedules a new suspend
+if the link is still down.
 
-Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket on
-queue 1: closing it after enabling a VF no longer oopses and the Rx ring
-no longer references the pool afterwards (checked with a debug print, as
-QEMU doesn't spread traffic over the PF queues with VFs), and without
-VFs queue 1 keeps receiving after the close. Not run under KASAN.
-
-Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
-Cc: stable@vger.kernel.org # 6.14+
-Link: https://lore.kernel.org/netdev/20261116153041.3002666-2-antonio@mandelbit.com/
+Fixes: 9474933caf21 ("igb: close/suspend race in netif_device_detach")
+Cc: stable@vger.kernel.org
 Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
-v9: only about the missing Tx ring with VFs: the runtime suspended case
-is now handled by the previous patch, which comes first (Sashiko);
-dropped Janis's Reviewed-by, as the patch changed
-v8: no changes
+v9: the retry work waits for the failed suspend and asks for an idle
+check, instead of resuming the device, which could wake a device
+suspended meanwhile (Sashiko)
+v8: move the new work item to the bottom of struct igb_adapter (Sashiko)
 v7: no changes
-v6: the message and comment name the runtime suspended case instead of
-the MSI fallback, which only reaches this check with patch 4 (Sashiko);
-no code changes
-v5: the message also mentions the runtime suspended case (no code
-changes)
-v4: also handle queues with an Rx but no Tx ring, as with VFs (Sashiko):
-tear down the Rx ring and skip only the Tx part; tested with a
-zero-copy AF_XDP socket; subject was "don't disable rings that don't exist
-..."
-v3: new patch.
+v6: new patch (Sashiko)
 
- drivers/net/ethernet/intel/igb/igb_xsk.c | 30 ++++++++++++++++--------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+ drivers/net/ethernet/intel/igb/igb.h      |  2 ++
+ drivers/net/ethernet/intel/igb/igb_main.c | 28 ++++++++++++++++++++++-
+ 2 files changed, 29 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-index 39c0858..23ce4ee 100644
---- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-+++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-@@ -31,15 +31,22 @@ static int igb_realloc_rx_buffer_info(struct igb_ring *ring, bool pool_present)
- 	return 0;
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index 8c9b020..55c542f 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -676,6 +676,8 @@ struct igb_adapter {
+ 	struct vf_mac_filter *vf_mac_list;
+ 	/* lock for VF resources */
+ 	spinlock_t vfs_lock;
++
++	struct work_struct rpm_retry_task;
+ };
+ 
+ /* flags controlling PTP/1588 function */
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index d4a897a..40affe4 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -119,6 +119,7 @@ static void igb_set_rx_mode(struct net_device *);
+ static void igb_update_phy_info(struct timer_list *);
+ static void igb_watchdog(struct timer_list *);
+ static void igb_watchdog_task(struct work_struct *);
++static void igb_rpm_retry_task(struct work_struct *);
+ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb, struct net_device *);
+ static void igb_get_stats64(struct net_device *dev,
+ 			    struct rtnl_link_stats64 *stats);
+@@ -3426,6 +3427,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+ 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
++	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
+ 
+ 	/* Initialize link properties that are user-changeable */
+ 	adapter->fc_autoneg = true;
+@@ -3889,6 +3891,7 @@ static void igb_remove(struct pci_dev *pdev)
+ 
+ 	cancel_work_sync(&adapter->reset_task);
+ 	cancel_work_sync(&adapter->watchdog_task);
++	cancel_work_sync(&adapter->rpm_retry_task);
+ 
+ #ifdef CONFIG_IGB_DCA
+ 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
+@@ -9501,7 +9504,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+ 	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
+ 	bool wake;
+ 
+-	rtnl_lock();
++	/* The PM core marks the device as suspending before a runtime
++	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
++	 * waits for the suspend to end: waiting for RTNL here would deadlock.
++	 * Only try to take it: -EBUSY keeps the device active, and
++	 * igb_rpm_retry_task() retries through igb_runtime_idle().
++	 */
++	if (!runtime) {
++		rtnl_lock();
++	} else if (!rtnl_trylock()) {
++		schedule_work(&adapter->rpm_retry_task);
++		return -EBUSY;
++	}
+ 	netif_device_detach(netdev);
+ 
+ 	if (netif_running(netdev))
+@@ -9666,6 +9680,18 @@ static int igb_runtime_idle(struct device *dev)
+ 	return -EBUSY;
  }
  
-+/* With VFs, the device has a single Tx queue but can have more Rx queues */
-+static struct igb_ring *igb_xsk_tx_ring(struct igb_adapter *adapter, u16 qid)
++/* Once the failed suspend is over, igb_runtime_idle() schedules a new one if
++ * the link is still down. A device suspended meanwhile is left alone.
++ */
++static void igb_rpm_retry_task(struct work_struct *work)
 +{
-+	return qid < adapter->num_tx_queues ? adapter->tx_ring[qid] : NULL;
++	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
++						   rpm_retry_task);
++
++	pm_runtime_barrier(&adapter->pdev->dev);
++	pm_request_idle(&adapter->pdev->dev);
 +}
 +
- static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+ static int igb_runtime_suspend(struct device *dev)
  {
--	struct igb_ring *tx_ring = adapter->tx_ring[qid];
-+	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
- 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
- 	struct e1000_hw *hw = &adapter->hw;
- 
--	set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
--
--	wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
-+	if (tx_ring) {
-+		set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
-+		wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
-+	}
- 	wr32(E1000_RXDCTL(rx_ring->reg_idx), 0);
- 
- 	synchronize_net();
-@@ -47,24 +54,27 @@ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
- 	/* Rx/Tx share the same napi context. */
- 	napi_disable(&rx_ring->q_vector->napi);
- 
--	igb_clean_tx_ring(tx_ring);
-+	if (tx_ring) {
-+		igb_clean_tx_ring(tx_ring);
-+		memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
-+	}
- 	igb_clean_rx_ring(rx_ring);
--
- 	memset(&rx_ring->rx_stats, 0, sizeof(rx_ring->rx_stats));
--	memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
- }
- 
- static void igb_txrx_ring_enable(struct igb_adapter *adapter, u16 qid)
- {
--	struct igb_ring *tx_ring = adapter->tx_ring[qid];
-+	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
- 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
- 
--	igb_configure_tx_ring(adapter, tx_ring);
-+	if (tx_ring)
-+		igb_configure_tx_ring(adapter, tx_ring);
- 	igb_configure_rx_ring(adapter, rx_ring);
- 
- 	synchronize_net();
- 
--	clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
-+	if (tx_ring)
-+		clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
- 
- 	/* call igb_desc_unused which always leaves
- 	 * at least 1 descriptor unused to make sure
+ 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
 -- 
 2.56.1
 
