@@ -1,88 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416634;
-	b=ND0DB1hlimURwZdJvePwwb7KZF+/+Jscd/Atnlbn8qEN/6AVO3T+d0jPSyQbQ5BDSUTc
-	 uLWX9BC2Xu2LwtEUgHgFO9phMN9/h5oDMpbNrtJ4IabhCXwZCCinxA1kLjqtng40kuQV0
-	 1geQMxPPNF5A6cdV7iDEmwdDk7+7Gx+AGW4p5OROAnWhDJdLSDgAfi5dAsrpNBtQpN0kU
-	 P86Wuk8Xi7wlaSvk8RBs1K3SDSwjEmxDWDcMEbNKT3n6xRLHnND9oVvRyvpHyETfswB5K
-	 vYrCL5OiKsA56QlCg/PEXj0y7o4BvlK0MDeCU3JDntnXtn/4XyhDE5EGMBlRPIuEJLw==
+	t=1797416650;
+	b=ShgPpBvLQ5NMkNrBMSUDFo1+V3atDNCfeUKgYXCHd1RcgCHIDP5CDTH+LZBJxoEBnhfN
+	 imF8wZnllsonhvAMP5YIOF1DrwtpncfmZKgvcefsQ02HRmSB7E30RbQvKKg3PfTEjGd0u
+	 XzOIqvn2vLck6z+VrNtrJfRtHFWGIDZbxCG8BRaGUQ54KbDAv7QKX74Lbpa1uQoaBImHI
+	 2gaenmLh5b7c6OUQgnA+UZCr6e0ecRANEg93gKXE2oTpaRJclAtpnwIQluwjFToabacJ/
+	 r7VwYpyskKsJ2YzmxxRuFs/OSqqWE908j4TUUhvny5RIaT1QUaRB/OIcnSAPDxti+EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416634;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=lmwszgMHfg1B/Jo1Qr+7wpbh37EjPIknKfEtTlICa2Q=;
-	b=aYFh5sypHMRJmkgFqn4iUx6Yu8l3vN7Kv4QzeIfoU/Fzg/fUy5X/0YYfkZUM1yQ3eabN
-	 kB5+3Vv+g8Mqb5LnjbkS1MulpU+Xbop36EDoh5a1X5iNZO3VxXWjNZEPIa31KbIfwAtUj
-	 Db2E9FYY904zY1a2k1GthzMfiqO88ZO8e7vO3CQl8vlKBd03YHndF4t3icI8RS4GXh42/
-	 gBtXgLp1bilf8q0k9Wx2NBnjEnCvUogt0NubaB/DQhBnrOm0x83P0UPYfjJFI2j+XqNgR
-	 lDRxwcBIhotq7GD3f3XD4GEElacw2Xxw3fX/mcR3UlYsdCZKHU4xxH9dYepzDHKerzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416650;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EQU8CSc0yRYmH0ZsgLxZBSC1Xo0RJ9PUXD93RrRRmEI=;
+	b=D1PnO9Yd9lawh6ApCvEcZnGmvdUSMkCHP9WNIdewr8ZzoNTkezvpZJ9gPFHComY5W319
+	 IZu67HGHl5H0M3wTt2ew9f6o8rE4NlKWLdT17F37kZmYu/IxUqgnrYeWv4aZtUpGKRg+n
+	 0Z4ups2Zc3etlKo7R0kBeokxjIyicUgcUCYDl5lY5XD63HN5znA5PXT+QawkN3xZU+/M7
+	 wDtmQpUV1MHE1OT14kAMZZNDGTF7aImhJVjXn2uQOpkwaeLeVfwrmc6EYmSvD+pYr8T28
+	 RTe3nynwcwDzNZDU5K+2rS85wMpN4ZZ1xv6f5/JiJ0oaCKdrDszjqF1V9vFNA1PVyHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lu7Ulm8d;
-	arc=none smtp.remote-ip=195.10.208.47
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S3YGtWP/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CF3606D6CD;
-	Wed, 16 Dec 2026 10:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3CF3606D6CD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BF6606E97F;
+	Wed, 16 Dec 2026 10:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lu7Ulm8d
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jq94Q351Dz3wZ9;
-	Wed, 16 Dec 2026 11:23:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416630;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=lmwszgMHfg1B/Jo1Qr+7wpbh37EjPIknKfEtTlICa2Q=;
-	b=lu7Ulm8d46juasUFoO2RzGY7XAT9z+pQxKmYJcS1ZYaAImIUSLRwthly7YCPruAWXQOXpu
-	n2XdiUmLyoG3KBpaIf1VBjVS2coHg7t4TL5ZwZGy+fV4X2N2gAD1gl1LN9HFFN6lsGCSyj
-	wJgrwue/XUBQujjjNx3KAxHNJABdEsmOElF7UDA/+ODFT6edmeJpOKBYky0s1R1gjeIO2c
-	rEExxOgZEsbF72eZF/6VHOAtviKyvpRt+JNBENkKCrX1ohN3129PhD8C5IompCAEDZQFMh
-	NI8/dtPeEuBMkjp0EctQBqs/fz1xeSCfOxXNinkrw96i8gG/NQ2d2utToXwZKA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3YGtWP/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F245C1F01570;
+	Wed, 16 Dec 2026 10:24:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797416650;
+	bh=EQU8CSc0yRYmH0ZsgLxZBSC1Xo0RJ9PUXD93RrRRmEI=;
+	h=From:To:Cc:Subject:Date;
+	b=S3YGtWP/+ByupwUj/CAVdH9x+PyZu2Zw0XeQ1Kcm6rQmIiJx8ObfU34TPi+TIWBHv
+	 gWUUc2F8J3ItlUpgVu9WR8cjVuh+WZaP46TEcanJC+kIUJzClKOpIhqxfsjWRsEebx
+	 fRhApbOrk/ChlWZKyp3Z2uuUF23Dwxsk6q6jP/yw2S+eLtzB/Pa1ku/fj/gFY7TXeQ
+	 81vHUp9dAGJjm3KNGhLkJPaSB9wqbr3ihrFnks7mUaspYZHA3lxvV3sO88c2zQEgox
+	 O1vl4BuJXYhnhbFRHPDC37DHb2ZV/QxPKiaNjPbqgXesbMXa4HoQC4/zMxpXRFUiHO
+	 +eDsgifVyUuKg==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
 	Jesper Dangaard Brouer <hawk@kernel.org>,
 	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
 	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org
-Subject: [PATCH net v9 0/6] igb: fix runtime PM resume issues
-Date: Wed, 16 Dec 2026 11:23:38 +0100
-Message-ID: <20261216102346.2580138-1-antonio@mandelbit.com>
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Simon Horman <horms@kernel.org>
+Subject: [PATCH net v2] xsk: use pinned UMEM pages for zero-copy Rx frags
+Date: Wed, 16 Dec 2026 11:23:58 +0100
+Message-ID: <20261216102400.1409776-1-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -93,147 +70,163 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq94Q351Dz3wZ9
 
-igb can be runtime suspended when the link goes down (with power/control
-set to auto). The suspend can deadlock with an RTNL holder resuming the
-device, e.g. ethtool (patch 1). XDP and XSK changes race with a resume
-or follow a failed one (patch 2), resuming calls functions that need
-RTNL without holding it (patch 4), and devices that can't signal a
-wake-up are suspended anyway, so their port stays down when the link
-comes back (patch 6).
+From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 
-Patch 3 fixes the XSK pool disable path when the device has fewer Tx
-rings than the stack has queues (with VFs on 82576); patch 5 keeps the
-stack's Rx queues while they still have a zero-copy pool, so that it can
-still be disabled.
+xsk_buff_add_frag() passes xdp->data to virt_to_netmem(), but the
+address is in the UMEM vmap(). With CONFIG_DEBUG_VIRTUAL=y, the 9K
+receive case of drivers/net/xsk.py BUGs on E810 and X710 in netdev CI,
+without kernel changes or error injection.
 
-Patch 2 adds a mutex, rpm_lock, held by a runtime resume while it
-rebuilds the rings and by igb_xdp(), which uses them: a runtime resume
-can't take RTNL, and a failed one can be retried without it. The lock
-order (RTNL, then rpm_lock) is documented in struct igb_adapter, and
-igb_xdp_setup() and igb_xsk_pool_setup() assert both locks.
+ kernel BUG at arch/x86/mm/physaddr.c:28!
+ RIP: 0010:__phys_addr+0x3a/0x50
+ Call Trace:
+  <IRQ>
+  ice_clean_rx_irq_zc+0x16a/0xba0 [ice]
+  ice_napi_poll+0x2b3/0xfa0 [ice]
+  __napi_poll+0x2c/0x1e0
+  net_rx_action+0x122/0x2a0
 
-Tested with the 82576 emulated by QEMU, with test-only hooks to delay a
-runtime suspend, to make the open fail on resume, and to force MSI with
-a single queue on resume. Without/with this series: ethtool during a
-runtime suspend hangs with RTNL held / completes, and the suspend is
-retried; closing a zero-copy AF_XDP socket after a failed resume hangs
-in napi_disable() with RTNL held / completes, then removing the XDP
-program works; a runtime resume warns about RTNL in igb_write_rss_key()
-/ doesn't (on 6.18 with the RSS key commits backported). Also a system
-suspend right after a runtime resume (system sleep simulated by calling
-the callbacks). The runtime suspend tests ran without patch 6, as QEMU's
-82576 can't signal PME, and on 6.18, where a failed resume isn't
-retried, unlike on net since 7.3. Each commit builds on net. Not tested:
-real hardware and PME wake-up, a real system sleep, PCI error recovery,
-a kernel with lockdep enabled. Not run under KASAN.
+Without the debug check, x86-64 gets the right address by accident. On
+other architectures, XDP helpers and the XDP_PASS copy can access
+unrelated memory.
 
-Pre-existing issues left for a follow-up: in the XSK queue disable and
-enable paths the Tx NAPI isn't stopped when Rx and Tx don't share a
-vector, a failed buffer reallocation leaves the queue half torn down, Rx
-wakeups fail on a queue without a Tx ring, the queue disables aren't
-flushed before the buffers are unmapped, and the XSK state isn't handled
-during PCI error recovery, where changing the XDP program also opens the
-device twice; a failed igb_open() at the end of igb_xdp_setup() leaves
-the NAPIs disabled, as does a failed runtime resume for a later system
-suspend; the MSI-X to MSI fallback leaves the other hardware queues
-enabled, and with VFs it calls pci_disable_sriov(), which can take RTNL
-while a runtime resume holds rpm_lock; and igb_save_cbs_params() and
-igb_save_txtime_params() accept a queue index equal to the number of Tx
-queues. igc has the same resume issues (see the notes) and also takes
-RTNL when runtime suspending; its fixes will be sent separately.
+Look up the pinned page in umem->pgs[] instead. Headroom can push the
+data onto the next page.
 
-Changes in v9:
-- patch 2 (v8 patch 5) now comes before the XSK ring patch (v8 patch 2),
-  which only handles the missing Tx ring with VFs (Sashiko)
-- patch 2: new rpm_lock, with lockdep annotations, serializing XDP and
-  XSK changes with the ring rebuild of a runtime resume (Sashiko); a
-  system resume takes RTNL before rebuilding the rings
-- patch 4: don't assert RTNL in igb_write_rss_key() on runtime resume;
-  the work item checks whether resuming worked rather than __IGB_DOWN
-  (Sashiko)
-- patch 1: the retry work doesn't wake a device suspended meanwhile;
-  patch 5: pool->dev instead of pool->umem->zc; patch 6: check
-  pci_dev_run_wake() again when suspending (Sashiko)
+Frag consumers use the linear map of that page. Require lowmem, and
+for a frag spanning two pages, adjacent page addresses, which also
+covers KASAN tags. Multi-buffer pools check each fill entry, as any
+can become a frag. Other pools still get oversized frames as chains,
+so check their frags as they arrive.
 
-Changes in v8:
-- patch 3: merged with "igb: link queues to NAPIs under RTNL after runtime
-  resume", so that no commit keeps one of the two assertions (Sashiko)
-- patch 5 (v7 patch 6): only update the software state after a failed
-  resume and leave PCI error recovery as it was, as v7 turned its double
-  open into an out-of-bounds write; check unconfigured rings against the
-  largest buffer they can get (Sashiko)
-- new work items at the bottom of struct igb_adapter, comments (Sashiko)
+Leave the DMA contiguity check alone. Tx and pools without
+multi-buffer only need DMA contiguity.
 
-The patch numbers below refer to the series of that version.
+Multi-buffer pools now drop failing fill entries as invalid. On 32-bit
+HIGHMEM, such a pool can run out of buffers. In other pools, a failing
+frag splits the frame, and the rest arrives as a new packet, as with
+too many frags.
 
-Changes in v7:
-- patch 6: only update the software state on a detached device, and only
-  check the Rx buffer size when adding or replacing an XDP program, as
-  removing one failed after a resume with the interface down (Sashiko)
-- patch 7: comments (Sashiko)
+Fixes: 51205f841a49 ("xsk: make xsk_buff_add_frag() really add the frag via __xdp_buff_add_frag()")
+Signed-off-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Signed-off-by: Björn Töpel <bjorn@kernel.org>
+---
+Changes since v1
+- Keep XSK_NEXT_PG_CONTIG_MASK DMA-only. Check possible frag access
+  during fill validation for multi-buffer zero-copy pools (Björn,
+  Sashiko).
+- Check PageHighMem() and compare tagged linear addresses instead
+  of PFNs. Skip headroom when determining the span (Sashiko).
+- Check frags as they arrive on pools without multi-buffer. They skip
+  the fill check, but still get oversized frames as chains.
+- Describe the possible effect beyond x86-64 (Sashiko).
 
-Changes in v6:
-- new patch 1: don't wait for RTNL when runtime suspending (Sashiko)
-- patch 2: the message and comment name the runtime suspended case
-  (Sashiko)
-- patch 3: the work item resumes the device first (Sashiko)
-- patch 4: only zero-copy pools keep a queue (Sashiko)
-- patch 5: don't cancel the work item in __igb_shutdown() anymore
-- patch 6: handle a failed resume (Sashiko)
-- added Janis's Reviewed-by to the unchanged patches 2 and 7
+v1: https://lore.kernel.org/netdev/20261204160411.1167875-1-maciej.fijalkowski@intel.com/
 
-Changes in v5:
-- new patch 3: keep the stack's Rx queues that still have an XSK pool
-  (Janis)
-- patch 4: cancel the work item before a suspend (Sashiko)
-- new patch 5: resume the device before changing XDP or XSK settings
-  (Sashiko)
-- patch 6: check pci_dev_run_wake() when scheduling the suspend
-  (Sashiko)
+ include/net/xdp_sock_drv.h | 29 +++++++++++++++++++++++++++--
+ net/xdp/xsk_buff_pool.c    | 18 ++++++++++++++++--
+ 2 files changed, 43 insertions(+), 4 deletions(-)
 
-Changes in v4:
-- patch 1: also handle queues with an Rx but no Tx ring, as with VFs:
-  tear down the Rx ring and skip only the Tx part (Sashiko); subject
-  changed from "don't disable rings ..." to "don't touch rings ..."
+diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
+index 4026d6eaa..ff7f96dcf 100644
+--- a/include/net/xdp_sock_drv.h
++++ b/include/net/xdp_sock_drv.h
+@@ -157,22 +157,47 @@ static inline void xsk_buff_free(struct xdp_buff *xdp)
+ 	xp_free(xskb);
+ }
+ 
++static inline bool xsk_frag_mapped(struct xsk_buff_pool *pool, u64 addr)
++{
++	struct page **pgs = &pool->umem->pgs[addr >> PAGE_SHIFT];
++
++	if (PageHighMem(pgs[0]))
++		return false;
++	if (offset_in_page(addr) + pool->frame_len <= PAGE_SIZE)
++		return true;
++
++	return !PageHighMem(pgs[1]) &&
++	       page_address(pgs[0]) + PAGE_SIZE == page_address(pgs[1]);
++}
++
+ static inline bool xsk_buff_add_frag(struct xdp_buff *head,
+ 				     struct xdp_buff *xdp)
+ {
+ 	struct xdp_buff_xsk *frag = container_of(xdp, struct xdp_buff_xsk, xdp);
++	struct xsk_buff_pool *pool = frag->pool;
+ 	const void *data = xdp->data;
++	struct page *page;
++	u64 addr;
+ 
+ 	/* Duplicate fill ring entries map to the same xskb in aligned mode */
+ 	if (unlikely(xdp == head || !list_empty(&frag->list_node)))
+ 		return false;
+ 
+-	if (!__xdp_buff_add_frag(head, virt_to_netmem(data),
++	/* data points into the UMEM vmap(). Pools without multi-buffer skip
++	 * the fill check, but still get oversized frames as chains.
++	 */
++	addr = data - pool->addrs;
++	if (unlikely(!(pool->umem->flags & XDP_UMEM_SG_FLAG)) &&
++	    !xsk_frag_mapped(pool, addr))
++		return false;
++
++	page = pool->umem->pgs[addr >> PAGE_SHIFT];
++	if (!__xdp_buff_add_frag(head, page_to_netmem(page),
+ 				 offset_in_page(data), xdp->data_end - data,
+ 				 xdp->frame_sz, false))
+ 		return false;
+ 
+-	list_add_tail(&frag->list_node, &frag->pool->xskb_list);
++	list_add_tail(&frag->list_node, &pool->xskb_list);
+ 
+ 	return true;
+ }
+diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
+index a1951582e..55793b1cd 100644
+--- a/net/xdp/xsk_buff_pool.c
++++ b/net/xdp/xsk_buff_pool.c
+@@ -557,6 +557,18 @@ static bool xp_addr_crosses_non_contig_pg(struct xsk_buff_pool *pool,
+ 	return xp_desc_crosses_non_contig_pg(pool, addr, pool->chunk_size);
+ }
+ 
++static bool xp_check_rx_frag(struct xsk_buff_pool *pool, u64 addr)
++{
++	addr += xsk_pool_get_headroom(pool);
++	if (!IS_ENABLED(CONFIG_HIGHMEM) &&
++	    offset_in_page(addr) + pool->frame_len <= PAGE_SIZE)
++		return true;
++	if (!pool->dma_pages || !(pool->umem->flags & XDP_UMEM_SG_FLAG))
++		return true;
++
++	return xsk_frag_mapped(pool, addr);
++}
++
+ static bool xp_check_unaligned(struct xsk_buff_pool *pool, u64 *addr)
+ {
+ 	*addr = xp_unaligned_extract_addr(*addr);
+@@ -564,13 +576,15 @@ static bool xp_check_unaligned(struct xsk_buff_pool *pool, u64 *addr)
+ 	    *addr + pool->chunk_size > pool->addrs_cnt ||
+ 	    xp_addr_crosses_non_contig_pg(pool, *addr))
+ 		return false;
+-	return true;
++	return xp_check_rx_frag(pool, *addr);
+ }
+ 
+ static bool xp_check_aligned(struct xsk_buff_pool *pool, u64 *addr)
+ {
+ 	*addr = xp_aligned_extract_addr(pool, *addr);
+-	return *addr < pool->addrs_cnt;
++	/* Aligned chunks never cross a page, so only highmem can fail. */
++	return *addr < pool->addrs_cnt &&
++	       (!IS_ENABLED(CONFIG_HIGHMEM) || xp_check_rx_frag(pool, *addr));
+ }
+ 
+ static struct xdp_buff_xsk *xp_get_xskb(struct xsk_buff_pool *pool, u64 addr)
 
-Changes in v3:
-- new patch 1
-- patch 2: set the real queue counts on system sleep resume and from a
-  work item on runtime resume, and drop packets for queues the device
-  doesn't have until then (Janis, Sashiko)
-- patch 3 (now 4): link the NAPIs from the same work item
-
-Changes in v2:
-- patch 2 (v2 patch 1): keep setting the queue counts in __igb_open(),
-  only skipping them on resume (Sashiko)
-- mention the tested hardware in the commit messages
-
-v8: https://lore.kernel.org/netdev/20261210153450.1913294-1-antonio@mandelbit.com/
-v7: https://lore.kernel.org/netdev/20261202002317.3140591-1-antonio@mandelbit.com/
-v6: https://lore.kernel.org/netdev/20261130213740.3323814-1-antonio@mandelbit.com/
-v5: https://lore.kernel.org/netdev/20261124235723.1135808-1-antonio@mandelbit.com/
-v4: https://lore.kernel.org/netdev/20261120210134.133238-1-antonio@mandelbit.com/
-v3: https://lore.kernel.org/netdev/20261119140412.163202-1-antonio@mandelbit.com/
-v2: https://lore.kernel.org/netdev/20261116153041.3002666-1-antonio@mandelbit.com/
-v1: https://lore.kernel.org/netdev/20261113105835.3821433-1-antonio@mandelbit.com/
-
-Antonio Quartulli (6):
-  igb: don't wait for RTNL when runtime suspending
-  igb: resume the device before changing XDP or XSK settings
-  igb: don't touch rings that don't exist when disabling an XSK pool
-  igb: fix RTNL assertions when resuming from runtime suspend
-  igb: keep the stack's Rx queues that still have an XSK pool
-  igb: only allow runtime PM if the device can wake up
-
- drivers/net/ethernet/intel/igb/igb.h         |   9 +
- drivers/net/ethernet/intel/igb/igb_ethtool.c |   6 +-
- drivers/net/ethernet/intel/igb/igb_main.c    | 244 ++++++++++++++++---
- drivers/net/ethernet/intel/igb/igb_xsk.c     |  44 +++-
- 4 files changed, 252 insertions(+), 51 deletions(-)
-
+base-commit: a219d9ce3b857f5ee15fd9c410213d24e78a56e4
 -- 
-2.56.1
+2.53.1
 
