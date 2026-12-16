@@ -1,117 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464431;
-	b=ik/MTENvzAzVL12z+HpnNdrbZDsaIoYKFD/zPPEz8dBl/ZGwpOnWZOmYVNHP7V7Pco6m
-	 huSZBfb9BjsoiENE7SrhcFALR10KM2tuDn8VH2F3tn9Coxq+k7tvkic5lJEC2+pTxmtfJ
-	 43+gRV/1UXh4le1W8d8ywsemfmc+OaV8Ma7LX6zZ14dyNmrFQytL6Z9SfuiQnb5tEFnoD
-	 WTj+5hYEDeUlcPoUIW5V842cB3u96+TK+NgOIYg5rj25cSHMf2SXBpSgeLr0L6NKOTlxg
-	 xrpTxhvdprFBUcNMHDk9PLrAN1oqmvqCZm7MdU+nWxsXOPJRRz+gPV9jWyhfu9EsUKw==
+	t=1797464676;
+	b=fBbD3Q+bFLOmNTrS05RPLbdiedugDsKkSIbbBaaZZiUE+OOQ7EGCQ2psNE3lyAI6gbHN
+	 kvw1zhLQ/675RU1oFIEc+RAWVRWTOL7ex3S9knRjMKl+4XghA+o4tsGLOHoH0oz5xK15f
+	 fxQ+SY9Z0KvKQb4LSkdRJoDDUh527MgdhhS6bwjedUpOyhh+7wWWZD2611xSxlM5oZ3N2
+	 DZqxmZmn55GImr0j32Qy1JU/sAQYCRDZSVdBpDdPEgzSJE3blr+kFne7RYiyIofkp+8u2
+	 fRZaGmvGV41QW5eVqKGRSwWWwpmrBrPmtcPZuAdekBmrps9oisoDlx+loeMVbwSGsSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464676;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7YAJQfmtb+z6r2TviTFNL/bEgaINbri92+g88yfJkvU=;
-	b=K2JF0xhCM+LqgZYyo/BZ/uYTzlSyJtbKZgWA9IwingcjKMr53XxEnKWOcg5/hkdZ5Adf
-	 oBq9ZsT4KVAFdKxb75ze+qjD3Skzk+YTnX0WjLduo5I+puAIxPEuQbCyoZuSsWqIMO/ch
-	 Swe3xVFwHloChtL+4sU06QWqt113W10K3j+HR0Hr+WCV4j1fPN0zjUE78ZdhL4xWCcInj
-	 g/Bun7hm10jMFx2kmigpEJSRHG2NLEbLXGPMOl/XTd4muPqpiyxmeZyTBlUVfJYSBPgBi
-	 4GTxjn+/yarHapmi1B8UeeXv8ROLIhXqABlC+7HCE/g8Gp+qTZ5Lz6UuxxJzI5fhLZA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vd6zU0RCkDyjfe6pBwTQncB0XgDQByZPMZOSGkdnvyw=;
+	b=OnR9OVdf3j1wwryeAcplVfxa9h5oBDRhmHD+K0OcdVuk1a0+DslaNHsibYZ8Umqr3KLl
+	 OmuxZ1CyME9lLvJ3QEFhmiiq1hTTKk1cHmew7DIm48Vsbc6pgoRHKSfaPX87ReFTrycDW
+	 CN4P3s2F3SwNitHzGi6nbpEM+HnZp+ZcIYX3FCWs8yUGTPmqqmEWi0XMLwp9uMHRyMbdT
+	 cFhGa49yUPA7g1rHEcVNcw7H2u0ameTUaGiYFQgFdTBx0R6aPztjTkeMXES3qJPqpApU9
+	 njP2n2VZGcO9PGOJ7C4NzMnASk4FLaTUTORgbNLyKMVmeLjfiPDveRDS8MVu31yt3Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HOu1bG6A;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dmarc=pass header.from=t0.technology;
+	spf=pass smtp.mailfrom=t0.technology;
+	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=R0ZJm34I;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1070A606A327
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 23:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1070A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4044B606A322
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 23:44:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4044B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HOu1bG6A
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so146401a12.2
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:40:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=R0ZJm34I
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so105355b3a.0
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:44:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1797464429; x=1798069229; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7YAJQfmtb+z6r2TviTFNL/bEgaINbri92+g88yfJkvU=;
-        b=HOu1bG6Ay3ALCWIh+w18QGu8bppUdXkqHgFRuUNJPfcv8YLfPE+pg2ME5arCsP2m2t
-         Xm5o85Y4ecCDNIBexWrmrWn7/5scWl09EjFNW8gcrfrXgqbJRQvSPmRRKy4kbmChMcq4
-         PttHefJp30i8ktEzln2oD2kdNt5Z60Atdb2CbjBuGUU76snllSMFQ23nOcDmj2JJApni
-         0BsjXFyWzpFETyp2veNqi59GjzMrvOSPFokythV+1gHzWWv+C7Y8qsZn/QWYkwRgW31D
-         6iavOGv4neciRNekX1lPKSl9DGVuIboV7gvo8ryaX5/eDHenbg8Iccy6imE/as1TVFt2
-         BsPg==
+        d=t0.technology; s=google; t=1797464676; x=1798069476; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vd6zU0RCkDyjfe6pBwTQncB0XgDQByZPMZOSGkdnvyw=;
+        b=R0ZJm34IC0JNnI9z1AbNRGZCtJUDoUVooi+cnUoXtMEfgFZEsauoazwhrEfu+TOVpb
+         jSHtrlJFJ3gX+ZaI7xBKdqcAFyCz7NhaCtRl9Dw3jG/oUv7AxsZn5KptGtbn0xLwOEs8
+         401ckI7NsXhvIzJJnYj1R1vHrw4Ct1nfdXePxsaUHzH0QynGzSqXaCxCyJ1IcLFhXmef
+         qtrK0/Nza4R+EENV9ToDBM6JH2iJuoz9gZN+Avbcx61O4iqTolreF9fIWdj0Tgmv8Uli
+         RwYr8exltDt1oDH950cyd02x3rJQr6+G+V1zsMcexn4HUetlLChXnzydpZE7133dxoQR
+         zFqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797464429; x=1798069229;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7YAJQfmtb+z6r2TviTFNL/bEgaINbri92+g88yfJkvU=;
-        b=vHwzk9tjwdKZFARhpc9K6UcgHbNx2r+sdF794pwfHOX7YKmggKoAEWNI+BA5bGaMJa
-         cMxc5qJJTL1S/0y7TICHwk4tmR0vIZ+0LJlgC7OMqpMaBnDrGsjzm0XN2tr2tmAXWzzj
-         PrQGgTS82p7OrwN8iPaCLBPUtlGxZ8FxND83Eo8swSAcaWpYnh6PfRO2PVgELXYhjFap
-         WrrnRVfu7cK5uhyfusFPfaoiQrbU/W48rrOXPAIqSsTU2CnnAonKnQTLr9tXBQ1TEzga
-         agcO2nxNjqgXHI1yfIFI8C2F/htmsMXJsB41TaMlrbYsuZJqPbATqhF9GVA1NXZUwCu4
-         S4Jw==
-X-Forwarded-Encrypted: i=1; AL+hErEjZr9cTUiaw590hus4E/E0cv5P4+VN8bCW5KI9UYG8HiOt5Lr0ovpFgNvT2d2us0YNNF8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGACH0Z4cQCSRTDGUBtkdkgDEWnCTMi+WWV0XLzSYWtmdp1eHkr
-	qOyZiG/bFko3UIAIEoZZFhxI99PGj26T2TbZCaNuUNXDxf+8hT8dSa1jqdcrGQymqIA=
-X-Gm-Gg: AZFdTZepVSYb/vc/+4gbHchQ1e0qed+zRa4LoIgI0xgBr5oDiVZuL9r8K4TM4/sFL49
-	mDscLqgetlA8haVSOHcSX4B8+NkbsOq4mARo3rcc4ZOB869wYAg9xhyKCHC4/SpyAof9E7OEyEk
-	E/K06EQ3PZtUo1Kgbui738aXGAbmPt3iG3Bk5EX8JwAdiNCQB8+l+BoGh5n1z5ngHby961G6UxH
-	KZOFxjrBTgJ0n5jVaobPaYOYH0Kt0H/AcrinWusngnTt0m/ZK+1DtIYiebfjixWHzeSpysF+byL
-	JOSf5dq/obxhPgj2iH6PpxJEMllMMvKCL+NM5o647jA6TCEhUw8EdIeXpiBVkSjK/s57+qi7jLQ
-	3XZmeJZhHqFrc/dEjlg7gUSXznXSRepUqTIs2ppI4ZilBTai8WFGJsgL1aT7zduuemDDRTviFME
-	7WTi7fxdqM+g3/WXgXh3DvB7NjvDAS0zHDjiloLLQAw9OanxmsTSxSLTtRRSmdi2f7zrWg0r39D
-	3hQqGViihpOrIrp3zvbXs/rpdduWvx8O9ynqGgFABYAXXB/5vrdCWYs/3Ray4SsW/xCdlqGGONp
-	5Zhd+3Z7QxzhR1w+h3dM2qqBqTbEZkKWSuvTanYQylyN50Cq2c1mO10YNVMISYQ8Rt4MaXi55E9
-	Yiq2ZjayTzauTOQ==
-X-Received: by 2002:a05:6402:c54b:b0:6bc:4863:5704 with SMTP id 4fb4d7f45d1cf-6cb35f326e2mr47441a12.31.1797464429493;
-        Wed, 16 Dec 2026 15:40:29 -0800 (PST)
-Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:a])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28675sm2215923a12.20.2026.12.16.15.40.25
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 15:40:28 -0800 (PST)
-From: Tianyi Gao <tianyi@cloudflare.com>
-To: netdev@vger.kernel.org,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-	Slawomir Stepien <sst@poczta.fm>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	kernel-team@cloudflare.com,
-	Tianyi Gao <tianyi.gao@linux.dev>,
-	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [RFC PATCH net-next 4/4] selftests: net: veth: test native XDP with a kmalloced head
-Date: Wed, 16 Dec 2026 23:40:08 +0000
-Message-ID: <0bfdefbc8354c71d6ebe9b1d752215f5f1c29b22.1797463846.git.tianyi@cloudflare.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1797463846.git.tianyi@cloudflare.com>
-References: <cover.1797463846.git.tianyi@cloudflare.com>
+        d=1e100.net; s=20260707; t=1797464676; x=1798069476;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vd6zU0RCkDyjfe6pBwTQncB0XgDQByZPMZOSGkdnvyw=;
+        b=t7ZbwL8qdgbPUNcbj3Lw3ut2zfdtECtd2/G6/YGmFflmAdq8qTTnom/wm50l2VSl7A
+         zfr5yqhy2jjexw+GaeuyHCrmae9rBPoZWhXXk0kkjsklLzIa5QwEoCctJPQjBgo41SwQ
+         Id3+cC/zwsWOhclF0vYl9wdyykiWZ6my45Q5IBjgA1K2jBe8hvj1vl4Lw8Bj8VLDb2VK
+         aqB9iknGIUm58LRBN29+BPEFP6z7+f6MfCGdixAaWQTvT0nimsR9b66fQsC+SnoQ2UXq
+         LxeQPg/lU3gjdkXoAjUowa4jvymKVAX5NjTNulkvow0AwDsmDn6fuCjfuKh20tXtvfWw
+         W9jQ==
+X-Forwarded-Encrypted: i=1; AL+hErFRTOzthlzsg4sqbPicmjLqM3LvW8lp5JDJ4qHhthIpR4/5uOvXL7HLwbasjx+6rWArpSE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPhU/lT1wjkG03qkqenOXP26vYIf9d5tpO+V/HKrllmKDKi+U9
+	qk2wITQPx9dyxjjTLRtoxReunQo0/cyCu5lsbYbVKh/a7qBeGz7RVYFG2FIwLsITswZdb9jHh2Q
+	H8a2oQrrA6Q==
+X-Gm-Gg: AZFdTZdO3BeQic+kJa18liFo//DcivO6ZucnipHjD8eJjobnfLS4fZ7W01ms8ANj9Mi
+	46ggkS+BnSoNH2ZFYRGIJC6ySUtrT4kwu/+3eumrhB/vjHO/6BtK6BMERAu9l65HR+LOezJv2me
+	+JWG69eJbQeXe9GHEswJgwBeBKxcouAgU7OrWezswPq60/lyEKmC/65VUk/Z1PnrCygjCz0DAOu
+	7xHsb96skVHk4JWRNvXjyfldHZjn+LODFPVkCPUyLKBlBGRETuANoxv3UbJzDa/uTFVIbgoC19h
+	FqNz2gdvcfUXM2YDDQeh0RqjDpsjHwFAqVyWfZVxdB0vVmVXT49bM2bfD+1cI7DDNFvf8qIO6Hc
+	EM9aJ+4xsGkHBioGc2mi+jHk4T3kVZb9DyQ7JqQqZTGriQjL9LG04o6+n0L5nShU2CJUnyHua67
+	zkJJTKCvLeJfSfVYCqjuENou6Z/3C9BOuI+lCGHdeeNqr7yf4e06g5ks4esO2hFV1/tmR6ck5F3
+	yW95+H4TuDHLkPD5w8v435s5WYkzE1cxXgfiFtRdPAtk4fwU2k/Hyp+SvqmbskbBWyX0t0u3tfH
+	eJ4XqcWmS8HVropDoJvVxTUIafSok9X1HHVSgtX6iO9y0sr6Iq0KnQp4AtV4j7XxSPER2Hafodv
+	s1qYqE/h1SQ6aN5Tn
+X-Received: by 2002:a05:6a00:6c94:b0:8bb:b7c1:aaf6 with SMTP id d2e1a72fcca58-8f0a322f53bmr3688049b3a.12.1797464675578;
+        Wed, 16 Dec 2026 15:44:35 -0800 (PST)
+Received: from [192.168.1.27] (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a6a27acsm6500460b3a.54.2026.12.16.15.44.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 15:44:35 -0800 (PST)
+Message-ID: <87bdaf6b-55d6-45bf-a206-cde5b33d1d4b@t0.technology>
+Date: Wed, 16 Dec 2026 16:43:09 -0700
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -121,101 +93,69 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf 0/9] xdp: fix truncation and leaks when copying XSK
+ zero-copy buffs
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ netdev@vger.kernel.org
+References: <20261216185622.5655-1-gsmecher@t0.technology>
+ <DNMELOSX4XEP.33I9I7NH716BD@gmail.com>
+Content-Language: en-US
+From: Graeme Smecher <gsmecher@t0.technology>
+In-Reply-To: <DNMELOSX4XEP.33I9I7NH716BD@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Check that native XDP on veth copies a locally generated skb for XDP_TX
-but not for XDP_PASS.
+Thanks, Alexei.
 
-The receiving veth takes pages from its page_pool only to copy an skb,
-so the test counts copies with its rx_pp_alloc_fast and rx_pp_alloc_slow
-stats. Without page_pool stats, both cases skip this check.
+On 2026-12-16 12:28, Alexei Starovoitov wrote:
+> On Wed, Dec 16, 2026 at 10:56 AM Graeme Smecher <gsmecher@t0.technology> wrote:
+>> xdp_convert_buff_to_frame() copies AF_XDP zero-copy buffs into new pages.
+>> The copy drops any frags, truncating multi-buffer packets (patch 9), and
+>> is leaked if it can't be queued (patches 1, 2 and 4-8).
+> 
+> xdp and driver fixes go via net tree.
+> Maciej already posted a fix for the redirect leak of patch 1 there:
+> https://lore.kernel.org/all/20261204193929.1168874-3-maciej.fijalkowski@intel.com/
+> 
+>> The i40e patches (2 and 3) should not land after patch 9. i40e is the only
+>> one of these drivers with zero-copy multi-buffer Rx, so patch 9 makes its
+>> XDP_TX send multi-buffer frames, which its AF_XDP Tx cleanup doesn't
+>> handle (patch 3). The other driver patches are independent. Any of them
+>> can go through other trees if preferred.
+> 
+> A redirect sends such frames to ixgbe too. See my reply to patch 3.
+> 
+> Patch 9 also has to wait for the fix of the redirect leak.
+> Once the copy has frags, __xdp_enqueue() starts to fail here:
+> 
+>    if (unlikely(!(dev->xdp_features & NETDEV_XDP_ACT_NDO_XMIT_SG) &&
+>                 xdp_frame_has_frags(xdpf)))
+>            return -EOPNOTSUPP;
+> 
+> Without that fix every such packet leaks all its pages.
+> 
+>> icssg has the same XDP_TX leak, but is not fixed here. Its zero-copy
+>> XDP_TX also looks broken: emac_xmit_xdp_frame() calls
+>> page_pool_get_dma_addr() on the copy, which is not a page_pool page.
+> 
+> It is broken. David Carlier's patch fixes the DMA address, not the leak:
+> https://lore.kernel.org/all/20260625063121.24746-1-devnexen@gmail.com/
+> 
+> Pls drop patch 1.
+> Pls resend patches 2-8 plus the ixgbe and ice fixes as [PATCH net v2].
+> The ice fix is in my reply to patch 9.
+> Pls resend patch 9 alone for net after these and Maciej's patch land.
+> Cc xsk and driver maintainers.
 
-Add an XDP_PASS case. It pings the peer 5 times and checks that all
-pings get a reply and that veth copies no skb. The case needs the
-headroom that the tx_extra_headroom series reserves in skbs sent to a
-veth with XDP. Without it, veth copies every skb for lack of headroom.
-ARP packets get no such headroom, so the case uses static neighbours.
+I don't see your replies to patches 3 or 9 - can you resend them? We 
+identified some bugs on ixgbe and ice, so in case these are the same 
+issues as yours, I will post a v2 tomorrow regardless.
 
-Extend the XDP_TX case to check that veth copies the frames that it
-sends back.
+Since icssg's DMA issues are fixed elsewhere, it seems reasonable to 
+plug the buffer leak here as well. I'll include that in v2. Since I 
+don't have hardware, it will be only compile-tested (like several others 
+in the series).
 
-Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
----
- tools/testing/selftests/net/veth.sh | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
-
-diff --git a/tools/testing/selftests/net/veth.sh b/tools/testing/selftests/net/veth.sh
-index a7aa1a677916..94bb307c806f 100755
---- a/tools/testing/selftests/net/veth.sh
-+++ b/tools/testing/selftests/net/veth.sh
-@@ -300,6 +300,14 @@ chk_gro() {
- 	fi
- }
- 
-+# veth takes pages from its page_pool only to copy an skb. Prints nothing
-+# without page_pool stats.
-+get_pp_allocs() {
-+	ip netns exec $BASE$1 ethtool -S veth$1 | \
-+		awk '/rx_pp_alloc_(fast|slow):/ {n++; s += $2}
-+		     END {if (n) print s}'
-+}
-+
- __change_channels()
- {
- 	local cur_cpu
-@@ -482,6 +490,32 @@ ip netns exec $NS_DST ethtool -K veth$DST rx-udp-gro-forwarding on
- chk_gro "        - aggregation with TSO off" 1
- cleanup
- 
-+create_ns
-+ip netns exec $NS_SRC sysctl -qw net.ipv6.conf.veth$SRC.disable_ipv6=1
-+ip netns exec $NS_DST sysctl -qw net.ipv6.conf.veth$DST.disable_ipv6=1
-+ip -n $NS_DST link set dev veth$DST xdp object ${BPF_FILE} section xdp
-+# ARP packets get no XDP headroom and are copied, so use static neighbours
-+mac=`ip netns exec $NS_DST cat /sys/class/net/veth$DST/address`
-+ip -n $NS_SRC neigh replace $BM_NET_V4$DST lladdr $mac dev veth$SRC
-+mac=`ip netns exec $NS_SRC cat /sys/class/net/veth$SRC/address`
-+ip -n $NS_DST neigh replace $BM_NET_V4$SRC lladdr $mac dev veth$DST
-+ip netns exec $NS_SRC ping -qc 5 -i 0.01 -W 1 $BM_NET_V4$DST >/dev/null
-+rc=$?
-+allocs=`get_pp_allocs $DST`
-+printf "%-60s" "xdp_pass of locally generated packets"
-+if [ $rc -ne 0 ]; then
-+	echo " fail - ping did not get 5 replies"
-+	ret=1
-+elif [ -z "$allocs" ]; then
-+	echo " skip - no page_pool stats"
-+elif [ $allocs -ne 0 ]; then
-+	echo " fail - $allocs copies, expected 0"
-+	ret=1
-+else
-+	echo " ok "
-+fi
-+cleanup
-+
- create_ns
- ip netns exec $NS_SRC sysctl -qw net.ipv6.conf.veth$SRC.disable_ipv6=1
- ip netns exec $NS_DST sysctl -qw net.ipv6.conf.veth$DST.disable_ipv6=1
-@@ -495,6 +529,7 @@ tx=`ip netns exec $NS_DST ethtool -S veth$DST | \
-     awk '/rx_queue_[0-9]+_xdp_tx:/ {s += $2} END {print s + 0}'`
- rx=`ip netns exec $NS_SRC ethtool -S veth$SRC | \
-     awk '/rx_queue_[0-9]+_xdp_packets:/ {s += $2} END {print s + 0}'`
-+allocs=`get_pp_allocs $DST`
- printf "%-60s" "xdp_tx to peer with gro on"
- if [ $tx -ne 5 ]; then
- 	echo " fail - $tx frames sent back, expected 5"
-@@ -502,6 +537,11 @@ if [ $tx -ne 5 ]; then
- elif [ $rx -ne 5 ]; then
- 	echo " fail - $rx frames received by the peer NAPI, expected 5"
- 	ret=1
-+elif [ -z "$allocs" ]; then
-+	echo " ok - copies not counted, no page_pool stats"
-+elif [ $allocs -eq 0 ]; then
-+	echo " fail - frames sent back without a copy"
-+	ret=1
- else
- 	echo " ok "
- fi
--- 
-2.56.0
-
+best,
+Graeme
