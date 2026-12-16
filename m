@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383696;
-	b=p0Cl52BoTJ9Y5uVaD+sNio6bzOG4EsY4fJSXYGqNP9LCw+Xivar/FOpFCK0kCHZo/POr
-	 D7S8Qa3DaM+w34pL92/4S4IyRcFJkkKDN2NWIxOlCgQzEX0qFgPe1R+2miLUbKaEe1lyV
-	 MJmhcRMdHucbvqGMGrtnctdwfKkz4Of8fx1jbUUwBAQbBue/hbpZq6q9geid+8ZMbNHkd
-	 Rfuo9Weo/WsK5qHk+afWgNP3q2hzP7Cc5JYa4SbXeEWy8SFqPlMdMWuE5IkhOY5Qlhe1a
-	 4KY1otqnqhVoieJIyR5SQ2qE8ZRiMYlC4F3XcUa60452oW1T11NcfWLI0thw90hEQEg==
+	t=1797383700;
+	b=eka8Ikl+5rN1HuVGh6IO9ZtbdPJRVWEZZmOaBfef7psk4wJ8cbgt53ePnqaSiVKkLqRk
+	 HGU9li/Us8GTkw++0xbqIxDfuVZDzRXEsDqpVRneaz/ZfrpAAJY9Kc7PUhTnpXJnNA0LE
+	 hEOcPztCJMergBg9pYv4mJwQP0jSh8ih/cu0syE300IP6b71fnLmtvwWNkh5HtD8lwPDJ
+	 AcYFIRhkVji1Xx/Ol/QPRuHbJjdbcZJCq4lcz4FyDI/4ntK87Rx9XSe5UDQEGxu/J9n+k
+	 KF9xlnG+iIQvw10L0IOcOtWmqf1mtOeZQhfpqfqDKPRNuxQI5UA2FEzj2OJfyyg2ZHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383700;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Bxt5IPc+/XPAqI/hSeshiadpxhy8+jNArk3S9Ffazn0=;
-	b=vWhol266Js+9kQ/buu1FJn1RTvq7BicZ4CUEQzBk90t2zEhXwAY+s+KtPkGEEihdRkc0
-	 t85b/hAxbrUGNvps+ZOTlgJzJbHA7aimCVQg4u4qEbP8VBb0E+DcOlCNCFhdqcaV0aXL3
-	 9L7KuHZ2C6F+FskRhiqc6n1uahP003LV/S0shDJfklE7AsS6eN+AjuT4V3TvdEuHatTW7
-	 xW6vUk1FUqKv61jRfUxswRRfsh/o01TR076WeslZeHTRsj9efcywZx3PsfD5b40EBPWgC
-	 cIJx8TgeJPlvl3pY0hY3WXd7J1zv9x4STvQYUf9OijRjQWXJIu1tbl1Irul5kG0+6lQ==
+	bh=Ev0PofnPA3BmNBHabHwTuIAyTiC+tQaDIQv20Cn3LkM=;
+	b=0fEGO/h27Z16tDINj+lr4Er0bq4iHcTwL8g8K74B6mrzYLCegeKh+TuWiTnmpjL4iejc
+	 n0y0Gki4WAMai+ITQlRTMpHa6byLbHtuJUqVSA6eXg2G8gG108siG0GVme6BZVRPqT+mw
+	 306qzhO/x5OXUxZeTpSTsVpW+TGPZEwBBNHeIQ/1MMwYiXUvynf0yqvvEXqxIwO9NfhVo
+	 ymPhkVDRSjqgxNY8HAah6io+lFYf/GXnJMj+DDwKma+W9lDcREYM5A0I40vQc1cTEeDkS
+	 5YlEVl7f+apjIQcD3GdNb5jokwl78iIb0Jdi8t3xN0f2d00weWDPmDsWpaUHBOlzjpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=kernel.org;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFD1606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 01:14:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FFD1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E95D606A322
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 01:15:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E95D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55f5a373d85so13094491cf.2
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 17:14:56 -0800 (PST)
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94b0803169eso143992085a.3
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 17:15:00 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797383695; x=1797988495;
+        d=1e100.net; s=20260707; t=1797383699; x=1797988499;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Bxt5IPc+/XPAqI/hSeshiadpxhy8+jNArk3S9Ffazn0=;
-        b=b8FoogHpunjY4zccwRPftkwzTaJa/DuGzJ3Wp8glTq3TA3Uxjmo4+tLthXXJ2YHoic
-         30jHMM/4LKJPuiBKj+8x5j5OQRePjiG1W8b/7vSOOA/O8opmyVQ79ZcgvXt6Yv5WFQ65
-         nR3khqrG32Lnjxf4RYlNowtOX13WIbrtb7jysbFN5Lq8Ew7TTfqyMig5+10XU3NH4CDH
-         ErDNYaGvPU82jdFneGaKv/C5/3Bz4vHXS6UxAYBfxT4LBhqHnilQPFt6KA1xB7GoUNzK
-         toYOGwGC3RHggEday4bqDklVB9SRG4aSCbpVe8izjCqsRtrY54Yg9pbjt8AnWbE3qaje
-         LxrQ==
-X-Gm-Message-State: AB4q+uFBa7lyE65RnFFyrXQ4lLs0Xz6eM23/RCDQNvVzR+FVOITHKEZE
-	xwV/0kZlQZoQ3IHvFOWtbVKb0yeR7qSY31T9lk9/0CD9snt2N27c7PBb
-X-Gm-Gg: AZFdTZcM5uxUFqsPJrv03Yku6wGVL8ThnalF2ZptfvZnFytwnemq+/ogPC7yBviR+lL
-	xu2MF18t23JqaM4KiKYuUNagxuEP/4/77oxCyAHSSRnRrNR+7fb7+9GiYFl39D7gYDrZpxb3mvv
-	lWNZq2j7oGPpT+0Ie8/dCV/wcXKOeG9g5FPs3hQ+ObyQcAbwQL/kcTH+bvNvHEh2RxO7roezVEm
-	MUQQjc70ezs+5D3vYpMsGwxam0Dg0Nqm13RT0ydAdzuPuvwZ3dUEJZTMUonkBmEzjbiM3h+SQKG
-	RoBgzGF3SzhEsq0EY8WL3PpaC7riZwtJz6L97gYXA7EbAHaLew7eF9TxTOPEcFVTGRkXtY4yQnQ
-	I7s9McPxsUSh67cRXQwXn3XCp58t67ZX0NCmq+vc5t2QFHx3NjdH/xPcUAzYJG/6eZrqv/2Kdty
-	ioiJpkXMlNlqFriWOdiG/z77+wpF3nVBfLbUiZm2Z2mDvy2HPGf+zIxTNvh/QtZmEY7b5CsMD0B
-	wOFTBS+KVVOOGNvGgZiybqyq4oVUNXuFCCcVpimXTVqJkI6O0M5UxA+wNu5JJvKXBxLZwpNhnxQ
-	+yHql3WlgujYb0jf90r6TQGpbts3/w0fFfdJCxatvyAVIiL/ZjndVE9wIG4Cs9vk3e4fuAzEY9H
-	gCNAaQWm67TBXO0uM5Ah/ac/fodAvfKahLeDjmX4JB5nQxYNCaWMzvUoNSC9xLDKJJtT4cmDPRw
-	==
-X-Received: by 2002:a05:622a:50b:b0:535:a5fb:67f6 with SMTP id d75a77b69052e-5603fe3ced9mr8705061cf.66.1797383695053;
-        Tue, 15 Dec 2026 17:14:55 -0800 (PST)
+        bh=Ev0PofnPA3BmNBHabHwTuIAyTiC+tQaDIQv20Cn3LkM=;
+        b=gWIY/MEHD78/GPh7lzadjW4RmYz3002OTLBd9gX9WakYIqBH5z2Xk4n+s6MR3tQBLR
+         Xfe8T1gTMywF5z4l2T+zfEo7etFmyEKyzGb2aKrZmQfiRkFL+pRdt72Ld6F829GmaNF/
+         a12vWW4+uojpeRN77X3o5WVe6F3t2B0mtWm+2Y1urG+Nx4myEI7URmjqEhkmNMRtqeiN
+         sU7v0YTYoEHEdwgIS3G0yB3EONUZ79Ze9FQxQDjMprfw2vXXagiICRB0AvZxBr4an5U7
+         Pr+7K5808qLrAxrlHF4PcKAor7rWcVe+tQycty8j4fMQ2x5CPJ1tDD6IuL8nVkR36MQ+
+         kTXA==
+X-Gm-Message-State: AB4q+uHnBtqzOTXC9sjiEQMk5ZnyWfvZjA1J9LfhCzSohOFjGu9Al8JY
+	8fdzyQmU1G+MrAQYL9cDSUrC5qOZgACYKxo6aY5z45g/aN6/y85vrssI
+X-Gm-Gg: AZFdTZeHAPbyUN1TrVsJqjXsIHJkze1s1HIeKkh0yjn10E0xiFcwpk4vVUSRVBJDaHv
+	zX5TarnBws6J5OjdShhVFzaIypKEWvzL8C0hwGAeEPjhDwLRv1wzc+4JOJYam/DjaqQW9+MWBhD
+	Da9Y2JQoivP9H63SSyivixotqNyPdRDHAuyOPTM1nWCMEuQPqEJbSnoUGuXAoTXBinLDVc4OeDb
+	nL6pjlGl8xnPxUxljpuLk5WZb3OqFphTYv+eCk1teYVF8KLxvrTCruxRQaNBlfIF7VRQhi0u/1V
+	wUpvJ0ATtIVCBVfskzb87xJFFVKpBjiomRCsFIJYLZ6iWboUDGj1MVYHLfskwXPHdnQjAE0HchU
+	97A91sB4NE3suhfik6zzUWcg+jSf5ve+v204F7yiOlndvQL9vBjqaMlhP0CESZsyGdjbe+ACta+
+	KmrhgER2BoNXyBnaEl9dMZ2ZEaCoUj4injmy/5CuFYmM0gnfqGswn671TTiwBtUlNMDV+jI/ziK
+	/rWM96c7O5NuPpKic7hr2TlT/ljPWqCIKV6CYlwlsN42Bg2Falsp0kHc773KTNTFH/Y8SsKroQO
+	UV+7AG7tcRUYaeO/6bobOfFYYbaIsneRKcpBK9PGv8sg1pTtvA7y9uZRJNkprHy0hIthHajtTBo
+	NremNyqjP5q6UMKmt50QPeDZ2AkyrrYNhf1/n7d3yoylUTrP9RBU23k8DjxbnApLx2He8vQT7I6
+	6XKOqV7JTWwVjJMw2r1+w=
+X-Received: by 2002:a05:620a:f14:b0:94c:901c:85cb with SMTP id af79cd13be357-94d7fe4f240mr90179785a.17.1797383699395;
+        Tue, 15 Dec 2026 17:14:59 -0800 (PST)
 Received: from localhost ([199.170.132.196])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0ccc85sm7606811cf.24.2026.12.15.17.14.53
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ea7f920sm70983985a.28.2026.12.15.17.14.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:14:53 -0800 (PST)
+        Tue, 15 Dec 2026 17:14:58 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -76,8 +76,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH bpf-next v2 07/10] libbpf: Support overwritable ring
- buffers in the record API
+Subject: Re: [PATCH bpf-next v2 10/10] selftests/bpf: Add tests for the
+ ring buffer record API
 From: Tamir Duberstein <tamird@kernel.org>
 To: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 Cc: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
@@ -86,48 +86,34 @@ Cc: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>,
  Emil Tsalapatis <emil@etsalapatis.com>, 
  Ihor Solodrai <ihor.solodrai@linux.dev>, kkd@meta.com, kernel-team@meta.com, 
  Xu Kuohai <xukuohai@huaweicloud.com>
-In-Reply-To: <e67c9314275f1e9fb259d89794d81c802714d187.1797349889.git.memxor@gmail.com>
+In-Reply-To: <517d56c28eba37916fea1b80c01e5eeae4318d31.1797349889.git.memxor@gmail.com>
 References: <cover.1797349889.git.memxor@gmail.com>
- <e67c9314275f1e9fb259d89794d81c802714d187.1797349889.git.memxor@gmail.com>
+ <517d56c28eba37916fea1b80c01e5eeae4318d31.1797349889.git.memxor@gmail.com>
 Date: Tue, 15 Dec 2026 20:14:36 -0500
-Message-Id: <179738367697.23203.5676468636778535968.b4-review@b4>
+Message-Id: <179738367697.23203.330608205858893528.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1192; i=tamird@kernel.org;
- h=from:subject:message-id; bh=VOrWmae1TBI3eBeG/TqPCyYGgTyhIEMHLCtdt9sPjS0=;
- b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKz7ga4z95a3l2X7oi0xnKwffGpPq1rPlGTV5Oe6u9G
- 9jze/I7JrIwiHExWIopsiSKHtqbnnp7j2zmu+Mwc1iZQIZIizQwAAELA19uYl6pkY6Rnqm2oZ6h
- kY6BjjEDF6cATPXfc4wMt5ZufFZwSbvk93v+1M1/PS9qC7s/Lrg91fKu9a1DTayf7jAybLzblef
- zuHtCZOqVKSvVBFk8ZPSeLX9s+OL39gezDukc5wYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=687; i=tamird@kernel.org;
+ h=from:subject:message-id; bh=q8gHt9XPhNg/SsFIwfvhJnrwMqqcL8XLdijALtj56yo=;
+ b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKz/jfScasv7neiT3nd7lJdkWxT49OQiXnye8vc4ot4
+ tt6jFZ2TGRhEONisBRTZEkUPbQ3PfX2HtnMd8dh5rAygQyRFmlgAAIWBr7cxLxSIx0jPVNtQz1D
+ Ix0DHWMGLk4BmGo5XkaGDZ6Xf1ifaH25YZ//9ylP3Lf8+nmm4wRjYfknfsWT6xm9Qxn+h96a0qc
+ aarOnXUltSunWPDPLabGvFPLSP98QXHE2RHk2OwA=
 X-Developer-Key: i=tamird@kernel.org; a=openpgp;
  fpr=5A6714204D41EC844C50273C19D6FF6092365380
 
-On Tue, 15 Dec 2026 16:52:15 +0100, Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
-> + * If records were overwritten, **ring__next()** continues from the oldest
-> + * remaining record. *pos* and *len* of a returned record are already validated
-> + * and don't need this check.
+On Tue, 15 Dec 2026 16:52:18 +0100, Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
+> +	while (!err && !READ_ONCE(ctx->stop)) {
 
-In overwrite mode ring__rewind() only rewinds as far as the oldest
-surviving record, as demonstrated by subtest_overwrite_invalidated().
-Can we qualify its documentation accordingly?
+READ_ONCE/WRITE_ONCE here are volatile accesses, so this is still a
+data race between pthreads. Please use __atomic_load_n and
+__atomic_store_n with __ATOMIC_RELAXED.
 
-[...]
+> +		args.size = race_sizes[i++ % ARRAY_SIZE(race_sizes)];
+> +		err = bpf_prog_test_run_opts(ctx->prog_fd, &opts) ?: opts.retval;
 
-> +		/*
-> +		 * A record never ends after prod_pos. If this one does, the producer
-> +		 * lapped us by 4 GiB on 32-bit and this is not a record header.
-> +		 */
-> +		if (unlikely(rec_sz > prod_pos - pos)) {
-
-I don't think we can promise that pos and len are validated if a
-producer can lap the consumer by 4 GiB.
-
-For example, 178956971 records with 16-byte zero-filled payloads
-advance producer_pos by 4 GiB + 8. A consumer starting at 0 sees
-producer_pos == 8 and interprets the tail of the last payload as a
-zero-length record. Both the rec_sz check and ring__invalidated()
-pass.
-
-I'd prefer returning EOPNOTSUPP to silently returning garbage.
+Could you reset args.produced before each run and check that it
+equals RACE_RUN afterwards? A failed reservation advances i without
+advancing seq, invalidating the expected length calculation below.
 
 -- 
 Tamir Duberstein <tamird@kernel.org>
