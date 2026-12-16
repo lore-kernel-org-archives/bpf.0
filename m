@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797416643;
-	b=slwCoSi9l6sMYsnHaxXUA7QtNtIzlRDAJT6/kxk0Y7if/x02Gs561MwTWhOG3lYvMXeM
-	 ALXIG6a8fiSCbKc0dgrR6LTbnl1KkY0EPrgeJsSwrb8Td5fsTiKgglmqhEjCMTACFmiGJ
-	 NsdV3ubAGuYzG45/PfWVHbwG2M0mJfbi5CnUPM3YsJ7nQA5XY09mjZXzNnJFPcgFg6RIP
-	 x2ari5g2QG/wiXC5+zogj9xhYNDzAG41LwVkOKpMfV7vG5v9sK4yRIpfs9iahGkXTKTHr
-	 mnAHcQNpql8yze2Oapcd06fUw910n1AlZEDMUZmGXT5YzrtjMF2pHU3BFCiL0w5OQUA==
+	b=Fn++x9E1uP+1PAmPyqXISv2ZCZ49YSDFvydmtqAfFY9BdD0Jn0087K19n0Tz+PZ/TpkL
+	 MD0peFmgmGbiU/nKAloq/FwCevuGAWzmmEaVeXk0okDJnePXe7VX1qo/TOUJq7+VyZhHu
+	 5Eor8/xXOb5W5DDv+3ZJon42ySaW2ix3BIymaoOs/pDBtEIveP3N0r2Xf8CRPlMREXzgm
+	 cNlv+x7VyQMXSpArpALwCL6IhQ5cYLL6B+B/u2t2gb4bg+Q7wX9qYGHQhFCyLbYPF7pjD
+	 CMpe10/yE+B2qZBFCPPVbM1QDz67phZJRoxj+piZvgZQ8JRRBULpL7xWaShcfbj6eyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797416643;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=ggnNqYoe5MnMVhFZw1K56xXzp03GPLdMxapgU2uktIA=;
-	b=WZnREDWgg6/y5tiZSZgDRdi+STnMD/5P1ognp+zo7pEbAG686jycJhy5ucRUvvHCypNm
-	 v45d3b92pR3Xg8nlsB2WECqwthALwisrKDtG2JfS81NxurNI8Pxtg0RfM5NNxgRv/Cf+8
-	 V14q3cGxFXIEMRP0DkDWmMPSO37z/SpRABAVdU8WbL6CDCJAkUXkFhOOVaIDwCYiHotbE
-	 V3S3LkKMLnyNLJHQO2wzAfp0R4VgGE2/xNv26x75qFgKb+zwpwcvGkE1Ot1Ej0chdnciY
-	 fpUqSYHYOJDd5M/h/KH09CTcYbfY8bOcoRjbFAtUSB/n1TaxsA9eV0q5rNwnwT7CcZw==
+	bh=b06DoAoH4kSk+TYoQSA1iT0qA+cznLICPCgGOc5fYcg=;
+	b=Yiv/LL4IUu8WA9HSAI+sq3DXenc02oORpl4vdfuhUP+CbYuo/tQ4j7YvLnx/aS+y0Rmg
+	 OhCyXhZWghy2tSngIDitjpbJRS/oJWaNaUee1a7+bT3vdKvdroQyMcWUt3OH/1QgzXJib
+	 sTjAHuVU2aHVPIi4AJsrlPgGuvOjXb7Xm+HPYJw4Y7pqvneWE+ocYHjAO6G3G9xy5U2WM
+	 fJ37J4AhHjPIxTwdI3KPO2w3of8uXvmlTpKDJpRoU/3pVk3B+8ElPoxyJOYG13GtcYiue
+	 6yNnhzKuO3kG3a0bOvrPFF+apJ009yRnWjsJeiJFLaEFfaUkpaFEV2RCOUa636yx1hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=qzoORFax;
-	arc=none smtp.remote-ip=195.10.208.47
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lgUPav73;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0CA606CB2B;
-	Wed, 16 Dec 2026 10:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0CA606CB2B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3FB60A263F;
+	Wed, 16 Dec 2026 10:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C3FB60A263F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=qzoORFax
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lgUPav73
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jq94Z1Jbxz3wZ5;
-	Wed, 16 Dec 2026 11:23:58 +0100 (CET)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq94c061pzKnWC;
+	Wed, 16 Dec 2026 11:24:00 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416638;
+	s=MBO0001; t=1797416640;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ggnNqYoe5MnMVhFZw1K56xXzp03GPLdMxapgU2uktIA=;
-	b=qzoORFaxgD86au4Q2PUrd6SRga2LhtcL4zvvwf/bR9XvgGbVxcSKDtHO9sX71CxkLjtLAj
-	wSw+X762jhBNNKGZlL/bowW/xczpGGyBold8ZYAy2jb7Q6sDAgIMpf3oPHy0BbJ/rNvyo3
-	sMxF94C9xIDJKDCWnwpQeDL/NGV7TdbUjDo66ghJYEgRpAUvi9bpbAzhIzHvLk6fzJ3UPe
-	X1ya9TS5SXtNNK8mPQPh+WoOiXRsAvR5ci5hY2+TPnMk+D3j/vYi91SXasZh2BZSQH7tV5
-	KyiZgvwYm0gIhGuYSTUFBv5pPmJs1cTsKjJxTKP018PUp4vl3mGD3G7kdr3NHg==
+	bh=b06DoAoH4kSk+TYoQSA1iT0qA+cznLICPCgGOc5fYcg=;
+	b=lgUPav73djqeVsB4M6S4OYLM0O9GI86GLHjMofrfgDJqxh0HYvp0G91TgT7dfd9LZEMpgo
+	ZT1BdgN9dGr7LusEuYzh1UMjZgW3417fXzUUv4EjxX7kpmq6B2KhT5cCdEXtqj6sUbYBvs
+	atR2yMW/cA10Q8JH8avSfnMenx65kl8F0WezM4hxktTmZYBfPxFLOL/ccr8blVN/aIIsXD
+	/3KzP1cLst18muaFzKBlk588oRDhpBbizwJPSDN7NzMRtmlHwPWt58xgyht4CACf5Tyc+J
+	EVLrJy2RDv6MvyCyY1W3bw2dYLWKt1W2depD5emvLfXEk++o1ZHP+9sw09ICKA==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -82,9 +82,9 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v9 4/6] igb: fix RTNL assertions when resuming from runtime suspend
-Date: Wed, 16 Dec 2026 11:23:42 +0100
-Message-ID: <20261216102346.2580138-5-antonio@mandelbit.com>
+Subject: [PATCH net v9 5/6] igb: keep the stack's Rx queues that still have an XSK pool
+Date: Wed, 16 Dec 2026 11:23:43 +0100
+Message-ID: <20261216102346.2580138-6-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216102346.2580138-1-antonio@mandelbit.com>
 References: <20261216102346.2580138-1-antonio@mandelbit.com>
@@ -98,316 +98,111 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq94Z1Jbxz3wZ5
+X-Rspamd-Queue-Id: 4jq94c061pzKnWC
 
-Since commit ac8c58f5b535 ("igb: fix deadlock caused by taking RTNL in
-RPM resume path") __igb_resume() doesn't take RTNL for runtime resume,
-but __igb_open() still calls netif_set_real_num_{tx,rx}_queues() and,
-since commit b75a1dea500f ("igb: Link queues to NAPI instances"),
-netif_queue_set_napi(), which require it, as does igb_write_rss_key()
-since commit dfaf57ef99cf ("igb: prepare for RSS key get/set support").
-An asynchronous runtime resume (e.g. after the link comes back) then
-triggers "RTNL: assertion failed".
+When igb lowers its queue counts by itself, after a fallback from MSI-X
+to MSI on resume or when enabling VFs, xsk_get_pool_from_qid() doesn't
+find the pool of a socket bound to a removed queue anymore. Disabling
+it then fails ("Failed to disable zero-copy!") and the pool's DMA
+mappings are never unmapped.
 
-Only set the real queue counts and link the queues to the NAPIs in
-__igb_open() when RTNL is held (open and system sleep resume), and do it
-from a work item taking RTNL on runtime resume. The links can't be kept
-across a suspend, because __igb_shutdown() frees the q_vectors. The work
-item resumes the device first, so that it doesn't run in the middle of
-a later suspend or resume, and checks for q_vectors rather than
-__IGB_DOWN, which PCI error recovery can set meanwhile, as nothing would
-retry the update then.
+ethtool refuses to remove a queue that still has an XSK pool, but igb
+can't refuse a VF enable or a resume fallback. Keep the real Rx queue
+count up to the highest queue that still has a zero-copy XSK pool
+instead, so that the pool can still be disabled, and lower it at the
+next open. Copy mode pools don't need the driver to be disabled. The
+Tx count follows the device: an XSK pool is always bound to both an Rx
+and a Tx queue, and the lookup finds it through the Rx one.
 
-Until it runs, after a fallback to fewer queues on resume (MSI-X to
-MSI), the stack can use queues the device doesn't have: drop those
-packets in igb_xmit_frame() instead of mapping several stack queues,
-each with its own xmit lock, onto the same ring. The stack can't be kept
-off those queues instead, as __igb_open() and netif_device_attach()
-start all of them and changing the count needs RTNL.
+To disable the pool of a kept queue, whose rings may not exist, it needs
+"igb: resume the device before changing XDP or XSK settings" and "igb:
+don't touch rings that don't exist when disabling an XSK pool".
 
-The RSS key only changes in igb_set_rxfh(), which ethtool calls with
-RTNL held and the device resumed: assert RTNL there instead of in
-igb_write_rss_key().
+Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket,
+bound to queue 2 when enabling a VF, and to queue 1 across a runtime
+resume forced to use MSI with a single queue (with a test hook): closing
+it warned and leaked before, not anymore.
 
-Tested with the 82576 emulated by QEMU.
-
-Fixes: ac8c58f5b535 ("igb: fix deadlock caused by taking RTNL in RPM resume path")
-Fixes: b75a1dea500f ("igb: Link queues to NAPI instances")
-Fixes: dfaf57ef99cf ("igb: prepare for RSS key get/set support")
-Cc: stable@vger.kernel.org
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Cc: stable@vger.kernel.org # 6.14+
+Reported-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+Closes: https://lore.kernel.org/netdev/xupy6jbpnziq2qji54zjbvm7neggrwkxg3sfrhlolmrd6ysifl@zptk6ynkbu5f/
 Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
-v9: don't assert RTNL in igb_write_rss_key() either, which is called on
-runtime resume since dfaf57ef99cf (7.3) (Sashiko); the work item checks
-whether resuming worked and for q_vectors rather than __IGB_DOWN, which
-PCI error recovery can set meanwhile, with nothing retrying the update
-(Sashiko)
-v8: merged with "igb: link queues to NAPIs under RTNL after runtime
-resume", so that no commit keeps one of the two assertions (Sashiko);
-subject was "fix RTNL assertion ..."; the work item is at the bottom of
-struct igb_adapter
+v9: tell zero-copy pools by pool->dev, as igb_xsk_pool() does, rather
+than by pool->umem->zc, and say so in a comment; the message names the
+patches it needs (Sashiko)
+v8: the comment in __igb_open() mentions the kept Rx queues (Sashiko)
 v7: no changes
-v6: the work item resumes the device first, so that it can't run during
-a suspend or resume (Sashiko); dropped Janis's Reviewed-by, as the patch
-changed
-v5: no changes
-v4: no changes
-v3:
-- set the real queue counts when RTNL is held (open and system sleep
-  resume), and from a work item on runtime resume, instead of not at all
-  on resume (Janis, Sashiko)
-- until then, drop packets for queues the device doesn't have
-- stable: netif_set_real_num_queues() needs 5.15+ and
-  dev_core_stats_tx_dropped_inc() 5.18+; older backports can use the
-  separate tx/rx calls and netdev->stats.tx_dropped
-v2:
-- keep setting the queue counts in __igb_open() after igb_request_irq(),
-  only skipping them on resume (Sashiko)
-- drop the reference to igc
+v6: only zero-copy pools keep a queue: copy mode pools don't need the
+driver to be disabled (Sashiko); dropped Janis's Reviewed-by
+v5: new patch (Janis)
 
-Note: igc has the same issue: it sets the real queue counts only in
-igc_open(), before requesting the IRQs, and never on resume. A fix will
-follow separately once it has been tested on igc hardware (Joe offered
-to test).
+ drivers/net/ethernet/intel/igb/igb_main.c | 35 ++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 7 deletions(-)
 
-Notes of the merged "igb: link queues to NAPIs under RTNL after
-runtime resume":
-v7: no changes
-v6: don't cancel the work item in __igb_shutdown() anymore: it resumes
-the device first (patch 3), and a runtime suspend no longer waits for
-RTNL (patch 1), so cancelling it there could deadlock (Sashiko); dropped
-Janis's Reviewed-by
-v5: cancel the work item before a suspend (Sashiko)
-v4: no changes
-v3: link the NAPIs from the work item added by the previous patch, and
-in __igb_open() whenever RTNL is held (also on system sleep resume);
-dropped Joe's Reviewed-by, as the patch changed
-v2: no code changes; mention the tested hardware
-
-Note: igc has the same issue: __igc_open() also links queues to NAPIs
-(igc_set_queue_napi()) on the RTNL-less runtime resume path. A fix will
-follow separately once it has been tested on igc hardware.
-
-Stable: trees before 6.16 don't have igb_set_queue_napi(); their
-backports drop the NAPI link hunks.
-
- drivers/net/ethernet/intel/igb/igb.h         |  1 +
- drivers/net/ethernet/intel/igb/igb_ethtool.c |  6 +-
- drivers/net/ethernet/intel/igb/igb_main.c    | 90 +++++++++++++++-----
- 3 files changed, 74 insertions(+), 23 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
-index edba496..4570324 100644
---- a/drivers/net/ethernet/intel/igb/igb.h
-+++ b/drivers/net/ethernet/intel/igb/igb.h
-@@ -678,6 +678,7 @@ struct igb_adapter {
- 	spinlock_t vfs_lock;
- 
- 	struct work_struct rpm_retry_task;
-+	struct work_struct rtnl_resume_task;
- 
- 	/* Held by a runtime resume, which can't take RTNL, while it rebuilds
- 	 * the rings, and by the RTNL holders that use them while the device
-diff --git a/drivers/net/ethernet/intel/igb/igb_ethtool.c b/drivers/net/ethernet/intel/igb/igb_ethtool.c
-index 65014a5..44039fb 100644
---- a/drivers/net/ethernet/intel/igb/igb_ethtool.c
-+++ b/drivers/net/ethernet/intel/igb/igb_ethtool.c
-@@ -3031,8 +3031,9 @@ void igb_write_rss_key(struct igb_adapter *adapter)
- {
- 	struct e1000_hw *hw = &adapter->hw;
- 
--	ASSERT_RTNL();
--
-+	/* No RTNL on runtime resume: the key only changes in igb_set_rxfh(),
-+	 * which ethtool calls with RTNL held and the device resumed
-+	 */
- 	for (int i = 0; i < IGB_RSS_KEY_SIZE / 4; i++) {
- 		u32 val = get_unaligned_le32(&adapter->rss_key[i * 4]);
- 
-@@ -3387,6 +3388,7 @@ static int igb_set_rxfh(struct net_device *netdev,
- 	}
- 
- 	if (rxfh->key) {
-+		ASSERT_RTNL();
- 		memcpy(adapter->rss_key, rxfh->key, sizeof(adapter->rss_key));
- 		igb_write_rss_key(adapter);
- 	}
 diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 2398ddd..093bbf4 100644
+index 093bbf4..1e8972f 100644
 --- a/drivers/net/ethernet/intel/igb/igb_main.c
 +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -110,6 +110,7 @@ static void igb_init_queue_configuration(struct igb_adapter *adapter);
- static int igb_sw_init(struct igb_adapter *);
- int igb_open(struct net_device *);
- int igb_close(struct net_device *);
-+static void igb_rtnl_resume_task(struct work_struct *);
- static void igb_configure(struct igb_adapter *);
- static void igb_configure_tx(struct igb_adapter *);
- static void igb_configure_rx(struct igb_adapter *);
-@@ -3471,6 +3472,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	INIT_WORK(&adapter->reset_task, igb_reset_task);
- 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
- 	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
-+	INIT_WORK(&adapter->rtnl_resume_task, igb_rtnl_resume_task);
- 	mutex_init(&adapter->rpm_lock);
- 
- 	/* Initialize link properties that are user-changeable */
-@@ -3936,6 +3938,7 @@ static void igb_remove(struct pci_dev *pdev)
- 	cancel_work_sync(&adapter->reset_task);
- 	cancel_work_sync(&adapter->watchdog_task);
- 	cancel_work_sync(&adapter->rpm_retry_task);
-+	cancel_work_sync(&adapter->rtnl_resume_task);
- 
- #ifdef CONFIG_IGB_DCA
- 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
-@@ -4170,10 +4173,45 @@ static int igb_sw_init(struct igb_adapter *adapter)
+@@ -4173,6 +4173,29 @@ static int igb_sw_init(struct igb_adapter *adapter)
  	return 0;
  }
  
-+static void igb_link_queue_napis(struct igb_adapter *adapter)
-+{
-+	int i;
-+
-+	for (i = 0; i < adapter->num_q_vectors; i++)
-+		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
-+}
-+
-+/* Some settings need RTNL, which isn't held when resuming from runtime
-+ * suspend: apply them from here instead, if the device is still up. Once
-+ * it's resumed, no resume or suspend can run until pm_runtime_put(). There
-+ * are no q_vectors after a failed resume, or a system suspend or shutdown
-+ * that started after the runtime resume.
++/* ethtool refuses to remove a queue that still has an XSK pool. igb can't
++ * refuse when it lowers its queue counts by itself, so keep the stack's Rx
++ * queue instead, or a zero-copy pool couldn't be disabled anymore: lower the
++ * count once it's gone, at the next open.
 + */
-+static void igb_rtnl_resume_task(struct work_struct *work)
++static int igb_set_real_num_queues(struct igb_adapter *adapter)
 +{
-+	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
-+						   rtnl_resume_task);
-+	struct device *dev = &adapter->pdev->dev;
++	struct net_device *netdev = adapter->netdev;
++	unsigned int rxq = adapter->num_rx_queues;
++	struct xsk_buff_pool *pool;
++	unsigned int i;
 +
-+	rtnl_lock();
-+	if (pm_runtime_get_sync(dev) >= 0 && netif_running(adapter->netdev) &&
-+	    adapter->num_q_vectors) {
-+		if (netif_set_real_num_queues(adapter->netdev,
-+					      adapter->num_tx_queues,
-+					      adapter->num_rx_queues))
-+			netdev_err(adapter->netdev,
-+				   "error setting real queue count\n");
-+		igb_link_queue_napis(adapter);
++	for (i = netdev->real_num_rx_queues; i > rxq; i--) {
++		pool = xsk_get_pool_from_qid(netdev, i - 1);
++		if (pool && pool->dev) {
++			rxq = i;
++			break;
++		}
 +	}
-+	pm_runtime_put(dev);
-+	rtnl_unlock();
++
++	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
 +}
 +
- /**
-  *  __igb_open - Called when a network interface is made active
-  *  @netdev: network interface device structure
-  *  @resuming: indicates whether we are in a resume call
-+ *  @rtnl_held: indicates whether RTNL is held
-  *
-  *  Returns 0 on success, negative value on failure
-  *
-@@ -4183,7 +4221,8 @@ static int igb_sw_init(struct igb_adapter *adapter)
-  *  handler is registered with the OS, the watchdog timer is started,
-  *  and the stack is notified that the interface is ready.
-  **/
--static int __igb_open(struct net_device *netdev, bool resuming)
-+static int __igb_open(struct net_device *netdev, bool resuming,
-+		      bool rtnl_held)
+ static void igb_link_queue_napis(struct igb_adapter *adapter)
  {
- 	struct igb_adapter *adapter = netdev_priv(netdev);
- 	struct pci_dev *pdev = adapter->pdev;
-@@ -4226,16 +4265,15 @@ static int __igb_open(struct net_device *netdev, bool resuming)
+ 	int i;
+@@ -4196,9 +4219,7 @@ static void igb_rtnl_resume_task(struct work_struct *work)
+ 	rtnl_lock();
+ 	if (pm_runtime_get_sync(dev) >= 0 && netif_running(adapter->netdev) &&
+ 	    adapter->num_q_vectors) {
+-		if (netif_set_real_num_queues(adapter->netdev,
+-					      adapter->num_tx_queues,
+-					      adapter->num_rx_queues))
++		if (igb_set_real_num_queues(adapter))
+ 			netdev_err(adapter->netdev,
+ 				   "error setting real queue count\n");
+ 		igb_link_queue_napis(adapter);
+@@ -4265,12 +4286,12 @@ static int __igb_open(struct net_device *netdev, bool resuming,
  	if (err)
  		goto err_req_irq;
  
--	/* Notify the stack of the actual queue counts. */
--	err = netif_set_real_num_tx_queues(adapter->netdev,
--					   adapter->num_tx_queues);
--	if (err)
--		goto err_set_queues;
--
--	err = netif_set_real_num_rx_queues(adapter->netdev,
--					   adapter->num_rx_queues);
--	if (err)
--		goto err_set_queues;
-+	/* Notify the stack of the actual queue counts. This needs RTNL: on
-+	 * runtime resume igb_rtnl_resume_task() does it.
-+	 */
-+	if (rtnl_held) {
-+		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
-+						adapter->num_rx_queues);
-+		if (err)
-+			goto err_set_queues;
-+	}
- 
- 	/* From here on the code is the same as igb_up() */
- 	clear_bit(__IGB_DOWN, &adapter->state);
-@@ -4243,7 +4281,8 @@ static int __igb_open(struct net_device *netdev, bool resuming)
- 	for (i = 0; i < adapter->num_q_vectors; i++) {
- 		napi = &adapter->q_vector[i]->napi;
- 		napi_enable(napi);
--		igb_set_queue_napi(adapter, i, napi);
-+		if (rtnl_held)
-+			igb_set_queue_napi(adapter, i, napi);
+-	/* Notify the stack of the actual queue counts. This needs RTNL: on
+-	 * runtime resume igb_rtnl_resume_task() does it.
++	/* Notify the stack of the queue counts, keeping Rx queues that still
++	 * have a zero-copy XSK pool. This needs RTNL: on runtime resume
++	 * igb_rtnl_resume_task() does it.
+ 	 */
+ 	if (rtnl_held) {
+-		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
+-						adapter->num_rx_queues);
++		err = igb_set_real_num_queues(adapter);
+ 		if (err)
+ 			goto err_set_queues;
  	}
- 
- 	/* Clear any pending interrupts. */
-@@ -4289,7 +4328,7 @@ err_setup_tx:
- 
- int igb_open(struct net_device *netdev)
- {
--	return __igb_open(netdev, false);
-+	return __igb_open(netdev, false, true);
- }
- 
- /**
-@@ -6664,12 +6703,7 @@ cleanup_tx_tstamp:
- static inline struct igb_ring *igb_tx_queue_mapping(struct igb_adapter *adapter,
- 						    struct sk_buff *skb)
- {
--	unsigned int r_idx = skb->queue_mapping;
--
--	if (r_idx >= adapter->num_tx_queues)
--		r_idx = r_idx % adapter->num_tx_queues;
--
--	return adapter->tx_ring[r_idx];
-+	return adapter->tx_ring[skb->queue_mapping];
- }
- 
- static netdev_tx_t igb_xmit_frame(struct sk_buff *skb,
-@@ -6683,6 +6717,17 @@ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb,
- 	if (skb_put_padto(skb, 17))
- 		return NETDEV_TX_OK;
- 
-+	/* After a fallback to fewer queues on runtime resume, the stack can
-+	 * use more queues than the device has until igb_rtnl_resume_task()
-+	 * updates it: drop those packets instead of sharing a ring between
-+	 * queues, which aren't serialized with each other.
-+	 */
-+	if (unlikely(skb->queue_mapping >= adapter->num_tx_queues)) {
-+		dev_kfree_skb_any(skb);
-+		dev_core_stats_tx_dropped_inc(netdev);
-+		return NETDEV_TX_OK;
-+	}
-+
- 	return igb_xmit_frame_ring(skb, igb_tx_queue_mapping(adapter, skb));
- }
- 
-@@ -9707,8 +9752,11 @@ static int __igb_resume(struct device *dev, bool rpm)
- 
- 	wr32(E1000_WUS, ~0);
- 
--	if (netif_running(netdev))
--		err = __igb_open(netdev, true);
-+	if (netif_running(netdev)) {
-+		err = __igb_open(netdev, true, !rpm);
-+		if (!err && rpm)
-+			schedule_work(&adapter->rtnl_resume_task);
-+	}
- 
- 	if (!err)
- 		netif_device_attach(netdev);
 -- 
 2.56.1
 
