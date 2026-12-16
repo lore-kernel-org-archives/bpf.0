@@ -1,85 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399337;
-	b=4WV3oiEWUFPZ5+a+Aak+FK2n4yx9Of21FApWh6n/tHqdk/6Ga+oCevXLfMLuJu9E69oo
-	 R6dgfUVB53EXZhl+pZe5LPFgnpU5OK2XPUB0jukM+e8ybNBAbdKM5yzqwJl5eHSmQpngC
-	 Xd3bIUkkWgqtNrrK7Do9iWQp1EJMsI2UjxdmOiFCPsc/l6PlO6ZF2WTpbN/7GYEb+DC6f
-	 oCCiWfAjJPTy32gUVbUPPmV3b7jvEwEdopZjGgc43++0ob0uEE+8iWPFiRrOmMXdTx2iX
-	 7GB01P8ECNc7n9BTgPsjnTrvH8NrRNLxqKXubSbABaQaB15aHZMG8aISq3iNa1y6Alw==
+	t=1797399826;
+	b=Cx4uIFYDkidtl0FbpEJhCH1LQv7LFDkrrW0i3v8RKIY6my8D/AET9eQE1ndBE+jwesEa
+	 MmRMZDSEWHCDdrhKN/jXQ4lpKZtoA+cPhKGdyU6Z7U7jP4RafQV1D7h88yQgSWhpDhVWN
+	 QTpb3gM5RJamJTxTgrR+g0o1TwS3K6AQ7ugAtSLZxzR2WbPX+MJRKwZNsblthCHDMnIu6
+	 RM1tE9Nq8HQJgcn83Yx3j1aoZ2AbbbgHsmyEzd76rvgs40nxHxCDqthAinKck1SLBgGni
+	 5fDunTJaFIN+bUYzuemgL22qyTq/GUAH5v80opisguFoOzxJSWhUGBkWvhJDd4sE1Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=RA0oSRcDnQ14VZFRaEqrxK07m179cEdHjh3q5933pWc=;
-	b=5HdsrS1Zb7Op4PokTEj825vYllNNyhAQpEY6H+5pNeIQHlz7HsQcmavEILZsabwUC1TW
-	 MeTZ9GrzVKBlPsHCw2w1H+QMyEKZ7en7K60ef7gAJEP1NtkZqnv297Lv7+4E5yZHk1i/D
-	 KFznzXah71fUye8XqU8cFZkwP0JbG/g610rp1MtE3B1FVKHSxrPsmTUerXyyka2msYPlw
-	 io+7X3/I/Im2Gz7ZW0822wx2NRKY7bRoK71Jsd12+VDUTTtnhf4Qmn6cLPvirC+YXyyhm
-	 evJ1+VoW9bxZ2OEGJwqdFv/JhQAhCeVf6pq0YgC9hPlFi3Es7cDNVcxWWflWlEp/Eqg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZX9/67tTs6SF3I9qbrdrhnrIci+/0qvrHP0dIVEkvbs=;
+	b=H0SHheUi+HYX9x2Atd3LDpEbauAukWeFwYVKlkVqnYWDprXzqfvX6Oj8fd9RxoT02TN0
+	 vVujCgRdjxwoz0tQ+52PbqE6gcGFY0ud8yzCNQ7hxtFcPSOMWIl/6FneD0nk6t/hfqKUL
+	 1i33v+KaQFiJH7PzeT2H7rW2GLXJOWafKca6RSY7CrRVywnNNnQBz+1n1aABfylcSQY0S
+	 hYs/MhiXgQoVlDbTXYGTi4yOZ2Bk3cSn45WPrI9HhIHRFweR2gccPNnmpQ1A8hExxsw1i
+	 V/J2R37C6Kvd6a0//7fNPEbQJIjhhZ7m9fw5ss9iA2ZuyrvvPvuZnVxf6EH2MOnjE+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BxrTEiRo;
-	arc=none smtp.remote-ip=209.85.217.41
-Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=obYkOqC+;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4518606A31F
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 05:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4518606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DB8606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 05:43:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0DB8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BxrTEiRo
-Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7d2dc1ac787so494003137.2
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 21:35:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=obYkOqC+
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so1516327a91.2
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 21:43:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797399336; x=1798004136; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RA0oSRcDnQ14VZFRaEqrxK07m179cEdHjh3q5933pWc=;
-        b=BxrTEiRoZNDfq0SSYhrlY0Kdtygm6kUmj1X+IHpqP3Q3zCi9XZUqn05q0TLjHtpE5g
-         ssasL/Y0tVetvQGu6xXh1YUFF2uetD4X1TyAepcy1HR++aAeW/f1dWJP8a5OhZ/Z0sPu
-         KhnhUCc4sIsHP58/IpMjTLVpsdjAhbDcWvSqogP51d9qzK8HQcoAhe6qzQBeuKdlQERt
-         +NIJ60Q+3F9tgG017Sdv6M8qe8kGmJ8bhHuun8r8DeHhBBqwkWV0SgzDkaGU23+GCgID
-         wElQYftTn/R9JT84Svgpf7S7d+p+iqWam2O2E5UYpIJqCtzNdDiBDXCO3ALmdTJ0dTdH
-         VmJA==
+        d=google.com; s=20260707; t=1797399825; x=1798004625; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZX9/67tTs6SF3I9qbrdrhnrIci+/0qvrHP0dIVEkvbs=;
+        b=obYkOqC+wBwTzYZPd3lf7SvbAWPU3ttw9zTNoPcHb1nwasCPWMjKWTaVe5obEV973r
+         D+OGrjYELj0u8ez303WApmdqwY8+ZK00dXZ4z/mCVDsVCI2eav4ATEHbtHRIyn49pdPm
+         pNSIt3Rl+ij9XAmt2Y7lHhzLZooaRisWdaA0C/PPnSnNl2smhggb3sBBmxH4sBFvTKXF
+         TbAjnKW7Sb6MCKsiZiUv1oLZ+l65nHZVcTwj7MxKKJTz0V5s4BGM2Bh0yYFgHiEq/2Jd
+         caVNZ2r/C6bm39CtvC7h83XVD6z+QddL9vIsyCL38lPQcoU6oNF8hJyMWCYaZM22Uzva
+         EJDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797399336; x=1798004136;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797399825; x=1798004625;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RA0oSRcDnQ14VZFRaEqrxK07m179cEdHjh3q5933pWc=;
-        b=0Vd79LoDffm0vdEmfcBlmBCwCpJ4gJ6dJPFLsXANU3sxzBP5Rb36HsRSVWviQm083K
-         h81n0c2yGDv16FCQ+ez26SmLH1Zf0gQGDQPDZ1XT+bammsIvvqc+Xbx0PxaQSdlHMcPN
-         ihaOjBp8CM12ryGwJAUDgvq6qCGA4KMTvDXIOdftYeeD++dy3tm42WU/PC4TKhm6GcwE
-         bM+aif7FBR+REqohtiCedzxku337Gah0m1IX8clA7nt9+22Rxq22qoyrl56s+jShVCDj
-         v3UWpffv3ZHFd1SlL0Bfd2Yen9p8b8RiHWUqnWNL7LE0GlFVQ55zaOxyOjT4OiBL8ZLQ
-         fICw==
-X-Forwarded-Encrypted: i=1; AL+hErFt1rCb6PsWpYrWUDkbscx34iXrP1bUyV4Q1MGdLP4XqgGIImWkxGgg5TEzlINVa16577A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3nQfjtUv2TbzkL5TnCeCh1RiAd1KpeIIsrrSTbH6LsiBVZTpm
-	aLdYMlK9E5n1oGh544R56F5CqeQngCDGPykPw5hyKbiTNcHSmDI8euOW
-X-Gm-Gg: AZFdTZc/jQTtCCCpHKrRItDKDe1tUuDEhVDQkhWsiXCZkp08dkf/tbU5A9s8FTZcG7J
-	ttvnaWDMlMcOA5K6QjQs5ULaTHEnEDFYGQ/xdXDp1Ugar75zTsu2ZFdiiHvReFjuG0EC89ptjZO
-	lC5dyrDO2lQo9ThOZoGAfqVv3j+BsQUT7i9fzzWkmLfCXtvUaJSo3E2neh6u/98tZZRqT5AoAib
-	f036NnC2Mh5j1wH4+p5C9f1qNcVtps4GdV5G6eYLheSi0kkHspTTEyhQlgbadp8SgsGxOzGduJb
-	aVb3HLnZgZLdS+usT/L0IFr3Ub1XPSXoMMTOziX9IpKtg27zbiaZM0/wYdExIqAMu2zmmV7ZYMg
-	yasiuSf9hYLTQyPsCw/PaViCLc56LcPtITI6CERVeU+4/pfipSXy+YUcQgnB3qSaAF7GUoEjAMk
-	dmc5gJqC68oI+C4nzUhd0jvUZzxrwVNy1dvkUrkD/dP7iNDh6syBefksGaJlXQlLaGZyTetkq/W
-	ZHeaTFCOadGKzSJfzrGdCo37rddNi8055nML4rmP9TMlsrCp+1gda4PLvZYVQqMz4JxoWB6H1Yd
-	zh6Y1LRkmMZ8NLTwExva1KYvLkhCFV/ZOCS2ve4PrspTuXvIhK6IVLEvZY1noz3UiLPwJmZdHgn
-	4szx3eQJ6iRda7qMcFMBvg8WUUG103Osf0o1Q7vJeh1c5Q/chYjlfj9c=
-X-Received: by 2002:a05:6102:1608:b0:7db:2005:4c24 with SMTP id ada2fe7eead31-7dbd03a6f7amr865087137.34.1797399335496;
-        Tue, 15 Dec 2026 21:35:35 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dbc052e37dsm1300488137.1.2026.12.15.21.35.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:35:34 -0800 (PST)
+        bh=ZX9/67tTs6SF3I9qbrdrhnrIci+/0qvrHP0dIVEkvbs=;
+        b=S5regW7eiL5ZYg5MnPh8vzwGBtiH5X56yIRRuSGrsMWqP34dtKW/WuXHA57aLXtbHk
+         fnY0ABOEnh+M6E6HV8B8eWoRj287ozS0wzIYa3jD9GsiSF6JvhuEBxU/0GE/TGmSZCIn
+         DBgjziJv0zLLcol5CkM/wYUTygoTLOZbLrq2GWvx0UdAPqW/c3QPuJZINVdWC2S1AeKu
+         KxvX0gQfScmvLCpY7zK4PDIX/tBEYcYTHdOEItJfRnudxakFba4qG2gFyNJ73rZQHQoo
+         SU6LerMIUwXlZHIkrboZBpy9uA6Vo/mTiVzy4yLmrDL2YTFCCMGxtLFwjdoie+oZSN2m
+         XXyQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZDPmFp5GGzanSkpxwiq7Hg9OGOU06w+euSVZozloZToionfCvDF0E4DavcjqaomFb/Iw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYV3+9OJeHKax6eCPDUeGHwgJPGdqYXJT9rTk7NfXXkKbCtUyi
+	RSC9TcUT1pdXT4SACNw/vzURm3Xt5kie3tkvGy2uo7RzBK9yk9NDnSV0SU5InOS/LfWpRRS5A2L
+	3uPWQQA==
+X-Received: from pjut18.prod.google.com ([2002:a17:90a:d512:b0:3b3:87bf:2187])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4483:b0:3b8:6fa6:99af
+ with SMTP id 98e67ed59e1d1-3b94c97348amr828911a91.45.1797399824710; Tue, 15
+ Dec 2026 21:43:44 -0800 (PST)
+Date: Wed, 16 Dec 2026 14:43:26 +0900
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -89,95 +76,45 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 21:35:31 -0800
-Message-Id: <DNLWVXX32S8R.3V1QLH6G5KANC@gmail.com>
-Subject: Re: [REGRESSION] bpf: SCEV loop widening rejects packet access
- through pkt_ptr + loop counter
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Eduard Zingerman" <eddyz87@gmail.com>,
- =?utf-8?q?Aur=C3=A9lien_Deroide?= <aurelien.deroide@exoscale.ch>,
- <bpf@vger.kernel.org>, "Alexei Starovoitov" <ast@kernel.org>
-Cc: <regressions@lists.linux.dev>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261214100104.4015511-1-aurelien.deroide@exoscale.ch>
- <776c17ab04c306fa22115c825b280b571da9820e.camel@gmail.com>
-In-Reply-To: <776c17ab04c306fa22115c825b280b571da9820e.camel@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216054342.1697307-1-kuniyu@google.com>
+Subject: [PATCH v1 bpf 0/3] bpf: tcp: Don't skip parsing 3WHS ACK of Passive TFO.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Amery Hung <ameryhung@gmail.com>, Simon Horman <horms@kernel.org>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>, bpf@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon Dec 14, 2026 at 9:47 AM PST, Eduard Zingerman wrote:
-> On Mon, 2026-12-14 at 11:00 +0100, Aur=C3=A9lien Deroide wrote:
->> Hi,
->>=20
->> Since v7.4-rc1 the verifier rejects XDP programs that v7.3 accepts. This
->> happens when a loop adds its counter to a packet pointer that was
->> checked against data_end before the loop. This is the shape of the
->> memcpy()/memset()/memmove() loops that aya-ebpf provides for Rust BPF
->> programs, so copies within a packet using these fail to load:
->>=20
->>   invalid access to packet, off=3D70 size=3D1, R4(id=3D1,off=3D70,r=3D0)
->>   R4 min value is outside of the allowed memory range
->>=20
->> We hit this in CI, where we load an XDP program written in Rust with
->> aya, as root, on upstream kernels. The program loads on v7.3, and
->> is rejected from v7.4-rc1 to v7.4-rc6. The program also loads correctly
->> on bpf-next.
->>=20
->> Minimal reproducer
->> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->>=20
->> This is the loop of aya-ebpf's memcpy(), 'for i in 0..n { *dest.add(i)
->> =3D *src.add(i) }', for a 6-byte copy from pkt+70 to pkt+0:
->>=20
->>   0: r2 =3D *(u32 *)(r1 + 0)       ; xdp->data
->>   1: r3 =3D *(u32 *)(r1 + 4)       ; xdp->data_end
->>   2: r4 =3D r2
->>   3: r4 +=3D 76
->>   4: if r4 > r3 goto 16          ; 76 bytes are in the packet
->>   5: r1 =3D r2                     ; dst =3D pkt + 0
->>   6: r2 +=3D 70                    ; src =3D pkt + 70
->>   7: r3 =3D 0                      ; i =3D 0
->>   8: r4 =3D r2                     ; loop head
->>   9: r4 +=3D r3                    ; src + i
->>  10: r5 =3D *(u8 *)(r4 + 0)        ; reads pkt[70..75]
->>  11: r4 =3D r1
->>  12: r4 +=3D r3                    ; dst + i
->>  13: *(u8 *)(r4 + 0) =3D r5        ; writes pkt[0..5]
->>  14: r3 +=3D 1
->>  15: if r3 < 6 goto 8
->>  16: r0 =3D 0
->>  17: exit
->>=20
->> Every access is within the 76 bytes checked at insn 4. The same
->> program is below as a selftest for verifier_scev.c.
->>=20
->> As a control program, the same 6-byte copy written with incrementing
->> pointers instead of a counter added to them still loads on v7.4-rc6.
->> Insns 0-7 are the same as above, except that insn 4 jumps to the end of
->> this shorter program:
->>=20
->>   8: r5 =3D *(u8 *)(r2 + 0)        ; loop head
->>   9: *(u8 *)(r1 + 0) =3D r5
->>  10: r2 +=3D 1                     ; src++
->>  11: r1 +=3D 1                     ; dst++
->>  12: r3 +=3D 1
->>  13: if r3 < 6 goto 8
->>=20
->> This loop is widened too, but the widened registers are the packet
->> pointers themselves, and they keep their range. With log_level 2:
->>=20
->>   loop header at 8, widening r2 to 70..75 step 1
->>   8: ... R2=3Dpkt(id=3D2,r=3D76,smin=3Dumin=3Dsmin32=3Dumin32=3D70,smax=
-=3Dumax=3Dsmax32=3Dumax32=3D75,...)
->>=20
->> r2 has the same offsets 70..75 as r4 at insn 10 of the reproducer, with
->> r=3D76 instead of r=3D0. What breaks is a widened scalar added to a pack=
-et
->> pointer that does not change in the loop.
->
-> Bacporting [1] to the `bpf` branch helps.
-> Alexei, how would you like to handle this?
+Both bpf_tcp_ops and SOCK_OPS skip parsing skb to TCP_SYN_RECV.
 
-We wait until bpf-next merged and then people who care about
-old kernel do backports themselves.
+However, this misses 3WHS ACK for Passive TFO sk.
+
+We hit this issue as missing data, which should have been parsed
+in ACK.
+
+This series fixes that and adds a test for bpf_tcp_ops.
+
+I specified bpf.git as the target but it can be applied to net.git
+cleanly.
+
+
+Kuniyuki Iwashima (3):
+  bpf: tcp: Don't skip bpf_skops_parse_hdr() for 3WHS ACK of Passive
+    TFO.
+  bpf: tcp: Don't skip bpf_tcp_ops_parse_hdr() for 3WHS ACK of Passive
+    TFO.
+  selftest: bpf: Parse 3WHS ACK for Passive TFO.
+
+ net/ipv4/tcp_input.c                          | 10 +-
+ .../bpf/prog_tests/bpf_tcp_ops_hdr.c          | 92 ++++++++++++++++++-
+ 2 files changed, 99 insertions(+), 3 deletions(-)
+
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
