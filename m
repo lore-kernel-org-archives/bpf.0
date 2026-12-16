@@ -1,53 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434228;
-	b=x01MhtjGE2WgOFuwgp10kXm56IiR5UrCN9SP7TTZnL0/ue61yMsP0CCLWHT3nERUeqz4
-	 KgMVDOjRlfvgmKWRYIAOmcyvXL0VEgwRk8kwdk4yZlgxrLcRZiSgVCc34HE/lA2owYcM4
-	 7pLviAuyntPO21gkPWL1uF0Ela5O001mr1jkw3EDrCI+x93N14lhLpGU7AE8h4z7pVFFc
-	 rWNPjIl8g3H7WYwV1nCXMq76UdG62eMO3KYIdotoA8IaM/aruK6xdpFfLhDlZj1mPK7pu
-	 U5o/ZM5Qx0T7oP8dPVq/2xPfXwAS2VVQ/tSwF11hRBYbFP6yb3ZkXDsqwq5BwJxKDKQ==
+	t=1797434307;
+	b=jsDeK7H2IINheIrY2FJ8reeJT/NDphvxmoqaBWwqg36T0f3cpcxENriaSIGGrqwodAdJ
+	 HLyC1DQAkDTeo5vBQm4hyu1GIP/tvf1EojZwjN6PhHWFXfqRtJABf8UNqJSMDCHjxcD8F
+	 dPw9rNOoHUFRnwfEhmHR681hqwhCf9NN8MbfN3Bvey59Fymw0C6+RL4RE+fIL7r0Rl7om
+	 rHRUHZ31XClY7f+iBQ9NrEdQduFuvUsz8x5jeGU/VEfBZPcDVb9phsXVGUlalYSxSLd1p
+	 vbn4k5NDT8B5fpZ9IWz+B6mQoX7I7sIeSnk3cn+Vw5C2xMcfvvd+94D+yefvVbunrrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434228;
-	h=DMARC-Filter:DKIM-Signature:Subject:Message-Id:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:X-Original-From:X-Mailer:
-	 In-Reply-To:To:Date:References:X-Lms-Return-Path:Cc;
-	bh=RWX0L1gmCSec/WVuYoyblc6ZncQzUU5tiZmAvcl4Ru8=;
-	b=tuTYaNkXxbOVno/MkPWpltuTaH4mO9n+7ocl4GKcHQdvIsjqMwHuRvQz3NgKTxg6GoKy
-	 1XP3Dl6bphtQY9B/ddZg7JDS1ZacJYDcaaOfvFUwMqBWb4Z7s9TRdk9nPOh/go3cSYbav
-	 rzcNcwCOdp1dgOTBTsEdvxLR6P4X/P+ltsM/lQec1BSQ7og8JpFMtZHyrtWZoXkqh6njY
-	 J1UzIqud1nZTFJ/4qWpmcSibdQPOwGP/CxM+LWqXoNpwqCgM+VlWzm3f7pvFVCdpSEFIF
-	 jLrnRxuCIbvfdCScDoGAKebNEPH4TFD0/OxjQKQcD1VZOxkw52rycGcuLpotJoAgsbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dkgdHFOAxOTFe3sZiUgR54NoRVySdBAICCnNs8mpp6s=;
+	b=eoGub/J48TaBgOeO+kQRNC+p+EDfJ1WwSc69VtOeUUIDbHkLKx/lZ8/wCyXQBGQUcUvd
+	 YtXYOLQVb4iaXCLS8QRDLcV9gfK4uyIm6tgZL1p4q+nn/bGM7pM8h+9XL1MYFWlWvlMu/
+	 GeAInT1Li0B5rKlxxJZbq2t0wze5oFCcB78cjHB3vGH4rHauVc+ZCl2OUIjuMurzaRQ9d
+	 O8z3HJspzLDJWZThXMvAGuZVrjAhbBBEktQck+sdl063qdDRT2n9gTbT5hq1CC6mts3+5
+	 kEsHm4LvSqnRvE3Gc2r7CBWoLfRsu8HPI3j0AwWY7jZU16JcfLkNWSgguHfJlNON7xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=X5IpvjsF;
-	arc=none smtp.remote-ip=209.127.231.115
-Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c+q9ux+Z;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF86606A324
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:17:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF86606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B0DE606A329
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B0DE606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=X5IpvjsF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797434223; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=RWX0L1gmCSec/WVuYoyblc6ZncQzUU5tiZmAvcl4Ru8=;
- b=X5IpvjsFKQRQAzTcd/SSZkvZrtnSUKjb2Sn7pW3PZnfI8lWdCuckqYBxbw0hhMY0g3uhDZ
- vLc35MadPi4IEDK6MLoiLZ4TleEWc/jlnkTm7svDT2s8g1By5DYRkwCsNXpBo1oml5RE8G
- sSAjhjZixG7gezB52JsZgKeZEor9zC9QitpU2Y3tXlrknPUejnau73UX196Ifh3TLOfP1c
- uF5cUDbY4hbNG7UN7FXDNhiw4aOkjVPNlWY0GSsdxUt360WfAzi/J20DMq1MIUJxtuRUj2
- mNhbLNGf1tSfevjDsjiNNv7QQf+eyMzeMFtH5RMiidZPJNdEl7JfcZSGfbFttw==
-Subject: [RFC PATCH 6/6] cgroup/rstat: Skip the BPF flush hook when it has no trampoline
-Message-Id: <8b89960f7cc56e97596ba0be2ce029ab26bbdd2a.1797406441.git.zhouchuyi@bytedance.com>
-From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c+q9ux+Z
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8dfe501002eso1363692b3a.0
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 07:18:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797434307; x=1798039107; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dkgdHFOAxOTFe3sZiUgR54NoRVySdBAICCnNs8mpp6s=;
+        b=c+q9ux+ZThZg5fhc1A8SlP+aYmNK1yUTVLYC6qzJE9v9YhCOC3aBhmAK63xtzaUr6O
+         5SuCoLXyCkSJ/8MCJD+oPTydNvfHKF+7hH/6hziGitQoFeXf+2QBGf54YjTsgxETQg7k
+         o1vkgxRfhPxQGnXPZWwy3EC02BYtp14tYrwbFtpFb4CI61AKgRWYlKELwsbEryho+FTx
+         VnNWIsEqjoqgK84vIJ4jLbbKNArnB03/J/5maJGDeLnaEfzIENg677Tk1HNTJ1LeO5mK
+         AsBEwPy5gQETYC8T6DUcUDoAbBokSr4N5dwaIaHmM34YEBaZny51/xSYMR8Mg0kndM+x
+         qy5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797434307; x=1798039107;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dkgdHFOAxOTFe3sZiUgR54NoRVySdBAICCnNs8mpp6s=;
+        b=JDNdjJ6Bs4qWy6jpsixdhPN7up7q7wlHhd7ioD2VeXqSePc8pJRCIBTXsvPBpESgxe
+         x/B3lWAhNdPORiMkgOtmg6WFJeBQUqSdavcSrgsJbnUze915ZH/E6lUlKyt8RhCK1gF9
+         pQ7hENK/aXSUxBCX5Uuj1PNv8NizEL29mqKxWzBItrA6STsLT0/ApRTtDevuRcHzqRcJ
+         OBk9zpr3EUSX/eAKzoxa9mr6a3PfQdlvSfMtCEsMYqIv2Ex0aSxGsxPZzzbVUlGNdeH8
+         /ScHJV1eHN39unUoHm2mCUtxIVVrt0IX4Y01CymGoSiR81TCN/PF7/zE5MdZN2zK84Jd
+         1fwg==
+X-Forwarded-Encrypted: i=1; AL+hErGeMTJzTVMMmxkPODFPJDhT+CqY58Fko254XpEZ/OLjlF1KdQkHf+NdFqVqddAFtQTvHas=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAjPnQsSumRWErlHNWTuLA9aESOLUPk/sToKTlIex10jHHjd4a
+	N+E97rNKoUe01J8wi/NQH4cG0PN9+Hpb/KJY8LTAy1uJR74wHmlJT9IL
+X-Gm-Gg: AZFdTZeqEqPfR9cpE+x3JbJzkZ/DW6boVCbOEnboZsTRk+Uq7kVikhKeTJFShKW6QsR
+	qfpT9EIaBW0/N3ultxIjwa6Zk5lGN9RcSHZ5Bjc8K3GvgBcOmaiZwmOTls9xRLFdJR5gpUUkiBD
+	sm6VakDb8abNs4BVnCdMlTb/mms+o+A7C0F+TBoC5aZU1TLDnOBtGgG468l03ZyiKRHEDNJQCFO
+	XXtezQdLhMXIgv5nZdItH0HDmXmo+eY3nLMxucf8G6XT6sMv+0YatK1KALTKaRaAQv8GPpVc4x0
+	fJ3tT4JihUTR2B0luHtWUz5EpdzYiFYLct8wqEmw1cFKVAgBjFCo44I1v2ToxDap2P0tVaNPAcC
+	t6nOK1m4wgejN+l4OaG20DE/SqMKIG39o1pJyWWc7OzhzNXv35V/Ml4jlxrYHy9eYRN4J+wnSlY
+	DJuvJuPvE4JX+lw7ErtmKaQnystZ5/YSGDd+a8w5EAb+mHneUc8Y7/c62eBFBzLg9+rXbYNxiM7
+	iOcfbpg+mIIEghEM5Ba9p5rgTHlmA/CMLPP+VPqlikujVnTWcAnCZANvDkG79npsVmYBrKDuw7F
+	OzKerKLVzgEo/CeGrMpV51SXHVoJYwiwumtBkFJpDcCZ1iDShSMx0cpmngSJ3QhEUHsqjoeClMK
+	5lxg1adtaDhCTgZCKEkyclVUTEw==
+X-Received: by 2002:a17:90b:534f:b0:3b9:53f5:da24 with SMTP id 98e67ed59e1d1-3b953f5dea9mr1567904a91.45.1797434306536;
+        Wed, 16 Dec 2026 07:18:26 -0800 (PST)
+Received: from gmail.com ([2409:8900:1a44:8071:f8c7:cfd6:8daa:4d87])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm3016257a12.7.2026.12.16.07.18.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 07:18:26 -0800 (PST)
+From: Yue Sun <samsun1006219@gmail.com>
+To: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	andrew+netdev@lunn.ch
+Cc: netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-can@vger.kernel.org,
+	bpf@vger.kernel.org,
+	bridge@lists.linux.dev,
+	ipsec@lists.linux.dev,
+	jgg@ziepe.ca,
+	leon@kernel.org,
+	jv@jvosburgh.net,
+	mkl@pengutronix.de,
+	mailhol@kernel.org,
+	subash.a.kasiviswanathan@oss.qualcomm.com,
+	sean.tranchetti@oss.qualcomm.com,
+	sd@queasysnail.net,
+	daniel@iogearbox.net,
+	razor@blackwall.org,
+	idosch@nvidia.com,
+	olteanv@gmail.com,
+	dsahern@kernel.org,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	maoyixie.tju@gmail.com,
+	xmei5@asu.edu
+Subject: [RFC net 0/4] net: rtnetlink: Check request credentials in link operations
+Date: Wed, 16 Dec 2026 23:18:12 +0800
+Message-ID: <20261216151816.29692-1-samsun1006219@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -56,62 +120,97 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <cover.1797406441.git.zhouchuyi@bytedance.com>
-To: <tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
-Date: Wed, 16 Dec 2026 23:15:15 +0800
-References: <cover.1797406441.git.zhouchuyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b22ab6d+d93742+vger.kernel.org+zhouchuyi@bytedance.com>
-Cc: <shakeel.butt@linux.dev>, <jp.kobryn@linux.dev>, <yosry@kernel.org>, 
-	<ast@kernel.org>, <daniel@iogearbox.net>, <andrii@kernel.org>, 
-	<eddyz87@gmail.com>, <memxor@gmail.com>, <cgroups@vger.kernel.org>, 
-	<bpf@vger.kernel.org>, "Chuyi Zhou" <zhouchuyi@bytedance.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Base rstat flushes take rstat_bpf_lock for each updated cgroup on
-each CPU. Readers flushing disjoint subtrees can contend on this
-lock even when bpf_rstat_flush() is empty. The cost grows with the
-number of active descendants.
+Some link operations require a capability check in a namespace that
+only the driver can identify. The driver has the device and attributes,
+but it lacks the original netlink request needed to check the socket
+opener's credentials as well as the sender's.
 
-Check the trampoline static key after updating the base statistics.
-Skip both the lock and bpf_rstat_flush() when the key is disabled.
-Leave the per-CPU flush and the reader's sum unchanged.
+This RFC asks how best to pass the request to link callbacks. It is
+based on net. Please hold off on applying it for now.
 
-A reader that sees a disabled key skips the call even if a program
-attaches immediately afterwards. A reader that sees an enabled key
-always calls bpf_rstat_flush() under rstat_bpf_lock.
+Patch 1 passes a borrowed const skb to ->changelink() and adds it to
+struct rtnl_newlink_params. It makes no policy changes. Patch 2 uses
+the request in the shared cross-netns checks. Patches 3 and 4 cover
+IPvlan lower devices and MACvlan broadcast queue lengths respectively.
+The RMNET bridge membership callbacks still have no request skb and
+are outside this series.
 
-A kprobe or function tracer alone no longer observes calls to this
-hook. Loading a single-target tracing program can enable the hook
-even before it is attached.
+Why pass the request down?
 
-Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
----
- kernel/cgroup/rstat.c | 4 ++++
- 1 file changed, 4 insertions(+)
+A blanket check in rtnl_changelink() using ->get_link_net() would
+also cover operations that only affect the local device. For example,
+MACsec distinguishes local changes from requests that reach the real
+device, and MACvlan distinguishes shared port settings from local
+attributes. Geneve and RMNET do not provide ->get_link_net() here.
 
-diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
-index c9b2c7092b6b..620062d51d2c 100644
---- a/kernel/cgroup/rstat.c
-+++ b/kernel/cgroup/rstat.c
-@@ -373,6 +373,8 @@ __weak noinline void bpf_rstat_flush(struct cgroup *cgrp,
- 
- __bpf_hook_end();
- 
-+DEFINE_BPF_TRAMPOLINE_KEY(bpf_rstat_flush);
-+
- /*
-  * Helper functions for locking.
-  *
-@@ -443,6 +445,8 @@ static void css_rstat_flush_stats(struct cgroup_subsys_state *css,
- 		for (; pos; pos = *css_rstat_flush_link(pos, cpu)) {
- 			if (is_self) {
- 				cgroup_base_stat_flush(pos->cgroup, cpu);
-+				if (!bpf_trampoline_enabled(bpf_rstat_flush))
-+					continue;
- 
- 				/*
- 				 * Concurrent BPF callbacks could lose
--- 
-2.20.1
+Of the 23 distinct ->changelink() implementations on this base, 16
+use the skb in this series. A second, optional callback would spare
+seven implementations but leave two interfaces for the same operation.
+A separate changelink parameter structure would allow future growth,
+at the cost of converting the existing attribute arguments now.
+
+I'd appreciate feedback on three points.
+
+1. Is a direct skb argument preferable to a parameter structure like
+   the one used for ->newlink()?
+
+2. Patch 4 moves the queue length check out of ->validate(). For some
+   malformed requests, this can change -EPERM to -EINVAL. Should we
+   preserve the original error order?
+
+3. Is the interface change suitable for net together with the fixes,
+   or would you prefer a different split for net and net-next?
+
+On net 4f5fcf28ef40, all 22 affected C files and wwan_core.o built
+with Clang 18 and W=1, both after patch 1 and after the full series.
+The two alternative interfaces were compile-tested only.
+
+Runtime tests used a separate Linux 7.4-rc7 mainline build with this
+series and other fixes applied. In QEMU the Geneve, IPvlan and MACvlan
+cases rejected the previously accepted requests. Ordinary link
+operations passed. The tests used implicit netlink destinations.
+No upstream networking selftest or physical hardware result is claimed.
+Reproducers are available privately to maintainers.
+
+AI tools assisted with the review, patches and commit messages.
+
+Thanks,
+Yue
+
+Yue Sun (4):
+  net: rtnetlink: Pass the request skb to rtnl_link_ops::changelink()
+  net: rtnetlink: Check request credentials in cross-netns
+    newlink/changelink
+  net: ipvlan: Check netlink credentials for cross-netns lower devices
+  net: macvlan: Check netlink credentials for bc_queue_len
+
+ drivers/infiniband/ulp/ipoib/ipoib_netlink.c  |  5 ++-
+ drivers/net/bonding/bond_netlink.c            |  5 ++-
+ drivers/net/can/dev/netlink.c                 |  4 +-
+ .../ethernet/qualcomm/rmnet/rmnet_config.c    |  9 ++--
+ drivers/net/geneve.c                          |  5 ++-
+ drivers/net/ipvlan/ipvlan_main.c              |  7 ++--
+ drivers/net/macsec.c                          | 10 +++--
+ drivers/net/macvlan.c                         | 41 +++++++++++++------
+ drivers/net/netkit.c                          |  3 +-
+ drivers/net/vxlan/vxlan_core.c                |  5 ++-
+ include/net/rtnetlink.h                       |  8 +++-
+ net/8021q/vlan_netlink.c                      |  6 +--
+ net/bridge/br_netlink.c                       |  6 +--
+ net/core/rtnetlink.c                          | 15 +++++--
+ net/dsa/netlink.c                             |  4 +-
+ net/ipv4/ip_gre.c                             | 11 ++---
+ net/ipv4/ip_vti.c                             |  6 +--
+ net/ipv4/ipip.c                               |  6 +--
+ net/ipv6/ip6_gre.c                            | 10 +++--
+ net/ipv6/ip6_tunnel.c                         |  5 ++-
+ net/ipv6/ip6_vti.c                            |  6 +--
+ net/ipv6/sit.c                                |  5 ++-
+ net/xfrm/xfrm_interface_core.c                |  8 ++--
+ 23 files changed, 116 insertions(+), 74 deletions(-)
+
+
+base-commit: 4f5fcf28ef40d1da0e6d7fd8334500a1d96b9165
