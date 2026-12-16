@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383686;
-	b=MOr+9Low4+gcK2vPA6+blAwaEK/FVtUEAbHqmRKCvZknhDodUKWs8O0huE08kPWuuyXf
-	 OiZVF61Wpc3lW0u5pAoszoLZTCLzzXX7q4doxwHUw6elYsRXF/Jj3czvosnJ8NbXvha9W
-	 Kc5Xicy/PFX5q29AKEB2WDELFjnsNVmOoM0BWW10lMyPONzNTLr/56hPUGxhpjbpFF69N
-	 dMSEiXc0EP8UwkjUuqOdLzrycWAGiZMRxrhyKKFLWbhnua+lmBX74GukJe9yJE3lx/S+x
-	 imlCIkSOkjJ7srFYjp6TKuTA6DaPZSQZsq5rIJ6yAFNhO4woT5KLY0wwu+xHSMBlc/w==
+	t=1797383691;
+	b=WvYwyTgiRTHakwMwpEUQuY6xHH4+spvS3YdDTPwhwRjyzL8RhkYQL8RmoezybB5M0gDV
+	 abrMiY4s53rp7OPvUS7hGVVs2xLhGtoa1gJ8xCilGkNiHUAlqZtqJTMjNcBi3sPDaiJx4
+	 CMlqCc3KHRHkGAXvSgUH7Cfqe/7wPEqhsS2ZZmteBZDdarwVv4ySH+MrlWy/0x8imd6iT
+	 FKLvZtvxjLs2i/3zhBKPCOPILd+WP/fV+tstU5Qb5NL1+bnwqi//Zn2X3FJBKwunkpk+p
+	 HCv1fy6u7XGVKOG7cEG1kWthfawSsKyuy9050PoCZyEmmp79h3krB+G0QS3J5BxNzUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383691;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=UVYs/+V0kMDbRDaArSfhIe/sBR9NE9qx3ZdXUxCN4Qs=;
-	b=Tr/pRZe8u25hQwO8fA8mMrVe76L/silKoqIfipQvWodhM4c3KcBbmHJwJQTxOAqDJFWP
-	 SXKgDX5qk7AdIUVHSn8kvAIV24Jr+sk8IbKotnsFZtr4Uqeo+FLywzGyPw3E7abwdyIHr
-	 RO6xd8wE/tJRO3Tj5heQ2tH2zB+lEiGTxGw4nMdHigJ1yWhBuk5gGBv66PpsHi329XZDa
-	 rqrLwMgTsVBj7dE3SuwjVXB5TeMqAbUAxrvKfyPrsKaT6qMdYLoL3Qn+fYy8Jj6GuOfcD
-	 qHe6OecpEeIEdBixVWf392IG6x5PVUZJU6Lnikb816lKLEQVXvrLY3ezwytNHjf58Rg==
+	bh=zicfjTN6wSsKCrSBSMo0tejMD6bsRaiyxQZuBh48XoU=;
+	b=Fgp1F/KdT6DBq2t6xmTDJegX3zobz9MzjBa+kAG2GlD6hES1xW7WNKx36pT17a2EoOkk
+	 4mz612UTnUyuvH11WWdc/olpTNPVl2s29DXVkfujyWF0quL73JkEp8THH3u16YASbQrRx
+	 D5sMxrm8FzXDJIvZqZlx1wEa2b8SGD3naMDhtRymnKmuVp9qbK0b5QOgT+d6eSmM7ZmJY
+	 K/xhPkKzp63DnhVSHmMuX3A0x1Ak2E3l+aemibW+QqvOsySl1F1qSRE5bykOpdptXxonW
+	 AqxoFUP3PMK5rkNnJL5Q9XYX37HFTwiSGxiJd9wymyGTpH3a4uXDHwIoi/JRgASxjdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=kernel.org;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F1F3606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 01:14:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F1F3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D4A606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 01:14:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D4A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-56026665960so17285361cf.2
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 17:14:46 -0800 (PST)
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-949dcf80821so128152485a.0
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 17:14:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797383685; x=1797988485;
+        d=1e100.net; s=20260707; t=1797383690; x=1797988490;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UVYs/+V0kMDbRDaArSfhIe/sBR9NE9qx3ZdXUxCN4Qs=;
-        b=WEVZA4R5yxlPXJ/WX4pGybN+A1nFBWfocdWV44p5EY8SFFUTx5E95u4+Y8WMdVCgvE
-         fJRCvXIMhXg56LzW7L+n9PAO4mAa4yotA2PldWH5c1Q8aIlWcnG6pxnOuxw4hEtlijmC
-         lDTo9yeu5rejg25j2xOwToF2+yNocds1xXI5L+ykigitAj6rU3wrTKInpILZ/c491zgx
-         5jJ+Q8EBlfS+xFbfgEdksZ6r+0Azh69RNDFSwkguP71T11QzEmQAuimuYcVB0f7xnpbN
-         zxfEUEciCLAUwddfdFp1XkhehYw47PHP2i0PFlFiotDdR+lq7KyaDYrsJNwqEdITgwU+
-         Wsww==
-X-Gm-Message-State: AB4q+uHFYVlDdVBKHpzdaSEpBYa6yLDuN9Y5mP4uAE+HK3i1W1EmzV2O
-	ZhuTj4lGQgq4sdPYClW9NO0MytmEhqOLg//dhaxRpKGgh2OSGhGNmX43
-X-Gm-Gg: AZFdTZcQLbyQcxygMK9ASSLTiM4wPbf1M5toopD2d5/lBnrvCl7fZBX6YdhZ8OJNL+a
-	W7E5vfDBzzEPkF6Ot3kxHf+Dao/Rab00619BRJV7HSnK2Yoj2uld/VSP5FDjJddHB/ffZBV8qF7
-	rs4IaYPn/cMcd0+9HveIqTQCCheK15XtLyoHBVHr1QQ4WqmWzcu0F7YZQEaT71FoOAVRvj1wEj0
-	7nFeLZQHrL8YIeva0lvdvN2D5DwknNIHVMWFijhvY2Ok2fMRJ7FEBnh//tcerUyKsG8GuaDKs9Y
-	AawitR6KwZJC7AgA9LVI7Cv/TEmjmuhrRQH+Zg2VeNUDGw9f4DE3UwqThpSxnHl/eYVOagAizvL
-	2qHCBuz2jRswhfO4mw9AbZImBlpw+fC7YmkbpaaA3ZUgQJaITp+YQnXtNGTHF9AbnyZTJMSMh24
-	QSFMOHgJEcG7hBeIcrdX5U06L0ZamZVTGRl0NKcXcvuFZX552rawzpS5+RoFzmkuK7gkCMPbzaB
-	UV//V2jOXk3SPnRkwVtQjeyOYLCAhrNCsgDS4TzUz69O7f++3+v2XRnCbD46sJUHkV3mniH0CMs
-	ogOu8FPJTjna0o2bmAtLYE0+EyO+9JbJpGjioV5Qk2Fqe1UrhZEoEOkQaSZ24XyPcrHBt3UZqEx
-	oWtoV0PWcXMnaQnm81pYu0FKaCBrS+eG9ETYl37KoOtFIsWnflCyAd6+33wSXCEiSqq2QMbfsUm
-	V1aS4JhjWRWYVt5m3rX9g=
-X-Received: by 2002:a05:622a:8450:20b0:560:20a9:723f with SMTP id d75a77b69052e-5603ff9831emr5437591cf.73.1797383685317;
-        Tue, 15 Dec 2026 17:14:45 -0800 (PST)
+        bh=zicfjTN6wSsKCrSBSMo0tejMD6bsRaiyxQZuBh48XoU=;
+        b=ZA3177Ipy7IGQcSke1HktQXlhgRPAtbywnrDPNgQ9umeRoLWIxIRPFA6+J68TGEJC4
+         TB3ScqMOXiErW0bC9TR2o2kjnQUr79dgpH7tQCs+FbTCjAqmik5YfGGrmnlurWFO1K0e
+         qaVzJtiSgBt5Ti+9OPK4hFDUOahD8o/+eXd4zSKbKL7L2m6E/AVmm4Vb+rm4/17DLWk+
+         1+DhJxzS8RpKMk3VfqizAzqqlPVn65vMc7qHbq5ZusQFld+Z/tpvrLeruaTBI5lN8PvI
+         Z5lQh9ff7aluHuO5VegM0QomU/U+OpkqTiBY389f/EopHT0eMgrvFwcMO6b/zR2waHZs
+         4pWQ==
+X-Gm-Message-State: AB4q+uGzm0Bn7cbVinNM3zTIPb0UsYllkqg3bqIh3AsfidC/KhLqF1eh
+	TOuYT+9wqiau8zRHwDxN4kUCXcj/mUScDILYv0CMIxHoq9q6xRxpuFJY
+X-Gm-Gg: AZFdTZft/U4DVjP7jALlhsnyVM2be0XTE2D/RG/zS+14M4EEvlSYi/tXYDPyjB0xXo6
+	yyS6+JD7YQ9oAcadWNv3mBShIZQfxlJrSGVP2hjmx6huRJZyECzbeanaPbCQLALpQGsGLj5oV19
+	ZV4weu3YOJ//qjAPGO8Z68qvTUUSbrzsdGgd1zCN79128ToWaZo/1quO03EgMFiTzCrBT9FBNRV
+	z+yGWIgHouoFzmkxWs18OCSt8jCKXBrEv2CBL4gtPlmdpX/4umRrz0jj7mdszoOt4gguSuRgG0Y
+	z2dd1XdPiI0ldmP8kqxuiFXC5pzNwsJ8JRYQCqgJKAja4bZjXa9P9HsIBEpxEneZ4FFDvLuP39r
+	boyaacUIqWTRjXQDLQQDay76183rPimo9msXkmXwldN8rTkL5gm5lbUaZqkCdInWYLGO54AnZBr
+	JLt+Sux8GKv6gKLINZNR7Ey/Ruc+ODhmX0LVvOkgnIYU0tJJLTBLFR7tFxeWH/DIRh1jy4n8DkJ
+	HphN0gdXsbPiqeNkVf8jxJevRtw2Pgs7dEk415nQKUogpHm0LWCq6TaqOCb6z/W+Za/tcdQnCm9
+	MGO4Ks3WhCObeAyKnBpi0X1kd5Z0owMBEdgUSEKpCy6gPl0XP6B06WeXaIDNesfd42/h0G2T0RE
+	LeS9NNzGWnlEIISX6zVWV7i6H4OH4w4xibBbm4MNoetEwUHuabABdE1MqO+PEM3VKmSL7gN02Cg
+	==
+X-Received: by 2002:a05:620a:4626:b0:949:7dcb:c7af with SMTP id af79cd13be357-94d80c02a21mr90739285a.64.1797383689854;
+        Tue, 15 Dec 2026 17:14:49 -0800 (PST)
 Received: from localhost ([199.170.132.196])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09d058sm7727061cf.12.2026.12.15.17.14.43
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa7fcsm7350456d6.16.2026.12.15.17.14.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:14:44 -0800 (PST)
+        Tue, 15 Dec 2026 17:14:49 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -76,44 +76,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH bpf-next v2 05/10] libbpf: Add a record API for
- consuming BPF ring buffers
+Subject: Re: [PATCH bpf-next v2 06/10] libbpf: Add ring_buffer__wait()
 From: Tamir Duberstein <tamird@kernel.org>
 To: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
- Andrii Nakryiko <andrii@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+Cc: bpf@vger.kernel.org, Andrii Nakryiko <andrii@kernel.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
  Eduard Zingerman <eddyz87@gmail.com>, 
  Emil Tsalapatis <emil@etsalapatis.com>, 
  Ihor Solodrai <ihor.solodrai@linux.dev>, kkd@meta.com, kernel-team@meta.com, 
  Xu Kuohai <xukuohai@huaweicloud.com>
-In-Reply-To: <716d3d570aaba7f18e1f3c4310cbaa8b73bf6b0e.1797349889.git.memxor@gmail.com>
+In-Reply-To: <8aebaa2582cba16c1fb2359a045c4dc659ac0412.1797349889.git.memxor@gmail.com>
 References: <cover.1797349889.git.memxor@gmail.com>
- <716d3d570aaba7f18e1f3c4310cbaa8b73bf6b0e.1797349889.git.memxor@gmail.com>
+ <8aebaa2582cba16c1fb2359a045c4dc659ac0412.1797349889.git.memxor@gmail.com>
 Date: Tue, 15 Dec 2026 20:14:36 -0500
-Message-Id: <179738367697.23203.1640421223779271971.b4-review@b4>
+Message-Id: <179738367697.23203.2068570768309374041.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=665; i=tamird@kernel.org;
- h=from:subject:message-id; bh=Fp88FEZYeTJYwviOqpJ5d47txwPFZngMlfYFpVNDc1g=;
- b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKT/9m6IS9bXoSxfV3bvbsSZM2HQnatVDcRkq5sfZ1+
- evZHJPudkxkYRDjYrAUU2RJFD20Nz319h7ZzHfHYeawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
- QyMdAx1jBi5OAZhq/yaG/xE3Np7L9ZZcyiATrL/1ZPk8lrsPTHbp+BdELQsLTrzEf5nhN3va5xs
- yhVt2GvVF8NRWTHmctPmk1/czy+Pc2SzCaty8eQE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=445; i=tamird@kernel.org;
+ h=from:subject:message-id; bh=5OkATVQP/wXTYRt80xEj/6CIoUC9LsU0A7KdLOe55Lg=;
+ b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKz1iNnRTat0Qt5U99F/bqXfuMFcWyE74ucX0QKfQm/
+ mvc4Q9FHRNZGMS4GCzFFFkSRQ/tTU+9vUc2891xmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ 0EjHQMeYgYtTAKY60JbhN9vf/rN8T9Ze/SR4fauS8f0Hvtd/yM40zmmZuHCt1M6JAcsZGeZYFXy
+ SuL6lw8R/5pkCfsXXAWGele+0F5m7bzBJ7mGt4QQA
 X-Developer-Key: i=tamird@kernel.org; a=openpgp;
  fpr=5A6714204D41EC844C50273C19D6FF6092365380
 
-On Tue, 15 Dec 2026 16:52:13 +0100, Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
-> +	 * bpf_ringbuf_commit() clears the busy bit of a record and then checks
-> +	 * consumer_pos to see if it has to wake us up. We update consumer_pos
-> +	 * and then check the record, so without a full barrier in between both
-> +	 * sides can miss each other's update.
-> +	 */
-> +	smp_mb();
+On Tue, 15 Dec 2026 16:52:14 +0100, Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
+> + * @return The number of rings that have data, 0 if the timeout expired, or a
+> + * negative error code on failure.
 
-The tools smp_mb() falls back to a compiler barrier on LoongArch.
-The same problem applies to smp_rmb() in patch 7.
-
-I'm addressing this for the existing ringbuf implementation using
-compiler atomics. Can we use those here too?
+This returns the number of events reported by epoll_wait(). A ready
+ring can still yield no records, e.g. if the first record is busy or
+all records were discarded. Can we document that?
 
 -- 
 Tamir Duberstein <tamird@kernel.org>
