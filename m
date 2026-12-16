@@ -1,80 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432767;
-	b=a7nEka5Qjs9bFNaU3Hzo5ot/YDUI/Fi6K9b4SwC0p/Db7/Z1wg+1NIbvpHxgLavvNWzC
-	 4mEohe99/x5IlmK7+npOEqqBxWEQxtOd1JvK2R5RgdMjEJ/+rugIQZECiMxl/YysfKGgt
-	 zrK7hnJDnxXL5/O10m5pxfHGLjvT5sG5hIGY5NP8QDNIVMOCbMejzz+EyuMqLliTuxB37
-	 MpOLwAyxbal0gnvYFB/b0L0t02cavFlfKvjMSNuDdNPyOCX0ihwkAe2oH1cKI9n0Vuzxl
-	 z04LFSb4ZM0ueVVtTB2Nb2vgnHttdNixtKLc4AVUpVOQxrImvS/gcIqr+9aXGhLvuNw==
+	t=1797433818;
+	b=QoScbDMtfPosA5D8eRGOxdXBIDQJf1wZ4GbxVInf8YLoqJKad7sGEWO3GxF2yO5qOxoy
+	 e0j/G0qV40JQYeI5hlQ53unm6ytunwK+DvFRi8YlI6i0QQ99Povddv84yq8SrYkfNL2Iw
+	 eulvPYrAMiBzAnj5gNRorWYTaDiv9StjHd2wfyhBfFsmd4xWjcYs1F7KgEBVnS44SMt0N
+	 EsCChwGbphGs8vv4aa6Z+RTuonu5HJ70/C3MLdhRgU2c3fgvEXMIvLtCAWpNbPYVm9A54
+	 TH72K6VhHkIb+G5Y22rtUud6h1Gf9Ib62PlqTLgu/9W2NF7PBYmKQwL3zPFrb4C/0yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432767;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PstGLcW8dCyifM1W/XCt7hGnvV3THmHlFG7Nx/RDTzk=;
-	b=fKtcpV8+gC8S57aBsY1JsiOBmUBZwFm/iYUCMYIE9nCUB7Z/nLScE8HlLYRC9PdfW2YQ
-	 uXBLYqEczksDTZlBphESLaofpGY7YASJCBqnwOu8vdEtPAqpvYH9Ya0hdu+J3H9ribkz7
-	 hZL0wUY73ILIfY6DLGPMbh8aGatsA+225l5XOMd0m2EYGrCRpuk6Biikre/uG4a/EyYRc
-	 7viQjdziNHtmQHa74pmoJm0ktT6ZgE7eLMFL+9t8VNA5/pyaTMrEi/uMlG43c/HtWQ9EX
-	 MVJu4idd9A3sNr99tUZaGtaXG+3do8vCVf0fErPsnqxlVwFkHRtUMKxCosaDXfJy8uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433818;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=6k+W2ZWKXSjKtZVShU2sGUCao38oGW0WdFVzuR2GMZE=;
+	b=1RuIuNXyF1hAEz1OnkZOafUN5df0FEcN/EHMJyC5EsMBT+/l4LJd1c3tLRIZGG0oo6ci
+	 Ab3BzihKCtBQSGYPCWm8LjKLNiBDuD542lzQ2BrpLCyDLtMyB6/o53xShmhikgypF1s8M
+	 ZeVHtO/gL90Xvej96QakceB/8ttG6ErENy50Kf2GI3FmN//fUjphMujN13ncskYsra2cX
+	 kYUUWfz1Wh7be1qsLbg42nerwaLoYmekYUlfGsuWefp3zK7xpRXAqb2pU7wbg0n5Om29S
+	 hBDEQGoiqDLI0p3bzwDp+iQ3iNkvQALYXNVQJ38XooYAvjYoBR/5e4FY4gRIi8Ruk1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=YGSAXEl6;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3BDA606A322;
-	Wed, 16 Dec 2026 14:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3BDA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=YGSAXEl6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=YGSAXEl6zNKNUNWhNxOO7Kw+H4hvFNXwN4A42ycs7v0k7yphEUctJvxZM0QD3XR7dWq1jiqTrYhvx
-	 CthspTu3cTnCjRGxO2aJfd5gRRzxeym5OHekxvrYSbzIh0zNR4x5eE0ellAqbX5rkm7A1egOWXj2H0
-	 T5uE+HP3BGJEwsCo=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b22a5b4c7e-b332c;
-	Wed, 16 Dec 2026 22:52:36 +0800 (CST)
-X-RM-TRANSID:2ee46b22a5b4c7e-b332c
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b22a598019-8e990;
-	Wed, 16 Dec 2026 22:52:36 +0800 (CST)
-X-RM-TRANSID:2ee56b22a598019-8e990
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	dmarc=pass header.from=kubik.pl;
+	spf=pass smtp.mailfrom=kubik.pl;
+	arc=none smtp.remote-ip=213.239.133.36
+Received: from mail-e681.seohost-mail.eu (mail-e681.seohost-mail.eu [213.239.133.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6245606A322;
+	Wed, 16 Dec 2026 15:10:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6245606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
+Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=localhost)
+	by h84.seohost.pl with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <piotr@kubik.pl>)
+	id 1xdqdq-00000002IZ9-3dBA;
+	Wed, 16 Dec 2026 16:10:06 +0100
+From: Piotr Kubik <piotr@kubik.pl>
+To: Gleb Pesin <dormancygrace@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Russell King <linux@armlinux.org.uk>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
 	Jesper Dangaard Brouer <hawk@kernel.org>,
 	John Fastabend <john.fastabend@gmail.com>,
 	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev,
+	Frank Wunderlich <frank-w@public-files.de>,
+	=?UTF-8?q?Ar=C4=B1n=C3=A7=20=C3=9CNAL?= <arinc.unal@arinc9.com>,
+	John Crispin <john@phrozen.org>,
+	Michael Lee <igvtee@gmail.com>,
+	Stefan Roese <sr@denx.de>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3 2/3] virtio_net: restore the VLAN filter table on resume
-Date: Wed, 16 Dec 2026 06:52:06 -0800
-Message-ID: <20261216145209.9812-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-270201@kernel.org>
-References: <20261214082314.15115-3-yanhaishuang@cmss.chinamobile.com> <sashiko-outbox-270201@kernel.org>
+	Piotr Kubik <piotr@kubik.pl>
+Subject: Re: [PATCH net 2/3] net: ethernet: mtk_eth_soc: track DMA ownership per MAC
+Date: Wed, 16 Dec 2026 16:08:53 +0100
+Message-ID: <20261216150853.3120865-1-piotr@kubik.pl>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261215-mtk-eth-resource-fixes-v1-2-e5e84e87f940@gmail.com>
+References: <20261215-mtk-eth-resource-fixes-v1-0-e5e84e87f940@gmail.com> <20261215-mtk-eth-resource-fixes-v1-2-e5e84e87f940@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -84,34 +79,50 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: piotr@kubik.pl
 
-On Tue, Dec 15, 2026 at 08:26:25AM +0000, sashiko-bot@kernel.org wrote:
-> Does placing the 512-byte active_vlans bitmap here split hot RX fields across
-> cachelines and introduce false sharing with cvq_lock?
+On Tue, 15 Dec 2026 00:12:32 +0000, Gleb Pesin wrote:
+> MAC keeps its reference and NAPI until its own close. I did not
+> test the failure on multi-MAC hardware or run kernel selftests.
 
-Fair point. I'll move it to the end of struct virtnet_info if there is
-a respin.
+I tested patches 1/3 and 2/3 on an MT7988 board with two running
+GMACs: one with a fixed 10GBASE-R link to an external switch, and one
+USXGMII port with an Aquantia PHY and no link partner. The kernel is a
+vendor 6.18.60 tree with the two patches backported. Its mtk_open()
+and mtk_stop() differ from net (an RSS block and early returns for an
+Ethernet mux), so this is not a test of net itself.
 
-> Can this error check ever trigger when the control virtqueue fails?
->
-> virtnet_vlan_rx_add_vid() only returns non-zero when kzalloc_obj() fails;
-> when virtnet_send_command() fails (for example if the CVQ is broken or the
-> device rejects VIRTIO_NET_CTRL_VLAN_ADD), it logs a warning and returns 0.
+A test-only change makes one step of the reopen in mtk_pending_work()
+fail once, and a local debugfs trigger starts the reset:
 
-Right, a failed CVQ command is warned about and ignored, as
-ndo_vlan_rx_add_vid() already does. I'll drop the early return if there
-is a respin.
+- mtk_open() of the second GMAC returns -ENODEV in place of the PHY
+  connect. Without the patches, the next transmit on the first GMAC
+  oopses in the TX path (pc in mtk_tx_map_set_txd(), a vendor helper
+  called from mtk_start_xmit()) and the kernel panics. With the
+  patches, the first GMAC keeps passing traffic, the second one is
+  closed, and "ip link set <dev> up" opens it again and attaches its
+  PHY.
 
-> Can vi->active_vlans permanently retain deleted VLAN IDs when a VLAN is
-> removed while the device is detached?
+- mtk_start_dma() returns -ENOMEM. Without the patches, the kernel
+  prints "refcount_t: underflow; use-after-free." and then
+  "refcount_t: saturated; leaking memory.", and the next ifup of the
+  first GMAC panics in the same place. With the patches, no warning
+  appears, and the GMAC passes traffic again after the ifup.
 
-The device table already kept such a VID before this patch, as
-ndo_vlan_rx_kill_vid() is not called while the device is detached. The
-window is inside resume, while user space is still frozen.
+The code of patch 1/3 runs only on NETSYS v1, so this board does not
+exercise it. Not tested: the XDP path, mtk_remove(), NETSYS v1 and v2
+SoCs, and a real allocation or PHY failure.
 
-None of these changes the behaviour this patch fixes, so I'd keep v3 as
-is unless the maintainers prefer a v4.
+An AI code review agent found the same fault in November, while it
+reviewed a local change to the frame-engine reset. The fault was then
+reproduced on the same kind of board with the same fault injection,
+and I had a local patch with the same approach, so I dropped it in
+favour of this series.
 
+The test of this series was done with Claude Code (Claude Opus 5.5)
+under my direction: it ported patches 1/3 and 2/3 to the vendor tree,
+built and flashed the images, ran both cases with and without the
+patches.
 
+Tested-by: Piotr Kubik <piotr@kubik.pl>
