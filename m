@@ -1,70 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797416540;
-	b=FjFrE8zOnWEIiTb8kRiUykg0veKYhKbO5mqvppudJxEXMnc+9jinTeXS5dehBrSMdYAP
-	 a4uQcx0Z1Mh3MCYakjlaWKWW0oWrCCMJswoxE+Q9hxF44lZKqK3mnczZaSdAxFrvzLhTD
-	 GHxilEw5coaOIpMhEXnS3dO0j6TV7ewfuiM/lgAvOXuGa+b0Z/LbI2qzMBQbMK+3jc9f1
-	 2j4Tm9ettnnZZFpTbeFcXXez13oWs0r0d8cEckzIJsJQ0AfoJ8t/o9awY4vnWegJdyko/
-	 A0UsZbEk+OUZ0HPPVeg3MrYRBq33VRrh9TMYnzGjdk3fFr/9mDu9tQjL5EmAKidy3iQ==
+	b=qtEbviMTlYQk97VuyjMny3DY4Lwc/C5iGhiYBgnTlHmfNCM9O9CSIcC5Vn311uvskK8C
+	 /r82Wn/nS+aFG+YIzNhBx1Hyf/HAzINpknDm6xsoui3FSx8muThOs43eTagRzS4q9GBbR
+	 kj3GFuRPnSqIxz+cNQJ6v1jHOGiRAScFbNnkpCie/QaQsPE2/mn33hDD1w8bfj34zjtmZ
+	 9oV3eJsloKX3Lf+X9d5S/omfBo6CTdLwdWN0Ebwp19Gkpx9DCQrJDqSIUkE1kgPRDQwr+
+	 ws7DAFsxNxQDdy2vtVnsc7/8o+BxPzd8zSKshaLCW6UZF4SpR8WTbGKDKaBVSvr/zzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797416540;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=l0mK7hVsU6YD6sDJk5ebC9uzgY3+26+LoAGlGVTKT2c=;
-	b=GO56i9BBIq9TJUTuvNOb41qMM/ISYm7xFDfazm8yMecNogK0w92pN8RNuiHtmKiJqKUN
-	 ZmrJ+h5HHASM9w/6/qYSlmDtfVF8ivtHrRBvV5a6ggEDdPsZlA3FruWgZPXOt2c4yZ+Mv
-	 KxyAtWUuTiMb/ZWQyGBGG7TKea/ZhNJJWqB6he5aiW69BCZfZ0ONJQoCnJbL8kwCl14i9
-	 UAqEZKtCc+d2MJz4mkweHZNGQ9J73XD3x+S0msbRPKBgRnrw+KQrWls+BsmQXoOKVsJE7
-	 sApZgBVddlhOUAPfac97zrwu34cgE+gidqxI46MS/E+4cu9QWpcsyqSR8dty6U8Bzhw==
+	bh=OKSiNpnA0isEdkpbQEuCivsWD/t3HESW+XRrkQ1rh68=;
+	b=z0DsfpqiDrcgCGUcQoGMzX5s/dg4EYxZWr3DC+ixqJ0AFPrZUTC6pUPbar6Ctj7BDIHH
+	 CzjyoOZFL/nBkzSdpr/FI2s3oJwT0bHcCwaxS6YcYHMe8CECdVBHLRyWZxjXOt1/dDIoG
+	 w1hGDsc6MSrfsmtJW9hfra4BHbzseSEeDnJ3XrXvfef6t5pao2ouXBJMuBBFvyuNlUT0o
+	 sVIzAknFYpJB3xAotdKHfalZxjczCd+EwX5yIcgptkUGhKuyj50zYzQF3o7OHxWaY1jml
+	 FICH99LAp8TMZ2vAXlRSMHhazbpoItfq1EtSUKmjMcFxiA0JFujjAdYDPlGuGY9YjtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=eYVQwnIv;
-	arc=none smtp.remote-ip=195.10.208.42
-Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WLWtkDuS;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E896D606A332
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 10:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E896D606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E858F606A32F;
+	Wed, 16 Dec 2026 10:22:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E858F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=eYVQwnIv
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WLWtkDuS
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jq92c0s0Bz5wNb;
-	Wed, 16 Dec 2026 11:22:16 +0100 (CET)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jq92b2rhGzNlfr;
+	Wed, 16 Dec 2026 11:22:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416536;
+	s=MBO0001; t=1797416535;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=l0mK7hVsU6YD6sDJk5ebC9uzgY3+26+LoAGlGVTKT2c=;
-	b=eYVQwnIv1QThwFHh6LGKh9Devin4JlG/vWXPescH7RiHRPfYcN6hpXBCpV99xsm1teenbP
-	b+pl4hl4WODmCY7LbQw0e6psE4xuYHB9v8t0H7usFXg3xbsyJwIHt/qsAxFe8dYxKEs8/Y
-	YFrBsSQxZ8o4jfNyqcYrVrMZsJMnmEFBM2WX+YM6KwyjmudzabGMJBknB4l1eJfPggftq4
-	o+UvlX6XTwAWGLx2egzKmKPobTlZXP8A5FaGygPvnO5Q45PJa3+yiSNCF3TVGu8qodLN6o
-	gBV+IlfPQE7DC/+POWO8Lr+bGzMCxDU++I+nfDEYUGdZ56c1U3PNsiYWsJvGeQ==
+	bh=OKSiNpnA0isEdkpbQEuCivsWD/t3HESW+XRrkQ1rh68=;
+	b=WLWtkDuSRoJHLKRtKwAhDlwLiTgLjgzCDQTRSzhrUQZQ3smKB0o/aMcMdbCNufi/5Qwd1K
+	a0/wSU0yFD/5Y1aOA/GwwDhTR7U5reYigcWJOm4mSrW8uOE5Tvu1VXYwQKrO6W6KiK46Xk
+	XqYI4l+duZDqepVNzxwXANqQFQa/wxVbRx3N4ZW4jBYHTknVJd1fisDVUTxeyo5aU8UHUz
+	cTrADGVm4suI/fMU1/xyEvewMZZl5E40vHJPae2K2EohSKEKlwcyeMKqQyH1mNqoJAk92q
+	+Ws4dVHy+0axhJPNE4KVyis8EacSPbwc5qtnGbfDhhZ5PLdySpTLQ8ygB8znlg==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
 From: Antonio Quartulli <antonio@mandelbit.com>
-To: sashiko-reviews@lists.linux.dev
+To: intel-wired-lan@lists.osuosl.org
 Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	intel-wired-lan@lists.osuosl.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net v8 3/6] igb: fix RTNL assertions when resuming from runtime suspend
-Date: Wed, 16 Dec 2026 11:21:54 +0100
-Message-ID: <20261216102200.2576340-4-antonio@mandelbit.com>
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	janislacis06@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	sriram.yagnaraman@ericsson.com,
+	kurt@linutronix.de,
+	maciej.fijalkowski@intel.com,
+	hkallweit1@gmail.com,
+	joe@dama.to,
+	rafael@kernel.org,
+	sven.auhagen@voleatech.de,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v8 2/6] igb: don't touch rings that don't exist when disabling an XSK pool
+Date: Wed, 16 Dec 2026 11:21:53 +0100
+Message-ID: <20261216102200.2576340-3-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-263834@kernel.org>
-References: <20261210153450.1913294-1-antonio@mandelbit.com> <20261210153450.1913294-4-antonio@mandelbit.com> <sashiko-outbox-263834@kernel.org>
+In-Reply-To: <179726491677.3136.10547350945920181271@kernel.org>
+References: <20261210153450.1913294-3-antonio@mandelbit.com> <179726491677.3136.10547350945920181271@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -75,9 +98,20 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq92c0s0Bz5wNb
+X-Rspamd-Queue-Id: 4jq92b2rhGzNlfr
 
-> Does this path still trigger ASSERT_RTNL() in igb_write_rss_key() during
-> an asynchronous runtime resume?
+> While the device is runtime suspended, num_rx_queues is 0. This path then
+> skips the ring teardown and goes straight to xsk_pool_dma_unmap(). Can a
+> concurrent runtime resume pick up the pool while it is being unmapped?
 
-Yes; fixed in v9.
+In v9 the resume patch comes before this one, which now only handles the
+missing Tx ring with VFs. A backport of it then doesn't add that window.
+
+> Can this load of rx_ring race with a runtime resume?
+
+Same answer: closed by the resume patch, which comes first in v9.
+
+> This isn't a bug introduced by this patch, but does this gate cover a
+> runtime resume that fails?
+
+Handled by the resume patch, which comes first in v9.
