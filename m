@@ -1,71 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379231;
-	b=OXWgs0RwMQgyeiZCf9YFbOI0Bk4cMl204ZP3Y3e9RXiF5ytAaHeNmq7wCReX2vuzmAwQ
-	 op6JgOJ8dWB8SdVP86ofPR+r0wGmqR+c2lNDshGejNNGCS0y8WTJkkeYtMisXmORqsrke
-	 fXIuk+QOFiDL5uPZShdXs7pQruQAot4boWvI/ltCkBNgPXENetIgB1Oc9T3k/0mAkcxg3
-	 GSBhWhITu/1C/qoDVnXVMsWG9AX+4UwWVrmdY3R9Q1ji40IoQLT5vd0Mgk47L8NDuKP+Z
-	 q6EihMxvouBwkd5kDqcsqvGmOdxAAZQaXgdLdltNFdlfn9V0Wt8PpqBGVmTIvVOsVMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379231;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VV7bdMvLqrOsehYTD5iW8LvoI+GVWpfTaWNBh07dFFU=;
-	b=N/CfW9cmDkyoNjLOPIwdZ1sVBiYevD6kT47w789NkMtldYbyQPu6L2kzHgc+XUwFUNv7
-	 uFRP2seyOgYdDtk69YkeoCeccVzmbhBvD4ebBNm9NFwCNcH517xPzd8ddPmq/GjBuUbTw
-	 rlovxpmg2aJTnGNhKSZVOlbBNACAAEW8gdjuqxPx4ZlVa4WVnT1MmYbkV9E0nN3JHoLxP
-	 UxmT1kfSs3L9VGpNY0veF+uGBUT1djRiC96z3YY2cxL5jUMKN4PDN8zNpMnJB8BBGwKMj
-	 fYOCLv1NYcd+O4uC7W95u/bB7qzyGcLNG4RNlD25Eaji4+UFgojVbM2turvbT3nTXcA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mbXRvais;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797381267;
+	b=gqjC17p54ih+oi6J3QuVZ5AVShu9VEfSqeiLWh9+ZdCaTya3TEH14P4OIIPJbL1z25mN
+	 h2PVSjAgn6uJMa+510p/V1XA7xe/5uW+pcA1veHOYhlFiGUKTwSr/W+p/xcS37fddgjst
+	 WCARMUyy1H8zjQbKjjI7N9q3ZsGsp1VpJJpFBRK4SZ22D4VB6ENsWOkDombPVIQEyZtit
+	 1m0lOpvF/OSWRxeciwumlybCNIoe9hr8d6XFMU4api8MoMvtuqC1o9uehf06Gl4p/+S8q
+	 MaGsb1ASQUXYJUvM/LA7ljWTKZ/gupwidiALexp09wB8g4FC8P9W6nJ1Ul0/oSFbLgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381267;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=XeIuqW2K/FfIZrzjzQ4T20yqm43glULkfffczZH2QOY=;
+	b=FtPSnqlJFrANm+Ywgr7wSEM2f9V5CwH4GYVvmMqppA65yWDueBUjtmXOaozw1Fg3F3mJ
+	 C5VknA1aN07fgS/sxb9Cuw9SFwULzVR23it+F63k4keViROyd2QvXIwOjQynlY3/1+ACE
+	 Hxey9WPm9xwdhfO6jUyiqcgbA1S4n6VRcsAL/rKCrS2Lm+kmsCKS9gsxtmSbhjqixK+9A
+	 R5LMcczz4tHHLByT4nZ05LIkCRFQ4b7l5s5bigLNj2GVJpLW+PqkadyanWuCsRBYpAqP3
+	 iSEZCeIIC7nXyif9vN1GRKO9NDxp8JcmrloOKVSX0RldEI7/5Lcf3Wp3SEean0WUIig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ll9ezgDV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63CC606A31D;
-	Wed, 16 Dec 2026 00:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA95606A31D;
+	Wed, 16 Dec 2026 00:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mbXRvais
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A5D1F00936;
-	Wed, 16 Dec 2026 00:00:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797379231;
-	bh=VV7bdMvLqrOsehYTD5iW8LvoI+GVWpfTaWNBh07dFFU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mbXRvaistLH//QrF8XJKT0Q2DB5ccURIP4jtcewbVMNfDESpYIZGgVN3r7XgEkmt2
-	 Dt63OhlSfKPCjloSCBtVyg6VgvzgH4yHNipQ39pHCFD1BB8W/BoOTOPKi3zo5W/MIO
-	 sLHGHUEVCrUNZVhZJVUY7McaWX2FEzwNXFZ7hpz4=
-Date: Tue, 15 Dec 2026 16:00:29 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Barry Song <baohua@kernel.org>
-Cc: Baoquan He <baoquan.he@linux.dev>, Ridong Chen <ridong.chen@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Dave Chinner <david@fromorbit.com>, David
- Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng
- <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Lorenzo
- Stoakes <ljs@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Muchun Song <muchun.song@linux.dev>,
- Kairui Song <kasong@tencent.com>, Axel Rasmussen
- <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu
- <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-trace-kernel@vger.kernel.org,
- "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
- <cgroups@vger.kernel.org>, "open list:BPF [MISC]:Keyword:(?:b|_)bpf(?:b|_)"
- <bpf@vger.kernel.org>, Ridong Chen <chenridong@xiaomi.com>
-Subject: Re: [PATCH v7 7/7] mm/mglru: add tracepoint for aging
-Message-Id: <20261215160029.d50f620308ca5e3dc4e14ede@linux-foundation.org>
-In-Reply-To: <CAGsJ_4zVwLMRKOOGycVfnGEjxwy3wO8azyWD4YX6+d7DpAypzQ@mail.gmail.com>
-References: <20261104130817.849089-1-ridong.chen@linux.dev>
-	<20261104130817.849089-8-ridong.chen@linux.dev>
-	<CAGsJ_4y_Ay0mYO3ic72oepjtW6KYf2sKRXEHb3Ff8uwKrOJZjQ@mail.gmail.com>
-	<4f830c30-f99c-4f75-851b-1a3f6d1342b1@linux.dev>
-	<auvisj8NeTJ8FunG@MiWiFi-R3L-srv>
-	<CAGsJ_4zVwLMRKOOGycVfnGEjxwy3wO8azyWD4YX6+d7DpAypzQ@mail.gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ll9ezgDV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797381267;
+	b=Ci8SXGhRQmpyMAD7XyA8BycwZpQb/L5k8i8sHmYE4J/wepJMaJXKk1tKEikJXsMZDKnI
+	 lNDiqzYldZiaBUzBMAWDEVrdsGYcvfcVKmBtRjGEA0ML4HBtTUHLrTb2SV/QWQBU5A9oF
+	 OyPRRibU5TBT0Aihy+TLlZ9laMP7/mI5U+L0Q9Ukl6SQVdaDva2Y98P/GRlUCGxWK/ccx
+	 0VzK0s2ez2XuvGZ+cbKDjaqMU3jC9ttWnfO3uw5IBeYYZ6Ff82sE1kG2GLDnnyBk8NDhQ
+	 95dwoSU7uoYv3aupeD4+nL9JhGboj57Kpvj6IsOKKwqUExdX8FiEWRjmnfxzA3iRRLA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797381267;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=XeIuqW2K/FfIZrzjzQ4T20yqm43glULkfffczZH2QOY=;
+	b=vNJYq/12KhjoGSkt8c+DDsv6kW5cx3NCHkFOJVEQhP/jnmZR5qxvI8A258+xedKfldRz
+	 HxBh6uLyy5mDsnEhw4Hk6N8DB8fdr2auWSDpny9sQ9G6MkX07nQyaloBWSpBzEOiP8KUx
+	 sEhuNnoB1cm75hWZh1KKR3JYO84Z4WzndgRJ15OXmkC5MERyJmRs8vD/xyuayTORky5PZ
+	 V4JilvYzCfvQLKmbEvlI43uL/9OBdswCI7BEQZMbbTbWwniv0GocK7VEi/7iultTkoJ3E
+	 JUMStBZIkwWlyXX1lq9tWKt3RBIZ65ql0dYT2mnTXtXY/S5HvwaFy7fNHog5S9SXItw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 310B11F00936;
+	Wed, 16 Dec 2026 00:34:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797381267;
+	bh=XeIuqW2K/FfIZrzjzQ4T20yqm43glULkfffczZH2QOY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Ll9ezgDVcTnxrgDtzCpQJJNs3FiXCMYuVR93HP5ECly5klRBv2bDcV9fyqUV+6tje
+	 7owG7Z5Ca0wVrLqCM+KgdCQ1Wp2qIzoZccAsM4/JJbq1W0MDU0gNC6RHHXcosoRcls
+	 pwoZcuEQK8H5tVkcEhSz+CvdRfuGqsMOsilpnpuiT4Y4FRckdrfZ0NpGkUYluKfQFf
+	 BQ2zpHSnIYpWOdjG6R4+pdmb0xndEw/IAX5VHBAev3Xv7eRpDI/gfp9GRPxS6vLOnC
+	 6ypefzXgevd67ASQqYQeJjC8OVsGl9YG9aIyHcEjabt8QZPC7EtgNFuBcU9ycZW7iJ
+	 C2pWN2BqBfBVg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 83FD454405;
+	Wed, 16 Dec 2026 00:34:26 +0000 (UTC)
+From: John Earle via B4 Relay <devnull+John.Earle.Blackchamber.io@kernel.org>
+Subject: [PATCH bpf 0/3] libbpf: Fix btf__relocate() on non-split BTF and
+ split base BTF
+Date: Tue, 15 Dec 2026 19:34:17 -0500
+Message-Id: <20261215-btf-relocate-split-base-v1-0-5d742a416c02@Blackchamber.io>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -74,37 +83,82 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIncIWsC/yWMQQ6CMBBFr0JmbaM0IsWrEBdtncoYLM1MNSaEu
+ 9vi8r+891cQZEKBa7MC44eEllhGe2jATzY+UNG9bNAnfWl12ymXg2KcF28zKkkzZeWsoDIm6L4
+ fTHceHJQ6MQb67s8juBTg9ofydk/0uX5WbW8d2+iniop4fFnJyLBtP4ku0MydAAAA
+X-Change-ID: 20261215-btf-relocate-split-base-88f27798549b
+To: Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, Shuah Khan <shuah@kernel.org>
+Cc: Alan Maguire <alan.maguire@oracle.com>, bpf@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, John Earle <John.Earle@Blackchamber.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797381266; l=2013;
+ i=John.Earle@Blackchamber.io; s=20261216; h=from:subject:message-id;
+ bh=cIj1Qyjg24lWoJn8EFFduDQeoeFbeEBcnzFHp/FNqwY=;
+ b=6ZDl/VmJ97TBccQEwoX0VHlWHVtdr1Zn+ub7ZYhDVKaM/1fN8aO9ip9XlQ7blNDY5rCj+yAHt
+ A9uaGVCg713BePhXQZzLyJWiB8oLmiY0AFNcTM/5AkjdXLaBmLrI5ih
+X-Developer-Key: i=John.Earle@Blackchamber.io; a=ed25519;
+ pk=8/3O4pRk65ivk41y2BSa1u9/x8MvMcsIZaktS2alN9c=
+X-Endpoint-Received: by B4 Relay for John.Earle@Blackchamber.io/20261216
+ with auth_id=1894
+X-Original-From: John Earle <John.Earle@Blackchamber.io>
+Reply-To: John.Earle@Blackchamber.io
 
-On Thu, 5 Nov 2026 11:33:50 +0800 Barry Song <baohua@kernel.org> wrote:
+btf__relocate() trusts two assumptions it never checks:
 
-> > > Updating it would be fine with me, but I'd slightly prefer the current
-> > > output, to keep it consistent with the debugfs lru_gen_full file. It
-> > > also prints a fixed window of MAX_NR_GENS generations from the oldest
-> > > to the newest, marking the ones below min_seq with 'x'. The event
-> > > reports anon_min_seq and file_min_seq in place of the 'x', so the
-> > > generations that don't exist can still be told apart, and they always
-> > > read 0. Keeping the same window and order makes it easy to compare the
-> > > event with debugfs, e.g. when looking at both while debugging.
-> > >
-> > > That said, if others such as Baolin, Baoquan or Kairui also prefer
-> > > printing only the existing generations from the youngest to the
-> > > oldest, I'm happy to send another version with that change.
-> >
-> > I like oldest -> youngest a little better because when I am thinking
-> > about MGLRU logic in my mind, I would put min_seq in the left, max_seq
-> > in the right, then wrap around from right to left.
-> >
-> 
-> OK. We have both left-handed and right-handed people
-> in the world. Somehow, I feel like a right-handed person
-> trying to write with my left hand when reading from
-> oldest to youngest. But I'm perfectly fine with that!
-> 
-> Thanks for sharing your thoughts, Ridong and Baoquan!
+- btf is split BTF. On non-split BTF, the distilled base is NULL and
+  btf__type_cnt(NULL) dereferences it (patch 1).
+- base_btf is not split. On split base BTF, base_name_cnt[] is indexed
+  past its end with base name offsets, and split string offsets are
+  rewritten without the base's start_str_off (patch 2).
 
-I don't bekieve anything came of this.  Someone please send a hotfix
-against 7.5-rcX in January if we want to alter this presentation in
-7.5.
+The second one is reachable from bpftool's documented multi-split option
+with genuine kernel BTF. On a 5.15 kernel, br_netfilter's BTF was
+distilled with btf__distill_base() and wrapped in an object with .BTF and
+.BTF.base sections. Then this command crashes in 5 of 5 runs:
+
+  bpftool -B /sys/kernel/btf/vmlinux -B /sys/kernel/btf/bridge \
+          btf dump file br_netfilter_distilled.o
+
+It also crashes with btrfs, drm, ib_core or dummy as the second base.
+With the counter array made large enough to avoid the crash, the relocated
+types get wrong names. So relocation against split base BTF never worked,
+and both patches return -EINVAL.
+
+The kernel's own use (module BTF against vmlinux BTF) hits neither case.
+
+Patch 3 adds a btf_distill subtest for each case. Each fails under ASAN
+without its fix (SEGV at btf_relocate.c:458; heap-buffer-overflow at
+btf_relocate.c:234), and with the series all 11 btf_distill subtests
+pass.
+
+Tested on libbpf v1.9 (cd87fc1534600d92aaaad4b8bc086d0b3b2da4f5) with
+bpftool v7.9.0.
+
+---
+John Earle (3):
+      libbpf: Reject non-split BTF in btf__relocate()
+      libbpf: Reject split base BTF in btf__relocate()
+      selftests/bpf: Test btf__relocate() with non-split BTF and split base
+
+ tools/lib/bpf/btf_relocate.c                       | 11 +++-
+ .../testing/selftests/bpf/prog_tests/btf_distill.c | 74 ++++++++++++++++++++++
+ 2 files changed, 84 insertions(+), 1 deletion(-)
+---
+base-commit: cbea40d5e08a7bd64f5527af71782f965f4f40b2
+change-id: 20261215-btf-relocate-split-base-88f27798549b
+
+Best regards,
+--  
+John Earle <John.Earle@Blackchamber.io>
+
+
