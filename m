@@ -1,76 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389299;
-	b=t6kI5tmL6pH/6ZPBmOklYv0He67MvW+2Rg0MaKKRDKdugrbgaD8VjFY+0XQ8Z94wa17/
-	 t6tQlwbixLG1kXG4IXmOlRQ0FbND3KJre41sktQR6W91vJclyIA9AjzbcFYSXsF9BJ+z3
-	 aUm1R1Kcsc0V+7tsE1wGZou2s9XotKP5yPHSV4+Dgdh5hJLpoFDKEJUf0D6+puEM+CXRA
-	 2wB2MzT+AMKQqe1Eu/EAYOH7lgfBLk9+PvOF7IH5DtWy32A419DhG0iovrFhS8sQIqIrg
-	 OTEAuvvmEmTfFM8qs2OsHRRqrO87uA9A96NoDbYiQNfdNOsfElfOvtAjtMJKTmSVLGA==
+	t=1797391529;
+	b=VrSv779lJDLiQ0apJQj/OloFNJPKKy1R4EJ1oGzPrjSa4fuXefGGys2/JcZCod2F9C+A
+	 hLixRSwIbemWvObrlW+lz4wzQaCduqH/u/fInbsVyXCbMGh/NjzVIV6nttIApvUrLjhDi
+	 a3kwG0g6S/rWwzsExy21DMgfYRqx/Ai9hn9zNBIK9OxmyfYus6E3dUoR5fPjbWr7Saekl
+	 ZA1hx0w3uYsvPeo00OxX6Pnyx2DI72YcgAGkAoWpEm901U59AsN0ZbLPrNwb83ts2f0YI
+	 Nwzx4LKeSCkcwq9ioICTQYvKeOVUqzkCrQXRGgK8Qmjr3rWfHwuz2JouutNVyL6i+HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MHgWMWAhfGO/gb8BG78tSfUxc/hacZEOSytRIS1i6b8=;
-	b=ELnPeWD+xa1P/ZpbfpeJCwOaHsANPI2lm2eH3Q1MmEBPK/sA2tZvwwy4zu2DHsHBM6Zi
-	 oYtwAOq7O25ZT0ExqZsRMtQz9VE9l2tFg3ejsXz5J9ctFnKIbqbq0B1pbmUMZDmRdZr1Q
-	 RUZu7XJ9hNBtC5WTDkut1XDCb9+2E+KHY9/rZGtfY1xBmYBwGNOIxSpbffixN/m+5QBv8
-	 Xdl5sTk0fY5TqnuafUg+nZojSE64Rt2+aMQg1JHF8FniAEoA8w/ednRVbNLN/QdSj7Lya
-	 Gmo5YlDFkF798/dTPp+WckkbVStpbPH0zPT+QlQA2tWDUx1JA33o/GTRegMZ84pcdHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391529;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=mLuLIOtckuyGYc4TOWYWbpTplR051KwWH1XiEZ65VwY=;
+	b=fUFE9rbF9FESkxoTZS6dYGx48vf8zZa1uHzxD6dazRYwlFtD2q4GvhX/4KC9Ff8mmjLn
+	 zq4VnI3b0LwFJhwS9w98zGJv78d0ESY1nQhdAtzx1Ix/ADOrK78KTIf6JJoucUmPd4TyT
+	 oJENM2Es6SbumoWzLIYpMxtqejmBVgA5PdYLrkHaF0d2e0014tZeoE80pR7bG5UVdq4rH
+	 eUNPRva3C1Ms0aLKRJIU0fzexGuLL3Ojntrg8o+5wh8guxL7o9iZrHQ9dH4vPYsYXvmnl
+	 B2le1Zrg3oZM1tLjEiukC7q5juk7gALLilGGp5KaO+JPwqxfGmnKOYyvZrauVLL37Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qOn5AwPU;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z41CIzx1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E68606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 02:48:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5E68606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC28606A31D;
+	Wed, 16 Dec 2026 03:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qOn5AwPU
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5602d358163so15412041cf.1
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 18:48:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797389297; x=1797994097; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MHgWMWAhfGO/gb8BG78tSfUxc/hacZEOSytRIS1i6b8=;
-        b=qOn5AwPU0WTQgeBCBUCCNv6zfAtUV+dUT1Aej4raCHpb9k9Z4DDlkt87+10SD9vJBP
-         Q/Z7Phv8mIMYXDPqhsV/+fmQxJJBdEXERTp/5UyV2ymgSJJVjtFU+EP1ld1iin4JxPfA
-         cg9nZRWc4Xut9uSGZi65YziiaHWrsaIn4ctK5GSMX1WZ9op/dmEK0z2r7/jO1Wq0mj30
-         L6Ggjq9/5prrzWeLUhUR9Lz60aXkcZF9w3l1TaGH7KR4lkt7VpDJIZ+rEYtNfiMQ+nTs
-         lfqTt1axxXNsk0a/hu8JIVxyjY/UfUbrhqHpC0UK26f+QAaiiegYclDG0mTddXRwi7Y+
-         R7yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797389297; x=1797994097;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MHgWMWAhfGO/gb8BG78tSfUxc/hacZEOSytRIS1i6b8=;
-        b=f5NngllqIFK+K2mQhwrHOkEmsm8uh3tJE0Lg1MSkbv0hSwlRbjT1opApThhuqGERQi
-         fK2Ig8lZltAQpGJN1eSGkhE8xj7zH5xjJb4T2CB9EjMeEY+YRwHIHt0BuYi5ryGdn+JT
-         OlFKoyvwjUh8aUTcRVlPcZAskmGcL0WSssIbJVZ2AO1hOrARPg3hLYwkDaO5klSim05V
-         MSxcm6dK0Dw8vh9ihz99JKPH7k1G9cmUkdu2bSkrtp5pgLB1NBNTz+loFrmWx4dX+Fdj
-         ejSQrDimSnRUCVIJPMHjpBboMj4hrv0AdwsTZxeh6P5wVle0CFwEI769odZwpAUss2E9
-         Y60w==
-X-Forwarded-Encrypted: i=1; AL+hErG5wUJ2cZe4XV0PO4j+M/Y3f6MGjWflsjpWUlC4qTekqtIC/qqfgDCD4ClUOYDokpX/rmk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEma20oB/cHowTsSgJtz1Nm2aOQxBge7NmpzrK33Vm4A6Bk+6Y
-	ZHxzUBoXD3DoSnpyS3VQjp4aolQNFCJ1x5a82FdiiZGBABG+K4KuwOPzFOeGfnbrc+kG8BKkuwR
-	lZbdLI+QSaQ==
-X-Received: from qtbl23-n1.prod.google.com ([2002:a05:622b:97:10b0:55a:2bce:723])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:5d88:0:b0:55f:62f7:6260
- with SMTP id d75a77b69052e-5603ffb7c74mr12206171cf.66.1797389297398; Tue, 15
- Dec 2026 18:48:17 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:48:16 -0500
-In-Reply-To: <20261210234743.71506-1-kerneljasonxing@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z41CIzx1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 447701F00936;
+	Wed, 16 Dec 2026 03:25:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797391528;
+	bh=mLuLIOtckuyGYc4TOWYWbpTplR051KwWH1XiEZ65VwY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Z41CIzx1Wf1hwrJw2W5Vvgi7VZkk4zHEYqQeb/yZ5YIpFCoPFBQcJ6VRJLY/sLmit
+	 m6AuUY8cJvFTpFsa4aBeAEu98m+WNpm4tJh3/cFzG5nTQ9QgwZ+dDQXwmpsH9iXJ49
+	 M85VxNabMZKTQlUycPHBoGb6xIwHal5IFSHna0Kw4smcjhffXy+QHdTdxMKdWeg/iA
+	 Kvb5RHbk+JnpuJBDfxFgKSi9Kydbr436iA+XPydD/I3tkhzdDaeeCJo+JKHtBCZRMA
+	 Fi27+BOXcb5uFI0X8aNb4ZvPdLbTfj0IfqaV7Wl/TXH5NsnzrB8Z+B/tSjjfwJOLVf
+	 VnXfWcW9ur+yg==
+Subject: Re: [PATCH net-next v7 1/3] xfrm: make the head private before the
+ output path writes to it
+From: netdev-bot+sashiko@kernel.org
+To: julius@bairaktaris.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
+ ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
+ alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
+ tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me, nhudson@akamai.com,
+ mboone@akamai.com, izaiahsun@gmail.com, zirajs7@gmail.com, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, shuah@kernel.org,
+ bpf@vger.kernel.org, ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 03:25:25 +0000
+Message-ID: <179739152580.3136.13434947020976961017@kernel.org>
+In-Reply-To: <20261212162501.3576906-2-julius@bairaktaris.de>
+References: <20261212162501.3576906-2-julius@bairaktaris.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -79,118 +75,126 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210234743.71506-1-kerneljasonxing@gmail.com>
-Message-ID: <willemb.30e07402be92c@google.com>
-Subject: Re: [PATCH net-next v2 0/8] xsk: reorganize struct xsk_buff_pool
-From: Willem de Bruijn <willemb@google.com>
-To: Jason Xing <kerneljasonxing@gmail.com>, willemb@google.com, 
-	magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, sdf@fomichev.me, 
-	bjorn@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	Jason Xing <kerneljasonxing@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 
-Jason Xing wrote:
-> struct xsk_buff_pool is shared by the application thread calling
-> sendmsg()/recvmsg() and the NAPI thread doing the Tx completion and Rx
-> processing, but its members are laid out in the order they were added.
-> As a result, read-mostly geometry fields that every packet needs sit
-> on the same cache line as fields that the other CPU writes.
->=20
-> The worst case is cq_prod_lock. In copy mode the skb destructor on the
-> NAPI CPU takes it for every completed packet, while the sending CPU
-> reads unaligned, tx_sw_csum, tx_metadata_len and addrs from the same
-> 64 bytes in xp_raw_get_data() and __xsk_generic_xmit().
->=20
-> perf c2c on net-next shows this line as the hottest shared line of
-> the whole xdpsock txonly -S run:
->=20
->   cache line            : xsk_buff_pool bytes 256-319
->   local HITM            : 2476 (15.9% of all local HITM)
->   loads (sending CPU)   : +0x27 unaligned     69.2%
->                           +0x28 tx_sw_csum    28.0%
->                           +0x24 tx_metadata_len, +0x25 cached_need_wakeup=
-,
->                           +0x30 addrs, +0x08 chunk_size   <3%
->   stores (NAPI CPU)     : +0x38 cq_prod_lock, _raw_spin_lock_irqsave 99.9=
-9%
->=20
-> With the application thread on the other NUMA node the same line shows
-> 1394 remote HITM at roughly 380 cycles each.
->=20
-> After the series the pool no longer appears in the perf c2c HITM table
-> in either mode: the cq_prod_lock line is only touched by the NAPI CPU
-> and the read-mostly lines are only read.
->=20
-> This series is derived from the previous work[1] that was discovered
-> when implementing batch xmit. The whole idea was originally from tcp[2]
-> which is beneficial for different workloads.
->=20
-> [1]: https://lore.kernel.org/all/20260415082654.21026-13-kerneljasonxing@=
-gmail.com/
-> [2]: commit d5fed5addb2b ("tcp: reorganize tcp_sock fast path variables")
->=20
-> Benchmark
-> ---------
->=20
->   Host      : 2 x Xeon Gold 6330 (Ice Lake), 2 NUMA nodes
->   NIC       : ConnectX-6 (mlx5), 100G, rx/tx ring 4096, queue 0
->   Workload  : xdpsock -i $IF -t {-S|-z} -s 64 -q 0, 5 s per round,
->               10 rounds, mean pps over the 10 rounds
->=20
->   copy mode (-S), application on cpu2 (remote NUMA node 0)
->     before : 1189320 pps
->     after  : 1265621 pps
->     delta  : +6.4%
->=20
->   copy mode (-S), application on cpu30 (same NUMA node as NAPI)
->     before : 2263538 pps
->     after  : 2289144 pps
->     delta  : +1.1%
->=20
->   zero-copy (-z), application on cpu2 (remote NUMA node 0)
->     before : 16.82 M pps
->     after  : 17.50 M pps
->     delta  : +4.0%
->=20
->   zero-copy (-z), application on cpu30 (same NUMA node as NAPI)
->     before : 19.99 M pps
->     after  : 20.38 M pps
->     delta  : +2.0%
->=20
-> ---
-> V2
-> Link: https://lore.kernel.org/all/20261209090933.58563-1-kerneljasonxing@=
-gmail.com/
-> 1. correct the minor description in patch 2
-> 2. add acked-by tag from Magnus and reviewed-by tag from Bj=C3=B6rn
->=20
-> Jason Xing (8):
->   xsk: drop unused control buffer fill helpers
->   xsk: group control path only members of xsk_buff_pool together
->   xsk: group the read-mostly members shared by Tx and Rx in
->     xsk_buff_pool
->   xsk: group the Tx read-mostly members of xsk_buff_pool
->   xsk: group the Rx read-mostly members of xsk_buff_pool
->   xsk: group the members of xsk_buff_pool written by the zero-copy NAPI
->     threads
->   xsk: put cq_prod_lock of xsk_buff_pool on its own cacheline
->   xsk: group the Rx read-write members of xsk_buff_pool
->=20
->  include/net/xdp_sock_drv.h  | 17 ---------
->  include/net/xsk_buff_pool.h | 70 +++++++++++++++++++++++--------------
->  net/xdp/xsk.c               | 50 ++++++++++++++++++++++++++
->  net/xdp/xsk_buff_pool.c     | 12 -------
->  4 files changed, 94 insertions(+), 55 deletions(-)
->=20
-> --=20
-> 2.43.7
->=20
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This now conflicts with pending/net changes in net/xdp/xsk_buff_pool.c
-and does not apply cleanly. Please rebase onto current net-next as v3.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-pw-bot: cr
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch adds the comment "The mode and type outputs write
+  into the head: make it our own." to xfrm_skb_check_space().
+- [Low] The patch fixes a user-visible bug but has no Fixes: tag.
+
+--
+
+xfrm: make the head private before the output path writes to it
+
+With this patch, xfrm_skb_check_space() calls pskb_expand_head() when
+the skb head is header-cloned, even if headroom and tailroom are already
+sufficient. The goal is to keep the mode and type outputs from writing
+into a head that a clone still shares. The patch also unclones GSO
+packets on the crypto offload path before SKB_GSO_ESP is ORed into
+gso_type.
+
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+
+[Severity: Low]
+Should this have a Fixes: tag? The commit message ends with only a
+Signed-off-by, and the problem it describes can be reached in the
+baseline.
+
+In the baseline, xfrm_skb_check_space() returns 0 whenever headroom and
+tailroom are sufficient. It never checks skb_header_cloned(). Then
+xfrm_output_one() calls xfrm_outer_mode_output(), and the BEET and
+transport mode outputs write into the shared head. This happens before
+ESP's own unclone in skb_cow_data().
+
+This fixes a problem users can see (a packet socket on an xfrm interface
+reads corrupted IPv4/IPv6 headers). A Fixes: tag would help stable
+maintainers tell which kernels need the backport. Possible targets are
+"xfrm: Add virtual xfrm interfaces" or the commit that introduced the
+current xfrm_skb_check_space() logic.
+
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index 60ffe9549c094..318a4873bbe65 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+> @@ -34,12 +34,13 @@ static int xfrm_skb_check_space(struct sk_buff *skb)
+>  		- skb_headroom(skb);
+>  	int ntail = dst->dev->needed_tailroom - skb_tailroom(skb);
+>  
+> -	if (nhead <= 0) {
+> -		if (ntail <= 0)
+> -			return 0;
+> +	if (nhead < 0)
+>  		nhead = 0;
+> -	} else if (ntail < 0)
+> +	if (ntail < 0)
+>  		ntail = 0;
+> +	/* The mode and type outputs write into the head: make it our own. */
+> +	if (!nhead && !ntail && !skb_header_cloned(skb))
+> +		return 0;
+
+[Severity: Medium]
+The commit message says this check "runs before every mode output, type
+output and offload encapsulation, for every mode, family and transform
+of a bundle". Is that true for the IPTFS mode?
+
+For an IPTFS SA, dst->output is iptfs_output_collect(), which queues
+the skb. The timer then changes both the head and the shared info
+before xfrm_output() is called:
+
+net/xfrm/xfrm_iptfs.c:
+iptfs_output_queued()
+    iptfs_first_skb()
+        iptfs_output_prepare_skb()
+            h = skb_push(skb, hsz);
+            memset(h, 0, hsz);
+    ...
+    shi = skb_shinfo(skb);
+    nextp = &shi->frag_list;
+    ...
+    if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
+        share_ok = false;
+    ...
+        /* Append to the frag_list */
+        *nextp = skb2;
+    ...
+    xfrm_output(NULL, skb);
+
+The new check only runs later, through
+xfrm_output()->...->xfrm_output_one()->xfrm_skb_check_space().
+
+iptfs_output_queued() does notice a cloned skb, but it only switches it
+to the frag_list append path. That path writes into the skb_shared_info
+the clone still shares.
+
+Can a header-cloned skb get here? One example is a tc mirred egress
+mirror from an Ethernet device to an xfrm interface.
+tcf_mirred_to_dev() clones the skb and pulls mac_len. The 4 bytes
+pushed by iptfs_output_prepare_skb() would then overwrite the end of the
+source MAC and the ethertype of the original skb. That skb may still be
+queued for transmit.
+
+The frag_list chain being built would also show up in the original's
+shinfo. Code walking it at the same time, such as skb_clone_fraglist()
+in pskb_expand_head(), could see it while the timer is still appending.
+
+Would IPTFS also need an skb_header_unclone() or skb_unclone() in
+iptfs_output_collect() or iptfs_first_skb(), before it changes the skb?
+
+>  
+>  	return pskb_expand_head(skb, nhead, ntail, GFP_ATOMIC);
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212162501.3576906-1-julius%40bairaktaris.de
