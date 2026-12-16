@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407123;
-	b=WVKHeTYsyAVvZAzTkU1dDZpu3fjbBfTKmPw+j8CggZNpcXz2PIzFYrW1VF4QicyQuG0J
-	 SggOuquMTKjw83/nmW2m2krwvCFk64gEBObXtd5f1tGhANFKd2XwbDMbtIgoDQu6B6GTX
-	 /fGK4/qbm0pa0WzFWkxha3jfxwKZsFhTHxFcpTPrveYV7Z5kVEuTerkmkcRGQfaKr0mTB
-	 k3yJAa0extRSGOnKxhLSnawNFYQdXAaJtluC/TW/+qoaWRLR+Bg/HwCQl5UKCFcaAskqM
-	 J5muG+wpd6rGsH0gbF/qkUMsafy/pbHklXJUI+YNMKZlxdsNq7bYCsvxCe03aDSbtaA==
+	t=1797411278;
+	b=qPNSwLgY1Foq4YUdH0L5E2My+A+l7SZwmPQjgVjatQWWSxsN73g7gLvo2y98LGrAfORX
+	 nE/UwKvl2DUi17JeDr2HJdOIC+7WPfFENgDsEI6SAhfo8YnxE5VKN46NTAqoENAPlZ7zA
+	 nOF5lImtyJg+GWAMaaYZVxnjF5pxlDzuTl8nvbg1a3O+eny1E6zK1oZJJ8hacbZypRWL9
+	 I38+cKwY5MLHslBS6d5SjWneN6CHV8nL4X9G3PYle+6etyxwj7w4rfSrjeqguHOiqCuRr
+	 TfLTZ0KEaQ7O3NK6AkLEqPI1g0ceybJOfxsLJrNH+ti4TAk3yuC52YMhPB+S3AeYbNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407123;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=A6qwkMz7zvELuVLytW1A20ghQfzYnTBe3s8RhTRuw5A=;
-	b=Kvy33lOAoz5ccTBkLx8FRhJMsv3XHl3k0whslXBwUIob+SlNwtmWH0RCKWajjnSK3ibL
-	 M4yjg49c/1EUTjIwEKA3pJnTnO0IcRa+rTMvT4kf1ux+vsQWbKmVHIu/nBiR4Z81Rty55
-	 yvgKViJTewcbAmDPwWjnIXo0Wjy8YruXhwzJ4htUZEWsfOBD6nkbyt9yy2QTujugb1qV+
-	 U2gyCH9U2m3qlz5K0VMGMy8rSF9Pl908y1xA3eRv3I9P/7IcCpVBQ3K5UppaNT+dd51fQ
-	 r7N/CZZXVZ7+RML1wSTwxwaIiLR8Iv/auYFU8cp5qfXRKuFoI4qXnMxKV4k/RuKxXJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411278;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dSESMu+eeylKFcT/VsGqdFVi71/BKnQf4JtKIga44Fk=;
+	b=hAn3TuiOnfXifOyCytYGeSqQlVn8Us07IRCHvLvSIDFZUs672lbG1Rz6JhTtwjlTPVu6
+	 nwWZNmUw/N4Kxh5YVc0Ph0GXNDKngrFGh93YEYELWwkW8Bq7oqXBZJT3yJFogTxjd8Gd0
+	 u4jDskpopp9A29AuRHGhSZN+5BtlDjO0YXfgVshbLaWqGHYTdkBpKYuufDEp8kU/BLs/X
+	 q7QGdLSBwaX0Wby43/3K7cmn6xZP3nFDKRZMex8s0R38+nB3de6V8tkGbi8/F9Cdo2Syn
+	 kPd/rsS1mzbB8Ndqr7r6wYVFurWzeyhZkeXdDuhKVuJrJzswugfriZZhVYpjTvsbxMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfK32JyX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FCC606A321
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 07:45:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07FCC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jq5Xj3VcTz1rqvw
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:44:37 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 55D0140BF4
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 15:45:18 +0800 (CST)
-Received: from [10.67.111.192] (unknown [10.67.111.192])
-	by APP1 (Coremail) with UTF8SMTPA id cCh0CgCHcZiNQSJr67ocBQ--.48035S2;
-	Wed, 16 Dec 2026 15:45:18 +0800 (CST)
-Message-ID: <dd2f18bb-6877-45a3-b5c0-c7b0acf2d53b@huaweicloud.com>
-Date: Wed, 16 Dec 2026 15:45:17 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA34B606A321;
+	Wed, 16 Dec 2026 08:54:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfK32JyX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E228D1F01565;
+	Wed, 16 Dec 2026 08:54:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797411278;
+	bh=dSESMu+eeylKFcT/VsGqdFVi71/BKnQf4JtKIga44Fk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FfK32JyXV4QvON55eFSfqcLTNA99fKDzNTKtHPsphuKKhOrSVOk4lKiRSlFqtIVOm
+	 NTfuOCe+AysYmta0EyoSX4fg9B8HpR8fMLNMykPtyMkcUL7PkbwL2anM0qfvzYyTHO
+	 UzXK22ZSHhVXscGVvN3iAt93POK+FBcgBjzDS9aylu1AjP0f+PFZjUvAohHal+Gtw/
+	 RA+68/klToY+XZL8XTZVqg+x1hxvAq2RxHva8eQJ1yoLu4oB8IG1ziXo/CERbgXHVA
+	 7pnLb8yRhk1qO4QlgtIRuI4HKKK6pQgSnL/iuKyLXDaz/U53ISTOAbQl5qbaOsPkxY
+	 7B38r7bhqg/4A==
+Message-ID: <c279e912-37f3-48a3-b727-7cd880897c33@kernel.org>
+Date: Wed, 16 Dec 2026 09:54:30 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,203 +51,155 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 07/10] libbpf: Support overwritable ring
- buffers in the record API
-Content-Language: en-US
-To: Kumar Kartikeya Dwivedi <memxor@gmail.com>, bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Eduard Zingerman
- <eddyz87@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, kkd@meta.com, kernel-team@meta.com,
- Tamir Duberstein <tamird@kernel.org>, Xu Kuohai <xukuohai@huaweicloud.com>
-References: <cover.1797349889.git.memxor@gmail.com>
- <e67c9314275f1e9fb259d89794d81c802714d187.1797349889.git.memxor@gmail.com>
-From: Xu Kuohai <xukuohai@huaweicloud.com>
-In-Reply-To: <e67c9314275f1e9fb259d89794d81c802714d187.1797349889.git.memxor@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net v2 0/2] veth: fix lost NAPI wakeup with threaded NAPI
+Content-Language: fr
+To: hawk@kernel.org
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, john.fastabend@gmail.com, sdf@fomichev.me,
+ bpf@vger.kernel.org, mkroemeke@cloudflare.com, matt@readmodwrite.com,
+ kernel-team@cloudflare.com, simon.schippers@tu-dortmund.de,
+ willemb@google.com, toshiaki.makita1@gmail.com,
+ Florent Carli <fcarli@gmail.com>
+References: <20261209135831.191149-1-hawk@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261209135831.191149-1-hawk@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:cCh0CgCHcZiNQSJr67ocBQ--.48035S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxXrW7KFyxAF4rZF1xXF1DJrb_yoW7Gry7pa
-	yUK3W3ArZFyry8ur1kXa4IyFyrCrsrZw1fGa48G34rCw1DtF45ZFy0k3yakr4rKryDGr10
-	v3y5Z39Iyw1UKFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvE14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
-	CE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E
-	2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJV
-	W8JwACjcxG0xvEwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka
-	0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7
-	v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF
-	1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIx
-	AIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
-	42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWI
-	evJa73UjIFyTuYvjfUonmRUUUUU
-X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
-On 12/15/2026 11:52 PM, Kumar Kartikeya Dwivedi wrote:
-> In an overwritable ring buffer (BPF_F_RB_OVERWRITE) the kernel doesn't
-> wait for the consumer and overwrites the oldest records when the ring
-> buffer is full. A record can be overwritten while it is being read, which
-> is why such ring buffers can't be consumed through callbacks.
+Hi Jesper,
+
+(+cc Florent)
+
+On 09/12/2026 14:58, hawk@kernel.org wrote:
+> From: Jesper Dangaard Brouer <hawk@kernel.org>
 > 
-> Add ring__invalidated(), which returns true if the record last returned by
-> ring__next() may have been overwritten. The caller has to copy record data
-> first, and use the copy only if ring__invalidated() returns false
-> afterwards:
-> 
->          do {
->                  while ((rec = ring__next(r))) {
->                          memcpy(copy, rec->data, rec->len);
->                          if (ring__invalidated(r))
->                                  continue;
+> On ARM64 servers (Ampere Altra Max) with threaded NAPI, veth TX queues
+> can stall permanently. The peer rq has rx_notify_masked set while its
+> NAPI is idle. Producers then skip scheduling NAPI, and nothing drains
+> the ptr_ring. With a qdisc, the TXQ stays stopped, because of commit
+> dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to
+> reduce TX drops"). Without a qdisc, veth silently drops all packets for
+> that queue.
 
-The smp_rmb() in the ringbuf_pos_valid() is needed here to order the record
-data reads before rechecking producer_pos.
+(...)
 
-The other two callers of ringbuf_pos_valid(), ringbuf_overwrite_next() and
-ring__release(), already load the record header with smp_load_acquire() before
-calling it.
+> Patch 2 has a context-only conflict with net-next commit 5c959d1a51fd
+> ("veth: wake the peer txq in the middle of the NAPI poll"), which
+> changes a comment next to the re-arm hunk. git am -3 resolves it.
 
-So the smp_rmb() is only useful here, could we move it from ringbuf_pos_valid()
-into ring__invalidated()?
+It looks like there was another conflict with a more recent commit:
+ff60ff141a3c ("veth: disable preemption between the NAPI mark and its
+wake-up"). I resolved it this way:
 
->                          handle(copy, rec->len);
->                  }
->          } while (ring__release(r) > 0);
-> 
-> ring__invalidated() returns false as long as the producer is less than a
-> ring buffer size ahead of the record. For regular ring buffers it always
-> returns false.
-> 
+================================== 8< ==================================
+diff --cc drivers/net/veth.c
+index 601019ea1e82,add764c9127d..000000000000
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@@ -308,18 -316,8 +321,15 @@@ static void __veth_xdp_flush(struct vet
+  {
+  	/* Write ptr_ring before reading rx_notify_masked */
+  	smp_mb();
+ +	/* Once napi_schedule_prep() has marked the NAPI, the other producers
+ +	 * leave the wake-up to this caller. On PREEMPT_RT the callers are
+ +	 * preemptible: with threaded NAPI, a preemption here would hold the
+ +	 * wake-up back for all of them.
+ +	 */
+ +	preempt_disable_nested();
+- 	if (!READ_ONCE(rq->rx_notify_masked) &&
+- 	    napi_schedule_prep(&rq->xdp_napi)) {
+- 		WRITE_ONCE(rq->rx_notify_masked, true);
+- 		__napi_schedule(&rq->xdp_napi);
+- 	}
++ 	if (!READ_ONCE(rq->rx_notify_masked))
++ 		veth_napi_schedule(rq);
+ +	preempt_enable_nested();
+  }
+  
+  static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
+================================== 8< ==================================
 
-[...]
+Is it correct? So keeping preempt_{dis,en}able_nested() where they have
+been added.
 
-> +/*
-> + * Overwrite mode: check that whatever was read at pos, and at later positions,
-> + * was not overwritten while we were reading it. The producer can overwrite pos
-> + * once producer_pos is at least a ring buffer size ahead of pos.
-> + */
-> +static bool ringbuf_pos_valid(const struct ring *r, unsigned long pos, unsigned long *prod_pos)
-> +{
-> +	/* pairs with smp_wmb() after the producer_pos update in the kernel */
-> +	smp_rmb();
-> +	*prod_pos = smp_load_acquire(r->producer_pos);
-> +	return *prod_pos - pos <= r->mask;
-> +}
-> +
-> +/* ring__next() for overwritable ring buffers */
-> +static const struct ring_rec *ringbuf_overwrite_next(struct ring *r)
-> +{
-> +	unsigned long pos = r->next_pos, prod_pos;
-> +	__u32 *len_ptr, len, rec_sz;
-> +
-> +	prod_pos = smp_load_acquire(r->producer_pos);
-> +	for (;;) {
-> +		if (prod_pos - pos > r->mask) {
-> +			/*
-> +			 * The producer lapped us, continue from the oldest record.
-> +			 * overwrite_pos is never ahead of a producer_pos that is
-> +			 * loaded after it.
-> +			 */
-> +			pos = smp_load_acquire(r->overwrite_pos);
-> +			prod_pos = smp_load_acquire(r->producer_pos);
-> +			continue;
-> +		}
-> +		r->next_pos = pos;
-> +		if (pos == prod_pos)
-> +			return NULL;
-> +
-> +		len_ptr = r->data + (pos & r->mask);
-> +		len = smp_load_acquire(len_ptr);
 
-The smp_load_acquire() here already orders the header load before the
-subsequent load of producer_pos in ringbuf_pos_valid().
+(and the following one was auto-resolved)
 
-> +		/* if the producer lapped us, this is not a record header */
-> +		if (!ringbuf_pos_valid(r, pos, &prod_pos))
-> +			continue;
-> +		/* record is not committed yet */
-> +		if (len & BPF_RINGBUF_BUSY_BIT)
-> +			return NULL;
-> +
-> +		rec_sz = roundup_len(len);
-> +		/*
-> +		 * A record never ends after prod_pos. If this one does, the producer
-> +		 * lapped us by 4 GiB on 32-bit and this is not a record header.
-> +		 */
-> +		if (unlikely(rec_sz > prod_pos - pos)) {
-> +			pos = smp_load_acquire(r->overwrite_pos);
-> +			prod_pos = smp_load_acquire(r->producer_pos);
-> +			continue;
-> +		}
-> +
-> +		r->next_pos = pos + rec_sz;
-> +		if (len & BPF_RINGBUF_DISCARD_BIT) {
-> +			pos = r->next_pos;
-> +			continue;
-> +		}
-> +		r->rec.data = (void *)len_ptr + BPF_RINGBUF_HDR_SZ;
-> +		r->rec.pos = pos;
-> +		r->rec.len = len;
-> +		return &r->rec;
-> +	}
-> +}
-> +
->   const struct ring_rec *ring__next(struct ring *r)
->   {
->   	unsigned long pos, prod_pos;
-> @@ -554,6 +622,9 @@ const struct ring_rec *ring__next(struct ring *r)
->   	if (err)
->   		return libbpf_err_ptr(err);
->   
-> +	if (unlikely(r->overwrite))
-> +		return ringbuf_overwrite_next(r);
-> +
->   	pos = r->next_pos;
->   	prod_pos = r->prod_pos;
->   	for (;;) {
-> @@ -582,9 +653,20 @@ const struct ring_rec *ring__next(struct ring *r)
->   	}
->   }
->   
-> +bool ring__invalidated(const struct ring *r)
-> +{
-> +	unsigned long prod_pos;
-> +
-> +	/* rec.data is NULL until ring__next() returns a record */
-> +	if (!r->overwrite || !r->rec.data)
-> +		return false;
-> +
-> +	return !ringbuf_pos_valid(r, r->rec.pos, &prod_pos);
-> +}
-> +
->   int ring__release(struct ring *r)
->   {
-> -	unsigned long pos = r->next_pos;
-> +	unsigned long pos = r->next_pos, prod_pos;
->   	__u32 len;
->   	int err;
->   
-> @@ -605,8 +687,14 @@ int ring__release(struct ring *r)
->   	if (pos == r->prod_pos)
->   		return 0;
->   	len = smp_load_acquire((__u32 *)(r->data + (pos & r->mask)));
+================================== 8< ==================================
+@@@ -1038,21 -1009,13 +1048,17 @@@ static int veth_poll(struct napi_struc
+  	if (done < budget && napi_complete_done(napi, done)) {
+  		/* Write rx_notify_masked before reading ptr_ring */
+  		smp_store_mb(rq->rx_notify_masked, false);
+- 		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
+- 			if (napi_schedule_prep(&rq->xdp_napi)) {
+- 				WRITE_ONCE(rq->rx_notify_masked, true);
+- 				__napi_schedule(&rq->xdp_napi);
+- 			}
+- 		}
++ 		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
++ 			veth_napi_schedule(rq);
+  	}
+  
+ -	/* Release backpressure per NAPI poll */
+ +	/* Release backpressure before NAPI may go idle, and after every poll
+ +	 * that veth_xdp_rcv() cannot wake in the middle of
+ +	 */
+  	smp_rmb(); /* Paired with netif_tx_stop_queue set_bit */
+ -	if (peer_txq && netif_tx_queue_stopped(peer_txq)) {
+ +	if (peer_txq && netif_tx_queue_stopped(peer_txq) &&
+ +	    (budget <= PTR_RING_BATCH || done < budget ||
+ +	     __ptr_ring_empty(&rq->xdp_ring))) {
+  		txq_trans_cond_update(peer_txq);
+  		netif_tx_wake_queue(peer_txq);
+  	}
+================================== 8< ==================================
 
-same here
-
-> -	/* we get a wakeup when a busy record is committed */
-> -	return !(len & BPF_RINGBUF_BUSY_BIT);
-> +	if (!(len & BPF_RINGBUF_BUSY_BIT))
-> +		return 1;
-> +	/*
-> +	 * A busy record wakes us up when it is committed, so return 0. In
-> +	 * overwrite mode return 1 if the producer lapped us, as len was not
-> +	 * read from a record header then.
-> +	 */
-> +	return r->overwrite && !ringbuf_pos_valid(r, pos, &prod_pos);
->   }
->   
->   void ring__rewind(struct ring *r)
+Cheers,
+Matt
 
