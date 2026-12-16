@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797392178;
-	b=Q1qdUEbR1PJbJo0DuNX65IS0y8mmFbXf8b52sEpoSqEfd+6cYA+zjZ1tScpZ9ZGUi7pS
-	 /TSYOxpwKHYyyeP5Vzlv5mJmZwX0PsYFh92dVIqM5NwYlgtn6kEdNSaV8q4U4xq8hC4Bc
-	 peIwN3hojSTyMjsFJnI49A2/tbUU8xWOfSwZOkpKMI8ZvSK8tSPLC571K+A6z2p4XqyYS
-	 +nISeBdc0pBpZm4dfqLoleOMSXA+1Wkc7Spb3I6lid2i6hr5gkfxATZNg+ZIuxCpZ5KeI
-	 /FVjyGpYv7q+jUBXQIctCE6NGXYCQtEx/quCDhvSl7PNv/ODST4UfMK+lBGxWsLFIdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392178;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Iy3BXzjgpaSnx8yFEBjQJHa3fZaCHy2C+u9EM2y/kCw=;
-	b=gGDMU6JOX6yt2E9KS4+zP840cvIuliBlO6kx8Ywl5Wgno6/femungTwPlHwSj0foXttX
-	 8wKyG3IokC5YUwNIyarUXQblTXlcAl7j+ZwFgSvPNEQAJAJkYu1Hl6Z2MPnoNujjTqvlS
-	 q6NtZNyI6z8QrOa0rDkXdbjC7LbYdS5o3FjE2FI2xqGK8ebYTgplzNQBdBHc2bCm4rlVl
-	 VyVxDww5mQzmKthk7qby5Tccivwwfz/dwurWI4vFNBLeF8NAFilxXiGRkLQ7gvN8UXZIG
-	 yoBSnFRMVmCnTVWa4A/kPCffyzuYE8hP2gRgXuZf98v8vNTuUBGgWRF+K3grhmbjNCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWw6x+S2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C84606A31D;
-	Wed, 16 Dec 2026 03:36:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWw6x+S2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797392177;
-	b=wOJs6TeBzA0mLfBEWL1LCgOTy/eLsj+cS1HjHcpDMPURnKHlJ/08jMrOYd3Iv02CVa+b
-	 N1jWoNgFxv4OK//rDA4/jKlXEz/mmHjUvVrK8za0EgDd78aPazE7on7krX4hhg9wALOzp
-	 DP1+ItzIKJJysZ1K4jyGY3JduuU9sstkebVw3KPnFqDWbxrlfFZTqVtj7aXfYa8EWcMTM
-	 971E5CL4mT/+S/Q3KwmOkARXm2kiLxqfVQzykGIpK+XO15zqRmRjTj0c25VmTHJnFY7w0
-	 nf+LfSLfKh2IeR0mIvlDmbUdLmGsTpCRh4IVoI2IiuPo1TWJnP4Kun4C19pO3fR/jDQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797392177;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Iy3BXzjgpaSnx8yFEBjQJHa3fZaCHy2C+u9EM2y/kCw=;
-	b=anUKPWYrJwP6cK8olhSP+yXEDBDrL/bmzO4hVDlTm3VuZmG62mTQW+DAYso7s5A80/It
-	 qbyXyv21NFRWPvAuMTZ2q/tOKEXZscTPHLlc/K3NwTg23D3gWlx2GPH+Dxq/czITqIUym
-	 Y9gRav9mpftZKETnRIb+ELJkT3mXH8B5tR+AKOItNcx1NSKCrBjG270MblED3yPebGqMk
-	 kE0ur2qfF/6bclaYxlOEwwZ4OOH9lX2G5w4aSFV1FKiN8lMsmDT4O0uohQ0Pm+GKUUAbj
-	 PQl8aIlid5MIW0armqdRY73g4X+qE7rkQFqgwxdcvEDocEys5FR4VZneHo5+LVEsxXQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797392193;
+	b=cLKrN0/PfIJRGo8DIz4VHoGKc48DkNSUvEf8TfTVwdDpm9IvfKZ6K1YdP+2mIImTo5xj
+	 +iVlH6Uwm9rzooLf3e/erKXI/to3V9lNKzCICX1Tj2sznfHlWOu11oGwVL4aeZwL7f4kr
+	 gi898z6MyFUBt+9Lvb8eAMWV9RkF+KTymonNhnnw1VCGtMQu/J7V5T/GnGcxbOI0wAWIW
+	 UvR+F2UcVWGhCpuS5tzvJ3QdJOpnFn9AdXl5b/ehGxQ0PcSQuiDaHXNbnZY5/y96vtdNg
+	 b5kpVUGZWWmB47fXqASUvHbY9E8m+lFPK7jDKJeZL0WZ9dk33i9sdAIWCyWRXEG8vuw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392193;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=n/cT75nMrNuoyWT2KyEbWMzsfUSZRzFeaRqs7NeDDxg=;
+	b=b/JuSejorttTrikopxIWQ68LY5Uo7DhYPEXBRQRDVRvZQfwT1hBWFUTFq+sMKi6NfheF
+	 FHQrHZbCR8ewG4rcfpVBPx1A81uRJbwspoFq5j7US40wIzQ8BpZWjZz/oKlCmXSPihxU2
+	 +F7dGDoEvsQpgZjILCVKKl8MxwerUg8rAX+/ArdPUANisqblca6bczJhQdwvppfpUt8IP
+	 aZUSjIfVnBukCBTrU6mBySoRaucKBYeQo9rbUi2lfmzwEzdbGqWd6CMxcMdwDSnouXMzG
+	 2Z4mbXL1VnXIBcBujUnh//mFcWZrFNdBaz6GskKW40NR+dkh+iZlua3ZLcJuQ6NL+gg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=taI+nvor;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D9D001F00936;
-	Wed, 16 Dec 2026 03:36:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797392177;
-	bh=Iy3BXzjgpaSnx8yFEBjQJHa3fZaCHy2C+u9EM2y/kCw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UWw6x+S2cOrorJW6Li6uCvQQtbdd/jof6bxj65EU3TTOH105H+/kNTPfPl6W1HB8G
-	 3czBWqJDHDdfCL1qdOZJxI8rqFxQzAmgnYBnHwZB1UHfs65R5NyF01PvfhHY/WGKKy
-	 Nux+s7fIivmaauB/q4DwXXIjGyRZmGTQOoK9eexe2EdMk0+3O8WYhoheGDKVx+7mVJ
-	 fjbooV0C7DZ4bPDFwXMSBnwS7FsLtaJgWjCdyuthd7V9KKZb/BksUZkps3e7um799e
-	 R6/SgTJEJLhyya0FAllTWME8TLJR5Zr4xAIM2Sx9jlaZ7cWr2IrETV8luKndmHFR7U
-	 yQ99W0sKy6MMw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3EC7A544A4;
-	Wed, 16 Dec 2026 03:36:16 +0000 (UTC)
-From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 11:35:51 +0800
-Subject: [PATCH v2] io_uring/bpf-ops: serialize bpf_io_unreg() with ring
- teardown
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4082C606A324;
+	Wed, 16 Dec 2026 03:36:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4082C606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=taI+nvor
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=n/cT75nMrNuoyWT2KyEbWMzsfUSZRzFeaRqs7NeDDxg=;
+	b=taI+nvorijkMNRuS4oicZ5y6eqEbGMMeRT2Eh110kpPW1vbH29e4Ku7EabcmauYsNvlAv/g0b
+	jcWOBj3Lw8lmnwdS4zJCY7Plf16dfZzVPN2hPoaKg9TzVmfZ+mAi4nSLhB10C6KIwkEU/qrX31q
+	nOX8fFhAFbSDUezfXs7PM8E=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jq00P6wrTz1cyPF;
+	Wed, 16 Dec 2026 11:34:45 +0800 (CST)
+Received: from kwepemk300018.china.huawei.com (unknown [7.202.194.246])
+	by mail.maildlp.com (Postfix) with ESMTPS id 9192E40561;
+	Wed, 16 Dec 2026 11:36:24 +0800 (CST)
+Received: from [10.82.5.125] (10.82.5.125) by kwepemk300018.china.huawei.com
+ (7.202.194.246) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
+ 2026 11:36:23 +0800
+Message-ID: <c6a14184-2e3a-4e83-81aa-04f97ae376f2@huawei.com>
+Date: Wed, 16 Dec 2026 11:36:22 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,232 +62,408 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-patch-fix-vfs2-iouring-bpf-ops-unreg-v2-1-13ef7153bbec@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOQQ6DIBREr2JY9zeCLZqueo/GBeIHf1OFgJI2x
- rsX7Qm6fMnMm1lZxEAY2a1YWcBEkdyUQZwKpgc1WQTqMzNRCskFF+DVrAcw9IZkogByS6DJQuc
- NOB9hmQJakKjklWuBVVOzrPIBc+OYebQ/jkv3RD3v7j0xUJxd+Bw/Et9zf04mDhz6utK8keYiu
- /JuR0Wvs3Yja7dt+wLUI/zF6gAAAA==
-X-Change-ID: 20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-6ea651c2e387
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797392175; l=8790;
- i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=leCAjx6ATjmNnR+u7IrroSoW0rJiwkuUCbmxuMKNOlk=;
- b=JKjbKewqBXTrv7TmggA1c9XSlwym+c8wuvG4WtpSS4pexRJbH2xqbdYmoAEcMHXwwlp26EMaG
- 6e4AfNbdFMzD3Ms1E2vjUqFlWapVM0YMScPiSHPEJRaQbCR1aINwDN8
-X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
- pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
-X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
- auth_id=1729
-X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
-Reply-To: pavee.zheng@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 8/8] selftests/lsm: add lockdown securityfs test
+To: Cai Xinchen <caixinchen1@huawei.com>,
+	<nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
+	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
+	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <maguicai@kylinos.cn>
+CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
+	<lujialin4@huawei.com>
+References: <20261207114433.2340643-1-caixinchen1@huawei.com>
+ <20261207114433.2340643-9-caixinchen1@huawei.com>
+From: Xiu Jianfeng <xiujianfeng@huawei.com>
+In-Reply-To: <20261207114433.2340643-9-caixinchen1@huawei.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk300018.china.huawei.com (7.202.194.246)
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+On 12/7/2026 7:44 PM, Cai Xinchen wrote:
+> Add a kselftest for the lockdown securityfs interface.  The fixture
+> checks the exact status format documented in
+> Documentation/ABI/testing/securityfs-lockdown and derives the active
+> level from it.  The tests reject unknown levels, verify that an already
+> locked down kernel neither accepts the current level nor a lower one,
+> and check that the level can be upgraded.  The fixture skips when
+> lockdown is not enabled or the status cannot be read, when not run as
+> root, or when the file cannot be opened for writing.
+> 
+> The upgrade test irreversibly raises the lockdown level, so it only runs
+> when LOCKDOWN_TEST_UPGRADE=1 is set; the other tests run by default.
+> Run "make -C tools/testing/selftests/lsm run_lockdown_test" to run all
+> of them, preferably on a disposable test system.  The upgrade test runs
+> before the tests that expect an already locked down kernel, so they do
+> not run at the none level.
+> 
+> Enable CONFIG_SECURITY_LOCKDOWN_LSM and its EARLY variant in the
+> selftest config fragment, so that the lockdown LSM is ordered in even
+> when another fragment pins CONFIG_LSM without it, and the test has
+> something to exercise.  Note that the LSM selects MODULE_SIG when
+> modules are enabled, and MODULE_SIG_ALL then defaults to signing all
+> modules, so merging the fragment adds the module signing build
+> dependencies.
+> 
+> Use the shared file read helper from common.c instead of duplicating
+> it, and share the read, root and writability checks between the tests
+> through a fixture setup.
 
-On !PREEMPT_RT, bpf_io_unreg() can race with io_ring_ctx_free() and hit
-a use-after-free on ctx->uring_lock during mutex_unlock().
+The whole commit message looks a bit too verbose to me, Would you be
+okay with trimming it down?
 
-A mutex must remain allocated until mutex_unlock() returns.
-bpf_io_unreg() holds no reference on the ring and relies on
-io_unregister_bpf_ops() to serialize against teardown, unlocking
-ctx->uring_lock while still holding io_bpf_ctrl_mutex. However,
-io_unregister_bpf_ops() first takes ctx->uring_lock without
-io_bpf_ctrl_mutex and returns early when ctx->bpf_ops is NULL. If
-io_unregister_bpf_ops() contends on ctx->uring_lock while bpf_io_unreg()
-holds it, it can acquire the lock as soon as __mutex_unlock_slowpath()
-clears lock->owner, observe the cleared ctx->bpf_ops, skip
-io_bpf_ctrl_mutex, and free ctx before __mutex_unlock_slowpath()
-acquires lock->wait_lock:
+> 
+> Reported-by: Guicai Ma <maguicai@kylinos.cn>
+> Closes: https://lore.kernel.org/r/20261127021029.2562038-1-maguicai@kylinos.cn/
 
-    bpf_io_unreg()                    io_ring_ctx_free()
-    ==============                    ==================
-    mutex_lock(io_bpf_ctrl_mutex)
-    mutex_lock(ctx->uring_lock)
-    io_eject_bpf(ctx)
-                                      io_unregister_bpf_ops(ctx)
-                                        mutex_lock(ctx->uring_lock)
-                                          lock wait_lock
-                                          set MUTEX_FLAG_WAITERS
-    mutex_unlock(ctx->uring_lock)
-      clear owner
-                                          __mutex_trylock() succeeds
-                                          unlock wait_lock
-                                        ctx->bpf_ops is NULL -> return
-                                      ...
-                                      kfree(ctx)
-      lock wait_lock  <-- UAF
+Please don't use Reported-by/Closes for issues that came up during
+review of an earlier version of this series. As I understand it, those
+two tags are meant for reports of bugs in existing upstream code.
 
-Since commit a905ff43362e ("io_uring: free the ring from an RCU work"),
-the RCU grace period runs before io_ring_ctx_free() and the final free
-is a plain kfree(ctx), matching the original layout when
-io_unregister_bpf_ops() was introduced.
+> Suggested-by: Guicai Ma <maguicai@kylinos.cn>
+> Suggested-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
+> ---
+>   tools/testing/selftests/lsm/Makefile        |   8 +-
+>   tools/testing/selftests/lsm/common.c        |  45 ++++-
+>   tools/testing/selftests/lsm/common.h        |   2 +
+>   tools/testing/selftests/lsm/config          |   2 +
+>   tools/testing/selftests/lsm/lockdown_test.c | 202 ++++++++++++++++++++
+>   5 files changed, 249 insertions(+), 10 deletions(-)
+>   create mode 100644 tools/testing/selftests/lsm/lockdown_test.c
+> 
+> diff --git a/tools/testing/selftests/lsm/Makefile b/tools/testing/selftests/lsm/Makefile
+> index 3f80c0bc093d..e8b3e2966e5f 100644
+> --- a/tools/testing/selftests/lsm/Makefile
+> +++ b/tools/testing/selftests/lsm/Makefile
+> @@ -6,12 +6,18 @@ CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
+>   LOCAL_HDRS += common.h
+>   
+>   TEST_GEN_PROGS := lsm_get_self_attr_test lsm_list_modules_test \
+> -		  lsm_set_self_attr_test
+> +		  lsm_set_self_attr_test lockdown_test
+>   
+>   include ../lib.mk
+>   
+>   $(OUTPUT)/lsm_get_self_attr_test: lsm_get_self_attr_test.c common.c
+>   $(OUTPUT)/lsm_set_self_attr_test: lsm_set_self_attr_test.c common.c
+>   $(OUTPUT)/lsm_list_modules_test: lsm_list_modules_test.c common.c
+> +$(OUTPUT)/lockdown_test: lockdown_test.c common.c
+> +
+> +# The upgrade test changes the machine's lockdown level, so only run it
+> +# when explicitly requested.
+> +run_lockdown_test: all
+> +	export LOCKDOWN_TEST_UPGRADE=1; $(call RUN_TESTS, $(OUTPUT)/lockdown_test)
+>   
+>   EXTRA_CLEAN = $(OUTPUT)/common.o
+> diff --git a/tools/testing/selftests/lsm/common.c b/tools/testing/selftests/lsm/common.c
+> index 927dce4f04cb..a94df4afd188 100644
+> --- a/tools/testing/selftests/lsm/common.c
+> +++ b/tools/testing/selftests/lsm/common.c
+> @@ -7,6 +7,7 @@
+>   
+>   #define _GNU_SOURCE
+>   #include <linux/lsm.h>
+> +#include <errno.h>
+>   #include <fcntl.h>
+>   #include <string.h>
+>   #include <stdio.h>
+> @@ -50,23 +51,49 @@ int read_proc_attr(const char *attr, char *value, size_t size)
+>   	return 0;
+>   }
+>   
+> -int read_sysfs_lsms(char *lsms, size_t size)
+> +int read_file(const char *path, char *buf, size_t size)
+>   {
+> -	FILE *fp;
+> -	size_t red;
+> +	ssize_t len;
+> +	int fd;
+> +
+> +	if (!size) {
+> +		errno = EINVAL;
+> +		return -1;
+> +	}
+> +
+> +	fd = open(path, O_RDONLY);
+> +	if (fd < 0)
+> +		return -1;
+>   
+> -	fp = fopen("/sys/kernel/security/lsm", "r");
+> -	if (fp == NULL)
+> +	len = read(fd, buf, size);
+> +	if (len < 0) {
+> +		int err = errno;
 
-Narrow the ctx->uring_lock critical section in io_eject_bpf() to only
-clearing ctx->loop_step, remove the ctx->uring_lock guards from
-bpf_io_unreg() and io_unregister_bpf_ops(), and clear ctx->bpf_ops last
-with smp_store_release() after mutex_unlock(&ctx->uring_lock) has
-returned. In io_unregister_bpf_ops(), check ctx->bpf_ops locklessly
-with smp_load_acquire() before taking io_bpf_ctrl_mutex. Because
-bpf_io_reg() holds a file reference across io_install_bpf() (which
-publishes ctx->bpf_ops via WRITE_ONCE()), io_unregister_bpf_ops() cannot
-race with registration. When the fast path observes NULL, the
-release-acquire pair orders the completed mutex_unlock(&ctx->uring_lock)
-in io_eject_bpf() before subsequent ring teardown and kfree(ctx), and
-bpf_io_unreg() makes no further accesses to ctx; otherwise,
-io_unregister_bpf_ops() serializes through io_bpf_ctrl_mutex.
+Since this test requires the kernel to have CONFIG_SECURITY_LOCKDOWN_LSM
+and CONFIG_SECURITY_LOCKDOWN_LSM_EARLY enabled, and your earlier patch
+also selects SECURITYFS, /sys/kernel/security/lockdown is guaranteed to
+exist. So the test doesn't need to handle the ENOENT case, and this
+function no longer needs to handle errno either. Does that make sense?
 
-Fixes: 98f37634b12b ("io_uring/bpf-ops: implement bpf ops registration")
-Cc: stable@vger.kernel.org
-Suggested-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
-This issue was investigated and the patch drafted with the assistance of
-an AI coding assistant, and the change has been reviewed and verified by
-the submitter.
+> +
+> +		close(fd);
+> +		errno = err;
+>   		return -1;
+> -	red = fread(lsms, 1, size, fp);
+> -	fclose(fp);
+> +	}
+> +
+> +	close(fd);
+>   
+> -	if (red <= 0 || red == size)
+> +	/*
+> +	 * An empty file is not a valid status string, and a completely
+> +	 * filled buffer means the string did not fit: no room is left
+> +	 * for the terminating NUL.  Fail in both cases, like the
+> +	 * previous read_sysfs_lsms() implementation did.
+> +	 */
 
-Testing:
-- Built arm64 out-of-tree W=1 checks: io_uring/bpf-ops.o and
-  io_uring/io_uring.o under CONFIG_IO_URING_BPF_OPS=y, and
-  io_uring/io_uring.o under CONFIG_IO_URING_BPF_OPS=n (0 warnings).
-- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_DEBUG_MUTEXES=y,
-  CONFIG_IO_URING_BPF_OPS=y, and CONFIG_PREEMPT_RT disabled, booted
-  under QEMU (4 vCPUs, TCG):
-  - Functional checks: 64 non-BPF rings, link-based and map-based BPF
-    ops attach, io_uring_enter() executing loop_step, error checks
-    (-EOPNOTSUPP/-EBUSY), detach, re-attach on the same ring, and
-    ring-first teardown all passed.
-  - Concurrent race stress (bpf_io_unreg() vs io_ring_ctx_free()):
-    4x500 link-based and 4x250 map-based iterations across a 0-120ms
-    teardown sweep (default RCU), plus 4x500 link-based and 4x200
-    map-based iterations under both default RCU (0-12ms) and
-    rcupdate.rcu_expedited=1 (0-8ms), all passed with zero KASAN or
-    lockdep warnings (tainted=0).
-- Delay-widened race contrast (temporary debug delays in
-  kernel/locking/mutex.c on a separate copy):
-  - Unpatched (b24e8943f901): reproduced BUG: KASAN: slab-use-after-free
-    in _raw_spin_lock_irqsave() <- __mutex_unlock_slowpath() <-
-    mutex_unlock() <- bpf_io_unreg() after io_ring_ctx_free_work()
-    freed ctx.
-  - Patched v2: functional checks plus 4x150 link-based and 4x150
-    map-based race iterations (0-120ms sweep) passed with zero KASAN or
-    lockdep warnings (tainted=0).
-- Built separate arm64 kernel with CONFIG_KCSAN=y (default non-strict
-  mode, boot selftest 3/3 passed), CONFIG_PROVE_LOCKING=y,
-  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_IO_URING_BPF_OPS=y, and
-  CONFIG_PREEMPT_RT disabled, booted under QEMU (4 vCPUs, TCG):
-  functional checks plus 4x250 link-based and 4x250 map-based race
-  iterations (0-120ms sweep) passed with zero KCSAN data-race or
-  lockdep reports (tainted=0).
-- Scope note: build and runtime testing were performed on arm64 QEMU
-  only; x86_64 build/runtime, CONFIG_PREEMPT_RT=y, CONFIG_KCSAN_STRICT=y,
-  the liburing test suite, and kernel BPF selftests were not run.
----
-Changes in v2:
-- Drop the extra bpf_ops_used field from struct io_ring_ctx and keep the
-  fix contained in io_uring/bpf-ops.c, as suggested by Jens Axboe.
-- Narrow ctx->uring_lock in io_eject_bpf() to clearing ctx->loop_step,
-  drop ctx->uring_lock from bpf_io_unreg() and io_unregister_bpf_ops(),
-  and add lockdep_assert_held(&io_bpf_ctrl_mutex) in io_eject_bpf().
-- Publish ctx->bpf_ops with WRITE_ONCE() in io_install_bpf() and pair
-  smp_store_release(&ctx->bpf_ops, NULL) in io_eject_bpf() with a
-  lockless smp_load_acquire(&ctx->bpf_ops) check in
-  io_unregister_bpf_ops().
-- Link to v1: https://lore.kernel.org/all/20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-v1-1-d73c186f46b0@gmail.com/
----
- io_uring/bpf-ops.c | 36 ++++++++++++++++++++++--------------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+This comment mostly restates the code, and the historical note about the
+previous implementation doesn't add value for readers, could you
+drop the entire comment?
 
-diff --git a/io_uring/bpf-ops.c b/io_uring/bpf-ops.c
-index 419a515a3a0d..dc20c7b45e66 100644
---- a/io_uring/bpf-ops.c
-+++ b/io_uring/bpf-ops.c
-@@ -197,7 +197,7 @@ static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_ops *ops,
- 
- 	ops->priv = ctx;
- 	ops->link = link;
--	ctx->bpf_ops = ops;
-+	WRITE_ONCE(ctx->bpf_ops, ops);
- 	ctx->loop_step = ops->loop_step;
- 	return 0;
- }
-@@ -227,15 +227,25 @@ static void io_eject_bpf(struct io_ring_ctx *ctx)
- {
- 	struct io_uring_bpf_ops *ops = ctx->bpf_ops;
- 
-+	lockdep_assert_held(&io_bpf_ctrl_mutex);
-+
- 	if (WARN_ON_ONCE(!ops))
- 		return;
- 	if (WARN_ON_ONCE(ops->priv != ctx))
- 		return;
- 
-+	scoped_guard(mutex, &ctx->uring_lock)
-+		ctx->loop_step = NULL;
-+
- 	ops->priv = NULL;
- 	ops->link = NULL;
--	ctx->bpf_ops = NULL;
--	ctx->loop_step = NULL;
-+	/*
-+	 * Pairs with smp_load_acquire() in io_unregister_bpf_ops() so that once
-+	 * ring teardown observes NULL without taking io_bpf_ctrl_mutex, the
-+	 * mutex_unlock(&ctx->uring_lock) above has completed and no further
-+	 * accesses to ctx remain.
-+	 */
-+	smp_store_release(&ctx->bpf_ops, NULL);
- }
- 
- static void bpf_io_unreg(void *kdata, struct bpf_link *link)
-@@ -248,7 +258,6 @@ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
- 		return;
- 	ctx = ops->priv;
- 	if (ctx) {
--		guard(mutex)(&ctx->uring_lock);
- 		if (WARN_ON_ONCE(ctx->bpf_ops != ops))
- 			return;
- 
-@@ -256,20 +265,19 @@ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
- 	}
- }
- 
-+/*
-+ * ->bpf_ops is write-protected by io_bpf_ctrl_mutex. Check it locklessly first
-+ * to avoid taking the global mutex when no bpf ops are attached; observing NULL
-+ * orders the completed mutex_unlock(&ctx->uring_lock) in io_eject_bpf() before
-+ * subsequent ring teardown and kfree(ctx).
-+ */
- void io_unregister_bpf_ops(struct io_ring_ctx *ctx)
- {
--	/*
--	 * ->bpf_ops is write protected by io_bpf_ctrl_mutex and uring_lock,
--	 * and read protected by either. Try to avoid taking the global lock
--	 * for rings that never had any bpf installed.
--	 */
--	scoped_guard(mutex, &ctx->uring_lock) {
--		if (!ctx->bpf_ops)
--			return;
--	}
-+	/* Pairs with smp_store_release() in io_eject_bpf() */
-+	if (!smp_load_acquire(&ctx->bpf_ops))
-+		return;
- 
- 	guard(mutex)(&io_bpf_ctrl_mutex);
--	guard(mutex)(&ctx->uring_lock);
- 	if (ctx->bpf_ops)
- 		io_eject_bpf(ctx);
- }
-
----
-base-commit: b24e8943f90105a06677ab3c187ee8f93a4f2183
-change-id: 20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-6ea651c2e387
-
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
-
+> +	if (!len || len == (ssize_t)size)
+>   		return -1;
+> -	lsms[red] = '\0';
+> +
+> +	buf[len] = '\0';
+>   	return 0;
+>   }
+>   
+> +int read_sysfs_lsms(char *lsms, size_t size)
+> +{
+> +	return read_file("/sys/kernel/security/lsm", lsms, size);
+> +}
+> +
+>   int attr_lsm_count(void)
+>   {
+>   	char *names = calloc(sysconf(_SC_PAGESIZE), 1);
+> diff --git a/tools/testing/selftests/lsm/common.h b/tools/testing/selftests/lsm/common.h
+> index 06d12110d241..2f824de2d1ad 100644
+> --- a/tools/testing/selftests/lsm/common.h
+> +++ b/tools/testing/selftests/lsm/common.h
+> @@ -31,3 +31,5 @@ static inline int lsm_list_modules(__u64 *ids, __u32 *size, __u32 flags)
+>   extern int read_proc_attr(const char *attr, char *value, size_t size);
+>   extern int read_sysfs_lsms(char *lsms, size_t size);
+>   int attr_lsm_count(void);
+> +
+> +extern int read_file(const char *path, char *buf, size_t size);
+> diff --git a/tools/testing/selftests/lsm/config b/tools/testing/selftests/lsm/config
+> index 1c0c4c020f9c..b895f64f301f 100644
+> --- a/tools/testing/selftests/lsm/config
+> +++ b/tools/testing/selftests/lsm/config
+> @@ -1,3 +1,5 @@
+>   CONFIG_SYSFS=y
+>   CONFIG_SECURITY=y
+>   CONFIG_SECURITYFS=y
+> +CONFIG_SECURITY_LOCKDOWN_LSM=y
+> +CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y
+> diff --git a/tools/testing/selftests/lsm/lockdown_test.c b/tools/testing/selftests/lsm/lockdown_test.c
+> new file mode 100644
+> index 000000000000..885c5fa5091b
+> --- /dev/null
+> +++ b/tools/testing/selftests/lsm/lockdown_test.c
+> @@ -0,0 +1,202 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Linux Security Module infrastructure tests
+> + * Tests for the lockdown securityfs interface
+> + */
+> +
+> +#define _GNU_SOURCE
+> +#include <linux/lsm.h>
+> +#include <errno.h>
+> +#include <fcntl.h>
+> +#include <stdio.h>
+> +#include <stdlib.h>
+> +#include <string.h>
+> +#include <unistd.h>
+> +#include <sys/syscall.h>
+> +#include <sys/types.h>
+> +#include "kselftest_harness.h"
+> +#include "common.h"
+> +
+> +#define LOCKDOWN_PATH "/sys/kernel/security/lockdown"
+> +
+> +enum lockdown_level {
+> +	LOCKDOWN_NONE,
+> +	LOCKDOWN_INTEGRITY,
+> +	LOCKDOWN_CONFIDENTIALITY,
+> +};
+> +
+> +/* The level labels, in ascending order, as written to the status file. */
+> +static const char *const lockdown_level_names[] = {
+> +	[LOCKDOWN_NONE] = "none",
+> +	[LOCKDOWN_INTEGRITY] = "integrity",
+> +	[LOCKDOWN_CONFIDENTIALITY] = "confidentiality",
+> +};
+> +
+> +/*
+> + * The exact status string for each active level, as documented in
+> + * Documentation/ABI/testing/securityfs-lockdown.
+> + */
+> +static const char *const lockdown_active_states[] = {
+> +	[LOCKDOWN_NONE] = "[none] integrity confidentiality\n",
+> +	[LOCKDOWN_INTEGRITY] = "none [integrity] confidentiality\n",
+> +	[LOCKDOWN_CONFIDENTIALITY] = "none integrity [confidentiality]\n",
+> +};
+> +
+> +static int write_status(const char *value)
+> +{
+> +	ssize_t len;
+> +	int fd, err;
+> +
+> +	fd = open(LOCKDOWN_PATH, O_WRONLY);
+> +	if (fd < 0)
+> +		return -1;
+> +
+> +	len = write(fd, value, strlen(value));
+> +	err = errno;> +	close(fd);
+> +	if (len < 0) {
+> +		errno = err;
+> +		return -1;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int status_writable(void)
+> +{
+> +	int fd;
+> +
+> +	fd = open(LOCKDOWN_PATH, O_WRONLY);
+> +	if (fd < 0)
+> +		return -1;
+> +
+> +	close(fd);
+> +	return 0;
+> +}
+> +
+> +static int get_active_level(const char *status)
+> +{
+> +	int level;
+> +
+> +	for (level = LOCKDOWN_NONE; level <= LOCKDOWN_CONFIDENTIALITY; level++) {
+> +		if (!strcmp(status, lockdown_active_states[level]))
+> +			return level;
+> +	}
+> +
+> +	return -1;
+> +}
+> +
+> +static int read_lockdown_status(char *buf, size_t size)
+> +{
+> +	errno = 0;
+> +	if (!read_file(LOCKDOWN_PATH, buf, size))
+> +		return 0;
+> +
+> +	return errno == ENOENT ? 1 : -1;
+> +}
+> +
+> +FIXTURE(lockdown)
+> +{
+> +	char status[128];
+> +	int level;
+> +};
+> +
+> +FIXTURE_SETUP(lockdown)
+> +{
+> +	int ret;
+> +
+> +	ret = read_lockdown_status(self->status, sizeof(self->status));
+> +	if (ret) {
+> +		if (ret > 0)
+> +			SKIP(return, "%s is not present", LOCKDOWN_PATH);
+> +		if (errno)
+> +			SKIP(return, "cannot read %s: %s", LOCKDOWN_PATH, strerror(errno));
+> +		SKIP(return, "cannot read %s", LOCKDOWN_PATH);
+> +	}
+> +
+> +	/*
+> +	 * This also checks the exact status format: get_active_level()
+> +	 * only recognizes the strings documented in the ABI file.
+> +	 */
+> +	self->level = get_active_level(self->status);
+> +	if (self->level < 0) {
+> +		TH_LOG("unexpected %s content: %s", LOCKDOWN_PATH, self->status);
+> +		ASSERT_GE(self->level, 0);
+> +	}
+> +
+> +	if (geteuid() != 0)
+> +		SKIP(return, "requires root");
+> +	if (status_writable())
+> +		SKIP(return, "cannot open %s for writing: %s",
+> +		     LOCKDOWN_PATH, strerror(errno));
+> +}
+> +
+> +FIXTURE_TEARDOWN(lockdown)
+> +{
+> +}
+> +
+> +TEST_F(lockdown, invalid_write)
+> +{
+> +	char after[128];
+> +
+> +	errno = 0;
+> +	ASSERT_EQ(-1, write_status("invalid-level"));
+> +	ASSERT_EQ(EINVAL, errno);
+> +
+> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
+> +	ASSERT_STREQ(self->status, after);
+> +}
+> +
+> +/*
+> + * This test raises the lockdown level and cannot undo it, so it only
+> + * runs when LOCKDOWN_TEST_UPGRADE=1 is set, and it runs before the
+> + * tests that expect an already locked down kernel.
+> + */
+> +TEST_F(lockdown, upgrade)
+> +{
+> +	const char *upgrade;
+> +	int next;
+> +	char after[128];
+> +
+> +	upgrade = getenv("LOCKDOWN_TEST_UPGRADE");
+> +	if (!upgrade || strcmp(upgrade, "1"))
+> +		SKIP(return, "set LOCKDOWN_TEST_UPGRADE=1 to run the destructive test");
+> +	if (self->level == LOCKDOWN_CONFIDENTIALITY)
+> +		SKIP(return, "lockdown is already at the highest level");
+> +
+> +	next = self->level + 1;
+> +	errno = 0;
+> +	ASSERT_EQ(0, write_status(lockdown_level_names[next]));
+> +
+> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
+> +	ASSERT_EQ(next, get_active_level(after));
+> +}
+> +
+> +TEST_F(lockdown, same_level_rejected)
+> +{
+> +	char after[128];
+> +
+> +	errno = 0;
+> +	ASSERT_EQ(-1, write_status(lockdown_level_names[self->level]));
+> +	ASSERT_EQ(EPERM, errno);
+> +
+> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
+> +	ASSERT_STREQ(self->status, after);
+> +}
+> +
+> +TEST_F(lockdown, no_downgrade)
+> +{
+> +	char after[128];
+> +
+> +	if (self->level == LOCKDOWN_NONE)
+> +		SKIP(return, "lockdown is not locked down, nothing to downgrade");
+> +
+> +	errno = 0;
+> +	ASSERT_EQ(-1, write_status(lockdown_level_names[self->level - 1]));
+> +	ASSERT_EQ(EPERM, errno);
+> +
+> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
+> +	ASSERT_STREQ(self->status, after);
+> +}
+> +
+> +TEST_HARNESS_MAIN
 
