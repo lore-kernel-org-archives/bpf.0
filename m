@@ -1,53 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397408;
-	b=BYwQtpamfmPt0u/c5/OnJND3d3mXpMvH+5bzICmkI0DLQpHWxgxVguJnb9YPbVdbyMEM
-	 F8O2hAtt1qvXdiak9SDsEn/ZboW98jteNl4j3BnwGEKbj1o9fNJP6aErfQHf9EoMAbGGa
-	 2XwO24MSzvGX0CHfvzOU/7lHWh6wLz51xyuTQd0dM/NzPUTMyKc83Vf7Zqz1XWOU0nlEV
-	 eSWjXFGg6d6h2hx33glnGfiOFiaOr8o+JBvOWdLzBFU/yMRy15sFSFubsv6yrLUgkZ0rz
-	 xkPgbdfLXAKckwOjM2JRz6BEkvJ/bFJWFXudZlpzTQQKV5zIMDrH0AxUPEy1CcMcCJw==
+	t=1797398947;
+	b=ETYcN7oFJPLX4E0CNbE9JB8R8Gtdzk11xS3UXxpMD+YTgNEDiSvmYXst3sb94PC2BTIe
+	 YZHSOuAaErQf/m+fDUsItfo0kdn1GQWW/oC+qNeZZpAHPxSFsl2QpZhteiyEQ5j2nEEaB
+	 HC2gzYVxRgEQQCG5Pm32JZkU9wzy1nZ1PEXlvMpA9buqdOOlsatL/xqYbFGbqm4xsijKZ
+	 8q0pILDC7bKvM450YhP6x+fyJM0XorsYDP7VVpPw0Eh4sJFustVABYMR2ckbbhNMoQWFM
+	 MBTQqBXqNLhJmwSoGBSsp9ksOiU8yvG1kgNHp8rYRfWG6U6Hgyi8xCiCgaSQC94zs5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397408;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qeG8PmiSlKjL6M0EG7g9BSRTfqQnKlW/iKr5qJaEXEU=;
-	b=wSY49LXMGfOofU/bvSQv9XXhrxxTXqVSX/PYCWwcGnBGPRkgMKqMLz4/a5HycVweMcuT
-	 hQvO9jMiF2exys1u7aGc8SoCPjBSjeQ5DKLHT22JG+02/mLndQZX4EfG+hNV1mFWH5hZt
-	 YmWOY3JMk8Zt1xkzJJJQW+Cu+63rI/Y+/IEy7s3M0MJkag5C0awEQ3g67+RAeyrg/dAzD
-	 sxXJTJbcb5KMcxYNGB3oNSxKkl1geQ2pL16xy5Pk4M0fOwYngKFr3Wt5GrLDjvuNbeHNN
-	 IkgMnplluPccBR+SpmhkXyjppwxzasvFcrhoW2H40DBRuA3hSEoyg5RS9dX68Md9tPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398947;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XKkkoPHCcIVySPItun//rEWIPEJZMzIMTyL6T927L+U=;
+	b=K49aoKkd2kjWLEvWchSQztCL9G2oJ1bpFmsW3Ktu+7xLWzqrWq5FlOASSZJa5i7qNIys
+	 BC8vxHPibou+jF65Zxjj8ow02IB/jnRRK97gfZQlNHv8+XVWYYfOQz7EsnnS8/UkVPxi3
+	 FfwWkG7lo8EG9kEEvXKf6YlEOW2FtDP5voLZTqs7FimXC5MoQGPh541n+xZh7nrUFG0q1
+	 74LyVEH1vuXmS9Sd6tEJJ7f2h+zni/k141zYtcZ3kQjIZ8F7kN11xhys3JhmkVSGuR8Uc
+	 FZIoLMvtPtzUun5jaT20jkTUlPAeQt71vYW1KCosoy8tOeLw1wqycD4w8UXr0Fm672Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxoVGjxP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HVFuw6yf;
+	arc=none smtp.remote-ip=91.218.175.194
+Received: from mta0.migadu.com (out-194.mta0.migadu.com [91.218.175.194])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E03606A31D;
-	Wed, 16 Dec 2026 05:03:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC64C606A31F
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 05:29:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC64C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxoVGjxP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B1DA1F00936;
-	Wed, 16 Dec 2026 05:03:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797397407;
-	bh=qeG8PmiSlKjL6M0EG7g9BSRTfqQnKlW/iKr5qJaEXEU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CxoVGjxPBXJPbU1PIa87p7p8kH6s6yDqS1kR2dNzEdXj+ZKO//IOMtbnMk0FLNBHS
-	 1Y97Q4vOSK/wcGXdHygT4ctCO0wytfVcKEKuKSHAb5QcPcn6FW90pftC9uxr/JFsQn
-	 gG86IZWYyImynpWJIpFPq4WWC6szjdiGNefiIyWw5RyWZ6wglhKj3z5WbUhZXB1By0
-	 MRILYTQTW0Sur61K6unFSHXIoCAk7NEaCtLWpz4mGsZjiwzJH2waBMayLJoeaKzyoP
-	 a4o+rdh76Lg4Sy3n/r0CuOWaVu0y+bkNCR7Gg3tGhv186F6BYB3CnMbjbiPY2Ouw7G
-	 Gb2vaS07QMG4Q==
-Date: Tue, 15 Dec 2026 19:03:26 -1000
-Message-ID: <f5d178cd601bcb1bc1de4ec735a2c67a@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>
-Subject: Re: [PATCHSET v2 cgroup/for-7.5] cgroup: Give processes their own cgroup membership
-In-Reply-To: <20261216-gewollt-dividende-hergab-6e16e2019632@brauner>
-References: <20261215205342.1042564-1-tj@kernel.org> <20261216-jungunternehmen-begeben-rupfen-5c7263dfe959@brauner> <20261216-gewollt-dividende-hergab-6e16e2019632@brauner>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HVFuw6yf
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ksib8THuqjsJ0yd2U74KpOo9YL4R6/+5shxtyQi9A0c=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797398944; v=1; x=1798003744;
+ b=HVFuw6yflIRz7IVtJKspsMswtKaYivCwdiNx3jjm1z7cxpzcq4IcVbGXgwLiJZWCWbHN1AdJ
+ hcUWmgCP1tFmgq71gxYYQ3YCONTJG8IPb905eZgeNtl0FmEqDekWYjK4A4+YppO48XKBEGdy2b8
+ waJEMKrqE7SnA/NK01j9V/E4=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 2536436a76dcc2b4;
+	Wed, 16 Dec 2026 05:29:03 +0000
+X-Mizu-Trace-ID: 2536436a76dcc2b4
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 16 Dec 2026 13:28:41 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Ilya Maximets <i.maximets@ovn.org>,
+	Jiri Benc <jbenc@redhat.com>, Edward Cree <ecree@solarflare.com>,
+	Edward Cree <ecree.xilinx@gmail.com>,
+	Jesse Gross <jesse@kernel.org>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	David Lebrun <david.lebrun@uclouvain.be>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Nick Hudson <nhudson@akamai.com>,
+	Max Tottenham <mtottenh@akamai.com>,
+	Anna Glasgall <aglasgal@akamai.com>,
+	Mathieu Xhonneux <m.xhonneux@gmail.com>, netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v3 1/5] skbuff: add skb_clear_encap()
+Message-ID: <ayIhiYjVoJ5KBCHm@fedora>
+References: <cover.1797260836.git.kyuwoncho18@gmail.com>
+ <ayCalWkagOazLLe9@fedora>
+ <179733516190.107746.2120870598509392856@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,43 +94,58 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <179733516190.107746.2120870598509392856@gmail.com>
 
-Hello, Christian.
+Hi Kyuwon,
+On Tue, Dec 15, 2026 at 05:42:35PM -0800, Kyuwon Cho wrote:
+> Hi Hangbin,
+> 
+> On Tue, Dec 15, 2026 at 09:40:37AM +0800, Hangbin Liu wrote:
+> > > +static inline void skb_clear_encap(struct sk_buff *skb)
+> > > +{
+> > > +	skb->encapsulation = 0;
+> > > +	skb->encap_hdr_csum = 0;
+> > > +	skb->inner_protocol = 0;
+> > > +	skb->inner_protocol_type = ENCAP_TYPE_ETHER;
+> >
+> > The name is skb_clear_encap, but we also set the inner_protocol_type to
+> > ENCAP_TYPE_ETHER blindly. Is there any possibility that the
+> > inner_protocol_type is ENCAP_TYPE_IPPROTO?
+> 
+> Yes, it can be ENCAP_TYPE_IPPROTO on entry. ipip, sit and ip6_tunnel
+> (FOU/GUE included) set it with skb_set_inner_ipproto() on transmit, as
+> do ipvs tunnel mode and the flowtable tunnel path. Such a packet can
+> cross a veth into another netns and be decapsulated there;
+> skb_scrub_packet() leaves these fields alone, so iptunnel_pull_offloads(),
+> the SRH decap or bpf_skb_adjust_room() sees ENCAP_TYPE_IPPROTO. Today
+> those paths clear only skb->encapsulation and leave the type and
+> inner_ipproto behind.
+> 
+> Resetting the type is intended. ENCAP_TYPE_ETHER is 0, so after the
+> helper both the type and the union are zero: the state of a freshly
+> allocated skb (skbuff_clear()), and what skb_set_inner_protocol(skb, 0)
+> would give. ENCAP_TYPE_IPPROTO next to a zeroed union would describe an
+> inner_ipproto that is no longer there.
+> 
+> Nothing after the decap relies on the old type. Every path that marks
+> the skb encapsulated again writes the type with the value:
 
-On Wed, Dec 16, 2026 at 12:35:04AM +0100, Christian Brauner wrote:
-> In general it would be nice to see perf numbers with this type of
-> change. I suspect it's fine but it would've been more reassuring. :)
+Thanks for the explanation.
 
-Fork and exit are the only hot paths that the patchset adds work to, so I
-measured those. The test is N processes each looping over fork(), _exit()
-in the child and waitpid(), in a cgroup with cpu, memory and pids enabled.
-It was run on cgroup/for-7.5 with and without the patchset on a 24 CPU and
-a 192 CPU machine, with each kernel booted twice and five 10 second runs
-per boot. Forks per second, median:
+> skb_set_inner_protocol()/skb_set_inner_ipproto() on transmit,
+> inet_gro_complete()/ipv6_gro_complete() in GRO, and in this series the
+> Geneve GRO hint path (patch 2/5), whose hint geneve only builds for
+> ENCAP_TYPE_ETHER. skb_mpls_push() checks only the union, which is now
+> zero, and then calls skb_set_inner_protocol(). The readers of the type
+> (skb_udp_tunnel_segment(), xfrm_get_inner_ipproto(), the drivers'
+> features_check) look at it only with skb->encapsulation set or with
+> SKB_GSO_UDP_TUNNEL, which the decap paths strip.
+> 
+> So I would keep the helper as is. If it helps, I can say in the commit
+> message that the type goes back to its zero value.
 
-  24 CPUs
-     N      base   patched
-     1     10104     10140   +0.4%
-     6     47307     47228   -0.2%
-    12     78110     77486   -0.8%
-    24    103842    103122   -0.7%
-    48    105477    104782   -0.7%
+Yes. If you post a new version, it would be good to add a comment noting
+that later encapsulation will overwrite this value.
 
-  192 CPUs
-     N      base   patched
-     1      3145      3184   +1.3%
-    48     55858     55625   -0.4%
-    96     44898     44396   -1.1%
-   192     38828     38660   -0.4%
-   384     34642     35324   +2.0%
-
-Other than the last row, where the patched kernel was a bit faster on both
-boots for a reason I didn't look into, the differences are about what two
-boots of the same kernel show. The same loop with pthread_create() and
-pthread_join() isn't slower with the patchset either.
-
-Thanks.
-
---
-tejun
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
