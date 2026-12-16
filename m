@@ -1,93 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440083;
-	b=MAyFgFleg5BA8amiS4122rqSujr2zWnJCpaKkNe5ibkkhmE0Q/tO/z+uY59Q9e+LRaho
-	 /YYHqHkw3vKHojc07yXzR4K4R80y9zSswCOzg3pemDq3Cj6VQqVJqt2U/C7sDsVg73DdA
-	 rkSUGm/HjWo2MEQqIkEIG44YFxM3lxSI1vAucUYUfZdaktArkRI6OWgZ9RwQ7wFw/YEln
-	 EfK/6Ht6NQXJd92Atw1F1liJteH2/8Xx62AGtMWqfzyci5x0XwPcFEsTUlNVhBSD04U3V
-	 NSPVeR9Xomd2gHUYaYqdOc8hM05hlRmaezwNSbcXpHBPK/9p40V1DAMUrzTO6xHmZBA==
+	t=1797440540;
+	b=YHnwSNQaHDPvgYrSBpKQ6uNic1AUxvlQdyu70Kqa2pksvQVBR6kt+bSRN6t4kipUiEG7
+	 ertruFBCtJKsIR1BYKVkF3n0EhZ612dLQfUlXakWrvKoQntY/HgycJe40jU2xdiMKgJPk
+	 eq7JlBV3qPpJezozA9MZB4IYNdOMj0rQWfEx75XfQtngbvFK3cNJSN9rmU7y/J3U0IoCU
+	 5jrLtfTQPXe6ogL6ffWXLeDdAAgDOCvdwyBv6gLv40Tz8qBrvclq7+Vxztpvntj2SljdN
+	 mC84tvFHALByrK6irNhbQixHTTg/qKwsw9rJ7+Vd0ezgPxUiKzd1rMkVoj0moq3PMOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440083;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6ASgwrh026XhdPWp//Dn0856up7epCPeoF0vZ2/lZqQ=;
-	b=EoCmdlwq0vZ165rhdlgq8j4uAdpbzjenCLauxxc/lfxEKKKBshyfV8VtSka7pmcuZFF0
-	 hlCqUU/cU/VqgnNcUWkmKCIZFt7kgDNObSm5IK979lA7c3Tx+9sSFF/eesIfQjczjK/vt
-	 LVGGpUdkFxbW6wX2wl1q/iYRhx8QQSODCKTBa9SXR/2+21Jm2f9tmklZAl2V9XfZWqpoS
-	 fZ76724KvfaTQU1O5P4xH/VswVcAYYIyR2aRInIr01wAf4gZtv0TDg+s1/upPpwe0RWqS
-	 oBbLDD1mueLWFfQpdyYBthBpHjjbnqFQD0lO57zKaLTWkv/oxkEBfi/KQd3RRmKDn/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440540;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=tDTHA0tVqYfex35dWhT6sqG6NK7XX3QWEq5vW2nmUDw=;
+	b=cnUlA+5MPjfNXQpKICX5q1HE0CCS8pjs1QCCqfM7H0DAHw8WO30Ui+PQzDI0+ws4nbwV
+	 BMW3G/bGb0GF4yNtmr2AvI0zSBaOnI2Cu8lcLbodoSU8v1SsToV5h4VzkeMFUaOFGQRt1
+	 OylXFVnjYcyNo78R0kmpBLIKOQE/ASd73ffa1Uiz6Ew1H71cduzNh4mtdvXY2Qy0zXs25
+	 V2tSHrTYukfjUUZ5XsEXd4/Yk35JgjjkBzZoY9/XPYYvv3GhHcnJ+0RZGR5s8mmI58BFc
+	 j51APqOwQStKEbZALdRzJSc5EOhsBFQ0CKuO90A3S+R42E62MgXBVmyY/fkiXgsOq9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kdP/MVM/";
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcpCeBRS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D94606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 16:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D94606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A21606A327;
+	Wed, 16 Dec 2026 17:02:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kdP/MVM/
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1224033b3a.3
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 08:54:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797440083; x=1798044883; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6ASgwrh026XhdPWp//Dn0856up7epCPeoF0vZ2/lZqQ=;
-        b=kdP/MVM/+/dWRhflzE+M5J+2gAzgls78lVbcNgM4sK4p7gAXcxUz3WVjuONrVn5qQs
-         GEHzIQUu8jPtsZFT77rXj51WedREX0pFhkUyjkgw1z9VlX4fAozRMoaSY+DQxSz6/ENc
-         HMcz8/sNrs3y4CNHmV9pljmzuDmuBN/H/Jc7hdu6rW/Kld9jqlUfYQeCqf1B8ZCPbjky
-         YiGLUL6dMeiMGjMRAcMwkNHTcHyKY8ZdkhZ0r6Jve88Zy4ZwtkqeqpFGTnWWx6qOIGYH
-         cg60mCnSBJ0eZjyGchNbskWT8vMiyHMOIDYdAXdzKAcGH2RftD6zzbtL78ZNYBWwzzzG
-         B5uw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440083; x=1798044883;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6ASgwrh026XhdPWp//Dn0856up7epCPeoF0vZ2/lZqQ=;
-        b=fzmuWvh83CPjR2nwcgViBZJ3SgtygA4Jd2DqQE8vKCHlHWL376a5aPuHN5HH6yTUZY
-         z0o5PJMKRZpcLyi4UdZb3ReFxAtWa0UVHKqBYbxUHU/3mddPJbE7lLK/QihE3qJ5P9b5
-         JC76/V9MmDtRCtF4eos2CnN6VtYbFhLjRDmazlj5JiiS/lP4lmkKNlKla/d3xy6s4IrG
-         TUdqobDocAHzu9TPD5pfjqVbhz74Sm2TFztlYRAVvBL7gMJ3mJfdJ+ps4WOcdQTViziN
-         hgazwDngbhBPOD3V7XeWZeXtpUICbeUFdRnCQEainYgvDWS1Kik0D19HznsSUh/q/h9i
-         WbTg==
-X-Gm-Message-State: AB4q+uEoKe7IJAUsJD6KJ1BnsdBGTdO6MtXcLDlGbdrfUxM4v2it7Nnn
-	OdTW+sFXr9VkEysvqy7GeBb4CW+fgrEgt5/lwZt8fuHOO3p0kZtfN6Zk
-X-Gm-Gg: AZFdTZeHCQ0na3NpkqCVJvkA/XZ32oGJQDSJyjy7VdzpsjPV9IGKO6NvjOUCC4wH4py
-	DPf+DiSpwihtaqZOD9QjaS9FL20Ss0wHXit4K7lO9yCa0f0eoRT9tdd/KZL9JLWl+3XtodtcT/D
-	8gjOaCg9PoGMoaOxyCemAm5/ms8+f137dTH03O8TB3YnCKxEL7eWGs+SVSXa1ELUL+EuoHIv0cE
-	U07DQVMZAzaRPTAqxqz+lh6kICCM7P16QwMmWHL1LGVC0qDu37ncOdOrB4yLh/tR09PoPcGVYNH
-	YamnTkelMxSOrcOeVQFHLTaNjUN5FBMLsnI86b0xl0cnReHNSENcrepTYOGx4OK0rVx0KoDwhUx
-	/AEutfktRimF/QvrESjmoAvswssjwpEOnvgnp4c9+eSpav/T3F9oxiI76y0ZUHjSzs3uFqaK/R/
-	Vyq9wz1b86sFHdVEIHsdm2d3lex/u/nHpUVrsEV7Yh0XPL+BFcOCpUZm9uYSogGqB19ebgRAdQp
-	P/+THuLzojP1CBNQQgbaOeQhlMBM9ePM8VLu8r3eQ0+XpHU6VZsN89rMovq03lbe1bD2OXo6GCK
-	qSfGcUWQjtLBk7G8NtnOru3kzOo2XUHirclKKCfw3YjDshJonu8cqx4+XiawyEtJovujcvuKGr0
-	Yclt/GB6SB4DxuW8H5/vZ/74fuxhF+JBXnwLAvCRbjvX6W4RcTJ8n1J7IyAhLKuskZDe2j+rqug
-	y4m0OdQiPhcSQ7YzVl/Oo=
-X-Received: by 2002:a17:90b:3b44:b0:3b5:460d:eb80 with SMTP id 98e67ed59e1d1-3b94c742957mr2770248a91.5.1797440082553;
-        Wed, 16 Dec 2026 08:54:42 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4ccbsm11062586a91.8.2026.12.16.08.54.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:54:42 -0800 (PST)
-From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-To: torvalds@linux-foundation.org
-Cc: bpf@vger.kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com
-Subject: [GIT PULL] BPF fix for 7.4-rc7+
-Date: Wed, 16 Dec 2026 16:54:40 +0000
-Message-ID: <20261216165440.1769545-1-alexei.starovoitov@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcpCeBRS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51A21F0156C;
+	Wed, 16 Dec 2026 17:02:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440539;
+	bh=tDTHA0tVqYfex35dWhT6sqG6NK7XX3QWEq5vW2nmUDw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gcpCeBRSxp+6/Ke1tjV7YmyXMV0hiDAWghD5Kx3jeSx5tKoJQDbDRPJjqyDOnAlTs
+	 Z8G5qfpZigeQf5av9LixQ9EKZt5htzJJ7++8sy33m/Tjch7BsGZUOWE2GikXWQRC+S
+	 HSgTa2sRD1J0ygVjcJyp0JMr6ZtCiJRY1BdL+OoEc/02loDYQWpMIzeep7knmBcNHr
+	 ZDB5rQkASoQZph9BSct9S8aKs79DFolWYHrkr+sgmVk9eFWti9Wbn9LIok0kH4lVr0
+	 RHU9vWSMKcn8G6iA06+OmIacF45PhvuhN0Sdz9SCgd6/sCKCItHn0xQ2xvUvWud9el
+	 eiAu6Le/3C0fA==
+Subject:
+ Re: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in ip_finish_output2()
+From: netdev-bot+sashiko@kernel.org
+To: xuanqiang.luo@linux.dev
+Cc: netdev@vger.kernel.org, horms@kernel.org, david.laight.linux@gmail.com,
+ gang.yan@linux.dev, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ john.fastabend@gmail.com, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, matttbe@kernel.org, martineau@kernel.org,
+ geliang@kernel.org, dsahern@kernel.org, idosch@nvidia.com, sdf@fomichev.me,
+ ncardwell@google.com, kuniyu@google.com, pablo@netfilter.org, fw@strlen.de,
+ phil@nwl.cc, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mptcp@lists.linux.dev, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, luoxuanqiang@kylinos.cn
+Date: Wed, 16 Dec 2026 17:02:17 +0000
+Message-ID: <179744053738.3136.4752608148687368101@kernel.org>
+In-Reply-To: <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
+References: <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -97,35 +72,84 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Linus,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The following changes since commit 741be8d29b7ed4f9410ff8e70589e93b816f150a:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-  Merge tag 'for_linus' of git://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost (2026-12-14 08:15:40 -0800)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-are available in the Git repository at:
+- [Medium] ipv4: ip_neigh_gw4() passes mutable &rt->rt_gw4 to
+  __neigh_create()
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git tags/bpf-fixes
+--
 
-for you to fetch changes up to cbea40d5e08a7bd64f5527af71782f965f4f40b2:
+> diff --git a/include/net/route.h b/include/net/route.h
+> --- a/include/net/route.h
+> +++ b/include/net/route.h
+> @@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst_entry *dst)
+>  }
+>  
+>  static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
+> -					     __be32 daddr)
+> +					     const __be32 *daddr)
+>  {
+>  	struct neighbour *neigh;
+>  
+> -	neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
+> +	neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
+>  	if (unlikely(!neigh)) {
+>  		struct neigh_table *tbl = arp_table(dev_net(dev));
+>  
+> -		neigh = __neigh_create(tbl, &daddr, dev, false);
+> +		neigh = __neigh_create(tbl, daddr, dev, false);
+>  	}
+>  
+>  	return neigh;
 
-  bpf: Rename sysfs BTF .inline to .extra (2026-12-15 01:20:51 +0000)
+[Severity: Medium]
+With this change ip_neigh_gw4() no longer works on a private copy of
+the gateway. For the route cases (ip_neigh_for_gw(),
+ipv4_dst_neigh_lookup() and nf_flow_queue_xmit4()) daddr now points at
+rt->rt_gw4 of a live, RCU-visible rtable. That pointer is dereferenced
+once for __ipv4_neigh_lookup_noref() and then handed on to
+__neigh_create(). There, ___neigh_create() reads it again in
+trace_neigh_create() and in memcpy(n->primary_key, pkey, key_len).
 
-----------------------------------------------------------------
-- Rename .inline files in /sys/kernel/btf to .extra, since they may
-  soon describe more than inline call sites. The files are new in 7.4,
-  so rename them before the release (Stephen Brennan)
+rt->rt_gw4 is not stable for these readers, though. On an ICMP
+redirect, __ip_do_redirect() -> update_or_create_fnhe() calls
+fill_route_from_fnhe() on the cached fnhe->fnhe_rth_input and
+fnhe->fnhe_rth_output routes. That rewrites rt->rt_gw4 in place under
+fnhe_lock, while ip_finish_output2() and friends only hold
+rcu_read_lock().
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-----------------------------------------------------------------
-Stephen Brennan (1):
-      bpf: Rename sysfs BTF .inline to .extra
+Before this patch the gateway was loaded once into the by-value
+argument, so the lookup key and the key stored in the new neighbour
+were always the same value. Now a redirect landing between the lookup
+miss and the memcpy() can make the entry created differ from the one
+that was looked up.
 
- kernel/bpf/btf.c                                    | 6 +++---
- kernel/bpf/btf_vmlinux_inline.c                     | 2 +-
- lib/Kconfig.debug                                   | 2 +-
- tools/testing/selftests/bpf/prog_tests/btf_inline.c | 2 +-
- tools/testing/selftests/bpf/prog_tests/btf_sysfs.c  | 2 +-
- 5 files changed, 7 insertions(+), 7 deletions(-)
+key_len is not a compile time constant, so the memcpy() is also not
+guaranteed to copy the four bytes in one access. A torn address that
+matches neither the old nor the new gateway could then pass the
+memcmp() duplicate check and be inserted into arp_tbl. The change also
+turns one racy load of rt_gw4 into several, which KCSAN is likely to
+report.
+
+The commit message says all callers keep the address in an object that
+is not on their stack. That does not make the address stable for the
+duration of the call.
+
+Could the slow path be moved into a noinline helper that takes the
+address by value instead? The fast path would still have no addressable
+local, and __neigh_create() would keep working on a private copy. Or is
+there something that prevents the in-place rt_gw4 update from racing
+here that I am missing?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214020143.1677305-1-xuanqiang.luo%40linux.dev
