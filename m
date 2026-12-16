@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458918;
-	b=V/5o9hjHSg7Gx+xH+FcMdXMq/hnngbp5o218D4qC5LPZf3h9gy5dZqTA5BI0znQwIkJi
-	 i8jeV/m/vlZSjxGG+5jMMLi1TyvNpSv65Yw370ZOHbTJ8bVEvDLcznkUXtDOtSPF6Llm7
-	 Z8Y1yLernegA+PfGpRh9s5ZVDwjfVspBNK31vOxQE49s5ICqyGeAoK2EqXn0spg/1Z9K4
-	 rH+r6uU+A3m5Rcy2GJHYCpv5dansWEC8IGLsbhLTbAn2TcidYmkk4vyRglQVKDrC1mqkF
-	 /GesSaKux59KsZr70wKHK9O686oX0l2VHXAU0PPxUpHPyYL0s9xSyNfQuePkIkfuhzw==
+	t=1797460195;
+	b=VNL0hTALbb3RWmcbwqGSvFvCWaUBW1YNTLAxNu/FO4p4raEDQ8rIkiFyn27cWiIupL/s
+	 3hNtN/PDEiqgw6xrsuszAohMCiVNwS3Q5T9SK3SsJMW1YerTsfK2arM6ugICzRiuiYbuq
+	 pcUP8mNuywlNEfCm8ROLuV3ACTRtOUXfuNtkdgIWuPqWPQx5JyeOoIs6YDe9dorIsW7pz
+	 GEOQJ57bbW/sW0kDwMXFM9IIl4EKj+Z8bhFL4atRj1RTqdNBddfGqhyLDl0qMLl7tIxcI
+	 hb8nrvzlJw7bbyHGpU09cjsgibn35EgcWsQh9DG5WEYdVt0KpCndoatpjzzk9fVl4zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458918;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jHx28uDxuI4YA1olhtaYjZpnWT7Pa6kxZpXSQsd9QBo=;
-	b=rPPBZe7Y7/PDOWy4mRrUW/4GeCi4xEGCXFDAbx8LIxAupr/7zNQQW5JpCCL5hu7s758D
-	 WlNxocbCN+2LS+3OztYxf4sMgEmQ7A+erriKZvaCCXPljr8p45qUQ7ELglZcOV2ihTt8b
-	 p64dFiviEV4OuN4kOwQi/7pHWXKe38W0xOp6hBihFUOe3DtuJBwcTr5giUatVNcqdB3D6
-	 nVp/bTN1u3pB5+SsJ53Y38Y7G+qRv00t/8OcLZpTMhCs48bsVLT3M2wMbIzhlkJVuiLLe
-	 hJEACPmgTpaR42XUJ1PMv553yaLK3ETc3+Hkmq4Zz7YS1rvpUnwq6pO0NsryUuj5iVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460195;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=6xx06sKExy307UDqjJu0+CHE+e73QX3XNrcN0TXXzcU=;
+	b=rtG5TEIPQtVqZ69cfnRh6ssrWlwRLTjRUNfSEf9eKJzOuVGRJIWYi7/jdZnzjh6EfGtD
+	 cp6EKKqWACdpEJjco5Ar2hrjRnQ+mJwzWBVzUm/Ib5Lw40j1fFwZLOGU9wasFr99JEBfo
+	 Q/Idt6Lxg2Q43ihKKJKFgO0Kupi8i4rdtgynAqwvA0ExIu5KD3C0XGm52upmVOjHlK1Fr
+	 F8kHDil8M5yA0T78Wm7gDoak7qrwbhiB4QoF8j4jXK70I8DdbT5eVEWZwFwcdHqQtqA7C
+	 YX6U2T35pML+bcPwitrCjCKLdgqT9nI/8cotjiTsyti/YHlw5CJKkeoL0UoxEV5yBcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGPiZwie;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TUNR46zo;
+	arc=none smtp.remote-ip=91.218.175.211
+Received: from mta0.migadu.com (out-211.mta0.migadu.com [91.218.175.211])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190A2606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 22:08:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F3D606A320
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 22:29:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89F3D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGPiZwie
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9B9F1F00936;
-	Wed, 16 Dec 2026 22:08:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797458917;
-	bh=jHx28uDxuI4YA1olhtaYjZpnWT7Pa6kxZpXSQsd9QBo=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=VGPiZwielik/quVJxp7TzGZ/WGTaMT6LjglMZQl1ohDVNHKsjTkFQariRgc/C5ZRV
-	 kXTwSBNmuXh2UZi6xzCTi8SC5ylJKJrSJtz38vW9uAfmHgFzVRT5x1sIdHWD+lsC/V
-	 DWTc62GMDC44LJqVUS+FSSRM9X++DdbDjgh3YGTZHkgxO2MC7euwnwFo8pd+h7cFSx
-	 cWqEZa9rG26/b8VaOJLI4JBhEPfkQHMYz0s/OYBd69ZQym7r2R5a910dDB/GLbc0F+
-	 sAM/CZS0ZJWn0pEAjr/ozhqA5Kp5HcH1VX7VTlszssWql6Xndtl2ojOG8tlP/CyYj8
-	 zgVxx+eb7X/tA==
-Message-ID: <66658706-a54e-4b46-9e7e-81c3eb5285f5@kernel.org>
-Date: Wed, 16 Dec 2026 22:08:33 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TUNR46zo
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hlLLaZY32RK+ylujKYDf0rvr3fGWhU4AQtmq37GltOw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797460192; v=1; x=1798064992;
+ b=TUNR46zoBiaOw8T/hldKZBfN8UebVp4oJqvhS+GESiW+6peZ6/PTqIvdTHSwutEbEtYAN/hA
+ 096jR0nmwq5JGwW1+XPms0u5kYm0DY3JkSNRfDLTTnciGaA4J6n/4+2Ln4SzohjfIOHPstbdwe7
+ IvA5xgE7bGmLwGxDTzqlUlb0=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id cc1f8c4b992033ba;
+	Wed, 16 Dec 2026 22:29:51 +0000
+X-Mizu-Trace-ID: cc1f8c4b992033ba
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d260b233-aae9-4fb2-b13f-4f9f8f142496@linux.dev>
+Date: Wed, 16 Dec 2026 14:29:49 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -52,137 +59,121 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 2/2] selftests/bpf: Test FUNCs of split BTF in
- dedup
-To: Anton Protopopov <a.s.protopopov@gmail.com>, bpf@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>,
- Alan Maguire <alan.maguire@oracle.com>
-References: <20261216120606.15089-1-a.s.protopopov@gmail.com>
- <20261216120606.15089-2-a.s.protopopov@gmail.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <20261216120606.15089-2-a.s.protopopov@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH bpf-next 1/2] libbpf: Set map-in-map slots after all maps
+ are created
+To: Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
+Cc: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261214212818.2845650-1-vineet.gupta@linux.dev>
+ <20261214212818.2845650-2-vineet.gupta@linux.dev>
+ <sashiko-outbox-269497@kernel.org>
+ <06c1f667-7dea-421c-b743-69c30fa2b547@linux.dev>
+ <CAOu3gNii6Q3ccLLO7RdJcR3NZ6mA5kkZczTPf+ZdTFr4CVBvQQ@mail.gmail.com>
+From: Vineet Gupta <vineet.gupta@linux.dev>
+Content-Language: en-US
+In-Reply-To: <CAOu3gNii6Q3ccLLO7RdJcR3NZ6mA5kkZczTPf+ZdTFr4CVBvQQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 12/16/26 12:06 PM, Anton Protopopov wrote:
-> Check that btf__dedup() keeps a FUNC of split BTF which is identical
-> to a FUNC of base BTF, merges duplicate FUNCs within split BTF, and
-> merges into base BTF with merge_base_funcs.
-> 
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+Hi Andrey,
 
-Acked-by: Alan Maguire <almagui@kernel.org>
+On 12/15/26 7:41 AM, Andrey Grodzovsky wrote:
+> On Mon, Dec 14, 2026 at 5:24 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
+>> On 12/14/26 1:38 PM, sashiko-bot@kernel.org wrote:
+>>> Thank you for your contribution! Sashiko AI review found 1 potential
+>>> issue to consider:
+>>> - [Medium] libbpf: outer map auto-pinned before map-in-map slots are
+>>>     populated
+>>> --
+>>>
+>>> commit 48fdbbc50fd5a03d8d27d01cfbee4f740cac68b9
+>>> Author: Vineet Gupta <vineet.gupta@linux.dev>
+>>>
+>>> libbpf: Set map-in-map slots after all maps are created
+>>>
+>>> This commit moves init_map_in_map_slots() out of the main map-creation
+>>> loop in bpf_object__create_maps() into a second pass so that outer maps
+>>> can reference inner maps that appear later in .maps.
+>>>
+>>>> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+>>>> index 11768129e5dbf..c8739b8013280 100644
+>>>> --- a/tools/lib/bpf/libbpf.c
+>>>> +++ b/tools/lib/bpf/libbpf.c
+>>>> @@ -5959,11 +5959,6 @@ bpf_object__create_maps(struct bpf_object *obj)
+>>>>                                       relocate_arena_ptrs(obj, map);
+>>>>                               }
+>>>>                       }
+>>>> -                    if (map->init_slots_sz && map->def.type != BPF_MAP_TYPE_PROG_ARRAY) {
+>>>> -                            err = init_map_in_map_slots(obj, map);
+>>>> -                            if (err < 0)
+>>>> -                                    goto err_out;
+>>>> -                    }
+>>>>               }
+>>>>
+>>>>               if (map->pin_path && !map->pinned) {
+>>>> @@ -5980,6 +5975,22 @@ bpf_object__create_maps(struct bpf_object *obj)
+>>>>               }
+>>>>       }
+>>>>
+>>>> +    /*
+>>>> +     * An inner map can come after its outer map in .maps, so set the
+>>>> +     * slots only once every map has been created.
+>>>> +     */
+>>>> +    for (i = 0; i < obj->nr_maps; i++) {
+>>>> +            map = &obj->maps[i];
+>>>> +            if (!map->autocreate || map->reused || !map->init_slots_sz ||
+>>>> +                map->def.type == BPF_MAP_TYPE_PROG_ARRAY)
+>>>> +                    continue;
+>>>> +            err = init_map_in_map_slots(obj, map);
+>>>> +            if (err < 0) {
+>>>> +                    i = obj->nr_maps;
+>>>> +                    goto err_out;
+>>>> +            }
+>>>> +    }
+>>> [Severity: Medium]
+>>> Can this publish an unpopulated outer map to bpffs before its inner-map
+>>> slots are initialized?
+>>>
+>>> Before this patch, init_map_in_map_slots() ran before bpf_map__pin(), so
+>>> a pinned outer map was only visible in bpffs once its static slots were
+>>> set.  Moving slot initialization to the second loop lets pass 1 pin the
+>>> empty outer map while remaining maps are still being created.
+>>>
+>>> Loader 1                          Loader 2
+>>> bpf_object__create_maps()
+>>>     bpf_object__create_map()
+>>>     bpf_map__pin()
+>>>                                     bpf_object__create_maps()
+>>>                                       bpf_object__reuse_map()
+>>>                                         map->reused = true
+>>>                                       /* skips pass 2: map->reused */
+>>>                                       <-- uses empty outer map
+>>>     init_map_in_map_slots()
+>>>
+>>> A concurrent loader that opens the pinned map marks map->reused = true
+>>> and skips the second pass, running its programs against an empty outer
+>>> map.  If the first loader then fails and unpins the path, the reused
+>>> map stays permanently unpopulated for the concurrent loader.
+>>>
+>>> Deferring auto-pinning (and its retry/reuse path) for outer maps with
+>>> pending init_slots until after init_map_in_map_slots() succeeds would
+>>> preserve the previous ordering.
+>> This is valid and it seems this was also posted as part of a different
+>> series. This can be dropped if need, although the improvements with
+>> BPF_GCC are worth including from here.
+> Hi Vineet,
+>
+> Yes, I've already posted a very similar fix as part of my manual maps
+> loading work [1].
 
-if a respin is needed, one small suggestion below, otherwise don't worry.
+Sorry I missed those.
 
-> ---
->  .../bpf/prog_tests/btf_dedup_split.c          | 77 +++++++++++++++++++
->  1 file changed, 77 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c b/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
-> index 5c15a6b7f4fb..5e0feaf46d17 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/btf_dedup_split.c
-> @@ -668,6 +668,81 @@ static void test_split_loc(void)
->  	btf__free(btf1);
->  }
->  
-> +static struct btf *btf_new_split_funcs(struct btf *base)
-> +{
-> +	struct btf *btf;
-> +
-> +	btf = btf__new_empty_split(base);
-> +	if (!ASSERT_OK_PTR(btf, "empty_split_btf"))
-> +		return NULL;
-> +
-> +	if (!ASSERT_EQ(btf__add_func_proto(btf, 1), 4, "split_proto") ||
-> +	    !ASSERT_OK(btf__add_func_param(btf, "p1", 1), "split_param") ||
-> +	    !ASSERT_EQ(btf__add_func(btf, "foo", BTF_FUNC_STATIC, 4), 5, "split_foo1") ||
-> +	    !ASSERT_EQ(btf__add_func(btf, "foo", BTF_FUNC_STATIC, 4), 6, "split_foo2") ||
-> +	    !ASSERT_EQ(btf__add_func(btf, "bar", BTF_FUNC_STATIC, 4), 7, "split_bar")) {
-> +		btf__free(btf);
-> +		return NULL;
-> +	}
-> +
-> +	return btf;
-> +}
-> +
-> +static void test_split_funcs(void)
-> +{
-> +	LIBBPF_OPTS(btf_dedup_opts, opts, .merge_base_funcs = true);
-> +	struct btf *btf1, *btf2 = NULL;
-> +	int err;
-> +
-> +	btf1 = btf__new_empty();
-> +	if (!ASSERT_OK_PTR(btf1, "empty_main_btf"))
-> +		return;
-> +
-> +	if (!ASSERT_EQ(btf__add_int(btf1, "int", 4, BTF_INT_SIGNED), 1, "base_int") ||
-> +	    !ASSERT_EQ(btf__add_func_proto(btf1, 1), 2, "base_proto") ||
-> +	    !ASSERT_OK(btf__add_func_param(btf1, "p1", 1), "base_param") ||
-> +	    !ASSERT_EQ(btf__add_func(btf1, "foo", BTF_FUNC_STATIC, 2), 3, "base_foo"))
-> +		goto cleanup;
-> +
-> +	/* Split BTF keeps its own foo, but only one */
-> +	btf2 = btf_new_split_funcs(btf1);
-> +	if (!btf2)
-> +		goto cleanup;
-> +	err = btf__dedup(btf2, NULL);
-> +	if (!ASSERT_OK(err, "btf_dedup"))
-> +		goto cleanup;
-> +
-> +	VALIDATE_RAW_BTF(
-> +		btf2,
-> +		"[1] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED",
-> +		"[2] FUNC_PROTO '(anon)' ret_type_id=1 vlen=1\n"
-> +		"\t'p1' type_id=1",
-> +		"[3] FUNC 'foo' type_id=2 linkage=static",
-> +		"[4] FUNC 'foo' type_id=2 linkage=static",
-> +		"[5] FUNC 'bar' type_id=2 linkage=static");
-> +	btf__free(btf2);
-> +
-> +	/* With merge_base_funcs foo of split BTF is merged into the one of base */
-> +	btf2 = btf_new_split_funcs(btf1);
-> +	if (!btf2)
-> +		goto cleanup;
-> +	err = btf__dedup(btf2, &opts);
-> +	if (!ASSERT_OK(err, "btf_dedup_merge_base_funcs"))
-> +		goto cleanup;
-> +
-> +	VALIDATE_RAW_BTF(
-> +		btf2,
-> +		"[1] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED",
-> +		"[2] FUNC_PROTO '(anon)' ret_type_id=1 vlen=1\n"
-> +		"\t'p1' type_id=1",
-> +		"[3] FUNC 'foo' type_id=2 linkage=static",
-> +		"[4] FUNC 'bar' type_id=2 linkage=static");
-> +
+> Since I'm going on vacation for  3 weeks in a few
+> days, there's no point in waiting on my series. It makes sense for you
+> to proceed with reviews on your version, and I will rebase my work on
+> top and drop my patch once yours is accepted.
 
-to make the test a bit smaller, you could always dedup btf2 without recreating it
-I guess; you could also then haul the btf_new_split_funcs() code into the test
-case directly.
+Thanks for the feedback. I'll address them in v2 and post.
+Enjoy the vacation.
 
-> +cleanup:
-> +	btf__free(btf2);
-> +	btf__free(btf1);
-> +}
-> +
->  void test_btf_dedup_split()
->  {
->  	if (test__start_subtest("split_simple"))
-> @@ -682,4 +757,6 @@ void test_btf_dedup_split()
->  		test_split_module();
->  	if (test__start_subtest("split_loc"))
->  		test_split_loc();
-> +	if (test__start_subtest("split_funcs"))
-> +		test_split_funcs();
->  }
-
+Thx,
+-Vineet
