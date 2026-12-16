@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392512;
-	b=E7n5q6WeYfx2c3ZhMfI1wKKFF0WUaz5JDNO7LGIJMvZvsn3Kg7uj/dLA9PhYZBQXl+A/
-	 NJV46Cd1mLK/0omvBGLcqr1Hy+svqD7wPLFp+6Wru2zTXznAyYMhqavXCr7cnhCNksYaz
-	 4T/4ZoLcacJotypotpQ5lXYCgU2Wzmxc880kPGf66KxRs65Op9tixm8chUe00DgeeM9HW
-	 F3Ztr5g1gBTCyOASPny/INSyY7wJ30sO77m3o+CnoBXh621nm2KpxBEGr6/DR+xFM8Yc3
-	 JSac6fQzdY8GT67dFLdBu1FZDl0wM/E3H4v9wMaAQmKKVvWJKlUuxGdkRfvbXX1G48g==
+	t=1797392520;
+	b=gmTb/LVwV60ZWpms+5p009VDWrMtACe2s99UbKKI7q4ngPdF2Olk8uYlA5IjAAQDrR83
+	 ds3qDxo189m99D8QWf6XEnbMct2ZRGVjpEbxmlgGfewtYmCpT1CbFENu8uwq9WSIzHb9a
+	 jq+2af9vd5o1wP6GWH8Qizw9LB3pUPSUonEOygAEK5cJiD3C0xRasi5vHeed+xtnh4DZG
+	 fgC3mxmm3Mco/6AmLkdtaS/nbjUi5l7nsqUnv6piQgbhUQNKvR/Kjw1ewGQhrFOvA6u5t
+	 KKtJizf3qGbwvOO9qaUK1AAiPl94VSIqrgbkn/zj3Hi3b299GVnll6RyB3FFFRJmJoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392520;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bC5gwpwNvQg9ViWqDkvRY1XDroADrhRgw7nrB/pJFCk=;
-	b=vaDUcWx2sZ14P0KxlbzEjmBFx+r/83EBfvgJ/NPkgzcefNP+PEk6YqY27CLXyDLMb+6t
-	 FSDSIrEWDosUdc3XGminKl4ojOSTbhIQzuWkkrzrYlUfniel0TPjcwi/nNdgErqS7A7zl
-	 JuFO/yHf9yQci/sVXq27tPaId6Lt4MyLEIcOBdcM+5SBfs2VzrF7mYv7QRCKz5qcJFzcG
-	 inkkwItzzhvlO9F34aaOuM9Wl0sFTaKsyM4++UFV34/M8nafgwvClEPpNqu1J+9vN1b7O
-	 ed6vkOpa1aizYuAofdHjeHZPyzkujxgcM7soQvVeUzaR0joezbxwnqOjMI2Rkdb+jtw==
+	bh=I77/5d/QE9AoR0rREs9O5BgiMYsQfZO9JKNDczTcV7Y=;
+	b=WY/cnXw8PaJzBO1o9ndq2nYA2hbnfWS3eFdFCvs9RteizZM/un72AVp/T5oIspsVpFDk
+	 U0S+cGURtJJ9hvipG4MywkiksV+T/0av0mGv8PD/F45QxCEqKgsKXxMkxYC2ED7ZHgN+b
+	 bNWOuwe5fRJWQzxZL6UQt349iRQJ3bl+EzR534kyk3r7qjzSoTst5iyrkE4PNjV4lKbFM
+	 /q3biNXq6rz33hvhmQJZmyICZc5mzr2Up7gs9p5UMIMqvFaGa/mDL7Mo02J4tzo3gaehP
+	 oIep1KE9bZIr9ei1CLGBkjtTi6fJ6cKTqPsAMNGEssSQ46Qf+Qn0B4no5oTIvA92r2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UDlSmOpD;
-	arc=none smtp.remote-ip=91.218.175.129
-Received: from mta0.migadu.com (out-129.mta0.migadu.com [91.218.175.129])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tUJmCS7+;
+	arc=none smtp.remote-ip=91.218.175.138
+Received: from mta0.migadu.com (out-138.mta0.migadu.com [91.218.175.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFBC606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 03:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADFBC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D874606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 03:41:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D874606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UDlSmOpD
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tUJmCS7+
 X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aeADke9e9CTZJ2a8SuvdeLU1DoL/gntgutilW27SQFc=;
+DKIM-Signature: a=rsa-sha256; bh=7sBkn1NnP4wkxN8kG4oDI44kAxF1TI02t7FqRkV7pnU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797392509; v=1; x=1797997309;
- b=UDlSmOpD0/EKRgASoc/0YIvhyKRCXzJACTOgP7AY/Im7nrzVWVEPTAoCwvX9DbKAtEUYWZDx
- BFF0qUaUOzAfpInMmxUX9c7zCEfCWB5e/G8UvDCzzybRSdv2/HyttkcaUIkwkqdg/yqm3vfSSVD
- EfpsVLpScMbEL6ccsAQgPZkU=
+ t=1797392517; v=1; x=1797997317;
+ b=tUJmCS7+5U6e4Eh9PVD+y1grbCHxawOvHW2U6jIZbdtGYGPE5znO4GLEHbZFSW1mHSxyL2Oc
+ bFEzaTsnPJUm6K6+ErStKDEQ0Ur2R72+V9FjtYS6w34QXGXVeJ2dXR/ssQKrtwVuwREyv11mb8z
+ nJmMeENiaolkaQaWz6+9R4qk=
 X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5268f1babe4e1515;
-	Wed, 16 Dec 2026 03:41:49 +0000
-X-Mizu-Trace-ID: 5268f1babe4e1515
+Received: by smtp.migadu.com with ESMTPS id 313fc7b24a0a0103;
+	Wed, 16 Dec 2026 03:41:57 +0000
+X-Mizu-Trace-ID: 313fc7b24a0a0103
 X-Migadu-Flow: FLOW_OUT
 From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
 To: bpf@vger.kernel.org,
@@ -79,9 +79,9 @@ Cc: alexei.starovoitov@gmail.com,
 	linux-mm@kvack.org,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf-next v2 1/4] uprobes/x86: Finish an unoptimization which failed half-way
-Date: Tue, 15 Dec 2026 19:41:23 -0800
-Message-ID: <20261216034126.786115-2-jp.kobryn@linux.dev>
+Subject: [PATCH bpf-next v2 2/4] uprobes/x86: Don't WARN if an optimized probe can't be written
+Date: Tue, 15 Dec 2026 19:41:24 -0800
+Message-ID: <20261216034126.786115-3-jp.kobryn@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216034126.786115-1-jp.kobryn@linux.dev>
 References: <20261216034126.786115-1-jp.kobryn@linux.dev>
@@ -98,76 +98,74 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-int3_update_unoptimize() restores optimized nop10 in three writes:
+__arch_uprobe_optimize() and set_orig_insn() do WARN_ON_ONCE() when
+uprobe_write() fails, and user space can make it fail:
+- -EINTR from get_user_pages_remote() when current is being killed.
+- -ENOMEM when COW can't be broken, since memcg is at its limit.
+- -EINVAL from __update_ref_ctr() when the process cleared the semaphore
+  of SDT probe.
 
-  48 8d 64 24 80 e8 d0 d1 d2 d3    lea -0x80(%rsp),%rsp; call tramp
-  cc 8d 64 24 80 e8 d0 d1 d2 d3    1. trap new entries
-  cc 2e 0f 1f 84 e8 d0 d1 d2 d3    2. restore bytes 1..4
-  66 2e 0f 1f 84 e8 d0 d1 d2 d3    3. restore byte 0
+Kill the processes that call probed nop10. It warns in 8 of 8 runs:
 
-uprobe_write() can fail with -ENOMEM, or with -EINTR when the task is being
-killed. When the 2nd write fails the result of the 1st one stays. Byte 0 is
-a breakpoint and it works. But the next set_orig_insn() doesn't find lea in
-byte 0, takes it for a plain breakpoint and restores one byte:
+  WARNING: arch/x86/kernel/uprobes.c:1186 at arch_uprobe_optimize+0x291/0x3a0
+   uprobe_notify_resume+0x1c3/0x4c0
+   exit_to_user_mode_loop+0x63/0x4e0
+   exc_int3+0x1f3/0x250
 
-  66 8d 64 24 80 e8 d0 d1 d2 d3    lea -0x80(%rsp),%sp; call tramp
+The next patch calls set_orig_insn() from fork(). Kill the processes that
+fork while disabling a trace event on nop10 waits for mmap_lock of another
+process. The kernel with the next patch and without this one warns in 3 of
+3 runs. The whole series in 0 of 3, while uprobe_write() still fails with
+-EINTR in set_orig_insn() 82 to 122 times per run:
 
-Nothing recognizes these bytes anymore. The process keeps the call into
-uprobe trampoline, which can be unmapped already.
+  WARNING: arch/x86/kernel/uprobes.c:1175 at set_orig_insn+0x12d/0x160
+   uprobe_flush_pending_mm+0x199/0x260
+   copy_process+0xd0e/0x1550
+   kernel_clone+0x116/0x3a0
+   __x64_sys_clone+0xcc/0x100
 
-Teach is_optimized() to recognize the half-way state, and let the 1st write
-of int3_update_unoptimize() skip what is already done.
+Treat the breakpoint removal as best effort. arch_uprobe_optimize() marks
+uprobe as not optimizable and byte 0 stays a breakpoint. set_orig_insn()
+returns the error. Drop both WARNs.
 
-The failure wasn't reproduced, but the state can be made by hand. Attach to
-nop10, call it to get it optimized, write 0xcc over byte 0, detach.
+This depends on the previous patch. Without it WARN was the only sign of
+the bytes that set_orig_insn() cannot restore. Hence no Fixes tag.
 
-"uprobes: Replace dup_mmap_sem with per-file synchronization" needs this.
-There fork() removes the breakpoint from the child's mm. When fork() is
-killed in the middle register_for_each_vma() removes it for the second
-time.
-
-Fixes: 554ba38456da ("uprobes/x86: Move optimized uprobe from nop5 to nop10")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Acked-by: Jiri Olsa <jolsa@kernel.org>
-[ jp: updated the last paragraph for the new fork() path ]
+[ jp: retested the fork() case and updated its description ]
 Signed-off-by: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
 ---
- arch/x86/kernel/uprobes.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ arch/x86/kernel/uprobes.c | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-index fc07bcd0f462..b219e48734e5 100644
+index b219e48734e5..5946e49b87c0 100644
 --- a/arch/x86/kernel/uprobes.c
 +++ b/arch/x86/kernel/uprobes.c
-@@ -896,6 +896,9 @@ static int verify_insn(struct page *page, unsigned long vaddr, uprobe_opcode_t *
- 	case EXPECT_OPTIMIZED:
- 		if (is_opt_insns(&old_opcode[0]))
- 			return 1;
-+		/* An earlier attempt got this far and failed, nothing to write. */
-+		if (is_swbp_opt_insns(&old_opcode[0]))
-+			return 0;
- 		break;
- 	case EXPECT_SWBP_OPTIMIZED:
- 		if (is_swbp_opt_insns(&old_opcode[0]))
-@@ -1109,6 +1112,17 @@ static bool __is_optimized(struct mm_struct *mm, uprobe_opcode_t *insn, unsigned
- 		s32 raddr;
- 	} *call = (struct __arch_relative_insn *)(insn + LEA_INSN_SIZE);
- 
-+	/*
-+	 * INT3 followed by the rest of the optimized instructions is what is
-+	 * left if int3_update_optimize() or int3_update_unoptimize() failed
-+	 * half-way. It works as a breakpoint, but to restore the original
-+	 * instruction it has to be unoptimized like a completely optimized one.
-+	 * The same has to be done if a debugger has put its INT3 on top of an
-+	 * optimized uprobe. The trampoline can be gone already, so do not look
-+	 * at the target of the call.
-+	 */
-+	if (is_swbp_opt_insns(insn))
-+		return true;
- 	if (!is_opt_insns(insn))
- 		return false;
- 	return __in_uprobe_trampoline(mm, vaddr + OPT_INSN_SIZE + call->raddr);
+@@ -1170,11 +1170,8 @@ int set_orig_insn(struct arch_uprobe *auprobe, struct vm_area_struct *vma,
+ 		int ret = is_optimized(vma->vm_mm, vaddr);
+ 		if (ret < 0)
+ 			return ret;
+-		if (ret) {
+-			ret = swbp_unoptimize(auprobe, vma, vaddr);
+-			WARN_ON_ONCE(ret);
+-			return ret;
+-		}
++		if (ret)
++			return swbp_unoptimize(auprobe, vma, vaddr);
+ 	}
+ 	return uprobe_write_opcode(auprobe, vma, vaddr, *(uprobe_opcode_t *)&auprobe->insn,
+ 				   false /* is_register */);
+@@ -1197,7 +1194,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+ 	if (IS_ERR(tramp))
+ 		return PTR_ERR(tramp);
+ 	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+-	if (WARN_ON_ONCE(ret) && new_mapping)
++	if (ret && new_mapping)
+ 		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+ 	return ret;
+ }
 -- 
 2.56.1
 
