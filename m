@@ -1,45 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429491;
-	b=1MxXkcAW1rbaDj6sirbke7gXcrS2SEt97TPUuroYRojbTAcgXjuidSoSCubzftDEQ9ij
-	 p7Q4v5f/QD1e7WTCppoYTFhAHKI5DWfEYZrnpPwfRGpefC7IcHQwdAEL4BwTzQF/ITzia
-	 bLC5Q3ZrmxBQoAfaLg3YSpL35uWka28Sq5v86/ZivTJoMHdgqvT33HS7oihafnV6VjJJJ
-	 oRQThZwSQNE8tkW1bCj9eDua0wCgHaqS0jbpDPwzWXUq9ZwTPKTDQ/GazFm+grjOPk3xN
-	 pqmQAFeNRcvTZT+WFWAgvANL0LtnCMzJmp6bGQ1JQ/kO179ayx0yStqJfn+Gy2x2c9w==
+	t=1797432766;
+	b=zWAHDtkfvhkcwSq4Rn7pQ0I3jwx+/qPWf3B2zjXM82p1Mq7EQM/3DPrLLesNKhE+iunR
+	 y9LkO0QfO3x/HYRCQiPYlPJGKmtUTo2KoTRE8iR5N7Fs+xMKMhEMiSBiqdkjfVUcyms3v
+	 bjqtM0vTGJDIrsquxAB1/0FqJujLJKBbosV/gCpkkiaCDXlf721QAHBMO2J6ddLSqv+Z/
+	 Kf9Ewa2cPEsgvLugpNaAuw9Sc35lLC7ggDA9/uXwULSWGlqjustTPocgDPU3ZyxM7LxRP
+	 HMs3tXT1lm6q3yFqgs5cTJdFdcgzKcAwDs90JXE0ESfdnuTBH9r2/K0t+uvX1aIxQOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429491;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=Ll/+RdAj719xvXS+HXGzbyQOilS7Zbknwg+TdT7nYg0=;
-	b=b3yu8UU3tD8Fyrh1f4Gat67FwTF23jOUaKAMlc+LnLbXHi7GNEZxipxDdzPTLutQYOLk
-	 7t7M1oHHijMFiwSMRQHz4YH2pf25yv/qi63BAtf28rp1TNe4fNNfXUfLKnGyyT3Z8n82R
-	 smmDIRaNBuebo9bLGdSR/hVQQWLVY5IFjaXVkIsjBCKYglJLy4/CJCFtObZbhTd5Uzf//
-	 2Z4fu9C9uVDUN8qaSGhQ+iyzO60w3SUY5+Y1Rz6AWwCX8V656KRiXRRCI+cKClzbdmHDa
-	 E3akeZbwiIjjjcZLa3ReM3DqvTwdqsOa2mp6CC/FLZs67Q3mcMzutwnYM30Vg/OpMvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432766;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=pyVbClbREeWTetw3WclPEe4M5nAqiywzsGDFpGgqc1g=;
+	b=b4aiZryM8v9b44Ya3QhOt57lkYrB3xCUiXVoleTDXni6j7KtjjRletaZqjLzezPaVaRz
+	 PRGJdnSbNY/R3mTXiGtGyAKcjPUwXDJroFkGP1RnYDeQ0fwdufv7nxJBaYip/ddqlaWWw
+	 Ue9NYh7gH2CLwGoUyHqoYqqLPhI9/zAA2GWFjAo6c723zzFfJdH24oFYEmEbTQhfBQG2A
+	 /ee1YuU1eXzUv/LoJIwxxjY0MEQqS2+7N20jT81a0TKD/jFUpd5AZFcRFrATNAei3DDWY
+	 OetFx0DDEkteenrlkFcS6/e270UfUv+hVmNd8R5yPPcASUoFDJ04z0XL+eOW6Vltzrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wb/hnLsZ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9353606A32D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 13:58:11 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=F2t342hF;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D92A0606A320;
+	Wed, 16 Dec 2026 14:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D92A0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wb/hnLsZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA6F11F00936;
-	Wed, 16 Dec 2026 13:58:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797429491;
-	bh=Ll/+RdAj719xvXS+HXGzbyQOilS7Zbknwg+TdT7nYg0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Wb/hnLsZFIIgqGZJ4NzCGnW2nC64Sq5l3wqcgo2hVAa6uZK/MTeOszjsh1iSc0vxR
-	 2zpCdmH302kP/41hm6QUytz1yhFCFtz1ueaIRGHSEP1aVyqN706oYovIx3LFtG//+y
-	 E2SL9S5uUzitdKwQUZ/R6Xhc+jLKc23YE5dOA0XOqbAgXrAPNYXoBsNAghCcmK3XiA
-	 tQI7j1CVVic4vZ+Ci+6ZuUggXzHzgkojLwDcRDYWIZr+ErT/RyrWLPfIoEM9S052rS
-	 26lVB+p0oQmRbIjW0lUaMH2CmE3z3gAyqbsKkfzn9XoqBR39ppUnzRPIuXp+z4N9VT
-	 Ner8qy3G6zxHw==
-Content-Type: multipart/mixed; boundary="===============1507501255093879212=="
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=F2t342hF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=F2t342hFIgPt/DaXN6vA3cuFb0RKn/m+FwXC1XC6ZJfVc//9NotK2JWKqlhRTFV++8a/18vmSRVJ9
+	 5KeeSNrdSdzkn28zu6DCz2CRVz++uLPKAvtAbgsIKUI1HOxrjV4Y0zcRtBE3vZzE75IzyFej6BRebd
+	 /lp4tTo2vd4fA2qw=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b22a5b456c-136eb;
+	Wed, 16 Dec 2026 22:52:40 +0800 (CST)
+X-RM-TRANSID:2ee76b22a5b456c-136eb
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b22a5b604e-8e9c6;
+	Wed, 16 Dec 2026 22:52:40 +0800 (CST)
+X-RM-TRANSID:2ee56b22a5b604e-8e9c6
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v3 3/3] virtio_net: keep the XDP program across suspend
+Date: Wed, 16 Dec 2026 06:52:36 -0800
+Message-ID: <20261216145238.10339-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-270202@kernel.org>
+References: <20261214082314.15115-4-yanhaishuang@cmss.chinamobile.com> <sashiko-outbox-270202@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,115 +84,44 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <76a5833868071f11267c6237bc96746a9fc4acbbb02509a5a904caa0c7e4a69b@mail.kernel.org>
-In-Reply-To: <20261216131642.27619-2-a.s.protopopov@gmail.com>
-References: <20261216131642.27619-2-a.s.protopopov@gmail.com>
-Subject: Re: [PATCH bpf-next v5 1/5] bpf: Use the prototype of a module function for a vmlinux ID
-From: bot+bpf-ci@kernel.org
-To: a.s.protopopov@gmail.com,bpf@vger.kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,vmalik@redhat.com
-Cc: a.s.protopopov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 16 Dec 2026 13:58:08 +0000 (UTC)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
---===============1507501255093879212==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Most of these need an XDP attach or detach while the device is frozen.
+Freeze and restore only run during system sleep, after user space has
+been frozen and before it is thawed, so that needs a link release that
+was already queued on a work item when the system went to sleep.
 
-> bpf: Use the prototype of a module function for a vmlinux ID
+On Tue, Dec 15, 2026 at 08:26:29AM +0000, sashiko-bot@kernel.org wrote:
+> - [Medium] virtio_net: restore error paths drop XDP without resetting
+>   driver XDP state
+> - [Medium] virtio_net: virtnet_xdp_set() frozen_xdp_prog guard allows
+>   UAF on freed queues
 
-TL;DR:
-- Design question: the unconditional remap of vmlinux FUNC IDs to module IDs
-  may not match the direction agreed in the v3 thread (refusing mismatches)
-- Comment and commit message wrongly imply the vmlinux ID fallback is always
-  correct; a module function lacking BTF keeps the vmlinux prototype
+The queues were already freed in these states before this patch: after
+a failed restore, or while suspended with no program kept. A failed
+restore also leaves the device unusable anyway.
 
-> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-> --- a/kernel/bpf/btf.c
-> +++ b/kernel/bpf/btf.c
+> - [Medium] virtio_net: virtnet_restore_up() enables XDP before
+>   virtnet_set_queues()
 
-[ ... ]
+The device is attached and opened before virtnet_set_queues() too, so
+normal TX has the same short window. This patch does not change the
+order.
 
-> +/*
-> + * The address of an attach target is looked up by name in the module. Take
-> + * the FUNC of the module when it has one of that name. Otherwise the dedup
-> + * merged it into the FUNC of vmlinux.
-> + */
-> +u32 btf_remap_func_id(const struct btf *btf, u32 id)
-> +{
-> +	const struct btf_type *t;
-> +	s32 own_id;
-> +
-> +	if (id >= btf->start_id)
-> +		return id;
-> +
-> +	t = btf_type_by_id(btf, id);
-> +	if (!btf_type_is_func(t))
-> +		return id;
-> +
-> +	own_id = btf_find_by_name_kind_own(btf, btf_name_by_offset(btf, t->name_off),
-> +					   BTF_KIND_FUNC);
-> +	return own_id > 0 ? own_id : id;
+> - [Low] virtio_net: virtnet_restore_xdp() skips clearing guest offloads
+>   after reset
 
-Is the dedup the only reason the module BTF can lack a FUNC of that name?
+This is part of the guest offloads not being sent again after a reset,
+which predates this patch. I plan to fix that in a separate patch.
 
-scripts/Makefile.btf passes pahole --btf_features=...,consistent_func (and
---skip_encoding_btf_inconsistent_proto for pahole 1.25).  With those, pahole
-leaves a function out of the module BTF entirely when, for example, the
-module has same-named static functions with different prototypes in
-different CUs, or the parameters use unexpected registers.  Such a function
-is still in the module's kallsyms.
+> - [Medium] virtio_net: virtnet_freeze() rtnl gap races xdp detach with
+>   virtnet_xdp_xmit()
+> - [Medium] virtio_net: RTNL gap in virtnet_restore_up() deadlocks
+>   napi_disable()
 
-If vmlinux has a FUNC of the same name, libbpf passes the vmlinux ID for
-"mod:func".  Then btf_find_by_name_kind_own() returns -ENOENT and the
-vmlinux ID is kept:
-
-    own_id = btf_find_by_name_kind_own(btf, ..., BTF_KIND_FUNC);
-    return own_id > 0 ? own_id : id;
-
-bpf_check_attach_target() still takes the address from
-find_kallsyms_symbol_value(mod, tname) and the prototype from the vmlinux
-FUNC, so the program attaches to the module function with the vmlinux
-prototype.  That is the situation the commit message describes.  The
-behavior is not new, but the comment and the commit message ("Otherwise the
-dedup of BTF merged the module function into the vmlinux FUNC of the same
-prototype and the vmlinux ID is right") say the fallback is always correct.
-
-Could they say that it is right only when the dedup merged the function,
-and that a module function without BTF keeps the vmlinux prototype?
-
-[ ... ]
-
-> diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-> --- a/kernel/bpf/syscall.c
-> +++ b/kernel/bpf/syscall.c
-
-[ ... ]
-
-> @@ -3069,6 +3069,7 @@ static struct bpf_prog *bpf_prog_alloc_attr(union bpf_attr *attr, bpfptr_t uattr
->  					goto put_token;
->  				}
->  			}
-> +			attach_btf_id = btf_remap_func_id(attach_btf, attach_btf_id);
-
-In the v3 discussion Andrii Nakryiko said he is in the refuse camp: the
-kernel should not guess the user's intent when a module BTF FD is paired
-with a vmlinux FUNC ID.  He also pointed out that if the module has two
-FUNCs of the same name, the kernel now makes an arbitrary choice, which adds
-a new UAPI decision surface.
-
-Jiri Olsa suggested accepting the pair only when the module has no FUNC of
-its own or its prototype matches the vmlinux one, and refusing otherwise.
-Andrii called that a decent solution, and later asked whether to fix
-pahole/libbpf first or fix the kernel first with Jiri's behavior.
-
-This version still remaps unconditionally and never refuses.  Is the
-remap here the agreed direction, given that the last message in the thread
-does not record an agreement?
+These need that detach from a work item during system sleep. If the
+maintainers want them closed, I can clear the queues' program under the
+same rtnl section in v4.
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49808010121
---===============1507501255093879212==--
