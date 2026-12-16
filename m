@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426536;
-	b=Gb8drmWJkQdB0qWMuHRaeDKBtooZu4KsXM8yGeCm15A7dumhTH/8jsE486VHSAy16JNV
-	 oYzMWzd7TRf5a+G02SiM7DV/SjjhPjKiEljLwEvDDFLU5JnhvBTkyYEPaLCHHY+30Jswy
-	 Eq7ctgHqDbF/E55snDnb9waWFpEIN3IQ+2NXqKUBpYAA5IqsLpLEWMOvpT6lK+vEoaUPP
-	 iYqy4xEudI7b+HjFsDAn8Bq4puTkpRIIr0OKcIl5YxXNysaXG+NWnLGU4ETOEQMk4vcvV
-	 I7PWXPx6vXVRhjp3N9uHqjFV5g9yGfazXcQO3XaFdSra1C7FuKKuG5QzgU2mtJHI3Xg==
+	t=1797426851;
+	b=HDnnL5tGkv9C39FfTLCN1/VrHYF22xBUVWMhcMpKs/mvcTbGCI+ccJJnRIl/YXuFrdWL
+	 eunPPoPrKiKoYDfAT6IJtF/3/HwCM2OBsgfZ+F51Twoec6mxIBGl+qbB16t/ThzxT15Pt
+	 EfCkweTmEF6bd9GrlmDmlFSEq79n6Alqj63XgkxZlFfpNazCzb0gZqh0J//BMk/potpB4
+	 SIjttEsAE7LZ2sfXJsc6HruhvNfVm+P3h3aJBiB8xKBtJqs2R5kUINg6BRZVfxP50XK6B
+	 1r8GK/n/qLykxCFCwAtuY1bk+3UAobSo+FHd9Gy6ynW8u9o7m7n+Mn69YCQ4C102Mow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426536;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=1Q/A1yYM4wo0KQIiQAuRoxPsjHho0TpKu/7v/EeZcs8=;
-	b=cs0Pt00CmInUDPvxLBXwttdtMNy5sxx+F1KO72pZ78EqILUBiFWPNoYFfoYphK7iGjrB
-	 r6oYk8llvgse0cXoRj9jbDwDxxECvxn7J4Je4tydHWVOssd65s5y2PQIcP1D7jRPLIYeV
-	 dOvLGxcuDr932EXz0ohRA6PygDMLPt783eNuYzlEFTADRHIAcS8mxKOptsRrPGnkiFSIi
-	 stRum9pgcp8/6QtneWvXfvIkLocPfDN3j4JCxBuF/LpIRhqbp0quaaHKwmmNWxXYVAmOA
-	 dTlaYIHMNVZ7smQFxixmjBD04Cv1ZvX8GCjvEF+ypC+hwJnCF/jJlMSotTOjXEX020Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426851;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=L2FdiRLEcLjQkrOEUN1GPEZ5xmH2TzghiA+ldKglS4o=;
+	b=snizGBBrM3NTwWS2DNCUwyi3UAG8mawsYXXfYBhRgU8/o/h0qN6KfN9GJe4e6/z3M/iP
+	 ewf9j92VwXOzvToi+nGybHD+0sQ+Vu8V7BhcmwOsJQvHy1y7UVQ+Lksyi2TmkQgDbZWNf
+	 YeQFTSWTs121KIyl2jImq8lJ3co9Ca9zdiNgIwlxFBQCQEdIZhYD5DVIDstctMpUuYWlF
+	 VRMi59g/OkURLm+EiYgzszfAj01et6ze1ZGS/ivMuYH2zqoW/pDkX2OmTlJp5JI5klF9+
+	 uJaqaUhwony2HKLUGx0dRE0fAUFwdYjJnd95dGOpEjysvX9AI6Q6jT1xZJvX1IgJbTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiIVhwik;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjGIzrfI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1DF606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 13:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F9E606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 13:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiIVhwik
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93B71F0156C;
-	Wed, 16 Dec 2026 13:08:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjGIzrfI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DB61F00936;
+	Wed, 16 Dec 2026 13:14:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426536;
-	bh=1Q/A1yYM4wo0KQIiQAuRoxPsjHho0TpKu/7v/EeZcs8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=JiIVhwikjSf4GMYoMUX7OLBV/NejqFMkXJbfnJmxixu0XPNxnQQxlqp5TCMY3LxRj
-	 HFNorR93EaFykuY92lef2PWfBq5msCCU88Z8T+Lb5a1f6FXt/0qq6sfi+JBC/Qmd+e
-	 bEFQLPZFN0bqBHlF2BKLBOAlZWKPwlbATVso3Oc4U0eWY5zU0IrmWYllFouOkARpb2
-	 2xBPa3Ru+ZqLni5Z2UOniX5uCrs19PLooCL+wuZO5s9p196dkXYQyT3XK4KYfE1Fom
-	 DXsDB1uwhDirDtmJ5kmYn1AAwqd5UrW83HXL0EnoEgOEwu+CJJovmUEvTeuH96msKh
-	 bdDM+Y/Pw15MA==
-Content-Type: multipart/mixed; boundary="===============4965314887006798872=="
+	s=k20260515; t=1797426850;
+	bh=L2FdiRLEcLjQkrOEUN1GPEZ5xmH2TzghiA+ldKglS4o=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=HjGIzrfI88brM09xO8zhzCZYBqSrpr4CR+3YCOm+vTu0B+ylM94tKZa1/h1v0AeH9
+	 tOvp4YYkHT6pajtI8J7Tp9mlu2alHNpYkB53hfChuujb80J6P8UiNr8kzxq5Sxccrq
+	 kzLKs8AlTtR95/8Mqv0Y0dhmpJtRxjM7mFMax467GWhtqOqGw/nXqqIzXR34dUDGcj
+	 ulQM3Po4ftvymxaa+JB1W+WWyr7osKBbMHI9c8DqgdDOprFeUHXw6cBRKjYjfKDtlA
+	 KqigQAARhQaf2ITKOmyEsC57wcfEy2ie0gboI+xp/6NcPZH4JT/4zcA7ZEsIAgdBv0
+	 l9MDpCkekKxEg==
+Message-ID: <sashiko-outbox-273055@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v5 4/5] libbpf: Take only functions of a module
+ for a module glob
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anton Protopopov" <a.s.protopopov@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <20261216131642.27619-5-a.s.protopopov@gmail.com>
+References: <20261216131642.27619-1-a.s.protopopov@gmail.com>
+ <20261216131642.27619-5-a.s.protopopov@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,58 +60,77 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c3b850abd22a5bc7e29ac8a317165d4b504e41c507e07297fec27167c54eb715@mail.kernel.org>
-In-Reply-To: <20261216-token_narrow-v2-3-fdee7a31c2ae@meta.com>
-References: <20261216-token_narrow-v2-3-fdee7a31c2ae@meta.com>
-Subject: Re: [PATCH bpf-next v2 3/4] libbpf: Check enum bpf_features when a feature probe fails with -EPERM
-From: bot+bpf-ci@kernel.org
-To: mykyta.yatsenko5@gmail.com,bpf@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,kernel-team@meta.com,eddyz87@gmail.com
-Cc: yatsenko@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 16 Dec 2026 13:08:54 +0000 (UTC)
+Date: Wed, 16 Dec 2026 13:14:10 +0000
 
---===============4965314887006798872==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] libbpf: libbpf_kallsyms_parse() truncates long symbols and drops
+  sym_mod
+--
 
-> libbpf: Check enum bpf_features when a feature probe fails with -EPERM
+commit d4f30f09ed67b6f45842344c8c55c53df91bc4c6
+Author: Anton Protopopov <a.s.protopopov@gmail.com>
 
-TL;DR: Commit message only: the claim that libbpf reads kernel BTF only once
-per process looks inaccurate, since only the new enum lookup is cached.
-Suggests rewording.
+libbpf: Take only functions of a module for a module glob
 
->     libbpf: Check enum bpf_features when a feature probe fails with -EPERM
->
->     Per-CPU data and the fd_array and arena features are newer than BPF
->     tokens, so libbpf still probes them. If the token does not allow the
->     program type of a probe program, the load fails with -EPERM. Then look
->     for the feature in enum bpf_features of the kernel BTF. The per-CPU
->     data probe still creates its PERCPU_ARRAY map first, so a token that
->     does not allow this map type makes the feature missing. A new column of
->     the feature table gives the name in the enum.
->
->     libbpf reads the kernel BTF only once in a process, except after a
->     temporary error.
->
->     Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
+This commit updates libbpf_kallsyms_parse() to pass each symbol's module na=
+me
+to its callback and filters vmlinux BTF functions in
+collect_btf_func_ids_by_glob() so a module glob only keeps functions present
+in that module's /proc/kallsyms symbols.
 
-Is it accurate to say libbpf reads the kernel BTF only once in a process?
+> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+> index 84f51ed00fd56..28e6eaeff5e3c 100644
+> --- a/tools/lib/bpf/libbpf.c
+> +++ b/tools/lib/bpf/libbpf.c
 
-The once-per-process cache is the static res[] in feat_in_kern_enum(), so
-it only covers the enum bpf_features lookup.  libbpf still loads vmlinux
-BTF elsewhere: bpf_object__load_vmlinux_btf() does it for each object, and
-libbpf_find_vmlinux_btf_id() does it on every call.  The new lookup also
-does not reuse obj->btf_vmlinux, so a token-based load that reaches this
-path reads vmlinux BTF a second time.
+[ ... ]
 
-Could the sentence name the lookup, for example "libbpf reads the kernel
-BTF for this lookup only once in a process, except after a temporary
-error"?
+>  static int libbpf_kallsyms_parse(kallsyms_cb_t cb, void *ctx)
+>  {
+> -	char sym_type, sym_name[500];
+> +	char line[1024], sym_type, sym_name[500], sym_mod[64];
+>  	unsigned long long sym_addr;
+>  	int ret, err =3D 0;
+>  	FILE *f;
+> @@ -9758,28 +9759,30 @@ static int libbpf_kallsyms_parse(kallsyms_cb_t cb=
+, void *ctx)
+>  		return err;
+>  	}
+> =20
+> -	while (true) {
+> -		ret =3D fscanf(f, "%llx %c %499s%*[^\n]\n",
+> -			     &sym_addr, &sym_type, sym_name);
+> -		if (ret =3D=3D EOF && feof(f))
+> -			break;
+> -		if (ret !=3D 3) {
+> +	while (fgets(line, sizeof(line), f)) {
+> +		ret =3D sscanf(line, "%llx %c %499s [%63[^]]]",
+> +			     &sym_addr, &sym_type, sym_name, sym_mod);
+> +		if (ret < 3) {
+>  			pr_warn("failed to read kallsyms entry: %d\n", ret);
+>  			err =3D -EINVAL;
+>  			break;
+>  		}
+> =20
+> -		err =3D cb(sym_addr, sym_type, sym_name, ctx);
+> +		err =3D cb(sym_addr, sym_type, sym_name, ret =3D=3D 4 ? sym_mod : NULL=
+, ctx);
 
+[Severity: Low]
+Can this truncate long symbol names and drop sym_mod as NULL?
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+KSYM_NAME_LEN is 512, so /proc/kallsyms entries can have symbol names up to
+511 characters.  With sym_name[500] and %499s, sscanf() stops mid-symbol for
+a 500-to-511-character name, fails to match '[' against the remaining
+characters, and returns 3 instead of 4.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49798731127
---===============4965314887006798872==--
+libbpf_kallsyms_parse() then passes sym_mod as NULL, causing module_syms_cb=
+()
+to skip the symbol and collect_btf_func_ids_by_glob() to omit it from a
+module glob.  Sizing sym_name to 512 bytes and scanning with %511s would
+match KSYM_NAME_LEN.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216131642.2761=
+9-1-a.s.protopopov@gmail.com?part=3D4
