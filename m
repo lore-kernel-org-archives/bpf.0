@@ -1,100 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401523;
-	b=l+eSUV3bJSDlvX1FuWuQsXBVQIxXuMFyFX3XhwfmU25nBKG+08kciKUAJtCe62/Q6HdE
-	 CuGCtqX0a24BPhzVvZpoRy5fC0jbW5Kz/bdckaMBKck3SLjgv9C9w2Eyp88SMybghW3Km
-	 eG7uMNbDYkwLIDKrI6cEskPfFwvYhUToCJr2I2e1AYPYpvTRaTDFFKylbNftOdHe2N/KC
-	 c5qSwvoLSEkgyvsvpXvlgGcxTd/E2DfTGV74TVtfW3coBr6rq/WdXYX6rBmW3A4IYpCAQ
-	 XxonkAWwTZ5y9W45UE5mlVS2g2OPWXD+eSbtYGtNQGO25cNCRAnusyk0ou8Bd+TTyvg==
+	t=1797402098;
+	b=lk7zOmZe3BB1Xc2PVRacAo6o87Cw5QIQk8YY/LmKwPLc1uabHOU3rj57XSC8iq0MRTGq
+	 dxTAyyoKldtc7vMY52X2yGI+Z+xefrTRHkukqUWO2AO678dTl8E3Az9fPggoqK2RPVCTN
+	 QkQy0gJZrHWaJNx2LT7jz0GuGHpeODN1tY41JhpecA8LQoX4X3t4fXpzVV5ECn/Z0UYi+
+	 nxXrIrVJEsIIbR4MzAS3Quyl/qRhTnwqyQ5gN7l97zgjFL9FN3FQPudXpk/6OK+ZY5Ufb
+	 JtG2UUywgmyEVsdK2C/Zr51H/pQHdPk+eGEfYs0UPtcIPdaNQKyV4U+qVQXGbOlGjTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401523;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=u2zQpzWByWYKDzjE9LNz2Lf7R78hOchicezuKz8e65g=;
-	b=xGWA4B/pBELkav+U1sQikkgmyTHv4cXMt+Awe44Bx4Z8PypiXLulJ30s0MHhOt4bO3iQ
-	 k4lA09d0iFl5E0gVxcjkNc3AYMdrLdn924CsB+Drye0KLP8b69XphNjcnE7Jdq5AT4Yid
-	 9vv0NM7VMa++o3btieo8PN5O/6T0awSjUPnIlizxBGOSv4nmAgvU0q3I/zet1+1RrbYZd
-	 L6KEmG1m1HJnl1BCgwebeXpeidrfjazSXzi+Wkh/qauRWIUBivJ8ru27Z9eC+ojJmmj5N
-	 JP+YTmv6++A0vxp/OL9lDia26s5Cxk0qWq1PrBsxVUc47AKCn+BQTU9/iFBjRRY91JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402098;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=h5YGrUi2BZQoJAdIO53k42QfLQisuXge7h/B0qDXShw=;
+	b=5ovpR7gM6QCIFocPwHsmXUeT0b7WHDMVeuuRIT5aAbfFfWprGMzwHnP7f7UwOsaT9lB1
+	 qxuNdwSOmtlqQjOeOR92DTwuzW3rziD5pLRMkd/P8SxqcEfa3dmWxdsXplP6X+chZsinc
+	 tKD5qKcT+N29aatijBFUq3v9bjl4WS/8Ah4zzb+ejqys+WA4TNB1JjhUZEAsW/flqPgc9
+	 7tDufsGsmwR/7aq7H6DgKoU3UAH0qwAaCa7z6vER7glaF2YbAiQKYcqrDVdDhzie6qhyQ
+	 4f4+r5oRmqfsXYlfpWH3OUM00pEHRwNHuZz8ZoU8JHKv1D9kkAy+0FubEyP/FoR+Lew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ATsUTErC;
-	arc=none smtp.remote-ip=74.125.229.136
-Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqeK6AfF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74588606A31F
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 06:12:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74588606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB686606A31D;
+	Wed, 16 Dec 2026 06:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ATsUTErC
-Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so353387c88.1
-        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 22:12:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797401522; x=1798006322; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=u2zQpzWByWYKDzjE9LNz2Lf7R78hOchicezuKz8e65g=;
-        b=ATsUTErCM8s84WKaiV7vbnTc/Fb7GtIBwqxTYa9Kd7kCxkQfBvSx/a55thCR6MH7hJ
-         u2PjJtjeLOvttOo/ADEybCKAr6r9Zk7zcnY1R8umZeaESHEIA28A3LEVXI16Q7ii3rZj
-         L7rtJH4W7MDzglz/Mcb7RQHsDoWmphfDEDnQWwC858k+M+ROCcOL2RpIdCLP2jtaLp8z
-         YWP1AEdenJMNf4jn0RyjeGJ8/rqrvTbLxkG9ml2eGObkNacm+9DOe4Oq9diDEmCG04k8
-         GN+Xn8aXg6MB7tM1sCwXnoCKPEEN894NYPXtF3FQsL6tZ4Jn41ONbhfHv67cyrgoxHK0
-         I8LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797401522; x=1798006322;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=u2zQpzWByWYKDzjE9LNz2Lf7R78hOchicezuKz8e65g=;
-        b=tq5Vm69DmLBhHjniwwQRT1lb4r9673bZzmOvx9Rxc4oBBD8JgIQHw0TV4kOWmiW0SH
-         j+Bo6d4eXJmhkw8tUolyzYkDaJtNTBSlHdAclUhmjczPwrq6QcotdX/moyGPFHuvMRIN
-         cn9LmW7iOZYpRuubZmvqNmdOOY6W7Tw9Z/HlW5EfZ4PcdCqy4pBPm/7uKxDoMIIFFU+3
-         LAYRDIhmzBem+nuo1a2yB9L9ILAcs1h67z4zncRcNn+FTWCe6kdxT6ZDMz2SD+93xBps
-         GkQNJkfqNwS14/0qp1gt4GqbkJUGdeA1bMzJ7cDrSFaq4ToLUVYMSPWaoFdq8AzHPKX5
-         Ww+w==
-X-Forwarded-Encrypted: i=1; AL+hErFDnDkKqRtFqF7bX8Nc5dFeYPkxN4fG+S6AevOFnTCs23n2EUs05YHhy6718Nr4ENVCkLQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHqUBuZhj6DMUFEA9dfnJH1WzQVQjJeUrWbE6KbSxo7iboFaZx
-	x0iMcif5gXyq3xAyNlzawVXiQFisy2YJBiX5rtRDz++DMKSrEdnR6kOr
-X-Gm-Gg: AZFdTZcOe3A+QZr5ZImGpoh5Jba5iseaZmqZS6O2xWiV5zjopRgb8viqzBfE3Gspj06
-	ek0bqE69HPMzJOqWWJTgbesFZbVW3NhVwfoAr6UcAxcOtQA0X+5x5lhVU2f6/dsTcOWrR9u+wJm
-	AYFwYOUpdc7E0yEq5pliQ0jwXonmsI6Djz9HwAJladi52tTXludrH2pCOK08Yo9+SYeX9tisnNv
-	AdBn9xsnY61BCf2sqMm9HFilAmEKCsQNydP/FclgSTEr0Wpqh3N7GE+Dc8gMrLvysFSuTgzWL3o
-	pLWhOhsUZl015tiNcNPPo0ix9XTx5O2+2haBpX+GEZ+xMNPRbne78McZ/0eOEa/kmEWWOvT5Vpw
-	/Z/YIMbrQn31l62Op0MxJGAE5KxJkLdcE3MRp0/F/uMBu6nbWctQ7R+VnRBkeVxuvIN4RmqWOjc
-	6FNMYO2ikESa71UCfhwXU0vlv/1YL5OLXzL2Er9tcg5N0QtcVnFmRVzDyiDRwi8k8udaRfRJDDf
-	Z/qlsNnminFp8xT98pAGWwpWFWczRSskiVO7lkp34673esH2z9umgXaKpGXYGUjDABkKFWDSanu
-	+NgEZVubHJbqFQ1LSoNBWDvf19b4lbP6cJ9QOkETVqnEEJjWG2P5rGbnKbBzfTuagQaW5uUj0kv
-	7aTYZchYoXA==
-X-Received: by 2002:a05:7300:30c8:b0:386:c3c2:a37b with SMTP id 5a478bee46e88-38a5744ff0fmr1535595eec.4.1797401522451;
-        Tue, 15 Dec 2026 22:12:02 -0800 (PST)
-Received: from [127.0.1.1] ([108.181.4.107])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a30316sm10141116eec.16.2026.12.15.22.11.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:12:01 -0800 (PST)
-From: Zixin Wang <w1355457260@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org
-Cc: Pavel Begunkov <asml.silence@gmail.com>, linux-api@vger.kernel.org,
- Christian Brauner <brauner@kernel.org>, bpf@vger.kernel.org,
- Shouvik Kar <auxcorelabs@gmail.com>
-Subject:
- Re: [RFC PATCH 2/3] io_uring/net: allow filtering on SENDMSG destination
-Date: Tue, 15 Dec 2026 22:11:42 -0800
-Message-ID: <179740150271.711611.3743195024614287192@gmail.com>
-In-Reply-To: <7afef1af-73ed-4815-b961-ef96ff68a2e3@kernel.dk>
-References: <20261215-b4-io-uring-sendmsg-bind-v1-0-cfc3b2e4a8c2@gmail.com>
- <20261215-b4-io-uring-sendmsg-bind-v1-2-cfc3b2e4a8c2@gmail.com>
- <7afef1af-73ed-4815-b961-ef96ff68a2e3@kernel.dk>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqeK6AfF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13D991F01562;
+	Wed, 16 Dec 2026 06:21:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797402098;
+	bh=h5YGrUi2BZQoJAdIO53k42QfLQisuXge7h/B0qDXShw=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=kqeK6AfF2uN7R1V3QjTtRr2RSHu95nUt3Ro9/2OPyRVV1RoseulIzW+Wm+sfQwxHY
+	 iEYij4euuoIx3NumVGY6r0IeF+uCB/3Cf4X4VMNiGCkcn2yhfkwmK2ylNmRSquBREG
+	 HAHKeWmSdTx6MOaq8z+GQ2rO2wEoPM8uQI/gVFL4r2c1U2A57Pn1vSBKdathRNzeUC
+	 CB+VkGsRYCXTdJ8Sb9tEihcczHFsmG4wU3KAq43HKBJr9Yh6Icm1bDSi6/H3xolp24
+	 qjdcy+AyiaK7sEZ3rM32G4kKUhVZMGjecGR4qBNjs0tBRENkSndnR+mG4uHegXZwIf
+	 yFo65e3+Zs5Qw==
+Content-Type: multipart/mixed; boundary="===============4685393467154227912=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,12 +49,94 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Message-Id: <3b275892e0e16971a2c103aba3cafc96243f7e5b3d3314c4d2c7d5caaa5e459b@mail.kernel.org>
+In-Reply-To: <20261216054342.1697307-4-kuniyu@google.com>
+References: <20261216054342.1697307-4-kuniyu@google.com>
+Subject: Re: [PATCH v1 bpf 3/3] selftest: bpf: Parse 3WHS ACK for Passive TFO.
+From: bot+bpf-ci@kernel.org
+To: kuniyu@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
+Cc: edumazet@kernel.org,ncardwell@google.com,davem@davemloft.net,kuba@kernel.org,pabeni@redhat.com,willemb@google.com,martin.lau@linux.dev,ameryhung@gmail.com,horms@kernel.org,kuniyu@google.com,kuni1840@gmail.com,bpf@vger.kernel.org,netdev@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed, 16 Dec 2026 06:21:35 +0000 (UTC)
 
-Hi Jens,
+--===============4685393467154227912==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Thanks for your review and corrections. I will carefully go through an
-updated version of the patches and run thorough testing and validation.
-I will send v2 once it is ready.
+> selftest: bpf: Parse 3WHS ACK for Passive TFO.
 
-Thanks,
-Zixin
+TL;DR: Test issue: wait_for_estab() polls only ~100 ms, but the client's
+delayed ACK may take up to 200 ms, so the new hdr_opt_tfo subtest may fail or
+be flaky.
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c b/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
+> --- a/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
+
+[ ... ]
+
+> +static int wait_for_estab(int fd)
+> +{
+> +	struct tcp_info info;
+> +	socklen_t len;
+> +	int i;
+> +
+> +	for (i = 0; i < 100; i++) {
+> +		len = sizeof(info);
+> +		if (getsockopt(fd, SOL_TCP, TCP_INFO, &info, &len))
+> +			return -1;
+> +		if (info.tcpi_state == TCP_ESTABLISHED)
+> +			return 0;
+> +		usleep(1000);
+> +	}
+> +
+> +	return -1;
+> +}
+
+Can this loop time out before the 3WHS ACK arrives?  It waits only about
+100 ms (100 x usleep(1000)) for the passive TFO child to reach
+TCP_ESTABLISHED.
+
+fastopen_connect() does a blocking sendto(MSG_FASTOPEN), and settimeo()
+gives it a non-zero SO_SNDTIMEO.  So tcp_sendmsg_fastopen() ends up in
+inet_wait_for_connect() with sk_write_pending incremented:
+
+    sk->sk_write_pending += writebias;
+    while ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV)) {
+        release_sock(sk);
+
+The SYN-ACK is processed from that release_sock(), and
+tcp_rcv_synsent_state_process() sees sk_write_pending:
+
+    if (sk->sk_write_pending || ...) {
+        inet_csk_schedule_ack(sk);
+        tcp_enter_quickack_mode(sk, TCP_MAX_QUICKACKS);
+        tcp_reset_xmit_timer(sk, ICSK_TIME_DACK, TCP_DELACK_MAX, false);
+        goto consume;
+    }
+
+All of "TFO" went out in the SYN, so the client has no data to carry the
+ACK.  The ACK is therefore held until the delayed-ACK timer fires,
+TCP_DELACK_MAX (HZ/5, 200 ms) after the SYN-ACK.
+
+accept(), recv() and memcmp() take microseconds, so wait_for_estab() gives
+up after roughly 100 ms, before the ACK arrives and before the parse_hdr
+hook can run.  Would the subtest fail most of the time, or be flaky, even
+on a kernel with the preceding fixes?
+
+The existing fastopen_estab() test in tcp_hdr_options.c doesn't hit this
+because it calls shutdown(), whose FIN carries the ACK.
+
+Could the test poll for well over 200 ms (for example 1-3 s), or use
+MSG_DONTWAIT or a non-blocking client socket so that tcp_send_ack() runs
+immediately?
+
+[ ... ]
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49730057614
+--===============4685393467154227912==--
