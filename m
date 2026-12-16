@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381759;
-	b=f0E4Z6hCqeW0vIayvmK+9BOzV1A8bEOudrm8ZDg8LKyJ+Jv1IBvVdd7pKaO/rEWcqbKg
-	 YaCFtz72LHMwytS5P43OvCLcFW/OpSMxR4h4cJqsRE+nUwpMxV8183nYDNJlOZaZXVjry
-	 ZY7zJ7UCbTPy/hVqALGRhCOq8n4S2jrslnZZqUPQbGwFlMAUiBxNhXswR13WMaYCDeqUg
-	 XHGo5+DC7W9pERqT8DSLF8w1fgY5toglIfMzem+5eYbQccpM3PjBrgUWofy2TPJ/5Rjes
-	 oViarJIa5+aFEf9D6kVOTUBvvOj4yN+Z/l7VIgyLMaEiKGyUlaqQEmGtkpa/hPsUzfg==
+	t=1797382590;
+	b=h1oRAFiwsTG+0uLCpih7qCdRNaeRQcyIGATAYijPXwC40sJOoVR548k5EGP0Tyd77Mq3
+	 KiiIUSIljMyvmaM9KnB7zyQBNtNEl23E3G/uOT/GfTU6hmnDn8WLca9+weo9NNkH9x3pV
+	 3fksiXCWV42jij9V2IF8bWsNzJySxKTIg9ldOJYxurkyocll/f43PDs0NsrPspoAoC/fe
+	 1KgixztZbpoOAXuybEJx4x1no15jpDQTmYs/DlSuULrX092Ikg1KU/SxmMeKkhm6q0g4f
+	 uinO2eNVIYfyVMtjZ0hH1MtHr5RDnfk3SLd0d+s5ipuwDywlN/CHiY/J27+0E8Ex07g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381759;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=OftY7sLZ/SUkPNXyI/0m0gVOx0NUtAXX8hvd0IOVdWo=;
-	b=fl+6NwrcSg0v3JN0vm+Mnd2nZDnptLMA9SyyUr3OzwD3TYUKyIjhSJlGtdnm7XNuyf61
-	 Epre2y2nkyQWM2eSjerGTODSBkvT+LGV9T+xPLjoSI4CsRAUbq67wG4ouGWGMfrqn+J/s
-	 AhTMz2dy2C2KJ2qdhHRMCwJw+mcgu7b6ELqOCAzS2aFNtjdBaI/9XUcfUSVFrhDZAfbLZ
-	 jv09b0TDNUou7mjhzL5ryktLrA1wNPjHF+cvpLW1OFYfxeD5kqCOQsfuZ3d8cT1oztnxt
-	 U/qf7gUh+lOtga9ZNBO0Oa1OLjU5QI22SZWcw7Pxxhv8jyloED8ZGQlA22YhQ6Catfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382590;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=eWjAIEQ+7y3HBwLX58qCmqFpQe7z4bwITCU91orIrwY=;
+	b=U+B61MrjTnLqC/UQkIs9nwo9el7ItE2G0VXHOH1WxKqwnIApeThCqy5d7UoboGz1MySb
+	 HXK6nNXfK8Dsjcipx+z7ffXSmbTzZ11pYCxSABw6mX+cvpDSRnBAwJCmmrh+U0M5xP0il
+	 NC0x2RNSSBAnpK410DEoD85iDlbRRRR8ck9uNhW/tcrKYyT4iBH1y437hDejL+YAUl2/a
+	 rASdiH6QtqXSloPSWvariE9QYquJbxdgbd0Iku1y+I2sBaduyGBliXTgPrs/Jtojt8XED
+	 kHTtPmYVPUvczcE/e4h5Vv8RFrVwbdVCbiz+W/dy1wK23IcHouIU75DxBXiEbF/DcJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFqggPeE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAPFyF2d;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9417606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 00:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DB8606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 00:56:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32DB8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QFqggPeE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 568F01F01565;
-	Wed, 16 Dec 2026 00:42:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797381759;
-	bh=OftY7sLZ/SUkPNXyI/0m0gVOx0NUtAXX8hvd0IOVdWo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QFqggPeENOK2FkpXW9ySnoE5YU258+UsQtFa5a8g+ORRbzZrW2A/AM/3oeiWEO2VY
-	 rNniqaiHG7q8dY/GKIMLSgtXGFToCEXzduHpCYIEocNAjutfZ/YW1232ghytaVBJql
-	 JnsudKgyQDOWKDjtLXzIkGRnUzOMjbYn9gkkL2jxGtCsOpJWukJFefw+gT+7WEIJwm
-	 gKhlvGgu38XX3bKslpnF8UQW2R8ypsjIwCN3WbvIZW1UAS1VzkC55hT5OaDlaEG0X6
-	 oKV8ICP0M0/mnNPQd57U69sxox4gz97bgTNyHifzNVcMDteWIzf68AkDtKCn8DVH1c
-	 NS2kx8TEqirIg==
-Message-ID: <sashiko-outbox-271725@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf 2/3] libbpf: Reject split base BTF in
- btf__relocate()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "John Earle" <John.Earle@Blackchamber.io>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261215-btf-relocate-split-base-v1-2-5d742a416c02@Blackchamber.io>
-References: <20261215-btf-relocate-split-base-v1-0-5d742a416c02@Blackchamber.io>
- <20261215-btf-relocate-split-base-v1-2-5d742a416c02@Blackchamber.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAPFyF2d
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1841748c88.1
+        for <bpf@vger.kernel.org>; Tue, 15 Dec 2026 16:56:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797382589; x=1797987389; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eWjAIEQ+7y3HBwLX58qCmqFpQe7z4bwITCU91orIrwY=;
+        b=lAPFyF2dwWFFkEN3GNTiIhc0kE4rj6jWsnwO+G41YIvZyt8qb9zxHMCz2kAe0d5tkD
+         BHwOhEpxBB5ztWDJU6Hu6eWepelNkbFw4yQ8dpxWylOq4oC9FeTIlq6e+ONqApYK+2wd
+         rqHNZ+8kOK4xhqeqQVoN5/lTdiMenblHV4pgmDLsvW83nPFyklYxxCSsQLhhD40Jt3Hn
+         NStcA3GJhLz/WXFJ6tiOtqqyYLn3EjJju1lHLv4nJ6sTy8Z5h+9nAX826ZyoJqd3nADO
+         gZfDCqEAHvXGoyA4VFjv/k5p+Sp38w+I1jXpVjHY+Y5dhmVmOnApUn5ZKdZasxMpo9KX
+         12bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797382589; x=1797987389;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eWjAIEQ+7y3HBwLX58qCmqFpQe7z4bwITCU91orIrwY=;
+        b=Wf2wAlqNaR3zzsdfayezAoZ10rzLrNEDvwZt1OQg5o4GJ1qA3TsanXlObivdiE/5cP
+         urcEPgfsDcyZxclNM5Bo9FT1lPFxnmSMJ8EUxc2l26l7iI7b7MAwn6scIK8pF6h60NTy
+         NIbrB95XK1MHdomvp9/z508cAiLrZm8toQmfVaUC58tmpswkM0aNBxhjyt1uDOnz9XNH
+         kkpsOED40/27A5eGXyUhPkNjhWpmljUU6eWvS+pYnnRx5siBCL2eEYDThm0JMWCZIYb7
+         PJLuu7m3Zk24wfsUdS3UpQRCFS6YbHL20qjO4eIbYzpklciFzL/4QH0En4DiKuJmE/da
+         JyZg==
+X-Gm-Message-State: AB4q+uFanAI4KFZ/uexK4y92dS3lMVdDuyRtLCfKlKpnxgiBNKtice+f
+	2Hx74QzMNPGoEeYux5mgcdi5NOb3em3mN58OfvDtB6DXvQeDO0It4AOKrAO4W9DqrZA=
+X-Gm-Gg: AZFdTZdl2fOX/+zWvCVF7MASsYwXUtM/7NdrB9NMt5bbGwy2JgMHG6CJl53Ukxgt5Qp
+	VguoRfqmPezJBVVkryc/+GlN6l1hLAe+aHr7VrXMZqKl5efgBCClopUVVQM4mNMgpY0z+iuHHJ2
+	Gem1/8uClkpTpXo8+WRxK4UkRYwLOV3rL7dFJCAgcR4d/ExZRY6BHYd4fsM3Q8w74dHFC2NfdaP
+	HlqIkC0fUOh3UjdoWh9RU2yD2dHovmF4Sl6Ib42olvlth9/WCih/JZKokE8eTlIxjhd9MEyLtKm
+	rdYNhAwc0N9x5dCZ2p9psUkbdeY46x7xm9cwr1s9/DFozsHiutHjCW6lIgE762iJqGcMGRvQKQO
+	JTUK1lgwF10aEJvGHbQSXuOOGjblMRCdbbZTkRUqb41nnwmczg8eygmE9V5vVfaQgh1gyirSnM0
+	qEKI8sdQGDRQ5rezvRair5WBwBVwKdGDMEs+sxFKcBFqjivKUC45uR9Kg5glSJYTWeSmn+TKVhf
+	j+u3DL8kdKg0I1GPBLm2vbA6CMn92hU7OZXUcPTsEAZQyZad7n9S9PnMchSHaFnLndRLJyfTNnm
+	Nf2T+Zqh3RfHGPD6pfI52BwxAii2lOwCTI+mo5VZtKIbXIdJ4Qq2RiFJP1qggUkk8lREj/ONcM3
+	IpHHKyDyUdpZQmBZ19KTBp38ZE98XmWw=
+X-Received: by 2002:a05:7023:d208:10b0:1a0:b8f5:872d with SMTP id a92af1059eb24-1b8e706b402mr560593c88.4.1797382588969;
+        Tue, 15 Dec 2026 16:56:28 -0800 (PST)
+Received: from ezingerman-fedora-PF4V722J.thefacebook.com ([2620:10d:c090:500::4:af50])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841f8cb3sm7160959c88.15.2026.12.15.16.56.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 16:56:28 -0800 (PST)
+From: Eduard Zingerman <eddyz87@gmail.com>
+To: bpf@vger.kernel.org,
+	ast@kernel.org,
+	andrii@kernel.org
+Cc: daniel@iogearbox.net,
+	kernel-team@fb.com,
+	yonghong.song@linux.dev,
+	eddyz87@gmail.com,
+	memxor@gmail.com
+Subject: [PATCH bpf-next] selftests/bpf: increase timeout for timed_may_goto/nested
+Date: Tue, 15 Dec 2026 17:56:16 -0700
+Message-ID: <20261216005616.1503668-1-eddyz87@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,42 +98,54 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 00:42:38 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] libbpf: multi-line comment style violation in btf_relocate()
---
+The test timed_may_goto/nested is flaky in BPF CI, e.g. see [1].
+The main loop of the prog under test:
 
-commit 11107ecb02cf2997f85a4951afcf5f02943f9e5c
-Author: John Earle <John.Earle@Blackchamber.io>
+    ...
+    nested = 1;
+    while (can_loop) {
+            bpf_clone_redirect(skb, 1, 0);
+            if (bpf_ktime_get_ns() - t0 > 2 s)
+                    break;
+    }
+    return 10;
 
-libbpf: Reject split base BTF in btf__relocate()
+The test expectation is for can_loop to expire and cancel the program.
+The test fails on CI and local VM because execution takes the `break`
+path instead.
 
-This commit rejects split base BTF in btf_relocate() by returning -EINVAL
-with a warning when base_btf itself has a base BTF.
+may_goto reads the clock every 65535 trips, and the first read only
+records the start time, so the earliest the cancellation can come is
+after 2 * 65535 iterations. With a 2s timeout that means that
+bpf_clone_redirect() takes at most ~15us. Timing observed on a local
+VM is about 40-50us, leading to cancellation in 5-6s.
 
-> diff --git a/tools/lib/bpf/btf_relocate.c b/tools/lib/bpf/btf_relocate.c
-> index 250760b138b5c..b83fb467a10d8 100644
-> --- a/tools/lib/bpf/btf_relocate.c
-> +++ b/tools/lib/bpf/btf_relocate.c
-> @@ -454,6 +454,15 @@ int btf_relocate(struct btf *btf, const struct btf *=
-base_btf, __u32 **id_map,
->  	r.dist_base_btf =3D btf__base_btf(btf);
->  	if (!base_btf || !r.dist_base_btf || r.dist_base_btf =3D=3D base_btf)
->  		return -EINVAL;
-> +	/* Base name offsets index base_name_cnt[], which is sized by base BTF's
-> +	 * own string section, and split BTF string offsets are shifted by that
-> +	 * same length. Both assume base BTF's strings start at offset 0, which
-> +	 * does not hold for split base BTF.
-> +	 */
+This commit bumps the timeout to 10s.
 
-[Severity: Low]
-BPF code (including tools/lib/bpf/) uses the modern multi-line comment
-style where the opening /* goes on its own line and the comment text starts
-on the next line, even when surrounding comments in the file use the older
-style.
+[1] https://github.com/kernel-patches/bpf/actions/runs/49465120384/job/152281053074
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-btf-reloca=
-te-split-base-v1-0-5d742a416c02@Blackchamber.io?part=3D2
+Fixes: 97a85c11e9ec ("selftests/bpf: Test may_goto state across calls and clobbers of %r11")
+
+Signed-off-by: Eduard Zingerman <eddyz87@gmail.com>
+---
+ tools/testing/selftests/bpf/progs/timed_may_goto_user.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
+index 709c3a12ea40..ba6496e4afd0 100644
+--- a/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
++++ b/tools/testing/selftests/bpf/progs/timed_may_goto_user.c
+@@ -258,7 +258,7 @@ int nests(struct __sk_buff *skb)
+ 	while (can_loop) {
+ 		bpf_clone_redirect(skb, 1, 0);
+ 		/* give up, so that the test fails and doesn't lock up */
+-		if (bpf_ktime_get_ns() - t0 > 2000 * 1000 * 1000)
++		if (bpf_ktime_get_ns() - t0 > 10000ULL * 1000 * 1000)
+ 			break;
+ 	}
+ 	return 10;
+-- 
+2.56.1
+
