@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423061;
-	b=xOaQ9Jh6/H9EmhCL5mIFPa7tStauB203k2+iFhhMmn7TOulb9WkcWdUEn4rrNTFH8T6j
-	 CGnf0ckYVAUTWEBOT64kl1NfTu3cxCZ08/3ADcoSWoKJJq9PjUj48SyYCux7GyYGT/LAb
-	 /aTigI1ZbItW57Hk72Po1d8s5Awfi08CsmvgpOdXtmdriIXu792yfkPiWMJOd2xlwOLzm
-	 fKigXGqmqAoIxPjX4OqydrtGmlU7NEYCUMr1YXlYjISIr80XpMZ0hjea8ekjDgA2m0lZJ
-	 FJgqWj5ePctAmQs722cFyyWd2Lz06LZmWxHd47Owvkw4l5O2zTG9tQmDg22zYiop13A==
+	t=1797423231;
+	b=o34wpSrA0pOv4w16G0IbPuHp8P7Rpt+8C92T1iyRSXE4L1kjcuArKOagNmQgN3m9KkJP
+	 lAl4j/vlWrC2+hbTO6cfWFJ9q2CWHhfSVzi3WWuZNk2itzhs5dutbZclH9uM0dqi3f4Bk
+	 dmhl5ZM8X2LuS1PfftJV+GDwXgIsEyW51PMqJ0iLLkUBBMtg0B00heCKhwYKg9iTr1yPo
+	 cjJS0ZumpMlAPRiG3dVxdkZj5qgrdutovKVG9Gkb5PoTzWfLlRHsANXopGEF9TYCENwep
+	 S8n38PlTXthNJgH29XvlNE16Fib08vrFkM0dr2TKjxiqSnhbhY78jDRMFE9NdyAsWwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423061;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0XIgdDQBEZLMFpyQKdsKQwtj59tEVGiqZoHVu9BOjm4=;
-	b=fwa0FEHYLR6yQrp7ohwUOCvcKLSYPKGNlcKQah6OCqMc9JA7ZtClE2Rmh9NbyS2IqisI
-	 aTBoiyUr4Mm6EjQA3/O3mK59FI+CRr70ToTOxn1HnrOJXqO97SQbGbak6r6M/MTmTvirN
-	 j6GLr5fq2IcsbhzEbMRCIy6BqrcYnwNKmZSJ61NixXgyKOMHXTss1AM5b3Td4yiknGrvl
-	 9mfPkztqMIzeWsi/74Xaj4tqSfxI8illH3LdPel+5z8xjGl57cePV4LaZCpWZiEuRfdF/
-	 y/HxTUfEtN2dnsjScqH4S0ICH/jOtQkx0cDtWcMTlYvtgjaYIXLbf5nbLTLlLEj6mQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423231;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BeYgGkG34RAFD7p9U1D0l6cGdIGxx7CyiFfWq5kAl2U=;
+	b=geWFYMZjUF0xABeU63sXWHoF60BXHndWDLa2/bENQPzEbPQAYXeJJnvQrZ7VvdcOlxPC
+	 hhYa7H2kSGjXz+D1visRc30cocWEiEENgY2wimTSnFWXdyHgoOsSjetkFsmq6iz9aa5qR
+	 gVNRXVi7NvZN8v8EJoo9a/MUDo5mGn+qPwFx4nR5j1EOVI0qUBA9rbMORy0rs6Zd8u7+x
+	 x3IpfLfSC11hxjMJys2JClpXUif4ouszqfSEF0b98j5p4SOC+az8xyODwUvJFa0UwYfE5
+	 YThMigh/5C/ww9YW4oehkb8vpp1FI60zmzcrnEWy/s0ldP2E0ZPNEk6wqRFLJxaUwmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzeMXnG4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LzxVU2+y;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D1C606A320
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:11:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8157B606A320
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:13:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8157B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzeMXnG4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544131F01565
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:11:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423060;
-	bh=0XIgdDQBEZLMFpyQKdsKQwtj59tEVGiqZoHVu9BOjm4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=HzeMXnG4ntkEeaedhe8sO0yOX+NOFnzeAj89GOXWzMD4s0tug0qIjIxAgOID49xYt
-	 b7BHvu2Kdss48Tb7ZIJ+4Dmz7XZgbR3yGlXLngF/2XC1BSIIm9XvKXj4nBY9eiodv4
-	 ZtvyjdZXD0MrF0WtSKPTgJcdHuoNDRn4JPNYj1tLMTF29zUuBFEMfj1yINw0x+MGY3
-	 0pyMdv5rYnYxDpxei6nQ36HxYdelg47G66sieYT/dLcMrzoeq+LMJ31fayhl6DzDX6
-	 yUFTE0H9Gj0PBacdSEXegz1b3j8xtICsPweWXg8PEXXtjFZ9s8b0QUZu7Vzy6mVc6N
-	 6F05gME7ZtB/w==
-Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-4932b13c4ccso1213996fac.3
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 04:11:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHmFaA9/Y3+Ro1Yyo1uG5aZp/Fk3m1+wp/nM/3JglV4a8/SmboEVR5jgqRioLAaXkHEcjs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFS8VydHmp3e3RaEjZ5b0ENPCdtJ2cHC2ShHj7mJOOP5xYJ46Qi
-	Lm65zQTe3vK6ia95wL3K7H3SGxc/2VB0r71gUI+xexL63vi5mEViEBDO63fHJ+ZQrrKrU8PcgCA
-	pPfL8ZSkNd3XU/Mh2YuNVzeskeD0eZBs=
-X-Received: by 2002:a05:6870:6b03:b0:491:8695:3323 with SMTP id
- 586e51a60fabf-50923211ccamr2232087fac.24.1797423059512; Wed, 16 Dec 2026
- 04:10:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LzxVU2+y
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so13360225e9.3
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 04:13:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797423230; x=1798028030; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BeYgGkG34RAFD7p9U1D0l6cGdIGxx7CyiFfWq5kAl2U=;
+        b=LzxVU2+yr6Mke51BPaZ2WbbQArdSc9THV5SM1iQX4SI2AdZmtwMrqJf55AkUJV6Tt3
+         ZY52USS0eg3SpOXAJ1vYwbFStSqYzV0mUSSQzcBbMjRVCPVIVzYPsOI0XkwjpjWUDOFY
+         KAjRJWw+CeCY3qWFS9uWRyGJSyytRYF4276Nz1f0j6A5o0JK/KLo94VjbY45AcaMS0lO
+         rxHRVbgsWQxgHcW/JlIncxDdJZGKKIJ8b2M/Z+CBwkUOhP05IVLapjsQAsh1O0pptSar
+         F3frgVTBvBQQ2i5ea/oVtFflIfdnwJLTpldIzJsQJo20HyStkaLWB/sUoX+5rzeQ1mj3
+         MCag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797423230; x=1798028030;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BeYgGkG34RAFD7p9U1D0l6cGdIGxx7CyiFfWq5kAl2U=;
+        b=QdatHqOWgctCNXkFm6wJZcyNNWH9URn4nyv/CR/F2WHtpn6EW2+Fu+azlq+SJ6uhlB
+         0yZFVFhwwe90J3WPyx3ZFXALBP8CTq+8sjG7IiHeyd4ucv0FmCmKs1CjOrYBXzAUZxg6
+         MHbJbCeBnYPNPcWQHCBs+jHUARmv1IlBUuPe3HdEICExM1pCDc9c8FJaEpDO3qPIcgVk
+         wf8jQIwKdxjXhi22zINRz3tyjQqgOS9h/Mq9q11J7gHZ27XAmgCWKh6RI3O+9uIgLzcV
+         Nbk1FjXp15xT7b6ZvoWi7Npckm2KtRyxOAIv2XHKp4UeP80pKR3J38hfsUIoOMLlYQaK
+         DY5Q==
+X-Forwarded-Encrypted: i=1; AL+hErE5SEQ5xn4R5s3n9WxCTPEiFxeJOk31xcVCUv3PyRkMIuq3t8Rq2fjdF8wlah5/WBLv8zQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtD8KbOg9MHzYiTkCRbeoXNSpd40APX2BlMUgDdHtEz582YD49
+	DlEeqlaM1uIUlEeY/CNEQE/crqpKB5hV6NBI8znE/4mpBUFXmUZviJHJML1O60F85UM=
+X-Gm-Gg: AZFdTZfyfdaB8CjGyjWT0jR5O4O85f/0u+9CRBiXCYSnb1bHu+klHvf9N3+GN/91yUw
+	dLJx/gw3bu/IdsoMDr8l1i0+BNv9wOi/D5ODF1hJ30MQNhaQJ+rsOZVoXToKbc3Nhhwqw377IpS
+	AGsFndIoxdLFvo3KeLRX9YxZD4Nutr9fWTm9EmvLwNlyj9EBXgI9rJDflbH17oxyaW9VAOvrUZB
+	bdx2PD8jhSTJ0LLo9W3VBGJUE2liw8e1RTjrvnNpnlMWNNNaPnEEtEDHpyQuU55GZS+xg5m2qzI
+	eyjqurgVbzHUQNvMA/MGEyJWbij3GCwhAJJJW8lUYdxBCkRzQRU0boS7xRSqzyKHur4lzE9E40c
+	xfYfpV6CFNhMbHVTwnzdXRBo6Zi2QOCmVEa0cgKBPu8zQVL39xmxbs4qAz+DtAcKiM72ATSWC0e
+	ACVukS1gDJsUfaQFthCA6R3VRxPJVnDvAhyrO96RXeZMNmL4NKraNzgWhL4ExXXAjZsnsPjpoIz
+	5qcX7zykXhv1Zibg0YG/VTAz8YyrUS/uYw54oxqVORmcL0q6CI+PuMweXJs8e5dsFYx0YlnXfDJ
+	q8q9NTpYqROOnlPjZImQ4sHwvkIuZStlTZiiity1lNXfd1CGLMns/k0sQdoBfjNCgUipP+U1Amy
+	fdb5lZK0Yeik=
+X-Received: by 2002:a05:600c:6986:b0:4bd:8f32:ac08 with SMTP id 5b1f17b1804b1-4bd936a268dmr38686865e9.6.1797423229811;
+        Wed, 16 Dec 2026 04:13:49 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm134189925e9.13.2026.12.16.04.13.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 04:13:49 -0800 (PST)
+Message-ID: <57a08488-c57d-4256-b9f3-9c6049261591@suse.com>
+Date: Wed, 16 Dec 2026 13:13:48 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,57 +93,66 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CORE-J9UK.v2.r0.20261205124820-1@mojatatu.com>
-In-Reply-To: <CORE-J9UK.v2.r0.20261205124820-1@mojatatu.com>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Wed, 16 Dec 2026 13:10:48 +0100
-X-Gmail-Original-Message-ID: <CAL4WiippA+6rp=ONDg8LTjzLV+puHBjQ=Pyh2JevpPy2mvSM1A@mail.gmail.com>
-X-Gm-Features: Aa3M54qjYMW3dm9LmipNRJJcWSwVwu08qV063fFW_avQFlX7T7fFlXDryVLbyKM
-Message-ID: <CAL4WiippA+6rp=ONDg8LTjzLV+puHBjQ=Pyh2JevpPy2mvSM1A@mail.gmail.com>
-Subject: Re: [PATCH net-next v2] net: neighbour: skip the stale dst lookup for
- a redirected skb
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, bpf@vger.kernel.org, 
-	Alexei Starovoitov <ast@kernel.org>, Jiri Pirko <jiri@resnulli.us>, Victor Nogueira <victor@mojatatu.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/4] module: Remove BUG_ON() from
+ strong_try_module_get()
+To: Chris Mason <mason@kernel.org>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-modules@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, mcgrof@kernel.org, da.gomez@kernel.org,
+ samitolvanen@google.com, atomlin@atomlin.com, jolsa@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261208005001.15208-1-mason@kernel.org>
+ <20261208005001.15208-2-mason@kernel.org>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261208005001.15208-2-mason@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Le sam. 5 d=C3=A9c. 2026 =C3=A0 18:51, Jamal Hadi Salim <jhs@mojatatu.com> =
-a =C3=A9crit :
->
-> Alexei Starovoitov suggested guarding the re-lookup in
-> neigh_update_process_arp_queue() with the skb's device instead of changin=
-g
-> every producer that steers a packet to another device. This is that guard=
-.
->
-> The issue:
-> neigh_update_process_arp_queue() re-looks the neighbour up from the skb's
-> dst, because shapers, eql and sch_teql can output a packet through a
-> different neigh object and it has to be reinjected at the top of the path=
-.
-> A packet steered to another device by bpf_redirect_neigh(), or by an nft
-> "fwd ... device" rule, is parked on that device's neighbour while its dst
-> is still the route that named the device it arrived on. The lookup return=
-s
-> the neighbour of that route, so the drained frame leaves the parking
-> device with the arrived-on device's source address and that route's
-> neighbour as the destination.
->
-> The Fix:
-> Skip the lookup when skb->dev is already neigh->dev; the parking neighbou=
-r
-> is the top-level one in that case and can reinject the packet itself. The
-> condition never consults dst->dev: teql still takes the lookup because
-> there skb->dev is the master, not the slave's neigh->dev.
->
-> Some context:
-> A route for one device is a normal thing to find on a frame that leaves
-> another one; bpf_redirect() and mirred have always produced it, and the
-> packet has to keep it for the xfrm, tunnel and lwtstate consumers further
-> down. lwtstate, NBMA tunnels, the route realm and ICMP errors are
-> unaffected, and the fast path does not change.
+On 12/8/26 10:29 PM, Chris Mason wrote:
+> symbol_get() causes a use-after-free if it races with a failed load of
+> the symbol's module, and oopses if it races with an unload.
+> 
+> find_symbol() skips modules in MODULE_STATE_UNFORMED, but free_module()
+> can set that state right afterwards. strong_try_module_get() then hits
+> its BUG_ON().
+> 
+> If free_module() sets that state right after the BUG_ON() check,
+> try_module_get() only fails if refcnt is 0. After a failed load, refcnt
+> is still 1, so symbol_get() succeeds:
+> 
+>     symbol lookup                 module load
+>     =============                 ===========
+>                                   mod->init() fails
+>                                   mod->state = MODULE_STATE_GOING
+>     symbol_get()
+>       find_symbol()
+>       strong_try_module_get()
+>                                   free_module()
+>                                     mod->state = MODULE_STATE_UNFORMED
+>         try_module_get()
+>     use the symbol
+>       /* use after free */
+> 
+> The fix used here is to accept only modules in MODULE_STATE_LIVE.
+> 
+> Fixes: 944a1fa01266 ("module: don't unlink the module until we've removed all exposure.")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Looks ok to me.
+
+Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
+
+As a side note, I think find_symbol() could take a parameter indicating
+whether it should consider only MODULE_STATE_LIVE modules or also
+MODULE_STATE_COMING ones, which would allow checking earlier if a given
+symbol is really available. It seems like only verify_exported_symbols()
+needs to consider symbols in MODULE_STATE_COMING modules.
+
+-- 
+Cheers,
+Petr
