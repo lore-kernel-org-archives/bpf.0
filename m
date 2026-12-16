@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424590;
-	b=vIw+VAREuiV7Qkl8UMZBGkbHu7aaEywrW+1WRND4WTen0CLLlf4PFGr5f4+CpgGjkYZF
-	 eeVDFIh7tELi5r8GZUjDeiXREaqo/VGxEfy+16rTwjEE4RhUfYv5G65+q7bLSNRGH3Kx0
-	 CUpipxMQscHhruvF68MOtsT3odweK6zqQWjPZKzc/XxcXuKHufmhX/Wfueh1kR+clSDup
-	 LUNH5MuzNl54iToNvlTSZ3GRkTVUl76g6vLF87nqkd6VOJnXj9FhTdiH+rc2KrbmWCqgV
-	 jYZ1wo0Did1fzJfjmc65m9KmrbE3LfpY8QySe9PhaioaI3R6SwSN5rpEZFn0B99OmNA==
+	t=1797424661;
+	b=enOeJttoXzWWtrLQIGoWXCoGawAU6b61lD5X3fAKi/ZifRm6Wq/gDT2aPmFEsOnUsCta
+	 lPab8bm+H9o9HkaDDTB0x5kE4P1tLu+BxztLmIb7X8f1iOy6pttILmq5H46F4MIX2wnNz
+	 WTjWE319OKzOKXYfV2xZNuc4vf0YJLZ4TBi3u3CK1BxAcTt/bveAbGhGGzQ6zlsbIjURd
+	 zDnXC4MRfavSctNu2sdWSKV5Llyo72tzYqUSq6BGtKdIsEJ1w5qZg15XRtSkzbqB4wFdV
+	 HDbDSQA53g+SZJTu7wBKpUAZp73XQUAcvi9TszaH08pkeM1GtiphRKqR7X1hAkr+0bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424590;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=hgZOEu+jW+egLQ1aWUaRIhSOKpdGZaKl8jDlcRM+yso=;
-	b=uDS5nNP2s5DyUkHdLErIHQlYvgII6W9hQwBohAhz2o/7srQQ64Hm6/P2Tb1bEFSAJQ0t
-	 4UlBes3buvK+zknf2nYG1CrEROK4Y253dEHuIeTiFWjvhgVHmbLFfS+rp4WWZirSTQDA3
-	 CZ67o/zl0fMXZrHkjZ3eVSW2tg0WjHWTKraocOg2UEd6mQXmrOV2xyenVRF5pU6udcbRe
-	 Tq7zK/IdMe/6+k/sPI7cnG/4RDUuPegIB2RLHGZsvE+cAEG25SiSZLAIW5cjIIAbJaOA1
-	 weAlPO1KGs7auCVSAjuZ7dy1aoHsM7h5tpaO3beJJr6UFkg8O9yIXAvV5FXxzhi4u/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424661;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EuPhCbPbem6cUd7x06ilvXmzVV6lcF/zyRpPCIVKlTI=;
+	b=kIKvXK4I+HBhAIqiICiq2W7hbJOxP8EkOaBLyE0wxVJ6lJTlGDSZZU5uJaLEqT3ZM82O
+	 atjJ7Ul3MqX9t4uVg0HLQ3SqAACD7XtPMD/Rm9G9Z6JS89SjsYB9mwZhZsJ1JhDZAPiWN
+	 Hw7b7VgmImT2vm6scVBgGhu71X1pwlyqSShLug8IyxmRavIM8nwCaWaGw9bNH5CJZlnCT
+	 KnzXlCWUdwcwt2/Sciq2re58gT/+1rUkH9PjwEpOH1SS3PY1kxEdAY1svv5Z/dLIhUinm
+	 Eic5Onxmg2ba0Pr6cG/AsNjOxYUHfwuiG7tJjEWCGmqCxp8ejK/KfSB44t+RqFMYbVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BF4zvCYe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gz9IMOPZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037DF606A31D
-	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:36:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FAB606A31D
+	for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 12:37:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BF4zvCYe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8C251F00936;
-	Wed, 16 Dec 2026 12:36:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gz9IMOPZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69D841F01565;
+	Wed, 16 Dec 2026 12:37:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797424589;
-	bh=hgZOEu+jW+egLQ1aWUaRIhSOKpdGZaKl8jDlcRM+yso=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=BF4zvCYeKEokGV6fZXcDoJ1m/wULdvXeOCx+MoXj2YpRxFzQEq5OHLXnk1ADtMnwk
-	 +80pg8fDxLJ16B7pZfelae7xzD2PSsoFudeoPn5sYn/bgj2X2Nss+yFc0PZFYKTnlN
-	 b9wk3TIMPGY8ODZ3niI1q8D0qTOyA7vdvAGUlP7hQG+nIKmaMoS+UqZPf65bS6wqZ1
-	 up7yoFuxi+gvW+ydaKcJjGdOrxZaflTCMJHe9GXsG6IlYp2dTaReF/v62i3quGs7P5
-	 8YmP70u670LhTrovHIIjVdQhW3JFQWfUxwp2V330N1rbYlc7qKi6BScPelnpmLY0MA
-	 H4PsxlGgHazVw==
-Content-Type: multipart/mixed; boundary="===============8879151040079208845=="
+	s=k20260515; t=1797424661;
+	bh=EuPhCbPbem6cUd7x06ilvXmzVV6lcF/zyRpPCIVKlTI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Gz9IMOPZfTaouidv/NUE56+ru8VCuGZZNyn7AORgpWvB6qvGDS7jb8yLRvnio9r2E
+	 7Y2paEELTiyxC0DoPjccztL6GCCJxYPkmd/IzogjIz8qvX+IETwXK/eDTwnPPwVpXu
+	 SW5yTcufYYREv442Myzy77LeyGJ8NdzQcU11ECs5utiivWuJRuX6oGIWPdf1YbK6j0
+	 UcFFvMc8ecPePiHYGLVPEjGWXgzsMOXQqaXRKh3vZfhmGr8MF2XkU+SAnvf93sktbZ
+	 WKaEc8O5Wi4TKXy3vFepZ+GfkmSdjYrPRU7VgzTy7ecouJjT9M5nN6e6aeSqRYXvFR
+	 hhlIuEMn7bQeA==
+Message-ID: <sashiko-outbox-273020@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test object loads with a
+ narrow BPF token
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <20261216-token_narrow-v2-4-fdee7a31c2ae@meta.com>
+References: <20261216-token_narrow-v2-0-fdee7a31c2ae@meta.com>
+ <20261216-token_narrow-v2-4-fdee7a31c2ae@meta.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,89 +60,90 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <eb7f45b30555d93b4922ee2233eb3a8bb2946216e2cab610c4f3effe5594051b@mail.kernel.org>
-In-Reply-To: <20261216120606.15089-1-a.s.protopopov@gmail.com>
-References: <20261216120606.15089-1-a.s.protopopov@gmail.com>
-Subject: Re: [PATCH bpf-next 1/2] libbpf: Do not merge FUNCs of split BTF into base BTF
-From: bot+bpf-ci@kernel.org
-To: a.s.protopopov@gmail.com,bpf@vger.kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,alan.maguire@oracle.com
-Cc: a.s.protopopov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 16 Dec 2026 12:36:27 +0000 (UTC)
+Date: Wed, 16 Dec 2026 12:37:41 +0000
 
---===============8879151040079208845==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/bpf: warmed feature_cache masks bpf_prog_load() token
+  name check
+--
 
-> libbpf: Do not merge FUNCs of split BTF into base BTF
+commit 0db266a4f20667a4b11f9228a9007fdb480c8ddd
+Author: Mykyta Yatsenko <yatsenko@meta.com>
 
-TL;DR:
-- Possible incomplete fix: libbpf attach lookup may still pass the vmlinux
-  FUNC id, so fmod_ret on module functions may still fail as "not modifiable"
-- Fix may also depend on pahole rebuilt against this libbpf
+selftests/bpf: Test object loads with a narrow BPF token
 
-> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-> --- a/tools/lib/bpf/btf.c
-> +++ b/tools/lib/bpf/btf.c
+This commit adds two subtests to prog_tests/token.c and a helper BPF
+program in progs/token_narrow.c to verify loading objects with a narrow
+BPF token that disallows unprivileged feature probes.
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testi=
+ng/selftests/bpf/prog_tests/token.c
+> index b16b9b4d3d456..4b35102c83ef1 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/token.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/token.c
 
 [ ... ]
 
-> @@ -4939,12 +4942,17 @@ static int btf_dedup_prep(struct btf_dedup *d)
->  		case BTF_KIND_LOCSEC:
->  			/* VAR DATASEC and LOCSEC are never hash/deduplicated */
->  			continue;
-> +		case BTF_KIND_FUNC:
-> +			/* A FUNC of split BTF can't resolve to one which isn't hashed */
-> +			if (!d->merge_base_funcs)
-> +				continue;
-> +			h = btf_hash_common(t);
-> +			break;
+> @@ -1130,11 +1133,85 @@ static int userns_obj_priv_fentry_module(int mnt_=
+fd, struct token_lsm *lsm_skel)
+> =20
+>  #define bit(n) (1ULL << (n))
+> =20
+> +/*
+> + * Load @prog_name of token_narrow with a token from the BPF FS at @mnt_=
+fd. With
+> + * a token, libbpf must also give the program its name.
+> + */
+> +static int narrow_token_load(int mnt_fd, const char *prog_name)
+> +{
+> +	LIBBPF_OPTS(bpf_object_open_opts, opts);
+> +	struct bpf_prog_info info =3D {};
+> +	__u32 len =3D sizeof(info);
+> +	struct token_narrow *skel;
+> +	struct bpf_program *prog;
+> +	int err =3D -EINVAL;
+> +	char buf[256];
+> +
+> +	snprintf(buf, sizeof(buf), "/proc/self/fd/%d", mnt_fd);
+> +	opts.bpf_token_path =3D buf;
+> +	skel =3D token_narrow__open_opts(&opts);
+> +	if (!ASSERT_OK_PTR(skel, "narrow_open"))
+> +		return -EINVAL;
+> +
+> +	prog =3D bpf_object__find_program_by_name(skel->obj, prog_name);
+> +	if (!ASSERT_OK_PTR(prog, "narrow_find_prog") ||
+> +	    !ASSERT_OK(bpf_program__set_autoload(prog, true), "narrow_autoload"=
+) ||
+> +	    !ASSERT_OK(token_narrow__load(skel), "narrow_load") ||
+> +	    !ASSERT_OK(bpf_prog_get_info_by_fd(bpf_program__fd(prog), &info, &l=
+en), "narrow_info"))
+> +		goto out;
+> +	if (ASSERT_STREQ(info.name, prog_name, "narrow_name"))
+> +		err =3D 0;
+> +out:
+> +	token_narrow__destroy(skel);
+> +	return err;
+> +}
 
-The commit message says a module FUNC that duplicates a vmlinux FUNC is
-never modifiable, and that keeping the FUNC in split BTF fixes this.  Does
-the attach path still pass the vmlinux FUNC id?
+[Severity: Low]
+Does the warmed global feature_cache prevent this check from exercising
+the BPF_F_TOKEN_FD name-handling bypass in bpf_prog_load() and
+bpf_map_create()?
 
-In libbpf, find_kernel_btf_id() loads the module BTF as split over vmlinux
-and calls find_attach_btf_id(mod->btf, ...), which reaches
-btf__find_by_name_kind():
+Before create_and_enter_userns(), child() calls token_lsm__open_and_load()
+while still privileged and without a token.  That populates libbpf's
+static global feature_cache for FEAT_PROG_NAME with FEAT_SUPPORTED.
 
-    __s32 btf__find_by_name_kind(const struct btf *btf, const char *type_name, __u32 kind)
-    {
-            return btf_find_by_name_kind(btf, 1, type_name, kind);
-    }
+When token_narrow__load() runs later, the fallback feat_supported(NULL,
+FEAT_PROG_NAME) in bpf_prog_load() and bpf_map_create() returns true from
+the cached entry without probing.
 
-With start_id 1 below btf->start_id, btf_find_by_name_kind() searches
-base_btf first, so it returns the vmlinux FUNC id.  libbpf then passes
-attach_btf_obj_fd = module fd together with that base id.
+As a result, obj_narrow_pre_token still tests the per-object
+obj->feat_cache path, but reverting the BPF_F_TOKEN_FD checks added to
+tools/lib/bpf/bpf.c in commit "libbpf: Do not probe features that are
+older than BPF tokens" would still pass this test.
 
-On the kernel side, bpf_check_attach_target() calls btf_find_func_tag_value(btf,
-btf_id, "bpf_fmodret_retval:") for BPF_MODIFY_RETURN, which only matches tags
-whose type is the id it was given:
-
-    if (t->type == func_id && btf_type_is_decl_tag(t))
-            return name + len;
-
-fmodret_tag() in resolve_btfids tags only the split FUNCs.  With this patch
-the split FUNC is no longer remapped to the base id, so the tag points at the
-split id while libbpf passes the base id.  Wouldn't btf_find_func_tag_value()
-return NULL and SEC("fmod_ret/<mod>:<func>") still fail with "<func>() is not
-modifiable"?
-
-Neither this commit nor the following selftest commit changes the libbpf
-attach lookup or exercises the attach path.  Is a change such as preferring
-btf__find_by_name_kind_own() for module BTF needed as well?
-
-There is also a build-side question.  In scripts/gen-btf.sh, gen_btf_data()
-runs pahole -J --btf_base before resolve_btfids, and pahole dedups the split
-BTF with the libbpf it was built against.  If that libbpf lacks this change,
-the module FUNC is already merged into the vmlinux one before fmodret_tag()
-runs.  Does the fix depend on a pahole rebuilt against this libbpf, and if so,
-should the commit message say so?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49792902469
---===============8879151040079208845==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-token_narr=
+ow-v2-0-fdee7a31c2ae@meta.com?part=3D4
