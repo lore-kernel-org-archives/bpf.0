@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797502208;
-	b=uMZ0Osi/O03xD34rCumIyRIYPOUKKoGMN9373e2j78Q4hwpQfYOSlCua87APsogL6MIH
-	 /int/dDv2xGorpjVUCv0a3pNJilNFpUkr+xS4e4IFoprj/p2AlepRSBz1Qt2StCwa1yds
-	 Cmro+5eraIoZ8oWYISmwTbUPmAFeeX/vPxi13ZW+VKPbUXYr+u7mnqpuJUaA9m/UyXIUd
-	 8BP9Q5In/JJzse02a20UXs2JilMGOQ1hX3iID/cRVfmTllA96xpJokTzN6/SInXAEGVAR
-	 jqjn2tW5FZUSBCqRbuIDD8TaXivAzUAGAP5UuIapNWV2ZDWXxPUFTUAJISWA8Whol5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502208;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Fr+NDKdrr1gyTycghawJ3Zg1s6Z6CJA7juO0VUUL3Xo=;
-	b=ZsScY0Lf03MsE8UBxvvjsFYOCSj3bqOdu38gVUNCid34SeIFE2Uxl1lwsmEAdsVzqi3U
-	 zcnCHQP/UyfvAUY2prelcUssYpn5qP2xfohdViuFUDJ5EfVhRD+hGyn0dUx2t7WDUxQM/
-	 NlEGsttgros67Xt/ydsTfNmSrC3m8oKrGIOhtRMXwTECpaiH21r1a6dHtcagSg2KjeUBK
-	 /JiVHLezaTCW2/HlIRVo/bOc0xp/dQ5XOobcZY4LBCd7LfrwWhgCmUK59nF0UVu0VnoTT
-	 XuQUAZkvGilNko4aWRohrhgp9yFKwPGvyO6iZLJUwDzvJZ1GTzDlTMTi7zO+fIJwV6w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tccp6QC+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797503055;
+	b=x85+jNXFZeQi0YHbiw8FU8GQm/sGSSW/U8Tw0OFEF2yvEcveLWaMkMZKHCh9cxzXrmoE
+	 h01jAeDaquOVRN3J/bjO6sesWDkKhIzHiV1Uft0kgrAKEpK0M2tEkJmVA8rtxQeZ/Xm2g
+	 INu5J4D1Xc3whlQuo4ArtdX2LLiKvwA8C9klL98syUhsW1KtTo6xOT3Pz8vx5428o/oG8
+	 /8NGuFnG1ePhdWTCOy9CtXOhmm5np0tiokFAB/tjA5NaP7gds8fjtVrfiqANUohjqqm0Y
+	 dmBa4RlrYU0Nkc6UK7LVTbeEPxYbak7kMRNA+scpmmqtobIRNoZyLfzBDSEAfUZaO2A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503055;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tV5C/hX+HXFSEhl/CfoAtDMS3Ni8PaO9AB3pO/2i1/k=;
+	b=4BZS+MnVtkvYp19xxdai6Jq7E+KU1b8/TDF4ElB+YtqNVKuVY2HoFBhecNI42Z1sToeQ
+	 IDolkszL2O3cfdMSxmulECUsd25R1VGsJ6C0+GYoUE0y0p/wfdJqkn7A3Qgs/1lpt+AaL
+	 HbdbVaOwXjCTnPnHNJyPusbjU2Go4nQlFnHtU9upB7Yfyr3dV6lh4B5wW3Iaqgyt4v+Il
+	 FNrgjkxieLp11jfofbNe42fRB54mC75mDzirrfNemXkonVv6ei6cERRon/GLA63MJmV6Y
+	 EA8fbbY+csclEhyXaM05zM4tk9FIanaM7ORTST9oOPkUgKOECoxYiw3cFEfMCK5ANNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQPUXeKc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20098606A683
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20098606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9AF606A33D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tccp6QC+
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4cd576f2aso4206857b3.0
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 02:10:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797502207; cv=none;
-        d=google.com; s=arc-20260327;
-        b=B24k2STcbV2tQUN7RvpBz229g9IzKatEe/48IptxVM06MPGNDQdUTL8T0YjQhCu9oZ
-         rgeWLv28R539LDxLSnYu0Q/xuZhmNp7CN5shqdJnF8yrXFof8IHkUDMBNh1dOBJInzoL
-         he0uBAMshNhniTZfJWaUEjSOSW0ytHP36VsZ63OGToWWyN7YalTfEqhPeQvX0V9DDXVu
-         udZxDbjiuuqY43xIPuDrMyNf3bq8l8BYqz5hzk0xT4lAbpX8BYCx0oC30wd9s/OSm2Mw
-         gp//wgcO0pd4CZn0jYM3ohFoov2N4ugGDcOBGbhnEet9z46o8XcytV2FxgT847qiUd7A
-         soCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Fr+NDKdrr1gyTycghawJ3Zg1s6Z6CJA7juO0VUUL3Xo=;
-        fh=gEU8QoYF8JXCULiKK4oplh6+cgWVdBfPsH+mNeyh55U=;
-        b=XpmIZM+gKRg3HRwPpA+UasUsfBw9O89BYLvpeLiG3eNQ/eJcqTXHj/ac44UrbXXFEc
-         Sh+FrIHU1+BtNzbshZLsELxpDoPXdm3fzyC4OG2NNNSB5latAjJTcI5ox02nvtitq0n/
-         NqlM8loboZS4886Bu1Zl+yv1t6uYQU0o2JZ43PtmZwgZytHRD7mezPeHsaIovfPlSSRs
-         hZCk5Bpj6VouFhXen49S/eEG/+L8UF0E336w6gRVqYGAcnD+x4Ini7IVus92FdRiid6U
-         EKrMjyHRvw3k/Mpr/BeLG5w8uS+5BfuHHkou2LIAZ3AtbtBecKaDL7zRaz5Mmp+qaQGN
-         3MGQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797502207; x=1798107007; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Fr+NDKdrr1gyTycghawJ3Zg1s6Z6CJA7juO0VUUL3Xo=;
-        b=Tccp6QC+1uxFkcvrJ54maPuokzqbJCqgGOooj4oZopRr05QRrK/FjP8QvzFBLiZOoN
-         oB/giblj8RmWM8A8F27ttGXXL0iCsfVFf0MJRuVfwKpG3H17vrULOgmpTiJSiMl+Ypfb
-         ltp69zm5Rj9E9fTWF8x2ovDbksWxWB5v/+AY0E5JCzrv0igHPYXDbk9225ILED+kgfnS
-         BfSi/Gf/tJtoeefjhUkQz29mmsCp+MRn75OO4mcVDq/nYgkSmgorULmx5ipiQFFH8p4J
-         gLky9eetw4aJoaZIucSVvk7Wik/bX3k1UBLuaO6lhNGB56HK+Ol42+3DbFp1+geXVCnp
-         8ZZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502207; x=1798107007;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Fr+NDKdrr1gyTycghawJ3Zg1s6Z6CJA7juO0VUUL3Xo=;
-        b=qvrsrd1ZsqsGWQXmZu2Xq5Xfx112kAP52hTuiz6xnvcUsqSql1wqn6vlcufvHDA+/K
-         rKOB5reNuO+SvofIhSGdh5wZUsglCaEgk13Vkxgy+OgpEquE4r1egpGJ/BQFett5/Lmy
-         Sfv1F7AVRID9zGaf7zX5UDtbcZO4//neIOhOhha/lDV+G+htGNiJUJ0cF7JNqpOLH6Z2
-         q2wZ/gjOD192kEANu8y9ZG0cAaFkSrah9H2/KAAl5l7nqdpTYQ2xEJ03sLirwQuDfLT4
-         00bhGRTtl+L456N4gJnB7XxrhcRYGOStVyqhD2bdobsN++GUsMsY1hw/VU7veKqrlZ+p
-         +ONg==
-X-Forwarded-Encrypted: i=1; AL+hErHCZ/fTHqRscHcPI35PURdNnbDR/T5IZP5gZA6GOb4I97M0Ej1F88F9Nc+7w1JrrNCPZNE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvSWU1YxDJOFwry8t8cKytYbneF2szFjhPHZM8dc89OrC4US72
-	vIv49Y9yTKgNSXwCzguPRgfDNQJylTrt13GSG982/luRww48yYWDhu7WAPyU30XMtDJerEhtO6r
-	nUEO7zBWSqaW+zcqU+HXDr1WSUzC+emk=
-X-Gm-Gg: AZFdTZf8hm6hjMNdjy++JvBviDwWWBZYUT95qfQxzSO4XLxgkogdnY/MF6fxW2hbFE3
-	V/nIkNcKJW90PhRKyHVRr48ZjthcVblvJ3gSxEysv6TTwpO+nb/8fX8GY2M7bBTJX/AdwUdcJNj
-	QGhXQ6twnpISl6p4ZvyzD+8qXiviLqjs+5KM3wQ7MlsRaAYRf70mN4zpqzuiDQ824Wk16ktPTkD
-	tSmmxtJPczPJe5FeMH1QLhWV4GeupeN8e9W4CGuD299EK/NKaQI9jhLifvnJaJTCJjJR9eAxpOn
-	cpega5X5H9iqr7kxiS80px//Fe3LafLTWoowtDSW2gR36IPX12ixXRd2wPmKlo2XoYxsYo41t1p
-	Bqhvh8twtLM6ys4f/vXXTIE6zTD1x9kganuq20fbueqsBMn+sawRl9AJmKGB/TsLwJe+6S76KVg
-	ooJUvYgahFZi/LNRp3Xx+ME0YkRdG9aKtLaapt
-X-Received: by 2002:a05:690c:e3e2:b0:8b4:deb1:4b19 with SMTP id
- 00721157ae682-8b7d88cfb15mr4296457b3.7.1797502206897; Thu, 17 Dec 2026
- 02:10:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQPUXeKc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239191F00936;
+	Thu, 17 Dec 2026 10:24:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797503055;
+	bh=tV5C/hX+HXFSEhl/CfoAtDMS3Ni8PaO9AB3pO/2i1/k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jQPUXeKcJhV5kSrla60movY13MUJoqmBy4fA94HgVj+dQHP+/vuUc1xWjb9Irbieu
+	 VQZbTVE+z/GofrPqMcdP+c91434Xj8lhw/zcyXx9yjpc+MDdvn45LxonjM79teu2wB
+	 mmJAXzu2IZyZtxhRvuyGRLdp5n0GJxyF29Jp/d9NQgsUFeSvai1zoNlzH1veX4+Pim
+	 ezr9CBhS2/j6fFa2mEBwKIyHNZThmtE7ljRkijnOJuVCxeGbmE61rnIdwQ9BQ5eKsp
+	 UMLIyC+PhNBWlBI1GlJfCsR/1ErLKhfBBFk8LQIj6FfpCh01JIiu2MWoTcjW2TmfD9
+	 v89UzpcGYnOMg==
+Message-ID: <sashiko-outbox-275040@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v9 2/6] igb: resume the device before changing XDP
+ or XSK settings
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Antonio Quartulli" <antonio@mandelbit.com>, intel-wired-lan@lists.osuosl.org
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261216102346.2580138-3-antonio@mandelbit.com>
+References: <20261216102346.2580138-1-antonio@mandelbit.com>
+ <20261216102346.2580138-3-antonio@mandelbit.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,111 +61,164 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207171102.3101477-1-bestswngs@gmail.com> <179683635216.3148.3502435503695202801@kernel.org>
- <willemb.2173878dbfddf@google.com> <CANgPUi19__NT_bkjWhDvHEcoxyNSf3529uoMjAGEdp9iW7bOCQ@mail.gmail.com>
- <CAAVpQUC_7Rcv+B5Z46aa-T+DB0ZhXcXM=fyv3U-aRTJmX8ws2Q@mail.gmail.com>
-In-Reply-To: <CAAVpQUC_7Rcv+B5Z46aa-T+DB0ZhXcXM=fyv3U-aRTJmX8ws2Q@mail.gmail.com>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Thu, 17 Dec 2026 18:09:29 +0800
-X-Gm-Features: Aa3M54pMsTnZ1MN4GIrw9jhXAmVYCOrllEsJSzrIavm7eiha-FtugwNVryNh22o
-Message-ID: <CANgPUi2uD9SnDWVg5d7=PL7FO0nBBr7yWkZm5tT5HeBt63wPtA@mail.gmail.com>
-Subject: Re: [PATCH net v3] net: move security_sk_clone() out of sock_copy()
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: Willem de Bruijn <willemb@google.com>, netdev-bot+sashiko@kernel.org, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	ncardwell@google.com, matttbe@kernel.org, martineau@kernel.org, 
-	geliang@kernel.org, marcelo.leitner@gmail.com, lucien.xin@gmail.com, 
-	netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-sctp@vger.kernel.org, 
-	bpf@vger.kernel.org, co+c4bff1ab7d214997@bugs.sh, xmei5@asu.edu
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 10:24:14 +0000
 
-On Wed, Dec 16, 2026 at 9:42=E2=80=AFAM Kuniyuki Iwashima <kuniyu@google.co=
-m> wrote:
->
-> On Mon, Dec 14, 2026 at 8:35=E2=80=AFPM Weiming Shi <bestswngs@gmail.com>=
- wrote:
-> >
-> > On Tue, Dec 15, 2026 at 10:02=E2=80=AFAM Willem de Bruijn <willemb@goog=
-le.com> wrote:
-> > >
-> > > netdev-bot+sashiko@ wrote:
-> > > > Thank you for your contribution! Sashiko AI review found 1 potentia=
-l
-> > > > issue(s) to consider.
-> > > >
-> > > > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
-> > > >
-> > > > If you believe none of the issues are legitimate, please reply to e=
-ach
-> > > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > > If any of them are legitimate and you plan to respin, please let pa=
-tchwork
-> > > > know by including "pw-bot: cr" as a separate line at the end of you=
-r reply
-> > > > (one such reply per series is enough).
-> > > >
-> > > > - [High] The patch moves only the lsm/sk_clone_security call site.
-> > > >
-> > > > --
-> > > >
-> > > > net: move security_sk_clone() out of sock_copy()
-> > > >
-> > > > This patch takes the security_sk_clone() call out of sock_copy(). T=
-he
-> > > > call now happens once the new socket is initialized, in
-> > > > inet_csk_clone_lock(), mptcp_sk_clone_init() and sctp_clone_sock().=
- The
-> > > > goal is to stop a BPF LSM program from creating sk storage on a
-> > > > half-initialized clone, because sk_clone() later orphans that stora=
-ge.
-> > > >
-> > > > > diff --git a/net/core/sock.c b/net/core/sock.c
-> > > > > index 5ed63d2d8976f..71096e2700317 100644
-> > > > > --- a/net/core/sock.c
-> > > > > +++ b/net/core/sock.c
-> > > > > @@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, con=
-st struct sock *osk)
-> > > > >
-> > > > >  #ifdef CONFIG_SECURITY_NETWORK
-> > > > >     nsk->sk_security =3D sptr;
-> > > > > -   security_sk_clone(osk, nsk);
-> > > > >  #endif
-> > > > >  }
-> > > >
-> > > > [Severity: High]
-> > > > This moves the sk_clone_security hook. Can the same use-after-free =
-still
-> > > > be reached through lsm/sk_alloc_security on the clone path?
-> > >
-> > > Please respond to or address the sashiko finding.
-> >
-> > Sorry for the late reply.
-> >
-> > In v2, Kuniyuki suggested dropping the sk_prot_alloc() changes and
-> > blocking bpf_sk_storage_get() from those hooks in the verifier instead:
-> > https://lore.kernel.org/netdev/CAAVpQUDdvhwZDaji2e8HgeBzC9Gwp0Gjs0g0nPj=
-hpUkFV0=3D1QQ@mail.gmail.com/
->
-> Sorry, but I meant to forbid both _clone() and _alloc() hook"s" ;)
->
-> Since sk_storage_get() has never worked on the hooks, no reason
-> to support it unless there arises a real use case.
->
-> >
-> > sk_alloc_security and sk_free_security are already in
-> > untrusted_lsm_hooks in kernel/bpf/bpf_lsm.c, so we can reject
-> > bpf_sk_storage_get/delete for untrusted LSM hooks in
-> > bpf_lsm_func_proto().  I can send a separate patch to bpf if needed.
-> >
-> > Thanks,
-> > Weiming Shi
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] igb: RTNL deadlock and rpm_lock inversion via
+  pci_disable_sriov() on resume
+- [Medium] igb: igb_xdp_setup() skips frame size check when
+  num_rx_queues is 0
+- [Medium] igb: system resume holds global rtnl_lock() across
+  igb_reset()
+--
 
-Got it, thanks for clarifying. I'll drop this net patch and send a bpf
-series rejecting bpf_sk_storage_get/delete on untrusted LSM hooks
-(including sk_clone_security) and on sk_clone() tracing hooks.
+commit ea6a1732307047ca830fa25da76f8fab39e0115b
+Author: Antonio Quartulli <antonio@mandelbit.com>
 
-Thanks,
-Weiming
+igb: resume the device before changing XDP or XSK settings
 
-pw-bot: cr
+This commit resumes the device during igb_xdp(), adds adapter->rpm_lock to
+serialize igb_xdp() with runtime resume ring rebuilds, and moves rtnl_lock()
+before igb_init_interrupt_scheme() in system resume.  It also handles failed
+resumes where rings lack resources and checks unconfigured rings against
+igb_rx_max_bufsz().
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethe=
+rnet/intel/igb/igb_main.c
+> index c8123f07eea47..d11bb83ff70ab 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+
+[ ... ]
+
+> @@ -2895,15 +2905,32 @@ static int igb_xdp_setup(struct net_device *dev, =
+struct netdev_bpf *bpf)
+>  	bool running =3D netif_running(dev);
+>  	bool need_reset;
+> =20
+> -	/* verify igb ring attributes are sufficient for XDP */
+> -	for (i =3D 0; i < adapter->num_rx_queues; i++) {
+> +	ASSERT_RTNL();
+> +	lockdep_assert_held(&adapter->rpm_lock);
+> +
+> +	/* After a failed resume the device is detached and its rings have no
+> +	 * resources, and igb_close() wouldn't close it: only update the
+> +	 * software state
+> +	 */
+> +	if (running && !netif_device_present(dev) &&
+> +	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
+> +		running =3D false;
+> +
+> +	/* verify igb ring attributes are sufficient for XDP when adding or
+> +	 * replacing a program. Rings without resources, e.g. allocated by a
+> +	 * resume while the device is down, aren't configured yet: they get
+> +	 * large buffers if needed then.
+> +	 */
+> +	for (i =3D 0; prog && i < adapter->num_rx_queues; i++) {
+>  		struct igb_ring *ring =3D adapter->rx_ring[i];
+> +		unsigned int bufsz =3D ring->desc ? igb_rx_bufsz(ring) :
+> +						  igb_rx_max_bufsz(adapter);
+> =20
+> -		if (frame_size > igb_rx_bufsz(ring)) {
+> +		if (frame_size > bufsz) {
+>  			NL_SET_ERR_MSG_MOD(bpf->extack,
+>  					   "The RX buffer size is too small for the frame size");
+>  			netdev_warn(dev, "XDP RX buffer size %d is too small for the frame si=
+ze %d\n",
+> -				    igb_rx_bufsz(ring), frame_size);
+> +				    bufsz, frame_size);
+>  			return -EINVAL;
+>  		}
+>  	}
+
+[Severity: Medium]
+Can igb_xdp_setup() skip the frame size check when adapter->num_rx_queues
+is zero?
+
+After a runtime resume fails before igb_init_interrupt_scheme() succeeds,
+adapter->num_rx_queues stays zero.  The check just above anticipates that
+state, but the loop executes zero iterations and never compares frame_size
+against igb_rx_max_bufsz(adapter).
+
+If an XDP program is attached while the device has a jumbo MTU in that
+state, a later successful resume or open brings the interface up with XDP
+enabled on a jumbo MTU.  Because igb_setup_srrctl() caps hardware Rx
+buffers at 2048 or 3072 bytes, jumbo frames will span multiple descriptors
+while igb only supports single-buffer XDP, breaking XDP filtering.
+
+Checking frame_size against igb_rx_max_bufsz(adapter) when prog is set and
+num_rx_queues is zero would close this gap.
+
+[ ... ]
+
+> @@ -9632,9 +9678,19 @@ static int __igb_resume(struct device *dev, bool r=
+pm)
+>  	pci_enable_wake(pdev, PCI_D3hot, 0);
+>  	pci_enable_wake(pdev, PCI_D3cold, 0);
+> =20
+> +	/* Don't let RTNL holders that use the rings (e.g. XDP and XSK changes)
+> +	 * see them being rebuilt. A runtime resume can't take RTNL, as RTNL
+> +	 * holders resume the device synchronously: it takes rpm_lock instead.
+> +	 */
+> +	if (rpm)
+> +		mutex_lock(&adapter->rpm_lock);
+> +	else
+> +		rtnl_lock();
+> +
+>  	if (igb_init_interrupt_scheme(adapter, true)) {
+>  		dev_err(&pdev->dev, "Unable to allocate memory for queues\n");
+> -		return -ENOMEM;
+> +		err =3D -ENOMEM;
+> +		goto unlock;
+>  	}
+
+[Severity: High]
+Does holding rtnl_lock() or adapter->rpm_lock across
+igb_init_interrupt_scheme() deadlock when MSI-X allocation fails with
+SR-IOV enabled?
+
+When pci_enable_msix_range() fails in igb_set_interrupt_capability() and
+adapter->vf_data is set, the fallback calls pci_disable_sriov().  That
+removes each VF synchronously via pci_stop_and_remove_bus_device(), which
+calls igbvf_remove() -> unregister_netdev() -> rtnl_lock().
+
+On system resume, __igb_resume() already holds rtnl_lock(), so this
+self-deadlocks on rtnl_mutex.  On runtime resume, it holds rpm_lock and
+acquires rtnl_lock(), inverting the RTNL -> rpm_lock order used by
+igb_xdp():
+
+CPU0                              CPU1
+----                              ----
+lock(rtnl_mutex)
+                                  lock(&adapter->rpm_lock)
+lock(&adapter->rpm_lock)
+                                  lock(rtnl_mutex)
+
+ *** DEADLOCK ***
+
+CPU0: igb_xdp()
+CPU1: __igb_resume() -> igb_init_interrupt_scheme() ->
+      igb_set_interrupt_capability() -> pci_disable_sriov() ->
+      ... -> igbvf_remove() -> unregister_netdev()
+
+> =20
+>  	igb_reset(adapter);
+
+[Severity: Medium]
+Should system resume avoid holding the global rtnl_lock() across
+igb_reset()?
+
+PCI devices run system resume asynchronously, so moving rtnl_lock() before
+igb_reset() serializes multi-port igb cards and other NICs on the global
+lock.  igb_reset() sleeps for 10 to 400+ ms per port (for example,
+usleep_range() in igb_reset_hw_82575() and msleep(300) in
+igb_setup_copper_link_82575()), turning parallel resets into sequential
+waits on multi-port hosts.
+
+Runtime resume still runs igb_reset() without rtnl_lock(), and
+ixgbe_resume() runs ixgbe_reset() before acquiring rtnl_lock().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216102346.2580=
+138-1-antonio@mandelbit.com?part=3D2
