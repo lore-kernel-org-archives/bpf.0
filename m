@@ -1,65 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506764;
-	b=HsSAJKwcRX1tbJjz7EQxasdvjLSSxmIE7yp8YcTpFvmDh4WnmTm//8k1mtiZiAak6ilv
-	 Tlz3bx3vxCiC/hrEhXn1+8quhzqcO5+5GdM+xhguLPlHLjUbsyGFYB6we11F6TmKMEdSI
-	 YNDKwrh3+dVawsBFjDvNZ02xFUfCQfmFJgv65jQKA1is7J7u8UENW/pt8cWLx+Y3wdgI6
-	 ayhl5UhEWzCAoG9HnJx91aEbwmSsRAAGVvpPGY9UiuQZ9es945Xb2RI7vGJB6BrOwgNQi
-	 vPfH/o9mH25gP+t2MI8+6lmmX2rtTgezYnBN5VUI1Hw3GAjZrE7Q1PTpDMGNOvgPrAw==
+	t=1797506766;
+	b=qYpd3pbdIOC5XQtBjHM+Dz5XvZzaZgIhvt7+l+jDtDyh75RpYTZcPKzo0F1S7GCRWyCX
+	 ghfU/PvLnUAH7Ebzmoe2rT8gL2FglXvOfYWdkZj3EquW1u7KWUzC8ShtTr3tv9Q7M7pcY
+	 kPaAgjXZw2EVN2huBfU7tj433o9POAABZOBNCxlS1U05au9VgzKl5GrnviUDrer+y7Ex7
+	 5YfUVX8pqo7pF9NbHkdwZeWn/8pWuXtR/SU6HlEUFR0A2Edi98tPQ6+I8Ix+MdCX4eYT3
+	 VJ4e32GAVkODmCQ3EJRxb0SjcKFKQTE0tkWeRq5rhtPOdbC8BwYQW+IDn1NFa0nfPXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506766;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=SqyMaXCmXCCT6njYn6nu586Cj5dHa4cpw6rGYV8E1Us=;
-	b=WTXRWiUfl7eAs5XAMSdMHHSUAlbhOAnFfEsFORxPFVjLLZYiz4LZu01zIMoyJ5Pxx7+L
-	 0ytMs1OPfheB/qRosaVaU8wNukFSNyRHBD7NRSjdw1jdpMtjVNQdXdxwhmZdAmVLr1VSp
-	 RTqjX+nYPTM14mpYKGjBtVzUSrwOrRGhKEwyGnPejZa6Bm/6SUPr8k5NWxx4poEAe5aRo
-	 VbFdBWtD6tX8lQ5LYy4XQ0tkIisQvzrdU+9XOldgyNueabnwwE900FmCg85RwDATdgxQP
-	 +gWdZZIi7ywMeE3CSB7hUy0Nj8mTn7pDJ42kfY7w2EqXLfFN/Tfj3P6jzm+wIEwrqrg==
+	bh=Xwrlp+lxu03YphWz7YskycNF8ub1C4qBgeYlViy8Qro=;
+	b=cBExV2WNOyBOVUODZ6yaozg77s/RcS2UW8cu55/rad7vH72AXTMMEGXtNktysjmlUhdq
+	 o/99Q+iPItPrrwEY0B+7290yzXitiaao8LrR0J6k+LhFbyu9BEbfqAUy0ToCivC+pvjlV
+	 f8X8N53DwFd/mopCMYHlPKytUgaUmMeSqPchH5vW3Zefvkan/avL/mQjaGX536cLl84EV
+	 v+RMvPRruY8hJebMV9borAWahsujTryyTinZbOMtlrxA/bCUGzogwzy2tjlOSa7mzAb9H
+	 evVPZUqzTAT4vO6ICeyqDHHROg2VB1PGWx7ii4Q+b0g8I7V8b08FkOzBYOyvp1yasTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tz7On99p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T02zUv2B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F80606A331;
-	Thu, 17 Dec 2026 11:26:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1638606A687;
+	Thu, 17 Dec 2026 11:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tz7On99p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A181F00936;
-	Thu, 17 Dec 2026 11:26:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T02zUv2B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9921E1F00936;
+	Thu, 17 Dec 2026 11:26:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506764;
-	bh=SqyMaXCmXCCT6njYn6nu586Cj5dHa4cpw6rGYV8E1Us=;
+	s=k20260515; t=1797506766;
+	bh=Xwrlp+lxu03YphWz7YskycNF8ub1C4qBgeYlViy8Qro=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Tz7On99pUwSetGjD/ReV+Pp0QcLNBUSWMjJqMcE5VNQtqgBlZFGnqvaC0aAhBjypj
-	 SNuHl/ni8TdX1yd4WgbtEkB2jXqeac3V70HI2pBqUVubNE54qC96AhLYmISC6ltfDl
-	 clla3dKzs0OI2VI2wt1mJ0Jh3+iEWJ6pQdsM9CRWs5VfuG5SNA2e8RtfnxZLChHr62
-	 xdDrvqr7VZBHazfWcijAsrKTummCnAkXo9bfSsLI4Pi8dHPs3i9Dk51/41/+d8Bi2A
-	 JOfRI54w4tWzFsdltpk88IW7c56ska0o/0H5bzuTSccAfr+G809d3sNa7dbgeowjU1
-	 +/TH4CEw9na+w==
-Subject: Re: [PATCH net-next v9 4/4] veth: implement Byte Queue Limits (BQL)
- for latency reduction
+	b=T02zUv2BqZgxdvIINFfTlJ6es7zGH9ilpsjDXnEtPMYRQVHgQQJRATa/C3sUVDnwZ
+	 ueyMJ5VWpVQ1velCriMtb32jtApwL2/q0MG0C4hqftw9lhg325xL52bCeeWcpUmdcz
+	 Fmmw68AXxUkjc5Or7LO60hnxhqCOENFG4L/P89s9Urh28KtHz4gWTc2sXVNU0MRPyh
+	 vWgwqACK43GuwUk6klstlCAqNbzaLRsWZ2KJTn98LeMu5dugm6ShAMIvvc0wnecGnn
+	 BqgVdQzp+AOKW9h/n51MZU7AJAtiH/e5ciAhrmsgGPCaOBWyTqeQIfN9xOwxInoXx4
+	 sgSTJqnSFgkUg==
+Subject: Re: [PATCH net v3 1/3] virtio_net: restore the MAC address on resume
 From: netdev-bot+sashiko@kernel.org
-To: simon.schippers@tu-dortmund.de
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, j.koeppeler@tu-berlin.de,
- wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
- david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
- mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
- kernel-team@cloudflare.com
-Date: Thu, 17 Dec 2026 11:26:02 +0000
-Message-ID: <179750676238.3147.16866450202410176852@kernel.org>
-In-Reply-To: <20261213103051.48342-5-simon.schippers@tu-dortmund.de>
-References: <20261213103051.48342-5-simon.schippers@tu-dortmund.de>
-X-sashiko-severity: Medium
+To: yanhaishuang@cmss.chinamobile.com
+Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
+ eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, virtualization@lists.linux.dev,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 17 Dec 2026 11:26:05 +0000
+Message-ID: <179750676517.3147.6112824758913859335@kernel.org>
+In-Reply-To: <20261214082314.15115-2-yanhaishuang@cmss.chinamobile.com>
+References: <20261214082314.15115-2-yanhaishuang@cmss.chinamobile.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -72,95 +66,108 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] veth: byte_queue_limits sysfs and BQL API overloaded with
-  packet counts
+- [Low] In drivers/net/virtio_net.c, virtnet_restore_up() calls the new
+  helper virtnet_send_mac_address(vi, vi->dev->dev_addr) and throws away…
 
 --
 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-> @@ -322,15 +354,28 @@ static void __veth_xdp_flush(struct veth_rq *rq)
->  	preempt_enable_nested();
->  }
+virtio_net: restore the MAC address on resume
+
+Suspend resets the virtio-net device, and the reset puts the device MAC
+back to its default. This patch splits virtnet_send_mac_address() out of
+virtnet_set_mac_address(). It then calls the new helper from
+virtnet_restore_up(), before the queues are enabled, so that the user's
+address is sent to the device again.
+
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 1cd64f9e12e74..cb336f9cc5b39 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+
+[ ... ]
+
+> @@ -5813,13 +5822,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
 >  
-> -static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-> +static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb, bool do_bql,
-> +		       struct netdev_queue *txq)
->  {
->  	struct ptr_ring *ring = &rq->xdp_ring;
->  	int ret = NET_RX_SUCCESS; /* same as NETDEV_TX_OK */
+>  	virtio_device_ready(vdev);
 >  
->  	spin_lock(&ring->producer_lock);
-> -	if (__ptr_ring_produce(ring, skb))
-> -		ret = NETDEV_TX_BUSY; /* signal qdisc layer */
-> -	else if (__ptr_ring_check_produce(ring) == -ENOSPC)
-> +	if (__ptr_ring_check_produce(ring)) {
-> +		spin_unlock(&ring->producer_lock);
-> +		return NETDEV_TX_BUSY; /* signal qdisc layer */
-> +	}
+> -	if (netif_running(vi->dev)) {
+> -		rtnl_lock();
+> +	rtnl_lock();
 > +
-> +	if (do_bql)
-> +		netdev_tx_sent_queue(txq, 1); /* one unit per packet */
+> +	virtnet_send_mac_address(vi, vi->dev->dev_addr);
+
+[Severity: Low]
+Should the return value of virtnet_send_mac_address() be checked here?
+
+The helper returns -EINVAL when VIRTIO_NET_CTRL_MAC_ADDR_SET fails. That
+can happen if the device returns a non-OK status, if virtqueue_add_sgs()
+fails, or if the control virtqueue is broken:
+
+virtnet_send_mac_address() {
+    ...
+		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
+					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
+			dev_warn(&vdev->dev,
+				 "Failed to set mac address by vq command.\n");
+			return -EINVAL;
+		}
+    ...
+}
+
+When this fails, the reset device still has its default MAC, but
+vi->dev->dev_addr still holds the user's address. Resume goes on anyway.
+virtnet_open() fills the RX rings, and then the end of
+virtnet_restore_up() schedules the rx mode work:
+
+	enable_rx_mode_work(vi);
+	return 0;
+
+The rx mode work turns off the promiscuous mode left over from the reset.
+After that, would the device drop unicast frames sent to the interface's
+MAC, which is the symptom this patch is fixing? The only sign of it would
+be the dev_warn().
+
+virtnet_probe() sends the same command and treats a failure as fatal:
+
+		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
+					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
+			pr_debug("virtio_net: setting MAC address failed\n");
+			rtnl_unlock();
+			err = -EINVAL;
+			goto free_unregister_netdev;
+		}
+
+On this path the outcome is no worse than before the patch. Other cvq
+commands during restore are also unchecked, for example virtnet_set_queues()
+in virtnet_restore(). Failing the whole resume may not be the right fix
+either.
+
+Could the failure at least be handled in some way here, rather than leaving
+dev_addr and the device MAC out of sync?
+
+Later patches in the series ("restore the VLAN filter table on resume" and
+"keep the XDP program across suspend") don't change this. At the end of the
+series the call is still made with its result ignored.
+
 > +
-> +	/* __ptr_ring_produce() cannot fail here, as the slot was checked
-> +	 * above under the lock. Its smp_wmb() orders the BQL charge ahead of
-> +	 * the entry, so the peer NAPI cannot see the skb without its charge.
-> +	 * Pairs with the smp_rmb() in __dql_completed_batched().
-> +	 */
-> +	__ptr_ring_produce(ring, veth_skb_to_ptr(skb, do_bql));
-> +	if (__ptr_ring_check_produce(ring) == -ENOSPC)
->  		ret = VETH_RING_FULL;
->  	spin_unlock(&ring->producer_lock);
+> +	if (netif_running(vi->dev))
+>  		err = virtnet_open(vi->dev);
+> -		rtnl_unlock();
+> -		if (err)
+> -			goto err_destroy_pools;
+> -	}
+> +	rtnl_unlock();
+> +	if (err)
+> +		goto err_destroy_pools;
 >  
-
-[Severity: Medium]
-veth now charges one unit per packet through netdev_tx_sent_queue().
-It also completes one unit per packet in veth_xdp_rcv() and
-veth_napi_del_range(). Every other BQL user passes bytes here, and
-both helpers document the argument as @bytes.
-
-Setting dev->bql in veth_setup() makes the generic byte_queue_limits
-directory appear under each veth tx queue. Nothing in dql_attrs tells
-userspace which unit a given device uses.
-
-A monitoring tool walking
-/sys/class/net/*/queues/tx-*/byte_queue_limits/ will report veth
-inflight as bytes. A tuning script that writes byte-sized values such
-as limit_min=1500 or limit_max=16384 ends up with a packet limit far
-above VETH_RING_SIZE. That effectively disables BQL on that queue,
-and nothing indicates it happened.
-
-The ABI update only adds a sentence under limit. The inflight,
-limit_max and limit_min entries still describe bytes. Once this is
-merged, the packet semantics become part of the sysfs ABI for veth.
-
-In the kernel, try_bulk_dequeue_skb() starts from
-qdisc_avail_bulklimit(txq) - skb->len and keeps subtracting nskb->len,
-so it compares frame lengths in bytes against headroom counted in
-packets. As the commit message says, it can't over-dequeue. But bulk
-dequeue is mostly suppressed until the packet headroom exceeds the
-frame length, which is a side effect of mixing units rather than a
-design choice.
-
-Was charging skb->len considered and rejected on measured grounds?
-If packet counting is really what veth wants, should the core grow a
-way to express it? For example, a unit attribute in byte_queue_limits,
-or a per-device flag that qdisc_avail_bulklimit() honours, instead of
-silently reusing the byte interface. It would be good to hear from
-the BQL and sched folks on whether overloading byte_queue_limits like
-this is acceptable.
+>  	netif_tx_lock_bh(vi->dev);
+>  	netif_device_attach(vi->dev);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213103051.48342-1-simon.schippers%40tu-dortmund.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082314.15115-1-yanhaishuang%40cmss.chinamobile.com
