@@ -1,88 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488786;
-	b=gzNKdEavqXaCtf4DMuq4aulbZlIksR9QJ4q1oq7VpVWZY4/Lt5cx//rScQG21/Lg69aX
-	 HC/Sw3Ww92PiuNoGJ724uV9Y6V0L5Ozvlx+1ZNlyhSVN6fM/QpapaK2BD3+Cu3/JmPEGX
-	 kTEYI7DPs1yPP8yAyjXBvCfcm1N8ezWb6yhPvOMwgUHgCwdxkDDDToqmYKQphxvOxXf+0
-	 5XxGFAqGPPRrU+7XHZ0b1LQJzp4PmMwWTmwyiDtrxQU/qC8w6ZYI6ov9+/HeA6FUpH8E/
-	 TfbjgINhcdewWhPS3r2RftY9xPeLuALkFsjLFJFCpiU6deQyoFEspcqcU20k6+D3B3Q==
+	t=1797490545;
+	b=vn2ME4y4jMzk3Qy/E1lhFW0+osUPTn8e8IUlbG12EEwMVqiQUnUqJKbUrmAYUBUACD1d
+	 xc4zp4CXagdWbA6SztJclBUAIKtM96MBvI3qnx5AOpjE3ksv20yuMKsFiV8mmz8g3VZWE
+	 MKi94BPz7OyxfrDq23HQjKzdNRUW6dQga392rIlO+AkDDH0zDNUmtMPyuzRUqUHFynofu
+	 4SMAY0n1YZ6f+i8VwlfC9ujFDIZNqqSBCAXunjxsGAEjAHtZcTzuFFV8RUkU6t+UAHbnN
+	 AJd91MWuibeJM6gqhveQGV0TUwMRNErcJ8qBCaRPaQDk/4lQFwYhzqNkG5qE+V3RNFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488786;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BIOP9HRJeu+2W9Ws+KvgoWr1q7exTqE//o9wLtF48uQ=;
-	b=WI9ST46AkxhgAtHUYSSAkpL4lm0/+syivTgXjjgu59o+2EtXZyJ/oBRu6V9j6eMhk/xi
-	 49vCFXC/jiMZLFubq1mguJf8QaJqBBfo1UG2wZ2nrCwOwJkGS1zgg0tnAHY55hBgykjf2
-	 hCVZdC1eT43s0kjavc6vity0LNzToX4ykARZmJyekYk9HESp2+J6i+l7p2b1MrK0YMx3t
-	 rSpmlPCDCE+BWtlLUmTJdz7QBuZMC0xiO7QIfdP73zIW1mE6F6L2HHORdQ6MGkbmzHlMs
-	 eM/mumxRVymcUqfZ5cTLQHWhfLoQKY/6qHsK/FvO/MVayhrV7BP5H5yVDV0l9fqirdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490545;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5TtU1+SkTibTMfqsIhxp3pGAr/dR5NTb7qoA5n+Oc8w=;
+	b=s3eP+asRTr4HCwpydk0NY9RdTguGHST+mnOMWpxaz4L+0UbFMhYqt8JbKNWbSe06eycw
+	 lWUzEbbyzk/3T7wmN37J7xkTZtXieQbk45LndBP+V4wXj40hTyiB5RoQZZuxrYbEeDL/i
+	 Hp0DxOU6rOcjSiOLjPrUNdJiTy2/BZHXM14TSEqbOEyORSQX1j8qIeLVz7DrVpTXUS8wN
+	 7ei0KdwN+zGxfP/8iRWU27JnkekM8bvq/iPDcJAb7G+hxjM53tGutuVKSTE4mLi3U6WID
+	 qYNOtD+IZ9FF1xYrIEKxjBA+FGFaqxPYxjsCiiA7hEtaPuHp17jj/nh6UJAFw8ocT0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=FLuPya9J;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E0sNh1jT;
+	arc=none smtp.remote-ip=95.215.58.84
+Received: from mta1.migadu.com (out-84.mta1.migadu.com [95.215.58.84])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E427A606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 06:26:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E427A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6E2606A32C
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 06:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6E2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=FLuPya9J
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so2674675e9.2
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 22:26:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797488784; x=1798093584; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BIOP9HRJeu+2W9Ws+KvgoWr1q7exTqE//o9wLtF48uQ=;
-        b=FLuPya9JDJBPO/mfXmFpfZPSmGm42zIaw1IOTDcZNHDe6suOqPZxjINRc8YGv2Be4U
-         rcojonZgWgAnkTxfKsVivcSnJpQI50sYZctGYI0JSOHdHfbPjsD3KnnD89gsBIMVAo7Y
-         uc59UeCcMUtcmYu6J5L1DuuAdWyJDCketymfjjsqRwZYLAYBeDYhB30m2QyDkTWYyUzw
-         uua56qAGcaOcQjzifuBoF8+Wu/r/QWW872EGM18vA70WLsd0u9659OYY7Y5faxpuNSHt
-         nfuyXGi0r/A6RY3cubGv02W7yxYArNHPfA9HTiV3jRnwjqSdOtnQIZ6R2VZk1au8ycm9
-         rxyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797488784; x=1798093584;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BIOP9HRJeu+2W9Ws+KvgoWr1q7exTqE//o9wLtF48uQ=;
-        b=OXR/P+Uo0ATFxf9KnZadnXEjVmpFY4bqjqoWP9Ay0ZwiUfDYOHK7i9yRHVOWzDB6uX
-         RCoevbv/atwXZ04X4RHbwkuhsCVPOsCjEEuGXe2SbGX31pQffuSU08Twk48rKJBqKq/7
-         Q8CV8UuoB1aVyYiXa6D/+SBa9n1L9suHYzpdTrYa9HJrYhojYoEquwCuiah0d5GdPVw5
-         VKJXeAMPWgFxAH+HNvN8uoO1VBfUzAySw4vcMy5VoXspuyVLvyoS8M97Li0pyz0t5t/D
-         /Ia1gcqO5WuIvSsPgqRm1Eo2RAyW0tRaasf71pQOE8v7JkGWNgMmMn7LDwJOFZpwCzhH
-         IGqg==
-X-Forwarded-Encrypted: i=1; AL+hErHVSOkILscqiQ6Hc5NVP1SzN0yULyHKhOKfutgZ6N9EwNvnegxmZ59/SKd9KP2KaF/DOpc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1yoa3z0FXIKQMCvOWtKjfVZbhMFGlwco0fw9LH9gJOY5HaWbr
-	d2OjCLTd5CWXlcWxQWoo4cq0kbBAd1GW0LqqRQYmrI0jxuPbVRHdrZXz1KCZAhVTozM=
-X-Gm-Gg: AZFdTZewB9iZGSMnTmG6TT1dpZJxBolEQBqxrXO407//lw/E0t7nj2HMG5ONKjF7bBn
-	GAzzQJn0AYbrH3QgA5Ha6dnn9rYIqsFO4w1yCmwpq8enDHzdUFPwu8RNyidpr2GHshgwcTMZIPV
-	Wa76Z7xXlJN68SFywKGZECPWDFhHDkKfJ7xIg49XHFoohKCbGDKhf6Jeh8aGZUSS5tODYZ0iKNQ
-	r1xRyqbSyZAjw2Nbv8rRA0UtSEtjrQWUdj3vnYbSwRzKrFG2O+l86rYfTgbMTkjMOZHNDdTlvtn
-	6P0l6gawGLY67LVH797gLevYVBdjUOSJcuPNYqPigAt6h6MoE3jPcDxIL4bHmOVhuEEl6LkdRVR
-	Mqy3DbDpcvmktF862NSXeojIcmY4x0bajB4ZJupapW7kQyYnb+XTmiHwTpe292U8RFfYkSTBfIM
-	dvnd/EpYzCjJ4h+C2y6uqwuKLn4em+8e5hpqIr7xagy1ZgggfNdzyFZKjNdlgIbH3jisFleN+D8
-	H+vqkmZe4xzihKKzMRBfdQjF9TMqoDXI9pAoRmGIj6wq+TPb4Wx0OwiCRXgqV/OSFC1+b/tIKFN
-	/5MiHu0u83VbQLpf468P14+qVIcHmj0Q24RR9s3WXC+sr/HZOlbBGQ/KJ6pqEITxJQ19N+I0KwZ
-	SndvMQQ==
-X-Received: by 2002:a05:600c:4689:b0:4bd:8f32:ac08 with SMTP id 5b1f17b1804b1-4bd9e0b3dfbmr14309395e9.6.1797488784371;
-        Wed, 16 Dec 2026 22:26:24 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaeaasm153105485e9.10.2026.12.16.22.26.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 22:26:23 -0800 (PST)
-Message-ID: <1a7e53be-9f55-4748-9042-58da8ff8437a@blackwall.org>
-Date: Thu, 17 Dec 2026 08:26:22 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E0sNh1jT
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ctz42hnGj/6ns1XGwxosrhNFrqhQjC8t3+RbkUkwgMI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797490542; v=1; x=1798095342;
+ b=E0sNh1jToWIJocgaSQ6yy8D6k3eEGNmaJAsOKOSfzoyBYoZuSE3kRAit6pu4savnDH8IucRd
+ oQYQSEz//qWG2znBHWUmwO31WxnMxHG9ouVzBgegedxqWX5lx3LLXGzAIJJNhiaiXFnUP3cMso9
+ F0yHKcLhN7bJ5W1/xkpUze1o=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id d6faf72afebb7d8d;
+	Thu, 17 Dec 2026 06:55:41 +0000
+X-Mizu-Trace-ID: d6faf72afebb7d8d
+X-Migadu-Flow: FLOW_OUT
+From: Hui Zhu <hui.zhu@linux.dev>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	JP Kobryn <jp.kobryn@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>,
+	davem@davemloft.net,
+	Jakub Kicinski <kuba@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	KP Singh <kpsingh@kernel.org>,
+	Tao Chen <chen.dylane@linux.dev>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	Anton Protopopov <a.s.protopopov@gmail.com>,
+	Amery Hung <ameryhung@gmail.com>,
+	Tobias Klauser <tklauser@distanz.ch>,
+	Eyal Birger <eyal.birger@gmail.com>,
+	Rong Tao <rongtao@cestc.cn>,
+	Hao Luo <haoluo@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	Jeff Xu <jeffxu@chromium.org>,
+	mkoutny@suse.com,
+	Jan Hendrik Farr <kernel@jfarr.cc>,
+	Christian Brauner <brauner@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Brian Gerst <brgerst@gmail.com>,
+	Masahiro Yamada <masahiroy@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	Paul Chaignon <paul.chaignon@gmail.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Cc: Hui Zhu <zhuhui@kylinos.cn>
+Subject: [RFC PATCH bpf-next v3 0/6] memcg_ext: dynamic memory.low protection requests
+Date: Thu, 17 Dec 2026 14:55:11 +0800
+Message-ID: <cover.1797488932.git.zhuhui@kylinos.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,162 +120,125 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 00/12] bpf, xdp: multi-program XDP attachment
-Content-Language: en-US, bg
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-References: <20261213211334.3483437-1-razor@blackwall.org>
- <DNMQG27LWS1V.F8JKOY7810LN@gmail.com>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <DNMQG27LWS1V.F8JKOY7810LN@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 17/12/2026 06:45, Alexei Starovoitov wrote:
-> On Sun, Dec 13, 2026 at 01:13 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
->> 3. A wrapper program installed through XDP_SETUP_PROG.
->>     Drivers see one ordinary XDP program, so no driver changes are
->>     needed, stacked devices such as bonds propagate it unchanged, and
->>     driver reference counting stays the same. The chain state is
-> 
-> It's close, but I can't apply v2. It has a use after free in two places.
-> Today a bond slave holds a reference to the prog that it runs.
-> With the series it holds the wrapper, but not the progs in it.
-> 
-> In patch 6 xdp_mprog_reinstall() leaves chain->legacy set.
-> With veth0 in bond1 and bond1 in bond0:
-> 
->    attach legacy prog and a link to bond0  veth0 runs the wrapper
->    attach generic prog to veth0
->    ip link set bond1 nomaster
->      bond_xdp_set(bond1, NULL)             fails, veth0 keeps the wrapper
->    close(link_fd)
->      xdp_mprog_reinstall(bond0)            chain->legacy stays
->    ip link set bond0 xdp off               frees the legacy prog
->    xdp_mprog_run() on veth0                calls the freed prog
-> 
-> net-next refuses the 2nd step. There the bug needs a driver error,
-> like -ENOMEM in mlx5e_xdp_set().
-> 
-> In patch 5 out_free leaves the prog in chain->entry:
-> 
->    xdp_mprog_attach_link(bond0)
->      xdp_mprog_commit()                    chain->entry = { prog }
->      bond_xdp_set(bond0, wrapper)
->        mlx5e_xdp_set(eth0, wrapper)        ok
->        mlx5e_xdp_set(eth1, wrapper)        fails
->        mlx5e_xdp_set(eth0, NULL)           fails, eth0 keeps the wrapper
->      bpf_prog_put(wrapper)                 chain->entry stays
->    close(prog_fd)                          frees the prog
->    xdp_mprog_run() on eth0                 calls the freed prog
-> 
-> Lets clear both pointers in xdp_mprog_free() and call it on every path.
-> 
+From: Hui Zhu <zhuhui@kylinos.cn>
 
-Oops, nice catch!
+This is v3 of the RFC "memcg_ext: dynamic memory.low and memory.min
+protection" [1].  It lets a BPF policy request memory.low protection and
+be arbitrated like a write to memory.low, instead of deciding whether
+reclaim skips the cgroup.  The design is unchanged from v2 [2]; v3
+rebases onto current for-next, cleans up the commit messages and updates
+the measurement.  For review convenience it bundles Shakeel Butt's
+bpf_memcg_ops base [3] (patches 1-3) with the protection work.
 
->> 4. The legacy program keeps a dedicated slot and runs last.
-> 
-> Patch 6 also needs a barrier. Nothing orders these two stores:
-> 
->    xdp_mprog_install()
->      RCU_INIT_POINTER(chain->legacy, legacy);
->      gve_set_xdp()
->        WRITE_ONCE(priv->xdp_prog, wrapper);
-> 
-> On arm64 rx can see the wrapper with chain->legacy == NULL.
-> Then XDP_NEXT becomes XDP_PASS and the packet skips the legacy prog.
-> 
+The RFC let a policy skip reclaim for a cgroup whose usage was above what
+its parent affords, bypassing the cap effective_protection() applies to
+keep delegation safe.  The fix, from v2 and kept here, collects the
+request before the effective value is derived and claims
+max(memory.low, request), capped by the parent's effective protection and
+shared among siblings by the same code as a declared value.  A request
+moves protection within the parent's budget but cannot lift the subtree
+above it.  memcontrol.h is untouched.  The callback now runs for every
+memcg on every pass; with nothing attached a call is a page counter read,
+a static key check and a comparison - measured at ~59k calls per 30s
+window, 58ns each, 0.01% of one core.
 
-ack
+The review asked why userspace cannot just write memory.low - the same
+question Michal asked on the v7 thread [4].  The conclusion, substantiated
+by the data below: deciding at the collection point protects the victim
+far better than a userspace agent writing memory.low - even one polled as
+fast as 1ms - and at a small fraction of its CPU.  Userspace can write
+memory.low, but only between reclaim passes: direct reclaim examines
+memcgs one at a time, and in a burst the working set is stolen within a
+pass, before an agent can be woken, read, decide and write.  The in-hook
+policy decides inside that pass and closes the window.
 
->> 7. Fragment support is fixed per native chain.
-> 
-> Say one app attaches SEC("xdp"). The next app gets EINVAL for
-> SEC("xdp.frags"), even with MTU 1500.
-> It doesn't block the series. It can be a follow up.
-> 
->> The series applies to bpf-next and merges with net-next without
->> conflicts. It depends on 3f2be05c96ef ("bpf: Add syscall common attrs
-> 
-> Patches 1, 2 and 4-8 touch net/core. They still need netdev acks.
+Here is how it was tested.  Three arms run the same policy on the same
+evidence - the fall rate of the victim's memory.current, which reclaim
+uncharges synchronously - and differ only in where the decision runs: U, a
+userspace agent on a 5ms timer; B1, a bpf_wq callback on a 5ms timer whose
+verdict the hook executes, the control for "the action runs in the kernel";
+B2, the hook deciding from ctx->usage on every protection pass, the only
+arm that claims something userspace cannot do.  The workload places a
+victim A (32M file re-read on a 500ms pace, hooks attached), a filler B
+(112M of file cache rewritten continuously) and a one-shot 64M anon burst
+C under T (memory.max=160M, memory.low=64M, swap off); the metric is A's
+pgsteal over a 30s window.  On QEMU 8 GiB, no swap, psi=1, kernel
+7.4.0-rc4, 15 rounds in rotating order with a per-round sanity gate and
+cache dropped between runs:
 
-Yeah, I've CCed netdev@ and folks. I'll widen the list. Hopefully someone will have
-time to review the set.
+  pages stolen from A, median [IQR]
+    B2 in-hook     1108 [897-1346]
+    U  user        6297 [5690-7168]
+    B1 bpf-poll    5153 [4590-5588]
 
-> 
-> Pls fold the diff below into patches 5 and 6.
-> 
+B2 is 5.7x below U and 4.7x below B1 (Mann-Whitney p < 1e-5), with
+complete separation: B2's worst round (1478) beat both other arms' best
+(3564 / 3622) in all 15 rounds.  B2's whole in-hook cost is 0.01% of one
+core, 2.6% of the userspace agent's CPU.  B1 polls in the kernel and is
+still 4.7x worse than B2 - what matters is deciding at the collection
+point, not merely running in the kernel.  Sweeping U's polling interval
+(1/5/20/100ms) maps its latency/CPU frontier: even at 1ms U leaks 2384
+pages at 386ms of agent CPU, which B2 beats (1108) at 1/113 of that CPU.
+A PSI-poll trigger never fired: the victim stalls ~0.5ms/s, far below the
+trigger, while the filler stalls 30-46ms/s, so PSI-on-the-victim cannot see
+the theft.  The full method, protocol and raw rows are in the repository
+[5]; this run's CSV and per-run logs are at [6].
 
-I'll test it out and prepare v3. Thanks!
+memory.low is soft protection: reclaim can still override it when the
+parent's max cannot be satisfied from unprotected supply (this run had no
+such override storms).  memory.min, the hard guarantee, is out of scope.
 
-> 
-> diff --git a/net/core/xdp_mprog.c b/net/core/xdp_mprog.c
-> index 85c1779..1455f14 100644
-> --- a/net/core/xdp_mprog.c
-> +++ b/net/core/xdp_mprog.c
-> @@ -128,12 +128,13 @@ static int xdp_mprog_install(struct net_device *dev, enum bpf_xdp_mode mode,
->   
->   	chain->wrapper->aux->xdp_has_frags = mode == XDP_MODE_DRV &&
->   					    prog->aux->xdp_has_frags;
-> -	RCU_INIT_POINTER(chain->legacy, legacy);
-> +	xdp_mprog_set_tail(chain, legacy);
-> +	/* Some drivers publish the wrapper with WRITE_ONCE(). */
-> +	smp_wmb();
->   	err = dev_xdp_setup(dev, mode, dev_xdp_bpf_op(dev, mode), extack,
->   			    flags, chain->wrapper);
->   	if (err)
->   		return err;
-> -	bpf_prog_change_xdp(NULL, legacy);
->   	dev->xdp_state[mode].mprog = chain;
->   	return 0;
->   }
-> @@ -145,6 +146,11 @@ static void xdp_mprog_free(struct net_device *dev, enum bpf_xdp_mode mode,
->   	const struct bpf_mprog_fp *fp;
->   	struct bpf_prog *prog;
->   
-> +	if (rcu_access_pointer(chain->legacy)) {
-> +		/* Packets in flight must not skip the legacy prog. */
-> +		synchronize_net();
-> +		xdp_mprog_set_tail(chain, NULL);
-> +	}
->   	rcu_assign_pointer(chain->entry, &xdp_mprog_empty);
->   	bpf_mprog_foreach_prog(entry, fp, prog)
->   		bpf_prog_change_xdp(prog, NULL);
-> @@ -264,17 +270,17 @@ int xdp_mprog_attach_link(struct net_device *dev, struct bpf_xdp_link *link,
->   	if (err)
->   		goto out_free;
->   	xdp_mprog_commit(chain, entry, entry_new);
-> +	bpf_prog_change_xdp(NULL, prog);
->   	if (new_chain) {
->   		err = xdp_mprog_install(dev, mode, chain, prog, legacy, extack);
->   		if (err)
->   			goto out_free;
->   	}
-> -	bpf_prog_change_xdp(NULL, prog);
->   	return 0;
->   
->   out_free:
->   	if (new_chain)
-> -		bpf_prog_put(chain->wrapper);
-> +		xdp_mprog_free(dev, mode, chain);
->   	return err;
->   }
->   
-> @@ -290,7 +296,6 @@ static int xdp_mprog_reinstall(struct net_device *dev, enum bpf_xdp_mode mode,
->   			    prog);
->   	if (err)
->   		return err;
-> -	bpf_prog_change_xdp(rtnl_dereference(chain->legacy), NULL);
->   	xdp_mprog_free(dev, mode, chain);
->   	return 0;
->   }
-> 
-> pw-bot: cr
+Patches 1-3 are Shakeel Butt's base [3], included so the series stands
+alone.  Patch 4 adds a prog_tests harness for the lock-holder sample.
+Patch 5 is the core change: page_counter grows low_req, the claim becomes
+max(low, low_req), and the callback moves to
+mem_cgroup_calculate_protection() so the request is collected before elow
+and recomputed every pass, with no cleanup on detach.  Patch 6 adds a
+selftest checking one request against three parent memory.low budgets
+(0/2M/16M): the effective value stays 0, is capped, or is granted in full
+with reclaim skipping the victim.
+
+[1] https://lore.kernel.org/all/cover.1793086858.git.zhuhui@kylinos.cn/
+[2] https://lore.kernel.org/all/cover.1794393349.git.zhuhui@kylinos.cn/
+[3] https://lore.kernel.org/all/20260921192559.2619635-1-shakeel.butt@linux.dev/
+[4] https://lore.kernel.org/all/cover.1779760876.git.zhuhui@kylinos.cn/
+[5] https://github.com/teawater/memcg-async-reclaim/tree/memcg_ext_20261109
+[6] https://github.com/teawater/memcg-async-reclaim/tree/memcg_ext_20261109/log/run-20261216-064618
+
+Hui Zhu (3):
+  selftests/bpf: add a prog_tests runner for memcg_ops_lockholder
+  memcg_ext: arbitrate low protection requests like memory.low
+  selftests/bpf: Add bpf_memcg_ops protection test
+
+Shakeel Butt (3):
+  memcg_ext: add cgroup-attached bpf_memcg_ops
+  memcg_ext: allow BPF to defer memory.high enforcement
+  selftests/bpf: add a cgroupfs lock-holder bpf_memcg_ops sample
+
+ MAINTAINERS                                   |   1 +
+ include/linux/bpf-cgroup-defs.h               |  21 +-
+ include/linux/bpf-cgroup.h                    |   5 +-
+ include/linux/bpf.h                           |   2 +-
+ include/linux/bpf_memcontrol.h                | 157 +++++++++
+ include/linux/cgroup.h                        |   7 +
+ include/linux/page_counter.h                  |   8 +
+ include/linux/sched.h                         |   4 +
+ mm/bpf_memcontrol.c                           | 271 ++++++++++++++-
+ mm/memcontrol.c                               |  61 +++-
+ mm/page_counter.c                             |  51 ++-
+ .../bpf/prog_tests/memcg_ops_lockholder.c     | 309 ++++++++++++++++++
+ .../bpf/prog_tests/memcg_ops_protection.c     | 297 +++++++++++++++++
+ .../bpf/progs/memcg_ops_lockholder.c          | 222 +++++++++++++
+ .../bpf/progs/memcg_ops_protection.c          |  82 +++++
+ 15 files changed, 1482 insertions(+), 16 deletions(-)
+ create mode 100644 include/linux/bpf_memcontrol.h
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
+ create mode 100644 tools/testing/selftests/bpf/progs/memcg_ops_lockholder.c
+ create mode 100644 tools/testing/selftests/bpf/progs/memcg_ops_protection.c
+
+-- 
+2.43.0
 
