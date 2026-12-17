@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797533021;
-	b=wAOXwUp1mrWNunKRabSRgoLsIAlvz+L8k3uY4hE+FmiEpxafL0xk2jlTiKYdFfUQfOwh
-	 Ujf4UFW2+1i326KR9be9wHNfOVC9VbdiBoBKL2lNtwd+XJV+McC5UBGNqVJKQb7ZVhS6Y
-	 fC13V3KjWJTUL+Qba3rfYuR1MrqvFad2pmuC4cevP1hrliZeOUFp9qnnPnEj5SZ2oYi5H
-	 TcC/CnK014P8w48M8ZDFHLtlK01fFtmi4D+W0uZgD4dZcRsxIxzR00w/uKHqauXFYsYha
-	 JIsrP9/Ih0KxvnDa+8ULAvdc/5U9b3qs7zvS0UgTBqYC8jqggQKRsEKLNHVrp2llwkw==
+	b=JmD+su5PQNxt6Faqp9iInW7tZz8WvIFvCl14LG5rDar6UzzqM+vSUU0Y232WbYoU0GcQ
+	 j7feR3TnFNzh+SPymTm4CPp1PW94CxnID5F/HJjw4yQ4MZHwmUCOZ25zk7DyY/iQAUm2T
+	 7l3ssn3Rcf1rOnjnsYDhNB0HoW2Okyee1wKBpKNxzl4itbqUV7Scz/IFAWvLOdD2s0HHC
+	 zO6VjejzExjqRGSoec19dsHmSGZU11G5rqmqJpzbTVCHJmDaqZOa07H7JznaixILC8Dgq
+	 dLuYYXLBcj4xURLA/PMKbQQWaOXv6jPPoF85kdakxtU9Mr4YwDY8/jjylFNH6VjGrLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797533021;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=BzurysbCuROm7NSuB+O4/NR54hyQGqhKIize8lYbzjA=;
-	b=K8cavxNJ81GquFMRjIYrXRkhg88rkSNitZ4KLKBS7pMsytKq9GrhXy1F+bO7ZcL04hMN
-	 A5i/UpIgREpEt9I5AtZZixW3kQYAvFcbw+eBm9ilytrCYjskwsVEO250sJWftMkw0ZIaA
-	 T/C7pJisTq4Pzojyq8JYTpczZhcbTY7RbbGj0Yj3lDABeJyt/h7wQ3mZ31xPGS7IenRZA
-	 6yYDk8z9NwFrrId0/GGsrg2WlVdCYiypXWXyHu1327qUa3kl0yNydgJXDpsjTXk3dZ4HI
-	 5GnTEQWnjtlXQaUjk2fzlp9rSDGknW6wdS4ihjdo0RNWLqfbMKzTZi5audchBKtr8Mw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sFOjUDLOudymWK6gq5eALp1LTDu4nNG0BmfxhQTuYhA=;
+	b=wZQ99B8QculjCsph1FJTKPb36sVUg0kcIHrKJ6TuB+VwmBJ8b4xBHXwg4sueK9aXESCj
+	 T1y+fJ5HF05AlUhyY1EC2bH34XVOF6rrOzSQoylrGgAX2daX1h3JzmpREjFJRWLdhgxI5
+	 08wQFpvGDsCHSP07rubEjT5a3hHI8Dx4FnljZUz8L9pfZKDBFtgMZ+F3XjkCVtYcaggjl
+	 EDdJ1NA1goPGIi0XksycT36eM1+cyrHDpfzH+jKtS3Dj2ZH7qY9xgEVLDLGkI4m+bdyRc
+	 1yrSnxDTAdhM2opjGO3w63kRDsN7+XI0AYSxuippDgIzK5SYNv2W7wMM32gofbgxGkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=t0.technology;
 	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=HlEOhdr2;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=RNIHXFGI;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82681606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:43:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82681606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FF4606A333
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87FF4606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=HlEOhdr2
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cc751eddf25so823028a12.3
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:43:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=RNIHXFGI
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f0bb67c65eso878503b3a.3
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:43:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797533020; x=1798137820; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BzurysbCuROm7NSuB+O4/NR54hyQGqhKIize8lYbzjA=;
-        b=HlEOhdr2SVwr6hnr7zmcGLbwHKAqqXlBOzdm5udTZv67rsxgdCB+Tb5+7p/l9XjpoS
-         1zAiG14ogAhdAFAl7catskou4fHvtkWAoU8NeOdsxtLla2UGO04eifMJzuRK42hI/OT3
-         TM5QHC3Qv7uDfUegVaU7AF9csqSHHojXWMLF5I90tujm/PLPMhn0n0xclmOd/n60o3kz
-         fD2QSvmjDC5AZmUpbL1fRS/6xjvUCi34eZcf3Kam+kFxvl4Uc81s17YwhnF6wHh/REQx
-         9++ZbpsIjUAv2I2Byrihrph+tkmzHoRB4JQWPA3ggKjkt5daG+7O/xXbszYct37etM9h
-         RnPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533020; x=1798137820;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=t0.technology; s=google; t=1797533021; x=1798137821; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BzurysbCuROm7NSuB+O4/NR54hyQGqhKIize8lYbzjA=;
-        b=a00eo3zxWtTN6R9Po1dlexjAuFq31nlDiF7yiPuVXEf8J6PS3PEyTteuxEvu8tBeGL
-         iIYhfSznX9RsWLWGi3WP6bUjBN69BIh1abZfHSDZXNm0vAZQits2NmfAYCAU8SPdtiuS
-         jGvh0zv59AJ9XLQtxXGyR+tPR6f3iO8bkYy2I+e+vZ6VgKvdR382gZn6ze2t68ZELRQe
-         GY2gzQtWTHjHiQvhcbPOVGEwczQHVyClFTfszSwsLhAaiJS2tOiMT1aQ75zNqyLWbCdZ
-         aOrWOciiLBQq42nV5VWJWY+kGknWNyi/ce3/+EJChV8bqeKTf+2EOs3dgWl+9G5bknff
-         B0Gg==
-X-Gm-Message-State: AB4q+uEw881sqdCXuY4sRz0eiHlmgF4YGseFr57b+YnPugrdCMsbodvF
-	Ukckl1sBl5ovS0RqBfLflQ4GxaYNFF9tBUw1T87D9OW/6CLkwg3KMjZpKxT8wJm6Az4=
-X-Gm-Gg: AZFdTZdLyDnhGvPGNo+IXwmCZB2B9D9snQfzF66BSXsCei4YA++RWJwTYq00jNDQCJw
-	NLsAXgi2RYGTuBm3qfqcfaCInvfHaSu2x9LFGF7KB3L2w0gy+1555pZmS8SJdQsLM/O2tIzrCDK
-	uOeK/GISoTPey4qcvW/Gnb3vOjU4xmzna6+Wngz9WKieFDmUOQCOK1RTkzm2nwWTEdgl9gmkNsV
-	tyhN35K2x6K/+SkPrAkwwwKZsrE2qtaE0a+TZX0eDQxUtCrXGizh3F1v8CPEHK8FTpwLmEotavj
-	MOOeDHl7Z/21E1mVQpxqOYY/8mDs1V4RePHfOLHQPeTyg4LtQehVBFsuSC7t5pvxaXsCBfFq9yp
-	EBV4dnXA/pM8zAUZ1ph2C5Qmi5Xg34PBaXMc2iAZsd7jYNpz9adCgDTvt4mZoAkcraS5CJ0svSv
-	8FDB3VwetCY7n2RkmjhLZNyofRcMPLlzKPcBh2cdSkwojlK0XNiy8g0+khiAA2dcwpR4q5Lc6b8
-	2IEwZ4u9pUqfJXJljigI7C9kPGCtFN/R8FlWZpbPr5+PPNor8VyLiYSB9x7J00+LssnBI36+Knd
-	B+hsMjpQLBcQMUUJiRmKfgBnUhSV3hyMhASDduHWE04PMuHkcXtZXZ2hYR5t9hutcRcohQOsjvc
-	PtLgTzZU8L/Q=
-X-Received: by 2002:a17:90b:1847:b0:3b9:5565:982 with SMTP id 98e67ed59e1d1-3b96fe6826fmr2227714a91.11.1797533019739;
-        Thu, 17 Dec 2026 10:43:39 -0800 (PST)
+        bh=sFOjUDLOudymWK6gq5eALp1LTDu4nNG0BmfxhQTuYhA=;
+        b=RNIHXFGIruF/1md/7e4Qc1IL8wYp09bzd7pu2893OfAvfRSFKpwqHiQ6zl93Utz6lW
+         QdH/EAneh/z8d911hf9S1OfUDJRoRyp4fF0pPTyE7gPMiazg3iWKZz4VVSve3T9Zq1zu
+         2yDUvUdYsMaR/ClotnUrP5qkCR0z/OXVd5uzZbgmmHHmV2GYDpJKnE7Gr9cvjavc52ps
+         PGOH1tbITlhF00hlfNt685g2iQHt2RXaKFMOYxrriCQhjqSOR4/ubW3nYw/BcsXV/B3k
+         qpiMpcfAMwIT0E4du0PMIK6cpcDoeTKklMULa0WD9cB6OnMhu5guUSSWyRns8IISiwzk
+         luwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533021; x=1798137821;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sFOjUDLOudymWK6gq5eALp1LTDu4nNG0BmfxhQTuYhA=;
+        b=VHlUGZRBRfsqsntLgaAQuVdtKVwVPj0BplVl9gEiLOOuwo2CEh1d8VdxwVAt8EzKmp
+         fxkzICIa0t/cy8xHf8S/o3xdtKTvkYHRpIdTgGj8b17tguihlJNJtED1JuJJToZh6P11
+         Vn4Zhi6iPqxKeAYwa54qnNHGh5rGUU1FWJhLicrGBHYBvmbD4Tv4ZMLl4B6OuLevHbA8
+         ed9ym6mvfVW7giS1JLpJdFCQkZ8N4i5ME0IE1U8qlSQ+XpRkgPH/3Rz9Rk+vw7LfIEP+
+         OsFRzVPvr1nPZj0H5ntQJf0CN6xdGiG/HmggSD7w2SHJPySmkgfvqCJWjxwdHm1SCdYo
+         GrgA==
+X-Gm-Message-State: AB4q+uFyhWRMhq0Oc9YzT73rjPAy9FyZoiDMcIztMJcud+V7GGb56K06
+	zAhDPshQd28INt32qoV6ROly1v5qSySvQicS++T5ag+96/4FYjWMM02FpjZ/ff5QQCM=
+X-Gm-Gg: AZFdTZeDAqqqXwBBbA5aXyQ6f6VWOKFopdtPuAvkRQDIqIYNbTdzPkkUiv+UwFJhXDn
+	PqQunCK384SkqnPTchSLBaL/g28K9ZWXHrYvZn6ZLtojnDxMjk6EG23wXlGg+NuZfmhfm0VDcEX
+	5mxIIfMzZvhx4wXHsRB/v7Hi0wfPIaRjRBNo9NUd3cBcbhARIkNOtaNfPU+43c1YSTP1ioXXt6+
+	IUxnaLxEZX2isdJVSIOXJ14Wm92I5AlpuqOJuD0M0NdvPRyCGZ61SGfmouT2hVYod5XP+1KfqKJ
+	5M1+A1H96VCxvyLMu34nCl5shLX7/J8vbQofzCCqOT96rw2GYl/h4pZvGV3s+JVATD+Ws55gljy
+	xzcJXz6/Mr22mACTZsPcApCScuFXo4sngcfNrVdDKxTkCLv+0vRxysThrVHyZMU7vRjGSiDMNO1
+	3RHEt5OljYLnpwpFnkK6lHNIk70qRY5tTfQ8Wl7nE21zZkd/mk3EHhElL6FGQ1rME3SVI/rQvIY
+	6fWPDTS8Ra+Frwn5SlvnXhK0U0Aq/EJOAYnwpqI1rCA3t0JKWul3UlJUm4X8TZVlyzQSwmd2fif
+	sjtbVh38jPHHIGrp4D4ziUmIhrc3LbtBPfl0tmDI2NFO8ac+UEjhVKHbxjoyw9syIw3a2LOciwJ
+	SeAspETqsI3ai
+X-Received: by 2002:a17:90b:540c:b0:3b9:7cd0:2ec4 with SMTP id 98e67ed59e1d1-3b97cd03645mr1379499a91.23.1797533020897;
+        Thu, 17 Dec 2026 10:43:40 -0800 (PST)
 Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm17817580a91.13.2026.12.17.10.43.38
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm17817580a91.13.2026.12.17.10.43.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:43:39 -0800 (PST)
+        Thu, 17 Dec 2026 10:43:40 -0800 (PST)
 From: Graeme Smecher <gsmecher@t0.technology>
 To: netdev@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -121,10 +123,12 @@ Cc: bpf@vger.kernel.org,
 	Meghana Malladi <m-malladi@ti.com>,
 	David Carlier <devnexen@gmail.com>,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net v2 0/9] xsk: fix leaks and Tx cleanup with zero-copy XDP_TX
-Date: Thu, 17 Dec 2026 11:43:17 -0700
-Message-ID: <20261217184316.28888-11-gsmecher@t0.technology>
+Subject: [PATCH net v2 1/9] i40e: fix double free when mapping an XDP frame fails
+Date: Thu, 17 Dec 2026 11:43:18 -0700
+Message-ID: <20261217184316.28888-12-gsmecher@t0.technology>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217184316.28888-11-gsmecher@t0.technology>
+References: <20261217184316.28888-11-gsmecher@t0.technology>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -136,61 +140,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On XDP_TX, xdp_convert_buff_to_frame() copies AF_XDP zero-copy buffs into
-new pages. Several drivers leak the copy if it can't be queued (patches 2
-and 4-8). Patch 1 fixes a related double free in i40e. Patches 3 and 9
-fix the cleanup of XDP frames on Tx rings with an AF_XDP socket.
+If DMA mapping fails, i40e_xmit_xdp_ring() leaves tx_head->xdpf set, but
+the caller frees the frame. It is freed again when the ring is cleaned,
+or when AF_XDP Tx reuses the slot. Clear the pointer.
 
-The ixgbe leak was reproduced on an X520 with unmodified 7.3.4, and is
-gone with its patch applied. Patch 9 was tested on an X520. The other
-patches are compile-tested only.
+Compile-tested only.
 
-ice needs a similar cleanup fix, but also a lock: ndo_xdp_xmit and the NAPI
-can use the same ring on different CPUs. ixgbe has that race too, so I will
-send those fixes as a separate series. i40e looks to have it as well, but I
-don't have the hardware to test a fix.
+Fixes: fe63ec97e394 ("i40e: add xdp frags support to ndo_xdp_xmit")
+Cc: stable@vger.kernel.org
+Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
+---
+ drivers/net/ethernet/intel/i40e/i40e_txrx.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-The icssg leak (patch 8) is separate from the DMA address bug fixed by David
-Carlier's patch. They can be applied in any order:
-https://lore.kernel.org/all/20260625063121.24746-1-devnexen@gmail.com/
-
-AI assisted (Opus 5.5).
-
-v2:
- - Target net, and Cc the maintainers, whom I missed in v1.
- - Drop the redirect leak fix, as Maciej already posted one (Alexei).
- - Drop the igc leak fix, as Paul Moses already posted one.
- - Split the frag copy out, to be sent after these land (Alexei).
- - Patch 1: new, split out of the i40e leak fix (Sashiko).
- - Patch 8: new, the same leak in icssg.
- - Patch 9: new, the same kind of cleanup bug in ixgbe (also reported by
-   Alexei). His ice Rx buffer length bug will be fixed separately.
- - Patch 6 (gve): check the type of the frame, not rx->xsk_pool (Sashiko).
-
-v1: https://lore.kernel.org/all/20261216185622.5655-1-gsmecher@t0.technology/
-
-Graeme Smecher (9):
-  i40e: fix double free when mapping an XDP frame fails
-  i40e: free the frame copy when XSK zero-copy XDP_TX fails
-  i40e: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
-  ixgbe: free the frame copy when XSK zero-copy XDP_TX fails
-  igb: free the frame copy when XSK zero-copy XDP_TX fails
-  gve: free the frame copy when XSK zero-copy XDP_TX fails
-  tsnep: free the frame copy when XSK zero-copy XDP_TX fails
-  net: ti: icssg: free the frame copy when XSK zero-copy XDP_TX fails
-  ixgbe: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
-
- drivers/net/ethernet/engleder/tsnep_main.c   |  4 +
- drivers/net/ethernet/google/gve/gve_rx_dqo.c |  4 +
- drivers/net/ethernet/intel/i40e/i40e_txrx.c  | 12 ++-
- drivers/net/ethernet/intel/i40e/i40e_xsk.c   | 71 +++++++++-------
- drivers/net/ethernet/intel/igb/igb_main.c    | 12 ++-
- drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c | 88 +++++++++++---------
- drivers/net/ethernet/ti/icssg/icssg_common.c |  3 +
- 7 files changed, 123 insertions(+), 71 deletions(-)
-
-
-base-commit: 484e57d2728ce26614e362891e2567e84245eab3
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_txrx.c b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
+index 7f68adb5109b..ce56fb32bcb9 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_txrx.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
+@@ -3858,6 +3858,8 @@ static int i40e_xmit_xdp_ring(struct xdp_frame *xdpf,
+ 		index--;
+ 	}
+ 
++	tx_head->xdpf = NULL;
++
+ 	return I40E_XDP_CONSUMED;
+ }
+ 
 -- 
 2.47.3
 
