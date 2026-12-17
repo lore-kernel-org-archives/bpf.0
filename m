@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504851;
-	b=sJL3flFhkszvLg4mLvDQiuyc0OX7nuMe4zBnz+ue4bxpBIE72rK0iqJYmpikqApn3u3K
-	 udiuKEoRROQRiw+Ygxxe/t1/1lxd7tq8aSMoprnQ9jHdVfW/Hhnl5AppfZqhGX67GnIA9
-	 +ZcAlWzEgMeYoQfvCBtytXBhwFuJLGgyyEKn50Ck1nzQFJghiOqzV2gmHXYKWtw2bqDrt
-	 bZmVIHUWQ7tdbLwcTuxAHvwDvsO3B+OnJ2xTcR2wRKQPVdZ8ZdiobkGMn9ufrNxMPCrqi
-	 7CYW4yGOwCpOwa/TTWV6tR+NqzPB3kaMvuLOwS1hEbw+k7SGdZjhHRgWs+WwjemP08g==
+	t=1797504853;
+	b=FU8tWDbIwGdTM7DrX1SckoJMf7T55nrVIx7iKNAGP3LcLAEf8OoMTuqD4DoEPnI0yA5D
+	 TYhQzhNRe7rR10Ab3+vWQB/YK2doTA03ff5s76FUBZecUsFdq7Le0JbHILiba4SWSgY0G
+	 Wmnv8q2N2AbkdufWqXc+JO9fvs9bRF65QvKFzCY0G75OCbe5zQuXCRk1eoEbB0954/pAt
+	 xi1pL7MniavAzCn4burXa/7pZBL9X+iPdxuV4h1+9SsNOYNeehqpjdH1TZDJxsURmE3T4
+	 sAgVUpgTBXvMRDyhOcHRCQRKH5AdMcA+UhrHVum6r08krzNEQWBvteOiErCLQ1JUjiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504853;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=iFo4rdhkhavLEAfjIpYcscvjuAmgrVFeZt9sgbdogRI=;
-	b=fdwUXydlRrvlJqN1yFjCSdjJhve/c0Di1ogz5xl7oZI2+UF73wMweio2EtyLdSmRXcrL
-	 Sc/i4GdgPEbE2QLJ7AtU39c7pQ+U4O8cFBoEbnNZr78pLNjMoMrli24N1tdzXWA2jp3gi
-	 ckA1KSQB8KAkNjt6sOb8VCrLEl10Xifn1vt42VdAgYkYDFDyoujB/uIaJy8NwhQhnUref
-	 Jir+bgsb9pEleboSW6RrVw856fMlvVaaErWtf5zco0v1hPyFg7LGxqNt33fS/GncpUyb0
-	 CWazhK3RvAfbYT23jgCCBYWVzklq2Q82BvokgVelsk1o+IIVVDF22s/xqrwdXgfWjxQ==
+	bh=g0pwLhLmGD0UTN1Lbi3lmhSYXb2pEdOgWQn1zqs6X4U=;
+	b=iF24pinSH8RePQqGgFUyC8mkFp5R8hewoR377hZZ9r0zh6lM5oyb5zZWgHi34IjSYith
+	 9IHjotnSo/2NUD66P6X7KPpj9OSrfiWTF27/hBpmPDmbDPMbNE0bLc33wqV44f89QLkgF
+	 QGcA6pVR9Y2eJVzHV0t7EEyND1mCMNE3UHq3SI2Sv79yzk751oaTZquOXzAW5+2YmKDBl
+	 IlkHpsTdJLlhZhwwegONZvacd5RJbiZ5Ggmoj4Nm4s98iEzhC+q7gGAzrhsMsqJYDwb5w
+	 /jMdvm6IAc1rnzMC711wUmktDMM/dqwMD1ybQQ4m1aRV59KsJX8li/hlW6iXW5bHGVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKaaM0zS;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4wFxOqz;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9BE6606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:54:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9BE6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FFF606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:54:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90FFF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKaaM0zS
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-537548b811aso4051291cf.3
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 02:54:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4wFxOqz
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94c95320a9fso79002385a.3
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 02:54:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797504850; x=1798109650; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iFo4rdhkhavLEAfjIpYcscvjuAmgrVFeZt9sgbdogRI=;
-        b=KKaaM0zSxVD4Nao7mDsBKFPIC6fjDsZfm3YPwyF9MRlRcWmrXu5A1GqV8qO0jadOT9
-         BbIer80uu/WMlNql2JDJmLtDwpeRMGr5mzQlnoNktB9YWQPiO+LjuzAN9O+JBjeUrs+S
-         iXR5aOu94jJXT3AS/QKWoFEVvUq7c1gVxdhUe+qZNNiG6zDoz5D3pbKZNtAH9YGhMYvE
-         +Q211pF2pk1Ol9jC31PglZ4Sy2ZTjn6yAvDvrW0ZF3frVEeae6Ico1WkNNgGRhgWhqK+
-         muNJv8Zh2LP+GuhHTSIIJvanf4FgHbGN+KMPh4XYFrU23kowjaKrC95495HTFBZDKXMF
-         4BBQ==
+        d=gmail.com; s=20260707; t=1797504851; x=1798109651; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g0pwLhLmGD0UTN1Lbi3lmhSYXb2pEdOgWQn1zqs6X4U=;
+        b=i4wFxOqzgGltIbqTYEzFcdAUnSAbNSZdGI+jc1hPaAyqfh6S0Vo2etNlbLFBBvhTmm
+         nzSbkFUWJygAQ7oPRbOjXlkOgWs03GBJeI1IVZHTB1cfiZDQmeC3fRTuSUVtIMihxfOg
+         A+XtVBxtdi8n3deSSNT4EBZMVyriReh2oLAEs/Z/K+ePKKxjESD5M9YyDee3w62cLCH3
+         o3jXUMN/9TYfWxuIgAlVd2ELcq6E3Sh2Z5lVUL9mNUABdOCSKiFKZx6rfcFEbY8xcjSf
+         XJrZIeCgkkVBPvYdii6E3ndfLmrMrXohOoCjVqKEV2CAwtZ3OZc5LzvErU1hU6CS40W6
+         oMdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504850; x=1798109650;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=iFo4rdhkhavLEAfjIpYcscvjuAmgrVFeZt9sgbdogRI=;
-        b=qacNiVXlowNR7hkHoXqkSBAV8JbwfAESCINzokXeK2FzUlVqUZrE4ciQC4RADwRGxI
-         v7fCD+iIRqhf356dSqH4Ni05UdIi6PkQBwyutgYdR7nNNIaiy93/4mJCyf3nkN/LseP3
-         Tnezn6hp5tSnbqTGkYmSCrZOhi2vRhLd6m2GxJFC7rH5NmEd5ZGam2O3Q9NtWmv581Ln
-         pN56ev87efWPrtAK7CZEbGnh9MqFG1p218MU1tBDXkACUGfMH/ovVjycvydJq7qgOBJE
-         4CdgbCbIryGnSrIOFjR23yiggc8mjQqwTdGv3OEVLI9UPbjSmt0LVyXvBXbJEBrPyE4J
-         WVYw==
-X-Gm-Message-State: AB4q+uFYWf62tibdglFtZRVHtYrJYptBO41PrpMUWHr6raf2wL467wvI
-	3Pri4cHJ9+9K+axsNyoAuYvvLriI5YXTYZQYZkm1wzivhzOn/BO5wsm6
-X-Gm-Gg: AZFdTZd/KwpCnS8Rj6uR6jJiaRn6OjC9+PdMGdHIt8Ckz7gaQF2eofqGaJGYFLAZEK6
-	av9GPirJTjuYIPQrob2vY0OtaKUEw4Zn4fACeAQuARUFyDLkrtQp63EFk1NZ7O6Qa9j8dejMQMY
-	YYgmpi0uXhSghxYErQfpHdN5q/0yZdYZrBc53TMK+FLJquo9xi25x7Kt5Nm+WV4frFbdJoP3BFJ
-	+iq+lQxLWa1pnK9tpnhhaXNc5Yh4fL3EbCeBXGwQSi04tT8qA+/MfXjpNQ1vt1PvcnIdu63hvMQ
-	fscr5nbIVnLdJy2fAAr3s+5eVje5X5Q9a0OWU8zy1EeWSBOYFQaxAIyPYnKe5PwDzwGKW7RE8Kp
-	tpxOmZGrYPDSca2RYiGl8czbfIz9OZXEUSWChVxSFyhVkSqQ2gZyyjx0tpP6OM00DaACq7XkS02
-	x2228Xtu62HEoELL6Hy+R1e/mrDgKe9k4tl35fJOY40m4I1CnFPaT6LZU8TZn29AZIKEcQ40tCL
-	10r3Eol5dhDxo5xle4elihsWGqtZa46osMDX0KqowwHpycktH/R6lwyWI4rKR4cwpYsSQxnmbkH
-	h2Bx7b0pvoK0XdCFUqdXEDIyUTyTgpkts6F1TZqFyg==
-X-Received: by 2002:a05:622a:492:b0:560:2ef8:1080 with SMTP id d75a77b69052e-56050af0641mr20183021cf.53.1797504849433;
-        Thu, 17 Dec 2026 02:54:09 -0800 (PST)
-Received: from localhost ([2a03:2880:30ff:43::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e08702fsm42054301cf.7.2026.12.17.02.54.08
+        d=1e100.net; s=20260707; t=1797504851; x=1798109651;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g0pwLhLmGD0UTN1Lbi3lmhSYXb2pEdOgWQn1zqs6X4U=;
+        b=f/sH1V7jTp0PI2CqGnIYeyQOY8n6KGplLZlofJEF4Bs0pqBSXUdiBEEjGd1uNyxppM
+         Rc7KsRlVFEzDaJwJIsRZHh8Rez1tg/4sSJ+BQTrTv5nKhMGED7arUkSfOYzUbItMe1Mh
+         B89ZNq6nCxjoR2XypVtkdd+AnH7ZUuT+IF9KWf/zhL0++W7tb8Kcnw0bDi1H37VPSpkn
+         7F+h2QaRjad2St5Jf8yjdQM8l9QIv8aMqd7xm5paztk+E1wXG2g+jFPtrpWLKYKnHdv5
+         2XduK+zfKmxsx7aT5SC/XlqyRpvViyNpUYLz0J44f15QwjJQWQPwPiHXK8OImtmsrnUj
+         NFBA==
+X-Gm-Message-State: AB4q+uFzTIacXeRJ2mYuLgC5UPdnDucMeOIs0CraQHegrK06VP5LVC5b
+	wwz6hcq1vRMwUjj0rwPfksH8baC96mMpmzdvo/SnACaM7q7jgF1ZrMKA
+X-Gm-Gg: AZFdTZdVtoxFFBBGFhDYqF3hWi9hs9SZrFzFNy+IFmZvfz817RXYgd+OmX5r7RLJaxR
+	g1KjuQy9oS0kFKX5msGg9OovojSk53n1W32PYGbQ9a+8p1jjrjl46sdDgghvgO+c0zaoLZITpjJ
+	BBIYPBBDy8s8lq3LufCzqOTALNNGh3G5nzXlORmr4El2mWMhjK/G6c/Ts011RmoQdPE8HzJECMO
+	0IOKaor6alDxzTNZWSal0tuFmFJ3lsFkjVmiqgmTtcM1krongPlRSZbWXPs7s55gt+Bqo27V8LS
+	YgXMyrjELxJxx9rFRcu5vflU39M7FkLdjLj+1IdFpxWVHef/I7aeRSJBKHMONeboINr0t5fZ73d
+	PeXWHLIXUx1IKBDwAJDFQyP9BilZidEaBhzjWHN0PLzc7oZmzqg18D5xgrrSl5HXcSBx6uT2kEA
+	mAr9rudoX13lga5ptPl1XwTPxU1SaMGpv64HhOLm0i0y6kk9PFsAIgLuZgDxfa5OUy0n/S9j12r
+	rfbvxmwg/CjVGq9jYYrmWBnQnuLSEYpFkDRTzDA7+o/I0sdfHcmEGraTJykWrrgof914HQHfu0o
+	9TV37/JBTUnekTncxvv9g9pTbwin+rNiAl/VVBbKuw==
+X-Received: by 2002:a05:620a:29cf:b0:949:7069:3fa6 with SMTP id af79cd13be357-94f1384b239mr221619185a.75.1797504851551;
+        Thu, 17 Dec 2026 02:54:11 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:46::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f07f3c6sm392061785a.35.2026.12.17.02.54.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:54:09 -0800 (PST)
+        Thu, 17 Dec 2026 02:54:11 -0800 (PST)
 From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-Subject: [PATCH bpf-next v3 0/3] libbpf: Fix feature detection with a
- narrow BPF token
-Date: Thu, 17 Dec 2026 02:53:59 -0800
-Message-Id: <20261217-token_narrow-v3-0-1a0032f1df47@meta.com>
+Date: Thu, 17 Dec 2026 02:54:00 -0800
+Subject: [PATCH bpf-next v3 1/3] libbpf: Do not probe features that are
+ older than BPF tokens
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -94,87 +94,218 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAEi/I2sC/13NQQ6CMBCF4as0s6amM2hRVt7DGFNgkMbYkpZUD
- OHuJnWDrl/+7y0QOViOUIsFAicbrXdQi7IQ0A7G3VnaDmoBpEgjKZSTf7C7OROCf0ksK8XGHLu
- +RCgEjIF7O2fuAs3YS8fzBNdCwGDj5MM7/yTM+5fEwy+ZUCrZcHWiTu81UXN+8mR2rX9mJ9G21
- X8tSSX7jrkyJbZkeNOu6/oBPX4u+O0AAAA=
-X-Change-ID: 20261201-token_narrow-1370eaa8df31
+Message-Id: <20261217-token_narrow-v3-1-1a0032f1df47@meta.com>
+References: <20261217-token_narrow-v3-0-1a0032f1df47@meta.com>
+In-Reply-To: <20261217-token_narrow-v3-0-1a0032f1df47@meta.com>
 To: bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org, 
  daniel@iogearbox.net, kernel-team@meta.com, eddyz87@gmail.com
 Cc: Mykyta Yatsenko <yatsenko@meta.com>
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797504847; l=3051;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797504847; l=6962;
  i=yatsenko@meta.com; s=20260324; h=from:subject:message-id;
- bh=3+5Z56c4UVc6363ZNV4T6qOj+mNMN/I9Mhf5CAqesdE=;
- b=s5cr1Em5E1RWXmrUe5P0cA6C2ONMqYvpR9gtZn5SxKL+SjNH0F0kXqKGJTVuRQHUKUPmNzOYD
- CPnalcpLkGLAUs+PYQl5n/pIfjfcWE36dXZ2/YemqfaYb9iqwB+OAgJ
+ bh=gnRFzYpZuXl2jlvF0qGTAChEE7207+WYocBCLgHucHk=;
+ b=/MXX81tpQmL0EBcWkbbx90sRrrmMxXX/Cwo14zZleV2rUi+aHfzegtQ6rw0bdT03AW8phMHx+
+ jKQyeSft+2OC9lU81mYn5bKQ7tgaH3JmmW4XFWzRYoUveKL/+4fBCIf
 X-Developer-Key: i=yatsenko@meta.com; a=ed25519;
  pk=1zCUBXUa66KmzfjNsG8YNlMj2ckPdqBPvFq2ww3/YaA=
 
-libbpf probes kernel features with fixed program types, for example
-SOCKET_FILTER, CGROUP_SOCK and KPROBE. If a BPF token does not allow the
-program type or the attach type of a probe, the kernel ignores the
-token, and the probe fails. libbpf then marks the feature as missing,
-although the kernel has it. Examples with a token that allows only
-CGROUP_SKB programs:
+From: Mykyta Yatsenko <yatsenko@meta.com>
 
-- The FEAT_EXP_ATTACH_TYPE probe (CGROUP_SOCK) fails. libbpf then loads
-  egress programs as ingress, and the verifier rejects the programs
-  that return 2 or 3.
-- If unprivileged BPF is disabled, the global data and per-CPU data
-  probes (SOCKET_FILTER) also fail. libbpf then does not create .data,
-  .bss, .rodata and .percpu, and the programs that use them do not load.
+With a BPF token, a feature probe can fail if the token does not allow
+the program type or the attach type of the probe program. libbpf then
+marks the feature as missing, although the kernel has it.
 
-With patch 1, libbpf does not probe the features that are older than
-BPF tokens. With patch 2, libbpf also finds fd_array_cnt and per-CPU
-data when the token does not allow their probe programs. Patch 3 adds
-selftests.
+A kernel with BPF tokens is v6.9 or later. Thus with a token, libbpf
+does not probe the features that are older than tokens and whose probe
+loads a program. A new column of the feature table marks them. If such
+a feature also needs a map, for example global data, libbpf checks that
+the token allows the map type.
+
+bpf_prog_load() and bpf_map_create() check program names in the global
+feature cache, which does not use the token. A kernel that takes a
+token also takes names, so they now send the names with a token.
+
+bump_rlimit_memlock() checks FEAT_MEMCG_ACCOUNT in the same global
+cache. A kernel that takes a token has memcg-based accounting, so with
+a token, bpf_map_create(), bpf_prog_load() and bpf_btf_load() do not
+increase RLIMIT_MEMLOCK.
+
+With a token, a program now always keeps its expected attach type. If
+the token does not allow it, the load fails.
 
 Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
 ---
-Changes in v3:
-- Drop the enum bpf_features entries and the enum lookup in libbpf
-  (Alexei)
-- libbpf: with a token, -EPERM from the fd_array_cnt probe means that
-  the kernel knows fd_array_cnt (Alexei)
-- libbpf: with a token, find per-CPU data with a PERCPU_ARRAY map that
-  has a DATASEC value (Alexei)
-- libbpf: with a token, do not increase RLIMIT_MEMLOCK, and mark
-  FEAT_MEMCG_ACCOUNT as pre_token (Sashiko)
-- Link to v2: https://patch.msgid.link/20261216-token_narrow-v2-0-fdee7a31c2ae@meta.com
+ tools/lib/bpf/bpf.c      | 15 ++++++++++-----
+ tools/lib/bpf/features.c | 44 +++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 53 insertions(+), 6 deletions(-)
 
-Changes in v2:
-- libbpf: send names if BPF_F_TOKEN_FD is set, not if token_fd is not
-  zero (Sashiko)
-- libbpf: with a token, FEAT_PROG_BIND_MAP also needs ARRAY maps
-  (Sashiko)
-- libbpf: no warning if the token does not allow the ARRAY maps that
-  global data and BPF_PROG_BIND_MAP need
-- libbpf: make feat_probe_token() simpler
-- libbpf: per-CPU data probe: no warning and no kernel BTF read if the
-  token does not allow PERCPU_ARRAY maps (Sashiko)
-- libbpf: after a temporary error, read the kernel BTF again on the
-  next call (Sashiko)
-- selftests/bpf: skip obj_narrow_percpu if per-CPU data does not work,
-  for example with the JIT off (Sashiko)
-- Link to v1: https://patch.msgid.link/20261215-token_narrow-v1-0-be792d64622b@meta.com
+diff --git a/tools/lib/bpf/bpf.c b/tools/lib/bpf/bpf.c
+index 363e997b327a5..9a5032c5dd748 100644
+--- a/tools/lib/bpf/bpf.c
++++ b/tools/lib/bpf/bpf.c
+@@ -269,7 +269,8 @@ int bpf_map_create(enum bpf_map_type map_type,
+ 	union bpf_attr attr;
+ 	int fd;
+ 
+-	bump_rlimit_memlock();
++	if (!(OPTS_GET(opts, map_flags, 0) & BPF_F_TOKEN_FD))
++		bump_rlimit_memlock();
+ 
+ 	memset(&attr, 0, attr_sz);
+ 
+@@ -277,7 +278,8 @@ int bpf_map_create(enum bpf_map_type map_type,
+ 		return libbpf_err(-EINVAL);
+ 
+ 	attr.map_type = map_type;
+-	if (map_name && feat_supported(NULL, FEAT_PROG_NAME))
++	if (map_name && ((OPTS_GET(opts, map_flags, 0) & BPF_F_TOKEN_FD) ||
++			 feat_supported(NULL, FEAT_PROG_NAME)))
+ 		libbpf_strlcpy(attr.map_name, map_name, sizeof(attr.map_name));
+ 	attr.key_size = key_size;
+ 	attr.value_size = value_size;
+@@ -343,7 +345,8 @@ int bpf_prog_load(enum bpf_prog_type prog_type,
+ 	union bpf_attr attr;
+ 	char *log_buf;
+ 
+-	bump_rlimit_memlock();
++	if (!(OPTS_GET(opts, prog_flags, 0) & BPF_F_TOKEN_FD))
++		bump_rlimit_memlock();
+ 
+ 	if (!OPTS_VALID(opts, bpf_prog_load_opts))
+ 		return libbpf_err(-EINVAL);
+@@ -365,7 +368,8 @@ int bpf_prog_load(enum bpf_prog_type prog_type,
+ 	attr.kern_version = OPTS_GET(opts, kern_version, 0);
+ 	attr.prog_token_fd = OPTS_GET(opts, token_fd, 0);
+ 
+-	if (prog_name && feat_supported(NULL, FEAT_PROG_NAME))
++	if (prog_name && ((attr.prog_flags & BPF_F_TOKEN_FD) ||
++			  feat_supported(NULL, FEAT_PROG_NAME)))
+ 		libbpf_strlcpy(attr.prog_name, prog_name, sizeof(attr.prog_name));
+ 	attr.license = ptr_to_u64(license);
+ 
+@@ -1410,7 +1414,8 @@ int bpf_btf_load(const void *btf_data, size_t btf_size, struct bpf_btf_load_opts
+ 	__u32 log_level;
+ 	int fd;
+ 
+-	bump_rlimit_memlock();
++	if (!(OPTS_GET(opts, btf_flags, 0) & BPF_F_TOKEN_FD))
++		bump_rlimit_memlock();
+ 
+ 	memset(&attr, 0, attr_sz);
+ 
+diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
+index adb5d2e7fdfa2..0367fe520a74a 100644
+--- a/tools/lib/bpf/features.c
++++ b/tools/lib/bpf/features.c
+@@ -735,12 +735,18 @@ static struct kern_feature_cache feature_cache;
+ static struct kern_feature_desc {
+ 	const char *desc;
+ 	feature_probe_fn probe;
++	/* Older than BPF tokens (v6.9): a kernel with a token has the feature */
++	bool pre_token;
++	/* With a token, a pre_token feature also needs a map of this type */
++	enum bpf_map_type map_type;
+ } feature_probes[__FEAT_CNT] = {
+ 	[FEAT_PROG_NAME] = {
+ 		"BPF program name", probe_kern_prog_name,
++		.pre_token = true,
+ 	},
+ 	[FEAT_GLOBAL_DATA] = {
+ 		"global variables", probe_kern_global_data,
++		.pre_token = true, .map_type = BPF_MAP_TYPE_ARRAY,
+ 	},
+ 	[FEAT_BTF] = {
+ 		"minimal BTF", probe_kern_btf,
+@@ -760,12 +766,15 @@ static struct kern_feature_desc {
+ 	[FEAT_EXP_ATTACH_TYPE] = {
+ 		"BPF_PROG_LOAD expected_attach_type attribute",
+ 		probe_kern_exp_attach_type,
++		.pre_token = true,
+ 	},
+ 	[FEAT_PROBE_READ_KERN] = {
+ 		"bpf_probe_read_kernel() helper", probe_kern_probe_read_kernel,
++		.pre_token = true,
+ 	},
+ 	[FEAT_PROG_BIND_MAP] = {
+ 		"BPF_PROG_BIND_MAP support", probe_prog_bind_map,
++		.pre_token = true, .map_type = BPF_MAP_TYPE_ARRAY,
+ 	},
+ 	[FEAT_MODULE_BTF] = {
+ 		"module BTF support", probe_module_btf,
+@@ -775,6 +784,7 @@ static struct kern_feature_desc {
+ 	},
+ 	[FEAT_PERF_LINK] = {
+ 		"BPF perf link support", probe_perf_link,
++		.pre_token = true,
+ 	},
+ 	[FEAT_BTF_DECL_TAG] = {
+ 		"BTF_KIND_DECL_TAG support", probe_kern_btf_decl_tag,
+@@ -784,9 +794,11 @@ static struct kern_feature_desc {
+ 	},
+ 	[FEAT_MEMCG_ACCOUNT] = {
+ 		"memcg-based memory accounting", probe_memcg_account,
++		.pre_token = true,
+ 	},
+ 	[FEAT_BPF_COOKIE] = {
+ 		"BPF cookie support", probe_kern_bpf_cookie,
++		.pre_token = true,
+ 	},
+ 	[FEAT_BTF_ENUM64] = {
+ 		"BTF_KIND_ENUM64 support", probe_kern_btf_enum64,
+@@ -799,6 +811,7 @@ static struct kern_feature_desc {
+ 	},
+ 	[FEAT_ARG_CTX_TAG] = {
+ 		"kernel-side __arg_ctx tag", probe_kern_arg_ctx_tag,
++		.pre_token = true,
+ 	},
+ 	[FEAT_BTF_QMARK_DATASEC] = {
+ 		"BTF DATASEC names starting from '?'", probe_kern_btf_qmark_datasec,
+@@ -826,6 +839,32 @@ static struct kern_feature_desc {
+ 	},
+ };
+ 
++/* Check that the BPF token allows a map type */
++static int probe_token_map(enum bpf_map_type map_type, int token_fd)
++{
++	LIBBPF_OPTS(bpf_map_create_opts, opts,
++		.token_fd = token_fd,
++		.map_flags = BPF_F_TOKEN_FD,
++	);
++	int fd;
++
++	fd = bpf_map_create(map_type, "libbpf_token", sizeof(int), sizeof(int), 1, &opts);
++	if (fd < 0)
++		return fd == -EPERM ? 0 : fd;
++	close(fd);
++	return 1;
++}
++
++/* A token can deny a probe program, so do not probe features older than tokens */
++static int feat_probe_token(enum kern_feature_id feat_id, int token_fd)
++{
++	const struct kern_feature_desc *feat = &feature_probes[feat_id];
++
++	if (feat->pre_token)
++		return feat->map_type ? probe_token_map(feat->map_type, token_fd) : 1;
++	return feat->probe(token_fd);
++}
++
+ bool feat_supported(struct kern_feature_cache *cache, enum kern_feature_id feat_id)
+ {
+ 	struct kern_feature_desc *feat = &feature_probes[feat_id];
+@@ -836,7 +875,10 @@ bool feat_supported(struct kern_feature_cache *cache, enum kern_feature_id feat_
+ 		cache = &feature_cache;
+ 
+ 	if (READ_ONCE(cache->res[feat_id]) == FEAT_UNKNOWN) {
+-		ret = feat->probe(cache->token_fd);
++		if (cache->token_fd)
++			ret = feat_probe_token(feat_id, cache->token_fd);
++		else
++			ret = feat->probe(0);
+ 		if (ret > 0) {
+ 			WRITE_ONCE(cache->res[feat_id], FEAT_SUPPORTED);
+ 		} else if (ret == 0) {
 
----
-Mykyta Yatsenko (3):
-      libbpf: Do not probe features that are older than BPF tokens
-      libbpf: Find fd_array_cnt and per-CPU data with a narrow BPF token
-      selftests/bpf: Test object loads with a narrow BPF token
-
- tools/lib/bpf/bpf.c                              | 15 ++--
- tools/lib/bpf/features.c                         | 75 +++++++++++++++++++-
- tools/testing/selftests/bpf/prog_tests/token.c   | 87 +++++++++++++++++++++++-
- tools/testing/selftests/bpf/progs/token_narrow.c | 24 +++++++
- 4 files changed, 194 insertions(+), 7 deletions(-)
----
-base-commit: 617f6be55d5f83894951ac07db56d576d8c7781d
-change-id: 20261201-token_narrow-1370eaa8df31
-
-Best regards,
---  
-Mykyta Yatsenko <yatsenko@meta.com>
+-- 
+2.53.1-Meta
 
