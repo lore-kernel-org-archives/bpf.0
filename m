@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491380;
-	b=Ypb0M/73ysAgoLC0hUKhdpkhZ94lkiEhjNJ33fKDMNzx/rfd578fyChHvi4uPBhCewmV
-	 pvedsGJLaCw8iEZhYfETqTcv+OBLZn1WWaWcmQ2tDQA85X1gMsq1GPREpFzoSFLkf01n/
-	 AIgPDmVIXZnpbr9OsCJk0Fmz75ylQmyHGTm4lA9WgW5v79I60EtE8rqDtO54efqjre2j2
-	 waZdw1o/psHUb6BNzdv6A+IFIR2V1Kq6x1WP0Fti3vJY2uNsqy//xBVKb43zs7wAeKFYd
-	 FakJO+JOfPcYYcBmcdAJHFvl/UH4ExaXlr1ICZjBnEC2tRoZpxkTmF0pwDalxKl1IfA==
+	t=1797491627;
+	b=nwI1GQC+kGZKdQpRZ4cyVKCJ7q7Zp0JXTSfXLrnocHuxfDZlRY3DKlQwj8jqYJ/xI/43
+	 XAH03viABT7gkMbu0gyyzs6iFKcIb+rHu7AzLqJJPiN8yqpRavs5oB2VkRdpThuuhZVbb
+	 AgPst3upGg6ZePFYcXYRXpGNddGCIcRjM0x0+I4a6aaYvE3k+JPgMHcyon5oMZLSZX9yO
+	 OLlE4KjAFcStmmK3sLeNt1fCE8ICREVTCME1JR7tLvi1aC+wX469n9ead432+QRfL5FSn
+	 CE3wwvDiGax6Vdp4Q/QAZbujqrmPMe4IRLcPLOJI8/G2uAAntR8ORlNOmDtULEnou2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491627;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HcuTaohJ7OrHDZpk/IEgaQ2fYyiI0pX1bb4tHwrATAo=;
-	b=k/Wsa/UeXmZhMoj07YZPBG1QJKw/ffvZKLXITSsFNmz+zILZCKGHFaKvzUUwj7jFa5Vn
-	 5jAAQK6jVbMlZBZ19Smv4orOJ1D6MO4o4XgVanxiMb0azrYv8r1zP/K5BDgT+H9kkCBQq
-	 ESqLOH/Gw4JsBHA2SuvIMOiTzQF8riCJSL4JI0flDn6/zvRHHfJH7l9tkQKVxG/oNl4LF
-	 ZBptx3PHint7U7FtoJSqrEBfc5CWwQxTprb2W5A23l+hfEMSugqi3umIvR7FdzTIAKKPu
-	 IF7ed8l42CB1JfsXf/Acd3HE3DWahnPb5BU3DgQYbLAiec+IS2uXk9TRW5bT48hLFoQ==
+	bh=SqZOY3iH2y19/R3DRG8LWMm32DNohsn9JztCyGiroqE=;
+	b=Qbo9xAehcOjIHCyG66UWmqjQlEsDRVyaGqxYxQzBRLiJIuc2979DtSXFLYEt6K87fvWb
+	 UWnXLeALe8HGyfiR2/V8qdNO6mu+tkiva2GqtRdt2UlT2vTjzKFvKTIr0O+LLPTrELi+B
+	 Dkn4rf7Obyn+g9tNzSpjYYsuMxPunjToLtWz0synF/WIit5eNCIDYGSYDmAIkiASqR9pP
+	 JomWAFMYDkR5lk8ApOcHkp/jkGp0M2e5iIg5N5MR3D55wjlZPbCTDBcay6rPQTL7Id347
+	 qSrwEuYog3oX7nKWKoma8JkFbRQQ0NID0KCRf4wvGIWQNB1uDu2UjB9486GouIxcbSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgaDtwTg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFEplcV+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C32E606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 07:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD47606A329
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 07:13:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgaDtwTg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B351F00936;
-	Thu, 17 Dec 2026 07:09:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFEplcV+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F368C1F01564;
+	Thu, 17 Dec 2026 07:13:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797491379;
-	bh=HcuTaohJ7OrHDZpk/IEgaQ2fYyiI0pX1bb4tHwrATAo=;
+	s=k20260515; t=1797491626;
+	bh=SqZOY3iH2y19/R3DRG8LWMm32DNohsn9JztCyGiroqE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DgaDtwTgjQv8uvzi1VQQ2C70WPBTIgbNytM2cXstG6WEKEoFPdAr4fGgBe4JLoQOo
-	 WiIMZEMMZHjJc7XY5ZDjzfrfsQMiXVm2VO+kuCvhvNnSZVRqDBhOcVcumCRr44v0Rr
-	 M+nj5Eu/geT28h3fPVeekyrc6A2V46qcXfXz1LT0VXxJpft9Zwu5/7DUC3JZxefQrf
-	 BolI+lbdce9WJNiS10j0jFVdkNj4Dx4aii17cQCG2rj76KsaLnFermmEyT5rXbKBlp
-	 GFPkjovK4Lp2IuXCHANXR5kHNJRpYYmuAOpG/U7XdxoqMc2B19LHCUAnCoPKl49T4E
-	 80liZcZIcVdGw==
-Message-ID: <sashiko-outbox-274661@kernel.org>
+	b=NFEplcV+AnmrZNRaHy6/fPjiszrVJ787t4YbXY5CU06zomD79dr25JTEF8xuwE0Bl
+	 EC2QA0PJdO9SORilwN+sfpRPxEpJRsiDsSH3BFVUAjBOmjJ83bJPqUHMaQP++NvZwW
+	 yEmegoSvBkBQySqPeeLriowfKvbtIrIsDcWIi+XfLolylukZ6/rk59jM92lIHp1Cq3
+	 8/kBE2IkxNKqGN1wWg0WvbSwZoSlgucOHNCiEo4l1F6HtnB4GL/vJG3KBEqwLnN7w5
+	 pg9OWnf3MWVoh+6yaQ4zAMXTaMyY3IRlzuBkVCkxZXdqiKxXttXsAkWSXKTFn3jK4l
+	 l86+4OVczvKBQ==
+Message-ID: <sashiko-outbox-274666@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next v3 4/6] selftests/bpf: add a prog_tests
- runner for memcg_ops_lockholder
+Subject: Re: [RFC PATCH bpf-next v3 3/6] selftests/bpf: add a cgroupfs
+ lock-holder bpf_memcg_ops sample
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hui Zhu" <hui.zhu@linux.dev>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "John Fastabend" <john.fastabend@gmail.com>, "Andrii
@@ -70,10 +70,10 @@ To: "Hui Zhu" <hui.zhu@linux.dev>, "Alexei Starovoitov" <ast@kernel.org>, "Danie
  Yang" <lance.yang@linux.dev>, "Jiayuan Chen" <jiayuan.chen@linux.dev>, "Emil
  Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry
  Song" <baohua@kernel.org>, "Geliang Tang" <geliang@kernel.org>, bpf@vger.kernel.org, linux-mm@kvack.org
-Cc: "Hui Zhu" <zhuhui@kylinos.cn>
-In-Reply-To: <58259e8c149d4128232d73fdced3a1f9899de2d3.1797488932.git.zhuhui@kylinos.cn>
+Cc: "Yafang Shao" <laoar.shao@gmail.com>
+In-Reply-To: <4626fef9b72eba78bccd8bcf091483a4cf3da16e.1797488932.git.zhuhui@kylinos.cn>
 References: <cover.1797488932.git.zhuhui@kylinos.cn>
- <58259e8c149d4128232d73fdced3a1f9899de2d3.1797488932.git.zhuhui@kylinos.cn>
+ <4626fef9b72eba78bccd8bcf091483a4cf3da16e.1797488932.git.zhuhui@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -85,275 +85,212 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 07:09:36 +0000
+Date: Thu, 17 Dec 2026 07:13:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] selftests/bpf: hardcoded 4K page sizing in breach_and_churn()
-  fails on 64K
-- [Medium] selftests/bpf: unpinned anonymous overage swapped out in
-  breach_and_churn()
-- [Medium] selftests/bpf: hook attachment order race in
-  test_memcg_ops_lockholder()
-- [Medium] bpf: parallel test_memcg_ops_lockholder() races with global
-  rwsem hooks
-- [Low] selftests/bpf: missing inotify skip handling and
-  CONFIG_INOTIFY_USER config
-- [Low] selftests/bpf: memory.high reset before report_cgroup() and
-  signal omitted
-- [Low] selftests/bpf: child stderr lost under test_progs stdio hijack
-  and _exit()
-- [Low] bpf: race on .bss reads before link detach in
-  test_memcg_ops_lockholder()
-- [Low] bpf: parent stays in over-high cgroup in
-  test_memcg_ops_lockholder()
+- [Medium] selftests/bpf: kthread deferral leaks
+  memcg_nr_pages_over_high debt
+- [Medium] mm: bpf_memcg_high_policy() bypasses policy on dying cgroups
+  and subtrees
+- [Medium] selftests/bpf: attach-order race in memcg_ops_lockholder
+  leaks st->depth
+- [Low] selftests/bpf: .bss false sharing between rwsem addresses and
+  policy counters
 --
 
-commit 91a89e9a20e2b65b238cc320b192c19d02cdd57d
-Author: Hui Zhu <zhuhui@kylinos.cn>
+commit 328ef3a790f7c57dc7440272f9a0d20068b5c9ab
+Author: Shakeel Butt <shakeel.butt@linux.dev>
 
-selftests/bpf: add a prog_tests runner for memcg_ops_lockholder
+selftests/bpf: add a cgroupfs lock-holder bpf_memcg_ops sample
 
-This commit adds a BPF prog_tests runner that puts a cgroup over
-memory.high, triggers fsnotify charges from the kernfs notify worker while
-holding cgroupfs locks, and verifies that the memcg_ops_lockholder policy
-defers inline enforcement.
+This commit adds a sample bpf_memcg_ops program that tracks per-task
+holds on cgroupfs kernfs_rwsem and kernfs_supers_rwsem and defers inline
+memory.high enforcement while either lock is held.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.=
-c b/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
+> diff --git a/tools/testing/selftests/bpf/progs/memcg_ops_lockholder.c b/t=
+ools/testing/selftests/bpf/progs/memcg_ops_lockholder.c
 > new file mode 100644
-> index 0000000000000..4fdf2294f44c4
+> index 0000000000000..09a74f21f3da0
 > --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
+> +++ b/tools/testing/selftests/bpf/progs/memcg_ops_lockholder.c
+> @@ -0,0 +1,222 @@
 
 [ ... ]
 
-> +#define MEM_HIGH	"1M"
-> +#define OVERAGE_SZ	(8UL << 20)
-> +#define RETOUCH_SZ	(2UL << 20)
-> +#define NR_WATCHES	64
+> +/* Set by resolve_locks() below, before any of the hooks are attached. */
+> +__u64 kernfs_rwsem_addr;
+> +__u64 kernfs_supers_rwsem_addr;
+> +
+> +struct lock_state {
+> +	__s32 depth;
+> +};
+> +
+> +struct {
+> +	__uint(type, BPF_MAP_TYPE_TASK_STORAGE);
+> +	__uint(map_flags, BPF_F_NO_PREALLOC);
+> +	__type(key, int);
+> +	__type(value, struct lock_state);
+> +} lock_state SEC(".maps");
+> +
+> +/* Charges from a task holding one of the locks: each is a stall avoided=
+. */
+> +__u64 deferrals;
+> +/* Charges from everyone else, where we said nothing. */
+> +__u64 passthroughs;
+
+[Severity: Low]
+Will kernfs_rwsem_addr and kernfs_supers_rwsem_addr share a cacheline
+with deferrals and passthroughs in .bss?
+
+All six global __u64 variables total 48 bytes in the same .bss array
+map.  Every system-wide rw_semaphore down_*() and up_*() call reads
+kernfs_rwsem_addr and kernfs_supers_rwsem_addr, while every
+kernfs_high_policy() call dirties that same cacheline with
+__sync_fetch_and_add() on passthroughs or deferrals.  Putting the
+counters in per-CPU storage (or separating the read-mostly lock
+addresses onto their own cacheline) would avoid cross-CPU cacheline
+bouncing on rw_semaphore fast paths.
+
+[ ... ]
+
+> +SEC("fexit/down_read")
+> +int BPF_PROG(down_read_exit, struct rw_semaphore *sem)
+> +{
+> +	note_acquire(sem);
+> +	return 0;
+> +}
+
+[ ... ]
+
+> +SEC("fentry/up_read")
+> +int BPF_PROG(up_read_enter, struct rw_semaphore *sem)
+> +{
+> +	note_release(sem);
+> +	return 0;
+> +}
+> +
+> +SEC("fentry/up_write")
+> +int BPF_PROG(up_write_enter, struct rw_semaphore *sem)
+> +{
+> +	note_release(sem);
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Will these hardcoded 4K-based sizes cause the test to time out and fail on
-64K-page kernels?
+Can attaching the acquire hooks before the release hooks permanently
+leak st->depth for tasks that acquire and release a kernfs lock during
+attachment?
 
-MEMCG_CHARGE_BATCH is 64 pages (4 MiB on 64K pages), so faulting RETOUCH_SZ
-(32 pages) only triggers a single try_charge_memcg() stock miss and leaves
-current->memcg_nr_pages_over_high at 64, which does not exceed
-MEMCG_CHARGE_BATCH.  Likewise, __obj_cgroup_charge() rounds each obj_stock
-miss up to PAGE_SIZE (64 KiB), so 64 inotify watches (~9 KiB per
-notification) cannot drain the per-cpu obj_stock to reach a second
-try_charge_memcg() miss.  As a result, bpf_memcg_high_defer() is never
-invoked and the parent polls for 20 seconds before failing on deferrals.
-Scaling the sizes with sysconf(_SC_PAGESIZE) would avoid this.
+libbpf attaches skeleton programs sequentially in ELF order (and before
+struct_ops maps), so several BPF_LINK_CREATE syscalls run between
+attaching down_read_exit() and up_read_enter():
 
-[ ... ]
+CPU0 (loader)                     CPU1 (task)
+attach fexit/down_read
+                                  down_read(&kernfs_rwsem)
+                                    note_acquire() -> st->depth =3D 1
+                                  up_read(&kernfs_rwsem)
+                                    (not attached yet)  <-- depth leaked
+attach fentry/up_read
 
-> +	for (i =3D 0; i < NR_WATCHES; i++) {
-> +		fd =3D inotify_init1(IN_NONBLOCK);
-> +		if (fd < 0)
-> +			break;
-> +		for (j =3D 0; j < ARRAY_SIZE(files); j++) {
-> +			if (inotify_add_watch(fd, files[j], IN_MODIFY) >=3D 0)
-> +				continue;
-> +			fprintf(stderr, "child: watch %s: %s\n", files[j],
-> +				strerror(errno));
-> +			return -1;
-> +		}
-> +		/* Left open on purpose: the fds die with this task. */
-> +	}
+Unlike an unpaired release (which clamps to 0), an unpaired acquire
+leaves st->depth >=3D 1 for the rest of the task's lifetime.
+kernfs_high_policy() then permanently defers inline enforcement for that
+task, and when the task later returns to userspace via
+resume_user_mode_work() -> __mem_cgroup_handle_over_high(),
+over_high_enter() sees st->depth > 0 and increments violations.
+
+Similarly, because over_high_enter() is attached before
+kernfs_lockholder is active, any lock holder hitting inline enforcement
+during that attach window also increments violations.  Attaching
+fentry/up_* before fexit/down_* and attaching kernfs_lockholder before
+over_high_enter() (detaching in reverse order) would close both windows.
+
+> +/* If a holder gets here, the policy did not work. */
+> +SEC("fentry/__mem_cgroup_handle_over_high")
+> +int BPF_PROG(over_high_enter)
+> +{
+> +	struct lock_state *st;
 > +
-> +	if (i < MIN_WATCHES) {
-> +		fprintf(stderr, "child: only %d inotify instances: %s\n", i,
-> +			strerror(errno));
-> +		return -1;
-> +	}
+> +	st =3D bpf_task_storage_get(&lock_state, bpf_get_current_task_btf(), NU=
+LL, 0);
+> +	if (st && st->depth > 0)
+> +		__sync_fetch_and_add(&violations, 1);
+> +	return 0;
+> +}
 
-[Severity: Low]
-Should inotify_init1() failing with ENOSYS or EMFILE skip the test instead
-of failing it?
+[Severity: Medium]
+Can over_high_enter() record violations when a lock holder charges a
+dying cgroup or a cgroup outside the attached subtree?
 
-When CONFIG_INOTIFY_USER is disabled or fs.inotify.max_user_instances
-leaves fewer than MIN_WATCHES instances available, watch_memory_events()
-returns -1, the child calls _exit(1), and the parent fails on
-ASSERT_GT(skel->bss->deferrals, 0ULL, "deferrals") without checking for a
-skip exit code.  Using a dedicated exit code to call test__skip() with a
-reason string would match kselftest policy, and CONFIG_INOTIFY_USER=3Dy
-should also be added to tools/testing/selftests/bpf/config.
+During cgroup_rmdir() -> cgroup_destroy_locked(), CGROUP_LIFETIME_OFFLINE
+kills cgrp->bpf.refcnt synchronously before mem_cgroup_css_offline()
+reparents pending charges.  In mm/bpf_memcontrol.c,
+bpf_memcg_high_policy() checks the leaf cgroup and bails out without
+walking to a live ancestor:
 
-[ ... ]
+mm/bpf_memcontrol.c:bpf_memcg_high_policy() {
+	...
+	if (!cgroup_bpf_tryget_live(cgrp))
+		goto out;
+	...
+}
 
-> +	if (fchdir(cgfd)) {
-> +		fprintf(stderr, "child: fchdir: %s\n", strerror(errno));
-> +		_exit(1);
-> +	}
+Charges targeting that offlining memcg (for instance from
+inotify_handle_inode_event() under kernfs_supers_rwsem during
+mkdir+rmdir churn) skip even a root-attached policy, fall through to
+inline __mem_cgroup_handle_over_high() in try_charge_memcg(), stall the
+lock holder, and increment violations.
 
-[Severity: Low]
-Are these child fprintf(stderr, ...) diagnostics lost under test_progs?
+Separately, if kernfs_lockholder is attached to a non-root cgroup, the
+global down_*/up_* and over_high_enter() hooks still track tasks outside
+that subtree, which bypass kernfs_high_policy() and increment
+violations.
 
-In default and parallel (-j) runs, test_progs redirects stdout and stderr
-via open_memstream() to a parent-owned in-memory buffer.  After fork(), the
-child writes to its private copy-on-write buffer and exits with _exit(1)
-without flushing, so every error message in watch_memory_events() and
-breach_and_churn() is silently discarded and all failure paths collapse to
-exit status 1.
-
-[ ... ]
-
-> +	mem =3D mmap(NULL, OVERAGE_SZ, PROT_READ | PROT_WRITE,
-> +		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-> +	if (mem =3D=3D MAP_FAILED) {
-> +		fprintf(stderr, "child: mmap: %s\n", strerror(errno));
-> +		_exit(1);
-> +	}
-> +	memset(mem, 0xa5, OVERAGE_SZ);
+> +/* BPF_PROG() uses "ctx" for the raw argument array, hence "mctx" here. =
+*/
+> +SEC("struct_ops")
+> +__u32 BPF_PROG(kernfs_high_policy, const struct bpf_memcg_ctx *mctx)
+> +{
+> +	struct lock_state *st;
 > +
 > +	/*
-> +	 * The helpers name the workdir after the pid of the test, so from a
-> +	 * child it takes the _parent() variant to find the same one.
+> +	 * mctx->task is the charging task.  No F_CREATE, so this is just an
+> +	 * RCU read, and the counters are atomics on .bss.  Both are fine here.
 > +	 */
-> +	if (write_cgroup_file_parent(CGROUP_PATH, "memory.high", MEM_HIGH)) {
-> +		fprintf(stderr, "child: cannot set memory.high\n");
-> +		_exit(1);
-> +	}
-
-[Severity: Medium]
-Can this anonymous overage be swapped out when swap is enabled on the host?
-
-Neither memory.swap.max is set to 0 nor are the pages pinned with mlock().
-When memory.high is lowered to 1M, memory_high_write() synchronously calls
-try_to_free_mem_cgroup_pages() with MEMCG_RECLAIM_MAY_SWAP, swapping out
-the anonymous pages down to memory.high, and reclaim_high() does the same
-after the retouch.  Once memory.current drops below memory.high,
-kernfs_notify_workfn() never sees an over-high breach and the test times
-out after 20 seconds with zero deferrals.
-
-[ ... ]
-
-> +void test_memcg_ops_lockholder(void)
-
-[Severity: Medium]
-Should this be serial_test_memcg_ops_lockholder() instead of a parallel
-test?
-
-Under test_progs -j, this test attaches nine global rw_semaphore
-fentry/fexit trampolines and an unscoped
-fentry/__mem_cgroup_handle_over_high hook (over_high_enter) while ops_link
-only covers CGROUP_PATH.  Concurrent workers touching cgroupfs can hit the
-attach window and leak per-task lock depth, or trigger over_high_enter()
-from another cgroup and increment violations, causing flaky failures as
-well as system-wide rw_semaphore trampoline overhead across parallel
-workers.
-
-[ ... ]
-
-> +	cgfd =3D test__join_cgroup(CGROUP_PATH);
-> +	if (!ASSERT_GE(cgfd, 0, "join_cgroup"))
-> +		return;
-
-[Severity: Low]
-Does keeping the parent test_progs process inside CGROUP_PATH expose it to
-the same 2-second memory.high throttle?
-
-After fork(), copy-on-write faults or allocations during polling and
-teardown (such as write_cgroup_file() resetting memory.high to max) charge
-CGROUP_PATH while it is over its 1M limit, sending the parent into
-__mem_cgroup_handle_over_high() for up to MEMCG_MAX_HIGH_DELAY_JIFFIES.
-Creating the cgroup with create_and_get_cgroup() and moving only the child
-into it, as serial_test_arena_memcg() does, would keep the parent out of
-the throttled cgroup.
-
-[ ... ]
-
-> +	/* The hooks and the syscall program: only the hooks get attached. */
-> +	bpf_object__for_each_program(prog, skel->obj) {
-> +		if (bpf_program__type(prog) !=3D BPF_PROG_TYPE_TRACING)
-> +			continue;
-> +
-> +		if (!ASSERT_LT(nr_links, MAX_LINKS, "nr_links"))
-> +			goto done;
-> +
-> +		links[nr_links] =3D bpf_program__attach(prog);
-> +		if (!ASSERT_OK_PTR(links[nr_links], bpf_program__name(prog)))
-> +			goto done;
-> +		nr_links++;
+> +	st =3D bpf_task_storage_get(&lock_state, mctx->task, NULL, 0);
+> +	if (!st || st->depth <=3D 0) {
+> +		__sync_fetch_and_add(&passthroughs, 1);
+> +		return BPF_MEMCG_HIGH_NO_OPINION;
 > +	}
 > +
-> +	ops_link =3D bpf_map__attach_cgroup_opts(skel->maps.kernfs_lockholder,
-> +					       cgfd, NULL);
-> +	if (!ASSERT_OK_PTR(ops_link, "attach_ops"))
-> +		goto done;
+> +	__sync_fetch_and_add(&deferrals, 1);
+> +
+> +	/* The kernel ORs this with what the other policies return. */
+> +	return BPF_MEMCG_HIGH_DEFER_INLINE;
+> +}
 
 [Severity: Medium]
-Can attaching the tracing hooks in ELF section order leak per-task lock
-depth and trigger spurious violations or false deferrals?
+Does returning BPF_MEMCG_HIGH_DEFER_INLINE for a kernel thread leak
+current->memcg_nr_pages_over_high debt and misattribute it to later work
+items?
 
-In progs/memcg_ops_lockholder.c, the seven fexit/down_* hooks precede
-fentry/up_read, fentry/up_write, and over_high_enter.  Because each
-bpf_program__attach() is a separate syscall, another task can acquire and
-release a tracked kernfs rwsem in the gap between attaching down_* and
-up_*:
+kernfs_notify_workfn() runs on a system_wq kworker while holding
+kernfs_supers_rwsem, and inotify_handle_inode_event() charges
+GFP_KERNEL_ACCOUNT allocations to group->memcg via set_active_memcg().
+When try_charge_memcg() defers inline enforcement, it leaves the debt in
+current->memcg_nr_pages_over_high and sets TIF_NOTIFY_RESUME.
 
-CPU0 (test_progs)                  CPU1 (concurrent task)
-bpf_program__attach(down_*)
-                                   down_read(kernfs_rwsem)
-                                     note_acquire() -> st->depth =3D 1
-                                   up_read(kernfs_rwsem)
-                                     (up_read_enter not attached yet)
-bpf_program__attach(up_*)
-                                   __mem_cgroup_handle_over_high()
-                                     over_high_enter()  <-- st->depth > 0
-
-That task permanently keeps st->depth > 0 even without holding any lock,
-which causes either spurious violations or false deferrals.  Attaching
-up_read_enter and up_write_enter before the down_* hooks avoids this since
-note_release() already ignores unmatched releases.  Similarly,
-over_high_enter is attached before ops_link, so global violation counting
-starts before the deferral policy is active; attaching ops_link before
-over_high_enter closes that window.
-
-[ ... ]
-
-> +	write_cgroup_file(CGROUP_PATH, "memory.high", "max");
-> +
-> +	if (!ASSERT_GT(skel->bss->deferrals, 0ULL, "deferrals")) {
-> +		report_cgroup(status, exited && WIFEXITED(status));
-
-[Severity: Low]
-Does resetting memory.high to max here defeat the diagnostic in
-report_cgroup()?
-
-report_cgroup() reads memory.high to show whether pressure was active, so
-calling write_cgroup_file() first makes it always print memory.high=3Dmax.
-Also, passing exited && WIFEXITED(status) drops the termination signal if
-the child died unexpectedly with WIFSIGNALED(status).
-
-[ ... ]
-
-> +	/* A holder that reached inline enforcement means the policy failed. */
-> +	ASSERT_EQ(skel->bss->violations, 0ULL, "violations");
-> +	/* An untracked holder would have passed for the wrong reason. */
-> +	ASSERT_EQ(skel->bss->mark_failures, 0ULL, "mark_failures");
-> +
-> +done:
-> +	bpf_link__destroy(ops_link);
-> +	for (i =3D 0; i < nr_links; i++)
-> +		bpf_link__destroy(links[i]);
-
-[Severity: Low]
-Should the tracing links be detached before asserting violations and
-mark_failures?
-
-The polling loop exits on the first deferral while kernfs_notify_workfn()
-may still be delivering inotify events and updating the .bss counters via
-__sync_fetch_and_add(), so checking violations and mark_failures before
-destroying links[] (and destroying ops_link before links[]) can miss late
-updates or race with active hooks.  The plain non-atomic load of
-skel->bss->deferrals in the polling loop also races with those concurrent
-kernel atomics, since bpftool strips qualifiers from .bss skeleton fields;
-using __atomic_load_n() while polling and detaching the tracing links
-before ops_link and the final assertions would avoid both races.
+The only non-inline drain is resume_user_mode_work() ->
+mem_cgroup_handle_over_high(GFP_KERNEL), which never runs for kernel
+threads, and the workqueue core does not clear memcg_nr_pages_over_high
+between work items.  When that kworker later runs an unrelated work item
+that calls set_active_memcg(other_memcg) without holding a kernfs lock,
+__mem_cgroup_handle_over_high() resolves NULL current->mm to
+active_memcg() and bills the accumulated reclaim and throttling penalty
+to other_memcg; otherwise the debt is never paid.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797488932.gi=
-t.zhuhui@kylinos.cn?part=3D4
+t.zhuhui@kylinos.cn?part=3D3
