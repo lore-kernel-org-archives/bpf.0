@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476216;
-	b=Fcj3mNSpDRd6WR4O/AiakdG5PlmONyqJ/ppsxh7xCGJbAE2kLygOcLlKX6zSMIKGHl7z
-	 hNvsryTFOagaxrxcpYcfXGyd/do//qgqxpj2mPv07b2Fb24l1eMb99UYbb/ypXv1D56zo
-	 O68PELsKgVX4erXMME45SIN/1OAVTM2o+UDL2NxMMwC5hZDbeleyNc2MeWKAs+tFMWIVE
-	 b17sz0gbPNOIqpGaIq8rfslCzr9+TXJ0A9/jZVP6k2+dSNLb6DC2ElbRNwudYvLuWNyVB
-	 iMn5mqZuG7DGPouc5SciifrcVIiE9d7Qa9Pw32JKM3uLtAQlSTINnNwirJXctlLUqog==
+	t=1797476636;
+	b=5pwzqGG2o0nvTu4fLrGrm0/oGsbUCio8v0xv8OTE/tbArbc0aU/Z+4kSohHP95x9/bvx
+	 4LRVTVfE7E0Z5FzHgObfctH1lgMB7XSCBSQxWxx491mN7CzK646vXjM8JqpumpXCM3j8D
+	 YWok8K6cm3X4NdAOpSE/lzKXwRVrJJQTAfrRUdLaI58Omege1YvpUuBFJcqYN+7sdYQca
+	 GSZI7stKetX6a+t1u5547lbztqU37ksHc3roPABr5/gT3kY3TbCTuqIQNGzmFI7v/iEeu
+	 tpAudB9bJ4okMAsSC3ml77kATmBtZlgLx+tAvyWaV3pJKBVxlcZXFaAQVfmtW9PNNRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476216;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+tfxxlKziLAev9UxWShlC4/XEOTc/9CTLzsghl1lfvU=;
-	b=H8hisbUhVVbfha0X6Oh6VXQ2FTn++IU1ts6vchVfKgG3XFyJlo1S8UxNRzmBjw6MhZCq
-	 AMC3J2lD/bssOfST6bFySNdXpIeHjT8bsQiUn1X2yUanzHij7R5jV40e0EXtxOyJdRVPG
-	 C3WsG93PoSSfIoSDgH5SIJPCNiVdz/whfmNiaQKhS5LwcjjlIiQ2dfh0lgtiamsBhb7OZ
-	 Jv97YNs8asrkqMgwAHMZgqW9ZykhyK//PwD9X/yNMMgqFWGN6rpx3kpdAl06pXHHp3QIk
-	 BHhKfHdBWzpGz+h96xrxKllhaQk2ZL8Fa5Xwm5mJoknDt+IE0Mts2Bp/J8k3+dyejQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476636;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=aeOn5r+fzK0Hc2UdHu5SNvhw7RYWYK0s8a9BE4adguQ=;
+	b=B2l8rZFdx9UkROhGXZVlPeY5fF8bAASKJmG/VjfUQqFoFfbvYJL4O0aNiEDjmw2KWg42
+	 7AwvIkyOcDJ9J8sHM+PTpbZ1xxkjEdz1BfGItSApIRJsP8kkn4wOrQr53uLXD8vQQxQ7l
+	 GI8sfAAsmwOxJK1R3R1bILImZGqCeTf0ojNON2xRlV0lnQRts0H+v0jLYU75LAwgJCJ8M
+	 9uyAgapUnZW3snQZwv8DXMnLSYDp/8WnJ6YFibQorLjY2PX/kjZlbZzZI5e9PiVpzqKrL
+	 a1c4G7blOOfiywr5WD2uhwsfchZfs+erL0+W/jQVMVhGvd5gcc5n0jITImjactfis2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RlSdfZBC;
-	arc=none smtp.remote-ip=91.218.175.85
-Received: from mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UnNUNMp+;
+	arc=none smtp.remote-ip=209.85.221.169
+Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3DA606A322
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 02:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B3DA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D707C606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 03:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D707C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RlSdfZBC
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zwD6fYKoKaARO962aWW3GW5oOgT5e/EtxtmK/7fSTiY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797476213; v=1; x=1798081013;
- b=RlSdfZBC4LqhMykibGbaGOzJYfLC3QN22RAWfzJVqfIWJYTD5BjcRTfVIRBK2JPimdUomzq0
- 73dXMQD8JHaetS7MYCbNPjtTOv3/+Zr0i0fhGxigMaa49K/U8CW3ZzCl7Y1Aj6t1WaSpgrj7/ys
- fp1KqzUZpKKLekJR3Nrdn+ro=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9718eef6ce1bc31d;
-	Thu, 17 Dec 2026 02:56:53 +0000
-X-Mizu-Trace-ID: 9718eef6ce1bc31d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <810521ae-6447-4e51-807c-316f350e9059@linux.dev>
-Date: Thu, 17 Dec 2026 11:56:37 +0900
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UnNUNMp+
+Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5f17c7bea8bso127920e0c.3
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 19:03:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797476635; x=1798081435; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aeOn5r+fzK0Hc2UdHu5SNvhw7RYWYK0s8a9BE4adguQ=;
+        b=UnNUNMp+zcDLfBCwc/CBtKQctnSZXlF2A1RdwgZsawFYKXRZFEqBUUw4cgCmlmrOLk
+         GOrnKEhubsBbuhy1Z86JAEa8QwSfFyYNDOBnpVdTQB4RX/dpa4t5wts+EaCeMrQO4MP3
+         Abe6Ky/SEQajBNfHNJItNTw3MfvALtFDTxg2eDP2mhFsqDSkVxSm85mSjF0YJR+3iCUl
+         q8N+cgCUyt2yXpYPx4s68NH04saHln2LX96/azE46STMyN1TnmZ8Im1oplixQ+5B+/6W
+         O0UgrIMQwZyPU8hq5VFHiKgNAoPLlbigbY5XPpRolMA3sNwME4B8DVD5uadsA97cWZ4G
+         i+OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797476635; x=1798081435;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aeOn5r+fzK0Hc2UdHu5SNvhw7RYWYK0s8a9BE4adguQ=;
+        b=2JxuSZxBPlf69SrZTrKlkmhw58icE+IoXvJMMlfk+r4I1bf/t9wPPee4iCUrU86xvM
+         ZvXt0KXU1WnjnEIc6q7fGH+gv9KS0/R1QbIbMKB93Y+WxwEa7bWHQ3CVMTGdRPSe2xmL
+         NHRCHJGzpQsLnkMa1R0m9SSXeHhmP2z+Ouc9Mnj/k8oyBVDnoNU1pxn5BNQmqLg54JPv
+         SwliPDy6CsUm+s03GoPOSPF1h2XbMrvpAUGiQQCYQqSaMKtgm2pbfbvaeS9HzUAHeUd3
+         YV/LgCIbH8TJLOjf1+hwvn8FKu919fnbdJHlYbA937mQJCXpiwcFMFROOgO1bWi9mYSQ
+         G5Ag==
+X-Forwarded-Encrypted: i=1; AL+hErHxW/XFui9kSIxjWK3YHHhyDluujVkCZEA8zVDm/NEHwdf2fcUa4d6zBS4UToZjrIaYmPI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdzrUI+cEsRINaeOS1e4QiweO763fAWWewyfwuKoewcfUOlP3I
+	vPAULcSlNvvFd0hni/zqq7fRbhWNLPCM9pyM59s7EtFsW/zAfpOuCX0v
+X-Gm-Gg: AZFdTZdGJJ1OcLQSBhGd0xXnPGmTO50oKF9NOY9LJ8eVZ7OkYJUI6NAFw10PSBGSQn9
+	KOnqJphCvAJ63hWwEkjzEowCZoAMjhh9ZTXUn4WVWp2e7lXLzYIiTUD8j6i+WYGPcefKJgdN3q0
+	v000829tOdiNnMMV5FkFwkDP5ja0Ju/1F6qNgyskcuYRIaKcFvP4u7LIfDme4wAEqhvSk6aaG65
+	ChCbMx41tD1oyHUS6jO3qiChNr9ZqSPUDNK93F8f4cipjP6slRddQTfhp0k61ukcKkDdzOROhAD
+	yyZudssxAHKv3OQL2o80m336p5IosVD1wC3qs/ooXDzKNB3e2eLCkhsISnacqW/bwKKDATMAkOi
+	o+fD62tFviTq8pIWpDwsBiosYuKcl/tvOYISSQKM7hHwpkrtPMulXxkPfADgqkQDFItplIk/T57
+	7A/yzW+Q6wD4Pat9wAqvFNjYtP1RdXJ96CI1dl5txVMFIi5Ea3gt2VGH3IL8MGShzGs1OkzPBhP
+	Q7/tNX+f/u4p2UFoq0weFRHimcFibntME+BeDwQKBSeeLHOfGaHDGrMwvARXH41mOBaxn/E0f35
+	QMpyLNe5ql9fSDWfZOC75Vsmluqrp4089tq4iRj10fef5ic8vJu+L7sqVt+DKlGryInOLY1QYMV
+	6uKKLkQNFdSeNSnii+myu8XAhTJ6SKJU2vT7gkpnng6gx67BAWGv+e8QyxVstO95NY+Arp7+j4+
+	Ev
+X-Received: by 2002:a05:6122:3a06:b0:5f0:5036:2fe3 with SMTP id 71dfb90a1353d-5f1bfaaea88mr157519e0c.1.1797476634519;
+        Wed, 16 Dec 2026 19:03:54 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a1ae88d0sm2027892e0c.4.2026.12.16.19.03.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 19:03:53 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 19:03:49 -0800
+Message-Id: <DNMOABT0RT0X.1576OWVK4RBVG@gmail.com>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Quentin Monnet" <qmo@kernel.org>, "Shuah Khan"
+ <shuah@kernel.org>, "Hui Su" <sh_def@163.com>, "Amery Hung"
+ <ameryhung@gmail.com>, <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v2 4/4] bpftool: Show struct_ops attached to a
+ cgroup
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Jiayuan Chen" <jiayuan.chen@linux.dev>, <bpf@vger.kernel.org>
+In-Reply-To: <20261217015817.189369-5-jiayuan.chen@linux.dev>
+References: <20261217015817.189369-1-jiayuan.chen@linux.dev> <20261217015817.189369-5-jiayuan.chen@linux.dev>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,189 +109,182 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in
- ip_finish_output2()
-To: Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
- David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>,
- "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Matthieu Baerts
- <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>,
- Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Stanislav Fomichev <sdf@fomichev.me>,
- Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
- <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
- <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-In-Reply-To: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On 2026/12/17 at 3:11 Eric Dumazet wrote:
-> Le lun. 14 déc. 2026 à 03:03, Xuanqiang Luo <xuanqiang.luo@linux.dev> a écrit :
->>
->> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
->>
->> ip_neigh_gw4() passes the address of its by-value @daddr argument to
->> __neigh_create() when the lockless lookup finds no neighbour.
->>
->> Once inlined, this forces a stack canary (CONFIG_STACKPROTECTOR_STRONG=y)
->> into its callers, ip_finish_output2() being the one in the transmit path
->> of every IPv4 packet, although creating a neighbour is rare compared to
->> finding one.
->>
->> Change ip_neigh_gw4() to take a pointer to the address, like
->> ip_neigh_gw6(). All callers have the address in the route, in the packet,
->> in static storage or in another object that is not on their stack.
->>
->> Call it only once in ip_neigh_for_gw() and ipv4_dst_neigh_lookup(), so
->> that the lookup and the creation are no longer inlined twice there.
->>
->> Change the type of ipv4_nh in struct bpf_nh_params to __be32, since its
->> address is now given to ip_neigh_gw4().
->>
->> Note that skb_do_redirect() and nf_flow_offload_ip_hook() still need a
->> canary for other reasons.
->>
->> $ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
->> add/remove: 0/0 grow/shrink: 1/5 up/down: 3/-769 (-766)
->> Function                                     old     new   delta
->> nf_flow_offload_ip_hook                     2065    2068      +3
->> ip_do_fragment                              1441    1425     -16
->> skb_do_redirect                             4529    4446     -83
->> ipv4_dst_neigh_lookup                        684     587     -97
->> vrf_finish_output                           1614    1345    -269
->> ip_finish_output2                           1775    1471    -304
->> Total: Before=24077656, After=24076890, chg -0.00%
->>
->> Reviewed-by: Simon Horman <horms@kernel.org>
->> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
->> ---
->>  include/linux/filter.h           |  2 +-
->>  include/net/route.h              | 16 ++++++++--------
->>  net/core/filter.c                |  6 ++++--
->>  net/ipv4/route.c                 | 15 +++++++--------
->>  net/netfilter/nf_flow_table_ip.c |  4 +++-
->>  5 files changed, 23 insertions(+), 20 deletions(-)
->>
->> diff --git a/include/linux/filter.h b/include/linux/filter.h
->> index 84d770aea722..71002d80b91d 100644
->> --- a/include/linux/filter.h
->> +++ b/include/linux/filter.h
->> @@ -871,7 +871,7 @@ struct bpf_skb_data_end {
->>  struct bpf_nh_params {
->>         u32 nh_family;
->>         union {
->> -               u32 ipv4_nh;
->> +               __be32 ipv4_nh;
->>                 struct in6_addr ipv6_nh;
->>         };
->>  };
->> diff --git a/include/net/route.h b/include/net/route.h
->> index 3fccd31eb74d..1571e1c6082c 100644
->> --- a/include/net/route.h
->> +++ b/include/net/route.h
->> @@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst_entry *dst)
->>  }
->>
->>  static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
->> -                                            __be32 daddr)
->> +                                            const __be32 *daddr)
->>  {
->>         struct neighbour *neigh;
->>
->> -       neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
->> +       neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
->>         if (unlikely(!neigh)) {
->>                 struct neigh_table *tbl = arp_table(dev_net(dev));
->>
->> -               neigh = __neigh_create(tbl, &daddr, dev, false);
->> +               neigh = __neigh_create(tbl, daddr, dev, false);
->>         }
-> 
-> I think Sashiko is right on this one [1].
-> 
-> rt->rt_gw4 can be changed while we only hold rcu_read_lock():
-> when an ICMP redirect is received, update_or_create_fnhe() calls
-> fill_route_from_fnhe() on the cached fnhe_rth_input / fnhe_rth_output
-> routes, and rt->rt_gw4 is overwritten in place, under fnhe_lock.
-> 
-> Before this patch, rt->rt_gw4 was read once, and both the lookup and
-> ___neigh_create() were using this private copy.
-> 
-> After it, ___neigh_create() reads rt->rt_gw4 again, in
-> trace_neigh_create() and more importantly in
-> 
-> memcpy(n->primary_key, pkey, key_len);
-> 
-> key_len is not a constant, so nothing guarantees a single 4-byte load
-> here. In theory we could insert in arp_tbl a neighbour for an address
-> that is neither the old gateway nor the new one.
-> 
-> The window is tiny, but there is no good reason to add this, and a much
-> smaller patch avoids both the canary and the issue.
-> 
-> Please keep the current ip_neigh_gw4(dev, __be32 daddr) prototype, and
-> only move the slow path out of line, something like (untested):
-> 
-> /* net/ipv4/arp.c */
-> struct neighbour *ip_neigh_gw4_create(struct net_device *dev, __be32 daddr)
-> {
-> return __neigh_create(arp_table(dev_net(dev)), &daddr, dev, false);
-> }
-> EXPORT_SYMBOL(ip_neigh_gw4_create);
-> 
-> /* include/net/route.h */
-> static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
->     __be32 daddr)
-> {
-> struct neighbour *neigh;
-> 
-> neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
-> if (unlikely(!neigh))
-> neigh = ip_neigh_gw4_create(dev, daddr);
-> 
-> return neigh;
-> }
-> 
-> (The export is needed, ip_neigh_gw4() and ip_neigh_for_gw() are used
-> from modules.)
-> 
-> The address of @daddr is only taken in the out of line helper, so
-> ip_finish_output2() and friends no longer need a canary, and the
-> creation path is no longer duplicated in each caller.
-> 
-> Then there is no need for:
-> 
-> - the static const __be32 in bpf_out_neigh_v4()
-> - the bpf_nh_params.ipv4_nh type change
-> - open-coding rt_nexthop() in nf_flow_queue_xmit4()
-> - the changes in ipv4_dst_neigh_lookup()
-> 
-> Calling ip_neigh_gw4() once in ip_neigh_for_gw() is still fine if this
-> helps the generated code, but this could be a separate patch.
-> 
-> [1] https://lore.kernel.org/netdev/179744053738.3136.4752608148687368101@kernel.org/
-> 
-> pw-bot: cr
+On Wed, Dec 16, 2026 at 05:57 PM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
+> +	map_fd = bpf_map_get_fd_by_id(id);
+> +	if (map_fd < 0)
+> +		return -1;
 
-Makes sense, I missed the in-place rt_gw4 update from ICMP redirect.
-I'll switch to ip_neigh_gw4_create() (marked noinline) in v3.
+This hides a map that an LSM protects from writes:
 
-Thanks!
-Xuanqiang
+  bpf_map_get_fd_by_id()
+    bpf_get_file_flag(0)    O_RDWR
+    bpf_map_new_fd()
+      security_bpf_map()    denies FMODE_WRITE
+
+"cgroup show" prints no row for it and exits with 0.
+Use BPF_F_RDONLY, like "map show" does.
+
+> +static void show_struct_ops(int cgroup_fd, int level)
+> +{
+> +	LIBBPF_OPTS(bpf_prog_query_opts, p);
+> +	__u32 attach_flags[1024] = {0};
+> +	__u32 map_ids[1024] = {0};
+> +	int saved_errno = errno;
+
+This repeats show_attached_bpf_progs() and show_effective_bpf_progs().
+Like them, it prints nothing above 1024 ids.
+Let's use those two. They pass type_id == 0 already.
+Then no need for show_struct_ops(), saved_errno and the extra query in
+cgroup_has_attached_progs().
+
+The diff has all three changes and replaces this patch, except the doc.
+
+diff --git a/tools/bpf/bpftool/cgroup.c b/tools/bpf/bpftool/cgroup.c
+index fee1a26..8710eae 100644
+--- a/tools/bpf/bpftool/cgroup.c
++++ b/tools/bpf/bpftool/cgroup.c
+@@ -52,7 +52,8 @@ static const int cgroup_attach_types[] = {
+ 	BPF_CGROUP_SYSCTL,
+ 	BPF_CGROUP_GETSOCKOPT,
+ 	BPF_CGROUP_SETSOCKOPT,
+-	BPF_LSM_CGROUP
++	BPF_LSM_CGROUP,
++	BPF_STRUCT_OPS,
+ };
+ 
+ #define HELP_SPEC_ATTACH_FLAGS						\
+@@ -196,6 +197,51 @@ static void show_attach_flags_json(__u32 flags)
+ 	jsonw_end_array(json_wtr);
+ }
+ 
++static int show_struct_ops_map(__u32 id, __u32 attach_flags, int level)
++{
++	const char *attach_type_str = libbpf_bpf_attach_type_str(BPF_STRUCT_OPS);
++	LIBBPF_OPTS(bpf_get_fd_by_id_opts, opts, .open_flags = BPF_F_RDONLY);
++	struct bpf_map_info info = {};
++	__u32 info_len = sizeof(info);
++	char attach_flags_str[64];
++	int map_fd;
++
++	map_fd = bpf_map_get_fd_by_id_opts(id, &opts);
++	if (map_fd < 0)
++		return -1;
++
++	if (bpf_map_get_info_by_fd(map_fd, &info, &info_len)) {
++		close(map_fd);
++		return -1;
++	}
++	close(map_fd);
++
++	if (json_output) {
++		jsonw_start_object(json_wtr);
++		jsonw_uint_field(json_wtr, "map_id", info.id);
++		jsonw_string_field(json_wtr, "attach_type", attach_type_str);
++		if (!(query_flags & BPF_F_QUERY_EFFECTIVE))
++			show_attach_flags_json(attach_flags);
++		jsonw_string_field(json_wtr, "name", info.name);
++		jsonw_string_field(json_wtr, "kernel_struct_ops",
++				   struct_ops_type_name(btf_vmlinux, &info));
++		jsonw_end_object(json_wtr);
++	} else {
++		printf("%s%-8u %-15s", level ? "    " : "", info.id,
++		       attach_type_str);
++		if (query_flags & BPF_F_QUERY_EFFECTIVE)
++			printf(" %-15s", info.name);
++		else
++			printf(" %-17s %-15s",
++			       format_attach_flags(attach_flags, attach_flags_str,
++						   sizeof(attach_flags_str)),
++			       info.name);
++		printf(" %-15s\n", struct_ops_type_name(btf_vmlinux, &info));
++	}
++
++	return 0;
++}
++
+ static int show_bpf_prog(int id, enum bpf_attach_type attach_type,
+ 			 __u32 attach_flags, int level)
+ {
+@@ -207,6 +253,9 @@ static int show_bpf_prog(int id, enum bpf_attach_type attach_type,
+ 	__u32 info_len = sizeof(info);
+ 	int prog_fd;
+ 
++	if (attach_type == BPF_STRUCT_OPS)
++		return show_struct_ops_map(id, attach_flags, level);
++
+ 	prog_fd = bpf_prog_get_fd_by_id(id);
+ 	if (prog_fd < 0)
+ 		return -1;
+@@ -292,7 +341,8 @@ static int cgroup_has_attached_progs(int cgroup_fd)
+ 	for (i = 0; i < ARRAY_SIZE(cgroup_attach_types); i++) {
+ 		int count = count_attached_bpf_progs(cgroup_fd, cgroup_attach_types[i]);
+ 
+-		if (count < 0 && errno != EINVAL)
++		/* 7.4 returns ENOENT for BPF_STRUCT_OPS without a type_id */
++		if (count < 0 && errno != EINVAL && errno != ENOENT)
+ 			return -1;
+ 
+ 		if (count > 0) {
+diff --git a/tools/bpf/bpftool/main.h b/tools/bpf/bpftool/main.h
+index b1eb4b5..3198b6c 100644
+--- a/tools/bpf/bpftool/main.h
++++ b/tools/bpf/bpftool/main.h
+@@ -149,6 +149,8 @@ int cmd_select(const struct cmd *cmds, int argc, char **argv,
+ #define MAX_PROG_FULL_NAME 128
+ void get_prog_full_name(const struct bpf_prog_info *prog_info, int prog_fd,
+ 			char *name_buff, size_t buff_len);
++const char *struct_ops_type_name(const struct btf *kern_btf,
++				 const struct bpf_map_info *info);
+ 
+ int get_fd_type(int fd);
+ const char *get_fd_type_name(enum bpf_obj_type type);
+diff --git a/tools/bpf/bpftool/struct_ops.c b/tools/bpf/bpftool/struct_ops.c
+index 835e5e5..87ae6c2 100644
+--- a/tools/bpf/bpftool/struct_ops.c
++++ b/tools/bpf/bpftool/struct_ops.c
+@@ -38,23 +38,30 @@ static const struct btf *get_btf_vmlinux(void)
+ 	return btf_vmlinux;
+ }
+ 
+-static const char *get_kern_struct_ops_name(const struct bpf_map_info *info)
++const char *struct_ops_type_name(const struct btf *kern_btf,
++				 const struct bpf_map_info *info)
+ {
+-	const struct btf *kern_btf;
+ 	const struct btf_type *t;
+ 	const char *st_ops_name;
+ 
+-	kern_btf = get_btf_vmlinux();
+ 	if (!kern_btf)
+ 		return "<btf_vmlinux_not_found>";
+ 
+ 	t = btf__type_by_id(kern_btf, info->btf_vmlinux_value_type_id);
++	if (!t) /* the type is in module BTF */
++		return "<unknown>";
++
+ 	st_ops_name = btf__name_by_offset(kern_btf, t->name_off);
+ 	st_ops_name += strlen(STRUCT_OPS_VALUE_PREFIX);
+ 
+ 	return st_ops_name;
+ }
+ 
++static const char *get_kern_struct_ops_name(const struct bpf_map_info *info)
++{
++	return struct_ops_type_name(get_btf_vmlinux(), info);
++}
++
+ static __s32 get_map_info_type_id(void)
+ {
+ 	const struct btf *kern_btf;
+@@ -372,6 +379,10 @@ static int __do_dump(int fd, const struct bpf_map_info *info, void *data,
+ 	 */
+ 	struct_ops_type = btf__type_by_id(kern_btf,
+ 					  info->btf_vmlinux_value_type_id);
++	if (!struct_ops_type) {
++		p_err("can't find the type of %s id %u", info->name, info->id);
++		return -1;
++	}
+ 	struct_ops_name = btf__name_by_offset(kern_btf,
+ 					      struct_ops_type->name_off);
+ 	value = calloc(1, info->value_size);
