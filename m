@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797514877;
-	b=HnRZMCqa/XXclGFHk8nittFUf8OtiyzRqxBiVM4yeSqpxXD07tFC0/1iH6CsLvO/nX55
-	 Fs/7F/FoaUS3eX/xO4mwUR2M+eU3N4hD3mqIX14GWYTe2YehjTP1LtDxBxZcL6/Z3vqYw
-	 P+VeJDPGJ4RhNVmmg1p93tOMOMuwMw6KRQc7RTT8z2MjjjDfcMboPcbvzQPQhO9LVVf4r
-	 eCzrjB1i/unFWDqdxLLa2v4g6lwfjlPVk8VD4kCY2VitpI6YC/DxUhQEXmbXWhWchh3uU
-	 Xi0jx+HLrEOQvtm079UN0E16VkF5jrISYZ5+oLu3HmtxZ0DzOVpfHxbsi+HDOxS7GFw==
+	b=IIkTECY1HxJK4j+9xslWihsPLxV8hMX0EgjDbX0N5VGNgvBdTkzayAXhWj1s0EFGaEq9
+	 d01k5ud5USEPZPNKGlQtdoVdNUlFDNhdECU4gfq8dS9jeq4KBbkJhju/EURXlQ0XfaL/9
+	 whr59nUtWMJWPuHE17N5otE4LQPr4M4pQ046gNCjH9Gh/F8RTIRrK4wJhq50vuo1N5AEx
+	 J4aM15zbjeB3PnJLdLMzyY8owbjt7bwPJ0VsXFn6coHAMbyMWWZfBZBzUosruMqdp9qqP
+	 R3YcfbWgfrXls14I4erh2KJNz2x9JxsWbADegQnRYYTOs2kJY3g53kAPujpUc1USlDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797514877;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=r9mWMzNJiksn+ZajE3KqrjeaNbWM0qa8eEpBsxEwVwI=;
-	b=JJW8IBqjQs02GAUMzNiD31/HKLbCt6Kv6oDlpUsc4aYtkRcX8zBZQ8miyv3ABLGtHqNt
-	 ksxYkidjevRqtw2PF5kfSK8cdvDkmj8BCeI+87y7ajQBtsiByxgr4bPE6EWXxzXEDRCrp
-	 nKVvinj2BcYa9h90Y4E8OgszSPG4jhY1i/5BZPUBRNLrMhX8atZrKmA0amOdkDw0drRkb
-	 N858QjCF5WoV4o6HmLw6pTstQe4U+BhV+nNY2DHKQBOubwydlvMGfC72pHUbcazlN1HFy
-	 zD3xsvUcpjfab8zSRyejZ59ge8xwtw9y6U15lWsbgzfYPr9jTCE2stUUIVxiZ/ty2Fw==
+	bh=Nhj/ZMHPle0rQ2eMfxqXYMN9pSsAPUKS0FOTNaB1YnU=;
+	b=PaaurkGHMxi8iy1pErTtvPyvsBsoiBPo7WwUnsq6qzl/m855bEd5DZP//0rpVW/DpJ6I
+	 FrUa7OVgZabnMWh5HsVWCVY3DK+eut0XTVbwBng00fTTAj9pp1Yxg4P6bHN9/jqz8mzcv
+	 6zNWg/0lpH/f7+Pdj9TDeYXyxK/Hl2J+2oWCfa8Elfd1ptLz3meK9nQcxmKnPcbwwkSpH
+	 9AEU9j72Y4B/6VdcvknSQgAc1NuXZq0EhPN48ylnAzeIDUeIhBLRVViMnAzfmoF9Ycl6m
+	 hJ8Aw4Q3yygY/ntYAZ1yPF9v0vzNxkbn4HMzv9oTdlzAqGRNiAFMswpcDCMtk4+grgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=blackwall.org;
 	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Y0gjhKxJ;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=UuJTRjzx;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55605606A6AD
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 13:41:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55605606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FD3606A6BA
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 13:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81FD3606A6BA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Y0gjhKxJ
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so9576835e9.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 05:41:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=UuJTRjzx
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so5999895e9.3
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 05:41:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797514875; x=1798119675; darn=vger.kernel.org;
+        d=blackwall.org; s=google; t=1797514876; x=1798119676; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=r9mWMzNJiksn+ZajE3KqrjeaNbWM0qa8eEpBsxEwVwI=;
-        b=Y0gjhKxJvOCmTfbqRQA5h/UZK41TwwelsaSn0v7MSJC6psNTNBALSCo9LQBcet56Pf
-         pOtHiV/aAg7hhHa9QyXVvI4uExIC+7S0/WJvk1MKTraX0x3yF5BIPgGcJnNWr7NdqRSA
-         hkbmEmkwi4ex8N3cpOBsoIXsZ+bVc5cQj5IMY54vjG5Irt5SRt1OC3rONnKrvEu9sdGa
-         Hp6QrYNWwp7k5ohFu3n6EFhE6B31zOnWgwMDqf1x11T8RzfPIcpOiJXq4yV0IWADdPZ4
-         h5XX03AMMG+efZ0urAakD1ARvIecNjzfHcPws+/Yj9R0PSpBJNqtYUB33MILqPoHFA7U
-         /vaA==
+        bh=Nhj/ZMHPle0rQ2eMfxqXYMN9pSsAPUKS0FOTNaB1YnU=;
+        b=UuJTRjzxcW47PwaFPEilXo8Ai1dQjpsSJ/HcWSDylUi0hGpUHDDWvVPPJYahb0SBDQ
+         qg+YanVZSf4WYtpU5Q5FZGpP/gZb990LELTzRS3no0XY8NjOc+Y2WFsbA5Ia8OaaHgl6
+         UMq1fyP+yD3IgP6Itn/y+xdrJ13nFZ3hTJwD/Q6cDcNcgi6he8yb3lUYQpr2hc3qqGUe
+         gqKOSTxmGtoJLA9n5IVFH69zxPZcteEXrBxjKmhIsvw/61XDMoAQZKm2ke/rUxaggMz2
+         1vwPKBCGU4sdJacrH/7p6PsMpupLHARjLzmEXJ6Cuj221SEPfNkYqGw5zF+hggpmTBPH
+         vKCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797514875; x=1798119675;
+        d=1e100.net; s=20260707; t=1797514876; x=1798119676;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r9mWMzNJiksn+ZajE3KqrjeaNbWM0qa8eEpBsxEwVwI=;
-        b=hE3seaFK1NZGhtkNKUo1M7NJisWnws7RblWVYrpkKorupcZNxrIewX1PzuV6jG1lLi
-         WwbTKGyi1CgW7lRSHhc33gsga1nOtEsVEey2G5v+YRKzQsyjL4zcDnwZIEtG1vD+kWhs
-         pvXsq12fikIGb3HKQjwkdlwbhUTy4lt7wUVcjJYXqNZdOciI/5Ds4r7O8gPbtWfA8Iw+
-         nWdkDUF/YaVI1ZH2iM/ANjyXIH1biI17xT5GKBq/DHMs4jhxAx801Z4+6tplWPdzy+NA
-         4EZL0TckLOzPUj5rP54BT1OQybkEY0Bn9chSc+N2y0KS6CXKlAm6nZX6aB4fx3FNNtco
-         yIXQ==
-X-Gm-Message-State: AB4q+uH8t+dyPsSZrfQ1XAYe1aMmL4q/1oJUIQjyVQ1IfdFrD3Voq09e
-	+zH8Wva/oQAjylg8NSzuHtDgwUfclGJK5winQEOjZtQDgkU+ZsQQCVkXTuQVXkY3xd8clguB4ha
-	1mkLz
-X-Gm-Gg: AZFdTZdPRiYGkYcDhhO3HDDiEDyv8yE3ftEiqx1e1mKlpicmlvDt3Ir+dOsrwwxXnSy
-	2tePh0hYoWnMebj3nUAlxiK9muVMcWFwH9OG2qMA7lpRlTNdSHYiijQ1Y76GA0PbwGOcSLkQX6x
-	lEkrwnbTM+AVy/Ed9iSQclQtvJgLorZhQs+58vqe1cTO5XXAJTXULp5y/iPhdMGc4lkQMsCPsDc
-	J130ibZXJg3sRJnwGtE5YOyn6Y4wLLqpryZ806UTWYynsTglZTgShz59Ewg+0w8RNHCJ5X15ZqB
-	tqzUj7oeh/kFWI3bYJ5lpyonRzhldgNRE1+aCrSY292PDw8jgcmbFo1VTtvtPEKOdLrlZbcGcMs
-	y9AvVdQrwNue6yAPVKmlAvuBkRd+0ZVbs60gVUjN8v1yJW9veAZxKzraVHNTfyCk2eJijcIZjuO
-	/RL9xCllG9hggIcprRH3QU7LFZkKIDv6RkQ4SqSs66GVRSDT1vGoYW8ansok6QlwlNROuMDs5oh
-	SFMMulagAasphnRhqXnGrbTr7Pjbqig+GNKU7S6C5/wZ7na3LvmoP8PoyF8UiI4GgzbHP09Pq7O
-	v4YEzbeqxUJWUy28C4CMhhTc8g1nIVnfCXm91hCr2EDl0yX/ZGrQKr0HSZu4rrMFcFONgLXAtw=
-	=
-X-Received: by 2002:a05:600c:524f:b0:4bd:999d:9a99 with SMTP id 5b1f17b1804b1-4bd9e10c444mr32710065e9.8.1797514874660;
-        Thu, 17 Dec 2026 05:41:14 -0800 (PST)
+        bh=Nhj/ZMHPle0rQ2eMfxqXYMN9pSsAPUKS0FOTNaB1YnU=;
+        b=g7VyczKu7CFp8TEK/tCBJ0Hd80a/i52YUB+Lei7t8+gKbXiZWyUPLALE8ueKrIE1Js
+         yld/8UduOmQGdPWeA2tpXXjxgoucf+QVlU7Xyr6MQzw98Bds70GsL/bwdKbr6MSOOS1j
+         Sw80sxAxadkXKlUu6E0/+J99LsAlKCRlNbmTs77Kg424TgtnX88hKxP3ygXP7MQ2oqAy
+         uRGw9l/gxWhh0MKI5+X3u6A13XZqqsiBF7ApZ2LELPlz1WaV39i+re0oKxXv28UoyXGM
+         aPzfjulo9/dN32DNMzks3iVkVbmY6Pw0QKMrTgub0HYn8s5PYUi/1xq+i0SJs0WQSeip
+         ng0A==
+X-Gm-Message-State: AB4q+uERQkujOcsR9ow+NmEcnOl8QzJUfAMKhreoTvWN/ly118mtKTEq
+	Qut/OtNjDTANB2tV+M0y6vkIi4J64aAzVEVQrWNOdKYvlmoYeOcVnQnyDPkrHVCivUTymlscHML
+	kVmPE
+X-Gm-Gg: AZFdTZedMnzZ0EDb6Up6G5BbPNkso5WzqvsRa0LwbeMdiWQFIShPyHYkI2u0LwmFPE4
+	sx4NPryzYvinsczLygYuHUMYYqJEfJlJjvl210gQLpc3DulJEjkSfSaf3GRW5GEDHxAVvDt8E5B
+	8MWWcsXlfaUSwzdi14Bf5YR4b7Jf0ZsiYWVuwNMTdPl2ZxlxflUGm4HI0ZoWB2EokACE9MDKlQC
+	o+clfYua5Tf5/NvB0kynPzu0Y1AKZwHb3Ro/2kU2mAJmE2RtCmtYpDOxkhFQa5vRNRjRgMf2X0e
+	Bi8s2kHs4cklJIGxFREAF/6ejbNp0wTMJW5pB89hTg39TYUYafpi5aSQ20k3M46oiqF948DxX8O
+	zz/avVBgGHKDt7Vv7on2WAhKp8HlrN45dk5QWbmcE/AvAl8fLvl2/PeC8D6hOxjqhLA8haFTudi
+	rgb6uDKAD//EpY5Sc8ciise/sXWLg/1i3/qi0CQX9wHSTqg+Y4Kr9v7oYAejgIQJDCRxIZmRbAr
+	HbKl8M901Mbm/PbX6aqL4+Pbs5uzaZ4M3Y03HMHdTMRLJhtrjnvBRvensW8Ky09wRFVd+tIBgXR
+	nadeYIGNF5WnpFF+Z338iqF/Fs2p9YtZiQxqX754dDNKoh7ER1Hd3n7bZeGWHjkitrd/+voG
+X-Received: by 2002:a05:600c:6748:b0:4bd:9711:25d1 with SMTP id 5b1f17b1804b1-4bd9e0b3e80mr30827975e9.11.1797514875887;
+        Thu, 17 Dec 2026 05:41:15 -0800 (PST)
 Received: from localhost (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm12869980f8f.58.2026.12.17.05.41.14
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4ea5c327725sm12932160f8f.33.2026.12.17.05.41.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 05:41:14 -0800 (PST)
+        Thu, 17 Dec 2026 05:41:15 -0800 (PST)
 From: Nikolay Aleksandrov <razor@blackwall.org>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -93,9 +92,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
 	Nikolay Aleksandrov <razor@blackwall.org>
-Subject: [PATCH bpf-next v3 07/12] bpf: query XDP multi attachments
-Date: Thu, 17 Dec 2026 15:40:57 +0200
-Message-ID: <20261217134102.1002987-8-razor@blackwall.org>
+Subject: [PATCH bpf-next v3 08/12] bpf: report XDP link attach type and mode
+Date: Thu, 17 Dec 2026 15:40:58 +0200
+Message-ID: <20261217134102.1002987-9-razor@blackwall.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217134102.1002987-1-razor@blackwall.org>
 References: <20261217134102.1002987-1-razor@blackwall.org>
@@ -110,128 +109,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Report the multi links of a device in execution order through
-BPF_PROG_QUERY with BPF_XDP_INGRESS, in the same format as tcx and
-netkit. Native and generic XDP cannot be active on a device at the same
-time, so the query takes no mode and reports the one that has multi
-links. The legacy program is not part of the query; rtnetlink reports it
-as before.
-
-A new link is visible to a query as soon as it is attached under RTNL,
-but bpf_link_settle() only assigns its ID afterwards. Settle the link
-before releasing RTNL, as tcx and netkit do, so a concurrent query
-never reports an attached link with ID zero.
+Report the attach type and the effective mode in XDP link info so
+callers can tell multi links from legacy links. The mode is reported as
+XDP_FLAGS_SKB_MODE, XDP_FLAGS_DRV_MODE or XDP_FLAGS_HW_MODE. Both device
+and mode read as zero once the link is detached from its device. Print the
+attach type and mode in fdinfo too, through a helper shared with link
+info.
 
 Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
 ---
-v2:
- - Report only the multi links and take no mode in query_flags.
-   rtnetlink already reports the legacy program, replacing it did not
-   change the revision, and native and generic XDP cannot be active at
-   the same time. This drops BPF_XDP_LEGACY_PROG and the patch that
-   factored out bpf_mprog_query_member (Alexei)
+v3:
+ - Use dev_xdp_mode_flags from net/core/dev.h (patch 5), which the
+   multi link code shares, instead of defining it in dev.c (sashiko)
 
 Notes to Sashiko:
- - copy_to_user() under RTNL can stall on userfaultfd. Pre-existing:
-   tcx and netkit queries do the same via bpf_mprog_query().
- - revision is written without checking a short attribute size. Same
-   as the other mprog attach types (see 21c4b99b27f3): BPF_XDP_INGRESS
-   is newer than query.revision, so no older caller exists.
- - The revision restarts at one when the chain is recreated after its
-   last multi link is removed, so an old expected_revision can match
-   again. Same as tcx, which frees its entry and bundle when no program,
-   link, ingress or clsact qdisc uses it; documented in xdp-multi.rst
-   (patch 12).
- - The BPF_PROG_QUERY description in the UAPI header does not mention
-   target_ifindex. Pre-existing: it does not cover tcx and netkit
-   either, which also query by ifindex.
+ - The reported mode of an implicit-mode BPF_XDP link follows the
+   current netdev_ops, so a driver replacing them (qede VF recovery)
+   could change it. Pre-existing: upstream detach and update resolve
+   the mode the same way through dev_xdp_mode(). Multi links always
+   have an explicit mode.
+ - bpftool prints attach_type and mode (patch 10). The selftest checks
+   both on a multi link, and that ifindex and mode read 0 once its
+   device is deleted (patch 11).
 ---
- include/linux/netdevice.h |  2 ++
- kernel/bpf/syscall.c      |  4 ++++
- net/core/dev.c            |  3 ++-
- net/core/xdp_mprog.c      | 22 ++++++++++++++++++++++
- 4 files changed, 30 insertions(+), 1 deletion(-)
+ include/uapi/linux/bpf.h       |  2 ++
+ net/core/dev.c                 | 34 ++++++++++++++++++++++------------
+ tools/include/uapi/linux/bpf.h |  2 ++
+ 3 files changed, 26 insertions(+), 12 deletions(-)
 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index c04673d8726b..fdc3dae1bdcd 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -4460,6 +4460,8 @@ struct sk_buff *dev_hard_start_xmit(struct sk_buff *skb, struct net_device *dev,
- 
- int bpf_xdp_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 			struct netlink_ext_ack *extack);
-+int bpf_xdp_prog_query(const union bpf_attr *attr,
-+		       union bpf_attr __user *uattr);
- u8 dev_xdp_prog_count(struct net_device *dev);
- int netif_xdp_propagate(struct net_device *dev, struct netdev_bpf *bpf);
- int dev_xdp_propagate(struct net_device *dev, struct netdev_bpf *bpf);
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 250e7a9cf602..ddcf2688aae3 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -5088,6 +5088,10 @@ static int bpf_prog_query(const union bpf_attr *attr,
- 	case BPF_NETKIT_PRIMARY:
- 	case BPF_NETKIT_PEER:
- 		return netkit_prog_query(attr, uattr);
-+#ifdef CONFIG_NET
-+	case BPF_XDP_INGRESS:
-+		return bpf_xdp_prog_query(attr, uattr);
-+#endif
- 	default:
- 		return -EINVAL;
- 	}
+diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
+index ce27aaa8bd68..84d97833b180 100644
+--- a/include/uapi/linux/bpf.h
++++ b/include/uapi/linux/bpf.h
+@@ -7017,6 +7017,8 @@ struct bpf_link_info {
+ 		} netns;
+ 		struct {
+ 			__u32 ifindex;
++			__u32 attach_type;
++			__u32 mode;
+ 		} xdp;
+ 		struct {
+ 			__u32 map_id;
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 6729cd44e376..34fba465a416 100644
+index 34fba465a416..553c5425a11f 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -11071,15 +11071,16 @@ int bpf_xdp_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 	else
- 		err = dev_xdp_attach_link(dev, extack, link);
- 	netdev_unlock_ops(dev);
--	rtnl_unlock();
- 
- 	if (err) {
-+		rtnl_unlock();
- 		link->dev = NULL;
- 		bpf_link_cleanup(&link_primer);
- 		goto out_put_dev;
- 	}
- 
- 	fd = bpf_link_settle(&link_primer);
-+	rtnl_unlock();
- 	/* link itself doesn't hold dev's refcnt to not complicate shutdown */
- 	dev_put(dev);
- 	return fd;
-diff --git a/net/core/xdp_mprog.c b/net/core/xdp_mprog.c
-index ee9ca95ff1a2..15f3b62bcabb 100644
---- a/net/core/xdp_mprog.c
-+++ b/net/core/xdp_mprog.c
-@@ -424,3 +424,25 @@ bool xdp_mprog_destroy(struct net_device *dev, enum bpf_xdp_mode mode)
- 	xdp_mprog_remove(dev, mode, chain);
- 	return true;
+@@ -10938,32 +10938,42 @@ static void bpf_xdp_link_dealloc(struct bpf_link *link)
+ 	kfree(xdp_link);
  }
-+
-+int bpf_xdp_prog_query(const union bpf_attr *attr,
-+		       union bpf_attr __user *uattr)
-+{
-+	struct net *net = current->nsproxy->net_ns;
-+	struct bpf_mprog_entry *entry = NULL;
-+	struct xdp_mprog *chain;
-+	struct net_device *dev;
-+	int err = -ENODEV;
-+
-+	rtnl_lock();
-+	dev = __dev_get_by_index(net, attr->query.target_ifindex);
-+	if (dev) {
-+		chain = dev_xdp_mprog(dev, XDP_MODE_DRV) ?:
-+			dev_xdp_mprog(dev, XDP_MODE_SKB);
-+		if (chain)
-+			entry = rtnl_dereference(chain->entry);
-+		err = bpf_mprog_query(attr, uattr, entry);
+ 
+-static void bpf_xdp_link_show_fdinfo(const struct bpf_link *link,
+-				     struct seq_file *seq)
++static void bpf_xdp_link_state(const struct bpf_link *link, u32 *ifindex,
++			       u32 *mode)
+ {
+ 	struct bpf_xdp_link *xdp_link = container_of(link, struct bpf_xdp_link, link);
+-	u32 ifindex = 0;
+ 
++	*ifindex = 0;
++	*mode = 0;
+ 	rtnl_lock();
+-	if (xdp_link->dev)
+-		ifindex = xdp_link->dev->ifindex;
++	if (xdp_link->dev) {
++		*ifindex = xdp_link->dev->ifindex;
++		*mode = dev_xdp_mode_flags(dev_xdp_mode(xdp_link->dev,
++							xdp_link->flags));
 +	}
-+	rtnl_unlock();
-+	return err;
+ 	rtnl_unlock();
 +}
+ 
++static void bpf_xdp_link_show_fdinfo(const struct bpf_link *link,
++				     struct seq_file *seq)
++{
++	u32 ifindex, mode;
++
++	bpf_xdp_link_state(link, &ifindex, &mode);
+ 	seq_printf(seq, "ifindex:\t%u\n", ifindex);
++	seq_printf(seq, "attach_type:\t%u\n", link->attach_type);
++	seq_printf(seq, "mode:\t%u\n", mode);
+ }
+ 
+ static int bpf_xdp_link_fill_link_info(const struct bpf_link *link,
+ 				       struct bpf_link_info *info)
+ {
+-	struct bpf_xdp_link *xdp_link = container_of(link, struct bpf_xdp_link, link);
+-	u32 ifindex = 0;
+-
+-	rtnl_lock();
+-	if (xdp_link->dev)
+-		ifindex = xdp_link->dev->ifindex;
+-	rtnl_unlock();
++	u32 ifindex, mode;
+ 
++	bpf_xdp_link_state(link, &ifindex, &mode);
+ 	info->xdp.ifindex = ifindex;
++	info->xdp.attach_type = link->attach_type;
++	info->xdp.mode = mode;
+ 	return 0;
+ }
+ 
+diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
+index ce27aaa8bd68..84d97833b180 100644
+--- a/tools/include/uapi/linux/bpf.h
++++ b/tools/include/uapi/linux/bpf.h
+@@ -7017,6 +7017,8 @@ struct bpf_link_info {
+ 		} netns;
+ 		struct {
+ 			__u32 ifindex;
++			__u32 attach_type;
++			__u32 mode;
+ 		} xdp;
+ 		struct {
+ 			__u32 map_id;
 -- 
 2.47.3
 
