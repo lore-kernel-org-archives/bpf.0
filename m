@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527261;
-	b=u1lJOVMbsXLX6gKk16f5k8zod3s9YQvrkJVEdzs9PIYuOZyihwqUfel5Ycx6DAm/3MC0
-	 boiHeYjMqmz1TKj5qzEys6HS25mJofqxQCpPXJeRnJXf4zlAJp1iv36ond/RkxkuJESLb
-	 VuLLxO+wJW1IQrSqRgY5zx3kDEmQUiHV+MKaCF9vAOffvqYLtWr5M7tiZBh9+RXhpXDlW
-	 qfCd5h0s2I8yzMmHGejZpnXDITCfPo/w9vq2FH1C6Nplf8BoTIWskSluz21hTEObCEws+
-	 b0Mc6Fq5eoCWIOjhzAtFHP6enrsdUqPCCou+w0FGA2+FP8FOh/mKykVeNDJSW0JOtFA==
+	t=1797527263;
+	b=Aec7Ey1BuQGFr+j4hEwvbZSNVAJmzjX1qlYUMYBVxnFL5MVwCtoE5L6ja/VLtY4jUm6Y
+	 rP3YpDqfoWaDCv11zzfAKMJr4vYjDEOSBfz+kGdzL3S2nDClqwOSRYGGCu5LQYhkucPFt
+	 nyvUu4jVm/3oj3V9QwQ4KROtp5N23W2cLvVSXc/AA9UxNU4Go0+g84cOJDnDGK6wY7d9t
+	 6AyC8gGKxWPL6+nV+RLjBFdaoLcvWmkXp3whXCVpvvB8/d0TGZDWeRuv/yNPcqkYl3qXt
+	 h13I5pEsPRFagrdrVI7MC4CJ9yhRsih8Igss+Y8kmw43xEGTtse/FSjcdK6gQriCWow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527263;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=3AxqA4MBKASlbkHtk6NsDKEMl7N5A6XMH/QhWt6vUOQ=;
-	b=YKB5xefB4hfO0lyTr8HNo+/s/z0ZKCPtxExFCK9c6h2uKqgwboe8D5CTtQJEIzHf8rnQ
-	 AkEXb1omqBk7bF0tw1dI05L6kt+dwJq4jq+pP9cUk3cha44IEj4tjx2I8A2Oq2KKSS1xi
-	 assi9VOwc8OrppmFjVmPB8DgHZAxPdaQCu7K665DTC4HuihVuV8KisXO9NRvsIM9nqhik
-	 ocEW1H1vJENTSJjV3zYRfWQj0TW4t42hPT0jB+1w0QRvYJMCzJVq3tvLdfT8lmiEEfLTe
-	 VrOu0BuTWP5MunkvgUh9U9gxA13VFY0nz//FyqLp3E11ChR/2wpHnVDh2QRSZUxNc+Q==
+	bh=Azs1NhJI6Jd7gL6c1QYXHeaNDk1+lt4jQZOj+YRSu/g=;
+	b=sOCJl6MTSZeaPda7HzEJV0es5kBSamq3VNedlBi/05mAZHmrT3OboOB98mQF/gWOswE/
+	 eLqEJKlYIvKtjg+YdrumEVOMigYsx9wuFxEknE0sisaxxuwBMmAvFdJ5RSggbz07tVhwL
+	 UN6g1/zUCC99UJnD03+EgVrak80MuydcDh5C3k3HA2QZ9wI3pQ9OYsRdI16rJRMAIwPgw
+	 yERpnM60tzkuKSf5CW0wChSbqc5hgGcYsMlxwG3UpL4du4sMcDvQiD8Ch69qkOyNypM5Q
+	 FzJkhWFJofAQgsITJIMsmkKp0+ufGWf/uyYKPi1R70rEF5wVvXRrZuDVGw5T5ohZcpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sSTX6RdZ;
-	arc=none smtp.remote-ip=74.125.230.136
-Received: from mail-qv2-f8.google.com (mail-qv2-f8.google.com [74.125.230.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=be3997kv;
+	arc=none smtp.remote-ip=74.125.230.201
+Received: from mail-qk2-f9.google.com (mail-qk2-f9.google.com [74.125.230.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6278F606A69C
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6278F606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B15D9606A680
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B15D9606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sSTX6RdZ
-Received: by mail-qv2-f8.google.com with SMTP id 6a1803df08f44-920fb2f0db0so4930946d6.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=be3997kv
+Received: by mail-qk2-f9.google.com with SMTP id d75a77b69052e-55e72101468so6176801cf.0
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527259; x=1798132059; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527262; x=1798132062; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3AxqA4MBKASlbkHtk6NsDKEMl7N5A6XMH/QhWt6vUOQ=;
-        b=sSTX6RdZVydNIlz65mXuGChLGldLDoo2OVxG6v6BBX3txNAobqCvWDxWsjayQqZ0mz
-         6UTJqfrh2iUrIFLVQYpLSdvVn+RWPJNOuaRw2swNUMJ+yYJuhcY/d+uQyUxcc3Vtrn6i
-         s1/UIDSrqUH+W/3Y6JX16GA/NHeOghv/kWCreyX0KuOn/IlkoQ0UBmfESAJxdjh0NQFD
-         a57PO+s4DSd4w5tDaU8A3fhV09FLl6G8vw011Lu1il4E+psscHElDrAf/q0iWfWn/HZN
-         5AifBaNk+PNhNDAo0Ssai3uVCiJMb9ODbmkFqLnVPMSk3viUDErJHTD0w7fqTxaGcMSt
-         1d6g==
+        bh=Azs1NhJI6Jd7gL6c1QYXHeaNDk1+lt4jQZOj+YRSu/g=;
+        b=be3997kvdes3ht+zIDx0w2wiglK5LuRPw0ZykKCuTxlV0m4mv9r3EJGhXyhAAqQ65M
+         GLrmOa3VA1aqfDKktbr+M2novqadtqKLBoggfAshFJuBL46M39aD1nDbDYPCJiGQ3jrO
+         tT7R0Ez3E6OXYBqGomVt4zAYcDewJeO/NDBlK6QNuHQ1sCtLmtSxBVfxuW60nEuRZhq2
+         sR2aq1TTH9RW1ttye3KAkMGDJckVMw4ppwy61hwOmN6AqB8Tmgeq0rdlDlZyt/mie/bW
+         XCqM39vZxYKChzuj4lsQCFhMQXmhxB1a6i3XGVWtV2ga+BLDI0sgPgoBu0j1Vakw7GRX
+         Phxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527259; x=1798132059;
+        d=1e100.net; s=20260707; t=1797527262; x=1798132062;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3AxqA4MBKASlbkHtk6NsDKEMl7N5A6XMH/QhWt6vUOQ=;
-        b=2ys1tcKIXcMSts+QAkxEvRFIuiZ1Z3JavF8HwL34aOTyDEu0JVf3bxfaWOnHTfrz/p
-         s5Mav+XZ8uLDunKMeh2FnEtVyIouaIko6+gykdNKUzKAwF1QlSS8gWVYkEqlA8hq3O5Y
-         K1ssMyCGZPKtgYvoT9xNW6hCt/uzceh/Zf9Ab9OspzjLVXl3q77Eox5X73mIp/RAksuZ
-         Us/mJu1hTeSu62O2I57MaWZFH+KqBSgNWFE73DgvbtkyyfgZQlGOg19ufqJeC8xcleei
-         Qt2szOVpqWI4KnXRGTLmRiYTKpgJG5RJEGmcecNSdKn5yMQ0Z5m1E4R7XLBctvVRuYwk
-         sH4g==
-X-Gm-Message-State: AB4q+uEY+bAAhkxZtWsZz8LDdrjjSHZZ/fCdHeT/qe/2eZGDbg0IphhI
-	9HBDhWYpooF0bFPpVeKhNMrFHgnLBgbtYHu8J1THxOWpASKrhQ6MHcWfLlQDWQehngo=
-X-Gm-Gg: AZFdTZdXvcp56zYKIdR/AZT+/sUiNu3E7oUiRBFHkL2bQ+yQHAMFQTaNZJbRdxzkoFN
-	mlfWdY7QB1lUFAfahLdbrg3L2xqaNJWx3RLNO/zrQ+wHp6RtZHOCadQ/aUefd2fzUk2DrhCwS6I
-	XHFD43BVpLdL628izRq532rB285RTsEJYj4za3fnN0paRnA0XqeMu9LvjVkui0V8QgG4O/5Odr1
-	hyHavmgJuF5v4OSNcfAQPWG8pG1zflNfVj1q0zwjmPwU3jq/o/zvlXkq6PNcj2Q5oVZVoesJ/G7
-	amjchuhpKXaZ1VpCQfw4ONTcsyky8hE/kd10jLyrsbZQwkMmoZtZMnQUIwY5Tc/huJ2CE7qa1cg
-	EIzOaLmtFk0XrF/L+YivKaH0kmFp9XsrTUCJMsf3B1WdV+EVd8I3sNncpDrqj9+U5SD7bOvG98b
-	Iet6tSn7/AQBBPWixdnj6Rv4I/bL6J0iqQP60DdJa3M34vZ0Is+KCURhDL3KZmbmUxypuWFUIcV
-	UTOdR2eSZ4MyvNyykibKGl/bGQm0BsX2BFROtR6SvTNIPP4Q0ef9HLzsE1kZ1KeAfa9p0StL6uj
-	VMA8o4jMJfrA7GsqG+Lwmc9hEljJ6yDiNDdjCdI53is/FB8kLM7CCZvvRx+CYUVC9aEPhfCDqXq
-	Z3WF0z5rzxN3qvN62awKc7hxigVKL1IpqwpKf0ROxvV7cHcYH0cX2Mu6FdWM=
-X-Received: by 2002:a05:620a:a218:b0:93f:1dbf:6cfc with SMTP id af79cd13be357-94f1162182cmr334666385a.36.1797527259132;
-        Thu, 17 Dec 2026 09:07:39 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:41::])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3de6aeabsm458501485a.7.2026.12.17.09.07.38
+        bh=Azs1NhJI6Jd7gL6c1QYXHeaNDk1+lt4jQZOj+YRSu/g=;
+        b=X3Vh9MujbdKk8eQ9hxyndXhNC15BYqpAutrCpPzZECd1OR5P4RaGA07d/Y9dx0GN4r
+         RUd9mFandXSrotFIjCuNt+MesPa1/CneFn0DfR5za4MDNJqKYE6u3C0OKTKNfTzdn84i
+         oQ+9xmIclw1fY++/jPeuOdSAjHTQmmcIeL4WBkx29/e0bXKtcY1rctqWX338EPkqWAPL
+         S8xb//5P4badwWU+b+0IBEXGKTdH97zo3ZsHuLL8LXGyk3I1v/6nRd2i0KPVJwtd8Hu/
+         n2y/Zdq7pnB8lLTuAosfOE87eB3ZzWgqvY7YLwVxjmEXBzxvxdTb3liD83C725IlrrXF
+         W+Jw==
+X-Gm-Message-State: AB4q+uFEg38G3qIE6p9vOH4iX/Z5IVxg5FNTvdDSem1SnVxCp9S3cvT+
+	VPJ23PQixIuSdMdkv6RB2iCim3pT2nM19Mb5HbCqEoBDonx7SBo6rcwebi6fQHK5K4k=
+X-Gm-Gg: AZFdTZcvGK6xPbZ2wPQxDHrtZ0zwpgm2RfimCoyEaqKTTempfUOSlHzmpkhKKT7JAIc
+	0PGsnPuPVICEinxW9AQtyc2N1D4RabFBCITzgWIkTSO4EHz50l1AdRUA0n1aYRYMilQP4+j91vZ
+	nWksPw3PuTuD70RFunPE8WVo4T01JAoAtTVz5pr6m8FTku3Q/mfIE8QrIh0SvqLF7x7b3eTecTv
+	c8IJAL9oenKsfO+dMcDFrse1suJJxEHz/t/GYHWYrtJ1PzilZs9qjn80U0lP8UqoVa46gV8/a6Y
+	GfCgUlYEWsTkdFzeLbN0lgFkCvP1TvzyolmOlBlAFbcz8Q2u1pVcrxjvnw+C2su+32IB/TGojaD
+	fGaRm+p69ARBjnHv1m3z4aDZKWzZkktvrzUSFRrtDnpRkh1eaS0Cwni1K8NmS6g9IyeY+l0FDha
+	V71UQ9ytoxuXUgpQuSERzotYr8bjlyXVcUbGi8gqqPfMHTrgvdGGRsL9EEoHSDHXl7ozDp5LDGl
+	XBZa3qOcw1lBFBMpK8vkh9DNt8cZIPDbcIoFltNJol1WBoBCTzxKWf/nLGPtugwTv0eInjiBxyv
+	BEkU0KFcDgRzJTv+V7RggDuxSVl6I2uQ6rdg4dLLTT5i4E7d9iRljVvpZmSbKI1+DLdPvFIWFfO
+	xKf8sB0yTEQeUl2uT2ROMIilJ+ytTLyGH1c9u9WXQQaz0S6pq7L8aLXNmNw==
+X-Received: by 2002:a05:622a:164e:b0:55d:2c25:9c79 with SMTP id d75a77b69052e-56050ac09a5mr32587911cf.50.1797527261306;
+        Thu, 17 Dec 2026 09:07:41 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:1b::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd83f4sm49534701cf.1.2026.12.17.09.07.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:07:38 -0800 (PST)
+        Thu, 17 Dec 2026 09:07:40 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 33/36] bpf: Allow timers, workqueues and task work in typed arena objects
-Date: Thu, 17 Dec 2026 18:06:35 +0100
-Message-ID: <b3254f187e16f836c2b3840a8f299b3a48f7d292.1797527076.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 34/36] selftests/bpf: Test typed arena casts and registration
+Date: Thu, 17 Dec 2026 18:06:36 +0100
+Message-ID: <c06c0ee3942d8e6833abe05cd67680b59a529e41.1797527076.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
 References: <cover.1797527075.git.memxor@gmail.com>
@@ -103,568 +103,715 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=24394; h=from:subject:message-id; bh=skRA3eIRihYoTsIAFledM6QsajgYSF3kGRRUyD67fyY=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTKOQgVFYQYdZXv6Id7mbpu2TK1NlJa6br/6nqRs2y7Ts 3uSOUhYGMS4GWTFFlpL/+5iMT1T+DrRdxg0zh5UJZAgDF6cATOTJQ0aGFhY52/+J+TL8NZVmVzLtXp gFi+lwROrZ8qh3L39ikHSY4Z+Bn8/d1y+ybyR/j496cMM5fPKJc5UF5Taqa3WifVYHJHMAAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=24151; h=from:subject:message-id; bh=eNZ6G6fuQexArF8scIDn8xrO5WR8mIGfLkTq+qocWPA=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTEMh1nT3ea/sTwvFZCIqQjLNreaF/33KVreWdRn7g/0y j8s7SlkYxLgYZMUUWUr+72MyPlH5O9B2GTfMHFYmkCEMXJwCMJGPxxkZzihpPv87a+F7wy957ec3KS Z3z+m6K5HLdIlX4HTnv5VOjxj+GXla6bAs85p8lv+B4+JtLE+vSrGzCDvdDPe5bbTuLUcaLwA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-A typed arena object has a fixed layout, so like a map value it can hold
-a bpf_timer, a bpf_wq or a bpf_task_work. Accept these fields in a typed
-arena struct. Accept a pointer to such a field in the helpers and kfuncs
-that take one: bpf_timer_*(), bpf_wq_*() and bpf_task_work_schedule_*().
-The map argument must be the program's arena. A field must not cross a
-page boundary, because the kernel frees the fields of an object through
-the direct mapping of each of its pages.
+Clang has no builtin for arena_type_cast yet. Without it,
+bpf_arena_type_cast() in bpf_experimental.h emits the instruction with a
+placeholder in imm and a typedef named after the placeholder. Programs
+that use it are in SEC("typed_arena"). typed_arena_setup() registers the
+libbpf handler of that section, which puts the BTF ID of the typedef into
+the instruction before the load, and skips the test where the kernel has
+no typed arenas. SEC("typed_arena/no_map") loads a program without the
+arena. With a clang that has the builtin, the macro in bpf_helpers.h is
+used and the handler has nothing to replace.
 
-The helpers find the object that holds a field with
-bpf_typed_arena_obj(), which rounds the field's address down to the
-start of its slot. A callback gets the arena as the map, a NULL key, and
-the object as the value.
+The verifier tests check what a cast accepts and what it produces:
+ - the lowering, a mask with the slot size and an add of the region base,
+   and no code for a cast of an object start of the same struct
+ - that the slot index is in the low 32 bits of the value
+ - the accepted sources: a scalar, a raw arena pointer, a pointer into an
+   object, a typed arena pointer of another struct, and one that may be
+   NULL; and two rejected ones, an object of bpf_obj_new() and the stack
+ - that a cast to a type without special fields copies the value, and that
+   a pointer to a typed struct does not make a struct typed
+ - that a cast needs a valid type ID and the arena, and the structs that
+   get no typed arena: one with an unsupported field, one with a
+   misaligned kptr, one with a slot larger than a PMD
 
-An object is in the map while its chunk is allocated, which
-bpf_typed_arena_allocated() checks. bpf_map_value_is_linked() checks
-this before a callback is installed or task work is scheduled, just as
-it checks that a hash element is still in its map. So no callback is set
-on an object that was freed, whose fields are about to be cancelled.
-
-No callback is set in scratch memory either. bpf_timer_init() on a slot
-without a page sets up the timer in scratch memory, and any other slot
-that maps the same scratch page reaches that timer. The value that
-bpf_timer_init() records is the object at the slot it was called on,
-and the scratch page stays in the chunk of that object until the region
-is destroyed, so the chunk is never allocated and
-bpf_timer_set_callback() always fails for this timer. This relies on the
-free worker leaving scratch pages in place when it unmaps a range.
-
-The fields are torn down in three places:
-
-- When an object is freed, the free worker cancels them after the grace
-  period and the unmap, so no program can reach them any more. A helper
-  that found the chunk allocated just before the free has finished by
-  then.
-- When the last user reference to the arena goes away,
-  arena_release_uref() walks the bitmap of allocated chunks and cancels
-  the fields of their objects, as other maps do, so that a callback
-  cannot keep its program, and with it the arena, alive.
-- When the map is destroyed, the fields left in data pages and in
-  scratch pages are freed with those pages.
-
-As with other maps, a callback can be set only while user space holds
-the arena or it is pinned in bpffs.
+The registration test checks that a failed load leaves no typed arena in
+the map, and that the first load that succeeds keeps it for later ones.
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- include/linux/bpf.h   |  12 +++++
- kernel/bpf/arena.c    | 101 +++++++++++++++++++++++++++++++++++++-----
- kernel/bpf/helpers.c  |  47 +++++++++++++++-----
- kernel/bpf/verifier.c |  95 +++++++++++++++++++++++++++++----------
- 4 files changed, 209 insertions(+), 46 deletions(-)
+ .../testing/selftests/bpf/bpf_experimental.h  |  43 +++
+ .../selftests/bpf/prog_tests/typed_arena.c    | 186 +++++++++++
+ .../selftests/bpf/prog_tests/verifier.c       |   8 +
+ .../testing/selftests/bpf/progs/typed_arena.c |  52 +++
+ .../bpf/progs/verifier_typed_arena.c          | 306 ++++++++++++++++++
+ tools/testing/selftests/bpf/typed_arena.h     |  17 +
+ 6 files changed, 612 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/typed_arena.c
+ create mode 100644 tools/testing/selftests/bpf/progs/typed_arena.c
+ create mode 100644 tools/testing/selftests/bpf/progs/verifier_typed_arena.c
+ create mode 100644 tools/testing/selftests/bpf/typed_arena.h
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index ca4750421a25..b711c2bf4f80 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -816,6 +816,8 @@ int bpf_dynptr_from_file_sleepable(struct file *file, u32 flags,
- struct bpf_typed_arena *bpf_typed_arena_get(struct bpf_map *map, struct btf *btf, u32 btf_id,
- 					    const struct btf_record *record);
- void bpf_typed_arena_put(struct bpf_map *map, struct bpf_typed_arena *ta, bool success);
-+void *bpf_typed_arena_obj(struct bpf_map *map, const void *ptr);
-+bool bpf_typed_arena_allocated(struct bpf_map *map, const void *obj);
- void *bpf_arena_alloc_pages_non_sleepable(void *p__map, void *addr__ign, u32 page_cnt, int node_id,
- 					  u64 flags);
- void bpf_arena_free_pages_non_sleepable(void *p__map, void *ptr__ign, u32 page_cnt);
-@@ -834,6 +836,16 @@ static inline void bpf_typed_arena_put(struct bpf_map *map, struct bpf_typed_are
- {
- }
+diff --git a/tools/testing/selftests/bpf/bpf_experimental.h b/tools/testing/selftests/bpf/bpf_experimental.h
+index 92ed34e8233f..ffeb7d52adfe 100644
+--- a/tools/testing/selftests/bpf/bpf_experimental.h
++++ b/tools/testing/selftests/bpf/bpf_experimental.h
+@@ -9,6 +9,49 @@
  
-+static inline void *bpf_typed_arena_obj(struct bpf_map *map, const void *ptr)
-+{
-+	return NULL;
-+}
-+
-+static inline bool bpf_typed_arena_allocated(struct bpf_map *map, const void *obj)
-+{
-+	return false;
-+}
-+
- static inline void *bpf_arena_alloc_pages_non_sleepable(void *p__map, void *addr__ign, u32 page_cnt,
- 							int node_id, u64 flags)
- {
-diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
-index abcce48ee2a6..f546c0b1ffa1 100644
---- a/kernel/bpf/arena.c
-+++ b/kernel/bpf/arena.c
-@@ -269,11 +269,11 @@ static long compute_pgoff(struct bpf_arena *arena, long uaddr)
-  *
-  * A typed arena holds objects of one struct type from a program's BTF, so that
-  * the verifier can check accesses to them against the struct's special fields,
-- * such as kptrs, as it does for a map value. Programs and user space can write
-- * any value at any address of the raw arena, so these fields cannot live there.
-- * A typed arena is a separate 4 GiB region of kernel address space, which user
-- * space does not map. An arena map gets one for each struct with special fields
-- * that its programs use, see bpf_typed_arena_get().
-+ * such as kptrs and timers, as it does for a map value. Programs and user space
-+ * can write any value at any address of the raw arena, so these fields cannot
-+ * live there. A typed arena is a separate 4 GiB region of kernel address space,
-+ * which user space does not map. An arena map gets one for each struct with
-+ * special fields that its programs use, see bpf_typed_arena_get().
-  *
-  * The region is an array of slots, each the size of the struct rounded up to a
-  * power of two. Pages are allocated and freed in chunks, each the larger of a
-@@ -310,10 +310,10 @@ static long compute_pgoff(struct bpf_arena *arena, long uaddr)
-  * the arena page fault handler then maps a scratch page at the faulting
-  * address. The scratch memory of a typed arena is one chunk of pages, and page
-  * i of any chunk gets scratch page i, so a field in scratch memory has the same
-- * offset and type as in an object. A helper can leave a kptr there, so scratch
-- * memory stays mapped, and the chunk that holds it is never allocated, until
-- * the region is destroyed. Its fields are freed then. The other pages mapped
-- * in the region are called data pages.
-+ * offset and type as in an object. A helper can leave a kptr or a timer there,
-+ * so scratch memory stays mapped, and the chunk that holds it is never
-+ * allocated, until the region is destroyed. Its fields are freed then. The
-+ * other pages mapped in the region are called data pages.
-  */
- struct typed_region {
- 	struct arena_base base;
-@@ -1340,7 +1340,11 @@ static int arena_map_direct_value_addr(const struct bpf_map *map, u64 *imm, u32
- }
+ #define __contains(name, node) __attribute__((btf_decl_tag("contains:" #name ":" #node)))
  
- BTF_ID_LIST_SINGLE(bpf_arena_map_btf_ids, struct, bpf_arena)
-+
-+static void arena_release_uref(struct bpf_map *map);
-+
- const struct bpf_map_ops arena_map_ops = {
-+	.map_release_uref = arena_release_uref,
- 	.map_meta_equal = bpf_map_meta_equal,
- 	.map_alloc = arena_map_alloc,
- 	.map_free = arena_map_free,
-@@ -1833,6 +1837,76 @@ static struct typed_region *typed_region_of(struct bpf_map *map, const void *ptr
- 	return r;
- }
- 
-+/* The start of the object in a typed arena of @map that holds @ptr. */
-+void *bpf_typed_arena_obj(struct bpf_map *map, const void *ptr)
-+{
-+	struct typed_region *r = typed_region_of(map, ptr);
-+
-+	/* The verifier passes only pointers into typed arena objects. */
-+	if (WARN_ON_ONCE(!r))
-+		return NULL;
-+	return (void *)round_down((unsigned long)ptr, bpf_typed_arena_slot(&r->ta));
-+}
++/*
++ * bpf_arena_type_cast(v, type) emits arena_type_cast, see bpf_helpers.h, until
++ * clang has a builtin for it. Inline assembly cannot take the local type ID as
++ * an immediate, since clang emits bpf_core_type_id_local() as a 64-bit load
++ * with a relocation. So the instruction carries -1 - N in imm, and the
++ * typedef __ta_type_N names the type in BTF. The unused input operand makes
++ * clang emit the typedef. typed_arena_setup() in prog_tests/typed_arena.c
++ * registers the handler of SEC("typed_arena"), which replaces imm with the
++ * BTF ID of the typedef before the program is loaded. The cast uses r1 as
++ * source and destination: the two 4-bit register fields share a byte, and
++ * 0x11 reads the same in either byte order.
++ */
++#ifndef __BPF_FEATURE_ARENA_TYPE_CAST
++#define __ta_cast(v, type, n) ({						\
++	typedef type __ta_type_##n;						\
++	unsigned long __v = (unsigned long)(v);					\
++	asm volatile("r1 = %[value]; .byte 0xbf, 0x11; .short %[off]; .long %[num];"	\
++		     "%[value] = r1;"						\
++		     : [value] "+r"(__v)						\
++		     : [off] "i"(BPF_ARENA_TYPE_CAST), [num] "i"(-1 - (n)),	\
++		       "r"(bpf_core_type_id_local(__ta_type_##n))		\
++		     : "r1");							\
++	(type *)__v;								\
++})
++#define __ta_cast_expand(v, type, n) __ta_cast(v, type, n)
++#define bpf_arena_type_cast(v, type) __ta_cast_expand(v, type, __COUNTER__)
++#endif
 +
 +/*
-+ * Is the object at @obj in a typed arena of @map allocated? The helpers of
-+ * timers, workqueues and task work call this in an RCU or RCU Tasks Trace
-+ * read-side section. A free can clear the bit right after the test. The object
-+ * then stays mapped until the free worker's grace period has waited for the
-+ * caller, and the worker cancels whatever the caller set up in it.
++ * Allocate zeroed pages for objects of the struct with the local BTF type ID,
++ * at addr, or anywhere if addr is NULL. page_cnt is rounded up to whole chunks.
++ * Return a pointer to the first object, or NULL.
++ *
++ * Free page_cnt pages, rounded up to whole chunks, from the chunk of ptr. Like
++ * bpf_arena_free_pages(), it returns nothing and ignores an address outside the
++ * typed arenas of the map. Programs running at the time of the free can still
++ * read the objects; after that a stale pointer can refer to a new allocation
++ * or to a slot without a page. Both kfuncs can be called under a BPF spin lock.
 + */
-+bool bpf_typed_arena_allocated(struct bpf_map *map, const void *obj)
-+{
-+	struct typed_region *r = typed_region_of(map, obj);
++extern void *bpf_typed_arena_alloc_pages(void *map, __u64 type_id, void *addr, __u32 page_cnt,
++					 int node_id) __ksym;
++extern void bpf_typed_arena_free_pages(void *map, void *ptr, __u32 page_cnt) __ksym;
 +
-+	return r && test_bit((obj - r->ta.base) >> r->ta.chunk_shift, r->allocated);
-+}
+ /* Convenience macro to wrap over bpf_obj_new */
+ #define bpf_obj_new(type) ((type *)bpf_obj_new(bpf_core_type_id_local(type)))
+ 
+diff --git a/tools/testing/selftests/bpf/prog_tests/typed_arena.c b/tools/testing/selftests/bpf/prog_tests/typed_arena.c
+new file mode 100644
+index 000000000000..96d63df10764
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/typed_arena.c
+@@ -0,0 +1,186 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
++#include <test_progs.h>
++#include <bpf/btf.h>
++#include <unistd.h>
 +
-+static bool typed_has_async(struct typed_region *r)
-+{
-+	return btf_record_has_field(r->ta.record, BPF_TIMER | BPF_WORKQUEUE | BPF_TASK_WORK);
-+}
++#include "typed_arena.h"
++#include "typed_arena.skel.h"
 +
 +/*
-+ * Cancel the timers, workqueues and task work of all allocated objects when the
-+ * last user reference goes away, as other maps do: a callback holds its program
-+ * and the program holds the arena, so the arena would never be freed. The
-+ * helpers set up nothing new once usercnt is zero.
++ * bpf_arena_type_cast() in bpf_experimental.h leaves -1 - N in imm, and the
++ * typedef __ta_type_N names the type. Look the typedef up in the BTF that the
++ * program is loaded with and put its ID in imm.
 + */
-+static void arena_release_uref(struct bpf_map *map)
++static int set_cast_type_ids(struct bpf_program *prog, int btf_fd)
 +{
-+	struct bpf_arena *arena = container_of(map, struct bpf_arena, map);
-+	unsigned long chunk, nr;
-+	struct typed_region *r;
-+	void *obj, *end;
++	size_t count = bpf_program__insn_cnt(prog), i;
++	struct bpf_btf_info info = {};
++	__u32 info_len = sizeof(info);
++	struct bpf_insn *insns;
++	struct btf *btf;
++	void *raw;
++	int err;
 +
-+	guard(mutex)(&arena->lock);
-+	list_for_each_entry(r, &arena->typed_arenas, node) {
-+		if (!typed_has_async(r))
++	err = bpf_btf_get_info_by_fd(btf_fd, &info, &info_len);
++	if (err)
++		return err;
++	raw = malloc(info.btf_size);
++	if (!raw)
++		return -ENOMEM;
++	info.btf = (__u64)(uintptr_t)raw;
++	err = bpf_btf_get_info_by_fd(btf_fd, &info, &info_len);
++	btf = err ? NULL : btf__new(raw, info.btf_size);
++	free(raw);
++	if (!btf)
++		return err ?: -errno;
++
++	insns = malloc(count * sizeof(*insns));
++	if (!insns) {
++		err = -ENOMEM;
++		goto out;
++	}
++	memcpy(insns, bpf_program__insns(prog), count * sizeof(*insns));
++	for (i = 0; i < count; i++) {
++		struct bpf_insn *insn = &insns[i];
++		char name[32];
++		int id;
++
++		if (insn->code != (BPF_ALU64 | BPF_MOV | BPF_X) ||
++		    insn->off != BPF_ARENA_TYPE_CAST || insn->imm >= 0)
 +			continue;
-+		nr = typed_nr_chunks(r);
-+		for (chunk = 0; ; chunk++) {
-+			/* An outdated answer is fine, test_bit() below decides. */
-+			chunk = data_race(find_next_bit(r->allocated, nr, chunk));
-+			if (chunk >= nr)
-+				break;
-+			/*
-+			 * A free that clears the bit after the test leaves the chunk
-+			 * mapped until its worker's grace period has waited for us.
-+			 */
-+			rcu_read_lock();
-+			if (test_bit(chunk, r->allocated)) {
-+				obj = r->ta.base + (chunk << r->ta.chunk_shift);
-+				for (end = obj + bpf_typed_arena_chunk(&r->ta); obj < end;
-+				     obj += bpf_typed_arena_slot(&r->ta))
-+					bpf_obj_free_internal_structs(r->ta.record, obj);
-+			}
-+			rcu_read_unlock();
-+			cond_resched();
++		snprintf(name, sizeof(name), "__ta_type_%d", -1 - insn->imm);
++		id = btf__find_by_name_kind(btf, name, BTF_KIND_TYPEDEF);
++		if (!ASSERT_GT(id, 0, name)) {
++			err = -EINVAL;
++			goto out;
 +		}
++		insn->imm = id;
 +	}
++	err = bpf_program__set_insns(prog, insns, count);
++out:
++	free(insns);
++	btf__free(btf);
++	return err;
 +}
 +
- static void typed_queue_free(struct typed_region *r, struct arena_free_span *span,
- 			     unsigned long start, u32 pages)
- {
-@@ -1919,8 +1993,8 @@ static unsigned long typed_map_pages(struct typed_region *r, unsigned long addr,
-  *
-  * The free worker frees a range in three steps:
-  *
-- * 1. typed_claim_range() clears the bits of the range: its allocated chunks
-- *    are now being freed. Free chunks stay in the tree.
-+ * 1. typed_claim_range() clears the bits of the range, so that the helpers set
-+ *    up nothing new in its chunks. Free chunks stay in the tree.
-  * 2. arena_free_worker() waits for the programs that may still use the chunks.
-  * 3. typed_free_range() unmaps the chunks of the range that are being freed,
-  *    frees their pages and special fields, and gives them back to the tree. A
-@@ -1998,7 +2072,10 @@ static void arena_free_worker(struct work_struct *work)
- 			typed_claim_range(r, s);
- 		/*
- 		 * Wait for the programs that started before typed_claim_range(),
--		 * sleepable ones too: they can still use the chunks.
-+		 * sleepable ones too. They can still use the chunks, and a helper
-+		 * they called may have found a chunk allocated and still be setting
-+		 * up a timer, workqueue or task work in it. Once they finish,
-+		 * typed_free_range() cancels what they set up.
- 		 */
- 		synchronize_rcu_mult(call_rcu_hurry, call_rcu_tasks_trace);
- 	}
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index ff2c9ed37b4c..e53cbf03ea61 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -1142,6 +1142,8 @@ const struct bpf_func_proto bpf_snprintf_proto = {
- 
- static void *map_key_from_value(struct bpf_map *map, void *value, u32 *arr_idx)
- {
-+	if (map->map_type == BPF_MAP_TYPE_ARENA)
-+		return NULL;
- 	if (map->map_type == BPF_MAP_TYPE_ARRAY) {
- 		struct bpf_array *array = container_of(map, struct bpf_array, map);
- 
-@@ -1154,9 +1156,21 @@ static void *map_key_from_value(struct bpf_map *map, void *value, u32 *arr_idx)
- /* Is the element that holds this value still in the map? */
- static bool bpf_map_value_is_linked(struct bpf_map *map, void *value)
- {
-+	void *key;
- 	u32 idx;
--	void *key = map_key_from_value(map, value, &idx);
- 
-+	/*
-+	 * An object in a typed arena has no key. It is in the map while its chunk
-+	 * is allocated. A timer or workqueue set up in scratch memory can be
-+	 * reached through any address that maps the same scratch page, but its
-+	 * value is the object it was set up at. The scratch page stays mapped in
-+	 * the chunk of that object until the region is destroyed, so the chunk is
-+	 * never allocated and no callback is set.
-+	 */
-+	if (map->map_type == BPF_MAP_TYPE_ARENA)
-+		return bpf_typed_arena_allocated(map, value);
-+
-+	key = map_key_from_value(map, value, &idx);
- 	/* It's not a use of the element. Don't set the ref bit of LRU node. */
- 	if (map->ops->map_lookup_elem_sys_only)
- 		return map->ops->map_lookup_elem_sys_only(map, key) == value;
-@@ -1422,15 +1436,20 @@ static int __bpf_async_init(struct bpf_async_kern *async, struct bpf_map *map, u
- 
- 		atomic_set(&t->cancelling, 0);
- 		hrtimer_setup(&t->timer, bpf_timer_cb, clockid, HRTIMER_MODE_REL_SOFT);
--		cb->value = (void *)async - map->record->timer_off;
- 		break;
- 	case BPF_ASYNC_TYPE_WQ:
- 		w = (struct bpf_work *)cb;
- 
- 		INIT_WORK(&w->work, bpf_wq_work);
--		cb->value = (void *)async - map->record->wq_off;
- 		break;
- 	}
-+	/* An arena map has no btf_record for typed arena objects: take the start of the slot. */
-+	if (map->map_type == BPF_MAP_TYPE_ARENA)
-+		cb->value = bpf_typed_arena_obj(map, async);
-+	else if (type == BPF_ASYNC_TYPE_TIMER)
-+		cb->value = (void *)async - map->record->timer_off;
-+	else
-+		cb->value = (void *)async - map->record->wq_off;
- 	cb->map = map;
- 	cb->prog = NULL;
- 	cb->flags = flags;
-@@ -4877,7 +4896,7 @@ static struct bpf_task_work_ctx *bpf_task_work_fetch_ctx(struct bpf_task_work *t
- }
- 
- static struct bpf_task_work_ctx *bpf_task_work_acquire_ctx(struct bpf_task_work *tw,
--							   struct bpf_map *map)
-+							   struct bpf_map *map, void *value)
- {
- 	struct bpf_task_work_ctx *ctx;
- 
-@@ -4924,7 +4943,7 @@ static struct bpf_task_work_ctx *bpf_task_work_acquire_ctx(struct bpf_task_work
- 	 * the lookup doesn't find the element or bpf_task_work_cancel_and_free() finds the ctx.
- 	 * An idle ctx stays in the element until the element is reused or freed.
- 	 */
--	if (!bpf_map_value_is_linked(map, (void *)tw - map->record->task_work_off)) {
-+	if (!bpf_map_value_is_linked(map, value)) {
- 		(void)cmpxchg(&ctx->state, BPF_TW_PENDING, BPF_TW_STANDBY);
- 		bpf_task_work_ctx_put(ctx);
- 		return ERR_PTR(-ENOENT);
-@@ -4956,6 +4975,7 @@ static int bpf_task_work_schedule(struct task_struct *task, struct bpf_task_work
- {
- 	struct bpf_prog *prog;
- 	struct bpf_task_work_ctx *ctx;
-+	void *value;
- 	int err;
- 
- 	BTF_TYPE_EMIT(struct bpf_task_work);
-@@ -4963,6 +4983,11 @@ static int bpf_task_work_schedule(struct task_struct *task, struct bpf_task_work
- 	if (task->flags & PF_KTHREAD)
- 		return -EPERM;
- 
-+	if (map->map_type == BPF_MAP_TYPE_ARENA)
-+		value = bpf_typed_arena_obj(map, tw);
-+	else
-+		value = (void *)tw - map->record->task_work_off;
-+
- 	prog = bpf_prog_inc_not_zero(aux->prog);
- 	if (IS_ERR(prog))
- 		return -EBADF;
-@@ -4972,7 +4997,7 @@ static int bpf_task_work_schedule(struct task_struct *task, struct bpf_task_work
- 		goto release_prog;
- 	}
- 
--	ctx = bpf_task_work_acquire_ctx(tw, map);
-+	ctx = bpf_task_work_acquire_ctx(tw, map, value);
- 	if (IS_ERR(ctx)) {
- 		err = PTR_ERR(ctx);
- 		goto release_all;
-@@ -4983,7 +5008,7 @@ static int bpf_task_work_schedule(struct task_struct *task, struct bpf_task_work
- 	ctx->prog = prog;
- 	ctx->mode = mode;
- 	ctx->map = map;
--	ctx->map_val = (void *)tw - map->record->task_work_off;
-+	ctx->map_val = value;
- 	init_task_work(&ctx->work, bpf_task_work_callback);
- 
- 	irq_work_queue(&ctx->irq_work);
-@@ -5000,8 +5025,8 @@ static int bpf_task_work_schedule(struct task_struct *task, struct bpf_task_work
-  * bpf_task_work_schedule_signal - Schedule BPF callback using task_work_add with TWA_SIGNAL
-  * mode
-  * @task: Task struct for which callback should be scheduled
-- * @tw: Pointer to struct bpf_task_work in BPF map value for internal bookkeeping
-- * @map__const_map: bpf_map that embeds struct bpf_task_work in the values
-+ * @tw: Pointer to struct bpf_task_work in a map value or typed arena object
-+ * @map__const_map: Map owning the task work field
-  * @callback: pointer to BPF subprogram to call
-  * @aux: pointer to bpf_prog_aux of the caller BPF program, implicitly set by the verifier
-  *
-@@ -5020,8 +5045,8 @@ __bpf_kfunc int bpf_task_work_schedule_signal(struct task_struct *task, struct b
-  * bpf_task_work_schedule_resume - Schedule BPF callback using task_work_add with TWA_RESUME
-  * mode
-  * @task: Task struct for which callback should be scheduled
-- * @tw: Pointer to struct bpf_task_work in BPF map value for internal bookkeeping
-- * @map__const_map: bpf_map that embeds struct bpf_task_work in the values
-+ * @tw: Pointer to struct bpf_task_work in a map value or typed arena object
-+ * @map__const_map: Map owning the task work field
-  * @callback: pointer to BPF subprogram to call
-  * @aux: pointer to bpf_prog_aux of the caller BPF program, implicitly set by the verifier
-  *
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 6dfade81d2d0..1e4c7f9541d1 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -9100,16 +9100,24 @@ static int process_spin_lock(struct bpf_verifier_env *env, struct bpf_reg_state
- 	return 0;
- }
- 
--/* Check if @regno is a pointer to a specific field in a map value */
 +/*
-+ * Check that @reg points to the field of type @field_type in a map value or in
-+ * a typed arena object, and record the map that holds it. For a typed arena
-+ * object, the record is that of its typed arena and the map is the program's
-+ * arena.
++ * Load a program in SEC("typed_arena") as a sleepable syscall program, as
++ * SEC("syscall") is. libbpf passes the arena map with each program of an
++ * object that has one. Pass no maps with a program in
++ * SEC("typed_arena/no_map"), so that it has no arena.
 + */
- static int check_map_field_pointer(struct bpf_verifier_env *env, struct bpf_reg_state *reg, argno_t argno,
- 				   enum btf_field_type field_type,
- 				   struct bpf_map_desc *map_desc)
- {
- 	bool is_const = tnum_is_const(reg->var_off);
--	struct bpf_map *map = reg->map_ptr;
-+	bool typed = type_is_typed_arena_obj(reg->type);
-+	const struct btf_record *rec;
- 	u64 val = reg->var_off.value;
- 	const char *struct_name = btf_field_type_name(field_type);
-+	struct bpf_map *map;
- 	int field_off = -1;
-+	u32 uid;
- 
- 	if (!is_const) {
- 		verbose(env,
-@@ -9117,27 +9125,40 @@ static int check_map_field_pointer(struct bpf_verifier_env *env, struct bpf_reg_
- 			reg_arg_name(env, argno), struct_name);
- 		return -EINVAL;
- 	}
--	if (!map->btf) {
--		verbose(env, "map '%s' has to have BTF in order to use %s\n", map->name,
--			struct_name);
--		return -EINVAL;
-+	if (typed) {
-+		map = bpf_prog_arena(env->prog);
-+		rec = reg_btf_record(env, reg);
-+		uid = 0;
-+	} else {
-+		map = reg->map_ptr;
-+		if (!map->btf) {
-+			verbose(env, "map '%s' has to have BTF in order to use %s\n", map->name,
-+				struct_name);
-+			return -EINVAL;
-+		}
-+		rec = map->record;
-+		uid = reg->map_uid;
- 	}
--	if (!btf_record_has_field(map->record, field_type)) {
--		verbose(env, "map '%s' has no valid %s\n", map->name, struct_name);
-+	if (!btf_record_has_field(rec, field_type)) {
-+		if (typed)
-+			verbose(env, "struct %s has no valid %s\n",
-+				btf_type_name(reg->btf, reg->btf_id), struct_name);
-+		else
-+			verbose(env, "map '%s' has no valid %s\n", map->name, struct_name);
- 		return -EINVAL;
- 	}
- 	switch (field_type) {
- 	case BPF_TIMER:
--		field_off = map->record->timer_off;
-+		field_off = rec->timer_off;
- 		break;
- 	case BPF_TASK_WORK:
--		field_off = map->record->task_work_off;
-+		field_off = rec->task_work_off;
- 		break;
- 	case BPF_RCU_HEAD:
--		field_off = map->record->rcu_head_off;
-+		field_off = rec->rcu_head_off;
- 		break;
- 	case BPF_WORKQUEUE:
--		field_off = map->record->wq_off;
-+		field_off = rec->wq_off;
- 		break;
- 	default:
- 		verifier_bug(env, "unsupported BTF field type: %s\n", struct_name);
-@@ -9152,7 +9173,7 @@ static int check_map_field_pointer(struct bpf_verifier_env *env, struct bpf_reg_
- 		verifier_bug(env, "Two map pointers in a %s helper", struct_name);
- 		return -EFAULT;
- 	}
--	map_desc->uid = reg->map_uid;
-+	map_desc->uid = uid;
- 	map_desc->ptr = map;
- 	return 0;
- }
-@@ -9815,6 +9836,12 @@ static const struct bpf_reg_types func_ptr_types = { .types = { PTR_TO_FUNC } };
- static const struct bpf_reg_types stack_ptr_types = { .types = { PTR_TO_STACK } };
- static const struct bpf_reg_types const_str_ptr_types = { .types = { PTR_TO_MAP_VALUE } };
- static const struct bpf_reg_types map_value_types = { .types = { PTR_TO_MAP_VALUE } };
-+static const struct bpf_reg_types async_field_types = {
-+	.types = {
-+		PTR_TO_MAP_VALUE,
-+		PTR_TO_BTF_ID | MEM_TYPED_ARENA,
++static int prepare_typed_arena(struct bpf_program *prog, struct bpf_prog_load_opts *opts,
++			       long cookie)
++{
++	opts->prog_flags |= BPF_F_SLEEPABLE;
++	if (!strcmp(bpf_program__section_name(prog), "typed_arena/no_map"))
++		opts->fd_array_cnt = 0;
++	return set_cast_type_ids(prog, opts->prog_btf_fd);
++}
++
++bool typed_arena_setup(void)
++{
++	LIBBPF_OPTS(libbpf_prog_handler_opts, opts,
++		.prog_prepare_load_fn = prepare_typed_arena,
++	);
++	static int handler_id;
++	struct bpf_program *prog;
++	struct typed_arena *skel;
++	int err;
++
++	if (sizeof(void *) != 8 || !is_jit_enabled()) {
++		test__skip();
++		return false;
 +	}
++	if (!handler_id) {
++		err = libbpf_register_prog_handler("typed_arena+", BPF_PROG_TYPE_SYSCALL, 0, &opts);
++		if (!ASSERT_GT(err, 0, "register_prog_handler"))
++			return false;
++		handler_id = err;
++	}
++
++	/* Kernels without typed arenas fail the load with -EOPNOTSUPP. */
++	skel = typed_arena__open();
++	if (!ASSERT_OK_PTR(skel, "probe_open"))
++		return false;
++	bpf_object__for_each_program(prog, skel->obj)
++		bpf_program__set_autoload(prog, prog == skel->progs.probe);
++	err = typed_arena__load(skel);
++	typed_arena__destroy(skel);
++	if (err == -EOPNOTSUPP) {
++		test__skip();
++		return false;
++	}
++	return ASSERT_OK(err, "probe_load");
++}
++
++/* The memory that the map uses, the "memlock:" line of its fdinfo */
++static long map_memlock(int map_fd)
++{
++	char path[64], line[128];
++	long memlock = -1;
++	FILE *f;
++
++	snprintf(path, sizeof(path), "/proc/self/fdinfo/%d", map_fd);
++	f = fopen(path, "r");
++	if (!ASSERT_OK_PTR(f, "open_fdinfo"))
++		return -1;
++	while (fgets(line, sizeof(line), f)) {
++		if (sscanf(line, "memlock:\t%ld", &memlock) == 1)
++			break;
++	}
++	fclose(f);
++	ASSERT_NEQ(memlock, -1, "parse_memlock");
++	return memlock;
++}
++
++/*
++ * A load that fails after its cast registered a typed arena leaves nothing
++ * behind. The first load that succeeds keeps the typed arena in the map, and
++ * later loads of the same BTF use it again.
++ */
++static void test_registration(void)
++{
++	long base, registered = 0;
++	struct typed_arena *skel;
++	char log[4096] = {};
++	int fd, err, i;
++
++	skel = typed_arena__open();
++	if (!ASSERT_OK_PTR(skel, "open"))
++		return;
++	/* Load the programs one by one, with the same map and BTF. */
++	err = bpf_program__set_load_strategy(skel->progs.probe, BPF_PROG_LOAD_STRATEGY_MANUAL);
++	if (!ASSERT_OK(err, "manual") || !ASSERT_OK(bpf_object__prepare(skel->obj), "prepare"))
++		goto out;
++	fd = bpf_map__fd(skel->maps.arena);
++	base = map_memlock(fd);
++
++	bpf_program__set_log_buf(skel->progs.cast_then_fail, log, sizeof(log));
++	if (!ASSERT_ERR(bpf_program__load(skel->progs.cast_then_fail), "cast_then_fail") ||
++	    !ASSERT_HAS_SUBSTR(log, "direct access to kptr is disallowed", "reason"))
++		goto out;
++	ASSERT_EQ(map_memlock(fd), base, "failed_load_left_nothing");
++
++	for (i = 0; i < 3; i++) {
++		if (!ASSERT_OK(bpf_program__load(skel->progs.probe), "load"))
++			goto out;
++		if (!i) {
++			registered = map_memlock(fd);
++			ASSERT_GT(registered, base, "registered");
++		}
++		bpf_program__unload(skel->progs.probe);
++		ASSERT_EQ(map_memlock(fd), registered, "kept_after_unload");
++	}
++out:
++	typed_arena__destroy(skel);
++}
++
++void serial_test_typed_arena(void)
++{
++	if (!typed_arena_setup())
++		return;
++	if (test__start_subtest("registration"))
++		test_registration();
++}
+diff --git a/tools/testing/selftests/bpf/prog_tests/verifier.c b/tools/testing/selftests/bpf/prog_tests/verifier.c
+index 2a96a3fb6e62..a31670fb3b4e 100644
+--- a/tools/testing/selftests/bpf/prog_tests/verifier.c
++++ b/tools/testing/selftests/bpf/prog_tests/verifier.c
+@@ -152,6 +152,8 @@
+ #include "verifier_tailcall.skel.h"
+ #include "verifier_tailcall_jit.skel.h"
+ #include "verifier_trip_count.skel.h"
++#include "typed_arena.h"
++#include "verifier_typed_arena.skel.h"
+ #include "verifier_typedef.skel.h"
+ #include "verifier_uninit.skel.h"
+ #include "verifier_unpriv.skel.h"
+@@ -413,6 +415,12 @@ void test_verifier_subreg(void)               { RUN(verifier_subreg); }
+ void test_verifier_tailcall(void)             { RUN(verifier_tailcall); }
+ void test_verifier_tailcall_jit(void)         { RUN(verifier_tailcall_jit); }
+ void test_verifier_trip_count(void)           { RUN(verifier_trip_count); }
++void serial_test_verifier_typed_arena(void)
++{
++	if (typed_arena_setup())
++		RUN(verifier_typed_arena);
++}
++
+ void test_verifier_typedef(void)              { RUN(verifier_typedef); }
+ void test_verifier_uninit(void)               { RUN(verifier_uninit); }
+ void test_verifier_unpriv(void)               { RUN(verifier_unpriv); }
+diff --git a/tools/testing/selftests/bpf/progs/typed_arena.c b/tools/testing/selftests/bpf/progs/typed_arena.c
+new file mode 100644
+index 000000000000..57ae9cf71df7
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/typed_arena.c
+@@ -0,0 +1,52 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
++#include <vmlinux.h>
++#include <bpf/bpf_helpers.h>
++#include "bpf_experimental.h"
++#include "bpf_arena_common.h"
++#include "../test_kmods/bpf_testmod_kfunc.h"
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARENA);
++	__uint(map_flags, BPF_F_MMAPABLE);
++	__uint(max_entries, 8);
++#ifdef __TARGET_ARCH_arm64
++	__ulong(map_extra, 0x1ull << 32);
++#else
++	__ulong(map_extra, 0x1ull << 44);
++#endif
++} arena SEC(".maps");
++
++/* 32 bytes, in 32-byte slots. The timer is there for a helper to touch. */
++struct obj {
++	struct prog_test_ref_kfunc __kptr *ref;
++	__u64 value;
++	struct bpf_timer timer;
 +};
- static const struct bpf_reg_types arena_types = {
- 	.types = {
- 		PTR_TO_ARENA,
-@@ -9879,7 +9906,7 @@ static const struct bpf_reg_types *compatible_reg_types[__BPF_ARG_TYPE_MAX] = {
- 	[ARG_PTR_TO_FUNC]		= &func_ptr_types,
- 	[ARG_PTR_TO_STACK]		= &stack_ptr_types,
- 	[ARG_PTR_TO_CONST_STR]		= &const_str_ptr_types,
--	[ARG_PTR_TO_TIMER]		= &map_value_types,
-+	[ARG_PTR_TO_TIMER]		= &async_field_types,
- 	[ARG_KPTR_XCHG_DEST]		= &kptr_xchg_dest_types,
- 	[ARG_PTR_TO_DYNPTR]		= &dynptr_types,
- 	[ARG_CONST_SCALAR]		= &scalar_types,
-@@ -9892,8 +9919,8 @@ static const struct bpf_reg_types *compatible_reg_types[__BPF_ARG_TYPE_MAX] = {
- 	[ARG_PTR_TO_RB_ROOT]		= &map_value_or_alloc_obj_types,
- 	[ARG_PTR_TO_RB_NODE]		= &alloc_obj_types,
- 	[ARG_PTR_TO_RES_SPIN_LOCK]	= &map_value_or_alloc_obj_types,
--	[ARG_PTR_TO_WORKQUEUE]		= &map_value_types,
--	[ARG_PTR_TO_TASK_WORK]		= &map_value_types,
-+	[ARG_PTR_TO_WORKQUEUE]		= &async_field_types,
-+	[ARG_PTR_TO_TASK_WORK]		= &async_field_types,
- 	[ARG_PTR_TO_RCU_HEAD]		= &map_value_types,
- 	[ARG_PTR_TO_IRQ_FLAG]		= &stack_ptr_types,
- 	[ARG_PTR_TO_ARENA]		= &arena_types,
-@@ -10364,6 +10391,11 @@ static int process_map_ptr_arg(struct bpf_verifier_env *env, struct bpf_reg_stat
- 		struct btf_record *rec = meta->map.ptr->record;
- 		const char *obj_name = "workqueue";
- 
-+		if (meta->map.ptr->map_type == BPF_MAP_TYPE_ARENA) {
-+			verbose(env, "%s doesn't match map pointer: a field in a typed arena object needs the program's arena\n",
-+				reg_arg_name(env, argno));
-+			return -EINVAL;
-+		}
- 		if (rec->timer_off >= 0)
- 			obj_name = "timer";
- 		else if (rec->task_work_off >= 0)
-@@ -13176,18 +13208,29 @@ static int set_loop_callback_state(struct bpf_verifier_env *env,
- }
- 
- /*
-- * An async callback gets (map, key, value): those of the map value that holds
-- * the timer, workqueue or task work.
-+ * An async callback gets (map, key, value). For a field in a typed arena
-+ * object, map is the program's arena, key is 0 and value is the object.
-  */
- static void set_async_callback_regs(struct bpf_verifier_env *env, struct bpf_func_state *callee,
- 				    const struct bpf_reg_state *field)
- {
- 	struct bpf_reg_state *regs = callee->regs;
- 
--	mark_map_callback_reg(&regs[BPF_REG_1], field, CONST_PTR_TO_MAP);
--	mark_map_callback_reg(&regs[BPF_REG_2], field, PTR_TO_MAP_KEY);
--	mark_map_callback_reg(&regs[BPF_REG_3], field, PTR_TO_MAP_VALUE);
--	regs[BPF_REG_3].id = bpf_new_id(env);
-+	if (type_is_typed_arena_obj(field->type)) {
-+		__mark_reg_known_zero(&regs[BPF_REG_1]);
-+		regs[BPF_REG_1].type = CONST_PTR_TO_MAP;
-+		regs[BPF_REG_1].map_ptr = bpf_prog_arena(env->prog);
-+		__mark_reg_const_zero(&regs[BPF_REG_2]);
-+		__mark_reg_known_zero(&regs[BPF_REG_3]);
-+		regs[BPF_REG_3].type = PTR_TO_BTF_ID | MEM_TYPED_ARENA;
-+		regs[BPF_REG_3].btf = field->btf;
-+		regs[BPF_REG_3].btf_id = field->btf_id;
-+	} else {
-+		mark_map_callback_reg(&regs[BPF_REG_1], field, CONST_PTR_TO_MAP);
-+		mark_map_callback_reg(&regs[BPF_REG_2], field, PTR_TO_MAP_KEY);
-+		mark_map_callback_reg(&regs[BPF_REG_3], field, PTR_TO_MAP_VALUE);
-+		regs[BPF_REG_3].id = bpf_new_id(env);
-+	}
- 	callee->in_async_callback_fn = true;
- }
- 
-@@ -19352,11 +19395,17 @@ static int check_typed_arena_fields(struct bpf_verifier_env *env, const char *tn
- 				tname, field->offset);
- 			return -EINVAL;
- 		}
--		if (!(field->type & BPF_KPTR)) {
-+		if (!(field->type & (BPF_KPTR | BPF_TIMER | BPF_WORKQUEUE | BPF_TASK_WORK))) {
- 			verbose(env, "%s in struct %s is not supported in a typed arena\n",
- 				btf_field_type_name(field->type), tname);
- 			return -EOPNOTSUPP;
- 		}
-+		/* The kernel frees a field through the direct mapping of its page. */
-+		if (offset_in_page(field->offset) + field->size > PAGE_SIZE) {
-+			verbose(env, "%s in struct %s crosses a page boundary\n",
-+				btf_field_type_name(field->type), tname);
-+			return -EINVAL;
-+		}
- 	}
- 	return 0;
- }
++
++/*
++ * The address of an object, set by user space between runs. The programs
++ * cast it, so any value names an object.
++ */
++void *addr;
++
++/* The cast registers a typed arena, so this loads only where the kernel has them. */
++SEC("typed_arena")
++int probe(void *ctx)
++{
++	struct obj *o = bpf_arena_type_cast(addr, struct obj);
++
++	barrier_var(o);
++	return 0;
++}
++
++/* The cast registers a typed arena, then the load fails. */
++SEC("!typed_arena")
++int cast_then_fail(void *ctx)
++{
++	struct obj *o = bpf_arena_type_cast(addr, struct obj);
++
++	return o->ref != NULL;
++}
++
++char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/bpf/progs/verifier_typed_arena.c b/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
+new file mode 100644
+index 000000000000..4244fbbba510
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
+@@ -0,0 +1,306 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
++
++#include <vmlinux.h>
++#include <errno.h>
++#include <bpf/bpf_helpers.h>
++#include "bpf_misc.h"
++#include "bpf_experimental.h"
++#include "bpf_arena_common.h"
++
++/*
++ * Programs in SEC("typed_arena") are syscall programs, loaded with the handler
++ * of typed_arena_setup() in prog_tests/typed_arena.c. A program in
++ * SEC("typed_arena/no_map") is loaded without the arena.
++ */
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARENA);
++	__uint(map_flags, BPF_F_MMAPABLE);
++	__uint(max_entries, 1);
++#ifdef __TARGET_ARCH_arm64
++	__ulong(map_extra, 1ull << 32);
++#else
++	__ulong(map_extra, 1ull << 44);
++#endif
++} arena SEC(".maps");
++
++/* 16 bytes, in 16-byte slots */
++struct typed_obj {
++	struct task_struct __kptr *task;
++	__u64 value;
++};
++
++/* 24 bytes, in 32-byte slots */
++struct other_obj {
++	struct task_struct __kptr *task;
++	__u64 a;
++	__u64 b;
++};
++
++/* No special fields, so no typed arena */
++struct plain_obj {
++	__u64 value;
++};
++
++/* Unknown to the verifier. The tests that run leave it 0. */
++void *addr;
++
++#define TYPE_ID(T) bpf_core_type_id_local(T)
++
++/* The first object of a newly allocated chunk of T, or NULL */
++#define alloc_obj(T) \
++	((T *)bpf_typed_arena_alloc_pages(&arena, TYPE_ID(T), NULL, 1, NUMA_NO_NODE))
++
++SEC("typed_arena")
++__description("a cast keeps the slot index of a 32-byte slot and adds the base of the region")
++__success __log_level(2)
++__msg("R{{[0-9]}}=typed_arena_ptr_other_obj(")
++__xlated("w1 &= -32")
++__xlated("r13 = 0x{{[0-9a-f]+}}")
++__xlated("r1 += r13")
++int cast_lowers_to_mask_and_base(void *ctx)
++{
++	struct other_obj *obj = bpf_arena_type_cast(addr, struct other_obj);
++
++	return obj->b;
++}
++
++/*
++ * The second cast gets the start of an object of the same struct, so it is
++ * removed. The builtin casts in place and leaves nothing; with the asm of
++ * bpf_experimental.h the move into r1 is followed by the move out of r1.
++ */
++SEC("typed_arena")
++__description("a cast of a pointer to the start of an object of the same struct emits nothing")
++__success
++__xlated("w1 &= -16")
++__xlated("r13 = 0x{{[0-9a-f]+}}")
++__xlated("r1 += r13")
++#ifdef __BPF_FEATURE_ARENA_TYPE_CAST
++__xlated("r0 = *(u64 *)(r1 +8)")
++#else
++__xlated("...")
++__xlated("r1 = r{{[0-9]}}")
++__xlated("r{{[0-9]}} = r1")
++#endif
++int cast_again_emits_nothing(void *ctx)
++{
++	struct typed_obj *obj;
++
++	obj = bpf_arena_type_cast(addr, struct typed_obj);
++	obj = bpf_arena_type_cast(obj, struct typed_obj);
++	return obj->value;
++}
++
++SEC("typed_arena")
++__description("a cast keeps bit 31 and ignores the high 32 bits")
++__success __retval(0)
++int cast_uses_low_32_bits(void *ctx)
++{
++	struct typed_obj *first, *upper, *same;
++
++	first = bpf_arena_type_cast(0, struct typed_obj);
++	upper = bpf_arena_type_cast(0x80000000ULL, struct typed_obj);
++	same = bpf_arena_type_cast(0xffffffff80000000ULL, struct typed_obj);
++	return upper == first || upper != same;
++}
++
++SEC("typed_arena")
++__description("a raw arena pointer casts to the object that its low 32 bits select")
++__success __retval(0)
++int cast_arena_pointer(void *ctx)
++{
++	struct typed_obj *from_ptr, *from_scalar;
++	void __arena *page;
++
++	page = bpf_arena_alloc_pages(&arena, NULL, 1, NUMA_NO_NODE, 0);
++	if (!page)
++		return 1;
++	from_ptr = bpf_arena_type_cast((void *)page, struct typed_obj);
++	from_scalar = bpf_arena_type_cast((__u32)(unsigned long)page, struct typed_obj);
++	return from_ptr != from_scalar;
++}
++
++SEC("typed_arena")
++__description("a pointer into an object casts back to the start of the object")
++__success __retval(0)
++int cast_interior_pointer(void *ctx)
++{
++	struct typed_obj *obj, *again;
++	void *p;
++
++	obj = bpf_arena_type_cast(addr, struct typed_obj);
++	p = (void *)obj + 8;
++	barrier_var(p);
++	again = bpf_arena_type_cast(p, struct typed_obj);
++	return obj != again;
++}
++
++SEC("typed_arena")
++__description("a typed arena pointer casts to an object of another struct")
++__success
++int cast_to_other_struct(void *ctx)
++{
++	struct typed_obj *obj = bpf_arena_type_cast(addr, struct typed_obj);
++	struct other_obj *other = bpf_arena_type_cast(obj, struct other_obj);
++
++	/* Past the end of struct typed_obj */
++	return other->b;
++}
++
++/* NULL is not special: test a pointer before the cast if it can be NULL. */
++SEC("typed_arena")
++__description("a cast of a pointer that may be NULL gives a pointer that is not NULL")
++__success __retval(0)
++int cast_maybe_null(void *ctx)
++{
++	struct typed_obj *obj;
++
++	obj = alloc_obj(struct typed_obj);
++	obj = bpf_arena_type_cast(obj, struct typed_obj);
++	obj->value = 0;
++	return obj->value;
++}
++
++SEC("typed_arena")
++__description("a cast does not take an object allocated by bpf_obj_new()")
++__failure __msg("arena_type_cast takes a scalar or a pointer into arena, R{{[0-9]}} is ptr_")
++int cast_rejects_allocated_object(void *ctx)
++{
++	struct typed_obj *obj;
++
++	obj = bpf_obj_new(struct typed_obj);
++	if (!obj)
++		return 1;
++	obj = bpf_arena_type_cast(obj, struct typed_obj);
++	bpf_obj_drop(obj);
++	return 0;
++}
++
++SEC("typed_arena")
++__description("a cast does not take a stack pointer, even to a struct without special fields")
++__failure __msg("arena_type_cast takes a scalar or a pointer into arena, R{{[0-9]}} is fp")
++int cast_rejects_stack(void *ctx)
++{
++	struct plain_obj local = {};
++	struct plain_obj *obj = &local;
++
++	obj = bpf_arena_type_cast(obj, struct plain_obj);
++	return obj->value;
++}
++
++SEC("typed_arena")
++__description("a cast to a type without special fields copies a raw arena pointer")
++__success __retval(0) __log_level(2)
++__not_msg("typed arena for struct")
++int cast_plain_copies_arena_pointer(void *ctx)
++{
++	struct plain_obj __arena *page;
++	struct plain_obj *obj;
++	__u64 *word;
++
++	page = bpf_arena_alloc_pages(&arena, NULL, 1, NUMA_NO_NODE, 0);
++	if (!page)
++		return 1;
++	page->value = 7;
++	obj = bpf_arena_type_cast((void *)page, struct plain_obj);
++	word = bpf_arena_type_cast((void *)page, __u64);
++	return obj->value != 7 || *word != 7;
++}
++
++/* A pointer to a struct with special fields is not a special field. */
++struct head_obj {
++	struct typed_obj *first;
++};
++
++SEC("typed_arena")
++__description("a cast of a scalar to a struct that only points to typed objects leaves a scalar")
++__failure __msg("invalid mem access 'scalar'")
++int cast_plain_leaves_scalar(void *ctx)
++{
++	struct head_obj *head = bpf_arena_type_cast(addr, struct head_obj);
++
++	return head->first != NULL;
++}
++
++SEC("typed_arena/no_map")
++__description("a cast to a struct with special fields needs the program's arena")
++__failure __msg("struct typed_obj has special fields but the program has no arena")
++int cast_needs_arena(void *ctx)
++{
++	struct typed_obj *obj = bpf_arena_type_cast(addr, struct typed_obj);
++
++	return obj->value;
++}
++
++SEC("typed_arena")
++__description("a cast needs a positive type ID")
++__failure __msg("arena_type_cast requires a positive type ID")
++int cast_zero_type_id(void *ctx)
++{
++	asm volatile("r1 = 0; .byte 0xbf, 0x11; .short %[off]; .long 0;"
++		     :: [off] "i"(BPF_ARENA_TYPE_CAST)
++		     : "r1");
++	return 0;
++}
++
++SEC("typed_arena")
++__description("a cast needs a type ID of the program's BTF")
++__failure __msg("type ID 2147483647 is not in the program's BTF")
++int cast_unknown_type_id(void *ctx)
++{
++	asm volatile("r1 = 0; .byte 0xbf, 0x11; .short %[off]; .long 0x7fffffff;"
++		     :: [off] "i"(BPF_ARENA_TYPE_CAST)
++		     : "r1");
++	return 0;
++}
++
++struct locked_obj {
++	struct bpf_spin_lock lock;
++	__u64 value;
++};
++
++SEC("typed_arena")
++__description("a struct with a special field that typed arenas do not support has no typed arena")
++__failure __msg("bpf_spin_lock in struct locked_obj is not supported in a typed arena")
++int cast_rejects_spin_lock(void *ctx)
++{
++	struct locked_obj *obj = bpf_arena_type_cast(addr, struct locked_obj);
++
++	return obj->value;
++}
++
++struct misaligned_obj {
++	__u8 pad;
++	struct typed_obj inner;
++} __attribute__((packed));
++
++SEC("typed_arena")
++__description("a kptr of an embedded struct must be aligned in the outer struct")
++__failure __msg("struct misaligned_obj has a misaligned special field at offset 1")
++int cast_misaligned_kptr(void *ctx)
++{
++	struct misaligned_obj *obj = bpf_arena_type_cast(addr, struct misaligned_obj);
++
++	barrier_var(obj);
++	return 0;
++}
++
++/* 8 bytes more than the largest struct of a typed arena */
++struct oversized_obj {
++	struct task_struct __kptr *task;
++	char pad[2 * 1024 * 1024];
++};
++
++SEC("typed_arena")
++__description("a struct larger than 2 MiB has no typed arena")
++__failure __msg("struct oversized_obj is too large for a typed arena, the limit is 2097152 bytes")
++int cast_rejects_oversized(void *ctx)
++{
++	struct oversized_obj *obj = bpf_arena_type_cast(addr, struct oversized_obj);
++
++	return obj->pad[0];
++}
++
++char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/bpf/typed_arena.h b/tools/testing/selftests/bpf/typed_arena.h
+new file mode 100644
+index 000000000000..1014391f9091
+--- /dev/null
++++ b/tools/testing/selftests/bpf/typed_arena.h
+@@ -0,0 +1,17 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef __SELFTESTS_TYPED_ARENA_H
++#define __SELFTESTS_TYPED_ARENA_H
++
++#include <stdbool.h>
++
++/*
++ * Programs that use typed arenas are in SEC("typed_arena") sections. Register
++ * the libbpf handler of these sections, which puts the type IDs of
++ * bpf_arena_type_cast() into the instructions, see bpf_experimental.h. Return
++ * whether the kernel has typed arenas, and skip the test if not. Call this
++ * before opening an object with such programs. Defined in
++ * prog_tests/typed_arena.c.
++ */
++bool typed_arena_setup(void);
++
++#endif
 -- 
 2.53.1-Meta
 
