@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551329;
-	b=S4SlO3EJbmINuZoFHP4yE79c1ifF3FRsymbOwqYqredtpzbOFZf60l3ZjzTz4wXPUGIW
-	 fYtOIRleJbeDIaUaKwPut7lpj1V+qPmqeI/Tpo0RJGV0ALEqosRCO5y3jWbi5OJ/pwYNI
-	 Svi3MDI2N/LgcR0zHyWNLDLMd4XxrqKZUcT/YsRZVuzFiA1Dq0MdVEZUDcuzlthSYjOpD
-	 c4RlMbc6JchQipjve01nAiBVwjzHS2mzgl3LTXDBgWiVW93RIC4Eri00+0AC+GGfi+tNI
-	 Szi+d39mYanoIZPUGZnB13bZXNADp0XF0OdH+GhSCI1vtYEZUyU1U8ULmBnNA3T/MjQ==
+	t=1797551367;
+	b=SgiivDTEmN7sAA1y7aVC60yDSFMGycKmaOBUfL8ikPZJtydSlyUkWe6+osg62pR0Rb56
+	 mMD0bayOP2qpT1K+jIr4iqm5FEb47nFBm3Bym4tq20eI2vLdDxXErZp9tfrpzm0l1lcIW
+	 ke0eqCYv8zXi5BP/qD3hJoB2SCCkubChRO+rhor1rlwsMiUlMUE/SLhvFeFrR6oACnO1C
+	 aVrDWoAmqzn9XfhumqJqigkCzrflccw6FjrBLNEUk6fCwTvcG/nmZ4SzT14b+kxWZrQ65
+	 CHBHxRdd5Sy/q7U3RbQkyTJT6kJ48wY/INfQPp7UsUamn9W4j2gKposlbnWDIUifrqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551367;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=e7Hp9Md01zSINigJovOqscp8coFK7sAXHcMPaMwlwWg=;
-	b=4jvuCefKsbk7I/Ww183wBXAEZD0zE+ocoB9sCIAPoDaaWk7zRMzxI7C3u/u++FS9z62P
-	 NOEWrtYAp/YN0phzi3WhhtDJ1xE+SEeUgWNWIKUTn6Z89ua3y3A4cy6TJtuNi9cfCK6Z7
-	 Er6JGEkKENkVuAXlvfN5LU1MJTLk8bWVd03OeJC9KlgbU3wfziugmA2lpV4ZxSwXe30NC
-	 LnQoXESHIyNr4MdyMX7LjtpAUyDqz5rMrdcsDDIh1XjsCr/MnxZ992VZxq2MdgYICSLv5
-	 qMevapxljXfFKAFcq4h74S0iEsZ0qUdfR5+fALVhbFOSENYnlL69cDDOaG8TPhQKf+w==
+	bh=OTsKHPS4t5WkexpUbal+bp+sNjjGOyn7yHyKa2dKQuw=;
+	b=AER0/mlpcBgCUypLPHdYTWpbNdo06I0u7hbL3IMYcuiasVClkRur42gVY08X9+PYsHoe
+	 Xa9pPhccxWcm9FJZRU8Er+13ShMB10XS2HOFqzjEpzk7IRx7vfE9JYOMQJjr7e87WGpVc
+	 YlnO5r09bLMooqc+8iThBkGIajnknErpj0v07Rlr02zqsacK3W5rHjDtIsXMfW3MHLsAV
+	 C+Yr6k/WCEI5PKVhwzdDwJuq8SUZI/wuoIli8rYabiKArFk/Tn6Y4f+8ltyxLWFpJRLMf
+	 be1UqmkCpjDzZlnaO1PlDtMGrbfPDBfv1UUrrDmc4LrjimfkFSLXxq2nP0I9wkLmnmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn71U32U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfNFhGws;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5697C606A32C
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:48:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C5E606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn71U32U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91A1E1F000D9;
-	Thu, 17 Dec 2026 23:48:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfNFhGws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9E91F000D9;
+	Thu, 17 Dec 2026 23:49:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551329;
-	bh=e7Hp9Md01zSINigJovOqscp8coFK7sAXHcMPaMwlwWg=;
+	s=k20260515; t=1797551366;
+	bh=OTsKHPS4t5WkexpUbal+bp+sNjjGOyn7yHyKa2dKQuw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mn71U32UoF3dvZamxWCv7zeK//e+L9PI4LJQmkd3sFh3/fIHJU8LHyDNgLTdSRX1D
-	 f1PCoGNxRgt12oztfGsawAH9ps8t9+8zd65dt0hHqgMccZ39j1nmVfP63KE9V2oLlV
-	 UrGdyE82brecehbP3ECKLGMG4KhRsY082oaBJPWuBcxaaErrWsUivcG9B1+6WyzBG/
-	 D5EOQOTABHXI3qNGlOXJWu6F0g83V+4J5KtTs8XyeoIEtdTJnc+ms3JVrU5I5xsUkb
-	 PnSEdSCmd01LLqoMM+ix9gVNzMx6lpFWeA5BK7ynlhJwaYCBKcAlOo9cNIxqMDwpWN
-	 yySvNN4JF+jIg==
-Message-ID: <sashiko-outbox-276408@kernel.org>
+	b=QfNFhGwsDYuScQ3kWRZMmjfLK6JA33c7zc403dxYS7Q2PUxHbf9sCAOkRI1fEBWyu
+	 WK9nU1NdnIAwOduLokzHnnMOTE/CoIsCy3nVv2D5W87aW41t5dJshJpDtA4ozRXK0x
+	 ftTHlc+g3QfVnTHjtZCH6iwiR6SNBtq7l6J0EM1Ip4L19mU9Hx+udg8rJQ2qKqPB9y
+	 LP7v9mZRbgnzIkSmIa1z7itMhORcjjUWOaUm0pTCIxXPrHtzZTPQfUeDWRS7RQXHVT
+	 I3dao/chYegPHjBjItSPCNA/ZqZLp1aSjOPW7vnuyKtIKnMBAlkJHXpZkU/vvO0ChQ
+	 uacKt3Vk0I9CA==
+Message-ID: <sashiko-outbox-276409@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 13/36] bpf, preload, oomd: generalize oomd
- xattrs to OOM_SCORE_ADJ scale
+Subject: Re: [PATCH bpf-next v6 03/36] bpf: add is_kfunc_allowed() hook to
+ struct bpf_verifier_ops
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -62,9 +62,9 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <70e826f4e892c4a9fcd3707b3f8b3e76c14a42f1.1797549893.git.bgardon@google.com>
+In-Reply-To: <237811ec7c4d4f119919a522e4485725987a93c9.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <70e826f4e892c4a9fcd3707b3f8b3e76c14a42f1.1797549893.git.bgardon@google.com>
+ <237811ec7c4d4f119919a522e4485725987a93c9.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -76,64 +76,74 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:48:47 +0000
+Date: Thu, 17 Dec 2026 23:49:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] bpf: oomd_select_victim_memcg() skips depth-capped delegated
-  cgroups
+- [Medium] bpf: landing pads bypass is_kfunc_allowed() in multi-entry
+  programs
 --
 
-commit 65941b27d20a240b48c736f5ed51e53e226b474e
+commit 0c65b370d3cbf830e9842e61ab0ef10a8033c0c4
 Author: Ben Gardon <bgardon@google.com>
 
-bpf, preload, oomd: generalize oomd xattrs to OOM_SCORE_ADJ scale
+bpf: add is_kfunc_allowed() hook to struct bpf_verifier_ops
 
-This commit maps root-owned cgroup OOM xattrs (user.oomd_omit,
-user.oomd_avoid, and a new user.oomd_priority) onto the [-1000, 1000]
-oom_score_adj scale and adds a min_priority filter to
-oomd_select_victim_memcg().
+This commit adds an is_kfunc_allowed() callback to struct bpf_verifier_ops
+so struct_ops programs can enforce a kfunc allowlist, and tags dual-mode
+sleepable kfuncs with KF_SLEEPABLE in sleepable contexts.
 
-> diff --git a/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h b/kernel=
-/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
-> index 9148f94e8e2d4..0fa14611a1e49 100644
-> --- a/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
-> +++ b/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> index 81ad79307b777..76a2328469b5d 100644
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
 
 [ ... ]
 
-> @@ -435,9 +438,10 @@ oomd_select_victim_memcg(struct mem_cgroup *base_mem=
-cg,
->  		}
+> @@ -16100,7 +16129,9 @@ int bpf_fetch_kfunc_arg_meta(struct bpf_verifier_=
+env *env,
 > =20
->  		/* Terminal candidate (oom.group or leaf within depth cap): select if =
-eligible. */
-> -		if (is_oom_group ||
-> -		    (!is_depth_cap && !best.has_child &&
-> -		     !(depth =3D=3D 0 && opts->skip_base))) {
-> +		if ((is_oom_group ||
-> +		     (!is_depth_cap && !best.has_child &&
-> +		      !(depth =3D=3D 0 && opts->skip_base))) &&
-> +		    cur_prio >=3D opts->min_priority) {
+>  	/* The analyses of the code are for all main progs. check_kfunc_call() =
+asks for each. */
+>  	if (!kfunc.flags ||
+> -	    (env->main_cnt =3D=3D 1 && !btf_kfunc_is_allowed(kfunc.btf, kfunc.i=
+d, env->prog)))
+> +	    (env->main_cnt =3D=3D 1 &&
+> +	     (!btf_kfunc_is_allowed(kfunc.btf, kfunc.id, env->prog) ||
+> +	      !ops_kfunc_is_allowed(env, kfunc.btf, kfunc.id, *kfunc.flags))))
+>  		return -EACCES;
+> =20
+>  	meta->kfunc_flags =3D *kfunc.flags;
 
-[Severity: High]
-Does requiring !is_depth_cap here let an unprivileged user exempt a
-delegated cgroup subtree from OOMd selection by nesting it to depth 31?
+[Severity: Medium]
+Can unwinding landing pads in multi-entry programs bypass
+ops_kfunc_is_allowed()?
 
-When depth reaches OOMD_MAX_DFS_DEPTH - 1, is_depth_cap becomes true and
-oomd_select_best_child() is skipped.  With memory.oom.group at its default
-of 0, this check also rejects cur as a terminal candidate, so DFS marks it
-visited and backtracks out of the subtree even when cur is a leaf.
+Multi-entry struct_ops programs share subprograms with env->main_cnt > 1
+via can_share_subprogs().  When env->main_cnt > 1, bpf_fetch_kfunc_arg_meta=
+()
+skips both btf_kfunc_is_allowed() and ops_kfunc_is_allowed(), relying on
+check_kfunc_call() and valid_for_main() to enforce per-entry allowlists.
 
-Because cgroup max_depth defaults to INT_MAX and memory.oom.group is
-delegatable, an unprivileged user can evade root-only user.oomd_priority
-enforcement and force OOMd to kill another user's cgroup or a
-lower-priority service instead.
+However, unwinding landing pads synthesize release and critical-section
+kfunc calls and check permission solely through get_release() in
+kernel/bpf/pads.c, which calls bpf_add_kfunc_call() and
+bpf_fetch_kfunc_arg_meta().
 
-Dropping !is_depth_cap here would treat a depth-capped cgroup as a
-terminal candidate, letting oomd_mem_cgroup_has_eligible_task() and
-oomd_terminate_memcg() handle it and its descendants.
+Neither bpf_add_kfunc_call() nor btf_find_release_kfunc() checks
+ops->is_kfunc_allowed(), and the settled calls are emitted after
+verification by bpf_insert_sites() -> collect_pads() -> emit_pad() without
+passing through check_kfunc_call() or valid_for_main().
+
+A multi-entry struct_ops program with an unwind or cancellation site can
+therefore emit and execute release or critical-section kfuncs rejected by
+ops->is_kfunc_allowed(), violating restrictive locking or sleepability
+invariants.
+
+Since check_pass() settles landing pads after do_check_main() has restored
+enter_main(env, 0), get_release() would need to validate synthesized kfuncs
+against all main entries that can reach the pad rather than only env->prog.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D13
+t.bgardon@google.com?part=3D3
