@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551522;
-	b=tYlc7D9hekM4S+Hesfi77GomMh0krRCPttHlx3qxvs2mNtnWGq6mfp0URFWU8v/lqDZn
-	 dyNYq5X2Bq9m4dw/iAyQdJNoGq+ZSyrDfCFVHB4mkO/ncDdHNGZBx3ckwndS+liU4F96U
-	 ueCHQ9EEq2HcKM1BSTN6/v6DloP9BXwVivWqcVKx+v+VVQZmZcwgQuFXX/7899pcNaCNR
-	 F4oT+lqpgEVOVNJk95HuVG9TBgn47840k4VAqC6VsIB+EmlnpqyrwzIEAEgWyFuaEu1+V
-	 FTomhk1I6SD2QchpOt2QnjSritzkRRixJ9KpUt7ez0cICN6lpAb+2Nl/jo4onxgIUTg==
+	t=1797551609;
+	b=O1Z7rYBKGlU+/dzjbx7vDSJPlrX022A2p4RpHgzqFjS0COM+nn/Je3XH5HETOewQYNfC
+	 Iq3JYpv0GtkWvhWAHvnHQgossGr3LsiEbQuydw07jPZhVi161LPDyBzLX9GemOMVs0BI2
+	 IN+UvCRrR54URwaM675Hx38mS3dhLx4oO6NmQuKDfLrHU1NVvTAtxlt2INJYGXcjC29f8
+	 QzF2A2cbZixpc3GPoykEU2AsW5P5dQiuo99BLH0qWS2V0EY0E2Z5MUwNQ4RxTdtsWSZOL
+	 PhZrEBod5XO0LFQr4nOFApDtURlyZAPoet/SBfotD02mWEnm4MkfNJ0flEmyTCcx04g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551609;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=g62uRgcih6C9IkbKzKwjfZ3PGWfCh8Vksb5s+YXuC14=;
-	b=VjrG1r0akisUSNC8ju31rPnNjEKwwvdAFk00rBRb3jIu5nSoPW6w6KwG34ZSXUStJKoF
-	 cZGXg418TsDeTAtKS0t6LJttqt5UAXiLHBQTMuEz78xTWVVnu1an0kYMyfNM0fX2OKfU2
-	 oohygVKrf0EnzRdgB3GBajVIt2hQcbuZGLzz4fhuM8OLmCS+oMiS0u7XXWSQyNyPniFaU
-	 ++THQkT6nH2eIQaPATwsMfmynqCVzN710gWG7xJgtrw2pZE8OwM5El0WI9rekqxCvDqH9
-	 l+ktd8bm+xK3HL4QxEplri0rowYJvkfF3sjsQiC0a8CQA4mtHN0fIZAuvSqk6G7hQ3A==
+	bh=M1CLUJCsGq7r57JRwobyRhLhX5dIC311nK5qB0PtvzE=;
+	b=D6qXEFz8rTSLG1OboknWmIPYyubJ8ENHykAW6jjgSvCxEZ1IQcGKM098ocpP5RvHaECd
+	 EldX8qCBpJKhRArKoZhJMJcHtOOCPJBAbgKQpB4Qpet2CKa093v38FZ3N9IGSeW6g7KZL
+	 B+2bi7ApbDMlUN4PFbxU030Wou3JIHBxmPIOVBfmci5h1l1IQTyRTleOKwDKy1I25n4+c
+	 HlmLYRfVS3kNAEVEcWZ5+bX+jahbh+24VfTEm3yqtREjboR4+WwAIQt5QMkaR/42g8IZ7
+	 3CHSLogK8QkgygUw8n68+tYhIaqZm30GzT9jaaA+YALJ33e0+nKPCIzbAjaWyzLnvHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bNyO/fst";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPvUzg6L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC95606A32C
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:52:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BEF2606A6A5
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:53:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNyO/fst
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 686AC1F000D9;
-	Thu, 17 Dec 2026 23:52:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPvUzg6L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5851F000DC;
+	Thu, 17 Dec 2026 23:53:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551521;
-	bh=g62uRgcih6C9IkbKzKwjfZ3PGWfCh8Vksb5s+YXuC14=;
+	s=k20260515; t=1797551609;
+	bh=M1CLUJCsGq7r57JRwobyRhLhX5dIC311nK5qB0PtvzE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bNyO/fstyAI2e2DCUv61QUn+hnsnh2JkLDhXmflQsoMtp+y/QbpDjy4P7i8FhYrrl
-	 huVUOFa2k2ux907hBbxK4frO3wrZLScAnJl4dxBUCL2o4R9kunP2wJ4DXEFI87riGk
-	 MrXCWrWNlZEpFf6XomC62Ijt37M9ix/3rua02fOEYYC5WyDLwxnC897okbzJ5xZyKG
-	 WSplwQgvoVwzW/A4aobEwbxuwqPR/oHliEXxKBY+03a1uDgfzRYJ+VSaLP5ugOog+c
-	 DfDqz+wZTBqQTgUzptTp5dHbUrza2bHlbRQ/02Hfl5Mz3+7UFfCefN0INMp7CY3W4g
-	 UrwOHlmAvJ1sg==
-Message-ID: <sashiko-outbox-276422@kernel.org>
+	b=mPvUzg6LxQSHRUL728TzpTiwP8p1zO5tYt6lClD4Spt/GHjJi+wTLQyCiOfQAAZDM
+	 OdWj++P2Py8U5LRWZqRugxtz00RTfm2NUierfdIlapd0582ZSQtQ7JdUrUfJcSyULJ
+	 K98kmlzzPcraGXyfzjHlwJZGbQyXTpmmUPfRkzkM/jXpH2ecF+eZYICRAc7XGidGLl
+	 YJZLx+AXDWEuQqCw7ydkax+FFuhSyEPANxWVNIa3+R6f6aixUH5h+WSjOr/7fTa+Uy
+	 LiufeUP7HN+Ls0fWAa4WpQKEqgLpNrxSG0ZF9uopvgBQ2oy5Y4MjELHPn37CFg1lln
+	 KbEd0aYgYZ8IA==
+Message-ID: <sashiko-outbox-276426@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 25/36] sched/psi: add a tracepoint to
- psi_avgs_work()
+Subject: Re: [PATCH bpf-next v6 05/36] mm, bpf: introduce BPF OOM struct ops
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -62,9 +61,9 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <cecd2073ae585566bf9aca3f1fabc2ab3dbbdcbf.1797549893.git.bgardon@google.com>
+In-Reply-To: <e3b366771e24d944a0945bdbe59d0a5059bed895.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <cecd2073ae585566bf9aca3f1fabc2ab3dbbdcbf.1797549893.git.bgardon@google.com>
+ <e3b366771e24d944a0945bdbe59d0a5059bed895.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -76,40 +75,80 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:52:00 +0000
+Date: Thu, 17 Dec 2026 23:53:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] sched/psi: commit message omits psi_cgroup_free() reordering in
-  cgroup.c
+- [Medium] mm, bpf: bpf_handle_oom() runs under oom_lock in allocating
+  task context
 --
 
-commit 9869c791c0e7e618161b35de37265825a4fc2f5d
+commit f8c1a037459cd6fb9929bece34691d37f0ca3618
 Author: Roman Gushchin <roman.gushchin@linux.dev>
 
-> sched/psi: add a tracepoint to psi_avgs_work()
->
-> Add a bare tracepoint to psi_avgs_work() to allow BPF programs to
-> monitor memory pressure.
->
-> Add include/trace/events/psi.h to the PSI entry in MAINTAINERS.
->
-> Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
-> Co-developed-by: Ben Gardon <bgardon@google.com>
-> Signed-off-by: Ben Gardon <bgardon@google.com>
+mm, bpf: introduce BPF OOM struct ops
 
-[Severity: Low]
-Should the commit message mention the teardown reordering in
-kernel/cgroup/cgroup.c?
+This commit introduces the bpf_oom_ops cgroup struct_ops (CGROUP_OOM_OPS)
+and invokes attached BPF OOM policies from out_of_memory() before falling
+back to the in-kernel OOM selector.
 
-css_free_rwork_fn() moves psi_cgroup_free(cgrp) before
-cgroup_put(cgroup_parent(cgrp)) so psi_avgs_work() probes cannot see a
-freed parent->psi via group->parent while the parent is freed on another
-CPU.
+> diff --git a/mm/bpf_oom.c b/mm/bpf_oom.c
+> new file mode 100644
+> index 0000000000000..947fa39aa4ef2
+> --- /dev/null
+> +++ b/mm/bpf_oom.c
+> @@ -0,0 +1,214 @@
 
-Documenting this cgroup lifetime change in the commit message would help
-reviewers and anyone bisecting or backporting the patch.
+[ ... ]
+
+> +bool bpf_handle_oom(struct oom_control *oc)
+> +{
+> +	const struct bpf_prog_array_item *item;
+> +	struct bpf_oom_ops *bpf_oom_ops;
+> +	struct cgroup *cgrp;
+> +	int ret =3D 0;
+> +
+> +	lockdep_assert_held(&oom_lock);
+> +
+> +	if (!cgroup_bpf_enabled(CGROUP_OOM_OPS))
+> +		return false;
+> +
+> +	cgrp =3D bpf_oom_cgroup(oc->memcg);
+> +
+> +	bpf_cgroup_struct_ops_lock_sleepable();
+> +	while (cgrp && !(READ_ONCE(cgrp->self.flags) & CSS_ONLINE))
+> +		cgrp =3D cgroup_parent(cgrp);
+> +	if (!cgrp)
+> +		goto out_unlock;
+> +
+> +	bpf_cgroup_struct_ops_foreach(bpf_oom_ops, item, cgrp, CGROUP_OOM_OPS) {
+> +		ret =3D bpf_ops_handle_oom(bpf_oom_ops, item->cgroup, oc);
+> +		if (ret > 0)
+> +			break;
+> +	}
+> +
+> +out_unlock:
+> +	bpf_cgroup_struct_ops_unlock_sleepable();
+> +
+> +	return ret > 0;
+> +}
+
+[Severity: Medium]
+As reported by Shakeel Butt on v4 [1], should BPF OOM handlers still run
+synchronously under oom_lock in the allocating task's context?
+
+out_of_memory() invokes bpf_handle_oom() directly in whichever task hit
+the OOM while holding the global sleeping mutex oom_lock and allowing
+sleepable callbacks.  Under heavy memory pressure and CPU contention, a
+low-priority or CPU-throttled allocating task can delay OOM handling and
+contend on oom_lock.
+
+Running BPF OOM handling from a dedicated high-priority non-blocking
+context with memory reserves, while keeping the synchronous OOM killer as
+a last resort, would avoid these scheduling and lock delays.
+
+[1] https://lore.kernel.org/r/axXpDb8UmPWEXZAm@linux.dev
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D25
+t.bgardon@google.com?part=3D5
