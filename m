@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531991;
-	b=Yew66adjMHHjgqjJVCq+KWjdyiXm97DqFT7E1/FiQ0WqGWZrOTVzWwgQ1TuimQxgjNIk
-	 /IRvbesIcWxyFH2YrRCq+7T8h7KdaiSP+WOiwQyfbmvcqCNt70J11fxEL6vt45UgDJr8b
-	 HINLHhwHq1v+aoTCVdWlttGrviTCBps05QiGneAZVviU3cNKnIHLepuk8tgF7IWyCyi4t
-	 lI2tpRZTsyjdS5cHtznHKS6zUoiXC3Nvo44xr743n4YoCSkjzQL5Bz2otHdyQ8VTpT/+W
-	 oRWvgc+nAdPEGJOLJr1dEc0plzs7WWrAZb/fK0PT+vLDwK6F/cWuBDpGjc186Ctlgkg==
+	t=1797531993;
+	b=Z5BKC90OcRklk21P+ny9A6mVWeL0X7w1MacUfD4vaTSWWoT49crgLCweRVU1yxnH0BBs
+	 Z9wVDAGARIqkSCEuY5sWKUlBGzilYSP7E9qo9hrjx1la42h3nFXZdGbPux8QiK2ZVZeI1
+	 6fIbSj2UoyodEJv58jOb3YAXdMVe2duipLJ/q5qzjlx0IHRrqPzfxbZNWY34SBwXWb+aV
+	 O2r6MseG5u5DvVaY028imxgcrxzQ4JTuuFJO7iprYNqmrvJWty1g3rKEcIEXjlBBFD8GZ
+	 uqM1teh07Np/7laUiYD5iANXPnDEoCYbCCYbcqeleMeguV13Qyv4Kc6QIYfnJxTjkPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531993;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ZAHsSteCRfO+7aHNIfJb6r+aBa1+Ja/MamxsYhADz+s=;
-	b=Yz0LSaT0rUZhqZiZkXrW5J8/fOJP1yTyHz5vhw3SKRCmULwfU+xsb3fedF7ofIa+RkuQ
-	 MD3lg5Fa3tBC3ttsmib0w9MawaLorTFcXFtVMpB1BomVFEfg+FQzGjkzdIkVhvyJwq5xV
-	 nOLknMknGP2IEPMVyyA7XIkr0mj+44gVBqKLCdilXp20Y4JifPcOBQN+E7KfhGT1QWHI3
-	 XvRKX5L8BdaLplf0dDhyiFGmMdNugT6gwP+Pb2JMIInr/fADGRL48J8L6FUmk6QRjO58Z
-	 TEZ0IC2e2QMqk/wHY0JSxxecmTlCyveYDw1fq+HqmkssDi+RJ/AMdSdV6c2MeWcW02g==
+	bh=cJDDhLCamM9aKrMQ+fbfIBx8TiCfewyWfXK47yevv9I=;
+	b=OnUcXSd+PMCxkooaNqzTadsw9L9IQPGzK0si4+qu0iDxdnQL9qm6ADf2GNnfaG3Pw/Y8
+	 ZqtKoFic60QgQ7rfO0KWlVWNtq/+7YhSSaQ4KULew9qThr02NCZMg2pUNcCLvBXh/KmEy
+	 pi5NvjunWuesO8OVzuwRGIBjlHxkee4svZCZEL184Pc2WXgxZnEKKyAHwSg9ohZaumHMz
+	 tF7Njkg90UD9fUhhii6tkg8mOGnoOVf2i1QeIiw9SwPj/T2xqhErBKXdcVLJNeW/X5IWb
+	 XV4+2QPSnWC0k/UBhHOm/JYsWvJ4qiFWM80ndIu2lEVlExl1tJ534CJo+6DI0b+2qZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKtE3Tbv;
-	arc=none smtp.remote-ip=74.125.230.202
-Received: from mail-qk2-f10.google.com (mail-qk2-f10.google.com [74.125.230.202])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n7yspalP;
+	arc=none smtp.remote-ip=74.125.230.203
+Received: from mail-qk2-f11.google.com (mail-qk2-f11.google.com [74.125.230.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B21606A331
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12B21606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD34606A323
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:26:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD34606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKtE3Tbv
-Received: by mail-qk2-f10.google.com with SMTP id af79cd13be357-94d596d59d9so61913285a.0
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:26:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n7yspalP
+Received: by mail-qk2-f11.google.com with SMTP id d75a77b69052e-53503aceef0so6224301cf.1
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:26:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797531990; x=1798136790; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797531992; x=1798136792; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ZAHsSteCRfO+7aHNIfJb6r+aBa1+Ja/MamxsYhADz+s=;
-        b=LKtE3TbvVnN0aYLGbX37qPk79rsKQFaX1//EZugobbTmO9wQlsJFW9mFoK0I8yX12c
-         NjUOrXURky4FAclWRZLzirGUhzzknJKvrVkcmM3N1zItu+Wdyr7fhp0cdfBTcTjy9FpA
-         YBOjYk7p4Lcy6ccmJLz3UHoP3yrWBcANjHOV/blgPvwulYTjrMeBykFuPKcCM090OG7U
-         q1/CT7uITK4H91dbw6E5aiyJGExlyBbarJkFD4R0nChBGkJ57eIAwIg2t+eBH0YHubxl
-         +Iy01WmftgKapvHL+4xalNl/TxQ3UxShgzG453sNoz9Yg1ZHFI5GJ9DM6n1JFEiK1tS4
-         6a1w==
+        bh=cJDDhLCamM9aKrMQ+fbfIBx8TiCfewyWfXK47yevv9I=;
+        b=n7yspalP/8FXJBBY4Qg0ms73nsMswUBC1SXMLMdOD+7HYnTTgMFqpFmub6xqVIMIbV
+         3dZJHkvwxi9LQkzDycLkYyoFFPVFcrbcGILHP5tRvDLr8UJHspkPh2wGToHl+q5OXAMP
+         5SHQBWqWk0vuc5+3Wje9CfrYWQZ8B5HvQri/AtgHf4aTeWeOpi3XyMvweAuLYX5U3Dq7
+         p9isEQhjnf81aL81rWmYBvy4yhOQnIHFTYv2dHLDO3ndAftTFQA12alQ41Uoy7iCtKW+
+         Hvf6kyCDMFRHbKVwe4mcLeieJmbzyWbraxXkd65bfB6HZ77XMx958OS0EPsj+T499Drt
+         LTHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531990; x=1798136790;
+        d=1e100.net; s=20260707; t=1797531992; x=1798136792;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZAHsSteCRfO+7aHNIfJb6r+aBa1+Ja/MamxsYhADz+s=;
-        b=juM5cPLFM6DyTLxlzQFcZavlaoiQMGI3hEXrcQYYw9Hj1GrsYjg37x33wxzdML9ae6
-         G5zqjCSLyNXNFUgcQ2/x3qPEqRj+cwyuC2Y5VdJZBuBQMvBAY6U5PHN7dd2X3jGU4Wn8
-         p90Tlzft8mS08BU/TJLl/528s6+19mWAGqLVS9SLZNgDrfipiIQF1YiLqf/W58tc2Tlh
-         MUtZb8WF59e2LEpW2Brph2UEI18FxkXBpIEO4OZPTfK412sItJSarOwRljXt7MXpNDbN
-         tIDPzzfR9Xw3RhLc5o41LZ7A/ECigy2fiBFLMXc8JWQnlWJUgcOiOKRIzwhP/KrTlS0E
-         xoCg==
-X-Gm-Message-State: AB4q+uGFKL/UEVWFqgMIJ9cD/ue7TA0Zj2Nr+DYaJv9AjwcIxjKZmmy6
-	SnRexsuqjTSxByBcgMa3Mxup0edYaZFnOOFo9Aj56wpkUu0LeFdltOcRmeaVvMs0Q9s=
-X-Gm-Gg: AZFdTZfT2cY1FuAUTjjgmN82E8cpT7l2v8z8ZO3vX6pwC87NKaHi7hxN5r/YVA9seMp
-	fXgVQWLySwBrX9tMyivkTP6lATuFFBikfLhlfhNgvkTeiLdY4kO0q1bZ/zYdpSz9opnztOoO+st
-	2mB4weMpHD/gFZmxS+iJ64AwAK1V5ygkBgDPaAWyAwZ7zISE/gxfyJvJBBo33qF8zcejbeFHgNL
-	HIsJTHXNaJw2vZNMm6hsUXpXKhBrMhpAGKpmAxwJum0BttkwPbW3X2VK5zL9r83zYs+PatLw6ZY
-	bidKm2ygdxU2mPX8PV7pECJ99H0B/pi7nCmzByXHjrYaKUgO43vhSH+Pn2BQ755sA/60w7tvj5i
-	BViAYWcF+3tk74zCM7utofkgpY1/Iv2wR8qN2qjYxX6gUKpUFTGTFwxssEyd/biTENtcE2AVWqK
-	pKR4WNFTkMjYL7J7JNE0Tjp00JsUbFrrkJEYCQ0vPrZqip2kdJyag3+ZRYyvlhuMnH/i0rxQzS6
-	2IfUF6r3CGRLDXTYJLOTYof/hSdL3DYuBzwA4NYD9rpkUz4CqJmkMPqFWbj5NnHDkL6HoCL6zca
-	+xEjHCCmbZcDsF6r861M5nnR79tgbwmX/aR/keYkCbFVJGEfIN1QW0bgpSlU41GfXpA1RbyLSS6
-	rxvDyg56WJnW8ueOGt1PD/X+pKNd6bllxTEuKHW7f/1dU2hS8UF3mpRtweQ==
-X-Received: by 2002:a05:620a:a19a:20b0:94e:5de3:c8ec with SMTP id af79cd13be357-94f1394328bmr359271785a.71.1797531989909;
-        Thu, 17 Dec 2026 10:26:29 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:72::])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e554883sm470144685a.18.2026.12.17.10.26.29
+        bh=cJDDhLCamM9aKrMQ+fbfIBx8TiCfewyWfXK47yevv9I=;
+        b=f+5V2frY8OPIrL2/1o5BLsTG2KrYDy0C686SG7GbLDw7eikcj09jWtM5JCCkkWLf0C
+         aPUrJQ9gr7HtLGRpjT8LxKEODEp0e+mlI/eAhMj913WyakleBrElVDF9rhos9iq9GqTA
+         SecwdsMsShWXlJLYypfqzLl8IHPBE30kORPEcUhfPdVSycbiJxGhkxZhhivHVKyVPg2W
+         fNn7VSFBVGSIKzG64rZ46nRKZahIZASKzGcBzhmtPqptINfWPrTlxekvBqmwfBc0QcfD
+         wv1CXorik8g+4/3xcWagyxTGQ0lcJFyCg7XcoxPVzLHYkKTJuDa1Lz9WozXGePbbS0u/
+         65ig==
+X-Gm-Message-State: AB4q+uF7PW15pfvjI55/oFnhjLbZxNw494Z/kg1c2D0oyZ0mRmvDe9+g
+	j5h67JTEmi0/XK97oOQBmSLR/vMGjmAL3JNE6Tb9YEg56pMMF/6FzkfYXDJY8eE0k10=
+X-Gm-Gg: AZFdTZcIHSPDsU5DbOduLNtkiKJRlUugerJU5egImzawa2YgecQxItu45usfuhkxqF4
+	r2ypMNF4G77y2nL6KcwgL0iwvN7CgRFRc+pRz9nHzE3SIO54XEA7YgYh0jC5XKgxfEYonV9NNL4
+	ucm7q8ifT9NOpQoohHeWDn22jkRPkko6Kcw8Nwdzg7aHe2kI1XirxG9AOasUfgyA3dCF6Fbc2Kb
+	Czm6SIHWa0JT2B5MEMpdd+s4Vy+4kk7urTFwhTKd77yvH/itkjKuxtM+vSRtNM8z5eY+cbQ/6oU
+	ZybkhntRTJ0hsH7H5RcaWrvBn5oWj0q7+v/24qxMnP1kNCM0iLX/mp/atbqY5bGkUPUnkULN2dQ
+	Gc+M1dlo3XVOXnrjsFjDA9O4NbiR2zton5W7ZEAtN3sa3lM7vvFPXe71y1dV5LR8GTh4EQOk2cl
+	3syG5F4Fy0Za2XGmh3+0g8uF1mmD0HcV2m913+MKNgq6ZG5nCXqEGUWkuX5ttmQoppI1QOYOTFT
+	DiJzqNzpLVYIV0JtjjcJGOB7R3tjthe4vpHeQ0r3SVghqdURyjbl18fHqhMieEH31qpJeigZk4A
+	wn4Ez1as7CDUbjWYW/EZHIz+EPHRqJheuvI29oBz7sq1+g6Bbvh8KHH8ykhC67LMkk8LzG5uhyo
+	3rDzOhjuePRX+/0p5mqd020lAYXWNQshhMIrkjGoHgFxP+0tBDUEmQE9fc4PKmIsQWF0m8HS1m/
+	Fx6ic=
+X-Received: by 2002:a05:622a:2443:b0:55c:9bad:2c21 with SMTP id d75a77b69052e-56050b17576mr43544031cf.74.1797531991941;
+        Thu, 17 Dec 2026 10:26:31 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:45::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09dffdsm51493401cf.14.2026.12.17.10.26.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:26:29 -0800 (PST)
+        Thu, 17 Dec 2026 10:26:31 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: bpf@vger.kernel.org
-Subject: Re: [PATCH bpf-next v1 34/36] selftests/bpf: Test typed arena casts and registration
-Date: Thu, 17 Dec 2026 19:26:28 +0100
-Message-ID: <20261217182628.306128-8-memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 36/36] selftests/bpf: Test async fields in typed arenas
+Date: Thu, 17 Dec 2026 19:26:30 +0100
+Message-ID: <20261217182630.306128-9-memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <sashiko-outbox-275823@kernel.org>
-References: <cover.1797527075.git.memxor@gmail.com> <c06c0ee3942d8e6833abe05cd67680b59a529e41.1797527076.git.memxor@gmail.com> <sashiko-outbox-275823@kernel.org>
+In-Reply-To: <sashiko-outbox-275799@kernel.org>
+References: <cover.1797527075.git.memxor@gmail.com> <7a922405a0576bc769aeafe932cbcf0cc50b6eeb.1797527076.git.memxor@gmail.com> <sashiko-outbox-275799@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -100,38 +101,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu Dec 17, 2026 at 6:50 PM CET, sashiko-bot wrote:
+On Thu Dec 17, 2026 at 6:41 PM CET, sashiko-bot wrote:
 > [...]
-> Does calling typed_arena_setup() from verifier.c break permissive
-> BPF_STRICT_BUILD=0 builds?
+> Can check_arena_released() underflow map_id - 1 and stall for 5 seconds
+> when map_id() fails?
 
-Yes, test_progs does not link when prog_tests/typed_arena.c fails to
-compile. In v2 the declaration is weak, and the verifier test skips when
-the function is missing.
-
-> [...]
-> Will verifier_typed_arena fail its __xlated checks when
-> /proc/sys/net/core/bpf_jit_harden is set to 2?
-
-Yes. v2 runs it with run_not_blinded(), as verifier_patch_list does.
+Only after map_id() has failed, which already fails the test, and it
+does not fail for a map that the skeleton just created. I will leave
+this as it is.
 
 > [...]
-> Will these __xlated patterns fail once compiled with a clang that defines
-> __BPF_FEATURE_ARENA_TYPE_CAST?
+> Can test_async_callbacks() observe a stale ~0ULL in timer_key or wq_key
+> after poll_until() sees timer_fired and wq_fired become non-zero?
 
-No. With a clang that has the builtin, test_progs, no_alu32 and cpuv4
-all pass: the cast is r1 = arena_type_cast(r1, ...) followed by the
-64-bit load, which LLVM does not narrow. The patterns do depend on the
-register that the compiler picks, and can match any register if a later
-clang picks another.
-
-> [...]
-> Should cast_arena_pointer() and cast_plain_copies_arena_pointer() be annotated
-> with __skip_without_arena?
-
-No. A clang without the arena address space cannot build the arena
-selftests at all, since vmlinux.h and bpf_arena_common.h then declare
-the arena kfuncs differently. For objects built by GCC, v2 skips the
-whole test in typed_arena_setup().
+In theory, on arm64. In v2 the poll also waits for the three keys to
+read 0, so the assertions after it cannot see the old value.
 
 > [...]
