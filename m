@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478795;
-	b=fyoZAIOETvxDQQMBrmkKfKfO/ho5AyPD9Zo2CWSrEaQNmR7BnEMip6AdZYoESrDyRFsC
-	 hyJ0H52YKs+5wEmZBgjQxr6XI88y+3kLSrppeQvKvycM3bcp4zmt4+cGxGLRAKIG38mD6
-	 bcZq5k0xKegm2l2iI4jA8lDVYOs2rpHdIwdX8nP4VqSrK5DGanIc1I3N70Ajh2yMO4xNi
-	 obKi6BRLbjcthrxlPRcrZiSoU/cBTecWF0UANlHndAcYqNrZ5RUHzWRTah72NRaS+dEBp
-	 vHqK0Smjfjk/AtQZCyS4ZN5pGgPGeJx8PvP/uih49cbx0mHe9qdrHb9C1OfbVZb55TA==
+	t=1797478808;
+	b=pCkk1YVnWilAKPuy4u1kFyxf8qzHxcvtCFjlXQVMLHMrxSCSFSjaGLs1A3HZN3XlRNLa
+	 RYJ4BRcw6fC1Aaz4g764NsYqlZK0BPGidKuYDbgbKU/H/Vma/fBhSkCn59CjWZMeJbufs
+	 vHcAwRM9BLh1FM5h3QAjrO0Be8Z9N1HB5KkLwVLWLMxCMAqrDU0yOZeBRSS7NLdOOCjit
+	 hLwlSHmWFVJ2IZB2Vc47DBEd8H955NWAlRr/fSwe3K/kaq+qrpDPsQdoMAzYgl0iiL0k0
+	 1YIxJd+JfdBjg82SEE6kT/8JpNmN7WWMJ26u/s0q1JR3drZBoCEp7QVcnskJFUCFeoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478795;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=r4QcIqrkH96VvSDuVVLohkoSlKWuxv1M2C/v2MHwaak=;
-	b=qogg1c6pPQpTwzBzGtxNei9vP+8Wur5piuAzEA3vT+vBqywJhzYB1xJEJO+kR54nj65m
-	 AsE3wupKzhMgCnwiFNikbJN0uw8NJ6G6IynUGkm5KZiz4rqOzMIopOLYgutHhQCdeAhJp
-	 Lnd84XtLCMNQllwMUgj4fZdT1l6TWaf5s9+iiv14xHz4BCzlba0sbPVXVKOafy1JDheVw
-	 JXtAS8MAeDap8Y6U+FXqtHeZUMrXyuIjwSzgkgwmZmJ41IaX0aiQLCx1YH87qcIkVk0Pr
-	 d77ElrxE5PVECZ9ZxEz71eiBJM90mLdIKaJphBAP81YNF7DqusyK/jtgqJNHEbbvebg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478808;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Nn2libGjEEjyHVDf8f1CW9nZ+ENVur2UIjAxV+BrkWE=;
+	b=oGHJvFVYJDO/bNOaFo5FtV7OxxnLX9a+SFd1aA6OejG8CX3KqWxbxJCUOQD7CDyrVmQW
+	 hbdkHeR1UI+l7UDgryKwEahPrR+3hQSU1a6cQV2y1WTQd9XZixh7CaRW8XMy3dYmalTOE
+	 i5xALytX17HloeQAV3huKM4919MnpyoZ3y9UHkfaY8WcgAQ2udTunDT6Va8QnHx/Dq4et
+	 hwckMDXqzYCalCh3n2OL9UhG0hHqTRhqnxDcDM/NmK7OowJs0ye6jNtqK7Fiy3XPIkKoe
+	 J6IQxNs2QQa5IjXJ2230xCJ3bkEJtbc+GwIp3LxBzhgKc7g8i8OHap0pQEarRPvexQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Xc/hFUOA";
-	arc=none smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIhzP7HF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADAB606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 03:39:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ADAB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FF8606A31D;
+	Thu, 17 Dec 2026 03:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xc/hFUOA
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f04986986aso76192e0c.2
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 19:39:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797478793; x=1798083593; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r4QcIqrkH96VvSDuVVLohkoSlKWuxv1M2C/v2MHwaak=;
-        b=Xc/hFUOAg7anxZHAq0vPEUnovTYIacyye+FcOHX4ijE8ng1UZSRhReQd7k8en0n5yE
-         ZDu+YRAKtCKmkkMlHPoUTM5jlaA3sFtZ0/embPFfTgDIdpabN2CI8yC7UCSL9IJaL9CX
-         +riei7rFO2ZutjPsPF3w0c1wIGPpJKtsXDOEtLHmdLmNQI5BW4c2DO1u6rxSehSvP9Cg
-         zQnG3QeI5LVwPGXtHC7xV8DxSjTdCZhsQCWxSRa0EfiGklSf5TQPU2+tFNtuMM+0AJji
-         S/TG5gboKFYbIEx8Veqpm4tBYpQE8y9RMuHWIUG8YzgJUbfbxeh8WBpJCUPEiu4wS/Pp
-         LZ6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478793; x=1798083593;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r4QcIqrkH96VvSDuVVLohkoSlKWuxv1M2C/v2MHwaak=;
-        b=RnJL5X4yKHtznLgJg3b7cpAn0jY3jCabPHdTiRM/QYDPAiwfBQuRK3eUuAb6pBKIWj
-         ZZTgE9SVFRdevOz8FniGMuHx5EyQilOt3/UY6pIifVJWoZc1L2icVlJ2pPxWbHHGNRbS
-         QeO1t+Z2MZuW0qdq4DC/JuDpKBlpzy4snIKOlKyfwo2jh0KhFx3AyfxlHqGKXsU6Prlr
-         bkVB7IsdZfyAoLbkhk9rsYQke0ZBuXk0QAkUSJs6s+io42D1Va0pQW41K+hpPkdHPPw3
-         GYurTwh2vogPVgPARNy2qnkTZdJu1AFb0KhokCVfCFCa3RHyTuKuP9LkWYf00VB22JCQ
-         s+7Q==
-X-Forwarded-Encrypted: i=1; AL+hErH5uSi71rNTB/a8WedwNYOf6fnHWYpmWTBJ/mSq6r7vz+OYHVLzSo6wUM31Mr/2ylG9sQA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVO56MwhpNmHa40/YnfS/L2StcmXH/f2n3RIevwZIfFUWZlMAW
-	I0jqCMoekgNqsc8rhNGVYPI9MjJYMjzybWvIf2u/BiPQg1Bv4LtZmIde
-X-Gm-Gg: AZFdTZfZYWoQQuO5SDRiLMwveLY350eZYeJn1i/w4YNgE+SJS8egHz30aosN71nHJaj
-	v508cqWJTuu77oYRM9PsU1NeTZRf8Fq74SfiHjX8uHt1dQcERWXt/LtSU0WnjdZIGWw3otm9PDC
-	zpwuo3f7nz5181EmLk4BjZupDrtlDLC1J3okD7D9k/uCQps2jgYjvSidZWGvuDkvLxvCrw+B1W/
-	Y/CLNmtIFivFjPQh7kfNGKtscG5Rg3c0UPnTaDupujPTKjJ4U7Ei3HzSZZ6+SrCKQxuk4o+MLoK
-	bDBzb4XomiuN8Jsc/cbG9e4LgJHp7IeJ/MjugtltjbnvQazZoILFillIZGIV+OBA1xmkFRKMuFv
-	p5JVhbLeF3AUF6ArOi5SvcmylPzaPyxy7IQ7S3IrYD0M6mwrICvgmWDMSVHFb+sro9DfV5zthAB
-	OYAXQwBeXZqomaOROsOSfZlFPY5aNTC6a7Mv1I/bLhmhjzOubM6VF7+DEV0ePBgQq0xZPv+Mf7j
-	EY+V5YuLG6UNiByPb3Fa0YunE0BH2NGpQ8Wf2qp/nNHVC/1+NxFAIKXM8zIa56OONFoFuhK7aGg
-	pcJ0HxPa01G3inGhoy/shNaSE6AlLDQu100mv0UOOpZVV8676XYzoqhQH3H9uwQ94xjcqGJfmz4
-	DbqoDyo/d/hK28XlWakCJuTnmklYlHWQ18N/79zIVXz2jyDYRdIMOeMcwzFhn8WKABqJXOl0hs4
-	7+
-X-Received: by 2002:a05:6122:80a1:b0:5f1:7ddb:bee6 with SMTP id 71dfb90a1353d-5f1bfb4b92bmr133565e0c.13.1797478793177;
-        Wed, 16 Dec 2026 19:39:53 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1ab0e5c5dsm1457081e0c.6.2026.12.16.19.39.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:39:52 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 19:39:50 -0800
-Message-Id: <DNMP1WNCSEFE.1BKXS031PQJPO@gmail.com>
-Cc: "Mykyta Yatsenko" <yatsenko@meta.com>
-Subject: Re: [PATCH bpf-next v2 0/4] libbpf: Fix feature detection with a
- narrow BPF token
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, <bpf@vger.kernel.org>,
- <andrii@kernel.org>, <daniel@iogearbox.net>, <kernel-team@meta.com>,
- <eddyz87@gmail.com>
-In-Reply-To: <20261216-token_narrow-v2-0-fdee7a31c2ae@meta.com>
-References: <20261216-token_narrow-v2-0-fdee7a31c2ae@meta.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIhzP7HF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64C931F00936;
+	Thu, 17 Dec 2026 03:40:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797478807;
+	bh=Nn2libGjEEjyHVDf8f1CW9nZ+ENVur2UIjAxV+BrkWE=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=dIhzP7HFL23A6YOUmFo9DRNhzv2kuJAv2WQEnhV0YnZwjTV3VVBYOKAyOa7f3ouZG
+	 1+ZCECKwmOtISS0qad0pZucTFmQX6Q/bkzgkg2MLy+G8IfNonAZIPtffZlPel3JJ4B
+	 PZEovx9RHUO1IzvCf/IOZViCWl8kAzGgNyLIUqb48i6codsoOHbV9jkKPXQ/SfxU6M
+	 eGSUy8S/B+Zs9aHDRaezMR+X7c84mCd9mRb3Rn4zLVLD0gWZrpn3VJhKNVniRLUKeR
+	 GiK1jSBcX7hWNAR4Kjew3FXcO/10lOS2Xl5UMbXCMWhBimyk2YHLaNFXWMhb7Zj2/R
+	 5k7O/K7noVwnw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A173808236;
+	Thu, 17 Dec 2026 03:40:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,101 +53,56 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next v2 0/4] bpf: Add log support for perf link_create
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179747880615.2097651.11653216828302414064.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 03:40:06 +0000
+References: <20261207143634.40150-1-leon.hwang@linux.dev>
+In-Reply-To: <20261207143634.40150-1-leon.hwang@linux.dev>
+To: Leon Hwang <leon.hwang@linux.dev>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ john.fastabend@gmail.com, andrii@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, kpsingh@kernel.org, matt@bobrowski.net,
+ rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+ shuah@kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
 
-On Wed, Dec 16, 2026 at 04:21 AM Mykyta Yatsenko <mykyta.yatsenko5@gmail.com> wrote:
-> Patch 1 adds per-CPU data, fd_array and arena features to enum
-> bpf_features of the kernel BTF. With patch 2, libbpf does not probe the
-> features that are older than BPF tokens. With patch 3, libbpf looks for
-> a feature in enum bpf_features if its probe fails with -EPERM. Patch 4
-> adds selftests.
+Hello:
 
-Patch 3 is quite heavy, and it helps only the kernels with patch 1.
-7.3 and 7.4 have per-CPU data, but skb_percpu from patch 4 still
-doesn't load there:
+This series was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-  feat_probe_token(FEAT_PERCPU_DATA)
-    probe_kern_percpu_data()     token denies SOCKET_FILTER, -EPERM
-    feat_in_kern_enum()          no BPF_FEAT_PERCPU_DATA in BTF, false
-  map->autocreate = false        no .percpu
+On Mon,  7 Dec 2026 22:36:30 +0800 you wrote:
+> I'm planning to add syscall common attrs support for BPF_LINK_CREATE cmd.
+> 
+> This is the third series for the plan, that adds syscall common attrs
+> support for BPF_LINK_CREATE of perf_event, tracepoint, and kprobe progs.
+> 
+> Changes:
+> v1 -> v2:
+> * Update the selftest of perf_event link_create in patch 4.
+> * Drop the change in kernel/events/core.c in patch 1. (Alexei)
+> * v1: https://lore.kernel.org/bpf/20261202153739.57959-1-leon.hwang@linux.dev/
+> 
+> [...]
 
-can we drop the enum ?
+Here is the summary with links:
+  - [bpf-next,v2,1/4] bpf: Log invalid flags and target fds for perf link_create
+    https://git.kernel.org/bpf/bpf-next/c/63ce7689df07
+  - [bpf-next,v2,2/4] bpf: Add log support for kprobe_multi link_create
+    https://git.kernel.org/bpf/bpf-next/c/9913acf9b188
+  - [bpf-next,v2,3/4] bpf: Add log support for uprobe_multi link_create
+    https://git.kernel.org/bpf/bpf-next/c/1b61ad7cbfba
+  - [bpf-next,v2,4/4] selftests/bpf: Test perf event and multi-probe link creation logs
+    https://git.kernel.org/bpf/bpf-next/c/dcce5f4c89bb
 
-For fd_array_cnt -EPERM is the answer. bpf_prog_load() in the kernel
-checks the attr before the token:
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-  CHECK_ATTR(BPF_PROG_LOAD)      unknown fd_array_cnt, -EINVAL
-  bpf_token_capable()            known fd_array_cnt, -EPERM
 
-Per-CPU data doesn't need a probe prog. array_map_check_btf() takes
-DATASEC for PERCPU_ARRAY only since
-commit 6e61f4f8b043 ("bpf: Introduce global percpu data").
-
-The first kernel where libbpf finds the feature after -EPERM:
-
-  feature                      added in  series  diff below
-  ---------------------------  --------  ------  ----------
-  FEAT_FD_ARRAY_CNT            6.14      7.5     6.14
-  FEAT_PERCPU_DATA             7.3       7.5     7.3
-  FEAT_LDIMM64_FULL_RANGE_OFF  7.0       7.5     none
-  FEAT_EXCL_MAP_FD_ARRAY_CNT   7.4       7.5     none
-
-libbpf has a fallback for the last two.
-Like the enum, the map probe doesn't check the JIT.
-
-Then no need for the kernel change, kern_enum, feat_in_kern_enum()
-and its cache. Pls respin patches 2 and 4 with something like below.
-I compiled it, but didn't run it:
-
-diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
-index adb5d2e..20f2856 100644
---- a/tools/lib/bpf/features.c
-+++ b/tools/lib/bpf/features.c
-@@ -111,6 +111,9 @@ static int probe_kern_fd_array_cnt(int token_fd)
- 	prog_opts.fd_array = &map;
- 	ret = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, insn_cnt, &prog_opts);
- 	close(map);
-+	/* The kernel rejects an unknown attribute before it checks the token */
-+	if (token_fd && ret == -EPERM)
-+		return 1;
- 	return probe_fd(ret);
- }
- 
-@@ -696,6 +699,27 @@ static int probe_bpf_syscall_common_attrs(int token_fd)
- 	return probe_sys_bpf_ext();
- }
- 
-+/* PERCPU_ARRAY takes DATASEC as the value only in a kernel with percpu data */
-+static int probe_percpu_datasec(struct bpf_map_create_opts *opts)
-+{
-+	static const char strs[] = "\0.percpu";
-+	__u32 types[] = {
-+		BTF_TYPE_ENC(1, BTF_INFO_ENC(BTF_KIND_DATASEC, 0, 0), 8),
-+	};
-+	int btf_fd, map;
-+
-+	btf_fd = libbpf__load_raw_btf((char *)types, sizeof(types),
-+				      strs, sizeof(strs), opts->token_fd);
-+	if (btf_fd < 0)
-+		return 0;
-+
-+	opts->btf_fd = btf_fd;
-+	opts->btf_value_type_id = 1;
-+	map = bpf_map_create(BPF_MAP_TYPE_PERCPU_ARRAY, "libbpf_percpu", sizeof(int), 8, 1, opts);
-+	close(btf_fd);
-+	return probe_fd(map);
-+}
-+
- static int probe_kern_percpu_data(int token_fd)
- {
- 	struct bpf_insn insns[] = {
-@@ -725,6 +749,8 @@ static int probe_kern_percpu_data(int token_fd)
- 
- 	ret = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, insn_cnt, &prog_opts);
- 	close(map);
-+	if (token_fd && ret == -EPERM)
-+		return probe_percpu_datasec(&map_opts);
- 	return probe_fd(ret);
- }
- 
-
-pw-bot: cr
