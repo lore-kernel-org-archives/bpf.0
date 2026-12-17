@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527228;
-	b=kQ1IQDa8ex6+NldkFf0bXaXk02YfSoouQd8iT4TUUd0/YV4J8/XgOILe6Mk63BPmH0UL
-	 IDQ5izJVI6IBHy3OydDwqhNN4lXsKjJ1jOvAPjZ4EXKAPt/XehxgjmK3g6DqhnVVlW+zI
-	 shxOrjQLXikIpFq0qiB+7YuIRoNIKr64bCgrXJ4+zYF6RpnoywBUshmladX/F6ukXYXk7
-	 JlpDnePjftc1vdh3xa8Rz5EazUKpGUQq9eNH6DutjNQOYpHj+scBkAW3vl40ydpTO1FJ3
-	 UtSVSouYIU8nuAyWTSEevXB5n8CDxSK92FZybKMSppXrpNSgPpbS3+fef2bg98D5G1w==
+	t=1797527230;
+	b=qA1AYBq1Q3efSW7i1yNKaKrizKw8vrtnlGmtRaZR90it/46+XLnHoJ/nnITa5I+hcR5B
+	 +gCf0VJiHvJaUZTscNSroT+JWpXcl8BmBUxROW9epWAkY9w6YxXhHBg8MuiRex3n2eZ81
+	 whBJQeZ0SUxjQ+ipsVG4BqLD2+2h+IyttDdpXfO8vlxyPhRKzYwSurrUCKP7CM32M38sg
+	 fGzBjM/QFtPeMlo7JSG38dagQrxgZvgBskL5GTpTy9zHcG2elgw+Tav8btdZ7k3npqOUu
+	 eoHMNOxN9Te5It6o7iJHESsLr5o9+D9VcC0wYq13k2Mv8BR8tPmbn2SIhU8OEEr2JaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527230;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=L2DgqMy4uLK96UGXvJ0bHRQzXsmdu6/8ig3CtmmyJ60=;
-	b=J0AscKUekz1EZxx5MvxSUJhWPGjmJlFhl7w4ubUIZLoJxLGA7+yRe0/1DVPrqoMtO/7G
-	 ygtNRQxSJ4fCDaGoMn14oTCzlCGAFqBwHF03LjzC5EGTSO1ZKCPRJ130CQ5ECtRuZ9Qgg
-	 MaCx9Cl/3N58bPUIzZIVRIEeZWmF8HhzDiNrGfglukBY54ROxlsrcqpXPpezKes+JYto0
-	 tUcCWkzW9vHZ6xAYgTSov3E2gcFR5FGu5J2yjc/ttURqqEdEodm6nwkn8diEzD+wotZcM
-	 nOp0V6dOd2wesbjD7MfsJUBNb1xo1oW0g6QNsIogQHOFGsrhNNdQnYiZq9xfhGp1dBw==
+	bh=nqlkKti3osoi7nkAFSV5Q1qCTc9tDdeyL4qR3lXJvA8=;
+	b=p6oeBL8RNOrkHNfZHqZYJQU+LCxemQmz2dnk20d/j2r4Ca9kjJtqRaHym0jiJIyyhxpu
+	 Vr3F0dd3D8WQhMFVZJ1poxUkaUpOJc7KViJSOTZbprQ2jb4jrvMfmM77Wjs/eaQ1wzSoX
+	 O6hYMJfgBp9NhxSVNQQ4IpyQfxLWXKut+4CPBxd4sR4+J1i6kFgU0I3JPeXJHXFKap/rH
+	 7wfH3BNTtOEX4WVXXQoHSw7IdwxD5RC+aAR7p8nEDVxSlTfKvmnPwgCEcTddRdDCr/4a5
+	 +2yOBjPQsimqGJt9s/lgId5w/EL3+/Hx9vRDv5r0GiZ5Jo3wJxME36o6zoiIEP6inEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHvBQHKn;
-	arc=none smtp.remote-ip=74.125.230.203
-Received: from mail-qk2-f11.google.com (mail-qk2-f11.google.com [74.125.230.203])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QVFGEhzr;
+	arc=none smtp.remote-ip=74.125.230.193
+Received: from mail-qk2-f1.google.com (mail-qk2-f1.google.com [74.125.230.193])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7D1606A329
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E7D1606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00ED4606A329
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00ED4606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHvBQHKn
-Received: by mail-qk2-f11.google.com with SMTP id af79cd13be357-93f1c16a058so69167885a.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QVFGEhzr
+Received: by mail-qk2-f1.google.com with SMTP id d75a77b69052e-55eac4ac84dso8894851cf.0
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527227; x=1798132027; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527229; x=1798132029; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L2DgqMy4uLK96UGXvJ0bHRQzXsmdu6/8ig3CtmmyJ60=;
-        b=bHvBQHKnZXB3nMbsbG73L3kAF0a6U55dLWbbSJyPipafAW9wUPO+JUV9Ab2y1Mkb6m
-         0njOISfr3TbryVXDv9ZMjZI2Q7W/kaDvoEAVjNBNAA2asOT/poMVALzbSpOJ/UL0owFj
-         U5+SQPk/0xBAoHdLsE6yDSfzin7JDDkvbdfJhd62Kwhcs06mvsN3OLRi0xOWBeo98af8
-         81geshnS5iX3TvCG61bkKM/ZrSDV3VBQ+nJZMYwsjp/XA6AfCXelv9rMnHXXNuGXwfi6
-         Ik/1D1GwtS23uqkD2Ej3iNaMYs07Rg2+atavAL2OqmfNw0NqDc/NAH2t0lHsctefvoty
-         6yYA==
+        bh=nqlkKti3osoi7nkAFSV5Q1qCTc9tDdeyL4qR3lXJvA8=;
+        b=QVFGEhzr0U0+dpzkrgM9bg6vuMEppIVPls6Bl3qkHRuc0R12gzZwBLbsRltlUuM0B5
+         2BZSTyNtTwqScOMMM2rEMzhfctyFwcwFzU8KeCftwWrEcjX8XFP1DbuEMytbMBoVzjXT
+         O2he8TwfndZch28DHRtGNiuzcqzL7V0rbUTovNUBlU8DKwutLld+R/d/nsiu/amVcalD
+         ezofYgOB833TTmEgUeM1W4kk2jacqow8VkEVu0tqREW07raXrvtY7E8/aoghCzVy44jm
+         jkLjktfLFH608DbXpT6zxiDC/A6gbLXfZ9s/byci1FiU2NUuIIue2wBQH4LQY4u5BuRF
+         4rlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527227; x=1798132027;
+        d=1e100.net; s=20260707; t=1797527229; x=1798132029;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L2DgqMy4uLK96UGXvJ0bHRQzXsmdu6/8ig3CtmmyJ60=;
-        b=lJnWxXeiE1QnL/EUyn/5RqM2BN5o8pyZOxRxSKO7TUSGSC8Ti6Bu1CvKo1P4CIC+cB
-         h3Yi2s0JjdfBomEe3IXuQdQ4c1xHqMHJQPkt2q5tR6mAin4eM659+kFS1U5hUI5y6HSx
-         vGtxGviz7DfvUwguhkUnkEEuTkMpxEMZedx5Zjbuf+Ug/5plSMITwxOPC/3/Y+ZuuoJJ
-         ztsKRMh4a7YQx02mh0ZNm6J7JB724nJLDJ8rrIry3LNmOy+7BDd8ICeCBcGgYqKZPE2u
-         6YZR+JJBgeE2hxrTKTVSxHa2U++ukzJTprPa071pR3mgMGGYW8jizzSZu5KrQJTH1iYU
-         KXTw==
-X-Gm-Message-State: AB4q+uE51xZNpdRV4K+fkdXyTruJqjh2452bNsJPc8ZDjsPucQy4O6iz
-	2AJuIkDI1QYicpfcpa3ch5MNN8PTcg0FAig71/ClOXBI6Nn33LItlB0NFMUcVDyWQs0=
-X-Gm-Gg: AZFdTZfnYeVHqHuGrZ+Xvj8OYUwyqFVPULWbsZE91d3ehbIHnwk1G+KD/DYv7JODtDF
-	bgPL96ztriX0vmgx/CBFowitftK5h4L6LyLU5C5a4JaTNKB/2poxbUgK2atlQsszvmJT29XlkRq
-	YlON5NJu42QLGYcs2yMR31+SijvTNPX/VB2vjq6YBH7EqkidoWcmUMkkWeKh6tIAyx0mAoxQibE
-	l6/MmGCDVssF9aAuiAYx9i168AE9IIpEIbYpE8lxiyiHTAYHxvSXspbHKgagS8UztMpptfXQ8bK
-	XeTXNAmZemuInn5TPb2wYH0p7BBNEknHbxuSyC+WD3gmYe93+Fdva8IM2m7KD2lNiGN+mRT5dqp
-	pPygneexkcqdS6RUHyprRBcSolAC4rGhRY3S3+Hcixj0qzNNbb5lTeCdKN1HOUiS7uh24Zhm8EP
-	pqo9BBy8RFSrXYgVxDjGdMQtmVGwipQODiJQVd0KAPF8HdNLSRuDxjDP0XEAWNViiSE7eZOdCd3
-	YHbS2cxch7tqh1gkocFkBT2CT9emOadASA/ERhXlrQswrYlVlfgjcY1kzBNGsn4ZlfrxNVjdSTL
-	sF7zJSlQ3M3/ky1cUG+jfeuO1rL6qfYaTfzsbc4Ekc8Umu6yAKlburo5OVBiuN2QPl0ciVBsyvn
-	+OZQIScUwBYhs/l/nvphYGSZkMEicCOCt0qHd/roEmz6YNy/d1K+/npl4O2RR6lxdVHKG0I7hwa
-	qikBs=
-X-Received: by 2002:a05:620a:1993:b0:93e:d1d0:67f with SMTP id af79cd13be357-94f12b9fc56mr423239585a.51.1797527227393;
-        Thu, 17 Dec 2026 09:07:07 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:1b::])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f7a35b1sm451492285a.43.2026.12.17.09.07.06
+        bh=nqlkKti3osoi7nkAFSV5Q1qCTc9tDdeyL4qR3lXJvA8=;
+        b=DSPO9HK5jWP59gcMuIu38l6R0SRFEwW6j29g/niiNhbnGdP/gZmcp3KLcgnqrD5e7h
+         9EIQfeWGFQiNMtPeNN7PesVBVE2VJwExQONSfcNGLXGa/FBc6ruaMaKxxMIfAfmX/got
+         x2Jss9Y1X9CukXOBfPp1C9C6TS7rN2ncEvRhoL9BkJ7MCBnj7ZED8s0nuKvNQ5FbR50w
+         uWQ4ZyRnDXOGlHCfjGthNiaq1EtdUnWXYA5MQfGTKG8zLAIui2fFeHbxtDFvr/oO1IZI
+         jCzRBKdeBIGcBZbSnoNsL5achKAHzdT9p+JPtUy0i26zE0lXfC6a3tM4KjVADvyxJYMo
+         x1wA==
+X-Gm-Message-State: AB4q+uFyoaHif/7mE/MsYm30vVp3HsQBocb5ozX7D6jvHysoWJsehbt1
+	arX6ssbTf7XnPQkclEyR7mzUEopzsja3wEu60DuN4XGBMBUXWWew3e3Bi9GOhwLVTPU=
+X-Gm-Gg: AZFdTZf+xOPEQrSNYYv0hyJmaN3o0FRpY5+/9pelR9JvwuFz1hs9i+ZUQXYWKYU7yYD
+	zDaTtR4tK8t0S1KHQSu8wjJMtag1yM2ozZD2ya29DzraSONY0o9cfz5+ivHt7sdUvNQX9EtWvx5
+	B/C7bsQ30VC3/9uDGtCBGv6btlmFfQ3joQKopXmxP/0+WbRd1LIsMMR6ucITpbLuffy4mveGrv6
+	oYn9wZP+13O0LnqxzCsKfF+Qd5xj4SPbvPhnNNu8+3EFrb+GJdsQWnNOkOjE1AZ2amwjojyPEye
+	PLlVw0OQG7Q4HRXpso7aYRJ3O02MKJfV7iq/P0rPlwaxemUiKfROIvT8sRA6zG1vnH4ruCqGsa9
+	7YesONcAcYVUwJOconbdJb4R4+vhzjlIjDfyurDH8ejocs2YpLZNOj/SG7iN2l+qmR+R1NxiRh/
+	Ov3TZHdfWtgPjSPMta8SQUFYyr3Owm1j9mcIdfKjwgezadhcFDlQHYOnO78kgnRll6XSDl9lUeS
+	WMlAKKtqbJPx5NUAhHtzpVcGpht9G7ulI5hKiOcqz6RS3yLX1waWiIows74Ev1If+IZL1PZSJwt
+	EMZlRCz01gxcefX1jE9ZLhRdifsUIKNiKAlJKMJtyWwsS2QiYlJAq+2eosbkswBW6IGO0HWZmIu
+	bxniqO+ud/RJaLE71GgTpyzifuWjbDYRf84qEvJQJQPfltZQ5JJ68uCNiWA==
+X-Received: by 2002:a05:622a:5597:b0:560:261f:404c with SMTP id d75a77b69052e-56050b2ce9emr42700221cf.54.1797527228874;
+        Thu, 17 Dec 2026 09:07:08 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:48::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e3fsm48872211cf.20.2026.12.17.09.07.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:07:06 -0800 (PST)
+        Thu, 17 Dec 2026 09:07:08 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -89,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 13/36] bpf: Factor out the initialization of an arena's kernel range
-Date: Thu, 17 Dec 2026 18:06:15 +0100
-Message-ID: <c6906afa34e8b92cb76ae95b0266ee9c6842c47e.1797527075.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 14/36] bpf: Factor out the fault lookup of an arena's kernel range
+Date: Thu, 17 Dec 2026 18:06:16 +0100
+Message-ID: <7577780be212831c820be6d6ab41b1f145aee7dd.1797527075.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
 References: <cover.1797527075.git.memxor@gmail.com>
@@ -104,65 +103,136 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2051; h=from:subject:message-id; bh=rj+Jky/u4Iz3s0mLkuasSI7T/u8Kmmx4YPrz1qdW0rM=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTC0mZvf8yayLWg9JJjEXdi6OuiTKohHJKKHiVn4zeYlC PU9HKQuDGBeDrJgiS8n/fUzGJyp/B9ou44aZw8oEMoSBi1MAJrLhHyPDqw+/jbezOAuvigk9csbkyw edU1csjVKela8v2XI95x7THob/GVreS3pzQ/StpyuVHjW4YNXxbt53pYf8/h53+zJi0oP4AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4830; h=from:subject:message-id; bh=X2afhV4AhSR52pzIyDdaf7eSkMAKIiBIr4ymeVSkkX8=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTC0p+f7hNYsOnF5z4YzJvOrOe4t+iXTozFZvOmm+u0fv zGq9jlIWBjEuBlkxRZaS//uYjE9U/g60XcYNM4eVCWQIAxenAEzEpofhv+ve2h3MDVGai1mN/a/YTd Esfdo0K/dFgU3XrUnmwk1nVBgZDu775X3PcGrs9Sq+ool5XuuezvgoMPWQeMLWboPJp/Q3cAIA
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-arena_map_alloc() sets up the free page tree, its lock and the free work
-of the raw arena inline. Move that into arena_base_init(), which takes
-the number of pages that start out free, so that another kernel range
-can be set up the same way. No functional change.
+The arena page fault handler finds the arena of a faulting address in a
+latch tree, which arena_map_alloc() and arena_map_free() update
+directly. Wrap the three operations in arena_publish(), arena_unpublish()
+and arena_find(), so that a map can register more than one kernel range.
+arena_unpublish() also waits for queued frees, as arena_map_free() did.
+Say in arena_map_destroy() what makes the teardown walk safe. No
+functional change.
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- kernel/bpf/arena.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ kernel/bpf/arena.c | 63 ++++++++++++++++++++++++++++++----------------
+ 1 file changed, 42 insertions(+), 21 deletions(-)
 
 diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
-index 6a9bf82e6af6..1876de066a50 100644
+index 1876de066a50..93bbb2faf3ab 100644
 --- a/kernel/bpf/arena.c
 +++ b/kernel/bpf/arena.c
-@@ -191,6 +191,16 @@ static const struct latch_tree_ops arena_tree_ops = {
- 	.comp = arena_tree_comp,
- };
+@@ -201,6 +201,36 @@ static int arena_base_init(struct arena_base *base, u32 count)
+ 	return range_tree_set(&base->rt, 0, count);
+ }
  
-+static int arena_base_init(struct arena_base *base, u32 count)
++/* Let the arena page fault handler find the kernel range with arena_find(). */
++static void arena_publish(struct arena_base *base)
 +{
-+	init_llist_head(&base->free_spans);
-+	init_irq_work(&base->free_irq, arena_free_irq);
-+	INIT_WORK(&base->free_work, arena_free_worker);
-+	raw_res_spin_lock_init(&base->spinlock);
-+	range_tree_init(&base->rt);
-+	return range_tree_set(&base->rt, 0, count);
++	guard(spinlock)(&arena_tree_lock);
++	latch_tree_insert(&base->tnode, &arena_tree, &arena_tree_ops);
++}
++
++/*
++ * Hide the range from arena_find() and wait for queued frees. The caller must
++ * wait for RCU readers before it tears the range down.
++ */
++static void arena_unpublish(struct arena_base *base)
++{
++	spin_lock(&arena_tree_lock);
++	latch_tree_erase(&base->tnode, &arena_tree, &arena_tree_ops);
++	spin_unlock(&arena_tree_lock);
++
++	irq_work_sync(&base->free_irq);
++	flush_work(&base->free_work);
++}
++
++/* Called under RCU, including from the arena page fault handler. */
++static struct arena_base *arena_find(unsigned long addr)
++{
++	struct latch_tree_node *node;
++
++	node = latch_tree_find((void *)addr, &arena_tree, &arena_tree_ops);
++	return node ? container_of(node, struct arena_base, tnode) : NULL;
 +}
 +
  static long arena_map_peek_elem(struct bpf_map *map, void *value)
  {
  	return -EOPNOTSUPP;
-@@ -399,22 +409,17 @@ static struct bpf_map *arena_map_alloc(union bpf_attr *attr)
- 		arena->user_vm_end = arena->user_vm_start + vm_range;
- 
- 	INIT_LIST_HEAD(&arena->vma_list);
--	init_llist_head(&arena->raw.free_spans);
--	init_irq_work(&arena->raw.free_irq, arena_free_irq);
--	INIT_WORK(&arena->raw.free_work, arena_free_worker);
- 	bpf_map_init_from_attr(&arena->map, attr);
- 
- 	arena->raw.scratch_page = bpf_alloc_page(NUMA_NO_NODE, true);
- 	if (!arena->raw.scratch_page)
- 		goto err_free_arena;
- 
--	range_tree_init(&arena->raw.rt);
--	err = range_tree_set(&arena->raw.rt, 0, attr->max_entries);
-+	err = arena_base_init(&arena->raw, attr->max_entries);
- 	if (err)
- 		goto err_free_scratch;
- 	mutex_init(&arena->lock);
- 	mutex_init(&arena->zap_mutex);
--	raw_res_spin_lock_init(&arena->raw.spinlock);
- 	err = populate_pgtable_except_pte(&arena->raw);
+@@ -424,9 +454,7 @@ static struct bpf_map *arena_map_alloc(union bpf_attr *attr)
  	if (err)
  		goto err_destroy_rt;
+ 
+-	spin_lock(&arena_tree_lock);
+-	latch_tree_insert(&arena->raw.tnode, &arena_tree, &arena_tree_ops);
+-	spin_unlock(&arena_tree_lock);
++	arena_publish(&arena->raw);
+ 
+ 	return &arena->map;
+ 
+@@ -474,10 +502,8 @@ static void arena_map_destroy(struct work_struct *work)
+ 					     destroy_work);
+ 
+ 	/*
+-	 * free_vm_area() calls remove_vm_area() that calls free_unmap_vmap_area().
+-	 * It unmaps everything from vmalloc area and clears pgtables.
+-	 * Call apply_to_existing_page_range() first to find populated ptes and
+-	 * free those pages.
++	 * Fault handlers that found the arena before arena_unpublish() have
++	 * finished. Free the data pages before free_vm_area() clears their PTEs.
+ 	 */
+ 	apply_to_existing_page_range(&init_mm, arena->raw.start, arena->raw.end - arena->raw.start,
+ 				     existing_page_cb, &arena->raw);
+@@ -501,13 +527,7 @@ static void arena_map_free(struct bpf_map *map)
+ 	if (WARN_ON_ONCE(!list_empty(&arena->vma_list)))
+ 		return;
+ 
+-	spin_lock(&arena_tree_lock);
+-	latch_tree_erase(&arena->raw.tnode, &arena_tree, &arena_tree_ops);
+-	spin_unlock(&arena_tree_lock);
+-
+-	/* Ensure no pending deferred frees */
+-	irq_work_sync(&arena->raw.free_irq);
+-	flush_work(&arena->raw.free_work);
++	arena_unpublish(&arena->raw);
+ 
+ 	INIT_RCU_WORK(&arena->destroy_work, arena_map_destroy);
+ 	queue_rcu_work(system_dfl_wq, &arena->destroy_work);
+@@ -1446,7 +1466,7 @@ bool bpf_arena_handle_page_fault(unsigned long addr, bool is_write, unsigned lon
+ {
+ 	static DEFINE_RATELIMIT_STATE(rs, DEFAULT_RATELIMIT_INTERVAL,
+ 				     DEFAULT_RATELIMIT_BURST);
+-	struct latch_tree_node *node;
++	struct arena_base *base;
+ 	struct bpf_arena *arena;
+ 	struct bpf_prog *prog;
+ 	unsigned long kbase;
+@@ -1461,16 +1481,17 @@ bool bpf_arena_handle_page_fault(unsigned long addr, bool is_write, unsigned lon
+ 	rcu_read_lock();
+ 	prog = bpf_prog_find_from_stack();
+ 	arena = prog ? prog->aux->arena : NULL;
+-	if (!arena || arena_tree_comp((void *)page_addr, &arena->raw.tnode)) {
+-		node = latch_tree_find((void *)page_addr, &arena_tree, &arena_tree_ops);
+-		if (!node)
++	base = arena ? &arena->raw : NULL;
++	if (!base || arena_tree_comp((void *)page_addr, &base->tnode)) {
++		base = arena_find(page_addr);
++		if (!base)
+ 			goto out;
+-		arena = container_of(node, struct arena_base, tnode)->arena;
+ 	}
+-	kbase = bpf_arena_get_kern_vm_start(arena);
++	arena = base->arena;
++	kbase = base->start;
+ 
+ 	apply_to_page_range(&init_mm, page_addr, PAGE_SIZE,
+-			    apply_range_set_scratch_cb, arena->raw.scratch_page);
++			    apply_range_set_scratch_cb, base->scratch_page);
+ 	flush_vmap_cache(page_addr, PAGE_SIZE);
+ 
+ 	/*
 -- 
 2.53.1-Meta
 
