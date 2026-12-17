@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527248;
-	b=rZOeSxwIRdZ14tDnWmrNR0tDF2e09RG+SrE5v5g4Y48pJhJ2GDwqJioLjWb1eeliNvBZ
-	 7AeSkkHIrDDyG5akxU6+7KGoglmR5+57MTlCNNeoEw6dP5DTZNnX5PPM2d2Y+8NHaUDyG
-	 vlnxc5E6Nvq+IuP/wHayoAJCfWz/CG4JOxGVM/44osp3H/2fPFuip/+MWHiOJkARfw7UR
-	 Cf8xi2IboL4pTtY2QKXalo5QIB5Ysbd7I1ND4sJv3VUlRrilXjU6jY6oopp/MQn0sxO2G
-	 EMeGTN57TjkWFSFsv8/qSQbXX/4Bn+iqf1IYba0hPLv7L+5j0M9DH8DNF9dCqI5YDXg==
+	t=1797527250;
+	b=mkrgY2Uy7M0avGtxghai8Eoxoh6bBi5Ew5NbY3gCIAt60thaOO+3Cd04TCwFz3YBQYgd
+	 Wr07hEwf2Er8tttuMtmaJiHfLH/y9h1J6O1qd2YBsv+TA4Hj56zK0Tg2CEZGGcoxGiWgW
+	 pLn/H8CYuBIueWYhqLNH+HS/QLBAYLfM05w2vFW8O9sbdFk/LCkpFvbR6Xjh4rWX4unF5
+	 BrstlTuISgGAS6I59oRE9ZaRzNBcSq+CPYQ0UlnwFQubOxDu4gCC4rxIRkVNigrkYbvHV
+	 ktLdg7jg63KKawGBCZuY9olzOYwfHIcxGDhNTAvmDZ3kAEAUu0UJ9thfwgW3WchSC0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527250;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=3N42zimhs8vvgQljs6C7YBahiKabUqaAlMdkFbR/MsA=;
-	b=srnWx/T/1rvxsCqtRN1VA/hetNncQ+Tfv/OstfWmYDvoFsO/nH/9zR3/b+t4ywmbBrPn
-	 LS7Lb3n4zVJQn/hku3GPSaiKzprayzoq/qmqpSPY2bIVSFsIlCpW0tVaItGX6FGzzamNL
-	 JSLDmIcJH83LVPEr5Nvt+Rfnkf/xiw5L92j5S9BJImaDFp7DHsHnA/iy3lKrIqsfKEGNR
-	 6O2INgdrJyjRD2dckpvJDxE8hkgLuxasqCgtl2CIHM0XR6G6pH9T6vABD3vIRee0ACSHn
-	 4xcqAXmEOuCkM866GVRa9SIMj9waJa0JCBoBAVzOxEOBDHD0kWPLcTep7vhqSJJw1qw==
+	bh=HRLiIqNYD1ow7ZBBM2/THfi+NDzz2Ay+UQQ3nD0Am3E=;
+	b=xkIbZ0p1zN3Uc/YZ3OPtJwoLgc8jg0Cuz/CpvBmj+16I2Z/Ri4S4GSNgSVfGKmqKU/3I
+	 yVBsok/NLzoLzXhzJVupP2/sY43NRKJ0cxyfNha58cGE93cuq8TwXtpnLqZquAr2ZnMlZ
+	 eLk68mndtdmPGAfc0+EwSjXPd+kKR8zOzt3D2hrRNJK/xKWcNpRCkZezWCFsXUHygjJme
+	 AMDW4+N1Bn11mcs2Up4KtaaSXU3kI+Eb1lMr+eA53Z3FnbQMo6GWcarcghfNkynJXmQ+O
+	 4Irs29lw8OuR80AvGlax/biBHduCt9Cnj0K/qcGeFn39fvrNLTUhF+mQc7VxRS0uocw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZsUY5Ep;
-	arc=none smtp.remote-ip=74.125.230.200
-Received: from mail-qk2-f8.google.com (mail-qk2-f8.google.com [74.125.230.200])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QeaiFV57;
+	arc=none smtp.remote-ip=74.125.230.135
+Received: from mail-qv2-f7.google.com (mail-qv2-f7.google.com [74.125.230.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5081606A329
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5081606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C66606A329
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9C66606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZsUY5Ep
-Received: by mail-qk2-f8.google.com with SMTP id af79cd13be357-94968d4ab7aso58024485a.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QeaiFV57
+Received: by mail-qv2-f7.google.com with SMTP id 6a1803df08f44-92443d5db3fso4956906d6.0
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527247; x=1798132047; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527249; x=1798132049; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3N42zimhs8vvgQljs6C7YBahiKabUqaAlMdkFbR/MsA=;
-        b=MZsUY5EpZRStuhcNyXuWJ7pTYh876wqNFyjYPlKb7CyWYZujkPhsrf7b8cON06ye+1
-         HXIyj5vA27jfZAFCeTzbcQ8OAX8YC7iY/vLOaA3Ctrfvc0EP+7XbGgI2KrOH5Ew5enLz
-         bodp/HATsF05R4g4RfXKpEQOSVEf/F8orComjwg+shQch1D2U0pgiXeFuDoSZ0//RjGx
-         UgBcpNkr6HDTMe0plRhaLzBs/Xrtb/s/OF54wyfYQSDIqxFFyC2YVYZlQ+9bq11sSvvj
-         oHRcA5bp6V+Wsm5S8kLAVbs4J+Sicco6okRu/WfjL0yGiGYLLHxuIVjIH15Rr4u36Ro6
-         KmoQ==
+        bh=HRLiIqNYD1ow7ZBBM2/THfi+NDzz2Ay+UQQ3nD0Am3E=;
+        b=QeaiFV57FbHfj7QurPhWZb7ucA26HBNUn6b5z2OblIz1rx6kLvqFZFWr4MVlDGcxud
+         FF+ih6QxXttu5k0/l8QUMzTuScS+N+BTJEE5i2Akx45+QYrRETQkAq2uDdEysOUApnVN
+         vvpvF+pAgiuC1Ilh7/CK7IrpwHTw8Yc8QlGAtpsKGTr314ar2E7F9T673svr6JN2J5yp
+         QMnv8+mB/zCmAKveroVKaYXoOcvwl+ISjebDm1XCYkBNp0TNFtJ+t5e87GiLzYtzi5PG
+         MIuBldJT0k8HZ6OBiRO40eEnAeTjTcLG1st4YxVE6RTcbYNO7vrS7UKJua4LfkMfe3DK
+         hhiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527247; x=1798132047;
+        d=1e100.net; s=20260707; t=1797527249; x=1798132049;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3N42zimhs8vvgQljs6C7YBahiKabUqaAlMdkFbR/MsA=;
-        b=Lhk1umU5UPGOx/jmtTVl32jXDrZXwCwucTgm4KTYiBgJw9Zk6NZ72xJC54sw8/ZkSd
-         OXrZ3wYOcuFwsEnJlUm9yXsjbZLLHDYQbSildY5l6hJVIvbwWVL5fzdx011BD1lXG91k
-         TfXjoP/BU1Y3ZTqS6GKNpuypfcuYoWotw+xQQIGU7+9UNdqjLEsMq8jr3alXjS8+UbUp
-         Lb14jOioGx+HWfE/s7ZtCJIEzo6RHx6syBnr8DT5g5et0VE4XHk0ag4BtzKRt9HeJuDu
-         8kErrHzSVFQnkLynNlczU5XdX7K00eBwT+RUWhRAAPqL2ygO81IwAIl/BgvJEWyshUI0
-         OPVQ==
-X-Gm-Message-State: AB4q+uGvfFyXVlk9OEc4EFeu6HJ2335ZRP48n27cWShUMCO4fPalV4W7
-	+SBH4RdLdxH8cYD5c0AntsWr9JCO22SQ8c4RYRjy0bWZ69ZOwnAU8KNMRMaMUUfclmE=
-X-Gm-Gg: AZFdTZfVns6P97uoFBfOOa9m1Qkn27J1T1DysxvIf0RvcasC1FOLMejL8BJ1FWpjmEE
-	Uvpg8eO3w2qEhAfIkHNIGqCp5z99i/NMBLSEwqFG2A7hUJuhQx6htOpluH8a0LZ4/3nNeJB6fTT
-	c5c58R00CMlcEcybi5PQTDR4+hkjysD4A7BIUpo+5Bobi5lOEYgyaGUiWpEsOfOJ9hWWcMEQEUp
-	dxsRAp2tN0a98yBdzefhEGt4hfjgirJd+0XLauU79DKDhrtX9AREUFxFKOeYxyTH/p0jCw9T43k
-	xF8HqPIX/n1NYX1WsLiT3leLyMBjZJz3lYqv6oS5cxkKzKu/WLFvpwyDhs4PK7nmuwU3yIFCuz5
-	MZ4CgfdSpez5jBguOyJUwHHi+mtFQQEhqnus+PKk5MAjQXVWweZCB8RPOR04/TA/IN8IRA7xyEB
-	w+nt6yBXqd8BKq1um4nycot4vn6F/yzYwuI6bbaKWASeMVquronxEGaUV+cfwkM7Y7zSHGOfqK9
-	WeH0UuBk1W5LY6VJTiOFH6aKdLVT16Cr0fhdRblsP5ZpbM/IA/zRLiunFlYvvJ9yWOZgZHzNiLa
-	2rorlCXPlWFnwYC+3FweqGPb872S2w/9ltmcfcEkoeLPwIcZuocP8L/QXegYMAfDSXOpQtddLnO
-	214mEKSBn3BHsziNpqG9z2V7ntnTZ4bUosYEaW5rAH91MQb/4nWlMmqv4PA==
-X-Received: by 2002:a05:620a:28cb:b0:94c:9e64:a808 with SMTP id af79cd13be357-94f0e9791ffmr436076485a.5.1797527246600;
-        Thu, 17 Dec 2026 09:07:26 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:73::])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f7a35b1sm451553585a.43.2026.12.17.09.07.26
+        bh=HRLiIqNYD1ow7ZBBM2/THfi+NDzz2Ay+UQQ3nD0Am3E=;
+        b=0c7QQBm40jh+q+9LTZCc2fNJIAPMBVjgaqNqHVVFYR+XiMowPiMXmRRwUMfBlDkS61
+         MJXayByL1fSrQHAqajmyHrtjZyGWwnoclxbp6mURSzwPwM3YW+DjcNmJwMuSanfml+nb
+         jj/BZesQQmnZVGPdkIM2ztPaPERl0+r3OVzG9NxpfORRYZg7fXO6CXZVjqgai6vKcGro
+         MVmKafJbCN3/sTvSbqWJdcl6iVdDuVgd3wdYzFkA3+UF8KFDQoZDrcqv+0LloxjHxJ5u
+         gZnd25fqEBJjGbR/qhCrYkqGsI1CSK7gh+8BzMf+VSDl+DvRFFEOm69NRYtQBu84Xjtw
+         bbrQ==
+X-Gm-Message-State: AB4q+uFee5wV2MQf7vlsAcp2KpeDMMQsaDjOEfaoDRWzGqsXEUTWU4Q8
+	F0SJnWUpPTbl7dDRijIS3SoeGRijtBdkIdmtl15G5TQNJE2YnHDqmJSdd068ts0uXH0=
+X-Gm-Gg: AZFdTZfOd+n9WhkHkHD3xImIW1DXea9DMG0+S5G5zb7BReDR4FOxp04qEYkqFhL2Ht3
+	SUFkbkN1IAifRkY6CRd9uKDvHkG6O72I/amEbsBg2RS5axOfwPHkFR7HyEfgl+dKqVxNaC1CxOg
+	5xRq0/3AqAkm7o7xubxm/ErUQj0ox4uXEjT0j6oy1CxtRprRWY1C1lHs7di4h3pbIXTpTbwZr7t
+	LToBR8CRG02Gk0CPhD/9jARn8pF1yLu4YTXSUvXgqR6i2DLsOW/rKmabBylzHtad1w1UAjxxmb2
+	nMK90OdYn0cLBsCXFBxI9YJsWZBnbK7JXyAe0k7Tr1H7mdVWEtjS+v5PhOqXUbf2PeWLetUhm2/
+	prWE0/5yorMqk118agPEyTMpa7Xg9TiJQC3DwSw1ybo6zjy0IZSTuk8KVXTVkI3KI8NBR6j9Sdf
+	VwGpH5LDgsLeNr+N2vdNN1CubLEY42Iy50L+buIzBdexEoi6vRE11l+GwcG6ZcifbQUPM+zmt7U
+	TIosrlnJ3y8KfOvW2WrwfpA4m8yiwR3VzLp5gYFwzEenZnFiHP7/hpsd9od/7Epf6W14WyAsqbj
+	r+8/+8HPJbMI+zVyF2xoDfabedsJZNfwNVRnBMRqx80YyJmQfu3OuFMHLxUjA3Ux+hTAKLwEOAL
+	20FZ70bR2Y+7+iO92xAjP+v64bh/CIRB2nvSIuPNiaTitzoE4Q2bHjJeiRA==
+X-Received: by 2002:a05:6214:dc1:b0:924:435e:e2a0 with SMTP id 6a1803df08f44-9245337364amr46314176d6.40.1797527248288;
+        Thu, 17 Dec 2026 09:07:28 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:5c::])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fd35fsm48804076d6.23.2026.12.17.09.07.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:07:26 -0800 (PST)
+        Thu, 17 Dec 2026 09:07:27 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 25/36] bpf: Add a typed arena pointer type and check accesses through it
-Date: Thu, 17 Dec 2026 18:06:27 +0100
-Message-ID: <5f856761c862d66842f506d5cc90f981c1049c2c.1797527075.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 26/36] bpf: Cancel the program on a fault in a typed arena object
+Date: Thu, 17 Dec 2026 18:06:28 +0100
+Message-ID: <834bd009a69d28ed69a49fbc0de8064242d08079.1797527075.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
 References: <cover.1797527075.git.memxor@gmail.com>
@@ -103,404 +103,705 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=16100; h=from:subject:message-id; bh=w6Hd8RTzbU430iQ6BBWxDV22UvMoECP2quUupIDkp0k=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTN1w4c3mNyXZ/99U7642uz4rwnSmlWDJnVVh0iEly41O PfDrKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZQIYwcHEKwETyXjL8z1r/aKabT+TN++1dK0I2C5 9kc+3at9rvZMHmV++/JduvzGFkaPtjWXqp5UjR697d2wtOTNhRuL9TeL/qnw/sfW8yzXa/4gUA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=31878; h=from:subject:message-id; bh=UeyLy44CZeM677mvu7J4D05pSP+61IugBLXbXwecfOM=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTP0DU8Bt0z1dtuY7ngo9dXt53+qGYOkza4OJIdFLHtcz lxt1lLIwiHExyIopspT838dkfKLyd6DtMm6YOaxMIEMYuDgFYCJKLxkZdgcLVjh9nXci+te63kUOJv qxT99mmigZuvQ4rDj7YG5mCiPDpMiH64Suf/NmWWN7zDxu9g/unTNji+06P2yfv33OX6UUZgA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-A typed arena holds objects of one struct with special fields, one per
-slot, so each slot has the layout of that struct. A program can then use
-such an object like a map value: read and write its members at known
-offsets, and reach its kptrs only through bpf_kptr_xchg() and the atomic
-exchange instruction. For that the verifier needs a pointer type that
-names the struct, and the struct's field record.
+Typed arenas are mapped chunk by chunk, so a typed arena pointer can
+point to an object without a page, and the verifier cannot tell. Make
+such faults cancel the program, as they do in the raw arena. There are
+three cases.
 
-Add the flag MEM_TYPED_ARENA for PTR_TO_BTF_ID. The btf_id of such a
-register is a struct in the program's BTF, and the register points into
-the struct's typed arena. The field record belongs to the typed arena,
-struct bpf_typed_arena. env->typed_arenas holds the typed arenas that the
-program uses, and reg_btf_record() now takes env to look the struct's
-BTF ID up there.
+An access by the program. check_arena_site() makes an access through a
+typed arena pointer a fault site, and bpf_convert_ctx_accesses()
+rewrites it to BPF_PROBE_MEM32 or BPF_PROBE_ATOMIC, so that it shares
+the exception table entries and landing pads of raw arena accesses. A
+typed arena pointer is already a kernel address, so the instruction is
+marked typed_access, and the x86-64 and arm64 JITs, the only ones with
+typed arenas, do not add the arena base to it. Objects start at slot
+boundaries, so the verifier's alignment check of the offset holds for
+the address too, and x86-64 leaves out the run-time alignment check
+that it emits for other arena atomics. An atomic instruction on a typed
+arena object is accepted only where the JIT supports it for arena.
 
-check_typed_arena_access() checks an access through such a pointer before
-btf_struct_access() walks the struct:
+A helper or kfunc that is given a typed arena object. This is a call
+with an arena pointer: if the helper faults in the object, the arena
+page fault handler maps scratch memory there, the helper finishes on
+it, and the program is cancelled when the call returns.
 
-  - The offset must be constant and the access inside the struct, so that
-    the verifier knows which member it touches.
-  - The access must not overlap a special field.
+bpf_kptr_xchg() on a typed arena object. Where the JIT inlines it,
+bpf_do_misc_fixups() turns the call into the atomic exchange
+instruction, so the verifier treats the call as that access by the
+program, which can fault before the exchange. The landing pad then has
+to release the pointer that the program passed in, so, as with the
+exchange instruction, the function gets no hidden slots for references.
+In a function that cannot be cancelled a faulting access is skipped,
+which would lose that pointer, so the exchange stays a plain atomic
+instruction there. Its fault reaches the arena page fault handler like
+a fault in kernel code, the exchange is made in scratch memory, and the
+kptr is dropped when the typed arena is destroyed.
 
-check_ptr_to_btf_access() lets the program write such an object, as it
-lets it write an object of bpf_obj_new(). btf_struct_access() walks the
-struct as for an object of bpf_obj_new(), but loads every pointer member
-of a typed arena object as a scalar: the verifier cannot trust what the
-program stored in its own memory, whatever the declared type. Objects of
-bpf_obj_new() keep loading a pointer to a non-struct type as a read-only
-untrusted pointer.
-
-bpf_kptr_xchg() and the atomic exchange instruction take a kptr field of
-such an object, checked against the same record. Kfuncs that take a
-pointer to a struct, such as bpf_obj_drop(), do not take these pointers:
-the object belongs to its typed arena. The verifier log shows the type
-with a typed_arena_ prefix.
+These instructions are rewritten differently from other accesses and
+calls. One instruction cannot access a typed arena object on one path
+and other memory on another, and one call instruction has to be the
+same kind of call on all paths: a call with an arena pointer, an
+inlined access to a typed arena object, or neither. arena_call of the
+instruction records the kind, and a program that mixes them is
+rejected.
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- include/linux/bpf.h          |  3 ++
- include/linux/bpf_verifier.h | 16 ++++++
- kernel/bpf/btf.c             | 12 +++--
- kernel/bpf/log.c             |  5 +-
- kernel/bpf/verifier.c        | 97 +++++++++++++++++++++++++++++-------
- 5 files changed, 109 insertions(+), 24 deletions(-)
+ arch/arm64/net/bpf_jit_comp.c | 23 ++++++-----
+ arch/x86/net/bpf_jit_comp.c   | 75 ++++++++++++++++++++++-------------
+ include/linux/bpf.h           |  2 +
+ include/linux/bpf_verifier.h  |  6 +++
+ kernel/bpf/arena.c            | 19 +++++++--
+ kernel/bpf/core.c             | 13 ++++++
+ kernel/bpf/fixups.c           | 59 ++++++++++++++++++++++++---
+ kernel/bpf/pads.c             |  9 ++++-
+ kernel/bpf/verifier.c         | 51 ++++++++++++++++++++----
+ 9 files changed, 200 insertions(+), 57 deletions(-)
 
+diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+index 587f604f8504..49ddf6014135 100644
+--- a/arch/arm64/net/bpf_jit_comp.c
++++ b/arch/arm64/net/bpf_jit_comp.c
+@@ -1287,12 +1287,13 @@ static u8 emit_atomic_addr(u8 reg, s32 off, const u8 tmp, struct jit_ctx *ctx)
+ 	return tmp;
+ }
+ 
+-static int emit_atomic_ld_st(const struct bpf_insn *insn, struct jit_ctx *ctx)
++/* @typed: the access is to arena through a typed pointer, a kernel address. No base is added. */
++static int emit_atomic_ld_st(const struct bpf_insn *insn, struct jit_ctx *ctx, bool typed)
+ {
+ 	const s32 imm = insn->imm;
+ 	const s16 off = insn->off;
+ 	const u8 code = insn->code;
+-	const bool arena = BPF_MODE(code) == BPF_PROBE_ATOMIC;
++	const bool arena = BPF_MODE(code) == BPF_PROBE_ATOMIC && !typed;
+ 	const u8 arena_vm_base = bpf2a64[ARENA_VM_START];
+ 	const u8 dst = bpf2a64[insn->dst_reg];
+ 	const u8 src = bpf2a64[insn->src_reg];
+@@ -1371,7 +1372,7 @@ static int emit_atomic_ld_st(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 	return 0;
+ }
+ 
+-static int emit_lse_atomic(const struct bpf_insn *insn, struct jit_ctx *ctx)
++static int emit_lse_atomic(const struct bpf_insn *insn, struct jit_ctx *ctx, bool typed)
+ {
+ 	const u8 code = insn->code;
+ 	const u8 arena_vm_base = bpf2a64[ARENA_VM_START];
+@@ -1381,7 +1382,7 @@ static int emit_lse_atomic(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 	const u8 tmp2 = bpf2a64[TMP_REG_2];
+ 	const u8 tmp3 = bpf2a64[TMP_REG_3];
+ 	const bool isdw = BPF_SIZE(code) == BPF_DW;
+-	const bool arena = BPF_MODE(code) == BPF_PROBE_ATOMIC;
++	const bool arena = BPF_MODE(code) == BPF_PROBE_ATOMIC && !typed;
+ 	const s16 off = insn->off;
+ 	u8 reg = dst;
+ 
+@@ -2590,6 +2591,8 @@ static int build_insn(const struct bpf_verifier_env *env, const struct bpf_insn
+ 	const int i = insn - ctx->prog->insnsi;
+ 	const bool is64 = BPF_CLASS(code) == BPF_ALU64 ||
+ 			  BPF_CLASS(code) == BPF_JMP;
++	/* A typed arena pointer is a kernel address. The arena base is not added. */
++	const bool typed = bpf_insn_typed_access(env, ctx->prog, i);
+ 	u8 jmp_op = BPF_OP(code);
+ 	s32 cmp_imm = imm;
+ 	u8 jmp_cond;
+@@ -3193,8 +3196,8 @@ static int build_insn(const struct bpf_verifier_env *env, const struct bpf_insn
+ 			emit(A64_MOVZ(1, dst, 0, 0), ctx);
+ 			emit(A64_B(2), ctx);
+ 		}
+-		if (BPF_MODE(insn->code) == BPF_PROBE_MEM32 ||
+-		    BPF_MODE(insn->code) == BPF_PROBE_MEM32SX)
++		if ((BPF_MODE(insn->code) == BPF_PROBE_MEM32 ||
++		     BPF_MODE(insn->code) == BPF_PROBE_MEM32SX) && !typed)
+ 			emit_arena_ldst(code, dst, src, off, tmp2, tmp, ctx);
+ 		else
+ 			emit_ldst(code, dst, src, off_adj, tmp, ctx);
+@@ -3231,7 +3234,7 @@ static int build_insn(const struct bpf_verifier_env *env, const struct bpf_insn
+ 		/* A zero comes from the zero register, any other imm through a register */
+ 		if (imm)
+ 			emit_a64_mov_i(1, tmp, imm, ctx);
+-		if (BPF_MODE(insn->code) == BPF_PROBE_MEM32)
++		if (BPF_MODE(insn->code) == BPF_PROBE_MEM32 && !typed)
+ 			emit_arena_ldst(code, imm ? tmp : A64_ZR, dst, off, tmp3, tmp2, ctx);
+ 		else
+ 			emit_ldst(code, imm ? tmp : A64_ZR, dst, off, tmp2, ctx);
+@@ -3255,7 +3258,7 @@ static int build_insn(const struct bpf_verifier_env *env, const struct bpf_insn
+ 	case BPF_STX | BPF_PROBE_MEM32 | BPF_H:
+ 	case BPF_STX | BPF_PROBE_MEM32 | BPF_W:
+ 	case BPF_STX | BPF_PROBE_MEM32 | BPF_DW:
+-		if (BPF_MODE(insn->code) == BPF_PROBE_MEM32)
++		if (BPF_MODE(insn->code) == BPF_PROBE_MEM32 && !typed)
+ 			emit_arena_ldst(code, src, dst, off, tmp2, tmp, ctx);
+ 		else
+ 			emit_ldst(code, src, dst, off, tmp, ctx);
+@@ -3274,9 +3277,9 @@ static int build_insn(const struct bpf_verifier_env *env, const struct bpf_insn
+ 	case BPF_STX | BPF_PROBE_ATOMIC | BPF_W:
+ 	case BPF_STX | BPF_PROBE_ATOMIC | BPF_DW:
+ 		if (bpf_atomic_is_load_store(insn))
+-			ret = emit_atomic_ld_st(insn, ctx);
++			ret = emit_atomic_ld_st(insn, ctx, typed);
+ 		else if (cpus_have_cap(ARM64_HAS_LSE_ATOMICS))
+-			ret = emit_lse_atomic(insn, ctx);
++			ret = emit_lse_atomic(insn, ctx, typed);
+ 		else
+ 			ret = emit_ll_sc_atomic(insn, ctx);
+ 		if (ret)
+diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+index 3937bdd155ee..0f4a9ba96df7 100644
+--- a/arch/x86/net/bpf_jit_comp.c
++++ b/arch/x86/net/bpf_jit_comp.c
+@@ -1460,10 +1460,19 @@ static void emit_ldsx(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int off)
+ 	*pprog = prog;
+ }
+ 
+-static void emit_ldx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, u32 index_reg, int off)
++/*
++ * The _index emitters serve the accesses to arena. @index_reg is X86_REG_R12,
++ * the arena base, or -1 for a typed arena pointer, which is a kernel address.
++ */
++static void emit_ldx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int index_reg, int off)
+ {
+ 	u8 *prog = *pprog;
+ 
++	if (index_reg < 0) {
++		emit_ldx(pprog, size, dst_reg, src_reg, off);
++		return;
++	}
++
+ 	switch (size) {
+ 	case BPF_B:
+ 		/* movzx rax, byte ptr [rax + r12 + off] */
+@@ -1486,10 +1495,15 @@ static void emit_ldx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, u32 i
+ 	*pprog = prog;
+ }
+ 
+-static void emit_ldsx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, u32 index_reg, int off)
++static void emit_ldsx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int index_reg, int off)
+ {
+ 	u8 *prog = *pprog;
+ 
++	if (index_reg < 0) {
++		emit_ldsx(pprog, size, dst_reg, src_reg, off);
++		return;
++	}
++
+ 	switch (size) {
+ 	case BPF_B:
+ 		/* movsx rax, byte ptr [rax + r12 + off] */
+@@ -1508,16 +1522,6 @@ static void emit_ldsx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, u32
+ 	*pprog = prog;
+ }
+ 
+-static void emit_ldx_r12(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int off)
+-{
+-	emit_ldx_index(pprog, size, dst_reg, src_reg, X86_REG_R12, off);
+-}
+-
+-static void emit_ldsx_r12(u8 **prog, u32 size, u32 dst_reg, u32 src_reg, int off)
+-{
+-	emit_ldsx_index(prog, size, dst_reg, src_reg, X86_REG_R12, off);
+-}
+-
+ /* STX: *(u8*)(dst_reg + off) = src_reg */
+ static void emit_stx(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int off)
+ {
+@@ -1553,10 +1557,15 @@ static void emit_stx(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int off)
+ }
+ 
+ /* STX: *(u8*)(dst_reg + index_reg + off) = src_reg */
+-static void emit_stx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, u32 index_reg, int off)
++static void emit_stx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int index_reg, int off)
+ {
+ 	u8 *prog = *pprog;
+ 
++	if (index_reg < 0) {
++		emit_stx(pprog, size, dst_reg, src_reg, off);
++		return;
++	}
++
+ 	switch (size) {
+ 	case BPF_B:
+ 		/* mov byte ptr [rax + r12 + off], al */
+@@ -1579,11 +1588,6 @@ static void emit_stx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, u32 i
+ 	*pprog = prog;
+ }
+ 
+-static void emit_stx_r12(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int off)
+-{
+-	emit_stx_index(pprog, size, dst_reg, src_reg, X86_REG_R12, off);
+-}
+-
+ /* ST: *(u8*)(dst_reg + index_reg + off) = imm32 */
+ static void emit_st_index(u8 **pprog, u32 size, u32 dst_reg, u32 index_reg, int off, int imm)
+ {
+@@ -1816,7 +1820,7 @@ static int emit_atomic_ld_st(struct bpf_verifier_env *env, u8 **pprog,
+ }
+ 
+ static int emit_atomic_ld_st_index(u8 **pprog, u32 atomic_op, u32 size,
+-				   u32 dst_reg, u32 src_reg, u32 index_reg,
++				   u32 dst_reg, u32 src_reg, int index_reg,
+ 				   int off)
+ {
+ 	switch (atomic_op) {
+@@ -1839,7 +1843,8 @@ static int emit_atomic_ld_st_index(u8 **pprog, u32 atomic_op, u32 size,
+ 
+ /*
+  * A fetching AND/OR/XOR can't be implemented with a single x86 insn, so do a
+- * CMPXCHG loop. @index_reg is X86_REG_R12 for an arena access or -1 otherwise.
++ * CMPXCHG loop. @index_reg is X86_REG_R12 for an access to the raw arena or -1
++ * otherwise.
+  * The caller has saved R0 in BPF_REG_AX and has substituted BPF_REG_AX for R0
+  * in @dst_reg and @src_reg.
+  *
+@@ -3125,6 +3130,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 		u32 jmp_op = BPF_OP(insn->code);
+ 		bool has_flags = false;
+ 		u32 fixup_flags;
++		int arena_idx;
+ 		s32 cmp_imm;
+ 		int fused;
+ 
+@@ -3153,6 +3159,8 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 			      false;
+ 		fixup_flags = bpf_insn_fault_unwinds(env, bpf_prog, i - 1) ?
+ 			      FIXUP_ARENA_UNWINDS : 0;
++		/* A typed arena pointer is a kernel address. The arena base is not added. */
++		arena_idx = bpf_insn_typed_access(env, bpf_prog, i - 1) ? -1 : X86_REG_R12;
+ 
+ 		/* prev is what has run right before insn */
+ 		if (test_bit(i - 1, ctx->jmp_target))
+@@ -3603,7 +3611,10 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 		case BPF_ST | BPF_PROBE_MEM32 | BPF_W:
+ 		case BPF_ST | BPF_PROBE_MEM32 | BPF_DW:
+ 			start_of_ldx = prog;
+-			emit_st_r12(&prog, BPF_SIZE(insn->code), dst_reg, insn->off, insn->imm);
++			if (arena_idx < 0)
++				emit_st(&prog, insn, dst_reg, insn->off);
++			else
++				emit_st_r12(&prog, BPF_SIZE(insn->code), dst_reg, insn->off, insn->imm);
+ 			goto populate_extable;
+ 
+ 			/* LDX: dst_reg = *(u8*)(src_reg + r12 + off) */
+@@ -3621,15 +3632,19 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 			start_of_ldx = prog;
+ 			if (BPF_CLASS(insn->code) == BPF_LDX) {
+ 				if (BPF_MODE(insn->code) == BPF_PROBE_MEM32SX)
+-					emit_ldsx_r12(&prog, BPF_SIZE(insn->code), dst_reg, src_reg, insn->off);
++					emit_ldsx_index(&prog, BPF_SIZE(insn->code), dst_reg, src_reg,
++							arena_idx, insn->off);
+ 				else if (BPF_SIZE(insn->code) == BPF_DW &&
+ 					 !test_bit(i, ctx->jmp_target) &&
+ 					 is_zext(insn + 1, dst_reg))
+-					emit_ldx_r12(&prog, BPF_W, dst_reg, src_reg, insn->off);
++					emit_ldx_index(&prog, BPF_W, dst_reg, src_reg, arena_idx,
++						       insn->off);
+ 				else
+-					emit_ldx_r12(&prog, BPF_SIZE(insn->code), dst_reg, src_reg, insn->off);
++					emit_ldx_index(&prog, BPF_SIZE(insn->code), dst_reg, src_reg,
++						       arena_idx, insn->off);
+ 			} else {
+-				emit_stx_r12(&prog, BPF_SIZE(insn->code), dst_reg, src_reg, insn->off);
++				emit_stx_index(&prog, BPF_SIZE(insn->code), dst_reg, src_reg,
++					       arena_idx, insn->off);
+ 			}
+ populate_extable:
+ 			{
+@@ -3907,7 +3922,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 				}
+ 				err = emit_atomic_fetch_rmw(&prog, insn, real_dst_reg,
+ 							    real_src_reg, X86_REG_R11,
+-							    X86_REG_R12, fault);
++							    arena_idx, fault);
+ 				if (err)
+ 					return err;
+ 				if (has_may_goto)
+@@ -3934,14 +3949,18 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
+ 				}
+ 				break;
+ 			}
+-			if (!bpf_atomic_is_load_store(insn))
++			/* The verifier has checked the alignment of a typed access. */
++			if (!bpf_atomic_is_load_store(insn) && arena_idx >= 0)
+ 				emit_arena_align_check(&prog, insn, dst_reg, tmp);
+ 			start_of_ldx = prog;
+ 
+ 			if (bpf_atomic_is_load_store(insn))
+ 				err = emit_atomic_ld_st_index(&prog, insn->imm,
+ 							      BPF_SIZE(insn->code), dst_reg,
+-							      src_reg, X86_REG_R12, insn->off);
++							      src_reg, arena_idx, insn->off);
++			else if (arena_idx < 0)
++				err = emit_atomic_rmw(&prog, insn->imm, dst_reg, src_reg,
++						      insn->off, BPF_SIZE(insn->code));
+ 			else
+ 				err = emit_atomic_rmw_index(&prog, insn->imm, BPF_SIZE(insn->code),
+ 							    tmp, src_reg, X86_REG_R12,
 diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 1cdea18cd4fa..2808693eb7b5 100644
+index 2808693eb7b5..bee3c99a6199 100644
 --- a/include/linux/bpf.h
 +++ b/include/linux/bpf.h
-@@ -971,6 +971,9 @@ enum bpf_type_flag {
- 	/* DYNPTR points to file */
- 	DYNPTR_TYPE_FILE	= BIT(20 + BPF_BASE_TYPE_BITS),
- 
-+	/* PTR_TO_BTF_ID is an object in a typed arena, at its kernel address. */
-+	MEM_TYPED_ARENA		= BIT(21 + BPF_BASE_TYPE_BITS),
-+
- 	__BPF_TYPE_FLAG_MAX,
- 	__BPF_TYPE_LAST_FLAG	= __BPF_TYPE_FLAG_MAX - 1,
- };
+@@ -1794,6 +1794,8 @@ bool bpf_insn_is_indirect_target(const struct bpf_verifier_env *env, const struc
+ 				 int insn_idx);
+ bool bpf_insn_fault_unwinds(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
+ 			    int insn_idx);
++bool bpf_insn_typed_access(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
++			   int insn_idx);
+ bool bpf_insn_maybe_misaligned(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
+ 			       int insn_idx);
+ int bpf_prog_fault_pad(const struct bpf_verifier_env *env, const struct bpf_prog *prog);
 diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 4c79d35c8bb0..eaab4477397f 100644
+index eaab4477397f..6247c41c97b1 100644
 --- a/include/linux/bpf_verifier.h
 +++ b/include/linux/bpf_verifier.h
-@@ -1990,6 +1990,10 @@ struct bpf_verifier_env {
- 	u32 loop_entry_cnt;		/* see loop_stack_entry.entry_id */
+@@ -1326,6 +1326,8 @@ struct bpf_insn_aux_data {
+ 	u64 non_sleepable:1; /* helper/kfunc may be called from non-sleepable context */
+ 	u64 cast_arena:1; /* addr_space_cast of an address in arena */
+ 	u64 cast_mov:1; /* addr_space_cast of a pointer that is not in arena, it's a move */
++	/* how a call passes pointers into arena, the same on all paths, see check_arena_call_site() */
++	u64 arena_call:2;
+ 	u64 loop_guard:1; /* may_goto is added in front of this instruction */
+ 	u64 needs_guard:1; /* these two: of the loop header, see bpf_flow_note_guards() */
+ 	u64 no_guard_edges:1;
+@@ -1359,6 +1361,7 @@ struct bpf_insn_aux_data {
+ 	u64 fault_skips:1; /* a fault is skipped: its subprog cannot be cancelled */
+ 	u64 fault_empty:1; /* in this pass a state that holds nothing passed without a record */
+ 	u64 fault_unwinds:1; /* in the final program a fault goes to 'fault_pad' of the subprog */
++	u64 typed_access:1; /* the address is a typed arena pointer: no arena base is added */
+ 	u64 unwind_goto_follows:1; /* the verifier added an unwind_goto after the insn */
+ 	u64 cancel_goto_follows:1; /* the verifier added a cancel_goto after the insn */
  	);
- 	struct bpf_verifier_state *cur_state; /* current verifier state */
-+	/* The typed arenas that the program uses, one reference each until bpf_check() ends. */
-+	struct bpf_typed_arena **typed_arenas;
-+	struct bpf_index typed_arena_index;
-+	u32 typed_arena_cnt;
- 	struct bpf_map **used_maps;	/* array of map's used by eBPF program */
- 	struct btf_mod_pair *used_btfs;	/* array of BTF's used by BPF program */
- 	struct bpf_index used_index;	/* address of a map or BTF -> entry of these two */
-@@ -2791,6 +2795,18 @@ static inline bool type_is_ptr_alloc_obj(u32 type)
- 	       !(type_flag(type) & PTR_UNTRUSTED);
+@@ -2486,6 +2489,7 @@ int bpf_flow_return(struct bpf_verifier_env *env, struct bpf_verifier_state *cal
+ int bpf_insert_sites(struct bpf_verifier_env *env);
+ int bpf_mark_subprogs_that_unwind(struct bpf_verifier_env *env, bool in_pass);
+ bool bpf_site_is_used(struct bpf_verifier_env *env, int i, const struct bpf_pad_plan *plan);
++bool bpf_helper_inlined_to_access(const struct bpf_verifier_env *env, int func_id, bool arena);
+ bool bpf_insn_is_iter_next(struct bpf_verifier_env *env, struct bpf_insn *insn);
+ bool bpf_insn_leaves_loop(struct bpf_verifier_env *env, int h, int n);
+ int bpf_insert_recursion_checks(struct bpf_verifier_env *env);
+@@ -3051,6 +3055,8 @@ struct bpf_call_arg_meta {
+ 	struct arg_raw_mem_desc arg_raw_mem;
+ 	/* the helper or kfunc gets a pointer into arena, see check_arena_call_site() */
+ 	bool arena_arg;
++	/* the helper is inlined into an access to arena through it, see check_func_arg() */
++	bool arena_access;
+ 
+ 	/* Only set by subprog */
+ 	bool subprog_may_change_pkt;
+diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+index 5e1c08fb4a86..2dcdcf22a3e7 100644
+--- a/kernel/bpf/arena.c
++++ b/kernel/bpf/arena.c
+@@ -1950,19 +1950,30 @@ unsigned long bpf_arena_fault(bool write, unsigned long addr, unsigned long faul
+ 			      unsigned long end, bool unwinds)
+ {
+ 	unsigned long pad = unwinds ? end : bpf_fault_unwind_target(end);
++	struct typed_region *r = NULL;
++	struct arena_base *base;
+ 	struct bpf_prog *prog;
+ 
+ 	/*
+-	 * The RCU read lock is held to safely traverse the latch tree, but we
+-	 * don't need its protection when accessing the prog, since it will not
+-	 * disappear while we are handling the fault.
++	 * The RCU read lock is held to safely traverse the latch trees, but we
++	 * don't need its protection when accessing the prog or a region of its
++	 * arena, since they will not disappear while we are handling the fault.
+ 	 */
+ 	rcu_read_lock();
+ 	prog = bpf_prog_ksym_find(fault_ip);
++	/*
++	 * A typed arena pointer is a kernel address in its region. An address
++	 * in the raw arena has the low 32 bits, and is in no region.
++	 */
++	base = arena_find(addr);
+ 	rcu_read_unlock();
++	if (base) {
++		r = arena_typed(base);
++		addr -= base->start;
++	}
+ 	if (prog && unwinds)
+ 		pad = prog->aux->fault_pad;
+ 	if (prog)
+-		__bpf_prog_report_arena_violation(prog, NULL, write, addr, fault_ip, pad != end);
++		__bpf_prog_report_arena_violation(prog, r, write, addr, fault_ip, pad != end);
+ 	return pad;
+ }
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index b7163471adca..482fc6a61e9c 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -2061,6 +2061,19 @@ bool bpf_insn_fault_unwinds(const struct bpf_verifier_env *env, const struct bpf
+ 	return env->insn_aux_data[insn_idx].fault_unwinds;
  }
  
-+/* A pointer to an object in a typed arena. */
-+static inline bool type_is_typed_arena_obj(u32 type)
++/*
++ * Is the access to arena at @insn_idx of @prog made through a typed arena
++ * pointer? That is a kernel address, and a JIT adds no arena base to it.
++ */
++bool bpf_insn_typed_access(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
++			   int insn_idx)
 +{
-+	return base_type(type) == PTR_TO_BTF_ID && type_flag(type) & MEM_TYPED_ARENA;
++	if (!env)
++		return false;
++	insn_idx += prog->aux->subprog_start;
++	return env->insn_aux_data[insn_idx].typed_access;
 +}
 +
-+/* An object of a program-BTF struct: allocated by the program, or in a typed arena. */
-+static inline bool type_is_local_obj(u32 type)
-+{
-+	return type & (MEM_ALLOC | MEM_TYPED_ARENA);
-+}
-+
- static inline bool type_is_non_owning_ref(u32 type)
+ bool bpf_insn_maybe_misaligned(const struct bpf_verifier_env *env, const struct bpf_prog *prog,
+ 			       int insn_idx)
  {
- 	return type_is_ptr_alloc_obj(type) && type_flag(type) & NON_OWN_REF;
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index 3597ba1b5594..10d855b7f2e6 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -8195,13 +8195,14 @@ int btf_struct_access(struct bpf_verifier_log *log,
- 	t = btf_type_by_id(btf, id);
- 	do {
- 		err = btf_struct_walk(log, btf, t, off, size, &id, &tmp_flag,
--				      field_name, !type_is_alloc(reg->type), arrays, &arrays_cnt);
-+				      field_name, !type_is_local_obj(reg->type), arrays, &arrays_cnt);
- 		switch (err) {
- 		case WALK_PTR:
--			/* For local types, the destination register cannot
-+			/*
-+			 * For local types, the destination register cannot
- 			 * become a pointer again.
- 			 */
--			if (type_is_alloc(reg->type)) {
-+			if (type_is_local_obj(reg->type)) {
- 				ret = SCALAR_VALUE;
- 				goto check_variable_offset;
- 			}
-@@ -8217,6 +8218,11 @@ int btf_struct_access(struct bpf_verifier_log *log,
- 			ret = PTR_TO_BTF_ID;
- 			goto check_variable_offset;
- 		case WALK_PTR_UNTRUSTED:
-+			/* Every pointer member of a typed arena object is plain memory. */
-+			if (type_is_typed_arena_obj(reg->type)) {
-+				ret = SCALAR_VALUE;
-+				goto check_variable_offset;
-+			}
- 			*flag = MEM_RDONLY | PTR_UNTRUSTED;
- 			ret = PTR_TO_MEM;
- 			goto check_variable_offset;
-diff --git a/kernel/bpf/log.c b/kernel/bpf/log.c
-index dfe40d866770..c1c80aa248a6 100644
---- a/kernel/bpf/log.c
-+++ b/kernel/bpf/log.c
-@@ -432,14 +432,15 @@ const char *reg_type_str(struct bpf_verifier_env *env, enum bpf_reg_type type)
- 			strscpy(postfix, "_or_null");
- 	}
- 
--	snprintf(prefix, sizeof(prefix), "%s%s%s%s%s%s%s",
-+	snprintf(prefix, sizeof(prefix), "%s%s%s%s%s%s%s%s",
- 		 type & MEM_RDONLY ? "rdonly_" : "",
- 		 type & MEM_RINGBUF ? "ringbuf_" : "",
- 		 type & MEM_USER ? "user_" : "",
- 		 type & MEM_PERCPU ? "percpu_" : "",
- 		 type & MEM_RCU ? "rcu_" : "",
- 		 type & PTR_UNTRUSTED ? "untrusted_" : "",
--		 type & PTR_TRUSTED ? "trusted_" : ""
-+		 type & PTR_TRUSTED ? "trusted_" : "",
-+		 type & MEM_TYPED_ARENA ? "typed_arena_" : ""
- 	);
- 
- 	snprintf(env->tmp_str_buf, TMP_STR_BUF_LEN, "%s%s%s",
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index a0c4b4d108ea..2e74d61b5632 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -390,13 +390,26 @@ static bool reg_not_null(struct bpf_verifier_env *env, const struct bpf_reg_stat
- 		type == CONST_PTR_TO_MAP;
- }
- 
--static struct btf_record *reg_btf_record(const struct bpf_reg_state *reg)
-+static struct bpf_typed_arena *find_typed_arena(struct bpf_verifier_env *env, u32 id)
-+{
-+	int i = bpf_index_find(&env->typed_arena_index, id);
-+
-+	return i < 0 ? NULL : env->typed_arenas[i];
-+}
-+
-+static struct btf_record *reg_btf_record(struct bpf_verifier_env *env,
-+					 const struct bpf_reg_state *reg)
- {
- 	struct btf_record *rec = NULL;
- 	struct btf_struct_meta *meta;
-+	struct bpf_typed_arena *ta;
- 
- 	if (reg->type == PTR_TO_MAP_VALUE) {
- 		rec = reg->map_ptr->record;
-+	} else if (type_is_typed_arena_obj(reg->type)) {
-+		ta = find_typed_arena(env, reg->btf_id);
-+		if (ta)
-+			rec = ta->record;
- 	} else if (type_is_ptr_alloc_obj(reg->type)) {
- 		meta = btf_find_struct_meta(reg->btf, reg->btf_id);
- 		if (meta)
-@@ -540,9 +553,10 @@ static bool subprog_is_exc_cb(struct bpf_verifier_env *env, int subprog)
- 	return subprog_info(env, subprog)->is_exception_cb;
- }
- 
--static bool reg_may_point_to_spin_lock(const struct bpf_reg_state *reg)
-+static bool reg_may_point_to_spin_lock(struct bpf_verifier_env *env,
-+				       const struct bpf_reg_state *reg)
- {
--	return btf_record_has_field(reg_btf_record(reg), BPF_SPIN_LOCK | BPF_RES_SPIN_LOCK);
-+	return btf_record_has_field(reg_btf_record(env, reg), BPF_SPIN_LOCK | BPF_RES_SPIN_LOCK);
- }
- 
- static bool type_is_rdonly_mem(u32 type)
-@@ -7204,6 +7218,39 @@ static int check_arena_member_load(struct bpf_verifier_env *env, struct bpf_reg_
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index 937f800992f3..f75c4d85d855 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -292,6 +292,8 @@ static void patch_list_adj_aux(struct bpf_prog *prog, struct bpf_insn_patch *p,
+ 			last->non_stack_access = false;
+ 			slot[i].fault_unwinds = last->fault_unwinds;
+ 			last->fault_unwinds = false;
++			slot[i].typed_access = last->typed_access;
++			last->typed_access = false;
+ 			slot[i].maybe_misaligned = last->maybe_misaligned;
+ 			last->maybe_misaligned = false;
+ 		} else if (bpf_is_mem_insn(&patch[i])) {
+@@ -1884,6 +1886,23 @@ static int insert_prologue(struct bpf_verifier_env *env, int s)
  	return 0;
  }
  
 +/*
-+ * A program can access a typed arena object at a constant offset inside its
-+ * struct, outside its special fields. Only helpers, kfuncs and the atomic
-+ * exchange instruction touch those.
++ * An atomic access to arena faults like any other access to arena, see check_arena_site(). Where
++ * the fault cannot cancel the program, the access is skipped. An exchange on a typed arena object
++ * stays a plain atomic there instead, because a skipped kptr exchange would lose the pointer that
++ * the program gave it. Its fault reaches the arena page fault handler, which maps scratch memory
++ * there, see bpf_arena_handle_page_fault(), and the exchange is made in scratch memory.
 + */
-+static int check_typed_arena_access(struct bpf_verifier_env *env, const struct bpf_reg_state *reg,
-+				    const char *tname, int off, int size)
++static void probe_arena_atomic(struct bpf_verifier_env *env, struct bpf_insn *insn,
++			       const struct bpf_insn_aux_data *aux)
 +{
-+	const struct btf_type *t = btf_type_by_id(reg->btf, reg->btf_id);
-+	const struct btf_record *rec = reg_btf_record(env, reg);
-+	s64 start;
-+	u32 i;
-+
-+	if (!tnum_is_const(reg->var_off)) {
-+		verbose(env, "variable offset access to struct %s in a typed arena\n", tname);
-+		return -EACCES;
-+	}
-+	start = reg->var_off.value + off;
-+	if (start < 0 || start + size > t->size) {
-+		verbose(env, "access beyond struct %s at off %lld size %d\n", tname, start, size);
-+		return -EACCES;
-+	}
-+	if (verifier_bug_if(!rec, env, "typed arena of struct %s has no record", tname))
-+		return -EFAULT;
-+	i = btf_record_first_field(rec, start);
-+	if (i < rec->cnt && rec->fields[i].offset < start + size) {
-+		verbose(env, "direct access to %s is disallowed\n",
-+			btf_field_type_name(rec->fields[i].type));
-+		return -EACCES;
-+	}
-+	return 0;
++	if (aux->typed_access && insn->imm == BPF_XCHG &&
++	    (aux->fault_skips || !bpf_jit_supports_unwind()))
++		return;
++	insn->code = BPF_STX | BPF_PROBE_ATOMIC | BPF_SIZE(insn->code);
++	env->prog->aux->num_exentries++;
 +}
 +
- static int check_ptr_to_btf_access(struct bpf_verifier_env *env,
- 				   struct bpf_reg_state *regs, struct bpf_reg_state *reg,
- 				   argno_t argno, int off, int size,
-@@ -7264,7 +7311,7 @@ static int check_ptr_to_btf_access(struct bpf_verifier_env *env,
- 		return -EACCES;
- 	}
+ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
+ {
+ 	struct bpf_subprog_info *subprogs = env->subprog_info;
+@@ -1985,9 +2004,11 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
+ 			    insn->code == (BPF_STX | BPF_ATOMIC | BPF_H) ||
+ 			    insn->code == (BPF_STX | BPF_ATOMIC | BPF_W) ||
+ 			    insn->code == (BPF_STX | BPF_ATOMIC | BPF_DW)) &&
+-			   env->insn_aux_data[i].ptr_type == PTR_TO_ARENA) {
+-			insn->code = BPF_STX | BPF_PROBE_ATOMIC | BPF_SIZE(insn->code);
+-			env->prog->aux->num_exentries++;
++			   (env->insn_aux_data[i].ptr_type == PTR_TO_ARENA ||
++			    type_is_typed_arena_obj(env->insn_aux_data[i].ptr_type))) {
++			env->insn_aux_data[i].typed_access =
++				env->insn_aux_data[i].ptr_type != PTR_TO_ARENA;
++			probe_arena_atomic(env, insn, &env->insn_aux_data[i]);
+ 			continue;
+ 		} else if (bpf_is_pad_goto(insn)) {
+ 			/* jit_subprogs() counts them too, but only for a prog with subprogs */
+@@ -2054,6 +2075,15 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_env *env)
+ 		}
  
--	if (env->ops->btf_struct_access && !type_is_alloc(reg->type) && atype == BPF_WRITE) {
-+	if (env->ops->btf_struct_access && !type_is_local_obj(reg->type) && atype == BPF_WRITE) {
- 		if (!tnum_is_const(reg->var_off)) {
- 			char tn_buf[48];
- 
-@@ -7287,10 +7334,13 @@ static int check_ptr_to_btf_access(struct bpf_verifier_env *env,
- 				"%s cannot write into ptr_%s at off=%d size=%d\n",
- 				reg_arg_name(env, argno), tname, off, size);
- 	} else {
--		/* Writes are permitted with default btf_struct_access for
--		 * program allocated objects (which always have id > 0).
+ 		ptr_type = env->insn_aux_data[i].ptr_type;
 +		/*
-+		 * Writes are permitted with default btf_struct_access for
-+		 * program allocated objects (which always have id > 0) and
-+		 * for typed arena objects, see check_typed_arena_access().
- 		 */
--		if (atype != BPF_READ && !type_is_ptr_alloc_obj(reg->type)) {
-+		if (atype != BPF_READ && !type_is_ptr_alloc_obj(reg->type) &&
-+		    !type_is_typed_arena_obj(reg->type)) {
- 			verbose(env, "only read is supported\n");
- 			return -EACCES;
- 		}
-@@ -7307,6 +7357,11 @@ static int check_ptr_to_btf_access(struct bpf_verifier_env *env,
- 			return -EFAULT;
- 		}
- 
-+		if (type_is_typed_arena_obj(reg->type)) {
-+			ret = check_typed_arena_access(env, reg, tname, off, size);
-+			if (ret)
-+				return ret;
++		 * A typed arena object is accessed like the raw arena, so that
++		 * a fault cancels the program in the same way. Its pointer is
++		 * a kernel address, see bpf_insn_typed_access().
++		 */
++		if (type_is_typed_arena_obj(ptr_type)) {
++			env->insn_aux_data[i].typed_access = true;
++			ptr_type = PTR_TO_ARENA;
 +		}
- 		ret = btf_struct_access(&env->log, reg, off, size, atype, &btf_id, &flag, &field_name);
+ 		switch ((int)ptr_type) {
+ 		case PTR_TO_CTX:
+ 			if (!ops->convert_ctx_access)
+@@ -3190,6 +3220,21 @@ static int div_by_const(const struct bpf_insn *insn, struct bpf_insn *buf)
+ }
+ #endif
+ 
++/*
++ * Is the call of helper @func_id inlined into an access through its pointer argument, see
++ * bpf_do_misc_fixups()? Only bpf_kptr_xchg() is, into the atomic exchange insn. @arena says that
++ * the pointer is to a typed arena object; the JIT then has to have that insn for arena too. The
++ * access is then the program's own: a fault cancels the program before the exchange, as at the
++ * insn.
++ */
++bool bpf_helper_inlined_to_access(const struct bpf_verifier_env *env, int func_id, bool arena)
++{
++	struct bpf_insn xchg = BPF_ATOMIC_OP(BPF_DW, BPF_XCHG, BPF_REG_1, BPF_REG_0, 0);
++
++	return func_id == BPF_FUNC_kptr_xchg && env->prog->jit_requested && BITS_PER_LONG == 64 &&
++	       bpf_jit_supports_ptr_xchg() && (!arena || bpf_jit_supports_insn(&xchg, true));
++}
++
+ /* Do various post-verification rewrites in a single program pass.
+  * These rewrites simplify JIT and interpreter implementations.
+  */
+@@ -3981,12 +4026,14 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
+ 		}
+ 
+ 		/* Implement bpf_kptr_xchg inline */
+-		if (prog->jit_requested && BITS_PER_LONG == 64 &&
+-		    insn->imm == BPF_FUNC_kptr_xchg &&
+-		    bpf_jit_supports_ptr_xchg()) {
++		if (bpf_helper_inlined_to_access(env, insn->imm,
++						 env->insn_aux_data[i].typed_access)) {
+ 			insn_buf[0] = BPF_MOV64_REG(BPF_REG_0, BPF_REG_2);
+ 			insn_buf[1] = BPF_ATOMIC_OP(BPF_DW, BPF_XCHG, BPF_REG_1, BPF_REG_0, 0);
+ 			cnt = 2;
++			/* the atomic exchange insn on a typed arena object, see check_func_arg() */
++			if (env->insn_aux_data[i].typed_access)
++				probe_arena_atomic(env, &insn_buf[1], &env->insn_aux_data[i]);
+ 
+ 			insn = bpf_patch_list_add(env, i, insn_buf, cnt);
+ 			if (IS_ERR(insn))
+diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
+index 99585d0626b4..5f687d7aed8b 100644
+--- a/kernel/bpf/pads.c
++++ b/kernel/bpf/pads.c
+@@ -1910,6 +1910,7 @@ void bpf_pad_note_release(struct bpf_verifier_env *env, int idx)
+ 	int r, nr = 0, group = class_group(ref_class(ref));
+ 	const struct bpf_stack_state *obj;
+ 	struct bpf_pad_place place = {};
++	const struct bpf_insn *insn = &env->prog->insnsi[env->insn_idx];
+ 	struct bpf_pad_note *note;
+ 	struct bpf_reg_state addr;
+ 
+@@ -1937,9 +1938,13 @@ void bpf_pad_note_release(struct bpf_verifier_env *env, int idx)
+ 	 * The insns in front of a call that releases a reference clear its slot, with R0 for a
+ 	 * temporary register, which the call clobbers anyway. The atomic exchange insn of a kptr
+ 	 * releases without a call, see check_kptr_xchg(), and the program may still need R0 there.
+-	 * So the function gets no hidden slots for references.
++	 * bpf_kptr_xchg() inlined on a typed arena object can fault before the exchange, and its
++	 * landing pad then has to release the pointer whose slot would be cleared already. In both
++	 * cases the function gets no hidden slots for references.
+ 	 */
+-	if (env->prog->insnsi[env->insn_idx].code != (BPF_JMP | BPF_CALL)) {
++	if (insn->code != (BPF_JMP | BPF_CALL) ||
++	    (bpf_helper_call(insn) && env->insn_aux_data[env->insn_idx].typed_access &&
++	     bpf_helper_inlined_to_access(env, insn->imm, true))) {
+ 		sub->no_slots |= BIT(group);
+ 		return;
+ 	}
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 2e74d61b5632..7ee81a1609c9 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -5613,7 +5613,7 @@ static bool atomic_ptr_type_ok(struct bpf_verifier_env *env, int regno,
+ 		return false;
+ 	if (is_sk_reg(env, regno))
+ 		return false;
+-	if (is_arena_reg(env, regno))
++	if (is_arena_reg(env, regno) || type_is_typed_arena_obj(reg_state(env, regno)->type))
+ 		return bpf_jit_supports_insn(insn, true);
+ 	if (is_load_acq_unsafe(env, regno, insn))
+ 		return false;
+@@ -10436,9 +10436,25 @@ static int check_func_arg(struct bpf_verifier_env *env, u32 arg, u32 slot, u32 p
+ 		return 0;
  	}
  
-@@ -8192,7 +8247,7 @@ static struct btf_field *kptr_xchg_field(struct bpf_verifier_env *env, const str
- 		return NULL;
- 	if (!is_kptr_xchg_dest(reg->type))
- 		return NULL;
--	rec = reg_btf_record(reg);
-+	rec = reg_btf_record(env, reg);
- 	if (IS_ERR_OR_NULL(rec))
- 		return NULL;
- 	return btf_record_find(rec, reg->var_off.value + insn->off,
-@@ -8920,7 +8975,7 @@ static int process_spin_lock(struct bpf_verifier_env *env, struct bpf_reg_state
- 		btf = reg->btf;
- 	}
+-	/* A helper or kfunc that gets a pointer into arena can fault there. */
+-	if ((is_helper(meta) || is_kfunc(meta)) && base_type(arg_type) == ARG_PTR_TO_ARENA)
+-		meta->arena_arg = true;
++	/*
++	 * The code of the helper or kfunc can fault in arena, see check_arena_call_site(). But a
++	 * helper that is inlined into an access through the pointer is an access of the program, like
++	 * the atomic exchange insn. bpf_do_misc_fixups() inlines the helper on the same condition,
++	 * bpf_helper_inlined_to_access(), so both agree.
++	 */
++	if ((is_helper(meta) || is_kfunc(meta)) &&
++	    (base_type(arg_type) == ARG_PTR_TO_ARENA || type_is_typed_arena_obj(reg->type))) {
++		cur_aux(env)->typed_access |= type_is_typed_arena_obj(reg->type);
++		if (is_helper(meta) && type_is_typed_arena_obj(reg->type) &&
++		    bpf_helper_inlined_to_access(env, meta->func_id, true)) {
++			meta->arena_access = true;
++			err = check_arena_site(env, reg);
++			if (err)
++				return err;
++		} else {
++			meta->arena_arg = true;
++		}
++	}
  
--	rec = reg_btf_record(reg);
-+	rec = reg_btf_record(env, reg);
- 	if (!btf_record_has_field(rec, is_res_lock ? BPF_RES_SPIN_LOCK : BPF_SPIN_LOCK)) {
- 		verbose(env, "%s '%s' has no valid %s_lock\n", map ? "map" : "local",
- 			map ? map->name : "kptr", lock_str);
-@@ -9120,8 +9175,8 @@ static int process_kptr_func(struct bpf_verifier_env *env, int regno,
- 	struct btf_record *rec;
- 	u32 kptr_off;
- 
--	if (type_is_ptr_alloc_obj(reg->type)) {
--		rec = reg_btf_record(reg);
-+	if (type_is_ptr_alloc_obj(reg->type) || type_is_typed_arena_obj(reg->type)) {
-+		rec = reg_btf_record(env, reg);
- 	} else { /* PTR_TO_MAP_VALUE */
- 		map_ptr = reg->map_ptr;
- 		if (!map_ptr->btf) {
-@@ -9791,6 +9846,7 @@ static const struct bpf_reg_types kptr_xchg_dest_types = {
- 		PTR_TO_BTF_ID | MEM_ALLOC,
- 		PTR_TO_BTF_ID | MEM_ALLOC | NON_OWN_REF,
- 		PTR_TO_BTF_ID | MEM_ALLOC | NON_OWN_REF | MEM_RCU,
-+		PTR_TO_BTF_ID | MEM_TYPED_ARENA,
- 	}
- };
- static const struct bpf_reg_types dynptr_types = {
-@@ -9994,6 +10050,7 @@ static int check_reg_type(struct bpf_verifier_env *env, struct bpf_reg_state *re
- 		return -EFAULT;
- 	}
- 	if (is_kfunc(meta) && base_type(arg_type) == ARG_PTR_TO_BTF_ID &&
-+	    !type_is_typed_arena_obj(type) &&
- 	    (base_type(type) == PTR_TO_BTF_ID || reg2btf_ids[base_type(type)]))
- 		goto found;
- 
-@@ -10054,12 +10111,13 @@ static int check_reg_type(struct bpf_verifier_env *env, struct bpf_reg_state *re
+ 	err = resolve_func_arg_type(env, reg, arg, argno, meta, &arg_type, &arg_size);
+ 	if (err)
+@@ -21515,6 +21531,9 @@ static enum bpf_reg_type merge_ptr_types(enum bpf_reg_type type_a,
+ 					PTR_UNTRUSTED;
+ 	else
+ 		type_merged |= ((type_a | type_b) & MEM_RDONLY);
++	/* Both or neither are typed arena objects, see save_aux_ptr_type(). */
++	if (!to_mem)
++		type_merged |= type_a & MEM_TYPED_ARENA;
+ 	return type_merged;
  }
  
- static struct btf_field *
--reg_find_field_offset(const struct bpf_reg_state *reg, s32 off, u32 fields)
-+reg_find_field_offset(struct bpf_verifier_env *env, const struct bpf_reg_state *reg, s32 off,
-+		      u32 fields)
+@@ -21539,7 +21558,8 @@ static int save_aux_ptr_type(struct bpf_verifier_env *env, enum bpf_reg_type typ
+ 		 */
+ 		if (allow_trust_mismatch &&
+ 		    bpf_is_ptr_to_mem_or_btf_id(type) &&
+-		    bpf_is_ptr_to_mem_or_btf_id(*prev_type)) {
++		    bpf_is_ptr_to_mem_or_btf_id(*prev_type) &&
++		    type_is_typed_arena_obj(type) == type_is_typed_arena_obj(*prev_type)) {
+ 			/*
+ 			 * Have to support a use case when one path through
+ 			 * the program yields a TRUSTED pointer while another
+@@ -22732,7 +22752,8 @@ static int check_arena_site(struct bpf_verifier_env *env, const struct bpf_reg_s
+ 	bool visits;
+ 
+ 	/* frame_cannot_unwind() does not ask the JIT about a frame that the kernel called. */
+-	if (reg->type != PTR_TO_ARENA || !bpf_jit_supports_unwind())
++	if ((reg->type != PTR_TO_ARENA && !type_is_typed_arena_obj(reg->type)) ||
++	    !bpf_jit_supports_unwind())
+ 		return 0;
+ 	if (sub->stuck || frame_cannot_unwind(env, st)) {
+ 		env->faults_late |= (sub->soft_unwinds || sub->made_calls) && !sub->stuck;
+@@ -22768,6 +22789,13 @@ static int check_arena_site(struct bpf_verifier_env *env, const struct bpf_reg_s
+ 	return push_unwind_edge(env, BPF_SITE_FAULT);
+ }
+ 
++/* How a call passes pointers into arena, see arena_call of struct bpf_insn_aux_data */
++enum {
++	ARENA_CALL_NONE = 1,
++	ARENA_CALL_SITE,	/* the helper or kfunc gets one */
++	ARENA_CALL_ACCESS,	/* the helper is inlined into an access through it */
++};
++
+ /*
+  * The helper or kfunc of this call gets a pointer into arena, see check_func_arg(). If it touches
+  * a page that is not mapped, the arena page fault handler maps a scratch page there so that the
+@@ -22776,6 +22804,9 @@ static int check_arena_site(struct bpf_verifier_env *env, const struct bpf_reg_s
+  * return normally. So the verifier also explores, from the state after the call, the path on which
+  * the frame is cancelled there.
+  *
++ * The cancel_goto, and the exception table entry of an inlined access, are there for all paths.
++ * So the call has to pass a pointer into arena in the same way on all of them.
++ *
+  * As at an access to arena, the call is not a site in a function that cannot be cancelled
+  * ('stuck'): the function works on scratch memory, and the program goes on. It is not a site
+  * either if the helper calls a callback before it returns, because the cancel_goto after such a
+@@ -22785,8 +22816,14 @@ static int check_arena_call_site(struct bpf_verifier_env *env, struct bpf_insn *
+ 				 const struct bpf_call_arg_meta *meta)
  {
- 	struct btf_field *field;
- 	struct btf_record *rec;
+ 	struct bpf_subprog_info *sub = &env->subprog_info[cur_func(env)->subprogno];
++	struct bpf_insn_aux_data *aux = cur_aux(env);
++	u8 kind = meta->arena_arg ? ARENA_CALL_SITE :
++		  meta->arena_access ? ARENA_CALL_ACCESS : ARENA_CALL_NONE;
  
--	rec = reg_btf_record(reg);
-+	rec = reg_btf_record(env, reg);
- 	if (!rec)
- 		return NULL;
- 
-@@ -10127,6 +10185,7 @@ static int check_func_arg_reg_off(struct bpf_verifier_env *env,
- 	case PTR_TO_BTF_ID | MEM_RCU:
- 	case PTR_TO_BTF_ID | MEM_ALLOC | NON_OWN_REF:
- 	case PTR_TO_BTF_ID | MEM_ALLOC | NON_OWN_REF | MEM_RCU:
-+	case PTR_TO_BTF_ID | MEM_TYPED_ARENA:
- 		/* When referenced PTR_TO_BTF_ID is passed to release function,
- 		 * its fixed offset must be 0. bpf_refcount_acquire() returns the
- 		 * pointer it was given while incrementing the refcount at the
-@@ -10853,7 +10912,7 @@ static int check_func_arg(struct bpf_verifier_env *env, u32 arg, u32 slot, u32 p
- 		if (!type_is_non_owning_ref(reg->type) && reg_is_referenced(env, reg))
- 			meta->arg_owning_ref = true;
- 
--		rec = reg_btf_record(reg);
-+		rec = reg_btf_record(env, reg);
- 		if (!rec) {
- 			verifier_bug(env, "Couldn't find btf_record");
- 			return -EFAULT;
-@@ -13174,7 +13233,7 @@ static int set_rbtree_add_callback_state(struct bpf_verifier_env *env,
- 	 */
- 	struct btf_field *field;
- 
--	field = reg_find_field_offset(&caller->regs[BPF_REG_1],
-+	field = reg_find_field_offset(env, &caller->regs[BPF_REG_1],
- 				      caller->regs[BPF_REG_1].var_off.value,
- 				      BPF_RB_ROOT);
- 	if (!field || !field->graph_root.value_btf_id)
-@@ -15768,7 +15827,7 @@ static int process_irq_flag(struct bpf_verifier_env *env, struct bpf_reg_state *
- 
- static int ref_set_non_owning(struct bpf_verifier_env *env, struct bpf_reg_state *reg)
- {
--	struct btf_record *rec = reg_btf_record(reg);
-+	struct btf_record *rec = reg_btf_record(env, reg);
- 
- 	if (!env->cur_state->active_locks) {
- 		verifier_bug(env, "%s w/o active lock", __func__);
-@@ -16048,7 +16107,7 @@ __process_kf_arg_ptr_to_graph_root(struct bpf_verifier_env *env,
- 		return -EINVAL;
- 	}
- 
--	rec = reg_btf_record(reg);
-+	rec = reg_btf_record(env, reg);
- 	head_off = reg->var_off.value;
- 	field = btf_record_find(rec, head_off, head_field_type);
- 	if (!field) {
-@@ -16117,7 +16176,7 @@ __process_kf_arg_ptr_to_graph_node(struct bpf_verifier_env *env,
- 	}
- 
- 	node_off = reg->var_off.value;
--	field = reg_find_field_offset(reg, node_off, node_field_type);
-+	field = reg_find_field_offset(env, reg, node_off, node_field_type);
- 	if (!field) {
- 		verbose(env, "%s not found at offset=%u\n", node_type_name, node_off);
- 		return -EINVAL;
-@@ -17271,7 +17330,7 @@ static int check_kfunc_call(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 			ref_set_non_owning(env, &regs[BPF_REG_0]);
- 		}
- 
--		if (reg_may_point_to_spin_lock(&regs[BPF_REG_0]) && !regs[BPF_REG_0].id)
-+		if (reg_may_point_to_spin_lock(env, &regs[BPF_REG_0]) && !regs[BPF_REG_0].id)
- 			regs[BPF_REG_0].id = bpf_new_id(env);
- 	} else if (btf_type_is_void(t)) {
- 		if (meta.btf == btf_vmlinux) {
+-	if (!meta->arena_arg || !bpf_jit_supports_unwind() ||
++	if (aux->arena_call && aux->arena_call != kind)
++		return fixups_differ(env, "same call cannot be used with and without arena pointer");
++	aux->arena_call = kind;
++	if (kind != ARENA_CALL_SITE || !bpf_jit_supports_unwind() ||
+ 	    bpf_is_sync_callback_calling_insn(insn))
+ 		return 0;
+ 	if (sub->stuck || frame_cannot_unwind(env, env->cur_state)) {
 -- 
 2.53.1-Meta
 
