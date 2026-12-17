@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509419;
-	b=M4SM5/txh4+B7JDOGePdAgItqnzSX6RKasF88nRECcrF1rwsEi6qO/iAZ7kb25FNl6uF
-	 QIFuDwLEjO7jnAaEwszbds+QqKcroLpHZSD7JMVmjbvzoxGEAg1/nbqnSdLqrCmQTPltw
-	 7gN3P1dyckar4CHYeth07E3EIjg5czZIBVshCZzaj6iFnT1hweu5DLcjtY8qM9piwfQO0
-	 4QpL9B3LPYuGNaAZvS4zq9rHqMv7aY6UQdhBvDsvYBM0exxNYk9kL3NbuLNXxjVq8MC99
-	 3/7lnNMCkEwQqsgc9qwaYnBPLBZXm8F0RCOizRxsJ4BqJQif0fC9u2r9K6TgvBMrmkQ==
+	t=1797510218;
+	b=2qU1ZiYBkCT5rcj+fD1+FhP7x2PdHlj3h2L1KtTjW2WTss6Vg0gWG36EcgZDyr1551hZ
+	 jFDa4SZtFu05Ds/o2L2rfcz32kYHY9d/VTzxT0SqSgHj6oSYL7Da8kCqndRVuOTMEtg2X
+	 3JNBGuHj1/WO+lMFxS+Tw+uOk8h+xyTuWx78EGp26UIYd9/nx5bJvWvVSpvxussfr8xWj
+	 mRCWnFF8kAXmGI4qqaKuEQDf9Q87QSdk82GrqBa7autM9HT/BEzr9zzvcMsMjEIiuXIOP
+	 4UTHy0lrqOTh7wQTaqS2nGM/DysFf2wVJoUs+k2mdEsfAY4nRAZerlWDDpNLsCwqnJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509419;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MDdMWWx6ykr/BXuEYII8rWBTgUzZAmyfyaNvbpnQNLc=;
-	b=fut57F2b/8bC4+wKAzMyvrqdJkBzht17tfSJNgD7A0y80pACU5NQKWQBwSEzHRJxhFeB
-	 mqF+4JYqzW3aPY2HQ6RIJQECcEqg8WDliTiy1i9RUpb8j7kb3brHzRHILu5euDVsXi0NS
-	 EJRRqO5m9YioTRHVPiz76Rn14ibdoLF3J0LuCQwj+bp5U9zriSVCY59Csad6CqqKFOY5t
-	 d5PYIRBavp0OqneGWrWkmn03g98E2Ou2VDwZqiWMmi/DD+z2sst27aCRl5pFzBO3dHhiV
-	 M1XdexfzAkDm8txHhF3h+Sr6e3C1GJt3Hm0wTHgBI5R2BstAaLKKKMmJnBTTGMWNpKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510218;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=MoSM2ILVxvzl1ZM/VCTjLzyJs+7u4hn0SLfNAA+P1d4=;
+	b=QuBocnUcml8RVQHi3K7Q8z+H4Lipz68TCw0LhzTzWac4WPBsZcd5IHK1tIDjDJFx6sb6
+	 N7KwFc2QdYev8oscpeak8y4/mG6an6r+Mp49ODcuHXgKpzt9xQWZAMPQOpC0EGRrsLap6
+	 6DvO1A3SIlPA5LiYPsBWMUD8EuzjtNK4zWHowMsLbVxVZUJ+TKn1+e+aAjHdpQ/N5Oe+C
+	 56V7x+4dVyfPhIN2x32c4C9tXXLeQiDB5nIEjFMURDh7DErLHTTS7Tx6K7iGmngVL8Y+C
+	 r4ttFzYZUysPn6gR4WHK967xOmwnLZnaR1kTWg1l9/+k9kuGUFk7aLnOFhmvmmiTUOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IdA0hZl1;
-	arc=none smtp.remote-ip=95.215.58.92
-Received: from mta1.migadu.com (out-92.mta1.migadu.com [95.215.58.92])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnmUdgf+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC54606A32E
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 12:10:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC54606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559A4606A31D;
+	Thu, 17 Dec 2026 12:23:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IdA0hZl1
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=23QXzBhCQ2il3G1VI13DY4DpNMVm9HmDjOFICUiHmCo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797509416; v=1; x=1798114216;
- b=IdA0hZl1FhCI7GduWAZC7nxa/J8ncTZPD+DnWsoYzLQwZI+6M5WOQJFy6zZn1Uh4IzhjI1EV
- ixN7uOQgQ3InoElJ17WNYLKlHa73ZEwb7/PHGHcEefrUsKJm5qAY4UAIP5S6Fi7TSVXCM0KpXJf
- ASXBCU4m2W8mVD0fGD+x/Q4k=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id afd3bb40d1e89ab5;
-	Thu, 17 Dec 2026 12:10:14 +0000
-X-Mizu-Trace-ID: afd3bb40d1e89ab5
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <699d6c31-d999-4ac5-998c-e0068d1346b1@linux.dev>
-Date: Thu, 17 Dec 2026 20:10:01 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnmUdgf+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FD81F00936;
+	Thu, 17 Dec 2026 12:23:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797510217;
+	bh=MoSM2ILVxvzl1ZM/VCTjLzyJs+7u4hn0SLfNAA+P1d4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lnmUdgf+uyCFm99H1iwCH0dcIPRv3vOyRM+3hrODZqlrcD7XGRdzDuI27nOwlKQyc
+	 +8sTTzZdot83W5rp0zAR68qCpNa6ee2s6wHUgWVrROZNSm4CeOJ6ZzFIYiyKOgGHqF
+	 3vlByHBDei1gnSulk9yMc2ZRMhdmt6ku7xYAsPN+ObESfSynrF+7zQW7th5QPKcokh
+	 GNDwAOzOuVMS1AK77jzGhOL+ZIXerd7m9gpu/9tbu15bnV8SBo/xq81QOjlFafBUw6
+	 UvREcS/XJNMU4wBQ3ApYC9ff7/CNbWMmgsqEuZ1FMpHGkKO8ItVQHfvjfAyeslkT2o
+	 wkO9lkZIsm8mg==
+Message-ID: <355afc91-f067-4c5c-be65-117b173619d0@kernel.org>
+Date: Thu, 17 Dec 2026 13:23:27 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,367 +51,157 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/13] cgroup: Move the css_set iteration state of
- css_task_iter into its own struct
-To: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
- Zhan Xusheng <zhanxusheng1024@gmail.com>
-References: <20261215205342.1042564-1-tj@kernel.org>
- <20261215205342.1042564-6-tj@kernel.org>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261215205342.1042564-6-tj@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v1] bpf: tcp: Support MPTCP listener fallback in
+ bpf_sk_assign_tcp_reqsk()
+Content-Language: fr
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, kuniyu@google.com,
+ pabeni@redhat.com, Mat Martineau <martineau@kernel.org>,
+ Geliang Tang <geliang@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Alexei Starovoitov <ast@kernel.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Neal Cardwell
+ <ncardwell@google.com>, bpf@vger.kernel.org
+References: <20261217052255.182931-1-jiayuan.chen@linux.dev>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261217052255.182931-1-jiayuan.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+Hi Jiayuan,
+
+On 17/12/2026 06:22, Jiayuan Chen wrote:
+> We are deploying BPF SYN Cookie.  The cookie in the ACK is validated
+> and decoded by a BPF prog at tc, and the kernel creates the reqsk from
+> what the prog passes to bpf_sk_assign_tcp_reqsk().
+> 
+> bpf_sk_assign_tcp_reqsk() returns -EINVAL for an MPTCP listener.
+> Go uses MPTCP by default for ListenConfig on Linux since 1.24, and
+> such a listener is expected to fall back to TCP when the client does
+> not use MPTCP.  So these applications cannot work with BPF SYN Cookie.
+> 
+> With BPF SYN Cookie, SYN-ACK is not sent by the kernel and MPTCP is
+> not negotiated, so the child should fall back to TCP.
+> 
+> An MPTCP listener can already take a TCP reqsk with is_mptcp 0.
+> subflow_syn_recv_sock() and subflow_ulp_clone() check is_mptcp first
+> and fall back to TCP without reading the MPTCP part of the reqsk.
+> 
+> So allow an MPTCP listener in the kfunc and keep allocating a TCP
+> reqsk.  In cookie_tcp_reqsk_init(), leave is_mptcp 0 for a BPF reqsk
+> and do not call mptcp_subflow_init_cookie_req().
+> 
+> Commit 84050f6a6892 ("tcp: do not pass a BPF reqsk to an MPTCP
+> listener") drops the ACK in cookie_bpf_check() if reuseport picks an
+> MPTCP listener, because mptcp_subflow_init_cookie_req() would write
+> past the TCP reqsk.  It is not called for a BPF reqsk now, so the drop
+> is not needed.
+> 
+> A listener created by the in-kernel PM is also an MPTCP listener, but
+> it is only for MP_JOIN and BPF SYN Cookie should not be used with it.
+> Add mptcp_subflow_pm_listener() and return -EINVAL for it in the
+> kfunc.
+> 
+> Another option was to allocate an MPTCP reqsk with mp_capable 0 in the
+> kfunc, like a SYN without MP_CAPABLE.  It needs a new alloc helper
+> that initialises the MPTCP part for the destructor, and a check for
+> !CONFIG_MPTCP_IPV6, so the TCP reqsk is simpler.
+
+Thank you for working on this! This looks good to me for the MPTCP part:
+
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
 
-On 12/16/2026 4:53 AM, Tejun Heo wrote:
-> css_task_iter walks the css_sets of a css and the tasks on each. Most of its
-> state is about the former and about holding a position on a list of the
-> css_set being walked, neither of which is specific to tasks.
-> 
-> An iterator over the processes of a css is going to be added and needs the
-> same. To prepare for sharing it, move that state into struct css_set_iter
-> and embed it in css_task_iter as ->csi. ->task_pos becomes ->csi.pos. No
-> functional change.
-> 
-> Signed-off-by: Tejun Heo <tj@kernel.org>
-> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> ---
->   include/linux/cgroup.h |  24 ++++++---
->   kernel/cgroup/cgroup.c | 119 +++++++++++++++++++++--------------------
->   2 files changed, 77 insertions(+), 66 deletions(-)
-> 
-> diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-> index 98b9e194a654..a01f47485bf9 100644
-> --- a/include/linux/cgroup.h
-> +++ b/include/linux/cgroup.h
-> @@ -57,10 +57,12 @@ enum css_task_iter_flags {
->   	CSS_TASK_ITER_WITH_DEAD = (1U << 2),  /* include exiting tasks */
->   };
->   
-> -/* a css_task_iter should be treated as an opaque object */
-> -struct css_task_iter {
-> +/*
-> + * Walks the css_sets of a css and, in each, the entries on one of its lists.
-> + * Embedded in the iterators below.
-> + */
-> +struct css_set_iter {
->   	struct cgroup_subsys		*ss;
-> -	unsigned int			flags;
->   
->   	struct list_head		*cset_pos;
->   	struct list_head		*cset_head;
-> @@ -68,15 +70,23 @@ struct css_task_iter {
->   	struct list_head		*tcset_pos;
->   	struct list_head		*tcset_head;
->   
-> -	struct list_head		*task_pos;
-> +	struct css_set			*cur_dcset;
->   
-> -	struct list_head		*cur_tasks_head;
-> +	/* the css_set being walked and the next entry to look at in it */
->   	struct css_set			*cur_cset;
-> -	struct css_set			*cur_dcset;
-> -	struct task_struct		*cur_task;
-> +	struct list_head		*pos;
->   	struct list_head		iters_node;	/* css_set->task_iters */
->   };
->   
-> +/* a css_task_iter should be treated as an opaque object */
-> +struct css_task_iter {
-> +	struct css_set_iter		csi;
-> +	unsigned int			flags;
+I just have a possible pre-existing issue: if it is correct, this can
+then be addressed in a later patch, not blocking this one.
+
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 0b53d44f6f26..a12d51aba9f3 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -12710,8 +12710,11 @@ __bpf_kfunc int bpf_sk_assign_tcp_reqsk(struct __sk_buff *s, struct sock *sk,
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN ||
+> -	    sk_is_mptcp(sk))
+
+We need to be careful with sk_is_mptcp(): it assumes 'sk' is a TCP
+socket (tp). Potentially here, sk->sk_protocol couldn't be IPPROTO_TCP,
+no? If yes, then we should either check the protocol, or use
+"sk_is_tcp()" instead of only checking the type.
+
+BTW I don't like this sk_is_mptcp()'s name, it should be renamed
+tp_is_mptcp() I think, but it is used in a few places in TCP...
+
+> +	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN)
+> +		return -EINVAL;
 > +
-> +	struct list_head		*cur_tasks_head;
-> +	struct task_struct		*cur_task;
-> +};
-> +
->   enum cgroup_lifetime_events {
->   	CGROUP_LIFETIME_ONLINE,
->   	CGROUP_LIFETIME_OFFLINE,
-> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-> index 5268f430bf37..f23782536702 100644
-> --- a/kernel/cgroup/cgroup.c
-> +++ b/kernel/cgroup/cgroup.c
-> @@ -871,7 +871,7 @@ static void css_set_skip_task_iters(struct css_set *cset,
->   {
->   	struct css_task_iter *it;
->   
-> -	list_for_each_entry(it, &cset->task_iters, iters_node)
-> +	list_for_each_entry(it, &cset->task_iters, csi.iters_node)
->   		css_task_iter_skip(it, task);
->   }
->   
-> @@ -895,9 +895,9 @@ static void css_set_splice_mg_tasks(struct css_set *cset)
->   		return;
->   
->   	/* an iterator which is done with ->tasks is at its head */
-> -	list_for_each_entry(it, &cset->task_iters, iters_node)
-> -		if (it->task_pos == &cset->tasks)
-> -			it->task_pos = cset->mg_tasks.next;
-> +	list_for_each_entry(it, &cset->task_iters, csi.iters_node)
-> +		if (it->csi.pos == &cset->tasks)
-> +			it->csi.pos = cset->mg_tasks.next;
->   
->   	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
->   }
-> @@ -2159,12 +2159,12 @@ int rebind_subsystems(struct cgroup_root *dst_root, u32 ss_mask)
->   			 * all css_sets of scgrp together in same order to dcgrp,
->   			 * patch in-flight iterators to preserve correct iteration.
->   			 * since the iterator is always advanced right away and
-> -			 * finished when it->cset_pos meets it->cset_head, so only
-> -			 * update it->cset_head is enough here.
-> +			 * finished when cset_pos meets cset_head, so only
-> +			 * update cset_head is enough here.
->   			 */
-> -			list_for_each_entry(it, &cset->task_iters, iters_node)
-> -				if (it->cset_head == &scgrp->e_csets[ss->id])
-> -					it->cset_head = &dcgrp->e_csets[ss->id];
-> +			list_for_each_entry(it, &cset->task_iters, csi.iters_node)
-> +				if (it->csi.cset_head == &scgrp->e_csets[ss->id])
-> +					it->csi.cset_head = &dcgrp->e_csets[ss->id];
->   		}
->   		spin_unlock_irq(&css_set_lock);
->   
-> @@ -5336,16 +5336,17 @@ static void css_task_iter_clear_cur_cset(struct css_task_iter *it)
->   {
->   	lockdep_assert_held(&css_set_lock);
->   
-> -	if (it->cur_cset) {
-> -		list_del(&it->iters_node);
-> -		put_css_set_locked(it->cur_cset);
-> -		it->cur_cset = NULL;
-> +	if (it->csi.cur_cset) {
-> +		list_del(&it->csi.iters_node);
-> +		put_css_set_locked(it->csi.cur_cset);
-> +		it->csi.cur_cset = NULL;
->   	}
-> -	it->task_pos = NULL;
-> +	it->csi.pos = NULL;
->   }
->   
->   static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
->   {
-> +	struct css_set_iter *csi = &it->csi;
->   	struct list_head *l;
->   	struct cgrp_cset_link *link;
->   	struct css_set *cset;
-> @@ -5353,44 +5354,44 @@ static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
->   	lockdep_assert_held(&css_set_lock);
->   
->   	/* find the next threaded cset */
-> -	if (it->tcset_pos) {
-> -		l = it->tcset_pos->next;
-> +	if (csi->tcset_pos) {
-> +		l = csi->tcset_pos->next;
->   
-> -		if (l != it->tcset_head) {
-> -			it->tcset_pos = l;
-> +		if (l != csi->tcset_head) {
-> +			csi->tcset_pos = l;
->   			return container_of(l, struct css_set,
->   					    threaded_csets_node);
->   		}
->   
-> -		it->tcset_pos = NULL;
-> +		csi->tcset_pos = NULL;
->   	}
->   
->   	/* find the next cset */
-> -	l = it->cset_pos;
-> +	l = csi->cset_pos;
->   	l = l->next;
-> -	if (l == it->cset_head) {
-> -		it->cset_pos = NULL;
-> +	if (l == csi->cset_head) {
-> +		csi->cset_pos = NULL;
->   		return NULL;
->   	}
->   
-> -	if (it->ss) {
-> -		cset = container_of(l, struct css_set, e_cset_node[it->ss->id]);
-> +	if (csi->ss) {
-> +		cset = container_of(l, struct css_set, e_cset_node[csi->ss->id]);
->   	} else {
->   		link = list_entry(l, struct cgrp_cset_link, cset_link);
->   		cset = link->cset;
->   	}
->   
-> -	it->cset_pos = l;
-> +	csi->cset_pos = l;
->   
->   	/* initialize threaded css_set walking */
->   	if (it->flags & CSS_TASK_ITER_THREADED) {
-> -		if (it->cur_dcset)
-> -			put_css_set_locked(it->cur_dcset);
-> -		it->cur_dcset = cset;
-> +		if (csi->cur_dcset)
-> +			put_css_set_locked(csi->cur_dcset);
-> +		csi->cur_dcset = cset;
->   		get_css_set(cset);
->   
-> -		it->tcset_head = &cset->threaded_csets;
-> -		it->tcset_pos = &cset->threaded_csets;
-> +		csi->tcset_head = &cset->threaded_csets;
-> +		csi->tcset_pos = &cset->threaded_csets;
->   	}
->   
->   	return cset;
-> @@ -5417,9 +5418,9 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
->   		 * freed.
->   		 */
->   		css_task_iter_clear_cur_cset(it);
-> -		if (it->cur_dcset) {
-> -			put_css_set_locked(it->cur_dcset);
-> -			it->cur_dcset = NULL;
-> +		if (it->csi.cur_dcset) {
-> +			put_css_set_locked(it->csi.cur_dcset);
-> +			it->csi.cur_dcset = NULL;
->   		}
->   		return;
->   	}
-> @@ -5441,15 +5442,15 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
->   	 */
->   	css_task_iter_clear_cur_cset(it);
->   	get_css_set(cset);
-> -	it->cur_cset = cset;
-> -	list_add(&it->iters_node, &cset->task_iters);
-> +	it->csi.cur_cset = cset;
-> +	list_add(&it->csi.iters_node, &cset->task_iters);
->   
->   	/*
->   	 * Start on ->tasks whether it has tasks or not. css_task_iter_advance()
->   	 * moves on from an empty list like it does from one it is done with.
->   	 */
->   	it->cur_tasks_head = &cset->tasks;
-> -	it->task_pos = it->cur_tasks_head->next;
-> +	it->csi.pos = it->cur_tasks_head->next;
->   }
->   
->   static void css_task_iter_skip(struct css_task_iter *it,
-> @@ -5457,8 +5458,8 @@ static void css_task_iter_skip(struct css_task_iter *it,
->   {
->   	lockdep_assert_held(&css_set_lock);
->   
-> -	if (it->task_pos == &task->cg_list)
-> -		it->task_pos = it->task_pos->next;
-> +	if (it->csi.pos == &task->cg_list)
-> +		it->csi.pos = it->csi.pos->next;
->   }
->   
->   /**
-> @@ -5468,7 +5469,7 @@ static void css_task_iter_skip(struct css_task_iter *it,
->    * Return the next task which @it should visit and move @it past it, or %NULL if
->    * the walk is over.
->    *
-> - * ->task_pos is the next entry to look at. It isn't looked at until this
-> + * ->csi.pos is the next entry to look at. It isn't looked at until this
->    * function gets to it, so it may be a task which is going to be filtered out or
->    * the head of a list which @it is done with. This is what allows
->    * css_task_iter_skip() to just move it to the next entry.
-> @@ -5479,28 +5480,28 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
->   
->   	lockdep_assert_held(&css_set_lock);
->   repeat:
-> -	if (!it->task_pos)
-> +	if (!it->csi.pos)
->   		return NULL;
->   
->   	/*
->   	 * We go through cset tasks, mg_tasks and dying_tasks, when consumed we
->   	 * move onto the next cset.
->   	 */
-> -	if (it->task_pos == &it->cur_cset->tasks) {
-> -		it->cur_tasks_head = &it->cur_cset->mg_tasks;
-> -		it->task_pos = it->cur_tasks_head->next;
-> +	if (it->csi.pos == &it->csi.cur_cset->tasks) {
-> +		it->cur_tasks_head = &it->csi.cur_cset->mg_tasks;
-> +		it->csi.pos = it->cur_tasks_head->next;
->   	}
-> -	if (it->task_pos == &it->cur_cset->mg_tasks) {
-> -		it->cur_tasks_head = &it->cur_cset->dying_tasks;
-> -		it->task_pos = it->cur_tasks_head->next;
-> +	if (it->csi.pos == &it->csi.cur_cset->mg_tasks) {
-> +		it->cur_tasks_head = &it->csi.cur_cset->dying_tasks;
-> +		it->csi.pos = it->cur_tasks_head->next;
->   	}
-> -	if (it->task_pos == &it->cur_cset->dying_tasks) {
-> +	if (it->csi.pos == &it->csi.cur_cset->dying_tasks) {
->   		css_task_iter_advance_css_set(it);
->   		goto repeat;
->   	}
->   
-> -	task = list_entry(it->task_pos, struct task_struct, cg_list);
-> -	it->task_pos = it->task_pos->next;
-> +	task = list_entry(it->csi.pos, struct task_struct, cg_list);
-> +	it->csi.pos = it->csi.pos->next;
->   
->   	/*
->   	 * Hide tasks that are exiting but not yet removed by default. Keep
-> @@ -5517,12 +5518,12 @@ static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
->   			goto repeat;
->   
->   		/* and dying leaders w/o live member threads */
-> -		if (it->cur_tasks_head == &it->cur_cset->dying_tasks &&
-> +		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks &&
->   		    !atomic_read(&task->signal->live))
->   			goto repeat;
->   	} else {
->   		/* skip all dying ones */
-> -		if (it->cur_tasks_head == &it->cur_cset->dying_tasks)
-> +		if (it->cur_tasks_head == &it->csi.cur_cset->dying_tasks)
->   			goto repeat;
->   	}
->   
-> @@ -5549,15 +5550,15 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
->   
->   	spin_lock_irqsave(&css_set_lock, irqflags);
->   
-> -	it->ss = css->ss;
-> +	it->csi.ss = css->ss;
->   	it->flags = flags;
->   
-> -	if (CGROUP_HAS_SUBSYS_CONFIG && it->ss)
-> -		it->cset_pos = &css->cgroup->e_csets[css->ss->id];
-> +	if (CGROUP_HAS_SUBSYS_CONFIG && it->csi.ss)
-> +		it->csi.cset_pos = &css->cgroup->e_csets[css->ss->id];
->   	else
-> -		it->cset_pos = &css->cgroup->cset_links;
-> +		it->csi.cset_pos = &css->cgroup->cset_links;
->   
-> -	it->cset_head = it->cset_pos;
-> +	it->csi.cset_head = it->csi.cset_pos;
->   
->   	css_task_iter_advance_css_set(it);
->   
-> @@ -5608,14 +5609,14 @@ void css_task_iter_end(struct css_task_iter *it)
->   {
->   	unsigned long irqflags;
->   
-> -	if (it->cur_cset) {
-> +	if (it->csi.cur_cset) {
->   		spin_lock_irqsave(&css_set_lock, irqflags);
->   		css_task_iter_clear_cur_cset(it);
->   		spin_unlock_irqrestore(&css_set_lock, irqflags);
->   	}
->   
-> -	if (it->cur_dcset)
-> -		put_css_set(it->cur_dcset);
-> +	if (it->csi.cur_dcset)
-> +		put_css_set(it->csi.cur_dcset);
->   
->   	if (it->cur_task)
->   		put_task_struct(it->cur_task);
+> +	/* PM listener is only for MP_JOIN */
+> +	if (sk_is_mptcp(sk) && mptcp_subflow_pm_listener(sk))
 
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-Thanks.
+(eventually, as a follow-up, it might be good to cover this case in
+prog_tests/tcp_custom_syncookie.c, no?)
 
+
+Again, these comments are blocking this patch, only for possible
+follow-up one.
+
+Cheers,
+Matt
 -- 
-Best regards
-Ridong
+Sponsored by the NGI0 Core fund.
 
