@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523654;
-	b=3rW4hw6oYW1biNMFGueTit9K+SqArpYxQu0EMfXJiTH9z6TvaZ1xJ6DY3b9OXxxIlybT
-	 Z77vKcpcCcVALH7QFB8CIbujdFPmG7kEXUia9ZOpBsPdg5wV1qkJwycknO55ls7iWnR6R
-	 1WXvUBceKkjVIXT6dNF5QlBRj/Bm/bV5SHLTCaKA6jpOmi/BL7whWNsBbpqnmIJzGuOUR
-	 +QgDMFFY1MvhIETrq+HSzpevy7RzbAJFzJpHIlyq/Vx28lHyluXthLaTzMdPY/FQ6uE1B
-	 3Vr9ERQvMIZY0onmVRWePJzbkA0HHryYwkQXYu547QxgXWDtYBH5SqRMCBqMl7w2XTQ==
+	t=1797524027;
+	b=A1gz4QxXLJcBVS166L4IqXBuSmrGjEFodNSM/BLYuCpGZLbex3uPJxwxuQZq/wU7RVpD
+	 4Q0XzyFX6DiD50UBkUnSpc3imBlLHA+JNDjDmUIwfhHIZa4XyRbgRzBS0PdOFH1vjX60K
+	 WkejOsimmZbxwy4peDjgtRa3try4gbm3/cubUIW7X4E4FuUtar0Sp99LMhlD2mRVf3ycb
+	 Q/ndL/TLg2RiLDyYCRUvrv0zMRwMhNPhCjQ4huDsfbwwwj1iOyJBL4UiCsVamDA0ZC9UU
+	 6vmrNkeKitz6ukiO3AvUwK4uZtMSilkmopVCKJ3r0M+g3tqIr39FFoGuK7lsseavU0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523654;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=OYLTR71EoS85ImEBaS0kYdIQvz26TksmRGtUvyD2o2k=;
-	b=D5m+H3aE2DtAExZ9EjYydGonRyv0FpwdsvJyHgZxeW/KjNuAHwQPi/1PtJsArAjc8Z6H
-	 QHeTY+qGbNtaQgboMqJ+x17kqVIjAmAv2yHaA3a15UjBMuD9zaUOTjMDjaPEXiJ6YtZk0
-	 ecuTo3HYvrE6dnM/EgLokxT+8xBJ6We3dp67Ji9W28RkHvYdwNwl0dmFRuDiN+7c9XHo7
-	 kdWp4To4uwsXzOCX3dTWlq5kd8jh/zoVbHKlTJg+pXDJlvNQD012vC4TDYJ2ID+iETRDg
-	 FJtPLki2hYbGJD7gAvIrckrYO3c7L1FNrzvIIW0U2XByk3/OrFQKIe6KdSZ/1fJ+t3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524027;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=T8/UgYhq8mo7Jmv4+n+o+83iJYk93wgKoKOlvlDl+J0=;
+	b=ofiGXiuYtQE4l2G/xETK6TvKBgw/TZpqlP62VZTxRud223P/0tpKYbvJpVYW432U79oc
+	 jzNwre0cHn0NLR4XaYPUBvyYqAXTdRAA4OJeT+IV/BV0Y/cI64nOhjuiKl+1lVhJ7cW7l
+	 Y+fdwBYaACgNHUTnG8QSUBfS/R5c4jLD/WxrDfnzTVObe/PLoF+AMX5V7nkMYPnw5phTB
+	 a198F9EsNPqxgaswhBXQsUW+Yyt+F5qGi2fD565E17ifet54EZWqRCiquQz81UNAbO76F
+	 en7CMWvbi7hhlaxDUAFKiaDIl7ZepUkriq7bOnT4oDtPhODJVqzXeZ0CJ2F9LvQannw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyNLWURB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHq6ncCX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5443F606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 16:07:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 258A6606A6B3;
+	Thu, 17 Dec 2026 16:13:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyNLWURB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE7A91F1F3D3;
-	Thu, 17 Dec 2026 16:07:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHq6ncCX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD24A1F008B3;
+	Thu, 17 Dec 2026 16:13:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523653;
-	bh=OYLTR71EoS85ImEBaS0kYdIQvz26TksmRGtUvyD2o2k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dyNLWURBzwCakCsEx7031GBMvuxzU6nIbvpdKXwyX7hX/gv0WhFaikUYq8JgTfFpH
-	 Zap203+uuHw3HgHbUc4WvsUglekQg3XapByIarRzVfQmNp/63vHZ50eqvws+V//d5G
-	 0eHh1dNL4sXTKQ/vfPRX0QmM97g1HrcVlJp3dYXE2iHEvkmujHyWipaDIjzeY2+pAP
-	 9P4U2B9IYAxxql1Xd266iwbRtmZ1B/cw8xqGMK+WpnaFjk0anCVTqX8+qjo1zYcXa/
-	 gusBTnoe07V4sIpe24z6AFpSr7uIqmvvtuW2wEKiTFtmdiV2zdSfgotVibmKTuXqu2
-	 q4Ad52EYgLYKg==
-Message-ID: <sashiko-outbox-275621@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 2/3] selftests/bpf: make sure that the
- tested perf program had the opportunity to run once
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QWxleGlzIExvdGhvcsOpIChlQlBGIEZvdW5kYXRpb24p?= <alexis.lothore@bootlin.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261217-perf_event_helpers_testing_improvements-v2-2-01a32e058bfa@bootlin.com>
-References: <20261217-perf_event_helpers_testing_improvements-v2-0-01a32e058bfa@bootlin.com>
- <20261217-perf_event_helpers_testing_improvements-v2-2-01a32e058bfa@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797524026;
+	bh=T8/UgYhq8mo7Jmv4+n+o+83iJYk93wgKoKOlvlDl+J0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OHq6ncCX5GiDyoxa5HK893QgEWlqXt1HTOTvQiK6EHfWpJODh2+1UL8dONea4hunG
+	 KoguqRxsc5eSwHryaRtlTtUxyRuSJKu8uy1WF+hvCFuD1PojMuXsbaJ4OBZ3UB8HGJ
+	 X1bdT8qBFbn1pHBEfPsfpSgD/7b1RwMkTA5XdQUhtv2kKTpxIupJuQsYsxvoF2TrvP
+	 eha2U2XIF/V2LWl9VPPmrTD8YpM7v8VJudWqNOeTvSL1zDaB36FKCkn1RSJzgzegZZ
+	 nN/QGcCmay3QVdEAsXsouNosmg/BKYCG9/lqUw9fHq99uGPdm//TdUShViPibrj5od
+	 nso2+KyBC+ptw==
+Subject: Re: [PATCH net v3 1/5] skbuff: add skb_clear_encap()
+From: netdev-bot+sashiko@kernel.org
+To: kyuwoncho18@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
+ horms@kernel.org, i.maximets@ovn.org, jbenc@redhat.com, ecree@solarflare.com,
+ ecree.xilinx@gmail.com, jesse@kernel.org, julius@bairaktaris.de,
+ andrew+netdev@lunn.ch, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
+ sdf@fomichev.me, david.lebrun@uclouvain.be, alex.aring@gmail.com,
+ nhudson@akamai.com, mtottenh@akamai.com, aglasgal@akamai.com,
+ m.xhonneux@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org
+Date: Thu, 17 Dec 2026 16:13:44 +0000
+Message-ID: <179752402445.3147.5668784005343265554@kernel.org>
+In-Reply-To: <ff5d1c5c2cde5e1296dbdf2afeb02c4bc127b284.1797260836.git.kyuwoncho18@gmail.com>
+References: <ff5d1c5c2cde5e1296dbdf2afeb02c4bc127b284.1797260836.git.kyuwoncho18@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,51 +70,143 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 16:07:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests/bpf: hardcoded sample_freq=3D1000 fails when perf
-  rate is throttled
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
+
+Low priority / nit picks for your consideration:
+
+- [Low] Concern: "skbuff: add skb_clear_encap()" converts only
+  skb_carve_reset_headers().
+- [Low] Concern: skb_clear_encap() (include/linux/skbuff.h:2988) zeroes
+  inner_protocol but leaves inner_network_header alone.
+
 --
 
-commit 2d6b6cbd96e639e8df6087d36baaa04e0b476f04
-Author: Alexis Lothor=C3=A9 (eBPF Foundation) <alexis.lothore@bootlin.com>
+skbuff: add skb_clear_encap()
 
-selftests/bpf: make sure that the tested perf program had the opportunity t=
-o run once
+This adds skb_clear_encap(), which clears skb->encapsulation,
+encap_hdr_csum and inner_protocol, and resets inner_protocol_type. The
+inner header offsets are left as they are. skb_carve_reset_headers() is
+converted to use the new helper.
 
-This commit updates test_prog_read_value() to poll until the attached
-perf_event program has run at least once instead of sleeping for a fixed
-100 us, and changes sample_freq from read_perf_max_sample_freq() to a
-hardcoded 1000 Hz.
+> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+> index cf6a8e64b4031..c5c7e5e8cb717 100644
+> --- a/include/linux/skbuff.h
+> +++ b/include/linux/skbuff.h
+> @@ -2985,6 +2985,14 @@ static inline void skb_reset_inner_headers(struct sk_buff *skb)
+>  	skb->inner_transport_header = skb->transport_header;
+>  }
+>  
+> +static inline void skb_clear_encap(struct sk_buff *skb)
+> +{
+> +	skb->encapsulation = 0;
+> +	skb->encap_hdr_csum = 0;
+> +	skb->inner_protocol = 0;
+> +	skb->inner_protocol_type = ENCAP_TYPE_ETHER;
+> +}
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c =
-b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-> index deada285c72bc..d1c45c13aef69 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-> @@ -75,10 +75,10 @@ static void test_prog_read_value(struct test_perf_eve=
-nt_helpers *skel)
->  		.config =3D PERF_COUNT_SW_CPU_CLOCK,
->  		.sample_type =3D PERF_SAMPLE_IP,
->  		.freq =3D 1,
-> -		.sample_freq =3D read_perf_max_sample_freq(),
-> +		.sample_freq =3D 1000
->  	};
+[Severity: Low]
 
-[Severity: Medium]
-Can hardcoding sample_freq to 1000 cause perf_event_open() to fail with
--EINVAL when the kernel throttles the sampling rate?
+The commit message says "The cleared protocol and encapsulation fields
+keep them inactive". Is that accurate for
+skb_inner_network_header_was_set()? That check only looks at the
+offset:
 
-When attr.freq is set, perf_event_open() rejects any sample_freq above
-sysctl_perf_event_sample_rate.  Under load, perf_sample_event_took() can
-lower that limit down to HZ, which is below 1000 on CONFIG_HZ_100 kernels
-(such as config.aarch64 and config.s390x), making ASSERT_OK_FD() fail.
+include/linux/skbuff.h:skb_inner_network_header_was_set() {
+	return skb->inner_network_header > 0;
+}
 
-Clamping the rate against read_perf_max_sample_freq() or using a fixed
-sample_period with freq =3D 0 would avoid the -EINVAL failure.
+mpls_gso_segment() gates on that check and then uses inner_protocol
+directly:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-perf_event=
-_helpers_testing_improvements-v2-0-01a32e058bfa@bootlin.com?part=3D2
+net/mpls/mpls_gso.c:mpls_gso_segment() {
+	...
+	if (!skb_inner_network_header_was_set(skb))
+		goto out;
+	...
+	skb->protocol = skb->inner_protocol;
+	...
+}
+
+If skb_clear_encap() runs and the offset is still set, MPLS GSO would
+take the inner path with protocol 0.
+
+This doesn't seem to change behaviour in practice:
+
+- skb_mpls_push() rebuilds the record when inner_protocol is 0, and
+  mpls_xmit() always sets both fields.
+- With protocol 0, skb_mac_gso_segment() returns -EINVAL. The skip path
+  returns the same result.
+- bpf_skb_adjust_room() rejects anything other than ETH_P_IP and
+  ETH_P_IPV6, so the later bpf_skb_net_shrink() change in the series
+  cannot clear a valid MPLS record.
+
+Could the changelog wording be tightened? Or could a comment above
+skb_clear_encap() say that callers which destroy the referenced bytes
+must zero the inner offsets themselves?
+
+> +
+>  static inline int skb_mac_header_was_set(const struct sk_buff *skb)
+>  {
+>  	return skb->mac_header != (typeof(skb->mac_header))~0U;
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..aec663a3ff4d9 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -7050,8 +7050,7 @@ static void skb_carve_reset_headers(struct sk_buff *skb)
+>  	skb->inner_mac_header = 0;
+>  	skb->inner_network_header = 0;
+>  	skb->inner_transport_header = 0;
+> -	skb->inner_protocol = 0;
+> -	skb->encapsulation = 0;
+> +	skb_clear_encap(skb);
+
+[Severity: Low]
+
+skb_carve_reset_headers() is the only caller converted here, and it
+already zeroed inner_protocol and encapsulation before this patch. On
+its own, this patch leaves the decap paths alone. Those paths clear
+only skb->encapsulation and leave a stale inner_protocol for
+skb_mpls_push() and mpls_gso_segment().
+
+Later patches in the series convert those paths:
+
+- iptunnel_pull_offloads() in "ip_tunnel: clear encapsulation metadata
+  on decapsulation".
+- ipv6_srh_rcv() and ipv6_rpl_srh_rcv() in "ipv6: clear encapsulation
+  metadata after SRH decapsulation".
+- bpf_skb_clear_encap(), bpf_skb_net_shrink() and bpf_lwt_seg6_action()
+  in "bpf: clear encapsulation metadata after decapsulation".
+
+After the full series, xfrm_output_one() is the only site that still
+clears just the bit:
+
+net/xfrm/xfrm_output.c:xfrm_output_one() {
+	...
+			/* Inner headers are invalid now. */
+			skb->encapsulation = 0;
+	...
+}
+
+That looks intentional. It is an output-side step that removes no
+headers. xfrm4_tunnel_encap_add() records inner headers only when
+!skb->inner_protocol, and xfrm_output() falls back to software GSO when
+inner_protocol is set in tunnel mode.
+
+Could the changelog say that xfrm_output_one() is left alone on
+purpose?
+
+This isn't a bug, but the static bpf_skb_clear_encap() in
+net/core/filter.c has almost the same name as the new helper and does
+something different. It returns early when encapsulation is clear and
+it adjusts the transport header. Would renaming one of them avoid
+confusion?
+
+>  
+>  	if (skb->ip_summed == CHECKSUM_PARTIAL)
+>  		skb->ip_summed = CHECKSUM_NONE;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797260836.git.kyuwoncho18%40gmail.com
