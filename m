@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505599;
-	b=p1D74J89fiF2AOYGcNFSO06gRkesnkv02z4dUJtxtBL2GlD+fEjD5D9ydmYll80xfPgG
-	 s0kLu54+enYlzBlEd1XGyB4AlmRRKgnF8EbTFnllipBBvuXMBew9Rjw8vaRkjaL6KP26b
-	 V5PbBVuvLcbPE3Aj0nIBeYxTqPFHG+D/fJ5Y8exZerbVMcZkwydtVhxz67flBrQQ6a3sn
-	 gfXG9O1EFSbHgeaVbrPjyU51IELOHNrkv+Wsp1WmhEXBOZrYI5lJs74Z0jfZGndMPtmuV
-	 syL8QIbG3sBRzkWe18avW839iR2kS5iHvnx85Vqm8C/w1hR/VqdwDMimL3YwR/J0A0w==
+	t=1797505685;
+	b=Zdw32mHxjvhqGm+CAzZj76wrcQeijoPneXagRiWSUqbNcoxouVw3a3v+lQ1zhIHwXIuO
+	 Uuge+q9WF5DvKxmDhXJ0CXapFzNqyqcqejrcmBN7bK+pieYpuvVbeBoLs3A6unghAz9Mn
+	 xdP5HMMA9LAxHOG3x9GtCOhFAOiewHzCCdwh9Fm/WCqOcQcKpCgo3b1MKbS37H7lFKpAK
+	 BkSLa7sKwBVWKZU+MIfqfHV/NI0JWI1FCjw6YwiFa2OGwSy2SxsGfesmn7LSOFtIlBq+p
+	 ROxcgVSdGpQI0+Y6lnYUjz4HmLCKic2YpEHLqzmIVJv/+Cc9QFoEqy3CqZlIxhyEUGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505685;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ju78c+2GycFusskejrzz5yXQZS77n//SufN0HghdK60=;
-	b=kuNAWJBq8fa0XFb3oD/72W4ny/5EF/WpqjQtb55coYfrUIuYAtKpg5MUAt1GIcoWxXvp
-	 xvy1T1A1ed26T9hzEBd0p0UrqzLixmCMHSHcPxw/94VDwq0yPwCTPa9z/lri5MiBPm6gP
-	 Se7P0I8XU8I1NGKPpgOJ9oxmgG6cWvMsap1yoTNupqKC8Fzr0cvtN67z0FvKADO1JhnhC
-	 LZj5X16XEGpoMPB6XYuhdwb+pwlH1VXjVLSHFktGjVnSDCzKZHP/qQRQBa3Q9OlyZQxNE
-	 JN435ktp2bwKJX7UZnsNbUkBW73eDLR50IUnvaErrRcb2gQMSWNwCWBAujBO6MUHXmQ==
+	bh=l5M3j4IU/rFmZijaHjaOZzhFqbAMF84LJz/xTfZXpqU=;
+	b=a1AtoQ4j5zPPqI6ucat3LgvMSKK/Hq+Q2mK2VARcWtyvK1bSIB+UgLX4nr1mgpv/LEfk
+	 zGorFpT01Utra2QphRRCjWhvP4NxTAgW6tWozE6zM8L7P3oXEtcruX1iz5OQO8L9iHGE4
+	 n4gCPfv8UVidpUI9umGiLDqozvqSsc/rnNuIm5Od+amB40tklpHZk9NuGY/LuRj+DPpuI
+	 o7BoB4fyR6RIvs6JZTN9rV23Ka0sHIzJMC+W8aFvOfeKGpn/vLCbFxIq9KXccVhAlhkyN
+	 qMpRl2cIAHgx7TciyDkEK+isUxKhHeMN/sjJlE66m4XefDb2VRVvjUS2LVm8q18FKOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQkDR2w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NlSoCauu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04C9606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 11:06:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB38606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 11:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQkDR2w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E7CB1F00936;
-	Thu, 17 Dec 2026 11:06:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NlSoCauu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525851F00936;
+	Thu, 17 Dec 2026 11:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797505599;
-	bh=ju78c+2GycFusskejrzz5yXQZS77n//SufN0HghdK60=;
+	s=k20260515; t=1797505685;
+	bh=l5M3j4IU/rFmZijaHjaOZzhFqbAMF84LJz/xTfZXpqU=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=OFQkDR2wvwEcylgOeKhHmunh+veAbG5VZBeNBUwN2x929zJONxAzHMKI8UAQhICLS
-	 bryQMuNxKx9JNdkhZLSw4TCqlnq+meeqsOJmPOHaZVPRVFJjQAQLSxFRWlJKESAq4a
-	 hPaXQ/cJ04kRQmN4Cg4VXXE4SaHlMRWejavmmRAgXNTH5MOiDqUa61EFuf6XRF8xII
-	 XH8Y55gZZ9pNR+Y6Pc+8cgy5l1ebUmtLmKaSuC334fWbNrkD/Ha3r4kOhKRPGjspYW
-	 aC7QnpzQ15ikoNoy3HNQPpOJfe+8/fhP4tNYok0z2DMq89wBjjSApTWiWv948uW5rm
-	 avdyMGq2hC7WA==
-Message-ID: <sashiko-outbox-275100@kernel.org>
+	b=NlSoCauupFAzhBnW7seQTuU+IoJImASB2Yn1GAj7hXbX3dM7UVHlXYk+a3/TJKfps
+	 bGrh36aH/2kds/Yv3pm8nwrcQ+L23JF+Yuu40FnRZHRl4T5ahQ8faoXA+Rd22lGS2o
+	 Y1ctgxUOSOaKHnUEjFM81rRyUiDnreAYBIXiVoCLv2MVGDX7JiDk3Jk8lKkeAZGobM
+	 jT8w0rHEL0Ez9vl4bvZYOuhA0254wSn0GSOSWEus0OyA/ug8i8YTqDEaGkPkxM8Dlk
+	 F1aXEFzbkiKb5s/A48bFVfO7yVgk4jdI1IQHJkybo1q8EVt2R2cMmiBwtYa4WnEwKE
+	 1Cj1ER+rwC4OA==
+Message-ID: <sashiko-outbox-275101@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v3 3/3] selftests/bpf: Test object loads with a
- narrow BPF token
+Subject: Re: [PATCH bpf-next v3 2/3] libbpf: Find fd_array_cnt and per-CPU
+ data with a narrow BPF token
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261217-token_narrow-v3-3-1a0032f1df47@meta.com>
+In-Reply-To: <20261217-token_narrow-v3-2-1a0032f1df47@meta.com>
 References: <20261217-token_narrow-v3-0-1a0032f1df47@meta.com>
- <20261217-token_narrow-v3-3-1a0032f1df47@meta.com>
+ <20261217-token_narrow-v3-2-1a0032f1df47@meta.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,84 +60,90 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:06:38 +0000
+Date: Thu, 17 Dec 2026 11:08:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: warmed feature_cache masks bpf_prog_load() token
-  name check
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] libbpf: false positive FEAT_FD_ARRAY_CNT on security_bpf()
+  -EPERM
+- [Low] libbpf: probe_percpu_datasec() fails on narrow token without
+  BTF_LOAD
 --
 
-commit ba9d0bf8af349f0bf389f3e8c3e8ef2eff3036af
+commit 3765bcffcdfc61c50e54479e43edf01cbcad1265
 Author: Mykyta Yatsenko <yatsenko@meta.com>
 
-selftests/bpf: Test object loads with a narrow BPF token
+libbpf: Find fd_array_cnt and per-CPU data with a narrow BPF token
 
-This commit adds obj_narrow_pre_token and obj_narrow_percpu subtests to
-prog_tests/token.c to verify loading BPF objects with a narrow token
-allowing only CGROUP_SKB egress programs and array/per-CPU array maps
-while unprivileged BPF is disabled.
+This commit updates the fd_array_cnt and per-CPU data feature probes in
+libbpf to handle -EPERM from bpf_prog_load() when using a BPF token that
+does not allow BPF_PROG_TYPE_SOCKET_FILTER.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testi=
-ng/selftests/bpf/prog_tests/token.c
-> index b16b9b4d3d456..bf3c578836043 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/token.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/token.c
+> diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
+> index 0367fe520a74a..f94a493c01c76 100644
+> --- a/tools/lib/bpf/features.c
+> +++ b/tools/lib/bpf/features.c
+> @@ -111,6 +111,9 @@ static int probe_kern_fd_array_cnt(int token_fd)
+>  	prog_opts.fd_array =3D &map;
+>  	ret =3D bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, =
+insn_cnt, &prog_opts);
+>  	close(map);
+> +	/* the kernel rejects an unknown attribute before it checks the token */
+> +	if (token_fd && ret =3D=3D -EPERM)
+> +		return 1;
+>  	return probe_fd(ret);
+>  }
+
+[Severity: Medium]
+Can security_bpf() return -EPERM here before CHECK_ATTR(BPF_PROG_LOAD)
+runs?
+
+On kernels before commit 4d3ae294f900 ("bpf: Add fd_array_cnt attribute
+for prog_load"), fd_array_cnt sits in union bpf_attr's tail padding, so
+bpf_check_uarg_tail_zero() passes.  __sys_bpf() then calls security_bpf()
+before bpf_prog_load() runs CHECK_ATTR(BPF_PROG_LOAD).
+
+If an LSM hook denies BPF_PROG_TYPE_SOCKET_FILTER with -EPERM while
+allowing the object's actual program type, FEAT_FD_ARRAY_CNT is falsely
+cached as supported.  bpf_object__bind_arena() then sets a non-zero
+fd_array_cnt on allowed program loads, causing them to fail with -EINVAL.
 
 [ ... ]
 
-> @@ -1130,11 +1133,85 @@ static int userns_obj_priv_fentry_module(int mnt_=
-fd, struct token_lsm *lsm_skel)
+> @@ -696,6 +699,32 @@ static int probe_bpf_syscall_common_attrs(int token_=
+fd)
+>  	return probe_sys_bpf_ext();
+>  }
 > =20
->  #define bit(n) (1ULL << (n))
-> =20
-> +/*
-> + * Load @prog_name of token_narrow with a token from the BPF FS at @mnt_=
-fd. With
-> + * a token, libbpf must also give the program its name.
-> + */
-> +static int narrow_token_load(int mnt_fd, const char *prog_name)
+> +/* PERCPU_ARRAY takes DATASEC as the value only in a kernel with per-CPU=
+ data */
+> +static int probe_percpu_datasec(int token_fd)
 > +{
-> +	LIBBPF_OPTS(bpf_object_open_opts, opts);
-> +	struct bpf_prog_info info =3D {};
-> +	__u32 len =3D sizeof(info);
-> +	struct token_narrow *skel;
-> +	struct bpf_program *prog;
-> +	int err =3D -EINVAL;
-> +	char buf[256];
+> +	static const char strs[] =3D "\0.percpu";
+> +	__u32 types[] =3D {
+> +		/* .percpu DATASEC with no variables */
+> +		BTF_TYPE_ENC(1, BTF_INFO_ENC(BTF_KIND_DATASEC, 0, 0), 8),
+> +	};
+> +	LIBBPF_OPTS(bpf_map_create_opts, opts,
+> +		.token_fd =3D token_fd,
+> +		.map_flags =3D token_fd ? BPF_F_TOKEN_FD : 0,
+> +		.btf_value_type_id =3D 1,
+> +	);
+> +	int btf_fd, map;
 > +
-> +	snprintf(buf, sizeof(buf), "/proc/self/fd/%d", mnt_fd);
-> +	opts.bpf_token_path =3D buf;
-> +	skel =3D token_narrow__open_opts(&opts);
-> +	if (!ASSERT_OK_PTR(skel, "narrow_open"))
-> +		return -EINVAL;
-> +
-> +	prog =3D bpf_object__find_program_by_name(skel->obj, prog_name);
-> +	if (!ASSERT_OK_PTR(prog, "narrow_find_prog") ||
-> +	    !ASSERT_OK(bpf_program__set_autoload(prog, true), "narrow_autoload"=
-) ||
-> +	    !ASSERT_OK(token_narrow__load(skel), "narrow_load") ||
-> +	    !ASSERT_OK(bpf_prog_get_info_by_fd(bpf_program__fd(prog), &info, &l=
-en), "narrow_info"))
-> +		goto out;
-> +	if (ASSERT_STREQ(info.name, prog_name, "narrow_name"))
-> +		err =3D 0;
+> +	btf_fd =3D libbpf__load_raw_btf((char *)types, sizeof(types),
+> +				      strs, sizeof(strs), token_fd);
+> +	if (btf_fd < 0)
+> +		return 0;
 
 [Severity: Low]
-Does the warmed global feature_cache mask the BPF_F_TOKEN_FD name check in
-bpf_prog_load() and bpf_map_create()?
+What happens if the narrow BPF token does not delegate BPF_BTF_LOAD?
 
-Before create_and_enter_userns(), child() calls token_lsm__open_and_load()
-while still privileged, which populates libbpf's static feature_cache for
-FEAT_PROG_NAME.  When narrow_token_load() later calls token_narrow__load(),
-feat_supported(NULL, FEAT_PROG_NAME) returns true from that cache without
-probing.
-
-Although the per-object obj->feat_cache path is still exercised,
-ASSERT_STREQ(info.name, prog_name, "narrow_name") passes even if the
-BPF_F_TOKEN_FD bypasses added to tools/lib/bpf/bpf.c in commit "libbpf: Do
-not probe features that are older than BPF tokens" are reverted.
+libbpf__load_raw_btf() fails with -EPERM in bpf_btf_load(), causing
+probe_percpu_datasec() to return 0 and cache FEAT_PERCPU_DATA as missing.
+bpf_object__create_maps() then disables autocreate on .percpu maps, even
+though neither libbpf nor the kernel requires BTF for them.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-token_narr=
-ow-v3-0-1a0032f1df47@meta.com?part=3D3
+ow-v3-0-1a0032f1df47@meta.com?part=3D2
