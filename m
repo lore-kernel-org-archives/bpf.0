@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530604;
-	b=V+WScXm3Mtqye0Q047ViTuzZ93REJmiai8UuYrJK+vF/sXDN4RZkxghUnzOgaLzSSjxu
-	 9emY45enXouIVof/Jrq/XSGSaXYedV5C5hxDk+jNStH8YU1sgtiv4ojJK8ogcd5MNpdiS
-	 cVrQK18xfTdE6knloqKKUJRTUWnzny/OUMx4fedz4m1s7B4W7/UESFfQXP3AdG82CiGOC
-	 Gvf0S5wXZcJz9doO7ch1dIDmPV37AEXx8Ub5qAJwGdzCj8QZLgaibKOzY0oo2oTiZ+6Iq
-	 8ppjKIFXxJkUh58GyXCEFfJwLuAIXg3AuTXKJk8/Gc5nbVY8diMD7yJ/fXRqzLVAoUw==
+	t=1797530608;
+	b=AkzOTSIQWwe1/YyqhsqxHFFuXcDLC4VEka19TnAGduqp5rh0O3VGBSPP1mWGEbxkLADm
+	 V+EwjaFoR5hdfSYI8LaV8f8ZbGXu9OIylcG1iqV789iCrGvxFUOy6FTt1pYDDulIEr73+
+	 yzagEhvqR2d5nFDVp7fScUPwIpU9n+sPd6ruH6EfV8Mo9npNAhYx3qLxBc+g1RID6Z+Pn
+	 83/hiOpw1rrCme0CxdSgR2fOm4NNuAOzVqxSvbwfp2d0awwI8D8vtAkyIaBZApUZQCmGw
+	 nYE9VW00QirRNxvGVmHVlgm9cnv+PwwVt1VrgOHQ6nLBZOAg78eFG0evQ+1kkU9bDOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530608;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=N3r6vJnt9VhI9rutVulypi4rnXy7lKNkSdyGEtYMUT0=;
-	b=ZL2xPz/L/VAhyBV0owzX16K2pG75Ig6en6s2Y7teBaBCsThX7XBrUabuYLVJR808A7UW
-	 GxtWsPCiVcnIny3HHHy577J/5iuEEjiQhCV2O60wZovp1xX5CtmBLB/253TrfgnzWw7gc
-	 anLZeOyQDYBoeYzAc49JiKEvE5TvoAymgBNXc5E8uowmx/J4myWz55xTP9dRszJmdMqM8
-	 3XRZnB2IyaBCNtUv6K5En/wA+qxeCzg0v+M6czSzRbznZ2sd/YBx6YdDfWfIee1XDddk2
-	 tXiNDODbtVZPONZXDuMQP0UVVX8O2At4P6sCZIakXTtWkXSRNNeLbo+x8TZA5vbkX1w==
+	bh=5P/fyTrOHFfm11vJAvGzhQS/llaQuFM/ygkbYZnqwdM=;
+	b=BUVRTOVdCUFi+0MBtB4aErvekJE7lN2+eeI1yc0kmqATaR0yHrx5Ive8bDB7P9TT5gXY
+	 hdPxM5qIGH8ZlKjGhhtzmUceZHM4mzlcWuUQ2VNnzPxpKKpQySPrOlvkiqGIT5iq+4c2Z
+	 wUHFjk9JQFWr7f2XmSmNBIglIzuYEfmV9dQzISymwqRvz/2A+GPUcOqRp7GTqcA2zyeiB
+	 W/V3Fg9ruE2BpVI3d5BFGIf/kCQCpVJrhKgBs0hgarM9diX9hxlJdjEsTvywfpI4B2Syd
+	 9UoJCJN2J46PSl1Fxv7Mx5O2AoP0E+eWFnq1xGXLWRXWIi//vOGoZWyHfjDYUYzeeHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXcgfmmS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4YZyrNN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B046606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B37606A68A
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:03:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXcgfmmS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C79F71F000DA;
-	Thu, 17 Dec 2026 18:03:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4YZyrNN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FD391F000DA;
+	Thu, 17 Dec 2026 18:03:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530604;
-	bh=N3r6vJnt9VhI9rutVulypi4rnXy7lKNkSdyGEtYMUT0=;
+	s=k20260515; t=1797530607;
+	bh=5P/fyTrOHFfm11vJAvGzhQS/llaQuFM/ygkbYZnqwdM=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=OXcgfmmSn86Cm7F/C25hu4LSDYwvr2FYj/DXJ/peeS75bHniVRU2kB1ZrCJCnYmQj
-	 IbC3c6eLzfsrgTtJ7lU6pskhMjCqJ8jJakX2syMTLuED6yEbjd069fMeG0gKWOOaln
-	 NQlsq3rpnLlTR+oXFBKW215AygNSKYzGK7iYuxOGJhtQ2NR21foopmAcMyzugPfw/R
-	 dcgbfEzZ//amm2nUtLKqAVLptneK+AHV+u4s0t4DGdn4qQsB1eVvbeLgOF4CS+5W6W
-	 B0wDdg3CF8qlHMA+9AhKrOISqOonwkD3CyD8kGNT0FZgl6gwMwdOEn22aSR/jeXieu
-	 nu8qid+aPlo8A==
-Content-Type: multipart/mixed; boundary="===============7643920499964867372=="
+	b=b4YZyrNNU/tJd8bH6I0cVRuWePhpS34VQMwKiCAuvoSCJnxaOcuvfz0FUY/cECu7O
+	 I2bwK/nTsEDMAnNwWPGMAwFYhOzHBJbAx3lXh+dL+xwOYQZS9aqnlcTjKaq7qdpOPm
+	 UNMbqUJ8fVtcHva0MR1ikw6lWse1WzgEjyRX0SLTNSY/c6QlEWEez3KVNjVOwVp8Zt
+	 B6LqodcTNGpGVjYeeepDlalx6FBm5MlWM535/X5JrP30GOk/2c0ZLzCgO06nVKdyXX
+	 gZ5QM7mJPYlrK/WHQNKDj0EtBXr0XcJh9bYaUfSgemSZ6pPl3N7Z7nGJclx4KummtQ
+	 3U4oisOzELVoA==
+Content-Type: multipart/mixed; boundary="===============3699817999988153368=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,76 +49,60 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <55b6d36130ea51378c6493f94b3055c50def2335c54cef78307b44ce35c2eefd@mail.kernel.org>
-In-Reply-To: <0da9d8cf37b6a7b18b6836bfd5936ccefd08273c.1797527075.git.memxor@gmail.com>
-References: <0da9d8cf37b6a7b18b6836bfd5936ccefd08273c.1797527075.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v1 01/36] bpf: Allow the atomic exchange instruction on kptr fields
+Message-Id: <28ea3e70f2005e645c474871d465c1497f9bac36270fbf38aea9c8630de4e3f1@mail.kernel.org>
+In-Reply-To: <834bd009a69d28ed69a49fbc0de8064242d08079.1797527075.git.memxor@gmail.com>
+References: <834bd009a69d28ed69a49fbc0de8064242d08079.1797527075.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 26/36] bpf: Cancel the program on a fault in a typed arena object
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Thu, 17 Dec 2026 18:03:22 +0000 (UTC)
+Date: Thu, 17 Dec 2026 18:03:26 +0000 (UTC)
 
---===============7643920499964867372==
+--===============3699817999988153368==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Allow the atomic exchange instruction on kptr fields
+> bpf: Cancel the program on a fault in a typed arena object
 
-TL;DR: Nit only: the fault_edge comment in struct bpf_func_state wasn't
-updated to mention that releasing a caller's reference now also clears it.
+TL;DR: Nit only: the x86 JIT comment says all _index emitters accept index_reg
+-1, but emit_st_index() and emit_atomic_rmw_index() don't. Current callers are
+fine; a future caller could encode a bad address.
 
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
+> diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+> --- a/arch/x86/net/bpf_jit_comp.c
+> +++ b/arch/x86/net/bpf_jit_comp.c
 
 [ ... ]
 
-> @@ -11526,9 +11634,14 @@ static int release_reference_nomark(struct bpf_verifier_env *env, int id)
->  	struct bpf_verifier_state *state = env->cur_state;
->  	int i;
->
-> -	for (i = 0; i < state->acquired_refs; i++)
-> -		if (state->refs[i].type == REF_TYPE_PTR && state->refs[i].id == id)
-> -			bpf_pad_note_release(env, i);
-> +	for (i = 0; i < state->acquired_refs; i++) {
-> +		if (state->refs[i].type != REF_TYPE_PTR || state->refs[i].id != id)
-> +			continue;
-> +		bpf_pad_note_release(env, i);
-> +		/* A caller holds less from here on, see check_arena_site(). */
-> +		if (i < cur_func(env)->entry_refs)
-> +			cur_func(env)->fault_edge = false;
-> +	}
->  	return __release_reference_nomark(state, id);
+> @@ -1460,10 +1460,19 @@ static void emit_ldsx(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int off)
+>  	*pprog = prog;
 >  }
+>  
+> -static void emit_ldx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, u32 index_reg, int off)
+> +/*
+> + * The _index emitters serve the accesses to arena. @index_reg is X86_REG_R12,
+> + * the arena base, or -1 for a typed arena pointer, which is a kernel address.
+> + */
+> +static void emit_ldx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int index_reg, int off)
 
-[ ... ]
+This isn't a bug, but the comment says "The _index emitters" accept -1, and
+that is only true for some of them.
 
-> @@ -22540,8 +22653,9 @@ static int check_may_goto_site(struct bpf_verifier_env *env)
->   * A program can have thousands of such accesses. So nothing is recorded where no state holds
->   * anything: the landing pad releases nothing. If a state that holds something comes after states
->   * that passed without a record, the pass is repeated and all states record, see bpf_pad_visit().
-> - * And one cancelled copy of the state serves a stretch of insns without a call or a store to the
-> - * stack of a caller ('fault_edge'), because only those change what the caller gets.
-> + * And one cancelled copy of the state serves a stretch of insns without a call, a store to the stack
-> + * of a caller or a release of a reference of a caller ('fault_edge'), because only those change
-> + * what the caller gets. The exchange insn of a kptr releases without a call.
->   */
+emit_ldx_index(), emit_ldsx_index() and emit_stx_index() gained the
+"if (index_reg < 0)" fallback.  emit_st_index() and
+emit_atomic_rmw_index() still take u32 index_reg and have no such path:
 
-This isn't a bug, but the comment on the fault_edge field in struct
-bpf_func_state (include/linux/bpf_verifier.h) was not updated along with
-this one:
+    static void emit_st_index(u8 **pprog, u32 size, u32 dst_reg, u32 index_reg, int off, int imm)
+    static int emit_atomic_rmw_index(u8 **pprog, u32 atomic_op, u32 size, u32 dst_reg, u32 src_reg, u32 index_reg, int off)
 
-	/*
-	 * A copy of the state was cancelled at an access to arena, and the
-	 * frame has made no call and no store to the stack of a caller
-	 * since, see check_arena_site()
-	 */
-	bool fault_edge;
+do_jit() handles those two by branching on arena_idx < 0 and calling
+emit_st() or emit_atomic_rmw() instead, so current callers are fine.
 
-Since release_reference_nomark() now also clears fault_edge when a
-reference of a caller is released, could that comment mention the release
-of a caller's reference as well, so the two descriptions match?
+Could the comment name the three emitters that accept -1, or could
+emit_st_index() and emit_atomic_rmw_index() get the same fallback?  A later
+caller that follows the comment and passes -1 to either of them would feed
+0xFFFFFFFF to add_3mod()/emit_insn_suffix_SIB() and encode a bad address.
 
 
 ---
@@ -126,4 +110,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50113659715
---===============7643920499964867372==--
+--===============3699817999988153368==--
