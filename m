@@ -1,44 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548245;
-	b=asmtS+e5PQnHp9l16HaeAjcIuo78t/ZrHj0L0VL5tBxXHB7T6o2oRk4SUzC8BZxxX4Ub
-	 u73vaLBYtWRQM4gwrGwmD+Kgl1mVJreMlxrQucZDt5Qv1keVJPNkt4XApqYFBBdxLOQMU
-	 xeWk9k6Lkt/h/A1NVqXcOgMK/bugtU3/FLJsyZHuUe199jtCLPi9wO4rZT7IqVE3UCGpK
-	 Lp/BFVGxNqwHZ+E4lMASx0PIN+Yl1bsdB69yXMuNmiKOueRdOvjNImZXvWMJZIUj4Mf9K
-	 ExDdCZ1HpTiL0dIIzKgKnMBgQhE5ZRmVFII+sHy6Hvt8jVhY06UTvT1oPNrySSrX8xA==
+	t=1797548251;
+	b=ObQ8ksJQSiXPWP1mA95+E77+hsj/KVdNNGEdpOj/eadwHFJ92Jrpz+HaWR0ppdYblL6B
+	 uKcSqNEiypWYzmTXbznUzQaeotQdHIgFn7qH/0atd8WpuhDomXtE/fcCyE6fVNeahiEGb
+	 xDnvWNEmXdyE/gNLa9jITCfULAw2NC/Wi+sG+EPDrc/LT+O6p6XP1HAvBkpkpmOd8ZA9G
+	 LjxA5LzIhCu1oROV4joWmh3Q5941sEkNAzWF9o/Mj85QV7KiZGgf/56ny2sLQOxIscrSG
+	 sVwZnMelpiImbUmOBzwS1dFTzw+1j6UkBEt68iqqrK/vfUYp7+DseWWlf8iOOgYQALw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548251;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ab1DCNVzX+xZX66Sv6oGwlwOWPrWsXuEdXWCt/CWcAE=;
-	b=e2gPxFk8r6R1QbTGw+wf+GxBnxjDxXWwuzHkCN2EXqVJYOSN8bRlyL++A4HHsw1zA7Eb
-	 +2kT4swIbFAN2roDDCOLBC+O0nph3b7FPrJU02cM/9xV145h06dOlFgg38/MBX4sMMMLh
-	 j9+bSUMaIoxU8j0eYu0XcKKdtuEehgPp0+eqCLxBcvVwt4lJecycPMBD2W0rIjEbg7PbJ
-	 ahloycOtDpkEJj+UJ6fWDR/1IsPDPwVlWbMzZw+BPP+SEQ0vhd8awmXJ8zeylC9VfeHBQ
-	 ZEd4BNURkhDX/HfXcliMFMq4SygJ+kzh9Fsi0hsgqE3fVX4wQuF6he8YzGpQcDSN1tQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Nthj5u/sTCqwR2NzmP3Skfg9vNo6BgkwLYPhDWrJSyQ=;
+	b=jNtw3KbOkEYQsgZvWuf+3eAGqflF5p0zEyUtBsR3t5m7LKAZHnImSs3DywVgNRsS6kC2
+	 XHUufQYdJO7VszGgt2dwu2pULFqQujVv7O+P0EUpPFyauYwV71ydyiq53kuPtj3UWCDTV
+	 dun+q0kFcfiJsIUDwiFKOh+ME5cmSDcaoR5mYkxxJC1vOAs49spiFMdRURo4taSyp/Fov
+	 UxGYmosScrO3rzEJ9Iz2H2bPU6mU/C3F3LWJzuKs8zmXP/0bYkdcqxQZ66GOceMrcAGCc
+	 xWEBsofdTFw8t2aP9bbrpI6b5+4d7yhGYC6LMymb1Alqx46dTMTr1VJeBGNQbI3lIOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtldGl+J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0K9FVUy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9DF9606A32E;
-	Thu, 17 Dec 2026 22:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66380606A31D;
+	Thu, 17 Dec 2026 22:57:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtldGl+J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255271F000D9;
-	Thu, 17 Dec 2026 22:57:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0K9FVUy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDA771F000DA;
+	Thu, 17 Dec 2026 22:57:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797548245;
-	bh=Ab1DCNVzX+xZX66Sv6oGwlwOWPrWsXuEdXWCt/CWcAE=;
+	s=k20260515; t=1797548251;
+	bh=Nthj5u/sTCqwR2NzmP3Skfg9vNo6BgkwLYPhDWrJSyQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EtldGl+J1wKzMpL1TJ4jUBRglEfpmRXw1qokzDgET1KCEyvdtQHmJn5U+f48qLGx+
-	 unB3WTuAg1GFclqL5vw52tRgwjO9bIaQ7xV2r7SAUFFYI5v9sMZEDa6F39kij6c7o7
-	 375pFV6LEXrscT0kcohtJRmTlRkNTriP8C5MEIeEZEwv9wtz8+zAqVkSMnKolumyJQ
-	 serPwAo0GdAnzX0BdHw1WAHR8g88b3o0Nup+ZIeDRKuJ0PAy0OfD3uiuSLybNCoP2f
-	 uS24HvR5Pr1esZYI3zaDlGeMnXxDyGmzCG0xK+Mz+HD2c8Q97LMWY3heQxKbQL8Tki
-	 8HERLz2wBM7Lw==
+	b=n0K9FVUy+0TG3e9o7g3Wbfv5x8WpfwVCZXaAWWU6YcpnNqbHaLqKu/Pmp+M8NVndw
+	 TF4LrWawmYt96WNkNSWFSd/FXBz9HHFE+jGiyzZLF7TnT283MwGYTfdcR5rzjQ0yfZ
+	 v6e9EopD9S2PpqPdI5HBGVgEHxOdvc7l14ivVOh0x7NSwcqXjrnMnVOAtPbCscygRW
+	 xVr18hTL3901CYCrVx0oH8oN3kpN4ZlZZCNkjIIsYCtLCT2hWQ2muZf7TOUje5798L
+	 UsyZtmYpVpscPGdtmysnHLn6QwrOZwTsTOQdz9Ra6+5NpIBxdyRtXvpEl2g5fbrIbU
+	 N3igU/T9fl56Q==
 From: Jesper Dangaard Brouer <hawk@kernel.org>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -66,9 +67,9 @@ Cc: andrew+netdev@lunn.ch,
 	alex.austin@amd.com,
 	andy.moreton@amd.com,
 	linux-net-drivers@amd.com
-Subject: [PATCH net-next 1/3] net: sched: limit dev_watchdog() scan to real_num_tx_queues
-Date: Thu, 17 Dec 2026 23:57:10 +0100
-Message-ID: <20261217225712.4006907-2-hawk@kernel.org>
+Subject: [PATCH net-next 2/3] net: sched: add timeout count to NETDEV WATCHDOG message
+Date: Thu, 17 Dec 2026 23:57:11 +0100
+Message-ID: <20261217225712.4006907-3-hawk@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217225712.4006907-1-hawk@kernel.org>
 References: <20261217225712.4006907-1-hawk@kernel.org>
@@ -81,72 +82,58 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dev_watchdog() checks every allocated TX queue, but only the active
-queues can stall traffic. On devices with many unused queues, each
-watchdog run does unnecessary work.
+Add the per-queue timeout counter (trans_timeout) to the core NETDEV
+WATCHDOG log message.  This makes it easy to determine how frequently
+a particular queue is stalling from a single log line, without having
+to search through and correlate spaced-out log entries.
 
-A device has two TX queue counts:
+Useful for production monitoring where timeouts are spaced by the
+watchdog interval, making frequency hard to judge.
 
- - num_tx_queues: the queues allocated when the device is created.
-   This number does not change.
- - real_num_tx_queues: the queues in use. The driver sets it, for
-   example on an ethtool channel change. It is never larger than
-   num_tx_queues.
-
-Several drivers allocate queues for their largest configuration, and
-use far fewer by default:
-
- - mlx5 allocates 8 TX queues per channel, one per traffic class, plus
-   up to 256 queues for HTB offload on devices that support it.
-   Without traffic classes and HTB, it uses one queue per channel.
-   With 64 channels, it allocates at least 512 queues and uses 64.
- - bnxt allocates 8 TX queues per interrupt vector, one per traffic
-   class. Without traffic classes, it uses one queue per channel.
- - veth allocates num_possible_cpus() queues and uses 1, since commit
-   9d3684c24a52 ("veth: create by default nr_possible_cpus queues").
-
-dev_watchdog() runs every watchdog_timeo (5 seconds by default) on
-each device that has ndo_tx_timeout and carrier. It runs in timer
-softirq context, under tx_global_lock, and reads one mostly cold
-cacheline per allocated queue.
-
-The netstack sends skbs only to the first real_num_tx_queues queues.
-The core TX path (netdev_core_pick_tx(), netdev_cap_txqueue()) limits
-the queue index, and netif_set_real_num_tx_queues() flushes the qdiscs
-above the limit when it shrinks. A stopped queue there holds back no
-packets. If the driver raises real_num_tx_queues again, the next
-watchdog run checks the queue, and its old trans_start makes it time
-out.
-
-One exception: sfc EF10 and Siena with the non-default module parameter
-efx_separate_tx_channels=1. They map each core_txq to its channel
-number without subtracting tx_channel_offset, so the queues they stop
-are at or above real_num_tx_queues, and dev_watchdog() no longer sees
-them. That mapping is an existing sfc bug; ef100 subtracts the offset.
-
-Scan only the first real_num_tx_queues queues.
-
-Suggested-by: Sashiko <sashiko-bot@kernel.org> # Running on a local machine
+Suggested-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://lore.kernel.org/all/20251107175445.58eba452@kernel.org/
 Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Tested-by: Jonas Köppeler <j.koeppeler@tu-berlin.de>
 ---
- net/sched/sch_generic.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/sched/sch_generic.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
-index d2e0d20f3ba1..2caff3468c38 100644
+index 2caff3468c38..b9442dff0185 100644
 --- a/net/sched/sch_generic.c
 +++ b/net/sched/sch_generic.c
-@@ -576,7 +576,7 @@ static void dev_watchdog(struct timer_list *t)
+@@ -571,6 +571,7 @@ static void dev_watchdog(struct timer_list *t)
+ 		if (netif_device_present(dev) &&
+ 		    netif_running(dev) &&
+ 		    netif_carrier_ok(dev)) {
++			unsigned long trans_timeout = 0;
+ 			unsigned int timedout_ms = 0;
+ 			unsigned int i;
  			unsigned long trans_start;
- 			unsigned long oldest_start = jiffies;
+@@ -591,7 +592,7 @@ static void dev_watchdog(struct timer_list *t)
  
--			for (i = 0; i < dev->num_tx_queues; i++) {
-+			for (i = 0; i < dev->real_num_tx_queues; i++) {
- 				struct netdev_queue *txq;
+ 				if (time_after(jiffies, trans_start + dev->watchdog_timeo)) {
+ 					timedout_ms = jiffies_to_msecs(jiffies - trans_start);
+-					atomic_long_inc(&txq->trans_timeout);
++					trans_timeout = atomic_long_inc_return(&txq->trans_timeout);
+ 					break;
+ 				}
+ 				if (time_after(oldest_start, trans_start))
+@@ -600,9 +601,9 @@ static void dev_watchdog(struct timer_list *t)
  
- 				txq = netdev_get_tx_queue(dev, i);
+ 			if (unlikely(timedout_ms)) {
+ 				trace_net_dev_xmit_timeout(dev, i);
+-				netdev_crit(dev, "NETDEV WATCHDOG: CPU: %d: transmit queue %u timed out %u ms\n",
++				netdev_crit(dev, "NETDEV WATCHDOG: CPU: %d: transmit queue %u timed out %u ms (n:%lu)\n",
+ 					    raw_smp_processor_id(),
+-					    i, timedout_ms);
++					    i, timedout_ms, trans_timeout);
+ 				netif_freeze_queues(dev);
+ 				dev->netdev_ops->ndo_tx_timeout(dev, i);
+ 				netif_unfreeze_queues(dev);
 -- 
 2.43.0
 
