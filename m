@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478811;
-	b=IPSzW0w2+SLnHQwmJS61krCDDUPJ9pVhcuC6VnmzSJ288VpSdXkan5ohPRDnp9zQGa2e
-	 Qpfot6irEAMxvQvPE9Dd8iI5PdxmKYWX4WGPTGgfxc9+iWFJuOXvQ7Hvt+/cqzCNY00s2
-	 QEjwYx5j3fjQOSL13yXfhclnGSLwOywLX40oFwJOwHqr0V8ZxT06BbXvsZJnd91F9PkXC
-	 jfffISDAx0bQnbtbTIglrwBqjMkW91D0zFjwCUmFqF5Ki6TljFQAldrgeQQE/3U0JGGg3
-	 IGVK/n0zrstzmWpH5UW1AMot2yOoqfeneaNNl66cULerehTrcwiEwf0F2ETBTBXWEjA==
+	t=1797480006;
+	b=l5ltfEq5wZjpy2YPhMdLeIUl8nVnPME3kFvUScfDh9AAHlwBOnRb+WM0fAJvsyD1LJUE
+	 DLG3SGu67hw9rtXic3Y/gqNXMM1eSMM5NZkNUkXUSTNRN5fCNyc3KQzCgK6gTGnMPcp27
+	 DGmP6K4KSfmVSJGmAE98QBhayuWjvGnRDh6bhgAdU+t3Izta5BiyHHtmc8NbM6av8FC1B
+	 O6beT80+Br6SRorYFDUwHS+TGfykqjqBr/8iugwGlYOTECvJ+78+ea5En8MdMJmgy2I6L
+	 y5lSDEExLhIaPt+kv2or/Dhk7sWGvEITZU0sOeNlky3kiMpC80sX3GLzjAZV9mPdvuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480006;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Kn4/9F6W9xc3rqIY3JUKKiMXI2BEFT1BE34Lp2SlA58=;
-	b=D/qoBOMA+frLB4VgK1UCSTC5BW8oG+PzIkB8XsvKqjHO7Z3QiLQDMfMOzW4VjEFTfW+u
-	 j8uv4WXp3ZTUjxcrvvoKYSLQyS+G8/C9QHjAGzg8H4YRNVjYkaBMGywscmuGBTexi1eM9
-	 pDOS5gPOdFdYmSwuWo+S9q4rLJhCW2nkQ34QjqJLHWxnMUZjg26rW8WPNNS40/Fivz++v
-	 vt30UvKAiEyt4Asw0HthWhzlWSgJSH7NUJIH6KTd/Xo4hkvGuI4JLyjS3++PJgSbvJeZ6
-	 WHVhlit+mZTSvxQxiHkt7uf4I9gUyoGF+vLoITF9SQDy8B8FS/8g9z6oZAL11yncZ9w==
+	bh=eRTKVYJeVb96m9VkVFTHfaTDILR8WIED3iovW0OBPA4=;
+	b=yfhSA8dXoYT6dHu7wEN3XutEfTGJFWv1j3c+Q94hYnVZf7TKXySAbAv5Nr4OT2iLdYTI
+	 lVOH0BkO/YxFj/0wIOgxkq0BRyUstl8aRcWU6FvgaM49PXiDPrvwwKSQr/emSYaim8jTD
+	 LbhTFSCi1Pcd+xKSz37kvR3jqlIk+ztHRyLo8GxFTpC7QhI4tx40RKz6v9PdY0DBAY48M
+	 gG4mJSptdKQW72ViPXtX8WNjw9U5lcyUwqPOx7Y8k+kVBj0MnqfRAzLIa4o1fGEGt28xj
+	 X29kiQv8nhbiMXG5BN6VSHpmB9tHPxpFUv6ynqgrLCBV7kxM1r3EP7FsyNjbeCdWnBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6fBzRUT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpAqSQBC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93AEE606A329;
-	Thu, 17 Dec 2026 03:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C032606A321
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 04:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6fBzRUT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24AFC1F0156A;
-	Thu, 17 Dec 2026 03:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpAqSQBC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27B921F00936;
+	Thu, 17 Dec 2026 04:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797478811;
-	bh=Kn4/9F6W9xc3rqIY3JUKKiMXI2BEFT1BE34Lp2SlA58=;
+	s=k20260515; t=1797480006;
+	bh=eRTKVYJeVb96m9VkVFTHfaTDILR8WIED3iovW0OBPA4=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=f6fBzRUT6hLXRONusc3NIDKxl4q0Nem/wb5yYAfgQPwj/FV76B5KNSBrGlEY35YF2
-	 8mD5L5Bj1oXlmGVFdDDybi9Ezeb5kn9HjTdS15cB54szmWFuLO8CNDyQldXTaqR/Db
-	 n6wAPBhApCCxip/wLwxlWhj9L+d0AsuaUjZGV4p85pbyInrsYg31lDj1G6YprtQ9wq
-	 9q8U8MhU8xTZRD5HK6KagmRyCaAlbk+d/LDANYROA3GhE3zMUg/aHJBG6xuw9lcDP/
-	 HQQ65qJu+AiGwhU6AIfVAJOVrADioJkx59wFMrMMEs6siKS6Cj/n2jSOrrZyzxlHs4
-	 RMrY1pH6DMSJw==
+	b=PpAqSQBCZb52qUOcRLHTprLn+Oh1XQBixSNShoPVo2JkmX3+m7Oto4EP5ONo/y3vu
+	 x2+bGanLFEqXRa31S8dOYKA+dv3+cUEnBQ+Hw57OicuvVnnvsaw8LWKTTQnQiNghsV
+	 Eypl8R33HInYBvc0xqe6nflsCZtZVEkDGrPCj53/h1i764bhgqBxBwS97Iqcg3c9oi
+	 8ffIoPXKqAHwkuefrZik5q3Uiu9ls1BbTqQ6vT2QHdzpMAZcOBxkLrjGd1TvMnVtg2
+	 ihrzXT6JGu02V6Bw1Ip59evxuKBJdZjAy1ASqLTgCrU+/kl/E56dfaHoIoDNfQVPe1
+	 sTgXr0zxwTwgg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA8C3808236;
-	Thu, 17 Dec 2026 03:40:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C93F3808236;
+	Thu, 17 Dec 2026 04:00:06 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -54,45 +54,45 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3 0/3] bnxt_en: Fixes for queue restarts
+Subject: Re: [PATCH bpf-next v4] bpf: Report RCU-tasks quiescent states in
+ array
+ and hash map alloc/free loops
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179747880970.2097651.683360463166440082.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 03:40:09 +0000
-References: <20261214133447.3099126-1-bjorn@kernel.org>
-In-Reply-To: <20261214133447.3099126-1-bjorn@kernel.org>
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, sdf@fomichev.me, michal.swiatkowski@linux.intel.com,
- ajit.khaparde@broadcom.com, somnath.kotur@broadcom.com, horms@kernel.org,
- dw@davidwei.uk
+ <179748000466.2104079.4396791904821402066.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 04:00:04 +0000
+References: <20261211122326.3545814-1-dreamdiagnosis@gmail.com>
+In-Reply-To: <20261211122326.3545814-1-dreamdiagnosis@gmail.com>
+To: Eishun KONDOH (shun159) <dreamdiagnosis@gmail.com>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, paulmck@kernel.org,
+ riel@surriel.com
 
 Hello:
 
-This series was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+This patch was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-On Mon, 14 Dec 2026 14:34:37 +0100 you wrote:
-> Fixes for bnxt queue restarts, which upstream does when TPH moves the
-> steering tag of a queue's IRQ, see bnxt_tph_update(). Patch 1 stops a
-> restart with XDP from resetting BQL of TX queue 0, which crashes in
-> dql_completed(). Patch 2 stops it from allocating aggregation rings the
-> device does not use, which makes firmware refuse the next ring
-> reservation. Patch 3 returns the fragments of XDP_TX frames that are
-> in flight when a restart frees the TX ring.
+On Fri, 11 Dec 2026 21:23:26 +0900 you wrote:
+> Several loops in arraymap.c and hashtab.c walk every element of a map,
+> and for per-CPU maps every possible CPU of each element, while the map
+> is allocated or freed. They only call cond_resched() between
+> iterations. That does not report a Tasks RCU quiescent state: it is a
+> no-op under PREEMPT and PREEMPT_LAZY, and where it does reschedule, the
+> switch counts as a preemption. The task running the loop (the
+> BPF_MAP_CREATE caller, the kworker in bpf_map_free_deferred(), or the
+> task dropping the last user reference) stays an RCU Tasks holdout until
+> the loop ends. Every synchronize_rcu_tasks() caller waits for it,
+> including ftrace_shutdown() under ftrace_lock, and BPF trampoline
+> images freed with call_rcu_tasks() pile up in the meantime.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3,1/3] bnxt_en: Do not reset BQL of TX queue 0 when stopping an XDP ring
-    https://git.kernel.org/netdev/net/c/1b038973466e
-  - [net,v3,2/3] bnxt_en: Restart queues without unused AGG rings
-    https://git.kernel.org/netdev/net/c/8495ec1e29dd
-  - [net,v3,3/3] bnxt_en: Return XDP_TX fragments when freeing a TX ring
-    https://git.kernel.org/netdev/net/c/6a892330932e
+  - [bpf-next,v4] bpf: Report RCU-tasks quiescent states in array and hash map alloc/free loops
+    https://git.kernel.org/bpf/bpf-next/c/0f52c4d4b517
 
 You are awesome, thank you!
 -- 
