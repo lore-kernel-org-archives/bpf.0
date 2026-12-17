@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520668;
-	b=P14EkqUn2D9pIWPrFnuhKYURadlstF4L058d0sDi+HfmC99JagQZj3Ni6A/fyCIUKPSw
-	 Zmjuh0HpeLZ76qz1AW/JuKHNrkKM1BzUjg+GOWxpKlbFN/j1jKG74qOKmb1H1NlaSJv4N
-	 Vh58QmW0Jxca+1HH3OI6Q/Ui03yu1wNoBQB/CeS8qnodH4jICYfiaB1uafQqKoWR561ch
-	 tau56Qy2LnFR4uGZjyeuLhWO0gbS23LyObgQxs3CLCXcAksIVmq5BeJMg6+RB/1YWDcEW
-	 fgluDfKFnrWsyoUB678aI0R9mE6jfg8wzZW75kJrMRVO991M28fyo1wgvPIgTdYsaFg==
+	t=1797520672;
+	b=wiYqkCt9iyVqCRizghdwlc66xiaAruPsJN9TBDJWPfKX9elMpbEpG9wfNO3sWhHU3h7M
+	 mPoeVjzn0E20iPj39ZKn871EKdEuAvEbrIFyWqHccdo+9pZyOjCeojmqpgbc+DblUD8zv
+	 rZu7Cg4htlA2wX91nlHBj3Oa9YdBQr6PDbqUtmt0nvFuY1a6J/NeDPDfFQ3/RmTC+OyhN
+	 jck5GLVt5lkITqi9jBgan0Q5zoTFp3A8atRDFsNGkaHOyHUh4jtbYK7Cyf2K9tbSjgHYu
+	 YPsJpuv/N+zhCEKJxFILEKZQ0CufIPfl1o3K4l4Bb7YW6f4jFi6Hi9AtaGozxKXkC7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520672;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=L1D13qVMjh1VtArE3MWTTDKxuKVw0HEy+bjxZkyDjXo=;
-	b=mFZHcQxy1QZKjAW7r4NKgEax3NjnXY0o6W79KFysItK+W1o0lWpYMxjJ4JxFYE1dXhQ8
-	 Tsy5NRh3Flo5TWc0lGfJjEyy1PuxzkJRjlIDem2gHiK2VnwuLBsXuBvlmvDrgvqGXVPJ3
-	 as3Jsh0fqaHk3GpG3Tkj9cMB1pDmFaBtDym5GKa1rq6fWHbB6x7U02bigsX14h+s7iicb
-	 s3vUWp2s6lPboLFB2MxKLAVj/9XcjIahjIS88Dm7leVLPU7YrJ+/6ozRhXI046Vz3XR6o
-	 WRPYzd+gMpL3AnXpwskM6ZFWLNBMuQAxD4P3670vxvRsFBxjCXPoaDSYN7Jm+iCm62Q==
+	bh=hffbGXOcvjrrXdlBZUj46kYoCxMIDKkbhgB41sxh4BU=;
+	b=seoUfNLI08yUf+XpS65N4cOKlbSu3eQ/zWsxY94kXbSzle75FcEbgFBo/3gtQsXLtZWw
+	 om/L72x5NU2lwyAh3OafCpBsPIHgkcubVIc+ggrokAboyQeq4vwM+O7ZZV2rW8mG1GpkU
+	 QZXCVVSrSq7TQU4qrA8hnZjvBDnx+EKsXy3W2xSCeEu0ux5rhRzV5rTcqxhmooSbYO15N
+	 eaSKqGQ1CRVZgJeTbYuSrQ6O7/gmSL/+9mOv6V4UUqWVfG4v+EoCMDaqxgIV7WBpX4vzQ
+	 kqnRcZ5Hl5n/lSrBcgXFSpaTxQbu8oSmlvOFIHjfNcnpmotIRMJma7j+CPMB03OxDmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Yf83dJWt;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FFxgclxj;
 	arc=none smtp.remote-ip=185.171.202.116
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE20606A329
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 15:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE20606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B4B606A32C
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 15:17:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B4B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Yf83dJWt
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FFxgclxj
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id EB205C072A5;
-	Thu, 17 Dec 2026 15:18:03 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 792B8C072A4;
+	Thu, 17 Dec 2026 15:18:07 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5656A604ED;
-	Thu, 17 Dec 2026 15:17:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DBF8D103C1DBC;
-	Thu, 17 Dec 2026 16:17:42 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DE11A604ED;
+	Thu, 17 Dec 2026 15:17:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 84303103C110D;
+	Thu, 17 Dec 2026 16:17:45 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797520665; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797520667; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=L1D13qVMjh1VtArE3MWTTDKxuKVw0HEy+bjxZkyDjXo=;
-	b=Yf83dJWt/y0ZioKAcRp27hIoVZwDkwtdSqk328y9IQNNxCRgIP5bEwWU4GwL/uojBSI1Ry
-	ka4yYC152WAf/eijcAL6pmsrBiWiDzRFYMjGrx9anhf21UgOaua7J40jsjZEWyYNaGJtFo
-	oKqu0J4keb6yGW0nh69h6PP7GSpuBtuNhwcgJCVxZmJ49fI7RDEshB4ELQyXwZ/jg7y2Ft
-	pPvgW8HOsGhz4xbqcSmgvv3X0Lp7maO9kDOsQ3U6Hm83RATrzXq+iWec4gbbTVf96M6CEj
-	kp2IBCq/GRuFI6ryt6tl18WtpkTCkNpRF1bcj2jI0OqA1tZ7PNbevf3REH3/yQ==
+	bh=hffbGXOcvjrrXdlBZUj46kYoCxMIDKkbhgB41sxh4BU=;
+	b=FFxgclxj6Wr64qpWL/iwv9+/E8BCe1BO7Wkq4ScneqpVg4SRs2nNKHipTi7lhnvlCUpyTG
+	guzaevg35E4ptCkT92jxzd5bqHjY8mnDqfuPufyM0YA9W3/ZM5pLCBLzcGuP4NGl/qNtvh
+	u6xjpkC2LWwJ3pH4X30lL+AkaugyzFJ5GlWmu6p/Wb3xL70xsdzmO69rwvY0aDqyO2nptH
+	8JbIGn1jhuC75pTwEggePkQwyM9zCsnyRm0ZJRutQtPrrSwky3sMUXFQho/gqkfj3NaS8G
+	FKzZvdi3wo2/kmIuQCBf7c9xCtT2vAlKGdYI1AMX2V1T4+vrA+E3b+HkpCgT+Q==
 From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-Date: Thu, 17 Dec 2026 16:17:24 +0100
-Subject: [PATCH bpf-next 2/8] samples/bpf: drop the trace_output sample
+Date: Thu, 17 Dec 2026 16:17:25 +0100
+Subject: [PATCH bpf-next 3/8] samples/bpf: drop the tracex1 sample
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-drop_kprobe_samples-v1-2-561ac9b1a3b9@bootlin.com>
+Message-Id: <20261217-drop_kprobe_samples-v1-3-561ac9b1a3b9@bootlin.com>
 References: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
 In-Reply-To: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
 To: Alexei Starovoitov <ast@kernel.org>, 
@@ -85,164 +85,131 @@ Cc: ebpf@linuxfoundation.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The trace_output sample showcases how to attach a kprobe program to a
-system calls (through a kprobe) to monitor on which CPU a specific PID
-emits system calls. The selftests already cover all those aspects:
-- syscalls attachment is covered in test_attach_probe or
-  bpf_syscall_macro
-- processor id and comm retrieval are used in a lot of selftests
-- data passing through a perf event array map is covered in
-  test_perf_buffer
+The tracex1 sample showcases how to attach a kprobe program that
+generate logs in ftrace buffer only when the input data matches some
+specific criteria. BPF selftests already cover extensively the
+kprobe.multi attachment, the CORE APIs, bpf_trace_printk, etc
 
-Drop the overlapping sample.
+Drop the sample, as it overlaps with bpf selftests.
 
 Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
 ---
- samples/bpf/.gitignore          |   1 -
- samples/bpf/Makefile            |   4 --
- samples/bpf/trace_output.bpf.c  |  29 -----------
- samples/bpf/trace_output_user.c | 105 ----------------------------------------
- 4 files changed, 139 deletions(-)
+ samples/bpf/.gitignore     |  1 -
+ samples/bpf/Makefile       |  3 ---
+ samples/bpf/tracex1.bpf.c  | 47 -------------------------------------------
+ samples/bpf/tracex1_user.c | 50 ----------------------------------------------
+ 4 files changed, 101 deletions(-)
 
 diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
-index b5b2ba63bea6..18bc7fc01de9 100644
+index 18bc7fc01de9..48dbb3fe2e6e 100644
 --- a/samples/bpf/.gitignore
 +++ b/samples/bpf/.gitignore
 @@ -26,7 +26,6 @@ test_current_task_under_cgroup
  test_lru_dist
  test_map_in_map
  test_probe_write_user
--trace_output
- tracex1
+-tracex1
  tracex3
  tracex4
+ tracex5
 diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
-index 314026493e8c..758981d73b6c 100644
+index 758981d73b6c..72e0897e211b 100644
 --- a/samples/bpf/Makefile
 +++ b/samples/bpf/Makefile
-@@ -16,7 +16,6 @@ tprogs-y += tracex1
+@@ -12,7 +12,6 @@ tprogs-y += fds_example
+ tprogs-y += sockex1
+ tprogs-y += sockex2
+ tprogs-y += sockex3
+-tprogs-y += tracex1
  tprogs-y += tracex3
  tprogs-y += tracex4
  tprogs-y += tracex5
--tprogs-y += trace_output
- tprogs-y += lathist
- tprogs-y += offwaketime
- tprogs-y += spintest
-@@ -54,7 +53,6 @@ tracex1-objs := tracex1_user.o $(TRACE_HELPERS)
+@@ -49,7 +48,6 @@ fds_example-objs := fds_example.o
+ sockex1-objs := sockex1_user.o
+ sockex2-objs := sockex2_user.o
+ sockex3-objs := sockex3_user.o
+-tracex1-objs := tracex1_user.o $(TRACE_HELPERS)
  tracex3-objs := tracex3_user.o
  tracex4-objs := tracex4_user.o
  tracex5-objs := tracex5_user.o $(TRACE_HELPERS)
--trace_output-objs := trace_output_user.o
- lathist-objs := lathist_user.o
- offwaketime-objs := offwaketime_user.o $(TRACE_HELPERS)
- spintest-objs := spintest_user.o $(TRACE_HELPERS)
-@@ -83,7 +81,6 @@ always-y += tracex1.bpf.o
+@@ -77,7 +75,6 @@ always-y := $(tprogs-y)
+ always-y += sockex1_kern.o
+ always-y += sockex2_kern.o
+ always-y += sockex3_kern.o
+-always-y += tracex1.bpf.o
  always-y += tracex3.bpf.o
  always-y += tracex4.bpf.o
  always-y += tracex5.bpf.o
--always-y += trace_output.bpf.o
- always-y += tcbpf1_kern.o
- always-y += tc_l2_redirect_kern.o
- always-y += lathist_kern.o
-@@ -160,7 +157,6 @@ endif
- TPROGS_LDLIBS			+= $(LIBBPF) -lelf -lz
- TPROGLDLIBS_xdp_router_ipv4	+= -lm -pthread
- TPROGLDLIBS_tracex4		+= -lrt
--TPROGLDLIBS_trace_output	+= -lrt
- TPROGLDLIBS_map_perf_test	+= -lrt
- 
- # Allows pointing LLC/CLANG to a LLVM backend with bpf support, redefine on cmdline:
-diff --git a/samples/bpf/trace_output.bpf.c b/samples/bpf/trace_output.bpf.c
+diff --git a/samples/bpf/tracex1.bpf.c b/samples/bpf/tracex1.bpf.c
 deleted file mode 100644
-index 565a73b51b04..000000000000
---- a/samples/bpf/trace_output.bpf.c
+index ceedf0b1d479..000000000000
+--- a/samples/bpf/tracex1.bpf.c
 +++ /dev/null
-@@ -1,29 +0,0 @@
+@@ -1,47 +0,0 @@
+-/* Copyright (c) 2013-2015 PLUMgrid, http://plumgrid.com
+- *
+- * This program is free software; you can redistribute it and/or
+- * modify it under the terms of version 2 of the GNU General Public
+- * License as published by the Free Software Foundation.
+- */
 -#include "vmlinux.h"
+-#include "net_shared.h"
 -#include <linux/version.h>
 -#include <bpf/bpf_helpers.h>
+-#include <bpf/bpf_core_read.h>
+-#include <bpf/bpf_tracing.h>
 -
--struct {
--	__uint(type, BPF_MAP_TYPE_PERF_EVENT_ARRAY);
--	__uint(key_size, sizeof(int));
--	__uint(value_size, sizeof(u32));
--	__uint(max_entries, 2);
--} my_map SEC(".maps");
--
--SEC("ksyscall/write")
+-/* kprobe is NOT a stable ABI
+- * kernel functions can be removed, renamed or completely change semantics.
+- * Number of arguments and their positions can change, etc.
+- * In such case this bpf+kprobe example will no longer be meaningful
+- */
+-SEC("kprobe.multi/__netif_receive_skb_core*")
 -int bpf_prog1(struct pt_regs *ctx)
 -{
--	struct S {
--		u64 pid;
--		u64 cookie;
--	} data;
+-	/* attaches to kprobe __netif_receive_skb_core,
+-	 * looks for packets on loopback device and prints them
+-	 * (wildcard is used for avoiding symbol mismatch due to optimization)
+-	 */
+-	char devname[IFNAMSIZ];
+-	struct net_device *dev;
+-	struct sk_buff *skb;
+-	int len;
 -
--	data.pid = bpf_get_current_pid_tgid();
--	data.cookie = 0x12345678;
+-	bpf_core_read(&skb, sizeof(skb), (void *)PT_REGS_PARM1(ctx));
+-	dev = BPF_CORE_READ(skb, dev);
+-	len = BPF_CORE_READ(skb, len);
 -
--	bpf_perf_event_output(ctx, &my_map, 0, &data, sizeof(data));
+-	BPF_CORE_READ_STR_INTO(&devname, dev, name);
+-
+-	if (devname[0] == 'l' && devname[1] == 'o') {
+-		char fmt[] = "skb %p len %d\n";
+-		/* using bpf_trace_printk() for DEBUG ONLY */
+-		bpf_trace_printk(fmt, sizeof(fmt), skb, len);
+-	}
 -
 -	return 0;
 -}
 -
 -char _license[] SEC("license") = "GPL";
 -u32 _version SEC("version") = LINUX_VERSION_CODE;
-diff --git a/samples/bpf/trace_output_user.c b/samples/bpf/trace_output_user.c
+diff --git a/samples/bpf/tracex1_user.c b/samples/bpf/tracex1_user.c
 deleted file mode 100644
-index d316fd2c8e24..000000000000
---- a/samples/bpf/trace_output_user.c
+index 8c3d9043a2b6..000000000000
+--- a/samples/bpf/tracex1_user.c
 +++ /dev/null
-@@ -1,105 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-only
+@@ -1,50 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
 -#include <stdio.h>
--#include <fcntl.h>
--#include <poll.h>
--#include <time.h>
--#include <signal.h>
+-#include <unistd.h>
 -#include <bpf/libbpf.h>
+-#include "trace_helpers.h"
 -
--static __u64 time_get_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * 1000000000ull + ts.tv_nsec;
--}
--
--static __u64 start_time;
--static __u64 cnt;
--
--#define MAX_CNT 100000ll
--
--static void print_bpf_output(void *ctx, int cpu, void *data, __u32 size)
--{
--	struct {
--		__u64 pid;
--		__u64 cookie;
--	} *e = data;
--
--	if (e->cookie != 0x12345678) {
--		printf("BUG pid %llx cookie %llx sized %d\n",
--		       e->pid, e->cookie, size);
--		return;
--	}
--
--	cnt++;
--
--	if (cnt == MAX_CNT) {
--		printf("recv %lld events per sec\n",
--		       MAX_CNT * 1000000000ll / (time_get_ns() - start_time));
--		return;
--	}
--}
--
--int main(int argc, char **argv)
+-int main(int ac, char **argv)
 -{
 -	struct bpf_link *link = NULL;
 -	struct bpf_program *prog;
--	struct perf_buffer *pb;
 -	struct bpf_object *obj;
--	int map_fd, ret = 0;
 -	char filename[256];
 -	FILE *f;
 -
@@ -253,21 +220,15 @@ index d316fd2c8e24..000000000000
 -		return 0;
 -	}
 -
+-	prog = bpf_object__find_program_by_name(obj, "bpf_prog1");
+-	if (!prog) {
+-		fprintf(stderr, "ERROR: finding a prog in obj file failed\n");
+-		goto cleanup;
+-	}
+-
 -	/* load BPF program */
 -	if (bpf_object__load(obj)) {
 -		fprintf(stderr, "ERROR: loading BPF object file failed\n");
--		goto cleanup;
--	}
--
--	map_fd = bpf_object__find_map_fd_by_name(obj, "my_map");
--	if (map_fd < 0) {
--		fprintf(stderr, "ERROR: finding a map in obj file failed\n");
--		goto cleanup;
--	}
--
--	prog = bpf_object__find_program_by_name(obj, "bpf_prog1");
--	if (libbpf_get_error(prog)) {
--		fprintf(stderr, "ERROR: finding a prog in obj file failed\n");
 -		goto cleanup;
 -	}
 -
@@ -278,25 +239,15 @@ index d316fd2c8e24..000000000000
 -		goto cleanup;
 -	}
 -
--	pb = perf_buffer__new(map_fd, 8, print_bpf_output, NULL, NULL, NULL);
--	ret = libbpf_get_error(pb);
--	if (ret) {
--		printf("failed to setup perf_buffer: %d\n", ret);
--		return 1;
--	}
--
--	f = popen("taskset 1 dd if=/dev/zero of=/dev/null", "r");
+-	f = popen("taskset 1 ping -c5 localhost", "r");
 -	(void) f;
 -
--	start_time = time_get_ns();
--	while ((ret = perf_buffer__poll(pb, 1000)) >= 0 && cnt < MAX_CNT) {
--	}
--	kill(0, SIGINT);
+-	read_trace_pipe();
 -
 -cleanup:
 -	bpf_link__destroy(link);
 -	bpf_object__close(obj);
--	return ret;
+-	return 0;
 -}
 
 -- 
