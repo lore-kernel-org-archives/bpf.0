@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531436;
-	b=Yt8kTtpa1t7P+RKVhbaWijY3g/oEkpjW7Bvi+MTU9WmFsoCIvxwTcGpCe2MzP05nvNzd
-	 3uF45BXpvBu8HSu++H4PNmB2CiDJjAmiW7q+K8sulF/xzhk2+h9OfF4pfbb1On0ZNNGG+
-	 7bD4dTIERvYRIVc1hmG+y3QPWHNNgw+S1X3mf7HvjqKkyAociDaJhjvC4PYQFLCKMZlv0
-	 KucvCuHw0WD58GlVdqbYvMMxgSZ+845Jv+RBpjbphZXnF81zezB65sue536ys7MKYhZZR
-	 cRNrmMfAZ4Tjsgxb9Sj4G+zY7LhhIPEn92uISd9lmSkIKefp2OM0dY7oMqiyJU8tlCA==
+	t=1797531438;
+	b=MzomAntPLAUHskxaCs946hvctX4Za5fWE17PXFSF64oyFsPZ/k3EATBh4ZbdVFRnC9mT
+	 iMq0Z7YUyZr25vZ6PSPTCvTEg2SHaVXNLTCCHlMDjEShoE9hskhebJJ5oaCIHODas34CJ
+	 qmiEiB3kuiENrGJXiSuDO+N81O6yv/TdN43U0DDH0Qr7AgIl+b/R+MNxXp5T1/7kV/B1N
+	 PQQl1czLnDDvAuOWur4YXC3CH/XPKVmWHygFMAxPs0ZnyEMRT5KUVFXlopfDu4x8MlxmR
+	 3fRQlKert0PkEMi3Y27STss3kn8ClAvfxStY5mMhyV9ZYcZKxDDdBwFI5kTDvlgfkoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531438;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=2ilzhr4IqZVWBEW1sJB/Azthdg6RiTAXloRVFRKeMI0=;
-	b=M4IyRVtJN3PqiO8TZ4gEhGThQsW9aTmJIhbeyDZy+BJnHgZBw7+brbJ5IRztFJKXeaCe
-	 2hqBJ66mHcEnsLpD7SiTO1nipuUl2T6ZZGn5EsGR0oEPvEH0JRqEUGvrew2YqxfL09nii
-	 TN24zBsJBJlouBWxBpubw+zirpN/XNF1pErv4gqMv7V9GG02fgCjprlWEQZuYkYdi+OAk
-	 0YbnIQ4EAdmUA0hNj2UW651Gpuphp95o6Xn4CzWr3J/1isQgYbmLlwG5Okvjm2ySaL3Ng
-	 zUnmY5+Hu1KU7+YFPDIfdFiH6ICbMcNc04w0AjX7ZvqhIR0Y5ZGEPj3x2SX+ZoEU7jA==
+	bh=G/Xd+EoyEKaP4YuvW+ITTsFbhINf51GSV8wQUG8evXg=;
+	b=mGa2CUL+aFdw4nnU8B6B6fo5352cnBMnjbJUegeJC1TmtNX68sZaTUdiRi79QYv1xgCl
+	 Vr5YZKBn49mx2jYet2iz9kc6YewaW1xBLQH0wcSeQk5+WksVoiB4fkvHxRZSIYYm2cfSn
+	 w3uan6XpSrD7jME/zeLBKcRVbE9Wm3NK3ciSG6VMiDAgTJeOjQ+m4IpUh8boqqfcwQA0E
+	 tWhIekYPvfqkx1qtAtB5JtYqwPdiJyZVWgIAwdbt3pDFGuuAQs9xCFRYKzJ+bPFvioHbv
+	 /fYdqkYdJfEEFBbJFpl2L+oTVAIEYzRJQXVhWixQ+Q+EKUfmBjEJHDcvgDy9JDLRlwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVjzmD9F;
-	arc=none smtp.remote-ip=74.125.230.196
-Received: from mail-qk2-f4.google.com (mail-qk2-f4.google.com [74.125.230.196])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WX3su5er;
+	arc=none smtp.remote-ip=74.125.230.202
+Received: from mail-qk2-f10.google.com (mail-qk2-f10.google.com [74.125.230.202])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D5B606A323
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:17:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9D5B606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7A8606A332
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED7A8606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVjzmD9F
-Received: by mail-qk2-f4.google.com with SMTP id d75a77b69052e-551d90addacso2795411cf.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:17:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WX3su5er
+Received: by mail-qk2-f10.google.com with SMTP id af79cd13be357-930f59d1dc6so60873185a.1
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:17:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797531435; x=1798136235; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797531437; x=1798136237; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2ilzhr4IqZVWBEW1sJB/Azthdg6RiTAXloRVFRKeMI0=;
-        b=RVjzmD9FbZ5FlyTrfM3uaMJUoScEhsvkIR+yx5T6UJQsWucxaPwK8YdSud/JpUs/HO
-         j4vOCeNot5mA0J997K6KqGnc+yzoFhGw5FX7CQJ6f8S/HBC5cMpoGUTRPDyZebvjSkPJ
-         HiPDDKt4pVxJiBb4gQzsrmjWiPllx1QdklnWqQWSoOxgtULRS/7PZHY19Td2txAeaQxL
-         C7ntxDnKsndbTCJqFC1kgpd32GQNl0TiE7FbtGdY4xHgog1cpMgXVTzsyC3aScZQuUDx
-         SwXrsmfxDQKORwe1kLEIQEZwIu8qdL9r3eSD72lNvANSSL4g2U5MWtzfjXJUHV7CKSVP
-         79+A==
+        bh=G/Xd+EoyEKaP4YuvW+ITTsFbhINf51GSV8wQUG8evXg=;
+        b=WX3su5erewkq5HLf2EhiVXqq/pN3fkuvOq4khGyEkvdKkFgJ+d+sSx+HdTd1IhGVpK
+         6dML0U9Ats8MH5aMM9ocnpv3WdrLqfaWD+H9A/rCaDqr9H9DavePM3KnN4omZ6rc792O
+         cs5InGW2A3Nvd8Dq24M6cW0PHtEEsTlocElX48+rEPhjr161rcgW+PpfaRgiwN+AGE30
+         Vt1k1ClvH/xEEWuqeLRQAsC0th6WuHJNRtPpOVwSSQhG76qSgeeCtZDk+X8f4t4h3B1A
+         8ThX1lJGuNmZeIa1skJqrmBrkBAloGYeV9R7wqp+ERMdCMZbS8sLV/aQmkVGBzOXwp6L
+         rzuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531435; x=1798136235;
+        d=1e100.net; s=20260707; t=1797531437; x=1798136237;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2ilzhr4IqZVWBEW1sJB/Azthdg6RiTAXloRVFRKeMI0=;
-        b=XgWfC1uL1s0TFhjuD0x+IuLr7gp8Pnalo5Ue5Ck3eV5Bg3cagz1Xmi30L/OA4Z5OkI
-         gB3QqF74edUiu5JNzDa6MBXVl4xB7A9+OdvG7r1DW9YU6JXc2o+e7uC1TEDseUoOJoWg
-         GeAsId1Q9hYybOlONfw3aHwKJCcv3m8CZH4USK/p29nCImn3ubWJHamsTHBDSUXnMiZc
-         BS6/b8MMZzdCQ7GSMXyE87JHd4lhDKGNQjK/lodNWAPcHrlflFQXbIInCbVcI7xssBWn
-         H2p1aHSN/nTscFg+JKcROUw8lgkzcdvsyQvG/1Jpd/wse2/y3w2ogzJ0X+WPkQZ9cw4+
-         veAQ==
-X-Gm-Message-State: AB4q+uG+XuUNYNzIbzCZLoogBdE+E9dUiyQtBFvhlwT2I0jGND9LBNMx
-	yiEXmiPrzm8S+eUqpmknPOta/AXJDbkyWmPQjNILz16AydpDXdMjg/YT/wWXQNO5aGY=
-X-Gm-Gg: AZFdTZcVQHO0ro9wC47WOf4n17/+JrdPtw7d0DcLgSN9VrQgfkqEWcJN8DtIMUuI7l2
-	UOG5KdpiQNM6go1kJmUWjbEjwfffRYSlCsXuNaDyPlPRqjzBRzipDp9av3Wh7V+CqKD0htj5V6Y
-	SeG7HnBTHoHq6DMNvO0mKYH+HNf1aB/jkWWRpZ51DNGUmihbpRs9I0d6rtfFBdjjQJwWMCsmo5W
-	IDq5SGuaRNcNCCG1ddd4HlT9dA7asHBSVz4FoEaHU/oJgnHZFnvLwcs22PtLjAC4JYsBbInGrzU
-	nfzSf5uT96lQVfQLdBOAt1fvcGp7CZizjl3G4r+ibEBFF/BMq+kcaCi7qQcIqL3rqqkoDqNA8ca
-	5H+eHw7nwLEyPsweqbfzbyOlxtkCw3yQCKLB9Ka7cEZT1l4bJgukWra3YfgteblGtP9JgR8ngzE
-	VThid/zjY4VSv4TFNyXeVetuzgcAIHU/vYxHWRtfjNZcv9jx4u0zFuLhCJj0LlNEUQBVUzTEi3V
-	o1IM9Kx7cZwEYp1g0x+n+x7z9URCgXIyx6/VdwckMKOgFOkq325zjiXReHAXhEdtetdUW4iQWYP
-	uQKA++57xcLin8Zg3BQr6s7hOcL5sVKe/18KCNoAewLNidmI5X9x3ezlhSg9w2mdPH8lAzJDxOT
-	dMRxU8ajZ/mWAY6zn0UiqKwqZV7TOJ+MCgHzKMmlxgDbonFd14g2FSeeaIQ==
-X-Received: by 2002:ac8:5d52:0:b0:55d:b673:cbbb with SMTP id d75a77b69052e-56050aef1e9mr43390761cf.54.1797531434675;
-        Thu, 17 Dec 2026 10:17:14 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:47::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e3fsm50199041cf.20.2026.12.17.10.17.14
+        bh=G/Xd+EoyEKaP4YuvW+ITTsFbhINf51GSV8wQUG8evXg=;
+        b=sWFHY++QYUIifysX+8g+VqkYjioLvjdLzanQtvWCAhIa3URfkwgVL+RcDYByRFnPdh
+         K1nrbedBtPCPNvEUeNnQlyC2Po8K3Np7XnWHXJi3p3ZN94sxknlkYP9jL72r6q+c+8fC
+         fPzGJifdRhY1bgOysX2FIXsYVvC2ITWDza6g3FaKXJmwr9dbLM51ir9gbhDkt7vffhzY
+         a6QV83EN9+hhNh/06Woa2rMn2zkeX8u7cmn9tL/PIRq5rbnI8l5fniWhF4oxHj/qU23c
+         fvNI0xBgxSKYD8G0ex73zDNDJ16hn9IDdDA//wjU6lWfzBaNO3UJVz4dqdSlSXB6hPSa
+         xUwA==
+X-Gm-Message-State: AB4q+uFXaY4URRi/lqxJ1WBcHr8pph4e5uwF8/dSfay/aVY+Y6X6ShVD
+	ZPZYCbOCSxMWWtzzKhMzJNhE88HIg8FbT/jqiop33piAx7Irefns4eyjcLU2BQKZV50=
+X-Gm-Gg: AZFdTZfRFXv4xmcN5WS7THnkKCTDE44B5XNo+wgh00dfEtS7owcrSZYAILN/5nMu+2o
+	c+WsqO7svUBJkEJ8pBnXrN7xmIE76NbeQRIfquhC+AAeFxFGjErAlK6jmQSer7wIM4SVFo5LFl7
+	8dfb+9F+cHpvnBLQOFUVQHsJwA7uHBvjl2JeT+mQSRl/ykiobCq1THQbGv/xAxwCw52TEszFKVn
+	xJtOE974jsebLvNJbxDuooV5ck7arcNARdgjdeKuAYowTgiQaXULaTykEtiHTO1ecQl+yMbU2Lj
+	yvm3w8L4xknTGmldIxF1T6nUZU9Dlm7Ul4ardi8H79gyQTeNt+4JU/yCc1bqULkJCfH/ilzhg0o
+	3nCRQ/hJVp7y19KpPPpM8hGxJeeJWNIJ5A1kVD9+Q5x2BznkYE7cP3xDKeUTVgcmXOjQ5xIJa9B
+	+v3zAyeb0/d4nrPV9p6XI+3mXae0me3JUPD3O9wFUK5Fdgs9gCuMbRZBtvGiiVswTvRkze1ue3S
+	hIuFhjBLrWp79ijuvrUICjtp50iUm/wBtKeizrMjkFexZjGX6PPas6I8jiTcMDTyUmQTWvJx590
+	YNFouU+IliOpGMLqXMNVPI6BK1w3xJVjBwrOBwJbHj6bE9lEe5QNbf6PWJpiqXP7lw8bZwaUtF4
+	c+wryLZwlB/ipht6WJtIrK5s25ijqOZaUx114FARJB4UcwowL1V5vvPfjs/6AP2LbwgMXjHNcMl
+	d//Pw=
+X-Received: by 2002:a05:620a:a902:b0:945:dd80:75d7 with SMTP id af79cd13be357-94f120f3388mr397819085a.41.1797531436869;
+        Thu, 17 Dec 2026 10:17:16 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:52::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ab75e19sm467034685a.4.2026.12.17.10.17.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:17:14 -0800 (PST)
+        Thu, 17 Dec 2026 10:17:15 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: bpf@vger.kernel.org
-Subject: Re: [PATCH bpf-next v1 01/36] bpf: Allow the atomic exchange instruction on kptr fields
-Date: Thu, 17 Dec 2026 19:17:13 +0100
-Message-ID: <20261217181713.4065116-3-memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 02/36] selftests/bpf: Exchange a task kptr with the atomic instruction
+Date: Thu, 17 Dec 2026 19:17:14 +0100
+Message-ID: <20261217181714.4065116-4-memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <sashiko-outbox-275770@kernel.org>
-References: <cover.1797527075.git.memxor@gmail.com> <0da9d8cf37b6a7b18b6836bfd5936ccefd08273c.1797527075.git.memxor@gmail.com> <sashiko-outbox-275770@kernel.org>
+In-Reply-To: <sashiko-outbox-275763@kernel.org>
+References: <cover.1797527075.git.memxor@gmail.com> <c0add5f483eac3e541c8e60639cd85cef77a57e7.1797527075.git.memxor@gmail.com> <sashiko-outbox-275763@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -100,22 +101,13 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu Dec 17, 2026 at 6:29 PM CET, sashiko-bot wrote:
+On Thu Dec 17, 2026 at 6:25 PM CET, sashiko-bot wrote:
 > [...]
-> Should bpf_pad_note_acquire() disable hidden slots for non-call instructions
-> like bpf_pad_note_release() does, or should check_atomic_rmw() reject mixing
-> kptr and scalar accesses at the same instruction?
+> Disabling hidden slots for non-call instructions in bpf_pad_note_acquire(),
+> matching bpf_pad_note_release(), would close this.
 
-This is a real bug. With a plain u64 at the destination on one path and
-a kptr field on another, the store after the instruction puts the u64 in
-the hidden slot, and a landing pad passes it to the release kfunc. It
-reproduces: with a non-canonical value in the u64, the kernel faults in
-put_task_struct_rcu_user().
-
-In v2 bpf_pad_note_acquire() gives the function no hidden slots when the
-instruction that acquires is not a call, as it does for
-bpf_map_lookup_elem(): the instruction acquires only where it accesses a
-kptr field, but the store that fills the slot runs on every path. A new
-test, task_kfunc_xchg_insn_kptr_or_u64, covers it.
+Yes. This is the problem from the report on patch 1, see my reply there.
+v2 does this, and adds a test that reaches one exchange instruction with
+a kptr field on one path and a u64 on another.
 
 > [...]
