@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528432;
-	b=ZuJQqwyK3BGO5bONgG4IIpvW+vQRL0h07ew6SPhTd9FmfPLgo2MtPqoOeG0XKe5qtdrZ
-	 8O2Kk+lYdN7ysuBGK3nVXC1iSoytPwcMLtrI2y0yiLJKL09r7y4Q58en9sCXmf/S790xk
-	 YSkMlFV0WsbY/IQr2RcDSlXdn4MJPEDvXk1A6eCBucWfPY2NS8mtRhPElAFAEhUuMNiI1
-	 AVStxhO5yuh4HixIkMv/03XFE++wyEdmNls1ZxzNHpc0Y22S7ZJHOxqJjG8t3BbRtEeWD
-	 zCvG1cBTaE8yVNbAVATeyQ6YXOeCi1GbMVhAA7RbwNYjMdO3bA5hGFazdFt6EWnRbYw==
+	t=1797528434;
+	b=ym90RGSv1k7bM5Z+PEnLvQtfaBf7hstbGVj0AKltBrry7dr63Klv4JNXZnT6bEBVWnbb
+	 SonrS68GGJH2KIicXEfhSkVUvIph1d9EEtyIaO0SIQd2QvdEE8BJj8GY5+gB4p7a53zAr
+	 fKbFxhIxWNtgGseReY2zgimpQfXh1ul8qX/ignJMtqSiCheje9ZlMcUYf8rnhlTNiP2Fd
+	 YafUiO4JKtz7zHY8yhzEd51q89Pu2qkvhVlxqpV2gspHEkqODeyYi4VgjgGyIC0iOAdkI
+	 cn4wHUYlgiEk7j5slZkZok6SohJCXwjsL2zNwUB69NagiC47jXLwVyAz+GbAThMnjoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528434;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=NyLDUboXr0rknnqYKStQNwI4UJWU6GKtaAF4RLfrJDY=;
-	b=IM3Sv8su57NnCJ/qEo7v5KWwGympakmUxsr3R18/7pN2pQ/RxGdM8u8zw9CdKy1nMHAy
-	 5XnfBbxmhGzjjQq9ql+NVoiOiO560YkLAaXdlK5gP0n2My5M4wU3oT9juzSTg1HnPPdry
-	 hLjms/ly1JlwJAy/hzdpk8Ounsg2Hp7XqGCpxnGyCyzx6HWWgwBs8L0+ySERXuEzx2poI
-	 bg9ahM70XAOyn9ZiMZg/SXC6vjcQTRdKzfgqx034YNivPZ7MSSHR6kXsToWGqX03SFGBq
-	 g6AFcd0Y9t4OmUpUTo1yYucKQt2t3bmffMz40b1U/4eKa9LIx19kSb8+e4pdtKDuMzw==
+	bh=v4Tr2NsFGVARSPBy8kr9n56ClC18yvenLXaC/qIm/XQ=;
+	b=B+rNx5EaTczsTQr7bLiKs6kp9BZV7agGp9Ms810i1IdSbzhsi4og9MZVwHoUuqopyXbh
+	 unTwMRMhvYH8suvoKo5xLtvKSPWsHAKfC7CkpyyKZZrhyNzkk7CKeF8lJ1m3q88pSlNeH
+	 YIRcQWgnnexgYUnMQgRNg8gL6fH/LrKP4EtozRJIZ9m9L6Suc5bTNL4G4mq9IBzDpg925
+	 srs3TBsbUIKgUf1e2UyshZRulr17/hnrNRUfj0vBsELz/bsBbuw7XtzZoOqzNNlD4bWC0
+	 zvwlZc6eIVKrq2SNiB1NINZfGUle6lDs3hI8ksFlbGwxWDDYZlDODOM6vYibwomM44g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vsBNkrQd;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wqLfYVqY;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10583606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10583606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8DC9606A333
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:27:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8DC9606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vsBNkrQd
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9245325b810so9205766d6.2
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:27:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wqLfYVqY
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-91f0274f88cso9718046d6.0
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:27:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528431; x=1798133231; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797528433; x=1798133233; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NyLDUboXr0rknnqYKStQNwI4UJWU6GKtaAF4RLfrJDY=;
-        b=vsBNkrQdJVtKmYXBUecEpX7QqIEQP0P9XY1RBFHxO6LZgjkO8MD6A24Vw0rwTzCUP4
-         lDdy74h8MawyS3oEt5bd8JW4AfQjxzGTWRCEuE8nFLi4Fl3P7KZQn9r+9iQq19G+wrl3
-         iWtqtHXA4dfBEXOk56urTJIED8nikm4FtDPeFKBQQTk/30Op33HPJhGcHAKkIm1hOl1L
-         bioYzthNl4XjNEgO9wpeuAeBZ2mYGRK5zXayt+2oMmTY4qlWlCVNlg1mD/RzzKUnkCXm
-         Jz26buneBGlxo/QfcUejbPi3OUbe+sRqyjh37Oga0Ih9ZLYUFCSV+I8Ft4U5ZL7oqmKb
-         Efjg==
+        bh=v4Tr2NsFGVARSPBy8kr9n56ClC18yvenLXaC/qIm/XQ=;
+        b=wqLfYVqY6l3+6oqkrkaZYjoSSrT6VRty4pCjNiDRY9NxKhe19PsLOG9nGDj86wVzNA
+         C+FswbGmY+gTZZWOFt5JMkU49KbmvA7XR9r+zg5VumnIpahcEGhvzahZsjyjnc0sPghQ
+         3ffsDhaJn7MGVo5pHdnLUrXoSDFDNNuvIZrg55ZDpkFFb2D1MZwuaAR0OxlAzgtIG3Bd
+         1GxNhrZUsFF0hkX6queeGLQHcQisYtEwj+ysD9FRNvVTFzfIAt7OTJm9Us9+EVG3anwl
+         A3TelAT10DOs7pW4ZZRbUYRjduUx4SWA7rqEoKU9ZCPIuEtXkqlHJZLbDNxWgpBobU2W
+         +YEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528431; x=1798133231;
+        d=1e100.net; s=20260707; t=1797528433; x=1798133233;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NyLDUboXr0rknnqYKStQNwI4UJWU6GKtaAF4RLfrJDY=;
-        b=FonAA0c8e2OjZ+/Dlmmw4uwleNDHRb7WJgGQzolGjhqTE6ssatZ5j+6njkBVtAk2pt
-         LmhX0dmdkTR06jr6D5MAdK6v2jQZZbBWV9LBX2vxJ3QWMBO0UHaJ5amzKxJGpGWL6z5I
-         T/ycq2gN/cx6kict2e91XPPyePrhqEktECCIo8iOyNYL/MVUbArj2zUsDjcYhqTgQ6GC
-         bYw5dAhudHa4/y1IIYc/v/fJbT0wqh6l7hExfEtro787y03mV0LKfH7szQF5H704lsrB
-         o7mIQwYbkQJp3uPvu9ZeQpKDxMBQkWKe7THAPFz/BDNCAMDRFZWz9Zw2/g6UUAg6QkwW
-         vw5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFy6L8gyaX2gnvbi1S0YlEZf286oUFEqx2pHprzrWTdGZyHw4hFrB7cpM4TvTHmlQMNzEY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFABYDitB0IvrZxxPWGD0j4BDKLUwZa8KnCJgs3GogRAykQhaRg
-	JmkPcL6e5WuJTyH5aE0RaxvwoO7DMv/A1HnsrkeIBenqBMixPDctH9FQ2lWI3FkT6zs=
-X-Gm-Gg: AZFdTZcZJMGYIiu0rCCLwowj3NcR2tGvgVmJNDnnj8GhZ6XPk69K9yJpRs83ik6lrMa
-	bK7qugSh+L64yPudrLaPEV89hV31N9/sPzCsghpr7kk6r3c5LH4zaEsNNHLAu8e0Paekh+FYM25
-	9l5aVyV8HCkH6SY7g/ELXQRqeyeMIz0srgtki2jVXkHrW1YTlmXPd789xE83FmzoFUOJ32zIEdL
-	KEQ/tSk4DEI/lshvuFebcgWxMhaYly9F6CmwgRCENnHne1nwnZkpxtNrucZJJ8nMVRS77UjHBOQ
-	qHHHNh1dKEpFyDTPj9W18fjDqpR2rHwbNJsEvp998584vtShwsl1puvOqo7cVHRQn7B+Jg5Nvke
-	6VkRgGlkWa0TdlIGNQzzbqX7VO78p+i8RR1dKZyxrsyKAUjulvu6xuArqsstKL4x76bl0BB0lFm
-	vvDVtFO/cx+u7pbMb+bc3dqOYCc4xIW/0N57ELjGdvdZjeCQvv3OL2POinny/LZT/2s/3n7ocp2
-	S/rBWzdidBKF7/bpxDKSCclDCPtLcEYMoVZl2cixLPA1f1s0SfqRYgrzwhZFRqHk2hjmPR7MvGv
-	MYQDmcZVmrBNxTzQ+OFhLPCW7UJdeaUZcq10kw7PnQ==
-X-Received: by 2002:a05:6214:53c5:b0:923:e204:c27f with SMTP id 6a1803df08f44-924535e1f9dmr48495346d6.29.1797528430781;
-        Thu, 17 Dec 2026 09:27:10 -0800 (PST)
-Received: from localhost ([2a03:2880:30ff:43::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355be08asm48615466d6.2.2026.12.17.09.27.10
+        bh=v4Tr2NsFGVARSPBy8kr9n56ClC18yvenLXaC/qIm/XQ=;
+        b=bFTgIb/QiegMgWCtI2mOtbUf2BsmMRA2x5+SyylsikV1wXDNWKi93z6tHJ4/5GctBT
+         qgf8Sd8fUnQ97BoHRX9sJO+yjsP2XIiF8cWRztgmlGZXTazXWVSQ3a0IZ0Ay2zOk/qIx
+         rKF+GasNVOYWftlzjw+eL1MwlV0aNDTL/M22yWZzXqJd7nkEUDGpLNV//VuhQHsare2o
+         bdjK5q15DXqgoj5r2PE5QWJn1u5NeIM2L7xeuyzxW9PfmIC0QIRqjBJZBpVDv/sQmSI3
+         etYmKDw9yGP9gsvNEBBLY5wM6+IeC+fwIEYpLMpyZreuJTAijQBSFHk1LmeAi/qcZtCu
+         ShYw==
+X-Forwarded-Encrypted: i=1; AL+hErFdP2qXU9acOdo5+Bxi2q44Tj9e+HbsgzVxTG3j9S6F1NgJlL3C9le2vM1WbvnHk9IP5xE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF03yElqhZlBpp+Mv1at0WIKwFgqTV7hsHCBGA0qzWZqFI2pBii
+	nL3NJV5uQEAg1Z4yHSzz/mnBa4Q4XJiyoZiHj+vsGu1z4TffdhoUkNOz+tzsnGqyqog=
+X-Gm-Gg: AZFdTZe4TezbnRIvFYWUuydLeyb4J9QrrZ+54qrcfBmMypqh22CKmP+6dE67z+6fCh7
+	77qYLIHl+DilOEDflObIHPm0D26SMzXKsO1Ot+ApGEHMO1IKMa1O+etFKwgBBHMeLcSNP9r5IfJ
+	fJ8vbpc/GCZj1HEAeXh4hglK30wIB5Z28boVhSJWrghqS/OebRVpNxQWOD7LKmtcp80ZqTNkiK6
+	qePrt4VOkCsF9NEFrhQcYBYCztF6wPQ88bIAPM8gj7bqUBYD9Dt+KtquzjN59KHf1yJ3bCTy+FD
+	sdZRicsflFlnapHUP8Axw/82k7N5oKom9bjD2Y/t4SdB0Vqa8oLMxXTZ1o5jfKOWdzm/GnCyXX5
+	GXWtuZlXIW7uGarFQVxBBl0BHWv+bObHwDsLJJCGBAA3fINLXuWntookz1jDLozkZ1eBo25gc5H
+	vAbefR8AOnmAXH2sRIF4AApMAtZ8P/Mmpf+Xs0AAUmj320lOd6b2sCc3XxMO9hcfaURqMxdI/vB
+	1OlUm4Y/OK+SAJ1Vw4A8KOOzk5qckzMKAGd3af4wXR89mxI9UrJ4jwzBkb/yAwWCE1Rr4r3wI6o
+	gBMpadtNJmRgYN9eHNKyjkgqctJREkhIA83VLw==
+X-Received: by 2002:a05:6214:5a03:b0:924:494d:6c1d with SMTP id 6a1803df08f44-92453389a58mr48227086d6.39.1797528432910;
+        Thu, 17 Dec 2026 09:27:12 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff::])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355bea5bsm48230646d6.4.2026.12.17.09.27.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:27:10 -0800 (PST)
+        Thu, 17 Dec 2026 09:27:12 -0800 (PST)
 From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-Date: Thu, 17 Dec 2026 09:26:47 -0800
-Subject: [PATCH bpf-next v2 4/6] bpf: tcp: Prefetch sk storage cache[]
- before TCP transmit
+Date: Thu, 17 Dec 2026 09:26:48 -0800
+Subject: [PATCH bpf-next v2 5/6] bpf: tcp: Prefetch values of hot sk
+ storage maps before transmit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-sk_storage_prefetch-v2-4-20d342ea2f4f@meta.com>
+Message-Id: <20261217-sk_storage_prefetch-v2-5-20d342ea2f4f@meta.com>
 References: <20261217-sk_storage_prefetch-v2-0-20d342ea2f4f@meta.com>
 In-Reply-To: <20261217-sk_storage_prefetch-v2-0-20d342ea2f4f@meta.com>
 To: Alexei Starovoitov <ast@kernel.org>, 
@@ -106,189 +106,197 @@ To: Alexei Starovoitov <ast@kernel.org>,
 Cc: Mykyta Yatsenko <yatsenko@meta.com>, bpf@vger.kernel.org, 
  netdev@vger.kernel.org
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797528419; l=6488;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797528419; l=7185;
  i=yatsenko@meta.com; s=20260324; h=from:subject:message-id;
- bh=CbkmGW7jyN/o7QOGijeFISbTvWUui/G6qCdpizJ3F5c=;
- b=YbYiG9vuZl3qialfkedwNBNfAr8wlo6P2PNGf+RAezjwfS8H0ZHCAxnium73n4Xa35PTbXMey
- 9kH7BTfMvaLBxiC92zJL4ILJBKyrudbbq0IO0Rg/CrFuk+L8zZ4vjUt
+ bh=SrGw+yJUH4abzxT/nbBZjzYleJjSm5Vz17QOLXmjuLc=;
+ b=ts6k5F+QhMzBWBpnGtCW4Q/2UDHLeCLVNliM2SJEDljuUvKfsCanbaMMC0VnzyF38Y9hJ+rcx
+ AZMBJqJu5+1BnqJNXkbWaYuZAv2X2yZypBWAL0CyMc+F3OPTwpGfO3q
 X-Developer-Key: i=yatsenko@meta.com; a=ed25519;
  pk=1zCUBXUa66KmzfjNsG8YNlMj2ckPdqBPvFq2ww3/YaA=
 
 From: Mykyta Yatsenko <yatsenko@meta.com>
 
-An egress program that looks up the sk storage of a cold socket waits for
-two cache misses in a row. The first miss is on cache[] of the storage,
-and the second miss is on the element. TCP knows the socket early, so
-prefetch cache[] when sendmsg starts and when a transmit starts.
+After cache[], the lookup still waits for the element. Programs look up
+the same few maps on most packets, so learn these maps on each CPU and
+prefetch their elements just before ->queue_xmit().
 
-The hooks are on while an sk storage map exists. Until the next patch,
-they prefetch on each transmit of each socket that has sk storage.
+Each bpf_sk_storage_get() marks the cache[] slot of its map on the CPU,
+and the hook prefetches the elements of the marked slots. The marks are
+cleared after 256 transmits of the CPU that find a mark, so that a slot
+stops being prefetched when programs stop using it. As in the
+prototype, a u8 counter that wraps counts the transmits. While no slot
+is marked on a CPU, the cache[] prefetch is off too. The second cache
+line of cache[] is prefetched only when a marked slot is in it.
 
-Map create can run with migration disabled, for example from a light
-skeleton loader, and map free always runs with migration disabled. A
-change of a static key takes cpus_read_lock(), which can then deadlock
-with a CPU offline. Thus a work item sets the key from a count of the
-maps.
+The lookups of all programs mark slots, for all sockets. The hint is
+only a prefetch: a map that egress programs do not use costs one
+prefetch on each transmit. Maps that share a cache[] slot share one
+mark.
 
-On x86-64, clang emits no instruction for prefetch(), because the kernel
-builds with -mno-sse. Thus the hooks use prefetchw(), which is inline asm
-there.
+The hook is inline and the per-CPU state is in the header, so that a
+transmit with no marked slot makes no call and no write. A lookup
+writes its mark only when the mark is not set.
 
 Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Link: https://lore.kernel.org/bpf/DN8A36W906WG.1BTUYRC2FIIR@gmail.com/
-Link: https://github.com/llvm/llvm-project/pull/248194
 Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
 ---
- include/net/bpf_sk_storage.h | 26 ++++++++++++++++++++++++++
- net/core/bpf_sk_storage.c    | 31 ++++++++++++++++++++++++++++++-
- net/ipv4/tcp.c               |  2 ++
- net/ipv4/tcp_output.c        |  2 ++
- 4 files changed, 60 insertions(+), 1 deletion(-)
+ include/net/bpf_sk_storage.h | 39 +++++++++++++++++++++++++++++++++++++--
+ net/core/bpf_sk_storage.c    | 40 ++++++++++++++++++++++++++++++++++++++++
+ net/ipv4/tcp_output.c        |  1 +
+ 3 files changed, 78 insertions(+), 2 deletions(-)
 
 diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
-index 2926f1f00d656..c97cbc299bbb2 100644
+index c97cbc299bbb2..9a9db7c4b909d 100644
 --- a/include/net/bpf_sk_storage.h
 +++ b/include/net/bpf_sk_storage.h
-@@ -13,6 +13,8 @@
- #include <uapi/linux/sock_diag.h>
+@@ -14,6 +14,7 @@
  #include <uapi/linux/btf.h>
  #include <linux/bpf_local_storage.h>
-+#include <linux/jump_label.h>
-+#include <linux/prefetch.h>
+ #include <linux/jump_label.h>
++#include <linux/percpu.h>
+ #include <linux/prefetch.h>
  
  struct sock;
- 
-@@ -29,6 +31,29 @@ struct sk_buff;
- struct nlattr;
- 
+@@ -33,6 +34,16 @@ struct nlattr;
  #ifdef CONFIG_BPF_SYSCALL
-+DECLARE_STATIC_KEY_FALSE(bpf_sk_storage_xmit_key);
+ DECLARE_STATIC_KEY_FALSE(bpf_sk_storage_xmit_key);
+ 
++/* Per CPU hint of the TCP transmit hooks, see net/core/bpf_sk_storage.c */
++struct bpf_sk_storage_xmit {
++	u16 seen;		/* Slots of cache[] looked up in this round */
++	u8 round;		/* Transmits with a marked slot, wraps at 256 */
++};
 +
-+/*
-+ * Prefetch cache[] of the storage of sk before a TCP transmit, so that an
-+ * egress program does not wait for it. There is no RCU read lock: the storage
-+ * can be freed at any time, so only prefetch it and never load from it.
-+ * On x86-64, clang emits no instruction for prefetch(), so use prefetchw().
-+ */
-+static inline void bpf_sk_storage_prefetch_cache(const struct sock *sk)
++DECLARE_PER_CPU_ALIGNED(struct bpf_sk_storage_xmit, bpf_sk_storage_xmit);
++
++void bpf_sk_storage_prefetch_hot(const struct sock *sk, unsigned long hot);
++
+ /*
+  * Prefetch cache[] of the storage of sk before a TCP transmit, so that an
+  * egress program does not wait for it. There is no RCU read lock: the storage
+@@ -42,18 +53,41 @@ DECLARE_STATIC_KEY_FALSE(bpf_sk_storage_xmit_key);
+ static inline void bpf_sk_storage_prefetch_cache(const struct sock *sk)
+ {
+ 	const void *storage;
++	u16 seen;
+ 
+ 	if (!static_branch_unlikely(&bpf_sk_storage_xmit_key))
+ 		return;
++	seen = this_cpu_read(bpf_sk_storage_xmit.seen);
++	if (!seen)
++		return;
+ 	storage = rcu_access_pointer(sk->sk_bpf_storage);
+ 	if (!storage)
+ 		return;
+-	/* cache[] is at the start of the storage: one or two cache lines */
++	/*
++	 * cache[] is at the start of the storage. Prefetch the second cache line
++	 * only when a marked slot is in it.
++	 */
+ 	prefetchw(storage);
+-	if (sizeof_field(struct bpf_local_storage, cache) > SMP_CACHE_BYTES)
++	if (fls(seen) * sizeof(void *) > SMP_CACHE_BYTES)
+ 		prefetchw(storage + SMP_CACHE_BYTES);
+ }
+ 
++/* Prefetch the values of sk in the slots seen in this round of 256 transmits */
++static inline void bpf_sk_storage_prefetch_values(const struct sock *sk)
 +{
-+	const void *storage;
++	u16 seen;
 +
 +	if (!static_branch_unlikely(&bpf_sk_storage_xmit_key))
 +		return;
-+	storage = rcu_access_pointer(sk->sk_bpf_storage);
-+	if (!storage)
++	seen = this_cpu_read(bpf_sk_storage_xmit.seen);
++	if (!seen)
 +		return;
-+	/* cache[] is at the start of the storage: one or two cache lines */
-+	prefetchw(storage);
-+	if (sizeof_field(struct bpf_local_storage, cache) > SMP_CACHE_BYTES)
-+		prefetchw(storage + SMP_CACHE_BYTES);
++	if (unlikely(!this_cpu_inc_return(bpf_sk_storage_xmit.round)))
++		this_cpu_write(bpf_sk_storage_xmit.seen, 0);
++	if (rcu_access_pointer(sk->sk_bpf_storage))
++		bpf_sk_storage_prefetch_hot(sk, seen);
 +}
 +
  int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
  struct bpf_sk_storage_diag *
  bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
-@@ -38,6 +63,7 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag *diag,
- 			    int stg_array_type,
+@@ -64,6 +98,7 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag *diag,
  			    unsigned int *res_diag_size);
  #else
-+static inline void bpf_sk_storage_prefetch_cache(const struct sock *sk) {}
+ static inline void bpf_sk_storage_prefetch_cache(const struct sock *sk) {}
++static inline void bpf_sk_storage_prefetch_values(const struct sock *sk) {}
  static inline int bpf_sk_storage_clone(const struct sock *sk,
  				       struct sock *newsk)
  {
 diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
-index 67288177492ac..875fff681869e 100644
+index 875fff681869e..a98445e191e7f 100644
 --- a/net/core/bpf_sk_storage.c
 +++ b/net/core/bpf_sk_storage.c
-@@ -17,6 +17,28 @@
+@@ -39,6 +39,45 @@ static void bpf_sk_storage_key_fn(struct work_struct *work)
  
- DEFINE_BPF_STORAGE_CACHE(sk_cache);
+ static DECLARE_DELAYED_WORK(sk_storage_key_work, bpf_sk_storage_key_fn);
  
-+DEFINE_STATIC_KEY_FALSE(bpf_sk_storage_xmit_key);
-+
 +/*
-+ * The TCP transmit hooks are on while an sk storage map exists. Map create can
-+ * run with migration disabled (a light skeleton loader is a BPF syscall
-+ * program), and map free always runs with migration disabled. A change of a
-+ * static key takes cpus_read_lock(), which can then deadlock with a CPU
-+ * offline. So only a work item changes the key. The key gates a prefetch only,
-+ * so it can lag behind the maps.
++ * Each bpf_sk_storage_get() marks the slot of its map in cache[] on this CPU,
++ * and the transmit hooks prefetch the storage and the values of the marked
++ * slots. The marks are cleared after 256 transmits on this CPU that find a
++ * mark, so that a slot stops being prefetched when programs stop using it.
++ *
++ * Programs, softirqs and the transmit path on a CPU can race, and a task can
++ * move to another CPU in a hook. Thus a prefetch can be lost or wasted for one
++ * round.
 + */
-+static atomic_t sk_storage_maps;
++DEFINE_PER_CPU_ALIGNED(struct bpf_sk_storage_xmit, bpf_sk_storage_xmit);
 +
-+static void bpf_sk_storage_key_fn(struct work_struct *work)
++/* As in a lookup, the RCU read lock keeps the storage and the elements */
++void bpf_sk_storage_prefetch_hot(const struct sock *sk, unsigned long hot)
 +{
-+	if (atomic_read(&sk_storage_maps))
-+		static_branch_enable(&bpf_sk_storage_xmit_key);
-+	else
-+		static_branch_disable(&bpf_sk_storage_xmit_key);
++	struct bpf_local_storage_data *sdata;
++	struct bpf_local_storage *storage;
++	int i;
++
++	guard(rcu)();
++	storage = rcu_dereference(sk->sk_bpf_storage);
++	if (!storage)
++		return;
++	for_each_set_bit(i, &hot, BPF_LOCAL_STORAGE_CACHE_SIZE) {
++		sdata = rcu_dereference(storage->cache[i]);
++		if (sdata)
++			prefetchw(sdata);
++	}
 +}
 +
-+static DECLARE_DELAYED_WORK(sk_storage_key_work, bpf_sk_storage_key_fn);
++static void bpf_sk_storage_xmit_mark(struct bpf_map *map)
++{
++	u16 idx = ((struct bpf_local_storage_map *)map)->cache_idx;
++
++	/* Most lookups find the mark already set: then skip the write */
++	if (unlikely(!(this_cpu_read(bpf_sk_storage_xmit.seen) & BIT(idx))))
++		this_cpu_or(bpf_sk_storage_xmit.seen, BIT(idx));
++}
 +
  static struct bpf_local_storage_data *
  bpf_sk_storage_lookup(struct sock *sk, struct bpf_map *map, bool cacheit_lockit)
  {
-@@ -64,11 +86,18 @@ void bpf_sk_storage_free(struct sock *sk)
- static void bpf_sk_storage_map_free(struct bpf_map *map)
- {
- 	bpf_local_storage_map_free(map, &sk_cache);
-+	/* Later, so that maps that come and go patch less text */
-+	if (atomic_dec_and_test(&sk_storage_maps))
-+		mod_delayed_work(system_dfl_wq, &sk_storage_key_work, HZ);
- }
+@@ -270,6 +309,7 @@ BPF_CALL_4(bpf_sk_storage_get, struct bpf_map *, map, struct sock *, sk,
+ 	if (!sk || !sk_fullsock(sk) || flags > BPF_SK_STORAGE_GET_F_CREATE)
+ 		return (unsigned long)NULL;
  
- static struct bpf_map *bpf_sk_storage_map_alloc(union bpf_attr *attr)
- {
--	return bpf_local_storage_map_alloc(attr, &sk_cache);
-+	struct bpf_map *map = bpf_local_storage_map_alloc(attr, &sk_cache);
-+
-+	if (!IS_ERR(map) && atomic_inc_return(&sk_storage_maps) == 1)
-+		mod_delayed_work(system_dfl_wq, &sk_storage_key_work, 0);
-+	return map;
- }
- 
- static int notsupp_get_next_key(struct bpf_map *map, void *key,
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 80de376a9d2ef..b4b0826496791 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -273,6 +273,7 @@
- #include <net/inet_common.h>
- #include <net/inet_ecn.h>
- #include <net/tcp.h>
-+#include <net/bpf_sk_storage.h>
- #include <net/tcp_ecn.h>
- #include <net/mptcp.h>
- #include <net/proto_memory.h>
-@@ -1133,6 +1134,7 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
- 	int zc = 0;
- 	long timeo;
- 
-+	bpf_sk_storage_prefetch_cache(sk);
- 	flags = msg->msg_flags;
- 
- 	sockc = (struct sockcm_cookie){ .tsflags = READ_ONCE(sk->sk_tsflags) };
++	bpf_sk_storage_xmit_mark(map);
+ 	sdata = bpf_sk_storage_lookup(sk, map, true);
+ 	if (sdata)
+ 		return (unsigned long)sdata->data;
 diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index 7343157b70923..af91576a980b2 100644
+index af91576a980b2..26949dba5b505 100644
 --- a/net/ipv4/tcp_output.c
 +++ b/net/ipv4/tcp_output.c
-@@ -38,6 +38,7 @@
- #define pr_fmt(fmt) "TCP: " fmt
+@@ -1771,6 +1771,7 @@ static int __tcp_transmit_skb(struct sock *sk, struct sk_buff *skb,
  
- #include <net/tcp.h>
-+#include <net/bpf_sk_storage.h>
- #include <net/tcp_ecn.h>
- #include <net/mptcp.h>
- #include <net/smc.h>
-@@ -1605,6 +1606,7 @@ static int __tcp_transmit_skb(struct sock *sk, struct sk_buff *skb,
- 	int err;
+ 	tcp_add_tx_delay(skb, tp);
  
- 	BUG_ON(!skb || !tcp_skb_pcount(skb));
-+	bpf_sk_storage_prefetch_cache(sk);
- 	tp = tcp_sk(sk);
- 	prior_wstamp = tp->tcp_wstamp_ns;
- 	tp->tcp_wstamp_ns = max(tp->tcp_wstamp_ns, tp->tcp_clock_cache);
++	bpf_sk_storage_prefetch_values(sk);
+ 	err = INDIRECT_CALL_INET(icsk->icsk_af_ops->queue_xmit,
+ 				 inet6_csk_xmit, ip_queue_xmit,
+ 				 sk, skb, &inet->cork.fl);
 
 -- 
 2.53.1-Meta
