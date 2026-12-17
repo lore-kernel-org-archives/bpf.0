@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797478722;
-	b=WDKT1+uW05vpe9vxGF2cObpSwD7Zu9AgQJ/6FK8TwcECaer27+Cv2gccQHPRTWKEfgVC
-	 Owgf+fQ269DTZoGBjhduTJauGBZWWEgGoJN937IWdW2VzOFpmEj09unuiEk9xBUdEN5dv
-	 +rCH5ugE+WTnmXi/cmHkeiTpb+FNBtusRHhkETNhXXe6vwa0veed6IvwnF4QluBN3l04k
-	 AbZZQpDkic1TbchOi6vzqL88uEOmpTbXmcUgqKYDOwnDS04xRMj/H3OP5dv0IkJgBbOA8
-	 /nDz2eLToSe0nRYDAEknWe7AJQdYemR8sCU1ikKm0bh+2PakKp0zUaly2D/OvfGZLzQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478722;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797478795;
+	b=fyoZAIOETvxDQQMBrmkKfKfO/ho5AyPD9Zo2CWSrEaQNmR7BnEMip6AdZYoESrDyRFsC
+	 hyJ0H52YKs+5wEmZBgjQxr6XI88y+3kLSrppeQvKvycM3bcp4zmt4+cGxGLRAKIG38mD6
+	 bcZq5k0xKegm2l2iI4jA8lDVYOs2rpHdIwdX8nP4VqSrK5DGanIc1I3N70Ajh2yMO4xNi
+	 obKi6BRLbjcthrxlPRcrZiSoU/cBTecWF0UANlHndAcYqNrZ5RUHzWRTah72NRaS+dEBp
+	 vHqK0Smjfjk/AtQZCyS4ZN5pGgPGeJx8PvP/uih49cbx0mHe9qdrHb9C1OfbVZb55TA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478795;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OqP13xq6PHvPPBtdKYUcGCPNyaA2SOwObeJ/vHvw9s8=;
-	b=5gRNkkFVmSpPe15hUIVkgHQ34QV3tdYMXDOTzQ4EjSTTe4b1AsWnaaj8TCsUW1JhWBsL
-	 4XKMDi+3yszPfsxlzS8b1Fg73uDhacJsQePKI0+1h4SCYI0Izq5EgINDd4adOYVj4UYzN
-	 HsW1kRM5NJorNg7eWvg2TaSOVDmmP1w1iKiJOC9pALhE41rh7H2WTqdNadC1WZlV6dmIT
-	 Cl2JoS2N/9QupHUWDy5xF4gzwFPCqS+N6TARQmK1rzcOnGtn4nBNtwltjkC4D+e0Iq1l7
-	 uKKZkqOB1bKSdJB9lW9tCYbgwI11ERyskMxPMtwQRmE4Kck0LrjkEKtuQZXmTiozpmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="lGp/FqB2";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=r4QcIqrkH96VvSDuVVLohkoSlKWuxv1M2C/v2MHwaak=;
+	b=qogg1c6pPQpTwzBzGtxNei9vP+8Wur5piuAzEA3vT+vBqywJhzYB1xJEJO+kR54nj65m
+	 AsE3wupKzhMgCnwiFNikbJN0uw8NJ6G6IynUGkm5KZiz4rqOzMIopOLYgutHhQCdeAhJp
+	 Lnd84XtLCMNQllwMUgj4fZdT1l6TWaf5s9+iiv14xHz4BCzlba0sbPVXVKOafy1JDheVw
+	 JXtAS8MAeDap8Y6U+FXqtHeZUMrXyuIjwSzgkgwmZmJ41IaX0aiQLCx1YH87qcIkVk0Pr
+	 d77ElrxE5PVECZ9ZxEz71eiBJM90mLdIKaJphBAP81YNF7DqusyK/jtgqJNHEbbvebg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Xc/hFUOA";
+	arc=none smtp.remote-ip=209.85.221.172
+Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CA7606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 03:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68CA7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADAB606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 03:39:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ADAB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lGp/FqB2
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f9938cso285260c88.1
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 19:38:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797478721; cv=none;
-        d=google.com; s=arc-20260327;
-        b=U/zMJsuqG0ZfKJBaKMTHmgh+b7RV0FF6eodr78El/bKwtb8jMttZoHvjQUal+kFcgI
-         y6B2StJ2kYkonwlxUz87YBto+3pYWP1il+T5QIVGEwZY1omHiZtbxblTtFckYp+J4BBU
-         fKEd1KTa1CGN7Vp7I4x8F2A9rjWgAtIePdT9SH0j9oSHPSHr7a+tSTsUa+mbvWUAruM2
-         zNI53bsOLpMo+fMf2OfuLTdnEjLPulyMa+uVThLKw36V5iXnohnLuT5JWNJakFy/eP3x
-         ItPaV1Uw2VLxT2Kz/BwlHewfVl32K/zB2dpB8sNP2f8ofcv+i4liEkYdLmH4ivuP741z
-         XWcQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=OqP13xq6PHvPPBtdKYUcGCPNyaA2SOwObeJ/vHvw9s8=;
-        fh=2V11E9Bm1qaIpHVip6C6TBAP9IF9gAjQckm2GA4bokI=;
-        b=Z4PS1PR+z8geU7FW4qZINmETfZjEVbJk+Qg6H017rVkgdVTzM1zqAXh1oAlHAqArv3
-         fGJJpHjJfSrPmqwczE/md6XOA6joSJbBQnTHcQiWye4s99TOLk8qT3kpaIo6DnmYV5ec
-         d1HyP7B0HE0bUnPVbvOSrlqcZmLclUxN9Zp3iC/ZiP7n2h71sgy8ig383NXcGU7YFPYU
-         AOYTZB1qaheEUbB5kPNzZIwVyefwpFczf42AJADsWygJGKYJxc8n0O+cWqtQ8HdABiSl
-         RG65tkS33PrU+jJG0BTGRYzHn/1lzw+T3BxjrT2V1t/vLsCWOTcEGD0mQHswzR846LYk
-         jPHg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xc/hFUOA
+Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f04986986aso76192e0c.2
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 19:39:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478721; x=1798083521; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797478793; x=1798083593; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=OqP13xq6PHvPPBtdKYUcGCPNyaA2SOwObeJ/vHvw9s8=;
-        b=lGp/FqB2JoHZSXFZP+/7WX4p4vRc9QZS0VDEiNnn3d2EiC1E6j3asoK7vq0Zr4zxZU
-         z+R6/n3pOQt0/UC1/RsoPUkWvtbB2qERTPxM+ROUIGayPXmro2SbkB9dddBoF9Gifty5
-         +VoIiiLZg7MMZDP8o1aQk39OiBab0bhBiwTyh2NeDuiOfGRA/obsPG1dRUlJ3A8RL7TO
-         gm6jMc5rs7pXsedZYUfEfOJdGzHw0thjtz9SxfjjPDGxy815VXAGcnU8lsse4H0JOaaq
-         WAcMmv6SKFhfhHthvEiWLr1HSHqb0zAU7WR9IlK1bilcodRecCqaXWfJRIDLlVE4iKg7
-         Kgew==
+        bh=r4QcIqrkH96VvSDuVVLohkoSlKWuxv1M2C/v2MHwaak=;
+        b=Xc/hFUOAg7anxZHAq0vPEUnovTYIacyye+FcOHX4ijE8ng1UZSRhReQd7k8en0n5yE
+         ZDu+YRAKtCKmkkMlHPoUTM5jlaA3sFtZ0/embPFfTgDIdpabN2CI8yC7UCSL9IJaL9CX
+         +riei7rFO2ZutjPsPF3w0c1wIGPpJKtsXDOEtLHmdLmNQI5BW4c2DO1u6rxSehSvP9Cg
+         zQnG3QeI5LVwPGXtHC7xV8DxSjTdCZhsQCWxSRa0EfiGklSf5TQPU2+tFNtuMM+0AJji
+         S/TG5gboKFYbIEx8Veqpm4tBYpQE8y9RMuHWIUG8YzgJUbfbxeh8WBpJCUPEiu4wS/Pp
+         LZ6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478721; x=1798083521;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797478793; x=1798083593;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OqP13xq6PHvPPBtdKYUcGCPNyaA2SOwObeJ/vHvw9s8=;
-        b=05dhEXjCR5ZizrRaKcTo20GApOLPCd1oIMBzowW7RQ2Sf1t/MFPaUGMwcKCV9hVL2b
-         XJN8sDSwVQ3dLw+EqVLu91M+gxDVBd23ph8VFB3ekE5lyLAFJOChoKe8T6E4CP7mCWEG
-         bW+OTHFsKECiOyNziQSHVUYtAvLzS9zbfn0Xf/F6pgQMSKUe5810SsEUfi6R+Z6EiIPE
-         TCyFZkz+dkNwVRr2vMAMa3GOjvZuVubf7NKfhBetn9W+03lx8PhpJT0BDSpfwTINDjSn
-         bVx1ljjPG5XSU/wHC40LBe10F1537tUr5G9Hg/jXDjE9o5ci262bBDZrLeTb2i3BUG8q
-         aSPg==
-X-Forwarded-Encrypted: i=1; AL+hErHv4GZf0YGN2SnQRdgEE+fhP6Xirzh9jHzfjUp15e6zzB4yyWWiikaF39f9sArLnkvW578=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUea0PBHZcp7ZO7+UYXwyvnGJ+tEWt/7W1QIUCjJmX6H2kw3Iz
-	1MbZNsYxILC1knRZVifRoyC7jjgPhloQSsTRFBP+jDoezYdzeH2i2pR5E3hhCWjZhKDoId9AjZ4
-	HNWFyfDxh2uHXaVMLwgTr0j4uif/LfkNA2DJWohhh
-X-Gm-Gg: AZFdTZfrcdwzXLK5N0iCVrBoFW1qBXpRkSv/TTnUE5e38Fyu4qRApWpjjstP4SqRq0P
-	5oSPWRWTY3MPi31PJ3ognS3Hp4Sz6RsYijTZfUdwJY43g42+6N8eNCBt8E+9o2nMACjUZE5RulY
-	5RivVEIaaye5dOjtNByfcB4rxxImHYB6wrZjGDSKuGQOWImDqpLUdmR2mtNmL07W9ZHdYyJ1NQE
-	KleqOqV0cMlDScDD9p3e0uhFn/lvj0fXgVorqiYTktGug+i1CcxZo1QL1s7k2mMhfr+bRhRCNH0
-	KES+1uUmCRFx86cwKXVmVBd5MviVNWtQKp3W85O0WvqrYGhv1b4X1cGMra3nGF4E07JvJZgkLs+
-	zNm2o6bsllYA+OFzKvociUwH9PbPodBmVQWXPwYXrMlkc/rRUf/tKJ7LBlsgu69p8J3s1AOm+OW
-	54zuMI4M7IrvSClWSmdtl90aEZ0i2v52g/c/UYYMZim1tRyBdKDfevKiQAjZ93OfrJKSbM4A==
-X-Received: by 2002:a05:701a:6955:20b0:1b8:fd6c:9cf1 with SMTP id
- a92af1059eb24-1bc0a21fd2dmr422070c88.6.1797478720640; Wed, 16 Dec 2026
- 19:38:40 -0800 (PST)
+        bh=r4QcIqrkH96VvSDuVVLohkoSlKWuxv1M2C/v2MHwaak=;
+        b=RnJL5X4yKHtznLgJg3b7cpAn0jY3jCabPHdTiRM/QYDPAiwfBQuRK3eUuAb6pBKIWj
+         ZZTgE9SVFRdevOz8FniGMuHx5EyQilOt3/UY6pIifVJWoZc1L2icVlJ2pPxWbHHGNRbS
+         QeO1t+Z2MZuW0qdq4DC/JuDpKBlpzy4snIKOlKyfwo2jh0KhFx3AyfxlHqGKXsU6Prlr
+         bkVB7IsdZfyAoLbkhk9rsYQke0ZBuXk0QAkUSJs6s+io42D1Va0pQW41K+hpPkdHPPw3
+         GYurTwh2vogPVgPARNy2qnkTZdJu1AFb0KhokCVfCFCa3RHyTuKuP9LkWYf00VB22JCQ
+         s+7Q==
+X-Forwarded-Encrypted: i=1; AL+hErH5uSi71rNTB/a8WedwNYOf6fnHWYpmWTBJ/mSq6r7vz+OYHVLzSo6wUM31Mr/2ylG9sQA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVO56MwhpNmHa40/YnfS/L2StcmXH/f2n3RIevwZIfFUWZlMAW
+	I0jqCMoekgNqsc8rhNGVYPI9MjJYMjzybWvIf2u/BiPQg1Bv4LtZmIde
+X-Gm-Gg: AZFdTZfZYWoQQuO5SDRiLMwveLY350eZYeJn1i/w4YNgE+SJS8egHz30aosN71nHJaj
+	v508cqWJTuu77oYRM9PsU1NeTZRf8Fq74SfiHjX8uHt1dQcERWXt/LtSU0WnjdZIGWw3otm9PDC
+	zpwuo3f7nz5181EmLk4BjZupDrtlDLC1J3okD7D9k/uCQps2jgYjvSidZWGvuDkvLxvCrw+B1W/
+	Y/CLNmtIFivFjPQh7kfNGKtscG5Rg3c0UPnTaDupujPTKjJ4U7Ei3HzSZZ6+SrCKQxuk4o+MLoK
+	bDBzb4XomiuN8Jsc/cbG9e4LgJHp7IeJ/MjugtltjbnvQazZoILFillIZGIV+OBA1xmkFRKMuFv
+	p5JVhbLeF3AUF6ArOi5SvcmylPzaPyxy7IQ7S3IrYD0M6mwrICvgmWDMSVHFb+sro9DfV5zthAB
+	OYAXQwBeXZqomaOROsOSfZlFPY5aNTC6a7Mv1I/bLhmhjzOubM6VF7+DEV0ePBgQq0xZPv+Mf7j
+	EY+V5YuLG6UNiByPb3Fa0YunE0BH2NGpQ8Wf2qp/nNHVC/1+NxFAIKXM8zIa56OONFoFuhK7aGg
+	pcJ0HxPa01G3inGhoy/shNaSE6AlLDQu100mv0UOOpZVV8676XYzoqhQH3H9uwQ94xjcqGJfmz4
+	DbqoDyo/d/hK28XlWakCJuTnmklYlHWQ18N/79zIVXz2jyDYRdIMOeMcwzFhn8WKABqJXOl0hs4
+	7+
+X-Received: by 2002:a05:6122:80a1:b0:5f1:7ddb:bee6 with SMTP id 71dfb90a1353d-5f1bfb4b92bmr133565e0c.13.1797478793177;
+        Wed, 16 Dec 2026 19:39:53 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1ab0e5c5dsm1457081e0c.6.2026.12.16.19.39.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 19:39:52 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 19:39:50 -0800
+Message-Id: <DNMP1WNCSEFE.1BKXS031PQJPO@gmail.com>
+Cc: "Mykyta Yatsenko" <yatsenko@meta.com>
+Subject: Re: [PATCH bpf-next v2 0/4] libbpf: Fix feature detection with a
+ narrow BPF token
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, <bpf@vger.kernel.org>,
+ <andrii@kernel.org>, <daniel@iogearbox.net>, <kernel-team@meta.com>,
+ <eddyz87@gmail.com>
+In-Reply-To: <20261216-token_narrow-v2-0-fdee7a31c2ae@meta.com>
+References: <20261216-token_narrow-v2-0-fdee7a31c2ae@meta.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,84 +103,101 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216054342.1697307-1-kuniyu@google.com> <20261216054342.1697307-4-kuniyu@google.com>
- <361493ac-39c6-4137-92e2-aa36a8057226@linux.dev> <DNMBNI6EYAYM.2Z0CIZ7MEPK76@gmail.com>
-In-Reply-To: <DNMBNI6EYAYM.2Z0CIZ7MEPK76@gmail.com>
-From: Kuniyuki Iwashima <kuniyu@google.com>
-Date: Wed, 16 Dec 2026 19:38:29 -0800
-X-Gm-Features: Aa3M54rt1jP-a5pF8_o5U6_wauSdmT4NFLSSJyubMRdzgPLnVyLFshVLUSKaGyk
-Message-ID: <CAAVpQUDxaMpuRx+dkzdVAD47c1L9w=BMrwKV73sugww-sabk9A@mail.gmail.com>
-Subject: Re: [PATCH v1 bpf 3/3] selftest: bpf: Parse 3WHS ACK for Passive TFO.
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Eric Dumazet <edumazet@kernel.org>, 
-	Neal Cardwell <ncardwell@google.com>, "David S . Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Amery Hung <ameryhung@gmail.com>, Simon Horman <horms@kernel.org>, 
-	Kuniyuki Iwashima <kuni1840@gmail.com>, bpf@vger.kernel.org, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 9:09=E2=80=AFAM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Tue Dec 15, 2026 at 11:06 PM PST, Jiayuan Chen wrote:
-> >
-> >
-> > On 12/16/26 1:43 PM, Kuniyuki Iwashima wrote:
-> >> Currently, no test covers the scenario that preceding commits fixed.
-> >>
-> >> Let's add a test case in bpf_tcp_ops_hdr.c to see if 3WHS ACK for
-> >> Passive TFO can be parsed.
-> >>
-> >> We could add the same test case for legacy SOCK_OPS later if really
-> >> needed.
-> >>
-> >> Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-> >> ---
-> >>  .../bpf/prog_tests/bpf_tcp_ops_hdr.c          | 92 ++++++++++++++++++=
--
-> >>  1 file changed, 91 insertions(+), 1 deletion(-)
-> >>
-> >> diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c =
-b/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
-> >> index 244605e69e40..4f7302422f4f 100644
-> >> --- a/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
-> >> +++ b/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_hdr.c
-> >> @@ -71,7 +71,97 @@ static void run_hdr_opt(void)
-> >>      close(cgroup_fd);
-> >>  }
-> >>
-> >> +static int wait_for_estab(int fd)
-> >> +{
-> >> +    struct tcp_info info;
-> >> +    socklen_t len;
-> >> +    int i;
-> >> +
-> >> +    for (i =3D 0; i < 100; i++) {
-> >> +            len =3D sizeof(info);
-> >> +            if (getsockopt(fd, SOL_TCP, TCP_INFO, &info, &len))
-> >> +                    return -1;
-> >> +            if (info.tcpi_state =3D=3D TCP_ESTABLISHED)
-> >> +                    return 0;
-> >> +            usleep(1000);
-> >
-> >
-> > Please use a busy loop with usleep; the framework has its own watchdog.
-> >
-> > Nowadays, the host running BPF CI is under high load, and we have obser=
-ved many
-> > connect timeouts even when the timeout is set to 1s. This is especially=
- true for s390x,
-> > which is just an emulator.
+On Wed, Dec 16, 2026 at 04:21 AM Mykyta Yatsenko <mykyta.yatsenko5@gmail.com> wrote:
+> Patch 1 adds per-CPU data, fd_array and arena features to enum
+> bpf_features of the kernel BTF. With patch 2, libbpf does not probe the
+> features that are older than BPF tokens. With patch 3, libbpf looks for
+> a feature in enum bpf_features if its probe fails with -EPERM. Patch 4
+> adds selftests.
 
-Good to know that.
+Patch 3 is quite heavy, and it helps only the kernels with patch 1.
+7.3 and 7.4 have per-CPU data, but skb_percpu from patch 4 still
+doesn't load there:
 
+  feat_probe_token(FEAT_PERCPU_DATA)
+    probe_kern_percpu_data()     token denies SOCKET_FILTER, -EPERM
+    feat_in_kern_enum()          no BPF_FEAT_PERCPU_DATA in BTF, false
+  map->autocreate = false        no .percpu
 
->
-> Agree. Applied first two fixes without selftest. It's not really
-> necessary anyway.
+can we drop the enum ?
 
-yeah, it's mostly to verify the fix by myself, thanks !
+For fd_array_cnt -EPERM is the answer. bpf_prog_load() in the kernel
+checks the attr before the token:
+
+  CHECK_ATTR(BPF_PROG_LOAD)      unknown fd_array_cnt, -EINVAL
+  bpf_token_capable()            known fd_array_cnt, -EPERM
+
+Per-CPU data doesn't need a probe prog. array_map_check_btf() takes
+DATASEC for PERCPU_ARRAY only since
+commit 6e61f4f8b043 ("bpf: Introduce global percpu data").
+
+The first kernel where libbpf finds the feature after -EPERM:
+
+  feature                      added in  series  diff below
+  ---------------------------  --------  ------  ----------
+  FEAT_FD_ARRAY_CNT            6.14      7.5     6.14
+  FEAT_PERCPU_DATA             7.3       7.5     7.3
+  FEAT_LDIMM64_FULL_RANGE_OFF  7.0       7.5     none
+  FEAT_EXCL_MAP_FD_ARRAY_CNT   7.4       7.5     none
+
+libbpf has a fallback for the last two.
+Like the enum, the map probe doesn't check the JIT.
+
+Then no need for the kernel change, kern_enum, feat_in_kern_enum()
+and its cache. Pls respin patches 2 and 4 with something like below.
+I compiled it, but didn't run it:
+
+diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
+index adb5d2e..20f2856 100644
+--- a/tools/lib/bpf/features.c
++++ b/tools/lib/bpf/features.c
+@@ -111,6 +111,9 @@ static int probe_kern_fd_array_cnt(int token_fd)
+ 	prog_opts.fd_array = &map;
+ 	ret = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, insn_cnt, &prog_opts);
+ 	close(map);
++	/* The kernel rejects an unknown attribute before it checks the token */
++	if (token_fd && ret == -EPERM)
++		return 1;
+ 	return probe_fd(ret);
+ }
+ 
+@@ -696,6 +699,27 @@ static int probe_bpf_syscall_common_attrs(int token_fd)
+ 	return probe_sys_bpf_ext();
+ }
+ 
++/* PERCPU_ARRAY takes DATASEC as the value only in a kernel with percpu data */
++static int probe_percpu_datasec(struct bpf_map_create_opts *opts)
++{
++	static const char strs[] = "\0.percpu";
++	__u32 types[] = {
++		BTF_TYPE_ENC(1, BTF_INFO_ENC(BTF_KIND_DATASEC, 0, 0), 8),
++	};
++	int btf_fd, map;
++
++	btf_fd = libbpf__load_raw_btf((char *)types, sizeof(types),
++				      strs, sizeof(strs), opts->token_fd);
++	if (btf_fd < 0)
++		return 0;
++
++	opts->btf_fd = btf_fd;
++	opts->btf_value_type_id = 1;
++	map = bpf_map_create(BPF_MAP_TYPE_PERCPU_ARRAY, "libbpf_percpu", sizeof(int), 8, 1, opts);
++	close(btf_fd);
++	return probe_fd(map);
++}
++
+ static int probe_kern_percpu_data(int token_fd)
+ {
+ 	struct bpf_insn insns[] = {
+@@ -725,6 +749,8 @@ static int probe_kern_percpu_data(int token_fd)
+ 
+ 	ret = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, insn_cnt, &prog_opts);
+ 	close(map);
++	if (token_fd && ret == -EPERM)
++		return probe_percpu_datasec(&map_opts);
+ 	return probe_fd(ret);
+ }
+ 
+
+pw-bot: cr
