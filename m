@@ -1,56 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529830;
-	b=vV8BE++Nk1+9nEGijbBt21mGiINzo5We9l/cGB6VQzKGJXoNYMSJdeP1hubboKyz4U2Y
-	 9tyEgxpDCsVYEkVEa2S9kRN5peB0/bcgRYA9Ak5xuwx/5Xuv/AiAkpVpTTKpKqTzu9Fnm
-	 tB+7koQMnMNlJhovWlNW4IIJhhmkhv8/Yf3nLgqYJ2s6Gd7xvLjegyqHN5Rs5t85aRGcr
-	 EGee7G/+NWjWuFEG+iy1ZaNKlhTo+32BisP3xnq+ULrKmg22C5gFVwyfmSdzInoz1Q8LQ
-	 NTtLS1Q+hV+eSFXZBnUewrBPlLBKf1dcBdDBL2ju7Lh3+7GFnGPBGU4fKZ7NlYbt+Ag==
+	t=1797529850;
+	b=N6kb3TMHqlhicdxG9ONv9m2j0bU9uDAIteQN2oqp0PuJzlchxcF8I+8SYqCgsp8MRAP6
+	 OaRkrWTNSFCGq2kUZmj/CyHQ6ClJATJx9DKFNC8a7LS/Ywu1YR5Kn7fexnA8+fyWCJeFk
+	 3IYZK1gAoOw7hlghFFfk5qkqChVpqVxVCejRykK6nIqY1DbkMBGThhNdOsaXRyaiwdjd4
+	 Nsx2y392FF09eTpiS0Y3mExcNkP141tRxSr/+0GRvr/4Hjj6r5CEhwYShvnivX0AIEI43
+	 00+kzaTRBsCNBFTk1GgmGaNLKXYQDCGDdknkOFRGBM2au+iX2VSVxlxtnbh2VincfqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529830;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nCPuF9L5a9cdwwcBfliwxlmtAg7TrYIwFm/r/hS2KE8=;
-	b=ei8jx9NRbpCnOh18EyiUNAKVyFbgenlIBlCRCCoWeWUA+szjOD4Hm2dmeiMuHjCJhbyV
-	 L6pmL75iy8QpKT1+oCAUkgNA1ebnyc207VWi2nCGjNupgzxltKvLmKSTmcZQ8+GHudOvr
-	 i4OYyFK9jXqHBRTxhKETrYrsqlz+dTnpq/O7gs7lOjt1z5+BzX2/Cg1AZ0nMzLYLZQcNV
-	 2gD9SM88VVpX/15B9X0LFCFh+2QEMQCzc5zIfoV5QR/zhkosWQyRtCpnN+1gn90y+gULg
-	 oK/mwwJN80cIpbBCd3WlhxMktgj2jy2K99uo7nsTKhweedrBLjv9ACYv9RmuDCk/4Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529850;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=6e9I4JItHW2mt96w7RbkAPK3VME/LI+EQ/RdthddbXM=;
+	b=pOwoU5h72SzAZFxc8F+WRRYUe9Vd3gv/kcPNZKwbnVJCS29TP/HXhnq/Zb2yLGUcUuGO
+	 k9+qAPKuqAufJzDOnEGAxeUOi0VVEUfCfVfZdCrO8JdhFi0U0CQdGDqtoDq5+L8DY/dGH
+	 TF0dzxQ0S3fB7k8aYICV7iOzGBiz5fMOopLtSqOcHmHuBstF3kgMQ8EqIIoKDV29HnvZ4
+	 o16BaHu6rGiCjxcU8zpErIvQBf1DOcz0LHSO4L5qghSWvsZHSZZfFlR9MHyk/EW9T6G9w
+	 2K6RKva8HEJJnOT1CLz3pKb2iCOE+1owXFy6OE1nBdbPOq+FSvj5UM5Gvs8BtVgl7kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQ7UE1oj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GDeTdsP6;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5220606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EDB606A323
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:50:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9EDB606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQ7UE1oj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 801701F000D9;
-	Thu, 17 Dec 2026 17:50:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797529830;
-	bh=nCPuF9L5a9cdwwcBfliwxlmtAg7TrYIwFm/r/hS2KE8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=eQ7UE1ojQH64/bQd08CGIXjHx6EFX3TpiUpckCrHR+J3VRVG+RG+/wcZ00rKb9RzS
-	 Rna9xO+rl6IZAMCsZ86jybO+90KTx0Wv6IoEepVLkOU3A3iKEgVKY2jSLvysCpRNTW
-	 BmkFzP9pzFaDA29G1DEenpdiMm8urEfG9WDUFoCVl+h/xXBi7wqdFACgDAmWAKx0Km
-	 hnkErOlrP+X1w/Wj6dQy2PUSZ5EAG8vCiTbG913dqbZ1D4/uwUX4KqD+Z+WFFAfkYm
-	 hFf3zbrGwgIzcCfO20topLQLT6OySJdyeRONSom0giX/7L2NOe76XvxT8a/z5uWQ/G
-	 TH0ncLCibbuEw==
-Message-ID: <sashiko-outbox-275823@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v1 34/36] selftests/bpf: Test typed arena casts
- and registration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <c06c0ee3942d8e6833abe05cd67680b59a529e41.1797527076.git.memxor@gmail.com>
-References: <cover.1797527075.git.memxor@gmail.com>
- <c06c0ee3942d8e6833abe05cd67680b59a529e41.1797527076.git.memxor@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GDeTdsP6
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-498f5fa5103so604753f8f.2
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:50:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797529848; x=1798134648; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6e9I4JItHW2mt96w7RbkAPK3VME/LI+EQ/RdthddbXM=;
+        b=GDeTdsP6BW18JXwSv7VPd0x69LwOzsYCvvZsbISvDZTWuiaK75MOvMCD9BBMD1s9A5
+         o+DIEh4HvkfuyxBIhuXbAlIP/heMA1chb0eTv9AIwNMVGA89OV71TsKGROa1xmdG1lTe
+         JyZa9qOUgLAtgNiY5iBrXDpoMi3/TFsZ0OmBQ2CoMbOChdo8vN3Yc+4JYUoUMwLELclK
+         Cwprqds5hYw7cd5M+yfOuzAcFuPdBOIkA/0dlslsTlMSJzP6eI35ndRupeLjLbgq2UMv
+         55JEoYvKaO/Gentto0zmlWX9wDpgaUnMbMr5LP02pqNEXpbR9ci8VQrvLIf2pBdAcQ6M
+         JiUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797529848; x=1798134648;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6e9I4JItHW2mt96w7RbkAPK3VME/LI+EQ/RdthddbXM=;
+        b=LO/h8k+d16IuNB1VVf4QmLLAa9s4P7BywGXpW0KMP1P5uD2WYE1UKiu+y2uaGqiGC6
+         ES0fG/tXqZlcjgHYFSwqQkeXVtOxJQncA62qpLEVIX3lNOguoW1BjEeKRcUTvjJD3ngm
+         6qPRMTItQ2Ba4k7vu+mlvvlnYhD8HKM1l+5noPCi/ZB5xfwyH2xvLqqMVYnl6TyBAsQz
+         NhT2aXQWTUNfqzGCX6sDEICw8FJ4Yue0gfMulZKtvpAQybVb77LdWttF2fKiLu1UwlTS
+         xyMyGUB7itmnoBFOiCitKpTAWA7SbiKMGRAEmwCFILnfhH9Ypfz35sARw5PIVQdfayKV
+         kJjw==
+X-Gm-Message-State: AB4q+uHlGfOW0ZWEd2Do/eA2EpujHtkkiNQKkUHyZJLeuKNwe9oZkDRb
+	pas/hvsYVUPSX/p92vv0OzAFJ38o1wtp4Ky7xHSr2dCN/Krp3HFfI0bC
+X-Gm-Gg: AZFdTZd0S1jphahGb0blyKEMwvZVoyuVgef+aUchycpGM+egZgqk27GKRwh7++jzUrv
+	TsrD2S2S+vuwNUWhcVblV8Acrymrg5CoDWLk+STOiw5QzNu6uepHGWoM1Zmp3nuG68qx5v90nPt
+	P1sHaCgEUWerd31oorAewMf3F95rSeHi4ZET7HC6OmkJKPvaNM8fM/sLQgkhOrV3RFC9AaDyBPk
+	IF7t93imitVl3YsgTh8wHKR5qDonWW4/80txHnuwWbImn7hMFKDeS1gr41MCC2VTKultiyFigHO
+	ncbblw5/4GTNAS5q3Dv/slqNOeKbRJjgW1ld6aSwdiUfbmkZiY6KMooyBpJnUCvwVAiXouy7Nuj
+	IT15YnKN6prhjUqujA98XTvP0AIZv9XMpzPIH162esB6WoC+wsGfIMnmRVIV+dU+nDMS3ro2/Pw
+	Q+4HtwyPGJ9Q0pZQBlVpTAU5MJstNuB2YxBls7BNDrhrpn0uPUhliosK3jPtGN2kA7a4grunaJM
+	viX6+ai8jSJ79Q/A/HS9+2o9bpDYyxCV6+De/DhdJb3s/sNGudMHxGycdcc7hHN3et5K9NgBP8i
+	nrureh1jymoTzTER/BKlDBgjmkuur9CAKDxmUXswTsZ1aB97Ru8LVir14GdnNHOp6VajMEfxdo7
+	+3jlxgNkzY2TokQU9EcZPUAAMwnv3oS/f59k=
+X-Received: by 2002:a05:6000:22c5:b0:4eb:f97c:8b17 with SMTP id ffacd0b85a97d-4ec1a883bdfmr4602559f8f.4.1797529847912;
+        Thu, 17 Dec 2026 09:50:47 -0800 (PST)
+Received: from ?IPV6:2a02:8109:a307:d900:b770:388e:dc46:de13? ([2a02:8109:a307:d900:b770:388e:dc46:de13])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm15686518f8f.4.2026.12.17.09.50.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 09:50:47 -0800 (PST)
+Message-ID: <7754fa7d-4d58-45ef-b6dc-37f2606b729a@gmail.com>
+Date: Thu, 17 Dec 2026 17:50:46 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,197 +91,102 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:50:30 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 4/6] bpf: tcp: Prefetch sk storage cache[]
+ before TCP transmit
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org
+References: <20261217-sk_storage_prefetch-v2-0-20d342ea2f4f@meta.com>
+ <20261217-sk_storage_prefetch-v2-4-20d342ea2f4f@meta.com>
+ <sashiko-outbox-275789@kernel.org>
+Content-Language: en-US
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+In-Reply-To: <sashiko-outbox-275789@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] selftests/bpf: missing __skip_without_arena in
-  verifier_typed_arena.c
-- [Low] selftests/bpf: cross-object typed_arena_setup() call breaks
-  permissive builds
-- [Low] selftests/bpf: verifier_typed_arena fails __xlated under
-  bpf_jit_harden=3D2
-- [Low] selftests/bpf: broken __xlated u64/r1 checks under builtin
-  arena_type_cast
---
 
-commit be0d91c6f9816d7b5c378a40e13b1cfaab524a44
-Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-selftests/bpf: Test typed arena casts and registration
+On 12/17/26 5:36 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] bpf: prefetchw() on read-mostly cache[] in
+>   bpf_sk_storage_prefetch_cache()
+> --
+> 
+> commit 4d29f2e5e4ed05dff81e4c941b3adafbc9f8c485
+> Author: Mykyta Yatsenko <yatsenko@meta.com>
+> 
+> bpf: tcp: Prefetch sk storage cache[] before TCP transmit
+> 
+> This commit adds bpf_sk_storage_prefetch_cache(), gated by a static key
+> updated from delayed work when sk storage maps are allocated or freed,
+> and calls it from tcp_sendmsg_locked() and __tcp_transmit_skb() to
+> prefetch sk_bpf_storage->cache[] before TCP transmit.
+> 
+> Link: https://lore.kernel.org/bpf/DN8A36W906WG.1BTUYRC2FIIR@gmail.com/
+> Link: https://github.com/llvm/llvm-project/pull/248194
+> 
+>> diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
+>> index 2926f1f00d656..c97cbc299bbb2 100644
+>> --- a/include/net/bpf_sk_storage.h
+>> +++ b/include/net/bpf_sk_storage.h
+> 
+> [ ... ]
+> 
+>> @@ -29,6 +31,29 @@ struct sk_buff;
+>>  struct nlattr;
+>>  
+>>  #ifdef CONFIG_BPF_SYSCALL
+>> +DECLARE_STATIC_KEY_FALSE(bpf_sk_storage_xmit_key);
+>> +
+>> +/*
+>> + * Prefetch cache[] of the storage of sk before a TCP transmit, so that an
+>> + * egress program does not wait for it. There is no RCU read lock: the storage
+>> + * can be freed at any time, so only prefetch it and never load from it.
+>> + * On x86-64, clang emits no instruction for prefetch(), so use prefetchw().
+>> + */
+>> +static inline void bpf_sk_storage_prefetch_cache(const struct sock *sk)
+>> +{
+>> +	const void *storage;
+>> +
+>> +	if (!static_branch_unlikely(&bpf_sk_storage_xmit_key))
+>> +		return;
+>> +	storage = rcu_access_pointer(sk->sk_bpf_storage);
+>> +	if (!storage)
+>> +		return;
+>> +	/* cache[] is at the start of the storage: one or two cache lines */
+>> +	prefetchw(storage);
+>> +	if (sizeof_field(struct bpf_local_storage, cache) > SMP_CACHE_BYTES)
+>> +		prefetchw(storage + SMP_CACHE_BYTES);
+>> +}
+> 
+> [Severity: Medium]
+> Can prefetchw() on sk_bpf_storage->cache[] cause unnecessary cache-line
+> invalidations across CPUs?
 
-This commit adds a temporary bpf_arena_type_cast() macro and section handler
-for compilers without the builtin, along with BPF selftests covering typed
-arena registration and verifier cast rules.
+We can switch to just prefetch now, as llvm fix got approved. Although, 
+it's unlikely wider community will backport that change to whatever 
+compiler version they are using.
 
-[ ... ]
+> 
+> bpf_local_storage_lookup() only reads local_storage->cache[], so those
+> lines normally stay Shared across CPUs.  On x86-64 CPUs with
+> X86_FEATURE_3DNOWPREFETCH, prefetchw() requests exclusive ownership and
+> invalidates Shared copies held by other cores.
+> 
+> On multi-core TCP flows where RX softirq runs on a different CPU than
+> sendmsg(), tcp_v4_rcv() -> tcp_filter() reads storage->cache[]
+> concurrently with TX prefetchw() calls in tcp_sendmsg_locked() and
+> __tcp_transmit_skb(), turning Shared hits into coherency misses.
+> 
+> Using prefetchw() in generic code also forces non-x86 architectures such
+> as arm64 to emit store-intent prfm pstl1keep, even though arm64
+> prefetch() already uses read-shared inline assembly (prfm pldl1keep) and
+> is unaffected by the x86-64 clang -mno-sse issue.
+> 
+> Fixing read-intent prefetch() for x86-64 or adding a read-intent
+> prefetch helper would avoid penalizing both shared readers on x86-64 and
+> non-x86 architectures.
+> 
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/verifier.c b/tools/te=
-sting/selftests/bpf/prog_tests/verifier.c
-> index 2a96a3fb6e62e..a31670fb3b4e4 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/verifier.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/verifier.c
-[ ... ]
-> @@ -413,6 +415,12 @@ void test_verifier_subreg(void)               { RUN(=
-verifier_subreg); }
->  void test_verifier_tailcall(void)             { RUN(verifier_tailcall); }
->  void test_verifier_tailcall_jit(void)         { RUN(verifier_tailcall_ji=
-t); }
->  void test_verifier_trip_count(void)           { RUN(verifier_trip_count)=
-; }
-> +void serial_test_verifier_typed_arena(void)
-> +{
-> +	if (typed_arena_setup())
-
-[Severity: Low]
-Does calling typed_arena_setup() from verifier.c break permissive
-BPF_STRICT_BUILD=3D0 builds?
-
-In Makefile.runner, PERMISSIVE_TESTS skips failed prog_tests/*.test.o builds
-and partial-links only the objects that compiled, assuming no strong
-cross-object references between test objects.  Because typed_arena_setup() =
-is
-defined in prog_tests/typed_arena.c, if typed_arena.test.o fails to build a=
-nd
-is skipped while verifier.test.o succeeds, linking test_progs fails with an
-undefined reference to typed_arena_setup().  Moving typed_arena_setup() int=
-o a
-shared helper in RUNNER_OBJS-test_progs would avoid this.
-
-> +		RUN(verifier_typed_arena);
-> +}
-
-[Severity: Low]
-Will verifier_typed_arena fail its __xlated checks when
-/proc/sys/net/core/bpf_jit_harden is set to 2?
-
-When constant blinding is active, bpf_jit_blind_insn() rewrites the immedia=
-te
-ANDs (w1 &=3D -32 and w1 &=3D -16) emitted for arena_type_cast into three
-instructions using r13, so the __xlated assertions in
-cast_lowers_to_mask_and_base() and cast_again_emits_nothing() fail.  Saving
-and setting bpf_jit_harden to 0 around RUN(verifier_typed_arena), as
-serial_test_verifier_patch_list() does, would prevent this.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/progs/verifier_typed_arena.c b/t=
-ools/testing/selftests/bpf/progs/verifier_typed_arena.c
-> new file mode 100644
-> index 0000000000000..4244fbbba5101
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
-> @@ -0,0 +1,306 @@
-[ ... ]
-> +SEC("typed_arena")
-> +__description("a cast keeps the slot index of a 32-byte slot and adds th=
-e base of the region")
-> +__success __log_level(2)
-> +__msg("R{{[0-9]}}=3Dtyped_arena_ptr_other_obj(")
-> +__xlated("w1 &=3D -32")
-> +__xlated("r13 =3D 0x{{[0-9a-f]+}}")
-> +__xlated("r1 +=3D r13")
-> +int cast_lowers_to_mask_and_base(void *ctx)
-> +{
-> +	struct other_obj *obj =3D bpf_arena_type_cast(addr, struct other_obj);
-> +
-> +	return obj->b;
-> +}
-> +
-> +/*
-> + * The second cast gets the start of an object of the same struct, so it=
- is
-> + * removed. The builtin casts in place and leaves nothing; with the asm =
-of
-> + * bpf_experimental.h the move into r1 is followed by the move out of r1.
-> + */
-> +SEC("typed_arena")
-> +__description("a cast of a pointer to the start of an object of the same=
- struct emits nothing")
-> +__success
-> +__xlated("w1 &=3D -16")
-> +__xlated("r13 =3D 0x{{[0-9a-f]+}}")
-> +__xlated("r1 +=3D r13")
-> +#ifdef __BPF_FEATURE_ARENA_TYPE_CAST
-> +__xlated("r0 =3D *(u64 *)(r1 +8)")
-> +#else
-> +__xlated("...")
-> +__xlated("r1 =3D r{{[0-9]}}")
-> +__xlated("r{{[0-9]}} =3D r1")
-> +#endif
-> +int cast_again_emits_nothing(void *ctx)
-> +{
-> +	struct typed_obj *obj;
-> +
-> +	obj =3D bpf_arena_type_cast(addr, struct typed_obj);
-> +	obj =3D bpf_arena_type_cast(obj, struct typed_obj);
-> +	return obj->value;
-> +}
-
-[Severity: Low]
-Will these __xlated patterns fail once compiled with a clang that defines
-__BPF_FEATURE_ARENA_TYPE_CAST?
-
-cast_again_emits_nothing() returns a 32-bit int from the non-volatile __u64
-obj->value, so at -O2 LLVM can narrow the load to *(u32 *) rather than
-*(u64 *)(r1 +8).  In addition, both tests hardcode w1 and r1, which are only
-forced by the inline-asm fallback in bpf_experimental.h; the builtin in
-bpf_helpers.h can allocate any register.
-
-[ ... ]
-
-> +SEC("typed_arena")
-> +__description("a raw arena pointer casts to the object that its low 32 b=
-its select")
-> +__success __retval(0)
-> +int cast_arena_pointer(void *ctx)
-> +{
-> +	struct typed_obj *from_ptr, *from_scalar;
-> +	void __arena *page;
-> +
-> +	page =3D bpf_arena_alloc_pages(&arena, NULL, 1, NUMA_NO_NODE, 0);
-> +	if (!page)
-> +		return 1;
-> +	from_ptr =3D bpf_arena_type_cast((void *)page, struct typed_obj);
-> +	from_scalar =3D bpf_arena_type_cast((__u32)(unsigned long)page, struct =
-typed_obj);
-> +	return from_ptr !=3D from_scalar;
-> +}
-[ ... ]
-> +SEC("typed_arena")
-> +__description("a cast to a type without special fields copies a raw aren=
-a pointer")
-> +__success __retval(0) __log_level(2)
-> +__not_msg("typed arena for struct")
-> +int cast_plain_copies_arena_pointer(void *ctx)
-> +{
-> +	struct plain_obj __arena *page;
-> +	struct plain_obj *obj;
-> +	__u64 *word;
-> +
-> +	page =3D bpf_arena_alloc_pages(&arena, NULL, 1, NUMA_NO_NODE, 0);
-> +	if (!page)
-> +		return 1;
-> +	page->value =3D 7;
-> +	obj =3D bpf_arena_type_cast((void *)page, struct plain_obj);
-> +	word =3D bpf_arena_type_cast((void *)page, __u64);
-> +	return obj->value !=3D 7 || *word !=3D 7;
-> +}
-
-[Severity: Medium]
-Should cast_arena_pointer() and cast_plain_copies_arena_pointer() be annota=
-ted
-with __skip_without_arena?
-
-When the compiler lacks arena address-space support, __arena falls back to a
-btf_type_tag and no addr_space_cast is emitted, so bpf_arena_alloc_pages()
-leaves page as a SCALAR_VALUE.  cast_plain_copies_arena_pointer() then fails
-verification on page->value =3D 7 with invalid mem access 'scalar' instead =
-of
-skipping, and cast_arena_pointer() silently passes by casting a scalar rath=
-er
-than a PTR_TO_ARENA.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797527075.gi=
-t.memxor@gmail.com?part=3D34
