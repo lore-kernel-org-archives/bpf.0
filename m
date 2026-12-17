@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505685;
-	b=Zdw32mHxjvhqGm+CAzZj76wrcQeijoPneXagRiWSUqbNcoxouVw3a3v+lQ1zhIHwXIuO
-	 Uuge+q9WF5DvKxmDhXJ0CXapFzNqyqcqejrcmBN7bK+pieYpuvVbeBoLs3A6unghAz9Mn
-	 xdP5HMMA9LAxHOG3x9GtCOhFAOiewHzCCdwh9Fm/WCqOcQcKpCgo3b1MKbS37H7lFKpAK
-	 BkSLa7sKwBVWKZU+MIfqfHV/NI0JWI1FCjw6YwiFa2OGwSy2SxsGfesmn7LSOFtIlBq+p
-	 ROxcgVSdGpQI0+Y6lnYUjz4HmLCKic2YpEHLqzmIVJv/+Cc9QFoEqy3CqZlIxhyEUGQ==
+	t=1797506517;
+	b=q/ovEdpK6E7gl7eoPwG36uZ/wv19cMOPmk+zXX/xM53h4PBLTBEnpANtnZb3e+KS+TRV
+	 CJcIPmA08aigyrRNK3c7I5cW7hR538xxD+WkrqPg6UdUy8OCfDOWuxoSXBoON/AeFj6+A
+	 atswv6MuNknRzPXUepEwIcQjrSJxOmaX8mO3e7ztz8bXhy2vh1c/OY4834CLTwQzJjmhM
+	 nyzvZ6/NWEOVnagxVXfIXdXj8owTw/r5gxZL9vo5kXmlJ/Ezfp5jQoLzZRssB6RCmYCnX
+	 U1WVb8b8ALbaq+ZKx8MF9XXSacRExunRTyBMZor09XdN49lthTQRoVJScSTRz1acIpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505685;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=l5M3j4IU/rFmZijaHjaOZzhFqbAMF84LJz/xTfZXpqU=;
-	b=a1AtoQ4j5zPPqI6ucat3LgvMSKK/Hq+Q2mK2VARcWtyvK1bSIB+UgLX4nr1mgpv/LEfk
-	 zGorFpT01Utra2QphRRCjWhvP4NxTAgW6tWozE6zM8L7P3oXEtcruX1iz5OQO8L9iHGE4
-	 n4gCPfv8UVidpUI9umGiLDqozvqSsc/rnNuIm5Od+amB40tklpHZk9NuGY/LuRj+DPpuI
-	 o7BoB4fyR6RIvs6JZTN9rV23Ka0sHIzJMC+W8aFvOfeKGpn/vLCbFxIq9KXccVhAlhkyN
-	 qMpRl2cIAHgx7TciyDkEK+isUxKhHeMN/sjJlE66m4XefDb2VRVvjUS2LVm8q18FKOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506517;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=euiafQd9RAX3W6b+aXUnculPU6RckuC21+b0q+ghW6E=;
+	b=mQowVo3fT+UIb2zqDMKqqSDKyB84VdrDjcjPf9++0NB8sD4faFYW5UvO/PkOVkoO4eVQ
+	 RYT5qPprK2W09Zrcc35KO2AHBcTNI08kr9px9B6ccCpgJzVmOTSt+w+ZV4j7MhxCWtKtE
+	 HospS7yymno9gj6I7x9/+2IDgWtLteX9qL85nEv2URf8craSDcdxJCaKnHkp2x/k1dkoJ
+	 sj9yxvOicA3/xS9O/WjbwN5MBKx5AHh20s56k2K0naZtn8/2AT0Gxv1OaJ3iqVAdPVdp+
+	 qAUO/Pk6drjjkB3j5HPQAMrtCe29+2iJS1Y5VocIG2jEvaaUg5DmbejD2nrZBQhi4CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NlSoCauu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMItN09i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB38606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 11:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B4C606A331;
+	Thu, 17 Dec 2026 11:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NlSoCauu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525851F00936;
-	Thu, 17 Dec 2026 11:08:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMItN09i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40E51F00936;
+	Thu, 17 Dec 2026 11:21:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797505685;
-	bh=l5M3j4IU/rFmZijaHjaOZzhFqbAMF84LJz/xTfZXpqU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=NlSoCauupFAzhBnW7seQTuU+IoJImASB2Yn1GAj7hXbX3dM7UVHlXYk+a3/TJKfps
-	 bGrh36aH/2kds/Yv3pm8nwrcQ+L23JF+Yuu40FnRZHRl4T5ahQ8faoXA+Rd22lGS2o
-	 Y1ctgxUOSOaKHnUEjFM81rRyUiDnreAYBIXiVoCLv2MVGDX7JiDk3Jk8lKkeAZGobM
-	 jT8w0rHEL0Ez9vl4bvZYOuhA0254wSn0GSOSWEus0OyA/ug8i8YTqDEaGkPkxM8Dlk
-	 F1aXEFzbkiKb5s/A48bFVfO7yVgk4jdI1IQHJkybo1q8EVt2R2cMmiBwtYa4WnEwKE
-	 1Cj1ER+rwC4OA==
-Message-ID: <sashiko-outbox-275101@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v3 2/3] libbpf: Find fd_array_cnt and per-CPU
- data with a narrow BPF token
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261217-token_narrow-v3-2-1a0032f1df47@meta.com>
-References: <20261217-token_narrow-v3-0-1a0032f1df47@meta.com>
- <20261217-token_narrow-v3-2-1a0032f1df47@meta.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797506516;
+	bh=euiafQd9RAX3W6b+aXUnculPU6RckuC21+b0q+ghW6E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bMItN09iYHA5ixynG6q1e8vG7BlHOS02ZR/9D0SxeSV1MHvo/W9LM7P7gvtTIzp6x
+	 Jbeb6VAhWq1vPOeRDJ6TQ+NNFe1fN0sjvb3H3VF6p5Lz/1OMUh3Q/+0HtkWPdcWtMq
+	 CggDInQ0WnvdRF3pvnkNUuK1w6NCmhNm8iCkditLl9ZuBV4EnP3aQ2U3Y/s6zUMw4M
+	 tUd026pTRE3A3PiOYxevMnH+2Qy1nAPYZeJhjxA2gU/dkecc+iFXfRoR0rJLB5Wtpt
+	 KVFg2wFSZ9TQIiKrDI78TGvMsEo5uw8K393c4XrOqJZsgIK/lFFFzXusp5wT1vJFmv
+	 D8PkJGQFLKxfg==
+Date: Thu, 17 Dec 2026 11:21:51 +0000
+From: Simon Horman <horms@kernel.org>
+To: Tianyi Gao <tianyi@cloudflare.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org,
+	Naman Gulati <namangulati@google.com>, kernel-team@cloudflare.com,
+	tianyi.gao@linux.dev, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH net] veth: wait for in-flight XDP before unregistering
+ rxq with GRO on
+Message-ID: <20261217112151.GP192805@horms.kernel.org>
+References: <20261210185239.38424-1-tianyi@cloudflare.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,90 +66,62 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:08:04 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210185239.38424-1-tianyi@cloudflare.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] libbpf: false positive FEAT_FD_ARRAY_CNT on security_bpf()
-  -EPERM
-- [Low] libbpf: probe_percpu_datasec() fails on narrow token without
-  BTF_LOAD
---
+On Thu, Dec 10, 2026 at 06:52:39PM +0000, Tianyi Gao wrote:
+> veth_disable_xdp() clears rq->xdp_prog and then calls
+> xdp_rxq_info_unreg(), which sets rxq->dev to NULL. RCU requires a grace
+> period between the two steps. A NAPI poll may have loaded the old
+> program before it was cleared, and the program still uses rxq->dev. With
+> GRO off or the device down, veth_napi_del() calls synchronize_net() in
+> between.
+> 
+> But when GRO is on and the device is up, veth_disable_xdp() skips
+> veth_napi_del(), so nothing waits for a grace period. Then a program
+> that reads ctx->ingress_ifindex, or calls a helper that uses rxq->dev
+> such as bpf_fib_lookup(), dereferences a NULL pointer.
+> 
+> Call synchronize_net() in that case too.
+> 
+> Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
+> Link: https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
+> Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
+> ---
+> Sashiko reported this in [1], Jakub pointed out the same race in [2],
+> and I also mentioned it in [3].
+> 
+> I reproduced the race with pktgen flooding one end of a veth pair while
+> an XDP program was attached and detached on the other end 3000 times.
+> The program reads rxq->dev through bpf_cast_to_kern_ctx() and counts the
+> NULLs. It saw rxq->dev == NULL in 83 of 23.8 million runs without this
+> patch, and in none of 12.5 million runs with it. Tested on net at
+> 08d0d57c8b4e in an arm64 VM.
+> 
+> On net at d7f2d9b6c7d0, which has the same veth.c, and on 6.12 and 6.18,
+> a program that reads ctx->ingress_ifindex crashes the kernel with a NULL
+> pointer dereference. With this patch, the same test runs without a
+> crash.
+> 
+> There is no selftest, as hitting the race needs a packet flood.
+> 
+> Naman Gulati's pending patch [4] changes the same veth_gro_requested()
+> check. The two patches apply in either order with git am -3. With [4]
+> alone, the test above still saw rxq->dev == NULL in 406 of 10.8 million
+> runs.
+> 
+> In net-next, commit 774a5a756d20 ("veth: refactor NAPI enable paths")
+> removed the last argument of the veth_disable_xdp_range() call after
+> that check, so this patch does not apply there as is. git am -3 and the
+> merge of net into net-next resolve it.
+> 
+> [1] https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
+> [2] https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
+> [3] https://lore.kernel.org/all/20261105143356.17062-1-tianyi@cloudflare.com/
+> [4] https://lore.kernel.org/all/20261210010619.2951903-1-namangulati@google.com/
 
-commit 3765bcffcdfc61c50e54479e43edf01cbcad1265
-Author: Mykyta Yatsenko <yatsenko@meta.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-libbpf: Find fd_array_cnt and per-CPU data with a narrow BPF token
-
-This commit updates the fd_array_cnt and per-CPU data feature probes in
-libbpf to handle -EPERM from bpf_prog_load() when using a BPF token that
-does not allow BPF_PROG_TYPE_SOCKET_FILTER.
-
-> diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
-> index 0367fe520a74a..f94a493c01c76 100644
-> --- a/tools/lib/bpf/features.c
-> +++ b/tools/lib/bpf/features.c
-> @@ -111,6 +111,9 @@ static int probe_kern_fd_array_cnt(int token_fd)
->  	prog_opts.fd_array =3D &map;
->  	ret =3D bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, =
-insn_cnt, &prog_opts);
->  	close(map);
-> +	/* the kernel rejects an unknown attribute before it checks the token */
-> +	if (token_fd && ret =3D=3D -EPERM)
-> +		return 1;
->  	return probe_fd(ret);
->  }
-
-[Severity: Medium]
-Can security_bpf() return -EPERM here before CHECK_ATTR(BPF_PROG_LOAD)
-runs?
-
-On kernels before commit 4d3ae294f900 ("bpf: Add fd_array_cnt attribute
-for prog_load"), fd_array_cnt sits in union bpf_attr's tail padding, so
-bpf_check_uarg_tail_zero() passes.  __sys_bpf() then calls security_bpf()
-before bpf_prog_load() runs CHECK_ATTR(BPF_PROG_LOAD).
-
-If an LSM hook denies BPF_PROG_TYPE_SOCKET_FILTER with -EPERM while
-allowing the object's actual program type, FEAT_FD_ARRAY_CNT is falsely
-cached as supported.  bpf_object__bind_arena() then sets a non-zero
-fd_array_cnt on allowed program loads, causing them to fail with -EINVAL.
-
-[ ... ]
-
-> @@ -696,6 +699,32 @@ static int probe_bpf_syscall_common_attrs(int token_=
-fd)
->  	return probe_sys_bpf_ext();
->  }
-> =20
-> +/* PERCPU_ARRAY takes DATASEC as the value only in a kernel with per-CPU=
- data */
-> +static int probe_percpu_datasec(int token_fd)
-> +{
-> +	static const char strs[] =3D "\0.percpu";
-> +	__u32 types[] =3D {
-> +		/* .percpu DATASEC with no variables */
-> +		BTF_TYPE_ENC(1, BTF_INFO_ENC(BTF_KIND_DATASEC, 0, 0), 8),
-> +	};
-> +	LIBBPF_OPTS(bpf_map_create_opts, opts,
-> +		.token_fd =3D token_fd,
-> +		.map_flags =3D token_fd ? BPF_F_TOKEN_FD : 0,
-> +		.btf_value_type_id =3D 1,
-> +	);
-> +	int btf_fd, map;
-> +
-> +	btf_fd =3D libbpf__load_raw_btf((char *)types, sizeof(types),
-> +				      strs, sizeof(strs), token_fd);
-> +	if (btf_fd < 0)
-> +		return 0;
-
-[Severity: Low]
-What happens if the narrow BPF token does not delegate BPF_BTF_LOAD?
-
-libbpf__load_raw_btf() fails with -EPERM in bpf_btf_load(), causing
-probe_percpu_datasec() to return 0 and cache FEAT_PERCPU_DATA as missing.
-bpf_object__create_maps() then disables autocreate on .percpu maps, even
-though neither libbpf nor the kernel requires BTF for them.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-token_narr=
-ow-v3-0-1a0032f1df47@meta.com?part=3D2
