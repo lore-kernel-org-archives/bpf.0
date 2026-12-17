@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524032;
-	b=K4iFjr5R6NkxbNlCSP4JwTIB/3v5XpT6rqe75rCjqUq7fx5osziGSNIE4FyZguwGaWJk
-	 mutoQNLSdbbshSaYqsX3aSGQ9N5duXN5aFqaSjExKSozQvVchUK2M9xfdhRjv4mfO8Qq0
-	 P5vBEOz9uhnv3JFj10Ngclq2mWMJEdyvifCaKwRloBVUrUFYMYyZRx3iCGLZ74AgmInib
-	 CtDRKBWvS88ecLCaFxri/0BBXwwKq410qJeAmm+ajlZHlaBdANYsyP3H72wgizlZRhMPE
-	 79FnzZa8281UoKiyP6oKaR11GhtJiDV+bBby+hCAn/0kyGmun3iTqi2m1wagEd6Ofkw==
+	t=1797524034;
+	b=rNLQyc/yd+goReJG5gvSm3bgDxyd7o/wODJ3XqQ6mshW6x/bjVhWhdkweB8Egc5sUtLP
+	 LTSEbmGbDTq1rEzewYYSXJBH3gpXEIts2jmcxjfvn159awQQgBMNsNXv3kM29R+u7TQrx
+	 /PffsJYLNhGukgP/xWf4zjfJhAkbAe6EzELFETSwZ+uVjoSAboA9/V5jQdjvwE55/wC5D
+	 0Pdlp4ixm5fJ25RGyp5V5WlSHsVfEJ2S1JpIIQR8uh5L+vuDWcw1PPxwcSi8GnRxBoSN/
+	 XO4Hd2p2FyYneF5umS1+1E+IWIfFKSwOE3D8PTI1UBBOBbfb59qFgmo6UGIwLVcYbmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524034;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+7J+ZzgvNs/e3g5bpx/W5rQgZpc9KTgJn+G48wXpcDg=;
-	b=mrRR65x07oi2H7Evqn96qFGZHLzH+BfOLv7S+nenSDEke/jqyYvf22UAlCv7TySu7ecf
-	 ZUiPptW+4ko+6Vj1s4TVhjrPhOJnXUyaM9NqvVq+sRoI/QNkxJPCKY1vzTySY2rHIkPM1
-	 Tpbxfm1jgiLiHmQoSuzEhW83kA9b3NmPeN4xkKxmG84M6xBLOlnHjdJu0aW+k8opH4la0
-	 Bbe59TCl6aPEM0HXalZJMgr3psyofKY4Kyx8ia1uJDPiOZMaSAc1suPWc50Ad+ngj6msZ
-	 S0vVf/43G/mpW9ZEGWO2uyDa/2QykgorhAcKUC3KgXUWcrKA5xoN9U6snctUXpD+sLg==
+	bh=HUPdkBLImtv8ixTduO+qZEaOd1F2tUtCsWgYphPGmqg=;
+	b=PPN5lbOsq4CHSrBN8ubKprLG5mwdn/4cmp4UaVKPkITVnJ+B73eVZ4lxsbE0pZA9S8yx
+	 ksFgsUv60Gu+SG8Q0loUn8EfC8ua1nc3Xl0B3R9Nu4kT4cpFEJbNGx2Zp0Ld5pFzDF+kQ
+	 3gxNj8alu4rKtBeojN8ZEE7mvVGWJszXy5DvLEpNUegKlzRRwsoPoe3wK/xCMmzlWppYO
+	 503mR6mJ0Gh5bgprZyYXXc9sp9fJoCGp8/FBE61j8qqG0l2BI/zdCNCS3U0PoJ8LQge3/
+	 QlnN3MD4bu8D85K3jbR9JZfFTDunnD2AaI6apV5EB4X7oJAc02pHdMAkm+C+ruviKfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAi6FBtd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbquOChV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21CCC606A32C;
-	Thu, 17 Dec 2026 16:13:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C25B60A3803;
+	Thu, 17 Dec 2026 16:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAi6FBtd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC89F1F00AEC;
-	Thu, 17 Dec 2026 16:13:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbquOChV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6B11F008B5;
+	Thu, 17 Dec 2026 16:13:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524031;
-	bh=+7J+ZzgvNs/e3g5bpx/W5rQgZpc9KTgJn+G48wXpcDg=;
+	s=k20260515; t=1797524034;
+	bh=HUPdkBLImtv8ixTduO+qZEaOd1F2tUtCsWgYphPGmqg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DAi6FBtdMsfigFC7efw4mmg9awOT7gb0A3eL4V7wsxpFE2WochaTMwdEPsf4j5xjw
-	 7oxI0keC1L8UenJ6bbOZk+iwqyGDz1nyQKMwhs7EVUpvuWL0ca1RuRmCBueeUTDQxr
-	 UuBfbweHODwNHNqcql6BWfD1R9KsGzaVYGFkO5U+YJ/W675+DQCg7fqX08vHjdkwYe
-	 OZnfaQq+UvPA4Xr4sEcOWzuFoaRtxqdM1pfto7aBMrMLM98N5dxEXLi0gdMOjhPrFP
-	 mps9DnJK7TLQvi+38bM6ZcGWt6N1dFptwuTRodVPFrzhPXFhwTkwdOzwGKw01cneJr
-	 HlRXtKgtNXDJA==
-Subject: Re: [PATCH net v3 3/5] ip_tunnel: clear encapsulation metadata on
- decapsulation
+	b=PbquOChV/YlsJQBuWXKMMGw7LPTxQ1ITXIU5km0WfThnWJuVG9VqcwZ6b45ILsSZw
+	 2xbqIS5nBGofGHWi/D8Sd8YfZbQyEdBLzPZjWIEA5HZZubDFvtmFqI9hUTWmOnYnhe
+	 6ufBbtwpnaDF4hdhVbUNng2BNFASNTWHtYrfMKUiN6gtF8W3PJhu+4stOSyuvQ92ae
+	 74XrYGt3ltSzX5pUV+3Z4NyoigjYTc3nICjmOVAQvMMKCAu5G6DXv6IYFikxA2/4nZ
+	 pi5u1bu95UjW0QfbcU8akWTNcNgdMZVfi+dBo9ZYe+8+bcOz09k4T22MMVRWe+2ZEy
+	 GHY6GTxeNdCjA==
+Subject:
+ Re: [PATCH net v3 5/5] bpf: clear encapsulation metadata after decapsulation
 From: netdev-bot+sashiko@kernel.org
 To: kyuwoncho18@gmail.com
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -55,10 +55,10 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  sdf@fomichev.me, david.lebrun@uclouvain.be, alex.aring@gmail.com,
  nhudson@akamai.com, mtottenh@akamai.com, aglasgal@akamai.com,
  m.xhonneux@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Thu, 17 Dec 2026 16:13:49 +0000
-Message-ID: <179752402947.3147.14305599023090182482@kernel.org>
-In-Reply-To: <b48e3008f9aec8ecd6d645e1bba6ef3c106abb89.1797260836.git.kyuwoncho18@gmail.com>
-References: <b48e3008f9aec8ecd6d645e1bba6ef3c106abb89.1797260836.git.kyuwoncho18@gmail.com>
+Date: Thu, 17 Dec 2026 16:13:51 +0000
+Message-ID: <179752403189.3147.17573078481350931796@kernel.org>
+In-Reply-To: <3e51e024c5bf5dd4846b440df46011e0c166326c.1797260836.git.kyuwoncho18@gmail.com>
+References: <3e51e024c5bf5dd4846b440df46011e0c166326c.1797260836.git.kyuwoncho18@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,10 +72,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -83,133 +83,146 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete, even with the whole series applied.
+- [High] The fix is incomplete.
+- [Low] The Fixes: tags do not cover where the unflagged-shrink defect
+  came from.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the sink the
-  commit message names is still unhardened at the end of the series.
+- [High] This problem wasn't introduced by this patch, but the commit
+  names this sink explicitly and its producer-side fix leaves it…
 
 --
 
-ip_tunnel: clear encapsulation metadata on decapsulation
+bpf: clear encapsulation metadata after decapsulation
 
-This patch makes iptunnel_pull_offloads() call skb_clear_encap(). Before
-it only cleared skb->encapsulation. The goal is to stop nested IPIP
-decapsulation from leaving a stale inner_protocol and inner_network_header
-behind, which skb_mpls_push() and ovs_fragment() later use.
+This patch replaces the bare skb->encapsulation = 0 in bpf_skb_clear_encap()
+and in the End.DT6 path of bpf_lwt_seg6_action() with skb_clear_encap(). It
+also drops any stale inner header record in bpf_skb_net_shrink() when the
+skb has no active encapsulation. The goal is to stop a negative offset from
+reaching OVS fragmentation after an MPLS push.
 
-Closes: https://lore.kernel.org/netdev/179638227378.3146.17732161383387547386@kernel.org/
+Closes: https://lore.kernel.org/netdev/179680550482.3148.3977482052125443948@kernel.org/
 
-> diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
-> index 5cccf4c0e6913..90f4c9ca1cc1e 100644
-> --- a/include/net/ip_tunnels.h
-> +++ b/include/net/ip_tunnels.h
-> @@ -669,7 +669,7 @@ static inline int iptunnel_pull_offloads(struct sk_buff *skb)
->  					       NETIF_F_GSO_SHIFT);
->  	}
+> Fixes: ec20dee2f2c4 ("bpf: Clear decap state on skb_adjust_room shrink path")
+
+[Severity: Low]
+Is this the right commit for the unflagged-shrink part of the fix?
+
+The new clear in bpf_skb_net_shrink() covers shrinks with no decap flags,
+or with only BPF_F_ADJ_ROOM_DECAP_L3_*. The commit message says those
+shrinks "never touch" the stale record. That has been true since the shrink
+path was added in 2be7e212d541 ("bpf: add bpf_skb_adjust_room helper").
+ec20dee2f2c4 only added the DECAP_L4/IPXIP flag handling.
+
+The 486cdf21583e tag will still get this patch selected for current stable
+trees. The first hunk, though, depends on bpf_skb_clear_encap() from
+33be492c2e239d and will not apply there.
+
+Should there also be a Fixes: tag for 2be7e212d541? Without it, a
+backporter could drop the unflagged-shrink hunk as specific to
+ec20dee2f2c4.
+
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 4e1e1b71049cd..8faca16950f8a 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+
+[ ... ]
+
+> @@ -3826,6 +3826,9 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
+>  	if (unlikely(ret < 0))
+>  		return ret;
 >  
-> -	skb->encapsulation = 0;
-> +	skb_clear_encap(skb);
->  	return 0;
->  }
+> +	if (!skb->encapsulation)
+> +		skb_clear_encap(skb);
+> +
 
 [Severity: High]
-Is the nested IPIP case from the commit message fully closed by this
-change?
+Does this cover every shrink of a packet without active encapsulation, as
+the commit message says? The clear is only in bpf_skb_net_shrink(). Two
+other helpers remove header bytes through the same bpf_skb_net_hdr_pop()
+primitive, and neither of them clears the record:
 
-Later patches in the series cover the SRH, RPL and BPF decap paths:
-"ipv6: clear encapsulation metadata after SRH decapsulation" and "bpf:
-clear encapsulation metadata after decapsulation". The xfrm tunnel-mode
-decap still seems to be left out. In net/xfrm/xfrm_input.c:
+bpf_skb_change_proto(ETH_P_IP)
+  bpf_skb_proto_xlat()
+    bpf_skb_proto_6_to_4()
+      bpf_skb_net_hdr_pop(skb, off, len_diff);  /* off = mac_len, 20 bytes */
 
-xfrm4_remove_tunnel_encap() {
+bpf_lwt_seg6_adjust_srh() with a negative len
+  bpf_skb_net_hdr_pop(skb, offset, -1 * len);
+
+bpf_skb_net_hdr_pop() only touches inner state when the skb is
+encapsulated:
+
+net/core/filter.c:bpf_skb_net_hdr_pop() {
     ...
-	skb_reset_network_header(skb);
-	skb_mac_header_rebuild(skb);
-	if (skb->mac_len)
-		eth_hdr(skb)->h_proto = skb->protocol;
+		if (skb->encapsulation &&
+		    (s16)skb_inner_transport_offset(skb) < (int)off)
+			skb_set_inner_transport_header(skb, off);
     ...
 }
 
-xfrm6_remove_tunnel_encap() does the same thing. Neither function touches
-skb->inner_protocol or the inner_* offsets.
+So inner_protocol and inner_network_header survive these pops unchanged.
 
-The same [IPIP2][IPIP1][P] packet can reach xfrm instead of ipip_rcv().
-On the receiver, an IPcomp tunnel-mode state makes ipcomp_tunnel_create()
-create a kernel IPPROTO_IPIP xfrm state in tunnel mode. If no ipip device
-matches, the packet goes this way:
+Here is one way to reach this. An MPLS lwtunnel xmit in mpls_xmit() calls
+skb_set_inner_protocol() and skb_reset_inner_network_header(), which
+records the IPv6 header. A penultimate-hop pop in mpls_forward() leaves
+inner_protocol set. skb_scrub_packet() on a veth crossing does not clear
+it either.
 
-xfrm_tunnel_rcv()
-  xfrm4_rcv_spi()
-    xfrm_input()
-      xfrm4_remove_tunnel_encap()
+A tc program then calls bpf_skb_change_proto(ETH_P_IP). After the 20-byte
+pop, inner_network_header sits 6 bytes before skb->data.
 
-The packet is then re-injected through gro_cells_receive(), and the second
-layer is handled the same way. After both layers:
+skb_mpls_push() re-records the inner header only when the field is zero:
 
-- skb->data is at P.
-- inner_network_header is 20 bytes before skb->data.
-- inner_protocol is still non-zero, set by skb_set_inner_ipproto() on the
-  sender.
-
-xfrm_state_ok() accepts kernel states that match an optional ipcomp
-"level use" template, so the policy check passes.
-
-Suppose the packet then reaches an OVS port and gets an MPLS push.
-skb_mpls_push() keeps the stale offset:
-
+net/core/skbuff.c:skb_mpls_push() {
+    ...
 	if (!skb->inner_protocol) {
 		skb_set_inner_network_header(skb, skb_network_offset(skb));
-		skb_set_inner_protocol(skb, skb->protocol);
-	}
+    ...
+}
 
-ovs_fragment() then sets skb->network_header = skb->inner_network_header.
-That gives the same negative offset and oversized memcpy() in
-prepare_frag().
+So the stale offset is kept. ovs_fragment() then copies it into
+network_header, and prepare_frag() memcpy()s the negative length, cast to
+unsigned, into the per-CPU ovs_frag_data.l2_data.
 
-Other combinations reach the same state:
-
-- The outer layer is decapsulated by an xfrm IPIP state and the inner
-  layer by ESP tunnel mode.
-- xfrm6_tunnel or IPcomp6 is used for IPv6.
-
-Setting this up needs CAP_NET_ADMIN in a userns-owned netns. That is the
-same privilege as the reported IPIP case.
-
-Do xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap() also need
-skb_clear_encap()? Alternatively, the clearing could happen at a common
-point, or the OVS sink could be hardened.
+Could the !skb->encapsulation clear go into bpf_skb_net_hdr_pop() instead?
+That function already handles the inner transport header, and the change
+would cover all three callers.
 
 [Severity: High]
-This isn't a bug introduced by this patch, but the sink the commit message
-names is still unhardened at the end of the series. In ovs_fragment() in
-net/openvswitch/actions.c:
+This is a pre-existing issue, not one introduced by this patch. Since the
+commit message names the OVS fragmentation sink, though: should
+ovs_fragment() also check for a negative network offset?
 
-	if (eth_p_mpls(skb->protocol)) {
-		orig_network_offset = skb_network_offset(skb);
+net/openvswitch/actions.c:ovs_fragment() {
+    ...
 		skb->network_header = skb->inner_network_header;
 	}
 
 	if (skb_network_offset(skb) > MAX_L2_LEN) {
+    ...
+}
 
-skb_network_offset() returns int and MAX_L2_LEN is an int constant. The
-comparison is therefore signed, and a negative offset passes it.
+skb_network_offset() returns a signed int, so a negative offset from a
+stale inner record passes this check. prepare_frag() then does:
 
-prepare_frag() then does:
-
+net/openvswitch/actions.c:prepare_frag() {
 	unsigned int hlen = skb_network_offset(skb);
-	...
+    ...
 	memcpy(&data->l2_data, skb->data, hlen);
+    ...
+}
 
-Here data is the per-CPU ovs_frag_data and l2_data is u8[MAX_L2_LEN]. A
-negative offset becomes a copy of about 4 GiB out of bounds.
+The negative offset becomes a copy length near 4 GiB into the fixed-size
+per-CPU ovs_frag_data.l2_data.
 
-skb_mpls_push() also treats a non-zero inner_protocol as proof that
-inner_network_header is valid, and never range-checks it.
+Any producer that is still unfixed reaches this sink, such as
+bpf_skb_proto_6_to_4() or bpf_lwt_seg6_adjust_srh() above. Would a
+skb_network_offset(skb) < 0 check here close the whole class, whichever
+producer leaves the stale record behind?
 
-Could ovs_fragment() reject skb_network_offset(skb) < 0, or compare as
-unsigned? That would block this write no matter which decap path leaves
-the stale state behind, including the xfrm path above.
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797260836.git.kyuwoncho18%40gmail.com
