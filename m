@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529964;
-	b=H4Evh6G7ENzoYTgokA68aVxeAcv+ZrScbVLk3ANIFQfYf+QY0FX090vRHjZqQb/VA+Qo
-	 14d9r6zfjBwHGxacEwfWBBFASOQIwPTQ1Y6D8fW6roQ15LD5c2CEOan9OOdQnNyefqOsF
-	 1kNu2mLNxac3wzq13EOWbfks0ESU1Cbhp0pT5A0a775NksLjdkUET/9jJDwjh7QVs5xA2
-	 oT3VIPxH4oZihy0s+2M4UNYJ0XfNlxkKUmutee9Xw2C6YsdI3ggNwkwaBfhFZd0120Uwo
-	 KvExs1ZRgJltDUN7Th068Clq4UzbHkUFeV0HAgPA/lbRAgaoUwyYY+BAqxjpXhlfMfw==
+	t=1797530496;
+	b=Kllevgit/SNiW0CIYQPFKgfBZ3KKjtltIIHyAX8ULf2Ib0P2ABUsyqwpQJv8flcZhz4s
+	 XU3UWf+nrDDNuW/YeiqwnmOc4NXZ0XH1x1jyqP7gO07o/Ag97XcpRkSGtNveDHBJ0RSdQ
+	 WehgyUfs2F9usLmv1OoU5g44TeFlcR7DngmEVKsvMf55b2TZjzY6KgszXyoRaDQw35Rfi
+	 tC/ToRg1/pfErW3bdFJKD7g3lMtimK95a2w0et3oodXBS+pzlCXkyKtOuwKWp/4Pr8rGU
+	 zV9WvGevWmmKt66dd1YL96Eo2+e3zL/33Ub14/HEgQgK5sMULgeV9QgxmhjBoUDuygA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529964;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TB6eEHs4UHC9IcVogHNYqoe+w3PfDAf52UeLlA9O5iA=;
-	b=HJ9IYRCQyxc4Le7pbKeKQiG/LUuLpjEVSm4JIzJyeYIwp2S/w4fQBft8cb2y5GiG8wCq
-	 jiYSH4BABtP1cg3NZa6NCGGtluTEDqfGc/wK+5tsZuKGqXVbPXznXMqk+1Dd79spoYlsc
-	 B9ZHMuHxANB2lb6nCbPOOoXeNihNLtuehBi2J6L0CkoRvMpSfNJ5yFPE54MQKG8Z0pARJ
-	 ClDLISNA97rzMe7mNeefeyrL6iwp4RSzl4SOHxaOnX9Bf+p74eE3S64joaQN9eEW/nqLp
-	 Q1BNPGqvtLQdGz7vfccTPXK8OvvFMlyYLCbN54wgef1M9Q+zGBUF+MePQU7lcjGy45w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530496;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:X-Clacks-Overhead:Date:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=K/TgUbi+iW4kLaqffmwOz4hRfrV+sRwpiYI6kCdJL+U=;
+	b=4KkCuiBuQ9ohgx5xi8TSL4PwetxZHzWoBA9hPbix38+cMOUGkOBnzSZ0r5IOvdp/X9OQ
+	 eh8bZS+qNxJBNwg/SinGPx51E3e0HlSFeAd/hqzbMllxdnyyHY53JeKpI0uhy5e8c89Oo
+	 gswbYgBfvkIXdg/QEWR+6eqZaG7ap06bcPmEC5jGeh9SCHGFn7op6ZgDjXNaL63JMztkc
+	 yp6+uZl1l3H9wOK33CjqYSGR+7+YYxf7HBAlllVeMSKouTvI4HUvmv+Kmmiotc1mTLZ5j
+	 gS9I6XFKhGc7TpiZfQLUzuM1qAarxJ44QxIbE2+gDTCLRGZR4vW/0x0aj+urNP7I2PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FNIx3293;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgPNG+tQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE954606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:52:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12758606A31D;
+	Thu, 17 Dec 2026 18:01:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FNIx3293
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90CF11F000D9;
-	Thu, 17 Dec 2026 17:52:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgPNG+tQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A8141F000D9;
+	Thu, 17 Dec 2026 18:01:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797529964;
-	bh=TB6eEHs4UHC9IcVogHNYqoe+w3PfDAf52UeLlA9O5iA=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=FNIx3293wX6d+JWz1UY+hmCyHnWUjG2Z9ZJ7WZBVtqWgGT4HXM6zD1/YPC5K7T/uO
-	 rD7R9yxZ+3/CkCfHE9F/gCfmB+b5pC2LbGv+iiWmhnWLGNNPgxTVOHkvaUfwC1TCxR
-	 ZOghPph2KRRPEOBBvTCV/UgUjUKEUlwSAM7z8Z+TwNsE/mqD+o0v5TY2eEqdloFOgN
-	 SjC59PRQ5aiOrn9KEmtnULtuvzm5uVn+YUR5PbgLtZO/kxtIepbqYbrMCpZHU0YtbO
-	 VQDk4osQdwUQlze1CZXJ+f+/nJtA7oGUJFMxfJOLMESpdbpfQJFGgJBehgV836xnV1
-	 ol8LZcPw2TlYw==
-Message-ID: <sashiko-outbox-275827@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v1 26/36] bpf: Cancel the program on a fault in
- a typed arena object
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <834bd009a69d28ed69a49fbc0de8064242d08079.1797527075.git.memxor@gmail.com>
-References: <cover.1797527075.git.memxor@gmail.com>
- <834bd009a69d28ed69a49fbc0de8064242d08079.1797527075.git.memxor@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797530495;
+	bh=K/TgUbi+iW4kLaqffmwOz4hRfrV+sRwpiYI6kCdJL+U=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=DgPNG+tQRYuRV4hZmuF3URmWGdgpClXo2VdzH3amXtCnA/OEMAsrp6c5KB+oVxb/J
+	 8W0WBhJmxMnG5MNfZAxIxt+4BbrLeaeeUR+1F+vOFbygWbQgMLsQhWhKFaYG5BnF6Q
+	 FcIBK5soPcCXpngn0Ltk5aqVD13piOVYE2USIwXqMNxeBKc/jsiog8G/v/+sPlvNLt
+	 SjOeQ7a5Zh68hAH/NiW8XpjkHjasZ0Ro8VLItbGb0boS6Ef0owB3O9rWb1yE1jyzFw
+	 xAyFnuPIyLwzIpfBIwA+1O3nq3+WMnp28fggsIMuYkGahpVgnxv68+q/OVvBajWmq9
+	 1w3RqV3/BtSzA==
+Received: by alrua-x1.borgediget.toke.dk (Postfix, from userid 1000)
+	id 14F04C16925; Thu, 17 Dec 2026 19:00:50 +0100 (CET)
+From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>
+To: Nikolay Aleksandrov <razor@blackwall.org>, bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard
+ Brouer <hawk@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kumar
+ Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko <mykolal@meta.com>,
+ Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, Nikolay
+ Aleksandrov <razor@blackwall.org>
+Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
+In-Reply-To: <20261217134102.1002987-1-razor@blackwall.org>
+References: <20261217134102.1002987-1-razor@blackwall.org>
+X-Clacks-Overhead: GNU Terry Pratchett
+Date: Thu, 17 Dec 2026 19:00:50 +0100
+Message-ID: <87h5gb948d.fsf@toke.dk>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,69 +66,82 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:52:44 +0000
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: bpf_prog_has_arena_insns() emits dead arena base setup
-  for typed arenas
---
+Nikolay Aleksandrov <razor@blackwall.org> writes:
 
-commit 415a14f4322112745f7adcab3c37eb0cb3d0ddf7
-Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+> Hi,
+> This series lets several BPF programs share the XDP hook of a network
+> device.
 
-bpf: Cancel the program on a fault in a typed arena object
+Nice to see this - thank you for taking it up!
 
-This commit rewrites typed arena object accesses to use BPF_PROBE_MEM32
-and BPF_PROBE_ATOMIC with typed_access marked so faults cancel the
-program without adding the raw arena base, and updates helper/kfunc and
-inlined bpf_kptr_xchg() handling to match.
+I have some comments on the design, though:
 
-> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-> index 937f800992f3e..f75c4d85d855b 100644
-> --- a/kernel/bpf/fixups.c
-> +++ b/kernel/bpf/fixups.c
+> 1. Links only, one attach type, the mode in link_create.
+>    Links give each application ownership of its attachment and detach
+>    automatically when the owner goes away, as with tcx and netkit. A
+>    single BPF_XDP_INGRESS attach type is used because attach types are
+>    scarce (BPF tokens track them in a 64-bit mask), and XDP already
+>    names its modes with XDP_FLAGS_SKB_MODE and XDP_FLAGS_DRV_MODE.
 
-[ ... ]
+I think link-only attachment for multiprog with the automatic detach on
+close is fine, but we already have an XDP link type, so why do we need a
+new one for this? We could just introduce the before/after options for
+the existing link type, and default to attaching at the end of the chain
+if they are not specified? That also gets rid of the artificial split
+between these multi-attach progs and the "legacy" progs. See also below.
 
-> @@ -2054,6 +2075,15 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_e=
-nv *env)
->  		}
-> =20
->  		ptr_type =3D env->insn_aux_data[i].ptr_type;
-> +		/*
-> +		 * A typed arena object is accessed like the raw arena, so that
-> +		 * a fault cancels the program in the same way. Its pointer is
-> +		 * a kernel address, see bpf_insn_typed_access().
-> +		 */
-> +		if (type_is_typed_arena_obj(ptr_type)) {
-> +			env->insn_aux_data[i].typed_access =3D true;
-> +			ptr_type =3D PTR_TO_ARENA;
-> +		}
->  		switch ((int)ptr_type) {
->  		case PTR_TO_CTX:
->  			if (!ops->convert_ctx_access)
+> 2. bpf_mprog for ordering, revisions and queries.
+>    BPF_F_BEFORE/BPF_F_AFTER placement, expected_revision and
+>    BPF_PROG_QUERY behave exactly as for tcx and netkit, and libbpf and
+>    bpftool reuse their mprog support. Reusing bpf_mprog keeps the XDP
+>    specific part small: the wrapper, the legacy slot and XDP_NEXT
+>    (items 3-5).
+>
+> 3. A wrapper program installed through XDP_SETUP_PROG.
+>    Drivers see one ordinary XDP program, so no driver changes are
+>    needed, stacked devices such as bonds propagate it unchanged, and
+>    driver reference counting stays the same. The chain state is
+>    allocated together with the wrapper because a driver may hold the
+>    wrapper after the device is unregistered.
 
-[Severity: Medium]
-Does rewriting typed arena accesses to BPF_PROBE_MEM32 and
-BPF_PROBE_ATOMIC cause bpf_prog_has_arena_insns() to emit dead arena
-base setup for programs that only use typed arena objects?
+This bit is very neat! :)
 
-bpf_prog_has_arena_insns() checks for BPF_PROBE_MEM32, BPF_PROBE_MEM32SX,
-and BPF_PROBE_ATOMIC without checking bpf_insn_typed_access(), so
-prog->aux->uses_arena_insns becomes true even though typed accesses
-never read the raw arena base register.
+> 4. The legacy program keeps a dedicated slot and runs last.
+>    Netlink and BPF_XDP link users need no opt-in and keep their verdict
+>    semantics. A device with only a legacy program does not use the
+>    wrapper, so its fast path is untouched, unless its driver refused
+>    to reinstall the legacy program when the last link went away.
+>
+> 5. A new XDP_NEXT verdict.
+>    Every existing verdict, XDP_PASS included, is terminal, so passing a
+>    packet on needs its own verdict, mirroring TCX_NEXT. XDP_NEXT from
+>    the last link runs the legacy program, or means XDP_PASS without one,
+>    and bpf_redirect_map() accepts XDP_NEXT as its lookup failure action,
+>    so an AF_XDP program can leave packets without a socket to the next
+>    program.
 
-On x86-64 and arm64, every invocation of such a main program or
-non-direct-call subprogram will then save, load the 64-bit raw arena
-base into, and restore r12 or x28 in the prologue and epilogue for
-nothing.
+I don't like this. The established convention in libxdp is that XDP_PASS
+continues on to the next program (libxdp technically makes it
+configurable, but in practice what we've seen is the XDP_PASS==next
+program semantics). I can see the need for a program to be able to
+specify that it wants to short-circuit the multi-prog logic in some rare
+cases, but then let's make that the new code, and keep "XDP_PASS as
+chain" the default.
 
-Passing env to bpf_prog_has_arena_insns() (available at all its callers
-in bpf_prog_jit_compile() and jit_subprogs()) and skipping instructions
-where bpf_insn_typed_access() is true would avoid the dead prologue and
-epilogue code.
+This also helps with the incremental deployment issue: with the new
+attach and return codes, all users need to update before they can be
+part of the chain in arbitrary places.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797527075.gi=
-t.memxor@gmail.com?part=3D26
+As an example, say I install a DDOS protection application from a vendor
+that uses XDP, and then I want to run my own program *after* that. With
+the "legacy program always at the end" semantics of this series that is
+not possible unless the vendor updates and explicitly supports is. But
+if the existing program just becomes part of the chain, that is no
+longer an issue, and all existing programs can seamlessly take advantage
+of the mprog support. It also makes it quite straight-forward to make
+libxdp just wrap this functionality when it is available (which was
+always my plan :)).
+
+-Toke
