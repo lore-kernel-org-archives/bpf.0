@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527266;
-	b=EGtCSl/wt4ZCtzDq1kcCaKoTXGHWotTbnp7wPqpKT3s1su4IsLHtFvuOnhEs91o64YSI
-	 21pNBajbup2TWNig3yite5/QyIeiRwZUiCafaQtFg1O7JP9squyvHX1bE4e9ZySp3fjqO
-	 uK28JynfSLGRnVE8C2XXCD4IdIASwzEVZ/HE73FWzSZzV8sBnkmWN6935hIt1cvJlnMxZ
-	 hSgu09oUQXRA/kNy7wNVWfpmZROct/fUJjp841Y2EYhkcI0oLU9pmQ2HaqpDhXVmoZd+7
-	 okhI9lB0t83ojAPbvAaFhSIZ8x4ZpoxgxiT0jHKvRcB3TCKtuCOU76y9RY3YEiz3pdw==
+	t=1797528024;
+	b=GKgII7gNOwwER1/s/7LOwMF2zKmfYi2b75w6+3bGdKgpfL2kDkOYkcEwidAZVQdv7U8y
+	 ftDj6yoK59JQiGFJ3yuCuMlurjsIF9YmaxhQdBltnac7y5Xc7rMisgWewPm2yGpI2Gm/m
+	 KdSsH4UG1qgDhxNiCF+BqlHlL9lr+pkYRkmizXFmd903XjFoDpUKgBl7hAY8WrjhHzMaC
+	 8K8k+aocLNE/s/Hd1B6HA6dbp+n5HVM94i67qss5JXbOwPgUu97M4k4rXwblDyPKvbGwD
+	 nroAlvQ4OGZenUGbT2FJxjW9w7JXV8mkbCIQDYq9qP1Y7r93ciB1oTxU7f5SY6mwhHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527266;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=14GkfLYdw0fRoCDivwOeh2ZHSkUCKeU8cn+8zJj/VkU=;
-	b=YCl2JRhSqa4mRXqeUh1USWvmHR0h5pEvDze4WgEODMMMHwRAltkoai6fhhWDxN2ACjGA
-	 PpkO1cFY1/72KHwzQ7UzB7B7PdRoVgkZAmH7c6GQ+aJAszMqkStx9nnVFrcB43sg5dhmD
-	 VOngqrnAqSTfSv6raiveMIljwVxKZUokghvJfAhdEIEM+N837dZMXr6TJz/u1gDajNFu2
-	 OPUG1ztl7hweUWhCt/ooySV5gldrjJ1S/JY/E7StoxEBvzil96NCEweAhzPey0Ga5REME
-	 IanfMiD3+qOwS6cWdiWJ6HAXv+EeaYSI+8Rf7xO1EYDrqT2VfThaaF9k7ObuJpZoDuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528024;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Subject:From:To:
+	 Cc:Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=MKA/+fD4XrScixBQbaHruOPF+C781AunSFu1k9Fh0bM=;
+	b=g8NFxKYktP6BmvVRggfDdZh1opXUU5y4EBERgg+zsJVbssnYgzAWFw569Dui7VRJXJdC
+	 a0jpf7lvoyltJpm9PBMiG1evC/1fFTn+B+TCoOT+fiHZSOw+D+ZmxtTM9aJNy1TPS2FCw
+	 UDGFBdgJzqKVqPDB1DSNfrHlxbMxynqlijGXPQ7PitjQFjRwTVtcPNLqMMIVi3y7giN2C
+	 H9MdLCMBISH4Bk8jGWnMUhXgYRhpo+1lNDB6WALnjI137eAl9kAPgNflKQJ/5hiclCB8O
+	 dOOm0++nB12DN5QU7SZixW9bNV/n4kjYuPByaAiSVLdAn+XWpE0enkC+HBLqgNGXn1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KtQp+kLT;
-	arc=none smtp.remote-ip=74.125.230.199
-Received: from mail-qk2-f7.google.com (mail-qk2-f7.google.com [74.125.230.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.154
+Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2944606A6AA
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2944606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KtQp+kLT
-Received: by mail-qk2-f7.google.com with SMTP id d75a77b69052e-55e7363a7a3so5687441cf.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527265; x=1798132065; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=14GkfLYdw0fRoCDivwOeh2ZHSkUCKeU8cn+8zJj/VkU=;
-        b=KtQp+kLTDU6xeligtZw2qNKEK8H6PyIOvRWYBNIR3Un+KhhKQNghySY62IyA6ib8s6
-         DbSW1INW8bpvC2tsLSknO9jb2DiJsXDxZCkSlUnSl5GKd0BRYu5Ws1A8EuGzHSWkBY+q
-         iySP/i4dx40nkHwpnWODqfC04xQUoTnRdMqabozL9ExGtQxxcRlVMiziUXZZbM4DVB2G
-         cYEiddF7aMqf0trNzLEULE2FOth69pVRp1qfImDag1ypujNxzeTCk5XUfd+DuxYmVTZp
-         0Msbnh+Bcm7aeZI6LNyd8Ik4J1Xu0ufh4AhV3qZtzbjYw5rlq6swQTGk5OBIVJnyhvx+
-         n+Sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527265; x=1798132065;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=14GkfLYdw0fRoCDivwOeh2ZHSkUCKeU8cn+8zJj/VkU=;
-        b=l1PlL83phYb8Pv/F+/vlpQV/B5iVAinrKKmPR/Ce087zuLr38Tm2B4zYOrcJ4oqnVa
-         LePntG4bXxPbGtik/NrQlsl6HBJzU2OMlCq2AFCt0je6komRDDR39qZIPC8eRS9vcy5A
-         JVe5aGz7SiLAHNNK8uvmFVR4j4OYi3BeRjxOSV0VaFMttFJVxgIMew4rBjRn0VpBabc+
-         /lJ9bWdU0OX9YEUC6WCFHBtAavJC32EcnNUPJz0Po0uT7U+HIZfZEZMSmIhd6LrxJQOG
-         /qEwIHYDh8Ttr6yAXjq11IYa9bCtqJT9K0txPzgN2FzDlfFEBKSpsO8+XWJAFLfRJySs
-         YZmA==
-X-Gm-Message-State: AB4q+uEKPu0bZgHAmognI/4Xmsk2gn0YRt3Eipo4fP5UfT0VwfONj9FL
-	a+Yny03q6IUYvcMHeSnXqQUbHcSM8EOff73BM73MaXGpjCUbu/HEjyQzG7eceRDuj9k=
-X-Gm-Gg: AZFdTZd/NxQcswtZlKPK4U8Pk+a3EL2pG5NqXssEk/9FQ9eOwuccS1j8IQVRnjrhojy
-	mRzCCjxF4qubo79/aDYZmueXQ3KlHtt9PKuuqKIaM8qZ6R+klG2yU71cKnJD2d6mle0ANGpNnSj
-	n4Ew/c4e7s3/Ixh2Fpcy+oNvh8N4WGmyZCDCH3u4wCdFkrTCWR1MghzD3a2WUIi180DKDexDy3c
-	M8Pga/7PlDzj2F87Cs8IsVQ77PcosckSrkHHLBoP4bnz7Fhyw+FnQKHdbdqGHZKHOMAoVBXcupR
-	uGsctqUQ4heI7yRmfTgEo1wBG4IWBi9GOLigbgKguUbECEq3fZhsd+RNoPoXEfYGCGdRx35aDa9
-	o5f3vhX8GAbKU1eSceB8QP9EFCF70o5njSzw70mm6bCyKGf3YF14ZmAbw8Uwri9dTJN8Nx9yuot
-	rjyjElEi0pWcbYkUZw2Ap/cCGcTsDnG9IK4XE78Fjp/akEIpYYgGiausqZpy0ZkduRRQqFUf5jg
-	jAE/M/t7WLPKAm91qerYvX8Ea5cvTvePlvR7UZUrFvP/k4ILN7jpAx0gv/nPn3wd0VuohoVR8ac
-	R3P0AgyFVScXBpMUtcJyGPHVgHWsbUaZHN245yxKklnk3cNg0Bv4aPTwKrH6ivvAHt3TPI/35Js
-	43iekz+umhCIPdLTmKBmJWGSdMkj9bNnxA6Ri+wz4P93wnxkMnS5hAIFO
-X-Received: by 2002:a05:622a:44e:b0:560:2dfc:148b with SMTP id d75a77b69052e-56050a074f3mr44229931cf.46.1797527264648;
-        Thu, 17 Dec 2026 09:07:44 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:c::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09dffdsm49928501cf.14.2026.12.17.09.07.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:07:44 -0800 (PST)
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	kkd@meta.com,
-	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 36/36] selftests/bpf: Test async fields in typed arenas
-Date: Thu, 17 Dec 2026 18:06:38 +0100
-Message-ID: <7a922405a0576bc769aeafe932cbcf0cc50b6eeb.1797527076.git.memxor@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
-References: <cover.1797527075.git.memxor@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17669606A33E;
+	Thu, 17 Dec 2026 17:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17669606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.235])
+	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jqyF24VY3zsSHL;
+	Fri, 18 Dec 2026 01:19:02 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.157])
+	by mail.maildlp.com (Postfix) with ESMTP id 4937340577;
+	Fri, 18 Dec 2026 01:20:10 +0800 (CST)
+Received: from [10.204.63.22] (unknown [10.204.63.22])
+	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0Cmn96wGSRriWQZAA--.17898S2;
+	Thu, 17 Dec 2026 18:20:09 +0100 (CET)
+Message-ID: <05ce46dba9a85dff90fc56769cb0f5376a94db70.camel@huaweicloud.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+ viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+ mcgrof@kernel.org,  petr.pavlu@suse.com, da.gomez@kernel.org,
+ samitolvanen@google.com,  atomlin@atomlin.com, akpm@linux-foundation.org,
+ wufan@kernel.org,  paul@paul-moore.com, jmorris@namei.org,
+ serge@hallyn.com,  stephen.smalley.work@gmail.com, omosnacek@gmail.com,
+ mcoquelin.stm32@gmail.com,  alexandre.torgue@foss.st.com,
+ linux-fsdevel@vger.kernel.org,  linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org,  linux-api@vger.kernel.org,
+ linux-modules@vger.kernel.org,  linux-security-module@vger.kernel.org,
+ selinux@vger.kernel.org,  linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, zohar@linux.ibm.com,  dmitry.kasatkin@gmail.com,
+ eric.snowberg@oracle.com,  linux-integrity@vger.kernel.org,
+ pbrobinson@gmail.com, zbyszek@in.waw.pl,  hch@lst.de, mjg59@srcf.ucam.org,
+ pmatilai@redhat.com, jannh@google.com,  dhowells@redhat.com,
+ jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com, 
+ lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net, Roberto
+ Sassu <roberto.sassu@huawei.com>
+Date: Thu, 17 Dec 2026 18:19:42 +0100
+In-Reply-To: <20261212202451.GA8422@quark>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+	 <20261209030904.GC2380@sol>
+	 <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+	 <20261210214330.GA1983@quark>
+	 <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+	 <20261212202451.GA8422@quark>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1 
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,533 +82,338 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=17195; h=from:subject:message-id; bh=4/S8Z/eZ7+b61QONInUpM/0cuNSap6RlAy53VX8NU4I=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTLPSpiD1TOYN7uCp9xRuhOXPzGCOW7VJkOHcaR1W5eR/ P7g6SlkYxLgYZMUUWUr+72MyPlH5O9B2GTfMHFYmkCEMXJwCMJH7rgz/PTrK9mqlTuyP2770zFTHj7 +dQq1lWVfZC8f/a46aWaP4hOF/2Tm7Jd/qxL7ULdt5aD7nMt3ftxh07hT7/gyfdCqBfVYWAwA=
-X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:nRC2B0Cmn96wGSRriWQZAA--.17898S2
+X-Coremail-Antispam: 1UD129KBjvAXoW3tF43JF4ftF1UXr1Dur18AFb_yoW8Gw43to
+	Z3u3y7Xw1fKw17CF4jkas7GrWkZa9Ygrn7XrWjgr15WF1vqFW7Ca4DCa1kXFZxJF40grs7
+	A34rJ398Ja93tF93n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUY27kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
+	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
+	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF
+	7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26r4j6r4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
+	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
+	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07
+	j6a0PUUUUU=
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAQDWsjWOxnyQAAsN
 
-The verifier tests check that a helper that faults in an object without a
-page cancels the program when it returns, that an async field must not
-cross a page, that a workqueue takes the arena as its map, and that its
-callback gets the object and cannot write its special fields directly.
+On Sat, 2026-12-12 at 12:24 -0800, Eric Biggers wrote:
+> On Fri, Dec 11, 2026 at 12:10:42AM +0100, Roberto Sassu wrote:
+> > > Opening files from the kernel is almost never a good idea.
+> >=20
+> > Yet, we do a kernel read in the following cases:
+> >=20
+> > 	id(FIRMWARE, firmware)		\
+> > 	id(MODULE, kernel-module)		\
+> > 	id(KEXEC_IMAGE, kexec-image)		\
+> > 	id(KEXEC_INITRAMFS, kexec-initramfs)	\
+> > 	id(POLICY, security-policy)		\
+> > 	id(X509_CERTIFICATE, x509-certificate)	\
+> > 	id(MODULE_COMPRESSED, kernel-module-compressed) \
+> >=20
+> > FIRMWARE, POLICY and X509_CERTIFICATE are opened by the kernel itself.
+>=20
+> Those are loaded at well-defined points (driver init, boot, or an
+> explicit administrative request), and some are legacy use cases that
+> should have done something else.
 
-The run-time tests check:
- - timer, workqueue and task work callbacks get the arena, a NULL key and
-   the object
- - a timer that a helper set up in scratch memory never gets a callback:
-   the chunk keeps its scratch memory when a free covers it, so it is never
-   allocated, and a callback cannot be set through another object that maps
-   the same scratch page
- - a free cancels the timer of its object
- - a workqueue callback can free its own object and still read it
- - dropping the last user reference cancels the callbacks of all objects
+Kernel modules can be loaded at any time with request_module(),
+triggered by operations of arbitrary tasks (e.g. socket families,
+filesystem types, crypto algorithms).
 
-All but the first then wait for the arena to go away. A callback left
-behind would keep it: the callback keeps its program, and the program
-keeps the arena. The callbacks, the free worker and the teardown run
-asynchronously, so the tests poll for them. The scratch test frees the
-chunk with the scratch page together with an allocated one, whose
-allocation shows when the free is done.
+> This series opens files, iterates directories, loads kernel modules,
+> etc. inside arbitrary VFS/LSM hooks (file_post_open, bprm_check,
+> mmap_file) triggered by file operations by arbitrary tasks.
 
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
----
- .../selftests/bpf/prog_tests/typed_arena.c    | 182 ++++++++++++++++
- .../selftests/bpf/progs/typed_arena_async.c   | 200 ++++++++++++++++++
- .../bpf/progs/verifier_typed_arena.c          |  72 +++++++
- 3 files changed, 454 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/typed_arena_async.c
+I'm not opposed to limiting the use of the Client API to a specific set
+of hooks for BPF LSM. For in-kernel callers, we will review case by
+case. But as you probably saw in the three use cases in my repository,
+you need to call the Integrity Digest Cache at very specific points.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/typed_arena.c b/tools/testing/selftests/bpf/prog_tests/typed_arena.c
-index 32430c1dda57..fe90b2b9c584 100644
---- a/tools/testing/selftests/bpf/prog_tests/typed_arena.c
-+++ b/tools/testing/selftests/bpf/prog_tests/typed_arena.c
-@@ -6,6 +6,7 @@
- 
- #include "typed_arena.h"
- #include "typed_arena.skel.h"
-+#include "typed_arena_async.skel.h"
- 
- /*
-  * bpf_arena_type_cast() in bpf_experimental.h leaves -1 - N in imm, and the
-@@ -457,6 +458,177 @@ static void test_teardown_drops_kptrs(void)
- 	typed_arena__destroy(skel);
- }
- 
-+/* Wait for the map with @map_id to go away. Opening it would add a user reference. */
-+static void check_arena_released(__u32 map_id)
-+{
-+	__u32 id = 0;
-+	int err;
-+
-+	ASSERT_TRUE(poll_until((err = bpf_map_get_next_id(map_id - 1, &id)) == -ENOENT ||
-+			       (!err && id != map_id)), "arena_released");
-+}
-+
-+static __u32 map_id(struct bpf_map *map)
-+{
-+	struct bpf_map_info info = {};
-+	__u32 len = sizeof(info);
-+
-+	if (!ASSERT_OK(bpf_map_get_info_by_fd(bpf_map__fd(map), &info, &len), "map_info"))
-+		return 0;
-+	return info.id;
-+}
-+
-+/* Timer, workqueue and task work callbacks get the arena, a NULL key and the object. */
-+static void test_async_callbacks(void)
-+{
-+	struct typed_arena_async *skel;
-+
-+	skel = typed_arena_async__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+	skel->bss->timer_key = skel->bss->wq_key = skel->bss->tw_key = ~0ULL;
-+	if (!ASSERT_OK(run(skel->progs.init_callbacks), "init_callbacks") ||
-+	    !ASSERT_OK(run(skel->progs.start_callbacks), "start_callbacks"))
-+		goto out;
-+	poll_until(READ_ONCE(skel->bss->timer_fired) && READ_ONCE(skel->bss->wq_fired) &&
-+		   READ_ONCE(skel->bss->tw_fired));
-+	ASSERT_EQ(skel->bss->timer_fired, 1, "timer_fired");
-+	ASSERT_EQ(skel->bss->wq_fired, 1, "wq_fired");
-+	ASSERT_EQ(skel->bss->tw_fired, 1, "tw_fired");
-+	ASSERT_EQ(skel->bss->timer_key, 0, "timer_key");
-+	ASSERT_EQ(skel->bss->wq_key, 0, "wq_key");
-+	ASSERT_EQ(skel->bss->tw_key, 0, "tw_key");
-+out:
-+	typed_arena_async__destroy(skel);
-+}
-+
-+/*
-+ * A helper that faults at an unallocated object x sets up its timer in scratch
-+ * memory. The chunk of x keeps the scratch memory, even when a free covers it,
-+ * so x is never allocated, and the timer never gets a callback, not even
-+ * through an unallocated object y that maps the same scratch page. A callback
-+ * would keep its program, and the program the arena.
-+ */
-+static void test_async_scratch(void)
-+{
-+	long ps = getpagesize();
-+	void *x = (void *)ps, *z = (void *)(2 * ps), *y = (void *)(3 * ps);
-+	struct typed_arena_async *skel;
-+	__u32 id;
-+
-+	skel = typed_arena_async__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+	id = map_id(skel->maps.arena);
-+	skel->bss->addr = x;
-+	ASSERT_EQ(run(skel->progs.timer_init_at), -ECANCELED, "timer_in_scratch");
-+	ASSERT_EQ(run(skel->progs.alloc_at), 1, "x_not_allocated");
-+
-+	/* Free x together with z, whose allocation shows when the free is done. */
-+	skel->bss->addr = z;
-+	if (!ASSERT_OK(run(skel->progs.alloc_at), "alloc_z"))
-+		goto out;
-+	skel->bss->addr = x;
-+	skel->data->page_cnt = 2;
-+	ASSERT_OK(run(skel->progs.free_at), "free_x_and_z");
-+	skel->data->page_cnt = 1;
-+	skel->bss->addr = z;
-+	ASSERT_TRUE(poll_until(run(skel->progs.alloc_at) == 0), "z_freed");
-+	skel->bss->addr = x;
-+	ASSERT_EQ(run(skel->progs.alloc_at), 1, "x_still_not_allocated");
-+
-+	skel->bss->addr = y;
-+	ASSERT_EQ(run(skel->progs.set_callback_at), -ECANCELED, "scratch_at_y");
-+	ASSERT_EQ(run(skel->progs.set_callback_at), -ENOENT, "no_callback");
-+out:
-+	typed_arena_async__destroy(skel);
-+	check_arena_released(id);
-+}
-+
-+/*
-+ * A free cancels the timer of the object. Otherwise the timer would keep its
-+ * program, and the program the arena.
-+ */
-+static void test_async_free_cancels_timer(void)
-+{
-+	struct typed_arena_async *skel;
-+	long base;
-+	__u32 id;
-+	int fd;
-+
-+	skel = typed_arena_async__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+	id = map_id(skel->maps.arena);
-+	fd = bpf_map__fd(skel->maps.arena);
-+	base = map_memlock(fd);
-+	if (!ASSERT_OK(run(skel->progs.init_callbacks), "init_callbacks") ||
-+	    !ASSERT_OK(run(skel->progs.free_with_pending_timer), "free_with_pending_timer"))
-+		goto out;
-+	/* Wait for the free: from then on, only it can cancel the timer. */
-+	ASSERT_TRUE(poll_until(map_memlock(fd) == base), "freed");
-+out:
-+	typed_arena_async__destroy(skel);
-+	check_arena_released(id);
-+}
-+
-+/* A workqueue callback can free its own object and still read it. */
-+static void test_async_free_in_callback(void)
-+{
-+	struct typed_arena_async *skel;
-+	__u32 id;
-+
-+	skel = typed_arena_async__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+	id = map_id(skel->maps.arena);
-+	if (!ASSERT_OK(run(skel->progs.init_callbacks), "init_callbacks") ||
-+	    !ASSERT_OK(run(skel->progs.free_in_wq_callback), "free_in_wq_callback"))
-+		goto out;
-+	poll_until(READ_ONCE(skel->bss->wq_fired));
-+	ASSERT_EQ(skel->bss->wq_fired, 1, "read_after_free");
-+out:
-+	typed_arena_async__destroy(skel);
-+	check_arena_released(id);
-+}
-+
-+/*
-+ * A callback keeps its program, and the program keeps the arena. When the last
-+ * user reference to the arena goes away, the callbacks of all objects are
-+ * cancelled, as in other maps, so that the arena can go away.
-+ */
-+static void test_async_uref(void)
-+{
-+	LIBBPF_OPTS(bpf_test_run_opts, opts);
-+	struct typed_arena_async *skel;
-+	int prog_fd, map_fd, err;
-+	__u32 id;
-+
-+	skel = typed_arena_async__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+	id = map_id(skel->maps.arena);
-+	if (!ASSERT_OK(run(skel->progs.init_callbacks), "init_callbacks") ||
-+	    !ASSERT_OK(run(skel->progs.arm_timer), "arm_timer")) {
-+		typed_arena_async__destroy(skel);
-+		return;
-+	}
-+	/* A program keeps the arena, without a user reference. */
-+	prog_fd = dup(bpf_program__fd(skel->progs.timer_after_uref));
-+	typed_arena_async__destroy(skel);
-+	if (!ASSERT_OK_FD(prog_fd, "dup_prog"))
-+		return;
-+	map_fd = bpf_map_get_fd_by_id(id);
-+	if (ASSERT_OK_FD(map_fd, "new_uref")) {
-+		err = bpf_prog_test_run_opts(prog_fd, &opts);
-+		if (ASSERT_OK(err, "timer_after_uref"))
-+			ASSERT_OK((int)opts.retval, "timer_after_uref_ret");
-+		close(map_fd);
-+	}
-+	close(prog_fd);
-+	check_arena_released(id);
-+}
-+
- void serial_test_typed_arena(void)
- {
- 	if (!typed_arena_setup())
-@@ -477,4 +649,14 @@ void serial_test_typed_arena(void)
- 		test_typed_arena_per_btf();
- 	if (test__start_subtest("teardown_drops_kptrs"))
- 		test_teardown_drops_kptrs();
-+	if (test__start_subtest("async_callbacks"))
-+		test_async_callbacks();
-+	if (test__start_subtest("async_scratch"))
-+		test_async_scratch();
-+	if (test__start_subtest("async_free_cancels_timer"))
-+		test_async_free_cancels_timer();
-+	if (test__start_subtest("async_free_in_callback"))
-+		test_async_free_in_callback();
-+	if (test__start_subtest("async_uref"))
-+		test_async_uref();
- }
-diff --git a/tools/testing/selftests/bpf/progs/typed_arena_async.c b/tools/testing/selftests/bpf/progs/typed_arena_async.c
-new file mode 100644
-index 000000000000..41b631b752ad
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/typed_arena_async.c
-@@ -0,0 +1,200 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
-+#include <vmlinux.h>
-+#include <errno.h>
-+#include <bpf/bpf_helpers.h>
-+#include "bpf_experimental.h"
-+#include "bpf_arena_common.h"
-+
-+#define CLOCK_MONOTONIC 1
-+#define ONE_HOUR_NS (3600ULL * 1000000000)
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARENA);
-+	__uint(map_flags, BPF_F_MMAPABLE);
-+	__uint(max_entries, 2);
-+#ifdef __TARGET_ARCH_arm64
-+	__ulong(map_extra, 1ULL << 32);
-+#else
-+	__ulong(map_extra, 1ULL << 44);
-+#endif
-+} arena SEC(".maps");
-+
-+struct async_obj {
-+	__u64 cookie;
-+	struct bpf_timer timer;
-+	struct bpf_wq wq;
-+	struct bpf_task_work tw;
-+};
-+
-+#define SLOT_SIZE 64
-+_Static_assert(sizeof(struct async_obj) > SLOT_SIZE / 2 && sizeof(struct async_obj) <= SLOT_SIZE,
-+	       "struct async_obj takes 64-byte slots");
-+
-+#define TYPE_ID bpf_core_type_id_local(struct async_obj)
-+
-+/* The object that init_callbacks() sets up */
-+void *obj_addr;
-+/* Each callback sets its counter to 1, or to -1 if it got the wrong arguments. */
-+int timer_fired, wq_fired, tw_fired;
-+/* The key that each callback got */
-+__u64 timer_key, wq_key, tw_key;
-+
-+static bool valid_args(void *map, struct async_obj *obj)
-+{
-+	return map == &arena && obj == obj_addr && obj->cookie == 42;
-+}
-+
-+static int timer_cb(void *map, int *key, struct async_obj *obj)
-+{
-+	timer_key = (__u64)key;
-+	timer_fired = valid_args(map, obj) ? 1 : -1;
-+	return 0;
-+}
-+
-+static int wq_cb(void *map, int *key, void *obj)
-+{
-+	wq_key = (__u64)key;
-+	wq_fired = valid_args(map, obj) ? 1 : -1;
-+	return 0;
-+}
-+
-+static int tw_cb(struct bpf_map *map, void *key, void *obj)
-+{
-+	tw_key = (__u64)key;
-+	tw_fired = valid_args(map, obj) ? 1 : -1;
-+	return 0;
-+}
-+
-+/*
-+ * Allocate the first chunk and set up the timer and the workqueue of its
-+ * second object. A callback that gets the start of the chunk instead fails
-+ * valid_args().
-+ */
-+SEC("typed_arena")
-+int init_callbacks(void *ctx)
-+{
-+	struct async_obj *first, *obj;
-+
-+	first = bpf_arena_type_cast(0, struct async_obj);
-+	first = bpf_typed_arena_alloc_pages(&arena, TYPE_ID, first, 1, NUMA_NO_NODE);
-+	if (!first)
-+		return 1;
-+	obj = bpf_arena_type_cast((void *)first + SLOT_SIZE, struct async_obj);
-+	obj_addr = obj;
-+	obj->cookie = 42;
-+	if (bpf_timer_init(&obj->timer, &arena, CLOCK_MONOTONIC) ||
-+	    bpf_timer_set_callback(&obj->timer, timer_cb))
-+		return 2;
-+	if (bpf_wq_init(&obj->wq, &arena, 0) || bpf_wq_set_callback(&obj->wq, wq_cb, 0))
-+		return 3;
-+	return 0;
-+}
-+
-+SEC("typed_arena")
-+int start_callbacks(void *ctx)
-+{
-+	struct async_obj *obj = bpf_arena_type_cast(obj_addr, struct async_obj);
-+	struct task_struct *task = bpf_get_current_task_btf();
-+
-+	if (bpf_timer_start(&obj->timer, 0, 0))
-+		return 1;
-+	if (bpf_wq_start(&obj->wq, 0))
-+		return 2;
-+	return bpf_task_work_schedule_signal(task, &obj->tw, &arena, tw_cb);
-+}
-+
-+/* An object of the scratch test, set by user space. Any value names an object. */
-+void *addr;
-+__u32 page_cnt = 1;
-+
-+SEC("typed_arena")
-+int timer_init_at(void *ctx)
-+{
-+	struct async_obj *obj = bpf_arena_type_cast(addr, struct async_obj);
-+
-+	return bpf_timer_init(&obj->timer, &arena, CLOCK_MONOTONIC);
-+}
-+
-+SEC("typed_arena")
-+int set_callback_at(void *ctx)
-+{
-+	struct async_obj *obj = bpf_arena_type_cast(addr, struct async_obj);
-+
-+	return bpf_timer_set_callback(&obj->timer, timer_cb);
-+}
-+
-+/* Allocate the chunk of addr. Return 0 if that worked, 1 if not. */
-+SEC("typed_arena")
-+int alloc_at(void *ctx)
-+{
-+	struct async_obj *obj = bpf_arena_type_cast(addr, struct async_obj);
-+
-+	return !bpf_typed_arena_alloc_pages(&arena, TYPE_ID, obj, page_cnt, NUMA_NO_NODE);
-+}
-+
-+SEC("typed_arena")
-+int free_at(void *ctx)
-+{
-+	bpf_typed_arena_free_pages(&arena, bpf_arena_type_cast(addr, struct async_obj), page_cnt);
-+	return 0;
-+}
-+
-+SEC("typed_arena")
-+int free_with_pending_timer(void *ctx)
-+{
-+	struct async_obj *obj = bpf_arena_type_cast(obj_addr, struct async_obj);
-+
-+	if (bpf_timer_start(&obj->timer, ONE_HOUR_NS, 0))
-+		return 1;
-+	bpf_typed_arena_free_pages(&arena, obj, 1);
-+	return 0;
-+}
-+
-+static int free_cb(void *map, int *key, void *value)
-+{
-+	struct async_obj *obj = value;
-+
-+	bpf_typed_arena_free_pages(&arena, obj, 1);
-+	wq_fired = obj->cookie == 42 ? 1 : -1;
-+	return 0;
-+}
-+
-+SEC("typed_arena")
-+int free_in_wq_callback(void *ctx)
-+{
-+	struct async_obj *obj = bpf_arena_type_cast(obj_addr, struct async_obj);
-+
-+	if (bpf_wq_set_callback(&obj->wq, free_cb, 0))
-+		return 1;
-+	return bpf_wq_start(&obj->wq, 0);
-+}
-+
-+SEC("typed_arena")
-+int arm_timer(void *ctx)
-+{
-+	struct async_obj *obj = bpf_arena_type_cast(obj_addr, struct async_obj);
-+
-+	return bpf_timer_start(&obj->timer, ONE_HOUR_NS, 0);
-+}
-+
-+/*
-+ * Run after the last user reference went away and a new one was taken: the
-+ * timer of the object is gone, and the first object of the chunk can have one.
-+ */
-+SEC("typed_arena")
-+int timer_after_uref(void *ctx)
-+{
-+	struct async_obj *first = bpf_arena_type_cast(0, struct async_obj);
-+	struct async_obj *obj = bpf_arena_type_cast(obj_addr, struct async_obj);
-+
-+	if (bpf_timer_start(&obj->timer, ONE_HOUR_NS, 0) != -EINVAL)
-+		return 1;
-+	if (bpf_timer_init(&first->timer, &arena, CLOCK_MONOTONIC))
-+		return 2;
-+	if (bpf_timer_set_callback(&first->timer, timer_cb))
-+		return 3;
-+	return bpf_timer_start(&first->timer, ONE_HOUR_NS, 0);
-+}
-+
-+char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/verifier_typed_arena.c b/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
-index 045a1fd0a71e..908a57a3f792 100644
---- a/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
-@@ -778,4 +778,76 @@ int pages_alloc_one_type_per_call(void *ctx)
- 	return 0;
- }
- 
-+/* 24 bytes, in 32-byte slots */
-+struct timer_obj {
-+	struct bpf_timer timer;
-+	__u64 value;
-+};
-+
-+SEC("typed_arena")
-+__description("a helper that faults in an object without a page works on scratch memory, and the program is cancelled when it returns")
-+__success __retval(-ECANCELED)
-+__stderr("ERROR: Arena {{READ|WRITE}} access to struct timer_obj at unmapped offset 0x{{[0-9a-f]+}}. The program is unwound")
-+int helper_without_page(void *ctx)
-+{
-+	struct timer_obj *obj = bpf_arena_type_cast(addr, struct timer_obj);
-+
-+	/* CLOCK_MONOTONIC */
-+	return bpf_timer_init(&obj->timer, &arena, 1);
-+}
-+
-+struct split_timer {
-+	char pad[__PAGE_SIZE - 8];
-+	struct bpf_timer timer;
-+};
-+
-+SEC("typed_arena")
-+__description("a timer must not cross a page boundary")
-+__failure __msg("bpf_timer in struct split_timer crosses a page boundary")
-+int cast_rejects_split_timer(void *ctx)
-+{
-+	struct split_timer *obj = bpf_arena_type_cast(addr, struct split_timer);
-+
-+	return obj->pad[0];
-+}
-+
-+struct wq_obj {
-+	struct bpf_wq wq;
-+};
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} not_an_arena SEC(".maps");
-+
-+SEC("typed_arena")
-+__description("a workqueue in a typed arena object takes the arena as its map")
-+__failure __msg("doesn't match map pointer")
-+int wq_wrong_map(void *ctx)
-+{
-+	struct wq_obj *obj = bpf_arena_type_cast(addr, struct wq_obj);
-+
-+	return bpf_wq_init(&obj->wq, &not_an_arena, 0);
-+}
-+
-+static int wq_write_field(void *map, int *key, void *value)
-+{
-+	struct wq_obj *obj = value;
-+
-+	*(__u64 *)&obj->wq = 0;
-+	return 0;
-+}
-+
-+SEC("typed_arena")
-+__description("a workqueue callback gets the object and cannot write its special fields directly")
-+__failure __msg("direct access to bpf_wq is disallowed")
-+int wq_callback_writes_field(void *ctx)
-+{
-+	struct wq_obj *obj = bpf_arena_type_cast(addr, struct wq_obj);
-+
-+	return bpf_wq_set_callback(&obj->wq, wq_write_field, 0);
-+}
-+
- char _license[] SEC("license") = "GPL";
--- 
-2.53.1-Meta
+Opening files, or even more elaborate operations, are not unusual in
+the kernel. Think for example that overlayfs copies up data and
+metadata on modifications by using the mounter's credentials.
+
+> That naturally causes a lot of reentrancy and locking problems, along
+> with hacks to try to work around those problems.
+
+The problem is well-defined, and the solution of assigning to the inode
+an exclusive role (outside/inside the Integrity Digest Cache) for the
+time of the reentrancy should be robust enough:
+
+digest_cache_funcX(inode A)
+  set_outside(inode A)
+    inode B =3D any internal inode lookup()
+    set_inside(inode B)
+       ... reentrant code ...
+    unset_inside(inode B)
+  unset_outside(inode A)
+
+where set_X fails if the inode already has a role.
+
+Sashiko warnings should disappear by applying this to parser loading.
+
+I asked Claude to develop a model of the Integrity Digest Cache,
+including the fix to use the roles also for parser loading. The model
+includes the blocking points relevant for re-entrancy: the module core
+idempotent wait (keyed on the inode), the IMA iint mutex held during
+the digest cache query, and the wait on INIT_IN_PROGRESS. It enumerates
+every configuration within the following bounds, and explores all
+interleavings of each one:
+
+  inodes:   tlv.ko, rpm.ko (parser modules), A, B (files/digest lists)
+  listof:   for each inode, not covered by a digest cache, or
+            verified by the digest list A or B (self-reference
+            included)
+  formats:  A and B each in tlv or rpm format
+  builtin:  any subset of {tlv, rpm} already registered when the tasks
+            start (built in, or module already loaded); the others are
+            loaded from tlv.ko/rpm.ko on demand
+  tasks:    every multiset of up to 4 actions among open(X) for every
+            inode X, modprobe(tlv.ko) and modprobe(rpm.ko)
+
+With the roles, no deadlock was found in any of the 68,307
+configurations (about 139 million states, with symmetric configurations
+removed). Without the roles, the same search finds deadlocks in 5,737
+configurations already with up to 3 tasks, including the cases reported
+by Sashiko.
+
+I can share the code if you are interested. I still need to review both
+the model and the numbers.
+
+> > > > > If this feature is really needed it should work via a "push" mode=
+l
+> > > > > instead, where userspace explicitly loads this data ahead of time=
+ via a
+> > > > > UAPI for that purpose.  That's how everything else works.
+> > > >=20
+> > > > That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, =
+it is not
+> > > > the most efficient design, because it forces you to load all the di=
+gest
+> > > > lists in memory, since you don't know which ones will be used.
+> > > >=20
+> > > > The Integrity Digest Cache solves this problem by loading the diges=
+t lists
+> > > > on demand, and by making them evictable at any time together with t=
+he
+> > > > inodes.
+> > >=20
+> > > Mutable files on a live filesystem should not be treated as an in-ker=
+nel
+> > > security database.
+> >=20
+> > Sure, digest lists can be protected by fsverity, and this is actually h=
+ow
+> > IPE verifies them. For IMA, fsnotify takes care of invalidating the
+> > integrity evaluations done with the modified digest lists.
+>=20
+> I was not suggesting using fsverity for this.  It protects only the
+> file's contents, not what file exists at the path -- resulting in this
+> series using fsnotify marks, xattr generation counters, etc.
+>=20
+> And even if immutable, it's still a file on a live filesystem that the
+> kernel should not be pulling security policy from.
+
+I think it is not exceptional for LSMs to react to changes on a live
+system, for example when file metadata changes.
+
+kernel_read_file() already takes into account the fact that it can be
+called from a live filesystem, since it denies write access to the file
+for the duration of the read, or fails.
+
+fsnotify notifies the Integrity Digest Cache of file writes, so any
+change occurring afterwards causes the digest cache to be reset, which
+requires it to be created again. The same happens if the digest list or
+digest list directory are moved.
+
+> > > Your Documentation/filesystems/digest_cache/performance.rst cites
+> > > ~124000 files across 1883 packages on a Fedora VM.  A flat array of
+> > > SHA-256 digests would be under 4 MiB, which is not prohibitive.
+> >=20
+> > It is not the memory that worries me, even if we should always care, it=
+ is
+> > more the overhead at boot, while all digest lists are sequentially pars=
+ed. I
+> > already tried that route [1], and from my experience the system gets st=
+uck
+> > for a few seconds at boot before it moves forward.
+>=20
+> That isn't inherent to a push model.  That 2019 prototype processed
+> ~1900 separate lists, and it did a kmalloc(), lookup, and insert in a
+> hash table for each of ~124000 digests.  That hash table was
+> substantially undersized, and the chosen hash function considered only
+> the first byte of each digest, so there were at most 256 hash buckets,
+> degenerating into linked lists of length ~500.  When measuring, it also
+> did a TPM extend per list.  (practical_examples.rst likewise notes that
+> measuring all the digest lists causes a noticeable boot delay.)
+
+Ok, I agree that the 2019 prototype could have been optimized better,
+but I think the PCR extend delay still dominates the overhead of the
+non-optimal implementation (an IMA measurement with a PCR extend is 10
+times slower than one without, excluding the HMAC protection) and the
+number of extends depends on the number of signed packages, which is
+what makes vendor signatures usable (see below).
+
+Yes, practical_examples.rst said that, but I spent a fair amount of
+time trying to explain in the performance tuning guide (in admin-guide)
+how the pull model combined with the prefetching mechanism basically
+makes the problem disappear.
+
+Without prefetching, the worst case is that you have to iterate on all
+the directory entries before finding the digest you need. Prefetching
+allows you to reorder the iteration on the directory entries based on
+how they are effectively accessed during boot (where there is the bulk
+of digest lists creation).
+
+That means that even in the case parallel boot changes the access
+sequence a bit, practically the penalty will be instantiating 1-2 more
+digest caches before you find the digests. That is not possible with
+the push model, you have to add everything.
+
+> As a flat array, loading and sorting 124000 SHA-256 digests would take
+> milliseconds, and lookups are just a binary search.
+
+Sorry, I don't find the concept of loading everything at the beginning
+sound anymore for a modular Linux distribution. You still need to
+handle the software that is installed after boot.
+
+My proposal includes an rpm plugin that automatically extracts the
+header and the signature and stores them in a digest list. The digest
+cache is created on demand when the new software is used. At the same
+time, the rpm plugin deletes the old digest list causing the old digest
+cache to be reset, and the evaluations done with that are invalidated.
+
+If you want to delete the old digests from the kernel with the push
+model, you have to send the digest list again to the kernel, look up
+the passed digests and delete them. DIGLIM v3 [1] did a bit better than
+IMA Digest Lists v4, by storing which digest list a digest belongs to,
+so that it can implement a proper rollback if adding digests fails in
+the middle. In the current design, the digest cache is simply thrown
+away if there are intermittent errors.
+
+In addition to that, BPF LSM programs can be more specialized than the
+system-wide LSMs, and might use the Integrity Digest Cache only for a
+specific task. With the current design, a digest cache is created when
+needed and can be evicted afterwards, while the verification results
+remain cached for the verified files. With the push model, the digests
+would have to be loaded and removed explicitly every time.
+
+> The per-list costs (signature verification, TPM extend) come from
+> splitting the digests across ~1900 separate lists rather than from using
+> a push model.
+
+Yes, and we should go a bit back to the problem of why it is the case.
+From my previous email, I would have liked a comment on whether it is
+more secure relying on the Linux distributions signing the packages and
+just verifying the authenticity of the information with their public
+key, or requiring users to maintain their own PKI, generating and
+signing a single digest list, and repeating the process when they
+install new software. Given your suggestion below, I assume you still
+prefer the first alternative (I commented on that).
+
+> On-demand loading doesn't save much memory either.  Per performance.rst,
+> each cached digest costs 64 bytes (vs. 32 in a flat array) plus a
+> 128-byte mark per accessed inode.
+
+I did a test in my personal workstation, which is closer to a real user
+experience, rather than relying on a clean minimal installation in a
+VM.
+
+Well, in order to have my KDE running, I measured 1715 files (just with
+the execution policy) out of 386526. So, effectively you need to load a
+much smaller portion (I don't have the number of the digest lists right
+now, I can send later).
+
+> > > As Christoph noted, adding in-tree hooks (let alone a custom in-kerne=
+l
+> > > module loader) to support an out-of-tree module is a non-starter.
+> > >=20
+> > > More fundamentally, package-manager formats like RPM headers do not
+> > > belong in the kernel at all, whether in-tree or out-of-tree.  If this
+> > > feature is added, the kernel should accept a single, simple, flat bin=
+ary
+> > > digest-list format whose parser is tiny and always built in.
+> > >=20
+> > > Converting distribution metadata into that format belongs in userspac=
+e /
+> > > build tooling, not in the kernel.
+> >=20
+> > That means that a system administrator is always involved in doing the
+> > conversion in user space, signing the converted digest list with their =
+own
+> > key and loading that key in the MOK keyring. Would you trust this proce=
+ss in
+> > the same way you trust software vendors signing their packages with the=
+ir
+> > HSM? Would RPM maintainers/Linux distribution vendors be willing to gen=
+erate
+> > a custom digest list for every package and inject it into the RPM?
+>=20
+> As your use_cases.rst notes, verifying the vendor's signature on an RPM
+> header requires in-kernel PGP key and signature support, which isn't
+> upstream.  So practical_examples.rst already does exactly what you
+> describe: it generates a TLV digest list locally and relies on a local
+> key.
+
+Yes, for the sake of a demo, those steps are enough. Definitely not for
+daily use.
+
+> Reusing vendor RPM signatures would require in-kernel PGP, plus either
+> an in-kernel RPM parser or in-tree hooks for an out-of-tree one.  The
+> latter two have already been rejected.
+
+Yes, I know. Again, I'm not sure why requiring changes to an entire
+Linux ecosystem is better than accepting 200 LOC for the parser and
+having an appraisal execution policy enforceable right away on any RPM-
+based distribution, once the PGP kernel support goes in, considering
+that the kernel already parses signatures, certificates, LSM policies,
+eBPF bytecode and so on.
+
+> Vendors who want to vouch for files can sign a simple digest list, or
+> ship per-file signatures, which Fedora/RHEL already do.
+
+I actually implemented injecting a digest list in the rpm, in the
+format that the kernel supports. It works in the following way: since
+the digest list is not in the rpm spec, I modified the rpm internals to
+generate a list of files for which a digest list must be generated,
+pass the list to an external rpm hook invoked when creating the rpm,
+generate the digest list and include it in the generated rpm, then
+modify the rpm header to inject the digest of the generated digest list
+as if it belongs to the package.
+
+For signing the digest list, you need to use the same method used for
+appending a signature to kernel modules (I only know how SUSE does it).
+In order to sign kernel modules, the build service takes the original
+rpm with unsigned files, generates a new rpm spec for repackaging
+including the instructions for the signing service to sign the kernel
+modules, and finally repackages the rpm with the signed files.
+
+All of that needs to be repeated for every package. If we consider
+Fedora/RHEL separately, which supports file signatures, re-signing the
+files in the package won't be necessary (the first part still applies).
+
+Regarding file signatures, you probably saw the performance evaluation,
+which shows up to ~70% improvement of the Integrity Digest Cache
+compared to the per file signatures. This is due to the fact that
+verifying a signature per package and doing hash table lookups is much
+more efficient than verifying the signature of individual files. The
+problem will become even worse when migrating to post-quantum
+algorithms, which have a much bigger signature size (e.g. 3,309 bytes
+for ML-DSA-65), as also mentioned by David Howells [2].
+
+Thanks
+
+Roberto
+
+[1]
+https://lore.kernel.org/linux-security-module/20210914163401.864635-1-rober=
+to.sassu@huawei.com/
+[2]
+https://lore.kernel.org/linux-security-module/501216.1749826470@warthog.pro=
+cyon.org.uk/
 
