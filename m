@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524027;
-	b=A1gz4QxXLJcBVS166L4IqXBuSmrGjEFodNSM/BLYuCpGZLbex3uPJxwxuQZq/wU7RVpD
-	 4Q0XzyFX6DiD50UBkUnSpc3imBlLHA+JNDjDmUIwfhHIZa4XyRbgRzBS0PdOFH1vjX60K
-	 WkejOsimmZbxwy4peDjgtRa3try4gbm3/cubUIW7X4E4FuUtar0Sp99LMhlD2mRVf3ycb
-	 Q/ndL/TLg2RiLDyYCRUvrv0zMRwMhNPhCjQ4huDsfbwwwj1iOyJBL4UiCsVamDA0ZC9UU
-	 6vmrNkeKitz6ukiO3AvUwK4uZtMSilkmopVCKJ3r0M+g3tqIr39FFoGuK7lsseavU0Q==
+	t=1797524029;
+	b=VKxVpbQUlNCZvHA9+bPerCE9d/SU5R8+DJveww1Gshg8LKrNh04lE0ve30UJPT+gJize
+	 5aHScYRnYg4da5eqe+rqU1ivZkseWLNd/lZonhkZs842K+uF6WbabsTrTbOT+0r2genlc
+	 1V4rib1T1HYR+95cCzooxQr7U2/4KQd74GlrZ1wKTp2FHfJM22JmlHUaBTj2BAz1/x2Kj
+	 /H/OJXkWZpSYV3+bPUQBCuxj80LV8dOB5UrPa/keomnoMc9V4RYbmYxTRE8zJebTdK6cP
+	 DX6+LnV7TFMiEfm9kL2ddNK/aZAm9iFPrJSxP//hXo4lKpt5dORN6V0kzQWx9t0Z4nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524029;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=T8/UgYhq8mo7Jmv4+n+o+83iJYk93wgKoKOlvlDl+J0=;
-	b=ofiGXiuYtQE4l2G/xETK6TvKBgw/TZpqlP62VZTxRud223P/0tpKYbvJpVYW432U79oc
-	 jzNwre0cHn0NLR4XaYPUBvyYqAXTdRAA4OJeT+IV/BV0Y/cI64nOhjuiKl+1lVhJ7cW7l
-	 Y+fdwBYaACgNHUTnG8QSUBfS/R5c4jLD/WxrDfnzTVObe/PLoF+AMX5V7nkMYPnw5phTB
-	 a198F9EsNPqxgaswhBXQsUW+Yyt+F5qGi2fD565E17ifet54EZWqRCiquQz81UNAbO76F
-	 en7CMWvbi7hhlaxDUAFKiaDIl7ZepUkriq7bOnT4oDtPhODJVqzXeZ0CJ2F9LvQannw==
+	bh=VPHa/UYmTbVgkVsk1i58Bcujdz4nQ+xywys4qBlk0w4=;
+	b=yPAkVL5HJtPxN7OjcahLOaR4i72/4uSHC5wVZ1E9C5rGQ8EmENHH1GA3N8D/yc7Lfqsn
+	 TJLt3D+yD57P/jh1WbERWwPGxReObwDvd1A5cagi1IKIEpyAKlq6UmaSYKJ4Uie/BhtmE
+	 cSENsF67z1qtBiYkxJwvspO+2WmUUZ9ZLOFWfurCuVwK+9i9B6gJ96YBH+WcRDjensQOb
+	 sEI85vtRztDPQYFtOjs8KvCNn4pmBt+jEx3+bfk+N+0ssTyIZk8MybF1CAGmmTzcQN7Ks
+	 pQNRBSjt18hxvZdPup/xIM1kiSX0ZTvaUyLh/bTtT2LcHgfvSjy9shbP8EIwHX6Ydog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHq6ncCX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="egS/Yd30";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 258A6606A6B3;
-	Thu, 17 Dec 2026 16:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED74606A32D;
+	Thu, 17 Dec 2026 16:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHq6ncCX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD24A1F008B3;
-	Thu, 17 Dec 2026 16:13:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egS/Yd30
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BF801F000DE;
+	Thu, 17 Dec 2026 16:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524026;
-	bh=T8/UgYhq8mo7Jmv4+n+o+83iJYk93wgKoKOlvlDl+J0=;
+	s=k20260515; t=1797524029;
+	bh=VPHa/UYmTbVgkVsk1i58Bcujdz4nQ+xywys4qBlk0w4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OHq6ncCX5GiDyoxa5HK893QgEWlqXt1HTOTvQiK6EHfWpJODh2+1UL8dONea4hunG
-	 KoguqRxsc5eSwHryaRtlTtUxyRuSJKu8uy1WF+hvCFuD1PojMuXsbaJ4OBZ3UB8HGJ
-	 X1bdT8qBFbn1pHBEfPsfpSgD/7b1RwMkTA5XdQUhtv2kKTpxIupJuQsYsxvoF2TrvP
-	 eha2U2XIF/V2LWl9VPPmrTD8YpM7v8VJudWqNOeTvSL1zDaB36FKCkn1RSJzgzegZZ
-	 nN/QGcCmay3QVdEAsXsouNosmg/BKYCG9/lqUw9fHq99uGPdm//TdUShViPibrj5od
-	 nso2+KyBC+ptw==
-Subject: Re: [PATCH net v3 1/5] skbuff: add skb_clear_encap()
+	b=egS/Yd30viIxfe86HHOYgZUlwsxtMrd8ehWoAQVIX7KIE4quQKCgPlMepIitnGag3
+	 6Pa4RTQEBySSrhjWt9rCZlVTmswpOvCFxFoyYTm5UU14vix0OWPEBch6eJVb8DEgxZ
+	 2zI+EEsAqSdXwZpTBpm6lWqhkTESFBoA61oZ3Yihjw+8yhtgMcgGHkoGTmfSC6Msy1
+	 h4qLEspI0HXmRttLiZ00BsJa7eTMyoS5g8/fjWaWvo6Uzi/Dh0I8dTimSqv7VJp2M6
+	 heXagtlgWVNr4rftJpC8FQ35hDys+MPJf8AKUA78R3SZ0xrd2/DMTcgfuRhaTl5b1l
+	 wnnol+kW6A+4g==
+Subject: Re: [PATCH net v3 2/5] geneve: restore inner protocol after GRO-hint
+ decapsulation
 From: netdev-bot+sashiko@kernel.org
 To: kyuwoncho18@gmail.com
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -54,10 +55,10 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  sdf@fomichev.me, david.lebrun@uclouvain.be, alex.aring@gmail.com,
  nhudson@akamai.com, mtottenh@akamai.com, aglasgal@akamai.com,
  m.xhonneux@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Thu, 17 Dec 2026 16:13:44 +0000
-Message-ID: <179752402445.3147.5668784005343265554@kernel.org>
-In-Reply-To: <ff5d1c5c2cde5e1296dbdf2afeb02c4bc127b284.1797260836.git.kyuwoncho18@gmail.com>
-References: <ff5d1c5c2cde5e1296dbdf2afeb02c4bc127b284.1797260836.git.kyuwoncho18@gmail.com>
+Date: Thu, 17 Dec 2026 16:13:46 +0000
+Message-ID: <179752402692.3147.14438645344993340274@kernel.org>
+In-Reply-To: <8dc29511d9b7d948a19834d200019ebd379fe5f5.1797260836.git.kyuwoncho18@gmail.com>
+References: <8dc29511d9b7d948a19834d200019ebd379fe5f5.1797260836.git.kyuwoncho18@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -77,136 +78,134 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] Concern: "skbuff: add skb_clear_encap()" converts only
-  skb_carve_reset_headers().
-- [Low] Concern: skb_clear_encap() (include/linux/skbuff.h:2988) zeroes
-  inner_protocol but leaves inner_network_header alone.
+- [Low] The commit message does not match what the code does at this
+  commit.
+- [Low] geneve: geneve_post_decap_hint() drops skb->inner_protocol_type
 
 --
 
-skbuff: add skb_clear_encap()
+geneve: restore inner protocol after GRO-hint decapsulation
 
-This adds skb_clear_encap(), which clears skb->encapsulation,
-encap_hdr_csum and inner_protocol, and resets inner_protocol_type. The
-inner header offsets are left as they are. skb_carve_reset_headers() is
-converted to use the new helper.
+This patch saves skb->inner_protocol in geneve_udp_encap_recv() before
+iptunnel_pull_header() is called. It then restores the value in
+geneve_post_decap_hint() before the skb is marked as encapsulated again
+for the nested UDP tunnel described by the GRO hint.
 
-> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-> index cf6a8e64b4031..c5c7e5e8cb717 100644
-> --- a/include/linux/skbuff.h
-> +++ b/include/linux/skbuff.h
-> @@ -2985,6 +2985,14 @@ static inline void skb_reset_inner_headers(struct sk_buff *skb)
->  	skb->inner_transport_header = skb->transport_header;
->  }
->  
-> +static inline void skb_clear_encap(struct sk_buff *skb)
-> +{
-> +	skb->encapsulation = 0;
-> +	skb->encap_hdr_csum = 0;
-> +	skb->inner_protocol = 0;
-> +	skb->inner_protocol_type = ENCAP_TYPE_ETHER;
-> +}
+Closes: https://lore.kernel.org/netdev/179680550482.3148.3977482052125443948@kernel.org/
+
+> Decapsulation now invalidates the inner protocol together with the outer
+> encapsulation state.  Save it before the Geneve header is pulled and
+> restore it before marking the remaining tunnel metadata valid.
 
 [Severity: Low]
+Is this sentence accurate for the tree this patch applies to?
 
-The commit message says "The cleared protocol and encapsulation fields
-keep them inactive". Is that accurate for
-skb_inner_network_header_was_set()? That check only looks at the
-offset:
+At this commit, iptunnel_pull_header()->__iptunnel_pull_header() calls
+pskb_may_pull_reason(), skb_pull_rcsum(), skb_clear_hash_if_not_l4(),
+__vlan_hwaccel_clear_tag(), skb_set_queue_mapping(), skb_scrub_packet()
+and iptunnel_pull_offloads(). None of them write skb->inner_protocol.
+iptunnel_pull_offloads() only clears the encapsulation bit:
 
-include/linux/skbuff.h:skb_inner_network_header_was_set() {
-	return skb->inner_network_header > 0;
+include/net/ip_tunnels.h:iptunnel_pull_offloads() {
+    ...
+	skb->encapsulation = 0;
+	return 0;
 }
 
-mpls_gso_segment() gates on that check and then uses inner_protocol
-directly:
+As a result, skb_set_inner_protocol(skb, nested_proto) in
+geneve_post_decap_hint() writes back the value the skb already holds. The
+change only takes effect once the following patch in the series, "ip_tunnel:
+clear encapsulation metadata on decapsulation", makes
+iptunnel_pull_offloads() call skb_clear_encap().
 
-net/mpls/mpls_gso.c:mpls_gso_segment() {
-	...
-	if (!skb_inner_network_header_was_set(skb))
-		goto out;
-	...
-	skb->protocol = skb->inner_protocol;
-	...
-}
+> Fixes: fd0dd796576e ("geneve: use GRO hint option in the RX path")
 
-If skb_clear_encap() runs and the offset is still set, MPLS GSO would
-take the inner path with protocol 0.
+The Fixes tag points at the GRO-hint RX commit. However, software GSO only
+drops GRO-hinted packets after the ip_tunnel patch starts clearing
+inner_protocol. Could the changelog mention that dependency? For example:
+"The following patch makes iptunnel_pull_offloads() clear inner_protocol
+via skb_clear_encap(); save it before ...".
 
-This doesn't seem to change behaviour in practice:
+Alternatively, could this change be squashed into the ip_tunnel patch? That
+would make the dependency explicit for reviewers and stable backporters.
+Without it, a backporter who picks the ip_tunnel patch alone would break
+GRO-hinted Geneve GSO.
 
-- skb_mpls_push() rebuilds the record when inner_protocol is 0, and
-  mpls_xmit() always sets both fields.
-- With protocol 0, skb_mac_gso_segment() returns -EINVAL. The skip path
-  returns the same result.
-- bpf_skb_adjust_room() rejects anything other than ETH_P_IP and
-  ETH_P_IPV6, so the later bpf_skb_net_shrink() change in the series
-  cannot clear a valid MPLS record.
+The ordering within the series is fine for bisection, since this patch
+lands before the ip_tunnel change. Not restoring encap_hdr_csum also looks
+harmless, because skb_udp_tunnel_segment() recomputes it from gso_type.
 
-Could the changelog wording be tightened? Or could a comment above
-skb_clear_encap() say that callers which destroy the referenced bytes
-must zero the inner offsets themselves?
+> diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
+> index 0ab729f055ea0..ee60449ffdbdd 100644
+> --- a/drivers/net/geneve.c
+> +++ b/drivers/net/geneve.c
 
-> +
->  static inline int skb_mac_header_was_set(const struct sk_buff *skb)
->  {
->  	return skb->mac_header != (typeof(skb->mac_header))~0U;
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 8ac7ad1378a12..aec663a3ff4d9 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
-> @@ -7050,8 +7050,7 @@ static void skb_carve_reset_headers(struct sk_buff *skb)
->  	skb->inner_mac_header = 0;
->  	skb->inner_network_header = 0;
->  	skb->inner_transport_header = 0;
-> -	skb->inner_protocol = 0;
-> -	skb->encapsulation = 0;
-> +	skb_clear_encap(skb);
+[ ... ]
+
+> @@ -628,6 +628,7 @@ static int geneve_post_decap_hint(const struct sock *sk, struct sk_buff *skb,
+>  	 * After stripping the outer encap, the packet still carries a
+>  	 * tunnel encapsulation: the nested one.
+>  	 */
+> +	skb_set_inner_protocol(skb, nested_proto);
+>  	skb->encapsulation = 1;
 
 [Severity: Low]
+Does this restore all of the inner protocol state, or only half of it?
 
-skb_carve_reset_headers() is the only caller converted here, and it
-already zeroed inner_protocol and encapsulation before this patch. On
-its own, this patch leaves the decap paths alone. Those paths clear
-only skb->encapsulation and leave a stale inner_protocol for
-skb_mpls_push() and mpls_gso_segment().
+skb->inner_protocol shares a union with skb->inner_ipproto, and
+skb->inner_protocol_type says which member is valid. The new code in
+geneve_udp_encap_recv() saves only the 16-bit inner_protocol.
+skb_set_inner_protocol() then always sets skb->inner_protocol_type to
+ENCAP_TYPE_ETHER.
 
-Later patches in the series convert those paths:
+The incoming GSO skb may carry ENCAP_TYPE_IPPROTO, for example from an
+ipip, sit or ip6_tnl device with FOU/GUE encapsulation that called
+skb_set_inner_ipproto(). In that case the IPPROTO_IPIP or IPPROTO_IPV6
+byte is reinterpreted as an EtherType from here on. Consumers that
+switch on inner_protocol_type then take the wrong branch. For example,
+xfrm_get_inner_ipproto() skips its ENCAP_TYPE_IPPROTO case. It then
+reads eth->h_proto from skb_inner_mac_header(), which points at an IP
+header here, so xo->inner_ipproto is wrong. Offload drivers that check
+inner_protocol_type would also misclassify the packet.
 
-- iptunnel_pull_offloads() in "ip_tunnel: clear encapsulation metadata
-  on decapsulation".
-- ipv6_srh_rcv() and ipv6_rpl_srh_rcv() in "ipv6: clear encapsulation
-  metadata after SRH decapsulation".
-- bpf_skb_clear_encap(), bpf_skb_net_shrink() and bpf_lwt_seg6_action()
-  in "bpf: clear encapsulation metadata after decapsulation".
+As far as I can tell, nothing in iptunnel_pull_header() clears
+inner_protocol_type at this commit. Before this patch the type would
+have survived decapsulation, so the forced ENCAP_TYPE_ETHER is new with
+this change.
 
-After the full series, xfrm_output_one() is the only site that still
-clears just the bit:
+Getting such an skb into geneve_post_decap_hint() takes a narrow,
+CAP_NET_ADMIN-only setup:
 
-net/xfrm/xfrm_output.c:xfrm_output_one() {
-	...
-			/* Inner headers are invalid now. */
-			skb->encapsulation = 0;
-	...
-}
+  - a collect_md Geneve TX device doing GSO partial, where
+    geneve_build_skb() keeps the existing inner protocol because
+    udp_tunnel_set_inner_protocol() sees double_encap;
+  - Geneve options containing a GRO hint, supplied through tunnel
+    metadata by BPF, OVS or nftables and copied by
+    geneve_build_header();
+  - a veth pair delivering the unsegmented GSO skb to a Geneve device
+    with IFLA_GENEVE_GRO_HINT enabled.
 
-That looks intentional. It is an output-side step that removes no
-headers. xfrm4_tunnel_encap_add() records inner headers only when
-!skb->inner_protocol, and xfrm_output() falls back to software GSO when
-inner_protocol is set in tunnel mode.
+Wire GRO, virtio_net_hdr_tnl_to_skb() and the hints generated by
+geneve_build_gro_hint_opt() all use ENCAP_TYPE_ETHER, so the common
+paths are fine.
 
-Could the changelog say that xfrm_output_one() is left alone on
-purpose?
+Should geneve_udp_encap_recv() save inner_protocol_type as well? The
+restore could then use skb_set_inner_ipproto() when the saved type was
+ENCAP_TYPE_IPPROTO. Or would you rather reject GRO-hinted skbs whose
+inner protocol type is not ENCAP_TYPE_ETHER?
 
-This isn't a bug, but the static bpf_skb_clear_encap() in
-net/core/filter.c has almost the same name as the new helper and does
-something different. It returns early when encapsulation is clear and
-it adjusts the transport header. Would renaming one of them avoid
-confusion?
+[ ... ]
 
+> @@ -701,6 +702,7 @@ static int geneve_udp_encap_recv(struct sock *sk, struct sk_buff *skb)
+>  	}
 >  
->  	if (skb->ip_summed == CHECKSUM_PARTIAL)
->  		skb->ip_summed = CHECKSUM_NONE;
+>  	opts_len = geneveh->opt_len * 4;
+> +	nested_proto = skb->inner_protocol;
+>  	if (iptunnel_pull_header(skb, GENEVE_BASE_HLEN + opts_len, inner_proto,
+>  				 !net_eq(geneve->net, dev_net(geneve->dev)))) {
+>  		dev_dstats_rx_dropped(geneve->dev);
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797260836.git.kyuwoncho18%40gmail.com
