@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520988;
-	b=c9c/xLB/5nbwlZ0SRSabNkaRhxJtXqHWd8pAlMIQXOXQrPLaH1ENlE6VVvl4dLJTOG7U
-	 +hVr2WhkMagPQZ3f78PmHjF7MyFvNBzy4d5EV/5zi0q1MpM9J8e2l+/d4LRwfhhFBSpXm
-	 ziuUXyO7gtdOSrSKqy2niVLURKA/xvHJea4oyzm6cgY1FzQ5+s1/ZKjltEzKGNSk7/bre
-	 CVfbqNb6/OCs60GOPW2sgT3RxbSFSlOJBuSZ4DbiZxfd8pK652a/qb6ujIPwqxqKlr7R3
-	 JBcB9mRAlmSJqYpNDpscDvKjYdzeTaVDXB8JvXI4EsjcgsXIsuCVLoVg80dPRUTDJkg==
+	t=1797521032;
+	b=IRsUUw0cgLxn8c3NiB3NZdpQs7yZlB0V/xfrw8xHeXP/sYj7p8CXDY70NXAOMCT0ETFU
+	 8SE3NpvYXehM18N3IWHwFz9KBXpE9RhMx0cbeLHkuv7vZljilSKW/eBOTfBE9wXDYHfGS
+	 svYDVR1NSHwfJ60yYkjy+oScmkUXibfizQP2e/ewmOAEAiaGNnl9c0z8b55+FadqDZIfT
+	 x+YUE9uZKR1kj0FjFzWxcRpRoDm8oB79W0RL6HAUwqZCMAmWLgvv7nLDKiBL1bABCBXAr
+	 TRRcGJfCUIL7jKcM+Oh4Kz4chW8hszDCbxmlXOstCVrdcAdW+2i3e4hjBQFgfZOmkyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521032;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jB6jNox3MXFImt8foQZLpngwJFw48bRP3kuSviTRzzc=;
-	b=nyb/RIRoZE5WU2+MUMWlgTU4KNj2PH/MnfZAoXT0ra+1fSW2Rgxu9TSWWY69uTzRSpfp
-	 QDPjWf/+3FdtCnKKxTgXD7RxGaGx4Sw8MpIwxarIqd2pedQWECCHpPq2Y8vtGw18PjnqP
-	 JqPrIWsIK60bM9mm5dDGQsMEwRP7+MWxHoBSnvSyhBxGIIjECF3PC8uUQ3+XlDV3CSM60
-	 tkv2j5I1JDPEBBg7No2Yy6SRO1cVWckE99toxWCzKTcWca4DYl34eczsIIzuio/XmM4/6
-	 RP/LhDPye90YRHeJnDudd74N+1sM/jijaf+9sE/cgAlc/HF+TlLdinfNhCh3N5FMfeQ==
+	bh=eazMuhiM2vpS4olnZ5OlAfWlIPb3M0Ehf8RZwjLkV/0=;
+	b=NGWHEK5xcB+N7BArppLT9OCnmwy8mSUhPND8CAlsST9I4V4yNWE9a0VQst5ID4/4cjA1
+	 vJZRIfbeZAYIdr6XaKCW54eAaziK+U1oOvIg67nPoFFUghMoWIXVZe6+9b8cNesVqGJQv
+	 O1FXSDzNjZBNO6/ZtJCTst7hZm98exz11IsjVKbYmbWJYOo3ZMBEmPsd8C3piyn5uD0HM
+	 quzl7uMxWqRlQRIFjCvoWnetbXvFWrseGG5s2kMAAEznt9HmZ6NYsIWuhxhbcSAdDqRHH
+	 k279+YSAT0Fa1KT5Fd0T5jbh+zPtdq2kVrMRkjzP9gaBw4nGcXeowEYD4fbPB3+oMcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9OFyuMy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0VG3uLc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188FF606A32D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 15:23:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD52606A337
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 15:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9OFyuMy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BED9F1F000DA;
-	Thu, 17 Dec 2026 15:23:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0VG3uLc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838331F008B5;
+	Thu, 17 Dec 2026 15:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520987;
-	bh=jB6jNox3MXFImt8foQZLpngwJFw48bRP3kuSviTRzzc=;
+	s=k20260515; t=1797521032;
+	bh=eazMuhiM2vpS4olnZ5OlAfWlIPb3M0Ehf8RZwjLkV/0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g9OFyuMyGJ7oOwpm5EGkYGm6UuRvL6t+DlyuxGfPOrGzG0QkcMTqQx3J7eX4KmEMz
-	 +0igvZVJVFvmKoHGgYkpfJ5VFx1lb+YZqXl+Y3aQhOHtOLMLeS/1wneE+c+vKAK8Ed
-	 BFGI5D7Qjq1hGpFYJe8iMaohFcapeCBm3s9PBFuaUjMkuaoj595bB1xr2q4f87zEgV
-	 DiEXKr1rESmoPeIhC9Ow33pyVJWCq2jjFIBxAM2XVizJdCOGCs+d49OWTHNkwg23xw
-	 CkhcJYyHScr5ZvIH+HrFacgx3DdmRng2IkPBsNsJZdFee/WFEP6iH+4+NcxxCjNZZ0
-	 +8vTD1KruxBzg==
-Message-ID: <sashiko-outbox-275560@kernel.org>
+	b=D0VG3uLc62n1LI4UcRU2Tu8LsHxku1NRSoWEykuucA1EGB+87EWD1IDDTcR4JALEH
+	 iCg3NW15vS+E2ZQEh2RPXwHQY6QUvGjR07ViMorfcoZRYxUIRjPE7OhR8X/NHOsB4Z
+	 5A1E2nFmfrX059auFs4fUOEN9YkZX7KnBiJhir8fKV8Fd/tXD48vYBWzRq7XTNt+MG
+	 9WQswLXYauw5ighS++4blHRmIPkSYOCGNi+sXmrSZFYY4aLo/bv1+IMdv1MY9gIS/b
+	 uyBCCS/FC7XapzfViwpYHQ2Jt3A7RlUmq+CHlqGyum9righiH1yQA1JV5Tx9cnujO4
+	 fz8/UiBjKv7kQ==
+Message-ID: <sashiko-outbox-275562@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 5/8] samples/bpf: drop the tracex4 sample
+Subject: Re: [PATCH bpf-next 1/8] samples/bpf: remove already dropped tests
+ from gitignore
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QWxleGlzIExvdGhvcsOpIChlQlBGIEZvdW5kYXRpb24p?= <alexis.lothore@bootlin.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261217-drop_kprobe_samples-v1-5-561ac9b1a3b9@bootlin.com>
+In-Reply-To: <20261217-drop_kprobe_samples-v1-1-561ac9b1a3b9@bootlin.com>
 References: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
- <20261217-drop_kprobe_samples-v1-5-561ac9b1a3b9@bootlin.com>
+ <20261217-drop_kprobe_samples-v1-1-561ac9b1a3b9@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,35 +61,58 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 15:23:07 +0000
+Date: Thu, 17 Dec 2026 15:23:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] samples/bpf: commit message misstates tracex4 hashmap key as
-  caller IP
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] samples/bpf: incomplete cleanup of stale entries in .gitignore
+- [Low] samples/bpf: commit message omits tracex7 removal from
+  .gitignore
 --
 
-commit da3253e4ed9ea6e5640b06a4ba235b8708a78665
+commit fd319b4f1563a068d1a8b8067fd5ce1ea52d7232
 Author: Alexis Lothor=C3=A9 (eBPF Foundation) <alexis.lothore@bootlin.com>
 
-samples/bpf: drop the tracex4 sample
+samples/bpf: remove already dropped tests from gitignore
 
-This commit removes the tracex4 BPF sample along with its Makefile and
-.gitignore entries.
+This commit removes the tracex2 and tracex7 entries from
+samples/bpf/.gitignore after those samples were previously deleted.
 
-> The tracex4 sample hooks bpf programs on allocation/free functions and
-> collect statistics in a hashmap keyed by the calling function IP.
+> Remove tracex2 from the .gitignore file as it is not part of the samples
+> anymore.
 
 [Severity: Low]
-Is this description of my_map accurate?
+This paragraph mentions removing only tracex2, whereas the diff removes both
+tracex2 and tracex7.
 
-In samples/bpf/tracex4.bpf.c, bpf_prog2() keys my_map by the allocated
-object pointer and stores the timestamp and caller IP in struct pair as
-the value, while bpf_prog1() deletes entries by the freed pointer.
+> diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
+> index 298124e90c041..b5b2ba63bea65 100644
+> --- a/samples/bpf/.gitignore
+> +++ b/samples/bpf/.gitignore
+> @@ -28,11 +28,9 @@ test_map_in_map
+>  test_probe_write_user
+>  trace_output
+>  tracex1
+> -tracex2
+>  tracex3
+>  tracex4
+>  tracex5
+> -tracex7
 
-In tracex4_user.c, print_old_objects() prints live objects older than one
-second rather than aggregating per-IP statistics.
+[Severity: Low]
+Should test_probe_write_user and testfile.img also be removed here?
+
+Commit 118740b87015 ("samples/bpf: remove obsolete tracing related tests")
+removed test_probe_write_user and test_override_return.sh alongside tracex7,
+and testfile.img was added by commit 14846dda634e ("samples, bpf: Add trace=
+x7
+test file to .gitignore") specifically for those tests.
+
+Six other stale cgroup sample entries also remain in samples/bpf/.gitignore
+after their sources were removed: test_cgrp2_array_pin, test_cgrp2_attach,
+test_cgrp2_attach2, test_cgrp2_sock, test_cgrp2_sock2, and
+test_current_task_under_cgroup.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-drop_kprob=
-e_samples-v1-0-561ac9b1a3b9@bootlin.com?part=3D5
+e_samples-v1-0-561ac9b1a3b9@bootlin.com?part=3D1
