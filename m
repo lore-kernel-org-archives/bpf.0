@@ -1,58 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471450;
-	b=r2PDdE12lCFp4hOz7A+D1R+COv74GaVazLJkt3lgBrcCAgCr9x9z2cgS1TVmmhr13/2g
-	 z1YD+QEGmCKRA4eSSyfg/mjrHQw6R5tA65fV8tUnlls1rjTfRgy4ybaiQzIT2Q4NnNGUw
-	 VJwc4ip7oqWNsn3q5zoUfZpdMwQ6IsMFU2tmWq3xTHqd0pFAuyNItujeF7BOPcCOtgveO
-	 1UPX3/k0wEYllf177Sjlzwvnjgu9eajGd9VT5VGzr2321EIlyxqvn1ysgSfR7dINlGhbs
-	 uNDDlswwZFItq3mgYBosV4S3evPXOvcCkqyhioWjZ9+YMQ1dBJzhEf4LmFsL+Q5T3Rw==
+	t=1797472573;
+	b=kv+rVqZWr54dSerHMrKioWsqJdIWuAIhCK8zXcuvvobx1ndpq/2pvTkGmxfX6m9i3nuP
+	 1KrKW8zvvaNveK6lodYUIqrrSk0qbOKmYcdw4U347pygj88bpLx06RreqLZHi4a4JQ7K9
+	 DeMMPKgIlz6eOk1z09InJ2VIrclbhUL8hoFGOEE/vcLF9r3mX0T0ZXXOCNY8s4XQDRoNj
+	 i3/NJO2UF8YVLFcpi0Gvz4lwI7NhvZEye+K24RI60BGDpyAhunMucpXp+LSANfuWGdZ6X
+	 txo/blNJc27EH41V16/+cJHR19IIUBxxqL+JtNV7iPSrnq+DkjFGgAh+bweykfG2CcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471450;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=qdkRjyoNszaeUPWyyhV908zaokGwYPZJ/Phvq03UFGM=;
-	b=kUPbhAMxLLRUFqCzscYDUZSU3kxBbGKSprC23tMIWmvPe4Zv11trkSZZnaB3YlAAYJAs
-	 X0A8CfcztZLEJwfw8tKL4GheD48rMLQToIJYVMIbR5pLpAg3o2eWbRlCMHu1PATUvBbtL
-	 9a4fNgkOJnXnOeL/b7xYApdaFSFHHkAiWoKbCSSnNTj/hb2Egt5wH6h1CEPJE30ReBePu
-	 s/4sMcDcg8/5RaDy9s9W0KLCallLPI7ka3vWmUtOYQVMsHJsh+Plp0qRh3MQJFwtemtbr
-	 SD2u0yfTvdESpNq7L6FXX7Qwi7+JkKGrSPT5y/5UyTMRbjorxoyhlZk39gOdvOTadPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472573;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ak5A85J8mmqjvXHChlVpIqSx8vwd/MASL8OFEcewiJQ=;
+	b=Iy2o3GZIPZZ6nYhUd/ULPkLSKo+E9ehNuLxVF7EJg68j/CU3TbqbjYyYDvA0GDQgk5jK
+	 TTo3mMKeQixojqJHGlsNqu0Uy2w2ohSKOnfhjPp4oKT4nXoBrNxu/ZM6bzxyuJKlhnCCU
+	 CvvLXiL5OTaAYp0Ph1Tku1AwSl2fg+VyGxwNG8s3QwaQH3VucLIdFuKYUhRqENk/U67DE
+	 4/OPi7oP8/MQkcbrKq8e32WL5pB0FYKBsZSE5Lq26iPadjAgkc2n91BCN8sDY85Fobs4I
+	 ozhxxtAFWHjNBtVP7Z3uVeh5qI7ZODpRBxVb+BuuC/kOY0SGAxRlCvuZfgtL4zxf5wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="Gkw/v3Qq";
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AXVG/6YA";
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377B7606A31D;
-	Thu, 17 Dec 2026 01:37:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 377B7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CCC606A322
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 01:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3CCC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Gkw/v3Qq
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=qdkRjyoNszaeUPWyyhV908zaokGwYPZJ/Phvq03UFGM=;
-	b=Gkw/v3QqVFN+7FS5k88IzZEwpyUW/zGNOANIcEfY3/vU+/vQlK9DGeBDLc2+j77UjZXw5vTr0
-	epvjM5g3odDqrWSTjO4RqyiC8BV78GyaqshZw6JXWjrwHvQHnBw7LMGHjcxLJQfQlWYy/mV1o1l
-	Zw3LzVyvSFUYTdOIOXLt2GE=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jqYJN6lBlzcb15;
-	Thu, 17 Dec 2026 09:35:32 +0800 (CST)
-Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id 66F734058C;
-	Thu, 17 Dec 2026 09:37:18 +0800 (CST)
-Received: from [10.67.110.140] (10.67.110.140) by
- whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 17 Dec 2026 09:37:16 +0800
-Message-ID: <06b11bd7-68ac-4bf0-a76c-fa87706e12d3@huawei.com>
-Date: Thu, 17 Dec 2026 09:37:15 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AXVG/6YA
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso2543341fa.3
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 17:56:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797472571; x=1798077371; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ak5A85J8mmqjvXHChlVpIqSx8vwd/MASL8OFEcewiJQ=;
+        b=AXVG/6YAYr/lsE4+4yVuBNiT3iJtcvDWaN/fJhO822rrCmKSbnyfSzeUOW+eOiF2k4
+         /Uc//3Uey4wL+tf0nZSyMaL4QEDuHBBINuniGJEzWysVrDZu4UQIhw7eZgtai7O6YkX9
+         Lk3NpXrLzf60PSpjyZhETwYbGVWJayrq2Y1UCYEA4IOnpJmhVVCP6007aJNhMgv2BdjE
+         ysO0ED1wF/nuxKFTTR2JNBJwlblLMJMg0PSzAeI3Z+3lvM3TNd7snYMiolb9Jy3bDbZ1
+         NDIB5/jyFuxNJ07aCwjvxxkDoywZnhoXcJ48CHN+CYmO0yeI+b8B5YkwXf+sHQ7gYHlU
+         dA0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797472571; x=1798077371;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ak5A85J8mmqjvXHChlVpIqSx8vwd/MASL8OFEcewiJQ=;
+        b=t/g7RlGxVFoXkYcHPIE6VZTyz+t585kcE1yCOCAqIlA/4Nm+AYamapPCrHCnVj4zKz
+         wQBDwwX4vCHTT/Ken240Y+GYTd+5PfcTUeWicSQR2OcPYs6svaDbmSLx+MYEVVBY9QzT
+         sjvKfM27r69P4nhCY0v3bseObbLOZZhhdUArZ+Hwtu7uNnZbmzRQ2N5aBW6wPYX4ysRA
+         SLtEkgFjhLpNMhITdEtqXGPT0PQf59pZC+i6WdO3Gg8tc7CnFmriS+BE/p7B0go+GkZH
+         hr0YWZ0CCfwfrPt7EoyjIhBxi9zvf9HqtjHVw/hp99+OTJuCtEv+3hsj6OVI5sU5Be/G
+         svfg==
+X-Forwarded-Encrypted: i=1; AL+hErFRp5/OLCoPKlyuE35YSILigwrHLtxEMOM/OyqTUoP7eBq79JfenL/QunGNKNnbT9tpEOk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHe4omPM9AblAv11SyZPn0MPMxFOzXC9rPaPGR375tO8crEmx+f
+	Q6fCtp5TL8ORHON0/nhNcvQE19LFp/MTk1vd1v40AWUXjKlFcHBa1e7v
+X-Gm-Gg: AZFdTZdx59TnEEZ+d0dhQvQ3fkmrf817RxxwwoumXIwGr3sEYiujBerBKqxzOIq/C0u
+	yw+nikW3Di+WEgOXnIRPBuRTIdJp5kDzLv0XndYZqKJMl+jclIC5AF9MZWfXj+2tpockZUy2TgN
+	DtOkwdfdkXxGIm/My9VO1W51pihs1SbWuHl2JOr/s0sAIRIkUDWBOlek8nJFGHBPmKWRGe5oxBq
+	DIXjtYRNciPUHSL5r/dZw+tfvR4gaDJdaQAW/a7hK39KpwfGMiyjPL6W4F2nu4oVJg26yZeRK07
+	H2hwV78TVSIDKH4HPd2CY4/m/k98sVWkQ6LNtET942+ZTpTCoPXxc1IIyHYnowJWTnF7qOCEME/
+	bi10ZZfiHcUiInFjuRNolvugPPX33c50CQgSlhJCRdce1N6ExaAbEyRU+dUU2YjXK25Le3rLdb1
+	miZXOOl6+6LKh0eysk7Um7nQyvISyQMaDJoT7CIa0c6q/6NKExbeCtcEhxJKoHvbAYo+dCbqG3m
+	la2sKTDB7GGFFlsUKUwhw0ziN/sBxY8Ot+LkUuIfQ9z6iJa8mpzrpGHSxHeM2jji/DTjeUZS4pE
+	ufVGzM37IVNB+bQHmbTFzWZpQoSgrRWzS9KmrNsluEiQFj4ijggmBaDvzIqHA5cP46ip/YcIf4j
+	OwLW6m5LRjZ/fgO7nfd28gQ==
+X-Received: by 2002:ac2:5695:0:b0:5c3:96ed:8117 with SMTP id 2adb3069b0e04-5c55ac7bb55mr117515e87.15.1797472570797;
+        Wed, 16 Dec 2026 17:56:10 -0800 (PST)
+Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040d1f4sm1468166e87.55.2026.12.16.17.56.06
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 17:56:09 -0800 (PST)
+From: Odin Bjerke <od.bjerke@gmail.com>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: Odin Bjerke <od.bjerke@gmail.com>,
+	bpf@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiri Olsa <jolsa@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	KP Singh <kpsingh@kernel.org>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Shuah Khan <shuah@kernel.org>,
+	KaFai Wan <kafai.wan@linux.dev>
+Subject: [PATCH bpf-next v2 0/4] bpf: Remove uprobe_multi breakpoints from forked children
+Date: Thu, 17 Dec 2026 02:55:40 +0100
+Message-ID: <20261217015555.30191-1-od.bjerke@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,52 +117,58 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 5/8] lockdown: drop an unused include and move
- lockdown_reasons
-To: Paul Moore <paul@paul-moore.com>, <nicolas.bouchinet@oss.cyber.gouv.fr>
-CC: <xiujianfeng@huawei.com>, <jmorris@namei.org>, <serge@hallyn.com>,
-	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <maguicai@kylinos.cn>,
-	<linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<lujialin4@huawei.com>
-References: <20261207114433.2340643-1-caixinchen1@huawei.com>
- <20261207114433.2340643-6-caixinchen1@huawei.com>
- <CAHC9VhRF-8_nNWYGNobgMsXKXTDMwB63gugN25PTDNCgJWvr8A@mail.gmail.com>
-Content-Language: en-US
-From: Cai Xinchen <caixinchen1@huawei.com>
-In-Reply-To: <CAHC9VhRF-8_nNWYGNobgMsXKXTDMwB63gugN25PTDNCgJWvr8A@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemk100010.china.huawei.com (7.152.184.41)
 
-Hi, Paul
+A uprobe_multi link with a pid installs its breakpoints in the target
+only, but children forked from the target inherit them. The program
+never runs in those children, yet each hit still traps. Lazy removal is a
+good fit, and the cost to the common case is negligible.
 
-Can this patch also be brought to lsm/dev? If there is no patch 4, the
-lockdown_reasons in lsm_audit.c will not be removed, and thus it will 
-still need
-to be declared in security.h.
+Patch 1 fixes the pid filter, which rejects the target once its thread
+group leader has exited. Oleg suggested the fix in [1]. Patch 2 tests
+it. Neither depends on patches 3-4.
 
-On 12/10/2026 4:20 AM, Paul Moore wrote:
-> On Mon, Dec 7, 2026 at 6:13 AM Cai Xinchen <caixinchen1@huawei.com> wrote:
->> linux/export.h is not needed since the file has no EXPORT_SYMBOL() usage.
->>
->> lockdown_reasons[] is only used by the lockdown LSM after the audit data
->> was removed from lsm_audit.  Move it into security/lockdown/lockdown.c,
->> make it static, and drop the now stale extern declaration.  The existing
->> enum comment in include/linux/security.h already pointed at
->> security/lockdown/lockdown.c and becomes accurate now that the array has
->> moved there.
->>
->> No functional change.
->>
->> Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
->> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
->> ---
->>   include/linux/security.h     |  2 --
->>   security/lockdown/lockdown.c | 40 +++++++++++++++++++++++++++++++++++-
->>   security/security.c          | 40 ------------------------------------
->>   3 files changed, 39 insertions(+), 43 deletions(-)
-> Acked-by: Paul Moore <paul@paul-moore.com>
->
+Patch 3 has the child remove the breakpoint at its first hit, as Jiri
+suggested in [2]. It needs patch 1: a vfork() child shares the target's
+mm, and would otherwise remove the target's breakpoint once the leader
+has exited. Patch 4 tests patch 3, including a vfork() child.
+
+A forked child calling the probed function 100000 times, on an arm64
+VM:
+
+  bpf-next      53142 us
+  this series     138 us
+
+The target's own calls take as long as before. Each removal walks the
+child's vmas: about 2 us per probe with a few vmas, and 100 us with
+20000, where a trap costs about 0.5 us.
+
+[1] https://lore.kernel.org/all/20240827104052.GD30765@redhat.com/
+[2] https://lore.kernel.org/all/ahNzlAfUnymDDGOR@krava/
+
+v1: https://lore.kernel.org/bpf/20261215215837.43356-1-od.bjerke@gmail.com/
+
+Changes in v2:
+- Split the tests into patches 2 and 4.
+- Patch 1: correct the Fixes tag.
+- Patch 3 (was 2): check same_thread_group() first, so that hits in the
+  target don't reach the filter (Sashiko).
+- Patch 4: also test a vfork() child.
+- Tests: probe a function of their own, as other tests attach
+  uprobe_multi_func_1() without a pid (Sashiko).
+
+Odin Bjerke (4):
+  bpf: Fix uprobe_multi pid filter once the thread group leader exits
+  selftests/bpf: Add uprobe_multi leader exit test
+  bpf: Remove inherited uprobe_multi breakpoints outside the target
+  selftests/bpf: Add uprobe_multi fork removal test
+
+ kernel/trace/bpf_trace.c                      |  32 +-
+ .../bpf/prog_tests/uprobe_multi_test.c        | 293 ++++++++++++++++++
+ 2 files changed, 324 insertions(+), 1 deletion(-)
+
+
+base-commit: c37bbddc046e38709f759f9f2fab4bf7c5c99be2
+-- 
+2.50.1 (Apple Git-155)
+
