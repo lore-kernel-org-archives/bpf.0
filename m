@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551029;
-	b=fDZGKjVzXF85PJfiC9v7d4220VLxeW+bmus+KRFM8h7MtWxIAeJ8gq/CHlrwwrTTvT8P
-	 BfNYaBuuhYL63aJYJIb8Ja5nvnGQobCzlwkf7bBa77ha7AIG8ede/dica3ldsTFn7ZZms
-	 y3GsQs0FN/ZPbzr3Qt3HUQZHUqA2/WGhdkCm+JoFeMjCwTvAHmbQ/CoUztKSdh5bP8HcB
-	 xLA1CXkdfCO381HzXocxnHnx0zz5BjKfwsEouF0F3o5lI4bMQ0DEqowEt3DSvl9pOdshG
-	 P7uCIxlzboFX7XFxnr8q9d9hMvrQjwwbA/zpGy32rn5wbk7I+TlRVdaC0K0L77MG1OQ==
+	t=1797551117;
+	b=HL8ZsrmDFg5lz9An7jFCT/po/MN3mljptwWp7ogDy6gjchLylmSc5v4OT4pAlEwrhjH1
+	 1L/jgJeVd8Ca4c87WcKOpff0FiUkVZLIXocAILK1YA8EFzgIiex/tV1upYQYNM3zLGX/0
+	 HrA+989Q8e/yb1f7Qcm4KfzrhbQqwVHzKzkqxzq9kYglDdWEbY6UR1rl6bDu6naOtI39r
+	 TZxrlIxDLu0CZ3UMglmgzJpgDD1q9bxRgwaz+k+YHOBCuI14EM/a83BI0MnNGS/Zpz6TS
+	 wv9oMSsDmz2gMopgC/4OWPV3u/JedcKaOsyS1zc/puKQENn7vXARAswW36yb5aCY5zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551117;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Tym80FtvX4ANHnR/9BGpVyiyAmd/aVhW0B4zkzYbxXQ=;
-	b=CONfG93wWqcdKT8uEGWtbpm3ZrTLaFtsiSU2FGCmM7Ib8e88ikmE5hHK4/ighx9j+OqX
-	 LIb8++Ovwpiqfo2kobXbPKEHHjoJTS0ZbFtfOa9GduVuhoozd8KXP5c3OBxVQGaoZnBA+
-	 uqmmcA8eOLtm5KtceHN9v+2S42urqIX5bDE/Y2mwR/SdSOse9Wv2NcFWDJ4Vyc9bb16F1
-	 fW6SvQ2/f+fVsH/6wj74d2pz//IYACblPwh8JMr4X2uq1iRBVwY4tugafPTf5kFU0UQTJ
-	 UwQAHb2mrf4phY3uReHUqxanqHroo//ZCpQz8Y0NJi9CeOnw2xBOmP2+JwSv137sP5A==
+	bh=vKwidsp4PRZY10AS9gfhJt3x6BScqSB3SVrGQwEIgXA=;
+	b=WlnYhMBwbDi2oZVOejo+qitPBumCgXViKMbFARrx828C8bnzNhHyPhD+Ca7I6Zzr/c3E
+	 VzAjB9gDV2RlMrwQD/u2Ax3omFiHXUbNitJ8RwNL3ovioTNRIw8PAZEI1CwQ0KiAZYOxl
+	 zduaIaTPQxbKFrCNtKHazVqY3PIaNIZ9sAG+6wu3axtMPEGADJT4ZQ8prxL/DxssWp66y
+	 +XX80kxTb4Or3db+gm3z7suFILEpgqa5cpqDUFH5L5g+oQvRfinspxv8DH6926q8/xoo6
+	 ELwtW4h+FVUN9OuxLW4m0U4g9Q2KcONdfT2FkrgPgxdiPLQHX+dcfAvvfwVnnf907CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFCUXw8t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiGX77r3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7CC0606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:43:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A344606A32C
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:45:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFCUXw8t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE6611F000DA;
-	Thu, 17 Dec 2026 23:43:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiGX77r3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877641F000D9;
+	Thu, 17 Dec 2026 23:45:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551029;
-	bh=Tym80FtvX4ANHnR/9BGpVyiyAmd/aVhW0B4zkzYbxXQ=;
+	s=k20260515; t=1797551117;
+	bh=vKwidsp4PRZY10AS9gfhJt3x6BScqSB3SVrGQwEIgXA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aFCUXw8tcImb2yzDtaqe2JeSrvwYBdOcxgOEg7RBlWFm2khM5Pke1XA4mrYftlEs/
-	 wHITugo5gJIUJi+01BHAXwAOiG/ukjRBqDQ3g2EGOIsqShDETh1o9x1cAhI6luVzKF
-	 D7lWvY0k4eJVlg70VlybLPIIZTovxaEHL+1cEwGKdAJZpyz1zCWuqfMBZaH9uYnrCg
-	 3r/DIFcirWJjbwfF625n32R8gz4P9FuNer+U/TNYxtktQEwNWkeSh4seFIvNnoGxJ9
-	 iZWSv2EJYOrpdAFWWXAdpiqJxjnz7GnCSzDFpz1NlIOo95Lplc3Yl9IT7ulINECqlk
-	 LY/YBdKtDQe6g==
-Message-ID: <sashiko-outbox-276403@kernel.org>
+	b=FiGX77r3ElqzWO5CpG2+bGlLdrRakKdaG8PbWA/O/fuwKxsc7NSuACCHp8MJlxQht
+	 jzcFEVkoMjk7Y8n057G66xdUgv391KDwtI/t5GNrkrrTq4OOMNHkN1iWtMcnQMcvWh
+	 rPF68zmYjQIXMR4B3XZWz3s0BqJA+2e/MDS+SK92thg9a7n42Kv6a9l1qOsiW7EHrM
+	 2+8fK1bcGkOD/ztd7JZwyhEvs8wjfNjCnsRW+EBnpG5ApeJsq14Ytjtetwv8Y1mj3t
+	 6+M2E6LXW7D4eDOY7XZWwRHM4aWwf5Eji6pTFWTqVKX9EuN40mQCKUkfP2PKElxuGb
+	 f2w3tS+TXjQEA==
+Message-ID: <sashiko-outbox-276405@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 08/36] selftests/bpf: Add verifier negative
- tests for BPF OOM ops
+Subject: Re: [PATCH bpf-next v6 16/36] mm, oom: clamp oc->totalpages in
+ constrained_alloc()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -62,9 +62,9 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <79a103dd95cdd12a44f1eb0ff16e9f4eab2c5606.1797549893.git.bgardon@google.com>
+In-Reply-To: <7d08587213f818bb20bb0a7929fb2e151bfacf71.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <79a103dd95cdd12a44f1eb0ff16e9f4eab2c5606.1797549893.git.bgardon@google.com>
+ <7d08587213f818bb20bb0a7929fb2e151bfacf71.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -76,55 +76,69 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:43:47 +0000
+Date: Thu, 17 Dec 2026 23:45:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: fold test_oom_neg() into existing
-  prog_tests/test_oom.c
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm, oom: constrained_alloc() clamp adds swap when memcg swap
+  is disabled
+- [Medium] mm, oom: constrained_alloc() ignores tighter ancestor
+  memory.max limits
 --
 
-commit ae64dcdbf4aa19e0bb3ebf84da8ae1aaab33b93b
+commit 1d8e1e0141ef314313158f7f70f73088a5a2beff
 Author: Ben Gardon <bgardon@google.com>
 
-selftests/bpf: Add verifier negative tests for BPF OOM ops
+mm, oom: clamp oc->totalpages in constrained_alloc()
 
-This commit adds verifier negative selftests checking that
-bpf_oom_kill_process() is rejected from syscall and dummy struct_ops
-programs, and that non-allowlisted and dual-mode sleepable kfuncs are
-rejected from bpf_oom_ops callbacks.
+This commit clamps oc->totalpages in constrained_alloc() to
+totalram_pages() + total_swap_pages for memcg OOMs so that unlimited
+memcgs do not overflow or distort oom_badness() calculations.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c b/tool=
-s/testing/selftests/bpf/prog_tests/test_oom_neg.c
-> new file mode 100644
-> index 0000000000000..51390d08d17d4
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
-> @@ -0,0 +1,14 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +#include <test_progs.h>
-> +#include "test_oom_fail_syscall.skel.h"
-> +#include "test_oom_fail_dummy_ops.skel.h"
-> +#include "test_oom_fail_ops_sleepable.skel.h"
-> +#include "test_oom_fail_ops_dual_mode.skel.h"
+> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+> index 438e440486be7..a3075412a78b0 100644
+> --- a/mm/oom_kill.c
+> +++ b/mm/oom_kill.c
+> @@ -256,7 +256,9 @@ static enum oom_constraint constrained_alloc(struct o=
+om_control *oc)
+>  	int nid;
+> =20
+>  	if (is_memcg_oom(oc)) {
+> -		oc->totalpages =3D mem_cgroup_get_max(oc->memcg) ?: 1;
+> +		unsigned long max =3D mem_cgroup_get_max(oc->memcg);
 > +
-> +void test_oom_neg(void)
-> +{
-> +	RUN_TESTS(test_oom_fail_syscall);
-> +	RUN_TESTS(test_oom_fail_dummy_ops);
-> +	RUN_TESTS(test_oom_fail_ops_sleepable);
-> +	RUN_TESTS(test_oom_fail_ops_dual_mode);
-> +}
+> +		oc->totalpages =3D min(max, totalram_pages() + total_swap_pages) ?: 1;
+>  		return CONSTRAINT_MEMCG;
+>  	}
 
-[Severity: Low]
-Could test_oom_neg() live in the existing prog_tests/test_oom.c instead of
-a separate standalone file?
+[Severity: Medium]
+Does clamping the combined value to totalram_pages() + total_swap_pages
+add unavailable swap to oc->totalpages when a memcg disables swap?
 
-tools/testing/selftests/bpf/Makefile discovers both test_*() and
-serial_test_*() entry points from the same file, so placing test_oom_neg()
-alongside serial_test_oom() keeps the BPF OOM test runners together while
-still allowing test_oom_neg to run in parallel under test_progs -j.
+mem_cgroup_get_max() already caps its swap addition to total_swap_pages
+and omits swap when memory.swap.max is 0, leaving memory.max unclamped.
+
+With unlimited memory.max and memory.swap.max set to 0, this clamp pulls
+total_swap_pages into oc->totalpages and inflates the oom_score_adj
+scaling in oom_badness().  Clamping memory.max to totalram_pages() in
+mem_cgroup_get_max() (after cgroup v1 memsw swap accounting) avoids this.
+
+[Severity: Medium]
+Can oc->totalpages still be inflated to host size when a proactive OOM
+targets an unlimited descendant cgroup under a smaller ancestor limit?
+
+Unlike reactive memcg OOMs that run on the ancestor whose limit was hit,
+a proactive BPF OOM can target a child whose memory.max is unlimited
+while an ancestor enforces a much smaller limit.
+
+mem_cgroup_get_max() only reads memcg->memory.max without walking
+parent_mem_cgroup(), so clamping solely to host RAM + swap scales
+oom_score_adj in oom_badness() by host memory and swamps task RSS inside
+the bounded subtree.
+
+Walking parent_mem_cgroup() in mem_cgroup_get_max() to take the minimum
+ancestor limit would keep oc->totalpages accurate for nested cgroups.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D8
+t.bgardon@google.com?part=3D16
