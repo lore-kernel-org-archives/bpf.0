@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503067;
-	b=KriMAvIrcPUK2UbX7axPjDtRftq676OAyUcZ2YTubvLA+JHUI6iBd0+tiy99o7z5COW+
-	 tSQujORbvuMu+T1WikRLFooZNdmdvV3hKMe82DX7GEBKhe0JqyI3h6sNFLZ4cZNq2zoNy
-	 VjFNnRxCtPh7Ny7EAgK6zH68Is7LpGnlCOrREJhi/UEQLh5J20w+d9b6iRCcMUCCyHHf0
-	 7ARoeFfKThQLyqDGIWsIVPvJzjwNwkQC1sfkaA9j5p0+svC9rr9Sin7cbz0ldlAQwmO+s
-	 UkNEWVeQcr3bwogO9c3C+Y8Znz7m7r/X8IOzCyXb496gujcANxLPhG0kOiaVZT/eWbA==
+	t=1797503679;
+	b=O+8H5zjv6q71pjIIshvYsE3uLJT8VUVj2ps7Zv6b98pyMMPG4uILMRkHrFdTzRzUkyoB
+	 oA1uOv3nZzOiC5lQIZ0ycZu5IhDyHnd4zaxHvtS4L+aJaNUmZ0sVsc21l833ioqdwVetj
+	 NbX1NA+uM6CZJRVOyk6ARdlqrpfNn0N8G1DrmdqANfq8OPklMWPbq0ClPPd5/XggbC01o
+	 4+IeuRIdPf0TI4rX/j5eT7UnijmG3cVn0I5tmRl+6OpXRJwCzzipDXsq9L2EBpSjTYZ7l
+	 ClBeAz2BVQBf0VIVtG66qr0A+1ajT7bBj0/ECLPwmUOCunZ1cqCF3yo89AjfhaVna4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503067;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=e4Asr4Wt7i7ZM53L+hatWNTKyqH6IAKMia6fcrcA8W0=;
-	b=3ZydvXjbnG5TU6Aq7ujYeeObnPfbKSSd3CtMNZzGh1WZP93RMf+WS43uy0LR6Cggy7N4
-	 odm+QHARqz5zDR8dmdajG7EQ0LhvdhErX1EBvxkEebS7wMp7mDFSaRmoK6o+mLF86fGcY
-	 tVgk6g3fjbHulNccB7O9NK0VGa8Nxrj0DkO/ng/Ixd6CqTjgsGsD+xyqSbydfmumHoUiz
-	 ax7KEasfIXZhhsbqIS5SiXvgE+TrvbPAmMphTH33XiyeGWyW5yRc/hDV7JUEu/HzP3LU4
-	 35cJqkIstCYVQNHwCBcIkqGhn9rs2Op7zDnUzfEDE1UyIBBRg/y0gIa5kKrQ5Yy+yag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503679;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lfj6AsLIW/HKZ8GZTtr+yOG3na0VybzWvXw6g+PIIqI=;
+	b=vVZDKkk5zJRKPAECS9LvivZAZEgzN4okry3BlAmEbRrqcfpP2ZwdBVtNxP0dc4FVFFSA
+	 iJfyxyS4IYQ+EJ21YjT/ryUt7E5MJ8nAOvHdQ0i9RFLo0Doa6RVbMnW/0S1tsxuc6Rr6W
+	 tRX5WOdssz/qhOexSvg206H+EU6mgRetal3GKP5lnPH9GQDLlG/7ryLJ8OF8wi4r5pdnL
+	 J+CnJ9DuGLTEGJped3b3GT/9IZ3v88H8FbKoQmT6kBpfWt2DXo/Li4JdnIgxSdlUpL/n/
+	 shgCPkVGNDnxy/DhwNSX5IMN1FicOtwHHczl18Moo5aPnTFQOr7/6skdT4JTeZobztg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3UGGrlw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TUexiABU;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AC7606A32D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C099606A32C
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C099606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3UGGrlw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8129E1F00936;
-	Thu, 17 Dec 2026 10:24:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797503066;
-	bh=e4Asr4Wt7i7ZM53L+hatWNTKyqH6IAKMia6fcrcA8W0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=C3UGGrlwEVLeI4QhZAUWhTNZy8hea3K8i/3JXOl2yd+PZA0CjUHgkG/X0lF3BU8/P
-	 2T7w9YJz/JFt+QUB5cs0veWhl4QNPZd/9DFvh2zkSBh6Rwmq7C5MjGF4slmsjHPy0o
-	 1sWIwzYIGqZAhXWz/8UEoXuSpM66gAXBLpMVMoVk/QZYQgtqTDREWGzlxtci8hBeuw
-	 ukwGroAKEgJJ1m4rsgS1ywgrIEW+GaJdv0IwxV49pT1kV9F7w9wT4Al8ol+J//81na
-	 R5yB/jUvl+6MzThzgXM81C0grTsJBYBDnAJ22ZK4Ca+7YRB8BMbkqZRnDzubhc1o27
-	 W6AgHZ2ZbFTJA==
-Message-ID: <sashiko-outbox-275045@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] xsk: use pinned UMEM pages for zero-copy Rx
- frags
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, bpf@vger.kernel.org
-In-Reply-To: <20261216102400.1409776-1-bjorn@kernel.org>
-References: <20261216102400.1409776-1-bjorn@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TUexiABU
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so313572f8f.1
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 02:34:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797503678; x=1798108478; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lfj6AsLIW/HKZ8GZTtr+yOG3na0VybzWvXw6g+PIIqI=;
+        b=TUexiABU2SsA5BWQSmG96AAzldRgCp1/WB2Qiwtqqk2+BQ7Bx5UsGTHLXHkzAxE3kC
+         FaEfnNoWQWz8rP4nwM4GpYM1rX0fXA9lMDVk7Jq2+ph5L0DQKcFV1AHmQeLeJ+v+dwtP
+         bVRuIJGiqIy7gOivf45r9NOUKTyX0w/W9fwkTgk79H4voICcVFIOKQ99xZu/Wdn4wZ6t
+         dnyJ/siMnDaXwTFnFafNlSruKxSVEgI3wrrkZlr5vzIagsxG5Jss22uJFOaxBmwPj6S9
+         IBhVroo1cxGZn4B2TM0yccxnTkhTrmbAboWDrAe8Q46FMVLU00b1HiS4Ud7ZfWpZw8o8
+         Zbxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797503678; x=1798108478;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lfj6AsLIW/HKZ8GZTtr+yOG3na0VybzWvXw6g+PIIqI=;
+        b=Q9PF2iLg7uQXimaa08MU3yVcLYZg23E4FBJWev3uaqLzW1wxVoBBwlVxFEU3yeH15B
+         U2wJmwMiGFFXGtEVWyo0LH6CpsG5y76aXNCaHeUSXsNgpRHH2Sy4mwkdtAoAbDAktk9I
+         BDvpteBfaETQrhNfNrUjOCKxxQqFQdZG7iug5tqPBI1AKKGvh3n67CrntJq55blwXeLS
+         bfm/bito1LztNqxC8HpB5t8jUbzbyY87H3SFeilfdcoLyvOD0jcJHDpololoC419V6Hi
+         SaneJg1WTKdfH15AHxIlXdxGIBFKelzZ79R8KhAcetfMCMoLHA2jT7ZVWYnhbevp+Wh2
+         mJ9w==
+X-Forwarded-Encrypted: i=1; AL+hErGMeEJPVh1fLrf0lSceDD6jDkX5AyUhVTr47VZ+k6HKroukWpeTNCmFXlcmO+//TrkCxDQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEX3/Ye8cS0y096NulV2mCu2Kn5bxPWyenVPJmvL7tkOcEJvaCm
+	fwDNHXJe+ZOL0H00rTk7kjahvpHyKa9fCLFOtKXKauMh+KG9Zb88xxFO
+X-Gm-Gg: AZFdTZeUvHHuDzFhbz5ygQof9gZuUv5nUy0DeNawKuZ/0XbpePF/Oa1K7iSQ+AduZUa
+	XfTgvz3ea2kMgUGztsJYBUzO/VGiv61FFfPa05EPwfs11eS8uHXhuNGfs24mTqGAWCVMoM8lBO/
+	vX3EpHLlpq8uzkU6+y1o4OroXFNU0dvCvA5ZF56WIOXaFWDV0q9eN6dImCNOApqDQFhlh6H7CZ0
+	C5VSuEldiRM7R6pByx4VbgfulL+B8yiRLv/2Yn7E/CNim08qEXy6sqr5GQNyIXqZbfet/VE0cB3
+	tSydFRN1JHXU33iX4BK9WS5RTxl1CR6rxNt9U7Ri7AScD5UIIrV4yqp+7ytmhMmtxEJ5ROvcUxX
+	VXZnolny0MVvAx6TYa2m1PpCN/9owdCTG4h5SYd4weivhayGnRi2oOpsgH7YHN8AQp7c5o5Lx/z
+	IoLnV/KR0pOe+5Z87lXVpqeYWeulXK+JZGzdf0p38BXbXvPDXgQkGXg6YfNcw6bERIbWhKs4Sm6
+	mXf3TNozwkkGXTe9CPgWkI4RH5uHTMCP3CQXJ25OuINUr7TGzFk+UVj9wFpmP9QKaNDEhhM2KfS
+	hxuHY4Sgg9OqCsdxx/PmwJa0Y8LL7TqDUO/HmFKzIFfGKZPMZ7h8SWF/
+X-Received: by 2002:adf:e004:0:10b0:4eb:4466:be40 with SMTP id ffacd0b85a97d-4ec1d0db526mr1846599f8f.23.1797503677455;
+        Thu, 17 Dec 2026 02:34:37 -0800 (PST)
+Received: from gmail.com ([2a00:1bb8:11c:be97:2f01:d976:1373:7a63])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c819sm14191002f8f.29.2026.12.17.02.34.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 02:34:36 -0800 (PST)
+From: Stjepan Poljak <stjepan.poljak@gmail.com>
+To: Mike Bazov <mikeba@sentinelone.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	bpf@vger.kernel.org,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev
+Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the guest
+Date: Thu, 17 Dec 2026 11:34:28 +0100
+Message-ID: <20261217103431.1027392-1-stjepan.poljak@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215155318.112500-1-mikeba@sentinelone.com>
+References: <20261210185254.555018-1-stjepan.poljak@gmail.com> <20261210213738.GC401640@shajnocz.csb> <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com> <20261215155318.112500-1-mikeba@sentinelone.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,154 +105,40 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:24:26 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] xsk: hot-path pool->umem and umem->pgs[] chases in
-  xp_check_rx_frag()
-- [Low] xsk: data race on pool->umem->flags between NAPI Rx and
-  xp_assign_dev()
---
+On Tue, Dec 15, 2026 at 05:53:14PM +0200, Mike Bazov wrote:
+> Would you be open to supporting externally backed BPF ring buffers,
+> following a similar memory ownership model to Andrea's work, rather
+> than exporting pages from existing maps?
+>
+> The goal is to preserve the existing bpf_ringbuf_* helpers while
+> allowing host userspace to consume events directly, without involving
+> guest userspace in the data path.
 
-commit 0fc9400d2f94a28d211c2d7dad54cb96006c01d6
-Author: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Hi Mike,
 
-xsk: use pinned UMEM pages for zero-copy Rx frags
+This would cover the data path half of my RFC and I'd be glad to see it
+go this way rather than through map_get_pages. I tried a few variants
+before that one: an earlier version had ringbuf.c hand out the pages'
+physical addresses directly, which was simpler but more intrusive.
+Another used a dedicated virtio device, which in my opinion fits better
+logically than vsock, but needs its own device ID and VMM support.
 
-This commit replaces virt_to_netmem() in xsk_buff_add_frag() with a lookup
-in umem->pgs[], and checks that frag pages are lowmem and linearly
-contiguous across page boundaries during fill-ring validation for
-multi-buffer pools or on arrival for other pools.
+The RFC suggests the ringbuf protocol needs no changes for a host
+consumer: the host read the records and advanced the consumer position
+directly in guest memory, with the helpers unchanged.
 
-> diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-> index 4026d6eaa72f1..ff7f96dcf875c 100644
-> --- a/include/net/xdp_sock_drv.h
-> +++ b/include/net/xdp_sock_drv.h
-> @@ -157,22 +157,47 @@ static inline void xsk_buff_free(struct xdp_buff *x=
-dp)
->  	xp_free(xskb);
->  }
-> =20
-> +static inline bool xsk_frag_mapped(struct xsk_buff_pool *pool, u64 addr)
-> +{
-> +	struct page **pgs =3D &pool->umem->pgs[addr >> PAGE_SHIFT];
-> +
-> +	if (PageHighMem(pgs[0]))
-> +		return false;
-> +	if (offset_in_page(addr) + pool->frame_len <=3D PAGE_SIZE)
-> +		return true;
-> +
-> +	return !PageHighMem(pgs[1]) &&
-> +	       page_address(pgs[0]) + PAGE_SIZE =3D=3D page_address(pgs[1]);
-> +}
-> +
->  static inline bool xsk_buff_add_frag(struct xdp_buff *head,
->  				     struct xdp_buff *xdp)
->  {
->  	struct xdp_buff_xsk *frag =3D container_of(xdp, struct xdp_buff_xsk, xd=
-p);
-> +	struct xsk_buff_pool *pool =3D frag->pool;
->  	const void *data =3D xdp->data;
-> +	struct page *page;
-> +	u64 addr;
-> =20
->  	/* Duplicate fill ring entries map to the same xskb in aligned mode */
->  	if (unlikely(xdp =3D=3D head || !list_empty(&frag->list_node)))
->  		return false;
-> =20
-> -	if (!__xdp_buff_add_frag(head, virt_to_netmem(data),
-> +	/* data points into the UMEM vmap(). Pools without multi-buffer skip
-> +	 * the fill check, but still get oversized frames as chains.
-> +	 */
-> +	addr =3D data - pool->addrs;
-> +	if (unlikely(!(pool->umem->flags & XDP_UMEM_SG_FLAG)) &&
-> +	    !xsk_frag_mapped(pool, addr))
-> +		return false;
+One thing worth settling early is wakeups. irq_work and poll mean
+nothing to a host consumer; in the RFC the host just polled the
+producer position every 100 ms. If the host should be notified, that
+probably belongs in the ownership model from the start. I kept the RFC
+as simple as possible, so I went with polling instead of notifying the
+host.
 
-[Severity: Low]
-Can this unlocked read of pool->umem->flags race with xp_assign_dev() when a
-second socket shares the UMEM?
+Happy to review and test on x86-64 once there is something to try.
+Please Cc me when you post the patches.
 
-CPU0 (NAPI Rx)                 CPU1 (XDP_SHARED_UMEM bind)
-xsk_buff_add_frag()            xsk_bind()
-  pool->umem->flags & ...        xp_assign_dev_shared()
-    <-- data race                  xp_assign_dev()
-                                     pool->umem->flags |=3D XDP_UMEM_SG_FLAG
-
-xp_check_rx_frag() performs the same unlocked read on NAPI Rx, and
-xp_assign_dev() also writes pool->umem->flags =3D umem_flags on its error
-path.  Because the concurrent bind writes back the same byte value, this
-only produces an unmarked data race and KCSAN splat rather than corruption,
-but caching an immutable per-pool sg boolean on struct xsk_buff_pool (like
-pool->unaligned) or using READ_ONCE()/WRITE_ONCE() would avoid it.
-
-[ ... ]
-
-> diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-> index a1951582e5f74..55793b1cd1abb 100644
-> --- a/net/xdp/xsk_buff_pool.c
-> +++ b/net/xdp/xsk_buff_pool.c
-> @@ -557,6 +557,18 @@ static bool xp_addr_crosses_non_contig_pg(struct xsk=
-_buff_pool *pool,
->  	return xp_desc_crosses_non_contig_pg(pool, addr, pool->chunk_size);
->  }
-> =20
-> +static bool xp_check_rx_frag(struct xsk_buff_pool *pool, u64 addr)
-> +{
-> +	addr +=3D xsk_pool_get_headroom(pool);
-> +	if (!IS_ENABLED(CONFIG_HIGHMEM) &&
-> +	    offset_in_page(addr) + pool->frame_len <=3D PAGE_SIZE)
-> +		return true;
-> +	if (!pool->dma_pages || !(pool->umem->flags & XDP_UMEM_SG_FLAG))
-> +		return true;
-> +
-> +	return xsk_frag_mapped(pool, addr);
-> +}
-> +
->  static bool xp_check_unaligned(struct xsk_buff_pool *pool, u64 *addr)
->  {
->  	*addr =3D xp_unaligned_extract_addr(*addr);
-> @@ -564,13 +576,15 @@ static bool xp_check_unaligned(struct xsk_buff_pool=
- *pool, u64 *addr)
->  	    *addr + pool->chunk_size > pool->addrs_cnt ||
->  	    xp_addr_crosses_non_contig_pg(pool, *addr))
->  		return false;
-> -	return true;
-> +	return xp_check_rx_frag(pool, *addr);
->  }
-> =20
->  static bool xp_check_aligned(struct xsk_buff_pool *pool, u64 *addr)
->  {
->  	*addr =3D xp_aligned_extract_addr(pool, *addr);
-> -	return *addr < pool->addrs_cnt;
-> +	/* Aligned chunks never cross a page, so only highmem can fail. */
-> +	return *addr < pool->addrs_cnt &&
-> +	       (!IS_ENABLED(CONFIG_HIGHMEM) || xp_check_rx_frag(pool, *addr));
->  }
-
-[Severity: Medium]
-Does chasing pool->umem and umem->pgs[] in xp_check_rx_frag() regress
-cache and dTLB locality on the fill-ring refill hot path?
-
-xp_check_rx_frag() runs per fill-ring descriptor in xp_alloc_new_from_fq()
-and __xp_alloc().  For every page-crossing descriptor in an unaligned
-zero-copy pool (and every aligned descriptor under 32-bit CONFIG_HIGHMEM),
-it now dereferences the control-path pool->umem pointer, and on
-multi-buffer pools xsk_frag_mapped() indexes the shared kvzalloc array
-umem->pgs[] (2 MiB for a 1 GiB UMEM).
-
-Previously this path only touched the per-pool pool->dma_pages[] array,
-which is already in the hot cacheline and immediately reused in
-xp_get_xskb().  Indexing umem->pgs[] alongside it doubles the per-page
-metadata cache and dTLB working set on NAPI Rx refill.
-
-Because PageHighMem() and linear-map contiguity are immutable for the
-lifetime of the DMA mapping, precomputing a separate flag bit in the unused
-low bits of pool->dma_pages[] in xp_dma_map() (keeping
-XSK_NEXT_PG_CONTIG_MASK DMA-only) and caching XDP_UMEM_SG_FLAG on struct
-xsk_buff_pool would keep pool->umem and umem->pgs[] off the refill path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216102400.1409=
-776-1-bjorn@kernel.org?part=3D1
+Thanks,
+Stjepan
