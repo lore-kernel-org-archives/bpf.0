@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530608;
-	b=AkzOTSIQWwe1/YyqhsqxHFFuXcDLC4VEka19TnAGduqp5rh0O3VGBSPP1mWGEbxkLADm
-	 V+EwjaFoR5hdfSYI8LaV8f8ZbGXu9OIylcG1iqV789iCrGvxFUOy6FTt1pYDDulIEr73+
-	 yzagEhvqR2d5nFDVp7fScUPwIpU9n+sPd6ruH6EfV8Mo9npNAhYx3qLxBc+g1RID6Z+Pn
-	 83/hiOpw1rrCme0CxdSgR2fOm4NNuAOzVqxSvbwfp2d0awwI8D8vtAkyIaBZApUZQCmGw
-	 nYE9VW00QirRNxvGVmHVlgm9cnv+PwwVt1VrgOHQ6nLBZOAg78eFG0evQ+1kkU9bDOQ==
+	t=1797530611;
+	b=qQ29OHSU5u/fJM+3Nv1/Kkzffo+2V/B7XSRznUJgFDojKinQMEXA0yl/cevj5NEr/ko0
+	 aeI/exXX3lV9lGakYJFmyxaYBW6liDKX3/4DDe9QYUyDViUuQkxIRzQScc9qYpUCF4lZJ
+	 NTdrpeqXyODGagXjTi9x4O2UnuM+nKXPUpFSfQhFCgfbvrNJyJdx7r9YGBgNeeX3aBnkS
+	 6lB3lqRpTSLFP7m6M3FzpdpJYH+Z1odQKC+F5JLpD3OvSGMsUd0sd32YqjlCoFoBvjFRP
+	 BBJirf45AqZNNrxTxd0FVCQL5tx2R+OOybViQ3eBSthJrmjqu75VmE3+IOh9+NTG3TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530611;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=5P/fyTrOHFfm11vJAvGzhQS/llaQuFM/ygkbYZnqwdM=;
-	b=BUVRTOVdCUFi+0MBtB4aErvekJE7lN2+eeI1yc0kmqATaR0yHrx5Ive8bDB7P9TT5gXY
-	 hdPxM5qIGH8ZlKjGhhtzmUceZHM4mzlcWuUQ2VNnzPxpKKpQySPrOlvkiqGIT5iq+4c2Z
-	 wUHFjk9JQFWr7f2XmSmNBIglIzuYEfmV9dQzISymwqRvz/2A+GPUcOqRp7GTqcA2zyeiB
-	 W/V3Fg9ruE2BpVI3d5BFGIf/kCQCpVJrhKgBs0hgarM9diX9hxlJdjEsTvywfpI4B2Syd
-	 9UoJCJN2J46PSl1Fxv7Mx5O2AoP0E+eWFnq1xGXLWRXWIi//vOGoZWyHfjDYUYzeeHg==
+	bh=bF4acuDShL94plzAqZ4RaTwWKpnq+x753ssnSDAUWFw=;
+	b=cdGgab9YCKljxSxe/O5zmIzqKNocUGN1YiE7navWZon1Boop4Aa6Vqj+ipWyQXCeUF7D
+	 oqL5iSNq1JaB7AAV1PfGIj3WBdXk/Hbjih17HZhOOAYYMqinQVXpLOL+74mEP+Q8PRRZo
+	 WC0OnXiCDJNABNvY8T10FrMqs6eHzfwNs6hTfPShJRVDsdtT8fRzEYUrBFwlG1m0hkGIG
+	 eITZMlgDzB+AjuDK+7ig2uMcrtiSo7Efjv2+WKdUpm6gpXG8OUygMVYkR7UArdhMdHVL+
+	 gIulU6xzMw0j2kOaYh91gqN3vXu0AMPqUCmYKvZqFLfdjzVy0/g4WcanCZNfwwBINJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4YZyrNN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgcinB+4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B37606A68A
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:03:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67886606A6A5
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4YZyrNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FD391F000DA;
-	Thu, 17 Dec 2026 18:03:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgcinB+4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90FE1F000DC;
+	Thu, 17 Dec 2026 18:03:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530607;
-	bh=5P/fyTrOHFfm11vJAvGzhQS/llaQuFM/ygkbYZnqwdM=;
+	s=k20260515; t=1797530611;
+	bh=bF4acuDShL94plzAqZ4RaTwWKpnq+x753ssnSDAUWFw=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=b4YZyrNNU/tJd8bH6I0cVRuWePhpS34VQMwKiCAuvoSCJnxaOcuvfz0FUY/cECu7O
-	 I2bwK/nTsEDMAnNwWPGMAwFYhOzHBJbAx3lXh+dL+xwOYQZS9aqnlcTjKaq7qdpOPm
-	 UNMbqUJ8fVtcHva0MR1ikw6lWse1WzgEjyRX0SLTNSY/c6QlEWEez3KVNjVOwVp8Zt
-	 B6LqodcTNGpGVjYeeepDlalx6FBm5MlWM535/X5JrP30GOk/2c0ZLzCgO06nVKdyXX
-	 gZ5QM7mJPYlrK/WHQNKDj0EtBXr0XcJh9bYaUfSgemSZ6pPl3N7Z7nGJclx4KummtQ
-	 3U4oisOzELVoA==
-Content-Type: multipart/mixed; boundary="===============3699817999988153368=="
+	b=DgcinB+4/KfdClHOVkGGakj4EvQFzWa7h7/bRVP+wIQS2deafelLaHNwCjMEcvszq
+	 QWfwftOiBeF6M/ATVHHVZSO6fQp0Dm1GmjBPYuofCPp2U/co+M+kmB/sVYlCINdY0S
+	 NUbUCv/mM20+YtVFboMwXdGWq+4vlIhAKiKeEQWk5FEce5TkBbU16wWUzjyqCOyOUB
+	 cnnyW6fkUOJhKLkt7HPnnUN2iIYtrCoSOVtAD6yoe2AlPyMo70l5xkcvUEkEQoCWHo
+	 XC8QSb2F10P9RVbup46GLRDP/BWS2S0pYXFq5Au+1/8H+LxNt4GnGjcJuBBht0cyxT
+	 kUefgejPerbYw==
+Content-Type: multipart/mixed; boundary="===============2083888807612119950=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,60 +49,77 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <28ea3e70f2005e645c474871d465c1497f9bac36270fbf38aea9c8630de4e3f1@mail.kernel.org>
-In-Reply-To: <834bd009a69d28ed69a49fbc0de8064242d08079.1797527075.git.memxor@gmail.com>
-References: <834bd009a69d28ed69a49fbc0de8064242d08079.1797527075.git.memxor@gmail.com>
-Subject: Re: [PATCH bpf-next v1 26/36] bpf: Cancel the program on a fault in a typed arena object
+Message-Id: <26554a27e4cf35d32c14aea37d1c177dfea81885c21e00019f7013624183d32c@mail.kernel.org>
+In-Reply-To: <8eadf527e098f0b2602291fca5fee9fa2fd9b84d.1797527075.git.memxor@gmail.com>
+References: <8eadf527e098f0b2602291fca5fee9fa2fd9b84d.1797527075.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 07/36] bpf, arm64: Return to the landing pad of a call that faulted in arena
 From: bot+bpf-ci@kernel.org
 To: memxor@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Thu, 17 Dec 2026 18:03:26 +0000 (UTC)
+Date: Thu, 17 Dec 2026 18:03:29 +0000 (UTC)
 
---===============3699817999988153368==
+--===============2083888807612119950==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Cancel the program on a fault in a typed arena object
+> bpf, arm64: Return to the landing pad of a call that faulted in arena
 
-TL;DR: Nit only: the x86 JIT comment says all _index emitters accept index_reg
--1, but emit_st_index() and emit_atomic_rmw_index() don't. Current callers are
-fine; a future caller could encode a bad address.
+TL;DR: Design question, not a bug: arm64 bpf_ret_scs_new() duplicates the
+pointer-signing and shadow-call-stack logic in bpf_unwind_leave(), with
+differing clang 21.0 handling. Could they be shared?
 
-> diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-> --- a/arch/x86/net/bpf_jit_comp.c
-> +++ b/arch/x86/net/bpf_jit_comp.c
+> diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+> --- a/arch/arm64/net/bpf_jit_comp.c
+> +++ b/arch/arm64/net/bpf_jit_comp.c
 
 [ ... ]
 
-> @@ -1460,10 +1460,19 @@ static void emit_ldsx(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int off)
->  	*pprog = prog;
->  }
->  
-> -static void emit_ldx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, u32 index_reg, int off)
-> +/*
-> + * The _index emitters serve the accesses to arena. @index_reg is X86_REG_R12,
-> + * the arena base, or -1 for a typed arena pointer, which is a kernel address.
+> @@ -2188,6 +2208,188 @@ static notrace long bpf_cancel_fixup(u64 lr)
+> + * The called function signed the return address @old in its frame record and
+> + * pushed a copy of it, @copy, to the shadow call stack. When the frame record
+> + * gets @new, which is @target signed, return what the copy has to get, or 0 if
+> + * that is not certain.
+> + *
+> + * gcc and clang from 21.1 on sign x30 before they push it, so the copy is the
+> + * signed word of the frame record. Older clang pushes x30 first and returns to
+> + * the unsigned copy. A clang 21.0 snapshot can do either: there the old copy
+> + * shows which, unless signing left the address unchanged.
 > + */
-> +static void emit_ldx_index(u8 **pprog, u32 size, u32 dst_reg, u32 src_reg, int index_reg, int off)
+> +static unsigned long bpf_ret_scs_new(unsigned long copy, unsigned long old,
+> +				     unsigned long new, unsigned long target)
+> +{
+> +	unsigned long plain = ptrauth_strip_kernel_insn_pac(old);
+> +	bool signs_first = IS_ENABLED(CONFIG_CC_IS_GCC) || CONFIG_CLANG_VERSION >= 210100;
+> +
+> +	if (IS_ENABLED(CONFIG_CC_IS_CLANG) && CONFIG_CLANG_VERSION / 100 == 2100) {
+> +		if (old == plain && new != target)
+> +			return 0;
+> +		signs_first = copy == old;
+> +	}
+> +	if (copy != (signs_first ? old : plain))
+> +		return 0;
+> +	return signs_first ? new : target;
+> +}
+> +
 
-This isn't a bug, but the comment says "The _index emitters" accept -1, and
-that is only true for some of them.
+[ ... ]
 
-emit_ldx_index(), emit_ldsx_index() and emit_stx_index() gained the
-"if (index_reg < 0)" fallback.  emit_st_index() and
-emit_atomic_rmw_index() still take u32 index_reg and have no such path:
+this isn't a bug, but bpf_unwind_leave() in include/linux/bpf_unwind.h
+already signs a new return address with the same pacia1716 sequence and
+already decides which form of the address to write to the shadow call
+stack.
 
-    static void emit_st_index(u8 **pprog, u32 size, u32 dst_reg, u32 index_reg, int off, int imm)
-    static int emit_atomic_rmw_index(u8 **pprog, u32 atomic_op, u32 size, u32 dst_reg, u32 src_reg, u32 index_reg, int off)
+The two copies of that decision describe the compiler behaviour
+differently.  bpf_unwind_leave() says "gcc and clang from 21 on sign
+first" and picks the form at run time with "copy == old ? sig : to".
+bpf_ret_scs_new() says "gcc and clang from 21.1 on", treats a clang 21.0
+snapshot as ambiguous, and picks the form by compiler version.
 
-do_jit() handles those two by branching on arena_idx < 0 and calling
-emit_st() or emit_atomic_rmw() instead, so current callers are fine.
-
-Could the comment name the three emitters that accept -1, or could
-emit_st_index() and emit_atomic_rmw_index() get the same fallback?  A later
-caller that follows the comment and passes -1 to either of them would feed
-0xFFFFFFFF to add_3mod()/emit_insn_suffix_SIB() and encode a bad address.
+Could bpf_ret_sign() and bpf_ret_scs_new() be shared with
+bpf_unwind_leave(), so that the pacia1716 signing and the rules about
+which compiler pushes which form live in one place?  If clang 21.0 really
+can push either form, does bpf_unwind_leave() need the same handling?
 
 
 ---
@@ -110,4 +127,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50113659715
---===============3699817999988153368==--
+--===============2083888807612119950==--
