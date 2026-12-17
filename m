@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491189;
-	b=wQZ2GjbTYpy+wD6otSf7I6i4Mblm10Ag3fUIrpj8RSzrKez1xM0wo2GJljUHuCmvPuKp
-	 cR9P5TPwsM8SanrFefE+6xzvZ8VtjPlNRKHIZY5OiYYXy6M7+9bm4LAO3eL6WaiS3Xa6k
-	 sNkjSsYjnWZxbjCApr2JDqzhrsQfyBaIgXdtT3TY05e4zbanmUd34MuaNOx4Oe0Ek7pZJ
-	 rLKCCHm9MqsFa70eL37kYFRITZT12RAFB7B8+nPfexbhcqGjFz+1B+S8WtYaobnXqATsE
-	 5NAOhVAqwSN2TZ9Y+wRbUixEByInmrIPL8kUewJSiFHgovYT2sV/BalhclyF7zPjC9w==
+	t=1797491270;
+	b=MeziIyJ9QrQOHIupmvbNUoh3d5uV4X9cy523/LWDpnS1vRDBXrb9xJMt/t4DYk0U0y6A
+	 6i9igzmUH9LHsE4fyBRlA5Qg+KFf928i6omS7jkkIJIV67l87vCsjdYqLYXBTwcJGfsSk
+	 DQqZTh2V1+zOBp5sfdeNqDcW6nlmaq2WK8E2TlveQm47u7mqTn6EU8h/8hdggY4l2WK6b
+	 zu4/5G1VGl+pLncKTLcupoX2+Ml1EyNT2+7a1Z2Fri5KW0whEsbZJVuDJo1xyVK1cQ4Bj
+	 1HN7qhFaeaOmrxVxSQu0dUcBq8imtRuXauBxkNcCLfD7hL2jTRhiKDQslJI7pfpU38g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491270;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/WxpPCTR/FyMMSk/CODWLF5gaA7YDGfa2OrOvwxUAA0=;
-	b=EqK5g7eavKSSUzg9CMgJlvEpMLCGr8tFIh7XFyyysyerkxCkMx4KydvEEXvGd9jCrUaC
-	 roWZdMzDpZIjzG+Si85xp8hQWofrcM46K/fRQ+xApLj5xad/nAQB12SNnaKKjV2kg626n
-	 fy964fRW/8qYpcDIxtkmbAKZrwk+u1xCfEuk9/Ebsj/dUplfCVaUHLq0F4a3elJAzl9TV
-	 GoblNR49fCu1pB9Hfm64F41XpZ+5m6zCt6lVzsu3GljUicpTJXrWwRNbxzjayyF5G0iJX
-	 5mZS6aZzKsjHk6JWuNHsju+wPmdLeNRblnnPpGcHHTqHxf+mgZhxrY04n2hKMWqj6cA==
+	bh=1d4PYJ3j0nhIX9YRguhD/oqIbNpzkWdQRhllIA7SO6U=;
+	b=Q61OuV5nlo4+YLePwHxg5vLccocbJ09fK8aE7vSSEAQDvhk8T0Tx77JuRuU8Z/ldaB7h
+	 +EuZnsvNCCPdJa6z1WlgtwxMJ5SNsVXZ61JVIYQDPhUPQ5k1rgXcO5qm9F46pUviO+b7U
+	 j55R39fICCnKOjhlqcsL5UHcIjuw8HGu/KILxTrJSKRA3bxUwEnc2ZWOeZWG40Y+fF/tj
+	 PG7e2PKJP5YQEov9/rqdSojZc0Ip78qbH27AlTSXzUn6KJprmkn5KfYJw+V1UYNItoiq3
+	 lWOMas7aKGcwG7ucR4y5lz4A8PqkEBUWN1jHREa6uKRn06T0byubcYcr7HwYjqHTATQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1YruK6Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvYb9A3y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE63606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 07:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7509606A329
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 07:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1YruK6Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4E91F00936;
-	Thu, 17 Dec 2026 07:06:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvYb9A3y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66FDB1F00936;
+	Thu, 17 Dec 2026 07:07:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797491189;
-	bh=/WxpPCTR/FyMMSk/CODWLF5gaA7YDGfa2OrOvwxUAA0=;
+	s=k20260515; t=1797491270;
+	bh=1d4PYJ3j0nhIX9YRguhD/oqIbNpzkWdQRhllIA7SO6U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n1YruK6YHFdgcYosCkpX9xoah8oJBvM1g3BrEpq2PJvFojp68RUK0TLTPcN/PKKuh
-	 4+GV3bli8Oil1vIW41p3dPDHowFTclcg2mX0vdeQQvTNHLCH+wJWZrGVYIXV4aHzFO
-	 Azw19+aaucs12QNmbivdO4qP2HhF4zaC96YGzQcqCscSYB6fx3u80LT3R7vrNvDWvD
-	 f+rjRA/gzc/V6rFXGrE768dT/UPnhiCNJLh9GMEThzlO51PoN4dC65ZJ4FR1Xlqlhc
-	 PiivJQW8IsZe3pYOl2TeBOnKWvq7u3ozDtQhw5CrXsMfS2MaeaLPqoUAPANwye13fn
-	 C+2Hug4fErxlg==
-Message-ID: <sashiko-outbox-274658@kernel.org>
+	b=nvYb9A3y/woNYcpDyjwbTRnAMtsxIcYxAUMnAXObv3HNuiSJnY4s3f64xmWqbSYtQ
+	 aLmh8MQHadKmkA0pBoimgbBLYysRFCXx319YnSbzGavvPfWcYA5NnhR7Tq3bTGuVi6
+	 tDghbxwsN4PmfyWabzj9KvOLk5D4xVCjLdCxplf83Ubtl/o1/0pvCLOcnNna6ZAJKC
+	 hV5Z1Thswl8V2AfAzPOOSFS6y8rmMtc4q78+bot7l13BRB5J7p+eM+it2k55gClXbk
+	 ngTSZBzdrZdsAqKfDDyBws3X4SrUc08zzorntUARl+oL+aJW92BfIls5ubEh9LEyve
+	 nIl4qYJ3GKhyA==
+Message-ID: <sashiko-outbox-274659@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next v3 1/6] memcg_ext: add cgroup-attached
- bpf_memcg_ops
+Subject: Re: [RFC PATCH bpf-next v3 6/6] selftests/bpf: Add bpf_memcg_ops
+ protection test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hui Zhu" <hui.zhu@linux.dev>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "John Fastabend" <john.fastabend@gmail.com>, "Andrii
@@ -70,10 +70,10 @@ To: "Hui Zhu" <hui.zhu@linux.dev>, "Alexei Starovoitov" <ast@kernel.org>, "Danie
  Yang" <lance.yang@linux.dev>, "Jiayuan Chen" <jiayuan.chen@linux.dev>, "Emil
  Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry
  Song" <baohua@kernel.org>, "Geliang Tang" <geliang@kernel.org>, bpf@vger.kernel.org, linux-mm@kvack.org
-Cc: "Yafang Shao" <laoar.shao@gmail.com>
-In-Reply-To: <4f6c05ba14665ee6acb542aae7e3c4a395ac0434.1797488932.git.zhuhui@kylinos.cn>
+Cc: "Hui Zhu" <zhuhui@kylinos.cn>
+In-Reply-To: <5b2a777c529037f08214f136e2ceb1dcc2193a09.1797488932.git.zhuhui@kylinos.cn>
 References: <cover.1797488932.git.zhuhui@kylinos.cn>
- <4f6c05ba14665ee6acb542aae7e3c4a395ac0434.1797488932.git.zhuhui@kylinos.cn>
+ <5b2a777c529037f08214f136e2ceb1dcc2193a09.1797488932.git.zhuhui@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -85,69 +85,130 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 07:06:24 +0000
+Date: Thu, 17 Dec 2026 07:07:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] mm: bpf_memcg_ops_register() fails at boot when
-  CONFIG_CGROUP_BPF is disabled
-- [Low] mm: missing trailing newline in pr_warn() in
-  bpf_memcontrol_init()
+- [Medium] selftests/bpf: trigger_reclaim() omits swappiness=3D0 and fails
+  with swap
+- [Low] selftests/bpf: commit message contradicts Phase 0 in
+  memcg_ops_protection
+- [Low] selftests/bpf: multi-line comment above set_request() breaks BPF
+  style
+- [Low] selftests/bpf: false .bss frozen comment and unnecessary cfg
+  array map
 --
 
-commit 45e5237b019a4d31add37455540c076205903590
-Author: Shakeel Butt <shakeel.butt@linux.dev>
+commit 42174f1fc4c50f1c5678f012d65875077288e988
+Author: Hui Zhu <zhuhui@kylinos.cn>
 
-memcg_ext: add cgroup-attached bpf_memcg_ops
+selftests/bpf: Add bpf_memcg_ops protection test
 
-This commit adds an empty bpf_memcg_ops struct_ops type attached via a new
-CGROUP_MEMCG_OPS cgroup BPF attach type and registers it during
-bpf_memcontrol_init().  It also moves enum cgroup_bpf_attach_type outside
-CONFIG_CGROUP_BPF and fixes the register_bpf_struct_ops() stub.
+This commit adds a BPF selftest exercising bpf_memcg_ops low_request
+arbitration across a three-level cgroup tree by triggering memory.reclaim
+against varying parent memory.low budgets.
 
-> diff --git a/mm/bpf_memcontrol.c b/mm/bpf_memcontrol.c
-> index d8f579c285600..fd6dff150f017 100644
-> --- a/mm/bpf_memcontrol.c
-> +++ b/mm/bpf_memcontrol.c
+> The same 8M request stays 0 with no budget, is capped to 2M (reclaim
+> still enters the victim) with a 2M budget, and is granted in full
+> (reclaim skips the victim) with a 16M budget.
+
+[Severity: Low]
+Does this match what Phase 0 actually tests?  In
+test_memcg_ops_protection(), Phase 0 calls both set_budget(0) and
+set_request(skel, 0), so an active 8M request against a zero memory.low
+budget is never exercised.  Either enable the request in Phase 0 (or add
+a phase for it) or update the commit message to reflect that the request
+is off.
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.=
+c b/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
+> new file mode 100644
+> index 0000000000000..b60c573fc4802
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/memcg_ops_protection.c
+> @@ -0,0 +1,297 @@
 
 [ ... ]
 
-> +static int __init bpf_memcg_ops_register(void)
+> +/* .bss is frozen once the skeleton is loaded, so the phase switch that =
+the
+> + * policy reads lives in a map rather than in a global.
+> + */
+
+[Severity: Low]
+BPF selftests use the modern kernel multi-line comment style with the
+opening /* on its own line rather than text on the same line.
+
+[ ... ]
+
+> +/* One triggered reclaim walk.  EAGAIN is as good a scan as success. */
+> +static int trigger_reclaim(int pfd)
 > +{
-> +	/*
-> +	 * register_bpf_struct_ops() is a no-op without struct_ops support, so
-> +	 * this needs no guard of its own.
-> +	 */
-> +	return register_bpf_struct_ops(&bpf_memcg_ops_desc, bpf_memcg_ops);
+> +	ssize_t n;
+> +	int rfd, err;
+> +
+> +	rfd =3D openat(pfd, "memory.reclaim", O_RDWR);
+> +	if (rfd < 0) {
+> +		log_err("open memory.reclaim");
+> +		return -1;
+> +	}
+> +	n =3D write(rfd, RECLAIM_SZ, sizeof(RECLAIM_SZ) - 1);
+> +	err =3D n < 0 ? -errno : 0;
+> +	close(rfd);
+> +	if (err && err !=3D -EAGAIN) {
+> +		log_err("write memory.reclaim");
+> +		return -1;
+> +	}
+> +	return 0;
 > +}
 
 [Severity: Medium]
-Does bpf_memcg_ops_register() fail with -EINVAL at boot when
-CONFIG_CGROUP_BPF is disabled?
+Can trigger_reclaim() fail assertions when the host has swap enabled?
 
-mm/bpf_memcontrol.o is built whenever CONFIG_MEMCG and CONFIG_BPF_SYSCALL
-are enabled, and register_bpf_struct_ops() is active whenever
-CONFIG_BPF_JIT and CONFIG_BPF_SYSCALL are enabled, regardless of
-CONFIG_CGROUP_BPF.
+Writing RECLAIM_SZ ("1M") to memory.reclaim without swappiness=3D0 leaves
+user_proactive_reclaim() with MEMCG_RECLAIM_MAY_SWAP and default
+swappiness, so anonymous pages in the victim cgroup can be swapped out.
 
-In bpf_memcontrol_init() -> bpf_memcg_ops_register() ->
-btf_add_struct_ops(), cgroup_bpf_is_struct_ops_atype(CGROUP_MEMCG_OPS) hits
-the !CONFIG_CGROUP_BPF stub that returns false, so btf_add_struct_ops()
-returns -EINVAL and bpf_memcontrol_init() logs a warning and fails at boot.
+Because bpf_memcg_low_request() reads ctx.threshold from the previous
+pass's elow, a Phase 1 call that reclaims 1M in a single pass (such as
+one 2M THP) exits with seen_threshold still 0 and fails
+capped_threshold_nonzero.  In Phase 2, swapping during the
+memcg_low_reclaim retry can also lower usage below the prior elow and
+fail granted_threshold.
 
-Guarding the registration with IS_ENABLED(CONFIG_CGROUP_BPF) would avoid
-this failure.
+Passing "1M swappiness=3D0" in RECLAIM_SZ avoids anonymous swapout even
+when swap is enabled.
+
+> diff --git a/tools/testing/selftests/bpf/progs/memcg_ops_protection.c b/t=
+ools/testing/selftests/bpf/progs/memcg_ops_protection.c
+> new file mode 100644
+> index 0000000000000..47318a82d0125
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/progs/memcg_ops_protection.c
+> @@ -0,0 +1,82 @@
 
 [ ... ]
 
-> +	err =3D bpf_memcg_ops_register();
-> +	if (err)
-> +		pr_warn("error while registering bpf_memcg_ops: %d", err);
+> +/*
+> + * Toggled by the runner between phases, before each trigger.  A map rat=
+her
+> + * than a global: .bss is frozen once the skeleton is loaded, so the run=
+ner
+> + * can only read it from here on.
+> + */
+> +struct {
+> +	__uint(type, BPF_MAP_TYPE_ARRAY);
+> +	__uint(max_entries, 1);
+> +	__type(key, __u32);
+> +	__type(value, __u32);
+> +} cfg SEC(".maps");
 
 [Severity: Low]
-This pr_warn() format string is missing a trailing newline, leaving the
-printk record unterminated.
+Is the cfg map needed here?  In bpf_object__init_internal_map(), libbpf
+only freezes .rodata and .kconfig maps after load; .bss remains writable
+from userspace via skel->bss.  Toggling a .bss global directly would drop
+the cfg map, set_request(), and the inaccurate comments in both files.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797488932.gi=
-t.zhuhui@kylinos.cn?part=3D1
+t.zhuhui@kylinos.cn?part=3D6
