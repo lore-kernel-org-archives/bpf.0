@@ -1,105 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491320;
-	b=3cBu2LtOYH0WrPRfg6GewVrlSm8Osl1knugAhUyjohsLxjUtzTp6xC+k/3drfIH39eZk
-	 vmBruYg0e/pU1pnJwx0kGuvrTUJ/RCnFTscHUbrANUIAbv7PS1CE7f+fkjC8vvovr/QHT
-	 RcQKrdBS9+DFdcDNEkBZDdUlSJgoL2IUtFcbzOMMN1JTnczHA9geu6au2PEAKjj0oivLG
-	 vn2JiC8NQkIhnZR+19BW3RPJKdm+2/EffX79BXtqM01YIKDRbUZmOelD8Vax+O7cCwfiY
-	 yOQ/lq/hovgYEta+1CDkKDSj5Uex7sgWaqGFuCcsyjTpvyj39Rnts/3YjWC01X0ZPtQ==
+	t=1797491380;
+	b=Ypb0M/73ysAgoLC0hUKhdpkhZ94lkiEhjNJ33fKDMNzx/rfd578fyChHvi4uPBhCewmV
+	 pvedsGJLaCw8iEZhYfETqTcv+OBLZn1WWaWcmQ2tDQA85X1gMsq1GPREpFzoSFLkf01n/
+	 AIgPDmVIXZnpbr9OsCJk0Fmz75ylQmyHGTm4lA9WgW5v79I60EtE8rqDtO54efqjre2j2
+	 waZdw1o/psHUb6BNzdv6A+IFIR2V1Kq6x1WP0Fti3vJY2uNsqy//xBVKb43zs7wAeKFYd
+	 FakJO+JOfPcYYcBmcdAJHFvl/UH4ExaXlr1ICZjBnEC2tRoZpxkTmF0pwDalxKl1IfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491320;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sQCpLYF9zO+ep93mkKSDNN/F5fQSA0PMQ5Eky2zPYcU=;
-	b=0IOFSCU4ecf/wrh6OnIO2AQVjqawLPQN34DiOaTy+G3QMhLR8s9phS0zv2oLlfhyPwv+
-	 xOKE3I52QKbbeQ/V7mEBz+OINikkuo0RMz/UV8IQEXWKoR21KPOuDqbBnLPCh4kD9zuem
-	 g4xGkuH/yYoriyRfx/oB+UgDb1f+9BHnS2YbjuzSaO6z4GErYgiFCi3UxmhR5Xwh6f6Vz
-	 fUXxrFuSKyzvWyJChpguRM51swq6QtmT6Pgi1WO8UsPSFkntSyaMt8iSYTXR6s7WCf1mN
-	 MpSOLw0y/39rpUDNYH2moLPqn4vT7inqvuDFBmC/KyJM4CZ4PPEVxtZ6WFy0ZF3MRyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491380;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HcuTaohJ7OrHDZpk/IEgaQ2fYyiI0pX1bb4tHwrATAo=;
+	b=k/Wsa/UeXmZhMoj07YZPBG1QJKw/ffvZKLXITSsFNmz+zILZCKGHFaKvzUUwj7jFa5Vn
+	 5jAAQK6jVbMlZBZ19Smv4orOJ1D6MO4o4XgVanxiMb0azrYv8r1zP/K5BDgT+H9kkCBQq
+	 ESqLOH/Gw4JsBHA2SuvIMOiTzQF8riCJSL4JI0flDn6/zvRHHfJH7l9tkQKVxG/oNl4LF
+	 ZBptx3PHint7U7FtoJSqrEBfc5CWwQxTprb2W5A23l+hfEMSugqi3umIvR7FdzTIAKKPu
+	 IF7ed8l42CB1JfsXf/Acd3HE3DWahnPb5BU3DgQYbLAiec+IS2uXk9TRW5bT48hLFoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gSMO9fbL;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=AKZv30NS;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgaDtwTg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EF4606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 07:08:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2EF4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C32E606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 07:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gSMO9fbL;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=AKZv30NS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797491318;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sQCpLYF9zO+ep93mkKSDNN/F5fQSA0PMQ5Eky2zPYcU=;
-	b=gSMO9fbLbWHAjVx6gXuF1jR+QtII0yfKh3mhf1iQ9pOcl5tVBJ7m03m2YZZIGtRIs6z1zg
-	SPxUmkjk0rQzIzpKJHeS2S7MHU6kym0rhE1bJWgHcjoQxr9j9fLkv3qTyFy7CKvBBmlPA4
-	BLil5mHsjyatGagxQbFygXmMAOrG5lQ=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-213-XYVfqbOEP5GuWhR4jdOrng-1; Thu, 17 Dec 2026 07:08:37 +0000
-X-MC-Unique: XYVfqbOEP5GuWhR4jdOrng-1
-X-Mimecast-MFC-AGG-ID: XYVfqbOEP5GuWhR4jdOrng_1797491316
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bd84319f38so3451135e9.1
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 23:08:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797491316; x=1798096116; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sQCpLYF9zO+ep93mkKSDNN/F5fQSA0PMQ5Eky2zPYcU=;
-        b=AKZv30NSCP19c3FjG6EUJncx9rY/69QLOTaiFhIojmCNDrViwi3h7jXOHrkQlk7g8n
-         WZAhQTKTX3gdphxGCQY7N9LNPOgfORJNt2w1AkT+6P7/tiuchwcqr2ilyT4FCNeen6wf
-         Cva47LRo0XabIbbbBp4hUwjRHIi2kabSNy3A06mCAtAUq/L9QdOXcPAxBzH4lauWXxlC
-         V/fxSWcnV54YpOA7Ep+obd7HJ9mHfzr+qPL17yCXXxBGVrO1uaqdfPE5LW5WZd2KW5vW
-         N7mEZC9CDnka4e6uX8uTneokEFe1V9QVHCdFiBsaMmwaa211NHKku6kKuHBSpH4WTmj/
-         HRZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797491316; x=1798096116;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sQCpLYF9zO+ep93mkKSDNN/F5fQSA0PMQ5Eky2zPYcU=;
-        b=HHnWYdo6tcqz7b/dX6Nc+Vluk0GWgyRMdU3M8/gWYFYxjHTirPZNToF7henCXK+HPl
-         xW/+PbuJaHSEPp3JIoxg2SVFqa9jCeqOw4ZdWIpBvDmaTG59KuKeVNbBvTWSFKCLagR2
-         crGDHnwxHaEkp5MNsn5yJkTDdtURJ1NY7HNI9WxAxt51BCg4xbRm1+SC3cXw9A985wmV
-         qxNV3EkCcxesJY4vwrtWUYPyGEP29wta2Nw0txxl6Q2IWGXCCKx1/9geegPx08Ld+5+8
-         t5Y16Kv73lgMCMU0JUlPacbBomRs1oF1kBcxtse8AgNQCZXCx9I0MDjgmqIxkMJ+DABq
-         RWhQ==
-X-Gm-Message-State: AB4q+uExjR2mJxIioVS9awDFJupBmTfalD9ysKcy6LsloFbZTKV/Ssyf
-	9O0+jO5d71vGZUyRnu8vVq3+zqs+iG4X/XRgiJg/IHm3hhid5+6ANIAsOLYRg4N1vRJxezyX/qY
-	sfzhwZaBXIRDl04La4YHkXyV6nWvUUV1FqfhY8OiMGBkLRPIkpMwu
-X-Gm-Gg: AZFdTZfVyIFeI0Odhca7HtuBRtF8O+iEGDiB1EBXFQg5PDBBD3mHENiznXB22YYD7ff
-	uq1UNI9Lcjn+aPOmq/tFdrrVO7Ufs3Fo7TSM2U2Pu5CUm35v9OpRm2Dy2dbpzks8sThHnnGLIvf
-	MgEfmPqWwGopZlJMI4q6pYU/bAd3ojyzkWkd7uHjFoO6NUmSdDZhn2r3WpoPCD0lGNNcTtxhCWO
-	K5RnPoEtBVlamhAjzgGlDcdcIYe33ihq0+mKjNQRAe6XVZkQrUTnVpb9sAniKuKdPaZyE1zYmJp
-	W5VDtQd7PdFCjuKJXg3PqniV2PeOEtv0iFlQ8j9lpbYWtOqbq6AmLTxCsztFlGwnujRbldBNX+g
-	YNDhnM+XHiOKILWeS/Zpdy0SsVyYATCPb1Ez36MItQFcoygRkunHGlVgybb54w16FJ9tzy3mTgw
-	G8c5g=
-X-Received: by 2002:a05:600c:19cb:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bd9e126f56mr15586755e9.30.1797491315913;
-        Wed, 16 Dec 2026 23:08:35 -0800 (PST)
-X-Received: by 2002:a05:600c:19cb:b0:4bc:39f8:eae4 with SMTP id 5b1f17b1804b1-4bd9e126f56mr15586105e9.30.1797491315469;
-        Wed, 16 Dec 2026 23:08:35 -0800 (PST)
-Received: from [192.168.0.101] (185-219-167-205-static.vivo.cz. [185.219.167.205])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm185261795e9.0.2026.12.16.23.08.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 23:08:35 -0800 (PST)
-Message-ID: <ced10bd1-13a7-44e3-b3d6-4fba169b0409@redhat.com>
-Date: Thu, 17 Dec 2026 08:08:32 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgaDtwTg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B351F00936;
+	Thu, 17 Dec 2026 07:09:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797491379;
+	bh=HcuTaohJ7OrHDZpk/IEgaQ2fYyiI0pX1bb4tHwrATAo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DgaDtwTgjQv8uvzi1VQQ2C70WPBTIgbNytM2cXstG6WEKEoFPdAr4fGgBe4JLoQOo
+	 WiIMZEMMZHjJc7XY5ZDjzfrfsQMiXVm2VO+kuCvhvNnSZVRqDBhOcVcumCRr44v0Rr
+	 M+nj5Eu/geT28h3fPVeekyrc6A2V46qcXfXz1LT0VXxJpft9Zwu5/7DUC3JZxefQrf
+	 BolI+lbdce9WJNiS10j0jFVdkNj4Dx4aii17cQCG2rj76KsaLnFermmEyT5rXbKBlp
+	 GFPkjovK4Lp2IuXCHANXR5kHNJRpYYmuAOpG/U7XdxoqMc2B19LHCUAnCoPKl49T4E
+	 80liZcZIcVdGw==
+Message-ID: <sashiko-outbox-274661@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH bpf-next v3 4/6] selftests/bpf: add a prog_tests
+ runner for memcg_ops_lockholder
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hui Zhu" <hui.zhu@linux.dev>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "John Fastabend" <john.fastabend@gmail.com>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Song
+ Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
+ Olsa" <jolsa@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "JP
+ Kobryn" <jp.kobryn@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Shuah
+ Khan" <shuah@kernel.org>, davem@davemloft.net, "Jakub Kicinski" <kuba@kernel.org>, "Jesper
+ Dangaard Brouer" <hawk@kernel.org>, "Stanislav Fomichev" <sdf@fomichev.me>, "KP
+ Singh" <kpsingh@kernel.org>, "Tao Chen" <chen.dylane@linux.dev>, "Mykyta
+ Yatsenko" <yatsenko@meta.com>, "Leon Hwang" <leon.hwang@linux.dev>, "Anton
+ Protopopov" <a.s.protopopov@gmail.com>, "Amery Hung" <ameryhung@gmail.com>, "Tobias
+ Klauser" <tklauser@distanz.ch>, "Eyal Birger" <eyal.birger@gmail.com>, "Rong
+ Tao" <rongtao@cestc.cn>, "Hao Luo" <haoluo@google.com>, "Peter Zijlstra" <peterz@infradead.org>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Nathan Chancellor" <nathan@kernel.org>, "Kees
+ Cook" <kees@kernel.org>, "Tejun Heo" <tj@kernel.org>, "Jeff Xu" <jeffxu@chromium.org>, mkoutny@suse.com, "Jan
+ Hendrik Farr" <kernel@jfarr.cc>, "Christian Brauner" <brauner@kernel.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Brian Gerst" <brgerst@gmail.com>, "Masahiro
+ Yamada" <masahiroy@kernel.org>, "Willem de Bruijn" <willemb@google.com>, "Jason
+ Xing" <kerneljasonxing@gmail.com>, "Paul Chaignon" <paul.chaignon@gmail.com>, "Lance
+ Yang" <lance.yang@linux.dev>, "Jiayuan Chen" <jiayuan.chen@linux.dev>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry
+ Song" <baohua@kernel.org>, "Geliang Tang" <geliang@kernel.org>, bpf@vger.kernel.org, linux-mm@kvack.org
+Cc: "Hui Zhu" <zhuhui@kylinos.cn>
+In-Reply-To: <58259e8c149d4128232d73fdced3a1f9899de2d3.1797488932.git.zhuhui@kylinos.cn>
+References: <cover.1797488932.git.zhuhui@kylinos.cn>
+ <58259e8c149d4128232d73fdced3a1f9899de2d3.1797488932.git.zhuhui@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -109,186 +85,275 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 2/4] bpf: Flush branch predictors before
- classic progs on nohz_full CPUs
-To: Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Thomas Gleixner <tglx@kernel.org>,
- Borislav Petkov <bp@alien8.de>, Peter Zijlstra <peterz@infradead.org>,
- Josh Poimboeuf <jpoimboe@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, Valentin Schneider <vschneid@redhat.com>,
- Tomas Glozar <tglozar@redhat.com>,
- Anna-Maria Behnsen <anna-maria@linutronix.de>,
- Frederic Weisbecker <frederic@kernel.org>
-References: <cover.1796999810.git.vmalik@redhat.com>
- <32465d9850ed0b3bf1a32dcca6dc3657b4efbb68.1796999810.git.vmalik@redhat.com>
- <DNII70NNQ3TZ.2JAR26TBGNRTP@gmail.com>
- <rzcxk5ds6es4axxyc6tzdtjhffywo2owmwww322bpjdo52nt4l@usfapve3khih>
-From: Viktor Malik <vmalik@redhat.com>
-Content-Language: en-US
-In-Reply-To: <rzcxk5ds6es4axxyc6tzdtjhffywo2owmwww322bpjdo52nt4l@usfapve3khih>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 17 Dec 2026 07:09:36 +0000
 
-On 12/15/26 09:56, Pawan Gupta wrote:
-> On Fri, Dec 11, 2026 at 09:26:43PM -0800, Alexei Starovoitov wrote:
->> On Fri, Dec 11, 2026 at 06:42 AM Viktor Malik <vmalik@redhat.com> wrote:
->>> To address the issue, introduce an alternative mechanism on nohz_full
->>> CPUs - flushing before each unprivileged cBPF program execution in
->>> __bpf_prog_run(). This will allow to omit nohz_full CPUs from broadcast
->>
->> This still penalizes eBPF.
->> bpf_pred_flush_enabled is on by default with eIBRS, even without
->> nohz_full. Every run of XDP, tc, cgroup prog now does:
->>
->>       jmp   1f                // bpf_pred_flush_enabled
->>   2:  <call the prog>
->>
->>   1:  testb $0x4,0x4(%rdx)    // prog->unpriv_cbpf
->>       je    2b
->>
->> A check in __bpf_prog_run() is not an option.
->>
->>> flushes while keeping the mitigation in place, since unprivileged cBPF
->>> programs reusing stale branch predictors are the real attack space. For
->>
->> IBPB before the run is not enough, it seems. The prediction from
->> the last run stays. Say A and B are unprivileged filters:
->>
->>   nohz_full CPU                        HK CPU
->>   IBPB
->>   sk_filter() calls A
->>                                        free A
->>                                        B reuses the chunks of A
->>                                        IBPB on HK CPUs only
->>   sk_filter() calls root's filter
->>     unpriv_cbpf == 0, no IBPB
->>     predicts A, speculates into B
->>
->>> +static void bpf_flush_pred_local(const struct bpf_prog *prog);
->>
->> x86 defconfig doesn't build. The CONFIG_BPF_JIT=n stub is still missing.
->>
->>>  	cant_migrate();
->>> +	bpf_flush_pred_local(prog);
->>
->> In the v1 thread you said it's more efficient than separate packs.
->> I don't think so. A socket filter does IBPB for every packet.
->> A seccomp filter does it for every syscall that misses seccomp cache.
->>
->> Let's give unprivileged cBPF its own packs. eBPF never gets into them.
->> Then it's enough to mark the CPU in the epilogue of unprivileged cBPF.
->>
->> What a nohz_full CPU pays:
->>
->>                             today       v2       diff below
->>   ------------------------  ----------  -------  --------------------
->>   eBPF run                  -           3 insns  -
->>   unprivileged cBPF run     -           IBPB     1 store
->>   cBPF reuses dirty chunks  IPI + IBPB  -        IPI + IBPB if marked
->>   cBPF needs a new pack     IPI + IBPB  -        IPI + IBPB
->>
->> A new pack does flush_tlb_all() in set_memory_rox() anyway.
->> bpf_mt() can migrate when nft_compat calls it, so the diff pins it.
->>
->> No need for unpriv_cbpf, the 2nd static call and the exports.
->>
->> There are no numbers in v1 or v2.
->> Pls add max latency on the nohz_full CPU, before and after.
->>
->> Pls respin with this instead of patches 1-4.
->>
->> diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
->> index 4ced10c..c6ed7f7 100644
->> --- a/arch/x86/kernel/cpu/bugs.c
->> +++ b/arch/x86/kernel/cpu/bugs.c
->> @@ -13,6 +13,7 @@
->>  #include <linux/module.h>
->>  #include <linux/nospec.h>
->>  #include <linux/prctl.h>
->> +#include <linux/sched/isolation.h>
->>  #include <linux/sched/smt.h>
->>  #include <linux/pgtable.h>
->>  #include <linux/bpf.h>
->> @@ -2253,12 +2254,19 @@ static void __init spectre_v2_update_mitigation(void)
->>  #ifdef CONFIG_BPF_JIT
->>  static void __bpf_arch_ibpb(void *unused)
->>  {
->> +	this_cpu_write(bpf_pred_dirty, false);
->>  	write_ibpb();
->>  }
->>  
->> +static bool bpf_cpu_needs_ibpb(int cpu, void *unused)
->> +{
->> +	return housekeeping_cpu(cpu, HK_TYPE_KERNEL_NOISE) ||
->> +	       READ_ONCE(per_cpu(bpf_pred_dirty, cpu));
-> 
-> Since now we are already tracking which CPUs ran cBPF, why not just send
-> IPIs to only the CPUs that set bpf_pred_dirty?
-> 
->> +}
->> +
->>  void bpf_arch_ibpb(void)
->>  {
->> -	on_each_cpu(__bpf_arch_ibpb, NULL, 1);
->> +	on_each_cpu_cond(bpf_cpu_needs_ibpb, __bpf_arch_ibpb, NULL, 1);
->>  }
->>  
->>  static bool __init cpu_wants_ibpb_bpf(void)
->> diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
->> index 85bae9e..c8d0bc0 100644
->> --- a/arch/x86/net/bpf_jit_comp.c
->> +++ b/arch/x86/net/bpf_jit_comp.c
->> @@ -13,6 +13,7 @@
->>  #include <linux/bpf_unwind.h>
->>  #include <linux/bpf_verifier.h>
->>  #include <linux/memory.h>
->> +#include <linux/sched/isolation.h>
->>  #include <linux/sort.h>
->>  #include <linux/extable.h>
->>  #include <asm/extable.h>
->> @@ -4403,6 +4404,13 @@ emit_jmp:
->>  			    !ns_capable_noaudit(&init_user_ns, CAP_SYS_ADMIN)) {
->>  				if (emit_spectre_bhb_barrier(&prog, ip, bpf_prog))
->>  					return -EINVAL;
->> +				if (static_branch_unlikely(&bpf_pred_flush_enabled) &&
->> +				    housekeeping_enabled(HK_TYPE_KERNEL_NOISE)) {
-> 
-> This(and other) housekeeping conditions can then go away. If a CPU
-> (isolated or not) ran a cBPF program, it gets an IBPB, otherwise not?
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [Medium] selftests/bpf: hardcoded 4K page sizing in breach_and_churn()
+  fails on 64K
+- [Medium] selftests/bpf: unpinned anonymous overage swapped out in
+  breach_and_churn()
+- [Medium] selftests/bpf: hook attachment order race in
+  test_memcg_ops_lockholder()
+- [Medium] bpf: parallel test_memcg_ops_lockholder() races with global
+  rwsem hooks
+- [Low] selftests/bpf: missing inotify skip handling and
+  CONFIG_INOTIFY_USER config
+- [Low] selftests/bpf: memory.high reset before report_cgroup() and
+  signal omitted
+- [Low] selftests/bpf: child stderr lost under test_progs stdio hijack
+  and _exit()
+- [Low] bpf: race on .bss reads before link detach in
+  test_memcg_ops_lockholder()
+- [Low] bpf: parent stays in over-high cgroup in
+  test_memcg_ops_lockholder()
+--
 
-In such a case, we would separate unprivileged cBPF programs into their
-own packs every time the mitigation is armed. That should allow to
-further clean up bpf_prog_pack_alloc() because we can unify the code
-paths for clean pack selection and pack separation.
+commit 91a89e9a20e2b65b238cc320b192c19d02cdd57d
+Author: Hui Zhu <zhuhui@kylinos.cn>
 
-As a consequence, every time the mitigation is armed (with eIBRS), this
-is going to introduce small overheads:
-- one extra instruction in each unprivileged cBPF program
-- one extra 2MB pack to hold unprivileged cBPF programs
+selftests/bpf: add a prog_tests runner for memcg_ops_lockholder
 
-Since eBPF are not affected at all, I hope this is deemed as acceptable.
+This commit adds a BPF prog_tests runner that puts a cgroup over
+memory.high, triggers fsnotify charges from the kernfs notify worker while
+holding cgroupfs locks, and verifies that the memcg_ops_lockholder policy
+defers inline enforcement.
 
-Viktor
+> diff --git a/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.=
+c b/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
+> new file mode 100644
+> index 0000000000000..4fdf2294f44c4
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/memcg_ops_lockholder.c
 
-> 
-> This should help fix the other regression report (without nohz_full):
-> 
-> https://lore.kernel.org/all/202608191340.98574fe2-lkp@intel.com/
-> 
->> +					/* mov byte ptr gs:[bpf_pred_dirty], 1 */
->> +					EMIT4_off32(0x65, 0xC6, 0x04, 0x25,
->> +						    (u32)(unsigned long)&bpf_pred_dirty);
->> +					EMIT1(1);
->> +				}
-> 
+[ ... ]
 
+> +#define MEM_HIGH	"1M"
+> +#define OVERAGE_SZ	(8UL << 20)
+> +#define RETOUCH_SZ	(2UL << 20)
+> +#define NR_WATCHES	64
+
+[Severity: Medium]
+Will these hardcoded 4K-based sizes cause the test to time out and fail on
+64K-page kernels?
+
+MEMCG_CHARGE_BATCH is 64 pages (4 MiB on 64K pages), so faulting RETOUCH_SZ
+(32 pages) only triggers a single try_charge_memcg() stock miss and leaves
+current->memcg_nr_pages_over_high at 64, which does not exceed
+MEMCG_CHARGE_BATCH.  Likewise, __obj_cgroup_charge() rounds each obj_stock
+miss up to PAGE_SIZE (64 KiB), so 64 inotify watches (~9 KiB per
+notification) cannot drain the per-cpu obj_stock to reach a second
+try_charge_memcg() miss.  As a result, bpf_memcg_high_defer() is never
+invoked and the parent polls for 20 seconds before failing on deferrals.
+Scaling the sizes with sysconf(_SC_PAGESIZE) would avoid this.
+
+[ ... ]
+
+> +	for (i =3D 0; i < NR_WATCHES; i++) {
+> +		fd =3D inotify_init1(IN_NONBLOCK);
+> +		if (fd < 0)
+> +			break;
+> +		for (j =3D 0; j < ARRAY_SIZE(files); j++) {
+> +			if (inotify_add_watch(fd, files[j], IN_MODIFY) >=3D 0)
+> +				continue;
+> +			fprintf(stderr, "child: watch %s: %s\n", files[j],
+> +				strerror(errno));
+> +			return -1;
+> +		}
+> +		/* Left open on purpose: the fds die with this task. */
+> +	}
+> +
+> +	if (i < MIN_WATCHES) {
+> +		fprintf(stderr, "child: only %d inotify instances: %s\n", i,
+> +			strerror(errno));
+> +		return -1;
+> +	}
+
+[Severity: Low]
+Should inotify_init1() failing with ENOSYS or EMFILE skip the test instead
+of failing it?
+
+When CONFIG_INOTIFY_USER is disabled or fs.inotify.max_user_instances
+leaves fewer than MIN_WATCHES instances available, watch_memory_events()
+returns -1, the child calls _exit(1), and the parent fails on
+ASSERT_GT(skel->bss->deferrals, 0ULL, "deferrals") without checking for a
+skip exit code.  Using a dedicated exit code to call test__skip() with a
+reason string would match kselftest policy, and CONFIG_INOTIFY_USER=3Dy
+should also be added to tools/testing/selftests/bpf/config.
+
+[ ... ]
+
+> +	if (fchdir(cgfd)) {
+> +		fprintf(stderr, "child: fchdir: %s\n", strerror(errno));
+> +		_exit(1);
+> +	}
+
+[Severity: Low]
+Are these child fprintf(stderr, ...) diagnostics lost under test_progs?
+
+In default and parallel (-j) runs, test_progs redirects stdout and stderr
+via open_memstream() to a parent-owned in-memory buffer.  After fork(), the
+child writes to its private copy-on-write buffer and exits with _exit(1)
+without flushing, so every error message in watch_memory_events() and
+breach_and_churn() is silently discarded and all failure paths collapse to
+exit status 1.
+
+[ ... ]
+
+> +	mem =3D mmap(NULL, OVERAGE_SZ, PROT_READ | PROT_WRITE,
+> +		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+> +	if (mem =3D=3D MAP_FAILED) {
+> +		fprintf(stderr, "child: mmap: %s\n", strerror(errno));
+> +		_exit(1);
+> +	}
+> +	memset(mem, 0xa5, OVERAGE_SZ);
+> +
+> +	/*
+> +	 * The helpers name the workdir after the pid of the test, so from a
+> +	 * child it takes the _parent() variant to find the same one.
+> +	 */
+> +	if (write_cgroup_file_parent(CGROUP_PATH, "memory.high", MEM_HIGH)) {
+> +		fprintf(stderr, "child: cannot set memory.high\n");
+> +		_exit(1);
+> +	}
+
+[Severity: Medium]
+Can this anonymous overage be swapped out when swap is enabled on the host?
+
+Neither memory.swap.max is set to 0 nor are the pages pinned with mlock().
+When memory.high is lowered to 1M, memory_high_write() synchronously calls
+try_to_free_mem_cgroup_pages() with MEMCG_RECLAIM_MAY_SWAP, swapping out
+the anonymous pages down to memory.high, and reclaim_high() does the same
+after the retouch.  Once memory.current drops below memory.high,
+kernfs_notify_workfn() never sees an over-high breach and the test times
+out after 20 seconds with zero deferrals.
+
+[ ... ]
+
+> +void test_memcg_ops_lockholder(void)
+
+[Severity: Medium]
+Should this be serial_test_memcg_ops_lockholder() instead of a parallel
+test?
+
+Under test_progs -j, this test attaches nine global rw_semaphore
+fentry/fexit trampolines and an unscoped
+fentry/__mem_cgroup_handle_over_high hook (over_high_enter) while ops_link
+only covers CGROUP_PATH.  Concurrent workers touching cgroupfs can hit the
+attach window and leak per-task lock depth, or trigger over_high_enter()
+from another cgroup and increment violations, causing flaky failures as
+well as system-wide rw_semaphore trampoline overhead across parallel
+workers.
+
+[ ... ]
+
+> +	cgfd =3D test__join_cgroup(CGROUP_PATH);
+> +	if (!ASSERT_GE(cgfd, 0, "join_cgroup"))
+> +		return;
+
+[Severity: Low]
+Does keeping the parent test_progs process inside CGROUP_PATH expose it to
+the same 2-second memory.high throttle?
+
+After fork(), copy-on-write faults or allocations during polling and
+teardown (such as write_cgroup_file() resetting memory.high to max) charge
+CGROUP_PATH while it is over its 1M limit, sending the parent into
+__mem_cgroup_handle_over_high() for up to MEMCG_MAX_HIGH_DELAY_JIFFIES.
+Creating the cgroup with create_and_get_cgroup() and moving only the child
+into it, as serial_test_arena_memcg() does, would keep the parent out of
+the throttled cgroup.
+
+[ ... ]
+
+> +	/* The hooks and the syscall program: only the hooks get attached. */
+> +	bpf_object__for_each_program(prog, skel->obj) {
+> +		if (bpf_program__type(prog) !=3D BPF_PROG_TYPE_TRACING)
+> +			continue;
+> +
+> +		if (!ASSERT_LT(nr_links, MAX_LINKS, "nr_links"))
+> +			goto done;
+> +
+> +		links[nr_links] =3D bpf_program__attach(prog);
+> +		if (!ASSERT_OK_PTR(links[nr_links], bpf_program__name(prog)))
+> +			goto done;
+> +		nr_links++;
+> +	}
+> +
+> +	ops_link =3D bpf_map__attach_cgroup_opts(skel->maps.kernfs_lockholder,
+> +					       cgfd, NULL);
+> +	if (!ASSERT_OK_PTR(ops_link, "attach_ops"))
+> +		goto done;
+
+[Severity: Medium]
+Can attaching the tracing hooks in ELF section order leak per-task lock
+depth and trigger spurious violations or false deferrals?
+
+In progs/memcg_ops_lockholder.c, the seven fexit/down_* hooks precede
+fentry/up_read, fentry/up_write, and over_high_enter.  Because each
+bpf_program__attach() is a separate syscall, another task can acquire and
+release a tracked kernfs rwsem in the gap between attaching down_* and
+up_*:
+
+CPU0 (test_progs)                  CPU1 (concurrent task)
+bpf_program__attach(down_*)
+                                   down_read(kernfs_rwsem)
+                                     note_acquire() -> st->depth =3D 1
+                                   up_read(kernfs_rwsem)
+                                     (up_read_enter not attached yet)
+bpf_program__attach(up_*)
+                                   __mem_cgroup_handle_over_high()
+                                     over_high_enter()  <-- st->depth > 0
+
+That task permanently keeps st->depth > 0 even without holding any lock,
+which causes either spurious violations or false deferrals.  Attaching
+up_read_enter and up_write_enter before the down_* hooks avoids this since
+note_release() already ignores unmatched releases.  Similarly,
+over_high_enter is attached before ops_link, so global violation counting
+starts before the deferral policy is active; attaching ops_link before
+over_high_enter closes that window.
+
+[ ... ]
+
+> +	write_cgroup_file(CGROUP_PATH, "memory.high", "max");
+> +
+> +	if (!ASSERT_GT(skel->bss->deferrals, 0ULL, "deferrals")) {
+> +		report_cgroup(status, exited && WIFEXITED(status));
+
+[Severity: Low]
+Does resetting memory.high to max here defeat the diagnostic in
+report_cgroup()?
+
+report_cgroup() reads memory.high to show whether pressure was active, so
+calling write_cgroup_file() first makes it always print memory.high=3Dmax.
+Also, passing exited && WIFEXITED(status) drops the termination signal if
+the child died unexpectedly with WIFSIGNALED(status).
+
+[ ... ]
+
+> +	/* A holder that reached inline enforcement means the policy failed. */
+> +	ASSERT_EQ(skel->bss->violations, 0ULL, "violations");
+> +	/* An untracked holder would have passed for the wrong reason. */
+> +	ASSERT_EQ(skel->bss->mark_failures, 0ULL, "mark_failures");
+> +
+> +done:
+> +	bpf_link__destroy(ops_link);
+> +	for (i =3D 0; i < nr_links; i++)
+> +		bpf_link__destroy(links[i]);
+
+[Severity: Low]
+Should the tracing links be detached before asserting violations and
+mark_failures?
+
+The polling loop exits on the first deferral while kernfs_notify_workfn()
+may still be delivering inotify events and updating the .bss counters via
+__sync_fetch_and_add(), so checking violations and mark_failures before
+destroying links[] (and destroying ops_link before links[]) can miss late
+updates or race with active hooks.  The plain non-atomic load of
+skel->bss->deferrals in the polling loop also races with those concurrent
+kernel atomics, since bpftool strips qualifiers from .bss skeleton fields;
+using __atomic_load_n() while polling and detaching the tracing links
+before ops_link and the final assertions would avoid both races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797488932.gi=
+t.zhuhui@kylinos.cn?part=3D4
