@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.215
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797470717;
-	b=WjFU8QQ3T6/eMHAGlwg/WIDa2rnGl+U6XyvYGaoP8mbTQtZcbuIYlB9ahaN6wc+IV4bh
-	 Cib9Dn8q//rpxkQZm7A4XxbuDMrl5QahCA2fAKPlPc/Xc8dcE/CSTAfaRqTQ4fILTAtmA
-	 Qe8h8Xg3EXn5lS4aEaB2ZHzTwYzrfYXN53DKg7PIy7DCa+FxcjqPmLEqHDs5/wSn/MAbh
-	 JUdL9w6S47Xvpzg3vJwTYg5GduHmYpjCobr0imQ6TaFiJ/9WwxS7bdWiNcGNsDPsbt8U+
-	 NRFDBKUe2EQ1Hcui/XGVjBHW7kKUJ7HrDGYPMIrom/PxnO5VScyixhQXYcAIZqetxXA==
+	t=1797471450;
+	b=r2PDdE12lCFp4hOz7A+D1R+COv74GaVazLJkt3lgBrcCAgCr9x9z2cgS1TVmmhr13/2g
+	 z1YD+QEGmCKRA4eSSyfg/mjrHQw6R5tA65fV8tUnlls1rjTfRgy4ybaiQzIT2Q4NnNGUw
+	 VJwc4ip7oqWNsn3q5zoUfZpdMwQ6IsMFU2tmWq3xTHqd0pFAuyNItujeF7BOPcCOtgveO
+	 1UPX3/k0wEYllf177Sjlzwvnjgu9eajGd9VT5VGzr2321EIlyxqvn1ysgSfR7dINlGhbs
+	 uNDDlswwZFItq3mgYBosV4S3evPXOvcCkqyhioWjZ9+YMQ1dBJzhEf4LmFsL+Q5T3Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797470717;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=aDZLtibfAA6SIh6MT9X/QLLn9rufv8O9XON1ugd2MOc=;
-	b=gxJFX9EqH2VKgI6uOcYDRzSlKJO+gamUEqQ770kwJfCOPG7UuYiPJaIL5zeysYCVLksR
-	 K8qqzkNVHrPE9kMHc0OhhZLvgvUo+LjWdBIAY7zRaQ93kxZ1kE0cmsRdcZ90jRLFHpMEb
-	 /IU/ZfatNSZ4XLz+PzzR8WOCcVv2Zw9U6EtpG1xKe15Uqaenk3IUKACPTcqmY8zVxoiT+
-	 7wvaEMKWmOXFlUwAEXLmCRnYsPjq3mEdstxUtx0oiHQulJXck3OW6oDM7uU8Ra3iR0Fjb
-	 jXsSxEeVLxcBqG79SNWN7fC59xkM0FAy3rEkS8XCnuWFcG+kZvTKNIX2lPnaXKoGXQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471450;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=qdkRjyoNszaeUPWyyhV908zaokGwYPZJ/Phvq03UFGM=;
+	b=kUPbhAMxLLRUFqCzscYDUZSU3kxBbGKSprC23tMIWmvPe4Zv11trkSZZnaB3YlAAYJAs
+	 X0A8CfcztZLEJwfw8tKL4GheD48rMLQToIJYVMIbR5pLpAg3o2eWbRlCMHu1PATUvBbtL
+	 9a4fNgkOJnXnOeL/b7xYApdaFSFHHkAiWoKbCSSnNTj/hb2Egt5wH6h1CEPJE30ReBePu
+	 s/4sMcDcg8/5RaDy9s9W0KLCallLPI7ka3vWmUtOYQVMsHJsh+Plp0qRh3MQJFwtemtbr
+	 SD2u0yfTvdESpNq7L6FXX7Qwi7+JkKGrSPT5y/5UyTMRbjorxoyhlZk39gOdvOTadPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rO9sqVPj;
-	arc=none smtp.remote-ip=91.218.175.215
-Received: from mta0.migadu.com (out-215.mta0.migadu.com [91.218.175.215])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="Gkw/v3Qq";
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A8A606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 01:25:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2A8A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377B7606A31D;
+	Thu, 17 Dec 2026 01:37:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 377B7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rO9sqVPj
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=doKgeDlIwuZfClrBp8n49u6JZWC8D6b3VmH6d6UL8Y0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797470713; v=1; x=1798075513;
- b=rO9sqVPjq2lyozEwvz18p9ruLTcGq/YQHRh6perB796nCjgiA6O/FTLshKCJKEKTKb+ILmj/
- cw5Zvj6Z8i1VriuGYQT3G2hnyORoEFq2D3elNZvdIB9Es/0L36zV1NZSjiEb++9cdLtZPoR5Oe6
- PljStP0jyCvRuy74SI7k0+2Q=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 628353227a7281f4;
-	Thu, 17 Dec 2026 01:25:11 +0000
-X-Mizu-Trace-ID: 628353227a7281f4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev>
-Date: Wed, 16 Dec 2026 17:25:05 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Gkw/v3Qq
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=qdkRjyoNszaeUPWyyhV908zaokGwYPZJ/Phvq03UFGM=;
+	b=Gkw/v3QqVFN+7FS5k88IzZEwpyUW/zGNOANIcEfY3/vU+/vQlK9DGeBDLc2+j77UjZXw5vTr0
+	epvjM5g3odDqrWSTjO4RqyiC8BV78GyaqshZw6JXWjrwHvQHnBw7LMGHjcxLJQfQlWYy/mV1o1l
+	Zw3LzVyvSFUYTdOIOXLt2GE=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jqYJN6lBlzcb15;
+	Thu, 17 Dec 2026 09:35:32 +0800 (CST)
+Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
+	by mail.maildlp.com (Postfix) with ESMTPS id 66F734058C;
+	Thu, 17 Dec 2026 09:37:18 +0800 (CST)
+Received: from [10.67.110.140] (10.67.110.140) by
+ whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 17 Dec 2026 09:37:16 +0800
+Message-ID: <06b11bd7-68ac-4bf0-a76c-fa87706e12d3@huawei.com>
+Date: Thu, 17 Dec 2026 09:37:15 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,33 +63,51 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
- mmap_lock is busy
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
- peterz@infradead.org, ljs@kernel.org, jannh@google.com
-Cc: eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org,
- jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org,
- surenb@google.com, david@kernel.org, vbabka@kernel.org, hughd@google.com,
- kees@kernel.org, mingo@redhat.com, tglx@kernel.org, x86@kernel.org,
- gourry@gourry.net, martin.kelly@crowdstrike.com,
- andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
+Subject: Re: [PATCH v5 5/8] lockdown: drop an unused include and move
+ lockdown_reasons
+To: Paul Moore <paul@paul-moore.com>, <nicolas.bouchinet@oss.cyber.gouv.fr>
+CC: <xiujianfeng@huawei.com>, <jmorris@namei.org>, <serge@hallyn.com>,
+	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <maguicai@kylinos.cn>,
+	<linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
+	<lujialin4@huawei.com>
+References: <20261207114433.2340643-1-caixinchen1@huawei.com>
+ <20261207114433.2340643-6-caixinchen1@huawei.com>
+ <CAHC9VhRF-8_nNWYGNobgMsXKXTDMwB63gugN25PTDNCgJWvr8A@mail.gmail.com>
 Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Cai Xinchen <caixinchen1@huawei.com>
+In-Reply-To: <CAHC9VhRF-8_nNWYGNobgMsXKXTDMwB63gugN25PTDNCgJWvr8A@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemk100010.china.huawei.com (7.152.184.41)
 
-On 12/16/26 2:08 PM, Alexei Starovoitov wrote:
-> On Tue, Dec 15, 2026 at 07:41 PM JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev> wrote:
->> Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
->> I can rebase onto another tree if preferred.
-> 
-> Once you respin the patches 1-3 should probably go via tip tree.
-> Later selftest/bpf can be applied via bpf-next.
+Hi, Paul
 
-Ack. Will do.
+Can this patch also be brought to lsm/dev? If there is no patch 4, the
+lockdown_reasons in lsm_audit.c will not be removed, and thus it will 
+still need
+to be declared in security.h.
+
+On 12/10/2026 4:20 AM, Paul Moore wrote:
+> On Mon, Dec 7, 2026 at 6:13 AM Cai Xinchen <caixinchen1@huawei.com> wrote:
+>> linux/export.h is not needed since the file has no EXPORT_SYMBOL() usage.
+>>
+>> lockdown_reasons[] is only used by the lockdown LSM after the audit data
+>> was removed from lsm_audit.  Move it into security/lockdown/lockdown.c,
+>> make it static, and drop the now stale extern declaration.  The existing
+>> enum comment in include/linux/security.h already pointed at
+>> security/lockdown/lockdown.c and becomes accurate now that the array has
+>> moved there.
+>>
+>> No functional change.
+>>
+>> Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+>> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
+>> ---
+>>   include/linux/security.h     |  2 --
+>>   security/lockdown/lockdown.c | 40 +++++++++++++++++++++++++++++++++++-
+>>   security/security.c          | 40 ------------------------------------
+>>   3 files changed, 39 insertions(+), 43 deletions(-)
+> Acked-by: Paul Moore <paul@paul-moore.com>
+>
