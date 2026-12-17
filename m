@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551381;
-	b=ZAldAVHVGXFztIGXqvO/JEkRN5AgjeNpeISx6QZUW3K9vHHDvXKMVI4HcmqNk/znvngY
-	 D3gdjTX20GdASatWXDS93KX5JBMqBhWXoBW7aknDunJcqqYcP4H27ANpFSYes+DAd8V4X
-	 SPbCorEprYrQ0/n/7Zr07qDcddZFZuoq610YuuYQQ2RiaOS+eMtdMHe2LiJcZ5yhlfiXr
-	 063w5znZYeeb+Fg1iud4gMUB1Uy2kRMlKxObBeC1tGABQQIyrk0T0BcOJdwOW/6HKg7Rr
-	 SrREpB5/DcJLknIrIc+Ini2jPEkcHLTeln05rhWjX8Q1hFztyW9mZZqEeGaRtDzcg8g==
+	t=1797551383;
+	b=pJ63fIMEd4tKEFefdKV97wm2pX/pUe7kGpRf1+9Lhiui2AwWUldZa1Admm78q+yoZM5R
+	 nlHZuUsL3i5xD07irXtulzs1G38o/kTN/wwFogOoUGZe2o5VUdHd5KxR1XdAaIdx06CYW
+	 3uywHkziBq3M2m+gPAYHMC4mNGBS4Et792Jinffa7A5j/X5QDsUDGOAvMAsF4zkoSfJS9
+	 o/FIVhGR2AUMwTGRMPQpZZg45X1naZWwDdCBWF/EYAAI7+XfLWXt2bwDPdhKo1X1aTXIc
+	 KpK4D2De7yN77EHTbAnfU0MdbVZrBBzwNLPPgS4BeD4U7wIPCv4Of+sZ4LqMa5nteIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551383;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=K6iQHbF3A3ZsUoR6JJp4aZHnWTmqSj99JZcz/iNbaEA=;
-	b=GaCwtxnE3pMkOHsX3klKfMRAmcjj3JqGaa6Y+FenBtgIZpTuSniOdmkK/TVW+ri/yFYT
-	 4wd+adSk1gnNpzrg9RwLG0acQwRAs/IGeC0l9R8/SIJ1fgHJcK7VHYuR49aXBpqBNmXNF
-	 THurnSwUInKuRgeiY2aHlatl30F56bQIyBn6sZbHlgOc81YiJC3ygfDYrUfQgVsJRV5Gf
-	 QIhuzPKbDbwcp/OPAUqbVaF2eMJU1jQDNsLYMIkL/OKp3/dnu8wdCylHPIQg7PP2UcpCZ
-	 o7WDxozb/L5sdI1K/SDFFv5XK0gBOJ4s/0pwZNdchOAYjyaEO3l1DpvQ7E6oJdUGVLA==
+	bh=cL6xDHA5tzXRIOK9owJO2MzJspuVvbgT+81gG1hoXaQ=;
+	b=BtxON06CioX68fIjHolEiqWYx2dzgx9wS5Z5k0Zz/yP2M8estM++Ka53OM1S6gw3UEL+
+	 2j46WDi1mC7/tNO2oWgDpYBiN0YJvWGYQX2e52cCTrDd/3ele0qOJc7ExvVv/U+xJpCA8
+	 TKDwfBcrWbPMPrJUckovE/mRo9bh/CiligtvYbGgR+zMHdoneSJ80XCrxS3DXPPXLa+AS
+	 VkweY+9ZlKJPNByAEOFjLHUj69LPb/sZCCTc+SHWDl3d53DG4od+raZN1BAXHi17yNAg3
+	 teJMxPHiqsLZ9kt/5oqcyl6TMziPilpDK0GknfZxhi697Ca6yDVJWo5Jyo2Q9xxMX3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bK/9q4gv";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aNwnhzB/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C094D606A323
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFA1606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bK/9q4gv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E5C1F000D9;
-	Thu, 17 Dec 2026 23:49:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNwnhzB/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1D201F000DA;
+	Thu, 17 Dec 2026 23:49:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551381;
-	bh=K6iQHbF3A3ZsUoR6JJp4aZHnWTmqSj99JZcz/iNbaEA=;
+	s=k20260515; t=1797551383;
+	bh=cL6xDHA5tzXRIOK9owJO2MzJspuVvbgT+81gG1hoXaQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bK/9q4gvMfGsES46OAaXLLhPcfzk5T4g6GTkuy3K9lHrY/LYUE8fH2OMKF5EeT03E
-	 wOXbIp2Jjwn6FKVhwNU/n2WT5chRrYRaYAEjiH1s0jWZT0jix4ImREpi+KJK3oFu93
-	 yso2po2c3ukX6fuJvNUA27bNGbbz2CuQIxtrqlj2mwI7Edas+fbfxMuxWZh1paZ688
-	 Ng5YrX/3snlOsHAYE6Waz6Z/eD/5Q9yTxfM6bLPxcvxovbolbPO0bPFKz6cNMtmy7b
-	 RNbb6uYOLxttvsPy8pbbXrEqUfL3Pk7vJ7PTxHhK3EvcJEwz4T+cLUtQATfiocDAJY
-	 qJyWEucsJa/8A==
-Message-ID: <sashiko-outbox-276412@kernel.org>
+	b=aNwnhzB/h6Lu54eSitpEGOrLT4ZQHUiapb4lK5B2H32F6PysYXy7ksgi/dn85fg09
+	 2jvNrOrBQQIy3SzcNo/eyxlvobi89v2rzkiGQT9o8abmwjBpQfkt6KbV4COJBq8qWi
+	 MOY5/nkV49TfuABIRSTJLH5YmXAypSAhTuxmwXJVu9cbGo4pbNUdsTcA8pylt7kimF
+	 Pr41cfMm4Nc7j7KI9W74RgjX0ruw9KCdELpAA/I9icVpDGQ5W5x+rHb6UoHoxxpEvE
+	 B8It+7gmczT/KqssPvIVZpf+RMDthjDm6luwIFf+H0eUIVYnwnS4fC7SIll2ZWL0yn
+	 2bTwM7mAswJaA==
+Message-ID: <sashiko-outbox-276413@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 07/36] selftests/bpf: Add BPF OOM struct ops
- test
+Subject: Re: [PATCH bpf-next v6 14/36] bpf, preload, oomd: add generated
+ lskel headers for reactive policy
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -62,9 +62,9 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <a5e3cd784860777a082b185a11493a2e196f27d4.1797549893.git.bgardon@google.com>
+In-Reply-To: <dd1106fb3be264f3bb2eb7201bb3ba6130c5c867.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <a5e3cd784860777a082b185a11493a2e196f27d4.1797549893.git.bgardon@google.com>
+ <dd1106fb3be264f3bb2eb7201bb3ba6130c5c867.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -76,125 +76,84 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:49:39 +0000
+Date: Thu, 17 Dec 2026 23:49:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests/bpf: test_oom fails instead of skipping without memcg
-- [Low] selftests/bpf: unreachable global OOM branch in
-  test_out_of_memory()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] bpf: oomd_reactive skips depth-31 cgroups enabling OOM evasion
 --
 
-commit 39d7c65563d154e2a930452bd7961ff79386725d
-Author: Roman Gushchin <roman.gushchin@linux.dev>
+commit 4ce23cc5b38f12616accb80126bd526f949b797e
+Author: Ben Gardon <bgardon@google.com>
 
-selftests/bpf: Add BPF OOM struct ops test
+bpf, preload, oomd: add generated lskel headers for reactive policy
 
-This commit adds a BPF selftest exercising bpf_oom_ops attachment,
-hierarchical delegation between a subtree and the root cgroup, and
-bpf_oom_kill_process() victim selection.
+This commit adds the precompiled big-endian and little-endian light skeleton
+headers generated from oomd_reactive.bpf.c so kernels can embed the reactive
+BPF OOM policy without clang or kernel sources on target machines.
 
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom.c b/tools/te=
-sting/selftests/bpf/prog_tests/test_oom.c
+> diff --git a/kernel/bpf/preload/oomd/oomd_reactive.lskel-big-endian.h b/k=
+ernel/bpf/preload/oomd/oomd_reactive.lskel-big-endian.h
 > new file mode 100644
-> index 0000000000000..477b8c9abd865
+> index 0000000000000..993ccfc364a6c
 > --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/test_oom.c
-> @@ -0,0 +1,226 @@
+> +++ b/kernel/bpf/preload/oomd/oomd_reactive.lskel-big-endian.h
+> @@ -0,0 +1,2837 @@
 
 [ ... ]
 
-> +static int setup_environment(void)
+> +static inline int
+> +oomd_reactive_bpf__load(struct oomd_reactive_bpf *skel)
 > +{
-> +	int i, err;
-> +
-> +	reset_cgroups();
-> +
-> +	err =3D setup_cgroup_environment();
-> +	if (!ASSERT_OK(err, "setup_cgroup_environment"))
-> +		return -1;
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(cgroups); i++) {
-> +		char buf[64];
-> +
-> +		cgroups[i].fd =3D create_and_get_cgroup(cgroups[i].path);
-> +		if (!ASSERT_GE(cgroups[i].fd, 0, "create_and_get_cgroup"))
-> +			return -1;
-> +
-> +		if (cgroups[i].target =3D=3D 0) {
-> +			err =3D write_cgroup_file(cgroups[i].path,
-> +						"cgroup.subtree_control",
-> +						"+memory");
-> +			if (!ASSERT_OK(err, "enable memory controller"))
-> +				return -1;
-> +		}
+> +	struct bpf_load_and_run_opts opts =3D {};
+> +	int err;
+> +	static const char opts_data[] __attribute__((__aligned__(8))) =3D "\
 
-[Severity: Low]
-Should setup_environment() skip the test with test__skip() and a reason
-string when the cgroup v2 memory controller is unavailable, rather than
-failing on ASSERT_OK()?
+[Severity: High]
+Can the bytecode embedded in both generated lskel headers allow cgroups at
+depth 31 or deeper to evade OOM victim selection?
 
-setup_cgroup_environment() succeeds even without a cgroup v2 memory
-controller (for example with cgroup_disable=3Dmemory), so writing "+memory"
-to cgroup.subtree_control fails and turns a missing prerequisite into a
-test failure.
+In oomd_select_victim_memcg(), reaching depth 31 (OOMD_MAX_DFS_DEPTH is 32)
+sets is_depth_cap to true.  When memory.oom.group is not enabled on that
+cgroup, child traversal is skipped and !is_depth_cap also excludes the
+cgroup from terminal selection:
 
-Other BPF memcg selftests such as serial_test_arena_memcg() check for the
-memory controller and call test__skip() with a reason message.
+kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h:oomd_select_victim_memc=
+g() {
+	...
+		is_oom_group =3D !(depth =3D=3D 0 && opts->skip_base) &&
+			       BPF_CORE_READ(cur, oom_group);
+		is_depth_cap =3D depth + 1 >=3D OOMD_MAX_DFS_DEPTH;
 
-[ ... ]
+		/* If oom.group is not set and the depth cap not reached, traverse down a=
+ level. */
+		if (!is_oom_group && !is_depth_cap)
+			oomd_select_best_child(cur, cur_prio, gen, st, opts,
+					       stats, &best);
+	...
+		/* Terminal candidate (oom.group or leaf within depth cap): select if eli=
+gible. */
+		if ((is_oom_group ||
+		     (!is_depth_cap && !best.has_child &&
+		      !(depth =3D=3D 0 && opts->skip_base))) &&
+		    cur_prio >=3D opts->min_priority) {
+	...
+}
 
-> diff --git a/tools/testing/selftests/bpf/progs/test_oom.c b/tools/testing=
-/selftests/bpf/progs/test_oom.c
-> new file mode 100644
-> index 0000000000000..5c61251a61149
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/progs/test_oom.c
-> @@ -0,0 +1,154 @@
+The depth-31 cgroup is then marked visited and DFS backtracks.  Because
+oomd_select_best_child() sets best->has_child =3D true before checking
+visited_map, every ancestor up to depth 0 is also skipped, causing the
+policy to kill unrelated sibling cgroups instead.
 
-[ ... ]
+Since init_cgroup_housekeeping() initializes max_depth to INT_MAX by
+default, an unprivileged user in a memory-delegated cgroup subtree can nest
+cgroups to depth 31 to evade kills and repeatedly trigger OOM kills in other
+users' or system cgroups.
 
-> +SEC("struct_ops.s/handle_out_of_memory")
-> +int BPF_PROG(test_out_of_memory, struct oom_control *oc, struct cgroup *=
-cgrp)
-> +{
-> +	struct task_struct *task;
-> +	struct mem_cgroup *root_memcg =3D oc->memcg;
-> +	struct mem_cgroup *memcg, *chosen =3D NULL;
-> +	struct cgroup_subsys_state *css_pos, *css;
-> +	unsigned long usage, max_usage =3D 0;
-> +	unsigned long pagecache =3D 0;
-> +	int ret =3D 0;
-> +
-> +	if (root_memcg)
-> +		root_memcg =3D bpf_get_mem_cgroup(&root_memcg->css);
-> +	else
-> +		root_memcg =3D bpf_get_root_mem_cgroup();
-> +
-> +	if (!root_memcg)
-> +		return 0;
-> +
-> +	css =3D &root_memcg->css;
-> +	if (css && css->cgroup =3D=3D cgrp) {
-> +		delegated_calls++;
-> +		goto exit;
-> +	}
-
-[Severity: Low]
-Can the bpf_get_root_mem_cgroup() branch ever reach the victim-selection
-loop on a global OOM?
-
-On cgroup v2, bpf_oom_cgroup(NULL) returns &cgrp_dfl_root.cgrp, which is
-also root_mem_cgroup->css.cgroup.  When oc->memcg is NULL, the
-css->cgroup =3D=3D cgrp check is always true, so the handler returns 0 early
-and increments delegated_calls even though root has no parent.
-
-If global OOMs should be ignored, returning 0 early when !oc->memcg avoids
-the spurious increment; if they should be handled, the delegation check
-can be gated on oc->memcg.
+Treating a depth-capped cgroup as a selectable subtree unit rather than
+excluding it via !is_depth_cap, and regenerating both lskel headers, would
+allow oomd_terminate_memcg() to terminate its descendants.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D7
+t.bgardon@google.com?part=3D14
