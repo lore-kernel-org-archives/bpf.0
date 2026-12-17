@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.85
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797473360;
-	b=SWxWI03gHcQGO5885JpgBO6vRBTb4/VQj0/9nY99YmG4LGSCw34gprt4XI+GSGzaZlLc
-	 Bl1nFkGwFqgbWeA0EKellPVKRs1eXjW5wZtKdCQzfBfgwbRNiWGnHXMckAXefBKH55k55
-	 9Tdf8StsnhkBSa6yhz0lxzLdD4CqPzzVPvG176hOJE+nFHbYjaUYHxcBtCT7X9+6jE49K
-	 uwSN4e5J0MALzCBCiRsoYiH8FItrq/YuLcuzPPgqhvqUlRQ5MIPcUWXL0WHsOff4/1IM2
-	 +cQ2HkJRh7v1DYAkXW56QQQ0Cwy+4RhppR6aSl70f82S4Ms7y/5WUtwvZXJYfpaew8Q==
+	t=1797476216;
+	b=Fcj3mNSpDRd6WR4O/AiakdG5PlmONyqJ/ppsxh7xCGJbAE2kLygOcLlKX6zSMIKGHl7z
+	 hNvsryTFOagaxrxcpYcfXGyd/do//qgqxpj2mPv07b2Fb24l1eMb99UYbb/ypXv1D56zo
+	 O68PELsKgVX4erXMME45SIN/1OAVTM2o+UDL2NxMMwC5hZDbeleyNc2MeWKAs+tFMWIVE
+	 b17sz0gbPNOIqpGaIq8rfslCzr9+TXJ0A9/jZVP6k2+dSNLb6DC2ElbRNwudYvLuWNyVB
+	 iMn5mqZuG7DGPouc5SciifrcVIiE9d7Qa9Pw32JKM3uLtAQlSTINnNwirJXctlLUqog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797473360;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=myIP1nWLoj1HVP8FbUHAXyxWza6CGXMUVeyFS3fA8qA=;
-	b=UY1vSUi4Bs7zy6ARTuW3Hg+LcmVKHoafmF79fvciXBIvxLIX5/qVXWH9k8HAWhBW483i
-	 x66pnInORFj2tlpbowTNK8G7XlOe7UGQJnNUqwoI6+pkE96drUrtjUl+8ziPez3+/kpy0
-	 JNrPORCOPaXiVw5T7Up1g7YHrV85qy78uG6aAOEFexUt8cTUQKIH45TpD+h/uac81dvu0
-	 hKz+4O4wL/a5FYACUo0/R9QBOCR+s8N6vJfKfMx5lJERyO2DEjvIfC3hQrMQhl2blW4LK
-	 Ipx/bVKBEstmLxaPdF951JEllHHurP/EGy3eeKflzPC2F3JqTF4d6my8XbKWxxs1Jjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797476216;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+tfxxlKziLAev9UxWShlC4/XEOTc/9CTLzsghl1lfvU=;
+	b=H8hisbUhVVbfha0X6Oh6VXQ2FTn++IU1ts6vchVfKgG3XFyJlo1S8UxNRzmBjw6MhZCq
+	 AMC3J2lD/bssOfST6bFySNdXpIeHjT8bsQiUn1X2yUanzHij7R5jV40e0EXtxOyJdRVPG
+	 C3WsG93PoSSfIoSDgH5SIJPCNiVdz/whfmNiaQKhS5LwcjjlIiQ2dfh0lgtiamsBhb7OZ
+	 Jv97YNs8asrkqMgwAHMZgqW9ZykhyK//PwD9X/yNMMgqFWGN6rpx3kpdAl06pXHHp3QIk
+	 BHhKfHdBWzpGz+h96xrxKllhaQk2ZL8Fa5Xwm5mJoknDt+IE0Mts2Bp/J8k3+dyejQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esMDiuac;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RlSdfZBC;
+	arc=none smtp.remote-ip=91.218.175.85
+Received: from mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC54606A321;
-	Thu, 17 Dec 2026 02:09:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3DA606A322
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 02:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B3DA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esMDiuac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247901F01565;
-	Thu, 17 Dec 2026 02:09:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797473360;
-	bh=myIP1nWLoj1HVP8FbUHAXyxWza6CGXMUVeyFS3fA8qA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=esMDiuac3PGFbyXPWU38GlBlFkIkh5/SOTHiSuacm2clZJQhfjPQQe7wwW0cp+m0a
-	 ayNIoOsrGkBngHsuJ81ZZpLKiLxbwpkCmwL9KjeM+DAhDROduW3qW+j5OZjZaTeVQQ
-	 LP+fYJmTE4pby34ztdEfckq6236a/PaF+avGU5cw9POUHHY3H9nwO8ym9xpbFJk2qr
-	 olc1GVdQaKj8TTxZuvuHxDYayF6t1M1fZpwnvGE8hzpDtlIuucDXMvlygAoYBOY1cB
-	 NroYEkKh3k1iR+Eq/gro1h6AWUdARvflcYPaRnLT96x+sVj4GmNMLPFoINypRQU4+Q
-	 TD9ricAnqv1jA==
-Message-ID: <sashiko-outbox-274351@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 1/4] bpf: Fix uprobe_multi pid filter once
- the thread group leader exits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Odin Bjerke" <od.bjerke@gmail.com>
-Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-In-Reply-To: <20261217015555.30191-2-od.bjerke@gmail.com>
-References: <20261217015555.30191-1-od.bjerke@gmail.com>
- <20261217015555.30191-2-od.bjerke@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RlSdfZBC
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zwD6fYKoKaARO962aWW3GW5oOgT5e/EtxtmK/7fSTiY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797476213; v=1; x=1798081013;
+ b=RlSdfZBC4LqhMykibGbaGOzJYfLC3QN22RAWfzJVqfIWJYTD5BjcRTfVIRBK2JPimdUomzq0
+ 73dXMQD8JHaetS7MYCbNPjtTOv3/+Zr0i0fhGxigMaa49K/U8CW3ZzCl7Y1Aj6t1WaSpgrj7/ys
+ fp1KqzUZpKKLekJR3Nrdn+ro=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9718eef6ce1bc31d;
+	Thu, 17 Dec 2026 02:56:53 +0000
+X-Mizu-Trace-ID: 9718eef6ce1bc31d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <810521ae-6447-4e51-807c-316f350e9059@linux.dev>
+Date: Thu, 17 Dec 2026 11:56:37 +0900
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,74 +58,189 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 02:09:19 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in
+ ip_finish_output2()
+To: Eric Dumazet <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
+ David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>,
+ "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Matthieu Baerts
+ <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>,
+ Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Stanislav Fomichev <sdf@fomichev.me>,
+ Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+ <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
+ <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+In-Reply-To: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: O(N) thread scan in uprobe_multi_link_filter() under
-  global locks
---
+On 2026/12/17 at 3:11 Eric Dumazet wrote:
+> Le lun. 14 déc. 2026 à 03:03, Xuanqiang Luo <xuanqiang.luo@linux.dev> a écrit :
+>>
+>> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+>>
+>> ip_neigh_gw4() passes the address of its by-value @daddr argument to
+>> __neigh_create() when the lockless lookup finds no neighbour.
+>>
+>> Once inlined, this forces a stack canary (CONFIG_STACKPROTECTOR_STRONG=y)
+>> into its callers, ip_finish_output2() being the one in the transmit path
+>> of every IPv4 packet, although creating a neighbour is rare compared to
+>> finding one.
+>>
+>> Change ip_neigh_gw4() to take a pointer to the address, like
+>> ip_neigh_gw6(). All callers have the address in the route, in the packet,
+>> in static storage or in another object that is not on their stack.
+>>
+>> Call it only once in ip_neigh_for_gw() and ipv4_dst_neigh_lookup(), so
+>> that the lookup and the creation are no longer inlined twice there.
+>>
+>> Change the type of ipv4_nh in struct bpf_nh_params to __be32, since its
+>> address is now given to ip_neigh_gw4().
+>>
+>> Note that skb_do_redirect() and nf_flow_offload_ip_hook() still need a
+>> canary for other reasons.
+>>
+>> $ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
+>> add/remove: 0/0 grow/shrink: 1/5 up/down: 3/-769 (-766)
+>> Function                                     old     new   delta
+>> nf_flow_offload_ip_hook                     2065    2068      +3
+>> ip_do_fragment                              1441    1425     -16
+>> skb_do_redirect                             4529    4446     -83
+>> ipv4_dst_neigh_lookup                        684     587     -97
+>> vrf_finish_output                           1614    1345    -269
+>> ip_finish_output2                           1775    1471    -304
+>> Total: Before=24077656, After=24076890, chg -0.00%
+>>
+>> Reviewed-by: Simon Horman <horms@kernel.org>
+>> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+>> ---
+>>  include/linux/filter.h           |  2 +-
+>>  include/net/route.h              | 16 ++++++++--------
+>>  net/core/filter.c                |  6 ++++--
+>>  net/ipv4/route.c                 | 15 +++++++--------
+>>  net/netfilter/nf_flow_table_ip.c |  4 +++-
+>>  5 files changed, 23 insertions(+), 20 deletions(-)
+>>
+>> diff --git a/include/linux/filter.h b/include/linux/filter.h
+>> index 84d770aea722..71002d80b91d 100644
+>> --- a/include/linux/filter.h
+>> +++ b/include/linux/filter.h
+>> @@ -871,7 +871,7 @@ struct bpf_skb_data_end {
+>>  struct bpf_nh_params {
+>>         u32 nh_family;
+>>         union {
+>> -               u32 ipv4_nh;
+>> +               __be32 ipv4_nh;
+>>                 struct in6_addr ipv6_nh;
+>>         };
+>>  };
+>> diff --git a/include/net/route.h b/include/net/route.h
+>> index 3fccd31eb74d..1571e1c6082c 100644
+>> --- a/include/net/route.h
+>> +++ b/include/net/route.h
+>> @@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst_entry *dst)
+>>  }
+>>
+>>  static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
+>> -                                            __be32 daddr)
+>> +                                            const __be32 *daddr)
+>>  {
+>>         struct neighbour *neigh;
+>>
+>> -       neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
+>> +       neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
+>>         if (unlikely(!neigh)) {
+>>                 struct neigh_table *tbl = arp_table(dev_net(dev));
+>>
+>> -               neigh = __neigh_create(tbl, &daddr, dev, false);
+>> +               neigh = __neigh_create(tbl, daddr, dev, false);
+>>         }
+> 
+> I think Sashiko is right on this one [1].
+> 
+> rt->rt_gw4 can be changed while we only hold rcu_read_lock():
+> when an ICMP redirect is received, update_or_create_fnhe() calls
+> fill_route_from_fnhe() on the cached fnhe_rth_input / fnhe_rth_output
+> routes, and rt->rt_gw4 is overwritten in place, under fnhe_lock.
+> 
+> Before this patch, rt->rt_gw4 was read once, and both the lookup and
+> ___neigh_create() were using this private copy.
+> 
+> After it, ___neigh_create() reads rt->rt_gw4 again, in
+> trace_neigh_create() and more importantly in
+> 
+> memcpy(n->primary_key, pkey, key_len);
+> 
+> key_len is not a constant, so nothing guarantees a single 4-byte load
+> here. In theory we could insert in arp_tbl a neighbour for an address
+> that is neither the old gateway nor the new one.
+> 
+> The window is tiny, but there is no good reason to add this, and a much
+> smaller patch avoids both the canary and the issue.
+> 
+> Please keep the current ip_neigh_gw4(dev, __be32 daddr) prototype, and
+> only move the slow path out of line, something like (untested):
+> 
+> /* net/ipv4/arp.c */
+> struct neighbour *ip_neigh_gw4_create(struct net_device *dev, __be32 daddr)
+> {
+> return __neigh_create(arp_table(dev_net(dev)), &daddr, dev, false);
+> }
+> EXPORT_SYMBOL(ip_neigh_gw4_create);
+> 
+> /* include/net/route.h */
+> static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
+>     __be32 daddr)
+> {
+> struct neighbour *neigh;
+> 
+> neigh = __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
+> if (unlikely(!neigh))
+> neigh = ip_neigh_gw4_create(dev, daddr);
+> 
+> return neigh;
+> }
+> 
+> (The export is needed, ip_neigh_gw4() and ip_neigh_for_gw() are used
+> from modules.)
+> 
+> The address of @daddr is only taken in the out of line helper, so
+> ip_finish_output2() and friends no longer need a canary, and the
+> creation path is no longer duplicated in each caller.
+> 
+> Then there is no need for:
+> 
+> - the static const __be32 in bpf_out_neigh_v4()
+> - the bpf_nh_params.ipv4_nh type change
+> - open-coding rt_nexthop() in nf_flow_queue_xmit4()
+> - the changes in ipv4_dst_neigh_lookup()
+> 
+> Calling ip_neigh_gw4() once in ip_neigh_for_gw() is still fine if this
+> helps the generated code, but this could be a separate patch.
+> 
+> [1] https://lore.kernel.org/netdev/179744053738.3136.4752608148687368101@kernel.org/
+> 
+> pw-bot: cr
 
-commit 313c47c319c37cdfebdf1cbbc86e86b630c85c3e
-Author: Odin Bjerke <od.bjerke@gmail.com>
+Makes sense, I missed the in-place rt_gw4 update from ICMP redirect.
+I'll switch to ip_neigh_gw4_create() (marked noinline) in v3.
 
-bpf: Fix uprobe_multi pid filter once the thread group leader exits
-
-This commit changes uprobe_multi_link_filter() to walk the target's thread
-list under rcu_read_lock() and compare mm against the first thread with a
-non-NULL mm, instead of checking only uprobe->link->task->mm.
-
-Link: https://lore.kernel.org/all/20240827104052.GD30765@redhat.com/ # [1]
-
-> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-> index 4d59b1b1c6d26..f20f5f7c30ba4 100644
-> --- a/kernel/trace/bpf_trace.c
-> +++ b/kernel/trace/bpf_trace.c
-> @@ -3200,9 +3200,27 @@ static bool
->  uprobe_multi_link_filter(struct uprobe_consumer *con, struct mm_struct *=
-mm)
->  {
->  	struct bpf_uprobe *uprobe;
-> +	struct task_struct *t;
-> +	bool ret =3D false;
-> =20
->  	uprobe =3D container_of(con, struct bpf_uprobe, consumer);
-> -	return uprobe->link->task->mm =3D=3D mm;
-> +
-> +	/*
-> +	 * The leader's ->mm is NULL once it has exited, so compare with
-> +	 * the first thread that still has one.
-> +	 */
-> +	rcu_read_lock();
-> +	for_each_thread(uprobe->link->task, t) {
-> +		struct mm_struct *t_mm =3D READ_ONCE(t->mm);
-> +
-> +		if (t_mm) {
-> +			ret =3D t_mm =3D=3D mm;
-> +			break;
-> +		}
-> +	}
-> +	rcu_read_unlock();
-
-[Severity: Medium]
-Can this for_each_thread() scan turn uprobe_multi_link_filter() into an O(N)
-walk under global uprobe locks?
-
-Ptraced sub-threads do not autoreap in exit_notify(), so they stay on
-signal->thread_head as zombies with a NULL mm ahead of newer live threads
-appended by copy_process().  Once the leader exits, every call to
-uprobe_multi_link_filter() traverses all of those leading zombie threads.
-
-If a privileged tracer attaches a large pid-filtered uprobe_multi link to an
-unprivileged process on a shared library, that user can ptrace their own
-process, accumulate unreaped zombie threads up to RLIMIT_NPROC, and
-repeatedly mmap() the library.
-
-uprobe_mmap() calls filter_chain() for every uprobe on the inode under the
-global uprobes_mmap_hash(inode) mutex without calling cond_resched().  This
-turns each mmap() into an O(K * N) pointer chase that stalls mmap() and
-execve() on that library or hash-colliding inodes system-wide.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217015555.3019=
-1-1-od.bjerke@gmail.com?part=3D1
+Thanks!
+Xuanqiang
