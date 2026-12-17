@@ -1,117 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533790;
-	b=Kq/tv5UjHt3vnIojx0F2x2Ez8VPaLRlz8H71Jf3Ur0IhkXSHInUnq5sN6WzxsRxWqS7z
-	 XOvL7OsYzYCikBLFmJrwQzYRk10cOHV3K0CBF6iWn9gn12ATou9kkDt5w2EVaKhybHv6u
-	 jryOc4NvNt8o3maqdnGRSwYXYM9uBHFpqfGXpTVEIwB9ZCtg4U6l6X2dCSk5t4JzkyH3o
-	 hvLsF/+/usOksPb7/OSqlX1To3k+9+TwUNpGwsAOj1KUdxnf/7+uYrsm2/ZYtTUJhUh2H
-	 18pyI6cXAtLCJFHjNv4H/JIk2YqGFJ0OTUYF/mFlX89Kcd5f7lfGulB8yxX+2YTm5Vw==
+	t=1797534087;
+	b=S6Ighzkl6LfsLXCW9dzOy7g1fwWp0+VVwAmXD3VKH1cbIR/NKbmoRuTo6/Pg54Vyv0Jd
+	 awD1jPxI0f+0WQQnx3NJm6sVFz5Nyql50r5puVlh+wfzoBRQZWG00a9eMosWofmsGGo72
+	 hvolNGPDEKmoNWsG8TdiBwMH4z6ZoHdy9sMaaeTlzpRrrgikW01HRqnPBzDBklrcCT1iJ
+	 TJmCeYgW7/cNlckVZAOG0wx6dZNAPsDg78lx6rFbNUk5TQdXNRxLpJ+7thBnZJ6PGAGnI
+	 a0xr8VmknafcSiKSvQ4tlgwY3hWgp9VpDWPn3GQzWSXFfF83n3ubfGdyRLMe3oHwfpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533790;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VsuzPmSGrjlphD2vohKvTh+7KuU2sc9hmnwRDyNrFGM=;
-	b=P0aizDLtjO0t0ew6SwU927W8zh2E8brKhrfuNW1K41xkDPO8mhohA8Ivi2a/Czu9SXDe
-	 6FdmhVHw4ZfMlwHsPkXg+NygS7AdVGTUlMmh+J9jUz6wf2iz9uXjIvwwD93PTzuEl7uTl
-	 PpfXqsGUXEjaGl0yG54GCmUhXMBd3ZNx+iziud0a5X+DUDM3LYnJuRAurWLyc+uTvOwyN
-	 cnfEipT3AIJTRXlH52Ec+g1olQOdHffKy6PFUMMTI2SEsFKt6zt3hh80ZP2IY1klr/WaP
-	 B/13A6tAkA2FyTffyUVee7bBJaNM+catxv1hPyZJ+yMdalY18kIKOtel1JEZVKU+VUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534087;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QPFOmEGGV1IaoMa471D149bsVlSsiN9yJDMCUiRvhF0=;
+	b=uXIJ0tBNjXS9EB6/G1KgdhzrxCqxlYopVG1/L2DfD0utxoA0uFhxcFF/Ofoo860OS5kj
+	 DmtBQyuvmV32hNptX5iWa22gn7EqOpqqf4gBo87LX/h/M0kDmoaR2nY186zTlFLwOfupZ
+	 zs6jaj/qRJfqKMIZoAv33UX8deGOLZJJQUwBnZslq4oPOBZi38MfGfAhQ9IQHYQcUbdKr
+	 YH5KtRLFHqURvWpa2054AtvvoMiaZ/RsFbuUc2oGqtbzP//PhFqvP27f7dQZ0nrS395Fi
+	 xfJzOBM1wPqEEQLpMvA9sF6ZdwR11h04Cglnm4GPsLxU71/iygHqvjvdO2kixnEaHPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y75OZ+wk;
-	arc=none smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXcegLCh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A984F606A33D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:56:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A984F606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1BD606A33D;
+	Thu, 17 Dec 2026 19:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y75OZ+wk
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c344258d79so1547936e87.0
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 10:56:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797533788; x=1798138588; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VsuzPmSGrjlphD2vohKvTh+7KuU2sc9hmnwRDyNrFGM=;
-        b=Y75OZ+wkc/eItbIFlX2clpLLzSimgs8jYfQxNHuk7JVTxThqdQMTJt1haJCAJaTShj
-         1I2iTIqUnAVQqHMPXs0Eh9yOggkJd5ceIAw0ngCEo0CqLy1b5wXspUzzM7+HDBYoAJKq
-         rWasSnzUmGPL7BpX9tyYWT/QerQ8k7c8LN2EuWuKv2CqvDubQjTrtq3gDyWJ3iO1PfGK
-         1R4sCpSsScoXuYJxLlWpidBarKJ/NaGUju1VvZkrfQQOu2OUAxbdOe9y11S33oNoLSZc
-         Il463bKvX7adqFm8kM1htSybF9pzo/Z8PZWVh3tGTqNmerFtanFJHDgmboPtwX+TXqSZ
-         4RTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533788; x=1798138588;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VsuzPmSGrjlphD2vohKvTh+7KuU2sc9hmnwRDyNrFGM=;
-        b=2d26uR/12BTODszIqPprkm8arPhgXqfGwpQrY8BENInfS9RsgzxXJhOXewSEeytXtM
-         rKzz/WhgrKDRc+e3BaTBHH1xZIBl8xD9Ny966YuzwE2QsFLdfFYRXHoAj1Aat6SjTZ89
-         4Y35eWPdgLGYYVzuuI+FaLvVVxhJwpJnuWklZOI8H2jiZSG9qTBgQodto/0E57zXtuAd
-         mcYyM1czCFZtyrOgoOuANqIwyNCXAvR66GOkwQHdam1tSzbGkff7y82I2rYA0CaaP8UK
-         mRMAj/yd5HwcHFzhom4jEDuu8Mgd6hb24/y2zaV5kaUhU0GZ6vTui1ScZ9aRfpHeZNtj
-         mRsw==
-X-Forwarded-Encrypted: i=1; AL+hErGM7nx875nqJwjp0dZIhNWbZ1l+6rE9ESxizSSNfO5wXAYipf2eEy8CnfDWdOSvVLrGefA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOtsjN2w1oCe+28qaNtBiNB79VjSmB2BJgosXbsLCdMcA3P/yF
-	ZkGkQITAc3HMF10pRnBBRClawKiU9dIPxk7NE7712NOB1OwR/oKiDK9F
-X-Gm-Gg: AZFdTZfX6kzAomGsoYPgO4CwYdYSWUb92unxBfIOiotEKq+6SqyHmFBPTKo9izW0dFD
-	zVmLRaCM+Utt9e7BJb05sP/KhCM0ICK1gB14mUwkDAMWP7yNRS+cWB2kjBIdbLv/xvSnkYxbbpY
-	9BuKkHuSVEKTUJTH93ONNwqvpUZb3Ta2mkkMxS/JmuvHl753zLglZKg+S+cu7wbS+q39Br63paQ
-	kiyx1/gww1/ZEWAlDNNXYmX6+HF4hN22mluMs4SipEbeOm2XCL0UAdq+/M4ZT3hu7YH7JL+aKNl
-	LbrtR76GbdPxrJqHsL3/LKPaHKb5OSxCkcD6DttohOtDctrYml8/ntEORBOFSHlZ9QS+EJ0fw2F
-	hENgctQTIwZxfa+Ic5EPH0n9po2OSoVXegR7mstaXdvoyND+gKxeyByzLgElc/ojkBqCrHbjiEe
-	69ByUlDoVVPLSw4j1JDAI2SGKk0WwEQ6BS/9n+0D+6vm66XE2k0rSU9bExBOofx6aXoBXQp5AIQ
-	PR/YFl+YhvUQQ5dvoZQnICg0h95W+ZsszSd24sx+Q0B9axhBjTVt50p8pRfBirewYPDLmmvSMYy
-	2AlYTlc6HFOU8PI1AcWlGkjt2bX1rmCTqYwsL2bWG26/4AsFbE3f6XufU93sexQhTVd1CVmtPpZ
-	x88EJOi5VEoYL3izyXMmJOXZosGsbdL6A7l5JXUj1NME=
-X-Received: by 2002:a05:6512:686:b0:5c3:a802:4064 with SMTP id 2adb3069b0e04-5c555500034mr1052826e87.2.1797533787574;
-        Thu, 17 Dec 2026 10:56:27 -0800 (PST)
-Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040c6a3sm1910378e87.54.2026.12.17.10.56.24
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 10:56:26 -0800 (PST)
-From: Odin Bjerke <od.bjerke@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Odin Bjerke <od.bjerke@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiri Olsa <jolsa@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Shuah Khan <shuah@kernel.org>,
-	KaFai Wan <kafai.wan@linux.dev>
-Subject: Re: [PATCH bpf-next v2 1/4] bpf: Fix uprobe_multi pid filter once the thread group leader exits
-Date: Thu, 17 Dec 2026 19:56:22 +0100
-Message-ID: <20261217185623.68554-1-od.bjerke@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <sashiko-outbox-274351@kernel.org>
-References: <20261217015555.30191-1-od.bjerke@gmail.com> <20261217015555.30191-2-od.bjerke@gmail.com> <sashiko-outbox-274351@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXcegLCh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D081F000D9;
+	Thu, 17 Dec 2026 19:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797534087;
+	bh=QPFOmEGGV1IaoMa471D149bsVlSsiN9yJDMCUiRvhF0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WXcegLChSVToQ7reLyFmdMbD3M6ml6qFJuOq9ptmG4mo9ebd1yUyBWCzT0Yze9U1r
+	 /8nCbf/AID9cz3GjS26CRFmA8FiFMAczFAnfZO/EDPLPsSg4vTv3/D8XoTyW/e09Gp
+	 c/QFsQrIxkEu6KSWLQxP7A+gPzJlRciCrQ1GAGsZWOE77SumcbgXlmJiVt8UGJKTlW
+	 DpGcUuUKrYyDPIXmN+bza+qRb5ywdW3RNowxeit1ECBBAFEJkdIR0D1xBxqvUtZqp3
+	 zL2kNa6YSoVoa+OpR6ZxsrrlNkMQUBn4QODrJO1BJGqEnDkCHkcQx7ncwOJc/GWnj6
+	 ylMMAjxTg5J7A==
+Date: Thu, 17 Dec 2026 12:01:21 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: chenhuacai@kernel.org
+Cc: dongtai.guo@linux.dev, yangtiezhu@loongson.cn, hengqi.chen@gmail.com,
+	guodongtai@kylinos.cn, bpf@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
+	ast@kernel.org, memxor@gmail.com
+Subject: Re: [PATCH v4 3/6] LoongArch: BPF: Add support for exceptions
+Message-ID: <20261217190121.GA603259@ax162>
+References: <20261201095106.468000-1-dongtai.guo@linux.dev>
+ <20261201095106.468000-4-dongtai.guo@linux.dev>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -121,54 +59,107 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201095106.468000-4-dongtai.guo@linux.dev>
 
-On Thu, 17 Dec 2026 02:09:19 +0000, sashiko-bot@kernel.org wrote:
-[ ... ]
->> +	rcu_read_lock();
->> +	for_each_thread(uprobe->link->task, t) {
->> +		struct mm_struct *t_mm = READ_ONCE(t->mm);
->> +
->> +		if (t_mm) {
->> +			ret = t_mm == mm;
->> +			break;
->> +		}
->> +	}
->> +	rcu_read_unlock();
->
-> [Severity: Medium]
-> Can this for_each_thread() scan turn uprobe_multi_link_filter() into an O(N)
-> walk under global uprobe locks?
->
-> Ptraced sub-threads do not autoreap in exit_notify(), so they stay on
-> signal->thread_head as zombies with a NULL mm ahead of newer live threads
-> appended by copy_process().  Once the leader exits, every call to
-> uprobe_multi_link_filter() traverses all of those leading zombie threads.
->
-> If a privileged tracer attaches a large pid-filtered uprobe_multi link to an
-> unprivileged process on a shared library, that user can ptrace their own
-> process, accumulate unreaped zombie threads up to RLIMIT_NPROC, and
-> repeatedly mmap() the library.
->
-> uprobe_mmap() calls filter_chain() for every uprobe on the inode under the
-> global uprobes_mmap_hash(inode) mutex without calling cond_resched().  This
-> turns each mmap() into an O(K * N) pointer chase that stalls mmap() and
-> execve() on that library or hash-colliding inodes system-wide.
+Hi Huacai,
 
-Without this patch, any user who can read a probed file can already
-make a waiter wait for K * N steps, with N processes mapping it in a
-loop, each holding the mutex for K. That takes no pid filter, ptrace
-or exited leader, and without a filter each step is a breakpoint install,
-which costs more than a filter call.
++ bpf folks from 0af9879da4c0 as an FYI
 
-This patch makes that worse. The N zombies slow every mapping of the
-library, by any process, not only the user's own: each holds the mutex
-for K * N steps rather than K. M processes mapping it in a loop then
-make each waiter wait for about M * K * N steps. Zombies count against
-RLIMIT_NPROC until they're reaped, so a user limited to R tasks can make
-others wait on the order of K * R^2 steps, rather than K * R. Not good.
+On Tue, Dec 01, 2026 at 01:51:03AM -0800, George Guo wrote:
+> From: George Guo <guodongtai@kylinos.cn>
+> 
+> In order to implement JIT support for BPF exceptions, bpf_throw() needs
+> to find the frame of the exception boundary program by walking the
+> stack, and then call the exception callback with the stack pointer and
+> frame pointer of that frame.
+> 
+> The stack walking is done by arch_bpf_stack_walk(), which was added by
+> commit e7103e5e3bde ("LoongArch: BPF: Add arch_bpf_stack_walk()
+> implementation") and only works with the ORC unwinder, so make
+> bpf_jit_supports_exceptions() return true only if CONFIG_UNWINDER_ORC
+> is enabled.
+...
+>  arch/loongarch/net/bpf_jit.c | 82 +++++++++++++++++++++++++++++++++---
+>  1 file changed, 76 insertions(+), 6 deletions(-)
+> 
+> diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
+> index eafa8e8d3e15..04b40558a859 100644
+> --- a/arch/loongarch/net/bpf_jit.c
+> +++ b/arch/loongarch/net/bpf_jit.c
+> @@ -121,27 +121,45 @@ static void prepare_bpf_tail_call_cnt(struct jit_ctx *ctx, int *store_offset)
+>   *                            +-------------------------+
+>   *                            |           tcc_ptr       |
+>   *                            +-------------------------+
+> - *                            |           arena         |
+> - *                            |         (optional)      |
+> + *                            |   $s6 (arena/exception) |
+> + *                            |        (optional)       |
+> + *                            +-------------------------+
+> + *                            |           $s7           |
+> + *                            +-------------------------+
+> + *                            |           $s8           |
+> + *                            |   (exception, optional) |
+>   *                            +-------------------------+ <--BPF_REG_FP
+>   *                            |  prog->aux->stack_depth |
+>   *                            |        (optional)       |
+>   * current $sp -------------> +-------------------------+
+>   *                                        low
+>   *
+> - * The area from $ra down to the optional arena slot is allocated on its own
+> + * The area from $ra down to the optional $s8 slot is allocated on its own
+>   * and addressed with small offsets from $sp or $fp. The BPF stack below
+>   * it can be up to MAX_BPF_STACK_JIT bytes plus the may_goto slots, which
+>   * do not fit the 12-bit immediate of addi.d, ld.d and st.d.
+>   */
+>  static int jit_save_area_size(const struct jit_ctx *ctx)
+>  {
+> +	const struct bpf_prog *prog = ctx->prog;
+> +	/*
+> +	 * Exception boundary and callback programs must agree on the frame
+> +	 * layout: the callback reuses the boundary's frame to restore its
+> +	 * callee-saved registers, so the s6, s7 and s8 slots are always
+> +	 * reserved for them.
+> +	 */
+> +	const bool is_exception_prog = prog->aux->exception_boundary ||
+> +				       prog->aux->exception_cb;
 
-I don't think v2 can go in as is; fixing this will take a v3.
+I think this change as commit 051542e6c760 ("LoongArch: BPF: Add support
+for exceptions") in -next should be dropped/reverted, as it conflicts
+with commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()"),
+which appears to make this patch unnecessary?
 
-Thanks,
-Odin
+  arch/loongarch/net/bpf_jit.c: In function 'jit_save_area_size':
+  arch/loongarch/net/bpf_jit.c:153:49: error: 'struct bpf_prog_aux' has no member named 'exception_boundary'
+    153 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                 ^~
+  arch/loongarch/net/bpf_jit.c:153:82: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
+    153 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                                                  ^~
+  arch/loongarch/net/bpf_jit.c: In function 'build_prologue':
+  arch/loongarch/net/bpf_jit.c:170:49: error: 'struct bpf_prog_aux' has no member named 'exception_boundary'
+    170 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                 ^~
+  arch/loongarch/net/bpf_jit.c:170:82: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
+    170 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                                                  ^~
+  arch/loongarch/net/bpf_jit.c:193:22: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
+    193 |         if (prog->aux->exception_cb) {
+        |                      ^~
+  arch/loongarch/net/bpf_jit.c: In function '__build_epilogue':
+  arch/loongarch/net/bpf_jit.c:292:49: error: 'struct bpf_prog_aux' has no member named 'exception_boundary'
+    292 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                 ^~
+  arch/loongarch/net/bpf_jit.c:292:82: error: 'struct bpf_prog_aux' has no member named 'exception_cb'
+    292 |         const bool is_exception_prog = prog->aux->exception_boundary || prog->aux->exception_cb;
+        |                                                                                  ^~
+  arch/loongarch/net/bpf_jit.c: At top level:
+  arch/loongarch/net/bpf_jit.c:2821:6: warning: no previous prototype for 'bpf_jit_supports_exceptions' [-Wmissing-prototypes]
+   2821 | bool bpf_jit_supports_exceptions(void)
+        |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  make[6]: *** [scripts/Makefile.build:303: arch/loongarch/net/bpf_jit.o] Error 1
+
+-- 
+Cheers,
+Nathan
