@@ -1,101 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797482726;
-	b=SNqt3vrDTaT7wjEoMKRXPOCebsFE/+9aRmZ+KKXgPOQepwWp0wFCO1VUhqKAN+PH2L1H
-	 TIMuftfiGId8unOa2XXOLH0/Bfn2/VP2xFM6d7TBd28S4bBrqSnr2eitV/8c+yTJIhg9R
-	 o2t3XvxiElQKFiGeVvT8sUwbnjsFGpsIrZHI//LIantRXKtMxTXR/+50Nzrzyc8GXdjfc
-	 kF31oRBbOfIvYbPnl0jva3wVN/uVn0MueM/3YV/R4ZOd5UzHdyvpGlNiEjilVZcc+VD7m
-	 0KqFc9rMVPr5pprN0Pl3uf44GP4FrPpSoalxpbOROx2gaioVo9jLjnHT9WFnaNbEUqA==
+	t=1797484999;
+	b=Llb1xLhUV3FdQfviVF/81x0k9f2T2ZhGvp6aEh2yakeJJ/qnwMOOez5f5Ntipm6+K9TF
+	 GY5MLly/GHVBjuHFs1VmernNreoudC/QJHgpBeTuvJjchhP4Sz921jJaeBreZt9Xe08TF
+	 bXj18vNGnLsIjss3FHvBI4p+3kvGJAgUjP6ELK4fJCpWDCWG8q6l87sPCJpsRs95PhW0i
+	 tGHeJzNYTqUfo9YmvQ/F6NWv4Al0JX6puhR7KaBa4Mmt/3ihvqvMNVopr3XVfNy9VaiGu
+	 P1PLQsJ6UwYgZZ1YH8v8CBFVkygQMgZPRDRia4nXhf0Y4QQj8uUp0vWXPjZ+Sb1fw0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797482726;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=sa8+UAcP0DbWhjQJsYgmM6VMQjDiikp0ME4vPvk8bZQ=;
-	b=XarcR5xlj/RxDDGqSKKK8mtRqv2a/mP+sIc7sIbxFyzx22FsdKylsWvw1WlLJmIom2l2
-	 Re2Ji76A276qlo0hO55SCMTK1lJZfh5S5aZeGHmXG9jFyySjzotxvUA1y/v6K/sVZdix/
-	 AtQeJduJVERoL7ryDJHgxc9mBvGWdHjar3npt0qLVcMa7pFYNk88a9zxKKzwALaeDqfqW
-	 Ou2blBkVX1nqRXOo3HRnV7EthHnyP5UBSwLDHD8ZrfAaju9W+lzIeCpBeJlUzEQvuLm57
-	 6dfT6h00pIaJ/nOS+KH7Kl5srbi9svTqPIlAsji8qsmqjKM+p9nBgeFp01DzxotGhMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797484999;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=b69raZGgBmFshKe28/YuHbSM6frSFOFrwMXPre3hzbk=;
+	b=3w4j5BNWGs5VU/tj5AmaqFFwSAGN9gSty9tuLiLqRP1Th4vJRK6iUYx6LVOU1viGR/D0
+	 NL8dGrsgtUp5Z8yHmu7S/I6vaFxukCcbBzMWXfCTo6gYkWZSup4xj+2/hVPpcgAmgZw1z
+	 eSLUF7TN7aHtHyqKy7onzqxTxULfsF8uYc3r2uSkCadv3G26kpfDsyc0dqdu+WHTPLuL/
+	 t4stsMajdF426I8lfKs7z4Jjgr5XRq5GW79bP7PazT0X4dco5J2QuiV+geyKrmwgVbZtq
+	 xQwXmE952s/0pdUtWO6udqqqnEkGv9B27z4b9WVvPKh10G9Yr1gWUJJEIG0KakVciQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AIRCovoy;
-	arc=none smtp.remote-ip=209.85.217.49
-Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com [209.85.217.49])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nLBgE5gr;
+	arc=none smtp.remote-ip=95.215.58.245
+Received: from mta1.migadu.com (out-245.mta1.migadu.com [95.215.58.245])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BF2606A329
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 04:45:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3BF2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D26F606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 05:23:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D26F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AIRCovoy
-Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7db39aa0479so169652137.1
-        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 20:45:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797482725; x=1798087525; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sa8+UAcP0DbWhjQJsYgmM6VMQjDiikp0ME4vPvk8bZQ=;
-        b=AIRCovoyMn8GTgJeqTQzpD5/77FpS/KaGEaOMIiaWwn97D+RkDqIIxB2e/FBQqx2m1
-         VS6sZrKcLnWg9/gN4SWLKWpWqtjl3trpz0dudo10ClAM0H2aV/df6hZ3J51hXTn8KGwq
-         /sRaDb7LKlhcGw1+grIMmBZRxaLRtGdgg1PGH8CFAK5xyFE4C2RFDbqShIYAD597d42c
-         EQDcccNtsjAtD9rybnfcH4IgL7mzaT8UdhdhsIwkjWIF3m2zkogmiy/K0oewfkWxK9cn
-         Egc3Tx2M2RjhIRejBsrfbmRx2x1tMZi3YioMm5FBBaXMIbmLsm3QDRpOyneeyluJ7Drl
-         ExaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797482725; x=1798087525;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sa8+UAcP0DbWhjQJsYgmM6VMQjDiikp0ME4vPvk8bZQ=;
-        b=ley1Ee8EaQ5R5EwsNxJTvpMjxR2C/Hlx6SH9ayeeFWkxkV4M2kUINKiVZE1o+dq/K8
-         BCHSAFt8uXvDZXvrR5SA/Cq39tPnvHnrEE/rxfss8sSRpi2WihRRdvN3sRq0tqeZ5UeT
-         KFp7Yv6rKhO3E3Iq3keS1Nw8VBkUs4PVJPjpSU5vkJAM4Pdl9qLjVnS/mKW7pG3o9Uwy
-         +6P6s84h+ebxTPLzTrXE+2qETpCTSPtLNcKKOIWa6KVvs3yEUwhV0642UOxxs46pNd0u
-         AtqeE1jcJlDTXWjgrx1IpS4yLC4RFg5fsMnCTo96u8n8dJH6FrOC1oGpOcVcJpS7sGTF
-         Pe8Q==
-X-Forwarded-Encrypted: i=1; AL+hErE8sqhb+wMcp5SzXzW8kOMogJi7zb7foCPnZM+9FLV6pMW9+8e7vx/8Genfggka4HfPsuA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKVJh9aUw9/7ychFgIINIz/DjoxHvuZw2LxLCtvAew4rlAq9ef
-	6taaGa9xS8TbXTNFxMSipQop3MImf/Ec9t/vshaqmVtezo4T/0jaZsKi
-X-Gm-Gg: AZFdTZcct9TUeJWf9JtlMozjNceG0Dz+4t8JkVqRtjeL/yzS2YNPWzQgbkpZicyvlOI
-	mlTBNDcLqZXtL7fXs6DnZ1tzQ+f8Az1KKM7Y+9Uc0Xch1NnmZ2YQQ0cZ8Gbk+bNxMj+RW3NZeC4
-	KqZdaqOWvfwP2ps3e4liiPgZ53bTAJ0cKIJc7HhZ4268a4w5iEUZDhDlW2IvcmGgHE50LANhQA+
-	Ngd9KkYpeaHMswxraBr/DN1icug9zI7SFiDnSHc1jrGFq+hPrDxAOdJQy8ja2X2d+wqZaX5hk9e
-	8e3iQYg6rUqmAOEfkmbKWJek+zyemvahCzLdToi7TzM02qo2iMIkuXnCWWbVTRGxIq+Bly5c9nl
-	SkaUKcKXBWFlN0W3Q6AxZ603pbDsJIo6CRKCFs6VfLAphq4leoy5rCkDf2fyNyXPXTmlUm5pBv/
-	KuXi+f50mbDZQhOHMcxmvvJALAVJe3bWpPGMtLJh/wuBAjtoM03SyxQB3xMIBbMgqWhLcVDv1ld
-	stC+k2/3bKdU1hgajGNVFYLhLR6QbSzN9IS5gqpKpNzTYr26roqTRy38uj06leiqEwezakzqao+
-	SAg4MQKINmUwFgXxVHhliQY3bmDrB06TyaArJl/R/oNbwSK20yVeKOo1EH2bLI3jq/JrwzHBY2w
-	L8icpNqmH3/nW6qxKbbizlQ99zq0ixbgs8Cj8mgTbr2jc8V+ERkncP/4=
-X-Received: by 2002:a05:6102:2c88:b0:7db:383a:a9ae with SMTP id ada2fe7eead31-7dd5fb03cc7mr739574137.15.1797482724696;
-        Wed, 16 Dec 2026 20:45:24 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1701e8c71sm2456075241.11.2026.12.16.20.45.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:45:23 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 20:45:20 -0800
-Message-Id: <DNMQG27LWS1V.F8JKOY7810LN@gmail.com>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Jakub Kicinski"
- <kuba@kernel.org>, "Jesper Dangaard Brouer" <hawk@kernel.org>, "Stanislav
- Fomichev" <sdf@fomichev.me>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Mykola Lysenko" <mykolal@meta.com>, "Willem de Bruijn"
- <willemb@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- <netdev@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v2 00/12] bpf, xdp: multi-program XDP
- attachment
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Nikolay Aleksandrov" <razor@blackwall.org>, <bpf@vger.kernel.org>
-In-Reply-To: <20261213211334.3483437-1-razor@blackwall.org>
-References: <20261213211334.3483437-1-razor@blackwall.org>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nLBgE5gr
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=/unVOZWZeUaVMq0a5AFj4JIRX2VryFT9ZBuobFWbMaU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797484994; v=1; x=1798089794;
+ b=nLBgE5grtCnFhRz3g0hmKrLIWTHplEEd6XB+GpDP31V4OCA/dTtgGlHNJbsV0lU0nN1HYZx8
+ FtWVC+OPrp9KQKdc4QS9PdEStBA45ugnenk2C9xHBVFhKcRgBj3Roo/RqwEXzwkyUarKfeACg6P
+ JG8bziufiOvrWHLSMFlc5qwg=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 345a49fa360e370d;
+	Thu, 17 Dec 2026 05:23:14 +0000
+X-Mizu-Trace-ID: 345a49fa360e370d
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: netdev@vger.kernel.org,
+	mptcp@lists.linux.dev,
+	kuniyu@google.com,
+	matttbe@kernel.org,
+	pabeni@redhat.com
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Neal Cardwell <ncardwell@google.com>,
+	bpf@vger.kernel.org
+Subject: [PATCH net-next v1] bpf: tcp: Support MPTCP listener fallback in bpf_sk_assign_tcp_reqsk()
+Date: Thu, 17 Dec 2026 13:22:53 +0800
+Message-ID: <20261217052255.182931-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,131 +88,137 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 01:13 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
-> 3. A wrapper program installed through XDP_SETUP_PROG.
->    Drivers see one ordinary XDP program, so no driver changes are
->    needed, stacked devices such as bonds propagate it unchanged, and
->    driver reference counting stays the same. The chain state is
+We are deploying BPF SYN Cookie.  The cookie in the ACK is validated
+and decoded by a BPF prog at tc, and the kernel creates the reqsk from
+what the prog passes to bpf_sk_assign_tcp_reqsk().
 
-It's close, but I can't apply v2. It has a use after free in two places.
-Today a bond slave holds a reference to the prog that it runs.
-With the series it holds the wrapper, but not the progs in it.
+bpf_sk_assign_tcp_reqsk() returns -EINVAL for an MPTCP listener.
+Go uses MPTCP by default for ListenConfig on Linux since 1.24, and
+such a listener is expected to fall back to TCP when the client does
+not use MPTCP.  So these applications cannot work with BPF SYN Cookie.
 
-In patch 6 xdp_mprog_reinstall() leaves chain->legacy set.
-With veth0 in bond1 and bond1 in bond0:
+With BPF SYN Cookie, SYN-ACK is not sent by the kernel and MPTCP is
+not negotiated, so the child should fall back to TCP.
 
-  attach legacy prog and a link to bond0  veth0 runs the wrapper
-  attach generic prog to veth0
-  ip link set bond1 nomaster
-    bond_xdp_set(bond1, NULL)             fails, veth0 keeps the wrapper
-  close(link_fd)
-    xdp_mprog_reinstall(bond0)            chain->legacy stays
-  ip link set bond0 xdp off               frees the legacy prog
-  xdp_mprog_run() on veth0                calls the freed prog
+An MPTCP listener can already take a TCP reqsk with is_mptcp 0.
+subflow_syn_recv_sock() and subflow_ulp_clone() check is_mptcp first
+and fall back to TCP without reading the MPTCP part of the reqsk.
 
-net-next refuses the 2nd step. There the bug needs a driver error,
-like -ENOMEM in mlx5e_xdp_set().
+So allow an MPTCP listener in the kfunc and keep allocating a TCP
+reqsk.  In cookie_tcp_reqsk_init(), leave is_mptcp 0 for a BPF reqsk
+and do not call mptcp_subflow_init_cookie_req().
 
-In patch 5 out_free leaves the prog in chain->entry:
+Commit 84050f6a6892 ("tcp: do not pass a BPF reqsk to an MPTCP
+listener") drops the ACK in cookie_bpf_check() if reuseport picks an
+MPTCP listener, because mptcp_subflow_init_cookie_req() would write
+past the TCP reqsk.  It is not called for a BPF reqsk now, so the drop
+is not needed.
 
-  xdp_mprog_attach_link(bond0)
-    xdp_mprog_commit()                    chain->entry = { prog }
-    bond_xdp_set(bond0, wrapper)
-      mlx5e_xdp_set(eth0, wrapper)        ok
-      mlx5e_xdp_set(eth1, wrapper)        fails
-      mlx5e_xdp_set(eth0, NULL)           fails, eth0 keeps the wrapper
-    bpf_prog_put(wrapper)                 chain->entry stays
-  close(prog_fd)                          frees the prog
-  xdp_mprog_run() on eth0                 calls the freed prog
+A listener created by the in-kernel PM is also an MPTCP listener, but
+it is only for MP_JOIN and BPF SYN Cookie should not be used with it.
+Add mptcp_subflow_pm_listener() and return -EINVAL for it in the
+kfunc.
 
-Lets clear both pointers in xdp_mprog_free() and call it on every path.
+Another option was to allocate an MPTCP reqsk with mp_capable 0 in the
+kfunc, like a SYN without MP_CAPABLE.  It needs a new alloc helper
+that initialises the MPTCP part for the destructor, and a check for
+!CONFIG_MPTCP_IPV6, so the TCP reqsk is simpler.
 
-> 4. The legacy program keeps a dedicated slot and runs last.
+Note that the fallback is counted in MPCapableFallbackACK.
 
-Patch 6 also needs a barrier. Nothing orders these two stores:
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+ include/net/mptcp.h   | 6 ++++++
+ net/core/filter.c     | 7 +++++--
+ net/ipv4/syncookies.c | 6 +++---
+ net/mptcp/subflow.c   | 6 ++++++
+ 4 files changed, 20 insertions(+), 5 deletions(-)
 
-  xdp_mprog_install()
-    RCU_INIT_POINTER(chain->legacy, legacy);
-    gve_set_xdp()
-      WRITE_ONCE(priv->xdp_prog, wrapper);
-
-On arm64 rx can see the wrapper with chain->legacy == NULL.
-Then XDP_NEXT becomes XDP_PASS and the packet skips the legacy prog.
-
-> 7. Fragment support is fixed per native chain.
-
-Say one app attaches SEC("xdp"). The next app gets EINVAL for
-SEC("xdp.frags"), even with MTU 1500.
-It doesn't block the series. It can be a follow up.
-
-> The series applies to bpf-next and merges with net-next without
-> conflicts. It depends on 3f2be05c96ef ("bpf: Add syscall common attrs
-
-Patches 1, 2 and 4-8 touch net/core. They still need netdev acks.
-
-Pls fold the diff below into patches 5 and 6.
-
-
-diff --git a/net/core/xdp_mprog.c b/net/core/xdp_mprog.c
-index 85c1779..1455f14 100644
---- a/net/core/xdp_mprog.c
-+++ b/net/core/xdp_mprog.c
-@@ -128,12 +128,13 @@ static int xdp_mprog_install(struct net_device *dev, enum bpf_xdp_mode mode,
- 
- 	chain->wrapper->aux->xdp_has_frags = mode == XDP_MODE_DRV &&
- 					    prog->aux->xdp_has_frags;
--	RCU_INIT_POINTER(chain->legacy, legacy);
-+	xdp_mprog_set_tail(chain, legacy);
-+	/* Some drivers publish the wrapper with WRITE_ONCE(). */
-+	smp_wmb();
- 	err = dev_xdp_setup(dev, mode, dev_xdp_bpf_op(dev, mode), extack,
- 			    flags, chain->wrapper);
- 	if (err)
- 		return err;
--	bpf_prog_change_xdp(NULL, legacy);
- 	dev->xdp_state[mode].mprog = chain;
- 	return 0;
+diff --git a/include/net/mptcp.h b/include/net/mptcp.h
+index 53ec88673368..d9e1d1be50fb 100644
+--- a/include/net/mptcp.h
++++ b/include/net/mptcp.h
+@@ -226,6 +226,7 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
+ struct request_sock *mptcp_subflow_reqsk_alloc(const struct request_sock_ops *ops,
+ 					       struct sock *sk_listener,
+ 					       bool attach_listener);
++bool mptcp_subflow_pm_listener(const struct sock *ssk);
+ /* Caller must hold an RCU read-side lock. */
+ void mptcp_subflow_reqsk_clone(struct request_sock *req,
+ 			       struct request_sock *new_req);
+@@ -320,6 +321,11 @@ static inline struct request_sock *mptcp_subflow_reqsk_alloc(const struct reques
+ 	return NULL;
  }
-@@ -145,6 +146,11 @@ static void xdp_mprog_free(struct net_device *dev, enum bpf_xdp_mode mode,
- 	const struct bpf_mprog_fp *fp;
- 	struct bpf_prog *prog;
  
-+	if (rcu_access_pointer(chain->legacy)) {
-+		/* Packets in flight must not skip the legacy prog. */
-+		synchronize_net();
-+		xdp_mprog_set_tail(chain, NULL);
-+	}
- 	rcu_assign_pointer(chain->entry, &xdp_mprog_empty);
- 	bpf_mprog_foreach_prog(entry, fp, prog)
- 		bpf_prog_change_xdp(prog, NULL);
-@@ -264,17 +270,17 @@ int xdp_mprog_attach_link(struct net_device *dev, struct bpf_xdp_link *link,
- 	if (err)
- 		goto out_free;
- 	xdp_mprog_commit(chain, entry, entry_new);
-+	bpf_prog_change_xdp(NULL, prog);
- 	if (new_chain) {
- 		err = xdp_mprog_install(dev, mode, chain, prog, legacy, extack);
- 		if (err)
- 			goto out_free;
++static inline bool mptcp_subflow_pm_listener(const struct sock *ssk)
++{
++	return false;
++}
++
+ /* Caller must hold an RCU read-side lock. */
+ static inline void mptcp_subflow_reqsk_clone(struct request_sock *req,
+ 					     struct request_sock *new_req)
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 0b53d44f6f26..a12d51aba9f3 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -12710,8 +12710,11 @@ __bpf_kfunc int bpf_sk_assign_tcp_reqsk(struct __sk_buff *s, struct sock *sk,
+ 		return -EINVAL;
  	}
--	bpf_prog_change_xdp(NULL, prog);
- 	return 0;
  
- out_free:
- 	if (new_chain)
--		bpf_prog_put(chain->wrapper);
-+		xdp_mprog_free(dev, mode, chain);
- 	return err;
- }
+-	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN ||
+-	    sk_is_mptcp(sk))
++	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN)
++		return -EINVAL;
++
++	/* PM listener is only for MP_JOIN */
++	if (sk_is_mptcp(sk) && mptcp_subflow_pm_listener(sk))
+ 		return -EINVAL;
  
-@@ -290,7 +296,6 @@ static int xdp_mprog_reinstall(struct net_device *dev, enum bpf_xdp_mode mode,
- 			    prog);
- 	if (err)
- 		return err;
--	bpf_prog_change_xdp(rtnl_dereference(chain->legacy), NULL);
- 	xdp_mprog_free(dev, mode, chain);
- 	return 0;
+ 	if (attrs->mss < min_mss)
+diff --git a/net/ipv4/syncookies.c b/net/ipv4/syncookies.c
+index f39600ee3f17..89a43d330dd8 100644
+--- a/net/ipv4/syncookies.c
++++ b/net/ipv4/syncookies.c
+@@ -296,7 +296,8 @@ static int cookie_tcp_reqsk_init(struct sock *sk, struct sk_buff *skb,
+ 	treq->syn_ect_snt = 0;
+ 
+ #if IS_ENABLED(CONFIG_MPTCP)
+-	treq->is_mptcp = sk_is_mptcp(sk);
++	/* BPF reqsk is a TCP one and falls back to TCP */
++	treq->is_mptcp = sk_is_mptcp(sk) && !req->syncookie;
+ 	if (treq->is_mptcp)
+ 		return mptcp_subflow_init_cookie_req(req, sk, skb);
+ #endif
+@@ -312,8 +313,7 @@ struct request_sock *cookie_bpf_check(struct sock *sk, struct sk_buff *skb)
+ 	skb->sk = NULL;
+ 	skb->destructor = NULL;
+ 
+-	/* reuseport can pick an MPTCP listener: req is too small for it */
+-	if (sk_is_mptcp(sk) || cookie_tcp_reqsk_init(sk, skb, req)) {
++	if (cookie_tcp_reqsk_init(sk, skb, req)) {
+ 		reqsk_free(req);
+ 		req = NULL;
+ 	}
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 3c2aff563575..be2844db7e10 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -793,6 +793,12 @@ struct request_sock *mptcp_subflow_reqsk_alloc(const struct request_sock_ops *op
  }
+ EXPORT_SYMBOL(mptcp_subflow_reqsk_alloc);
+ 
++/* A listener created by the in-kernel PM only accepts MP_JOIN */
++bool mptcp_subflow_pm_listener(const struct sock *ssk)
++{
++	return READ_ONCE(mptcp_subflow_ctx(ssk)->pm_listener);
++}
++
+ /* validate hmac received in third ACK */
+ static bool subflow_hmac_valid(const struct mptcp_subflow_request_sock *subflow_req,
+ 			       const struct mptcp_options_received *mp_opt)
+-- 
+2.43.0
 
-pw-bot: cr
