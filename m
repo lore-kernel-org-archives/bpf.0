@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510218;
-	b=2qU1ZiYBkCT5rcj+fD1+FhP7x2PdHlj3h2L1KtTjW2WTss6Vg0gWG36EcgZDyr1551hZ
-	 jFDa4SZtFu05Ds/o2L2rfcz32kYHY9d/VTzxT0SqSgHj6oSYL7Da8kCqndRVuOTMEtg2X
-	 3JNBGuHj1/WO+lMFxS+Tw+uOk8h+xyTuWx78EGp26UIYd9/nx5bJvWvVSpvxussfr8xWj
-	 mRCWnFF8kAXmGI4qqaKuEQDf9Q87QSdk82GrqBa7autM9HT/BEzr9zzvcMsMjEIiuXIOP
-	 4UTHy0lrqOTh7wQTaqS2nGM/DysFf2wVJoUs+k2mdEsfAY4nRAZerlWDDpNLsCwqnJw==
+	t=1797510665;
+	b=EEx1OKTbW1ELHJbUiuz1Z9xZOgW+K6rO5h9oxXr2jGFVZX8ddx8XmxnftiFj6rBjev/L
+	 A/JLs2DJmhr/CFkaoymfSM/YCBJv2bXDqKZYkEo62KQxbSj1IYqUgPqaLq/AbBc9KE93l
+	 Xo9sT5W+lsnogcEOoAofHko6zgvDOoLgunuQPg7Sba65neifa/1oDXjjXZTRl9o+p1WH2
+	 e32M5+QZt4yYHTCScqE8m8GeO0bzXEJR08UY4/Ov1XZ5zO+SOLrh/mIcawPn+PkfLQPtJ
+	 PI3+vqtHqlZ1Rhk3H1H6slwJi/B5wd5IedCA3pNCDx5Uu9V+upt8B6d/1PMiT7p8BrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510218;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=MoSM2ILVxvzl1ZM/VCTjLzyJs+7u4hn0SLfNAA+P1d4=;
-	b=QuBocnUcml8RVQHi3K7Q8z+H4Lipz68TCw0LhzTzWac4WPBsZcd5IHK1tIDjDJFx6sb6
-	 N7KwFc2QdYev8oscpeak8y4/mG6an6r+Mp49ODcuHXgKpzt9xQWZAMPQOpC0EGRrsLap6
-	 6DvO1A3SIlPA5LiYPsBWMUD8EuzjtNK4zWHowMsLbVxVZUJ+TKn1+e+aAjHdpQ/N5Oe+C
-	 56V7x+4dVyfPhIN2x32c4C9tXXLeQiDB5nIEjFMURDh7DErLHTTS7Tx6K7iGmngVL8Y+C
-	 r4ttFzYZUysPn6gR4WHK967xOmwnLZnaR1kTWg1l9/+k9kuGUFk7aLnOFhmvmmiTUOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510665;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=aOiaousqF4xiNBxLmeQ9yav3Z1we8+Ewp8YjpnWueIY=;
+	b=h6U6hZEgic5tG65kJN/yV20bk8DtbsRFl7KBbAdEodgE7Wom4Zca/iw0LbPq2Kq2rTK3
+	 C+uDF0UilTPIIZ50X3wt4fhsymx0bH6W0+D46cowldfNvmrGIIjue8LF2EcQBHmh3wqLK
+	 hATDX+y2PHizggg5yXNFgYlUY1QUt28syqpC4OFLaL62wLCECgPJ0VAwit7ksl4vjUtYX
+	 w07Q9c7mw2ZKXzAu5KV1zRLIYFBaSnwMRIxjgOyg7LucUXJ2gCzgFGOEBv9SiCkZEyq31
+	 na+bQyhPcQjD7nHjxrD+gxZkmtfFOaSQUq1EJv7mVtHaUduAy8ymTqzU7acVjg29a2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnmUdgf+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B64O0jOm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559A4606A31D;
-	Thu, 17 Dec 2026 12:23:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C310606A31D;
+	Thu, 17 Dec 2026 12:31:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnmUdgf+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FD81F00936;
-	Thu, 17 Dec 2026 12:23:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B64O0jOm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 051601F00936;
+	Thu, 17 Dec 2026 12:31:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510217;
-	bh=MoSM2ILVxvzl1ZM/VCTjLzyJs+7u4hn0SLfNAA+P1d4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lnmUdgf+uyCFm99H1iwCH0dcIPRv3vOyRM+3hrODZqlrcD7XGRdzDuI27nOwlKQyc
-	 +8sTTzZdot83W5rp0zAR68qCpNa6ee2s6wHUgWVrROZNSm4CeOJ6ZzFIYiyKOgGHqF
-	 3vlByHBDei1gnSulk9yMc2ZRMhdmt6ku7xYAsPN+ObESfSynrF+7zQW7th5QPKcokh
-	 GNDwAOzOuVMS1AK77jzGhOL+ZIXerd7m9gpu/9tbu15bnV8SBo/xq81QOjlFafBUw6
-	 UvREcS/XJNMU4wBQ3ApYC9ff7/CNbWMmgsqEuZ1FMpHGkKO8ItVQHfvjfAyeslkT2o
-	 wkO9lkZIsm8mg==
-Message-ID: <355afc91-f067-4c5c-be65-117b173619d0@kernel.org>
-Date: Thu, 17 Dec 2026 13:23:27 +0100
+	s=k20260515; t=1797510664;
+	bh=aOiaousqF4xiNBxLmeQ9yav3Z1we8+Ewp8YjpnWueIY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=B64O0jOmfScU4jZrA0BUnjNyxI0DPQ/lHh3SN1AehoeawS30wNRuhduohuUoeSF1m
+	 FV5p2E06B2MyWoBip4UoSefosKziCb8vIZjEQ9TzqG+xv60B/eZtcsOYtB7Ao5wAV/
+	 pBzG4XECUAE6WaqXGdz1YXWk0iGNzhe/wD2lyVhMtfY2BabMsSaJ9xG/pXvF5xvKC8
+	 GD6/R9cfzq38cyOwnoN4GoxrJE66sJHpfcpvROfh1bl9DhfqH71g9WbJflxqlkSl7i
+	 LWbFVg1YbR6A2aDCHc6TGgvKTyFAKwfuisHxXIydSnul3GD+YNFHZW6lnKfEvyG3YU
+	 8Qc0Vkhjc7tHQ==
+Subject: Re: [PATCH net] net/mlx5e: Keep rx_page_size when reopening channels
+From: netdev-bot+sashiko@kernel.org
+To: bjorn@kernel.org
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, cratiu@nvidia.com, dtatulea@nvidia.com,
+ linux-rdma@vger.kernel.org
+Date: Thu, 17 Dec 2026 12:31:03 +0000
+Message-ID: <179751066351.3147.2428024595471394487@kernel.org>
+In-Reply-To: <20261216114211.1482684-1-bjorn@kernel.org>
+References: <20261216114211.1482684-1-bjorn@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,157 +64,165 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v1] bpf: tcp: Support MPTCP listener fallback in
- bpf_sk_assign_tcp_reqsk()
-Content-Language: fr
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, kuniyu@google.com,
- pabeni@redhat.com, Mat Martineau <martineau@kernel.org>,
- Geliang Tang <geliang@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
- <martin.lau@linux.dev>, Alexei Starovoitov <ast@kernel.org>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Neal Cardwell
- <ncardwell@google.com>, bpf@vger.kernel.org
-References: <20261217052255.182931-1-jiayuan.chen@linux.dev>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261217052255.182931-1-jiayuan.chen@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Jiayuan,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On 17/12/2026 06:22, Jiayuan Chen wrote:
-> We are deploying BPF SYN Cookie.  The cookie in the ACK is validated
-> and decoded by a BPF prog at tc, and the kernel creates the reqsk from
-> what the prog passes to bpf_sk_assign_tcp_reqsk().
-> 
-> bpf_sk_assign_tcp_reqsk() returns -EINVAL for an MPTCP listener.
-> Go uses MPTCP by default for ListenConfig on Linux since 1.24, and
-> such a listener is expected to fall back to TCP when the client does
-> not use MPTCP.  So these applications cannot work with BPF SYN Cookie.
-> 
-> With BPF SYN Cookie, SYN-ACK is not sent by the kernel and MPTCP is
-> not negotiated, so the child should fall back to TCP.
-> 
-> An MPTCP listener can already take a TCP reqsk with is_mptcp 0.
-> subflow_syn_recv_sock() and subflow_ulp_clone() check is_mptcp first
-> and fall back to TCP without reading the MPTCP part of the reqsk.
-> 
-> So allow an MPTCP listener in the kfunc and keep allocating a TCP
-> reqsk.  In cookie_tcp_reqsk_init(), leave is_mptcp 0 for a BPF reqsk
-> and do not call mptcp_subflow_init_cookie_req().
-> 
-> Commit 84050f6a6892 ("tcp: do not pass a BPF reqsk to an MPTCP
-> listener") drops the ACK in cookie_bpf_check() if reuseport picks an
-> MPTCP listener, because mptcp_subflow_init_cookie_req() would write
-> past the TCP reqsk.  It is not called for a BPF reqsk now, so the drop
-> is not needed.
-> 
-> A listener created by the in-kernel PM is also an MPTCP listener, but
-> it is only for MP_JOIN and BPF SYN Cookie should not be used with it.
-> Add mptcp_subflow_pm_listener() and return -EINVAL for it in the
-> kfunc.
-> 
-> Another option was to allocate an MPTCP reqsk with mp_capable 0 in the
-> kfunc, like a SYN without MP_CAPABLE.  It needs a new alloc helper
-> that initialises the MPTCP part for the destructor, and a check for
-> !CONFIG_MPTCP_IPV6, so the TCP reqsk is simpler.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-Thank you for working on this! This looks good to me for the MPTCP part:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+- [Medium] net/mlx5e: mlx5e_open_channels() passes high-order qcfg to
+  non-SHAMPO RQs
 
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  widens it.
 
-I just have a possible pre-existing issue: if it is correct, this can
-then be addressed in a later patch, not blocking this one.
+--
 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 0b53d44f6f26..a12d51aba9f3 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -12710,8 +12710,11 @@ __bpf_kfunc int bpf_sk_assign_tcp_reqsk(struct __sk_buff *s, struct sock *sk,
->  		return -EINVAL;
->  	}
+net/mlx5e: Keep rx_page_size when reopening channels
+
+The commit changes mlx5e_open_channels() so that RX queues with an
+unreadable memory provider bound are opened with that queue's
+netdev_queue_config instead of NULL. A full channel reopen then keeps the
+provider's larger rx_page_size (for example a 16K io_uring zcrx queue),
+where previously the reopen would fail. Other channels keep the default
+page size.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> index 30f1eaba06a11..8b762d7043c13 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> @@ -2981,12 +2981,19 @@ int mlx5e_open_channels(struct mlx5e_priv *priv,
+>  		goto err_out;
 >  
-> -	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN ||
-> -	    sk_is_mptcp(sk))
-
-We need to be careful with sk_is_mptcp(): it assumes 'sk' is a TCP
-socket (tp). Potentially here, sk->sk_protocol couldn't be IPPROTO_TCP,
-no? If yes, then we should either check the protocol, or use
-"sk_is_tcp()" instead of only checking the type.
-
-BTW I don't like this sk_is_mptcp()'s name, it should be renamed
-tp_is_mptcp() I think, but it is used in a few places in TCP...
-
-> +	if (sk->sk_type != SOCK_STREAM || sk->sk_state != TCP_LISTEN)
-> +		return -EINVAL;
+>  	for (i = 0; i < chs->num; i++) {
+> +		struct netdev_queue_config qcfg, *q = NULL;
+>  		struct xsk_buff_pool *xsk_pool = NULL;
+>  
+>  		if (chs->params.xdp_prog)
+>  			xsk_pool = mlx5e_xsk_get_pool(&chs->params, chs->params.xsk, i);
+>  
+> -		err = mlx5e_open_channel(priv, i, &chs->params, NULL,
+> +		/* A memory provider may ask for larger pages */
+> +		if (netif_rxq_has_unreadable_mp(priv->netdev, i)) {
+> +			netdev_queue_config(priv->netdev, i, &qcfg);
+> +			q = &qcfg;
+> +		}
 > +
-> +	/* PM listener is only for MP_JOIN */
-> +	if (sk_is_mptcp(sk) && mptcp_subflow_pm_listener(sk))
+> +		err = mlx5e_open_channel(priv, i, &chs->params, q,
+>  					 xsk_pool, &chs->c[i]);
 
-(eventually, as a follow-up, it might be good to cover this case in
-prog_tests/tcp_custom_syncookie.c, no?)
+[Severity: Medium]
+Is it intended that the queue config is passed here even when the
+channel won't run with SHAMPO?
 
+The check only looks at netif_rxq_has_unreadable_mp(), not at
+chs->params.packet_merge.type. HW-GRO can be turned off while a zcrx
+queue with a large rx_buf_len is still bound, for example:
 
-Again, these comments are blocking this patch, only for possible
-follow-up one.
+- ethtool -K rx off, since netdev_fix_features() drops NETIF_F_GRO_HW
+  when RXCSUM is cleared
+- ethtool -K rx-fcs on, which also drops NETIF_F_GRO_HW
+- switching the eswitch to switchdev mode, where the uplink rep is
+  opened through mlx5e_open() with MLX5E_PACKET_MERGE_NONE
 
-Cheers,
-Matt
+In each case the reopen now reaches mlx5e_alloc_rq() with a qcfg whose
+rx_page_size is 16K..128K, but mlx5e_open_rq() leaves
+MLX5E_RQ_STATE_SHAMPO clear. mlx5e_alloc_rq() still takes
+rq->mpwqe.page_shift from mlx5e_mpwrq_page_shift(), so
+mlx5e_alloc_mpwqe_rq_drop_page() allocates a high-order drop page and
+pool_order becomes 2..5. PP_FLAG_ALLOW_UNREADABLE_NETMEM is only set
+for SHAMPO, so page_pool_init() leaves pool->mp_ops NULL and accepts
+the order since it is below MAX_PAGE_ORDER.
+
+The result is an ordinary buddy-allocator page pool of high-order pages
+on a non-SHAMPO, non-zero-copy RQ. df5135fced85 only meant to allow
+high-order pages for SHAMPO zero-copy. NAPI refill then goes through
+__page_pool_alloc_page_order() one page at a time with GFP_ATOMIC, so
+under fragmentation the RQ can fail to refill and drop packets.
+
+Before this patch these reopens passed a NULL qcfg, so page_shift
+stayed at PAGE_SHIFT and the pool was order 0.
+
+Should the netdev_queue_config() call be limited to channels where
+packet_merge.type is MLX5E_PACKET_MERGE_SHAMPO? Or would you rather
+refuse disabling HW-GRO while a memory provider is bound, so this
+configuration can't be reached at all?
+
+[Severity: High]
+This patch didn't introduce this issue, but it makes it reachable for
+more setups. Can a zcrx queue end up in a state where it can't be unbound
+cleanly?
+
+The per-queue restart path refuses several configurations:
+
+drivers/net/ethernet/mellanox/mlx5/core/en_main.c:mlx5e_queue_mem_alloc() {
+    ...
+	if (MLX5E_GET_PFLAG(&chs->params, MLX5E_PFLAG_TX_PORT_TS) ||
+	    chs->params.ptp_rx   ||
+	    chs->params.xdp_prog ||
+	    priv->htb) {
+		...
+		err = -EOPNOTSUPP;
+		goto unlock;
+	}
+    ...
+}
+
+mlx5e_open_channels() has no such check. With this change, a full
+reopen keeps a >4K provider queue under any params. For example, enabling
+rx PTP after binding a zcrx queue goes through:
+
+mlx5e_hwstamp_config_ptp_rx()
+  mlx5e_safe_switch_params(..., reset=true)
+    mlx5e_open_channels()
+
+Setting the tx_port_ts private flag also reopens the channels. Before
+this patch that reopen failed for >4K providers, because io_pp_zc_init()
+rejects an order-0 pool. Now it succeeds.
+
+When the zcrx instance is closed later:
+
+io_close_queue()
+  netif_mp_close_rxq()
+    __netif_mp_close_rxq()
+      memset(&rxq->mp_params, 0, ...)
+      netdev_rx_queue_reconfig()
+        mlx5e_queue_mem_alloc()   -> -EOPNOTSUPP
+
+so this fires:
+
+	WARN_ON(err && err != -ENETDOWN);
+
+The old channel stays installed, and its page pool is still backed by
+the io_uring provider. io_close_queue() then unmaps the areas anyway:
+
+		netif_mp_close_rxq(netdev, ifq->if_rxq, &p);
+
+		scoped_guard(mutex, &ifq->pp_lock)
+			io_zcrx_unmap_areas(ifq);
+
+Could the hardware RQ keep DMAing into buffers from those areas after
+their mappings are torn down and the niov DMA addresses are zeroed?
+
+The same sequence was already reachable with 4K zcrx queues, since their
+full reopen already succeeded. With HTB, unbind fails whatever the page
+size. This patch extends it to providers with larger pages, which until
+now the reopen failure kept out of this state.
+
+Should the two paths match? One option is for mlx5e_queue_mem_alloc() to
+accept the PTP/HTB configurations that a full reopen allows. Another is
+to refuse PTP, tx_port_ts and HTB changes while a memory provider is
+bound.
+
+>  		if (err)
+>  			goto err_close_channels;
+
 -- 
-Sponsored by the NGI0 Core fund.
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216114211.1482684-1-bjorn%40kernel.org
