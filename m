@@ -1,87 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534815;
-	b=aeZMl2bYZfQ5P+7MkSvgAIJatptlN+xJpF4nBsMHcTOawHy8EmmnDNYk0mRvqJaSbMPm
-	 72w8+i06f8idZCcicZniy24F9is/fi7k+lchPbLWAnuMJhKwhl1HEg1dH7mqh9BWMh22w
-	 HrxFz8cenZL5nod6hISa5utofzYWbYST3pEXRbvQ4RSf+dwbOzsz49/mNn4Eq+w8Ul841
-	 /XsRWk/tBIyqaQAdFuk0/nlELcgGct5GAPLD2OLivdTmwU9iSzP1c/jhxHbuL4tUDkWEW
-	 sZHzqzIBIXB7jP0e0y1Dm1RcGMs2VbAwUFfyv5T6Q0oT/UyQhY7j7MBDOGG0W5dzy+w==
+	t=1797535137;
+	b=U1903Z4sEB6f58vgAaiYmUJn3MTznj8APa7h8oTwq9XIrnOgqCl5d4sAApaXW6oKj2D6
+	 iMArGKWYbPmFGL40z5iWQgsqzGhzO3tzbxJ+D7+OcSRDoVbVMFfcQQR8EmxSXYsR/CAHH
+	 qDsPquO0pXkVidTRWRHJ5isynDf6Q2j9dc6GXrLFpdQn81lsbUw34FKvSnYXeq7pyGliX
+	 xFx3V4s/Dqz4gguVmj366xupOLxM9A2DHh4+vLdv1jm4PQMSt4RJikMyEhEX3Ce40NMNS
+	 3mlB3r4HmFm2lZcX7xLZn0L10xZ4zEa/Qib47ox7aRuUH6I9brozuwikB17b8UEuZvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534815;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rHEr/JQrFTvIcG0wLDF6umDSsvF2Yt57+3WRKkvwwHg=;
-	b=N2HE3Ipv/B1xWLvJkbiWWqdCwYZXNJrTRSuSOv+ypmJvLouzlEF6Gln4fbXD4Qi9BZvt
-	 e/X34w+YaB1Ubvo5UMyxFid5Mxi8hQuuUIRfP41rT8hbsVENPk3ZuhyptyaZdebTEdZcL
-	 ul2C2G11K/+WP6ayYao/Es9uuguUqQEo7aNV9dkq9gefSy1MgZhp2MbAbbYRS/3moxNba
-	 nPT2KyX/AsZmcuIumYlDI9/wJw56mymzapvS+9aiZaiXG6IdSFk3MKNbP2O2hg0fh+UT0
-	 aKtMbjuoYp7vIIqWAwPlksPmbZWpTQijVSKDnQJmRDjLeZWLxDyHFAV8gRpDYFS4rxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535137;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fDrWKdn11/MjUuslMsuNL6hjKM/QwFFeeQgnXBaxBAc=;
+	b=mtl0a/RqV+wHt1hK1TZtprqJFe4hRpPIgum55ncCF7yorfMDKBRRz27cYATRcjlvdFO5
+	 3UoFmiUEOCHlwkCjYPjFINX/lQIWOraeWtdICL/aSxF8WnWP9ZGo4RiLgeU1xEU+HUXyK
+	 S4O5Bu1NefYDD5hXg8bX+dbbs3CjyT2iLkUOsGtEhlhGQoUO7iV+1CrVC9pI/tKtzZBOc
+	 jWOP6wh5aeJA0XFLgQ+VBQwPt25waJskYBy5unyWq/RlfUujPpcOtfYK67vRWwL8wy+Ib
+	 EKlET6jKKsSZwy9IBrc8S/x2VuFX6iEMjVr3+fHFP25uznypB1qQongxNQxV+eMqNXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t0.technology;
-	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=WFSlJE44;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W28EYzY1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134F7606A337
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 19:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 134F7606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29C7606A33F;
+	Thu, 17 Dec 2026 19:18:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=WFSlJE44
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2efe591a1f6so4249045ad.2
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 11:13:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797534814; x=1798139614; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rHEr/JQrFTvIcG0wLDF6umDSsvF2Yt57+3WRKkvwwHg=;
-        b=WFSlJE44m1RY5PjPyFanK4R0kdZFd4huPMQr7p+V6l7PSS8MZhy+r/lxE1vU+rJdit
-         ABo1Jt40r0E0gv2yrqmdVUOKlrUZ0tDet5C/ql2XiqDGboKAizHNYIYjvZ5iKDItkHT0
-         eYyzgsago0/bYsZ3Mw50Rebg82FS4V1d2O4V5lvw02i6DSa7yTMfnW7RRHilQqzGGc4M
-         ZUGaQBvR2Pobbs3tVXSVlTDGpnoRy3TYNGkStxXl8sFjtiBd+1gmrKVioUwjfoJcuBO4
-         IlM8gnMmGxq5pUEfBtmIhDMyxaI1sAsfE3RbWlrEUsbrZescyJaQFt1dq9lKr1Qrfv4z
-         x9Zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534814; x=1798139614;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rHEr/JQrFTvIcG0wLDF6umDSsvF2Yt57+3WRKkvwwHg=;
-        b=DLDjv9RcLTLn12mUI7dWvczpB29CKZcQek9/3+N7lzYgWtrPZ0hetz2h8Qkg9VR4zN
-         Vqyp/Q/s84TEAOmO/zULmgzz2cEaHQxsmcAZ/iqGbURTRzc+HVj67RGOjqFRtcS2AOdS
-         E8xe662M5q6NPLL6hTx01s18n3oOp0Y4auGLwra/2a4DJkE9jXorNdHe16dAiPBtKTVh
-         tx885gPQHWTMphEXtH/f2kK9FVyeEXYDJFg2wgHbxbTZS7eVEYsn54D13SGS+RfmpOwO
-         riy5m7aAxnwUyLKP/dJIxcUYmq28Wbfzk7PQz3fpQpzRNrzLMHYR4BcTXPUw43gCkagm
-         erng==
-X-Gm-Message-State: AB4q+uEDeMIpfYvCE0uiCLgn3NvB3yrCpKGuqVawzSpk0POvf2aPEFq2
-	p6sKuuMpD3gfPaNBqjSsp32XzkLGd0mAkGX6cfxR/TB0k5Dq70cJViX8LW6j59gjmOs=
-X-Gm-Gg: AZFdTZcUfXEwNyPYVOmNWrYIp6VOdRH5aWh5EYW+GwiFVkYSEbBL0TCbwi+/8AF+Ud5
-	N56VqxFRtrqNAz3/2tXWd/MWsGue3kl6YVy6hAAwmmmhvs2LYDUyJJSsDMRwPUdemFNyWh4tbkj
-	HeWAoZ4vVy97M3GB0ZvRrX+zwdsct0DeXGi9Bjv+/o4C+HcT5nEy0/A2m6+G+pUvPF70VKy+m2i
-	k9J70CwMQq0zyYiccdTx09pEnG8JVW3MrYFIj9PQwVXATRDI40P3s94Hms0VPbeqRws0P/DdwTu
-	8GeMZITNUDLVUEV30St5Vl+2PHWKjAcivbRF1+Go/LfuH511wiLwlIAo+5ZNRtJIe4FgMMQOQJR
-	9gYN3AL2+dO6ydf4CMuNml7BexSsstYnD29/nbj5ia5FEi1+lhuZy3IdcZ+XDBvTMLat2IMEbAS
-	SdTDHvrGcGNvaea/heFbrLdOe324SP0Ri/QOByZepMZ+LQ7e81MdePTru367P7OF8v+5FsXI17C
-	6orOOzQIhJnZTTuhzRWRYNg9pnsqP3RB+i4Hl33CR44+7tmCeskmGxLJ8MC5ThXX/+N9Gt8+TCE
-	c0/71DUWIUBeqfBSEP/PH1a13Qukjjhu8d6+beTgPeefzBKN2bQUq2B+2QR7zr5nbzF0NygvNLs
-	DXbhP6+M2t8qHGyuf
-X-Received: by 2002:a17:902:f789:b0:2e8:18ca:5f46 with SMTP id d9443c01a7336-2f548ed46e1mr24817465ad.14.1797534814408;
-        Thu, 17 Dec 2026 11:13:34 -0800 (PST)
-Received: from [192.168.1.27] (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf900esm81772425ad.69.2026.12.17.11.13.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 11:13:33 -0800 (PST)
-Message-ID: <eb70bad6-0545-418e-b634-d5817f94ec1a@t0.technology>
-Date: Thu, 17 Dec 2026 12:12:08 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W28EYzY1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 377371F000D9;
+	Thu, 17 Dec 2026 19:18:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797535137;
+	bh=fDrWKdn11/MjUuslMsuNL6hjKM/QwFFeeQgnXBaxBAc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=W28EYzY1Au8EAjQzrYyUlLzaMNsHRBl49fBJF92IodkU0FeRd5BEXU3SZlPztMLXn
+	 QCcgCzLmtR8qZWq8rz1mf4epehlgagMFi3wuPeWo3iQdzaH4W3zh7n5kLRqqGR0Rf/
+	 DVfJLIYt+0AoVCE9ezJDh46gi62WoRCX/nRZG1/32E7cakp3ay+9pRweVKcsdVN4Ab
+	 Appj8LB6Ed9NPoKCLRCuLMMbSqyDxXPxN/kYujQ3ApvxQI2bcTWdCnkm6rRfMBZZPR
+	 pAOcoHyHDv4+Cz6CdAsUjaMAubFy2uwleyfbra6CrNR3KJyKEFSfAnOjj0YCpGiDq/
+	 w50qdjZawwaIQ==
+Date: Thu, 17 Dec 2026 11:18:56 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: netdev@vger.kernel.org, Kenneth Lee <kennethbwlee@snu.ac.kr>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Kuniyuki
+ Iwashima <kuniyu@google.com>, Wang Zhan <wang.zhan@smartx.com>, Martin
+ Karsten <mkarsten@uwaterloo.ca>, bpf@vger.kernel.org
+Subject: Re: [PATCH net v3] net: xdp: fix generic XDP on skbs without an
+ Ethernet header
+Message-ID: <20261217111856.2eb3638f@kernel.org>
+In-Reply-To: <20261124142545.221584-1-jiayuan.chen@linux.dev>
+References: <20261124142545.221584-1-jiayuan.chen@linux.dev>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,66 +65,17 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net] ice: set the Rx buffer length of AF_XDP rings
-To: sashiko-reviews@lists.linux.dev, intel-wired-lan@lists.osuosl.org
-Cc: bpf@vger.kernel.org
-References: <20261217184937.29985-2-gsmecher@t0.technology>
- <sashiko-outbox-275979@kernel.org>
-Content-Language: en-US
-From: Graeme Smecher <gsmecher@t0.technology>
-In-Reply-To: <sashiko-outbox-275979@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 2026-12-17 12:03, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] ice: uncapped XSK rx_buf_len overflows 7-bit rlan_ctx.dbuf on
->    large pages
-> --
-> 
-> commit 14512a35c49b33dfd80e47afa28184860810eef9
-> Author: Graeme Smecher <gsmecher@t0.technology>
-> 
-> ice: set the Rx buffer length of AF_XDP rings
-> 
-> This patch sets ring->rx_buf_len from xsk_pool_get_rx_frame_size() in
-> ice_vsi_cfg_rxq() when an Rx ring is configured with an XSK buffer pool.
-> 
->> diff --git a/drivers/net/ethernet/intel/ice/ice_base.c b/drivers/net/ethernet/intel/ice/ice_base.c
->> index 3c44e112acf96..d4cf021e0fa20 100644
->> --- a/drivers/net/ethernet/intel/ice/ice_base.c
->> +++ b/drivers/net/ethernet/intel/ice/ice_base.c
->> @@ -673,6 +673,9 @@ static int ice_vsi_cfg_rxq(struct ice_rx_ring *ring)
->>   		if (ring->xsk_pool) {
->>   			u32 frag_size =
->>   				xsk_pool_get_rx_frag_step(ring->xsk_pool);
->> +
->> +			ring->rx_buf_len =
->> +				xsk_pool_get_rx_frame_size(ring->xsk_pool);
->>   			err = __xdp_rxq_info_reg(&ring->xdp_rxq, ring->netdev,
->>   						 ring->q_index,
->>   						 ring->q_vector->napi.napi_id,
-> 
-> [Severity: Medium]
-> Can this overflow the 7-bit rlan_ctx.dbuf field on kernels with 64KB pages?
-> 
-> xdp_umem_reg() allows chunk sizes up to PAGE_SIZE, so on 64KB-page kernels
-> xsk_pool_get_rx_frame_size() can return 16384 or more (e.g. 32512 for a
-> 32KB chunk).  ice_setup_rx_ctx() divides ring->rx_buf_len by 128 into u8
-> rlan_ctx.dbuf, which ice_pack_rxq_ctx() packs into a 7-bit field (max 127).
-> 
-> Values of 16384 or larger trigger a WARN() in __pack() and truncate the
-> programmed buffer size, and at 32768 the u8 rlan_ctx.dbuf silently wraps
-> to 0 while rlan_ctx.rxmax stays 9728.
-> 
-> Clamping ring->rx_buf_len to LIBIE_MAX_RX_BUF_LEN, matching
-> ice_rxq_pp_create(), avoids both the bitfield overflow and exceeding the
-> hardware single-descriptor limit.
+On Tue, 24 Nov 2026 22:25:39 +0800 Jiayuan Chen wrote:
+> @@ -5844,6 +5844,10 @@ static u32 netif_receive_generic_xdp(struct sk_buff **pskb,
+>  	if (skb_is_redirected(skb))
+>  		return XDP_PASS;
+>  
+> +	/* XDP is Ethernet only, skip skbs without an Ethernet header. */
+> +	if (skb->data - skb_mac_header(skb) != ETH_HLEN)
+> +		return XDP_PASS;
 
-I will follow up with v2 (clamping to LIBIE_MAX_RX_BUF_LEN as suggested) 
-tomorrow. Thanks all.
-
-best,
-Graeme
+I'm sifting thru 16k emails after vacation so forgive me if I missed
+context but shouldn't we fail closed and return XDP_DROP here?
