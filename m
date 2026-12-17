@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500089;
-	b=03xeqV5UWHb6OS2JkPPsnUBnH5hDV7to5548zcmbaRRFFTAiUpNMcG/ed+MrILh4tATw
-	 rSDJCBeDg6pofFEvPvu5lRNMMX9V6Q2PdClv+wMxAMkcoQdfZ3KQkjjt5WeLJQldKcsLE
-	 t9QD6PCUHTkAEkcr9FtUvmB5zBBb96ZdBamH0OgIctNWU2C1cCLRQnr5gH9VucTn+ClVs
-	 eHc7HGqk1ts7k44FC2REJtYmE1ZCiBFJdqb6ZW6duHUkqu3L2XW/RgiRnfXzqos8fD1Ex
-	 GCDxDcj5B+Zkg/lWF98GWcrdCRCFfTDVBfBDq3kkzLYtosLcHEIP4r90vpY46cboEBw==
+	t=1797500145;
+	b=1By7t6cFU8DnRPtuVgiftyk0BPtQJBF4uA7yRKCBvBDSpcIN9BmVXU7cDFX9Uyy0P09S
+	 tr+1lNefnL8VcQcOJ7GvyWE2bBdSbtZOe8UHHYQWr++jYCbIMiCM6jQK8N1bSmeIeWNRr
+	 kv9ZmDBubnP4+Zm8e3bSYciznPE7QS09gIVshfzbGe5c7g9NOaAflLhFFrGnHE4X7goWh
+	 Bv7OdxaRNtjvWyiS7avsYeU1GIcfUMkeL1DCZFw3H+S44AelRA3sQ/7l0b/dE2HsTK/ZM
+	 WrwUI3rKpMH3yl/bd1zlWfaEsOvDdMorc869NEsuMh0rVhlTQphaA2h4adciu3+u/rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500089;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+qOXUW58IL/L+d0lu6ZmA7XKHNF5AiGkDiJ2COL9EeU=;
-	b=ipa7JYDoI9pJgGSwvnIXKMDbPaHpt4P9lEgcqVftbI3IaRWUnFpNMtRERsPi296Ccl89
-	 wcvwgYPtmVG8bB5Eu4JTomZc9EkKnCyD/NAnlcHO7z7rpCBg8RSA/rSuCt7xx8SxNxl6h
-	 KITYc0Mc97lfEzWe5DtyUWs67XTIOF7NgouVKKaH0ipFH/O3DzbgvYMtrovxhCiE03HzG
-	 0+yN5f6ZhHKFLG/eZElowq25oEtJBZWUoCNd0tXRAMsalXOvSxAP0KwFCguBkjWQV8Fuj
-	 wgULGrvLI1DZa2KlKkqw7Z8tdwE36Vk4Gq2NP+PNEoP53zFeEMJ60Df51kQHzN0dSdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500145;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qRcGduBD71vOTs9E5CNwWoc0o+X8nI5bzBh8GnjGBdg=;
+	b=inG+RdAMexIN1PjKsACIjf78ss94t5dzAt+zOuRYemeuvuEPZvE5COIbuD0LIU7Ay+BG
+	 H1tLt0iShi7xOKEvCWkjmvk4VmuUpFZgBpzw6yYCIyME1Ja5oB9E1pZTHzG5XBqrRCGLd
+	 pAbL1uwKZ2DNFmlJ84SSitlQCapoyfIXovJkiufWTW4wvAmfERJWb9J6Lmd5nO4r/I9rI
+	 yJ2R/pMJQ6mLvSXaPahaIlTqt2tOTxE9oBvioHAvG0udtywURVGz2bTifP+PhvY8HbA5p
+	 C30HiRNHimmpAWQNmlZGL+wYHmJXiUFuFAKf3lUzB0DwK2ZLZ1BSgKa7BjgTGbx+elg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5h++ekv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXpjwdM2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF9F5606A32E
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446C9606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:35:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5h++ekv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DA981F01568
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:34:49 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXpjwdM2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E6DD1F00936;
+	Thu, 17 Dec 2026 09:35:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500089;
-	bh=+qOXUW58IL/L+d0lu6ZmA7XKHNF5AiGkDiJ2COL9EeU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=d5h++ekvkmEADsoFlOgM1wMSFwynMr+/9uWdsHWe2nCUrSzJH1fthVlvWBEvj4ei+
-	 TjPkG0qocRkel4HShBJFxYAMWcSHCbZ7S+xGUzWRU8NM5+/223JU8ujvrCos4ilgBj
-	 Gd63aUhi/A8ICxEuEoZiD4gZ+i56zkaR7AtiAeVWQU1nnKJZEGc1BnpZo041HfVDz0
-	 WiZTtJ5tsGzHhcpUx5qF8lymtGZMk+M787QjTEfeU9d+xWWCd9TYOmXC0GlG1zBZXS
-	 YbJTQ4WsO2oQjwV959IeDHD2w8yzukMlNEFCAowdVDQv9ETlJs4GMNbCImUgU68Zdm
-	 tQ3xoPYyMHaFA==
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso812786a12.0
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 01:34:49 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHAoKHKCyOjN8tCVx9F+M8cQ1kl5r7kXehYAB/a6aXlC3qyXQT6r5kR7H7Ay41kJcLM4pI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQkONtos3+3Q0My6McmolczR+qgFU8XJByiOcrWmO3oFZG+sap
-	1vmmB8fgEhlIj2Zrb9AYoJmx0VGYmWKxcS95TVY6ITVhMkfMJoE7zf/NY0PwymuIfNZYciE5pdO
-	qBRS4SBrChc/QZV3r7V1joj9nLIzjhAE=
-X-Received: by 2002:a05:6402:5d3:b0:6b9:c43e:19df with SMTP id
- 4fb4d7f45d1cf-6cb350a74e8mr760990a12.41.1797500088171; Thu, 17 Dec 2026
- 01:34:48 -0800 (PST)
+	s=k20260515; t=1797500144;
+	bh=qRcGduBD71vOTs9E5CNwWoc0o+X8nI5bzBh8GnjGBdg=;
+	h=From:To:Cc:Subject:Date;
+	b=QXpjwdM2vDmwFcKAaBZpPQN6HflwU7rUKMVOZ8PEbI9pB1yIqni9w3kkXa/E5po1b
+	 A0gG5jcWbVeLjsKhOm39N0S/NnB4Uza6yde/VMhPI1ddmWsm8WcHnA4TCVI/ShNeOG
+	 J7898YZUoRZxSNl8yrx7YRfGMqhJxD6sQmQ7exeExVna7V4xx63tlyGdxJow3vRn93
+	 /gDk8HU4srExtQReLFPqzNVdKuCegL8h10gPKsv1QBRy3tN1yyVj3h2lUhREjW9xnP
+	 G5nK3j0l7tzN5QwPJoE9ZA66HxSQRI5w08GBm5dDSP8tMbJLwSJG2XeFNFSuHzz0UY
+	 Qd79WpNFgywKw==
+From: Jiri Olsa <jolsa@kernel.org>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: Alan Maguire <almagui@kernel.org>,
+	bpf@vger.kernel.org,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Quentin Monnet <qmo@kernel.org>
+Subject: [PATCH bpf-next] libbpf: Make flags a parameter of btf__add_loc_param_opts
+Date: Thu, 17 Dec 2026 10:35:39 +0100
+Message-ID: <20261217093539.1178532-1-jolsa@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,91 +63,135 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201095106.468000-1-dongtai.guo@linux.dev> <13fabaf7-4c4e-6209-e78d-6486c465e889@loongson.cn>
-In-Reply-To: <13fabaf7-4c4e-6209-e78d-6486c465e889@loongson.cn>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 17 Dec 2026 17:34:35 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7cPQks8xgoVgk0NsAZJvw_fP8rrcqodMcT22u33gYEAw@mail.gmail.com>
-X-Gm-Features: Aa3M54riI7pKrDbS5gcCRGkvl8kfkM5zfDjh5l9cIoE3JJNobWVB8ZRSefRfBRs
-Message-ID: <CAAhV-H7cPQks8xgoVgk0NsAZJvw_fP8rrcqodMcT22u33gYEAw@mail.gmail.com>
-Subject: Re: [PATCH v4 0/6] LoongArch: BPF: Add private stack, exceptions,
- large stack and arena support
-To: Tiezhu Yang <yangtiezhu@loongson.cn>
-Cc: George Guo <dongtai.guo@linux.dev>, hengqi.chen@gmail.com, guodongtai@kylinos.cn, 
-	bpf@vger.kernel.org, loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 8, 2026 at 11:06=E2=80=AFAM Tiezhu Yang <yangtiezhu@loongson.cn=
-> wrote:
->
-> On 12/1/26 5:51 PM, George Guo wrote:
-> > From: George Guo <guodongtai@kylinos.cn>
-> >
-> > This series adds the following features to the LoongArch BPF JIT:
-> >
-> >    - private stack
-> >    - 2 KiB of stack for programs, the same as on x86-64 and arm64
-> >    - exceptions (bpf_throw)
-> >    - sign-extending loads from arena (BPF_PROBE_MEM32SX)
-> >    - atomics on arena pointers (BPF_PROBE_ATOMIC)
-> >
-> > The series is based on 7.4-rc5 with the following patches applied:
-> >
-> >    1. My 1 fix patch:
-> >       LoongArch: BPF: Fix the offset of stptr.w and stptr.d stores
-> >       https://lore.kernel.org/loongarch/20261118071444.10258-1-dongtai.=
-guo@linux.dev/
-> >
-> >    2. Tiezhu's 1 optimization patch:
-> >       LoongArch: BPF: Optimize doubleword loads with ld.d and ldptr.d
-> >       https://lore.kernel.org/loongarch/20261118081201.10498-1-yangtiez=
-hu@loongson.cn/
-> >
-> >    3. Tiezhu's 4 feature patches:
-> >       LoongArch: BPF: Support instructions array, indirect jumps and ca=
-lls
-> >       https://lore.kernel.org/loongarch/20261123043907.20225-1-yangtiez=
-hu@loongson.cn/
-> >
-> > "LoongArch: BPF: Allow programs 2 KiB of stack" needs the stptr fix:
-> > stack stores beyond the signed 12-bit offset range use stptr.{w/d}.
->
-> I tested this series on Loongson-3A6000, all related
-> BPF selftests passed:
->
-> $ sudo ./test_progs -t struct_ops_private_stack | tail -1
-> Summary: 1/4 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t verifier_large_stack | tail -1
-> Summary: 1/18 PASSED, 1 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t tailcalls | tail -1
-> Summary: 1/43 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t exceptions | tail -1
-> Summary: 1/119 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t verifier_ldsx | tail -1
-> Summary: 1/24 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t arena_atomics | tail -1
-> Summary: 1/11 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t libarena | tail -1
-> Summary: 2/45 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> $ sudo ./test_progs -t jit_insns | tail -1
-> Summary: 2/52 PASSED, 0 SKIPPED, 0/0 FAILED
->
-> Tested-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-> Acked-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-Applied, thanks.
+The location flags are not optional, BTF_KIND_LOC_PARAM makes no sense
+without them. Move them from struct btf_loc_param_opts to the function
+parameter, same as in btf__add_loc_param.
 
-Huacai
+Suggested-by: Alan Maguire <almagui@kernel.org>
+Signed-off-by: Jiri Olsa <jolsa@kernel.org>
+---
+Follow up for https://lore.kernel.org/bpf/179747820615.2093285.10030094818721959076.git-patchwork-notify@kernel.org/T/#t
 
->
-> Thanks,
-> Tiezhu
->
->
+ tools/lib/bpf/btf.c                             | 14 +++++---------
+ tools/lib/bpf/btf.h                             |  6 ++----
+ .../selftests/bpf/prog_tests/bpftool_btf_dump.c | 17 ++++++-----------
+ 3 files changed, 13 insertions(+), 24 deletions(-)
+
+diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+index b94d9ef8853e..3d6526237c9b 100644
+--- a/tools/lib/bpf/btf.c
++++ b/tools/lib/bpf/btf.c
+@@ -3414,12 +3414,12 @@ int btf__add_decl_attr(struct btf *btf, const char *value, int ref_type_id,
+ }
+ 
+ /*
+- * Append new BTF_KIND_LOC_PARAM with specified size.  Values are added via
+- * btf__add_loc_param_value().
++ * Append new BTF_KIND_LOC_PARAM with specified size and flags.  Values are
++ * added via btf__add_loc_param_value().
+  *
+  * - *byte_sz* - size of the type, in bytes (1 through 16);
++ * - *flags* - combination of enum btf_loc_param_flags values;
+  * - *opts* - optional settings:
+- *   - *flags* - combination of enum btf_loc_param_flags values;
+  *   - *name* - name of the ELF section the address is relative to, allowed
+  *     only for BTF_LOC_PARAM_ADDR location, can be NULL or empty;
+  *
+@@ -3427,14 +3427,13 @@ int btf__add_decl_attr(struct btf *btf, const char *value, int ref_type_id,
+  *   -  >0, type ID of newly added BTF type;
+  *   - <0, on error.
+  */
+-int btf__add_loc_param_opts(struct btf *btf, __u32 byte_sz,
++int btf__add_loc_param_opts(struct btf *btf, __u32 byte_sz, __u32 flags,
+ 			    const struct btf_loc_param_opts *opts)
+ {
+ 	struct btf_loc_param *p;
+ 	struct btf_type *t;
+ 	int sz, err, name_off = 0;
+ 	const char *name;
+-	__u32 flags;
+ 
+ 	if (!OPTS_VALID(opts, btf_loc_param_opts))
+ 		return libbpf_err(-EINVAL);
+@@ -3443,7 +3442,6 @@ int btf__add_loc_param_opts(struct btf *btf, __u32 byte_sz,
+ 		return libbpf_err(-EINVAL);
+ 
+ 	name = OPTS_GET(opts, name, NULL);
+-	flags = OPTS_GET(opts, flags, 0);
+ 
+ 	/* only the address can have a name */
+ 	if (!str_is_empty(name) && !(flags & BTF_LOC_PARAM_ADDR))
+@@ -3487,9 +3485,7 @@ int btf__add_loc_param_opts(struct btf *btf, __u32 byte_sz,
+  */
+ int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
+ {
+-	LIBBPF_OPTS(btf_loc_param_opts, opts, .flags = flags);
+-
+-	return btf__add_loc_param_opts(btf, byte_sz, &opts);
++	return btf__add_loc_param_opts(btf, byte_sz, flags, NULL);
+ }
+ 
+ /*
+diff --git a/tools/lib/bpf/btf.h b/tools/lib/bpf/btf.h
+index dae47b16cf5d..cc1556c10f18 100644
+--- a/tools/lib/bpf/btf.h
++++ b/tools/lib/bpf/btf.h
+@@ -281,13 +281,11 @@ struct btf_loc_param_opts {
+ 	size_t sz;
+ 	/* name of the ELF section the BTF_LOC_PARAM_ADDR address is relative to */
+ 	const char *name;
+-	/* combination of enum btf_loc_param_flags values */
+-	__u32 flags;
+ 	size_t:0;
+ };
+-#define btf_loc_param_opts__last_field flags
++#define btf_loc_param_opts__last_field name
+ 
+-LIBBPF_API int btf__add_loc_param_opts(struct btf *btf, __u32 size,
++LIBBPF_API int btf__add_loc_param_opts(struct btf *btf, __u32 size, __u32 flags,
+ 				       const struct btf_loc_param_opts *opts);
+ 
+ LIBBPF_API int btf__add_loc_param_value(struct btf *btf, __u32 value);
+diff --git a/tools/testing/selftests/bpf/prog_tests/bpftool_btf_dump.c b/tools/testing/selftests/bpf/prog_tests/bpftool_btf_dump.c
+index 1325862df644..a24874c8a168 100644
+--- a/tools/testing/selftests/bpf/prog_tests/bpftool_btf_dump.c
++++ b/tools/testing/selftests/bpf/prog_tests/bpftool_btf_dump.c
+@@ -202,15 +202,8 @@ static struct btf *mk_legacy_arena_split_btf(void)
+ 
+ static struct btf *mk_loc_btf(void)
+ {
+-	LIBBPF_OPTS(btf_loc_param_opts, data_opts,
+-		.name = ".data",
+-		.flags = BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST,
+-	);
+-	LIBBPF_OPTS(btf_loc_param_opts, bss_opts,
+-		.name = ".bss",
+-		.flags = BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST |
+-			 BTF_LOC_PARAM_DEREF,
+-	);
++	LIBBPF_OPTS(btf_loc_param_opts, data_opts, .name = ".data");
++	LIBBPF_OPTS(btf_loc_param_opts, bss_opts, .name = ".bss");
+ 	struct btf *btf;
+ 
+ 	btf = btf__new_empty();
+@@ -252,11 +245,13 @@ static struct btf *mk_loc_btf(void)
+ 	btf__add_loc_param_value(btf, BTF_LOC_PARAM_FBREG);
+ 	btf__add_loc_param_value(btf, -0x20);
+ 	/* The address relative to the section, stored in the type name. */
+-	btf__add_loc_param_opts(btf, 8, &data_opts);
++	btf__add_loc_param_opts(btf, 8, BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST,
++				&data_opts);
+ 	btf__add_loc_param_value(btf, 0x40);
+ 	btf__add_loc_param_value(btf, 0);
+ 	/* The value stored at the address. */
+-	btf__add_loc_param_opts(btf, 4, &bss_opts);
++	btf__add_loc_param_opts(btf, 4, BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST |
++				BTF_LOC_PARAM_DEREF, &bss_opts);
+ 	btf__add_loc_param_value(btf, 0x20);
+ 	btf__add_loc_param_value(btf, 0);
+ 	btf__add_loc_param(btf, 8, BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST |
+-- 
+2.56.1
+
