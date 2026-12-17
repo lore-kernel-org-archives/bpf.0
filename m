@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508449;
-	b=4ce/CZNQfM2uOljIH/JoFfqvwGWH1IBeqs8az8KUusSvrxFMGaSHbwbGgnZgBw+nLiyu
-	 iaG8KzVZ8txBiXtOWqjQMjPeWboQ4bsydHS8bx4cXNXn3QCTxlcWScIlJzIwN4q4AKb6D
-	 PJhJNBY5z/9vXNZrBaostRK0KVnJTiVcvMXCdeT0Q5YOEV0XcLfJkRWGlbMnGx40F/KXr
-	 13O+kspgIXNQcOBS+StJj0Wr6hJ2SEp3WTt2t+zudqCSniLDq6kAfwxT76EsNv7QcnQFb
-	 ++5ZAmKb7GZtPwOFDRTufp3L+PSgFqUjbgoHfXEfWvJ9fcTTyqQfKgndSurOWFliazg==
+	t=1797508928;
+	b=gIkBqnXkFLcY1ieapkbeHPZLZjftv/4vayVN3hMeGYVeoXdKYmh+UqiTgdjD6IXEGQyu
+	 wn5NV9PUxkmD5Tn4puceWYzkO2BhhjtNzL179yjnmEss2D/cjCB435WJ03WuzxS/Ugfvl
+	 8WhyWsU7ILxE0y4Ga9/+Z4OevnDMIPO4qJg6tK/ZNBCbdJjyt3xVcH+Ieb8lHP7zR4E/l
+	 wCBoMLNGDORcCSX+VGnS1Ur27VdRBwFgRvBjKjKylWLpA9mtAsv0aQ0pw703+QUzKtglR
+	 SbNcTucKjV4U24HqgOpMkbHzJ2mxhC6qGKKLRmeoxMk5i8fAjmf3n5m4Xmb4lHVyEjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508449;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5L0OHzpLwANdtUUAPZBn469er3urw1PP5Hnatgj29dI=;
-	b=H0vw5XojsZ/s6Arhd/YueujIaJjDMWZ6843Y8hnfefY99Rh7H2cJx3PTIiAHpCb3tDaY
-	 XDGlw17PP8toJCz6QVUu8nslkJBQ1GUxuyCUcF1+1DR/A+Qi4ZXZAdjvHMotXQ/w+o5CK
-	 AIfAhkKHgbP8I5itJ5g7evnT2Qnsevj6noMMgFQsjJ16IsT0J2WS+E7eD/v5Ojn4DEfmq
-	 R5Jr/KTUXSjjP53S4+UzAdyStt63QHPukTSJ94OcJE4UxMCHNHYwHBRW0sEnFTN25/wHO
-	 8ZbKXF99IouLtYRQ1HoZYBOuq+ieiO0Jl4dXA2mz67EKgo9cmKTgS0DfcdnQB3M15EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508928;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
+	b=4MvUhnU3yJpvtuN1TTD19xfT1F7GmNIxuuMLziynmi2Jx7oHglqC0HQRNuBXTmpIu+mf
+	 pxAY0y0QwE3LJsaoUeF5ExgFMuw9hNjQKKmGJ4XrZWYy27PfiLrELv3PCIa6Hfuv8OzQE
+	 mOTteo/JPuD390YxipTmt7PWDpj03hfudWVZ5nhEK0IJJasSC+jNaxKvAypLwOAolb+Vi
+	 Mmii3OrsGwblKxgDTMJCnkKaXSwseNxUPGnJLuNc1Vx/7ZBCSk+gdxDHRRZGKchT4BKiX
+	 mVQQOKWdUiKNVgRSAF+kukRuDxSFCbquXS6n2MwRnkmFwZwDlQ1bDXliOD54+5M2rJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Ol8DEGc2;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="v7Kyz/V5";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PhP4P+pV;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF94606A32C
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 11:54:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DF94606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52055606A337;
+	Thu, 17 Dec 2026 12:02:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52055606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Ol8DEGc2
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so8555455e9.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 03:54:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797508447; x=1798113247; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5L0OHzpLwANdtUUAPZBn469er3urw1PP5Hnatgj29dI=;
-        b=Ol8DEGc20f5n+UATNtwPZCL+/HHPi/oGabCGSlMMhqNSEqbP73w/mwtwkX39zxAaXt
-         ounCODyvfplSuwDUOkisa6wg4pIMpQc9gB1AzNSu93afNcSIlma0QIC4dg9NT4sj5jeK
-         W8j9h4ULgE9HHtF5OenWAh61fo7yUysOdfNzp8jmZY9IXME61TYZSWe4ZcG/V0rexYAe
-         tkeBHs+tX43iQCQOCtIjE0WQzRC/BSijX0dBW6wV2W8DlJKdooyjlg++9mBrfgf5qbig
-         yFXvQiilcMcfsC39MwLkCuHmnktIgedxuOvHr4kNZiNRp0Kgk5rhwEg+8hnZE7Xa8pag
-         KIdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797508447; x=1798113247;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5L0OHzpLwANdtUUAPZBn469er3urw1PP5Hnatgj29dI=;
-        b=Z9PuveInzaI050iwoBdG7i99UWUYKRMn3AEzer1EThQbt4tN1fQQhM2hp8Qn2numbZ
-         JpaSVHDfFJkNnoud0d2NcIIR45V4B6jB7jCWwYkhKNS+L+00MuxweJbt8F4iR+Ylp7Mi
-         8bHgP/yIpYs8QIzNtXU7eE6nGIzvwxrTkXTBwk2QyJaLxBEk93jE6YBn1QH//fC3dk3f
-         WTCfT5C+RzioF8wfvMdNZxo8F1Zr1QcgApq2G+5yXMBKw9xOgaEJaVPLn78QtpxcwVtO
-         fNdmJme8E2+tQ8hA9vagNzzjmnRLAinouRFW4iZ7+j9p/DUsXoRAu5Oa0MbYEOQhEl84
-         ThLA==
-X-Gm-Message-State: AB4q+uHF+y1dKi1GTdPouzmf1LC9Y1FivLQmrAakkgGFcC1zFVheFtA6
-	D/GmahX3HrQ+UkMfV6uqNcRgZUYQU9zJZBREwKVXww+k8EGPDrpIKPSCKt1LTPMK2m6x+SE6FIQ
-	dDfQb
-X-Gm-Gg: AZFdTZckhPu9EUAqqCWUH6SbOEEaVvb1+z3yZ+k/R/Z3d/il9yiRbOwx+40rBVJo2hx
-	AOks8v/R6W5mMTgZjqu3HqNJCCSG70F4Be8BPcwC/NiSJkBC8KPhPUwoZbAzGx7luT7TC2YyhZw
-	1DopHJpGIBiGPI2Bf7chEMnWXuAJ122KTkoG0OZyL/bQKJYt9T6/aVsxJAD8a2RCV34mKjMeUMX
-	0UUBhU11O3t02y0dVDGqAzo4OmvJ6luAJbnucqGv9QGfIeE3mV1Ap4HRB4yG8S4q+MAbuBUFIpI
-	MhMCj5XeA7c40fTnphL2l1JcF0qMgc7uNDbsE7OvLqWzEk5Jodl5MuibwtQiSwpI40Gb5GgJoAG
-	76cNYp+1QhsqZdGN8/NCTS6iHBQuWz7W7TDnEhJwuNnavcrTCT3SFrgn+3wRcERzRfxGa6CyG/F
-	DptPgdg3saWjMdC3C64bBysKqILDuQf9vUBGtS17GLAxEpqMh5e6jxeFy6LkF68X+bKm7Pya5Mp
-	nXdhKHuMs6Uaqz00QfZD+PmCEthCAsy06FxCY1VmKMtuUNkty8Q79H4ZWnceEgFFsbY5RojMTad
-	8ejYfqT/tHLAkqUvOpaVdI8Vx02oQhnupWl+LVwFYGE3rUay6OJFRooTs+Ln5ymIT9sIj9cZqlH
-	h7X7J
-X-Received: by 2002:a05:600c:3acf:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bd9e0f34d1mr30928125e9.4.1797508447424;
-        Thu, 17 Dec 2026 03:54:07 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcacd4sm171272705e9.9.2026.12.17.03.54.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 03:54:06 -0800 (PST)
-Message-ID: <3e8a6971-dd7f-4e70-8e3c-28f14813ed59@blackwall.org>
-Date: Thu, 17 Dec 2026 13:54:05 +0200
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=v7Kyz/V5;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PhP4P+pV
+Date: Thu, 17 Dec 2026 13:02:03 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797508925;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
+	b=v7Kyz/V5pRbeNwk2fsV2amyFoj3X9NM+hTyG2xyELqRL2lHoXokPM0WU9SY5nEJ6fS6WTS
+	NOGa9Ltmeuqh2zt+xkepyy3w6NTT1CyqseWAcm7UPK9J0L7VxdVYB1TRC3XCpQZ9Rcy3qg
+	6Nm335VqEH7Qyi+/Ty1qla6RfXYjyx3tMUJJIXA0+qz8bq00quBP/+1Hlmhvn8L22pump4
+	yrgUFr1uMELnI3r8x4NNgXvmCoG7+A+17dOxlAjDPZAPXrLFDI71erGN2uBLCkIg8RqbKa
+	rKPipWDWdDUDKQIDIfC3EPIADO/5I0bSB+CC2pCSwoWIS0SiDZzt7Sj9cO/6OA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797508925;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
+	b=PhP4P+pVmj0mtozTjzlyk5ufqAYXS12LoAHXO4K3qebX7LazohsAnEIgcw1k88R+a/fs2L
+	WW5ecn0UT487cVCg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>,
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org,
+	linux-rt-devel@lists.linux.dev,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Message-ID: <20261217120203.TVg4xz6O@linutronix.de>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+ <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+ <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+ <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+ <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+ <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+ <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
+ <20261215-degradieren-barrikaden-beflissen-1e23cab20140@brauner>
+ <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,43 +90,24 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
-Content-Language: en-US, bg
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org
-References: <20261217115001.918841-1-razor@blackwall.org>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261217115001.918841-1-razor@blackwall.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
 
-On 17/12/2026 13:49, Nikolay Aleksandrov wrote:
-> Hi,
-> This series lets several BPF programs share the XDP hook of a network
-> device. Each program is attached with its own bpf_link through the new
-> BPF_XDP_INGRESS attach type, programs are ordered and queried with the
-> bpf_mprog API that tcx and netkit already use and a program returns
-> the new XDP_NEXT verdict to hand the packet to the next one. The
-> existing netlink and BPF_XDP link interfaces keep managing a single
-> program, which runs after the links.
-> 
-> As Alexei pointed out, the series also needs acks from netdev.
-> I'd greatly appreciate it if someone could find the time to review it.
-> 
-[snip]
+On 2026-12-16 17:07:32 [+0100], Christian Brauner wrote:
+> Fwiw, I've PoCed another approach that allows us to catch this at
+> compile time using clang 23's context analysis. It's quite obviously
+> limited to one compiler right now and a rather new one at that but it
+> does catch it during compilation which I find quite appealing. I guess
+> we could also do this via the script though.
 
-Please ignore, had a problem sending the set and only the cover letter made it.
-I will send the full v3 series with the cover letter in a bit.
+I was about to suggest this while started to read the thread but you did
+already. I take this as we don't proceed the lockep approach any
+further.
+While context analysis is clang only it is a bit better than what sparse
+did and generally the preferred way.
+That lockdep suggestion would be probably limited to architectures
+supporting PREEMPT_RT (due to PROVE_RAW_LOCK_NESTING) while this
+(context analysis) does not have this limitation.
 
-Thanks,
-  Nik
-
-
+Sebastian
