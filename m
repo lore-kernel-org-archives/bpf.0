@@ -1,47 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538538;
-	b=cjd2WduO9thXFm3ZEnvXzbBMTwzODawpmWo7aja+B1UmK2BhjetIrPvbKnX/4JtwyZTw
-	 RQ/u8WhtQ1oAWSW0f0Z7Ja1XZNQ5hG34btDdtY+pcjV6jHYreFdRj6sOzu5IGoUdXn2Q5
-	 FNZTjRfl7x4VQoPN+vHpOy3zcPxhhqOfsGLF3ZibmFyAXcQAWkcu+HDHOGeHxmvBJIqLL
-	 O8vldrrm5wsVf6tPWfzfByQaG3J4J0G2OIMY8QiPF5/aqIopRU2Em9xZHjwJYPHqDLKY5
-	 5kWtDsFh+0aeH2oGf5b8NekZNEGTe2yRErpfCU3qFw1b/hbNmf4t1s6WIkdLQkfXF3Q==
+	t=1797541642;
+	b=U4aBQrdwN7JhE8rG771TBxenPYNc5Z4c3iYlG14k5StT6/0yetgeskdyprndiYbu1aQE
+	 wSisvEF4YtBw62bTVJKLcKcCqx3W5omkIdfuEoPy3js/kvDGVVTzmrHy77Y3R5UBxgqPN
+	 aw3zZq5hxMVDyYgLwNN8IzTFuz8Lql+FAyU3RF4f5GR7/fMnXSRCwXyKnXNbKNETmyyC4
+	 uhV/kcvCkjzd16Xu+Idz9wo9/EQ+XSX8xTIhTQQ6Vw/RPbEnfGHcxbOmG7QC0muQNCA38
+	 9XTnRxyvG5c9eeH8UJBePMWBDH3E25qjP7mRUfTHDGyfzOz5eFoWphd//U1HBg2V8bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538538;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DLgTb5Z5w3aWwSFpympro8p6jaY0O8LJHhocX+4X7KM=;
-	b=FpiaZ3ByEjovxiS6PCz1cCVXApUWC5KFA6C1aZZqdSjRapO5Mrsz55KYC1hAbkVDrxoQ
-	 HUqzTxNkw7r8Vicb1gF/PuaIt3qKRC/5FmQysrLn76rIsS9Cy7tF//BbBVaWeiotcsyoj
-	 8fvFo7Lv6Chuzph9dJ0E8CSzdXa4w6rUBVAgg8LV3II7j6KlCpPdwnl4bdNfRR7hg+vjN
-	 8cA6PYu/rzzmc8LqCUMTFBKieKFrJxNwLSs3dHp5hlBscksrPz9jiJ8pfumQJegentzze
-	 sgnkrlKBI5GOplC3azYOcCHNIfn5a/GfB3LvjJhJNcc+BjXNz3MS2AsR6wuQTzjm5TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541642;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=y5gs4FgTktiCy1zN5CCcD9aJ36BEeVnGEmffw+9iZss=;
+	b=3lqPd2I4DpS7wlCluiBPhdvIXWDn8PnLRMEwcYk7pEK56Fpq6oTzV6bP6a6REQgrrU+q
+	 Slf5G7NT+F+KvKkidyZ2KWIxXenQW1CZIKXezj2VR3tR2xHNnxvn82ph/uwZgTCH+RzOr
+	 JDE/Ev2id3LY86ePhiASFk3FnIl5t4h6e/mcxgVDzHwyfzHBZSmM2pHgkOqaD9/PKOLoL
+	 JCmuLIA1EyDJlugOmbbCUJiMSaXnscu+bY/v7nECdoNft+kkEBGOn3CLHIRlxuUKpO9aZ
+	 ahflfcG/+7JMRG8s8aQThPajYoQJkctD3uqA6DhfN2D7+13Njvsjp9fPx9Ye8ZM5scA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGX17oE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="p2l2/x9r";
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C175C606A31D;
-	Thu, 17 Dec 2026 20:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E16B606A323
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 21:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E16B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGX17oE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29DA11F000D9;
-	Thu, 17 Dec 2026 20:15:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538538;
-	bh=DLgTb5Z5w3aWwSFpympro8p6jaY0O8LJHhocX+4X7KM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cRGX17oEKczm0/RhODlvJwFIQ9tH59ipRwKwNzYpjbhTVyYId4re+/DGzD69Lfbna
-	 cVY5I/LpPq0ckaZSWE3waXt2Pxv9Q29wLre6+lLSplDQ+9wsWetxrK7sn0eAk3yRLe
-	 Dpeaeuiosjc3LBpKwlFOu+qDTzYtODz5QywRfxg/7Wy6FoyNnzmcpXk3KDAQn7mRJR
-	 B61+1wnfq41ZEoTtA/YnuQ/1Txi4S8YKrACaGaIfMwP//qPM5Wci3qU7xL4JlBJi8M
-	 QiWQ7XooL2BCQnkdHj4ZEcdeo9MR7WIh4B8P4hW2u9uI4lStMY6LN1WbU8RqDDsw3u
-	 sZ7svWHfGaw7A==
-Message-ID: <a2d8d558-2298-48b3-9369-f8638a6fb6c0@kernel.org>
-Date: Thu, 17 Dec 2026 20:15:30 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p2l2/x9r
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92135a58c91so19653286d6.1
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 13:07:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797541640; x=1798146440; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y5gs4FgTktiCy1zN5CCcD9aJ36BEeVnGEmffw+9iZss=;
+        b=p2l2/x9rZbw+fyUDxnL4BuwvTsdPsg5nL/iAFyjrwc5Pa9IvKRkhH6DSxHIwUd3wEd
+         fu0vdwkuU5Qb+HhYOMDGbl8kQ2N9R3K8yuc5adaXQHqn212ii+vT8RY3ZUWwQtUgFSTl
+         0/zSES3ZmvuBBMTqLE2fnkvn/mAHcVo73kVjpJL5vCdrHQaiKH7PqjMZYf52RQ39r7R5
+         cfIaBJ3hA5ZVVXVBGejYWmNCOrYIhl2gw1W0CnE5F9QyNEaj+O58XwL3TazXCg6rslND
+         vJXJvv3GbYzmOMHIaLKOTpe5YH+vX1xVdrCZCc2aF0CeiGg2bXseRn56AYVC2B5wKmhc
+         zmfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797541640; x=1798146440;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y5gs4FgTktiCy1zN5CCcD9aJ36BEeVnGEmffw+9iZss=;
+        b=vUnJYVwsME12q6Ii7UsiqZlRK0HjhgXT1OVHUBb6Im8jZ9d3qet6PjfPUnwV+izo83
+         glNZZZdozvkQlP8pZaXyR0Vx/iSy5+F/J91nvSquYJX7zVODn8HVPDSVHHjuawVMb1rF
+         TIFQ1JUvhKKJFIndP+iSFgBZiVcxLu5h3y/yTnyEL8j8fddiOfsYSykjrBa3eseiz7Hr
+         e+gkKY8cuRcFVieVxUfV+QH8WqyqbQre6ziPLHqBXCcclbfOQJ6bJfHBOdYS7pUGa8mN
+         Cl6o/uT39J5LsdAjPYH0mOW8+VJ5mdq4pHltodhdsWm4PvQDqX0T/XBIHFgNu+076vKO
+         JJ0g==
+X-Forwarded-Encrypted: i=1; AL+hErEOU35jNTg2cJbLxXaUO82I/mUCqTVlOEnRLdTW5aOcxDnp0CoebDPTxWqb0Wu65CJwQO8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/rZNeeuGYMY+0yQVl5KpNefiV50BOFA3cu2v5vdzQiLrnwC/Y
+	SYrShlcEUogYdmynko6Mkk/UhJRTnjurLeGhfJqhoHiubjvv2L4egDmyGmqO6tfB61yMf3lN9cU
+	eIrsNOsoe8w==
+X-Received: from qkbm27.prod.google.com ([2002:a05:620a:6b9b:b0:93f:3e52:b5ba])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2a0f:b0:949:6ece:8ae8
+ with SMTP id af79cd13be357-94f135607b7mr587258485a.71.1797541638739; Thu, 17
+ Dec 2026 13:07:18 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:07:18 -0500
+In-Reply-To: <20261211-stmmac-rx-mb-v15-3-ab1c157583c7@oss.qualcomm.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -50,171 +77,304 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 2/3] resolve_btfids: drop non-percpu DATASEC
-To: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
- linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org
-Cc: Aaron Tomlin <atomlin@atomlin.com>, Alexei Starovoitov <ast@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiri Olsa <jolsa@kernel.org>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Omar Sandoval <osandov@osandov.com>,
- Petr Pavlu <petr.pavlu@suse.com>, Sami Tolvanen <samitolvanen@google.com>,
- Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>
-References: <20261217083203.680771-1-stephen.s.brennan@oracle.com>
- <20261217083203.680771-3-stephen.s.brennan@oracle.com>
- <00151f39-6685-4a05-9074-e092b1c9b442@kernel.org> <87wlp73cen.fsf@oracle.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <87wlp73cen.fsf@oracle.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261211-stmmac-rx-mb-v15-0-ab1c157583c7@oss.qualcomm.com> <20261211-stmmac-rx-mb-v15-3-ab1c157583c7@oss.qualcomm.com>
+Message-ID: <willemb.b2881ccb1f6b@google.com>
+Subject: Re: [PATCH net-next v15 3/5] net: xdp: add xdp_buff_shrink_tail() helper
+From: Willem de Bruijn <willemb@google.com>
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, 
+	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Jose Abreu <Jose.Abreu@synopsys.com>, 
+	Ong Boon Leong <boon.leong.ong@intel.com>, Simon Horman <horms@kernel.org>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Matthew Gerlach <matthew.gerlach@altera.com>, Boon Khai Ng <boon.khai.ng@altera.com>, 
+	Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	bpf@vger.kernel.org, Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
 
-On 12/17/26 8:00 PM, Stephen Brennan wrote:
-> Alan Maguire <almagui@kernel.org> writes:
+Lorenzo Bianconi wrote:
+> Move the XDP tail-shrink logic out of bpf_xdp_adjust_tail() into
+> net/core/xdp.c so it can be shared with drivers. The frag helpers
+> (bpf_xdp_shrink_data_zc(), bpf_xdp_shrink_data() and
+> bpf_xdp_frags_shrink_tail()) move along with it and are renamed to
+> xdp_buff_shrink_data_zc(), xdp_buff_shrink_data() and
+> xdp_frags_shrink_tail().
 > 
->> On 12/17/26 8:31 AM, Stephen Brennan wrote:
->>> When global_var is enabled by pahole, DATASECs are emitted for
->>> non-percpu sections. The percpu DATASEC is required for the verifier in
->>> the kernel, but the other DATASECs only serve to provide the locations
->>> of global variables, which are already provided by kallsyms.
->>>
->>> There can be ambiguities when there are multiple variables sharing the
->>> same name (e.g. static globals), because we don't know which symbol each
->>> VAR is associated with. DATASEC can provide the association between a
->>> VAR and the memory address, so there is an argument to be made for
->>> retaining DATASEC.
->>>
->>> However, even with DATASEC providing that association, unless we know
->>> the CU where the static global is defined, we cannot meaningfully
->>> resolve ambiguities between static globals. In practice, there are quite
->>> few overlaps in global variables that debuggers care about: the naive
->>> approach of matching a kallsyms entry with a VAR works well.
->>>
->>> So for now, filter out non-percpu DATASEC entries. To do this, add a
->>> color for types to be dropped entirely from BTF. Use the existing
->>> splitting and remapping machinery when types need to be dropped. Special
->>> care needs to be taken for remap(): now that types can be dropped, it's
->>> possible for a type_id from the source BTF to have no type_id in the
->>> output. This error (filtering a type which others depend on) should be
->>> caught to future-proof things.
->>>
->>> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
->>
->> Apologies if this recaps some of the previous conversation, but there
->> are a few cases I'd worry about when we leave out DATASECs for VARs. 
->> From an LLM-based investigation for numbers, there are a few situations 
->> where added DATASEC info could help.
->>
->> Situation: Same name, different types, same size
->> Example: max_cstate, dev_attr_online, generic_device_ids
->> vmlinux: 7 names/14 vars
->> modules: 9 names/18 vars
->> Does DATASEC help?: Yes
->> Notes / alternative: Wrong type layout. For structs, reads are fault-safe probe loads, so
->>   no crash.
->>
->> Situation: Same name, different types/sizes
->> Example: energy_perf_strings, erratum_1386_microcode, ops;
->>   module: aoe.ko:kts, ccp.ko:dev_vdata
->> vmlinux: 72 names
->> modules: 42 names/93 vars in 19 modules
->> Does DATASEC help?: Yes
->> Notes / alternative: This one matters for safety. If libbpf picks a larger VAR than the
->>   object kallsyms returns, the verifier grants a PTR_TO_MEM larger than the object, read
->>   with plain loads.
->>
->> So in other words, we can match name to type via DATASEC <VAR BTF id, section address offset>
->> pair for cases of identical name, different type. Now this doesn't help a tracer pick which one
->> of these to use, but at least the one picked can have the type layout consistent with its address,
->> and a tracer could display the address/type mapping for the above ambiguous var cases if needed.
->>
->> So it can always be future work of course, but I think DATASEC would definitely help for
->> cases like these.
+> Add xdp_buff_shrink_tail(), which handles the linear case too and is
+> exported with EXPORT_SYMBOL_GPL() for driver use. Unlike
+> bpf_xdp_adjust_tail(), it takes the number of bytes to remove as a
+> positive value; bpf_xdp_adjust_tail() keeps its signed offset ABI and
+> passes -offset for the shrink case. Negative offsets are rejected.
 > 
-> Just to be sure I understand the concern, suppose we have these
-> variables:
+> bpf_xdp_pull_data() keeps using the frag helper under its new name.
+> Behavior for valid offsets is unchanged.
 > 
->     // kernel/bar.c
->     static int foo = 42;    /* memory address 0x2000 */
->     // kernel/baz.c
->     static char foo = 's';  /* memory address 0x1000 */
+> This lets stmmac use the common helper to strip the Ethernet FCS from
+> the xdp_buff it accumulates for a multi-descriptor frame.
 > 
-> Since (vmlinux) kallsyms are sorted by memory address, a kallsyms lookup
-> for "foo" returns the address of char foo from kernel/baz.c. You could
-> try to use an untyped ksym to access foo in BPF code:
+> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> ---
+>  include/net/xdp.h |  3 ++
+>  net/core/filter.c | 80 +++----------------------------------------------
+>  net/core/xdp.c    | 89 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 96 insertions(+), 76 deletions(-)
 > 
->     extern const void foo __ksym;
+> diff --git a/include/net/xdp.h b/include/net/xdp.h
+> index 07231adfb5f8..02289028044c 100644
+> --- a/include/net/xdp.h
+> +++ b/include/net/xdp.h
+> @@ -388,6 +388,9 @@ struct sk_buff *__xdp_build_skb_from_frame(struct xdp_frame *xdpf,
+>  struct sk_buff *xdp_build_skb_from_frame(struct xdp_frame *xdpf,
+>  					 struct net_device *dev);
+>  struct xdp_frame *xdpf_clone(struct xdp_frame *xdpf);
+> +int xdp_buff_shrink_tail(struct xdp_buff *xdp, int offset);
+> +bool xdp_buff_shrink_data(struct xdp_buff *xdp, skb_frag_t *frag,
+> +			  int shrink, bool tail);
+>  
+>  static inline
+>  void xdp_convert_frame_to_buff(const struct xdp_frame *frame,
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 88b8604133da..979a6b452fd2 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -4439,88 +4439,16 @@ static int bpf_xdp_frags_increase_tail(struct xdp_buff *xdp, int offset)
+>  	return 0;
+>  }
+>  
+> -static struct xdp_buff *bpf_xdp_shrink_data_zc(struct xdp_buff *xdp, int shrink,
+> -					       bool tail, bool release)
+> -{
+> -	struct xdp_buff *zc_frag = tail ? xsk_buff_get_tail(xdp) :
+> -					  xsk_buff_get_head(xdp);
+> -
+> -	if (release) {
+> -		xsk_buff_del_frag(zc_frag);
+> -	} else {
+> -		if (tail)
+> -			zc_frag->data_end -= shrink;
+> -		else
+> -			zc_frag->data += shrink;
+> -	}
+> -
+> -	return zc_frag;
+> -}
+> -
+> -static bool bpf_xdp_shrink_data(struct xdp_buff *xdp, skb_frag_t *frag,
+> -				int shrink, bool tail)
+> -{
+> -	enum xdp_mem_type mem_type = xdp->rxq->mem.type;
+> -	bool release = skb_frag_size(frag) == shrink;
+> -	netmem_ref netmem = skb_frag_netmem(frag);
+> -	struct xdp_buff *zc_frag = NULL;
+> -
+> -	if (mem_type == MEM_TYPE_XSK_BUFF_POOL) {
+> -		netmem = 0;
+> -		zc_frag = bpf_xdp_shrink_data_zc(xdp, shrink, tail, release);
+> -	}
+> -
+> -	if (release) {
+> -		__xdp_return(netmem, mem_type, false, zc_frag);
+> -	} else {
+> -		if (!tail)
+> -			skb_frag_off_add(frag, shrink);
+> -		skb_frag_size_sub(frag, shrink);
+> -	}
+> -
+> -	return release;
+> -}
+> -
+> -static int bpf_xdp_frags_shrink_tail(struct xdp_buff *xdp, int offset)
+> -{
+> -	struct skb_shared_info *sinfo = xdp_get_shared_info_from_buff(xdp);
+> -	int i, n_frags_free = 0, len_free = 0;
+> -
+> -	if (unlikely(offset > (int)xdp_get_buff_len(xdp) - ETH_HLEN))
+> -		return -EINVAL;
+> -
+> -	for (i = sinfo->nr_frags - 1; i >= 0 && offset > 0; i--) {
+> -		skb_frag_t *frag = &sinfo->frags[i];
+> -		int shrink = min_t(int, offset, skb_frag_size(frag));
+> -
+> -		len_free += shrink;
+> -		offset -= shrink;
+> -		if (bpf_xdp_shrink_data(xdp, frag, shrink, true))
+> -			n_frags_free++;
+> -	}
+> -	sinfo->nr_frags -= n_frags_free;
+> -	sinfo->xdp_frags_size -= len_free;
+> -
+> -	if (unlikely(!sinfo->nr_frags)) {
+> -		xdp_buff_clear_frags_flag(xdp);
+> -		xdp_buff_clear_frag_pfmemalloc(xdp);
+> -		xdp->data_end -= offset;
+> -	}
+
+Can you take a look at this LLM observation?
+
+[severity: medium, confidence: high]
+When n_frags_free > 0 and sinfo->nr_frags remains non-zero,
+sinfo->xdp_frags_truesize is left stale (still including the truesize of
+the freed tail fragment(s)).
+
+In xdp_build_skb_from_buff() (net/core/xdp.c:666), tsize is computed as
+`sinfo->xdp_frags_truesize ? : nr_frags * xdp->frame_sz`. Any driver
+that attaches fragments via xdp_buff_add_frag(..., truesize > 0) -- now
+including stmmac on every normal RX packet in Patch 5/5 -- will
+overcharge skb->truesize by the freed page(s) whenever a multi-frag
+frame ends with 1..4 FCS bytes in its last fragment (or when BPF shrinks
+past a fragment boundary).
+
+Because skb_frag_t does not store per-fragment truesize and drivers like
+fbnic/libeth pass variable per-frag truesize (not always equal to
+rxq->frag_size), blindly subtracting n_frags_free * rxq->frag_size here
+could underflow. Either document the contract clearly (and have
+uniform-page drivers like stmmac pass truesize = 0 to
+xdp_buff_add_frag() so xdp_build_skb_from_buff() derives the exact
+post-shrink `nr_frags * xdp->frame_sz`), or handle xdp_frags_truesize
+adjustment explicitly.
+
+> -
+> -	return 0;
+> -}
+> -
+>  BPF_CALL_2(bpf_xdp_adjust_tail, struct xdp_buff *, xdp, int, offset)
+>  {
+>  	void *data_hard_end = xdp_data_hard_end(xdp); /* use xdp->frame_sz */
+>  	void *data_end = xdp->data_end + offset;
+>  
+> -	if (unlikely(xdp_buff_has_frags(xdp))) { /* non-linear xdp buff */
+> -		if (offset < 0)
+> -			return bpf_xdp_frags_shrink_tail(xdp, -offset);
+> +	if (offset < 0)
+> +		return xdp_buff_shrink_tail(xdp, -offset);
+>  
+> +	if (unlikely(xdp_buff_has_frags(xdp))) /* non-linear xdp buff */
+>  		return bpf_xdp_frags_increase_tail(xdp, offset);
+> -	}
+>  
+>  	/* Notice that xdp_data_hard_end have reserved some tailroom */
+>  	if (unlikely(data_end > data_hard_end))
+> @@ -12851,7 +12779,7 @@ __bpf_kfunc int bpf_xdp_pull_data(struct xdp_md *x, u32 len)
+>  		xdp->data_end += shrink;
+>  		sinfo->xdp_frags_size -= shrink;
+>  		delta -= shrink;
+> -		if (bpf_xdp_shrink_data(xdp, frag, shrink, false))
+> +		if (xdp_buff_shrink_data(xdp, frag, shrink, false))
+>  			n_frags_free++;
+>  	}
+>  
+> diff --git a/net/core/xdp.c b/net/core/xdp.c
+> index 1d679e8fd649..055931263413 100644
+> --- a/net/core/xdp.c
+> +++ b/net/core/xdp.c
+> @@ -673,6 +673,95 @@ struct sk_buff *xdp_build_skb_from_buff(const struct xdp_buff *xdp)
+>  }
+>  EXPORT_SYMBOL_GPL(xdp_build_skb_from_buff);
+>  
+> +static struct xdp_buff *xdp_buff_shrink_data_zc(struct xdp_buff *xdp,
+> +						int shrink, bool tail,
+> +						bool release)
+> +{
+> +	struct xdp_buff *zc_frag = tail ? xsk_buff_get_tail(xdp) :
+> +					  xsk_buff_get_head(xdp);
+> +
+> +	if (release) {
+> +		xsk_buff_del_frag(zc_frag);
+> +	} else {
+> +		if (tail)
+> +			zc_frag->data_end -= shrink;
+> +		else
+> +			zc_frag->data += shrink;
+> +	}
+> +
+> +	return zc_frag;
+> +}
+> +
+> +bool xdp_buff_shrink_data(struct xdp_buff *xdp, skb_frag_t *frag,
+> +			  int shrink, bool tail)
+> +{
+> +	enum xdp_mem_type mem_type = xdp->rxq->mem.type;
+> +	bool release = skb_frag_size(frag) == shrink;
+> +	netmem_ref netmem = skb_frag_netmem(frag);
+> +	struct xdp_buff *zc_frag = NULL;
+> +
+> +	if (mem_type == MEM_TYPE_XSK_BUFF_POOL) {
+> +		netmem = 0;
+> +		zc_frag = xdp_buff_shrink_data_zc(xdp, shrink, tail, release);
+> +	}
+> +
+> +	if (release) {
+> +		__xdp_return(netmem, mem_type, false, zc_frag);
+> +	} else {
+> +		if (!tail)
+> +			skb_frag_off_add(frag, shrink);
+> +		skb_frag_size_sub(frag, shrink);
+> +	}
+> +
+> +	return release;
+> +}
+> +
+> +static int xdp_frags_shrink_tail(struct xdp_buff *xdp, int offset)
+> +{
+> +	struct skb_shared_info *sinfo = xdp_get_shared_info_from_buff(xdp);
+> +	int i, n_frags_free = 0, len_free = 0;
+> +
+> +	if (unlikely(offset > (int)xdp_get_buff_len(xdp) - ETH_HLEN))
+> +		return -EINVAL;
+> +
+> +	for (i = sinfo->nr_frags - 1; i >= 0 && offset > 0; i--) {
+> +		skb_frag_t *frag = &sinfo->frags[i];
+> +		int shrink = min_t(int, offset, skb_frag_size(frag));
+> +
+> +		len_free += shrink;
+> +		offset -= shrink;
+> +		if (xdp_buff_shrink_data(xdp, frag, shrink, true))
+> +			n_frags_free++;
+> +	}
+> +	sinfo->nr_frags -= n_frags_free;
+> +	sinfo->xdp_frags_size -= len_free;
+> +
+> +	if (unlikely(!sinfo->nr_frags)) {
+> +		xdp_buff_clear_frags_flag(xdp);
+> +		xdp_buff_clear_frag_pfmemalloc(xdp);
+> +		xdp->data_end -= offset;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +int xdp_buff_shrink_tail(struct xdp_buff *xdp, int offset)
+> +{
+> +	if (unlikely(offset < 0))
+> +		return -EINVAL;
+> +
+> +	if (unlikely(xdp_buff_has_frags(xdp))) /* non-linear xdp buff */
+> +		return xdp_frags_shrink_tail(xdp, offset);
+> +
+> +	if (unlikely(offset > xdp->data_end - xdp->data - ETH_HLEN))
+> +		return -EINVAL;
+> +
+> +	xdp->data_end = xdp->data_end - offset;
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(xdp_buff_shrink_tail);
+> +
+>  /**
+>   * xdp_copy_frags_from_zc - copy frags from XSk buff to skb
+>   * @skb: skb to copy frags to
 > 
->     int value;
->     long err = bpf_probe_read_kernel(&value, sizeof(value), &foo);
-> 
-> Libbpf would reject this because the kallsyms scan would return multiple
-> matches for "foo" with different addresses. Though, even if libbpf
-> allowed this, it is using the bpf_probe_read_kernel() API rather than a
-> direct load.
-> 
-> So your concern is with typed ksyms. The idea is that this code would
-> get loaded, and then the verifier would lookup "foo" with kallsyms and
-> return the first match.
-> 
->     extern const int foo __ksym;
->     
->     int value = foo;
-> 
-> This one, libbpf would be happy with, but the "foo" type would get
-> resolved to whichever VAR ID came first in the kernel's BTF with a
-> matching name. Not great, since this could resolve to the int or the
-> char. Libbpf does a compatibility check, but allows any int type
-> regardless of width here. If the two variables had different type kinds,
-> libbpf would likely reject the program.
-> 
-> When the program is loaded, the kernel would match "foo" to the first
-> kallsyms name match (the one with the lowest address). Which, in our
-> imagined scenario, is the char. Then the verifier would compare the read
-> size against the size of the VAR which libbpf selected earlier. If
-> libbpf chose the char, then the verifier would reject the program. If
-> libbpf chose the int, then the verifier would load the program, allowing
-> it to read 4 bytes from the 1-byte bar variable from baz.c.
-> 
-> 
-> While I had definitely considered ambiguities (as discussed in this
-> patch and the cover letter), I was only really thinking from the
-> perspective of a debugger. I had not considered the impact on typed
-> ksyms in BPF. Putting the VARs in the kernel makes them immediately
-> available for typed ksyms to use. That makes BPF less safe so I do agree
-> this needs fixing.
-> 
-> My preferred approach would be for the kernel to reject typed ksyms
-> which refer to ambiguous names, and continue with omitting the
-> (non-percpu) DATASEC. How does that sound?
-> 
-> Retaining the DATASEC wouldn't fully solve this problem. Assume we
-> provide a way for the verifier to know the runtime base address of each
-> DATASEC (it doesn't currently know that today). Then, we could extend
-> the verifier to find the matching address for the correct instance of
-> the VAR, but there wouldn't yet be a very reliable way for a BPF program
-> / libbpf to choose that correct instance (e.g. by CU name). We'd be
-> adding a bunch of duplicate kallsyms information for a small bit of
-> added safety, but BPF programs wouldn't be able to take advantage of it.
-> Tracers would be able to take advantage of it for formatting memory,
-> which is a good point.
-> 
-> Resolving the ambiguity is my next step, I just think that adding
-> the VARs as they are now is a good idea, so long as we do it safely.
+> -- 
+> 2.56.1
 > 
 
-Agreed, we don't need to solve everything now. And because resolve_btfids
-is doing the filtering of DATASECs, changing that in the future in conjunction
-with verifier changes would be straightforward. Thanks!
 
-Alan
