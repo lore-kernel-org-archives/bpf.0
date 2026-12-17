@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551637;
-	b=LwuVceS/7WRekYrDgYFhk/MlUx0jS6EqNDaMlLiFf1rnVrkLhTTIM+hGd5WGXw0zRMSN
-	 ytDoXrhVtNXgOTlmVMISyWpAE7Ey0kH58debYgznaY+EK4CUNdq3bZYlwUh/tUvajcm7O
-	 iU0xZCkWLyjnsRT3NC/ZstRkFXQggjBURdjVCGr/9zzjegFzar3QsU4KtfXtLZc/0Sjld
-	 haZ5S1g7/sxwD8atfEMiS6BmFJUoMkgxHlYUNumqN9UD2cGA3WiCuzNridjDmAF2RhUcD
-	 uCDVCf4gNWOMCT1+NCy5XzSdwB1oT7+bfV4x3OMMzcphtzS67xIt9Rkh+TQN/vlPuvQ==
+	t=1797551737;
+	b=LvEuGSamp2Cjl3s6dL0Q/aThKQRisvmfu5S+qyFS9lW3zyvyWKV6/4GslModnLRUqgbJ
+	 DIfSwvBTpzPEBf2rDKhnHty8XxKkJOfEtW7kztZZEjbmPp9q7n4n1L5RbRnh3fW9EjvqH
+	 26+Rw25SD5SeXtLyyhpu2WE0AnJ/oPROhhJJKisHIP+dFaQH/KMhr/YqtgoexSMZsnk7m
+	 9+eXExjSTzWJ9F+Q2K/APcgtLYDU6Xdm6UQgI2G8fGySDSFdZpTQ5vQnirfgrNQxsxsrs
+	 D8hTZtfw6YbAeXtxD5YQDcTgyg3qQOPKgnEvP9GMe/sIVdD2vGJttpzB24PzNL0kuIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551737;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=L6CpCzVIUp096BnyFxCXOba0lz8I8Px6dOB4tat+U1c=;
-	b=Yp+aKCfRV6X4ysKt9kmmQMmsNNTRCk2YYSFDkb59dAcreEdT7K1j1ktjRetWWIygA9hb
-	 Yjb9rEusmmOFNGQX+EEJhjkmgT9mQ1YXgGKX684ek8iA7UsjIhRJDGHd3eI+sVSugddwr
-	 Q7iffMX2Grxww9S2/ifIDfT1Wwh4Ow4VJKUn/1b8fpYU1PYR9eUZBrZWeYxJdYeMWzxqP
-	 i5EIlczvLmxEd2lTaaKz4bYZikLQehOSi8UNVj8tRsAEyz9zPg2LDplt8u0Vtm0PhtV3b
-	 1MbyqQddcmdwewjWjEwCxdZ6qGHJ685vqzNKpAHZDmZSumrweCNqhUauZNOy9GyyLNQ==
+	bh=AwCJUKtdgfWmeG6YBLtC/Wna/nwZJICZBCnLV6E2ojc=;
+	b=q1ZIq2j9qqlJyaPQE/oaDKuk9oMTyyOm5SJe8mBNIl2vxdYDHO+30bjk2k5eSnU8jXzg
+	 yNcCzH3NN1sCRTuAvEi1zs9qWuWXfENNmR7gn18SXzBd6akuC1PdeytxXR97t3Gi73sW7
+	 8dHe2v50BqQSUte6CqsbxQIhy758eM3NkiJgGVjVPH1vj/nTzm/7p1rv4Hwz6HkVj3YDS
+	 kqlfj4PRpJ146kVZ5WJq78oPX1qzR3I/5pRt8I+NynvBExgAwmhgpXbhOw05n2itd8Uto
+	 kWf0eU5FY//MdV7ixmDmzsudCgMM7eH7YKk0SCvrEBWDh2jke5gAieZXBfn9keH7nrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqsHDdb3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmH7XHiy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C4E606A329
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87008606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:55:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqsHDdb3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB7F1F000D9;
-	Thu, 17 Dec 2026 23:53:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmH7XHiy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8D71F000D9;
+	Thu, 17 Dec 2026 23:55:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551637;
-	bh=L6CpCzVIUp096BnyFxCXOba0lz8I8Px6dOB4tat+U1c=;
+	s=k20260515; t=1797551737;
+	bh=AwCJUKtdgfWmeG6YBLtC/Wna/nwZJICZBCnLV6E2ojc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GqsHDdb3gTsAu1tKFZaaglSO6xdCTw3yentw989S4wChWaMYQIpg2wWzFps0AC/JU
-	 pfUMCZpolCISgU33Yi0nZLQJrcSZYzsnF7ax4uPzY3w2PqC56No0Sw/CbCow7R6frf
-	 DhSlnfwFmvSi8VizO8ICNSYspoKZBiA9JncmJz9Zvl23HDocEmV3PIOUyRp0h3NuLU
-	 aEKzWC1jJ0fCrgtdHKvHgg84SFkl1KY8SvfTNB40fuuxGhJnWjUuBZ3VHE5JYdgqNi
-	 2jbESCC3kqSKueOTwsG7dJu0C04L8DMNKIo9uGbUf006I6u0DS+6t4VbFAPNszxqJk
-	 fMbDcOREZwyCw==
-Message-ID: <sashiko-outbox-276427@kernel.org>
+	b=lmH7XHiyW3wrKG1perVrIsUtKbgWNRpmRnge4cLtXFAvPyf7ufyuZdEZHJQ6KWtZ1
+	 xQMShhja88EiXRaVfyaUheHspoxi4gysRq6aZ2MMsut5wKyLb+otC8u3b3RdysJY90
+	 hC2qTcdn7/TYAHWsiFL1bFLREEbsJ+yGim/qByBWPHWpfoK1xj56hHkgVz+aJJE8jy
+	 /9HwTEEm6kCLvR9Jvs1QaqsQhC7ktgW8cmt1lCamYslBRTBo68XNsNfEKIsFXWLvDQ
+	 02Zmrx8gYhBc1DVR2TI7iJ9xno+EfvfySK+FZ2cuPSRxLJFTiY+qRHp7oVeK3I0rXe
+	 KRFrkaCiFSniQ==
+Message-ID: <sashiko-outbox-276428@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 23/36] bpf, preload, oomd: add generated
- lskel headers for threshold policy
+Subject: Re: [PATCH bpf-next v6 24/36] bpf, preload, oomd: add
+ bpf_preload_oomd_threshold boot loader
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -62,9 +62,9 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <53726c8d67d68f49e0ce213a6dd90062da3f6039.1797549893.git.bgardon@google.com>
+In-Reply-To: <ff921386d44c608a64a16ea0aa6f528ba02cd4e5.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <53726c8d67d68f49e0ce213a6dd90062da3f6039.1797549893.git.bgardon@google.com>
+ <ff921386d44c608a64a16ea0aa6f528ba02cd4e5.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -76,127 +76,116 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:53:55 +0000
+Date: Thu, 17 Dec 2026 23:55:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] bpf: oomd_threshold lskel resolves vmstat globals via BTF
-  instead of kallsyms
-- [Medium] bpf: reclaim_wq_cb() non-atomic queued_gen load allows
-  duplicate work runs
-- [Low] bpf: commit message misdescribes oomd_reactive lskel header diff
+- [Medium] bpf: bpf_preload_oomd_threshold_init() arms 1 Hz hrtimer when
+  unconfigured
+- [Low] selftests/bpf: test_builtin_oomd_threshold() resets live OOMd
+  maps on cleanup
 --
 
-commit ffe91a028757012f937cfb2b07b5037cd7e59309
+commit 8b1580b832b000b407d3f42b9ba9e2a120647eff
 Author: Ben Gardon <bgardon@google.com>
 
-bpf, preload, oomd: add generated lskel headers for threshold policy
+bpf, preload, oomd: add bpf_preload_oomd_threshold boot loader
 
-This commit adds the precompiled big-endian and little-endian light
-skeleton headers for oomd_threshold.bpf.c and refreshes the reactive
-policy light skeleton headers.
+This patch adds CONFIG_BPF_PRELOAD_OOMD_THRESHOLD to load and start the BPF
+OOMd free memory threshold trigger at boot and expose its config and stats
+maps in bpffs, along with oomd_reactive's proactive_min_priority and
+decisions maps.  It also adds a builtin_oomd_threshold selftest.
 
-> Add precompiled little-endian and big-endian light skeleton headers
-> generated from kernel/bpf/preload/oomd/oomd_threshold.bpf.c via
-> `bpftool gen skeleton -L`, and refresh the reactive light skeleton
-> headers to include proactive_min_priority and skipped_min_priority.
-
-[Severity: Low]
-Does this commit actually add proactive_min_priority and
-skipped_min_priority to the reactive light skeleton headers?
-
-Both were already added to oomd_reactive.lskel-{big,little}-endian.h in
-commit "bpf, preload, oomd: add proactive_min_priority to reactive
-policy".  Here the diff to the reactive headers only shifts BTF
-line_info line numbers for oomd_common.bpf.h after commit "bpf, preload,
-oomd: add free memory threshold policy" added lines to it.
-
-> diff --git a/kernel/bpf/preload/oomd/oomd_threshold.lskel-big-endian.h b/=
-kernel/bpf/preload/oomd/oomd_threshold.lskel-big-endian.h
+> diff --git a/kernel/bpf/preload/bpf_preload_oomd_threshold.c b/kernel/bpf=
+/preload/bpf_preload_oomd_threshold.c
 > new file mode 100644
-> index 0000000000000..970d943e69054
+> index 0000000000000..1719e6380b7e1
 > --- /dev/null
-> +++ b/kernel/bpf/preload/oomd/oomd_threshold.lskel-big-endian.h
-> @@ -0,0 +1,1577 @@
+> +++ b/kernel/bpf/preload/bpf_preload_oomd_threshold.c
 
 [ ... ]
 
-> +\x79\x63\0\x20\0\0\0\0\x15\x60\x02\x01\0\0\0\0\x18\x16\0\0\0\0\0\x03\0\0=
-\0\0\0\0\
-> +\0\0\x08\x79\x11\0\0\0\0\0\0\x5d\x16\x01\xfd\0\0\0\0\x7b\xa3\xff\xd8\0\0=
-\0\0\
+> +	start_prog =3D bpf_prog_get_type(skel->progs.start.prog_fd,
+> +				       BPF_PROG_TYPE_SYSCALL);
+> +	if (IS_ERR(start_prog)) {
+> +		err =3D PTR_ERR(start_prog);
+> +		start_prog =3D NULL;
+> +		goto out_close;
+> +	}
+> +	err =3D oomd_preload_run_syscall_prog(start_prog);
+> +	bpf_prog_put(start_prog);
+> +	if (err)
+> +		goto out_close;
+> +
+> +	bpf_preload_maps_register(&threshold_preload_ops);
+> +
+> +out_close:
+> +	/*
+> +	 * Close all temporary fds explicitly because fd 0 may be allocated
+> +	 * early during init and skel_closenz() skips 0 (see bpf_preload_kern.c=
+).
+> +	 */
+> +	oomd_preload_close_and_clear_fd(&skel->progs.start.prog_fd);
+> +	oomd_preload_close_and_clear_fd(&skel->progs.stop.prog_fd);
 
 [Severity: Medium]
-Can the plain load of elem->queued_gen in reclaim_wq_cb() (embedded in
-both oomd_threshold.lskel-{big,little}-endian.h) allow two back-to-back
-executions of reclaim_wq_cb() for the same generation?
+Should bpf_preload_oomd_threshold_init() arm the 1 Hz bpf_timer at boot whi=
+le
+free_mem_target is still 0?
 
-bpf_wq_work() runs in preemptible kworker context after the workqueue
-core has cleared WORK_STRUCT_PENDING, and reclaim_wq_cb() reads
-elem->queued_gen with a volatile load without clearing it:
+With enabled defaulting to true, oomd_preload_run_syscall_prog(start_prog)
+starts a non-deferrable CLOCK_MONOTONIC hrtimer every second even though
+free_mem_target is 0.  In timer_cb(), bpf_timer_start() self-rearms from
+softirq context, where hrtimer_keep_base() sees timer->base->running =3D=3D=
+ timer
+and keeps the wakeup pinned to the boot CPU base, preventing indefinite
+NO_HZ_IDLE sleep on idle systems.
 
-kworker (gen 1)                   CPU1
-bpf_wq_work()
-  /* WORK_STRUCT_PENDING clear */
-  /* preempted before reading */
-                                  stop() -> start() /* active_gen =3D 2 */
-                                  timer_cb()
-                                    elem->queued_gen =3D 2
-                                    bpf_wq_start(&elem->wq, 0)
-  reclaim_wq_cb()
-    gen =3D elem->queued_gen /* 2 */
-    bpf_out_of_memory(...)
-    bpf_timer_start(...)
-                                  bpf_wq_work() /* 2nd queued run */
-                                    reclaim_wq_cb()
-                                      gen =3D elem->queued_gen /* 2 */
-                                      bpf_out_of_memory(...) <-- duplicate
-
-Because the first worker leaves elem->queued_gen set to 2, the second
-queued work item also matches current_gen() and runs bpf_out_of_memory()
-again concurrently with the newly armed polling timer.
-
-Atomically consuming elem->queued_gen via
-__sync_lock_test_and_set(&elem->queued_gen, 0) in oomd_threshold.bpf.c
-and regenerating both lskel headers would ensure a redundant work
-invocation exits immediately.
+Closing skel->progs.stop.prog_fd also leaves no way to stop the timer at
+runtime.  The later commit "bpf, preload, oomd: support runtime disable via
+enabled parameter" adds one-way teardown via sysfs, but still starts the 1 =
+Hz
+timer at boot and tears down the bpffs maps when disabled.
 
 [ ... ]
 
-> +\0\0\0\0\0\0\0\x29\xc0\x18\x16\0\0\0\0\0\0\0\0\0\0\0\0\x61\xb0\xb7\x20\0=
-\0\0\0\
-> +\0\x0d\xb7\x30\0\0\0\0\0\x0e\xb7\x40\0\0\0\0\0\0\x85\0\0\0\0\0\0\xa7\xbf=
-\x70\0\
+> diff --git a/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c=
+ b/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
+> index b2f8e3457d1e4..4dc3989857fed 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
 
-[Severity: High]
-Does the generated loader bytecode in both
-oomd_threshold.lskel-{big,little}-endian.h resolve vm_zone_stat and
-vm_node_stat via BPF_FUNC_btf_find_by_name_kind (0xa7) with
-BTF_KIND_VAR (0x0e) instead of BPF_FUNC_kallsyms_lookup_name?
+[ ... ]
 
-In oomd_threshold.bpf.c, both symbols are declared as extern const char
-rather than extern const void:
+> +	if (!ASSERT_OK(bpf_map_lookup_elem_flags(cfg_fd, &key, &def_cfg,
+> +						 BPF_F_LOCK),
+> +		       "read_default_config") ||
+> +	    !ASSERT_EQ(def_cfg.free_mem_target, 0, "default_target_zero") ||
+> +	    !ASSERT_EQ(def_cfg.base_cgid, 0, "default_base_zero"))
+> +		goto out;
 
-kernel/bpf/preload/oomd/oomd_threshold.bpf.c:
-  extern const char vm_zone_stat __ksym __weak;
-  extern const char vm_node_stat __ksym __weak;
+[ ... ]
 
-Because const char has a non-zero BTF type_id, bpftool emits typed BTF
-variable lookups.  However, vm_zone_stat and vm_node_stat in mm/vmstat.c
-are non-percpu global arrays, which pahole omits from vmlinux BTF on
-standard kernel builds (scripts/Makefile.btf does not enable
-global_var).
+> +out:
+> +	if (cfg_fd >=3D 0) {
+> +		set_threshold_config(cfg_fd, 0, 0);
+> +		close(cfg_fd);
+> +	}
+> +	if (min_prio_fd >=3D 0) {
+> +		set_proactive_min_priority(min_prio_fd, 0);
+> +		close(min_prio_fd);
+> +	}
 
-Since both externs are __weak, the loader silently zeroes them on
--ENOENT, so bpf_ksym_exists() always returns false.  As a result,
-base_free_bytes() always returns -ENOENT in host-wide mode
-(base_cgid =3D=3D 0) and on uncapped memcgs, preventing oomd_threshold from
-ever triggering proactive OOM.
+[Severity: Low]
+Can the cleanup path clobber live oomd_threshold_config and
+oomd_proactive_min_priority values on the host?
 
-Declaring both symbols as extern const void __ksym __weak in
-oomd_threshold.bpf.c and regenerating both lskel headers would switch
-the loader to kallsyms lookups.
+If the host already has a non-zero threshold configured and the
+default_target_zero check jumps to out:, cleanup unconditionally zeroes both
+maps even though the test never modified them.  Even on the normal path,
+oomd_proactive_min_priority is reset to 0 without saving and restoring its
+previous value.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D23
+t.bgardon@google.com?part=3D24
