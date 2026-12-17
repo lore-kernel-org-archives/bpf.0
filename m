@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548240;
-	b=ALC9tHJJ2Slxe30fP9PwJgA6hDt7LWAmpzlUJnGcbnPzjVw6CVG5csuFGep5TyLubxzr
-	 VS+nKM6ouIJ6dmmjumAXLZ/0+UXThbqHpOiVZl0GvLUw1ePNsorqW9JC4tHC8YREdJDLb
-	 YqAkAtc3ZDwaejhjLsTzNx6tO3wklRMm/z41ofVY6D306lGHYDeRZduCpjs6uG/tAFZTd
-	 taEQ0NirXCehim6i1cHxYUKjCK9QWJJtdzs1bqInaTCePEljyhnc8qc4ec+pOWm92Pn7c
-	 LIkJQpyGI6J+/Ytq/wqbk6sVo221ujS0Np2efs0SXUzNdiVkT+cExWcE+prv4fX9m5A==
+	t=1797548245;
+	b=asmtS+e5PQnHp9l16HaeAjcIuo78t/ZrHj0L0VL5tBxXHB7T6o2oRk4SUzC8BZxxX4Ub
+	 u73vaLBYtWRQM4gwrGwmD+Kgl1mVJreMlxrQucZDt5Qv1keVJPNkt4XApqYFBBdxLOQMU
+	 xeWk9k6Lkt/h/A1NVqXcOgMK/bugtU3/FLJsyZHuUe199jtCLPi9wO4rZT7IqVE3UCGpK
+	 Lp/BFVGxNqwHZ+E4lMASx0PIN+Yl1bsdB69yXMuNmiKOueRdOvjNImZXvWMJZIUj4Mf9K
+	 ExDdCZ1HpTiL0dIIzKgKnMBgQhE5ZRmVFII+sHy6Hvt8jVhY06UTvT1oPNrySSrX8xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548245;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=k3KSR7lZDfwpITb1bbb0YlQFaj8rgfF1m+Tc47uz4jM=;
-	b=f8nNA6spVem6s0/oC77hkanLR+K5IMkyBRD9XpVgmpEAOGJgyL7JQPDT5ZYbDPBNIzXf
-	 Orqn+mETNs0ke/AVd3OB+/AsyVi9C0ni2tHc1i3mL2tekT2TrKG0Mz0rCyApW1iwSXCSX
-	 pOEWDuolwOXnrabN8u6k4N5Y9p0FzTremq21uQlRcrNAHzfdsMJ/ShacqTEDJTSiaybZZ
-	 2oRHOxpzk3vvmvzIPSW8UfRJU1l90tkRhPwxs2S7nvcZh/bISx7Cij2JaHL/QXU5xtCJT
-	 1kuGtMt/a2ZL7D1fBtNIq9Udmlg93OSo/wIwczyE8bRgW+y0azUS95Q815ozrjg18ZA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Ab1DCNVzX+xZX66Sv6oGwlwOWPrWsXuEdXWCt/CWcAE=;
+	b=e2gPxFk8r6R1QbTGw+wf+GxBnxjDxXWwuzHkCN2EXqVJYOSN8bRlyL++A4HHsw1zA7Eb
+	 +2kT4swIbFAN2roDDCOLBC+O0nph3b7FPrJU02cM/9xV145h06dOlFgg38/MBX4sMMMLh
+	 j9+bSUMaIoxU8j0eYu0XcKKdtuEehgPp0+eqCLxBcvVwt4lJecycPMBD2W0rIjEbg7PbJ
+	 ahloycOtDpkEJj+UJ6fWDR/1IsPDPwVlWbMzZw+BPP+SEQ0vhd8awmXJ8zeylC9VfeHBQ
+	 ZEd4BNURkhDX/HfXcliMFMq4SygJ+kzh9Fsi0hsgqE3fVX4wQuF6he8YzGpQcDSN1tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLeriLaf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtldGl+J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D10606A31D;
-	Thu, 17 Dec 2026 22:57:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9DF9606A32E;
+	Thu, 17 Dec 2026 22:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLeriLaf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F5041F000DA;
-	Thu, 17 Dec 2026 22:57:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtldGl+J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255271F000D9;
+	Thu, 17 Dec 2026 22:57:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797548239;
-	bh=k3KSR7lZDfwpITb1bbb0YlQFaj8rgfF1m+Tc47uz4jM=;
-	h=From:To:Cc:Subject:Date;
-	b=LLeriLafrBbR5TXxSr8EcuoIQFbeK4Ne5jOOha6oA2D7mkUlF5A4lwUxtIxiLIuUA
-	 heLXMHXg7TNfU7Ep7qAJg1hAKbzb32EGZ8Pmj0iHdnZL2N5lC/YCRKmbWMxHf8KBcE
-	 iLe5z7Ol+hO8GdykZXyXlBTeHluRueVbECW4lR1jJeqTSzHo0Z8BcrWZYmKQyVQhJ1
-	 jJ7me1P3Q1whPgXpybqGNSX8Xdkmeh6teVEFjnZ1Y5FWlq0LCdfLDDa6OUB0Gm6N+i
-	 iwm/M1+RDX6DCmk0E87Qh9//LjibpDLvEX4V62e4FLWh1oIu9MLmjJiNznCA9DJkut
-	 Dnb4aGP/d/Dfw==
+	s=k20260515; t=1797548245;
+	bh=Ab1DCNVzX+xZX66Sv6oGwlwOWPrWsXuEdXWCt/CWcAE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EtldGl+J1wKzMpL1TJ4jUBRglEfpmRXw1qokzDgET1KCEyvdtQHmJn5U+f48qLGx+
+	 unB3WTuAg1GFclqL5vw52tRgwjO9bIaQ7xV2r7SAUFFYI5v9sMZEDa6F39kij6c7o7
+	 375pFV6LEXrscT0kcohtJRmTlRkNTriP8C5MEIeEZEwv9wtz8+zAqVkSMnKolumyJQ
+	 serPwAo0GdAnzX0BdHw1WAHR8g88b3o0Nup+ZIeDRKuJ0PAy0OfD3uiuSLybNCoP2f
+	 uS24HvR5Pr1esZYI3zaDlGeMnXxDyGmzCG0xK+Mz+HD2c8Q97LMWY3heQxKbQL8Tki
+	 8HERLz2wBM7Lw==
 From: Jesper Dangaard Brouer <hawk@kernel.org>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -66,10 +66,12 @@ Cc: andrew+netdev@lunn.ch,
 	alex.austin@amd.com,
 	andy.moreton@amd.com,
 	linux-net-drivers@amd.com
-Subject: [PATCH net-next 0/3] veth: recover a stalled TXQ with dev_watchdog
-Date: Thu, 17 Dec 2026 23:57:09 +0100
-Message-ID: <20261217225712.4006907-1-hawk@kernel.org>
+Subject: [PATCH net-next 1/3] net: sched: limit dev_watchdog() scan to real_num_tx_queues
+Date: Thu, 17 Dec 2026 23:57:10 +0100
+Message-ID: <20261217225712.4006907-2-hawk@kernel.org>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217225712.4006907-1-hawk@kernel.org>
+References: <20261217225712.4006907-1-hawk@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -79,88 +81,72 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
-ptr_ring to reduce TX drops"), veth stops the TXQ when the peer
-ptr_ring is full, and only the peer NAPI wakes it again. If a race
-loses the NAPI wakeup, the TXQ stays stopped for good. veth has no
-ndo_tx_timeout, so nothing recovers the queue, and nothing is logged.
+dev_watchdog() checks every allocated TX queue, but only the active
+queues can stall traffic. On devices with many unused queues, each
+watchdog run does unnecessary work.
 
-Patch 3 lists four earlier fixes for lost wakeups in this path. The
-latest are the ARM64 barrier fixes in net, commit 3eebbf8fa996 ("veth:
-order rx_notify_masked store before __napi_schedule()") and commit
-d8dc2869c0cb ("veth: order rx_notify_masked store in the veth_poll()
-re-arm path"). This series adds a safety net for the whole class.
+A device has two TX queue counts:
 
-Patch 1 limits the dev_watchdog() scan to real_num_tx_queues. veth
-allocates num_possible_cpus() TX queues and uses 1 by default, so
-without this patch each watchdog run reads one cacheline per possible
-CPU. Sashiko spotted this cost, in a local run on an earlier version
-of patch 3, and suggested this core change.
+ - num_tx_queues: the queues allocated when the device is created.
+   This number does not change.
+ - real_num_tx_queues: the queues in use. The driver sets it, for
+   example on an ethtool channel change. It is never larger than
+   num_tx_queues.
 
-Patch 2 adds the per-queue timeout count to the NETDEV WATCHDOG
-message, as Jakub suggested.
+Several drivers allocate queues for their largest configuration, and
+use far fewer by default:
 
-Patch 3 adds ndo_tx_timeout to veth, which enables dev_watchdog with
-its default timeout of 5 seconds. On timeout, if the peer NAPI is not
-scheduled, it clears rx_notify_masked and schedules the peer NAPI.
-Then it wakes the TXQ. A TXQ wake alone does not help, because
-veth_xmit() hits the full ring and stops the TXQ again.
+ - mlx5 allocates 8 TX queues per channel, one per traffic class, plus
+   up to 256 queues for HTB offload on devices that support it.
+   Without traffic classes and HTB, it uses one queue per channel.
+   With 64 channels, it allocates at least 512 queues and uses 64.
+ - bnxt allocates 8 TX queues per interrupt vector, one per traffic
+   class. Without traffic classes, it uses one queue per channel.
+ - veth allocates num_possible_cpus() queues and uses 1, since commit
+   9d3684c24a52 ("veth: create by default nr_possible_cpus queues").
 
-The series applies to net-next with or without the veth BQL series
-from Simon Schippers [1].
+dev_watchdog() runs every watchdog_timeo (5 seconds by default) on
+each device that has ndo_tx_timeout and carrier. It runs in timer
+softirq context, under tx_global_lock, and reads one mostly cold
+cacheline per allocated queue.
 
-Testing: in virtme-ng we starved the peer NAPI kthreads for 12 seconds
-under a UDP flood, on net-next with BQL v10 and this series. The
-watchdog fired twice and logged the stall. Traffic recovered when the
-starvation ended, with no ping loss and no kernel warnings:
+The netstack sends skbs only to the first real_num_tx_queues queues.
+The core TX path (netdev_core_pick_tx(), netdev_cap_txqueue()) limits
+the queue index, and netif_set_real_num_tx_queues() flushes the qdiscs
+above the limit when it shrinks. A stopped queue there holds back no
+packets. If the driver raises real_num_tx_queues again, the next
+watchdog run checks the queue, and its old trans_start makes it time
+out.
 
- veth_bql0: NETDEV WATCHDOG: CPU: 1: transmit queue 1 timed out 5560 ms (n:1)
- veth_bql0: veth backpressure stalled(n:1) TXQ(1) masked:1 state:0x311 xoff:0x1
+One exception: sfc EF10 and Siena with the non-default module parameter
+efx_separate_tx_channels=1. They map each core_txq to its channel
+number without subtracting tx_channel_offset, so the queues they stop
+are at or above real_num_tx_queues, and dev_watchdog() no longer sees
+them. That mapping is an existing sfc bug; ef100 subtracts the offset.
 
-The test cannot create a lost wakeup. NAPI stayed scheduled (state bit
-0), so the handler only woke the TXQ. The full ring stopped the TXQ
-(xoff:0x1), not BQL. The test is here:
+Scan only the first real_num_tx_queues queues.
 
-  https://github.com/netoptimizer/veth-backpressure-performance-testing/tree/main/selftests
-
-[1] https://lore.kernel.org/all/20261214164113.34508-1-simon.schippers@tu-dortmund.de/
-
+Suggested-by: Sashiko <sashiko-bot@kernel.org> # Running on a local machine
+Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
 ---
-Earlier postings:
-- Patch 2 is veth BQL V7 patch 4/5 [2], with the new local variable
-  first (reverse xmas tree), atomic_long_inc_return() instead of an
-  inc and a read, and %lu like the tx_timeout sysfs file.
-- Patch 3 replaces veth BQL V7 patch 3/5 [3]. That version only
-  cleared STACK_XOFF and woke the TXQ, after 16 seconds. Paolo asked
-  for a macro and the math behind the 16 seconds [7]. Patch 3 uses
-  the dev_watchdog default of 5 seconds, so veth has no timeout value
-  of its own.
-- The recovery code in patch 3 is from net v1 patch 1/3 [4], without
-  its watchdog_timeo line. Willem asked to send it to net-next, as it
-  is not a fix [5].
-- Simon Schippers took over the BQL series. His V8 dropped the two
-  watchdog patches, for me to post separately [6].
-- Patch 1 is new.
+ net/sched/sch_generic.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[2] https://lore.kernel.org/all/20260612083530.1650245-5-hawk@kernel.org/
-[3] https://lore.kernel.org/all/20260612083530.1650245-4-hawk@kernel.org/
-[4] https://lore.kernel.org/all/20261130094000.2022376-2-hawk@kernel.org/
-[5] https://lore.kernel.org/all/willemb.2df9ee67dfb4f@google.com/
-[6] https://lore.kernel.org/all/20261208190531.72492-1-simon.schippers@tu-dortmund.de/
-[7] https://lore.kernel.org/all/60c82009-790e-4be9-8651-309b14a6f55d@redhat.com/
-
-Jesper Dangaard Brouer (3):
-  net: sched: limit dev_watchdog() scan to real_num_tx_queues
-  net: sched: add timeout count to NETDEV WATCHDOG message
-  veth: enable dev_watchdog and recover stalled peer NAPI
-
- drivers/net/veth.c      | 38 ++++++++++++++++++++++++++++++++++++++
- net/sched/sch_generic.c |  9 +++++----
- 2 files changed, 43 insertions(+), 4 deletions(-)
-
+diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
+index d2e0d20f3ba1..2caff3468c38 100644
+--- a/net/sched/sch_generic.c
++++ b/net/sched/sch_generic.c
+@@ -576,7 +576,7 @@ static void dev_watchdog(struct timer_list *t)
+ 			unsigned long trans_start;
+ 			unsigned long oldest_start = jiffies;
+ 
+-			for (i = 0; i < dev->num_tx_queues; i++) {
++			for (i = 0; i < dev->real_num_tx_queues; i++) {
+ 				struct netdev_queue *txq;
+ 
+ 				txq = netdev_get_tx_queue(dev, i);
 -- 
 2.43.0
 
