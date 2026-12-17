@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551117;
-	b=HL8ZsrmDFg5lz9An7jFCT/po/MN3mljptwWp7ogDy6gjchLylmSc5v4OT4pAlEwrhjH1
-	 1L/jgJeVd8Ca4c87WcKOpff0FiUkVZLIXocAILK1YA8EFzgIiex/tV1upYQYNM3zLGX/0
-	 HrA+989Q8e/yb1f7Qcm4KfzrhbQqwVHzKzkqxzq9kYglDdWEbY6UR1rl6bDu6naOtI39r
-	 TZxrlIxDLu0CZ3UMglmgzJpgDD1q9bxRgwaz+k+YHOBCuI14EM/a83BI0MnNGS/Zpz6TS
-	 wv9oMSsDmz2gMopgC/4OWPV3u/JedcKaOsyS1zc/puKQENn7vXARAswW36yb5aCY5zw==
+	t=1797551149;
+	b=YGQWyi6ZC16Mx0AK3z0kXrizRQKk+LtwY92xZAl3Km+mdDdbwDQVgxM6FQy84Sxzg88N
+	 Kd15unSm1czsYVxpUIqBqVQHbrbeppZ1SO2Nt3TlSE1Ff45DyZwBmnABHmFjguFIIEN+M
+	 /N3bpYrn7AJ4dwsZdCn+AEBja9oqNJ0XBVgxS1H/K2lLjytPfgyUA8t9cnfcD8FywbRuf
+	 f6TZmZ4gRBNAFMORiO/g1LP8W7dhaxlYVgzpzcosExb+QrD0GQ+GToL4Zga1cy8m/2oLn
+	 lXQlKjFmEZSmh2qqWlMfPZIbEkoo0Zvw/Sb1p1qR7icTxmjFoOjQB+38LBIvwUqEzqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551149;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vKwidsp4PRZY10AS9gfhJt3x6BScqSB3SVrGQwEIgXA=;
-	b=WlnYhMBwbDi2oZVOejo+qitPBumCgXViKMbFARrx828C8bnzNhHyPhD+Ca7I6Zzr/c3E
-	 VzAjB9gDV2RlMrwQD/u2Ax3omFiHXUbNitJ8RwNL3ovioTNRIw8PAZEI1CwQ0KiAZYOxl
-	 zduaIaTPQxbKFrCNtKHazVqY3PIaNIZ9sAG+6wu3axtMPEGADJT4ZQ8prxL/DxssWp66y
-	 +XX80kxTb4Or3db+gm3z7suFILEpgqa5cpqDUFH5L5g+oQvRfinspxv8DH6926q8/xoo6
-	 ELwtW4h+FVUN9OuxLW4m0U4g9Q2KcONdfT2FkrgPgxdiPLQHX+dcfAvvfwVnnf907CQ==
+	bh=f0q+XiNatao5Yy9ovex4JiXN6lNtEKm725JoMu3TqQg=;
+	b=vL3XUmRFVoGbURTQ+Zt/St15m43Qdg2Fy5bKHcxPMJ5N8lWXPPW8CgShciCPmZ3SMeCz
+	 cebCDWCoogWYGGURcIEjQCi7NfeOiFcv+XE9GJiMjTSItENCRrMdvxEe3ONaqjOvVLapU
+	 PV6bVYdkL1MiGl0lPk2r3I4Log/MZ9Fuh9lILy5Fv++0iH9Tcf3l/96NDbsLhCH/CUfzp
+	 zUB6tKBUmqGXHLnIk0jQLo/4aax8qo91f3cJJ0Bwst3ym1do6K/oonE6rgVExofV3R4Ml
+	 9CtNuHWx9U9Ds0ZzqyudCjD5LNzdZeDH8+YYpGyzFh4Nj8XF0GuMkKTx52xkT28tLNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiGX77r3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuF4IkoM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A344606A32C
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9D8606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:45:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiGX77r3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877641F000D9;
-	Thu, 17 Dec 2026 23:45:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuF4IkoM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DB71F000DA;
+	Thu, 17 Dec 2026 23:45:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551117;
-	bh=vKwidsp4PRZY10AS9gfhJt3x6BScqSB3SVrGQwEIgXA=;
+	s=k20260515; t=1797551149;
+	bh=f0q+XiNatao5Yy9ovex4JiXN6lNtEKm725JoMu3TqQg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FiGX77r3ElqzWO5CpG2+bGlLdrRakKdaG8PbWA/O/fuwKxsc7NSuACCHp8MJlxQht
-	 jzcFEVkoMjk7Y8n057G66xdUgv391KDwtI/t5GNrkrrTq4OOMNHkN1iWtMcnQMcvWh
-	 rPF68zmYjQIXMR4B3XZWz3s0BqJA+2e/MDS+SK92thg9a7n42Kv6a9l1qOsiW7EHrM
-	 2+8fK1bcGkOD/ztd7JZwyhEvs8wjfNjCnsRW+EBnpG5ApeJsq14Ytjtetwv8Y1mj3t
-	 6+M2E6LXW7D4eDOY7XZWwRHM4aWwf5Eji6pTFWTqVKX9EuN40mQCKUkfP2PKElxuGb
-	 f2w3tS+TXjQEA==
-Message-ID: <sashiko-outbox-276405@kernel.org>
+	b=AuF4IkoMYKJzX4VCWl70yScaxOMnYBNKi4aNBPHRua2wobc13AfCr6Gin7tIBJZP4
+	 iCjgLE+J2FyxfIVZ+llibl9r9tam1x0qSC813CRu2JVhH5a2BENe/ItwKwVDag+wSp
+	 1pFiNIIPs4adghgkQKu4KG6z6t0E7E/d/vZF/Ea2OaRoITcOm2lekTYl/lCqG5jDx6
+	 iHkdr4lNB7P6YFA3qbKAc7pTbHU2pH7VY+PzEJq6YZYvC/YNgTMorzrY4VXvmvp7T6
+	 aiuM7rkD60nLfGG1jFz2ojxLElERdheozBURMi/ReeQvdbgjGqZzeeXbgta8hggxBK
+	 nN0h+SIqGCz7A==
+Message-ID: <sashiko-outbox-276406@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 16/36] mm, oom: clamp oc->totalpages in
- constrained_alloc()
+Subject: Re: [PATCH bpf-next v6 11/36] selftests/bpf: Add BPF OOMd reactive
+ policy xattr tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -62,9 +62,9 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <7d08587213f818bb20bb0a7929fb2e151bfacf71.1797549893.git.bgardon@google.com>
+In-Reply-To: <da988d97ca076117a0479f87f940f2ec82968a0c.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <7d08587213f818bb20bb0a7929fb2e151bfacf71.1797549893.git.bgardon@google.com>
+ <da988d97ca076117a0479f87f940f2ec82968a0c.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -76,69 +76,132 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:45:15 +0000
+Date: Thu, 17 Dec 2026 23:45:47 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mm, oom: constrained_alloc() clamp adds swap when memcg swap
-  is disabled
-- [Medium] mm, oom: constrained_alloc() ignores tighter ancestor
-  memory.max limits
+- [High] bpf: oomd_select_victim_memcg() skips cgroups at depth cap
+- [Low] selftests/bpf: undersized protected.slice weakens omit test
 --
 
-commit 1d8e1e0141ef314313158f7f70f73088a5a2beff
+commit ac7f0f66d42e2b0d97cb2d820d3aa81ea60367a3
 Author: Ben Gardon <bgardon@google.com>
 
-mm, oom: clamp oc->totalpages in constrained_alloc()
+selftests/bpf: Add BPF OOMd reactive policy xattr tests
 
-This commit clamps oc->totalpages in constrained_alloc() to
-totalram_pages() + total_swap_pages for memcg OOMs so that unlimited
-memcgs do not overflow or distort oom_badness() calculations.
+This commit adds BPF selftests for the reactive OOMd policy covering
+user.oomd_omit and user.oomd_avoid cgroup xattrs, ancestor inheritance,
+ignoring non-root-owned cgroup xattrs, and whole-cgroup termination.
 
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> index 438e440486be7..a3075412a78b0 100644
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
-> @@ -256,7 +256,9 @@ static enum oom_constraint constrained_alloc(struct o=
-om_control *oc)
->  	int nid;
+> diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/se=
+lftests/bpf/Makefile.skel
+> index 84f12e9a008fe..3627b7197b7e5 100644
+> --- a/tools/testing/selftests/bpf/Makefile.skel
+> +++ b/tools/testing/selftests/bpf/Makefile.skel
+> @@ -96,6 +96,12 @@ $(BPF_OBJS): $(RDIR)/%.bpf.o: progs/%.c progs/*.h			\
+>  	$(call msg,$(BPF_CC_MSG),$(BINARY),$@)
+>  	$(Q)$(cmd_bpf_compile)
 > =20
->  	if (is_memcg_oom(oc)) {
-> -		oc->totalpages =3D mem_cgroup_get_max(oc->memcg) ?: 1;
-> +		unsigned long max =3D mem_cgroup_get_max(oc->memcg);
-> +
-> +		oc->totalpages =3D min(max, totalram_pages() + total_swap_pages) ?: 1;
->  		return CONSTRAINT_MEMCG;
->  	}
+> +$(RDIR)/test_oomd_reactive.bpf.o: ../../../../kernel/bpf/preload/oomd/oo=
+md_reactive.bpf.c \
+> +				  ../../../../kernel/bpf/preload/oomd/oomd_reactive.h \
+> +				  ../../../../kernel/bpf/preload/oomd/oomd_common.bpf.h \
+> +				  ../../../../kernel/bpf/preload/oomd/oomd_cgroup_priority.bpf.h \
+> +				  ../../../../kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
 
-[Severity: Medium]
-Does clamping the combined value to totalram_pages() + total_swap_pages
-add unavailable swap to oc->totalpages when a memcg disables swap?
+[Severity: High]
+Can oomd_select_victim_memcg() in oomd_cgroup_selection.bpf.h (added in
+commit "bpf, preload, oomd: add reactive policy") silently skip any workload
+placed at depth 31 or deeper?
 
-mem_cgroup_get_max() already caps its swap addition to total_swap_pages
-and omits swap when memory.swap.max is 0, leaving memory.max unclamped.
+When depth reaches OOMD_MAX_DFS_DEPTH - 1 without memory.oom.group set on an
+ancestor, is_depth_cap skips both child traversal and terminal candidate
+selection:
 
-With unlimited memory.max and memory.swap.max set to 0, this clamp pulls
-total_swap_pages into oc->totalpages and inflates the oom_score_adj
-scaling in oom_badness().  Clamping memory.max to totalram_pages() in
-mem_cgroup_get_max() (after cgroup v1 memsw swap accounting) avoids this.
+kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h:oomd_select_victim_memc=
+g() {
+	...
+		is_depth_cap =3D depth + 1 >=3D OOMD_MAX_DFS_DEPTH;
 
-[Severity: Medium]
-Can oc->totalpages still be inflated to host size when a proactive OOM
-targets an unlimited descendant cgroup under a smaller ancestor limit?
+		/* If oom.group is not set and the depth cap not reached, traverse down a=
+ level. */
+		if (!is_oom_group && !is_depth_cap)
+			oomd_select_best_child(cur, cur_prio, gen, st, opts,
+					       stats, &best);
+	...
+		/* Terminal candidate (oom.group or leaf within depth cap): select if eli=
+gible. */
+		if (is_oom_group ||
+		    (!is_depth_cap && !best.has_child &&
+		     !(depth =3D=3D 0 && opts->skip_base))) {
+	...
+}
 
-Unlike reactive memcg OOMs that run on the ancestor whose limit was hit,
-a proactive BPF OOM can target a child whose memory.max is unlimited
-while an ancestor enforces a much smaller limit.
+Execution then marks the cgroup visited and backtracks.  Because default
+cgroup.max.depth is INT_MAX, an unprivileged user in a delegated memory
+cgroup subtree can create 31 nested subdirectories to bypass the root-only
+user.oomd_omit boundary and divert OOM kills onto unrelated sibling users or
+system services.
 
-mem_cgroup_get_max() only reads memcg->memory.max without walking
-parent_mem_cgroup(), so clamping solely to host RAM + swap scales
-oom_score_adj in oom_badness() by host memory and swamps task RSS inside
-the bounded subtree.
+Treating a depth-capped cgroup as a selectable terminal unit (like
+is_oom_group, since oomd_mem_cgroup_has_eligible_task() and
+oomd_terminate_memcg() already walk arbitrary descendant depth) would close
+this gap.
 
-Walking parent_mem_cgroup() in mem_cgroup_get_max() to take the minimum
-ancestor limit would keep oc->totalpages accurate for nested cgroups.
+> diff --git a/tools/testing/selftests/bpf/prog_tests/test_oomd_reactive.c =
+b/tools/testing/selftests/bpf/prog_tests/test_oomd_reactive.c
+> new file mode 100644
+> index 0000000000000..0fe07cd1730ea
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/test_oomd_reactive.c
+> @@ -0,0 +1,530 @@
+
+[ ... ]
+
+> +static void run_user_oomd_xattr_inheritance_and_root_only_test(void)
+> +{
+> +	/*
+> +	 * protected.slice sets user.oomd_omit=3D1 (inherited by important.serv=
+ice
+> +	 * at 40 MB). grpwrite.service (root:65534, 0775, 35 MB) and
+> +	 * unpriv.service (UID 65534, 25 MB) also set user.oomd_omit=3D1, but
+> +	 * both are writable by non-root users so their xattrs must be ignored:
+> +	 * grpwrite.service must be chosen and skipped_omit must stay 1.
+> +	 */
+> +	struct oomd_cgroup_desc descs[] =3D {
+> +		{ .path =3D "/oomd_test", .max =3D 125 * MB },
+> +		{ .path =3D "/oomd_test/protected.slice",
+> +		  .xattr =3D XATTR_OMIT },
+> +		{ .path =3D "/oomd_test/protected.slice/important.service",
+> +		  .target =3D 40 * MB },
+> +		{ .path =3D "/oomd_test/workload.slice" },
+> +		{ .path =3D "/oomd_test/workload.slice/grpwrite.service",
+> +		  .target =3D 35 * MB, .xattr =3D XATTR_OMIT,
+> +		  .owner_gid =3D 65534, .mode =3D 0775,
+> +		  .expect_terminated =3D true },
+> +		{ .path =3D "/oomd_test/workload.slice/unpriv.service",
+> +		  .target =3D 25 * MB, .xattr =3D XATTR_OMIT,
+> +		  .owner_uid =3D 65534 },
+> +		{ .path =3D "/oomd_test/workload.slice/batch.service",
+> +		  .target =3D 35 * MB, .trigger =3D true },
+> +	};
+
+[Severity: Low]
+Does victim selection in this test actually depend on protected.slice being
+omitted?
+
+oomd_select_best_child() ranks direct children of /oomd_test by cumulative
+memory usage.  At OOM, workload.slice holds ~85 MB (35 MB + 25 MB + ~25 MB
+from batch.service) while protected.slice holds 40 MB, so DFS picks
+workload.slice and terminates grpwrite.service even if protected.slice is
+not omitted; a combined failure where protected.slice is not skipped and
+unpriv.service is erroneously skipped would still pass skipped_omit =3D=3D =
+1.
+
+Sizing important.service larger than workload.slice's total at OOM, with a
+correspondingly higher memory.max, would ensure victim selection itself
+fails if protected.slice omission breaks.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D16
+t.bgardon@google.com?part=3D11
