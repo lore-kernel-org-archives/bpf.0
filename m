@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527263;
-	b=Aec7Ey1BuQGFr+j4hEwvbZSNVAJmzjX1qlYUMYBVxnFL5MVwCtoE5L6ja/VLtY4jUm6Y
-	 rP3YpDqfoWaDCv11zzfAKMJr4vYjDEOSBfz+kGdzL3S2nDClqwOSRYGGCu5LQYhkucPFt
-	 nyvUu4jVm/3oj3V9QwQ4KROtp5N23W2cLvVSXc/AA9UxNU4Go0+g84cOJDnDGK6wY7d9t
-	 6AyC8gGKxWPL6+nV+RLjBFdaoLcvWmkXp3whXCVpvvB8/d0TGZDWeRuv/yNPcqkYl3qXt
-	 h13I5pEsPRFagrdrVI7MC4CJ9yhRsih8Igss+Y8kmw43xEGTtse/FSjcdK6gQriCWow==
+	t=1797527265;
+	b=kQagp/9nP6mw8ntHbuldkftVzVtNDGEC2VNbfRoYtb2YCQkxPKRcASSLyMwcA6qV8nnI
+	 4D0jDdvR5PAcIqRbS8/1OamL027M+dvgp+QEU+e26rjeshWwGForwnxYnzPY9Snd9Q0Po
+	 FZYx6fxbcoPuPV3B0TSLg7Wwj7eOr3VTXAPC0BDjeiuIsZZMDO08iHX7MimnVTiZRlRKr
+	 pWavWNNTGKCtZ5vm4W/YXJhbXwQ+7l9Ty1atcKAtcUOhvUUuW3hvFuXpVQmf4rCKxhrZN
+	 uBkS8J1QkO6vP2KdXt12mHLHjuSJ/u2WuBitLpcyMoVGQTRUDh9a1Jaovua1j8VUE5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527265;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=Azs1NhJI6Jd7gL6c1QYXHeaNDk1+lt4jQZOj+YRSu/g=;
-	b=sOCJl6MTSZeaPda7HzEJV0es5kBSamq3VNedlBi/05mAZHmrT3OboOB98mQF/gWOswE/
-	 eLqEJKlYIvKtjg+YdrumEVOMigYsx9wuFxEknE0sisaxxuwBMmAvFdJ5RSggbz07tVhwL
-	 UN6g1/zUCC99UJnD03+EgVrak80MuydcDh5C3k3HA2QZ9wI3pQ9OYsRdI16rJRMAIwPgw
-	 yERpnM60tzkuKSf5CW0wChSbqc5hgGcYsMlxwG3UpL4du4sMcDvQiD8Ch69qkOyNypM5Q
-	 FzJkhWFJofAQgsITJIMsmkKp0+ufGWf/uyYKPi1R70rEF5wVvXRrZuDVGw5T5ohZcpg==
+	bh=QLYxNRhkQq44qHULKC9DJCKU6LTv0l8O7SSlxr3pHus=;
+	b=Rx6+z24Xq62ypJy4wHWCdNvTavhcCb73vHzQvlgxJn+1aygw9GGj23w9tbWwoH48w2EV
+	 k4PmVmPdjQQt0ApXNO9JWT3y95nD1/uUvVn6D88VyidlLXUqAi0Lwi7opNIeJ5NLzCfFl
+	 XpIdH3/nmMWMPkMV0/8pROrAuuemoz3dqafj/7JGW3c4RXrDncjFjSo2t1eeaOMGtmNuW
+	 m2grxPBaw0NUPlJ+EiH7oS8UW4gzvIH/ShiGYi5W/FC/J1nRQ2Asv1qnW0ubC/fgyf+pZ
+	 eueFxLHlvd536b9yiKglsc0dOUSFFaokJR88sG7vgHGc9BgVpL+hNst+rkjCdEAtQgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=be3997kv;
-	arc=none smtp.remote-ip=74.125.230.201
-Received: from mail-qk2-f9.google.com (mail-qk2-f9.google.com [74.125.230.201])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lHG/cxCB";
+	arc=none smtp.remote-ip=74.125.227.11
+Received: from mail-vs2-f11.google.com (mail-vs2-f11.google.com [74.125.227.11])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B15D9606A680
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B15D9606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB96606A6A7
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB96606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=be3997kv
-Received: by mail-qk2-f9.google.com with SMTP id d75a77b69052e-55e72101468so6176801cf.0
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHG/cxCB
+Received: by mail-vs2-f11.google.com with SMTP id ada2fe7eead31-7c88b82215aso959186137.0
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527262; x=1798132062; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527263; x=1798132063; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Azs1NhJI6Jd7gL6c1QYXHeaNDk1+lt4jQZOj+YRSu/g=;
-        b=be3997kvdes3ht+zIDx0w2wiglK5LuRPw0ZykKCuTxlV0m4mv9r3EJGhXyhAAqQ65M
-         GLrmOa3VA1aqfDKktbr+M2novqadtqKLBoggfAshFJuBL46M39aD1nDbDYPCJiGQ3jrO
-         tT7R0Ez3E6OXYBqGomVt4zAYcDewJeO/NDBlK6QNuHQ1sCtLmtSxBVfxuW60nEuRZhq2
-         sR2aq1TTH9RW1ttye3KAkMGDJckVMw4ppwy61hwOmN6AqB8Tmgeq0rdlDlZyt/mie/bW
-         XCqM39vZxYKChzuj4lsQCFhMQXmhxB1a6i3XGVWtV2ga+BLDI0sgPgoBu0j1Vakw7GRX
-         Phxw==
+        bh=QLYxNRhkQq44qHULKC9DJCKU6LTv0l8O7SSlxr3pHus=;
+        b=lHG/cxCBsmiVbuxGqgkzMSxI0hFjMg/ScUzX6wFGkpm0KgLHjVoevLVsj5pInUWT7D
+         SUe6/342F9QstSxIfLCO1EtLiSf6I9509WAekHvjHcI+8tD1pkPeeUlZoFUhxFhvcy0Z
+         TNj/+Hsj0lwJA9lB1vb/ONO4GGUaNhd1yN5NqDO7rNgqBFORixyM2U1aBvSDufztsP9h
+         WROj7sqokD/A62hilv/VHBuy2kaFYs5gWd/VaRhTVqrnfnO0/Tx33Bvnaj2PUELVwwkx
+         YnxyIF50ux/KAu2NNpo8OKtWEyEmPm+zEDHyKzQV/vSZf9bHhDyZo8j+KeNzefMOihpb
+         //eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527262; x=1798132062;
+        d=1e100.net; s=20260707; t=1797527263; x=1798132063;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Azs1NhJI6Jd7gL6c1QYXHeaNDk1+lt4jQZOj+YRSu/g=;
-        b=X3Vh9MujbdKk8eQ9hxyndXhNC15BYqpAutrCpPzZECd1OR5P4RaGA07d/Y9dx0GN4r
-         RUd9mFandXSrotFIjCuNt+MesPa1/CneFn0DfR5za4MDNJqKYE6u3C0OKTKNfTzdn84i
-         oQ+9xmIclw1fY++/jPeuOdSAjHTQmmcIeL4WBkx29/e0bXKtcY1rctqWX338EPkqWAPL
-         S8xb//5P4badwWU+b+0IBEXGKTdH97zo3ZsHuLL8LXGyk3I1v/6nRd2i0KPVJwtd8Hu/
-         n2y/Zdq7pnB8lLTuAosfOE87eB3ZzWgqvY7YLwVxjmEXBzxvxdTb3liD83C725IlrrXF
-         W+Jw==
-X-Gm-Message-State: AB4q+uFEg38G3qIE6p9vOH4iX/Z5IVxg5FNTvdDSem1SnVxCp9S3cvT+
-	VPJ23PQixIuSdMdkv6RB2iCim3pT2nM19Mb5HbCqEoBDonx7SBo6rcwebi6fQHK5K4k=
-X-Gm-Gg: AZFdTZcvGK6xPbZ2wPQxDHrtZ0zwpgm2RfimCoyEaqKTTempfUOSlHzmpkhKKT7JAIc
-	0PGsnPuPVICEinxW9AQtyc2N1D4RabFBCITzgWIkTSO4EHz50l1AdRUA0n1aYRYMilQP4+j91vZ
-	nWksPw3PuTuD70RFunPE8WVo4T01JAoAtTVz5pr6m8FTku3Q/mfIE8QrIh0SvqLF7x7b3eTecTv
-	c8IJAL9oenKsfO+dMcDFrse1suJJxEHz/t/GYHWYrtJ1PzilZs9qjn80U0lP8UqoVa46gV8/a6Y
-	GfCgUlYEWsTkdFzeLbN0lgFkCvP1TvzyolmOlBlAFbcz8Q2u1pVcrxjvnw+C2su+32IB/TGojaD
-	fGaRm+p69ARBjnHv1m3z4aDZKWzZkktvrzUSFRrtDnpRkh1eaS0Cwni1K8NmS6g9IyeY+l0FDha
-	V71UQ9ytoxuXUgpQuSERzotYr8bjlyXVcUbGi8gqqPfMHTrgvdGGRsL9EEoHSDHXl7ozDp5LDGl
-	XBZa3qOcw1lBFBMpK8vkh9DNt8cZIPDbcIoFltNJol1WBoBCTzxKWf/nLGPtugwTv0eInjiBxyv
-	BEkU0KFcDgRzJTv+V7RggDuxSVl6I2uQ6rdg4dLLTT5i4E7d9iRljVvpZmSbKI1+DLdPvFIWFfO
-	xKf8sB0yTEQeUl2uT2ROMIilJ+ytTLyGH1c9u9WXQQaz0S6pq7L8aLXNmNw==
-X-Received: by 2002:a05:622a:164e:b0:55d:2c25:9c79 with SMTP id d75a77b69052e-56050ac09a5mr32587911cf.50.1797527261306;
-        Thu, 17 Dec 2026 09:07:41 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:1b::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd83f4sm49534701cf.1.2026.12.17.09.07.40
+        bh=QLYxNRhkQq44qHULKC9DJCKU6LTv0l8O7SSlxr3pHus=;
+        b=Yn49zKXJ60rD5LGpsc/sJge+b5vPOhnkFo40vSo7VS/OwgJaD8RguEbde4H+hz3wpT
+         CGJpvKhwpqSsIzNEewtM0wTQsMpukeKsqJkIf3So3btPYc2atovtKvHFqzvyHx+OOlQ+
+         DvHMHeH/4tz6Hqpun8TrM+Omsp0bUFdoycNJ0Q3Twgnk/mdHLoCpePUsLKT8A9FFnoNZ
+         GHEJW9F4M3TmnmTchIn6IMIOby+Nbamdn0weTiYtrS1OG91OVJflqqVNkNlx8n56mQ6W
+         nHOSvyl0VxMgG3GPBi41e+jNezCSK5j0SKPDC2luydSAlHDsnzP8GxHW9d/zLhQsWJYE
+         AMJw==
+X-Gm-Message-State: AB4q+uHAHloF2ynRSz99JgJ9e6qQZQ2UOv93qpWxTw7j9KdxauAFWEan
+	yOtVdT2Oykb5TUtKuq8AEkvtK0FWBgpKIpt0w//iMLYzzIPw9MGVVw1soVRYpQz+e5o=
+X-Gm-Gg: AZFdTZdzKLrAKMsZrT9xeP1W6V4iCq8ocQygnwhmn/on8Wav6IxDfKtJkPscXMrFdkO
+	pXeFNeL8PAuk9JiF45CfwaKmVM4UN5pw176Ubu3VDOfIisE6LVVCzrzNavj4Av/IvVU4RBsa16x
+	VM1PduBA/zKmL2KE0uaNW6CYNYyFI/3+OFg9umII8ZicQyDTEu+4Yt1HKIox/75Ba5Kc54UfDiy
+	kYOH1ePA9UVDQhJ2ZaIWiB9F6zmKtP3ytUU24i28syYBTtCESEz1G0kHEmF5GA53rNLMPZCSudq
+	859FEEHDns4duYtufrvlFYkpaoaGsjoLhYs9QoYWCfu3DDYGNAqVhCCRtYfUvo1Jv/W2TWSLIN4
+	U+wlHjEzijPPo3i7pA1wHpkcBq3g0fPqrbERmLEuTDmhW+LaNhdid2l7WHZWSaam3Dqi6i0yrRO
+	b1QEJNXQ3umc94lW7uyvSClSUlkQBL8PeH3a1XsCmWe9SegTlOLKdkfgOAE45UP26CnzEeskNnX
+	NA21qStyzDoPaPQiNxhdqUK7Ag9zt7hQsOD042rPYf3htRbFYiXK1qrHWx3FSlRPtMEMSj3LmsN
+	0jHhIY1SwvA8rqdub9PCr1cgYn3jC3iPTK8b9QIPNDgsqyLXaQhBFpuEn0MjktjpyCu+RgPGVJh
+	HESzi8RjHOA93UNsueJai9JAcTfaFlS5CeLIilHI+6H3ucMuwScG4snU7NA==
+X-Received: by 2002:a05:6102:3fa1:b0:7db:846f:6cb8 with SMTP id ada2fe7eead31-7dd6c3ae88amr1265097137.37.1797527263012;
+        Thu, 17 Dec 2026 09:07:43 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:46::])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355bea5bsm47861206d6.4.2026.12.17.09.07.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:07:40 -0800 (PST)
+        Thu, 17 Dec 2026 09:07:42 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 34/36] selftests/bpf: Test typed arena casts and registration
-Date: Thu, 17 Dec 2026 18:06:36 +0100
-Message-ID: <c06c0ee3942d8e6833abe05cd67680b59a529e41.1797527076.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 35/36] selftests/bpf: Test typed arena objects
+Date: Thu, 17 Dec 2026 18:06:37 +0100
+Message-ID: <327eeffb9fc0fa1599387562ed8bd1f25b4ec185.1797527076.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
 References: <cover.1797527075.git.memxor@gmail.com>
@@ -103,715 +103,1068 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=24151; h=from:subject:message-id; bh=eNZ6G6fuQexArF8scIDn8xrO5WR8mIGfLkTq+qocWPA=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTEMh1nT3ea/sTwvFZCIqQjLNreaF/33KVreWdRn7g/0y j8s7SlkYxLgYZMUUWUr+72MyPlH5O9B2GTfMHFYmkCEMXJwCMJGPxxkZzihpPv87a+F7wy957ec3KS Z3z+m6K5HLdIlX4HTnv5VOjxj+GXla6bAs85p8lv+B4+JtLE+vSrGzCDvdDPe5bbTuLUcaLwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=33384; h=from:subject:message-id; bh=QukxS6jdOpJO0tmgdW4+tGfYMtOXCVlZi+IzRx6FkPs=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTPPMnZ05D2+2GD+uWR/48uwf1rzfGgwmOw70TnY9YXNc dtKajlIWBjEuBlkxRZaS//uYjE9U/g60XcYNM4eVCWQIAxenAEykr4Lhr7TM5m/TXpZfeLwravZVZu mIFnXFLfcKeDySF8/SfXAxQ5jhr/DS5WrX9YO3vDPhO7zI6M/Cnf5/S0U0rm3mesryZKbGD3YA
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-Clang has no builtin for arena_type_cast yet. Without it,
-bpf_arena_type_cast() in bpf_experimental.h emits the instruction with a
-placeholder in imm and a typedef named after the placeholder. Programs
-that use it are in SEC("typed_arena"). typed_arena_setup() registers the
-libbpf handler of that section, which puts the BTF ID of the typedef into
-the instruction before the load, and skips the test where the kernel has
-no typed arenas. SEC("typed_arena/no_map") loads a program without the
-arena. With a clang that has the builtin, the macro in bpf_helpers.h is
-used and the handler has nothing to replace.
+The verifier tests check how a program uses a typed arena object:
+ - scalar fields are read and written at constant offsets up to the last
+   byte of the struct, not in the padding of the slot, and atomics work
+ - an access, an atomic or an exchange in an object without a page cancels
+   the program, and the report names the struct
+ - a pointer member loads as a scalar, so a walk tests each link and
+   casts it
+ - helpers that take memory and bpf_obj_drop() do not take a typed
+   arena pointer, and one load instruction cannot be used for both a
+   typed arena object and an allocated object
+ - kptrs move in and out with bpf_kptr_xchg() and the exchange
+   instruction, are
+   not accessed directly, and take only pointers of their type
+ - the allocation kfunc gets the typed arena of its type, fails at an
+   allocated chunk and past the end of the region, takes one type per
+   call, and a free takes effect only after the program
 
-The verifier tests check what a cast accepts and what it produces:
- - the lowering, a mask with the slot size and an add of the region base,
-   and no code for a cast of an object start of the same struct
- - that the slot index is in the low 32 bits of the value
- - the accepted sources: a scalar, a raw arena pointer, a pointer into an
-   object, a typed arena pointer of another struct, and one that may be
-   NULL; and two rejected ones, an object of bpf_obj_new() and the stack
- - that a cast to a type without special fields copies the value, and that
-   a pointer to a typed struct does not make a struct typed
- - that a cast needs a valid type ID and the arena, and the structs that
-   get no typed arena: one with an unsupported field, one with a
-   misaligned kptr, one with a slot larger than a PMD
+The run-time tests follow objects across program runs:
+ - lifecycle: an object is zeroed, keeps what is written into it, and after
+   its free its kptr is dropped, an access cancels the program and its
+   chunk can be allocated again
+ - a cancelled program releases what it holds, after its own access, the
+   inlined kptr exchange and a helper call
+ - an allocation that meets scratch memory fails, frees the whole chunks
+   in front of the chunk with the scratch page again, and keeps the pages
+   of that chunk in front of the scratch page; that chunk is never
+   allocated
+ - a free names a chunk by any object in it
+ - an object larger than a page gets a whole chunk, and its free drops a
+   kptr in its last page
+ - two loads of one object have separate typed arenas in one map
+ - the map's teardown drops the kptrs of objects and of scratch memory
 
-The registration test checks that a failed load leaves no typed arena in
-the map, and that the first load that succeeds keeps it for later ones.
+The frees and the teardown run in a worker after a grace period, so the
+tests poll for what they change: the memory of the map, the reference
+count of the test module's object, or an allocation at the freed chunk.
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- .../testing/selftests/bpf/bpf_experimental.h  |  43 +++
- .../selftests/bpf/prog_tests/typed_arena.c    | 186 +++++++++++
- .../selftests/bpf/prog_tests/verifier.c       |   8 +
- .../testing/selftests/bpf/progs/typed_arena.c |  52 +++
- .../bpf/progs/verifier_typed_arena.c          | 306 ++++++++++++++++++
- tools/testing/selftests/bpf/typed_arena.h     |  17 +
- 6 files changed, 612 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/typed_arena.c
- create mode 100644 tools/testing/selftests/bpf/progs/typed_arena.c
- create mode 100644 tools/testing/selftests/bpf/progs/verifier_typed_arena.c
- create mode 100644 tools/testing/selftests/bpf/typed_arena.h
+ .../selftests/bpf/prog_tests/typed_arena.c    | 294 +++++++++++
+ .../testing/selftests/bpf/progs/typed_arena.c | 212 ++++++++
+ .../bpf/progs/verifier_typed_arena.c          | 475 ++++++++++++++++++
+ 3 files changed, 981 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/bpf_experimental.h b/tools/testing/selftests/bpf/bpf_experimental.h
-index 92ed34e8233f..ffeb7d52adfe 100644
---- a/tools/testing/selftests/bpf/bpf_experimental.h
-+++ b/tools/testing/selftests/bpf/bpf_experimental.h
-@@ -9,6 +9,49 @@
- 
- #define __contains(name, node) __attribute__((btf_decl_tag("contains:" #name ":" #node)))
- 
-+/*
-+ * bpf_arena_type_cast(v, type) emits arena_type_cast, see bpf_helpers.h, until
-+ * clang has a builtin for it. Inline assembly cannot take the local type ID as
-+ * an immediate, since clang emits bpf_core_type_id_local() as a 64-bit load
-+ * with a relocation. So the instruction carries -1 - N in imm, and the
-+ * typedef __ta_type_N names the type in BTF. The unused input operand makes
-+ * clang emit the typedef. typed_arena_setup() in prog_tests/typed_arena.c
-+ * registers the handler of SEC("typed_arena"), which replaces imm with the
-+ * BTF ID of the typedef before the program is loaded. The cast uses r1 as
-+ * source and destination: the two 4-bit register fields share a byte, and
-+ * 0x11 reads the same in either byte order.
-+ */
-+#ifndef __BPF_FEATURE_ARENA_TYPE_CAST
-+#define __ta_cast(v, type, n) ({						\
-+	typedef type __ta_type_##n;						\
-+	unsigned long __v = (unsigned long)(v);					\
-+	asm volatile("r1 = %[value]; .byte 0xbf, 0x11; .short %[off]; .long %[num];"	\
-+		     "%[value] = r1;"						\
-+		     : [value] "+r"(__v)						\
-+		     : [off] "i"(BPF_ARENA_TYPE_CAST), [num] "i"(-1 - (n)),	\
-+		       "r"(bpf_core_type_id_local(__ta_type_##n))		\
-+		     : "r1");							\
-+	(type *)__v;								\
-+})
-+#define __ta_cast_expand(v, type, n) __ta_cast(v, type, n)
-+#define bpf_arena_type_cast(v, type) __ta_cast_expand(v, type, __COUNTER__)
-+#endif
-+
-+/*
-+ * Allocate zeroed pages for objects of the struct with the local BTF type ID,
-+ * at addr, or anywhere if addr is NULL. page_cnt is rounded up to whole chunks.
-+ * Return a pointer to the first object, or NULL.
-+ *
-+ * Free page_cnt pages, rounded up to whole chunks, from the chunk of ptr. Like
-+ * bpf_arena_free_pages(), it returns nothing and ignores an address outside the
-+ * typed arenas of the map. Programs running at the time of the free can still
-+ * read the objects; after that a stale pointer can refer to a new allocation
-+ * or to a slot without a page. Both kfuncs can be called under a BPF spin lock.
-+ */
-+extern void *bpf_typed_arena_alloc_pages(void *map, __u64 type_id, void *addr, __u32 page_cnt,
-+					 int node_id) __ksym;
-+extern void bpf_typed_arena_free_pages(void *map, void *ptr, __u32 page_cnt) __ksym;
-+
- /* Convenience macro to wrap over bpf_obj_new */
- #define bpf_obj_new(type) ((type *)bpf_obj_new(bpf_core_type_id_local(type)))
- 
 diff --git a/tools/testing/selftests/bpf/prog_tests/typed_arena.c b/tools/testing/selftests/bpf/prog_tests/typed_arena.c
-new file mode 100644
-index 000000000000..96d63df10764
---- /dev/null
+index 96d63df10764..32430c1dda57 100644
+--- a/tools/testing/selftests/bpf/prog_tests/typed_arena.c
 +++ b/tools/testing/selftests/bpf/prog_tests/typed_arena.c
-@@ -0,0 +1,186 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
-+#include <test_progs.h>
-+#include <bpf/btf.h>
-+#include <unistd.h>
-+
-+#include "typed_arena.h"
-+#include "typed_arena.skel.h"
-+
-+/*
-+ * bpf_arena_type_cast() in bpf_experimental.h leaves -1 - N in imm, and the
-+ * typedef __ta_type_N names the type. Look the typedef up in the BTF that the
-+ * program is loaded with and put its ID in imm.
-+ */
-+static int set_cast_type_ids(struct bpf_program *prog, int btf_fd)
+@@ -177,10 +177,304 @@ static void test_registration(void)
+ 	typed_arena__destroy(skel);
+ }
+ 
++/* Run @prog once and return what it returned. */
++static int run(struct bpf_program *prog)
 +{
-+	size_t count = bpf_program__insn_cnt(prog), i;
-+	struct bpf_btf_info info = {};
-+	__u32 info_len = sizeof(info);
-+	struct bpf_insn *insns;
-+	struct btf *btf;
-+	void *raw;
++	LIBBPF_OPTS(bpf_test_run_opts, opts);
 +	int err;
 +
-+	err = bpf_btf_get_info_by_fd(btf_fd, &info, &info_len);
-+	if (err)
-+		return err;
-+	raw = malloc(info.btf_size);
-+	if (!raw)
-+		return -ENOMEM;
-+	info.btf = (__u64)(uintptr_t)raw;
-+	err = bpf_btf_get_info_by_fd(btf_fd, &info, &info_len);
-+	btf = err ? NULL : btf__new(raw, info.btf_size);
-+	free(raw);
-+	if (!btf)
-+		return err ?: -errno;
-+
-+	insns = malloc(count * sizeof(*insns));
-+	if (!insns) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+	memcpy(insns, bpf_program__insns(prog), count * sizeof(*insns));
-+	for (i = 0; i < count; i++) {
-+		struct bpf_insn *insn = &insns[i];
-+		char name[32];
-+		int id;
-+
-+		if (insn->code != (BPF_ALU64 | BPF_MOV | BPF_X) ||
-+		    insn->off != BPF_ARENA_TYPE_CAST || insn->imm >= 0)
-+			continue;
-+		snprintf(name, sizeof(name), "__ta_type_%d", -1 - insn->imm);
-+		id = btf__find_by_name_kind(btf, name, BTF_KIND_TYPEDEF);
-+		if (!ASSERT_GT(id, 0, name)) {
-+			err = -EINVAL;
-+			goto out;
-+		}
-+		insn->imm = id;
-+	}
-+	err = bpf_program__set_insns(prog, insns, count);
-+out:
-+	free(insns);
-+	btf__free(btf);
-+	return err;
-+}
-+
-+/*
-+ * Load a program in SEC("typed_arena") as a sleepable syscall program, as
-+ * SEC("syscall") is. libbpf passes the arena map with each program of an
-+ * object that has one. Pass no maps with a program in
-+ * SEC("typed_arena/no_map"), so that it has no arena.
-+ */
-+static int prepare_typed_arena(struct bpf_program *prog, struct bpf_prog_load_opts *opts,
-+			       long cookie)
-+{
-+	opts->prog_flags |= BPF_F_SLEEPABLE;
-+	if (!strcmp(bpf_program__section_name(prog), "typed_arena/no_map"))
-+		opts->fd_array_cnt = 0;
-+	return set_cast_type_ids(prog, opts->prog_btf_fd);
-+}
-+
-+bool typed_arena_setup(void)
-+{
-+	LIBBPF_OPTS(libbpf_prog_handler_opts, opts,
-+		.prog_prepare_load_fn = prepare_typed_arena,
-+	);
-+	static int handler_id;
-+	struct bpf_program *prog;
-+	struct typed_arena *skel;
-+	int err;
-+
-+	if (sizeof(void *) != 8 || !is_jit_enabled()) {
-+		test__skip();
-+		return false;
-+	}
-+	if (!handler_id) {
-+		err = libbpf_register_prog_handler("typed_arena+", BPF_PROG_TYPE_SYSCALL, 0, &opts);
-+		if (!ASSERT_GT(err, 0, "register_prog_handler"))
-+			return false;
-+		handler_id = err;
-+	}
-+
-+	/* Kernels without typed arenas fail the load with -EOPNOTSUPP. */
-+	skel = typed_arena__open();
-+	if (!ASSERT_OK_PTR(skel, "probe_open"))
-+		return false;
-+	bpf_object__for_each_program(prog, skel->obj)
-+		bpf_program__set_autoload(prog, prog == skel->progs.probe);
-+	err = typed_arena__load(skel);
-+	typed_arena__destroy(skel);
-+	if (err == -EOPNOTSUPP) {
-+		test__skip();
-+		return false;
-+	}
-+	return ASSERT_OK(err, "probe_load");
-+}
-+
-+/* The memory that the map uses, the "memlock:" line of its fdinfo */
-+static long map_memlock(int map_fd)
-+{
-+	char path[64], line[128];
-+	long memlock = -1;
-+	FILE *f;
-+
-+	snprintf(path, sizeof(path), "/proc/self/fdinfo/%d", map_fd);
-+	f = fopen(path, "r");
-+	if (!ASSERT_OK_PTR(f, "open_fdinfo"))
++	err = bpf_prog_test_run_opts(bpf_program__fd(prog), &opts);
++	if (!ASSERT_OK(err, bpf_program__name(prog)))
 +		return -1;
-+	while (fgets(line, sizeof(line), f)) {
-+		if (sscanf(line, "memlock:\t%ld", &memlock) == 1)
-+			break;
-+	}
-+	fclose(f);
-+	ASSERT_NEQ(memlock, -1, "parse_memlock");
-+	return memlock;
++	return opts.retval;
++}
++
++/* The reference count of the test module's object */
++static long ref_cnt(struct typed_arena *skel)
++{
++	if (!ASSERT_OK(run(skel->progs.read_ref_cnt), "read_ref_cnt"))
++		return -1;
++	return skel->bss->ref_cnt;
 +}
 +
 +/*
-+ * A load that fails after its cast registered a typed arena leaves nothing
-+ * behind. The first load that succeeds keeps the typed arena in the map, and
-+ * later loads of the same BTF use it again.
++ * The free worker and the teardown of a map run after a grace period, and
++ * callbacks run asynchronously. Wait up to five seconds for @cond to hold.
 + */
-+static void test_registration(void)
-+{
-+	long base, registered = 0;
-+	struct typed_arena *skel;
-+	char log[4096] = {};
-+	int fd, err, i;
++#define poll_until(cond) ({						\
++	bool __ok;							\
++	int __i;							\
++									\
++	for (__i = 0; !(__ok = (cond)) && __i < 500; __i++)		\
++		usleep(10000);						\
++	__ok;								\
++})
 +
-+	skel = typed_arena__open();
-+	if (!ASSERT_OK_PTR(skel, "open"))
++/*
++ * An object is zeroed when it is allocated and keeps what a program writes
++ * until it is freed. The free unmaps it and drops its kptrs, and then its
++ * chunk can be allocated again.
++ */
++static void test_lifecycle(void)
++{
++	long ps = getpagesize(), base, refs;
++	struct typed_arena *skel;
++	int fd;
++
++	skel = typed_arena__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
 +		return;
-+	/* Load the programs one by one, with the same map and BTF. */
-+	err = bpf_program__set_load_strategy(skel->progs.probe, BPF_PROG_LOAD_STRATEGY_MANUAL);
-+	if (!ASSERT_OK(err, "manual") || !ASSERT_OK(bpf_object__prepare(skel->obj), "prepare"))
++	fd = bpf_map__fd(skel->maps.arena);
++	base = map_memlock(fd);
++	refs = ref_cnt(skel);
++
++	if (!ASSERT_OK(run(skel->progs.alloc_any), "alloc_any"))
 +		goto out;
++	ASSERT_EQ(map_memlock(fd), base + ps, "page_mapped");
++	skel->bss->value = 1;
++	ASSERT_OK(run(skel->progs.read_value), "read_value");
++	ASSERT_EQ(skel->bss->value, 0, "zeroed");
++	skel->bss->value = 42;
++	ASSERT_OK(run(skel->progs.write_value), "write_value");
++	skel->bss->value = 0;
++	ASSERT_OK(run(skel->progs.read_value), "read_value");
++	ASSERT_EQ(skel->bss->value, 42, "kept_between_runs");
++	ASSERT_OK(run(skel->progs.stash_ref), "stash_ref");
++	ASSERT_EQ(ref_cnt(skel), refs + 1, "ref_stashed");
++
++	/* The worker unmaps the page, then drops the kptr and frees the page. */
++	ASSERT_OK(run(skel->progs.free_at), "free_at");
++	ASSERT_TRUE(poll_until(ref_cnt(skel) == refs), "ref_dropped");
++	ASSERT_EQ(map_memlock(fd), base, "page_freed");
++	ASSERT_EQ(run(skel->progs.read_value), -ECANCELED, "freed_object_cancels");
++
++	/* Last, the worker gives the chunk back. */
++	ASSERT_TRUE(poll_until(run(skel->progs.alloc_at) == 0), "allocated_again");
++	skel->bss->value = 1;
++	ASSERT_OK(run(skel->progs.read_value), "read_value");
++	ASSERT_EQ(skel->bss->value, 0, "zeroed_again");
++out:
++	typed_arena__destroy(skel);
++}
++
++/*
++ * A program that is cancelled releases the references it holds: after its
++ * own access, after the exchange that bpf_kptr_xchg() is inlined to, and when
++ * a helper returns.
++ */
++static void test_cancel_releases_refs(void)
++{
++	struct typed_arena *skel;
++	long refs;
++
++	skel = typed_arena__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
++	refs = ref_cnt(skel);
++	/* Nothing is allocated there. */
++	skel->bss->addr = (void *)(7L * getpagesize());
++
++	ASSERT_EQ(run(skel->progs.store_holding_ref), -ECANCELED, "store_cancelled");
++	ASSERT_EQ(ref_cnt(skel), refs, "store_released");
++	ASSERT_EQ(run(skel->progs.stash_ref), -ECANCELED, "xchg_cancelled");
++	ASSERT_EQ(ref_cnt(skel), refs, "xchg_released");
++	ASSERT_EQ(run(skel->progs.helper_holding_ref), -ECANCELED, "helper_cancelled");
++	ASSERT_EQ(ref_cnt(skel), refs, "helper_released");
++	typed_arena__destroy(skel);
++}
++
++/* The sizes of struct obj and struct big_obj in progs/typed_arena.c */
++#define OBJ_SIZE 32
++#define BIG_OBJ_SIZE 65536
++
++/*
++ * Kernel code that faults in a typed arena gets scratch memory there, which
++ * stays until the typed arena goes away, so its chunk is never allocated. An
++ * allocation that meets scratch memory fails. The whole chunks that it mapped
++ * in front of the scratch chunk are freed again, and the pages of the scratch
++ * chunk in front of the scratch page stay.
++ */
++static void test_alloc_meets_scratch(void)
++{
++	long ps = getpagesize(), chunk_pages, base;
++	struct typed_arena *skel;
++	int fd;
++
++	chunk_pages = BIG_OBJ_SIZE > ps ? BIG_OBJ_SIZE / ps : 1;
++	skel = typed_arena__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
 +	fd = bpf_map__fd(skel->maps.arena);
 +	base = map_memlock(fd);
 +
-+	bpf_program__set_log_buf(skel->progs.cast_then_fail, log, sizeof(log));
-+	if (!ASSERT_ERR(bpf_program__load(skel->progs.cast_then_fail), "cast_then_fail") ||
-+	    !ASSERT_HAS_SUBSTR(log, "direct access to kptr is disallowed", "reason"))
-+		goto out;
-+	ASSERT_EQ(map_memlock(fd), base, "failed_load_left_nothing");
++	/* The last page of the second chunk */
++	skel->bss->addr = (void *)BIG_OBJ_SIZE;
++	ASSERT_EQ(run(skel->progs.big_helper_touch_tail), -ECANCELED, "helper_cancelled");
++	/* Two chunks anywhere: the first two, up to the scratch page */
++	skel->data->page_cnt = 2 * chunk_pages;
++	ASSERT_EQ(run(skel->progs.big_alloc), 1, "alloc_failed");
++	ASSERT_TRUE(poll_until(map_memlock(fd) == base + (chunk_pages - 1) * ps),
++		    "front_of_scratch_kept");
 +
-+	for (i = 0; i < 3; i++) {
-+		if (!ASSERT_OK(bpf_program__load(skel->progs.probe), "load"))
-+			goto out;
-+		if (!i) {
-+			registered = map_memlock(fd);
-+			ASSERT_GT(registered, base, "registered");
-+		}
-+		bpf_program__unload(skel->progs.probe);
-+		ASSERT_EQ(map_memlock(fd), registered, "kept_after_unload");
-+	}
++	skel->data->page_cnt = 1;
++	skel->bss->addr = NULL;
++	ASSERT_TRUE(poll_until(run(skel->progs.big_alloc_at) == 0), "first_chunk_given_back");
++	if (!ASSERT_OK(run(skel->progs.big_alloc), "alloc_anywhere"))
++		goto out;
++	ASSERT_EQ((unsigned long)skel->bss->addr % (1ULL << 32), 2 * BIG_OBJ_SIZE,
++		  "scratch_chunk_skipped");
 +out:
 +	typed_arena__destroy(skel);
 +}
 +
-+void serial_test_typed_arena(void)
++/*
++ * A free names a chunk by any object in it and frees whole chunks: one page
++ * from the second object of a two-chunk allocation frees the first chunk.
++ */
++static void test_free_from_second_object(void)
 +{
-+	if (!typed_arena_setup())
++	struct typed_arena *skel;
++	long ps = getpagesize();
++	void *obj;
++
++	skel = typed_arena__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
 +		return;
-+	if (test__start_subtest("registration"))
-+		test_registration();
++	skel->data->page_cnt = 2;
++	if (!ASSERT_OK(run(skel->progs.alloc_any), "alloc_any"))
++		goto out;
++	obj = skel->bss->addr;
++
++	skel->data->page_cnt = 1;
++	skel->bss->addr = obj + OBJ_SIZE;
++	ASSERT_OK(run(skel->progs.free_at), "free_at");
++	skel->bss->addr = obj;
++	ASSERT_TRUE(poll_until(run(skel->progs.alloc_at) == 0), "first_chunk_freed");
++	skel->bss->addr = obj + ps;
++	ASSERT_EQ(run(skel->progs.alloc_at), 1, "second_chunk_allocated");
++out:
++	typed_arena__destroy(skel);
 +}
-diff --git a/tools/testing/selftests/bpf/prog_tests/verifier.c b/tools/testing/selftests/bpf/prog_tests/verifier.c
-index 2a96a3fb6e62..a31670fb3b4e 100644
---- a/tools/testing/selftests/bpf/prog_tests/verifier.c
-+++ b/tools/testing/selftests/bpf/prog_tests/verifier.c
-@@ -152,6 +152,8 @@
- #include "verifier_tailcall.skel.h"
- #include "verifier_tailcall_jit.skel.h"
- #include "verifier_trip_count.skel.h"
-+#include "typed_arena.h"
-+#include "verifier_typed_arena.skel.h"
- #include "verifier_typedef.skel.h"
- #include "verifier_uninit.skel.h"
- #include "verifier_unpriv.skel.h"
-@@ -413,6 +415,12 @@ void test_verifier_subreg(void)               { RUN(verifier_subreg); }
- void test_verifier_tailcall(void)             { RUN(verifier_tailcall); }
- void test_verifier_tailcall_jit(void)         { RUN(verifier_tailcall_jit); }
- void test_verifier_trip_count(void)           { RUN(verifier_trip_count); }
-+void serial_test_verifier_typed_arena(void)
-+{
-+	if (typed_arena_setup())
-+		RUN(verifier_typed_arena);
-+}
-+
- void test_verifier_typedef(void)              { RUN(verifier_typedef); }
- void test_verifier_uninit(void)               { RUN(verifier_uninit); }
- void test_verifier_unpriv(void)               { RUN(verifier_unpriv); }
-diff --git a/tools/testing/selftests/bpf/progs/typed_arena.c b/tools/testing/selftests/bpf/progs/typed_arena.c
-new file mode 100644
-index 000000000000..57ae9cf71df7
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/typed_arena.c
-@@ -0,0 +1,52 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+#include "bpf_experimental.h"
-+#include "bpf_arena_common.h"
-+#include "../test_kmods/bpf_testmod_kfunc.h"
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARENA);
-+	__uint(map_flags, BPF_F_MMAPABLE);
-+	__uint(max_entries, 8);
-+#ifdef __TARGET_ARCH_arm64
-+	__ulong(map_extra, 0x1ull << 32);
-+#else
-+	__ulong(map_extra, 0x1ull << 44);
-+#endif
-+} arena SEC(".maps");
-+
-+/* 32 bytes, in 32-byte slots. The timer is there for a helper to touch. */
-+struct obj {
-+	struct prog_test_ref_kfunc __kptr *ref;
-+	__u64 value;
-+	struct bpf_timer timer;
-+};
 +
 +/*
-+ * The address of an object, set by user space between runs. The programs
-+ * cast it, so any value names an object.
++ * An object larger than a page has a chunk of several pages. An allocation of
++ * one page gets the whole chunk, a free of one page frees it, and a kptr in
++ * its last page is dropped then.
 + */
-+void *addr;
-+
-+/* The cast registers a typed arena, so this loads only where the kernel has them. */
-+SEC("typed_arena")
-+int probe(void *ctx)
++static void test_multi_page_object(void)
 +{
-+	struct obj *o = bpf_arena_type_cast(addr, struct obj);
++	long ps = getpagesize(), chunk_pages, base, refs;
++	struct typed_arena *skel;
++	int fd;
 +
-+	barrier_var(o);
++	chunk_pages = BIG_OBJ_SIZE > ps ? BIG_OBJ_SIZE / ps : 1;
++	skel = typed_arena__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
++	fd = bpf_map__fd(skel->maps.arena);
++	base = map_memlock(fd);
++	refs = ref_cnt(skel);
++
++	if (!ASSERT_OK(run(skel->progs.big_alloc), "big_alloc"))
++		goto out;
++	ASSERT_EQ(map_memlock(fd), base + chunk_pages * ps, "whole_chunk");
++	ASSERT_OK(run(skel->progs.big_write_ends), "big_write_ends");
++	ASSERT_OK(run(skel->progs.big_stash_tail), "big_stash_tail");
++	ASSERT_EQ(ref_cnt(skel), refs + 1, "ref_stashed");
++
++	ASSERT_OK(run(skel->progs.big_free), "big_free");
++	ASSERT_TRUE(poll_until(ref_cnt(skel) == refs), "ref_dropped");
++	ASSERT_EQ(map_memlock(fd), base, "chunk_freed");
++out:
++	typed_arena__destroy(skel);
++}
++
++/*
++ * A typed arena belongs to the BTF of the program that registered it. Two
++ * loads of one object that share an arena map have two BTFs, so an address
++ * names an object of a different typed arena in each.
++ */
++static void test_typed_arena_per_btf(void)
++{
++	struct typed_arena *skel1, *skel2 = NULL;
++
++	skel1 = typed_arena__open_and_load();
++	if (!ASSERT_OK_PTR(skel1, "open_and_load1"))
++		return;
++	skel2 = typed_arena__open();
++	if (!ASSERT_OK_PTR(skel2, "open2"))
++		goto out;
++	if (!ASSERT_OK(bpf_map__reuse_fd(skel2->maps.arena, bpf_map__fd(skel1->maps.arena)),
++		       "reuse_fd") ||
++	    !ASSERT_OK(typed_arena__load(skel2), "load2"))
++		goto out;
++
++	if (!ASSERT_OK(run(skel1->progs.alloc_any), "alloc_any"))
++		goto out;
++	skel1->bss->value = 7;
++	ASSERT_OK(run(skel1->progs.write_value), "write_value");
++	skel2->bss->addr = skel1->bss->addr;
++	ASSERT_EQ(run(skel2->progs.read_value), -ECANCELED, "not_allocated_in_second");
++	ASSERT_OK(run(skel1->progs.read_value), "read_value");
++	ASSERT_EQ(skel1->bss->value, 7, "allocated_in_first");
++out:
++	typed_arena__destroy(skel2);
++	typed_arena__destroy(skel1);
++}
++
++/*
++ * When the map goes away, the kptrs in allocated objects and in scratch memory
++ * are dropped. Every unallocated page in this typed arena maps the same scratch
++ * page, so a kptr stored through a second such page replaces the first.
++ */
++static void test_teardown_drops_kptrs(void)
++{
++	long ps = getpagesize(), refs;
++	struct typed_arena *skel;
++
++	skel = typed_arena__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
++	refs = ref_cnt(skel);
++	if (!ASSERT_OK(run(skel->progs.alloc_any), "alloc_any"))
++		goto out;
++	ASSERT_OK(run(skel->progs.stash_ref), "stash_in_object");
++
++	skel->bss->addr = (void *)(3 * ps);
++	ASSERT_EQ(run(skel->progs.helper_touch), -ECANCELED, "scratch_mapped");
++	ASSERT_OK(run(skel->progs.stash_ref), "stash_in_scratch");
++	skel->bss->addr = (void *)(4 * ps);
++	ASSERT_EQ(run(skel->progs.helper_touch), -ECANCELED, "scratch_mapped_again");
++	ASSERT_OK(run(skel->progs.stash_ref), "stash_in_scratch_again");
++	ASSERT_EQ(ref_cnt(skel), refs + 2, "one_ref_in_scratch");
++	typed_arena__destroy(skel);
++
++	skel = typed_arena__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
++	ASSERT_TRUE(poll_until(ref_cnt(skel) == refs), "refs_dropped");
++out:
++	typed_arena__destroy(skel);
++}
++
+ void serial_test_typed_arena(void)
+ {
+ 	if (!typed_arena_setup())
+ 		return;
+ 	if (test__start_subtest("registration"))
+ 		test_registration();
++	if (test__start_subtest("lifecycle"))
++		test_lifecycle();
++	if (test__start_subtest("cancel_releases_refs"))
++		test_cancel_releases_refs();
++	if (test__start_subtest("alloc_meets_scratch"))
++		test_alloc_meets_scratch();
++	if (test__start_subtest("free_from_second_object"))
++		test_free_from_second_object();
++	if (test__start_subtest("multi_page_object"))
++		test_multi_page_object();
++	if (test__start_subtest("typed_arena_per_btf"))
++		test_typed_arena_per_btf();
++	if (test__start_subtest("teardown_drops_kptrs"))
++		test_teardown_drops_kptrs();
+ }
+diff --git a/tools/testing/selftests/bpf/progs/typed_arena.c b/tools/testing/selftests/bpf/progs/typed_arena.c
+index 57ae9cf71df7..10e256b5e6e1 100644
+--- a/tools/testing/selftests/bpf/progs/typed_arena.c
++++ b/tools/testing/selftests/bpf/progs/typed_arena.c
+@@ -49,4 +49,216 @@ int cast_then_fail(void *ctx)
+ 	return o->ref != NULL;
+ }
+ 
++#define CLOCK_MONOTONIC 1
++#define TYPE_ID(T) bpf_core_type_id_local(T)
++
++/* The number of pages to allocate or free */
++__u32 page_cnt = 1;
++/* What read_value() read, and what write_value() writes */
++__u64 value;
++/* See read_ref_cnt() */
++__u64 ref_cnt;
++
++SEC("typed_arena")
++int alloc_any(void *ctx)
++{
++	struct obj *o;
++
++	o = bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct obj), NULL, page_cnt, NUMA_NO_NODE);
++	if (!o)
++		return 1;
++	addr = o;
 +	return 0;
 +}
 +
-+/* The cast registers a typed arena, then the load fails. */
-+SEC("!typed_arena")
-+int cast_then_fail(void *ctx)
++/* Allocate the chunk of addr. Return 0 if that worked, 1 if not. */
++SEC("typed_arena")
++int alloc_at(void *ctx)
 +{
 +	struct obj *o = bpf_arena_type_cast(addr, struct obj);
 +
-+	return o->ref != NULL;
++	return !bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct obj), o, page_cnt, NUMA_NO_NODE);
 +}
 +
-+char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/verifier_typed_arena.c b/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
-new file mode 100644
-index 000000000000..4244fbbba510
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
-@@ -0,0 +1,306 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
-+
-+#include <vmlinux.h>
-+#include <errno.h>
-+#include <bpf/bpf_helpers.h>
-+#include "bpf_misc.h"
-+#include "bpf_experimental.h"
-+#include "bpf_arena_common.h"
-+
-+/*
-+ * Programs in SEC("typed_arena") are syscall programs, loaded with the handler
-+ * of typed_arena_setup() in prog_tests/typed_arena.c. A program in
-+ * SEC("typed_arena/no_map") is loaded without the arena.
-+ */
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARENA);
-+	__uint(map_flags, BPF_F_MMAPABLE);
-+	__uint(max_entries, 1);
-+#ifdef __TARGET_ARCH_arm64
-+	__ulong(map_extra, 1ull << 32);
-+#else
-+	__ulong(map_extra, 1ull << 44);
-+#endif
-+} arena SEC(".maps");
-+
-+/* 16 bytes, in 16-byte slots */
-+struct typed_obj {
-+	struct task_struct __kptr *task;
-+	__u64 value;
-+};
-+
-+/* 24 bytes, in 32-byte slots */
-+struct other_obj {
-+	struct task_struct __kptr *task;
-+	__u64 a;
-+	__u64 b;
-+};
-+
-+/* No special fields, so no typed arena */
-+struct plain_obj {
-+	__u64 value;
-+};
-+
-+/* Unknown to the verifier. The tests that run leave it 0. */
-+void *addr;
-+
-+#define TYPE_ID(T) bpf_core_type_id_local(T)
-+
-+/* The first object of a newly allocated chunk of T, or NULL */
-+#define alloc_obj(T) \
-+	((T *)bpf_typed_arena_alloc_pages(&arena, TYPE_ID(T), NULL, 1, NUMA_NO_NODE))
++SEC("typed_arena")
++int free_at(void *ctx)
++{
++	bpf_typed_arena_free_pages(&arena, bpf_arena_type_cast(addr, struct obj), page_cnt);
++	return 0;
++}
 +
 +SEC("typed_arena")
-+__description("a cast keeps the slot index of a 32-byte slot and adds the base of the region")
-+__success __log_level(2)
-+__msg("R{{[0-9]}}=typed_arena_ptr_other_obj(")
-+__xlated("w1 &= -32")
-+__xlated("r13 = 0x{{[0-9a-f]+}}")
-+__xlated("r1 += r13")
-+int cast_lowers_to_mask_and_base(void *ctx)
++int read_value(void *ctx)
++{
++	struct obj *o = bpf_arena_type_cast(addr, struct obj);
++
++	value = o->value;
++	return 0;
++}
++
++SEC("typed_arena")
++int write_value(void *ctx)
++{
++	struct obj *o = bpf_arena_type_cast(addr, struct obj);
++
++	o->value = value;
++	return 0;
++}
++
++/* Put a new reference to the test module's object in the kptr of the object at addr. */
++SEC("typed_arena")
++int stash_ref(void *ctx)
++{
++	struct prog_test_ref_kfunc *p;
++	unsigned long sp = 0;
++	struct obj *o;
++
++	p = bpf_kfunc_call_test_acquire(&sp);
++	if (!p)
++		return 1;
++	o = bpf_arena_type_cast(addr, struct obj);
++	p = bpf_kptr_xchg(&o->ref, p);
++	if (p)
++		bpf_kfunc_call_test_release(p);
++	return 0;
++}
++
++/* The reference count of the test module's object, less the reference taken here */
++SEC("typed_arena")
++int read_ref_cnt(void *ctx)
++{
++	struct prog_test_ref_kfunc *p;
++	unsigned long sp = 0;
++
++	p = bpf_kfunc_call_test_acquire(&sp);
++	if (!p)
++		return 1;
++	ref_cnt = p->cnt.refs.counter - 1;
++	bpf_kfunc_call_test_release(p);
++	return 0;
++}
++
++/* A helper touches the object at addr. */
++SEC("typed_arena")
++int helper_touch(void *ctx)
++{
++	struct obj *o = bpf_arena_type_cast(addr, struct obj);
++
++	return bpf_timer_init(&o->timer, &arena, CLOCK_MONOTONIC);
++}
++
++SEC("typed_arena")
++int store_holding_ref(void *ctx)
++{
++	struct prog_test_ref_kfunc *p;
++	unsigned long sp = 0;
++	struct obj *o;
++
++	p = bpf_kfunc_call_test_acquire(&sp);
++	if (!p)
++		return 1;
++	o = bpf_arena_type_cast(addr, struct obj);
++	o->value = value;
++	bpf_kfunc_call_test_release(p);
++	return 0;
++}
++
++SEC("typed_arena")
++int helper_holding_ref(void *ctx)
++{
++	struct prog_test_ref_kfunc *p;
++	unsigned long sp = 0;
++	struct obj *o;
++
++	p = bpf_kfunc_call_test_acquire(&sp);
++	if (!p)
++		return 1;
++	o = bpf_arena_type_cast(addr, struct obj);
++	bpf_timer_init(&o->timer, &arena, CLOCK_MONOTONIC);
++	bpf_kfunc_call_test_release(p);
++	return 0;
++}
++
++/* 64 KiB, a chunk of several pages, with a timer and a kptr in its last page */
++struct big_obj {
++	struct prog_test_ref_kfunc __kptr *ref;
++	__u64 value;
++	char pad[65536 - 24 - sizeof(struct bpf_timer)];
++	struct bpf_timer timer;
++	struct prog_test_ref_kfunc __kptr *tail;
++};
++
++struct bpf_spin_lock alloc_lock __hidden SEC(".data.alloc_lock");
++
++/* Allocate page_cnt pages anywhere, under a BPF spin lock, where the kfunc must not sleep. */
++SEC("typed_arena")
++int big_alloc(void *ctx)
++{
++	struct big_obj *o;
++
++	bpf_spin_lock(&alloc_lock);
++	o = bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct big_obj), NULL, page_cnt,
++					NUMA_NO_NODE);
++	bpf_spin_unlock(&alloc_lock);
++	if (!o)
++		return 1;
++	addr = o;
++	return 0;
++}
++
++/* Allocate the chunk of addr. Return 0 if that worked, 1 if not. */
++SEC("typed_arena")
++int big_alloc_at(void *ctx)
++{
++	struct big_obj *o = bpf_arena_type_cast(addr, struct big_obj);
++
++	return !bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct big_obj), o, page_cnt,
++					    NUMA_NO_NODE);
++}
++
++SEC("typed_arena")
++int big_free(void *ctx)
++{
++	bpf_typed_arena_free_pages(&arena, bpf_arena_type_cast(addr, struct big_obj), page_cnt);
++	return 0;
++}
++
++/* Write the first and the last scalar byte of the object at addr and read them back. */
++SEC("typed_arena")
++int big_write_ends(void *ctx)
++{
++	struct big_obj *o = bpf_arena_type_cast(addr, struct big_obj);
++
++	o->value = 1;
++	o->pad[sizeof(o->pad) - 1] = 2;
++	barrier_var(o);
++	return o->value != 1 || o->pad[sizeof(o->pad) - 1] != 2;
++}
++
++SEC("typed_arena")
++int big_stash_tail(void *ctx)
++{
++	struct prog_test_ref_kfunc *p;
++	unsigned long sp = 0;
++	struct big_obj *o;
++
++	p = bpf_kfunc_call_test_acquire(&sp);
++	if (!p)
++		return 1;
++	o = bpf_arena_type_cast(addr, struct big_obj);
++	p = bpf_kptr_xchg(&o->tail, p);
++	if (p)
++		bpf_kfunc_call_test_release(p);
++	return 0;
++}
++
++/* A helper touches the last page of the object at addr. */
++SEC("typed_arena")
++int big_helper_touch_tail(void *ctx)
++{
++	struct big_obj *o = bpf_arena_type_cast(addr, struct big_obj);
++
++	return bpf_timer_init(&o->timer, &arena, CLOCK_MONOTONIC);
++}
++
+ char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/bpf/progs/verifier_typed_arena.c b/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
+index 4244fbbba510..045a1fd0a71e 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
++++ b/tools/testing/selftests/bpf/progs/verifier_typed_arena.c
+@@ -303,4 +303,479 @@ int cast_rejects_oversized(void *ctx)
+ 	return obj->pad[0];
+ }
+ 
++SEC("typed_arena")
++__description("a program reads and writes the scalar fields of an object, up to its last byte")
++__success __retval(0)
++int access_scalar_field(void *ctx)
++{
++	struct typed_obj *obj = alloc_obj(struct typed_obj);
++	volatile __u8 *last;
++
++	if (!obj)
++		return 1;
++	obj->value = 7;
++	barrier();
++	if (obj->value != 7)
++		return 2;
++	last = (void *)obj + sizeof(*obj) - 1;
++	*last = 9;
++	return *last != 9;
++}
++
++SEC("typed_arena")
++__description("atomic operations work on a scalar field")
++__success __retval(7)
++int access_atomic(void *ctx)
++{
++	struct typed_obj *obj = alloc_obj(struct typed_obj);
++
++	if (!obj)
++		return 1;
++	obj->value = 1;
++	__sync_fetch_and_add(&obj->value, 2);
++	if (__sync_fetch_and_or(&obj->value, 4) != 3)
++		return 2;
++	return obj->value;
++}
++
++SEC("typed_arena")
++__description("an access to an object without a page cancels the program")
++__success __retval(-ECANCELED)
++__stderr("ERROR: Arena WRITE access to struct typed_obj at unmapped offset 0x{{[0-9a-f]+}}. The program is unwound")
++int access_without_page(void *ctx)
++{
++	struct typed_obj *obj = bpf_arena_type_cast(addr, struct typed_obj);
++
++	obj->value = 7;
++	return 0;
++}
++
++SEC("typed_arena")
++__description("an atomic operation on an object without a page cancels the program")
++__success __retval(-ECANCELED)
++int access_atomic_without_page(void *ctx)
++{
++	struct typed_obj *obj = bpf_arena_type_cast(addr, struct typed_obj);
++
++	return __sync_fetch_and_or(&obj->value, 4);
++}
++
++SEC("typed_arena")
++__description("the slot padding after the struct is not part of the object")
++__failure __msg("access beyond struct other_obj at off 24 size 1")
++int access_past_struct(void *ctx)
 +{
 +	struct other_obj *obj = bpf_arena_type_cast(addr, struct other_obj);
 +
-+	return obj->b;
-+}
-+
-+/*
-+ * The second cast gets the start of an object of the same struct, so it is
-+ * removed. The builtin casts in place and leaves nothing; with the asm of
-+ * bpf_experimental.h the move into r1 is followed by the move out of r1.
-+ */
-+SEC("typed_arena")
-+__description("a cast of a pointer to the start of an object of the same struct emits nothing")
-+__success
-+__xlated("w1 &= -16")
-+__xlated("r13 = 0x{{[0-9a-f]+}}")
-+__xlated("r1 += r13")
-+#ifdef __BPF_FEATURE_ARENA_TYPE_CAST
-+__xlated("r0 = *(u64 *)(r1 +8)")
-+#else
-+__xlated("...")
-+__xlated("r1 = r{{[0-9]}}")
-+__xlated("r{{[0-9]}} = r1")
-+#endif
-+int cast_again_emits_nothing(void *ctx)
-+{
-+	struct typed_obj *obj;
-+
-+	obj = bpf_arena_type_cast(addr, struct typed_obj);
-+	obj = bpf_arena_type_cast(obj, struct typed_obj);
-+	return obj->value;
++	return *((__u8 *)obj + sizeof(*obj));
 +}
 +
 +SEC("typed_arena")
-+__description("a cast keeps bit 31 and ignores the high 32 bits")
-+__success __retval(0)
-+int cast_uses_low_32_bits(void *ctx)
-+{
-+	struct typed_obj *first, *upper, *same;
-+
-+	first = bpf_arena_type_cast(0, struct typed_obj);
-+	upper = bpf_arena_type_cast(0x80000000ULL, struct typed_obj);
-+	same = bpf_arena_type_cast(0xffffffff80000000ULL, struct typed_obj);
-+	return upper == first || upper != same;
-+}
-+
-+SEC("typed_arena")
-+__description("a raw arena pointer casts to the object that its low 32 bits select")
-+__success __retval(0)
-+int cast_arena_pointer(void *ctx)
-+{
-+	struct typed_obj *from_ptr, *from_scalar;
-+	void __arena *page;
-+
-+	page = bpf_arena_alloc_pages(&arena, NULL, 1, NUMA_NO_NODE, 0);
-+	if (!page)
-+		return 1;
-+	from_ptr = bpf_arena_type_cast((void *)page, struct typed_obj);
-+	from_scalar = bpf_arena_type_cast((__u32)(unsigned long)page, struct typed_obj);
-+	return from_ptr != from_scalar;
-+}
-+
-+SEC("typed_arena")
-+__description("a pointer into an object casts back to the start of the object")
-+__success __retval(0)
-+int cast_interior_pointer(void *ctx)
-+{
-+	struct typed_obj *obj, *again;
-+	void *p;
-+
-+	obj = bpf_arena_type_cast(addr, struct typed_obj);
-+	p = (void *)obj + 8;
-+	barrier_var(p);
-+	again = bpf_arena_type_cast(p, struct typed_obj);
-+	return obj != again;
-+}
-+
-+SEC("typed_arena")
-+__description("a typed arena pointer casts to an object of another struct")
-+__success
-+int cast_to_other_struct(void *ctx)
++__description("an access to an object needs a constant offset")
++__failure __msg("variable offset access to struct typed_obj in a typed arena")
++int access_variable_offset(void *ctx)
 +{
 +	struct typed_obj *obj = bpf_arena_type_cast(addr, struct typed_obj);
-+	struct other_obj *other = bpf_arena_type_cast(obj, struct other_obj);
++	void *p;
 +
-+	/* Past the end of struct typed_obj */
-+	return other->b;
++	p = (void *)obj + (bpf_get_prandom_u32() & 8);
++	return *(__u64 *)p;
 +}
 +
-+/* NULL is not special: test a pointer before the cast if it can be NULL. */
++/* 24 bytes, in 32-byte slots, with a link to another node */
++struct node_obj {
++	struct task_struct __kptr *task;
++	struct node_obj *next;
++	__u64 value;
++};
++
 +SEC("typed_arena")
-+__description("a cast of a pointer that may be NULL gives a pointer that is not NULL")
++__description("a pointer member of an object loads as a scalar")
++__failure __msg("invalid mem access 'scalar'")
++int ptr_member_loads_scalar(void *ctx)
++{
++	struct node_obj *node = bpf_arena_type_cast(addr, struct node_obj);
++
++	return node->next->value;
++}
++
++SEC("typed_arena")
++__description("objects linked by pointer members are walked by testing each link and casting it")
++__success __retval(3)
++int ptr_member_walk(void *ctx)
++{
++	struct node_obj *first, *second, *node, *next;
++	__u64 sum = 0;
++	int i;
++
++	first = alloc_obj(struct node_obj);
++	second = alloc_obj(struct node_obj);
++	if (!first || !second)
++		return -1;
++	first->value = 1;
++	first->next = second;
++	second->value = 2;
++	second->next = NULL;
++
++	node = first;
++	for (i = 0; i < 3; i++) {
++		sum += node->value;
++		next = node->next;
++		if (!next)
++			break;
++		node = bpf_arena_type_cast(next, struct node_obj);
++	}
++	return sum;
++}
++
++/* 32-byte slot with a link that has no struct type */
++struct void_link_obj {
++	struct task_struct __kptr *task;
++	void *link;
++	__u64 value;
++};
++
++SEC("typed_arena")
++__description("a void pointer member loads as a scalar, which casts to an object")
 +__success __retval(0)
-+int cast_maybe_null(void *ctx)
++int void_member_cast(void *ctx)
 +{
-+	struct typed_obj *obj;
++	struct void_link_obj *obj, *next;
 +
-+	obj = alloc_obj(struct typed_obj);
-+	obj = bpf_arena_type_cast(obj, struct typed_obj);
-+	obj->value = 0;
-+	return obj->value;
-+}
-+
-+SEC("typed_arena")
-+__description("a cast does not take an object allocated by bpf_obj_new()")
-+__failure __msg("arena_type_cast takes a scalar or a pointer into arena, R{{[0-9]}} is ptr_")
-+int cast_rejects_allocated_object(void *ctx)
-+{
-+	struct typed_obj *obj;
-+
-+	obj = bpf_obj_new(struct typed_obj);
++	obj = bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct void_link_obj), NULL, 1,
++					  NUMA_NO_NODE);
 +	if (!obj)
 +		return 1;
-+	obj = bpf_arena_type_cast(obj, struct typed_obj);
++	obj->value = 3;
++	obj->link = obj;
++	barrier();
++	next = bpf_arena_type_cast(obj->link, struct void_link_obj);
++	return next->value - 3;
++}
++
++SEC("typed_arena")
++__description("a helper does not take a typed arena pointer as memory")
++__failure __msg("R1 type=typed_arena_ptr_ expected=")
++int helper_rejects_typed_pointer(void *ctx)
++{
++	struct typed_obj *obj = bpf_arena_type_cast(addr, struct typed_obj);
++	__u64 src = 0;
++
++	bpf_probe_read_kernel(&obj->value, sizeof(obj->value), &src);
++	return 0;
++}
++
++SEC("typed_arena")
++__description("bpf_obj_drop() does not take a typed arena object")
++__failure __msg("R1 type=typed_arena_ptr_ expected=ptr_, percpu_ptr_")
++int obj_drop_rejects_typed_pointer(void *ctx)
++{
++	struct typed_obj *obj = bpf_arena_type_cast(addr, struct typed_obj);
++
 +	bpf_obj_drop(obj);
 +	return 0;
 +}
 +
++/*
++ * A load from a typed arena object becomes an access to arena, which can fault,
++ * and a load from an allocated object does not. One insn cannot be both.
++ */
 +SEC("typed_arena")
-+__description("a cast does not take a stack pointer, even to a struct without special fields")
-+__failure __msg("arena_type_cast takes a scalar or a pointer into arena, R{{[0-9]}} is fp")
-+int cast_rejects_stack(void *ctx)
++__description("one load cannot serve a typed arena object and an allocated object")
++__failure __msg("same insn cannot be used with different pointers")
++int load_typed_or_allocated(void *ctx)
 +{
-+	struct plain_obj local = {};
-+	struct plain_obj *obj = &local;
++	struct node_obj *node, *allocated;
 +
-+	obj = bpf_arena_type_cast(obj, struct plain_obj);
-+	return obj->value;
-+}
-+
-+SEC("typed_arena")
-+__description("a cast to a type without special fields copies a raw arena pointer")
-+__success __retval(0) __log_level(2)
-+__not_msg("typed arena for struct")
-+int cast_plain_copies_arena_pointer(void *ctx)
-+{
-+	struct plain_obj __arena *page;
-+	struct plain_obj *obj;
-+	__u64 *word;
-+
-+	page = bpf_arena_alloc_pages(&arena, NULL, 1, NUMA_NO_NODE, 0);
-+	if (!page)
++	allocated = bpf_obj_new(struct node_obj);
++	if (!allocated)
 +		return 1;
-+	page->value = 7;
-+	obj = bpf_arena_type_cast((void *)page, struct plain_obj);
-+	word = bpf_arena_type_cast((void *)page, __u64);
-+	return obj->value != 7 || *word != 7;
++	node = bpf_arena_type_cast(addr, struct node_obj);
++	asm volatile("call %[bpf_get_prandom_u32];"
++		     "if r0 == 0 goto 1f;"
++		     "r1 = %[node];"
++		     "goto 2f;"
++		     "1: r1 = %[allocated];"
++		     "2: r2 = *(u64 *)(r1 + 16);"
++		     :: [node] "r"(node), [allocated] "r"(allocated), __imm(bpf_get_prandom_u32)
++		     : "r0", "r1", "r2", "r3", "r4", "r5", "memory");
++	bpf_obj_drop(allocated);
++	return 0;
 +}
 +
-+/* A pointer to a struct with special fields is not a special field. */
-+struct head_obj {
-+	struct typed_obj *first;
++struct local_node {
++	__u64 value;
 +};
 +
-+SEC("typed_arena")
-+__description("a cast of a scalar to a struct that only points to typed objects leaves a scalar")
-+__failure __msg("invalid mem access 'scalar'")
-+int cast_plain_leaves_scalar(void *ctx)
-+{
-+	struct head_obj *head = bpf_arena_type_cast(addr, struct head_obj);
-+
-+	return head->first != NULL;
-+}
-+
-+SEC("typed_arena/no_map")
-+__description("a cast to a struct with special fields needs the program's arena")
-+__failure __msg("struct typed_obj has special fields but the program has no arena")
-+int cast_needs_arena(void *ctx)
-+{
-+	struct typed_obj *obj = bpf_arena_type_cast(addr, struct typed_obj);
-+
-+	return obj->value;
-+}
-+
-+SEC("typed_arena")
-+__description("a cast needs a positive type ID")
-+__failure __msg("arena_type_cast requires a positive type ID")
-+int cast_zero_type_id(void *ctx)
-+{
-+	asm volatile("r1 = 0; .byte 0xbf, 0x11; .short %[off]; .long 0;"
-+		     :: [off] "i"(BPF_ARENA_TYPE_CAST)
-+		     : "r1");
-+	return 0;
-+}
-+
-+SEC("typed_arena")
-+__description("a cast needs a type ID of the program's BTF")
-+__failure __msg("type ID 2147483647 is not in the program's BTF")
-+int cast_unknown_type_id(void *ctx)
-+{
-+	asm volatile("r1 = 0; .byte 0xbf, 0x11; .short %[off]; .long 0x7fffffff;"
-+		     :: [off] "i"(BPF_ARENA_TYPE_CAST)
-+		     : "r1");
-+	return 0;
-+}
-+
-+struct locked_obj {
-+	struct bpf_spin_lock lock;
++struct kptr_obj {
++	struct task_struct __kptr *task;
++	struct local_node __kptr *node;
 +	__u64 value;
 +};
 +
 +SEC("typed_arena")
-+__description("a struct with a special field that typed arenas do not support has no typed arena")
-+__failure __msg("bpf_spin_lock in struct locked_obj is not supported in a typed arena")
-+int cast_rejects_spin_lock(void *ctx)
++__description("a task moves into a kptr with bpf_kptr_xchg() and out with the atomic exchange")
++__success __retval(0)
++int kptr_xchg(void *ctx)
 +{
-+	struct locked_obj *obj = bpf_arena_type_cast(addr, struct locked_obj);
++	struct task_struct *task;
++	struct kptr_obj *obj;
 +
-+	return obj->value;
-+}
-+
-+struct misaligned_obj {
-+	__u8 pad;
-+	struct typed_obj inner;
-+} __attribute__((packed));
-+
-+SEC("typed_arena")
-+__description("a kptr of an embedded struct must be aligned in the outer struct")
-+__failure __msg("struct misaligned_obj has a misaligned special field at offset 1")
-+int cast_misaligned_kptr(void *ctx)
-+{
-+	struct misaligned_obj *obj = bpf_arena_type_cast(addr, struct misaligned_obj);
-+
-+	barrier_var(obj);
++	obj = alloc_obj(struct kptr_obj);
++	if (!obj)
++		return 1;
++	task = bpf_task_acquire(bpf_get_current_task_btf());
++	if (!task)
++		return 2;
++	/* The object is new, so the field held NULL. */
++	task = bpf_kptr_xchg(&obj->task, task);
++	if (task) {
++		bpf_task_release(task);
++		return 3;
++	}
++	task = __sync_lock_test_and_set(&obj->task, NULL);
++	if (!task)
++		return 4;
++	bpf_task_release(task);
 +	return 0;
 +}
 +
-+/* 8 bytes more than the largest struct of a typed arena */
-+struct oversized_obj {
-+	struct task_struct __kptr *task;
-+	char pad[2 * 1024 * 1024];
-+};
-+
++/* bpf_kptr_xchg() is inlined to the atomic exchange, an access like any other. */
 +SEC("typed_arena")
-+__description("a struct larger than 2 MiB has no typed arena")
-+__failure __msg("struct oversized_obj is too large for a typed arena, the limit is 2097152 bytes")
-+int cast_rejects_oversized(void *ctx)
++__description("an exchange in an object without a page cancels the program before it is made")
++__success __retval(-ECANCELED)
++__stderr("ERROR: Arena WRITE access to struct kptr_obj at unmapped offset 0x{{[0-9a-f]+}}. The program is unwound")
++int kptr_xchg_without_page(void *ctx)
 +{
-+	struct oversized_obj *obj = bpf_arena_type_cast(addr, struct oversized_obj);
++	struct kptr_obj *obj = bpf_arena_type_cast(addr, struct kptr_obj);
++	struct task_struct *task;
 +
-+	return obj->pad[0];
++	task = bpf_task_acquire(bpf_get_current_task_btf());
++	if (!task)
++		return 2;
++	task = bpf_kptr_xchg(&obj->task, task);
++	if (task)
++		bpf_task_release(task);
++	return 0;
 +}
 +
-+char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/typed_arena.h b/tools/testing/selftests/bpf/typed_arena.h
-new file mode 100644
-index 000000000000..1014391f9091
---- /dev/null
-+++ b/tools/testing/selftests/bpf/typed_arena.h
-@@ -0,0 +1,17 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef __SELFTESTS_TYPED_ARENA_H
-+#define __SELFTESTS_TYPED_ARENA_H
++/*
++ * Whether the program still holds the task in keep depends on own, so the landing pad of the
++ * exchange would need a hidden slot for it. The exchange can fault before it takes task, which a
++ * hidden slot cleared in front of the call would lose. So the function gets no hidden slots for
++ * references.
++ */
++SEC("typed_arena")
++__description("an exchange that can fault leaves its function without hidden slots for references")
++__failure __msg("landing pad of arena access at {{[0-9]+}}: conflict: a resource is held on some paths only")
++int kptr_xchg_own(void *ctx)
++{
++	struct kptr_obj *obj = bpf_arena_type_cast(addr, struct kptr_obj);
++	struct task_struct *cur = bpf_get_current_task_btf(), *task, *keep;
++	__u64 own = bpf_get_prandom_u32() & 1;
 +
-+#include <stdbool.h>
++	keep = own ? bpf_task_acquire(cur) : cur;
++	if (!keep)
++		return 1;
++	task = bpf_task_acquire(cur);
++	if (task) {
++		task = bpf_kptr_xchg(&obj->task, task);
++		if (task)
++			bpf_task_release(task);
++	}
++	if (own)
++		bpf_task_release(keep);
++	return 0;
++}
++
++struct kptr_value {
++	struct task_struct __kptr *task;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, int);
++	__type(value, struct kptr_value);
++} kptr_map SEC(".maps");
 +
 +/*
-+ * Programs that use typed arenas are in SEC("typed_arena") sections. Register
-+ * the libbpf handler of these sections, which puts the type IDs of
-+ * bpf_arena_type_cast() into the instructions, see bpf_experimental.h. Return
-+ * whether the kernel has typed arenas, and skip the test if not. Call this
-+ * before opening an object with such programs. Defined in
-+ * prog_tests/typed_arena.c.
++ * Inlined, the exchange in a typed arena object is an access that can fault, and the exchange in
++ * a map value is not. One insn cannot be both.
 + */
-+bool typed_arena_setup(void);
++SEC("typed_arena")
++__description("a call cannot take a typed arena object on some paths only")
++__failure __msg("same call cannot be used with and without arena pointer")
++int kptr_xchg_arena_or_map(void *ctx)
++{
++	struct kptr_obj *obj = bpf_arena_type_cast(addr, struct kptr_obj);
++	struct task_struct *task, **dst;
++	struct kptr_value *v;
++	int key = 0;
 +
-+#endif
++	v = bpf_map_lookup_elem(&kptr_map, &key);
++	if (!v)
++		return 1;
++	task = bpf_task_acquire(bpf_get_current_task_btf());
++	if (!task)
++		return 2;
++	dst = bpf_get_prandom_u32() & 1 ? &obj->task : &v->task;
++	task = bpf_kptr_xchg(dst, task);
++	if (task)
++		bpf_task_release(task);
++	return 0;
++}
++
++/* The object goes away with the map, and the kernel drops the node then. */
++SEC("typed_arena")
++__description("an object can keep a kptr to an object of bpf_obj_new()")
++__success __retval(0)
++int kptr_local_object(void *ctx)
++{
++	struct local_node *node;
++	struct kptr_obj *obj;
++
++	obj = alloc_obj(struct kptr_obj);
++	if (!obj)
++		return 1;
++	node = bpf_obj_new(struct local_node);
++	if (!node)
++		return 2;
++	node = bpf_kptr_xchg(&obj->node, node);
++	if (node)
++		bpf_obj_drop(node);
++	return 0;
++}
++
++SEC("typed_arena")
++__description("a kptr is not written directly")
++__failure __msg("direct access to kptr is disallowed")
++int kptr_write_directly(void *ctx)
++{
++	struct kptr_obj *obj = bpf_arena_type_cast(addr, struct kptr_obj);
++
++	obj->task = NULL;
++	return 0;
++}
++
++SEC("typed_arena")
++__description("an exchange checks the pointer against the type of the kptr")
++__failure __msg("invalid kptr access, R2 type=ptr_local_node expected=ptr_task_struct")
++int kptr_xchg_wrong_type(void *ctx)
++{
++	struct kptr_obj *obj = bpf_arena_type_cast(addr, struct kptr_obj);
++	struct local_node *node;
++
++	node = bpf_obj_new(struct local_node);
++	if (!node)
++		return 2;
++	node = bpf_kptr_xchg(&obj->task, node);
++	if (node)
++		bpf_obj_drop(node);
++	return 0;
++}
++
++SEC("typed_arena")
++__description("the allocation kfunc gets the typed arena in place of the type ID")
++__success __retval(0)
++__xlated("r2 = 0x{{[0-9a-f]+[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]}}")
++__xlated("call kernel-function")
++int pages_alloc(void *ctx)
++{
++	struct typed_obj *obj = alloc_obj(struct typed_obj);
++
++	if (!obj)
++		return 1;
++	obj->value = 5;
++	barrier();
++	return obj->value != 5;
++}
++
++SEC("typed_arena")
++__description("an allocation at an allocated chunk fails")
++__success __retval(0)
++int pages_alloc_at_allocated_chunk(void *ctx)
++{
++	struct typed_obj *obj, *second;
++
++	obj = bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct typed_obj), NULL, 2, NUMA_NO_NODE);
++	if (!obj)
++		return 1;
++	if (bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct typed_obj), obj, 1, NUMA_NO_NODE))
++		return 2;
++	second = bpf_arena_type_cast((void *)obj + __PAGE_SIZE, struct typed_obj);
++	if (bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct typed_obj), second, 1, NUMA_NO_NODE))
++		return 3;
++	return 0;
++}
++
++SEC("typed_arena")
++__description("an allocation must fit in the 4 GiB region")
++__success __retval(0)
++int pages_alloc_past_region_end(void *ctx)
++{
++	struct typed_obj *last, *obj;
++
++	last = bpf_arena_type_cast(0x100000000ULL - __PAGE_SIZE, struct typed_obj);
++	if (bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct typed_obj), last, 2, NUMA_NO_NODE))
++		return 1;
++	obj = bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct typed_obj), last, 1, NUMA_NO_NODE);
++	return obj != last;
++}
++
++/*
++ * The free worker waits for the programs that run, so a freed object stays
++ * until the program ends, and no allocation takes its chunk before then.
++ */
++SEC("typed_arena")
++__description("a freed object stays usable until the program ends")
++__success __retval(0)
++int pages_free_is_deferred(void *ctx)
++{
++	struct typed_obj *obj = alloc_obj(struct typed_obj);
++
++	if (!obj)
++		return 1;
++	obj->value = 7;
++	bpf_typed_arena_free_pages(&arena, obj, 1);
++	barrier();
++	if (obj->value != 7)
++		return 2;
++	if (bpf_typed_arena_alloc_pages(&arena, TYPE_ID(struct typed_obj), obj, 1, NUMA_NO_NODE))
++		return 3;
++	return 0;
++}
++
++SEC("typed_arena")
++__description("the allocation kfunc needs a struct with special fields")
++__failure __msg("kfunc bpf_typed_arena_alloc_pages needs a struct with special fields, plain_obj has none")
++int pages_alloc_plain_struct(void *ctx)
++{
++	return alloc_obj(struct plain_obj) == NULL;
++}
++
++/* The verifier puts the typed arena of the type into the call, once for all paths. */
++SEC("typed_arena")
++__description("one call of the allocation kfunc takes one type")
++__failure __msg("same call cannot be used with different types")
++int pages_alloc_one_type_per_call(void *ctx)
++{
++	asm volatile("r6 = %[typed];"
++		     "r7 = %[other];"
++		     "call %[bpf_get_prandom_u32];"
++		     "r2 = r6;"
++		     "if r0 == 0 goto 1f;"
++		     "r2 = r7;"
++		     "1: r1 = %[arena] ll;"
++		     "r3 = 0;"
++		     "r4 = 1;"
++		     "r5 = -1;"
++		     "call %[bpf_typed_arena_alloc_pages];"
++		     :: [typed] "r"(TYPE_ID(struct typed_obj)), [other] "r"(TYPE_ID(struct other_obj)),
++			__imm_addr(arena), __imm(bpf_get_prandom_u32),
++			__imm(bpf_typed_arena_alloc_pages)
++		     : "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "memory");
++	return 0;
++}
++
+ char _license[] SEC("license") = "GPL";
 -- 
 2.53.1-Meta
 
