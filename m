@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480006;
-	b=l5ltfEq5wZjpy2YPhMdLeIUl8nVnPME3kFvUScfDh9AAHlwBOnRb+WM0fAJvsyD1LJUE
-	 DLG3SGu67hw9rtXic3Y/gqNXMM1eSMM5NZkNUkXUSTNRN5fCNyc3KQzCgK6gTGnMPcp27
-	 DGmP6K4KSfmVSJGmAE98QBhayuWjvGnRDh6bhgAdU+t3Izta5BiyHHtmc8NbM6av8FC1B
-	 O6beT80+Br6SRorYFDUwHS+TGfykqjqBr/8iugwGlYOTECvJ+78+ea5En8MdMJmgy2I6L
-	 y5lSDEExLhIaPt+kv2or/Dhk7sWGvEITZU0sOeNlky3kiMpC80sX3GLzjAZV9mPdvuA==
+	t=1797482726;
+	b=SNqt3vrDTaT7wjEoMKRXPOCebsFE/+9aRmZ+KKXgPOQepwWp0wFCO1VUhqKAN+PH2L1H
+	 TIMuftfiGId8unOa2XXOLH0/Bfn2/VP2xFM6d7TBd28S4bBrqSnr2eitV/8c+yTJIhg9R
+	 o2t3XvxiElQKFiGeVvT8sUwbnjsFGpsIrZHI//LIantRXKtMxTXR/+50Nzrzyc8GXdjfc
+	 kF31oRBbOfIvYbPnl0jva3wVN/uVn0MueM/3YV/R4ZOd5UzHdyvpGlNiEjilVZcc+VD7m
+	 0KqFc9rMVPr5pprN0Pl3uf44GP4FrPpSoalxpbOROx2gaioVo9jLjnHT9WFnaNbEUqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480006;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=eRTKVYJeVb96m9VkVFTHfaTDILR8WIED3iovW0OBPA4=;
-	b=yfhSA8dXoYT6dHu7wEN3XutEfTGJFWv1j3c+Q94hYnVZf7TKXySAbAv5Nr4OT2iLdYTI
-	 lVOH0BkO/YxFj/0wIOgxkq0BRyUstl8aRcWU6FvgaM49PXiDPrvwwKSQr/emSYaim8jTD
-	 LbhTFSCi1Pcd+xKSz37kvR3jqlIk+ztHRyLo8GxFTpC7QhI4tx40RKz6v9PdY0DBAY48M
-	 gG4mJSptdKQW72ViPXtX8WNjw9U5lcyUwqPOx7Y8k+kVBj0MnqfRAzLIa4o1fGEGt28xj
-	 X29kiQv8nhbiMXG5BN6VSHpmB9tHPxpFUv6ynqgrLCBV7kxM1r3EP7FsyNjbeCdWnBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797482726;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=sa8+UAcP0DbWhjQJsYgmM6VMQjDiikp0ME4vPvk8bZQ=;
+	b=XarcR5xlj/RxDDGqSKKK8mtRqv2a/mP+sIc7sIbxFyzx22FsdKylsWvw1WlLJmIom2l2
+	 Re2Ji76A276qlo0hO55SCMTK1lJZfh5S5aZeGHmXG9jFyySjzotxvUA1y/v6K/sVZdix/
+	 AtQeJduJVERoL7ryDJHgxc9mBvGWdHjar3npt0qLVcMa7pFYNk88a9zxKKzwALaeDqfqW
+	 Ou2blBkVX1nqRXOo3HRnV7EthHnyP5UBSwLDHD8ZrfAaju9W+lzIeCpBeJlUzEQvuLm57
+	 6dfT6h00pIaJ/nOS+KH7Kl5srbi9svTqPIlAsji8qsmqjKM+p9nBgeFp01DzxotGhMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpAqSQBC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AIRCovoy;
+	arc=none smtp.remote-ip=209.85.217.49
+Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com [209.85.217.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C032606A321
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 04:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BF2606A329
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 04:45:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3BF2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpAqSQBC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27B921F00936;
-	Thu, 17 Dec 2026 04:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797480006;
-	bh=eRTKVYJeVb96m9VkVFTHfaTDILR8WIED3iovW0OBPA4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=PpAqSQBCZb52qUOcRLHTprLn+Oh1XQBixSNShoPVo2JkmX3+m7Oto4EP5ONo/y3vu
-	 x2+bGanLFEqXRa31S8dOYKA+dv3+cUEnBQ+Hw57OicuvVnnvsaw8LWKTTQnQiNghsV
-	 Eypl8R33HInYBvc0xqe6nflsCZtZVEkDGrPCj53/h1i764bhgqBxBwS97Iqcg3c9oi
-	 8ffIoPXKqAHwkuefrZik5q3Uiu9ls1BbTqQ6vT2QHdzpMAZcOBxkLrjGd1TvMnVtg2
-	 ihrzXT6JGu02V6Bw1Ip59evxuKBJdZjAy1ASqLTgCrU+/kl/E56dfaHoIoDNfQVPe1
-	 sTgXr0zxwTwgg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C93F3808236;
-	Thu, 17 Dec 2026 04:00:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AIRCovoy
+Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7db39aa0479so169652137.1
+        for <bpf@vger.kernel.org>; Wed, 16 Dec 2026 20:45:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797482725; x=1798087525; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sa8+UAcP0DbWhjQJsYgmM6VMQjDiikp0ME4vPvk8bZQ=;
+        b=AIRCovoyMn8GTgJeqTQzpD5/77FpS/KaGEaOMIiaWwn97D+RkDqIIxB2e/FBQqx2m1
+         VS6sZrKcLnWg9/gN4SWLKWpWqtjl3trpz0dudo10ClAM0H2aV/df6hZ3J51hXTn8KGwq
+         /sRaDb7LKlhcGw1+grIMmBZRxaLRtGdgg1PGH8CFAK5xyFE4C2RFDbqShIYAD597d42c
+         EQDcccNtsjAtD9rybnfcH4IgL7mzaT8UdhdhsIwkjWIF3m2zkogmiy/K0oewfkWxK9cn
+         Egc3Tx2M2RjhIRejBsrfbmRx2x1tMZi3YioMm5FBBaXMIbmLsm3QDRpOyneeyluJ7Drl
+         ExaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797482725; x=1798087525;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sa8+UAcP0DbWhjQJsYgmM6VMQjDiikp0ME4vPvk8bZQ=;
+        b=ley1Ee8EaQ5R5EwsNxJTvpMjxR2C/Hlx6SH9ayeeFWkxkV4M2kUINKiVZE1o+dq/K8
+         BCHSAFt8uXvDZXvrR5SA/Cq39tPnvHnrEE/rxfss8sSRpi2WihRRdvN3sRq0tqeZ5UeT
+         KFp7Yv6rKhO3E3Iq3keS1Nw8VBkUs4PVJPjpSU5vkJAM4Pdl9qLjVnS/mKW7pG3o9Uwy
+         +6P6s84h+ebxTPLzTrXE+2qETpCTSPtLNcKKOIWa6KVvs3yEUwhV0642UOxxs46pNd0u
+         AtqeE1jcJlDTXWjgrx1IpS4yLC4RFg5fsMnCTo96u8n8dJH6FrOC1oGpOcVcJpS7sGTF
+         Pe8Q==
+X-Forwarded-Encrypted: i=1; AL+hErE8sqhb+wMcp5SzXzW8kOMogJi7zb7foCPnZM+9FLV6pMW9+8e7vx/8Genfggka4HfPsuA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKVJh9aUw9/7ychFgIINIz/DjoxHvuZw2LxLCtvAew4rlAq9ef
+	6taaGa9xS8TbXTNFxMSipQop3MImf/Ec9t/vshaqmVtezo4T/0jaZsKi
+X-Gm-Gg: AZFdTZcct9TUeJWf9JtlMozjNceG0Dz+4t8JkVqRtjeL/yzS2YNPWzQgbkpZicyvlOI
+	mlTBNDcLqZXtL7fXs6DnZ1tzQ+f8Az1KKM7Y+9Uc0Xch1NnmZ2YQQ0cZ8Gbk+bNxMj+RW3NZeC4
+	KqZdaqOWvfwP2ps3e4liiPgZ53bTAJ0cKIJc7HhZ4268a4w5iEUZDhDlW2IvcmGgHE50LANhQA+
+	Ngd9KkYpeaHMswxraBr/DN1icug9zI7SFiDnSHc1jrGFq+hPrDxAOdJQy8ja2X2d+wqZaX5hk9e
+	8e3iQYg6rUqmAOEfkmbKWJek+zyemvahCzLdToi7TzM02qo2iMIkuXnCWWbVTRGxIq+Bly5c9nl
+	SkaUKcKXBWFlN0W3Q6AxZ603pbDsJIo6CRKCFs6VfLAphq4leoy5rCkDf2fyNyXPXTmlUm5pBv/
+	KuXi+f50mbDZQhOHMcxmvvJALAVJe3bWpPGMtLJh/wuBAjtoM03SyxQB3xMIBbMgqWhLcVDv1ld
+	stC+k2/3bKdU1hgajGNVFYLhLR6QbSzN9IS5gqpKpNzTYr26roqTRy38uj06leiqEwezakzqao+
+	SAg4MQKINmUwFgXxVHhliQY3bmDrB06TyaArJl/R/oNbwSK20yVeKOo1EH2bLI3jq/JrwzHBY2w
+	L8icpNqmH3/nW6qxKbbizlQ99zq0ixbgs8Cj8mgTbr2jc8V+ERkncP/4=
+X-Received: by 2002:a05:6102:2c88:b0:7db:383a:a9ae with SMTP id ada2fe7eead31-7dd5fb03cc7mr739574137.15.1797482724696;
+        Wed, 16 Dec 2026 20:45:24 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1701e8c71sm2456075241.11.2026.12.16.20.45.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 20:45:23 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 20:45:20 -0800
+Message-Id: <DNMQG27LWS1V.F8JKOY7810LN@gmail.com>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Jakub Kicinski"
+ <kuba@kernel.org>, "Jesper Dangaard Brouer" <hawk@kernel.org>, "Stanislav
+ Fomichev" <sdf@fomichev.me>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "Mykola Lysenko" <mykolal@meta.com>, "Willem de Bruijn"
+ <willemb@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ <netdev@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v2 00/12] bpf, xdp: multi-program XDP
+ attachment
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Nikolay Aleksandrov" <razor@blackwall.org>, <bpf@vger.kernel.org>
+In-Reply-To: <20261213211334.3483437-1-razor@blackwall.org>
+References: <20261213211334.3483437-1-razor@blackwall.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,50 +105,131 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v4] bpf: Report RCU-tasks quiescent states in
- array
- and hash map alloc/free loops
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179748000466.2104079.4396791904821402066.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 04:00:04 +0000
-References: <20261211122326.3545814-1-dreamdiagnosis@gmail.com>
-In-Reply-To: <20261211122326.3545814-1-dreamdiagnosis@gmail.com>
-To: Eishun KONDOH (shun159) <dreamdiagnosis@gmail.com>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, paulmck@kernel.org,
- riel@surriel.com
 
-Hello:
+On Sun, Dec 13, 2026 at 01:13 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+> 3. A wrapper program installed through XDP_SETUP_PROG.
+>    Drivers see one ordinary XDP program, so no driver changes are
+>    needed, stacked devices such as bonds propagate it unchanged, and
+>    driver reference counting stays the same. The chain state is
 
-This patch was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+It's close, but I can't apply v2. It has a use after free in two places.
+Today a bond slave holds a reference to the prog that it runs.
+With the series it holds the wrapper, but not the progs in it.
 
-On Fri, 11 Dec 2026 21:23:26 +0900 you wrote:
-> Several loops in arraymap.c and hashtab.c walk every element of a map,
-> and for per-CPU maps every possible CPU of each element, while the map
-> is allocated or freed. They only call cond_resched() between
-> iterations. That does not report a Tasks RCU quiescent state: it is a
-> no-op under PREEMPT and PREEMPT_LAZY, and where it does reschedule, the
-> switch counts as a preemption. The task running the loop (the
-> BPF_MAP_CREATE caller, the kworker in bpf_map_free_deferred(), or the
-> task dropping the last user reference) stays an RCU Tasks holdout until
-> the loop ends. Every synchronize_rcu_tasks() caller waits for it,
-> including ftrace_shutdown() under ftrace_lock, and BPF trampoline
-> images freed with call_rcu_tasks() pile up in the meantime.
-> 
-> [...]
+In patch 6 xdp_mprog_reinstall() leaves chain->legacy set.
+With veth0 in bond1 and bond1 in bond0:
 
-Here is the summary with links:
-  - [bpf-next,v4] bpf: Report RCU-tasks quiescent states in array and hash map alloc/free loops
-    https://git.kernel.org/bpf/bpf-next/c/0f52c4d4b517
+  attach legacy prog and a link to bond0  veth0 runs the wrapper
+  attach generic prog to veth0
+  ip link set bond1 nomaster
+    bond_xdp_set(bond1, NULL)             fails, veth0 keeps the wrapper
+  close(link_fd)
+    xdp_mprog_reinstall(bond0)            chain->legacy stays
+  ip link set bond0 xdp off               frees the legacy prog
+  xdp_mprog_run() on veth0                calls the freed prog
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+net-next refuses the 2nd step. There the bug needs a driver error,
+like -ENOMEM in mlx5e_xdp_set().
+
+In patch 5 out_free leaves the prog in chain->entry:
+
+  xdp_mprog_attach_link(bond0)
+    xdp_mprog_commit()                    chain->entry = { prog }
+    bond_xdp_set(bond0, wrapper)
+      mlx5e_xdp_set(eth0, wrapper)        ok
+      mlx5e_xdp_set(eth1, wrapper)        fails
+      mlx5e_xdp_set(eth0, NULL)           fails, eth0 keeps the wrapper
+    bpf_prog_put(wrapper)                 chain->entry stays
+  close(prog_fd)                          frees the prog
+  xdp_mprog_run() on eth0                 calls the freed prog
+
+Lets clear both pointers in xdp_mprog_free() and call it on every path.
+
+> 4. The legacy program keeps a dedicated slot and runs last.
+
+Patch 6 also needs a barrier. Nothing orders these two stores:
+
+  xdp_mprog_install()
+    RCU_INIT_POINTER(chain->legacy, legacy);
+    gve_set_xdp()
+      WRITE_ONCE(priv->xdp_prog, wrapper);
+
+On arm64 rx can see the wrapper with chain->legacy == NULL.
+Then XDP_NEXT becomes XDP_PASS and the packet skips the legacy prog.
+
+> 7. Fragment support is fixed per native chain.
+
+Say one app attaches SEC("xdp"). The next app gets EINVAL for
+SEC("xdp.frags"), even with MTU 1500.
+It doesn't block the series. It can be a follow up.
+
+> The series applies to bpf-next and merges with net-next without
+> conflicts. It depends on 3f2be05c96ef ("bpf: Add syscall common attrs
+
+Patches 1, 2 and 4-8 touch net/core. They still need netdev acks.
+
+Pls fold the diff below into patches 5 and 6.
 
 
+diff --git a/net/core/xdp_mprog.c b/net/core/xdp_mprog.c
+index 85c1779..1455f14 100644
+--- a/net/core/xdp_mprog.c
++++ b/net/core/xdp_mprog.c
+@@ -128,12 +128,13 @@ static int xdp_mprog_install(struct net_device *dev, enum bpf_xdp_mode mode,
+ 
+ 	chain->wrapper->aux->xdp_has_frags = mode == XDP_MODE_DRV &&
+ 					    prog->aux->xdp_has_frags;
+-	RCU_INIT_POINTER(chain->legacy, legacy);
++	xdp_mprog_set_tail(chain, legacy);
++	/* Some drivers publish the wrapper with WRITE_ONCE(). */
++	smp_wmb();
+ 	err = dev_xdp_setup(dev, mode, dev_xdp_bpf_op(dev, mode), extack,
+ 			    flags, chain->wrapper);
+ 	if (err)
+ 		return err;
+-	bpf_prog_change_xdp(NULL, legacy);
+ 	dev->xdp_state[mode].mprog = chain;
+ 	return 0;
+ }
+@@ -145,6 +146,11 @@ static void xdp_mprog_free(struct net_device *dev, enum bpf_xdp_mode mode,
+ 	const struct bpf_mprog_fp *fp;
+ 	struct bpf_prog *prog;
+ 
++	if (rcu_access_pointer(chain->legacy)) {
++		/* Packets in flight must not skip the legacy prog. */
++		synchronize_net();
++		xdp_mprog_set_tail(chain, NULL);
++	}
+ 	rcu_assign_pointer(chain->entry, &xdp_mprog_empty);
+ 	bpf_mprog_foreach_prog(entry, fp, prog)
+ 		bpf_prog_change_xdp(prog, NULL);
+@@ -264,17 +270,17 @@ int xdp_mprog_attach_link(struct net_device *dev, struct bpf_xdp_link *link,
+ 	if (err)
+ 		goto out_free;
+ 	xdp_mprog_commit(chain, entry, entry_new);
++	bpf_prog_change_xdp(NULL, prog);
+ 	if (new_chain) {
+ 		err = xdp_mprog_install(dev, mode, chain, prog, legacy, extack);
+ 		if (err)
+ 			goto out_free;
+ 	}
+-	bpf_prog_change_xdp(NULL, prog);
+ 	return 0;
+ 
+ out_free:
+ 	if (new_chain)
+-		bpf_prog_put(chain->wrapper);
++		xdp_mprog_free(dev, mode, chain);
+ 	return err;
+ }
+ 
+@@ -290,7 +296,6 @@ static int xdp_mprog_reinstall(struct net_device *dev, enum bpf_xdp_mode mode,
+ 			    prog);
+ 	if (err)
+ 		return err;
+-	bpf_prog_change_xdp(rtnl_dereference(chain->legacy), NULL);
+ 	xdp_mprog_free(dev, mode, chain);
+ 	return 0;
+ }
+
+pw-bot: cr
