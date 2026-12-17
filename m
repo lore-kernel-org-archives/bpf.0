@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510665;
-	b=EEx1OKTbW1ELHJbUiuz1Z9xZOgW+K6rO5h9oxXr2jGFVZX8ddx8XmxnftiFj6rBjev/L
-	 A/JLs2DJmhr/CFkaoymfSM/YCBJv2bXDqKZYkEo62KQxbSj1IYqUgPqaLq/AbBc9KE93l
-	 Xo9sT5W+lsnogcEOoAofHko6zgvDOoLgunuQPg7Sba65neifa/1oDXjjXZTRl9o+p1WH2
-	 e32M5+QZt4yYHTCScqE8m8GeO0bzXEJR08UY4/Ov1XZ5zO+SOLrh/mIcawPn+PkfLQPtJ
-	 PI3+vqtHqlZ1Rhk3H1H6slwJi/B5wd5IedCA3pNCDx5Uu9V+upt8B6d/1PMiT7p8BrA==
+	t=1797511790;
+	b=iugvhlKh+FftBAXQ5Uc62pEnlVXPBalrOxca2yVI8xb+T3uQw+9MO5TID9JI2FBlbEcn
+	 MjLOAZXNMUoh/dTEMcrpghtrzkiI7cr8EIM9HtrrvPV3C3DC93os3eLyavGN6tSN3NI9y
+	 nfOz/muQ5fxxh+SEy+E77rhzK6Nhs/9+kEw+X2qku7KtIETMHvPukTVh49b91jrwrj11j
+	 Vu37dAljVKMKeHn00ndX9LsQ4X9QI/j5Y58naQ5JOYYWAwal1IrRViMXGnhDqM9BWiZWq
+	 naCJfXwASpkhl9YS45d4Yhjjt6S9nAnHovmPJw2x9ECFu71kSN/sorHDtpeyb0PNlxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510665;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=aOiaousqF4xiNBxLmeQ9yav3Z1we8+Ewp8YjpnWueIY=;
-	b=h6U6hZEgic5tG65kJN/yV20bk8DtbsRFl7KBbAdEodgE7Wom4Zca/iw0LbPq2Kq2rTK3
-	 C+uDF0UilTPIIZ50X3wt4fhsymx0bH6W0+D46cowldfNvmrGIIjue8LF2EcQBHmh3wqLK
-	 hATDX+y2PHizggg5yXNFgYlUY1QUt28syqpC4OFLaL62wLCECgPJ0VAwit7ksl4vjUtYX
-	 w07Q9c7mw2ZKXzAu5KV1zRLIYFBaSnwMRIxjgOyg7LucUXJ2gCzgFGOEBv9SiCkZEyq31
-	 na+bQyhPcQjD7nHjxrD+gxZkmtfFOaSQUq1EJv7mVtHaUduAy8ymTqzU7acVjg29a2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511790;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YbcIA9M64L33eay6rO/6psvcxwvYjUxfBkTmnYPHkMs=;
+	b=rIRtCM6+IcrAiJ5OE2pShqXHMEpGMVhHuPTBVqQQION39NsZjaIlRIkFKbXtKBrMy6Yv
+	 HqJxI2HfSGIbgBl7+/OuGvCBbZR7pkyAqj76ETSPLpnTp4XFroeBWaAP+OrQMRe4Sd50b
+	 0YAIZu4SDEqQAxcUGXoBmNMwUY8ZA42s1hAVz2uZBkZw0LFfGgrzuTaGvw3bbMgxPkOwE
+	 GNE5TswCDdfRyf2G0ddo324HuKBvD9UHyMVcpI/Rk9c1TQ5WIbBbT9qvYjoAOY/hNe7ac
+	 bEPn5TBD4LmOMwWJUidqXkIOMOKtdWWq46C/+Czz4rlQqIRYKE6bctH5qAVeg/u1uxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B64O0jOm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IQp1Ddsi;
+	arc=none smtp.remote-ip=91.218.175.173
+Received: from mta0.migadu.com (out-173.mta0.migadu.com [91.218.175.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C310606A31D;
-	Thu, 17 Dec 2026 12:31:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F50A606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 12:49:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F50A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B64O0jOm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 051601F00936;
-	Thu, 17 Dec 2026 12:31:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510664;
-	bh=aOiaousqF4xiNBxLmeQ9yav3Z1we8+Ewp8YjpnWueIY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B64O0jOmfScU4jZrA0BUnjNyxI0DPQ/lHh3SN1AehoeawS30wNRuhduohuUoeSF1m
-	 FV5p2E06B2MyWoBip4UoSefosKziCb8vIZjEQ9TzqG+xv60B/eZtcsOYtB7Ao5wAV/
-	 pBzG4XECUAE6WaqXGdz1YXWk0iGNzhe/wD2lyVhMtfY2BabMsSaJ9xG/pXvF5xvKC8
-	 GD6/R9cfzq38cyOwnoN4GoxrJE66sJHpfcpvROfh1bl9DhfqH71g9WbJflxqlkSl7i
-	 LWbFVg1YbR6A2aDCHc6TGgvKTyFAKwfuisHxXIydSnul3GD+YNFHZW6lnKfEvyG3YU
-	 8Qc0Vkhjc7tHQ==
-Subject: Re: [PATCH net] net/mlx5e: Keep rx_page_size when reopening channels
-From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, cratiu@nvidia.com, dtatulea@nvidia.com,
- linux-rdma@vger.kernel.org
-Date: Thu, 17 Dec 2026 12:31:03 +0000
-Message-ID: <179751066351.3147.2428024595471394487@kernel.org>
-In-Reply-To: <20261216114211.1482684-1-bjorn@kernel.org>
-References: <20261216114211.1482684-1-bjorn@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IQp1Ddsi
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=05sspAiKWAVbUBDVeTEcYhfFRKk9TTpGg5JPxheaBkA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797511787; v=1; x=1798116587;
+ b=IQp1DdsilgpEoDeFBkBrlvNfWWA9KEQ8QROZtcqcIS7bqPEGN9fjnY4DdfirG61wqTxBV66c
+ vEOCp/d5tRe2i2DaAGU+8X9fMK5ZWF1Vq8Jo+UIzLpDE6Nrdk3rx/pwhtMteW5AZI4UAL8PwVx+
+ PUN3yYx+J4jIkF4ZpvrNtBVE=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id de2ebe9df229b485;
+	Thu, 17 Dec 2026 12:49:47 +0000
+X-Mizu-Trace-ID: de2ebe9df229b485
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <eac9f1eb-421c-4aa8-99d7-51a065fd31b6@linux.dev>
+Date: Thu, 17 Dec 2026 20:49:37 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,165 +58,131 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/13] cgroup: Rename the task walking seq_file handlers
+ to cgroup_threads_*()
+To: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
+ Zhan Xusheng <zhanxusheng1024@gmail.com>
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-8-tj@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261215205342.1042564-8-tj@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 12/16/2026 4:53 AM, Tejun Heo wrote:
+> cgroup.procs and cgroup.threads share the seq_file handlers which walk
+> tasks, and they are named after cgroup.procs. Rename them to
+> cgroup_threads_*() to prepare for cgroup.procs getting handlers of its own.
+> No functional change.
+> 
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> ---
+>   kernel/cgroup/cgroup.c | 28 +++++++++++++---------------
+>   1 file changed, 13 insertions(+), 15 deletions(-)
+> 
+> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+> index d5618f6c5552..a6816c01550c 100644
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
+> @@ -5635,7 +5635,7 @@ void css_task_iter_end(struct css_task_iter *it)
+>   		put_task_struct(it->cur_task);
+>   }
+>   
+> -static void cgroup_procs_release(struct kernfs_open_file *of)
+> +static void cgroup_threads_release(struct kernfs_open_file *of)
+>   {
+>   	struct cgroup_file_ctx *ctx = of->priv;
+>   
+> @@ -5643,7 +5643,7 @@ static void cgroup_procs_release(struct kernfs_open_file *of)
+>   		css_task_iter_end(&ctx->procs.iter);
+>   }
+>   
+> -static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
+> +static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+>   {
+>   	struct kernfs_open_file *of = s->private;
+>   	struct cgroup_file_ctx *ctx = of->priv;
+> @@ -5654,8 +5654,7 @@ static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
+>   	return css_task_iter_next(&ctx->procs.iter);
+>   }
+>   
+> -static void *__cgroup_procs_start(struct seq_file *s, loff_t *pos,
+> -				  unsigned int iter_flags)
+> +static void *__cgroup_threads_start(struct seq_file *s, loff_t *pos, unsigned int iter_flags)
+>   {
+>   	struct kernfs_open_file *of = s->private;
+>   	struct cgroup *cgrp = seq_css(s)->cgroup;
+> @@ -5677,7 +5676,7 @@ static void *__cgroup_procs_start(struct seq_file *s, loff_t *pos,
+>   	} else
+>   		return it->cur_task;
+>   
+> -	return cgroup_procs_next(s, NULL, NULL);
+> +	return cgroup_threads_next(s, NULL, NULL);
+>   }
+>   
+>   static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+> @@ -5693,11 +5692,10 @@ static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+>   	if (cgroup_is_threaded(cgrp))
+>   		return ERR_PTR(-EOPNOTSUPP);
+>   
+> -	return __cgroup_procs_start(s, pos, CSS_TASK_ITER_PROCS |
+> -					    CSS_TASK_ITER_THREADED);
+> +	return __cgroup_threads_start(s, pos, CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED);
+>   }
+>   
+> -static int cgroup_procs_show(struct seq_file *s, void *v)
+> +static int cgroup_threads_show(struct seq_file *s, void *v)
+>   {
+>   	seq_printf(s, "%d\n", task_pid_vnr(v));
+>   	return 0;
+> @@ -5824,7 +5822,7 @@ static ssize_t cgroup_procs_write(struct kernfs_open_file *of,
+>   
+>   static void *cgroup_threads_start(struct seq_file *s, loff_t *pos)
+>   {
+> -	return __cgroup_procs_start(s, pos, 0);
+> +	return __cgroup_threads_start(s, pos, 0);
+>   }
+>   
+>   static ssize_t cgroup_threads_write(struct kernfs_open_file *of,
+> @@ -5845,19 +5843,19 @@ static struct cftype cgroup_base_files[] = {
+>   		.name = "cgroup.procs",
+>   		.flags = CFTYPE_NS_DELEGATABLE,
+>   		.file_offset = offsetof(struct cgroup, procs_file),
+> -		.release = cgroup_procs_release,
+> +		.release = cgroup_threads_release,
+>   		.seq_start = cgroup_procs_start,
+> -		.seq_next = cgroup_procs_next,
+> -		.seq_show = cgroup_procs_show,
+> +		.seq_next = cgroup_threads_next,
+> +		.seq_show = cgroup_threads_show,
+>   		.write = cgroup_procs_write,
+>   	},
+>   	{
+>   		.name = "cgroup.threads",
+>   		.flags = CFTYPE_NS_DELEGATABLE,
+> -		.release = cgroup_procs_release,
+> +		.release = cgroup_threads_release,
+>   		.seq_start = cgroup_threads_start,
+> -		.seq_next = cgroup_procs_next,
+> -		.seq_show = cgroup_procs_show,
+> +		.seq_next = cgroup_threads_next,
+> +		.seq_show = cgroup_threads_show,
+>   		.write = cgroup_threads_write,
+>   	},
+>   	{
 
-- [Medium] net/mlx5e: mlx5e_open_channels() passes high-order qcfg to
-  non-SHAMPO RQs
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  widens it.
-
---
-
-net/mlx5e: Keep rx_page_size when reopening channels
-
-The commit changes mlx5e_open_channels() so that RX queues with an
-unreadable memory provider bound are opened with that queue's
-netdev_queue_config instead of NULL. A full channel reopen then keeps the
-provider's larger rx_page_size (for example a 16K io_uring zcrx queue),
-where previously the reopen would fail. Other channels keep the default
-page size.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> index 30f1eaba06a11..8b762d7043c13 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> @@ -2981,12 +2981,19 @@ int mlx5e_open_channels(struct mlx5e_priv *priv,
->  		goto err_out;
->  
->  	for (i = 0; i < chs->num; i++) {
-> +		struct netdev_queue_config qcfg, *q = NULL;
->  		struct xsk_buff_pool *xsk_pool = NULL;
->  
->  		if (chs->params.xdp_prog)
->  			xsk_pool = mlx5e_xsk_get_pool(&chs->params, chs->params.xsk, i);
->  
-> -		err = mlx5e_open_channel(priv, i, &chs->params, NULL,
-> +		/* A memory provider may ask for larger pages */
-> +		if (netif_rxq_has_unreadable_mp(priv->netdev, i)) {
-> +			netdev_queue_config(priv->netdev, i, &qcfg);
-> +			q = &qcfg;
-> +		}
-> +
-> +		err = mlx5e_open_channel(priv, i, &chs->params, q,
->  					 xsk_pool, &chs->c[i]);
-
-[Severity: Medium]
-Is it intended that the queue config is passed here even when the
-channel won't run with SHAMPO?
-
-The check only looks at netif_rxq_has_unreadable_mp(), not at
-chs->params.packet_merge.type. HW-GRO can be turned off while a zcrx
-queue with a large rx_buf_len is still bound, for example:
-
-- ethtool -K rx off, since netdev_fix_features() drops NETIF_F_GRO_HW
-  when RXCSUM is cleared
-- ethtool -K rx-fcs on, which also drops NETIF_F_GRO_HW
-- switching the eswitch to switchdev mode, where the uplink rep is
-  opened through mlx5e_open() with MLX5E_PACKET_MERGE_NONE
-
-In each case the reopen now reaches mlx5e_alloc_rq() with a qcfg whose
-rx_page_size is 16K..128K, but mlx5e_open_rq() leaves
-MLX5E_RQ_STATE_SHAMPO clear. mlx5e_alloc_rq() still takes
-rq->mpwqe.page_shift from mlx5e_mpwrq_page_shift(), so
-mlx5e_alloc_mpwqe_rq_drop_page() allocates a high-order drop page and
-pool_order becomes 2..5. PP_FLAG_ALLOW_UNREADABLE_NETMEM is only set
-for SHAMPO, so page_pool_init() leaves pool->mp_ops NULL and accepts
-the order since it is below MAX_PAGE_ORDER.
-
-The result is an ordinary buddy-allocator page pool of high-order pages
-on a non-SHAMPO, non-zero-copy RQ. df5135fced85 only meant to allow
-high-order pages for SHAMPO zero-copy. NAPI refill then goes through
-__page_pool_alloc_page_order() one page at a time with GFP_ATOMIC, so
-under fragmentation the RQ can fail to refill and drop packets.
-
-Before this patch these reopens passed a NULL qcfg, so page_shift
-stayed at PAGE_SHIFT and the pool was order 0.
-
-Should the netdev_queue_config() call be limited to channels where
-packet_merge.type is MLX5E_PACKET_MERGE_SHAMPO? Or would you rather
-refuse disabling HW-GRO while a memory provider is bound, so this
-configuration can't be reached at all?
-
-[Severity: High]
-This patch didn't introduce this issue, but it makes it reachable for
-more setups. Can a zcrx queue end up in a state where it can't be unbound
-cleanly?
-
-The per-queue restart path refuses several configurations:
-
-drivers/net/ethernet/mellanox/mlx5/core/en_main.c:mlx5e_queue_mem_alloc() {
-    ...
-	if (MLX5E_GET_PFLAG(&chs->params, MLX5E_PFLAG_TX_PORT_TS) ||
-	    chs->params.ptp_rx   ||
-	    chs->params.xdp_prog ||
-	    priv->htb) {
-		...
-		err = -EOPNOTSUPP;
-		goto unlock;
-	}
-    ...
-}
-
-mlx5e_open_channels() has no such check. With this change, a full
-reopen keeps a >4K provider queue under any params. For example, enabling
-rx PTP after binding a zcrx queue goes through:
-
-mlx5e_hwstamp_config_ptp_rx()
-  mlx5e_safe_switch_params(..., reset=true)
-    mlx5e_open_channels()
-
-Setting the tx_port_ts private flag also reopens the channels. Before
-this patch that reopen failed for >4K providers, because io_pp_zc_init()
-rejects an order-0 pool. Now it succeeds.
-
-When the zcrx instance is closed later:
-
-io_close_queue()
-  netif_mp_close_rxq()
-    __netif_mp_close_rxq()
-      memset(&rxq->mp_params, 0, ...)
-      netdev_rx_queue_reconfig()
-        mlx5e_queue_mem_alloc()   -> -EOPNOTSUPP
-
-so this fires:
-
-	WARN_ON(err && err != -ENETDOWN);
-
-The old channel stays installed, and its page pool is still backed by
-the io_uring provider. io_close_queue() then unmaps the areas anyway:
-
-		netif_mp_close_rxq(netdev, ifq->if_rxq, &p);
-
-		scoped_guard(mutex, &ifq->pp_lock)
-			io_zcrx_unmap_areas(ifq);
-
-Could the hardware RQ keep DMAing into buffers from those areas after
-their mappings are torn down and the niov DMA addresses are zeroed?
-
-The same sequence was already reachable with 4K zcrx queues, since their
-full reopen already succeeded. With HTB, unbind fails whatever the page
-size. This patch extends it to providers with larger pages, which until
-now the reopen failure kept out of this state.
-
-Should the two paths match? One option is for mlx5e_queue_mem_alloc() to
-accept the PTP/HTB configurations that a full reopen allows. Another is
-to refuse PTP, tx_port_ts and HTB changes while a memory provider is
-bound.
-
->  		if (err)
->  			goto err_close_channels;
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216114211.1482684-1-bjorn%40kernel.org
+Best regards
+Ridong
+
