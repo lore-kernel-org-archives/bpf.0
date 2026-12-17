@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527206;
-	b=mHry/F4sR/CHPoyhBoy3+/Q+u/i3yDQ52PJcN7Tf5DkS7iI15jNRXMulUbDNSAfmdh/O
-	 doqR3zRHWDmVJt7zvq8kFFqmJaJzmi2FYuVnoujJnUGSbUIcs5UPRt92I6UUqOn9NKLLR
-	 yT7RMu6O27q+uRWMP7M3HHuhr8LqMF70gTaowC2IOeWt3q2Y5YRsVKRWkjQUOIkcMlX4s
-	 o2kv8/0vThspW9rrEB6Gt67TXbYjAd16ZzByZoAm2NWP3VQk67EJhVdDpLUXwovNjkcu9
-	 bf22JwCH0P7tsEhNW/XcBd5ebStOYolizer3TU4lJ6/EtWWWLHl3UI4PKh/BSR4Ps8A==
+	t=1797527208;
+	b=KX0xWiDZw98GwkSSA5d32fmvrQhv85Q/wmgckUUB65Q/B5sefumgukTtjpkSuk8VYxPO
+	 QhRRj5Mm5fLmHhmjXPyoz0iei/c7rd+wpMFTcVsa5gPbXRjaimBpMvpgCtlIJhz7K1rIn
+	 dJXxQsULdiobwS5jwJ4zqwBhKZIdcU/YbYNgVmUZxHkB1Ib9+5+UfMD5jhGbXWwLZM4ZM
+	 8BywPA1cbYNhNPZwtXc5bakNbApRyPPu6bRAeOacJ6N+cq8OeMtqTZvEWvpYW6lPn94Am
+	 XtJ+blmCvPSvw52eRDDCtOebMf+hUYHlfBpMOZJRR19Hwpn0HARKjqsfQ1eCaBdmCwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527206;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527208;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=ARiiVmWrzCKapfgENP/+CjvyzkGDeGpuJR8ZjFR8dFI=;
-	b=JwsRbDpROi5DNNrIxExnYw3Gy6V3XhbkSQKy3Vb9wrrcSK+oGpVK4JeavY0S07YTcfEK
-	 eCOLkop9HHP8B9ZjrA5byPq+uvvnko14aoUQrZB+I+3pRpTfQ31Bq/hntK2PxtnAzCwLZ
-	 gj7jZlQp4JyQg+tG7B4b7j9U3M8d8lCBPK4hAkXaqwfF925Vgg4s7ZXJkQsfLoUTc9gVM
-	 dWjLIGDb2NXO/8yYLNLBAdN+/xcJHoh7rwCWDDc52ZHhKsSzk86mY0PdoGbD77ADkbHDn
-	 dz4k8VITvnbj3+jquj/y0YTR96YYGxnBcXexMOTJhUWMFPjPD1nM2Vzs6fRQzM6rk2w==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=tO8bxGkDqvkIMRBLMuUL6FmE9x1FM/zE4iNTtB4Pa9E=;
+	b=0OSSceTG37E7bGvbSoDIOpsltNNWJ3s3Gnn2rOlxkD4bB6cGu2KPkV+1YR3LSFolbPeP
+	 qrB5weor3C+o8Oh7LJjYB1b+juyzLQRmXsXb0yRBWu/xiZQfjXqsbpQfiUwjHoTQ2NeHN
+	 1zPYy7njxLjkZ+i4tn+nhpornG7k256q2TF6XavKuFwDeuA2cxdOIRmQtjDgSPArI04L0
+	 DM+jIk1Z0Vwp+2apz8JyrTdjo7jzuAk6Cva1tUrQWQjMkWf1mJZ4p6DLCATTHx6BD4g9E
+	 45Aszkl3ayUoqhAvXTIeiVBONqsF6XSfQSa2yN5imsBm8rXVxrV0lIwYxKPQaXoMYyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UV2tIKF0;
-	arc=none smtp.remote-ip=74.125.227.7
-Received: from mail-vs2-f7.google.com (mail-vs2-f7.google.com [74.125.227.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HIDeocA3;
+	arc=none smtp.remote-ip=74.125.230.202
+Received: from mail-qk2-f10.google.com (mail-qk2-f10.google.com [74.125.230.202])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F4EA606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F4EA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3504606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:06:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3504606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UV2tIKF0
-Received: by mail-vs2-f7.google.com with SMTP id ada2fe7eead31-7d2cd77c3b7so882261137.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:06:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HIDeocA3
+Received: by mail-qk2-f10.google.com with SMTP id d75a77b69052e-5365ff8db40so4972411cf.1
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:06:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527205; x=1798132005; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ARiiVmWrzCKapfgENP/+CjvyzkGDeGpuJR8ZjFR8dFI=;
-        b=UV2tIKF0rlXuJ+DEPd5Mlky18hs1GhQYpAOVX184W3cESPD0ZDwCy1sdkQB8SuV3/s
-         jjzchYaHha78u+gqZ6jNIFiXJlqgNjYg/UfJKJWlB4ykEoXmrLucMGOqBt2B/b6qFyfQ
-         fGixW3sRfxk8xILnSd7hzNfMktQK7glmvwSRroSUTvLSq822k4L+y0v6UwQoZ6dRrhCO
-         01A/hX6hlfnnhLZDWA9dD11nWUZoqmsIl/84x1jGUhqR9wwK+qe1OHCKyBPxzwOUPirL
-         vqRXTp925+WKc9siGu99E7I6p1b9CHrMevAfRR/ieha3xAbpRyuIvsFDy5wCasGbpLia
-         4C/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527205; x=1798132005;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797527207; x=1798132007; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ARiiVmWrzCKapfgENP/+CjvyzkGDeGpuJR8ZjFR8dFI=;
-        b=1enoVW4HEJWt4OP8aRVgG9QImNDcbcEVYEGcn9BXMrAba1+x5M//U2l8RB6K91kf9Q
-         KDmNLMsf8tktpgCc2YQ0kr8d0P5UCuJvRFiqi20hFQ21LcOfi72oHhIjolXhSYB245GD
-         IuEMooiRR6A1HA5JvDuJud+UFHtsZe5Kw9aLrQHiujj0RsxpvbDJSaFX/3gqVtacUv9V
-         TD3RJLS6jX9rZcCAlarMZVAc0hPxUQrVOWtEi2KEK4FoeMoL7evcTytp8p9MGE6klSDD
-         Zvb1M2qijvD9W/FVYdTc7OBs0j1WSFHYwieSz4RgGKFs9HlyeE3M3cVwrrLQVmFxCovH
-         2zZw==
-X-Gm-Message-State: AB4q+uEyTXSI5IlaVwe17jhmnnLMKlhHU5y1ZWaVZYoNmzhwFQHQDo6r
-	WP+rNOO+2vOMYCyAI97KxnwrJbLBjplgQoaNMX7NLfJFhhy6ocsHWcNQ7DMxUt2Lv1g=
-X-Gm-Gg: AZFdTZehVEpbOO1+21vmAbW5SmioSE5AsgGxveb03gMG1ZkXSDM//j5SeC8Lbi1OQx5
-	+6DNe5v2W8T3LKXVvOqPvnYvJmlEoCCCE0cTvemvpWZ1Nn9OQTP6f3y5XIdYl3FbH483RFdtg36
-	AvGIQerDULshoVj1V9zrWJT8WgS5m0jGWneSFsNNg7v26lpITTJlH1sJ/cO6lqmMr+FxLV9E+t2
-	pBDUPC0ks9cgixX+zG8rhUwhAyfo+CACcJF0QX5guGzMzRadRZHNujU7wSmcFzpfVkQNMr56Hm/
-	g1Jb+69svfRmuCh91ovMxJ14wL1LJK/G1SMtOCGsCi+laeFt+O2jitpJyiS/jfFjTgOlse0bvi4
-	/LstxKE03kAobtp8jdhU+GQKp673cgyVfDwTsj7e05wPGVfr2RngO3g6kLkBTYf9vImVmB4ZmQ+
-	6l4rkiYgGz+2N/9Oa46uA8FUWa0xdTswv7vaaUnqLtWNgZYCzbv0IaxCjH8ncwD9Vj2d/pV1dRH
-	JsYEGWgPPF95qwJWqbRJoYezzGaW00/X23JtMV2eC1yfweZbG0kuHqJmldTXEOHwSZQWSAEwnI4
-	rowHoCXNSI08DdwN4EzyMyBobvbW8Oa7w+G+PUQG3H9ETnvFwCL2UOfGfUZtk9TCXxZhRTLZ/mm
-	IewMyzqeby38G/scoOJagsbaEY3slyjwmLsEGmoCl7yJOGbp9qeK6qvNahQ==
-X-Received: by 2002:a05:6102:32d4:b0:7db:2e75:9dd6 with SMTP id ada2fe7eead31-7dd6c3338aamr1322034137.17.1797527205145;
-        Thu, 17 Dec 2026 09:06:45 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:4f::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92443d00f62sm31920386d6.28.2026.12.17.09.06.44
+        bh=tO8bxGkDqvkIMRBLMuUL6FmE9x1FM/zE4iNTtB4Pa9E=;
+        b=HIDeocA3fEaMUcSHGUYtb+N7x4ihGwztz0PHgZrUiuAKKg+aycBdD+hGHyaZqjwZS9
+         ZU4FyaF1D7jnRNbtMORoYCVwLqtS74IkCk3sKbEyptTCmWYw+/JA68JUEhksoVKTV0UZ
+         b9G6MTnVuOiuv2H46VJGmx9PIKgMMp91W1zkYx3N3iiIcZ352jRUibALUDnnX85ualRg
+         bFNPzKJ6Ot2rpcX1OjrZGCHfAJs41JDKMhhaeUoOJ/7R4mv+kCE4cLEEVPcoxrhavAit
+         fJvLCUKqCgWucql3c/SZBDI5YYLBYgW+ulYOFxZqSTcgPdpB+n45994KzySqBmA+9KzI
+         6+fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527207; x=1798132007;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tO8bxGkDqvkIMRBLMuUL6FmE9x1FM/zE4iNTtB4Pa9E=;
+        b=ZAHlbVqPBY9FCM/yvQHseKsjMt1U6ZaKFfUv0vSJKmOygW1VgaV6QRrkbm+CQQnCau
+         iiQLP4BQOJGrsfU2XxAhhMyLfvH9UdAyyn0Newrg7/qFmv/Dya/EjnEMyk7uZnBjkpgz
+         S+lqX1VfsO8gK+ovcVsXegc68+fH12Q7sr/h7tZNn+zUfL463EzOoupAYM3qaYIdnNFJ
+         1awnxQuo8fF8PI1XGgUTVty+Fe+QcA3zymnR1uyR43e/SEpzEV+7Zi79LzL4p6YdijQy
+         edjitD9ss1I7TWIWIRsTh2+FyBEY+i8iCYk4b4a+lhyfIMdr71cRZnEcYhbnKDwi8O4L
+         FvlQ==
+X-Gm-Message-State: AB4q+uELSxuYV/Vkvqr1kw7aP4JOdePfr4R8KzED3IRaO6sl+nSAX5nF
+	QgqY5erbOEkb1MG1QE9y+HVhP27jrKBq+tl6pyot+SK15YdFcu6qcDEoWUx7Z7LoQP8=
+X-Gm-Gg: AZFdTZeYErvUuf6aC0bOwOSf20ovUcjo4005HawLCD9/FFUXFz7LF96PIUaCm5NZxXF
+	dqcf6ehCUwMc2NxWuNiTezLYc1YRjOTHgwYujtu8zd5MNum2aZpQTYD5IHbinZSBXc3VZ3zF2i/
+	aSwHuqmpjmWJGuaiBHO7eJhdSmatkYDEn9ChNqIMyasj2lwlhTjsbLwzdJkrphqqXMoScuqDYVw
+	GIJwDjjj5btWl9c18FlfxYqrvOsZeWCYRt/dGFTVZ9NrnkMzZQOGKtzXVCDZoBMFLDEId4wqa1N
+	O6SHKViyuHoI0JuV6xezudvxowbXVW8WSbYGfi1d9R3LMxQOfxuuJJj3Hn7nIuugG4/hDvcAROn
+	qycF3ZE8Ik6p8/U5XAYEW4HNo5TW8Bp3/C3oQdNXued0G2wm5wUlbfzFafn/0UHA1ZXgIMNX8ej
+	Pm1DOGuLw+ufCQYWI9H52Abl57hBIIlrS3OGlPZd2gSSkIc8Khda5+QDcRBo4DliZ5Iua927oyF
+	qOqRk+4di4rGDJDooFYTgdIz9/L1cMOt78o9EcZNKwKn0bPzs/IVGDP1jtqByi+JcQJuIBDLnNF
+	9g21YPmOe6nHCn+Sq45KZK+cKCNVOUd0ETGVPCgfUHXLuIowOLhMr7U05xKHwLEwSsaFaQksTPF
+	raB9lUyJL1KnFe2VXc61GGozmALf59ZAnYsJEFHHe5gcJdmOuZwQ+5gmudQ==
+X-Received: by 2002:a05:622a:1aa6:b0:560:1f2f:d190 with SMTP id d75a77b69052e-56050a11b01mr43591491cf.18.1797527206705;
+        Thu, 17 Dec 2026 09:06:46 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:42::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09cef6sm49453201cf.11.2026.12.17.09.06.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:06:44 -0800 (PST)
+        Thu, 17 Dec 2026 09:06:46 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -87,10 +88,12 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 00/36] BPF typed arenas
-Date: Thu, 17 Dec 2026 18:06:02 +0100
-Message-ID: <cover.1797527075.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 01/36] bpf: Allow the atomic exchange instruction on kptr fields
+Date: Thu, 17 Dec 2026 18:06:03 +0100
+Message-ID: <0da9d8cf37b6a7b18b6836bfd5936ccefd08273c.1797527075.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
+In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
+References: <cover.1797527075.git.memxor@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -100,231 +103,250 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11475; h=from:subject:message-id; bh=I1VtKnzt2uXhTZh49LST7OrSDKZe0QdSz630HNHjWKc=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTMXqgI3o7E+TJ+zS3HZqw7F8oTufXu99tjbb9MGForCn IrPYOkpZGMS4GGTFFFlK/u9jMj5R+TvQdhk3zBxWJpAhDFycAjCRbx8ZGfa/unWnLnSP+P4XNR3bLd 4cc7h+t51B5l31b0bd/iNRW7cw/PeKuPF4+ZU1JxbOmuYglq2UcPPfpZUReu2vlTh8M+9sUeYEAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10112; h=from:subject:message-id; bh=CFl9ymEtf+yguWcMtIj+qd10gmuFcuVbdMkN+6jaq5g=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTCV1ierGe/vP+FalCe1YpqX1Mr7KvCpAYIGLmoN30dqM 7OcdpSwMYlwMsmKKLCX/9zEZn6j8HWi7jBtmDisTyBAGLk4BmMiaVIZ/pr1C2WvqpnlFv+aZeuLsz1 kfF7/Oq+YK61z7pEhoY7RfGsM/RY+VKoGqoYX3T/rXfl4hsyb5yY8VsyM5Qzp0N2Wwn9rJAgA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-This series introduces the concept of 'typed arenas', which is in
-summary a sparsely mapped slab of objects of the same type (T, defined
-by the program) which contain trusted kernel objects inside them.
+A referenced kptr moves into and out of its field with bpf_kptr_xchg().
+The JITs that support it inline the helper to a single atomic exchange
+instruction. A program can emit that instruction itself, for example
+with __sync_lock_test_and_set() on a kptr field, but it is rejected:
+an atomic access to a kptr field is not allowed. Accepting it lets such
+programs avoid the helper call, and gives the verifier one set of rules
+for both forms.
 
-Runtime SFI instrumentation is used to ensure that accesses to such
-user-defined objects are type safe, and at offsets known to the verifier.
-In turn, this ensures that kernel invariants that need to be upheld when
-accessing trusted kernel objects within these types can continue to be
-enforced by the BPF verifier. To ensure flexibility in managing the
-lifetime of individual objects, the program can control the lifetime of
-pages backing such types at runtime without additional constraints.
+Accept 'src_reg = xchg(dst_reg + off, src_reg)' on a referenced kptr
+field, for the destinations that bpf_kptr_xchg() takes and with its
+rules. src_reg is NULL or a referenced pointer of the field's type. It
+gets the old pointer, which may be NULL and which the program owns from
+then on. The instruction is accepted only for JITed programs with
+CAP_BPF on 64-bit JITs that inline bpf_kptr_xchg().
 
-Together, this primitive allows users to construct data structures and
-object graphs that freely intermix aliasing of types from arena with
-types that embed kernel objects within them, without placing
-restrictions on how individual objects can be aliased or restricting
-control over the lifetime of extension objects.
+In front of a call that releases a reference, the verifier adds
+instructions that clear the hidden slot of the reference, with R0 as a
+temporary register, since the call clobbers R0 anyway. The exchange
+instruction releases a reference without clobbering R0, so a function
+in which it releases a reference gets no hidden slots for references.
+Its landing pads release through the registers and stack slots that
+hold the pointers, and the program is rejected where that is not
+enough.
 
-Suppose we build a hash table in an arena and want each entry to
-hold a reference to a task.
+The instruction can also move a reference of a caller into the field
+without a call. check_arena_site() pushes one cancelled copy of the
+state for a stretch of accesses to arena in which nothing changes what
+the callers hold, and a call ends the stretch. Such a release ends it
+too.
 
-        struct entry {
-                __u64 hits;
-                struct task_struct __kptr *task;
-                struct entry *next;
-        };
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+---
+ kernel/bpf/pads.c     |  10 ++++
+ kernel/bpf/verifier.c | 126 ++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 130 insertions(+), 6 deletions(-)
 
-We can keep the bucket array in the ordinary arena, shared with
-user space. To walk a bucket chain, we read the offset of the first
-entry from the bucket and cast it to a pointer to struct entry.
-
-        struct entry *p = bpf_arena_type_cast(off, struct entry);
-
-There are a few things we'd like to ensure here.
-
- * Two lookups may return pointers p and q to the same entry.
-   Whatever offsets user space writes into the buckets, p->hits
-   and q->task must never alias.
-
- * The kernel must be able to drop the task reference even if we
-   lose every pointer to the entry.
-
- * We should be able to free a page even if we retain pointers to
-   every entry on it.
-
-We can let the program allocate and free pages independently of the
-pointers it holds if we fix the layout at each virtual address for
-the lifetime of the map. The map reserves a kernel-only 4 GiB region
-for each type T used in a typed arena.
-
-Confining p to the region for struct entry still allows it to point
-eight bytes into *q, in which case p->hits++ overwrites q->task.
-We also need p to point to the start of a slot. Rounding sizeof(T)
-up to a power of two lets us bound and align the offset with a
-single 32-bit AND. For struct entry we get 32-byte slots and the
-cast reduces to
-
-        base + ((u32)off & -32)
-
-The verifier determines the base from the program's BTF and the type
-ID in the cast. The offset selects an entry at runtime. Since every
-entry has the same layout, the verifier can check each field access
-as it would for a map value. It allows p->hits++ and rejects a direct
-store to p->task.
-
-If p and q alias, the atomic exchange in bpf_kptr_xchg(&p->task, NULL)
-ensures we cannot take the same reference again through q. The
-verifier tracks the returned task reference as usual.
-
-To walk the chain we load p->next, which is a scalar to the verifier,
-test it against NULL and cast it again. A cast of NULL yields the
-first entry, so the test comes first. Casting a pointer that already
-points to the start of an entry costs nothing.
-
-When freeing a page or destroying the map, the kernel walks the
-slots using the same BTF layout to drop any remaining references.
-It never needs to follow a link in the hash table.
-
-A stale pointer can refer to a new entry. Handling reuse is up to
-the program. If the page is absent, an access by the program cancels
-the program, as in an ordinary arena. For a helper or kfunc, the
-fault maps in scratch storage with the same layout, and the program
-is cancelled when the call returns. Scratch can itself hold kptrs, so
-we leave it mapped until map destruction and skip it on allocation.
-
-A kptr exchange touches the field once. A timer helper could start
-on one timer and finish on another in scratch if we unmapped the
-page between accesses. The helpers run in an RCU read-side section,
-so on free we mark the pages as free, wait for a grace period, and
-only then unmap them and cancel the callbacks. A callback can be set
-only on an allocated object, so none is set on a freed object or in
-scratch. bpf_spin_lock, lists and rbtrees are not supported yet.
-
-Objects can span pages, but each async field must fit in one page.
-This version targets x86-64 and arm64. Preparing the page tables
-up front costs 8 MiB per type on x86-64 with 4 KiB pages. Allocating
-them on demand is separate work.
-
-Patches 1-2 allow the atomic exchange instruction on kptr fields.
-Patches 3-9 cancel a program when kernel code it called faults in
-arena. Patches 10-24 cover the arena layout and patches 25-28 the
-verifier. Patch 29 adds libbpf support and patch 30 the page
-allocator. Patches 31-33 add async objects and patches 34-36 are
-selftests.
-
-The selftests need no compiler change. The Clang changes that add a
-builtin for the cast are at:
-https://github.com/kkdwvd/llvm-project/tree/typed-arena
-
-Changelog:
-----------
-RFC v1 -> v1
-RFC v1: https://lore.kernel.org/bpf/20260926233503.3114147-1-memxor@gmail.com
-
- * Give each type in a program's BTF its own 4 GiB region per map.
-   This removes the shared 4 GiB limit and the typed_arena_size tag.
- * Share the range tree, page table walks and deferred frees with
-   ordinary arenas.
- * Back multi-page objects with individual pages so they no longer
-   require a physically contiguous allocation.
- * Support bpf_timer, bpf_wq and bpf_task_work in addition to kptrs.
- * Cancel the program on a fault in a typed arena object, and when a
-   helper or kfunc it called faults in arena.
- * Allow the atomic exchange instruction on kptr fields.
- * Run the selftests without the Clang changes by using a cast macro
-   and resolving the local BTF type ID at load time.
- * Miscellaneous bug fixes.
-
-Kumar Kartikeya Dwivedi (36):
-  bpf: Allow the atomic exchange instruction on kptr fields
-  selftests/bpf: Exchange a task kptr with the atomic instruction
-  bpf: Cancel the program when kernel code it called faults in arena
-  bpf: Read and change return addresses saved by return tracers
-  bpf, x86: Return to the landing pad of a call that faulted in arena
-  arm64: stacktrace: Find the BPF frame of a kfunc in
-    arch_bpf_stack_walk()
-  bpf, arm64: Return to the landing pad of a call that faulted in arena
-  bpf, arm64: Return to the landing pad through a BPF trampoline
-  selftests/bpf: Check that a kfunc fault in arena cancels the program
-  mm/vmalloc: Add get_vm_area_align()
-  bpf: Move the arena's kernel range into struct arena_base
-  bpf: Store the start and end of an arena's kernel range
-  bpf: Factor out the initialization of an arena's kernel range
-  bpf: Factor out the fault lookup of an arena's kernel range
-  bpf: Factor out the PTE walks that map and unmap arena pages
-  bpf: Pass the kernel range and a fixed flag to arena_adjust_tree()
-  bpf: Factor out queueing a deferred arena free
-  bpf: Add struct bpf_typed_arena and describe its layout
-  bpf: Let an arena map register typed arenas
-  bpf: Free a typed arena that only failed loads have used
-  bpf: Split a typed arena's field record by page
-  bpf: Map scratch memory at a typed arena slot without a page
-  bpf: Count typed arenas in the memory usage of an arena map
-  bpf: Name the struct when kernel code faults in a typed arena
-  bpf: Add a typed arena pointer type and check accesses through it
-  bpf: Cancel the program on a fault in a typed arena object
-  bpf: Leave a 64-bit immediate load into AX alone in constant blinding
-  bpf: Add the arena_type_cast instruction
-  libbpf: Relocate local BTF IDs in arena_type_cast instructions
-  bpf: Add bpf_typed_arena_alloc_pages() and
-    bpf_typed_arena_free_pages()
-  bpf: Share the callback setup of timers, workqueues and task work
-  bpf: Add bpf_obj_free_internal_structs() for an object and its record
-  bpf: Allow timers, workqueues and task work in typed arena objects
-  selftests/bpf: Test typed arena casts and registration
-  selftests/bpf: Test typed arena objects
-  selftests/bpf: Test async fields in typed arenas
-
- Documentation/bpf/kfuncs.rst                  |   10 +-
- Documentation/bpf/verifier.rst                |   10 +-
- arch/arm64/kernel/stacktrace.c                |   57 +-
- arch/arm64/net/bpf_jit_comp.c                 |  271 +++-
- arch/x86/net/bpf_jit_comp.c                   |  183 ++-
- include/linux/bpf.h                           |   80 ++
- include/linux/bpf_verifier.h                  |   38 +-
- include/linux/filter.h                        |   15 +
- include/linux/vmalloc.h                       |    2 +
- include/uapi/linux/bpf.h                      |   10 +
- kernel/bpf/arena.c                            | 1199 +++++++++++++++--
- kernel/bpf/btf.c                              |   12 +-
- kernel/bpf/core.c                             |  174 +++
- kernel/bpf/disasm.c                           |    9 +
- kernel/bpf/fixups.c                           |  122 +-
- kernel/bpf/helpers.c                          |   64 +-
- kernel/bpf/log.c                              |    5 +-
- kernel/bpf/pads.c                             |   49 +-
- kernel/bpf/syscall.c                          |    7 +
- kernel/bpf/verifier.c                         |  661 ++++++++-
- mm/vmalloc.c                                  |   21 +
- tools/include/uapi/linux/bpf.h                |   10 +
- tools/lib/bpf/bpf_helpers.h                   |   12 +
- tools/lib/bpf/relo_core.c                     |   11 +-
- .../testing/selftests/bpf/bpf_experimental.h  |   43 +
- .../bpf/prog_tests/arena_kfunc_trace.c        |  113 ++
- .../selftests/bpf/prog_tests/task_kfunc.c     |   37 +-
- .../selftests/bpf/prog_tests/typed_arena.c    |  662 +++++++++
- .../selftests/bpf/prog_tests/verifier.c       |    8 +
- .../testing/selftests/bpf/progs/arena_kfunc.c |   96 +-
- .../selftests/bpf/progs/arena_kfunc_trace.c   |  129 ++
- .../bpf/progs/arena_kfunc_trace_fexit.c       |   24 +
- .../selftests/bpf/progs/task_kfunc_failure.c  |  140 ++
- .../selftests/bpf/progs/task_kfunc_success.c  |   64 +
- .../testing/selftests/bpf/progs/typed_arena.c |  264 ++++
- .../selftests/bpf/progs/typed_arena_async.c   |  200 +++
- .../selftests/bpf/progs/verifier_arena.c      |   77 ++
- .../bpf/progs/verifier_typed_arena.c          |  853 ++++++++++++
- .../selftests/bpf/test_kmods/bpf_testmod.c    |   82 ++
- .../bpf/test_kmods/bpf_testmod_kfunc.h        |    5 +
- tools/testing/selftests/bpf/typed_arena.h     |   17 +
- 41 files changed, 5527 insertions(+), 319 deletions(-)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/arena_kfunc_trace.c
- create mode 100644 tools/testing/selftests/bpf/prog_tests/typed_arena.c
- create mode 100644 tools/testing/selftests/bpf/progs/arena_kfunc_trace.c
- create mode 100644 tools/testing/selftests/bpf/progs/arena_kfunc_trace_fexit.c
- create mode 100644 tools/testing/selftests/bpf/progs/typed_arena.c
- create mode 100644 tools/testing/selftests/bpf/progs/typed_arena_async.c
- create mode 100644 tools/testing/selftests/bpf/progs/verifier_typed_arena.c
- create mode 100644 tools/testing/selftests/bpf/typed_arena.h
-
-
-base-commit: d4c2f1852c7e4fac2c291eb804715c485a54ac01
+diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
+index b7cb5186fd8c..bd5d9e0dfa24 100644
+--- a/kernel/bpf/pads.c
++++ b/kernel/bpf/pads.c
+@@ -1920,6 +1920,16 @@ void bpf_pad_note_release(struct bpf_verifier_env *env, int idx)
+ 		released_arg_of_caller(env, idx);
+ 		return;
+ 	}
++	/*
++	 * The insns in front of a call that releases a reference clear its slot, with R0 for a
++	 * temporary register, which the call clobbers anyway. The atomic exchange insn of a kptr
++	 * releases without a call, see check_kptr_xchg(), and the program may still need R0 there.
++	 * So the function gets no hidden slots for references.
++	 */
++	if (env->prog->insnsi[env->insn_idx].code != (BPF_JMP | BPF_CALL)) {
++		sub->no_slots |= BIT(group);
++		return;
++	}
+ 	obj = find_obj(st, ref, &addr);
+ 	/* irq flags that a lock saved are the second word of its slot */
+ 	if (ref->type == REF_TYPE_IRQ && obj && obj->spilled_ptr.irq.kfunc_class == IRQ_LOCK_KFUNC)
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index cc2aa0391b43..41734573670c 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -211,6 +211,8 @@ static int acquire_reference(struct bpf_verifier_env *env, int insn_idx, int par
+ static int __release_reference_nomark(struct bpf_verifier_state *state, int id);
+ static int release_reference_nomark(struct bpf_verifier_env *env, int id);
+ static int release_reference(struct bpf_verifier_env *env, int id);
++static int release_reg(struct bpf_verifier_env *env, struct bpf_reg_state *reg,
++		       bool convert_rcu, bool release_dynptr);
+ static int invalidate_reference(struct bpf_verifier_env *env, int id);
+ static u32 reg_lifetime_id(struct bpf_verifier_env *env,
+ 			   const struct bpf_reg_state *reg);
+@@ -8171,10 +8173,97 @@ static int check_store_reg(struct bpf_verifier_env *env, struct bpf_insn *insn,
+ 	return err;
+ }
+ 
++static bool is_kptr_xchg_dest(enum bpf_reg_type type);
++
++/*
++ * 'src_reg = xchg(dst_reg + off, src_reg)' on a referenced kptr field is bpf_kptr_xchg() as an
++ * instruction, the one that the helper is inlined to. Returns the field, or NULL if the insn is
++ * not such an exchange and is checked as any other atomic.
++ */
++static struct btf_field *kptr_xchg_field(struct bpf_verifier_env *env, const struct bpf_insn *insn)
++{
++	const struct bpf_reg_state *reg = reg_state(env, insn->dst_reg);
++	const struct btf_record *rec;
++
++	if (insn->imm != BPF_XCHG || BPF_SIZE(insn->code) != BPF_DW ||
++	    !tnum_is_const(reg->var_off))
++		return NULL;
++	if (!is_kptr_xchg_dest(reg->type))
++		return NULL;
++	rec = reg_btf_record(reg);
++	if (IS_ERR_OR_NULL(rec))
++		return NULL;
++	return btf_record_find(rec, reg->var_off.value + insn->off,
++			       BPF_KPTR_REF | BPF_KPTR_PERCPU);
++}
++
++/*
++ * The field takes the pointer of src_reg, which is NULL or one that the program owns. src_reg
++ * gets the old pointer, which may be NULL and which the program owns from then on, like R0 of
++ * bpf_kptr_xchg().
++ */
++static int check_kptr_xchg(struct bpf_verifier_env *env, struct bpf_insn *insn,
++			   struct btf_field *field)
++{
++	struct bpf_reg_state *regs = cur_regs(env), *src = &regs[insn->src_reg];
++	bool convert_rcu;
++	int err, id;
++
++	/* only these JITs inline bpf_kptr_xchg() to this insn */
++	if (!env->bpf_capable || !env->prog->jit_requested || BITS_PER_LONG != 64 ||
++	    !bpf_jit_supports_ptr_xchg()) {
++		verbose(env, "atomic exchange of the kptr at off=%u needs CAP_BPF and a JIT that inlines bpf_kptr_xchg(), use bpf_kptr_xchg()\n",
++			field->offset);
++		return -EOPNOTSUPP;
++	}
++	if (insn->src_reg == insn->dst_reg) {
++		verbose(env, "R%d cannot be exchanged with a kptr of its own object\n",
++			insn->src_reg);
++		return -EACCES;
++	}
++	if (!bpf_register_is_null(src)) {
++		if (!reg_is_referenced(env, src)) {
++			verbose(env, "R%d must be NULL or a referenced pointer for the kptr at off=%u\n",
++				insn->src_reg, field->offset);
++			return -EACCES;
++		}
++		if (map_kptr_match_type(env, field, src, insn->src_reg))
++			return -EACCES;
++	}
++	err = save_aux_ptr_type(env, regs[insn->dst_reg].type, false);
++	if (err)
++		return err;
++	mark_non_stack_access(env, env->insn_idx);
++	convert_rcu = in_rcu_cs(env) && (src->type & MEM_ALLOC) && (src->type & MEM_PERCPU);
++	err = release_reg(env, src, convert_rcu, false);
++	if (err)
++		return err;
++
++	err = check_reg_arg(env, insn->src_reg, DST_OP);
++	if (err)
++		return err;
++	mark_reg_known_zero(env, regs, insn->src_reg);
++	src->type = PTR_TO_BTF_ID | PTR_MAYBE_NULL;
++	if (!btf_is_kernel(field->kptr.btf)) {
++		src->type |= MEM_ALLOC;
++		if (field->type == BPF_KPTR_PERCPU)
++			src->type |= MEM_PERCPU;
++	}
++	src->btf = field->kptr.btf;
++	src->btf_id = field->kptr.btf_id;
++	id = acquire_reference(env, env->insn_idx, 0);
++	if (id < 0)
++		return id;
++	src->id = id;
++	bpf_pad_note_acquire(env, src);
++	return 0;
++}
++
+ static int check_atomic_rmw(struct bpf_verifier_env *env,
+ 			    struct bpf_insn *insn)
+ {
+ 	struct bpf_reg_state *dst_reg;
++	struct btf_field *kptr_field;
+ 	int load_reg;
+ 	int err;
+ 
+@@ -8207,7 +8296,8 @@ static int check_atomic_rmw(struct bpf_verifier_env *env,
+ 		}
+ 	}
+ 
+-	if (is_pointer_value(env, insn->src_reg)) {
++	kptr_field = kptr_xchg_field(env, insn);
++	if (!kptr_field && is_pointer_value(env, insn->src_reg)) {
+ 		verbose(env, "R%d leaks addr into mem\n", insn->src_reg);
+ 		return -EACCES;
+ 	}
+@@ -8224,6 +8314,9 @@ static int check_atomic_rmw(struct bpf_verifier_env *env,
+ 	if (err)
+ 		return err;
+ 
++	if (kptr_field)
++		return check_kptr_xchg(env, insn, kptr_field);
++
+ 	load_reg = bpf_atomic_load_reg(insn);
+ 	if (load_reg >= 0) {
+ 		/* check and record load of old value */
+@@ -9748,6 +9841,21 @@ static const struct bpf_reg_types *compatible_reg_types[__BPF_ARG_TYPE_MAX] = {
+ 	[ARG_PTR_TO_CTX_OUT]		= &ctx_out_types,
+ };
+ 
++/*
++ * Is @type a destination that bpf_kptr_xchg() takes, see check_reg_type()? The atomic exchange
++ * insn takes the same ones, see kptr_xchg_field().
++ */
++static bool is_kptr_xchg_dest(enum bpf_reg_type type)
++{
++	const struct bpf_reg_types *dest = compatible_reg_types[ARG_KPTR_XCHG_DEST];
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(dest->types) && dest->types[i] != NOT_INIT; i++)
++		if (type == dest->types[i])
++			return true;
++	return false;
++}
++
+ static void bpf_diag_call_arg(struct bpf_verifier_env *env, u32 insn_idx, argno_t argno,
+ 			      const char *call_name, const char *reason,
+ 			      const char *suggestion)
+@@ -11526,9 +11634,14 @@ static int release_reference_nomark(struct bpf_verifier_env *env, int id)
+ 	struct bpf_verifier_state *state = env->cur_state;
+ 	int i;
+ 
+-	for (i = 0; i < state->acquired_refs; i++)
+-		if (state->refs[i].type == REF_TYPE_PTR && state->refs[i].id == id)
+-			bpf_pad_note_release(env, i);
++	for (i = 0; i < state->acquired_refs; i++) {
++		if (state->refs[i].type != REF_TYPE_PTR || state->refs[i].id != id)
++			continue;
++		bpf_pad_note_release(env, i);
++		/* A caller holds less from here on, see check_arena_site(). */
++		if (i < cur_func(env)->entry_refs)
++			cur_func(env)->fault_edge = false;
++	}
+ 	return __release_reference_nomark(state, id);
+ }
+ 
+@@ -22540,8 +22653,9 @@ static int check_may_goto_site(struct bpf_verifier_env *env)
+  * A program can have thousands of such accesses. So nothing is recorded where no state holds
+  * anything: the landing pad releases nothing. If a state that holds something comes after states
+  * that passed without a record, the pass is repeated and all states record, see bpf_pad_visit().
+- * And one cancelled copy of the state serves a stretch of insns without a call or a store to the
+- * stack of a caller ('fault_edge'), because only those change what the caller gets.
++ * And one cancelled copy of the state serves a stretch of insns without a call, a store to the stack
++ * of a caller or a release of a reference of a caller ('fault_edge'), because only those change
++ * what the caller gets. The exchange insn of a kptr releases without a call.
+  */
+ static int check_arena_site(struct bpf_verifier_env *env, const struct bpf_reg_state *reg)
+ {
 -- 
 2.53.1-Meta
 
