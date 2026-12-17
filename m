@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527215;
-	b=011oJzQoWJ29XWQufsPbx/F6gyiNpnkER3YoqyibyXJzQGFSzzIfKEYbJHsGK+ZDrTfb
-	 qYqEIKG7K1YSeF2YteCErwjN872rAmjHO89QAn7M6Zzbm2V7f27z5i4ycwGv4ZpmKz5Ky
-	 0qogPlIlV3QFRG1Tv+lTba3p0tM0qv+sAU483QQ8IbAgRdwWva6Ot4M2cvdzdU9o1PZdY
-	 CPciFCHIhdZMEOrNHrcZW367wDneh/oY19gAbc8a2/oodxU2+z8X23gM3rYDzoCEYYNZ3
-	 raWob4nZCWZpF4L02BU/PeguxkHSkEUugokMbmXkOyFuk/GPkTmzamREMr7Ym81komA==
+	t=1797527217;
+	b=JW0mfNK1pQa0+ceLLYSmLWP3oTGplcs6mdbFciGd2GEbRUEu2fUlaxcvbMhgg/XQDxka
+	 Fg+vGdbGTw4Wg8CKkE/FgHkFvbK0LwmOVxKaw5DhKfjnH+eO+xCtnfoHaxBrneU/KH2R7
+	 Biq2Zz+HWfHtjnjl9aV7f0s+DLPDkMzn68aPqTIekJtr7igw1TxR+fV3KMfYJdAznmrm5
+	 jB20kw528sEmbSfl7xxdyoDEWC2mKsm/s1nzWV8bndRfgG/5Y76p63M0NAEItf6r14Xbj
+	 y2QSTOW/mqi9Bh5Ek3koOVDspUwp+biUeK6Vo2X7CzGi0lmackEn+6MRS4ClGrNQktw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527217;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=jvcV8TluQ8WnMS0ySRb+xhFAFjUY6FytV6UQk5hATz0=;
-	b=kTbtTSUvK4y/G5zfQszCSyswLwSlS2QpQxRAxfdNIlZ4BisLguXwFlYpWmgy9i1YORiT
-	 mIZeG9YTygdtkjosmhBHeGHyaPOauaSMCesuKzKn4eg5DL2cMcrR10fygrHr5jfrEx8WY
-	 cTX4BOU0L3nGPQnewWT4UGqJyZN5eaC2wQOZTu3/+jgTFwlawdbhL0eIcJOkJELbV9mkZ
-	 jubmFwxqUJpjRgt9aZLWPY/c1gLO93alZWEYWr8lfjIYGbSrjwBnR/Hq39Wc69SBC+atd
-	 291q4e95RVJSkwbfOjTYSIgAPvMgEd/owoEQSQ2rf5QPu3CB/CSQVbBswYem1g+QlRg==
+	bh=h6W22/3eGKbyWyeTkFUJDVulS1CemgGNulctCcwwKzc=;
+	b=TCNLOMDIbTGMtr8L6DRLSV/vswLeWgJzPQnpSnUP5H7Lx5jO7Ht6sXjgFIO72xHSkpp3
+	 ZaiDqnhvo/8+IhU/mNUpMI7THM9h21hOCmp9J92aujqoCP7h6PAtJdT/VHvxKWrGMLKq/
+	 spMZAZGZpNDH9kFdxXNc4Ex3E/KVqcdBavHhUEd28P/zP9jife0M1lOCwQjeBLkd549q1
+	 dvgJkcyy2JImHZvj5XjiU6iFSeeWy7Nk3YZ+7wwFwxQ2H4V6KalOQ4yVq+qCrLwZ8cMdA
+	 GzipcPzhugV1cJ7xv6/UzM83P1G1MWXWXuGOMSWaZCobP0+DMFDXKuPHsYjJIVAVbVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sN4JUvgA;
-	arc=none smtp.remote-ip=74.125.227.11
-Received: from mail-vs2-f11.google.com (mail-vs2-f11.google.com [74.125.227.11])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FSId36UY;
+	arc=none smtp.remote-ip=74.125.230.199
+Received: from mail-qk2-f7.google.com (mail-qk2-f7.google.com [74.125.230.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D92C606A32D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:06:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D92C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0FB606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:06:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0FB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sN4JUvgA
-Received: by mail-vs2-f11.google.com with SMTP id ada2fe7eead31-7dbb454c7d3so185545137.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:06:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FSId36UY
+Received: by mail-qk2-f7.google.com with SMTP id af79cd13be357-945f95a738bso54344485a.0
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:06:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527214; x=1798132014; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527216; x=1798132016; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jvcV8TluQ8WnMS0ySRb+xhFAFjUY6FytV6UQk5hATz0=;
-        b=sN4JUvgAipx7K4MYnB8ItqA4/kq3k7e2H0EWaGhuSLxUlstKFp/pCPN5E4LGUsB8H4
-         1eRB4+ZVRY0HgyugetttMDhIiKWNI6JvGGqWC5aEqJd403KVV3lrd9lZtHI2OmEwtogx
-         EkvTgXGgyKystlssKjaeBlMr3iqi25ZYZfw3Df9HScPRrwqyltLbYMBeXeqKd/yX9tGS
-         sIFFt5lq3F2rmyLOLtCW0hKyBJA+LEKOunoZd9EBTzI4rYF/ZJGdkb6W3DcA0POvR2fA
-         BIEALTuKAa5E4f4iuJ0SzdvmIa9V4ShIFpSL/cg6hHU6n4MU7XD3NYzLftUwQkfZxIt3
-         1ydQ==
+        bh=h6W22/3eGKbyWyeTkFUJDVulS1CemgGNulctCcwwKzc=;
+        b=FSId36UYUQ+C+ZH+FbaVtoeuChnC6x7i9bJi3hDQC/6wyZsXB9KLW/h0CZ2BZv02I4
+         pad7Ooe7XCoxEWhd/v4Nb+lLrbkaV59ZeIjFXqZbMEo5hVUanyx9sW0KKZWx7oPtJX35
+         9wyRO2g4ng6zzsBEn2rDa619czblqbdnKiw7dFCy/qIX+fzt/R1eWWuMnDkXWX18nrWw
+         1DGMmwXAYVnwzg58w7uzY+ntKk/RW5XICpoFvgYdJ6fhUS5MysYRWWdRlfTCF7ta3sXn
+         6U9PEh+yIX+fmcIxg3QJVzTUOMdO2E/TatSmLPWz/8WNqVGuOc6A6bRhVMFrLwg0HI0L
+         5L7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527214; x=1798132014;
+        d=1e100.net; s=20260707; t=1797527216; x=1798132016;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jvcV8TluQ8WnMS0ySRb+xhFAFjUY6FytV6UQk5hATz0=;
-        b=MVVKJCbxkKLskf2gqeMDkjBN1f5bue8rBIJjmbQ3PT2R+hZcRQxyhTiY0kZ7onMebH
-         OlRbMh8qKXnfQcwHK2P0SrMIeA8ZXXdMjF7auWlE5c5P9IT50+88iSVT/mwI9f+I6arI
-         fiAn0OOOROt6ZXmBOeEAo+TeaeYCPbm6Si6+tYlavR2n88kwegTzwAza59/DtKiwxr4F
-         LabJVRzQxyY6NqC/C035EhZqDyz2flfod4dogefZ0LBHryu3WidGD/PvzRAEK/11MLwP
-         jo6qi+fmbo0vwxvM+p+MxTAL6t8HLbofWky4YnEO25+fjKLtsRJ0RZyrSIQrEGzlBUY8
-         hj3g==
-X-Gm-Message-State: AB4q+uGaS1DvVnEc4Y0mCrS/HfFE00d686adgHdw5zdz5DsbQO4vP8XL
-	fdI5D1sBX1Lw4cQU1XoNHVnRKfuR4WMFxeravR7yMYCagSlAPh4RMvsW/bV23E8VWv8=
-X-Gm-Gg: AZFdTZc4v2ORhtOV7zOghONwgn4a6cOrZvaaTAF6Vc6JiwomiziyLoetoqMngvcQQyG
-	euKegQgPuji6Romqsy1Y+6MkB80G8O+GNwrUSKnGSgOB4cblUKxVMAJPhvdeE9KqeEKvGtBxmRU
-	5vYdd+5cufgH3C/QM8uvjCt3wyalm8x3XFDtkkB9qDMX29mvYWHjtTcgDyy64jTqx0CnedZ6KX5
-	t3/gljOn8D/4+UiTEXeSeprVjpNeHA4YQ1UhgQy5NYTPXUaHczDpusVfXV5teZEcgupG5bfCgvU
-	I5sytVI32ElHwrVVOKtU/eHAPnF4oXRNhe4mMP6ZCy+cIY6WAk7T5JGgJstYi2Z5/BQgVtjUreG
-	cnwSz+RjTbGO+GFipo18sqPrdItMJavNloXEdaSOmJHQNDGkmvvVolCICsM3x+eLySowJbxudSz
-	XrlSzm0I7IpLmZFCVMP3uzjVmYGoJp8zVpd4/YPpZIm4QAm6EUnk8dz9A1469VPRJ8O6zRQ7fU5
-	a+2JfP2zUhr0FgqI2d36iWmnv8mMMZXrfpadUuvYNCuffZJpQAh3f3HXyElcIKWqQRbz4fUVzk5
-	/mi8wyYrdm7QS/D3lnaYHvusf09l01WwG2MsmR94MkML4PghlnRWElTdF26sQuL73d5BgaWfjb2
-	vtzkiKyKE64+EvhYsS5CqxINdQp/AjRMn7GS3LWXBvtwH8yX05x1SFRYlPg==
-X-Received: by 2002:a05:6102:5090:b0:7c3:fc96:fbdc with SMTP id ada2fe7eead31-7dd6c346e02mr1279940137.37.1797527213955;
-        Thu, 17 Dec 2026 09:06:53 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:45::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d1b4bsm48283316d6.14.2026.12.17.09.06.53
+        bh=h6W22/3eGKbyWyeTkFUJDVulS1CemgGNulctCcwwKzc=;
+        b=p1MPa/kKgi9KVxwZmlDyuDJcIs6WlZtbKnX+jtZnP8XLOdOdew7C4+O44PEkv5s9JY
+         p9o+tgwj9fo0jlpKos40qM5JnbPkgbWe9tadZ6d7swS5djQDYnUZEGAYvQ09NQSfm0bx
+         PZYg0STFA1dNXZTWkSRHFyzOzyzDhqA8KyW3z4Unz2XyPEe2BoNeqCwG3iwuEE2xzbvm
+         rduzBZjusLxodeHCNWQe2RX50VDTNKcN7po5GitRIaGgE8JWRqxuGJ+NYjoRYypThOKE
+         hX2jS+2S/59AQcYsAwwSZW1+VuC7sDFYcjDleyyNGfqKzNC5LDGUvuMn3v3fsi8sM7GT
+         /yUg==
+X-Gm-Message-State: AB4q+uH/vYluQ0jA1bS6UGiomjuW+Ka5xC9NDtlKpZOgJM2ZwgB+nJsS
+	48gmhJTYKUL2LbG0Ws5iesoRht1xZCsHbzGMRRIH//+jKgIwAesskEMTtBx8qgmOCFY=
+X-Gm-Gg: AZFdTZeCHwsV0Q79p9mfFrsJrXdI9OKcwGzXddh598oiSVJSuSM8VIWl5J5LmZ2Asb7
+	boEY7k1ZU3BheirMpYDRUEpkHRAcRiZhU7YpU0mznLWrLFmTMfvgui5EIM/vzvrvZSAYIMr9uHw
+	jStojf3VC/2Ug5Kax2rYlxyW5JvhuVdlcHKMRZx9EHPbqY/9I4T2H6V5Rm02zmiXZaXt2XNoeWv
+	owhxxUT4Nfl1mxapHuL2TG8ileQiSDqArgF1Bd21PoanEH7TQO2u9Vpd36QHTjySqSbPYllX9tG
+	NE5w8885/gmFyakIAAfLXCCo9IKtYDoE4M090VdbUzVByCTDLSiuCQKu+7MQSDoHVwTGtvkyFc1
+	ycQFdMYv5cQc7kYwdam2UK6pzOZYh3WBLZ09o5FxLIBpPaLNnFQtAEnMnhsQhSDgnTbj9hDZltz
+	zMlW9YY23hGHyT/J6opvxfSh4ve4F4Gw3uDjK3tM1Km58+kLspgH56CX4HnY4HEKEEkPV1uGKmH
+	iC17hnPweT2sIMSGywL0bjpjNV6zU1su7H1FRFRbH7lK26P+7w+F4UCyaof6uI39jOgx6Wi17wY
+	mXQiNJLoiFRRPdE4Vr7n8ii9l2bw30/2vcc2tbK6kk8qImKS81QQvl6FWlCIbBY5joLwkbYCTIA
+	poY7XcwCuxyl73kzkUxy9jOtkqf3ebyRbcSBhWrkZKgrJT6cvkqED0Uf5h/c=
+X-Received: by 2002:a05:620a:6310:20b0:93f:3e45:a419 with SMTP id af79cd13be357-94f123df8eamr319676285a.38.1797527215534;
+        Thu, 17 Dec 2026 09:06:55 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:15::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ea7f459sm454776985a.26.2026.12.17.09.06.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:06:53 -0800 (PST)
+        Thu, 17 Dec 2026 09:06:55 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 05/36] bpf, x86: Return to the landing pad of a call that faulted in arena
-Date: Thu, 17 Dec 2026 18:06:07 +0100
-Message-ID: <34dc442287756af97c7ae8317e1ce8a53111e28e.1797527075.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 06/36] arm64: stacktrace: Find the BPF frame of a kfunc in arch_bpf_stack_walk()
+Date: Thu, 17 Dec 2026 18:06:08 +0100
+Message-ID: <53e7e8a5f8fed82a60434dde699c70465b91e476.1797527075.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
 References: <cover.1797527075.git.memxor@gmail.com>
@@ -103,180 +103,164 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7340; h=from:subject:message-id; bh=EUlrjjBNAmEJpNZYKbd0hOWyl7G1CQwVYkXHap4+4gQ=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTIVhzYLoGS+kMpk+//jF2PLPZ/PDGMeDHMd0hbVMNM+a p0zsKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZwIZwcQrARMzLGf5KZwvo2H75XDzr0UmHvvak04 9W5dvU3WKd2LlP0ZJhm8pnRoY5d2xjbzccvjR58xJjbtPJbbxLbphMveJa7d51yf5uWyMTAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7053; h=from:subject:message-id; bh=YClqmJsueGuO/tPaYDbaPakLqKOfgPo5KV0pGEpxEEA=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTHWi217On+16pX+P6Ps2H08Ild39XO+1rgNTYJsB4+kv thodpSwMYlwMsmKKLCX/9zEZn6j8HWi7jBtmDisTyBAGLk4BmIhEHiNDH/Pzi5Ztq5yUptszn7nm+e megJ1E4reNP+7w13XV/cnLZ2T4uqYzq0Pb9NDqs6cCwwvTv+eGlu3iql1iND3TrunfHGZeAA==
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-When a kfunc that a program called with an arena pointer faults in the
-arena, the arena page fault handler maps a scratch page and calls
-bpf_arch_cancel_caller() to make the call return to its landing pad.
-x86-64 does not implement the hook, so the program goes on with what
-the kfunc read from the scratch page.
+When a kfunc that a BPF program called faults in the program's arena,
+the arena page fault handler looks for the program with
+arch_bpf_stack_walk() and asks the JIT to make the call return to its
+landing pad. On arm64 the walk can miss the frame of the program, and
+it does not tell its callback where it read each return address from,
+which the JIT needs in order to change it. Only arch_bpf_stack_walk(),
+which only BPF uses, changes its output; other users of the unwinder
+see no difference.
 
-Implement it. The hook looks up the ARENA_EXKEY entry of the return
-address, walks the stack with the ORC unwinder to the frame that
-arch_bpf_stack_walk() found, which it recognizes by return address and
-stack pointer, and replaces the return address with the address of the
-landing pad, the target of the cancel_goto. An fexit or fmod_ret
-trampoline of the kfunc returns through the same return address slot
-after its programs, so it needs nothing.
+A function keeps its return address in x30 until its prologue saves it
+in a frame record, and a leaf function may never save it. When a leaf
+kfunc faults, the unwinder goes from the pc of the fault to the frame
+record in x29, which belongs to the program, and continues at the
+caller of the program. The frame of the program is never reported.
+Report it at an exception boundary whose pc is not in BPF code. If x30
+in the saved registers points into BPF code once its pointer
+authentication code is stripped, report a frame with that address and
+x29 of the saved registers. Skip that frame if the next frame record
+holds the same address, because the function has saved x30 already.
+x30 holds a BPF address only if BPF code called the interrupted
+function and the function has not made a call since.
 
-The call is left alone, and the fault only reported, when the code that
-faulted does not run under the call. The walk starts at the exception
-frame of the fault. If the frame of the program is an exception frame,
-the program was interrupted and made no call. If another exception
-frame comes before the program, the fault was in an interrupt that ran
-during the call. If another BPF program comes between the fault and the
-call, the code that faulted ran for that program, such as an fexit
-program of the kfunc. If the walk changes stacks before the program
-without an exception frame, the fault was in a softirq that the kfunc
-ran on the IRQ stack with local_bh_enable().
+The function graph tracer, which fprobes use, and kretprobes replace
+the return address with their trampoline when the traced function is
+entered. kunwind_recover_return_address() asks each of them once, so
+the pc of the frame of the program is still a trampoline when a
+kretprobe hooked the kfunc after the function graph tracer, or when
+tracers of a kfunc and of a function that it branches to hooked the
+same return address. Recover the pc of each frame record, and x30, with
+bpf_ret_addr_recover().
 
-A function return tracer of the kfunc may have replaced the return
-address with its trampoline. bpf_ret_addr_word() then finds the tracer
-entry by the address of the return address slot, and the hook changes
-the address saved there instead. The ORC unwinder recovers such an
-address through one tracer, or through a kretprobe that hooked the
-function before the function graph tracer, but not in the other order,
-nor through the tracers of a kfunc and of a function that the kfunc
-jumps to. It then reports the trampoline and cannot find the next
-frame, so the walk never reaches the program. arch_bpf_stack_walk() and
-the walk of the hook therefore recover the address with
-bpf_ret_addr_recover() and point the unwinder at it. The other users of
-arch_bpf_stack_walk() get the recovered address too.
+Pass the callback, in the sp argument that arm64 left at 0, the address
+of the word that each pc was read from: the return address in the frame
+record, or x30 in the saved registers. Where an exception came in, pass
+the address of the saved pc, with bit 0 set to mark the exception
+boundary. The callers in kernel/bpf do not look at sp, except that the
+arena page fault handler passes it on to bpf_arch_cancel_caller().
 
-Without CONFIG_UNWINDER_ORC, arch_bpf_stack_walk() finds no program,
-and the fault is only reported.
+To read the saved registers, keep them in state->regs while the source
+of the unwind state is KUNWIND_SOURCE_REGS_PC, and clear the field when
+the unwinder moves on to a frame record. kunwind_next_regs_pc() sets
+the field and clears it on the next line, and nothing reads it.
+
+The users of arch_bpf_stack_walk() see the extra frame only when the
+walk crosses such an exception boundary, and a different pc only where
+tracers replaced it. The arena page fault handler then finds the
+program behind a leaf kfunc or a chain of tracers, and
+bpf_stream_dump_stack() shows its frame.
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- arch/x86/net/bpf_jit_comp.c | 100 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 99 insertions(+), 1 deletion(-)
+ arch/arm64/kernel/stacktrace.c | 57 ++++++++++++++++++++++++++++++++--
+ 1 file changed, 54 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-index 1fd52d4a3372..3937bdd155ee 100644
---- a/arch/x86/net/bpf_jit_comp.c
-+++ b/arch/x86/net/bpf_jit_comp.c
-@@ -5906,6 +5906,42 @@ bool bpf_jit_supports_local_atomics(void)
- 	return true;
+diff --git a/arch/arm64/kernel/stacktrace.c b/arch/arm64/kernel/stacktrace.c
+index 3ebcf8c53fb0..95daaf521f0a 100644
+--- a/arch/arm64/kernel/stacktrace.c
++++ b/arch/arm64/kernel/stacktrace.c
+@@ -45,6 +45,8 @@ union unwind_flags {
+  * @kr_cur:      When KRETPROBES is selected, holds the kretprobe instance
+  *               associated with the most recently encountered replacement lr
+  *               value.
++ * @regs:        The registers saved at an exception boundary, when @source is
++ *               KUNWIND_SOURCE_REGS_PC.
+  */
+ struct kunwind_state {
+ 	struct unwind_state common;
+@@ -181,7 +183,6 @@ int kunwind_next_regs_pc(struct kunwind_state *state)
+ 	state->regs = regs;
+ 	state->common.pc = regs->pc;
+ 	state->common.fp = regs->regs[29];
+-	state->regs = NULL;
+ 	state->source = KUNWIND_SOURCE_REGS_PC;
+ 	return 0;
+ }
+@@ -239,6 +240,7 @@ kunwind_next_frame_record(struct kunwind_state *state)
+ 
+ 	state->common.fp = new_fp;
+ 	state->common.pc = new_pc;
++	state->regs = NULL;
+ 	state->source = KUNWIND_SOURCE_FRAME;
+ 
+ 	return 0;
+@@ -420,20 +422,69 @@ noinline noinstr int arch_stack_walk_reliable(stack_trace_consume_fn consume_ent
+ 				  task, NULL);
  }
  
-+#if defined(CONFIG_UNWINDER_ORC)
 +/*
-+ * Return the return address of the current frame of @state, or 0. The unwinder recovers an
-+ * address that tracers replaced only for some orders of the tracers, and otherwise stops at a
-+ * trampoline. Recover it with bpf_ret_addr_recover(), and point the unwinder at it, so that it
-+ * finds the next frame.
++ * The pc of @state. kunwind_recover_return_address() asks each function
++ * return tracer once, so with several tracers on the function the pc of a
++ * frame record can still be a trampoline. Recover it with
++ * bpf_ret_addr_recover().
 + */
-+static unsigned long bpf_unwind_ret_addr(struct unwind_state *state)
++static unsigned long bpf_unwind_pc(const struct kunwind_state *state)
 +{
-+	unsigned long addr = unwind_get_return_address(state);
-+
-+	if (addr && !state->regs) {
-+		addr = bpf_ret_addr_recover(addr, (unsigned long)unwind_get_return_address_ptr(state));
-+		state->ip = addr;
-+	}
-+	return addr;
++	if (state->source != KUNWIND_SOURCE_FRAME)
++		return state->common.pc;
++	return bpf_ret_addr_recover(state->common.pc, state->common.fp);
 +}
 +
-+/* Is @addr in a BPF program, rather than in a trampoline or the kernel? */
-+static bool in_bpf_prog(unsigned long addr)
-+{
-+	guard(rcu)();
-+	return bpf_prog_ksym_find(addr);
-+}
-+
+ struct bpf_unwind_consume_entry_data {
+ 	bool (*consume_entry)(void *cookie, u64 ip, u64 sp, u64 fp);
+ 	void *cookie;
++	u64 fp;			/* frame pointer of the previous state; its record holds the pc */
++	u64 lr, lr_word, lr_fp;	/* a BPF frame that x30 returns to, see below */
+ };
+ 
 +/*
-+ * Write a return address without KASAN checks, as the unwinder reads one with
-+ * READ_ONCE_NOCHECK(): the call insn wrote the slot, which can lie under stale
-+ * stack poison.
++ * A function keeps its return address in x30 until it saves it in its frame
++ * record, and again once its epilogue restores it. A leaf function does not
++ * save it at all. When an exception interrupts such a function and BPF code
++ * called it, the frame records lead from the pc of the exception to the caller
++ * of the BPF code, past the BPF frame. Report that frame from x30 then, unless
++ * the next frame record holds the same address. A tracer of the function may
++ * have put its trampoline in x30.
 + */
-+static noinline __no_sanitize_address void write_ret_addr(unsigned long *word, unsigned long val)
-+{
-+	WRITE_ONCE(*word, val);
-+}
-+#endif
-+
- void arch_bpf_stack_walk(bool (*consume_fn)(void *cookie, u64 ip, u64 sp, u64 bp), void *cookie)
+ static bool
+ arch_bpf_unwind_consume_entry(const struct kunwind_state *state, void *cookie)
  {
- #if defined(CONFIG_UNWINDER_ORC)
-@@ -5914,7 +5950,7 @@ void arch_bpf_stack_walk(bool (*consume_fn)(void *cookie, u64 ip, u64 sp, u64 bp
+ 	struct bpf_unwind_consume_entry_data *data = cookie;
++	u64 lr = data->lr, pc = bpf_unwind_pc(state), word = 0;
++
++	data->lr = 0;
++	if (lr && lr != pc && !data->consume_entry(data->cookie, lr, data->lr_word, data->lr_fp))
++		return false;
  
- 	for (unwind_start(&state, current, NULL, NULL); !unwind_done(&state);
- 	     unwind_next_frame(&state)) {
--		addr = unwind_get_return_address(&state);
-+		addr = bpf_unwind_ret_addr(&state);
- 		if (!addr || !consume_fn(cookie, (u64)addr, (u64)state.sp, (u64)state.bp))
- 			break;
- 	}
-@@ -5922,6 +5958,68 @@ void arch_bpf_stack_walk(bool (*consume_fn)(void *cookie, u64 ip, u64 sp, u64 bp
- #endif
+-	return data->consume_entry(data->cookie, state->common.pc, 0,
+-				   state->common.fp);
++	if (state->source == KUNWIND_SOURCE_FRAME)
++		word = data->fp + 8;
++	else if (state->source == KUNWIND_SOURCE_REGS_PC)
++		word = (u64)&state->regs->pc | 1;
++	data->fp = state->common.fp;
++
++	if (state->regs && !is_bpf_text_address(pc)) {
++		lr = ptrauth_strip_kernel_insn_pac(state->regs->regs[30]);
++		lr = bpf_ret_addr_recover(lr, state->common.fp);
++		if (is_bpf_text_address(lr)) {
++			data->lr = lr;
++			data->lr_word = (u64)&state->regs->regs[30];
++			data->lr_fp = state->common.fp;
++		}
++	}
++	return data->consume_entry(data->cookie, pc, word, state->common.fp);
  }
  
 +/*
-+ * Kernel code faulted in arena, and arch_bpf_stack_walk() found a frame of a
-+ * program that uses the arena, with the return address @ret_addr and the stack
-+ * pointer @sp. If the program made a call with an arena pointer there, which
-+ * has an ARENA_EXKEY entry, make the call return to its landing pad. Where a
-+ * tracer has replaced the return address, change the address in its tracer
-+ * entry. An fexit or fmod_ret trampoline of the called function returns
-+ * through the same return address slot and needs nothing.
-+ *
-+ * Return false and change nothing if the program did not call the code that
-+ * faulted. The walk starts at the exception frame of the fault. Then:
-+ *  - if the frame of the program is an exception frame, the program was
-+ *    interrupted at @ret_addr;
-+ *  - if another exception frame comes before the program, an interrupt of
-+ *    the call faulted;
-+ *  - if a frame of another BPF program comes before the program, that
-+ *    program faulted, as an fexit program of the called function does;
-+ *  - if the stack changes before the program without an exception frame, a
-+ *    softirq that local_bh_enable() ran on the IRQ stack faulted.
++ * @sp is not the stack pointer, but the address of the word that @ip was read
++ * from: the return address in a frame record, or x30 that an exception saved.
++ * Where an exception came in, @ip is the pc that it saved, and @sp is the
++ * address of that pc with bit 0 set. It is 0 where none of these apply.
 + */
-+bool bpf_arch_cancel_caller(u64 ret_addr, u64 sp, u64 bp)
-+{
-+#if defined(CONFIG_UNWINDER_ORC)
-+	const struct exception_table_entry *e = search_bpf_extables(ret_addr - ARENA_EXKEY);
-+	enum stack_type stack = STACK_TYPE_UNKNOWN;
-+	struct unwind_state state;
-+	unsigned long *slot, addr;
-+
-+	if (!e)
-+		return false;
-+	for (unwind_start(&state, current, NULL, NULL); !unwind_done(&state);
-+	     unwind_next_frame(&state)) {
-+		if (state.regs) {
-+			if (stack != STACK_TYPE_UNKNOWN)
-+				return false;
-+			stack = state.stack_info.type;
-+		} else if (stack != STACK_TYPE_UNKNOWN && state.stack_info.type != stack) {
-+			return false;
-+		}
-+		addr = bpf_unwind_ret_addr(&state);
-+		if (!addr)
-+			return false;
-+		if (addr != ret_addr || state.sp != sp) {
-+			if (stack != STACK_TYPE_UNKNOWN && in_bpf_prog(addr))
-+				return false;
-+			continue;
-+		}
-+		if (state.regs)
-+			return false;
-+		/* tracer entries are keyed by the address of the return address slot */
-+		slot = unwind_get_return_address_ptr(&state);
-+		slot = bpf_ret_addr_word(slot, READ_ONCE_NOCHECK(*slot), (unsigned long)slot,
-+					 ret_addr);
-+		if (!slot)
-+			return false;
-+		write_ret_addr(slot, ret_addr + e->fixup);
-+		return true;
-+	}
-+#endif
-+	return false;
-+}
-+
- void bpf_arch_poke_desc_update(struct bpf_jit_poke_descriptor *poke,
- 			       struct bpf_prog *new, struct bpf_prog *old)
+ noinline noinstr void arch_bpf_stack_walk(bool (*consume_entry)(void *cookie, u64 ip, u64 sp,
+ 								u64 fp), void *cookie)
  {
 -- 
 2.53.1-Meta
