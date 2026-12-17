@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520683;
-	b=BQcoAnn0WztZOItEw/PHEDwmacfi8f3N7NsUFnUzM2Fp9ZOolZvxOGWGnvkX8D/WNnmC
-	 opndqWoX0GFlMi4qt5d4XtDrvhoMLpnLWtSicTMZejmtZki6rWrYXjRn0S4ZdIBEeCOKu
-	 HsetgBBBRDQ4O+Cee7oI7YIu6nroslagQMhTsuEUHY6OFoq+YBqiQAL1yY0BkKgvh21h5
-	 dtR1w6rKmZeLc7j9u7Bu3qYOQAg4J+VYcwMgxWpmgKla5fJ859micz34/OyZy/Bhp7iO8
-	 xX7mipkb9nK0ncQ6+vNMslifRytWacaR/mc66ZBYPqDOj/6QMz1kfdJBx+v/B1ks9Dg==
+	t=1797520684;
+	b=NiSNqR/3tm2A71rI0ZI1y3d0uGlcW4i6Bl3rmil2bDQxlRvm38Ei/USdKv3OmlYow/c2
+	 CNC54ItS/LUN++YCWJv2CFokEU/AgfZm67trM5qS+0HGd32if29HJfmWROsQpuh0eNCyT
+	 rV2grIeSb8wB+N0wPSZZgvNhHW4G9nheVnMPCvPQzkKupklqsB6zam8Eyuvg9xyzFt5zz
+	 NJdFDas6rLga1cXniwKaq/0xlPPLtE40ToE8/PFUrlpOMo6qXHcnzdhOz+WhmcFnbmXeG
+	 Wpcxfnf0YJPtITalNy/01egsPSHxDhgtQBxLOmFpk6cxML+kR7mcy5OUW+UKPfZpKog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520684;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=5gC7cBQ/hhLXOEZy/FxHU0eTjllW3r6kEhBji1my+Mo=;
-	b=aYwin/CLDUI1xzn9jzdhT53IWj9gaZn2Bc8O87gtu9fWWMLhDE1fQI4QRnppWeQi7Cuq
-	 zVpRV8EybPqYNLs84xJV0nD1W5zZacVMzdIvXPyoeGFW6ul41lBJKsgChEwaVVtPkUh/Z
-	 D/0RsD062ZX+mkuWJHGzSJdkaPY9e53aHokNWO0wYjnmwa9PDgzDtZZzQXKXSn2F+Kd3g
-	 gVjAYP309FxByYHIcyFLbemuY5ZcA51JUgsFgmA6lb/7VB0luUifHyaAANmgOl4c5G6DO
-	 bFb2wsGrqhG3RuXeBj1t7lJIoT57PJIeatyqZfVnPDtwYafeCgpGOXaXM+AM2iIts0w==
+	bh=wrBQmMI+WbBRvNmtoMWE/Fmf3wx+cpGyDVNUA3bnoBo=;
+	b=TCnK4XMc8NuO26TKNE1zMXcR9zSCnUpxUDY/Z2M6Y6RE/V/e7QWAqeetLhh8QHZWcBev
+	 Jf5zFERi1NiqmDMpE1ue1x8KJ0F2CFQVW7LL++SlTTGUN053AoZtoLkjlcomtJX5TZDVJ
+	 Q63emSXXRK/+3aGp0hTIcgX4awq8ZCDMOwxAuJ0sWt0rWBkpDYTnZ709mRQgzL8aljHwa
+	 ax12fZY4cGnoo7y1Hkg/7998aAxmqpqrF3vIVtsn39xDyVrglZtbaS0TWwWHjhoFyZeUL
+	 +EOF69nENAq4SkJvrzUjkWy2qun8siw7Pb97J81bCrb+RH5KcL4wK+o082Mcz7ss+hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="tLO/NVLT";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lDgRGStg;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90652606A339
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 15:18:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90652606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B03606A69D;
+	Thu, 17 Dec 2026 15:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42B03606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tLO/NVLT
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lDgRGStg
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 4A3A04E4198B;
-	Thu, 17 Dec 2026 15:18:00 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 82190C072A4;
+	Thu, 17 Dec 2026 15:18:20 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 16C85604ED;
-	Thu, 17 Dec 2026 15:18:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C23BB103C110D;
-	Thu, 17 Dec 2026 16:17:56 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E609D604ED;
+	Thu, 17 Dec 2026 15:18:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 18A62103C1249;
+	Thu, 17 Dec 2026 16:17:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797520678; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797520681; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=5gC7cBQ/hhLXOEZy/FxHU0eTjllW3r6kEhBji1my+Mo=;
-	b=tLO/NVLTpjTAeYFQQyo91uBvORm95nv3Xd3yPU7ysuau1Dspi4foojKD+bXS8SaGwy/x0J
-	0dXgU6VDnoFgFT+CSK7ifq+KBIUQpnzzS9l9B7P15WMjL8WOBiLkiz/sMiVrDRZkXhKvBK
-	oEoMeDxjCTEqPGQH+KhOAOB4ppiiTdOwBjmayYVu7Top2YYzLSu7u+Fq8twt5igJjsjEnw
-	7Ryr/QvoOm8gPNv9eq4DSFdAJOcOXspdnlTmAP1E+jWNrmIEEh6KkoEDM24V31QBjVtl+Y
-	wKdqVs8b/KwoIGHCoyTMyphUrrMbxE5fRHkWt0uGiWwTvSxPGvT8uVLMP050pQ==
+	bh=wrBQmMI+WbBRvNmtoMWE/Fmf3wx+cpGyDVNUA3bnoBo=;
+	b=lDgRGStgVVrxHfuEeI/mee+2gqNb4XU61GLGugnuMrZXdSLD7VhygYKRan/X8EuP+wsuU5
+	XHRwu+x4o2aNDFVJB5Uez+hLjDfkc9iSY8utcrKYe71SudWsAqCHlO5p4EPO9Reyt5zFBN
+	M79D0HWy6xQ0AlqXRt9jAO4IP7aSUfdtrh1j600w5ocf/3zVhmK9aknGQtYDjZzoMWuLVT
+	sXxUzAppvFeSlVsN0pwj6sdphCjrcoyQmLdxDaefWXE3jpBe/aHP+0C9NEJ+TFgoAnFjro
+	SvYXCOjOoAMERQE2wS0/oTQ9GNnna3PyEbUac+1i7ld4Cn2+d8Vc67I6ngC7Qw==
 From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-Date: Thu, 17 Dec 2026 16:17:29 +0100
-Subject: [PATCH bpf-next 7/8] samples/bpf: drop the offwaketime sample
+Date: Thu, 17 Dec 2026 16:17:30 +0100
+Subject: [PATCH bpf-next 8/8] samples/bpf: drop the lathist sample
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-drop_kprobe_samples-v1-7-561ac9b1a3b9@bootlin.com>
+Message-Id: <20261217-drop_kprobe_samples-v1-8-561ac9b1a3b9@bootlin.com>
 References: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
 In-Reply-To: <20261217-drop_kprobe_samples-v1-0-561ac9b1a3b9@bootlin.com>
 To: Alexei Starovoitov <ast@kernel.org>, 
@@ -85,335 +85,274 @@ Cc: ebpf@linuxfoundation.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The offwaketime sample showcases how to measure the off-cpu time for
-tasks by hooking kprobe programs on scheduler core functions and by
-maintaining the off-time and waker statistics in maps. Userspace then
-retrieves those data and aggregates/prints the stacks in a
-flamegraph-compatible layout.
+The lathist sample showcases how to measure scheduling latency due to
+preemption being disabled. It attaches kprobe programs on
+trace_preempt_on/trace_preempt_off and record off/on duration in an
+array map, allowing userspace to reconstruct the corresponding data as
+histograms.
 
-The BPF features exercized by this sample are already covered in bpf
+The bpf features exposed in this sample are already covered in bpf
 selftests:
-- many selftests rely on kprobe programs that parse function arguments
-- bpf_get_stackid and stack trace maps are exercized in stacktrace_map
-- basic bpf-helpers (map lookup/update, get_current_comm, get_current
-  pid_tgid) are used in plenty of selftests
+- kprobe/kretprobe programs are used as a base for plenty of selftests,
+  either for kprobes testing or for other features
+- basic helpers (map lookup/update on a simple array map,
+  get_smp_processor_id, ktime_get_ns) are also used in many selftests.
+  That's also true for the atomic increment used in the second program
 
-Drop the sample, as it is already covered by selftests.
+Drop this sample, as it overlaps with existing selftests.
 
 Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
 ---
- samples/bpf/.gitignore         |   1 -
- samples/bpf/Makefile           |   3 -
- samples/bpf/offwaketime.bpf.c  | 141 -------------------------------------
- samples/bpf/offwaketime_user.c | 153 -----------------------------------------
- 4 files changed, 298 deletions(-)
+ samples/bpf/.gitignore     |   1 -
+ samples/bpf/Makefile       |   3 --
+ samples/bpf/lathist_kern.c |  99 ----------------------------------
+ samples/bpf/lathist_user.c | 130 ---------------------------------------------
+ 4 files changed, 233 deletions(-)
 
 diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
-index 1e365c6bc2a1..6bb9a3c31f1b 100644
+index 6bb9a3c31f1b..fd6ae73b19f6 100644
 --- a/samples/bpf/.gitignore
 +++ b/samples/bpf/.gitignore
-@@ -6,7 +6,6 @@ ibumad
- lathist
+@@ -3,7 +3,6 @@ cpustat
+ fds_example
+ hbm
+ ibumad
+-lathist
  lwt_len_hist
  map_perf_test
--offwaketime
  per_socket_stats_example
- sock_example
- sockex1
 diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
-index f36ceac1c019..540085e16cc9 100644
+index 540085e16cc9..58c4a413a89a 100644
 --- a/samples/bpf/Makefile
 +++ b/samples/bpf/Makefile
-@@ -13,7 +13,6 @@ tprogs-y += sockex1
+@@ -12,7 +12,6 @@ tprogs-y += fds_example
+ tprogs-y += sockex1
  tprogs-y += sockex2
  tprogs-y += sockex3
- tprogs-y += lathist
--tprogs-y += offwaketime
+-tprogs-y += lathist
  tprogs-y += spintest
  tprogs-y += map_perf_test
  tprogs-y += xdp_router_ipv4
-@@ -46,7 +45,6 @@ sockex1-objs := sockex1_user.o
+@@ -44,7 +43,6 @@ fds_example-objs := fds_example.o
+ sockex1-objs := sockex1_user.o
  sockex2-objs := sockex2_user.o
  sockex3-objs := sockex3_user.o
- lathist-objs := lathist_user.o
--offwaketime-objs := offwaketime_user.o $(TRACE_HELPERS)
+-lathist-objs := lathist_user.o
  spintest-objs := spintest_user.o $(TRACE_HELPERS)
  map_perf_test-objs := map_perf_test_user.o
  tc_l2_redirect-objs := tc_l2_redirect_user.o
-@@ -72,7 +70,6 @@ always-y += sockex3_kern.o
+@@ -69,7 +67,6 @@ always-y += sockex2_kern.o
+ always-y += sockex3_kern.o
  always-y += tcbpf1_kern.o
  always-y += tc_l2_redirect_kern.o
- always-y += lathist_kern.o
--always-y += offwaketime.bpf.o
+-always-y += lathist_kern.o
  always-y += spintest.bpf.o
  always-y += map_perf_test.bpf.o
  always-y += parse_varlen.o parse_simple.o parse_ldabs.o
-diff --git a/samples/bpf/offwaketime.bpf.c b/samples/bpf/offwaketime.bpf.c
+diff --git a/samples/bpf/lathist_kern.c b/samples/bpf/lathist_kern.c
 deleted file mode 100644
-index 4a65ba76c1b1..000000000000
---- a/samples/bpf/offwaketime.bpf.c
+index 4adfcbbe6ef4..000000000000
+--- a/samples/bpf/lathist_kern.c
 +++ /dev/null
-@@ -1,141 +0,0 @@
--/* Copyright (c) 2016 Facebook
+@@ -1,99 +0,0 @@
+-/* Copyright (c) 2013-2015 PLUMgrid, http://plumgrid.com
+- * Copyright (c) 2015 BMW Car IT GmbH
 - *
 - * This program is free software; you can redistribute it and/or
 - * modify it under the terms of version 2 of the GNU General Public
 - * License as published by the Free Software Foundation.
 - */
--#include "vmlinux.h"
 -#include <linux/version.h>
+-#include <linux/ptrace.h>
+-#include <uapi/linux/bpf.h>
 -#include <bpf/bpf_helpers.h>
--#include <bpf/bpf_tracing.h>
--#include <bpf/bpf_core_read.h>
 -
--#ifndef PERF_MAX_STACK_DEPTH
--#define PERF_MAX_STACK_DEPTH         127
--#endif
+-#define MAX_ENTRIES	20
+-#define MAX_CPU		4
 -
--#define MINBLOCK_US	1
--#define MAX_ENTRIES	10000
--
--struct key_t {
--	char waker[TASK_COMM_LEN];
--	char target[TASK_COMM_LEN];
--	u32 wret;
--	u32 tret;
--};
+-/* We need to stick to static allocated memory (an array instead of
+- * hash table) because managing dynamic memory from the
+- * trace_preempt_[on|off] tracepoints hooks is not supported.
+- */
 -
 -struct {
--	__uint(type, BPF_MAP_TYPE_HASH);
--	__type(key, struct key_t);
+-	__uint(type, BPF_MAP_TYPE_ARRAY);
+-	__type(key, int);
 -	__type(value, u64);
--	__uint(max_entries, MAX_ENTRIES);
--} counts SEC(".maps");
+-	__uint(max_entries, MAX_CPU);
+-} my_map SEC(".maps");
 -
--struct {
--	__uint(type, BPF_MAP_TYPE_HASH);
--	__type(key, u32);
--	__type(value, u64);
--	__uint(max_entries, MAX_ENTRIES);
--} start SEC(".maps");
--
--struct wokeby_t {
--	char name[TASK_COMM_LEN];
--	u32 ret;
--};
--
--struct {
--	__uint(type, BPF_MAP_TYPE_HASH);
--	__type(key, u32);
--	__type(value, struct wokeby_t);
--	__uint(max_entries, MAX_ENTRIES);
--} wokeby SEC(".maps");
--
--struct {
--	__uint(type, BPF_MAP_TYPE_STACK_TRACE);
--	__uint(key_size, sizeof(u32));
--	__uint(value_size, PERF_MAX_STACK_DEPTH * sizeof(u64));
--	__uint(max_entries, MAX_ENTRIES);
--} stackmap SEC(".maps");
--
--#define STACKID_FLAGS (0 | BPF_F_FAST_STACK_CMP)
--
--SEC("kprobe/try_to_wake_up")
--int waker(struct pt_regs *ctx)
+-SEC("kprobe/trace_preempt_off")
+-int bpf_prog1(struct pt_regs *ctx)
 -{
--	struct task_struct *p = (void *)PT_REGS_PARM1_CORE(ctx);
--	u32 pid = BPF_CORE_READ(p, pid);
--	struct wokeby_t woke;
+-	int cpu = bpf_get_smp_processor_id();
+-	u64 *ts = bpf_map_lookup_elem(&my_map, &cpu);
 -
--	bpf_get_current_comm(&woke.name, sizeof(woke.name));
--	woke.ret = bpf_get_stackid(ctx, &stackmap, STACKID_FLAGS);
+-	if (ts)
+-		*ts = bpf_ktime_get_ns();
 -
--	bpf_map_update_elem(&wokeby, &pid, &woke, BPF_ANY);
 -	return 0;
 -}
 -
--static inline int update_counts(void *ctx, u32 pid, u64 delta)
+-static unsigned int log2(unsigned int v)
 -{
--	struct wokeby_t *woke;
--	u64 zero = 0, *val;
--	struct key_t key;
+-	unsigned int r;
+-	unsigned int shift;
 -
--	__builtin_memset(&key.waker, 0, sizeof(key.waker));
--	bpf_get_current_comm(&key.target, sizeof(key.target));
--	key.tret = bpf_get_stackid(ctx, &stackmap, STACKID_FLAGS);
--	key.wret = 0;
+-	r = (v > 0xFFFF) << 4; v >>= r;
+-	shift = (v > 0xFF) << 3; v >>= shift; r |= shift;
+-	shift = (v > 0xF) << 2; v >>= shift; r |= shift;
+-	shift = (v > 0x3) << 1; v >>= shift; r |= shift;
+-	r |= (v >> 1);
 -
--	woke = bpf_map_lookup_elem(&wokeby, &pid);
--	if (woke) {
--		key.wret = woke->ret;
--		__builtin_memcpy(&key.waker, woke->name, sizeof(key.waker));
--		bpf_map_delete_elem(&wokeby, &pid);
--	}
+-	return r;
+-}
 -
--	val = bpf_map_lookup_elem(&counts, &key);
--	if (!val) {
--		bpf_map_update_elem(&counts, &key, &zero, BPF_NOEXIST);
--		val = bpf_map_lookup_elem(&counts, &key);
--		if (!val)
--			return 0;
--	}
--	(*val) += delta;
+-static unsigned int log2l(unsigned long v)
+-{
+-	unsigned int hi = v >> 32;
+-
+-	if (hi)
+-		return log2(hi) + 32;
+-	else
+-		return log2(v);
+-}
+-
+-struct {
+-	__uint(type, BPF_MAP_TYPE_ARRAY);
+-	__type(key, int);
+-	__type(value, long);
+-	__uint(max_entries, MAX_CPU * MAX_ENTRIES);
+-} my_lat SEC(".maps");
+-
+-SEC("kprobe/trace_preempt_on")
+-int bpf_prog2(struct pt_regs *ctx)
+-{
+-	u64 *ts, cur_ts, delta;
+-	int key, cpu;
+-	long *val;
+-
+-	cpu = bpf_get_smp_processor_id();
+-	ts = bpf_map_lookup_elem(&my_map, &cpu);
+-	if (!ts)
+-		return 0;
+-
+-	cur_ts = bpf_ktime_get_ns();
+-	delta = log2l(cur_ts - *ts);
+-
+-	if (delta > MAX_ENTRIES - 1)
+-		delta = MAX_ENTRIES - 1;
+-
+-	key = cpu * MAX_ENTRIES + delta;
+-	val = bpf_map_lookup_elem(&my_lat, &key);
+-	if (val)
+-		__sync_fetch_and_add((long *)val, 1);
+-
 -	return 0;
+-
 -}
 -
--#if 1
--/* taken from /sys/kernel/tracing/events/sched/sched_switch/format */
--SEC("tracepoint/sched/sched_switch")
--int oncpu(struct trace_event_raw_sched_switch *ctx)
--{
--	/* record previous thread sleep time */
--	u32 pid = ctx->prev_pid;
--#else
--SEC("kprobe.multi/finish_task_switch*")
--int oncpu(struct pt_regs *ctx)
--{
--	struct task_struct *p = (void *)PT_REGS_PARM1_CORE(ctx);
--	/* record previous thread sleep time */
--	u32 pid = BPF_CORE_READ(p, pid);
--#endif
--	u64 delta, ts, *tsp;
--
--	ts = bpf_ktime_get_ns();
--	bpf_map_update_elem(&start, &pid, &ts, BPF_ANY);
--
--	/* calculate current thread's delta time */
--	pid = bpf_get_current_pid_tgid();
--	tsp = bpf_map_lookup_elem(&start, &pid);
--	if (!tsp)
--		/* missed start or filtered */
--		return 0;
--
--	delta = bpf_ktime_get_ns() - *tsp;
--	bpf_map_delete_elem(&start, &pid);
--	delta = delta / 1000;
--	if (delta < MINBLOCK_US)
--		return 0;
--
--	return update_counts(ctx, pid, delta);
--}
 -char _license[] SEC("license") = "GPL";
 -u32 _version SEC("version") = LINUX_VERSION_CODE;
-diff --git a/samples/bpf/offwaketime_user.c b/samples/bpf/offwaketime_user.c
+diff --git a/samples/bpf/lathist_user.c b/samples/bpf/lathist_user.c
 deleted file mode 100644
-index 5557b5393642..000000000000
---- a/samples/bpf/offwaketime_user.c
+index 7d8ff2418303..000000000000
+--- a/samples/bpf/lathist_user.c
 +++ /dev/null
-@@ -1,153 +0,0 @@
+@@ -1,130 +0,0 @@
 -// SPDX-License-Identifier: GPL-2.0-only
--/* Copyright (c) 2016 Facebook
+-/* Copyright (c) 2013-2015 PLUMgrid, http://plumgrid.com
+- * Copyright (c) 2015 BMW Car IT GmbH
 - */
 -#include <stdio.h>
 -#include <unistd.h>
 -#include <stdlib.h>
 -#include <signal.h>
--#include <linux/perf_event.h>
--#include <errno.h>
--#include <stdbool.h>
 -#include <bpf/libbpf.h>
 -#include <bpf/bpf.h>
--#include "trace_helpers.h"
 -
--#define PRINT_RAW_ADDR 0
+-#define MAX_ENTRIES	20
+-#define MAX_CPU		4
+-#define MAX_STARS	40
 -
--/* counts, stackmap */
--static int map_fd[2];
--
--static void print_ksym(__u64 addr)
--{
--	struct ksym *sym;
--
--	if (!addr)
--		return;
--	sym = ksym_search(addr);
--	if (!sym) {
--		printf("ksym not found. Is kallsyms loaded?\n");
--		return;
--	}
--
--	if (PRINT_RAW_ADDR)
--		printf("%s/%llx;", sym->name, addr);
--	else
--		printf("%s;", sym->name);
--}
--
--#define TASK_COMM_LEN 16
--
--struct key_t {
--	char waker[TASK_COMM_LEN];
--	char target[TASK_COMM_LEN];
--	__u32 wret;
--	__u32 tret;
+-struct cpu_hist {
+-	long data[MAX_ENTRIES];
+-	long max;
 -};
 -
--static void print_stack(struct key_t *key, __u64 count)
+-static struct cpu_hist cpu_hist[MAX_CPU];
+-
+-static void stars(char *str, long val, long max, int width)
 -{
--	__u64 ip[PERF_MAX_STACK_DEPTH] = {};
--	static bool warned;
 -	int i;
 -
--	printf("%s;", key->target);
--	if (bpf_map_lookup_elem(map_fd[1], &key->tret, ip) != 0) {
--		printf("---;");
--	} else {
--		for (i = PERF_MAX_STACK_DEPTH - 1; i >= 0; i--)
--			print_ksym(ip[i]);
--	}
--	printf("-;");
--	if (bpf_map_lookup_elem(map_fd[1], &key->wret, ip) != 0) {
--		printf("---;");
--	} else {
--		for (i = 0; i < PERF_MAX_STACK_DEPTH; i++)
--			print_ksym(ip[i]);
--	}
--	printf(";%s %lld\n", key->waker, count);
+-	for (i = 0; i < (width * val / max) - 1 && i < width - 1; i++)
+-		str[i] = '*';
+-	if (val > max)
+-		str[i - 1] = '+';
+-	str[i] = '\0';
+-}
 -
--	if ((key->tret == -EEXIST || key->wret == -EEXIST) && !warned) {
--		printf("stackmap collisions seen. Consider increasing size\n");
--		warned = true;
--	} else if (((int)(key->tret) < 0 || (int)(key->wret) < 0)) {
--		printf("err stackid %d %d\n", key->tret, key->wret);
+-static void print_hist(void)
+-{
+-	char starstr[MAX_STARS];
+-	struct cpu_hist *hist;
+-	int i, j;
+-
+-	/* clear screen */
+-	printf("\033[2J");
+-
+-	for (j = 0; j < MAX_CPU; j++) {
+-		hist = &cpu_hist[j];
+-
+-		/* ignore CPUs without data (maybe offline?) */
+-		if (hist->max == 0)
+-			continue;
+-
+-		printf("CPU %d\n", j);
+-		printf("      latency        : count     distribution\n");
+-		for (i = 1; i <= MAX_ENTRIES; i++) {
+-			stars(starstr, hist->data[i - 1], hist->max, MAX_STARS);
+-			printf("%8ld -> %-8ld : %-8ld |%-*s|\n",
+-				(1l << i) >> 1, (1l << i) - 1,
+-				hist->data[i - 1], MAX_STARS, starstr);
+-		}
 -	}
 -}
 -
--static void print_stacks(int fd)
+-static void get_data(int fd)
 -{
--	struct key_t key = {}, next_key;
--	__u64 value;
+-	long key, value;
+-	int c, i;
 -
--	while (bpf_map_get_next_key(fd, &key, &next_key) == 0) {
--		bpf_map_lookup_elem(fd, &next_key, &value);
--		print_stack(&next_key, value);
--		key = next_key;
+-	for (i = 0; i < MAX_CPU; i++)
+-		cpu_hist[i].max = 0;
+-
+-	for (c = 0; c < MAX_CPU; c++) {
+-		for (i = 0; i < MAX_ENTRIES; i++) {
+-			key = c * MAX_ENTRIES + i;
+-			bpf_map_lookup_elem(fd, &key, &value);
+-
+-			cpu_hist[c].data[i] = value;
+-			if (value > cpu_hist[c].max)
+-				cpu_hist[c].max = value;
+-		}
 -	}
--}
--
--static void int_exit(int sig)
--{
--	print_stacks(map_fd[0]);
--	exit(0);
 -}
 -
 -int main(int argc, char **argv)
 -{
--	struct bpf_object *obj = NULL;
 -	struct bpf_link *links[2];
 -	struct bpf_program *prog;
--	int delay = 1, i = 0;
+-	struct bpf_object *obj;
 -	char filename[256];
+-	int map_fd, i = 0;
 -
--	if (load_kallsyms()) {
--		printf("failed to process /proc/kallsyms\n");
--		return 2;
--	}
--
--	snprintf(filename, sizeof(filename), "%s.bpf.o", argv[0]);
+-	snprintf(filename, sizeof(filename), "%s_kern.o", argv[0]);
 -	obj = bpf_object__open_file(filename, NULL);
 -	if (libbpf_get_error(obj)) {
 -		fprintf(stderr, "ERROR: opening BPF object file failed\n");
--		obj = NULL;
--		goto cleanup;
+-		return 0;
 -	}
 -
 -	/* load BPF program */
@@ -422,15 +361,11 @@ index 5557b5393642..000000000000
 -		goto cleanup;
 -	}
 -
--	map_fd[0] = bpf_object__find_map_fd_by_name(obj, "counts");
--	map_fd[1] = bpf_object__find_map_fd_by_name(obj, "stackmap");
--	if (map_fd[0] < 0 || map_fd[1] < 0) {
+-	map_fd = bpf_object__find_map_fd_by_name(obj, "my_lat");
+-	if (map_fd < 0) {
 -		fprintf(stderr, "ERROR: finding a map in obj file failed\n");
 -		goto cleanup;
 -	}
--
--	signal(SIGINT, int_exit);
--	signal(SIGTERM, int_exit);
 -
 -	bpf_object__for_each_program(prog, obj) {
 -		links[i] = bpf_program__attach(prog);
@@ -442,10 +377,11 @@ index 5557b5393642..000000000000
 -		i++;
 -	}
 -
--	if (argc > 1)
--		delay = atoi(argv[1]);
--	sleep(delay);
--	print_stacks(map_fd[0]);
+-	while (1) {
+-		get_data(map_fd);
+-		print_hist();
+-		sleep(5);
+-	}
 -
 -cleanup:
 -	for (i--; i >= 0; i--)
