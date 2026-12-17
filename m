@@ -1,72 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551923;
-	b=PJBFtH8Di1TXeGw3R4UQ1cnk6CgLuSjAYlPmHdd9Wote8+f5Y4nfOzZ5hUvOtZq3AKgX
-	 IFgc1RrjnlBtYxasmvq+PrRE5Wqm0xbwspvux8pHREnn9KPv46EdjHGb8vcaEr/Rj2eNY
-	 tWyWf49uklHSbVCsi6lwHju3nWQDRAr51yx7C16SmMqe9y/kqgDeGWYe0hbO93NJHiPlL
-	 h0cIMhH2zZ2iB0lGvcXCWMNAdrUjewAldjiON2v2KXpjMsXaqArAph5xBZi62s30hNpyw
-	 Z5oW580sEwd6fx9+/M3L9DrdEbFiTnq1bbGUN0riHTsfVgtD3m64u0qIHJadbj4uUdg==
+	t=1797551993;
+	b=WstpiSl1Y8afs3xA/mEH0Ma21RVvHwKb7vhhw0TIEbfLJtU52Gsad13gX6jvtYZ1E3ZS
+	 jtzKbmB+yybVAd1h8AWyZ7M/irph/6vnpK9fAHI7PIm6dlSGIF/bDRplzkrpQ5nutCkpS
+	 a8dUSj0D7GF7z7V62UJprnxeCzFYWJSKgOAmVgdkboNa/9Sma4C4m0Ba43GKmaYnkv9Rl
+	 9bDwv6TSL1aVBvwTn33d+xyLSXayl17i2NCjH21lByDslMf7n3fxNUMt5Cl3kOAlfHSfe
+	 aT86CYiWHJ8k1HYj/513fuGAi3WMP7I0xWhw65NQVBifSGcPRImG0BanRn7sBjsW4oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551923;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1b/Ly1oQHtLmoYZYpCpjqhki/ZLuBEJXiBwjKr+hd0o=;
-	b=tGFYq9W6xcHNhoMpzi6kEOepADU6bFdr4ksvkbCdhE9/uCPJw7sBhx3BedBhKXa0vxj+
-	 7BPi0p+aRMc+JezYePNx6kBJtiQKtjhrEQJ+04C6QpdyDsRtLrtTcAHtvAF7PnwaLVWfb
-	 UgoOYWuMvk/JxhlrHG6pX9fFYOG1d+fVKXuiGAKkP2nlDgsEQgRxymVX7wrNBjswPR88F
-	 snecYiztm7poz+td6KBlGQEQZkLoRvnxAmWWsBHy8yZVR5pyezCf5Yqt4cnpbbOF1tWMQ
-	 INTcQWYmw6ZmEWHcuVfupcfw6peyWWzxauiycCtXdQe3GVaaqNjwejeiIFMgSy0yF5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551993;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=fhzbW2w3jKEGPwQxGimqJM/MTVOMpr+rX6DNtCOiMpU=;
+	b=dNppy6YtDaHdpEemAPqL+yc0bcWH1g4EW5sTIMY7zndoeT62WzgkoaEJQcxe3blN5nWc
+	 2m1Z4BnC5X0cjwMuIx+z+nhnYXFwBGifVV8QRbrc3I4hxJ26lbu5RVnZWmZBi3svlJUVo
+	 tcoOMinCyj7+QkyKPHy3r669ucg9xTQrG/0cpuzdQJSfhSCkBZ4htkh28gEyUazVxaqfW
+	 +GtjxADQ3Pmjg0GJADtlzpCeL6kSpfJ3Lt61FnuQCM0/37qGkimL06/zGEP5dgen6vBVB
+	 wagWN2RZhIDzSHJXhu7M7IQxIXRb/EKmRwaj2952BaVRLN1YmlHf93w0MKmEqUXCWrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUo31yKl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYix4zF4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0567606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC6DC606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:59:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUo31yKl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7F9A1F000D9;
-	Thu, 17 Dec 2026 23:58:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYix4zF4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75EB61F000D9;
+	Thu, 17 Dec 2026 23:59:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551923;
-	bh=1b/Ly1oQHtLmoYZYpCpjqhki/ZLuBEJXiBwjKr+hd0o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dUo31yKlRs0NCnmtU3iFdYjojX3Q9OQr1uiq8s0Ys2sJNBGF6sIFLomcGGU1QqDjj
-	 s4zHu/D6gfFxlcsjdxduevYbdtIfsSJa2IoNV6HrelocjqcCdYnB1dUfd+ujcB36gz
-	 gNzK6EsGZ1p2R6AgxdwyCWN/ZvbIG+DTOatsrKziKrNZn6fVOs2oQmRN2iqoGrXAXq
-	 WhivItvigvOANVBFn7Ck9Yw0u7LU0mRZgvorHi00+MkcX7XWTbbJXQBIDmWaZwjxvU
-	 0BEEt/KIvsA14bqZ2nFC/5cAcU48dajU08Uy+3L2NnHpALxORrlvKJvn5220i0j+Qj
-	 CBv5HX8OBCWYg==
-Message-ID: <sashiko-outbox-276440@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 32/36] bpf, preload, oomd: add
- bpf_preload_oomd_psi boot loader
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>, "Lian
- Wang" <lianux.mm@gmail.com>
-Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
- Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "David
- Rientjes" <rientjes@google.com>, "Suren Baghdasaryan" <surenb@google.com>, "Josh
- Don" <joshdon@google.com>, "Sweet Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi
- Zhou" <zhouchuyi@bytedance.com>, "Yafang Shao" <laoar.shao@gmail.com>, "Chris
- Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
- Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
- Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <d9e14dcc0702a7a7765f25a0a21e5537665a7349.1797549893.git.bgardon@google.com>
-References: <cover.1797549893.git.bgardon@google.com>
- <d9e14dcc0702a7a7765f25a0a21e5537665a7349.1797549893.git.bgardon@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797551993;
+	bh=fhzbW2w3jKEGPwQxGimqJM/MTVOMpr+rX6DNtCOiMpU=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=kYix4zF4wGx1o+7fYqyFvIWfTvEk7UIpUlfcJ/AFizzCZjRL1bvkbEyE6FdFSdKtd
+	 6Sm3hkRy83d75t/CGoosLWx3sxGcO17TRjgVlQYMoEh3w+t6NfIDY4K/HL7VWLBW0A
+	 9UGAMa/WMFjT5pe4t2DfrgBT1SVpg7b2Q+WMqwJu04KY2rd7e8qznqySGxah7dpDN3
+	 Br6zFqkN65rRTx05ksYh4m4D0ci9HRAlZr9fyJgqNAJ4s3i0V+jkRQVmmNbBTGkC/y
+	 nEgyJDzn2Dcd8YBEs6cZsqdupiGZJ+GdfXSH2fRLuTn0XTE0cbPlhpnSZ4kf7L/d56
+	 q//a9Nfz0i2Mw==
+Content-Type: multipart/mixed; boundary="===============6899154215153646907=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -76,59 +49,74 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:58:41 +0000
+Message-Id: <576948f19e1f9ca64bfb3bc8e3b263aa0bbf72834712bca9436b4099f848719b@mail.kernel.org>
+In-Reply-To: <20261217231316.3596227-1-langston@galois.com>
+References: <20261217231316.3596227-1-langston@galois.com>
+Subject: Re: [PATCH bpf-next v6] bpf: Size the tail call frame when selecting the runtime
+From: bot+bpf-ci@kernel.org
+To: langston@galois.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
+Cc: langston@galois.com,bpf@vger.kernel.org,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,maciej.fijalkowski@intel.com,langston.barrett@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Thu, 17 Dec 2026 23:59:51 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: missing psi_disabled check in
-  bpf_preload_oomd_psi_init()
---
+--===============6899154215153646907==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 0c5b5a344c476a9f5148ccc3c9238fef3b56a0a7
-Author: Ben Gardon <bgardon@google.com>
+> bpf: Size the tail call frame when selecting the runtime
 
-bpf, preload, oomd: add bpf_preload_oomd_psi boot loader
+TL;DR: The parisc JIT may ignore the enlarged tail-call frame size, so a
+tail-called program using may_goto or inlined bpf_loop() could write past its
+512-byte stack. This isn't new in this patch, but the overflow it fixes may
+remain on parisc.
 
-This commit adds CONFIG_BPF_PRELOAD_OOMD_PSI to load and attach the
-precompiled BPF OOMd proactive PSI trigger to tp_btf/psi_avgs_work_tp
-during late_initcall_sync() and register its four configuration and stats
-maps for bpffs pinning.
-
-> diff --git a/kernel/bpf/preload/bpf_preload_oomd_psi.c b/kernel/bpf/prelo=
-ad/bpf_preload_oomd_psi.c
-> new file mode 100644
-> index 0000000000000..f7878877c7a88
-> --- /dev/null
-> +++ b/kernel/bpf/preload/bpf_preload_oomd_psi.c
-> @@ -0,0 +1,137 @@
+> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+> --- a/kernel/bpf/core.c
+> +++ b/kernel/bpf/core.c
 
 [ ... ]
 
-> +static int __init bpf_preload_oomd_psi_init(void)
-> +{
-> +	struct oomd_psi_bpf *skel;
-> +	struct bpf_link *tp_link =3D NULL;
-> +	int tp_fd =3D -1;
-> +	int err;
+> @@ -3185,6 +3187,14 @@ static struct bpf_prog *bpf_prog_jit_compile(struct bpf_verifier_env *env, struc
+>  #ifdef CONFIG_BPF_JIT
+>  	struct bpf_prog *orig_prog;
+>
+> +	/*
+> +	 * A JIT without subprog tail calls can run the target in the frame of
+> +	 * the caller. On top of MAX_BPF_STACK the target needs 8 bytes for
+> +	 * may_goto and 24 bytes for inlined bpf_loop().
+> +	 */
+> +	if (prog->aux->tail_call_reachable && !bpf_jit_supports_subprog_tailcalls())
+> +		prog->aux->stack_depth = MAX_BPF_STACK + 32;
 > +
-> +	if (!enabled || mem_cgroup_disabled()) {
-> +		enabled =3D false;
-> +		return 0;
-> +	}
 
-[Severity: Medium]
-Should this also check static_branch_unlikely(&psi_disabled)?
+The parisc JIT does not support subprog tail calls, but this does not seem
+to cover it.  Its prologue ignores aux->stack_depth when the program has a
+tail call.  In bpf_jit_build_prologue() in arch/parisc/net/bpf_jit_comp64.c
+and bpf_jit_comp32.c:
 
-When the kernel is built with CONFIG_PSI_DEFAULT_DISABLED=3Dy or booted with
-psi=3D0, psi_init() permanently enables psi_disabled and leaves psi_system
-uninitialized, so trace_psi_avgs_work_tp() can never fire.
+    if (REG_ALL_SEEN(ctx))
+        bpf_stack_adjust = MAX_BPF_STACK;
+    else
+        bpf_stack_adjust = ctx->prog->aux->stack_depth;
 
-Without that check, bpf_preload_oomd_psi_init() still loads and JITs the
-program, attaches to the inert tracepoint, permanently retains all six BPF
-maps (including the preallocated 4096-entry cooldown_state LRU hash map),
-pins the four oomd_psi_* maps in bpffs, and leaves
-/sys/module/bpf_preload_oomd_psi/parameters/enabled reporting Y.
+emit_bpf_tail_call() sets REG_SET_SEEN_ALL, so a tail caller always gets a
+512 byte BPF frame, and the MAX_BPF_STACK + 32 assigned here has no effect.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D32
+A tail-called target skips the frame setup and runs in the caller's frame.
+The 512 byte recheck in bpf_do_misc_fixups() only applies when
+!prog->jit_requested, so a JITed target at depth 512 that uses may_goto has
+520 bytes of stack and writes 8 bytes past the 512 byte frame.  With an
+inlined bpf_loop() it can reach 544 bytes.
+
+This is not new with this patch, parisc behaves the same before and after.
+But the commit message's list of affected JITs leaves out parisc, and the
+Fixes: 011832b97b31 overflow remains there.  Could the parisc prologue use
+aux->stack_depth, or could the commit message mention parisc?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50183667487
+--===============6899154215153646907==--
