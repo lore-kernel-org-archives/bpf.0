@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.45.100.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522441;
-	b=Wz28XkbfUX6wM2bgOKfdEq54JOqBf/Ykk2smIvXFq98Z7BaCcQStXblJCuKcE5m0zmBM
-	 j1BSZVypcLGt9Wjl6W9CKZ1LHfs6Y6V9Do1pFU4EpwSa7Xrw7STGTHlhtc3skzezNO4u7
-	 aDVcEBCq3ZtNs3Dgeny/OmTiMDc2gXmz4WGJcKi7b6fhPOevjoi7n5FnBSJx5i+YzQjXd
-	 0is4ulxGz+B9KN6G7ke/MglmBKiwL2spuG1k3AmiTNhgq1E4FcFCxYd68R3OGUfMDUK12
-	 E02CaYmf0/E8XKDHEBdykomrh874eZ1VAGt2+BzDIW8hXoQt3BUF+IUkxjv5K/lMGpA==
+	t=1797522561;
+	b=WW1oVfHTYAMmCsKt9zVtAYFbtDTD1cnUm2WCPGxHo9wzFIyIKLetM3d0QojclixdjbNG
+	 SZc6pEtPRpTgVDYs4UR9cBHU/QEzRA1pLc8o0lPXokrOU8RRrksUPSa9O+3t5gidChK8Y
+	 wP1ygA1Rcvgsjhyo/oBxpcT4eWow2j9MI0jinVbdy0mq1211127hz7gOaNX6ooQZdPeEI
+	 F7J7iAAmd+tixx99dvtXg64MpoMz0ufkphYbb0MvlhaDwHoKTTPNij+UjLDsuiBs+cCG6
+	 ZKEVv46pRZPORf81k0nnOpGWvcwu1Ai5ruJgSBqGG9D4a9/jVf83glIPpkDrlxB3lEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522441;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+dMbG1t1C420JPLt7k1b1X51YDFZmUpS3GVkxWmtUi8=;
-	b=uUdhsDXP/A3jSpd1oyoORNBLv1UJXdYmblK97TGm5BAIbbtJGkfVVr2nPHgBqqMcmeps
-	 nM9k9Mo0SytORYt/sk+zPmV/3aOdRKEgwp9VlZkh5HOJuVr19AxxyD8I+ttmulVMFRU4n
-	 g31S4o5lQHY15sUW7SFhYdBjfAh+mVBvf79+QHCoAk8WEWiLZZLVAAxedV5aZe1LSzQjr
-	 g4bHrabozQFfWgFyFIgtSwEkSkRrw+ppZyi5nC1kBtrF5zUwZxsyCE7fMDZUEK14PXo1K
-	 nqcP9rxShSHdOWByawrCSn/e+EFnVFRPEEbmUFOKffdtAJVtZFVaPcBIGdCQCQMVqxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522561;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=a4megw2JeUp5Ohp0sfmwcSOG987Grav75ReZ8aWtqAA=;
+	b=ttJhfXuTqWn9Uhu5MNFVBI+ygzeBLRPVgFCTZBGaTVRnqPFHCfVqr2twiFzdQFc4rYMh
+	 kvBxYaMQPOuGy2mM5R4Qvn5wIYYW4hUynRl2+T1Y4tSy7UwnchlS/pE/jcO3Q+F09SXrT
+	 WxqximPggCvR6vEAj9eoCg3ipQ9rhdsbun26hm5EErevR4SzPIRZ9Fl+Jo/wHm/iFgw84
+	 0jCUsPYWRWd/zkzB0E0ep7BCVf1nw28t9Z/Cv9hA57dIoQOwclAQ6c7D7Pr6zxzYUNoRo
+	 pffSNeMm3IBCWu9M5SbpJQf36xoHDLjD6aDM3on40fBjwS6ZbcYe1k19Al8IfNE7fbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=geekplace.eu;
-	spf=pass smtp.mailfrom=geekplace.eu;
-	dkim=pass header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=IDdTtaLX;
-	arc=none smtp.remote-ip=5.45.100.158
-Received: from zulu.geekplace.eu (zulu.geekplace.eu [5.45.100.158])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=caO1ztPQ;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E430C606A31D;
-	Thu, 17 Dec 2026 15:47:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E430C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=geekplace.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=geekplace.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4CC606A323;
+	Thu, 17 Dec 2026 15:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4CC606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=IDdTtaLX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=geekplace.eu;
-	s=202612; t=1797522437;
-	bh=+dMbG1t1C420JPLt7k1b1X51YDFZmUpS3GVkxWmtUi8=;
-	h=From:Date:Subject:To:Cc:From;
-	b=IDdTtaLX0MYhe4GFVxp3rGzXjiVHZJqmM8o1CAD+NG9/0NFtPDZTYAt5oH+IdSDqR
-	 zhZdb7lRcrrezMEJHSq91UAxOxNKdleq9O71X0gP2sr0Mab52DaMbLf4YsaF9YAOhb
-	 Cl9S4biJug2XGLQeoxmMLZpYMF6iw/sfjEaJfDXK+sexbmWytHOweBegQvteEXDtEa
-	 jBpWBBfIJDdWhFnXksiuGFRa5eY8t9LQufXh6Q/Evk62ytiCuvz4NHIXE0Exw6LBle
-	 wiMFuH7FDb8fhDkgaAaW1P+Z3nY9EFch03fQn8S/lBkx3ZmyHqdXaix0QeKR8CPJXz
-	 i/NvASsuOC94A==
-Received: from neo-pc.sch (unknown [IPv6:2001:4090:a245:86a3:34fb:50ff:feac:591b])
-	by zulu.geekplace.eu (Postfix) with ESMTPSA id 7D9944A059D;
-	Thu, 17 Dec 2026 16:47:15 +0100 (CET)
-From: Florian Schmaus <flo@geekplace.eu>
-Date: Thu, 17 Dec 2026 16:47:11 +0100
-Subject: [PATCH v2] selftests: do not preserve ownership when installing
- files with rsync
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=caO1ztPQ
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jqwFR67F3zNkxT;
+	Thu, 17 Dec 2026 16:49:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797522555;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=a4megw2JeUp5Ohp0sfmwcSOG987Grav75ReZ8aWtqAA=;
+	b=caO1ztPQjP00u/jZwC23ggA3qoLRhRKrDsvDTmrLqtfc9GoO3rGlZxA9MgIfK5sgzQ/0pZ
+	rxqEH/oKtG9nS8vlYlpPecdYniP6WRuCYBDP2FxNeRRndpI9d+wFYHRE+ouohMBp8uJV8t
+	H2cxbj1JTHBocQCnHXmemjRk5ppwJr7lhu2nqCkJamV2mBBPr52yBhHRQUpEiy8iKeyUUo
+	ob1C2zU/2nO4BR7QLbrQJ3jD/QpsN1HuRT7pLyEKLCh4oMp/bjmuyZF01XBFRcWdHYeMxL
+	iJj2sSDX3dSr5+cHd5hHFJbYB/zdqMPbnjhYTor4N2L4LPEGEgjW2j4Vq6vOqA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v10 1/5] igb: resume the device before changing XDP or XSK settings
+Date: Thu, 17 Dec 2026 16:49:03 +0100
+Message-ID: <20261217154909.2455384-2-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217154909.2455384-1-antonio@mandelbit.com>
+References: <20261217154909.2455384-1-antonio@mandelbit.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,210 +98,326 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-kselftest-rsync-right-v2-1-b7f2ab88bfe1@geekplace.eu>
-X-B4-Tracking: v=1; b=H4sIAP4DJGsC/4WNwQ5DQBRFf0Vm3dfMUAar/kdjwXjDK0HmDamIf
- y/6AV2e5NxzN8HoCFnkwSYcLsQ0DgeEt0CYthwaBKoPFqEME6lVDB1jbz2yB8frYMBR03ooY11
- ZiWmsMimO7eTQ0ufqvoof81y90fgzdhotsR/deh0v6vT+fSwKFKS1TYzW0SNKs2eD2E19afCOs
- yj2ff8CqOiHSc8AAAA=
-X-Change-ID: 20260715-kselftest-rsync-right-a57bf0e85190
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, Shuah Khan <shuah@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
- Davidlohr Bueso <dave@stgolabs.net>, 
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Cc: bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Martin Kaiser <martin@kaiser.cx>, 
- Florian Schmaus <flo@geekplace.eu>, Ihor Solodrai <ihor.solodrai@linux.dev>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7631; i=flo@geekplace.eu;
- h=from:subject:message-id; bh=8FW0fHxo+DQgLo4ADlA6pcAxn6ySVvmQQpZwcEZPly4=;
- b=owGbwMvMwMWoZLn8xddWhSDG02pJDNkqLMxajIIsLNUNZ372pzsG1+/aM/No5KpbIaWXbMJMx
- erS3Vw7GdezMDByMcwUU2SZXso630rxzsPsJ7/XwQxiZQKZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
- hkCGjlE8RE6PQSOzuLg0tUg3raDIIS+/JLEkMz+vWC+/IDWvIL1ALy0zrSQjI7+oOBVohF5eaom
- lubmpgamlm7GjkaGLs6uhmZOriZuTo6uRkbGlo7mrhZuphamRgakRAxenAMw1Dw+z/486uXvZg+
- qMM8xCj5a/X3e4+nF193w/D9fp73Vjsq9N/710c5RY8/Xmm+EMiw4EKV78u//Em7DalU97nph3n
- TcVb5DY/OHfb56l4cdm3WC0/2Hv7MRttM5GTbK/8oHigw3b++T0dlvNrptzs7hmcYtIQ4wYg+o3
- Psselr+HdP32xp9uWFl9ma+Ul9PdgPfi46cMW1Yc1ekpd4g/fJh38Qan9lP672t7rE632am4MKU
- 4nt72nuOT1Zoctxfdn63MZyzym3/vW019j/7vz4nbfq2yF001PHPrXPfZ2A+ba9pz26R0M3b3BM
- 9d9vNL6abzm8o3LfI7Vz3v0GPRkKex+9dwdpw6fUw+eUXZkn4+jTAA
-X-Developer-Key: i=flo@geekplace.eu; a=openpgp;
- fpr=1357B01865B2503C18453D208CAC2A9678548E35
+X-Rspamd-Queue-Id: 4jqwFR67F3zNkxT
 
-When kselftests are built and installed using "make install" or
-integrated into other build systems (such as Yocto's "devtool
-modify"), the source tree might be owned by a non-root developer user.
+igb_xdp() can run while the device is runtime suspended or resuming,
+and __igb_resume() rebuilds the queue counts and the rings without
+RTNL. igb_xdp_setup() and igb_xsk_pool_setup() can then see no rings,
+or a queue count whose rings don't exist yet (NULL dereference), or a
+NAPI that isn't enabled yet (napi_disable() never returns). Changing the
+XDP program of a runtime suspended device also opened it twice, leaking
+its rings and leaving IRQs requested for freed q_vectors.
 
-Because the installation scripts use "rsync -a", which implies -o and
--g, the installed test binaries and scripts are explicitly assigned
-the UID/GID of the source tree owner instead of the user running the
-install command. This results in UID leaks into the root filesystem.
+Resume the device for the duration of igb_xdp(), as ethtool does. A
+runtime resume can't take RTNL, and one that failed can be retried
+without it while igb_xdp() runs, so serialize igb_xdp() with the ring
+rebuild of a runtime resume through a new mutex, rpm_lock, taken after
+RTNL. Like the other RTNL holders that resume the device, e.g. ethtool,
+igb_xdp() can then wait for a runtime suspend in progress, which takes
+RTNL itself; that deadlock predates this patch and needs a runtime
+suspend that doesn't take RTNL.
 
-Fix this by explicitly adding --no-owner --no-group to all rsync
-invocations across the selftests Makefiles so that the installed files
-are owned by the installing user (typically root).
+If resuming fails, the rings don't exist, or have no resources and their
+NAPIs were never enabled: don't touch them when disabling an XSK pool,
+and refuse to enable one. igb_close() doesn't close the device then, as
+it's detached: only update the software state when changing the XDP
+program.
 
-Reviewed-by: Martin Kaiser <martin@kaiser.cx>
-Acked-by: Thomas Gleixner <tglx@kernel.org>
-Signed-off-by: Florian Schmaus <flo@geekplace.eu>
+Rings that a resume allocated while the interface is down aren't
+configured yet, so they don't know their Rx buffer size, and removing a
+program, or adding one with an MTU that needs 3K buffers, failed. Check
+the frame size only when adding or replacing a program, and for rings
+without resources, or none at all after a failed resume, against the
+largest buffer they can get, also when changing the MTU.
+
+PCI error recovery, which also detaches the device, isn't changed.
+
+Tested with the 82576 emulated by QEMU by closing a zero-copy AF_XDP
+socket and attaching an XDP program while the device is runtime
+suspended; the latter no longer warns in __netif_napi_del_locked()
+because of the double open. Also, with a test hook making the open fail
+on resume, by closing a socket and changing the XDP program after a
+failed resume, and by removing and adding a program that needs 3K
+buffers while the interface is down and runtime suspended. The races
+themselves weren't reproduced.
+
+Fixes: 9cbc948b5a20 ("igb: add XDP support")
+Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
-The kselftest Makefiles copy files with "rsync -a", which implies
--o/-g. When the source tree belongs to a regular user and the tests are
-installed as root (e.g. with "make install" or by build systems like
-Yocto's devtool), the installed files keep the developer's UID/GID
-instead of belonging to the installing user.
+v10: a system resume takes RTNL only around the open again, as taking it
+before rebuilding the rings could deadlock through pci_disable_sriov()
+and serialized the resets of multi-port cards (Sashiko); also check the
+frame size when a failed resume left no rings (Sashiko); "igb: don't
+wait for RTNL when runtime suspending" was dropped (Jedrzej): igb_xdp()
+can now wait for a runtime suspend like the other RTNL holders, see the
+message
+v9: moved before the XSK ring patch, so that a backport doesn't need it
+(Sashiko); a new mutex, rpm_lock, serializes igb_xdp() with the ring
+rebuild of a runtime resume, as a failed resume can be retried without
+RTNL meanwhile (Sashiko); a system resume takes RTNL before rebuilding
+the rings; the message describes what the double open did (Sashiko);
+this patch needs patch 1
+v8: only update the software state after a failed resume (rings
+without resources), and leave PCI error recovery as it was, as v7
+replaced its double open with an out-of-bounds write (Sashiko); check
+rings without resources against the largest buffer they can get, also
+when changing the MTU, as v7 refused an MTU that needs 3K buffers
+(Sashiko); fix a comment in igb_xdp() (Sashiko)
+v7: igb_xdp_setup(): only update the software state on a detached device
+(failed resume, PCI error recovery), and only check the Rx buffer size
+when adding or replacing a program (Sashiko)
+v6: handle a failed resume: skip rings without resources, refuse to
+enable a pool or add an XDP program, and only update the software state
+when removing or replacing one (Sashiko); dropped Janis's Reviewed-by
+v5: new patch (Sashiko)
 
-Shuah, as this touches lib.mk and several kselftest Makefiles, could
-this go through the kselftest tree? It carries an Ack from Thomas for
-the futex part.
----
-Changes in v2:
-- Rebase onto v7.4-rc7.
-- Also add --no-owner --no-group to the bpftool and BTF install rules
-  that selftests/bpf gained since v1.
-- Collect Reviewed-by from Martin and Acked-by from Thomas.
-- Link to v1: https://patch.msgid.link/20260715-kselftest-rsync-right-v1-1-8df6c7734389@geekplace.eu
+ drivers/net/ethernet/intel/igb/igb.h      |   6 ++
+ drivers/net/ethernet/intel/igb/igb_main.c | 114 ++++++++++++++++------
+ drivers/net/ethernet/intel/igb/igb_xsk.c  |  14 ++-
+ 3 files changed, 104 insertions(+), 30 deletions(-)
 
-To: Andrii Nakryiko <andrii@kernel.org>
-To: Eduard Zingerman <eddyz87@gmail.com>
-To: Ihor Solodrai <ihor.solodrai@linux.dev>
-To: Alexei Starovoitov <ast@kernel.org>
-To: Daniel Borkmann <daniel@iogearbox.net>
-To: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-To: Martin KaFai Lau <martin.lau@linux.dev>
-To: Song Liu <song@kernel.org>
-To: Yonghong Song <yonghong.song@linux.dev>
-To: Jiri Olsa <jolsa@kernel.org>
-To: Emil Tsalapatis <emil@etsalapatis.com>
-To: Shuah Khan <shuah@kernel.org>
-To: Thomas Gleixner <tglx@kernel.org>
-To: Ingo Molnar <mingo@redhat.com>
-To: Peter Zijlstra <peterz@infradead.org>
-To: Darren Hart <dvhart@infradead.org>
-To: Davidlohr Bueso <dave@stgolabs.net>
-To: André Almeida <andrealmeid@igalia.com>
-Cc: bpf@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
- tools/testing/selftests/bpf/Makefile     | 10 +++++-----
- tools/testing/selftests/futex/Makefile   |  2 +-
- tools/testing/selftests/lib.mk           |  8 ++++----
- tools/testing/selftests/sparc64/Makefile |  2 +-
- 4 files changed, 11 insertions(+), 11 deletions(-)
-
-diff --git a/tools/testing/selftests/bpf/Makefile b/tools/testing/selftests/bpf/Makefile
-index c99e0f623e10..fe8cf51aca7d 100644
---- a/tools/testing/selftests/bpf/Makefile
-+++ b/tools/testing/selftests/bpf/Makefile
-@@ -489,7 +489,7 @@ RUNNER_EXTRAS := $(addsuffix /runner-extras,$(RUNNER_EXTRA_DIRS))
- .PHONY: $(RUNNER_EXTRAS)
- $(RUNNER_EXTRAS): $(RUNNER_EXTRA_FILES)
- 	$(Q)mkdir -p $(@D)
--	$(Q)rsync -aq $(if $(PERMISSIVE),--ignore-missing-args)	\
-+	$(Q)rsync -aq --no-owner --no-group $(if $(PERMISSIVE),--ignore-missing-args)	\
- 		$(RUNNER_EXTRA_FILES) $(@D)/
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index 8c9b020..5b5f74f 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -676,6 +676,12 @@ struct igb_adapter {
+ 	struct vf_mac_filter *vf_mac_list;
+ 	/* lock for VF resources */
+ 	spinlock_t vfs_lock;
++
++	/* Held by a runtime resume, which can't take RTNL, while it rebuilds
++	 * the rings, and by the RTNL holders that use them while the device
++	 * may be resuming. Lock order: RTNL, then rpm_lock.
++	 */
++	struct mutex rpm_lock;
+ };
  
- all: $(RUNNER_EXTRAS)
-@@ -675,7 +675,7 @@ EXTRA_CLEAN := $(SCRATCH_DIR) $(HOST_SCRATCH_DIR)			\
- ifneq ($(PERMISSIVE),)
- override define INSTALL_SINGLE_RULE
- 	$(if $(INSTALL_LIST),@mkdir -p $(INSTALL_PATH))
--	$(if $(INSTALL_LIST),rsync -a --copy-unsafe-links --ignore-missing-args $(INSTALL_LIST) $(INSTALL_PATH)/)
-+	$(if $(INSTALL_LIST),rsync -a --no-owner --no-group --copy-unsafe-links --ignore-missing-args $(INSTALL_LIST) $(INSTALL_PATH)/)
- endef
- endif
+ /* flags controlling PTP/1588 function */
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index d4a897a..21605e3 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -2886,6 +2886,31 @@ static int igb_setup_tc(struct net_device *dev, enum tc_setup_type type,
+ 	}
+ }
  
-@@ -683,11 +683,11 @@ DEFAULT_INSTALL_RULE := $(INSTALL_RULE)
- override define INSTALL_RULE
- 	$(DEFAULT_INSTALL_RULE)
- 	@mkdir -p $(INSTALL_PATH)/tools/sbin
--	@rsync -a $(if $(PERMISSIVE),--ignore-missing-args) $(TRUNNER_BPFTOOL) $(INSTALL_PATH)/tools/sbin/
--	@rsync -a $(if $(PERMISSIVE),--ignore-missing-args) $(OUTPUT)/*.BTF $(INSTALL_PATH)/
-+	@rsync -a --no-owner --no-group $(if $(PERMISSIVE),--ignore-missing-args) $(TRUNNER_BPFTOOL) $(INSTALL_PATH)/tools/sbin/
-+	@rsync -a --no-owner --no-group $(if $(PERMISSIVE),--ignore-missing-args) $(OUTPUT)/*.BTF $(INSTALL_PATH)/
- 	@for DIR in $(TEST_INST_SUBDIRS); do				  \
- 		mkdir -p $(INSTALL_PATH)/$$DIR;				  \
--		rsync -a $(if $(PERMISSIVE),--ignore-missing-args)	  \
-+		rsync -a --no-owner --no-group $(if $(PERMISSIVE),--ignore-missing-args)	  \
- 			$(OUTPUT)/$$DIR/*.bpf.o $(OUTPUT)/$$DIR/*.BTF \
- 			$(INSTALL_PATH)/$$DIR;				  \
- 	done
-diff --git a/tools/testing/selftests/futex/Makefile b/tools/testing/selftests/futex/Makefile
-index 78ab2cd111f6..c59f40b837e8 100644
---- a/tools/testing/selftests/futex/Makefile
-+++ b/tools/testing/selftests/futex/Makefile
-@@ -11,7 +11,7 @@ all:
- 		mkdir $$BUILD_TARGET  -p;	\
- 		$(MAKE) OUTPUT=$$BUILD_TARGET -C $$DIR $@;\
- 		if [ -e $$DIR/$(TEST_PROGS) ]; then \
--			rsync -a $$DIR/$(TEST_PROGS) $$BUILD_TARGET/; \
-+			rsync -a --no-owner --no-group $$DIR/$(TEST_PROGS) $$BUILD_TARGET/; \
- 		fi \
- 	done
++/* The Rx buffer an XDP frame must fit in. Rings without resources, e.g.
++ * allocated by a resume while the device is down, or no rings at all after a
++ * failed resume, aren't configured yet: they get the largest buffer that
++ * igb_set_rx_buffer_len() can choose, if needed.
++ */
++static unsigned int igb_xdp_rx_bufsz(struct igb_adapter *adapter)
++{
++	unsigned int bufsz = IGB_RXBUFFER_2048;
++	int i;
++
++#if (PAGE_SIZE < 8192)
++	if (!(adapter->flags & IGB_FLAG_RX_LEGACY))
++		bufsz = IGB_RXBUFFER_3072;
++#endif
++
++	for (i = 0; i < adapter->num_rx_queues; i++) {
++		struct igb_ring *ring = adapter->rx_ring[i];
++
++		if (ring->desc)
++			bufsz = min(bufsz, igb_rx_bufsz(ring));
++	}
++
++	return bufsz;
++}
++
+ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+ {
+ 	int i, frame_size = dev->mtu + IGB_ETH_PKT_HDR_PAD;
+@@ -2894,17 +2919,26 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+ 	bool running = netif_running(dev);
+ 	bool need_reset;
  
-diff --git a/tools/testing/selftests/lib.mk b/tools/testing/selftests/lib.mk
-index 506cb26510e4..49c8d3ef0331 100644
---- a/tools/testing/selftests/lib.mk
-+++ b/tools/testing/selftests/lib.mk
-@@ -123,14 +123,14 @@ define INSTALL_INCLUDES
- 			fi; \
- 			relative_files="$$relative_files $$relative_dir/$$entry_name"; \
- 		done; \
--		cd $(SRC_PATH) && rsync -aR $$relative_files $(OBJ_PATH)/ \
-+		cd $(SRC_PATH) && rsync -aR --no-owner --no-group $$relative_files $(OBJ_PATH)/ \
- 	)
- endef
+-	/* verify igb ring attributes are sufficient for XDP */
+-	for (i = 0; i < adapter->num_rx_queues; i++) {
+-		struct igb_ring *ring = adapter->rx_ring[i];
++	ASSERT_RTNL();
++	lockdep_assert_held(&adapter->rpm_lock);
  
- run_tests: all
- ifdef building_out_of_srctree
- 	@if [ "X$(TEST_PROGS)$(TEST_PROGS_EXTENDED)$(TEST_FILES)$(TEST_GEN_MODS_DIR)" != "X" ]; then \
--		rsync -aq --copy-unsafe-links $(TEST_PROGS) $(TEST_PROGS_EXTENDED) $(TEST_FILES) $(TEST_GEN_MODS_DIR) $(OUTPUT); \
-+		rsync -aq --no-owner --no-group --copy-unsafe-links $(TEST_PROGS) $(TEST_PROGS_EXTENDED) $(TEST_FILES) $(TEST_GEN_MODS_DIR) $(OUTPUT); \
- 	fi
- 	@$(INSTALL_INCLUDES)
- 	@if [ "X$(TEST_PROGS)" != "X" ]; then \
-@@ -151,12 +151,12 @@ clean_mods_dir:
+-		if (frame_size > igb_rx_bufsz(ring)) {
+-			NL_SET_ERR_MSG_MOD(bpf->extack,
+-					   "The RX buffer size is too small for the frame size");
+-			netdev_warn(dev, "XDP RX buffer size %d is too small for the frame size %d\n",
+-				    igb_rx_bufsz(ring), frame_size);
+-			return -EINVAL;
+-		}
++	/* After a failed resume the device is detached and its rings have no
++	 * resources, and igb_close() wouldn't close it: only update the
++	 * software state
++	 */
++	if (running && !netif_device_present(dev) &&
++	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
++		running = false;
++
++	/* verify igb ring attributes are sufficient for XDP when adding or
++	 * replacing a program
++	 */
++	if (prog && frame_size > igb_xdp_rx_bufsz(adapter)) {
++		NL_SET_ERR_MSG_MOD(bpf->extack,
++				   "The RX buffer size is too small for the frame size");
++		netdev_warn(dev, "XDP RX buffer size %d is too small for the frame size %d\n",
++			    igb_xdp_rx_bufsz(adapter), frame_size);
++		return -EINVAL;
+ 	}
  
- define INSTALL_SINGLE_RULE
- 	$(if $(INSTALL_LIST),@mkdir -p $(INSTALL_PATH))
--	$(if $(INSTALL_LIST),rsync -a --copy-unsafe-links $(INSTALL_LIST) $(INSTALL_PATH)/)
-+	$(if $(INSTALL_LIST),rsync -a --no-owner --no-group --copy-unsafe-links $(INSTALL_LIST) $(INSTALL_PATH)/)
- endef
+ 	old_prog = xchg(&adapter->xdp_prog, prog);
+@@ -2941,16 +2975,32 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+ static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+ {
+ 	struct igb_adapter *adapter = netdev_priv(dev);
++	int err;
++
++	/* The rings only exist while the device is resumed, and a runtime
++	 * resume rebuilds them holding rpm_lock. If resuming fails, the device
++	 * stays detached, with rings that have no resources: igb_xdp_setup()
++	 * and igb_xsk_pool_setup() check for that.
++	 */
++	pm_runtime_get_sync(&adapter->pdev->dev);
++	mutex_lock(&adapter->rpm_lock);
  
- define INSTALL_MODS_RULE
- 	$(if $(INSTALL_LIST),@mkdir -p $(INSTALL_PATH)/$(INSTALL_LIST))
--	$(if $(wildcard $(INSTALL_LIST)/*.ko),rsync -a --copy-unsafe-links $(INSTALL_LIST)/*.ko $(INSTALL_PATH)/$(INSTALL_LIST))
-+	$(if $(wildcard $(INSTALL_LIST)/*.ko),rsync -a --no-owner --no-group --copy-unsafe-links $(INSTALL_LIST)/*.ko $(INSTALL_PATH)/$(INSTALL_LIST))
- endef
+ 	switch (xdp->command) {
+ 	case XDP_SETUP_PROG:
+-		return igb_xdp_setup(dev, xdp);
++		err = igb_xdp_setup(dev, xdp);
++		break;
+ 	case XDP_SETUP_XSK_POOL:
+-		return igb_xsk_pool_setup(adapter, xdp->xsk.pool,
+-					  xdp->xsk.queue_id);
++		err = igb_xsk_pool_setup(adapter, xdp->xsk.pool,
++					 xdp->xsk.queue_id);
++		break;
+ 	default:
+-		return -EINVAL;
++		err = -EINVAL;
+ 	}
++
++	mutex_unlock(&adapter->rpm_lock);
++	pm_runtime_put(&adapter->pdev->dev);
++
++	return err;
+ }
  
- define INSTALL_RULE
-diff --git a/tools/testing/selftests/sparc64/Makefile b/tools/testing/selftests/sparc64/Makefile
-index 88f7be76f962..001b68e6354b 100644
---- a/tools/testing/selftests/sparc64/Makefile
-+++ b/tools/testing/selftests/sparc64/Makefile
-@@ -25,7 +25,7 @@ all:
- 		#SUBDIR test prog name should be in the form: SUBDIR_test.sh \
- 		TEST=$$DIR"_test.sh"; \
- 		if [ -e $$DIR/$$TEST ]; then \
--			rsync -a $$DIR/$$TEST $$BUILD_TARGET/; \
-+			rsync -a --no-owner --no-group $$DIR/$$TEST $$BUILD_TARGET/; \
- 		fi \
- 	done
+ int igb_xdp_xmit_back(struct igb_adapter *adapter, struct xdp_buff *xdp)
+@@ -3426,6 +3476,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  
-
----
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-change-id: 20260715-kselftest-rsync-right-a57bf0e85190
-
-Best regards,
---  
-Florian Schmaus <flo@geekplace.eu>
+ 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+ 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
++	mutex_init(&adapter->rpm_lock);
+ 
+ 	/* Initialize link properties that are user-changeable */
+ 	adapter->fc_autoneg = true;
+@@ -6707,19 +6758,12 @@ static int igb_change_mtu(struct net_device *netdev, int new_mtu)
+ 	struct igb_adapter *adapter = netdev_priv(netdev);
+ 	int max_frame = new_mtu + IGB_ETH_PKT_HDR_PAD;
+ 
+-	if (igb_xdp_is_enabled(adapter)) {
+-		int i;
+-
+-		for (i = 0; i < adapter->num_rx_queues; i++) {
+-			struct igb_ring *ring = adapter->rx_ring[i];
+-
+-			if (max_frame > igb_rx_bufsz(ring)) {
+-				netdev_warn(adapter->netdev,
+-					    "Requested MTU size is not supported with XDP. Max frame size is %d\n",
+-					    max_frame);
+-				return -EINVAL;
+-			}
+-		}
++	if (igb_xdp_is_enabled(adapter) &&
++	    max_frame > igb_xdp_rx_bufsz(adapter)) {
++		netdev_warn(adapter->netdev,
++			    "Requested MTU size is not supported with XDP. Max frame size is %d\n",
++			    max_frame);
++		return -EINVAL;
+ 	}
+ 
+ 	/* adjust max frame to be at least the size of a standard frame */
+@@ -9619,9 +9663,17 @@ static int __igb_resume(struct device *dev, bool rpm)
+ 	pci_enable_wake(pdev, PCI_D3hot, 0);
+ 	pci_enable_wake(pdev, PCI_D3cold, 0);
+ 
++	/* Don't let igb_xdp() see the rings being rebuilt. A runtime resume
++	 * can't take RTNL, as RTNL holders resume the device synchronously:
++	 * it takes rpm_lock instead.
++	 */
++	if (rpm)
++		mutex_lock(&adapter->rpm_lock);
++
+ 	if (igb_init_interrupt_scheme(adapter, true)) {
+ 		dev_err(&pdev->dev, "Unable to allocate memory for queues\n");
+-		return -ENOMEM;
++		err = -ENOMEM;
++		goto unlock;
+ 	}
+ 
+ 	igb_reset(adapter);
+@@ -9639,7 +9691,7 @@ static int __igb_resume(struct device *dev, bool rpm)
+ 
+ 	if (!rpm)
+ 		rtnl_lock();
+-	if (!err && netif_running(netdev))
++	if (netif_running(netdev))
+ 		err = __igb_open(netdev, true);
+ 
+ 	if (!err)
+@@ -9647,6 +9699,10 @@ static int __igb_resume(struct device *dev, bool rpm)
+ 	if (!rpm)
+ 		rtnl_unlock();
+ 
++unlock:
++	if (rpm)
++		mutex_unlock(&adapter->rpm_lock);
++
+ 	return err;
+ }
+ 
+diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+index ce4a7b5..39c0858 100644
+--- a/drivers/net/ethernet/intel/igb/igb_xsk.c
++++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+@@ -110,6 +110,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
+ 	    qid >= netdev->real_num_tx_queues)
+ 		return -EINVAL;
+ 
++	/* After a failed resume the rings have no resources */
++	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
++		return -ENODEV;
++
+ 	err = xsk_pool_dma_map(pool, &adapter->pdev->dev, IGB_RX_DMA_ATTR);
+ 	if (err)
+ 		return err;
+@@ -148,7 +152,12 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
+ 		return -EINVAL;
+ 
+ 	rx_ring = adapter->rx_ring[qid];
+-	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
++	/* After a failed resume the rings don't exist, or have no resources:
++	 * skip them
++	 */
++	if_running = netif_running(adapter->netdev) &&
++		     igb_xdp_is_enabled(adapter) &&
++		     qid < adapter->num_rx_queues && rx_ring->desc;
+ 	if (if_running)
+ 		igb_txrx_ring_disable(adapter, qid);
+ 
+@@ -169,6 +178,9 @@ int igb_xsk_pool_setup(struct igb_adapter *adapter,
+ 		       struct xsk_buff_pool *pool,
+ 		       u16 qid)
+ {
++	ASSERT_RTNL();
++	lockdep_assert_held(&adapter->rpm_lock);
++
+ 	return pool ? igb_xsk_pool_enable(adapter, pool, qid) :
+ 		igb_xsk_pool_disable(adapter, qid);
+ }
+-- 
+2.56.1
 
