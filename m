@@ -1,61 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797546296;
-	b=I4MsoU8joB7FN3hg9OyJNkFB5t+N0eK4k4kSo6yjhoCK5vsi5I1oSt8REhrsUwbAxcBL
-	 5ZzP1LeueX6zf7D3odlGbuxSAw45ffs2EbIwhoQiiGmBxUqjPOvVbe5jAIVBluHei2018
-	 WsNQ/5SO9ztcFlINhbdA6H/3tqY1ij6BNpUVPAWFAnnCpJp00qjdTG/Sls93oQolbfFHk
-	 prPIxrOchJ14LkzAf93ehDFHV8xsW/gvojczrP8XFBGBGsYq3mGrtSkvtF7uN2RXgzaRM
-	 KKU6Y5qb3plXNeo5DFkM4cHOp3qBtQaiWZXP9+lk7WYfvBqBqscF/y2OgEPV0o56mfw==
+	t=1797547472;
+	b=1ERBPZaxTEwZRn62Hc2SXbj7J/LQYq+frvgdBk5RHrOdJTLJu4RyZp18S53/eRMVN4Hk
+	 czRIn3aLOPvYpfa5yeVVuBgq7j92md1qV6TqMJK1NkxPkHByM0BzggIVyptG7QceJytSS
+	 6YO0MAeZ6/CEKmknlo3bHY2yDhxKnW4aSppDIaV9K/MZh+5+AnJ+QHE6jjupM8b8UkOlR
+	 Y0vSpHUqhS1bde+C4tq2LePopWhuEGnT7IP+Tgx4FOwLO/ouBOfUgccYBeqPOANSnFzW3
+	 S4Q7pTLQah8WBBVXYY0iKbfIUBP44n1qFdV/CYy5ateX1ZM8Jpibey2Ph5CSVOXoB5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797546296;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=nSNnn/IgCVaT2bbXTD3bDRpaLXiAnhT8q7NYndyYOpI=;
-	b=TQJdUEZL47Byc6iM4Wp+nT+8JKeUdcS3CajnenebobHIymTjdFzT9IFwwOIosuAPvVGi
-	 VssUaSLlyJ9rgitxLc+JAlQblUeLPnOLikB3kcUN2VPXobIrIHeOq/yo1TTqAKDYGAcMP
-	 wIGaxM6Rk/Ek/zcKc7TcEWta46CZDREColIESxAZHrER7zs+UapJV6SduMi+iduEJaZzn
-	 2NIxWF11RdiV5hWpblwNtjpVKY8+Q+nXrPfHZDgG+552ES/vf2AGHAOa+JZcSKSLL3tEh
-	 RazLy+0meKxvrruAxigkpINssV266FOEeQ8+Azm5YmDbKQ9CSNPgk1ROWJqBXN4IGkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9uZwWdnqRJHTZ/g+gEtm0VREs4o8X0rnL0i213ZccjY=;
+	b=m6hTo6yff4ozQsPpjjiaFZuEjsv7eM6OJbWxuHDZ1B3oWUC4x2tZjZzu4elsWp3XXaQ1
+	 qfa4jQeYw+qPfYySS5EVufm7qAuMh0hfePQG9s868/WWkT1wCeubgdWwP2mJooBhrHQbx
+	 tulvV3DNM6S/vpSpgIo6kZb17yrg4GQUqR7MIuYpB9xDh27TdlVez6TtwQOveAOeQ4+Ge
+	 T+khclSOG0nGADGCgKPFJI8pOj5y64Z+wES0L0V03lpAM58zNxr7/e2ht6tguAXFkMCDq
+	 VrMUjOADE51S9HCachRGHQfKCzrxAHOaMOgUU/NLcy2aeLaGUz2XCc8S5BvmMBoE54w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJgg20JC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=VoJ1B7RC;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 515B4606A31D;
-	Thu, 17 Dec 2026 22:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4164606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 22:44:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4164606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJgg20JC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B93E1F000DA;
-	Thu, 17 Dec 2026 22:24:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797546295;
-	bh=nSNnn/IgCVaT2bbXTD3bDRpaLXiAnhT8q7NYndyYOpI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZJgg20JCzFplbe7tmaWMc0/3fdyUlNaMfnCm90s25k4WJq8yFz0Lu81ienOowRe80
-	 TFROVrGXRyKeqgHpbLlbWyzPhxc2IXQFhVh6jXEZQXlmgpysDQmJN9Jjs5rxhYWTGh
-	 r3vexw2xYm3iQv30Nwqs6WGgr9InhyHL3exElarpbi0w+8llKBbFCOGtFsu6Eehs5L
-	 80+fnP7GuLLvoW5peFNwGhpc/GmLCitjolY8qSS1xAJjCUSsoy2iqGXzwJxrcK7r2y
-	 o6xZPFNcjjSP3XIlDYbiieS3JPPrUF+bwCf/e8xMaPr8yTsbQcEbY0OxFp5Td3hqn8
-	 UgqqF4dPl8lpQ==
-Subject: Re: [PATCH net v2] xsk: use pinned UMEM pages for zero-copy Rx frags
-From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, aleksander.lobakin@intel.com,
- netdev@vger.kernel.org, bpf@vger.kernel.org, sdf@fomichev.me,
- horms@kernel.org
-Date: Thu, 17 Dec 2026 22:24:54 +0000
-Message-ID: <179754629455.3147.9179560257079764002@kernel.org>
-In-Reply-To: <20261216102400.1409776-1-bjorn@kernel.org>
-References: <20261216102400.1409776-1-bjorn@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=VoJ1B7RC
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c7627eda34so1626539a12.0
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 14:44:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1797547470; x=1798152270; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9uZwWdnqRJHTZ/g+gEtm0VREs4o8X0rnL0i213ZccjY=;
+        b=VoJ1B7RCFdZtsAxxXPMu4KPC1FpWIPknab0VYGYFIz8HO2IkhhN6QbC5+g8SqsUBh1
+         ZY9sHO+R5YXL+f0g1krVy4VunoxnxHfTObVZmiXkJZ31QRcmjTAX46VrGMG9k5Ir7Ivq
+         hQ8Yt0yxegmsugjOj8GIjTGEjNE8J+W4ZiyTJfmaNwyJDKdrsMlxIjbiPn7FTZMY5tr/
+         mdiaHxljhJQDG7SdM8TbMVYfKulnh/E0QAjbuLsQ2l/zWKuBn5TiNcViMRM51ZUnh+g9
+         sjfbGN38aB8UXUm86U1sXk3ymEc7GinCyPWC/SJCwqooxPdhfmIOQrQ1JkUIu1EUdAOq
+         x7GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797547470; x=1798152270;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9uZwWdnqRJHTZ/g+gEtm0VREs4o8X0rnL0i213ZccjY=;
+        b=WagrjKIRYQKU/yttUU3i8gF/TJPR3nrMpeIhIKfTB2T2fxbiAxGT+9AIDn2qs6jOmD
+         PnBUF7sJT0LDpFIR9ewqdqjRcg3Zbb/rpuKjbTf4uZ8IqOHUWhrSqnNeGzTcECjLccUF
+         xUJSFYIdyESNZN61Jowanyjk1JE13ooCJZ1EqHOyp9rrlkS8zlOfFR1Es3SuaQMvk0fd
+         A7zXE8YGGBnraufB/JZPTvHNFLcq2gFw+Ueoyg+GYRYeEkHiuk5e/mQsCHIE+pzYAY60
+         laS2b1VCWuYjSVuK4Qj5XXUO8J9JE3USkDREi15vS0NuqBKMse5Dd5UlEr/k2KSe65jv
+         Ddlg==
+X-Forwarded-Encrypted: i=1; AL+hErH4DKoZwvoxR/NPJRYQVlF+yqXb+4pLgV3yXviiSnebgwWR4W4Hh/v0zEjpOarud8mSYa4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdfxAjltVjwTZrdGfvP6zjBrp3dpbhzfyPrAJ5bY9CEIPFQmrv
+	S+U+iOfxLcz+UYsmiUzYkHkUMc1uCiG7MAOL4xR8EL0H+tGhvgh0PoKvs7gjFvcJpk89k3RPi/4
+	Y+y6FmXk=
+X-Gm-Gg: AZFdTZefWjrNZgtHRQgM3VzjTENvZa6uirTuTLIFDOLuAKdGqCRI7TN0a7NSZXkzr69
+	AjRmmH+isa5PkDRhw/I3GSYoyqIffstbsGJRzlCZDmCUwvRzZ8N/N2Nf2CinPi7hzydMjaRxW+r
+	3FxXjcO/VeAVp68Y2K0xJpfAluTBvNhliRdm3sVacD+y8kgoc9VOK+nZsJqA2+7A3d2HINVJ3uy
+	qwbRGDTmLFCp7ZrlSfc4cRzWEWULFM3LbOsEccwHrzwWLMPqQVktV/JfAnqO8gdCXYeMB6k4Obl
+	0BKaciV31dX+bGli3rYGVK/AdzyeosEpqkEdAonUxfstaKT3ExKdD/9dVIw9/guv2mXtRbwg6sr
+	QY1vRISVXtRM7jT/OuSgnR7uuBOtnXT+cb6mvpSUqB5muREcj7SZDM19AQcLckIW5/MFzSi8rrn
+	XpFdO/4x8ug5zBxvp5I7OV7IBu/eLrVmI5dP2s5XeXR40B//Q8neehNfafex5n7QlfjK8xgjc7z
+	wSISyPDcKVZXQLjddBICNKrT7j/Wm/JhepZraDZTzOZybfpwCaHuAAV8vkEP2yT8XRfyU/sasCc
+	ZT0kPwP5qbH3qF4bbvXOHlNFHJGgmagoaaWcn0MK6g5jNvpASHQfXPh149JNvTvMy1Pa1g==
+X-Received: by 2002:a05:6402:4598:b0:6ba:860b:b544 with SMTP id 4fb4d7f45d1cf-6cb345d4276mr1964282a12.15.1797547470344;
+        Thu, 17 Dec 2026 14:44:30 -0800 (PST)
+Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:a])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8036260e9sm3368558a12.4.2026.12.17.14.44.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 14:44:29 -0800 (PST)
+From: Tianyi Gao <tianyi@cloudflare.com>
+To: netdev@vger.kernel.org,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Bryon Fryer <bryon@fryer.io>,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	kernel-team@cloudflare.com,
+	tianyi.gao@linux.dev,
+	Tianyi Gao <tianyi@cloudflare.com>
+Subject: [PATCH net-next 0/2] veth: use the peer's NAPI for TCP and forwarded skbs
+Date: Thu, 17 Dec 2026 22:44:13 +0000
+Message-ID: <20261217224415.51884-1-tianyi@cloudflare.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,198 +112,141 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Enabling GRO on a veth device enables NAPI on its RX queues, but not
+all skbs sent by the peer go through it. 47e550e0105b ("veth: refine
+napi usage") [1] added a check in veth_xmit() to avoid the GRO
+overhead. For skbs that GRO is unlikely to aggregate, the check skips
+the NAPI and uses the backlog of the sending CPU. With GRO enabled on
+veth1, the check on veth0 picks the path as follows:
 
-Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
+                                              TSO off on    TSO on on
+                                              veth0, or XDP veth0 (the
+  skb                       destructor        on veth1      default)
+  local TCP data            tcp_wfree         NAPI          backlog
+  local TCP pure ACK        __sock_wfree      NAPI          backlog
+  TCP SYN-ACK               sock_edemux       NAPI          backlog
+  TCP SYN-ACK, syncookie    none              NAPI          backlog
+  IPv6 TCP RST, no socket   none              NAPI          backlog
+  AF_XDP in copy mode       xsk_destruct_skb  NAPI          backlog
+  ARP                       none              NAPI          backlog
+  forwarded skbs            none              NAPI          backlog
+  local UDP and ICMP        sock_wfree        NAPI          NAPI (*)
+  local SCTP                sock_wfree        NAPI          NAPI (*)
+  AF_PACKET                 sock_wfree        NAPI          NAPI (*)
+  IPv6 neighbour discovery  sock_wfree        NAPI          NAPI (*)
+  IPv4 TCP RST, no socket   sock_wfree        NAPI          NAPI (*)
+  TCP Fast Open SYN-ACK     sock_wfree        NAPI          NAPI (*)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  (*) only with UDP GRO forwarding or fraglist GRO on veth1,
+      else backlog
 
-- [Medium] The Fixes: tag understates which kernels have the bug.
-- [Medium] With CONFIG_HIGHMEM, the new fill-time check rejects every
-  fill-ring entry of a zero-copy multi-buffer pool whose UMEM page is…
+The table above shows how complex the path choice is. It also brings
+other problems:
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but mlx5 has the
-  same kind of virt_to_page()-on-UMEM-vmap crash, and this fix does not…
+  1. Maintenance. The path is chosen by skb->destructor, which other
+     subsystems own. An unrelated change there can silently move
+     traffic to the other path. The three SYN-ACK rows and the two TCP
+     RST rows show that even one packet type does not take one path.
 
---
+  2. Threaded NAPI. Since c6d21717a602 ("veth: link RX queues to their
+     NAPI instances") [2], user space can find the NAPI thread of each
+     RX queue and pin it. Skbs on the backlog are still processed on
+     the sending CPU.
 
-xsk: use pinned UMEM pages for zero-copy Rx frags
+  3. Qdisc backpressure. Since dc82a33297fc ("veth: apply qdisc
+     backpressure on full ptr_ring to reduce TX drops") [3], a full
+     ptr_ring stops the TX queue, so a qdisc on veth0 can hold packets.
+     Skbs on the backlog never stop the TX queue. The qdisc never queues
+     them, and they are dropped once the backlog is full.
 
-xsk_buff_add_frag() now looks up the pinned UMEM page in umem->pgs[]
-instead of passing a vmap() address to virt_to_netmem(). A new helper,
-xsk_frag_mapped(), requires lowmem pages and adjacent linear addresses
-for a frag that spans two pages. Multi-buffer zero-copy pools run this
-check during fill ring validation, and other pools run it when each frag
-is added.
+  4. Reordering. A flow can move between the two paths. For example, a
+     TCP Fast Open SYN-ACK is owned by sock_wfree and can take the
+     ptr_ring, while the data of the same connection takes the backlog.
 
-> Fixes: 51205f841a49 ("xsk: make xsk_buff_add_frag() really add the frag via __xdp_buff_add_frag()")
+Patch 1 removes the check. If the peer's RX queue has a NAPI, every
+skb goes through it, as already happens when XDP is attached.
+Patch 2 is a selftest that checks that TCP skbs go through the peer
+NAPI, with and without threaded NAPI.
 
-[Severity: Medium]
-Does this Fixes: tag point at the commit that introduced the problem?
+We have done extensive benchmarking. Two cases below show the effect,
+one with threaded NAPI and one without. Each number is the median of
+five runs. The scripts and raw results are in [4].
 
-51205f841a49 (v6.14) moved existing driver code into the common helper.
-Before it, ice_add_xsk_frag() in drivers/net/ethernet/intel/ice/ice_xsk.c
-and i40e_add_xsk_frag() in drivers/net/ethernet/intel/i40e/i40e_xsk.c
-already did:
+The first case shows the gain with threaded NAPI. One sender sends one
+TCP flow to each of one, two, four or eight receivers over veth. Each
+receiver has its own namespace, veth pair and core. The core runs the
+receiver's server and its veth1 NAPI thread. With TSO on veth0 and
+before patch 1, the receive path of every receiver runs on the sending
+core. After it, the receive path runs in the NAPI threads on the
+receiver cores. The table gives the throughput and the busy time of one
+receiver core. The sending core is 100% busy in every run.
 
-	__skb_fill_page_desc_noacc(sinfo, sinfo->nr_frags++,
-				   virt_to_page(xdp->data_hard_start),
-				   XDP_PACKET_HEADROOM, size);
+                Gbit/s                     receiver core
+  receivers  TSO off  TSO on  TSO on    TSO off  TSO on  TSO on
+             before   before  after     before   before  after
+  1          10.4     21.3    22.0      97.2%    69.6%   86.2%
+  2          10.1     21.2    23.7      48.4%    35.0%   45.2%
+  4          9.9      20.8    25.6      24.2%    17.6%   23.4%
+  8          9.8      20.7    29.2      12.1%    8.8%    11.9%
 
-Those helpers came in v6.6 with 1bbc04de607b ("ice: xsk: add RX
-multi-buffer support") and 1c9ba9c14658 ("i40e: xsk: add RX multi-buffer
-support"). At that point xdp_umem_addr_map() already set up umem->addrs
-with vmap(), so xdp->data_hard_start was a vmap() address then as well.
+The patched throughput grows with the number of receivers, while stock
+stays near 21 Gbit/s, the limit of the sending core. Turning TSO off
+also puts the skbs on the NAPI threads, but halves the throughput.
+Without threaded NAPI, this series with TSO on lowers the throughput by
+about 4% compared to stock, because local TCP skbs now go through the
+NAPI poll and GRO.
 
-With only this tag, stable tooling would skip 6.6.y and 6.12.y. Both seem
-to have the same CONFIG_DEBUG_VIRTUAL BUG on E810/X710, and the same wrong
-frag page on other architectures.
+The second case shows the gain without threaded NAPI. One TCP flow
+arrives over FOU (IPv4 in UDP) in MTU-sized packets. No FOU socket
+exists, so GRO does not merge them. A tc program decapsulates the
+packets and redirects them to veth0 of a pair with GRO on veth1. With
+TSO on veth0 and before patch 1, the segments go to the backlog one by
+one, without GRO. After it, GRO on veth1 merges them before the TCP
+stack. The table gives the throughput, the number of segments that GRO
+merges into one skb, and the busy time of the receiver core. The sending
+core is 100% busy in every run.
 
-Could Fixes: tags for the two driver commits be added? Alternatively,
-could the commit message say that older trees need a separate fix in the
-drivers?
+                               TSO off  TSO on  TSO on
+                               before   before  after
+  Gbit/s                       7.1      4.3     7.1
+  segments per skb after GRO   23.3     1.0     23.3
+  receiver core                35.0%    57.1%   35.4%
 
-> diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-> index 4026d6eaa72f1..ff7f96dcf875c 100644
-> --- a/include/net/xdp_sock_drv.h
-> +++ b/include/net/xdp_sock_drv.h
-> @@ -157,22 +157,47 @@ static inline void xsk_buff_free(struct xdp_buff *xdp)
+Patch 1 raises the throughput from 4.3 to 7.1 Gbit/s. The sending core
+no longer runs the TCP receive path once per segment, and the receiver
+core drops from 57% to 35% busy.
 
-[ ... ]
+On a stock kernel, turning TSO off on veth0 also gives this gain. But
+then the throughput of the first case drops by more than 50%. With
+patch 1, we are able to keep TSO on and get near-optimal performance in
+both cases.
 
->  static inline bool xsk_buff_add_frag(struct xdp_buff *head,
->  				     struct xdp_buff *xdp)
->  {
+With patch 1, an encapsulated TSO skb also goes through the peer's GRO.
+If the peer's namespace has a UDP tunnel socket, GRO leaves
+skb->transport_header on the inner header. A bridge can then forward the
+skb to a NIC with that header. Tunnel GRO already does this today. Bryon
+Fryer's series [5] fixes this in udp_gro_complete(). Its review
+suggested extending the fix to cover skbs that GRO does not merge.
+Locally sent encapsulated TSO skbs are among them.
 
-[ ... ]
+Link: https://lore.kernel.org/all/cover.1617965243.git.pabeni@redhat.com/ [1]
+Link: https://lore.kernel.org/all/20261115193531.57679-1-tianyi@cloudflare.com/ [2]
+Link: https://lore.kernel.org/all/174559294022.827981.1282809941662942189.stgit@firesoul/ [3]
+Link: https://github.com/breakertt/linux-upstream/tree/veth-threaded-napi-tso-v1 [4]
+Link: https://lore.kernel.org/all/20261112030708.1915665-1-bryon@fryer.io/ [5]
 
-> -	if (!__xdp_buff_add_frag(head, virt_to_netmem(data),
-> +	/* data points into the UMEM vmap(). Pools without multi-buffer skip
-> +	 * the fill check, but still get oversized frames as chains.
-> +	 */
-> +	addr = data - pool->addrs;
-> +	if (unlikely(!(pool->umem->flags & XDP_UMEM_SG_FLAG)) &&
-> +	    !xsk_frag_mapped(pool, addr))
-> +		return false;
-> +
-> +	page = pool->umem->pgs[addr >> PAGE_SHIFT];
-> +	if (!__xdp_buff_add_frag(head, page_to_netmem(page),
->  				 offset_in_page(data), xdp->data_end - data,
->  				 xdp->frame_sz, false))
->  		return false;
+Tianyi Gao (2):
+  veth: use the peer's NAPI for every skb
+  selftests: net: veth: test that TCP skbs go through the peer's NAPI
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. mlx5
-also calls virt_to_page() on a UMEM vmap() address, and this patch does
-not change that code:
+ drivers/net/veth.c                  | 23 +-----------
+ tools/testing/selftests/net/veth.sh | 54 +++++++++++++++++++++++++++++
+ 2 files changed, 55 insertions(+), 22 deletions(-)
 
-drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c:mlx5e_xmit_xdp_buff() {
-	struct page *page = virt_to_page(xdp->data);
-	...
-	if (xdp->rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL) {
-		/* The xdp_buff was in the UMEM and was copied into a newly
-	...
-}
 
-The virt_to_page() call runs before the MEM_TYPE_XSK_BUFF_POOL branch, and
-that branch never uses page. On an AF_XDP zero-copy queue, XDP_TX goes
-through:
-
-mlx5e_xsk_skb_from_cqe_linear() / mlx5e_xsk_skb_from_cqe_mpwrq_linear()
-  mlx5e_xdp_handle()
-    mlx5e_xmit_xdp_buff()
-      virt_to_page(xdp->data)
-
-With CONFIG_DEBUG_VIRTUAL on x86-64, could this hit the same
-VIRTUAL_BUG_ON in __phys_addr() from NAPI context that the commit message
-shows?
-
-Could the virt_to_page() be moved into the non-XSK path?
-
-> diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-> index a1951582e5f74..55793b1cd1abb 100644
-> --- a/net/xdp/xsk_buff_pool.c
-> +++ b/net/xdp/xsk_buff_pool.c
-> @@ -557,6 +557,18 @@ static bool xp_addr_crosses_non_contig_pg(struct xsk_buff_pool *pool,
->  	return xp_desc_crosses_non_contig_pg(pool, addr, pool->chunk_size);
->  }
->  
-> +static bool xp_check_rx_frag(struct xsk_buff_pool *pool, u64 addr)
-> +{
-> +	addr += xsk_pool_get_headroom(pool);
-> +	if (!IS_ENABLED(CONFIG_HIGHMEM) &&
-> +	    offset_in_page(addr) + pool->frame_len <= PAGE_SIZE)
-> +		return true;
-> +	if (!pool->dma_pages || !(pool->umem->flags & XDP_UMEM_SG_FLAG))
-> +		return true;
-> +
-> +	return xsk_frag_mapped(pool, addr);
-> +}
-> +
-
-[ ... ]
-
-> @@ -564,13 +576,15 @@ static bool xp_check_unaligned(struct xsk_buff_pool *pool, u64 *addr)
-
-[ ... ]
-
->  static bool xp_check_aligned(struct xsk_buff_pool *pool, u64 *addr)
->  {
->  	*addr = xp_aligned_extract_addr(pool, *addr);
-> -	return *addr < pool->addrs_cnt;
-> +	/* Aligned chunks never cross a page, so only highmem can fail. */
-> +	return *addr < pool->addrs_cnt &&
-> +	       (!IS_ENABLED(CONFIG_HIGHMEM) || xp_check_rx_frag(pool, *addr));
->  }
-
-[Severity: Medium]
-With CONFIG_HIGHMEM, will this reject every fill entry whose UMEM page is
-in highmem in a zero-copy multi-buffer pool? That would include buffers
-that only ever carry single-buffer frames.
-
-Under HIGHMEM, xp_check_rx_frag() skips its first early return. If
-pool->dma_pages and XDP_UMEM_SG_FLAG are both set, it calls
-xsk_frag_mapped(), and that returns false on PageHighMem(pgs[0]).
-
-The rejected entry is consumed and never returned to userspace:
-
-__xp_alloc():
-	if (!ok) {
-		pool->fq->invalid_descs++;
-		xskq_cons_release(pool->fq);
-		continue;
-	}
-
-xp_alloc_new_from_fq():
-	if (unlikely(!ok)) {
-		pool->fq->invalid_descs++;
-		nb_entries--;
-		continue;
-	}
-	...
-	xskq_cons_release_n(pool->fq, max);
-
-UMEM is pinned user memory, normally allocated with GFP_HIGHUSER_MOVABLE.
-On a 32-bit HIGHMEM system, most of those pages may be in ZONE_HIGHMEM.
-i40e can be built for 32-bit and sets xdp_zc_max_segs.
-
-In that setup, would the pool drain and stop receiving entirely? That
-would also break single-buffer traffic, which worked before this patch.
-
-The commit message says "On 32-bit HIGHMEM, such a pool can run out of
-buffers". This looks closer to nearly certain exhaustion. The application
-also has no way to tell which addresses were dropped.
-
-Would a lazy check in xsk_buff_add_frag() avoid silently losing UMEM
-frames? This patch already does that for non-SG pools. Rejecting the
-bind up front would be another option.
-
+base-commit: b7b7a42a794cd3db87b993dd6ae806271a039263
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216102400.1409776-1-bjorn%40kernel.org
+2.56.0
+
