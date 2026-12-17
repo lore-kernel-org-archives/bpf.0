@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527244;
-	b=v4TOIzDqCFg8mFTfkbzoepCrojNuBjQ+MlIaDdubpZHNHOVjAr6uq8ZdD8xWE2asCDjo
-	 1sGahw1WjRHb5kHVvW53iKRzfqBPyJpBWJ7mIkE4jJrBeUn3+2tRI2PeC2LpMiCCH2Pmw
-	 1vHxdB3FKRs7tWqZ3WAqgUy9PZY25e7DEZe7GR6/wqfZqAgXx/9YLkGvhTYafJP9C8RwC
-	 Su+2iZzBFvWrRF+hjja0NzMSuJLJ8jFqOZunc1cAGOlYVk8WQTUDIwn8jBdKI5jjibXk2
-	 q+ClsEDUFUv2914CAsAK63tabieM4bBgsc66de+Wgcc5x3Q9rT7ZEZZwiJBVpVp0/OA==
+	t=1797527246;
+	b=KcF+57AdLnqLfsxTNG1EwvAS7k85PRdvEW7XzegFvAHwLAW+/lyzAWiLKyr0HyslfDB/
+	 tAYp5J4GxxpETNFLYK3s0SKwsXm8d68xlP5EOZh4Rp1QG1w3JQbpoMXBpqaW3vjq9GA7X
+	 VWbZHnXrhuwud+7Nhw/dkhl+JGYrF5TqV2n3UBoCq6tPs6vczkD82KUvKMbyd3FUzAcE7
+	 k4/3rXp1gamosWOdBq5cJ2sa4SYVvvrbquoOfpU3HlbvG6d8zwm1mEUsCz8lVthTgsvT/
+	 3ranVzlmnJL9ZMvmLHsLsvQ359kEkFt5IaDDE6cWilcOi4hINlfN1zPswibquSGtZ7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527246;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=KldNsWamU8McwxOsSNlhLAKVmSobqAp9mzrteHywgn4=;
-	b=KJvvDgQCb5Wu23uT6A7G0LUR53tcRmyxFkTNcMDmEyPkhWoWJvVO6sKf4XUT87642ty2
-	 /GYsO/Asz7yMJvIBba+Ug55XP7+z09+oCkynvfaU71ML9g8w3zJ/N3gKwh+w5k+MlfC3i
-	 AT+KvM4ZGEz5LG+KI7ok8bTb94Cp4opWSpLGod/mH2qlLQD3B905TljHqLFAmfKuiRlO5
-	 1Stf0eFapBfVCH1OdttIEDeujaVdgr9s0d7TTS736GyR34I9yyPNfRQpXU0+ZXyEGF+wS
-	 +iicaJqGkY2e68v8yN2c0qHjROab4vWGcP5S2CkMUPDwFuJ35wp6an8YflUOWbkDOqw==
+	bh=d2FgPNco68whhrnjyh9hv3W993QaMdOCjvAa+2S/Ch8=;
+	b=3TT53JkB+29VTTTeka3umGjMKnkZI/i6koecLjymMVipE/jpIQX4QHPFneJzONJKugnW
+	 6vpf7Z67s+0w1xt3rD++4NwNzoJtW3lpOkwvr11/P5g+qxLm+ReCZKu7qK/wXki3R9pqN
+	 MIdZYnlCfhlP37ToEjMHZkl8EA4J39HDZnBkTdsfv1xrkCP6u3nMlPu4AcSzalit2Spit
+	 eHXSiM7nTx7rpFt+qcexWDzV4tkRMPKKouEmpEs6euM/KKFlX8h/HaW/HtU6kSQbFdLgz
+	 nA93ppcWx7IRZ3upe1frMSTXEETlUumt2ji0PWNJOR2Drxtnixh8DlCtkAp8tHJJvbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQEe4cy3;
-	arc=none smtp.remote-ip=74.125.224.137
-Received: from mail-yx2-f9.google.com (mail-yx2-f9.google.com [74.125.224.137])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NSy28+oK;
+	arc=none smtp.remote-ip=74.125.230.201
+Received: from mail-qk2-f9.google.com (mail-qk2-f9.google.com [74.125.230.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A595606A6A8
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A595606A6A8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9BF606A331
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A9BF606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQEe4cy3
-Received: by mail-yx2-f9.google.com with SMTP id 00721157ae682-8b7caa9f752so2702327b3.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NSy28+oK
+Received: by mail-qk2-f9.google.com with SMTP id d75a77b69052e-54d2128cbd9so8654501cf.0
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527243; x=1798132043; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527245; x=1798132045; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KldNsWamU8McwxOsSNlhLAKVmSobqAp9mzrteHywgn4=;
-        b=aQEe4cy3dEg285881BHldcMUz7ujoIs26bGJtmSZI2ImjtxB684+yt9Ugb3ISdvcv/
-         2ZERGiGIqCLwl0FrYjGyvysogyeB9iFM0Zm8RD17mXNHBD8jMzvBTMBaUlIDlZ3PzXor
-         t05pBBNMenf9FDYhqh6C6kUE1YHHsnXIQv2mYRUqxiayvgC9aOQ1KciFoI9XOs3Rm2WW
-         uYNyYHkh/gghwUfaEv7MzdgsQqzHINX5RmGYueNtqFDyCwSHiTcmhbHPU5orw8BSHZ8r
-         9/7iBCo9NoT3ag0ecXT/o7EqL12gAEqjyUt9sqQ6ff2G+8+pUMUCc7I8JLnbZLvUfMJL
-         7ysw==
+        bh=d2FgPNco68whhrnjyh9hv3W993QaMdOCjvAa+2S/Ch8=;
+        b=NSy28+oK3DW+XgCgLSh1W7xF/ga68/IxxWZSvdGDOtbUhvEjMDVEdWpgsCiKBNFKgp
+         MgDeEWVOafdgWrH90UiFvGWuWGCdzM4vb7jdp0Ac4gqXQCz586v5sche9v9MZvD+CYct
+         qgRnZXrO31CG6bvS2PGrsSfu9HBjDt2/e+uHPiYzQdvIBx6s+2NEagx5YrqRMAy1lGe2
+         56xosirGVN2K3RbgD5U+KIJXteR6L83wSAnML69kIg+VOBp3I3dwvDvM3BdXAekisNea
+         JmiV6miyPXl00zs3zmDwTNJJafL+blXWlZSNUbuSXTw4VXHdB2NiPnsuS9OE6IdG0k10
+         I9AQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527243; x=1798132043;
+        d=1e100.net; s=20260707; t=1797527245; x=1798132045;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KldNsWamU8McwxOsSNlhLAKVmSobqAp9mzrteHywgn4=;
-        b=nK/JVf0p+JSBF1MK2o2wOQJpSpxsD3Ag8ZKGZPqkyBVgWuwHIxz30zVMq9n69t03sM
-         tqs8xUQxG3AvVhgPdzXxrgReqZj4DGl3O5j1jmCsCJT9PgBbzxQI3sOAhY3R3Zb9rU9T
-         zXz4XPzqKw4ES2pbMNl/T+ysJrM+KTfezhWDiSGqcXZAXi8weVXyNZAgMnSjGPGXvheP
-         wOqJbup6qmO749fiXEUm7EIU3UI0ReaY8yau8/f+DPCbvoe3AOpZOYDGX8J2WbMQfJev
-         yZ/Nmx9Wr7tfeJM6R7jZR0wxOmCOe9oukjC+GXts/mi16SU7yQ7WmbspZMw4laqvqZm4
-         bEqg==
-X-Gm-Message-State: AB4q+uEy6zM4rG6yui6jATxj6WAPWmRDIuyrS5GkkD67UXY5dy7yNR7y
-	9B015HXOw2MipdaNap27vK20hP7SMqOl7OBp6+dvr1xqQuuLTDrVxU/Vv3zUrrwDVcU=
-X-Gm-Gg: AZFdTZcU57BDz00KrRiIerHO4tnmcWDx8bn37SnknaRrrcw1S51qJtnBI3ofjpZ8Ici
-	RmBofpbH1pJ37LEFwg/OSXFMQipxcKqwqxg52pXiZMqQ/Wqm0Eq1SEOrnjb+7XFwAp0oWngBYS8
-	8fuRF7aN8kNcvELbHkcmIOIdewbzby5793cbHqjAiZM5fwORwhRYeSNDITyDSwyM150AJeILedg
-	ei054cvrWAyayC6HPb8GmgzbNWn15h6xyz343seTmrluyJx+vCStBVcdT9L+R8B8JC29GS2jWaE
-	k+MLWWsaXsZ3B4flE9+vFZ9FgrL/obqInIob7jh3c6k/KNW5hjUFzoblOLoVw3qMuZeSvWsPcQf
-	X+UspIl0UqofR5D7pXuTNW/B5cnYnKfwMcC6OhOyQKgBXFGSYoLMPGXh3uDYbXXCmOxWh6MVvNu
-	hIWT13mA3ISjmO8v28KOG11l1fjGc0+U6MRc66mhmFw0mtQ5WjCd027O7pU7LGDU4oYBQr1KzXU
-	EHlpSzzbyMljWc4gH2EooFSFedSOkPBb9r4Bh4FG2wXBW2xdF0KolAbSv+Mzzu6TBFTYQ0w83GK
-	EhFAJsApqImHHYJ+RlV6fwltDgI5tezQeRPkaR+d491AWiVll7N0T6vw+hSBEGG1opLvEjBC8Bc
-	K+6cMXKXOdNVpsHAiw7bx58Jcsf+wKvIXAiOLIAffSGkl46Yak34PFujyBQ==
-X-Received: by 2002:a05:690c:a208:10b0:8b5:6b8d:13fa with SMTP id 00721157ae682-8b7d8a1a1a5mr5481767b3.63.1797527243498;
-        Thu, 17 Dec 2026 09:07:23 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:45::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd8060sm49142011cf.3.2026.12.17.09.07.22
+        bh=d2FgPNco68whhrnjyh9hv3W993QaMdOCjvAa+2S/Ch8=;
+        b=cfqtNT/4yS1P9mb3b9YBQNyxIUDGN8FttgTVplVSx9iNt3PuB3tVz6HSMNvalbrDum
+         /Chw+suwTTN9REHpdm9Si8+Pil1Vbb+SxtdhHYDKmObp1bPrTPQHuq40I10HDTDM6+kh
+         RnBNGWy79cm1l3v7fmEOSYU7UadcvD7vekfpiHrmwuPU1YUfjcbBRgZm6jIEePKJ79RO
+         34dWn8+mBC3BkgCjhlftuhjRX9iZJ66s9k9Af/LhF1NqavVkXwofgGcBP96IgJHs+8ZB
+         hwOq+fTvbwau0XgWonHioiULlxJC/zT+VaRqHuCzspbMalYJJOahdPSba25L8W//Ga1P
+         32iQ==
+X-Gm-Message-State: AB4q+uFO6pinteVBljoAdQj74KkT7HpuQeOWWPa5M/vg/eAhTdI6pTnk
+	hFtaNxSVSDmje29aw6TcEu1E6wO11hH7tHeMb17nCLulcS6j8gyd+eSylSWPKZxksLo=
+X-Gm-Gg: AZFdTZdbHnC/LteXTppCAJRzIUv1pJEtAyEr1e1kchUhdk193wxZqf+e3xVen+bEg5y
+	3Czb13TcF1OwMlbESRUat4G7SMA5TJHgmK+XlD9jzkkLHEty8PyBBOkWOkKw/3uljvF7tuv9TET
+	P+zCy8bdGECdmvijmJHTXJtK3Ah9QUKQ2Kzu+GCZGWze26sz/v7zRthizJr1qvBq7odpr3AwZvF
+	vplCAGVk00vhJUDpZU82BuBxNnP32QPP7FvPT2djcw1aWTI2V6EKUACYvd/ZeI5UEgeXv8T/b4w
+	OU0aJnL6P2it7RQNbvRJhX51kZ0qaLe0trJ0YNmyKBsSSiWsczXx4YKJiKYovRWP3veQkBe93QY
+	Ti5B7mIcQYzYCrQC8I/bI1ryifd71girpGIyvR1STrluwCw0j10vAOVC9uKU3G3EbRS/TSAFgC+
+	M94XYb/OHxaVFcPgpUSshOXbsaA4Jt4u+00PE7JfUIZsRDQo3TiMdHpfOB9xjYZibRV8C1u/62Q
+	c/rsiUmdLouLUWJS4iXcQNbRC2s43SFOmpAMdj9maZhYCiyVvBPhUhoblmFc8AWm+gQIXrq8hy0
+	ks6ypjzkxaajVF7J30vFDmGs7fyiM1gn4NyL4TjoRDcVkzZivqEbuMSQBJMOmXgvfosWTe6IdOE
+	ruto5dCtH0QQCunxGtAt7E/FaIUq9dj62C3orpyhc/sbzVCdBhpldYe/oxkAE/TAM1NyBSYd36j
+	WUsac=
+X-Received: by 2002:a05:622a:481a:b0:560:3a9e:a03 with SMTP id d75a77b69052e-56050a6fd2bmr36899591cf.71.1797527245030;
+        Thu, 17 Dec 2026 09:07:25 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:50::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09cef6sm49463241cf.11.2026.12.17.09.07.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:07:23 -0800 (PST)
+        Thu, 17 Dec 2026 09:07:24 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +89,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 23/36] bpf: Count typed arenas in the memory usage of an arena map
-Date: Thu, 17 Dec 2026 18:06:25 +0100
-Message-ID: <619707bf1751ca5fc99284b9c69fa375f3a58b63.1797527075.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 24/36] bpf: Name the struct when kernel code faults in a typed arena
+Date: Thu, 17 Dec 2026 18:06:26 +0100
+Message-ID: <5954e9278885eb5875146e84c6bf294a8a975a04.1797527075.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
 References: <cover.1797527075.git.memxor@gmail.com>
@@ -103,104 +104,99 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4062; h=from:subject:message-id; bh=WpZrLwmTQ9IvAJPI/eZwqaQjNHLXtBwOrjGkPqG4sa0=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTL1grdGZ/h13mJZe+3uV+/q9Z5+yT7aGflZlPS7dango 1UK0o5SFQYyLQVZMkaXk/z4m4xOVvwNtl3HDzGFlAhnCwMUpABPp0WH478k2IfrC4xKtmr3iNs9E17 +WjjmgHHk74FqJz6PuVI2jfowMD6ek3n71f/kXg+7SWtMOzaQXb3+GGW/9LaVV1sg3uX4aNwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3816; h=from:subject:message-id; bh=DHf56LNXkZCu5ktsiSsYru6G6pSJ6gb2NW+FyegLmVo=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTD3FbtZJG9bp2fd3ZCoXf/ib2/DtUtdsgUYdzv6Tkw3P fmDuKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZQIYwcHEKwER+TGb4nxQQ9zt69emzCQfENRJFZb Y1La05frT1wgfBoFvMGz77uzIyPN28+tNry9c2zBPPvmy4salak2Pfo2d/pTf57u2Y91jYkQcA
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-The memory usage of an arena map counts only the pages of the raw arena.
-Count, for each typed arena, its own structure, its scratch pages, the
-records of its pages and the PTE tables of its range, which it holds
-from its creation on, and the pages that are mapped in its region.
+When kernel code faults on an arena address without a page, the program
+that called it gets a report on its stderr. The report turns the offset
+of the access into a user address of the raw arena, which means nothing
+for an access to a typed arena.
 
-Keep the first four in fixed_mem as each is allocated, and let
-arena_map_mem_usage() add up fixed_mem and the page count of each typed
-arena. It walks the list under arena->lock, which it can take because it
-runs only to show fdinfo, in process context.
+Pass the typed arena of the fault to __bpf_prog_report_arena_violation().
+For a typed arena, report the name of its struct and the offset in the
+typed arena. Name the struct also in the kernel log line that reports a
+fault that no program owns.
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- kernel/bpf/arena.c | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+ kernel/bpf/arena.c | 40 +++++++++++++++++++++++++++-------------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
 diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
-index 70973a401809..2c89add2745d 100644
+index 2c89add2745d..5e1c08fb4a86 100644
 --- a/kernel/bpf/arena.c
 +++ b/kernel/bpf/arena.c
-@@ -320,6 +320,7 @@ struct typed_region {
- 	bool kept;			/* kept by the map until the map is freed */
- 	struct btf_record **page_records;	/* fields of each page, if a chunk has several */
- 	struct page **scratch_pages;		/* one chunk */
-+	u64 fixed_mem;				/* bytes it holds besides its data pages */
- };
- 
- /* The typed arena that @base belongs to, or NULL for the raw arena. */
-@@ -621,6 +622,7 @@ static int typed_split_record(struct typed_region *r)
- 	r->page_records = kvcalloc(nr, sizeof(*r->page_records), GFP_KERNEL_ACCOUNT);
- 	if (!r->page_records)
- 		return -ENOMEM;
-+	r->fixed_mem += nr * sizeof(*r->page_records);
- 	while (i < rec->cnt) {
- 		u32 index = rec->fields[i].offset >> PAGE_SHIFT;
- 		struct btf_record *sub;
-@@ -638,6 +640,7 @@ static int typed_split_record(struct typed_region *r)
- 		if (!sub)
- 			return -ENOMEM;
- 		r->page_records[index] = sub;
-+		r->fixed_mem += size;
- 		sub->spin_lock_off = typed_page_off(rec->spin_lock_off, index);
- 		sub->res_spin_lock_off = typed_page_off(rec->res_spin_lock_off, index);
- 		sub->timer_off = typed_page_off(rec->timer_off, index);
-@@ -708,6 +711,7 @@ static int typed_alloc_scratch(struct typed_region *r)
- 	r->scratch_pages = kvcalloc(nr, sizeof(*r->scratch_pages), GFP_KERNEL_ACCOUNT);
- 	if (!r->scratch_pages)
- 		return -ENOMEM;
-+	r->fixed_mem += nr * (sizeof(*r->scratch_pages) + PAGE_SIZE);
- 	for (i = 0; i < nr; i++) {
- 		r->scratch_pages[i] = bpf_alloc_page(r->base.arena->map.numa_node, true);
- 		if (!r->scratch_pages[i])
-@@ -749,6 +753,7 @@ static int typed_init(struct typed_region *r, u32 size)
- 
- 	r->ta.slot_shift = order_base_2(size);
- 	r->ta.chunk_shift = max_t(u8, r->ta.slot_shift, PAGE_SHIFT);
-+	r->fixed_mem = sizeof(*r);
- 	err = arena_base_init(base, typed_nr_chunks(r));
- 	if (err)
- 		return err;
-@@ -771,7 +776,16 @@ static int typed_init(struct typed_region *r, u32 size)
- 	 * it cannot allocate page tables. Allocate every level down to the PTE
- 	 * tables before bpf_typed_arena_get() publishes the region.
- 	 */
--	return populate_pgtable_except_pte(base);
-+	err = populate_pgtable_except_pte(base);
-+	if (err)
-+		return err;
-+	/*
-+	 * The PTE tables of the range, 8 MiB with 4 KiB pages. They are not
-+	 * charged to the map, and stay for the next user of the addresses when the
-+	 * region goes away. The few tables above them are not counted.
-+	 */
-+	r->fixed_mem += (SZ_4G >> PMD_SHIFT) * PTRS_PER_PTE * sizeof(pte_t);
-+	return 0;
+@@ -1855,22 +1855,35 @@ static int __init kfunc_init(void)
  }
+ late_initcall(kfunc_init);
  
- /* The typed arena of (@btf, @btf_id), with a reference for the caller, or NULL */
-@@ -950,8 +964,15 @@ static int arena_map_check_btf(struct bpf_map *map, const struct btf *btf,
- static u64 arena_map_mem_usage(const struct bpf_map *map)
+-static void __bpf_prog_report_arena_violation(struct bpf_prog *prog, bool write,
+-					      unsigned long addr, unsigned long fault_ip,
+-					      bool unwound)
++/* The name of the struct of the typed arena @r, or "" for the raw arena. */
++static const char *typed_struct_name(const struct typed_region *r)
++{
++	if (!r)
++		return "";
++	return btf_name_by_offset(r->ta.btf, btf_type_by_id(r->ta.btf, r->ta.btf_id)->name_off);
++}
++
++/*
++ * @addr is the offset of the access in @r, or in the raw arena when @r is
++ * NULL. The program knows an address in the raw arena as a user address.
++ */
++static void __bpf_prog_report_arena_violation(struct bpf_prog *prog, struct typed_region *r,
++					      bool write, unsigned long addr,
++					      unsigned long fault_ip, bool unwound)
  {
- 	struct bpf_arena *arena = container_of(map, struct bpf_arena, map);
-+	u64 pages = READ_ONCE(arena->raw.nr_pages), bytes = 0;
-+	struct typed_region *r;
+ 	struct bpf_stream_stage ss;
+-	u64 user_vm_start;
++	const char *name = typed_struct_name(r);
  
--	return (u64)READ_ONCE(arena->raw.nr_pages) << PAGE_SHIFT;
-+	guard(mutex)(&arena->lock);
-+	list_for_each_entry(r, &arena->typed_arenas, node) {
-+		pages += READ_ONCE(r->base.nr_pages);
-+		bytes += r->fixed_mem;
-+	}
-+	return (pages << PAGE_SHIFT) + bytes;
+ 	/* Use main prog for stream access */
+ 	prog = bpf_prog_find_main(prog);
+ 
+-	user_vm_start = bpf_arena_get_user_vm_start(prog->aux->arena);
+-	addr += clear_lo32(user_vm_start);
++	if (!r)
++		addr += clear_lo32(bpf_arena_get_user_vm_start(prog->aux->arena));
+ 
+ 	bpf_stream_stage(ss, prog, BPF_STDERR, ({
+-		bpf_stream_printk(ss, "ERROR: Arena %s access at unmapped address 0x%lx%s\n",
+-				  write ? "WRITE" : "READ", addr,
++		bpf_stream_printk(ss, "ERROR: Arena %s access%s%s at unmapped %s 0x%lx%s\n",
++				  write ? "WRITE" : "READ", r ? " to struct " : "", name,
++				  r ? "offset" : "address", addr,
+ 				  unwound ? ". The program is unwound" : "");
+ 		bpf_stream_dump_stack(ss);
+ 	}));
+@@ -1914,12 +1927,13 @@ bool bpf_arena_handle_page_fault(unsigned long addr, bool is_write, unsigned lon
+ 	 */
+ 	prog = bpf_prog_find_arena_caller(arena, &unwound);
+ 	if (prog)
+-		__bpf_prog_report_arena_violation(prog, is_write,
++		__bpf_prog_report_arena_violation(prog, arena_typed(base), is_write,
+ 						  page_addr - kbase, fault_ip, unwound);
+ 	else if (__ratelimit(&rs))
+-		printk_deferred(KERN_ERR "BPF arena %u: %s fault at offset 0x%lx, IP %pS\n",
+-				arena->map.id, is_write ? "WRITE" : "READ",
+-				page_addr - kbase, (void *)fault_ip);
++		printk_deferred(KERN_ERR "BPF arena %u: %s fault at offset 0x%lx%s%s, IP %pS\n",
++				arena->map.id, is_write ? "WRITE" : "READ", page_addr - kbase,
++				arena_typed(base) ? " in the typed arena of struct " : "",
++				typed_struct_name(arena_typed(base)), (void *)fault_ip);
+ 	handled = true;
+ out:
+ 	rcu_read_unlock();
+@@ -1949,6 +1963,6 @@ unsigned long bpf_arena_fault(bool write, unsigned long addr, unsigned long faul
+ 	if (prog && unwinds)
+ 		pad = prog->aux->fault_pad;
+ 	if (prog)
+-		__bpf_prog_report_arena_violation(prog, write, addr, fault_ip, pad != end);
++		__bpf_prog_report_arena_violation(prog, NULL, write, addr, fault_ip, pad != end);
+ 	return pad;
  }
- 
- struct vma_list {
 -- 
 2.53.1-Meta
 
