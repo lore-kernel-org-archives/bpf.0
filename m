@@ -1,66 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524206;
-	b=h6FOYv3gl1WCYyMae+xA8MLPMcHECmwcVmDuSv4D6bAX/TDQCH8jkkP79/DKhBIFWcKQ
-	 s335MXES+menKn7ZiK7SMvE1I2xH+LMN11llZKMKLm4BOEQkk78nYlmqi4qQ2AFV48OzS
-	 h41oK3Go62fjkqdh8EkBhtVjAXLdkEna1GVNyqzGOtxRVGQaAa7vsBQR6p4iLMLsJMjcE
-	 Fnl5aXGRtQhHNGM9nTEmCi6qIPCkuFTlsT+JTqgJWrGw7V+79jCc+3+X4F1rpbcBe9CQu
-	 ceseR4yrYU9c0SIXhrLpF438rnxfwR7bul4IaCgsnS3/LW0VwzqON5ukC7sv1EBHgLg==
+	t=1797524316;
+	b=HEMFHtzsUndPYBVogHfwNF8qr71FHZFpRzh5qiVdGRgtx9rR9DzFZo8SBJk9+mEP0eao
+	 5BcPlNlGnkCUo5mhCeOuw0jO6j8igCB7shR/l14NFpLMe3WQo853kp7ujIXWMcsFFyNqs
+	 5wHdQVTktZpdkSKBtD/U8zAC6z1CkOxi1HJwxG5Zb2y1wRVOs84UdyHRc1wdonw6EoG7A
+	 Kur3wUs41aGtvq3JUOW5MqbAnm4DeeOrMTZ9//FWJMB2E3ig/pxYI38tiDg4Rs4Wh/LYR
+	 uic714n1iYdryYFe2yeC4oc1YTIEZwhxaA1Gt9oTEV034hWu01yH2KnBVayrO5DDiFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524206;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GYKxWLgnIT5qriFWNfChz/EtT7dyQk3dBldvo9ZLQeE=;
-	b=VHgfwZ1EOKDvVK64JkEAAIp+dZpARxqNaWnR+mdOW0yAieCz8vasIioN8Fqjo1KQLoYn
-	 Z5fCC2ooXzzUp20HBrDtDi0suvd2pRhf7QxDS24Ni4MkU5FLgF/7ZT8XxHOH42pw4/wCf
-	 C2HtYHTl/pIzjGQLPd3KGVqXdOlg53WRbauJ79Ii+xAys5itFDikBwCOghX15x2B2XKFE
-	 UuD8m7MEZVCwBgr0AnG53TKkRqYYyQNyEmizJhQsMlR40QRBeyVB//lqgB1tdJvPPAtJM
-	 qYi7RR5+YADtyxl0VZjOvgCuaxKc9GZzGJUYScJraovKUihfOHetBZ71mf+OJg4fV0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524316;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Wwq5QqBaAv3sMq0z0bsuJHVsoC+7Cu9vTtDOO1WIQAw=;
+	b=F7db9R2ZaY/8KgEv0pdbqjmbCRgnrc1eieADbWtkoKCFuJh19+5yNrDsoWWVhRu+qdYY
+	 O7Ke0Jh76CF8ZrWx4LfoIH5pqbpmkHk9EkTS4uCaSYuDUugzUdnOfIDMwByJgNwWjQZyp
+	 7iOzNJbZxg/BJYGBJsQ0wUJWoljqsmxRvAOyic1ywPkhbzMi5GzUvPmFVUOuYfxI+W6Yb
+	 dxMUY/dY3iALLJj9wSw3hZSacziSynIlUKyyl1aEG6sFHxgYPFSnQaLaE1epDrYxagwOr
+	 6nids3R+NZ2PQi60agG2eTQvdiT5K+xYDktZESzEX1X3q/TTdeIV1Spc1th9Hbjt+Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtnrpAXH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNEwPhEC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E502606A32E;
-	Thu, 17 Dec 2026 16:16:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B766F606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 16:18:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtnrpAXH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AEB1F000E4;
-	Thu, 17 Dec 2026 16:16:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNEwPhEC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1A51F000D9;
+	Thu, 17 Dec 2026 16:18:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524205;
-	bh=GYKxWLgnIT5qriFWNfChz/EtT7dyQk3dBldvo9ZLQeE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CtnrpAXHc8uEH7W90wW6lobWTvcMwYqKPBPmZihUWnaz6PyrpXMu/D4+AwlOTCeoy
-	 lyraX6ikVPG3eMGPVWCdwqMBQrKOsu9LEn9dXwN2o25LmFiomuyap40b8KFpNXD8Ha
-	 884jGZ10Bktp+kxYdL2XrQHTk3CugH3i29abV4ksoXoGQuDT8fPlB2mxCaYfp1MO6w
-	 88S1ubVKpH1t8dc3k+afZfDBwOW1hWZFz+6QdsyKyaI9ZpO0O7usjEIpYv/v65ZR9Y
-	 HG9lwCfAyTP+ipUbuaxUJZvMDNue5MM6l/8gWmqvX/nF7K/lifECyLKBxXaYULlidM
-	 WCEdv1etQ1Png==
-Date: Thu, 17 Dec 2026 16:16:37 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
-	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH 4/4] mm/vma: add struct vma_read_ctx for VMA lock or
- mmap_lock readers
-Message-ID: <ayQK2UNk6GkEtYC0@gremlin>
-References: <20261214022125.150073-1-surenb@google.com>
- <20261214022125.150073-5-surenb@google.com>
- <ax_nj1cPvx4MHd2E@gremlin>
- <CAJuCfpHqPZ=_XkEo0aovvNPHJ+MKnTL7R-rTiUze-UjrSBov3A@mail.gmail.com>
- <ayAkJw0BH3Z2ryUJ@gremlin>
- <CAJuCfpFHeGPUDwihZN5_tSDdhWogoT1arZ-AdQJK=Wh-rEkmZA@mail.gmail.com>
+	s=k20260515; t=1797524316;
+	bh=Wwq5QqBaAv3sMq0z0bsuJHVsoC+7Cu9vTtDOO1WIQAw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LNEwPhEChpgZVjcOX6eL43scXzJrjjA9e9vp4pdr1uOY7lScw9FqioHRQFMo82j/v
+	 A7veqVaLrBq6x3byjYeHsRn+3c9eHhjoaXVooKcJiQAAmAG6quHYyejxjxn3ym0om3
+	 qaR1xk7mG0CQ8WRkLXkpzaUHIJqyiTAAeEipJlYwI0Wqvq9xHMxXJaopZLzCfu88Jn
+	 g+r5vEs0bYElrM32SoWWc7hCCNeY0/5MdgH21kRuYc8txw/9E5HrxbP8OW1zhbRSgG
+	 N92C4BKVZ8JLpYm8cGfxEF7b433GcgIosatOn9qSgK9CD0vhWpkg4xyaytFH/yNjaV
+	 +ojdXYO/hUouQ==
+Message-ID: <sashiko-outbox-275634@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/5] mm/vma: add trylock_next_vma() for iterating
+ without mmap_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Suren Baghdasaryan" <surenb@google.com>, akpm@linux-foundation.org
+Cc: david@kernel.org, ljs@kernel.org, liam@infradead.org, vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, linux-mm@kvack.org, bpf@vger.kernel.org, "Chuanhua
+ Han" <hanchuanhua@xiaomi.com>
+In-Reply-To: <20261217155756.3506853-5-surenb@google.com>
+References: <20261217155756.3506853-1-surenb@google.com>
+ <20261217155756.3506853-5-surenb@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -70,23 +62,87 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJuCfpFHeGPUDwihZN5_tSDdhWogoT1arZ-AdQJK=Wh-rEkmZA@mail.gmail.com>
+Date: Thu, 17 Dec 2026 16:18:34 +0000
 
-On Thu, Dec 17, 2026 at 08:02:04AM -0800, Suren Baghdasaryan wrote:
-> Hi Lorenzo,
-> I looked into it and could not find a good way of reusing the APIs in
-> this patchset to simplify uffd locking. They are different enought
-> that it's not a drop-in replacement. I plan on deeper refactoring of
-> that code but it will be a separate patchset. In the meantime I posted
-> v2 of this patchset here:
-> https://lore.kernel.org/all/20261217155756.3506853-1-surenb@google.com/
-> Thanks,
-> Suren,
->
-
-Ack, fair enough!
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: trylock_next_vma() may return -EBUSY with stale last_end
+  <=3D from_addr
 --
-Cheers, Lorenzo
+
+commit 57d5d65c05fb4fb94b44790e3af0ced110582556
+Author: Suren Baghdasaryan <surenb@google.com>
+
+mm/vma: add trylock_next_vma() for iterating without mmap_lock
+
+This commit splits trylock_next_vma() out of lock_next_vma() so
+non-sleepable callers can iterate VMAs under RCU without falling back to
+mmap_lock, changes both functions to return an int error code, and converts
+the BPF task_vma iterator to use it.
+
+[ ... ]
+
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index af0f46fa7af3c..84e2fcbfae9b5 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+
+[ ... ]
+
+> @@ -500,13 +536,14 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu=
+_iter *rvmi,
+>  			goto retry;
+>  		}
+> =20
+> -		vma =3D NULL;
+> -		goto fallback;
+> +		return err;
+>  	}
+> =20
+>  	/* Verify the vma is not behind the last search position. */
+> -	if (unlikely(from_addr >=3D vma->vm_end))
+> -		goto fallback;
+> +	if (unlikely(from_addr >=3D vma->vm_end)) {
+> +		vma_end_read(vma);
+> +		return -EAGAIN;
+> +	}
+
+[Severity: Medium]
+Can trylock_next_vma() return -EBUSY or -EOVERFLOW with
+vma_rcu_iter_last_end() at or behind from_addr?
+
+mm->mm_mt allows in-place wr_slot_store updates on a live leaf node when a
+single slot boundary changes, updating pivots[] without marking the node
+dead.  With leaf node N initially holding NULL [0x10000, 0x13fff], vma_A
+[0x14000, 0x15fff], and vma_B [0x16000, 0x17fff]:
+
+CPU0                                 CPU1
+bpf_iter_task_vma_find_next()
+  trylock_next_vma(rvmi, 0x13000)
+    mas_find() -> mas_walk()
+      lands on NULL slot k-1 in N
+                                     expand_downwards(vma_A)
+                                       wr_slot_store: pivots[k-1] =3D 0x10f=
+ff
+                                     mprotect() -> commit_merge()
+                                       vma_start_write(vma_A)
+                                       wr_slot_store: pivots[k] =3D 0x11fff
+    mas_next_slot()
+      mas->offset =3D k, N still live
+      mas->last =3D pivots[k] (0x11fff)
+    vma_start_read(mm, vma_A) -> -EBUSY
+  next_addr =3D 0x12000  <-- rewinds past 0x13000
+
+Because trylock_next_vma() returns err immediately without checking
+vma_rcu_iter_last_end(rvmi) against from_addr,
+bpf_iter_task_vma_find_next() unconditionally rewinds data->next_addr to
+0x12000 (or leaves it unchanged if vma_A shrank to 0x13000) and retries.
+
+This breaks monotonic forward progress and can cause the BPF task_vma
+iterator to revisit earlier ranges and emit duplicate or out-of-order VMAs.
+Checking from_addr >=3D vma_rcu_iter_last_end(rvmi) and returning -EAGAIN
+before returning -EBUSY or -EOVERFLOW would close the race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217155756.3506=
+853-1-surenb@google.com?part=3D4
