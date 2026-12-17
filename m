@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527220;
-	b=joIjjTUnmuQSwrLXZpQrqbUll2uUU2HiUqoqznVCKT/fo0e7+kKwJwDZ7gpuVZTt8yO3
-	 PNd3QQFKkTlULy4aZQhyJAHzYzMypGyQDStaqa3Cbse6NQkSlW6IFZ3M5mpc9CyarJ0tW
-	 l7sBZ7nCK+pKH7tycHFXcHjbhJtwj9hL7p6eNZnOUXN2q2kxSMKduoarnxc8pcj0zBZeR
-	 FtHdarhGmceuF/nAf4JXohD1GTpNqbPtHo9IfZqTlGmARGyjfqZGBVSMuth1KZoRCriQW
-	 yNQXQRAE43teILec6AwC1VjFvqGr+ttaDZumjvaZRRNwIDn360Y3WFnGRl59u21PitQ==
+	t=1797527221;
+	b=KTPGm6Bvwh68qcLF/IunTFMLLq68aiLEi8DvXZPndbZUnj9C1xV1LqZCu4fl8DfEMF6I
+	 XTf8bM59PcS9IVQdqw2KojPjCYIvRgLWBNU4rqNk29IeRYPCzx/PzHB3vSfxPovil6N9e
+	 A6NINmZ+iD03DF83YqedddHsM5OkLBj3JCnuDcD7mcsXP+2ECM/vrkviaIwRU40r8tVWd
+	 6A0d7IUo9iiUMXXGPJS6hY6wZH9QRTlD8lEWoQxMcgc2cjUYuTMw5/eEP10FHF8W5umDo
+	 0xTPZGRi4vyjQWN5ne3H1zaw4Q2nseuDtb5PrRq9NINGml5AyPLwVPmqcW/dp3QOZkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=aYqd7CpRLPBBOTzoHVw9e+3P2Kd5c+dswbtLp1gA098=;
-	b=wO+SWtxC9DYCb+G98mZAdRllGV0B5DYII2rpog/4OP4QBiPU6qbOISfCtK020pM7OM/x
-	 eYGqnk2gKsLnBs6xfPNKGuFYjxRMwJr3RtxZjpsvSQN6BzKAMU0w/h61YbvfSJ8AUteJ0
-	 FbBN4nstybsjAMI34qSJzMoVoN+kbyoQy2SYBwHXjhibtHXc9L8SFRvZ+3oY7VUxYOx3y
-	 nQwNMA4asYf/jziKVmNiL94eql8RjSl1qFalij/lww5i+9O0cEAvKzDqnqy+kTmpTJaWr
-	 C6F7KIZ7w4PXhh6MpqSGfCTF1B3/YP0g0OjNY566awQkepw7QYZ4JuouKYZlsq7ST3w==
+	bh=tBlNX/uRXeyS8ek+chfDZxDsjzH9eZCl7t1FdoxG9Lg=;
+	b=v2kEjlIYSLZTHZLIGdYqV9ZdifAP4R8PgHhA52kLEFhZQFIS4U1qknOgLHoTzlPqz+O1
+	 FHyR1cTn3Q4rM2MCh6SGN9IfkmQtTNwJUpkSnk+fSsyeG1oHia1ZegVbRQaL6t4uhCeI+
+	 8xz4Rm7Q7nDwBsS0vu4qGNG+X+Rlpx3/F9PiHn9LW3HZWs3FE7jRtzxxipjVmqF7LOudz
+	 ejMG5+nkCorJqm7jL1ekRlmDbrjdAHj3YKKQ4jdBrzQAxy3c0hKsg2ZldMeypPpPHlqfB
+	 z2uzNgrcfDuKDrJgOe7cLt7AnyH0k+fE2LmzW6eSPjMOGg7eKSfF4r3RA0SaWwp9wZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahCHmubJ;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k9ZfRa/0";
 	arc=none smtp.remote-ip=74.125.227.1
 Received: from mail-vs2-f1.google.com (mail-vs2-f1.google.com [74.125.227.1])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDADA606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:06:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDADA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1ED606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A1ED606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ahCHmubJ
-Received: by mail-vs2-f1.google.com with SMTP id ada2fe7eead31-754acd5ebe8so1144436137.0
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:06:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9ZfRa/0
+Received: by mail-vs2-f1.google.com with SMTP id ada2fe7eead31-754acd5ebe8so1144461137.0
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:07:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527219; x=1798132019; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527220; x=1798132020; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aYqd7CpRLPBBOTzoHVw9e+3P2Kd5c+dswbtLp1gA098=;
-        b=ahCHmubJ1xFKJNzpQedLKSD319mqG+EKiZW6t70Rd4d74Qp/bQ07YytHFCDoeLjy5i
-         CIQcrmSzLn1ir3z6wEymE6YpHC7BjEgxmgZ5hyqrkNJLLp1U+b+9tQ32ytbhLtf4zAvX
-         QS49m/g6U8ASQYj+ogrgNSv85AOscpRxkaJeaHWU6fgT7YFpVVVPXw52oefUYWZ9GEL/
-         Pu1Z6NGZTq+BS7pcxdFvqiRNAphgSoaXzJr+ZFRFYbXR9ujrEeVChiJ4lYLQosHy5O/Q
-         Fy9eIJDgaKGrPb7/5sU18B6nuK/YkenDuNttmBu2dgJTCH5TaS6Cz4zlimORBgzUbPnM
-         ILXw==
+        bh=tBlNX/uRXeyS8ek+chfDZxDsjzH9eZCl7t1FdoxG9Lg=;
+        b=k9ZfRa/0xxzoY5zEa3KzuppbUUK7O9qPSoN9iTj45ejGv7JfBkhjVAVcoNRgNKRL7r
+         EBxdOyWv0YrRvVHL1IR9+5c4Ma0z/XSbJh0QXep5p3tO89VeEGrLfVczjYXFRbXAPb0l
+         pCmQJp7RS06cKTr272sE9DvP1js+XwIkDa9enAuRiN6AtBd3BfydRfh7hy87i2LbrM21
+         7uiWhLBsQMLA+F49AQUUdli9eaMS6HFi68GvorXvaDYRHBbBP6EsJa+UUu1d2bY6+r7Y
+         rty4et+j0ddlk3uCnIQBNDhgUotPVy7l96WXRo2bG9VMbD77oQeu2QH4oD9lu5ntUBgc
+         Sfyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527219; x=1798132019;
+        d=1e100.net; s=20260707; t=1797527220; x=1798132020;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aYqd7CpRLPBBOTzoHVw9e+3P2Kd5c+dswbtLp1gA098=;
-        b=lmhNd+6ZxwgX9g3dc8giDmJSkm/VeOl4HvaId6V16u3fY1mxg/5IpXjX6sHPMQ4qMi
-         W6fv0WC2udbgYKq2OlQjEX0vPTt71ssn4Mu6cRvYr6aNiVH61bpIFCYQvlJtBkbucpNv
-         x84pmMa3q53ZFZYRSRtK5R++wkDaIwa1s9mZgMzcByUnrI9b1r5vhsWp/LvAiYPdlege
-         b4kunUeGLDvBH3NJTe85P/blS20R3BR4+RUYJ1utzAyxQJVZEqgzYyiuf1fhf316nevL
-         M3K+mBSM3ICY7VnMvZzjLd/+8e4+s02sB8IbHSZRflCgm6k0rUJezP8wRYSdDTkbj2TW
-         tPDw==
-X-Gm-Message-State: AB4q+uECJkfTUByrZoiCXMSfRPwPuxQ7FXnGFsGBUdHsSCeafHuRGvOB
-	WoaiAUeYkex3IGQ4HmyzzmDlQHo/t17iZamD6/1cR7N6B5TVPazlO5DM5WihhW3JQ9o=
-X-Gm-Gg: AZFdTZdTEYPQTSMhFsw1fg5u9iU9tcKCgaZw0nRY2HLCvd+pHI6DCmR4/mG6cR6yteM
-	2VUjKd0LSrX2xxliMKJEeV6gOVPYdTz12PAPbNG3L6enQdLZ97ndY18I+LXAfcxkggrMh++Xl/L
-	ym0rtoWPTWhP9+ZdakqbRJ5IdmElEObg5tk+0W1N2ly3t5raXfznP1sQKbanlrgHmPAhJ7DJIMd
-	SWznORsox1IuSsCp0BVuDPG/2rDqkJ7tR32sbXXtnfEzVXgHux5wO6jJ8dX284IThioa1s4LYBr
-	jyTaCpm6YNkD5uTmg8FafGG0f9B7JBB1Li/8XJB6/XUhvhYsazRiR3HQZ9nAJ8ynQbFZcgI0PQM
-	yVVWgs2TeXdVVKhNeKhy/AyTkPAz1dusMuj5xdSjOhqIz1qYZsWjwg1yVW2avhl6iVgTDX3YAUs
-	A5V7QjO8HX3tMH4iakuhY+OrCSH5MCf3ZzcZAFkEJaz4uedCRiBFct+VGb38W2+PaYVO9J+25S2
-	TYVCus15QKW4NHFGMTdRueetVlNt4c7+SLSrcESwi0hczbQJGWpfljiKLqUC+xVYEgAi0/PsTAJ
-	0Esz5SJmptR9fFEtX0DKo2vQTbgDkH+0hQ/WWBV5eX4xwmAV756E9SFaaYYp7NZLawoJ1dVPBOR
-	LOhgWp3tmZoJGXHbHf3wO6Tjc93BxiEe4/gNorREcj1j23LJYAZRv/StJJQ==
-X-Received: by 2002:a05:6102:3ec7:b0:7c0:c6e3:3b88 with SMTP id ada2fe7eead31-7dd6c50405fmr1403630137.28.1797527218675;
-        Thu, 17 Dec 2026 09:06:58 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:15::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355be08asm48223036d6.2.2026.12.17.09.06.58
+        bh=tBlNX/uRXeyS8ek+chfDZxDsjzH9eZCl7t1FdoxG9Lg=;
+        b=RcR1tWI51BmsK0/wDY+wxKQtNjFba8FuuaXBsMiZVsEEdQig65hsRj36jblA6QJiYE
+         cV7hkxeIEO0XoO2VSKHVPy4srICdDXBtJRQeLRT9f03TzbVSiZvqJdgRKYkyvQdJX2GR
+         pG0vy4eDylvCbJGac4JOxP1TDGnXdwHXK43OQ1r+Ldpugfq7sdA6hB9LAJlDNSi5r02/
+         5K7WfPLfrhTWEFX2F//lRPW1JrwjKEIWSiJc2LpZ3RNyyvhNbHlL/dqggcxTuUDjcnDj
+         ESj5QClQl2UfvOczDjhxhXBUU2qwmzahIsu+DT7FeGOMF8HGBVdvNXRjKc/mFoRM+xDk
+         ZXTQ==
+X-Gm-Message-State: AB4q+uEWrcYSeEDWeEOFAJYjaR2uneOmdLdcL+s7WLhlQ8zRrYYFuzaq
+	Hze01W2LMEiEZp3CPXaeAs7sUjVRUJQhbVWEGjFa40B8lF6DVXbTLOVaxfgInRRtDqs=
+X-Gm-Gg: AZFdTZclCJDdpvE5XmlcxgzzbKiNoEyeiv1+hfQ2rFaicZ9nSiACxL8OEU1XFh9CLiA
+	2Q2re0jwJhbrVMxV2LxhRMQJtAKN9sUZ2oJQDEBbMyujfC3tw7AmR2y8LkB82Qpf8M0B7SC6TSL
+	K4mFyJ5ugh7XUUZNxsfkVVaUiGZ9jSf112ArtrVlTzYGMrH8kszN0fTBsRJWhWrrCxtEn8/t2jW
+	CiYZMJCLif/6qZ7wkZXplkbs9xKjYF8jf3IRoeVKPwfvmDLgAaEPVvhYAYss1DZKFUu4kFPPmMa
+	uW70OoCiLQjzrJwnwfvfZuTIp+9r/CtZGb2AU8NNVBNLg5dN2RbswmyGVQBAcl6oW7ar1JDfssl
+	C47hTD89JJSOYfFIRs8N+38r3RJs4N6+UQ6QwyM+fzPIdnCaYcjhq47uwb87Jmz+FGIuKoDDBhg
+	vvnz0jnc8W1Q/SoRksiocdbU2WvXXaV/gRhZkaGbIkpYr/bgnPfc9CAAbTRSYdSsy56gAvrFAJn
+	7szmyZe4lvIQ6nQS7Npl6qj0SLzvnfAUp0pzDuMd15BS/VmgKTEmWQBP4BiImx0oxW0/QPWWLrN
+	1ngizOq7N1tTegCK2/5pFZp5tXgclvOFufYyC5qBSETvlOfVfJdDH8iMj6ywbk9wrY7FFu7mvmN
+	SZrJTR+92ow+JMwJpGKRXwecs/uSUx560hfiZ5vlzta4=
+X-Received: by 2002:a05:6122:893:b0:5c7:fbb5:6ea0 with SMTP id 71dfb90a1353d-5f1bfb40f6dmr1472439e0c.4.1797527220250;
+        Thu, 17 Dec 2026 09:07:00 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:4d::])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243584536esm47992786d6.38.2026.12.17.09.06.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:06:58 -0800 (PST)
+        Thu, 17 Dec 2026 09:06:59 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 08/36] bpf, arm64: Return to the landing pad through a BPF trampoline
-Date: Thu, 17 Dec 2026 18:06:10 +0100
-Message-ID: <e1fada2180bb50eaba86e6cb64b0da5ef026dc35.1797527075.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 09/36] selftests/bpf: Check that a kfunc fault in arena cancels the program
+Date: Thu, 17 Dec 2026 18:06:11 +0100
+Message-ID: <5a5588668a48590181da57de7a5b3221ef45b204.1797527075.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
 References: <cover.1797527075.git.memxor@gmail.com>
@@ -103,164 +103,593 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7365; h=from:subject:message-id; bh=eILiyejuRZMio6bNa0rdiH+pZ0ZGHmxYqfHxVrYTmzQ=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTHXtHd0ZG/8mv8x4JXtV9PD5dAeHpevWzGCdI3YoaV0a p4daRykLgxgXg6yYIkvJ/31MxicqfwfaLuOGmcPKBDKEgYtTACbCnc/IsO75UfM5HbO/HpoRxM12tr Jv2a7VUfyr1gr9C9ec4ntaVI6RYUKwUnu4XsYBls0p6eFRuqtDK73CInT8W5+Ieab8ysrhBQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=19775; h=from:subject:message-id; bh=NMPWroYCIJjpErpmGUwZl0l45i5FD2Pj3TOrCgppcU0=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTNXrwJH3Kc5nHI8e2p9dnZPvpRUnzjZXcoNan9FpY08x x6COUhYGMS4GWTFFlpL/+5iMT1T+DrRdxg0zh5UJZAgDF6cATERyJ8N/lzr214yr9V5Ib6010SxJOd CvVOl5nOvQnz+GHY84ujxtGBl2HFT9VPct4cKjILPGP7bvnykz1a25VO3j/qIi5c+bpiJeAA==
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-An fexit or fmod_ret program on a kfunc puts a BPF trampoline between
-the program that calls the kfunc and the kfunc: the patched entry of
-the kfunc calls the trampoline, which calls the kfunc and, after the
-tracing programs, returns to the caller of the kfunc. Such a program on
-a function that the kfunc calls puts a trampoline between the kfunc and
-that function. When the kfunc faults in arena, bpf_arch_cancel_caller()
-meets the trampoline in the walk, stops there as at other BPF code, and
-leaves the call alone. An fentry-only trampoline is not in the stack
-then: it returns into the traced function before the body of the
-function runs.
+arena_arg_unpopulated passes a kfunc the address of the page after its
+allocation. The arena has two pages, and the other one holds a global,
+so the kfunc does not fault there. Pass an address past both pages, and
+expect the program to be cancelled when the kfunc returns, with
+-ECANCELED and the report in its stderr stream.
+arena_arg_unpopulated_nested does the same with the access in a function
+that the kfunc calls, so that the kfunc has saved its return address in
+its own frame. arena_arg_unpopulated_ref holds a reference over the
+call, and checks that the landing pad of the call releases it.
 
-Such a trampoline first pushes a frame record for the caller of the
-traced function, holding the return address that the patched entry
-passed in x9, and then one for the function, at the frame pointer of
-the trampoline. Its epilogue returns to the address in the caller's
-record. The function had not signed that address yet, and the
-trampoline pushes nothing to the shadow call stack.
+arena_arg_softirq_fault calls bpf_kfunc_arena_softirq_test(), which
+schedules a tasklet that reads the arena address and lets it run with
+local_bh_enable(). The fault is under the kfunc in the stack but not in
+code that runs for the call, so the program must not be cancelled.
 
-tramp_ret_addr_ptr() returns where that address is, given the frame
-pointer of the trampoline. The walk goes on through a trampoline and
-remembers that word. If the return address of the call is then read
-from it, the trampoline is the kfunc's own, and the address there is
-replaced unsigned. The tracing programs still run, since the kfunc
-returns to the trampoline as usual; the trampoline then returns to the
-landing pad. The trampoline of a function that the kfunc called holds
-another address, and the walk passes it like any other frame.
+arena_kfunc_trace runs kfuncs with tracers of their return attached and
+checks that each tracer ran and that the program was cancelled:
+ - an fexit program, a kretprobe, a kretprobe.multi program, which uses
+   the function graph tracer, and the last two together;
+ - kretprobes and kretprobe.multi programs, in either order, on
+   bpf_kfunc_arena_tail_test() and on bpf_testmod_arena_tail(), the
+   function that it jumps to, so that four tracers hook the same
+   return address; with an fexit program on the second
+   function, its trampoline is in the stack too;
+ - an fexit program on the function that faults, which the kfunc
+   calls, alone and with one on the kfunc.
+The kfunc forces the jump with musttail where the compiler has it,
+because arm64 builds the kernel with -fno-optimize-sibling-calls. Each
+run faults at a page that nothing touched before, because the scratch
+page stays mapped after a fault.
 
-The function graph tracer, fprobes and kretprobes hook the kfunc at its
-entry, before the trampoline is called, so the word can hold the
-trampoline of a tracer; bpf_ret_addr_word() then leads to the tracer
-entry, as for a frame record of the kfunc. A BPF program between the
-fault and the call, unlike a trampoline, still stops the walk. A
-struct_ops trampoline, which pushes one frame record, is never reached
-by this walk: the only code that it calls besides the program enter and
-exit helpers is a BPF program, so a fault in arena under it reaches the
-frame of that program first, which stops the walk.
+A last case attaches an fexit program without an arena to
+bpf_kfunc_arena_stash(), which keeps the address that it is given, and
+the fexit program reads the address after the kfunc returned. The fault
+is under the call in the stack but not in code that runs for the call,
+so the program must not be cancelled.
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- arch/arm64/net/bpf_jit_comp.c | 54 ++++++++++++++++++++++++++++-------
- 1 file changed, 44 insertions(+), 10 deletions(-)
+ .../bpf/prog_tests/arena_kfunc_trace.c        | 113 +++++++++++++++
+ .../testing/selftests/bpf/progs/arena_kfunc.c |  96 +++++++++++--
+ .../selftests/bpf/progs/arena_kfunc_trace.c   | 129 ++++++++++++++++++
+ .../bpf/progs/arena_kfunc_trace_fexit.c       |  24 ++++
+ .../selftests/bpf/test_kmods/bpf_testmod.c    |  82 +++++++++++
+ .../bpf/test_kmods/bpf_testmod_kfunc.h        |   5 +
+ 6 files changed, 441 insertions(+), 8 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/arena_kfunc_trace.c
+ create mode 100644 tools/testing/selftests/bpf/progs/arena_kfunc_trace.c
+ create mode 100644 tools/testing/selftests/bpf/progs/arena_kfunc_trace_fexit.c
 
-diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
-index bb7bd1dda1d8..587f604f8504 100644
---- a/arch/arm64/net/bpf_jit_comp.c
-+++ b/arch/arm64/net/bpf_jit_comp.c
-@@ -2208,6 +2208,23 @@ static notrace long bpf_cancel_fixup(u64 lr)
+diff --git a/tools/testing/selftests/bpf/prog_tests/arena_kfunc_trace.c b/tools/testing/selftests/bpf/prog_tests/arena_kfunc_trace.c
+new file mode 100644
+index 000000000000..647adb7acfce
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/arena_kfunc_trace.c
+@@ -0,0 +1,113 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
++#include <test_progs.h>
++#include "arena_kfunc_trace.skel.h"
++#include "arena_kfunc_trace_fexit.skel.h"
++
++/*
++ * Attach @tracers, let @prog call a kfunc that faults at a page of the arena that
++ * nothing touched before, and check that the program is cancelled when the kfunc
++ * returns through the tracers.
++ */
++static void run_traced(struct arena_kfunc_trace *skel, struct bpf_program *prog,
++		       struct bpf_program **tracers, int page)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, opts);
++	struct bpf_link *links[4] = {};
++	int i, n, err;
++
++	for (n = 0; n < ARRAY_SIZE(links) && tracers[n]; n++) {
++		links[n] = bpf_program__attach(tracers[n]);
++		if (!ASSERT_OK_PTR(links[n], "attach"))
++			goto out;
++	}
++	skel->bss->page = page;
++	skel->bss->traced = 0;
++	err = bpf_prog_test_run_opts(bpf_program__fd(prog), &opts);
++	ASSERT_OK(err, "run");
++	ASSERT_EQ(opts.retval, -ECANCELED, "cancelled");
++	ASSERT_EQ(skel->bss->traced, n, "traced");
++out:
++	for (i = 0; i < ARRAY_SIZE(links); i++)
++		bpf_link__destroy(links[i]);
++}
++
++/*
++ * The kfunc keeps the address, and an fexit program without an arena faults on
++ * it after the kfunc returned. That is not code that the program called with
++ * the address, so the program is not cancelled.
++ */
++static void run_kept_address(struct arena_kfunc_trace *skel, int page)
++{
++	LIBBPF_OPTS(bpf_test_run_opts, opts);
++	struct arena_kfunc_trace_fexit *fx;
++	int err;
++
++	fx = arena_kfunc_trace_fexit__open_and_load();
++	if (!ASSERT_OK_PTR(fx, "open_and_load"))
++		return;
++	if (!ASSERT_OK(arena_kfunc_trace_fexit__attach(fx), "attach"))
++		goto out;
++	skel->bss->page = page;
++	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.stash_unpopulated), &opts);
++	ASSERT_OK(err, "run");
++	ASSERT_EQ(opts.retval, 0, "not cancelled");
++	ASSERT_EQ(fx->bss->traced, 1, "traced");
++out:
++	arena_kfunc_trace_fexit__destroy(fx);
++}
++
++void serial_test_arena_kfunc_trace(void)
++{
++#if defined(__x86_64__) || defined(__aarch64__)
++	struct arena_kfunc_trace *skel;
++	int i;
++
++	skel = arena_kfunc_trace__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "open_and_load"))
++		return;
++	{
++		struct bpf_program *prog = skel->progs.touch_unpopulated;
++		struct bpf_program *nested = skel->progs.touch_unpopulated_nested;
++		struct bpf_program *tail = skel->progs.touch_unpopulated_tail;
++		struct bpf_program *kr = skel->progs.kretprobe_tail;
++		struct bpf_program *kr_callee = skel->progs.kretprobe_tail_callee;
++		struct bpf_program *multi = skel->progs.kretprobe_multi_tail;
++		struct bpf_program *multi_callee = skel->progs.kretprobe_multi_tail_callee;
++		struct {
++			const char *name;
++			struct bpf_program *prog;
++			struct bpf_program *tracers[4];
++		} cases[] = {
++			{ "fexit", prog, { skel->progs.fexit } },
++			{ "kretprobe", prog, { skel->progs.kretprobe } },
++			/* the function graph tracer */
++			{ "kretprobe_multi", prog, { skel->progs.kretprobe_multi } },
++			/* the second one takes the trampoline of the first */
++			{ "kretprobe_and_multi", prog,
++			  { skel->progs.kretprobe, skel->progs.kretprobe_multi } },
++			/*
++			 * The kfunc jumps to a function that returns in its place.
++			 * A tracer of each function saves what the previous one put
++			 * in the same return address slot.
++			 */
++			{ "tail_kretprobe_and_multi", tail, { kr, kr_callee, multi, multi_callee } },
++			{ "tail_multi_and_kretprobe", tail, { multi, multi_callee, kr, kr_callee } },
++			{ "tail_fexit", tail, { kr, multi, skel->progs.fexit_tail_callee } },
++			/* a trampoline on a function that the kfunc calls */
++			{ "callee_fexit", nested, { skel->progs.fexit_callee } },
++			{ "callee_and_kfunc_fexit", nested,
++			  { skel->progs.fexit_callee, skel->progs.fexit_nested } },
++		};
++
++		for (i = 0; i < ARRAY_SIZE(cases); i++)
++			if (test__start_subtest(cases[i].name))
++				run_traced(skel, cases[i].prog, cases[i].tracers, i + 1);
++	}
++	if (test__start_subtest("fexit_faults_on_kept_address"))
++		run_kept_address(skel, i + 1);
++	arena_kfunc_trace__destroy(skel);
++#else
++	test__skip();
++#endif
++}
+diff --git a/tools/testing/selftests/bpf/progs/arena_kfunc.c b/tools/testing/selftests/bpf/progs/arena_kfunc.c
+index 757aa0618571..e74af480d46c 100644
+--- a/tools/testing/selftests/bpf/progs/arena_kfunc.c
++++ b/tools/testing/selftests/bpf/progs/arena_kfunc.c
+@@ -9,6 +9,8 @@
+ #include <bpf_arena_common.h>
+ #include "../test_kmods/bpf_testmod_kfunc.h"
+ 
++#define ECANCELED 125
++
+ struct {
+ 	__uint(type, BPF_MAP_TYPE_ARENA);
+ 	__uint(map_flags, BPF_F_MMAPABLE);
+@@ -165,12 +167,8 @@ int arena_arg_mixed(void *ctx)
+ 	return 0;
  }
- NOKPROBE_SYMBOL(bpf_cancel_fixup);
+ 
+-/* kernel-side faults on unpopulated pages recover via the scratch page */
+-SEC("syscall")
+-__arch_x86_64
+-__arch_arm64
+-__success __retval(0)
+-int arena_arg_unpopulated(void *ctx)
++/* A kfunc is given an address past the two pages of the arena. */
++static __always_inline int touch_unpopulated(bool nested)
+ {
+ 	u64 __arena *val;
+ 
+@@ -178,13 +176,95 @@ int arena_arg_unpopulated(void *ctx)
+ 	if (!val)
+ 		return 1;
+ 
+-	stash = (u64)val + PAGE_SIZE;
+-	bpf_kfunc_arena_arg_test((u64 *)stash);
++	stash = (u64)val + 2 * PAGE_SIZE;
++	if (nested)
++		bpf_kfunc_arena_arg_nested_test((u64 *)stash);
++	else
++		bpf_kfunc_arena_arg_test((u64 *)stash);
+ 
+ 	bpf_arena_free_pages(&arena, (void __arena *)val, 1);
+ 	return 0;
+ }
  
 +/*
-+ * A trampoline that runs for a traced function first pushes a frame record for
-+ * the caller of the function, with the return address that the patched entry
-+ * of the function passed in x9, and then one for the function itself. Its
-+ * epilogue returns to the address in the first record. The function had not
-+ * signed anything yet, so the address is unsigned.
-+ *
-+ * Return where that address is, given the frame pointer of the trampoline.
++ * A kernel-side fault on an unpopulated page recovers via the scratch page,
++ * and the program is cancelled when the kfunc returns.
 + */
-+static unsigned long *tramp_ret_addr_ptr(unsigned long fp)
++SEC("syscall")
++__arch_x86_64
++__arch_arm64
++__success __retval(-ECANCELED)
++__stderr("ERROR: Arena READ access at unmapped address 0x{{[0-9a-f]+}}. The program is unwound")
++int arena_arg_unpopulated(void *ctx)
 +{
-+	struct frame_record *record = (struct frame_record *)fp;
++	return touch_unpopulated(false);
++}
 +
-+	/* the frame pointer points to the second record, the first is right above */
-+	return (unsigned long *)&record[1].lr;
++/* The same with the fault in a function that the kfunc calls */
++SEC("syscall")
++__arch_x86_64
++__arch_arm64
++__success __retval(-ECANCELED)
++__stderr("ERROR: Arena READ access at unmapped address 0x{{[0-9a-f]+}}. The program is unwound")
++int arena_arg_unpopulated_nested(void *ctx)
++{
++	return touch_unpopulated(true);
++}
++
++/*
++ * The program holds a reference over the call, and the landing pad of the call
++ * releases it.
++ */
++SEC("syscall")
++__arch_x86_64
++__arch_arm64
++__success __retval(-ECANCELED)
++__xlated("...")
++__xlated("cancel_goto pc+{{[0-9]+}}")
++__xlated("...")
++__xlated("exit")
++/* the landing pad after the last insn */
++__xlated("r1 = r{{[6-9]}}")
++__xlated("call kernel-function")
++__xlated("r0 = -125")
++__xlated("exit")
++int arena_arg_unpopulated_ref(void *ctx)
++{
++	struct prog_test_ref_kfunc *p;
++	unsigned long sp = 0;
++	int ret;
++
++	p = bpf_kfunc_call_test_acquire(&sp);
++	if (!p)
++		return 1;
++	ret = touch_unpopulated(false);
++	bpf_kfunc_call_test_release(p);
++	return ret;
++}
++
++/*
++ * The fault is in a softirq that the kfunc lets run, which runs on the stack of
++ * the kfunc but not on its behalf, so the program is not cancelled. The kfunc
++ * returns 1 if the softirq did not run while it waited.
++ */
++SEC("syscall")
++__arch_x86_64
++__arch_arm64
++__success __retval(0)
++int arena_arg_softirq_fault(void *ctx)
++{
++	u64 __arena *val;
++	int ret;
++
++	val = bpf_arena_alloc_pages(&arena, NULL, 1, NUMA_NO_NODE, 0);
++	if (!val)
++		return 2;
++	stash = (u64)val + 2 * PAGE_SIZE;
++	ret = bpf_kfunc_arena_softirq_test((u64 *)stash);
++	bpf_arena_free_pages(&arena, (void __arena *)val, 1);
++	return ret;
 +}
 +
  /*
-  * BPF code called a kernel function, and the exception that is being handled
-  * interrupted that function or a function it called. The return address of
-@@ -2216,6 +2233,8 @@ NOKPROBE_SYMBOL(bpf_cancel_fixup);
-  *  - in the frame record of the called function, signed.
-  *  - in x30, which the exception saved, while the called function has not
-  *    saved it in its frame record, which a leaf function never does.
-+ *  - in the first frame record of an fexit or fmod_ret trampoline of the
-+ *    function, see tramp_ret_addr_ptr().
-  *
-  * A tracer of the function may have put its trampoline there and saved the
-  * address in a tracer entry, see bpf_ret_addr_word(). arch_bpf_stack_walk()
-@@ -2226,10 +2245,18 @@ struct arena_ret_walk {
- 	u64 ret_addr;
- 	struct pt_regs *regs;	/* registers saved by the exception */
- 	int frames;		/* frames reported since the exception */
-+	unsigned long *tramp;	/* where the last trampoline keeps its return address */
- 	unsigned long *word;	/* word that @ret_addr was read from */
- 	u64 fp;			/* frame pointer reported with @ret_addr */
- };
- 
-+/* Is @pc in a BPF program, rather than in a trampoline? */
-+static bool in_bpf_prog(unsigned long pc)
+  * A subprogram whose only arena use is the argument of a kfunc needs the
+  * arena base too, the JIT rebases the argument on it. The address arrives
+diff --git a/tools/testing/selftests/bpf/progs/arena_kfunc_trace.c b/tools/testing/selftests/bpf/progs/arena_kfunc_trace.c
+new file mode 100644
+index 000000000000..730229b37a8a
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/arena_kfunc_trace.c
+@@ -0,0 +1,129 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
++
++#define BPF_NO_KFUNC_PROTOTYPES
++#include <vmlinux.h>
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
++#include "bpf_experimental.h"
++#include <bpf_arena_common.h>
++#include "../test_kmods/bpf_testmod_kfunc.h"
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARENA);
++	__uint(map_flags, BPF_F_MMAPABLE);
++	__uint(max_entries, 1);
++} arena SEC(".maps");
++
++/* A global in page 0, through which the program uses the arena */
++u64 __arena calls;
++/* Where the kfunc touches the arena, in pages from its start. No page is there. */
++volatile u64 page;
++int traced;
++
++SEC("syscall")
++int touch_unpopulated(void *ctx)
 +{
-+	guard(rcu)();
-+	return bpf_prog_ksym_find(pc);
++	calls++;
++	bpf_kfunc_arena_arg_test((u64 *)(page * PAGE_SIZE));
++	return 0;
 +}
 +
- static bool arena_ret_walk(void *cookie, u64 ip, u64 sp, u64 bp)
- {
- 	struct arena_ret_walk *w = cookie;
-@@ -2256,8 +2283,13 @@ static bool arena_ret_walk(void *cookie, u64 ip, u64 sp, u64 bp)
- 		w->fp = bp;
- 		return false;
- 	}
--	/* stop at other BPF code */
--	return !is_bpf_text_address(ip);
-+	if (!is_bpf_text_address(ip))
-+		return true;
-+	/* stop at a BPF program, go on through a trampoline */
-+	if (in_bpf_prog(ip))
-+		return false;
-+	w->tramp = tramp_ret_addr_ptr(bp);
-+	return true;
++SEC("syscall")
++int touch_unpopulated_nested(void *ctx)
++{
++	calls++;
++	bpf_kfunc_arena_arg_nested_test((u64 *)(page * PAGE_SIZE));
++	return 0;
++}
++
++SEC("syscall")
++int stash_unpopulated(void *ctx)
++{
++	calls++;
++	bpf_kfunc_arena_stash((u64 *)(page * PAGE_SIZE));
++	return 0;
++}
++
++SEC("syscall")
++int touch_unpopulated_tail(void *ctx)
++{
++	calls++;
++	bpf_kfunc_arena_tail_test((u64 *)(page * PAGE_SIZE));
++	return 0;
++}
++
++SEC("fexit/bpf_kfunc_arena_arg_test")
++int BPF_PROG(fexit, u64 *val, u64 ret)
++{
++	traced++;
++	return 0;
++}
++
++SEC("kretprobe/bpf_kfunc_arena_arg_test")
++int BPF_KRETPROBE(kretprobe)
++{
++	traced++;
++	return 0;
++}
++
++SEC("kretprobe.multi/bpf_kfunc_arena_arg_test")
++int BPF_KRETPROBE(kretprobe_multi)
++{
++	traced++;
++	return 0;
++}
++
++/* A function that the kfunc calls, and the kfunc */
++SEC("fexit/bpf_testmod_arena_read")
++int BPF_PROG(fexit_callee, u64 *val, u64 ret)
++{
++	traced++;
++	return 0;
++}
++
++SEC("fexit/bpf_kfunc_arena_arg_nested_test")
++int BPF_PROG(fexit_nested, u64 *val, u64 ret)
++{
++	traced++;
++	return 0;
++}
++
++/* The kfunc that ends in a sibling call, and the function it jumps to */
++SEC("kretprobe/bpf_kfunc_arena_tail_test")
++int BPF_KRETPROBE(kretprobe_tail)
++{
++	traced++;
++	return 0;
++}
++
++SEC("kretprobe/bpf_testmod_arena_tail")
++int BPF_KRETPROBE(kretprobe_tail_callee)
++{
++	traced++;
++	return 0;
++}
++
++SEC("kretprobe.multi/bpf_kfunc_arena_tail_test")
++int BPF_KRETPROBE(kretprobe_multi_tail)
++{
++	traced++;
++	return 0;
++}
++
++SEC("kretprobe.multi/bpf_testmod_arena_tail")
++int BPF_KRETPROBE(kretprobe_multi_tail_callee)
++{
++	traced++;
++	return 0;
++}
++
++SEC("fexit/bpf_testmod_arena_tail")
++int BPF_PROG(fexit_tail_callee, u64 *val, u64 ret)
++{
++	traced++;
++	return 0;
++}
++
++char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/bpf/progs/arena_kfunc_trace_fexit.c b/tools/testing/selftests/bpf/progs/arena_kfunc_trace_fexit.c
+new file mode 100644
+index 000000000000..3e213cf632e5
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/arena_kfunc_trace_fexit.c
+@@ -0,0 +1,24 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
++
++#define BPF_NO_KFUNC_PROTOTYPES
++#include <vmlinux.h>
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "../test_kmods/bpf_testmod_kfunc.h"
++
++int traced;
++
++/*
++ * In an object without an arena, so that the program has none: read the
++ * address that the kfunc kept, after the kfunc returned.
++ */
++SEC("fexit/bpf_kfunc_arena_stash")
++int BPF_PROG(fexit_stash_read, u64 *val)
++{
++	traced++;
++	bpf_kfunc_arena_stash_read();
++	return 0;
++}
++
++char _license[] SEC("license") = "GPL";
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
+index 7815dcc22576..d72b29f4d9a1 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
+@@ -315,6 +315,82 @@ __bpf_kfunc u64 bpf_kfunc_arena_arg_test(u64 *val__arena)
+ 	return old;
  }
  
- /*
-@@ -2266,9 +2298,10 @@ static bool arena_ret_walk(void *cookie, u64 ip, u64 sp, u64 bp)
-  * bpf_ret_scs_new(). Return the address of the copy of @old, the return
-  * address in the frame record of the called function, or NULL. The copy is
-  * among the words below the x18 that the exception saved, one for each frame
-- * at most, since assembly functions push nothing. No function in between
-- * returns to BPF code, so the first match is the copy. The words are read with
-- * get_kernel_nofault(), since KASAN poisons the shadow call stack.
-+ * at most, since assembly functions and trampolines push nothing. No function
-+ * in between returns to BPF code, so the first match is the copy. The words
-+ * are read with get_kernel_nofault(), since KASAN poisons the shadow call
-+ * stack.
-  */
- static unsigned long *scs_ret_addr_copy(const struct arena_ret_walk *w, unsigned long old)
++/* Not inlined, so that the kfunc below saves its return address before the access */
++static noinline u64 bpf_testmod_arena_read(u64 *val)
++{
++	return READ_ONCE(*val);
++}
++
++__bpf_kfunc u64 bpf_kfunc_arena_arg_nested_test(u64 *val__arena)
++{
++	return bpf_testmod_arena_read(val__arena) + 1;
++}
++
++static u64 *bpf_testmod_arena_val;
++
++/* Keep an arena address for code that does not get it from the program */
++__bpf_kfunc void bpf_kfunc_arena_stash(u64 *val__arena)
++{
++	bpf_testmod_arena_val = val__arena;
++}
++
++/* Read the address that bpf_kfunc_arena_stash() kept */
++__bpf_kfunc u64 bpf_kfunc_arena_stash_read(void)
++{
++	return READ_ONCE(*bpf_testmod_arena_val);
++}
++
++/* set while the kfunc below runs the tasklet, and by the tasklet when it ran */
++static bool bpf_testmod_softirq_armed, bpf_testmod_softirq_ran;
++
++static void bpf_testmod_softirq_read(struct tasklet_struct *t)
++{
++	if (!READ_ONCE(bpf_testmod_softirq_armed))
++		return;
++	bpf_kfunc_arena_stash_read();
++	WRITE_ONCE(bpf_testmod_softirq_ran, true);
++}
++
++static DECLARE_TASKLET(bpf_testmod_softirq_tasklet, bpf_testmod_softirq_read);
++
++/*
++ * Let a softirq run that reads the arena. local_bh_enable() runs it on the
++ * stack of the kfunc, but not on its behalf. Return 1 if it did not run there
++ * but is left to ksoftirqd, which then does not read the arena.
++ */
++__bpf_kfunc u64 bpf_kfunc_arena_softirq_test(u64 *val__arena)
++{
++	bool ran;
++
++	bpf_kfunc_arena_stash(val__arena);
++	WRITE_ONCE(bpf_testmod_softirq_ran, false);
++	WRITE_ONCE(bpf_testmod_softirq_armed, true);
++	local_bh_disable();
++	tasklet_schedule(&bpf_testmod_softirq_tasklet);
++	local_bh_enable();
++	WRITE_ONCE(bpf_testmod_softirq_armed, false);
++	ran = READ_ONCE(bpf_testmod_softirq_ran);
++	return !ran;
++}
++
++/* Not static, so that tracers can find it by name */
++noinline u64 bpf_testmod_arena_tail(u64 *val)
++{
++	return READ_ONCE(*val);
++}
++
++/*
++ * Jump to the function above, which returns to the caller of the kfunc. A tracer
++ * of either function then sees the same return address.
++ */
++__bpf_kfunc u64 bpf_kfunc_arena_tail_test(u64 *val__arena)
++{
++#if __has_attribute(musttail)
++	__attribute__((musttail))
++#endif
++	return bpf_testmod_arena_tail(val__arena);
++}
++
+ __bpf_kfunc u64 bpf_kfunc_arena_cap_test(u64 *val__arena)
  {
-@@ -2349,11 +2382,12 @@ bool bpf_arch_cancel_caller(u64 ret_addr, u64 sp, u64 bp)
- 	target = ret_addr + e->fixup;
+ 	return (u64)val__arena;
+@@ -1062,6 +1138,11 @@ BTF_ID_FLAGS(func, bpf_iter_testmod_current_next,
+ BTF_ID_FLAGS(func, bpf_iter_testmod_current_destroy, KF_ITER_DESTROY)
+ BTF_ID_FLAGS(func, bpf_kfunc_common_test)
+ BTF_ID_FLAGS(func, bpf_kfunc_arena_arg_test)
++BTF_ID_FLAGS(func, bpf_kfunc_arena_arg_nested_test)
++BTF_ID_FLAGS(func, bpf_kfunc_arena_tail_test)
++BTF_ID_FLAGS(func, bpf_kfunc_arena_softirq_test)
++BTF_ID_FLAGS(func, bpf_kfunc_arena_stash)
++BTF_ID_FLAGS(func, bpf_kfunc_arena_stash_read)
+ BTF_ID_FLAGS(func, bpf_kfunc_arena_cap_test)
+ BTF_ID_FLAGS(func, bpf_kfunc_arena_cap_nullable_test)
+ BTF_ID_FLAGS(func, bpf_kfunc_arena_args5_test)
+@@ -2761,6 +2842,7 @@ static void bpf_testmod_exit(void)
+ 	/* Clean up irqwork and tasklet */
+ 	irq_work_sync(&ctx_check_irq);
+ 	tasklet_kill(&ctx_check_tasklet);
++	tasklet_kill(&bpf_testmod_softirq_tasklet);
  
- 	/*
--	 * x30 holds the address unsigned. Where a tracer has put its trampoline,
--	 * write its tracer entry, which is unsigned too, and leave the frame
--	 * record and the shadow call stack alone.
-+	 * x30 and the word of a trampoline hold the address unsigned. Where a
-+	 * tracer has put its trampoline, write its tracer entry, which is
-+	 * unsigned too, and leave the frame record and the shadow call stack
-+	 * alone.
- 	 */
--	plain = w.word == (unsigned long *)&w.regs->regs[30];
-+	plain = w.word == (unsigned long *)&w.regs->regs[30] || w.word == w.tramp;
- 	old = READ_ONCE_NOCHECK(*w.word);
- 	word = bpf_ret_addr_word(w.word, plain ? old : ptrauth_strip_kernel_insn_pac(old), bp,
- 				 ret_addr);
-@@ -4162,7 +4196,7 @@ static int prepare_trampoline(struct jit_ctx *ctx, struct bpf_tramp_image *im,
- 
- 	/* x9 is not set for struct_ops */
- 	if (!is_struct_ops) {
--		/* frame for parent function */
-+		/* frame for parent function, see tramp_ret_addr_ptr() */
- 		emit(A64_PUSH(A64_FP, A64_R(9), A64_SP), ctx);
- 		emit(A64_MOV(1, A64_FP, A64_SP), ctx);
- 	}
+ 	bpf_kfunc_close_sock();
+ 	sysfs_remove_bin_file(kernel_kobj, &bin_attr_bpf_testmod_file);
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
+index 0a7df1798603..ff2dd3d7aa2d 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
+@@ -206,6 +206,11 @@ void bpf_kfunc_call_test_mem_len_pass1(void *mem, int len) __ksym;
+ void bpf_kfunc_call_test_const_mem(const void *mem, int mem__sz) __ksym;
+ void bpf_kfunc_call_test_const_struct(const struct prog_test_pass1 *p) __ksym;
+ __u64 bpf_kfunc_arena_arg_test(__u64 *val__arena) __ksym;
++__u64 bpf_kfunc_arena_arg_nested_test(__u64 *val__arena) __ksym;
++__u64 bpf_kfunc_arena_tail_test(__u64 *val__arena) __ksym;
++__u64 bpf_kfunc_arena_softirq_test(__u64 *val__arena) __ksym;
++void bpf_kfunc_arena_stash(__u64 *val__arena) __ksym;
++__u64 bpf_kfunc_arena_stash_read(void) __ksym;
+ __u64 bpf_kfunc_arena_cap_test(__u64 *val__arena) __ksym;
+ __u64 bpf_kfunc_arena_cap_nullable_test(__u64 *val__arena__nullable) __ksym;
+ __u64 bpf_kfunc_arena_args5_test(__u64 *a__arena, __u64 *b__arena,
 -- 
 2.53.1-Meta
 
