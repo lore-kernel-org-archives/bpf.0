@@ -1,86 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.206
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508928;
-	b=gIkBqnXkFLcY1ieapkbeHPZLZjftv/4vayVN3hMeGYVeoXdKYmh+UqiTgdjD6IXEGQyu
-	 wn5NV9PUxkmD5Tn4puceWYzkO2BhhjtNzL179yjnmEss2D/cjCB435WJ03WuzxS/Ugfvl
-	 8WhyWsU7ILxE0y4Ga9/+Z4OevnDMIPO4qJg6tK/ZNBCbdJjyt3xVcH+Ieb8lHP7zR4E/l
-	 wCBoMLNGDORcCSX+VGnS1Ur27VdRBwFgRvBjKjKylWLpA9mtAsv0aQ0pw703+QUzKtglR
-	 SbNcTucKjV4U24HqgOpMkbHzJ2mxhC6qGKKLRmeoxMk5i8fAjmf3n5m4Xmb4lHVyEjg==
+	t=1797509373;
+	b=wosJ3GBrkybhiuzyiWnZENpDtCEJf/Se1HnWshR/q7VNgHtTrYJ2lpg+4dBsi3CayKa9
+	 LOUrgGDzDJ0rr2UcRklsBb85TXhtQ9nh3Vg1rkIRW36iQ2xH9YhE5wOTs1vk3J4zedjdj
+	 g7hPeHuNfJ7Lv0VyTktl5wQXso8HVfv+0xGMrm7qPZs3snEcEA/yxIOaqo94SFDNEMz2z
+	 i5cqFHB9E512OvjgUtGkmwgeQz1Ry5TOiTVqa8gydEzsNXPoT2F5turRPy7sE7e32ZEYY
+	 3M06W1uXGaUL74x0tUnZ8GZMBrwGkC/x784DNmAFFRwY5GUot3lYHZyrsDwr4KjvTzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508928;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
-	b=4MvUhnU3yJpvtuN1TTD19xfT1F7GmNIxuuMLziynmi2Jx7oHglqC0HQRNuBXTmpIu+mf
-	 pxAY0y0QwE3LJsaoUeF5ExgFMuw9hNjQKKmGJ4XrZWYy27PfiLrELv3PCIa6Hfuv8OzQE
-	 mOTteo/JPuD390YxipTmt7PWDpj03hfudWVZ5nhEK0IJJasSC+jNaxKvAypLwOAolb+Vi
-	 Mmii3OrsGwblKxgDTMJCnkKaXSwseNxUPGnJLuNc1Vx/7ZBCSk+gdxDHRRZGKchT4BKiX
-	 mVQQOKWdUiKNVgRSAF+kukRuDxSFCbquXS6n2MwRnkmFwZwDlQ1bDXliOD54+5M2rJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509373;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fPjGbRDXwpCYkJD1GNKtKk4C0gTt1tKmk9t9yWf4n/U=;
+	b=W2MiuLOu3tfDsqINxJ/fPMBzgJF8Dg1uGw120Edyyn5thk3ZL3K0VdDm8emGkff2pIhM
+	 Z9vCluqatoZDnl1hIBx4PZSO1tPUmMBpkF3rlp28jW2C5bO/dlEt2eQNu/5NrvRHCOnvS
+	 JhVxzXg4w/KV9TRduBd0/wfo9PWJ4AcoyYoLVwvJUpCYevmxNlsxDYBRXeFm2REfn+1AZ
+	 hlJZ28y33y7XKMt3QlHHK2L5wyxWAk3jxT+PlcJqeN7/3qBAvZvjIstFVYK0eJQiPHp3b
+	 lAzGten6CI1AaieA0pWAIAVSA7FYC5CjokAbGrvQv/SA80nrjvj2UEDrK71P06WCGfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="v7Kyz/V5";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PhP4P+pV;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pdeJEmP2;
+	arc=none smtp.remote-ip=91.218.175.206
+Received: from mta0.migadu.com (out-206.mta0.migadu.com [91.218.175.206])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52055606A337;
-	Thu, 17 Dec 2026 12:02:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52055606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9ED606A339
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 12:09:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9ED606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=v7Kyz/V5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PhP4P+pV
-Date: Thu, 17 Dec 2026 13:02:03 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797508925;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
-	b=v7Kyz/V5pRbeNwk2fsV2amyFoj3X9NM+hTyG2xyELqRL2lHoXokPM0WU9SY5nEJ6fS6WTS
-	NOGa9Ltmeuqh2zt+xkepyy3w6NTT1CyqseWAcm7UPK9J0L7VxdVYB1TRC3XCpQZ9Rcy3qg
-	6Nm335VqEH7Qyi+/Ty1qla6RfXYjyx3tMUJJIXA0+qz8bq00quBP/+1Hlmhvn8L22pump4
-	yrgUFr1uMELnI3r8x4NNgXvmCoG7+A+17dOxlAjDPZAPXrLFDI71erGN2uBLCkIg8RqbKa
-	rKPipWDWdDUDKQIDIfC3EPIADO/5I0bSB+CC2pCSwoWIS0SiDZzt7Sj9cO/6OA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797508925;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
-	b=PhP4P+pVmj0mtozTjzlyk5ufqAYXS12LoAHXO4K3qebX7LazohsAnEIgcw1k88R+a/fs2L
-	WW5ecn0UT487cVCg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>,
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org,
-	linux-rt-devel@lists.linux.dev,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
- locks
-Message-ID: <20261217120203.TVg4xz6O@linutronix.de>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
- <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
- <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
- <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
- <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
- <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
- <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
- <20261215-degradieren-barrikaden-beflissen-1e23cab20140@brauner>
- <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pdeJEmP2
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0vzVfFvx5WHAy52qmS9K6G2f3du/qTPqeE3OKoqUrRw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797509369; v=1; x=1798114169;
+ b=pdeJEmP2whmO/O4Awdp6OS+qIUhefWvtmBtirNpGNCOwedyakuKFkPQPAazoBSaMds3TxImG
+ n7/D9jzXwDfLmX7T5l2D73yoTVd0b6IrS7W85sMUwvwdNUxZq6+jouTuuUMven1ll5p9Hxdabrm
+ Nu8bKkPmNjs+q9D4B7CIksLQ=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ab7b91929d90ba7d;
+	Thu, 17 Dec 2026 12:09:29 +0000
+X-Mizu-Trace-ID: ab7b91929d90ba7d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e8656602-d579-46b9-8ba2-aacf2d3aaa44@linux.dev>
+Date: Thu, 17 Dec 2026 20:09:18 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -90,24 +58,117 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 04/13] cgroup: Add css_task_iter_clear_cur_cset()
+To: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
+ Zhan Xusheng <zhanxusheng1024@gmail.com>
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-5-tj@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261215205342.1042564-5-tj@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-16 17:07:32 [+0100], Christian Brauner wrote:
-> Fwiw, I've PoCed another approach that allows us to catch this at
-> compile time using clang 23's context analysis. It's quite obviously
-> limited to one compiler right now and a rather new one at that but it
-> does catch it during compilation which I find quite appealing. I guess
-> we could also do this via the script though.
 
-I was about to suggest this while started to read the thread but you did
-already. I take this as we don't proceed the lockep approach any
-further.
-While context analysis is clang only it is a bit better than what sparse
-did and generally the preferred way.
-That lockdep suggestion would be probably limited to architectures
-supporting PREEMPT_RT (due to PROVE_RAW_LOCK_NESTING) while this
-(context analysis) does not have this limitation.
 
-Sebastian
+On 12/16/2026 4:53 AM, Tejun Heo wrote:
+> css_task_iter pins the css_set it is walking and links itself on the
+> css_set's ->task_iters so that a leaving task can be skipped. This is undone
+> in three places: where the iterator moves on to the next css_set, at the end
+> of the walk and in css_task_iter_end().
+> 
+> Gather them into css_task_iter_clear_cur_cset(), which also clears
+> ->task_pos as it points into the css_set. This will make it easier to
+> separate the walking of css_sets from css_task_iter. No functional change.
+> 
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> ---
+>   kernel/cgroup/cgroup.c | 33 +++++++++++++++++++++------------
+>   1 file changed, 21 insertions(+), 12 deletions(-)
+> 
+> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+> index 7d2f08887118..5268f430bf37 100644
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
+> @@ -5326,6 +5326,24 @@ bool css_has_online_children(struct cgroup_subsys_state *css)
+>   	return ret;
+>   }
+>   
+> +/**
+> + * css_task_iter_clear_cur_cset - Drop the css_set a task iterator is walking
+> + * @it: the iterator of interest
+> + *
+> + * Unregister @it from the css_set it is walking, if any, and unpin the css_set.
+> + */
+> +static void css_task_iter_clear_cur_cset(struct css_task_iter *it)
+> +{
+> +	lockdep_assert_held(&css_set_lock);
+> +
+> +	if (it->cur_cset) {
+> +		list_del(&it->iters_node);
+> +		put_css_set_locked(it->cur_cset);
+> +		it->cur_cset = NULL;
+> +	}
+> +	it->task_pos = NULL;
+> +}
+> +
+>   static struct css_set *css_task_iter_next_css_set(struct css_task_iter *it)
+>   {
+>   	struct list_head *l;
+> @@ -5392,18 +5410,13 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
+>   
+>   	cset = css_task_iter_next_css_set(it);
+>   	if (!cset) {
+> -		it->task_pos = NULL;
+>   		/*
+>   		 * The walk is over. Drop the css_sets now as the iterator may
+>   		 * stay around for long, e.g. in an open cgroup.procs file
+>   		 * which was read to the end, and would keep them from being
+>   		 * freed.
+>   		 */
+> -		if (it->cur_cset) {
+> -			list_del(&it->iters_node);
+> -			put_css_set_locked(it->cur_cset);
+> -			it->cur_cset = NULL;
+> -		}
+> +		css_task_iter_clear_cur_cset(it);
+>   		if (it->cur_dcset) {
+>   			put_css_set_locked(it->cur_dcset);
+>   			it->cur_dcset = NULL;
+> @@ -5426,10 +5439,7 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
+>   	 * walked and making css_set_move_task() advance iterators whose
+>   	 * next task is leaving.
+>   	 */
+> -	if (it->cur_cset) {
+> -		list_del(&it->iters_node);
+> -		put_css_set_locked(it->cur_cset);
+> -	}
+> +	css_task_iter_clear_cur_cset(it);
+>   	get_css_set(cset);
+>   	it->cur_cset = cset;
+>   	list_add(&it->iters_node, &cset->task_iters);
+> @@ -5600,8 +5610,7 @@ void css_task_iter_end(struct css_task_iter *it)
+>   
+>   	if (it->cur_cset) {
+>   		spin_lock_irqsave(&css_set_lock, irqflags);
+> -		list_del(&it->iters_node);
+> -		put_css_set_locked(it->cur_cset);
+> +		css_task_iter_clear_cur_cset(it);
+>   		spin_unlock_irqrestore(&css_set_lock, irqflags);
+>   	}
+>   
+
+LGTM.
+
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
+
+-- 
+Best regards
+Ridong
+
