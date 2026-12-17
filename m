@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550353;
-	b=rlsEPIC7R8c13aXJrm3ib68QSqkwLJgDVshs2/K+GCIprHdsO0T/gpqmslFJKkXscHRR
-	 AF9mlhFObXZUExp3K3f2gqSYd89TF0zBoF6BLEv+j0QqQIetlbV71EPCq8eSxs3wbSE/Z
-	 eeVOKTFb6EOAznD0+x8pJOTcd9UO824wm9YANjeB9bzl6OKv5TPgcym1H7Z942D3Hg+rP
-	 oTwGelhKqW+FywWftpIsL0PW8QZuRNQZeHbkmVrNU51OCCah5YwXFABiHAZFbSYZOTq6g
-	 8gZIuLgwecHQHRMmIg7m9iNLlGhrSVAO13b79QsgwurWhLm9FZ49jh/QVtl7Atkw0DA==
+	t=1797550354;
+	b=F7jqrQYNv2UvqadKUXVL4oNv+hNbLLsRvuFi9bPdoiOQq7OvQr9mH/mdSNHOdVgSR86w
+	 XIOVjG0MOTURHOc+qUkPrwXWPXiUQfH+QgAXzzvRVXk/qirugUBig6V4gAeanJY7vGOCP
+	 NkmB5HkC+ett4vyz5N/yD0uPjtJ69JFUtvnIHWV97IdbD53Pqkv/AU26zGtuKwqm8sHeY
+	 PbV0cibYVGX/VkDCaS1qVqzFOq1xiub0xysSs0LHHVYoN8TxSEzwdmb2ZtUZacG9oFjAs
+	 JSBbW6XZayFvNpHhRUK+kg4sQV94maoW7y9Kd9YFW1nF0WjvXVgg2+uvUFKhdQ5xaiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550354;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=XxzsmjdaABrz8+h4K9AhNmLF5FW9iGgIo7BUnJiPGQY=;
-	b=htlWQlv7OeYjmCX25HjqhWgPdvBqVZshS/RxXCU5DXJruC29wJ19yk9sZhuWjms4gGib
-	 GEQO+qUAcirmpPqoxBCMVWZTnrn6RJuZSfHGbYUelG4ZLXhoWqdUVxCc0luPaevN4aSWQ
-	 q+vfUkNZS4nsAi0dK7QozpgLIy46hEqHQLo+AHZSYysJxdd8zxyhyJV5agpGz3EAnfoQM
-	 eSjeQsr9NGQ/Q4QBhPOVXwEHAPJjZUZWj+P/ayRR8z/MAhxi8AOrSm67qw+9WZ5Esz1+F
-	 FUtZ7VaT3pH1KGtZCul+3gi8YzQFt9wy49dQVggs0ejlsh4zXK7o+ufxsS/ftEXywcA==
+	bh=oe90tAEuKXwhMYWbt53f55oSgxg3rhAS+NkCYLVWqxw=;
+	b=G/Q66Q2Rj9lrQVmyg3nREJaUFbDGtY7Pb1F6cZpfrwCts1RfkuU1LPKTRnmKpkGGej50
+	 iSuBVcPbmYJAJDU29vZFD6gvTJIeGdhjUj0eRGMe4DF6rXCjq16LRkdCE37Jd/5Beo1HF
+	 GsE3kAiTA838IRocCTxBPfJP6dzpEBWsTA5RbToUUNBK/DJckZ7CC9sOx9ry/v422gBaa
+	 Mlv0LtS98R4JvV6OXb2XQ8TlZ8pua3dzM8EfQiKkLYVCVbW0NpGDUWBET2h5jSkhjEOBB
+	 yChSumZtgqqKJ1iDYPsc7tqEtfDqWfpRhqPTWxtO3BaUmnNRV1JJ8V1AdZXYl6iqBsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LqaE8WRO;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="G/B3ougR";
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA952606A695
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA952606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E168960A2630
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E168960A2630
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LqaE8WRO
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86612d01617so1636088a34.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 15:32:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G/B3ougR
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8628955a085so1643033a34.3
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 15:32:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797550352; x=1798155152; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797550353; x=1798155153; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XxzsmjdaABrz8+h4K9AhNmLF5FW9iGgIo7BUnJiPGQY=;
-        b=LqaE8WROyFOjCkcKwD5nR4meXO5yE0Vl5LoFv7oE1K1aCLzYq1sKLl+YhArlvmyyqQ
-         VMRX+Qu1IsNc2i6W5nWB2gs4XQbSMsls6+dU9njjGNopWrtzFOMW4FILXte4VIUgfvM4
-         z56OhGpwREgUlTXvGxwpn/T17LPpvOC5RpNiw6hr+1XSpanwanGkmKwmd10R0ck3WnK6
-         Zdvzgs8lSWH6UdinD+vwXlRK7y65kJLeH5bZ171DgVB2Of9i2anALziHM+e0pp4d5oUz
-         6iia62/v3ztHzPZxvmkNeAFf3FDzxL8ALR9fLTkmgxhUEc4rSVCnqBEo9D2DBlUsTWGp
-         MpTQ==
+        bh=oe90tAEuKXwhMYWbt53f55oSgxg3rhAS+NkCYLVWqxw=;
+        b=G/B3ougRqh41NL2OhvU0iLW1kXSgXkM/A5SppNZwUhysvB3jQ3gQsm0SlUuweEylTO
+         WjPSI7GI008+lFy79Y3aYI/9Ne8VgtEwbaoKqaz0DJDlcrBtkldJfo0W7oBo57jwH+FG
+         htnnH6qDbL58qnaTIPp9yHPHZF8Werj8Trmqm+SLwAYDiy3ORYptKMCOuiOkhHkLUWZa
+         PAXcQxM3nWyDRr816/eKccpF1H0hIUh5nlls8kIkWcD5utRhZ7BxWNzU7YI5OUX4rHOZ
+         SxXImS0CnFHYUDBod8vZVtF5GtEKAYbs9DZlv3oe9OC4NYCb9RrImjvsDvDY0naa61rG
+         UUSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797550352; x=1798155152;
+        d=1e100.net; s=20260707; t=1797550353; x=1798155153;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XxzsmjdaABrz8+h4K9AhNmLF5FW9iGgIo7BUnJiPGQY=;
-        b=nI9OnUIgGBQP/jDNoH9k2HShq5zTgZE7ygAnUgpO+Nv7dLobIKW26E3Wg/nYzHeoX6
-         TsX3gtYph0vrBtCOQFY1VqP7kz1qkTval2aDyuIRq9emRjmjieNeuPwyorRhGzyAoV1x
-         AvvnK4ofkql6PQqagdNCvdW1H4Iaun7ndpRQjXI7e8z5lfMwJyBoPOGU++Q4L/Ui/12B
-         o3xb45VjKloQ/nKzcmWCgHg0iW2OkEzhMWwYbbKtkJuz9ccNJ4bhQpMSqCu8T6h/g/J3
-         KlZPx6PhASU1m42aECsB/a5MVnV96dZ/KRBeW8uMKYlvQtI2JfFKfptidnO0CnxVTAMZ
-         dcUQ==
-X-Forwarded-Encrypted: i=1; AL+hErFq0gYQ1/l6l0WNYxBPTj2XnvVSYb+AE7Ipd/C9hrsQYdg9An6OvA0xK2cUERyhTrs2I4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUMGScVNPhJuJoH8WlqxI9u6qLW41uBS58I16OwpFNk0iv4xey
-	ItHYwbSmrKNFAZEtS3nMupslnqDA1vFmNqBZKYixqBrGjeW1W1SxeIPu1lw+29V6rpljwT87LeL
-	j9GF7SvUJPQ==
-X-Received: from iocrd2-n2.prod.google.com ([2002:a05:6602:a682:20b0:9c3:eac2:1bcf])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:5147:b0:55c:6ea:3e3f
- with SMTP id 5614622812f47-58272ba5555mr2953556b6e.28.1797550351468; Thu, 17
- Dec 2026 15:32:31 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:31:37 -0800
+        bh=oe90tAEuKXwhMYWbt53f55oSgxg3rhAS+NkCYLVWqxw=;
+        b=MamN7gwuTnrMSjvINCIo7ECT8hKQak+s+ADrRB3r7lRgUmLl2+zIJXGP4/cjVfBY+w
+         lfLFV3BY3XXDEP3Cfs6HIREj72JiYl+IwmgLwqLxKsXLLo+c956QSTdGz6vQAASvFxCK
+         t0FpSs1HGfb9TopwFnHBKc0dT4LuejeNBaw0HoV9eX2pQ1XRUgGXevFpN+K1ZPr1tgul
+         K3qC1o9ZrQxHlfe01upCEGlnhGKDiaUkaZ5/Ql5oLJjJqGsABNvTImoTHxn23E1taQd+
+         GlUcc/Wj0g04+DCq4THZisWweafFUlhO575r8V2s8lgiscIRt+fAvkeoVRxderkDavPC
+         XwjA==
+X-Forwarded-Encrypted: i=1; AL+hErF1z0JfT+HjHTPAR/cJv45lXbLfQQXvif+gczkaSpMB9P5hPigAHbUSdk/uvB+48rBtw1w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5UVONu/15End/oM9FDn7b8QhppwvpCV/6An+N9lU2A0QyfDX9
+	rvO4If0p93H4F2+gO3a1JtdotwSYDe8m/BlZ0I9MkLDK8TlaKLzCnSN1ifocPpmCXHFuhUfA2Lx
+	sEq9E+lLX5Q==
+X-Received: from iobep22.prod.google.com ([2002:a05:6602:41d6:b0:9ea:3f2b:7a16])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:17a9:b0:57e:581f:f2df
+ with SMTP id 5614622812f47-583bcc421famr414245b6e.3.1797550352545; Thu, 17
+ Dec 2026 15:32:32 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:31:38 -0800
 In-Reply-To: <cover.1797549893.git.bgardon@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1797549893.git.bgardon@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <79a103dd95cdd12a44f1eb0ff16e9f4eab2c5606.1797549893.git.bgardon@google.com>
-Subject: [PATCH bpf-next v6 08/36] selftests/bpf: Add verifier negative tests
- for BPF OOM ops
+Message-ID: <9063de083da8b9c9cde69d8b097605fb21db05e5.1797549893.git.bgardon@google.com>
+Subject: [PATCH bpf-next v6 09/36] bpf, cgroup: default target_fd 0 to caller
+ cgroup ns root for struct_ops
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -105,155 +105,48 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add verifier negative tests verifying BPF OOM safety boundaries:
-- bpf_oom_kill_process() is rejected from SEC("syscall"),
-- non-allowlisted sleepable kfuncs (bpf_copy_from_user_task_str()) and
-  dual-mode sleepable kfuncs (bpf_dynptr_from_file()) are rejected from
-  bpf_oom_ops handle_out_of_memory callbacks.
+When a target fd is not provided (0) in cgroup_bpf_struct_ops_attach(),
+use the root of the caller's cgroup namespace instead of interpreting
+the 0 as an fd.
 
+This lets bpftool's generated light-skeleton attach helper attach
+preloaded cgroup struct_ops policies through the standard
+BPF_LINK_CREATE path without needing to look up the fd of the root
+cgroup.
+
+Based on a prototype patch from Alexei Starovoitov.
+
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
-v4 -> v5:
-- New patch adding verifier negative tests for bpf_oom_kill_process(),
-  non-allowlisted sleepable kfuncs, and dual-mode sleepable kfuncs.
+v5 -> v6:
+- Replaced kernel-internal cgroup_bpf_struct_ops_attach_cgroup() helper
+  with target_fd == 0 defaulting to cgroup_get_from_path("/").
 ---
- .../selftests/bpf/prog_tests/test_oom_neg.c   | 14 +++++++++++
- .../bpf/progs/test_oom_fail_dummy_ops.c       | 19 +++++++++++++++
- .../bpf/progs/test_oom_fail_ops_dual_mode.c   | 23 ++++++++++++++++++
- .../bpf/progs/test_oom_fail_ops_sleepable.c   | 24 +++++++++++++++++++
- .../bpf/progs/test_oom_fail_syscall.c         | 15 ++++++++++++
- 5 files changed, 95 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_dummy_ops.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
+ kernel/bpf/cgroup.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
-new file mode 100644
-index 000000000000..51390d08d17d
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
-@@ -0,0 +1,14 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <test_progs.h>
-+#include "test_oom_fail_syscall.skel.h"
-+#include "test_oom_fail_dummy_ops.skel.h"
-+#include "test_oom_fail_ops_sleepable.skel.h"
-+#include "test_oom_fail_ops_dual_mode.skel.h"
-+
-+void test_oom_neg(void)
-+{
-+	RUN_TESTS(test_oom_fail_syscall);
-+	RUN_TESTS(test_oom_fail_dummy_ops);
-+	RUN_TESTS(test_oom_fail_ops_sleepable);
-+	RUN_TESTS(test_oom_fail_ops_dual_mode);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_dummy_ops.c b/tools/testing/selftests/bpf/progs/test_oom_fail_dummy_ops.c
-new file mode 100644
-index 000000000000..31db1afee905
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_oom_fail_dummy_ops.c
-@@ -0,0 +1,19 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include "bpf_misc.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+SEC("struct_ops.s/test_sleepable")
-+__failure __msg("calling kernel function bpf_oom_kill_process is not allowed")
-+int BPF_PROG(dummy_ops_call_oom_kill_process, struct bpf_dummy_ops_state *cb)
-+{
-+	return bpf_oom_kill_process(NULL, NULL, "disallowed");
-+}
-+
-+SEC(".struct_ops")
-+struct bpf_dummy_ops fail_dummy_ops = {
-+	.test_sleepable = (void *)dummy_ops_call_oom_kill_process,
-+};
-diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
-new file mode 100644
-index 000000000000..8b927595f428
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
-@@ -0,0 +1,23 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include "bpf_misc.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+SEC("struct_ops.s/handle_out_of_memory")
-+__failure __msg("calling kernel function bpf_dynptr_from_file is not allowed")
-+int BPF_PROG(ops_call_dynptr_from_file, struct oom_control *oc,
-+	     struct cgroup *cgrp)
-+{
-+	struct bpf_dynptr ptr;
-+
-+	return bpf_dynptr_from_file(NULL, 0, &ptr);
-+}
-+
-+SEC(".struct_ops.link")
-+struct bpf_oom_ops fail_oom_ops_dual_mode = {
-+	.name = "fail_ops_dual_mode",
-+	.handle_out_of_memory = (void *)ops_call_dynptr_from_file,
-+};
-diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
-new file mode 100644
-index 000000000000..e7bde123e01b
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
-@@ -0,0 +1,24 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include "bpf_misc.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+SEC("struct_ops.s/handle_out_of_memory")
-+__failure __msg("calling kernel function bpf_copy_from_user_task_str is not allowed")
-+int BPF_PROG(ops_call_copy_from_user_task_str, struct oom_control *oc,
-+	     struct cgroup *cgrp)
-+{
-+	struct task_struct *task = bpf_get_current_task_btf();
-+	char buf[16];
-+
-+	return bpf_copy_from_user_task_str(buf, sizeof(buf), NULL, task, 0);
-+}
-+
-+SEC(".struct_ops.link")
-+struct bpf_oom_ops fail_oom_ops = {
-+	.name = "fail_ops_sleepable",
-+	.handle_out_of_memory = (void *)ops_call_copy_from_user_task_str,
-+};
-diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c b/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
-new file mode 100644
-index 000000000000..e6aa7017f500
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
-@@ -0,0 +1,15 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include "bpf_misc.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+SEC("syscall")
-+__failure __msg("calling kernel function bpf_oom_kill_process is not allowed")
-+int syscall_call_oom_kill_process(void *ctx)
-+{
-+	struct task_struct *task = bpf_get_current_task_btf();
-+
-+	return bpf_oom_kill_process(NULL, task, "disallowed");
-+}
+diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
+index dba22e99197d..7e0cb8390bdb 100644
+--- a/kernel/bpf/cgroup.c
++++ b/kernel/bpf/cgroup.c
+@@ -3266,7 +3266,15 @@ int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr
+ 		return err;
+ 	}
+ 
+-	cgrp = cgroup_get_from_fd(attr->link_create.target_fd);
++	/* If no target_fd is given, use the root of the caller's cgroup namespace */
++	if (attr->link_create.target_fd) {
++		cgrp = cgroup_get_from_fd(attr->link_create.target_fd);
++	} else if (!capable(CAP_SYS_ADMIN)) {
++		err = -EPERM;
++		goto cleanup;
++	} else {
++		cgrp = cgroup_get_from_path("/");
++	}
+ 	if (IS_ERR(cgrp)) {
+ 		err = PTR_ERR(cgrp);
+ 		goto cleanup;
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
