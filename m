@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491941;
-	b=loWYGRciY5+OLvTnCBS1nagY221jIoa785hM2N2J6xPHupP1mPOEkcGASGJPJugOgHxJ
-	 Ui6AAvQiGCBSvnV6rkFZLXmL43UN3upPEVmUma0L1AGI1V4XJKatyzn0b+zvlGT8PmqOD
-	 FeXHNUb1ytq+X6fEeckTARhJwtpQURZfgtA8Wy7RVJk1S1CKA403THyL8J2IT7f5D334a
-	 r0EztfQwQSyv04TK+z05v6LokA6xMD7GRtJp1GUtra0UMn62LCASB/8CdTIRWDyx4Utr5
-	 NkJG0VTey/iD99aTqjcavkur2A+1r6rrVgeFDOqzZ3LCUDuheuMPHlh1EBwn8kXT1rQ==
+	t=1797492824;
+	b=clO9ozfH5ATUN9MS9KtvA5V3C0LrEaY3qtZST7e/qaYuWV5L45FpSuuN7yiiK19BXv5Z
+	 OS/FvoqbVJlNqr+2o9VlDgMFosWPqznwjOOeoABidGqEJtzhmQGjzaDGiJ1A88SJzOwbS
+	 2ceHreYG+hQAhFXqFrwN2xUvg9VUEYX//jWuwAejD00+K0rg8o+y8K3kH3q4sv9SOwRb9
+	 fHfhJcFgfdbLpJ+3iLcfFZboKt5LtvJWwQM1t7Aq7SDjy3VqJxVlrDs/BVZ33+TeksDd/
+	 4ShVBzFTs1BFlqsJCeF8mJJZrJkzR8JHh1YNfoEHFY2GkPnZkIZ7wBYzlXii1k07DIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491941;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ql6BsiPIpgVuETEhkMBaoY4pbqFcGilWeCixvRQyVIc=;
-	b=DZB975XmmYNHsEH+FyjwTEfqNZdlHR7dMiB0RGZYwKfsEz7/lTyGHu88meQiRdoxO6iM
-	 KfYoQ+bb4fJMi4MQmGDy34tVIsch445ULk1GVsM1sBK180hKQtyZfTtsax7uAvTusS/ee
-	 6qFlHDQ58pDRr/mwyG6vVfNMUE3DTvdNEKxrg/KckYjurYUOKBUiRnnmC5WS0WJ2Y6+Ln
-	 rCs/O1ubcnA1Lzgur3uThBUdo7XhsEyAyOccxI4olWeZDX0ZgXbGnkD3g7vEfUQrjlCxN
-	 9z1psM1wp3bKhwKogQqL1LCd1dvWBUpMxPOCnOBGJdigZy4eXQFIK9EX8lDYkRssNtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492824;
+	h=DMARC-Filter:DKIM-Signature:To:Subject:Date:Cc:From:In-Reply-To:
+	 Content-Type:X-Lms-Return-Path:User-Agent:Content-Transfer-Encoding:
+	 Message-Id:Mime-Version:X-Original-From:References;
+	bh=cC2gJAl5+Tco6rQicUXHO+WCZGdJp35ILuKmUla3EAs=;
+	b=q2qg6K24sWJRYk/Lk1uu9TlgiCWnLTZUSdtDeIlzM2Zcef7dd54ne1Xkq+y1ItHp3a4Y
+	 EyqXclUXtJmy6UZQW8xgoEJVJIiAA5f2iLWKeIa2AkXharoFjlM8SCYtwGX0b8MZtvLMl
+	 dW5LREYRt4/qpGFGO1f6la3Hm32jD2MrB1eNli1QrY7JxB7vXiG6SkoyM+ls9oQE9H32n
+	 JGA2LTuLxQDr0fk9fAnRi+iBOiUVQu74yEUrWu4TuZpE4zC/z1aoD6y9GHzpuhArRKsBN
+	 C758LKixra3inQjtL5b8iSWntQhwXr706k59/y8+MtErS+e9TK6uYELNxu42T2/+Ppg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1ooWo7U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=NvDUaTuc;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34266606A329
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 07:19:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1A3606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 07:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC1A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1ooWo7U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119BD1F00936;
-	Thu, 17 Dec 2026 07:18:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797491940;
-	bh=ql6BsiPIpgVuETEhkMBaoY4pbqFcGilWeCixvRQyVIc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B1ooWo7UZjJ9Pooyko0TvevLyvGuiupuSc57nl4Ru9QpDqYG/Wypq6h9ey/hceFNO
-	 lRFqBYOAa9NI7X6FodlgIviok0ssFVLXPyDrqMNy1zT0r0M1sU/hK5dyN7f5Sm7CS7
-	 beMnRyVfTN4YWoxyySotal3e4pgLj/Oo843KAajai+qfyAGbVkZFiqAu2asIJMq+mk
-	 eiA5/meAGgoCq82kER743jrXpceZFd/8MQbQ/hwUZuv29eSfE360hqpg3Yr45aIxtA
-	 HrIxqoN88ulb/8u+zFlrnKFqfCZhtuQqgWVwsnGZfmdYzxePFsRU31orJIlbfd7ztv
-	 P/EhSBEQA7gvw==
-Message-ID: <sashiko-outbox-274671@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next v3 2/6] memcg_ext: allow BPF to defer
- memory.high enforcement
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hui Zhu" <hui.zhu@linux.dev>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "John Fastabend" <john.fastabend@gmail.com>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Song
- Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "JP
- Kobryn" <jp.kobryn@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Shuah
- Khan" <shuah@kernel.org>, davem@davemloft.net, "Jakub Kicinski" <kuba@kernel.org>, "Jesper
- Dangaard Brouer" <hawk@kernel.org>, "Stanislav Fomichev" <sdf@fomichev.me>, "KP
- Singh" <kpsingh@kernel.org>, "Tao Chen" <chen.dylane@linux.dev>, "Mykyta
- Yatsenko" <yatsenko@meta.com>, "Leon Hwang" <leon.hwang@linux.dev>, "Anton
- Protopopov" <a.s.protopopov@gmail.com>, "Amery Hung" <ameryhung@gmail.com>, "Tobias
- Klauser" <tklauser@distanz.ch>, "Eyal Birger" <eyal.birger@gmail.com>, "Rong
- Tao" <rongtao@cestc.cn>, "Hao Luo" <haoluo@google.com>, "Peter Zijlstra" <peterz@infradead.org>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Nathan Chancellor" <nathan@kernel.org>, "Kees
- Cook" <kees@kernel.org>, "Tejun Heo" <tj@kernel.org>, "Jeff Xu" <jeffxu@chromium.org>, mkoutny@suse.com, "Jan
- Hendrik Farr" <kernel@jfarr.cc>, "Christian Brauner" <brauner@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Brian Gerst" <brgerst@gmail.com>, "Masahiro
- Yamada" <masahiroy@kernel.org>, "Willem de Bruijn" <willemb@google.com>, "Jason
- Xing" <kerneljasonxing@gmail.com>, "Paul Chaignon" <paul.chaignon@gmail.com>, "Lance
- Yang" <lance.yang@linux.dev>, "Jiayuan Chen" <jiayuan.chen@linux.dev>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Barry
- Song" <baohua@kernel.org>, "Geliang Tang" <geliang@kernel.org>, bpf@vger.kernel.org, linux-mm@kvack.org
-Cc: "Yafang Shao" <laoar.shao@gmail.com>
-In-Reply-To: <5ad999babc97492ddb2cf461f569af93ed138e7f.1797488932.git.zhuhui@kylinos.cn>
-References: <cover.1797488932.git.zhuhui@kylinos.cn>
- <5ad999babc97492ddb2cf461f569af93ed138e7f.1797488932.git.zhuhui@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=NvDUaTuc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797492813; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=cC2gJAl5+Tco6rQicUXHO+WCZGdJp35ILuKmUla3EAs=;
+ b=NvDUaTucvobqsW+1K6uA0F5ufeYMHEWOOSeGmqmaKIkueN69V56C85f8w5F4KeMhKhp+2e
+ 9mjv7fxUlrHfkBlDpdXadKHq5D5HtKq29yTdfZJpObgvcTuCMzVRUl/HnLgZAIyra2W7gA
+ GxaKEEPNYE27hff4sKyb0OWdv8RBZgLzUAZ4pvWHDyIOnqMeqPDmtUvvZbI847VLn5EUkh
+ FHy+uANA3lDSZDvAKz5P6fFrS4/ASBkKy4FVo/eBu1VBbegCQbUf5KpAJHHeAX+GCIKCNA
+ XIT5A7TDobZmVBWqC4FRYgRVpftxDz3srqp7t7loQhKNDUSyORrrIhONcPwonw==
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, <tj@kernel.org>, 
+	<hannes@cmpxchg.org>, <mkoutny@suse.com>
+Subject: Re: [RFC PATCH 0/6] cgroup/rstat: Scale concurrent cpu.stat reads with per-CPU locks
+Date: Thu, 17 Dec 2026 15:33:08 +0800
+Cc: <shakeel.butt@linux.dev>, <jp.kobryn@linux.dev>, <yosry@kernel.org>, 
+	<daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>, 
+	<memxor@gmail.com>, <cgroups@vger.kernel.org>, <bpf@vger.kernel.org>
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
+In-Reply-To: <DNMOMYGOUFS9.3I0HV4F3EFTHJ@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b23904b+1d0884+vger.kernel.org+zhouchuyi@bytedance.com>
+User-Agent: Mozilla Thunderbird
+Content-Transfer-Encoding: 7bit
+Message-Id: <e4061512-f4f1-4c7f-a249-16a17c221e80@bytedance.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -84,211 +65,147 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 07:18:57 +0000
+Mime-Version: 1.0
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+References: <cover.1797406441.git.zhouchuyi@bytedance.com> <DNMOMYGOUFS9.3I0HV4F3EFTHJ@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] mm: undefined bpf_memcg_high_policy() link error without
-  CONFIG_BPF_SYSCALL
-- [Medium] bpf: missing BTF_TYPE_SAFE_TRUSTED for struct bpf_memcg_ctx
-  blocks kfuncs
-- [Medium] mm: deferring inline high reclaim leaks debt on PF_KTHREAD
-  workers
-- [Low] bpf: unused-but-set-variable warning in !CONFIG_CGROUP_BPF
-  foreach stub
-- [Low] mm: kernel-doc prototype mismatch on high_policy in struct
-  bpf_memcg_ops
-- [Low] mm: cgroup_bpf_tryget_live() calls percpu_ref_tryget_live_rcu()
-  after exit
---
+On 2026-12-17 11:20 a.m., Alexei Starovoitov wrote:
+> On Wed, Dec 16, 2026 at 11:15 PM Chuyi Zhou <zhouchuyi@bytedance.com> wrote:
+>> Each read of a non-root cpu.stat takes and drops rstat_base_lock for
+>> every possible CPU, including CPUs on which no task in the subtree
+>> has ever run. Only after taking the lock does the reader check for
+>> pending updates to the target subtree on that CPU.
+> 
+> That's worth fixing, but the series still takes a lock for every CPU.
+> In both of your tests a cgroup runs on 4 CPUs out of 240.
+> For the other 236 the reader does:
+> 
+...
+> 
+>> With 16 readers splitting the files, throughput rose to 23.1 times
+>> that of the base kernel. With one reader it fell by 8.7%. A single
+> 
+> The first test in patch 3 is 27% slower with one reader:
+> 1.003 ms -> 1.273 ms.
+> 
+> Pls run both tests with my diff, with and without cpusets.
+> It doesn't help a cgroup that runs on all CPUs.
 
-commit c6ecce1af79ec4b8736ea90022beefc637fb07a8
-Author: Shakeel Butt <shakeel.butt@linux.dev>
+Hi Alexei,
 
-memcg_ext: allow BPF to defer memory.high enforcement
+Thanks for the diff. I tried it. You're
+right about the single-reader regression in patch 3. With your diff
+one reader takes about a third of the time to scan 48 files and gets
+nearly twice the throughput on 1024 cgroups, even without cpusets.
 
-This commit adds the high_policy operation to bpf_memcg_ops so BPF
-programs attached to a cgroup hierarchy can defer inline memory.high
-reclaim and throttling in try_charge_memcg() to the return-to-userspace
-path.
+I ran this on the same two-socket, 240-CPU box with the readers
+pinned. For the unbound runs I dropped both the cpuset and task
+affinity restrictions on the workers. A group could run anywhere,
+though it might only run on a few CPUs between reads.
 
-> diff --git a/include/linux/bpf-cgroup.h b/include/linux/bpf-cgroup.h
-> index ba0862d61d6ed..16ba47fa72300 100644
-> --- a/include/linux/bpf-cgroup.h
-> +++ b/include/linux/bpf-cgroup.h
-> @@ -505,6 +505,9 @@ static inline int cgroup_bpf_struct_ops_attach(struct=
- bpf_map *map,
->  }
-> =20
->  #define cgroup_bpf_enabled(atype) (0)
-> +/* Nothing can be attached, so the walk has nothing to walk. */
-> +#define bpf_cgroup_struct_ops_foreach(var, item, cgrp, atype)		\
-> +	for ((void)(cgrp), (item) =3D NULL, (var) =3D NULL; 0; )
+In the first test, each of 48 cgroups ran four busy tasks. With
+cpusets, each group had its own four CPUs. The readers divided up
+the 48 files and read them about every 100 ms. I took the median
+scan time over 20 rounds, then the median of three runs.
 
-[Severity: Low]
-Will this stub trigger -Wunused-but-set-variable on W=3D1 builds when
-CONFIG_CGROUP_BPF=3Dn?
+   48 cgroups, ms per scan
+   Readers                     1        2        4        8       16
+   bound    base           1.017    2.803    4.586    4.210    4.015
+   bound    diff           0.300    0.445    0.692    1.175    3.854
+   unbound  base           1.094    2.819    4.510    4.188    3.935
+   unbound  diff           0.341    0.446    0.640    1.148    3.711
 
-The macro assigns (item) =3D NULL without reading item, and
-bpf_memcg_high_policy() never references item in the loop body, which
-fails the build under CONFIG_WERROR=3Dy when CONFIG_MEMCG=3Dy,
-CONFIG_BPF_SYSCALL=3Dy, and CONFIG_CGROUP_BPF=3Dn.  Adding (void)(item) to
-the stub would silence it.
+In the second test, each of 1024 cgroups had a two-CPU quota and two
+threads, each running for about 500 us every 20 ms. The cpusets were
+four CPUs picked at random per group. Readers either divided up the
+files (split) or each scanned all 1024 in the same order (full).
 
-[ ... ]
+   1024 cgroups, total reads/s, median of three 3-second runs
+   Readers                     1        2        4        8       16
+   split  bound    base    32331    14889    10101    10570    11050
+   split  bound    diff    63102    28323    30140    26103    19094
+   split  unbound  base    31299    14228     9912    10336    10794
+   split  unbound  diff    62116    27575    28737    24587    18333
+   full   bound    base        -    15220    10274    10807    11290
+   full   bound    diff        -    28739    31823    28264    20453
+   full   unbound  base        -    14578    10163    10680    11187
+   full   unbound  diff        -    28322    30973    27061    20140
 
-> diff --git a/include/linux/bpf_memcontrol.h b/include/linux/bpf_memcontro=
-l.h
-> index 8204d894761e5..76ea5d1c3d325 100644
-> --- a/include/linux/bpf_memcontrol.h
-> +++ b/include/linux/bpf_memcontrol.h
-> @@ -5,13 +5,62 @@
+At 16 readers the saving on 48 groups drops to 4-6%. With 1024 groups
+and the files split 16 ways, your diff still beats the base by about
+70%, but those 16 readers together get only 30% of the throughput
+of one reader on the same kernel.
 
-[ ... ]
+I wonder how much of this is the N in your 5 + N. Say A and B have
+disjoint cpusets. An update to B on CPU i can still send a reader
+of A down the slow path on i. Several readers can see the backlog
+before the first one drains it, or catch the flush in progress, and
+all queue on rstat_base_lock. I didn't measure how often this happens.
 
-> +/* Read-only snapshot.  Only values the caller already has. */
-> +struct bpf_memcg_ctx {
-> +	struct mem_cgroup	*memcg;			/* charged memcg */
-> +	struct mem_cgroup	*memcg_over_limit;	/* NULL if none found */
-> +	struct task_struct	*task;			/* current */
-> +	u64			cgroup_id;
-> +	u64			over_limit_cgroup_id;	/* 0 if none */
-> +	u64			nr_pages_over_high;
-> +	u32			gfp_flags;
-> +};
+I ran the same tests with patches 1-4. No program was attached to
+bpf_rstat_flush() in any test. Patches 1-4 still take rstat_bpf_lock
+around each call.
 
-[Severity: Medium]
-Can a high_policy program actually pass ctx->memcg,
-ctx->memcg_over_limit, or ctx->task to kfuncs?
+   48 cgroups, ms per scan
+   Readers                     1        2        4        8       16
+   bound                   1.212    1.319    0.660    0.352    0.197
+   unbound                 1.283    1.316    0.667    0.354    0.196
 
-Because struct bpf_memcg_ctx is not registered with BTF_TYPE_SAFE_TRUSTED
-or BTF_TYPE_SAFE_TRUSTED_OR_NULL in kernel/bpf/verifier.c,
-check_ptr_to_btf_access() strips PTR_TRUSTED when reading these fields.
-The verifier will then reject passing them to memcg kfuncs such as
-bpf_mem_cgroup_usage() or to trusted task kfuncs.  Registering
-BTF_TYPE_SAFE_TRUSTED(struct bpf_memcg_ctx) for memcg and task, and
-BTF_TYPE_SAFE_TRUSTED_OR_NULL(struct bpf_memcg_ctx) for memcg_over_limit,
-would allow kfunc calls while enforcing NULL checks on memcg_over_limit.
+   1024 cgroups, total reads/s
+   Readers                     1        2        4        8       16
+   split  bound            29416    33711    65302   127851   256243
+   split  unbound          28759    33287    65045   128117   256831
+   full   bound                -    33952    66063   129488   258589
+   full   unbound              -    33409    66095   129434   258376
 
->  struct bpf_memcg_ops {
-> +	/**
-> +	 * high_policy - say where memory.high should be enforced
-> +	 * @ctx: snapshot of the charge
-> +	 *
-> +	 * Return: bits from enum bpf_memcg_high_request, or 0.  Other bits
-> +	 * are dropped.
-> +	 */
-> +	u32 (*high_policy)(const struct bpf_memcg_ctx *ctx);
->  };
+Patches 1-4 still lose to the base with one reader. On 48 groups
+we break even with your diff at about four readers. On 1024 groups
+with cpusets, going from one to 16 readers splitting the files
+raises throughput from 29k to 256k reads/s with per-CPU locks.
+With your diff it falls from 63k to 19k.
 
-[Severity: Low]
-Does this trigger a kernel-doc prototype mismatch warning?
+At 256k reads/s, 55% of the reads returned the same usage_usec as
+the previous read of that file. So I also had 16 readers wake up
+once a second, each reading 64 files (split) or all 1024 (full).
+I timed how long it took all readers to finish each round and took
+the median over ten rounds, then the median of three runs.
 
-Since struct bpf_memcg_ops has no /** kernel-doc header, kernel-doc parses
-this block as a standalone function comment and warns "expecting
-prototype for high_policy(). Prototype was for u32() instead".  Either
-document struct bpf_memcg_ops with a /** header and use @high_policy:, or
-change /** to a plain /* comment.
+   1024 cgroups, ms per round with 16 readers
+                           base     your diff   patches 1-4
+   split bound            91.61         56.14          4.32
+   split unbound          94.03         57.23          4.44
+   full  bound          1496.25        800.35         64.43
+   full  unbound        1520.26        808.42         64.61
 
-[ ... ]
+That's why I'd like to try combining the two. Your check saves a
+lock acquisition when there's no work on a CPU. When two readers do
+have work on different CPUs, per-CPU locks let them flush in parallel.
 
-> +u32 bpf_memcg_high_policy(struct mem_cgroup *memcg,
-> +			  struct mem_cgroup *over_limit, gfp_t gfp_mask);
+ > Pls keep cgrp->bstat.
 
-[Severity: Medium]
-Does this break linking when CONFIG_MEMCG=3Dy and CONFIG_BPF_SYSCALL=3Dn?
+OK.
 
-mm/Makefile only builds bpf_memcontrol.o under CONFIG_BPF_SYSCALL, while
-try_charge_memcg() in mm/memcontrol.c calls bpf_memcg_high_policy()
-unconditionally without a !CONFIG_BPF_SYSCALL inline stub here.  Commit
-"memcg_ext: arbitrate low protection requests like memory.low" later in
-the series adds the #if IS_ENABLED(CONFIG_BPF_SYSCALL) stub, so moving
-that guard into this patch would preserve bisectability.
+I think we can keep cgrp->bstat and still split the lock. We already
+have the per-CPU deltas. For each nonzero delta on CPU i we could
+update both totals under the rstat lock for i.
 
-> diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-> index 123c713dcc918..d5416f675858f 100644
-> --- a/include/linux/cgroup.h
-> +++ b/include/linux/cgroup.h
-> @@ -967,10 +967,17 @@ static inline void cgroup_bpf_put(struct cgroup *cg=
-rp)
->  	percpu_ref_put(&cgrp->bpf.refcnt);
->  }
-> =20
-> +/* Fails once the cgroup is gone and its bpf state has been freed. */
-> +static inline bool cgroup_bpf_tryget_live(struct cgroup *cgrp)
-> +{
-> +	return percpu_ref_tryget_live_rcu(&cgrp->bpf.refcnt);
-> +}
+     add_delta(C, i, delta)
+         C[i].subtree_bstat += delta
+         spin_lock(&C->bstat_lock)
+         C->bstat += delta
+         spin_unlock(&C->bstat_lock)
 
-[Severity: Low]
-Is it safe to call percpu_ref_tryget_live_rcu() on cgrp->bpf.refcnt after
-cgroup_bpf_release() has run percpu_ref_exit()?
+For C, we'd add the local time charged since C[i].last_bstat.
+For its parent (unless it's the root), we'd add the change in
+C[i].subtree_bstat since C[i].last_subtree_bstat. This way a flush
+of C alone still updates its parent. We only hold one cgroup lock
+at a time and can drop the cgroup-wide last_bstat.
 
-A dying mem_cgroup keeps struct cgroup alive via memcg->css after
-cgroup_bpf_release() exits cgrp->bpf.refcnt, so bpf_memcg_high_policy()
-can still reach cgroup_bpf_tryget_live():
+After the flush, cpu.stat could take the cgroup lock just to sample
+bstat and call cputime_adjust(). We could drop cpu_stat_mutex and
+stop summing the per-CPU totals on each read. Your check could then
+skip a CPU with no pending work even if tasks ran there in the past,
+since that time is already in bstat.
 
-CPU0                               CPU1
-cgroup_bpf_release()               bpf_memcg_high_policy()
-  ...                                rcu_read_lock_dont_migrate()
-  percpu_ref_exit(&bpf.refcnt)       cgroup_bpf_tryget_live(cgrp)
-    ref->percpu_count_ptr |=3D ...       percpu_ref_tryget_live_rcu()
-    ref->data =3D NULL                     ref->percpu_count_ptr <-- data r=
-ace
-
-percpu_ref_tryget_live_rcu() is only documented as valid between init and
-exit, and percpu_ref_exit() requires no active users.  Although
-__PERCPU_REF_ATOMIC_DEAD prevents dereferencing ref->data today, the
-unmarked read-modify-write in percpu_ref_exit() races with the lockless
-read in percpu_ref_tryget_live_rcu() under CONFIG_KCSAN_STRICT=3Dy.
-
-[ ... ]
-
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index ec5acc3f8303e..adff2c9719f95 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-
-[ ... ]
-
-> @@ -2916,8 +2934,17 @@ static int try_charge_memcg(struct mem_cgroup *mem=
-cg, gfp_t gfp_mask,
->  	 */
->  	if (current->memcg_nr_pages_over_high > MEMCG_CHARGE_BATCH &&
->  	    !(current->flags & PF_MEMALLOC) &&
-> -	    gfpflags_allow_blocking(gfp_mask))
-> -		__mem_cgroup_handle_over_high(gfp_mask);
-> +	    gfpflags_allow_blocking(gfp_mask)) {
-> +		/*
-> +		 * The loop above left @memcg as the first memcg it found over
-> +		 * memory.high or swap.high -- possibly the charged one itself
-> +		 * -- or NULL if it found none.  Note the debt can be left over
-> +		 * from an earlier charge, so NULL does not mean no pressure.
-> +		 * The policy wants the memcg we charged.
-> +		 */
-> +		if (!bpf_memcg_high_defer(leaf_memcg, memcg, gfp_mask))
-> +			__mem_cgroup_handle_over_high(gfp_mask);
-> +	}
->  	return ret;
->  }
-
-[Severity: Medium]
-What happens if a PF_KTHREAD worker defers inline memory.high reclaim
-here?
-
-BPF_MEMCG_HIGH_DEFER_INLINE relies on resume_user_mode_work() to pay
-current->memcg_nr_pages_over_high on return to userspace, which pure
-kernel threads never run.  When a shared kworker charges a cgroup via
-set_active_memcg() (for example kernfs_notify_workfn() ->
-inotify_handle_inode_event()), skipping inline reclaim without
-scheduling memcg->high_work leaves memory.high unenforced and leaks
-current->memcg_nr_pages_over_high onto the kworker.
-
-The next time that kworker handles work for an unrelated memcg that does
-not defer inline reclaim, __mem_cgroup_handle_over_high() will apply the
-leaked debt as reclaim and throttling against the wrong memcg.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797488932.gi=
-t.zhuhui@kylinos.cn?part=3D2
+The downside is an extra lock per nonzero delta. Siblings running
+on different CPUs can still contend on their parent's bstat_lock.
