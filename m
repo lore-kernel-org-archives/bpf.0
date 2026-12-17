@@ -1,62 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530496;
-	b=Kllevgit/SNiW0CIYQPFKgfBZ3KKjtltIIHyAX8ULf2Ib0P2ABUsyqwpQJv8flcZhz4s
-	 XU3UWf+nrDDNuW/YeiqwnmOc4NXZ0XH1x1jyqP7gO07o/Ag97XcpRkSGtNveDHBJ0RSdQ
-	 WehgyUfs2F9usLmv1OoU5g44TeFlcR7DngmEVKsvMf55b2TZjzY6KgszXyoRaDQw35Rfi
-	 tC/ToRg1/pfErW3bdFJKD7g3lMtimK95a2w0et3oodXBS+pzlCXkyKtOuwKWp/4Pr8rGU
-	 zV9WvGevWmmKt66dd1YL96Eo2+e3zL/33Ub14/HEgQgK5sMULgeV9QgxmhjBoUDuygA==
+	t=1797530593;
+	b=MJExkjjFMlBpS3kwRKrU03qcbIGZdcjYhCPRBJTXQU5xZKYwBX/WyOJjNlBPRZ09teYj
+	 p6Q3tNKcrD3UGXigPTubv5OQOiHB4MmHZTxRyFBUb5AE9rJGryFVapE2HtsfDCTgThccz
+	 hfrfeeo8GpbYo58MQrgu6dVN78KWtGiAO2/QwbqV23zWKZ7oKJ3OB8Y4KPNgQ8p3vQJEV
+	 jnNjCqPqEbrlUa2emXSSlMZqHcBggd+rEEdBoVbnaEL21qdTFMurVznQOaNDJemw30VSL
+	 1DrK50xfuG6pK2IBhP2JQS5tSvmD1UsjJu7AbAKK7ksOwpr97275dQKtZ2o+p3oFdCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530496;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:X-Clacks-Overhead:Date:Message-ID:MIME-Version:
-	 Content-Type;
-	bh=K/TgUbi+iW4kLaqffmwOz4hRfrV+sRwpiYI6kCdJL+U=;
-	b=4KkCuiBuQ9ohgx5xi8TSL4PwetxZHzWoBA9hPbix38+cMOUGkOBnzSZ0r5IOvdp/X9OQ
-	 eh8bZS+qNxJBNwg/SinGPx51E3e0HlSFeAd/hqzbMllxdnyyHY53JeKpI0uhy5e8c89Oo
-	 gswbYgBfvkIXdg/QEWR+6eqZaG7ap06bcPmEC5jGeh9SCHGFn7op6ZgDjXNaL63JMztkc
-	 yp6+uZl1l3H9wOK33CjqYSGR+7+YYxf7HBAlllVeMSKouTvI4HUvmv+Kmmiotc1mTLZ5j
-	 gS9I6XFKhGc7TpiZfQLUzuM1qAarxJ44QxIbE2+gDTCLRGZR4vW/0x0aj+urNP7I2PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530593;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=3uesvLv97QgBWPPh0urlCUWny+iLW0E5Z8yHLluOQR4=;
+	b=NGrFC5rx44Qy3PPqD6uk/uNGh/K13x8u4uA4wn4j6WFnfSZIYi/jdyhkylLYpv59QpF7
+	 3LFHnQRo5whIVifFd+zAlZhN7GlAyga9tP2zZRRfZSGcOtvfvi+JGz3NkSnkxvH7ZnlyJ
+	 fmBbbLCP6p64vjZFd2VPtF+cexd1QHnIxy+TKv4MVMg2z5bFaI4pYyjr9SIZQaRBoQ5SX
+	 r75pt76QAxKXh9uH+BZR2in2q/DuaVPF72mUt1ef47YEPYOsFmbSsJfi7rSvMZzhzqba+
+	 UHyBMhZmHVv5w5KeTTsn/VWHmrsTIbsph8N2WbGZJGQOYBwO1ELTpS9W4gBjVbz59CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgPNG+tQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhjWtoD3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12758606A31D;
-	Thu, 17 Dec 2026 18:01:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4163606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:03:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgPNG+tQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A8141F000D9;
-	Thu, 17 Dec 2026 18:01:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhjWtoD3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 889E31F000D9;
+	Thu, 17 Dec 2026 18:03:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530495;
-	bh=K/TgUbi+iW4kLaqffmwOz4hRfrV+sRwpiYI6kCdJL+U=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=DgPNG+tQRYuRV4hZmuF3URmWGdgpClXo2VdzH3amXtCnA/OEMAsrp6c5KB+oVxb/J
-	 8W0WBhJmxMnG5MNfZAxIxt+4BbrLeaeeUR+1F+vOFbygWbQgMLsQhWhKFaYG5BnF6Q
-	 FcIBK5soPcCXpngn0Ltk5aqVD13piOVYE2USIwXqMNxeBKc/jsiog8G/v/+sPlvNLt
-	 SjOeQ7a5Zh68hAH/NiW8XpjkHjasZ0Ro8VLItbGb0boS6Ef0owB3O9rWb1yE1jyzFw
-	 xAyFnuPIyLwzIpfBIwA+1O3nq3+WMnp28fggsIMuYkGahpVgnxv68+q/OVvBajWmq9
-	 1w3RqV3/BtSzA==
-Received: by alrua-x1.borgediget.toke.dk (Postfix, from userid 1000)
-	id 14F04C16925; Thu, 17 Dec 2026 19:00:50 +0100 (CET)
-From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>
-To: Nikolay Aleksandrov <razor@blackwall.org>, bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard
- Brouer <hawk@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kumar
- Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko <mykolal@meta.com>,
- Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, Nikolay
- Aleksandrov <razor@blackwall.org>
-Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
-In-Reply-To: <20261217134102.1002987-1-razor@blackwall.org>
-References: <20261217134102.1002987-1-razor@blackwall.org>
-X-Clacks-Overhead: GNU Terry Pratchett
-Date: Thu, 17 Dec 2026 19:00:50 +0100
-Message-ID: <87h5gb948d.fsf@toke.dk>
+	s=k20260515; t=1797530593;
+	bh=3uesvLv97QgBWPPh0urlCUWny+iLW0E5Z8yHLluOQR4=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=FhjWtoD3nIHqXIaV66wFMks6HTIDKqqDFT/0dtvBAYtxFGnpm+KQE1527jOUfC6U5
+	 EaVazrnogVwzhSlHh7OYBh0IK81gWEL8I+ePcZaR1/9knZTQmmKUDu0l+TXPUBjfnj
+	 DO33uWePdBA6ApbfEjKMh/pxcEHG+3PxG3pFkaFzvbM9nKnrcVtJInIYFUgXi/uluJ
+	 /mDtMHoxGh6CS0WW0yweZe906PKW9WsA/Jx7MY5UejHB0CqiF3iBKgA+Ap7anJqcVa
+	 jnWjnAEYw21wmBEusnj/HsdadhzcQGllIoxbQHrFBI+LdqceEsW6vUzejw913qaXV0
+	 zFsl35gjAC9lQ==
+Content-Type: multipart/mixed; boundary="===============5276586781766602735=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,82 +49,86 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Message-Id: <0c85d0948a8a945881b9bd59637a8c40520e5681eae5591c144d27868848e081@mail.kernel.org>
+In-Reply-To: <5a5588668a48590181da57de7a5b3221ef45b204.1797527075.git.memxor@gmail.com>
+References: <5a5588668a48590181da57de7a5b3221ef45b204.1797527075.git.memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 09/36] selftests/bpf: Check that a kfunc fault in arena cancels the program
+From: bot+bpf-ci@kernel.org
+To: memxor@gmail.com,bpf@vger.kernel.org
+Cc: ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,kkd@meta.com,kernel-team@meta.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Thu, 17 Dec 2026 18:03:11 +0000 (UTC)
 
-Nikolay Aleksandrov <razor@blackwall.org> writes:
+--===============5276586781766602735==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-> Hi,
-> This series lets several BPF programs share the XDP hook of a network
-> device.
+> selftests/bpf: Check that a kfunc fault in arena cancels the program
 
-Nice to see this - thank you for taking it up!
+TL;DR: Test issue: in arena_kfunc_trace.c, run_traced() and run_kept_address()
+sit outside the arch #if, so they may be unused on s390x and other
+architectures and break the selftests build under -Werror.
 
-I have some comments on the design, though:
+> diff --git a/tools/testing/selftests/bpf/prog_tests/arena_kfunc_trace.c b/tools/testing/selftests/bpf/prog_tests/arena_kfunc_trace.c
+> new file mode 100644
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/arena_kfunc_trace.c
 
-> 1. Links only, one attach type, the mode in link_create.
->    Links give each application ownership of its attachment and detach
->    automatically when the owner goes away, as with tcx and netkit. A
->    single BPF_XDP_INGRESS attach type is used because attach types are
->    scarce (BPF tokens track them in a 64-bit mask), and XDP already
->    names its modes with XDP_FLAGS_SKB_MODE and XDP_FLAGS_DRV_MODE.
+[ ... ]
 
-I think link-only attachment for multiprog with the automatic detach on
-close is fine, but we already have an XDP link type, so why do we need a
-new one for this? We could just introduce the before/after options for
-the existing link type, and default to attaching at the end of the chain
-if they are not specified? That also gets rid of the artificial split
-between these multi-attach progs and the "legacy" progs. See also below.
+> +static void run_traced(struct arena_kfunc_trace *skel, struct bpf_program *prog,
+> +		       struct bpf_program **tracers, int page)
+> +{
 
-> 2. bpf_mprog for ordering, revisions and queries.
->    BPF_F_BEFORE/BPF_F_AFTER placement, expected_revision and
->    BPF_PROG_QUERY behave exactly as for tcx and netkit, and libbpf and
->    bpftool reuse their mprog support. Reusing bpf_mprog keeps the XDP
->    specific part small: the wrapper, the legacy slot and XDP_NEXT
->    (items 3-5).
->
-> 3. A wrapper program installed through XDP_SETUP_PROG.
->    Drivers see one ordinary XDP program, so no driver changes are
->    needed, stacked devices such as bonds propagate it unchanged, and
->    driver reference counting stays the same. The chain state is
->    allocated together with the wrapper because a driver may hold the
->    wrapper after the device is unregistered.
+[ ... ]
 
-This bit is very neat! :)
+> +static void run_kept_address(struct arena_kfunc_trace *skel, int page)
+> +{
 
-> 4. The legacy program keeps a dedicated slot and runs last.
->    Netlink and BPF_XDP link users need no opt-in and keep their verdict
->    semantics. A device with only a legacy program does not use the
->    wrapper, so its fast path is untouched, unless its driver refused
->    to reinstall the legacy program when the last link went away.
->
-> 5. A new XDP_NEXT verdict.
->    Every existing verdict, XDP_PASS included, is terminal, so passing a
->    packet on needs its own verdict, mirroring TCX_NEXT. XDP_NEXT from
->    the last link runs the legacy program, or means XDP_PASS without one,
->    and bpf_redirect_map() accepts XDP_NEXT as its lookup failure action,
->    so an AF_XDP program can leave packets without a socket to the next
->    program.
+[ ... ]
 
-I don't like this. The established convention in libxdp is that XDP_PASS
-continues on to the next program (libxdp technically makes it
-configurable, but in practice what we've seen is the XDP_PASS==next
-program semantics). I can see the need for a program to be able to
-specify that it wants to short-circuit the multi-prog logic in some rare
-cases, but then let's make that the new code, and keep "XDP_PASS as
-chain" the default.
+> +void serial_test_arena_kfunc_trace(void)
+> +{
+> +#if defined(__x86_64__) || defined(__aarch64__)
+> +	struct arena_kfunc_trace *skel;
 
-This also helps with the incremental deployment issue: with the new
-attach and return codes, all users need to update before they can be
-part of the chain in arbitrary places.
+Can this break the test_progs build on other architectures?  run_traced()
+and run_kept_address() are non-inline static functions defined outside the
+#if, but their only callers are inside the
+#if defined(__x86_64__) || defined(__aarch64__) block.
 
-As an example, say I install a DDOS protection application from a vendor
-that uses XDP, and then I want to run my own program *after* that. With
-the "legacy program always at the end" semantics of this series that is
-not possible unless the vendor updates and explicitly supports is. But
-if the existing program just becomes part of the chain, that is no
-longer an issue, and all existing programs can seamlessly take advantage
-of the mprog support. It also makes it quite straight-forward to make
-libxdp just wrap this functionality when it is available (which was
-always my plan :)).
+On s390x, riscv64, ppc64le or loongarch both functions are unused, and
+test_progs is built with -Wall -Werror:
 
--Toke
+    COMMON_CFLAGS = -g $(OPT_FLAGS) -rdynamic -std=gnu11 \
+          -Wall -Werror -fno-omit-frame-pointer ...
+
+so this should fail with:
+
+    'run_traced' defined but not used [-Werror=unused-function]
+
+and the same for run_kept_address().  BPF CI builds selftests on s390x.
+
+Other arch-gated tests put the guard around the helpers and provide a stub
+in the #else branch, for example prog_tests/callx_rodata_lskel.c:
+
+    #if defined(__x86_64__) || defined(__aarch64__) || ...
+    static void run(int prog_fd, int expected, const char *name)
+    ...
+    #else
+    static void __test_callx_rodata_lskel(void)
+    {
+    	test__skip();
+    }
+    #endif
+
+Should the #if be moved so it also covers run_traced() and
+run_kept_address(), or should they be marked __maybe_unused?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50113659715
+--===============5276586781766602735==--
