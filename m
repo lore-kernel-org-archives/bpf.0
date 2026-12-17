@@ -1,105 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543647;
-	b=nFsMTvraXjoPoAu3VHFDUG3GZGC2LmdOIegb3xHVAe3wnC9yxtHftH68jMIZBsEDRkX1
-	 jxRLt43npQD592eIGvZyT9Cr1vvNOBkH98Nf99xqSwumC59tm+IFnhtKQqmxKNQ8RnKVL
-	 X06ph6V/HlOO3WCl0dxL5fMBHC/GLHzuumcmdt23mN1/zjQR4L1h0U7cNBur9Eiq2nKkU
-	 EQ0leqD5rYoQIBhGtLXBpskGXR0A+HVTYKIqINoAvJXdCjiukHwepQikzi4Zn5G6wvPZG
-	 q1PrUER1qc6rr+NcShKsDtlTLQ9ilvRuP2a1AD3ffKRpjJBi3pvHjkjZmJ6ZShi2nZQ==
+	t=1797545806;
+	b=2+qspGBKoUhC/t7jZXowTxdrUSfVgQM1hJD4+eVvXMKs840Phx+JsCS/ADdt+hSBbvor
+	 4/2ofVab+w1gKg6A8lpyXglZGAmTz1cx0WlfJ1ll3nOkTipc3VvULMJY0/n/ol/N7Ooof
+	 6esOPDruhMVHvQDiLVhW8NXKWnVUJjCM5xRGPKfE9wVRyc+WkdUIgjtedCRFTwb9Kg/FE
+	 prVCfmj3l81vA+E68khjuF2lU8kkrPDyJUpCLRjS2tfLcqi9H2ylbxbLjHo/t58mQEORf
+	 g6uJz3HG/uQvc0l3P2Ykdc71FlA3mFVDG127JB4MJUq7bzjZB1lPrSDh1dDs9MS7WKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543647;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=pOKbz1AgSgi5cLPuwDajlCs76uxpBtgcC7x6ga3X3mU=;
-	b=v8pFBO4jNjr1In+Th3XfMbrpPI87okQ6QcOMSdrefDd4yVF37FG1/1eMu9cgEmxJFJDv
-	 1EcN1AIzK3XZq3nJKVzdK4BcDLzdClGh+uaNu5J/tgwLGeNtVhdN3QsQZGijwMZxN5JQ9
-	 W83+K+LU7qhp2gsOBRbCHn8GlcNHXhTrDTbSx5oEuO9N7Rsqpm+Oc7dFRpwxqvp1TcxPo
-	 Gp+8mswCAod9GcwzOgsE7tr0H4uqBSmgkp7eUPu+gLV8E7HG8Xo9hzEwn1Fo8X5dMdR9N
-	 D04s3xk8alvB0h0QzWrxOOrlMoj8hZ1uyNvI4voFRBCr52sw3SBwcDPZy1dA8ZMsZhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545806;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=6527OMf6y6mYlGxuYArRj52ihoYdudqZLRoBcX8RrHg=;
+	b=C7oUT6j0V/GXzJr4E1HLh6oe2CYzGBYFqcv7nkNFWE8/6AkQ5fPFTlX2hU+Z1M5lBuTl
+	 wDzbg/5ciVxAFb1t3oDa9cx6Zo0gAI7CjhRUc4ZUIxmPqqe5Gu7iWWgzP/7SAkPuFQKts
+	 zTfWoHxoWBqyOZpsApTBssVZYJH8yXY8LLO2+dBIF8JsALwhi1szLhRzK1dphAyMMT2i7
+	 ODnfsjgF2RG1SNrRHEzS8Ge1J/7lD982+8nLg9D6EqE3PdHI9uwpQXwbidQb81mXeNgeM
+	 CV4ZC228C0gmArwjdnUrYMrgQoCUpDNGTbLCJhFCyq9UqzYZbVVH6VoVj7qTVsrpRZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g6nqdiRs;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LWs8EUFK;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iAxQRDUO;
+	arc=none smtp.remote-ip=74.125.230.203
+Received: from mail-qk2-f11.google.com (mail-qk2-f11.google.com [74.125.230.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41EEA606A323
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 21:40:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41EEA606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9A3606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 22:16:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A9A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g6nqdiRs;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LWs8EUFK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797543646;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=pOKbz1AgSgi5cLPuwDajlCs76uxpBtgcC7x6ga3X3mU=;
-	b=g6nqdiRsJHVhLL5EqT6yJn99CAeC2YPJ60z9pDWKJcnnp+C1zG7nSDiPB9z4v1PIW9SMus
-	Gs3irBxFXEboS0q9G51UvLsWd3A8wn7EwxZNPzCEkmyxE2xSb8V2PAn5K6/I2xqApgAjWL
-	vVJtkTe49ZAiQ5wfiOEx6b1HB6BGXqg=
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-86-Hvd6CsupNUm_zOTOCm8flQ-1; Thu, 17 Dec 2026 21:40:43 +0000
-X-MC-Unique: Hvd6CsupNUm_zOTOCm8flQ-1
-X-Mimecast-MFC-AGG-ID: Hvd6CsupNUm_zOTOCm8flQ_1797543643
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f2373e9b4so149354485a.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 13:40:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iAxQRDUO
+Received: by mail-qk2-f11.google.com with SMTP id af79cd13be357-93f1c16a058so90937285a.1
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 14:16:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797543643; x=1798148443; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=pOKbz1AgSgi5cLPuwDajlCs76uxpBtgcC7x6ga3X3mU=;
-        b=LWs8EUFKiREsCt3pCUaORiMM8EBilIw4k8bEt4Y4XWjpXCx/uGllglk4lebMxcg10p
-         KKahC+gFApyjdfk91Zl2ub68IAL7WV0aUS2Wg9wbjF8wod5Um70oeEX0Q/77H/3hHKHT
-         Njz7xxqryh581Aw/T7XYIT508zghuhuRcH1nDd6uU6xwGtCMk4MTA8qwasmVbjidVQu3
-         hFY4XTLygQ3gH++XCf/GLDo/T5Ys5FiToFEwiyKl/qAnBD9YrdRFCmaGwbrE4MBPswph
-         jhcujWVBlRiMGXVM28YR18/rmiT/DiY7DA+Dy5RUC9Rnt4M1OXRl72VFBQWJ4TQxJM5e
-         xyaQ==
+        d=gmail.com; s=20260707; t=1797545805; x=1798150605; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6527OMf6y6mYlGxuYArRj52ihoYdudqZLRoBcX8RrHg=;
+        b=iAxQRDUOfD6/wwRBLUupQw7nBWp/MKNDB7nnZyA9ufRCP8Wj2JbM3ix3sut//rHqYX
+         qohUITrlFXc0e+SIS/PGHADHnj2ydMrGZqZ0TXCMn8emdHxjlO5c/X1ai4PUaQkYx3cz
+         UlXyXDENpXv/ZLxFYvI2JwClu7aRFFIlDeQZpsdHqTVvoWGgz4akKvLkpIDotzohK7qI
+         Yg+98Odhso0fR9TyuCofHi05Blz4R4b2ydkfMzneozdWTQyVhaL2n+8uh4zh96kWU7+m
+         T+7VZHfbeF+3uA3U1p/ASJC/jAz8a+4MFlgcvdteAGJebwkVWZjR2dDPFHMuZIsq8q5/
+         xKVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797543643; x=1798148443;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=pOKbz1AgSgi5cLPuwDajlCs76uxpBtgcC7x6ga3X3mU=;
-        b=U2TLbeupCMatZ4XDWQLzlDm/joQJOoP5cv6fdjSFS4Nrnzzhrxuz8m6bUheUGKa1zY
-         YIiNf84Y143/9WgKhiznsdAfC3lvPeS0BK638n1YYpCC+u1SwN3Ycv1Hbaz/tq8kpJqY
-         wvpJV94AL/n0ztf+RiJP23taabXLWg1LYdkyCIw1qND32USxN8Z8lOBkLZUG6LShSFvF
-         z2QWDQKm5cduLjNtOvWjp35ykDqQbm9WWbQCASoN1nUgEp4WyJNh1slURoETqbkLWyUk
-         CcekuQrdDCqP4N0f7THHx8zJK/xaQkIHPOomcuor0lbINYsmI65QBlkByrZqZVmGKEPy
-         UTyg==
-X-Gm-Message-State: AB4q+uHpGyObE2wGeY3iDewbZWhmunD+L/eYMWAdJNA/V7ghsGuj7Jf7
-	gCduVmJJ0f4yoiRmqigqU8R6KbC+lvhWNBwcErEAu9XNIuqGMZNoT3U1ZvDHU8nZ19PjPDOlaUb
-	SFf0hU6l+sGKeUZ70XmIIEPT2/Gp0kNTvr8S5F7dLilbavo0IBBQMhg==
-X-Gm-Gg: AZFdTZf6xWKxhTGkh3+anFIoxSyb+ES4XlU215vbJRwWY2ZMHlPZP/uX04xSfk/dczd
-	WBaiqV/aoYj7xwIX3Fk4+jUBMh33Dj0c95f0p+DPW3KMjcAdc1oBpTRpeij/VIGAs9HSSbryGvY
-	wfA/FhYOe2TkBho5RCLOttOr/Z2pubZJUeY7ESVmcbhZP0szZDAlaIbMtuxhBukDX2Eh7fu/5td
-	VxCH/Tw58PWlgKdDt77+uMZabv42tdMjNgoqQr+ZeOAmDLLnfNhAiVF9QCH/CB3045IJqBlnIsk
-	ZvrVPKNdAZBJqT5LtxWl9VfF8QpSH8x0t81TcqIfPofaqvTMLIcNJROP7mZvtaNSvNW0pvOppUN
-	H6KW+jbW06NgQaFtiSzFxEC0gIt/vKijx+Rk+mWV7ORL4wkOTNoXGrVqW+QfnrV27uMfwAmOpjZ
-	/8biHDF8f9VA==
-X-Received: by 2002:a05:620a:4005:b0:949:60f3:1cdc with SMTP id af79cd13be357-94f0ea77f31mr623484185a.10.1797543643119;
-        Thu, 17 Dec 2026 13:40:43 -0800 (PST)
-X-Received: by 2002:a05:620a:4005:b0:949:60f3:1cdc with SMTP id af79cd13be357-94f0ea77f31mr623477285a.10.1797543642506;
-        Thu, 17 Dec 2026 13:40:42 -0800 (PST)
-Received: from jkangas-thinkpadp1gen3.rmtuswa.csb ([24.20.139.33])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3df62fdbsm509522685a.8.2026.12.17.13.40.40
+        d=1e100.net; s=20260707; t=1797545805; x=1798150605;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6527OMf6y6mYlGxuYArRj52ihoYdudqZLRoBcX8RrHg=;
+        b=fZ0S6bwc317dOT66C3ZcFYzjlFsk0ExJrwlWPZz/fCnCpMVfWs/sNp1AFZLZeA9fl1
+         vgYjhk7rkN1U6nIYfjCZl/Dqsek8X+v4LQ/aLkuw3pO/d67tBBv0vHfZKhM2/bFQ3ivt
+         R+Q4saSsN0WETBLfUIXW5CIADGvNktyEg8hdc/139qA7+XJ98cXh38qFy53c+ClYpTwX
+         576VR67RVpSCcOhiTJA0FMs1TOAxRCwAHdw8fU9Zmw8SZLQXMIlHotNGg2afIk0fyBjS
+         qUOmyFF0jgBCHH6lmrOeArb+W6Ry6EZ+39d01MfHN8plfmPpWpaDk1bl41K+HZPExHNX
+         qdqg==
+X-Gm-Message-State: AB4q+uHRjuIaZp33/0EqYVipvt3raqCgTu68VTLn6xzR2SarH8qnetNH
+	d8DscZjFKJKb4oyEGNRJekEZCEx3EA+k90OP1JY2zq+yLc9kihUmd9ZP3hPlLETNYrM=
+X-Gm-Gg: AZFdTZfOr9Yg9bShPh5pJxtwflXmWphfdMnP+2/8eMrCUHFXFn5B1eSa/SCfl9E+eFJ
+	A08/4BUnvfSerp3zJz4Tcg1XEqANtI/Rn4O40zibAuLVFoAXEElUirSqUgfdY1R+XiFLaqIoG8V
+	XqG6vrJ1MixBCAKmIMMp8UhvM4jvDM60GaZj8BmD12xAuMbpKChJA96lQT+FCy/A8gabIuypFRm
+	5UFxn+Vy/yGpUpaxK3d610l9CK/6TCSL0Cn8Le8sR16qmlKQUJRrdUOR/9FAAcrYYbts9B3aJzY
+	WkI7ihwKbTBNtF4mzXtVY64ThxKbBGQzpax4dXVUhFUYC4p5rLoVydBcbB8hnCKoH9gmDqyWf2X
+	QEMnupdRndjdUHOukDvEkXcylkOvLEE9HH91yqeHDmW6z/z7xiZAyPUt4FvFNx+cfFh/5bhfp1g
+	a4kwOIHK5ggiZ+ocnA5vQh+KCsxvJ4QIF4CGifARuwhMcjin1Jf6CRVArQHrzK5ct9/oUChseH8
+	gYwmqtMmWfj1XPvZCCZHm7HBhVLp0201a+D70b9gPSXOxFIXBEJAHgUabtVvwnTyT+ka2MgjjkA
+	DMOHzZ5/7B3IMrIAiZprHhiU0m7nz2qa479OKumeGMgPe/EMFzIZRCcAPq6loiOzwZqPseVYv1X
+	oQx7ieSoEkvJfMRfBkMNtD/g/jJAkpPVZj3gYXtAUAJKrr5vOEUOt6abUSn1IY13qXwX66pNyeI
+	kEhOE=
+X-Received: by 2002:a05:620a:561b:b0:94a:ce14:df79 with SMTP id af79cd13be357-94f0f328183mr520017085a.5.1797545805037;
+        Thu, 17 Dec 2026 14:16:45 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:59::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ab75e19sm508471685a.4.2026.12.17.14.16.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 13:40:42 -0800 (PST)
-From: Jared Kangas <jkangas@redhat.com>
-Date: Thu, 17 Dec 2026 13:35:59 -0800
-Subject: [PATCH bpf-next] bpf: fix incorrect type_id example in comment
+        Thu, 17 Dec 2026 14:16:44 -0800 (PST)
+From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	kkd@meta.com,
+	kernel-team@meta.com
+Subject: [PATCH bpf-next v1] bpf: Read the clock for run time stats in program order
+Date: Thu, 17 Dec 2026 23:16:43 +0100
+Message-ID: <3471abfd684c4f8ac8f67c7126f11375cd77b5be.1797545797.git.memxor@gmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -109,76 +101,164 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-upstream-btf-typeid-comment-v1-1-7ee7186e36a0@redhat.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrDIBAF0KvIX2egGhLBq5QujBnbWWhEbUkJu
- Xsg7wDvQOMq3ODUgco/abJlOKUHhfDx+c0kK5yCeZhZG23pW1qv7BMtPVL/F5aVwpYS506z12M
- MlqfRThgUSuUo+70/sZRImfeO13leEVOUBXcAAAA=
-X-Change-ID: 20261217-upstream-btf-typeid-comment-6a13fc7e5375
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>
-Cc: bpf@vger.kernel.org, Jared Kangas <jkangas@redhat.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1491; i=jkangas@redhat.com;
- s=20261116; h=from:subject:message-id;
- bh=hmZ+LkYrbpOvNU5fPZ2Ql0SC/IUeDEMBOBmCIgQcIuA=;
- b=owGbwMvMwCVWuOLFbN+O31GMp9WSGLJVwm78X1n9jW1KQr/z/+c/PYVvaGbtv8xmZXCKtVuVd
- ZtEMo9mRykLgxgXg6yYIstX2eBlvb7VIn1h+0Jh5rAygQxh4OIUgImcLmNkeJ2YtJFrkseiPVvn
- sX6dsPrYVeOPO3MSJrSKTzxRkd/RLs7wP5p/l4hy1RTJ7XuaI3/M2cvQ+pzVRaohVqfqREFU98c
- EPgA=
-X-Developer-Key: i=jkangas@redhat.com; a=openpgp;
- fpr=F51D53A68D4D7B148E56BE5571A8E89B4D88FB5A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6972; h=from:subject:message-id; bh=mKq4D652D4k9BwDAknOD9slYbWzAWKU4yzpaCkMFXgE=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVsl3vX83T3fnE1MdB8eKGn1NcsNvvuAbfv6/oIPLoIGLcGb Bf50lLIwiHExyIopspT838dkfKLyd6DtMm6YOaxMIEMYuDgFYCL7DRn+F9XP/3d5/tHGVZs/PG5mu3 3PPjD/xV6Nz/xTPC0LX/GblTH895K47v79m8o/zspJobZztuUUlx0/Yt3QUHFgYjCLdt5uZgA=
+X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
+Content-Transfer-Encoding: 8bit
 
-The top-level comment in btf.c claims that 'const void *' is represented
-with
+When run time stats are enabled, the kernel calls sched_clock() before and
+after each run of a program and adds the difference to run_time_ns. On x86,
+sched_clock() reads the TSC with RDTSC.
 
-        [1] CONST (anon) type_id=2
-        [2] PTR (anon) type_id=0
+RDTSC is not a serializing instruction and does not depend on the result of
+any earlier instruction, so an out-of-order CPU executes it without waiting
+for the instructions before it to complete. The comment in rdtsc_ordered()
+says so too: "an RDTSC instruction can be speculatively executed before
+prior loads". When a load in the program misses the cache, the second RDTSC
+can execute while the load is still waiting for memory. For example, with a
+load that takes 100 ns:
 
-However, 'const' here modifies the void pointer, making it 'void
-*const'. To correct the comment, swap CONST and PTR in the example, and
-update the surrounding comments accordingly.
+    program order               executed at
+    rdtsc                         0 ns
+    mov 0x10(%rdi), %rax          1 ns, completes at 101 ns
+    rdtsc                         2 ns
 
-Signed-off-by: Jared Kangas <jkangas@redhat.com>
+The stats record 2 ns for this run. The CPU still waits 100 ns for the load,
+but that time comes after the second timestamp and is not charged to the
+program. The same happens to every load that is still pending when the
+second RDTSC executes, which can be any load within the CPU's reorder
+buffer, a few hundred instructions back.
+
+To measure the loss, a program follows a chain of 8 pointers through a
+128 MB array. Each load needs the result of the previous one, and most of
+them miss the cache. Timing 100000 runs from outside and subtracting the
+same for an empty program gives about 1.2 us per run. The stats report 70 ns
+per run when the program is a socket filter and runs through bpf_prog_run(),
+and 51 ns when it is an fentry program and runs through a trampoline. This
+is in a KVM guest on a Zen 5 host, with the native sched_clock() in the
+guest.
+
+sched_clock() has no variant that reads the clock in order, so add
+bpf_stats_clock(), which executes barrier_nospec() before sched_clock(), and
+use it for all clock reads of the stats. On x86 barrier_nospec() is LFENCE,
+which rdtsc_ordered() also uses to order RDTSC on CPUs without RDTSCP.
+LFENCE waits until all earlier instructions have completed, and no later
+instruction starts executing before LFENCE has completed. The stats above
+become 1242 ns and 1271 ns.
+
+The read before the program needs the barrier as well. Otherwise that RDTSC
+can execute while loads of the caller are still pending, the read after the
+program waits for them, and the program is charged for the cache misses of
+its caller. With the barrier only on the second read, an empty program that
+runs right after 4 such misses is reported as 569 ns, and as 26 ns with the
+barrier on both.
+
+arm64 should not have the problem. Its sched_clock() reads the counter after
+an ISB, or through the self-synchronized CNTVCTSS_EL0 or CNTPCTSS_EL0, and
+barrier_nospec() is empty there, so nothing changes. x86 guests that use
+kvmclock for sched_clock() were not affected either, since kvmclock reads
+the TSC with rdtsc_ordered(). Other architectures were not looked at:
+barrier_nospec() is empty on them, except on powerpc, where the clock reads
+now get its barrier when the Spectre v1 mitigation is enabled.
+
+The barrier only runs while the stats are enabled. With an empty program, it
+adds about 30 ns to a send() that runs a socket filter and about 50 ns to a
+helper call that runs an fentry program, because the CPU can no longer
+overlap the program with the code around it.
+
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- kernel/bpf/btf.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ include/linux/filter.h  | 19 ++++++++++++++++---
+ kernel/bpf/trampoline.c |  6 +++---
+ 2 files changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index e52015047e1c4..05410ea024008 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -81,12 +81,12 @@
-  * but it can also refer to a later btf_type object.
-  *
-  * For example, to describe "const void *".  A btf_type
-- * object describing "const" may refer to another btf_type
-- * object describing "void *".  This type-reference is done
-- * by specifying type_id:
-+ * object describing a pointer may refer to another btf_type
-+ * object describing "const void".  This type-reference is
-+ * done by specifying type_id:
-  *
-- * [1] CONST (anon) type_id=2
-- * [2] PTR (anon) type_id=0
-+ * [1] PTR (anon) type_id=2
-+ * [2] CONST (anon) type_id=0
-  *
-  * The above is the btf_verifier debug log:
-  *   - Each line started with "[?]" is a btf_type object
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index 24400661e1e6..2a3af2e7e2ec 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -24,6 +24,7 @@
+ #include <linux/static_call.h>
+ #include <linux/u64_stats_sync.h>
+ #include <linux/math64.h>
++#include <linux/nospec.h>
+ 
+ #include <net/sch_generic.h>
+ 
+@@ -918,6 +919,18 @@ struct sk_filter {
+ 
+ DECLARE_STATIC_KEY_FALSE(bpf_stats_enabled_key);
+ 
++/*
++ * The CPU can execute the clock read of sched_clock() (RDTSC on x86) before the
++ * instructions in front of it have completed, so a read at the end of a program
++ * would not wait for its cache misses. The barrier makes it wait. It is empty on
++ * arm64, which synchronizes the read of its counter itself.
++ */
++static __always_inline u64 bpf_stats_clock(void)
++{
++	barrier_nospec();
++	return sched_clock();
++}
++
+ void bpf_struct_ops_update_stats(const void *func, u64 start);
+ u64 bpf_struct_ops_enter_sleepable(struct bpf_run_ctx *run_ctx);
+ void bpf_struct_ops_exit_sleepable(const void *func, u64 start, struct bpf_run_ctx *run_ctx);
+@@ -938,7 +951,7 @@ static __always_inline u64 bpf_struct_ops_enter(struct bpf_run_ctx *run_ctx)
+ 	RCU_LOCKDEP_WARN(!bpf_rcu_lock_held(), "BPF program is called without RCU protection");
+ 	cant_migrate();
+ 	bpf_set_run_ctx(run_ctx);
+-	return static_branch_unlikely(&bpf_stats_enabled_key) ? sched_clock() : 0;
++	return static_branch_unlikely(&bpf_stats_enabled_key) ? bpf_stats_clock() : 0;
+ }
+ 
+ static __always_inline void bpf_struct_ops_exit(const void *func, u64 start,
+@@ -968,12 +981,12 @@ static __always_inline u32 __bpf_prog_run(const struct bpf_prog *prog,
+ 	cant_migrate();
+ 	if (static_branch_unlikely(&bpf_stats_enabled_key)) {
+ 		struct bpf_prog_stats *stats;
+-		u64 duration, start = sched_clock();
++		u64 duration, start = bpf_stats_clock();
+ 		unsigned long flags;
+ 
+ 		ret = dfunc(ctx, prog->insnsi, prog->bpf_func);
+ 
+-		duration = sched_clock() - start;
++		duration = bpf_stats_clock() - start;
+ 		if (likely(prog->stats)) {
+ 			stats = this_cpu_ptr(prog->stats);
+ 			flags = u64_stats_update_begin_irqsave(&stats->syncp);
+diff --git a/kernel/bpf/trampoline.c b/kernel/bpf/trampoline.c
+index ad78686ba721..973cf1905e32 100644
+--- a/kernel/bpf/trampoline.c
++++ b/kernel/bpf/trampoline.c
+@@ -1316,7 +1316,7 @@ static __always_inline u64 notrace bpf_prog_start_time(void)
+ 	u64 start = NO_START_TIME;
+ 
+ 	if (static_branch_unlikely(&bpf_stats_enabled_key)) {
+-		start = sched_clock();
++		start = bpf_stats_clock();
+ 		if (unlikely(!start))
+ 			start = NO_START_TIME;
+ 	}
+@@ -1375,7 +1375,7 @@ static __always_inline void notrace update_prog_stats(struct bpf_prog *prog,
+ 						      u64 start)
+ {
+ 	if (static_branch_unlikely(&bpf_stats_enabled_key))
+-		__update_prog_stats(prog, start, sched_clock());
++		__update_prog_stats(prog, start, bpf_stats_clock());
+ }
+ 
+ static void notrace __bpf_prog_exit_recur(struct bpf_prog *prog, u64 start,
+@@ -1481,7 +1481,7 @@ static void notrace __bpf_prog_exit(struct bpf_prog *prog, u64 start,
+ 
+ void bpf_struct_ops_update_stats(const void *func, u64 start)
+ {
+-	u64 end = sched_clock();
++	u64 end = bpf_stats_clock();
+ 	struct bpf_prog *prog;
+ 
+ 	guard(rcu)();
 
----
-base-commit: 76baf919246880becc4ab46566c88f68003de31a
-change-id: 20261217-upstream-btf-typeid-comment-6a13fc7e5375
-
-Best regards,
+base-commit: d4c2f1852c7e4fac2c291eb804715c485a54ac01
 -- 
-Jared Kangas <jkangas@redhat.com>
+2.53.1-Meta
 
