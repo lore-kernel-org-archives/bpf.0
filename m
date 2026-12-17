@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551452;
-	b=f9b0hIBx9QDSTLYcy8pLs5SYswS+xfbpXpeJGwyMGMI+hALjCekbfqaRKrz7/n9fD9gf
-	 N0ot+R8opxvC+i1krwL9dJc3RSZH1KPeVCeoWx2KtMn0i40MYot64eNNmP8CttqXcCCYl
-	 pCEyLxgRNKGXUhPTWr8UzVOHsmqTmXNAxLEPyH05bM+DKeCI23P/6YqDmxhQ+GHriSySj
-	 dJwqijcfC9A7e8YIO4tDN6QNsuAWvmaRZlNFh96p1IwW50LuF2hahROn2zeP2hmw5OOO8
-	 xNcldS/rcgolEp/1x3/LtmGEXqsjyUZNG/7rgk48phKN/GjTh6xxcR1U9flzjpxKV7Q==
+	t=1797551475;
+	b=BAss7xrMZ8Atdu2H1FG6DhipLmmBSHgtVaQTRlJTGJxAUi+7FrjZNsqXJy/FEOboqYqX
+	 XUjyinwOevEp0BJJTzBZa846MrBUeRxxKGcKJ8NVy3kMUep+QEvsDuY8I11deV3yJhtmE
+	 c43mXd2kntTEe1C2B5VhfirrMxqM/23teXC71y5dFla2RfVAd9Im1rjw2L8N2hqIp5Xow
+	 petlMZLudUIm7Z4VayNK0XkP17tlPVP3DZX32TnPGHfog3r47iafQm5m1pW8MsgZn9TzY
+	 tMhBYHhtDCuzv/JY6OVIBgF7p8rOke+3FpgY6JAQyOnU5vn55vkV4bCegLTpAzkzTQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551475;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JIq29xf+UxBlaVSUl/zoZFdiKCDk6iYwvODQUTqb25M=;
-	b=zeodY7XzKClLo1hHu5D01DpI0ILFw9Yff5zPnN+hioOD4ADg2HO+E9EHElreoZcbrQQf
-	 TMnKsH89+2nNeS9T3oSTbMmC/zl9tTh5UrIRxC8Mzl2S1WJbmfWvP/shcSCfAVnsP8Z2P
-	 jXJ94QCJHrWh/hGLSDE5LcPdRGOOrHUkhQesazlvcS+z/KmOnd5nLcb1SMHRJOwCWKWUR
-	 jhp22Tqck1f8xDZCchSoBjLzSeCUyv+PIEJZNUXPXnqiM7J3BwvB8vwezOqJkUOMb+BKh
-	 Gp3d+6kFRTBub6kJwuUMv8vMiOiqI5NwkYcujQnhbyD6vjADgpkj1ItMvtVsntdpzUQ==
+	bh=UqZeuQvZiJP+/Zutlqu4651Q5W9oRTKgqETPgb7KCLY=;
+	b=nCsPDsaYxcNQzf+PuabBZhdyCwbMkeLIQtqfF0VTBS/3OcfKvVUWEBdaBOJjb/ViE3cY
+	 budHlBu7BYdEYkr8MEzL7oPOdii3j7YKkXTJ7PZ7sWh7hAZyUxa96I/fRXEGgu4IUM8wk
+	 7YtcA10+mzT92VQW8RG1S4Rh1XP/rjumylDrE1R8T7Yt8O+QQSpjLsuQhXGDoNf95ghiS
+	 QnppO5RQrVXvNHdj4WdskEnMZnRjreyljogZlZckxpWfsbmYdF/TdNoJC78UvZghk3LRe
+	 A5UMBfpbAxobhsbaoF9T7AVuhZ5VBxM2+PaJ/pavM6xW5cCAltburGZv9ajhhnbJa+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8Qcl+eN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRPd9tnL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21CD0606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:50:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B83C606A32D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:51:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8Qcl+eN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CDE01F000D9;
-	Thu, 17 Dec 2026 23:50:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRPd9tnL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF7F31F00AE7;
+	Thu, 17 Dec 2026 23:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551451;
-	bh=JIq29xf+UxBlaVSUl/zoZFdiKCDk6iYwvODQUTqb25M=;
+	s=k20260515; t=1797551474;
+	bh=UqZeuQvZiJP+/Zutlqu4651Q5W9oRTKgqETPgb7KCLY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A8Qcl+eNqy1IPjOxzfxpQFqqZuysS4HfK2DAzh4eF8wwzjDrMK/4WnnJ3MhUcucU0
-	 8pqn3KEG8/xEZ+j0YB4m2k4uqhm4JTmB6dAO+wuo2FaM75pFYVkLbVyuBglJRoFLd2
-	 HwE05NuDM7roeH9WkmDHVDspu5rW9hxO7juISfV4HlDTUOEKT+SmOv8mGifTdS0gjt
-	 GAYkJFb/cXnWiHlZ5gYxlBNtxFK6yHCrEHfNutMNtRcdXk9Pdo/xIRngnyP1JxVaro
-	 hCmWm70kghnNa0oHrsqOaKBVlhGFVWBdVIuEpawxw5q76riybJg5c8vimYxvHUArqY
-	 xx3wBxueXJS5A==
-Message-ID: <sashiko-outbox-276420@kernel.org>
+	b=oRPd9tnLySRFLcpI5kwGaui55OnsAZYpx0cBup1Oz35mpxDG5ePmv0chU5I4wT6hF
+	 d+x74PgBVItu3bBAZbtwVL/4VeyJbVvLhesNrfNLyq/sU0NDYFIJ7Hr35qjEMmRv+2
+	 bx9OYh5xy2okHttSyrbGHDc+UF4SEnkhWDxEYPHFb//Q64E9n9iDh7nbpyBJiPC5ss
+	 VkIjylfqLQbkpUbVJQtWn3gKLFFncK1mFHqQBI0t+AjLWFF//LKW+SngPr9X728smE
+	 CcHXt2rGA/qzqX01mNRfmUlphD4tfh/GLfdjR5vX/OZxf15ibFuJsnXCym/B7eZKWM
+	 eZQo0XGpN4Tnw==
+Message-ID: <sashiko-outbox-276421@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 20/36] bpf, preload, oomd: add
- proactive_min_priority to reactive policy
+Subject: Re: [PATCH bpf-next v6 12/36] bpf, preload, oomd: add pgscan delta
+ ranking to reactive policy
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -62,9 +62,9 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <54901b519da26f9328ab786035ba1864825d3869.1797549893.git.bgardon@google.com>
+In-Reply-To: <0bc69f7dd2af29fdb04ad980506362449b2f5f25.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <54901b519da26f9328ab786035ba1864825d3869.1797549893.git.bgardon@google.com>
+ <0bc69f7dd2af29fdb04ad980506362449b2f5f25.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -76,193 +76,254 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:50:49 +0000
+Date: Thu, 17 Dec 2026 23:51:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] bpf: depth >=3D 31 cgroups bypass oomd_select_victim_memcg() and
-  proactive OOM
-- [Medium] bpf: oomd_reactive_oom() returns 1 on proactive no-kill,
-  violating contract
-- [Medium] bpf: TOCTOU race on base_populated check in
-  oomd_reactive_oom()
-- [Medium] bpf: quadratic sibling rescans and DFS exhaustion under
-  oom_lock
+- [Medium] bpf: race between stop(), start(), and in-flight
+  pgscan_wq_cb()
+- [Medium] bpf: unbounded 1Hz RCU CSS walk and storage alloc in
+  oomd_pgscan_sample_tree()
+- [Medium] bpf: non-deferrable 1Hz timer and root rstat flush in
+  pgscan_wq_cb()
 --
 
-commit ccdcdadc0557cb12e074cdf030f3a9ed76b22ce1
+commit 0cb11ac8c0d48019345bb47fb39029b21fbe0939
 Author: Ben Gardon <bgardon@google.com>
 
-bpf, preload, oomd: add proactive_min_priority to reactive policy
+bpf, preload, oomd: add pgscan delta ranking to reactive policy
 
-This commit adds a configurable proactive_min_priority map applied when
-oc->bpf_declared is set, tracks skipped_min_priority in selection stats
-and decisions, and returns 1 on populated proactive OOMs that select no
-victim so out_of_memory() does not fall through to select_bad_process().
+This patch adds periodic 1-second pgscan delta tracking via a bpf_timer and
+sleepable bpf_wq in oomd_pgscan.bpf.h and oomd_reactive.bpf.c, and ranks
+cgroup candidates by recent pgscan delta ahead of memory.current.
 
-> diff --git a/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h b/kernel=
-/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
-> index 0fa14611a1e49..bca365c606c28 100644
-> --- a/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
-> +++ b/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
+> diff --git a/kernel/bpf/preload/oomd/oomd_pgscan.bpf.h b/kernel/bpf/prelo=
+ad/oomd/oomd_pgscan.bpf.h
+> new file mode 100644
+> index 0000000000000..172c7f5cbf9be
+> --- /dev/null
+> +++ b/kernel/bpf/preload/oomd/oomd_pgscan.bpf.h
 
 [ ... ]
 
-> @@ -438,26 +439,30 @@ oomd_select_victim_memcg(struct mem_cgroup *base_me=
-mcg,
->  		}
-> =20
->  		/* Terminal candidate (oom.group or leaf within depth cap): select if =
-eligible. */
-> -		if ((is_oom_group ||
-> -		     (!is_depth_cap && !best.has_child &&
-> -		      !(depth =3D=3D 0 && opts->skip_base))) &&
-> -		    cur_prio >=3D opts->min_priority) {
-> -			bool has_elig;
-> -
-> -			bpf_rcu_read_lock();
-> -			has_elig =3D oomd_mem_cgroup_has_eligible_task(cur);
-> -			bpf_rcu_read_unlock();
-> -
-> -			if (has_elig) {
-> +		if (is_oom_group ||
-> +		    (!is_depth_cap && !best.has_child &&
-> +		     !(depth =3D=3D 0 && opts->skip_base))) {
+> +static __always_inline void oomd_pgscan_sample(void *state_map,
+> +					       struct cgroup *cgrp,
+> +					       __u64 pgscan, __u64 now_ns,
+> +					       __u64 max_age_ns)
+> +{
+> +	struct oomd_pgscan_entry *cur;
+> +
+> +	if (!cgrp)
+> +		return;
+> +	cur =3D bpf_cgrp_storage_get(state_map, cgrp, NULL,
+> +				   BPF_LOCAL_STORAGE_GET_F_CREATE);
+> +	if (!cur)
+> +		return;
+> +
+> +	bpf_spin_lock(&cur->lock);
 
-[Severity: High]
-Can an unprivileged user in a delegated cgroup v2 subtree bypass proactive
-OOM enforcement by nesting child cgroups 31 levels deep?
+[ ... ]
 
-At depth 31 (OOMD_MAX_DFS_DEPTH - 1) with memory.oom.group unset,
-is_depth_cap is true and is_oom_group is false, so oomd_select_victim_memcg=
-()
-skips both child traversal and terminal candidate selection.  Because cgroup
-v2 leaves max_depth at INT_MAX by default, workloads placed at depth >=3D 31
-become invisible to selection.
-
-With oomd_reactive_oom() now forcing ret =3D 1 on any populated proactive O=
-OM
-that kills nothing, out_of_memory() no longer falls back to
-select_bad_process().  That lets deeply nested unprivileged workloads evade
-proactive OOM completely and redirects kills onto sibling cgroups at
-shallower depth.  Treating a depth-capped cgroup as a selectable terminal
-unit (or not suppressing fallback on depth truncation) would close this
-bypass.
-
-> +			if (cur_prio < opts->min_priority) {
->  				if (stats)
-> -					stats->scanned_candidates++;
-> -				if (out_cgid)
-> -					*out_cgid =3D cur_cgid;
-> -				chosen =3D cur;
-> -				break;
-> +					stats->skipped_min_priority++;
-> +			} else {
+> +static __always_inline void
+> +oomd_pgscan_sample_tree(void *state_map, struct mem_cgroup *base_memcg,
+> +			__u64 max_age_ns)
+> +{
+> +	struct cgroup_subsys_state *pos;
+> +	__u64 now_ns;
+> +
+> +	bpf_mem_cgroup_flush_stats(base_memcg);
+> +	now_ns =3D bpf_ktime_get_ns();
+> +
+> +	bpf_rcu_read_lock();
+> +	bpf_for_each(css, pos, &base_memcg->css, BPF_CGROUP_ITER_DESCENDANTS_PR=
+E) {
+> +		struct mem_cgroup *memcg;
+> +		struct cgroup *cgrp;
+> +
+> +		if (!(BPF_CORE_READ(pos, flags) & CSS_ONLINE))
+> +			continue;
+> +		if (!(BPF_CORE_READ(pos, nr_populated_csets) +
+> +		      BPF_CORE_READ(pos, nr_populated_children)))
+> +			continue;
+> +		cgrp =3D pos->cgroup;
+> +		if (!cgrp)
+> +			continue;
+> +		memcg =3D bpf_get_mem_cgroup(pos);
+> +		if (!memcg)
+> +			continue;
+> +		oomd_pgscan_sample(state_map, cgrp, oomd_memcg_pgscan(memcg),
+> +				   now_ns, max_age_ns);
+> +		bpf_put_mem_cgroup(memcg);
+> +	}
+> +	bpf_rcu_read_unlock();
+> +}
 
 [Severity: Medium]
-Can many leaf or memory.oom.group siblings below opts->min_priority cause
-quadratic rescans under oom_lock and exhaust OOMD_MAX_DFS_STEPS?
+Can oomd_pgscan_sample_tree() cause scheduling latency spikes and unnecessa=
+ry
+slab growth on hosts with large cgroup hierarchies?
 
-oomd_select_best_child() only filters OOMD_PRIORITY_OMIT, so terminal
-children with cprio < opts->min_priority are still evaluated (xattr lookups,
-usage, page state, and pgscan spinlock), selected, and descended into before
-being rejected here.  Backtracking then rescans all siblings on the parent,
-producing O(min(N, 255) * N) sibling evaluations while bpf_out_of_memory()
-holds the global oom_lock.
+bpf_wq_work() runs pgscan_wq_cb() under migrate_disable() and
+rcu_read_lock_trace(), and oomd_pgscan_sample_tree() holds bpf_rcu_read_loc=
+k()
+across an unbroken BPF_CGROUP_ITER_DESCENDANTS_PRE walk of the entire root
+memcg tree every second.  Offline dying memcgs stay linked on parent->child=
+ren
+until css_release_work_fn() drops their last reference, so the loop travers=
+es
+every online and dying memcg without yielding, disabling preemption on
+!CONFIG_PREEMPT_RCU kernels and delaying RCU grace periods.
 
-With 256 or more such siblings, the 512-step OOMD_MAX_DFS_STEPS budget is
-exhausted before reaching eligible descendants in lower-usage sibling
-subtrees.  configured_proactive_min_priority() also leaves values above
-OOMD_PRIORITY_MAX (1000) unclamped, so an impossible threshold still runs a
-full rstat flush and DFS walk.  Pruning terminal children below
-opts->min_priority in oomd_select_best_child() and short-circuiting when
-min_priority > OOMD_PRIORITY_MAX would avoid both.
+For every online populated cgroup=E2=80=94even idle ones with pgscan =3D=3D=
+ 0 or when root
+pgscan has not changed=E2=80=94oomd_pgscan_sample() permanently allocates
+BPF_MAP_TYPE_CGRP_STORAGE via BPF_LOCAL_STORAGE_GET_F_CREATE and acquires t=
+he
+IRQ-disabling bpf_spin_lock().  Skipping the walk when root pgscan is uncha=
+nged
+and avoiding storage allocation for zero-pgscan cgroups would prevent both =
+the
+extra walks and the slab bloat.
 
 > diff --git a/kernel/bpf/preload/oomd/oomd_reactive.bpf.c b/kernel/bpf/pre=
 load/oomd/oomd_reactive.bpf.c
-> index 8d95a05284bab..281f16d8ae011 100644
+> index 80f14f0d41ce5..1e218eb2b339d 100644
 > --- a/kernel/bpf/preload/oomd/oomd_reactive.bpf.c
 > +++ b/kernel/bpf/preload/oomd/oomd_reactive.bpf.c
 
 [ ... ]
 
-> @@ -169,19 +196,25 @@ int BPF_PROG(oomd_reactive_oom, struct oom_control =
-*oc,
-> =20
->  	/* Back off without overwriting decision while a prior target exits */
->  	bpf_rcu_read_lock();
-> -	if (oomd_mem_cgroup_has_oom_target(base_memcg)) {
-> +	base_cgrp =3D BPF_CORE_READ(base_memcg, css.cgroup);
-> +	base_populated =3D base_cgrp && oomd_cgroup_populated(base_cgrp);
-> +	if (base_populated && oomd_mem_cgroup_has_oom_target(base_memcg)) {
->  		bpf_rcu_read_unlock();
->  		ret =3D 1;
->  		goto out_put_base;
->  	}
->  	bpf_rcu_read_unlock();
-> =20
-> +	if (!base_populated)
-> +		goto out_record;
+> +static int pgscan_wq_cb(void *map, int *key, void *value)
+> +{
+> +	struct pgscan_timer_elem *elem =3D value;
+> +	struct mem_cgroup *root_memcg;
+> +
+> +	if (!sampler_running)
+> +		return 0;
+> +
+> +	root_memcg =3D bpf_get_root_mem_cgroup();
+> +	if (root_memcg) {
+> +		oomd_pgscan_sample_tree(&oomd_pgscan_state, root_memcg,
+> +					OOMD_PGSCAN_MAX_AGE_NS);
+> +		bpf_put_mem_cgroup(root_memcg);
+> +		__sync_fetch_and_add(&pgscan_samples, 1);
+> +	}
+> +
+> +	if (sampler_running)
+> +		bpf_timer_start(&elem->timer, OOMD_PGSCAN_INTERVAL_NS, 0);
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can a concurrent task migration into base_cgrp race with this base_populated
-check and let select_bad_process() kill a protected task?
+Does re-arming elem->timer every second prevent idle CPUs from staying in d=
+eep
+C-states and increase contention on memory_cgrp_subsys.rstat_ss_lock?
 
-CPU0                                CPU1
-bpf_out_of_memory()
-  mutex_lock(&oom_lock)
-  out_of_memory() -> bpf_handle_oom()
-    oomd_reactive_oom()
-      base_populated =3D false
-      return 0
-                                    cgroup_migrate_execute()
-                                      spin_lock_irq(&css_set_lock)
-                                      css_set_move_task(...)
-  select_bad_process(oc)            <-- kills protected task
+bpf_timer_start() arms a non-deferrable HRTIMER_MODE_REL_SOFT timer, so
+pgscan_timer_cb() and pgscan_wq_cb() wake a CPU every second indefinitely e=
+ven
+on completely idle or NO_HZ systems.
 
-cgroup_migrate_execute() serializes task attachment with css_set_lock rather
-than oom_lock.  If a proactive OOM fires on a transiently empty cgroup with
-residual charged memory while a task attaches to base_cgrp or a descendant,
-returning 0 here bypasses the proactive fallback guard and lets
-select_bad_process() kill a task protected by user.oomd_omit,
-user.oomd_avoid, or proactive_min_priority.
+Each tick also calls bpf_mem_cgroup_flush_stats(root_memcg), which runs
+css_rstat_flush() across for_each_possible_cpu() under spin_lock_irq() on t=
+he
+global memory_cgrp_subsys.rstat_ss_lock whenever pending updates exceed the
+batch threshold.  Because the kernel's flush_memcg_stats_dwork() intentiona=
+lly
+uses a 2-second deferrable timer and still flushes unconditionally with
+force =3D true, this doubles periodic full-tree rstat flushing against recl=
+aim,
+kswapd, and memory.stat readers on large systems.
 
 [ ... ]
 
-> @@ -191,6 +224,16 @@ int BPF_PROG(oomd_reactive_oom, struct oom_control *=
-oc,
->  					   &local.terminate_ret, NULL);
->  		bpf_put_mem_cgroup(chosen);
->  	}
-> +	if (!ret && is_proactive) {
-> +		/*
-> +		 * Never fall through to select_bad_process() on a populated
-> +		 * proactive OOM: kernel fallback ignores oomd xattrs and
-> +		 * proactive_min_priority.
-> +		 */
-> +		ret =3D 1;
-> +	}
+> +/* Start asynchronous 1-second pgscan sampling with an immediate baselin=
+e. */
+> +SEC("syscall")
+> +int start(void *ctx)
+> +{
+> +	struct pgscan_timer_elem *elem;
+> +	__u32 key =3D 0;
+> +	int err;
+> +
+> +	elem =3D bpf_map_lookup_elem(&pgscan_timer, &key);
+> +	if (!elem)
+> +		return -EINVAL;
+> +
+> +	err =3D bpf_timer_init(&elem->timer, &pgscan_timer, CLOCK_MONOTONIC);
+> +	if (err && err !=3D -EBUSY)
+> +		return err;
+> +	err =3D bpf_timer_set_callback(&elem->timer, pgscan_timer_cb);
+> +	if (err)
+> +		return err;
+> +
+> +	err =3D bpf_wq_init(&elem->wq, &pgscan_timer, 0);
+> +	if (err && err !=3D -EBUSY)
+> +		return err;
+> +	err =3D bpf_wq_set_callback(&elem->wq, pgscan_wq_cb, 0);
+> +	if (err)
+> +		return err;
+> +
+> +	sampler_running =3D 1;
+> +	return bpf_timer_start(&elem->timer, 0, 0);
+> +}
+> +
+> +/* Stop asynchronous pgscan sampling. */
+> +SEC("syscall")
+> +int stop(void *ctx)
+> +{
+> +	struct pgscan_timer_elem *elem;
+> +	__u32 key =3D 0;
+> +
+> +	sampler_running =3D 0;
+> +	elem =3D bpf_map_lookup_elem(&pgscan_timer, &key);
+> +	if (!elem)
+> +		return 0;
+> +	bpf_timer_cancel(&elem->timer);
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Does unconditionally setting ret =3D 1 here violate the return contract of
-struct bpf_oom_ops and bpf_out_of_memory()?
+Can an in-flight pgscan_wq_cb() race with stop() and start() to clobber the
+timer or keep sampling after stop() returns?
 
-include/linux/bpf_oom.h documents a positive return from
-handle_out_of_memory as indicating that memory was freed/expanded or an
-already-exiting victim is in progress, and bpf_out_of_memory() documents
-returning 1 only when forward progress was made.  Returning 1 when no task
-was terminated makes bpf_out_of_memory() report false forward progress to
-callers and breaks out of bpf_handle_oom(), shadowing any later root
-post-order bpf_oom_ops handler.
+stop() clears sampler_running and cancels elem->timer, but does not quiesce=
+ or
+fence an already-queued or running pgscan_wq_cb().  In addition,
+pgscan_wq_cb() increments pgscan_samples before checking sampler_running to
+re-arm elem->timer, which test_oomd_reactive.c hits directly when pausing a=
+nd
+resuming around memory_holder_trigger_pgscan():
 
-Because this triggers for every !ret && is_proactive case, it also fires
-when all tasks are ineligible, when bpf_oom_kill_process() fails on every
-task, or on a global proactive OOM with tasks only in the root cgroup
-(skip_base).  Using a dedicated no-fallback mechanism (such as a flag on
-bpf_out_of_memory() or a distinct veto return in bpf_handle_oom() that skips
-select_bad_process() while returning 0 from out_of_memory()) would preserve
-the kfunc contract and handler chaining.
+kworker (pgscan_wq_cb)            syscall (test_oomd_reactive)
+----------------------            ----------------------------
+__sync_fetch_and_add(
+    &pgscan_samples, 1)
+                                  wait_pgscan_samples() sees >=3D 1
+                                  stop()
+                                    sampler_running =3D 0
+                                    bpf_timer_cancel(&elem->timer)
+                                  memory_holder_trigger_pgscan()
+                                  start()
+                                    sampler_running =3D 1
+                                    bpf_timer_start(..., 0, 0)
+if (sampler_running)
+  bpf_timer_start(..., 1s, 0)     <-- overwrites 0-ns immediate timer
+
+If stop() runs after pgscan_wq_cb() passes its initial sampler_running chec=
+k,
+the callback continues updating oomd_pgscan_state and incrementing
+pgscan_samples after stop() returns.  Because bpf_timer_start() and
+bpf_timer_cancel() are not mutually serialized, pgscan_wq_cb() can also pass
+the callback check in bpf_timer_start() before stop() cancels the timer and
+leave elem->timer armed past stop().  Finally, start() leaves sampler_runni=
+ng
+set to 1 if bpf_timer_start() fails (for example, with -EINVAL after a
+concurrent stop() cleared the timer callback).
+
+Tracking an atomic generation counter across start()/stop() and checking it
+before sampling and re-arming would fence stale pgscan_wq_cb() runs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D20
+t.bgardon@google.com?part=3D12
