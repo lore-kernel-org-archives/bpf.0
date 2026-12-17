@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527208;
-	b=KX0xWiDZw98GwkSSA5d32fmvrQhv85Q/wmgckUUB65Q/B5sefumgukTtjpkSuk8VYxPO
-	 QhRRj5Mm5fLmHhmjXPyoz0iei/c7rd+wpMFTcVsa5gPbXRjaimBpMvpgCtlIJhz7K1rIn
-	 dJXxQsULdiobwS5jwJ4zqwBhKZIdcU/YbYNgVmUZxHkB1Ib9+5+UfMD5jhGbXWwLZM4ZM
-	 8BywPA1cbYNhNPZwtXc5bakNbApRyPPu6bRAeOacJ6N+cq8OeMtqTZvEWvpYW6lPn94Am
-	 XtJ+blmCvPSvw52eRDDCtOebMf+hUYHlfBpMOZJRR19Hwpn0HARKjqsfQ1eCaBdmCwg==
+	t=1797527210;
+	b=c+XdJKifGbf82J4dBLpwk5DsEpgstI4EuYgX4Ms2I8raegYdm5Jcb9nz2kA7E6AlvI8G
+	 6iZA6XUgDv1w0czxadA2n+oelmvMGTLMqRRrdiqCAQRL4XX9ytbCoqyV2pgvO6Bc1cwXT
+	 wp3C2EbHYVeZprYJNQfTpfvhIh5eXfo5vLGr8x+cueN3p8DoGraoAee9DRQJTfPem/gcd
+	 Ui1eK6VbvoAoFKpSwu6hj44xcz4Pe4R050fjH2wtZjET9IytXEywpS3AJDiarzzCBQfYE
+	 o1wJXtoCnOT57gkJ0stCa0UikUiVI4SaiIFzNnnxXOqahZ5bfW8HHVI53ZP0sK+JxzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527210;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=tO8bxGkDqvkIMRBLMuUL6FmE9x1FM/zE4iNTtB4Pa9E=;
-	b=0OSSceTG37E7bGvbSoDIOpsltNNWJ3s3Gnn2rOlxkD4bB6cGu2KPkV+1YR3LSFolbPeP
-	 qrB5weor3C+o8Oh7LJjYB1b+juyzLQRmXsXb0yRBWu/xiZQfjXqsbpQfiUwjHoTQ2NeHN
-	 1zPYy7njxLjkZ+i4tn+nhpornG7k256q2TF6XavKuFwDeuA2cxdOIRmQtjDgSPArI04L0
-	 DM+jIk1Z0Vwp+2apz8JyrTdjo7jzuAk6Cva1tUrQWQjMkWf1mJZ4p6DLCATTHx6BD4g9E
-	 45Aszkl3ayUoqhAvXTIeiVBONqsF6XSfQSa2yN5imsBm8rXVxrV0lIwYxKPQaXoMYyw==
+	bh=PCsbPLql4Wg8IfyiCOlbvXRZEsAmWbjtl+EVh22ImOc=;
+	b=JAjddaGerrQ4OUWXRGt2FyjKIbwskEBrY/Miz/QKu2NLW+dNk/PEqKyjjU3SXoR/eK8t
+	 jjEZgcLtgXrfzgac5T3qMp49kq+t8vejpLFZ/PXd3WJIne3Yz4KWXwFJXveCzDiqpmzmX
+	 +zN8vf2jh+kVgAygoaH76taVT9yFOPcefMLveMYgMHa96mn2ECkHt867h1dqv3IzO1ZXw
+	 5DkhM29WRhtK6ukJr2F/pjoPQEmSS1KdjMzaGLCiTpDlYJcmAbnB5NliFtOHEhZGDiG+Y
+	 X8C0He5AIfhIuPAnIadBiBLbxGQPhh1wN7X8CWO3LM+Ozbz6FsPYaES4Os+lRULRCPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HIDeocA3;
-	arc=none smtp.remote-ip=74.125.230.202
-Received: from mail-qk2-f10.google.com (mail-qk2-f10.google.com [74.125.230.202])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YT4ExOd4;
+	arc=none smtp.remote-ip=74.125.230.200
+Received: from mail-qk2-f8.google.com (mail-qk2-f8.google.com [74.125.230.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3504606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:06:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3504606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4F7606A31D
+	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 17:06:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE4F7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HIDeocA3
-Received: by mail-qk2-f10.google.com with SMTP id d75a77b69052e-5365ff8db40so4972411cf.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:06:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YT4ExOd4
+Received: by mail-qk2-f8.google.com with SMTP id af79cd13be357-94c6de10494so50173985a.0
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 09:06:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527207; x=1798132007; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527209; x=1798132009; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tO8bxGkDqvkIMRBLMuUL6FmE9x1FM/zE4iNTtB4Pa9E=;
-        b=HIDeocA3fEaMUcSHGUYtb+N7x4ihGwztz0PHgZrUiuAKKg+aycBdD+hGHyaZqjwZS9
-         ZU4FyaF1D7jnRNbtMORoYCVwLqtS74IkCk3sKbEyptTCmWYw+/JA68JUEhksoVKTV0UZ
-         b9G6MTnVuOiuv2H46VJGmx9PIKgMMp91W1zkYx3N3iiIcZ352jRUibALUDnnX85ualRg
-         bFNPzKJ6Ot2rpcX1OjrZGCHfAJs41JDKMhhaeUoOJ/7R4mv+kCE4cLEEVPcoxrhavAit
-         fJvLCUKqCgWucql3c/SZBDI5YYLBYgW+ulYOFxZqSTcgPdpB+n45994KzySqBmA+9KzI
-         6+fw==
+        bh=PCsbPLql4Wg8IfyiCOlbvXRZEsAmWbjtl+EVh22ImOc=;
+        b=YT4ExOd4OeABL612fqgx+cEwdJuM+v47SoAVx4zG92Jx0Af5Snkykai24QQMMBVnh9
+         pQflWDdv4tiWwBsdiHDKMQ3Ll88OnwMBtExZbGiKute0r6009x8yjKzCUKAKon7hCIUS
+         k4QOUDrOKpsGNuDgCk+dqrR3nyXWnJPnDA+SBudi1REnk7qtbJTu0vRxDo+SJ0jEFTIg
+         FVTQ4EXDTV1ZVu5vcyPPVaXvR0kUACoUPLHy656j5UlXlZTeYBLQfS+W3hnRxEX5DI8d
+         IXj/JhrPNv0C78kD2GVmaWMwXlIoadBC6Ee5o42YHrPy8TgBOUCBn/GpLZqelTNTsOtc
+         zELQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527207; x=1798132007;
+        d=1e100.net; s=20260707; t=1797527209; x=1798132009;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tO8bxGkDqvkIMRBLMuUL6FmE9x1FM/zE4iNTtB4Pa9E=;
-        b=ZAHlbVqPBY9FCM/yvQHseKsjMt1U6ZaKFfUv0vSJKmOygW1VgaV6QRrkbm+CQQnCau
-         iiQLP4BQOJGrsfU2XxAhhMyLfvH9UdAyyn0Newrg7/qFmv/Dya/EjnEMyk7uZnBjkpgz
-         S+lqX1VfsO8gK+ovcVsXegc68+fH12Q7sr/h7tZNn+zUfL463EzOoupAYM3qaYIdnNFJ
-         1awnxQuo8fF8PI1XGgUTVty+Fe+QcA3zymnR1uyR43e/SEpzEV+7Zi79LzL4p6YdijQy
-         edjitD9ss1I7TWIWIRsTh2+FyBEY+i8iCYk4b4a+lhyfIMdr71cRZnEcYhbnKDwi8O4L
-         FvlQ==
-X-Gm-Message-State: AB4q+uELSxuYV/Vkvqr1kw7aP4JOdePfr4R8KzED3IRaO6sl+nSAX5nF
-	QgqY5erbOEkb1MG1QE9y+HVhP27jrKBq+tl6pyot+SK15YdFcu6qcDEoWUx7Z7LoQP8=
-X-Gm-Gg: AZFdTZeYErvUuf6aC0bOwOSf20ovUcjo4005HawLCD9/FFUXFz7LF96PIUaCm5NZxXF
-	dqcf6ehCUwMc2NxWuNiTezLYc1YRjOTHgwYujtu8zd5MNum2aZpQTYD5IHbinZSBXc3VZ3zF2i/
-	aSwHuqmpjmWJGuaiBHO7eJhdSmatkYDEn9ChNqIMyasj2lwlhTjsbLwzdJkrphqqXMoScuqDYVw
-	GIJwDjjj5btWl9c18FlfxYqrvOsZeWCYRt/dGFTVZ9NrnkMzZQOGKtzXVCDZoBMFLDEId4wqa1N
-	O6SHKViyuHoI0JuV6xezudvxowbXVW8WSbYGfi1d9R3LMxQOfxuuJJj3Hn7nIuugG4/hDvcAROn
-	qycF3ZE8Ik6p8/U5XAYEW4HNo5TW8Bp3/C3oQdNXued0G2wm5wUlbfzFafn/0UHA1ZXgIMNX8ej
-	Pm1DOGuLw+ufCQYWI9H52Abl57hBIIlrS3OGlPZd2gSSkIc8Khda5+QDcRBo4DliZ5Iua927oyF
-	qOqRk+4di4rGDJDooFYTgdIz9/L1cMOt78o9EcZNKwKn0bPzs/IVGDP1jtqByi+JcQJuIBDLnNF
-	9g21YPmOe6nHCn+Sq45KZK+cKCNVOUd0ETGVPCgfUHXLuIowOLhMr7U05xKHwLEwSsaFaQksTPF
-	raB9lUyJL1KnFe2VXc61GGozmALf59ZAnYsJEFHHe5gcJdmOuZwQ+5gmudQ==
-X-Received: by 2002:a05:622a:1aa6:b0:560:1f2f:d190 with SMTP id d75a77b69052e-56050a11b01mr43591491cf.18.1797527206705;
-        Thu, 17 Dec 2026 09:06:46 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:42::])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09cef6sm49453201cf.11.2026.12.17.09.06.46
+        bh=PCsbPLql4Wg8IfyiCOlbvXRZEsAmWbjtl+EVh22ImOc=;
+        b=tyt2Uafi68o1JcsskGfMYyzKJIAPrjrNLgrlv6uzwOoMhMMCnYEV8F6uXY55PvM/M7
+         Jb8U0nNtFd47WpBDqPbUS6sC3AZRRyz4+4JzUuSyarZ8QWu2vJSlVplWfIUK1UnS1pbt
+         8N5qN+6fgSizrkytZsQAvTV2a0yjdnzLYYKRPtdia7Xav2wFfz9sFTYlBom/up+aYo0S
+         xI/921nL7/tIKcdKtRYwasXCk6S5s2Jkxt8qBSv3FdT9lNX2Jo4EyC8kNjmD5pZgumts
+         mzfPOqNvVFgIvv99xSP5KPf01rpdBgqIt1bofh8rVmWjWneo+60R1/TLJlT/bhZWEeYP
+         WMeA==
+X-Gm-Message-State: AB4q+uG8qoPFFHEhXCCUvOIBgsFxBEZtbrI3pVA9alJPXR54T8Ntt4XY
+	4Iww78DQ/u4mJwV7AhlIdblGixw1e4T6OVBn8zp3y0J7vuA7ydVyi/ZmYSh7W9cyyPs=
+X-Gm-Gg: AZFdTZd2g2d5vAEZxemcs/ewHy30Z2PDzkLeqNmfckGz+yjk/gByu+KMoXZLOIvdAmp
+	HLeash0Z0WeFm0OrafyHYW0OXDIF72/Z32aLYyaZjb0bUtWQ/ceqpEkXYGHeeuquQcm65P/XQ6P
+	MmhecJ97Jk8ikVsBGtUqlCSfyTXHhwZzQsiUGYGwtsOJ5WWF7wIpqpDdZOkyOQW7kICAtey/7gh
+	2ISoxJKMVclRvxpxfdjfEs/uRwGK9HppfStSfu6BVQw5wOC1d8RhTjl6WtSjrmBcXYwcViyNqHq
+	TdKIhsTLUhNCZI4NvjfYv0TlFwQ43S4EjCqdXouX4uZbeBWoE7/tE61acK01LL9eaxp60t+b8i7
+	2ddqSOCSc2c968ZU9wXKAe0xuA4kPRIdDn7V8D3ZP1xz0HEOm8rr6+oYbOlmXjEEuZbq1KAPlk7
+	bXkbFE3achHC09n6oHH1rSR8ZAh1jMEWGEa60vGF7BX0J9DhXoWRRSXk47QN5+d6+vZRM10xTfI
+	XusXnA3J5nHT+8lKRQqwDICw0oYqqHT6A5S15ikZIKSRn47tnEdLw2MO5B9ytbQ23ZLYqMH7DIm
+	uyG+j/djeqF8/8lvIf6dP90XZtiy0sL7QM60tEIEuBgZE0wQZ2xRsBfPrBccE9hplvOouUxlze8
+	N8Yx6v3Adntz2ImvGDk9eZU+3G75okGWu854wlvg6iWDreukh3MPRylNw
+X-Received: by 2002:a05:620a:a482:b0:94a:7d11:f25 with SMTP id af79cd13be357-94f11ff9b76mr349274485a.44.1797527208595;
+        Thu, 17 Dec 2026 09:06:48 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:1::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3df62fdbsm459870285a.8.2026.12.17.09.06.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:06:46 -0800 (PST)
+        Thu, 17 Dec 2026 09:06:48 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -88,9 +88,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	kkd@meta.com,
 	kernel-team@meta.com
-Subject: [PATCH bpf-next v1 01/36] bpf: Allow the atomic exchange instruction on kptr fields
-Date: Thu, 17 Dec 2026 18:06:03 +0100
-Message-ID: <0da9d8cf37b6a7b18b6836bfd5936ccefd08273c.1797527075.git.memxor@gmail.com>
+Subject: [PATCH bpf-next v1 02/36] selftests/bpf: Exchange a task kptr with the atomic instruction
+Date: Thu, 17 Dec 2026 18:06:04 +0100
+Message-ID: <c0add5f483eac3e541c8e60639cd85cef77a57e7.1797527075.git.memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <cover.1797527075.git.memxor@gmail.com>
 References: <cover.1797527075.git.memxor@gmail.com>
@@ -103,250 +103,446 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10112; h=from:subject:message-id; bh=CFl9ymEtf+yguWcMtIj+qd10gmuFcuVbdMkN+6jaq5g=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTCV1ierGe/vP+FalCe1YpqX1Mr7KvCpAYIGLmoN30dqM 7OcdpSwMYlwMsmKKLCX/9zEZn6j8HWi7jBtmDisTyBAGLk4BmMiaVIZ/pr1C2WvqpnlFv+aZeuLsz1 kfF7/Oq+YK61z7pEhoY7RfGsM/RY+VKoGqoYX3T/rXfl4hsyb5yY8VsyM5Qzp0N2Wwn9rJAgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13660; h=from:subject:message-id; bh=A7dhkbFnLZPZtig15vZgMwZPeOoezatjcUhzhTYFPHQ=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIVtFTCXs++XOGvmfkybaKxVo9nzvOH46tjMo/1ntl5XW5Sq3 ti/rKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZQIYwcHEKwER6lBgZfkX2vdzXefmnc0mz3EvviP U6Bm3T9rJ+3zB/yvvvvVbeBYwM02amlT7Xnbb7tMebmu0R1z1WJp4Qqdlh8r5uRkuAqcE+TgA=
 X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
 Content-Transfer-Encoding: 8bit
 
-A referenced kptr moves into and out of its field with bpf_kptr_xchg().
-The JITs that support it inline the helper to a single atomic exchange
-instruction. A program can emit that instruction itself, for example
-with __sync_lock_test_and_set() on a kptr field, but it is rejected:
-an atomic access to a kptr field is not allowed. Accepting it lets such
-programs avoid the helper call, and gives the verifier one set of rules
-for both forms.
+test_task_xchg_insn moves a task kptr out of a map value, into an
+allocated object and back with __sync_lock_test_and_set(), which
+compiles to the atomic exchange instruction. The instruction is
+accepted only for a JITed program with CAP_BPF on a JIT that inlines
+bpf_kptr_xchg(), so the program is optional and loaded only for its own
+subtest, which is skipped elsewhere.
 
-Accept 'src_reg = xchg(dst_reg + off, src_reg)' on a referenced kptr
-field, for the destinations that bpf_kptr_xchg() takes and with its
-rules. src_reg is NULL or a referenced pointer of the field's type. It
-gets the old pointer, which may be NULL and which the program owns from
-then on. The instruction is accepted only for JITed programs with
-CAP_BPF on 64-bit JITs that inline bpf_kptr_xchg().
+task_kfunc_xchg_insn_unowned exchanges the task of the tracepoint,
+which the program does not own, and is rejected.
 
-In front of a call that releases a reference, the verifier adds
-instructions that clear the hidden slot of the reference, with R0 as a
-temporary register, since the call clobbers R0 anyway. The exchange
-instruction releases a reference without clobbering R0, so a function
-in which it releases a reference gets no hidden slots for references.
-Its landing pads release through the registers and stack slots that
-hold the pointers, and the program is rejected where that is not
-enough.
-
-The instruction can also move a reference of a caller into the field
-without a call. check_arena_site() pushes one cancelled copy of the
-state for a stretch of accesses to arena in which nothing changes what
-the callers hold, and a call ends the stretch. Such a release ends it
-too.
+Two tests check the landing pads around the instruction.
+task_kfunc_xchg_insn_slots releases a task with it in a function whose
+landing pad needs a hidden slot for references, and is rejected,
+because such a function gets none. arena_kptr_xchg_of_caller moves the
+task of its caller into a map value between two loads from arena in a
+subprog. The caller holds the task when the first load faults and not
+when the second does, so the landing pad after the call cannot be
+built, and the program is rejected.
 
 Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 ---
- kernel/bpf/pads.c     |  10 ++++
- kernel/bpf/verifier.c | 126 ++++++++++++++++++++++++++++++++++++++++--
- 2 files changed, 130 insertions(+), 6 deletions(-)
+ .../selftests/bpf/prog_tests/task_kfunc.c     |  37 ++++-
+ .../selftests/bpf/progs/task_kfunc_failure.c  | 140 ++++++++++++++++++
+ .../selftests/bpf/progs/task_kfunc_success.c  |  64 ++++++++
+ .../selftests/bpf/progs/verifier_arena.c      |  77 ++++++++++
+ 4 files changed, 314 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-index b7cb5186fd8c..bd5d9e0dfa24 100644
---- a/kernel/bpf/pads.c
-+++ b/kernel/bpf/pads.c
-@@ -1920,6 +1920,16 @@ void bpf_pad_note_release(struct bpf_verifier_env *env, int idx)
- 		released_arg_of_caller(env, idx);
- 		return;
- 	}
-+	/*
-+	 * The insns in front of a call that releases a reference clear its slot, with R0 for a
-+	 * temporary register, which the call clobbers anyway. The atomic exchange insn of a kptr
-+	 * releases without a call, see check_kptr_xchg(), and the program may still need R0 there.
-+	 * So the function gets no hidden slots for references.
-+	 */
-+	if (env->prog->insnsi[env->insn_idx].code != (BPF_JMP | BPF_CALL)) {
-+		sub->no_slots |= BIT(group);
-+		return;
-+	}
- 	obj = find_obj(st, ref, &addr);
- 	/* irq flags that a lock saved are the second word of its slot */
- 	if (ref->type == REF_TYPE_IRQ && obj && obj->spilled_ptr.irq.kfunc_class == IRQ_LOCK_KFUNC)
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index cc2aa0391b43..41734573670c 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -211,6 +211,8 @@ static int acquire_reference(struct bpf_verifier_env *env, int insn_idx, int par
- static int __release_reference_nomark(struct bpf_verifier_state *state, int id);
- static int release_reference_nomark(struct bpf_verifier_env *env, int id);
- static int release_reference(struct bpf_verifier_env *env, int id);
-+static int release_reg(struct bpf_verifier_env *env, struct bpf_reg_state *reg,
-+		       bool convert_rcu, bool release_dynptr);
- static int invalidate_reference(struct bpf_verifier_env *env, int id);
- static u32 reg_lifetime_id(struct bpf_verifier_env *env,
- 			   const struct bpf_reg_state *reg);
-@@ -8171,10 +8173,97 @@ static int check_store_reg(struct bpf_verifier_env *env, struct bpf_insn *insn,
- 	return err;
- }
+diff --git a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
+index b2be4701d08f..7fabf8b71fd5 100644
+--- a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
++++ b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
+@@ -9,9 +9,11 @@
+ #include "task_kfunc_failure.skel.h"
+ #include "task_kfunc_success.skel.h"
  
-+static bool is_kptr_xchg_dest(enum bpf_reg_type type);
-+
-+/*
-+ * 'src_reg = xchg(dst_reg + off, src_reg)' on a referenced kptr field is bpf_kptr_xchg() as an
-+ * instruction, the one that the helper is inlined to. Returns the field, or NULL if the insn is
-+ * not such an exchange and is checked as any other atomic.
-+ */
-+static struct btf_field *kptr_xchg_field(struct bpf_verifier_env *env, const struct bpf_insn *insn)
-+{
-+	const struct bpf_reg_state *reg = reg_state(env, insn->dst_reg);
-+	const struct btf_record *rec;
-+
-+	if (insn->imm != BPF_XCHG || BPF_SIZE(insn->code) != BPF_DW ||
-+	    !tnum_is_const(reg->var_off))
-+		return NULL;
-+	if (!is_kptr_xchg_dest(reg->type))
-+		return NULL;
-+	rec = reg_btf_record(reg);
-+	if (IS_ERR_OR_NULL(rec))
-+		return NULL;
-+	return btf_record_find(rec, reg->var_off.value + insn->off,
-+			       BPF_KPTR_REF | BPF_KPTR_PERCPU);
-+}
-+
-+/*
-+ * The field takes the pointer of src_reg, which is NULL or one that the program owns. src_reg
-+ * gets the old pointer, which may be NULL and which the program owns from then on, like R0 of
-+ * bpf_kptr_xchg().
-+ */
-+static int check_kptr_xchg(struct bpf_verifier_env *env, struct bpf_insn *insn,
-+			   struct btf_field *field)
-+{
-+	struct bpf_reg_state *regs = cur_regs(env), *src = &regs[insn->src_reg];
-+	bool convert_rcu;
-+	int err, id;
-+
-+	/* only these JITs inline bpf_kptr_xchg() to this insn */
-+	if (!env->bpf_capable || !env->prog->jit_requested || BITS_PER_LONG != 64 ||
-+	    !bpf_jit_supports_ptr_xchg()) {
-+		verbose(env, "atomic exchange of the kptr at off=%u needs CAP_BPF and a JIT that inlines bpf_kptr_xchg(), use bpf_kptr_xchg()\n",
-+			field->offset);
-+		return -EOPNOTSUPP;
-+	}
-+	if (insn->src_reg == insn->dst_reg) {
-+		verbose(env, "R%d cannot be exchanged with a kptr of its own object\n",
-+			insn->src_reg);
-+		return -EACCES;
-+	}
-+	if (!bpf_register_is_null(src)) {
-+		if (!reg_is_referenced(env, src)) {
-+			verbose(env, "R%d must be NULL or a referenced pointer for the kptr at off=%u\n",
-+				insn->src_reg, field->offset);
-+			return -EACCES;
-+		}
-+		if (map_kptr_match_type(env, field, src, insn->src_reg))
-+			return -EACCES;
-+	}
-+	err = save_aux_ptr_type(env, regs[insn->dst_reg].type, false);
-+	if (err)
-+		return err;
-+	mark_non_stack_access(env, env->insn_idx);
-+	convert_rcu = in_rcu_cs(env) && (src->type & MEM_ALLOC) && (src->type & MEM_PERCPU);
-+	err = release_reg(env, src, convert_rcu, false);
-+	if (err)
-+		return err;
-+
-+	err = check_reg_arg(env, insn->src_reg, DST_OP);
-+	if (err)
-+		return err;
-+	mark_reg_known_zero(env, regs, insn->src_reg);
-+	src->type = PTR_TO_BTF_ID | PTR_MAYBE_NULL;
-+	if (!btf_is_kernel(field->kptr.btf)) {
-+		src->type |= MEM_ALLOC;
-+		if (field->type == BPF_KPTR_PERCPU)
-+			src->type |= MEM_PERCPU;
-+	}
-+	src->btf = field->kptr.btf;
-+	src->btf_id = field->kptr.btf_id;
-+	id = acquire_reference(env, env->insn_idx, 0);
-+	if (id < 0)
-+		return id;
-+	src->id = id;
-+	bpf_pad_note_acquire(env, src);
-+	return 0;
-+}
-+
- static int check_atomic_rmw(struct bpf_verifier_env *env,
- 			    struct bpf_insn *insn)
+-static struct task_kfunc_success *open_load_task_kfunc_skel(void)
++/* Load the programs of the skeleton, and @optional_prog if it is not NULL. */
++static struct task_kfunc_success *open_load_task_kfunc_skel(const char *optional_prog)
  {
- 	struct bpf_reg_state *dst_reg;
-+	struct btf_field *kptr_field;
- 	int load_reg;
+ 	struct task_kfunc_success *skel;
++	struct bpf_program *prog;
  	int err;
  
-@@ -8207,7 +8296,8 @@ static int check_atomic_rmw(struct bpf_verifier_env *env,
- 		}
- 	}
+ 	skel = task_kfunc_success__open();
+@@ -19,6 +21,12 @@ static struct task_kfunc_success *open_load_task_kfunc_skel(void)
+ 		return NULL;
  
--	if (is_pointer_value(env, insn->src_reg)) {
-+	kptr_field = kptr_xchg_field(env, insn);
-+	if (!kptr_field && is_pointer_value(env, insn->src_reg)) {
- 		verbose(env, "R%d leaks addr into mem\n", insn->src_reg);
- 		return -EACCES;
- 	}
-@@ -8224,6 +8314,9 @@ static int check_atomic_rmw(struct bpf_verifier_env *env,
- 	if (err)
- 		return err;
+ 	skel->bss->pid = getpid();
++	if (optional_prog) {
++		prog = bpf_object__find_program_by_name(skel->obj, optional_prog);
++		if (!ASSERT_OK_PTR(prog, "find_optional_prog"))
++			goto cleanup;
++		bpf_program__set_autoload(prog, true);
++	}
  
-+	if (kptr_field)
-+		return check_kptr_xchg(env, insn, kptr_field);
-+
- 	load_reg = bpf_atomic_load_reg(insn);
- 	if (load_reg >= 0) {
- 		/* check and record load of old value */
-@@ -9748,6 +9841,21 @@ static const struct bpf_reg_types *compatible_reg_types[__BPF_ARG_TYPE_MAX] = {
- 	[ARG_PTR_TO_CTX_OUT]		= &ctx_out_types,
+ 	err = task_kfunc_success__load(skel);
+ 	if (!ASSERT_OK(err, "skel_load"))
+@@ -39,7 +47,7 @@ static void run_success_test(const char *prog_name)
+ 	struct bpf_program *prog;
+ 	struct bpf_link *link = NULL;
+ 
+-	skel = open_load_task_kfunc_skel();
++	skel = open_load_task_kfunc_skel(NULL);
+ 	if (!ASSERT_OK_PTR(skel, "open_load_skel"))
+ 		return;
+ 
+@@ -75,7 +83,7 @@ static void run_syscall_success_test(const char *prog_name)
+ 	struct bpf_program *prog;
+ 	int err;
+ 
+-	skel = open_load_task_kfunc_skel();
++	skel = open_load_task_kfunc_skel(prog_name);
+ 	if (!ASSERT_OK_PTR(skel, "open_load_skel"))
+ 		return;
+ 
+@@ -107,7 +115,7 @@ static int run_vpid_test(void *prog_name)
+ 	if (getpid() != 1)
+ 		return 1;
+ 
+-	skel = open_load_task_kfunc_skel();
++	skel = open_load_task_kfunc_skel(NULL);
+ 	if (!skel)
+ 		return 2;
+ 
+@@ -189,7 +197,23 @@ static const char * const success_tests[] = {
+ 	"test_task_kfunc_flavor_relo_not_found",
  };
  
 +/*
-+ * Is @type a destination that bpf_kptr_xchg() takes, see check_reg_type()? The atomic exchange
-+ * insn takes the same ones, see kptr_xchg_field().
++ * Only the JITs that inline bpf_kptr_xchg() have the atomic exchange insn for
++ * a kptr, see check_kptr_xchg(). The program that uses it is loaded only for
++ * its own subtest.
 + */
-+static bool is_kptr_xchg_dest(enum bpf_reg_type type)
++static bool kptr_xchg_insn_supported(void)
 +{
-+	const struct bpf_reg_types *dest = compatible_reg_types[ARG_KPTR_XCHG_DEST];
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(dest->types) && dest->types[i] != NOT_INIT; i++)
-+		if (type == dest->types[i])
-+			return true;
++#if defined(__x86_64__) || defined(__aarch64__) || \
++	(defined(__riscv) && __riscv_xlen == 64) || defined(__loongarch64)
++	return is_jit_enabled();
++#else
 +	return false;
++#endif
 +}
 +
- static void bpf_diag_call_arg(struct bpf_verifier_env *env, u32 insn_idx, argno_t argno,
- 			      const char *call_name, const char *reason,
- 			      const char *suggestion)
-@@ -11526,9 +11634,14 @@ static int release_reference_nomark(struct bpf_verifier_env *env, int id)
- 	struct bpf_verifier_state *state = env->cur_state;
- 	int i;
+ static const char * const syscall_success_tests[] = {
++	"test_task_xchg_insn",
+ 	"test_task_xchg_release",
+ };
  
--	for (i = 0; i < state->acquired_refs; i++)
--		if (state->refs[i].type == REF_TYPE_PTR && state->refs[i].id == id)
--			bpf_pad_note_release(env, i);
-+	for (i = 0; i < state->acquired_refs; i++) {
-+		if (state->refs[i].type != REF_TYPE_PTR || state->refs[i].id != id)
+@@ -212,6 +236,11 @@ void test_task_kfunc(void)
+ 	for (i = 0; i < ARRAY_SIZE(syscall_success_tests); i++) {
+ 		if (!test__start_subtest(syscall_success_tests[i]))
+ 			continue;
++		if (!strcmp(syscall_success_tests[i], "test_task_xchg_insn") &&
++		    !kptr_xchg_insn_supported()) {
++			test__skip();
 +			continue;
-+		bpf_pad_note_release(env, i);
-+		/* A caller holds less from here on, see check_arena_site(). */
-+		if (i < cur_func(env)->entry_refs)
-+			cur_func(env)->fault_edge = false;
-+	}
- 	return __release_reference_nomark(state, id);
++		}
+ 
+ 		run_syscall_success_test(syscall_success_tests[i]);
+ 	}
+diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_failure.c b/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
+index 12c8ac6099ca..7c8b42de7d89 100644
+--- a/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
++++ b/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
+@@ -149,6 +149,71 @@ int BPF_PROG(task_kfunc_xchg_unreleased, struct task_struct *task, u64 clone_fla
+ 	return 0;
  }
  
-@@ -22540,8 +22653,9 @@ static int check_may_goto_site(struct bpf_verifier_env *env)
-  * A program can have thousands of such accesses. So nothing is recorded where no state holds
-  * anything: the landing pad releases nothing. If a state that holds something comes after states
-  * that passed without a record, the pass is repeated and all states record, see bpf_pad_visit().
-- * And one cancelled copy of the state serves a stretch of insns without a call or a store to the
-- * stack of a caller ('fault_edge'), because only those change what the caller gets.
-+ * And one cancelled copy of the state serves a stretch of insns without a call, a store to the stack
-+ * of a caller or a release of a reference of a caller ('fault_edge'), because only those change
-+ * what the caller gets. The exchange insn of a kptr releases without a call.
-  */
- static int check_arena_site(struct bpf_verifier_env *env, const struct bpf_reg_state *reg)
++/* Only the JITs that inline bpf_kptr_xchg() have the exchange insn for a kptr. */
++SEC("tp_btf/task_newtask")
++__arch_x86_64 __arch_arm64 __arch_riscv64 __arch_loongarch __load_if_JITed()
++__failure __msg("R{{[0-9]}} must be NULL or a referenced pointer for the kptr at off=0")
++int BPF_PROG(task_kfunc_xchg_insn_unowned, struct task_struct *task, u64 clone_flags)
++{
++	struct __tasks_kfunc_map_value *v;
++	struct task_struct *old;
++
++	v = insert_lookup_task(task);
++	if (!v)
++		return 0;
++
++	/* The field takes over the reference, and the program holds none to task. */
++	old = __sync_lock_test_and_set(&v->task, task);
++	if (old)
++		bpf_task_release(old);
++	return 0;
++}
++
++struct kptr_node {
++	struct task_struct __kptr *task;
++};
++
++struct kptr_node_value {
++	struct kptr_node __kptr *node;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__type(key, int);
++	__type(value, struct kptr_node_value);
++	__uint(max_entries, 1);
++} kptr_node_map SEC(".maps");
++
++/*
++ * A node loaded from the map is a pointer that the program does not own. The owner of the node can
++ * drop it at any time, which frees its fields at once, and a task exchanged into it then is never
++ * released. bpf_kptr_xchg() does not take such a node, and neither does the exchange insn.
++ */
++SEC("tp_btf/task_newtask")
++__arch_x86_64 __arch_arm64 __arch_riscv64 __arch_loongarch __load_if_JITed()
++__failure __msg("direct access to kptr is disallowed")
++int BPF_PROG(task_kfunc_xchg_insn_unowned_dest, struct task_struct *task, u64 clone_flags)
++{
++	struct kptr_node_value *v;
++	struct kptr_node *n;
++	struct task_struct *t;
++	int key = 0;
++
++	v = bpf_map_lookup_elem(&kptr_node_map, &key);
++	if (!v)
++		return 0;
++	n = v->node;
++	if (!n)
++		return 0;
++	t = bpf_task_acquire(task);
++	if (!t)
++		return 0;
++	t = __sync_lock_test_and_set(&n->task, t);
++	if (t)
++		bpf_task_release(t);
++	return 0;
++}
++
+ SEC("tp_btf/task_newtask")
+ __failure __msg("Possibly NULL pointer passed to trusted R1")
+ int BPF_PROG(task_kfunc_acquire_release_no_null_check, struct task_struct *task, u64 clone_flags)
+@@ -451,3 +516,78 @@ int BPF_PROG(task_kfunc_acquire_after_irq_restore)
+ 		bpf_task_release(acquired);
+ 	return 0;
+ }
++
++struct xchg_slot_value {
++	struct task_struct __kptr *task;
++	u64 value;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__type(key, int);
++	__type(value, struct xchg_slot_value);
++	__uint(max_entries, 1);
++} xchg_slot_map SEC(".maps");
++
++/*
++ * r9 is an owned task or the current task, as r8 says, so the landing pad of the may_goto at
++ * the end can tell only from a hidden slot whether to release it. The exchange insn releases r7
++ * while r2 holds r7 + 16. The insns that clear the slot of r7 would go in front of the exchange
++ * and use r0 as a temporary register, but r0 still points to the map value there. So the function
++ * gets no hidden slots for references, and the landing pad cannot be built.
++ */
++/* Only the JITs of x86-64 and arm64 make landing pads. */
++SEC("syscall")
++__arch_x86_64 __arch_arm64 __load_if_JITed()
++__failure __msg("landing pad of may_goto of the program at {{[0-9]+}}: conflict: a resource is held on some paths only")
++__naked void task_kfunc_xchg_insn_slots(void)
++{
++	asm volatile (
++	"call %[bpf_get_prandom_u32];"
++	"r8 = r0;"
++	"call %[bpf_get_current_task_btf];"
++	"r9 = r0;"
++	"if r8 == 0 goto 1f;"
++	"r1 = r0;"
++	"call %[bpf_task_acquire];"
++	"if r0 == 0 goto 9f;"
++	"r9 = r0;"
++"1:	call %[bpf_get_current_task_btf];"
++	"r1 = r0;"
++	"call %[bpf_task_acquire];"
++	"if r0 == 0 goto 8f;"
++	"r7 = r0;"
++	"r1 = 0;"
++	"*(u32 *)(r10 - 4) = r1;"
++	"r1 = %[xchg_slot_map] ll;"
++	"r2 = r10;"
++	"r2 += -4;"
++	"call %[bpf_map_lookup_elem];"
++	"if r0 == 0 goto 7f;"
++	"r3 = r7;"
++	"r2 = r7;"
++	"r2 += 16;"
++	"r3 = xchg_64(r0 + 0, r3);"
++	"*(u64 *)(r10 - 16) = r2;"
++	"*(u64 *)(r0 + 8) = r8;"
++	"if r3 == 0 goto 6f;"
++	"r1 = r3;"
++	"call %[bpf_task_release];"
++"6:	may_goto 5f;"
++	"r4 = 0;"
++"5:	if r8 == 0 goto 9f;"
++	"r1 = r9;"
++	"call %[bpf_task_release];"
++	"goto 9f;"
++"7:	r1 = r7;"
++	"call %[bpf_task_release];"
++"8:	if r8 == 0 goto 9f;"
++	"r1 = r9;"
++	"call %[bpf_task_release];"
++"9:	r0 = 0;"
++	"exit;"
++	:
++	: __imm(bpf_get_prandom_u32), __imm(bpf_get_current_task_btf), __imm(bpf_task_acquire),
++	  __imm(bpf_task_release), __imm(bpf_map_lookup_elem), __imm_addr(xchg_slot_map)
++	: __clobber_all);
++}
+diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_success.c b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
+index 7e2d9397ceec..0a90a82e5c6b 100644
+--- a/tools/testing/selftests/bpf/progs/task_kfunc_success.c
++++ b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
+@@ -141,6 +141,70 @@ int BPF_PROG(test_task_acquire_leave_in_map, struct task_struct *task, u64 clone
+ 	return 0;
+ }
+ 
++/*
++ * The exchange as an atomic instruction, on a map value and on an allocated
++ * object. Only some JITs have the insn, see kptr_xchg_insn_supported() in
++ * prog_tests/task_kfunc.c.
++ */
++SEC("?syscall")
++int test_task_xchg_insn(const void *ctx)
++{
++	struct task_struct *task, *kptr;
++	struct __tasks_kfunc_map_value *v, *local;
++	long status;
++
++	(void)ctx;
++
++	task = bpf_get_current_task_btf();
++	status = tasks_kfunc_map_insert(task);
++	if (status) {
++		err = 1;
++		return 0;
++	}
++
++	v = tasks_kfunc_map_value_lookup(task);
++	if (!v) {
++		err = 2;
++		return 0;
++	}
++
++	kptr = __sync_lock_test_and_set(&v->task, NULL);
++	if (!kptr) {
++		err = 3;
++		return 0;
++	}
++
++	local = bpf_obj_new(typeof(*local));
++	if (!local) {
++		err = 4;
++		bpf_task_release(kptr);
++		return 0;
++	}
++
++	kptr = __sync_lock_test_and_set(&local->task, kptr);
++	if (kptr) {
++		err = 5;
++		bpf_obj_drop(local);
++		bpf_task_release(kptr);
++		return 0;
++	}
++
++	kptr = __sync_lock_test_and_set(&local->task, NULL);
++	bpf_obj_drop(local);
++	if (!kptr) {
++		err = 6;
++		return 0;
++	}
++
++	/* back where it was, and the old pointer there is NULL */
++	kptr = __sync_lock_test_and_set(&v->task, kptr);
++	if (kptr) {
++		err = 7;
++		bpf_task_release(kptr);
++	}
++	return 0;
++}
++
+ SEC("syscall")
+ int test_task_xchg_release(const void *ctx)
  {
+diff --git a/tools/testing/selftests/bpf/progs/verifier_arena.c b/tools/testing/selftests/bpf/progs/verifier_arena.c
+index b9b34c526671..c47ad2d5440f 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_arena.c
++++ b/tools/testing/selftests/bpf/progs/verifier_arena.c
+@@ -884,4 +884,81 @@ int check_arena_struct_ret(void *ctx)
+ 
+ #endif
+ 
++struct task_struct *bpf_task_acquire(struct task_struct *p) __ksym;
++void bpf_task_release(struct task_struct *p) __ksym;
++
++/* BTF FUNC records are not generated for kfuncs referenced from inline assembly */
++void __kfunc_btf_root(void)
++{
++	bpf_task_release(bpf_task_acquire(0));
++}
++
++struct task_slot {
++	struct task_struct __kptr *task;
++};
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARRAY);
++	__uint(max_entries, 1);
++	__type(key, __u32);
++	__type(value, struct task_slot);
++} task_slot_map SEC(".maps");
++
++/*
++ * The subprog moves the task of its caller into the field, between two loads from arena. The
++ * caller still holds the task when the first load faults and no longer when the second does, so
++ * the landing pad after the call cannot know whether to release it.
++ */
++__noinline __used __naked static int move_task(void)
++{
++	asm volatile (
++	"r3 = *(u64 *)(r2 + 0);"
++	"r4 = 4096;"
++	"r4 = addr_space_cast(r4, 0, 1);"
++	"r5 = *(u64 *)(r4 + 0);"
++	"r3 = xchg_64(r1 + 0, r3);"
++	"r5 = *(u64 *)(r4 + 8);"
++	"if r3 == 0 goto 1f;"
++	"r1 = r3;"
++	"call %[bpf_task_release];"
++"1:	r0 = 0;"
++	"exit;"
++	:: __imm(bpf_task_release) : __clobber_all);
++}
++
++/* Only the JITs of x86-64 and arm64 make landing pads. */
++SEC("syscall")
++__arch_x86_64 __arch_arm64 __load_if_JITed()
++__failure __msg("landing pad of call at {{[0-9]+}}: conflict: a resource is held on some paths only")
++__naked void arena_kptr_xchg_of_caller(void)
++{
++	asm volatile (
++	"r1 = %[arena] ll;"
++	"r1 = 0;"
++	"*(u32 *)(r10 - 4) = r1;"
++	"r2 = r10;"
++	"r2 += -4;"
++	"r1 = %[task_slot_map] ll;"
++	"call %[bpf_map_lookup_elem];"
++	"if r0 == 0 goto 1f;"
++	"r6 = r0;"
++	"call %[bpf_get_current_task_btf];"
++	"r1 = r0;"
++	"call %[bpf_task_acquire];"
++	"if r0 == 0 goto 1f;"
++	"r7 = r0;"
++	"*(u64 *)(r10 - 16) = r7;"
++	"r1 = r6;"
++	"r2 = r10;"
++	"r2 += -16;"
++	"call move_task;"
++	"*(u64 *)(r10 - 24) = r7;"
++"1:	r0 = 0;"
++	"exit;"
++	:
++	: __imm(bpf_map_lookup_elem), __imm(bpf_get_current_task_btf), __imm(bpf_task_acquire),
++	  __imm_addr(arena), __imm_addr(task_slot_map)
++	: __clobber_all);
++}
++
+ char _license[] SEC("license") = "GPL";
 -- 
 2.53.1-Meta
 
