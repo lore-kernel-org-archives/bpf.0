@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576372;
-	b=iMoh5XXT0CTS1+07Hv2pDFox7m+KUAtpeNfms1YEd/M91fT1W4NLszp9Rzi5IYu4Xbp5
-	 YNz1e8Lml8OctehrURy2+6eZ20xKNPveJEOxZvYtEhBnWyXpPUagEVQMrXX87AQ5LJnUb
-	 /n62GwFIcT5q8YA9V5EEOEFbWDumukJEsYOAWXH0wKxGEGFLsFdk7jnS5Y9nfVr7MHxev
-	 ap2X0PqF+6/aqtY3nEIQSSX07A3f/V0t6S2nCH9VPLkTURCRM0sstxmQF2u9aSG0678Zc
-	 IrZbLolNTASwdRPguD2hqPWDvw6/hct/YzH2GZ/0RLenosbpF97G/crTcaXUrQS4uWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576372;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797576672;
+	b=SR1HrFD/sOd66hhmo5tej3wODahpYNhTTz9ZCBIzFrxwWQIgfIfmhdgZ4+BfsYWxHZj6
+	 n0Bg70Vjer9uber5hkq0CWaiwwaBvpJciFNsI/JBJh4UHfXkcO6o8Tt5xi7F+2L/Y56pp
+	 yqWFMxFF55VsHid8nT1VRcK6uU4PcVr0/Tay3Yqb5s01lZdFhf16yFTpId7qhpmxHiCgC
+	 0SL3ADszSCtBpnoB6M/7gR6wZXU7OvB6HczItp3Sch9CP0BY1ARn2sgBSR9WT5g06hXX4
+	 8doN3UWBB+K/8bsPozSu1o6/x7pFPD9ge0K+czUAwHB9FCQjvZrwFD/CyqQEsiMtctw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576672;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=yuFMGLodVxOZRiSLohc2KjBepgo8n+3YQ7SMLAp4xv8=;
-	b=YY726Wu8E5ijq9mEIHd099Y3fjAbPJIqVXaeCl7Ktdez4RKTEIDn5T68aNsV+e/ODiX4
-	 mEIHXwZ/FDOTMLehO0pU1gqvJyO3PpFlglDhZTbGdGI2ApVqYHqpxz46gQB3xkraXakEY
-	 kNtIi2l4RkniftEr7xIt8iehgO/YbTywvjmJVlxNDOEjam9LO+WRrxrOBn5+/CKavab79
-	 tktxP1CWXJkogO88Z1EC9FhD3xKf7ahDJZRgfJv8G5AzvMWXZPvXQ6GXS3809dZySoRb2
-	 ZHeL41/UEn7QtyLCI9sB/lKnN3xwiQ9GVE68Ia2jm6SRO6pU210sCBKE6nC6uwdWGug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qasGVYo3;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QY4OMUIfoJZs714zZyoIGsqVdRbqCf9q8ZWHmpJObxs=;
+	b=NAnat7wFUxmlLklwEvWuGFwQaGfgDypkVBbPP3oiYOx/q4BqFBDMTZke3S2eRsUgeeq2
+	 0eDKvue+LWU+K6YKGHE6XdNrKm2LjY3nAxInGfR5C5JKiYrvSE62fWTmyXKI5ZzILJKoi
+	 RQK6EPBM3f2PfopfI83h2lzP02vLfJuesBszr/3Kdz9mem/55t1JYAFr2bSES4mjs6Sln
+	 QY+GWNpYmJYbmwvujW9TTNUbbKN7PvkTvdPEzWyrxlmjYBSt4LVWAmb1vkhMo3qPIHVR4
+	 6SkJc8oOPeWZY/h80lmbEpHSdjINKgWD9s7mv0x/tlRUeYIyGtmEANjnJU3O5q/bxvw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=etsalapatis.com;
+	spf=pass smtp.mailfrom=etsalapatis.com;
+	dkim=pass header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=BPMhysl6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA80606A32E
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 06:46:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AA80606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5C2606A332
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 06:51:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C5C2606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=etsalapatis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=etsalapatis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qasGVYo3
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so783076a12.1
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 22:46:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=etsalapatis.com header.i=@etsalapatis.com header.a=rsa-sha256 header.s=google header.b=BPMhysl6
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-923e1902276so12124576d6.1
+        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 22:51:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797576670; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JqcJDMMoW/Ht2B/fqJhzcE0XKw+z/oRgIeMr7tcSAtAfrcT0YGMVJyYiWI/3GRuxvd
+         VDea12PrXOMCNdqotojl007tuUS0xfABRwy94opyjxWKneYYn5jXqdyexpGOhMRRLlUP
+         hF2+KHbnP3wkXn8eAX+d2PlygnQ+prLQbGtp14hgs9vZdtIM+qb6AQvKM+GW1A7UuzAu
+         r6V/kWs/zXTCiJHjULoKJ2xmq+oLsBqpegebqYGNJcIfZ+Ze/QDcrvrPrC7OHk8ut4Wq
+         U4wGSSTwV0AaSS6fvfCEQwpvJ4b3GxEbE1jYcs7YrblWTnDQgtcy/v9l0kFj0XxQa9tU
+         CeVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QY4OMUIfoJZs714zZyoIGsqVdRbqCf9q8ZWHmpJObxs=;
+        fh=9x5dz7ydcEaB7K6YUfpTtDl3oQbhzSS/EstK3sW6Qfw=;
+        b=BSCauTm+/0QitmEseRX0cdgggOCxwiRsZXHCv80QwYtIkhFxQ0z1IusscGnncS2wAk
+         USbl9eTtxJKCvKTMAbhRE2mqV7eU4xUK0e5ZU+tS+bJz/RdCQyudWT+IGWd5g0GYfy6a
+         C8h5rQa0lt4orSuyYOV7eyooW4TxAScUBbNaYsmwHjiO7fuk33TxGagJGZppBFOKRLWn
+         rztuNdbXDtEcYrF+xWqYJEVDmlg3yJV2oiwYY4eLasLBcputJW+ikx6/injn7IEw6N/y
+         ICvvoXEY4kRAtznPzE7qTJeCtj0gCoVZIOkKf5u3vX7tO6RiEOhb1VORAYl7Drwlci4r
+         2crQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797576372; x=1798181172; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=yuFMGLodVxOZRiSLohc2KjBepgo8n+3YQ7SMLAp4xv8=;
-        b=qasGVYo31NEsHAASVPVaR0btARzOsqtnhXtj4328gSYBUeDopQdaQnfpEabb2RRrPM
-         AOgNqBoNN+CZ2YVYzS82+DOzc04PuG8G0QVjxpt6ch2jlYSTxHqu+9vxptATR9ZDM892
-         NjtDx9etvB18q2it48wkG0t3WUrgA54eaLJ2yazaQtpFy2kpf/97KUtknTd97F4d1KRB
-         If8+hp7Bs/W/s1hXrfkamFjix8ozm14/7xDoI6vLMLJeIgfWkEz+aNpMJWDnp/UKlgQ6
-         1SSerQyEZ0niBNxnnIzshvzuSZLiz+NvQTAGhraVqKQINUf0CegIO/h1YvMVpa+UK8o7
-         mh1w==
+        d=etsalapatis.com; s=google; t=1797576670; x=1798181470; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QY4OMUIfoJZs714zZyoIGsqVdRbqCf9q8ZWHmpJObxs=;
+        b=BPMhysl6gyxLyIlMbT/hTE/HoYEGCgOoboO/4MCKIAap/uj/PmvPtqdx44l1TscVyA
+         jRdyNuFhGbv2LfYzXMXC5zamgZA3zUyC8WPRnU8+0SeZpEIILsqjJqi6dLzeBo141CYI
+         xj0Tjux231v14YmjkQVg1/atfEPTbB2LCBXoXfK2nTpc2tfKmZpXKcWGSzur9F/oy44U
+         0p0pl5o07pPLHXdUN0pG7QcTQh2G+kIXpluIUzbbO0r4DasnfnHqTqTvjlWroywlDj/4
+         n4qn2CRagUsjIYzXhMRPKtN8tpf+UM/2NCZOUoE/ZDGnJN2r6Bc5ErSkwheP9aQiK9cG
+         UwOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576372; x=1798181172;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1797576670; x=1798181470;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yuFMGLodVxOZRiSLohc2KjBepgo8n+3YQ7SMLAp4xv8=;
-        b=Xo9351m1NHG/hJJFnijCRk4wsyaDT2UbeC6lr8S2rCSmGdhsr7+nOAMnraTp3dvKVp
-         REJUlKq/TMuI2OQjFlIuO0Ttj1bG+UYcblR6prAgccjUSYyPGCJGvWXRr7eRVm1aXcfj
-         q8HGyNOBPG75FoiO3KoR4RtXCHCPIBBJz8Lv7GZUeF9dB++F4uoOQc1KodOCYOOYJS8b
-         io2ppmWBQKWm6tTcc82Xbt2TIm4/nDbE2b5A/kYJUGolhCqSn3grD24b7F8E5xFj3ERE
-         FEPAkU/8rInNAXshd5ZOfl5xjd0z/liBggsj7HS7pAVhWcIyMQxs8Bo6YlAL0iiV/9u7
-         3p2w==
-X-Forwarded-Encrypted: i=1; AL+hErH8DFFuzhW8ty+sr3+vCxRhn4OJnShnbxA9AA8AjOQx67XKiui8JuZDTwi1Knc7ccf4XMM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF68mR5IKFCLOcAoPax2wc6CCPgRo3hUV9QHUIHgkc+7HQP/aKh
-	OJca5UtUI2EvtUofcYno71vezugv+qTFdcfSBMFcU5n16uSQcdShkmaPQQlIUnAO
-X-Gm-Gg: AZFdTZeazTpMDlkQlBxRPVhN+qVvpdri9xyLIa5A9II4bZFEUT3zVncGXDCanRO1flD
-	52Hl/lWXcc4v0oQLSxvTh8PiuoUP8qWmkvZozXjS+o6HGATLOYLLdFMEw2h4xv2aB477H+3MY8w
-	lJWo0uneBpjdRMTxbitewEghebDKb7WGwH6s0Z9Z7LvqTVII9KX0aUlswOFKP/ITHarS7sX242l
-	E+pfAixSDwbVNkqJ2nzViaeiA3UtBWTzF31u1lJorRMDAufH5JdHedxLPKwxk8pK1puNlmKwSdR
-	RUWG9S8k106/P5Fh/Aj2Mot9zzpepinXRxpO+vRC2FFqM3o/5ziqnFEMYpjFQNSx/1C8O4Q7b5B
-	IasCxsLbZELmYld4sqDNRc3q9dtwTSoDOFH3smQwnPXeeqVdjlDLMwrIMEnGWnLvWM9a6eL4S0/
-	nuO8AAsljZxnUT5+oHjo6ZTLcCHfG6ycbdoC5PQAyl6mMflUVCPC4EU8LgV7y+EOrvQfJRNHyM7
-	fiE+T+TzclK4mMos3UMnI6QfUNECfkGfc0OECSVHAyQe6S2LtEV3x62sSABSu6EGEvEpvJvHPzb
-	sbVnpu4BiDtsDvPduXMcgNLPOpuWx7SfaZUSeP+EFFDA5TTblLXh1iQRdK7pektPdyNhMMhQMPk
-	iKIY=
-X-Received: by 2002:a05:6a21:ed01:b0:424:9fc7:c5bb with SMTP id adf61e73a8af0-42b450daf9amr1169769637.69.1797576371567;
-        Thu, 17 Dec 2026 22:46:11 -0800 (PST)
-Received: from [192.168.0.226] ([38.34.87.7])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm8126793a12.1.2026.12.17.22.46.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:46:11 -0800 (PST)
-Message-ID: <c5e5d5ac75a274a634233c47d30f0aa558f2bf19.camel@gmail.com>
-Subject: Re: [PATCH bpf-next] selftests/bpf: Fix arena_htab segfault when
- the program fails
-From: Eduard Zingerman <eddyz87@gmail.com>
-To: Yonghong Song <yonghong.song@linux.dev>, bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko
- <andrii@kernel.org>,  Daniel Borkmann <daniel@iogearbox.net>,
- kernel-team@fb.com
-Date: Thu, 17 Dec 2026 23:46:09 -0700
-In-Reply-To: <20261211214537.41110-1-yonghong.song@linux.dev>
-References: <20261211214537.41110-1-yonghong.song@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+        bh=QY4OMUIfoJZs714zZyoIGsqVdRbqCf9q8ZWHmpJObxs=;
+        b=Lk8kFb3EVQfUSFN6fJtNxkL+zROVHTzges919MJ4ofOMf1yLHBMDQ+S82SVPO9ZfIY
+         a8CPF90VlTck0EdnSQj89r64If8umkKqLU+ENhH+GMhoZG9TeHX0PO2CbbClyzlFurdx
+         pR0SgKTXyYuhKKCMs3v8PaLIk9uDZc8Xcu5M9fN1Lj4tPt2RHMkJ0hVeYpKlvIf/DNxv
+         8m61IUBVDwa/ij3UWKkp0F5tbwmvksAxuddSw8J9uo3KsVHoTuAoni0ZF4WrFjfL5/g9
+         CtgyfWzsFPXZIlbYNlGdTcdxA6NfLXD5XUuwfEZADLcPpp8dBYWpVVWUL1Fw6SlBC8vY
+         iF6g==
+X-Forwarded-Encrypted: i=1; AL+hErHndcrG6+rXsIh7qA+9pRESEvyKbU9BJZJPSVqawMyOZWF19GqrZZ6iZWwyijeQth/YMsE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyNbH1NAUnqePM2M0XWA8TmMWJcf8R8BJn8TE505J6kovsjp/F
+	l/ON2xmHPsymnY/T9DJW0IM57CF5qPo21XP+NKXxypGnqac3Dl+VwikSIT/w+Rcu+EUswS5CAb+
+	a+XwT7gyhyvGu2I3ossAW/WPgaXvv9yKchS1oe7Rqfw==
+X-Gm-Gg: AZFdTZfBTEad/l0ZxyYpSSvS7u7woahdErdNJN/Ob3M9atr++WJ6WYtaX78xIDdJ6BY
+	kiEVnjz2CBBaL6RZy/h8phOsce6jv0c5tQ0gY/BlMt4Q7rlE9Tc28h2w6r0C5pCrB5Z8SGw8gnb
+	0cIt0RMHkSoC4vBEePAKJmGjlQBqFDhuX4IvmEAyCQtpzXuqZuqy5SV2bzP8k5tNV24Pdr3KrkQ
+	2s7uVXacyiMiZLoSMHB7mgE7Xz/winQyIU/dhqJNJ4WZFP/gdI2wNNaaizKWSODoQGmNQsq7hQp
+	svfDgGAgWX3JWOnxKtYDg8bgPiVjv0ovajOmj+UvaiAtI3Cavwup6aB35QcO5oqg4yATVWlooG3
+	haKp7UBYAmWIItPXPfuLYj9R6XKN8ebQsJKFvPAMpoc6gqiRYSAnKjD+zVSXzhDiBK09dvxpUv/
+	kgJxuUHWAIfcJdjM8jLg==
+X-Received: by 2002:a05:6214:2685:b0:921:5fda:931c with SMTP id
+ 6a1803df08f44-924534e2eeemr87720756d6.33.1797576669889; Thu, 17 Dec 2026
+ 22:51:09 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,61 +105,84 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
+ <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com> <dd5c1c7c-354b-42ce-9e71-25c76c044a75@linux.dev>
+ <DNHM77LQM2YG.39LDH8WJ0AC1@gmail.com> <0a83445a-3f5f-4aaa-b9ea-10f561518071@linux.dev>
+In-Reply-To: <0a83445a-3f5f-4aaa-b9ea-10f561518071@linux.dev>
+From: Emil Tsalapatis <emil@etsalapatis.com>
+Date: Fri, 18 Dec 2026 06:50:59 +0000
+X-Gm-Features: Aa3M54rcGz9fzi3SipECEc2VKU4vt4tAHI8K__vv5TdWBJ8f6En_D3I6M1Q8eAA
+Message-ID: <CABFh=a5np8-9gRD2TriW=VqFo1QgR2pwOoCUyr3ZY3KEi1vNKg@mail.gmail.com>
+Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, 
+	Jakub Sitnicki <jakub@cloudflare.com>, Sechang Lim <rhkrqnwk98@gmail.com>, 
+	Michal Luczaj <mhal@rbox.co>, Mattia Meleleo <mattia.meleleo@coralogix.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 2026-12-11 at 13:45 -0800, Yonghong Song wrote:
-> When the program of arena_htab fails, test_progs crashes:
->=20
->   test_arena_htab_llvm:PASS:arena_htab__open_and_load 0 nsec
->   test_arena_htab_llvm:PASS:ret 0 nsec
->   test_arena_htab_llvm:FAIL:retval unexpected error: 4294967171 (errno 95=
-)
->   #7/1     arena_htab/arena_htab_llvm:FAIL
->   #7       arena_htab:FAIL
->   Caught signal #11!
->   Stack trace:
->   ./test_progs(crash_handler+0x1f)[0x559d940cd13f]
->   /usr/lib/libc.so.6(+0x3e710)[0x7f40b878b710]
->   ./test_progs(+0x546e4)[0x559d93b156e4]
->   ./test_progs(+0x540d5)[0x559d93b150d5]
->   ./test_progs(serial_test_arena_htab+0x1b)[0x559d93b14c9b]
->   ...
->   Segmentation fault (core dumped)
->=20
-> Both subtests check the return value of bpf_prog_test_run_opts() and
-> the retval of the program, but go on either way and walk the hash
-> table at htab_for_user. The program sets htab_for_user only at its
-> end, so after a failure it is still NULL, and test_arena_htab_common()
-> dereferences it.
->=20
-> Here the program fails because the kernel cancels it. Since
-> commit 16a4ef70ff73 ("bpf: Cancel the program when the time of its own ma=
-y_goto is up"),
-> a program whose may_goto runs out of its 250ms is cancelled instead of
-> leaving the loop, and a cancelled syscall program returns -ECANCELED,
-> the 4294967171 above. The first loop of arena_htab inserts 100000
-> elements into an arena that is full after about 9000, and each failed
-> insert still allocates and frees a page in bpf_arena_alloc_pages().
-> The program runs for about 30ms normally and for about 160ms on a
-> kernel with lock debugging (LOCKDEP, PROVE_LOCKING, LOCK_STAT and
-> others). On a busy host it can then take longer than 250ms and be
-> cancelled.
->=20
-> Skip the walk when the run or the retval fails. The subtests then
-> report the failure, and test_progs goes on with the other tests:
->=20
->   test_arena_htab_llvm:PASS:arena_htab__open_and_load 0 nsec
->   test_arena_htab_llvm:PASS:ret 0 nsec
->   test_arena_htab_llvm:FAIL:retval unexpected error: 4294967171 (errno 95=
-)
->   #7/1     arena_htab/arena_htab_llvm:FAIL
->   test_arena_htab_asm:PASS:arena_htab_asm__open_and_load 0 nsec
->   test_arena_htab_asm:PASS:ret 0 nsec
->   test_arena_htab_asm:FAIL:retval unexpected error: 4294967171 (errno 95)
->   #7/2     arena_htab/arena_htab_asm:FAIL
->=20
-> Signed-off-by: Yonghong Song <yonghong.song@linux.dev>
-> ---
+On Fri, Dec 11, 2026 at 3:39=E2=80=AFPM Jiayuan Chen <jiayuan.chen@linux.de=
+v> wrote:
+>
+>
+>
+> On 12/11/26 12:22 PM, Alexei Starovoitov wrote:
+> > On Thu, Dec 10, 2026 at 08:11 PM Jiayuan Chen <jiayuan.chen@linux.dev> =
+wrote:
+> >> sk_skb verdict and sk_msg have real users, so I'd rather not disable
+> >> them. How about disabling only strparser here, and fixing the bare FIN
+> >> case with Eli's patch? The rest of the table is not strparser related,
+> >> I can resend those fixes without the strparser parts.
+> >
+> > Can you disable most of the sockmap and keep sk_skb/sk_msg only?
+>
+>
+> The map itself, as a container of sockets, is stable. What is not is
+> the sk_skb/sk_msg progs on top of it. They run on several protocols,
+> and TCP is the one I know is in use.
+>
+> So my idea is to disable the parser plus the corner cases below, and
+> fix the rest:
+>
+> bug                                       this patch  how to solve
+> ----------------------------------------  ----------  -------------------=
+-------
+> 1: copied_seq passes rcv_nxt              gone        -
+> 1: recvmsg() moves copied_seq back        stays       fix (few lines)
+> 3: empty sk_msg blocks recvmsg()          stays       disable empty redir=
+ect
+> 4: UAF of psock->cork with two senders    stays       fix (tx mutex)
+> 5: old data after reconnect               stays       disable reconnect
+> 6: redirect locks child before accept()   stays       disable redirect to=
+ child
 
-This haunts CI as well, should be landed.
+Can we try to make this case work without disabling the redirect? It looks
+possible and is needed if we want to use the sockmap to bounce data
+between local TCP sockets.
 
-Acked-by: Eduard Zingerman <eddyz87@gmail.com>
+> 6: map free locks child before accept()   stays       fix (unlink without=
+ lock)
+> 7: apply_bytes after a partial redirect   stays       later, not a memory=
+ bug
+> EPIPE on a bare FIN                       stays       skip empty skb in b=
+acklog
+>
+> Disabling the parser also makes 1, 5 and 6 easier. The copied_seq
+> accounting between read_sock and recvmsg() is gone, and so is
+> strp_done() on a child.
+>
+> The parser patch stays a single patch for bpf. The rest of the table
+> comes as one series after it.
+>
+> I'm fine with cutting more, but that needs more input on what is
+> still in use. UDP and af_unix are the next ones to look at.
