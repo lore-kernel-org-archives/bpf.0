@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599972;
-	b=o6+Ci0jHYhLj0bGH0IZHCJR78lPaTqOnDGpA43MFYm/1UGUBzbs04n9waaQIsrh6pMFJ
-	 ikFlNr3mmTDe/4Jt5CBmlzkdsLZRP4etZl9FJDr8wLfr4Uecm31WGKEOkIsyaQ5r2dnRq
-	 +YZs1uF2BDS3u7WPbItqwGLX4pYeZkj9pZGGKYn/4KXILISG7SzSGXYxUOxIS/SloPol9
-	 3Dj/mcP+FJQZYgbv97uVdTKRtMaQ8MlNPTJmAhYw5IH7WRCt5o96k4VcgQcMeiWJsxnOZ
-	 ulobhmSOnrzI0CBew5dyrRi8hdQyl86F0bSV3xgwQGU7oYsmfK0g312Q2m7EdJRK4FQ==
+	t=1797599978;
+	b=NBA+6+IS3r0PilpOsnRmFkEakjwxT8fSYyxPeiM7IXMvnBe7Devp4l0C7yQ1Wdgerszg
+	 JpmP+IX13XO8xTIsKysBgzUrcY2dR6KGfPZ2yi8/RLYP3UQYmHNSheBp8kFPJB7mEguco
+	 KYzXkDoJBoo4xOElUnXAmvNCcVZPRED/L6bCi0i4cZqlsqYboaqsl1J25QhqUpBXzVfjZ
+	 pPxarbdEwScpJjGl4yrw6u7iNHgjResYqja2GYAFtNwtyQClBx77IZmGtuavixatSgezI
+	 0S+lmmcayzPeb5x3ZLr9iThILRkpCvt634MUjCMEixEWB0EPAbN8Y252ZQQvMPv+MOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599978;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HcT8HJcKCTD0OdfQ8AneSBfg9eZVEY3rccPaBfxKulo=;
-	b=5EGzrUNfR7miW37eHMxSDWQ9kBFEIzntaoUm5kNOS2d9Ekm3KeNtBzdSQbE1i525Rkql
-	 vVH5czg08CwORgJHgjHQYZOqqpWeZgm+snxFdUifs71GIvMzADg35DHmg6jQps+NFgt7D
-	 bjQQiXf5CVjUugLK/rcRzkjjd654W/uVY84tK3teCp4HF7dOsMNutsYrXhNyKsako/OAV
-	 CbUOmzl8f/BJN20Ffc2OgdqxtCZmNzI1uxk9LsackgqOcoyp9ZIH4MIXM4pzGPWOMf7EN
-	 OPBl+MXZ1u8cSKNCPP74hRCXoAs/rvEgRT+XoLMbxlLf5aYyCldjz9Du89f1UEWVq0w==
+	bh=Xjnm4QwicG4zZ/7x1EVTwAL8ws7/hQEprNGwirQc/Co=;
+	b=V+6MvSivRJsv7h/3/MsXkx8ffKgvotvRT1CGUaoDPwp9nUbO700zaqBOK2tLbA3Fqv70
+	 07VgA6OW4z8RPurdjc5QetGoxZyRtTc03SR8bkI/3buLx3+j1/U//ZKLhPyUy/yOgUqkL
+	 x2qDyRoA1ZA3quBYQ215eVHR7boI4/xcfH++M8MvPuri1fn78zvL2RZVXdqTCYn/cz4Sg
+	 6QdMgq6U4KwuGxa/ZSiUZb1p4cM5+BkwctmUTIT6Twuo59zfeEPU0btyyzJsY2p/5vWem
+	 KsgkeXQ625t9WY86+CfuNuAaWviO3Twprq8zWXxMhiKBamJ9TThkWzoes0dNhusccsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hd2fmZ2M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSLDvbAw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62966606A32F;
-	Fri, 18 Dec 2026 13:19:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00AF606A32E;
+	Fri, 18 Dec 2026 13:19:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hd2fmZ2M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77BA61F000DB;
-	Fri, 18 Dec 2026 13:19:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSLDvbAw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B04BC1F000DB;
+	Fri, 18 Dec 2026 13:19:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599972;
-	bh=HcT8HJcKCTD0OdfQ8AneSBfg9eZVEY3rccPaBfxKulo=;
+	s=k20260515; t=1797599978;
+	bh=Xjnm4QwicG4zZ/7x1EVTwAL8ws7/hQEprNGwirQc/Co=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hd2fmZ2M9DcAfDxTroy0Z5MCk591SGc4XISD8VON6q/QL/3tTZxfoLvfGRV3XRhbg
-	 PqDYwVnbbuHHGnLyFV43SNIiYRjnW5D3Cb61s+UekEWkf0y+a/MWzEPjyYZDmM/ZJC
-	 xfly1DqBe3ybEYzrvXBjl82JZvMdpFJ9HU3yLRrCRPf3v3l2MpDNpuYxOzlZCOy4ix
-	 8i3SgFfjJhVw36CmKtb1AubNkplLRSUDciW4D7RamwjgpN9qq/GsEmt8oWAm0dpCJv
-	 w1hDXuxviP+uxNhvEGmn/Iq/dJkqpwVCmTr77nDc5jCVI3xYORmb0QlREYk3sJyaNV
-	 tYfwsn/enxKXA==
+	b=TSLDvbAw/h9/v6/Ar5mWzC5Lhpg1upARNDN8ZLg42a/loHzncclRn1Q59wBQUytUx
+	 dXO/NBGfO1xK3lO8c4JA6rfBZdzTTQqE3cWbcLutu/JBT2DU28cImXoxLr/t8LvnHH
+	 nOS2Zz7AruUJEqo8ImoCIIWBg9jEDX0AXYx6haiEFn3CJzHXBP2v0bPAsw6b8LwfCg
+	 oHCJERisBPWWKtULkNiOk3XzBZSasxg8B0dD43xvRAVoLUS6WcJm2PSQQDm1hYjTXD
+	 dWfrZoIoIwcVUSV7fxoTzAZi/yG0qL9ops8//1MNxUGxVLREmVblAfyncK2t88ORAE
+	 Ti2x49Wu4OHmw==
 From: Jesper Dangaard Brouer <hawk@kernel.org>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -69,9 +69,9 @@ Cc: andrew+netdev@lunn.ch,
 	ecree.xilinx@gmail.com,
 	habetsm.xilinx@gmail.com,
 	ihuguet@redhat.com
-Subject: [PATCH net-next v2 1/5] sfc: fix core_txq mapping with efx_separate_tx_channels
-Date: Fri, 18 Dec 2026 14:19:14 +0100
-Message-ID: <20261218131918.595978-2-hawk@kernel.org>
+Subject: [PATCH net-next v2 2/5] sfc/siena: fix core_txq mapping with efx_separate_tx_channels
+Date: Fri, 18 Dec 2026 14:19:15 +0100
+Message-ID: <20261218131918.595978-3-hawk@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218131918.595978-1-hawk@kernel.org>
 References: <20261218131918.595978-1-hawk@kernel.org>
@@ -88,53 +88,54 @@ Content-Transfer-Encoding: 8bit
 
 This is an offset bug, and it only shows with the non-default module
 parameter efx_separate_tx_channels=1. Then the TX channels start at
-efx->tx_channel_offset. efx_hard_start_xmit() maps netstack queue i to
-channel tx_channel_offset + i, through efx_get_tx_channel().
-efx_init_tx_queue_core_txq() must invert that mapping, but it does not
-subtract the offset. So core_txq points at netdev queue
-tx_channel_offset + i, not at queue i.
+efx->tx_channel_offset. efx_siena_hard_start_xmit() removes the HIGHPRI
+range from the netstack queue index, and then maps queue i to channel
+tx_channel_offset + i, through efx_get_tx_channel().
+efx_siena_init_tx_queue_core_txq() must invert that mapping, but it
+does not subtract the offset. So core_txq points at netdev queue
+tx_channel_offset + i (plus n_tx_channels for HIGHPRI), not at the
+queue the netstack sends on.
 
 The driver then applies its backpressure (queue stop and BQL) to the
 wrong queue. That queue is at or above real_num_tx_queues, and the
 netstack never sends on it. The queue the netstack sends on is never
 stopped, so packets build up in the NIC ring, not in the qdisc. A
 qdisc like fq_codel then has nothing to manage. When XDP borrows the
-netstack TX queues, HARD_TX_LOCK() in efx_xdp_tx_buffers() also takes
-the lock of the wrong netdev queue.
+netstack TX queues, HARD_TX_LOCK() in efx_siena_xdp_tx_buffers() also
+takes the lock of the wrong netdev queue.
 
-The offset was lost when commit a81dcd85a7c1 ("sfc: assign TXQs without
-gaps") changed core_txq from tx_queue->queue / EFX_TXQ_TYPES to the
-channel number. Before that, efx_set_channels() had subtracted
-tx_channel_offset from tx_queue->queue.
+Siena got this code when it was split out of sfc. sfc lost the offset
+in commit a81dcd85a7c1 ("sfc: assign TXQs without gaps").
 
-Subtract tx_channel_offset, as ef100_tx_init() already does. Only
-channels at or above tx_channel_offset have TX queues, so the result
-does not underflow. With the default efx_separate_tx_channels=0, the
-offset is 0 and nothing changes.
+Subtract tx_channel_offset. Only channels at or above tx_channel_offset
+have TX queues, so the result does not underflow. With the default
+efx_separate_tx_channels=0, the offset is 0 and nothing changes.
 
 A local Sashiko review found this while reviewing a dev_watchdog()
 change. Code reading confirmed it. Compile-tested only.
 
-Fixes: a81dcd85a7c1 ("sfc: assign TXQs without gaps")
+Fixes: d48523cb88e0 ("sfc: Copy shared files needed for Siena (part 2)")
 Reported-by: Sashiko <sashiko-bot@kernel.org> # Running on a local machine
 Link: https://lore.kernel.org/all/CAM0EoMmdp2QQHJFMvY5oUND5g8cc3TCfa9Rw5-fHTa3QMR6cUg@mail.gmail.com/
 Suggested-by: Jamal Hadi Salim <jhs@mojatatu.com>
 Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
 ---
- drivers/net/ethernet/sfc/tx.c | 3 ++-
+ drivers/net/ethernet/sfc/siena/tx.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/sfc/tx.c b/drivers/net/ethernet/sfc/tx.c
-index ea0fc1000476..5e308616dc15 100644
---- a/drivers/net/ethernet/sfc/tx.c
-+++ b/drivers/net/ethernet/sfc/tx.c
-@@ -596,5 +596,6 @@ void efx_init_tx_queue_core_txq(struct efx_tx_queue *tx_queue)
- 	/* Must be inverse of queue lookup in efx_hard_start_xmit() */
+diff --git a/drivers/net/ethernet/sfc/siena/tx.c b/drivers/net/ethernet/sfc/siena/tx.c
+index 67c77d67d984..45deb5c048de 100644
+--- a/drivers/net/ethernet/sfc/siena/tx.c
++++ b/drivers/net/ethernet/sfc/siena/tx.c
+@@ -350,7 +350,8 @@ void efx_siena_init_tx_queue_core_txq(struct efx_tx_queue *tx_queue)
+ 	/* Must be inverse of queue lookup in efx_siena_hard_start_xmit() */
  	tx_queue->core_txq =
  		netdev_get_tx_queue(efx->net_dev,
--				    tx_queue->channel->channel);
+-				    tx_queue->channel->channel +
 +				    tx_queue->channel->channel -
-+				    efx->tx_channel_offset);
++				    efx->tx_channel_offset +
+ 				    ((tx_queue->type & EFX_TXQ_TYPE_HIGHPRI) ?
+ 				     efx->n_tx_channels : 0));
  }
 -- 
 2.43.0
