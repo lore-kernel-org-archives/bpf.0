@@ -1,99 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797586694;
-	b=V7xK7LZl9gLHnD2Kyjah3I+jdDLkv6KXn7LUFzzkuoE/CIeJIcsxBI9yToGOtWd36drP
-	 lOdSrEfec6sg+f+it3xPaenAngdZjqtVJdX+wbadwy3U/4RmWlX5Hy56+QLal/uIqOuNE
-	 I8z/ysk02qiqAZKnQUVZ9Jlp6DI8hkdyfl18dcm8k4awEWI/4xFgHcM9qRZT13MKjcSco
-	 /lzkMrtem14Bk7wS6Lvte1h7Hfb40jIv510yPp1hMzC1R8rhfR40VGO+MIWpsBKAsHxNh
-	 VEIEEY7pis4RNvmy/gulVKr0wxFEEYlk/FgOapz1UJmwesw19ypP7OACRi5nf09kQWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586694;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4QYi/iMmyX5+l2UF3qra34kOfjJejSmPq7O3Bd+YzRg=;
-	b=G/k/llc4q3o5xQmy1xP2SH6ltUHN5IQ73Pv+w8Z1KErMRcQQqa5pZfKb1NzB8YEuADpB
-	 Cx9vvoCQBQTM562bYuHNsFzJBfhRXG0WXkVMJr0NEFtkGncs4t8rFOYT8hNHEqlwixCd9
-	 uHwyCl7Fmn1AGi6rwlH1cyY3fujW8+PqfL92y6VimTMYFrETzwLISQdnqwFMs6rVC4E7r
-	 LEXa7VHQ4lrBHiXjfg80aPeTXt5o0j5jJwinyIN6FfFyirew1so36BQb1II00inDEjiNs
-	 DgNobpBMQ54NDJ2AUL/OyR3maSrIe8ptKML1K9pWCUFJ3gi+9y6kuY7I7IY4YI4lpbw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=lUP4fhmQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797587041;
+	b=fZQbuqGMEXALPlAbHisOVRMngxYRfpwKJoyfv8AP+GXIGsr5vsg+XYi/5HK2yHSUlA8j
+	 HFrI4iSwFskJ2g3SngCGWlL0fSoIxaa9ixOTZXzicaYveTPSp/8MT/BKfqQTiL9xJb63R
+	 ZaAQ/H1TmJu7mldaeZQxMhrkPA3IEg5u6ceEQJDAu2gQU9d9AKV4TM4cECKmFCsqGWMN9
+	 IwKinsxznm+bOtg2rsVMYzrutXqK6dAjuVK/jZHGYgi5mRbgR3Ku1LNJkuhAaBhqqmxMf
+	 fEGJS3RCJAu0mNmAqwdKsp7dbv9kFyF2tU9hz595rt+1xX9ZLSktpNOEfvzD0u5MVLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587041;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=YE4XXtST8AIqzv0tgMR3tEQbPgDk5HRUcR80PxkFPVw=;
+	b=y4LvcU3yIMOq4vgJtpvvYIemWuOaNxu6VubnJUxyS7ZWuz+GN0r5b0JABGEpWUmr5Cru
+	 A6ZPis7PkfsfzmEBqbUFbFeNXhIF00M0ISbLcmxyCMv3re5tZffDhj8aw4aPyE1zPkMnI
+	 S5iGZsz2bS8QpvZNF/pn7DZxD7jAakVDdOrU7DrNeuTQRDZO2UfpYt7REJff6Z00pGJF+
+	 mGucYQVDOJ3wWOAi6QS2qETbk6JEhkE5ABmKQmQIdxl3NgHL00wCoYq2cwUpGy6OKe2xd
+	 cskc7uizxA/5U7unjFYyoqHjHhsnshuruxltwLh2iKtOUv6qzfWjVLH7qsw60s7Fwlg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L98iLsgY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75670606A331
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 09:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75670606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDD5606A32D;
+	Fri, 18 Dec 2026 09:44:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=lUP4fhmQ
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso264914b3a.1
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 01:38:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797586693; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZvKUOpbRFKHjLNRM4/NQP0p+KvY8QyNXF1ZcpSfvCCXn1LDoYsO8hc/N+9/zt1q8YB
-         ksIAziy3kcBwEkiCps97V8nvzwYKq+63ci65S6X80n+kz9aLeWkqAd5HUWNxIDmGGpnK
-         MonjNSqFDWTwMn01nqQp6mSwu1+iwKXCUVPoD2utrac2W5BglkQT3XqVKWqEp8zmj9Lf
-         NtOlYx02qQkYS64crLxB5ca+85tD7EW0xFeTup1VOc9MdarOR1G5mMpKcr+FZcJf/bXm
-         8aJaEsZw647dqhM2fQXw3SfeNtnI0CZNREKrLXX5tLwYB8gi4/yxT+U4aYFaAFFbtr2G
-         5hhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4QYi/iMmyX5+l2UF3qra34kOfjJejSmPq7O3Bd+YzRg=;
-        fh=jfTPtLiiK8XcVRbVqttuIsMJEd0I7GlDeZD/Vodzd14=;
-        b=OtPxlQVnSdp89hPk8fqg6cxcNd0drVvM2bgowGU7ryqRUIGPg9/vgG5kSwou/7hDoL
-         O0E0Mu81Y53avuU4UlT5KxHRSyYDyhPqQPjrgVd89GDefh5yB3affmw7G0dGlXrmkPts
-         L+Qt0BSvSX4hSCsdaTaa+7TS9qR5piOe539WsgA1ehTkQRxSrYiScdtk0uFn2CpT1syl
-         8mQK9djGGYTliew2a1XH1QSBLmXLhfNAFpnlluanG9DuWX5WUdH0f26joLGIQoAukEe+
-         4d4PcD+YGfa8i4OK8rfrppWA5nzWkkBihwj73AgbSCGhodO9gxr05tL2nv2tnEeyO+xq
-         hr5w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797586693; x=1798191493; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4QYi/iMmyX5+l2UF3qra34kOfjJejSmPq7O3Bd+YzRg=;
-        b=lUP4fhmQ7aulwmz2ZYICSFETQeEKWVzNC3dbfngBNz6Wj5vZa1P/7jQf6bSrGFetBX
-         g+/UZ0W0tIdQTDT2zDh+qTDsj8L56kD1CK25x8je8zWpuNehDu/3NFbkfkdE0aOg/EEy
-         R6/BMqMS89zUFehe/V4rBegZmHHtpETxez/fA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797586693; x=1798191493;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4QYi/iMmyX5+l2UF3qra34kOfjJejSmPq7O3Bd+YzRg=;
-        b=ATm+dSmzp+PS6/d0k9ngMB2tDyVX9bFWA+yDG2A1S+X0+8Mun/towvP7G9tYsm10XJ
-         GmdVr4m60OFZOofTA4RiWqRoLuk7+vAsXA1VoXmV6IIy6tEE25zF8J56g+F2ePJewzOy
-         9OP+jq54fwB7T0WJQf1eWx6jR937bt9N358AgAv7q03sX96fVDeMMFT9jbZ0d+sdbRTK
-         FvxqqKlvgopbc/vcH15542c+L20emDBwk6xD3srW9Gk++bksmTI7f8O17Z+i7gMkq7fX
-         iNSh3WycpVBIK1BHGwl+TyE23194dszQhygteWy8VGaX2tkwPRUtIYHGdKPYzhi6X7gp
-         rHTw==
-X-Forwarded-Encrypted: i=1; AL+hErFBC0Df8rDbgimgefAKMEfNM50v7PbOiIRFyxYMgwfBLKV1+hQvpOBJRIh3VdzQA/t+Lqs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1gMuddiWg8EuJWLKt3sotoSlNtfkB3gdmFH/N+SP5813CDVrQ
-	2UYwXxze6cOo5VRZKPQBJq5vg/pWLAisQgWHmOISQ+gBcNtSbTeWQAWGM0VdxiLLwMPoPm7n8lD
-	x5HPwYwbiNlN0Ev1aNCmtNEa0o1sZQdrn54jgrvnN
-X-Gm-Gg: AZFdTZflKzzMHoOEQvZ5d1rhi//CLBgmoldYFNV0C6e6jnFUTDmwE/ayYQE96ezHe3d
-	gydrABQF3KiDtoS7GuGK5TZeVqPnMyxnRuN1gdYHCCbBwyuoHhiOVvyC1KVu+qSObHz66Wyea7H
-	j4BQdM1q9CY29OTzSiy+VJdQvOSx0JMLpQ66t1242Q0SMyh6HwFH0M7Unmj+ozflVKq9/+R3KLT
-	1DklnE6YwjA5CbMcYiDMaZQarJxRwMo19c/FNbHu4RX08nUim5KAuY7xyy9Yp8AUEJxc85umNS3
-	k2kYrX1htmMFI5K11IDak5NQ9aD9QjLni2+SbweIjUy1EElum0BUz6nQNtUyHgjGDq3wU9tvpkC
-	m8T0H9C4fa4+x7vBZCLgKV9AqSi4fHo3fwvYQ3jpWMYE26qnAGe7XtFjVYI78W8w1lpQHGEGrvF
-	DtyqOM6Sa6RSdWnasFz+1NM2MAaQr8gmx7yuMbqWc3gF3RmH1ygwpzPKN0urqIc6BGSRiotxrMH
-	xRuWMwTh60Rwk9ks/sNlLHeEpaz
-X-Received: by 2002:a05:6a00:2308:b0:8e1:fe62:67d8 with SMTP id
- d2e1a72fcca58-8f187dfffaamr4122915b3a.10.1797586692415; Fri, 18 Dec 2026
- 01:38:12 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L98iLsgY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF161F000D9;
+	Fri, 18 Dec 2026 09:43:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797587041;
+	bh=YE4XXtST8AIqzv0tgMR3tEQbPgDk5HRUcR80PxkFPVw=;
+	h=From:To:Cc:Subject:Date;
+	b=L98iLsgY8GrfZuvfW4gzVl4Rf6DBnTOX71t1PEljm90vH0BOS4ruBxSL4+NHQ4o7M
+	 7WamyhW4gvYOdUY51waSe5XoETkKOO55wy+D/zDwqN9QiuJjW+9UVUUtmSsZ/bu8jk
+	 cJ7fyCVuBnKHr75On+Cpoo6bxh9nXqL1y6b4aQCXplPp6rWQddrxgFBWLDvq/XgrHp
+	 v3rNYhH7QbtmnjHvrO8eRQ6wkqpXc1h3U76ZDSW/SJn3/DiY5NtmsBbDXLHwr4CGC3
+	 8oRj/0XeiW8HgKOxhFmNGGrmeEu8rh6wIFBVVS0G0eNl5tzievlXlsxaQg9mrPwGs7
+	 Ac9MljWgaVWEQ==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Simon Horman <horms@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Tirthendu Sarkar <tirthendu.sarkar@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	intel-wired-lan@lists.osuosl.org
+Subject: [PATCH net v3] xsk: use pinned UMEM pages for zero-copy Rx frags
+Date: Fri, 18 Dec 2026 10:43:49 +0100
+Message-ID: <20261218094350.962097-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,113 +73,213 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217225712.4006907-1-hawk@kernel.org> <20261217225712.4006907-2-hawk@kernel.org>
-In-Reply-To: <20261217225712.4006907-2-hawk@kernel.org>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Fri, 18 Dec 2026 04:38:00 -0500
-X-Gm-Features: Aa3M54o5uGI9CqokQjUOroHR-ZT_ikX9K78Qbtxuak-dyUtTPWoSG0CsJ8WwYXg
-Message-ID: <CAM0EoMmdp2QQHJFMvY5oUND5g8cc3TCfa9Rw5-fHTa3QMR6cUg@mail.gmail.com>
-Subject: Re: [PATCH net-next 1/3] net: sched: limit dev_watchdog() scan to real_num_tx_queues
-To: Jesper Dangaard Brouer <hawk@kernel.org>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	tianyi.gao@linux.dev, jiri@resnulli.us, willemb@google.com, ast@kernel.org, 
-	daniel@iogearbox.net, john.fastabend@gmail.com, sdf@fomichev.me, 
-	bpf@vger.kernel.org, kernel-team@cloudflare.com, 
-	simon.schippers@tu-dortmund.de, j.koeppeler@tu-berlin.de, 
-	toshiaki.makita1@gmail.com, mkroemeke@cloudflare.com, matt@readmodwrite.com, 
-	alex.austin@amd.com, andy.moreton@amd.com, linux-net-drivers@amd.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 5:57=E2=80=AFPM Jesper Dangaard Brouer <hawk@kernel=
-.org> wrote:
->
-> dev_watchdog() checks every allocated TX queue, but only the active
-> queues can stall traffic. On devices with many unused queues, each
-> watchdog run does unnecessary work.
->
-> A device has two TX queue counts:
->
->  - num_tx_queues: the queues allocated when the device is created.
->    This number does not change.
->  - real_num_tx_queues: the queues in use. The driver sets it, for
->    example on an ethtool channel change. It is never larger than
->    num_tx_queues.
->
-> Several drivers allocate queues for their largest configuration, and
-> use far fewer by default:
->
->  - mlx5 allocates 8 TX queues per channel, one per traffic class, plus
->    up to 256 queues for HTB offload on devices that support it.
->    Without traffic classes and HTB, it uses one queue per channel.
->    With 64 channels, it allocates at least 512 queues and uses 64.
->  - bnxt allocates 8 TX queues per interrupt vector, one per traffic
->    class. Without traffic classes, it uses one queue per channel.
->  - veth allocates num_possible_cpus() queues and uses 1, since commit
->    9d3684c24a52 ("veth: create by default nr_possible_cpus queues").
->
-> dev_watchdog() runs every watchdog_timeo (5 seconds by default) on
-> each device that has ndo_tx_timeout and carrier. It runs in timer
-> softirq context, under tx_global_lock, and reads one mostly cold
-> cacheline per allocated queue.
->
-> The netstack sends skbs only to the first real_num_tx_queues queues.
-> The core TX path (netdev_core_pick_tx(), netdev_cap_txqueue()) limits
-> the queue index, and netif_set_real_num_tx_queues() flushes the qdiscs
-> above the limit when it shrinks. A stopped queue there holds back no
-> packets. If the driver raises real_num_tx_queues again, the next
-> watchdog run checks the queue, and its old trans_start makes it time
-> out.
->
-> One exception: sfc EF10 and Siena with the non-default module parameter
-> efx_separate_tx_channels=3D1. They map each core_txq to its channel
-> number without subtracting tx_channel_offset, so the queues they stop
-> are at or above real_num_tx_queues, and dev_watchdog() no longer sees
-> them. That mapping is an existing sfc bug; ef100 subtracts the offset.
->
-> Scan only the first real_num_tx_queues queues.
->
-> Suggested-by: Sashiko <sashiko-bot@kernel.org> # Running on a local machi=
-ne
-> Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
-> ---
->  net/sched/sch_generic.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
-> index d2e0d20f3ba1..2caff3468c38 100644
-> --- a/net/sched/sch_generic.c
-> +++ b/net/sched/sch_generic.c
-> @@ -576,7 +576,7 @@ static void dev_watchdog(struct timer_list *t)
->                         unsigned long trans_start;
->                         unsigned long oldest_start =3D jiffies;
->
-> -                       for (i =3D 0; i < dev->num_tx_queues; i++) {
-> +                       for (i =3D 0; i < dev->real_num_tx_queues; i++) {
->                                 struct netdev_queue *txq;
->
->                                 txq =3D netdev_get_tx_queue(dev, i);
+From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 
-Probably already discussed - but why not just fix sfc driver?
+xsk_buff_add_frag() passes xdp->data to virt_to_netmem(), but the
+address is in the UMEM vmap(). With CONFIG_DEBUG_VIRTUAL=y, the
+SEND_RECEIVE_9K_PACKETS case of the AF_XDP selftests BUGs on E810 and
+X710 in netdev CI, without kernel changes or error injection.
 
---- a/drivers/net/ethernet/sfc/siena/tx.c
-+++ b/drivers/net/ethernet/sfc/siena/tx.c
-     @@ -350,7 +350,8 @@ void efx_siena_init_tx_queue_core_txq(struct
-efx_tx_queue *tx_queue)
-        /* Must be inverse of queue lookup in efx_siena_hard_start_xmit() *=
-/
-        tx_queue->core_txq =3D
-          netdev_get_tx_queue(efx->net_dev,
-     -            tx_queue->channel->channel +
-     +            tx_queue->channel->channel -
-     +            efx->tx_channel_offset +
-                  ((tx_queue->type & EFX_TXQ_TYPE_HIGHPRI) ?
-                   efx->n_tx_channels : 0));
-      }
+ kernel BUG at arch/x86/mm/physaddr.c:28!
+ RIP: 0010:__phys_addr+0x3a/0x50
+ Call Trace:
+  <IRQ>
+  ice_clean_rx_irq_zc+0x16a/0xba0 [ice]
+  ice_napi_poll+0x2b3/0xfa0 [ice]
+  __napi_poll+0x2c/0x1e0
+  net_rx_action+0x122/0x2a0
 
-cheers,
-jamal
+Without the debug check, x86-64 gets the right address by accident.
+Other architectures can access unrelated memory. Before v6.14, ice and
+i40e open-coded the same translation, so older kernels need driver
+fixes.
 
-> 2.43.0
->
+Look up the pinned page in umem->pgs[] instead. Headroom can push the
+data onto the next page.
+
+Frag consumers use the linear map of that page. Require lowmem, and
+for a frag spanning two pages, adjacent page addresses, which also
+covers KASAN tags. Any fill entry of a multi-buffer zero-copy pool can
+become a frag, so check page crossings on fill and refuse highmem
+UMEMs at bind. Other pools still get oversized frames as chains, so
+check their frags as they arrive.
+
+Leave the DMA contiguity check alone. Tx and pools without
+multi-buffer only need DMA contiguity.
+
+Multi-buffer zero-copy pools now drop fill entries that cross into a
+non-adjacent page as invalid. On 32-bit HIGHMEM, such a bind falls
+back to copy mode, or fails if XDP_ZEROCOPY is set. In other pools, a
+failing frag splits the frame, as with too many frags.
+
+Fixes: 1bbc04de607b ("ice: xsk: add RX multi-buffer support")
+Fixes: 1c9ba9c14658 ("i40e: xsk: add RX multi-buffer support")
+Acked-by: Alexander Lobakin <aleksander.lobakin@intel.com>
+Signed-off-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Signed-off-by: Björn Töpel <bjorn@kernel.org>
+---
+Changes since v2
+- Point Fixes: at the ice and i40e commits that first translated the
+  vmap() address, and say that older kernels need driver fixes (Olek,
+  Sashiko).
+- Refuse multi-buffer zero-copy at bind if the UMEM has highmem pages,
+  instead of dropping every highmem fill entry (Sashiko).
+- Drop the highmem check from aligned fill validation.
+- Fix the libeth kernel-doc for the failure case. Adding a frag can
+  fail for other reasons than a full frag array.
+
+Changes since v1
+- Keep XSK_NEXT_PG_CONTIG_MASK DMA-only. Check possible frag access
+  during fill validation for multi-buffer zero-copy pools (Björn,
+  Sashiko).
+- Check PageHighMem() and compare tagged linear addresses instead
+  of PFNs. Skip headroom when determining the span (Sashiko).
+- Check frags as they arrive on pools without multi-buffer. They skip
+  the fill check, but still get oversized frames as chains.
+- Describe the possible effect beyond x86-64 (Sashiko).
+
+v2: https://lore.kernel.org/netdev/20261216102400.1409776-1-bjorn@kernel.org/
+v1: https://lore.kernel.org/netdev/20261204160411.1167875-1-maciej.fijalkowski@intel.com/
+
+ drivers/net/ethernet/intel/libeth/xsk.c |  4 ++--
+ include/net/xdp_sock_drv.h              | 29 +++++++++++++++++++++++--
+ net/xdp/xsk_buff_pool.c                 | 28 ++++++++++++++++++++++--
+ 3 files changed, 55 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/libeth/xsk.c b/drivers/net/ethernet/intel/libeth/xsk.c
+index 4882951d5c9c..1cb5bddbc252 100644
+--- a/drivers/net/ethernet/intel/libeth/xsk.c
++++ b/drivers/net/ethernet/intel/libeth/xsk.c
+@@ -47,8 +47,8 @@ EXPORT_SYMBOL_GPL(libeth_xsk_buff_free_slow);
+  * External helper used by libeth_xsk_process_buff(), do not call directly.
+  * Frees both main and frag buffers on error.
+  *
+- * Return: main buffer with attached frag on success, %NULL on error (no space
+- * for a new frag).
++ * Return: main buffer with attached frag on success, %NULL if the frag could
++ * not be added.
+  */
+ struct libeth_xdp_buff *libeth_xsk_buff_add_frag(struct libeth_xdp_buff *head,
+ 						 struct libeth_xdp_buff *xdp)
+diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
+index 4026d6eaa72f..ff7f96dcf875 100644
+--- a/include/net/xdp_sock_drv.h
++++ b/include/net/xdp_sock_drv.h
+@@ -157,22 +157,47 @@ static inline void xsk_buff_free(struct xdp_buff *xdp)
+ 	xp_free(xskb);
+ }
+ 
++static inline bool xsk_frag_mapped(struct xsk_buff_pool *pool, u64 addr)
++{
++	struct page **pgs = &pool->umem->pgs[addr >> PAGE_SHIFT];
++
++	if (PageHighMem(pgs[0]))
++		return false;
++	if (offset_in_page(addr) + pool->frame_len <= PAGE_SIZE)
++		return true;
++
++	return !PageHighMem(pgs[1]) &&
++	       page_address(pgs[0]) + PAGE_SIZE == page_address(pgs[1]);
++}
++
+ static inline bool xsk_buff_add_frag(struct xdp_buff *head,
+ 				     struct xdp_buff *xdp)
+ {
+ 	struct xdp_buff_xsk *frag = container_of(xdp, struct xdp_buff_xsk, xdp);
++	struct xsk_buff_pool *pool = frag->pool;
+ 	const void *data = xdp->data;
++	struct page *page;
++	u64 addr;
+ 
+ 	/* Duplicate fill ring entries map to the same xskb in aligned mode */
+ 	if (unlikely(xdp == head || !list_empty(&frag->list_node)))
+ 		return false;
+ 
+-	if (!__xdp_buff_add_frag(head, virt_to_netmem(data),
++	/* data points into the UMEM vmap(). Pools without multi-buffer skip
++	 * the fill check, but still get oversized frames as chains.
++	 */
++	addr = data - pool->addrs;
++	if (unlikely(!(pool->umem->flags & XDP_UMEM_SG_FLAG)) &&
++	    !xsk_frag_mapped(pool, addr))
++		return false;
++
++	page = pool->umem->pgs[addr >> PAGE_SHIFT];
++	if (!__xdp_buff_add_frag(head, page_to_netmem(page),
+ 				 offset_in_page(data), xdp->data_end - data,
+ 				 xdp->frame_sz, false))
+ 		return false;
+ 
+-	list_add_tail(&frag->list_node, &frag->pool->xskb_list);
++	list_add_tail(&frag->list_node, &pool->xskb_list);
+ 
+ 	return true;
+ }
+diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
+index a1951582e5f7..790ad8f4df3a 100644
+--- a/net/xdp/xsk_buff_pool.c
++++ b/net/xdp/xsk_buff_pool.c
+@@ -169,6 +169,19 @@ static void xp_disable_drv_zc(struct xsk_buff_pool *pool)
+ 	}
+ }
+ 
++/* Multi-buffer zero-copy frags are reached through the linear map. */
++static bool xp_umem_has_highmem(struct xdp_umem *umem)
++{
++	u32 i;
++
++	for (i = 0; i < umem->npgs; i++) {
++		if (PageHighMem(umem->pgs[i]))
++			return true;
++	}
++
++	return false;
++}
++
+ int xp_assign_dev(struct xsk_buff_pool *pool,
+ 		  struct net_device *netdev, u16 queue_id, u16 flags)
+ {
+@@ -229,7 +242,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
+ 	}
+ 
+ 	if (mbuf) {
+-		if (segs == 1) {
++		if (segs == 1 || xp_umem_has_highmem(pool->umem)) {
+ 			err = -EOPNOTSUPP;
+ 			goto err_unreg_pool;
+ 		}
+@@ -557,6 +570,17 @@ static bool xp_addr_crosses_non_contig_pg(struct xsk_buff_pool *pool,
+ 	return xp_desc_crosses_non_contig_pg(pool, addr, pool->chunk_size);
+ }
+ 
++static bool xp_check_rx_frag(struct xsk_buff_pool *pool, u64 addr)
++{
++	addr += xsk_pool_get_headroom(pool);
++	if (offset_in_page(addr) + pool->frame_len <= PAGE_SIZE)
++		return true;
++	if (!pool->dma_pages || !(pool->umem->flags & XDP_UMEM_SG_FLAG))
++		return true;
++
++	return xsk_frag_mapped(pool, addr);
++}
++
+ static bool xp_check_unaligned(struct xsk_buff_pool *pool, u64 *addr)
+ {
+ 	*addr = xp_unaligned_extract_addr(*addr);
+@@ -564,7 +588,7 @@ static bool xp_check_unaligned(struct xsk_buff_pool *pool, u64 *addr)
+ 	    *addr + pool->chunk_size > pool->addrs_cnt ||
+ 	    xp_addr_crosses_non_contig_pg(pool, *addr))
+ 		return false;
+-	return true;
++	return xp_check_rx_frag(pool, *addr);
+ }
+ 
+ static bool xp_check_aligned(struct xsk_buff_pool *pool, u64 *addr)
+
+base-commit: 210f0db78707eca357ab77be475bb32593532aa6
+-- 
+2.56.1
+
