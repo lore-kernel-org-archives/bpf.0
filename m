@@ -1,55 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561483;
-	b=OnjHjKQydAe4Y7f9N7uTJWsds+GcLtC+x0Na2kwxERsZP+EhUfBOa1DjqiceHZhnEKsq
-	 qWB7Qh+gwsC4yD/f40wmPdJWJc1+cTkCDZQdfpHnKD6mJohPhPOaLvMCBN7wFRfM52oMT
-	 G7Hgz2HyENTJzPI1/U6hNsrSBXDdHFvWf6UEDRJzruD3ljemiJ2Um7hnsEFpcGnsKZJHJ
-	 So7uLvLQxvD4M5mBbr33fpfJxJJQQro7Klg/rZ4nhgVVDVL0La/Ohc7ao4c/yiApD72pQ
-	 Mf5EqsyfGN8+klmWbGkfvhljmZya3wZmUEwCHKkdschxNIfuKY2XA4xWuJlJriHG7+w==
+	t=1797561638;
+	b=iWOR2hueaZlxXV2y33de+JU5kA+u8zxrHP38rAc9V0iwYEstT073fxgS4QUsQCDjz8EU
+	 ylPnm52gyaL810GHqSMlU0aLoLwEvc8eW2GYjHHGTB3twrrB3Hk6XK/ETCSn6Lz0L3GXu
+	 jza6GaQs/bCcx1yHPEHeN2yI8gUzFfPgGxN5/puTzqEmlq7rO4y+wOQ6KyMbXNrdO2qn4
+	 zbO061ciYk9Epl6mHD6wReIHIYdAtuYYrV6Y2n69ysSM9iOVsz9LG0EQHMK38jsAfuJlg
+	 V42etnvzOgAxL+FeTcH6LLfHfwAu6mVpScckFAKk0P9RRl44AI/SiMMaZ1u8G0Z2LYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561483;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KSYul4/pd7QPp9s9sH3yYpTsVEUJ2oxmLGov9zKBaRo=;
-	b=yzHaiWm4mXO3IOw9RyiYsTILD/4/UIMTdGC5WSClNcLdf1BIHsLALDf2BzIxMAKUOaZn
-	 7P4dDG8yxIuFkSKuuiyICfiK6MMo1OlO2aes6hEqB5QVTBep04YCRpsmRZgVLMzPai261
-	 k6M2kMgj2XQsF5HPDb1of9P+BQ6LUHUfWggUTKPS7GInZirjZS7G50A7O18FRILmly9AW
-	 2FGIaAFv4745xnjqJzGUv10IZu+Y3rBjl6DsaeLoh927iQxDl48QcE4U5xZpxYZKdwt9t
-	 HxiDmrWGOoaBXbleUv5FlVKnpUBfHxE0cRU7Ws8Op4SkBaynjuMKl32wNAP67+olFBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561638;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=f8eFHUic9iencaceFGZQP+HqrRCm6rm2xZlMzOqRmXc=;
+	b=oh3YLReAhQMFbEgT1l9lTMj2Y1WRX1sE9+AA/ZEpeP5xETfet9w/M+SHEBUIXI4VFnOZ
+	 gQpoTLauQjPtaLEDV4s7/nfZk3NcesAB2BY4f3q0PeN4sKP7t7Mf1WU2oKXjrMw4b8T53
+	 YDwfz0NrWig8DTrM49oGl71QggWX7RfO7qe2pyCpOJBDIxD0daN8xUkpQFHkHsHFNWnw5
+	 ngy0KIpm3arJpLaNs12k6PbNKz8mqLdlK7OUzuaMPUB9cgy3n8xulZeN1LHY3VJ3JR6Mb
+	 TQ85C7f8NZ8Iji/UYc910Z7vUlsXBVezIBK5MFQReEuo5bgUHly463ptT3JnO/1rKhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxFrrSJ0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189EF606A336
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 02:38:02 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=LTcezGHU;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCB8E606A31D;
+	Fri, 18 Dec 2026 02:40:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCB8E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxFrrSJ0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD77A1F008B5
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 02:38:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797561482;
-	bh=KSYul4/pd7QPp9s9sH3yYpTsVEUJ2oxmLGov9zKBaRo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZxFrrSJ0RZTHnVyInWaxie9GChNG6agXF1ZQ8HWifHdfSDKvNbxQrCV/xl++fY2ZI
-	 mCaBIzAwZuzC0OFEMGHsV3xhZ1J6rBGjymzfjkfJgxyBzfo7G2YNYSA5rGgjcAntPU
-	 zG7Md2fPa3LMGpQi0sbTkDPI2pQ9Gf0Al1asGoOddgxRr0durlap4Q2QGF7Fmar3wa
-	 r8t4q3HtdpvEFoW5kod+bBH3Tq+MZAse1H5+jvQW8AQRn71WNwK/Zqo9FcbtD5N1HK
-	 TMQBBCkQOrHhXULgxKokEv1apgIapH/qGRsCfCl86YQSf01A7EC1odLjC5N5QRhlxN
-	 +fHioosmNM7vA==
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c566b9e2899so267223066b.0
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:38:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHGIz+cXcumjh+xW0apo5K0rsuZ7Ca2knT71NRLdfIfE8mWYlCqWL3xojnD4+/k7EI4PAA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGED5fHdSvUE3/Mb7/TOvkOP8dLWIv5l3ijfNdxc8CB2Z8L9Ruw
-	KfT6L/HNfeIVTxUeNRT9u7XM7AatfqulHetsSDdLg42j8sEtAY/14tgTZTZ3ZHiGn61ssMDtjr7
-	163rvHTno8X4k2EtP2d89wfJcUJfFQYU=
-X-Received: by 2002:a17:907:3fa6:b0:c3f:d912:ff8e with SMTP id
- a640c23a62f3a-c56a359d889mr271714666b.16.1797561481387; Thu, 17 Dec 2026
- 18:38:01 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=LTcezGHU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=LTcezGHUQQt8gABMyCrhTOIxuOx2PmU0FsQMsgehEAHG4gSzcca6rX42PjojOZOVOMOGSnhCJoa+T
+	 ADLt8ArWt3xUreujE/ejPmzGPpciBcdr+NM6jYzqyE8QiunOzEMWI2nJDvpcPfRnqdzw79/zCuVnur
+	 g0aPjTeNuL7/FiOM=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b249d0b325-c1cc8;
+	Fri, 18 Dec 2026 10:40:12 +0800 (CST)
+X-RM-TRANSID:2ee86b249d0b325-c1cc8
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b249cf823b-cb957;
+	Fri, 18 Dec 2026 10:40:12 +0800 (CST)
+X-RM-TRANSID:2ee36b249cf823b-cb957
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	Yunjian Wang <wangyunjian@huawei.com>,
+	Zhao Gongyi <zhaogongyi@bytedance.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	bpf@vger.kernel.org,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v3] vhost_net: make the XDP batch path drop bad TX packets like sendmsg()
+Date: Thu, 17 Dec 2026 18:39:52 -0800
+Message-ID: <20261218023952.23072-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,155 +87,64 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201095106.468000-1-dongtai.guo@linux.dev>
- <20261201095106.468000-4-dongtai.guo@linux.dev> <20261217190121.GA603259@ax162>
-In-Reply-To: <20261217190121.GA603259@ax162>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 18 Dec 2026 10:37:49 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
-X-Gm-Features: Aa3M54oNUbQmAKtuv4YTlhbcO1hp7KEA5qY2cx2HmLyWuVrCcT-k90p8ZJ-Ca1Y
-Message-ID: <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
-Subject: Re: [PATCH v4 3/6] LoongArch: BPF: Add support for exceptions
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: dongtai.guo@linux.dev, yangtiezhu@loongson.cn, hengqi.chen@gmail.com, 
-	guodongtai@kylinos.cn, bpf@vger.kernel.org, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, ast@kernel.org, memxor@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 3:01=E2=80=AFAM Nathan Chancellor <nathan@kernel.or=
-g> wrote:
->
-> Hi Huacai,
->
-> + bpf folks from 0af9879da4c0 as an FYI
->
-> On Tue, Dec 01, 2026 at 01:51:03AM -0800, George Guo wrote:
-> > From: George Guo <guodongtai@kylinos.cn>
-> >
-> > In order to implement JIT support for BPF exceptions, bpf_throw() needs
-> > to find the frame of the exception boundary program by walking the
-> > stack, and then call the exception callback with the stack pointer and
-> > frame pointer of that frame.
-> >
-> > The stack walking is done by arch_bpf_stack_walk(), which was added by
-> > commit e7103e5e3bde ("LoongArch: BPF: Add arch_bpf_stack_walk()
-> > implementation") and only works with the ORC unwinder, so make
-> > bpf_jit_supports_exceptions() return true only if CONFIG_UNWINDER_ORC
-> > is enabled.
-> ...
-> >  arch/loongarch/net/bpf_jit.c | 82 +++++++++++++++++++++++++++++++++---
-> >  1 file changed, 76 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.=
-c
-> > index eafa8e8d3e15..04b40558a859 100644
-> > --- a/arch/loongarch/net/bpf_jit.c
-> > +++ b/arch/loongarch/net/bpf_jit.c
-> > @@ -121,27 +121,45 @@ static void prepare_bpf_tail_call_cnt(struct jit_=
-ctx *ctx, int *store_offset)
-> >   *                            +-------------------------+
-> >   *                            |           tcc_ptr       |
-> >   *                            +-------------------------+
-> > - *                            |           arena         |
-> > - *                            |         (optional)      |
-> > + *                            |   $s6 (arena/exception) |
-> > + *                            |        (optional)       |
-> > + *                            +-------------------------+
-> > + *                            |           $s7           |
-> > + *                            +-------------------------+
-> > + *                            |           $s8           |
-> > + *                            |   (exception, optional) |
-> >   *                            +-------------------------+ <--BPF_REG_F=
-P
-> >   *                            |  prog->aux->stack_depth |
-> >   *                            |        (optional)       |
-> >   * current $sp -------------> +-------------------------+
-> >   *                                        low
-> >   *
-> > - * The area from $ra down to the optional arena slot is allocated on i=
-ts own
-> > + * The area from $ra down to the optional $s8 slot is allocated on its=
- own
-> >   * and addressed with small offsets from $sp or $fp. The BPF stack bel=
-ow
-> >   * it can be up to MAX_BPF_STACK_JIT bytes plus the may_goto slots, wh=
-ich
-> >   * do not fit the 12-bit immediate of addi.d, ld.d and st.d.
-> >   */
-> >  static int jit_save_area_size(const struct jit_ctx *ctx)
-> >  {
-> > +     const struct bpf_prog *prog =3D ctx->prog;
-> > +     /*
-> > +      * Exception boundary and callback programs must agree on the fra=
-me
-> > +      * layout: the callback reuses the boundary's frame to restore it=
-s
-> > +      * callee-saved registers, so the s6, s7 and s8 slots are always
-> > +      * reserved for them.
-> > +      */
-> > +     const bool is_exception_prog =3D prog->aux->exception_boundary ||
-> > +                                    prog->aux->exception_cb;
->
-> I think this change as commit 051542e6c760 ("LoongArch: BPF: Add support
-> for exceptions") in -next should be dropped/reverted, as it conflicts
-> with commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()"),
-> which appears to make this patch unnecessary?
-Hi, Tiezhu and George,
+Commit dc9c9e72ff3b ("vhost_net: avoid tx queue stuck when sendmsg
+fails") made handle_tx_copy() drop a packet that tun rejects instead of
+retrying it forever, but not on the XDP batch path used with unlimited
+sndbuf. A packet that vhost_net_build_xdp() rejects with -EINVAL or
+-EFAULT, e.g. one with a bad virtio-net header, is still retried forever
+there and the TX queue stalls.
 
-What's your opinion? If there are no objections I will drop this patch.
+Drop it there too. -ENOMEM is still retried later and -ENOSPC still
+takes the single packet path, as before.
 
-Huacai
+Found by code review. Tested with a bad packet followed by a good one on
+/dev/vhost-net: the queue stalled before, both packets complete after.
 
->
->   arch/loongarch/net/bpf_jit.c: In function 'jit_save_area_size':
->   arch/loongarch/net/bpf_jit.c:153:49: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_boundary'
->     153 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                 ^~
->   arch/loongarch/net/bpf_jit.c:153:82: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_cb'
->     153 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                                =
-                  ^~
->   arch/loongarch/net/bpf_jit.c: In function 'build_prologue':
->   arch/loongarch/net/bpf_jit.c:170:49: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_boundary'
->     170 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                 ^~
->   arch/loongarch/net/bpf_jit.c:170:82: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_cb'
->     170 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                                =
-                  ^~
->   arch/loongarch/net/bpf_jit.c:193:22: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_cb'
->     193 |         if (prog->aux->exception_cb) {
->         |                      ^~
->   arch/loongarch/net/bpf_jit.c: In function '__build_epilogue':
->   arch/loongarch/net/bpf_jit.c:292:49: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_boundary'
->     292 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                 ^~
->   arch/loongarch/net/bpf_jit.c:292:82: error: 'struct bpf_prog_aux' has n=
-o member named 'exception_cb'
->     292 |         const bool is_exception_prog =3D prog->aux->exception_b=
-oundary || prog->aux->exception_cb;
->         |                                                                =
-                  ^~
->   arch/loongarch/net/bpf_jit.c: At top level:
->   arch/loongarch/net/bpf_jit.c:2821:6: warning: no previous prototype for=
- 'bpf_jit_supports_exceptions' [-Wmissing-prototypes]
->    2821 | bool bpf_jit_supports_exceptions(void)
->         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
->   make[6]: *** [scripts/Makefile.build:303: arch/loongarch/net/bpf_jit.o]=
- Error 1
->
-> --
-> Cheers,
-> Nathan
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+v3:
+- Target net-next and drop the Fixes tag (Paolo), refer to dc9c9e72ff3b
+  in the changelog instead (Michael).
+- Keep the -ENOMEM retry as before, so memory pressure no longer sends
+  more packets through sendmsg() (Michael, Paolo).
+- Drop unlikely() (David).
+- Drop Jiaming's Reviewed-by, as the -ENOMEM handling changed.
+
+v2: https://lore.kernel.org/netdev/20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com/
+v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
+
+The issue was found with the help of an AI coding assistant.
+
+ drivers/vhost/net.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+index 2adfe3678f76..2701f6c325b0 100644
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -820,11 +820,15 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
+ 			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
+ 			if (!err) {
+ 				goto done;
+-			} else if (unlikely(err != -ENOSPC)) {
++			} else if (err == -ENOMEM) {
+ 				vhost_tx_batch(net, nvq, sock, &msg);
+ 				vhost_discard_vq_desc(vq, 1, ndesc);
+ 				vhost_net_enable_vq(net, vq);
+ 				break;
++			} else if (err != -ENOSPC) {
++				/* Bad packet: drop it, as sendmsg() would. */
++				pr_debug("Fail to build XDP buff: err %d\n", err);
++				goto done;
+ 			}
+ 
+ 			if (nvq->batched_xdp) {
+
+base-commit: 69a014e502b42d2fcc3e5d2e2340b06bbf0f7ebc
+-- 
+2.43.0
+
+
+
