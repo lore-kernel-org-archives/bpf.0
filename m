@@ -1,89 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602290;
-	b=bDCs9UJgX05y02QYPP4iH1OOtZeE9IFicEgtqvySGgr7lOrA1iEyeKjPQHB+LUpqDhGr
-	 A/FbpEdcf/TMHumfQ1d4rQp37POrrcwmAFvwAR3hdUaczCLLfjVZTRmuwDW6j6whypB0o
-	 Hb2xBCUvV4SJkqyqSP1rEfXJ2AIwdXLTri0n9WeCrLqWSyJ0CX00JarSkLHYH5QYRAMLN
-	 G60hoH/4CCc9a+q7cbP1NwwHam6ddAti9YQYXiL7vs+Rhjlxxi2hhRtlIOLczny91W+Il
-	 ZZjCE/qXZYvAvzBTQXymQAGOrCCmCM/6bdG0UFXjji9bPTFFKDFHwVXj9GmXn0Z/bhQ==
+	t=1797602476;
+	b=d/RzTpnJYWM9PNTQaQIRS0I624I5PGHEeSe6StsrC72XKSBJM0pFLwORah28bgNUrmnc
+	 TydMy4pPfF7Y8Xw76vNCfv8GEvPaSx3VrnFGwaazBgdlppM0i8lAAWLa4BvknwBcOpcHZ
+	 XLZ1O83gzQZ+ZPW32jBEzkFTe1c9LIjHI6qhW7pmw+ycXEjThlsC6GK0TJjpZUYyi2K0O
+	 0j09fuxbmEhMXj2hHoeVjDXlyI+qmlYLmH6eICxzwr0vZxWIv+GPbOnmSPtBshHNQKoE0
+	 Qn9BXXwtdoX5wzFd6xo2mGWK8/94DZ4RGAHDnqP3dAhpZDsJjgunu5KpUTcgGsjdvaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602290;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KVX/2vzB+cYj3UkvMgLfdtPC3Vb/VmE3259VyoZZsoY=;
-	b=jibLbbiy8HuI0OwxOoMHcu/amIfoZhBkV6XpSzANZ3p3zgG+NJT950dDmZGQUAdgT8Sj
-	 KV1gGZXJJss1U7V74IVLkJSI8ItcXUAvb9P5Rxgn7iWlde9JtctBzqlF/vURwTL3TqW9k
-	 ZSe594TuADpYkFHUB2vN+oHUKqWrVUkTPFAGYWC1OzGFi71+mLOyymFrrhlx5bZJauBd3
-	 LGpS8A5Fa1RT8bt4tOXYV0/5jHtkYa0MVYQXBaY+/ajYdaRcMh+FIWrRd7GRE07zB7BYa
-	 xCtEQZQfukbARriAEK3a3Fvy1ez+V3LcvFbRqrxth5cS0qSis4Qv6PxGnp5myhRstlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602476;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iCOifIOHsu9Lt6xgt2VPP7NNWECfErVrMcoIdR43N6A=;
+	b=bduXNg2XIqg2RaVGfSdsHX3ypFOqLqHVnXCcN/OSKKmvwU3OBuVjwgN9a2F1FnRqlLEB
+	 BOsBxtgvaTgbFf3gtPHWVETZGU8y1ACL4tIRg7+sSuO99CiFUIS8YmQTkZFbP424o7dN8
+	 ljFZXQjfKftT+uOcRohzEcjRSv7ohRHO/KbEAWJ5Y8Zt4hXvFJStE70n1oBPoS2X+tG32
+	 lHXqlO6ZkGt9tuHtSMbZQHvI43b94SjulelgFn6/7MS/ru/HmBGhlVMLB0LYYfx7WEliZ
+	 XaRFr10UaxICmF2VLZIEuVOZV2HQwBuSXcqtUfFI5jBkxzdgaOXqvfFYlTQ0ZwYah2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VsFweNhS;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZkaV30a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FF5606A33A
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82FF5606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96DA606A32D;
+	Fri, 18 Dec 2026 14:01:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VsFweNhS
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a43c0b706so2964629eec.0
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 05:58:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797602290; x=1798207090; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KVX/2vzB+cYj3UkvMgLfdtPC3Vb/VmE3259VyoZZsoY=;
-        b=VsFweNhSqfrOGNstAP7nu76TiT2PsiU0LyYmG9jzRtbiXDbDP8JSF355FNwZc1rJIN
-         ESziv53nK5N6nvxaZDWceePfHqpHgPe74UJQxLtkQWsQMNd9z3YK2mUckZwsKzetuUNb
-         2CaAZHxcWBGFGJ4534d0PdqY0j8IWdtQhKfd6et7O7Km09vNGCwh/lYwNbTGGEwOm1DW
-         y1TxB1QSA278M1YLlqD+kwI5ctDq9eJU22RhHk7sI5XpasGR2007n4sx4U6z3R6BKs4G
-         ASLQjOQT6J7C4OUQ6zQh7rFXueZqmQyQWgRfqSe5ivlKWI0qq9P5VpvTlcP9mbA0z4PZ
-         fDvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602290; x=1798207090;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KVX/2vzB+cYj3UkvMgLfdtPC3Vb/VmE3259VyoZZsoY=;
-        b=memyp+AlfiD4aGCpM1iy/EPnejt1qWsIY0hKNB7sLG8TpSmtnywCPkXtF00umfBOX1
-         nHlzqQ3RT9Ps48JY3JwM1ewTOKPcbu+Mj7OsBTi9UNIRBlbp+XZEpo6UPXZYqcACdpM9
-         DPidD+l+xhbztNyq/ufkC4Om0+02bSZyaWcVmRIZNB1hjiWR6Qe+TdGiDKT0Jvun5diu
-         skTfQPQZK24v7U6fr/7AfWNDzgf+olMiB36Q3sYfsP38I+JHfTmoWr6XclskQfHxNnls
-         9Mweu4m7kKolH31apZWR/dkFVZYEUmHBQv6HVsinM+j0Hb8R81SSThoTv3PgsADy3JEF
-         WGBg==
-X-Forwarded-Encrypted: i=1; AL+hErGJjwN8Ninljl5BEPVNwAdOVPnwcS/Nw6UPeDKqiPUrHOG+zpdhLAuZclrFh4oPg1GIWKQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlzJIjcuZhrj6BCXsQgCp6NiT3GnldgV/xxabxtF/jpZjmEu34
-	jLoPiF6BLe27368szE3aQTbjS6qBjYMcAJjLqPzke1n2oUWlIOWo+LZNclqssInFwXs=
-X-Gm-Gg: AZFdTZc1aYOmGMJfkYNkaanmYspF2ck+Fms/LJq9GAenYBAAFIjYhLgM3aqlxTdCQSA
-	kHUWBpxgf9VOfV9G2tGk+LQPlhbVXJ2b8AwgEfJFkgu10LFH+u1cBH+EPrGHj/88s97z4ykP7DH
-	7uvZLh1/jbqbk40H0SA1KEaQ6xbD4zPIeuk9RivVs/eFi5DQRVlSUmieZfiNnuyQrShg1i0SXtn
-	VBFjX6bUneS+mGKEe5pMPiN7y/L8V1TtqfprzaOOhMxJarZ8oU5z5+SmpFJ+dsJLkmGXHSac1gF
-	mLM6GxuogcMj6sly7suXDGNjjqR2JbaO5LJmWrFec8hlGqcTUSiItC2nfG/MPs3niMSvLk/lYzl
-	SynBTiAjjDH2GUj7W96VQ4h6rla8mnS04wVZb9AMTe6mBxV52cigKzjVvekoA0Ex+ebfJjfJS3c
-	ymk8Opz9uwvXzLKDaEwbrGURrxv+QaW1TUtn0xLNb5t2DdmYjTkbeQyfGSpgHHTUZsGlY/ED9DP
-	7IPq8tYziA6dyzxhjt+FrtPUX5qmqsdHYLplYNUN2w7ekU6iCcJmx4Im4Tk3550/Vs7voPQkKwE
-	qg4uA0DT5J6CKNauAhX68EgpJxW19uBTzQqNoF8PqcN0pdq0coDGJemj8fVgesAKHYjB2h+yeJA
-	IyrbTXwDueB2AXTX/+fxTNdBhAgETOiS4TAm+DZGx0i4UM7rZNDyhEw9JpjtFCfUK7LxulQ==
-X-Received: by 2002:a05:693c:8806:20b0:369:5583:bf4c with SMTP id 5a478bee46e88-38a7263a526mr4994515eec.28.1797602289455;
-        Fri, 18 Dec 2026 05:58:09 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm23378905eec.19.2026.12.18.05.58.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:58:09 -0800 (PST)
-Message-ID: <6f9827e1-9845-4dc0-9d6d-9b95d516a402@kernel.dk>
-Date: Fri, 18 Dec 2026 06:58:08 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZkaV30a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394101F000DB;
+	Fri, 18 Dec 2026 14:01:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797602476;
+	bh=iCOifIOHsu9Lt6xgt2VPP7NNWECfErVrMcoIdR43N6A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nZkaV30aNhPgqbNY0zWotEg9IiqKlB3AYNdcTpro6n+sJMgP5zAYfIjbsK+2U/V53
+	 lXB601Kw+Kq4pmuUaW2UhqKdwwycigbT/PANIeoH4Vt8BTeb/iejQo4a8FCfgoyfPW
+	 IgO9EYy61+etmDE4f1Z5+RulkmRYrbp1GmB8Y9s8+g5WuQN7qJGBcnSYDLyts2sd0P
+	 5hP6QdUMUiBaAwCadpSVU6jMSfQCM/PIHkVjsS+4CO7cmCOlJ2Ji9fpusMXzYTBift
+	 43Wwokm8KUoABN1x7WKOLdGytNogku2hY3xtW+XtHui66Xp0DAASfFsj9N8FAOjtJg
+	 PxhJbhFDDjuMg==
+Message-ID: <sashiko-outbox-277831@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net/mlx5e: Keep rx_page_size when reopening
+ channels
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: bpf@vger.kernel.org, linux-rdma@vger.kernel.org
+In-Reply-To: <87h5gcovkv.fsf@all.your.base.are.belong.to.us>
+References: <20261216114211.1482684-1-bjorn@kernel.org>
+ <179751066351.3147.2428024595471394487@kernel.org>
+ <87h5gcovkv.fsf@all.your.base.are.belong.to.us>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,63 +62,50 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: w1355457260@gmail.com
-Cc: io-uring@vger.kernel.org, asml.silence@gmail.com,
- linux-api@vger.kernel.org, brauner@kernel.org, bpf@vger.kernel.org,
- auxcorelabs@gmail.com
-References: <20261218-b4-io-uring-sendmsg-bind-v2-0-8846c0e6e83c@gmail.com>
- <20261218-b4-io-uring-sendmsg-bind-v2-2-8846c0e6e83c@gmail.com>
-Subject: Re: [RFC PATCH v2 2/2] io_uring/net: allow filtering on BIND address
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261218-b4-io-uring-sendmsg-bind-v2-2-8846c0e6e83c@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 14:01:15 +0000
 
-What follows below is an LLM review of the patch.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] net/mlx5e: commit message is missing mandatory Signed-off-by
+  trailer
+- [Medium] net/mlx5e: commit subject and body contradict diff due to
+  unstripped reply
+--
 
-> +void io_bind_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req)
-> +{
-> +	struct io_bind *bind = io_kiocb_to_cmd(req, struct io_bind);
-> +	struct sockaddr_storage *ss = req->async_data;
-> +
-> +	io_populate_sockaddr_bpf_ctx(&bctx->bind, req, ss, bind->addr_len, true);
-> +}
+commit ce18a1212e992f157b26c2154c96ac38d447659b
+Author: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
 
-The socket's family is looked up when the SQE is submitted, in
-io_sockaddr_bpf_family() from patch 1. The file BIND operates on is
-only resolved at issue time, by io_assign_file(). The two need not
-be the same socket, and there may be no socket yet at submit time:
+> net/mlx5e: Keep rx_page_size when reopening channels
+>
+> netdev-bot+sashiko@kernel.org writes:
 
-	SOCKET (AF_INET, SOCK_STREAM, direct slot 1), IOSQE_IO_LINK
-	BIND (fixed slot 1), addr = { AF_UNSPEC, 0.0.0.0:9002 }
+[ ... ]
 
-Both SQEs are filtered before SOCKET runs. Slot 1 is empty then, so
-sock_family is 0, the is_bind branch falls back to the sockaddr's
-family, which is also 0, and the context is left all zeroes. At
-issue time __inet_bind() accepts AF_UNSPEC with INADDR_ANY and binds
-the port. With a BIND filter that denies port 9002:
+> --8<--
+> From: =3D?UTF-8?q?Bj=3DC3=3DB6rn=3D20T=3DC3=3DB6pel?=3D <bjorn@kernel.org>
+> Subject: [PATCH net] net/mlx5e: Refuse port timestamps and HTB offload wi=
+th a
+>  memory provider
 
-  4. BIND, TCPv4 socket
-    plain fd:  BIND AF_UNSPEC 0.0.0.0:9002 -> res -13
-    SOCKET(direct) linked to BIND AF_UNSPEC 0.0.0.0:9002 -> res 0,
-    bound port 9002
+[Severity: Medium]
+The commit subject and leading text are an unstripped mailing-list reply
+describing a different patch (modifying mlx5e_open_channels() to preserve
+rx_page_size), while the diff implements the patch below the --8<--
+scissors line (adding mlx5e_mp_bound() and -EBUSY checks for HTB and PTP).
 
-So the commit message's claim that the port is exposed "even when
-the user supplies AF_UNSPEC" only holds if the fd already refers to
-the final socket when the SQE is submitted. A BIND filter can defend
-itself by denying requests without ADDR_PRESENT, as BIND always has
-an address, but the UAPI comment promises the effective family and
-nothing tells the filter author to do that.
+The reply above the scissors line and the embedded From/Subject headers
+should be stripped so the commit subject and changelog match the diff.
 
-As for the send opcodes, I'd drop the socket lookup and report the
-sockaddr as the application supplied it, with ADDR_PRESENT and
-addr_len. Then document that AF_UNSPEC (or any family the filter
-doesn't expect) must be denied rather than read as "port 0". The
-filter cannot know the socket before the file is assigned.
+[ ... ]
 
+> Fixes: b2588ea40ec9 ("net/mlx5e: Implement queue mgmt ops and single chan=
+nel swap")
 
--- 
-Jens Axboe
+[Severity: High]
+This commit is missing a mandatory Signed-off-by trailer, which is
+required under Documentation/process/submitting-patches.rst before the
+patch can be applied.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87h5gcovkv.fsf@all.=
+your.base.are.belong.to.us?part=3D1
