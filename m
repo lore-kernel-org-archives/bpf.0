@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797634670;
-	b=vvc2Qwg6xT6gG1fYD1xuFLPBpRyH/ys8NZuS2Na22UiY9IK9ToPFjpuFO8n8Mf1Tv+qd
-	 RoAkeEx/tY2IaHAoGLrNQsQL+HWyvAY9bltpzlvbuVIEINQoBXbQsU8pcgGUjGqXt8Nwg
-	 Z/1xHbQrfJEHYikNbaBHCOoqhYgelCNmEwGBVLZxcfDX/4F+85JfhwAFpMWLng9C4pD82
-	 vtSc5JYjuA0h6nX1nHwAdymWDVJmZd/STc3dITF3FgvDbLc8z//J3PpPYsSQI8mR0LaoT
-	 QR2XGT5vLF+xKnvUrPvI4CQjWCXCoSmXcmEym4Mczp924aWDDqsTSo98FBz7VkAMzyw==
+	t=1797635783;
+	b=AFlLK6ZN6gWp61wiilRwnKxAr+SJy8NDoDwhX4xJ6lkoZoXvixnYB7QCoCZw5U8b/WLt
+	 tHeUG8wjQMBV8vlFYSPaK9L3E7xyL9JZtAV9vTFwEuf6vTRHVNe1SCqdGM09RpmlaB3Uq
+	 FU3GMiOTJ1Va1Ioi6vC4TnUMIhiLnt1ElrZOY9xlncqDyKqtpfwum0t/ubJXt0o0Qkg55
+	 y1GrwYPpsfzZ+d5taARKexBMD7ds3IEUwMWm3h7+KspF/Rhvw8j3Wu+QTila24OOoFC6v
+	 /9JZqI2GOYJfOyGbFhTXubAdAU/nbEqgReUkUKFBFXnXJB2eUtnLTSkfKh5fWoIK0Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797634670;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ohE/P/Lk40Xh7ZLF+4SbB+kR5dmbjtJV+hFj1/1BIv8=;
-	b=vwLYxbv6h3DNvzTGCX3eCo5ev9tTEJfyJjJ7yFdE8dZnOpRTagivTd9fURnqVuGjGz1s
-	 cT81BTM9w++7gz0zHSqGYcin09P3oIy+qmPPR/ZH7qNr9QxdjmU0/RP61O5cQzbaay5wq
-	 PYmckJ6fRl8RsCytVlYHIi9davF2RUIAPIvpsNSkjLp6zAkgDctmSQ35n+8bKPZOuyRsV
-	 b5DuLsZtkMMBjDoKFD71GM+Kcyt0ghXZHer9nknUmhYpIkR0IuJUw0Ukgg1dg00JyeBlt
-	 96aHmANvPwdZudJpzzNUIvxMB1+cQfpLpjjwtkdzeNQ/nwnc86r/QF7clpZ1dskncxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635783;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CzPqAUF82iK+OdwcSe1GlWzdM8RNfANyyS2nM5K0U8U=;
+	b=e0EnqCiX41D8GqR2kjcUeE+8hOKOtR7wurbdK1WPyPhAwHRuAkmr1K76el/tWPgL0JKa
+	 +ocrw3NkS+XYoiZ273OY/xFDyVvjsLCaZ7rPLI59BLKyWXbQgLogG3azWjlfAcJS/mbNR
+	 ZBJx7nWxURTnAwmiOk1NPzbonjni7wzIgu06kRx+9PX34w6bxV6dEdekn9sXLBCcfbzt1
+	 JZEdtHaUUI/PTgfDKkpyHx3/kOkTS28+4SHvxT0qGQIzQzbRu2fuyfNYzfqFZaOOZarQI
+	 feJHQa43C0+eSvs/bKOFetdhRBZPk+DSCxzWpomof/rCzHk3r/k9dABkArntNxpg9CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBE+Upia;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9ub4AXy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4105B606A68E
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 22:57:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A509606A32D;
+	Fri, 18 Dec 2026 23:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBE+Upia
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BC141F000DA;
-	Fri, 18 Dec 2026 22:57:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9ub4AXy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA1A1F000D9;
+	Fri, 18 Dec 2026 23:16:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797634670;
-	bh=ohE/P/Lk40Xh7ZLF+4SbB+kR5dmbjtJV+hFj1/1BIv8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gBE+UpiasRliuWkaYYk3vUf9ltr+dvZ2HhFKVgF5rVTdu1tlQIqHfXrk2F1T1nAO9
-	 CgUc9RuUskonLQEhR0S5ETZqRXm/LPAqGRA/9RTMQbppr1rvfGkb7U24jIInhCA9oh
-	 YlJ3EVbmxz0h0nG5P4MvHTAV6akkY1zOiK4VGDdc7kwOP/S/Kigob1/AfsvQoubazy
-	 zxpkfV108+suaVZch1brXmynQAIgtflj4GfJXeWyoBuRGB3Xgu+ya8x3zptodaK/Ly
-	 cqVjDb98lEM3zDGUGnXV6X3GowNTHuV7pH709JCOiX8yx3YJOqDKpWyo/8rVaQHDR8
-	 9vNdGaDDpIegA==
-Message-ID: <sashiko-outbox-278749@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 3/3] veth: enable dev_watchdog and recover
- stalled peer NAPI
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jesper Dangaard Brouer" <hawk@kernel.org>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261217225712.4006907-4-hawk@kernel.org>
-References: <20261217225712.4006907-1-hawk@kernel.org>
- <20261217225712.4006907-4-hawk@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797635783;
+	bh=CzPqAUF82iK+OdwcSe1GlWzdM8RNfANyyS2nM5K0U8U=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=J9ub4AXyJqynpQafr72re4vZF04XprkhpAUzZgCg/ohIItI5CtHM5wariAyqUHK00
+	 vpK1EMshNpt4Mg8J8I8auAhckphpYyNmlxPnOIFfYpaFnvcCJCoVoQ32s9pLzXnyK4
+	 dxDV85JONv2WCiukwqOmJ+lp74SUxbzazpKwBPumzfpyNnVlcyG/4/yqvc1rT4Ne0s
+	 m2aZ9FiO7ZNrcYcwI38oT17+qnF5q+32oJXoTneTwWMSmIidzazOiLCQTmpZLbCS/1
+	 DbZ0fLRvvbrUKewVrZXt7AATHpJ1RVLusujsOpTyZr9Qh2VdO6nkwTRRLE3Al+KOql
+	 8hrV9pO+vSm7g==
+Subject:
+ Re: [PATCH net] xdp: make room for skb_shared_info in xdp_build_skb_from_zc()
+From: netdev-bot+sashiko@kernel.org
+To: aarnahmd@amazon.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, horms@kernel.org,
+ willemb@google.com, aleksander.lobakin@intel.com,
+ maciej.fijalkowski@intel.com, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, lorenz@monogon.tech, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-kernel@vger.kernel.org
+Date: Fri, 18 Dec 2026 23:16:21 +0000
+Message-ID: <179763578148.3147.6585555328964728132@kernel.org>
+In-Reply-To: <20261214225959.31720-1-aarnahmd@amazon.com>
+References: <20261214225959.31720-1-aarnahmd@amazon.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,154 +68,200 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 22:57:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] veth: unconditional dev_watchdog timer on IFF_NO_QUEUE devices
-- [Medium] veth: TOCTOU race in veth_tx_timeout() clobbers
-  rx_notify_masked
-- [Medium] veth: unratelimited netdev_err() in veth_tx_timeout() under
-  frozen TXQs
-- [Low] veth: missing RCU dereference after rq->napi check in
-  veth_tx_timeout()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 (1) · High: 0 (1) · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The fix is incomplete and adds a drop path that the commit
+  message does not mention.
+
+Pre-existing issues:
+- [Critical] The frag copy in xdp_copy_frags_from_zc() (net/core/xdp.c,
+  called from xdp_build_skb_from_zc()) can write up to 8 bytes past the…
+- [High] The linear copy in xdp_build_skb_from_zc() (net/core/xdp.c line
+  774, `memcpy(__skb_put(skb, len), xdp->data_meta,…
+
 --
 
-commit 72220b4b2617a9db065261af0653e1399c04689e
-Author: Jesper Dangaard Brouer <hawk@kernel.org>
+xdp: make room for skb_shared_info in xdp_build_skb_from_zc()
 
-veth: enable dev_watchdog and recover stalled peer NAPI
+This patch changes how xdp_build_skb_from_zc() sizes the skb head. The
+headroom, the rounded-up packet copy and struct skb_shared_info now all
+fit, where the old code used xdp->frame_sz directly. If the required size
+is larger than PAGE_SIZE, the function now returns NULL.
 
-This commit adds ndo_tx_timeout to veth so dev_watchdog detects stalled
-TX queues, logs peer NAPI and queue state, clears a stuck
-rx_notify_masked flag to reschedule peer NAPI, and wakes the TX queue.
+Closes: https://lore.kernel.org/all/20260512152658.2818805-1-lorenz@monogon.tech/
 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> index 601019ea1e824..3b56cb692d4ad 100644
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-> @@ -1407,6 +1407,43 @@ static int veth_set_channels(struct net_device *de=
-v,
->  	goto out;
->  }
-> =20
-> +static void veth_tx_timeout(struct net_device *dev, unsigned int txqueue)
-> +{
-[ ... ]
-> +	rcu_read_lock();
-> +	rcv =3D rcu_dereference(priv->peer);
-> +	if (rcv && txqueue < rcv->real_num_rx_queues) {
-> +		struct veth_priv *rcv_priv =3D netdev_priv(rcv);
-> +		struct veth_rq *rq =3D &rcv_priv->rq[txqueue];
-> +
-> +		if (rcu_access_pointer(rq->napi)) {
-> +			masked =3D READ_ONCE(rq->rx_notify_masked);
-> +			napi_state =3D READ_ONCE(rq->xdp_napi.state);
-
-[Severity: Low]
-Can rcu_access_pointer(rq->napi) allow the loads of rq->rx_notify_masked
-and rq->xdp_napi.state to reorder ahead of it on weakly-ordered CPUs?
-
-veth_napi_enable_range() publishes the enabled NAPI with
-rcu_assign_pointer(), but rcu_access_pointer() provides no acquire or
-address dependency.  During a concurrent peer NAPI re-enable, this can
-read stale pre-napi_enable() state and misreport or mis-handle recovery.
-
-Using rcu_dereference(rq->napi) to read napi->state (or adding smp_rmb())
-would pair with rcu_assign_pointer().
-
-> +			/* Recover lost NAPI wakeup if rx_notify_masked stuck */
-> +			if (!(napi_state & NAPIF_STATE_SCHED)) {
-> +				WRITE_ONCE(rq->rx_notify_masked, false);
-> +				__veth_xdp_flush(rq);
-> +			}
-> +		}
-> +	}
-> +	rcu_read_unlock();
-
-[Severity: Medium]
-Does clearing rq->rx_notify_masked after a non-atomic check of
-NAPIF_STATE_SCHED race with concurrent NAPI scheduling?
-
-Although dev_watchdog() freezes the local TX queues, peer rq->xdp_napi can
-still be scheduled concurrently by veth_ndo_xdp_xmit() or completed by
-veth_poll():
-
-CPU0                              CPU1
-veth_tx_timeout()
-  napi_state =3D READ_ONCE(...)
-  !(napi_state & NAPIF_STATE_SCHED)
-                                  __veth_xdp_flush()
-                                    napi_schedule_prep(&rq->xdp_napi)
-                                    rx_notify_masked =3D true
-                                    __napi_schedule(&rq->xdp_napi)
-  rx_notify_masked =3D false        <-- clobbers mask while scheduled
-  __veth_xdp_flush(rq)
-
-The same mismatch happens if veth_tx_timeout() runs between
-napi_complete_done() and smp_store_mb(rq->rx_notify_masked, false) in
-veth_poll(), letting veth_poll() clear the mask for the newly scheduled
-NAPI.
-
-With rx_notify_masked left false while NAPIF_STATE_SCHED is set, every
-producer in __veth_xdp_flush() executes napi_schedule_prep() and sets
-NAPIF_STATE_MISSED, forcing napi_complete_done() to fail and continuously
-reschedule NAPI.
-
-Claiming ownership atomically via napi_schedule_prep(&rq->xdp_napi) under
-preempt_disable_nested() instead of speculatively clearing
-rx_notify_masked would avoid the first race.
-
-> +
-> +	netdev_err(dev,
-> +		   "veth backpressure stalled(n:%ld) TXQ(%u) masked:%d state:%#lx xoff=
-:%#lx\n",
-> +		   atomic_long_read(&txq->trans_timeout), txqueue,
-> +		   masked, napi_state, xoff);
-
-[Severity: Medium]
-Should this netdev_err() be ratelimited, given that veth_tx_timeout() runs
-in timer softirq with all TX queues frozen?
-
-dev_watchdog() already emits an unratelimited netdev_crit() and holds
-dev->tx_global_lock across netif_freeze_queues()/netif_unfreeze_queues(),
-which iterate all allocated dev->num_tx_queues (up to 4096 per veth).
-
-An unprivileged user in a user/network namespace can create veth pairs
-with a queuing qdisc, enable GRO, and switch peer NAPI to threaded mode
-via sysfs.  Staggered timeouts across pairs or queues can then flood host
-dmesg and cause multi-millisecond timer softirq stalls.
+> diff --git a/net/core/xdp.c b/net/core/xdp.c
+> index 1d679e8fd6493..dc421a61db3a0 100644
+> --- a/net/core/xdp.c
+> +++ b/net/core/xdp.c
+> @@ -740,15 +740,22 @@ struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp)
 
 [ ... ]
 
-> @@ -1745,6 +1782,7 @@ static const struct net_device_ops veth_netdev_ops =
-=3D {
->  	.ndo_bpf		=3D veth_xdp,
->  	.ndo_xdp_xmit		=3D veth_ndo_xdp_xmit,
->  	.ndo_get_peer_dev	=3D veth_peer_dev,
-> +	.ndo_tx_timeout		=3D veth_tx_timeout,
->  };
+> +	/* frame_sz leaves no room for skb_shared_info, make sure it fits */
+> +	truesize = max_t(u32, xdp->frame_sz,
+> +			 SKB_HEAD_ALIGN(xdp->data_meta - xdp->data_hard_start +
+> +					LARGEST_ALIGN(len)));
+> +	if (unlikely(truesize > PAGE_SIZE))
+> +		return NULL;
+
+[Severity: Medium]
+Will this new check always drop some valid single-buffer frames?
+
+The commit message says "growing the buffer if needed", but the head can
+only grow up to PAGE_SIZE here.
+
+For a pool without XDP_UMEM_SG_FLAG, xsk_pool_get_rx_frame_size()
+reserves no tailroom:
+
+include/net/xdp_sock_drv.h:xsk_pool_get_rx_frame_size() {
+    ...
+	mbuf = pool->dev && (umem->flags & XDP_UMEM_SG_FLAG);
+	frame_size -= xsk_pool_get_tailroom(mbuf);
+
+	return ALIGN_DOWN(frame_size, 128);
+}
+
+With 4K chunks and umem headroom 0 this gives
+ALIGN_DOWN(4096 - 256, 128) = 3840, so the NIC can fill data up to the
+end of the chunk.
+
+Take any head where 256 + LARGEST_ALIGN(len) is more than 3776 (len above
+roughly 3520 on x86-64). For those, SKB_HEAD_ALIGN() is larger than 4096,
+and every such XDP_PASS frame now returns NULL.
+
+One way to hit this is ice with a frags-capable XDP program, a non-SG
+UMEM and an MTU above roughly 3500. ice_xdp_setup_prog() only limits
+non-frags programs to ICE_RXBUF_3072.
+
+The callers treat the NULL as an allocation failure.
+ice_clean_rx_irq_zc() frees the buffer and increments rx_buf_failed:
+
+	skb = xdp_build_skb_from_zc(first);
+	if (!skb) {
+		xsk_buff_free(first);
+		first = NULL;
+
+		ice_stats_inc(rx_ring->ring_stats, rx_buf_failed);
+
+gve_rx_xsk_dqo() returns -ENOMEM, and libeth drops the frame without
+reporting it.
+
+Before this patch these frames overwrote skb_shared_info. The patch turns
+that memory corruption into a drop, but the frames still never reach the
+stack. A smaller skb headroom would not help, since
+NET_SKB_PAD + 3840 + 320 is still more than 4096.
+
+Could the part that does not fit go into a page_pool frag (the
+xdp_copy_frags_from_zc() machinery already exists), or could a larger
+head be used? At a minimum, since this is tagged for stable, could the
+commit message say that such frames are now dropped?
+
+>  	local_lock_nested_bh(&system_page_pool.bh_lock);
+>  	pp = this_cpu_read(system_page_pool.pool);
+>  	data = page_pool_dev_alloc_va(pp, &truesize);
 
 [Severity: High]
-Won't wiring ndo_tx_timeout arm a persistent 5-second dev_watchdog timer
-on every active veth, even when IFF_NO_QUEUE prevents TX queues from ever
-stopping?
+This is a pre-existing issue, but this patch only enlarges the
+destination of the linear copy further down in xdp_build_skb_from_zc().
+The source side is unchanged:
 
-Default veth devices use noqueue_qdisc, where veth_xmit() skips
-netif_tx_stop_queue(), yet transition_one_qdisc() still arms a
-non-deferrable round_jiffies timer.  On container hosts with thousands of
-veths this adds O(N) synchronized timer softirq bursts and idle wakeups.
+net/core/xdp.c:xdp_build_skb_from_zc() {
+    ...
+	memcpy(__skb_put(skb, len), xdp->data_meta, LARGEST_ALIGN(len));
+    ...
+}
 
-An unprivileged user in a user/network namespace can also pass
-IFLA_NUM_TX_QUEUES=3D4096 so veth_init_queues() leaves real_num_tx_queues at
-4096 on idle noqueue_qdisc veths, forcing dev_watchdog() to scan millions
-of netdev_queue cachelines every 5 seconds.
+The UMEM source is only guaranteed to hold len bytes past data_meta. Can
+this read up to __LARGEST_ALIGN - 1 bytes past xdp->data_end, and past
+the end of the chunk?
 
-Since qdisc_graft() already calls dev_activate() when a queuing qdisc is
-attached, gating *need_watchdog_p in transition_one_qdisc() on
-new_qdisc->enqueue !=3D NULL would avoid arming the watchdog for
-noqueue_qdisc devices.
+For non-SG pools with 2K chunks and umem headroom 0, rx_frame_size is
+ALIGN_DOWN(2048 - 256, 128) = 1792. A received frame can therefore end
+exactly at the chunk end.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217225712.4006=
-907-1-hawk@kernel.org?part=3D3
+If the XDP program moves data_meta or data off 16-byte alignment, the
+rounded-up read goes past the chunk end:
+
+  bpf_xdp_adjust_meta() with metalen 4: data_meta = chunk + 252,
+  len = 1796 and LARGEST_ALIGN(len) = 1808. The read ends at
+  chunk + 2060.
+
+  bpf_xdp_adjust_head() pulling 14 bytes: the read ends 14 bytes past
+  the chunk.
+
+xdp_umem_addr_map() maps the UMEM with vmap(), which puts a guard page
+after the mapping:
+
+	umem->addrs = vmap(pages, nr_pages, VM_MAP, PAGE_KERNEL);
+
+If the frame is in the last chunk of the UMEM, would the over-read fault
+on that guard page in NAPI softirq context? Unaligned-chunk mode also
+lets userspace place a chunk that ends exactly at the end of the UMEM.
+
+This configuration still reaches the memcpy after this patch, because
+truesize = SKB_HEAD_ALIGN(252 + 1808) = 2432, which is below PAGE_SIZE.
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but xdp_copy_frags_from_zc()
+has the same problem of copying more than was allocated. It is called
+from xdp_build_skb_from_zc(), and the patch does not change it:
+
+net/core/xdp.c:xdp_copy_frags_from_zc() {
+    ...
+		u32 len = skb_frag_size(frag);
+		u32 offset, truesize = len;
+		struct page *page;
+
+		page = page_pool_dev_alloc(pp, &offset, &truesize);
+    ...
+		memcpy(page_address(page) + offset, skb_frag_address(frag),
+		       LARGEST_ALIGN(len));
+    ...
+}
+
+page_pool_alloc_frag_netmem() rounds the size only to
+max(dma_get_cache_alignment(), __alignof__(struct skb_shared_info)):
+
+	size = ALIGN(size, max_t(unsigned int, dma_get_cache_alignment(),
+				 __alignof__(struct skb_shared_info)));
+	*offset = pool->frag_offset;
+
+	if (netmem && *offset + size > max_size) {
+
+On x86-64 that rounding is to 8. dma_get_cache_alignment() returns 1
+there, because x86 does not define ARCH_HAS_DMA_MINALIGN. __LARGEST_ALIGN
+is 16.
+
+So a frag at offset 8 mod 16 whose rounded length is 8 mod 16 can end
+exactly at 4096. LARGEST_ALIGN(len) then copies 8 more bytes into the
+next physical page.
+
+For example, take a 4K-chunk SG UMEM with rx_frame_size 3456. Heads and
+middle frags take full pages, so only last frags share the per-CPU system
+pool frag page.
+
+Four XDP_PASS packets on one CPU with last frags of 1096, 1000, 1000 and
+1000 bytes land at offsets 0, 1096, 2096 and 3096. Since 3096 + 1000 ==
+4096 is not greater than 4096, the fourth allocation is accepted. Its
+memcpy writes bytes 3096..4104.
+
+The 8 extra bytes come from the UMEM past the frag, which userspace
+controls. This code came in with 560d958c6c68, the same commit as the
+head sizing fixed here.
+
+Can this memcpy() write past the end of the frag page into the next
+physical page?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214225959.31720-1-aarnahmd%40amazon.com
