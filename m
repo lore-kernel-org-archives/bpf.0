@@ -1,63 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581185;
-	b=m/VynQmLstw0OAfXc4xVa52ZXDsZ5JFLKG5ACNs+STHE04ICowDqV3M4pdP3cBEsgI4X
-	 PYOjwlI3/IS1mye/AYAUptvQ+Gbm5DB80m1A5CGx5C5j4rstiVI1iVF2ThUx2452gtt0X
-	 flZCJdYVukoia5N6uergZsSSXj4+0S5NpEDk6ph0IV9STZRI6KMiQQeIrUuFo75+Iw5FE
-	 wpxkBd1+Kyj0p5H1aIFR5cPFdOHzJHWmK4+ZVg+MGDzk6U0/FO+e6V2ER/IqNhkT+MYe7
-	 afoM22VfbYmCTrambOAN+NwoIB6/yyzIYR9fVGxPEJ8F93WdiI5mZ+TB5es5Kye+gdw==
+	t=1797581955;
+	b=MoGhreCeYWXGkf8WigvwhagFUSZFSwlMOLYaPFAN2cbDojgWP9T0EgYe2AYgYgvDNDkO
+	 dVL8+SPBRjnprJawJyFTlZvgERMa3PwuEbjgrX1OMTapJcBu0MOf1BQbP8DstmL5bwo+o
+	 sE9lz37ARmLU6lNmKIpD2ajnrorEZvccNoLusxF61wjgE1ohd1VOguN0EjUabplI0cjHi
+	 oOdmfXJhWzX7I+lR0V9RL3ESX+hvVxFuXdrLB44nmEUjyEtZA1wYHxz77zBs8SDnbuvnY
+	 VpEhVfyOO0mo64uFvqGKyFtO47ss6zzJjH06TFQGy9yPw2CtqAO6Xe/s7S5uiOj+zag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581185;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HQpNE707dJDFnrvP0dGMvRGWDwxh/ib9totEDTZqUK0=;
-	b=IcwVzAHI86CAYrWB8NJ7/QumY2nsmdQ/geV7Eu3utgBTjb75LLFNfCrkDJPBa5tu9kMD
-	 Kw/gEpejFCjPTUg+ddC/4dW6pGvLv+T67cxf942x2D4ucn4yF0W1DGLWrOsaE+56MXj6v
-	 gwCvOa9rgJk007BS61hlasfXUgiRwbtS0QvQlB0EOrszV9PGY+7PiJK5d/wOrT9y+Eb9j
-	 2sczK8Murhp/V1bg9/8r9XyR3br7RptrwdF4NNGwQ4PEbdMCpjVsm3oUFt94fsc2grqfS
-	 tsh3Sx5SwUEx7VCJI9N6rO2WjyecpToHdpzx565uXlGQVrL2gaKf62HSfCHVbGHdiSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581955;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rVvx+UIURniNIoEAxyBF4oI5XtgltlDSmfOWT8E+kvk=;
+	b=eCG5TuLjd5YnHDn9fGcyu+HKycn79HatzMJ5LqcMVHaj7yU0KWM9gLarVqCqEU5etULg
+	 4oS8Lxna4b/DV7ubO2U6a1Xf6fGCfYFIiUeUYam+lkxqSJXnyb4bThZsg9v4Xl/D9zZHk
+	 Wq/bYFePu196R2LeomqF1KJIn1bb+V7tZwdBvc2aBgApvQZ+Y8qdPL1Umwrc4vl5eDbKU
+	 K600mA2q7yOd1mB2Oj9O83QxJTpcozbeP0Ndm2j8bknp/hABfr9f2liK4W7TQ6CQUDZ2r
+	 1nr7+ddot8h43jn+6VDAyExTkTiIc+fD7Zoto8z7Tkk7rxUo/hSGIqNOB6MHPKNJp3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JjM2Jj48;
-	arc=none smtp.remote-ip=95.215.58.140
-Received: from mta1.migadu.com (out-140.mta1.migadu.com [95.215.58.140])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmf2fClb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E1D606A684
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 08:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E1D606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373A8606A32D;
+	Fri, 18 Dec 2026 08:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JjM2Jj48
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CeuDC7XBghLKSHEkBGvE5/2ARDaZH5viPEoTvThVJcg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797581182; v=1; x=1798185982;
- b=JjM2Jj4850H/iM/mFB9CkPframIdjABBDcSUCMxdh/wRA2Q0sZPfqC9zVfh8OGtxRu4z3hy1
- nJQKrP8uHdzRl4T6XyBrE3uzqWVmodiyz3j9RCuUFZzqspl519D6PeCfBntK+VesQJGK5FlYurr
- +9iNXx1W5S1aoIVKG3X/ruPE=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id aa566b79a34dd555;
-	Fri, 18 Dec 2026 08:06:22 +0000
-X-Mizu-Trace-ID: aa566b79a34dd555
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 18 Dec 2026 16:05:59 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
-	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
-	john.fastabend@gmail.com, sdf@fomichev.me
-Subject: Re: [PATCH net] seg6: reset IP6CB after BPF End.DT6 decapsulation
-Message-ID: <ayTpZzh_lzAckVaA@fedora>
-References: <179755031766.264047.2738421551197204319@proton.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmf2fClb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D831B1F000D9;
+	Fri, 18 Dec 2026 08:19:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797581955;
+	bh=rVvx+UIURniNIoEAxyBF4oI5XtgltlDSmfOWT8E+kvk=;
+	h=From:To:Cc:Subject:Date;
+	b=mmf2fClbu9EinZx9kx5TtVDrO8vzUkohjuW4ENFlDfG8DlQnSSw5gZicZ2lU6WZB3
+	 GQNWNnwUK0h5AfgfDYDcVya9eC4C1r+sxNoh5KxA+lBqJS7IlcjQfiraXpGQQdztH3
+	 YJQfrg8HedTMd3B80/n4BFmCZBs1mWEfsoZM7uMKj/+pBhfgD5BSB5R5/mKXUy7piP
+	 Zhdxxgq5JlvHJeHZSehbOF/iFP1BHcNixm0FWlOaMAlDFUl1KphIDJ+VcFFVct6TXC
+	 7fPV9ecy9GyZrmHpdCy2qobZwla98+rmDT0sFB5WfjcNdHFw96qbiJdyJFx4jtex0g
+	 3Fq18GEDbAcDw==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Shuah Khan <shuah@kernel.org>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net-next 0/2] xsk: Give zero-copy multi-buffer pools the whole chunk
+Date: Fri, 18 Dec 2026 09:19:01 +0100
+Message-ID: <20261218081905.831289-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,131 +82,50 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179755031766.264047.2738421551197204319@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 11:32:09PM +0000, Lee Keon-Hyeong wrote:
-> The End.DT6 action in bpf_lwt_seg6_action() removes the outer IPv6
-> headers but leaves IP6CB(skb) containing offsets and flags from the
-> outer packet.
-> 
-> When the inner packet is delivered locally, ip6_protocol_deliver_rcu()
-> can use the stale nhoff to access data beyond the skb head, resulting
-> in a KASAN slab-out-of-bounds report.
-> 
-> Commit f967455fb2a5 ("seg6: reset IP6CB after IPv6 decapsulation")
-> fixed this issue in decap_and_validate(), but does not cover the
-> End.BPF path.
-> 
-> Record the decapsulation in the per-CPU SEG6 BPF state and reset
-> IP6CB after the BPF program returns, since bpf_prog_run_save_cb()
-> can restore stale control block fields. Reuse the initialization
-> logic from decap_and_validate() to preserve iif and IP6SKB_L3SLAVE.
-> 
-> Found during an LLM-assisted code review. Reproduced with a
-> standalone userspace program on v7.4-rc7 and net/main
-> (f6d1bb828be5), both built with KASAN and BPF enabled.
-> 
-> On patched net/main, the inner packet was delivered without a KASAN
-> report. The existing lwt_seg6local BPF selftest also passed.
-> 
-> No kernel source modifications or fault injection were required
-> to reproduce the issue.
-> 
-> Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
-> Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
-> ---
->  include/net/seg6_local.h |  1 +
->  net/core/filter.c        |  1 +
->  net/ipv6/seg6_local.c    | 24 ++++++++++++++++--------
->  3 files changed, 18 insertions(+), 8 deletions(-)
-> 
-> diff --git a/include/net/seg6_local.h b/include/net/seg6_local.h
-> index 888c1ce6f..0431b2797 100644
-> --- a/include/net/seg6_local.h
-> +++ b/include/net/seg6_local.h
-> @@ -23,6 +23,7 @@ struct seg6_bpf_srh_state {
->  	struct ipv6_sr_hdr *srh;
->  	u16 hdrlen;
->  	bool valid;
-> +	bool reset_ip6cb;
->  };
->  
->  DECLARE_PER_CPU(struct seg6_bpf_srh_state, seg6_bpf_srh_states);
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 4e1e1b710..79952830f 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -7178,6 +7178,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
->  		skb_reset_network_header(skb);
->  		skb_reset_transport_header(skb);
->  		skb->encapsulation = 0;
-> +		srh_state->reset_ip6cb = true;
->  
->  		bpf_compute_data_pointers(skb);
->  		bpf_update_srh_state(skb);
-> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> index 27157a445..306a5a1d9 100644
-> --- a/net/ipv6/seg6_local.c
-> +++ b/net/ipv6/seg6_local.c
-> @@ -250,6 +250,18 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
->  	return srh;
->  }
->  
-> +static void seg6_reset_ip6cb(struct sk_buff *skb)
-> +{
-> +	bool l3slave = ipv6_l3mdev_skb(IP6CB(skb)->flags);
-> +	int iif = IP6CB(skb)->iif;
-> +
-> +	memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
-> +	IP6CB(skb)->iif = iif;
-> +	IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
-> +	if (l3slave)
-> +		IP6CB(skb)->flags |= IP6SKB_L3SLAVE;
-> +}
-> +
->  static bool decap_and_validate(struct sk_buff *skb, int proto)
->  {
->  	struct ipv6_sr_hdr *srh;
-> @@ -286,14 +298,7 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
->  		if (l3slave)
->  			IPCB(skb)->flags |= IPSKB_L3SLAVE;
->  	} else if (proto == IPPROTO_IPV6) {
-> -		bool l3slave = ipv6_l3mdev_skb(IP6CB(skb)->flags);
-> -		int iif = IP6CB(skb)->iif;
-> -
-> -		memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
-> -		IP6CB(skb)->iif = iif;
-> -		IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
-> -		if (l3slave)
-> -			IP6CB(skb)->flags |= IP6SKB_L3SLAVE;
-> +		seg6_reset_ip6cb(skb);
->  	}
->  
->  	return true;
-> @@ -1631,6 +1636,7 @@ static int input_action_end_bpf(struct sk_buff *skb,
->  	srh_state->srh = srh;
->  	srh_state->hdrlen = srh->hdrlen << 3;
->  	srh_state->valid = true;
-> +	srh_state->reset_ip6cb = false;
->  
->  	rcu_read_lock();
->  	bpf_compute_data_pointers(skb);
-> @@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
->  
->  	if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
->  		goto drop;
-> +	if (srh_state->reset_ip6cb)
-> +		seg6_reset_ip6cb(skb);
->  	local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
->  
->  	if (ret != BPF_REDIRECT)
-> 
-> base-commit: f6d1bb828be5f391126146200bc99f4b4ad0fee3
-> -- 
-> 2.55.0
-> 
-> 
+Commit 4c75f44bd87d ("xsk: Keep the shared info of zero-copy buffers
+in kernel memory") in net moved the shared info of zero-copy buffers
+into the buffer pool [1]. It left the tailroom that multi-buffer pools
+reserve for it to net-next, as handing that to the device changes
+buffer sizes.
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Patch 1 hands it over. With 2K chunks a buffer then holds 1792 bytes
+instead of 1408, so a 1514 byte frame takes one buffer again.
+bpf_xdp_adjust_tail() can grow a zero-copy packet to the end of its
+chunk, and every UMEM takes a headroom that is larger by the size of
+the shared info.
+
+Patch 2 drops the shared info from the limits of the xsk selftests. It
+is patch 3 of v1 of the net series [2], reworked for the new location
+of the tests: Maciej asked to send it to net-next on its own [3].
+
+Thanks to Dragos for suggesting to keep the net fix small and do this
+in net-next [4]!
+
+[1] https://lore.kernel.org/netdev/20261210075229.2611142-1-bjorn@kernel.org/
+[2] https://lore.kernel.org/netdev/20261127142131.3527737-4-bjorn@kernel.org/
+[3] https://lore.kernel.org/netdev/awmmhuuailYkTtLu@boxer/
+[4] https://lore.kernel.org/netdev/c40201ad-406b-45f6-9177-20fdc3a66f70@nvidia.com/
+
+Björn Töpel (2):
+  xsk: Give zero-copy multi-buffer pools the whole chunk
+  selftests: xsk: drop the zero-copy tailroom
+
+ include/net/xdp.h                             | 25 ++++++++++++-------
+ include/net/xdp_sock_drv.h                    | 18 +------------
+ net/core/filter.c                             |  2 +-
+ net/xdp/xdp_umem.c                            |  3 +--
+ net/xdp/xsk_buff_pool.c                       | 13 +++-------
+ tools/testing/selftests/drivers/net/xsk.py    | 11 +-------
+ .../testing/selftests/net/lib/xsk/test_xsk.c  | 10 +++-----
+ .../testing/selftests/net/lib/xsk/test_xsk.h  |  2 --
+ .../selftests/net/lib/xsk/xskxceiver.c        | 15 +----------
+ 9 files changed, 29 insertions(+), 70 deletions(-)
+
+
+base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
+-- 
+2.53.1
+
