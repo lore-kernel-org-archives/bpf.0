@@ -1,85 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.135
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599181;
-	b=osp+B8BhS5YVIaOisMN11x+pZb3xSXQJ+paSXGxSOkBcuoogdBfpGMIMW7zAI9MW8JNa
-	 1JEaLTJY5HNjADQjOu1XuQxkY6hGlTXPsJf5b8SLVWXUI1129/g6vlKjsdyZKsi+U0IzK
-	 vHeu+FYzc3yW+L+BCGjyWMkswbVwjv2/x0weWmwxqRi4Tw4o9WDAcYVElne8m2FS3LQAe
-	 sotxIzedQnJfWJbac4pvqoG4WmWL3toGUD1hsqTcSvi9MY88VGee3gLue9OZk/UN/Ebec
-	 VGGHWiJ1/I+sKr3lVAXnb6oMNhikxogzLMJ2+8n61ck9cE/XEV2opEd+8yQq3lAIP5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599181;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=Ndc714SVPbgeC0dVs/lyL00sjYtG4MJ2W1XH3MOWOUM=;
-	b=ZvzxlmVvxfQdutANMT+lqTm7KVl1uiBuGAy+kogodV+lJHNnpBbBTgvOkfYVvLe3/BeF
-	 Ubr61oQ32WrVlM3CwFB78mi5cBYX0Gf6r+tKUTFfi9GxSdn6LOy9KEFmjzcY0Hy4b8FKw
-	 9YpCb+yr+BOv3WAaBTSJ4g8KQMpwnYN1G6UWDBeFIkikQexSzCVRqKJx8UlrbRgYVtKxr
-	 HdMiLRNX/dFfl3d3goEhXw0Nj9hBhcljyP72VNGBBsuHx//yYbZetArk7+swF6tA0ZvD1
-	 dTxEtGnY/vdWc220Ev2KDbNgm5UzyWcvMW5d3xtAK3YCfvstgNT7nVSC6/GEcSBMoUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aXVofmUo;
-	arc=none smtp.remote-ip=74.125.230.135
-Received: from mail-qv2-f7.google.com (mail-qv2-f7.google.com [74.125.230.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.125.188.123
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797599907;
+	b=bujXm/ehXA9X3fZLpJ+EkD6+SZalJrn5vTrMK+qfQcRPav0MmWOqh+f6mHI4ocLWPDG8
+	 /5jfz5mFFa02BNdfDtDvtaB7PV8z+GhUOzWj2HJGW6Q8R+ZdOvLTnOVdWlSDorgzENHit
+	 S2MZ9gkZs+lSVHoNPBgz4DIpSJTgu1aiwMJse5o9vcJ6BGntMXpQ8jR1SBdp51kp+9Nza
+	 0ilG4pQARWKhUdb+8S5AvxynN7zPKZpa5y3UdQ08/J1opn2Bn/wz5k0fIWkr9HUMsjbKi
+	 2ywY0EOnD67S3eVFTIWMbhpFeO1XX8b5TT9Hu5itKrQ6P3sGvlHmPICEPHnrFpVITtQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599907;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
+	b=HQiIonBTPCbelWTjxzqBfMKD+oupeeW/oK6ioONsW5WU0YbShwdj+e0GzR09kVDJMs7K
+	 htjLXAN5v/LTmPWI//OQg+q0HqgP4smoF/d7RaZTCVuD7pB+NS8O76q3ovXp8fVuNlQ+R
+	 ll/JrKYavNq4TZQIfk1Yv8yEbPEO7APOcVfCM1bC+d7c/8l9sC61Wwg2xSwNCyA1wXsLC
+	 sb1Epu/httkve8UNExRiSV09J7a3lB4YkcnzsxQVZ2CDtQgrSmqUUCUYlf2zeR2IZr50c
+	 EK+3grFc6QBP+pEkkeP06evTiaNGOb1QrtmChMbb9QruzX+ChZf46ykXtLuwd8lBljw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=YjIZoeYp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F58606A680
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:06:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38F58606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F468606A32E
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F468606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aXVofmUo
-Received: by mail-qv2-f7.google.com with SMTP id 6a1803df08f44-921df3fcd6dso12240276d6.1
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 05:06:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797599180; x=1798203980; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ndc714SVPbgeC0dVs/lyL00sjYtG4MJ2W1XH3MOWOUM=;
-        b=aXVofmUoZmmmk3StFuXz4GH69E1qGbnvWG4XHyfH7fLcYPao151I2VdC9iV2/MsOW/
-         ILKIgboCFShDZK9h9BuWqxrlhmd4n+gU/wVgQt63RQ5cKzwLbKuweuu56qMsxh7bCRee
-         7fkF13jvULuJCmzF/Ica5jAMj6JgFteP+nw1o6L2M9CuT9I0gDDx6WSmib3rdZ9Sai4u
-         oElPs/RuehJuFrWP5fKR0WSSByyboW37aoZx3i7VqJrMs1shn54fRRtomJ6z6zl+0lyO
-         ov7s0X5GQgRjehI5sxfKY+MdDFcy3LAdJJHleJhBbqgdflBGJjRLwG0uySc0PT+Dir3l
-         obOQ==
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=YjIZoeYp
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id CD0E33FCAB
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:18:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797599898;
+	bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type;
+	b=YjIZoeYpzzn04g7c0vesBoDxQ/UW09iRvjp8qqnxB+LWyNev4bGmBwqSWZglsatYs
+	 5JuAFKAEfyuNO0d9n/1PF2hibxYMh8aHZMIF3tSNIEUWg01CwarDNJrNp/BG+Rp/jV
+	 CPcV2qlRjC4rjywkHsfzqqPQw6ROBbYo50U3I0rlocoE+DkH1c63e9pBl69v1ILh/U
+	 ZZSaO4ATZF/e8SzVn21xFb5OYO2dZ5C4SmRjovrpWyOVkm2a2pAwN5oDBG0pqSSG4N
+	 kDFOgWe0xyD+ZOKspcD9tKB3JBe6eJdxjOZAoxwOJYQ2Y59Z+gUf1ntnO0ROngjKO3
+	 HCfpax8tzgSnfEun7EFyyhBc7UFB3cV7bMxB/4oiWV74NRmEGarYSSp///EFbOl2Wo
+	 bBy/ZUb2XIDG92/yR9h/xGevc0TYKj/M0rNvr8SnwS3O6Y4SYNN6tGwngHZ5uqeoPo
+	 qdGHSvX4i8SlBweGsL19+zp06StQ54T81kXFU4n4pMQYechTF3mz/ZnMH6qKjLp+o2
+	 l0nEOJcuAhAugF1UJyJ3LHVmH2LZQjV75O5bviu+Dij/DDBoufPiUp0QTAOjtT4G4o
+	 b0jpyd6p73bbcgrDNmRxyKyJ3sXWAUwaxf4JKei2EzBrfA0KcRvtOW6R5s/Nt9mNK5
+	 mAq/EX164zr2GEnxEr7CBXkY=
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f27b91so1599053c88.1
+        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 05:18:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797599897; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SFRx2m5Y2c+Bm4wjMxxH1H196Ha6qL3e+RZgndg1u4iYOIdUdTAIXZSei2NJ4saXRm
+         spLUCJyfQGZRcJmaznXinX5WacBdDflEzgrZ2OXYM/Zh0LImOsYDSdnbmwRJjUNYNIh0
+         nHeHg7GPA1iLc2orDAPWk9gcaektFDacUdWIgZibqwnA36hhSvWTbQogsrFT1JazJ7Cx
+         d5yRq8SdKDQuj6UPl5+ZQh+2fduaLQcN008BimhZ1A7OaBVtDquCrZX9Qy8MNQSkPzBP
+         Y4qTXgN7aigjdDr2cgiUbE8tTjgnaccStD6+9JMpcKp/zRcivWP87/+Xg2RakPmTwQbl
+         RqXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version;
+        bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
+        fh=pvSaleOdWx0oEN+JampwDfwmPX0aq8PbzIXpWs/ofSk=;
+        b=ghr+u53HUPr3+PEd5Ah2VBcZuEta1sgRlEGwc9bjsrDscLTI9DEr/RODGucpBCgjKc
+         NNZdDFymKdstkVJE6bIvfb//00cBiP76RT83gXNWz+ePMG3QfkrR2SNJ24wsdfpPbEpA
+         0SmUFR1vAAnAF2mwNP58DOS8AROqUfjIKQsJE7st4CUyFG7UR3Gu+APN+E12Y8OkSQkj
+         5KFRUNVDX6Lebk34fz8oa2sUEbrOBvHNXLDIHHGsYUPF8JHH+SevqVNFZ7YMzoYflSKM
+         oZJWFf7FF2MBsDXyB2JZ3rHaT6w14+I2LntJD/VheGfKGjCd8W8qzswGVCh8mKCbjAXJ
+         peeQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797599180; x=1798203980;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797599897; x=1798204697;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ndc714SVPbgeC0dVs/lyL00sjYtG4MJ2W1XH3MOWOUM=;
-        b=00lLwU3kM3Tz1znxtDE9xcXI665IkP29P0VVaHVgY8xK+YfCXeMvgjg+8KABE+J8b2
-         hfb3meZagf+6VjoWNkwPXqfaQey4tMSLsD31AWRM+fvg68UMzOSq7rx9u+0YT7hROhLs
-         IvQvTwspD8YwH52VhTUUZeD87e/TfLgnVaHO25NdSufnsjh1jUtj64ceeGHUt3yMAtOb
-         UBkF2fe6CUdQeQ4FSJuJCHWyekjdikobAlNbeoilFb2ZknngMGuDIIZ15G1VIF9nO5YI
-         5aVh9ggfmPk1kiUb9Ke3shkJa9v0QZdpIUeQ4cR+1rvx0uSmnEyDT+wOO7m1Zzm5jI0/
-         /xXw==
-X-Forwarded-Encrypted: i=1; AL+hErGD5kML+Bri4s2DgzJVxZgfVAjVa1FWXOJd1Q81nlT0ECoiThgvN53xUVys3UfJshn0lgc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFoNjYYACDgY5DKeJROnEYJzPWojGXaLS+WeYTx2P7CLGO5BgU
-	GaJDJZoDcRim4sBpFSD3QIjpjanW5ZZxEo4rdNzOXMoBf8JV9OCKQbwVNy/Nii8jS3Q=
-X-Gm-Gg: AZFdTZf+ls4QLU/1moxFv2sDlJV+6lCkVE3PCdPVe29qk0dc2x2riUhF0mIsRMKFouL
-	w1XlkbSAbQKJi9S9O8H8lJBGb6jS3fpFAuTwpuRgVOorRNWY8iKvbh467ehtlIbu3vCumWGYClM
-	5YrPVf35rNTbOrfLUg3MnLz9qm+U/fhCx/5ysWQOWCdWx5iA9UwsBbVDWrgtrD6KwqbZxCI1xo4
-	OGl73VtGKokzOv02u5CnOGzzpHoc3sKlzCh408fd/w7vGfFKXcMlQFwlscQk9QQezZ2VYziyOe/
-	+O6Qbz371CEs6Y2dqzLtHAwHc7lysF8EP/EEyUpgU5UVX2chCluKpde8dfm6yjJuhf7BGbQOUY4
-	EhrchYPHH0z5lz+KBJiThTT6gdVlrKXZkFZ7C/4+232P3paSSYbTjLlbSxbIisG6dx8iXCUYxJJ
-	0arjQi3gprZWAM1ZijjYvh0K8btDCGP81zHEvJjqSYwMDhb7BzZKtPmV8YdWfWsgAxdrkjS6UrK
-	znemx0c5GQ7zwjUYComs1XJjMCeJpI+QL8SJi89sVdeARH2oEYv7UuhXkL1WnuYNdMVN0ZHjc7X
-	/eZJeECw7Ovy9Xn2/kTc5IQWufaciPufoSJMeT/YaZZVxjAgLEDktTvwmfA6kXjJS69hn3hAfM0
-	k8ql3QSSPNicciSiyylWKgaXGEd7CyRyvuJ4fMk54AH2xSSbqWAMd/eVAsg==
-X-Received: by 2002:ad4:5763:0:b0:924:3d1d:1e07 with SMTP id 6a1803df08f44-92460481aa1mr39659006d6.46.1797599180081;
-        Fri, 18 Dec 2026 05:06:20 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:53::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9244979bfb9sm48171406d6.43.2026.12.18.05.06.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:06:19 -0800 (PST)
+        bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
+        b=O4oDT14ZxVafnUvN/otTqyPuXXKP9a4Q/xxCOe+nTOgJB7H8Db2fwJLrdl4ZLkHxDc
+         WPgY6yOdUkNAxdQK7NGCBMq5/QU5hcogkLiPDiYYx9gEP4NplM8l2ziFUG4UgOvqljU/
+         A3HwJtvQZuTqbOSdRnnB4faYe2WdQkexwGVd3xug2I8u6Ujk/8A9lDzB36EFoxmB+PQN
+         qs1asiBGEO+Wte+hCDLCmV6S6ptDfnqWgfcJ5IjYOVvjDHqGUbDSNySBBeYa2MsVNefn
+         UdBL9Wjzx2yEpkZ6cYV1M+Nt4w5E+C1PEkGgbpWOKbiMmcKpwKjzkg4AzaCAirinTAis
+         yxNw==
+X-Forwarded-Encrypted: i=1; AL+hErG+/5X4TVU65QoCbzGg6n4J7O2oMHtdRbkKA6LwC2QhWoA9UdlSimE9IkoToVy+QejytWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH84KuyBuebcOS3KEQjZXqFT1xuXg+5czIMAllNjvyg2uDqCGCR
+	jQJs8dHE+DDduvq+1aX9Y+Hr3Ky2ekskQpbdd8qwKLsYH4GFZ7+uV34s2EY98z4yszazo8DAlpE
+	smXszuOanQllXRye77xouGUTB4UdBwCHLUVHKBr0foWlrkHMDIYp2RPI4w2Dr5dlH8tnhBe6xJk
+	SiTipm0eiZhdlv2Yd5hCQ3VGmKuI8NuNwSxBf3Etrzlkg5
+X-Gm-Gg: AZFdTZcDMclvhM+4EBpLXj4m367nvut3LOSiOInGwl1kudnE85gYjqsD9994vTZnnjm
+	/xLOImj2SWDVsQTH7GUCVfrvEon4VsvUr6k0yDfAR2ysCXySHz8xqguxlK2jHpeabCsJiptHj36
+	Gdg8X1wy4X1vddm1eC2hF9i3Kgyzt8Niy2671ROZIsRRiwVbweDZoBBCsFA5DJlGUA4Fys2re4g
+	QffSxt1hhWupHMZVVPIYhwmroheMeFvrEN5w4ZJQ7poyE0qvyotAjodZmx8/nQfqfwf5CQchDRj
+	TgB+540+RmltCWHYECaTAhpZA9JdoETqqon4RCJBP+DMFk+lvcue/cI+yfyqa3X9oWkUxqe99pq
+	D1u9T
+X-Received: by 2002:a05:701b:464e:10b0:1b6:233a:65 with SMTP id a92af1059eb24-1bc08bcaa1fmr5055385c88.14.1797599897134;
+        Fri, 18 Dec 2026 05:18:17 -0800 (PST)
+X-Received: by 2002:a05:701b:464e:10b0:1b6:233a:65 with SMTP id
+ a92af1059eb24-1bc08bcaa1fmr5055335c88.14.1797599896600; Fri, 18 Dec 2026
+ 05:18:16 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -88,52 +117,137 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <20261209143152.1367868-1-poros@redhat.com> <20261209143152.1367868-2-poros@redhat.com>
+In-Reply-To: <20261209143152.1367868-2-poros@redhat.com>
+From: Aaron Ma <aaron.ma@canonical.com>
+Date: Fri, 18 Dec 2026 21:18:04 +0800
+X-Gm-Features: Aa3M54rF443CxrAYC9Gc_KwT-W7ta0RwHgmjWz9PKQ9FCawH2cqwVjtRr12GOZM
+Message-ID: <CAJ6xRxWzvrpP4UzePG76rkKC62=wVEoj=YRQzBjJ-BxQCsd6aw@mail.gmail.com>
+Subject: Re: [PATCH net v3 01/10] ice: replay UDP tunnel ports after a core or
+ global reset
+To: Petr Oros <poros@redhat.com>
+Cc: netdev@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Henry Tieman <henry.w.tieman@intel.com>, 
+	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>, 
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>, Jesse Brandeburg <jbrandeb@kernel.org>, 
+	Preethi Banala <preethi.banala@intel.com>, Kiran Patil <kiran.patil@intel.com>, 
+	Dan Nowlin <dan.nowlin@intel.com>, Stephen Hemminger <stephen@networkplumber.org>, 
+	intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org, Alexander Nowlin <alexander.nowlin@intel.com>, 
+	Ivan Vecera <ivecera@redhat.com>, Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 14:06:18 +0100
-Message-Id: <DNNVQ69HDAGW.2UGYEZUKS43P4@gmail.com>
-Cc: <ast@kernel.org>, <daniel@iogearbox.net>, <andrii@kernel.org>,
- <eddyz87@gmail.com>, <kpsingh@kernel.org>, <matt@bobrowski.net>,
- <shuah@kernel.org>
-Subject: Re: [PATCH bpf-next v3] bpf: Free graph roots without taking the
- object lock
-From: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
-To: "Quan Sun" <m202672221@hust.edu.cn>, <bpf@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261218105201.1446236-1-m202672221@hust.edu.cn>
-In-Reply-To: <20261218105201.1446236-1-m202672221@hust.edu.cn>
 
-On Fri Dec 18, 2026 at 11:52 AM CET, Quan Sun wrote:
-> BPF list heads and rbtree roots can be protected by a resilient spin
-> lock. bpf_obj_free_fields() still requires a regular spin lock to
-> destroy either root. If the object only has a resilient lock, cleanup
-> warns and skips the root, leaking the references held by the container.
-> Surviving refcounted nodes also retain their old owner.
+On Wed, Dec 9, 2026 at 10:32=E2=80=AFPM Petr Oros <poros@redhat.com> wrote:
 >
-> Since a3a81d247651 ("bpf: Cancel special fields on map value recycle"),
-> map update and delete paths no longer drain roots while programs can
-> still access the value. The remaining root cleanup runs at map
-> teardown, in the memory allocator's element destructor, or after the
-> last owning reference to a BPF object has been dropped. No BPF program
-> can reach the root at that point.
+> A CORER, GLOBR or EMPR reloads the DDP package in ice_rebuild() and
+> ice_init_pkg_hints() clears hw->tnl, so every offloaded VXLAN and GENEVE
+> port is gone from both the boost TCAM and the driver table. The
+> udp_tunnel_nic core is never told about it and still considers the ports
+> programmed, so the Rx tunnel offloads silently stop working after the
+> reset. With VXLAN port 4789 offloaded, 64 flows that differ only in the
+> inner headers are spread over all six Rx queues of the test port by
+> RSS, after a CORER they all land in a single queue, the same as without
+> the port. Removing the port later trips the WARN_ON() in
+> ice_destroy_tunnel() because its table entry is no longer valid:
 >
-> Drop the lock argument from the two root destructors and drain both
-> containers without taking a lock. Clear each node's linkage before
-> publishing a NULL owner, then drop the container's reference. Keep
-> accepting graph roots protected by either kind of lock.
+>   WARNING: ice_flex_pipe.c:524 at ice_udp_tunnel_unset_port+0x56/0x280 [i=
+ce]
+>   ice 0000:04:00.3 enp4s0f3np3: Error removing UDP tunnel - -5
+>   ice 0000:04:00.3 enp4s0f3np3: UDP tunnel port sync failed port 4789 typ=
+e vxlan: -5
 >
-> Add Alexei Starovoitov's regression test to verify that a refcounted
-> node can be inserted again after its resilient-lock-protected roots
-> are destroyed. The cleanup changes also follow his review diff.
+> Call udp_tunnel_nic_reset_ntf() once the main VSI is rebuilt so the core
+> programs the ports again. A PF reset keeps the package and the table, so
+> it is left alone, and so is a PF that fell back to Safe Mode because the
+> package reload failed.
 >
-> Fixes: 0de2046137f9 ("bpf: Implement verifier support for rqspinlock")
-> Suggested-by: Alexei Starovoitov <ast@kernel.org>
-> Link: https://lore.kernel.org/bpf/DN4SNHSNQ7E8.1Q1SW1CKDHLZS@gmail.com/
-> Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
+> Take rtnl_lock around the call, as i40e_rebuild() does. It keeps the
+> udp_tunnel_nic state of the netdev from being freed by a concurrent
+> unregistration, and kernels before commit 1ead7501094c ("udp_tunnel:
+> remove rtnl_lock dependency") need it for the port table as well.
+> The netdev is looked up only once RTNL is held, because it can be
+> unregistered and released while the rebuild waits for the lock.
+>
+> i40e fixed the same problem in commit 1f190d936948 ("i40e: Reprogram
+> port offloads after reset").
+>
+> Fixes: a4e82a81f573 ("ice: Add support for tunnel offloads")
+> Signed-off-by: Petr Oros <poros@redhat.com>
 > ---
+> v3:
+> - take rtnl_lock around udp_tunnel_nic_reset_ntf(). It protects the
+>   udp_tunnel_nic state against a concurrent unregistration of the
+>   netdev, and kernels before commit 1ead7501094c ("udp_tunnel: remove
+>   rtnl_lock dependency") require it
+> - look the netdev up only once RTNL is held, it can be unregistered
+>   and released while the rebuild waits for the lock
+> - skip the replay when the PF is in Safe Mode
+> - commit message updated to match
+> - dropped the Tested-by and Reviewed-by tags because the code changed
+>
+> v2: https://lore.kernel.org/all/20261207102028.1027184-2-poros@redhat.com=
+/
+> v1: https://lore.kernel.org/all/20261002130752.2597259-2-poros@redhat.com=
+/
+> ---
+>  drivers/net/ethernet/intel/ice/ice_main.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+>
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
+rnet/intel/ice/ice_main.c
+> index 9644b25e793557..536251abb84e05 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+> @@ -7802,6 +7802,19 @@ static void ice_rebuild(struct ice_pf *pf, enum ic=
+e_reset_req reset_type)
+>         if (vsi && vsi->netdev)
+>                 netif_device_attach(vsi->netdev);
+>
+> +       if (vsi && reset_type !=3D ICE_RESET_PFR && !ice_is_safe_mode(pf)=
+) {
+> +               struct net_device *netdev;
+> +
+> +               /* The netdev can be unregistered while this waits for RT=
+NL,
+> +                * so look it up only once the lock is held.
+> +                */
+> +               rtnl_lock();
+> +               netdev =3D vsi->netdev;
+> +               if (netdev)
+> +                       udp_tunnel_nic_reset_ntf(netdev);
+> +               rtnl_unlock();
+> +       }
+> +
 
-Please split the selftest additions into its own patch.
+Hi Petr,
 
-pw-bot: cr
+your patch and mine overlap =E2=80=94 Przemek suggested we agree on one cal=
+l
+site for all reset types.
+May I ask to carry the replay in my series:
+my v4 in that thread reworks the same spot in ice_rebuild(), and
+the rework needs it =E2=80=94 the replay has to run right after the package
+section, before the PF VSI rebuild.
+I will split it into a new patch in v5.
 
+https://lore.kernel.org/all/20261208080908.109246-1-aaron.ma@canonical.com/
+
+Resend as text mode only, sorry.
+
+Thanks,
+Aaron
+
+>         ice_update_pf_netdev_link(pf);
+>
+>         /* tell the firmware we are up */
+> --
+> 2.56.1
+>
