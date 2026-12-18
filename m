@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587092;
-	b=OS3tqPn6mBEWnTTEIJMcn79N22rWsoWTuDI0EQTFmj2VcKVH2TdXwpioZ+QnLJfRA+U9
-	 GInz/Ey7v58Dwan6N1jheDUwdLzX4wSnj4xlcstbojxaKOqtsFDKRtBk9bRB7IMHbNdhz
-	 Tqu4Y99VbEfRKZF+DFGKeLCKd3klzXL/dcY6uC2OAojNIRgm1goX2MutMwhF8bf0q4x0V
-	 ixaeT/cvmgbGtefUVc7S/juX0krTcaclpjV7uPp0YVe1rQzDaazQfphDaZcvZUqNiz9AT
-	 WKO1kZDiNm2GRV9fJpR+f5Mw0O7eKuI5DiETBvnhJBPHnbEMpg0ctLx4mq3kH9oKlYg==
+	t=1797587293;
+	b=3i9yVbzs5S9oLN7Yqd2qTz7llG3kKpDm32AG+GHsJ8Zlcl8v2UF77gJ0tWdivH+IEbae
+	 z9bm0zO0g90s7cSfIsn0M6bNc9vSqbVC+8WApn/Mylsm8Kp+EaPBC/YbeMCO4POSdyRqt
+	 EGMJHR2JD5ToqDI6GNsCzmjauRmEmZtZ50IkKir7u0mJP7YlhSi3cAxePL4HVmgLf3U8K
+	 5XphiNAhTero/cx4M+dX6+Z4JlvG2SC5N9WkRlFAPXYqAG5Vn9i074skF8lgCzsJnT3mM
+	 +scVbF4H9orRsjAutBJrFlFjMyOUHmN0caMLSNRCRKpbRIS6okU/S+ArJKdQCnCLaGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587092;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PM6ErNi8t2Sv1QAZogyH5W9gHT2OLA7ggI1dafDiahg=;
-	b=q1k6M9DlXirEXPnCpAKZ8SYHJfc8mhmrF9FNlpBWFd//duS7zaEv8jwE2CWruuRAwciF
-	 t5SiITga35clpPqe4Xq/YynuWsFZxM64G2AYhLug4BEs2UoAVGJQMAFnFpUHvO/s8p3hh
-	 F8u2EBzAW8+/LcM8EnXsJtclCnJ1Z2aGPKnFe2TKyldGZmuHpVLXpwnjhodwj3SptuoQl
-	 0/MZM3oRSGwx0SvY0NyCbywVsQRsTYnMweH1dfrtbQoTAZB8FCyq0IX7UpWdsa2nfCfKm
-	 rvSuD/UOTdCIcpTg21MvjTo6QzcwYwWZM7RZidHAVDf/TnY8pYFQjuW45Kl0yJ3Lw/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587293;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+PZDOmlZQFR09vnm9KV+PQ42S9I+KDYrbVJ7nRKdsCE=;
+	b=0v7bKF9X16G8zzz05bEX5QovT1+jL0pu06p8bfxVKkDP1mVdmXn54MAZQfOmieenOn/b
+	 YxObD+WU9ws3i/fhWHSfLv242LrPB5MQr7PMpo6kO8lhObOdGbhd1KzHpUNbn+k4u9AFz
+	 JDNzsQ9R3Ztadt+niVoSr3TmwWDFq+vWEBLr7UwbOmjJatwLU+d4wFtUJUAMtDCvLQN12
+	 71oaLtgenDqxC1VhC8zpo/J6TemufNg5JW4J5XHdavRS8eu6DDb/pX9kauJkidvWLf2G+
+	 peNrB+me5xRKs6Rirw7iE7OFf/7+MFUiatlzeYar/IUm89cFLmKwR2yDamhhCKGBeRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=I3qsewkj;
-	arc=none smtp.remote-ip=185.70.43.22
-Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q8FG/8T6";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58331606A32E;
-	Fri, 18 Dec 2026 09:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58331606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E539606A688
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 09:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=I3qsewkj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1797587089; x=1797846289;
-	bh=PM6ErNi8t2Sv1QAZogyH5W9gHT2OLA7ggI1dafDiahg=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=I3qsewkjZ2+uu4Q1ThtmY9PaLc9ndUvN/Zp+HjpvFxrvEjmQ0CLi3yXCtqUnCacWn
-	 I/iLP0fmB62biMeTzltVbvl6v6UeFgHtKEz6EqrtaScBbm1tLwVODsHt7FqpKM0Zi8
-	 BKVNYsgwODqfRwSfK4c2RpDksO9k+ZUTFDfKfktDq15hWYPJd1qu6wWX/6YKCpqNGI
-	 TaZHOovxhECo+cPWypn9ekmO83I9LR9Xq7YJxFD4qAFMAwdVCyJSu4nKnpWqOsiK1f
-	 QFa4kaMT5B/p8TcFFmsww7I7SaImCwU4o0KJjIHtpadwpxUCw5xJVsVm0UKnJBc3gM
-	 iotWomJ+Ak+Rw==
-Date: Fri, 18 Dec 2026 09:44:46 +0000
-To: bpf@vger.kernel.org
-From: Vinicius Sampaio <vldsampaio@pm.me>
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, puranjay@kernel.org, john.fastabend@gmail.com, shuah@kernel.org, linux-kselftest@vger.kernel.org, tangyazhou518@outlook.com, shenghaoyuan0928@163.com, Vinicius Sampaio <vldsampaio@pm.me>
-Subject: [RFC PATCH bpf-next 4/4] selftests/bpf: Test xlated dumps of probe atomics
-Message-ID: <20261218094419.1352408-5-vldsampaio@pm.me>
-In-Reply-To: <20261218094419.1352408-1-vldsampaio@pm.me>
-References: <20261218094419.1352408-1-vldsampaio@pm.me>
-Feedback-ID: 138063245:user:proton
-X-Pm-Message-ID: caf3ce7ff0bda996f911e82fc61bf29b033a1e45
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8FG/8T6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9E791F000DA;
+	Fri, 18 Dec 2026 09:48:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797587292;
+	bh=+PZDOmlZQFR09vnm9KV+PQ42S9I+KDYrbVJ7nRKdsCE=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Q8FG/8T6QUS6zD+IzTixWQG+ZhM63jiu3hBzynalmLfNUKL0yBPZc053iVD6+a+Hm
+	 NjTeEgro+0btyTYztP3RFURRX2EdDruqY4CPT/ugxYNYOFdBN7tJ0o8UwESmZXIRm/
+	 KOm8GLN/sguj3/5AYsGcgLcaBFQf2PbhzzMf2AeOpzy7l7/YQEpVLzJK6nZLTIQNi2
+	 2FHQVwDB2LUSkmQ6vNTasy7U3vOQEMGipJXUsZ2OMRLPYcIQrMANWhnT2Qq67Yx+6W
+	 ZC7rD/Jjma70aXY6U1eiZ2JwaHH8Hya4l7Mo+U3rLzNXXulwPgGUWc3aTfdJt74pqs
+	 WZafaQj3UvXzA==
+Message-ID: <sashiko-outbox-277228@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v3 2/3] bpf, x86: Skip IBPB flush on CPUs
+ without unprivileged cBPF
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Viktor Malik" <vmalik@redhat.com>, bpf@vger.kernel.org
+In-Reply-To: <fe59c9dcffc75536b95f4c94a2cd1c4217ce2671.1797585110.git.vmalik@redhat.com>
+References: <cover.1797585110.git.vmalik@redhat.com>
+ <fe59c9dcffc75536b95f4c94a2cd1c4217ce2671.1797585110.git.vmalik@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,61 +60,73 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 09:48:12 +0000
 
-Check that translated instruction dumps expose BPF_ATOMIC instead
-of the internal BPF_PROBE_ATOMIC mode for arena atomics.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] bpf: pack churn and broadcast IBPB IPIs on transient
+  unprivileged cBPF loads
+--
 
-Signed-off-by: Vinicius Sampaio <vldsampaio@pm.me>
----
- .../selftests/bpf/progs/verifier_zext.c       | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+commit 40d6c83cb01298278e9bcfd322db50e8d68b0335
+Author: Viktor Malik <vmalik@redhat.com>
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_zext.c b/tools/test=
-ing/selftests/bpf/progs/verifier_zext.c
-index 9fce1dd8ef7b..85c13a76a182 100644
---- a/tools/testing/selftests/bpf/progs/verifier_zext.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_zext.c
-@@ -360,7 +360,7 @@ __naked void arena_ptr(void)
-  */
- SEC("socket")
- __success
--__xlated("probe r0 =3D atomic_cmpxchg((u32 *)(r1 +0), r0, r2)")
-+__xlated(": r0 =3D atomic_cmpxchg((u32 *)(r1 +0), r0, r2)")
- __xlated("w0 =3D w0")
- __naked void zext_arena_cmpxchg32(void)
- {
-@@ -380,6 +380,27 @@ __naked void zext_arena_cmpxchg32(void)
- =09: __clobber_all);
- }
-=20
-+/* Arena atomic fetch-add should be dumped as a regular atomic. */
-+SEC("socket")
-+__success
-+__xlated(": r2 =3D atomic_fetch_add((u32 *)(r1 +0), r2)")
-+__naked void arena_atomic_fetch_add32(void)
-+{
-+=09asm volatile ("=09=09=09=09=09\
-+=09r9 =3D %[arena] ll;=09/* associate the arena with the program */ \
-+=09r1 =3D 0;=09=09=09=09=09=09\
-+=09r1 =3D addr_space_cast(r1, 0, 1);=09=09=09\
-+=09r2 =3D 1;=09=09=09=09=09=09\
-+=09.8byte %[fetch_add32];=09=09=09=09\
-+=09r0 =3D r2;=09=09=09=09=09\
-+=09exit;=09=09=09=09=09=09\
-+"=09:
-+=09: __imm_addr(arena),
-+=09  __imm_insn(fetch_add32,
-+=09=09     BPF_ATOMIC_OP(BPF_W, BPF_ADD | BPF_FETCH, BPF_REG_1, BPF_REG_2,=
- 0))
-+=09: __clobber_all);
-+}
-+
- /* Check if probe mem loads keep their zero extension. */
- SEC("socket")
- __success __log_level(2)
+bpf, x86: Skip IBPB flush on CPUs without unprivileged cBPF
+
+This commit adds a per-CPU bpf_pred_dirty flag set in the JIT epilogue of
+unprivileged cBPF programs and uses on_each_cpu_cond() to restrict x86
+IBPB flushes to CPUs that have the flag set.  It also marks all possible
+CPUs dirty when a new unprivileged cBPF pack is allocated and pins xt_bpf
+bpf_mt() execution with bpf_prog_run_pin_on_cpu().
+
+> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+> index 2a35b34d0adcb..c9069337bb466 100644
+> --- a/kernel/bpf/core.c
+> +++ b/kernel/bpf/core.c
+
+[ ... ]
+
+> @@ -1369,8 +1373,12 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_h=
+ole_t bpf_fill_ill_insns, bool
+>  		goto out;
+> =20
+>  	pos =3D 0;
+> -	if (unpriv_cbpf)
+> +	if (unpriv_cbpf) {
+>  		pack->unpriv_cbpf =3D true;
+> +		/* Any CPU could have run eBPF or a module at these addresses */
+> +		for_each_possible_cpu(cpu)
+> +			WRITE_ONCE(per_cpu(bpf_pred_dirty, cpu), true);
+> +	}
+> =20
+>  found_free_area:
+>  	if (unpriv_cbpf) {
+
+[Severity: Medium]
+Can marking every possible CPU dirty here cause pack churn and broadcast
+IBPB IPIs on non-nohz_full systems with intermittent unprivileged cBPF
+loads?
+
+Now that commit "bpf: Put unprivileged cBPF in separate packs for
+JIT-spraying mitigation" segregates unprivileged cBPF packs, when the last
+active program exits (such as a short-lived seccomp-filtered process),
+bpf_prog_pack_free() frees the empty pack under pack_mutex.
+
+That runs __execmem_cache_free() with ROX permission transitions and
+trapping-insn fills, and the next load allocates a new pack, marks every
+CPU dirty here, and triggers a broadcast IBPB IPI via bpf_arch_ibpb().
+Previously a resident privileged BPF program kept a shared pack pinned.
+
+The follow-up commit "bpf: Keep one cBPF pack allocated for systems with
+nohz_full CPUs" only pins first_cbpf_pack when
+housekeeping_enabled(HK_TYPE_KERNEL_NOISE) is true, so non-nohz_full
+systems still hit this churn and broadcast IBPB on every 0->1->0 cycle.
+
+Also, the commit message claim that a new pack already runs
+flush_tlb_all() via set_memory_rox() is inaccurate on x86-64
+EXECMEM_ROX_CACHE hits, where bpf_jit_mem_is_rox() is true and
+alloc_new_pack() skips set_memory_rox().
+
 --=20
-2.56.1
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797585110.gi=
+t.vmalik@redhat.com?part=3D2
