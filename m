@@ -1,63 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585456;
-	b=V76WXzzn0uck+Fe5NV1SwFYvCrVKKEoxKKIXbYj5U7dqOmueOdYXcS2ae67cb+rVAQfT
-	 4z9XMUUd62aArzZwL3f+ILhkDiFWX7PwhnqrrxOxzmbBqBpzrNf1SP2c659MDyMC91Y7p
-	 448WgviENSWJXbXJpWali5AJ4/cf2tL6aWE50EZ09itE3YyDCHbjWE0Nc7oJiRkqkPxIt
-	 eDVM90Z5tsjH9Xw91+/P+KUjU/UtzElB1AK5USPMbiEP2KCpRaKSdgkDG5B3xboAVsknH
-	 TR/hORIf05pb4hwcwMgU3/lDiSWf93iVJnfgTVOz8uyu/ArqkusKx4kNPEgR0RSdZeQ==
+	t=1797585463;
+	b=l+xNSiprSbTye93vygu5eP4OkcaezgocPjNQtpActhFyYs+lhCoDdKruPEj1KTW86FjW
+	 lHP39Z5LvlJXBGDui6uR0sfkYiZDgDwXh/10zKTlR8qIxkRCAVSGB9/ooeHWRDWF1y12N
+	 U5ZEgmktATmTGIXjd1UzKm4Vtc+c+2aqJO6tOCJB0NTli0aUwXetAgOtqZ9IHb7F9lK52
+	 NnNmlJQ0WicdNf8NhDekMsglCwhWiOLBZSZT4xJncirvCj3so2YVZ5aZagIlr4rJvCeI1
+	 aR4ercQWYctHwpZl6PR5PpqWnZZNzX0hjjLP+DTQ1tbKoOSfrCuDNr+KUgBrjeS2IAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585463;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=PBg6QMtIPj4BmZZL7Hx6du1tR3I7VzmuOIHM+45/2/M=;
-	b=ASEeJUkQc9HB7UWrLXvfZV6ii0ai8yo8suEPzyzRj627I2m/w+/BIFCipLo1ch2AE7gB
-	 AsLvgJxw2RDJFsPOPTNrFZPMI9MgJ2ofMg1YY4IK61FukFG4TbNFueVWOiBX004SwFuLp
-	 +IUJ3+X1zKjcvOpP8KfBw8BaNyFX4B5HFb0oZRVgQ1zqFKcFjdlGC29j803yMIwg59iBW
-	 i19YPYAdBnRIlMj1ujTX7bSASW/m4kS/Mal2d3P2z3Teb0gSR6L4XRJvFUERVC9yQy60G
-	 qlpgiJzcfR4nHToUC1sSiM1rxx5wb0/elDE2+rQq2y86GY3MatVy5UIjNne8uJZsQ9g==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=j7fra0MPf7bP/GGR+RYtez32F3C4vF7dUSvIeZm1Lk0=;
+	b=Rqhr64ousSXM/tqfdZaPscdA6Iea+HXszHwLvkA+0oQ1jfVPPbiIBSzb20onXnB9Rfts
+	 xSE56mu9nbDURaX6DnC08OgSxwL+uIp7KtEfGd+tjydwb0RyjclOzB89xFkW36/MFOlbH
+	 kAoV0e/XI/yBBIRxAZe8JRgSl0hZnyKjEcwbCB1wHSwQXPwmpLE/idvLlir38gZJZT4+p
+	 qsmgXC5uKh3XgAfh8V3tq0FgMTwcZoBqnbde0W5NRPmzy7WI8Hnqi13WGIG2mW22VJTRa
+	 X6Xt3loF8/XfSR2feAy3PrQUCTGqnaElBM0K6NW/VEe5s6nZYj19xCnZrGbDyQDMjpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gq8Z5K6x;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FeRy9djr;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE2F606A32D
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 09:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AE2F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 052BB606A32E
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 09:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 052BB606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gq8Z5K6x
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FeRy9djr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797585454;
+	s=mimecast20190719; t=1797585462;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=PBg6QMtIPj4BmZZL7Hx6du1tR3I7VzmuOIHM+45/2/M=;
-	b=Gq8Z5K6xIV7+Z+K8p/JXdi5YCctsf3BaOAcbblcrwai4wKit03BGild8znlcIDZvN8oe6o
-	lb9lvEVJtCoZt60PKTDHe9aHyyBqtxduj7/KhDZllKVzLU6wTciU4Sa+jSzRnsfQ/p6+aY
-	RPrqdtn7eQi9lttrQW0bnbljyqTjs2Q=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j7fra0MPf7bP/GGR+RYtez32F3C4vF7dUSvIeZm1Lk0=;
+	b=FeRy9djrtonPm8X/I5tPj/iTJOse5ZDVvmQRxPPpTlNPnT0d91iD16MsJzCtv6aau+fJGF
+	B/vCEzFdtKXGJxvjFCHdKOW0sJe+SbtkXkt1E+VddPDhT1NC68BJG9gI/PPpagGIgaUS00
+	RUcCvTYRnWvobaZmDIocXhs6KQ09gl8=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-594-iIqo03LxPbSkNY__Dql_yg-1; Fri,
- 18 Dec 2026 09:17:30 +0000
-X-MC-Unique: iIqo03LxPbSkNY__Dql_yg-1
-X-Mimecast-MFC-AGG-ID: iIqo03LxPbSkNY__Dql_yg_1797585447
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-684-Rd0GS9DaPaeqRA1wNlAdNw-1; Fri,
+ 18 Dec 2026 09:17:38 +0000
+X-MC-Unique: Rd0GS9DaPaeqRA1wNlAdNw-1
+X-Mimecast-MFC-AGG-ID: Rd0GS9DaPaeqRA1wNlAdNw_1797585455
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4A10B1954233;
-	Fri, 18 Dec 2026 09:17:25 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 662671800476;
+	Fri, 18 Dec 2026 09:17:33 +0000 (UTC)
 Received: from vmalik-thinkpadx1carbongen11.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 662801800488;
-	Fri, 18 Dec 2026 09:17:16 +0000 (UTC)
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B0E6218001FD;
+	Fri, 18 Dec 2026 09:17:25 +0000 (UTC)
 From: Viktor Malik <vmalik@redhat.com>
 To: bpf@vger.kernel.org
 Cc: Alexei Starovoitov <ast@kernel.org>,
@@ -89,9 +91,11 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Anna-Maria Behnsen <anna-maria@linutronix.de>,
 	Frederic Weisbecker <frederic@kernel.org>,
 	Viktor Malik <vmalik@redhat.com>
-Subject: [PATCH bpf-next v3 0/3] bpf, x86: Skip IBPB flush on CPUs without unprivileged cBPF
-Date: Fri, 18 Dec 2026 10:17:07 +0100
-Message-ID: <cover.1797585110.git.vmalik@redhat.com>
+Subject: [PATCH bpf-next v3 1/3] bpf: Put unprivileged cBPF in separate packs for JIT-spraying mitigation
+Date: Fri, 18 Dec 2026 10:17:08 +0100
+Message-ID: <2b9f75664390005e32a36e5705f86801beaa8ebd.1797585110.git.vmalik@redhat.com>
+In-Reply-To: <cover.1797585110.git.vmalik@redhat.com>
+References: <cover.1797585110.git.vmalik@redhat.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,100 +108,109 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Hi,
+When the BPF JIT-spraying mitigation introduced by commit 96cce16e26dd
+("bpf: Support for hardening against JIT spraying") is armed, keep
+unprivileged classic BPF programs in separate packs.
 
-we have recently started observing latency spikes on systems with
-isolated CPUs when classic BPF programs were loaded in the background
-(e.g. by NetworkManager or seccomp). The latencies are caused by the BPF
-JIT-spraying mitigation introduced by commit 96cce16e26dd ("bpf: Support
-for hardening against JIT spraying") and its follow-ups. The reason is
-that the IBPB flush is currently broadcast to every online CPU,
-including the isolated ones that never run BPF programs.
+This has 2 consequences:
+- The amount of IBPB flushes decreases since we now only flush for
+  *unprivileged* cBPF allocations, which is the actual attack surface.
+- A subsequent patch will limit the flushes to CPUs that actually ran an
+  unprivileged cBPF program since the last flush. The pack separation
+  introduced here will keep the mitigation sound in such case.
 
-While recent changes [1] have significantly decreased the frequency of
-the IBPB flushes, they haven't eliminated them completely, which still
-poses a serious problem for latency-sensitive workloads.
+Signed-off-by: Viktor Malik <vmalik@redhat.com>
+---
+ kernel/bpf/core.c | 24 ++++++++++++++++--------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-Since performance regressions have been reported [2] for non-isolated
-workloads, too, this patch series addresses the problem generally.
-
-The actual attack space is an unprivileged classic BPF program reusing
-branch predictors trained on another program previously occupying the
-same memory. To keep the mitigation sound while not issuing IBPB flushes
-on CPUs that do not run cBPF programs:
-
-1. Separate unprivileged cBPF programs into their own packs (patch #1).
-   This ensures that an unprivileged cBPF program can only reuse memory
-   from another unprivileged cBPF program.
-
-2. Only issue IBPB flushes on CPUs that ran an unprivileged cBPF program
-   since the last flush (patch #2).
-
-A freshly allocated pack may reuse virtual addresses previously used for
-module or eBPF code, therefore all CPUs are marked for flushing when a
-new cBPF pack is allocated. This is fine because a new pack already does
-flush_tlb_all(), which interrupts all CPUs anyways. To avoid doing such
-an expensive operation too often on nohz_full CPUs, patch #3 introduces
-an optimization that always keeps one cBPF pack around on systems with
-nohz_full CPUs.
-
-Below are some numbers from measurements we ran on a 144 CPU machine
-with 4 housekeeping CPUs (the rest are nohz_full= CPUs). We ran oslat
-monitoring 5 of the isolated CPUs and repeatedly triggered services
-running a cBPF program (seccomp or socket filter). This caused several
-IBPB flushes (typically one per each 20-40 service invocations):
-
-                without series      with series
--------------   -----------------   --------------------------------
-CPUs flushed    always all 144      85% of rounds - 4/4 HK CPUs
-per round                           15% of rounds - 3/4 HK CPUs
-                                    1 (first) round - 1 isolated CPU
--------------   -----------------   --------------------------------
-IBPBs per       1 per round         0
-observed CPU
--------------   -----------------   --------------------------------
-Max lat on      5-7 us (from IBPB)  7 us (from 2 calls of
-observed CPU                        do_flush_tlb_all() per CPU)
--------------   -----------------   --------------------------------
-
-The IBPB flushes practically disappeared from isolated CPUs (with one
-exception when an isolated CPU was flushed likely due to running a cBPF
-program in a setup phase before going tickless). In addition, not even
-all housekeeping CPUs were hit every time (even though the cBPF programs
-ran heavily, every 1-5 seconds). The latency now only comes from
-flushing TLB, never from IBPB flushes.
-
-Viktor
-
-[1] https://lore.kernel.org/bpf/cover.1796304466.git.xukuohai@huawei.com/
-[2] https://lore.kernel.org/all/202608191340.98574fe2-lkp@intel.com/
-
-v2:
-- https://lore.kernel.org/bpf/cover.1796999810.git.vmalik@redhat.com/
-- Used a different approach of flushing before each execution of an
-  unprivileged cBPF program on nohz_full CPUs. This had to be
-  implemented in __bpf_prog_run(), which introduced several instructions
-  overhead to eBPF programs, too.
-
-v1:
-- https://lore.kernel.org/bpf/cover.1796391323.git.vmalik@redhat.com/
-- Used a different approach of flushing only CPUs that previously ran
-  any BPF program. This was deemed as inefficient because it penalized
-  eBPF programs.
-
-Viktor Malik (3):
-  bpf: Put unprivileged cBPF in separate packs for JIT-spraying
-    mitigation
-  bpf, x86: Skip IBPB flush on CPUs without unprivileged cBPF
-  bpf: Keep one cBPF pack allocated for systems with nohz_full CPUs
-
- arch/x86/kernel/cpu/bugs.c  |  8 +++++++-
- arch/x86/net/bpf_jit_comp.c |  6 ++++++
- include/linux/filter.h      |  1 +
- kernel/bpf/core.c           | 40 ++++++++++++++++++++++++++++---------
- net/netfilter/xt_bpf.c      |  2 +-
- 5 files changed, 46 insertions(+), 11 deletions(-)
-
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index dc000a6e137f..2a35b34d0adc 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -1218,6 +1218,7 @@ int bpf_jit_add_poke_descriptor(struct bpf_prog *prog,
+ struct bpf_prog_pack {
+ 	struct list_head list;
+ 	void *ptr;
++	bool unpriv_cbpf; /* Pack used for unprivileged cBPF only */
+ 	/* Chunks that were in use since the last predictor flush */
+ 	unsigned long *dirty_map;
+ 	unsigned long bitmap[];
+@@ -1303,16 +1304,17 @@ static struct bpf_prog_pack *alloc_new_pack(bpf_jit_fill_hole_t bpf_fill_ill_ins
+ 
+ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool was_classic)
+ {
+-	bool need_clean;
++	bool unpriv_cbpf;
+ 	unsigned int nbits = BPF_PROG_SIZE_TO_NBITS(size);
+ 	struct bpf_prog_pack *pack, *p;
+ 	bool flush = false;
+ 	unsigned long pos;
+ 	void *ptr = NULL;
+ 
+-	/* Flush only for cBPF as it may contain a crafted gadget */
+-	need_clean = was_classic && static_branch_unlikely(&bpf_pred_flush_enabled);
+-	if (need_clean)
++	/* Flush only for unprivileged cBPF as it may contain a crafted gadget */
++	unpriv_cbpf = was_classic && static_branch_unlikely(&bpf_pred_flush_enabled) &&
++		      !capable_noaudit(CAP_SYS_ADMIN);
++	if (unpriv_cbpf)
+ 		mutex_lock(&pack_flush_mutex);
+ 
+ 	mutex_lock(&pack_mutex);
+@@ -1323,7 +1325,7 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+ 		 * safe because cBPF programs (the unprivileged attack surface)
+ 		 * are bounded well below a pack size.
+ 		 */
+-		if (need_clean)
++		if (unpriv_cbpf)
+ 			pr_warn_once("BPF: Predictors not flushed for allocations greater than BPF_PROG_PACK_SIZE\n");
+ 		size = round_up(size, PAGE_SIZE);
+ 		ptr = bpf_jit_alloc_exec(size);
+@@ -1342,9 +1344,11 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+ 		goto out;
+ 	}
+ 
+-	if (need_clean) {
++	if (unpriv_cbpf) {
+ 		/* Prefer a clean area over a flush */
+ 		list_for_each_entry(pack, &pack_list, list) {
++			if (!pack->unpriv_cbpf)
++				continue;
+ 			pos = bitmap_find_next_zero_area(pack->dirty_map, BPF_PROG_CHUNK_COUNT, 0,
+ 							 nbits, 0);
+ 			if (pos < BPF_PROG_CHUNK_COUNT)
+@@ -1353,6 +1357,8 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+ 	}
+ 
+ 	list_for_each_entry(pack, &pack_list, list) {
++		if (pack->unpriv_cbpf != unpriv_cbpf)
++			continue;
+ 		pos = bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT, 0, nbits, 0);
+ 		if (pos < BPF_PROG_CHUNK_COUNT)
+ 			goto found_free_area;
+@@ -1363,9 +1369,11 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+ 		goto out;
+ 
+ 	pos = 0;
++	if (unpriv_cbpf)
++		pack->unpriv_cbpf = true;
+ 
+ found_free_area:
+-	if (need_clean) {
++	if (unpriv_cbpf) {
+ 		/*
+ 		 * The flush below covers all chunks that are free now. Chunks in
+ 		 * use stay dirty, the rest become clean.
+@@ -1386,7 +1394,7 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+ 	if (flush)
+ 		static_call_cond(bpf_arch_pred_flush)();
+ 
+-	if (need_clean)
++	if (unpriv_cbpf)
+ 		mutex_unlock(&pack_flush_mutex);
+ 
+ 	return ptr;
 -- 
 2.56.1
 
