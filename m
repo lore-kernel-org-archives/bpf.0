@@ -1,121 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797590932;
-	b=cpvGJZOJMo7JJ4OW5D+zFHK8d5/8Rx+b4vcX70kFmHneeo95aKYp1bmL2ZfnMf+Tiama
-	 NjHZKFOJ1yScY9gkKVPxQ/1H9uyQ0rpBsJ/fTm3e4qrGenvsTXj1fdFFzyq7lDFcgVaww
-	 howomGe3IF5uMD07J+YTT/92eyT+REASg+S21fedsi5oO+HM6tWR707MXp3t3IWnh7ieB
-	 sJ03fAjWrTnOHRBERwEiJg25wBVZvaoRztkVAjIdP9NsIoFu/HE1dYcmKnFV/tHSh5q0I
-	 YwMQs6ynxattBkL71lUMzhTUHmT//jm0KhV8l/DsNsj26xVtMMVzjFxnMv21FGDrGqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590932;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AXCzvLRyuN9GCdDj/PboEPQyG1Qu59GmwFl5Wu7jw40=;
-	b=fd9ujWqzlIwlditD8qzaOaA53ZD3wYWHFGXBg7xtO/O85eDYjiZRnTeWJO3UFizuh/9+
-	 d3kC3O65D5+JdciQ+TvFpCYnt49Ruva2Qknjx+T8kW4HC9QGkwW8Iz41xd9WMa3lbKQ1b
-	 Jrwci9qT4PzGVi9s5yMPTNi7KfZFEOfzvQ1OYvlbN+1aMhmQqRXr+9cZZYszBQTOW4amt
-	 D59j1/jOytSA1Uhm8oXNZO4nKMxiN0Excxi+yc3EgMy168Y5qMgYxI7X4rxbEawjnTPiB
-	 qnO3IpiPARs4Nw5k4OMOCek4OsU41MW+BmSiMWlnRzysAmfJvbNhRjgjiYUAgmuWXtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EzCM9yRK;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QQVYLJop;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F754606A32E
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 10:48:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F754606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EzCM9yRK;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QQVYLJop
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797590930;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AXCzvLRyuN9GCdDj/PboEPQyG1Qu59GmwFl5Wu7jw40=;
-	b=EzCM9yRKQaoXqUgRP0FvRRuXrbdVs2XbVUo7DKvW8kT8qCy7CrCEhRryh3LjE62ZRm85uW
-	QYfHTB5UOIAedBJsIrh1sBWY6MGPpQyiHGBiqP+zUjcsmnfwr6QJGbEPT06irZia0lJM8A
-	bC31DTmjtCH4Bua4TXcIpSHHXmKxCAg=
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com
- [209.85.128.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-575-RED6OddwPo6VCUpp30IcOQ-1; Fri, 18 Dec 2026 10:48:48 +0000
-X-MC-Unique: RED6OddwPo6VCUpp30IcOQ-1
-X-Mimecast-MFC-AGG-ID: RED6OddwPo6VCUpp30IcOQ_1797590928
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b74d3a1521so31377257b3.2
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 02:48:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797590928; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mEfeZ16ifRELsCSL6lNB+cedqOwVa1Gds32/Oi3sFAc87lBE2XYOl1ymHx4a3FYPYR
-         ohBE8gywnZngJFBt5MaUjmC9gTJBhlek0HiOMzO9CtEJK0dc+Q6AQUSk7yRa/mcuCDRa
-         9Nlno1dtDQ1j72xTIkQ0304IyvrTtb9KZikldD2r/yJ39xCq9zP+j5cT+cYjRFU0hLQF
-         dt4KWduPGIl8CjGYTVGLjx5upVB4DL9bVs0bO/NUAskbyi7Ac2d+54uHE7DWXDzXo4u6
-         mQpd2jI7apfrxjF6EwKbEv8WFiMmPHweKX+A43Tk61jYCGtYuhoKWzDfdOVf3ZkBPEj+
-         ZfYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AXCzvLRyuN9GCdDj/PboEPQyG1Qu59GmwFl5Wu7jw40=;
-        fh=L0GhuHPCDPhAMIZ643gtEyJw5h2Nl3OfOLq+Ap6YoPQ=;
-        b=AwkUjW3RfgzPsgtQdiKZ6jMOzuz6z2AwRfVmZQ8MWxn3PAG8OonE9XxbjYyqVgrwpO
-         U8xM1orzgEyWj4cdWd36wl/3oxH627vdX1hCxNIcJIaI9lvE2wDwUJwYbMaNDPlWKbfh
-         YvaVRzikTvgUNwnHslCEwXvm6RS6Ebaokybr7G3jJcQDJQXvnSH7vJMAs/UoCA7U/Hgm
-         DrxE5gFFiLTpsDVcQrnNEIlZ612wVW2BrLHFyP8AopFDT6IiFEggckNmEEFgOc7+gBbF
-         ypGyvtTzoCZGOfPi8hlBrTHxw9tyE+/wjqQcSf5ysGRsFjkg3pCo1g3U3fT7yzjXA8wf
-         KH8A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797590928; x=1798195728; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AXCzvLRyuN9GCdDj/PboEPQyG1Qu59GmwFl5Wu7jw40=;
-        b=QQVYLJopVYX224b4JEO3VHFa7w2Oji0TME5npMrc/sYASnI28CWf7mrpJyDvzSMG87
-         z8kP188Eqf12u4ji6Nb08xehVAVOIF5VdVEXW3CIfDDsTfZFD7bPIvXv+rtA9S9UI7AD
-         ydUrhBazxnIvtRhRgNQwQ5jt8YUVWpCAU44ndi4lKN5EX9cPyZ9s9xZLMNDfSd4Qe0aD
-         C/Vshz9jL0iL+k2Kn91OyJIIvBF4mTsoBXqCWQldbPDeAG6usrG5rXUIVWiBHExvoDeo
-         50PI5PytA+4k4N4V5z0CpFBv3MPuoozXOoj15pc4WQo4DuEHfPz75B/y1dC5rnjWwvXT
-         HKZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797590928; x=1798195728;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AXCzvLRyuN9GCdDj/PboEPQyG1Qu59GmwFl5Wu7jw40=;
-        b=tpRQPD3Hz15Zjk1A0vGzLpH9ri9787sO2wjemJpHDNE7FecXxuP+b0gg1xmW8b46jD
-         mLbcJ8VTfs9+kL3lPyCaQSXD29+Rdv0Pteh+KakxunyY8uK1c97XNwvCCE2Jdah+c0fk
-         AdpiYzHsnLf+aOjmVbePfJ6IBEEqLpdx+bAI0M32qFypFNcLmois4HyseULAKBPGW5N9
-         D93yFFVPGMI4EJtciPKILlUGFrv3YqbMmVoWHxi9WTA4Fy0+fscikX62f5PEZbgaTnLM
-         hwM3ymP2wrHvCtbDNTva080SEsWidAM7DmBTSsyiRQQ/FmyBHk7OJJ+cAjH48f5GKm3e
-         vKYQ==
-X-Forwarded-Encrypted: i=1; AL+hErFlYHYyZRL/weCIVWs4p2ikENGbMiCse4pwD7KMvSjPJldWQCs3CUTTThbgwdkCyTaMbYU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFM7G1AMNMnEs4s6hCHdKczPrM/Z63YCoVyjQM+IkpLcx394W0v
-	z2rL2bBdf3wu55meCNXSX5Y6YBS7uyX0UOsWvv4F6qazhsd0Sd/nj2J3MSQK/Y8l8PJaQogOSGy
-	i3YGbnYdveMV01G3sOSj+UzErNzNlfxmWjx9HAXWfJLljH283Gn65vLUZ+ze5meTIsaGFCUmKfH
-	VJeq5DELP9PdrM0Ykc345UsYtN1lug
-X-Gm-Gg: AZFdTZfoGiJZRLMpVX3xEbMQDEIUkB+YEYfg+tvhj+QOrkuHMX87qnH980sA40bnlFS
-	7v2luYu3Lbz/GHUbEhYvlbdD41u9A8mavBiNfZFWMNYWEx14w11LPn+b8on8X9Ipmk7fkv830Eg
-	7HQASsnM1WHjn57YH0wDDU0OEtKcRRKR2jXK9bPIpm6n5yatYii0OryBjfRa0srQ0elMh8+cgd4
-	7qQGZFZqMi88EaFRctNxKiVNQaIIujgOIjjTpy3QiNcCKcW80FEk6o01VmNECPTsxz3cw==
-X-Received: by 2002:a05:690e:1441:b0:680:168a:99dc with SMTP id 956f58d0204a3-680bd47bf95mr2360900d50.23.1797590928172;
-        Fri, 18 Dec 2026 02:48:48 -0800 (PST)
-X-Received: by 2002:a05:690e:1441:b0:680:168a:99dc with SMTP id
- 956f58d0204a3-680bd47bf95mr2360884d50.23.1797590927572; Fri, 18 Dec 2026
- 02:48:47 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797591035;
+	b=W3I6htd9dYf1me1f9lBEVATMkCRgJuT8T9TFmTgSd7GV93yT2hrECNUQHrjy0U1rjYgy
+	 eRcVPW3EuLlAM2mEQgDzKg85DKhYhEcyvODpW8uJ0nlmhBH4u48y/NZQAu61Y+9pNudUv
+	 pyfmDqNq6zYGZS36zmmIQq+2/o2xHQzWz6b+d2Zc1pEpdmGtpvXIcvpJGVnQG/4wTZ3Qv
+	 tBdblC4/ZN5e14Eq+KEXSW9ni11731Eo0ToVDBes6Tgaz+vxF0FxUPZwzD0vfIi4OtY4l
+	 NsRGWk5vvgTJ9ci4mHs0nFlMRj8Uy1z+pqZJbRKT+DHH6E/F9CXbn1cdIfFB696KXaw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591035;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=f4ml23YtPahwzwdijciSg14mIulWhfiUlMoheBwLdcw=;
+	b=LbiQwYqkLGDDlYB8RSIQkZeQGXaZv65ltt8pc0dtyvtMARcFidbGQ85NR+UDdeU9Ykh0
+	 LBF7TcZcn/yfecLi2+gRr/0gCgDqdKSevBEeOx9Ouu5hyNdGAEvkQFbV0Pc6bG0WNCHvg
+	 s41EbzZ8dhKz89/9Wnp35Am76ysNRTX8A7BbAzbz7g0JEW2BTHe9NJVOGblbom+24FAJV
+	 L3BoYXB5JYmrJOai7xV9vXW/BC3qLfzXmYhS2KRhnd9s4LhKCMmbwaaBBZoXC/2sIob9s
+	 n68d/x70fZy+ni76cLHZEZFoodoq6US82dX2sZ+eJ5hCdus0j581rKVWQ1RokD5eBVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4ABD1606A331
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 10:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABD1606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from hust.edu.cn (unknown [172.16.0.52])
+	by app1 (Coremail) with UTF8SMTP id IAEQrMBmTkjyDyVr2Q0gAA--.25890S2;
+	Fri, 18 Dec 2026 18:50:26 +0800 (CST)
+Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
+	by gateway (Coremail) with SMTP id _____wBHREvvDyVroUwLAA--.14204S2;
+	Fri, 18 Dec 2026 18:50:24 +0800 (CST)
+From: Quan Sun <m202672221@hust.edu.cn>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	kpsingh@kernel.org,
+	matt@bobrowski.net,
+	shuah@kernel.org,
+	Quan Sun <m202672221@hust.edu.cn>
+Subject: [PATCH bpf-next v2] bpf, lsm: Mark nullable hook arguments in BTF
+Date: Fri, 18 Dec 2026 18:50:20 +0800
+Message-ID: <20261218105020.1436821-1-m202672221@hust.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -125,165 +56,217 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214082314.15115-3-yanhaishuang@cmss.chinamobile.com> <179750676688.3147.18135254320365580969@kernel.org>
-In-Reply-To: <179750676688.3147.18135254320365580969@kernel.org>
-From: Eugenio Perez Martin <eperezma@redhat.com>
-Date: Fri, 18 Dec 2026 11:48:11 +0100
-X-Gm-Features: Aa3M54pta_176hnVXz5YtAMK4JyJgsQZgdfgz3e2hVZsT743AKhW_bCDQkCvc6A
-Message-ID: <CAJaqyWdHE_eeu997Xz-t0mV9tj2Lwo-MkrDW7RJCdRiLtjBkLg@mail.gmail.com>
-Subject: Re: [PATCH net v3 2/3] virtio_net: restore the VLAN filter table on resume
-To: netdev-bot+sashiko@kernel.org
-Cc: yanhaishuang@cmss.chinamobile.com, netdev@vger.kernel.org, mst@redhat.com, 
-	jasowangio@gmail.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
-	john.fastabend@gmail.com, sdf@fomichev.me, virtualization@lists.linux.dev, 
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:IAEQrMBmTkjyDyVr2Q0gAA--.25890S2
+Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
+	u.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW3XrWkWFWUAF17Jw13Xw4xJFb_yoW7ur4xpF
+	s7G34qkr45CF4Yga18JF4ru3Waqa1v93y2yrWrW34Yy39FyF1kZr45Kr13ZryrCr4UCrZa
+	vrsIgrySkw1xAaDanT9S1TB71UUUUj7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUQEb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
+	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_JF
+	0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
+	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0EF7xvrVAajcxG14v26r
+	4UJVWxJr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx0Ec7CjxVAajcxG14v26r4UJVWxJr1l
+	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1DMx
+	kIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I8I
+	3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJV
+	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
+	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r
+	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY
+	6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jhcTQUUUUU=
+X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
 
-On Thu, Dec 17, 2026 at 12:26=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wr=
-ote:
->
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in ca=
-se
-> you want to address the nit picks below when you respin.
->
-> Low priority / nit picks for your consideration:
->
-> - [Low] The restore loop's error handling does not match what
->   virtnet_vlan_rx_add_vid() returns, and the new field comment says=E2=80=
-=A6
-> - [Low] A VLAN ID removed while the virtio-net device is detached for
->   suspend stays set in vi->active_vlans and is written back into the=E2=
-=80=A6
->
-> --
->
-> virtio_net: restore the VLAN filter table on resume
->
-> This adds an active_vlans bitmap to struct virtnet_info. The bitmap is
-> updated from virtnet_vlan_rx_add_vid() and virtnet_vlan_rx_kill_vid().
-> The reset during suspend empties the device VLAN filter table, so on
-> resume virtnet_restore_up() writes the bitmap back to the device through
-> the new virtnet_restore_vlans().
->
-> > diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> > index cb336f9cc5b39..2e854fd7f8b74 100644
-> > --- a/drivers/net/virtio_net.c
-> > +++ b/drivers/net/virtio_net.c
->
-> [ ... ]
->
-> > @@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_de=
-vice *dev,
-> >       __virtio16 *_vid __free(kfree) =3D NULL;
-> >       struct scatterlist sg;
-> >
-> > +     clear_bit(vid, vi->active_vlans);
-> > +
->
-> [Severity: Low]
-> Can a VLAN ID that is removed while the device is detached for suspend
-> stay set in active_vlans?
->
-> virtnet_freeze_down() calls netif_device_detach(). The device is only
-> attached again at the end of virtnet_restore_up(). During that window the
-> core never calls this callback:
->
-> net/8021q/vlan_core.c:vlan_kill_rx_filter_info() {
->     ...
->         if (netif_device_present(dev))
->                 return dev->netdev_ops->ndo_vlan_rx_kill_vid(dev, proto, =
-vid);
->         else
->                 return -ENODEV;
-> }
->
-> __vlan_vid_del() still drops the VID from its list:
->
-> net/8021q/vlan_core.c:__vlan_vid_del() {
->     ...
->         err =3D vlan_kill_rx_filter_info(dev, proto, vid);
->         if (err && dev->reg_state !=3D NETREG_UNREGISTERING)
->                 netdev_warn(dev, "failed to kill vid %04x/%d\n", proto, v=
-id);
->
->         list_del(&vid_info->list);
->         kfree(vid_info);
->     ...
-> }
->
-> A context that is not frozen could reach vlan_vid_del() during that
-> window. One example is cleanup_net() on netns_wq unregistering a VLAN
-> upper of the virtio NIC.
->
-> If that happens, the clear_bit() in virtnet_vlan_rx_kill_vid() never
-> runs. Would virtnet_restore_vlans() then send VIRTIO_NET_CTRL_VLAN_ADD fo=
-r
-> a VID that the stack no longer has configured? The bit would also stay
-> set through later freeze/restore cycles until that VID is added and
-> removed again.
->
-> >       _vid =3D kzalloc_obj(*_vid);
-> >       if (!_vid)
-> >               return -ENOMEM;
-> > @@ -5807,6 +5813,18 @@ static void virtnet_freeze_down(struct virtio_de=
-vice *vdev)
-> >
-> >  static int init_vqs(struct virtnet_info *vi);
-> >
-> > +static void virtnet_restore_vlans(struct virtnet_info *vi)
-> > +{
-> > +     unsigned int vid;
-> > +
-> > +     for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
-> > +             if (virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), =
-vid)) {
-> > +                     netdev_warn(vi->dev, "Failed to restore VLAN filt=
-ers\n");
-> > +                     return;
-> > +             }
-> > +     }
-> > +}
->
-> [Severity: Low]
-> Does the error check in virtnet_restore_vlans() match what
-> virtnet_vlan_rx_add_vid() returns?
->
-> virtnet_vlan_rx_add_vid() only returns non-zero when kzalloc_obj() fails.
-> virtnet_send_command() can fail because of a device NAK, a
-> virtqueue_add_sgs() failure or a broken cvq. In those cases the function
-> only warns, then sets the bit and returns 0:
->
->         if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
->                                   VIRTIO_NET_CTRL_VLAN_ADD, &sg))
->                 dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
->         set_bit(vid, vi->active_vlans);
->         return 0;
->
-> So "Failed to restore VLAN filters" is never printed for a device error.
->
-> The new field comment also says "VLAN IDs in the device filter table".
-> In practice the bitmap holds every VID the core asked for, including
-> VIDs the device rejected.
->
-> On -ENOMEM, the loop returns at the first failure. Would every VID after
-> that one be left out of the table the reset just emptied, with nothing
-> to retry it? Tagged frames for those VIDs would still be dropped after
-> resume, which is the symptom this patch fixes.
->
-> Should the loop continue past a failed VID? Or should the comment and
-> the warning be changed to match what the code does?
->
+Several LSM hooks accept NULL arguments that BPF programs see as
+non-null pointers. For example, the IPC control hooks receive no
+kern_ipc_perm for informational commands. The verifier therefore
+allows programs to access fields without checking the pointer first.
 
-I think the cacheline issue and printing a warning in this case worth
-a new version. It would be great not needing to save the vlan in a
-private virtio-net array but I think that's the best we can do.
+Override the weak BPF LSM stubs with the matching default return
+values and mark optional arguments with __nullable. Cover the IPC
+hooks together with the other hooks identified in review, including
+task_kill and socket_getpeersec_dgram.
 
-With that,
+Add verifier tests for the IPC permission and task_kill credential
+arguments. Both tests expect the verifier to reject unchecked access.
 
-Acked-by: Eugenio P=C3=A9rez <eperezma@redhat.com>
+Fixes: 9d3fdea789c8 ("bpf: lsm: Provide attachment points for BPF LSM programs")
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://lore.kernel.org/bpf/DN8AQXU03UWP.2IW43LCQS3EMQ@gmail.com/
+Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
+---
+Changes in v2:
+- Fold the other nullable arguments into the IPC fix, following
+  Alexei Starovoitov's review diff, including his two verifier tests.
+- v1: https://lore.kernel.org/bpf/51ae120f0b3cd8c20dbaaf02c9c384dc2afab6bc.1795627805.git.m202672221@hust.edu.cn/
 
-Thanks!
+ kernel/bpf/bpf_lsm_proto.c                    | 112 ++++++++++++++++++
+ .../selftests/bpf/progs/verifier_lsm.c        |  23 ++++
+ 2 files changed, 135 insertions(+)
+
+diff --git a/kernel/bpf/bpf_lsm_proto.c b/kernel/bpf/bpf_lsm_proto.c
+index b81179ae2..03a8730eb 100644
+--- a/kernel/bpf/bpf_lsm_proto.c
++++ b/kernel/bpf/bpf_lsm_proto.c
+@@ -5,6 +5,7 @@
+ 
+ #include <linux/fs.h>
+ #include <linux/xattr.h>
++#include <linux/ipc.h>
+ #include <linux/bpf_lsm.h>
+ 
+ /*
+@@ -32,3 +33,114 @@ noinline int bpf_lsm_inode_init_security(struct inode *inode, struct inode *dir,
+ {
+ 	return -EOPNOTSUPP;
+ }
++
++/* perm is NULL for IPC_INFO, SHM_INFO, SEM_INFO and MSG_INFO */
++noinline int bpf_lsm_shm_shmctl(struct kern_ipc_perm *perm__nullable, int cmd)
++{
++	return 0;
++}
++
++noinline int bpf_lsm_sem_semctl(struct kern_ipc_perm *perm__nullable, int cmd)
++{
++	return 0;
++}
++
++noinline int bpf_lsm_msg_queue_msgctl(struct kern_ipc_perm *perm__nullable,
++				      int cmd)
++{
++	return 0;
++}
++
++noinline int bpf_lsm_task_kill(struct task_struct *p,
++			       struct kernel_siginfo *info__nullable, int sig,
++			       const struct cred *cred__nullable)
++{
++	return 0;
++}
++
++noinline int bpf_lsm_quotactl(int cmds, int type, int id,
++			      const struct super_block *sb__nullable)
++{
++	return 0;
++}
++
++noinline int bpf_lsm_settime(const struct timespec64 *ts__nullable,
++			     const struct timezone *tz__nullable)
++{
++	return 0;
++}
++
++noinline int bpf_lsm_inode_init_security_anon(struct inode *inode,
++					      const struct qstr *name,
++					      const struct inode *context_inode__nullable)
++{
++	return 0;
++}
++
++noinline int bpf_lsm_inode_set_acl(const struct mnt_idmap *idmap,
++				   struct dentry *dentry, const char *acl_name,
++				   struct posix_acl *kacl__nullable)
++{
++	return 0;
++}
++
++noinline void bpf_lsm_inode_post_set_acl(struct dentry *dentry, const char *acl_name,
++					 struct posix_acl *kacl__nullable)
++{
++}
++
++noinline int bpf_lsm_secid_to_secctx(u32 secid, struct lsm_context *cp__nullable)
++{
++	return -EOPNOTSUPP;
++}
++
++noinline int bpf_lsm_bpf_map_create(struct bpf_map *map, union bpf_attr *attr,
++				    struct bpf_token *token__nullable, bool kernel)
++{
++	return 0;
++}
++
++noinline int bpf_lsm_bpf_prog_load(struct bpf_prog *prog, union bpf_attr *attr,
++				   struct bpf_token *token__nullable, bool kernel)
++{
++	return 0;
++}
++
++#ifdef CONFIG_SECURITY_NETWORK
++noinline int bpf_lsm_socket_getpeersec_dgram(struct socket *sock__nullable,
++					     struct sk_buff *skb__nullable,
++					     u32 *secid)
++{
++	return -ENOPROTOOPT;
++}
++#endif
++
++#ifdef CONFIG_SECURITY_NETWORK_XFRM
++noinline int bpf_lsm_xfrm_policy_clone_security(struct xfrm_sec_ctx *old_ctx__nullable,
++						struct xfrm_sec_ctx **new_ctx)
++{
++	return 0;
++}
++
++noinline void bpf_lsm_xfrm_policy_free_security(struct xfrm_sec_ctx *ctx__nullable)
++{
++}
++
++noinline int bpf_lsm_xfrm_policy_delete_security(struct xfrm_sec_ctx *ctx__nullable)
++{
++	return 0;
++}
++
++noinline int bpf_lsm_xfrm_policy_lookup(struct xfrm_sec_ctx *ctx__nullable,
++					u32 fl_secid)
++{
++	return 0;
++}
++
++noinline int bpf_lsm_xfrm_state_alloc_acquire(struct xfrm_state *x,
++					      struct xfrm_sec_ctx *polsec__nullable,
++					      u32 secid)
++{
++	return 0;
++}
++#endif
+diff --git a/tools/testing/selftests/bpf/progs/verifier_lsm.c b/tools/testing/selftests/bpf/progs/verifier_lsm.c
+index 8fbf78622..7f925fb57 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_lsm.c
++++ b/tools/testing/selftests/bpf/progs/verifier_lsm.c
+@@ -188,6 +188,29 @@ int BPF_PROG(null_check, struct file *file)
+ 	return 0;
+ }
+ 
++SEC("lsm/shm_shmctl")
++__description("not null checking perm in bpf_lsm_shm_shmctl")
++__failure __msg("invalid mem access 'trusted_ptr_or_null_'")
++int BPF_PROG(shm_shmctl_perm, struct kern_ipc_perm *perm)
++{
++	int id = perm->id;
++
++	__sink(id);
++	return 0;
++}
++
++SEC("lsm/task_kill")
++__description("not null checking cred in bpf_lsm_task_kill")
++__failure __msg("invalid mem access 'trusted_ptr_or_null_'")
++int BPF_PROG(task_kill_cred, struct task_struct *p, struct kernel_siginfo *info,
++	     int sig, const struct cred *cred)
++{
++	__u32 uid = cred->uid.val;
++
++	__sink(uid);
++	return 0;
++}
++
+ SEC("lsm_cgroup/file_open")
+ __description("sleepable lsm_cgroup program is rejected")
+ __failure __msg("Program of this type cannot be sleepable")
+
+base-commit: b53684baf32aca21a7c67149cace1ce00fdf6933
+
