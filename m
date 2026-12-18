@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593728;
-	b=e+XzLsmRh2vn+jTzjdNfDGWXup4zrevONjQy0edsqt/DItZ09iI1ltGlEmAZ2dSNtTQT
-	 4fWIljDvbmB4whapxqXO2rq09xwpUZkCfG8z4HsfiBT94AH4x1eAp8lrFnOYG6U3LZHj7
-	 qJAxHZkZhm/kIGhO8Jt83KnMWyWqUEC76ZWhdund1O1AaLmz0iafWny+ekQscnBeGPHdG
-	 vEGlz7ccaR/z3w/USgc389a5AunjrKRmYt6qG+a3vFgpTbJTU93aVrE/OTlTzhSMUMLkj
-	 cs7FU2+zMuh401xcgfOD+W//oKuniaPtQu5bu5zB1JWOO85e7EJkI4yArGc3DmXPRHg==
+	t=1797594012;
+	b=xTCs3Uzi+6QjWfZX87z7Tp0igLykGCEgHpxfdCxjQzuxb2bro9mbvwHWDg94sZEaGf6T
+	 8AsOYLt3HpttSvAPU389gPwwGspcG9PdvEMihDMIxBp5XjbOEnxaiYE4HyWFg5dGzE3i1
+	 ChyZ4jnt874hKQSKdgT3SVeMpRqCdiLuTDkvbg2Vy/+58ewOsBzQFjSwF86cBYBNKlPEF
+	 r7CkSFIX03QUHyvBwu7F4QPt2KC5bklktNMyZIRLoZurzEfojKlmc+fvBFMa1VVeSwQmG
+	 rN6Pe5EGFXNJved6R6mJl2pZw5HSyz9mcIkiCOG4TQTelMOmTEn2vig3a/YVh/grddA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594012;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=imbknEw46clcTz3BmWV4LGPK9jND+U4etF3KSsqXVcw=;
-	b=Ti9VRPv8NeQzR/GbG335BqeB2l05gISrp9Dp1kGlY1oL1FPVjV6qQ4783IB1lGjCJVj7
-	 9Y/P8b784Se8lixTdOiu9iiUZrDfRlXoqFrO1WRdk1SsirqVXtyHgcUGBuU9+7wGy6kbR
-	 K9M5BsTA/B2pffQFpk0CqSW7hKjAX34UrVGSX+TsoiXaHmhtxfrhBf+WFgef7JtBu9xVs
-	 A7ZfpeyJIfi2pOKzyKsGJI50mVrKxk6qBrGx45cTsaoIwtUS/H1jOyCa2z4lwxhd5vZnx
-	 +7svHEk2+GVv4tjTGdTTQkO/F640IdFJrYrFyz/2nrmYhIaoUVmh57XQjEko/ea47sQ==
+	bh=eMnve0KmMoPYazkh9dhDKdMWYMJj33xtDg7qZ5JKU9E=;
+	b=bsbHpenMFy1butrllYLrAD7uTPrea3NlKPO+Gj8Wh2l4kzn//axfFuv75AKy1ktC4Mo4
+	 Ae9Rw54apqAp3IpBR/Z64y56XGNYcZB45qoGLuIy9cdGQCi6T3/P9T/A970kR3dA0g0Vw
+	 PGOnH6M5+mxiqa0oIzw7J0+aDmdbLQfHawjjigrEAIz4boicd+FlPpF7nSGN8XdKQSPV+
+	 CdnYI5cNI6aQpqGuZvOvfTTmIMJC2NscMCB68urSp2iKoSfkKrQyoh5YLUAWgdF9oBjG6
+	 d/1Eg8CV65tbMV968GxrG8alRtaZ8lQCcJiuzU0MJe3rx6vQ8Bs+HWImoynGBjrSwOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDhxjyJN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYwLDIYR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E12606A32E
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 11:35:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CA60606A32E
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 11:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDhxjyJN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D12BB1F000DC;
-	Fri, 18 Dec 2026 11:35:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYwLDIYR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E546D1F000D9;
+	Fri, 18 Dec 2026 11:40:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593727;
-	bh=imbknEw46clcTz3BmWV4LGPK9jND+U4etF3KSsqXVcw=;
+	s=k20260515; t=1797594012;
+	bh=eMnve0KmMoPYazkh9dhDKdMWYMJj33xtDg7qZ5JKU9E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EDhxjyJN+/VJdOKnqlV+PZyrn2PIzl9AMKdp6eiQqq0vTGHIYh/TmbZ3nRgGacmyu
-	 kP4F/VH2TJYGQf/xIjVmp7hMPZT2D/IfGdUBznU878skgMDwqpFu3XFqhJO0KvbQaf
-	 MTk/QBrPePUO2TFUTC+Pm0WlkDw/ymmnnvdlI1GYizyY8UlM7uaKTJ8t+NsyViFHWQ
-	 R8GP7vJIBY2eYphqUNi5lCf3fzOKLgqAUu6QeTBBWV39ZkPbUpdtv9ThxYP6zmoRME
-	 g+6jtWbI1ZRkoLJMFVAzpsSwny+x0dH+UjILdk/O8InHDpJ590YhkGPNUEZrdA/6TG
-	 KOmlQGRCC4OJw==
-Message-ID: <sashiko-outbox-277454@kernel.org>
+	b=KYwLDIYRqBclA20Zqv3IDDZmn1wqo3DT6m6zUzLPuUdBnSivX1MrCMS6KrMmKZmJt
+	 4pNskd1m/VJ3qsydHNd/LBq4b5NW7/4Exn0dmhACLGt6apIY22XgKE/ql5xnR+pjV5
+	 wwsABuKxQF7eXrmLaMF5TE9rHAPs/GcH4cBp5Yz8FO39/YKAmRSa8B7RsURIN7uBIq
+	 kP+4ktHC9XJYneR+GFq6RUxW65KYiknTald5j7WEpDHu5lRkHC+AOUy5Wn3KTaDwdO
+	 S4n9YhdlJaJSLmfiKDOpnW5fsR7E07r6WF6cUCbB+a5hpaTfpEDYF6eD3UCCCO6U06
+	 SmE6EOnOJrFdg==
+Message-ID: <sashiko-outbox-277471@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 2/2] io_uring/net: allow filtering on BIND
- address
+Subject: Re: [RFC PATCH v2 1/2] io_uring/net: add send sockaddr filter
+ context
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zixin Wang" <w1355457260@gmail.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261218-b4-io-uring-sendmsg-bind-v2-2-8846c0e6e83c@gmail.com>
+In-Reply-To: <20261218-b4-io-uring-sendmsg-bind-v2-1-8846c0e6e83c@gmail.com>
 References: <20261218-b4-io-uring-sendmsg-bind-v2-0-8846c0e6e83c@gmail.com>
- <20261218-b4-io-uring-sendmsg-bind-v2-2-8846c0e6e83c@gmail.com>
+ <20261218-b4-io-uring-sendmsg-bind-v2-1-8846c0e6e83c@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,119 +61,177 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:35:26 +0000
+Date: Fri, 18 Dec 2026 11:40:11 +0000
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] io_uring/net: unpinned fd lookup in io_sockaddr_bpf_family()
-  bypasses BPF
-- [High] io_uring/net: io_bind_bpf_populate() misparses dual-stack
-  AF_INET6 SCTP binds
-- [High] io_uring/net: io_populate_sockaddr_bpf_ctx() hides AF_UNSPEC
-  L2TPv3 IPv6 sends
-- [Medium] io_uring/net: io_populate_sockaddr_bpf_ctx() zeroes port/IP
-  for AF_SMC sockets
-- [Medium] io_uring/net: io_populate_sockaddr_bpf_ctx() breaks
-  ADDR_PRESENT UAPI contract
+- [High] io_uring/net: TOCTOU in io_sockaddr_bpf_family() bypasses send
+  BPF filters
+- [High] io_uring/net: AF_UNSPEC on IPv6 L2TP SOCK_DGRAM bypasses send
+  BPF filter
+- [High] io_uring/net: is_bind forces AF_INET6 on dual-stack SCTP IPv4
+  bind
+- [Medium] io_uring/net: addr_len =3D=3D 1 violates ADDR_PRESENT invariant
+  in BPF context
+- [Medium] io_uring/net: redundant fget()/fput() per SQE in
+  io_sockaddr_bpf_family()
 --
 
-commit 7e3ac02d6cabeaf5a1eabc6e24fd92dde8798d71
+commit db59bd67e560cdb5f343cbc7b86cc8556ecfb4b7
 Author: Zixin Wang <w1355457260@gmail.com>
 
-io_uring/net: allow filtering on BIND address
+io_uring/net: add send sockaddr filter context
 
-This commit wires IORING_OP_BIND into the io_uring BPF sockaddr filter
-context by adding io_bind_bpf_populate() and registering it in
-io_issue_defs[].
+This commit adds struct io_uring_bpf_sockaddr and populates BPF filter
+context for the destination address of SEND, SEND_ZC, SENDMSG, and
+SENDMSG_ZC requests.
 
 > diff --git a/io_uring/net.c b/io_uring/net.c
-> index bac11857dcca6..e306cecb88c10 100644
+> index b0d508b772cee..bac11857dcca6 100644
 > --- a/io_uring/net.c
 > +++ b/io_uring/net.c
-> @@ -1920,6 +1920,14 @@ void io_send_bpf_populate(struct io_uring_bpf_ctx =
-*bctx, struct io_kiocb *req)
->  				     iomsg->msg.msg_namelen, false);
+> @@ -1797,6 +1797,129 @@ void io_connect_bpf_populate(struct io_uring_bpf_=
+ctx *bctx, struct io_kiocb *req
+>  	}
 >  }
 > =20
-> +void io_bind_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb=
- *req)
+> +static u16 io_sockaddr_bpf_family(struct io_kiocb *req, u16 *sock_type)
 > +{
-> +	struct io_bind *bind =3D io_kiocb_to_cmd(req, struct io_bind);
-> +	struct sockaddr_storage *ss =3D req->async_data;
-> +
-> +	io_populate_sockaddr_bpf_ctx(&bctx->bind, req, ss, bind->addr_len, true=
-);
+
+[ ... ]
+
+> +	file =3D fget(req->cqe.fd);
+> +	if (!file)
+> +		return 0;
+> +	sock =3D sock_from_file(file);
+> +	if (sock && sock->sk) {
+> +		*sock_type =3D READ_ONCE(sock->sk->sk_type);
+> +		family =3D READ_ONCE(sock->sk->sk_family);
+> +	}
+> +	fput(file);
+> +	return family;
 > +}
 
+[Severity: Medium]
+Does this need a full fget()/fput() round-trip on every non-fixed-fd send
+SQE with a destination address?
+
+io_submit_sqe() runs io_uring_run_bpf_filters() before io_assign_file()
+calls io_file_get_normal(), so this doubles fd-table lookups and atomic
+file->f_ref RMWs per packet and increases cacheline bouncing when a socket
+fd is shared across threads or rings.  Borrowing with fdget()/fdput() would
+avoid the refcount pair when current->files is unshared, or assigning
+req->file before running filters would avoid the second lookup altogether.
+
+> +static void io_populate_sockaddr_bpf_ctx(struct io_uring_bpf_sockaddr *s=
+ctx,
+> +					 struct io_kiocb *req,
+> +					 const struct sockaddr_storage *ss,
+> +					 int addr_len, bool is_bind)
+> +{
+> +	u16 sock_family, sock_type, addr_family =3D 0, family;
+> +	u8 flags =3D 0;
+> +
+> +	if (addr_len <=3D 0)
+> +		return;
+> +	if (addr_len > 255)
+> +		addr_len =3D 255;
+> +
+> +	sock_family =3D io_sockaddr_bpf_family(req, &sock_type);
+
 [Severity: High]
-Can the unpinned fd lookup in io_sockaddr_bpf_family() be bypassed with a
-linked SQE?
+Can an IOSQE_IO_LINK chain or concurrent fd swap bypass the send BPF filter
+because io_sockaddr_bpf_family() resolves req->cqe.fd at submit time
+without pinning req->file?
 
-io_submit_sqe() runs io_uring_run_bpf_filters() right after io_init_req(),
-while req->file is still NULL.  io_sockaddr_bpf_family() looks up
-req->cqe.fd without assigning req->file, and io_assign_file() resolves the
-fd again later at issue time.
+io_submit_sqe() evaluates filters before earlier linked SQEs execute and
+before io_assign_file() binds req->file at issue time.  A single-threaded
+caller can link IORING_OP_FILES_UPDATE (replacing a fixed slot holding an
+AF_UNIX socket with an AF_INET socket) to IORING_OP_SENDMSG with a blocked
+IPv4 destination: at filter time io_sockaddr_bpf_family() sees AF_UNIX,
+overrides family to AF_UNIX, and leaves port and v4_addr zero, after which
+the linked update installs the AF_INET socket and the send reaches the
+blocked destination.
 
-A single thread can link IORING_OP_SOCKET (with IOSQE_IO_LINK) ahead of
-IORING_OP_BIND on a fixed slot holding a decoy AF_UNIX socket.  The filter
-sees AF_UNIX and leaves port and address zeroed, then the linked SQE
-overwrites the slot with an AF_INET or AF_INET6 socket before bind runs.
+The same submit-vs-issue mismatch lets a caller pass an AF_UNSPEC
+sockaddr_in against an empty slot or AF_INET6 SOCK_DGRAM decoy and swap in
+an AF_INET UDP socket before issue, leaving bctx->send all zero while
+udp_sendmsg() still transmits to the supplied address; it also produces
+sock_family =3D=3D 0 for legitimate IORING_OP_SOCKET -> IORING_OP_SEND* lin=
+ks.
 
-This deterministically bypasses BPF filtering for IORING_OP_BIND and the
-shared SEND/SENDMSG paths.
+> +	if (addr_len >=3D (int)sizeof(sa_family_t)) {
+> +		addr_family =3D ss->ss_family;
+> +		flags =3D IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT;
+> +	}
+> +
+> +	if (is_bind) {
+> +		family =3D sock_family ? sock_family : addr_family;
 
 [Severity: High]
-Does passing is_bind =3D true misparse AF_INET sockaddrs on dual-stack
-AF_INET6 SCTP sockets?
+Should the is_bind branch also handle AF_INET sockaddrs on dual-stack
+AF_INET6 sockets like the send path below it?
 
-When is_bind is true, io_populate_sockaddr_bpf_ctx() forces family to
-sock_family (AF_INET6) and skips the dual-stack switch used for sends.
-However, sctp_inet6_af_supported() accepts AF_INET sockaddrs when
-IPV6_V6ONLY is disabled, and sctp_sockaddr_af() accepts any addr_len >=3D 1=
-6.
+Dual-stack AF_INET6 SCTP sockets accept a 16-byte AF_INET struct
+sockaddr_in in sctp_bind() -> sctp_do_bind() -> sctp_inet6_af_supported().
+Forcing family to AF_INET6 causes the addr_len >=3D SIN6_LEN_RFC2133 check
+(16 < 24) to fail, leaving sctx->port and sctx->v4_addr/v6_addr zeroed and
+bypassing IPv4 bind filters.
 
-For a 16-byte sockaddr_in, the SIN6_LEN_RFC2133 check fails and hides both
-port and address.  For addr_len >=3D 24, sin_addr is skipped as sin6_flowin=
-fo
-and trailing caller bytes populate v6_addr, letting a caller spoof an
-allowed IPv6 address while binding a forbidden IPv4 address.
+[ ... ]
+
+> +		case AF_UNSPEC:
+> +			/*
+> +			 * UDPv6 treats AF_UNSPEC as no destination (uses the
+> +			 * connected peer), while rawv6 uses the sockaddr.
+> +			 */
+> +			if (sock_type !=3D SOCK_RAW)
+> +				return;
+> +			family =3D AF_INET6;
+> +			break;
+
+[Severity: High]
+As reported by Jens Axboe on RFC [1], does returning early for all
+non-SOCK_RAW AF_INET6 sockets still allow an AF_UNSPEC destination to
+masquerade as an omitted address?
+
+l2tp_ip6_protosw registers IPPROTO_L2TP on PF_INET6 as SOCK_DGRAM
+(requiring no CAP_NET_RAW), and l2tp_ip6_sendmsg() accepts l2tp_family =3D=
+=3D
+AF_UNSPEC and transmits to lsa->l2tp_addr.  Returning early leaves
+bctx->send all zeros, bypassing any send filter that allows connected
+destination-less sends.  Limiting the AF_UNSPEC early return to protocols
+known to ignore msg_name on AF_UNSPEC (such as UDP and UDPLite) would avoid
+failing open for other SOCK_DGRAM protocols.
+
+[ ... ]
+
+> +	if (!family)
+> +		return;
+> +
+> +	sctx->family =3D family;
+> +	sctx->flags =3D flags;
+> +	sctx->addr_len =3D addr_len;
 
 [Severity: Medium]
-Will io_populate_sockaddr_bpf_ctx() leave port and IP zeroed for AF_SMC
-sockets?
+Does addr_len =3D=3D 1 violate the IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT
+contract documented in include/uapi/linux/io_uring/bpf_filter.h?
 
-smc_sock_alloc() sets sk->sk_family to PF_SMC even though smc_bind() and
-MSG_FASTOPEN smc_sendmsg() delegate AF_INET and AF_INET6 sockaddrs to
-clcsock.  io_populate_sockaddr_bpf_ctx() then sets family to AF_SMC and
-skips IP extraction, leaving port and address zeroed for BPF filters.
+move_addr_to_kernel() accepts 1-byte addresses, so addr_len =3D=3D 1 passes
+addr_len <=3D 0 but skips addr_len >=3D sizeof(sa_family_t), leaving flags =
+at 0
+while writing a non-zero sctx->family from sock_family and sctx->addr_len =
+=3D
+1.  The UAPI header specifies that family, port, and address are zero
+whenever IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT is not set.
 
-[Severity: High]
-Does io_populate_sockaddr_bpf_ctx() hide the destination address for
-AF_UNSPEC sends on AF_INET6 L2TPv3 sockets?
+Conversely, when sock_family is 0 and addr_family is AF_UNSPEC, the
+if (!family) return guard leaves IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT and
+addr_len zeroed, making an explicit AF_UNSPEC sockaddr indistinguishable
+from an omitted destination.
 
-In the AF_INET6 AF_UNSPEC case, io_populate_sockaddr_bpf_ctx() returns
-early whenever sock_type !=3D SOCK_RAW.  However, l2tp_ip6_protosw uses
-SOCK_DGRAM, and l2tp_ip6_sendmsg() accepts l2tp_family =3D=3D AF_UNSPEC and
-sends to lsa->l2tp_addr.
-
-Returning early leaves bctx->send all zero with
-IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT clear, making the request look like a
-connected-peer send without msg_name and bypassing BPF destination filters.
-
-[Severity: Medium]
-Can io_populate_sockaddr_bpf_ctx() violate the UAPI contract for
-IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT?
-
-move_addr_to_kernel() in io_bind_prep() accepts addr_len =3D=3D 1.  On a va=
-lid
-socket, addr_len < sizeof(sa_family_t) leaves flags as 0, yet family takes
-sock_family and io_populate_sockaddr_bpf_ctx() writes non-zero sctx->family
-and sctx->addr_len with IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT clear.
-
-Conversely, when addr_len >=3D sizeof(sa_family_t), sock_family is 0, and
-ss->ss_family is AF_UNSPEC, the early return on !family leaves sctx->flags
-and sctx->addr_len zero even though an address was supplied.
+[1] https://lore.kernel.org/r/7afef1af-73ed-4815-b961-ef96ff68a2e3@kernel.dk
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-io-urin=
-g-sendmsg-bind-v2-0-8846c0e6e83c@gmail.com?part=3D2
+g-sendmsg-bind-v2-0-8846c0e6e83c@gmail.com?part=3D1
