@@ -1,62 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.133.104.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605334;
-	b=3BJd/1B5JRFv8Bd0ISAp1UWKp07qsvLHM6ZRVIA2rlHZJw5rBF/XaPJaZwzr7XxOVKN8
-	 CO7zzDvJqvfT+CGKy353CN1WdiAEA72338dxSVoI2g7eWpFrHPQTiBOsoJVfs+uDQHmfy
-	 L9dDm3LjUvKtHGAtag/U2W0QuDq+UozgEXnY6PrWq6X9GLxD4roLDv63jl/yciL+IvHaN
-	 Stbf5h1CyOWhoseHY+RYtCOOmZ0yFJ/yiMz7TDLthJ9ASWzXAzTfhHh8I87leJBgXGE6f
-	 7nO3MZZPnzU49HAXhbgWl8UWs2jgEi3tZM/DltMG9KqorlLML+XK2Js/I7EoVonsVcQ==
+	t=1797605449;
+	b=FDmgpFtr/Yn/TTzb+NtWzm/3E1l8YJREk/MkCrx8Enh5dsQBwOYR7z/a8O8RPmS37R+u
+	 jIXQf2xW0aHiIEAoLOmokCnIcjvMlPcXa4yXgO47wigoauJlz6mxrWdIrQkpMZu28c5K6
+	 H25uZnvERf0+nCi84ZNGs2gM208zel2jnjRHGCB8ceBuQbzRbtQFpRX4/ZfshVlr7NHrS
+	 ZAVYF5LMwiKQgw90iTwp9B0JJpqVBvzl0fEHUMSLXIA4NoikdxKc4CnRLShhZZ8rGmfOj
+	 waXBdP3fQ8p2QYDxaGKYLh3EHcVxk6DqzPbTPxv339GWRkyqhlV+VmLHGta2zniIW0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605334;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=skPaCWo09Mm8ZuVGy6yM55v+e4L5BFThzLRca0aDzPs=;
-	b=dwFAiA0u047Z9imIA0U0zdFJY+2hJKdSw7o6/N3ap4EaxL3AYAQOdUbApcNwXJin+yF9
-	 OR9gA2+wCulyQfau8JShW3gaOBYbYa/xJw0bX/pJUx5n2gCO3x/WKMbJMkpCRt0yYHg5P
-	 E8+169os8crlpQjRqbbtPDwtmurmmF77XGHze6Nw4dBMGv2NC1/aLsBTuyRp8LD0mDnA+
-	 QkNDO2J/z2slR+SaHfMquVcbOf//ZD90PjzCbS8jIn94/WcXON4Fe1ZX/Z6rp8nWgLPQe
-	 RiyPHwIZstxUVHq7JKG6TuNlaOFlbeyeiO21RwNFvNBzkrG0k1YtpK1tZNwh3kZNYNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605449;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Virus-Scanned;
+	bh=XI6BMzKTLE93bJuhfGlUFyHAeFwHaSwBOsyS7Zcny9E=;
+	b=DQcm/Avz1cB+FEXjXUBAsHqlrFZ+XWxbV4KUjoknJ8fW3WLZ7oAFUGhfaVqLixDxIwtJ
+	 JtEdYMsnrJLWsU9hB31HzQDfLYGZZ/w3slYCFWlP197ubEkOtkzkZZOagomxDJtz+1V0r
+	 lXlImIScobTDn3k9hNI1MVInip7iJRlRiStV1fYmySw6zP7YbEz89eMVvuBTFinVglM2N
+	 OqAn/JXWvXwp9eESCg//wmRC53xlzZtQFAWs0qwOhVCGH8Eu7qwwo/yz0P6UVvdWfKVoY
+	 GowNp6WQrcNBmOoMaBhgHdBoVjpSjoeglmDxGo71vOWGR1aW3G+3fUWGo1xubk7LBQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIdZjhDF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=iogearbox.net;
+	spf=pass smtp.mailfrom=iogearbox.net;
+	dkim=pass header.d=iogearbox.net header.i=@iogearbox.net header.a=rsa-sha256 header.s=default2302 header.b=bx2JfwNl;
+	arc=none smtp.remote-ip=213.133.104.62
+Received: from www62.your-server.de (www62.your-server.de [213.133.104.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X448 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D39606A32D;
-	Fri, 18 Dec 2026 14:48:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF62606A332;
+	Fri, 18 Dec 2026 14:50:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF62606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=iogearbox.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iogearbox.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIdZjhDF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8351F000DB;
-	Fri, 18 Dec 2026 14:48:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605334;
-	bh=skPaCWo09Mm8ZuVGy6yM55v+e4L5BFThzLRca0aDzPs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XIdZjhDF0p3bb0G+MdgX/5YeWgUHDQ5iex48RQNbzB7R0Z83BwutIPMPyUxcQznAU
-	 5lDOiWQ6cnEaBjkCuBoZdzQ587e7BUSJKx7vERzW2ziuC4UTlb9v+CLFcBhQ1Rf1pU
-	 70fj2yHMmKjfthqR1nUB90VPWGLjArgGL49scRK6C+KW+9k3lAR1jYnjV96PKE3dU/
-	 4WlzZ5mEy+5DpUHCDYVHRh+SueowgjU/ilJkGF7zzZwLAjRXie01Dg6HDy53WcRxni
-	 shLVkQtys47VNPaogRWKi/6ohQsHWr9nj6tCEilAi8PMMFc1RAya/I4HCTfy2eoOwo
-	 G6AbVwopRyw8g==
-Date: Fri, 18 Dec 2026 14:48:42 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
-	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
-	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
-	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH v2 3/5] mm/vma: handle !CONFIG_MMU consistently in VMA
- locking APIs
-Message-ID: <ayVHNPdWoUnB2ebI@gremlin>
-References: <20261217155756.3506853-1-surenb@google.com>
- <20261217155756.3506853-4-surenb@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=iogearbox.net header.i=@iogearbox.net header.a=rsa-sha256 header.s=default2302 header.b=bx2JfwNl
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=iogearbox.net; s=default2302; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=XI6BMzKTLE93bJuhfGlUFyHAeFwHaSwBOsyS7Zcny9E=; b=bx2JfwNlitoDGPF1O5L8TbcUBn
+	+7I0R+myvxtQHPcjQ/C1FSokaqpA/MIJ388+RAf8uChJQT0cFtKfXW26bGInp1x0qm5JY3P05mHbS
+	TB81bvjtIiX6bB8OU6SWOxEQcvBfwSe/dHbvNwfnkjvrgzRLsAAHlUu8anvzNDDojmV8fno5fXwo3
+	Io+aN7qzNid/Vw/x+XsxC4ShSmK3plWAzNuQBCciafpCCIvLy7xdTV9wpHD3t3cvk5Ml4jQJgvOiA
+	TnshH1P2Tn3NTxKjR9rOhFDf2ZVtVmBANtbxaKuPs5WvV0ETq0NOtFF7tdAxM2AGkLUCqDlfQuia+
+	DarSpntA==;
+Received: from sslproxy02.your-server.de ([78.47.166.47])
+	by www62.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <daniel@iogearbox.net>)
+	id 1xeZI5-000000008I5-332f;
+	Fri, 18 Dec 2026 15:50:37 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy02.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <daniel@iogearbox.net>)
+	id 1xeZI5-000Cvp-1l;
+	Fri, 18 Dec 2026 15:50:37 +0100
+Message-ID: <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
+Date: Fri, 18 Dec 2026 15:50:37 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,140 +67,179 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217155756.3506853-4-surenb@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
+To: Nikolay Aleksandrov <razor@blackwall.org>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
+ bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
+ <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org
+References: <20261217134102.1002987-1-razor@blackwall.org>
+ <87h5gb948d.fsf@toke.dk> <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
+Content-Language: en-US
+From: Daniel Borkmann <daniel@iogearbox.net>
+In-Reply-To: <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28215/Fri Dec 18 07:28:18 2026)
 
-On Thu, Dec 17, 2026 at 07:57:54AM -0800, Suren Baghdasaryan wrote:
-> Per-VMA locks are not used on !CONFIG_MMU: vma_mark_attached() and
-> vma_start_write() are no-ops, so vma->vm_refcnt stays zero and
-> vma->vm_lock_seq is never set. Several public VMA locking APIs do not
-> handle !CONFIG_MMU explicitly:
->
-> - vma_start_read_locked_nested() (and vma_start_read_locked()) attempts
->   to increment vma->vm_refcnt, which always fails on !CONFIG_MMU because
->   vm_refcnt is zero, rather than returning false up front.
->
-> - vma_start_read_unlocked() falls back to taking mmap_read_lock(),
->   looking up the VMA, and calling vma_start_read_locked() only to always
->   return NULL on !CONFIG_MMU.
->
-> - lock_next_vma() finds a VMA and calls vma_start_read(), which sees
->   vm_refcnt == 0 and returns -EAGAIN, causing lock_next_vma() to loop
->   indefinitely on !CONFIG_MMU.
->
-> - vma_end_write_all() invokes __mm_reset_vma_seqcounts() on mm_lock_seq
->   wraparound even though vma->vm_lock_seq is never used on !CONFIG_MMU.
->
-> Handle !CONFIG_MMU explicitly across these APIs:
->
-> - Return false from vma_start_read_locked_nested() and NULL from
->   vma_start_read_unlocked() on !CONFIG_MMU.
-> - Return ERR_PTR(-EOPNOTSUPP) from lock_next_vma() on !CONFIG_MMU.
-> - Skip __mm_reset_vma_seqcounts() in vma_end_write_all() on !CONFIG_MMU.
->
-> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+On 12/18/26 2:05 PM, Nikolay Aleksandrov wrote:
+> On 17/12/2026 20:00, Toke Høiland-Jørgensen wrote:
+>> Nikolay Aleksandrov <razor@blackwall.org> writes:
+>>
+>>> Hi,
+>>> This series lets several BPF programs share the XDP hook of a network
+>>> device.
+>>
+>> Nice to see this - thank you for taking it up!
+>>
+>> I have some comments on the design, though:
+> 
+> Hi Toke,
+> 
+> Thanks for the review!
+> 
+>>> 1. Links only, one attach type, the mode in link_create.
+>>>     Links give each application ownership of its attachment and detach
+>>>     automatically when the owner goes away, as with tcx and netkit. A
+>>>     single BPF_XDP_INGRESS attach type is used because attach types are
+>>>     scarce (BPF tokens track them in a 64-bit mask), and XDP already
+>>>     names its modes with XDP_FLAGS_SKB_MODE and XDP_FLAGS_DRV_MODE.
+>>
+>> I think link-only attachment for multiprog with the automatic detach on
+>> close is fine, but we already have an XDP link type, so why do we need a
+>> new one for this? We could just introduce the before/after options for
+>> the existing link type, and default to attaching at the end of the chain
+>> if they are not specified? That also gets rid of the artificial split
+>> between these multi-attach progs and the "legacy" progs. See also below.
+> 
+> Today a BPF_XDP link is exclusive and its verdict is final, and apps rely
+> on nobody being able to attach next to them. If existing link silently becomes
+> a chain member, anybody can insert before/after it. A separate attach type is also
+> cleaner: link_create.flags carries the bpf_mprog placement bits exactly as for
+> tcx and netkit, so the same libbpf and bpftool code handles all three.
+> The attach type alone tells which semantics a link has. With BPF_XDP link_create.flags
+> already holds the xdp mode flags and both BPF_F_BEFORE/BPF_F_REPLACE
+> overlap XDP_FLAGS_HW_MODE/XDP_FLAGS_DRV_MODE. So the placement bits would have to
+> move into the sub struct, and a new XDP flag would have to mark chain links, e.g.:
+> 
+>    /* this series */
+>    attr.link_create.attach_type     = BPF_XDP_INGRESS;
+>    attr.link_create.flags           = BPF_F_BEFORE;
+>    attr.link_create.xdp.relative_fd = x_fd;
+>    attr.link_create.xdp.mode        = XDP_FLAGS_DRV_MODE;
+> 
+>    /* reusing BPF_XDP */
+>    attr.link_create.attach_type     = BPF_XDP;
+>    attr.link_create.flags           = XDP_FLAGS_MULTI | XDP_FLAGS_DRV_MODE;
+>    attr.link_create.xdp.relative_fd = x_fd;
+>    attr.link_create.xdp.flags       = BPF_F_BEFORE;
+> 
+> So IMO it is cleaner and more consistent to use a new link type, and it helps
+> us to clearly state for new programs that are loaded that they are for multi-prog
+> XDP specifically (more below).
+> 
+>>> 2. bpf_mprog for ordering, revisions and queries.
+>>>     BPF_F_BEFORE/BPF_F_AFTER placement, expected_revision and
+>>>     BPF_PROG_QUERY behave exactly as for tcx and netkit, and libbpf and
+>>>     bpftool reuse their mprog support. Reusing bpf_mprog keeps the XDP
+>>>     specific part small: the wrapper, the legacy slot and XDP_NEXT
+>>>     (items 3-5).
+>>>
+>>> 3. A wrapper program installed through XDP_SETUP_PROG.
+>>>     Drivers see one ordinary XDP program, so no driver changes are
+>>>     needed, stacked devices such as bonds propagate it unchanged, and
+>>>     driver reference counting stays the same. The chain state is
+>>>     allocated together with the wrapper because a driver may hold the
+>>>     wrapper after the device is unregistered.
+>>
+>> This bit is very neat! :)
+> 
+> Thanks! :)
+> 
+>>> 4. The legacy program keeps a dedicated slot and runs last.
+>>>     Netlink and BPF_XDP link users need no opt-in and keep their verdict
+>>>     semantics. A device with only a legacy program does not use the
+>>>     wrapper, so its fast path is untouched, unless its driver refused
+>>>     to reinstall the legacy program when the last link went away.
+>>>
+>>> 5. A new XDP_NEXT verdict.
+>>>     Every existing verdict, XDP_PASS included, is terminal, so passing a
+>>>     packet on needs its own verdict, mirroring TCX_NEXT. XDP_NEXT from
+>>>     the last link runs the legacy program, or means XDP_PASS without one,
+>>>     and bpf_redirect_map() accepts XDP_NEXT as its lookup failure action,
+>>>     so an AF_XDP program can leave packets without a socket to the next
+>>>     program.
+>>
+>> I don't like this. The established convention in libxdp is that XDP_PASS
+>> continues on to the next program (libxdp technically makes it
+>> configurable, but in practice what we've seen is the XDP_PASS==next
+>> program semantics). I can see the need for a program to be able to
+>> specify that it wants to short-circuit the multi-prog logic in some rare
+>> cases, but then let's make that the new code, and keep "XDP_PASS as
+>> chain" the default.
+>>
+>> This also helps with the incremental deployment issue: with the new
+>> attach and return codes, all users need to update before they can be
+>> part of the chain in arbitrary places.
+> 
+> This follows tcx and netkit, where TCX/NETKIT_NEXT continue and TCX/NETKIT_PASS
+> are terminal, and classic tc programs run after the tcx chain. Making XDP_PASS
+> continue also overloads it: it would mean "deliver to the stack" or
+> "run the next program" depending on what others attach after a program
+> which the program cannot know. A program that wants the packet to reach
+> the stack would need a new code for what XDP_PASS means today. It also changes
+> the meaning of every existing program's XDP_PASS without its consent - a packet
+> it handed to the stack could then be redirected or dropped by a program attached after it.
+> 
+> libxdp can make that choice because every component goes through it,
+> and even there it is configurable per program (chain_call_actions) so
+> a fixed rule in the kernel would be less flexible than libxdp itself.
+> libxdp keeps working unchanged on top of this - its dispatcher is
+> attached through netlink, takes the legacy slot and coexists with multi
+> links.
+> 
+> Since this is a new API, programs attached as multi links are explicitly
+> written to share the hook and explicitly return XDP_NEXT where they want
+> the packet to continue so that decision stays with the program's
+> author. That keeps tcx, netkit and xdp consistent - one set of semantics
+> for all bpf_mprog users, with the same libbpf and bpftool support.
+> This was an intentional design choice.
+> 
+>> As an example, say I install a DDOS protection application from a vendor
+>> that uses XDP, and then I want to run my own program *after* that. With
+>> the "legacy program always at the end" semantics of this series that is
+>> not possible unless the vendor updates and explicitly supports is. But
+>> if the existing program just becomes part of the chain, that is no
+>> longer an issue, and all existing programs can seamlessly take advantage
+>> of the mprog support. It also makes it quite straight-forward to make
+>> libxdp just wrap this functionality when it is available (which was
+>> always my plan :)).
+> 
+> Yep, that is a fair limitation of the current version - a new program can run
+> before the vendor's, but not after it unless the vendor moves to multi
+> link and I think that is the right default. Existing users keep the guarantee
+> they have today, their verdict is final and nothing runs after them. Moving
+> to a multi link is a small change for the vendor, the attach call and XDP_NEXT
+> where it wants to pass packets on, and BPF_F_BEFORE/AFTER then let anybody
+> run after it.
+> 
+> Alexei, Daniel: any preference between keeping the tcx model and Toke's defaults?
 
-One small comment below about desired follow-up but LGTM so:
+strong preference on keeping the XDP model consistent with tcx, it would
+be very awkward and confusing when mapping programs from XDP <-> tcx if
+from uapi PoV on one side the _PASS semantics mean _NEXT. That libxdp has
+chosen to establish such convention internally should not dictate the uapi
+side given as mentioned this inconsistency will bite everyone consuming the
+two attach flavors outside of libxdp, and I'd rather prefer if this can be
+resolved in user space on libxdp side internally; you mentioned this can
+be made configurable inside libxdp so I'd go that route or alternatively
+if you make libxdp expose new APIs for multi-attach case.
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-> ---
->  include/linux/mmap_lock.h | 21 +++++++++++++++------
->  mm/mmap_lock.c            |  9 +++++++--
->  2 files changed, 22 insertions(+), 8 deletions(-)
->
-> diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
-> index e42f391a8ab7..8013e3d6dfa4 100644
-> --- a/include/linux/mmap_lock.h
-> +++ b/include/linux/mmap_lock.h
-> @@ -244,15 +244,20 @@ static inline void vma_refcount_put(struct vm_area_struct *vma)
->   * This functionality is used to obtain vma read lock and drop the mmap read lock.
->   *
->   * VMA can't be detached while we are holding mmap lock, therefore in practice this
-> - * function can fail only when there are so many readers that vm_refcnt overflows.
-> - * The failure case is very unlikely and is already annotated as such internally.
-> + * function can fail only on !CONFIG_MMU or when there are so many readers that
-> + * vm_refcnt overflows. The failure case is very unlikely and is already annotated
-> + * as such internally.
->   *
-> - * Returns true if the vma is now read-locked, false on vm_refcnt overflow.
-> + * Returns true if the vma is now read-locked, false on !CONFIG_MMU or vm_refcnt
-> + * overflow.
->   */
->  static inline bool vma_start_read_locked_nested(struct vm_area_struct *vma, int subclass)
->  {
->  	int oldcnt;
->
-> +	if (!IS_ENABLED(CONFIG_MMU))
-> +		return false;
-> +
->  	mmap_assert_locked(vma->vm_mm);
->  	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
->  							      VM_REFCNT_LIMIT)))
-> @@ -543,9 +548,10 @@ static inline void vma_rcu_iter_init(struct vma_rcu_iter *rvmi,
->   * Locks next vma pointed by the iterator. Confirms the locked vma has not
->   * been modified and will retry under mmap_lock protection if modification
->   * was detected. Should be called from read RCU section.
-> - * Returns either a valid locked VMA, NULL if no more VMAs, -EINTR if the
-> - * process was interrupted or -EOVERFLOW if the VMA has too many readers, in
-> - * which case the caller may fall back to using the mmap lock.
-> + * Returns either a valid locked VMA, NULL if no more VMAs, -EOPNOTSUPP on
-> + * !CONFIG_MMU, -EINTR if the process was interrupted or -EOVERFLOW if the VMA
-> + * has too many readers, in which case the caller may fall back to using the
-> + * mmap lock.
->   */
->  struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
->  				     unsigned long from_addr);
-> @@ -602,6 +608,9 @@ static inline void vma_end_write_all(struct mm_struct *mm)
->  	mmap_assert_write_locked(mm);
->  	mm_lock_seqcount_end(mm);
->
-> +	if (!IS_ENABLED(CONFIG_MMU))
-> +		return;
-> +
->  	/*
->  	 * VMA seqcounts are not updated on unlock, so once the mm seqcount has
->  	 * wrapped, any VMA still carrying a sequence number from before the
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index 785ebd909c18..af0f46fa7af3 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
-> @@ -386,14 +386,17 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
->   * looked up, if a stronger guarantee is required, take an mmap_lock.
->   *
->   * Return: If a VMA exists which spans @address, return that VMA, read-locked.
-> - * If no VMA is mapped there or, very unlikely, a reference count overflow
-> - * occurred, return NULL.
-> + * If no VMA is mapped there, VMA locks are unavailable (!CONFIG_MMU), or, very
-> + * unlikely, a reference count overflow occurred, return NULL.
->   */
->  struct vm_area_struct *vma_start_read_unlocked(struct mm_struct *mm,
->  					       unsigned long address)
->  {
->  	struct vm_area_struct *vma;
->
-> +	if (!IS_ENABLED(CONFIG_MMU))
-> +		return NULL;
-> +
->  	/* Fast path: return stable VMA covering 'address': */
->  	vma = lock_vma_under_rcu(mm, address);
->  	if (vma)
-> @@ -467,6 +470,8 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
->  	int err;
->
->  	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu read lock held");
-> +	if (!IS_ENABLED(CONFIG_MMU))
-> +		return ERR_PTR(-EOPNOTSUPP);
-
-Again, would be nice to eliminate these things, but can be a follow up :)
-
->  retry:
->  	/* Only trust the iterator's position if the tree cannot have changed. */
->  	if (vma_rcu_iter_maybe_changed(rvmi)) {
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
-
---
-Cheers, Lorenzo
+Thanks,
+Daniel
