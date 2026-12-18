@@ -1,54 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.59
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564718;
-	b=vKqUi5N/sw6U9x5MHhciuUPfdvCcp5Nr30XfaRHGhJZX4Unt16z42Yb/Dne9VSIJosJF
-	 QIatOcigQqpqB+wL5Mqws3QPiwChoKC+9ZYG51wLTBvr1NbbKQRH0ikNXcbs0bls6mffG
-	 VOIGofwxdlvA0uxEGQABuOzqHDvgRjT2e25vgM0HE670lmlBSZzYYM9K7lZY+qRs7tiLI
-	 +ingQCyujkxtHvq/4vN9mbshWSfRuaOZSVrCHCWzLh+MabGjBrYrFkB53b13UBUDGKJcT
-	 AfMCWt9x57O9mzr7pNmNA63LGJl2M0tbFWn3zFZjZsnlFTRlLbP2p0gvWU4wCPcJF2Q==
+	t=1797564787;
+	b=O2suXYEmwuZVw7maoQtJ8eiLe5MRHLD+pvK+Xxiwr/TuOZTZxJ2aeNHdd4nRqba78Nw2
+	 +GMfTQV9liyqtg13pdDa3Np6NIOT7V2GOQGcL+uPeflSYaziWl8GwoO+AjOgN/9IeVI8F
+	 abn6EbEwVzmpL/GRfYqgEdY1XXxjGNxTA8spcfEqEGocaajpWHXIMI99fdmtG3Z05DsTO
+	 xDPjmny5e/6Rix0DZnZk9Oa2rfOrehqLaNJjmLnxpAzC/xCFDhmjGygcKdddvl9bhmrub
+	 0Rfztz2egbJc35Etb12QugUUNpJQ/PctsSR4ElXawZt13QPQtaR8oJ+UcjvRyDm8UKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564718;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=s/Osz3vpwWlAyZ/w5h4rAHtrijstYbLZt0zXBwIKO9Y=;
-	b=ws5432JwJMt3q192r7tu3f1wIcVqHawf/vT5Mx1JXibYtNfyg3zKTa7x/8iD9wh+ELRZ
-	 iTIktpTbc7U39fAre7iOzIehKfyCiWM3dXG8qD3Gaqg11LlqelgfVY++rqzHkq//bUHcJ
-	 QuDNHFh0qsJ03BguIkngWaE/sZuzXrd0KhYWlWs4LmvdH3cg9gMZtG9XVNNxYIEqqqFr7
-	 9mEPAKeDtSFZnE1h0XrK6um51WezstKZi8cyz5gRcalZAfQzMUp1ryJB9UElVU/peuIjb
-	 EtrLifVwfUpvx9w0w+pYtFyW/LjhVtwJsPruP3CITyMoOHxZRWIXjhE/IcQ4nDZjM2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564787;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=q4IZ928we4/paX0QjeHXo/0lgHLHY5uKZ8R2VEr7vl0=;
+	b=SGv3TyVRvtvxTaSI9GQa0snAqqriQpW2FVb6QZ2pej/JGd0iz3Pf2UizVVhVazo4X+Zy
+	 ttgvgYeRxWgPb3TbR3LOVyqqC64EHT20r+bo07gYemF2O/swdSLsQNXonPBPEDY30RYgt
+	 GIP6Am5GxxHRqKSlETPLD782nHOvkrogRACZg7o9pkuQhofSTr+CO1Ti6TsUOC1u5U302
+	 K05aY4Po/hqy5Vgib3ZV9dxCeJ2q/okTOBjR/QQUPX0PyNufJSPIyDN+Ej6zcZi/3ooue
+	 SRVsqBA1yZUWdpjJ0l4C/SHUsbsjpB5ksmnyMGy8CzIsAHaBrSfd6CGUm40BDbT0VfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Lkr///3X";
-	arc=none smtp.remote-ip=91.218.175.59
-Received: from mta0.migadu.com (out-59.mta0.migadu.com [91.218.175.59])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE39606A31D
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 03:31:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AE39606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Lkr///3X
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VI1G8eejXNi8O3EQkZXuyyLYbFnUWde71DVDGLTJpRQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797564715; v=1; x=1798169515;
- b=Lkr///3XhIZDR5y8+MLk+8/ecVTWReFBz0kLqiwzG4OZxSNlRqg0UbuRcuHvgkxg45ljA7p6
- zwkwJ6tZUGl0K8NHxVGgMtnbAoTuiD2rU9Wcr6rfAds78L5cmIS4FeBXWZ/60498TxqbyF2U8ce
- cyTo1mb0StyUTLIi8ip9a+UA=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 42ea63a14cd17035;
-	Fri, 18 Dec 2026 03:31:55 +0000
-X-Mizu-Trace-ID: 42ea63a14cd17035
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <b8987c84-d702-497f-97f8-326fb75838cd@linux.dev>
-Date: Fri, 18 Dec 2026 11:31:45 +0800
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA3D2606A32C;
+	Fri, 18 Dec 2026 03:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA3D2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8AxXdBpqSRrG9EpAA--.21207S3;
+	Fri, 18 Dec 2026 11:32:57 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxRs1mqSRrypE+AA--.43884S2;
+	Fri, 18 Dec 2026 11:32:55 +0800 (CST)
+Subject: Re: [PATCH v4 3/6] LoongArch: BPF: Add support for exceptions
+To: Huacai Chen <chenhuacai@kernel.org>, Nathan Chancellor <nathan@kernel.org>
+Cc: dongtai.guo@linux.dev, hengqi.chen@gmail.com, guodongtai@kylinos.cn,
+ bpf@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org, ast@kernel.org, memxor@gmail.com
+References: <20261201095106.468000-1-dongtai.guo@linux.dev>
+ <20261201095106.468000-4-dongtai.guo@linux.dev>
+ <20261217190121.GA603259@ax162>
+ <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <a03be6df-7083-a993-9785-8ff613ddefdf@loongson.cn>
+Date: Fri, 18 Dec 2026 11:32:54 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,57 +57,56 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3] net: xdp: fix generic XDP on skbs without an
- Ethernet header
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: netdev@vger.kernel.org, Kenneth Lee <kennethbwlee@snu.ac.kr>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Kuniyuki Iwashima <kuniyu@google.com>,
- Wang Zhan <wang.zhan@smartx.com>, Martin Karsten <mkarsten@uwaterloo.ca>,
- bpf@vger.kernel.org
-References: <20261124142545.221584-1-jiayuan.chen@linux.dev>
- <20261217111856.2eb3638f@kernel.org>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261217111856.2eb3638f@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxRs1mqSRrypE+AA--.43884S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj9xXoW7Jr1DGr4rKF13ArWruFyfAFc_yoWfCrb_Gr
+	43CryxGw1UWrWUCa4vg3Wjv34DKa43Z3WUtrWktr9rZ3s8JFWkCFsrua47X34rWFyxArsa
+	kwnFqayrAry2vosvyTuYvTs0mTUanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUj1kv1TuYvT
+	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+	cSsGvfJTRUUUbDkYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY1x0267AKxVW8
+	JVW8Jr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2
+	x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1D
+	McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7
+	I2V7IY0VAS07AlzVAYIcxG8wCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCF
+	x2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r
+	1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij
+	64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr
+	0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF
+	0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8HKZJUUUUU==
 
+On 12/18/26 10:37 AM, Huacai Chen wrote:
+> On Fri, Dec 18, 2026 at 3:01 AM Nathan Chancellor <nathan@kernel.org> wrote:
+>>
+>> Hi Huacai,
+>>
+>> + bpf folks from 0af9879da4c0 as an FYI
 
+...
 
-On 12/18/26 3:18 AM, Jakub Kicinski wrote:
-> On Tue, 24 Nov 2026 22:25:39 +0800 Jiayuan Chen wrote:
->> @@ -5844,6 +5844,10 @@ static u32 netif_receive_generic_xdp(struct sk_buff **pskb,
->>  	if (skb_is_redirected(skb))
->>  		return XDP_PASS;
->>  
->> +	/* XDP is Ethernet only, skip skbs without an Ethernet header. */
->> +	if (skb->data - skb_mac_header(skb) != ETH_HLEN)
->> +		return XDP_PASS;
+>> I think this change as commit 051542e6c760 ("LoongArch: BPF: Add support
+>> for exceptions") in -next should be dropped/reverted, as it conflicts
+>> with commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()"),
+>> which appears to make this patch unnecessary?
+> Hi, Tiezhu and George,
 > 
-> I'm sifting thru 16k emails after vacation so forgive me if I missed
+> What's your opinion? If there are no objections I will drop this patch.
 
-Welcome back !
-> context but shouldn't we fail closed and return XDP_DROP here?
-There is one exception: IP mcast/bcast loopback. dev_loopback_xmit()
-resets the mac header before the L2 header is built, so these hit the
-check on a plain Ethernet device.
+Agreed, this patch should be dropped,
+because bpf_jit_supports_exceptions()
+has been removed in commit 0af9879da4c0
+("bpf: Remove the stack walk of bpf_throw()").
 
-If we look at the BPF prog as a whole, the verdict is up to the prog,
-so here we can only skip the skbs it can't handle. That is what the
-patch does.
+Note that the remaining patches in this series
+(especially patches 4-6) may need a minor rebase
+or context adjustment after dropping patch 3.
 
-
-If we look at netif_receive_generic_xdp() as a whole, we'd probably
-need something like this (not sure if I'm missing other cases):
-
-	  if (skb->data - skb_mac_header(skb) != ETH_HLEN) {
-			  if (skb->pkt_type == PACKET_LOOPBACK)
-					  return XDP_PASS;
-			  goto do_drop;
-	  }
+Thanks,
+Tiezhu
 
