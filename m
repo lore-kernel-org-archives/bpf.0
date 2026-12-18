@@ -1,60 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614058;
-	b=O+kJuJ+MIWSIhpJp/Pgp0HSmv/m6TUQ0hLv9F2dV965cpH7JDVyNGVueIGu1HJqhm8qa
-	 STjdRGc8hM83+NFCR9yzDZVEZDJJ5rEa4nXPUlFnBRgARn5yMFEQ58tEHRmx1neTWn5ro
-	 /Qo/Zv9lmMeyoXjLL4eq64Z5xai0OUHOyKhh6VogledAcguGVoLmBswujTl8zuMUXUgc0
-	 uHzZK/eCeFsDkVyujAKaZg/jJl0tMR5E4AWFF+K+PTNVh6veqSTl5tiA2Y1TbvnAn0QU2
-	 dVjSKWrS9Qyt2UdV8TZbOfyzazVCoc3vVdYJcDY9U+qF1Y09Wp2/L1q+yKPRD1F2rKg==
+	t=1797615330;
+	b=CmvUdDH2Gyo3zgR+JHwgIGqSdPQi3EbBoFWbxmvwvFwRK2IfqkwumWD3vE3C0QUpTmUw
+	 QCGQl5cc0TzgZf0a4kEHPOF5jxI4vGsj1SRgLfpGdtvt1bZgXgF0gZZZTlOSw+zYuJs/E
+	 hcCXXtRaWyJh1VK/VQQBuznW8ycPzjOJbYtg43eLeSWyS8b2eyFFY79W+VG312Dv5iVI/
+	 0arHISy+U5puph/G4gbufk4HghPHeEtQV9+kQsXamKudqnoapT8ymtRmNY5oy0eiSh82d
+	 ExXywaI2vPf72Er1uJTR8bwriEVq4yMMdwlmBJTzYkdK+VaJa9+CbaYmfo2PRuEVWpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614058;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DbgEDj6jseqEARr6047TCUY3oExfEhB+Uk5Y0yOLm2E=;
-	b=Ap2cZHAFhbSmvWMmqZsDNTKwlneUc5M658a5+x084FcZeIUU2QwW/0NlCP0dgMsVvSre
-	 blayHRLPyqb5DF5WmiqcTEG3mZY5wd9hbEgGzUYdc9sxAsi4WqiaxLe3unOEESCRXbeQf
-	 02tpH/xdTHT0DDBapac0ZV8pQMxTdm85+AoAymq1KUB7S1zjrD+CxyXAGaAlp4g7vp/YN
-	 P2t8bUASqNQFwSsE6cMK9AvwJ/kxbo5UWw2ucai9f/gweB3GZZnv2WCCCrP7YClk6zdzF
-	 ++QXqqsIn4R5gXdvgV2d8/omQ6DrC1Pi3ipry3DMRF84LH59ME5V3ysvqFuWW8eNT9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615330;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aVWps0iMqWTnr1dqsdecL4G88JyK4h5tP/QkYLP+/gk=;
+	b=liYXL9V4oC/4+X7IcyJz1w7AFPrVWRGWYKFKMZk1mPOOUMhtmW9V5QpOu0vOdYUm5SPc
+	 TabmCwy5mwS43/Vs7fh0hATylDBovva93X2Q6JGWVKQt2z4q9i4AsQaJlCEs7IyTbApWh
+	 brFyuc8HBHn/Y1DupcgOXuQN966pR4A/YtWNfMDZ+YwzsRPmVPLwuAYHUvTkCa8dHoWNv
+	 any+BZTZ/1QDe6oYw7jwC1pRJeXqTA6UNuzKGUlKeZRIgaidIW1ogXwo5WPjrrUmJ987e
+	 PIJlf+sY4hyqz3rS0StUNTY5Cg4yWbxtuePRIrNU9+6iJPPUFykm6Gm7zXI3VSyh0IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ar6kjYSy;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2FE4606A337;
-	Fri, 18 Dec 2026 17:14:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FE4606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=No6fUi4g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B059F606A338;
+	Fri, 18 Dec 2026 17:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ar6kjYSy
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7000F1476;
-	Fri, 18 Dec 2026 09:14:14 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B30733F628;
-	Fri, 18 Dec 2026 09:14:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797614057; bh=Boy65iY8QQUnHZuhGz3tWQSASwg7VppJSI17ZBdiz7A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ar6kjYSyWCiPHe0HtHAaeksPLg/gnhDse3wQoCw6hpkkVE3qU2J8ZxykEhrR6rWDX
-	 wdtCVMqUuSsp0aMF5kEWkoig0jsTolJ9WqSUHrb8UX7bq+pg32IvCtuVgILt0Tg4cs
-	 A7yOcuhhGashbBt88+8CzPa02/Whr8iJvAiJo/20=
-Date: Fri, 18 Dec 2026 17:14:14 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Mark Rutland <mark.rutland@arm.com>
-Cc: Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com,
-	will@kernel.org, linux-perf-users@vger.kernel.org,
-	peterz@infradead.org, jolsa@kernel.org, rostedt@goodmis.org
-Subject: Re: [PATCH bpf-next v4 1/3] arm64: perf: Don't report the caller
- twice in caller-regs callchains
-Message-ID: <20261218171414.GN7232@e132581.arm.com>
-References: <20261214202049.2647021-1-andrii@kernel.org>
- <20261214202049.2647021-2-andrii@kernel.org>
- <ayOyoVZ84G3a5rp-@J2N7QTR9R3.cambridge.arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=No6fUi4g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E351F000D9;
+	Fri, 18 Dec 2026 17:35:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797615330;
+	bh=aVWps0iMqWTnr1dqsdecL4G88JyK4h5tP/QkYLP+/gk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=No6fUi4gY3VfNBRZcjcT2oEY1VNEJs7SlMqVLfs0Lt4WBU8trOH9BatpKe0XBu/Rz
+	 C8IE73b1QFpdRHNK3Pq6tzUaEXGuxVnzW7Mjgk013KLnEfo5jYHThpX3D5nFAQWJoh
+	 9Fn0kVGNo+J0u+5LOTW94rZNN8AAU/Uu+Q+l7+y6ZDvCvWIzZcWrBmswVnaA3+Ejii
+	 3NZ8ngHqx+xfC1tld3oP6CKDcmSlvZTzNzcjeIvlv8bu+pUkURb7bajsPPUcMH0ejH
+	 CMxNgFN+FWFJL/n0F/SQeLTenbugmdkmohQYI7/XwNwzVfE4IbFXzffzd63xGXIGNI
+	 /b4KjL626B35Q==
+Date: Fri, 18 Dec 2026 07:35:29 -1000
+Message-ID: <623c31de3a0cb08bbb168a2a44009b9a@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Mahdi Alizadeh <alizademhdi@gmail.com>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>, Josh Don <joshdon@google.com>, Barret Rhoden <brho@google.com>, Hao Luo <haoluo@google.com>, sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tools/sched_ext: scx_simple, scx_sdt: Clear SCX_WAKE_SYNC in select_cpu
+In-Reply-To: <20261216200009.99151-1-alizademhdi@gmail.com>
+References: <20261216200009.99151-1-alizademhdi@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,38 +58,23 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayOyoVZ84G3a5rp-@J2N7QTR9R3.cambridge.arm.com>
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 10:00:01AM +0000, Mark Rutland wrote:
+Hello, Mahdi.
 
-[...]
- 
-> > +static bool kernel_callchain_trace(void *data, unsigned long pc)
-> > +{
-> > +	struct kernel_callchain *kc = data;
-> > +
-> > +	if (kc->nr++ == 1 && pc == kc->leaf)
-> > +		return true;
-> > +	return callchain_trace(kc->entry, pc);
-> > +}
-> 
-> NAK. This is bodging over a bodge.
-> 
-> Either we can make perf_arch_fetch_caller_regs() use __builtin_frame_address(1)
-> for now, or we need to fix this properly and stop creating a synthetic pt_regs.
+On Wed, Dec 16, 2026 at 12:00:09PM -0800, Mahdi Alizadeh wrote:
+> Clear SCX_WAKE_SYNC from the flags passed to scx_bpf_select_cpu_dfl().
+> A CPU it then returns with @is_idle set was idle and has been claimed
+> for the task, so the local insert can't land behind a running waker,
+> and the CPU calls ops.dispatch() again as soon as its task stops.
 
-Just a small observation. In v1, __builtin_frame_address(1) was
-proposed, but Will was concerned about the compiler perform the first
-unwind step [1].
+Wouldn't adding a comment be enough here? These are example schedulers and
+don't have to be fully correct, and it's more useful for them to
+demonstrate sync wakeups. A real scheduler that does sync wakeups would
+need to keep track of the tasks that can only run on that CPU but aren't on
+its local DSQ.
 
-In commit c607ab4f916d ("arm64: stacktrace: don't trace
-arch_stack_walk()"), I saw Mark noted that GCC developers had confirmed
-that __builtin_frame_address(1) is safe on arm64.
+Thanks.
 
-Perhaps it would be worth revisiting the v1?
-
-Thanks,
-Leo
-
-[1] https://lore.kernel.org/bpf/avxJjTWOp250aDYC@willie-the-truck/
+--
+tejun
