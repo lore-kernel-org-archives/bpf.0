@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797633503;
-	b=12ND8TZluygsKRY7xd3AHha62+wJZ7iAisCGYrFigkfxMDlyB6gUrOJy5AlvuFECWXwM
-	 dV6/xG3WDj47CbJE2MLAp9ypMWRDNr6YcXDrjpaxLdPtfPpWsR/OqKZJAU4N4+FbPRZXr
-	 YoJgDJ7v6thJPYExqhDI/eZ7p872cPNpkYH8jHazvP8zsLmJaiOUqr7zcIKre53BQJoX6
-	 fwIL+lL5m2C9cfInz51U8hBusmVKsvRweXKtJ955/r1arF35OiVWA7/EMSyN/NORO5D8y
-	 FLYZmztHIyDsDsCPWDLimoFUtQLBhBq3OlyKBdYQ9uG+9rM9L04bIqzqSMwo/r3qbUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633503;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=;
-	b=mZOZChcqjCkOz7FEhcv5t/OItXF8aseBuQmzJI6p9LChGdwHMMyLKsHxZXVRycTDTbd7
-	 QKAX9yul+58uIrsjGAjrD/2f5XoT0dCAgw9l3MFZ8HTNTsMQKzM0tbsKcvzEocCklOm3x
-	 BKZp7UX9EIsFjXuLnTqS7PHtFbJ3+xc2/xqT3qwau2nKKhNxHCFa5rBHCwM3PvbybGOYu
-	 4lNmZxGWlGwekU/4PitERFp6e1lyUrtzr2ZHmshLFqFG3SLiJRYp0v1YwCHJ+LPv539QC
-	 Odo+Oan+ssgEGwl7eB8xCBkwYkfWRpoY013+Jsv3gkb/0uA/vpoSwqTp7oqpqfFE4+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Pa8SS1e7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797633889;
+	b=MyD9K8DxGQY0juxNJMCZNsyXUKWWAroDMl9GCrNV/ERXmZvdSQjqmoTt2Cc/31jf9yZ3
+	 Xn1mOKav7jslcIO04RSZMSwQx9Hc9MDror/mL/hXJ6mROgAI6V//vWpg7GiwsHyUnyPXu
+	 x6z9zMWo6llHqpt6y48PXhx15E1eBxKbLjx8Rhf2dFfnKV0xxkCQ8G05u3UWFpqp9v48S
+	 BgUm9Q7VmRDbjFEtrI6mmUk9q9A8wGKgwrbj0B26Tcz7/yLDNOTdXXOyaWwB6hwmNJIp/
+	 FIVzc6mpL6QjvuWPabYxLpzSXxDTWYwVe6fRGv1Abaihds5dNtVjzePjCVcdsK0lQnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633889;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qBi2tHcn+EjJDR51kHrXFZLAi7Q1rlpiosoaarr0/yE=;
+	b=XJcKOSGUg2QhUpKYSRRMUnzNfKhtAldVZzc3MdKoERvaQugz4nZ5rgu0dcUaePi/DpKa
+	 OJn5CoTzpyUTnxV7MsO3qrp6Y7Q8qW4BCBczZcY9XgwLy3YR+HH+YhtRPEBWA4YTYHsiy
+	 SxCImryxU+nF7XqXrKgM1y/6q/xOuq2HFE7dNYfooSaX7kdaTJWYOxzMyT4jvpzSYcIwB
+	 +NUKi9eFcIL3s8jb7+xZ6NcYKVy1c3I9w/EFFlD9yW/WJWuiP68TpMm9c275EDK/9yiEC
+	 g0thNxZPqZCA6vAECXueB8UPCQbaOUanntUE6YFVN0vybMKo/hu2kul8jUHOy7Xbsfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9nv0bby;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A773606A32E
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 22:38:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A773606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34056606A32E
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 22:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Pa8SS1e7
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5235be7be9so351269566b.2
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 14:38:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797633501; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dBOLcgM7MqkzolpcVUAkt++LUCeX8DaFnALsebE/ldsp5/at+P/jZtrAU0RX/lrXPw
-         z+18cxiiMl5BHWTYmcb3Cpk0hLyBTgOoPgEqok6v3rcz5UaVJnrogO3hJ+Gbp6weAqf/
-         2rJSL0HOT6bLKugAr5wWw5OtDwtpwdXVhNFr2gktpJaGP998CRdFRd2IMRelhebpc/wn
-         ed2WorwGBe8HJpdwuZMfHi5HILrIeb2tf6IBTTldP/x65cBWWYaF6kGHPUcAhCtrnRp4
-         oJeJVgxLWGDcGV3gOm1zdGl7ESzKHA8yvsNlJaVHCZX8nF1GKRuo1m4+WanZWtjkV+/R
-         7z5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=;
-        fh=wiVEB2XnCtPraVvZgdn+ox0bOu3IYmSqy16nwUDwDO0=;
-        b=rDYIeODuWZJBUxO7rh2Yb3jmWCn0KlSlg7gYyqi7tnn2NEZSUcYrSmdAHTJIdd98mM
-         RNgPTaLZrq4V64hy4kmStz6QxBAgzBxRCn6nwaRZaLWj30Z8791i6BARUKo6f3Bd8jHe
-         RD5CgubdY6vnr4PogXUVMg2LDd8d5NhP2KwKlhla/XpnwUmnV8SVkihRJt5X8BTTZUpa
-         yV+eJe5vIC/r6X91N5TuwSXq68lU7CD+FdNEKv3nJIh5D3PM/2qovt4lHvmtYpwY3myB
-         EnoF9PsTIUHgjmJ2RPGto/jTbSzMi6+QL2Tq/CquTobhCwSXa3pT6hN3ZwLWXgnGI+Ms
-         dEwQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797633501; x=1798238301; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=;
-        b=Pa8SS1e7uvD2ZFac92pH7zPa49NpH/PkiZihOmavz5zMKptgIIKG4C2vzxCpnw3Tdn
-         lNxR4htRCktS5ow8AXf/lceoZLGvpgQBxnUA1RNxXalk20l0/egmYwuswmcee34/rmNk
-         Ujk3jPSEMZvl0J53f1Cpx0hFfgit/JXwxmhaZBo0EolHYKui901zquAzIUj7ZKtDhjgv
-         y/EoP0+yP+g2njObTX23lK6u+iyuD5BOWLcAxe521uLH6WAS1t4MHObu711apRYznQKR
-         lG0kjiwQUk5N0WbWi4WzMnyfifFzQDVPAvidrD74V1IGCZV0qGivrpx6Sq4vObjcUjkm
-         LLbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797633501; x=1798238301;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=;
-        b=aWKLnCm6hgrz06S/g9CwGvk75+kn1niyWVq/OVfQ5T8XxcF71emWwGzxuJYpV617zF
-         Qhc4ogMX6oP5xnDfBu/1ymR5r3K8E7inxCA3IDTbn1ZO95iK8vuL9uu1R9y+zii7wbuv
-         wjRtHlpba5l06xhipk34SqnP9zo78p7TMbp7xeNSzSA85euG6ARonWVwJYq7xPMkW7gr
-         Rf0EJmtw80bnXf8ImZHLvZZSsvyor3duuJwT66Vv2sce/9/gDJWKpLVQxs1NuG1BHq3x
-         WrjaPJulSizaHifL56idxENhg2+LCHF/brjP83Vc3sTwPxwHu9GMHn1L1ltJqmfELjpj
-         PgOw==
-X-Forwarded-Encrypted: i=1; AL+hErFd5PAn3cewsTL3lHrTvy3KSeeSwiRLOWHvnE0xAEgvTo0+TnK6UtOb1V8dwNNePAaIR+k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZZjDLtKIPXFYg5+VvfNjHJAkq2BXO0sfF6FTmR9WnmqeLoq4E
-	rFmqIDueR9X8961PX/foaA7xnpKWcUhcQkcdFE42oCfc8uPlmYqHdgs7kA8+nXw+1nsncfMu2SA
-	4D3eLAYzwndYkTKzyv9t0UnAff/fVi2MVSDlkXfgj
-X-Gm-Gg: AZFdTZf1uEA7GMTXjkZ4Ssp1F6tsHcknZwHxs6FWH34v0AtmRvQb+D+MsRTdqchDJEV
-	yJKS0Ah8Vr7b4lVl0iBx0RLHWP8dmEAV5+iUkrd3JY2tlCAg/sBkxv8LgqPQRMMlF8+4qhucg9S
-	53PHPMAO6LFd2kMFIZ4Q+JR8pp21HTtbkwq3YUG01ql0iK70uCYSzARR5Ua/HwKdqcKb97QpJIT
-	ekqBddsTRATZxe33zKFaAw84+l+tN3tqFzSXVVdcx+i1r9RBXAzBG7VYR/T9hYSFpyRa/slrk76
-	1zrZsTguv6ozqJx/dIXCDmvS7OjNEf9kPUjQdb90ck7kcdiq2W92XLe4LTM5Hhc29CLPDXURlRO
-	sNTPQtEFFI8pe7gTsABkNX4AZYeiS31xFeSlB0hVLccmgABW+dQB00APnU+yxtloO4ipuJWvDpy
-	dH5Kv/mpBwnYMs
-X-Received: by 2002:a17:907:2d87:b0:c52:bd88:642d with SMTP id
- a640c23a62f3a-c56bfb6d85fmr291381666b.22.1797633500459; Fri, 18 Dec 2026
- 14:38:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9nv0bby
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE221F000D9;
+	Fri, 18 Dec 2026 22:44:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797633888;
+	bh=qBi2tHcn+EjJDR51kHrXFZLAi7Q1rlpiosoaarr0/yE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F9nv0bby9DxbFImWIXkaMMmZ8d0wdqajn/Hv4cWeTky9GdbXu0pQ7qJO7IcbNPYkh
+	 okYqosDNJ1HbSampolsRGn/FrIgtPtHQ9KpDpDnPhQho3JAmwCS3YrAQO1ghPuBYwA
+	 LEVNDK1G7njuXpJDudAPdokj2PTgF5eOZR3mmuPKVKUFGWqMtxCL9jJOStGq0p0bwX
+	 302gft+nRRJ6lzoOF2zPWhHotfST89xG+LHKtk0euB+2vzir75QEjqP/g2SZhR16qN
+	 M2deadP0EyCbvStF1WZbwWbw6X6QsX7OPdGv88RWtIJPlY5xwt0bARDhEqErOghnQY
+	 R3AcExdiBvkeg==
+Message-ID: <sashiko-outbox-278742@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next 1/2] veth: use the peer's NAPI for every skb
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tianyi Gao" <tianyi@cloudflare.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261217224415.51884-2-tianyi@cloudflare.com>
+References: <20261217224415.51884-1-tianyi@cloudflare.com>
+ <20261217224415.51884-2-tianyi@cloudflare.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,100 +60,120 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218202953.3275-11-gsmecher@t0.technology>
- <20261218202953.3275-17-gsmecher@t0.technology> <CALuQH+WiGZtmxGAJfgr7duP9QFwOq1wDYZnmXUfzsH0VM7j0mA@mail.gmail.com>
- <2ec54eb0-c01f-4ee9-810e-99cd4ee3eb4d@t0.technology>
-In-Reply-To: <2ec54eb0-c01f-4ee9-810e-99cd4ee3eb4d@t0.technology>
-From: Joshua Washington <joshwash@google.com>
-Date: Fri, 18 Dec 2026 14:38:08 -0800
-X-Gm-Features: Aa3M54p6g9ZKUF1CdR8Q0ygWBUIW7eA_H8ATJyLv1tuP87dJonVE7QMAqatzpyE
-Message-ID: <CALuQH+XfxgszxL6DtGekQtCace0cs=HamAEKLo4TixjxMQoETg@mail.gmail.com>
-Subject: Re: [PATCH net v3 6/9] gve: free the frame copy when XSK zero-copy
- XDP_TX fails
-To: Graeme Smecher <gsmecher@t0.technology>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
-	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org, 
-	Harshitha Ramamurthy <hramamurthy@google.com>, Gerhard Engleder <gerhard@engleder-embedded.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Dima Ruinskiy <dima.ruinskiy@intel.com>, 
-	Jacob Keller <jacob.e.keller@intel.com>, Jeroen de Borst <jeroendb@google.com>, 
-	Kurt Kanzenbach <kurt@linutronix.de>, Praveen Kaligineedi <pkaligineedi@google.com>, 
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, MD Danish Anwar <danishanwar@ti.com>, 
-	Roger Quadros <rogerq@kernel.org>, Meghana Malladi <m-malladi@ti.com>, David Carlier <devnexen@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Ankit Garg <nktgrg@google.com>, Jordan Rhee <jordanrhee@google.com>, 
-	Philippe Schenker <philippe.schenker@impulsing.ch>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 22:44:48 +0000
 
-On Fri, Dec 18, 2026 at 1:22=E2=80=AFPM Graeme Smecher <gsmecher@t0.technol=
-ogy> wrote:
->
-> Hi Joshua,
->
-> On 2026-12-18 13:40, Joshua Washington wrote:
-> > On Fri, Dec 18, 2026 at 12:30=E2=80=AFPM Graeme Smecher <gsmecher@t0.te=
-chnology> wrote:
-> >>
-> >> xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new pa=
-ge
-> >> and releases the original. If gve_xdp_xmit_one_dqo() then fails, the
-> >> copy is leaked. Free it.
-> >>
-> >> Compile-tested only.
-> >>
-> >> Fixes: c1fffc5d66a7 ("gve: implement DQO RX datapath and control path =
-for AF_XDP zero-copy")
-> >> Cc: stable@vger.kernel.org
-> >> Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
-> >> ---
-> >>   drivers/net/ethernet/google/gve/gve_rx_dqo.c | 4 ++++
-> >>   1 file changed, 4 insertions(+)
-> >>
-> >> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/ne=
-t/ethernet/google/gve/gve_rx_dqo.c
-> >> index b4dbfb1ba39b0..d40aa660325ea 100644
-> >> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> >> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> >> @@ -669,6 +669,10 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, =
-struct gve_rx_ring *rx,
-> >>          err =3D gve_xdp_xmit_one_dqo(priv, tx, xdpf);
-> >>          spin_unlock(&tx->dqo_tx.xdp_lock);
-> >>
-> >> +       /* With zero-copy, xdpf is a copy: free it */
-> >> +       if (unlikely(err) && xdpf->mem_type =3D=3D MEM_TYPE_PAGE_ORDER=
-0)
-> >
-> > I think using the mem type here is a bit fragile. It is mostly
-> > coincidence that DQ RDA uses MEM_TYPE_PAGE_POOL in the XDP_TX path
-> > when XSK ZC is disabled. I see that using `rx->xsk_pool` directly has
-> > its own problems, as pointed out by Sashiko in v1. I have some fixes
-> > prepared for those synchronization issues, but for the time being,
-> > perhaps a bool (e.g., is_zc) passed to gve_xdp_tx_dqo would be a bit
-> > cleaner?
->
-> You're right. tsnep already does this, and both gve and icssg should do
-> the same. I'll switch over in v4. Are your synchronization fixes coming
-> soon (and should I wait for them?)
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] veth: per-packet skb_unclone() overhead on cloned TCP TSO skbs
+  in NAPI
+- [High] veth: multi-CPU lock contention and 256-slot drops on default
+  1-queue veth
+- [Medium] veth: GSO skbs reach non-frags XDP programs during
+  veth_xdp_set()
+- [Medium] veth: peer NAPI path orphans TCP skbs via
+  skb_prepare_for_gro()
+--
 
-Yes, the synchronization fixes are coming soon (there are actually two
-series of GVE XDP fixes in the works), but you shouldn't wait for
-them. Since this is already out for review and is touching some of the
-same code, I'm waiting for it to be merged before sending anything up.
+commit 8e39e771553a7a9432e1d3384872c0cf0629b737
+Author: Tianyi Gao <tianyi@cloudflare.com>
 
--- Josh
+veth: use the peer's NAPI for every skb
 
->
-> best,
-> Graeme
+This commit removes veth_skb_is_eligible_for_gro() from veth_xmit() so that
+every skb is queued to the peer's NAPI whenever rq->napi is set.
+
+> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+> index 601019ea1e824..549047275e161 100644
+> --- a/drivers/net/veth.c
+> +++ b/drivers/net/veth.c
+
+[ ... ]
+
+> @@ -388,10 +369,8 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, st=
+ruct net_device *dev)
+> =20
+>  		/* The napi pointer is available when an XDP program is
+>  		 * attached or when GRO is enabled
+> -		 * Don't bother with napi/GRO if the skb can't be aggregated
+>  		 */
+> -		use_napi =3D rcu_access_pointer(rq->napi) &&
+> -			   veth_skb_is_eligible_for_gro(dev, rcv, skb);
+> +		use_napi =3D rcu_access_pointer(rq->napi);
+>  	}
+> =20
+>  	skb_tx_timestamp(skb);
+
+[Severity: High]
+Does routing locally generated TCP TSO skbs through the peer NAPI introduce
+a per-packet skb_unclone() regression in veth_xdp_rcv()?
+
+__tcp_transmit_skb() clones every TCP data skb while keeping the original on
+the retransmit queue, so skb_unclone(skb, GFP_ATOMIC) in veth_xdp_rcv()
+always calls pskb_expand_head() before napi_gro_receive().  That pays a slab
+allocation, linear copy, and fragment refcount updates on every packet.
+
+Because __tcp_transmit_skb() sets TCPHDR_PSH on TSO packets,
+tcp_gro_receive() flushes them immediately without aggregating, so local TCP
+over a GRO-enabled veth pays this per-packet cost for zero GRO benefit.
+
+[Severity: High]
+Does this regress multi-CPU scaling and cause burst tail-drops on default
+single-queue veth pairs when peer GRO is enabled?
+
+veth_init_queues() defaults to one RX queue and veth_setup() sets
+IFF_NO_QUEUE.  Previously, TCP and forwarded skbs went locklessly to per-CPU
+backlogs via __netif_rx(), whereas now all transmitting CPUs contend on
+rq[0].xdp_ring.producer_lock in veth_xdp_rx() and serialize on one NAPI.
+
+Because the ring holds only 256 packets and qdisc_txq_has_no_queue(txq) is
+true by default, veth_xmit() immediately drops skbs on NETDEV_TX_BUSY
+instead of applying qdisc backpressure.
+
+[Severity: Medium]
+Can live attachment of a single-buffer XDP program in veth_xdp_set() now
+receive multi-frag GSO skbs?
+
+veth_xdp_set() publishes rq->xdp_prog via veth_enable_xdp() before clearing
+NETIF_F_GSO_SOFTWARE on the peer and without draining rq->xdp_ring.  With
+veth_skb_is_eligible_for_gro() removed, 64KB GSO skbs are already queued on
+rq->xdp_ring whenever peer GRO is enabled:
+
+CPU0                            CPU1
+veth_xmit()
+  veth_xdp_rx() (64KB GSO skb)
+                                veth_xdp_set()
+                                  veth_enable_xdp()
+                                    rcu_assign_pointer(rq->xdp_prog, ...)
+veth_poll()
+  veth_xdp_rcv_skb()
+    veth_convert_skb_to_xdp_buff()
+      skb_pp_cow_data()
+      xdp_buff_set_frags_flag()
+    bpf_prog_run_xdp()          <-- multi-frag xdp_buff to non-frags prog
+                                  peer->hw_features &=3D ~NETIF_F_GSO_SOFTW=
+ARE
+                                  netdev_update_features(peer)
+
+veth_convert_skb_to_xdp_buff() splits oversized skbs into frags without
+checking xdp_prog->aux->xdp_has_frags, violating the single-buffer XDP
+contract and exposing non-frags programs to uninspected tail fragments.
+Disabling peer GSO and draining rq->xdp_ring before publishing rq->xdp_prog
+would close this window.
+
+[Severity: Medium]
+Does routing TCP skbs through veth_xdp_rcv_skb() prematurely orphan them and
+break TSQ, XPS, and sch_fq pacing on L2-forwarded container traffic?
+
+veth_xdp_rcv_skb() unconditionally calls skb_prepare_for_gro(), which runs
+skb_orphan() whenever skb->destructor !=3D sock_wfree.  Because locally
+generated TCP skbs use tcp_wfree (or __sock_wfree for pure ACKs), this
+clears skb->sk before the packet reaches a host bridge, OVS, or TC redirect.
+
+Those forwarding paths previously preserved skb->sk into host NIC egress, so
+orphaning in veth_xdp_rcv_skb() releases sk_wmem_alloc early (breaking TSQ
+backpressure), disables XPS queue caching in netdev_pick_tx(), and drops
+per-socket pacing in sch_fq.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217224415.5188=
+4-1-tianyi@cloudflare.com?part=3D1
