@@ -1,114 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.125.188.123
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797599907;
-	b=bujXm/ehXA9X3fZLpJ+EkD6+SZalJrn5vTrMK+qfQcRPav0MmWOqh+f6mHI4ocLWPDG8
-	 /5jfz5mFFa02BNdfDtDvtaB7PV8z+GhUOzWj2HJGW6Q8R+ZdOvLTnOVdWlSDorgzENHit
-	 S2MZ9gkZs+lSVHoNPBgz4DIpSJTgu1aiwMJse5o9vcJ6BGntMXpQ8jR1SBdp51kp+9Nza
-	 0ilG4pQARWKhUdb+8S5AvxynN7zPKZpa5y3UdQ08/J1opn2Bn/wz5k0fIWkr9HUMsjbKi
-	 2ywY0EOnD67S3eVFTIWMbhpFeO1XX8b5TT9Hu5itKrQ6P3sGvlHmPICEPHnrFpVITtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599907;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
-	b=HQiIonBTPCbelWTjxzqBfMKD+oupeeW/oK6ioONsW5WU0YbShwdj+e0GzR09kVDJMs7K
-	 htjLXAN5v/LTmPWI//OQg+q0HqgP4smoF/d7RaZTCVuD7pB+NS8O76q3ovXp8fVuNlQ+R
-	 ll/JrKYavNq4TZQIfk1Yv8yEbPEO7APOcVfCM1bC+d7c/8l9sC61Wwg2xSwNCyA1wXsLC
-	 sb1Epu/httkve8UNExRiSV09J7a3lB4YkcnzsxQVZ2CDtQgrSmqUUCUYlf2zeR2IZr50c
-	 EK+3grFc6QBP+pEkkeP06evTiaNGOb1QrtmChMbb9QruzX+ChZf46ykXtLuwd8lBljw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=YjIZoeYp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797599966;
+	b=OpHLaAd0eqNmZ45GgGHUTu2yV+NXy5odCxby1JljRzf9tfG9eE/kZAxZ6ZrrWOV0buh5
+	 CYnud6Bl1rzRMR8H8YjUa8vF7CGR1wixV1e8XfstkJwb2RTa7RNIWyYHb82fsVav96Zsi
+	 5iqJZMoJiCz+2tdEO4WfWnDEz/GxGqYGLh7LPR/zSigzT10j76fkzNEZPn7DAAWy50/NG
+	 AYIG3JZdhOjq7y4iGeA/zp50xrfy+BLW77DIyvi+bi4c7RK0/t+KlLSui/kJje5d6V7zt
+	 deVbsrUwi+YMKFL9Fr5kmkfMTflXuXq8XKMPtFUmh2al1eMX5J098pQsP+L5hqJyJKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599966;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=YDkGPdaEgyO7J/ofVOVIIX6HTpLSuBT1FaYEatycGhQ=;
+	b=R9V9mPApQakPxlZB4f2p7tYR3BQDM8yzetHn4gCjpxMokJkK5Y7MRtjvaFqV1TpxmpuW
+	 9TrnYTLRSRwqc0U/wzUKwisFSYey9X9Qxj4qYtubtuFJtvbawlVf8hYHZAQFyd0YmmNDA
+	 6pyLuURYnJq4Q17HuTS/FUPYtthx8krw6NkNMHqpws5+6gToT19QzpaXIfJqC3YV26V8Y
+	 IVX++oUJHQtSCD/uD12HcRBDTGf8gSz2ga1R/s8OE+7F8G3uXDYhxQKNObS3DSR1KWRXb
+	 Gl11OJ2TNJjoTwTdwSRXpGOlEoM96jlu/d/daqDVTuosJ5xRZzi15pGg0B4AXVh3b0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=if5svWQh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F468606A32E
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:18:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F468606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C56606A32D;
+	Fri, 18 Dec 2026 13:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=YjIZoeYp
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id CD0E33FCAB
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:18:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1797599898;
-	bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type;
-	b=YjIZoeYpzzn04g7c0vesBoDxQ/UW09iRvjp8qqnxB+LWyNev4bGmBwqSWZglsatYs
-	 5JuAFKAEfyuNO0d9n/1PF2hibxYMh8aHZMIF3tSNIEUWg01CwarDNJrNp/BG+Rp/jV
-	 CPcV2qlRjC4rjywkHsfzqqPQw6ROBbYo50U3I0rlocoE+DkH1c63e9pBl69v1ILh/U
-	 ZZSaO4ATZF/e8SzVn21xFb5OYO2dZ5C4SmRjovrpWyOVkm2a2pAwN5oDBG0pqSSG4N
-	 kDFOgWe0xyD+ZOKspcD9tKB3JBe6eJdxjOZAoxwOJYQ2Y59Z+gUf1ntnO0ROngjKO3
-	 HCfpax8tzgSnfEun7EFyyhBc7UFB3cV7bMxB/4oiWV74NRmEGarYSSp///EFbOl2Wo
-	 bBy/ZUb2XIDG92/yR9h/xGevc0TYKj/M0rNvr8SnwS3O6Y4SYNN6tGwngHZ5uqeoPo
-	 qdGHSvX4i8SlBweGsL19+zp06StQ54T81kXFU4n4pMQYechTF3mz/ZnMH6qKjLp+o2
-	 l0nEOJcuAhAugF1UJyJ3LHVmH2LZQjV75O5bviu+Dij/DDBoufPiUp0QTAOjtT4G4o
-	 b0jpyd6p73bbcgrDNmRxyKyJ3sXWAUwaxf4JKei2EzBrfA0KcRvtOW6R5s/Nt9mNK5
-	 mAq/EX164zr2GEnxEr7CBXkY=
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f27b91so1599053c88.1
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 05:18:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797599897; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SFRx2m5Y2c+Bm4wjMxxH1H196Ha6qL3e+RZgndg1u4iYOIdUdTAIXZSei2NJ4saXRm
-         spLUCJyfQGZRcJmaznXinX5WacBdDflEzgrZ2OXYM/Zh0LImOsYDSdnbmwRJjUNYNIh0
-         nHeHg7GPA1iLc2orDAPWk9gcaektFDacUdWIgZibqwnA36hhSvWTbQogsrFT1JazJ7Cx
-         d5yRq8SdKDQuj6UPl5+ZQh+2fduaLQcN008BimhZ1A7OaBVtDquCrZX9Qy8MNQSkPzBP
-         Y4qTXgN7aigjdDr2cgiUbE8tTjgnaccStD6+9JMpcKp/zRcivWP87/+Xg2RakPmTwQbl
-         RqXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version;
-        bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
-        fh=pvSaleOdWx0oEN+JampwDfwmPX0aq8PbzIXpWs/ofSk=;
-        b=ghr+u53HUPr3+PEd5Ah2VBcZuEta1sgRlEGwc9bjsrDscLTI9DEr/RODGucpBCgjKc
-         NNZdDFymKdstkVJE6bIvfb//00cBiP76RT83gXNWz+ePMG3QfkrR2SNJ24wsdfpPbEpA
-         0SmUFR1vAAnAF2mwNP58DOS8AROqUfjIKQsJE7st4CUyFG7UR3Gu+APN+E12Y8OkSQkj
-         5KFRUNVDX6Lebk34fz8oa2sUEbrOBvHNXLDIHHGsYUPF8JHH+SevqVNFZ7YMzoYflSKM
-         oZJWFf7FF2MBsDXyB2JZ3rHaT6w14+I2LntJD/VheGfKGjCd8W8qzswGVCh8mKCbjAXJ
-         peeQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797599897; x=1798204697;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tRpmErrj4+wJV3ZQzCoSNyz4WJWpjH9l6tWMaX8zchY=;
-        b=O4oDT14ZxVafnUvN/otTqyPuXXKP9a4Q/xxCOe+nTOgJB7H8Db2fwJLrdl4ZLkHxDc
-         WPgY6yOdUkNAxdQK7NGCBMq5/QU5hcogkLiPDiYYx9gEP4NplM8l2ziFUG4UgOvqljU/
-         A3HwJtvQZuTqbOSdRnnB4faYe2WdQkexwGVd3xug2I8u6Ujk/8A9lDzB36EFoxmB+PQN
-         qs1asiBGEO+Wte+hCDLCmV6S6ptDfnqWgfcJ5IjYOVvjDHqGUbDSNySBBeYa2MsVNefn
-         UdBL9Wjzx2yEpkZ6cYV1M+Nt4w5E+C1PEkGgbpWOKbiMmcKpwKjzkg4AzaCAirinTAis
-         yxNw==
-X-Forwarded-Encrypted: i=1; AL+hErG+/5X4TVU65QoCbzGg6n4J7O2oMHtdRbkKA6LwC2QhWoA9UdlSimE9IkoToVy+QejytWU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH84KuyBuebcOS3KEQjZXqFT1xuXg+5czIMAllNjvyg2uDqCGCR
-	jQJs8dHE+DDduvq+1aX9Y+Hr3Ky2ekskQpbdd8qwKLsYH4GFZ7+uV34s2EY98z4yszazo8DAlpE
-	smXszuOanQllXRye77xouGUTB4UdBwCHLUVHKBr0foWlrkHMDIYp2RPI4w2Dr5dlH8tnhBe6xJk
-	SiTipm0eiZhdlv2Yd5hCQ3VGmKuI8NuNwSxBf3Etrzlkg5
-X-Gm-Gg: AZFdTZcDMclvhM+4EBpLXj4m367nvut3LOSiOInGwl1kudnE85gYjqsD9994vTZnnjm
-	/xLOImj2SWDVsQTH7GUCVfrvEon4VsvUr6k0yDfAR2ysCXySHz8xqguxlK2jHpeabCsJiptHj36
-	Gdg8X1wy4X1vddm1eC2hF9i3Kgyzt8Niy2671ROZIsRRiwVbweDZoBBCsFA5DJlGUA4Fys2re4g
-	QffSxt1hhWupHMZVVPIYhwmroheMeFvrEN5w4ZJQ7poyE0qvyotAjodZmx8/nQfqfwf5CQchDRj
-	TgB+540+RmltCWHYECaTAhpZA9JdoETqqon4RCJBP+DMFk+lvcue/cI+yfyqa3X9oWkUxqe99pq
-	D1u9T
-X-Received: by 2002:a05:701b:464e:10b0:1b6:233a:65 with SMTP id a92af1059eb24-1bc08bcaa1fmr5055385c88.14.1797599897134;
-        Fri, 18 Dec 2026 05:18:17 -0800 (PST)
-X-Received: by 2002:a05:701b:464e:10b0:1b6:233a:65 with SMTP id
- a92af1059eb24-1bc08bcaa1fmr5055335c88.14.1797599896600; Fri, 18 Dec 2026
- 05:18:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=if5svWQh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 428971F000DB;
+	Fri, 18 Dec 2026 13:19:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797599966;
+	bh=YDkGPdaEgyO7J/ofVOVIIX6HTpLSuBT1FaYEatycGhQ=;
+	h=From:To:Cc:Subject:Date;
+	b=if5svWQhAfOTT0/xseo/jQFr6sflKSyof07UfJy0yv3Uvxjsa84elA2wAR+Nt9YwV
+	 +H73HOFvaC/GdIcPpCmhIXGmW6/bpteclYPqudHVi0t/XiU/f7shNNc9UYCfhszKLC
+	 uoXHfREd5BDU0WRd2oJQQK1jfIXzGhSRJZkisAbiC6bdCkWWugfu/ce6SlwT/0JjJa
+	 7aF066QUWzLs2lXZIGoTmTk8Uif3Kt81pAfvFbV+8tviQM4NAOXkBwg54hPlsn/tP0
+	 LU6bb8BmfIgne1ut9aJ13tVlMVhBg9SR4JWxEkKQJE0eMHwYszUs056GNWQyTBhY01
+	 jOWXzbDOvz34Q==
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	tianyi.gao@linux.dev,
+	jhs@mojatatu.com,
+	jiri@resnulli.us,
+	willemb@google.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	bpf@vger.kernel.org,
+	hawk@kernel.org,
+	kernel-team@cloudflare.com,
+	simon.schippers@tu-dortmund.de,
+	j.koeppeler@tu-berlin.de,
+	toshiaki.makita1@gmail.com,
+	mkroemeke@cloudflare.com,
+	matt@readmodwrite.com,
+	alex.austin@amd.com,
+	andy.moreton@amd.com,
+	linux-net-drivers@amd.com,
+	ecree.xilinx@gmail.com,
+	habetsm.xilinx@gmail.com,
+	ihuguet@redhat.com
+Subject: [PATCH net-next v2 0/5] veth: recover a stalled TXQ with dev_watchdog
+Date: Fri, 18 Dec 2026 14:19:13 +0100
+Message-ID: <20261218131918.595978-1-hawk@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -118,136 +82,112 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209143152.1367868-1-poros@redhat.com> <20261209143152.1367868-2-poros@redhat.com>
-In-Reply-To: <20261209143152.1367868-2-poros@redhat.com>
-From: Aaron Ma <aaron.ma@canonical.com>
-Date: Fri, 18 Dec 2026 21:18:04 +0800
-X-Gm-Features: Aa3M54rF443CxrAYC9Gc_KwT-W7ta0RwHgmjWz9PKQ9FCawH2cqwVjtRr12GOZM
-Message-ID: <CAJ6xRxWzvrpP4UzePG76rkKC62=wVEoj=YRQzBjJ-BxQCsd6aw@mail.gmail.com>
-Subject: Re: [PATCH net v3 01/10] ice: replay UDP tunnel ports after a core or
- global reset
-To: Petr Oros <poros@redhat.com>
-Cc: netdev@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Henry Tieman <henry.w.tieman@intel.com>, 
-	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>, 
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>, Jesse Brandeburg <jbrandeb@kernel.org>, 
-	Preethi Banala <preethi.banala@intel.com>, Kiran Patil <kiran.patil@intel.com>, 
-	Dan Nowlin <dan.nowlin@intel.com>, Stephen Hemminger <stephen@networkplumber.org>, 
-	intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org, 
-	bpf@vger.kernel.org, Alexander Nowlin <alexander.nowlin@intel.com>, 
-	Ivan Vecera <ivecera@redhat.com>, Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 9, 2026 at 10:32=E2=80=AFPM Petr Oros <poros@redhat.com> wrote:
->
-> A CORER, GLOBR or EMPR reloads the DDP package in ice_rebuild() and
-> ice_init_pkg_hints() clears hw->tnl, so every offloaded VXLAN and GENEVE
-> port is gone from both the boost TCAM and the driver table. The
-> udp_tunnel_nic core is never told about it and still considers the ports
-> programmed, so the Rx tunnel offloads silently stop working after the
-> reset. With VXLAN port 4789 offloaded, 64 flows that differ only in the
-> inner headers are spread over all six Rx queues of the test port by
-> RSS, after a CORER they all land in a single queue, the same as without
-> the port. Removing the port later trips the WARN_ON() in
-> ice_destroy_tunnel() because its table entry is no longer valid:
->
->   WARNING: ice_flex_pipe.c:524 at ice_udp_tunnel_unset_port+0x56/0x280 [i=
-ce]
->   ice 0000:04:00.3 enp4s0f3np3: Error removing UDP tunnel - -5
->   ice 0000:04:00.3 enp4s0f3np3: UDP tunnel port sync failed port 4789 typ=
-e vxlan: -5
->
-> Call udp_tunnel_nic_reset_ntf() once the main VSI is rebuilt so the core
-> programs the ports again. A PF reset keeps the package and the table, so
-> it is left alone, and so is a PF that fell back to Safe Mode because the
-> package reload failed.
->
-> Take rtnl_lock around the call, as i40e_rebuild() does. It keeps the
-> udp_tunnel_nic state of the netdev from being freed by a concurrent
-> unregistration, and kernels before commit 1ead7501094c ("udp_tunnel:
-> remove rtnl_lock dependency") need it for the port table as well.
-> The netdev is looked up only once RTNL is held, because it can be
-> unregistered and released while the rebuild waits for the lock.
->
-> i40e fixed the same problem in commit 1f190d936948 ("i40e: Reprogram
-> port offloads after reset").
->
-> Fixes: a4e82a81f573 ("ice: Add support for tunnel offloads")
-> Signed-off-by: Petr Oros <poros@redhat.com>
-> ---
-> v3:
-> - take rtnl_lock around udp_tunnel_nic_reset_ntf(). It protects the
->   udp_tunnel_nic state against a concurrent unregistration of the
->   netdev, and kernels before commit 1ead7501094c ("udp_tunnel: remove
->   rtnl_lock dependency") require it
-> - look the netdev up only once RTNL is held, it can be unregistered
->   and released while the rebuild waits for the lock
-> - skip the replay when the PF is in Safe Mode
-> - commit message updated to match
-> - dropped the Tested-by and Reviewed-by tags because the code changed
->
-> v2: https://lore.kernel.org/all/20261207102028.1027184-2-poros@redhat.com=
-/
-> v1: https://lore.kernel.org/all/20261002130752.2597259-2-poros@redhat.com=
-/
-> ---
->  drivers/net/ethernet/intel/ice/ice_main.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
->
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethe=
-rnet/intel/ice/ice_main.c
-> index 9644b25e793557..536251abb84e05 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-> @@ -7802,6 +7802,19 @@ static void ice_rebuild(struct ice_pf *pf, enum ic=
-e_reset_req reset_type)
->         if (vsi && vsi->netdev)
->                 netif_device_attach(vsi->netdev);
->
-> +       if (vsi && reset_type !=3D ICE_RESET_PFR && !ice_is_safe_mode(pf)=
-) {
-> +               struct net_device *netdev;
-> +
-> +               /* The netdev can be unregistered while this waits for RT=
-NL,
-> +                * so look it up only once the lock is held.
-> +                */
-> +               rtnl_lock();
-> +               netdev =3D vsi->netdev;
-> +               if (netdev)
-> +                       udp_tunnel_nic_reset_ntf(netdev);
-> +               rtnl_unlock();
-> +       }
-> +
+Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
+ptr_ring to reduce TX drops"), veth stops the TXQ when the peer
+ptr_ring is full, and only the peer NAPI wakes it again. If a race
+loses the NAPI wakeup, the TXQ stays stopped for good. veth has no
+ndo_tx_timeout, so nothing recovers the queue, and nothing is logged.
 
-Hi Petr,
+Patch 5 lists four earlier fixes for lost wakeups in this path. The
+latest are the ARM64 barrier fixes, commit 3eebbf8fa996 ("veth: order
+rx_notify_masked store before __napi_schedule()") and commit
+d8dc2869c0cb ("veth: order rx_notify_masked store in the veth_poll()
+re-arm path"). This series adds a safety net for the whole class.
 
-your patch and mine overlap =E2=80=94 Przemek suggested we agree on one cal=
-l
-site for all reset types.
-May I ask to carry the replay in my series:
-my v4 in that thread reworks the same spot in ice_rebuild(), and
-the rework needs it =E2=80=94 the replay has to run right after the package
-section, before the PF VSI rebuild.
-I will split it into a new patch in v5.
+Patches 1 and 2 fix an offset bug in sfc (EF10 and Siena), as Jamal
+suggested [2]. It only shows with the non-default module parameter
+efx_separate_tx_channels=1. Then the driver applies its backpressure
+(queue stop and BQL) to a netdev queue at or above real_num_tx_queues,
+which the netstack never sends on. The bug has been there since v5.9.
+The fixes carry Fixes tags, but target net-next, as the bug needs a
+non-default parameter. They are compile-tested only.
 
-https://lore.kernel.org/all/20261208080908.109246-1-aaron.ma@canonical.com/
+Patch 3 limits the dev_watchdog() scan to real_num_tx_queues. veth
+allocates num_possible_cpus() TX queues and uses 1 by default, so
+without this patch each watchdog run reads one cacheline per possible
+CPU. Sashiko spotted this cost, in a local run on an earlier version
+of patch 5, and suggested this core change.
 
-Resend as text mode only, sorry.
+Patch 4 adds the per-queue timeout count to the NETDEV WATCHDOG
+message, as Jakub suggested.
 
-Thanks,
-Aaron
+Patch 5 adds ndo_tx_timeout to veth, which enables dev_watchdog with
+its default timeout of 5 seconds. On timeout, if the peer NAPI is not
+scheduled, it schedules it with veth_napi_schedule(), the helper from
+commit d8dc2869c0cb. Then it wakes the TXQ. A TXQ wake alone does not
+help, because veth_xmit() hits the full ring and stops the TXQ again.
 
->         ice_update_pf_netdev_link(pf);
->
->         /* tell the firmware we are up */
-> --
-> 2.56.1
->
+The series applies to net-next with or without the veth BQL series
+from Simon Schippers [1].
+
+Testing: in virtme-ng we starved the peer NAPI kthreads for 12 seconds
+under a UDP flood, on net-next with BQL v10 and this series. The
+watchdog fired twice and logged the stall. Traffic recovered when the
+starvation ended, with no ping loss and no kernel warnings:
+
+ veth_bql0: NETDEV WATCHDOG: CPU: 1: transmit queue 1 timed out 5501 ms (n:1)
+ veth_bql0: veth backpressure stalled(n:1) TXQ(1) masked:1 state:0x311 xoff:0x1
+
+The test cannot create a lost wakeup. NAPI stayed scheduled (state bit
+0), so the handler only woke the TXQ. The full ring stopped the TXQ
+(xoff:0x1), not BQL. The test is here:
+
+  https://github.com/netoptimizer/veth-backpressure-performance-testing/tree/main/selftests
+
+[1] https://lore.kernel.org/all/20261214164113.34508-1-simon.schippers@tu-dortmund.de/
+[2] https://lore.kernel.org/all/CAM0EoMmdp2QQHJFMvY5oUND5g8cc3TCfa9Rw5-fHTa3QMR6cUg@mail.gmail.com/
+
+---
+Changes in v2:
+- New patches 1 and 2 fix sfc, as Jamal suggested [2].
+- Patch 3 drops the sfc paragraph, as patches 1 and 2 fix sfc.
+- Rebase on net-next, which now has the ARM64 barrier fixes.
+- Patch 5 schedules NAPI with veth_napi_schedule(), instead of
+  clearing rx_notify_masked and calling __veth_xdp_flush(). The
+  handler no longer clears the flag, so it cannot race with a producer
+  that just scheduled NAPI. Simon, please check that your Reviewed-by
+  still holds.
+- Add Simon Schippers' Reviewed-by to patches 3 to 5.
+- v1: https://lore.kernel.org/all/20261217225712.4006907-1-hawk@kernel.org/
+
+Earlier postings:
+- Patch 4 is veth BQL V7 patch 4/5 [3], with the new local variable
+  first (reverse xmas tree), atomic_long_inc_return() instead of an
+  inc and a read, and %lu like the tx_timeout sysfs file.
+- Patch 5 replaces veth BQL V7 patch 3/5 [4]. That version only
+  cleared STACK_XOFF and woke the TXQ, after 16 seconds. Paolo asked
+  for a macro and the math behind the 16 seconds [8]. Patch 5 uses
+  the dev_watchdog default of 5 seconds, so veth has no timeout value
+  of its own.
+- The recovery code in patch 5 started as net v1 patch 1/3 [5].
+  Willem asked to send it to net-next, as it is not a fix [6].
+- Simon Schippers took over the BQL series. His V8 dropped the two
+  watchdog patches, for me to post separately [7].
+- Patch 3 was new in v1.
+
+[3] https://lore.kernel.org/all/20260612083530.1650245-5-hawk@kernel.org/
+[4] https://lore.kernel.org/all/20260612083530.1650245-4-hawk@kernel.org/
+[5] https://lore.kernel.org/all/20261130094000.2022376-2-hawk@kernel.org/
+[6] https://lore.kernel.org/all/willemb.2df9ee67dfb4f@google.com/
+[7] https://lore.kernel.org/all/20261208190531.72492-1-simon.schippers@tu-dortmund.de/
+[8] https://lore.kernel.org/all/60c82009-790e-4be9-8651-309b14a6f55d@redhat.com/
+
+Jesper Dangaard Brouer (5):
+  sfc: fix core_txq mapping with efx_separate_tx_channels
+  sfc/siena: fix core_txq mapping with efx_separate_tx_channels
+  net: sched: limit dev_watchdog() scan to real_num_tx_queues
+  net: sched: add timeout count to NETDEV WATCHDOG message
+  veth: enable dev_watchdog and recover stalled peer NAPI
+
+ drivers/net/ethernet/sfc/siena/tx.c |  3 ++-
+ drivers/net/ethernet/sfc/tx.c       |  3 ++-
+ drivers/net/veth.c                  | 36 +++++++++++++++++++++++++++++
+ net/sched/sch_generic.c             |  9 ++++----
+ 4 files changed, 45 insertions(+), 6 deletions(-)
+
+-- 
+2.43.0
+
