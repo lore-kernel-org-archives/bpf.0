@@ -1,52 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591134;
-	b=TTplDvq6/1BYTAVYqsVI72emmOP/+JMfcRNK9APoKVlq9HZ5gc5RfVOpgZWYWGOXnYiH
-	 3hwJZT05Bw2mwPYKf7bKx1ouk8yQDDm2jy6j6jq0sr/07fLkkYE7HjYeeE0vydChiBrb1
-	 18Ndr9bS+23sDcxBWsDd0eWw9T+XzBQH/6Zc0Upd8ihSdiIvdlae7AC3iHmU2BZ/x6EgU
-	 bzSaLBuMbxoRIHUG31V/z2cJYjqUo9Uryc1c16rMT6YMvPXyz+z6horx/1hc18mtD2Tdy
-	 kOXbOycqMyugGFMrrHEKtyy9FVbK8KrPs+fWMUPMSktfBqlNUkrO+xqou3c9S0kkatw==
+	t=1797591201;
+	b=J+JTP5lcbpuxxM/Uel+Al+x76x6venDiHGDOqsLMgljrtTNZ5fZPXdsgLMLqKK6XF2QQ
+	 m0qxVu6EXtrTZGpRhqxSwbNFu2k5VGa0l4EhHDv3nLBNy87R4oy4L36s/brngOGxMqz3L
+	 2Ly+MxpxxM+B1dlwQNGT2oANcBf1OyBNfmAmq53EW3dujtyTJQD7w9ji6+mFuGsdt4LsD
+	 r1lKIehxUpak5QSSpwjNF6YQNLBeKgfIzxGaiR8p1M4L8aHgk8RhcSbqRtDp9BaY+3bsp
+	 s/iS/XX6cXyXVqY0SrP366FiWWOaZmL1/RNfuzX4thKx3RQdlEiuQQEHCd1MpETJKzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591134;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=pgCzlsxVdhUmWEVAOfx83xK8kU72AOO+fCMkbp2gcaY=;
-	b=oM0E7LEMSK3LStjd6nTDtTTUextdZQd1CxemY4MN0idhMdf3j6jPHi/CFrwLoGI2qwsQ
-	 IDa5ke4ymvYQaOoTA5WkEsO0YVBkhsn32uId4uKmiT3j3PIzPwvKiz8BB6IPm4pdo6+Q7
-	 9C7osONl1fctDfWFgR9upVH5hpDMCCLpuxLieFwPaOiD3TPTYY0uqyk+5+uU6YSf+54Fq
-	 RbQ3fm+r7K5U/ZNyDKBqEAc/lTJWSkzJ4Z8BszToNlzmmpHpqWZobuUId77Wg3yC4IZGA
-	 DeBhsf2cyRLCwmL32TCQEFwSXocjKlOXCpTSxC3jmxYjFHZRtodfSWqzEKkrFaA1fxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591201;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=akI7GISqlSy/1vQONFGPpnErYP8LAyB/nJYyQ+jKfNo=;
+	b=5FYY6MOMndvXAIB/qdx24WEqAWbv+WuDaLFHkyEM4ewDMGoj6BOrhQ5aUAQiaQu1Fdz2
+	 syy32OJm97UwXvjQ/yskrzEY41t/IK1oWpx3bzjuC8pNrL7BcA6XEK6+m/lY2uBSBJ/sh
+	 MH+wv+Lb6D6FdmM7u+VVXdRn/Y5dRCHb8x3eW/ACxoJck7kkvoo6FVNtY5eiQp5043zTS
+	 gm4E87UrF88FocusGjnuTVPG6hkiGJ1rcj3EbBz8olHXfVXK9qdwQm+OzFYtwOSUjQM9S
+	 7DjhjRJeRAyfxVonFY6R6yetDlC+mBxwwt2Ntw5i10041NU5sNx79CvT+HQxllhRGDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBAEE606A6A5
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 10:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBAEE606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app2 (Coremail) with UTF8SMTP id IQEQrMA2_sdTECVrIM0HAA--.19375S2;
-	Fri, 18 Dec 2026 18:52:03 +0800 (CST)
-Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
-	by gateway (Coremail) with SMTP id _____wA3P5tSECVr1U0LAA--.25811S2;
-	Fri, 18 Dec 2026 18:52:02 +0800 (CST)
-From: Quan Sun <m202672221@hust.edu.cn>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	kpsingh@kernel.org,
-	matt@bobrowski.net,
-	shuah@kernel.org,
-	Quan Sun <m202672221@hust.edu.cn>
-Subject: [PATCH bpf-next v3] bpf: Free graph roots without taking the object lock
-Date: Fri, 18 Dec 2026 18:52:01 +0800
-Message-ID: <20261218105201.1446236-1-m202672221@hust.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ox2YA/Ea";
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFFE606A338
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 10:53:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BFFE606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ox2YA/Ea
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c566eb60272so310962766b.1
+        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 02:53:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797591199; x=1798195999; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=akI7GISqlSy/1vQONFGPpnErYP8LAyB/nJYyQ+jKfNo=;
+        b=ox2YA/Each0iBcqImeLgISJFpWkEdktKoPOaH+gUBpHHF/hLmqNUU3mgDXA+fIbQjg
+         KP0v+CkEE9JA0mIxPlxxiOrAOLdYAkOuwQNvGZ0zedD2pn/lGEv/7vDxnNhQDE2LWUcs
+         CVzL2ARzK633MqRVjlzPN8C5qESFdpyPk+sNMyEBon5DS29QDe1+l38E84+YSyU7oyxw
+         2pE19VxXV7FmAY5ljb0Qx08flkT+tiuoAk1dp3qeXRfyVBp4Smehqxi8EM/CrrSupvKN
+         BbPb/J7oPFxRQWfBgIOiMeVG4kEIWkY+CoCfbscF2SjJG2FEQq5PQA/Ki2BCGoViyqVq
+         WAuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797591199; x=1798195999;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=akI7GISqlSy/1vQONFGPpnErYP8LAyB/nJYyQ+jKfNo=;
+        b=tGT7urd7ZqnSC0UwDrEMQYo95FXtx3xbS27ADN8t2XqMw+ZH8eWJTwWAa164tkc06n
+         zFakixkwt+ANOKdOwOUqEWTLwUY4MBZpIwbnO/oLRpV92XG2fmNbd9En5zlyA+delqcf
+         wfmbVuSL6qsWxvdBJK141kCTTPvnc6zg8eCsPOeHmBiiR4G8tdDiIj4QY9i3yugGgANn
+         tL39v91y/XMzGwgDg3NMwv6qSLSMQ2is/5D7atZx7xrjNRskI/MDcVd2bRCCb4sGDxlc
+         rtdcJnr8d6NTWa30Zk6nvbbC+3VmYkYqlwG+lJXjqtfSlMXuKTJfVGf4i+kbqZpbxOdJ
+         MV2A==
+X-Forwarded-Encrypted: i=1; AL+hErFiO5/jY75JY9W35npodyAx5DXRDT3bezRMvlvnW+y0qwTRSuNUkjzjqI+fBsB0UdWZQR8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqJd+6sV07XQ/Gps1B5Nq53s0Jxe/ULReCYL+VsxVczGMME/F6
+	FL5e8KYAijfU3TFOqDa2A/v+YzeokkMkOsnLZwJLVM81ys/ISoNoIAr2ypjR9/C1/bE=
+X-Gm-Gg: AZFdTZfJCvNYpsmLxYYieaO0c6Y9OvGWEQU1AspSDWfq0N1L3AYmSMjlOkL41Pp6pxJ
+	NpD9sfG+6dAhohqHqwzN6upzhw7R0BoRk1qNicPwPrhUC6RPFjJ0wsa/ez0HedJaUyh4TK1GNlp
+	eejJDbjQmxovlyMa/BzAD/CvanqWQ9eRcCNP9hR7lGhkvqx0Oy6kejKZ2qMEiuIUOTNTjRQKoo6
+	JN5+JDWCIxOd1lqmyP7PIgXMwqINw555hxjZW5xcs1MnrdcNpA7tLU7DVulmO/0mVVlTy7GQv3u
+	Uv15CZoJwms00DWD1c9C6fNrC55X5zYkAztdwvf9xCitW/WdG6Kbi3HXnpSsySq9XXHAxKkzdo2
+	+qhGzxer6+KSiw8AgRNVKTp7zVUvfF4V6o01xUZxlxe9SR9T9/FZQr6PBI0XwyDM19P57WhRxa9
+	j//2k2l3POXUsMkE3TwWvKfMGSmZuPyQgtypnI5LScFBKHIm69JW292naDD2Aj7I24xEJmUo00J
+	p82dkFdT1OPd3wT6NPb6GFfUygml7FELtlrnJY6+vbr5DZPdi06Ye9RVEUBSbHcXCHt39fF1+r7
+	2LfBoK8lCTwCBGJTcHr+0kIRwZQpZFK/yB9KKgGTofTYYArmmZaH3ZG6MBCTpSRyVlDgMs1zKbC
+	NTgN6DfxZ2hterRXKUSj9uJJWE4unnP5C5w==
+X-Received: by 2002:a17:906:4fd3:b0:c55:854a:55a7 with SMTP id a640c23a62f3a-c56a3569e7amr336205166b.10.1797591198693;
+        Fri, 18 Dec 2026 02:53:18 -0800 (PST)
+Received: from ?IPV6:2a02:8109:a307:d900:a859:8482:6dd6:ec44? ([2a02:8109:a307:d900:a859:8482:6dd6:ec44])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecf3ccsm257033966b.56.2026.12.18.02.53.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 02:53:18 -0800 (PST)
+Message-ID: <9a708b40-5da8-4bdc-ae68-369af3e7d88b@gmail.com>
+Date: Fri, 18 Dec 2026 10:53:17 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -56,240 +93,94 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IQEQrMA2_sdTECVrIM0HAA--.19375S2
-Authentication-Results: app2; spf=neutral smtp.mail=m202672221@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3Wr47CFWfCFy5Aw48CF1DGFg_yoW3uw18pF
-	n8JF9xCr48Xw48Ww4DJa18uw4fua1UWr4jkrWkC34FyrsagrZFqFn2kFy8ZFy5trZ7Kr4q
-	vr4jgr9Ivr1kZF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmEb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxV
-	W8Jr0_Cr1UMcIj6x8ErcxFaVAv8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1U
-	McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY02Avz4vE-syl42xK82IYc2
-	Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8uFyUJr1UMxC20s026xCaFVCjc4AY6r1j6r4U
-	MxCIbckI1I0E14v26r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI
-	0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE
-	14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20x
-	vaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8
-	JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUYcB_UUUUUU==
-X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2] libbpf: Fix double munmap() of vmlinux BTF on
+ a parse error
+To: Alan Maguire <almagui@kernel.org>, bpf@vger.kernel.org, ast@kernel.org,
+ andrii@kernel.org, daniel@iogearbox.net, kernel-team@meta.com,
+ eddyz87@gmail.com
+Cc: Mykyta Yatsenko <yatsenko@meta.com>
+References: <20261216-btf_mmap_munmap-v2-1-4a30efa4127e@meta.com>
+ <31a38d03-e071-4e5b-b06e-38dd8e1a6ec6@kernel.org>
+Content-Language: en-US
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+In-Reply-To: <31a38d03-e071-4e5b-b06e-38dd8e1a6ec6@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-BPF list heads and rbtree roots can be protected by a resilient spin
-lock. bpf_obj_free_fields() still requires a regular spin lock to
-destroy either root. If the object only has a resilient lock, cleanup
-warns and skips the root, leaking the references held by the container.
-Surviving refcounted nodes also retain their old owner.
 
-Since a3a81d247651 ("bpf: Cancel special fields on map value recycle"),
-map update and delete paths no longer drain roots while programs can
-still access the value. The remaining root cleanup runs at map
-teardown, in the memory allocator's element destructor, or after the
-last owning reference to a BPF object has been dropped. No BPF program
-can reach the root at that point.
 
-Drop the lock argument from the two root destructors and drain both
-containers without taking a lock. Clear each node's linkage before
-publishing a NULL owner, then drop the container's reference. Keep
-accepting graph roots protected by either kind of lock.
+On 12/17/26 7:11 PM, Alan Maguire wrote:
+> On 12/16/26 12:22 PM, Mykyta Yatsenko wrote:
+>> From: Mykyta Yatsenko <yatsenko@meta.com>
+>>
+>> If btf_new() fails to parse mmap()-ed vmlinux BTF, btf__free() unmaps
+>> the data, and then btf_parse_raw_mmap() unmaps the same range again.
+>> In a process with threads, another thread can map memory at this
+>> address between the two calls. The second munmap() then removes the
+>> new mapping, and the other thread gets SIGSEGV when it uses it.
+>>
+>> On failure, let only the caller unmap the data, as on a calloc()
+>> failure in btf_new().
+>>
+>> Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
+> 
+> Is there a reason we can't get rid of the munmap() in btf_parse_raw_mmap(),
+> and just have that function
+> 
+> 	return btf_new(data, st.st_size, base_btf, true);
+> 
+> (perhaps with a comment that the munmap happens on failure via btf__free())?
 
-Add Alexei Starovoitov's regression test to verify that a refcounted
-node can be inserted again after its resilient-lock-protected roots
-are destroyed. The cleanup changes also follow his review diff.
+There is one path where btf__free() does not run: the calloc() of
+struct btf at the start of btf_new(). If it fails, btf_new() returns
+-ENOMEM before it takes the mapping. Without the munmap() in
+btf_parse_raw_mmap(), that path leaks the mapping.
 
-Fixes: 0de2046137f9 ("bpf: Implement verifier support for rqspinlock")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/bpf/DN4SNHSNQ7E8.1Q1SW1CKDHLZS@gmail.com/
-Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
----
- include/linux/bpf.h                           |  6 +--
- kernel/bpf/helpers.c                          | 48 ++++---------------
- kernel/bpf/syscall.c                          |  8 +---
- .../selftests/bpf/progs/refcounted_kptr.c     | 44 +++++++++++++++++
- 4 files changed, 57 insertions(+), 49 deletions(-)
+Your way works if btf_new() also unmaps on that failure:
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 953037925..8b99a3c91 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -675,10 +675,8 @@ void copy_map_value_locked(struct bpf_map *map, void *dst, void *src,
- void bpf_timer_cancel_and_free(void *timer);
- void bpf_wq_cancel_and_free(void *timer);
- void bpf_task_work_cancel_and_free(void *timer);
--void bpf_list_head_free(const struct btf_field *field, void *list_head,
--			struct bpf_spin_lock *spin_lock);
--void bpf_rb_root_free(const struct btf_field *field, void *rb_root,
--		      struct bpf_spin_lock *spin_lock);
-+void bpf_list_head_free(const struct btf_field *field, void *list_head);
-+void bpf_rb_root_free(const struct btf_field *field, void *rb_root);
- u64 bpf_arena_get_kern_vm_start(struct bpf_arena *arena);
- u64 bpf_arena_get_user_vm_start(struct bpf_arena *arena);
- /*
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index b35b37ca0..d0ac8c76e 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -2348,42 +2348,22 @@ bpf_base_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
- }
- EXPORT_SYMBOL_GPL(bpf_base_func_proto);
- 
--void bpf_list_head_free(const struct btf_field *field, void *list_head,
--			struct bpf_spin_lock *spin_lock)
-+/*
-+ * These helpers run only when the object containing the root is freed.
-+ * No BPF program can reach the root at that point, so no lock is needed.
-+ */
-+void bpf_list_head_free(const struct btf_field *field, void *list_head)
- {
--	struct list_head *head = list_head, drain, *pos, *n;
--	unsigned long flags;
-+	struct list_head *head = list_head, *pos, *n;
- 
- 	BUILD_BUG_ON(sizeof(struct list_head) > sizeof(struct bpf_list_head));
- 	BUILD_BUG_ON(__alignof__(struct list_head) > __alignof__(struct bpf_list_head));
--	INIT_LIST_HEAD(&drain);
- 
--	/* Do the actual list draining outside the lock to not hold the lock for
--	 * too long, and also prevent deadlocks if tracing programs end up
--	 * executing on entry/exit of functions called inside the critical
--	 * section, and end up doing map ops that call bpf_list_head_free for
--	 * the same map value again.
--	 */
--	local_irq_save(flags);
--	__bpf_spin_lock(spin_lock);
--	if (!head->next || list_empty(head))
--		goto unlock;
-+	if (!head->next)
-+		return;
- 	list_for_each_safe(pos, n, head) {
- 		struct bpf_list_node_kern *node;
- 
--		node = container_of(pos, struct bpf_list_node_kern, list_head);
--		WRITE_ONCE(node->owner, BPF_PTR_POISON);
--		list_move_tail(pos, &drain);
--	}
--unlock:
--	INIT_LIST_HEAD(head);
--	__bpf_spin_unlock(spin_lock);
--	local_irq_restore(flags);
--
--	while (!list_empty(&drain)) {
--		struct bpf_list_node_kern *node;
--
--		pos = drain.next;
- 		node = container_of(pos, struct bpf_list_node_kern, list_head);
- 		list_del_init(pos);
- 		/* Ensure __bpf_list_add() sees the node as unlinked. */
-@@ -2409,28 +2389,18 @@ void bpf_list_head_free(const struct btf_field *field, void *list_head,
- 	    pos && ({ n = rb_next_postorder(pos); 1; }); \
- 	    pos = n)
- 
--void bpf_rb_root_free(const struct btf_field *field, void *rb_root,
--		      struct bpf_spin_lock *spin_lock)
-+void bpf_rb_root_free(const struct btf_field *field, void *rb_root)
- {
- 	struct rb_root_cached orig_root, *root = rb_root;
- 	struct bpf_rb_node_kern *node;
- 	struct rb_node *pos, *n;
--	unsigned long flags;
- 	void *obj;
- 
- 	BUILD_BUG_ON(sizeof(struct rb_root_cached) > sizeof(struct bpf_rb_root));
- 	BUILD_BUG_ON(__alignof__(struct rb_root_cached) > __alignof__(struct bpf_rb_root));
- 
--	local_irq_save(flags);
--	__bpf_spin_lock(spin_lock);
- 	orig_root = *root;
--	bpf_rbtree_postorder_for_each_entry_safe(pos, n, &orig_root.rb_root) {
--		node = rb_entry(pos, struct bpf_rb_node_kern, rb_node);
--		WRITE_ONCE(node->owner, BPF_PTR_POISON);
--	}
- 	*root = RB_ROOT_CACHED;
--	__bpf_spin_unlock(spin_lock);
--	local_irq_restore(flags);
- 
- 	bpf_rbtree_postorder_for_each_entry_safe(pos, n, &orig_root.rb_root) {
- 		obj = pos;
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 53b4d5c84..7fb0b552a 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -871,14 +871,10 @@ void bpf_obj_free_fields(const struct btf_record *rec, void *obj)
- 			unpin_uptr_kaddr(*(void **)field_ptr);
- 			break;
- 		case BPF_LIST_HEAD:
--			if (WARN_ON_ONCE(rec->spin_lock_off < 0))
--				continue;
--			bpf_list_head_free(field, field_ptr, obj + rec->spin_lock_off);
-+			bpf_list_head_free(field, field_ptr);
- 			break;
- 		case BPF_RB_ROOT:
--			if (WARN_ON_ONCE(rec->spin_lock_off < 0))
--				continue;
--			bpf_rb_root_free(field, field_ptr, obj + rec->spin_lock_off);
-+			bpf_rb_root_free(field, field_ptr);
- 			break;
- 		case BPF_LIST_NODE:
- 		case BPF_RB_NODE:
-diff --git a/tools/testing/selftests/bpf/progs/refcounted_kptr.c b/tools/testing/selftests/bpf/progs/refcounted_kptr.c
-index cae00f7b0..24551dd9f 100644
---- a/tools/testing/selftests/bpf/progs/refcounted_kptr.c
-+++ b/tools/testing/selftests/bpf/progs/refcounted_kptr.c
-@@ -757,6 +757,50 @@ int list_push_back_uninit_head(void *ctx)
- 	return ret;
- }
- 
-+struct res_roots {
-+	struct bpf_res_spin_lock lock;
-+	struct bpf_rb_root root __contains(node_data, r);
-+	struct bpf_list_head head __contains(node_data, l);
-+};
-+
-+SEC("tc")
-+__description("res_lock_roots_drop: drop of the roots unlinks the node")
-+__success __retval(0)
-+int res_lock_roots_drop(void *ctx)
-+{
-+	struct node_data *n, *m;
-+	struct res_roots *o;
-+	int err;
-+
-+	o = bpf_obj_new(typeof(*o));
-+	if (!o)
-+		return -1;
-+	n = bpf_obj_new(typeof(*n));
-+	if (!n) {
-+		bpf_obj_drop(o);
-+		return -2;
-+	}
-+
-+	err = bpf_res_spin_lock(&o->lock);
-+	if (!err) {
-+		m = bpf_refcount_acquire(n);
-+		err |= bpf_rbtree_add(&o->root, &m->r, less);
-+		m = bpf_refcount_acquire(n);
-+		err |= bpf_list_push_front(&o->head, &m->l);
-+		bpf_res_spin_unlock(&o->lock);
-+	}
-+	bpf_obj_drop(o);
-+
-+	/* Both fail when the node is still owned by the roots in 'o' */
-+	m = bpf_refcount_acquire(n);
-+	bpf_spin_lock(&lock);
-+	err |= bpf_rbtree_add(&root, &m->r, less);
-+	err |= bpf_list_push_front(&head, &n->l);
-+	bpf_spin_unlock(&lock);
-+
-+	return err;
-+}
-+
- SEC("?tc")
- __failure __msg("bpf_spin_lock at off=32 must be held for bpf_list_head")
- long list_del_without_lock_fail(void *ctx)
+	btf = calloc(1, sizeof(struct btf));
+	if (!btf) {
+		if (is_mmap)
+			munmap((void *)data, size);
+		return ERR_PTR(-ENOMEM);
+	}
 
-base-commit: b53684baf32aca21a7c67149cace1ce00fdf6933
+I kept the munmap() in btf_parse_raw_mmap(), so that one function
+maps and unmaps the data, and btf_new() owns the data only when it
+succeeds.
+
+>> ---
+>> Changes in v2:
+>> - Remove the Fixes tag (Sashiko review).
+>> - Link to v1: https://patch.msgid.link/20261215-btf_mmap_munmap-v1-1-a0cfc7d929a6@meta.com
+>> ---
+>>  tools/lib/bpf/btf.c | 5 +++++
+>>  1 file changed, 5 insertions(+)
+>>
+>> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+>> index 189d0496db3b1..bd0c69eb0a500 100644
+>> --- a/tools/lib/bpf/btf.c
+>> +++ b/tools/lib/bpf/btf.c
+>> @@ -1409,6 +1409,11 @@ static struct btf *btf_new(const void *data, __u32 size, struct btf *base_btf, b
+>>  
+>>  done:
+>>  	if (err) {
+>> +		/* the caller unmaps mmap()-ed data on error */
+>> +		if (is_mmap) {
+>> +			btf->raw_data = NULL;
+>> +			btf->raw_data_is_mmap = false;
+>> +		}
+>>  		btf__free(btf);
+>>  		return ERR_PTR(err);
+>>  	}
+>>
+>> ---
+>> base-commit: 28807e62a3406e8711b2ca7e5d89b2824bb463e5
+>> change-id: 20261215-btf_mmap_munmap-5cc25eb64092
+>>
+>> Best regards,
+>> --  
+>> Mykyta Yatsenko <yatsenko@meta.com>
+> 
 
