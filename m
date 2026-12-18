@@ -1,63 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605782;
-	b=a62xRe628LkpKbZGrJwPCCuYrMZDjOPxe+CGJvO9pcylMkcF1Wjt1tUh7b3gmvdSjD9d
-	 YppgQ/JfIufIbYeraMcGQknbX7LaI9sORO9nxyrvHk6o8TpsVAbZa7tQc3ysAUk6c4dgj
-	 Lj8FHOiRy+fkUq5XxYcK+UIEc4Z0bG8DOAihrsOmjF9Ol50kHLeGkXjjhmkv4NMdbIT00
-	 8OIByVBvgpiQwmftGTKj6d7CBaqbAmItxdOOQ79vBLWnddWUAE1i9RfstAPBlPhbl1b5Q
-	 PjU5hu3vDK9KCW8GLX9fWUFLC+XLSqIkpf1B5Vjk1eHdDnltMkuhelDRNZquGuFjFQA==
+	t=1797605942;
+	b=FL0VAGPcqzOdeHoVppU6ZtD0zNO4j9PPxYdnq1pQohNz1KIDQrUwadQMeGcl1IK8vl7w
+	 OEUYZuQztDZSJftlHbOkkPN2qqcOqaJhXU/7IH0dNosAq4TW6notZ2w+LpNYVQD8wolwh
+	 0H2eLEiWCl1wIauHstamhEMdK6ZR8tUPXh6+1s8JJ4iXTWla/wCZ3wJ4OKRtRs+y2fy7e
+	 1PxqNMrRnfl7bV/4TO3APfMpj1N6blCJIL63b23XFoZ8tLPXshoJRM0TgC/ze2IqVCq/Z
+	 KuRadlA6vicCqUI7RFmPrO+Xk5PDjXZcwO56rgoBmvdI/1oCuCmnEC3gR+7DTytrKAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605782;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nea7oAO9lIzsNRtaTQrsdrxnRpab0NLxaj1kjFOuBQk=;
-	b=Zg2JGFGWkH85NE1JSWkbG7ndTnOj/6eOX0fePh8mi9P4BQ2/4e1FldEGR1THl7zn9sFs
-	 rJFZOeE1CeBxX1tyE+ZaL0/E5SN0vt9+w0TQkbJwmXybiEHSUJOzTeP2Wh58sGmafC2gr
-	 2j3Wy55oUsPxOxi4+XUoJe+cMLzPQO+CXqFB7ZB7qtE2xXvcJk3cZZ6DhR+sD3dbxIqnw
-	 cOiUVch7LnvWYR45oh8JPzwIrIuxZ4AayH6MqcYQ0tsBCrPpA6YMOF4yKHjiaLfN4uiEX
-	 qWKVkknuZHcdbs8i4NgZK6u+sPrFIMdjxAQveU7moexbkZn3167qfEdKC7ODuEKlarw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605942;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:From:To:
+	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=0AfYa1rtAf9V7rRmpK1qbwIjRXlrsedaBlTnUk1kG4g=;
+	b=3nyi/G515vr3j5mUOQZHxkEFXEsiCfd92jLCTPaEbFI4l6C+azWJ+3lR1lorp7zZemL6
+	 sISf+QyjVxj03VLn2XIKGR7jknOlc5cJgpoua5m+jR3jAVOShSfLdI6i7QuDV4gmnO7tp
+	 Ej2Jntc1zTdslUpqgsxeEjF6ybuH927E9mn9/D6/jEfg5dYeQChdyrAQiJmMLsqmHnMwV
+	 ic5hvNIK0YeXi7jRJxUHEX67tZheMuybSoU00PWfetMNCcE6997NhBMs+3mX2Eg8MyTyS
+	 sqmME/tmqWSCZJr19EwtEGseCOC8mYRKUpE944tM4yagAHC6IXZ6BH4u2PWdNKNTJ8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f39hYog/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=21U3GSNt;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B46F0606A32E;
-	Fri, 18 Dec 2026 14:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F2A9606A32D
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 14:59:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F2A9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f39hYog/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 227911F000DD;
-	Fri, 18 Dec 2026 14:56:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605782;
-	bh=nea7oAO9lIzsNRtaTQrsdrxnRpab0NLxaj1kjFOuBQk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=f39hYog/MyHG6fyk43sHJDfvOlTMpURhzk3Yrj6IbDi8oMOqsSYWprXlAO8LIMWBM
-	 eEsog5VDRI+9x5vjxcYizSD4LCj0lFxv/H9DqVh1G/KE/ZHmDKH8hhKTTb0C/lU0/8
-	 JPRPQofKrqGzx/NU+352SsFASjrUHa8zBfR/plkNXb52D80OWArZbuP+ztBcacHUJq
-	 KHPQV1+Ux7d3/U8jPWHFbGRP//mOwYnUTTWka5U/u26cYxP9sltqVeLhN8nKP/5zLA
-	 nSswId5DVSYaPcRh32tcfhd2N8Vvt3G0NpsazX/6fkdZXxrPtZ2N0OOqt2LUfrRrK8
-	 PJjT664DnC82A==
-Date: Fri, 18 Dec 2026 06:56:21 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: netdev@vger.kernel.org, Kenneth Lee <kennethbwlee@snu.ac.kr>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Alexei
- Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Kuniyuki
- Iwashima <kuniyu@google.com>, Wang Zhan <wang.zhan@smartx.com>, Martin
- Karsten <mkarsten@uwaterloo.ca>, bpf@vger.kernel.org
-Subject: Re: [PATCH net v3] net: xdp: fix generic XDP on skbs without an
- Ethernet header
-Message-ID: <20261218065621.3563cd1d@kernel.org>
-In-Reply-To: <b8987c84-d702-497f-97f8-326fb75838cd@linux.dev>
-References: <20261124142545.221584-1-jiayuan.chen@linux.dev>
-	<20261217111856.2eb3638f@kernel.org>
-	<b8987c84-d702-497f-97f8-326fb75838cd@linux.dev>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=21U3GSNt
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id DBF9F4E41A24;
+	Fri, 18 Dec 2026 14:58:59 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AE73D6044E;
+	Fri, 18 Dec 2026 14:58:59 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1B19C103C1014;
+	Fri, 18 Dec 2026 15:58:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797605934; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=0AfYa1rtAf9V7rRmpK1qbwIjRXlrsedaBlTnUk1kG4g=;
+	b=21U3GSNt4nmYJWxwmo+avOR6K4to9LpbwqEtpPpp8fO0ygX6XiPWgy/T+AEGa9qv5lgRCJ
+	TY7CV7OHFXTOJAzPgR8JGxQxxE+7knAWEw6wYW7lV5XDqKmVKgRgkdmeakO6nCAmfNajGO
+	zNoHQVOSRBpCnUCaNjNUTQuNrjOEI3z4rFlT+9RYOlaNPed9tqDh154MAOhyo+p86T+uGa
+	TGR9MSdPaPi6Zlz38hofvX6Lw9ID/MyofzhwrN6OKJdM2J58B5ElwmyWaqHGYwgwDt+PN+
+	aRmh3zeo69kOr+5tfikDHLsup0YnmKND2jw0DURQCqT79hUhIZfxASaEOiKXmQ==
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,18 +58,111 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 15:58:48 +0100
+Message-Id: <DNNY4B0YR9VL.2BQ0O9AHFUYI3@bootlin.com>
+Cc: <ebpf@linuxfoundation.org>, <bastien.curutchet@bootlin.com>,
+ <thomas.petazzoni@bootlin.com>, <bpf@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <martin.lau@kernel.org>, <mason@kernel.org>
+From: =?utf-8?q?Alexis_Lothor=C3=A9?= <alexis.lothore@bootlin.com>
+To: <bot+bpf-ci@kernel.org>, <alexis.lothore@bootlin.com>, <ast@kernel.org>,
+ <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
+ <memxor@gmail.com>, <martin.lau@linux.dev>, <song@kernel.org>,
+ <yonghong.song@linux.dev>, <jolsa@kernel.org>, <emil@etsalapatis.com>,
+ <ihor.solodrai@linux.dev>, <rongtao@cestc.cn>, <danieltimlee@gmail.com>
+Subject: Re: [PATCH bpf-next 5/8] samples/bpf: drop the tracex4 sample
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261217-drop_kprobe_samples-v1-5-561ac9b1a3b9@bootlin.com>
+ <de1cf6e8f3346f13362d7d958d24a96f4868ebe5ec4dc4f843d2ff2c74fa7d37@mail.kernel.org>
+In-Reply-To: <de1cf6e8f3346f13362d7d958d24a96f4868ebe5ec4dc4f843d2ff2c74fa7d37@mail.kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, 18 Dec 2026 11:31:45 +0800 Jiayuan Chen wrote:
-> If we look at netif_receive_generic_xdp() as a whole, we'd probably
-> need something like this (not sure if I'm missing other cases):
-> 
-> 	  if (skb->data - skb_mac_header(skb) != ETH_HLEN) {
-> 			  if (skb->pkt_type == PACKET_LOOPBACK)
-> 					  return XDP_PASS;
-> 			  goto do_drop;
-> 	  }
+On Thu Dec 17, 2026 at 4:43 PM CET, bot+bpf-ci wrote:
+>> samples/bpf: drop the tracex4 sample
+>
+> TL;DR: Commit message only: dropping tracex4 removes the last in-tree use=
+r of
+> BPF_KRETPROBE_READ_RET_IP, so the claim that selftests cover it looks wro=
+ng;
+> the hashmap key description is also inaccurate.
+>
+>> samples/bpf: drop the tracex4 sample
+>>
+>> The tracex4 sample hooks bpf programs on allocation/free functions and
+>> collect statistics in a hashmap keyed by the calling function IP. The
+>> data is collected periodically by the userspace part.
+>> The bpf selftests already cover the bpf features used in this sample:
+>> - kprobe/kretprobe programs are used as a base for plenty of selftests,
+>>   either for kprobes testing or for other features
+>> - hashmap maps are used in plenty of selftests
+>> Drop the sample.
+>> Signed-off-by: Alexis Lothor=C3=A9 (eBPF Foundation) <alexis.lothore@boo=
+tlin.com>
+>
+> The commit message says the selftests already cover the bpf features used=
+ by
+> the sample, and lists only kprobe/kretprobe programs and hash maps.  The
+> removed bpf_prog2() in samples/bpf/tracex4.bpf.c also used the libbpf mac=
+ro
+> BPF_KRETPROBE_READ_RET_IP():
+>
+> -	/* get ip address of kmem_cache_alloc_node_noprof() caller */
+> -	BPF_KRETPROBE_READ_RET_IP(ip, ctx);
+>
+> Before this patch, this was the only in-tree user of BPF_KRETPROBE_READ_R=
+ET_IP
+> or BPF_KPROBE_READ_RET_IP.  After it, and at the end of this series, the =
+only
+> matches are the definitions in tools/lib/bpf/bpf_tracing.h.
+>
+> So nothing in-tree expands the per-architecture variants of these macros
+> (the ctx->link variant on powerpc, PT_REGS_RET(ctx) on arm64/sparc, and t=
+he
+> bpf_probe_read_kernel() with PT_REGS_FP(ctx) variant elsewhere).  Doesn't
+> that contradict the statement that the selftests already cover everything=
+ the
+> sample used?
+>
+> Should the commit message mention that BPF_KRETPROBE_READ_RET_IP loses it=
+s
+> last in-tree user, or should a small selftest cover it before the sample =
+is
+> dropped?
 
-This LGTM FWIW
+Indeed, there isn't any internal usage anymore. I guess I can add a
+small test exercizing the helper.
+
+> Also, the message says the statistics are collected "in a hashmap keyed b=
+y
+> the calling function IP".  In the code, my_map is keyed by the object
+> address (PT_REGS_RC(ctx) in the kretprobe, PT_REGS_PARM2(ctx) in the
+> kmem_cache_free kprobe), and the caller IP is stored in the value
+> (struct pair { u64 val; u64 ip; }).  Could the description be made more
+> precise?
+
+True, will be fixed.
+
+Alexis
+
+>
+>
+> ---
+> AI reviewed your patch. Please fix the bug or email reply why it's not a =
+bug.
+> See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/READM=
+E.md
+>
+> CI run summary: https://github.com/kernel-patches/bpf/actions/runs/500894=
+06649
+
+
+
+
+
+--=20
+Alexis Lothor=C3=A9, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
