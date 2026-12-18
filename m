@@ -1,63 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624828;
-	b=1sPonMU5Ao1XWoujDKyoky094+eWpFoY8KyE0B6HvqmhbiGbHfZC6/yz7jnUYdUrX35/
-	 hwgDUhluKEA3ZxvZMhqHfwxHU+jhIeI91Iy5/Jb2qadxm6oUDd9NMYY1CHu6a4oaf6DJz
-	 /DSI3ZEacnYAAI6/vhZX8BvIJVPPiZl0JphQLfLHbvsUJG+ibD58rrZc+QxgpEmDttx6U
-	 mdKn1lo82EJ5hfnjxOwWsd8DV8d/D7luk8i1uWpPUL5pcQiboA/4Zxp9z4jTHrEvLNZUA
-	 iJd0RiFn9t9m8NLr2ZFv8E3pVoicUfVXyDYNw2UZURrxcDAvKAwYzGE6Hl9WhZWoZng==
+	t=1797625801;
+	b=46JI8yaog9ZYfxogo/zre4qyt2faM3fP6LXVugt22TiSKrVd7Yps1fTENMRu9IyIKALY
+	 zL1DV8jrEqmLtZA+f6VhMefbWBOWNyvaBcYur8zDPJyqgl0TrVP0MVCbxBvUY2vVyPWfb
+	 vyk/IiQNyCwxLXM69W1W7/PaXXwl/FqwdgszKZ5lxn8DFG0EmuJS36DnHHG3VhA4E9Fze
+	 LmRM1ctIH5zGImDHkqijnRX+GHt/l/B+A+iyWpG/dDxRZiTqx9+lWbRMeffYhXHaHGc9B
+	 kX+Pb5vGTNXMXe67U95Oo2p1ufAVUkKmdm0F43MC7KO0vnz+HEDzbXCb1uaAFZN91nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624828;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7mKz8ESQm6Z9V9blJB+gLFT/SfJGj3ff5zSAUsoPwgc=;
-	b=Q5fKTNlqEPNAUVNePm3EI/XeAvnozfYnhCkviBpMg4ZmXuGC3JN5x6M4GeQRhwzl80I+
-	 c5MIXmFfAzZjUWrLI3sZsmyZVh3mF0Amdttv6rxRiIlH5s63GT00VgejQUx+7+TJsGXNe
-	 Ejy8H50zQH39MbiOKnb1hNjvqH6BYzCgZvkQdh6URYjHoavNPqh3PCoO+I1TWNbLo8wSc
-	 dIlhcmRYzIKrxggbGxJF4POclyW7f+5qNVOLHKo9oQP+JdWvWnBJa4rczHEkfqWHNL72J
-	 u21UjFoYaijyPcBe6AN4dZmuM8RqVs6BEptv7pO97A/J0qAUXVDlCiZyLcRfZPHOQAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625801;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=z0bZtZuCn3qH0E69L7f4tXb5F4LWRCafaoMHpwaXEN4=;
+	b=fJwQmPJSDKPsWtoSuTxm1ot0aDu6vwZOAXCoFa1QDGez062q9GE0ZyvjrP/bkDYIjia1
+	 nuUKKcJJRbSl0JfuymLxNmeprBye3wwFLN8dj3R3kiNII8eJOINfas0sdi1U8Z1B2tFgz
+	 z4bbdmnJAQg/aQqrXDgfOKMXX3dPdT8Og1OoyE8GoCM9kKI5iag01/G7zwcMboI9pqdQY
+	 aaJvQlW2b8onCWCzsT/Jnfg/chZVrLqnNT8/9yypF0Ujo4wVBnTuPlZsqcsdhxHLFWxyY
+	 NUu6NaYJ8ZN6lKzOeLwk8VKQlL0pAzFRRVBcuFkjHw3LlNNTJvV9LkFwEyEKzc3u3qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJkw8c4R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=t0.technology;
+	spf=pass smtp.mailfrom=t0.technology;
+	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=Wq4legHV;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BF0606A32D;
-	Fri, 18 Dec 2026 20:13:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20508606A336
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 20:30:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20508606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJkw8c4R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4091F000DA;
-	Fri, 18 Dec 2026 20:13:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624828;
-	bh=7mKz8ESQm6Z9V9blJB+gLFT/SfJGj3ff5zSAUsoPwgc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mJkw8c4RBDvYF1dVQfgDtvWy8BzxJCDz1ytvtIgmUV2lXApJjLxbshJjoWH0hBcle
-	 +O6cEef5DohSQAk71k5/qh3QdxBQzaJnHhKwDhIawrrmCiXE4rNNffswFb4jSFK6Md
-	 ncjWAQg5iHo30MlOnie/wcL2HbVsd9VD7W8hva7+sbLvXytplT6NPAqJh8GTvnY/v8
-	 CYkcJmIReVrv4Yv0JfOgIr9W9a+qw+7d/r1IzIATQzrAceBkaxu0sZOSaAIdNK3Ps4
-	 7IRjEMkYPBD8NHjF574BuenbgZbPLOULVtGDC/B+m+0ujSxd3oGppUuCjeIOab4rD6
-	 323V5QMgMKq4A==
-Message-ID: <sashiko-outbox-278623@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 72/83] Documentation: document how pipes are locked
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
- Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
- Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
- Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-72-363587629cf2@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-72-363587629cf2@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=Wq4legHV
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f49f3fe7fbso13516015ad.2
+        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 12:30:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=t0.technology; s=google; t=1797625800; x=1798230600; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z0bZtZuCn3qH0E69L7f4tXb5F4LWRCafaoMHpwaXEN4=;
+        b=Wq4legHVDvMjkavgq5SmL5FANI3YcyKdOxMyqT62CdzVSWc+d1aeSSCrgy2h58f4Eh
+         iWpJuy0Xldb7tGWEWQw7T2VWqdqCCB5EqnjvvJQIYpqy4b2LxcMvlwu7OdXT+Lb7TTcB
+         tJwlR0le7uvU3pr2yWEQd2ry3ndcIprbqJv9YqyB41jqz7Hd38jD2m2/n6TKR2opcE8w
+         guTSjymYWTAzptPs9ooClFauayVjsWiOVV3vesvjCqbKRrRWeM9roIJE49aIUCpVanwh
+         zjheaK9gjUiX93HMiw+T8o6Wwkaot4fe4d5zCk7mDp0310VK+tjQ3BGYd3kbwtUlhOJz
+         Ml1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797625800; x=1798230600;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z0bZtZuCn3qH0E69L7f4tXb5F4LWRCafaoMHpwaXEN4=;
+        b=MEEad1A3YbH5Rs8ah7rn4/1WQmbbXAV/zKOqx5i4wQDWNNOz4Sn0cng6KJyCYYePBZ
+         aRF8r3FNXDxb8YhaEaMh0+SfpEzT7SHFPBUtxOAoPnzWp2suUJFEF0CDZWVSbSTyOuiD
+         iPFdC2vIrmzsyUhQA66n77Pzwkxxf3CcsVfEi9wKHS1jlv/VZH0uxzu32rQ4mAJlO8lp
+         6IZD4J/osxIu3KDInlrTPZ2+Enpwo1EAIW0M0AIypegVlpRC4pZF3gvUeXgm70vIkYOZ
+         C9sa5fxYdKUNFGNO9pIfxMGCvrNYTNJ4zT1DJweH+BOmeZ7EtRb8q5nNizJhKOFK4Omf
+         EEaw==
+X-Gm-Message-State: AB4q+uF3YfgpA9rQ+2I4hr4BolmEnHIdxJRGR3M6LUyLa3hJ28R3wArU
+	2cyvqRZLg97pnOdLM2grpP+RWttfOQhbLTHNokPJXs0almzYCDH39eYkcTPsXexMlv0=
+X-Gm-Gg: AZFdTZfltmxpDugCIrCbEIP0e8MWkuTNey6krCggohfUSB5BSJSrPD+4m6glwzJ2iNP
+	wk+tbLY8zUFWuP2K28r4Rqu0xgWarqn5X9dvUOIw2zOU7LjO83q99Kj5wZHFt34wYEz9KGkcZ++
+	9rgXqRGT2w0Ce7/V7kFoJZ+cmjMICOPEn64EC4rR/kxr7MUUwTlYFIOtRgvUNsoI9r87LLUx/Cf
+	btxkgbIGsgDneq3DWtMuzD4JzI4T++wY86DaiEG7kckRhnShGNULzaoQznNoVMQfGo9nozeTL14
+	ab2m2sujxaGhXXggTgq+WYeOaxMuBwo2MuaRChWAQLkPdXWpvlAR3PfFxinA00eKFFZdwaEjfjo
+	BBXZN2XIHNsAr5wxLBy6CsyArcpsPjOVDbYHnfq1FaRVyJ59sOSugZYI695EL1go45aWIvZGIin
+	x8E1UvcgaH/e36WGVid26HATh/i3cKxpnimpSHmGX71OPNjE8pKjpHrDUNHOzWRxIa8EuIkyo3I
+	aLHb/TTvLGvlGS4ObAT323isRd7jEbtelmDknw40Rc+W9IZMxceeG0z00V7H2jBP7aKp4CsCNbb
+	Tm3okz0GqUytzdyYgx7nEP367wlDPSOD6jYGlUYNo8E9x9rUP2J4MQBELnZKPc4DvwtlMw/9gJu
+	6O2Ibw8Ve46AmFw==
+X-Received: by 2002:a17:903:41c8:b0:2e4:adb3:c776 with SMTP id d9443c01a7336-2f548a2ed5fmr66789155ad.24.1797625800334;
+        Fri, 18 Dec 2026 12:30:00 -0800 (PST)
+Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f56332eeedsm28897025ad.22.2026.12.18.12.29.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 12:29:59 -0800 (PST)
+From: Graeme Smecher <gsmecher@t0.technology>
+To: netdev@vger.kernel.org
+Cc: bpf@vger.kernel.org,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	intel-wired-lan@lists.osuosl.org,
+	Joshua Washington <joshwash@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>,
+	Gerhard Engleder <gerhard@engleder-embedded.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Dima Ruinskiy <dima.ruinskiy@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Jeroen de Borst <jeroendb@google.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Praveen Kaligineedi <pkaligineedi@google.com>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	MD Danish Anwar <danishanwar@ti.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Meghana Malladi <m-malladi@ti.com>,
+	David Carlier <devnexen@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ankit Garg <nktgrg@google.com>,
+	Jordan Rhee <jordanrhee@google.com>,
+	Philippe Schenker <philippe.schenker@impulsing.ch>
+Subject: [PATCH net v3 0/9] xsk: fix leaks and Tx cleanup with zero-copy XDP_TX
+Date: Fri, 18 Dec 2026 13:29:54 -0700
+Message-ID: <20261218202953.3275-11-gsmecher@t0.technology>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,116 +138,73 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:13:47 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] pipe: unbounded buffer count under pipe->lock in read and
-  vmsplice
-- [Medium] splice: splice_pipe_to_pipe() and link_pipe() lack
-  buffer-count bound
-- [Low] docs: splice.rst wrongly says pipe_clear_nospace() checks
-  space_waiters
-- [Low] docs: splice.rst misstates PIPE_HOLD_BUFS cap for tee() and pipe
-  splice()
---
+On XDP_TX, xdp_convert_buff_to_frame() copies AF_XDP zero-copy buffs into
+new pages. Several drivers leak the copy if it can't be queued (patches 2
+and 4-8). Patch 1 fixes a related double free in i40e. Patches 3 and 9
+fix the cleanup of XDP frames on Tx rings with an AF_XDP socket.
 
-commit b8fa33901ba47d09cc6a8f2f80a32c34aef75560
-Author: Christian Brauner <brauner@kernel.org>
+The ixgbe leak was reproduced on an X520 with unmodified 7.3.4, and is
+gone with its patch applied. Patch 9 was tested on an X520. The other
+patches are compile-tested only.
 
-Documentation: document how pipes are locked
+ice needs a similar cleanup fix, but also a lock: ndo_xdp_xmit and the NAPI
+can use the same ring on different CPUs. ixgbe has that race too, so I will
+send those fixes as a separate series. i40e looks to have it as well, but I
+don't have the hardware to test a fix.
 
-This commit adds a section to Documentation/filesystems/splice.rst
-documenting pipe spinlock locking, reservations, claims, handoff, page
-faults, lock-hold bounds, and signal handling, and adds a reference to it
-in fs/pipe.c.
+The icssg leak (patch 8) is separate from the DMA address bug fixed by David
+Carlier's patch. They can be applied in any order:
+https://lore.kernel.org/all/20260625063121.24746-1-devnexen@gmail.com/
 
-> diff --git a/Documentation/filesystems/splice.rst b/Documentation/filesys=
-tems/splice.rst
-> index edd8748084726..b25172dc56ba7 100644
-> --- a/Documentation/filesystems/splice.rst
-> +++ b/Documentation/filesystems/splice.rst
-> @@ -20,3 +20,251 @@ exported for use by modules.
+AI assisted (Opus 5.5).
 
-[ ... ]
+v3:
+ - Patch 3: fix the kernel-doc of the return value (netdev CI).
+ - Patch 9: publish next_to_use with release semantics, so the cleanup
+   sees next_to_watch of frames sent from another CPU, and clear
+   next_to_watch when a frame is done (Sashiko).
+ - Cc Lorenzo, Ankit, Jordan and Philippe, whom I missed in v2.
+ - Add Aleksandr's Reviewed-by to patches 1, 2 and 7.
 
-> +Tasks that sleep for space are counted in pipe->space_waiters. A task th=
-at finds
-> +no space and doesn't sleep (-EAGAIN, a short count because the space ran=
- out,
-> +poll()) calls pipe_set_nospace(). pipe_clear_nospace() looks at both wit=
-h the
-> +pipe locked and clears the marks.
+v2:
+ - Target net, and Cc the maintainers, whom I missed in v1.
+ - Drop the redirect leak fix, as Maciej already posted one (Alexei).
+ - Drop the igc leak fix, as Paul Moses already posted one.
+ - Split the frag copy out, to be sent after these land (Alexei).
+ - Patch 1: new, split out of the i40e leak fix (Sashiko).
+ - Patch 8: new, the same leak in icssg.
+ - Patch 9: new, the same kind of cleanup bug in ixgbe (also reported by
+   Alexei). His ice Rx buffer length bug will be fixed separately.
+ - Patch 6 (gve): check the type of the frame, not rx->xsk_pool (Sashiko).
 
-[Severity: Low]
-Does pipe_clear_nospace() actually inspect pipe->space_waiters?
+v2: https://lore.kernel.org/all/20261217184316.28888-11-gsmecher@t0.technology/
+v1: https://lore.kernel.org/all/20261216185622.5655-1-gsmecher@t0.technology/
 
-In fs/pipe.c, pipe_clear_nospace() only tests and clears PIPE_NOSPACE and
-PIPE_ASYNC_NOSPACE in pipe->flags.  The callers pipe_end_reserve() and
-pipe_read_made_space() check pipe->space_waiters separately.
+Graeme Smecher (9):
+  i40e: fix double free when mapping an XDP frame fails
+  i40e: free the frame copy when XSK zero-copy XDP_TX fails
+  i40e: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
+  ixgbe: free the frame copy when XSK zero-copy XDP_TX fails
+  igb: free the frame copy when XSK zero-copy XDP_TX fails
+  gve: free the frame copy when XSK zero-copy XDP_TX fails
+  tsnep: free the frame copy when XSK zero-copy XDP_TX fails
+  net: ti: icssg: free the frame copy when XSK zero-copy XDP_TX fails
+  ixgbe: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
 
-[ ... ]
+ drivers/net/ethernet/engleder/tsnep_main.c    |  4 +
+ drivers/net/ethernet/google/gve/gve_rx_dqo.c  |  4 +
+ drivers/net/ethernet/intel/i40e/i40e_txrx.c   | 12 ++-
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c    | 71 ++++++++------
+ drivers/net/ethernet/intel/igb/igb_main.c     | 12 ++-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_main.c |  3 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c  | 93 +++++++++++--------
+ drivers/net/ethernet/ti/icssg/icssg_common.c  |  3 +
+ 8 files changed, 129 insertions(+), 73 deletions(-)
 
-> +What one lock hold does
-> +-----------------------
-> +
-> +The pipe lock is held with preemption disabled. So what is done under on=
-e lock
-> +hold is bounded, however big the pipe is:
-> +
-> +- It copies up to PIPE_HOLD_BYTES. That is 64 KiB on every page size, wh=
-ich is
-> +  what a pipe of the default size holds with 4 KiB pages. A read() or a
-> +  vmsplice() to user memory that has copied that much claims what is beh=
-ind it
-> +  and copies it without the pipe lock, like after a page fault. A write(=
-) that
-> +  has space for more reserves it and copies without the pipe lock, like =
-after a
-> +  page fault.
 
-[Severity: Medium]
-Can anon_pipe_read() and vmsplice_feed_user() release an unbounded number of
-buffers under pipe->lock when only bytes copied are capped at PIPE_HOLD_BYT=
-ES?
+base-commit: 484e57d2728ce26614e362891e2567e84245eab3
+-- 
+2.47.3
 
-In fs/pipe.c, anon_pipe_read() guards its locked fast path with
-rd.ret < PIPE_HOLD_BYTES, and vmsplice_feed_user() in fs/splice.c checks
-sd->num_spliced < PIPE_HOLD_BYTES, with no cap on the number of buffers
-passed to pipe_buf_release().  On a pipe populated with 1-byte unmerged
-buffers (for example via vmsplice()), a single read or vmsplice into
-faulted-in memory can iterate over and release up to 256 buffers under the
-default pipe_max_size, or up to 65,536 buffers on a resized pipe, causing
-long preemption-disabled spinlock holds.
-
-[ ... ]
-
-> +- tee() and splice() between two pipes return after PIPE_HOLD_BUFS pages=
- and a
-> +  splice() to a file writes that many buffers at once.
-
-[Severity: Low]
-Is this accurate about tee() and pipe-to-pipe splice() returning after
-PIPE_HOLD_BUFS pages?
-
-Both splice_pipe_to_pipe() and link_pipe() in fs/splice.c clamp len in bytes
-to PIPE_HOLD_BUFS * PAGE_SIZE rather than capping the number of pipe buffers
-or pages processed, so a pipe holding partial buffers can iterate over more
-than PIPE_HOLD_BUFS entries in one call.
-
-[Severity: Medium]
-Because splice_pipe_to_pipe() and link_pipe() only clamp len to
-PIPE_HOLD_BUFS * PAGE_SIZE, can they hold both pipe spinlocks across far mo=
-re
-than PIPE_HOLD_BUFS buffers?
-
-With two pipes resized above PIPE_HOLD_BUFS slots (up to 65,536 slots via
-CAP_SYS_RESOURCE or a raised fs.pipe-max-size) and filled with 1-byte
-unmerged buffers, a single splice() or tee() processes up to 65,536 buffers
-(and 65,536 pipe_buf_get() calls in link_pipe()) while holding ipipe->lock
-and opipe->lock with preemption disabled.  Adding a PIPE_HOLD_BUFS
-buffer-count cap to both loops would bound the double-spinlock hold time.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D72
