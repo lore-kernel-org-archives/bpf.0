@@ -1,90 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628343;
-	b=4QHexRuY6/S+a1/r0kIaLAibqQ06vS53ZVZt80MGg1omZ7ExAO4DxddH01baXBQ83Hfn
-	 x4P6vwLKtg3osPtGUH6RHnGASepZs1CNEbUhzAv4Zgyxi7BQlzj6GOfzCq5g+voWksM4V
-	 +n9jELmxKBHVI/BDNph6JupOVlwxgrUxjMb3pMbCQbshV6hvodr6M+sMTCOpFO0+FVkVE
-	 jl+qUzMhskcsW+GTOMmRyVXxUQ7XVOtFIho0qe6j5gVi4nUs7bTXmlsa3JXIu3E2HEJc8
-	 E2ZI8waoLqVu/Mp0ZU4jC3Ex45TeEcAmReVymKzF17cPd9XZ5sZ5qGaAg/NJ24BOjyA==
+	t=1797628730;
+	b=2vvtcVVCOORQItU404HM9ct/Ttd2vfrZyQWCHZSowmzSOH8/23W51P1t7H2FWqavrGqn
+	 OrRmr04M0BC30Kpz/PrhSA0LfcdK6d2dO5RAMKEWhP21q3cCzLW6DGTSe1VMY9YF3gscc
+	 vxByLMd2CsZRRyhPbwSW58ctIGXF2aGfUVru3F8AOS+puT9X63eY2pxoEbrdge8du2C0a
+	 Wqpwza3aMZFQocUu/NRnmW5gG9WBCtSIjoOohMKL1tkGD7J4IuA36H7ddXvk+IHiS/2wz
+	 itoUUUY/1yyuNZd63BBT9TxwScQVESk6xgqEsmS5fjj7ceZFPgmEZ2Z6OVeg21ckjag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628343;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
-	b=H5eNyEdaFvYTAKrGjLPyfWuqXY/P+XUoMAZeKfVPl7TE1KX4PLJgFSJlxT0EGvBpGVur
-	 ALXHoaEg1U9VovIAl1QiN4gK9m1JCHgWdlP2vdSuOeLD+VgLfKPaNwrhGi13vmPQspI6X
-	 FkoCmihTpzQWgGOcK2fqHkdwW6PyCY929a3Fj1dLQMXNs9KUAhyXDS3bc86soo0dy6Ff0
-	 ckACyh+popIX9xHbjSXgrL4GeEpHnLL1z5Ew2i643ycx9aKKbYANDhMLK9fW6OvOcXOTv
-	 aWh+txYx7mJ86AWrpFTutkmKqenpxQ/D4jFpys21RMQt7pYutPY6FJY0Mp7hrtBGybg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628730;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OmSJCAet/eXynh0h+/LQqiBaiJAMTHZhv+XgnRhItbQ=;
+	b=jlqx31QXV9isN8XLagv6VRf06Vw9MgRkYSd/UmDpm9yzzw07XI1RjHJcEWwKcb+OyWzR
+	 TnGFVdQLtUtwayxJREiJq/DKGhLyg7pUh99I0201NxspQdbcNd2csgvSBLDh3vCHVkA1o
+	 UqjHuB7lHRjgGyrXSE9SPp9npEk1qRJxbxSK5lCHq4FF7ch0YM5kgAy1/KNW9+3Vvm9AH
+	 kuR09c/bBKazK9aPM8Q+bf6pKFedqIo5PFcX1Gu26G/2PvmMeX86CQOKXjVAGc82+tq3r
+	 oHCePyk4e+yHbyEj/e40EWokzKerDk/jlPEcU/eXia0/rdV+kxVRQNRPeAjFPlhbcJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=LtTmG+gN;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I0utQk6G;
+	arc=none smtp.remote-ip=91.218.175.16
+Received: from mta0.migadu.com (out-16.mta0.migadu.com [91.218.175.16])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F345606A339
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 21:12:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F345606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C02606A32F
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 21:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C02606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=LtTmG+gN
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so3068031a12.2
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:12:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797628341; x=1798233141; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
-        b=LtTmG+gN4qspf3kQmYaMDRL2boWD0DxBF6sIkCx8vukyrDBzk2aRYUePfhddnEJGO3
-         w8FYONU1M8MmmDy+k2Ewqh9KtfesKc0D9xUrD0tt4hedr7eZzU0wtd+CBQFrCBW3tGP9
-         ng127MP0TUl0fWaH8Hlf4FljX/odGt2gusO6I=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797628341; x=1798233141;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
-        b=XEXQN5gpjWqVBCMGqOBuoF/kPClkcrwAg09uGOt99Jmn5vtNwwcUrFfxMiGD75k2ln
-         cFuRIuAQUUXpsvA8x6Ny8wOY6BHyU5IUyh+b5aHnw9QxlQt8GL8BlxyElN8O22MrXi5l
-         fOrO2xfOW2pV1e2MO03LH0loX4CcvLFl+4ERA7Wk/k0Jaah53EEYGnihCWom7huUy7kN
-         XEHysAs9TrMP7I9wZyWNfOYMn2gTCFC+qj5dJNUXTiUQgJ/5089oE4wl+nLhfgGXa3Wq
-         yof5/cxN3F7yp3bvC3UfOXxEdbRdX0avRHs88+SHBU83GtXZO8IJaJUcvJtiozv5PCx1
-         CU/Q==
-X-Forwarded-Encrypted: i=1; AL+hErHMN4nAzUr/nvIb3tBz8P3A+K9MELX7Hy9M4jHmTH4wUQ+eYERPuGIVyIyUSUUfz5hrIyU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6J1+SlslvsImSrGo2AxpyO7wWXbpF2mJv8E/sjq2qBkNp7bX6
-	CR7nycZ3afIXYyivhWt0ZJKzFng09hMX1jUEL2RoZLfkG00f0kAD4uE0P3mICo/berSRP3UGuIm
-	eU2CTjK4=
-X-Gm-Gg: AZFdTZe0HBBaWo8lwgfd8xlFKI6wXETarGY8kIaxseUOJH5QtIWHHcfABWLBOO6VjV7
-	wkc+1UY4IIifSqY4iFunExj+jceg0nkVXyrmag60elSUB2onDFhUa20TbaE2z8RxV4X7GGuOdSw
-	j422BpzuummntPmU8eFFxxe4sAHfGQITEOsrFQ7PR6/af+vjA0La35e3Zddy1HZeaJO8ihLSqfj
-	6Skd29c2yxNTvga2WpIhil8Fu4AmxOHo2ztYNlke9yeVI8Gi8ayPXgtlbWaZtCDD5n0uLCW25oY
-	RZ6oSCC70c9vERizwobGHBej4N365jO6q0FbPkjc9JEENhkSLQklDwRv094Q5YPuDGrtgNU2Qox
-	4sFjIbhC9bFvP0eaykwHsDHnVWQ8ta9It/svBgdXqNvE7/9WczNM+zC6WeHyLNEzb4HTja20b5w
-	Rovc5tgImj+m+uEVs6V2sZNomcvqZqJqPtqXBtI85nz1s+bma5gSB9LFhgYF1cevc4W6R9tEFul
-	afnbl7gIr8fS8Wker3+sBrDEi3tIepmgKB+g5P370p+9eFp1ISN0oOnSSGN/xJRevn2w2OJy6l9
-	9huyG9B0RghoaWetIz6OBrW6mdVHw4ld6Cyuim1dZvleKO15+WwWm0bIjJowxAvIvmQw78TNoKu
-	InN8JaO9ibSiKtW42gL/7zy1W
-X-Received: by 2002:a17:906:d555:b0:c51:24a7:deb7 with SMTP id a640c23a62f3a-c56a3273134mr502839766b.3.1797628340709;
-        Fri, 18 Dec 2026 13:12:20 -0800 (PST)
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com. [209.85.208.41])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecf3ccsm294397966b.56.2026.12.18.13.12.20
-        for <bpf@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 13:12:20 -0800 (PST)
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso3055717a12.1
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:12:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEoNej4rb51dwPalqjMSMJlXsri0QG7wlgw2Vmsd7AeCsOTGWaWJKj8EM15WL+3KTY4Eyo=@vger.kernel.org
-X-Received: by 2002:a17:906:99d2:b0:c52:701c:eab3 with SMTP id
- a640c23a62f3a-c56a3781140mr474633766b.43.1797628340420; Fri, 18 Dec 2026
- 13:12:20 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I0utQk6G
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=RuXOhy74iXzrYueZLLa/rpOAFweHOmWLsw+BG3NUPVA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797628727; v=1; x=1798233527;
+ b=I0utQk6G3LES/eY0OXGf666EIAKY7/NbLztN4Wk+1rTsgUYkMts7WWYLf2JfxQU3SuQDCIlJ
+ Lm0+W/fnu5YFsoLmsr88GgCcND37IuFflPe2nbqvS2CKTO1EBYw82Yu0PfaBCtaDRdVakEqdsmH
+ qMcMHDOpqaukTOsPteixmh84=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7cad82c95d817f8e;
+	Fri, 18 Dec 2026 21:18:46 +0000
+X-Mizu-Trace-ID: 7cad82c95d817f8e
+X-Migadu-Flow: FLOW_OUT
+From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+To: peterz@infradead.org,
+	mingo@redhat.com,
+	oleg@redhat.com,
+	mhiramat@kernel.org,
+	tglx@kernel.org,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org
+Cc: hpa@zytor.com,
+	jolsa@kernel.org,
+	ast@kernel.org,
+	alexei.starovoitov@gmail.com,
+	andrii@kernel.org,
+	gourry@gourry.net,
+	ljs@kernel.org,
+	martin.kelly@crowdstrike.com,
+	andrey.grodzovsky@crowdstrike.com,
+	linux-open-source@crowdstrike.com,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: [PATCH 0/2] uprobes/x86: Fix failed unoptimization of nop10 probes
+Date: Fri, 18 Dec 2026 13:18:29 -0800
+Message-ID: <20261218211831.137350-1-jp.kobryn@linux.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -94,44 +81,32 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Fri, 18 Dec 2026 13:12:04 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wjMxktsdQ=_9e2pT4V814rPpK4eM6Y4s-SznC5qgBFCyQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o95HNiAYG1zexdfcRGdsuHP8w27qUlDj0SQ9b4LELZMjN_mhH_6d3haMs
-Message-ID: <CAHk-=wjMxktsdQ=_9e2pT4V814rPpK4eM6Y4s-SznC5qgBFCyQ@mail.gmail.com>
-Subject: Re: [PATCH RFC 38/83] splice: don't hold the pipe lock across ->write_iter()
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, Jeff Layton <jlayton@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
-	David Hildenbrand <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
-	netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-unionfs@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, Jens Axboe <axboe@kernel.dk>, 
-	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 at 11:22, Christian Brauner <brauner@kernel.org> wrote:
->
-> +static inline unsigned int pipe_end(const struct pipe_inode_info *pipe,
-> +                                   unsigned int end)
-> +{
-> +       /*
-> +        * READ_ONCE() as a watch queue adds to its pipe without the pipe lock.
-> +        */
-> +       unsigned int head = READ_ONCE(pipe->head), tail = pipe->tail;
+These two x86 fixes were patches 1 and 2 of "uprobes: Don't stall fork()
+when mmap_lock is busy" [0]. They don't depend on the rest of that series,
+so they are sent separately. The remainder of that series will follow
+independently as v3.
 
-This reads really oddly to me.
+Patch 1 fixes an optimized probe that is left in a state nothing
+recognizes when unoptimization fails half-way. Patch 2 removes two WARNs
+that userspace can trigger.
 
-If you need to read the pipe head once, then read the pipe tail too,
-and use the
+Changes since v2 of that series:
+- Dropped the references to the fork() patch from both changelogs.
+- Rebased onto tip/master, no code changes.
 
-        union pipe_index idx = { .head_tail = READ_ONCE(pipe->head_tail) };
+[0] https://lore.kernel.org/all/20261216034126.786115-1-jp.kobryn@linux.dev/
 
-pattern and get that head and tail atomically like they are designed to be.
+Alexei Starovoitov (2):
+  uprobes/x86: Finish an unoptimization which failed half-way
+  uprobes/x86: Don't WARN if an optimized probe can't be written
 
-                Linus
+ arch/x86/kernel/uprobes.c | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+
+base-commit: bd13f4a8791713094633b4ac151c496113115ab6
+-- 
+2.56.1
+
