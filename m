@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581961;
-	b=VaZfHulaCwibGI3YP0I14PrZWk9uDYYevMPwZKTRdOdQRZ04Us6veSMygtR7+8q5zJjB
-	 tkYk9iERkdUhIfK+7TxCJQDU47rQJf05vD3psQxKLE4LjKSDz3HWLiA0oHmf0FYC9yx8f
-	 nn0C4NTrtC4HX80gTn6hraHE9JTpqjnwjhIXoYth5CmcdhXjWITdPFMSgL3VN7nXbvSLM
-	 DXMo7Mjf5rZPM+aWUTX5l+qqnNn/vSPxX9dB8/R5HlOmEpj3VDMoypYz7l3THas7/7eW9
-	 NV77ByNqeiSC7JxVBJaBRWpqDQw07Rw9pcxEyza/5wJL+icqZ3UZE0kL3CHxfvIWoLg==
+	t=1797581966;
+	b=TOx86uV/1rru8o/2Oe5NQX+BoTqB2nDIvoDAGSLE3sdTxdTTKBsy4eTC8f+dsO206VXq
+	 0CT9WfPEhaacZjmpf70TZ7iY0zMbqe0WGf/Nktm5MyWPd3ty3l0My8bexs1iAu3Om8QfP
+	 QljeL0GVqCvBj+3uJpcMf/k+QAb2k6e9Ls55BEy9yb/qTVf08Bf4/ABDCvMjXwTShsQq9
+	 QDr7ENMDX4NJsahNnHyW0jFKGzOPyud6LfpHWHPcMrSxMl5bTimPBk+YSgLaaa+NTEqt+
+	 ZM3j8Z9nzAndNZo6Tqx1Gt9TkrtbWw8lpD1toz9tFEwY7UTWeW3KWUY6JH/lM9ZyVUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581966;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qNGGcEQkHFWlmZDKVCcSc1VcLY5BRXbvO1PljVDsUqU=;
-	b=GbljEn7V+iPD8SOdu14B8h2G6g1gPNNda3hmHxB7qPkYbCsH/3u5aSdEiASAfQKKunk6
-	 wmPpGQGVmA1UD05QgiY2SBq351TYZjHi07bcFJveGzpFrCMbA9t5UIzgred1Ql95jAEcA
-	 sM2PSUhrT7jtq6yM2wshFKYQpsGDAkMMKL/t7S++b71yEvte96czlhxuRQK5zYZ7mXS6K
-	 plJspj0lHdmdn2smbvIcDnxZWO3zU2ZJb4LNoQNrMkzwjjtdd1WGpqeya7tnNnipRsvyA
-	 syGNIjuOw45nycO1HWKxsukNkj5vF/F5xx/douJ2em6yRW15sGJGuqPcL7mcHrgHofQ==
+	bh=/rwEO9c5CE0ktcBRIvJrfGzpYfi2F7NCHQThSMRqHvA=;
+	b=K+li3K6mluMkQOc3H427blo/d2NVX3/atgB/Kc6paliyra5HEndCDSOI8AwbC5QOn/kh
+	 +Q6L1LHe7yy0kNdV80jwCSsWDpZPW+aL2bw/QEOwiMq5FWItImZoYZiPBm8AaLt0KJR8Q
+	 eWur6K4ZIK6G9SF/5emkKLaOx2FCycwv+GrnaS0gMcrYrySvnTwnmFwaXZJ16kNDZ98OL
+	 +gPFO05H1LxXj1IOC8n8e0qAlyzmC8xOioqUXrhSlBGc++FJ5Rtw2gMJ1MjEhPklTyZDh
+	 rPE4GYtFgWASdlWcFP8PhBTBAAr6onn9qoXDzPbdDpzsHceVS76wfJV+fLto+IE1LEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMPsMPwe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X30gvGsr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0835D606A334;
-	Fri, 18 Dec 2026 08:19:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67409606A32E;
+	Fri, 18 Dec 2026 08:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMPsMPwe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74FDF1F000D9;
-	Fri, 18 Dec 2026 08:19:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X30gvGsr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2841F000DA;
+	Fri, 18 Dec 2026 08:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581960;
-	bh=qNGGcEQkHFWlmZDKVCcSc1VcLY5BRXbvO1PljVDsUqU=;
+	s=k20260515; t=1797581966;
+	bh=/rwEO9c5CE0ktcBRIvJrfGzpYfi2F7NCHQThSMRqHvA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BMPsMPweeOaZKDjD0OLNxiPBBcNG0ZEFTDmehNP2QjgKpKCOhP0kkJD7TfAYLJmwm
-	 l2DQkjwJYm6fxCPnsluRC7059GNEcd83QOEM1GjSCuXoIr0ZSHbngBaP1ngpEReogo
-	 655VySyGaIOzB4EOzUxmhCsuNslKH/q3QQp4im2rgfJz2L9PLq7HOB+CvGwUFTcWf7
-	 chhmDSLCWC60Dtd5VlpkIIPIYm+d+8SpJDAJ4T/+lB/IjWJT5Si274h+OL9HGUdMya
-	 8t8KNZ4z2wuL9lHDJJNyPf920uM3L4AuMZq9W4MW5RqfaqwlraVc+oNvq8255JFPJR
-	 oEub5DVGlXW5Q==
+	b=X30gvGsrhiXllfk+Kyrp7XgD6p0ZNWW2QrMGgCY2vV2Fi30jOx9bt4+d8pT/LUXOU
+	 fzWfqkjMAT8j7+KgaGoVrUucevIDiI5cviSTr72REaNOs9+Ua44MPiIOuMYZPPbF9Q
+	 KRE1SX/cZHyINvLr42A1PD0JzTzBOPK64xLRwOGWM6DJ+INhhRv1PWulN/vfOhRhd7
+	 OvgAwk6hxRmUbj7lwId3Pl9LqyaDwv6I6Bpa4PglwbPNaTIEO+K5E4nO/jQJZMcN7F
+	 iYU5TFeDFVdyjg+ZIVrbT4dLRMv4cO+x5TZnOydM1QBzSl4quL9M2nvSBf98GpXWRK
+	 NS17IBViv8RNg==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: Magnus Karlsson <magnus.karlsson@intel.com>,
 	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
@@ -70,9 +70,9 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Emil Tsalapatis <emil@etsalapatis.com>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 1/2] xsk: Give zero-copy multi-buffer pools the whole chunk
-Date: Fri, 18 Dec 2026 09:19:02 +0100
-Message-ID: <20261218081905.831289-2-bjorn@kernel.org>
+Subject: [PATCH net-next 2/2] selftests: xsk: drop the zero-copy tailroom
+Date: Fri, 18 Dec 2026 09:19:03 +0100
+Message-ID: <20261218081905.831289-3-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218081905.831289-1-bjorn@kernel.org>
 References: <20261218081905.831289-1-bjorn@kernel.org>
@@ -88,173 +88,168 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 4c75f44bd87d ("xsk: Keep the shared info of zero-copy buffers
-in kernel memory") moved the shared info of zero-copy buffers into the
-buffer pool, but multi-buffer pools still reserve tailroom for it that
-nothing uses. With 2K chunks, a buffer then holds 1408 bytes instead
-of 1792, and a 1514 byte frame needs two buffers.
+The previous patch gives zero-copy buffers the whole chunk, and the
+UMEM headroom limit no longer counts the shared info. RX_DROPPED still
+leaves room for the shared info when it sets the largest headroom, so
+it no longer tests the limit. XDP_ADJUST_TAIL_GROW_MULTI_BUFF takes the
+shared info off what the last fragment may grow by, but a fragment
+never held it.
 
-Give the device the whole chunk, as single-buffer pools already do,
-and reserve no tailroom for buffers whose shared info lives in the
-pool.
-
-bpf_xdp_adjust_tail() can then grow a zero-copy packet to the end of
-its chunk, in single-buffer pools too. The UMEM headroom limit no
-longer counts the shared info, so every UMEM accepts a larger
-headroom, also in copy mode. Copies of a head that fills a 4K chunk no
-longer fit into a 4K page. On XDP_PASS, the skb head comes from
-kmalloc instead of the page pool. XDP_TX in drivers that copy the
-head, and devmap and cpumap redirects, drop heads longer than 3736
-bytes. Single-buffer pools already behave this way.
+Drop the shared info from both cases, and with it the expected veth
+failure of RX_DROPPED when the max_skb_frags sysctl is not 17.
+RX_DROPPED now fails on kernels without the previous patch.
 
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
 
- include/net/xdp.h          | 25 ++++++++++++++++---------
- include/net/xdp_sock_drv.h | 18 +-----------------
- net/core/filter.c          |  2 +-
- net/xdp/xdp_umem.c         |  3 +--
- net/xdp/xsk_buff_pool.c    | 13 ++++---------
- 5 files changed, 23 insertions(+), 38 deletions(-)
+ tools/testing/selftests/drivers/net/xsk.py       | 11 +----------
+ tools/testing/selftests/net/lib/xsk/test_xsk.c   | 10 ++++------
+ tools/testing/selftests/net/lib/xsk/test_xsk.h   |  2 --
+ tools/testing/selftests/net/lib/xsk/xskxceiver.c | 15 +--------------
+ 4 files changed, 6 insertions(+), 32 deletions(-)
 
-diff --git a/include/net/xdp.h b/include/net/xdp.h
-index d0269a995b16..052402766988 100644
---- a/include/net/xdp.h
-+++ b/include/net/xdp.h
-@@ -86,9 +86,10 @@ enum xdp_buff_flags {
+diff --git a/tools/testing/selftests/drivers/net/xsk.py b/tools/testing/selftests/drivers/net/xsk.py
+index ebde81fa5140..62b64dec9afa 100755
+--- a/tools/testing/selftests/drivers/net/xsk.py
++++ b/tools/testing/selftests/drivers/net/xsk.py
+@@ -20,9 +20,7 @@ network namespace of its own. Each case runs with the local endpoint
+ receiving in SKB and in DRV mode, e.g. test_xsk.drv_SEND_RECEIVE. The cases
+ in VETH_XFAIL cannot pass over veth and are expected failures without being
+ run. Only the initial network namespace has the net.core.max_skb_frags
+-sysctl, so the remote endpoint assumes the default of 17. The cases in
+-TAILROOM_CASES size the UMEM tailroom of each endpoint by its own value, so
+-they are expected failures if the sysctl is not 17.
++sysctl, so the remote endpoint assumes the default of 17.
+ 
+ With NETIF, the local endpoint runs in zero-copy mode once in each role that
+ a case lists, e.g. test_xsk.rx_SEND_RECEIVE. It binds to the last queue of
+@@ -97,9 +95,6 @@ VETH_XFAIL = {
+     (None, "HW_SW_MIN_RING_SIZE"): "veth has no HW rings",
+     (None, "HW_SW_MAX_RING_SIZE"): "veth has no HW rings",
+ }
+-# Cases not in VETH_XFAIL that size the UMEM tailroom by
+-# net.core.max_skb_frags.
+-TAILROOM_CASES = ("STAT_RX_DROPPED",)
+ 
+ 
+ @dataclass
+@@ -170,10 +165,6 @@ def _setup_veth(case):
+ 
+     reason = VETH_XFAIL.get((case.mode, case.name),
+                             VETH_XFAIL.get((None, case.name)))
+-    if not reason and case.name in TAILROOM_CASES and \
+-       max_skb_frags != DEFAULT_SKB_FRAGS:
+-        reason = (f"the remote endpoint takes max_skb_frags as "
+-                  f"{DEFAULT_SKB_FRAGS}, not {max_skb_frags}")
+     if reason:
+         raise KsftXfailEx(reason)
+     # An skb takes a descriptor for its linear part and one per frag.
+diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.c b/tools/testing/selftests/net/lib/xsk/test_xsk.c
+index 2aadb95c61fa..e46a9c50bc51 100644
+--- a/tools/testing/selftests/net/lib/xsk/test_xsk.c
++++ b/tools/testing/selftests/net/lib/xsk/test_xsk.c
+@@ -2212,17 +2212,16 @@ int testapp_headroom(struct test_spec *test)
+ int testapp_stats_rx_dropped(struct test_spec *test)
+ {
+ 	struct xsk_umem_info *umem = test->ifobj_rx->xsk->umem;
+-	u32 umem_tr = xsk_get_cap(test, umem_tailroom);
+ 
+ 	if (test->mode == TEST_MODE_ZC) {
+ 		ksft_print_msg("Can not run RX_DROPPED test for ZC mode\n");
+ 		return TEST_SKIP;
+ 	}
+ 
+-	if (pkt_stream_replace_half(test, (MIN_PKT_SIZE * 3) + umem_tr, 0))
++	if (pkt_stream_replace_half(test, MIN_PKT_SIZE * 3, 0))
+ 		return TEST_FAILURE;
+ 	umem->frame_headroom = umem->frame_size -
+-		XDP_PACKET_HEADROOM - (MIN_PKT_SIZE * 2) - umem_tr;
++		XDP_PACKET_HEADROOM - (MIN_PKT_SIZE * 2);
+ 	if (pkt_stream_receive_half(test))
+ 		return TEST_FAILURE;
+ 	test->ifobj_rx->validation_func = validate_rx_dropped;
+@@ -2855,12 +2854,11 @@ int testapp_adjust_tail_grow_mb(struct test_spec *test)
+ 	 * pkt_len, expect that it will be broken down to 2 descs each
+ 	 * with 3k payload;
+ 	 *
+-	 * 4k is truesize, 3k payload, 256 HR, 320 TR;
++	 * 4k is truesize, 3k payload, 256 HR;
  	 */
- 	XDP_FLAGS_FRAGS_UNREADABLE	= BIT(2),
- 	/* The shared info lives in &xdp_rxq_info.ext_sinfo, not at the end of
--	 * the frame, as userspace may write the frame. The pool builds one
--	 * such buffer at a time, so a consumer that uses the shared info
--	 * later must copy what it needs.
-+	 * the frame, as userspace may write the frame. The frame reserves no
-+	 * tailroom, so the data may reach its end. The pool builds one such
-+	 * buffer at a time, so a consumer that uses the shared info later
-+	 * must copy what it needs.
- 	 */
- 	XDP_FLAGS_SINFO_EXT		= BIT(3),
+ 	grow_size = XSK_UMEM__MAX_FRAME_SIZE -
+ 		    XSK_UMEM__LARGE_FRAME_SIZE -
+-		    XDP_PACKET_HEADROOM -
+-		    xsk_get_cap(test, umem_tailroom);
++		    XDP_PACKET_HEADROOM;
+ 	test->mtu = MAX_ETH_JUMBO_SIZE;
+ 
+ 	return testapp_adjust_tail(test, grow_size, XSK_UMEM__LARGE_FRAME_SIZE * 2);
+diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.h b/tools/testing/selftests/net/lib/xsk/test_xsk.h
+index 872e15206b48..341eebc42fe7 100644
+--- a/tools/testing/selftests/net/lib/xsk/test_xsk.h
++++ b/tools/testing/selftests/net/lib/xsk/test_xsk.h
+@@ -31,7 +31,6 @@
+ #define USLEEP_MAX			10000
+ 
+ #define MAX_SKB_FRAGS_PATH "/proc/sys/net/core/max_skb_frags"
+-#define SMP_CACHE_BYTES_PATH "/sys/devices/system/cpu/cpu0/cache/index0/coherency_line_size"
+ 
+ extern bool opt_verbose;
+ /* The smallest test packet, set by xsk_set_flow() */
+@@ -133,7 +132,6 @@ struct xsk_caps {
+ 	u32 flags;
+ 	u32 xdp_zc_max_segs;
+ 	u32 max_skb_frags;
+-	u32 umem_tailroom;
+ 	u32 tx_max_pending;
+ 	u8 mac[ETH_ALEN];
  };
-@@ -188,13 +189,19 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+diff --git a/tools/testing/selftests/net/lib/xsk/xskxceiver.c b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
+index bc92de5e8323..04a85da566bd 100644
+--- a/tools/testing/selftests/net/lib/xsk/xskxceiver.c
++++ b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
+@@ -519,7 +519,6 @@ static int setup_peer(struct ifobject *local, struct ifobject *shadow,
  
- /* Reserve memory area at end-of data area.
-  *
-- * This macro reserves tailroom in the XDP buffer by limiting the
-- * XDP/BPF data access to data_hard_end.  Notice same area (and size)
-- * is used for XDP_PASS, when constructing the SKB via build_skb().
-+ * This reserves tailroom in the XDP buffer by limiting the XDP/BPF data
-+ * access to data_hard_end.  Notice same area (and size) is used for
-+ * XDP_PASS, when constructing the SKB via build_skb(). Buffers with
-+ * %XDP_FLAGS_SINFO_EXT keep the shared info elsewhere and reserve none.
-  */
--#define xdp_data_hard_end(xdp)				\
--	((xdp)->data_hard_start + (xdp)->frame_sz -	\
--	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
-+static __always_inline void *xdp_data_hard_end(const struct xdp_buff *xdp)
-+{
-+	u32 tailroom = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
-+
-+	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
-+		tailroom = 0;
-+	return xdp->data_hard_start + xdp->frame_sz - tailroom;
-+}
- 
- static inline struct skb_shared_info *
- xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
-diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-index 4026d6eaa72f..ec74bf3ffa51 100644
---- a/include/net/xdp_sock_drv.h
-+++ b/include/net/xdp_sock_drv.h
-@@ -41,11 +41,6 @@ static inline u32 xsk_pool_get_headroom(struct xsk_buff_pool *pool)
- 	return XDP_PACKET_HEADROOM + pool->headroom;
- }
- 
--static inline u32 xsk_pool_get_tailroom(bool mbuf)
--{
--	return mbuf ? SKB_DATA_ALIGN(sizeof(struct skb_shared_info)) : 0;
--}
--
- static inline u32 xsk_pool_get_chunk_size(struct xsk_buff_pool *pool)
+ int main(int argc, char **argv)
  {
- 	return pool->chunk_size;
-@@ -58,18 +53,7 @@ static inline u32 __xsk_pool_get_rx_frame_size(struct xsk_buff_pool *pool)
+-	u32 cache_line_size, max_frags, umem_tailroom;
+ 	struct ifobject *ifobj_tx, *ifobj_rx;
+ 	const struct test_spec *test_to_run;
+ 	struct ifobject *shadow_ifobj;
+@@ -527,6 +526,7 @@ int main(int argc, char **argv)
+ 	struct xsk_peer *peer = NULL;
+ 	struct test_spec test = {};
+ 	int ret = TEST_FAILURE;
++	u32 max_frags;
+ 	u32 caps;
+ 	int err;
  
- static inline u32 xsk_pool_get_rx_frame_size(struct xsk_buff_pool *pool)
- {
--	u32 frame_size =  __xsk_pool_get_rx_frame_size(pool);
--	struct xdp_umem *umem = pool->umem;
--	bool mbuf;
+@@ -546,12 +546,6 @@ int main(int argc, char **argv)
+ 	/* Line-buffer stdout so verdicts reach a capturing launcher live. */
+ 	ksft_print_header();
+ 
+-	cache_line_size = read_procfs_val(SMP_CACHE_BYTES_PATH);
+-	if (!cache_line_size) {
+-		ksft_print_msg("Can't get SMP_CACHE_BYTES from system, using default (64)\n");
+-		cache_line_size = 64;
+-	}
 -
--	/* Reserve tailroom only for zero-copy pools that opted into
--	 * multi-buffer. The reserved area is used for skb_shared_info,
--	 * matching the XDP core's xdp_data_hard_end() layout.
+ 	max_frags = read_procfs_val(MAX_SKB_FRAGS_PATH);
+ 	if (!max_frags) {
+ 		ksft_print_msg("Can't get MAX_SKB_FRAGS from system, using default (17)\n");
+@@ -560,13 +554,6 @@ int main(int argc, char **argv)
+ 	ifobj_tx->caps.max_skb_frags = max_frags;
+ 	ifobj_rx->caps.max_skb_frags = max_frags;
+ 
+-	/* 48 bytes is a part of skb_shared_info w/o frags array;
+-	 * 16 bytes is sizeof(skb_frag_t)
 -	 */
--	mbuf = pool->dev && (umem->flags & XDP_UMEM_SG_FLAG);
--	frame_size -= xsk_pool_get_tailroom(mbuf);
+-	umem_tailroom = ALIGN(48 + (max_frags * 16), cache_line_size);
+-	ifobj_tx->caps.umem_tailroom = umem_tailroom;
+-	ifobj_rx->caps.umem_tailroom = umem_tailroom;
 -
--	return ALIGN_DOWN(frame_size, 128);
-+	return ALIGN_DOWN(__xsk_pool_get_rx_frame_size(pool), 128);
- }
- 
- static inline u32 xsk_pool_get_rx_frag_step(struct xsk_buff_pool *pool)
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 0b53d44f6f26..3fe0d8f506c1 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -4531,7 +4531,7 @@ BPF_CALL_2(bpf_xdp_adjust_tail, struct xdp_buff *, xdp, int, offset)
- 		return bpf_xdp_frags_increase_tail(xdp, offset);
- 	}
- 
--	/* Notice that xdp_data_hard_end have reserved some tailroom */
-+	/* Notice that xdp_data_hard_end may have reserved some tailroom */
- 	if (unlikely(data_end > data_hard_end))
- 		return -EINVAL;
- 
-diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
-index ad72bd96905c..de8a2747ac9f 100644
---- a/net/xdp/xdp_umem.c
-+++ b/net/xdp/xdp_umem.c
-@@ -195,8 +195,7 @@ static int xdp_umem_reg(struct xdp_umem *umem, struct xdp_umem_reg *mr)
- 	if (!unaligned_chunks && chunks_rem)
- 		return -EINVAL;
- 
--	if (headroom > chunk_size - XDP_PACKET_HEADROOM -
--		       SKB_DATA_ALIGN(sizeof(struct skb_shared_info)) - 128)
-+	if (headroom > chunk_size - XDP_PACKET_HEADROOM - 128)
- 		return -EINVAL;
- 
- 	if (mr->flags & XDP_UMEM_TX_METADATA_LEN) {
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index a1951582e5f7..1af639ee7018 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -126,9 +126,9 @@ void xp_set_rxq_info(struct xsk_buff_pool *pool, struct xdp_rxq_info *rxq)
- {
- 	u32 i;
- 
--	/* Userspace may write the UMEM, so keep the shared info in the
--	 * pool. A NAPI may still run on the buffers, so publish the shared
--	 * info first.
-+	/* Userspace may write the UMEM. Keep the shared info in the pool,
-+	 * and let the device write up to the end of each chunk. A NAPI may
-+	 * still run on the buffers, so publish the shared info first.
- 	 */
- 	rxq->ext_sinfo = &pool->sinfo;
- 	/* Pairs with READ_ONCE(xdp->rxq) in xdp_get_shared_info_from_buff() */
-@@ -237,12 +237,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
- 		segs = 1;
- 	}
- 
--	/* open-code xsk_pool_get_rx_frame_size() as pool->dev is not
--	 * set yet at this point; we are before getting down to driver
--	 */
--	frame_size = __xsk_pool_get_rx_frame_size(pool) -
--		     xsk_pool_get_tailroom(mbuf);
--	frame_size = ALIGN_DOWN(frame_size, 128);
-+	frame_size = xsk_pool_get_rx_frame_size(pool);
- 
- 	if (needed > frame_size * segs) {
- 		err = -EINVAL;
+ 	test_to_run = find_test(opt_run_test);
+ 	if (!test_to_run) {
+ 		ksft_print_msg("Error: test %u does not exist.\n", opt_run_test);
 -- 
 2.53.1
 
