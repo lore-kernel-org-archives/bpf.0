@@ -1,68 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587310;
-	b=CPRpXyuPV+wyMdfEuuUPYIrynO96hFU0i+UsI203JT3kd5U3o+U4d7JQ0rZwagjJiDeh
-	 r9FGbCMfLRx8RnpsVYGrAnAm/a/LJT+J7mI6j8+N2iSKYjFKLL1uUI4kP/AVgFrK4LLB9
-	 0bFTJdYpx58HEFILo6ye5WKkomXCPkr05UyMFtIaNOGh6oiijhIbma7sU+0BvorK/A8nx
-	 5xGThvWgBOiBv6OPy8cIT3+BRyvhJIX0+TVF4pjxEe91S+M8MKwJQ4RfqpNI05raVeQMd
-	 UvAul+ZF2uz5W0cmxnJMcU0bBmSST8Rpdx0KGoeq+etSkU0GB3NAHzEvaibypRABT2Q==
+	t=1797587582;
+	b=KWqGvxL62ruQEtFrhW9idEfyg7wXhzS+7Ud/7FpNDEL7afxxgRwpghmltsZLe7yDqeRM
+	 Bl1VVTQkP/hwo2W90VjrsRYMnJQJZyvEm254lYeMndGnFEZuEoaEdiS2uRnIole50xGcn
+	 wFUo9O5/b0EteGAvU/oniXP4n51KUbqFa+dYej62+TULzVrbr2rx4xrrVp33D2a81gBvC
+	 Sf6Ohwwp2pB1WA3N445ILbkV+SoKOvc7Bhq+Kc+1KCpcB4Mugh5+0yD5Xfxz8iK1ECWHG
+	 dCOF+11UjB0UQcZe+TgVmQiT+z1L8ruK6o3TISj/zosD5x1Qqv7uGqO3S0bCLCdyfUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587310;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lvT6mMudWnlSaskPINxbkYDGcjzurycE3Ak1CvW6l34=;
-	b=wD96MtHIVj+783HRL3eGuWCsp65GxVep9GzOWgSEUxFQyFzdz1DX3BdX4N7Alt5Hd+kD
-	 bidCd55eIKhGeHhmd5MRqv3ncToUhir0Ph9mPefSD5Q8so/zJjtYFCxGKETI7O9DDi3AM
-	 Uvgsynws55K41JKqhJQWBaaP266dzVIhMWR8TaCWPbiF329P6vdPzRL2z+F2zf1/zGT16
-	 hGG+O3UivD6w67qQ5kfiR17K797lRsBihce+7uMYA5pVJLf6qcoTMyWFr9osamDLkJD4u
-	 aWQZmis+4C9UEFD639oRfxGboFPZs02jpx/iEElfNRs+KrcFxMaMUC1AhFnFfnfsQVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587582;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=NZ6Wr04G6sFDB4/aQ/JhZdXCaK8rZG+CTQUuqRZAna4=;
+	b=R/cgwiYbwSGx+uy5Z9ZRMo2Zpmz3kVfVnow74nTQbcGvFST62CmztwU7RLbLYRL6eKzo
+	 iBR/RjrWnwqC+lHGfgJFQ+/EuiZhAJPn6m7Jzj0uNRfIWcrqfbOmbFIcasfQAF7K+9NoL
+	 Ckvg/s6QlQlEhAf8/vUv9P+GpF6T0tQBt48uijcTo56qaJ7P/kKL3VGCra2HFKCMsKyAj
+	 mEoVGy/9BnE55nUhiHNMfsVpOk8e2CELCArw2f0I6k9znbUfgtIr7asYF81x1Ux0Lq/oI
+	 MVtbQ9NhP7A3jf3lwS05zAOoFk3HHnPv7CkalLFXblph0brd7YO9DpvQfUQJdw1bAnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4etfF8m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/xhlO7F";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E3D606A32D;
-	Fri, 18 Dec 2026 09:48:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB83606A32F
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 09:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4etfF8m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6BE01F000D9;
-	Fri, 18 Dec 2026 09:48:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/xhlO7F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6BF51F000DA;
+	Fri, 18 Dec 2026 09:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797587310;
-	bh=lvT6mMudWnlSaskPINxbkYDGcjzurycE3Ak1CvW6l34=;
-	h=From:To:Cc:Subject:Date;
-	b=i4etfF8mWn25lbHG7QqHqpJD0lSE3LsUYNSK07gkWvUnNx8WXiag5X/OAzmbg2Tpg
-	 eFn679MxWeX7Dr2YnbNOEpyz0ra5oNOh2VmVNbDXZFoeDxZv1OZz7RJF9juU1qcq4W
-	 4lwGFMrb6TWX4Mv6e/W//5P3gQNRWO8MfDfdKsPAX7I6zhgkJ+Ag7xlpyHSRM96cKn
-	 Ivj7j51KuRjBw0c8F2N2Qx2kxPkI4lD2cT6fWBgGTct0VEsngDYg9duy/KO0NyXIcz
-	 7Yhp7NNoVG8YcKNDB7i1IwuqcxnC8zYv/rCtKqeDe+woJnKvoGNucX2Yt8lYWm94Mi
-	 RMGHCua3gY17Q==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	linux-rdma@vger.kernel.org
-Subject: [PATCH net] net/mlx5e: xsk: Don't call virt_to_page() on UMEM
-Date: Fri, 18 Dec 2026 10:48:16 +0100
-Message-ID: <20261218094821.965419-1-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1797587582;
+	bh=NZ6Wr04G6sFDB4/aQ/JhZdXCaK8rZG+CTQUuqRZAna4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=A/xhlO7Fa7/0EoWSobItA7KwelyI0zpHMUkFyrvkfrlovDMS+pCNAZQmrnLv1PaQ3
+	 pVbsSt8AETQzH3kmSRTt4edNGLrM59J0IrDM+YiO/fBzyEEI5h898aLgP7krpUCX1R
+	 4ZyxjjV1L6nc9/JBv5h61NFQORQkZizrxmqlU1cpq5V3qyc3hSzjtBHcGR9ymW4xtV
+	 knlpmZFbyOEGYL4x5QAMx+TyLbY4HE/6YPHDIbCiKJ7px7kttS3FAZ5pnClT1QfGR7
+	 scoEKRcofjTnzD++LP6FyK9ttCIImLfp6vL/fro7fPmb0xTTrQFhvGhKiU9omyteiZ
+	 vptTihpBTvVIg==
+Message-ID: <sashiko-outbox-277239@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH bpf-next 2/4] selftests/bpf: Test xlated dumps of
+ signed probe loads
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vinicius Sampaio" <vldsampaio@pm.me>, bpf@vger.kernel.org
+In-Reply-To: <20261218094419.1352408-3-vldsampaio@pm.me>
+References: <20261218094419.1352408-1-vldsampaio@pm.me>
+ <20261218094419.1352408-3-vldsampaio@pm.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,59 +60,65 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 09:53:02 +0000
 
-mlx5e_xmit_xdp_buff() calls virt_to_page(xdp->data) before it checks
-the memory type. On an AF_XDP zero-copy queue, xdp->data points into
-the UMEM vmap(), where virt_to_page() is invalid. The XSK path never
-uses the page, but with CONFIG_DEBUG_VIRTUAL=y on x86-64, the
-translation alone hits the VIRTUAL_BUG_ON() in __phys_addr(). Any XDP
-program that returns XDP_TX on a zero-copy queue triggers it in NAPI
-context.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/bpf: probe_memsx() __xlated() fails on riscv64 and
+  loongarch
+--
 
-Sashiko, an AI code review agent, found this while reviewing a similar
-AF_XDP fix. The AF_XDP selftests have no XDP_TX case, so netdev CI
-does not hit it.
+commit e52caa74db0e1519796808b9299c9dcbe3f9d502
+Author: Vinicius Sampaio <vldsampaio@pm.me>
 
-Look up the page only on the page_pool path, its only user.
+selftests/bpf: Test xlated dumps of signed probe loads
 
-Fixes: bfc63c979690 ("net/mlx5e: Remove redundant page argument in mlx5e_xmit_xdp_buff()")
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
-Sashiko report:
-https://lore.kernel.org/netdev/179754629455.3147.9179560257079764002@kernel.org/
+This commit adds __xlated() checks to the arena LDSX disassembly test and
+adds a new probe_memsx() test to verify that translated dumps expose
+BPF_MEMSX for signed probe loads.
 
- drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/tools/testing/selftests/bpf/progs/verifier_ldsx.c b/tools/te=
+sting/selftests/bpf/progs/verifier_ldsx.c
+> index acf4f0471e4c0..e398a8076dc5e 100644
+> --- a/tools/testing/selftests/bpf/progs/verifier_ldsx.c
+> +++ b/tools/testing/selftests/bpf/progs/verifier_ldsx.c
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c
-index c7995821a2f7..e6368feb6ca7 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xdp.c
-@@ -62,11 +62,11 @@ static inline bool
- mlx5e_xmit_xdp_buff(struct mlx5e_xdpsq *sq, struct mlx5e_rq *rq,
- 		    struct xdp_buff *xdp)
- {
--	struct page *page = virt_to_page(xdp->data);
- 	struct mlx5e_xmit_data_frags xdptxdf = {};
- 	struct mlx5e_xmit_data *xdptxd;
- 	struct xdp_frame *xdpf;
- 	dma_addr_t dma_addr;
-+	struct page *page;
- 	int i;
- 
- 	xdpf = xdp_convert_buff_to_frame(xdp);
-@@ -129,6 +129,7 @@ mlx5e_xmit_xdp_buff(struct mlx5e_xdpsq *sq, struct mlx5e_rq *rq,
- 	 * mode.
- 	 */
- 
-+	page = virt_to_page(xdp->data);
- 	dma_addr = page_pool_get_dma_addr(page) + offset_in_page(xdpf->data);
- 	dma_sync_single_for_device(sq->pdev, dma_addr, xdptxd->len, DMA_BIDIRECTIONAL);
- 
+[ ... ]
 
-base-commit: 210f0db78707eca357ab77be475bb32593532aa6
--- 
-2.56.1
+> @@ -453,9 +461,40 @@ __naked void arena_ldsx_s32(void *ctx)
+>  	);
+>  }
+> =20
+> +SEC("socket")
+> +__description("Signed probe loads disasm")
+> +__success
+> +__arch_x86_64
+> +__arch_arm64
+> +__arch_riscv64
+> +__arch_s390x
+> +__arch_loongarch
+> +__xlated(": r1 =3D *(s32 *)(r0 +0)")
+> +__xlated(": r2 =3D *(s16 *)(r0 +0)")
+> +__xlated(": r3 =3D *(s8 *)(r0 +0)")
+> +__naked void probe_memsx(void)
 
+[Severity: Medium]
+Will these consecutive __xlated() checks fail on riscv64 and loongarch?
+
+Without __xlated("...") separators, validate_msgs() in test_loader.c requir=
+es
+each __xlated() pattern to match on immediately adjacent lines.  However,
+bpf_do_misc_fixups() expands every BPF_PROBE_MEMSX load with five guard
+instructions whenever bpf_arch_uaddress_limit() returns non-zero.
+
+Because riscv64 and loongarch select ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
+without overriding bpf_arch_uaddress_limit(), the weak fallback returns
+TASK_SIZE and places the three loads six instructions apart, failing the
+test.
+
+Adding __xlated("...") between the three __xlated() assertions allows the
+guard instructions between the loads.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218094419.1352=
+408-1-vldsampaio@pm.me?part=3D2
