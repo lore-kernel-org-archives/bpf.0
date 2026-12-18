@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.93
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619891;
-	b=eU5Q8pzQysvvleFF8032OVik4BIAVNmUSK/pcSSYnkEtS2QzUSDyYRo81yrtgQ7boNUy
-	 v2Ec5KEUSWsVohuSCp4My/AM96/BpFPkIjxDi4fg7l4hWY5fehaO3f6zdHgU8zqDLUhOF
-	 hfFIXNeR2oksm1WQy+uVOHWEU5E+9yR8+tkzlyOSct2hlh/ARtBMxpFyGdHhi9W0Resd5
-	 l3UuR5Lkyx5u9vJUaJgnAOqpR0x1Ctel4tH2Qo8rc+1wPWOn6LUcZVvCnL/ZHwVhwwzLm
-	 XA+JOmTiWWRIPBbeagychgsDMQUKW1NwhT94eiv92MXLvPGqCA40WA+e9e09W7H68Ww==
+	t=1797620058;
+	b=Eyl2D/J+aXYuLyNwaAi2TJxlyWqB+l67SntWl+AHM8NL+3UpKY8m0JqeedFlcOsLVJ1I
+	 1b8j3/9WYGL8uiHO0+vFukHg6HIuRisq0YpTa1BGnSQvRnjFYNgV7gcPCq/G5BD5fy+Rr
+	 2+pTTMflKZKQv4sTV7QKims75yeqgp/R6xeRZ2blzJHNl2XtEyn8golNEpyuCftl5jxFv
+	 MYG5Hh0TLl4cFIV1i02TLxPDzkhDdsHqju4bNLmhE3SYefBPv497q2TlCCIl5w24AnYT/
+	 WMeypZ9R9syUoQsgWo5u2UlMFKNPpiFwpJU/GqzmzmYUAP8FuX4DNBtEAp2EIa11UBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619891;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=khY0CTGHeINYyiiG+p2nVH3d+EqIUPw+/UolhoTDKjk=;
-	b=ix1h+bGoWYl6Q1utfkf4Vr9qfT/ee4wEu6ZJWQVGVA/ek1H9E4R88gF3xzNOW9wQW4Dg
-	 9CF0OskaI7aTy3o3yY+IeeLmdC+SGCrsYXLBD+ClgiZlvPUbDwAn9avpjdF9kSsKoCUYE
-	 l8l59/RR/dI7n09HYXhroZsMKW0zIob3Gl12B5N9UJA4grE51YL9nAv1EeZTuOgbAo0nU
-	 xg8iWmc/gZdwS+p2JDNBS0Xq1zCNB6DIVIZstZXVeZZ1+JQiIEcyh0gQqcCpIM0k7NeIk
-	 ri6ugfXl/ihGOR7MFsjtDz+kK4jpgUvdsyJEfxfn3S0vYO5fUy52o0ARNLcVOmATdHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620058;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KjbBltYZR56T9UQeV8A7QhHYY086VbY38Cn+36Ix4IM=;
+	b=3bAEz7MPRnCiuwVA4It27q4wLvsxzqjlRJ519q5P7wHKnTaOQIpQemXOSb589XTtp5++
+	 jbCpOV/Fy2T1+A7/dEV2tJhQW71UFP1qsANtZPgWz6ibU9IiJVnQsD0pV+/QqjBfAudny
+	 JFtJU3TymkRmQ8k5sOt6Es4qoqBQJUcROdyD1Oa+FgFiSayv9IbU+T2kSpUdvXvPIAL/i
+	 Xkzk841dkEb6/I8HNliAD8BtUDVPP794CwRNLHJCXOM9rKWqSWn816LxCY/iya8nzWP2G
+	 ozE/FN/4nJ//PVH0EEeDO0g5E7Ljju2GI4fWT0Z0ZRiI9WGorna9gex+pzPXl/QM/OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="UiBTiEN/";
-	arc=none smtp.remote-ip=91.218.175.93
-Received: from mta0.migadu.com (out-93.mta0.migadu.com [91.218.175.93])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg9rpVKU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E406606A32D
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 18:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E406606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B17606A32E
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 18:54:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UiBTiEN/
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=dFZ2YaQ7zpuPobgUybdxPxHLHQu2mkNgkIfKxOpATbE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797619888; v=1; x=1798224688;
- b=UiBTiEN/ri/rHqSgtn4P1u47Dx6PHy5jR/wwMxl0WN+gzVMIBb4bThhE1qjm5YWdhVHSF9OY
- V3bg/HtL0nrFjcBhjPDPrDBl2k2ExUtEvlYuxQ3p0pkizNkqPqxfMLC3V7y2Wzomb9HY+VgtrmU
- E3RTW57Wti+1ZnIlUTb0b9+w=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f90c3af1a4041913;
-	Fri, 18 Dec 2026 18:51:28 +0000
-X-Mizu-Trace-ID: f90c3af1a4041913
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
-Date: Fri, 18 Dec 2026 10:51:21 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg9rpVKU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B3D91F000D9;
+	Fri, 18 Dec 2026 18:54:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797620057;
+	bh=KjbBltYZR56T9UQeV8A7QhHYY086VbY38Cn+36Ix4IM=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Zg9rpVKUrY5jmLgr0eowadniZmgMWNCH7dcwxy926Cku1II8G/N7DEiF6c1Q7/ajH
+	 uxA4pJi6gAvful1y6ZjypFDdx9p6AqLrSOSIJ1Sctb1vVf+ktYFfK97V5YBpksDWBq
+	 4q4y+1uywYhCIFiJpv2cjG/4w51cS/iWMOR6YzB0UFpCEvqNabdbZgBTBaTk1xb46n
+	 Wb6K//upoT6HyPy7m2XrCk+SbK5Rs1c2PSLgk7qJmsgpPkz6Mj6uj2B0LADdxOKohi
+	 i2o6gYh/l5AsM//4PGZ/qzFdXa5M5v12LonNgzIxzc4lFCvwuElef3jdAxwECaI7tL
+	 bLTLcJ2Z+6G/Q==
+Message-ID: <sashiko-outbox-278456@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 3/3] selftests/bpf: lwt_ip_encap: cover IPIP
+ and a forwarded tunnel packet
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Julius Bairaktaris" <julius@bairaktaris.de>, bpf@vger.kernel.org
+In-Reply-To: <20261218184532.1340667-4-julius@bairaktaris.de>
+References: <20261218184532.1340667-1-julius@bairaktaris.de>
+ <20261218184532.1340667-4-julius@bairaktaris.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,81 +60,73 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
- mmap_lock is busy
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
- peterz@infradead.org, jannh@google.com, eddyz87@gmail.com, memxor@gmail.com,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
- hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
- x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
- andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
- <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev> <ayVQdeotgdsx7ZI9@gremlin>
- <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev> <ayV0ZGOfSrMpPRdE@gremlin>
- <ayV13vZnYfP-M4NO@gremlin>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <ayV13vZnYfP-M4NO@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 18:54:17 +0000
 
-On 12/18/26 10:05 AM, Lorenzo Stoakes (ARM) wrote:
-> On Fri, Dec 18, 2026 at 06:01:09PM +0000, Lorenzo Stoakes (ARM) wrote:
->> On Fri, Dec 18, 2026 at 09:54:06AM -0800, JP Kobryn (CrowdStrike) wrote:
->>> On 12/18/26 7:26 AM, Lorenzo Stoakes (ARM) wrote:
->>>> On Wed, Dec 16, 2026 at 05:25:05PM -0800, JP Kobryn (CrowdStrike) wrote:
->>>>> On 12/16/26 2:08 PM, Alexei Starovoitov wrote:
->>>>>> On Tue, Dec 15, 2026 at 07:41 PM JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev> wrote:
->>>>>>> Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
->>>>>>> I can rebase onto another tree if preferred.
->>>>>>
->>>>>> Once you respin the patches 1-3 should probably go via tip tree.
->>>>>> Later selftest/bpf can be applied via bpf-next.
->>>>>
->>>>> Ack. Will do.
->>>>
->>>> Is this targeting 7.5 or 7.6? I'd like to have a glance over before it goes
->>>> forwards.
->>>
->>> I would say 7.5 as long as timing permits. Also, once we agree on a solution
->>> and it eventually lands I think it could be a backport candidate. Thoughts?
->>> I realize I should've probably added a fixes tag.
->>>
->>> Take a look at the overall approach though and let me know if it's going
->>> in the right direction. Aside from fixing the bot comments, the main change
->>> is that fork() will no longer allocate fixups. I'm going to try and use
->>> SRCU to keep unregistered uprobes needing fixup around until they get
->>> resolved.
->>
->> Hmm but we're talking about quite a big redesign in v3? It's last working day of
->> -rc7 and you're talking about a respin right?
->>
->> You're also putting a bunch of work in the fork path too potentially here in
->> dup_mmap().
->>
->> I don't want any of that merged until VMA maintainers have had a chance to
->> review it, and Linus said to send early and not later.
->>
->> So can this wait until 7.6?
->>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] selftests/bpf: test_lwt_ip_encap_tunnel() disables GRE GSO on
+  veth3 not veth7
+- [Low] selftests/bpf: multi-line comment style violation in
+  configure_ns3()
+--
 
-v3 might not be the final revision anyway so I think that would be ok.
+commit 5b3a87dfd38dce487176e5ab0ee638b9d5de5eea
+Author: Julius Bairaktaris <julius@bairaktaris.de>
 
->> I am also on holiday from, well now at least in theory :)
+selftests/bpf: lwt_ip_encap: cover IPIP and a forwarded tunnel packet
 
-Enjoy. I'm going to explore the SRCU approach in parallel and I'll just respond
-to this thread letting you and others know how it goes. I'll wait though for
-your input before a v3.
+This commit adds an encap_ipip BPF program with egress/ingress subtests
+and a new test_lwt_ip_encap_tunnel() test that forwards IPIP tunnel TCP
+GSO packets through an LWT xmit GRE encapsulation route.
 
-> 
-> I have no issue with you sending patches 1 + 2 separately for 7.5 obviously.
-> 
+> diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c b/tool=
+s/testing/selftests/bpf/prog_tests/lwt_ip_encap.c
+> index 5c5560d45c5b4..88e6fee4cd204 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/lwt_ip_encap.c
 
-Let me go ahead and split those off.
+[ ... ]
+
+> @@ -318,6 +320,16 @@ static int configure_ns3(const char *ns3)
+>  	SYS(fail, "ip link set gre6_dev up");
+>  	SYS(fail, "ip a add %s dev gre6_dev", IP6_ADDR_GRE);
+> =20
+> +	/* Configure IPIP and SIT devices for the IPv4 and IPv6 packets that
+> +	 * encap_ipip sends to IP4_ADDR_GRE
+> +	 */
+
+[Severity: Low]
+BPF code uses the modern multi-line comment style with the opening /* on
+its own line, even in tools/testing/selftests/bpf/.  Should this comment
+start on the next line?
+
+[ ... ]
+
+> +void test_lwt_ip_encap_tunnel(void)
+> +{
+
+[ ... ]
+
+> +	/* NS2 reaches the tunnel end in NS3 only through the GRE encap */
+> +	SYS(out, "ip netns exec %s ethtool -K %s tx-gre-segmentation off",
+> +	    ns2, "veth3");
+> +	SYS(out, "ip -n %s route del %s/32 dev veth3", ns2, IP4_ADDR_DST);
+> +	SYS(out, "ip -n %s route add %s encap bpf xmit obj %s sec %s dev veth3",
+> +	    ns2, IP4_ADDR_DST, BPF_FILE, "encap_gre");
+
+[Severity: Medium]
+Should tx-gre-segmentation be disabled on veth7 instead of veth3?
+
+encap_gre pushes a GRE header destined for IP4_ADDR_GRE and returns
+BPF_LWT_REROUTE, so bpf_lwt_xmit_reroute() replaces the veth3 dst with
+the IP4_ADDR_GRE route installed by setup_network(), which egresses
+veth7.
+
+Because veth7 still has NETIF_F_GSO_GRE enabled via VETH_FEATURES,
+tcp_gso_segment() sees skb_gso_ok() as true and skips software
+segmentation in skb_segment().  As a result, the test passes without
+exercising the software GSO segmentation path it intends to cover.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218184532.1340=
+667-1-julius@bairaktaris.de?part=3D3
