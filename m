@@ -1,74 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610931;
-	b=TGeZzH9zY52kga6gulEuZdu3m586CT1kmDU2PWEtghZR8udqORx1YruhdMExENlb9Gt/
-	 fhN8mJoG2+myvMW/0P1QFe38+7TBNyin7u1/kALYoDEp3245ds+Ayx0oUiZ4zeaokqEC0
-	 DOVnTufslN0wAxgZx7owFcoswaDiEL4WzbX7OCRdUm00sVIeru5VYxtoPwpZduUiGsP7I
-	 uz/V/vVGvmZ/qYr3VtNin6OjPH231tf1+17vbzt1o1p073gXZ5q/Uzbc4tZhDXMiV18mf
-	 RqGVWlT9oLsK116644Qo9DOPrEY9mkQRBZEfTcvV5WgerzVSx2IulOpQzZt6wEDmEAg==
+	t=1797610989;
+	b=ziWXmK/Fc/GQT5JxsbQF3LkiVWm5rPKeVuSSgbNAYSCdxWQK41GxFJyOAVMeoqu2dzt8
+	 8PtZhEcohP2h5828Kb4X+3WB3LAfZ5P+4xbJ3Gx3RK5XSLoINfr8z+6AtOYCHBMt/oATr
+	 0n1grP9KUlkirqrycjDYAhOspEPQIFv1fL+tOc6RCaBHMBMtBxEJMPpQAp5vQE27TaBrh
+	 P0BujDpERZvHL13wW2cMdQL9wlZIUXmLOyiabFV3teKm3Hb2ip1mSRZ8uKDAONTYXRoTs
+	 9aeEbkK6iObFx/oBDmvKPoJPLTJCBAvAlVERq34pDk205/aldlhqWJ502VY13cTdFJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610989;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=q9na/Ik6QTAG82K4DGH94gwb3lVT6lcwc20st+ArgoF4GmKQBm3hicUaWMySNjAb3Qah
-	 fu38rSLWhwTXqBnkbCaZdsNtfeeWtCy1Rq0G6J5aJtIhV75GjHfG6s/p09+vdD43feZOq
-	 FtU5CrNabxsVB0kGvjk5T2mnaE5donrMbXHHolmETexl/mt1FGqg+iv0q9USIfou22QPE
-	 PUEp0zl6HPKch1Znf0Enq332E/fbgFKRhy7wMXVELUOsOaCihaFNppQAe5aNqQp1pBTrm
-	 kwqj20Ff8ZDGnWC/4a0hb0jRhE6gmHu6BmOh43ChOHhG1l3yvZFjCQjMiezvQptVILQ==
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	b=tSp52xNa2hYc/umwo9AnB75L+VGs8dRQGDd84sBg8jfpa/zytaq+mrD0iNd8DOOLT6yf
+	 KhP4o4L0CpF6K8/vFAyenpU/NIsYa3zx7Ynylm/222hnC8+GWRK0Tz4o8roWaioUV65HK
+	 uiMsvTL/QGLP6QF6PDkk8Ua4PB88VAR8Y/70uGsAXKEXyCugJEwwWq/Z1KjSiYTlkHIxF
+	 UFPfo8DWva2DmeWlU/Zo7BZw8Vpc+yooBpvC/z0Lz3m5SqtYAgy1hvcn3Ra5nlKpymYAf
+	 VcG4p27wK7/KUHznctqBN6JO1P/h5BxDpbN1loey1ltVS7yw4cAtbR1F8ptnhdVAEiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1vlKTWE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XV6xWeIV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226EA606A68A;
-	Fri, 18 Dec 2026 16:22:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338FF606A6B0;
+	Fri, 18 Dec 2026 16:23:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1vlKTWE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5FD1F000E4;
-	Fri, 18 Dec 2026 16:22:08 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XV6xWeIV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F031F000DB;
+	Fri, 18 Dec 2026 16:23:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610931;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	s=k20260515; t=1797610988;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B1vlKTWE4ykyBn22PYE3CplWDKzgEI01Uz5MksvQTVu4nQjsTLqiImGtXxk0ptIgp
-	 YsfDthkr72pbvTfj8o8ReU3mCw1MktByauZCz+nefEMXpdlz7dSck1003PUWuEi+W0
-	 /urjE5DfBZuQP5jK/Doqkt7vaedum/KdMAhAf0Hp18m9ehA5su0TJ8NEfA7JjqzHUO
-	 Wbb0wtC1a7pXvbo0dzqb3zJIDlHNy+TMecWb5K4pZTCcVC4mq1kuOgcbvsDKxjYkjn
-	 NQ0F9QYZfQbxs3d/YIUftWJgaeRiU7+p29aIhsGNfPG37GPUpUGxbD1UR6+7hhwiQr
-	 W3Q34+DJ8xhUw==
+	b=XV6xWeIVKKIPKtOHbi4DTsge90B3dB1Zu3yHkGxxsm3GW7VRDP0Hh5UBrrzErq8S7
+	 bVrPuZhrJba4WMU7Dx62cGX491K43kxbYhRN0D2Vy3vS20ueZEF0g/6ysjJtrdGTWg
+	 Qq7GTI/aga8+PQGXSnlHHBJsRgmHXlV2Jp4WeJLpizeMFhRLH4GwtKSQuc0feWzZPb
+	 4kdh8ahW9XtMRHNCPngfWdHVkGzxpWHifti3xaIONsOSxPpNsJbihXXQ+WsQwddDe2
+	 h35zN+MEFIUzjbwmVUbZnTZlW6fvypVp2oJpPVfSGaUmkRcciKRq04AQYVy1h79AK/
+	 Ujfgo04Am5dLA==
 From: netdev-bot+sinfo@kernel.org
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+To: Thomas Fourier <fourier.thomas@gmail.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Jacob Keller <jacob.e.keller@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
  Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
  Jesper Dangaard Brouer <hawk@kernel.org>,
  John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Jose Abreu <Jose.Abreu@synopsys.com>,
- Ong Boon Leong <boon.leong.ong@intel.com>, Simon Horman <horms@kernel.org>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- Matthew Gerlach <matthew.gerlach@altera.com>,
- Boon Khai Ng <boon.khai.ng@altera.com>, Russell King <linux@armlinux.org.uk>,
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
- Peilin He <he.peilin@zte.com.cn>, Nicolai Buchwitz <nb@tipi-net.de>
-Subject: 
- Re: [PATCH net-next v16 0/5] net: stmmac: introduce XDP rx multi-buff support
-Date: Fri, 18 Dec 2026 16:22:08 +0000
-Message-ID: <179761092846.382735.9681343076371487738@kernel.org>
-In-Reply-To: <20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com>
-References: <20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com>
+ Stanislav Fomichev <sdf@fomichev.me>, Michal Kubiak <michal.kubiak@intel.com>,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH net] ice: unmap the fragments of redirected XDP frames
+Date: Fri, 18 Dec 2026 16:23:07 +0000
+Message-ID: <179761098744.382735.6367462886115926125@kernel.org>
+In-Reply-To: <20261218102918.88855-1-fourier.thomas@gmail.com>
+References: <20261218102918.88855-1-fourier.thomas@gmail.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -86,6 +77,10 @@ Hi!
 
 This is an automated message. This series looks like a fix, but its
 commit messages seem to be missing some information:
+
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
  - What hardware the change was tested on. For driver fixes please
    mention the device (and if relevant firmware version) used for
