@@ -1,53 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615330;
-	b=CmvUdDH2Gyo3zgR+JHwgIGqSdPQi3EbBoFWbxmvwvFwRK2IfqkwumWD3vE3C0QUpTmUw
-	 QCGQl5cc0TzgZf0a4kEHPOF5jxI4vGsj1SRgLfpGdtvt1bZgXgF0gZZZTlOSw+zYuJs/E
-	 hcCXXtRaWyJh1VK/VQQBuznW8ycPzjOJbYtg43eLeSWyS8b2eyFFY79W+VG312Dv5iVI/
-	 0arHISy+U5puph/G4gbufk4HghPHeEtQV9+kQsXamKudqnoapT8ymtRmNY5oy0eiSh82d
-	 ExXywaI2vPf72Er1uJTR8bwriEVq4yMMdwlmBJTzYkdK+VaJa9+CbaYmfo2PRuEVWpw==
+	t=1797615383;
+	b=xNTWLqFPkA/NJoYyLxMJsLJCgB/pbwW7uuNhYFnbIdijje/eZdNMOnJadw69saywpjER
+	 ze+QI/TWBy4mEdhbjgtXi2qnMyyS0eodTAruyl0AK5HqnR5NnGCdnDpbBxKe2Uic1zyN6
+	 2SIV7lsrmhMuphy/E3qhIpLHhMNPps9TV1XeiLTu1Du8WkN5jo/t4bJpOi42cWMw7ULnh
+	 7/mvcfscH+i+R1iOTUDMKpkHVAyHaiXvSDZ+K854zimQ9+/z2NlqZ6UAh75wXMHfjLFIY
+	 5UyaIgXYt3n9PHI8mian95CC7YLPAq3noG3zdixDxm504Yn/F1MHYbEo8enFUiKgJoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615330;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=aVWps0iMqWTnr1dqsdecL4G88JyK4h5tP/QkYLP+/gk=;
-	b=liYXL9V4oC/4+X7IcyJz1w7AFPrVWRGWYKFKMZk1mPOOUMhtmW9V5QpOu0vOdYUm5SPc
-	 TabmCwy5mwS43/Vs7fh0hATylDBovva93X2Q6JGWVKQt2z4q9i4AsQaJlCEs7IyTbApWh
-	 brFyuc8HBHn/Y1DupcgOXuQN966pR4A/YtWNfMDZ+YwzsRPmVPLwuAYHUvTkCa8dHoWNv
-	 any+BZTZ/1QDe6oYw7jwC1pRJeXqTA6UNuzKGUlKeZRIgaidIW1ogXwo5WPjrrUmJ987e
-	 PIJlf+sY4hyqz3rS0StUNTY5Cg4yWbxtuePRIrNU9+6iJPPUFykm6Gm7zXI3VSyh0IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615383;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=IB7gV1gG5YfkXgwMSgT9tvz6uVjZDaZNCw29XiwvIgY=;
+	b=FhIAOmx8U5hYCCgD+k8hVhv1rBCTWSfHAAZnoAO24HO0+IgF21fnKVXt/7edb6nloomP
+	 iEejXPQl/kFSojKen1ViSOC4cqz38U18PtDj2jiidstJhb4t8FelHEURc0+EXyvdNNEdz
+	 62qL0A/3+B9UMeCIciLhsQsRRJhBNt+LdhzXcbNvmiehvdRgCPXqFVX+HEFAIj46OcgE2
+	 lPYFrGqcxWM58hKDKfbM/Ua29trd3KJbZk4HtUP/twTgwpgxQDZK+gmnf63NzM5ZulZPC
+	 vSg927vfPFDKSXknw9JB2OQlbI2TR5TIBSXE735TjiXRob9fCnArM5xCzgMVXzClz6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=No6fUi4g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgC4YbXt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B059F606A338;
-	Fri, 18 Dec 2026 17:35:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E931D606A32D;
+	Fri, 18 Dec 2026 17:36:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=No6fUi4g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E351F000D9;
-	Fri, 18 Dec 2026 17:35:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgC4YbXt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57721F000DA;
+	Fri, 18 Dec 2026 17:36:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615330;
-	bh=aVWps0iMqWTnr1dqsdecL4G88JyK4h5tP/QkYLP+/gk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=No6fUi4gY3VfNBRZcjcT2oEY1VNEJs7SlMqVLfs0Lt4WBU8trOH9BatpKe0XBu/Rz
-	 C8IE73b1QFpdRHNK3Pq6tzUaEXGuxVnzW7Mjgk013KLnEfo5jYHThpX3D5nFAQWJoh
-	 9Fn0kVGNo+J0u+5LOTW94rZNN8AAU/Uu+Q+l7+y6ZDvCvWIzZcWrBmswVnaA3+Ejii
-	 3NZ8ngHqx+xfC1tld3oP6CKDcmSlvZTzNzcjeIvlv8bu+pUkURb7bajsPPUcMH0ejH
-	 CMxNgFN+FWFJL/n0F/SQeLTenbugmdkmohQYI7/XwNwzVfE4IbFXzffzd63xGXIGNI
-	 /b4KjL626B35Q==
-Date: Fri, 18 Dec 2026 07:35:29 -1000
-Message-ID: <623c31de3a0cb08bbb168a2a44009b9a@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Mahdi Alizadeh <alizademhdi@gmail.com>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>, Josh Don <joshdon@google.com>, Barret Rhoden <brho@google.com>, Hao Luo <haoluo@google.com>, sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tools/sched_ext: scx_simple, scx_sdt: Clear SCX_WAKE_SYNC in select_cpu
-In-Reply-To: <20261216200009.99151-1-alizademhdi@gmail.com>
-References: <20261216200009.99151-1-alizademhdi@gmail.com>
+	s=k20260515; t=1797615382;
+	bh=IB7gV1gG5YfkXgwMSgT9tvz6uVjZDaZNCw29XiwvIgY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YgC4YbXtUKmfmORiD9X8LMiwQ20nQZ3RvoxVicOsevOiqJYxZwXQ3SflePzhBvKL9
+	 b8bJ53PNnAkhrgVM6OyuLefDVJy+27ifLzNsfojq5cmBjsdr7gYLP46G5H4T5WerxB
+	 Cu9v5ebZ8vvpU1RJSG1HjoK+Lgj5natwBwPGPE8ZMiNFpcBZjyB4X0l07lVnI193BD
+	 bJPGV/kRmNiz/Q+rGfVTOnhiNN6//nd8vI5u41KhP+1+gaUd1q74Gl3rMJy6C5X63a
+	 BpdbL/56UKERQpPwWJM0wCDei+e9T37124tdO9X8YegZdWmxT+JpomCDlrwQ3Ioz2y
+	 +QaaePEPW9Zww==
+Date: Fri, 18 Dec 2026 17:36:09 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
+	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
+	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
+	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH v2 3/5] mm/vma: handle !CONFIG_MMU consistently in VMA
+ locking APIs
+Message-ID: <ayVu9RAJBr1pJBN5@gremlin>
+References: <20261217155756.3506853-1-surenb@google.com>
+ <20261217155756.3506853-4-surenb@google.com>
+ <ayVHNPdWoUnB2ebI@gremlin>
+ <CAJuCfpGdHkiNt3upOcmverxfAx6-W3sjk3NbgqUEjfg1Obw_gg@mail.gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,23 +69,15 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <CAJuCfpGdHkiNt3upOcmverxfAx6-W3sjk3NbgqUEjfg1Obw_gg@mail.gmail.com>
 
-Hello, Mahdi.
+On Fri, Dec 18, 2026 at 08:34:13AM -0800, Suren Baghdasaryan wrote:
+> If what you mean is eliminatig ERR_PTR return then it's done later in
+> the series for this function.
 
-On Wed, Dec 16, 2026 at 12:00:09PM -0800, Mahdi Alizadeh wrote:
-> Clear SCX_WAKE_SYNC from the flags passed to scx_bpf_select_cpu_dfl().
-> A CPU it then returns with @is_idle set was idle and has been claimed
-> for the task, so the local insert can't land behind a running waker,
-> and the CPU calls ops.dispatch() again as soon as its task stops.
-
-Wouldn't adding a comment be enough here? These are example schedulers and
-don't have to be fully correct, and it's more useful for them to
-demonstrate sync wakeups. A real scheduler that does sync wakeups would
-need to keep track of the tasks that can only run on that CPU but aren't on
-its local DSQ.
-
-Thanks.
+Yeah, that's what I meant, and I saw that obviously only after having said
+this :P Thanks!
 
 --
-tejun
+Cheers, Lorenzo
