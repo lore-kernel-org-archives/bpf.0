@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581966;
-	b=TOx86uV/1rru8o/2Oe5NQX+BoTqB2nDIvoDAGSLE3sdTxdTTKBsy4eTC8f+dsO206VXq
-	 0CT9WfPEhaacZjmpf70TZ7iY0zMbqe0WGf/Nktm5MyWPd3ty3l0My8bexs1iAu3Om8QfP
-	 QljeL0GVqCvBj+3uJpcMf/k+QAb2k6e9Ls55BEy9yb/qTVf08Bf4/ABDCvMjXwTShsQq9
-	 QDr7ENMDX4NJsahNnHyW0jFKGzOPyud6LfpHWHPcMrSxMl5bTimPBk+YSgLaaa+NTEqt+
-	 ZM3j8Z9nzAndNZo6Tqx1Gt9TkrtbWw8lpD1toz9tFEwY7UTWeW3KWUY6JH/lM9ZyVUg==
+	t=1797582837;
+	b=GN20OWIazfDqRE3vJ/Ur4rzj3ifyF91vu7NoQYyDvkODVNHUwRSCHg4hWtb4RBJvQgk9
+	 gucuWTEe9J6Bf6pD5ttq0JdYsFmx5k30OJz77xr7YVoeXQQ9QccnhGRQCPr1aUOf6zMAh
+	 Zbs/ZTbf/jSAfXNxJs2iBxqHIB+lLC0jlotzdm6ioRItn1pLk81D0rZjWgYKZzrpCdq22
+	 VPW5G3eaKVE257Jz43m61pvywPAB6FN5OZbMJdUH11V5UivAXO96G2CDjjC1moEVQUEJm
+	 O2/jF2KGMWCl9R22/TeKiJdBxBTI5natAGE2lryU/fv0XXXGw4B5/gDbQ9ra30Ua+pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581966;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582837;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/rwEO9c5CE0ktcBRIvJrfGzpYfi2F7NCHQThSMRqHvA=;
-	b=K+li3K6mluMkQOc3H427blo/d2NVX3/atgB/Kc6paliyra5HEndCDSOI8AwbC5QOn/kh
-	 +Q6L1LHe7yy0kNdV80jwCSsWDpZPW+aL2bw/QEOwiMq5FWItImZoYZiPBm8AaLt0KJR8Q
-	 eWur6K4ZIK6G9SF/5emkKLaOx2FCycwv+GrnaS0gMcrYrySvnTwnmFwaXZJ16kNDZ98OL
-	 +gPFO05H1LxXj1IOC8n8e0qAlyzmC8xOioqUXrhSlBGc++FJ5Rtw2gMJ1MjEhPklTyZDh
-	 rPE4GYtFgWASdlWcFP8PhBTBAAr6onn9qoXDzPbdDpzsHceVS76wfJV+fLto+IE1LEg==
+	bh=mzByG5F1nAAsUmsxOcNyRBYkJpZQPUIOKU6iszL+lvg=;
+	b=irM3azKS0DrjURE/tT2weShPcspcl7fm9407V8Wg2YL5AUk7VRNxvS/lXjOS3W8HdvSu
+	 32rf3FacB/VM4O+qYydRcOfMj//Etz5RqG85IyGoljYwqG09efddhG2tV8rQ6wr1omcdt
+	 2aJbBbTSdiDbVUFINf542Ze7jqbiQoYfzB258HIyzlcs7ddEuJ4hqEP6SZvSik8ysGOj6
+	 2tS1+wzqIAov2HnkkfWU31YC8RmeZi8jSGR8GSI4t3Ubmd7Ln7+40+4iocXdbD5UPTAfC
+	 qkmx4lX0QrV1FiSR45f/93F1Im3eV04AGsAgAlejzBytXsceAPFEYsvk+bKpTmq5oBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X30gvGsr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N6QHkDNR;
+	arc=none smtp.remote-ip=95.215.58.71
+Received: from mta1.migadu.com (out-71.mta1.migadu.com [95.215.58.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67409606A32E;
-	Fri, 18 Dec 2026 08:19:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB550606A339
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 08:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB550606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X30gvGsr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2841F000DA;
-	Fri, 18 Dec 2026 08:19:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581966;
-	bh=/rwEO9c5CE0ktcBRIvJrfGzpYfi2F7NCHQThSMRqHvA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X30gvGsrhiXllfk+Kyrp7XgD6p0ZNWW2QrMGgCY2vV2Fi30jOx9bt4+d8pT/LUXOU
-	 fzWfqkjMAT8j7+KgaGoVrUucevIDiI5cviSTr72REaNOs9+Ua44MPiIOuMYZPPbF9Q
-	 KRE1SX/cZHyINvLr42A1PD0JzTzBOPK64xLRwOGWM6DJ+INhhRv1PWulN/vfOhRhd7
-	 OvgAwk6hxRmUbj7lwId3Pl9LqyaDwv6I6Bpa4PglwbPNaTIEO+K5E4nO/jQJZMcN7F
-	 iYU5TFeDFVdyjg+ZIVrbT4dLRMv4cO+x5TZnOydM1QBzSl4quL9M2nvSBf98GpXWRK
-	 NS17IBViv8RNg==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Shuah Khan <shuah@kernel.org>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 2/2] selftests: xsk: drop the zero-copy tailroom
-Date: Fri, 18 Dec 2026 09:19:03 +0100
-Message-ID: <20261218081905.831289-3-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218081905.831289-1-bjorn@kernel.org>
-References: <20261218081905.831289-1-bjorn@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N6QHkDNR
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=NhUfVbR51swnttzmq4uBEeOfpuo1jyUihia98FmWzIo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797582833; v=1; x=1798187633;
+ b=N6QHkDNRDIUDvcJkoBNlr9dylTVo/3T8eAndIL/3D81zvBlqRRb8djsp79Ga9LrG3tj1OxfU
+ jPx+tSjs3IJd7jJ9zT9fHyltc+nDzMk2mbtrSUBTNMGmauREZ6ivkf18YKj7TuQEOfya6022+Du
+ 30dcRac54RxbvxTFWsp2LJPQ=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a76f3d825728ad3d;
+	Fri, 18 Dec 2026 08:33:53 +0000
+X-Mizu-Trace-ID: a76f3d825728ad3d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <33b0492b-e53e-4ed5-a586-dc3ec525b1de@linux.dev>
+Date: Fri, 18 Dec 2026 16:33:47 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -85,171 +58,459 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 08/13] cgroup: Add css_proc_iter and list cgroup.procs
+ through it
+To: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
+ Zhan Xusheng <zhanxusheng1024@gmail.com>, Michal Hocko <mhocko@suse.com>
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-9-tj@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261215205342.1042564-9-tj@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The previous patch gives zero-copy buffers the whole chunk, and the
-UMEM headroom limit no longer counts the shared info. RX_DROPPED still
-leaves room for the shared info when it sets the largest headroom, so
-it no longer tests the limit. XDP_ADJUST_TAIL_GROW_MULTI_BUFF takes the
-shared info off what the last fragment may grow by, but a fragment
-never held it.
 
-Drop the shared info from both cases, and with it the expected veth
-failure of RX_DROPPED when the max_skb_frags sysctl is not 17.
-RX_DROPPED now fails on kernels without the previous patch.
 
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
+On 12/16/2026 4:53 AM, Tejun Heo wrote:
+> cgroup.procs is produced by walking tasks and picking the leaders, so it
+> lists a process where its leader is. When a process is migrated while its
+> leader is exiting, the leader stays in the old cgroup, and cgroup.procs
+> lists the process there and not where its threads are.
+> 
+> Add css_proc_iter, which walks the processes that belong to a css, and
+> switch cgroup.procs to it. The iterator yields the signal_struct of each
+> process, pinned until the next step. A process is now listed in the cgroup
+> its css_set is in, which is where its threads were migrated to.
+> 
+> A walk shows live processes by default, as before. CSS_PROC_ITER_WITH_DEAD
+> also shows a process all of whose tasks are exiting, for as long as any of
+> them is on a css_set task list.
+> 
+> css_proc_iter is built on css_set_iter like css_task_iter is. A process's
+> entry can move or go away between two steps of a walk, and
+> css_set_skip_iters() moves the iterators which are about to visit it to the
+> next entry first. It is called from cgroup_signal_free(), which is inline in
+> cgroup.h, so make it available there. A process which stays in the css
+> throughout a walk is visited at least once.
+> 
+> There is one exception, which walks of tasks already have. A walk of a
+> thread root can miss a process if one of its tasks is moved on a cgroup1
+> hierarchy meanwhile, as the process can then move to a css_set which the
+> walk has passed. See find_existing_css_set().
+> 
+> cgroup_file_ctx gets ->procs.proc_iter for cgroup.procs. The task iterator
+> next to it is only used by cgroup.threads now and becomes ->procs.task_iter.
+> cgroup_threads_start() is the only caller of __cgroup_threads_start() left
+> and absorbs it.
+> 
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> Cc: Oleg Nesterov <oleg@redhat.com>
+> Cc: Michal Hocko <mhocko@suse.com>
 
- tools/testing/selftests/drivers/net/xsk.py       | 11 +----------
- tools/testing/selftests/net/lib/xsk/test_xsk.c   | 10 ++++------
- tools/testing/selftests/net/lib/xsk/test_xsk.h   |  2 --
- tools/testing/selftests/net/lib/xsk/xskxceiver.c | 15 +--------------
- 4 files changed, 6 insertions(+), 32 deletions(-)
+Walking the processes directly makes the logic much clearer than
+picking the leaders out of a task walk. I don't see any functional
+issue in this patch.
 
-diff --git a/tools/testing/selftests/drivers/net/xsk.py b/tools/testing/selftests/drivers/net/xsk.py
-index ebde81fa5140..62b64dec9afa 100755
---- a/tools/testing/selftests/drivers/net/xsk.py
-+++ b/tools/testing/selftests/drivers/net/xsk.py
-@@ -20,9 +20,7 @@ network namespace of its own. Each case runs with the local endpoint
- receiving in SKB and in DRV mode, e.g. test_xsk.drv_SEND_RECEIVE. The cases
- in VETH_XFAIL cannot pass over veth and are expected failures without being
- run. Only the initial network namespace has the net.core.max_skb_frags
--sysctl, so the remote endpoint assumes the default of 17. The cases in
--TAILROOM_CASES size the UMEM tailroom of each endpoint by its own value, so
--they are expected failures if the sysctl is not 17.
-+sysctl, so the remote endpoint assumes the default of 17.
- 
- With NETIF, the local endpoint runs in zero-copy mode once in each role that
- a case lists, e.g. test_xsk.rx_SEND_RECEIVE. It binds to the last queue of
-@@ -97,9 +95,6 @@ VETH_XFAIL = {
-     (None, "HW_SW_MIN_RING_SIZE"): "veth has no HW rings",
-     (None, "HW_SW_MAX_RING_SIZE"): "veth has no HW rings",
- }
--# Cases not in VETH_XFAIL that size the UMEM tailroom by
--# net.core.max_skb_frags.
--TAILROOM_CASES = ("STAT_RX_DROPPED",)
- 
- 
- @dataclass
-@@ -170,10 +165,6 @@ def _setup_veth(case):
- 
-     reason = VETH_XFAIL.get((case.mode, case.name),
-                             VETH_XFAIL.get((None, case.name)))
--    if not reason and case.name in TAILROOM_CASES and \
--       max_skb_frags != DEFAULT_SKB_FRAGS:
--        reason = (f"the remote endpoint takes max_skb_frags as "
--                  f"{DEFAULT_SKB_FRAGS}, not {max_skb_frags}")
-     if reason:
-         raise KsftXfailEx(reason)
-     # An skb takes a descriptor for its linear part and one per frag.
-diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.c b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-index 2aadb95c61fa..e46a9c50bc51 100644
---- a/tools/testing/selftests/net/lib/xsk/test_xsk.c
-+++ b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-@@ -2212,17 +2212,16 @@ int testapp_headroom(struct test_spec *test)
- int testapp_stats_rx_dropped(struct test_spec *test)
- {
- 	struct xsk_umem_info *umem = test->ifobj_rx->xsk->umem;
--	u32 umem_tr = xsk_get_cap(test, umem_tailroom);
- 
- 	if (test->mode == TEST_MODE_ZC) {
- 		ksft_print_msg("Can not run RX_DROPPED test for ZC mode\n");
- 		return TEST_SKIP;
- 	}
- 
--	if (pkt_stream_replace_half(test, (MIN_PKT_SIZE * 3) + umem_tr, 0))
-+	if (pkt_stream_replace_half(test, MIN_PKT_SIZE * 3, 0))
- 		return TEST_FAILURE;
- 	umem->frame_headroom = umem->frame_size -
--		XDP_PACKET_HEADROOM - (MIN_PKT_SIZE * 2) - umem_tr;
-+		XDP_PACKET_HEADROOM - (MIN_PKT_SIZE * 2);
- 	if (pkt_stream_receive_half(test))
- 		return TEST_FAILURE;
- 	test->ifobj_rx->validation_func = validate_rx_dropped;
-@@ -2855,12 +2854,11 @@ int testapp_adjust_tail_grow_mb(struct test_spec *test)
- 	 * pkt_len, expect that it will be broken down to 2 descs each
- 	 * with 3k payload;
- 	 *
--	 * 4k is truesize, 3k payload, 256 HR, 320 TR;
-+	 * 4k is truesize, 3k payload, 256 HR;
- 	 */
- 	grow_size = XSK_UMEM__MAX_FRAME_SIZE -
- 		    XSK_UMEM__LARGE_FRAME_SIZE -
--		    XDP_PACKET_HEADROOM -
--		    xsk_get_cap(test, umem_tailroom);
-+		    XDP_PACKET_HEADROOM;
- 	test->mtu = MAX_ETH_JUMBO_SIZE;
- 
- 	return testapp_adjust_tail(test, grow_size, XSK_UMEM__LARGE_FRAME_SIZE * 2);
-diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.h b/tools/testing/selftests/net/lib/xsk/test_xsk.h
-index 872e15206b48..341eebc42fe7 100644
---- a/tools/testing/selftests/net/lib/xsk/test_xsk.h
-+++ b/tools/testing/selftests/net/lib/xsk/test_xsk.h
-@@ -31,7 +31,6 @@
- #define USLEEP_MAX			10000
- 
- #define MAX_SKB_FRAGS_PATH "/proc/sys/net/core/max_skb_frags"
--#define SMP_CACHE_BYTES_PATH "/sys/devices/system/cpu/cpu0/cache/index0/coherency_line_size"
- 
- extern bool opt_verbose;
- /* The smallest test packet, set by xsk_set_flow() */
-@@ -133,7 +132,6 @@ struct xsk_caps {
- 	u32 flags;
- 	u32 xdp_zc_max_segs;
- 	u32 max_skb_frags;
--	u32 umem_tailroom;
- 	u32 tx_max_pending;
- 	u8 mac[ETH_ALEN];
- };
-diff --git a/tools/testing/selftests/net/lib/xsk/xskxceiver.c b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-index bc92de5e8323..04a85da566bd 100644
---- a/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-+++ b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-@@ -519,7 +519,6 @@ static int setup_peer(struct ifobject *local, struct ifobject *shadow,
- 
- int main(int argc, char **argv)
- {
--	u32 cache_line_size, max_frags, umem_tailroom;
- 	struct ifobject *ifobj_tx, *ifobj_rx;
- 	const struct test_spec *test_to_run;
- 	struct ifobject *shadow_ifobj;
-@@ -527,6 +526,7 @@ int main(int argc, char **argv)
- 	struct xsk_peer *peer = NULL;
- 	struct test_spec test = {};
- 	int ret = TEST_FAILURE;
-+	u32 max_frags;
- 	u32 caps;
- 	int err;
- 
-@@ -546,12 +546,6 @@ int main(int argc, char **argv)
- 	/* Line-buffer stdout so verdicts reach a capturing launcher live. */
- 	ksft_print_header();
- 
--	cache_line_size = read_procfs_val(SMP_CACHE_BYTES_PATH);
--	if (!cache_line_size) {
--		ksft_print_msg("Can't get SMP_CACHE_BYTES from system, using default (64)\n");
--		cache_line_size = 64;
--	}
--
- 	max_frags = read_procfs_val(MAX_SKB_FRAGS_PATH);
- 	if (!max_frags) {
- 		ksft_print_msg("Can't get MAX_SKB_FRAGS from system, using default (17)\n");
-@@ -560,13 +554,6 @@ int main(int argc, char **argv)
- 	ifobj_tx->caps.max_skb_frags = max_frags;
- 	ifobj_rx->caps.max_skb_frags = max_frags;
- 
--	/* 48 bytes is a part of skb_shared_info w/o frags array;
--	 * 16 bytes is sizeof(skb_frag_t)
--	 */
--	umem_tailroom = ALIGN(48 + (max_frags * 16), cache_line_size);
--	ifobj_tx->caps.umem_tailroom = umem_tailroom;
--	ifobj_rx->caps.umem_tailroom = umem_tailroom;
--
- 	test_to_run = find_test(opt_run_test);
- 	if (!test_to_run) {
- 		ksft_print_msg("Error: test %u does not exist.\n", opt_run_test);
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
+
+> ---
+>   include/linux/cgroup.h          |  19 +++
+>   kernel/cgroup/cgroup-internal.h |   3 +-
+>   kernel/cgroup/cgroup.c          | 223 +++++++++++++++++++++++++++-----
+>   3 files changed, 213 insertions(+), 32 deletions(-)
+> 
+> diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+> index 098f63ebe547..4592d78c21de 100644
+> --- a/include/linux/cgroup.h
+> +++ b/include/linux/cgroup.h
+> @@ -95,6 +95,18 @@ struct css_task_iter {
+>   	struct task_struct		*cur_task;
+>   };
+>   
+> +enum css_proc_iter_flags {
+> +	CSS_PROC_ITER_WITH_DEAD = (1U << 0), /* include processes with no live task */
+> +};
+> +
+> +/* a css_proc_iter should be treated as an opaque object */
+> +struct css_proc_iter {
+> +	struct css_set_iter		csi;
+> +	unsigned int			flags;
+> +
+> +	struct signal_struct		*cur_sig;
+> +};
+> +
+>   enum cgroup_lifetime_events {
+>   	CGROUP_LIFETIME_ONLINE,
+>   	CGROUP_LIFETIME_OFFLINE,
+> @@ -202,6 +214,7 @@ void cgroup_task_release(struct task_struct *p);
+>   void cgroup_task_free(struct task_struct *p);
+>   
+>   void put_css_set_locked(struct css_set *cset);
+> +void css_set_skip_iters(struct css_set *cset, struct list_head *node);
+>   
+>   int cgroup_init_early(void);
+>   int cgroup_init(void);
+> @@ -230,6 +243,11 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+>   struct task_struct *css_task_iter_next(struct css_task_iter *it);
+>   void css_task_iter_end(struct css_task_iter *it);
+>   
+> +void css_proc_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+> +			 struct css_proc_iter *it);
+> +struct signal_struct *css_proc_iter_next(struct css_proc_iter *it);
+> +void css_proc_iter_end(struct css_proc_iter *it);
+> +
+>   /**
+>    * css_for_each_child - iterate through children of a css
+>    * @pos: the css * to use as the loop cursor
+> @@ -677,6 +695,7 @@ static inline void cgroup_signal_free(struct signal_struct *sig)
+>   	WARN_ON_ONCE(sig->cset_nr_tasks);
+>   
+>   	guard(spinlock_irqsave)(&css_set_lock);
+> +	css_set_skip_iters(signal_css_set(sig), &sig->cset_node);
+>   	list_del(&sig->cset_node);
+>   	put_css_set_locked(signal_css_set(sig));
+>   }
+
+cgroup_signal_free() being inline makes put_css_set_locked() and
+css_set_skip_iters() part of include/linux/cgroup.h. Its only caller is
+free_signal_struct(), which is not a hot path. Would it be better to
+move it to cgroup.c, so that both can stay internal to cgroup?
+
+> diff --git a/kernel/cgroup/cgroup-internal.h b/kernel/cgroup/cgroup-internal.h
+> index 1b86bba4e18a..c4d230482d84 100644
+> --- a/kernel/cgroup/cgroup-internal.h
+> +++ b/kernel/cgroup/cgroup-internal.h
+> @@ -75,7 +75,8 @@ struct cgroup_file_ctx {
+>   
+>   	struct {
+>   		bool			started;
+> -		struct css_task_iter	iter;
+> +		struct css_task_iter	task_iter;	/* cgroup.threads */
+> +		struct css_proc_iter	proc_iter;	/* cgroup.procs */
+>   	} procs;
+>   
+
+cgroup.procs only uses proc_iter and cgroup.threads only uses
+task_iter, and each open file has its own cgroup_file_ctx. Can they
+be put in a union?
+
+struct {
+	bool                    started;
+	union {
+		struct css_task_iter    task_iter;      /* cgroup.threads */
+		struct css_proc_iter    proc_iter;      /* cgroup.procs */
+		};
+	} procs;
+
+>   	struct {
+> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+> index a6816c01550c..5e9bbde6c093 100644
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
+> @@ -864,7 +864,7 @@ static void css_set_update_populated(struct css_set *cset, bool populated)
+>    * The entry at @node is leaving a list of @cset. Advance the iterators which
+>    * are pointing to it so that they can resume at the next position.
+>    */
+> -static void css_set_skip_iters(struct css_set *cset, struct list_head *node)
+> +void css_set_skip_iters(struct css_set *cset, struct list_head *node)
+>   {
+>   	struct css_set_iter *csi;
+>   
+> @@ -979,6 +979,7 @@ static void css_set_move_proc(struct signal_struct *sig, struct css_set *to_cset
+>   	if (from_cset == to_cset)
+>   		return;
+>   
+> +	css_set_skip_iters(from_cset, &sig->cset_node);
+>   	get_css_set(to_cset);
+>   	rcu_assign_pointer(sig->css_set, to_cset);
+>   	list_move_tail(&sig->cset_node, &to_cset->procs);
+> @@ -5635,15 +5636,132 @@ void css_task_iter_end(struct css_task_iter *it)
+>   		put_task_struct(it->cur_task);
+>   }
+>   
+> -static void cgroup_threads_release(struct kernfs_open_file *of)
+> +/**
+> + * css_proc_iter_advance - Advance a process iterator by one process
+> + * @it: the iterator to advance
+> + *
+> + * Return the next process which @it should visit and move @it past it, or %NULL
+> + * if the walk is over. See css_task_iter_advance() for how ->csi.pos is used.
+> + */
+> +static struct signal_struct *css_proc_iter_advance(struct css_proc_iter *it)
+> +{
+> +	struct signal_struct *sig;
+> +
+> +	lockdep_assert_held(&css_set_lock);
+> +repeat:
+> +	if (!it->csi.pos)
+> +		return NULL;
+> +
+> +	/* walk ->procs of the css_set, then move on to the next css_set */
+> +	if (it->csi.pos == &it->csi.cur_cset->procs) {
+> +		css_set_iter_next(&it->csi);
+> +		goto repeat;
+> +	}
+> +
+> +	sig = list_entry(it->csi.pos, struct signal_struct, cset_node);
+> +	it->csi.pos = it->csi.pos->next;
+> +
+> +	/*
+> +	 * Hide processes with no live task by default. CSS_PROC_ITER_WITH_DEAD
+> +	 * shows them for as long as any of their tasks is on a css_set task
+> +	 * list.
+> +	 */
+> +	if (it->flags & CSS_PROC_ITER_WITH_DEAD) {
+> +		if (!sig->cset_nr_tasks)
+> +			goto repeat;
+> +	} else if (!atomic_read(&sig->live)) {
+> +		goto repeat;
+> +	}
+> +
+> +	return sig;
+> +}
+> +
+> +/**
+> + * css_proc_iter_start - Initiate process iteration
+> + * @css: the css to walk processes of
+> + * @flags: CSS_PROC_ITER_* flags
+> + * @it: the process iterator to use
+> + *
+> + * Initiate iteration through the processes which belong to @css, see
+> + * signal_css_set(). A process which stays in @css throughout the iteration is
+> + * visited at least once. One which is migrated may be visited more than once or
+> + * not at all.
+> + *
+> + * As with tasks, a process in a thread root can be missed if one of its tasks
+> + * is moved on a cgroup1 hierarchy during the iteration. See
+> + * find_existing_css_set().
+> + *
+> + * The caller can call css_proc_iter_next() to walk through the processes until
+> + * the function returns NULL. On completion of iteration, css_proc_iter_end()
+> + * must be called.
+> + */
+> +void css_proc_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+> +			 struct css_proc_iter *it)
+> +{
+> +	memset(it, 0, sizeof(*it));
+> +
+> +	guard(spinlock_irqsave)(&css_set_lock);
+> +
+> +	it->flags = flags;
+> +	/* processes are on domain css_sets, there's nothing on threaded ones */
+> +	css_set_iter_start(&it->csi, css, false, offsetof(struct css_set, procs));
+> +	css_set_iter_next(&it->csi);
+> +}
+> +
+> +/**
+> + * css_proc_iter_next - Return the next process for the iterator
+> + * @it: the process iterator being iterated
+> + *
+> + * Return the signal_struct of the next process, or %NULL when the iteration
+> + * reaches the end. The signal_struct stays pinned until the next call or
+> + * css_proc_iter_end().
+> + */
+> +struct signal_struct *css_proc_iter_next(struct css_proc_iter *it)
+> +{
+> +	struct signal_struct *sig;
+> +
+> +	if (it->cur_sig) {
+> +		put_signal_struct(it->cur_sig);
+> +		it->cur_sig = NULL;
+> +	}
+> +
+> +	guard(spinlock_irqsave)(&css_set_lock);
+> +
+> +	/*
+> +	 * @sig passed the filters, so one of its tasks is on a css_set task
+> +	 * list and can't be freed while css_set_lock is held. The task holds a
+> +	 * reference on @sig.
+> +	 */
+> +	sig = css_proc_iter_advance(it);
+> +	if (sig)
+> +		it->cur_sig = get_signal_struct(sig);
+> +
+> +	return it->cur_sig;
+> +}
+> +
+> +/**
+> + * css_proc_iter_end - Finish process iteration
+> + * @it: the process iterator to finish
+> + *
+> + * Finish process iteration started by css_proc_iter_start().
+> + */
+> +void css_proc_iter_end(struct css_proc_iter *it)
+> +{
+> +	css_set_iter_end(&it->csi);
+> +
+> +	if (it->cur_sig)
+> +		put_signal_struct(it->cur_sig);
+> +}
+> +
+> +static void cgroup_procs_release(struct kernfs_open_file *of)
+>   {
+>   	struct cgroup_file_ctx *ctx = of->priv;
+>   
+>   	if (ctx->procs.started)
+> -		css_task_iter_end(&ctx->procs.iter);
+> +		css_proc_iter_end(&ctx->procs.proc_iter);
+>   }
+>   
+> -static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+> +static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
+>   {
+>   	struct kernfs_open_file *of = s->private;
+>   	struct cgroup_file_ctx *ctx = of->priv;
+> @@ -5651,48 +5769,96 @@ static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+>   	if (pos)
+>   		(*pos)++;
+>   
+> -	return css_task_iter_next(&ctx->procs.iter);
+> +	return css_proc_iter_next(&ctx->procs.proc_iter);
+>   }
+>   
+> -static void *__cgroup_threads_start(struct seq_file *s, loff_t *pos, unsigned int iter_flags)
+> +static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+>   {
+>   	struct kernfs_open_file *of = s->private;
+>   	struct cgroup *cgrp = seq_css(s)->cgroup;
+>   	struct cgroup_file_ctx *ctx = of->priv;
+> -	struct css_task_iter *it = &ctx->procs.iter;
+> +	struct css_proc_iter *it = &ctx->procs.proc_iter;
+>   
+>   	/*
+> -	 * When a seq_file is seeked, it's always traversed sequentially
+> -	 * from position 0, so we can simply keep iterating on !0 *pos.
+> +	 * All processes of a threaded subtree belong to the domain cgroup of
+> +	 * the subtree. Only threads can be distributed across the subtree.
+> +	 * Reject reads on cgroup.procs in the subtree proper. They're always
+> +	 * empty anyway.
+>   	 */
+> +	if (cgroup_is_threaded(cgrp))
+> +		return ERR_PTR(-EOPNOTSUPP);
+> +
+> +	/* see cgroup_threads_start() for the handling of *pos */
+>   	if (!ctx->procs.started) {
+>   		if (WARN_ON_ONCE((*pos)))
+>   			return ERR_PTR(-EINVAL);
+> -		css_task_iter_start(&cgrp->self, iter_flags, it);
+> +		css_proc_iter_start(&cgrp->self, 0, it);
+>   		ctx->procs.started = true;
+>   	} else if (!(*pos)) {
+> -		css_task_iter_end(it);
+> -		css_task_iter_start(&cgrp->self, iter_flags, it);
+> -	} else
+> -		return it->cur_task;
+> +		css_proc_iter_end(it);
+> +		css_proc_iter_start(&cgrp->self, 0, it);
+> +	} else {
+> +		return it->cur_sig;
+> +	}
+>   
+> -	return cgroup_threads_next(s, NULL, NULL);
+> +	return cgroup_procs_next(s, NULL, NULL);
+>   }
+>   
+> -static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+> +static int cgroup_procs_show(struct seq_file *s, void *v)
+> +{
+> +	struct signal_struct *sig = v;
+> +	struct pid *tgid;
+> +
+> +	/* the tgid is detached when the process is reaped, skip it then */
+> +	guard(rcu)();
+> +	tgid = sig->pids[PIDTYPE_TGID];
+> +	if (tgid)
+> +		seq_printf(s, "%d\n", pid_vnr(tgid));
+> +	return 0;
+> +}
+> +
+> +static void cgroup_threads_release(struct kernfs_open_file *of)
+> +{
+> +	struct cgroup_file_ctx *ctx = of->priv;
+> +
+> +	if (ctx->procs.started)
+> +		css_task_iter_end(&ctx->procs.task_iter);
+> +}
+> +
+> +static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+>   {
+> +	struct kernfs_open_file *of = s->private;
+> +	struct cgroup_file_ctx *ctx = of->priv;
+> +
+> +	if (pos)
+> +		(*pos)++;
+> +
+> +	return css_task_iter_next(&ctx->procs.task_iter);
+> +}
+> +
+> +static void *cgroup_threads_start(struct seq_file *s, loff_t *pos)
+> +{
+> +	struct kernfs_open_file *of = s->private;
+>   	struct cgroup *cgrp = seq_css(s)->cgroup;
+> +	struct cgroup_file_ctx *ctx = of->priv;
+> +	struct css_task_iter *it = &ctx->procs.task_iter;
+>   
+>   	/*
+> -	 * All processes of a threaded subtree belong to the domain cgroup
+> -	 * of the subtree.  Only threads can be distributed across the
+> -	 * subtree.  Reject reads on cgroup.procs in the subtree proper.
+> -	 * They're always empty anyway.
+> +	 * When a seq_file is seeked, it's always traversed sequentially from
+> +	 * position 0, so we can simply keep iterating on !0 *pos.
+>   	 */
+> -	if (cgroup_is_threaded(cgrp))
+> -		return ERR_PTR(-EOPNOTSUPP);
+> +	if (!ctx->procs.started) {
+> +		if (WARN_ON_ONCE((*pos)))
+> +			return ERR_PTR(-EINVAL);
+> +		css_task_iter_start(&cgrp->self, 0, it);
+> +		ctx->procs.started = true;
+> +	} else if (!(*pos)) {
+> +		css_task_iter_end(it);
+> +		css_task_iter_start(&cgrp->self, 0, it);
+> +	} else
+> +		return it->cur_task;
+>   
+> -	return __cgroup_threads_start(s, pos, CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED);
+> +	return cgroup_threads_next(s, NULL, NULL);
+>   }
+>   
+>   static int cgroup_threads_show(struct seq_file *s, void *v)
+> @@ -5820,11 +5986,6 @@ static ssize_t cgroup_procs_write(struct kernfs_open_file *of,
+>   	return __cgroup_procs_write(of, buf, true) ?: nbytes;
+>   }
+>   
+> -static void *cgroup_threads_start(struct seq_file *s, loff_t *pos)
+> -{
+> -	return __cgroup_threads_start(s, pos, 0);
+> -}
+> -
+>   static ssize_t cgroup_threads_write(struct kernfs_open_file *of,
+>   				    char *buf, size_t nbytes, loff_t off)
+>   {
+> @@ -5843,10 +6004,10 @@ static struct cftype cgroup_base_files[] = {
+>   		.name = "cgroup.procs",
+>   		.flags = CFTYPE_NS_DELEGATABLE,
+>   		.file_offset = offsetof(struct cgroup, procs_file),
+> -		.release = cgroup_threads_release,
+> +		.release = cgroup_procs_release,
+>   		.seq_start = cgroup_procs_start,
+> -		.seq_next = cgroup_threads_next,
+> -		.seq_show = cgroup_threads_show,
+> +		.seq_next = cgroup_procs_next,
+> +		.seq_show = cgroup_procs_show,
+>   		.write = cgroup_procs_write,
+>   	},
+>   	{
+
 -- 
-2.53.1
+Best regards
+Ridong
 
