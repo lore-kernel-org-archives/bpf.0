@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585479;
-	b=0LuVyVPyPq9bnYeTj8Diaf8s1UCHyynoCU43a+B7iUhX5CLwNEOIV1LKsDXwVnbWMPUm
-	 jDynIfQsGjGqtnk8FiC+bYekWYY8Ryah6nK9kDPV+aMXBcEGZ5BX5gVWCckqQpzQP5YYT
-	 tQtta+kFTpvOLB2RdW5xRAcbLxpOY9f/wjjg2PJw4xUKkQKOTVNkIHDMwiX4QWaSjZ/9z
-	 BV9LKE8VeTgKBvUsjHCqs6pjcLKrQDaURLjqfqhmyZ/i6X5xR+EGzG05WPLWc2BkCxgbB
-	 rvBxpOdBUla3fs+tKq121nNSp17lykLwX0oE2Tm3vtT1L5iCMmSkpRQ/iDF3W2SiBiw==
+	t=1797586449;
+	b=m8BsdXdsclROeAH0N3VwpOVsjQhR+joKX8iT6EnktvA60h8Ts1aaJ/Uly1cWVEywPITU
+	 qD9kbDWm6sADzX3ou9hUsfEkP8s4IpbZPLaaM8S18pi86cJPM9vhdsUyB1XQSNj47upG4
+	 hrNacjrcywlfQNtv8LFwazr7rffT32PAMZEWfQnE8qiujImkB/+TWJ7PIrLrdxALFrGqb
+	 aLt9m1zhEho2o8rzNjgmRMwym5XnY1tC71SlvChiQrY2eB7Mhs1XoE6NJ9pHUGeDtlQiY
+	 t5QKMGFahunw4xN5f6MJ408g5dQxuMLAMb1K/PL0fqbbdE/sX1vN5PYgst5PX9W72eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585479;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=dLrv0kSPVGy+xBVGk0ugB7WLVcSg6p//RFKHuyfxc8w=;
-	b=ZzS/kEjXAZsaDmB7SvPAAyyzUTJXUjMw0PD2iiZpN+HqafZjKYegTguc+WToNtTsSHYC
-	 qCay4bl1VvPzD9lslhc/7b5x0sLFG6cDxAUj75wlINW8kGaJRbXtPf3OSTt9lWTcelITY
-	 geI+D3Yn28HUTg43LtYWjQDKjxn/tz95JZ+c/sFMigFosZvwHVPOnjOVsG0TfvmfJ/lRQ
-	 xgkzc9Mk/uOQIB60fP/RdMlQhrEL4o/4tchmAvY1QUDqnQzdi2Kx7IHJRxRscFMaNzBY4
-	 7sIHB93UQNV7zTbsz6L+aPnd6xvLCpuZb05JDhAfG9JhwN6rogV6lE+NnWWjDBsg1VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586449;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=h4X7Rn+/2OhBpmuJ/ICi0ec+8mDv33+jGbnX12th04w=;
+	b=tftWrNyNQyHjc2QgOqUNSO++AB1sK95jE2656JOlpjCEKuymHrhlg4SYaTWdELMIlMGy
+	 Ls+Ffdd1bA8/Niv8794Wc5r7bAyrdAS3ZLbOpusjeAENLzg5jPB8cpyG3qgbRjiZygEKa
+	 5mGl718p6Z3JQQ/leiXtl79oA9ij9lSsxHbmNP+erVrlqJsLevPQCfzXO2bh6I7BISeSc
+	 7eWADtaCAdr7dWVFLuuO68XfM/JJE3FPFu4QLZL7oSr8HRMFjJsUgJ9KoMejA6LdzUVJt
+	 I6M4OoJ5YGWgqcBMX+DsNU5MBWLPc/eYYJusdeEJOFW8jSB+qb+8VFsWYY0+uKGNLoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DGrImubd;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFuy+iNl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D49D606A32D
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 09:17:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D49D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B95606A33E
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 09:34:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DGrImubd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797585477;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dLrv0kSPVGy+xBVGk0ugB7WLVcSg6p//RFKHuyfxc8w=;
-	b=DGrImubda2nwEReLkR9xYCFeeWF6+CeyYMd0ZdIIjt0HjXWi6bA6wgbelT/V22yxw3ZE1i
-	RkiTStsDQl7hIS+N7ZxTf4hFai13O4onH2dWdxb9sl2zWNy1UD47p0sLQtqVTMrzE/BQrt
-	+hzGXZto8MPFO/cXhWPVnVolwmf9Tyc=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-137-ZPk3LxOHPfG5o3Vm5Ml8hA-1; Fri,
- 18 Dec 2026 09:17:53 +0000
-X-MC-Unique: ZPk3LxOHPfG5o3Vm5Ml8hA-1
-X-Mimecast-MFC-AGG-ID: ZPk3LxOHPfG5o3Vm5Ml8hA_1797585470
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D9B2D1800355;
-	Fri, 18 Dec 2026 09:17:48 +0000 (UTC)
-Received: from vmalik-thinkpadx1carbongen11.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BAE311800286;
-	Fri, 18 Dec 2026 09:17:41 +0000 (UTC)
-From: Viktor Malik <vmalik@redhat.com>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Tomas Glozar <tglozar@redhat.com>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Viktor Malik <vmalik@redhat.com>
-Subject: [PATCH bpf-next v3 3/3] bpf: Keep one cBPF pack allocated for systems with nohz_full CPUs
-Date: Fri, 18 Dec 2026 10:17:10 +0100
-Message-ID: <d08927e670e6bc5f8292a2a90cd2847e455da0cf.1797585110.git.vmalik@redhat.com>
-In-Reply-To: <cover.1797585110.git.vmalik@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFuy+iNl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 254DF1F000DE;
+	Fri, 18 Dec 2026 09:34:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797586449;
+	bh=h4X7Rn+/2OhBpmuJ/ICi0ec+8mDv33+jGbnX12th04w=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=eFuy+iNlcydEZGK48WmYRnX7heNvNgu7OEOFENfvZPD+im1ut5RAedwAkR1J+P+Pe
+	 zBShMNmpSD5c884wqExtMpCva0RO32iEP1+yBodgmxobHQTxd/iygVIWz/az0+q37K
+	 vDVgxz46lUEqCg9JgDNP717HElQgybUXlJp+u+yhZ3jcnTwdbrMGHYVZo5ySjYJbHK
+	 qgly/j4f+fAWWdnUOQR2TEEiZU+p5nwE01Zk0h9xWkwqbih4bkXA4IeaqlJN+Dthz0
+	 0Z7kyOcBaUotLuNfHpqCT+B1tqgl7D5MYTBY6dzvIkfSJkq/cNozILhw/jiZlSsL8X
+	 LJ8YpgR+f1dHg==
+Message-ID: <sashiko-outbox-277185@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v3 1/3] bpf: Put unprivileged cBPF in separate
+ packs for JIT-spraying mitigation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Viktor Malik" <vmalik@redhat.com>, bpf@vger.kernel.org
+In-Reply-To: <2b9f75664390005e32a36e5705f86801beaa8ebd.1797585110.git.vmalik@redhat.com>
 References: <cover.1797585110.git.vmalik@redhat.com>
+ <2b9f75664390005e32a36e5705f86801beaa8ebd.1797585110.git.vmalik@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,66 +60,93 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Date: Fri, 18 Dec 2026 09:34:08 +0000
 
-When the JIT-spraying mitigation is on, we track which CPUs ran an
-unprivileged cBPF program and flush branch predictors on such CPUs when
-JIT-allocating a new cBPF program. If a fresh pack gets allocated, all
-CPUs are marked as dirty and will be flushed, potentially delivering
-IPIs to isolated (nohz_full) CPUs.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] bpf: unpriv_cbpf pack segregation causes empty-pack thrashing
+  and IPI storms
+- [Low] bpf: bpf_prog_pack_alloc() refreshes unused dirty_map on
+  privileged packs
+--
 
-To avoid undesirable IPIs, always keep the first unprivileged cBPF pack
-around on systems with nohz_full CPUs to avoid the all-CPU interrupts.
-Note that this doesn't affect eBPF allocations because it is only
-applied when the JIT-spraying mitigation is armed (which makes
-unprivileged cBPF use separate packs).
+commit aad2a27235c41c1e62e09a20e381cb593756b703
+Author: Viktor Malik <vmalik@redhat.com>
 
-Signed-off-by: Viktor Malik <vmalik@redhat.com>
----
- kernel/bpf/core.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+bpf: Put unprivileged cBPF in separate packs for JIT-spraying mitigation
 
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index c9069337bb46..a089253f63fa 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -20,6 +20,7 @@
- #include <uapi/linux/btf.h>
- #include <linux/ctype.h>
- #include <linux/filter.h>
-+#include <linux/sched/isolation.h>
- #include <linux/sched/signal.h>
- #include <linux/skbuff.h>
- #include <linux/static_call.h>
-@@ -1245,6 +1246,8 @@ DEFINE_PER_CPU(bool, bpf_pred_dirty);
- 
- static DEFINE_MUTEX(pack_mutex);
- static LIST_HEAD(pack_list);
-+/* Never freed, since a new cBPF pack interrupts all CPUs; for systems with nohz_full= CPUs */
-+static struct bpf_prog_pack *first_cbpf_pack;
- 
- /*
-  * Held by the readers of dirty_map. The map is cleaned before the flush,
-@@ -1375,6 +1378,8 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
- 	pos = 0;
- 	if (unpriv_cbpf) {
- 		pack->unpriv_cbpf = true;
-+		if (housekeeping_enabled(HK_TYPE_KERNEL_NOISE) && !first_cbpf_pack)
-+			first_cbpf_pack = pack;
- 		/* Any CPU could have run eBPF or a module at these addresses */
- 		for_each_possible_cpu(cpu)
- 			WRITE_ONCE(per_cpu(bpf_pred_dirty, cpu), true);
-@@ -1439,7 +1444,8 @@ void bpf_prog_pack_free(void *ptr, u32 size)
- 
- 	bitmap_clear(pack->bitmap, pos, nbits);
- 
--	if (bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT, 0,
-+	if (pack != first_cbpf_pack &&
-+	    bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT, 0,
- 				       BPF_PROG_CHUNK_COUNT, 0) == 0) {
- 		list_del(&pack->list);
- 		bpf_jit_free_exec(pack->ptr);
--- 
-2.56.1
+This commit places unprivileged classic BPF programs into dedicated
+bpf_prog_pack instances when the JIT-spraying mitigation is armed, and
+restricts branch predictor flushes to unprivileged cBPF allocations.
 
+> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+> index dc000a6e137f3..2a35b34d0adcb 100644
+> --- a/kernel/bpf/core.c
+> +++ b/kernel/bpf/core.c
+
+[ ... ]
+
+> @@ -1353,6 +1357,8 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_ho=
+le_t bpf_fill_ill_insns, bool
+>  	}
+> =20
+>  	list_for_each_entry(pack, &pack_list, list) {
+> +		if (pack->unpriv_cbpf !=3D unpriv_cbpf)
+> +			continue;
+>  		pos =3D bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT,=
+ 0, nbits, 0);
+>  		if (pos < BPF_PROG_CHUNK_COUNT)
+>  			goto found_free_area;
+
+[Severity: Medium]
+Can isolating unprivileged cBPF into separate packs cause pack thrashing
+and IPI storms when no unprivileged cBPF program stays resident?
+
+Before this patch, resident privileged BPF programs kept shared packs
+pinned in pack_list so short-lived unprivileged cBPF loads reused clean
+chunks.  With separate packs, bpf_prog_pack_free() immediately frees an
+unpriv_cbpf pack whenever its last program is released, since classic BPF
+skips RCU deferral in bpf_prog_free_deferred().
+
+An unprivileged user can hit this in a loop with
+setsockopt(SO_ATTACH_REUSEPORT_CBPF) on a socket without SO_REUSEPORT,
+where sk_reuseport_attach_filter() JIT-allocates before failing and
+releasing the program.
+
+Each cycle then allocates and frees a full BPF_PROG_PACK_SIZE execmem
+area with global TLB shootdowns and triggers a synchronous all-CPU IBPB
+IPI.
+
+The later commit "bpf: Keep one cBPF pack allocated for systems with
+nohz_full CPUs" only pins a pack when nohz_full housekeeping is enabled,
+leaving default systems affected.  Keeping one unprivileged cBPF pack
+cached unconditionally would avoid this regression.
+
+> @@ -1363,9 +1369,11 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_h=
+ole_t bpf_fill_ill_insns, bool
+>  		goto out;
+> =20
+>  	pos =3D 0;
+> +	if (unpriv_cbpf)
+> +		pack->unpriv_cbpf =3D true;
+> =20
+>  found_free_area:
+> -	if (need_clean) {
+> +	if (unpriv_cbpf) {
+>  		/*
+>  		 * The flush below covers all chunks that are free now. Chunks in
+>  		 * use stay dirty, the rest become clean.
+
+[Severity: Low]
+Should the pack_list loop under found_free_area skip packs where
+!p->unpriv_cbpf?
+
+pack->dirty_map is now only consulted for unpriv_cbpf packs, so calling
+bitmap_copy(p->dirty_map, p->bitmap, BPF_PROG_CHUNK_COUNT) on privileged
+packs copies unused bitmaps while holding the global pack_mutex.
+Similarly, bitmap_set(pack->dirty_map, pos, nbits) at found_clean_area
+only needs to run when unpriv_cbpf is true.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797585110.gi=
+t.vmalik@redhat.com?part=3D1
