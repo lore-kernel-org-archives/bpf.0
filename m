@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621844;
-	b=AU1AqP8Hd4PcuGzE5bnDtBh0LMNKycOgKGETxbWWMLsHDT24EAQmwDo5XRbSAjzP12Sf
-	 ivorUmDtuMHpEfJBmAk2qddWPyE65JlebK/0Nniw654xZJ9fYUc2ra6JO1arXQtFsvIzj
-	 288wD0ED+LzUSEaRmSAuV4vOpihq6zt9k1CD36dI80Hx2yXzfyqAuwUWlitXrZKeBKOg7
-	 zz+0Z34wweAglGaekY2bOcYneRsrFaGxJ9Yxqb1MSuFBSXyFH/O9NYMDTZiOkuXnTW6Rw
-	 fyAK7fe5oZmrW5A8r/ZHaHy43r0ZZjhv3HWrYjsmenl95OG6cMUc1GXBFWjuAqzBL5Q==
+	t=1797621853;
+	b=j0pyw6BmLbagYsBBFKn9ECqBBxJjMkkT+l0cRCSOgY8Wfwzws9jiQBGtoaX84EB/PAAs
+	 25oYut5hb1U6oAJiAD1OkN7ebfHKryr+CIVJrX6zKe1+SoD/FACHOryOJAikj9PCmf1Nf
+	 LRujxx5YGYVHdywCzYhsPhpC0DD1iRKTVbs4uWoPMZSlBw6N7Zcam8rov9wq2IJEwK86Z
+	 SFGIOSxAEu7Smdpv04BLBuPm8AZnMGHF8dpLh5+L08s6tKe0a0Y7Uic0kyTVPqAECMr8L
+	 7YwakeFUb7kErj69xd1D6jVx++0D20OKTInb8i33Zaf348sAxcYpHAisNKEXYND7aEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621853;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1PNeTKEGawwhyxAYOnlRfgBJ10mYoeSFzUAbC9stqFY=;
-	b=zRowcFxgtBnCrWzhmbgGV3tfojYVM06oi+VEl0fmIbjkvHr8ne0qP0CRQL+5o1cxoUF1
-	 i7IiWoyYwy/RTQh1wvry/JhRI2Wb072PmWztnjo4zjqMq+RVR7fdljAp8g07Bhjyf69Xr
-	 hawCRmJ4Xfa1aePlXMWnTrYuV8g/PK1SxRCxRforx4uaz44V+bs6VBKvhD6jkPiJflDLI
-	 LQF13VI5v7arVZT6ZVm/xE770sAH0fnWEs0awr0NZiGQtzTkR6CdRuXqL6eRXQZzoFRTE
-	 qG4Wwk0XCP9dPmwIENxmcLBIrzp4k5e+geJaif3cKLsrQZs0HaXK+HxdJZh7jVI7VMQ==
+	bh=LDJPPzuuGy8Lz2RSti9KSM6IxqLeOSNa7/QFVLiE6J4=;
+	b=jBBO8jh+kDOS8cXs0HR2iV83iR89yKSA1Aims+B0zuXLjKD3OE/Z/yECl7gyRbozhHLx
+	 8gzmQ1HDnX9EfzYfZBcBlcshMCYcWPwhje31ioFI+2zx1HPPN+GHFaJ/yZCMQZ3BPN8Gc
+	 JVRRdi6JxwoPux6vgHnwRb8jHcZFZSYyEQDenwQvCzDvPa0OIa94X3V4VlnifgruvzDbi
+	 N3Dmn0+EFOV+UocVxsp/q/JXuS/c203i3JESXDonRwukHez7saQFUeAYt+10apOdxHoDl
+	 66Pa5rrMuvPqo6A/623Za3gAN/gN1fbo+3EqORQfjfNq9uStPudYEXhxSBRktMgJ9pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/Sdikgl";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gDe7gEy/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8918D606B26E;
-	Fri, 18 Dec 2026 19:24:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2212606B9EA;
+	Fri, 18 Dec 2026 19:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/Sdikgl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2F851F000D9;
-	Fri, 18 Dec 2026 19:23:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDe7gEy/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4577F1F000D9;
+	Fri, 18 Dec 2026 19:24:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621844;
-	bh=1PNeTKEGawwhyxAYOnlRfgBJ10mYoeSFzUAbC9stqFY=;
+	s=k20260515; t=1797621853;
+	bh=LDJPPzuuGy8Lz2RSti9KSM6IxqLeOSNa7/QFVLiE6J4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=V/SdikglnYUR7vg6W9xOu8e8xIaNudLRcCLYLtjzjMa47dsdj0tK4Z2Tk67r4WlGB
-	 BYuDaTyB70twVFTdutPDKrZBp/0zGQZJdpBmzlGPK1OVtNmjTD2o4Bg0b43GPVxDZo
-	 opHBzy3oFvowTEYBSnX6K/rpl3upXbS4FIAd7tk0QdL8SFZr0fBZPzVwEwZtLmbMSR
-	 UBiIDKQJlwRgRLh4lGHy6tuf0sId4k2ML1Wa6BRmbquJej1zjg0gvMPEguSW3uBLhQ
-	 oZenv94feF5poA4HMyHq3J+TlVWnL56lTmtHO9RYOCo5bIP5CYu/XBcJmpdL8QS1d6
-	 NXPm9v1KI55jw==
+	b=gDe7gEy/bUalLa2c6nuSOa22YFkLe12wNieKgr5mlbncEF8VnmdzfLGKFqVxYqAX8
+	 +hhf9mi0jDauLnTqEuCYdIF5EX0FQnkjqcA/i/OCjbyLCepzRspItT08erDCqMf/+F
+	 4xrjAMI5155TIUhhiwM6XlUBZZ+M2gPyK3NZqgMG0JM1r9Jd0zcRz/CDh5gHOIoPF3
+	 70ayL98I2pgnWXJd3PaF+pCTBmoFP+LKDUEeJ6cjylSJLvsh4jyTkOz8U+tQ5m9vSo
+	 J3+M+nDzYd89ToAa25PlOSVx7ptAHRS/pfKSM8xLjO9YutH+nOHeVf6wjRGQJ0bY+A
+	 Rg+o2374naQKQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:59 +0100
-Subject: [PATCH RFC 61/83] virtio_console: allocate before the pipe is
- locked in splice_write
+Date: Fri, 18 Dec 2026 20:17:01 +0100
+Subject: [PATCH RFC 63/83] pipe: don't allow ->release() to sleep
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-61-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-63-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,131 +70,127 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3166; i=brauner@kernel.org;
- h=from:subject:message-id; bh=vkYNwX57C8uW/49jMInBAuaqpW1ML1qC31/63zXLOdA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcAbT9rhjHe6Qec/ZSuNzcFL6jcPH5f3Xy/I
- KkHrfw9+kyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHAAAKCRCOsFbVPuyx
- LYZLEADI2d88x76dOQFbMd8FOonjNZyV7YWbB3yej/hT17ot2kAP0FKFDAjeJxUdIiNDOTHtdkb
- WJuGakb7KGiKeLIfII/93IiiH7mzy0MUcxnkzxl4qzLnKJuc5pJ5x6JP0cxBxuKKx4DmHnX/ep9
- mtz0M00kiYqEOl1hYPUaj7iJIndc7nPdhHQMANnBA02T9R1tZWhmjYVfjK08czfuiLYGvoGBLkV
- D/WQ/dnPzQrhxupRTfq6+ai8eTSjCrS5NMimbQQZW/hWN3141MtsEefxJ5tjJcm9cRo9fcoJnlk
- W4DXWfLqKFWgNGdhQIF4+5Ja/fsNILTTb6QrAGJkhAGa2UvqvYnDkHtrqkD2CQecn7lm3H2fAPE
- VBrShEXqpTkx+rkQ5rFTEl2inmfo8O9gStdCId3j49xUr1Gj8WXkfxY+taqq413VcM1Fi0mlB5U
- eR+LTRUhvfJ+1gACPVOnaoi19Y7LPBCHNkSTU5g1j9QFyuiwCIXWND/PweNQVLaMVg9+vlIS/QR
- +me1zJSz9XKjMkSUD/2nSeyzKjXIz5tRiEddXyzAXgSCm0//zDAHIStmDwUC5vxOZOebiIGW0NI
- oEO41joDB237UKSFGtjJeeX8GTTqR0LD/ZiLwjo90KNUkYqtj8X/nMQorqcUoeZ7g6zFuOiwwfm
- uFfo67vzEhcjGug==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4055; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=jfvdyvei+ZyijzBkJOKH0UnCZIOpF8H94J0jPvdIOuo=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcEA2tkXF47v23n0yFYv7SXcRNajlxaIpbtw
+ hr7C4sfgduJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHBAAKCRCOsFbVPuyx
+ LcplD/0XgdeWBoP+mVTryo4Y03EZaLscAgWpbErihZQAgU9ipAORXZd1vDhyYM6oYItjVh2bi7q
+ xUUW6N0VvUOidG2U2kw4mBpFbIfdUjP5Z4s+kBxE+irJUWNuChur40BZycQ/nwUvGOdfZeJcAXl
+ wOiNFAiABSWBuvUuJ7ooCz30tT42qf4lAJsiq6d4p1UUGHbygIyF4jrBOe8ZUcXsc28cKt0Vlfi
+ gv0Bto9YZ808Goo7QXRW3LNrmGiWMs81tuqXQRH4Tz3t+LgMplaC2dB4LacErJNnpoI3AV6FFbq
+ BeDoMpSrXvdDmQhJrDJJJs/F8X7/iSVpsbGLrQOJpSee4dk6L9GrlaX36oJbv4I0dBqj66coLL8
+ ZFDmUleODaB47hW+zP/bamaQCVhhoqGNovuQH1spazCYbN0oXD/OwW/fYFdZnq+0zM4LLgSUtkO
+ htfhGXAtwAleN4CSnSWXdaQipzwk871hIUfvt9w3KxE+AkiBrwfY4svBsrirYSaD/5iSfe2HkkZ
+ x8HsfM88X6VV1NGUeS84aK9ik7wMpAb36i7qZxci36i6ozwHXM/xyE9ToGj8+oeijSJK8wk7WhI
+ G1n5axjV62L35I8/yrvlPLEukpx52/b3mWP4FIa5MVjP4VeaU8C2WhUohhSdcTQupHEXVrCU/hD
+ mbBDXHRNXM9AG0w==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-port_fops_splice_write() allocates its port_buffer and a page for each
-pipe buffer with the pipe locked. The pages are allocated in
-pipe_to_sg() which runs under __splice_from_pipe(). Allocate both
-beforehand for the buffers that are in the pipe at that point and let
-pipe_to_sg() use the pages that are already in the scatterlist. If more
-buffers showed up in the meantime the splice doesn't take all of them
-which it may do anyway. The pages that weren't used are freed once the
-pipe lock is dropped.
+A consumer calls the ->release() of a buffer with the pipe locked. If it
+sleeps there all other tasks that want the pipe have to wait for it. The
+only ->release() that did was the one of SMC and it doesn't anymore.
+
+A later patch turns the pipe lock into a spinlock so we can't allow
+->release() to sleep at all. Document that in pipe_fs_i.h and let
+pipe_buf_release() check it with non_block_start() and non_block_end()
+like the mmu notifiers do it for the callbacks that they don't allow to
+block. With CONFIG_DEBUG_ATOMIC_SLEEP a ->release() that calls anything
+that might sleep is reported. This also works where ->release() is
+called without the pipe lock, for the last close of a pipe and for the
+private pipe of a task.
+
+pipe_buf_release() stays inline as read() calls it for every buffer that
+it uses up. Only a kernel with CONFIG_DEBUG_ATOMIC_SLEEP calls
+__pipe_buf_release_nosleep() in fs/pipe.c for the check. This way
+pipe_fs_i.h doesn't have to include linux/sched.h for it.
+
+These are all ->release() methods that we have:
+
+  anon_pipe_buf_release()         fs/pipe.c
+  generic_pipe_buf_release()      fs/pipe.c
+  buffer_pipe_buf_release()       kernel/trace/trace.c
+  watch_queue_pipe_buf_release()  kernel/watch_queue.c
+  zero_pipe_buf_release()         mm/shmem.c
+  smc_rx_pipe_buf_release()       net/smc/smc_rx.c
+
+They put a page, free memory, set a bit or queue work.
+pipe_buf_release() is the only caller of ->release().
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- drivers/char/virtio_console.c | 58 ++++++++++++++++++++++++++-----------------
- 1 file changed, 35 insertions(+), 23 deletions(-)
+ fs/pipe.c                 | 13 +++++++++++++
+ include/linux/pipe_fs_i.h | 15 +++++++++++++--
+ 2 files changed, 26 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index 36588f8cefd8..20a5d309d897 100644
---- a/drivers/char/virtio_console.c
-+++ b/drivers/char/virtio_console.c
-@@ -897,9 +897,8 @@ static int pipe_to_sg(struct pipe_inode_info *pipe, struct pipe_buffer *buf,
- 	if (sgl->n == sgl->size)
- 		return 0;
+diff --git a/fs/pipe.c b/fs/pipe.c
+index e91b27c1dc2b..e5758b750c61 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -329,6 +329,19 @@ void generic_pipe_buf_release(struct pipe_inode_info *pipe,
+ }
+ EXPORT_SYMBOL(generic_pipe_buf_release);
  
--	page = alloc_page(GFP_KERNEL);
--	if (!page)
--		return -ENOMEM;
-+	/* Allocated before the pipe was locked. */
-+	page = sg_page(&sgl->sg[sgl->n]);
- 
- 	offset = sd->pos & ~PAGE_MASK;
- 
-@@ -933,7 +932,7 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
- 		.pos = *ppos,
- 		.u.data = &sgl,
- 	};
--	unsigned int occupancy;
-+	unsigned int occupancy, n;
++#ifdef CONFIG_DEBUG_ATOMIC_SLEEP
++/* What pipe_buf_release() calls to check that ->release() doesn't sleep. */
++void __pipe_buf_release_nosleep(struct pipe_inode_info *pipe,
++				struct pipe_buffer *buf,
++				const struct pipe_buf_operations *ops)
++{
++	non_block_start();
++	ops->release(pipe, buf);
++	non_block_end();
++}
++EXPORT_SYMBOL_GPL(__pipe_buf_release_nosleep);
++#endif
++
+ static const struct pipe_buf_operations anon_pipe_buf_ops = {
+ 	.release	= anon_pipe_buf_release,
+ 	.get		= generic_pipe_buf_get,
+diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+index 72e11b2ec08f..7858773452ed 100644
+--- a/include/linux/pipe_fs_i.h
++++ b/include/linux/pipe_fs_i.h
+@@ -168,7 +168,8 @@ struct pipe_buf_operations {
  
  	/*
- 	 * Rproc_serial does not yet support splice. To support splice
-@@ -956,36 +955,49 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
- 	if (ret < 0)
- 		return ret;
+ 	 * When the contents of this pipe buffer has been completely
+-	 * consumed by a reader, ->release() is called.
++	 * consumed by a reader, ->release() is called. It must not sleep
++	 * as the reader holds the pipe lock.
+ 	 */
+ 	void (*release)(struct pipe_inode_info *, struct pipe_buffer *);
  
--	pipe_lock(pipe);
--	ret = 0;
--	if (pipe_is_empty(pipe))
--		goto error_out;
--
--	occupancy = pipe_buf_usage(pipe);
-+	/*
-+	 * Allocate a page for each buffer that is in the pipe now, without the
-+	 * pipe lock.
-+	 */
-+	occupancy = pipe_buf_usage_lockless(pipe);
-+	if (!occupancy)
-+		return 0;
- 	buf = alloc_buf(port->portdev->vdev, 0, occupancy, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+	sg_init_table(buf->sg, occupancy);
-+	for (n = 0; n < occupancy; n++) {
-+		struct page *page = alloc_page(GFP_KERNEL);
- 
--	if (!buf) {
-+		if (!page)
-+			break;
-+		sg_set_page(&buf->sg[n], page, 0, 0);
-+	}
-+	if (!n) {
- 		ret = -ENOMEM;
--		goto error_out;
-+		goto out_free;
- 	}
- 
- 	sgl.n = 0;
- 	sgl.len = 0;
--	sgl.size = occupancy;
-+	sgl.size = n;
- 	sgl.sg = buf->sg;
--	sg_init_table(sgl.sg, sgl.size);
--	ret = __splice_from_pipe(pipe, &sd, pipe_to_sg);
--	pipe_unlock(pipe);
- 
--	if (likely(ret > 0))
--		ret = __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
--	else
--		free_buf(buf, true);
-+	pipe_lock(pipe);
-+	if (!pipe_is_empty(pipe))
-+		ret = __splice_from_pipe(pipe, &sd, pipe_to_sg);
-+	pipe_unlock(pipe);
- 
--	return ret;
-+	/* The pages it didn't need. */
-+	for (n = sgl.n; n < sgl.size; n++) {
-+		put_page(sg_page(&buf->sg[n]));
-+		sg_assign_page(&buf->sg[n], NULL);
-+	}
- 
--error_out:
--	pipe_unlock(pipe);
-+	if (likely(ret > 0))
-+		return __send_to_port(port, buf->sg, sgl.n, sgl.len, buf, true);
-+out_free:
-+	free_buf(buf, true);
- 	return ret;
+@@ -331,10 +332,17 @@ static inline __must_check bool pipe_buf_get(struct pipe_inode_info *pipe,
+ 	return buf->ops->get(pipe, buf);
  }
  
++void __pipe_buf_release_nosleep(struct pipe_inode_info *pipe,
++				struct pipe_buffer *buf,
++				const struct pipe_buf_operations *ops);
++
+ /**
+  * pipe_buf_release - put a reference to a pipe_buffer
+  * @pipe:	the pipe that the buffer belongs to
+  * @buf:	the buffer to put a reference to
++ *
++ * ->release() must not sleep. With CONFIG_DEBUG_ATOMIC_SLEEP that is checked
++ * for every caller, also for one that doesn't hold the pipe lock.
+  */
+ static inline void pipe_buf_release(struct pipe_inode_info *pipe,
+ 				    struct pipe_buffer *buf)
+@@ -342,7 +350,10 @@ static inline void pipe_buf_release(struct pipe_inode_info *pipe,
+ 	const struct pipe_buf_operations *ops = buf->ops;
+ 
+ 	buf->ops = NULL;
+-	ops->release(pipe, buf);
++	if (IS_ENABLED(CONFIG_DEBUG_ATOMIC_SLEEP))
++		__pipe_buf_release_nosleep(pipe, buf, ops);
++	else
++		ops->release(pipe, buf);
+ }
+ 
+ /**
 
 -- 
 2.53.0
