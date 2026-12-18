@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797562163;
-	b=OM6LFA1teu+kTg8y4uhuowYyOI0xCgdzyintNhnOLHWqQ58WndfeqhAi60wgzcaKn7Wo
-	 fdOMuTocwGBVNpc4xlG6MxMoJStA3CoqEI33M/eqNVrorlBju48EwoU9GTdhvkVOpduAw
-	 ktj9ODwZHOe3QmWLVl4+mA0YMeYf4QSdD5TPNKzR8O8BUiq+aXkDbL+YdABGtiMB7qGZh
-	 UbuIAv6Qw495BAk9kvsoMarfX27tlMbNo8UOumeL6SfkYm1k/wgtakETDLGlG8WuP54p0
-	 573j+SHy8S496axeuS193cRcHttpH7Ik2xcKSJl2FTNrEGxpUOq0QL5OxdtGBzstQMA==
+	t=1797564718;
+	b=vKqUi5N/sw6U9x5MHhciuUPfdvCcp5Nr30XfaRHGhJZX4Unt16z42Yb/Dne9VSIJosJF
+	 QIatOcigQqpqB+wL5Mqws3QPiwChoKC+9ZYG51wLTBvr1NbbKQRH0ikNXcbs0bls6mffG
+	 VOIGofwxdlvA0uxEGQABuOzqHDvgRjT2e25vgM0HE670lmlBSZzYYM9K7lZY+qRs7tiLI
+	 +ingQCyujkxtHvq/4vN9mbshWSfRuaOZSVrCHCWzLh+MabGjBrYrFkB53b13UBUDGKJcT
+	 AfMCWt9x57O9mzr7pNmNA63LGJl2M0tbFWn3zFZjZsnlFTRlLbP2p0gvWU4wCPcJF2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562163;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=sLzmioOKH4L10SaSbGkAo4LIhxa9K6F92UlBnuLmeh0=;
-	b=NfqRv9iHSPVbnveAlQPtis8Xp2nefGarCS5Ck82q/Q/4/DlXz0xJheLqKHR8JZltE753
-	 9D+DqkADuShLXy6+eWQk06KAGtQYMjrpHsQoOK/6bLXlZ8zELacZ9QtPBe0I65Qj5vab2
-	 VOUykUpa4tWxkb7aLXqRNtcm27KkGqimFugq1S43I6DsebaW5TMAjuv8kor9YnH4sGzUX
-	 OeyMMNiUMRS77OZGrq2LKUvp8l5Z47bsUOR2DQN1Ig72K1JMRp8oMIi7l1PFVAqlgVmIy
-	 YwP58T5B2zsWUVOF0X8LDxxz5y8b4DiFoy/NTVm+QVnc+P009tpZ4jXWznSOItr8wtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564718;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=s/Osz3vpwWlAyZ/w5h4rAHtrijstYbLZt0zXBwIKO9Y=;
+	b=ws5432JwJMt3q192r7tu3f1wIcVqHawf/vT5Mx1JXibYtNfyg3zKTa7x/8iD9wh+ELRZ
+	 iTIktpTbc7U39fAre7iOzIehKfyCiWM3dXG8qD3Gaqg11LlqelgfVY++rqzHkq//bUHcJ
+	 QuDNHFh0qsJ03BguIkngWaE/sZuzXrd0KhYWlWs4LmvdH3cg9gMZtG9XVNNxYIEqqqFr7
+	 9mEPAKeDtSFZnE1h0XrK6um51WezstKZi8cyz5gRcalZAfQzMUp1ryJB9UElVU/peuIjb
+	 EtrLifVwfUpvx9w0w+pYtFyW/LjhVtwJsPruP3CITyMoOHxZRWIXjhE/IcQ4nDZjM2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D5gjrG0r;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Lkr///3X";
+	arc=none smtp.remote-ip=91.218.175.59
+Received: from mta0.migadu.com (out-59.mta0.migadu.com [91.218.175.59])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38437606A32F
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 02:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38437606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE39606A31D
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 03:31:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AE39606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D5gjrG0r
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f074b87307so13056685ad.2
-        for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 18:49:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797562162; x=1798166962; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sLzmioOKH4L10SaSbGkAo4LIhxa9K6F92UlBnuLmeh0=;
-        b=D5gjrG0rid6kIJOuV8s/X0IHjl8taRetyRkKIXvy7PUMIC5VVG5X2h1zUatNuyJ8Fj
-         q/XPwcyKtDfQ67QNVJwmmWb9fGIzfvJwJnKV2WO2bHBKBHrUrpJAh8dvJ7Q+K5HVooc0
-         kmNrSBsSP4ZHR5pQY7YC+fudlUUddDt4rDEXH2vUC4IvxdLPpDOp7lV2kmM2PgMMZGg9
-         slNkIs0VNty8GPdkrzTa+/0zUd19gwKufHDhQB5FfwbQx2MQj6VrSfFewBD6cmipk0+5
-         oCouPmOc7MuzqrL5Y4E6qvoEycLLxof6ltfK9/dqwyzugrG29OZIRarb1JInCDC/cEPa
-         TZ0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797562162; x=1798166962;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sLzmioOKH4L10SaSbGkAo4LIhxa9K6F92UlBnuLmeh0=;
-        b=hZWMFns4ytjiYivUxIZ2pziJAhDuKzTwR432hTBlt90fI7R22oknj87XyJKWNL5uaH
-         RJmn7TOlO77vnEf9LIp++QcBvQFoBDnNGm0lH1OCeinR6Vl2THzs54iI34zvdidQWdM1
-         FNkiqXtdB6k8cLSK6f7l5isd/IqLXxMgp79SRPJMA+l0DG7bVEJFyIjOkQlVuAOR4FUe
-         4lXlP8XETW0qN3xQblcFRpFd7X69ln+x47dhI8O7mt8siH387JIxaIc8l9DNF64EOrW3
-         LjPdVHwBHYsMSHhB4YJDPFcmROM06Pxl1i46KHaflAfyo7wZ2igisPfFed1qUNWYHtrR
-         E3VA==
-X-Forwarded-Encrypted: i=1; AL+hErHP8xaAVywV/N+HvDOSAMCbpMF+27/4IwNH2XQ+O20WJXFXR55huH934JTagwjuKZBN3pg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7wumu5lRPW941g6j5r8PL3sM+cFRnvsfnSECSieLXvK8yu6nL
-	5TKrZXkKNskZ+d4kN2uRV3IhGat8LM+zpga9j2H8hf2T7Rx5LtNtDvTmvSDBScjDOM5Gvz36vBx
-	PDqHjug==
-X-Received: from pldc5.prod.google.com ([2002:a17:902:d985:b0:2f5:25b0:2512])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1a87:b0:2ef:e680:4a02
- with SMTP id d9443c01a7336-2f5492c5861mr35330305ad.61.1797562162342; Thu, 17
- Dec 2026 18:49:22 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:48:30 +0900
-In-Reply-To: <20261218024919.1313996-1-kuniyu@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Lkr///3X
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=VI1G8eejXNi8O3EQkZXuyyLYbFnUWde71DVDGLTJpRQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797564715; v=1; x=1798169515;
+ b=Lkr///3XhIZDR5y8+MLk+8/ecVTWReFBz0kLqiwzG4OZxSNlRqg0UbuRcuHvgkxg45ljA7p6
+ zwkwJ6tZUGl0K8NHxVGgMtnbAoTuiD2rU9Wcr6rfAds78L5cmIS4FeBXWZ/60498TxqbyF2U8ce
+ cyTo1mb0StyUTLIi8ip9a+UA=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 42ea63a14cd17035;
+	Fri, 18 Dec 2026 03:31:55 +0000
+X-Mizu-Trace-ID: 42ea63a14cd17035
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <b8987c84-d702-497f-97f8-326fb75838cd@linux.dev>
+Date: Fri, 18 Dec 2026 11:31:45 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,60 +57,58 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261218024919.1313996-1-kuniyu@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218024919.1313996-2-kuniyu@google.com>
-Subject: [PATCH v2 net-next 1/6] selftest: bpf: Don't flip SO_REUSEPORT for listener.
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
-	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>, Kalash Nainwal <kalash@nexthop.ai>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3] net: xdp: fix generic XDP on skbs without an
+ Ethernet header
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: netdev@vger.kernel.org, Kenneth Lee <kennethbwlee@snu.ac.kr>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Kuniyuki Iwashima <kuniyu@google.com>,
+ Wang Zhan <wang.zhan@smartx.com>, Martin Karsten <mkarsten@uwaterloo.ca>,
+ bpf@vger.kernel.org
+References: <20261124142545.221584-1-jiayuan.chen@linux.dev>
+ <20261217111856.2eb3638f@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261217111856.2eb3638f@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-setget_sockopt.c flips SO_REUSEPORT from SOCK_OPS hooks, where a
-socket is already bound.
 
-We will forbid changing it once the socket starts listen()ing or
-belongs to a reuseport group because it is known to confuse listen()
-conflict logic for a long time.
 
-Let's skip SO_REUSEPORT flipping for listener in setget_sockopt.c.
+On 12/18/26 3:18 AM, Jakub Kicinski wrote:
+> On Tue, 24 Nov 2026 22:25:39 +0800 Jiayuan Chen wrote:
+>> @@ -5844,6 +5844,10 @@ static u32 netif_receive_generic_xdp(struct sk_buff **pskb,
+>>  	if (skb_is_redirected(skb))
+>>  		return XDP_PASS;
+>>  
+>> +	/* XDP is Ethernet only, skip skbs without an Ethernet header. */
+>> +	if (skb->data - skb_mac_header(skb) != ETH_HLEN)
+>> +		return XDP_PASS;
+> 
+> I'm sifting thru 16k emails after vacation so forgive me if I missed
 
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
----
-v2: Limit change to after listen() instead of bind()
+Welcome back !
+> context but shouldn't we fail closed and return XDP_DROP here?
+There is one exception: IP mcast/bcast loopback. dev_loopback_xmit()
+resets the mac header before the L2 header is built, so these hit the
+check on a plain Ethernet device.
 
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Eduard Zingerman <eddyz87@gmail.com>
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>
-Cc: bpf@vger.kernel.org
----
- tools/testing/selftests/bpf/progs/setget_sockopt.c | 3 +++
- 1 file changed, 3 insertions(+)
+If we look at the BPF prog as a whole, the verdict is up to the prog,
+so here we can only skip the skbs it can't handle. That is what the
+patch does.
 
-diff --git a/tools/testing/selftests/bpf/progs/setget_sockopt.c b/tools/testing/selftests/bpf/progs/setget_sockopt.c
-index 95e6a337ab71..c72cf61e0497 100644
---- a/tools/testing/selftests/bpf/progs/setget_sockopt.c
-+++ b/tools/testing/selftests/bpf/progs/setget_sockopt.c
-@@ -104,6 +104,9 @@ static int bpf_test_sockopt_flip(void *ctx, struct sock *sk,
- 	if (opt == SO_TXREHASH && !sk_is_tcp(sk))
- 		return 0;
- 
-+	if (opt == SO_REUSEPORT && sk->sk_state == TCP_LISTEN)
-+		return 0;
-+
- 	if (bpf_getsockopt(ctx, level, opt, &old, sizeof(old)))
- 		return 1;
- 	/* kernel initialized txrehash to 255 */
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
+
+If we look at netif_receive_generic_xdp() as a whole, we'd probably
+need something like this (not sure if I'm missing other cases):
+
+	  if (skb->data - skb_mac_header(skb) != ETH_HLEN) {
+			  if (skb->pkt_type == PACKET_LOOPBACK)
+					  return XDP_PASS;
+			  goto do_drop;
+	  }
 
