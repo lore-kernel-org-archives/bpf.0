@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.19.144.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.19.144.205
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797558975;
-	b=hPYyDOkULK1Z3TzO7E6ki0ZXsthF0F/Br+a3B/2BQEBDSqqyRjX0QznYf40zgtO/OeQ2
-	 nUu9Il+GonOqe8WkvlmzTxzOGBGP6WNbpUFmLwzw7UKoKm5/2qR5hK5BCTAL24T+gLVYV
-	 +FSkjbCYleQ3yBLAIVWKkvkv0JXiO58Z/P2OcPh0cLFgbanwGcm4vAWXupx0W5GA9q18t
-	 ONttpcw+SDADRtlYsnYWzAqFF2TwBrLGiaUZHayokc+8SR3LGVS7g409wKEzdToW2Uo+z
-	 yQ+SKyNTXYOgQsYwtvCGVmWVaTi/5Fp8W/JB/lr9AeYL5PZxKWI7ICJCmlLazeLQA4w==
+	t=1797558979;
+	b=z4Twak9Uof/fCWtLu6ZwRxq3Wmch1/jW2rsbAPVQ60SzowHhptxyiiO3Dv+cOwToGq7I
+	 2D9P6XttkivqKTrjg5Kvyay7JWMjFAZkYfiUkzQHB0xDNmgxyTmJpn3j9aDlHPuowjJgZ
+	 mJKCa7PuZsSWdOeU7KbMG2YgGyjIx1z3cLYF72JEze4HgQd0Pvl/XpsmSGHUEakV6Pb2q
+	 j7bO2Izd63TTPHJZJt9YnnaN10mfF5GzDkftJO1LFmRLbJ7ajNdPX1HF2ppU1HPzqlhOk
+	 CBUg5EM+yWBBHHIkl00s1qceFPE9ALH1cRMjg1ty2CCESLw2qXNloJLZRO4PyupphEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797558975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558979;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZdCCkBSfVH57bhX0QGACfazJxSNscT+EWybN++eBq30=;
-	b=MbV9SVZMogsSoy+B9akAo/xm00WTWA4XJ2bSrOEZGKVe64hcg/FjICQJDZZBAsj75/r9
-	 qz11AA/r0whmRqXa5DfFFwkCzkOpOD16yEXjlLyQBYfNlIBb4G55e7Rw/KHBCQMpoKcyC
-	 rK23zZhGOVuWr7O8+VHdgzYX/RkE/uXe3yJtOgvQPxJue8lChrImZ7yDr3krcgbVzDrNp
-	 7Hp8eEXpZBLQBaWRAGgHMusWbokHtnqOUiOzNdy8hNOWJURo+6Z4Qc4+eaqfqvlwYH5/F
-	 AQ0j1wW1er6ApenoQSeYveLN9ZteX0A6JPlg2LU2JaLD2FKHeAY2Kl6NmixKQ5BrHpA==
+	bh=hfSZNTTzozt9+cPHWP1wPoKolDOUejtBzErqQ65GZU0=;
+	b=tpnXhFSIVukBokJnqwCHBNTMjwV5H4hol7tJOr4+xSMhTORKGS8m2jJiEpf/m6DcoTFU
+	 CgXBKi8covqae9ya5pOgp/4v9JLtnjBBTRZqKHCVyMJ0cSdhs5x6MEB2XdIWtE4m/zKSU
+	 VRdp5qsjDpKe/4z0J+5xrkgJ2WxTF1vcCVnzsFyQtVglkSG3vPmkH+GXdR2Gtt/dwKo/C
+	 8DUBV+bgPhNbClm35uAwasUAeyzwh1h9Sc+XJqOB6SBC0zeBPjM9ygVMPsANlA3CeBKSQ
+	 frBJggbJK4OngtdRmpE0ahiwk4lhNrIUG1buSnnVn8Alw4cGXcNmeDkSKuGvPfn+GWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=MWSuOT7R;
-	arc=none smtp.remote-ip=192.19.144.207
-Received: from relay.smtp-ext.broadcom.com (relay.smtp-ext.broadcom.com [192.19.144.207])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=V265Ld3u;
+	arc=none smtp.remote-ip=192.19.144.205
+Received: from relay.smtp-ext.broadcom.com (relay.smtp-ext.broadcom.com [192.19.144.205])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B0D606A6A5;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D64606A6AE;
 	Fri, 18 Dec 2026 01:56:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B0D606A6A5
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99D64606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=MWSuOT7R
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=V265Ld3u
 Received: from mail-lvn-it-01.broadcom.com (mail-lvn-it-01.lvn.broadcom.net [10.36.132.253])
-	by relay.smtp-ext.broadcom.com (Postfix) with ESMTP id 28F76C003E14;
+	by relay.smtp-ext.broadcom.com (Postfix) with ESMTP id 39AA7C003E1E;
 	Thu, 17 Dec 2026 17:56:06 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 relay.smtp-ext.broadcom.com 28F76C003E14
+DKIM-Filter: OpenDKIM Filter v2.11.0 relay.smtp-ext.broadcom.com 39AA7C003E1E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=broadcom.com;
 	s=dkimrelay; t=1797558966;
-	bh=TgpMN7HNrJNXThlfHz6yqHYoM5D3aJv4MC7D+e1Kzgg=;
+	bh=F9i7NV/rY7SoAbgm3jQ2LL3O+rb4aAdfPs4PeBEwf4I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=MWSuOT7Rwm9/l67k02Va/TI3QzJcHYUMUcFiW0mYnOUvKwomi9gVxzdWCKd+etQ6Y
-	 aE5mDt9Xfg0PZGxbP1F3ZzZEhXCjp1mgvoejOIymAWNXcrJMPet63BkNRxe+wasBgh
-	 dKGV6Libw88cC8u/WrWbbY5PTozmVxg7Kpspbq7k=
+	b=V265Ld3u2WMHKewmeb63BRT2/Za6pA4DdTq0+sPdFyOkbg1MH4sN0r1RLuQ75iOBi
+	 eYaUz5AozZTBhQIzaFue0lIMNguxO5th7WXJ1I3zu+lXa2CV2/8BWgGTCOCfrqTVxi
+	 yrHzEYk7VmVEpFd9rcwQ0BWqqKgI9urCq/S9CCDk=
 Received: from lvnvdb8054.lvn.broadcom.net (lvnvdb8054.lvn.broadcom.net [10.17.214.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail-lvn-it-01.broadcom.com (Postfix) with ESMTPSA id D6B9BA8A;
+	by mail-lvn-it-01.broadcom.com (Postfix) with ESMTPSA id E534AA8C;
 	Thu, 17 Dec 2026 17:56:05 -0800 (PST)
 From: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
 To: netdev@vger.kernel.org
@@ -78,9 +78,9 @@ Cc: maxime.chevallier@bootlin.com,
 	quic_abchauha@quicinc.com,
 	mohd.anwar@oss.qualcomm.com,
 	lorenzo.bianconi@oss.qualcomm.com
-Subject: [PATCH net-next v10 1/4] net: stmmac: Add DW25GMAC support in stmmac core driver
-Date: Thu, 17 Dec 2026 17:55:57 -0800
-Message-ID: <20261218015600.162555-2-jitendra.vegiraju@broadcom.com>
+Subject: [PATCH net-next v10 2/4] net: stmmac: Integrate dw25gmac into hwif handling
+Date: Thu, 17 Dec 2026 17:55:58 -0800
+Message-ID: <20261218015600.162555-3-jitendra.vegiraju@broadcom.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
 References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
@@ -97,641 +97,68 @@ Content-Transfer-Encoding: 8bit
 
 From: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
 
-The DW25GMAC introduced a new DMA architecture called Hyper-DMA (HDMA) for
-virtualization scalability. This is realized by decoupling physical DMA
-channels(PDMA) from potentially large number of virtual DMA channels(VDMA).
-The VDMAs provide software abstraction to driver that map to PDMAs for
-frame transmission and reception.
-Since DW25GMAC is built on XGMAC core, majority of XGMAC core driver
-infrastrutcure can be reused. A new device_id version number (0x55) is
-allocated for 25gMAC.
-
-To add support for the HDMA in 25GMAC, a new instance of dma_ops,
-dw25gmac400_dma_ops is introduced.
-To support the current needs, a simple one-to-one mapping of dw25gmac's
-logical VDMA (channel) to TC to PDMAs is used. Most of the other dma
-operation functions in existing dwxgmac2_dma.c file are reused whereever
-applicable.
-Added setup function for DW25GMAC's stmmac_hwif_entry in stmmac core.
+Integrate dw25gmac support into stmmac hardware interface handling.
+Added a new entry to the stmmac_hw table in hwif.c.
+To deal with early adopter version of DW25GMAC IP which doesn't report new
+dev_id, added the ability to override dev_id field in the glue driver's
+setup function to match DW25MAC dev_id allocated in general release.
 
 Signed-off-by: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/Makefile  |   2 +-
- drivers/net/ethernet/stmicro/stmmac/common.h  |   5 +
- .../net/ethernet/stmicro/stmmac/dw25gmac.c    | 198 ++++++++++++++++++
- .../net/ethernet/stmicro/stmmac/dw25gmac.h    |  92 ++++++++
- .../net/ethernet/stmicro/stmmac/dwxgmac2.h    |   1 +
- .../ethernet/stmicro/stmmac/dwxgmac2_core.c   |  59 ++++--
- .../ethernet/stmicro/stmmac/dwxgmac2_dma.c    |  51 +++++
- drivers/net/ethernet/stmicro/stmmac/hwif.h    |   1 +
- drivers/net/ethernet/stmicro/stmmac/stmmac.h  |   1 +
- .../net/ethernet/stmicro/stmmac/stmmac_main.c |  11 +-
- 10 files changed, 397 insertions(+), 24 deletions(-)
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dw25gmac.h
+ drivers/net/ethernet/stmicro/stmmac/hwif.c | 26 ++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
-index b16a456b730e..e0a41307dd0a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/Makefile
-+++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
-@@ -6,7 +6,7 @@ stmmac-objs:= stmmac_main.o stmmac_ethtool.o stmmac_mdio.o ring_mode.o	\
- 	      mmc_core.o stmmac_hwtstamp.o stmmac_ptp.o dwmac4_descs.o	\
- 	      dwmac4_dma.o dwmac4_lib.o dwmac4_core.o dwmac5.o hwif.o \
- 	      stmmac_tc.o dwxgmac2_core.o dwxgmac2_dma.o dwxgmac2_descs.o \
--	      stmmac_xdp.o stmmac_est.o stmmac_fpe.o stmmac_vlan.o \
-+	      stmmac_xdp.o stmmac_est.o stmmac_fpe.o stmmac_vlan.o dw25gmac.o \
- 	      stmmac_pcs.o $(stmmac-y)
- 
- stmmac-$(CONFIG_STMMAC_SELFTESTS) += stmmac_selftests.o
-diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-index 17cc0dc7e79d..2316d7807b79 100644
---- a/drivers/net/ethernet/stmicro/stmmac/common.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-@@ -42,8 +42,11 @@
- #define DWXGMAC_CORE_2_20	0x22
- #define DWXLGMAC_CORE_2_00	0x20
- 
-+#define DW25GMAC_CORE_4_00	0x40
-+
- /* Device ID */
- #define DWXGMAC_ID		0x76
-+#define DW25GMAC_ID		0x55
- #define DWXLGMAC_ID		0x27
- 
- static inline bool dwmac_is_xmac(enum dwmac_core_type core_type)
-@@ -607,6 +610,7 @@ struct mac_link {
- 		u32 speed2500;
- 		u32 speed5000;
- 		u32 speed10000;
-+		u32 speed25000;
- 	} xgmii;
- 	struct {
- 		u32 speed25000;
-@@ -668,6 +672,7 @@ int dwmac100_setup(struct stmmac_priv *priv);
- int dwmac1000_setup(struct stmmac_priv *priv);
- int dwmac4_setup(struct stmmac_priv *priv);
- int dwxgmac2_setup(struct stmmac_priv *priv);
-+int dw25gmac_setup(struct stmmac_priv *priv);
- int dwxlgmac2_setup(struct stmmac_priv *priv);
- 
- void stmmac_set_mac_addr(void __iomem *ioaddr, const u8 addr[6],
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
-new file mode 100644
-index 000000000000..e5485aec8448
---- /dev/null
-+++ b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
-@@ -0,0 +1,198 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2024-2026 Broadcom Corporation
-+ */
-+#include "stmmac.h"
-+#include "dwxgmac2.h"
-+#include "dw25gmac.h"
-+
-+u32 dw25gmac_decode_vdma_count(u32 regval)
-+{
-+	/* compressed encoding for vdma count */
-+	if (regval < 16) /* Direct mapping */
-+		return regval + 1;
-+	else if (regval < 20) /* 20, 24, 28, 32 */
-+		return 20 + (regval - 16) * 4;
-+	else if (regval < 24) /* 40, 48, 56, 64 */
-+		return 40 + (regval - 20) * 8;
-+	else if (regval < 28) /* 80, 96, 112, 128 */
-+		return 80 + (regval - 24) * 16;
-+	else  /* not defined */
-+		return 0;
-+}
-+
-+static int rd_dma_ch_ind(void __iomem *ioaddr, u8 mode, u32 channel, int *value)
-+{
-+	u32 reg_val = 0;
-+	int ret;
-+
-+	reg_val |= FIELD_PREP(XXVGMAC_MODE_SELECT, mode);
-+	reg_val |= FIELD_PREP(XXVGMAC_ADDR_OFFSET, channel);
-+	reg_val |= XXVGMAC_CMD_TYPE | XXVGMAC_OB;
-+	writel(reg_val, ioaddr + XXVGMAC_DMA_CH_IND_CONTROL);
-+	ret = readl_poll_timeout(ioaddr + XXVGMAC_DMA_CH_IND_CONTROL, reg_val,
-+				 !(reg_val & XXVGMAC_OB), 100, 10000);
-+	if (ret) {
-+		pr_err("dw25gmac indirect read timedout on channel %d", channel);
-+		return ret;
-+	}
-+	*value = readl(ioaddr + XXVGMAC_DMA_CH_IND_DATA);
-+	return ret;
-+}
-+
-+static int wr_dma_ch_ind(void __iomem *ioaddr, u8 mode, u32 channel, u32 val)
-+{
-+	u32 reg_val = 0;
-+	int ret;
-+
-+	writel(val, ioaddr + XXVGMAC_DMA_CH_IND_DATA);
-+	reg_val |= FIELD_PREP(XXVGMAC_MODE_SELECT, mode);
-+	reg_val |= FIELD_PREP(XXVGMAC_ADDR_OFFSET, channel);
-+	reg_val |= XXVGMAC_OB;
-+	writel(reg_val, ioaddr + XXVGMAC_DMA_CH_IND_CONTROL);
-+	ret = readl_poll_timeout(ioaddr + XXVGMAC_DMA_CH_IND_CONTROL, reg_val,
-+				 !(reg_val & XXVGMAC_OB), 100, 10000);
-+	if (ret)
-+		pr_err("dw25gmac indirect write timedout on channel %d", channel);
-+	return ret;
-+}
-+
-+void dw25gmac_dma_init(void __iomem *ioaddr,
-+		       struct stmmac_dma_cfg *dma_cfg)
-+{
-+	u32 tx_pdmas, rx_pdmas;
-+	u32 hw_cap;
-+	u32 value;
-+	int ret;
-+	u32 i;
-+
-+	value = readl(ioaddr + XGMAC_DMA_SYSBUS_MODE);
-+	value &= ~(XGMAC_AAL | XGMAC_EAME);
-+	if (dma_cfg->aal)
-+		value |= XGMAC_AAL;
-+	if (dma_cfg->eame)
-+		value |= XGMAC_EAME;
-+	writel(value, ioaddr + XGMAC_DMA_SYSBUS_MODE);
-+
-+	/* Get PDMA counts from HW */
-+	hw_cap = readl(ioaddr + XGMAC_HW_FEATURE2);
-+	tx_pdmas = FIELD_GET(XGMAC_HWFEAT_TXQCNT, hw_cap) + 1;
-+	rx_pdmas = FIELD_GET(XGMAC_HWFEAT_RXQCNT, hw_cap) + 1;
-+
-+	/* Initialize all PDMAs with burst length fields */
-+	for (i = 0; i < tx_pdmas; i++) {
-+		ret = rd_dma_ch_ind(ioaddr, MODE_TXEXTCFG, i, &value);
-+		if (ret)
-+			continue;
-+		value &= ~(XXVGMAC_TXPBL | XXVGMAC_TPBLX8_MODE);
-+		if (dma_cfg->pblx8)
-+			value |= XXVGMAC_TPBLX8_MODE;
-+		value |= FIELD_PREP(XXVGMAC_TXPBL, dma_cfg->pbl);
-+		wr_dma_ch_ind(ioaddr, MODE_TXEXTCFG, i, value);
-+	}
-+
-+	for (i = 0; i < rx_pdmas; i++) {
-+		ret = rd_dma_ch_ind(ioaddr, MODE_RXEXTCFG, i, &value);
-+		if (ret)
-+			continue;
-+		value &= ~(XXVGMAC_RXPBL | XXVGMAC_RPBLX8_MODE);
-+		if (dma_cfg->pblx8)
-+			value |= XXVGMAC_RPBLX8_MODE;
-+		value |= FIELD_PREP(XXVGMAC_RXPBL, dma_cfg->pbl);
-+		wr_dma_ch_ind(ioaddr, MODE_RXEXTCFG, i, value);
-+	}
-+}
-+
-+void dw25gmac_dma_init_tx_chan(struct stmmac_priv *priv,
-+			       void __iomem *ioaddr,
-+			       struct stmmac_dma_cfg *dma_cfg,
-+			       dma_addr_t dma_addr, u32 chan)
-+{
-+	u32 value;
-+	int ret;
-+	u32 tc;
-+
-+	/* Descriptor cache size and prefetch threshold size */
-+	ret = rd_dma_ch_ind(ioaddr, MODE_TXDESCCTRL, chan, &value);
-+	if (ret)
-+		return;
-+	value &= ~XXVGMAC_TXDCSZ;
-+	value |= FIELD_PREP(XXVGMAC_TXDCSZ,
-+			    XXVGMAC_TXDCSZ_256BYTES);
-+	value &= ~XXVGMAC_TDPS;
-+	value |= FIELD_PREP(XXVGMAC_TDPS, XXVGMAC_TDPS_HALF);
-+	ret = wr_dma_ch_ind(ioaddr, MODE_TXDESCCTRL, chan, value);
-+	if (ret)
-+		return;
-+
-+	/* Use one-to-one mapping between VDMA, TC, and PDMA. */
-+	tc = chan;
-+
-+	/* 1-to-1 PDMA to TC mapping */
-+	ret = rd_dma_ch_ind(ioaddr, MODE_TXEXTCFG, chan, &value);
-+	if (ret)
-+		return;
-+	value &= ~XXVGMAC_TP2TCMP;
-+	value |= FIELD_PREP(XXVGMAC_TP2TCMP, tc);
-+	ret = wr_dma_ch_ind(ioaddr, MODE_TXEXTCFG, chan, value);
-+	if (ret)
-+		return;
-+
-+	/* 1-to-1 VDMA to TC mapping */
-+	value = readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-+	value &= ~XXVGMAC_TVDMA2TCMP;
-+	value |= FIELD_PREP(XXVGMAC_TVDMA2TCMP, tc);
-+	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-+
-+	writel(upper_32_bits(dma_addr),
-+	       ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(chan));
-+	writel(lower_32_bits(dma_addr),
-+	       ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(chan));
-+}
-+
-+void dw25gmac_dma_init_rx_chan(struct stmmac_priv *priv,
-+			       void __iomem *ioaddr,
-+			       struct stmmac_dma_cfg *dma_cfg,
-+			       dma_addr_t dma_addr, u32 chan)
-+{
-+	u32 value;
-+	int ret;
-+	u32 tc;
-+
-+	/* Descriptor cache size and prefetch threshold size */
-+	ret = rd_dma_ch_ind(ioaddr, MODE_RXDESCCTRL, chan, &value);
-+	if (ret)
-+		return;
-+	value &= ~XXVGMAC_RXDCSZ;
-+	value |= FIELD_PREP(XXVGMAC_RXDCSZ,
-+			    XXVGMAC_RXDCSZ_256BYTES);
-+	value &= ~XXVGMAC_RDPS;
-+	value |= FIELD_PREP(XXVGMAC_RDPS, XXVGMAC_RDPS_HALF);
-+	ret = wr_dma_ch_ind(ioaddr, MODE_RXDESCCTRL, chan, value);
-+	if (ret)
-+		return;
-+
-+	/* Use one-to-one mapping between VDMA, TC, and PDMA. */
-+	tc = chan;
-+
-+	/* 1-to-1 PDMA to TC mapping */
-+	ret = rd_dma_ch_ind(ioaddr, MODE_RXEXTCFG, chan, &value);
-+	if (ret)
-+		return;
-+	value &= ~XXVGMAC_RP2TCMP;
-+	value |= FIELD_PREP(XXVGMAC_RP2TCMP, tc);
-+	ret = wr_dma_ch_ind(ioaddr, MODE_RXEXTCFG, chan, value);
-+	if (ret)
-+		return;
-+
-+	/* 1-to-1 VDMA to TC mapping */
-+	value = readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-+	value &= ~XXVGMAC_RVDMA2TCMP;
-+	value |= FIELD_PREP(XXVGMAC_RVDMA2TCMP, tc);
-+	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-+
-+	writel(upper_32_bits(dma_addr),
-+	       ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(chan));
-+	writel(lower_32_bits(dma_addr),
-+	       ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(chan));
-+}
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.h b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.h
-new file mode 100644
-index 000000000000..b2eee66f04d5
---- /dev/null
-+++ b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.h
-@@ -0,0 +1,92 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/* Copyright (c) 2024-2026 Broadcom Corporation
-+ * DW25GMAC definitions.
-+ */
-+#ifndef __STMMAC_DW25GMAC_H__
-+#define __STMMAC_DW25GMAC_H__
-+
-+/* Hardware features */
-+#define XXVGMAC_HWFEAT_VDMA_RXCNT	GENMASK(16, 12)
-+#define XXVGMAC_HWFEAT_VDMA_TXCNT	GENMASK(22, 18)
-+
-+/* DMA Indirect Registers*/
-+#define XXVGMAC_DMA_CH_IND_CONTROL	0x00003080
-+#define XXVGMAC_MODE_SELECT		GENMASK(27, 24)
-+enum dma_ch_ind_modes {
-+	MODE_TXEXTCFG	 = 0x0,	  /* Tx Extended Config */
-+	MODE_RXEXTCFG	 = 0x1,	  /* Rx Extended Config */
-+	MODE_TXDBGSTS	 = 0x2,	  /* Tx Debug Status */
-+	MODE_RXDBGSTS	 = 0x3,	  /* Rx Debug Status */
-+	MODE_TXDESCCTRL	 = 0x4,	  /* Tx Descriptor control */
-+	MODE_RXDESCCTRL	 = 0x5,	  /* Rx Descriptor control */
-+};
-+
-+#define XXVGMAC_ADDR_OFFSET		GENMASK(14, 8)
-+#define XXVGMAC_AUTO_INCR		GENMASK(5, 4)
-+#define XXVGMAC_CMD_TYPE		BIT(1)
-+#define XXVGMAC_OB			BIT(0)
-+#define XXVGMAC_DMA_CH_IND_DATA		0x00003084
-+
-+/* TX Config definitions */
-+#define XXVGMAC_TXPBL			GENMASK(29, 24)
-+#define XXVGMAC_TPBLX8_MODE		BIT(19)
-+#define XXVGMAC_TP2TCMP			GENMASK(18, 16)
-+#define XXVGMAC_ORRQ			GENMASK(13, 8)
-+
-+/* RX Config definitions */
-+#define XXVGMAC_RXPBL			GENMASK(29, 24)
-+#define XXVGMAC_RPBLX8_MODE		BIT(19)
-+#define XXVGMAC_RP2TCMP			GENMASK(18, 16)
-+#define XXVGMAC_OWRQ			GENMASK(13, 8)
-+
-+/* Tx Descriptor control */
-+#define XXVGMAC_TXDCSZ			GENMASK(2, 0)
-+#define XXVGMAC_TXDCSZ_0BYTES		0
-+#define XXVGMAC_TXDCSZ_64BYTES		1
-+#define XXVGMAC_TXDCSZ_128BYTES		2
-+#define XXVGMAC_TXDCSZ_256BYTES		3
-+#define XXVGMAC_TDPS			GENMASK(5, 3)
-+#define XXVGMAC_TDPS_ZERO		0
-+#define XXVGMAC_TDPS_1_8TH		1
-+#define XXVGMAC_TDPS_1_4TH		2
-+#define XXVGMAC_TDPS_HALF		3
-+#define XXVGMAC_TDPS_3_4TH		4
-+
-+/* Rx Descriptor control */
-+#define XXVGMAC_RXDCSZ			GENMASK(2, 0)
-+#define XXVGMAC_RXDCSZ_0BYTES		0
-+#define XXVGMAC_RXDCSZ_64BYTES		1
-+#define XXVGMAC_RXDCSZ_128BYTES		2
-+#define XXVGMAC_RXDCSZ_256BYTES		3
-+#define XXVGMAC_RDPS			GENMASK(5, 3)
-+#define XXVGMAC_RDPS_ZERO		0
-+#define XXVGMAC_RDPS_1_8TH		1
-+#define XXVGMAC_RDPS_1_4TH		2
-+#define XXVGMAC_RDPS_HALF		3
-+#define XXVGMAC_RDPS_3_4TH		4
-+
-+/* DWCXG_DMA_CH(#i) Registers*/
-+#define XXVGMAC_DSL			GENMASK(20, 18)
-+#define XXVGMAC_MSS			GENMASK(13, 0)
-+#define XXVGMAC_TFSEL			GENMASK(30, 29)
-+#define XXVGMAC_TQOS			GENMASK(27, 24)
-+#define XXVGMAC_IPBL			BIT(15)
-+#define XXVGMAC_TVDMA2TCMP		GENMASK(6, 4)
-+#define XXVGMAC_RPF			BIT(31)
-+#define XXVGMAC_RVDMA2TCMP		GENMASK(30, 28)
-+#define XXVGMAC_RQOS			GENMASK(27, 24)
-+
-+u32 dw25gmac_decode_vdma_count(u32 regval);
-+
-+void dw25gmac_dma_init(void __iomem *ioaddr,
-+		       struct stmmac_dma_cfg *dma_cfg);
-+
-+void dw25gmac_dma_init_tx_chan(struct stmmac_priv *priv,
-+			       void __iomem *ioaddr,
-+			       struct stmmac_dma_cfg *dma_cfg,
-+			       dma_addr_t dma_addr, u32 chan);
-+void dw25gmac_dma_init_rx_chan(struct stmmac_priv *priv,
-+			       void __iomem *ioaddr,
-+			       struct stmmac_dma_cfg *dma_cfg,
-+			       dma_addr_t dma_addr, u32 chan);
-+#endif /* __STMMAC_DW25GMAC_H__ */
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-index 1fd501728b18..a815064f5146 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-@@ -17,6 +17,7 @@
- #define XGMAC_CONFIG_SS_OFF		29
- #define XGMAC_CONFIG_SS_MASK		GENMASK(31, 29)
- #define XGMAC_CONFIG_SS_10000		(0x0 << XGMAC_CONFIG_SS_OFF)
-+#define XGMAC_CONFIG_SS_25000		(0x1 << XGMAC_CONFIG_SS_OFF)
- #define XGMAC_CONFIG_SS_2500_GMII	(0x2 << XGMAC_CONFIG_SS_OFF)
- #define XGMAC_CONFIG_SS_1000_GMII	(0x3 << XGMAC_CONFIG_SS_OFF)
- #define XGMAC_CONFIG_SS_100_MII		(0x4 << XGMAC_CONFIG_SS_OFF)
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-index 58d1099cc682..b950b638bd67 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-@@ -14,6 +14,7 @@
- #include "stmmac_vlan.h"
- #include "dwxlgmac2.h"
- #include "dwxgmac2.h"
-+#include "dw25gmac.h"
- 
- static void dwxgmac2_core_init(struct mac_device_info *hw,
- 			       struct net_device *dev)
-@@ -1524,11 +1525,11 @@ const struct stmmac_ops dwxlgmac2_ops = {
- 	.fpe_map_preemption_class = dwxgmac3_fpe_map_preemption_class,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+index 8d26b43ab2a6..f381fdb1e58a 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+@@ -287,6 +287,27 @@ static const struct stmmac_hwif_entry {
+ 		.mmc = &dwxgmac_mmc_ops,
+ 		.est = &dwmac510_est_ops,
+ 		.setup = dwxlgmac2_setup,
++	}, {
++		.core_type = DWMAC_CORE_XGMAC,
++		.min_id = DW25GMAC_CORE_4_00,
++		.dev_id = DW25GMAC_ID,
++		.regs = {
++			.ptp_off = PTP_XGMAC_OFFSET,
++			.mmc_off = MMC_XGMAC_OFFSET,
++			.est_off = EST_XGMAC_OFFSET,
++		},
++		.desc = &dwxgmac210_desc_ops,
++		.dma = &dw25gmac400_dma_ops,
++		.mac = &dwxgmac210_ops,
++		.vlan = &dwxgmac210_vlan_ops,
++		.hwtimestamp = &stmmac_ptp,
++		.ptp = &stmmac_ptp_clock_ops,
++		.mode = NULL,
++		.tc = &dwmac510_tc_ops,
++		.mmc = &dwxgmac_mmc_ops,
++		.est = &dwmac510_est_ops,
++		.setup = dw25gmac_setup,
++		.quirks = NULL,
+ 	},
  };
  
--int dwxgmac2_setup(struct stmmac_priv *priv)
-+static void dwxgmac2_common_setup(struct stmmac_priv *priv, const char *mac_name)
- {
- 	struct mac_device_info *mac = priv->hw;
+@@ -327,6 +348,7 @@ int stmmac_hwif_init(struct stmmac_priv *priv)
  
--	dev_info(priv->device, "\tXGMAC2\n");
-+	dev_info(priv->device, "\t%s\n", mac_name);
+ 	/* Save ID for later use */
+ 	priv->synopsys_id = version.snpsver;
++	priv->dev_id = version.dev_id;
  
- 	priv->dev->priv_flags |= IFF_UNICAST_FLT;
- 	mac->pcsr = priv->ioaddr;
-@@ -1539,6 +1540,19 @@ int dwxgmac2_setup(struct stmmac_priv *priv)
- 	if (mac->multicast_filter_bins)
- 		mac->mcast_bits_log2 = ilog2(mac->multicast_filter_bins);
+ 	mac = devm_kzalloc_obj(priv->device, *mac);
+ 	if (!mac)
+@@ -345,8 +367,8 @@ int stmmac_hwif_init(struct stmmac_priv *priv)
  
-+	mac->mii.addr = XGMAC_MDIO_ADDR;
-+	mac->mii.data = XGMAC_MDIO_DATA;
-+	mac->mii.addr_mask = GENMASK_U32(20, 16);
-+	mac->mii.reg_mask = GENMASK_U32(15, 0);
-+	mac->mii.clk_csr_mask = GENMASK_U32(21, 19);
-+}
-+
-+int dwxgmac2_setup(struct stmmac_priv *priv)
-+{
-+	struct mac_device_info *mac = priv->hw;
-+
-+	dwxgmac2_common_setup(priv, "XGMAC2");
-+
- 	mac->link.caps = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
- 			 MAC_10 | MAC_100 | MAC_1000FD |
- 			 MAC_2500FD | MAC_5000FD | MAC_10000FD;
-@@ -1552,30 +1566,37 @@ int dwxgmac2_setup(struct stmmac_priv *priv)
- 	mac->link.xgmii.speed10000 = XGMAC_CONFIG_SS_10000;
- 	mac->link.speed_mask = XGMAC_CONFIG_SS_MASK;
+ 	/* Fallback to generic HW */
  
--	mac->mii.addr = XGMAC_MDIO_ADDR;
--	mac->mii.data = XGMAC_MDIO_DATA;
--	mac->mii.addr_mask = GENMASK_U32(20, 16);
--	mac->mii.reg_mask = GENMASK_U32(15, 0);
--	mac->mii.clk_csr_mask = GENMASK_U32(21, 19);
- 	mac->num_vlan = stmmac_get_num_vlan(priv->ioaddr);
- 
- 	return 0;
- }
- 
--int dwxlgmac2_setup(struct stmmac_priv *priv)
-+int dw25gmac_setup(struct stmmac_priv *priv)
- {
- 	struct mac_device_info *mac = priv->hw;
- 
--	dev_info(priv->device, "\tXLGMAC\n");
-+	dwxgmac2_common_setup(priv, "DW25GMAC");
- 
--	priv->dev->priv_flags |= IFF_UNICAST_FLT;
--	mac->pcsr = priv->ioaddr;
--	mac->multicast_filter_bins = priv->plat->multicast_filter_bins;
--	mac->unicast_filter_entries = priv->plat->unicast_filter_entries;
--	mac->mcast_bits_log2 = 0;
-+	mac->link.caps = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-+			 MAC_1000FD | MAC_2500FD | MAC_5000FD |
-+			 MAC_10000FD | MAC_25000FD;
-+	mac->link.duplex = 0;
-+	mac->link.speed1000 = XGMAC_CONFIG_SS_1000_GMII;
-+	mac->link.speed2500 = XGMAC_CONFIG_SS_2500_GMII;
-+	mac->link.xgmii.speed2500 = XGMAC_CONFIG_SS_2500;
-+	mac->link.xgmii.speed5000 = XGMAC_CONFIG_SS_5000;
-+	mac->link.xgmii.speed10000 = XGMAC_CONFIG_SS_10000;
-+	mac->link.xgmii.speed25000 = XGMAC_CONFIG_SS_25000;
-+	mac->link.speed_mask = XGMAC_CONFIG_SS_MASK;
- 
--	if (mac->multicast_filter_bins)
--		mac->mcast_bits_log2 = ilog2(mac->multicast_filter_bins);
-+	return 0;
-+}
-+
-+int dwxlgmac2_setup(struct stmmac_priv *priv)
-+{
-+	struct mac_device_info *mac = priv->hw;
-+
-+	dwxgmac2_common_setup(priv, "XLGMAC");
- 
- 	mac->link.caps = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
- 			 MAC_1000FD | MAC_2500FD | MAC_5000FD |
-@@ -1592,11 +1613,5 @@ int dwxlgmac2_setup(struct stmmac_priv *priv)
- 	mac->link.xlgmii.speed100000 = XLGMAC_CONFIG_SS_100G;
- 	mac->link.speed_mask = XLGMAC_CONFIG_SS;
- 
--	mac->mii.addr = XGMAC_MDIO_ADDR;
--	mac->mii.data = XGMAC_MDIO_DATA;
--	mac->mii.addr_mask = GENMASK_U32(20, 16);
--	mac->mii.reg_mask = GENMASK_U32(15, 0);
--	mac->mii.clk_csr_mask = GENMASK_U32(21, 19);
--
- 	return 0;
- }
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
-index 0a6e82a155c0..078e7c1c58ca 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
-@@ -7,6 +7,7 @@
- #include <linux/iopoll.h>
- #include "stmmac.h"
- #include "dwxgmac2.h"
-+#include "dw25gmac.h"
- 
- static int dwxgmac2_dma_reset(void __iomem *ioaddr)
- {
-@@ -480,6 +481,26 @@ static int dwxgmac2_get_hw_feature(void __iomem *ioaddr,
- 	return 0;
- }
- 
-+static int dw25gmac_get_hw_feature(void __iomem *ioaddr,
-+				   struct dma_features *dma_cap)
-+{
-+	u32 hw_cap;
-+	int ret;
-+
-+	ret = dwxgmac2_get_hw_feature(ioaddr, dma_cap);
-+
-+	/* For DW25GMAC VDMA channel count is channel count */
-+	hw_cap = readl(ioaddr + XGMAC_HW_FEATURE2);
-+	dma_cap->number_tx_channel =
-+		dw25gmac_decode_vdma_count(FIELD_GET(XXVGMAC_HWFEAT_VDMA_TXCNT,
-+						     hw_cap));
-+	dma_cap->number_rx_channel =
-+		dw25gmac_decode_vdma_count(FIELD_GET(XXVGMAC_HWFEAT_VDMA_RXCNT,
-+						     hw_cap));
-+
-+	return ret;
-+}
-+
- static void dwxgmac2_rx_watchdog(struct stmmac_priv *priv, void __iomem *ioaddr,
- 				 u32 riwt, u32 queue)
- {
-@@ -621,3 +642,33 @@ const struct stmmac_dma_ops dwxgmac210_dma_ops = {
- 	.enable_sph = dwxgmac2_enable_sph,
- 	.enable_tbs = dwxgmac2_enable_tbs,
- };
-+
-+const struct stmmac_dma_ops dw25gmac400_dma_ops = {
-+	.reset = dwxgmac2_dma_reset,
-+	.init = dw25gmac_dma_init,
-+	.init_chan = dwxgmac2_dma_init_chan,
-+	.init_rx_chan = dw25gmac_dma_init_rx_chan,
-+	.init_tx_chan = dw25gmac_dma_init_tx_chan,
-+	.axi = dwxgmac2_dma_axi,
-+	.dump_regs = dwxgmac2_dma_dump_regs,
-+	.dma_rx_mode = dwxgmac2_dma_rx_mode,
-+	.dma_tx_mode = dwxgmac2_dma_tx_mode,
-+	.enable_dma_irq = dwxgmac2_enable_dma_irq,
-+	.disable_dma_irq = dwxgmac2_disable_dma_irq,
-+	.start_tx = dwxgmac2_dma_start_tx,
-+	.stop_tx = dwxgmac2_dma_stop_tx,
-+	.start_rx = dwxgmac2_dma_start_rx,
-+	.stop_rx = dwxgmac2_dma_stop_rx,
-+	.dma_interrupt = dwxgmac2_dma_interrupt,
-+	.get_hw_feature = dw25gmac_get_hw_feature,
-+	.rx_watchdog = dwxgmac2_rx_watchdog,
-+	.set_rx_ring_len = dwxgmac2_set_rx_ring_len,
-+	.set_tx_ring_len = dwxgmac2_set_tx_ring_len,
-+	.set_rx_tail_ptr = dwxgmac2_set_rx_tail_ptr,
-+	.set_tx_tail_ptr = dwxgmac2_set_tx_tail_ptr,
-+	.enable_tso = dwxgmac2_enable_tso,
-+	.qmode = dwxgmac2_qmode,
-+	.set_bfsize = dwxgmac2_set_bfsize,
-+	.enable_sph = dwxgmac2_enable_sph,
-+	.enable_tbs = dwxgmac2_enable_tbs,
-+};
-diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
-index 6895ae21f918..758eaac63b49 100644
---- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
-@@ -693,6 +693,7 @@ extern const struct stmmac_dma_ops dwmac410_dma_ops;
- extern const struct stmmac_ops dwmac510_ops;
- extern const struct stmmac_tc_ops dwmac4_tc_ops;
- extern const struct stmmac_tc_ops dwmac510_tc_ops;
-+extern const struct stmmac_dma_ops dw25gmac400_dma_ops;
- 
- #define GMAC_VERSION		0x00000020	/* GMAC CORE Version */
- #define GMAC4_VERSION		0x00000110	/* GMAC4+ CORE Version */
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index db5d144adbc9..00d9602fe9f9 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -317,6 +317,7 @@ struct stmmac_priv {
- 	struct stmmac_counters mmc;
- 	int hw_cap_support;
- 	int synopsys_id;
-+	u32 dev_id;
- 	u32 msg_enable;
- 	/* Our MAC Wake-on-Lan options */
- 	int wolopts;
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 033e1a1bd3b6..8c1d60f64208 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -53,6 +53,7 @@
- #include "stmmac_xdp.h"
- #include <linux/reset.h>
- #include <linux/of_mdio.h>
-+#include <linux/acpi.h>
- #include "dwmac1000.h"
- #include "dwxgmac2.h"
- #include "hwif.h"
-@@ -1405,6 +1406,7 @@ static int stmmac_init_phy(struct net_device *dev)
- static int stmmac_phylink_setup(struct stmmac_priv *priv)
- {
- 	struct phylink_config *config;
-+	struct fwnode_handle *fwnode;
- 	struct phylink_pcs *pcs;
- 	struct phylink *phylink;
- 
-@@ -1494,7 +1496,14 @@ static int stmmac_phylink_setup(struct stmmac_priv *priv)
- 			config->wol_mac_support |= WAKE_MAGIC;
- 	}
- 
--	phylink = phylink_create(config, dev_fwnode(priv->device),
-+	/* On platforms supporting acpi, when a software node is added
-+	 * to describe fixed-link node, the software node becomes
-+	 * secondary node to acpi fwnode.
-+	 */
-+	fwnode = dev_fwnode(priv->device);
-+	if (is_acpi_device_node(fwnode) && is_software_node(fwnode->secondary))
-+		fwnode = fwnode->secondary;
-+	phylink = phylink_create(config, fwnode,
- 				 priv->plat->phy_interface,
- 				 &stmmac_phylink_mac_ops);
- 	if (IS_ERR(phylink))
+-	/* Use synopsys_id var because some setups can override this */
+-	entry = stmmac_hwif_find(core_type, priv->synopsys_id, version.dev_id);
++	/* Use ID fields from priv because some setups can override these fields */
++	entry = stmmac_hwif_find(core_type, priv->synopsys_id, priv->dev_id);
+ 	if (!entry) {
+ 		dev_err(priv->device,
+ 			"Failed to find HW IF (id=0x%x, gmac=%d/%d)\n",
 -- 
 2.43.0
 
