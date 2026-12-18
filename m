@@ -1,103 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797607718;
-	b=dw5SApj3cR9EC70wHpAvCn2MdEI40GuI3cFkSznKcrXyNt1mlkVhFO5s35LeXiAsZQ4X
-	 YPNhYYgkLLLUNDXuy8ncIcy3UB8gY1bUqmTrAO2JGeYrc/TexGK4dHzR4b4xf6WiCUoqy
-	 Z/BLZgoJCmQ/xuf/VGCZdABeIB2nTmlyniMaxdsxmanb9IoVB7eh09Krs3Rkel3zaevWt
-	 oK/9aFTE9mNa70t25urx4zreNmP4NhiTTyGI32gxLGNVTL/vJJTjsAEo83qhw+diC1J0g
-	 4GtRvOZlySMZPZDVGsNNe87TvP3p7BLW1bsFEpN8HVO7z0YUv48aGQkIg+LvMXWR4ug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607718;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-	b=Yka4p6sxmPWAwn3MHeDr9Hw9Skwt01/114EiSKrr0tdb4PBl3fwa7aEnCMaGRxcPFXIs
-	 x7J+IQ/OBzRUlCpJW2gBBNlDi7Cwq1oEsoTfn9fa0KmQ4dZ98rDAtrhGkr5hWGZhBJ1tx
-	 RjOc2ZK2FpvHlKSztbjltjeGREsN6ibJ59TnLHlKGQhGfnip4LpB9aHPrSILbEUFuSN8D
-	 thNwuVl8Q1X3n545GXY3cp485d4zavNA6JmDw+R41iq0cCaHFlTeaAYwfLtxgv+t8Ji87
-	 EVXH49lB9633VKKEqtSA7GT/q0Kotx0RxX7MGmS1t+le/2OWbGgambtG+j9d7wHZ0lw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cer2G9Og;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797608975;
+	b=FcTiJr0COGvQbhURfYIO3oP9ktgNqxivwsFhTIfMA4WGqO/hH/MZbUPFMN3nHg0d/2L4
+	 oejuBWImcQUx1P9nyHfgy9K+jzUf9L3j5KOQQJhQ3qfkpYKYeJ2pi67rTtpRuca4/xG61
+	 G2pcXZSDbZ5cVLhfdDOC+FzsrbHnUnqUeAtneJAVDTiKFfPoY0BnA+6JHdZsYc/xVr0Wh
+	 weqy7W47zcFss9eGPpY6tHpwl2VUWQtsJcPlXnTk8xnBLQWdZZxL3kt3GByzyS+qoX3Iv
+	 bBZtHsJe5FAk9FQyANdtmH1Uwzk+W+PUnMMlDVVR+WtbiRoZyYkGNx1mrpyebLQjOow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608975;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=r2kflQiTJ/26+LjJGRVUFWc2Q6FM9A+OYeSnjCe07aI=;
+	b=KN1TdfgIQ0PPJz8zncs4sRRfQMXI2B88oHs3i48Fw2OO0nUMWGaj7gQEuuusWySSJHOY
+	 244n4OMsq/bkjEq0vhdAlkFISqP3iWHFiHxqztJX4ohBF4Yg5RC+gMgo5Kb+smlqQLH3g
+	 hrRK8q/hwJa2wmiQ+fpbrcXfRzvPwBzyEHGRSZdKX1Ipy2haa8GOaL6izFz+IEWP8xauc
+	 S+XaVwQDqjq7YsieN7D702M2I+1ttSfV791uy8e/OMxLjmQcGbdaerqfLl3nvpEKxFjGT
+	 g5eRLPV0DC1pqFpmgRjADxhfPtcvBOpunkEAEtClNXETSLsX1pD045BrO4IbzkWocDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlRfKJ+9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2211C606A336
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 15:28:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2211C606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9944606A32D
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 15:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cer2G9Og
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-921d556c05dso8904666d6.0
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 07:28:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797607717; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BttvnGOGFi3Q9FDtGsZBg3yDm1oTNSudTgZ75fwKZ52C9o/tZI/GHtBao5dunnp6wd
-         pxDH3QDX6QhHSzq7FeEc3DutGwxnzsWNsypPygmXG1juIaS0WWWzEUAfc716CnMXQytU
-         T18nYOn4W0Lbn0COMHTiKqrJ9e5LfNfHnla4nyRyzIyg2jpimBACApIdSlaXJQnBgbxM
-         s0gJMuVr3SJPkW5lZ1Z/OXD4pUzBqscwFtvQ1ud4Blmm7pI6Nc+nYyfqehJzMuzJLGFb
-         HUrCsW/Gk1oLflC80/WKAgOK80yOMjtE3B1WGAMakJC7T5iSPg7VKowF7Roms2aK6lMn
-         yjeQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-        fh=XffTLmc5vFtbpU26LgC0lElXzj9p7v6Iy+cfxoOxESg=;
-        b=T/fWAyicZqDEcwRb5WNB8SxHKka9onLqAqbTJPLJE9a2/l+r2G7izCRwzqaH/zyb2I
-         u0gpkF5kAs4iMytHuq3GTllpdi2nXqJ36mrE2kxmiITRheb2XKFXPKAso2//hCAIfWhG
-         g3frWGvZhnVAv7GDFcgmKb6/9VhxFVPZL797LJHZX0DkHzfd8yMxz3oGnvkaS9dLPLox
-         m18MER6plNvBYK01sSP4BzcLUksnh1bl7dwQP1kypupXfBdZkVVP43Tb1c6b0l/WCkzK
-         YUESxf7SPW4ncLlEg7py0Wc5NRscr9xSn8eb01Lahi72UzUffA0FLjK1BHlaAdZC5Iyo
-         ZZuQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797607717; x=1798212517; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-        b=cer2G9OgJVQ6FN1RPZBDf7RFM+uWjhBzj07Wb+HyR3DYqImT+qm4hBgLTn9h2XnOeS
-         ujsoySIoOMWGoG2gtN5xRKy6bmjalxSzeReUDcat3s6Cp2ucd94lqyILJsyW1POz2nTR
-         6wLNKU338593Ycrj9X08ox7rWoW0SELiR+dZMdefv0uLsrrhBMp+DSGZzob5XOW1OO9q
-         zl5ys71fQTbXWCgO5/Gw/WdK1V3Nb9bKatUHOGXNY00vf3dv7BQ7IJQMvKrdMgZ8JaYl
-         t7iishn17sUTPX2n9QDN6UoXohLWOBaT8pFqehALO/CPdsAB+EN2gUU68pQ93h8Mzr4S
-         JOaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797607717; x=1798212517;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
-        b=CEZhqVNF34ThZG74TMG50RptQEpR8vw76ckJmhZ+39XeuDKnyl2k4kJWo28muwO8Ft
-         GS5jY0DYY+j4DAJDRFkMfWaMFIwE9mmaybTj4TylMddaUVkKgKUEYt/m1Z5Lvy9FcU/7
-         gFOHPafPkX9lb8blhlGcKZHNIykXpaWwDoMyvQRS8/1r52snFvMiDHtDklqmiD+tuNRR
-         6ICjUB5A3hsbr7XltjC8u+29PM9bjeNSgUQ7PtqE/aTKWTnR1MyWZYcSyuIQ5I9dzojP
-         raKIFVYfe59qc3IeCaetSqiDkEsOV8XDGskbAtRUcLWZR9BBkkdyECIgHA7+mhf/cGWP
-         UbLw==
-X-Forwarded-Encrypted: i=1; AL+hErFiml83H1eKVpnwk6/gEZOEbjJYF5pFQF8DDB1K2Cpd71xX9w8jRN4LPntjHVy6DCowZhs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1Iwlka0tvX6GCUYOmS8lyTyRsckrN6+0M5YgAcEGdnLTSvT/i
-	CYZeJ+v9z/vpDNlRWE/OEl4kpXVz2fdYkmTSLAdT+InUkva/urDqf3zW/t7OO1ODcRjYNKmF0JG
-	Lfwfw2mkogDO4S1ubVUI/0uqHngIx6i4=
-X-Gm-Gg: AZFdTZcnYYNqbCjp5W0q4Duc5M1W6N0ySfA/jcuO/708RZpCZJgjCEC/rqKkqcPBmrP
-	33hqoV84n44RLWDZ1vP8k5vK22Kp43XN44X2M0mpa+K2S1smFcFcUtcBegNIj6MKDRAiV3sqLQ+
-	gEaTjYeUZcWymYLm4J+DE//Ra+LO2sTgSgV6+JC9kphYPDYQ0LW7M553Kx7N7EjdnUteUXdgBdq
-	jzK18jHbc11YIXHF0SG3zHDMb9h6akPeSHphv02VfCwwZqlOg4cQBY/iOat32JmYK6Sx9/lJkDq
-	HRAL+HjBDcabDXKtfWk+hYO9HzC4LxPuacM5u/Z0mxmry5uXGKkRdk9TMHg/9zE9pl23fudSwDF
-	maUIh3aXKjcEgRp8c2FFEq81GwCz24OUAWoBbEmaGmrcs7bDlEnipnUqDFgo=
-X-Received: by 2002:a05:6214:f64:b0:923:c1b3:f9bc with SMTP id
- 6a1803df08f44-92469a0b0aemr4140706d6.19.1797607717072; Fri, 18 Dec 2026
- 07:28:37 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 18 Dec 2026 07:28:35 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 18 Dec 2026 07:28:18 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlRfKJ+9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A0841F000DB;
+	Fri, 18 Dec 2026 15:49:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797608975;
+	bh=r2kflQiTJ/26+LjJGRVUFWc2Q6FM9A+OYeSnjCe07aI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PlRfKJ+9VWxycF7GlISBNEVV8sFHZ27SdPwVdo+8OQ4Ec77xciEjCyyx9XWyPyel0
+	 fKtNbWozufgGycoJlGaGnTmXTFdH9r24bqAT+za/yzkcg2xamaSGJ8GH7BkRhMZNRL
+	 gpk5d9aXYx1VS01B3bxQr9ulRzs34NLoFuCIvIF2ChgBJHN63YT5VVY8WTCtzs5Mth
+	 te6A5/+ne1nrMqQK84j9I0I5QSxB3s/oYXGQyEbNc6Xvwee2QnY+ixY1NxE7mRkWPY
+	 L3KC1/bfIj4NJ3JWSMea5DW2wR6iNjLPHK0BjYautubUo3v+/fmyI01jMUIR9Yp6wU
+	 9D2DKmM8XTGfw==
+Message-ID: <sashiko-outbox-278092@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v10 1/5] igb: resume the device before changing XDP
+ or XSK settings
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Antonio Quartulli" <antonio@mandelbit.com>, intel-wired-lan@lists.osuosl.org
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261217154909.2455384-2-antonio@mandelbit.com>
+References: <20261217154909.2455384-1-antonio@mandelbit.com>
+ <20261217154909.2455384-2-antonio@mandelbit.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,50 +61,133 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Fri, 18 Dec 2026 07:28:02 -0800
-In-Reply-To: <179756854528.3144.17912419392224309999@kernel.org>
-References: <20261216151816.29692-3-samsun1006219@gmail.com> <179756854528.3144.17912419392224309999@kernel.org>
-From: Yue Sun <samsun1006219@gmail.com>
-Date: Fri, 18 Dec 2026 07:28:35 -0800
-X-Gm-Features: Aa3M54q0D0IBacdCTCqoN03vF-KGh9zoBau-kVQwHEOq2Aj7dUjgkZQC1_OwJCw
-Message-ID: <CAEkJfYNexwUD9ckjtSgas0yeqJOj64j3Yt6_0ptM2J=bSPnrrQ@mail.gmail.com>
-Subject: Re: [RFC net 2/4] net: rtnetlink: Check request credentials in
- cross-netns newlink/changelink
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch, 
-	netdev@vger.kernel.org, linux-rdma@vger.kernel.org, linux-can@vger.kernel.org, 
-	bpf@vger.kernel.org, bridge@lists.linux.dev, ipsec@lists.linux.dev, 
-	jgg@ziepe.ca, leon@kernel.org, jv@jvosburgh.net, mkl@pengutronix.de, 
-	mailhol@kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com, 
-	sean.tranchetti@oss.qualcomm.com, sd@queasysnail.net, daniel@iogearbox.net, 
-	razor@blackwall.org, idosch@nvidia.com, olteanv@gmail.com, dsahern@kernel.org, 
-	steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	maoyixie.tju@gmail.com, xmei5@asu.edu
-Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 18 Dec 2026 15:49:34 +0000
 
-> Could the skb be passed through do_set_master() to the rmnet callbacks?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] igb: ABBA lock inversion between rpm_lock and RTNL via
+  pci_disable_sriov()
+- [High] igb: ABBA deadlock between pm_runtime_get_sync() in igb_xdp()
+  and suspend
+--
 
-Passing the skb to do_set_master() alone wouldn't be enough. Neither
-ndo_add_slave nor ndo_del_slave takes an skb.
+commit 0444d8eee32154c0166937a27ee935bbb582fccd
+Author: Antonio Quartulli <antonio@mandelbit.com>
 
-> If not, could the commit message, and the new comment above
-> rtnl_dev_link_net_capable(), describe these NULL callers as reachable from
-> userspace rather than as in-kernel callers?
+igb: resume the device before changing XDP or XSK settings
 
-Yes. Userspace can reach the RMNET bridge callbacks via IFLA_MASTER.
-A NULL skb only tells us that the callback lacks the request context.
-I'll clarify this in the commit message and the helper comment.
+This commit resumes the device during igb_xdp(), adds adapter->rpm_lock to
+serialize XDP/XSK setup with runtime resume ring rebuilds, and guards XDP
+and XSK setup paths against rings left unconfigured or without resources
+after a failed resume.
 
-This series leaves the existing RMNET bridge checks in place. The
-tests described in the cover letter didn't exercise those callbacks.
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethe=
+rnet/intel/igb/igb_main.c
+> index 131df3e09ba14..5aefc605a464a 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
 
-I'd prefer to handle the slave callbacks in a separate follow-up to
-keep this series focused on rtnl_link_ops. Would that split work for
-the maintainers?
+[ ... ]
 
-Thanks,
-Yue
+> @@ -2941,16 +2975,32 @@ static int igb_xdp_setup(struct net_device *dev, =
+struct netdev_bpf *bpf)
+>  static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+>  {
+>  	struct igb_adapter *adapter =3D netdev_priv(dev);
+> +	int err;
+> +
+> +	/* The rings only exist while the device is resumed, and a runtime
+> +	 * resume rebuilds them holding rpm_lock. If resuming fails, the device
+> +	 * stays detached, with rings that have no resources: igb_xdp_setup()
+> +	 * and igb_xsk_pool_setup() check for that.
+> +	 */
+> +	pm_runtime_get_sync(&adapter->pdev->dev);
+> +	mutex_lock(&adapter->rpm_lock);
 
-pw-bot: cr
+[Severity: High]
+Can calling pm_runtime_get_sync() here deadlock with igb_runtime_suspend()
+over rtnl_mutex?
+
+igb_xdp() holds rtnl_mutex.  If an idle runtime suspend starts concurrently
+on a link-down interface, igb_runtime_suspend() enters __igb_shutdown()
+with RPM_SUSPENDING set and blocks on rtnl_lock(), while rpm_resume()
+sleeps in TASK_UNINTERRUPTIBLE waiting for the suspend to finish:
+
+CPU0                              CPU1
+----                              ----
+rtnl_lock()
+                                  runtime_status =3D RPM_SUSPENDING
+igb_xdp()
+  pm_runtime_get_sync()
+    rpm_resume()                  igb_runtime_suspend()
+      /* waits for suspend */       __igb_shutdown()
+                                      rtnl_lock()
+
+ *** DEADLOCK ***
+
+CPU0: ndo_bpf() -> igb_xdp() -> pm_runtime_get_sync() -> rpm_resume()
+CPU1: igb_runtime_suspend() -> __igb_shutdown() -> rtnl_lock()
+
+While __igb_shutdown() taking RTNL predates this patch for paths like
+ethtool, XDP_SETUP_XSK_POOL (including deferred AF_XDP socket release via
+xp_release_deferred()) and non-resetting XDP_SETUP_PROG calls never called
+pm_runtime_get_sync() before.
+
+This exposes those paths to a permanent ABBA deadlock on global rtnl_mutex,
+wedging all network control-plane operations.
+
+[ ... ]
+
+> @@ -9618,9 +9662,17 @@ static int __igb_resume(struct device *dev, bool r=
+pm)
+>  	pci_enable_wake(pdev, PCI_D3hot, 0);
+>  	pci_enable_wake(pdev, PCI_D3cold, 0);
+> =20
+> +	/* Don't let igb_xdp() see the rings being rebuilt. A runtime resume
+> +	 * can't take RTNL, as RTNL holders resume the device synchronously:
+> +	 * it takes rpm_lock instead.
+> +	 */
+> +	if (rpm)
+> +		mutex_lock(&adapter->rpm_lock);
+> +
+>  	if (igb_init_interrupt_scheme(adapter, true)) {
+>  		dev_err(&pdev->dev, "Unable to allocate memory for queues\n");
+> -		return -ENOMEM;
+> +		err =3D -ENOMEM;
+> +		goto unlock;
+>  	}
+
+[Severity: High]
+Can holding adapter->rpm_lock across igb_init_interrupt_scheme() invert the
+RTNL -> rpm_lock ordering when SR-IOV is enabled?
+
+igb_xdp() takes adapter->rpm_lock under rtnl_mutex.  During a runtime
+resume, if pci_enable_msix_range() fails in igb_set_interrupt_capability()
+(deterministically on a resume retry after a prior __igb_open() failure
+leaves pdev->msix_enabled set), the MSI fallback calls pci_disable_sriov().
+
+With adapter->rpm_lock held, pci_disable_sriov() synchronously removes the
+VFs, unbinding igbvf and calling unregister_netdev() -> rtnl_lock():
+
+CPU0                              CPU1
+----                              ----
+lock(&rtnl_mutex)
+                                  lock(&adapter->rpm_lock)
+lock(&adapter->rpm_lock)
+                                  lock(&rtnl_mutex)
+
+ *** DEADLOCK ***
+
+CPU0: igb_xdp() -> mutex_lock(&adapter->rpm_lock)
+CPU1: __igb_resume() -> igb_init_interrupt_scheme() ->
+      igb_set_interrupt_capability() -> pci_disable_sriov() -> ... ->
+      igbvf_remove() -> unregister_netdev() -> rtnl_lock()
+
+This triggers a lockdep circular locking warning and causes an ABBA
+deadlock on global rtnl_mutex if a failed pm_runtime_get_sync() in
+igb_xdp() blocks on adapter->rpm_lock while a concurrent runtime resume
+retry hits the MSI-X fallback.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217154909.2455=
+384-1-antonio@mandelbit.com?part=3D1
