@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621896;
-	b=PyZRmadDyHY0/vGyIGIAMtJxHldJyPp119xD4s08PPQW8xfkxnS/SV18YCtBxJ3e31lJ
-	 suPS2XB8Hb28oU6qZndcKhxtajRfM69N1wEZElM6Kbt1EE1gOhh/dEHZSiQVhOHfOJmNu
-	 ybcAyxSGLI5xIpX73RUPtRTfh19kp3r5WM5goKNdMaFT26iuzJq7cTrWRl8V7dZNWv95B
-	 3/vmB31FC1cSZ4yshZtfdLkuOzsxLjzo1uI6tLx8+xTzUj6WoJaUqddSHhyjJA9XfDDSv
-	 +bNESu7z6SoDFvnYTOrZWPI/uHO9KPbqOBztvM89672ZVJS4tgGagldPTpqJJFSiuYA==
+	t=1797621906;
+	b=a2BenrYcs3DvraUFEgbw+ARINdwYaBkRYAZaJ0uQqRXTXKBV+9cpbwJBW703zcxHOqKZ
+	 RsiSS6H6qoikeF6D+IK3SErOOm0Eziwi6qckND8iRrRc5UTMc8E8skQNenU2JEJmFTerM
+	 Wlmk3HT1hy40nfRlaXhhYkxUoc6IrDYpdWqyKKk481E6bXK/VwDRAETdXGBzT94jGAZI3
+	 slDrxhMcAEfTMXSsvolRDtllb9L+JsuV0LOFFZKS//WhLvPjJje6EyZxeVLqlsrplNcmj
+	 32i/4wR1tN6F4OlGomb8DdUzzFQl8PwXchlrjCDUx1QshcsQaEEZpCuXT+pWatniXOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621906;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=UKgP3S8gqtOt5PurVizoD+pbEuluUHvxCmC4IwJSFyw=;
-	b=T3SKZVBwBjgRKgmlDJ8j2nTGnGySfzHXBfE3TkZtjhFrVMKI+I5stM4nb7/9NAiUl9W/
-	 6FhoQYw+6vg8/VU/leSc8R2+hLg9v6wITZmSaTShgihp9kV0GXa1jdUa4Qi5XdFVRlREN
-	 5pT/XAoRxqaDjnPglDMI9GMps5SdmB4NKAx1KgszvuFk0rV6Ct09zLpmsyLqNnBFDmA+I
-	 EOBVL55Qg7CjJvyYaLNGctkQp5HwuWkCcxC7dMCOrvmciJtze9P7rld7SiNW3gZsJ/hCp
-	 /nx6LtivGceGrhs+je6XpM/Iy2+RauIhyPbhpWZBAkqXCHTg4TnEctmiOeR+8LgvkKg==
+	bh=uNNkv/uO3X1+tR/NTRCHx8xsreMbwZDY3J2jQoU7mOQ=;
+	b=Qqz7a1phCBpDFG6pi37N/kAuFljxrS1B6OeMVaFeAdazwQ/dBfnv1YFEtmzTpmXWQ8oB
+	 XFroeCHtBaQE+JA7M15iFEWRCmBg4blW0ask9vhyg1y84UUynOvbS9lDfXHw+sR5faodN
+	 sjsICpzbTUm5A7LXRqnPMKZaOB6wQbn70NUK8A5zXwbeDaAeBH7eMTUW3iP1HH9YXxlyS
+	 27yk7tyOFyO7mdWspOgySxyrETDP1Sz2nfg2jLLdOjJmU3YSm8C7ggU+GAfAEbHJ6oj/O
+	 OYnNvLbzUkqGgX4hxJ+4hFwGJfRLzkUfMVS/DZyr7Op3aCWrL9Q0qNwHIr321IYJ+YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSYNh+1C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rgbtyegi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951C3606C6AE;
-	Fri, 18 Dec 2026 19:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAABF606C6AB;
+	Fri, 18 Dec 2026 19:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSYNh+1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16B491F000D9;
-	Fri, 18 Dec 2026 19:24:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rgbtyegi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 311D41F000D9;
+	Fri, 18 Dec 2026 19:25:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621896;
-	bh=UKgP3S8gqtOt5PurVizoD+pbEuluUHvxCmC4IwJSFyw=;
+	s=k20260515; t=1797621906;
+	bh=uNNkv/uO3X1+tR/NTRCHx8xsreMbwZDY3J2jQoU7mOQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=lSYNh+1CtRhF/RW34suaQ6yOM/43iL82yoZ3RtiwrrYGPrHvvcEhoOXU2wRa9hYK6
-	 sU0E+MmRfxkfB0lZ9+E8pqh4VppJBCqQ9OCbin2GwzVUMry1fCUYIT7kHc+PLDgnKc
-	 xhYj0AjO7Mq9ZYfztQr4VvOQoySxHGXQQh/xaofwvyzUspYM9BE7QftlwegCqdGGKc
-	 kYNbJlxsY5Cs0zcr4mRoDtBg34IYb+90bY/l63HZmeaNiTjtbn5Z6a0XRjj93Ae97W
-	 QeyHx5hNxa+ldPij7yTw1XToVR1cfDM6/ipli2OdPSunZ/W18oXm4ox+sgmrAtiqQT
-	 oc3zA8q2M9fBA==
+	b=RgbtyegikOhabeMN92Dz87LB+Pdj9qB4M7vEF5L83CHmbauoZxmeQgmfYI4OF+qcq
+	 9UzlllzJCejGHpE2sYBOcnPh8YI3IBbydnTn4V5BCPkMTUKLxjr00vCuAFfPXsTeC2
+	 1T3h+RoMtvGM3ifW8BO/u6W4/aji9DgK+KYYXv5UGLokHfuHVmo0m1FOV8iXh1fiFh
+	 9vFWQZwcolSDN7oQeL/ESi2tlgl0Mynaw27/0NtpN62wbwNApibGisJZYnGWHAOoLi
+	 zQ/4IOKDjmaA1gQXcPoxdaOPjeUjJnN7xSqi/+UyGFZf1ZcrLxf10zhooDGwwrRNST
+	 fq6cezjSSJ7Aw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:10 +0100
-Subject: [PATCH RFC 72/83] Documentation: document how pipes are locked
+Date: Fri, 18 Dec 2026 20:17:12 +0100
+Subject: [PATCH RFC 74/83] selftests/splice: test splice() from a file into
+ a pipe
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-72-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-74-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -70,313 +71,495 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=16103; i=brauner@kernel.org;
- h=from:subject:message-id; bh=R61efUqr4/hKtK5hFrrJUTwCH49qFtntMqWs4yEe5RA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcTqBmsds8gy19WlkVhaHHaGLTAsVCV7LkLk
- g1hX5L37rKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHEwAKCRCOsFbVPuyx
- LZSjEAC5L6Af4BqYadkgvAaOq57t1Chf4M+SYOaqp5TZ7ZkQgzJZGk0cigornUUZZEHJZOIRPA2
- ZWuu3TUuUGxSo+B8V6krdjaeSTv+ZesWi+GIZIi1iFNpQsRc2bIk9LuT1tYCiFRG8nIzmuEVuGF
- iD4yIO+LwV68ktrDMI9SATL41wVPOK+7MvxAjLFFkzOhlvYBJhltAClnN5FfanAaS8yUkO/hs9l
- 9/75c9FQlb0AVd8XLj8jz7i4td+MlUIugXY3PEIjarrJwLQpT0betKy+mJ3OgFN4/hOLCWyK7zY
- bXQbgEoXwSNwWR3TTuObbXTnSHS+RP+9Zz2sSwwNGDu8VRhB9DIRx3YMBCRAnWRwTOGZQVOOFUD
- /JR6BEJg3mnZPylo0K6j8lbB4c7AnVDJDVLVyZqcoVV5BX0p9B2mur3UmUIRwlrNpYJ7FhSLHnd
- zEg2q5iBXTQFcQeodRPneBhrd7tojb36vXeo4Tkcuz1fDMVOvGsC6vXmTmGboFVEKRIjbZiRu4+
- mjwMu7NiZ9nQv5vr00wt47IdvUIdpgWeIBIO6lhLcUy6ZTqcSnQ4UDrjLpt5a8mj8tSJHFty8hY
- 7z++yd0FSrKFzWEb1POxeic7UzISOFQ9T+nq9AvTnhys44WdURiRPz6AKba7fltz0+i427C8KPJ
- ov2YWm+g4SRo09g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14773; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=JcYrlbYG9QGU1rPTZ8XblqQHbLrbGvgSHfXhJsfNb2Y=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcW2CFXgzvCgv+unFPiFTG1CDHlqahtRpOV6
+ pjP6DT7aG2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHFgAKCRCOsFbVPuyx
+ LRK7EADl/t2MQ57dKzlrN26Ny0wCKtUC8s1EWIhIAl6cB6L3LjIKKAcmlYYD1MtU4aU541hW6AZ
+ qlMJydEXDM6dZw9HbYjO/UZpGMbYKPRaBVEnl1zdj4rwuR/q/fzn29zmENnPYXnpn89RJRrOPep
+ a2ZMhktx83lC8YLYRVgvXNsfPNzcIdUP4kE5j+n3ygpYImnirlhaqVdZkdY2KQVUbuzfj6P6LJr
+ Lzln6wzLEYMEr0TzuGOp7+GmaDMuN4nONQoghq6zOv1R4LacOns/8R8FR/XR6tOJJQBuLcNGRHf
+ LFvkeGZ3aEJey/8j3KYpAi+qJQqDJcRnyrbh+ZhIJYEMSddY2+ywArREa9XUWOuwWRU6FLwZ85Q
+ 9mGkhdma1BHcDNx3Z5B4MFmIvZZxUeUIXJIvY3HmkzDRQrNxWhYn8l1cbPpZyhDeong2zHT+fqV
+ MprtBm2hyiqiWwvbV400DdAhZXYrOic+OTglp/Pb94gheA+7ai9kWtBKCtdAD76D9th3msq4fFo
+ U+yAmlhET3NJzQ3ePMaOchMS/Hcw2GOOXRKmz06tlc5tLeb6qnpDFnDQbplMwtGXOb/xVAeL8ml
+ 3NCHCfG2lIqiRE6MaXkV5+x0F2gACRHt45MF2XfRPzw1sOJApJ0Jjb6CIO+ynWC1atbTOAFN6fZ
+ Oz29+H19harE0Gg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Now that nothing sleeps with the pipe locked anymore and the pipe lock
-is a spinlock document how pipes are locked. The document explains what
-the pipe lock protects and what happens without it, reservations, claims
-and how they are handed on, the tasks that are told about space, page
-faults, what one lock hold does, dropping the pipe lock in the middle
-and what a signal does to each wait. Point to it from fs/pipe.c.
+Check what splice() and sendfile() from a file into a pipe do:
 
-Note that a page that read() or write() touches for the first time now
-takes two page faults. The copy with the pipe lock held runs with page
-faults disabled and only the copy without the pipe lock takes the fault
-for real. That's up to 1 us per call. A caller that brings new memory
-with every call skips the copy with the pipe lock held after two calls.
-A write() of 4 KiB from memory that was never touched and a read() of
-4 KiB into such memory take 1-3% longer on x86-64.
+- the file position and an explicit offset
+- filling a pipe of any size with a single call
+- a pipe that is partially full, full or without readers
+- EOF
+- the pipe getting the pages of the file and not copies of them
+- fsnotify events
+- /dev/zero and a terminal as files that can't seek
+- the kernel not getting the memory it wants during the call
+
+All of it passes with and without the detour through the private pipe of
+the task.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- Documentation/filesystems/splice.rst | 248 +++++++++++++++++++++++++++++++++++
- fs/pipe.c                            |   2 +
- 2 files changed, 250 insertions(+)
+ tools/testing/selftests/splice/.gitignore    |   1 +
+ tools/testing/selftests/splice/Makefile      |   2 +-
+ tools/testing/selftests/splice/config        |   5 +
+ tools/testing/selftests/splice/splice_file.c | 399 +++++++++++++++++++++++++++
+ 4 files changed, 406 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/filesystems/splice.rst b/Documentation/filesystems/splice.rst
-index edd874808472..b25172dc56ba 100644
---- a/Documentation/filesystems/splice.rst
-+++ b/Documentation/filesystems/splice.rst
-@@ -20,3 +20,251 @@ exported for use by modules.
-    :internal:
+diff --git a/tools/testing/selftests/splice/.gitignore b/tools/testing/selftests/splice/.gitignore
+index fb117cf605d9..a519a72f8d00 100644
+--- a/tools/testing/selftests/splice/.gitignore
++++ b/tools/testing/selftests/splice/.gitignore
+@@ -1,4 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ default_file_splice_read
++splice_file
+ splice_read
+ splice_socket
+diff --git a/tools/testing/selftests/splice/Makefile b/tools/testing/selftests/splice/Makefile
+index b835c9287922..5012a33030b2 100644
+--- a/tools/testing/selftests/splice/Makefile
++++ b/tools/testing/selftests/splice/Makefile
+@@ -2,7 +2,7 @@
+ CFLAGS += -O2 -Wall -pthread $(KHDR_INCLUDES)
  
- .. kernel-doc:: fs/pipe.c
-+
-+Pipe locking
-+============
-+
-+pipe->lock protects the ring of a pipe, its head and tail, pipe->max_usage and
-+the reader and writer counts. It is a spinlock so nothing sleeps with the pipe
-+lock held. Page faults, the I/O of splice() and vmsplice(), waiting in
-+pipe_buf_confirm() and memory allocations that may reclaim happen without it.
-+The ->release() of a buffer is called with the pipe lock held and must not
-+sleep. pipe_buf_release() checks that. A watch queue adds to its pipe with the
-+pipe lock held as well. The pipe lock doesn't disable interrupts so
-+notifications can't be posted from interrupt context. tee() and splice() between
-+two pipes take the locks of both, the one of the pipe at the lower address
-+first.
-+
-+splice() and sendfile() read from files and sockets into the private pipe of the
-+task. No other task sees that pipe so it is never locked or claimed and it isn't
-+charged to the user.
-+
-+The marks that tasks leave on a pipe below are bits in pipe->flags, like
-+SOCK_NOSPACE in the flags of a socket. poll() and pipe_claimed() set them
-+without the pipe lock so pipe->flags is only changed with atomic bitops.
-+pipe->wake_pending is only used with the pipe locked.
-+
-+Reservations
-+------------
-+
-+A task that fills a pipe without the pipe lock first reserves the free slots
-+that it may fill with pipe_reserve(). They are taken off pipe->max_usage, which
-+is all that writers, poll() and pipe_writable() look at. So to all other tasks
-+they are in use and whatever the fill comes back with fits. pipe->reserved and
-+pipe->max_usage change together and only with the pipe locked, and the size of
-+the pipe is their sum. The owner gives the slots back with pipe_unreserve() and
-+calls pipe_end_reserve() under the same lock hold no matter what happened in the
-+meantime.
-+
-+A splice() from a file or a socket into a pipe reserves what the read can fill,
-+reads into the private pipe and moves the buffers over. If the pipe is empty and
-+both rings have the same size it exchanges the rings instead, with the pipe
-+locked like F_SETPIPE_SZ. vmsplice() links the pages with the pipe locked if all
-+of them are there. If one isn't it reserves a slot for each page first. A
-+write() takes the pages that it fills with the pipe locked from the pool of the
-+pipe, which it tops up before it locks the pipe. What the pool is missing it
-+allocates with the pipe locked, without direct reclaim. It copies into the pages
-+with page faults disabled and adds them once all of it is copied. If its memory
-+needs a page fault or such an allocation fails it reserves the slots that the
-+rest needs instead and copies into its own pages. Each of them shows up in the
-+pipe in one go.
-+
-+A reservation leaves a slot for each task that sleeps for space, up to half of
-+what is free, like XFS does for a new caller at a log grant head (see
-+xlog_grant_head_check()). A write() leaves none so that a write that fits still
-+goes in whole.
-+
-+F_SETPIPE_SZ doesn't shrink a pipe below what is in it and reserved. If claims
-+and reservations are all that is in the way it waits for them, or fails with
-+-EBUSY with O_NONBLOCK. It allocates the new ring with the pipe lock dropped and
-+then looks at the pipe again.
-+
-+Who is told about space
-+-----------------------
-+
-+With a reservation space can appear without a reader taking something out of a
-+full pipe. That happens when the reservation ends, or when a reader takes
-+something out of a pipe that is only full because the rest is reserved. Like for
-+a socket with SOCK_NOSPACE only the tasks that wait for space and the tasks that
-+were told that there is none are told about it then.
-+
-+Tasks that sleep for space are counted in pipe->space_waiters. A task that finds
-+no space and doesn't sleep (-EAGAIN, a short count because the space ran out,
-+poll()) calls pipe_set_nospace(). pipe_clear_nospace() looks at both with the
-+pipe locked and clears the marks. poll() doesn't lock the pipe. It sets the
-+marks and looks at the space again, and pipe_clear_nospace() looks at the marks
-+after the space was made, with a full barrier in between on both sides, like in
-+tcp_poll().
-+
-+Claims
-+------
-+
-+A consumer that drops the pipe lock to write buffers out, to copy them to memory
-+that faults or to wait in pipe_buf_confirm() first claims them with
-+pipe_claim(). The claim covers the first pipe->claimed buffers from the tail.
-+They stay in the ring and writers can still add to the pipe. Only the owner
-+removes them once it has the pipe lock again, and then it calls pipe_unclaim().
-+
-+Writers can fill the pipe again while a consumer has dropped the pipe lock. So a
-+read(), a vmsplice() to user memory and a splice() out of a pipe only take the
-+buffers that were in the pipe when they started to take, like they would with
-+the pipe locked for all of it. The call remembers the head at that point and
-+ends there, see pipe_end(). Head and tail only count up, even when the ring is
-+resized, so that is still the same place later. A writer can still add to the
-+last of those buffers if it has space, and the call takes that as well.
-+
-+With the pipe lock held consumers only confirm buffers with
-+pipe_buf_try_confirm(), which doesn't wait. A buffer that it doesn't confirm is
-+claimed and confirmed with the pipe lock dropped. read() and vmsplice() to user
-+memory then confirm each buffer of the batch as they copy it. splice() claims
-+such a buffer on its own or as the first of a batch.
-+
-+A splice() into /dev/fuse takes a reply as a whole or not at all.
-+pipe_claim_bytes() claims the buffers that hold it and gives the claim back if
-+the pipe holds less. The reply is written without the pipe lock and
-+pipe_consume_claimed() takes it out of the pipe afterwards, also if writing it
-+failed.
-+
-+All other tasks that want data treat a claimed tail like an empty pipe that has
-+writers. Blocking readers wait, non-blocking ones get -EAGAIN and poll() reports
-+neither EPOLLIN nor EPOLLHUP. tee() and splice() between two pipes wait for a
-+claim once they hold the locks of both pipes.
-+
-+A task that is turned away leaves a mark in pipe_claimed(), and pipe_unclaim()
-+only wakes up pipe->rd_wait and sends SIGIO if it finds it. pipe_claimed()
-+stores the mark and looks at the claim again, pipe_unclaim() stores the end of
-+the claim and looks at the mark, with a full barrier in between on both sides. A
-+task that goes to sleep is on pipe->rd_wait before it looks.
-+
-+A task that is woken up with the pipe locked blocks on the pipe lock
-+immediately. So pipe_unclaim(), pipe_unreserve() and pipe_end_reserve() record
-+their wakeups in pipe->wake_pending and we perform them once the pipe is
-+unlocked. The readers aren't woken up if the tail is claimed again at that
-+point. Their wait isn't over and the mark is set again for the next
-+pipe_unclaim().
-+
-+Handoff
-+-------
-+
-+A consumer whose write fails and that tries again immediately would claim the
-+tail anew each time before a waiter that it woke gets to look. So a task that
-+sleeps because of a claim waits in FIFO order. It puts a wait entry on
-+pipe->rd_wait that stays there until it has the tail or gives up. When a claim
-+ends and the tail isn't claimed again by the time the pipe is unlocked the first
-+waiter is woken up for what is left. Its wait entry is marked with WQ_FLAG_WOKEN
-+and only that task is woken up, with wake_up_process(). The tail is free and the
-+waiter needs to come and take it. A task that is running may take it first. If
-+the tail always went from one sleeping task to the next all tasks that come
-+while it is on its way would be turned away and put to sleep as well, see commit
-+5ef64cc8987a ("mm: allow a controlled amount of unfairness in the page lock").
-+
-+A waiter that finds the tail claimed again stays where it is. When that claim
-+ends its wait entry still has the mark. So it has lost the tail once and now the
-+tail is handed off to it. The entry is marked with WQ_FLAG_DONE as well and
-+taken off the queue, like the page lock does it in wake_page_function(), and
-+pipe->claimed is PIPE_CLAIM_HANDOFF, which is a claim for all other tasks, until
-+that task has picked it up under the pipe lock. A waiter that got the tail
-+either way tells the next one when it unlocks the pipe, like the end of a claim
-+does. If no task waits or nothing is left all tasks that were turned away are
-+woken up.
-+
-+So the tasks that sleep behind a claim are woken up in the order in which they
-+came and a waiter that was woken up only loses the tail to one more claim. That
-+only holds while there is data left. When a claim leaves the pipe empty nothing
-+is handed off and the waiters race for what is written next, like readers of an
-+empty pipe always have. A task that stops waiting because of a signal takes its
-+entry off the wait queue. If it was woken up for the tail or got it handed off
-+in the meantime the next waiter is woken up, immediately if the tail is free and
-+otherwise when the claim on it ends.
-+
-+Only tasks that sleep are queued. A reader that doesn't block gets -EAGAIN while
-+the tail is claimed. So a read with O_NONBLOCK or RWF_NOWAIT can lose every time
-+to a consumer that fails and tries again immediately, where it slept on the pipe
-+lock and got it in order before. Callers that don't block get no place in a
-+queue in the kernel's locks and message queues either (mqueue, msg, tty, the
-+trylock of an rwsem or a spinlock). io_uring has its own fallback. Unless the
-+file is O_NONBLOCK or the read is RWF_NOWAIT it retries a read from poll up to
-+APOLL_MAX_RETRY times and then hands it to a worker where it blocks and is
-+queued.
-+
-+Page faults
-+-----------
-+
-+read() and write() copy with the pipe locked and page faults disabled. If a page
-+of user memory isn't mapped that copy comes up short. The call then goes on
-+without the pipe lock, a read() with a claim and a write() with a reservation,
-+and the page fault is taken there.
-+
-+So a page faults once for nothing the first time it is touched. For memory that
-+is used again that happens once per page.
-+
-+A caller that brings new memory with every call would have that with every call.
-+So each side of a pipe counts the consecutive calls whose copy with the pipe
-+locked came up short, see struct pipe_miss. After two of them the next call
-+immediately copies without the pipe lock. Nothing tells us when the memory is
-+there again so the call after that tries with the pipe locked. Every time that
-+comes up short again twice as many calls don't try, up to 64. A copy that goes
-+through ends all of it. A read() counts once. A write() counts every time it
-+takes the pipe lock to copy so a write() that waits for space can count more
-+than once. Kernel memory needs no page fault so a copy to or from it doesn't
-+count and isn't skipped.
-+
-+A call can fault for nothing more than once. A copy that gets through what is
-+mapped and then comes to a page that isn't mapped comes up short twice as the
-+copy is tried once more for the rest. A write() that waited for space copies
-+with the pipe locked again. And a big write() that faults late copies the pages
-+again that it had added under that lock hold so that a write that fits still
-+goes in whole.
-+
-+What one lock hold does
-+-----------------------
-+
-+The pipe lock is held with preemption disabled. So what is done under one lock
-+hold is bounded, however big the pipe is:
-+
-+- It copies up to PIPE_HOLD_BYTES. That is 64 KiB on every page size, which is
-+  what a pipe of the default size holds with 4 KiB pages. A read() or a
-+  vmsplice() to user memory that has copied that much claims what is behind it
-+  and copies it without the pipe lock, like after a page fault. A write() that
-+  has space for more reserves it and copies without the pipe lock, like after a
-+  page fault.
-+- A reservation takes up to PIPE_HOLD_BUFS slots, which is what the biggest pipe
-+  of an unprivileged user has. So a write() that fits goes in whole if it has no
-+  more pages than that. A bigger one is added to a bigger pipe in pieces of that
-+  size.
-+- tee() and splice() between two pipes return after PIPE_HOLD_BUFS pages and a
-+  splice() to a file writes that many buffers at once.
-+- A splice() out of a pipe releases PIPE_HOLD_RELEASE buffers per lock hold. One
-+  that feeds the buffers one by one looks at the pipe again after that like
-+  after a wait. One that wrote a batch to a file or a reply into /dev/fuse keeps
-+  the rest of it claimed in the meantime.
-+- A splice() into /dev/fuse claims a reply PIPE_HOLD_BUFS buffers at a time.
-+
-+FIONREAD and F_SETPIPE_SZ walk or copy the whole ring under one lock hold.
-+
-+Dropping the pipe lock in the middle
-+------------------------------------
-+
-+We don't drop the pipe lock while a wakeup is due. A task that drops it in the
-+middle of a read or a write, to sleep, for a page fault, for I/O or to allocate,
-+first does the wakeups that are due:
-+
-+- for the other side, for what it did since it took the lock. A consumer that
-+  made space wakes up the writers and a writer that added to a pipe that was
-+  empty when it took the lock wakes up the readers.
-+- for the next waiter of its own side if it was woken up exclusively and leaves
-+  behind what that wakeup was for. That is space, or data that no one has
-+  claimed.
-+
-+Signals
-+-------
-+
-+A read() that waits on an empty pipe fails with -ERESTARTSYS on a signal. If the
-+pipe has data the read looks again under the pipe lock. If the tail is claimed
-+it returns -ERESTARTNOINTR so the call is restarted after the handler. tee() and
-+splice() between two pipes, F_SETPIPE_SZ and splice() into /dev/fuse are
-+restarted the same way when a signal ends their wait for a claim or a
-+reservation. aio and io_uring can't restart a call and complete it with -EINTR.
-+
-+splice() and vmsplice() out of a pipe look for a signal before they look at the
-+data and return -ERESTARTSYS.
-diff --git a/fs/pipe.c b/fs/pipe.c
-index 7f722732d3e2..c6d21cb009bc 100644
---- a/fs/pipe.c
-+++ b/fs/pipe.c
-@@ -347,6 +347,8 @@ static const struct pipe_buf_operations anon_pipe_buf_ops = {
- 	.get		= generic_pipe_buf_get,
- };
+ TEST_PROGS := default_file_splice_read.sh short_splice_read.sh
+-TEST_GEN_PROGS := splice_socket
++TEST_GEN_PROGS := splice_file splice_socket
+ TEST_GEN_PROGS_EXTENDED := default_file_splice_read splice_read
+ LOCAL_HDRS += ../pipe/pipe_util.h
  
-+/* Claims, reservations and handoff: Documentation/filesystems/splice.rst */
+diff --git a/tools/testing/selftests/splice/config b/tools/testing/selftests/splice/config
+index b0d59ed19b35..f06bd918b82d 100644
+--- a/tools/testing/selftests/splice/config
++++ b/tools/testing/selftests/splice/config
+@@ -1,7 +1,11 @@
+ CONFIG_AF_KCM=m
+ CONFIG_BPF_SYSCALL=y
++CONFIG_DEBUG_FS=y
+ CONFIG_DIBS=m
+ CONFIG_DIBS_LO=y
++CONFIG_FAILSLAB=y
++CONFIG_FAULT_INJECTION=y
++CONFIG_FAULT_INJECTION_DEBUG_FS=y
+ CONFIG_INET=y
+ CONFIG_INFINIBAND=m
+ CONFIG_MPTCP=y
+@@ -9,4 +13,5 @@ CONFIG_SMC=m
+ CONFIG_TEST_LKM=m
+ CONFIG_TLS=m
+ CONFIG_UNIX=y
++CONFIG_UNIX98_PTYS=y
+ CONFIG_USERFAULTFD=y
+diff --git a/tools/testing/selftests/splice/splice_file.c b/tools/testing/selftests/splice/splice_file.c
+new file mode 100644
+index 000000000000..d20e6c15ee22
+--- /dev/null
++++ b/tools/testing/selftests/splice/splice_file.c
+@@ -0,0 +1,399 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Test what splice() and sendfile() from a file into a pipe return, where they
++ * leave the file position and which pages end up in the pipe.
++ */
++#define _GNU_SOURCE
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <pty.h>
++#include <signal.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include <sys/inotify.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
++#include <sys/sendfile.h>
++#include <sys/stat.h>
++#include <sys/time.h>
++#include <sys/types.h>
 +
- /* Done while waiting without holding the pipe lock - thus the READ_ONCE() */
- static inline bool pipe_readable(const struct pipe_inode_info *pipe)
- {
++#include "../kselftest_harness.h"
++#include "../pipe/pipe_util.h"
++
++#define FILE_SIZE	(4 << 20)
++
++static unsigned char file_byte(size_t off)
++{
++	return off % 253;
++}
++
++FIXTURE(file)
++{
++	char path[PATH_MAX];
++	int fd;
++	int pipe[2];
++	/* How much a new pipe holds and how much one of its buffers */
++	int pipe_size;
++	int page_size;
++	char *buf;
++	char *junk;
++};
++
++FIXTURE_SETUP(file)
++{
++	size_t i;
++
++	self->buf = malloc(FILE_SIZE);
++	ASSERT_NE(self->buf, NULL);
++	for (i = 0; i < FILE_SIZE; i++)
++		self->buf[i] = file_byte(i);
++
++	snprintf(self->path, sizeof(self->path), "/tmp/splice_file.%d", getpid());
++	self->fd = open(self->path, O_RDWR | O_CREAT | O_TRUNC, 0600);
++	ASSERT_GE(self->fd, 0);
++	ASSERT_EQ(write(self->fd, self->buf, FILE_SIZE), FILE_SIZE);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_SET), 0);
++	ASSERT_EQ(pipe(self->pipe), 0);
++	self->pipe_size = fcntl(self->pipe[1], F_GETPIPE_SZ);
++	ASSERT_GT(self->pipe_size, 0);
++	ASSERT_LT(self->pipe_size, FILE_SIZE);
++	self->page_size = sysconf(_SC_PAGESIZE);
++	self->junk = calloc(1, self->page_size);
++	ASSERT_NE(self->junk, NULL);
++	signal(SIGPIPE, SIG_IGN);
++}
++
++FIXTURE_TEARDOWN(file)
++{
++	close(self->fd);
++	close(self->pipe[0]);
++	close(self->pipe[1]);
++	unlink(self->path);
++	free(self->buf);
++	free(self->junk);
++}
++
++/* Read @len bytes from the pipe and compare them with the file at @off. */
++static int check_pipe(int fd, const char *want, size_t off, size_t len)
++{
++	char buf[4096];
++
++	while (len) {
++		size_t chunk = len < sizeof(buf) ? len : sizeof(buf);
++		ssize_t n = read(fd, buf, chunk);
++
++		if (n <= 0)
++			return -1;
++		if (memcmp(buf, want + off, n))
++			return -1;
++		off += n;
++		len -= n;
++	}
++	return 0;
++}
++
++/* Without an offset the file position moves by what was spliced. */
++TEST_F(file, position)
++{
++	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, 10000, 0), 10000);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), 10000);
++	ASSERT_EQ(check_pipe(self->pipe[0], self->buf, 0, 10000), 0);
++
++	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, 5000, 0), 5000);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), 15000);
++	ASSERT_EQ(check_pipe(self->pipe[0], self->buf, 10000, 5000), 0);
++}
++
++/* With an offset the offset moves and the file position doesn't. */
++TEST_F(file, offset)
++{
++	loff_t off = 12345;
++
++	ASSERT_EQ(splice(self->fd, &off, self->pipe[1], NULL, 10000, 0), 10000);
++	ASSERT_EQ(off, 22345);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), 0);
++	ASSERT_EQ(check_pipe(self->pipe[0], self->buf, 12345, 10000), 0);
++}
++
++/* One call fills the pipe independent of its size. */
++TEST_F(file, fill)
++{
++	int big = 4 * self->pipe_size;
++
++	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, FILE_SIZE, 0), self->pipe_size);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), self->pipe_size);
++	ASSERT_EQ(check_pipe(self->pipe[0], self->buf, 0, self->pipe_size), 0);
++
++	if (fcntl(self->pipe[1], F_SETPIPE_SZ, big) != big)
++		SKIP(return, "can't make the pipe bigger");
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_SET), 0);
++	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, FILE_SIZE, 0), big);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), big);
++	ASSERT_EQ(check_pipe(self->pipe[0], self->buf, 0, big), 0);
++}
++
++/* What doesn't fit into a partially filled pipe stays in the file. */
++TEST_F(file, partial)
++{
++	int rest = self->pipe_size - self->page_size;
++
++	ASSERT_EQ(write(self->pipe[1], self->junk, self->page_size), self->page_size);
++	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, FILE_SIZE, 0), rest);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), rest);
++	ASSERT_EQ(read(self->pipe[0], self->junk, self->page_size), self->page_size);
++	ASSERT_EQ(check_pipe(self->pipe[0], self->buf, 0, rest), 0);
++}
++
++/* EOF is 0 and a short file gives a short splice. */
++TEST_F(file, eof)
++{
++	loff_t off = FILE_SIZE - 100;
++
++	ASSERT_EQ(splice(self->fd, &off, self->pipe[1], NULL, 10000, 0), 100);
++	ASSERT_EQ(off, FILE_SIZE);
++	ASSERT_EQ(splice(self->fd, &off, self->pipe[1], NULL, 10000, 0), 0);
++	ASSERT_EQ(off, FILE_SIZE);
++}
++
++/*
++ * A full pipe means -EAGAIN with SPLICE_F_NONBLOCK or O_NONBLOCK and
++ * nothing moves.
++ */
++TEST_F(file, pipe_full)
++{
++	int i;
++
++	for (i = 0; i < self->pipe_size / self->page_size; i++)
++		ASSERT_EQ(write(self->pipe[1], self->junk, self->page_size), self->page_size);
++
++	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, 10000, SPLICE_F_NONBLOCK), -1);
++	ASSERT_EQ(errno, EAGAIN);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), 0);
++
++	fcntl(self->pipe[1], F_SETFL, fcntl(self->pipe[1], F_GETFL) | O_NONBLOCK);
++	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, 10000, 0), -1);
++	ASSERT_EQ(errno, EAGAIN);
++	ASSERT_EQ(sendfile(self->pipe[1], self->fd, NULL, 10000), -1);
++	ASSERT_EQ(errno, EAGAIN);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), 0);
++}
++
++/* Without readers the splice() must fail with -EPIPE and nothing moves. */
++TEST_F(file, pipe_no_readers)
++{
++	close(self->pipe[0]);
++	self->pipe[0] = -1;
++	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, 10000, 0), -1);
++	ASSERT_EQ(errno, EPIPE);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), 0);
++}
++
++/* Test sendfile() into a pipe with and without an offset. */
++TEST_F(file, sendfile)
++{
++	off_t off = 4000;
++
++	ASSERT_EQ(sendfile(self->pipe[1], self->fd, &off, 10000), 10000);
++	ASSERT_EQ(off, 14000);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), 0);
++	ASSERT_EQ(check_pipe(self->pipe[0], self->buf, 4000, 10000), 0);
++
++	ASSERT_EQ(sendfile(self->pipe[1], self->fd, NULL, 10000), 10000);
++	ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), 10000);
++	ASSERT_EQ(check_pipe(self->pipe[0], self->buf, 0, 10000), 0);
++}
++
++/*
++ * The pipe gets the pages of the file and not copies. So what is written to
++ * the file after the splice shows up in the pipe.
++ */
++TEST_F(file, same_pages)
++{
++	char in[4096], out[4096];
++
++	memset(out, 0xaa, sizeof(out));
++	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, sizeof(in), 0), sizeof(in));
++	ASSERT_EQ(pwrite(self->fd, out, sizeof(out), 0), sizeof(out));
++	ASSERT_EQ(read(self->pipe[0], in, sizeof(in)), sizeof(in));
++	ASSERT_EQ(memcmp(in, out, sizeof(in)), 0);
++}
++
++/* The file is accessed and the fifo is modified. */
++TEST_F(file, fsnotify)
++{
++	char fifo[PATH_MAX], ev[4096];
++	struct inotify_event *event;
++	int ino, rd, wr, mask = 0;
++	ssize_t n, pos;
++
++	snprintf(fifo, sizeof(fifo), "/tmp/splice_file.fifo.%d", getpid());
++	ASSERT_EQ(mkfifo(fifo, 0600), 0);
++	rd = open(fifo, O_RDONLY | O_NONBLOCK);
++	wr = open(fifo, O_WRONLY);
++	ASSERT_GE(rd, 0);
++	ASSERT_GE(wr, 0);
++
++	ino = inotify_init1(IN_NONBLOCK);
++	ASSERT_GE(ino, 0);
++	ASSERT_GE(inotify_add_watch(ino, self->path, IN_ACCESS), 0);
++	ASSERT_GE(inotify_add_watch(ino, fifo, IN_MODIFY), 0);
++
++	ASSERT_EQ(splice(self->fd, NULL, wr, NULL, 4096, 0), 4096);
++	n = read(ino, ev, sizeof(ev));
++	ASSERT_GT(n, 0);
++	for (pos = 0; pos < n; pos += sizeof(*event) + event->len) {
++		event = (void *)(ev + pos);
++		mask |= event->mask;
++	}
++	ASSERT_EQ(mask & (IN_ACCESS | IN_MODIFY), IN_ACCESS | IN_MODIFY);
++
++	close(ino);
++	close(rd);
++	close(wr);
++	unlink(fifo);
++}
++
++/* /dev/zero never runs out. */
++TEST_F(file, dev_zero)
++{
++	char in[4096], zero[4096] = {};
++	int fd, i;
++
++	fd = open("/dev/zero", O_RDONLY);
++	ASSERT_GE(fd, 0);
++	ASSERT_EQ(splice(fd, NULL, self->pipe[1], NULL, FILE_SIZE, 0), self->pipe_size);
++	for (i = 0; i < self->pipe_size / (int)sizeof(in); i++) {
++		ASSERT_EQ(read(self->pipe[0], in, sizeof(in)), sizeof(in));
++		ASSERT_EQ(memcmp(in, zero, sizeof(in)), 0);
++	}
++	close(fd);
++}
++
++/*
++ * On a terminal a line that was typed is spliced and no line means -EAGAIN or
++ * a wait.
++ */
++TEST_F(file, tty)
++{
++	int master, slave;
++	char in[16];
++
++	ASSERT_EQ(openpty(&master, &slave, NULL, NULL, NULL), 0);
++	ASSERT_EQ(write(master, "hello\n", 6), 6);
++	ASSERT_EQ(splice(slave, NULL, self->pipe[1], NULL, 4096, 0), 6);
++	ASSERT_EQ(read(self->pipe[0], in, sizeof(in)), 6);
++	ASSERT_EQ(memcmp(in, "hello\n", 6), 0);
++
++	fcntl(slave, F_SETFL, fcntl(slave, F_GETFL) | O_NONBLOCK);
++	ASSERT_EQ(splice(slave, NULL, self->pipe[1], NULL, 4096, 0), -1);
++	ASSERT_EQ(errno, EAGAIN);
++	close(master);
++	close(slave);
++}
++
++/* A signal gets a splice() out of its wait for the terminal. */
++TEST_F(file, tty_signal)
++{
++	struct itimerval it = { .it_value.tv_usec = 100000 };
++	struct sigaction sa = { .sa_handler = sigalrm };
++	int master, slave;
++
++	ASSERT_EQ(openpty(&master, &slave, NULL, NULL, NULL), 0);
++	ASSERT_EQ(sigaction(SIGALRM, &sa, NULL), 0);
++	ASSERT_EQ(setitimer(ITIMER_REAL, &it, NULL), 0);
++	ASSERT_EQ(splice(slave, NULL, self->pipe[1], NULL, 4096, 0), -1);
++	ASSERT_EQ(errno, EINTR);
++	close(master);
++	close(slave);
++}
++
++/* Try to use a file that wasn't opened for reading and a pipe as source. */
++TEST_F(file, refused)
++{
++	int fd, other[2];
++
++	fd = open(self->path, O_WRONLY);
++	ASSERT_GE(fd, 0);
++	ASSERT_EQ(splice(fd, NULL, self->pipe[1], NULL, 4096, 0), -1);
++	ASSERT_EQ(errno, EBADF);
++	close(fd);
++
++	ASSERT_EQ(pipe(other), 0);
++	ASSERT_EQ(sendfile(self->pipe[1], other[0], NULL, 4096), -1);
++	ASSERT_EQ(errno, EINVAL);
++	close(other[0]);
++	close(other[1]);
++}
++
++#define FAIL_NTH		"/proc/thread-self/fail-nth"
++#define FAILSLAB_GFP_WAIT	"/sys/kernel/debug/failslab/ignore-gfp-wait"
++
++static int knob(const char *path, char *old, const char *new)
++{
++	int fd = open(path, O_RDWR);
++	ssize_t n = 1;
++
++	if (fd < 0)
++		return -1;
++	if (old)
++		n = read(fd, old, 1);
++	if (n == 1 && new)
++		n = pwrite(fd, new, 1, 0);
++	close(fd);
++	return n == 1 ? 0 : -1;
++}
++
++/*
++ * The kernel doesn't get the memory that it wants for a splice(). The call
++ * does all there is to do or it fails and leaves everything where it was,
++ * whatever the memory was wanted for. It doesn't come back with less than fits
++ * into the pipe as if the file had ended.
++ */
++TEST_F(file, no_memory)
++{
++	int page = self->page_size, big = 32 * page;
++	int nth, avail = -1, err;
++	char old = 0;
++	ssize_t n;
++
++	/* Fault injection ignores allocations that may sleep by default. */
++	if (knob(FAILSLAB_GFP_WAIT, &old, "N"))
++		SKIP(return, "no fault injection for allocations");
++	nth = open(FAIL_NTH, O_WRONLY);
++	if (nth < 0) {
++		knob(FAILSLAB_GFP_WAIT, NULL, &old);
++		SKIP(return, "no fault injection for a task");
++	}
++
++	/* The task has spliced before, into a pipe of the usual size. */
++	ASSERT_EQ(splice(self->fd, NULL, self->pipe[1], NULL, page, 0), page);
++	ASSERT_EQ(check_pipe(self->pipe[0], self->buf, 0, page), 0);
++	ASSERT_EQ(fcntl(self->pipe[1], F_SETPIPE_SZ, big), big);
++
++	/* The next allocation of this task fails. */
++	ASSERT_EQ(pwrite(nth, "1", 1, 0), 1);
++	n = splice(self->fd, NULL, self->pipe[1], NULL, big, 0);
++	err = errno;
++	/* Turning it off is what fails if nothing else did. */
++	if (pwrite(nth, "0", 1, 0) != 1)
++		pwrite(nth, "0", 1, 0);
++	close(nth);
++	knob(FAILSLAB_GFP_WAIT, NULL, &old);
++
++	ASSERT_EQ(ioctl(self->pipe[0], FIONREAD, &avail), 0);
++	if (n < 0) {
++		ASSERT_EQ(err, ENOMEM);
++		ASSERT_EQ(avail, 0);
++		ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), page);
++	} else {
++		ASSERT_EQ(n, big);
++		ASSERT_EQ(avail, big);
++		ASSERT_EQ(lseek(self->fd, 0, SEEK_CUR), page + big);
++	}
++}
++
++TEST_HARNESS_MAIN
 
 -- 
 2.53.0
