@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.241
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.79
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620878;
-	b=IpjuWIf8+LxbUoCZxzrEvFqSGKbpeBl2P235Fbv95nG/unGf8DMq3RCawGGZixv1/1f8
-	 fudPNwqotNNOQPGE1Ulc8gMGerrQJ2meogZCzacGmJFiGX9e61NCxcsoEDvJ+WmWEmu58
-	 +nBnZNX/6M8z4ZM8qIRwgM1DjoJtUnCeEoDOBlVDbRTiOlTtAXS9f6kuMUz9mq8jlgBNt
-	 krHBKaoz1LE1YW1k1F78KSQEjkqQi5/KIhZ7IHCGAONA6w74IYNf/5L78TSyfeHZFdBFr
-	 XzwVZY0CJYpr5B+1H5fEgnVFa/YZRmKSqfLhfMs0oMuD51T2IkcIjss1p0ARlBfh3PQ==
+	t=1797620883;
+	b=ieIcJCYRXWD0HduJ4Od/iHPsKikyeK+v0gScYVHf7i2Ytm/vc/q4LlKuBONLbQgsYTEc
+	 PVQNUreuNoOn3c/jKLy2BOM/dEU7KsEKpFiDGi0q1mBxABcKkBIZ2UARx2bDY0EmNoPpi
+	 bYm4LCfk2pQ3nFVo/Dc3f+Q88/YvfgU9uevmfit3+c0mzBI9VXzXLMDGpeNeyBfijQQIe
+	 3k7CvWxA5ndMpgopRyjLbt8eEZQBvPApMRXy1NhuE6xK+ncn80kYemgRQRxHYNB6RXXSP
+	 HHbJU+bjflTV32VCDh8tzeKMGnUeJv2KXDaZbgAqxpWDo4H7HPy8xYBqEWNY2EFe6bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620883;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=WgH/r0UWFktSq6pAHrKUensoUdL45Abq1lbP+2GBI0Q=;
-	b=0D3A/lZwvLM8pKAtcK59oNHFXzjhchn30iIBRwSPHRusvVSsBfer2SRutOe9P621+K82
-	 OixPFMszUBa3TtXa2Jstw8b5clW6xvP85PP1SkPfaMQuaGgvL9rUfZuTSJROE9vMYayW4
-	 qgYDXn6ANV/YJYw9eMBjIXyLlPEVumXLDZZEewgUj9qGNeAoly+ipZSNcjjTc9JinREyr
-	 AZwFthJC1wl5uQZmk1Xy7P1oyHVMNxh4DL159H/BPKTZ24bVvuLVzGVvtnHcVLR/gOywv
-	 Fz4fcS7BELslK+Orxxm5S3JcEp2tFy2tbsKPOMEo71uupBsj9eIotb9Y0F4lOnk2I0Q==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7xz8Q8ouJ5mcUEHrSmPHR7uLXIouXrS7xWvZ+CQM7H8=;
+	b=J2ELpPKEvjr0vUjZkBO3rIL7tXDnsOs4ICxb86QoAV9SGCv/Hxu324Ym0WqySMo+EST/
+	 2yZxm2I5WS8hu8WXKDrg4fcW2yahXdFglspfNdMQsi9j0PhJh6mMMAPLSe3Y0SDQxYxNH
+	 5jcgfE8I0sgSDKikzwaQtzZns3d7SAxkoGb5Ud2v/ChjcZ3KSgykFtxMIsWiVZv5KtGvA
+	 DRIVmiNXZXc2BA2/t96kgCIaEQrnGcSKaWLNzvBY7cWk52l3YtSuCpuHUI4DQwN47Jm5C
+	 r507EiF1yQXryZcWJmr+QLvmR1GIzG36bUbOSWaeUChOa7pHFDs/VEgFxllg62b+Q4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LPFGw5M4;
-	arc=none smtp.remote-ip=91.218.175.241
-Received: from mta0.migadu.com (out-241.mta0.migadu.com [91.218.175.241])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HNEf5aVO;
+	arc=none smtp.remote-ip=95.215.58.79
+Received: from mta1.migadu.com (out-79.mta1.migadu.com [95.215.58.79])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D832606A689
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 19:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D832606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C059606A33F
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 19:08:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C059606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LPFGw5M4
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HNEf5aVO
 X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vWxcBJ26x9A6uIxTQtOHKKbkJ9RdQxqves2pOrMqufM=;
+DKIM-Signature: a=rsa-sha256; bh=/ia+y578tscPBYLTONPhIelvQriIwn01wS1TYUzpi/E=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797620871; v=1; x=1798225671;
- b=LPFGw5M4JpkXpx+Fu383lpgy2HMVHeu/+jxOFnOWkDZt6xYQw1/FI/+G0DvOBXvF97aQVp1E
- 1jEYV86VJR1ExnHztA8yMQa8SO+Bdg2GV7QkjHPZR/VeTfZQfWxbxwxHJuN+/07Rp48BM5jwIhB
- HPSti52ZOia/x20TSoFaHuZY=
+ t=1797620880; v=1; x=1798225680;
+ b=HNEf5aVOMi1fu4OK3Etn99wQQg0br0K4uQjYMIo56cf3a6xjo8gRBYTmk8DO7fGMRDSO7ch2
+ 4mLpYnWpm98Gb8XrL0BFcrxVvAxiYpRlPMcxzj0abX4tddDphIxtXELwQHONphZxUrIMFCH1a5T
+ VUx5OYvrkeqvU50jJzB5xr78=
 X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 84b4392cea00e0de;
-	Fri, 18 Dec 2026 19:07:51 +0000
-X-Mizu-Trace-ID: 84b4392cea00e0de
+Received: by smtp.migadu.com with ESMTPS id 79ef43d4d42fd3e7;
+	Fri, 18 Dec 2026 19:08:00 +0000
+X-Mizu-Trace-ID: 79ef43d4d42fd3e7
 X-Migadu-Flow: FLOW_OUT
 From: Vineet Gupta <vineet.gupta@linux.dev>
 To: bpf@vger.kernel.org
@@ -67,10 +68,12 @@ Cc: ast@kernel.org,
 	mhiramat@kernel.org,
 	linux-trace-kernel@vger.kernel.org,
 	Vineet Gupta <vineet.gupta@linux.dev>
-Subject: [PATCH bpf-next 0/2] bpf: Reject a negative ctx offset in tracepoint programs
-Date: Fri, 18 Dec 2026 11:07:35 -0800
-Message-ID: <20261218190737.622110-1-vineet.gupta@linux.dev>
+Subject: [PATCH bpf-next 1/2] bpf: Reject a negative ctx offset in tracepoint programs
+Date: Fri, 18 Dec 2026 11:07:36 -0800
+Message-ID: <20261218190737.622110-2-vineet.gupta@linux.dev>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218190737.622110-1-vineet.gupta@linux.dev>
+References: <20261218190737.622110-1-vineet.gupta@linux.dev>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -82,51 +85,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In tools/testing/selftests/bpf/progs/verifier_ctx.c, the tracepoint
-program reads a u64 in front of its context and returns it as an int
-(expanded from no_rewrite_ctx_access()):
+tp_prog_is_valid_access() checks the lower bound of a context access
+with "off < sizeof(void *)". sizeof() is unsigned, so a negative off
+becomes a large unsigned value and passes the check. The verifier then
+accepts a load in front of the context:
 
-	int no_rewrite_tp_neg(void *ctx)
-	{
-		char *p = ctx;
+  SEC("tracepoint")
+  r0 = *(u64 *)(r1 - 8)
 
-		p -= 612;
-		return *(u64 *)p;
-	}
+The load reads the memory next to the trace record. For a syscall
+tracepoint the record is on the kernel stack, and Yalu Cai read a kernel
+text address this way. Loading a tracepoint program needs CAP_BPF and
+CAP_PERFMON. With lockdown, these do not give bpf_probe_read_kernel(),
+but the load in front of the context still reads kernel memory.
 
-The test expects the verifier to reject the program.
+The other program types reject a negative offset. For a tracepoint
+program, a negative offset in the ctx pointer itself is rejected
+earlier, in __check_ptr_off_reg(), but an offset in the load
+instruction reaches only tp_prog_is_valid_access().
 
-Clang loads 8 bytes. GCC with the patches for PR124419 [1] extends an
-int return value into r0 and folds the extension into the load, so it
-loads only the low 4 bytes, which is all the function returns:
+The selftest no_rewrite_tp_neg() in verifier_ctx.c is rejected only
+because its offset, -612, is not a multiple of the 8-byte access size.
+GCC with the patches for PR124419 narrows the load to 4 bytes, and then
+the program loads.
 
-  clang:  r0 = *(u64 *)(r1 - 612)
-  GCC:    r0 = *(s32 *)(r1 - 612)
+Compare off as an int.
 
-Both are correct code for the source. The verifier rejects the first
-(which is a PASS) and accepts the second (FAIL) for a GCC build.
+Fixes: 9fd82b610ba3 ("bpf: register BPF_PROG_TYPE_TRACEPOINT program type")
+Reported-by: Yalu Cai <yc1795@scarletmail.rutgers.edu>
+Closes: https://lore.kernel.org/bpf/CAPUfTJPd27eD4=CjG9-1oCnVCYrUXiRrrcpPFz2K86W1e+Ytmw@mail.gmail.com/
+Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+---
+ kernel/trace/bpf_trace.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The load should be rejected in both cases, for its negative offset.
-tp_prog_is_valid_access() compares the offset with the unsigned
-sizeof(void *), so -612 passes as a large unsigned value. The 8-byte
-load is rejected only by the alignment check that follows, because -612
-is not a multiple of 8. Yalu Cai reported the same bug with an 8-byte
-read at -8 [2].
-
-Patch 1 compares the offset as an int. Patch 2 adds the 4-byte read at
--612 and the 8-byte read at -8 as verifier tests.
-
-[1] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124419
-[2] https://lore.kernel.org/bpf/CAPUfTJPd27eD4=CjG9-1oCnVCYrUXiRrrcpPFz2K86W1e+Ytmw@mail.gmail.com/
-
-Vineet Gupta (2):
-  bpf: Reject a negative ctx offset in tracepoint programs
-  selftests/bpf: Test tracepoint ctx reads at a negative insn offset
-
- kernel/trace/bpf_trace.c                      |  2 +-
- .../selftests/bpf/progs/verifier_ctx.c        | 29 +++++++++++++++++++
- 2 files changed, 30 insertions(+), 1 deletion(-)
-
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 663f4077aaaf..348fdb7f6260 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -1536,7 +1536,7 @@ static bool tp_prog_is_valid_access(int off, int size, enum bpf_access_type type
+ 				    const struct bpf_prog *prog,
+ 				    struct bpf_insn_access_aux *info)
+ {
+-	if (off < sizeof(void *) || off >= PERF_MAX_TRACE_SIZE)
++	if (off < (int)sizeof(void *) || off >= PERF_MAX_TRACE_SIZE)
+ 		return false;
+ 	if (type != BPF_READ)
+ 		return false;
 
 base-commit: 03ab752565f9db99be90d63cb07953581325226c
 -- 
