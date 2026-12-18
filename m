@@ -1,45 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551993;
-	b=WstpiSl1Y8afs3xA/mEH0Ma21RVvHwKb7vhhw0TIEbfLJtU52Gsad13gX6jvtYZ1E3ZS
-	 jtzKbmB+yybVAd1h8AWyZ7M/irph/6vnpK9fAHI7PIm6dlSGIF/bDRplzkrpQ5nutCkpS
-	 a8dUSj0D7GF7z7V62UJprnxeCzFYWJSKgOAmVgdkboNa/9Sma4C4m0Ba43GKmaYnkv9Rl
-	 9bDwv6TSL1aVBvwTn33d+xyLSXayl17i2NCjH21lByDslMf7n3fxNUMt5Cl3kOAlfHSfe
-	 aT86CYiWHJ8k1HYj/513fuGAi3WMP7I0xWhw65NQVBifSGcPRImG0BanRn7sBjsW4oQ==
+	t=1797552041;
+	b=QAxYxCBaO7vsdVlR9u/W2jN6Ap36kZDEYY1JVMlTOrGJdUZsqkz4HBVjqAXQVIFdBKle
+	 Ocwsdy/EDHMBpQwYvIDwtdtdb5SZQrIO3Q1usxMry64mPsIxKi0s2jAIu9yLN7EnypA4G
+	 vpjWbT+3Lj46xmtwkDH/YS/hRr/c2GBVZ0hIQYLQQCBPgPhyOvKONxeT4+LGbDVgfpljZ
+	 5rsvTWr8djQxj5xVI7adFlkO1CRfUauFtubeqCfJpq9cgahvnd02ZPYGAIdhELzPUr2sC
+	 qrN+WZbBZIBOc4GArKS/NPvlHrUfS3EnsSqBrsL9zdgcSbab+uqrWtRwo1+2QvWBNlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551993;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=fhzbW2w3jKEGPwQxGimqJM/MTVOMpr+rX6DNtCOiMpU=;
-	b=dNppy6YtDaHdpEemAPqL+yc0bcWH1g4EW5sTIMY7zndoeT62WzgkoaEJQcxe3blN5nWc
-	 2m1Z4BnC5X0cjwMuIx+z+nhnYXFwBGifVV8QRbrc3I4hxJ26lbu5RVnZWmZBi3svlJUVo
-	 tcoOMinCyj7+QkyKPHy3r669ucg9xTQrG/0cpuzdQJSfhSCkBZ4htkh28gEyUazVxaqfW
-	 +GtjxADQ3Pmjg0GJADtlzpCeL6kSpfJ3Lt61FnuQCM0/37qGkimL06/zGEP5dgen6vBVB
-	 wagWN2RZhIDzSHJXhu7M7IQxIXRb/EKmRwaj2952BaVRLN1YmlHf93w0MKmEqUXCWrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797552041;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lWdhsP+exbGO9P0r6OpNjakJjyMhUKfAzrZkpYZLnjU=;
+	b=ms1QsQruXPwhNqOYSelCS58BRGzgs0qlpblMYbhfpzFeohyQi/KHJAOLxAaZO3cLX7fd
+	 kIEiFAYquNfNuhFU3Kn+/WYB7jK6lArr3pXnschZ0xLZ7ryW6Hq+6bBDvNo+6HSlVVd+2
+	 /Se8/O7aAXXFTCPp5/hbMutyJBAdP2ghFjfd/nnyevsaj19PtzjO///nBJSjkKhtUAPyu
+	 9SJefN3QFZPeIx8MViTQv3/YLteh8eBogkV78iZf38RY1zBcs4V8axi0cWOBWFfBEwTkd
+	 QKT29VqHLftOV+O4PscHVAEM2Tx2zSOh903w7qsOM7us51hP+bvD8UZFgFTDs2BGKmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYix4zF4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/F9MEU5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC6DC606A31D
-	for <bpf@vger.kernel.org>; Thu, 17 Dec 2026 23:59:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05E5606A31D
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 00:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYix4zF4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75EB61F000D9;
-	Thu, 17 Dec 2026 23:59:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/F9MEU5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 289621F000D9;
+	Fri, 18 Dec 2026 00:00:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551993;
-	bh=fhzbW2w3jKEGPwQxGimqJM/MTVOMpr+rX6DNtCOiMpU=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=kYix4zF4wGx1o+7fYqyFvIWfTvEk7UIpUlfcJ/AFizzCZjRL1bvkbEyE6FdFSdKtd
-	 6Sm3hkRy83d75t/CGoosLWx3sxGcO17TRjgVlQYMoEh3w+t6NfIDY4K/HL7VWLBW0A
-	 9UGAMa/WMFjT5pe4t2DfrgBT1SVpg7b2Q+WMqwJu04KY2rd7e8qznqySGxah7dpDN3
-	 Br6zFqkN65rRTx05ksYh4m4D0ci9HRAlZr9fyJgqNAJ4s3i0V+jkRQVmmNbBTGkC/y
-	 nEgyJDzn2Dcd8YBEs6cZsqdupiGZJ+GdfXSH2fRLuTn0XTE0cbPlhpnSZ4kf7L/d56
-	 q//a9Nfz0i2Mw==
-Content-Type: multipart/mixed; boundary="===============6899154215153646907=="
+	s=k20260515; t=1797552040;
+	bh=lWdhsP+exbGO9P0r6OpNjakJjyMhUKfAzrZkpYZLnjU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I/F9MEU59JOAB74aq6gGBj4Xu2HlssAanuqt2oDTRUJHW0zChLULFmx8vDfnnqF6W
+	 EP4sJvmsb7NAO9FzrshYdflKdP1WBu6f4zXBWeqBRr03YXA7BapXXz1f3xi1+w0eI+
+	 o62i5O+GbuuuAlTUR+EANu6VhgriL9wCYftgbFiB/pwBACLgeo9kPcChtXRAqly+8g
+	 kAvkYrubxTCzbrMQXtSe5oN0Wjvm9V7QTQGW3GZl9ubgAVdmRBIkXDyRkVf8Z2sxt8
+	 Ewf3TWJ04+7bH4mYJnCSt4Aw8cPwITWsxEYCFLeiqVIm2kAuqn7VVsx4z9jBvCIPTm
+	 IxwV0lktqGb0A==
+Message-ID: <sashiko-outbox-276445@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v6 33/36] bpf, preload, oomd: support runtime
+ disable via enabled parameter
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Hocko" <mhocko@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>, "Lian
+ Wang" <lianux.mm@gmail.com>
+Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
+ Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
+ Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "David
+ Rientjes" <rientjes@google.com>, "Suren Baghdasaryan" <surenb@google.com>, "Josh
+ Don" <joshdon@google.com>, "Sweet Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi
+ Zhou" <zhouchuyi@bytedance.com>, "Yafang Shao" <laoar.shao@gmail.com>, "Chris
+ Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
+ Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
+In-Reply-To: <ee9bd9c7dce7aee91e314e7f44480b6f3088fe13.1797549893.git.bgardon@google.com>
+References: <cover.1797549893.git.bgardon@google.com>
+ <ee9bd9c7dce7aee91e314e7f44480b6f3088fe13.1797549893.git.bgardon@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,74 +76,108 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <576948f19e1f9ca64bfb3bc8e3b263aa0bbf72834712bca9436b4099f848719b@mail.kernel.org>
-In-Reply-To: <20261217231316.3596227-1-langston@galois.com>
-References: <20261217231316.3596227-1-langston@galois.com>
-Subject: Re: [PATCH bpf-next v6] bpf: Size the tail call frame when selecting the runtime
-From: bot+bpf-ci@kernel.org
-To: langston@galois.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
-Cc: langston@galois.com,bpf@vger.kernel.org,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,maciej.fijalkowski@intel.com,langston.barrett@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Thu, 17 Dec 2026 23:59:51 +0000 (UTC)
+Date: Fri, 18 Dec 2026 00:00:38 +0000
 
---===============6899154215153646907==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] bpf: init error paths leave state.enabled true after teardown
+  in oomd preload
+- [Medium] bpf: psi_teardown() skips raw_tp detach and defers link_idr
+  release
+- [Low] bpf: missing kernel-parameters.txt update for writable oomd
+  enabled params
+--
 
-> bpf: Size the tail call frame when selecting the runtime
+commit e45f253204fe312947116fa3c591a1326a7659b9
+Author: Ben Gardon <bgardon@google.com>
 
-TL;DR: The parisc JIT may ignore the enlarged tail-call frame size, so a
-tail-called program using may_goto or inlined bpf_loop() could write past its
-512-byte stack. This isn't new in this patch, but the overflow it fixes may
-remain on parisc.
+bpf, preload, oomd: support runtime disable via enabled parameter
 
-> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-> --- a/kernel/bpf/core.c
-> +++ b/kernel/bpf/core.c
+This commit makes the enabled module parameter writable on the three
+built-in BPF OOMd loaders so an administrator can disable and tear down
+each policy at runtime.
+
+> diff --git a/kernel/bpf/preload/bpf_preload_oomd_psi.c b/kernel/bpf/prelo=
+ad/bpf_preload_oomd_psi.c
+> index f7878877c7a88..0d8c26386115c 100644
+> --- a/kernel/bpf/preload/bpf_preload_oomd_psi.c
+> +++ b/kernel/bpf/preload/bpf_preload_oomd_psi.c
 
 [ ... ]
 
-> @@ -3185,6 +3187,14 @@ static struct bpf_prog *bpf_prog_jit_compile(struct bpf_verifier_env *env, struc
->  #ifdef CONFIG_BPF_JIT
->  	struct bpf_prog *orig_prog;
->
-> +	/*
-> +	 * A JIT without subprog tail calls can run the target in the frame of
-> +	 * the caller. On top of MAX_BPF_STACK the target needs 8 bytes for
-> +	 * may_goto and 24 bytes for inlined bpf_loop().
-> +	 */
-> +	if (prog->aux->tail_call_reachable && !bpf_jit_supports_subprog_tailcalls())
-> +		prog->aux->stack_depth = MAX_BPF_STACK + 32;
-> +
+> @@ -41,24 +39,35 @@ static struct bpf_preload_map_ops psi_preload_ops =3D=
+ {
+>  	.num_maps =3D 4,
+>  };
+> =20
+> -static void free_maps(void)
+> +static void psi_teardown(void)
+>  {
+> +	if (maps_registered) {
+> +		bpf_preload_maps_unregister(&psi_preload_ops);
+> +		maps_registered =3D false;
+> +	}
+> +	oomd_preload_detach_and_put_link(&tp_link);
+> +	oomd_preload_put_map_uref(&wq_map);
 
-The parisc JIT does not support subprog tail calls, but this does not seem
-to cover it.  Its prologue ignores aux->stack_depth when the program has a
-tail call.  In bpf_jit_build_prologue() in arch/parisc/net/bpf_jit_comp64.c
-and bpf_jit_comp32.c:
+[Severity: Medium]
+Does psi_teardown() actually detach tp_link when userspace holds a
+reference to it?
 
-    if (REG_ALL_SEEN(ctx))
-        bpf_stack_adjust = MAX_BPF_STACK;
-    else
-        bpf_stack_adjust = ctx->prog->aux->stack_depth;
+tp_link uses bpf_raw_tp_link_lops, which has no .detach callback and
+only unregisters the probe in .release when refcnt hits zero.  If
+userspace holds an fd via BPF_LINK_GET_FD_BY_ID, bpf_link_put() never
+reaches zero and oomd_psi_avgs stays attached after enabled flips to N.
 
-emit_bpf_tail_call() sets REG_SET_SEEN_ALL, so a tail caller always gets a
-512 byte BPF frame, and the MAX_BPF_STACK + 32 assigned here has no effect.
+Even without an external reference, bpf_link_put() defers
+bpf_link_free() to system_wq, so the tracepoint can still run after
+wq_map's uref is dropped and the link_idr entry for both tp_link and
+policy_link is not guaranteed to be freed when the sysfs write returns.
 
-A tail-called target skips the frame setup and runs in the caller's frame.
-The 512 byte recheck in bpf_do_misc_fixups() only applies when
-!prog->jit_requested, so a JITed target at depth 512 that uses may_goto has
-520 bytes of stack and writes 8 bytes past the 512 byte frame.  With an
-inlined bpf_loop() it can reach 544 bytes.
+[ ... ]
 
-This is not new with this patch, parisc behaves the same before and after.
-But the commit message's list of affected JITs leaves out parisc, and the
-Fixes: 011832b97b31 overflow remains there.  Could the parisc prologue use
-aux->stack_depth, or could the commit message mention parisc?
+> +DEFINE_OOMD_PRELOAD_STATE(psi_state, psi_teardown);
+> +module_param_cb(enabled, &oomd_preload_enabled_ops, &psi_state, 0644);
+> +MODULE_PARM_DESC(enabled, "Attach built-in BPF OOMd proactive PSI trigge=
+r at boot (default: 1; write 0 to disable and detach)");
 
+[Severity: Low]
+Should Documentation/admin-guide/kernel-parameters.txt be updated for
+bpf_preload_oomd_psi.enabled, bpf_preload_oomd_reactive.enabled, and
+bpf_preload_oomd_threshold.enabled?
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+All three CONFIG_BPF_PRELOAD_OOMD_* options are built-in bools, and
+their kernel-parameters.txt entries still describe only boot-time
+control without the new runtime sysfs disable behavior and one-way
+restriction.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50183667487
---===============6899154215153646907==--
+[ ... ]
+
+> @@ -128,10 +138,11 @@ static int __init bpf_preload_oomd_psi_init(void)
+>  out:
+>  	oomd_psi_bpf__destroy(skel);
+>  	if (err) {
+> -		oomd_preload_detach_and_put_link(&tp_link);
+> -		free_maps();
+> +		psi_teardown();
+>  		pr_warn("failed to attach PSI OOM trigger: %d\n", err);
+>  	}
+> +	psi_state.initialized =3D true;
+> +	mutex_unlock(&psi_state.lock);
+>  	return err;
+>  }
+>  late_initcall_sync(bpf_preload_oomd_psi_init);
+
+[Severity: Medium]
+Should psi_state.enabled be cleared to false on this error path (and
+similarly in bpf_preload_oomd_reactive_init() and
+bpf_preload_oomd_threshold_init())?
+
+Because these are built-in late_initcall_sync() functions, a non-zero
+return does not remove the sysfs enabled parameter.  Leaving
+state.enabled true after teardown makes reads falsely report Y, writes
+of 1 return 0 instead of -EOPNOTSUPP, and writes of 0 run teardown again.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
+t.bgardon@google.com?part=3D33
