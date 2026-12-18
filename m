@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620653;
-	b=ADKH5YxUR14pQvFty87oWeP4GpJQGs9ZCzjUu8lzdqdreYOks0iHcAHoEgSaE0CZQ9Cs
-	 cT8Lqi7SPuD8TWIbwXU5L7tM4fY9SzUABwW13nuaX7J7xdsDgvScWYfAXXzDvfly19FBH
-	 dP7gFJwxYy9Pp16OTiF96ZVcjKiEadMV+DAD/Mv84wTwflk1zmX/ZwL6QC8t3e5Px4Bjc
-	 jGekZfyygcs+MHdlDPqatp7ZOCcYa0JnZxVhYTJSg9l+l1m/6x8qtQIyDoCltgdy89Z/M
-	 PtFztfqKFRZX3DFCm3tk6bQXAKzN0z6qySM1BqxaxS0VfWRuqIXLuut4kAUrSShXn1w==
+	t=1797620786;
+	b=k1A/kQPTc3sA5BEMGvveCd2mU7vwI81doAa8BUQoTHucm0KnEbu6W15fZ9OwfGSdgXjZ
+	 utGhZ1ZQyp3IO1/jbUX5NTdjPRIPK1atG6j9bXF/ZSspdHQqtGwu9SX+9zubKG9oFRi2d
+	 n4paIQFHPcl8udH9lLio3Jy5851pRt8JsZ8QpEkz0FMaKztSvipXZyhcMx4e8MBhZ+hGC
+	 5rCV3s/jCEz1Gx1+SvfJLc6cGbnGUj6pE7WsVWBy5Y0E82aMIimWoynHgxL+ogau2A/h2
+	 Uv/EWbPzeVebuEGfeXh1mOl4IPsIJmNS4zHLzepxodmPqwDUWf7t9KlovKiPYrvyIow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620653;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xzlNbcGbGaahP0u1GiJMSld7dvLxLJpXTiGPPH8K4Hg=;
-	b=A/TD3u3DhXxIuzWgv7b1rdqgOcXQrp4rEGc/fMpTysDwbH4V5qYORWoD/IESSE7KPzYv
-	 mDpcb3WgHISwL62U4qCUXuTq4yl8ced+857VlHs/lv30cKprvMLkMgyIwxig4ao1VH4eS
-	 sFqO2W8ZpqBglYL+wLsxm3xAzyTtnYORubH91hO5hjDh/dJTG67ir+qG/E34GSW6GyO4K
-	 L3XBxfxs4qeg+H7dIT4yLUQkcOqIR2zvufDvPj/3MgfW/0p8pcCOfzMKD9Az71xXcZ76O
-	 9Av9CvABIvJjwf7N2L2zVPoD194BtUPLoboZ+VGj/W784sXwmwxbzpscoho/Fi1N2Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620786;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9KNajXaLql/gmBspV3MgzPyvZbr5CRcKA9Cf+j7p/Fs=;
+	b=wRhtzQf2e5Avwb35zL1pSEhD9Ud4QfGqvJ8YtJ+rijTiI0glhpKfUMjBZRDEqu0HFyzy
+	 gSWsOZMH7TuNOoaj9oTyClJX59B29D6Px+6FmfuVS82yiCUVQYR0/fGvA1woywr4LwZ3g
+	 S4Z1S8KiNLOwVbfMUqAFtOd+ej/86Mx/kxXnPGTiTBb1k1a4aRwIflcsiFWJ1c246dLx0
+	 7KSP3Zsm/f6+q1LCVrj9o7MVKlUDJD9GL2d6l4PIoYRtfeBkTqNjaPQvmv/KfPYfrY+f1
+	 VeZWq2xBDaJdz4O5cbokHi9s/rmBNsELxsR97uqwvnarn8t//s4XCuXfTZABeWXCI4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJYN6f5S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=t0.technology;
+	spf=pass smtp.mailfrom=t0.technology;
+	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=eE69ggKL;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF323606A680
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 19:04:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD682606A32D
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 19:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD682606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJYN6f5S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895801F000DC;
-	Fri, 18 Dec 2026 19:04:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797620653;
-	bh=xzlNbcGbGaahP0u1GiJMSld7dvLxLJpXTiGPPH8K4Hg=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=RJYN6f5SandjbmiM2d4JH2bYrHp1+0xgdOWfRy2QYA/o8/K4QD78PUw22ar36eieL
-	 2NhrM1YBbyR70r4HJ2obpjxGGrlAqVwDM3opWaoujHpGNVk0r3/79R11LxmzjmuLfs
-	 NsF8BsFrdDxtH5ssvT2VxeScqFyStRd2+XxxwQlht0v92pAfTHzF51WiXJdYmKC0pI
-	 y18PBW74E62Qu3wym1lHg6/ZqZfO3uAUix/YrfFLBmFW/QUu9cIcEtNNQ5ryjepLBl
-	 JU9f3Fv0n4l9uEOEJjYiF2peO3+cAqxx//IK0cyYXqMV9rbcmWJXfedhK+DBO2c1A8
-	 YmriZO3Ueg6sg==
-Message-ID: <sashiko-outbox-278472@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 2/3] bpf: lwt: keep the inner transport header
- of an encapsulated packet
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julius Bairaktaris" <julius@bairaktaris.de>, bpf@vger.kernel.org
-In-Reply-To: <20261218184532.1340667-3-julius@bairaktaris.de>
-References: <20261218184532.1340667-1-julius@bairaktaris.de>
- <20261218184532.1340667-3-julius@bairaktaris.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=eE69ggKL
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f01f296937so19867565ad.3
+        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 11:06:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=t0.technology; s=google; t=1797620785; x=1798225585; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9KNajXaLql/gmBspV3MgzPyvZbr5CRcKA9Cf+j7p/Fs=;
+        b=eE69ggKLZTAWxofcQTt/1Qb4j/rkcyWzPPOljhsbbwIg62o3QTVz+Ktvt7+Isxz35S
+         48ZIw4UG1+O1B8994wCUIvDZjmso3xYdAwNVbuCtWZXjCz4gfF3DvYD2Gi8q+UeC7ZlU
+         lAchaQ8Vklm/bUuwP1HhU8x59CH2vg7r/U4xwxXXJGij4eJ3sX6duaWmo/6Zwi6biRjP
+         X5DUWGCGhqW6t3jj9ojz5P9Ku0CXw+bOMCdeA7nte6ibmNzqnUWgSBSBot/9Z3VZNoRR
+         7JBgxDxt+RTL40Hx4xr8rsoPCVnx7YVRitZtn26UQ0rylOTZGdip3JiwmIUtwRkFPf2v
+         Iq4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797620785; x=1798225585;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9KNajXaLql/gmBspV3MgzPyvZbr5CRcKA9Cf+j7p/Fs=;
+        b=LBabSFv4oRTeK9WoKq6OAqLOyxesP6uWrnbarOCRr0+VL6whqsqCVFS5dTTwIs0rj+
+         8n7LNo5YntdZ+Ol/vlEGVczcsIEjy1JH6Y5mM570fygmjwDR3fTLn6LpyfVGslh9d5uR
+         SH7WYMBlGodvqgFm28OFwYdKNzyQ0YCoFsuEEnyQLIF9xfQ/L+5A/K9W6lLUeNz74hi1
+         Yf64s6ek/CczA+dSEErVxxK0aD5wRoz3Ob3mPHPzPXmzI1zv8Hp+MYpEzUWEAm+KIVwa
+         KUcZynZtoLIK5ZtdFM7eu9ZLr/vTnlDTjQ50uzgQkd4y6gmBVwP5Ct1BPNhwFgJHcNzi
+         pYgw==
+X-Forwarded-Encrypted: i=1; AL+hErHLSFfoXgyYsgfjPfdUACejFsai9NCQIYHuTEz03DPN1GUz0ovmhvSXIfIdKUL/7CW9GM4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHw7o58qAWy3LhvocX3aR74C9v9ssDI58R4QF4ewNDfz12+bj1K
+	d+9l5d4enr7u0RoNdbDu13APAkxr5QvIMQgtl2cY0YLEcVpCgVrVD9i9D+TnxJj34uM=
+X-Gm-Gg: AZFdTZe5U2IacKpw/RPRmpnU1y89eQh1IzfxNYoEtDfkNbBZyvRhZsbwggE3sYwDEOc
+	f10mpr0FWHdCjlZ5zKIQ9KIrpA3fQUgUyH7J9Aw4jJ/D9VRYD1hRcastTHrLDHewP+r0WcEajSo
+	VBijPmA+f3hulgAM59g1VhemI42vRr+QdrI3mIVqHq3HA6KrTAFivjSg672DoRwyYq0r2lobXeD
+	cT+qD3YQwpihbdcoEoV3/Z0TojC/v/9Ln5umRPFg7Hgg4QZCrP38COBUm2t7v+eSoudsfmWzOOr
+	nB56nFRQHyXJGqbl/F9VXrsKnqdmK2Y/SrCx9jqDzoNOHx86tLcnEUpmC+TApj9BKEf09x/84cX
+	c0XAEdHBibxdN6L9Q4Ly9pd2iw5ji2wa3oAPDst2xQxLwAFT4c9ZCjHKuh5oBu4zxmweeLVzUl4
+	ZVL/qTgL3O0M6wOoJqIfofNewdIB0SIWW4PAYOeeaI2mr74uilj+liOAHAaXui2PkLJJS5PiIrK
+	uo8EC/8Q+8NKi7xoTnonN7eDr4hUkT8IfVDjFOI31cj0RT8KsSNpRqN0KMdKWrY5OuTp7/9q33F
+	66ZvbIEGbptDS55Ot2W+f/YuwoRi7JFal3K53mmGlugXR8YBskXPUMt4brkyMvG1x+ZLokJ71DB
+	Ac/qrDQI3PFaqFg==
+X-Received: by 2002:a17:903:1848:b0:2f0:340d:ddb1 with SMTP id d9443c01a7336-2f56b51cdaemr27702945ad.13.1797620785026;
+        Fri, 18 Dec 2026 11:06:25 -0800 (PST)
+Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f56332eeedsm28061565ad.22.2026.12.18.11.06.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 11:06:24 -0800 (PST)
+From: Graeme Smecher <gsmecher@t0.technology>
+To: fourier.thomas@gmail.com
+Cc: aleksander.lobakin@intel.com,
+	andrew+netdev@lunn.ch,
+	anthony.l.nguyen@intel.com,
+	ast@kernel.org,
+	bpf@vger.kernel.org,
+	daniel@iogearbox.net,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	hawk@kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	jacob.e.keller@intel.com,
+	john.fastabend@gmail.com,
+	kuba@kernel.org,
+	maciej.fijalkowski@intel.com,
+	michal.kubiak@intel.com,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	przemyslaw.kitszel@intel.com,
+	sdf@fomichev.me
+Subject: Re: [PATCH net] ice: unmap the fragments of redirected XDP frames
+Date: Fri, 18 Dec 2026 12:06:17 -0700
+Message-ID: <20261218190616.53408-2-gsmecher@t0.technology>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218102918.88855-1-fourier.thomas@gmail.com>
+References: <20261218102918.88855-1-fourier.thomas@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,148 +115,15 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 19:04:13 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] bpf: split inner headers in bpf_lwt_push_ip_encap() corrupt
-  tunnel TSO
-- [High] bpf: bpf_lwt_push_ip_encap() keeps unset inner_transport_header
-  on flist GRO
-- [Low] bpf: multi-line comment in bpf_lwt_push_ip_encap() violates BPF
-  style
-- [Low] bpf: missing Fixes trailer for commit ca78801a81e0
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] bpf: skb->csum corruption in bpf_lwt_push_ip_encap() [1]
---
+On Fri, 18 Dec 2026 11:29:16 +0100, Thomas Fourier wrote:
+> The fragments of the frames sent by ice_xdp_xmit() are mapped with
+> dma_map_single() and marked ICE_TX_BUF_FRAG, but ice_clean_xdp_tx_buf()
+> only unmaps the ICE_TX_BUF_XDP_XMIT buffers, i.e. the head. Possible DMA
+> mapping leak in ice_clean_xdp_tx_buf().
 
-commit b46ef21744ab41d9bb41aa1351b35cdca9504b5b
-Author: Julius Bairaktaris <julius@bairaktaris.de>
+Confirmed: fixes mapping leaks on an E810 with 9014-byte frames through a
+devmap.
 
-> bpf: lwt: keep the inner transport header of an encapsulated packet
->
-> bpf_lwt_push_ip_encap() resets the inner headers to the current ones for
-> every packet. A forwarded IPIP or SIT packet that is GSO already has its
-> inner transport header on its innermost TCP header. The reset moves it
-> to the transport header ip_rcv_core() set, the header after the outer
-> IPv4 header, which is the middle IP header. qdisc_pkt_len_segs_init()
-> then takes the data offset of a TCP header from the source address of
-> that IPv4 header: below 80.0.0.0, in 10.0.0.0/8 for example, it is
-> below 5 and every such GSO packet is dropped as
-> SKB_DROP_REASON_SKB_BAD_GSO; other addresses give the packet a wrong
-> length. The reset is there since commit ca78801a81e0 ("bpf: handle GSO
-> in bpf_lwt_push_encap").
->
-> Keep the inner transport header of a packet that is encapsulated
-> already. Its inner network and mac headers still move to the header the
-> program pushes the encapsulation in front of: GRE and UDP tunnel GSO
-> find the next level there, and IPIP GSO segments the middle header as a
-> packet of its own.
->
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-
-[Severity: Low]
-This is a standalone fix for GSO packet drops introduced by commit
-ca78801a81e0 ("bpf: handle GSO in bpf_lwt_push_encap").  Should it include:
-
-  Fixes: ca78801a81e0 ("bpf: handle GSO in bpf_lwt_push_encap")
-
-> diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-> index 34eb62da18e29..7cbb701c8c90c 100644
-> --- a/net/core/lwt_bpf.c
-> +++ b/net/core/lwt_bpf.c
-> @@ -685,11 +685,18 @@ int bpf_lwt_push_ip_encap(struct sk_buff *skb, void=
- *hdr, u32 len, bool ingress)
->  	if (unlikely(err))
->  		return err;
-> =20
-> -	/* push the encap headers and fix pointers */
-> -	skb_reset_inner_headers(skb);
-> +	/* push the encap headers and fix pointers; a packet that is
-> +	 * encapsulated already keeps the transport header of its innermost
-> +	 * packet as inner transport header
-> +	 */
-
-[Severity: Low]
-BPF code uses the standard kernel multi-line comment style with the opening
-/* on its own line, like the comment a few lines below in
-bpf_lwt_push_ip_encap().
-
-> +	if (skb->encapsulation) {
-> +		skb_set_inner_network_header(skb, skb_network_offset(skb));
-> +	} else {
-> +		skb_reset_inner_headers(skb);
-> +		skb->encapsulation =3D 1;
-> +	}
->  	skb_reset_inner_mac_header(skb);  /* mac header is not yet set */
->  	skb_set_inner_protocol(skb, skb->protocol);
-
-[Severity: High]
-Does moving inner_network_header to the middle IP header while keeping
-inner_transport_header on the innermost TCP header break tunnel TSO?
-
-struct sk_buff only tracks a single inner layer, and hardware TSO drivers
-assume inner_network_header directly encloses inner_transport_header.
-Because handle_gso_encap() ORs the outer tunnel flag into a flat gso_type
-bitmask, tcp_gso_segment() accepts the 3-IP-header skb via skb_gso_ok() on
-NICs advertising tunnel TSO and hands it directly to ndo_start_xmit().
-
-Drivers then use inner_ip_hdr(skb) (the middle IP header) for inner offload
-setup: ionic_tx_tcp_inner_pseudo_csum() computes the TCP pseudo-header
-checksum from the middle IP addresses and leaves the innermost IP header
-unsegmented, corrupting packets on the wire; ice_tx_csum() sees
-IPPROTO_IPIP instead of IPPROTO_TCP and drops the TSO packet at TX; and
-i40e_tx_enable_csum() computes EXT_IPLEN across both outer and middle IP
-headers on GSO_PARTIAL, corrupting the outer IPv4 checksum.
-
-In addition, gso_features_check() and skb_has_ipv6_extension_hdr() inspect
-skb_inner_network_offset(skb), so they check IP_DF and IPv6 extension
-headers on the middle IP header rather than the innermost one.
-
-When the already-encapsulated packet is a GRE or UDP tunnel rather than
-IPIP/SIT, resetting inner_mac_header to the middle IP header also makes
-skb_inner_mac_header(skb) - skb_transport_header(skb) negative in
-gre_gso_segment() and __skb_udp_tunnel_segment(), dropping the packet with
--EINVAL.
-
-[Severity: High]
-Can preserving skb->inner_transport_header when skb->encapsulation is set
-retain an unset or wrapped offset on fraglist-GRO packets?
-
-When NETIF_F_GRO_FRAGLIST is enabled on ingress, forwarded encapsulated TCP
-packets take the NAPI_GRO_CB(skb)->is_flist early return in
-tcp4_gro_complete() or tcp6_gro_complete(), bypassing tcp_gro_complete().
-That leaves skb->inner_transport_header at 0 even though ipip_gro_complete()
-set skb->encapsulation =3D 1.
-
-Downstream, skb_gso_validate_network_len() -> skb_gso_transport_seglen()
-calls inner_tcp_hdrlen(skb) without pskb_may_pull(), reading headroom bytes
-and underflowing the unsigned length, and qdisc_pkt_len_segs_init() drops
-the packet as SKB_DROP_REASON_SKB_BAD_GSO.  If headroom shrank before
-encapsulation (for example via skb_pp_cow_data() ->
-skb_headers_offset_update()), the unset 0 wraps around u16 to near 65535
-and inner_tcp_hdrlen(skb) reads out of bounds past skb->head.
-
-> -	skb->encapsulation =3D 1;
->  	skb_push(skb, len);
->  	if (ingress)
->  		skb_postpush_rcsum(skb, iph, len);
-
-[Severity: High]
-This problem wasn't introduced by this patch, but on the ingress path
-skb_postpush_rcsum() folds the caller-supplied hdr buffer into skb->csum
-before ip_fast_csum() populates iph->check [1].
-
-When an incoming CHECKSUM_COMPLETE packet is encapsulated with an outer
-IPv4 header whose iph->check is 0, skb->csum accumulates the non-zero sum
-of the unchecksummed header while ip_fast_csum() later writes iph->check in
-place without updating skb->csum.  That leaves skb->csum out of sync with
-the packet, causing subsequent checksum verification during local delivery
-or tunnel decapsulation to fail and drop the packet.
-
-[1] https://sashiko.dev/#/bug/linux-00db6074-f1af-4b99-92e6-4c4fcf380771
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218184532.1340=
-667-1-julius@bairaktaris.de?part=3D2
+Tested-by: Graeme Smecher <gsmecher@t0.technology>
