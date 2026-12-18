@@ -1,53 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564787;
-	b=O2suXYEmwuZVw7maoQtJ8eiLe5MRHLD+pvK+Xxiwr/TuOZTZxJ2aeNHdd4nRqba78Nw2
-	 +GMfTQV9liyqtg13pdDa3Np6NIOT7V2GOQGcL+uPeflSYaziWl8GwoO+AjOgN/9IeVI8F
-	 abn6EbEwVzmpL/GRfYqgEdY1XXxjGNxTA8spcfEqEGocaajpWHXIMI99fdmtG3Z05DsTO
-	 xDPjmny5e/6Rix0DZnZk9Oa2rfOrehqLaNJjmLnxpAzC/xCFDhmjGygcKdddvl9bhmrub
-	 0Rfztz2egbJc35Etb12QugUUNpJQ/PctsSR4ElXawZt13QPQtaR8oJ+UcjvRyDm8UKA==
+	t=1797568545;
+	b=FlMHcbauJjc4SF/3CjXipdyyrRBiYDkzAuv9nYqRJ0pDY2vxathaq+Omi8YESEznaqnL
+	 hhrouW/lo3N6qpRmFFZ56Vrpn2YyATTXytrA4njLLX7pp/QSLTvtuhCiMaKpypNaBGn10
+	 eTgqjUlqnt6BiTn/Lu3mBoz+vKNCCuS9jYf8mhM6OHvPBQyYPAcOW5IVUyjHgT5eZqEvN
+	 U1Uby602EKtFbifwr4UF0F8Pcq7BrLbiBN3yKNjAMqt/HrIG5NimsrrRdgNwG2IGdu5Yu
+	 wpHd/ec2GQ7NVR4JZLGDE74N6y0PHDGiO2mWiWTeEfvSmyDG26WlXxjcm4W/jlancJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564787;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=q4IZ928we4/paX0QjeHXo/0lgHLHY5uKZ8R2VEr7vl0=;
-	b=SGv3TyVRvtvxTaSI9GQa0snAqqriQpW2FVb6QZ2pej/JGd0iz3Pf2UizVVhVazo4X+Zy
-	 ttgvgYeRxWgPb3TbR3LOVyqqC64EHT20r+bo07gYemF2O/swdSLsQNXonPBPEDY30RYgt
-	 GIP6Am5GxxHRqKSlETPLD782nHOvkrogRACZg7o9pkuQhofSTr+CO1Ti6TsUOC1u5U302
-	 K05aY4Po/hqy5Vgib3ZV9dxCeJ2q/okTOBjR/QQUPX0PyNufJSPIyDN+Ej6zcZi/3ooue
-	 SRVsqBA1yZUWdpjJ0l4C/SHUsbsjpB5ksmnyMGy8CzIsAHaBrSfd6CGUm40BDbT0VfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797568545;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=EQSCwwlX9BDZIWdqu2Fkjld7IwL9p90QbT6k1xML8HA=;
+	b=i2MaKmRCrj3wX+qP8r8Mt0oGVeJJI4aYGwZurAviaYdSmQzoOpZ0TaK0Zn9xI/neVTdv
+	 HeaFLqHUNiI7U+YtzyYDCpbBTOWDXNdWuzdiM7Vy5aWV6smpKqnz9PLlHoYOsXAheJbMI
+	 ep/mHD3N5oIo8y07w63lxxQ6Rs4eY+T3LlY6Qy+HZ0PlnaxrWwf6y2C4bbkcERwt+oCRM
+	 d4/fsL0rji/s6WziniDFRfg4JthdLyIRFPUFUWaT82l/O4XWsZAkJzrVBwUiSh+4AVCL2
+	 UUI5x3qkzL8t0L7RotQVwsmm6k2gq3cCf6bKwEvolYNjby6WRg7xEvFnh4LMOzUfe8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA3D2606A32C;
-	Fri, 18 Dec 2026 03:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA3D2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8AxXdBpqSRrG9EpAA--.21207S3;
-	Fri, 18 Dec 2026 11:32:57 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxRs1mqSRrypE+AA--.43884S2;
-	Fri, 18 Dec 2026 11:32:55 +0800 (CST)
-Subject: Re: [PATCH v4 3/6] LoongArch: BPF: Add support for exceptions
-To: Huacai Chen <chenhuacai@kernel.org>, Nathan Chancellor <nathan@kernel.org>
-Cc: dongtai.guo@linux.dev, hengqi.chen@gmail.com, guodongtai@kylinos.cn,
- bpf@vger.kernel.org, loongarch@lists.linux.dev,
- linux-kernel@vger.kernel.org, ast@kernel.org, memxor@gmail.com
-References: <20261201095106.468000-1-dongtai.guo@linux.dev>
- <20261201095106.468000-4-dongtai.guo@linux.dev>
- <20261217190121.GA603259@ax162>
- <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <a03be6df-7083-a993-9785-8ff613ddefdf@loongson.cn>
-Date: Fri, 18 Dec 2026 11:32:54 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JTc/cYWB";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72673606A31D;
+	Fri, 18 Dec 2026 04:35:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTc/cYWB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A9C1F000DA;
+	Fri, 18 Dec 2026 04:35:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797568545;
+	bh=EQSCwwlX9BDZIWdqu2Fkjld7IwL9p90QbT6k1xML8HA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JTc/cYWBgn9pViU+sykOgQ5xdGsAgOMx5yO/XknDL4hH3K6SBuv1ST6zfVaSBmiun
+	 iImQFI8kE8ZxgJM531fVkmJQtuXpPh60kQj9RM+57JYHgVnM2FLjxhvWu7jP4AkmMJ
+	 x9J5SdZ8sbft8eAk0CERVguQS7bqiJuZ69tUnCYm74s87lua+j9rH9CtICLHu4/aXO
+	 BpHBHF3GQkjybh40ZI47R0fweIo12q5uOBh+yajHfvlz6lFr1Q3Kjact9l+xTwHCyW
+	 9UF7CCp//EK5YEUawiE5Ld6mbwP9p5wj5WcYbe2WNuebrGci4vrvkUJ3nTdRRISAyR
+	 o76nQsb28MBSA==
+Subject: Re: [RFC net 1/4] net: rtnetlink: Pass the request skb to
+ rtnl_link_ops::changelink()
+From: netdev-bot+sashiko@kernel.org
+To: samsun1006219@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, linux-can@vger.kernel.org,
+ bpf@vger.kernel.org, bridge@lists.linux.dev, ipsec@lists.linux.dev,
+ jgg@ziepe.ca, leon@kernel.org, jv@jvosburgh.net, mkl@pengutronix.de,
+ mailhol@kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com,
+ sean.tranchetti@oss.qualcomm.com, sd@queasysnail.net, daniel@iogearbox.net,
+ razor@blackwall.org, idosch@nvidia.com, olteanv@gmail.com, dsahern@kernel.org,
+ steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ maoyixie.tju@gmail.com, xmei5@asu.edu
+Date: Fri, 18 Dec 2026 04:35:43 +0000
+Message-ID: <179756854321.3144.7071581838975162212@kernel.org>
+In-Reply-To: <20261216151816.29692-2-samsun1006219@gmail.com>
+References: <20261216151816.29692-2-samsun1006219@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -57,56 +70,82 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxRs1mqSRrypE+AA--.43884S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj9xXoW7Jr1DGr4rKF13ArWruFyfAFc_yoWfCrb_Gr
-	43CryxGw1UWrWUCa4vg3Wjv34DKa43Z3WUtrWktr9rZ3s8JFWkCFsrua47X34rWFyxArsa
-	kwnFqayrAry2vosvyTuYvTs0mTUanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
-	cSsGvfJTRUUUbDkYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
-	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY1x0267AKxVW8
-	JVW8Jr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2
-	x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1D
-	McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7
-	I2V7IY0VAS07AlzVAYIcxG8wCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCF
-	x2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r
-	1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij
-	64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr
-	0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF
-	0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8HKZJUUUUU==
 
-On 12/18/26 10:37 AM, Huacai Chen wrote:
-> On Fri, Dec 18, 2026 at 3:01 AM Nathan Chancellor <nathan@kernel.org> wrote:
->>
->> Hi Huacai,
->>
->> + bpf folks from 0af9879da4c0 as an FYI
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-...
+Low priority / nit picks for your consideration:
 
->> I think this change as commit 051542e6c760 ("LoongArch: BPF: Add support
->> for exceptions") in -next should be dropped/reverted, as it conflicts
->> with commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()"),
->> which appears to make this patch unnecessary?
-> Hi, Tiezhu and George,
-> 
-> What's your opinion? If there are no objections I will drop this patch.
+- [Low] Two kernel-doc entries in include/net/rtnetlink.h now disagree
+  about whether the new changelink skb can be NULL.
 
-Agreed, this patch should be dropped,
-because bpf_jit_supports_exceptions()
-has been removed in commit 0af9879da4c0
-("bpf: Remove the stack walk of bpf_throw()").
+--
 
-Note that the remaining patches in this series
-(especially patches 4-6) may need a minor rebase
-or context adjustment after dropping patch 3.
+net: rtnetlink: Pass the request skb to rtnl_link_ops::changelink()
 
-Thanks,
-Tiezhu
+This patch adds a const skb argument to rtnl_link_ops::changelink() and an
+skb field to struct rtnl_newlink_params. rtnl_changelink() passes the
+request skb, and newlink implementations that call their changelink
+directly forward params->skb. The params field is left NULL for in-kernel
+creation without a netlink request.
 
+> diff --git a/include/net/rtnetlink.h b/include/net/rtnetlink.h
+> index 2bff41aacc987..58fc8f60ed7e5 100644
+> --- a/include/net/rtnetlink.h
+> +++ b/include/net/rtnetlink.h
+> @@ -72,6 +72,7 @@ static inline int rtnl_msg_family(const struct nlmsghdr *nlh)
+>  /**
+>   * struct rtnl_newlink_params - parameters of rtnl_link_ops::newlink()
+>   *
+> + * @skb: Netlink skb of the request, NULL for in-kernel creation
+>   * @src_net: Source netns of rtnetlink socket
+>   * @link_net: Link netns by IFLA_LINK_NETNSID, NULL if not specified
+>   * @peer_net: Peer netns
+
+[ ... ]
+
+> @@ -162,7 +164,8 @@ struct rtnl_link_ops {
+>  	int			(*newlink)(struct net_device *dev,
+>  					   struct rtnl_newlink_params *params,
+>  					   struct netlink_ext_ack *extack);
+> -	int			(*changelink)(struct net_device *dev,
+> +	int			(*changelink)(const struct sk_buff *skb,
+> +					      struct net_device *dev,
+>  					      struct nlattr *tb[],
+>  					      struct nlattr *data[],
+>  					      struct netlink_ext_ack *extack);
+
+[Severity: Low]
+This isn't a bug, but should the @changelink kernel-doc in struct
+rtnl_link_ops also be updated? It still says only:
+
+ *	@changelink: Function for changing parameters of an existing device
+
+and doesn't mention the new skb argument.
+
+The new @skb field in struct rtnl_newlink_params is documented as "NULL
+for in-kernel creation". ipoib_new_child_link(), bond_newlink(),
+vlan_newlink() and br_dev_newlink() pass params->skb straight into their
+changelink implementations, for example:
+
+	err = br_changelink(params->skb, dev, tb, data, extack);
+
+rtnl_changelink() always passes the real request skb, so skb can only be
+NULL when the call comes through one of these newlink paths.
+wwan_create_default_link() in drivers/net/wwan/wwan_core.c is an existing
+in-kernel initializer that leaves .skb unset. Its newlink doesn't call a
+changelink, though.
+
+None of the current changelink implementations dereference skb when it is
+NULL, so nothing breaks today. However, a changelink that called
+netlink_ns_capable(skb, ...) directly, rather than a NULL-tolerant helper,
+would dereference NULL if it were reached this way.
+
+Could the @changelink kernel-doc say that skb may be NULL when the
+callback is called from ->newlink()?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216151816.29692-1-samsun1006219%40gmail.com
