@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599978;
-	b=NBA+6+IS3r0PilpOsnRmFkEakjwxT8fSYyxPeiM7IXMvnBe7Devp4l0C7yQ1Wdgerszg
-	 JpmP+IX13XO8xTIsKysBgzUrcY2dR6KGfPZ2yi8/RLYP3UQYmHNSheBp8kFPJB7mEguco
-	 KYzXkDoJBoo4xOElUnXAmvNCcVZPRED/L6bCi0i4cZqlsqYboaqsl1J25QhqUpBXzVfjZ
-	 pPxarbdEwScpJjGl4yrw6u7iNHgjResYqja2GYAFtNwtyQClBx77IZmGtuavixatSgezI
-	 0S+lmmcayzPeb5x3ZLr9iThILRkpCvt634MUjCMEixEWB0EPAbN8Y252ZQQvMPv+MOA==
+	t=1797599985;
+	b=dlxZ+qwho67IHIWjdTUZKXNfk392CuhZ2w3kjG84V81+IFkXFh1od27YKJ6G/z9Lm+qV
+	 abIDpzZE3pOr+ynK/rAxl7zpRDrKQ5n0VM6Yx0lF6E4B9Ez3S3vidDoycD2NnCSzPfVSQ
+	 BTKqlerNhf4fh8MINMECqj/z9OvpyhdMVroE7wLRamb1lgS4tEL+xnAO1TxCR4wFJ2WLd
+	 e/8+p2uU9keNxZb6SE56YjIe8IpF0qW+JRLreYxrU6UqUDqg3djiv5vM2170fWcC4US5t
+	 T8SDeBADjzXYi0Ab/HyojonjRonJ5By4+0sR80qkqSp2s9lqQifM7+4JhKQihFqh89Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599985;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Xjnm4QwicG4zZ/7x1EVTwAL8ws7/hQEprNGwirQc/Co=;
-	b=V+6MvSivRJsv7h/3/MsXkx8ffKgvotvRT1CGUaoDPwp9nUbO700zaqBOK2tLbA3Fqv70
-	 07VgA6OW4z8RPurdjc5QetGoxZyRtTc03SR8bkI/3buLx3+j1/U//ZKLhPyUy/yOgUqkL
-	 x2qDyRoA1ZA3quBYQ215eVHR7boI4/xcfH++M8MvPuri1fn78zvL2RZVXdqTCYn/cz4Sg
-	 6QdMgq6U4KwuGxa/ZSiUZb1p4cM5+BkwctmUTIT6Twuo59zfeEPU0btyyzJsY2p/5vWem
-	 KsgkeXQ625t9WY86+CfuNuAaWviO3Twprq8zWXxMhiKBamJ9TThkWzoes0dNhusccsw==
+	bh=LqohmiiGnnpp68+PQNXzpSNV4yChXttuhwDhuZ3H5Bk=;
+	b=Dg5a2nLHXq/bp+nncfVMYZv2ZSyWswXQi07FB4YJr2GhxKJVevtN3BGA3Nlv9i65+Cil
+	 mzE7vZrPlGyMquSYS/9YNVQguCJsrhbjwm2rWKoEIIwJFu2jfGtQ0Y/YDqOdEuwAEl6Wq
+	 fDNqaohgkWqqorfs3cYRv2KN7V7SzbFKX7DwzoT+Mm2WIY0NLIv/eBgUxAH7plAzlzSgb
+	 CnunVaYyctNCalvEPo035C35X5HjjK3VC/zcxFwG3zn8A9+lqjq8sTF8bb2Y22Y7MpqsJ
+	 1cpAkuztX48ow6dD90Qiy3JA1RjjY14bjGAEM8bWt1q8gLaYeJidGqkrZT4ZX4ZI3gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSLDvbAw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHRHAQNh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00AF606A32E;
-	Fri, 18 Dec 2026 13:19:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC21606A33E;
+	Fri, 18 Dec 2026 13:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSLDvbAw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B04BC1F000DB;
-	Fri, 18 Dec 2026 13:19:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHRHAQNh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DED381F000DD;
+	Fri, 18 Dec 2026 13:19:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599978;
-	bh=Xjnm4QwicG4zZ/7x1EVTwAL8ws7/hQEprNGwirQc/Co=;
+	s=k20260515; t=1797599984;
+	bh=LqohmiiGnnpp68+PQNXzpSNV4yChXttuhwDhuZ3H5Bk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TSLDvbAw/h9/v6/Ar5mWzC5Lhpg1upARNDN8ZLg42a/loHzncclRn1Q59wBQUytUx
-	 dXO/NBGfO1xK3lO8c4JA6rfBZdzTTQqE3cWbcLutu/JBT2DU28cImXoxLr/t8LvnHH
-	 nOS2Zz7AruUJEqo8ImoCIIWBg9jEDX0AXYx6haiEFn3CJzHXBP2v0bPAsw6b8LwfCg
-	 oHCJERisBPWWKtULkNiOk3XzBZSasxg8B0dD43xvRAVoLUS6WcJm2PSQQDm1hYjTXD
-	 dWfrZoIoIwcVUSV7fxoTzAZi/yG0qL9ops8//1MNxUGxVLREmVblAfyncK2t88ORAE
-	 Ti2x49Wu4OHmw==
+	b=OHRHAQNh+nli6jkwvjxtAq/wxlFM9S5C6o4s8nmW3EMGY1jcYg9hgoOLNG8QVhqdL
+	 ZhvWFCnAyZQSTKWh9n5xM4H4QMIYxxq0NkHutH2FLIJyk8vVXLI5B76tbby8P12dpV
+	 4OavPBy3XvHHjVJE8kHToE30f2ru4oHuBo0gTeCT1H50ayi0HTK4Zarr4imBrU9YU9
+	 PdK0Iys2D7xgxd+ycgIgzfk0bPvLRM9t/yKuLV0i/AxEce3q7CLr+tPrXwNKzyYxFw
+	 c47ypxFo462ZoiFPWmtRs1jT7EMjwKdIe9kVdExD/HDApiaJTtagXLApprMvWo2b4w
+	 Vcv6VKKdXvkLw==
 From: Jesper Dangaard Brouer <hawk@kernel.org>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -69,9 +69,9 @@ Cc: andrew+netdev@lunn.ch,
 	ecree.xilinx@gmail.com,
 	habetsm.xilinx@gmail.com,
 	ihuguet@redhat.com
-Subject: [PATCH net-next v2 2/5] sfc/siena: fix core_txq mapping with efx_separate_tx_channels
-Date: Fri, 18 Dec 2026 14:19:15 +0100
-Message-ID: <20261218131918.595978-3-hawk@kernel.org>
+Subject: [PATCH net-next v2 3/5] net: sched: limit dev_watchdog() scan to real_num_tx_queues
+Date: Fri, 18 Dec 2026 14:19:16 +0100
+Message-ID: <20261218131918.595978-4-hawk@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218131918.595978-1-hawk@kernel.org>
 References: <20261218131918.595978-1-hawk@kernel.org>
@@ -86,57 +86,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is an offset bug, and it only shows with the non-default module
-parameter efx_separate_tx_channels=1. Then the TX channels start at
-efx->tx_channel_offset. efx_siena_hard_start_xmit() removes the HIGHPRI
-range from the netstack queue index, and then maps queue i to channel
-tx_channel_offset + i, through efx_get_tx_channel().
-efx_siena_init_tx_queue_core_txq() must invert that mapping, but it
-does not subtract the offset. So core_txq points at netdev queue
-tx_channel_offset + i (plus n_tx_channels for HIGHPRI), not at the
-queue the netstack sends on.
+dev_watchdog() checks every allocated TX queue, but only the active
+queues can stall traffic. On devices with many unused queues, each
+watchdog run does unnecessary work.
 
-The driver then applies its backpressure (queue stop and BQL) to the
-wrong queue. That queue is at or above real_num_tx_queues, and the
-netstack never sends on it. The queue the netstack sends on is never
-stopped, so packets build up in the NIC ring, not in the qdisc. A
-qdisc like fq_codel then has nothing to manage. When XDP borrows the
-netstack TX queues, HARD_TX_LOCK() in efx_siena_xdp_tx_buffers() also
-takes the lock of the wrong netdev queue.
+A device has two TX queue counts:
 
-Siena got this code when it was split out of sfc. sfc lost the offset
-in commit a81dcd85a7c1 ("sfc: assign TXQs without gaps").
+ - num_tx_queues: the queues allocated when the device is created.
+   This number does not change.
+ - real_num_tx_queues: the queues in use. The driver sets it, for
+   example on an ethtool channel change. It is never larger than
+   num_tx_queues.
 
-Subtract tx_channel_offset. Only channels at or above tx_channel_offset
-have TX queues, so the result does not underflow. With the default
-efx_separate_tx_channels=0, the offset is 0 and nothing changes.
+Several drivers allocate queues for their largest configuration, and
+use far fewer by default:
 
-A local Sashiko review found this while reviewing a dev_watchdog()
-change. Code reading confirmed it. Compile-tested only.
+ - mlx5 allocates 8 TX queues per channel, one per traffic class, plus
+   up to 256 queues for HTB offload on devices that support it.
+   Without traffic classes and HTB, it uses one queue per channel.
+   With 64 channels, it allocates at least 512 queues and uses 64.
+ - bnxt allocates 8 TX queues per interrupt vector, one per traffic
+   class. Without traffic classes, it uses one queue per channel.
+ - veth allocates num_possible_cpus() queues and uses 1, since commit
+   9d3684c24a52 ("veth: create by default nr_possible_cpus queues").
 
-Fixes: d48523cb88e0 ("sfc: Copy shared files needed for Siena (part 2)")
-Reported-by: Sashiko <sashiko-bot@kernel.org> # Running on a local machine
-Link: https://lore.kernel.org/all/CAM0EoMmdp2QQHJFMvY5oUND5g8cc3TCfa9Rw5-fHTa3QMR6cUg@mail.gmail.com/
-Suggested-by: Jamal Hadi Salim <jhs@mojatatu.com>
+dev_watchdog() runs every watchdog_timeo (5 seconds by default) on
+each device that has ndo_tx_timeout and carrier. It runs in timer
+softirq context, under tx_global_lock, and reads one mostly cold
+cacheline per allocated queue.
+
+The netstack sends skbs only to the first real_num_tx_queues queues.
+The core TX path (netdev_core_pick_tx(), netdev_cap_txqueue()) limits
+the queue index, and netif_set_real_num_tx_queues() flushes the qdiscs
+above the limit when it shrinks. A stopped queue there holds back no
+packets. If the driver raises real_num_tx_queues again, the next
+watchdog run checks the queue, and its old trans_start makes it time
+out.
+
+Scan only the first real_num_tx_queues queues.
+
+Suggested-by: Sashiko <sashiko-bot@kernel.org> # Running on a local machine
+Reviewed-by: Simon Schippers <simon.schippers@tu-dortmund.de>
 Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
 ---
- drivers/net/ethernet/sfc/siena/tx.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/sched/sch_generic.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/sfc/siena/tx.c b/drivers/net/ethernet/sfc/siena/tx.c
-index 67c77d67d984..45deb5c048de 100644
---- a/drivers/net/ethernet/sfc/siena/tx.c
-+++ b/drivers/net/ethernet/sfc/siena/tx.c
-@@ -350,7 +350,8 @@ void efx_siena_init_tx_queue_core_txq(struct efx_tx_queue *tx_queue)
- 	/* Must be inverse of queue lookup in efx_siena_hard_start_xmit() */
- 	tx_queue->core_txq =
- 		netdev_get_tx_queue(efx->net_dev,
--				    tx_queue->channel->channel +
-+				    tx_queue->channel->channel -
-+				    efx->tx_channel_offset +
- 				    ((tx_queue->type & EFX_TXQ_TYPE_HIGHPRI) ?
- 				     efx->n_tx_channels : 0));
- }
+diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
+index d2e0d20f3ba1..2caff3468c38 100644
+--- a/net/sched/sch_generic.c
++++ b/net/sched/sch_generic.c
+@@ -576,7 +576,7 @@ static void dev_watchdog(struct timer_list *t)
+ 			unsigned long trans_start;
+ 			unsigned long oldest_start = jiffies;
+ 
+-			for (i = 0; i < dev->num_tx_queues; i++) {
++			for (i = 0; i < dev->real_num_tx_queues; i++) {
+ 				struct netdev_queue *txq;
+ 
+ 				txq = netdev_get_tx_queue(dev, i);
 -- 
 2.43.0
 
