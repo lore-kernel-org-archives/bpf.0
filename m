@@ -1,45 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.19.166.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797553489;
-	b=rszDFiUqrT0J33wEWnbMWlBKPS/LkeON5BzoQhMk6ekqi04NcuaqgE7EoR28wGaHRWcV
-	 rf8EvMyzFcFPMn3cRsPw6SJzSMlA08PYP5Rbg4qDXYGdnw6r1i5wHD2HMLCPgs2Rrl64Z
-	 z3NtlOVmY1t7qJeBQBcp6XzI7hfTfxbFhNR6zLDCOauW3copfn73dM8unrItjkWyvjk1y
-	 aY0i29kNAZ1H0BZFsFqtzGWL//nX7QJic8GkWTmP5Ic/2eF2+/bq5qquGgqWvCeSFPpES
-	 +RnKrjh9r5huul7OZTOoEWAReldO2t9lvqelq44niTwVTEi335gJi78MKlJ71+3Br9g==
+	t=1797558974;
+	b=K9B8Exy9DvCN3TFSdctj6IJWkMnObsTsbtI9zqGZ/soQigfYnJ4PCISITp92vW1NwRFa
+	 tfev4+E9mGDYnthj8/OiX6k9O1Da+vMgWxQynmKqZcqhJyQOmdS7iyjcHzCJ9DFXq/ul/
+	 4g9jKnFjZaeHtzXKAIP0uV4d1ylBs9ACqsjAstqqlwNhlJ9oszEwHH9jjCG/A1CKHyGYX
+	 hib8LueLOvI9Se1is/YnvNnxqZloUlZsFPqiY3o0XLmgMWJMY1/rSciST03ET7ZgYy8rh
+	 0pTAW6kJO5hmZMfjcIU2fRKq4xLpyh7YBNkUnKqBxfmqvHO5fwddbMg8aXOuxUoc1Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797553489;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=svsgYQ0uC1fIFx7Ex+7ZpKts3m7HuiKkkRlzIt/3wWs=;
-	b=iyDNIV5I1/oZF/VcfRv0noncs17AG5+7mhjFoh+kudQSI0+c6XQGIYfANQ0bXKpInFor
-	 8XNEG+yPBmQUWOWI/cHTLlbT7ipMmxRqvQvPA4pMpGtX25IILM9q9IV5LOnDXdOHwwhWN
-	 wLXaAbICDwlALanZu1QloFYWPD2Q6yabqlLws0XgYGNjL7cUwo8FRNdJrHI3ma0yCC9P0
-	 V0/okpFNwb5WSHrtT+BgmDi4U3zvBD7oxPOqM0qDhEYtAzOq2HeRqDAFjh4tUseXyWjYC
-	 q7MmKvKiblI9kSGF1eNfIkSpfZs5CSNbkTCc4Wej6Z5nKLx705n5SiHVo0xvbCeUsmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558974;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N2oWNT5ntD9c90TqEoNA/lJKOT7UIoay5igulITbKa0=;
+	b=lIVfF/qLBtd6JFyM/Gm+mPSUr8buLYLezVA/ELS4tG7hfU/kvvtrOEY06uxDiAJuXw9E
+	 /uqHn6q+f1/iy33fiV+JvLsFONzU7prbuscFbOUKJqg8M0+UmKxW4T+bClFgGCyCXVLPe
+	 2jBQX2i5X9Ft5PBW/LKvi8i1K35BLu8dUKFU7CMSE/aA0OhelYJpscG5UItG/wO9BhvfD
+	 f6IP9UyMrSaKo47VnAMoNJpgebhvFMPdMxad4YHEYM7TbxnieM1aRPMUcdPvRoQZ8El1j
+	 iQmYLPTX7krX9WH5KcqrBqbj8wrwIA+GEfGzhgvfV6Qnl85OaN96qyr6gNqic48t+Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKeEESCU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=LkFny0+I;
+	arc=none smtp.remote-ip=192.19.166.231
+Received: from relay.smtp-ext.broadcom.com (relay.smtp-ext.broadcom.com [192.19.166.231])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5A9606A32E;
-	Fri, 18 Dec 2026 00:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EC01606A692;
+	Fri, 18 Dec 2026 01:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EC01606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKeEESCU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6411D1F000D9;
-	Fri, 18 Dec 2026 00:24:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797553489;
-	bh=svsgYQ0uC1fIFx7Ex+7ZpKts3m7HuiKkkRlzIt/3wWs=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=IKeEESCUrm1OByF92vfkpQl70XhR1uY5OgBBpI2D63HkNlkLDr3dTGc9osRw78wOU
-	 /8iY1zeRIiDef44InNX74H1oebNffJU9A8+LAVngSN31chx/FZegXwB/JhnA0xwWHV
-	 geGqMgkTCN6VTUD4kgvr+pbMXCvWUxN+Y1vzGCg9k/XNsoPkwA1fd0fD8339pVnlf8
-	 Ny796703OiVafRsuAS1rs3Z+Wivj3P8wLvddds3Lxn0URF+MnqVJ3mt97+yWVwuoeQ
-	 H+6Zf6osZfyNoIg84kxh9j3+QVajkOXYVg9KclY/I2TjAQG10/kZyCPZyE6VBXquxA
-	 qDb/ckGRAiamw==
-Content-Type: multipart/mixed; boundary="===============3650192886177165314=="
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=LkFny0+I
+Received: from mail-lvn-it-01.broadcom.com (mail-lvn-it-01.lvn.broadcom.net [10.36.132.253])
+	by relay.smtp-ext.broadcom.com (Postfix) with ESMTP id 1BB77C0027C0;
+	Thu, 17 Dec 2026 17:56:06 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 relay.smtp-ext.broadcom.com 1BB77C0027C0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=broadcom.com;
+	s=dkimrelay; t=1797558966;
+	bh=fS2LCd63hkgHMM87KMFEgfXnp0QnVOcNtbJPYLFfJf4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=LkFny0+IrrFhkZekBXorU78wL4icy514vCoYgbWakimoKrwcV4VlTytYcfoMfhUWu
+	 1Ow1QmCeyITg6XOjffeg+mQE1na1NmBgEwfwBlfTDipWuMW0vAThhdKI0GIngtZsCt
+	 oh6SuqOET8fO/0ZfrHspy5gCGHitxe63JQtjcpTU=
+Received: from lvnvdb8054.lvn.broadcom.net (lvnvdb8054.lvn.broadcom.net [10.17.214.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail-lvn-it-01.broadcom.com (Postfix) with ESMTPSA id 0CE93AA2;
+	Thu, 17 Dec 2026 17:56:06 -0800 (PST)
+From: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
+To: netdev@vger.kernel.org
+Cc: maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	jitendra.vegiraju@broadcom.com,
+	richardcochran@gmail.com,
+	linux@armlinux.org.uk,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	bcm-kernel-feedback-list@broadcom.com,
+	bpf@vger.kernel.org,
+	horms@kernel.org,
+	florian.fainelli@broadcom.com,
+	quic_abchauha@quicinc.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com
+Subject: [PATCH net-next v10 4/4] net: stmmac: Add BCM8958x driver to build system
+Date: Thu, 17 Dec 2026 17:56:00 -0800
+Message-ID: <20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
+References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,147 +93,71 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <fdf486fc2079db3e567a4519b3d7d959173c7a1c76ca6a70fb6fd675c74cb641@mail.kernel.org>
-In-Reply-To: <823033597b20cd1ac4a37ab3df0941966d06de3b.1797549893.git.bgardon@google.com>
-References: <823033597b20cd1ac4a37ab3df0941966d06de3b.1797549893.git.bgardon@google.com>
-Subject: Re: [PATCH bpf-next v6 10/36] bpf, preload, oomd: add reactive policy
-From: bot+bpf-ci@kernel.org
-To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org,lianux.mm@gmail.com
-Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,muchun.song@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,chris@chrisdown.name,peterz@infradead.org,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,mingo@redhat.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 18 Dec 2026 00:24:45 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============3650192886177165314==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+From: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
 
-> bpf, preload, oomd: add reactive policy
+Add PCI driver for BCM8958x to the linux build system and
+update MAINTAINERS file.
 
-TL;DR:
-- Greedy descent may pick an oomd_avoid cgroup while unmarked sibling subtrees
-  exist, contradicting the header comment
-- Killing each task in a leaf cgroup may emit up to ten full OOM reports per
-  event
-
-> diff --git a/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h b/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
-> new file mode 100644
-> index 000000000000..b6f361b88940
-> --- /dev/null
-> +++ b/kernel/bpf/preload/oomd/oomd_cgroup_selection.bpf.h
-> @@ -0,0 +1,541 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * BPF OOMd cgroup candidate selection and whole-cgroup termination.
-> + *
-> + * Candidate selection follows a systemd-oomd-style model:
-> + *  - Special xattrs user.oomd_omit and user.oomd_avoid can be set on cgroups owned by root
-> + *  - In case of an OOM, a search will be performed to select a cgroup to terminate
-> + *  - Cgroups with user.oomd_omit and their children are exempt
-> + *  - Cgroups with user.oomd_avoid will only be chosen if no unmarked candidates can be found
-
-Does oomd_select_best_child() actually enforce this across the hierarchy?
-
-It ranks only the immediate children of the current cgroup, and each
-child's priority comes from its own xattr or the inherited cur_prio:
-
-    int cprio = cur_prio;
-    ...
-    oomd_cgroup_xattr_policy(ccgrp, st->xattr_buf, sizeof(st->xattr_buf), &cprio);
-    ...
-    if (!best->found || cprio > best->prio ||
-        (cprio == best->prio && usage > best->usage) || ...
-
-oomd_select_victim_memcg() then descends greedily into that child and does
-not compare against other subtrees unless it backtracks, which only happens
-when the subtree has no eligible task.
-
-For example, during a global OOM take root -> A (unmarked, 10G) whose only
-child A1 has user.oomd_avoid=1 and eligible tasks, and root -> B (unmarked,
-1G) -> B1 (unmarked, eligible).  The first step picks A (prio 0, usage 10G
-> 1G).  At the next depth the only candidate is A1, so best.found is set
-and the code descends.  A1 is a leaf with eligible tasks, so
-oomd_mem_cgroup_has_eligible_task() returns true and A1 is chosen, and B1
-is never considered.
-
-An avoided service can then be terminated while unmarked workloads in a
-sibling subtree are still available.  Should the comment be narrowed to
-"among siblings at each level", or should the ranking account for avoided
-descendants?
-
-This was later addressed in part by dc8c434e969d ("bpf, preload, oomd:
-generalize oomd xattrs to OOM_SCORE_ADJ scale"), which rewrites this header
-comment and drops the claim, but the greedy algorithm is unchanged, so at
-this commit the stated contract does not hold.
-
-[ ... ]
-
-> +static __always_inline int
-> +oomd_terminate_memcg(struct oom_control *oc, struct mem_cgroup *chosen,
-> +		     __u64 *walk_ids, const char *msg, __u64 *out_pid,
-> +		     __s32 *out_ret, __u32 *out_terminated)
-> +{
-[ ... ]
-> +		bpf_for_each(css_task, task, &m->css, 0) {
-> +			struct task_struct *t;
-> +			int err;
-> +
-> +			if (!oomd_task_eligible(task))
-> +				continue;
-> +			if (oomd_mm_is_active(BPF_CORE_READ(task, signal, oom_mm))) {
-[ ... ]
-> +			}
-> +
-> +			t = bpf_task_acquire(task);
-> +			if (!t)
-> +				continue;
-> +			err = bpf_oom_kill_process(oc, t, msg);
-
-Can a single OOM event produce up to ten full OOM reports here?
-
-For a chosen leaf cgroup without memory.oom.group, this calls
-bpf_oom_kill_process() once for every eligible process in the cgroup.  Each
-call goes through oom_kill_process(), which runs the whole report path for
-each victim:
-
-    if (__ratelimit(&oom_rs)) {
-        dump_header(oc);
-        dump_oom_victim(oc, victim);
-    }
-
-dump_header() runs dump_stack() and __show_mem() (or
-mem_cgroup_print_oom_meminfo() for a memcg OOM).  With sysctl_oom_dump_tasks
-set, which is the default, it also runs dump_tasks(), which for a global OOM
-walks for_each_process() and prints every task in the system.
-
-oom_rs is a static DEFINE_RATELIMIT_STATE(DEFAULT_RATELIMIT_INTERVAL,
-DEFAULT_RATELIMIT_BURST), so a leaf cgroup with ten or more processes uses
-the whole 10-per-5s budget in one invocation, and the header is then
-suppressed for any further OOM event in the next five seconds.  All of this
-runs with oom_lock held.
-
-The kernel's own multi-kill path behaves differently.  With
-memory.oom.group, oom_kill_process() prints the header once and kills the
-other members through mem_cgroup_scan_tasks(oom_group,
-oom_kill_memcg_member, ...), printing one 'Killed process' line per member.
-The comment above this function says the oom_mm skip exists "so a
-memory.oom.group pass does not trigger duplicate reports", but the non-
-oom.group leaf case still produces one complete report per process.
-
-Call chain:
-
-out_of_memory() -> bpf_handle_oom() -> bpf_ops_handle_oom() ->
-oomd_reactive_oom() -> oomd_terminate_memcg() -> bpf_oom_kill_process() ->
-oom_kill_process() -> dump_header()
-
-No later commit in the series changes this; oomd_terminate_memcg() is the
-same at the end of the series.
-
-[ ... ]
-
-
+Signed-off-by: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+ MAINTAINERS                                  |  8 ++++++++
+ drivers/net/ethernet/stmicro/stmmac/Kconfig  | 11 +++++++++++
+ drivers/net/ethernet/stmicro/stmmac/Makefile |  1 +
+ 3 files changed, 20 insertions(+)
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50186363312
---===============3650192886177165314==--
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0675dbf094ac..7b63c42d10fa 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -5432,6 +5432,14 @@ N:	brcmstb
+ N:	bcm7038
+ N:	bcm7120
+ 
++BROADCOM BCM8958X ETHERNET DRIVER
++M:	Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
++L:	bcm-kernel-feedback-list@broadcom.com
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	drivers/net/ethernet/stmicro/stmmac/dw25gmac.*
++F:	drivers/net/ethernet/stmicro/stmmac/dwmac-brcm.c
++
+ BROADCOM BCMBCA ARM ARCHITECTURE
+ M:	William Zhang <william.zhang@broadcom.com>
+ M:	Anand Gore <anand.gore@broadcom.com>
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+index c6559e749c0c..844339e1e7be 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
++++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+@@ -407,6 +407,17 @@ config DWMAC_LOONGSON
+ 	  This selects the LOONGSON PCI bus support for the stmmac driver,
+ 	  Support for ethernet controller on Loongson-2K1000 SoC and LS7A1000 bridge.
+ 
++config DWMAC_BRCM
++	tristate "Broadcom XGMAC support"
++	depends on PCI
++	depends on COMMON_CLK
++	select STMMAC_LIBPCI
++	help
++	  Support for ethernet controllers on Broadcom BCM8958x SoCs.
++	  This selects Broadcom XGMAC specific PCI bus support for the
++	  stmmac driver. This driver provides the glue layer on top of the
++	  stmmac driver required for the Broadcom BCM8958x SoC devices.
++
+ config DWMAC_MOTORCOMM
+ 	tristate "Motorcomm PCI DWMAC support"
+ 	depends on PCI
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
+index e0a41307dd0a..c6c1b4704e90 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Makefile
++++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
+@@ -52,4 +52,5 @@ obj-$(CONFIG_STMMAC_PCI)	+= stmmac-pci.o
+ obj-$(CONFIG_DWMAC_INTEL)	+= dwmac-intel.o
+ obj-$(CONFIG_DWMAC_LOONGSON)	+= dwmac-loongson.o
+ obj-$(CONFIG_DWMAC_MOTORCOMM)	+= dwmac-motorcomm.o
++obj-$(CONFIG_DWMAC_BRCM)	+= dwmac-brcm.o
+ stmmac-pci-objs:= stmmac_pci.o
+-- 
+2.43.0
+
