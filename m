@@ -1,63 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610894;
-	b=I2ufvK1R+StxCM4fxQ2BYPfYUIytibJPINXfYRDZY4sjC76ho1ZiahJW/5APH6N9Vt9C
-	 6cDyk60fxf8T3YxodzpYpsAnVku23lDV7LmS96R/4X/PtRzJXlQucQQ+GYfmOXV8pZxYb
-	 tkp2PnJcunnZnETNfWXbki+c/eocpZlRaPOYHXmU0bL8tFG0Yg3b9XnzzfTLwc3JokbIm
-	 9z+ActzqlhstJuv/3JCW3hF4HIxnaABlkB/46vzlDw7cLwebMJLrPR/Dz42zEuTDcCbNw
-	 bTgb+fEVUB6MXaoq5CSM/i5vO5gKMl1+Jqjme88rXD2k+SgaxYpZycg8hCTVvcKaVjQ==
+	t=1797610931;
+	b=TGeZzH9zY52kga6gulEuZdu3m586CT1kmDU2PWEtghZR8udqORx1YruhdMExENlb9Gt/
+	 fhN8mJoG2+myvMW/0P1QFe38+7TBNyin7u1/kALYoDEp3245ds+Ayx0oUiZ4zeaokqEC0
+	 DOVnTufslN0wAxgZx7owFcoswaDiEL4WzbX7OCRdUm00sVIeru5VYxtoPwpZduUiGsP7I
+	 uz/V/vVGvmZ/qYr3VtNin6OjPH231tf1+17vbzt1o1p073gXZ5q/Uzbc4tZhDXMiV18mf
+	 RqGVWlT9oLsK116644Qo9DOPrEY9mkQRBZEfTcvV5WgerzVSx2IulOpQzZt6wEDmEAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610931;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
-	b=obmwuPZ0XYn9Pro2S+ZAPTE/A0Hj86TGhh3sKesxuqtWzqQrtrA7VK04/hjsndksNQJf
-	 Imb7Iig8cQJJ6OCI50mupsh1EKPG9Dgk6zDdfNnqBxeWp13khXnIH6+pvK6yCZlADD79t
-	 snWnO8zUgIi6ITDSqKOrC8HvFVFQbzr0bL1IBo8FSUy3QNGwOlDfmTHatFCZ7nAUuRUZf
-	 ZIUK1VlZDKcgo9IQAfyPTBvZ1KMwEMo/6p2WPL6y7EJNNkxMwrjEzCjnFmc6iV6C+tYmG
-	 krEgoumisSq63FFBfiud+we68y+fxwxWEUJ3QkdBhgW3nopAB1xeEY91gUgBZr6HTiQ==
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	b=q9na/Ik6QTAG82K4DGH94gwb3lVT6lcwc20st+ArgoF4GmKQBm3hicUaWMySNjAb3Qah
+	 fu38rSLWhwTXqBnkbCaZdsNtfeeWtCy1Rq0G6J5aJtIhV75GjHfG6s/p09+vdD43feZOq
+	 FtU5CrNabxsVB0kGvjk5T2mnaE5donrMbXHHolmETexl/mt1FGqg+iv0q9USIfou22QPE
+	 PUEp0zl6HPKch1Znf0Enq332E/fbgFKRhy7wMXVELUOsOaCihaFNppQAe5aNqQp1pBTrm
+	 kwqj20Ff8ZDGnWC/4a0hb0jRhE6gmHu6BmOh43ChOHhG1l3yvZFjCQjMiezvQptVILQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eT4SBRrE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1vlKTWE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BAE606A691;
-	Fri, 18 Dec 2026 16:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226EA606A68A;
+	Fri, 18 Dec 2026 16:22:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eT4SBRrE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5681F000DB;
-	Fri, 18 Dec 2026 16:21:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1vlKTWE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5FD1F000E4;
+	Fri, 18 Dec 2026 16:22:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610893;
-	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
+	s=k20260515; t=1797610931;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eT4SBRrEE4ZgaKaYa+ndtIZF/wAgBBXi1m99sErpLbZuQ73WGBtmlupa55zEezcU+
-	 p8svdnnAI4yZVMT85Q52CHntCLSiPCiheBPFIS8ctTKqrE8BryT/YI+a8wBu9cmvVJ
-	 LAWlPmzPycG+y65g4omw6g1tXa5ax8/5fU2Uq74kTChbutL3wlnPKQOL+6+0deaOcg
-	 tWA0ryNbuKWx5oGTCQ/zTPX8DnYUjtsktxuMIEtAjunAN4w4sAB/WTqVVih3eEfcKf
-	 aV6S9BuPVk0+gFK16hsY2+/iK38ajtmUOV6M/RzFWtTriiQwSkrE0nJRHUjkK4gBx6
-	 hqClTE+K2eDNg==
+	b=B1vlKTWE4ykyBn22PYE3CplWDKzgEI01Uz5MksvQTVu4nQjsTLqiImGtXxk0ptIgp
+	 YsfDthkr72pbvTfj8o8ReU3mCw1MktByauZCz+nefEMXpdlz7dSck1003PUWuEi+W0
+	 /urjE5DfBZuQP5jK/Doqkt7vaedum/KdMAhAf0Hp18m9ehA5su0TJ8NEfA7JjqzHUO
+	 Wbb0wtC1a7pXvbo0dzqb3zJIDlHNy+TMecWb5K4pZTCcVC4mq1kuOgcbvsDKxjYkjn
+	 NQ0F9QYZfQbxs3d/YIUftWJgaeRiU7+p29aIhsGNfPG37GPUpUGxbD1UR6+7hhwiQr
+	 W3Q34+DJ8xhUw==
 From: netdev-bot+sinfo@kernel.org
-To: =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
  Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, bpf@vger.kernel.org,
- Stanislav Fomichev <sdf@fomichev.me>, Dragos Tatulea <dtatulea@nvidia.com>,
- linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net] net/mlx5e: xsk: Don't call virt_to_page() on UMEM
-Date: Fri, 18 Dec 2026 16:21:32 +0000
-Message-ID: <179761089226.382735.13391550113298085916@kernel.org>
-In-Reply-To: <20261218094821.965419-1-bjorn@kernel.org>
-References: <20261218094821.965419-1-bjorn@kernel.org>
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Jose Abreu <Jose.Abreu@synopsys.com>,
+ Ong Boon Leong <boon.leong.ong@intel.com>, Simon Horman <horms@kernel.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Matthew Gerlach <matthew.gerlach@altera.com>,
+ Boon Khai Ng <boon.khai.ng@altera.com>, Russell King <linux@armlinux.org.uk>,
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
+ Peilin He <he.peilin@zte.com.cn>, Nicolai Buchwitz <nb@tipi-net.de>
+Subject: 
+ Re: [PATCH net-next v16 0/5] net: stmmac: introduce XDP rx multi-buff support
+Date: Fri, 18 Dec 2026 16:22:08 +0000
+Message-ID: <179761092846.382735.9681343076371487738@kernel.org>
+In-Reply-To: <20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com>
+References: <20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -75,10 +86,6 @@ Hi!
 
 This is an automated message. This series looks like a fix, but its
 commit messages seem to be missing some information:
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
 
  - What hardware the change was tested on. For driver fixes please
    mention the device (and if relevant firmware version) used for
