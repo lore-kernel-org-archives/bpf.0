@@ -1,52 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585273;
-	b=uQkCIkOwqE37VK3pKad9QozDSpvD4gyXE0uNvsTUbC5d2mPV8J5vnNK2joQJfpNFjWbB
-	 W+zdsztWyvCwr6nI38jd8Fsr7GC120PPrarh803gVw3PCEFoYLQtokfxzUD40l/9awtQP
-	 H0wad2vb3gfg/sX8NAW/RnZMT8GezrY1qto8VY8wd7FttskNq8V8Xrsz/5KYVQ8wKe+WP
-	 n7Wi9jCKABmfkfV52JXJFHpeaS7Ny9+aJVSopLs/ywrQMpOwr8Jsr4F92dS0D9W3hF6SD
-	 LHOlTFuFFe8gm8o4DmY76y6WiRlU8ZNKKD6+RRjVcbsfFcvy37dKgG/PPhEfsAY2uZQ==
+	t=1797585456;
+	b=V76WXzzn0uck+Fe5NV1SwFYvCrVKKEoxKKIXbYj5U7dqOmueOdYXcS2ae67cb+rVAQfT
+	 4z9XMUUd62aArzZwL3f+ILhkDiFWX7PwhnqrrxOxzmbBqBpzrNf1SP2c659MDyMC91Y7p
+	 448WgviENSWJXbXJpWali5AJ4/cf2tL6aWE50EZ09itE3YyDCHbjWE0Nc7oJiRkqkPxIt
+	 eDVM90Z5tsjH9Xw91+/P+KUjU/UtzElB1AK5USPMbiEP2KCpRaKSdgkDG5B3xboAVsknH
+	 TR/hORIf05pb4hwcwMgU3/lDiSWf93iVJnfgTVOz8uyu/ArqkusKx4kNPEgR0RSdZeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585273;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DaApFclEvloFL8Pt4GxnE0vhwx7WdcmVUya1EyN2EEU=;
-	b=TAqaTDhvsKRwaQ83J0yy06EjzNyl5A5PjVR5zH9mnn6wJCtB0LOjoIXY6XuMwePDYq08
-	 s9F84UDM2/bLLxi2QMCuCGEN59BZ81m9nR1+MJVn4wX4kCdl8QktNBbycubItXI49jDDf
-	 X7wPEKkANlqmfP2YSQ7R8U7C1wcWoD6U8K6fDn9X74dd8HygpfGD8njXDWeOIMzo18Aqc
-	 iGD7HxvGn6b4LXpWMinK2j3FcTEixMYlV/7JIJZMB8dwLPZhuyrxqiJkNcekjVYHa9YuP
-	 rbNZd8zGS3WhKd+aXP7HAwUBBNvTOH/8f6xEVqvWtokB2DthVHstxN6ycd9SeVPAyvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585456;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=PBg6QMtIPj4BmZZL7Hx6du1tR3I7VzmuOIHM+45/2/M=;
+	b=ASEeJUkQc9HB7UWrLXvfZV6ii0ai8yo8suEPzyzRj627I2m/w+/BIFCipLo1ch2AE7gB
+	 AsLvgJxw2RDJFsPOPTNrFZPMI9MgJ2ofMg1YY4IK61FukFG4TbNFueVWOiBX004SwFuLp
+	 +IUJ3+X1zKjcvOpP8KfBw8BaNyFX4B5HFb0oZRVgQ1zqFKcFjdlGC29j803yMIwg59iBW
+	 i19YPYAdBnRIlMj1ujTX7bSASW/m4kS/Mal2d3P2z3Teb0gSR6L4XRJvFUERVC9yQy60G
+	 qlpgiJzcfR4nHToUC1sSiM1rxx5wb0/elDE2+rQq2y86GY3MatVy5UIjNne8uJZsQ9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b="D/upkFSb";
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gq8Z5K6x;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA8A606A32D;
-	Fri, 18 Dec 2026 09:14:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA8A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE2F606A32D
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 09:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AE2F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=D/upkFSb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1797585223;
-	bh=DaApFclEvloFL8Pt4GxnE0vhwx7WdcmVUya1EyN2EEU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=D/upkFSbFVuuCXRzvTjrMu1PHguB+Wjo3ADsh0Xaq/sF6svDq8BYB2zNNYGCuem6y
-	 zL1cc09/zr/K7coQMmY8v+LD6/3ifX35AhvOaY90adDEuZoU6h0NOjex4udest91EF
-	 ldDkEWwY17bM+pp+CT7NPu1f+EYqqdJ1e+vKU6AY=
-Received: from [129.217.186.221] ([129.217.186.221])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BI9DfTv018580
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 10:13:42 +0100 (CET)
-Message-ID: <0ff99d6f-7be1-4f3b-ba5e-00540d501ee4@tu-dortmund.de>
-Date: Fri, 18 Dec 2026 10:13:41 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Gq8Z5K6x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797585454;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=PBg6QMtIPj4BmZZL7Hx6du1tR3I7VzmuOIHM+45/2/M=;
+	b=Gq8Z5K6xIV7+Z+K8p/JXdi5YCctsf3BaOAcbblcrwai4wKit03BGild8znlcIDZvN8oe6o
+	lb9lvEVJtCoZt60PKTDHe9aHyyBqtxduj7/KhDZllKVzLU6wTciU4Sa+jSzRnsfQ/p6+aY
+	RPrqdtn7eQi9lttrQW0bnbljyqTjs2Q=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-594-iIqo03LxPbSkNY__Dql_yg-1; Fri,
+ 18 Dec 2026 09:17:30 +0000
+X-MC-Unique: iIqo03LxPbSkNY__Dql_yg-1
+X-Mimecast-MFC-AGG-ID: iIqo03LxPbSkNY__Dql_yg_1797585447
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4A10B1954233;
+	Fri, 18 Dec 2026 09:17:25 +0000 (UTC)
+Received: from vmalik-thinkpadx1carbongen11.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 662801800488;
+	Fri, 18 Dec 2026 09:17:16 +0000 (UTC)
+From: Viktor Malik <vmalik@redhat.com>
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Tomas Glozar <tglozar@redhat.com>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Viktor Malik <vmalik@redhat.com>
+Subject: [PATCH bpf-next v3 0/3] bpf, x86: Skip IBPB flush on CPUs without unprivileged cBPF
+Date: Fri, 18 Dec 2026 10:17:07 +0100
+Message-ID: <cover.1797585110.git.vmalik@redhat.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -56,36 +101,103 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/3] veth: recover a stalled TXQ with
- dev_watchdog
-To: Jesper Dangaard Brouer <hawk@kernel.org>, netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
-        tianyi.gao@linux.dev, jhs@mojatatu.com, jiri@resnulli.us,
-        willemb@google.com, ast@kernel.org, daniel@iogearbox.net,
-        john.fastabend@gmail.com, sdf@fomichev.me, bpf@vger.kernel.org,
-        kernel-team@cloudflare.com, j.koeppeler@tu-berlin.de,
-        toshiaki.makita1@gmail.com, mkroemeke@cloudflare.com,
-        matt@readmodwrite.com, alex.austin@amd.com, andy.moreton@amd.com,
-        linux-net-drivers@amd.com
-References: <20261217225712.4006907-1-hawk@kernel.org>
-Content-Language: en-US
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
-In-Reply-To: <20261217225712.4006907-1-hawk@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On 12/17/26 23:57, Jesper Dangaard Brouer wrote:
-> Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
-> ptr_ring to reduce TX drops"), veth stops the TXQ when the peer
-> ptr_ring is full, and only the peer NAPI wakes it again. If a race
-> loses the NAPI wakeup, the TXQ stays stopped for good. veth has no
-> ndo_tx_timeout, so nothing recovers the queue, and nothing is logged.
+Hi,
 
-Nice find in patch 1/3. Hopefully the watchdog never fires, now that
-all those fixes are in :)
+we have recently started observing latency spikes on systems with
+isolated CPUs when classic BPF programs were loaded in the background
+(e.g. by NetworkManager or seccomp). The latencies are caused by the BPF
+JIT-spraying mitigation introduced by commit 96cce16e26dd ("bpf: Support
+for hardening against JIT spraying") and its follow-ups. The reason is
+that the IBPB flush is currently broadcast to every online CPU,
+including the isolated ones that never run BPF programs.
 
-For the series:
+While recent changes [1] have significantly decreased the frequency of
+the IBPB flushes, they haven't eliminated them completely, which still
+poses a serious problem for latency-sensitive workloads.
 
-Reviewed-by: Simon Schippers <simon.schippers@tu-dortmund.de>
+Since performance regressions have been reported [2] for non-isolated
+workloads, too, this patch series addresses the problem generally.
+
+The actual attack space is an unprivileged classic BPF program reusing
+branch predictors trained on another program previously occupying the
+same memory. To keep the mitigation sound while not issuing IBPB flushes
+on CPUs that do not run cBPF programs:
+
+1. Separate unprivileged cBPF programs into their own packs (patch #1).
+   This ensures that an unprivileged cBPF program can only reuse memory
+   from another unprivileged cBPF program.
+
+2. Only issue IBPB flushes on CPUs that ran an unprivileged cBPF program
+   since the last flush (patch #2).
+
+A freshly allocated pack may reuse virtual addresses previously used for
+module or eBPF code, therefore all CPUs are marked for flushing when a
+new cBPF pack is allocated. This is fine because a new pack already does
+flush_tlb_all(), which interrupts all CPUs anyways. To avoid doing such
+an expensive operation too often on nohz_full CPUs, patch #3 introduces
+an optimization that always keeps one cBPF pack around on systems with
+nohz_full CPUs.
+
+Below are some numbers from measurements we ran on a 144 CPU machine
+with 4 housekeeping CPUs (the rest are nohz_full= CPUs). We ran oslat
+monitoring 5 of the isolated CPUs and repeatedly triggered services
+running a cBPF program (seccomp or socket filter). This caused several
+IBPB flushes (typically one per each 20-40 service invocations):
+
+                without series      with series
+-------------   -----------------   --------------------------------
+CPUs flushed    always all 144      85% of rounds - 4/4 HK CPUs
+per round                           15% of rounds - 3/4 HK CPUs
+                                    1 (first) round - 1 isolated CPU
+-------------   -----------------   --------------------------------
+IBPBs per       1 per round         0
+observed CPU
+-------------   -----------------   --------------------------------
+Max lat on      5-7 us (from IBPB)  7 us (from 2 calls of
+observed CPU                        do_flush_tlb_all() per CPU)
+-------------   -----------------   --------------------------------
+
+The IBPB flushes practically disappeared from isolated CPUs (with one
+exception when an isolated CPU was flushed likely due to running a cBPF
+program in a setup phase before going tickless). In addition, not even
+all housekeeping CPUs were hit every time (even though the cBPF programs
+ran heavily, every 1-5 seconds). The latency now only comes from
+flushing TLB, never from IBPB flushes.
+
+Viktor
+
+[1] https://lore.kernel.org/bpf/cover.1796304466.git.xukuohai@huawei.com/
+[2] https://lore.kernel.org/all/202608191340.98574fe2-lkp@intel.com/
+
+v2:
+- https://lore.kernel.org/bpf/cover.1796999810.git.vmalik@redhat.com/
+- Used a different approach of flushing before each execution of an
+  unprivileged cBPF program on nohz_full CPUs. This had to be
+  implemented in __bpf_prog_run(), which introduced several instructions
+  overhead to eBPF programs, too.
+
+v1:
+- https://lore.kernel.org/bpf/cover.1796391323.git.vmalik@redhat.com/
+- Used a different approach of flushing only CPUs that previously ran
+  any BPF program. This was deemed as inefficient because it penalized
+  eBPF programs.
+
+Viktor Malik (3):
+  bpf: Put unprivileged cBPF in separate packs for JIT-spraying
+    mitigation
+  bpf, x86: Skip IBPB flush on CPUs without unprivileged cBPF
+  bpf: Keep one cBPF pack allocated for systems with nohz_full CPUs
+
+ arch/x86/kernel/cpu/bugs.c  |  8 +++++++-
+ arch/x86/net/bpf_jit_comp.c |  6 ++++++
+ include/linux/filter.h      |  1 +
+ kernel/bpf/core.c           | 40 ++++++++++++++++++++++++++++---------
+ net/netfilter/xt_bpf.c      |  2 +-
+ 5 files changed, 46 insertions(+), 11 deletions(-)
+
+-- 
+2.56.1
+
