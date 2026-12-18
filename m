@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.107
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598850;
-	b=Gbemd02MvOa9vu5Sx2/n8GhkgVhBw6iOpakxV2youC0FPgXidbsAgJ3CUcImtqfdvu+o
-	 iy5WUNtkSwID1jP7WZLEwnKC5sQQFPeyH8/VqOTzqXA2u1QjwiQyd6xuC/kyWu2iTdWVl
-	 Nvlgf+UcxCflFCRw14i9MPlMcQSaJMt/53lyRi0GQIktTORuXKIUO8yMSGz3FbLMXWtYz
-	 Re4gm13yuWregkk1y0HkkmvWxunrBnoF777JsYK/N27zQokgIpCVVkXnUXvkF14/HH9XK
-	 Dd1Ogw++PGOZTn1JOzU62y47bim6xezG181lpUqy1uJkZZIDuGt5M78eg/h6cYXdzhw==
+	t=1797599075;
+	b=l2YROr1Iy3E06cgs+qMGyGh0Ct/2tDNV3AaZMjtJuQa5ocCD8L96sopbo0YcmoFkceJ5
+	 fGWl8KyZi5p8UHlq7hcxcQXMPP6fE3KWgTG5QrsIrvcawVf0S4OJjjwulZ9atoYmQKLQ+
+	 /w39fUlxDMJreb667VuWb8wd+DrDSIOWPAAi0B0lFhvyZgnnHKFnZolnfUatGxTXCm5Rw
+	 lQ3q0LoCs17/hb2RRnuKsa6aQmIxH0UDkd+cUc90ldjbs9yJaXJhFwrw/hQoOn9Visj3U
+	 W5q5/0coDPI+9nKwaM0Y2hCr+WuhRb+Irl1aBOCrp2Sfkp3aOMaWfchPse0LmY7B/Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598850;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ehP/1OC1eQELa/rd4SVIR2YKymiFRwD3QACcph/1sb0=;
-	b=gct3J8XIxkII1ZHaydYCKFqSjF4l0knb6c2IFe3kKQwWkNmgn66IYvlyLdXFtqhncQvz
-	 a3id3lM2rDnIzmPIdoWcmk1XZ+2oAmCCB5NXQ5vSbpQCce/ek8B4S/bofWh+BJ/1xe71q
-	 KWmox1rtYX4C06fkr73ETU99o8h/LJUrVXFWKujBZcPAIdtdiGDiU0yM7RukT6+Dunech
-	 gqBCkepzWwctsx1FcSzzdPWoK66xc8m1U4WPI5iwaKV6Rkixx+UuOw+D0Fr9ffCCc6CII
-	 CdfMpFisFUgmClhkKo3Q3P8GeHES/FgZZqRErIL5GqzArbTaovRfuRFvcExDPuBoGfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599075;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=MKqHdfNkjIVJ2sQbVGKNv4UhvQQktWpF7/Hc/zuhGBo=;
+	b=VU4BWAXimy+IJGpqmGY2xYLFu2I+lP3VT0XrgHqOmDtoRtE+TOKy1eCTeeOMwSahy74/
+	 S3L3IOXCO2JMgVPBOiww3+IbgrmsaYMSN50D13xmdyZ6ikuEOiAh4u/VgyO4Eb3+Rk01b
+	 lDSGh5QqlHxma/r2AVjuVNm/cwHqBTiDoDCXNdnEURMAC6IP7AP/4hMtqX3g/HrCswIo9
+	 GowWVix3LsR48ibS/MijMEXhUYeGTdOVCKJJCZkTrdFGYz3xg7iXHudh8hfre1B4GOIlL
+	 aqll4gRLU4beNkNtqZXhQAgXh+0KfUgy4c8N8g5Su84VzNyCKv1knc7BCwsKaI4yDzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w0UmXG5s;
-	arc=none smtp.remote-ip=91.218.175.107
-Received: from mta0.migadu.com (out-107.mta0.migadu.com [91.218.175.107])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOh9wGk0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF9F606A695
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF9F606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E9A606A6A7;
+	Fri, 18 Dec 2026 13:04:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w0UmXG5s
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5iRp3hV0xGNM8HZEds/Nj7iIPpWHX7Woaisi8M1w85w=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797598847; v=1; x=1798203647;
- b=w0UmXG5sY+KjdiI/yhA70GadsMWYEwrfDSaD4AtQWYILQpuaDd8N7RJ11IkfnLVs7SocVuqF
- 1kFoVxupVEFyRBQlJEXHypZY6wHSDUjW9B8fx9s2fB0oe9dLKse/kBE0woSkVY+GKkIt5psQnXQ
- 0+DuyMMZDKzQlrRA4p9VVA2I=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f4fe879616ca3e22;
-	Fri, 18 Dec 2026 13:00:33 +0000
-X-Mizu-Trace-ID: f4fe879616ca3e22
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <21635ae8-4289-4d63-8c32-78e3811b852a@linux.dev>
-Date: Fri, 18 Dec 2026 21:00:18 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOh9wGk0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879AB1F000D9;
+	Fri, 18 Dec 2026 13:04:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797599075;
+	bh=MKqHdfNkjIVJ2sQbVGKNv4UhvQQktWpF7/Hc/zuhGBo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HOh9wGk0Hbcp6xd/088SdycyOCBnKaH8joYV9Jp0iBHaPnAkMgBbXoNdAOevM3Uut
+	 I7nOfHXsOe+RiHh6Z5k3Ig5XsbFkAbmdswXgpwhS2WnPrILHQmuLpuyzuiQq+Sj++O
+	 Q7YWZWnuYrH/aT3siukMbcQIsRgKaleO8JgNkJyG5Ll/lqI0uaWQqSwUCnWCDoZK8+
+	 9lsqVzluatV7J59lwgu+q0LZirac06wNUzJLDK+myNO8/pfBNrG+Xvh+4wknnAgGFX
+	 bYA6zOcUMPO2D6q0TLY+75YQQpIRm+H3YU5Fva1hYE3lESGpsj4pCsr8sx+N74WbRg
+	 gzosZGC88ZoFA==
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: Jesper Dangaard Brouer <hawk@kernel.org>,
+	netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	tianyi.gao@linux.dev,
+	jiri@resnulli.us,
+	willemb@google.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	bpf@vger.kernel.org,
+	kernel-team@cloudflare.com,
+	simon.schippers@tu-dortmund.de,
+	j.koeppeler@tu-berlin.de,
+	toshiaki.makita1@gmail.com,
+	mkroemeke@cloudflare.com,
+	matt@readmodwrite.com,
+	alex.austin@amd.com,
+	andy.moreton@amd.com,
+	linux-net-drivers@amd.com,
+	ecree.xilinx@gmail.com,
+	ihuguet@redhat.com,
+	habetsm.xilinx@gmail.com
+Subject: Re: [PATCH net-next 1/3] net: sched: limit dev_watchdog() scan to real_num_tx_queues
+Date: Fri, 18 Dec 2026 14:04:27 +0100
+Message-ID: <20261218130427.572896-1-hawk@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAM0EoMmdp2QQHJFMvY5oUND5g8cc3TCfa9Rw5-fHTa3QMR6cUg@mail.gmail.com>
+References: <CAM0EoMmdp2QQHJFMvY5oUND5g8cc3TCfa9Rw5-fHTa3QMR6cUg@mail.gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,86 +84,37 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
-To: Emil Tsalapatis <emil@etsalapatis.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- Jakub Sitnicki <jakub@cloudflare.com>, Sechang Lim <rhkrqnwk98@gmail.com>,
- Michal Luczaj <mhal@rbox.co>, Mattia Meleleo <mattia.meleleo@coralogix.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
- <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com>
- <dd5c1c7c-354b-42ce-9e71-25c76c044a75@linux.dev>
- <DNHM77LQM2YG.39LDH8WJ0AC1@gmail.com>
- <0a83445a-3f5f-4aaa-b9ea-10f561518071@linux.dev>
- <CABFh=a5np8-9gRD2TriW=VqFo1QgR2pwOoCUyr3ZY3KEi1vNKg@mail.gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <CABFh=a5np8-9gRD2TriW=VqFo1QgR2pwOoCUyr3ZY3KEi1vNKg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+On Fri, 18 Dec 2026 04:38:00 -0500, Jamal Hadi Salim wrote:
+> Probably already discussed - but why not just fix sfc driver?
+>
+> --- a/drivers/net/ethernet/sfc/siena/tx.c
+> +++ b/drivers/net/ethernet/sfc/siena/tx.c
+[...]
+> -            tx_queue->channel->channel +
+> +            tx_queue->channel->channel -
+> +            efx->tx_channel_offset +
 
+Not discussed yet. A local Sashiko review found it while reviewing this
+patch.
 
-On 12/18/26 2:50 PM, Emil Tsalapatis wrote:
-> On Fri, Dec 11, 2026 at 3:39 PM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
->>
->>
->>
->> On 12/11/26 12:22 PM, Alexei Starovoitov wrote:
->>> On Thu, Dec 10, 2026 at 08:11 PM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
->>>> sk_skb verdict and sk_msg have real users, so I'd rather not disable
->>>> them. How about disabling only strparser here, and fixing the bare FIN
->>>> case with Eli's patch? The rest of the table is not strparser related,
->>>> I can resend those fixes without the strparser parts.
->>>
->>> Can you disable most of the sockmap and keep sk_skb/sk_msg only?
->>
->>
->> The map itself, as a container of sockets, is stable. What is not is
->> the sk_skb/sk_msg progs on top of it. They run on several protocols,
->> and TCP is the one I know is in use.
->>
->> So my idea is to disable the parser plus the corner cases below, and
->> fix the rest:
->>
->> bug                                       this patch  how to solve
->> ----------------------------------------  ----------  --------------------------
->> 1: copied_seq passes rcv_nxt              gone        -
->> 1: recvmsg() moves copied_seq back        stays       fix (few lines)
->> 3: empty sk_msg blocks recvmsg()          stays       disable empty redirect
->> 4: UAF of psock->cork with two senders    stays       fix (tx mutex)
->> 5: old data after reconnect               stays       disable reconnect
->> 6: redirect locks child before accept()   stays       disable redirect to child
-> 
-> Can we try to make this case work without disabling the redirect? It looks
-> possible and is needed if we want to use the sockmap to bounce data
-> between local TCP sockets.
+It is an offset bug in the sfc driver, and it only shows with the
+non-default module parameter efx_separate_tx_channels=1. For netstack
+queue i, the driver then applies its backpressure (queue stop and BQL)
+to netdev queue tx_channel_offset + i, not to queue i. That queue is at
+or above real_num_tx_queues, and the netstack never sends on it. The
+queue the netstack sends on is never stopped, so packets build up in
+the NIC ring, not in the qdisc. A qdisc like fq_codel then has nothing
+to manage.
 
+Your Siena change looks correct to me. EF10 needs the same fix in
+efx_init_tx_queue_core_txq(). ef100_tx_init() already subtracts the
+offset. The offset was lost in 2020, in commit a81dcd85a7c1 ("sfc:
+assign TXQs without gaps"), and Siena inherited it.
 
-Yeh, same issue happend under bpf_iter_tcp_seq_show and tcp_abort.
-I'm think a thorough‌ way to cover those issues.
-> 
->> 6: map free locks child before accept()   stays       fix (unlink without lock)
->> 7: apply_bytes after a partial redirect   stays       later, not a memory bug
->> EPIPE on a bare FIN                       stays       skip empty skb in backlog
->>
->> Disabling the parser also makes 1, 5 and 6 easier. The copied_seq
->> accounting between read_sock and recvmsg() is gone, and so is
->> strp_done() on a child.
->>
->> The parser patch stays a single patch for bpf. The rest of the table
->> comes as one series after it.
->>
->> I'm fine with cutting more, but that needs more input on what is
->> still in use. UDP and af_unix are the next ones to look at.
+I will add fixes for EF10 and Siena to V2, based on your change, as the
+first two patches. Then this patch no longer needs the sfc paragraph,
+and I will drop it.
 
+--Jesper
