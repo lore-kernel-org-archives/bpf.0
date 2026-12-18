@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596055;
-	b=bS8UrvASthRvKnsOuVkWxZnJbJPzwbwliqbaT0ORyRxOdQqr6Xg+1aJoRthdpNJVzpbi
-	 nEV3bl83LoHl4+JCnfhy2S61pcJc1uIR69KseLHMZf3JV1ZY3ZBrYU+qqLJUhay0I3XKR
-	 Ck0A8Wgvg9TiMK3AGfhwt7BGAhAT8eWrqYL+yVwfAZcIy4GsIKBeX/5eG+xQMBrhavQHp
-	 y8YMmt9c2KZXlw28FPt57sOFXB40TbLxThqCqI3eJwMV5IHuvvV1wDbrADEwwXfDAbduE
-	 VrZXbTP12C7y8IPrelTo6dfc18/lTb/JD7/5ZcqmgbbN4cGNa6VHgjlp6Jhm3egfU3Q==
+	t=1797596138;
+	b=gGNw3mY3UbiPFZl3mrVkyrj3tdJwRwPjqpbc6sRoG8qrW/y6gUb+6lS7kri4m4HAAJCj
+	 YOdUJeaQTOLWZQlzGohaCAF3kEw8MQ49TB56MDTfdIoqJvk7W7MHo1fromsR0cTqOm2xp
+	 +F0pRDbMJMNJlw6DWuMNvQWWfFDU0+mlYXyWdlsotwRwJdrQbznJ5os3teIofaWMW0b+Z
+	 D/ecqGelvNcjpKgauBN5gprkqXKtHgMFQkYSzCacHt0olPu4OCfVCxSxYyKDEteTyAbLC
+	 pg2V2J9sSfQXtpi0f+mRAExgzacdzW1mrdYTZ+uD5ieDvleUbH/ZKJoLB0BuP+C1Qew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596138;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/f+Be6q74jn63qNwSOsjyeE/jCeX2yaJmoyfhHjNVto=;
-	b=I5tgqWkbPIPqUPG7tmatJ3+fWzEWTdu+nRpz5oEEwn2LXdk4UODNnpOfr1xLZMD187O8
-	 qOfMckAdNiF5v/ITMJm3rpb9F1YQrAyZXfNAgFqQC/zg7/TssxXddQjf5DIzhzF+pS923
-	 tt6xAMDNH30Wzjl2QYSbvt8vo/T3qN5moxB0qJnF044wSGlsB0GCjuRhtk7AQ0JEjEi4k
-	 yfMLQ/91dwOP/dW+ntV/sSk61zsXQUE0hl3QH7CTLHRH2I7vnHMFtBt3YoxFobBVe/UoL
-	 2GxlK5b9t0Qws9yh0Wq9g3M2RG2ppi5Oj+zyKIu0Q5sv3YbtK/QAQo7GbyqBz4RIjlA==
+	bh=fzf7MM2C2FyEAR5jHxdeC6PpRKhqrmMaMDY8TtVMnck=;
+	b=kK1Y0WLvXvjipywBosXL0REZRHOJ+8xjOwy1s2Yo+WD/vcw+RpYiNcg2NoN2DuMaTtik
+	 ggpoIctsfs9M952sp2vW3b1+9LmomNTJdlrYZWClchrJMFVkC73D2AFqYi8gDM5nEvBJv
+	 BYJHnz/v6S/EHeRbWK7EklUYbgsGj6IBCyeZccD8p28q0gxaYZYW0/Nnmchm1/eHko2g3
+	 0R7qJZfgE87Cvw0ezmK/dxLNWVHpiDGGk8P2kKC6O86LQ2FZakE79HR1aBhv6nJmSnpmr
+	 o34dRGrnTXC6x1YGPknd2vm5EZ8iiAAdDksw+9JJHYWrAkviKvwFzcUDavjDnTxt+qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtHlqOsn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIvn6PTV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F65606A32D;
-	Fri, 18 Dec 2026 12:14:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C10D606A333;
+	Fri, 18 Dec 2026 12:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtHlqOsn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A985C1F000D9;
-	Fri, 18 Dec 2026 12:14:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIvn6PTV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD00E1F000D9;
+	Fri, 18 Dec 2026 12:15:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596054;
-	bh=/f+Be6q74jn63qNwSOsjyeE/jCeX2yaJmoyfhHjNVto=;
+	s=k20260515; t=1797596138;
+	bh=fzf7MM2C2FyEAR5jHxdeC6PpRKhqrmMaMDY8TtVMnck=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QtHlqOsnXo57jQcf9BaNYm1cMmk5xLC+paK0MxlOJ6O6G9xDoh1BC7dujEI9gqhMY
-	 25vNfJEvuZYWzmJSg9fsvx+AEnBdrvyImfchP0LzPmogXoFRzQC471GeN7fycIFiaH
-	 lHIk/8rFvSwZM4Cq+E4duhbiBO+vQK41jBVrK2mFvYTRrIg7ZeXszNmQoZHagCO05j
-	 QdpKz6IeH25LlBGTwjExcWVK0HOB3S6CPelIr01dTT2CYFJ5aGnDwvSIxgs7vSaHGq
-	 /eW4vmr3ABx67HVGenkXmvQ674Q5QZjoVy69tlzm5uStlKsy4Mr8i7YMu4idhzhY6Q
-	 GasuD0Uxg1mNg==
-Message-ID: <sashiko-outbox-277560@kernel.org>
+	b=QIvn6PTV3PnrC/gichoAEOVSdmTfQaoVnK6gTBzEPFOHnrhQieBWdQaVChKqYXXy5
+	 v9pBjTqzxT7qoliCCn1OOa+d4RbebLN/+/uXdpdaGKeVfvrny0h3H836eXFzYexTyB
+	 Q9OfDpjQxdIu6CDq8bzwsEKRgdF88PhcM3nCGXxrT9/anxnJFAqqu9mXN7fvSOzgbZ
+	 36AkOO/osz2aakFIfi4X49Ru4MzR7HPYp7pjabkEu4hPBOEsiQ51osVwRj8mSZU46W
+	 qhsCu74NutQp7ThY8yHXw+7CKQPydbpsTcD47TDOE/QIVrLaZ+wBA3bapQxmLYNtPI
+	 UVDh1XSKSrWaA==
+Message-ID: <sashiko-outbox-277567@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v5 1/6] docs: security: Describe the Kernel
- Assurance Plane design
+Subject: Re: [RFC PATCH v5 5/6] kernel: add KAP checks for unshare and setns
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "HARIHARA SUDHAN. R" <harisudhan@armoriq.io>, bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org
 Cc: "Liam R. Howlett" <liam@infradead.org>, "Serge E. Hallyn" <serge@hallyn.com>, "Andrew
@@ -59,9 +58,9 @@ Cc: "Liam R. Howlett" <liam@infradead.org>, "Serge E. Hallyn" <serge@hallyn.com>
  Rostedt" <rostedt@goodmis.org>, "Suren Baghdasaryan" <surenb@google.com>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Vlastimil
  Babka" <vbabka@kernel.org>
-In-Reply-To: <20261218115947.11385-2-harisudhan@armoriq.io>
+In-Reply-To: <20261218115947.11385-6-harisudhan@armoriq.io>
 References: <20261218115947.11385-1-harisudhan@armoriq.io>
- <20261218115947.11385-2-harisudhan@armoriq.io>
+ <20261218115947.11385-6-harisudhan@armoriq.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -73,261 +72,164 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:14:13 +0000
+Date: Fri, 18 Dec 2026 12:15:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] docs: kap: wall-clock Unix epoch in kap.expires_at allows
-  clock rollback
-- [Medium] docs: kap: raw PID binding in kap.procs has PID-reuse TOCTOU
-  and read flaws
-- [Medium] docs: kap: global non-init pidns scope of kap.default breaks
-  unrelated tasks
-- [Low] docs: kap: experimental RFC ABI and placeholder KernelVersion in
-  ABI/testing
-- [Low] docs: kap: inconsistent revoked-mode clearing rules across kap
-  docs
-- [Low] docs: kap: missing wire formats and pattern matching rules in
-  kap docs
-- [Low] docs: kap: equal-epoch writes silently clear revoked mode and
-  ABI omits it
-- [Low] docs: kap: motivating example contradicts uncovered sockets,
-  UDP, and mmaps
-- [Low] docs: kap: misstates clone hooks and describes direct core calls
-  bypassing LSM
+- [Medium] kernel: unshare() and setns() call KAP directly instead of
+  LSM hooks
+- [Medium] kap: unshare(CLONE_NEWUSER) skips user:unshare and checks
+  user:create
+- [Medium] kap: data races on kap_task_state in unshare(), setns(), and
+  bind
+- [Medium] kap: non-atomic per-flag locking in
+  kap_check_namespace_flags()
 --
 
-commit 2e605423b7c13303d9512b79e88176753ae6c03f
+commit 60b451ec08bf8a36dfd6ad50e69d6e91a1069581
 Author: HARIHARA SUDHAN. R <harisudhan@armoriq.io>
 
-docs: security: Describe the Kernel Assurance Plane design
+kernel: add KAP checks for unshare and setns
 
-This commit adds design documentation for the Kernel Assurance Plane (KAP)
-under Documentation/security/kap.rst, links it from the security index, and
-documents the proposed securityfs control plane under
-Documentation/ABI/testing/securityfs-kap.
+This commit adds direct calls to kap_check_namespace_flags() in
+ksys_unshare() and SYSCALL_DEFINE2(setns) to enforce KAP authority checks
+on namespace transitions.
 
-> diff --git a/Documentation/ABI/testing/securityfs-kap b/Documentation/ABI=
-/testing/securityfs-kap
-> new file mode 100644
-> index 0000000000000..066de0b9dab59
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/securityfs-kap
-> @@ -0,0 +1,111 @@
-> +What:		/sys/kernel/security/kap/
-> +Date:		October 2026
-> +KernelVersion:	RFC
-> +Contact:	Ketan Bhardwaj <ketan@armoriq.io>
-> +Description:
-> +		Kernel Assurance Plane control directory in securityfs.
-> +		The ABI is experimental and intended for RFC review.
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index eb198c8dfdc71..4216a2de3eb69 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
 
-[Severity: Low]
-Should an experimental, unfrozen RFC interface be placed under
-Documentation/ABI/testing/?  Documentation/ABI/README reserves testing/ for
-interfaces considered stable after main development is complete, and
-Documentation/admin-guide/abi-testing.rst automatically publishes every file
-there.
+[ ... ]
 
-All entries also set KernelVersion to "RFC" instead of a kernel version or
-omitting the optional field.  In addition, documenting kap.igfd here as a
-single-line text status file conflicts with kap.rst reserving the name for
-future igroup file descriptors.
-
-> +
-> +What:		/sys/kernel/security/kap/kap.default
-> +Date:		October 2026
-> +KernelVersion:	RFC
-> +Contact:	Ketan Bhardwaj <ketan@armoriq.io>
-> +Description:
-> +		Read or write "open" or "closed". When closed, a task
-> +		outside the initial PID namespace that is bound to no igroup
-> +		cannot start a program.
+> @@ -3276,6 +3277,9 @@ int ksys_unshare(unsigned long unshare_flags)
+>  			 current->fs !=3D current->real_fs);
+> =20
+>  	err =3D check_unshare_flags(unshare_flags);
+> +	if (err)
+> +		goto bad_unshare_out;
+> +	err =3D kap_check_namespace_flags(unshare_flags, "unshare");
+>  	if (err)
+>  		goto bad_unshare_out;
+>  	/*
 
 [Severity: Medium]
-Won't scoping kap.default=3Dclosed to all tasks outside the initial PID
-namespace break unrelated namespaced workloads on the host?  Containers,
-systemd services with PrivatePIDs=3Dyes, and browser sandboxes that do not
-participate in KAP would all have exec refused once closed mode is enabled.
+Should ksys_unshare() and SYSCALL_DEFINE2(setns) go through generic
+security_*() LSM hooks instead of calling kap_check_namespace_flags()
+directly?
 
-It also misses the intended containment in two ways: an unbound worker in t=
-he
-initial PID namespace whose bind failed silently bypasses the check, and an
-unbound task in a child PID namespace that forks without calling exec is
-never blocked.  Scoping fail-closed enforcement to an explicit parent conte=
-xt
-or igroup hierarchy would avoid colliding with unrelated PID namespaces.
+Hardcoding a KAP-specific call in core syscall paths breaks LSM layering
+and prevents other security modules from stacking on unshare() and setns().
 
-[ ... ]
-
-> +What:		/sys/kernel/security/kap/igroups/<igroup>/kap.install
-> +Date:		October 2026
-> +KernelVersion:	RFC
-> +Contact:	Ketan Bhardwaj <ketan@armoriq.io>
-> +Description:
-> +		Write the lineage root, authority epoch, optional expiry and
-> +		transition, and the authority as one key=3Dvalue document in a
-> +		single write. The fields commit together or not at all.
-
-[Severity: Low]
-Should the kap.install description note that a write clears revoked mode?
-Documentation/security/kap.rst states that "Writing an epoch, or installing
-authority, also clears revoked mode", while securityfs-kap mentions this si=
-de
-effect only under kap.authority_epoch.
-
-In the implementation, kap_install_locked() clears igroup->revoked whereas
-writing kap.authority leaves it unchanged, so both securityfs-kap and the
-ambiguous "installing authority" phrasing in kap.rst should distinguish the
-two files.
-
-> +
-> +What:		/sys/kernel/security/kap/igroups/<igroup>/kap.procs
-> +Date:		October 2026
-> +KernelVersion:	RFC
-> +Contact:	Ketan Bhardwaj <ketan@armoriq.io>
-> +Description:
-> +		Write a pid to bind that process, with all of its threads,
-> +		to the igroup. Reads return the pids written.
+Bypassing LSM static-call dispatch also adds overhead whenever
+CONFIG_SECURITY_KAP=3Dy, even if KAP is disabled at boot or the task is
+unbound.  Because kap_check_namespace_flags() has no early readiness or
+active-task check before its loop, every call iterates kap_namespaces[]
+and formats target strings before kap_skip_current() returns 0.
 
 [Severity: Medium]
-Can binding by raw numeric PID here race with process exit and PID reuse,
-binding an unrelated process to the igroup?  A pidfd-based or spawn-time
-attachment interface avoids that TOCTOU window.
+Can unshare(CLONE_NEWUSER) silently bypass or break user:unshare policy
+rules?
 
-The description also leaves unspecified which PID namespace the written (and
-reported) PIDs are resolved in and what happens when re-binding a process
-already in another igroup.  Finally, returning the PIDs written conflicts
-with fork inheritance and task exit, since forked children are omitted while
-exited (and potentially recycled) PIDs remain listed.
+kap_check_namespace_flags() skips CLONE_NEWUSER whenever operation is not
+"setns", deferring the check to unshare_userns() -> kap_userns_create(),
+which checks "user:create" instead of "user:unshare":
+
+security/kap/kap_lsm.c:kap_check_namespace_flags() {
+    ...
+		if (kap_namespaces[i].flag =3D=3D CLONE_NEWUSER &&
+		    strcmp(operation, "setns"))
+			continue;
+    ...
+}
+
+Because Documentation/security/kap.rst documents namespace targets as
+TYPE:OPERATION for unshare, an explicit allow rule for user:unshare fails
+with -EACCES, while a broad allow paired with a deny for user:unshare
+allows unshare(CLONE_NEWUSER).
+
+On combined calls such as unshare(CLONE_NEWUSER | CLONE_NEWNS), this also
+logs a namespace_allowed event for mount:unshare and allocates new_fs
+before unshare_userns() later denies user:create.
+
+> diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+> index 3fb1595a4a593..d41d7f5e94589 100644
+> --- a/kernel/nsproxy.c
+> +++ b/kernel/nsproxy.c
 
 [ ... ]
 
-> +What:		/sys/kernel/security/kap/igroups/<igroup>/kap.authority_epoch
-> +Date:		October 2026
-> +KernelVersion:	RFC
-> +Contact:	Ketan Bhardwaj <ketan@armoriq.io>
-> +Description:
-> +		Read or write the current authority epoch. A lower value is
-> +		refused, and a write clears revoked mode. Bound tasks whose
-> +		recorded epoch is stale fail KAP checks closed.
-
-[Severity: Low]
-Does allowing an equal-epoch write to clear revoked mode create a fail-open
-hazard?  Because only a strictly lower epoch is refused and in-place
-narrowing writes the current epoch, writing the same epoch to
-kap.authority_epoch or kap.install silently un-revokes an igroup revoked via
-kap.mode while already-bound tasks still match that epoch and immediately
-regain access.
-
-The kap.mode entry also omits that writes to kap.authority_epoch or
-kap.install implicitly clear revoked mode.
-
+> @@ -589,6 +590,10 @@ SYSCALL_DEFINE2(setns, int, fd, int, flags)
+>  	if (err)
+>  		goto out;
+> =20
+> +	err =3D kap_check_namespace_flags(flags, "setns");
+> +	if (err)
+> +		goto out;
 > +
-> +What:		/sys/kernel/security/kap/igroups/<igroup>/kap.authority
-> +Date:		October 2026
-> +KernelVersion:	RFC
-> +Contact:	Ketan Bhardwaj <ketan@armoriq.io>
-> +Description:
-> +		Read or write the authority document for the igroup, in a
-> +		strict subset of JSON, with a "predicates" array, each predicate havin=
-g a
-> +		"kind" and "allow" and "deny" arrays of patterns. The
-> +		Kernel Assurance Plane design document lists the kinds and
-> +		how patterns match.
-
-[Severity: Low]
-Does Documentation/security/kap.rst actually specify the pattern-matching
-rules referenced here?  The exec example in kap.rst uses a trailing "*"
-wildcard whose semantics are never defined, and kap.rst groups exec with fi=
-le
-as directory-prefix matched even though kap_exec_match() matches exact paths
-or trailing-"*" globs rather than directory prefixes.
-
-Several other wire formats are also left unspecified: the accepted key names
-and newline-delimited layout for kap.install, the required record format for
-kap.transition (such as sequence:<u64>), and the remaining id fields under
-the cred predicate kind.
-
-> +
-> +What:		/sys/kernel/security/kap/igroups/<igroup>/kap.expires_at
-> +Date:		October 2026
-> +KernelVersion:	RFC
-> +Contact:	Ketan Bhardwaj <ketan@armoriq.io>
-> +Description:
-> +		Read or write the authority expiry in seconds since the Unix
-> +		epoch, or 0 for none. An expiry already in the past is
-> +		refused. Once it passes, every check for the igroup fails
-> +		closed.
+>  	err =3D prepare_nsset(flags, &nsset);
+>  	if (err)
+>  		goto out;
 
 [Severity: Medium]
-Can a wall-clock step backward silently re-enable an expired fail-closed
-igroup?  Evaluating kap.expires_at against Unix epoch seconds
-(CLOCK_REALTIME) means an NTP adjustment, RTC correction, or VM snapshot
-restore that moves the clock back can un-expire an igroup, while a forward
-step can prematurely revoke active workloads.
+Are there data races on kap_task_state when a task is bound concurrently
+with setns() or unshare()?
 
-Anchoring expiry to a monotonic clock such as CLOCK_BOOTTIME (or accepting a
-relative TTL converted in-kernel) would prevent wall-clock changes from
-reversing or corrupting expiration.
+On setns(pidfd, flags), validate_nsset() -> ptrace_may_access() ->
+kap_ptrace_target() reads active, epoch, and igroup_name of both tasks
+without holding kap_lock, while kap_bind_pid_locked() sets active before
+updating epoch and igroup_name:
 
-> diff --git a/Documentation/security/kap.rst b/Documentation/security/kap.=
-rst
-> new file mode 100644
-> index 0000000000000..3dbc92b8078a6
-> --- /dev/null
-> +++ b/Documentation/security/kap.rst
-> @@ -0,0 +1,341 @@
+CPU0 (setns pidfd)                    CPU1 (kap.procs write)
+validate_nsset()                      kapfs_write()
+  ptrace_may_access()                   spin_lock(&kap_lock)
+    kap_ptrace_target()                 kap_bind_pid_locked()
+                                          state->active =3D true;
+      if (child_state->active)
+        strcmp(..., igroup_name)  <-- torn read before epoch/name update
+                                          state->epoch =3D igroup->epoch;
+                                          strscpy(state->igroup_name, ...);
 
-[ ... ]
+This can expose a stale epoch or partially copied igroup_name and produce
+wrong same-igroup or igroup=3DNAME authorization decisions.  Acquiring
+kap_lock in kap_ptrace_target(), as kap_task_alloc() already does, would
+prevent the torn read.
 
-> +From its next check, the already running O1 worker is held to the narrow=
-er
-> +authority. It cannot reach the cache or the network even though it could=
- a
-> +moment ago, it was not asked to drop anything, it was not restarted, and=
- O2 is
-> +unaffected. To revoke O1 instead, the controller raises O1's epoch; the =
-bound
-> +worker's epoch no longer matches the igroup's and its next check fails c=
-losed.
+Separately, kap_check_namespace_flags() in both setns() and ksys_unshare()
+calls kap_current_task_active(), which reads state->active without
+kap_lock or READ_ONCE(), racing with the plain store in
+kap_bind_pid_locked().
 
-[Severity: Low]
-Does this motivating example overstate what in-place narrowing blocks?  The
-Model section notes that net predicates mediate only connect() and do not
-cover already-connected sockets, and descriptor predicates do not cover
-already-established memory mappings, so the running O1 worker can still use=
- a
-pre-existing TCP socket to the package registry or an existing mmap() of a
-file in /package-cache after narrowing.
+[Severity: Medium]
+Can a multi-flag setns() or unshare() be authorized across two different
+authority snapshots?
 
-The net predicate limits also omit unconnected datagram sockets (UDP or raw=
-),
-which can send outbound packets via sendto() or sendmsg() without calling
-connect().
+kap_check_namespace_flags() acquires and releases kap_lock per flag inside
+kap_check_current_target_emit().  Since kapfs_write() (KAP_FILE_AUTHORITY)
+and same-epoch kap_install_locked() swap igroup->compiled without changing
+igroup->epoch, an update can split one syscall across two policies:
 
-[ ... ]
+CPU0 (setns pidfd, NEWUSER|NEWNET)    CPU1 (kap.authority write)
+kap_check_namespace_flags()
+  spin_lock(&kap_lock)
+  check net:setns (Policy 1 allows)
+  spin_unlock(&kap_lock)
+                                      spin_lock(&kap_lock)
+                                      igroup->compiled =3D policy2;
+                                      spin_unlock(&kap_lock)
+  spin_lock(&kap_lock)
+  check user:setns (Policy 2 allows)  <-- split-policy pass
+  spin_unlock(&kap_lock)
+commit_nsset()
 
-> +5. For namespace transitions through unshare, clone and setns, this seri=
-es calls
-> +   KAP directly. If the target tree has, or would accept, LSM hooks for =
-those
-> +   transitions, we would use them instead of calling KAP directly. Which
-> +   existing or proposed hooks should we build on?
+If Policy 1 allows net:setns while denying user:setns and Policy 2 does
+the opposite, setns(pidfd, CLONE_NEWUSER | CLONE_NEWNET) succeeds even
+though neither policy permits both.  Per-flag locking also logs
+namespace_allowed events for earlier flags when a later flag fails.
 
-[Severity: Low]
-Is this accurate for clone?  In the series implementation, clone namespace
-transitions already use the existing task_alloc LSM hook (kap_task_alloc())
-and CLONE_NEWUSER uses userns_create (kap_userns_create()); only
-ksys_unshare() and setns() call KAP directly.
-
-Calling KAP directly from core namespace syscalls bypasses LSM stacking and
-modularity; those transitions should use generic security_*() hooks instead.
-More broadly, carrying a self-contained 12-kind predicate engine and
-in-kernel JSON-subset parser duplicates Landlock and existing LSM hooks whi=
-le
-expanding kernel attack surface.
+Holding kap_lock across all flags evaluated for a single syscall would
+make the check atomic and avoid repeated lock acquisitions.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218115947.1138=
-5-1-harisudhan@armoriq.io?part=3D1
+5-1-harisudhan@armoriq.io?part=3D5
