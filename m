@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797633889;
-	b=MyD9K8DxGQY0juxNJMCZNsyXUKWWAroDMl9GCrNV/ERXmZvdSQjqmoTt2Cc/31jf9yZ3
-	 Xn1mOKav7jslcIO04RSZMSwQx9Hc9MDror/mL/hXJ6mROgAI6V//vWpg7GiwsHyUnyPXu
-	 x6z9zMWo6llHqpt6y48PXhx15E1eBxKbLjx8Rhf2dFfnKV0xxkCQ8G05u3UWFpqp9v48S
-	 BgUm9Q7VmRDbjFEtrI6mmUk9q9A8wGKgwrbj0B26Tcz7/yLDNOTdXXOyaWwB6hwmNJIp/
-	 FIVzc6mpL6QjvuWPabYxLpzSXxDTWYwVe6fRGv1Abaihds5dNtVjzePjCVcdsK0lQnA==
+	b=Bnhv8WGGBvvjNmQ2btV7jaCqkYbwvxuAJWkNeq/9UlzLo9/8KtGJP3zeGF3AqhacZavV
+	 fabPQvM3SHiIzngQwjsY5lDmcY8tk/dZalb9Yfusgj8WaRWzAdfWoZL1j4GQsbIV6RNQo
+	 0sB/ueKmVAOzYCMA8n0il0fje9u7W6zweh4dEZMaum+fb83COPte7vEVqY4GZktmhyhX4
+	 MncHPG1gYwneBNAPUvcrrpHbVXaOL527pvKLvUrXa2t3aBxTpfMilOOPHiV/iPPIA8zDW
+	 kL1JAJSF9o0ZO/0BunQ/AOMuXzU5QPxfijiweN48s9n7HuLBY7veMt3L6Ki9SCiz2yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797633889;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qBi2tHcn+EjJDR51kHrXFZLAi7Q1rlpiosoaarr0/yE=;
-	b=XJcKOSGUg2QhUpKYSRRMUnzNfKhtAldVZzc3MdKoERvaQugz4nZ5rgu0dcUaePi/DpKa
-	 OJn5CoTzpyUTnxV7MsO3qrp6Y7Q8qW4BCBczZcY9XgwLy3YR+HH+YhtRPEBWA4YTYHsiy
-	 SxCImryxU+nF7XqXrKgM1y/6q/xOuq2HFE7dNYfooSaX7kdaTJWYOxzMyT4jvpzSYcIwB
-	 +NUKi9eFcIL3s8jb7+xZ6NcYKVy1c3I9w/EFFlD9yW/WJWuiP68TpMm9c275EDK/9yiEC
-	 g0thNxZPqZCA6vAECXueB8UPCQbaOUanntUE6YFVN0vybMKo/hu2kul8jUHOy7Xbsfg==
+	bh=GY0w0L7PUkC25lw05wzK0Bd4CIpVCY40wO8NnAKXwps=;
+	b=Bcyvk3x6XF2Wy86Sz2wjKcLGsnYo/70OosEamug5M+TY/8HV3YoaanpsdDCRNBYZcUIR
+	 n2FD+eQJU5Dy/pJy26OGDDnu1E3oY9/ilPUS4vEtb+33w8dRjIaonWORn9xImiYw00pH7
+	 9oKir/WUdTPOw2sMRnMf+LgAB0ptuCwuwUqh8MLLLZcHWPQmia2ZLdgWOYm9Y2wEe2bH7
+	 1PtXmGQOMnXPZTzeiz6uDrh1WUAGSMOxJcKxtDqqjx+oVBSlyAcXYCoVTN1RIaIvIzIo1
+	 3TePQwaEcko0z6akBUtB/piGPNSbgqrHSiRP7JjnXHNynyA9iX/WXox/TTfsW2RnvPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9nv0bby;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ApqhdEH/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34056606A32E
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 22:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 862A8606A333
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 22:44:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9nv0bby
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE221F000D9;
-	Fri, 18 Dec 2026 22:44:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApqhdEH/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E5A71F000DD;
+	Fri, 18 Dec 2026 22:44:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797633888;
-	bh=qBi2tHcn+EjJDR51kHrXFZLAi7Q1rlpiosoaarr0/yE=;
+	s=k20260515; t=1797633889;
+	bh=GY0w0L7PUkC25lw05wzK0Bd4CIpVCY40wO8NnAKXwps=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F9nv0bby9DxbFImWIXkaMMmZ8d0wdqajn/Hv4cWeTky9GdbXu0pQ7qJO7IcbNPYkh
-	 okYqosDNJ1HbSampolsRGn/FrIgtPtHQ9KpDpDnPhQho3JAmwCS3YrAQO1ghPuBYwA
-	 LEVNDK1G7njuXpJDudAPdokj2PTgF5eOZR3mmuPKVKUFGWqMtxCL9jJOStGq0p0bwX
-	 302gft+nRRJ6lzoOF2zPWhHotfST89xG+LHKtk0euB+2vzir75QEjqP/g2SZhR16qN
-	 M2deadP0EyCbvStF1WZbwWbw6X6QsX7OPdGv88RWtIJPlY5xwt0bARDhEqErOghnQY
-	 R3AcExdiBvkeg==
-Message-ID: <sashiko-outbox-278742@kernel.org>
+	b=ApqhdEH/5EcGU3N5mh03DozIZE/SYOvKjjp6BxnBTVJMFOOiJl0eXG8qc91s6kML/
+	 4I2M8OxKdcEXBGqexM00AQLsycIYozboxzTBffN6JX6NbzWsxHPHk1bn5eAkTUNpjL
+	 8IYt2/n4lGMrLnY0anqdGDZ/VCOuxWjd6rLr9qatXu68wtNUK+EYBGWmQLp/wy1o3A
+	 2HHOIVGvY+dE1SEdoDFkF/3KljLMCE/4x6aOOMGo3HHK8miqEH/5RjEc4OhZsZ8lMP
+	 aOAmrSuTInBfmGZDopLHRbvH+azax0JhwbR/YYIjf+BWfJy3Ll3wLlcIg717+G/zX0
+	 5no6ofO4/bmmw==
+Message-ID: <sashiko-outbox-278743@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 1/2] veth: use the peer's NAPI for every skb
+Subject: Re: [PATCH net-next 2/2] selftests: net: veth: test that TCP skbs
+ go through the peer's NAPI
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tianyi Gao" <tianyi@cloudflare.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261217224415.51884-2-tianyi@cloudflare.com>
+In-Reply-To: <20261217224415.51884-3-tianyi@cloudflare.com>
 References: <20261217224415.51884-1-tianyi@cloudflare.com>
- <20261217224415.51884-2-tianyi@cloudflare.com>
+ <20261217224415.51884-3-tianyi@cloudflare.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -62,118 +63,65 @@ Precedence: list
 MIME-Version: 1.0
 Date: Fri, 18 Dec 2026 22:44:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] veth: per-packet skb_unclone() overhead on cloned TCP TSO skbs
-  in NAPI
-- [High] veth: multi-CPU lock contention and 256-slot drops on default
-  1-queue veth
-- [Medium] veth: GSO skbs reach non-frags XDP programs during
-  veth_xdp_set()
-- [Medium] veth: peer NAPI path orphans TCP skbs via
-  skb_prepare_for_gro()
+- [Low] selftests/net: unchecked sysfs write enabling threaded NAPI in
+  veth.sh
+- [Low] selftests/net: fixed sleep startup race in chk_tcp_napi() in
+  veth.sh
 --
 
-commit 8e39e771553a7a9432e1d3384872c0cf0629b737
+commit 8e186a925ad373b0b13d5b19f6c41666a7c9dae1
 Author: Tianyi Gao <tianyi@cloudflare.com>
 
-veth: use the peer's NAPI for every skb
+selftests: net: veth: test that TCP skbs go through the peer's NAPI
 
-This commit removes veth_skb_is_eligible_for_gro() from veth_xmit() so that
-every skb is queued to the peer's NAPI whenever rq->napi is set.
+This commit adds a veth selftest verifying that TCP skbs sent with TSO
+enabled pass through the peer's NAPI rather than the backlog, both with
+and without threaded NAPI enabled.
 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> index 601019ea1e824..549047275e161 100644
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
+> diff --git a/tools/testing/selftests/net/veth.sh b/tools/testing/selftest=
+s/net/veth.sh
+> index a7aa1a677916a..2f981463d7a7d 100755
+> --- a/tools/testing/selftests/net/veth.sh
+> +++ b/tools/testing/selftests/net/veth.sh
+> @@ -300,6 +300,50 @@ chk_gro() {
+[ ... ]
+> +chk_tcp_napi() (
+> +	napi=3D`__napi_skbs`
+> +	tx=3D`__tx_skbs`
+> +
+> +	printf "%-60s" "$1"
+> +	ip netns exec $NS_DST ./udpgso_bench_rx -4 -t &
+> +	spid=3D$!
+> +	sleep 0.1
+> +
+> +	ip netns exec $NS_SRC ./udpgso_bench_tx -4 -t -s 13000 -M 100 \
+> +		-D $BM_NET_V4$DST >/dev/null
+
+[Severity: Low]
+Can this fixed 0.1s sleep race with udpgso_bench_rx startup?  In
+udpgso_bench_tx.c, main() calls connect() once without retry and exits
+on ECONNREFUSED, so if the listener takes over 100 ms to reach LISTEN
+state on a loaded host or debug kernel, the test fails spuriously.
+
+Using wait_local_port_listen from tools/testing/selftests/net/lib.sh
+would avoid the fixed delay.
 
 [ ... ]
 
-> @@ -388,10 +369,8 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, st=
-ruct net_device *dev)
-> =20
->  		/* The napi pointer is available when an XDP program is
->  		 * attached or when GRO is enabled
-> -		 * Don't bother with napi/GRO if the skb can't be aggregated
->  		 */
-> -		use_napi =3D rcu_access_pointer(rq->napi) &&
-> -			   veth_skb_is_eligible_for_gro(dev, rcv, skb);
-> +		use_napi =3D rcu_access_pointer(rq->napi);
->  	}
-> =20
->  	skb_tx_timestamp(skb);
+> @@ -507,6 +551,16 @@ else
+[ ... ]
+> +chk_tcp_napi "tcp with tso on - skbs through napi" || ret=3D1
+> +ip netns exec $NS_DST sh -c "echo 1 > /sys/class/net/veth$DST/threaded"
+> +chk_tcp_napi "        - skbs through threaded napi" || ret=3D1
 
-[Severity: High]
-Does routing locally generated TCP TSO skbs through the peer NAPI introduce
-a per-packet skb_unclone() regression in veth_xdp_rcv()?
-
-__tcp_transmit_skb() clones every TCP data skb while keeping the original on
-the retransmit queue, so skb_unclone(skb, GFP_ATOMIC) in veth_xdp_rcv()
-always calls pskb_expand_head() before napi_gro_receive().  That pays a slab
-allocation, linear copy, and fragment refcount updates on every packet.
-
-Because __tcp_transmit_skb() sets TCPHDR_PSH on TSO packets,
-tcp_gro_receive() flushes them immediately without aggregating, so local TCP
-over a GRO-enabled veth pays this per-packet cost for zero GRO benefit.
-
-[Severity: High]
-Does this regress multi-CPU scaling and cause burst tail-drops on default
-single-queue veth pairs when peer GRO is enabled?
-
-veth_init_queues() defaults to one RX queue and veth_setup() sets
-IFF_NO_QUEUE.  Previously, TCP and forwarded skbs went locklessly to per-CPU
-backlogs via __netif_rx(), whereas now all transmitting CPUs contend on
-rq[0].xdp_ring.producer_lock in veth_xdp_rx() and serialize on one NAPI.
-
-Because the ring holds only 256 packets and qdisc_txq_has_no_queue(txq) is
-true by default, veth_xmit() immediately drops skbs on NETDEV_TX_BUSY
-instead of applying qdisc backpressure.
-
-[Severity: Medium]
-Can live attachment of a single-buffer XDP program in veth_xdp_set() now
-receive multi-frag GSO skbs?
-
-veth_xdp_set() publishes rq->xdp_prog via veth_enable_xdp() before clearing
-NETIF_F_GSO_SOFTWARE on the peer and without draining rq->xdp_ring.  With
-veth_skb_is_eligible_for_gro() removed, 64KB GSO skbs are already queued on
-rq->xdp_ring whenever peer GRO is enabled:
-
-CPU0                            CPU1
-veth_xmit()
-  veth_xdp_rx() (64KB GSO skb)
-                                veth_xdp_set()
-                                  veth_enable_xdp()
-                                    rcu_assign_pointer(rq->xdp_prog, ...)
-veth_poll()
-  veth_xdp_rcv_skb()
-    veth_convert_skb_to_xdp_buff()
-      skb_pp_cow_data()
-      xdp_buff_set_frags_flag()
-    bpf_prog_run_xdp()          <-- multi-frag xdp_buff to non-frags prog
-                                  peer->hw_features &=3D ~NETIF_F_GSO_SOFTW=
-ARE
-                                  netdev_update_features(peer)
-
-veth_convert_skb_to_xdp_buff() splits oversized skbs into frags without
-checking xdp_prog->aux->xdp_has_frags, violating the single-buffer XDP
-contract and exposing non-frags programs to uninspected tail fragments.
-Disabling peer GSO and draining rq->xdp_ring before publishing rq->xdp_prog
-would close this window.
-
-[Severity: Medium]
-Does routing TCP skbs through veth_xdp_rcv_skb() prematurely orphan them and
-break TSQ, XPS, and sch_fq pacing on L2-forwarded container traffic?
-
-veth_xdp_rcv_skb() unconditionally calls skb_prepare_for_gro(), which runs
-skb_orphan() whenever skb->destructor !=3D sock_wfree.  Because locally
-generated TCP skbs use tcp_wfree (or __sock_wfree for pure ACKs), this
-clears skb->sk before the packet reaches a host bridge, OVS, or TC redirect.
-
-Those forwarding paths previously preserved skb->sk into host NIC egress, so
-orphaning in veth_xdp_rcv_skb() releases sk_wmem_alloc early (breaking TSQ
-backpressure), disables XPS queue caching in netdev_pick_tx(), and drops
-per-socket pacing in sch_fq.
+[Severity: Low]
+Should this check the exit status of the write to
+/sys/class/net/veth$DST/threaded?  veth.sh does not run with set -e, so
+if modify_napi_threaded() fails (for example with -EOPNOTSUPP), the
+threaded NAPI subtest silently passes while running softirq NAPI.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217224415.5188=
-4-1-tianyi@cloudflare.com?part=3D1
+4-1-tianyi@cloudflare.com?part=3D2
