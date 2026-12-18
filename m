@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593633;
-	b=xZwEsHWRob3ux84wzOO59cMT8K5eL8lxw34yvqWYPLhuzxB7fnpfmiH/PrVF0BTr2Q8R
-	 P9Rd3RYp0pjU5PnPz4TlST+DoOm6CyGJeVUX726GmDFhHhkrAT45cYFU8EFoAsP0yq9Hh
-	 FUTRVikiYQWB4wSi6gemH5u16Z/yzU3GV3rQo2XNp1EHorvUgCVmdLNFijdgcz9CSsfsQ
-	 8utXzetYAcicHk0lvuBnwwncpclUD9s7sI7BfxxeVM6ogklZm1NYgllgtfvCYk9ddBaBZ
-	 N5OZVPN2Vc51wUgOAITKGH4/P0lRarLQvNREm+xOpOQcs4n9dLgyqC4cPq9RIx1kA/A==
+	t=1797593728;
+	b=e+XzLsmRh2vn+jTzjdNfDGWXup4zrevONjQy0edsqt/DItZ09iI1ltGlEmAZ2dSNtTQT
+	 4fWIljDvbmB4whapxqXO2rq09xwpUZkCfG8z4HsfiBT94AH4x1eAp8lrFnOYG6U3LZHj7
+	 qJAxHZkZhm/kIGhO8Jt83KnMWyWqUEC76ZWhdund1O1AaLmz0iafWny+ekQscnBeGPHdG
+	 vEGlz7ccaR/z3w/USgc389a5AunjrKRmYt6qG+a3vFgpTbJTU93aVrE/OTlTzhSMUMLkj
+	 cs7FU2+zMuh401xcgfOD+W//oKuniaPtQu5bu5zB1JWOO85e7EJkI4yArGc3DmXPRHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593633;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=m/sEgPyC4eI0E9cUJA0XDNuWKWx3N5owqUdUdLITVCA=;
-	b=pG8QplMWOM0laprPXeTEhmgPStk8Nu0NXbbBjc5WEfrR6Hm4C56V4FTFmu/qjLeH5NuI
-	 nxebYpo5kRWzcxv+GUOeyLx8xQVo7zI4oVbDkZpogOZS6NjMwZR+nXiJlP5qSU6updsl8
-	 7RH0zwQ2UjOM4eQpDFqSgoCPOtO2lCTzFHR+jlLNfNOQxvFdKAK/tQCtXGFb6v57ZTPn3
-	 YDoEedl/HxPxvNKIoI0/mDUWI838rvseunyfMUcjtbv+JZWeYuoM9HGGKkGfPYUmN+DgO
-	 uuemvMRtOP0tuuoYBiKTQZ/O6dhZE3CTVq1SjYhoG64MZ5XIhyDGZaICZFWyTciivbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593728;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=imbknEw46clcTz3BmWV4LGPK9jND+U4etF3KSsqXVcw=;
+	b=Ti9VRPv8NeQzR/GbG335BqeB2l05gISrp9Dp1kGlY1oL1FPVjV6qQ4783IB1lGjCJVj7
+	 9Y/P8b784Se8lixTdOiu9iiUZrDfRlXoqFrO1WRdk1SsirqVXtyHgcUGBuU9+7wGy6kbR
+	 K9M5BsTA/B2pffQFpk0CqSW7hKjAX34UrVGSX+TsoiXaHmhtxfrhBf+WFgef7JtBu9xVs
+	 A7ZfpeyJIfi2pOKzyKsGJI50mVrKxk6qBrGx45cTsaoIwtUS/H1jOyCa2z4lwxhd5vZnx
+	 +7svHEk2+GVv4tjTGdTTQkO/F640IdFJrYrFyz/2nrmYhIaoUVmh57XQjEko/ea47sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlKSPRLd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDhxjyJN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F509606A32F;
-	Fri, 18 Dec 2026 11:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E12606A32E
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 11:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlKSPRLd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237051F000D9;
-	Fri, 18 Dec 2026 11:33:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDhxjyJN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D12BB1F000DC;
+	Fri, 18 Dec 2026 11:35:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593632;
-	bh=m/sEgPyC4eI0E9cUJA0XDNuWKWx3N5owqUdUdLITVCA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PlKSPRLdFaEVvNjTi1aIk/mDWtB1yXfiUp2OfJyCt+JIIYex2QcuW52+HAGPUsImk
-	 k6SC9C8vZCnXXOTicdaF8HZ8zOBqdYeDbA5ZycO5g5Y+CDG8aepIGLFbDPbBrCm0oL
-	 lbX/EIIyEOpRINkgiol1nGZo8gsnKXauJ56LpVYXiRA7LPAjGeUqlPxdlvbA5qaJvu
-	 Q2h9ksOitNbro8Xwjz195KH3y9z18OXP2w6+mgT9VXeRty+QYf5WNaONsEmThIsG3Q
-	 sSfyIvCHMygF4VD9KOmgt5hH4POmMdwLb7gMUHq8lsnqVqcIHHgBYvIkwMJyXA1FQq
-	 XhRLY+2Hvn71A==
-From: Jiri Olsa <jolsa@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Alan Maguire <alan.maguire@oracle.com>
-Cc: bpf@vger.kernel.org,
-	dwarves@vger.kernel.org
-Subject: [PATCH dwarves 5/5] tests: Check address arguments of relocatable object in btf_inline.sh
-Date: Fri, 18 Dec 2026 12:33:05 +0100
-Message-ID: <20261218113305.37626-6-jolsa@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218113305.37626-1-jolsa@kernel.org>
-References: <20261218113305.37626-1-jolsa@kernel.org>
+	s=k20260515; t=1797593727;
+	bh=imbknEw46clcTz3BmWV4LGPK9jND+U4etF3KSsqXVcw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EDhxjyJN+/VJdOKnqlV+PZyrn2PIzl9AMKdp6eiQqq0vTGHIYh/TmbZ3nRgGacmyu
+	 kP4F/VH2TJYGQf/xIjVmp7hMPZT2D/IfGdUBznU878skgMDwqpFu3XFqhJO0KvbQaf
+	 MTk/QBrPePUO2TFUTC+Pm0WlkDw/ymmnnvdlI1GYizyY8UlM7uaKTJ8t+NsyViFHWQ
+	 R8GP7vJIBY2eYphqUNi5lCf3fzOKLgqAUu6QeTBBWV39ZkPbUpdtv9ThxYP6zmoRME
+	 g+6jtWbI1ZRkoLJMFVAzpsSwny+x0dH+UjILdk/O8InHDpJ590YhkGPNUEZrdA/6TG
+	 KOmlQGRCC4OJw==
+Message-ID: <sashiko-outbox-277454@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2 2/2] io_uring/net: allow filtering on BIND
+ address
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zixin Wang" <w1355457260@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261218-b4-io-uring-sendmsg-bind-v2-2-8846c0e6e83c@gmail.com>
+References: <20261218-b4-io-uring-sendmsg-bind-v2-0-8846c0e6e83c@gmail.com>
+ <20261218-b4-io-uring-sendmsg-bind-v2-2-8846c0e6e83c@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,124 +61,119 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 11:35:26 +0000
 
-Add inline function with address arguments to the test source and
-run the test also for relocatable object, to check that the address
-arguments of an inline site in a relocatable object are encoded
-relative to their sections, which are stored in the LOC_PARAM names,
-and that pfunct displays them:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] io_uring/net: unpinned fd lookup in io_sockaddr_bpf_family()
+  bypasses BPF
+- [High] io_uring/net: io_bind_bpf_populate() misparses dual-stack
+  AF_INET6 SCTP binds
+- [High] io_uring/net: io_populate_sockaddr_bpf_ctx() hides AF_UNSPEC
+  L2TPv3 IPv6 sends
+- [Medium] io_uring/net: io_populate_sockaddr_bpf_ctx() zeroes port/IP
+  for AF_SMC sockets
+- [Medium] io_uring/net: io_populate_sockaddr_bpf_ctx() breaks
+  ADDR_PRESENT UAPI contract
+--
 
-  use_ptr(struct obj * obj [addr .data+0], int * arr [addr .bss+0])
+commit 7e3ac02d6cabeaf5a1eabc6e24fd92dde8798d71
+Author: Zixin Wang <w1355457260@gmail.com>
 
-The inline site of a relocatable object is not resolved to its
-containing function, so check its section instead.
+io_uring/net: allow filtering on BIND address
 
-The check is skipped if the compiler does not describe the arguments
-with an address.
+This commit wires IORING_OP_BIND into the io_uring BPF sockaddr filter
+context by adding io_bind_bpf_populate() and registering it in
+io_issue_defs[].
 
-Assisted-by: LLM
-Signed-off-by: Jiri Olsa <jolsa@kernel.org>
----
- tests/btf_inline.sh | 54 ++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 51 insertions(+), 3 deletions(-)
+> diff --git a/io_uring/net.c b/io_uring/net.c
+> index bac11857dcca6..e306cecb88c10 100644
+> --- a/io_uring/net.c
+> +++ b/io_uring/net.c
+> @@ -1920,6 +1920,14 @@ void io_send_bpf_populate(struct io_uring_bpf_ctx =
+*bctx, struct io_kiocb *req)
+>  				     iomsg->msg.msg_namelen, false);
+>  }
+> =20
+> +void io_bind_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb=
+ *req)
+> +{
+> +	struct io_bind *bind =3D io_kiocb_to_cmd(req, struct io_bind);
+> +	struct sockaddr_storage *ss =3D req->async_data;
+> +
+> +	io_populate_sockaddr_bpf_ctx(&bctx->bind, req, ss, bind->addr_len, true=
+);
+> +}
 
-diff --git a/tests/btf_inline.sh b/tests/btf_inline.sh
-index 34dacd293c34..6a2e0c9f41a5 100755
---- a/tests/btf_inline.sh
-+++ b/tests/btf_inline.sh
-@@ -56,9 +56,29 @@ __attribute__((noinline)) int wrapper_twice(int value, int bias)
- 	return combine(value, bias) + combine(bias, value);
- }
- 
-+struct obj { int a; int b; };
-+struct obj global_obj = { 1, 2 };
-+int global_bss[16];
-+
-+__attribute__((noinline)) int consume(struct obj *obj, int *arr)
-+{
-+	__asm__ volatile("");
-+	return obj->a + arr[3];
-+}
-+
-+static inline __attribute__((always_inline)) int use_ptr(struct obj *obj, int *arr)
-+{
-+	return consume(obj, arr) + 1;
-+}
-+
-+__attribute__((noinline)) int wrapper_ptr(int value)
-+{
-+	return use_ptr(&global_obj, global_bss) + value;
-+}
-+
- int main(void)
- {
--	return wrapper_once(1, 3) + wrapper_twice(2, 4);
-+	return wrapper_once(1, 3) + wrapper_twice(2, 4) + wrapper_ptr(5);
- }
- EOF
- 
-@@ -129,6 +149,14 @@ fi
- # With the ELF a raw register number means it was not resolved.
- elf_reg_re='scale\(int value \[reg[0-9]+\]'
- 
-+# The inline site of a relocatable object is not resolved to its containing
-+# function, it stays relative to its section.
-+if [ "$mode" = rel ]; then
-+	site_re='\[\.text \+0(x[0-9a-f]+)?\] '
-+else
-+	site_re='\[wrapper_once\+0x[0-9a-f]+, '
-+fi
-+
- # Without the ELF a parameter location is whatever DWARF says: a
- # register number on x86_64, a frame-pointer offset where the ABI
- # passes it on the stack, as i386 does here.
-@@ -138,10 +166,29 @@ if ! inline_sites=$(pfunct --inline_sites "$btf" 2>/dev/null) ||
- 	test_fail
- fi
- 
-+# The address argument of an inline site in a relocatable object (like kernel
-+# module) can't be relative to the object base, the sections are loaded
-+# separately. It must be encoded as an offset in its section, with the
-+# section stored in the LOC_PARAM name.
-+if [ "$mode" = rel ]; then
-+	if ! grep -Fq 'use_ptr(' <<<"$inline_sites"; then
-+		error_log "use_ptr() inline site is missing for relocatable object"
-+		test_fail
-+	fi
-+	# The compiler might not describe the arguments with an address.
-+	if ! grep -Eq 'use_ptr\(.*\[addr ' <<<"$inline_sites"; then
-+		info_log "skip: no address argument for use_ptr() inline site"
-+	elif ! grep -Eq 'struct obj \* obj \[addr \.data[^]+]*\+0\]' <<<"$inline_sites" ||
-+	     ! grep -Eq 'int \* arr \[addr \.bss[^]+]*\+0(x[0-9a-f]+)?\]' <<<"$inline_sites"; then
-+		error_log "address arguments are not relative to their sections: $inline_sites"
-+		test_fail
-+	fi
-+fi
-+
- if ! inline_sites=$(pfunct --inline_sites --elf "$obj" "$btf" 2>/dev/null) ||
- 	   ! grep -Eq "$elf_re" <<<"$inline_sites" ||
- 	   grep -Eq "$elf_reg_re" <<<"$inline_sites" ||
--	   ! grep -Eq '\[wrapper_once\+0x[0-9a-f]+, ' <<<"$inline_sites"; then
-+	   ! grep -Eq "$site_re" <<<"$inline_sites"; then
- 	error_log "pfunct did not resolve inline-site registers and containing functions through ELF"
- 	test_fail
- fi
-@@ -167,7 +214,7 @@ fi
- if ! inline_sites=$(pfunct --inline_sites "$obj" 2>/dev/null) ||
- 	   ! grep -Eq "$elf_re" <<<"$inline_sites" ||
- 	   grep -Eq "$elf_reg_re" <<<"$inline_sites" ||
--	   ! grep -Eq '\[wrapper_once\+0x[0-9a-f]+, ' <<<"$inline_sites"; then
-+	   ! grep -Eq "$site_re" <<<"$inline_sites"; then
- 	error_log "pfunct did not resolve inline-site registers and containing functions from embedded ELF BTF"
- 	test_fail
- fi
-@@ -175,4 +222,5 @@ fi
- 
- run_inline_btf_test nonpie -fno-PIE -no-pie
- run_inline_btf_test pie -fPIE -pie
-+run_inline_btf_test rel -c
- test_pass
--- 
-2.56.1
+[Severity: High]
+Can the unpinned fd lookup in io_sockaddr_bpf_family() be bypassed with a
+linked SQE?
 
+io_submit_sqe() runs io_uring_run_bpf_filters() right after io_init_req(),
+while req->file is still NULL.  io_sockaddr_bpf_family() looks up
+req->cqe.fd without assigning req->file, and io_assign_file() resolves the
+fd again later at issue time.
+
+A single thread can link IORING_OP_SOCKET (with IOSQE_IO_LINK) ahead of
+IORING_OP_BIND on a fixed slot holding a decoy AF_UNIX socket.  The filter
+sees AF_UNIX and leaves port and address zeroed, then the linked SQE
+overwrites the slot with an AF_INET or AF_INET6 socket before bind runs.
+
+This deterministically bypasses BPF filtering for IORING_OP_BIND and the
+shared SEND/SENDMSG paths.
+
+[Severity: High]
+Does passing is_bind =3D true misparse AF_INET sockaddrs on dual-stack
+AF_INET6 SCTP sockets?
+
+When is_bind is true, io_populate_sockaddr_bpf_ctx() forces family to
+sock_family (AF_INET6) and skips the dual-stack switch used for sends.
+However, sctp_inet6_af_supported() accepts AF_INET sockaddrs when
+IPV6_V6ONLY is disabled, and sctp_sockaddr_af() accepts any addr_len >=3D 1=
+6.
+
+For a 16-byte sockaddr_in, the SIN6_LEN_RFC2133 check fails and hides both
+port and address.  For addr_len >=3D 24, sin_addr is skipped as sin6_flowin=
+fo
+and trailing caller bytes populate v6_addr, letting a caller spoof an
+allowed IPv6 address while binding a forbidden IPv4 address.
+
+[Severity: Medium]
+Will io_populate_sockaddr_bpf_ctx() leave port and IP zeroed for AF_SMC
+sockets?
+
+smc_sock_alloc() sets sk->sk_family to PF_SMC even though smc_bind() and
+MSG_FASTOPEN smc_sendmsg() delegate AF_INET and AF_INET6 sockaddrs to
+clcsock.  io_populate_sockaddr_bpf_ctx() then sets family to AF_SMC and
+skips IP extraction, leaving port and address zeroed for BPF filters.
+
+[Severity: High]
+Does io_populate_sockaddr_bpf_ctx() hide the destination address for
+AF_UNSPEC sends on AF_INET6 L2TPv3 sockets?
+
+In the AF_INET6 AF_UNSPEC case, io_populate_sockaddr_bpf_ctx() returns
+early whenever sock_type !=3D SOCK_RAW.  However, l2tp_ip6_protosw uses
+SOCK_DGRAM, and l2tp_ip6_sendmsg() accepts l2tp_family =3D=3D AF_UNSPEC and
+sends to lsa->l2tp_addr.
+
+Returning early leaves bctx->send all zero with
+IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT clear, making the request look like a
+connected-peer send without msg_name and bypassing BPF destination filters.
+
+[Severity: Medium]
+Can io_populate_sockaddr_bpf_ctx() violate the UAPI contract for
+IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT?
+
+move_addr_to_kernel() in io_bind_prep() accepts addr_len =3D=3D 1.  On a va=
+lid
+socket, addr_len < sizeof(sa_family_t) leaves flags as 0, yet family takes
+sock_family and io_populate_sockaddr_bpf_ctx() writes non-zero sctx->family
+and sctx->addr_len with IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT clear.
+
+Conversely, when addr_len >=3D sizeof(sa_family_t), sock_family is 0, and
+ss->ss_family is AF_UNSPEC, the early return on !family leaves sctx->flags
+and sctx->addr_len zero even though an address was supplied.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-io-urin=
+g-sendmsg-bind-v2-0-8846c0e6e83c@gmail.com?part=3D2
