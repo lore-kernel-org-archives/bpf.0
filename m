@@ -1,57 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619493;
-	b=Mg0JCcPPkxQHwSMWPkV9iL60baM9IAx+rR5Au5ZI5qM6hYD9dd7BoS+wgkU56rloGLym
-	 YRoTUKqn+/VoirzdR4Z6/1bXw0++QVgzc9EnM+bGNgI8jqx9rG+bNaA0nr/cLY5O9Rz1E
-	 E9lhB7GyZYEw1uPzpcuosjzmZMbiz7XR8NAb94gp5AUxLaKZc1KY8hSYrcfnA7DcL1Nac
-	 fe8UPvYE4vs/K7k2yQ1+ODi1lauLQh/TEOzcqtHhZWReXOTvXKeMylQ5O0e1TAhRwBkD0
-	 r+A5aoGede57ZB91Ixr/poH5y+w0DpJaJtgggYKuDWR8MwVnu9XWhMQNUfFWA4DS9GQ==
+	t=1797619540;
+	b=5NFPKGpa/go82bIW4/3YAYkwgAsHZpDXy3LLTd55jQ5COMKNl9V1P2VaGuz9pWvDl5oX
+	 gEbTyzZcQGPj895tx2AJL/kiJnl+n6usjkv41ZEM55CcPBMp8OUbX/wEU0LBrZNPaleFF
+	 OmrV/UWm4k9i5GjL4hUfj7mtwQeo+z36jiWEKqAu3eUyB06Ioh6XH0I9aqnLK6MjKVTqL
+	 LlsY4lTlpTl0cnTjBHDt8Salv6PzYYSD/wdvbWHXtNAu9YnqrsI4n0RmZVpwXz8cDnOpi
+	 a+O+Fo/g6qKeGzm3zxiu3a785MdO5WjVa0fm1gxbwEKRX2wZn65TxqtIP2UAkYW0+DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619493;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EvUExG37ijPtrCYQ77oUPUlEt+mkiQzk194WeeE7WSM=;
-	b=fvCdiRjqgBhnOjyKccV9L4/SUBiYVUr3ag4H5MVu08srpttlOrxVMa/eKvlbmZIBx0Ls
-	 NG52uzU9LYHhtLBTCutMnX1dogs/70bNPyaUHbao8dbZTrQhOb9yvIBzvIMCIv7CMbFX3
-	 lMLDIYLSy7T5+nOogydJHK9ge1YJsEYi9tj7XOO6mXSyj7QNnqLsXQjpO3McypLoxUIEp
-	 iiWRYhscgk5ZVj69HZs72DWH9G0EM5ZQC3ki9ghTq/QPYW10T7V0HYCcAsgFefDj5JZB9
-	 2AWno3nE3o7ma9R/Oxq492JrsTL8PhROYkIFYrSAJGDqCFP64aQeD11mlJEJ3XpNTvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DBGTTUxiG2MDdvNzNpPZprFCLWez97KnvIUZPAyak8s=;
+	b=09BdPrYgk4Md+B92djAqCE1KERclsyN2auCKtS74D9z7tzIzEBBS8QhnsSRYiM8LGRGd
+	 QXNLVpa89P2cNdI4orlO/ldimEKp5aSdGfGH2CFfHTa7S25Fj4VFQcjHIce91udloWKK1
+	 WQqnlwWC7HIhZtviLSMZv9YtQ0lb2zyJzwX+iTvT4Y3ZOFA882MKd+qQ1JSNP7am5rOEh
+	 QgfdZcog2J+K503D1yoANxV/TXiH7Sb/Gx4so4gDMOGxsrJN7+Om3VHx2AChkB3VQiMxo
+	 lE7U/6+bzsjx91KVdtJZC1AUFKqebaZ+ZzbmoOQXzsBu1ujFEED3lmGHujRLvWfCC6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjQMmcdM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=l69bWIfm;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED897606A32D
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 18:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81C0606A32F
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 18:45:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81C0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjQMmcdM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACF171F000D9;
-	Fri, 18 Dec 2026 18:44:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619492;
-	bh=EvUExG37ijPtrCYQ77oUPUlEt+mkiQzk194WeeE7WSM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RjQMmcdMPM/8+BUcIL2b6nQIyLu0s4CaEXM7ZhKMhsiqFdi9O5h4615xt8rCKRSJU
-	 0+wDmPYW76/FfqEoIIkLWPBrqsyMi3/BfCePZr1FlF1J34m6k9pdqKgV8xhltAAyEj
-	 U9xo5a69PA9JyllghbkKmXgNqWeIUU2dsNxjwV9vk7zddsv/XgGntzrGi/lzHuEDRY
-	 /Horx1/s7pOx65OyaJhzRh+QkLyfvZ13hh4q1oHQXol94vdYOr57IKlVigv/g6Gs5l
-	 4B/5xj8ycikkTaF3Hli/8uQWuAAovvsHOFGsIlNjIeUnZNUqREYnVKtLn7k9tdSGvo
-	 xv+y04iaU13Vg==
-Message-ID: <sashiko-outbox-278435@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 9/9] ixgbe: fix cleanup of multi-buffer XDP
- frames on AF_XDP Tx rings
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Graeme Smecher" <gsmecher@t0.technology>
-Cc: bpf@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261217184316.28888-20-gsmecher@t0.technology>
-References: <20261217184316.28888-11-gsmecher@t0.technology>
- <20261217184316.28888-20-gsmecher@t0.technology>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=l69bWIfm
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c566b9e2899so400587766b.0
+        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 10:45:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797619538; x=1798224338; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DBGTTUxiG2MDdvNzNpPZprFCLWez97KnvIUZPAyak8s=;
+        b=l69bWIfmFjo+4TdzrUAs3h0U9hZFPslauf6x6yapOKOP0nBYt25y+s327hFvQY/8so
+         QhAaokWY7B1cQMIJDZMwHRkVO9SmniRpq0ooFcOuKXvnJR63l/i9pWhmDGiQXsRrHFwf
+         fLh/hFDLm6lQqzbVV4wh4yKzf1uQLGOE2ustcvJ6E0nN17Dz2gIXHgGd0sSp58KEAZwR
+         h2T9qoX02uXVBGz7n8sMl78xMP/mw7lNYmXFsOLyfh5du/vsGC+HBHbIfKSS7D/t+t5e
+         pLzHraUlM6T/Ax/au+DOi69Bs++LqxzaHKFCzi72GVb8k8z+Gxa3BvrGgyKX+g6bmmtl
+         cd4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797619538; x=1798224338;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DBGTTUxiG2MDdvNzNpPZprFCLWez97KnvIUZPAyak8s=;
+        b=JMaUg9RkhnR9osgH8jq6dSkeEFGf5EZp1xkNx7KvdJ9CFhogMYGDG2yxaVFUsxNuwm
+         rxMRhQG2zNos5Rwo129Y3+rxT03LdU3lkhyEu6oIJ7m/4Xg4VDCiGiR5vH3hbcNtoneo
+         rU00YoLe47kBnmGlLzW97vNor/68+ILes+KClD5dvM9rhYD5GbV0bsC2kIXnd+YmoYcx
+         Zj9lTfahpcmP822Z4LxF/6pnCr0b4HBbN5Qmun1NfxKkPyeXPS6HVmlqrX2zLs1G1x31
+         4KUnh2VSwV9KFvajKvB8U4xzHYd1YPI3xenFI6JybTxvbUN5wh5eT4hfysgNq2D+K7To
+         F29w==
+X-Gm-Message-State: AB4q+uHhW2nBk+P+0fsDjHTko0pFhq3j8tzRtgmoyh9UiiZFiKWn1XHC
+	swkE6XQ95uGf6z2MrM9mmH4dr0BbITy2B/CFhYS2U5LB1xpkTj0b527WmEVOKAg4NANCaI2mknh
+	b678o6kCk
+X-Gm-Gg: AZFdTZe+lkqKefVUK5fdPC3IajiM0qr2tP126SHcMahyqZPA7hWMsdIpU6lzTaAdwli
+	Xii/hbnNOxqqoXTGeFfdlW7JUZUkjfbTlst5vZ0z21TpTYGUDs3/R8omIHFdpsgYW0u1/GJENfK
+	v/QjRM6IJWeaDSea7f0cIKuq4IYDbk3S83uHiHzYPUIs3I8i2e3BGFpIPUtDD+5xT8VM/BYi1M7
+	zpnLc8yDfLjEbwT5K8GZB4iL/NCwHVR636xxqbGnP/vXa45stC6+2UBjYHGJDR1UIGbvUfwJzZC
+	tov0Tmi/G+gQX/1UTyz3yfHuiv1tBostL+qOkpCb8rJDmXx2PTyG8S1zNf9NazKuSnuUOAwD0J0
+	mMmtK0HcFjev6t/oTjB0taZOICnforMDmVxME2FNhLejpT49Uffi8nkLaLgwCDNwv/mCS44kMfK
+	9GXR7kFX93FJzQAmTRFeeYWl4GuXurgBDgSlgWuscOW/QdxL2ofnPftnn4unp4SKPzV2LFNtAUr
+	32cW2VfBIqu3G+wlioM2P16MRvAdts3ZX9cXPcg/HJ/iXZxzM5rUc/Pz+WaSGbqiZCPMySBwxjC
+	quaWlPh+6WjeS43UbyAdoSh8oG/zBR34aGS/rFEVya9ShKrBfHPpYl7frTxDhu6P/+K9FvOlxSA
+	mdvhnOyxYYCcXvqzBbs7TdlPvlrBVuu2D+ywnywecJawi3XDORbNiAobGLFgutHQZrwyTwB0HMu
+	3jrTOPiRDyws+7iW7V36sctGabBLX7Ghv2v/yhrJEwePrI6sIrc6ky4P0D9R2ad4KdBJjJEfYyo
+	KXPsRH9nwiKxDhedTtbXozPfCi/ps6T1MFnpNC/TDjeBrEDlAuOqEgtzzfn5bLNAJYJgdwbdjtI
+	yqbaau6Wmch33dgo+emzKeNVi8YDVoTuNrI=
+X-Received: by 2002:a17:907:7291:b0:c51:c6e1:3cf4 with SMTP id a640c23a62f3a-c56a326ffecmr496526766b.6.1797619538112;
+        Fri, 18 Dec 2026 10:45:38 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599117b734sm15305866b.34.2026.12.18.10.45.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:45:37 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: bpf@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	willemb@google.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	shuah@kernel.org,
+	posk@google.com,
+	dsahern@gmail.com,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf-next 0/3] bpf: lwt: fix IPIP and forwarded tunnel GSO in bpf_lwt_push_encap()
+Date: Fri, 18 Dec 2026 19:45:28 +0100
+Message-ID: <20261218184532.1340667-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,160 +117,45 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:44:52 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ixgbe: missing next_to_watch ordering and clear in
-  ixgbe_clean_xdp_tx_irq()
---
+An lwt xmit program that pushes an IPv4 header over a TCP GSO packet
+loses the packet in two cases:
 
-commit 82ae45e769f520dcc97224be5b31225bf61d4f1d
-Author: Graeme Smecher <gsmecher@t0.technology>
+1/3: the outer protocol IPPROTO_IPIP is refused with -EPROTONOSUPPORT,
+since handle_gso_encap() matches IPPROTO_IP (0) instead.
 
-ixgbe: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
+2/3: on a forwarded packet that is a GSO IPIP or SIT packet already,
+bpf_lwt_push_ip_encap() moves the inner transport header off the
+innermost TCP header onto the middle IPv4 header, and
+qdisc_pkt_len_segs_init() drops the packet as SKB_DROP_REASON_SKB_BAD_GSO
+when that header's source address is below 80.0.0.0.
 
-This commit updates AF_XDP Tx ring cleanup to wait for the last descriptor =
-of
-a multi-buffer XDP frame and unmap all of its fragments before returning the
-frame.
+3/3 adds both cases to the lwt_ip_encap selftest. test_progs -t
+lwt_ip_encap under QEMU: on bpf-next/master lwt_ip_encap_ipip/egress and
+lwt_ip_encap_tunnel fail (1448 and 1428 of 5000 bytes received), with 1/3
+only the tunnel case fails, with 1/3 and 2/3 all lwt_ip_encap tests pass.
 
-> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c b/drivers/net/e=
-thernet/intel/ixgbe/ixgbe_xsk.c
-> index 37ca74862331d..ac46a71f4105d 100644
-> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
-> @@ -446,14 +446,34 @@ static bool ixgbe_xmit_zc(struct ixgbe_ring *xdp_ri=
-ng, unsigned int budget)
->  	return !!budget && work_done;
->  }
-> =20
-> -static void ixgbe_clean_xdp_tx_buffer(struct ixgbe_ring *tx_ring,
-> -				      struct ixgbe_tx_buffer *tx_bi)
-> +/* Unmap and free the XDP frame that starts at ntc. Returns the index of=
- the
-> + * descriptor after the frame.
-> + */
-> +static u16 ixgbe_clean_xdp_tx_frame(struct ixgbe_ring *tx_ring, u16 ntc)
->  {
-> -	xdp_return_frame(tx_bi->xdpf);
-> -	dma_unmap_single(tx_ring->dev,
-> -			 dma_unmap_addr(tx_bi, dma),
-> -			 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
-> -	dma_unmap_len_set(tx_bi, len, 0);
-> +	struct ixgbe_tx_buffer *tx_bi =3D &tx_ring->tx_buffer_info[ntc];
-> +	union ixgbe_adv_tx_desc *eop_desc =3D tx_bi->next_to_watch;
-> +	struct xdp_frame *xdpf =3D tx_bi->xdpf;
-> +	union ixgbe_adv_tx_desc *tx_desc;
-> +
-> +	tx_bi->xdpf =3D NULL;
-> +
-> +	do {
-> +		tx_bi =3D &tx_ring->tx_buffer_info[ntc];
-> +		tx_desc =3D IXGBE_TX_DESC(tx_ring, ntc);
-> +
-> +		dma_unmap_single(tx_ring->dev,
-> +				 dma_unmap_addr(tx_bi, dma),
-> +				 dma_unmap_len(tx_bi, len), DMA_TO_DEVICE);
-> +		dma_unmap_len_set(tx_bi, len, 0);
-> +
-> +		if (++ntc =3D=3D tx_ring->count)
-> +			ntc =3D 0;
-> +	} while (tx_desc !=3D eop_desc);
-> +
-> +	xdp_return_frame(xdpf);
-> +
-> +	return ntc;
->  }
-> =20
->  bool ixgbe_clean_xdp_tx_irq(struct ixgbe_q_vector *q_vector,
-> @@ -462,38 +482,32 @@ bool ixgbe_clean_xdp_tx_irq(struct ixgbe_q_vector *=
-q_vector,
->  	u16 ntc =3D tx_ring->next_to_clean, ntu =3D tx_ring->next_to_use;
->  	unsigned int total_packets =3D 0, total_bytes =3D 0;
->  	struct xsk_buff_pool *pool =3D tx_ring->xsk_pool;
-> -	union ixgbe_adv_tx_desc *tx_desc;
-> +	union ixgbe_adv_tx_desc *eop_desc;
->  	struct ixgbe_tx_buffer *tx_bi;
->  	u32 xsk_frames =3D 0;
-> =20
-> -	tx_bi =3D &tx_ring->tx_buffer_info[ntc];
-> -	tx_desc =3D IXGBE_TX_DESC(tx_ring, ntc);
-> -
->  	while (ntc !=3D ntu) {
-> -		if (!(tx_desc->wb.status & cpu_to_le32(IXGBE_TXD_STAT_DD)))
-> +		tx_bi =3D &tx_ring->tx_buffer_info[ntc];
-> +
-> +		/* Only the last descriptor of an XDP frame has the RS bit */
-> +		eop_desc =3D tx_bi->xdpf ? tx_bi->next_to_watch :
-> +					 IXGBE_TX_DESC(tx_ring, ntc);
-> +		if (!(eop_desc->wb.status & cpu_to_le32(IXGBE_TXD_STAT_DD)))
->  			break;
-> =20
->  		total_bytes +=3D tx_bi->bytecount;
->  		total_packets +=3D tx_bi->gso_segs;
-> =20
-> -		if (tx_bi->xdpf)
-> -			ixgbe_clean_xdp_tx_buffer(tx_ring, tx_bi);
-> -		else
-> +		if (tx_bi->xdpf) {
-> +			ntc =3D ixgbe_clean_xdp_tx_frame(tx_ring, ntc);
-> +		} else {
->  			xsk_frames++;
-> -
-> -		tx_bi->xdpf =3D NULL;
-> -
-> -		tx_bi++;
-> -		tx_desc++;
-> -		ntc++;
-> -		if (unlikely(ntc =3D=3D tx_ring->count)) {
-> -			ntc =3D 0;
-> -			tx_bi =3D tx_ring->tx_buffer_info;
-> -			tx_desc =3D IXGBE_TX_DESC(tx_ring, 0);
-> +			if (unlikely(++ntc =3D=3D tx_ring->count))
-> +				ntc =3D 0;
->  		}
+Both go back to the commit that added GSO support to
+bpf_lwt_push_encap(); as neither case has ever worked, they are sent
+for bpf-next without Fixes: tags. 1/3 was found by the Sashiko review
+of another series of mine, 2/3 while testing GSO of forwarded tunnel
+packets.
 
-[Severity: High]
-Can ixgbe_clean_xdp_tx_irq() dereference a NULL or stale tx_bi->next_to_wat=
-ch
-when XDP transmit and NAPI poll run on different CPUs?
+I used Claude (Anthropic) to help write these patches.
 
-ixgbe_clean_xdp_tx_irq() never takes tx_ring->tx_lock, and
-ixgbe_xmit_xdp_ring() puts smp_wmb() before both tx_head->next_to_watch and
-ring->next_to_use with nothing ordering them.  With a plain load of
-tx_ring->next_to_use here, CPU1 can see next_to_use and xdpf first:
+Julius Bairaktaris (3):
+  bpf: lwt: accept IPIP encapsulation of GSO packets
+  bpf: lwt: keep the inner transport header of an encapsulated packet
+  selftests/bpf: lwt_ip_encap: cover IPIP and a forwarded tunnel packet
 
-CPU0 (ixgbe_xdp_xmit)             CPU1 (ixgbe_poll)
-ixgbe_xmit_xdp_ring()
-  tx_head->xdpf =3D xdpf
-  smp_wmb()
-  /* stores reordered */
-  ring->next_to_use =3D index
-                                  ixgbe_clean_xdp_tx_irq()
-                                    ntu =3D tx_ring->next_to_use
-                                    eop_desc =3D tx_bi->next_to_watch
-                                    eop_desc->wb.status  <-- NULL deref
-  tx_head->next_to_watch =3D tx_desc
+ net/core/lwt_bpf.c                            |  15 ++-
+ .../selftests/bpf/prog_tests/lwt_ip_encap.c   | 102 +++++++++++++++---
+ .../selftests/bpf/progs/test_lwt_ip_encap.c   |  33 ++++++
+ 3 files changed, 133 insertions(+), 17 deletions(-)
 
-On a freshly initialized slot, eop_desc is NULL and dereferencing
-eop_desc->wb.status oopses immediately.
 
-On a reused slot, ixgbe_clean_xdp_tx_frame() never clears
-tx_bi->next_to_watch.  A stale pointer whose DD bit is still set triggers
-premature DMA unmap and xdp_return_frame() while hardware still owns the
-buffers, and advances ntc past ntu so the cleanup loop wraps the ring.
+base-commit: 769a1630fc9746702aacac6c5aed1c7e51529be0
+-- 
+2.53.0
 
-ixgbe_clean_xdp_tx_irq() also reads tx_bi->xdpf twice without READ_ONCE(),
-and ixgbe_clean_xdp_tx_frame() reloads tx_bi->next_to_watch instead of
-reusing eop_desc.
-
-Pairing smp_store_release(&ring->next_to_use, index) in ixgbe_xmit_xdp_ring=
-()
-with smp_load_acquire(&tx_ring->next_to_use) in ixgbe_clean_xdp_tx_irq(),
-passing the loaded eop_desc to ixgbe_clean_xdp_tx_frame(), and clearing
-tx_bi->next_to_watch to NULL there should prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184316.2888=
-8-11-gsmecher@t0.technology?part=3D9
