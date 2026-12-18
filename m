@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552103;
-	b=3Ij8ZvrdQ7AF0miN7o0eLDgscIkdlZ43IgQ6kjGJfhyxQ5GnjP86gdj70lrS9WXkm1rs
-	 ggZz6ixVbaM/cy4+eJ+3mmVvxpe+djktEIw/Ecl1QlMu6YM+TX73is7YyAV8Q9reJI/0b
-	 KYCuHbMb6JRZcyQvSXRj2wIaLb4SmONPukgxRaTiQBqX7pF41Z2/80H3OdYLNt5M+JxbB
-	 Fi52WJ+w0hAG5B+Tvn9qqZatJywLjeDVh0hdTr5JBtqqjuslnQ1B6xkJZO97l8pTsDUEF
-	 ui0zaRDBd1eIxC3rZnyoES7OuLGG+RtG9WWxsgUO2nTfLW0J+npmVL4yN0lytdnxrbg==
+	t=1797552143;
+	b=WSC1d9Z6iZ3uGylo97DmxhDM7pPeN5nsqibMur+c43JQRBMH0FrHU8GJFo8PJwEa4B7R
+	 aCtXp12M9yZuBRCZlXqJvz06ndJARfAvPte0+u4UwKBcOCWkK8qjt2jWubQNVOepONCiG
+	 +VVOvTamHoWRqn2RT83lSAUIXQGWfq3u2Pqvk1BgLOYxMe+YGcgVj0EEcCNJON2mqKA1R
+	 oRTXTiK4O53L/GGsV8Sm7n6hu6u+SJB8FfDhFPU3EEByHM+sZxZVNpmNr9DnJsTMu1Uvy
+	 yIYXDHLlfhPXqMdlywz2PfnAqnXJ0Fa5HJfUCDx0bYkIKNlsGYsK6kdB2sNesx23QkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797552143;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AYrWyPQfqxkXo6dK0G8z2rWVTjSXelKzR6QaTPQLOvQ=;
-	b=tEtG1PfICUgckEhv+WfEPiS33PpYRiJqVDsLIrwf86xMn+c6oI9FXBWbYAsc5hgCGCMd
-	 Cf9d5wzXgQlPWb4ACxa3h77BZ1cdK2tvnYG9+9hOmNWiY3+bGzDQbahN/YMRI0WN9yLOa
-	 u4pLnSDDhcl5xXuCFChP9DimPncmDlkV1kSL8p9sDW2Y3qP0BVSf6wHb57UHHsm0vJ+xr
-	 32lTigti+8j7QJIp8nVqJJr3I3HE9qhcUCgrpYH11ePL0VeecoPTcfL//tg1O7VyHaHTX
-	 BD56TjtqWheT2aEYQuCcj4WPzhRMUxKZbn0Webm0oQA/JbfOuDHOfnJGaSXrG5lppPw==
+	bh=UqmSZeP2BAGQbQirflEIUFuPZDRgpUrK7Gp9KmLzTAM=;
+	b=UK03UwAT2t/WJxbkR9atbnlR4RyfSZtSRqEzmwBwEMEC2MjxQFwAcaGvCra4B4QPa4uv
+	 ms/1c+SFaGmnamzUDQxLwBwvNUz9D2L3wMH7LCgWLVQ2OA5b0Qlb6jp93Rj0QR/8m2qzP
+	 /L8LgoVy5HzwSGtjBw7AkrzpG03iiw3SZDDJqI50GsGjYgWQKKYiL2jYyQxNLfle17RHv
+	 GVYO9yItJq37Y/T6IwBebLC1X56Bhhw4p9ABcYFMraxZLIRbKCK7eid3VxoDNtjL8zyKS
+	 s4HxMFDTHUgMd2hQSQEiIj8cwvVYoQ3ByvQyLpxvQ4gI2Sfei7vaej4a0l9JrvCoHtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOy9xPWp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7hVXuZV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27C4606A31D
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 00:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D42606A323
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 00:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOy9xPWp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6958A1F000D9;
-	Fri, 18 Dec 2026 00:01:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7hVXuZV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12C7A1F000D9;
+	Fri, 18 Dec 2026 00:02:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552103;
-	bh=AYrWyPQfqxkXo6dK0G8z2rWVTjSXelKzR6QaTPQLOvQ=;
+	s=k20260515; t=1797552143;
+	bh=UqmSZeP2BAGQbQirflEIUFuPZDRgpUrK7Gp9KmLzTAM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GOy9xPWp2xPlEUZzaW8fvN0d8Gl3nw+1Az68x/JevDnVBy/T3KWdoWv7q1qUijZEl
-	 pBTPLZ5lxl0y5oR6MELlgzNHW3iWnDpEtFLgXtgAP5sTn21bmz7pFUI+wuyWzkhUKo
-	 YK+g0Tcd4Xvl2V2oQzmbD3qgW5dGod1Hw5G+pIH0Bv5gqoyJi9FjKrUXXzHUfWv/ct
-	 Jb2k/ntt2XoQPm/lEowUklmxB81Jwd+9OVoFiMUA/WqAk4ls7WJH7zUKokvcCpuvCR
-	 nB279JnYEo0INHpTEJ1ZJ86skDJEDad1JIBJv6cy5aTUkuVE2V9myuwlHg/oK3L97z
-	 KFSVpcj/7CnIg==
-Message-ID: <sashiko-outbox-276447@kernel.org>
+	b=W7hVXuZVjiKxhVn0wb/JqqMDcbnUtbIcyHpRy3RbvlXkAoSr4Zb5uM6PXeR4Zh2d/
+	 tDShPq/kNJCh9fVIErMbUHwQP7L/LIlD11njUnZqRz+zaRdmfqEy9wbMCactdCvhLB
+	 /vGf7GfXOoXg5YcjaFEmOCOMhUZcpawX17tvVq7/Udqx7uf6rCjTjaFVYyud7pDrdS
+	 WrrpEqzC6B0EROKnLbQE9IZOiC6ZwtBVqqM2vUjCdbsAI8Au/FUBOwDLb6bqx2FNa8
+	 4MEcsNy+DqIpwfMMEFQQER0euXjhAt26Sfxe7QEWSnQeI4kw+W0bF0LAbRvzXfbpND
+	 +9GGtms3RXAjQ==
+Message-ID: <sashiko-outbox-276450@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 36/36] Documentation/bpf: Document BPF OOM
- handling, kfuncs, and built-in policies
+Subject: Re: [PATCH bpf-next v6 30/36] bpf, preload, oomd: add PSI policy
+ source and tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -62,9 +62,9 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <c6b0cbc390175bbdf64fcb6a56d30824780adf73.1797549893.git.bgardon@google.com>
+In-Reply-To: <38fabdadfe4637afb93f423086d5655a50575fed.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <c6b0cbc390175bbdf64fcb6a56d30824780adf73.1797549893.git.bgardon@google.com>
+ <38fabdadfe4637afb93f423086d5655a50575fed.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -76,119 +76,165 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 00:01:41 +0000
+Date: Fri, 18 Dec 2026 00:02:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] bpf, oom: CAP_SYS_ADMIN bypass in
-  cgroup_bpf_struct_ops_attach() and oom kfunc
-- [Low] MAINTAINERS: BPF memory management entry omits oomd_preload.h
-- [Low] docs/bpf: bpf_oom.rst omits required Kconfig dependencies
+- [Medium] bpf: oomd_psi split config maps and psi_oom_wq_cb()
+  monitored_cgid TOCTOU
+- [Medium] bpf: oomd_psi LRU cooldown_state eviction bypasses
+  cooldown_ms and starves wq
+- [Medium] bpf: single-slot wq_map in oomd_psi_avgs() drops concurrent
+  PSI triggers
 --
 
-commit 1b09530147546a51b6d0965286e6b44511ba7a99
+commit 4afd169135e45eb79c6a35bf843682e3a683230e
 Author: Ben Gardon <bgardon@google.com>
 
-Documentation/bpf: Document BPF OOM handling, kfuncs, and built-in policies
+bpf, preload, oomd: add PSI policy source and tests
 
-This commit adds Documentation/bpf/bpf_oom.rst covering BPF OOM handling,
-kfuncs, and the built-in OOMd policies, links it into the BPF
-documentation index, and updates the MAINTAINERS entry.
+This commit adds a proactive PSI-triggered OOM policy in
+kernel/bpf/preload/oomd/oomd_psi.bpf.c that attaches to
+tp_btf/psi_avgs_work_tp and schedules a bpf_wq callback to call
+bpf_out_of_memory() when a cgroup's 10-second full memory pressure
+average reaches pressure_threshold_pct, along with a BPF selftest.
 
-> diff --git a/Documentation/bpf/bpf_oom.rst b/Documentation/bpf/bpf_oom.rst
+> diff --git a/kernel/bpf/preload/oomd/oomd_psi.bpf.c b/kernel/bpf/preload/=
+oomd/oomd_psi.bpf.c
 > new file mode 100644
-> index 0000000000000..e041c88873119
+> index 0000000000000..e38548201691c
 > --- /dev/null
-> +++ b/Documentation/bpf/bpf_oom.rst
-> @@ -0,0 +1,307 @@
+> +++ b/kernel/bpf/preload/oomd/oomd_psi.bpf.c
+> @@ -0,0 +1,290 @@
 
 [ ... ]
 
-> +A reactive policy defines a ``struct bpf_oom_ops`` map with
-> +``SEC(".struct_ops.link")`` and attaches it to a cgroup via
-> +``bpf_map__attach_cgroup_opts()``. ``target_fd =3D=3D 0`` requires
-> +``CAP_SYS_ADMIN`` and attaches to the caller's cgroup namespace root.
-
-[Severity: High]
-Can a process without CAP_SYS_ADMIN bypass this check and attach a
-bpf_oom_ops policy to the root cgroup?
-
-In cgroup_bpf_struct_ops_attach(), CAP_SYS_ADMIN is only checked when
-target_fd =3D=3D 0:
-
-kernel/bpf/cgroup.c:cgroup_bpf_struct_ops_attach() {
-    ...
-	if (attr->link_create.target_fd) {
-		cgrp =3D cgroup_get_from_fd(attr->link_create.target_fd);
-	} else if (!capable(CAP_SYS_ADMIN)) {
-		err =3D -EPERM;
-		goto cleanup;
-	} else {
-		cgrp =3D cgroup_get_from_path("/");
-	}
-    ...
-}
-
-Passing an O_RDONLY fd on /sys/fs/cgroup takes the cgroup_get_from_fd()
-branch, resolving the root cgroup without checking CAP_SYS_ADMIN or write
-permission.  Similarly, bpf_oom_kfunc_filter() in mm/oom_kill.c omits
-capable(CAP_SYS_ADMIN), unlike the proactive OOM and raise_max filters.
-
-A caller with CAP_BPF and CAP_PERFMON (or a delegated BPF token) can
-therefore attach a BPF_F_PREORDER bpf_oom_ops policy to the root cgroup
-and either suppress global OOM handling by returning 1 or kill arbitrary
-processes via bpf_oom_kill_process().
-
-Should CAP_SYS_ADMIN be required unconditionally when attaching
-bpf_oom_ops and in bpf_oom_kfunc_filter()?
-
-[ ... ]
-
-> +Reactive Policy (``CONFIG_BPF_PRELOAD_OOMD_REACTIVE``)
-> +------------------------------------------------------
+> +/*
+> + * 10-second full memory pressure threshold in integer percent [1..100]
+> + * (0 disables proactive PSI triggering).
+> + */
+> +struct {
+> +	__uint(type, BPF_MAP_TYPE_ARRAY);
+> +	__uint(max_entries, 1);
+> +	__type(key, __u32);
+> +	__type(value, __u64);
+> +} pressure_threshold_pct SEC(".maps");
 > +
-> +``kernel/bpf/preload/oomd/oomd_reactive.bpf.c`` (``bool`` under
-> +``BPF_PRELOAD``, requires ``CONFIG_BPF_LSM=3Dy``):
+> +/* Optional cgroup ID to scope monitoring (0 monitors all cgroups). */
+> +struct {
+> +	__uint(type, BPF_MAP_TYPE_ARRAY);
+> +	__uint(max_entries, 1);
+> +	__type(key, __u32);
+> +	__type(value, __u64);
+> +} monitored_cgid SEC(".maps");
+> +
+> +/* Optional per-cgroup cooldown in ms (0 uses OOMD_PSI_DEFAULT_COOLDOWN_=
+MS). */
+> +struct {
+> +	__uint(type, BPF_MAP_TYPE_ARRAY);
+> +	__uint(max_entries, 1);
+> +	__type(key, __u32);
+> +	__type(value, __u64);
+> +} cooldown_ms SEC(".maps");
 
-[Severity: Low]
-Do the Kconfig prerequisites listed for the three built-in BPF OOMd
-policies omit required dependencies from kernel/bpf/preload/Kconfig?
+[Severity: Medium]
+Can splitting pressure_threshold_pct, monitored_cgid, and cooldown_ms
+across separate unlocked array maps cause unintended global or
+out-of-scope OOMs during live reconfiguration?
 
-All three options (BPF_PRELOAD_OOMD_REACTIVE, BPF_PRELOAD_OOMD_THRESHOLD,
-and BPF_PRELOAD_OOMD_PSI) depend on 64BIT, NET, BPF_JIT_DEFAULT_ON, and
-BPF_EVENTS.
+Because monitored_cgid =3D=3D 0 monitors all cgroups including root, updati=
+ng
+the threshold and scope from userspace requires two separate map updates.
+oomd_psi_avgs() reads both maps independently and can observe a torn pair
+such as (new_threshold, 0), triggering bpf_out_of_memory(NULL, 0, 0) on
+the whole host.
 
-Here, BPF_PRELOAD_OOMD_REACTIVE omits 64-bit kernels, CONFIG_NET=3Dy,
-CONFIG_BPF_JIT_DEFAULT_ON=3Dy, and CONFIG_BPF_EVENTS=3Dy.  The threshold and
-PSI sections below also omit CONFIG_NET=3Dy and CONFIG_BPF_JIT_DEFAULT_ON=
-=3Dy,
-and threshold omits CONFIG_BPF_EVENTS=3Dy (listed only for PSI above).
+In addition, psi_oom_wq_cb() re-checks configured_threshold_pct() after
+workqueue deferral but never re-checks configured_monitored_cgid()
+against elem->pending_cgid, so even disarming the threshold around a
+scope change can still fire on a stale cgroup:
+
+CPU0 (oomd_psi_avgs / kworker)        CPU1 (userspace)
+oomd_psi_avgs()
+  elem->pending_cgid =3D cgid_A
+  bpf_wq_start(&elem->wq, 0)
+                                      pressure_threshold_pct =3D 0
+                                      monitored_cgid =3D cgid_B
+                                      pressure_threshold_pct =3D T
+psi_oom_wq_cb()
+  configured_threshold_pct() -> T
+  bpf_out_of_memory(memcg_A, 0, 0)    <-- out-of-scope OOM
+
+Since check_map_prog_compatibility() rejects bpf_spin_lock in tracing
+programs, bundling these fields into a single struct in a single-entry
+BPF_MAP_TYPE_HASH (atomically replaced via RCU) or guarding it with
+bpf_res_spin_lock, and re-validating monitored_cgid in psi_oom_wq_cb(),
+would avoid both races.
 
 [ ... ]
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 99f94a6b16485..c20e06b822462 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -5178,7 +5178,10 @@ M:	Shakeel Butt <shakeel.butt@linux.dev>
->  L:	bpf@vger.kernel.org
->  L:	linux-mm@kvack.org
->  S:	Maintained
-> +F:	Documentation/bpf/bpf_oom.rst
->  F:	include/linux/bpf_oom.h
-> +F:	kernel/bpf/preload/bpf_preload_oomd_*.c
-> +F:	kernel/bpf/preload/oomd/
->  F:	mm/bpf_memcontrol.c
->  F:	mm/bpf_oom.c
+> +/* Per-pressured-cgroup last trigger timestamp to prevent cross-cgroup s=
+tarvation. */
+> +struct {
+> +	__uint(type, BPF_MAP_TYPE_LRU_HASH);
+> +	__uint(max_entries, 4096);
+> +	__type(key, __u64);
+> +	__type(value, __u64);
+> +} cooldown_state SEC(".maps");
 
-[Severity: Low]
-Should this entry also list kernel/bpf/preload/oomd_preload.h?
+[Severity: Medium]
+Can LRU eviction from the 4096-entry cooldown_state map bypass
+cooldown_ms rate limiting when monitored_cgid is 0?
 
-Neither kernel/bpf/preload/bpf_preload_oomd_*.c nor
-kernel/bpf/preload/oomd/ matches oomd_preload.h, which is shared by all
-three bpf_preload_oomd_*.c boot loaders, so patches touching it will not
-CC these maintainers via scripts/get_maintainer.pl.
+in_cooldown() treats a missing lookup as not in cooldown, so once a
+cgroup's entry is evicted it can trigger proactive OOMs on every 2-second
+PSI_FREQ tick instead of respecting cooldown_ms.
+
+Because cgroup_create() allocates a psi_group even for cgroups without
++memory enabled, those cgroups still fire psi_avgs_work_tp, claim the
+global wq_map slot in oomd_psi_avgs(), fail oomd_memcg_from_id() in
+psi_oom_wq_cb(), and still call arm_cooldown().  Churning more than 4096
+cgroups (including delegated child cgroups without +memory) therefore
+evicts legitimate cgroups' cooldown timestamps while contending on
+wq_map.
+
+Storing per-cgroup cooldown state in BPF_MAP_TYPE_CGRP_STORAGE and
+verifying memcg presence before claiming wq_map would prevent
+cross-cgroup eviction and workqueue contention from non-memcg cgroups.
+
+[ ... ]
+
+> +	elem =3D bpf_map_lookup_elem(&wq_map, &key);
+> +	if (!elem)
+> +		return 0;
+> +
+> +	if (in_cooldown(cgid))
+> +		return 0;
+> +
+> +	if (!__sync_bool_compare_and_swap(&elem->pending, 0, 1))
+> +		return 0;
+> +
+> +	elem->pending_cgid =3D cgid;
+> +	elem->pending_is_root =3D is_root;
+
+[Severity: Medium]
+Does the single-entry wq_map silently drop concurrent PSI triggers and
+starve pressured cgroups when multiple cgroups fire in the same tick?
+
+psi_group_change() schedules avgs_work at 2-second PSI_FREQ intervals
+across all ancestors in the same jiffy, and elem->pending remains set
+across kworker scheduling delay and the entire synchronous
+bpf_out_of_memory() call in psi_oom_wq_cb().  Any other pressured cgroup
+whose callback runs during that window fails the compare-and-swap on
+elem->pending and must wait at least another 2-second tick.
+
+With N simultaneously pressured cgroups under monitored_cgid =3D=3D 0, at
+most one cgroup is serviced per PSI_FREQ tick.  At the default 5000 ms
+cooldown, once more than three cgroups are pressured together, earlier
+cgroups exit cooldown while their 10-second avg10 is still above
+threshold and can repeatedly reclaim the single slot, starving the
+remaining cgroups.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D36
+t.bgardon@google.com?part=3D30
