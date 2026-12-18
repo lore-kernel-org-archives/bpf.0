@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584942;
-	b=3rfAJtPAPqluW1rdw8zE8q6ToyqcboodjtbSz4rHKDs9/CjpOMuLGpPcta2ZLjMWe5hv
-	 Z50pWVbAhuXN70lrDskowFTh1IpQCKHOarYb8V2pUjRToBKKD50uS721NuCriGyb/RZIX
-	 9//9jhLq6Ds4bARv4fryKyuZHoZWDfXPvNd0J7VGl3OsdikR9Vt6Qy0fRmn8i1EVKqGXQ
-	 iGSDHlmj3tSfSZiJi4iGw7MO7lyTX3N2QiUbZJ3RPXnEvb2P54bqBPqoUt7XaB6wsTNap
-	 G+PJluu0uDMpiTsW3uoR/NoaVusRanip82dl/lHn6loLnCAnzbsdNU8DjUdktr7gNdQ==
+	t=1797585068;
+	b=4jbCVJo8L+4cdJo1VTNOY57059rSligRzAD8mZynLwslN5RrpmUVxcjpAvI5pwAKNCuN
+	 9yU5dpE/arqwXLhWVJzDqt7c5ILTMEF+EqUDnP2sjk1efJ28toQjRO6sv35T1a6iay9jz
+	 LkGcgMx/lgDFS4KGvREdP/GVByEF1KkZKYO9uNkv5w1J9PuWu2nPB9DZcYDD6K2eXn/Iw
+	 0sDdeBBASkyHPmBe8pozBUU2niBdklhE+WpnI9GhHag3RrSA+5T0YQhyh4BM249mdqoOA
+	 m7Q8Sa71SCAT8nAMiADYLj4H46+Ax+9FfgmhoxbV/kIuTe+odZjdLy5tZFC/g+k5gYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584942;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3iE0VdLm4X0ep+eo+sgXdBpUd2F5YuBcAkPySnNpseg=;
-	b=d35C3CEvl0sV4LRxppRk0tmskFr9n+r2paaR9K/S2uQkktnP1qji4cMQGD7xC/jMZwR+
-	 /3GbcvmfiYjjMkdXyvpNk7goKm+KV8ZIrMIbjiGAuuHntdXSJl02BL+WRkCnzE3P1spmp
-	 9XBRXU36HtjiKMit1+ceZU5016fY/n3z7JZHiqgdCNr2TnA8WwTvJQol+hKUbaaR18aYe
-	 1HqFbDtxhSF8XPqgOJSjiw0T1ODXhHvcpYxvzMPBEe+20r3i1yUzkPuoMsvaI+J88SCsK
-	 XJ1Rwf3mz9Mo/+UEds7PZHTzUg4ty0WO8aeoStj38ELHSBAaUWyrez6a82006ON1GvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585068;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nhlrfr9HFxoB75N9m0LQatPu61HRlVbPv41XOKSDITY=;
+	b=ucmZUKVxFt13pqeXolOSC9VDC9Zk1FGGP+Fxj5aMOx2Dj+wmgAc/qj3vtgNUtqL1d6/1
+	 nTMqdOXIeX0kyzmBJVZnjC4MHnhe1MRvvwrQVTpbk175i13ieJcZDPqGebhNj+3pUPyEJ
+	 mbr61x9px9OpAMwFQmF+PATe/8WylUd4MyYJoo2KVRVIWuAugpscHE9AucyquMllUNmaV
+	 roLgU79iAFwTnqsxFDuVheK/197doWtSREi1MbsKaJsuPZfOqVEXeRpl6zTgvxvWHGEQg
+	 pL111jnwCFJ78HHyfheZH36SnDD9f7g0OuhuHnWQ+g+YxiCzZAeuToTcS1WX1zCqBTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wk/4CkR8";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FNZlKcGp;
+	arc=none smtp.remote-ip=95.215.58.65
+Received: from mta1.migadu.com (out-65.mta1.migadu.com [95.215.58.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E614606A332;
-	Fri, 18 Dec 2026 09:09:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB6F606A32D
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 09:11:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB6F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wk/4CkR8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64E5A1F000DA;
-	Fri, 18 Dec 2026 09:09:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584941;
-	bh=3iE0VdLm4X0ep+eo+sgXdBpUd2F5YuBcAkPySnNpseg=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Wk/4CkR85a7uI5Y14YSlSAmojUXrvEaATUDZuqvTmCXuTARLeTlwC7i/Pz2AcU8lO
-	 lMjEPDMCVeaxWxVnz1jtV2Zo8C2tsAA3JrabGEQWjjAV3Ai92sFvCX8vIqzdFrQh+Z
-	 0DTk+WLsL8Td+Fz63dhuMYg5M69131BBdnVBtsUVeABDWqzNV1LgtCHyUlTzqAUWpG
-	 74ZocZMZ+JeBqG9/bit+oqHUtx1w0Bt5/bW9qqxEFFiaK0WMFW9m+0aY7TrDc0BMBu
-	 wR3OcewhpTrpf0L2ot5T7PRFC2lHhliLXB0CXNONm0nvfpSSL4ivHejqUyO2R304wJ
-	 Az5P/FJ2vvzig==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- aleksander.lobakin@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
- sdf@fomichev.me, horms@kernel.org
-Subject: Re: [PATCH net v2] xsk: use pinned UMEM pages for zero-copy Rx frags
-In-Reply-To: <179754629455.3147.9179560257079764002@kernel.org>
-References: <20261216102400.1409776-1-bjorn@kernel.org>
- <179754629455.3147.9179560257079764002@kernel.org>
-Date: Fri, 18 Dec 2026 10:08:58 +0100
-Message-ID: <877bh7ot05.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FNZlKcGp
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6cvthWx48pZMMbH13qL5MhNHdaA+mSbmYTpdTaghpkU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797585065; v=1; x=1798189865;
+ b=FNZlKcGplBKYWG5tvRIrUIsrKCzaL7Ajaqcl7j2pkn1bA31N1Wtv9ejyPdPND6zCBqCCfaA3
+ 95pUpCIX8eng7j9OWJz5/reaR9v2Bjv/vLFmB3iy6CgQvSJ2tAesAUGnSpZPOCJ2RkHixgZpNRl
+ gamaHSKkiJ4r+y2g01kNg3hs=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f9b353ac8b64c3be;
+	Fri, 18 Dec 2026 09:11:04 +0000
+X-Mizu-Trace-ID: f9b353ac8b64c3be
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <6243a59b-6c51-4706-9583-551e3c33e1e8@linux.dev>
+Date: Fri, 18 Dec 2026 17:10:54 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,78 +58,59 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, Justin Suess <utilityemal77@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Alexei Starovoitov <ast@kernel.org>, Josh Don <joshdon@google.com>,
+ Barret Rhoden <brho@google.com>, Hao Luo <haoluo@google.com>,
+ sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] tools/sched_ext: scx_flatcg: Clear SCX_WAKE_SYNC in
+ fcg_select_cpu()
+To: Mahdi Alizadeh <alizademhdi@gmail.com>, Tejun Heo <tj@kernel.org>,
+ David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
+ Changwoo Min <changwoo@igalia.com>
+References: <20261216200145.99303-1-alizademhdi@gmail.com>
+ <20261216200145.99303-2-alizademhdi@gmail.com>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <20261216200145.99303-2-alizademhdi@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-netdev-bot+sashiko@kernel.org writes:
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 2 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] The Fixes: tag understates which kernels have the bug.
-> - [Medium] With CONFIG_HIGHMEM, the new fill-time check rejects every
->   fill-ring entry of a zero-copy multi-buffer pool whose UMEM page is=E2=
-=80=A6
->
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but mlx5 has the
->   same kind of virt_to_page()-on-UMEM-vmap crash, and this fix does not=
-=E2=80=A6
->
-> --
->
-> xsk: use pinned UMEM pages for zero-copy Rx frags
->
-> xsk_buff_add_frag() now looks up the pinned UMEM page in umem->pgs[]
-> instead of passing a vmap() address to virt_to_netmem(). A new helper,
-> xsk_frag_mapped(), requires lowmem pages and adjacent linear addresses
-> for a frag that spans two pages. Multi-buffer zero-copy pools run this
-> check during fill ring validation, and other pools run it when each frag
-> is added.
->
->> Fixes: 51205f841a49 ("xsk: make xsk_buff_add_frag() really add the frag =
-via __xdp_buff_add_frag()")
->
-> [Severity: Medium]
-> Does this Fixes: tag point at the commit that introduced the problem?
 
-No, Olek pointed out the same. ice and i40e have called virt_to_page()
-on the vmap() address since v6.6. I'll have the next version point the
-Fixes: tags at 1bbc04de607b and 1c9ba9c14658, and say that trees before
-v6.14 need driver fixes.
+在 2026/12/17 04:01, Mahdi Alizadeh 写道:
+> fcg_select_cpu() inserts the waking task into SCX_DSQ_LOCAL whenever
+> scx_bpf_select_cpu_dfl() sets @is_idle. On an SCX_WAKE_SYNC wakeup,
+> scx_select_cpu_dfl() can return the waker's CPU while the waker is still
+> running there, as long as that CPU's local DSQ is empty and some other
+> CPU is idle, and scx_bpf_select_cpu_dfl() sets @is_idle for it as for
+> any CPU it returns.
+> 
+> Two tasks that wake each other through a pipe can then keep one CPU
+> busy through its local DSQ, and dispatch_one() doesn't call
+> ops.dispatch() while the local DSQ has a task. Tasks waiting in
+> FALLBACK_DSQ or in a cgroup's DSQ that this CPU would otherwise pick up
+> wait meanwhile, and a task that may only run on this CPU has nowhere
+> else to go.
+> 
+> Clear SCX_WAKE_SYNC from the flags passed to scx_bpf_select_cpu_dfl().
+> A CPU it then returns with @is_idle set was idle and has been claimed
+> for the task, so the local insert can't land behind a running waker.
+> What is given up is placing the wakee on the busy waker's CPU.
+> 
+> Found by model checking the BPF program against a model of sched_ext's
+> dispatch rules, then reproduced and tested on Linux 7.3.
 
-[...]
 
-> [Severity: High]
-> This is a pre-existing issue and was not introduced by this patch. mlx5
-> also calls virt_to_page() on a UMEM vmap() address, and this patch does
-> not change that code:
+Hello, Mahdi,
 
-Right. The page is unused on the XSK path, but with CONFIG_DEBUG_VIRTUAL
-the translation alone BUGs on XDP_TX from a zero-copy queue. xsk.py has
-no XDP_TX case, so CI missed it. I'll send a separate mlx5 fix.
+I tested this on sched_ext/for-next (8c5152f540fb) in a 4-vCPU
+QEMU VM. With two tasks ping-ponging through pipes, a 1 ms sleeper
+pinned to the waker's CPU was up to 28.5 ms late on stock flatcg
+and 5.8 ms with both patches applied.
 
-[...]
+Reviewed-by: Tao Cui <cuitao@kylinos.cn>
+Tested-by: Tao Cui <cuitao@kylinos.cn>
 
-> [Severity: Medium]
-> With CONFIG_HIGHMEM, will this reject every fill entry whose UMEM page is
-> in highmem in a zero-copy multi-buffer pool?
-
-Hmm, yes ...and it breaks single-buffer Rx, which worked before. A lazy
-check is worse for these pools. A failing frag splits the frame, and the
-tail arrives as a bogus packet.
-
-I'll simply refuse multi-buffer zero-copy at bind if the UMEM has
-highmem pages. The socket then falls back to copy mode, or fails if
-XDP_ZEROCOPY is set. The fill check only has to handle page crossings,
-and the aligned path is left alone.
-
-pw-bot: cr
+Thanks,
+Tao
