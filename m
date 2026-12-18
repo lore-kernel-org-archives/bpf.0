@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629388;
-	b=K45wae0VgSf4BSiQZ7TtO+x/NQ/8XKBRWgxImCoD0t1SmdTyAkDVpRtTaxGpsu7hamAK
-	 hO4fBrxPO3Oq9HCLU3qbJfr6eYZMv2mwGN5tAfWSVfVPVVMv3xyucLS7Y64qalOUZ7BlV
-	 nZNktsAGhb/zbbB6bYo2MTGRU9u42sPmPH3IcsOGNgnox7kK9ZJlZtvtnwv+QV88HII//
-	 aELyIXiJb3PEMmgCkI5w8ftM2c53gAsTF3C2CH703uWFCaYSN77MtbbOMGVRzqUf9YYuM
-	 kaaFRHBP8QVsVGr0oq73FgviXCQ4Hb3OPi4Yd5mQZ7EZy6cCDhWzj98IeE6vT1648iw==
+	t=1797629390;
+	b=XouAORQvU+wyFt5zQejIKdZldu/opiQBKmxwlwVFEAyJS/1HLRp2B+jyqwcr4ESPNWNP
+	 pZUHT59C1WO8hmm+IF+K6Tux+CSq3YpJb61guW/ewl8kqpUAzsEGJPLTRv6zz2vVN/rYy
+	 bl8RVKxUqjEA+aa25bnxV60ijRii/jk4ChXvlElyj4oG3C1DSntfV1I7Q/5O5ihY6PtXe
+	 dH5OVtMPFf3aP+cw6g4F+Ys9QTNvHcvYhrLmhVIxewh9xFYgvhLc2yH0/oCUqjC5uVrWs
+	 klQLEDwn2ehNCF4tAl22fxQwp9ebX3WtP4YcXg/ThG/wLdLXLypxQn+ENBYYYMSjIIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629390;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cw27Zbgl7Gmy9swYJoEayhsXzyKeAbhGqjR1w2HqB/s=;
-	b=MUaO8krViLK7zCzq5iVyloFnxNnR7V2WuyBFmsd/LMxz97dZ+bNRYTTakUcaeyS1O3XL
-	 2H9XQlAQ8udeNS4pDXaRbdhHpxibRxa2nUVM2kvWLyOhBlzyigwgg/xeLXqz2540pbGfo
-	 Ri/ky0z6Eptd26PlIVBslWaUsmkuhkN+2g5RRrBqt3DG3h3UvfbYJa8+gUr+w49jMNebV
-	 oIQJWQFnbmoehFJt5dAVLOwpKjd9SJVkF4KNY1TwbtJWu6CWfuD1rdYMwCC+Efddj5a+e
-	 z1+ImDVkrv/YrUE8mtoYUAZKlJwn3vWe34dDWm4vdIn3H8iteLCdBmrxQ02BVCMn/6A==
+	bh=kBnBFYR6R4WJeJBjRueKnLLGHnN7uMXt8Si6Rgx1Uhg=;
+	b=MIq+4fcLs3OV3e+ng2q9M6JvAxWO71476p7sACCRMwkuuAxFSeynVunbfsp5msUPx1qJ
+	 i/8wyP9WiiXd6lhC+F6MOSf8j+VYXu1/bHaUJlgrupz5GPNWuhhLcv51Hcw9I/7G4lYyb
+	 8Zc+40tcptEEk8/dXhArjB47ErC5MSWyti8wwTP3JuGx+sr4XEcXi0rilWjbiWX5EoIde
+	 WrQozK066x+o/jmsFBmxuGQ/fDd9cswOf0tevZPO5C2JbvQTCuWzN/DqQ8SaovxW4tVXw
+	 UgErC1eiyThuP1kXI6FTR1lVvfkp8qIdy0vOURpZHBbp6aTMAGkGxiCuALZHSCu7cig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=galois.com;
 	spf=pass smtp.mailfrom=galois.com;
-	dkim=pass header.d=galois.com header.i=@galois.com header.a=rsa-sha256 header.s=google header.b=enn3jzOj;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=galois.com header.i=@galois.com header.a=rsa-sha256 header.s=google header.b=boirnOxz;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626AC606A32D
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 21:29:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 626AC606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832FE606A32F
+	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 21:29:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 832FE606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=galois.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=galois.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=galois.com header.i=@galois.com header.a=rsa-sha256 header.s=google header.b=enn3jzOj
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1214576b3a.3
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:29:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=galois.com header.i=@galois.com header.a=rsa-sha256 header.s=google header.b=boirnOxz
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f2417f38baso191184b3a.0
+        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 13:29:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=galois.com; s=google; t=1797629387; x=1798234187; darn=vger.kernel.org;
+        d=galois.com; s=google; t=1797629390; x=1798234190; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cw27Zbgl7Gmy9swYJoEayhsXzyKeAbhGqjR1w2HqB/s=;
-        b=enn3jzOj3NapG3XR4JJlVrDb7fwlvBcQuG7/efA8bCHbQMoe/AdLWbgjgSBIdYG46v
-         KlohYYPpgiDxMe367zFtMu0voXVtA7/fQFvd91oWHtKqDM56Qeh/Zc7hrIzRb0N2iOX1
-         MY6PSnxUQV0a5WXsbX9oywpX5k9m2DzK2411NzNJm+7RVnUpxmSIuhw8JmUAD/dvKcUM
-         /XrFxcRhAorez1xlCfoiMKuSeRR2HTC4XWAoGh+AlsNS2VLitkBWd3+419PX2WpCAY8i
-         HSUW13pFeWF6xWgHWm4hVoS3yft+IAZ3Upx6+oRqaFley81YFqDD6Tb0UzBHO1e4rGd2
-         3/tQ==
+        bh=kBnBFYR6R4WJeJBjRueKnLLGHnN7uMXt8Si6Rgx1Uhg=;
+        b=boirnOxzKUA1LjRYrVGKwHAl/cRSRl6XG/wi5wAfxxmLPTQLVe/XqyrNYv4a/+Tg3q
+         BNjs07ljgxDjUQNm83Fs6ZxOUysZ2UOkLS9yPYlb5l21K+PU9rCP/dThAPieViLESEyT
+         mEpcKj/fXsbBXVOL8qItiHw3jJaqOEM+YPVdwLb6FYY3FAoKfsHqSpDJUs0nGrRLaN9a
+         HHZ3YltVrvDdh3d0s1hKgOmXxd2qA2BspqgGNRzfsB/AoS97U+90QMFsKI7ZYmXgzqDd
+         FwgkRTuVxiWZ0fwEAZvBXY/WAzC21Vihlaa1sqy6UHhi+ZvhfQny22gL4oZ3SkhMfrCQ
+         vuHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797629387; x=1798234187;
+        d=1e100.net; s=20260707; t=1797629390; x=1798234190;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cw27Zbgl7Gmy9swYJoEayhsXzyKeAbhGqjR1w2HqB/s=;
-        b=om8K2GEdV015KP/fYsBq0AllfxyjyLHnbvZfwncki1F6X1Tqw4q5RLQ03dWDfxOX3G
-         cXbPxw9l/uq2AHWB6hwpkY7sSFfMwhNlY/sdeyhJT1zEIcZgHkqcDo4WNkwGOWahyfSf
-         VMl3BU3DqbtV/HtH40Y+Re6mzFY6k59pJ7ep7RP9gO9o+5huHEj0dhlpsWABs5Ybbcjb
-         czpFZlAny/VHP7jZEU5UgR+4+kmmv3Ouu/SzqPLLgGur+eTWaIqlmLGUpwSP+JFG82Qn
-         Kpz8Ktbyu8snyXeWyMma2j/L+SZOR5l47Mv7vwwBloDEIfw93EsD8wnQv/IyFe93uLFW
-         Yg3g==
-X-Forwarded-Encrypted: i=1; AL+hErFVOUJq7d8fJgPAHebtcFS6TdgNskUF59RBsHnzX+zNnLAQvEKfFLZe75Xde/ixqsdCerM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/TPeXgWHfp0HVh5iU0w5kNAOUZ8wi9N39y3L53ye5ztfuLYJI
-	mPlCg9zOc7z9yryysurZJbbv4+SQ1pyPnQA/zsdKudpyMwUVLadyiml2GWXiymjf7SPsNNV0GWg
-	v4ffG2PA=
-X-Gm-Gg: AZFdTZcConq//tiXcJdcGuTkbZrNZshFKlcApYFt5jnDIdWv5BQlFLLFDBn747sTmyc
-	mdV4gMYgHo/iyCBAo4Mgw7iRctCnUFvvij9fiefWEj0mU9aqBw7e+FBgg0oHvlionUCxz+mri7m
-	p9gp/swjj3gT/cxrByKwunWpRHicA4/C+fO0/D3BFWTd/VVZRwL3ePFTTkT1rX+WgfnfZKLITVi
-	HvpN6/aLMKtxIBF8WNBW7hvcY5vVdyxF2MOLbDuiSr7EqeMh2/TjLvuBK6SV//cGkqDFJTmR1x+
-	aDrsOFLjlyqO0Iz7IjV73sBq5dWYTEqT8upR/YKIb9xihJQYlCWIlTgVUl6/fJFuQG26GaJ/xiK
-	F6rMnpHvrD9eTCeNuMykVB+or/jJL/wiaPV4vc+tO8ZZbGGnzSZn5Vtwf0Kdma0PBAdCdwdMup+
-	rxwqsTeTplMfneRV/WJeXvGT0MkLgeePtMlkV+HPoX/1T8NfBUN+PikznxpkiKCnGDjIjSb5znm
-	F12xgA5/Qr/ruiumS3eiYf/CAAkNarGivX60JlfjGvLLNM54x2GeQTjXrVJpiuBf+m0Y0dzytVW
-	/rC/pWe5aBoF53nle7cag/zcK9z4jNAFBKjU3A2vLfnlCTES2tTFGHSJ7idhCBATGtaMc/SXuEA
-	YtqJ+bCOOhEUxnmCUksjbl36vxWsYADH/yHWyNEy7v4UyobgUbT6AircdhtaWsw6MRXljr92qu7
-	NnnRIDXqSWhUk26sM9tIkVybrw+YMj8t0bBQOg0zVgqYGkSgXLeTuDcGAuVRGRjvMt3fy3Q+KjU
-	h/OQR2VYOagcjL9UWVY1NkSbOszDfrdomqz6p/saJu3rz+mfc2bl+g2hbYwlhQn8SaCOw==
-X-Received: by 2002:a05:6a00:9497:b0:8f2:2617:d683 with SMTP id d2e1a72fcca58-8f22617e92bmr4004558b3a.53.1797629387327;
-        Fri, 18 Dec 2026 13:29:47 -0800 (PST)
+        bh=kBnBFYR6R4WJeJBjRueKnLLGHnN7uMXt8Si6Rgx1Uhg=;
+        b=VOluYBzqrVzfQr8lRoSZZ5Xf79E5eu1S93Y7jgj4Jhv6vvJvcIBP3qda8K1moL7CMB
+         ewJNEo429PH/ELdJAtPVZKSge0COnlUP+ui0UYh9zxRKbfqjOUbOt5pJaIXZWbCHKF1a
+         gjSsCNUaSm7A0aY4Yx0LtGYHKDqnNfQvJmQqKMYjTO5DSuOlDXr2xYD6ZQZgUkzWDUqN
+         pIV827cK0CUu34GdxP30qbdx/dvlF7VpbDXGgN4JObXSsfKPFtUJS9UBmSEPqLocmWaM
+         czXdV603UyoslMtiVtvwKTowbttHMMw6PQgSGMC+T30NEays8I7uwKCinBMSw5s+zpiu
+         FxiQ==
+X-Forwarded-Encrypted: i=1; AL+hErH54U2fZqJYiZQdpH7eOTh457GKZh5lp+b1VY3RByp7Z8pa9/5jsOpmRHCdTLo9+S80Iq8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDHOKrAALcYD44RZaMD4OadYoommk+y0YbEwEaCYjIhbfDw3No
+	OxwiGpauGB0zlvm/31QQko1l3cVbrOqIueHh/LU0/djZOrp/fiwe6mwRsN8logrShEk=
+X-Gm-Gg: AZFdTZfJlX0if5fhuO5eTsD78IYoJAHbibKk6+x23HUHEGgzxXLlMvBGutR74OnGX6I
+	iEhxpoeEHGOMPpVRVbalN8d+EgSVf9mSRb0vQd+l4VddNpSa8CU39zeZvwpx3p/d91QEhKlg6Lw
+	4MdMPiwIERaLtOgcM63BSLtWjbjAjFYRuQCk/Oq0oo8fGAsdAxL1hr4Gi/K3BAFNcAMuXd8+dBB
+	5QikBnrsLWdw6BxnH7BgKgwDKycX3d1sfGPUYVKHBV21tVAS/rGKoBz+6gb3RbZq6S9qyCk322w
+	tLNO71WVwf40SYADgaL3biW0adT9oUV/nU4TwnFiD+Ml45vOIbww4xDwiIU6ANR5LtPTjabjuRF
+	A9cJjhgsS1qmErsa8TDkLjQVSVTbJMMe1yqv3xyYKDdlFOJFEWGrz7PgM87QBRZtYasRUhDjAwA
+	b3FApl1uQeFDYfUdDn3VuO5dSTliOpXcejd8sSIBi+zD8+7RDqqESmWXGDNVij2FNAaeiEi5tov
+	CFEtzDBlzeTvYKqawJNNyLq8SCBTwIfpJokxSchXD30QSvdg35e56MhJjoPWt3ukc/O5Ywn0SVy
+	pU+t7OWqsIFdKogPTmO08m4XW1sc+mVySHM9f8F3+In5zf6fcZOIlpGQKADQWt1NabTlur7S6jt
+	EMVJy29+nmS9tS0nkfg48uEI2aNOdAQefxlHox8xtcSsIrjc971LNQZsQLrKi73SsMFPX5L+Q5C
+	T5dOCCYxt53NAfuPsUWUQG1rQK/0hDLNGHHqnnv1zKU4kAiK3tMljTAkZXeYA64isa/Qd603bvO
+	+EZwstEnbuy7TQsFmw6+445knyYyDeZpSsXSMvKdIWNzsZ3Q9fpriG1PuWJM1bRUJv05A==
+X-Received: by 2002:a05:6a00:4c8c:b0:8e0:6731:e683 with SMTP id d2e1a72fcca58-8f22c5d4e7emr3257063b3a.45.1797629389734;
+        Fri, 18 Dec 2026 13:29:49 -0800 (PST)
 Received: from langston-ubuntu.galois.com ([2607:f0db:500:3::2])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a6a27acsm12003772b3a.54.2026.12.18.13.29.46
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a6a27acsm12003772b3a.54.2026.12.18.13.29.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 13:29:46 -0800 (PST)
+        Fri, 18 Dec 2026 13:29:49 -0800 (PST)
 From: langston@galois.com
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -102,9 +101,9 @@ Cc: Langston Barrett <langston@galois.com>,
 	Helge Deller <deller@gmx.de>,
 	linux-parisc@vger.kernel.org,
 	Langston Barrett <langston.barrett@gmail.com>
-Subject: [PATCH bpf-next v7 1/2] bpf: Size the tail call frame when selecting the runtime
-Date: Fri, 18 Dec 2026 21:29:24 +0000
-Message-ID: <20261218212936.2353958-2-langston@galois.com>
+Subject: [PATCH bpf-next v7 2/2] bpf, parisc: Size the JIT frame from the program's stack depth
+Date: Fri, 18 Dec 2026 21:29:25 +0000
+Message-ID: <20261218212936.2353958-3-langston@galois.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218212936.2353958-1-langston@galois.com>
 References: <20261218212936.2353958-1-langston@galois.com>
@@ -121,112 +120,90 @@ Content-Transfer-Encoding: 8bit
 
 From: Langston Barrett <langston@galois.com>
 
-A tail call target runs in its caller's frame in the interpreter and in
-some JITs that don't support tail calls from subprogs, such as x86_32
-and arm32. do_misc_fixups() reserves MAX_BPF_STACK for a tail caller, but
-the depth is later overwritten with the caller's own. A target can then
-write below the caller's frame. With the interpreter:
+The parisc JITs give a program that makes a tail call a BPF stack of
+exactly MAX_BPF_STACK, ignoring aux->stack_depth. The prologue means
+to do this for tail calls, but it tests REG_ALL_SEEN, which the 64-bit
+JIT also sets for any BPF_CALL, e.g. to a helper, so any program with a
+call gets the same stack. But a program can need more: may_goto adds 8
+bytes and an inlined bpf_loop() 24 to the verifier's stack depth, and a
+tail call target runs in its caller's frame, for which the core now
+reserves MAX_BPF_STACK + 32.
 
-  BUG: KASAN: stack-out-of-bounds in ___bpf_prog_run+0x9e84/0xb490
-  Write of size 8 at addr ff11000105de7648 by task tailcall_stack/94
-  Call Trace:
-   ___bpf_prog_run+0x9e84/0xb490
-   __bpf_prog_run32+0xbe/0x100
-   bpf_test_run+0x434/0x940
-   bpf_prog_test_run_skb+0x11df/0x2e30
+In the 64-bit JIT the BPF stack begins at the bottom of the frame, so
+those bytes are written below it, into the frame marker of the JIT's
+caller. The 32-bit JIT rounds its frame up to a multiple of 64 bytes,
+which leaves 56 unused bytes below the BPF stack, so it doesn't write
+outside its frame, but only by luck of the rounding.
 
-The verifier also sizes this frame before it knows whether the JIT or
-the interpreter runs the program. When the JIT supports subprog tail
-calls it reserves nothing, so if the JIT then fails and the program
-falls back to the interpreter, the caller again has only its own depth.
+Use aux->stack_depth for all programs. This depends on the previous
+commit ("bpf: Size the tail call frame when selecting the runtime"):
+without it, a tail caller's stack_depth is only its own depth, and its
+frame would shrink.
 
-Size the frame in __bpf_prog_select_runtime() instead, which picks the
-interpreter first and calls the JIT after that. The interpreter gets
-MAX_BPF_STACK. A JIT without subprog tail calls gets MAX_BPF_STACK plus
-the 8 bytes a target may need for may_goto and the 24 for an inlined
-bpf_loop(). Not all of these JITs run the target in the caller's frame:
-ppc32, mips and riscv32 give it its own frame and just reserve 32 bytes
-more than they need. A JIT with subprog tail calls never shares the
-frame, since a subprog's frame sits below the main program's frames.
+Fix written by Claude Opus 5.5.
 
-This affects kernels built with the interpreter, i.e. with
-CONFIG_BPF_JIT_ALWAYS_ON=n, when net.core.bpf_jit_enable=0, when the
-JIT fails, or on architectures without a JIT, and kernels using the
-x86_32, arm32 or sparc64 JIT. Loading the programs generally requires
-privileges, but once attached, e.g. as a socket filter, they may run on
-packets received from the network.
-
-The bug was found by Claude Opus 5.5, which also helped test this fix
-and write this message.
-
-Fixes: 011832b97b31 ("bpf: Introduce may_goto instruction")
-Fixes: e411901c0b77 ("bpf: allow for tailcalls in BPF subprograms for x64 JIT")
+Fixes: c95e269773b3 ("parisc: Add 64-bit eBPF JIT compiler")
 Signed-off-by: Langston Barrett <langston.barrett@gmail.com>
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
 ---
- include/linux/bpf_verifier.h |  4 ++--
- kernel/bpf/core.c            | 12 +++++++++++-
- kernel/bpf/fixups.c          |  2 --
- 3 files changed, 13 insertions(+), 5 deletions(-)
+ arch/parisc/net/bpf_jit.h        | 1 -
+ arch/parisc/net/bpf_jit_comp32.c | 9 +++------
+ arch/parisc/net/bpf_jit_comp64.c | 9 +++------
+ 3 files changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index afb6fb2ba7..0415e0c653 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -2614,8 +2614,8 @@ static inline int bpf_get_spi(s32 off)
-  * frame may reach that deep. Only a JIT that lays out such frames may go
-  * beyond MAX_BPF_STACK, the interpreter's frame size, and only one whose
-  * tail calls let the target set up its own frame: without subprogram
-- * tail calls, do_misc_fixups() gives every program with tail calls a
-- * MAX_BPF_STACK frame, which a deeper frame would overrun.
-+ * tail calls, bpf_prog_jit_compile() gives every program with tail calls a
-+ * frame of fixed size, which a deeper frame would overrun.
-  */
- static inline u32 bpf_prog_stack_limit(const struct bpf_prog *prog)
- {
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 29a5dc2000..f9296d8376 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -3063,7 +3063,9 @@ static bool bpf_prog_select_interpreter(struct bpf_prog *fp)
- {
- 	bool select_interpreter = false;
- #ifndef CONFIG_BPF_JIT_ALWAYS_ON
--	u32 stack_depth = max_t(u32, fp->aux->stack_depth, 1);
-+	/* The target of a tail call runs in the frame of the caller */
-+	u32 min_depth = fp->aux->tail_call_reachable ? MAX_BPF_STACK : 1;
-+	u32 stack_depth = max(fp->aux->stack_depth, min_depth);
- 	u32 idx = (round_up(stack_depth, 32) / 32) - 1;
+diff --git a/arch/parisc/net/bpf_jit.h b/arch/parisc/net/bpf_jit.h
+index 074115c93c..8d1f8116b5 100644
+--- a/arch/parisc/net/bpf_jit.h
++++ b/arch/parisc/net/bpf_jit.h
+@@ -78,7 +78,6 @@ struct hppa_jit_context {
+ #define REG_SET_SEEN_ALL(ctx)	{ if (ctx->reg_seen_collect) ctx->reg_seen = -1; }
+ #define REG_FORCE_SEEN(ctx, nr)	{ ctx->reg_seen |= BIT(nr); }
+ #define REG_WAS_SEEN(ctx, nr)	(ctx->reg_seen & BIT(nr))
+-#define REG_ALL_SEEN(ctx)	(ctx->reg_seen == -1)
  
- 	/* may_goto may cause stack size > 512, leading to idx out-of-bounds.
-@@ -3142,6 +3144,14 @@ static struct bpf_prog *bpf_prog_jit_compile(struct bpf_verifier_env *env, struc
- #ifdef CONFIG_BPF_JIT
- 	struct bpf_prog *orig_prog;
+ #define HPPA_INSN_SIZE		4	/* bytes per HPPA asm instruction */
+ #define REG_SIZE		REG_SZ	/* bytes per native "long" word */
+diff --git a/arch/parisc/net/bpf_jit_comp32.c b/arch/parisc/net/bpf_jit_comp32.c
+index eea0a34a3b..6ca630886d 100644
+--- a/arch/parisc/net/bpf_jit_comp32.c
++++ b/arch/parisc/net/bpf_jit_comp32.c
+@@ -1483,13 +1483,10 @@ void bpf_jit_build_prologue(struct hppa_jit_context *ctx)
+ 	int bpf_stack_adjust;
  
-+	/*
-+	 * A JIT without subprog tail calls can run the target in the frame of
-+	 * the caller. On top of MAX_BPF_STACK the target needs 8 bytes for
-+	 * may_goto and 24 bytes for inlined bpf_loop().
-+	 */
-+	if (prog->aux->tail_call_reachable && !bpf_jit_supports_subprog_tailcalls())
-+		prog->aux->stack_depth = MAX_BPF_STACK + 32;
-+
- 	prog->aux->uses_arena_insns = bpf_prog_has_arena_insns(prog);
- 	if (!bpf_prog_need_blind(prog))
- 		return bpf_int_jit_compile(env, prog);
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index 82eb9185c3..3dbc5dbd08 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -3568,8 +3568,6 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *env)
- 			if (prog_type == BPF_PROG_TYPE_TRACING &&
- 			    (eatype == BPF_TRACE_FSESSION || eatype == BPF_TRACE_FSESSION_MULTI))
- 				prog->call_session_cookie = 1;
--			if (!bpf_allow_tail_call_in_subprogs(env))
--				prog->aux->stack_depth = MAX_BPF_STACK;
- 			prog->aux->max_pkt_offset = MAX_PACKET_OFF;
+ 	/*
+-	 * stack on hppa grows up, so if tail calls are used we need to
+-	 * allocate the maximum stack size
++	 * A tail call target runs in this frame. The core sizes stack_depth
++	 * to fit it when the program makes tail calls.
+ 	 */
+-	if (REG_ALL_SEEN(ctx))
+-		bpf_stack_adjust = MAX_BPF_STACK;
+-	else
+-		bpf_stack_adjust = ctx->prog->aux->stack_depth;
++	bpf_stack_adjust = ctx->prog->aux->stack_depth;
+ 	bpf_stack_adjust = round_up(bpf_stack_adjust, STACK_ALIGN);
  
- 			/* mark bpf_tail_call as different opcode to avoid
+ 	/* make space for callee-saved registers. */
+diff --git a/arch/parisc/net/bpf_jit_comp64.c b/arch/parisc/net/bpf_jit_comp64.c
+index c326fa737e..aab051df93 100644
+--- a/arch/parisc/net/bpf_jit_comp64.c
++++ b/arch/parisc/net/bpf_jit_comp64.c
+@@ -1121,13 +1121,10 @@ void bpf_jit_build_prologue(struct hppa_jit_context *ctx)
+ 	s8 reg;
+ 
+ 	/*
+-	 * stack on hppa grows up, so if tail calls are used we need to
+-	 * allocate the maximum stack size
++	 * A tail call target runs in this frame. The core sizes stack_depth
++	 * to fit it when the program makes tail calls.
+ 	 */
+-	if (REG_ALL_SEEN(ctx))
+-		bpf_stack_adjust = MAX_BPF_STACK;
+-	else
+-		bpf_stack_adjust = ctx->prog->aux->stack_depth;
++	bpf_stack_adjust = ctx->prog->aux->stack_depth;
+ 	bpf_stack_adjust = round_up(bpf_stack_adjust, STACK_ALIGN);
+ 
+ 	stack_adjust = FRAME_SIZE + bpf_stack_adjust;
 -- 
 2.43.0
 
