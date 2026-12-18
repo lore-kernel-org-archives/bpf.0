@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621571;
-	b=3erzcNbduqNwxD+AsmopkVMJnbcGl6T/9teMXY+XqbL74oPSOVdQqspM3FQkrHW83klw
-	 DIYbZibApwv4kZHYQzw+Xe5PJc+GMnKNCXlkiU2xcm41SHzCUDhzhtfgtyko06Nn6yk3V
-	 nJfbDuaOP5PQyMTgyxLCSQdQoA6Pg7mpYg12o0z4OXueZX1Jo/eGF3uZ+ATyq4sSjiCXy
-	 1+aFW/8Xl2GWAn3rUT2wYV+KrWS/fbUKsh5FNqlAilOfw0QdH3SNufjBadJB8KKgG4lLN
-	 Nv8YRxz/yEjLwGwG2Kwz/nQ6GNpy9E9PrTIQitHNTtnrwLcbRrvmWT3CCCfa3m73EiQ==
+	t=1797621581;
+	b=IPyMpieyEzUdZy0syEU+8VXGdXCJt96Ntw9TNdFkM0OpwPvgsmZEcOqAhbhb8fVOnesM
+	 8KW5JZXQRlvkFDSIZ6LM8kWaC0rCTwjJZKX4Fsm8/MBQP9vJeIcUZDREUOnd/HKEnucJM
+	 mCx4j8vzK5hwZueSfSxZTl8E2vjLSndes1UQ9mGIMY/le0qink+mnpStDP+RbZwvJvVVX
+	 Qd6XmD35hSNVDN49aawwghZAvlRlBkZ7IWFrQPQ/Ctm7LCXMHTIT+/yovLKG7d0sgYgiC
+	 QM3XyzUDlAS56MUwL5877po1Xem8oxXO3YA29MJTlUp1ad3KZHM+1STxUNr6km0vinw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621581;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6Ss9Xr0Z0JNtTTCqTWpbgCJo5dziVyNyTtFH4WfPweU=;
-	b=g1xO+05RyDNk8Qh9wmR6rCPv2k/T18hrk51GA3CLNqWK4ewTcajUZFLuQmLj5t+1Bgwy
-	 G3GoC1ii621lrhXnF6++FUu4CRrcxQACzknrl2gysBBC+GepV8r6u2QJVUzjVKlSY//jr
-	 wBUUBpm+iaejoX0B+7RNExCHvhSBu4AsjlixJqLr1oe6dMuNOxaXgPi+dfmOmr5ALckBf
-	 L0vKBmHWXJ1Ybks2xgU17iT/bqObuBAdQmpEIoJzRxUOLoGyYmtZIWLMmSb2UYF7nKKbh
-	 lxt6iJf+cO3VZAz7caFBtuI581CvyU5520MwPx3Xq2ZWjqDYm1AYbz/M1YGQ2vH7nCw==
+	bh=HS3O8LNm4aeW+iq8cdo4B8mWoYtSwzblZYJwwHpNing=;
+	b=Yck4dogKUUbYAIh3Ri8j5YyXWGftzN8O5PHtFM+T4ZMygjSH7T/wj+XFK/c+Kl5lh+Ha
+	 /fXKRaV52qAh7GHMbWGDAPRqkI/mDlSdWkCUI+V2A9hGBAyAkQA3N+xhTCYTM7YTrpsR8
+	 PJRfdDmKUBhKPNs2cdWxXxJJpzjlRB5QvooT8kDfXHIRvMIMb4BS6zVXGvoOrP38lKWjx
+	 xPBqclxiRMgwj46ZWxRN8M+KIOwBtfnHtnJwC2Mq7TYLQJ+9lLtEkI87n/eOQ6TnbiqE8
+	 47g9VfDAa2tRF1xaMMUw7QFNwep9cLiKkrjCzWRCR8NGoS/NEHwmPGBqcaAwyFEJLvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opX23Z0X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVV8puQM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCEA606A32D;
-	Fri, 18 Dec 2026 19:19:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1CC60A260F;
+	Fri, 18 Dec 2026 19:19:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opX23Z0X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A3A1F000D9;
-	Fri, 18 Dec 2026 19:19:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVV8puQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81FA21F00AE8;
+	Fri, 18 Dec 2026 19:19:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621571;
-	bh=6Ss9Xr0Z0JNtTTCqTWpbgCJo5dziVyNyTtFH4WfPweU=;
+	s=k20260515; t=1797621580;
+	bh=HS3O8LNm4aeW+iq8cdo4B8mWoYtSwzblZYJwwHpNing=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=opX23Z0X46dgdiNSb53QkeJCWaEuJoa8+U4Q2zC1jE2pDICN68cHvRDTlU/BhD8mi
-	 qJXGI7pfJN21T+I/vTaU+ymW7jZfRAeO1I1+Vv+rPYqO5V7vMHNNeJIHKWvJcfhsm0
-	 mQbWNzzsIkhE5QVeZr4qTaErybf/XJPe8pCDpKVCaCwt19u4HrEtWQ4dF5YlyoT8oL
-	 OtJnRQP1EkX7wLoL4QdLS21eTjEfEJHBF/tXgzTuRR0sDoSInHRal5Fqhun+BUijO+
-	 8JYKE+3RIMY97XNGiPmx5F42LSTVl/7Y8TCa1lPt+/83+5fN6j39NZuDOQh4eS2Zu1
-	 O3TtXqcdOi+jA==
+	b=KVV8puQMG9KZIFhKhw2S8hHk5qnAD5HQvrQgeBWlrF8AOcQnyzG5wapaf/aE+3lw+
+	 9S5W8RNP42ixL3T7ncHOFLRZC142J1bjaFfkbOaNXHTY5pC8sJxVxJt+RlRt8+lVPl
+	 nUUO5gwHeDRWfs3SwEtoVneQA8NnF1KyRCvBNFjSlWJXw1s+gcuGYXuwUaXcJSdHpC
+	 AbeVAgbeSfxwQ2kxizSlPQCzFfpxtLd1BzjGblyMYA8SxjviFTnsp0/YEHfmtM79g9
+	 8gTAYh33tzk5jBAc4QxVpdwSBpNbgcw3HVNkN1iaRQnmJ/d6xxU9p3Z2GN7mDNYt/h
+	 a8M59HGcl6Ipw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:02 +0100
-Subject: [PATCH RFC 04/83] net/smc: account for the first chunk if the
- second fails
+Date: Fri, 18 Dec 2026 20:16:04 +0100
+Subject: [PATCH RFC 06/83] pipe: annotate racy checks
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-4-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-6-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -69,83 +68,82 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  linux-unionfs@vger.kernel.org, linux-doc@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, linux-mm@kvack.org, 
  Jens Axboe <axboe@kernel.dk>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, 
+ syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2484; i=brauner@kernel.org;
- h=from:subject:message-id; bh=xpatf8yRgxCLm/W2D2NoG8j2FGZq3kRYhj7JIqQLasM=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYakBgIsRJmSndHgkFPb8a1AZxS7161SG7+W8
- Bv3Pqmjz7GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGpAAKCRCOsFbVPuyx
- LQKJEACK/R7/Xoq76RpASQmIrFKcAbSNRswMboe/kDJT4wNXdov+y4VdbuLp412e+Orks7MLPCF
- VzR/o9fnX7qJycCXPwGp3eIxyqJc+1tD/rpEiaBCv9TI9xylRlQt7qWcaD6WBUJCL1fRpWRcy4N
- MX4UwSh93MHBCuN36plf8B2Ama0eJH4p1tONnH0cd96iAi3qDb8+DeXzY9C6KUHitwV0OHAB/+w
- h28H2osa+CeK3eNtIKNgg1Zi5HF2riOgM2526oreJhwWmLAjs4nNu4+9MP+WNuCINAgrl8LiFPZ
- gIrM6z7Vw87PZLXuxhrB5isYDUI+AG/U0cBqZOp922f/R+jb5HwztXG2MfISXj0+u7sRhwIUPkW
- mFKOLzK9Pt0hEtHLsMsaNR9GqMr4P0VBT8peyYZWdPsUSzS7GkcUWHa722JdCxulCJdoY+HyG87
- U9PUBcoXcnhlaOAQ8xqVguwjkgLxrhatOIyrnX0nyCGdBTsxI5eREZZTHHWcKHkLftiUDIvTS/e
- QdIk+jJN6wLbI+S9u5G4VIDq5CLGL7Lj9TnMZ2Jh7R88M1VNsx+HuQPahlwgPSKyf5dOUIdFtvg
- uYTSrQHa5JQ691zDFTj2U6N/uYWMcdT8u22Nv0wlrDsnMVqxUJAsFHLtvrArW3nMqPcAJbYCfTi
- DmDTzA3xubZSslg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2211; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=7xWbycVdaQ+kkEUSjVpBIO09U3iOViHlciUNyH2wICY=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYaneWB0OTFbpyLx1S0Ro7LrF2eXYtOrJUJiV
+ Owemx0mpeWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGpwAKCRCOsFbVPuyx
+ LSH6D/0XVOvZbJ5WD7l8ULYybNs99basBBmD9Uh7Ej3akI3uIgs5Lwz7Y91kqZqXfZAgak+qBVp
+ MsW2gtRvhHMbiOGnad+vhOeDex/8Kz6WfjPJP7WUwv14zSUOantOrmAShzR+IjmC8TSRL1novML
+ DeIpOpcHx6g+LJUSdiVtSsRvV/x6htL50nTr7aToQGCBR9fRjZbGf2TRPMvBKcrNQjwunOfEYQ/
+ dstZMAORRjT1OOfTDl5XQ1mxLol1Ve2+EP5PoBjVsekUAVVRJAgNBUdQA7HwNTwjhaoELw9XdC0
+ 0LNpmZV/Ylrh2CoEkMT+6bahF38w5YdClX/PaMlPakru1WQT5pjaAGPU7pIZ6FZkr+l+gNVtzae
+ YxYcuOcNdVzZIjdZ2tMBljXFXQNGC43i5dc2oUF646Lz+P8dtK2RoH9tWHduRuvidQPF5CvzD/1
+ 5N856E9wiCzqsFSD8woJS6BTM8HLa1HyqXgUj3wHDqCDHdBZXn2/OwNDTWd2uP9NlT9sgQ2ko2u
+ N/Keae3z0lih6ILo5fQvU35A+40UwL5Wf+2eXPCwKnfWVOWuZcJ1ok7CGrsS5oZNlYFG9jKFmZK
+ 7L9+qaDzOK1kI4QAegYik5+5j8XGNl6vmiTk7upF5LdT6GOAh4YyXjjsjIkawEI0gM7fxZeGGfl
+ yVY7lbCE2A5baeQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-When the data in the receive buffer is wrapped around its end
-smc_rx_recvmsg() reads it in two chunks. If the second chunk fails it
-returns early. read_done counts the first chunk at that point but
-conn->bytes_to_rcv isn't reduced by it.
+pipe_poll() checks pipe->readers, pipe->writers, pipe->w_counter and
+pipe->max_usage without holding the pipe lock. wait_for_dump_helpers()
+does the same with pipe->readers while it waits for the usermode helper
+to close its end of the pipe. That's fine as both check again once
+they're woken. Annotate these races by using READ_ONCE() like
+pipe_readable() and pipe_writable() already do.
 
-For a splice() the second chunk fails if the pipe only has space for one
-buffer. The first chunk is in the pipe and conn->splice_pending counts
-it so the next read starts behind it. But bytes_to_rcv still counts it
-as well. So the socket has more bytes to read than the peer has sent and
-it hands them out as soon as the reader has taken everything else. These
-are bytes that the peer hasn't written yet. And once more bytes are
-spliced than the receive buffer holds the next splice() starts behind
-its end.
-
-For a recv() the second chunk fails if the copy faults. Neither
-bytes_to_rcv nor the consumer cursor have moved so the next recv()
-returns the first chunk again.
-
-So if the second chunk fails we account for the first one. We reduce
-bytes_to_rcv by it and for a recv() we also move the consumer cursor. A
-splice() returns right after that and a recv() returns what it has when
-it faults again. This is what commit c0703534b223 ("net/smc: queue the
-copied chunk when smc_tx_sendmsg() faults") did for the send side.
-
-The selftests for splice() from a socket that are added in a later patch
-have a case for this. It sends 1 MiB in pieces through a pipe that has
-space for one buffer. Without this patch the splice() behind the end of
-the receive buffer returns 4096 bytes when 33 are left. With this patch
-it returns those 33. This was tested over the SMC loopback device with
-KASAN and lockdep. SMC-R wasn't tested.
-
-Fixes: 9014db202cb7 ("smc: add support for splice()")
-Fixes: 952310ccf2d8 ("smc: receive data from RMBE")
-Cc: stable@vger.kernel.org
+Reported-by: syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/r/0000000000001d314b061fc9d5c1@google.com
+Link: https://lore.kernel.org/r/20220308025820.2077261-1-lv.ruyi@zte.com.cn
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- net/smc/smc_rx.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/coredump.c | 2 +-
+ fs/pipe.c     | 7 ++++---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-index 4fc91a42f973..55cb224b9058 100644
---- a/net/smc/smc_rx.c
-+++ b/net/smc/smc_rx.c
-@@ -527,6 +527,14 @@ int smc_rx_recvmsg(struct smc_sock *smc, struct msghdr *msg,
- 							smc);
- 				}
- 				if (rc < 0) {
-+					if (chunk) {
-+						/*
-+						 * read_done counts the first
-+						 * chunk so consume it
-+						 */
-+						copylen -= chunk_len;
-+						break;
-+					}
- 					if (!read_done)
- 						read_done = -EFAULT;
- 					goto out;
+diff --git a/fs/coredump.c b/fs/coredump.c
+index 82ef9d115999..f3d7f2b58402 100644
+--- a/fs/coredump.c
++++ b/fs/coredump.c
+@@ -607,7 +607,7 @@ static void wait_for_dump_helpers(struct file *file)
+ 	 * We actually want wait_event_freezable() but then we need
+ 	 * to clear TIF_SIGPENDING and improve dump_interrupted().
+ 	 */
+-	wait_event_interruptible(pipe->rd_wait, pipe->readers == 1);
++	wait_event_interruptible(pipe->rd_wait, READ_ONCE(pipe->readers) == 1);
+ 
+ 	pipe_lock(pipe);
+ 	pipe->readers--;
+diff --git a/fs/pipe.c b/fs/pipe.c
+index 4c1122597a3c..b5eea3a991c9 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -728,18 +728,19 @@ pipe_poll(struct file *filp, poll_table *wait)
+ 	if (filp->f_mode & FMODE_READ) {
+ 		if (!pipe_empty(idx.head, idx.tail))
+ 			mask |= EPOLLIN | EPOLLRDNORM;
+-		if (!pipe->writers && filp->f_pipe != pipe->w_counter)
++		if (!READ_ONCE(pipe->writers) &&
++		    filp->f_pipe != READ_ONCE(pipe->w_counter))
+ 			mask |= EPOLLHUP;
+ 	}
+ 
+ 	if (filp->f_mode & FMODE_WRITE) {
+-		if (!pipe_full(idx.head, idx.tail, pipe->max_usage))
++		if (!pipe_full(idx.head, idx.tail, READ_ONCE(pipe->max_usage)))
+ 			mask |= EPOLLOUT | EPOLLWRNORM;
+ 		/*
+ 		 * Most Unices do not set EPOLLERR for FIFOs but on Linux they
+ 		 * behave exactly like pipes for poll().
+ 		 */
+-		if (!pipe->readers)
++		if (!READ_ONCE(pipe->readers))
+ 			mask |= EPOLLERR;
+ 	}
+ 
 
 -- 
 2.53.0
