@@ -1,75 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797631843;
-	b=EhZnK4xjtlfClq+xoeBTa1hV6lZkyeTE6mZ+HA0dG5EAl7HuBGY9Xck7rVu72MnrLe2Q
-	 n3RWgqqEIlCF1Nz/XjATJhVjmsQG7YG50cI9DVKfvrWjj1xg6glv4qTAvWhMpndjvDGo4
-	 gaDr54O4QPjJyoN0EgKmRR3U+8YiXZcTb0owgwpUYlL5sxD2DGsViKS6r+dd4sg0nWWn7
-	 n3EhDZKnkCT/D+vCX6ZzjWhlK/3RFCVuHaXGPWCXuWZ+bCeq3qtgqgo3qAeLsxVbUdv6s
-	 soxAc50Sl88N9ai81wJtxWN/6yy/xAQKfKLpR2LAAQvkAVYJsXBKDvIcVPdYmmEgiJA==
+	t=1797633443;
+	b=CGczMtF9CQ19gZ7QJDlRoiUixrzMEoCBnJOGeAR2HpXlqxxbBMJZDldGQD04xQ6Jp22G
+	 8SvO052Z5IbxSsqpYtXMJXA21U+ep8rXheS4Yx5UTR2kczYArBjB9JEDPVk0BnuQHW2da
+	 SFC9RXEE3BZy5BVjNxFyfu/T104Gmnr55YK5fqkPds/Q1m2esn20SJ35yBYP8KYDKUiQT
+	 6JFOtn8ljtV/bSKWR3OVVctzIvbmJUx19a0Io8W/iJb0QG7qNtsYVBkJaubIuYROwBp2C
+	 XFOai+Zz1j8suJCdmQeZFIDpUvpCGzHquoI9C4ioohBP+x717iaUUIW0aRkJP1iCQDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797631843;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=coP5UQu1lNVS8ibKHRBsH4f9kHvmmRdzeZqM44vJUKQ=;
-	b=HHHqvf+eWhTSxJHYmLarepcDyIgUu1+KXC5Y++O+lGGKwFrFv04Qb7xmbzQzIpJO/Tjb
-	 Ty4EwgVXrA+6pwS+y2xHa/rmClqzyArr/ePn+Ck3YkzxwMpJirD6thLeXDX9thBx9cWbo
-	 /v1AE0pWJUAYfWcx8jeZz9Y94jhc1/BH4TtUcZp/r19BbeeqrrKVNPU2luizjhbm4Ym+G
-	 uaSXZMzEdzy4zaF+pFGkp/W/DzyzlvEI0ZSvdAvzIRFIXVItgLYNlVBXB1i70LNd83qmq
-	 BfBqs+OAYf4f7Tq8OubVzBFX98BGY6akZRDzfI1v8kFLAEH+gH6iIN8iqtzAReUUcnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633443;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=CokwSLcg/NBOt5a/bXNNzUyC+XCAyFEwoSmkhi4CbIA=;
+	b=PhA0fBJPBwE903ls4An3PwwRj9DfZ9ENFNcn/baNlgweoQpNyDAawbpDxRMtCVMZ0USQ
+	 dav8Ipb2MLX1nNlYkIeNjv+OeYNYjGh6WEuXKVH5a5ZvkeqrPtD3ze5Xs88ns54jfPk2r
+	 jjyfyaE7W3OXvQo0fzpvzRtNu1oYMJ4jSeGSt2+GBK+/8ndH+FFZZvsYXJNGYRPBuSpen
+	 Aw1StMCSO/TRPQDOmdG4TwsVg1EVqI+TtRJlGoSLi8U1eAaXTEiiNrA4mC7eO9mYdeUOQ
+	 6Kqu07TwHU7Sr+V/EpuRkhHPeEVre/QqcvaeTcgnwoLZdS9fY2SyWo1J/QzC0d0BysA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--joonwonkang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YPgqYL25;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFwPOreJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D03D8606A334
-	for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 22:10:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D03D8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--joonwonkang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 276FC606A32D;
+	Fri, 18 Dec 2026 22:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YPgqYL25
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd60e4e8bc3so1834294a12.1
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 14:10:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797631842; x=1798236642; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=coP5UQu1lNVS8ibKHRBsH4f9kHvmmRdzeZqM44vJUKQ=;
-        b=YPgqYL25V6F0FpgVkXxlGXvYcxnE5wXluHDIEV/4Fk44Knxh2EW5/vmHvmGhn7eMjW
-         M8OQcFAn/fM8RSKkxi0loKjGjtPX9lWMsSdY2/9gNKGe5Gz0NhdcLuAca/sv1N+2cC7a
-         JTfensiv53jjZW78vmpX9TsO5FmYC6KBxqyPO4rGifbSIzRDpu25zSfSay7cpLep1PW0
-         eWA7g1VZpgNaWBzB+z2gyyEoLhvyfnt4+5YfoF1jwrki90tNru1X+eg6cfF9pS1VmSaI
-         Ftf2VME8u0k8DcaXHAcKP50rurhX90egEu+cOsYo06yV+Tfl7+NZZjLQMAlf29RBv3SR
-         Pisg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797631842; x=1798236642;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=coP5UQu1lNVS8ibKHRBsH4f9kHvmmRdzeZqM44vJUKQ=;
-        b=LQvWQa8im9d3fWF79Ag2KnmT1gFGl8R0HTgp0V46Yl0RI9gJ8KCtcS0+uosrBJ2Oot
-         pGHyzSewLbX1ffu2WS5ey7N78G7qk+5EdPcm2gkmI54hRd5QZJVeGNOwAXBrgRzRzKUD
-         VtLJXYvYsH44XjmtRmpc+aDPGCBnJjr3qLRNuTgGKT5nyexwjRBenkhLDX0hzEqn757f
-         Q1i26Xp+C0ghg2iM/kgYc42XTO6PdKMuOmPWFfqTFDGa5QQjk53NQTuJwYdnuAkb/nTa
-         LqHdZYLO/i/6htyb7sTAsCVIqatmpoTECFUP1i8iN4EoBLxzTWfvMvuB9VHJDFgjdQEQ
-         QOQQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPDAEtvDn9yadOqWZUX5C8wlLVjRq6ZGY7zlkrRGxpcvkykDB5LqHYlIzY7zWrE0Hi5DM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbm3x5Z3ICyQpFTzuEi5lq/Zi3XsDXA4rhDZBsusmmbUQrPgN/
-	ij7S8Bp8AF8v9ACPrWnNEH9ho9vxVvSq3x06dCUtHAgsG/rPjOznZ/k6z0dFLvaiQKkv4aJVszj
-	Eo21uYbruW+vYJB22NBWnWD0fBA==
-X-Received: from pgbeq4.prod.google.com ([2002:a05:6a02:2684:b0:ce3:e5ef:ffff])
- (user=joonwonkang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:3b90:b0:41b:352d:8496 with SMTP id adf61e73a8af0-429e85a633fmr7403992637.45.1797631841849;
- Fri, 18 Dec 2026 14:10:41 -0800 (PST)
-Date: Fri, 18 Dec 2026 22:10:40 +0000
-In-Reply-To: <20260910-bpf-meta-inside-skb-ext-v2-1-0b21e42180b0@cloudflare.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFwPOreJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31BAC1F000D9;
+	Fri, 18 Dec 2026 22:37:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797633442;
+	bh=CokwSLcg/NBOt5a/bXNNzUyC+XCAyFEwoSmkhi4CbIA=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=bFwPOreJxdWkl8ZHFn5YUZJ3pu0cP8RLYG1OWfvwDU7hPNJ/E1bigtj0lbjjOq5vw
+	 gQdDebywPon3NpKgNldw219s930EzMf9AKo2jCqQK7C8GnZaXW3Tiwi+w2qZewwdfR
+	 4uoC3aZtWfOuSCVyTsQy0r4Z6/rtlJRmKdVcTnutHAYT+86X5HyjN9lorr/jc8onrG
+	 gGJDWfnunHJyVNmvNko+jYKUt7/A4Fx6C49QnniiSn0oWKvPviKsdXOHXQsGz+SOfy
+	 uOowz+xr6wvYU8eurkoCLjr8saRDihlgeGaly6DzrYKuz0gT7kaivoxIZmjvPJUcyn
+	 iLW5DToqFWp0A==
+Content-Type: multipart/mixed; boundary="===============4832933845164086326=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,42 +48,77 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20260910-bpf-meta-inside-skb-ext-v2-1-0b21e42180b0@cloudflare.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261218221040.94340-1-joonwonkang@google.com>
-Subject: Re: [PATCH net-next v2 01/14] bpf: Introduce per-packet metadata
- storage for BPF programs
-From: Joonwon Kang <joonwonkang@google.com>
-To: jakub@cloudflare.com
-Cc: 163wangjack@gmail.com, andrii@kernel.org, ast@kernel.org, 
-	bpf@vger.kernel.org, daniel@iogearbox.net, davem@davemloft.net, 
-	eddyz87@gmail.com, edumazet@google.com, emil@etsalapatis.com, fw@strlen.de, 
-	hawk@kernel.org, horms@kernel.org, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kernel-team@cloudflare.com, kuba@kernel.org, kuniyu@google.com, 
-	martin.lau@linux.dev, memxor@gmail.com, netdev@vger.kernel.org, 
-	pabeni@redhat.com, sdf@fomichev.me, song@kernel.org, 
-	willemdebruijn.kernel@gmail.com, yonghong.song@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Message-Id: <e2f633f0ad5188bb4751daea123dbf51b98859c06ad1c1e61e5ce93949ab64e4@mail.kernel.org>
+In-Reply-To: <20261218212936.2353958-2-langston@galois.com>
+References: <20261218212936.2353958-2-langston@galois.com>
+Subject: Re: [PATCH bpf-next v7 1/2] bpf: Size the tail call frame when selecting the runtime
+From: bot+bpf-ci@kernel.org
+To: langston@galois.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com
+Cc: langston@galois.com,bpf@vger.kernel.org,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,maciej.fijalkowski@intel.com,James.Bottomley@HansenPartnership.com,deller@gmx.de,linux-parisc@vger.kernel.org,langston.barrett@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Fri, 18 Dec 2026 22:37:20 +0000 (UTC)
 
-Hi Jakub, thank you for this patch that I also need for my work.
+--===============4832933845164086326==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-> @@ -11824,7 +11831,8 @@ static bool is_kfunc_bpf_preempt_enable(struct bpf_call_arg_meta *meta)
->  
->  bool bpf_is_kfunc_pkt_changing(struct bpf_call_arg_meta *meta)
->  {
-> -	return meta->func_id == special_kfunc_list[KF_bpf_xdp_pull_data];
-> +	return meta->func_id == special_kfunc_list[KF_bpf_xdp_pull_data] ||
-> +	       meta->func_id == special_kfunc_list[KF_bpf_dynptr_from_skb_ext];
->  }
+> bpf: Size the tail call frame when selecting the runtime
 
-This check may invalidate the packet pointers more conservatively than needed.
-For example, when a BPF program gets a packet pointer and then calls
-bpf_dynptr_from_skb_ext() without BPF_SKB_EXT_F_CREATE, the verifier will
-invalidate the packet pointer anyway although that call is actually not meant
-to change the packet at all as the slice returned is read-only. So, can we mark
-it as packet changing only if the call comes with the flag or the flag is not
-found?
+TL;DR: Commit message understates the cost: on ppc32, mips and riscv32
+tail-calling programs may now reserve about 528 extra stack bytes per frame,
+not 32.
 
-Thanks,
-Joonwon Kang
+>     A JIT with subprog tail calls never shares the
+>     frame, since a subprog's frame sits below the main program's frames.
+>     [ ... ]
+>     Not all of these JITs run the target in the caller's frame:
+>     ppc32, mips and riscv32 give it its own frame and just reserve 32 bytes
+>     more than they need.
+
+> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+> --- a/kernel/bpf/core.c
+> +++ b/kernel/bpf/core.c
+
+[ ... ]
+
+> @@ -3185,6 +3187,14 @@ static struct bpf_prog *bpf_prog_jit_compile(struct bpf_verifier_env *env, struc
+>  #ifdef CONFIG_BPF_JIT
+>  	struct bpf_prog *orig_prog;
+>
+> +	/*
+> +	 * A JIT without subprog tail calls can run the target in the frame of
+> +	 * the caller. On top of MAX_BPF_STACK the target needs 8 bytes for
+> +	 * may_goto and 24 bytes for inlined bpf_loop().
+> +	 */
+> +	if (prog->aux->tail_call_reachable && !bpf_jit_supports_subprog_tailcalls())
+> +		prog->aux->stack_depth = MAX_BPF_STACK + 32;
+
+Is "just reserve 32 bytes more than they need" accurate for ppc32, mips and
+riscv32?
+
+These JITs tear down the caller's frame before jumping to the target, so a
+tail caller there only needs its own stack_depth.  For example, mips
+emit_tail_call() calls build_epilogue(), ppc32 bpf_jit_emit_tail_call()
+calls bpf_jit_emit_common_epilogue(), and riscv32 uses __build_epilogue(true).
+
+bpf_jit_supports_subprog_tailcalls() is false on all three (ppc32 returns
+IS_ENABLED(CONFIG_PPC64), mips and riscv32 use the weak default), and they
+all size their frame from aux->stack_depth.  So a tail-calling program with
+16 bytes of stack now gets a frame of MAX_BPF_STACK + 32 bytes.  Before this
+patch the end of bpf_do_misc_fixups() overwrote the MAX_BPF_STACK store with
+the program's own depth, so the extra is about 528 bytes per frame, not 32.
+
+The "32 bytes" figure only holds relative to the MAX_BPF_STACK that was
+reserved before 011832b97b31.
+
+Could the changelog give the real cost for these JITs, up to
+MAX_BPF_STACK + 32 minus the program's own depth?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50394111354
+--===============4832933845164086326==--
