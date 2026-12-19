@@ -1,60 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797652114;
-	b=qORxNRvUjZAsTqQZICQ3Y5N6qfWfppekUUmXl0KUxuMia72uMdpMNu/NuyKKjJRE+XtY
-	 MpM5AZ1MhBfI0BulPAFfuqSLzrv7rM2R4yYMR1KmfMY/qL1VrPHN6zB2ftvR25BkX5jww
-	 iI/V9kLo50qxrrdcDaJFgkTm+3oaFbqi38WMtpjfKP8My6e6u6CkyCpq6MzbJBbBmNsHQ
-	 uMQ+4pUEfOaOKEu9bKPhTeCqPGHHy05jfyr1i3EaO+a7fipkHGT4Sk6AKHeefyjFCzyHe
-	 yHthrNKZ11HRE0zHJx1Ys4qasfJSAdv7JPbmbCUDQgql9Xa348CTA226fQN7id6VQPw==
+	t=1797655620;
+	b=QkLqWKgfDcqXFXSYldRbbMG5FJIfQjy+oWtHLUG3l8ZEy9Y5+oiK3bOcCDwiiKrKUkAu
+	 EZh+nHUp7+ACb5rp3SFChS4pIrBOwvoEx6nXt5l4l47lP5sVDUJcFSuZPRBPi+Hg7U1Ih
+	 eaiGEJJI+q4YmQsr+xGKyVHxVPveQlEJfmtfecCo2Lmw7qIj8KXpnMvbH5pbkATXLOCao
+	 nUaBglpfnUlxAn9b7Z+7SR86duQU1YbxgdsEJlJJxoRXss6UchtqjK2IzkUUIKgXfk1He
+	 lZVFzHAZ1Mp9TY7IueiXOPz41wJt6DYJ8DuVNwakj5V3Mx/BS7Uu+kmCUVPv6R6q4uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797652114;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vfz/FzcAROIBFR2Io0yHfztWbf+bHIoOTs8HwImyIhw=;
-	b=OFTfbiTPh7yRsCQUJTEyQ+17oSuJW/Q5U7vxpqxq38GpAtpyyjDHWnF9qrZKUF3sdvvp
-	 3sTIGPSRZ2D0ym4HCglwAuyK0nmAVqnYb6hdeKRA/QP+hJH/u4sSBuBtTmr5ngH1BQ/Gw
-	 ZcfgZyEwAwYSeuO3M4jl6jN9WuheIhm/Vwl4andOyrZhcRUuvtpxPrSuqnBgWV5YcyRuj
-	 IcaLA61wEmQeP4z0J39ZLM1Ul+HHO3DRa4hONcFQQSeIkMVLxktdDNTf4ToUVvESVCtsd
-	 TmesYC+rf1lyY8SPnHtCm20dm/fBZElHbHh4WwIzPQflEl2ihGFZOqhYZX4YkmNMcdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797655620;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=niRticnW5RG3XOvKRhZtDlKbwK0JECrTjQdoNSu3vGI=;
+	b=GWJCQVzTieZ8W/mWAHLyhb4GXTOSQLFlZExPdL564uh7jFplKnnJ9FG75n3fC85CGBRO
+	 55YSB4mwim2kLhN8UZAZTiZ1jrqs9OqsMetnthB4Ox4h8RYKhG5CwR6u0R5OsGL84LGM8
+	 HCKVP7r/IoxWtO0YDHv+DnXkRu01pPPfxO3zSVKRvE+7smjgUIqm2+PhID5xe9oGV8U6n
+	 p5BnFSxJVktlVJ8PqsJY1cIbkc5oNWQQF5FCbqsa/aA3wNblwgnDKNm3Ru9AEdFHKKkdC
+	 2xZbwr5A7T65Q78YfJRg6CfS34SOSq7UBIsH723NZ5hway5kjTEw2+vpgpcqFOnIDjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=Ro8mt0Jr;
-	arc=none smtp.remote-ip=79.135.106.25
-Received: from mail-10625.protonmail.ch (mail-10625.protonmail.ch [79.135.106.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SDTZ68ng;
+	arc=none smtp.remote-ip=209.85.217.42
+Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com [209.85.217.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD1D606A32F
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 03:48:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFD1D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A774606A32D
+	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 04:47:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A774606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=Ro8mt0Jr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797652111; x=1797911311;
-	bh=vfz/FzcAROIBFR2Io0yHfztWbf+bHIoOTs8HwImyIhw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Ro8mt0JrpCbau+q3mSoQnKi3XJxBOa7y7YRfG4Qwu3D7CwlCc14Y2WRsjXWnf9Xpo
-	 /RHTd342ZQaHMnoapSZCVu2i/yyYyFOP4vfU2BiqeMyrg+v0V2msKknEc2j96VAXyb
-	 5KtSIBPYbAAyvhLyxVeK8RyDqafqPe8OBZwlRWXwF9awPNt5uVC9KE+BtqQbq2U0JB
-	 1l0RoqTozdvVGHIEQcYTVEkws3PP3ssSWsd9tOUWCmi3ozDtrd5zCcnxZ2+9Ua+dJV
-	 HKn6ygGcF91Zn1miieNbYtcQtNf/jSTS4vpeJxJRbh9LQg3ebUMiuo4pj08K8W7W0F
-	 KYv0YRHHy7Upw==
-Date: Sat, 19 Dec 2026 03:48:26 +0000
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, io-uring@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] io_uring: defer fput for bpf_link files
-Message-ID: <20261219034738.2729132-4-arsenova@a7snv.com>
-In-Reply-To: <20261219034738.2729132-1-arsenova@a7snv.com>
-References: <20261219034738.2729132-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: b5eecbf552b82563779f6b6429fccfb4fa1e7f0e
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SDTZ68ng
+Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7cc3eb09dd2so836946137.2
+        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 20:47:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797655619; x=1798260419; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=niRticnW5RG3XOvKRhZtDlKbwK0JECrTjQdoNSu3vGI=;
+        b=SDTZ68ngO38UICICnuDe50+7YxvY6ydFbDSRT1KOFeBymODMO+Exqni72byJocTh+o
+         s1/pC8cSbiAInnwNJvXQx1zKxakkQHOzYySaP72pry466JAC1dLSVRdI1Php5RHqep//
+         mqN3U1q6n8qM+f2sCw27Ojto4xTuqDTXB3q2hqjEE4k0R3XhJg7zwoif2wOsJIKvKSMS
+         4oRWZ/nSaS++XeVUCphWpgY6UdJ819K2aj4gCq4AtGATy9qLm0XgZH1I6pDkEjA/MHAN
+         CUGr70bSUK1SzHWlWcIZR5y9dQ91Wos6isiP9esp5XSoNFHm319+T76SXCWkPc+CAgop
+         dorQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797655619; x=1798260419;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=niRticnW5RG3XOvKRhZtDlKbwK0JECrTjQdoNSu3vGI=;
+        b=L/yhja9gDeY+shonElm7kz0PpfcW/ilV5TLNOZbw7L4ck2MGdyFgzlbF1sBceA3IlX
+         5oKu1jRFrZp1s2GSPfTyf1/wi4l1LvIyKr2n4OOKzD0Kz6EEMK6WFZnN8VtJ/ngQ6XQ4
+         sBi4W742u2cam8R2R1tHBMJSazMGBnC3lg7a5RwOOZBfdFjc12g9TRqKhlWDQCTeD0VM
+         SJERaDu6H/goa3BAMoXdROojo1gUKCWPNDiJMcZ/6HifT7c+4DBytym9D70icMfajhFc
+         3HGXRs2BbPKK+2+zdEW8MQjCTMpiaL3tah893ag4jkUSNWhe9uv4GY/4l6lfIz7MYP+j
+         egjA==
+X-Forwarded-Encrypted: i=1; AL+hErE3wTH8vCUNtYtmC+r05p1wPhZTbpJo0erWV9+voccNzLV748YGDxwQbNkgVDlvVaN25Og=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+FiR+zte1r2v1lxAYznuYTfN7PifNaJO/6eBTIswBPjbi+Y3M
+	jvUFLgPGtSHBfK3suy+0PQZg3/pBsE5D6gfm+G8GRmei3FQZS64pRFwK
+X-Gm-Gg: AZFdTZcDOJQ+b6fE47r0hJF9XpkgmBLSEyj4/grU7ZonZFbYtNAWLwpPu0nVna7/Wqq
+	8PQvut91yC+pJKetZXiUU/l40ku4D09zH2mhmfrVJln9NoT6KGgFZnzva6pvgGwLlgMlmDRw3ZL
+	dn9NKiO6lX1137TWWNIMkmED1/0A7oBgf+270lwVgDNjBZZZofrvKmpHy/gYy4gdLjPMWPV9V/u
+	pByQeLACoTXYAu8NsuIvpMIvM6SWkTQgTOmRjl41Fuc6BrAXiWUWebQFtkBDdUXApdBFr+PgH93
+	EVhGznYIFhuGyjvn65YaRPB1sW5pbNzPOMIVxss9lT0nbNEAv4CCZ3mtPhKAK5d8OnGSzwRKoY+
+	fj5hmmp0Oj0eEbTN4Hagrm2DyCxp2gz0vloWFUcpI7Xio1f3G5YMkyD2mWIs118aEZwNfYMnzsP
+	yDuw1zInqqtv5zPcMIUQxbXKig29fiUsPXSO30I2iIupgS3IFeJ4kVoc6l2E2V65HXNxQZAGxSd
+	UmI8d8PtpciCcga19pUuBEXH+WA0nZGnE/XBnu23qC6vv9KqPTxGZ2U0ht6h+FdCXpe6gq232r2
+	7PdoTlIspBEbgm77c2O0r+SHVgFgRDHgcv6Jl0LbJ9QqotZcE5+o/lvVkM6GFwVpyaKXw/yJU/h
+	iNkDo2qbA9ghK74Z6c8zVnmnvgwzSTVUo01hlw/UZ0JNMf38VLuMAjTaQxFeFaXRzuKUcFwcLCw
+	bI
+X-Received: by 2002:a05:6102:5127:b0:7dd:8006:bade with SMTP id ada2fe7eead31-7dd93025882mr91258137.7.1797655618896;
+        Fri, 18 Dec 2026 20:46:58 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a2c1sm241166137.2.2026.12.18.20.46.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 20:46:58 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 20:46:55 -0800
+Message-Id: <DNOFQD7CV6JQ.QOGA9SL7PWQ9@gmail.com>
+To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, "Alan Maguire"
+ <almagui@kernel.org>, <bpf@vger.kernel.org>, <andrii@kernel.org>,
+ <daniel@iogearbox.net>, <kernel-team@meta.com>, <eddyz87@gmail.com>
+Cc: "Mykyta Yatsenko" <yatsenko@meta.com>
+Subject: Re: [PATCH bpf-next v2] libbpf: Fix double munmap() of vmlinux BTF
+ on a parse error
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+In-Reply-To: <9a708b40-5da8-4bdc-ae68-369af3e7d88b@gmail.com>
+References: <20261216-btf_mmap_munmap-v2-1-4a30efa4127e@meta.com> <31a38d03-e071-4e5b-b06e-38dd8e1a6ec6@kernel.org> <9a708b40-5da8-4bdc-ae68-369af3e7d88b@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,106 +103,14 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-Commit aa001b5a2660 ("io_uring: put request files before posting the
-completions") changed __io_submit_flush_completions() to drop normal
-(non-fixed) request files of non-shared, non-reissued requests with
-__fput_sync() while holding ctx->uring_lock, keeping io_uring files
-deferred because releasing one takes its uring_lock.
+On Fri, Dec 18, 2026 at 10:53 AM Mykyta Yatsenko <mykyta.yatsenko5@gmail.com> wrote:
+> There is one path where btf__free() does not run: the calloc() of
+> struct btf at the start of btf_new(). If it fails, btf_new() returns
+> -ENOMEM before it takes the mapping. Without the munmap() in
+> btf_parse_raw_mmap(), that path leaks the mapping.
 
-Releasing a BPF_LINK_TYPE_STRUCT_OPS link attached to an io_uring
-context has the same problem. In io_uring/bpf-ops.c, the established
-lock ordering is io_bpf_ctrl_mutex -> ctx->uring_lock (enforced by
-bpf_io_reg(), bpf_io_unreg(), and io_unregister_bpf_ops()). When
-io_req_put_file(req, true) drops the last reference to such a bpf_link
-file under ctx->uring_lock, __fput_sync() synchronously runs:
+when sashiko says calloc() can fail, pls ignore it.
+Have you seen it?
 
-  bpf_link_release()
-    bpf_link_put_direct()
-      bpf_link_free()
-        bpf_link_dealloc()
-          bpf_struct_ops_map_link_dealloc()
-            bpf_io_unreg()
-              mutex_lock(&io_bpf_ctrl_mutex)
-              io_eject_bpf(target_ctx)
-                mutex_lock(&target_ctx->uring_lock)
-
-This inverts the lock order to ctx->uring_lock -> io_bpf_ctrl_mutex ->
-target_ctx->uring_lock:
-- On a single ring inside io_run_loop(), submitting a batch that drops
-  the last reference to the ring's own bpf_link fd immediately
-  self-deadlocks on ctx->uring_lock while holding the global
-  io_bpf_ctrl_mutex. Because io_bpf_ctrl_mutex is never released, any
-  subsequent bpf_io_reg(), bpf_io_unreg(), or teardown of another ring
-  with bpf_ops attached (io_ring_ctx_free() -> io_unregister_bpf_ops()
-  running on a kworker) also blocks permanently in D-state.
-- Across two rings, it triggers an AB-BA lock inversion and same-class
-  uring_lock nesting against concurrent bpf_io_reg()/bpf_io_unreg()/
-  io_unregister_bpf_ops().
-
-This was found while experimenting with io_uring BPF ops: closing a
-bpf_link fd with IORING_OP_CLOSE while another request still held a
-reference to it made lockdep report a deadlock. The reproducers for
-the cases above were then written with the help of an LLM.
-
-When CONFIG_IO_URING_BPF_OPS is enabled, also release bpf_link files
-with fput() as is already done for io_uring files, so ____fput() runs
-from task_work after ctx->uring_lock has been dropped and loop_step()
-has returned.
-
-Deferring the eject inside bpf_io_unreg() instead doesn't work: its
-callers treat the ops as detached once ->unreg() returns. Both
-bpf_struct_ops_map_link_dealloc() and bpf_struct_ops_map_link_detach()
-(BPF_LINK_DETACH) put the map immediately afterwards, and the latter
-then wakes up pollers of the link fd with EPOLLHUP. With a deferred
-eject, user space would be told the link is detached while the ring may
-still run its programs.
-
-This defers every bpf_link file, not just io_uring_bpf_ops links.
-Telling those apart would mean inspecting file->private_data, and the
-others only go back to the deferred release they had in 7.3; bpf_link
-files can't be executed, so the ETXTBSY problem that the synchronous
-put was added for doesn't apply to them.
-
-Fixes: aa001b5a2660 ("io_uring: put request files before posting the comple=
-tions")
-Assisted-by: DeepSeek:deepseek-v4.1-flash-1214
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
----
- io_uring/io_uring.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index e04c8690157a..e1f984b6d97b 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -60,6 +60,7 @@
- #include <linux/security.h>
- #include <linux/jump_label.h>
- #include <linux/kcov.h>
-+#include <linux/bpf.h>
-=20
- #define CREATE_TRACE_POINTS
- #include <trace/events/io_uring.h>
-@@ -990,8 +991,12 @@ static void io_req_put_file(struct io_kiocb *req, bool=
- sync)
- =09=09return;
-=20
- =09WRITE_ONCE(req->file, NULL);
--=09/* releasing a ring may wait on other rings, keep that deferred */
--=09if (sync && !io_is_uring_fops(file))
-+=09/*
-+=09 * Releasing a ring or a bpf link may acquire uring_lock on this or
-+=09 * another ring, keep that deferred.
-+=09 */
-+=09if (sync && !io_is_uring_fops(file) &&
-+=09    !(IS_ENABLED(CONFIG_IO_URING_BPF_OPS) && is_bpf_link_file(file)))
- =09=09__fput_sync(file);
- =09else
- =09=09fput(file);
---=20
-2.56.1
-
-
+pw-bot: cr
