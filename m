@@ -1,84 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797696883;
-	b=OF3T/JxS0ZT/c9AUFGmSlu6mQ9umPD2bVzFHOpVNY99fPx+ZcfHWSUCWvTB5kkNJS6wy
-	 kTEDzSzrSCoGRI/gb2nH2O3EmCzHK9EHV9b1LdWl+B8IeFlbRXDCD/3fYx5WnBORzn8wG
-	 2fcjYWSg7fP+6NbmK6+fqch4oH7VXKjHzGJso7/qqyKyvgAbUI76A7swC4Ycq3Uma9lSR
-	 AbbhV/Jvkukqv6Dal3f6y2q7C7FinVOsU4w9/sYNiIx7+TvFf4w+xOwjp778lC75IuvPN
-	 PrSS48BtcQUvEBXl4cW6P+T1DcvN9FfQKq8/J6GMu2GB6Wwr4qMAB8x0zg5IEJAK19A==
+	t=1797697053;
+	b=TZEafpSmihElwO9S3H4Z0KthVP2abmyohmVfDE7D/5I3Ky26HUbRuQYIgZt9ZoZA9yQI
+	 +q443cpIUjniTzi+YJGHpg9gYOfR6YfZwhXYZKzqkS3BsRzqyq177zxNpC1WOXby2y7Ca
+	 V2n5QlbI88Mmgb22KsrEJw5GiH4r9ECNhhAFd/3JslhW8lN2iXSea+pv/vW/avbq7/D7p
+	 /PbXeNoJE0z7P+9UvsP/ME+buiB7JzzQ9Ud5m0Ps5O6ZIHk3PDsABIanijCl54/3rQAB9
+	 YUJ/iQ1DcQ5ebDsaQ4XDW/a06VwiZN8fP1RV1yzqgLm6K0JFkg2UPmAnnc/uI71KdEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797696883;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To;
-	bh=Y51Su9cxdhwl1vfLtsPFrRjraE4qMNXYnTNK/+zCSpI=;
-	b=3C1derJ2VhQF5hbPHlYzqA9slFcBAzmFV6kWVF7D8qcKaFX6O4C5Y0ZaaetO63RdL3XK
-	 qloilrsdLAcWcoX0S3ozjSAharK+wajP5yD70tBiKGhG4ns4IrYRV7hBT2bEPK1nS7qSO
-	 hffjsUBpDaY7+tK5IEnmzgXApmE58ChctARPPwbeOLeB7j4GlmJBAEMqk6UsyGGczWKPG
-	 FhdQxxRj+OEF8YyyY69b4B9BFL3BIN/QLAabdOdYRcdTocC54RrVWGb/Ccn01avFq94MI
-	 e910dMDon0vvLw94Qm4ihvEmzJB2nQctjNI+jzIpTdaKxE7aRe0eMmpxk3kXqj2RF7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697053;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:X-Clacks-Overhead:Date:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=Kbt6fl6DjgC+Iubk9Rbj6CG+uiZ20HMbn2XYt8i77gU=;
+	b=pR6GNn5/ktATcTal8DvJTP/Dz3qLU3j38HWu/rZ3t1AvMVyEqqNuPJiOR/NjH3rMPqJg
+	 NYJzNE8mtRKU9hcK9M667qhZlIFtoU8LO3ia/HV/sQRlRKMclW4WvfrtGSUDFAoos6Sia
+	 q/V5GQy0E9AOSoOnD54ADV80mi0NRhlVxVEG3thabwKe6Z1fhuYI8z4s8st1AgY6YzjZi
+	 t9xSZUSpt0wLhvBKy1lI+CvZaBTKC5dQ9XLWgb0anCOe6GkA8yo6RhhnLnOT9rmQFH0eC
+	 7mZI6Z4baoPWd5t1sv24QeUvZ5wqN+QrLxr2lxUanBwGv0wAv8oPrq+p5R2yEY61JRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+mQhLJH;
-	arc=none smtp.remote-ip=209.85.222.53
-Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com [209.85.222.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux6aDrxr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C23606A32F
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 16:14:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C23606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD0A606A32F;
+	Sat, 19 Dec 2026 16:17:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+mQhLJH
-Received: by mail-ua1-f53.google.com with SMTP id a1e0cc1a2514c-9a35cdd70d1so45134241.0
-        for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 08:14:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797696882; x=1798301682; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Y51Su9cxdhwl1vfLtsPFrRjraE4qMNXYnTNK/+zCSpI=;
-        b=s+mQhLJHYY+arnz1KOv8gsAFm+yIbrGigcn9koyk6VqrSQ+DB0rZdHhchpbV80U/g5
-         f30jH4SD1wpL8xPkXEidx4G1H6MlDMu5ZilZq3wnxmIjayyL6f5IkgWvf/z2hfFbfmo+
-         PZTQfuOA8Uzq5I7SbqH1T7vnEZkjJH/i25l1smYoqQ4RcifjedL9smYXdz0aM8tbFtXz
-         CvAXjSrhuke1NrUXvh4rPNfY5sSlK+UTsNvJIfmq9cvyVf4tBOL3cgocJ3ICFPym6Epj
-         l0tfDhyxkuNrrijwWinAPkdw0jzo8sICyKKGEuz5/6cBstb64Sj9uICBy1+AtHBIs4Pq
-         SExw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797696882; x=1798301682;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y51Su9cxdhwl1vfLtsPFrRjraE4qMNXYnTNK/+zCSpI=;
-        b=OFB2WW+lC305qIGRNp/gydHeji32yopAAh6Y42JWKdfzi9U+4MJANAfhRR0JSr/WLq
-         xI097U/i2vb81cL4lfBlAjBSdBAh6Z7vcx4z28YzXeQTyDIQEgiKvlJgYG/Z1M496l7/
-         AQ5tzo/J3zikrBfXMRj3ikDkMrPLSmPjZYpsuPGNme56ZtSzvUvClh1MrZiGGFowO2eB
-         SMVdSrvdd+Al7soG74m+0hhbRNJjb54dP7f4a2+OhS2eXh4zlGdSvHc0/XEBNq3iA6MB
-         54XJhApCtJkWPu/xFKSz8t5FYczpT1IlqilQVsX/TXfJklZxGKZmEsorSEDPRqbLts/R
-         IObQ==
-X-Gm-Message-State: AB4q+uEAfBZ+RhDdmFrF/Fm33OL4seAeyFdJRb2yS2Aozcro8PMTVXNG
-	zzWznXv25e7jJHExnv/ObHMtFZfeR5pwP87Fltjh9o9OmDsN/Xgky7/1
-X-Gm-Gg: AZFdTZc5cEc8y4MH1Ww/AB5wNQOBc+q5712lxrsW2H8nM0+KJwkyxlyTKwTMWWkTXEq
-	8dDpnMRPyYvZw2rZfboduMFRt33tMTp+ifEIW4J9N6EP3yx4xeCYtYhgFK3bz/ha+EheaMiZ9Ne
-	vVy4tfdLhkY4eY504IBEXVP6oL0uf+1H9uguvkyraUPsVVwkWbF4v7OsHnVbDSJS3Yx7lDH7JwL
-	6MduXLo93mU2nHGFvyHXP+Qu+jwGkI+wa0zdqNIUDjUsl6TYLFqV0qEsB+DD9XmG3vjIpBvcJLF
-	i2g0atxDwC8nTkl2iFpevPfw84MZomw98HjktPGHUtbnbwyiT0oFAZcvpLsJkSLYtdapm3MXi1K
-	5sVLb2wflDsdfoMxtv+afvAIFQCm3M2ro69XyXBDp4si1eKiqURN0uXuhWDITiRW0ofpuZh/5F6
-	SZUxf3+Q8DuosVEsljt7jLOg9ymCAYqjpKmmjGROXR47+QL6/zfmbStbWagHz5/X7tyJ2lLodSB
-	JH/H3UIVLS6BUloa0fh5HsS/NAk7LXhF7xTCWditixOF3lVbJ9UER7iht8FpQipDm0f/eEYVGg8
-	d3KTFU5uu8wlQ2F74l7ed/+QMyfrrO6KaHiB7JKqdbTbavutQUro512SF3cHfm6AVuxgaCIYqa3
-	NYb6qn6rIGjZS1ehFTwj2l+8MfWC61Nj3qMROOBEhOSsLB6jRSM1cx4Y=
-X-Received: by 2002:a05:6122:17a1:b0:5f1:c887:a547 with SMTP id 71dfb90a1353d-5f1d8959813mr668204e0c.6.1797696881716;
-        Sat, 19 Dec 2026 08:14:41 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d8f50fe5sm474781e0c.2.2026.12.19.08.14.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:14:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux6aDrxr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0851F000D9;
+	Sat, 19 Dec 2026 16:17:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797697053;
+	bh=Kbt6fl6DjgC+Iubk9Rbj6CG+uiZ20HMbn2XYt8i77gU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Ux6aDrxre5+P7wyGbr+zuLCIhU7pP42enw+sO0700dg1i/INP7oUFZS62R8q0XBfv
+	 9KOz4UBitzdZWEUmJWsK4i6qA7l5qWTVZd3YsGba+caCEQ0BQVSFzQVVPlwyWxbeAg
+	 DvuVoj2vMaZ/ENKYr6AMRKVYvzdVgruXMwaPI7k05IVAwZemmuQGnNFzMDo1PZeNwX
+	 D9bNMpdZ6watXRpg5fkP9Tud75FyZLfIhswFm1fsd41IpZI/Zs+J1HXO5wvIoC/MhQ
+	 JWwV/gDJmqiuFQknTEcPBiIQPWOpEUbKtbi4SLI+YGPO+dB2S2h1LuHmgt5TAVke1L
+	 kIXUaD4QCZkPw==
+Received: by alrua-x1.borgediget.toke.dk (Postfix, from userid 1000)
+	id B864DC169B4; Sat, 19 Dec 2026 17:17:29 +0100 (CET)
+From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Daniel Borkmann
+ <daniel@iogearbox.net>, Nikolay Aleksandrov <razor@blackwall.org>,
+ bpf@vger.kernel.org
+Cc: Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer
+ <hawk@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, Mykola Lysenko <mykolal@meta.com>, Willem de
+ Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org
+Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
+In-Reply-To: <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com>
+References: <20261217134102.1002987-1-razor@blackwall.org>
+ <87h5gb948d.fsf@toke.dk>
+ <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
+ <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
+ <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com>
+X-Clacks-Overhead: GNU Terry Pratchett
+Date: Sat, 19 Dec 2026 17:17:29 +0100
+Message-ID: <877bh5ckiu.fsf@toke.dk>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -87,66 +69,86 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 19 Dec 2026 08:14:38 -0800
-Message-Id: <DNOUCWVHB52M.320X6PB6RACIG@gmail.com>
-Subject: Re: [PATCH bpf-next v7 1/2] bpf: Size the tail call frame when
- selecting the runtime
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Helge Deller" <deller@gmx.de>, <langston@galois.com>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>
-Cc: <bpf@vger.kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
- Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
- Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "John Fastabend"
- <john.fastabend@gmail.com>, "Maciej Fijalkowski"
- <maciej.fijalkowski@intel.com>, "James E.J. Bottomley"
- <James.Bottomley@HansenPartnership.com>, <linux-parisc@vger.kernel.org>,
- "Langston Barrett" <langston.barrett@gmail.com>
-X-Mailer: aerc 0.22.0
-References: <20261218212936.2353958-1-langston@galois.com>
- <20261218212936.2353958-2-langston@galois.com>
- <DNOFXE88JYT1.3JP5J0402DNCL@gmail.com>
- <6dc20064-e5df-451b-9b28-44ac9dbeacea@gmx.de>
-In-Reply-To: <6dc20064-e5df-451b-9b28-44ac9dbeacea@gmx.de>
+MIME-Version: 1.0
+Content-Type: text/plain
 
-On Sat Dec 19, 2026 at 4:25 AM PST, Helge Deller wrote:
-> On 12/19/26 05:56, Alexei Starovoitov wrote:
->> On Fri, Dec 18, 2026 at 01:29 PM Langston Barrett <langston@galois.com> =
-wrote:
->>> This affects kernels built with the interpreter, i.e. with
->>> CONFIG_BPF_JIT_ALWAYS_ON=3Dn, when net.core.bpf_jit_enable=3D0, when th=
-e
->>> JIT fails, or on architectures without a JIT, and kernels using the
->>> x86_32, arm32 or sparc64 JIT. Loading the programs generally requires
->>=20
->> Applied patch 1. Thanks.
->>=20
->> I bet you did zero testing on powerpc=20
+"Alexei Starovoitov" <alexei.starovoitov@gmail.com> writes:
+
+> On Fri, Dec 18, 2026 at 06:50 AM Daniel Borkmann <daniel@iogearbox.net> wrote:
+>>> Alexei, Daniel: any preference between keeping the tcx model and Toke's defaults?
+>>
+>> strong preference on keeping the XDP model consistent with tcx, it would
+>> be very awkward and confusing when mapping programs from XDP <-> tcx if
+>> from uapi PoV on one side the _PASS semantics mean _NEXT. That libxdp has
+>> chosen to establish such convention internally should not dictate the uapi
+>> side given as mentioned this inconsistency will bite everyone consuming the
+>> two attach flavors outside of libxdp, and I'd rather prefer if this can be
+>> resolved in user space on libxdp side internally; you mentioned this can
+>> be made configurable inside libxdp so I'd go that route or alternatively
+>> if you make libxdp expose new APIs for multi-attach case.
 >
-> I think patch #2 was for parisc, not powerpc?
+> I cannot say that it's black and white,
+> but keeping XDP mprog consistent with tcx and netkit
+> does make sense.
 >
->> and just send AI slop as-is. Pls don't do it next time.
+> It forces each bpf prog to think of multi-prog setup.
+> At the same time XDP_PASS being 'pass to whoever is next
+> whether it's next prog or net stack, it's fine'.
+> Also makes sense.
 >
-> Alexei, instead of dropping such a patch, I'd prefer if you (or the autho=
-r)
-> let the maintainers of the architectures know and ask what to do with suc=
-h patches.
-> As a maintainer of a "niche" architecture (parisc), I'm happy if other de=
-velopers include
-> patch proposals for "my" platform, since I can't oversee all areas of the=
- kernel.
-> In this case, I'm really happy to give feedback or do testing if necessar=
-y.
-> All I need is how or what I should test.
-> On the first sight, Barrets's patch itself could be OK.
+> I'd like to hear more pros and cons here.
 
-you did zero testing on the patch and insist on people to take your AI slop=
-?
-Don't send any more bpf patches then. They will be auto rejected.
+In my mind there are basically two different categories of users of
+multiple attachments:
 
+(1) A single (logical) application splitting its processing between
+    multiple programs. Here each XDP program is aware that they are part
+    of chain and can make decisions about whether the chain should
+    continue (e.g., "this packet does not need any of the processing
+    later in the chain, so skip those and go straight to the stack").
 
+(2) Running multiple independent applications on the same interface.
+    Here, each XDP program neither knows or cares about what happens
+    after it is done processing. Typically, the XDP program is only
+    interested in a subset of packets and either drop or redirect those,
+    passing everything on.
+
+For category (1), splitting PASS and NEXT makes sense for steering the
+flow through the chain; such applications are generally implemented by
+some kind of chain calling today, so that translates.
+
+For category (2), XDP_PASS is already used to signal "I don't care about
+this packet, pass it up the stack", and multiple such programs can
+semantically coexist just fine, except for the single-program limitation
+we have today.
+
+There's a substantial number of existing programs in category (2) and I
+think the multi-prog mechanism should compose with those, without
+requiring a flag day (so we should be able to freely mix applications
+ported to the multi-prog aware API with those that haven't, with
+arbitrary ordering).
+
+Since both modes clearly have value in different deployments, how about
+we just support both? An attach mode flag (BPF_F_CHAIN_ON_PASS?) can
+select between them, and dispatcher code can chain or abort based on the
+return code and the flag; this seems quite straight forward and
+self-contained, so not something that will be that burdensome to support
+down the road. We can introduce the same flag for TCX attachments[0] to
+make the API consistent and be able to reuse the same multiprog
+dispatcher later on.
+
+This also has the added benefit that XDP programs attached via the
+existing APIs (whether netlink or bpf_link) become just another program
+in the chain, attached as if it set BPF_F_AFTER|BPF_F_CHAIN_ON_PASS, and
+mprog-aware applications can attach before or after them however they
+like. It also becomes trivial for libxdp to interoperate with mprog
+attachments (we just set the flag).
+
+(This email has already gotten quite long, so I'll reply to Nikolay's
+mail separately.)
+
+-Toke
+
+[0] I'd prefer if the default was the opposite, but since we already
+have the "pass short-circuits" semantics in TCX I guess that ship has
+sailed if we want to preserve consistency.
