@@ -1,85 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711283;
-	b=NcxFy8OlNKUC2CeimOZeuxS3lV5l+hru2bkw8PglQxAB8JubvjvuTij1CPnimR3TBz3I
-	 T2goJBfLnfoz6dhs7Sfs8bXTedHqNYob/seGKCGFY/eG3Sb7yyJRGkpsvf2HWxBP0PUeZ
-	 B6uo7wFZdJA+zhi9msuTqFsWz2Z6jtgH7W1ZzxG84C5+g7Cw3lvNCkJbG0cKV8BBqbLaT
-	 A5IBssNMH0igL3PgS4YReAEUK5VYLhUio2Z0Wqnw8xZF5Hskve6ZCPzRgnfGcZ93h1L7s
-	 66OaQ4niAnE4N7rg/Bj6GQVgjf3NRpHQIMX9/hyHNvc6jvTqnDasGFPCseXjgD0fmYg==
+	t=1797711424;
+	b=4BFQqPK0bwlzjCQkdpMB2csf9TNVEGxIu0wCYCRI45DzRIz4nPyBPRH+QMp3pFIJzykR
+	 LP5faZkrkehwaXwEQcjO6Ug42o1iWoclwu3D4zC35mKxV9YhdRsTuJokalm+jPF04SJ5x
+	 hr1J+bt6c7YmdXSMEJ1y/gm3EcUbjY2yAMWenbNPyEV9ak5dWmSGcapfPptcE8gVaVMBY
+	 Mrm7W+QxyEwb9aKwvBNGuJnXgE1C96C1CZ5/76UnPfpyJlYS0cchJfx9jRRjfe9utUgCY
+	 C9ooV8iIFDhzi9deOYJnmyhiAnaxxxWr2kopdCCYHSH5RFTAUHfzrpYqSQUuaTl7eGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797711424;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=dx26gMl6AfxXYLHq6hmik7WiI6azUw+sJQnTHojYiuw=;
-	b=FJELTDEZMhSFT2SxS60zV19iZ+VkQPxUzIGMQJvzgS9ndMVLDnksIn7MbA4RGL17MWOM
-	 qugIwxAnaDgeORPwz872fox+5+sUVfNe0x4DPG6fW1N+68OoPTCAIvPXUgZSMqNa7T+4f
-	 gzGxdKchpHMZ+xFsUyWxgvt6HRWIcLSwEV9nVkmHxKP7RuBhz2CI5G29gGU+e2yhpRX1h
-	 dW9G16k5q3d5ZWasWLSoOzHRg4IKeiZSPWFXwj4ur1UKKzko4gu0cw8w2bkDfuK2ICHMg
-	 sDqg21J2JfZcWBIvxsKic4y+xX5DznEO8RSX5ODpSzyHbfhoyNAfOWr71EhuWWI1j4Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=76GAa9vpZA7AmqBxDnVb5hV1UQuENm+iAie+/BCm7hs=;
+	b=L5lfRHngN+DYBA38IiJWOe1eLhJgTbEm1byRgQqNkB9MI07C6lhVtbdVCkcuOGwZVpUZ
+	 62iieLTEupPQXrmx8hEq4AFdHbQ6ge1XlwRvRZB9ENofhVNLb8unl+3Dq2+3yn4Qgs32W
+	 JQARhGVwHN6UNDku8YqpjEzVyPcQ8ciMEjAkStK8ycm4JKuF54hHxadJ6eQiIuwjd/K7/
+	 5biGwvxyUZnl3E494n2TfryNlJunv4rMD4GdMY2yBZ2DZmeKL+E34YuI4nEXmgbNvuhRx
+	 Lw9JckmwGj8OR7hWVkdql2OGi++90UFP9pd/DrDsjxHhMFofTN4omHdUmc/TA5t5tAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xIra/zlJ";
-	arc=none smtp.remote-ip=209.85.221.176
-Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=O38o0uSk;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB400606A32F
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 20:14:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB400606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C687D606A333
+	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 20:17:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C687D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIra/zlJ
-Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5ea969fafeeso951183e0c.0
-        for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 12:14:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=O38o0uSk
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c50aaad19fbso350834466b.0
+        for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 12:17:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797711282; x=1798316082; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=dx26gMl6AfxXYLHq6hmik7WiI6azUw+sJQnTHojYiuw=;
-        b=xIra/zlJ0ZCiugYiMtjN/6tGQDUUZNbQHm3L0NQC7foqlfrmQMblbcPUXlJxWDBOil
-         MJE1MJPIjVP9Rx3V2xAy0Y1QcrkJGkbBpusdUQNDf8DobM370m5oWbNzQX8G9beOFj4y
-         9uuFX1cvS83Y70rlb4mN5UuZNRz771S0wXaxpUnJ0qhz9rGUuwk5CfYYrPndnlkf8JjR
-         wllVPB9aLfcTgRcHfPQ8U3rlt2SjXISDNZXAWiPBtPbg7Hr6PzbhU9MTvfjPYVV5t1NK
-         U/POF/8B6df6Yt9TQYw8RXvvfN17o6IjmwwjBSWZcf14GFcnYi7Q/D0s/v7jk4nLHDEu
-         CD/w==
+        d=bairaktaris.de; s=google; t=1797711422; x=1798316222; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=76GAa9vpZA7AmqBxDnVb5hV1UQuENm+iAie+/BCm7hs=;
+        b=O38o0uSko1o296cM+hXaQDuIu8qEc/l48wKCQXraNRFtfVUGDZcou1DOwq+OHQZLL4
+         WYSCjXR+MTc3bwJNK7MEWrk+c8OsYV/UcvfexaAB1JkQGH3ouBxivK3WhkjQeFvRFUhX
+         gPM3pB7lY7A3NWe3kWpegRvO+8HuLkQzjCGTbBu9oVCt/sJuIJ5sjmXf3r6WxgMmM7az
+         W+4/zoeRF9JVp24t+DpgmyXYd2M+9PQOqeNs2ItueNW9uv3MU3GowxvVz/a8QdwW8qY1
+         UL5wimUIrZIuGse5bK0RUReEN1KUmis2WWUPFi9iOkiVAYTbolqFaYL7IxvD3A/0pYPq
+         Dchg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797711282; x=1798316082;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dx26gMl6AfxXYLHq6hmik7WiI6azUw+sJQnTHojYiuw=;
-        b=TDLJXOOarw3UsYl7tvISibi10XKQ4z9V3zrtzKIB9FeeBJMPKZhaqO6zEX8/eXI/wy
-         fu+iVtHCvf5AIte6JiYHDyfNP/yI3S8sV6h2eYi7YNY+ObZK+kluFrspV9rjNavEV7AF
-         ui2atzBmNLuSIod5IfxpehY4rrUlZSkZ6zgYIwzCc5/WerML5E7pww3B5ReZ1LglAurk
-         69BacKto2QA2ktH7l0i4gC6H+lLBY2lVdu8h0tuYyKcJVOlUXLzhm3/JFrNp6yruv9Qx
-         k9PnKwQDJkt95sq7a6Cf4mO/o5DiQHhrptkNYAF/BH9h9mwKczW7LeY8ixozXwprZrUb
-         KGow==
-X-Forwarded-Encrypted: i=1; AL+hErEMZ6oGg8z9XZGjBGiWFNTwIiG+2V3jtXjq1oOaEDB4ebCuEOViqFUZLyit0S39dhCWbJ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrWWXU5I0SyDTFXflW3XBFjjg+KpsEP2BVnL7M6bX3VCbDNxti
-	NboVgFScu/ZGQyZltc6wKgI8lXzDXbVjquE2WoCCrlXjUfQjktxCU2Mk
-X-Gm-Gg: AZFdTZfwCokV0eGPVxrwa//6FYhItLhtS/W0MfhSuhelqwt8wvWn92yEoV3cCxCAl1g
-	NHBlAZI6IqZFOR9rk1b93qkvvIoFieqfiKbIxCFTwk9wBLWWZIxx6dgThCJBQtOBEmmTVg6k9ar
-	B8BBKAS9U099xXWuslpZhiI1UsFmGrFr9n7uloVX8kEsHi0QTl+6eGfyQKKlj6YVN5fFjilBnPh
-	0uasSZyDplnVNicHqtRbskCg3UGSkhfcwgFbvG9WhHCRI98B0fW2MCprLZt0zs16cr2I0gMd5lo
-	hGyyjKAbP7wxIOKm32Q5xsN8yB+71NZqxb3gDYTN84uRCtokmLTrJVjNyXhlTxWXk/oSQcZSWTI
-	PeO3Uu76bHPszM2j03qDUrTzl5pJqYN9CO/7uFDjRruBP9OUasUAMfa09SK1plSbIc89duDaJly
-	F8V7ek0ixDPzgXzyvRl08o5SY+lsptIuvSJCb05yFQY+YrFoY6o07oXnVf8Gij5/UwH37kaTBIR
-	pIQ+ImGsFNjrjLK85xplvkr3BQLWDlv64f+neCpih1PATBpLkRHMVdNHEMFZxg3PUK1dCxIF0oN
-	ePg0G9gY0q8KjTEkEBrI3c14QzPjTu6R7hl/3S6QRNZQv0HNTIy9vTQsRsp3He4dThWoTkfuNhO
-	lNFGL/gKocdAfnaRuQ4jpWKR42AOx8U4lyz3cNMzPXE8qO/ZQr0nWpZI=
-X-Received: by 2002:a05:6102:54a1:b0:7dd:7673:d304 with SMTP id ada2fe7eead31-7dd903a63d2mr620753137.2.1797711281390;
-        Sat, 19 Dec 2026 12:14:41 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a2c1sm719131137.2.2026.12.19.12.14.39
+        d=1e100.net; s=20260707; t=1797711422; x=1798316222;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=76GAa9vpZA7AmqBxDnVb5hV1UQuENm+iAie+/BCm7hs=;
+        b=a5d5xhskCCTXXd9PSGSgphDG0TzcqrEYn1BIRAAZrxnKrJbD+uglTGBY17F1T/rMqZ
+         NSv+7bXLEf/i50FrAcZTeeZfQOOmSWVX1yQujTmmMneAkOXwMUzF7bJ6JYmyfJrYz5BV
+         ZITMawBDB2/aNwvp9LyOJ9No8JK37tltS7FnPOOVlJNGfZ1uk8rcMLy8TdX1/zfq53g5
+         WpOgU55Eqy4xi9ZNsFTbsx0dBd09jST7YW9pkciYNLbmHhOx4Zgi59ckMwe9K+IKw5aT
+         ZUw1UKNWuSzGKkHcu7hMy0eL53s3a6uduTowXZShxNsTqCTYNcJWKNF74d9cb54sNdr+
+         e0iQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJdqfS3f8RQ2BmEXfyM5pGCNf59pIynHyPJFnKmpI6eYMMf1BJnZfYYJ9ZtRepsHmiQ7A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAFTxZaoocqFc8iCxNalON69l0bzusIYXM/i1drGsbc2jhL+M/
+	fUkjs/s8G/tG+B+qyxNx9oxxLhzY7LLP0IsIBRQf7skjz/Z8m4QojYfYFDQl8sQ8Dw==
+X-Gm-Gg: AZFdTZfwjMThjLswoAkY3mSq1qRX3haM/QFEbjiOJYSiHxDKlUwMSAStKnTg6QTV6xo
+	MitTA2IF7jJRP8Jn1purDecyyPKdY53VL+HlB2nIBKL4jkcymaru3B8WV523i1hcnJQeqDo2PI0
+	s3xuHqa0nkZ99lxmrqHADpS9YAEiy+ve7TJI5a12QX6it5NdcsSxg21wKsqaEJDJkBeJjj8B2+U
+	dA7BD07p0d1fUZI6TiZ261YCXrVDMTT4iii1M4jLWtvHUxidDt3DDEhjzI2YgMm0UCK4wew++fa
+	50XXWlGm0tEqn3cHAoaYTPbiGs3DV7uyl2fk+iA3GodRsY3TE3zh3lZANmBQivHg9XVQM8eY1WZ
+	sqF5WL5vJ9Mf9h+RzYop6kQYob8DXyYOEmD1Ktb/bygHt6J5bKEmO4ihDRGFbuZgGRzJ9YQTTon
+	EcXWuYCEijILT11TGC+21lPcd0YbWu0lTMcycT26U8BdD7T8yqdK0I/dNQNy9ShUaMdLKo7gsK6
+	I6wMqs5Q9k3nzIYlrOTCUANRSGH+zCV3pEbiCMkCMZYO/m2hs3iHeP2qCmqp9rI3NFdSQqYmQOG
+	wDjTLB1+KWoLZfs7FF6fkjioaJIUChXCeAOQl2C6KgQuJkYc8LTf9fVrumo+Jy0miYxTuERty85
+	4sbxGFHZcX6MKoXiSMvU51HSLO1s89uIKBjHunh3y3PpvET7i1CvDUqnt6gpq5UWQDDyXUFP5S1
+	m1OS50zjF6Amemu8pfGoTXdTN00jiSxGJCc5lAk0IbG50RPhAeAgkFFeO6Tme/4KNhnJS0qwaqS
+	g2OeTuh3C1OeFwAWIbUKzUv0D3ck2U7Tt+taS2ie2bpgIpRVUwDSX51UmEtExxqu/LCoLv9Fq68
+	Kn0Qok1XCxxfaxPK42tLgO6tXqhYFVBojQ==
+X-Received: by 2002:a17:907:1610:b0:c52:bd88:642d with SMTP id a640c23a62f3a-c599c6e3f3fmr140773166b.22.1797711421955;
+        Sat, 19 Dec 2026 12:17:01 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a633975sm58060866b.54.2026.12.19.12.16.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 12:14:40 -0800 (PST)
+        Sat, 19 Dec 2026 12:17:00 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netdev@vger.kernel.org,
+	linux-hyperv@vger.kernel.org
+Cc: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	bpf@vger.kernel.org,
+	gargaditya@linux.microsoft.com,
+	mhklinux@outlook.com,
+	mikelley@microsoft.com,
+	sashal@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	ernis@linux.microsoft.com,
+	stephen@networkplumber.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v3 0/3] hv_netvsc: fall back to one queue when a sub channel fails to open
+Date: Sat, 19 Dec 2026 21:16:58 +0100
+Message-ID: <20261219201701.1672758-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -88,116 +119,81 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 19 Dec 2026 12:14:37 -0800
-Message-Id: <DNOZGNZMEM04.37SQ2NYD7ZLDN@gmail.com>
-Cc: "Jakub Kicinski" <kuba@kernel.org>, "Jesper Dangaard Brouer"
- <hawk@kernel.org>, "Stanislav Fomichev" <sdf@fomichev.me>, "Kumar Kartikeya
- Dwivedi" <memxor@gmail.com>, "Mykola Lysenko" <mykolal@meta.com>, "Willem
- de Bruijn" <willemb@google.com>, "Paolo Abeni" <pabeni@redhat.com>, "Simon
- Horman" <horms@kernel.org>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP
- attachment
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Nikolay Aleksandrov" <razor@blackwall.org>,
- =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, <bpf@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261217134102.1002987-1-razor@blackwall.org>
- <87h5gb948d.fsf@toke.dk>
- <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
- <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
- <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com> <877bh5ckiu.fsf@toke.dk>
- <DNOVMBKY3OGU.3G5FE7701Y9L0@gmail.com>
- <da074b84-c70d-4552-a716-a296746ef172@blackwall.org>
- <a09300f5-3249-4abb-9467-546e44356c9c@blackwall.org>
-In-Reply-To: <a09300f5-3249-4abb-9467-546e44356c9c@blackwall.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat Dec 19, 2026 at 9:27 AM PST, Nikolay Aleksandrov wrote:
-> On 19/12/2026 19:17, Nikolay Aleksandrov wrote:
->> On 19/12/2026 19:13, Alexei Starovoitov wrote:
->>> On Sat, Dec 19, 2026 at 08:17 AM Toke H=C3=B8iland-J=C3=B8rgensen <toke=
-@kernel.org> wrote:
->>>> Since both modes clearly have value in different deployments, how abou=
-t
->>>> we just support both? An attach mode flag (BPF_F_CHAIN_ON_PASS?) can
->>>> select between them, and dispatcher code can chain or abort based on t=
-he
->>>> return code and the flag;
->>>
->>> I like it. You meant something like:
->>>
->>> =C2=A0=C2=A0 if (act =3D=3D XDP_NEXT || (act =3D=3D XDP_PASS && chain_o=
-n_pass))
->>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 continue;
->>> =C2=A0=C2=A0 return act;
->>>
->>>> We can introduce the same flag for TCX attachments[0] to
->>>> make the API consistent and be able to reuse the same multiprog
->>>> dispatcher later on.
->>>
->>> Let's not. tc progs had TC_ACT_UNSPEC long before tcx.
->>> No need to add uapi just for symmetry.
->>>
->>>> This also has the added benefit that XDP programs attached via the
->>>> existing APIs (whether netlink or bpf_link) become just another progra=
-m
->>>> in the chain, attached as if it set BPF_F_AFTER|BPF_F_CHAIN_ON_PASS, a=
-nd
->>>> mprog-aware applications can attach before or after them however they
->>>> like.
->>>
->>> I'd rather keep the legacy prog last and its verdict final.
->>> Those apps didn't opt in and have no way to ask for a position,
->>> so the order would depend on who attached first.
->>>
->>>
->>> Nik, Daniel,
->>>
->>> does that work for you? If so, for v4 pls:
->>>
->>> - add the flag in this series, so that no kernel has XDP mprog
->>> =C2=A0=C2=A0 without it.
->>>
->>> - keep it in bpf_mprog_entry (u64 bitmap?), so it's swapped together
->>> =C2=A0=C2=A0 with the prog array. It cannot be in the prog, since the s=
-ame prog
->>> =C2=A0=C2=A0 can be attached elsewhere with different flags. The fast p=
-ath cannot
->>> =C2=A0=C2=A0 get it from the link either, since cp_items is memmove-d i=
-n place.
->>>
->>> - report it in link_attach_flags and in bpftool. bpf_mprog_query()
->>> =C2=A0=C2=A0 always returns 0 there today. Admins need to see whose XDP=
-_PASS
->>> =C2=A0=C2=A0 ends the chain.
->>>
->>> Does it make sense?
->>> Also how would it fit future xdp_dispatcher-like optimization?
->>>
->>=20
->> Agreed and it does. I asked if I could do it in a follow-up, but I'll re=
--spin a v4
->> with the flag in that case, so Toke please don't mind my question in my =
-previous
->> reply to you mail.
->>=20
->> Thanks,
->>  =C2=A0Nik
->
-> Missed your xdp dispatcher question the first timer around, sorry about t=
-hat.
-> It actually fits well. The image is regenerated whenever the entry is swa=
-pped and since the bitmap
-> is swapped together with the prog array, the generator reads a consistent=
- snapshot of both
-> and emits the check per slot - XDP_NEXT continues everywhere, XDP_PASS co=
-ntinues only in slots
-> with the flag. The bitmap is then never read at run time and slots withou=
-t the flag pay nothing.
-> Until then the C loop only tests the bit when a program returns XDP_PASS.
+When a netvsc sub channel fails to open, for example when its order-8
+ring buffer allocation fails in a guest with fragmented memory,
+rndis_set_subchannel() treats it as open and the next MTU change, down
+or channel change hangs in netvsc_wait_until_empty() with RTNL held.
+WSL 2 users hit this when the host changes the MTU of the guest NIC
+(https://github.com/microsoft/WSL/issues/41622).
 
-It's too late for this merge window anyway. So take your time.
+Patch 3 records which sub channels opened and falls back to one queue
+otherwise. Patch 1 makes the channel count, the NAPIs added for it and
+the XDP program references held for it agree wherever the count is
+lowered, which the fallback relies on. Patch 2 keeps the RSS key across
+an attach with one channel; the fallback, which keeps the channel
+maximum for ethtool -L, is a second way to that state.
+
+Tested on WSL 2's own NIC, with the patched driver loaded as a module
+on the 6.18.58.1 WSL kernel (16 channels), 3 runs per case. With
+fail_page_alloc making 6 or all 15 sub channels fail to open, the device
+ends up with one queue and an RSS table without entries for missing
+rings, and ethtool -L raises it to 16 and lowers it to 1 again. After
+ethtool -L combined 1 and back to 16, the host gets netvsc_hash_key. An
+XDP program attached while sub channel setup is pending is freed after
+an MTU change or after the fallback.
+
+v3:
+- netvsc_detach() drops to one channel when open_chn is below num_chn,
+  not only when cancel_work_sync() returned true; it returns false when
+  subchan_work was running and failed rtnl_trylock() (Aditya Garg).
+- netvsc_drop_channels() also puts the XDP program references of the
+  channels it drops, which a program attached while subchan_work was
+  pending leaked on every path that lowers the count (Aditya Garg).
+- netvsc_drop_channels() lowers num_chn before it deletes the NAPIs and
+  waits for one RCU grace period for all of them instead of one per
+  NAPI (Sashiko).
+- New patch 2: keep the RSS key across an attach with one channel
+  (Sashiko: all-zero RSS key after the one-channel fallback).
+- Comments that repeated the commit messages are shortened.
+- Rebased onto net 8873630a6911.
+
+v2:
+- New patch 1: delete the NAPIs of the channels that a lower channel
+  count drops, and fill the indirection table once the count is final
+  (Sashiko: NAPIs above the granted count never deleted).
+- Record which sub channels opened in netvsc_sc_open() instead of reading
+  the vmbus channel state (Sashiko: use-after-free in
+  rndis_subchannel_opened(), false match on the primary channel).
+- When a sub channel opened, set the device up again with one channel,
+  which closes the sub channels that opened, keeps the host's channel
+  maximum for ethtool -L and gives an indirection table for one queue
+  (Sashiko: ethtool -L cannot raise the count, stale indirection table,
+  opened sub channels left open).
+- Set the real queue counts to 1 whenever the device ends up with one
+  channel.
+- Rebased onto net 3e1ea6f1406f.
+
+v2: https://lore.kernel.org/all/20261218155018.993217-1-julius@bairaktaris.de/
+v1: https://lore.kernel.org/netdev/20261114220358.5429-1-julius@bairaktaris.de/
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (3):
+  hv_netvsc: delete the NAPIs of the channels a lower count drops
+  hv_netvsc: keep the RSS key across an attach with one channel
+  hv_netvsc: fall back to one queue when a sub channel fails to open
+
+ drivers/net/hyperv/hyperv_net.h   |  6 ++
+ drivers/net/hyperv/netvsc.c       | 69 ++++++++++++++++++-----
+ drivers/net/hyperv/netvsc_drv.c   | 94 ++++++++++++++++++++++++++++---
+ drivers/net/hyperv/rndis_filter.c | 54 ++++++++++++++----
+ 4 files changed, 188 insertions(+), 35 deletions(-)
+
+
+base-commit: 8873630a6911df9962469a69b7f36a73fb1a27fa
+-- 
+2.53.0
 
