@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797640392;
-	b=iywbI0uRxn06w+VsnnHiAznJFh9AHE2dc2roLxHcBf3n8fGhrGM9/VUPym7nkpre37SA
-	 rlshntbvGezffBqQEVeZz69Xn/1vhTKYdmmDwBo8gVDQjLt5RIA4ZSNpRtyt31+68xNkk
-	 X7jYcBVzxaN/2hIIPplQywYpwHuVv90VEtt4mqJ3Rgv/8HRxhPnvgjaxUesxWlGmW83BY
-	 OKFYh7lgUOJ7cVh193dQDNi5I3AlV68pXwvJvzaVTorJAL0jW72ObRk2tUI8+Ut2yfF3n
-	 /ISe5CcxLo+OZMacyEUvz9NfpIaNLHtRrKAws39/Prlp6znxe8oOEQDg6UoNW17E9+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797640392;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=f8ZyW9a+9KsQcwxgYlgC9xwcY432Pd2Exr/TYlZ/Jhs=;
-	b=gPpe9vf9nXpqioBlHqltPkTyTCOj3vtQ5CpT/zlEI3/MWPw5K6XTTrMbu/gskkSJhJRH
-	 PnSy2O8gvIVJc7o0rx+pVlRpxfkJwYYuFh+D06LcGOJrjhdnWpwp18B2Uw6O/0LyWmcyt
-	 lZUQpHprbSODMuqMAftAxHM6jTtuWaF8n/9ml/6w8RZ6RiCLBNkasGnvIPWY4HfW0phQ6
-	 /d9dfu+diun12QohXHpp8axTlj4fSewHzsdDEixJJyJM+tOVlWUkgw72flGdxx6hYaaMa
-	 idkq0cKy+Px56iFkSvXEHTUJPOKQTQ0zYacYVfAepI0hBZZLV0O2Yt+tprhsebLHMZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFgXaqqe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797643477;
+	b=lJiVzQ4/DM+DMAZi/CZR7V8WRv3Q0194ETUV5bUSvc2FDqpzHb/yR1DGC0Bco1jFv8MM
+	 ZRfvDgNosQn154eUgnblHQjNTfcoO1roin6KkQAjR2gPbF/7mDIp6Z5JVa2MiTUclXdWF
+	 0a8ed+LWdV8yudotWHiuxEPgzJZwxIZSFbqjvt+LPbi27Xv88h7gznNdLFU+jQ88d20lm
+	 rXwunhNMDKuxL2Mm5iCR5UYgU6mduttNgNuYp4h0jW46YfSAoTOqbsyzeaI4PN8LsAqSW
+	 q43D0yhgo6UGEyixopCuvhTc0Zc9K6toxT/ovRiTkGdJ6U5Hg5JOAUFKoACMnT3jvCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797643477;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=n865b+71YVVT1YTqVzCohCjvWMu2uhM0O9yEJwdzfPI=;
+	b=EOldlGuiKJPbAocnHj7tbECrVrVdUAFyWxm+C9Hr2So+e6wbkPIwGcbZLFnEPGptCucI
+	 VlSNO0PLWcjWlgz/BiIExkkmM5C0Fw98I57/S0YsMC7rPPL0wcXCJS5zKTlLdOo9Fazhh
+	 LXX4lcy7qHgz/K3cL7yJqfrz6fJf2jNoUGHdJWcfEEfKxdBYqFoI0Lz1adpMtUiluSrQQ
+	 umXuvd5FW0Ttd6Hg3iOYLm8UVVI9g+WaMrMz2OkavK8lpZZ2677ep4reNKK5SA5vsyZfD
+	 zGBFQxJ+901cOBKPVVOuKN/HPZYhjRe7erGjAnGrwZ2XbW2FzYB2iDWWC+VBt916RtQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="LoSgCt+/";
+	arc=fail smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17024606A32D;
-	Sat, 19 Dec 2026 00:33:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF49606A32F
+	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 01:24:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BF49606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFgXaqqe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269341F000D9;
-	Sat, 19 Dec 2026 00:33:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797640391;
-	bh=f8ZyW9a+9KsQcwxgYlgC9xwcY432Pd2Exr/TYlZ/Jhs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=GFgXaqqec5vLe3PUIIVpi1Rj4/CeLdqAAMtGkgYQjoS7GqWwHdfGPtTT41DEKB2u1
-	 9mPtkjLyRLiJ0qg2pxYrpGQxOeOVckt534qFFS1NfzpDSe2KlNNF4PCdcFHRBY7ofh
-	 KwXdHjDZeHEBdiFcJ6MnufSKt4q07eM4TFY3x5c1tkl1ks8/3fS6az2hm+mZMvjas8
-	 UfdVUUCivAzIa1RGvC3Qeiex4eSDLmeY+oxKZMtwffHE1qlyssrY7STRDix3zhST70
-	 wb934s03zkCqC5H4UmfRmn2YNx76BlvP7rm0mHKTap7MBnTXpvJW0j2EuiqH5jAGhS
-	 o/jiEDlKctXHQ==
-Date: Fri, 18 Dec 2026 16:33:10 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Andrew
- Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Alexei
- Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Dragos Tatulea <dtatulea@nvidia.com>,
- netdev@vger.kernel.org, bpf@vger.kernel.org, Stanislav Fomichev
- <sdf@fomichev.me>, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net 0/2] net/mlx5e: Count frags freed by XDP on every
- path
-Message-ID: <20261218163310.3f1e2778@kernel.org>
-In-Reply-To: <20261210192746.3190572-1-bjorn@kernel.org>
-References: <20261210192746.3190572-1-bjorn@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LoSgCt+/
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f533bc59c2so17080465ad.0
+        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 17:24:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797643476; cv=none;
+        d=google.com; s=arc-20260327;
+        b=auhwxCW1kjaHN5mm+kK6mkWdgGtKaNmwRfSSHFsYH6zIamT4DAMUZPhRTcQ48JDqdk
+         SAASINy66JTFajigEWyoKHz+NbYWESFWIvp7XFB5x5HGp0KWM5c0zFCybI5cJSM32K9x
+         PC0PEr3p1ZR46/41VG7/NtinA/E3pfMuzXAlae9d8ioXM4kWJd1n1qkf3bGqIXL3rU71
+         ql9nte15pL/1d68uMiFKO4Nlehc5qxDwadk8UTz1cJVBK+x5tEdBlSUBwplOgJBXcAxs
+         GnPeCaL+cLCgFWXZwWz/mvABI5BuvG4mALhBP1JNfr5ZWnY1USc6uhiTSepb7CxFE/qh
+         dI6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=n865b+71YVVT1YTqVzCohCjvWMu2uhM0O9yEJwdzfPI=;
+        fh=BfvEeye3puHrgef4QXuRbRzcxnFogue3xgoF3QFBJGs=;
+        b=RK12A7MOxQ9NI/Q+/Xrkzj1JlkjkvbQD643BzQX/r2eRDFEfwlQhbkOaEElaBMEfsZ
+         TyMaU7UEFCwilw+iOEUkYB05XuhW/5l32hwlUDQElS2YOK4SWv69SYfvPgXMjVyZxIkg
+         O/5hifI+a/Ftq7WmWaVkaYTpFaSdRM2NQsHBg2IALuGsHeRUTX27FQT5xzMtpWdBqJTF
+         RnPjr2Lyq/TMIUsAmIu267rY0hW4lU56VPhxjhv0XzyAY+ViZN5jg3iFZMdouQkzxrrv
+         Z+ukxLO1senG2GDnKpHSdsBh4+I03wKSv166E4SgJj+y79vEJj/eSRz6ofqdkuorgcZP
+         H/Qw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797643476; x=1798248276; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n865b+71YVVT1YTqVzCohCjvWMu2uhM0O9yEJwdzfPI=;
+        b=LoSgCt+/f6f/wNpsUGSUe+Za35IlaRwX0F5I7U0JCmWzWAywFsai6MU7JbXmyHylgS
+         5GDOncAsRwkTG2/vgFMXtjo7DOMX+8UoSEnq68/ubA9wn2T7nXfmr9qJ7sJhuBXoKehy
+         3QhoJjyZ20pqIpPpGdZK1mT88arPp5LCGnXGe5Kyy66DCoiwcHhokXH/peHSfO10S/Vr
+         ZQxZ9J/WcAenrVaBfgba+dRaJXWquJT0wPxeRXCP3WDrFn4CSZfNvLWW87faT8nKfrPu
+         YkWcoTjS8bTW7lWVwmSYcJAUiQNcb9vv1+9NCa9t93MyQyeuwfUBD9d0Cy08XL8cowiw
+         GPlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797643476; x=1798248276;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=n865b+71YVVT1YTqVzCohCjvWMu2uhM0O9yEJwdzfPI=;
+        b=OSd9TSX9avMObH9Sj9a1ZfjaAd3TjUnS6sRCX7hpJsWlE3DJKBldPXp7tMeexaJKtW
+         fIDrN5k5ZYhyASbdN94JZYvFqQ03uFtgn5rhd/oKReB9N2wsA4DnnxQw0e69O6InMDGN
+         atb9g1lo18nX75dVo3b8SXMekvbnKOSVrPUv5WfdUK22vIbpxC/pqE39bmGAAp4OxUFF
+         iDMoZGx9okxfiJT3k5HuykzdbvyV2nvywNiWSPll/Lb3mkqQvZghXucc6bK8+zJtm2nq
+         7jxY5YF6TrgNixf3yLFXp/DvepQn/oBHPKG60NzIUCV7I3wMzE91KsOjaKniwtT6iFpe
+         B4CQ==
+X-Forwarded-Encrypted: i=1; AL+hErEqeDQb/Jeg2CpOCT1p5kgR8s4OSpTmH/BUNMSLdhtRHlYz4Rr0Rx7ObZBhZIFI3WcRC4Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtDIu1/ZI268MJ6F9ZJJj5MCietKTrhn+NB1cPFlMseX+ksPa+
+	CCfeSWstgET7w04fQ94h0i6XTiqU40eXMB3fI22gj0sbp+gLC/thlSXfLf/0WSi14ffmNNi+b0B
+	d2mjjYuRmI5BzTS/Tbq+BG0qScEdwUiw=
+X-Gm-Gg: AZFdTZd+iLLeWukuyzZl9gwdwCF5rWkyBOu3DwYBTdbvpwYmG6SsiEEkZxzix1LQ67p
+	d0vUSk1nSZWiUsiq8v/ErTgNwh9ni+lTrG/KSbIi0lZsh+k0dvzSSdNmC6sJLn/wjPCBodrq3Pe
+	dACk5pCvAJXrGiemLM6LG6bv49cDHcMskukCOv8FvOi4BNSUsb6Q2CSbrClzRvbMLeeGdqGfoJt
+	+d7BFuGLIE2V5qRCwDfxjDH26E4OP+SWXY2Y35I77RUzicx6YvXJJuVHqzuYUlUdxnfJVczMc/g
+	F7AII3kiIAkqQhKoOzQxLyKrOIsZ3dLaxwshjlR3Y0w4pAN755YE4lj+01EQQjyo3B+KWs3hbz5
+	iG6GMhSFef8NMA3ayAtN5xoB6Q8qxozrrUhqAWdY+5Y8FnAqQfpnTbcijvznt+GBDaxi1U4o3z2
+	3tu9p41WUGjwyQYQ==
+X-Received: by 2002:a17:902:ce83:b0:2f4:d8ad:d2e4 with SMTP id
+ d9443c01a7336-2f58cfeca5emr1624625ad.73.1797643476366; Fri, 18 Dec 2026
+ 17:24:36 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,31 +104,34 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+References: <20261216200009.99151-1-alizademhdi@gmail.com> <623c31de3a0cb08bbb168a2a44009b9a@kernel.org>
+In-Reply-To: <623c31de3a0cb08bbb168a2a44009b9a@kernel.org>
+From: Mahdi Alizadeh <alizademhdi@gmail.com>
+Date: Fri, 18 Dec 2026 17:24:00 -0800
+X-Gm-Features: Aa3M54pay6-47-EghxIzxOZy-VQ-qchV9DY12yB11ffLC88MNC2Wa8ne30mMzxs
+Message-ID: <CANes_h+7enq2AeyrXCcs8+LkgABwS8dE85csvBKHJntTDR-9SQ@mail.gmail.com>
+Subject: Re: [PATCH] tools/sched_ext: scx_simple, scx_sdt: Clear SCX_WAKE_SYNC
+ in select_cpu
+To: Tejun Heo <tj@kernel.org>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
+	Changwoo Min <changwoo@igalia.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Josh Don <joshdon@google.com>, Barret Rhoden <brho@google.com>, Hao Luo <haoluo@google.com>, 
+	sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 10 Dec 2026 20:27:40 +0100 Bj=C3=B6rn T=C3=B6pel wrote:
-> An XDP program that frees frags of a multi-buffer packet, with
-> bpf_xdp_adjust_tail() or bpf_xdp_pull_data(), and then drops the
-> packet or passes it without frags, makes mlx5 drain one page reference
-> too many. This is a sibling of the bug that Dragos fixed for transmit,
-> redirect and pass with frags left, in
->=20
->   commit db25c42c2e1f ("net/mlx5e: RX, Fix XDP multi-buf frag counting fo=
-r striding RQ")
->   commit a6413e6f6c9d ("net/mlx5e: RX, Fix XDP multi-buf frag counting fo=
-r legacy RQ")
->=20
-> Patch 1 fixes the remaining cases for the striding RQ, patch 2 for the
-> legacy RQ.
->=20
-> On the legacy RQ the warning comes from NAPI, once per packet. On a
-> host with a serial console, a burst of them stalled RCU into a panic.
->=20
-> Both were reproduced and tested on ConnectX-7, at MTU 5000, with a
-> program per case, on both RQ types.
+Hi Tejun,
 
+> Wouldn't adding a comment be enough here? These are example schedulers and
+> don't have to be fully correct, and it's more useful for them to
+> demonstrate sync wakeups. A real scheduler that does sync wakeups would
+> need to keep track of the tasks that can only run on that CPU but aren't on
+> its local DSQ.
 
-Could you check/ask you argent to figure out why the XDP ksfts=20
-do not cover this? Pretty sure we had a case for trimming
-frags off because it's a common source of bugs..
+That makes sense. The pinned pipe numbers in v1 point the same way:
+both samples did more round trips with the sync pick than without it.
+I'll send a v2 that keeps SCX_WAKE_SYNC and adds a comment at the
+scx_bpf_select_cpu_dfl() call instead. I'll do the same for patch 1 of
+the flatcg series.
+
+Thanks,
+Mahdi
