@@ -1,88 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715376;
-	b=B+Yu1lBjeAAaQxkGnf+LZviM90rlUFxpGHXsb6WnhiMTBn2xb9pjLSZGD1DU6/RfaUpW
-	 sXFVWwuetqjHiIHyCpuOg3YgWrjUjkkXO6Q7J8d0GkdWwkby6FpJXaM3eppm0EF8zSrUR
-	 Q3ws8YjWWEgrn43dQ30r3z+NAZWo9HwyzBEJNdybmC5t8kViKbqrrWEKyDgkVQYi3qeB4
-	 Bp7xXVnR2YgWOPRPrXrI++N5qsOoqPDF9Qi6QwElRzxS6skWB/gOkedAo93GcuuO4YoEG
-	 tzA1b4Tz1/+b1+byUJOTsHxc8Oob5pUsqxCzGLXU7BJaJeUxRR9wQwMjCXQ5hjd6zTg==
+	t=1797716557;
+	b=Jcw9ymEZxryZLcdOLVX3/hFYVM32WtH+43oR3tq6I612tY8+yltY6jCtOi8mYJtZD46a
+	 EiVQNIZUDxssPb6yCS8NGXpIjqVNnMeUtyO3wKCuHmcPq09B6Dd/LlkLZ6ejYA+ngRKtO
+	 +3CwiBjhJysBTOqWAH48MbIGqo897puB4cHWZDRPdVHIXFTkCm3K+sSQKor++TBqWBu4d
+	 ZvL+cxWEScYTEi7HB45MSqHib0BjnYDPdEAGQRQXHvD5PPXzBs27eP9XzduJR6wynchFy
+	 vPcmA/briGTw9Q0iwBn61Eg+MnWiRui6ME1dwZptR93FhcOCCOAw689NfbESK534x6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797716557;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=r5t0jRAuEgwLujw946ofaX5hwpFErhKHOJO0BgGf13g=;
-	b=1Yk66bjUmeo1hvOa1Of9Tr3yDl1THBQzfT6ewVV7/oLP7bsXimH0FSrreSeP1ZMIwymb
-	 Q46TIOUs6uWiHJCnMJBoRmCvg3gCpq2JvMVGRXN9oDGK+zLQDRbsl3msMVzVoyVL3W7aT
-	 V4R2FvwnIURuN/4RAz5xLKcQp+DVmuOEzaOPlJD7zp55gkXTiGIhFuwfdIrz/OmcRtwNU
-	 eXjLaP9eP2PK5ffk9bK1D5YHhk1hjcD8lAt5bSlcV6Hrw15m/GjNZe1v5+QJrSeghQEoN
-	 Z7GoD2KUBezyiXnyidg1jhL2LFIHGet1yVywnaD3qKjWwIGIuvT68JzpT7MZUIhMjGg==
+	bh=vK51EXBoR+3glaEHBr2xf3Ll+Fc4TFrNT6bgZEyu6Mc=;
+	b=Jxzcn4GjJE/0Oe/Gm8Zi2NrWQThEBlw9NF2WLhV+C2KDkpwY4Pk6w8dCQBoZWKJufxfx
+	 2UcHr9ouuFc2jPOVsyjZKY5Wq+FzAI87r9HPKREf1TrzuDKSc1ZzQ2UtNe7d3c9HBJIcZ
+	 SiwcHcdTBH6MRGTpdhG4KjShyy81a5c8CktU5XaYKPWY4k3dT2V4jJpoiNzavhO9UP/B0
+	 lNlGOB5avkK670l5uO/tJYcI/UDafLXS73QfCfeK+3ubk7lE6O9JIdu90EvylwuydABW6
+	 MSoDmK53FY/h/fFUeXHMfF9actM6Wfh1lraLHjQDUnGqs3hG+Cuv/4G06wSpU/UUSqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b="XndFE/Dv";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TVfmO17w;
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A078606A333
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 21:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A078606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB69606A32F
+	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 21:42:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB69606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=XndFE/Dv
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso3629505e9.0
-        for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 13:22:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TVfmO17w
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b075c37beso835603785a.1
+        for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 13:42:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797715374; x=1798320174; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r5t0jRAuEgwLujw946ofaX5hwpFErhKHOJO0BgGf13g=;
-        b=XndFE/DviU3AzBAWPoGhAHefMLaNYbSB0b44d622mMcVTjDektcSXpO7XJZbzOyiKg
-         n4JSzq0IXoctXGqp++3i/P27QONlcTvGSu8DzDdfc5zjm38luF1pdGmgX8e8fLg3PdxF
-         mSZMVPkq4Pied0M5cYsrcehUrR77IBB+znj7kUj1BeRU2oNUMZ+ikn93lv57TlkpJ7v4
-         SbMtLRvas8GQZAeZQzrZ+EHJEIITkU9nnMC177Sj5pPoQpirlDgWZvmH864C30SKsQEv
-         sPKAUU02vrwu6b4lp/1vBfyIL33aKwFIjRAKZN6cNyrpAhEhRG+uPvB4Jy+G2LFGMK9W
-         yO9Q==
+        d=google.com; s=20260707; t=1797716556; x=1798321356; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vK51EXBoR+3glaEHBr2xf3Ll+Fc4TFrNT6bgZEyu6Mc=;
+        b=TVfmO17woLaTZ5HTGmAgqhdYnKNIBHiIpYx3ozLYEnZzcTwtVv78juG/rCvXgXtEur
+         lHMqQMaaNFGoWqvpamnsuXVvIo3cr2YuSPgz+cT0i1yCkFI/KU6ilWZbjM54HKCqpZXG
+         9mCuU0IeefWFJqBDpGG0wkKBzMviXLLAZdlQxtaiETtcnezAfiYXm1cp8tThdQvfoyHb
+         581njnB77tMnttMLhzQIrvJ+iGJsh0ojybPmFi442DrnCAFTAjJ3uNt21Ky8NAcfDysl
+         3gh3SlGlcCwcINTsBFE07op43s3rGunKbKSHyIATvbVAuhMb1aLf7i9x7l6Z3UWuxu0m
+         eWAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797715374; x=1798320174;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r5t0jRAuEgwLujw946ofaX5hwpFErhKHOJO0BgGf13g=;
-        b=H2OVFffyVrcXdgqIRnNR6fQ8eVYhG50Jquyo56hTGO8y9UT65zi6sjDxEkFt9/d0wv
-         4J8tABCoYMZFYFwy61nAbTApEUM8QrLu9KfBUVO4UfzJrJUU5SOWIl/AFgXZ0X6vQbhT
-         4qknf/Frhi0LiVXGhsB1QhW+rIuHf4lGIP3oeGopFZ1KRcA/YkPZhNU538P5hewodTod
-         l3qD+mjSXyWgq2x5VqBJE00VxJIrCYve7zMhybNAw4Ah9RJeuecWwnOdpbb7kpB6+kdY
-         OrioHO0rGitqrrYt0/J8VOfIMtuVh+ynCuznO8xewd0HmkiSRHeXqp+kIYBV2tKMsVZd
-         f/cA==
-X-Forwarded-Encrypted: i=1; AL+hErF54PpFkdgnsrnZRRkmf27XuD63MGERg256epOmLwzEqJPxRy+RK1iL7l47RaKytilKwlo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQOY2DiooSwvCYfi7m+aUHYPqL2QtJvTvY1pwtLdl9jmTAh+fG
-	+cC3bQ7KKKFqTBle0Pps4qR9crwIhJz0IyC5JYJq7L/EWZJiu1PzOKtx6XQnkF3pRqU=
-X-Gm-Gg: AZFdTZfshr6+WRbXiqlEgHJlnboFyY8twMgamDK+ggkWCZnS+tr2Sx86YcAmXjeieoM
-	8RPWvpIQL9HK4YLGHRLBgVlaMmS15cXdaq1lYISsV+yqvBlCxqHCpjUeAAMSgqcPhWBrLpuMZ4a
-	KZgm3T4fb71lOsvqnRWvD4mRuXtLB0p3XImG/fq6ETzUfrlzDpaPmFw1f0uDzVG4AzD2FI77RAq
-	C9EgpTS5m2n2y37TSxWEe/enmJhlzxz0umPadfwuq6YNx7f6+C83XFs/qDLpyIBnSdvyaUGO/rr
-	b2O4dFUTmPk7djmmybJWG9bGtVf/n28OnmO1xJyYe5IWir5g0pnKGC00x4GRWXstuzYEPSz5BnQ
-	KyVLHDlvaZbJB4nC5tIpdf2DcQlcbjgxrBofiWEFIXVi1elHLQ+mFxohIIp81D1G7j2c8DydP+A
-	DZyXQOlqBlGU3rDQIFN0X3vuCNNppjhDDkXB317zPv0TkNoTxoLDqlQJfNt0AmvukZZMaT6wPq6
-	SIcpj+jOfaMjaWpQHBazcbCbaLRlJTsNXSoz83YPoyK3pob87nbqn7sSRaogEFflx+Ax5x3x2Dv
-	apelk59Ufij+QJrG4vEFcx7loIK0C1pQGFQTs/vvqsgMJ/qY4Ga4g9DCK6s6pwVKZXp74OgsyOA
-	lU0sP
-X-Received: by 2002:a05:600c:4ecb:b0:4bd:b4f1:45b4 with SMTP id 5b1f17b1804b1-4bdb4f148afmr36515645e9.16.1797715373774;
-        Sat, 19 Dec 2026 13:22:53 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm28900585e9.5.2026.12.19.13.22.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 19 Dec 2026 13:22:53 -0800 (PST)
-Message-ID: <2ad2c355-06a4-4fbf-8868-166d98dcbd30@blackwall.org>
-Date: Sat, 19 Dec 2026 23:22:52 +0200
+        d=1e100.net; s=20260707; t=1797716556; x=1798321356;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vK51EXBoR+3glaEHBr2xf3Ll+Fc4TFrNT6bgZEyu6Mc=;
+        b=HUAMTne0u4bfkFA11PpRy36j6UQJjYwhF/KhsLlVnTGCKrT/ck55od6fyZKglBmmh5
+         6dTRdsIVL9wKNkKtToEw6DL1LMssoNZkHgtx0mG6oIHyNqd7ZkQFqt85SHZ1OycRHCaI
+         peDk3Rv56WCFiIExRGSnqmTkdBD3p8g78+ePxszu5LnAjU/DqTPswRvCRoxdPPiXSxxL
+         I9mpPcWPbvMt2XBQpn9zGKc28sr32FnjouEjJOkNtiw411+pTK8/W6KN8SaoD9F6YrL5
+         2w3qKzBihIkKrWEBpFApQxKXxJDUMZvPVTtNWWVufGisDlxUHFQvmczGYp3oBGBxU6c/
+         /XbA==
+X-Forwarded-Encrypted: i=1; AL+hErEwZVcOjaWxWOc6Y7Tk7mw0viSH9KZ8yASVJxjQQ9MjYVxcPME2Jg1spHnXLhWoeIt1iK0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpJ6NYE/NE38OpBUVqqyupDHoB90e1mb2qJx9wt7R5JGVspSe4
+	YBwymI8SOLI6FaK8XRK+VymPHWA7PkCiem6qIiWKsfV5+ChFM6+3Fxslqk/aKy3WmIL6JQ74ww2
+	UOU6FIqGzuA==
+X-Received: from qknre12.prod.google.com ([2002:a05:620a:8e0c:b0:952:e292:da86])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:539c:20b0:93e:f0b9:505a
+ with SMTP id af79cd13be357-951ddbab0b9mr341869385a.58.1797716555892; Sat, 19
+ Dec 2026 13:42:35 -0800 (PST)
+Date: Sat, 19 Dec 2026 16:42:35 -0500
+In-Reply-To: <11a27e08-4079-4ba2-83cf-c1c3c65c0b01@linux.dev>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,92 +79,153 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
-Content-Language: en-US, bg
-To: =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Daniel Borkmann <daniel@iogearbox.net>, bpf@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer
- <hawk@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org
-References: <20261217134102.1002987-1-razor@blackwall.org>
- <87h5gb948d.fsf@toke.dk> <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
- <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
- <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com> <877bh5ckiu.fsf@toke.dk>
- <DNOVMBKY3OGU.3G5FE7701Y9L0@gmail.com> <87pkuxb26a.fsf@toke.dk>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <87pkuxb26a.fsf@toke.dk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261217052255.182931-1-jiayuan.chen@linux.dev>
+ <179757224991.3147.12855490869561495199@kernel.org> <11a27e08-4079-4ba2-83cf-c1c3c65c0b01@linux.dev>
+Message-ID: <willemb.13cdac9141319@google.com>
+Subject: Re: [PATCH net-next v1] bpf: tcp: Support MPTCP listener fallback in bpf_sk_assign_tcp_reqsk()
+From: Willem de Bruijn <willemb@google.com>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>, netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, kuniyu@google.com, 
+	matttbe@kernel.org, pabeni@redhat.com, martineau@kernel.org, 
+	geliang@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	willemb@google.com, horms@kernel.org, daniel@iogearbox.net, 
+	john.fastabend@gmail.com, sdf@fomichev.me, martin.lau@linux.dev, 
+	ast@kernel.org, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
+	song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, 
+	emil@etsalapatis.com, ihor.solodrai@linux.dev, ncardwell@google.com, 
+	bpf@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 19/12/2026 19:39, Toke Høiland-Jørgensen wrote:
-> "Alexei Starovoitov" <alexei.starovoitov@gmail.com> writes:
-> 
->> On Sat, Dec 19, 2026 at 08:17 AM Toke Høiland-Jørgensen <toke@kernel.org> wrote:
->>> Since both modes clearly have value in different deployments, how about
->>> we just support both? An attach mode flag (BPF_F_CHAIN_ON_PASS?) can
->>> select between them, and dispatcher code can chain or abort based on the
->>> return code and the flag;
->>
->> I like it. You meant something like:
->>
->>    if (act == XDP_NEXT || (act == XDP_PASS && chain_on_pass))
->>            continue;
->>    return act;
-> 
-> Yup, exactly!
-> 
->>> We can introduce the same flag for TCX attachments[0] to
->>> make the API consistent and be able to reuse the same multiprog
->>> dispatcher later on.
->>
->> Let's not. tc progs had TC_ACT_UNSPEC long before tcx.
->> No need to add uapi just for symmetry.
-> 
-> Alright, fine with me.
-> 
->>> This also has the added benefit that XDP programs attached via the
->>> existing APIs (whether netlink or bpf_link) become just another program
->>> in the chain, attached as if it set BPF_F_AFTER|BPF_F_CHAIN_ON_PASS, and
->>> mprog-aware applications can attach before or after them however they
->>> like.
->>
->> I'd rather keep the legacy prog last and its verdict final.
->> Those apps didn't opt in and have no way to ask for a position,
->> so the order would depend on who attached first.
-> 
-> Yeah, it would, but the system administrator can control that through
-> service startup order. And any app in the "XDP_PASS means I'm done"
-> category would not have any opinion about the order anyway, so in most
-> cases they'd end up with global append (or prepend) anyway?
-> 
-> If an app doesn't care about what happens to packets it's not interested
-> in, why should it change to the mprog API in the first place? The only
-> incentive then is to be a good citizen to interoperate with other
-> applications.
-> 
-> Whereas if another program can just attach itself after, you don't have
-> to wait until (for example) your IDS updates to the mprog API to attach
-> your own application after it.
-> 
-> -Toke
+Jiayuan Chen wrote:
+>=20
+>=20
+> On 12/18/26 1:37 PM, netdev-bot+sashiko@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue(s) to consider.
+> >=20
+> > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+> >=20
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchw=
+ork
+> > know by including "pw-bot: cr" as a separate line at the end of your re=
+ply
+> > (one such reply per series is enough).
+> >=20
+> > - [High] bpf_sk_assign_tcp_reqsk() in net/core/filter.c checks only
+> >   `sk->sk_type !=3D SOCK_STREAM || sk->sk_state !=3D TCP_LISTEN`.
+>=20
+>=20
+>=20
+> Same report as sashiko.
+>=20
+> This is not introduced by this patch.
 
-I've given my opinion already - a legacy program that hasn't opted in should stay
-last with a final verdict. But also I don't think either way can be proven right,
-keeping it final seems like the conservative choice. If deployments need it we can
-always later add a way for the admin to make the legacy program a chain member.
-With an opt-in nothing changes for anyone who doesn't ask for it. With an opt-out
-everyone gets the new behaviour until they notice.
+The potential NULL dereference is introduced by this patch, right?
 
-That said I don't want to drag this out.
-Alexei, since you also suggested keeping the legacy prog last and its
-verdict final, I'll defer to you on this one. I'll do whichever you prefer in v4.
-I don't think this should be a blocker.
+  Can a TC BPF program pass a listening struct mptcp_sock here and trigger =
+a
+  NULL pointer dereference in mptcp_subflow_pm_listener()
+=20
+> There are other known ways for a malicious BPF prog to crash the
+> kernel through bpf_sk_assign_tcp_reqsk/bpf_sk_assign, and they cannot be =
+fully
+> prevented.=20
 
-Cheers,
-   Nik
+That is no reason to add new avenues, esp. ones that are easy to mitigate.
+
+Can the above be avoided with a simple check.
+
+And if so, should a check be added for the !tcp sock issue that Matthieu
+raised too?
+
+Will be for when the net-next window reopens.
+
+pw-bot: cr
+
+> This one, which Matthieu also pointed out, is a separate
+> issue from this patch.
+>=20
+> >=20
+> > --
+> >=20
+> > bpf: tcp: Support MPTCP listener fallback in bpf_sk_assign_tcp_reqsk()
+> >=20
+> > This patch lets bpf_sk_assign_tcp_reqsk() accept MPTCP listeners, but n=
+ot
+> > listeners created by the in-kernel PM, and it still allocates a plain T=
+CP
+> > reqsk. For a BPF reqsk, cookie_tcp_reqsk_init() now leaves is_mptcp at =
+0,
+> > so the child falls back to TCP. The patch also removes the MPTCP listen=
+er
+> > drop in cookie_bpf_check().
+> >=20
+> >> diff --git a/net/core/filter.c b/net/core/filter.c
+> >> index 0b53d44f6f26d..a12d51aba9f34 100644
+> >> --- a/net/core/filter.c
+> >> +++ b/net/core/filter.c
+> >> @@ -12710,8 +12710,11 @@ __bpf_kfunc int bpf_sk_assign_tcp_reqsk(struc=
+t __sk_buff *s, struct sock *sk,
+> >>  		return -EINVAL;
+> >>  	}
+> >> =20
+> >> -	if (sk->sk_type !=3D SOCK_STREAM || sk->sk_state !=3D TCP_LISTEN ||
+> >> -	    sk_is_mptcp(sk))
+> >> +	if (sk->sk_type !=3D SOCK_STREAM || sk->sk_state !=3D TCP_LISTEN)
+> >> +		return -EINVAL;
+> >> +
+> >> +	/* PM listener is only for MP_JOIN */
+> >> +	if (sk_is_mptcp(sk) && mptcp_subflow_pm_listener(sk))
+> >=20
+> > [Severity: High]
+> >=20
+> > Can a SCHED_CLS program pass the listening msk here instead of the
+> > listener subflow?
+> >=20
+> > The kfunc only checks sk_type and sk_state, and a listening mptcp_sock
+> > passes both. mptcp_listen() calls mptcp_set_state(sk, TCP_LISTEN), and
+> > the socket is SOCK_STREAM.
+> >=20
+> > A tc program could get the msk like this:
+> >=20
+> >   bpf_skc_lookup_tcp()            /* listener subflow, acquired ref */
+> >   bpf_skc_to_mptcp_sock()
+> >     bpf_mptcp_sock_from_subflow()
+> >       return mptcp_sk(mptcp_subflow_ctx(sk)->conn);
+> >   bpf_sk_assign_tcp_reqsk(skb, msk, ...)
+> >=20
+> > bpf_skc_to_mptcp_sock() is listed in is_ptr_cast_function(), so its
+> > result inherits the reference and is treated as trusted. The non-strict
+> > btf_struct_ids_match() walks mptcp_sock -> inet_connection_sock ->
+> > inet_sock -> sock, so the verifier accepts the msk as a struct sock *.
+> >=20
+> > For the msk, sk_is_mptcp() reads tcp_sk(msk)->is_mptcp. The mptcp_sock
+> > does not own that byte, and for a v4 msk it can lie past the end of the
+> > object.
+> >=20
+> > Before this patch, a non-zero byte there only made the kfunc return
+> > -EINVAL. Now it leads into the new helper:
+> >=20
+> > net/mptcp/subflow.c:mptcp_subflow_pm_listener() {
+> > 	return READ_ONCE(mptcp_subflow_ctx(ssk)->pm_listener);
+> > }
+> >=20
+> > An msk never attaches a ULP, so inet_csk(msk)->icsk_ulp_data is NULL.
+> > Would this dereference a NULL pointer in tc ingress softirq context?
+> >=20
+> > Would rejecting !sk_is_tcp(sk) before the sk_is_mptcp() check be enough
+> > to tell a subflow listener apart from an msk?
+> >=20
+> >>  		return -EINVAL;
+> >> =20
+> >>  	if (attrs->mss < min_mss)
+> >=20
+> > [ ... ]
+> >=20
+>=20
+
+
