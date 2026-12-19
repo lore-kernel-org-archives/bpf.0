@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797652093;
-	b=ErYXHA3SfU+g8nr9IYyqjrENQ0jFja3dnPIGy8TeyVExkZOusLEggHZ7OSigrjcrt6XA
-	 gQ/rEDhYlkdUsPCJgPppA9puzeJSdqkoUSrjq9bLUG30gnvZjp7yHpGP+lllk7QNGb0vO
-	 P56W/ugRCdEIvNxqRb2KrQj5lPhnuMWl+gtnVKIdSUDIXpQ4rfiWS1nX+WV6dQdA7UcKg
-	 jxwKGvelTXBXRygfP4OEEkvx81/NlHAqFxM1QfIF7exrKJAbsDzf7bJGhWdujzNDWKVgn
-	 GzSZQfiMNxRGYhCrbj0HoAq3EnbUCCzumFGxD3F/vMOi0fT9ApiMFYYY8qWAw4XDFng==
+	t=1797652103;
+	b=XQHftJ7nixi4TmC1dZ0K+ykVMTCj5Dl57mITdZl6G8lGneMcX+gX/8m950yio0EG5ArG
+	 axUR2xmJ8h0MBtrO09p3m8YisIjmmQJpOWEqGLYhLiQhq5excFXfOr5xkVrohLvIVzM2r
+	 HIlgI1quDKzBX7V6unJWqmxajiHNm2N2W2LEOzj6wGZMHdqxZXNPqHCd0r1OmqQDVqWep
+	 1QDiIrMrVheHKkaf829gULWcC/KZVs1JITpmLTasJAKqwB7C9J1iQIWUSwGmLdMDbyOTn
+	 x631OThDw7MhD2G1OYX3toTN942Ei/UglGtcm8gB+iKrEN2akr+8i8i1zuoXKjiJMuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797652093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797652103;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=zVHxBL3Ld+U6FMfxPXpikw67lh6TjXg5k7Nl3DvC7KQ=;
-	b=E9vBm2yZqc9oVcu8xJ/dLSexXVeRx5Q5YXFlBk1y2YlZ0IpGn8YeLn0/2jQ7UD+XbOfb
-	 tqHh+UUJCY1hasF9S76IZGWzddVUcpv4FkP+2Os8gYcPU+U9OIPg079FdUMcAdtThMTmE
-	 C+NEiNdQ3/1V/v0BJYu7/e5Uju9mRxBEOGb14hg03pTeAn9OPr+aESovNsgccd3xMS1P3
-	 wofQf53WpifqHzcG/xWUjY5rbJfKnoCzBL6o5cB/2tdvPtcuFVfkJKQFRkbglPRRehHlU
-	 IvK2bBiWDWDy/Ep7lml2/1RK+n7Gl33cILgEA1qndqxTa1iZMZ7bXeNsvk4fs8bTFAA==
+	bh=VDWFAewK9SUFGAWmbk6tSWgAApVuers2kEO838yxIww=;
+	b=HlWtkDfTEGtfzh3Su7akJZ6acREJX5kb9bJ7en1GohgibNcxUKXDN7UGg5T8STMhQZvn
+	 UV07uzS+dapotLjO7pi3XdJR2M8X+vXN9SLeACf2+oOicG9kvJ3Pt+fMJINnUXZjAPCJK
+	 XDGsO+ehKZllf2W3knpc3IoIBlp28NnV/aGSjUecS4S6mfYAloUeCb7+eyshVuC7cIaQn
+	 fwjWa6oExGyC83oYZnwux6VDwuUooTkdKf+BTHf/0xoa6XKrfzEfUuiSVSZAqlumeqMmC
+	 N7Kk3qXO084osV8x7reH4vZoVwjG3PFIV64QTEiC9QAryaFMx+cQsGhAlnEqOovZZ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=a7snv.com;
 	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=P+z+qSx5;
-	arc=none smtp.remote-ip=109.224.244.118
-Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b="r/BlzqlF";
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44101606A685
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 03:48:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44101606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 424AC606A689;
+	Sat, 19 Dec 2026 03:48:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 424AC606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=P+z+qSx5
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=r/BlzqlF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797652087; x=1797911287;
-	bh=zVHxBL3Ld+U6FMfxPXpikw67lh6TjXg5k7Nl3DvC7KQ=;
+	s=protonmail; t=1797652100; x=1797911300;
+	bh=VDWFAewK9SUFGAWmbk6tSWgAApVuers2kEO838yxIww=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=P+z+qSx5R5pUFExU6tvKTKgpEMO3xcKjPOSJUqKmle5fm88aGXfmO5zpZqyy4yF1R
-	 nXScg1X376CsdDh2+9kafX1N8EzLAfzzkTyS9SHjydFgybd6atJXrEiWi6pRFuUbZ/
-	 eio+ER13UZdFfpYFrNa1wD0sdiyrDIIH4hlJqly6KRpPuidTGyGnk3IpTP7/LFXbGN
-	 2tyOKfke8utaz4ZAcRyHuR8SjEyFTY8QJqvm/0IAjGZTDjftNf1IMQ+ANadAn1TRxq
-	 KpYSj5e9BZaY3OFDUSbuyDgZpjuHTyNP9+s3D1y9xbdn+yvRpNB90Ce5WAwecz8MCp
-	 /nHiRB5DzIrSg==
-Date: Sat, 19 Dec 2026 03:48:03 +0000
+	b=r/BlzqlFNwsB0knYQmMIlb+vDmrWsD6/KofxT0MS7CPoDFgFtpQ4Mz1Q+meuAxSyk
+	 FcFwiTce3DhXY03Kf7kM+68MuY4AWB2ncjnqxV9LpDvGhpTnqE/zjR0JMk+fY/KMep
+	 op7rNgRx5UG7hRTyPhxatMw8mddCPayLU54oOVBYx8I6e256pWEVHQ0/bdjnR0qGvB
+	 zYUsgtyNHku5WHTVFL0h2J/E2xdqKNOyCsRj4oyAwmZxOdGiSY0nBlExj8+PBjUKNi
+	 nwQ8MQEYAdtSnA+nWJ2Omlk5/zbw+jGekzhjHboS6HtNo3oH/WAAfmvTTZMBZN2GAg
+	 nynpBHjOAGMHw==
+Date: Sat, 19 Dec 2026 03:48:15 +0000
 To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
 From: Yun Wang <arsenova@a7snv.com>
 Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, io-uring@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] io_uring/loop: check task_work_pending() before sleeping in io_loop_wait()
-Message-ID: <20261219034738.2729132-2-arsenova@a7snv.com>
+Subject: [PATCH 2/3] bpf: Add is_bpf_link_file() helper
+Message-ID: <20261219034738.2729132-3-arsenova@a7snv.com>
 In-Reply-To: <20261219034738.2729132-1-arsenova@a7snv.com>
 References: <20261219034738.2729132-1-arsenova@a7snv.com>
 Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: b369e3fc97a6f56118e986c09d178c9b257397ff
+X-Pm-Message-ID: 4e4fcafa9fbc5259a424cf423a35a09715acb257
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,53 +67,72 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Unlike io_cqring_wait_schedule(), io_loop_wait() does not check
-task_work_pending(current) before entering TASK_INTERRUPTIBLE sleep,
-even though __io_run_loop() only runs pending task_work after
-io_loop_wait() returns.
+Add a helper to check whether a struct file refers to a BPF link, since
+bpf_link_fops and bpf_link_fops_poll are static to kernel/bpf/syscall.c.
+This allows io_uring to avoid synchronously releasing bpf_link files
+while holding ctx->uring_lock.
 
-Requests submitted by loop_step() can queue TWA_RESUME task_work on
-current (for example, ____fput from IORING_OP_CLOSE, fixed-file
-teardown, or deferred fput() on io_uring files). Because TWA_RESUME
-only sets TIF_NOTIFY_RESUME, which doesn't interrupt a
-TASK_INTERRUPTIBLE sleep, schedule() blocks with the work still
-pending. If the awaited completion depends on that deferred work (such
-as a pipe write-end close delivering EOF to a reader), io_loop_wait()
-sleeps until a signal or an unrelated wakeup arrives.
+Callers must not use this helper to gate dereferencing
+file->private_data as a struct bpf_link, as it has no speculation
+barrier.
 
-This was pointed out by an LLM while testing a change that defers the
-release of bpf_link files to task_work.
-
-Return early from io_loop_wait() when task_work_pending(current) is set
-so __io_run_loop() runs the pending task_work before sleeping. While at
-it, move the misplaced closing parenthesis of unlikely() to cover the
-full condition (non-functional branch-hint cleanup).
-
-Fixes: 033af2b3eb19 ("io_uring: introduce callback driven main loop")
-Cc: stable@vger.kernel.org
 Assisted-by: DeepSeek:deepseek-v4.1-flash-1214
 Signed-off-by: Yun Wang <arsenova@a7snv.com>
 ---
- io_uring/loop.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ include/linux/bpf.h  |  6 ++++++
+ kernel/bpf/syscall.c | 11 +++++++++++
+ 2 files changed, 17 insertions(+)
 
-diff --git a/io_uring/loop.c b/io_uring/loop.c
-index 2340459164a1..c1a4cebda7cf 100644
---- a/io_uring/loop.c
-+++ b/io_uring/loop.c
-@@ -22,8 +22,9 @@ static void io_loop_wait(struct io_ring_ctx *ctx, struct =
-iou_loop_params *lp,
- =09io_cq_wait_arm(ctx, nr_wait);
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index ff0436781293..9edb6fc29e94 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -3092,6 +3092,7 @@ struct bpf_link *bpf_link_inc_not_zero(struct bpf_lin=
+k *link);
+ void bpf_link_put(struct bpf_link *link);
+ int bpf_link_new_fd(struct bpf_link *link);
+ struct bpf_link *bpf_link_get_from_fd(u32 ufd);
++bool is_bpf_link_file(const struct file *file);
+ struct bpf_link *bpf_link_get_curr_or_next(u32 *id);
 =20
- =09if (unlikely(io_local_work_pending(ctx) ||
--=09=09     io_loop_nr_cqes(ctx, lp) <=3D 0) ||
--=09=09     READ_ONCE(ctx->check_cq)) {
-+=09=09     io_loop_nr_cqes(ctx, lp) <=3D 0 ||
-+=09=09     READ_ONCE(ctx->check_cq) ||
-+=09=09     task_work_pending(current))) {
- =09=09io_loop_wait_finish(ctx);
- =09=09return;
- =09}
+ void bpf_token_inc(struct bpf_token *token);
+@@ -3513,6 +3514,11 @@ static inline void bpf_link_init_sleepable(struct bp=
+f_link *link, enum bpf_link_
+ {
+ }
+=20
++static inline bool is_bpf_link_file(const struct file *file)
++{
++=09return false;
++}
++
+ static inline void bpf_tramp_link_init(struct bpf_tramp_link *link, enum b=
+pf_link_type type,
+ =09=09=09=09       const struct bpf_link_ops *ops, struct bpf_prog *prog,
+ =09=09=09=09       enum bpf_attach_type attach_type, u64 cookie)
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 60c4d84b9aba..8e4d4f6eeca8 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -3512,6 +3512,17 @@ static const struct file_operations bpf_link_fops_po=
+ll =3D {
+ =09.poll=09=09=3D bpf_link_poll,
+ };
+=20
++/*
++ * Only for classifying a file (e.g. choosing sync vs. deferred fput).
++ * Do not use this to gate dereferencing file->private_data as a struct
++ * bpf_link, as it has no speculation barrier.
++ */
++bool is_bpf_link_file(const struct file *file)
++{
++=09return file->f_op =3D=3D &bpf_link_fops ||
++=09       file->f_op =3D=3D &bpf_link_fops_poll;
++}
++
+ static int bpf_link_alloc_id(struct bpf_link *link)
+ {
+ =09int id;
 --=20
 2.56.1
 
