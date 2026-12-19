@@ -1,87 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797667683;
-	b=YW9rK+agignHLdwaah+LrVyf52xaGNyX+C2rlzaHLMBEAwnqzNNnT9c5MYDm+AU1gYVR
-	 2iubuMDoe3ymKYNCEUmy09QtdTFYEdX/3mz7k/xGiV3DACZeKL428lCrdN8jDolF5O3Mt
-	 3ig7FvPxZ3wLH3I1E0sZ1MqlEFITXxRvVkiJQMrPXVByQT5ySkKBobWAQJRAuPdDdVdK0
-	 kH2zEjBdAoFTNBIZhccTpSRW04vTGtF9ot2pt1HOCOjQESJEHX++RowKOAu39QIvLoA1m
-	 L4q9INc4ShJJl4bPstEJGyXFUMLVJOXCOEGWiwN3Ji/T0EwU8L0R6JIUw7JHthCOYyg==
+	t=1797668455;
+	b=Y1PJEeBWNVNuj8IEokv1i16RpdVOxo7WFM93EY68LNVfQkR/MKwBzEk8k5Z5/GxKURgO
+	 //lqGjvW6eo+31a6Cdh3mBXOhPF9wIjCQhqdlX7M5otmP+OytgmYL2nej4LsxqNYdRLxU
+	 ZQ71rkUTw/3ZBpFI120FhFgk8/0dng91U8JvrOlOWjrmPLN9+3T5AzGPSpvP/7TPJ/Gpr
+	 bh028LjzUdro78EGlvlhUQ4fHlfuRnPbaAjYCoFGz7J8F8Ocno5aT3IWgwTBLLMXv4R07
+	 515NvZkNK7v9MU+Y79jV5YUR3RpP9jYz1qE4Hd/J/O0u9y5VM+6bYSJZG/efXsRhOeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797667683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668455;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:From:
-	 To:Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=LoGw4yPsmSasrjaEBwP3MNap1nHxcFI7Y2T72GfbI4U=;
-	b=Rg50OgxQD8umoOciQi07FQ4Hs2lkltmpOGNKdC1LvRhQKak6O8+ay+8qHMPip3VuCLIU
-	 fb4fm1HrtYVh3vSZqiU/6hxtHIdFTf/94KXVLvJUY6jeamPUsowAsr33ozQWQXrDvOkVo
-	 Ea/oU4tHkRoOhZEqlTpfC4n8E8C5kNbZiG+ePBjcCVOk5961wJxEHtW3tB7+OsY/hCmSm
-	 3buRuze1l7qRg2Om8RV7du40fau5RyLDjz4g//N459GaSzYxfIZQhBKgyRqu9Aujn1jJD
-	 L4EAhnq0oGg5d50opQghfy7OyiPGUTYQkVvRyn6z6g9fhTf7DkPIq7wILK8wVr/iVjA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UsORHcCefcHqD/f1BmeQwNdinJWrkQVHtpQuIJjZmYk=;
+	b=N9O0npGkq+QSSWw0TuEpIf2bgTK4a4TJsK3lUQ5/4NRt3N1XgB9ln3yMwQERsHd61TXC
+	 81DQpHm+ABiedRIPgObJTj0VKBwAYuxPmHgD8FqCYaFs0DmWimBk/5LN+e1m6Jc2qcQD0
+	 ApbnkYzJ5nf5OdgcAEugzPrXuzACnAxN3tkW0qLv6PlDM8yY1QvB+rqJdiVqjGtdyP7Wu
+	 L939Nke3q/BiVwCiug33FOLPB45dtb+qSMwca3SdfahYmmN81eDdqJSZDXoLHzkSQ0nf8
+	 oSVHUfLY0dxxmRLUYjxqJvHfF8FhkTqsM+7Znoi3ukWbKbLydqHqvyZ44Is6CpNqNdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=hv00eg2F;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZlrWUKj5;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 619D0606A331
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 08:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 619D0606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0352B606A332
+	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 08:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0352B606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=hv00eg2F
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so16000555e9.3
-        for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 00:08:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZlrWUKj5
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b9893509f3so870926a91.0
+        for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 00:20:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797667682; x=1798272482; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
-         :from:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LoGw4yPsmSasrjaEBwP3MNap1nHxcFI7Y2T72GfbI4U=;
-        b=hv00eg2F7tKnw4FYJyljxX8SmzTOS022B6KQYD9enfbVq9QRG/ZnRJQF9qZ98F71E3
-         Pu2Av+dCrV+1zHHnByxBo5KO1FFG/WsN/gcOMTzvsfxScV6meFGqDBwQKW9zm7O7H8HY
-         J0WdBHlvkCwl1CG127BH8Ju0E+uI/mF/wbFkGCG9weKfT0f6GKwd+KHcIO3yPZnF9nxp
-         a0vfOigq8b6s3mHmbxLhXZrLVIHrHr03Y6EHHOcEcNRUEu5RnH6DDI9kIOd/iXirollY
-         aycMtaZ63dVaTtBV392+jTMCx7NnuKHBK5qw8BYoDafUtzdCy+nwLnhQE6mS+5Q5E7IG
-         sJoQ==
+        d=gmail.com; s=20260707; t=1797668454; x=1798273254; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UsORHcCefcHqD/f1BmeQwNdinJWrkQVHtpQuIJjZmYk=;
+        b=ZlrWUKj54FgLgVFNJyDSYvWQbz5fZ//FF8b6CMNSImPb67St9qs7Lj03pyhc/Ln5sc
+         ACWwhNHK9PX6FH7ICkVjFHOzrK6ia+0x8CER2BHYM9PecTdwlDVlrcp00ACx7Q35yG7Y
+         gjB469cAMgevdWQI7p97oHaHKP7Y/6TA+gD8PGI74kxKHA/5b+EUQars4rUjSB5OzKF4
+         4xu5Xg/om9UTLgEPwXVzlQBOW7p4PMYJlwfobWt3qm+WmKspFvOOZWq4jrXOFVad5aGY
+         HX8k6v5453E66DnihIdfWsC40vBwSQWUBH9kvzy1YEQI7IMTGGr4EpfLy8ST/OVlQfLB
+         C3wQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797667682; x=1798272482;
-        h=content-transfer-encoding:content-type:in-reply-to:references:cc:to
-         :from:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797668454; x=1798273254;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LoGw4yPsmSasrjaEBwP3MNap1nHxcFI7Y2T72GfbI4U=;
-        b=GE+3q8VoJj8gEeM7Mdo+8DMEJNKd2t2narYETNuAPWOkvHJwJ4rKHtlWSWkbmfddjC
-         v8MO6dhFBcJaU4/2f/W/d1rAFykKlMGXh5Khxq/ZGSsJct/BB6jFh97bkUyGH1BwjX/o
-         TwCsR1qXkpOxa7dKTZphobAAHu2BjQtpsIw/V4b//6DbZw+M8y4DVlxIaxbPuWiGLxdK
-         adGnOGwIvbJZh9TvzQDHZOcEd8AxDudVKcVO0WW832N8h+XvbTHsvkPCr+5yX+Cd/Som
-         90G0zAS4kJ3QkhvgT3MWXPxYzyLkSdessauRs1CF2V5LwqKoWpaqd5HcNPzb3xmukuGR
-         jf0A==
-X-Forwarded-Encrypted: i=1; AL+hErFskZlkGLw9yLrvIyzEjkdLR4w0IS+OngmV7qmkPNpkJiKdh5gERT5HC000Sboyb4H3N38=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKym/+wdhzO09lcDVJDVt5Iv4vPzmvVuI8cXrq8eUF0A8QmFs/
-	/avaF/QavIo6x+UdzIN0o9p5RkfE13yaYTnLkriluJoZzMsCQHNSor4AkQz1nM6SkM8=
-X-Gm-Gg: AZFdTZc6OQefU8Y5Al1+2Fmk5mdqc8vf2VqAy0pWH+7ApLPEkRCnKIoidBrPii9snqD
-	8fHVyc910PgEF5SxG368Ll7fSPcS4xcJqqdtfpHK3kQDZlEgOZFgcBaaRVdTkGgvtsGKh5vLYWt
-	afDbtFquK4TvpIK4eVzwGwiJ2IYTKQUehpHe7uDxvOFUjbgRjGmMFr702Npw680BL3Ppi6IwCrc
-	kFL3IdaxYKMb6tqIq2XPu9HeGPSu9YBKXHLghUGljXPRxwbE1ziE6+XYZ+IeG1axTq8H817rXwu
-	ALDvgOEsbF8iVmmk33ag+iTKlW5ul353u7ryywm5iJrz61QUIQf4CGZaqVjtfCW5EgGLYagK1kQ
-	LqvgsQO66JI5jcJoYmCsS9gE8ihFqkmJKUIGMFqENxFdeijlOL8nVfxQyy9w1+qhz9M97QOyI/O
-	Oekk0sRh5ccs1JgD+w7SajlW/242liblB6khFP/AgzmaMJFdzwnPNnBPa+gUPEZB4y5s3FUMvby
-	kn6KmLaAiEQ2GMCAYPLJah/en8EiD/J/JtbkuTCIllapT6Z2L3BGUjOcgrSlgKcTFczGvIDwsiD
-	HwCoELvTygxWPW4frzkM1G1EHqFSxKbewWZDMJQ97Lf6Y5NSMR615Sy3FTpMA/bnb9OUIrSkZHm
-	9PVSTvPer1dm1rQaFUB+SfynpCA==
-X-Received: by 2002:a05:600c:8716:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bdb28d173fmr9788455e9.31.1797667681128;
-        Sat, 19 Dec 2026 00:08:01 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f45fa5sm2261060f8f.12.2026.12.19.00.07.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 19 Dec 2026 00:08:00 -0800 (PST)
-Message-ID: <b88ca22b-d534-4f49-98f8-5b4c8018b926@blackwall.org>
-Date: Sat, 19 Dec 2026 10:07:59 +0200
+        bh=UsORHcCefcHqD/f1BmeQwNdinJWrkQVHtpQuIJjZmYk=;
+        b=bTmOqU0wRlDT9y+NQoNnD5tDUz2XQlDxiaVuiVXTEM1Mig1dbZZSEYxkaVSutpW3Pr
+         OdJWtBILGWSBW20tLhult5t4Yeep9BK1JIggSxsn+4qBrN5QzoCPDow+PSMEFoadydx6
+         N6laeKpPa1VZGFpNoYjBECI7KNx6Dov6YrSGloJPLEVDQP1sLIrn9gSNarFYlfmeSjKe
+         uT5hfPrYpXJltFM0TVCQmH86cBzYs4eDUoVhTnrMmG+ystDnjWq7OMANolZUm+T0d1e0
+         6gG/4u9yrx9T5r3gwWx/hltfNCRGz2DqvDuO97lxaqHhqms6XRwbzsi6r8eA/PYNwLom
+         Bp0Q==
+X-Forwarded-Encrypted: i=1; AL+hErHk2Km5qTT5LMG72NAJri4k+NNJKTbsH/+FpmyAwW261DM4X3Ydf8tX8Al4kQZnymnDJx8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCt6kkh7xo3NInflDBasDfJzO++RWRHxURczgfTHFm3oA3C0ta
+	/TDyaftygKVWugnQms5iR81OH4NHfwt9P++8wVfWsuGfmjj5dzaKOD3a
+X-Gm-Gg: AZFdTZfCh9hQHR3SP6o1UPbS+zp6E8yAM2OEWpoMuWAI7VPbR8J5bleKJhpVp/sHwDd
+	0VBb4RxJcYneJ4XYMWobJ5pIUTkulmeXgKpE0KPg0bYdTEbFN42DDiR+14SMGznzh1Za2tOGGBT
+	jEsjJtd5/SYVPhtXi6j566h6Fi3+0FYt0sJ+Cqnp/W2Ry0+KaX9aTshoBxp/TbTjrorhNY1UUKl
+	G3ZeUhqs8JDM6qRZlxQqc6/6lDzmuVUF+quepVUsFIFBEa8tITZ7UmSj37zYSXcuIxe+8niCDUq
+	TvIQf0ic31s/ua+dxq/oVnqV+9YP13ZjtEvTJwy3Hu74CzeUAZmMe0eR9BqvbgQ4MKvYTkq+tEn
+	/GdruU9eeJyIxNwZERtbSFKGdINGkWm/hiduIWriwVtqlpmmMIMp0JCUhBnkYnFIAbBiZGPRiDJ
+	/HRMfEcsYzQl3Ux1kJxTTorZi2aG8LgA/ecnsiPRzLfDsEws0QjliFeZXYmmCFKSGD+0w52TiUs
+	WNG/0pZZOhfOwlJIE3W1VMGNpCqnU7irYZjjiOV1qa3bzIdtntQZKrC6MXEixKkRFjpX++KpIb1
+	XIYyagwrA2gstFB0SMS/JN54Jk4AzYrHYTzs1vCdu0igMY7fvK5bteo8GLWqNGZ/3QVfRRR4+fh
+	qvWIp
+X-Received: by 2002:a05:6a20:7490:b0:428:34f8:a58 with SMTP id adf61e73a8af0-42cb3a93921mr1221343637.2.1797668454302;
+        Sat, 19 Dec 2026 00:20:54 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d142a3dsm942042a12.12.2026.12.19.00.20.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 00:20:54 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: joshwash@google.com,
+	hramamurthy@google.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com
+Cc: sdf@fomichev.me,
+	jordanrhee@google.com,
+	nktgrg@google.com,
+	kees@kernel.org,
+	eddiephillips@google.com,
+	maolson@google.com,
+	jeroendb@google.com,
+	willemb@google.com,
+	pkaligineedi@google.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] gve: free XSK buffer when DQO redirect fails
+Date: Sat, 19 Dec 2026 16:20:30 +0800
+Message-Id: <20261219082030.725312-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,64 +118,40 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP attachment
-Content-Language: en-US, bg
-From: Nikolay Aleksandrov <razor@blackwall.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Daniel Borkmann <daniel@iogearbox.net>,
- =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
- bpf@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer
- <hawk@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Mykola Lysenko
- <mykolal@meta.com>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org
-References: <20261217134102.1002987-1-razor@blackwall.org>
- <87h5gb948d.fsf@toke.dk> <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org>
- <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
- <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com>
- <cc251f49-1955-4448-ba5f-a89f4e06e225@blackwall.org>
-In-Reply-To: <cc251f49-1955-4448-ba5f-a89f4e06e225@blackwall.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 19/12/2026 09:48, Nikolay Aleksandrov wrote:
-> On 19/12/2026 09:15, Alexei Starovoitov wrote:
->> I cannot say that it's black and white,
->> but keeping XDP mprog consistent with tcx and netkit
->> does make sense.
->>
->> It forces each bpf prog to think of multi-prog setup.
->> At the same time XDP_PASS being 'pass to whoever is next
->> whether it's next prog or net stack, it's fine'.
->> Also makes sense.
->>
->> I'd like to hear more pros and cons here.
-> 
-> Well, there are a few more, but from my pov most important would be security -
-> if XDP_PASS can mean either "deliver to the stack" or "run the next program", the program
-> loses control over what happens to the packets it passes. Today XDP_PASS is final and
-> guarantees that the packet reaches the stack. If it continued then any program attached
-> after an ACL or DDoS filter can drop/redirect/modify the same packet. With explicit
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-err, here I meant the packets the filter would let through could be
-dropped/redirected/modified unexpectedly, of course. A simple example - ACL that
-only lets ssh pass could lock out people because of later programs
+A failed redirect leaves ownership of the XSK buffer with the driver.
+Returning only the buffer-state descriptor leaks the UMEM frame and
+eventually starves the receive queue. Free the frame on redirect failure.
+Keep XDP_TX error handling unchanged because it has separate ownership
+and conversion failure cleanup.
 
-> next we don't have that ambiguity and the program decides which packets later programs
-> may act on.
-> 
-> By the way the same ambiguity also breaks position independence - the same program
-> would mean different things depending on what is attached after it and that changes
-> every time programs are attached/detached/reordered. With XDP_NEXT, XDP_PASS keeps
-> its meaning in any position (i.e. every ret code means the same regardless of program's
-> position in the chain).
-> 
-> Cheers,
->   Nik
-> 
-> 
-> 
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: c1fffc5d66a7 ("gve: implement DQO RX datapath and control path for AF_XDP zero-copy")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+ drivers/net/ethernet/google/gve/gve_rx_dqo.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+--- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
++++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+@@ -687,8 +687,10 @@
+ 			goto err;
+ 		break;
+ 	case XDP_REDIRECT:
+-		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog)))
++		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog))) {
++			xsk_buff_free(xdp);
+ 			goto err;
++		}
+ 		break;
+ 	}
+ 
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.43.0
