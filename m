@@ -1,101 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698913;
-	b=4T/2qq9dayl0CAu+gQjiFKMDuhfRZaV3CN7DE1zsRuqyZS2t/eAqEJVn8EAxYfyKERBb
-	 W2YLn0DgdxRsuuvyQQix/zbgynMwYQaAs9DZZhoZrZYWJaOwYhddNi4Nz5e0qcYkhmXxL
-	 QebRldPqbtao4g3Q7Hy7dD0Q6rrFF/rv3qjzXuS2LMHkwVCng543Cl3Iz1WVc/Vx/3DHK
-	 LqI0vXw81d4dAR2IPOeuArOojnzQI44DbanrcX+xX+HnRvA+fRYX2NTpFxmGtif7LaLWJ
-	 5+dpt6wk6/j2vjr0fL5J+BcC/255FE6MiA7Ob26qitfRNVYEObcqUcD0yunx2YG9TUQ==
+	t=1797699130;
+	b=TU+FdykFK4U48tSCMsdYTTvOLQPvDqp+ph34T1E/JtVX/oD1HxWuaCbInFiftMugguQ/
+	 ElTzmQdAf1rZQa4Bgito8yL9S0P9Jn+PSo5uH6LvVAw04AeLQ6fxy123fwzkp2hY/MRA4
+	 znZ9B5avIaPNiu61/od6YvxXZrJU+RlNodA/vuYoH/oU2eeJK88gERnqUfQcSe8ZyW6Ex
+	 ypAtJzFwnHB9Ofca35zNAdzXoA3WLyIfG9CGBGM7gWSfoEsEcU2VDRPKPcRNSnNmzOiri
+	 gC9Ard1hJ15NXTDd57StrJkcWNCA8OZ3/kDu0J4Rm085L6fAGd/LTc9dlFMzFVs8urw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797699130;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=YN0DC05trBNstezXtB6imTdbPrdbUQM6659aT8rsNT4=;
-	b=YOjIk7XgbN+DR0BW0xeK4FUrNvxIjGBMoDLNvLrBYdBFtea5x0hZX1yf3pu7Grqv1Vm9
-	 6vl38xS6BCiSQXyF/rYasy24RXrOCUqYYBjSNfA7sTN8dKJvgkbJzzp+QI9gzj0zB53nJ
-	 O91rRWbeciv54/2jWpMddlnO6r0+/mde6xYdZV9LO/zruqFAEBOEmqi32eFR1lnVIvrx3
-	 dJoWd9hbkM4f3bBvs5wRUNtXmwQQ4af4uS3L9nHucFwnRhTOpBENeufS/q7b2mLhdb0V3
-	 Dzz7LZyqq/tV11jcqeu6Ppk1fZ9/qLfYIBwDSVpizZMB7beUqjVlXOBvz+m7VSpnLtQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BDjqzLq8fKnEU600dtQv/KhyLZ7zam+wLYAmAcfkpTk=;
+	b=Et62reouE1gxId9s0n19Kv9hNjjc+WgBQx85F7ad8ixPrsQkaV4cQK5oKXWnY5U0xD19
+	 8pztKjLdwlTyJ99O7SuLJ6kaG7lvujW2a315mXS0HJ8PR2N3eJxjyFksVdOIBD2aW7QFo
+	 0b1pRtA0ClgjPply6aQEygf4HnpbfFtgbWxObiGRGCb/5JP9dAzFu57qlL/Lgth40yzvb
+	 j64ADQYSI3E4CYjnFoa6Sa1oK3GTUphVESCKLXS/MGFUfSX5IPOh4qr6/0+iwI2SOqhoq
+	 mI4uo4f0MqIMuXw1mXoQcn4NuEqkwmprOWwjEEqL/2wyeVzYvGMpRJLMx9DK0xIVBLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pTPQT9oC;
-	arc=none smtp.remote-ip=209.85.217.44
-Received: from mail-vs1-f44.google.com (mail-vs1-f44.google.com [209.85.217.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKjYJ8Dp;
+	arc=none smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD99C606A332
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 16:48:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD99C606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC446606A332
+	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 16:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC446606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pTPQT9oC
-Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7777fa8f1ccso946372137.3
-        for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 08:48:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DKjYJ8Dp
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f1c92fbfc8so902176e0c.0
+        for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 08:52:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698912; x=1798303712; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797699129; x=1798303929; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:references:in-reply-to:to
          :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=YN0DC05trBNstezXtB6imTdbPrdbUQM6659aT8rsNT4=;
-        b=pTPQT9oCsYun8zQ0CGOaNpJ0NKaJSO8dvBHEDbJ5P0uM3Mn96wEy6DTS03OaC/5lAr
-         +JRLCZAezKYkC19+vdPKRbC7fyTnLbCVttli6MA6LJk0XAaiOCBKajPSTmk90j4SgQOn
-         mNHai0iFMczo9xvTzje1+9JABcTjADRUf7p5EB7qagNTgXUsYGUNTEwo549jCh/MxS2g
-         y8NibCJ2Ji6j7svIUa4DfTQWzPXg/hqNkve95I0zt4M08Wg1ZPOTcZa0aXOe6cK06OFD
-         SQeeGAh8rLIczAu+p1aP3ikmthdi2u5AAsKR1GFJZD3wwNyhScb7m6Uh9GNdpyZ7/2Tk
-         LY8A==
+        bh=BDjqzLq8fKnEU600dtQv/KhyLZ7zam+wLYAmAcfkpTk=;
+        b=DKjYJ8DpuccPCfXXgcobaHngKwzXyx/NvtVKzh78Z7c/Vyy3w093Bf727OMaS1FFb1
+         mrYpzSafpv/gKPt7wYsanhS8Yo2EdkoM1bq0NXU691/8SwtRsavkES+Haesv+ZW/q2Tf
+         EjewANJJvtcmVnF+lzENTbRQr7J66qj58p0Um2H4OLCal6pUny+/3NNHCdcQyJtoi1uR
+         ixBaY2vbO/+34z7wpcypoyPBCNl24hgi0P6zQTG5u60aT/oQxypIpRR/urOML1/5iBsk
+         ca8q3g2VXGrCAnCf/xpXQSncYF4Akcwpsppg2dbQtBzIdz6Ruzor+/vTkRgReUxrUPJP
+         Pa5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698912; x=1798303712;
+        d=1e100.net; s=20260707; t=1797699129; x=1798303929;
         h=mime-version:content-transfer-encoding:references:in-reply-to:to
          :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YN0DC05trBNstezXtB6imTdbPrdbUQM6659aT8rsNT4=;
-        b=TLWdZN8R0wkr1Y1bsynJjRY+e5RFPRc4C17TuSuaycj/OXjXGvD6SIvBSoa4eyxTfn
-         JjbHseKiN1jrh30aH/SbzzGHPkbg5k0OhfVP9xTaTVepH1ixkPfkQKp4nN6VJA65kIJw
-         EG0uOGAOWZzT92oN5ZZJxavuWnunBNmnfgmlV7hax6P6Qr+/HuU/fjQ5l1GzHvC5/QBl
-         0hzVaZNlR1etPXSNWt9Shwq4Z7jMh0jBIxw4m//wDYuW/KNTzdqCjTp5VaTkZEroDK8F
-         V2cBluT38xbXi+C0Tgl8TJDh+QgXB/oDtzbqr6DWZJHjONlTxN2POnk6xedtJamK+YXA
-         Foqg==
-X-Forwarded-Encrypted: i=1; AL+hErFCVATIYHPQHiZJRoGQM+Ix0hMZx+6VDwTjKwHd8poNerdrHbAGSstZLNr5tivChH2o+6U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVNqczXOfLkG/jTRWEtK9n0Mw4iwCvVQ6qslNmPMbYL27uw/OU
-	CfwVZt4oKE8GTgDfzJ6ZD+k8sDRVzhVqsCxuF35RmH1ShbKLo6C5vscf
-X-Gm-Gg: AZFdTZc2uxUVQlVixXIJdWgWruqQVTgiYwRvv2vfWfn2ONkEG696CuDnJo2KtC5w8IX
-	94BPN7BJV032/YYH9zHYcoxunhi6BJbz+OiAfktpsSrLA8ESzlj1usW40H7kEZLjmtkQ+dLO01C
-	TDTVyBhTPk/ybHp+A/Bcs7n5mdNqX+ko7q9n6/Gdf4Ls0LPWYmSh3EiJ6zYjs5ll8nQQNG8r0fV
-	9ND23XqDm4PBdst8EtV6LO1YTPg9/NPKW3X3ZHqxNRfKV8M0H3LZQCPw38CxfMCvYQ81H+32Bqg
-	/yR/youTLnI0vlZ0Qz/A4Wvj24BJcY5oOiZl8Q/j10Ryc72vB8w2gguZqHahIxSLhalDTivpBTY
-	rJRaCYz+fnu3AgbHlBPWge6b/GOyME8UnmSSi5UWyCAYVeb2eOpjdT1JeznBHousGkiuJ/lH4/5
-	jAwc4rMsMlzqH+CE4HnVuTdjmC4oX/JlwdiQLrlTAF/gpCxPEglUOdx6/VooAv1rl/YqzCw8qfk
-	5haRSVVSXNB7y4qsR4br5HfahwqONCipm3aG5xJ28MoLu3Bx5JsNWWQXLUz1iZ52wCacNJ4u01v
-	oEzgjJU6J5QEufVqwFI1LYWHzFSW5A0N1en4KeBhvUb05mSkCQpOtnei/lj9N+ntzsZDBMA8K0X
-	0jPoB7iy2O4x1WBjh4nBJjMEBSXXj2TdJ9ludPid0KiAciE/if9ezDbY=
-X-Received: by 2002:a05:6102:508e:b0:7dd:7711:6fe5 with SMTP id ada2fe7eead31-7dd908918d6mr598445137.15.1797698911466;
-        Sat, 19 Dec 2026 08:48:31 -0800 (PST)
+        bh=BDjqzLq8fKnEU600dtQv/KhyLZ7zam+wLYAmAcfkpTk=;
+        b=X7wibX4phhO9lraPXybauabO+u98iJAvR4lDTCZtaDzGIkmXX4Z0qrAVlvrVPZktSs
+         wBlbknvxId13og3u6tki4U63C5/J6Y/g9bV13UU9Ookc1N8xLomo4o8DnTXsW6ObQa60
+         NdujUELr66rH2yZdS4HOEDgj/5/TzKlGROk5cISc6SpehPGILOQeyGClcTugKvyEa0h7
+         GZyDt/gkwGFHROkPjuW36qcCuLk/1wIRq0L6JMqfsgIQuGcE0a6q65U+I9cf1THooVo8
+         avBOL9AbOeCsr+pChxcUXZPeIijp9IRWzshBhnJWovefV601VZAL998v7IpUESEAEddp
+         AKkQ==
+X-Gm-Message-State: AB4q+uFUsvnfjyHBpK427RqnJ90cOEnW2JaAL7tFj6TxytWGXYS4+bFq
+	oTN9/Zw14IalFKqAx5BQhfG1to/BrqO/fKmGOUNLnZeOPfXO2dO/L8jb0F5C7A==
+X-Gm-Gg: AZFdTZfL5CTAYWqGUXS4hOtiyTUADtfGxRU+R/31XXbt/ZvDKLGcnJGaViUxsZzuskk
+	RJWSgiHcaEyeVBWVWEsexdkhsBFsoNbIYjei+Zu36qcRhTFdibAD0lcWCPT5x/OYrWr+FwWJzN1
+	1BvwDsRKhIhT6mupvne/yQBvCrSSZ5u7Ab4N2XLy7o8Y1IdkwLhG5j8lsqxp0NRohggoRrteadn
+	MxYS1h1fo/hI8cw+uxIwNOVrvhtXDkHxD4KY9ixrUC0zBKCbjq6JcK28fq7DhWThMIJGV1HyRVQ
+	rpZBpsw7rF7YDZSOpZ3EdsGUtl3712QhuPWsWCbBqboWwu6/wOUjo6fkstgRvzTvyAvuotT3wDJ
+	rW6dO0Vopw+PP07i4G8lWlIpfETqKQ6UiIc2W5axpl4Z/sGFLfNEVjdbH7I4iF6+2uBbxml6XI1
+	UuvZyOoHmShtSoF4LUx0Y2jrpBmfK4YpmtjlbkWZLp8qu0xQU2OYPTdfgCC8meGcpCvHmf/mUa5
+	n/VzOAAFPkSNt8juziLAJtSmpMFp3N3U4P4RN6ImtAOy6DYzdPkWi3jSNM87YDfHHxHKaOXHewk
+	qbyB7iK81m9x8GNBeERaHAJz1gm0e+ik5JNmffAoswn+A1ebMD+rvCGvLW3ZC6nSIrRCRm4kryg
+	beE0yvQGRJW8Zs8OV8f9TZbPhgbPUUnjqejwu8z0wIb+8S6AZwca7p98=
+X-Received: by 2002:a05:6122:1054:b0:5f0:416c:5bf2 with SMTP id 71dfb90a1353d-5f1d4ba71acmr579759e0c.13.1797699128592;
+        Sat, 19 Dec 2026 08:52:08 -0800 (PST)
 Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a35924796csm520420241.7.2026.12.19.08.48.29
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9014eb3sm530157e0c.6.2026.12.19.08.52.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:48:30 -0800 (PST)
+        Sat, 19 Dec 2026 08:52:07 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 19 Dec 2026 08:48:28 -0800
-Message-Id: <DNOV2TGNDLTZ.P90G17DXMJYW@gmail.com>
-Cc: "Jakub Kicinski" <kuba@kernel.org>, "Jesper Dangaard Brouer"
- <hawk@kernel.org>, "Stanislav Fomichev" <sdf@fomichev.me>, "Kumar Kartikeya
- Dwivedi" <memxor@gmail.com>, "Mykola Lysenko" <mykolal@meta.com>, "Willem
- de Bruijn" <willemb@google.com>, "Paolo Abeni" <pabeni@redhat.com>, "Simon
- Horman" <horms@kernel.org>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP
- attachment
+Date: Sat, 19 Dec 2026 08:52:05 -0800
+Message-Id: <DNOV5LDHHUQC.1ZI8OSY3U6YKK@gmail.com>
+Cc: <bpf@vger.kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song
+ Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri
+ Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "John Fastabend"
+ <john.fastabend@gmail.com>, "Maciej Fijalkowski"
+ <maciej.fijalkowski@intel.com>, "James E.J. Bottomley"
+ <James.Bottomley@HansenPartnership.com>, <linux-parisc@vger.kernel.org>,
+ "Langston Barrett" <langston.barrett@gmail.com>
+Subject: Re: [PATCH bpf-next v7 1/2] bpf: Size the tail call frame when
+ selecting the runtime
 From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Nikolay Aleksandrov" <razor@blackwall.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?=
- <toke@kernel.org>, <bpf@vger.kernel.org>
-In-Reply-To: <b88ca22b-d534-4f49-98f8-5b4c8018b926@blackwall.org>
-References: <20261217134102.1002987-1-razor@blackwall.org> <87h5gb948d.fsf@toke.dk> <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org> <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net> <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com> <cc251f49-1955-4448-ba5f-a89f4e06e225@blackwall.org> <b88ca22b-d534-4f49-98f8-5b4c8018b926@blackwall.org>
+To: "Helge Deller" <deller@gmx.de>, <langston@galois.com>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>
+In-Reply-To: <0bc95cb4-3894-439f-a03a-e5363a9173eb@gmx.de>
+References: <20261218212936.2353958-1-langston@galois.com> <20261218212936.2353958-2-langston@galois.com> <DNOFXE88JYT1.3JP5J0402DNCL@gmail.com> <6dc20064-e5df-451b-9b28-44ac9dbeacea@gmx.de> <DNOUCWVHB52M.320X6PB6RACIG@gmail.com> <0bc95cb4-3894-439f-a03a-e5363a9173eb@gmx.de>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -107,97 +110,15 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Sat, Dec 19, 2026 at 12:07 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
->> Well, there are a few more, but from my pov most important would be security -
->> if XDP_PASS can mean either "deliver to the stack" or "run the next program", the program
->> loses control over what happens to the packets it passes. Today XDP_PASS is final and
->> guarantees that the packet reaches the stack. If it continued then any program attached
->> after an ACL or DDoS filter can drop/redirect/modify the same packet. With explicit
+On Sat, Dec 19, 2026 at 08:19 AM Helge Deller <deller@gmx.de> wrote:
+>>> In this case, I'm really happy to give feedback or do testing if necessary.
+>>> All I need is how or what I should test.
+>>> On the first sight, Barrets's patch itself could be OK.
+>>
+>> you did zero testing on the patch and insist on people to take your AI slop?
+>> Don't send any more bpf patches then. They will be auto rejected.
 >
-> err, here I meant the packets the filter would let through could be
-> dropped/redirected/modified unexpectedly, of course. A simple example - ACL that
-> only lets ssh pass could lock out people because of later programs
+> Huh? I did not send any patch.
+> Can you please read again what I wrote?
 
-All I'm saying it's not black and white.
-
-Consistency is a good thing, but
-
-enum tcx_action_base {
-        TCX_NEXT        = -1,
-        TCX_PASS        = 0,
-        TCX_DROP        = 2,
-        TCX_REDIRECT    = 7,
-};
-
-matches
-
-enum netkit_action {
-        NETKIT_NEXT     = -1,
-        NETKIT_PASS     = 0,
-        NETKIT_DROP     = 2,
-        NETKIT_REDIRECT = 7,
-};
-
-yet you're proposing
-
-enum xdp_action {
-	XDP_ABORTED = 0,
-	XDP_DROP,
-        XDP_PASS,
-        XDP_TX,
-        XDP_REDIRECT,
-+       XDP_NEXT,
- };
-
-even if you make XDP_NEXT = -1
-it still won't match tcx/netkit XDP_PASS == 2
-which is TCX_DROP == 2.
-
-I looked at what existing XDP chainers do. It's not only libxdp.
-
-  chainer           mechanism  order       next prog runs on
-  ----------------  ---------  ----------  -----------------------
-  libxdp            freplace   priority    XDP_PASS (configurable)
-  bpfman            freplace   priority    XDP_PASS (configurable)
-  Meta XDP chainer  freplace   fixed slot  XDP_PASS (*)
-  katran xdp_root   tail call  fixed slot  explicit tail call
-  L3AF              tail call  list        explicit tail call
-  this series       mprog      list        XDP_NEXT
-
-The tail call ones match your model. XDP_PASS is final and every prog
-has to know that it's in a chain. katran's xdpdump and L3AF's
-ratelimiter both end with the equivalent of:
-
-  bpf_tail_call(ctx, &progs, next);
-  return XDP_PASS;
-
-That's an open coded XDP_NEXT. katran's balancer doesn't do that,
-so under xdp_root [1] it has to be last.
-
-The freplace ones [2][3] continue on XDP_PASS and stop on anything
-else. Progs don't need to know about the chain. To them XDP_PASS
-means "not my packet", not "must reach the stack".
-
-The security argument cuts both ways. With v3:
-
-  attach firewall via netlink   legacy slot, runs last
-  attach katran as a link       returns XDP_PASS for non-VIP traffic
-
-Both attaches succeed and the firewall silently stops seeing traffic
-to the host. That's worse than a later prog dropping ssh that an ACL
-allowed. People will notice the lockout. They won't notice the bypass.
-
-As for consistency with tcx: TCX_NEXT == TC_ACT_UNSPEC, which already
-meant "continue" in cls_bpf. tcx kept the existing convention, and
-the same prog works with both. XDP_NEXT is new. Via netlink, BPF_XDP
-link or on an older kernel it's an invalid action and drops the packet.
-So every prog will need two builds or a load time knob.
-
-(*) It's not open source. I'm inferring this from katran, which is
-built as freplace for the chainer and returns plain XDP_PASS for
-packets it doesn't handle. Meta folks, pls correct me.
-
-[1] https://github.com/facebookincubator/katran/blob/main/katran/lib/bpf/xdp_root.c
-[2] https://github.com/xdp-project/xdp-tools/blob/main/lib/libxdp/xdp-dispatcher.c.in
-[3] https://lpc.events/event/17/contributions/1586/
-
+Sorry. I confused you with the author. Apologies.
