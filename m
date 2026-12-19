@@ -1,57 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.89.141.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797645383;
-	b=kTF/31vNRL1gr77D7moq2OnLDjqKLdVOuYgMLzDcr8wBdLTgAbNtmjkY7N/IZY2z+ON2
-	 I1DsdLRjzQgjVMxmxVVl/P6prHs2eO7HeGmqDyvg0OI9/+NjLgdq9MXvyaqR+bPCWKVIT
-	 jSlHqZFBi8+pfxDojdkRrhtndmGP9Uu23KJkfkbsbAjVIqQLrprze39OIdW5p0RjMJh4G
-	 foTcEnz10MCixhG2qNU5s1G9ymzeZPbaotjJragftRkwc7IviiPWEYFKGcNgQHv5dSmKc
-	 BR/zxQeqmb+I+X7wUxFBr+Yr85/QF38obrVP3IoNIXWmYgIJnRZCttxreDxT5Asoj5w==
+	t=1797646788;
+	b=1m3hanL5XK/QB7O3VOuxEnOtpmAuf07YYMXDj1hUcInpit9No6IEBtEOd0iWM6IaeeBX
+	 gFdf8TWWO0im9fJ5u7aoS5VRvwzBkk8PtfejY0FMNf06ULBtCBIl+0so0fZ/ZJpoqm/JK
+	 E4NwbXRmMJwjvBeVvOp4DY117auVOgZSUgB/HVLDa8GXT2q5KkPiN+Rx3slGLN6C+mOUD
+	 rPCfbyjNcYq0w4IlF/ljivGPzO7hjbLl1jB5qT9jGHtPY8RrZjR/W9kp0M3vVkCP6ue+L
+	 QLKOKPMSgBE0t9zxqaXk3/5evzosyVKeWiqDtvbU8bC9hVgaTHIllVx3OyJqVxqlBbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797645383;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=OaAW28ryJXOe39KUL5//gVp3IdaDJovMBmrNMZW0fvs=;
-	b=pQbzQPQh/DD23BVBIqcOJW2b+Gn6fU01/qfMNq5A8hbIMCRWV/1DkHbl2n8N6yFtVKPo
-	 J9zvwh0RD4AmbGITSoQwrGB9EHkuncue4NLqRmBzdGXKIKqWhg8knfuCQteUsI8r4HeGv
-	 Q21MxZQwLaFKODvwpr1svSr0rDU9qGTMInRCdatZqdRqKs7/0zXOr43dGpP9soNIJnhTW
-	 XU5P+5/XYAqh9x/Z/lOfPkiqi8uA3A96M4rkZUo7mhFGmQ7e1hl+taeZx5tkBYy0lT38c
-	 TcwRQFmQqPbQGEyb303HnRuLAV1iqQiloBKFbOVO0ru9MqqYVKF1Ex8spA3ne1MLPSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797646788;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:Sender;
+	bh=kdoKSjRUGMTF/pQlc8v4GD3rFOUrddysdIY8gvgKH9Q=;
+	b=h7HekmNrHwYmrqXsebi//vC2yGO6wNDBzFXUWg6EQgUvnapzG9ccf86XaR+4z6QNk4M6
+	 Bk98Rxih3Gfen+YAUiHZNGZwQ2Sk5ftXd0MgrlDY8z01gXIfJ77rsXkFNVvZjuUJRMYEb
+	 5D3MhhpU/ya7hCqgrg/1mTCCBj9Up5YvDzagRr7p2F1EgLwqz0cyIWDN45byPTgs1+BOJ
+	 kshkjNaxW3Tm92QEcidKXEMcO/Ecj9EmlubsTA/hGqlVmTUvgmV876dMSWJiPywyMPOMR
+	 DoaGG5zCT74AAOgjNH8bHfs2Xg8WV0FboV2QgDSgYX/qWi6OOcUEXNQNVlw7kIePygw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loajhhJz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zeniv.linux.org.uk;
+	spf=none smtp.mailfrom=ftp.linux.org.uk;
+	dkim=pass header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=eeMf0tfJ;
+	arc=none smtp.remote-ip=62.89.141.173
+Received: from zeniv.linux.org.uk (zeniv.linux.org.uk [62.89.141.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC6EF606A333
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 01:56:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87882606A32D;
+	Sat, 19 Dec 2026 02:19:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87882606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zeniv.linux.org.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ftp.linux.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loajhhJz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766BF1F000D9;
-	Sat, 19 Dec 2026 01:56:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797645383;
-	bh=OaAW28ryJXOe39KUL5//gVp3IdaDJovMBmrNMZW0fvs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=loajhhJz3d2+wG55L0/sFb3h7lJ5tH3RuPLScmDXIhsz1I+q9SyseO85qhszt43AR
-	 H1sTZAzrBpSxe7adYEzGe4rt07wEmsXWHFAlIRMq9KiuDf+fuzFp0+zawyk0dE9Kjm
-	 7sFPN7D97XqzoywDJ3dLmITTscRb1goOSobg1PmQhAn09jc/2RCAt6qlK6ZqZHEpSq
-	 Qoyb1Mr3UCQVQUB2kopOQe+hrZ+maQePAslW+rbUYe0oTCrVZm95oTMJu9jg4OrnVf
-	 DHKEt2c3Tx8kmjeANh2xb2eNfGFa//98z4QslM+hvkPMacDQyz0ZjtfN175rVMgcDi
-	 MXQTCLS2zQapQ==
-Message-ID: <sashiko-outbox-278901@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v10 4/4] net: stmmac: Add BCM8958x driver to
- build system
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
-References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
- <20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=eeMf0tfJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=linux.org.uk; s=zeniv-20220401; h=Sender:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=kdoKSjRUGMTF/pQlc8v4GD3rFOUrddysdIY8gvgKH9Q=; b=eeMf0tfJbka22zRV1kfDOaGOtj
+	omXnmZcp2BjN7BOr/+puCkiMcWAQGUT+gt+LxFfuGv/Lk0m9VCjRUM87aY0uWuzNqVY84ef1SERpn
+	Ke+m4X6C16E0JzpqMqYzGmQTIabyd+rrYXaX5QFC7nSg5KS2yIO5z7H33zCxZgAoJWPV/2EtPKCy6
+	OFUFP14nTeuoQpYg9Rm52PH/ZWW98lDdJQTgmk3PDtWWaSxJ3KXmVaX7URrz39Qyv985dgGaFS0bh
+	VRbEwbHTbk6Nio+KDDXMgBKEk++mmbnX88XCp/w/s2vYt9yDd/1o+k9c56A7jimsSNqm/Sj9UJ8GX
+	hBKdYQRw==;
+Received: from viro by zeniv.linux.org.uk with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xek2e-0000000FzI0-3jma;
+	Sat, 19 Dec 2026 02:19:24 +0000
+Date: Sat, 19 Dec 2026 02:19:24 +0000
+From: Al Viro <viro@zeniv.linux.org.uk>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, corbet@lwn.net,
+	skhan@linuxfoundation.org, rdunlap@infradead.org,
+	brauner@kernel.org, jack@suse.cz, mcgrof@kernel.org,
+	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com,
+	atomlin@atomlin.com, akpm@linux-foundation.org, wufan@kernel.org,
+	paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+	stephen.smalley.work@gmail.com, omosnacek@gmail.com,
+	mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
+	linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261219021924.GA989762@ZenIV>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+ <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+ <20261210214330.GA1983@quark>
+ <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+ <20261212202451.GA8422@quark>
+ <05ce46dba9a85dff90fc56769cb0f5376a94db70.camel@huaweicloud.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,56 +87,15 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 01:56:23 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <05ce46dba9a85dff90fc56769cb0f5376a94db70.camel@huaweicloud.com>
+Sender: Al Viro <viro@ftp.linux.org.uk>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] net: stmmac: DWMAC_BRCM Kconfig omits required PCI_MSI
-  dependency
-- [Low] net: stmmac: DWMAC_BRCM Kconfig adds unnecessary COMMON_CLK
-  dependency
---
+On Thu, Dec 17, 2026 at 06:19:42PM +0100, Roberto Sassu wrote:
 
-commit b071de4c46a4cf7a736a396b5e955ed575449fa9
-Author: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
+> Opening files, or even more elaborate operations, are not unusual in
+> the kernel. Think for example that overlayfs copies up data and
+> metadata on modifications by using the mounter's credentials.
 
-net: stmmac: Add BCM8958x driver to build system
-
-This commit adds the Kconfig entry and Makefile rule for the Broadcom
-BCM8958x PCI Ethernet driver and adds a MAINTAINERS entry for it.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/et=
-hernet/stmicro/stmmac/Kconfig
-> index c3346b686999e..6f482ba87ead4 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
-> +++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
-> @@ -421,6 +421,17 @@ config DWMAC_LOONGSON
->  	  This selects the LOONGSON PCI bus support for the stmmac driver,
->  	  Support for ethernet controller on Loongson-2K1000 SoC and LS7A1000 b=
-ridge.
-> =20
-> +config DWMAC_BRCM
-> +	tristate "Broadcom XGMAC support"
-> +	depends on PCI
-
-[Severity: Low]
-Should DWMAC_BRCM depend on PCI_MSI?
-
-dwxgmac_brcm_pci_probe() calls brcm_config_multi_msi(), which requests
-BRCM_VECTOR_MAX (9) MSI/MSI-X vectors with no PCI_IRQ_INTX fallback.
-When CONFIG_PCI_MSI is disabled, pci_alloc_irq_vectors() returns
--ENOSPC, so the driver can be built but will always fail to probe.
-
-> +	depends on COMMON_CLK
-
-[Severity: Low]
-Is the dependency on COMMON_CLK needed?
-
-dwmac-brcm.c does not call any common clock framework APIs;
-brcm_plat_data_setup() assigns fixed numeric rates directly to
-plat->clk_ptp_rate and plat->clk_ref_rate.  This hides DWMAC_BRCM on
-valid PCI host configurations that do not enable COMMON_CLK.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218015600.1625=
-55-1-jitendra.vegiraju@broadcom.com?part=3D4
+overlayfs is not playing silly buggers with kern_path() and friends.
