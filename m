@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797663886;
-	b=PggnFNtRzyeAy1OHyNyewLkbDY1WZMqDbmlLJvCL7GktNV+yviL9UbqsCaiLfKiLLyw1
-	 wCmzzVWiVAls9igk+GrWNeSRaoO/IE+p2j+JuA6KrSI2UiFSwu01AevwxnPxP/Zlh1MGS
-	 QlelDQtfszwJUJGq7f9bZ2q81bNaOn6f0YpilrhcMR9NIwb0SWUT/HnrUC8gU8j873dv9
-	 8AV+BAXlVWzPm9fao41tLO/pYWvu1CAQSwecEMr1bB8errcL3pw2/fY35Tcd8QlXhyD8j
-	 Q6SfINYCQ07BYG+sdyShL4G175tF0uHM+f5tn/DxkZHBRdRgCoE/+X6elhhD3CX8GeA==
+	t=1797664771;
+	b=efogw10oWPTU7EovvK0kIv/OBvkBIHkjImosl6HJRID7BTcve5sqr028iVN/DKDgpCSV
+	 r+EkcFC35WG2G3/fShhnNxVntiGmh2wNLnM1l+4lWImdwKoEUb4ngRpuiz0uo2Qw7jTw0
+	 pql6OxdfD4JP2iEj3fhObwhTXCPiU54Quc4ubaKRjQxYcd42LhCKGDdK+FEh0rg6jEv8g
+	 kNozSukIQauGiE0eVSZLMVFAEyzB5r7JpV6svhqvaecyjX+9fUJY3PY72rjDseae/vJdd
+	 w09rRl8jrBRIeLLZ52AX4wWteNryqswQFHsvWuyFsqOJy0kz1lHbSxM0R0F+xBdnyjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797663886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797664771;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
 	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=MXkNz3l+i/9BBGNfy/57NZB2UbuLs3j/7rcgChN+CBw=;
-	b=Wk77N2TNK3OgTZx/z3YEtSgZMbrlv1Ue3UwzBt2JJ9tGVMOLnXuf6oErbnrN4ltXW+4f
-	 Uryl7Xg/o34njcFRGUPc7OUwNrcJdPQa9Q7RwCaVuutGpbM48TtmWLR19QSmuXC3kqJsg
-	 pdAhlCGmgSsEqAUFNNZt2ovnYB9G/EQbKDP7ekPKo5e6gL4iIViEQaCYJpY0QXa+8KIy8
-	 kUCKIfbqq7+pI0rG0gjdCwvgQrQ4q2Qr4LHCAj8bokSQRAa5tDv/1SsQZJlzaFgyhOBex
-	 l4lRoPvclUCjNFqg1HhxZlrtnW4quNt0MP7VorwXFiirCJ9RB6uCo6jBXOAJar7qTgg==
+	bh=4LbOX6mX/KgL3oszzlX/zSLpqXs91Txwyzy3LcIEcW8=;
+	b=EnRH9w/22eIFRal3bToUBB5W+065AQOfbj88bWEvdMlDGJIBF7jynFHx5frmAZZ8/CRS
+	 2SkZDp7r+xMY4dIWKuvw8dF5m2rBtPHzIPMKU/QNqGfpl0a4ogVu0MkxFJkyolvpTIxVB
+	 gQULeZiTPgVPiXsVUp0dw24MuAxy52Y8a1DOqCaAF5ERDeYfnZqTtPHLmkFTw4p1MMduf
+	 ys0l5WMd2thwaMre3PqdL5qJreF508pfuu+eLkdhhIBBtDPaUVtVagtph2mOchIUvXLDD
+	 9ouSuwqFyZDSNFq1q1Sd4Cd6nj1x4FUPza9ceYIpktaQqX/qGtuZlWtclmfNID60ImQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3N9b6FW;
-	arc=none smtp.remote-ip=209.85.217.46
-Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com [209.85.217.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y/wyAY3G";
+	arc=none smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBBE606A32D
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 07:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DBBE606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61212606A32F
+	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 07:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61212606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3N9b6FW
-Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7db1ef651e3so1533332137.2
-        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 23:04:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y/wyAY3G
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f03b2e8479so850136e0c.3
+        for <bpf@vger.kernel.org>; Fri, 18 Dec 2026 23:19:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797663885; x=1798268685; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797664770; x=1798269570; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
          :from:subject:message-id:date:content-type:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MXkNz3l+i/9BBGNfy/57NZB2UbuLs3j/7rcgChN+CBw=;
-        b=Q3N9b6FW7XvC+JjmJ6GVs1aCwKyH+iwTd7N73uSRP9Ekb2ST9HjAuv6IXo1tRcqh6z
-         LTaKY3J2HPpSJhXfEYcDCU0Pmirv6tpUsyVCaaoCQJ5XtDMTelSMYmuP52bhmzRE0/ih
-         4eqGJ1VKZD6cgsN7d6snAFWHtOqr9y/hzQlmL52TLkssEO2ggFtvIgLCWDP6dVjW6jGr
-         bUIB/DpXIl3KaxVkYIs4+qFmvdYtUcWA9dJ/1a7a+CtCiXyNrV5KCggd44DHJkIkt+eH
-         lohDM8evKGnU9/17vyJjuDG+NY1m28sjyttXZWIpkwFbXuM2OdaPc/LWPSKpPSInvI6W
-         KzXg==
+        bh=4LbOX6mX/KgL3oszzlX/zSLpqXs91Txwyzy3LcIEcW8=;
+        b=y/wyAY3Gv5ehGmHCnCiEMpC6UvoD8LE5fNviVNCHLcXptA6Dx8VcXEyuI/eoNO29tf
+         SMExcqZjXZksoqMnfjHlOaZMKBD0k3HpSSW3aeFSisbjgq1019WiwfzP7rtmxmWwZhyX
+         ZI0QFLosORosRuEu2Gz+hRVd5V6v/lycsBEOrrqi6G4g9fwCLaqie2On+m7tG5iQ3kuQ
+         oCkQyaF4ZAvuiaSgU5ThuZnQ3qb6KDFEM3b2Z+KztXTHfO1Vzhv5omrarAv+DH7hEg+q
+         Bt/pIbFlkzPoFEU+TCKdFAIQWRpy+SaOMT2hcHa9i2xGalKclNZVGBRz3hPVkgKD/HEG
+         /cgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797663885; x=1798268685;
+        d=1e100.net; s=20260707; t=1797664770; x=1798269570;
         h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
          :from:subject:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MXkNz3l+i/9BBGNfy/57NZB2UbuLs3j/7rcgChN+CBw=;
-        b=2ps0+7NUosncxTq2x8dF/vdYa4qs00gcJM2qvddx9EKZvygPzGlGLye3BMfCSy/Vb3
-         M00WXxzXSKSwbbtc92VG2MtZsvInc+izBQFAQ18up9DMuUsCftB7dwvFSLcuVTY7XXx6
-         Be1yXnx31rLSomavgDco9mCKPI3NgGaWOwWmlWThShfTWmBL090unAvqIOHdl6q/SO2/
-         N7RMy20kYz4W8Qhx/MVz9DBvnciKhLLY8rGO2E7dGmnHcd7dzwkaZHQwcdYvKRecPe/U
-         9ruJNiT61XQrJRdouOrgsr/FLtWqHD255FOdvp3bk8pp7Hfj03bpvFfkusqgv98IhCsF
-         cDkA==
-X-Forwarded-Encrypted: i=1; AL+hErEfUdX45J+6w7Y3yavbJzSFhzzHlt3W9hPdAOhjG/U5rraPIiTfBj1Q6vVrlHji/nb2+IM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTtLXONOmpR/oJM7vni+1ct6jfOMGGUVFHodCCPirOKnHn2XT5
-	0sKDTLQK94bUmuwRVCHGmXMJGpYim+ZILpMxlDQbx/M1ac9J8PogowCltacoeQ==
-X-Gm-Gg: AZFdTZdMHM1F1CwJRIwy9r5KMeakF7hNG1FdvOp3gSwBYRI/USLit2DwqFY61Xis3Jh
-	CAuwzQRrTtaXTTo23SS75+v9Fm4zi1edHPcmxUHVpnldTeUtsm9shwUJ+TmOfHYB4HWwFPXwOSv
-	9vsJatKwqLgfiL93If6pqYQlxraU/Tk8rdiRiBpkPn9KlzSMeWejWievP2bEOmv5R57tuPofOrH
-	83YC22WeVwh97WvKAHf2gWu+Y6vq74HaBdqf7wvOYVOK8dPm3vkYf4+XVCj+1dmm1AwMF3vmXxy
-	RgY8fLryhY+lxK8kx+/zeOvigPYc7XW6LxOBNQTTNTE4XEKJ4IEvgxbk5XfrURzpIm5zRRgYvdU
-	nYkwWhHvWG6EsiAxJIMw15j6XusrJCO9RdwNEOYadgkIAxcii7VKvcvAs1d2aDmAqo9DJ3SPSqc
-	gOCIStLPvMUMfcBFOgy7amEWemQv5WKqGc601hlbGMiDF9QDCJsCILAzaNLprC3g5eyU8wX+arp
-	ntvfvfOaB3t4T7D4A/9toXfObSZUqKGC5tc9wd6F1mUf01wZxBgM9PU6LYNNJAbYilRyJ2qZKAB
-	j/i/wtZog2pa9D8qBFLV1+re7BKc50EJ8cVi3XRyej7t75irTdwLwSEr3X1a7SNJKrjzcp1QNU0
-	9qHOmHgVNM6tPPPUlpqdWO3q877SIvn5lJNABwiXM091qPKMC45nqolo=
-X-Received: by 2002:a67:e704:0:b0:7a6:85d6:84c3 with SMTP id ada2fe7eead31-7dd903c269fmr302647137.3.1797663884991;
-        Fri, 18 Dec 2026 23:04:44 -0800 (PST)
+        bh=4LbOX6mX/KgL3oszzlX/zSLpqXs91Txwyzy3LcIEcW8=;
+        b=q7P4vxUy7NkX3vKejDcVDUJCAdeRLqPe9pcwNtanfHGnbiZdO/B6VWP9pjDkC6wI+z
+         VrxSmG/GurR/DV1HXlv05pFXN4a/zZkURyq6v3Mlikl1fx4F2mdU0uoPuOZlKUWmTOvc
+         PzvHANaj9VkYZ9IyOP9QJ8ksOOKKp9AG4z9FCUjcW8IXJLJ8hYFQMu43fxNR8J434WOo
+         0MAnZvt5lWgGVmrrhSc9Z8KYrGflQiY17uKzjv2QeRc1+cW0eyHwFn007yghMe0IBB6n
+         VF07dRlaeZcOaVj5HfKxbCK/4Md8QwR8KmBeWfub1yafYv00qDrENCrv7FbmpeaZY/j5
+         Sraw==
+X-Forwarded-Encrypted: i=1; AL+hErFHU3Q5mmakoaABUIiqL7z6Xyw/XwhWq0n1kheQFk/aCrXjpUrep9z7+i+dV4oFqYxxHP8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNQ3mjj7sR7ROCVcSGfplbYMjg0Izh0RnoHZhd5Lu9DW9W0tG7
+	K4714AWZGaf4ntbJKREUE+LVY+DCi8tqrJX9SVlvlov7sHpwqQOg/G7c
+X-Gm-Gg: AZFdTZdJnZSxnV8TncUM2TKw7T/dR7QQ8afh0lHR2mJT1LLUQL6AsP5eY0ZdkcQqShG
+	hZCuJxDiw9b4F3anaJVOakDQ0ZS2xXMhNYyAIhKTvXa4qIuoDBAOIcSx+fJCywBBG3h1VB40Yk+
+	MTpBeUe/aB6DUwEXFNcCD2TSsJd8E4YgIptaooez0uJoNaGtfg5aOScgKDmr7ysyZn+Yk+7jWLN
+	Z4Xz/3U+FualsE0wARoU1IeA83yp5SvTrpv1KqF8Y9jitTdJ8YkQnzg2OpuzTS4jV+M8eggWgah
+	63FdgkmWixzdn8dLBGhApA1M4bb+ic9Atr/IHTDyPuoNMQGVG/TPd0G4S5I7m33cNTiFKLTi8H+
+	ECnG27d7YH6EnoGev+dsLQdsvfudQeCDaqA+e0q3LMEbJd3iEXwOIIU5RRiflzflyqdgH+6x6KO
+	iTtmiLxJJQhOLevMcj5rDGw/b6PznAyox4XCxaNT+DeIq7SL39NibOpZd+Ad4U3GqTkPHNSWxO0
+	h8nNi0kXA3Z0Z+4mbpFsMHTmVjGns+xyFS7DkJatfXMTqkzwwSGYB20ucA3lYnb0QKSYd9xSxob
+	+zuqelog6Eec62SXHyZV/dYBXGV26LnS9ki1GlMru5+4CBGMr5kekqH8zBJ6z6C+8V1F5cbyxGZ
+	4rxJNovnQo7nr4iMQZEAzmoCGgI3UlopGNxIvYPjB2lSOPwtTdjXteek=
+X-Received: by 2002:a05:6122:3d0e:b0:5f0:452a:7a14 with SMTP id 71dfb90a1353d-5f1d9cb5751mr162009e0c.9.1797664770101;
+        Fri, 18 Dec 2026 23:19:30 -0800 (PST)
 Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a9e2sm351853137.1.2026.12.18.23.04.43
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d8e6543esm273311e0c.0.2026.12.18.23.19.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:04:44 -0800 (PST)
+        Fri, 18 Dec 2026 23:19:28 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 23:04:40 -0800
-Message-Id: <DNOINTOR7OFL.20YUBDBIQVBSE@gmail.com>
-Subject: Re: [PATCH bpf-next v3 1/2] bpf: Add kfunc to read user
- floating-point registers
+Date: Fri, 18 Dec 2026 23:15:34 -0800
+Message-Id: <DNOIW6HT4TB2.DWSK4D5EEFRG@gmail.com>
+Subject: Re: [PATCH bpf-next v3 00/12] bpf, xdp: multi-program XDP
+ attachment
 From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Derek Parker" <deparker@redhat.com>, <bpf@vger.kernel.org>
-Cc: <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
- <memxor@gmail.com>, <song@kernel.org>, <jolsa@kernel.org>,
- <oleg@redhat.com>
-In-Reply-To: <20261215160747.3000160-2-deparker@redhat.com>
-References: <20261215160747.3000160-1-deparker@redhat.com> <20261215160747.3000160-2-deparker@redhat.com>
+To: "Daniel Borkmann" <daniel@iogearbox.net>, "Nikolay Aleksandrov"
+ <razor@blackwall.org>, =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?=
+ <toke@kernel.org>, <bpf@vger.kernel.org>
+Cc: "Jakub Kicinski" <kuba@kernel.org>, "Jesper Dangaard Brouer"
+ <hawk@kernel.org>, "Stanislav Fomichev" <sdf@fomichev.me>, "Kumar Kartikeya
+ Dwivedi" <memxor@gmail.com>, "Mykola Lysenko" <mykolal@meta.com>, "Willem
+ de Bruijn" <willemb@google.com>, "Paolo Abeni" <pabeni@redhat.com>, "Simon
+ Horman" <horms@kernel.org>, <netdev@vger.kernel.org>
+In-Reply-To: <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
+References: <20261217134102.1002987-1-razor@blackwall.org> <87h5gb948d.fsf@toke.dk> <d3d161f5-7c89-4fc7-a3ef-13cfae7777ef@blackwall.org> <773ff81d-5181-4c3b-8e2b-a0ef81d5b603@iogearbox.net>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -103,58 +107,27 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Tue, Dec 15, 2026 at 08:07 AM Derek Parker <deparker@redhat.com> wrote:
-> +	/* As ptrace does, give the getter an aligned buffer */
-> +	ret = regset_get_alloc(current, regset, dst__sz, &buf);
-> +	if (ret > 0)
-> +		memcpy(dst__uninit, buf, ret);
-> +	kvfree(buf);
+On Fri, Dec 18, 2026 at 06:50 AM Daniel Borkmann <daniel@iogearbox.net> wrote:
+>> Alexei, Daniel: any preference between keeping the tcx model and Toke's defaults?
+>
+> strong preference on keeping the XDP model consistent with tcx, it would
+> be very awkward and confusing when mapping programs from XDP <-> tcx if
+> from uapi PoV on one side the _PASS semantics mean _NEXT. That libxdp has
+> chosen to establish such convention internally should not dictate the uapi
+> side given as mentioned this inconsistency will bite everyone consuming the
+> two attach flavors outside of libxdp, and I'd rather prefer if this can be
+> resolved in user space on libxdp side internally; you mentioned this can
+> be made configurable inside libxdp so I'd go that route or alternatively
+> if you make libxdp expose new APIs for multi-attach case.
 
-That's kvzalloc + memcpy + kvfree per call on every arch
-because of one u32 store in riscv_fpr_get():
+I cannot say that it's black and white,
+but keeping XDP mprog consistent with tcx and netkit
+does make sense.
 
-  membuf_store(&to, fstate->fcsr);
+It forces each bpf prog to think of multi-prog setup.
+At the same time XDP_PASS being 'pass to whoever is next
+whether it's next prog or net stack, it's fine'.
+Also makes sense.
 
-riscv handles a misaligned store in hw, in firmware or in the kernel.
-mips and sparc use membuf_store() too, but their JITs can't call kfuncs.
-The other getters use memcpy and memset. They don't need the alignment.
+I'd like to hear more pros and cons here.
 
-Pls ignore sashiko on this one and go back to regset_get().
-This is on top of your patch.
-
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 5ed4e9b..e4bdda1 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -3470,14 +3470,12 @@ __bpf_kfunc __u64 *bpf_session_cookie(void *ctx)
-  * uprobe can use this to read floating-point arguments and return values.
-  *
-  * Return: the number of bytes copied, -EPERM in a bpf_wq or bpf_task_work
-- * callback, -EOPNOTSUPP if the architecture has no FP register set, -ENOMEM,
-+ * callback, -EOPNOTSUPP if the architecture has no FP register set,
-  * or another negative error from the architecture's register set getter.
-  */
- __bpf_kfunc int bpf_get_user_fpregs(void *dst__uninit, u32 dst__sz)
- {
- 	const struct user_regset *regset;
--	void *buf;
--	int ret;
- 
- 	/* bpf_wq and bpf_task_work callbacks don't run in a uprobe */
- 	if (bpf_in_async_cb())
-@@ -3487,12 +3485,7 @@ __bpf_kfunc int bpf_get_user_fpregs(void *dst__uninit, u32 dst__sz)
- 	if (!regset)
- 		return -EOPNOTSUPP;
- 
--	/* As ptrace does, give the getter an aligned buffer */
--	ret = regset_get_alloc(current, regset, dst__sz, &buf);
--	if (ret > 0)
--		memcpy(dst__uninit, buf, ret);
--	kvfree(buf);
--	return ret;
-+	return regset_get(current, regset, dst__sz, dst__uninit);
- }
- 
- __bpf_kfunc_end_defs();
-
-pw-bot: cr
