@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797673457;
-	b=EGZ09Wj1cQOlhyid2BuQ1QVM6UNUjb9rU3kMiilP+agm4r1wcYhqTJv9UabijoHWIlT8
-	 Z91e4G93RJDW/mIlU3tbsK6QkEQ7FCWsx1ux07na9UFzRwvwugJIvE1r7GrrvcGfv8cyU
-	 j6EwqcsuJXmbf9fQbs359TBmXqmZ9Ra69JGGKkLAxDWJZTt1FoN7v7+O/6ZPEWiQpjdje
-	 kIZgoQAjReUvQSRm6F1GA2F3Kb10F2zudW56/Z6iGz7PoaicVE6WJi7fLQOVuM8ZyXiQz
-	 cd+Bh0JXQHU2OgJ2x26Jh0/D2tS2CewStoft+HkOOQh29NrivMMWOiCRNUitshmv1Qg==
+	t=1797674796;
+	b=PAfeb2imGb6nCSe+EzFAVRsykNLLhn4iGvQFbhbgBLHyG9OCDmvMmPpazSKVkRenYdG2
+	 zVsVKpeobI80qcZ4ek3JerEdw/WawkEoNTOzfFdsaXiMJuIsGiB/iai3s81fSa5IeziqT
+	 03PLWy4lj9EcMNuEH6DoWv1T1pz3In0gJnBUQaaMgBQB7cS6FAJVCQF2ph14MwjKSb8DT
+	 WBVATUHlyjo1jGa+CvgQXli574qUY2BIEpsCj4NozStxzpTwREWmhBWOs7TU31qJseOX4
+	 tkN0vKC8C2IKTfP03ex1zoAA0Xkb3pwqRJx9YIYuWVLNoTf57mDI5v7v1l5UxltcEBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797673457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797674796;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PoROGZNMRioXLvZm1/mf4v5OegI3b2x2MuajxkvXpGs=;
-	b=4/4fM0CONYSf+WWoLnTFbE9bFcTyjfGcyYbmX/BmCmzErdEGuGHwhMB68MJY5pQrvXs5
-	 obuuKq791IZeZjzZwV80ujvtBkQIxj6mClucCx4hsjz000zniG92w+oB5chcAWjl5cRkl
-	 k/o3FKK02JxPdPOkgzYwRIgvqOPI1l/2DJ4f44GJEU0ivuDd/cVxnuCmGK9k4qjb4RhC0
-	 ODrXdKN9PJLa6JXa3chEE1EiAlaqnzJNZCE4CYSrnG0TirR/Em+Tlm1Wmv70+vAklIenz
-	 Mk2JPHirDcqiHjtfC8UVfsV3poQpyiKmjVmw20tGMTco0BJ3R9W24vY2THlXnre9F1A==
+	bh=Y4sWznXz4YVbfbVSSHukCBy+ZJrkSrnDbY1JBpol/mQ=;
+	b=QZu0glx3KQ0ElfGvXDwyuVuKfCwnd92+VYxo3fl3PPtQ5WnKEgtRyCsIc31Ar4kkLLUn
+	 Bjoeei920VLfFCx0wiI742ArXueAwJXqJuid4vQW2O3/Hmm9D0f8MhMjPpkdsDUbe8P89
+	 wmszrUIJN3SHi+3IqcguhEuDJnPit6eyymS4QlKdZnSvvEZjZmXiSFwK/KlPLpXkS0WyH
+	 hc+asOqcYtVutkLzzQ6pualy/b1qPlVMdab8tg7nIVVezkxoHlQudSkbN7WialVbfN4OY
+	 I2dW5N1q21p6NVMMkE/2LuYlf0I+VMuu0HR33m1TZr/SAh+5OURISo2vC5IjOhDVCIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzRCTAjx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqJK+iJF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10508606A32F
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 09:44:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F2F606A32F
+	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 10:06:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzRCTAjx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82DBA1F000D9;
-	Sat, 19 Dec 2026 09:44:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqJK+iJF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB901F000DE;
+	Sat, 19 Dec 2026 10:06:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797673456;
-	bh=PoROGZNMRioXLvZm1/mf4v5OegI3b2x2MuajxkvXpGs=;
+	s=k20260515; t=1797674796;
+	bh=Y4sWznXz4YVbfbVSSHukCBy+ZJrkSrnDbY1JBpol/mQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LzRCTAjxDxfU4Y5LHiht0Z8LMea2KzbqZnseIosNh0gQpB+FwzCboycrIQ+ECrPo9
-	 LUBi+9+eo/+CXFIguuCU3XN8ZZspCg+GNiLoYinefg3qAo9i15m6vdD+p7vZEnJuCa
-	 i98MqYV6PlFZHp603dfUtcUMzpgF8jVNqo5e9050MPyi4DLqLFBFwJ1Q7uDrnCCWuC
-	 fSNwPb+h3t0RwY0X7q8G9MhTtgZU+biNGckYIG7O1etaazSD3Ao8AWSatnaNiO1xc9
-	 ENFiivON18bN2bDKif+irhmR5QlsqCnaLUzKh+nsyLC45O7AhfXnL5h5sS6TNg5YkO
-	 VMomju1U/sCjw==
-Message-ID: <sashiko-outbox-279287@kernel.org>
+	b=TqJK+iJF+tXlPdsxy/m3BEQixJvbIms36Yfch8KOz6m2xJeijanFe8wHO/DLp7ykW
+	 ZP95cApkGfgSsYDV08RwGBsrkvStKhFXswKAe/JwRRayycxWIXuQynxUALgmne+ctH
+	 brnz6OHZj5MHErXBYmfn3iDxKfkW7b0EAcyZ78HMDEeUUkmCbMx0bY7ceT/UTLv9B6
+	 ZLWvY4o5bv47dDo240Cz35X2qZKFwG16K3gRrrkssRaZ9YjcC0URwl7L4+2XVvQweM
+	 Bz31MsW72JxR1+UIwA9Q3ctE7gucrozcOC8ju+E2ZjDqY9HojkGyfQRWvB86KZVyzz
+	 rFtGiSJS5yffA==
+Message-ID: <sashiko-outbox-279323@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3] xsk: use pinned UMEM pages for zero-copy Rx
- frags
+Subject: Re: [PATCH net-next v16 5/5] net: stmmac: rework stmmac_rx to
+ support XDP rx multi-buff
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, bpf@vger.kernel.org
-Cc: intel-wired-lan@lists.osuosl.org
-In-Reply-To: <20261218094350.962097-1-bjorn@kernel.org>
-References: <20261218094350.962097-1-bjorn@kernel.org>
+To: "Lorenzo Bianconi" <lorenzo.bianconi@oss.qualcomm.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261218-stmmac-rx-mb-v16-5-7b4c8bcc18c3@oss.qualcomm.com>
+References: <20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com>
+ <20261218-stmmac-rx-mb-v16-5-7b4c8bcc18c3@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,53 +61,77 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 09:44:16 +0000
+Date: Sat, 19 Dec 2026 10:06:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] libeth: stale Return kernel-doc on libeth_xsk_process_buff()
+- [Medium] net: stmmac: missing TX descriptor length validation in
+  stmmac_xdp_xmit_xdpf()
 --
 
-commit ba35523a213b20cb95a2d4520e11ffacc1a77512
-Author: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+commit 0a2642cb217086f09d6b3c1d5cbdb44096b4ab6d
+Author: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-xsk: use pinned UMEM pages for zero-copy Rx frags
+net: stmmac: rework stmmac_rx to support XDP rx multi-buff
 
-This commit looks up pinned pages from umem->pgs[] instead of calling
-virt_to_netmem() on the UMEM vmap() address in xsk_buff_add_frag(), adds
-lowmem and linear-map contiguity checks for zero-copy Rx frags, and updates
-the Return kernel-doc for libeth_xsk_buff_add_frag().
+This commit reworks stmmac_rx() to accumulate all descriptors of a frame
+in an xdp_buff before running the XDP program and building the skb with
+xdp_build_skb_from_buff(), enabling XDP multi-buffer receive support.
 
-> diff --git a/drivers/net/ethernet/intel/libeth/xsk.c b/drivers/net/ethern=
-et/intel/libeth/xsk.c
-> index 4882951d5c9c4..1cb5bddbc252c 100644
-> --- a/drivers/net/ethernet/intel/libeth/xsk.c
-> +++ b/drivers/net/ethernet/intel/libeth/xsk.c
-> @@ -47,8 +47,8 @@ EXPORT_SYMBOL_GPL(libeth_xsk_buff_free_slow);
->   * External helper used by libeth_xsk_process_buff(), do not call direct=
-ly.
->   * Frees both main and frag buffers on error.
->   *
-> - * Return: main buffer with attached frag on success, %NULL on error (no=
- space
-> - * for a new frag).
-> + * Return: main buffer with attached frag on success, %NULL if the frag =
-could
-> + * not be added.
->   */
->  struct libeth_xdp_buff *libeth_xsk_buff_add_frag(struct libeth_xdp_buff =
-*head,
->  						 struct libeth_xdp_buff *xdp)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
+net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 602fbc6e3e578..e968e07777624 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 
-[Severity: Low]
-Should the Return kernel-doc on libeth_xsk_process_buff() in
-include/net/libeth/xsk.h be updated to match?
+[ ... ]
 
-libeth_xsk_process_buff() is the public wrapper that directly returns
-libeth_xsk_buff_add_frag(head, xdp) when head is non-NULL, so its
-documentation still claiming "%NULL if there is no space for a new frag" is
-now out of sync with the helper it calls.
+> @@ -2352,6 +2350,10 @@ static int __alloc_dma_rx_desc_resources(struct st=
+mmac_priv *priv,
+>  		goto err_free_buf_pool;
+>  	}
+> =20
+> +	rx_q->queue_index =3D queue;
+> +	rx_q->priv_data =3D priv;
+> +	rx_q->napi_skb_frag_size =3D PAGE_SIZE << pp_params.order;
+> +
+>  	if (priv->extend_desc)
+>  		rx_q->dma_erx =3D addr;
+>  	else
+> @@ -2363,7 +2365,8 @@ static int __alloc_dma_rx_desc_resources(struct stm=
+mac_priv *priv,
+>  	else
+>  		napi_id =3D ch->rx_napi.napi_id;
+> =20
+> -	ret =3D xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id);
+> +	ret =3D __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id,
+> +				 rx_q->napi_skb_frag_size);
+>  	if (ret) {
+>  		netdev_err(priv->dev, "Failed to register xdp rxq info\n");
+>  		goto err_free_dma;
+
+[Severity: Medium]
+As reported by Willem de Bruijn on v14 [1], can registering
+rx_q->napi_skb_frag_size uncapped allow XDP_TX to overflow hardware TX
+descriptor length fields in stmmac_xdp_xmit_xdpf()?
+
+Because stmmac_rx() attaches buf->sec_page at offset 0,
+bpf_xdp_adjust_tail() can grow it to the full frag_size (16384 bytes on
+16K-page kernels).  On XDP_TX, stmmac_xdp_xmit_xdpf() passes segment and
+total lengths to stmmac_prepare_tx_desc() without bounds checks.
+
+On GMAC4 and XGMAC cores, dwmac4_rd_prepare_tx_desc() and
+dwxgmac2_prepare_tx_desc() mask segment length to 14 bits (wrapping
+16384 to 0) and total frame length to 15 bits (max 32767), causing
+truncated frames or TX DMA errors.
+
+On legacy normal or enhanced descriptor cores in ring mode, segments
+over 2047 or 4096 bytes also program BUFFER2_SIZE even though
+stmmac_xdp_xmit_xdpf() never sets des3, causing DMA reads from address 0
+or stale des3 addresses.
+
+[1] https://lore.kernel.org/r/willemb.2f46da59961e7@google.com
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218094350.9620=
-97-1-bjorn@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-stmmac-rx-=
+mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com?part=3D5
