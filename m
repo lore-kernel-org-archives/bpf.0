@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686412;
-	b=jSJIaZNJ+g9JZ69plCBBFVUI4yab8zjumiNjhpZ1HpkBhDJiwAq6MaR4JDY++wwlzwri
-	 0fzCnlFMg3o14axHdsVQmmvN88fvvJJqwLN4L8TBOqJ5M/XU3PaFv3SXXz/iqEI+yS1OK
-	 0XLb5D8IiiLWAdQ1MtBzsjsaOw1oBrmYlbniAMiZd3+nVUBQzci8VLT/iqslGVa5P4XJ1
-	 iHmNC01HKlSKOc4+aoQ8QlHCA7RoUN/FrVSer/2DRFcspMOQzEdX8vNki3HwAiDCbl4IL
-	 0ukzWOJjsMPtAh5O3rdNJCJdvCPccVIXirWUYVyFUQzPAi7yxTBw9m/IBl/uww4UFvw==
+	t=1797687738;
+	b=HtMWo9fD3QbwIdBcKoklyQ33NnCuG8+lJy7+vBB8H+NzE3X2c6JXNK1pXdFDKzLMft1z
+	 GXKtzUcEtLUmRqGJ1z2FkDVAN6s+lM2mR8Q8BHUPwnF39avZRXAWfCfXvaMbFdCJTcWFB
+	 SGNSeS10SzZA24JG6XhDytzWjD8SCT2VJCNPPPuvqSxYQ5EsksNIEr3nFmIciIcZNPqXW
+	 4V7ulW+hQvtmd/C+If1QTSCK8fcBvL9Nv9uUupgNCcaINZsIRFaIaWB34qzfMljSfaWQ/
+	 vIaxxUgEjnoQDvMaV1SQmrRkOErLBDl3i2tm4aowRlGTUMQj/koNz65Pv7VlXQKVadA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687738;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9ODI8pGPGZeWCYr7Xu2ksLEIXKzcRF9xhhcb0Dh4b6U=;
-	b=sCwOF4ZxBeJ3xwlvYluxJd+CYsQ4HXtTipld+jXiQ1AhAkXEdEk1PJukJvdlWZO0Ambh
-	 fVX031xFlDIyBYMKI4c5Eq4H4ilXoaZfrlhvyVvwaRq/sWGPPeJsK3Po3oidB52QhNSDD
-	 A8kAqwdGqCwuhbcl/y745a81O4QfuyY5Mf4vMw6lh/oS5KKnKH2TABmMDkM0WB/1IIz0T
-	 dXk3W966CgFNQHsWofo2s/o7XThB+Itfe2f/ycXJVJlP+m79R4GggKNkuXxzCjD0iCLHk
-	 HIcX7ldTxwFLHSWTGiUCT8A+TxfTjRhhNOVwaHFPVNy8Yj/s4aU2QFE7HkaXEEIK2AQ==
+	bh=wG67MkBWUIGAEdYKQ5LxxOZHt2ayhuujWBjly27EgTk=;
+	b=ixkJSHl0zXxrnlIhDaoy8mK8wVaSZnkilCuIxzNZhhhCAimVnkiv8cqur3OEmWX0ecCy
+	 x6PVBsGlu8ex3sJDTaNOlF6aQx7nqbYJ1XRQtGAz4nlaR9cohw66qU6U+9ocvRKnhTa+J
+	 kqvzi2OayUTrn9tRsIQQWZ77XipgQDIc1EDRCoygErpFJ6C4PaScNvS2kR/hfQpfjlBC8
+	 3PCirIZQeRheNGT7yWuA+ijL/nhBpZ+LoKZHNhydefvBtfJQflsG2VQ5732+XIMFc8iLr
+	 3K1R8LZauMFLA7YHSaXPDYLTNVAruFbhvMiP9tFMURTfYtZz6hApQxg4JVmU27iZw3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QpbYxzI/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9DKOW8Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 779D0606A68C
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 13:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B3E9606A32F;
+	Sat, 19 Dec 2026 13:42:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpbYxzI/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40E621F000D9;
-	Sat, 19 Dec 2026 13:20:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9DKOW8Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962D51F000D9;
+	Sat, 19 Dec 2026 13:42:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797686412;
-	bh=9ODI8pGPGZeWCYr7Xu2ksLEIXKzcRF9xhhcb0Dh4b6U=;
+	s=k20260515; t=1797687737;
+	bh=wG67MkBWUIGAEdYKQ5LxxOZHt2ayhuujWBjly27EgTk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QpbYxzI/UkGhxQIZJkcUj4ni0aEMPiFBmwf1F8n1ugZE35u2Pj9yA8HqCKimvNAc1
-	 nFulLsEw8Y6CaBhSaltKnk70uf0HVFURb8plpo0u6+sN35gPHqEELlLpy7ZrP6ZdzU
-	 g/Pymo0V275fwHXl9Q6DGrBN6NsdFmGLMiYQiRYoZO/N0yDNyNMfawfRzHXDjMnZCe
-	 9bmcNW1/wwiSluK0WghQS1c4wW+dtb2eEt4nEBNXTmDR2cjZRy5iLBjM3va98V7ZwB
-	 DC3dz6a0XzukslFMQmQoNLA6GUOBkM8LiC9O29RfiGl3DgcWoq0a4pOtFjRMQ49X6M
-	 DpbcwRyQUrAFg==
-Message-ID: <sashiko-outbox-279477@kernel.org>
+	b=S9DKOW8QT0moHrHOtyz53Zx4jo7yFKTo6OyjMNn6pOkzj/Evw04F/VFcL7u9GH+Mn
+	 PqVNIrScM0shLcTzPfZG3q1yFHy3pOHfwfNl4YmrVQqLMi/uU55BdhzAsfpicWgUWZ
+	 ljG/eQyq5uNCzENhcVQn0NfbqIGdh5SdNEba03mxuUG/d4wwx1uqd5vYN6TmY0QVL2
+	 yr1vVw+hUPIhAOm39QwuKqLPeXj5v1ZzF/29jEpnxdQ2CgEEu2tqtG/+2uVH4SRlco
+	 B72H0QiewvW3czJ9gCPaMhaTEV8Cr8xY4YNNxlmNQqUxDLuWbhKeII+ihprhxP++MR
+	 AwJM1XhviYF9A==
+Message-ID: <sashiko-outbox-279489@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v2 5/5] veth: enable dev_watchdog and recover
- stalled peer NAPI
+Subject: Re: [PATCH net-next v3 03/15] page_pool: Let memory providers take
+ back net_iovs
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jesper Dangaard Brouer" <hawk@kernel.org>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261218131918.595978-6-hawk@kernel.org>
-References: <20261218131918.595978-1-hawk@kernel.org>
- <20261218131918.595978-6-hawk@kernel.org>
+To: =?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, bpf@vger.kernel.org
+Cc: linux-rdma@vger.kernel.org
+In-Reply-To: <20261218133846.1145413-4-bjorn@kernel.org>
+References: <20261218133846.1145413-1-bjorn@kernel.org>
+ <20261218133846.1145413-4-bjorn@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,179 +61,117 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 13:20:11 +0000
+Date: Sat, 19 Dec 2026 13:42:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] veth: unconditional dev_watchdog timer on default IFF_NO_QUEUE
-  devices
-- [Medium] veth: veth_tx_timeout() races with veth_poll() clearing
-  rx_notify_masked
-- [Medium] veth: unratelimited watchdog logging from userns-creatable
-  veth devices
-- [Low] veth: veth_tx_timeout() calls veth_napi_schedule() without
-  preempt_disable
-- [Low] veth: missing RCU dereference after rq->napi check in
-  veth_tx_timeout()
+- [Medium] page_pool: missing release-acquire ordering in
+  net_mp_release_page_pool()
+- [Low] page_pool: unmarked write to pages_state_hold_cnt in
+  net_mp_hold_page_pool()
 --
 
-commit 09249538b648b88f7aee15823f4b2d52da2e743a
-Author: Jesper Dangaard Brouer <hawk@kernel.org>
+commit 0c371c7cc37c576b218bc13bdfffed83ff99ecac
+Author: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
 
-veth: enable dev_watchdog and recover stalled peer NAPI
+page_pool: Let memory providers take back net_iovs
 
-This commit adds ndo_tx_timeout to veth so dev_watchdog can detect
-stalled TX queues, reschedule an idle peer NAPI, log diagnostic state,
-and wake the TX queue.
+This commit adds a memory_provider_ops.hand_off() callback so a memory
+provider can reclaim marked net_iovs on their last put, along with
+net_mp_release_page_pool() and net_mp_hold_page_pool() to account
+net_iovs off and back onto a page pool in bulk.
 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> index 482100bce2374..d9706a191f523 100644
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-> @@ -1415,6 +1415,41 @@ static int veth_set_channels(struct net_device *de=
-v,
->  	goto out;
->  }
-> =20
-> +static void veth_tx_timeout(struct net_device *dev, unsigned int txqueue)
-> +{
+> diff --git a/net/core/page_pool.c b/net/core/page_pool.c
+> index 1624c3f4f93db..78a1873db406e 100644
+> --- a/net/core/page_pool.c
+> +++ b/net/core/page_pool.c
+
 [ ... ]
-> +	rcu_read_lock();
-> +	rcv =3D rcu_dereference(priv->peer);
-> +	if (rcv && txqueue < rcv->real_num_rx_queues) {
-> +		struct veth_priv *rcv_priv =3D netdev_priv(rcv);
-> +		struct veth_rq *rq =3D &rcv_priv->rq[txqueue];
+
+> @@ -1368,3 +1386,36 @@ void net_mp_niov_clear_page_pool(struct net_iov *n=
+iov)
+> =20
+>  	page_pool_clear_pp_info(netmem);
+>  }
 > +
-> +		if (rcu_access_pointer(rq->napi)) {
-> +			masked =3D READ_ONCE(rq->rx_notify_masked);
-> +			napi_state =3D READ_ONCE(rq->xdp_napi.state);
-
-[Severity: Low]
-Does rcu_access_pointer(rq->napi) provide the ordering needed before
-reading rq->rx_notify_masked and rq->xdp_napi.state?
-
-veth_napi_enable_range() enables rq->xdp_napi and publishes it with
-rcu_assign_pointer(priv->rq[i].napi, &priv->rq[i].xdp_napi).
-rcu_access_pointer() has no acquire barrier and discards the pointer,
-leaving no address dependency into the loads that follow.
-
-On weakly-ordered architectures, concurrent peer NAPI enablement can
-therefore let those loads observe stale pre-napi_enable() state, logging
-misleading diagnostics and skipping recovery.  Pairing the publisher with
-rcu_dereference(rq->napi) for napi->state (and smp_load_acquire() or
-smp_rmb() for rq->rx_notify_masked) avoids this.
-
-> +			/* Recover lost NAPI wakeup if rx_notify_masked stuck */
-> +			if (!(napi_state & NAPIF_STATE_SCHED))
-> +				veth_napi_schedule(rq);
-
-[Severity: Medium]
-Can calling veth_napi_schedule() without checking rq->rx_notify_masked
-race with veth_poll()?
-
-Normal producers in __veth_xdp_flush() check !READ_ONCE(rq->rx_notify_maske=
-d)
-before scheduling NAPI, which keeps them out of the window between
-napi_complete_done() and smp_store_mb(rq->rx_notify_masked, false) in
-veth_poll().  Because veth_tx_timeout() ignores rx_notify_masked:
-
-CPU0                              CPU1
-veth_tx_timeout()                 veth_poll()
-                                    napi_complete_done()
-                                      /* clears NAPIF_STATE_SCHED */
-  !(napi_state & NAPIF_STATE_SCHED)
-  veth_napi_schedule(rq)
-    napi_schedule_prep()
-    rq->rx_notify_masked =3D true
-    __napi_schedule()
-                                    smp_store_mb(rq->rx_notify_masked,
-                                                 false)
-                                      <-- clobbers rx_notify_masked
-
-If CPU1 then sees !__ptr_ring_empty(), its veth_napi_schedule() fails
-napi_schedule_prep() and returns without restoring rx_notify_masked.
-Every later __veth_xdp_flush() then misses the fast path, runs
-napi_schedule_prep() setting NAPIF_STATE_MISSED, and forces repeated
-NAPI reschedules until a poll finishes with no arriving packets.
-
-[Severity: Low]
-Should veth_napi_schedule() be called with preemption disabled here for
-PREEMPT_RT?
-
-veth_tx_timeout() runs in TIMER_SOFTIRQ under dev->tx_global_lock and
-rcu_read_lock(), all of which remain preemptible on PREEMPT_RT.  Commit
-ff60ff141a3c ("veth: disable preemption between the NAPI mark and its
-wake-up") wrapped __veth_xdp_flush() with preempt_disable_nested() so a
-producer cannot be preempted between napi_schedule_prep() and
-__napi_schedule() and stall a peer's threaded NAPI kthread without
-priority inheritance.
-
-Wrapping this call with preempt_disable_nested() / preempt_enable_nested(),
-or moving the guard into veth_napi_schedule(), would keep the same
-guarantee here.
-
-> +		}
-> +	}
-> +	rcu_read_unlock();
-> +
-> +	netdev_err(dev,
-> +		   "veth backpressure stalled(n:%ld) TXQ(%u) masked:%d state:%#lx xoff=
-:%#lx\n",
-> +		   atomic_long_read(&txq->trans_timeout), txqueue,
-> +		   masked, napi_state, xoff);
-> +
-> +	netif_tx_wake_queue(txq);
+> +/**
+> + * net_mp_release_page_pool() - account niovs that left their page pool
+> + * @pool: page pool that the niovs were taken from
+> + * @nr: number of niovs
+> + *
+> + * Accounts @nr free niovs that only the provider holds, as a hand-off
+> + * leaves them, as page_pool_return_netmem() would,
+> + * without calling the provider. They keep their page pool info: the
+> + * provider gives them to a page pool again with net_mp_niov_set_page_po=
+ol(),
+> + * or to @pool with net_mp_hold_page_pool(). Not traced per niov.
+> + *
+> + * @pool may go away at once, as the niovs may have been its last.
+> + */
+> +void net_mp_release_page_pool(struct page_pool *pool, u32 nr)
+> +{
+> +	atomic_add(nr, &pool->pages_state_release_cnt);
 > +}
 
 [Severity: Medium]
-Can unratelimited watchdog logging from userns-creatable veth devices
-flood the host kernel log?
+Can net_mp_release_page_pool() allow a concurrent page_pool_release() to
+free pool before prior accesses to pool or provider state complete on
+weakly-ordered architectures?
 
-Each timeout emits an unratelimited netdev_crit() in dev_watchdog() and
-this unratelimited netdev_err() inside TIMER_SOFTIRQ while holding
-dev->tx_global_lock and freezing all dev->num_tx_queues (up to 4096) in
-netif_freeze_queues().
+atomic_add() is unordered, and page_pool_inflight() reads
+pool->pages_state_release_cnt with an unordered atomic_read().  Taking
+and dropping pool->ring.producer_lock in page_pool_release() does not
+synchronize with net_mp_release_page_pool(), which never takes that lock.
 
-Unlike other drivers with ndo_tx_timeout, veth can be created by an
-unprivileged user in a user namespace, who can attach a queuing qdisc,
-enable GRO, and switch peer NAPI to threaded kthreads via sysfs
-(threaded_store() checks only ns_capable(net->user_ns, CAP_NET_ADMIN)).
-Delaying peer NAPI across many veth pairs can flood host dmesg and stall
-CPUs in TIMER_SOFTIRQ on slow consoles; ratelimiting the message (and
-waking txq before logging) would reduce the impact.
+CPU0                              CPU1
+/* accesses pool / mp state */    page_pool_release_retry()
+net_mp_release_page_pool()          page_pool_release()
+  atomic_add(nr,                      page_pool_inflight()
+    &pool->pages_state_release_cnt)     atomic_read(...release_cnt)
+                                      /* sees inflight =3D=3D 0 */
+                                      __page_pool_destroy(pool)
+                                        pool->mp_ops->destroy(pool)
+                                        kfree(pool)  <-- use-after-free
+/* reordered pool/mp access */
 
-[ ... ]
+Using release ordering in net_mp_release_page_pool() (for example
+smp_mb__before_atomic() before atomic_add()) paired with acquire ordering
+before __page_pool_destroy() (such as atomic_read_acquire() in
+page_pool_inflight()) would prevent the reordering.
 
-> @@ -1753,6 +1788,7 @@ static const struct net_device_ops veth_netdev_ops =
-=3D {
->  	.ndo_bpf		=3D veth_xdp,
->  	.ndo_xdp_xmit		=3D veth_ndo_xdp_xmit,
->  	.ndo_get_peer_dev	=3D veth_peer_dev,
-> +	.ndo_tx_timeout		=3D veth_tx_timeout,
->  };
+> +
+> +/**
+> + * net_mp_hold_page_pool() - account niovs that their page pool takes ag=
+ain
+> + * @pool: page pool whose info the niovs still have
+> + * @nr: number of niovs
+> + *
+> + * Accounts @nr niovs that net_mp_release_page_pool() released from @poo=
+l as
+> + * held by @pool again, as net_mp_niov_set_page_pool() would. Called whe=
+re
+> + * @pool allocates, from &memory_provider_ops.alloc_netmems. Not traced =
+per
+> + * niov.
+> + */
+> +void net_mp_hold_page_pool(struct page_pool *pool, u32 nr)
+> +{
+> +	pool->pages_state_hold_cnt +=3D nr;
+> +}
 
-[Severity: High]
-Should dev_watchdog run unconditionally on default IFF_NO_QUEUE veth
-devices?
+[Severity: Low]
+Can this plain +=3D on pool->pages_state_hold_cnt cause a data race with
+concurrent netlink readers?
 
-veth_setup() sets IFF_NO_QUEUE, so default veths attach noqueue_qdisc
-and veth_xmit() never stops a TXQ.  However, transition_one_qdisc() sets
-*need_watchdog_p =3D 1 even for noqueue_qdisc, and qdisc_tx_is_noop()
-checks only against &noop_qdisc, so setting .ndo_tx_timeout arms a
-persistent non-deferrable 5-second timer coalesced via round_jiffies()
-on both ends of every carrier-up veth pair.
+net_mp_hold_page_pool() runs on the NAPI allocation path, while
+page_pool_nl_fill() concurrently reads pool->pages_state_hold_cnt via
+READ_ONCE() in page_pool_inflight(pool, false) under page_pools_lock
+without NAPI exclusion.  This triggers KCSAN and allows store tearing on
+the reported inflight count.
 
-On container hosts with thousands of veths, this wakes idle CPUs every
-5 seconds and causes synchronized TIMER_SOFTIRQ bursts contending on
-dev->tx_global_lock and watchdog_lock.  An unprivileged user namespace
-can also pass IFLA_NUM_TX_QUEUES=3D4096 so veth_init_queues() leaves
-real_num_tx_queues at 4096, amplifying the per-device scan in
-dev_watchdog().
-
-Since qdisc_graft() already calls dev_activate() when a real queuing
-qdisc is attached, skipping watchdog activation when all TX queues have
-noqueue qdiscs (enqueue =3D=3D NULL) would avoid this overhead.
+Using WRITE_ONCE(pool->pages_state_hold_cnt,
+pool->pages_state_hold_cnt + nr) pairs with the READ_ONCE().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218131918.5959=
-78-1-hawk@kernel.org?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218133846.1145=
+413-1-bjorn@kernel.org?part=3D3
