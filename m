@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797674796;
-	b=PAfeb2imGb6nCSe+EzFAVRsykNLLhn4iGvQFbhbgBLHyG9OCDmvMmPpazSKVkRenYdG2
-	 zVsVKpeobI80qcZ4ek3JerEdw/WawkEoNTOzfFdsaXiMJuIsGiB/iai3s81fSa5IeziqT
-	 03PLWy4lj9EcMNuEH6DoWv1T1pz3In0gJnBUQaaMgBQB7cS6FAJVCQF2ph14MwjKSb8DT
-	 WBVATUHlyjo1jGa+CvgQXli574qUY2BIEpsCj4NozStxzpTwREWmhBWOs7TU31qJseOX4
-	 tkN0vKC8C2IKTfP03ex1zoAA0Xkb3pwqRJx9YIYuWVLNoTf57mDI5v7v1l5UxltcEBg==
+	t=1797675780;
+	b=tfZNdZ4cALvdRSQYYk+jBwP77qrRs1DhpaKurYCqxmpPjIhmFv6s3pjpIdV+5JHU3GMv
+	 WE1h6IU28AYQP0tIGtVEuAjLpApq+DWukYnPTgm7Mab371GEOU08meXfOjWGjXqGMv0+J
+	 w3K6CvF1xyvlOsgRZA7gHYW4mGxJ9PJJa34cQhlrlxFT8u/DRdyZ1AF/iT55MZLUn/zjC
+	 lvwiBbB9n/rUOv2ayX5ACdBvnywx28wsqD6AQd0B9WIkV9lQhJQunaUqakbhZMjsKcj0y
+	 towY9C5oyIvlCLpqy1MRoFxh6Diecw9Uj2oviQZt8khH5DqisCo2iQEye6IR3plSAWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797674796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797675780;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Y4sWznXz4YVbfbVSSHukCBy+ZJrkSrnDbY1JBpol/mQ=;
-	b=QZu0glx3KQ0ElfGvXDwyuVuKfCwnd92+VYxo3fl3PPtQ5WnKEgtRyCsIc31Ar4kkLLUn
-	 Bjoeei920VLfFCx0wiI742ArXueAwJXqJuid4vQW2O3/Hmm9D0f8MhMjPpkdsDUbe8P89
-	 wmszrUIJN3SHi+3IqcguhEuDJnPit6eyymS4QlKdZnSvvEZjZmXiSFwK/KlPLpXkS0WyH
-	 hc+asOqcYtVutkLzzQ6pualy/b1qPlVMdab8tg7nIVVezkxoHlQudSkbN7WialVbfN4OY
-	 I2dW5N1q21p6NVMMkE/2LuYlf0I+VMuu0HR33m1TZr/SAh+5OURISo2vC5IjOhDVCIw==
+	bh=c7zxFO7VGdwtrUc1q3S3CEe/M/16Kqsfw45TQIpj8yQ=;
+	b=uVfwHpUP8aEkwsPX5AHswHALu/dmAwXzDRMgoA5C/KY3vv0qTiXX9UqMaDtXCc04kBBW
+	 SoUgPTOsm//8GeqI8VGWp/O3nZV1iGVg8h+JIBA/4FMzKf0xZ1ykwyFSJx3UrxmRnturt
+	 bqnQ9xR/u55PY0guOiXEvJPdq+LjYcsC8wf6pmNQEMq1Q9eJdADoIudaPHGvudjYtWhpn
+	 i7+YhrQ4rtAgA9IW5k6blBOfdYPkFmIgs77AFOKthh3R2+2KNvlfmbPuU2rxNZrC4vWQk
+	 7VfaMVnyRP1MxbTZ9Wxo6bxDvdBpMaLBk9x3VixmBvNhVFS2AbKMNlFBae8XijhBZzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqJK+iJF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hd8RNoUc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F2F606A32F
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 10:06:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B8B606A32F;
+	Sat, 19 Dec 2026 10:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqJK+iJF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB901F000DE;
-	Sat, 19 Dec 2026 10:06:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hd8RNoUc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A94301F000D9;
+	Sat, 19 Dec 2026 10:22:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797674796;
-	bh=Y4sWznXz4YVbfbVSSHukCBy+ZJrkSrnDbY1JBpol/mQ=;
+	s=k20260515; t=1797675779;
+	bh=c7zxFO7VGdwtrUc1q3S3CEe/M/16Kqsfw45TQIpj8yQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TqJK+iJF+tXlPdsxy/m3BEQixJvbIms36Yfch8KOz6m2xJeijanFe8wHO/DLp7ykW
-	 ZP95cApkGfgSsYDV08RwGBsrkvStKhFXswKAe/JwRRayycxWIXuQynxUALgmne+ctH
-	 brnz6OHZj5MHErXBYmfn3iDxKfkW7b0EAcyZ78HMDEeUUkmCbMx0bY7ceT/UTLv9B6
-	 ZLWvY4o5bv47dDo240Cz35X2qZKFwG16K3gRrrkssRaZ9YjcC0URwl7L4+2XVvQweM
-	 Bz31MsW72JxR1+UIwA9Q3ctE7gucrozcOC8ju+E2ZjDqY9HojkGyfQRWvB86KZVyzz
-	 rFtGiSJS5yffA==
-Message-ID: <sashiko-outbox-279323@kernel.org>
+	b=hd8RNoUcRK9lvLbtYBIhIf0eoaA2Rys65f2cg3M9Lsv2WUE20XcPONLrDpYRpx5CT
+	 sbnFbFs0atnRsEQ3jbNkN4KE4M3tUW8Txw6QlhR2sCOBT5K6Q9A59AD6mbg6/P3wQ6
+	 hUi6WsHx5MQIROVAo2XkEXICcDC/mg0ZJUNOPa9GMGGTh1/D0Wh2iSr5z2YklU8rbk
+	 mOez2A40EZcA4U7zv8wb7UkFIBFesB4wsJi2LyfvaqJgP2xM+rrfV2XQHtzJno9IMO
+	 LoMbVAJmvOBOXhWeV5S9h4rFS9GxAJs5YoDrxT+Go1fvJn8j25fKeLitdvuPUDl9ZR
+	 jiFf8DbledNZQ==
+Message-ID: <sashiko-outbox-279328@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v16 5/5] net: stmmac: rework stmmac_rx to
- support XDP rx multi-buff
+Subject: Re: [PATCH net-next v8 1/3] xfrm: make the head private before the
+ output path writes to it
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lorenzo Bianconi" <lorenzo.bianconi@oss.qualcomm.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261218-stmmac-rx-mb-v16-5-7b4c8bcc18c3@oss.qualcomm.com>
-References: <20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com>
- <20261218-stmmac-rx-mb-v16-5-7b4c8bcc18c3@oss.qualcomm.com>
+To: "Julius Bairaktaris" <julius@bairaktaris.de>
+Cc: linux-rdma@vger.kernel.org, bpf@vger.kernel.org
+In-Reply-To: <20261218102241.3268842-2-julius@bairaktaris.de>
+References: <20261218102241.3268842-1-julius@bairaktaris.de>
+ <20261218102241.3268842-2-julius@bairaktaris.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,77 +61,111 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 10:06:36 +0000
+Date: Sat, 19 Dec 2026 10:22:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: stmmac: missing TX descriptor length validation in
-  stmmac_xdp_xmit_xdpf()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] xfrm: double pskb_expand_head() on nonlinear GSO skbs with
+  needed_tailroom
+- [Low] xfrm: missing Fixes trailers for standalone skb header
+  corruption fix
 --
 
-commit 0a2642cb217086f09d6b3c1d5cbdb44096b4ab6d
-Author: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+commit 3efa262696e1277717ececfb537c168bdc0cf40e
+Author: Julius Bairaktaris <julius@bairaktaris.de>
 
-net: stmmac: rework stmmac_rx to support XDP rx multi-buff
+> xfrm: make the head private before the output path writes to it
+>
+> xfrm_output_one() writes into the head of the packet it transforms: the
+> BEET mode output writes the new IP header over the start of the old one,
+> the transport mode output moves the IP header towards the head to make
+> room for ESP, and ESP writes its header behind it. xfrm_output() also
+> ORs SKB_GSO_ESP into the shared info of a GSO packet for crypto offload.
+> xfrm_skb_check_space() expands the head only when headroom or tailroom
+> is short, so a packet that arrives header-cloned is rewritten under its
+> clone.
+>
+> An xfrm interface hands the packet it transmits to dst_output(), and a
+> packet socket on the interface has taken a clone of it in
+> dev_queue_xmit_nit() just before. A packet forwarded into the interface
+> keeps the headroom it arrived with, and when it is not CHECKSUM_PARTIAL
+> nothing unclones it on the way. With a BEET mode SA, a packet socket
+> without a ring then reads IPv4 and IPv6 headers that start with the
+> outer destination address and the ESP header.
+>
+> Let xfrm_skb_check_space() expand a header-cloned head as well. It runs
+> before every mode output, type output and offload encapsulation, for
+> every mode, family and transform of a bundle. Expand the head of the GSO
+> packet of the crypto offload path with xfrm_skb_check_space() before its
+> gso_type is changed, after the xfrm_output_gso() return, which segments
+> the packet and frees it; xfrm_output_one() then finds the room made and
+> does not expand the head a second time.
+>
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 
-This commit reworks stmmac_rx() to accumulate all descriptors of a frame
-in an xdp_buff before running the XDP program and building the skb with
-xdp_build_skb_from_buff(), enabling XDP multi-buffer receive support.
+[Severity: Low]
+This fixes header corruption on header-cloned skbs in the xfrm output
+path.  Should it include Fixes tags?
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 602fbc6e3e578..e968e07777624 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+  Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+  Fixes: d77e38e612a0 ("xfrm: Add an IPsec hardware offloading API")
 
-[ ... ]
-
-> @@ -2352,6 +2350,10 @@ static int __alloc_dma_rx_desc_resources(struct st=
-mmac_priv *priv,
->  		goto err_free_buf_pool;
->  	}
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index 60ffe9549c094..fc3825b5500a4 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+> @@ -34,12 +34,13 @@ static int xfrm_skb_check_space(struct sk_buff *skb)
+>  		- skb_headroom(skb);
+>  	int ntail =3D dst->dev->needed_tailroom - skb_tailroom(skb);
 > =20
-> +	rx_q->queue_index =3D queue;
-> +	rx_q->priv_data =3D priv;
-> +	rx_q->napi_skb_frag_size =3D PAGE_SIZE << pp_params.order;
-> +
->  	if (priv->extend_desc)
->  		rx_q->dma_erx =3D addr;
->  	else
-> @@ -2363,7 +2365,8 @@ static int __alloc_dma_rx_desc_resources(struct stm=
-mac_priv *priv,
->  	else
->  		napi_id =3D ch->rx_napi.napi_id;
+> -	if (nhead <=3D 0) {
+> -		if (ntail <=3D 0)
+> -			return 0;
+> +	if (nhead < 0)
+>  		nhead =3D 0;
+> -	} else if (ntail < 0)
+> +	if (ntail < 0)
+>  		ntail =3D 0;
+> +	/* The mode and type outputs write into the head: make it our own. */
+> +	if (!nhead && !ntail && !skb_header_cloned(skb))
+> +		return 0;
 > =20
-> -	ret =3D xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id);
-> +	ret =3D __xdp_rxq_info_reg(&rx_q->xdp_rxq, priv->dev, queue, napi_id,
-> +				 rx_q->napi_skb_frag_size);
->  	if (ret) {
->  		netdev_err(priv->dev, "Failed to register xdp rxq info\n");
->  		goto err_free_dma;
+>  	return pskb_expand_head(skb, nhead, ntail, GFP_ATOMIC);
+>  }
+> @@ -814,6 +815,14 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>  			if (skb->inner_protocol && x->props.mode =3D=3D XFRM_MODE_TUNNEL)
+>  				return xfrm_output_gso(net, sk, skb);
+> =20
+> +			/*
+> +			 * The GSO type is in the shared info. Make the room
+> +			 * of the first transform as well, so that
+> +			 * xfrm_output_one() need not expand the head again.
+> +			 */
+> +			err =3D xfrm_skb_check_space(skb);
+> +			if (err)
+> +				goto error;
+>  			skb_shinfo(skb)->gso_type |=3D SKB_GSO_ESP;
+>  			goto out;
+>  		}
 
 [Severity: Medium]
-As reported by Willem de Bruijn on v14 [1], can registering
-rx_q->napi_skb_frag_size uncapped allow XDP_TX to overflow hardware TX
-descriptor length fields in stmmac_xdp_xmit_xdpf()?
+Does this still call pskb_expand_head() twice for nonlinear GSO skbs when
+dst->dev->needed_tailroom is non-zero?
 
-Because stmmac_rx() attaches buf->sec_page at offset 0,
-bpf_xdp_adjust_tail() can grow it to the full frag_size (16384 bytes on
-16K-page kernels).  On XDP_TX, stmmac_xdp_xmit_xdpf() passes segment and
-total lengths to stmmac_prepare_tx_desc() without bounds checks.
+skb_tailroom() always returns 0 for nonlinear skbs even after
+pskb_expand_head() allocates extra space past skb->tail.  When
+xfrm_output() proceeds through xfrm_output2() -> xfrm_output_resume() ->
+xfrm_output_one(), the immediate second call to xfrm_skb_check_space()
+computes the same non-zero ntail and expands the head again.
 
-On GMAC4 and XGMAC cores, dwmac4_rd_prepare_tx_desc() and
-dwxgmac2_prepare_tx_desc() mask segment length to 14 bits (wrapping
-16384 to 0) and total frame length to 15 bits (max 32767), causing
-truncated frames or TX DMA errors.
-
-On legacy normal or enhanced descriptor cores in ring mode, segments
-over 2047 or 4096 bytes also program BUFFER2_SIZE even though
-stmmac_xdp_xmit_xdpf() never sets des3, causing DMA reads from address 0
-or stale des3 addresses.
-
-[1] https://lore.kernel.org/r/willemb.2f46da59961e7@google.com
+Because xfrm_dev_offload_ok() also accepts software ESP GSO over any
+egress device, every nonlinear GSO ESP packet sent through a device with
+needed_tailroom > 0 (such as WireGuard or a device inheriting it) incurs
+two back-to-back GFP_ATOMIC head reallocations and copies.  Skipping the
+ntail expansion for nonlinear skbs in xfrm_skb_check_space() or avoiding
+the duplicate call between xfrm_output() and xfrm_output_one() would keep
+this to a single expansion.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-stmmac-rx-=
-mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218102241.3268=
+842-1-julius@bairaktaris.de?part=3D1
