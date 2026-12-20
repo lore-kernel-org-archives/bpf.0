@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728096;
-	b=bRWEc3kaX2vO+jBLq1fwQMUswg8t+yuSA8j6vRScS++BUNSZNCRyhIFo2ucRCqG5/1Gf
-	 hg8BKeNAZQD7evXFS2khC0i/zdWyatPQzlMqV4MKNqlLw49NhHaw7+4JZ/+g8vTtfcBP7
-	 3JJX95q5JVjgrduFmL4ekGnT4p8StfehcktrLSdHY2uSPMIs55ZxIJF4JXM20ks+k0AB8
-	 qrXVKj//zWuIsQlu5BtKOaFQynfqpUSm1agPctV/KUhvqZpA77gs6Q35lkROK5BMzf+Y6
-	 Vw6KoDvhrtOSbm1b4uMQUttuH0nKgLJAF3Z0UZcUqztKonZNc1qKRIT5C2NPMRMsIvw==
+	t=1797728098;
+	b=P4xpvf8Xf44t9QdEBh3i5DH8mo49/2d9iWmDq68U8b/5zWkLVSu/okcBv+yoZ9wERn75
+	 BbHpgpjcRO9I/hy6sH7eBeSCh6XeU34NUgj7afCH+zsqxujMm7W2fn7CXwbPo/SR6MMM2
+	 Ck0AwUfMpYlHKqdIWNw4zl9Us2DAKWn6dlFCz3zqPrDXU6224jrfBDVb/+P8206fBa1yv
+	 pZQxMhd8PGarCLsgEVt7ReVe5NFRhaPRZMiFc+2XIk0SxqPlM6MrMCtAQu3rqLAL8OQw8
+	 Cww6LKhYZ42Mln4uWf4fiI0nokXnnpDpGswqjAzQuW9bLsd9Vb/1epZjxFzKwYqDCeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728098;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/jF4A7Fdwe+gPHaenTpDq3uPQB0NLAdPPEDMx8Emv3E=;
-	b=zoPe3nFHgCjVTYqiuiFnIoAJsTbt8wVOxAVQwEAdVaJQjrbchr8ocXJR2WdSNE1bOcEi
-	 kmxP+HZUJwnwA900f1UuCMPmhFcR5TM5jH9vRlyS58ZzpylXNrSzwJ6Wuf7EvYTyffroV
-	 4PxhBBM1wYG0Jj0hicyUehB+wGbIoYtRSxNOVBN6LZqlR3Z/3mb9CxHbfInyVvAlD4iSJ
-	 AcJr8fmCy1na2CZMxBsM9iR59Lkoawyom1tUJ5DkJEeuGBlxXrWRgya2UVxz0pEBrg6h5
-	 vE33w2KKVRIvlXlTuU0iWSzRHn2UnQzu8OGlOQt5Me3w+arR/MiWSVxPMGy86AftenA==
+	bh=BmZEs5vHkBKjgVpQCJBlrtMs6P5yXJc7KIzLnwoWUxw=;
+	b=GE4a1OvvbJJyIsTAOY+yQOmRJLBnathSOxKco11Y0EW3PthrDch9+4b93H0OzV64cPl9
+	 mAAiA0pX7TICd2owEpsiVhcUuKrh2xBTrEeDjjEVW1h48/pgGrK3Zn4N3UsHvPb/BD9if
+	 wUbm7QY9cgWEOSHm1fB246MJ13NDsfJ9mxxwxGuAmmPdNwJCYXvsVi3Y2vBDXmZY8RyUh
+	 njEtla/oqlrSUSQjtbF3oFVtPJzAjhMWh18K/F675o6KKPN7HQQyrkJ8IunBw3WEs/Owa
+	 4wyARDzvWa2S8dpgnR5Tvv97Ip+dMXVLhUof+xFLrrcinxcGlv/Hb+b8Rot+bjXHoSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idO30+6w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZK3VaPKJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70BC606A33E;
-	Sun, 20 Dec 2026 00:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E79606A332;
+	Sun, 20 Dec 2026 00:54:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idO30+6w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED83E1F000D9;
-	Sun, 20 Dec 2026 00:54:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZK3VaPKJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2613A1F000DD;
+	Sun, 20 Dec 2026 00:54:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728096;
-	bh=/jF4A7Fdwe+gPHaenTpDq3uPQB0NLAdPPEDMx8Emv3E=;
+	s=k20260515; t=1797728098;
+	bh=BmZEs5vHkBKjgVpQCJBlrtMs6P5yXJc7KIzLnwoWUxw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=idO30+6w7WUbxwDLOb0ftw24dB6WFwhkY1c1WTg+datYKkLf6D6dLtMsZ8311sIOG
-	 fBANr6A8WQopV43FibMCWVKmm7CgFsEeHeYuy3QGunD8AZU/TMkM12+Y/xjzchNQoB
-	 +lSoL5+l53EbJk4E8rd9DwzfsdMEFBJZyfEojcgrEHsWtTp4qDiL+kw3mFC2E/sHU6
-	 dybXtmJ/SsAZ6GDPcCef/e4eqhe7pa5QuBGsm2l/6wvaWk7AD1c4eFWC2DIpyBHJTU
-	 yS5nz/nm+MP0l8YiuU1vSzZbjZem4qSqKnqCPo3GC/lb1qcCbeYIuXiZ+BHr0T2FX2
-	 3eSUfqH2UJjbQ==
-Subject: Re: [PATCH net-next 1/2] xsk: Give zero-copy multi-buffer pools the
- whole chunk
+	b=ZK3VaPKJCczW2VNakouq5uhN/j1EB2UAr+R9c5cSClozxX6qBUTasJJJs4ZzpTEFt
+	 vDdH/e0Ig6sxILW1uGg0SgaqyTl8fdhoZSZvmcLNn8nKrwfDM4pweLKmR+Dw69IK5g
+	 1BDslZjnDuolS+t1WjNgJKhvCPOi8pEFgQRCKTB0oemD+uEjAKmhkR7Xren/PR54EV
+	 TKJ6+BI/t2ABmakEbIU40qT3f9YpEnj/6l+66bdREsfz6XLr9LcBaa++e4Aot6wnMu
+	 TOHna2HAD7d8Nn+Z690/tgMRZPrR+6YAasyuCOdjFzIfu9nmRsoQuiarOVC+D/RkiP
+	 UD4CYwkuclofQ==
+Subject: Re: [PATCH net-next 2/2] selftests: xsk: drop the zero-copy tailroom
 From: netdev-bot+sashiko@kernel.org
 To: bjorn@kernel.org
 Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, ast@kernel.org,
@@ -53,11 +52,11 @@ Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, ast@kernel.org,
  sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
  yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
  ihor.solodrai@linux.dev, linux-kselftest@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:54:54 +0000
-Message-ID: <179772809450.3147.5033917746203754862@kernel.org>
-In-Reply-To: <20261218081905.831289-2-bjorn@kernel.org>
-References: <20261218081905.831289-2-bjorn@kernel.org>
-X-sashiko-severity: Low
+Date: Sun, 20 Dec 2026 00:54:56 +0000
+Message-ID: <179772809670.3147.8052663381794902010@kernel.org>
+In-Reply-To: <20261218081905.831289-3-bjorn@kernel.org>
+References: <20261218081905.831289-3-bjorn@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -70,84 +69,96 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The commit message lists the user-visible effects of moving
-  xdp_data_hard_end() to the chunk end for buffers with…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch makes STAT_RX_DROPPED fail on every kernel that
+  lacks the previous patch in this series, commit "xsk: Give zero-copy…
 
 --
 
-xsk: Give zero-copy multi-buffer pools the whole chunk
+selftests: xsk: drop the zero-copy tailroom
 
-Zero-copy multi-buffer XSk pools no longer reserve skb_shared_info
-tailroom, because the shared info now lives in the buffer pool.
-xdp_data_hard_end() becomes an inline function that reserves no tailroom
-for buffers with XDP_FLAGS_SINFO_EXT. The UMEM headroom limit also stops
-counting the shared info.
+This patch removes the skb_shared_info tailroom from the RX_DROPPED and
+XDP_ADJUST_TAIL_GROW_MULTI_BUFF xsk selftest cases. It follows the previous
+patch, which gives zero-copy buffers the whole chunk. It also removes the
+TAILROOM_CASES expected-failure handling for veth in xsk.py and the
+umem_tailroom capability.
 
-> diff --git a/include/net/xdp.h b/include/net/xdp.h
-> index d0269a995b16e..0524027669882 100644
-> --- a/include/net/xdp.h
-> +++ b/include/net/xdp.h
+> diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.c b/tools/testing/selftests/net/lib/xsk/test_xsk.c
+> index 2aadb95c61faf..e46a9c50bc515 100644
+> --- a/tools/testing/selftests/net/lib/xsk/test_xsk.c
+> +++ b/tools/testing/selftests/net/lib/xsk/test_xsk.c
+> @@ -2212,17 +2212,16 @@ int testapp_headroom(struct test_spec *test)
+>  int testapp_stats_rx_dropped(struct test_spec *test)
+>  {
+>  	struct xsk_umem_info *umem = test->ifobj_rx->xsk->umem;
+> -	u32 umem_tr = xsk_get_cap(test, umem_tailroom);
+>  
+>  	if (test->mode == TEST_MODE_ZC) {
+>  		ksft_print_msg("Can not run RX_DROPPED test for ZC mode\n");
+>  		return TEST_SKIP;
+>  	}
+>  
+> -	if (pkt_stream_replace_half(test, (MIN_PKT_SIZE * 3) + umem_tr, 0))
+> +	if (pkt_stream_replace_half(test, MIN_PKT_SIZE * 3, 0))
+>  		return TEST_FAILURE;
+>  	umem->frame_headroom = umem->frame_size -
+> -		XDP_PACKET_HEADROOM - (MIN_PKT_SIZE * 2) - umem_tr;
+> +		XDP_PACKET_HEADROOM - (MIN_PKT_SIZE * 2);
 
-[ ... ]
+[Severity: Medium]
+Will this make STAT_RX_DROPPED fail on every kernel without the previous
+patch in this series ("xsk: Give zero-copy multi-buffer pools the whole
+chunk")? That would include current stable kernels.
 
-> @@ -188,13 +189,19 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
+With a 4096 byte frame and IPv4 (MIN_PKT_SIZE == 64), the headroom here is
+now 4096 - 256 - 128 = 3712. That is exactly the new limit in
+xdp_umem_reg():
 
-[ ... ]
-
-> -#define xdp_data_hard_end(xdp)				\
-> -	((xdp)->data_hard_start + (xdp)->frame_sz -	\
-> -	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
-> +static __always_inline void *xdp_data_hard_end(const struct xdp_buff *xdp)
-> +{
-> +	u32 tailroom = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
-> +
-> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
-> +		tailroom = 0;
-> +	return xdp->data_hard_start + xdp->frame_sz - tailroom;
-> +}
-
-[Severity: Low]
-This isn't a bug, but should the commit message also mention
-bpf_xdp_pull_data()?
-
-The message lists the other users whose limits change:
-bpf_xdp_adjust_tail(), the UMEM headroom check, XDP_PASS, XDP_TX, devmap
-and cpumap. The bpf_xdp_pull_data() kfunc in net/core/filter.c also gets
-its tailroom from xdp_data_hard_end():
-
-net/core/filter.c:bpf_xdp_pull_data() {
+net/xdp/xdp_umem.c:xdp_umem_reg() {
     ...
-	void *data_hard_end = xdp_data_hard_end(xdp);
-    ...
-	tailroom = data_hard_end - xdp->data_end;
-
-	delta = len - data_len;
-	if (unlikely(delta > tailroom + headroom))
+	if (headroom > chunk_size - XDP_PACKET_HEADROOM - 128)
 		return -EINVAL;
-
-	shift = delta - tailroom;
     ...
 }
 
-xp_init_xskb() and the alloc path set XDP_FLAGS_SINFO_EXT on every XSk
-buffer. On zero-copy multi-buffer packets, the kfunc can now pull frag
-data into the last SKB_DATA_ALIGN(sizeof(struct skb_shared_info)) bytes
-of the head chunk.
+Before the previous patch, the check also subtracted
+SKB_DATA_ALIGN(sizeof(struct skb_shared_info)). On x86_64 with 17 frags,
+that puts the limit at 4096 - 256 - 320 - 128 = 3392.
 
-As a result, it moves less of the head with memmove(). It can succeed
-where it used to return -EINVAL. It also copies and frees more frags
-through bpf_xdp_shrink_data().
+On those kernels UMEM registration returns -EINVAL through
+xsk_configure_umem(), and the case fails outright.
 
-The new behaviour looks correct, since that region belongs to the chunk.
-A BPF program can still see a different head and frag layout, though.
-Could this kfunc be added to the list of changed users in the commit
-message?
+The old values (headroom 3392 and a 512 byte packet) fit within both the
+old and the new limit, and they still produced drops on both kernels.
+
+This patch also removes the TAILROOM_CASES expected-failure branch from
+_setup_veth() in tools/testing/selftests/drivers/net/xsk.py. Nothing else
+probes the limit, falls back to the old headroom on -EINVAL, or skips.
+
+The commit message notes "RX_DROPPED now fails on kernels without the
+previous patch". However, Documentation/dev-tools/kselftest.rst says that
+mainline kselftests are run on older stable kernels and that "it is
+important to keep code that can still test an older kernel".
+
+Could this case fall back or skip when the larger headroom is rejected?
+Otherwise stable test rings would see a new failure in
+skb_/drv_STAT_RX_DROPPED.
+
+>  	if (pkt_stream_receive_half(test))
+>  		return TEST_FAILURE;
+>  	test->ifobj_rx->validation_func = validate_rx_dropped;
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218081905.831289-1-bjorn%40kernel.org
