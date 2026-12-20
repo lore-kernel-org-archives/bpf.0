@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797764574;
-	b=xxpBdds8S4Fcx20o82kU8lbzvIcnPYMV+VYzutCR6DlN7jrbbdogjQkz8mbLgI8bZ34i
-	 I9hQy2gH11/G/lNwgc6bv9SD+HVIaBDNLH0HoAxxMpzcquK+oO78kprS2s4qtqq57E3yx
-	 4WANzrZDaw6IipD0Mv7C+x/C4VifbLQSegf4uju6lyVKyxoyfImOaEtQ6U9yEO0qdS/hZ
-	 bbwLy7Kv9NNCOezPbo7FAKmO+jtZumm4jxFck3RUDqQjq+bEdmkJhxEo8UY++kM2rRWEX
-	 OGlgd4Ie60QGiHbpWKW/xzuwIxXqH5BUIxyQMYVNk4XyysHIymlrzbjAMWdg851Lfpw==
+	t=1797768419;
+	b=yxoaH/m+ElY2XIrhmDMhusItovYNxAVdKcp6JjUvA2uZ2yc68jM3RUya07HgyI1qAdIL
+	 cYd3wVOSB9GZsfhc+ptvnJzlSdRxaUdZGYdQ/en2ygYVIFugm7z0QzOkrlhVzjSsEfstE
+	 c5BgTX2VnkHBod+Zt4/387gHjudxf7knWHUc8drenFB662Cj+qiaJtZp1zZbfECGKlK0k
+	 oBu0wuNyL94btAi52+ESoRovn2Vcmkzlw2D5j6v2lZt3fThUuIORpV8yGpu62CxJPF91n
+	 WmV7MetsrL/TTgh7Piu9aVZcnDZc6JK0jIYVXj5h1fMbrN+bE1biWJM53xtN1Pxu2pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797764574;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5tzBz55L353hiDR5O48qYU+wpGjRSFYU2hbe8HlK1Lk=;
-	b=gfnLW9INYcBsxHgoNzQlkC+1mgAh2dZgR8Uq7BJx+jZd8sdabpoVU0iFVn9Jm9obxMhU
-	 //cFSEylrZDsc0lhOa9miOvmMFmUO4GjVe30OIm/JZLfOO8aKiV/aiJIU5nYSxTH5csfn
-	 MI9wpXAfbdOKl7GedtfP3tvpXOBnmn3NtsATo46I6TcX+MKNQurO1JqOYBdDnrR/q2wDc
-	 7XsGqmHRwfQS06auVkICZbgwJqc885kjgrjcVihzE6Cd0wAyphwHNI9BVhzZm1eedaoAk
-	 LKXaULFfveKuZBY2MS6AeYcBRNUvIdNmZHR1ZaBiGJfNOqKpkIHzVxr7vVW6jUIpDUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797768419;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fZ5eoAmwfDB+19BbDSDiFlSF/f5hyKFXCTV9XXjoRIo=;
+	b=40O3jhHTQajmFpY2SAO8Rh9pa/cHD8ZrcTXQiG0FzNfZqXtIv/3uXwkWRhZ0YLUpc0RH
+	 x9Exs09d24Iri0YXDc407esth+ONOho0dtmfBHZ48pBRGgFxAxycGM0UUhwhWCeE+y0dr
+	 eAuBRb/7Po5es6jUMxBIeG1k1aMXsrCSupTKlosECqd8YJ8hIXQ6YgSfGYn0gOgGGq99n
+	 MQ5EzNGp5Cw3XBTQkKuQ24Mqagjk9mzg8zGMgiiWPKOhMELckbf3ohX8DGptpeehA6YNW
+	 t0fZUsulNB9laDxmO2c9ceAt2MgOs/77emGql/8ftS+dhJ3XvF4kjPAkPImo8dA9arw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Evm5tGyY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvOJEBfz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0B7606A32F;
-	Sun, 20 Dec 2026 11:02:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426EA606A31A
+	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 12:06:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Evm5tGyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708801F000DC;
-	Sun, 20 Dec 2026 11:02:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvOJEBfz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B80801F000D9;
+	Sun, 20 Dec 2026 12:06:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797764573;
-	bh=5tzBz55L353hiDR5O48qYU+wpGjRSFYU2hbe8HlK1Lk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Evm5tGyY29EUbcTMr3bh7hdi3YV9tD73Xyg01OJrf79rqepP2jdkAzR9a3ZdxGQvq
-	 EfWlRrStlsyyw//lSCI7nsWiofIc7Tgujvzjx8X5rjRTul+eickdvRhmcRQj6xoSH8
-	 TEzCydIwNIyhZO6VtH0YWQvGwoi4qZ5fcyt2ICodawYTeQIKfRXWFhg7pkreO4ksPR
-	 nTIufx4ffUnwKdHwZa0Cej2Jg44bsHK4TsOKxuuoRNmQZWraHcrgmksxvj9kUJ7sza
-	 7FofAbtDfVR0pWAEE1Tqo3FvLPAz3605Qw0VOW/O0cqR6cbU9N6QB4bPpWEE9ZswqJ
-	 B2wkyFBCh5rEg==
-Subject: Re: [PATCH net v9 4/6] igb: fix RTNL assertions when resuming from
- runtime suspend
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
- kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
- joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
- netdev@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Sun, 20 Dec 2026 11:02:52 +0000
-Message-ID: <179776457200.3147.5237483525725191840@kernel.org>
-In-Reply-To: <20261216102346.2580138-5-antonio@mandelbit.com>
-References: <20261216102346.2580138-5-antonio@mandelbit.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797768418;
+	bh=fZ5eoAmwfDB+19BbDSDiFlSF/f5hyKFXCTV9XXjoRIo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bvOJEBfzyc0PWbJ5mm+Hgu6Jof9sKARNhUlZLB/0m/qoSnSW1NhrcVecmqCNKAR7c
+	 DUFf4GXGIiTK1v/CiL/mx9A++XX0l3d6+Y+qq3gaFuT4nM7SZpM3zJK2uNfz/ypIC4
+	 cFRrYODNlWQ9jycllWGxXASWARBWKgmUfpq5l3ZF4EtngS0sQ3+luZXjJBKbI3hLf9
+	 JPQmnRouXlai93yEtpxt7sdraroHzyTpqf6TELPayPIeLcUSmP4heGXxell5UlAq8O
+	 QwT6tgKReBOaaHa8Q+gFooZP+2t4bsK/uiuoXo1G3w6VblN1jWtjj0maw8h2MxPHg2
+	 hQA+PdMnx9NkQ==
+Message-ID: <sashiko-outbox-280330@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2 8/8] net: ethernet: mtk_eth_soc: gate TX on
+ per-MAC DMA ownership
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gleb Pesin" <dormancygrace@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261219-mtk-eth-resource-fixes-v2-8-0723d5df86db@gmail.com>
+References: <20261219-mtk-eth-resource-fixes-v2-0-0723d5df86db@gmail.com>
+ <20261219-mtk-eth-resource-fixes-v2-8-0723d5df86db@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,152 +61,97 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Sun, 20 Dec 2026 12:06:58 +0000
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
-
-Low priority / nit picks for your consideration:
-
-- [Low] In the commit message body of "igb: fix RTNL assertions when
-  resuming from runtime suspend", the patch does not say that it depends…
-- [Low] The new comment above igb_rtnl_resume_task() in
-  drivers/net/ethernet/intel/igb/igb_main.c names the wrong guards.
-
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] net: mtk_eth_soc: unconditional page_lock in mtk_poll_tx()
+  hurts TX NAPI
+- [Medium] net: mtk_eth_soc: mtk_xdp_submit_frame() locks page_lock on
+  fast-fail
 --
 
-igb: fix RTNL assertions when resuming from runtime suspend
+commit c2a30de429e20a0ee217c3316afa954a1a84818f
+Author: Gleb Pesin <dormancygrace@gmail.com>
 
-On runtime resume, which runs without RTNL, __igb_open() no longer sets
-the real queue counts or links queues to NAPIs. A new
-igb_rtnl_resume_task() work item takes RTNL and does that work instead.
-Until the work item runs, igb_xmit_frame() drops packets for stack queues
-the device no longer has, and the RTNL assertion for the RSS key moves
-from igb_write_rss_key() to igb_set_rxfh().
+net: ethernet: mtk_eth_soc: gate TX on per-MAC DMA ownership
 
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+This commit guards TX submission and TX queue wakeups on per-MAC DMA
+ownership by serializing dma_user updates, TX/XDP checks, and
+mtk_poll_tx() queue wakes under eth->page_lock.
 
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index d11bb83ff70ab..7b93c0d53c381 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
+hernet/mediatek/mtk_eth_soc.c
+> index 2dd3a3eb205cb..5c01c8bf796b7 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 
 [ ... ]
 
-> @@ -4169,10 +4172,45 @@ static int igb_sw_init(struct igb_adapter *adapter)
->  	return 0;
+> @@ -2008,14 +2009,15 @@ static int mtk_xdp_submit_frame(struct mtk_eth *e=
+th, struct xdp_frame *xdpf,
+>  	struct mtk_tx_dma *htxd, *txd;
+>  	void *data =3D xdpf->data;
+> =20
+> -	if (unlikely(test_bit(MTK_RESETTING, &eth->state)))
+> -		return -EBUSY;
+> -
+>  	nr_frags =3D unlikely(xdp_frame_has_frags(xdpf)) ? sinfo->nr_frags : 0;
+> -	if (unlikely(atomic_read(&ring->free_count) <=3D 1 + nr_frags))
+> -		return -EBUSY;
+> =20
+>  	spin_lock(&eth->page_lock);
+> +	if (unlikely(!mac->dma_user ||
+> +		     test_bit(MTK_RESETTING, &eth->state) ||
+> +		     atomic_read(&ring->free_count) <=3D 1 + nr_frags)) {
+> +		spin_unlock(&eth->page_lock);
+> +		return -EBUSY;
+> +	}
+> =20
+>  	txd =3D ring->next_free;
+>  	if (txd =3D=3D ring->last_free) {
+
+[Severity: Medium]
+Does moving the MTK_RESETTING and ring->free_count checks inside
+eth->page_lock cause lock contention when XDP drops frames on a full ring?
+
+mtk_poll_rx() -> mtk_xdp_run() calls mtk_xdp_submit_frame() for every
+XDP_TX packet in the NAPI loop without breaking on -EBUSY.  Under TX ring
+saturation, every dropped frame now acquires eth->page_lock just to fail,
+contending with mtk_poll_tx() and sibling MACs in mtk_start_xmit().
+
+Keeping a lockless pre-check on READ_ONCE(mac->dma_user), MTK_RESETTING,
+and ring->free_count before spin_lock(&eth->page_lock), while re-checking
+under the lock, avoids locking on the fast-fail path.
+
+> @@ -2579,9 +2581,11 @@ static int mtk_poll_tx(struct mtk_eth *eth, int bu=
+dget)
+>  			  &dim_sample);
+>  	net_dim(&eth->tx_dim, &dim_sample);
+> =20
+> +	spin_lock(&eth->page_lock);
+>  	if (mtk_queue_stopped(eth) &&
+> -	    (atomic_read(&ring->free_count) > ring->thresh))
+> +	    atomic_read(&ring->free_count) > ring->thresh)
+>  		mtk_wake_queue(eth);
+> +	spin_unlock(&eth->page_lock);
+> =20
+>  	return state.total;
 >  }
->  
-> +static void igb_link_queue_napis(struct igb_adapter *adapter)
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < adapter->num_q_vectors; i++)
-> +		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
-> +}
-> +
-> +/* Some settings need RTNL, which isn't held when resuming from runtime
-> + * suspend: apply them from here instead, if the device is still up. Once
-> + * it's resumed, no resume or suspend can run until pm_runtime_put(). There
-> + * are no q_vectors after a failed resume, or a system suspend or shutdown
-> + * that started after the runtime resume.
-> + */
 
-[Severity: Low]
-Is this comment accurate about what guards the work item?
+[Severity: Medium]
+Can mtk_poll_tx() avoid taking eth->page_lock unconditionally on every TX
+NAPI poll when no queue is stopped?
 
-The usage reference taken by pm_runtime_get_sync() only blocks runtime
-suspend. A system suspend through igb_suspend()->__igb_shutdown() with
-runtime == false can still run, and so can __igb_resume() with
-rpm == false. Both take rtnl_lock(), and that is what keeps them out of
-this work item:
+mtk_napi_tx() calls mtk_poll_tx() on every completion cycle, while
+mtk_start_xmit() holds eth->page_lock across per-packet DMA mapping and
+MMIO submission.  Taking it unconditionally stalls TX completions behind
+producers and bounces the first cacheline of struct mtk_eth on every poll.
 
-__igb_shutdown() {
-	...
-	if (!runtime) {
-		rtnl_lock();
-	...
-}
+Pre-checking whether any active MAC queue is stopped before acquiring
+eth->page_lock (paired with memory barriers on queue stop and wake) would
+keep the steady-state completion path lockless.
 
-The next sentence of the same comment also says a system suspend can
-start after the runtime resume.
-
-The part about "no q_vectors after a failed resume" only holds when
-igb_init_interrupt_scheme() fails. __igb_open() can also fail during
-resume, in igb_setup_all_tx_resources(), igb_setup_all_rx_resources() or
-igb_request_irq() on the MSI or legacy path. Its error labels free the
-IRQs and rings but never call igb_clear_interrupt_scheme():
-
-err_set_queues:
-	igb_free_irq(adapter);
-err_req_irq:
-	igb_release_hw_control(adapter);
-	igb_power_down_link(adapter);
-	igb_free_all_rx_resources(adapter);
-err_setup_rx:
-	igb_free_all_tx_resources(adapter);
-err_setup_tx:
-	igb_reset(adapter);
-
-__igb_resume() doesn't clear them either, so adapter->num_q_vectors
-stays non-zero.
-
-After a failed runtime resume, the num_q_vectors check isn't what
-protects the work item. pm_runtime_get_sync() returns -EINVAL because
-power.runtime_error is set.
-
-A failed system resume doesn't set runtime_error, and the runtime status
-stays RPM_ACTIVE. Suppose a work item queued by an earlier runtime
-resume is still pending at that point. It would see pm_runtime_get_sync()
-return 1, netif_running() true and num_q_vectors != 0. Could it then
-call netif_set_real_num_queues() on a detached device and link the stack
-queues to NAPIs that were never enabled?
-
-Could the comment name RTNL and the return value of
-pm_runtime_get_sync() as the actual guards?
-
-> +static void igb_rtnl_resume_task(struct work_struct *work)
-> +{
-> +	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
-> +						   rtnl_resume_task);
-> +	struct device *dev = &adapter->pdev->dev;
-> +
-> +	rtnl_lock();
-> +	if (pm_runtime_get_sync(dev) >= 0 && netif_running(adapter->netdev) &&
-> +	    adapter->num_q_vectors) {
-
-[Severity: Low]
-This work item takes RTNL and then resumes the device synchronously.
-That is only deadlock-free if the runtime suspend path never waits for
-RTNL. That guarantee comes from the earlier patch "igb: don't wait for
-RTNL when runtime suspending":
-
-__igb_shutdown() {
-	...
-	if (!runtime) {
-		rtnl_lock();
-	} else if (!rtnl_trylock()) {
-		schedule_work(&adapter->rpm_retry_task);
-		return -EBUSY;
-	}
-	...
-}
-
-Without that patch, __igb_shutdown() calls rtnl_lock() unconditionally,
-including on runtime suspend. If a runtime suspend is in RPM_SUSPENDING,
-rpm_resume() here waits uninterruptibly for it to finish. Meanwhile the
-suspend waits for the RTNL this work item holds.
-
-Should the commit message body state the dependency on "igb: don't wait
-for RTNL when runtime suspending" and on "igb: resume the device before
-changing XDP or XSK settings"? The only mention is the "patch 1" remark
-in the notes below the --- line, and those notes are dropped on apply.
-
-The patch has Cc: stable, its Fixes: tags differ from those of the
-prerequisites, and there is no "# depends on" note. The other patches
-in the series that have prerequisites name them in their bodies.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216102346.2580138-1-antonio%40mandelbit.com
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-mtk-eth-re=
+source-fixes-v2-0-0723d5df86db@gmail.com?part=3D8
