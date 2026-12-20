@@ -1,73 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728174;
-	b=VqMYJ+oxbylBkooPErll3g8sE6rxQBKypUHKBKqkmKufK7yPcGG9t6oy7AQ3DYsiTDvp
-	 vF8htM57WDCW+dSB04rLfF9/zpe0JmnRe6+X/0CI3NE840cDODFUTNi6MsNojY//h+FNM
-	 ivLmI//qw3Lj4OtifKGAJ3pDOfUUr8VHH/9VAMlErw81ORvEgt3ZgJ0BUYZkYB9uYOk5Q
-	 H9S/lXzMSJFMYekf7rvfSLkMOu8891ITZ9hhSOzg2tJDTMvi2ldaUET+lBwNy/Hc6Rjs+
-	 YndFR6hPmBzL3S3HMttRFV3slxXiEirhRnkzWtC6tl2YP1QFM8c7MeSsbzc1o3ZtTAg==
+	t=1797728976;
+	b=4wz1VP73pIUhVsB3SbaE1yEt/+OTfrAuy6PBZsa1HCiQIsb6Ee9pq7x7u9VfuPsLGypj
+	 7SzejrhShACDrQg6WSlQCw/zrK2E4EBYX0oB2pTqsqgTQWSTRfOnKHngswBJbJ9Ezl50t
+	 bUIaGNISHe/6rO0yUGksfveyRVzgL09n6LraK7r4VKGdikQLAUs2yWWZi5musBCVps+d2
+	 pJ+3xM92TToxOSFcmdr5+X5fXikr92wd0MpkJLL7eI0Ga8ZYPTYrlovPTFfNyPKz0EvPw
+	 VCHR9PpW+VVl1NaPJZFx41rhIrcoCxH0KSu/aQPcTl8PZSP4WVjOQ4Km8Gbm6249R2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728174;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=jNRU1eslwLFvGdEYKxq9ix58cijvSio593QWaHJNLcE=;
-	b=zwfoA+y+zvc0rk+M8Tk6qo9VHinOeFKgqfE60m1IHKKGqKJgBXTLkQoVmSSgoPCSi3K5
-	 cTpXvDXGiinkkHSBSkCJj572HRor/bNaR6RRJINZTdIVPP88n5KsplhCapmVaGLj/zZUq
-	 o1N2yXdfH5lKL0heo5qHoJ6fW8wRchoVJWWtEkQXCGUjfojDPPLImxbaW1r+SuGAgopV8
-	 cr9M6z+ttIh5JF+c9PNOhlvYzimdmo1qrYgxL4qu9nnyHpii1UQgs5mWU81PM9x5atXz6
-	 WjruIWMekNk+r2NGx568suRmJ1e6RJDD0dV1Yf8AHVfEsqHyaMqE6uwuGGruYmnjrpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728976;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:Message-ID:In-Reply-To:References:To:Cc:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=wD4HKV8Ex9QO9aG3qpTgm9DInygUWR6LuOTUzunE4Eo=;
+	b=SDBeRd/UvoJzoSqHheGggSjo7AxOHhGBIZDAfGt2zOiasbaOwMJxlyTrOgnt0RBJ5ssW
+	 m/A0AUb1v1Zvt/iqug5QgdIIIeEXBfpZsMErPdws2yza7aVdsIsr6DFGFT3Y0l11l1tBk
+	 ktU1/umTiL5H+kqcQEAfd1Yxh7MJKPgKqFlDc0yOCNI7rFD0VviKleJlcB2b5e8e3NfxT
+	 SKoMxuBok3Nws3ZNbhYeZJNPejSgDa1aB9tPkgWWBTl7bZoA4UeRO2vjswafAW1+vwouw
+	 zstzFKfU/4jqLXsFSuap9atQLmPiobdJ68Vnz33sO1P98MDWsA9v8xtjnw/mf27kTkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ijvk1cZ+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaGUJSmr;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41F0606A688;
-	Sun, 20 Dec 2026 00:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359F7606A332
+	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 01:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 359F7606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ijvk1cZ+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B44B1F000DE;
-	Sun, 20 Dec 2026 00:56:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728173;
-	bh=jNRU1eslwLFvGdEYKxq9ix58cijvSio593QWaHJNLcE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ijvk1cZ+4/EIjNRoBB7UohQRaGouTQgJBh4bwsCq0hs4NTPnTcAHl03rNlox9KAqo
-	 7XX+sfy/O21ZRAIxE6U9kubbwJosAgOLUtwNfsizA4pCI+DA3BtsSVDAPNhU5mfSAc
-	 mY+XjW88tKjq25/XgbUfM8MWi5GoU12OHSBxdMFUgumKYnVqv5jbzQhd9Dd2gWHAcK
-	 OP9U75sjoRk6e0RlCQ8RioUkztuhCuQSUywZHY5XDjUNI/01JCkSvr6T+60ZVijf0a
-	 TTOT857fNL9uSyTfGMDzGW4MCswcO6+2TUiV9dvKUIYOIPYw5SBLxLNJXe4woEdNh9
-	 PbiAYYu1imJpA==
-Subject: Re: [PATCH net-next v8 3/3] selftests: net: check TCP IP IDs across
- tunnels after GRO and GSO
-From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
- ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
- herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
- alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
- tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- john.fastabend@gmail.com, sdf@fomichev.me, nhudson@akamai.com,
- mboone@akamai.com, ameryhung@gmail.com, izaiahsun@gmail.com,
- zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
- ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:56:10 +0000
-Message-ID: <179772817057.3147.6948755512723406091@kernel.org>
-In-Reply-To: <20261218102241.3268842-4-julius@bairaktaris.de>
-References: <20261218102241.3268842-4-julius@bairaktaris.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaGUJSmr
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a43c0b706so5172504eec.0
+        for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 17:09:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797728975; x=1798333775; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :references:in-reply-to:message-id:subject:date:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wD4HKV8Ex9QO9aG3qpTgm9DInygUWR6LuOTUzunE4Eo=;
+        b=KaGUJSmrB0XT/nwQ7kjZH7gaD1CArAftqYZlZBEdVDVCL+DWMdixueC43pJSCDumb2
+         l67xZd9bksBcD+CsbRPC4YdkcNJD7sJ869D1I8idZu+XKxnvTvt9X1ZOkakcsJTNG7cm
+         rHF7KEZ0EgqljBFStlIexOxVxcVUt2AZVLGeHlv3AOR+iYu5K5ZEydNtVsxqWlHDtlGv
+         X1NKFN8WTqXyFZJ04HTmfEsOq8v6bCt6ONYlABz9+x1KQZZbijzf6fJHCtPH3iB6Uc8j
+         wtgYu2U+HhK08aeX20/qJ+QsHXWgrgmBwOq0IuoNuw2c05WDg3C2ugbqyHpUOjEyJbyC
+         yUNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797728975; x=1798333775;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :references:in-reply-to:message-id:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wD4HKV8Ex9QO9aG3qpTgm9DInygUWR6LuOTUzunE4Eo=;
+        b=vRal6yN7JyJAYm31mV6E28K7FjPLvGgv/h37ulspzkC3P+P+JSOwNw00He5CsI3B+f
+         fw1KKtSnDU3k/dNE8RHEuqGKsyoJzE9N0CG4gkZuR/rsRBYHpdWkRWFDzU899/cdxmCY
+         VlRMFfnGToBKfRaS9gyDsWJmiIla5to/X1vOvKtUlxRvK1Hs8js0Rz90NUDHXABCcKzK
+         MfR21ORfa6FV1/GFD4WRbSYlMiXJATzejnKCbFZSohnf56auKl3xEG2dIrkQN6Zj/4Oa
+         F6sHFbyWU9IOHhlUaiH2v0TapNXaWKNVGQdh/7tsV7HcT+lZAmm1B74JL1eIcVgBHv6I
+         LIzQ==
+X-Forwarded-Encrypted: i=1; AL+hErHGi4Z/vOsZdGcXrlkdKB+hnKHu3xJKd10IeowktQKYNrZsn8XZ7QTypS4L+4Y+TlJpdnU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCda5+US1giuXnM5QSB89D/5WQllFO+Kf3SOAUgAWzVu5glhdA
+	8SoT0LqLJNfTobs4egH1okInA6iCrsb03PnhPSN/xiO7Juv7CjVU70Dt
+X-Gm-Gg: AZFdTZe2T72JBHD1WrggdGxl9ciPl1fTKnvsnv2zPHZGdNAO2YxkC0FYkTIjPBNgPV0
+	ZDBzd/vqt71hruw59Y0cBeVCZwB9wOFk7hzXkS/ufYRhoT05ee+dL95k+57IEMufeHkA0/iuFMV
+	L9o66QNXU/LN1WRnfiv13AcOGV2DaSYgwcfFK4ieTNUqdpxkqUxYm76z5B6YqFBFQANZGgiktH+
+	yvo/BkYSrGfyoTy66n/8mNJMnggkJXgBRtCOlNnMo1KryxZFLQqrNFgFcbwdErDz2mWHh8ZFLkK
+	1qpP9F/fYW242CcNpgNF2+00iZWMMrrAQPCXAsNufL/YqNB+vyLVkdfGwY5YSaP3A/6wan2s1p4
+	PfutHrcTxxT+FcwoxVbXzcbjkPGfh4RAKq1N1UwV6ETEwtUjkTotMv7ibl3D713yECcbnucC8MX
+	B88/B0kzRGE163W4WzHKtNn6x/r1ACdiSXvAa/w8U3PtyrlQiUZ/2plmn0Fac2ct/T42OrsMefQ
+	gDc17aj4ro+qOJeWIBIytrPDoctJ+CrQMD1BCh8HrSV6FSifjEqPnj1YWazdLYxqYXqRaIEb+7R
+	qn2riIr8dUwgbMKA/Yeso0NxtrLa4MQ01Xi4+WvSf5J+GkGSOeT+6IO68KKSCCpPWTBfgEoruzh
+	oqQz86Dk7gC0=
+X-Received: by 2002:a05:7300:72c3:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38a99c8bdbfmr4306051eec.0.1797728975188;
+        Sat, 19 Dec 2026 17:09:35 -0800 (PST)
+Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm10518046eec.19.2026.12.19.17.09.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 17:09:34 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+Date: Sun, 20 Dec 2026 09:54:36 +0900
+Subject: Re: [PATCH net v3 3/5] ip_tunnel: clear encapsulation metadata on
+ decapsulation
+Message-ID: <179772807673.90178.3343518896594131806@gmail.com>
+In-Reply-To: <179752402947.3147.14305599023090182482@kernel.org>
+References: =?utf-8?q?=3Cb48e3008f9aec8ecd6d645e1bba6ef3c106abb89=2E17972608?=
+ =?utf-8?q?36=2Egit=2Ekyuwoncho18=40gmail=2Ecom=3E?=
+ <179752402947.3147.14305599023090182482@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
+ horms@kernel.org, i.maximets@ovn.org, jbenc@redhat.com, ecree@solarflare.com,
+ ecree.xilinx@gmail.com, jesse@kernel.org, julius@bairaktaris.de,
+ andrew+netdev@lunn.ch, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
+ sdf@fomichev.me, david.lebrun@uclouvain.be, alex.aring@gmail.com,
+ nhudson@akamai.com, mtottenh@akamai.com, aglasgal@akamai.com,
+ m.xhonneux@gmail.com, netdev@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,86 +113,30 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Thu, 17 Dec 2026 16:13:49 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: High]
+> Is the nested IPIP case from the commit message fully closed by this
+> change?
+[...]
+> The xfrm tunnel-mode
+> decap still seems to be left out.
 
-Low priority / nit picks for your consideration:
+Correct. With an IPcomp tunnel-mode state on the receiver, the nested
+IPIP packet goes through xfrm_input() instead of ipip_rcv(), and with
+patches 1-5 applied it still reaches prepare_frag() with the stale
+record. v4 adds a patch that calls skb_clear_encap() in the decaps
+block of xfrm_input(), which covers tunnel, BEET and IP-TFS mode.
 
-- [Low] In tools/testing/selftests/net/tcp_fixedid.sh, capture() waits
-  for the receiver to print "ready" (`slowwait 10 grep -q ready…
+> [Severity: High]
+> This isn't a bug introduced by this patch, but the sink the commit message
+> names is still unhardened at the end of the series.
 
---
+This is left alone on purpose. The same check in ovs_fragment() was
+proposed before, and the reviewers asked for the code that leaves the
+stale record behind to be fixed instead:
+https://lore.kernel.org/netdev/8842a086-aa7f-4d2a-936b-59dc35724d5c@ovn.org/
+A negative-offset check would also miss stale positive offsets. This
+series, together with add700666e13 and 210f0db78707 in net, clears the
+record at every decapsulation path found so far.
 
-selftests: net: check TCP IP IDs across tunnels after GRO and GSO
-
-This adds a selftest that sends TCP segments with fixed or incrementing
-IPv4 IDs from a packet socket. GRO on a veth merges them, and the merged
-packets are forwarded into IPIP, GRE, VXLAN, 6in4 and netdevsim-offloaded
-ESP paths. A packet ring receiver then checks that the IPv4 IDs coming
-out of software segmentation match what the sender wrote, or are unique
-or incrementing as expected for new outer headers.
-
-> diff --git a/tools/testing/selftests/net/tcp_fixedid.sh b/tools/testing/selftests/net/tcp_fixedid.sh
-> new file mode 100755
-> index 0000000000000..efa43c719523a
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/tcp_fixedid.sh
-> @@ -0,0 +1,536 @@
-
-[ ... ]
-
-> +capture() {
-> +	local f="" o=""
-> +
-> +	case "$3" in
-> +	fixed) f=-f ;;
-> +	none) f=-N ;;
-> +	esac
-> +	[ "$4" = fixed ] && o=-F
-> +	[ "$4" = incr ] && o=-O
-> +	: > "$RESULT"
-> +	ip netns exec "$1" "$TX" -R -i "$2" -c "$TOTAL" -w 3000 $f $o \
-> +		> "$RESULT" &
-> +	CAP_PID=$!
-> +	if ! slowwait 10 grep -q ready "$RESULT"; then
-> +		# it must not write "ready" over the message
-> +		kill_process "$CAP_PID"
-> +		echo "not bound within 10 s" > "$RESULT"
-> +	fi
-> +}
-
-[Severity: Low]
-Is the receiver waited for twice when it does not print "ready" in time?
-
-kill_process() in lib.sh already reaps the pid after killing it:
-
-tools/testing/selftests/net/lib.sh:kill_process() {
-	local pid=$1; shift
-
-	# Suppress noise from killing the process.
-	{ kill $pid && wait $pid; } 2>/dev/null
-}
-
-However, every caller of capture() then waits on the same pid
-unconditionally. For example, run_encap() does this:
-
-	wait "$CAP_PID"
-
-run_decap(), run_encap_decap(), run_6in4() and run_esp() use the same
-pattern.
-
-With bash 5.x, a second wait on a pid that has already been reaped prints
-"wait: pid N is not a child of this shell" to stderr and returns 127.
-
-The verdict is still correct, because RESULT holds "not bound within
-10 s" and check() reports "no result from the receiver". The stray bash
-error does show up in the test output, though.
-
-One option is for capture() to clear CAP_PID after kill_process(). The
-callers could then skip the wait when CAP_PID is empty.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218102241.3268842-1-julius%40bairaktaris.de
+pw-bot: cr
