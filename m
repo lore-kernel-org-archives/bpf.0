@@ -1,95 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797768852;
-	b=Hm3aRy3lBNlQVm3JTwUQinoYWmsIHc0N2ffgw//hJSk6JgUE32rf+TkH/58gcJarK7kw
-	 LVBsLKSoHOqAC4U2vEDKQDKKw5vGFQ0acATgV+BXF99FKUu00Eu7wY1GofHUZf+B5yD72
-	 /UkXGW/NTs+WWfxqwCI8iD2WbsR/EeWKvfzqNZAMoCKiElSgBthjTSkP76RSC6R2ZXxRb
-	 xsoys9K2FYHpbn3yc2vMjMc4mATABKxNVDuRIhNPPaBKGOhK95FaAQLdzqbVPDkA+tkXV
-	 VBHE6THeYsjH6+BrJ7aryqrdmxUwSTN7OpdIuRCEWm79RCRmndwSmGV4K7hEah2c26g==
+	t=1797771696;
+	b=L3o1Ou1fK1K3BIBhRelnZ//J/hqud9kdCoZfiwZT9JUYVRGtvbfJERxp8clti9mOh+Ri
+	 +nX/pg/0iJV+8Dk7WxHZKs6eUMTMHF/oGD1h+0dLkvGt5I6C6J4RgcvqvTISlu0yNURjC
+	 P4RAwSqCG7hLOmtYUJMiNZjr91qIv59SZr3LuH3ivpcp5P1RtOBgtYxQHxGah8bY87Mru
+	 B5fJGypMa7TPkWozPGLkNnxHD3f+EmpgHZCG8lgRP83YMPnuQYdyUwLh1O4JMeYbkWcHj
+	 z4DUoPbUYoB37Achm5cpzNdrpGR8ulC/Bw91NxOXa6yQz1H98Uzk5crx4b57ULv+ltw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797768852;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:To:Cc:Message-Id:In-Reply-To:References;
-	bh=J2ABCJAcgHJL4UgeSj9s2Xeuzj8iO1YIgvy+qQdsefg=;
-	b=nLU6wgLj4BTXUS+dHM2PrsAX2IsJrx/sgYjDDJ/NxNs4HHG3H3xbfRSpJLBgzf3wMQht
-	 Xi4AxO0LVTe1VHzgNNft9V6bvUpscxKH6mCTiYQXExowtHhUDJOupauSgBF/t9qFPaOj0
-	 U6UfmtdpCrf0LwaJv+fxvpjpAXlCcISeb8Zr//yBrEvYv6TuyK7i8QJxkWWBVj67kjk0u
-	 7Ii0mzobwVSnlzvmaJpHIlKcCQr/JiqbhqDC/bbcmOVwJs0OYuXphmXNV5VOGFdfgflkx
-	 Zc0fD/NTWRlzV3Qzn1GGUjFXeXezhg8YAOUFUeejWyKkT2UNUAqzxF4jb7SwSizxdrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771696;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=I5ObyFGaVPhz0TcS8FSrpdAnp+5hZ41oVZNGZnlTKAk=;
+	b=UfTdpghVdaIrVNFXzuX5k5sK1DNDI5zsQsOE1g3MItUuO/L4f3dDhpWGmhrAHPzjsMEe
+	 QDZu1QzlcujrciqZkZErz6FST3uFHJyhXKuuxYSms1RdEAv5f3g0chX8pX1X69V9nYlST
+	 x2M8/PVD3yjA/Ck2AcYONzIMzNNjz5aaER9XuvhhDYmN9JM28tlN0T95ehNhBWyrfplnc
+	 JBBFWbmAZFcFgX7Eb8HBsLhKSFBrsdYSWmBUJwGfvgpeKJdAJ2OAYeKNEgDFMC9VPNIVw
+	 TiEAut8UpWLGtw6XvVkMaNM1JgqMOqar5gFvSTOOkrCgoy5O/HnEzX4jk98o/lif4DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7nLCveb;
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640D7606A325
-	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 12:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640D7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=QYNHgJ08;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41725606A334;
+	Sun, 20 Dec 2026 13:01:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41725606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M7nLCveb
-Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2f53ed6114dso12659345ad.1
-        for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 04:14:12 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=QYNHgJ08
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797768852; x=1798373652; darn=vger.kernel.org;
-        h=references:in-reply-to:message-id:cc:to:subject:date:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=J2ABCJAcgHJL4UgeSj9s2Xeuzj8iO1YIgvy+qQdsefg=;
-        b=M7nLCvebbaOTENZZ8qxvQbU78GP0Ht8x1W6D6nSOX9xd40ppek6IrEbHUINqa0d0KL
-         l4Tt0Ey4SwANah19K3t+PtluKtVG+ojgfi8kCECwdTt6nn5wNT8qcXFJ8Iey9O8+2Dep
-         xVt70RsxtBai4Cm13q3U77vN3ib7UbtVWJZMHBqFe+eMwv8e44RCy/SxUe2rCu7FY6ce
-         PX+NNyEvZtOI6tc0aZElfadPZJxXRjo4V0o0f80GEGddCJ+1+y61aQoIedzuLVSlaMV9
-         Why8TCfjHZ+tuA+UZPC6x9lYMs40MkIYSRd83uCLy1qJ0Y7vkZiIZAUiyHXu+416dw/T
-         pH2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797768852; x=1798373652;
-        h=references:in-reply-to:message-id:cc:to:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J2ABCJAcgHJL4UgeSj9s2Xeuzj8iO1YIgvy+qQdsefg=;
-        b=QsHmFSCWufxGpRgPELJXnAD6JTD2sAyKHHXJ4z8Oq/FYvVyFl2LpOxFrI7b2EscZ+N
-         s28seNQZoznSlljlWLUoh0grq3oY+WpZWMAUwD12J6qe+24eMmazAQho/Iz2QT1Zp9kv
-         5YQrUbdoMC6FXXgRphJCHbUbtazHvT5Lnof8r/MIX3XnxlzSgQPYKx5vF/6D12bcJRJ8
-         plN+FNlRPttHcnanC+5FwIzSSYzsWDb1coDsPw/k/IyTaYxLaLTVw1L7s4yFcRmacmB8
-         DWBMo67xjtvkzTxgfnIY/Rzi0JKEmU/51PRpNe/79OHXF1JolptDOIc9bqsiHsm0mMAx
-         jdbQ==
-X-Forwarded-Encrypted: i=1; AL+hErGWUBa92szvcWFEj6wx1Z2gWJ9ng8p9PgD3d+02MdEihzrq+dDVZNAi240OkWmlZu+S7WY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHC7r4BKdGtHHarC7O//zOb5op2gLAAYPSA4wF8kEfMy/jKMyVP
-	aohoFsLsMLeZ2JgNYDwEY7kpEWXaaVm525EuW+LkkDwx0QM5rVidTXil
-X-Gm-Gg: AZFdTZdR5j/h1ZU2B8EyFmLMnp+O6KtsOk8xsu/0xLtaGvyIv7T6kRjvW1RE3FZVkdh
-	YCW3JfagbhL73jOEJ0RH4kUBXjGiDvYjysB7HklEiDh7c7xiAPuUT5madg9PqncxIkb3g1kfgiO
-	pDPiif3CDgQYBmCbOynMEyNbMO9NWXpR5zrp1enEUhRdIUTeAzUBzJqOqxiGJePXZFVMmf001iF
-	MFXYRVQ7w7+T3VU52c/0UVKigTN16ON7Z4bef5Aluh7PYvdyzp46KXMIXNwYrBMQO0k40OpSZP3
-	/kWOVJl1wZA7D6KQ+Ydc3E1kWylesUyGfSJCWxlQs8vCvcM6o+IsvKENOavsCuXzoC4D27GLZGI
-	RsccEtIX08QLOWY/37ZTYVUjGj4j0yHZMWZsOyKFDTyIH16+MoL6I762H+eDLGETnYZ3FT9SBQw
-	ojNjgNTZ8GKyRVr+WDBGAi2+BGXem7sDvIrNn7zM5va5CmGuauoMuOWsjGnvLY5svEm+mt3wOr0
-	PRBqLi1DTV8QiCYs7yk0DzAlNOSdZp3ob3J3fhXKDjdpX9Yj9jx8dzBA+pmtGd92ejJ8//2rhc3
-	J3CuawS2L4JP7DXZDGK2U0YQwHdFmTs6YxDSpaujkJg776JPpxWHyPDSH1z7p+GopR80+bEjZzR
-	/u2SS/VFddTrueenwilaFwYhO3gVzwDb+cCc49HyFodOD7zsfvL7qN7YBmZaBlIw83g+p
-X-Received: by 2002:a17:903:38cc:b0:2e8:c331:fc30 with SMTP id d9443c01a7336-2f58cfe12f0mr29151865ad.69.1797768851761;
-        Sun, 20 Dec 2026 04:14:11 -0800 (PST)
-Received: from [127.0.1.1] (2001-b030-a81d-0a00-0000-0000-0082-0318.hinet-ip6.hinet.net. [2001:b030:a81d:a00::82:318])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7afsm24724275ad.35.2026.12.20.04.14.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:14:11 -0800 (PST)
-From: Zixin Wang <w1355457260@gmail.com>
-Date: Sun, 20 Dec 2026 04:13:26 -0800
-Subject: [RFC PATCH v3 2/2] io_uring/net: allow filtering on BIND address
-To: io-uring@vger.kernel.org
-Cc: Jens Axboe <axboe@kernel.dk>,
-    Pavel Begunkov <asml.silence@gmail.com>,
-    linux-api@vger.kernel.org,
-    Christian Brauner <brauner@kernel.org>,
-    bpf@vger.kernel.org,
-    Shouvik Kar <auxcorelabs@gmail.com>
-Message-Id: <179776880694.62062.3630424857958159179@gmail.com>
-In-Reply-To: <179776880693.62062.447167484027149051@gmail.com>
-References: <179776880693.62062.447167484027149051@gmail.com>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=QYNHgJ08toPBs3lrnbpbAg5xfjsiH7JTj5sm/KinfFcHOPXITufbhVrClTVuaBINPsn/tMt4b9oYU
+	 8xqALAWxbyikiO8n3++shzdFnYnNFQOYxf6161wSdyarfU74VL7BB41zz5tlzbRCjXr6NtKIQgFEg7
+	 td3UqWZYTbbytG1E=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b27d1a4e00-2ebd1;
+	Sun, 20 Dec 2026 21:01:25 +0800 (CST)
+X-RM-TRANSID:2ee56b27d1a4e00-2ebd1
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b27d18ee6d-ce0af;
+	Sun, 20 Dec 2026 21:01:25 +0800 (CST)
+X-RM-TRANSID:2ee46b27d18ee6d-ce0af
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v4 2/3] virtio_net: restore the VLAN filter table on resume
+Date: Sun, 20 Dec 2026 05:01:02 -0800
+Message-ID: <20261220130103.12506-3-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -98,81 +85,88 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-BIND keeps the local sockaddr in req->async_data. Populate the shared
-request-only sockaddr filter context for it.
+Suspend resets the device, emptying its VLAN filter table, and
+virtnet_restore() doesn't re-add the VLAN IDs, so the device drops tagged
+packets once promiscuous mode is off.
 
-The context describes the supplied sockaddr family, ADDR_PRESENT and
-addr_len; port/address are parsed only for AF_INET/AF_INET6 when the
-length covers the layout. BIND has no valid address-less form:
-requests with ADDR_PRESENT clear should be rejected, and AF_UNSPEC
-with ADDR_PRESENT set must still be rejected as an unknown family
-rather than reading zero port/address as a wildcard.
+Track the IDs added through ndo_vlan_rx_add_vid() and re-add them before
+the queues are enabled. The core VLAN list can't be used: it is only
+pushed through 8021q.ko, which a VLAN-filtering bridge doesn't load, and
+it also holds 802.1ad IDs that virtio_net never sees.
 
-Signed-off-by: Zixin Wang <w1355457260@gmail.com>
+Found by code review, reproduced in QEMU: after an s2idle cycle ARP on
+VLAN 100 got no reply; with the fix all are answered.
+
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
+Cc: stable@vger.kernel.org
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Tested-by: Kees Cook <kees@kernel.org>
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
- io_uring/net.c   | 8 ++++++++
- io_uring/net.h   | 6 ++++++
- io_uring/opdef.c | 2 ++
- 3 files changed, 16 insertions(+)
+ drivers/net/virtio_net.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 9eda136b6..0c515c56c 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1855,6 +1855,14 @@ void io_send_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req)
- 				     iomsg->msg.msg_namelen);
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index cb336f9cc5b3..99d74e66d3ee 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -473,6 +473,9 @@ struct virtnet_info {
+ 
+ 	struct virtio_net_rss_config_hdr *rss_hdr;
+ 
++	/* VLAN IDs in the device filter table, added again after a reset */
++	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
++
+ 	/* Must be last as it ends in a flexible-array member. */
+ 	TRAILING_OVERLAP(struct virtio_net_rss_config_trailer, rss_trailer, hash_key_data,
+ 		u8 rss_hash_key_data[NETDEV_RSS_KEY_LEN];
+@@ -3996,6 +3999,7 @@ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
+ 	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
+ 				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
+ 		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
++	set_bit(vid, vi->active_vlans);
+ 	return 0;
  }
  
-+void io_bind_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req)
-+{
-+	struct io_bind *bind = io_kiocb_to_cmd(req, struct io_bind);
-+	struct sockaddr_storage *ss = req->async_data;
+@@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
+ 	__virtio16 *_vid __free(kfree) = NULL;
+ 	struct scatterlist sg;
+ 
++	clear_bit(vid, vi->active_vlans);
 +
-+	io_populate_sockaddr_bpf_ctx(&bctx->bind, ss, bind->addr_len);
+ 	_vid = kzalloc_obj(*_vid);
+ 	if (!_vid)
+ 		return -ENOMEM;
+@@ -5807,6 +5813,15 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+ 
+ static int init_vqs(struct virtnet_info *vi);
+ 
++static void virtnet_restore_vlans(struct virtnet_info *vi)
++{
++	unsigned int vid;
++
++	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID)
++		if (virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid))
++			netdev_warn(vi->dev, "Failed to restore VLAN ID %u\n", vid);
 +}
 +
- int io_socket_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
+ static int virtnet_restore_up(struct virtio_device *vdev)
  {
- 	struct io_socket *sock = io_kiocb_to_cmd(req, struct io_socket);
-diff --git a/io_uring/net.h b/io_uring/net.h
-index 5e9527109..4da751388 100644
---- a/io_uring/net.h
-+++ b/io_uring/net.h
-@@ -48,6 +48,7 @@ int io_socket(struct io_kiocb *req, unsigned int issue_flags);
- void io_socket_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
- void io_connect_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
- void io_send_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
-+void io_bind_bpf_populate(struct io_uring_bpf_ctx *bctx, struct io_kiocb *req);
+ 	struct virtnet_info *vi = vdev->priv;
+@@ -5825,6 +5840,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	rtnl_lock();
  
- int io_connect_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe);
- int io_connect(struct io_kiocb *req, unsigned int issue_flags);
-@@ -82,4 +83,9 @@ static inline void io_send_bpf_populate(struct io_uring_bpf_ctx *bctx,
- {
- }
+ 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
++	virtnet_restore_vlans(vi);
  
-+static inline void io_bind_bpf_populate(struct io_uring_bpf_ctx *bctx,
-+					struct io_kiocb *req)
-+{
-+}
-+
- #endif
-diff --git a/io_uring/opdef.c b/io_uring/opdef.c
-index 0d0bcda56..99650b4d8 100644
---- a/io_uring/opdef.c
-+++ b/io_uring/opdef.c
-@@ -511,9 +511,11 @@ const struct io_issue_def io_issue_defs[] = {
- 	[IORING_OP_BIND] = {
- #if defined(CONFIG_NET)
- 		.needs_file		= 1,
-+		.filter_pdu_size	= sizeof_field(struct io_uring_bpf_ctx, bind),
- 		.prep			= io_bind_prep,
- 		.issue			= io_bind,
- 		.async_size		= sizeof(struct sockaddr_storage),
-+		.filter_populate	= io_bind_bpf_populate,
- #else
- 		.prep			= io_eopnotsupp_prep,
- #endif
+ 	if (netif_running(vi->dev))
+ 		err = virtnet_open(vi->dev);
 -- 
-2.56.1
+2.43.0
+
+
 
