@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728167;
-	b=UJaXojwM3+0Jxm9/VY2BlVsprVWp7opHN8pcQkqW8DYcw4ikYi1p77s6v5hqxPX/wZpG
-	 FiSSZ14H7sp9pDCRKQnJ2uxK36hpjA+kR2QZ2YpYiWYrrRsAHAEZ2H/U2l4ne3ZflmBOj
-	 RS8AjwhopH6z5XDxwdXe8cuWJTjQuB746SNFFBXlXPTKtKAWaMdI2A0DkT8h3J/E1Kl3W
-	 1uALeom+g4Fn85E9K02yEtZGpddyf9dEIqnlhH2/zS2Da8ThpYxdRB0F/T9XR8tuXJuwn
-	 QxF21yWSwu5N66+iWnUuvv0H7EsM2qvkIP1QAWGjvi5OmTfWwDoacPgt5F3CCREwBGw==
+	t=1797728170;
+	b=OVT9/oXcKiSnY/GbSvi7WzyFl1vUL488JgEWFWMX4mFsHFmqWFwn4Ke/ZAl2Zlq6Kynb
+	 oeTyjBbgveRYEJMMs9KFEbtcRsQS7b8frYfJkjb0MwgaoRZwuljwp2nX2QSNqcF3r9SMH
+	 OpCPC599+BDLD7mWIW5MLfwDJpdU049FIqPbSlfjVtBSCsLF+H94MMQr+ek91WdfXMQHA
+	 idt+h3nLvjR2T4rmk6/o73zczJVS2DzUqPOuGMHEZ9cPM2me/F+8cbJu05YlDnbiByci8
+	 D0XPuMhJUJvfZo8Nh6IHyMuRjx+7ukD8BBeHwuY9Vmjeyb2sTMgODGymQZLPWAAHXhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728170;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=AE1QITrjaPw92gwUkTEh8YMm9/nD5C3YCZkOAI+Z56U=;
-	b=5fs2Zuav90YHhg+r2TOPkwVC9/v4WlgB2URH4rSYdESbVPvqixBxybDU92K+FYvZ81Vo
-	 u6Z/ApY7XQrKu7Q9yinxtOrZjkYOmK0PshdSquKz8Pux6QcRCjEXHlAgIrVA9bIIen723
-	 xQuUS4j/BMjx922GURUN2fJKdmBCJAEfNCt5+8qoXmNkBy++qsQXtgxCITh4HA++sLi0m
-	 6w3/L2SbB+h+Hzj7+7ivY//uhHekxrZ4jxc4eFMuJ/ytkateTMMIQS7W8KNVeRB2DYRrM
-	 1aCjad2maWeg9BeEIpVg/NxXJEYgbjLIUqnEUXjX/vuNsZV3qSBK5XZTXijpdyslOSA==
+	bh=lo7ccCdXKr8HZJ+vgdeDDFucJVJtchvjkaMxoRgbat0=;
+	b=dbdbsNSycZA63ilhKrXDCvgjqHnofMG7aW/E2qk0eHqAEaRyw7QyBkwzRYDtQIqpDB11
+	 79kmGslKr2+oXCip4+io+tE7vMakNiZGagrOQ0ymOVys32dlfZa9TlymGWEOrGwvZXGHy
+	 Vx99UHTfJ3+wv26nQ3n7puLpmmE0Oed2E3UKLZN2i4987ERLZDelK/cuokSBgUGY5qqVh
+	 dJ9w2j7KqEtgXaEDU/ofdvXAh8jiIcaAhxJyTYDYye7fJ3y6gUFOED5C7ZxijRwzwHdsA
+	 t20r4R8W1gIPb3z4LJ79B8SW9krEpU4761QAsaWyPeSWlZKEN4Bmbc4txW9DJP5qByA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc673xNn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iQnCUap/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73282606A332;
-	Sun, 20 Dec 2026 00:56:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E84606A336;
+	Sun, 20 Dec 2026 00:56:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc673xNn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53EFC1F000D9;
-	Sun, 20 Dec 2026 00:56:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQnCUap/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACA8A1F000D9;
+	Sun, 20 Dec 2026 00:56:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728167;
-	bh=AE1QITrjaPw92gwUkTEh8YMm9/nD5C3YCZkOAI+Z56U=;
+	s=k20260515; t=1797728170;
+	bh=lo7ccCdXKr8HZJ+vgdeDDFucJVJtchvjkaMxoRgbat0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lc673xNnnXA2s2HCGc4GrE0nPJWAE1ueZrnURYqcCIspwFeewRgrBPhtpVqEwva22
-	 qNrHzZzJi0IMe1V/KTkjzlPZQrSi6UYy4KD9ZYSojjY4ChveiXotETQyOR1qemXbV/
-	 AshKDKXbWJhtKOgrEMFJ/yIFOZACg5wTRH3A3sR9WPM7R2hqQ9qxKMb6IX48juleLb
-	 hhSw6T2K0Y8P9Xzru+HlgWNqY16cS+RgACNr9Ku10mrtx6HXdFd1NeE3yyKza9smSk
-	 e3eiI52CVaYfT9ZvI6HueI/OzawmZ/6Hvwz2688i2QT0RFSJNermhShJuhdM7rNK11
-	 8Tv0Vuphc+ntA==
-Subject: Re: [PATCH net-next v8 1/3] xfrm: make the head private before the
- output path writes to it
+	b=iQnCUap/P6Ybb5GRG2MhKoBB+aNiet5hL7nw3ClC5MJQTBViWkYnHC4JjUe9WqUDz
+	 +pkgmHToiRboKy9TDD3XGC6eCEOyhiJ2KO6Um2Qj+sHllv3jhSQJ+mw/bG34GOWr1g
+	 cs/iJXRrtSpnpN2iFBkRXnXe2RbbxF86L+PoR6ig4P/X16C02pr+MB0sZWUgOtokks
+	 HK5YlZJ3Vs2vSfEmHwVPRs7CJnv1FL8VkF8z78mzMI5mC7pcJ40I0W55wk2FrcAJjP
+	 m7UqRSD307NOVZiyh0qbqGDfLEqzWXIBJpEuZ6VSHT6VqURg0S1Pazz2hRhCLaKzDa
+	 LIPH0rmHRqWyw==
+Subject: Re: [PATCH net-next v8 2/3] net: keep the TCP fixed-ID flags on the
+ header they describe
 From: netdev-bot+sashiko@kernel.org
 To: julius@bairaktaris.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -61,11 +61,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
  ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:56:03 +0000
-Message-ID: <179772816387.3147.8955812501654306965@kernel.org>
-In-Reply-To: <20261218102241.3268842-2-julius@bairaktaris.de>
-References: <20261218102241.3268842-2-julius@bairaktaris.de>
-X-sashiko-severity: Medium
+Date: Sun, 20 Dec 2026 00:56:07 +0000
+Message-ID: <179772816724.3147.15878472216629876565@kernel.org>
+In-Reply-To: <20261218102241.3268842-3-julius@bairaktaris.de>
+References: <20261218102241.3268842-3-julius@bairaktaris.de>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -78,10 +78,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -89,156 +89,120 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new xfrm_skb_check_space() call in xfrm_output() is meant
-  to make room once, so that xfrm_output_one() does not expand the head…
-- [Medium] The subject promises to make the head private before the
-  output path writes to it, and the commit message says…
-- [Low] The patch fixes a long-standing, user-visible bug, but has no
-  Fixes: tag and no Cc: stable.
+- [High] bpf_skb_net_grow() moves the TCP fixed-ID flags onto the wrong
+  header when it encapsulates with BPF_ADJ_ROOM_NET.
+- [Low] The commit message says commit 3271f19bf7b9 ("net: gso: restore
+  ids of outer ip headers correctly", merged for v6.18) caused the…
 
 --
 
-xfrm: make the head private before the output path writes to it
+net: keep the TCP fixed-ID flags on the header they describe
 
-This patch changes xfrm_skb_check_space() so that it also expands the head
-when the skb is header-cloned. Before, it expanded the head only when
-headroom or tailroom was short. It also adds a call to
-xfrm_skb_check_space() on the crypto offload GSO path in xfrm_output()
-before SKB_GSO_ESP is ORed into the shared info. The goal is that a clone
-held by a packet socket on an xfrm interface no longer sees headers
-rewritten under it.
+This commit makes SKB_GSO_TCP_FIXEDID describe the innermost IPv4 header
+again. It replaces SKB_GSO_TCP_FIXEDID_INNER with SKB_GSO_TCP_FIXEDID_OUTER
+for the outermost header, and updates the paths that add or remove headers
+(iptunnel_handle_offloads(), iptunnel_pull_offloads(), BPF LWT,
+bpf_skb_adjust_room(), xfrm_output(), geneve) to keep the flags on the
+header they describe. It also converts mlx5, sfc and tcp6_gro_complete().
 
->     Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> Commit 3271f19bf7b9 ("net: gso: restore ids of outer ip headers
+> correctly") made SKB_GSO_TCP_FIXEDID describe the outermost IPv4 header
+> and added SKB_GSO_TCP_FIXEDID_INNER for the inner header of an
+> encapsulated packet. Every path that adds or removes a header then has to
+> move the flags, and none does.
+
+[ ... ]
+
+> Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 
 [Severity: Low]
-This fixes a user-visible problem that has been around for a while: a
-packet socket clone reads corrupted IPv4/IPv6 headers with a BEET mode SA.
-Should it carry a Fixes: tag, and possibly Cc: stable?
+This isn't a code bug, but the commit message says 3271f19bf7b9 caused the
+behaviour being fixed, and inet_gso_segment() replaces that commit's
+SKB_GSO_TCP_FIXEDID << encap logic. The patch still has no Fixes: tag. The
+v4 changelog says the tag was dropped when the patch moved to net-next.
 
-The v8 changelog says the patch was rebased onto net-next. Would the net
-or ipsec tree be a better target, so that stable kernels pick up the fix?
+Documentation/process/maintainer-netdev.rst says "for fixes the Fixes: tag
+is required, regardless of the tree". Without the tag, stable trees that
+contain 3271f19bf7b9 (v6.18 onwards) will not pick this up automatically.
 
-> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index 60ffe9549c094..fc3825b5500a4 100644
-> --- a/net/xfrm/xfrm_output.c
-> +++ b/net/xfrm/xfrm_output.c
-> @@ -34,12 +34,13 @@ static int xfrm_skb_check_space(struct sk_buff *skb)
->  		- skb_headroom(skb);
->  	int ntail = dst->dev->needed_tailroom - skb_tailroom(skb);
->  
-> -	if (nhead <= 0) {
-> -		if (ntail <= 0)
-> -			return 0;
-> +	if (nhead < 0)
->  		nhead = 0;
-> -	} else if (ntail < 0)
-> +	if (ntail < 0)
->  		ntail = 0;
-> +	/* The mode and type outputs write into the head: make it our own. */
-> +	if (!nhead && !ntail && !skb_header_cloned(skb))
-> +		return 0;
+Could the Fixes: tag be added back?
 
-[Severity: Medium]
-The commit message says xfrm_skb_check_space() runs "before every mode
-output, type output and offload encapsulation, for every mode, family and
-transform of a bundle". Does that hold for IPTFS?
-
-IPTFS does its encapsulation in dst->output: iptfs_output_collect() queues
-the skb, and iptfs_output_queued() later runs from a timer. Both run before
-xfrm_output(), so before any xfrm_skb_check_space() call. Nothing in the
-xfrm_iptfs.c output path unclones the skb before it writes to it.
-
-The head buffer gets written in iptfs_output_prepare_skb():
-
-net/xfrm/xfrm_iptfs.c:iptfs_output_prepare_skb() {
-    ...
-	h = skb_push(skb, hsz);
-	memset(h, 0, hsz);
-    ...
-}
-
-The shared info gets written in iptfs_output_queued(). There a cloned skb
-only disables frag sharing, and skb2 is then linked into the frag_list of
-the skb_shared_info that the clone also uses:
-
-net/xfrm/xfrm_iptfs.c:iptfs_output_queued() {
-    ...
-		if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
-			share_ok = false;
-    ...
-				/* Append to the frag_list */
-				*nextp = skb2;
-				nextp = &skb2->next;
-    ...
-		xfrm_output(NULL, skb);
-}
-
-With an IPTFS SA behind an xfrm interface, the skb can be cloned by
-dev_queue_xmit_nit() for a packet socket. Wouldn't the clone then end up
-with a frag_list that its own len and data_len do not account for?
-
-The IPTFS header lands in the clone's headroom, and the appended frag_list
-lies beyond the clone's len. So it is not clear the packet socket reads
-corrupted data. Still, this is the same kind of shared-info write the patch
-closes for the SKB_GSO_ESP gso_type update. Should IPTFS also make the skb
-private before iptfs_output_queued() modifies it?
-
->  
->  	return pskb_expand_head(skb, nhead, ntail, GFP_ATOMIC);
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 0b53d44f6f26d..fed64b92c2a0e 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -3793,7 +3793,7 @@ static void bpf_skb_clear_encap(struct sk_buff *skb, u32 off)
 >  }
-> @@ -814,6 +815,14 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->  			if (skb->inner_protocol && x->props.mode == XFRM_MODE_TUNNEL)
->  				return xfrm_output_gso(net, sk, skb);
 >  
-> +			/*
-> +			 * The GSO type is in the shared info. Make the room
-> +			 * of the first transform as well, so that
-> +			 * xfrm_output_one() need not expand the head again.
-> +			 */
-> +			err = xfrm_skb_check_space(skb);
-> +			if (err)
-> +				goto error;
+>  static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
+> -			      u64 flags)
+> +			      u32 mode, u64 flags)
+>  {
 
-[Severity: Medium]
-Can xfrm_output_one() still expand the head a second time here when the
-output device has needed_tailroom > 0?
+[ ... ]
 
-In xfrm_skb_check_space(), ntail is computed from skb_tailroom(), which
-always returns 0 for a nonlinear skb:
+> @@ -4024,7 +4045,7 @@ BPF_CALL_4(bpf_skb_adjust_room, struct sk_buff *, skb, s32, len_diff,
+>  			 !skb_is_gso(skb))))
+>  		return -ENOTSUPP;
+>  
+> -	ret = shrink ? bpf_skb_net_shrink(skb, off, len_diff_abs, flags) :
+> +	ret = shrink ? bpf_skb_net_shrink(skb, off, len_diff_abs, mode, flags) :
+>  		       bpf_skb_net_grow(skb, off, len_diff_abs, flags);
 
-include/linux/skbuff.h:skb_tailroom() {
-	return skb_is_nonlinear(skb) ? 0 : skb->end - skb->tail;
+[Severity: High]
+bpf_skb_net_shrink() now receives mode so that it can handle
+BPF_ADJ_ROOM_NET, but bpf_skb_net_grow() does not. With BPF_ADJ_ROOM_NET
+encapsulation, can the fixed-ID flags end up on the wrong header?
+
+bpf_skb_adjust_room() accepts BPF_F_ADJ_ROOM_ENCAP_L3_* (with or without
+L4_GRE or L4_UDP) together with BPF_ADJ_ROOM_NET when it grows the packet.
+In that mode off is mac_len + bpf_skb_net_base_len(). bpf_skb_net_hdr_push()
+moves the MAC header and the original IPv4 header forward, and the new
+header goes into the gap behind them:
+
+net/core/filter.c:bpf_skb_net_grow() {
+    ...
+	skb->inner_network_header = inner_net;
+    ...
+	skb->encapsulation = 1;
+	skb_set_network_header(skb, mac_len);
+    ...
+	shinfo->gso_type |= gso_type;
+    ...
 }
 
-GSO skbs are normally nonlinear. This new call does pskb_expand_head(skb,
-nhead, ntail, GFP_ATOMIC), and the skb is still nonlinear afterwards, so
-its tailroom still reads 0. The path then continues:
+The original header is now the outer one, and the header the program writes
+is the inner one. skb->encapsulation had to be 0 on entry, or the call
+returns -EALREADY, so SKB_GSO_TCP_FIXEDID_OUTER is clear. The
+SKB_GSO_TCP_FIXEDID that GRO set for the original header is still set.
 
-xfrm_output()
-  xfrm_output2()
-    xfrm_output_resume(sk, skb, 1)
-      xfrm_output_one()
-        xfrm_skb_check_space()
-          pskb_expand_head(skb, 0, ntail, GFP_ATOMIC)
+inet_gso_segment() then does this:
 
-Here ntail is positive again, so the head is reallocated and copied a
-second time. Truesize also grows twice for skbs without a socket.
+	if (!skb->encapsulation || encap) {
+		udpfrag = !!(skb_shinfo(skb)->gso_type & SKB_GSO_UDP);
+		fixedid = !!(skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID);
+	} else {
+		fixedid = !!(skb_shinfo(skb)->gso_type &
+			     SKB_GSO_TCP_FIXEDID_OUTER);
+	}
 
-Before this patch, each such GSO packet was expanded once. This seems to
-contradict the comment above and the commit message, which says
-"xfrm_output_one() then finds the room made and does not expand the head
-a second time".
+As a result, the kept original header gets incrementing IDs. The inner
+header added by BPF gets the same ID in every segment, even if the program
+wrote it with DF clear.
 
-xfrm_dev_offload_ok() returns true for an ESP state with type_offload even
-when x->xso.dev is NULL. So this looks like the normal software ESP GSO
-path, not only real hardware offload. The double expansion happens in
-transport or BEET mode, or tunnel mode without inner_protocol, when the
-output device has needed_tailroom set, such as DSA user ports with tail
-tags or VLANs on top of them.
+Before this patch, SKB_GSO_TCP_FIXEDID described the outermost header. The
+kept header kept its fixed IDs and the new header incremented. That is also
+what the updated segmentation-offloads.rst text implies for a newly added
+header.
 
->  			skb_shinfo(skb)->gso_type |= SKB_GSO_ESP;
->  			goto out;
->  		}
+The selftest patch later in the series doesn't touch net/, so this still
+seems to apply at the end of the series.
+
+Could mode be passed to bpf_skb_net_grow() as well? For BPF_ADJ_ROOM_NET
+with an encap flag, it could then move SKB_GSO_TCP_FIXEDID to
+SKB_GSO_TCP_FIXEDID_OUTER and clear SKB_GSO_TCP_FIXEDID for the new inner
+header.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218102241.3268842-1-julius%40bairaktaris.de
