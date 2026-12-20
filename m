@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727642;
-	b=hf2oAqpDC6wPKXc/r2w7plOvRchtSaXGhrV3CTSAq8I9OToZ96AtwX/MBfoxvKNpRFtF
-	 obi0Do0vKmjgDN7esREfHUFjV5+OBxY5uYo4m1W7F4Ybi+4XEsHfxETyn0EJPMIFpb18V
-	 TBdZFsdobvpkjouXV9EiirwCqXER5XUX9oMJIuzRjg0uHRV86g2J/oh5DoZxusygLzf3L
-	 QoI9kTtTyZYD1F2ytCXsqP+d72u1kIA5tLd1Mr+6gAzLcJGKabEevFiqaVVGynZTbONk3
-	 FdrYjP3lxQnlL/tWwWmXGxwhB3h9VSX3/sUq6WydHw/pOq3XXE/VVPIMDovKsbMeLsA==
+	t=1797727755;
+	b=1cg2/pnaM+ZyGgjHisC5sGvePr8ee8CNpWoMNeLL+tRLfPb4R+fASt00O/J3c2ivnakI
+	 qooAPsFWxqRGIF0l+Ic4azhJxe5eQh1r3t02Q92axyq1lgaF1xCOjV5OhJO6Pk7YZNpgn
+	 crJTAzbKqlE9vCskMc1t+hSjnD8l4kcCLiJL6ZwfNHqO0MTXHgDG/7LA+mf1XD+j4PCPz
+	 FoF6rcwIAFWxkKhLBLjs6WPXvib4zp4qU2BS2ImLgBV6Ku/jaDrNlMxYqtzZhyinpcG/S
+	 PAk6m/lCcRHf56m/P7s4W3cIZa/EPLaURZRGk78hO/MPvdpTesxz7nr9AwAOj66QHYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797727755;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=pv1jigi4ENcZ5qGu9konGdFk63/Wyy7yKINqjXsV5do=;
-	b=2pABiXSvwxjtgRj5AhHa/8mv4fNMK5f/ukNeg7w51NhlBEZvp4qtPT9Y4Y9h0TguBAvh
-	 awa5CYRVBGc5H3itygYVXK7WUn6M4V5lpWCGNfa9eQDNRFyEGFCJN1NUpRc63u3Qt3lVu
-	 U4gi1nXd3EBolT/sL3s3Bcr6T4YX0OjTzrAl7usIz8v8mRkT0BvjmUwjWmzanyhNTKk+0
-	 dxs3tzhxCcvOeCt82gzmj6YJR44+P37T7sPa7P60bEF3vZ92uniJ+1ILm2ZiqZltipEWB
-	 RCz1CCGHWcQNdnFX7ALa/O5OjkZwsv/ShSMB741fnY05Kt5F38mo05AOhqJ7Uroestg==
+	bh=j0MjiVmjB6s8nK+/tRv2voeIFBEQedQ7F4TrCr7WL7g=;
+	b=crHPD/q+ETKR8AW7jwvd5w6ra1WQdj9FX/e73QJyTSrjMQN8beMrGWY4MD+24fwbMVAU
+	 eOFEecV2C9fEnLnLXeCXF4QokykO+VVVqbmcvu4BwfTYMX42fGQ8v3WsoovseaDVxOcln
+	 dGd2kGuu7T2BVM8Smtsz3yJEIPYrKRexEGyDktC14shdlfa4miL1nsgEq1efptQFauEy5
+	 O/pYXC/aZ68jt7K3Dl+n5TUuDt6GMWkhZ3EVQV36m7BGNfKWkzlPzySsWqXWZQCiT+gcU
+	 a9oA5UhxXyIYeiKWAIZQHfny8i35KynQHknInug9/aBra70F34f90GZCG8oKpV9UL5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ehw15JmD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuL0zdQU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA49606A33C;
-	Sun, 20 Dec 2026 00:47:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A50C606A32F;
+	Sun, 20 Dec 2026 00:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ehw15JmD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D81E1F000DD;
-	Sun, 20 Dec 2026 00:47:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuL0zdQU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69B1C1F000D9;
+	Sun, 20 Dec 2026 00:49:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727642;
-	bh=pv1jigi4ENcZ5qGu9konGdFk63/Wyy7yKINqjXsV5do=;
+	s=k20260515; t=1797727754;
+	bh=j0MjiVmjB6s8nK+/tRv2voeIFBEQedQ7F4TrCr7WL7g=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ehw15JmD8t5flFLWj+iRgROYSjuyYE6a6GlGpEUuJlH0yKEzSwLFmaIDNRJDmF0oa
-	 dMF6J3GhwJZyMUKlmuCsQiZQGnaMj125nn8J0H2mdMKfxQenvZMB1VfnzD9epbco2l
-	 8g0DYXmpJMH9m1Gpgq70x0KQjm/3rM3f6HK1DTPP/Ql94wmYpZ0IifT5aOLvcTPHz9
-	 ZAvj43OvUufA+BSGpG6btHL+JAuoFv0fBtRCcVqGRodvU0G2aMEy53ftyH8JvyQRUW
-	 vVlERkhnx/TgImwye3XSiGcY+5rJw7/SA3I8nkmcuSyk62WsgZOTuRMectyiyJ2j5T
-	 DebsCiqO1sDNA==
-Subject: Re: [PATCH net-next 1/2] veth: use the peer's NAPI for every skb
+	b=OuL0zdQUbAqueZaKXMnkSP9vObCYyMXkTwLnd2ToVGzAhKAs8SxH25T2NoKXSGagy
+	 sSH3wnyD+SZqp3XtPfc9SZWN0XkepmE9Drhu5e/jBo0taQvpGsendKX60wuP9OpJE9
+	 OYSAkUWqE7TSkO02w8JFGRhxI+O5WDx9HvcIIr4OLteBZppnqJCtBv6QfxuYnrcEsF
+	 U48zZb8Z1o7sp71nWK8+GX79RcbxHIxS2cjD7Y+JKG/QINGwVALaZHxPyph/V4GDow
+	 Z3B5YDRXaPhh27utOU+TnjBX8wCoOephFLCyB06gwUBdvmxjQ2QksLIO8Pw7KiOLhB
+	 dPIclXJYGDtWQ==
+Subject: Re: [PATCH net-next v10 1/4] net: stmmac: Add DW25GMAC support in
+ stmmac core driver
 From: netdev-bot+sashiko@kernel.org
-To: tianyi@cloudflare.com
-Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, willemb@google.com, davem@davemloft.net,
- andrew+netdev@lunn.ch, horms@kernel.org, shuah@kernel.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, bryon@fryer.io, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, kernel-team@cloudflare.com, tianyi.gao@linux.dev
-Date: Sun, 20 Dec 2026 00:47:20 +0000
-Message-ID: <179772764062.3147.6839337922691821894@kernel.org>
-In-Reply-To: <20261217224415.51884-2-tianyi@cloudflare.com>
-References: <20261217224415.51884-2-tianyi@cloudflare.com>
-X-sashiko-severity: Medium
+To: jitendra.vegiraju@broadcom.com
+Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, richardcochran@gmail.com, linux@armlinux.org.uk,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, linux-kernel@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, bcm-kernel-feedback-list@broadcom.com,
+ bpf@vger.kernel.org, horms@kernel.org, florian.fainelli@broadcom.com,
+ quic_abchauha@quicinc.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com
+Date: Sun, 20 Dec 2026 00:49:13 +0000
+Message-ID: <179772775300.3147.15082370627754558042@kernel.org>
+In-Reply-To: <20261218015600.162555-2-jitendra.vegiraju@broadcom.com>
+References: <20261218015600.162555-2-jitendra.vegiraju@broadcom.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -66,10 +72,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 5 · Low: 1
+Critical: 0 · High: 2 · Medium: 6 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,311 +83,407 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch undoes the optimization from commit 47e550e0105b
-  ("veth: refine napi usage") without saying what it costs or giving any…
-- [Medium] The commit message presents the ptr_ring "qdisc backpressure"
-  only as a benefit.
-- [Medium] veth's rtnl_link_stats64 byte counters come from two places
-  that differ by ETH_HLEN per packet.
-- [Medium] veth: GSO skbs reach non-frags XDP programs during
-  veth_xdp_set()
-- [Medium] veth: peer NAPI path orphans TCP skbs via
-  skb_prepare_for_gro()
-- [Low] The commit message says "A flow can move between the two paths
-  and be reordered", which is a correctness bug, but it gives no trigger…
+- [High] The TX channel init callback can sleep in hard-IRQ context.
+- [High] A 25G link on DW25GMAC programs the MAC speed-select field for
+  10G.
+- [Medium] The descriptor ring base is skipped when an indirect access
+  times out, but the channel is still started.
+- [Medium] rd_dma_ch_ind() and wr_dma_ch_ind() (dw25gmac.c:24-58) run a
+  multi-step sequence on one global register pair,…
+- [Medium] This patch changes stmmac_phylink_setup()
+  (stmmac_main.c:1499-1508) for every stmmac device.
+- [Medium] dw25gmac_setup() (dwxgmac2_core.c:1579-1597) does not set
+  mac->num_vlan, and the new dwxgmac2_common_setup() helper does not…
+- [Medium] dw25gmac_dma_init() (dw25gmac.c:60-104) replaces
+  dwxgmac2_dma_init() for DW25GMAC but ignores dma_cfg->multi_msi_en.
+- [Medium] dw25gmac_dma_init() (dw25gmac.c:83-103) programs every PDMA's
+  TXPBL and RXPBL from dma_cfg->pbl only (lines 90 and 101:…
+- [Low] dw25gmac_get_hw_feature() calls dwxgmac2_get_hw_feature(), which
+  sets dma_cap->mbps_10_100 = 1 whenever GMIISEL is set and…
+- [Low] net: stmmac: int* mismatch in rd_dma_ch_ind() and pr_err() format
+  bugs
 
 --
 
-veth: use the peer's NAPI for every skb
+net: stmmac: Add DW25GMAC support in stmmac core driver
 
-This commit removes veth_skb_is_eligible_for_gro(). veth_xmit() now sends
-every skb through the peer's NAPI whenever the peer RX queue has one.
-Before this change, with TSO on the sender, TCP and forwarded skbs went to
-the per-CPU backlog through __netif_rx().
+This commit adds DW25GMAC (device id 0x55) support to the stmmac core.
+It adds dw25gmac400_dma_ops, which programs the Hyper-DMA PDMAs through
+an indirect register window and maps each VDMA to one TC and one PDMA.
+It also adds dw25gmac_setup(), and it changes stmmac_phylink_setup() to
+use a secondary software node fwnode on ACPI platforms.
 
-> A flow can move between the two paths and be reordered.
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
+> new file mode 100644
+> index 0000000000000..e5485aec84486
+> --- /dev/null
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
+
+[ ... ]
+
+> +static int rd_dma_ch_ind(void __iomem *ioaddr, u8 mode, u32 channel, int *value)
+> +{
+> +	u32 reg_val = 0;
+> +	int ret;
+> +
+> +	reg_val |= FIELD_PREP(XXVGMAC_MODE_SELECT, mode);
+> +	reg_val |= FIELD_PREP(XXVGMAC_ADDR_OFFSET, channel);
+> +	reg_val |= XXVGMAC_CMD_TYPE | XXVGMAC_OB;
+> +	writel(reg_val, ioaddr + XXVGMAC_DMA_CH_IND_CONTROL);
+> +	ret = readl_poll_timeout(ioaddr + XXVGMAC_DMA_CH_IND_CONTROL, reg_val,
+> +				 !(reg_val & XXVGMAC_OB), 100, 10000);
 
 [Severity: Low]
-Could the commit message say when this happens? With a fixed
-configuration, the removed veth_skb_is_eligible_for_gro() chooses the same
-path for most flows:
+rd_dma_ch_ind() takes int *value, but all six callers in this file
+pass &value where value is a u32. The data stored through the pointer
+is also a u32 from readl(ioaddr + XXVGMAC_DMA_CH_IND_DATA). The default
+build hides the mismatch because of -Wno-pointer-sign, but stricter
+warning settings and static analyzers will flag it.
 
-  TCP data (tcp_wfree) and pure ACKs (__sock_wfree): backlog
-  forwarded skbs (NULL destructor): backlog
-  local UDP (sock_wfree): NAPI
+Could the parameter be u32 *value instead?
 
-A flow seems to switch paths only in narrower cases:
+The pr_err() calls in rd_dma_ch_ind() and wr_dma_ch_ind() have two
+smaller problems:
 
-  - TSO toggled on the sender
-  - GRO_FRAGLIST/GRO_UDP_FWD toggled on the receiver
-  - an XDP attach that changes the peer's TSO
-  - one flow with mixed destructors, for example a TCP Fast Open SYN-ACK
-    owned via skb_set_owner_w()/sock_wfree, followed by data owned by
-    tcp_wfree
+- Neither message ends with a newline, so a timeout message can be
+  joined to whatever the kernel prints next.
+- Both print the u32 channel with %d rather than %u.
 
-If the reordering is a real bug, should this carry a Fixes: tag for
-47e550e0105b ("veth: refine napi usage") and target net? If not, could the
-claim be qualified so it's clear whether this is a fix or a net-next
-behaviour change?
+While touching these, "timedout" would read better as "timed out".
 
-Paths can still switch after this patch when rq->napi itself changes (GRO
-on/off, XDP attach/detach).
+[Severity: High]
+Can this sleep in hard-IRQ context? With a sleep_us of 100,
+readl_poll_timeout() calls might_sleep_if() and usleep_range() between
+polls.
 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> index 601019ea1e824..549047275e161 100644
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-> @@ -345,25 +345,6 @@ static int veth_forward_skb(struct net_device *dev, struct sk_buff *skb,
->  		__netif_rx(skb);
+dw25gmac_dma_init_tx_chan() calls rd_dma_ch_ind() or wr_dma_ch_ind() up
+to four times. It is reached from the TX error path in interrupt
+context:
+
+stmmac_msi_intr_tx() / stmmac_dma_interrupt()
+  stmmac_tx_err()
+    stmmac_init_tx_chan()
+      dw25gmac_dma_init_tx_chan()
+        rd_dma_ch_ind()
+          readl_poll_timeout(..., 100, 10000)
+
+dwxgmac2_dma_interrupt() returns tx_hard_error on XGMAC_FBE or
+XGMAC_TPS. A TX fatal bus error on this core would therefore trigger
+"BUG: sleeping function called from invalid context". If OB is not
+clear on the first read, it would also trigger "scheduling while
+atomic".
+
+The BCM8958x glue later in the series sets STMMAC_FLAG_MULTI_MSI_EN, so
+stmmac_msi_intr_tx() is the path used there. dwxgmac2_dma_init_tx_chan()
+only uses plain readl() and writel().
+
+Would readl_poll_timeout_atomic() be more appropriate here?
+
+> +	if (ret) {
+> +		pr_err("dw25gmac indirect read timedout on channel %d", channel);
+> +		return ret;
+> +	}
+> +	*value = readl(ioaddr + XXVGMAC_DMA_CH_IND_DATA);
+> +	return ret;
+> +}
+> +
+> +static int wr_dma_ch_ind(void __iomem *ioaddr, u8 mode, u32 channel, u32 val)
+> +{
+> +	u32 reg_val = 0;
+> +	int ret;
+> +
+> +	writel(val, ioaddr + XXVGMAC_DMA_CH_IND_DATA);
+> +	reg_val |= FIELD_PREP(XXVGMAC_MODE_SELECT, mode);
+> +	reg_val |= FIELD_PREP(XXVGMAC_ADDR_OFFSET, channel);
+> +	reg_val |= XXVGMAC_OB;
+> +	writel(reg_val, ioaddr + XXVGMAC_DMA_CH_IND_CONTROL);
+
+[Severity: Medium]
+Does anything serialize access to XXVGMAC_DMA_CH_IND_CONTROL and
+XXVGMAC_DMA_CH_IND_DATA? They form one global register pair, and the
+sequence here is to write DATA, then write CONTROL, then poll.
+
+The per-channel callers can run at the same time. One case is
+stmmac_msi_intr_tx() for two channels on different CPUs, both calling
+stmmac_tx_err(). Another is stmmac_enable_tx_queue() during XSK pool
+setup racing a TX error IRQ on another channel:
+
+CPU0 (chan A)                      CPU1 (chan B)
+writel(valA, ..._IND_DATA)
+                                   writel(valB, ..._IND_DATA)
+writel(ctrl A, ..._IND_CONTROL)
+
+Wouldn't valB then be committed into channel A's TXEXTCFG or
+TXDESCCTRL?
+
+rd_dma_ch_ind() has the same window between the CONTROL write and the
+DATA read. A spinlock here would also need the non-sleeping poll
+mentioned above.
+
+[ ... ]
+
+> +void dw25gmac_dma_init(void __iomem *ioaddr,
+> +		       struct stmmac_dma_cfg *dma_cfg)
+> +{
+
+[ ... ]
+
+> +	value = readl(ioaddr + XGMAC_DMA_SYSBUS_MODE);
+> +	value &= ~(XGMAC_AAL | XGMAC_EAME);
+> +	if (dma_cfg->aal)
+> +		value |= XGMAC_AAL;
+> +	if (dma_cfg->eame)
+> +		value |= XGMAC_EAME;
+> +	writel(value, ioaddr + XGMAC_DMA_SYSBUS_MODE);
+
+[Severity: Medium]
+dw25gmac_dma_init() replaces dwxgmac2_dma_init() but never checks
+dma_cfg->multi_msi_en. The XGMAC version does:
+
+dwxgmac2_dma_init() {
+	if (dma_cfg->multi_msi_en) {
+		value = readl(ioaddr + XGMAC_DMA_MODE);
+		value = u32_replace_bits(value, XGMAC_INTM_MODE1,
+					 XGMAC_INTM_MASK);
+	...
+}
+
+The BCM8958x glue later in the series sets STMMAC_FLAG_MULTI_MSI_EN.
+Won't XGMAC_DMA_MODE.INTM then stay at its reset value? The reused
+dwxgmac2 interrupt code and the per-channel MSI handlers expect INTM
+mode 1.
+
+> +
+> +	/* Get PDMA counts from HW */
+
+[ ... ]
+
+> +	for (i = 0; i < tx_pdmas; i++) {
+> +		ret = rd_dma_ch_ind(ioaddr, MODE_TXEXTCFG, i, &value);
+> +		if (ret)
+> +			continue;
+> +		value &= ~(XXVGMAC_TXPBL | XXVGMAC_TPBLX8_MODE);
+> +		if (dma_cfg->pblx8)
+> +			value |= XXVGMAC_TPBLX8_MODE;
+> +		value |= FIELD_PREP(XXVGMAC_TXPBL, dma_cfg->pbl);
+
+[Severity: Medium]
+Should this use dma_cfg->txpbl, and dma_cfg->rxpbl in the RX loop
+below? struct stmmac_dma_cfg says a non-zero txpbl or rxpbl overrides
+pbl, and the XGMAC peers do:
+
+	u32 txpbl = dma_cfg->txpbl ?: dma_cfg->pbl;
+
+As written, a platform that sets snps,txpbl or snps,rxpbl gets a
+different burst size on DW25GMAC than it asked for.
+
+dw25gmac400_dma_ops also keeps .init_chan = dwxgmac2_dma_init_chan. That
+function still ORs XGMAC_PBLx8 (bit 16) into the per-VDMA
+XGMAC_DMA_CH_CONTROL register. On this core PBLx8 has moved to
+XXVGMAC_TPBLX8_MODE and XXVGMAC_RPBLX8_MODE.
+
+Is setting bit 16 of DMA_CH_CONTROL still valid on this core?
+
+> +		wr_dma_ch_ind(ioaddr, MODE_TXEXTCFG, i, value);
+> +	}
+
+[ ... ]
+
+> +void dw25gmac_dma_init_tx_chan(struct stmmac_priv *priv,
+> +			       void __iomem *ioaddr,
+> +			       struct stmmac_dma_cfg *dma_cfg,
+> +			       dma_addr_t dma_addr, u32 chan)
+> +{
+
+[ ... ]
+
+> +	/* Descriptor cache size and prefetch threshold size */
+> +	ret = rd_dma_ch_ind(ioaddr, MODE_TXDESCCTRL, chan, &value);
+> +	if (ret)
+> +		return;
+
+[ ... ]
+
+> +	writel(upper_32_bits(dma_addr),
+> +	       ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(chan));
+> +	writel(lower_32_bits(dma_addr),
+> +	       ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(chan));
+> +}
+
+[Severity: Medium]
+If any of the indirect accesses time out, this function returns before
+it writes XGMAC_DMA_CH_TxDESC_HADDR/LADDR. The callback returns void, so
+callers such as stmmac_tx_err() and stmmac_enable_tx_queue() still call
+stmmac_start_tx_dma().
+
+Consider a ring that was reallocated by an XSK pool swap, or reset after
+a TX error. Wouldn't the VDMA then fetch descriptors from the previous
+ring's bus address, which may already be freed or unmapped?
+
+dw25gmac_dma_init_rx_chan() has the same pattern for
+RxDESC_HADDR/LADDR. dw25gmac_dma_init() also ignores wr_dma_ch_ind()
+failures, which can leave a PDMA at its reset PBL.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index d458bb177bba5..5774b7064b641 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+
+[ ... ]
+
+> @@ -1557,30 +1571,37 @@ int dwxgmac2_setup(struct stmmac_priv *priv)
+>  	mac->link.xgmii.speed10000 = XGMAC_CONFIG_SS_10000;
+>  	mac->link.speed_mask = XGMAC_CONFIG_SS_MASK;
+>  
+> -	mac->mii.addr = XGMAC_MDIO_ADDR;
+> -	mac->mii.data = XGMAC_MDIO_DATA;
+> -	mac->mii.addr_mask = GENMASK_U32(20, 16);
+> -	mac->mii.reg_mask = GENMASK_U32(15, 0);
+> -	mac->mii.clk_csr_mask = GENMASK_U32(21, 19);
+>  	mac->num_vlan = stmmac_get_num_vlan(priv->ioaddr);
+>  
+>  	return 0;
 >  }
 >  
-> -/* return true if the specified skb has chances of GRO aggregation
-> - * Don't strive for accuracy, but try to avoid GRO overhead in the most
-> - * common scenarios.
-> - * When XDP is enabled, all traffic is considered eligible, as the xmit
-> - * device has TSO off.
-> - * When TSO is enabled on the xmit device, we are likely interested only
-> - * in UDP aggregation, explicitly check for that if the skb is suspected
-> - * - the sock_wfree destructor is used by UDP, ICMP and XDP sockets -
-> - * to belong to locally generated UDP traffic.
-> - */
-> -static bool veth_skb_is_eligible_for_gro(const struct net_device *dev,
-> -					 const struct net_device *rcv,
-> -					 const struct sk_buff *skb)
-> -{
-> -	return !(dev->features & NETIF_F_ALL_TSO) ||
-> -		(skb->destructor == sock_wfree &&
-> -		 rcv->features & (NETIF_F_GRO_FRAGLIST | NETIF_F_GRO_UDP_FWD));
-> -}
-> -
-
-[Severity: Medium]
-This undoes the optimization from commit 47e550e0105b ("veth: refine napi
-usage"). Its message says:
-
-    when enabling GRO, locally generated TCP traffic experiences some
-    measurable overhead, as it traverses the GRO engine without any
-    chance of aggregation
-
-Is that overhead still a concern? With GRO enabled on the peer or an XDP
-program attached, and TSO on the sender, TCP and forwarded skbs take this
-path again:
-
-veth_xmit()->veth_forward_skb()->veth_xdp_rx()->ptr_ring
-  ->veth_poll()->veth_xdp_rcv()->napi_gro_receive()
-
-veth_init_queues() also sets one RX queue by default:
-
-    err = netif_set_real_num_rx_queues(dev, 1);
-
-Before, this traffic was handled in each sending CPU's backlog via
-__netif_rx(). Now it all goes through rq[0]'s single ptr_ring and one NAPI
-instance.
-
-With several senders, does receive processing that used to run in
-parallel on several CPUs now run on just one?
-
-The commit message lists the benefits but does not mention the GRO cost
-coming back or the lost per-CPU parallelism. Are there throughput or CPU
-numbers showing that the reasoning in 47e550e0105b no longer applies?
-
->  static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+> -int dwxlgmac2_setup(struct stmmac_priv *priv)
+> +int dw25gmac_setup(struct stmmac_priv *priv)
 >  {
->  	struct veth_priv *rcv_priv, *priv = netdev_priv(dev);
-> @@ -388,10 +369,8 @@ static netdev_tx_t veth_xmit(struct sk_buff *skb, struct net_device *dev)
+>  	struct mac_device_info *mac = priv->hw;
+
+[ ... ]
+
+> +	mac->link.caps = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
+> +			 MAC_1000FD | MAC_2500FD | MAC_5000FD |
+> +			 MAC_10000FD | MAC_25000FD;
+> +	mac->link.duplex = 0;
+> +	mac->link.speed1000 = XGMAC_CONFIG_SS_1000_GMII;
+> +	mac->link.speed2500 = XGMAC_CONFIG_SS_2500_GMII;
+> +	mac->link.xgmii.speed2500 = XGMAC_CONFIG_SS_2500;
+> +	mac->link.xgmii.speed5000 = XGMAC_CONFIG_SS_5000;
+> +	mac->link.xgmii.speed10000 = XGMAC_CONFIG_SS_10000;
+> +	mac->link.xgmii.speed25000 = XGMAC_CONFIG_SS_25000;
+
+[Severity: High]
+Does anything read link.xgmii.speed25000? The only SPEED_25000 user
+appears to be stmmac_mac_link_up(), and it reads the xlgmii field:
+
+stmmac_mac_link_up() {
+	...
+	case SPEED_25000:
+		ctrl |= priv->hw->link.xlgmii.speed25000;
+		break;
+	...
+}
+
+dw25gmac_setup() never sets xlgmii.speed25000, so it is still zero from
+the allocation. ctrl already has the speed_mask bits cleared.
+
+Wouldn't a 25G link then leave SS at 0b000, which is
+XGMAC_CONFIG_SS_10000?
+
+> +	mac->link.speed_mask = XGMAC_CONFIG_SS_MASK;
 >  
->  		/* The napi pointer is available when an XDP program is
->  		 * attached or when GRO is enabled
-> -		 * Don't bother with napi/GRO if the skb can't be aggregated
->  		 */
-> -		use_napi = rcu_access_pointer(rq->napi) &&
-> -			   veth_skb_is_eligible_for_gro(dev, rcv, skb);
-> +		use_napi = rcu_access_pointer(rq->napi);
+> -	if (mac->multicast_filter_bins)
+> -		mac->mcast_bits_log2 = ilog2(mac->multicast_filter_bins);
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Does routing TCP skbs through the peer's NAPI orphan them earlier than
-before?
+dwxgmac2_setup() sets mac->num_vlan = stmmac_get_num_vlan(priv->ioaddr),
+but neither dw25gmac_setup() nor dwxgmac2_common_setup() does. Is that
+intended?
 
-veth_xdp_rcv_skb() starts with:
+With hw->num_vlan left at zero, stmmac_vlan_rx_add_vid() and
+stmmac_vlan_rx_kill_vid() skip the hardware VLAN tag filters:
 
-	skb_prepare_for_gro(skb);
+	if (priv->hw->num_vlan) {
+		ret = stmmac_add_hw_vlan_rx_fltr(priv, ndev, priv->hw, proto, vid);
 
-skb_prepare_for_gro() calls skb_orphan() on every skb whose destructor
-is not sock_wfree. __tcp_transmit_skb() sets tcp_wfree, or
-__sock_wfree for pure ACKs. So every locally generated TCP skb now has
-tcp_wfree() run and skb->sk cleared as soon as the peer's NAPI polls
-it.
+As a result, VLAN filtering falls back to the hash only. The BCM8958x
+glue later in the series sets num_vlan = 32 in its own brcm_mac_setup(),
+but the generic dw25gmac_setup() path still does not set it.
 
-Before this patch, on a peer with GRO enabled and no XDP program, and
-with TSO on the sender, veth_skb_is_eligible_for_gro() sent these skbs
-to __netif_rx(). __dev_forward_skb() goes through skb_scrub_packet(),
-which keeps skb->sk and the destructor. The socket was therefore still
-attached when the skb reached __netif_receive_skb_core() on the peer.
+[ ... ]
 
-With an XDP program attached, the sender has TSO off, so these skbs
-were already orphaned there. The change only affects the GRO-only
-case.
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
+> index 0a6e82a155c0e..078e7c1c58ca8 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
 
-Routed traffic is not affected, since ip_rcv_core() and ip6_rcv_core()
-orphan the skb anyway. Common container setups, though, forward from
-the host-side veth without going through L3 receive:
+[ ... ]
 
-  - bridge without br_netfilter: br_handle_frame() -> br_forward()
-    -> br_dev_queue_push_xmit() -> dev_queue_xmit()
-  - Open vSwitch: netdev_frame_hook() -> ovs_vport_send()
-  - tc ingress act_mirred redirect to the uplink
-  - tc ingress BPF bpf_redirect() through __bpf_tx_skb()
+> @@ -480,6 +481,26 @@ static int dwxgmac2_get_hw_feature(void __iomem *ioaddr,
+>  	return 0;
+>  }
+>  
+> +static int dw25gmac_get_hw_feature(void __iomem *ioaddr,
+> +				   struct dma_features *dma_cap)
+> +{
+> +	u32 hw_cap;
+> +	int ret;
+> +
+> +	ret = dwxgmac2_get_hw_feature(ioaddr, dma_cap);
 
-On those paths skb->sk used to reach the physical NIC. Without it:
+[Severity: Low]
+dwxgmac2_get_hw_feature() contains an XGMAC-specific version check:
 
-  - tcp_wfree() drops sk_wmem_alloc before the skb is queued on the
-    uplink. TSQ then no longer bounds how much the socket has sitting
-    in the uplink qdisc.
-  - netdev_pick_tx() can no longer use the queue cached in the socket
-    via sk_tx_queue_get().
-  - sch_fq on the uplink can no longer classify by socket or pace
-    with skb->sk->sk_pacing_rate in fq_dequeue().
+	if (dma_cap->mbps_1000 && priv->synopsys_id >= DWXGMAC_CORE_2_20)
+		dma_cap->mbps_10_100 = 1;
 
-GRO is off on veth by default (veth_newlink() calls
-veth_disable_gro()). However, GRO-enabled peers are exactly where this
-patch changes behaviour.
+DW25GMAC_CORE_4_00 (0x40) always passes this check, so mbps_10_100 gets
+set. dw25gmac_setup() leaves MAC_10 and MAC_100 out of link.caps, which
+means debugfs reports 10/100 support that phylink does not advertise.
 
-Was this considered? If it's acceptable, could the commit message say
-so? If not, how should TCP skbs keep their socket reference on the
-NAPI path?
+Should dw25gmac_get_hw_feature() clear mbps_10_100?
 
-[Severity: Medium]
-Can this hand GSO skbs to an XDP program that was loaded without
-BPF_F_XDP_HAS_FRAGS?
+[ ... ]
 
-Before this patch, with TSO on the sender,
-veth_skb_is_eligible_for_gro() returned false for TCP (tcp_wfree) and
-forwarded (NULL destructor) skbs, so those GSO skbs of up to 64KB never
-entered rq->xdp_ring. That also covered the window in veth_xdp_set()
-between publishing the program and turning off the peer's GSO:
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 889e3975fe1c9..7892439cd08d3 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 
-  veth_xdp_set()
-    veth_enable_xdp(dev)         /* rq->xdp_prog, rq->napi set */
-    peer->hw_features &= ~NETIF_F_GSO_SOFTWARE;
-    ...
-    netdev_update_features(peer) /* peer TSO cleared here */
+[ ... ]
 
-The max_mtu check only bounds peer->mtu and does nothing about GSO
-skbs. With use_napi now taken from rq->napi alone, the peer keeps
-putting TSO skbs into the ring until netdev_update_features(peer) has
-run. If GRO was already enabled on dev, rq->napi existed before the
-attach, and the ring can also hold TSO skbs queued before there was a
-program. Nothing drains them before rq->xdp_prog becomes visible.
-
-veth_poll() then gets to:
-
-  veth_xdp_rcv()->veth_xdp_rcv_skb()->veth_convert_skb_to_xdp_buff()
-    ->skb_pp_cow_data()
-
-skb_pp_cow_data() splits anything larger than a page-pool page minus
-XDP_PACKET_HEADROOM into a linear head plus frags. After that,
-veth_convert_skb_to_xdp_buff() calls xdp_buff_set_frags_flag()
-without checking xdp_prog->aux->xdp_has_frags.
-skb_cow_data_for_xdp() in net/core/skbuff.c does make that check.
-
-veth_xdp_rcv_skb() runs the program with only roughly the first 3.5KB
-between xdp->data and xdp->data_end. The rest of the payload is in
-frags that a program without BPF_F_XDP_HAS_FRAGS was never written to
-handle, including when it calls bpf_xdp_adjust_tail().
-
-The window is short. While it is open, a single-buffer XDP program
-that is being attached sees only part of the TCP and forwarded GSO
-packets coming from the peer.
-
-Should veth_xdp_set() turn off the peer's GSO before rq->xdp_prog is
-published? Or should veth_xdp_rcv_skb() drop or linearize multi-frag
-skbs when the program lacks xdp_has_frags? Or is there something that
-keeps these skbs off the ring that I'm missing?
-
-[Severity: Medium]
-The commit message says these skbs "also bypass the qdisc backpressure of
-the ptr_ring". However, veth_setup() sets IFF_NO_QUEUE:
-
-    dev->priv_flags |= IFF_NO_QUEUE;
-
-So by default there is no qdisc to push back on. In that setup, what
-happens to TCP and forwarded traffic when the ring fills?
-
-veth_xdp_rx() uses a VETH_RING_SIZE (256) ptr_ring. Every producer mapped
-to the rq shares it, and one NAPI consumer drains it. When
-__ptr_ring_produce() fails, veth_xdp_rx() returns NETDEV_TX_BUSY, and
-veth_xmit() does:
-
-	case NETDEV_TX_BUSY:
-		...
-		if (qdisc_txq_has_no_queue(txq)) {
-			dev_kfree_skb_any(skb);
-			goto drop;
-		}
-
-Under noqueue, the VETH_RING_FULL case also skips the early stop:
-
-	case VETH_RING_FULL:
-		txq = netdev_get_tx_queue(dev, rxq);
-		if (!qdisc_txq_has_no_queue(txq))
-			netif_tx_stop_queue(txq);
-
-Before this patch, these skbs went to the per-CPU backlog through
-__netif_rx(). That queue is bounded per CPU by netdev_max_backlog (default
-1000).
-
-Commit dc82a33297fc2c ("veth: apply qdisc backpressure on full ptr_ring to
-reduce TX drops") reports that ring-full drops are "significantly more
-frequent" with threaded NAPI. This patch is aimed at that configuration.
-
-In the default noqueue configuration, would this increase drops (and
-tx_dropped) for TCP and forwarded traffic? Should the commit message
-mention this?
-
-[Severity: Medium]
-Does this change the rx_bytes/tx_bytes reported for TCP and forwarded
-traffic on peers with GRO enabled?
-
-On the non-NAPI path, veth_xmit() counts the full frame:
-
-	int length = skb->len;
-	...
-	case NET_RX_SUCCESS: /* same as NETDEV_TX_OK */
-		if (!use_napi)
-			dev_sw_netstats_tx_add(dev, 1, length);
-
-On the NAPI path, veth_xdp_rcv() counts skb->len:
-
-			stats->xdp_bytes += skb->len;
-
-By then, the 14-byte MAC header has already been pulled in this chain:
-
-veth_forward_skb()->__dev_forward_skb()->__dev_forward_skb2()
-  ->eth_type_trans_careful()
-
-veth_get_stats64() then reports xdp_bytes as rx_bytes, and also as the
-peer's tx_bytes:
-
-	tot->rx_bytes += rx.xdp_bytes;
-	...
-		tot->tx_bytes += rx.xdp_bytes;
-
-include/uapi/linux/if_link.h says these counters should count the length
-of Ethernet frames excluding the FCS. The NAPI path therefore comes up
-ETH_HLEN short for each skb.
-
-Before this patch, on a GRO-enabled (non-XDP) veth with TSO on the sender,
-only sock_wfree UDP/ICMP traffic was counted on the short side. Now every
-skb on such a peer is.
-
-Would ip -s link byte counts for TCP and forwarded traffic then drop by
-ETH_HLEN per packet? The ETH_HLEN gap in veth_xdp_rcv() already existed
-for XDP and UDP GRO traffic. This patch extends it to traffic that was
-counted correctly before.
-
+> @@ -1494,7 +1496,14 @@ static int stmmac_phylink_setup(struct stmmac_priv *priv)
+>  			config->wol_mac_support |= WAKE_MAGIC;
 >  	}
 >  
->  	skb_tx_timestamp(skb);
+> -	phylink = phylink_create(config, dev_fwnode(priv->device),
+> +	/* On platforms supporting acpi, when a software node is added
+> +	 * to describe fixed-link node, the software node becomes
+> +	 * secondary node to acpi fwnode.
+> +	 */
+> +	fwnode = dev_fwnode(priv->device);
+> +	if (is_acpi_device_node(fwnode) && is_software_node(fwnode->secondary))
+> +		fwnode = fwnode->secondary;
+
+[Severity: Medium]
+This changes the fwnode given to phylink for every ACPI-enumerated
+stmmac device that has a secondary software node, not only DW25GMAC.
+The commit message does not mention it. Could this be split out, or at
+least described in the changelog?
+
+phylink now reads managed, phy-mode, fixed-link and sfp only from the
+software node. Other consumers still use the primary node:
+
+stmmac_mdio_register() {
+	fwnode = dev_fwnode(priv->device);
+	if (fwnode) {
+		fixed_node = fwnode_get_named_child_node(fwnode, "fixed-link");
+	...
+}
+
+fwnode_get_named_child_node() does not fall back to the secondary node,
+and stmmac_init_phy() also uses the primary node for the PHY lookup.
+
+Consider a glue driver that provides mdio_bus_data and puts a fixed-link
+in a secondary software node. Wouldn't it still scan for a PHY and fail
+with "No PHY found"?
+
+> +	phylink = phylink_create(config, fwnode,
+>  				 priv->plat->phy_interface,
+>  				 &stmmac_phylink_mac_ops);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217224415.51884-1-tianyi%40cloudflare.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218015600.162555-1-jitendra.vegiraju%40broadcom.com
