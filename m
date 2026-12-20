@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797754424;
-	b=e3Li5/W1aG+cW+6OmCVw6oZbzRxPuv8zaHlO1zDX5PcyCxo9CHYl4hRPeDJyTosTIvdw
-	 fxwx0T4WI8yUyGa+rE2rhBrZgvlQCXscuCEC8Rpp+TIUvi5WREi15fo2Ac5agKFeBmk9q
-	 cJ/C1AUUMQJ9pJVID3uxlgUBonzntgz4PEPZ4/Hc/VvSOSkp5PU3Vd0cv9AId4e+IXlk3
-	 ZqIXTPkRQWRQVTu/N8UClSTjF1ffjrX8nXeWwHmKNZDc3PwU0tNzmXHrcY3Glg1G9fwY/
-	 bm8TtJlaOq2Lbec7Dm5W0zVwtWcnXg2HVP0RT3eHAxG4NbpHAPbUAKc5MI7IzPGjQtg==
+	t=1797754425;
+	b=TTa1KrZ8NOQJyn37tTyac5l+kXf11M4ayXlW78clZ0xlHCzWwQUCrYUv8YEVTwsFUlZ5
+	 Qls53WeD4KIdLu0mpSW4nuphrOuGcFdjMDxo2zbLut4QLzWjiyx/EAdGbjuVc6GxmqS52
+	 BZc0/igDYP4rae8Qw+S/luPHAFewVw8KF8JxKCSGiyST1y3Q82KpbPHqMozjdrlcBOABt
+	 EKURhXxwsncBU12oHpbhrBTOSdiScCDGmIjhQlLpo7g7pRRTkJKsHECMAcyP+1oTPPV1V
+	 Nsb0LsrulOx7AxDauF3gXq9ZXtoLlb+h6/qgD0bNB4S5UA3+KL9r62xmWthYKW4hhCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797754424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797754425;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/wBS7McVwQpv20Olr/jodtJwdvTeCH/+pKlWbDT/O+E=;
-	b=Aoa/bHd6WPP4+02u1cc5PFNZZKvOVQvPNbnr90uWbxwWBd2SqhpTsW6KA+3wvc5rEaY7
-	 IjuUVgkEstUvJrdWY30B6I+/hP4wUsEzzs+VwOZ8esrd/z8O+TnBcNJeeiVGQ+yYl2dkd
-	 OQk0mYOT0+W04e1V9YaPBdia+L8u3oCh7GC6U8MxXRo9SnYmVZqzmAoaYYOwP4ZjD/ncP
-	 QY0vaHbYU6X6XwJPyzp7fIQ2JfLIx8TTS1KpzfcXpvzLqI51XLELKTxl8vElHT4SrzqqY
-	 IH3Y9M1+TkLqgEzPq67d8cZFecM5KaHUH1NhVon63f+GvgnYN9ZN6SIv+utUbyVsbyg==
+	bh=dkvpn96lYzob2qsdciCRfMzDKvC6cPMOQWiMN/rX0s0=;
+	b=M/GAPhZTruadZ0w45HB6PxMP6xUHjPx7dp7RDcyEbqNNylv0u/Mnk/sIckBEb7q9mvwd
+	 vVzxjrVoyVhvqE1vRbT33BHrCRaV80YmkbjFZuKINrcPBkvYJW2//BdZoIarWr3aAJ5Zf
+	 Q8R/lOa0+gO1ZRh0FwNW9MKu6HG6d9Ke5JAlEJoLcRHnbUrRRuu02tk05ZUvVCzc1p8V4
+	 C1xErdYWEiHvbZd91/RrR+3J37d2LHLo8af4T+Ht8PNlviktcpeH6vclzB99qpHm5GY3L
+	 VB+rnSmCVQ/Azj4y0YjvyWiR8JnFRIbIPsQPXPXDeCLOTJz4EebYt5FU+xyVhkW9pMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qJlP4Ses;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptdqJF4F;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FB2606A33A
-	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 08:13:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3FB2606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2A1606A338
+	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 08:13:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC2A1606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qJlP4Ses
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f554371927so9267205ad.1
-        for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 00:13:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptdqJF4F
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f5a104417eso3298045ad.0
+        for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 00:13:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797754423; x=1798359223; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797754424; x=1798359224; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/wBS7McVwQpv20Olr/jodtJwdvTeCH/+pKlWbDT/O+E=;
-        b=qJlP4SesyVFaMXT333tSK76fG72VRpGj8NfbL0OBnT4+j75pOTl1tPL1gAYgxhQ9vl
-         K4PHciFZCJl8LDAHAeBxKQ5raeOoD7KDUt2zdHqVofXFVASU4Klo6Mh41I8tdNQ15x6y
-         2qyizYxELmjb2qIZ0YpPNbRUcwlWbK1ceH06vYxZ+PMmaTl9yi08/0fRshu4gVFarp/l
-         s6fHYUcC+W8VTv66M/148Bofqi4qcgYfYS7ISbtolO1OCYHCLfCyzWcn/udQWokhoHW8
-         AH1yEMRgCbnnoX5rgy4AdTYweY6XbbT48Idw3EKKhlhyHl+sLfAa7/Im2jb1jWePy8Q2
-         zBSA==
+        bh=dkvpn96lYzob2qsdciCRfMzDKvC6cPMOQWiMN/rX0s0=;
+        b=ptdqJF4F706bvOWbs6vJIVF4iNdebIHmeA1ZOhHN12szclAWnKUryg/FV5x4cbmIdA
+         KNtyuuvlxjewqD0efAif5h4yx5brTLeJyKKzRHykOoBSECGVD5NwaNgmCRMN+N6FQK+x
+         vLge3l3hG7HAYqXkG8shMBUo7+2WLg+PMGlvLPA9I7bRNvTPYcY9+nqBbRsvClsH5blm
+         nSI6uHB0NYCQt4yA6tsSJKBZRbkbYoLVY+bTTnCFjtMwklxv8j56c3ZMX5hP4YfKJ3ZZ
+         hdCLxaSrPFvvEh3+kpUXu33H40/4sEqrCBl4cYhYbF+zm69ECmx1TWuSgjpwv4/5bfjH
+         INHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797754423; x=1798359223;
+        d=1e100.net; s=20260707; t=1797754424; x=1798359224;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/wBS7McVwQpv20Olr/jodtJwdvTeCH/+pKlWbDT/O+E=;
-        b=009T0/vKoAXF9+EdLwDH88sNoYSk1HqaCsrDD+eoRjb7eryq8P35+tPI+kb0WnBwhH
-         DxTiuYWzHSuZwTX0qKcrFVLw3/jAHGaKdZc4ey4Kn/dn5ioURbBsQiXXSm8K1OXA7MJ+
-         Y37LzSCO4BVZcBMUnJpmhJuXBIwLTv2QSX/PeAp+eqTGcGDCgrJtj10Lg6mojzV2y2DH
-         EBmcaNB+hz5+EBTqGkAIZkeLbpI84dHBEQvLnil1zm4DNu6pdOvD5oVFP45HQ+2d+Ym+
-         fa/4wA8WednSHUfpSkPzk4cF/6v3vbsafEJUu+oIozk0FqcYWjriQCNT8YzNK/Qk7KKq
-         vmtg==
-X-Gm-Message-State: AB4q+uEJLXdpb3u1ufOfSS+Cac16qYWJHskG3dabeT8ot/3rEPb16P+u
-	cq1nqlxWBplumT5qn1z2SAwRApBqaGTmcWq5sFrE/7EzP3BjCym8QgZ/9/m1cUkW
-X-Gm-Gg: AZFdTZdcNdQva0zv+ZzX+/f+VOwNorplgqCxu5cyYoMKf3XNmV7CXa0w2Gc9o/LcXm9
-	wemkKo34npOMjHX2uZw664t9rHUZym2CU07socyvXNeZbekt0uFDEDYtBK01kK9FvOa/WWqpbWN
-	9mAWajIATCZ8J5U8EklGdyU2ZluYx4MgGH3MDxp/8PBZc/jnQNoPNOLxsPPSPovu4qsg42EUegb
-	CLVpPN41vXOLGijOa00ICKiyOAyfGVyfLNvHyefQMKXQ2kXjML18ViXUEFBumdTae/sZuxTknLt
-	2cvcp2Yu1kYDk5ZM+HFMys+fYQ2ww/ZbRh0EvfqFKfiSCCtqf0K3G2mjyJ3rNL+4vuZq0298v9o
-	FkPbvkvxqRXK0A7/Ao1rOISV3fPe5kzV6Z5mqjRtUlRWL5hHF6qi3bYD+wt6bemVqXaB/mTdCkI
-	2SnwdZUgfGc6oOUDfzRA5F0xoS7REMFGPKxeaSeM+LvEq66jZzWAeNTE3fK5CnKUMjZdqYHWfnE
-	dTpcHLRUbFpfTx1oYsDSfn0r5pjmh+YA91dXZO6J6zkgUP7aF4p4zYgzIaQunU9PQkytjm2Fjzb
-	O8FexzOEp+TSn1AMAo642uObsEhCOBtypq+9q2SLmD4j9Uy6yGK4otb9MQWv0WIOFJG1a94lJ7d
-	Ybx31xITIgkvKGH7n4nemksb0hacNsw/W9STfbzNKFhIycNRUMnaT1NQPzA==
-X-Received: by 2002:a17:902:d4c4:b0:2f0:94be:2224 with SMTP id d9443c01a7336-2f5808aef7dmr37175025ad.26.1797754423217;
-        Sun, 20 Dec 2026 00:13:43 -0800 (PST)
+        bh=dkvpn96lYzob2qsdciCRfMzDKvC6cPMOQWiMN/rX0s0=;
+        b=lmEvdCCx5IUcM0UDSuFB9OgptD1IlqPg9l0/k9a3tsjceO5p1+Cwk7stAznUupoeLu
+         +t0ZZmYClj+omjjUsFTiCnToaZMZIXxIDn/QzT5RC2B/s0X3thF3l0zH5jL2TUXsWEIk
+         Sm1/QRU1eibTscijgi+8PQwjM6lcyKK0Fd8LvMWnxkgM/WrXN0pjcOZwGwre4Wim1SHc
+         PYLfXEkGMdi/pIhr7WSWHd+etkuHq7NbcciMu7x9HAfnz6lTZOl6jcE4ljlPTSnYk945
+         nZSgx4mD1300ttGUS4pc6pf+9W66VVXjzmShGcA1paSPZxHSAlyUnyHQNIExa1OA7gvX
+         oasQ==
+X-Gm-Message-State: AB4q+uHga7l9R0VTZ3v+LnuGe2raWzLLvXVg24FFDpkhUDZSuict0FSL
+	+4nWg8DdbrSMcmwyZuIWPR8ojHRr/QXUtpL1d+zWMy1TDUraxZvkDbzYzavoKes1
+X-Gm-Gg: AZFdTZfPIumIpgL5JfDs8CtMnwtPYlboOcjPIVvWl4NrT4Copipzo+DM1cvNxZiAcWZ
+	W8zhWKJpYQvJJWlocJhH/9h3Cn9MeWDVsYkYM86g71KU1YqMgFLUCwGhD03WGz7ixQg+gi/CzqB
+	ZjQhPCIs/bR98qNnYjd4yPWvc30iewJofcxIeDAqh52biVuqNcLt+YqUnUXYQPfsP350iewwdTw
+	bAxKd0p+t793xWxssFsunZJaH7eyi1QNfR6e52y8JdsaYalBhSZSVK0y5ETltgBjTJ5jFaZScUi
+	aqlbvGh8G2aGkat0PCbwgWVa6qfDVZInzgfd9G5EsRMbfBrMK3e7n+g2j2EejgAoYPU25qAdiyA
+	nAy2RXpflkEdXP34Zxu9EQkgVgCk/+gQ45+RnCNnxRV/oqsY8nmAG/ziCv3LM6L2JT++dMaZKCT
+	XSFoXV+PA3eyZhMzAW/6ASFG7/MgDeuiSUtx3WfXLgniTuByqxOTfQfikfTp0uqZPiQARuAtB4p
+	QYwFBZZ50+I6gZSOrxSuBUffqeocGAVjOB2QoIHbEFpIr1JVOwbOYvLU1AH+BpZPt60zOqyk4xw
+	PmkphFIFYsTF+GgT8gQ+alAACkyF4o1Lx/72WIFLnQwrtWPM/q28bF0kFgysi6dcmzWYU/KNFVS
+	vgOtr0I/sYmsUcmlxO3F7VjvLEzWOEl59jgAvMOyY7rxZH1OVbe/b0wyH8Q==
+X-Received: by 2002:a17:903:251:b0:2f1:8e40:72b6 with SMTP id d9443c01a7336-2f580891831mr30202455ad.16.1797754424284;
+        Sun, 20 Dec 2026 00:13:44 -0800 (PST)
 Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52d22fsm22057595ad.75.2026.12.20.00.13.42
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52d22fsm22057595ad.75.2026.12.20.00.13.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:13:42 -0800 (PST)
+        Sun, 20 Dec 2026 00:13:43 -0800 (PST)
 From: Swarn Priya <priya13swarn@gmail.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -95,9 +95,9 @@ Cc: ast@kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next v2 1/2] bpf: Fill a narrow read from inside an 8-byte scalar spill
-Date: Sun, 20 Dec 2026 00:12:14 -0800
-Message-ID: <20261220081215.3950615-2-priya13swarn@gmail.com>
+Subject: [PATCH bpf-next v2 2/2] selftests/bpf: Test narrow reads from inside an 8-byte scalar spill
+Date: Sun, 20 Dec 2026 00:12:15 -0800
+Message-ID: <20261220081215.3950615-3-priya13swarn@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220081215.3950615-1-priya13swarn@gmail.com>
 References: <20261220081215.3950615-1-priya13swarn@gmail.com>
@@ -112,131 +112,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A read of 1, 2 or 4 bytes from an 8-byte scalar spill gets the spilled
-value only when it starts at the low end of the spill. A read at any other
-offset gets an unknown scalar. clang -O2 emits such reads, for example for
-a struct passed to a bpf_loop() callback:
+Three tests: the high u32 of a constant spill whose low half is dead
+(the case of the bpf_loop() callback in the previous patch), and the
+third byte of a spilled range, which is accepted when it bounds an offset
+into a two-byte buffer and rejected when it does not.
 
-  struct { u32 off, len; } c = { 1, 3 };    r1 = 0x300000001 ll
-                                            *(u64 *)(r10 - 8) = r1
-  bpf_loop(4, cb, &c, 0);
-  cb: buf[c->len] = 0;                      w1 = *(u32 *)(r2 + 4)
-
-w1 is unknown and the program is rejected.
-
-Any read inside a spill is the spill shifted right by its position, and
-check_mem_access() already truncates the result to the size of the read.
-Fill the read with spill >> (pos * 8), counting pos from the other end on
-big endian. A read at the low end keeps its equation, as before. The
-special case for a spill of zero is no longer needed.
-
-In the example c.off is dead in the callback, so the clean-up of the stack
-degrades the low half of the slot. Keep a constant 8-byte spill as a whole,
-as is done for a spill of zero, so that its high half can still be read.
+imprecise_scalar_spill_half_dead reads the high half of a spill of r6.
+With the previous patch that half of 100500 is known to be 0, and the
+read would no longer go out of bounds on the second path. Spill 100500 in
+both halves, so the test still checks the precision of the dead half.
 
 Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/bpf/20261207212227.1207691-1-priya13swarn@gmail.com/
 Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
 ---
- kernel/bpf/states.c   |  3 +++
- kernel/bpf/verifier.c | 33 ++++++++++++++++++++-------------
- 2 files changed, 23 insertions(+), 13 deletions(-)
+ .../selftests/bpf/progs/verifier_spill_fill.c | 73 ++++++++++++++++++-
+ 1 file changed, 72 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/states.c b/kernel/bpf/states.c
-index 4a2dbe48b26..942824b9c09 100644
---- a/kernel/bpf/states.c
-+++ b/kernel/bpf/states.c
-@@ -246,6 +246,9 @@ static void __clean_func_state(struct bpf_verifier_env *env,
- 					/* keep what is known about the low half */
- 					if (bpf_register_is_null(spill))
- 						continue;
-+					if (bpf_spill_size(slot) == BPF_REG_SIZE &&
-+					    tnum_is_const(spill->var_off))
-+						continue;
- 					for (j = 0; j < 4; j++) {
- 						u8 *t = &bpf_stack_slot(st, i)->slot_type[j];
- 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 03817f2f7ab..3d78eaa5f73 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -4318,6 +4318,14 @@ static void bpf_diag_stack_read_invalid(struct bpf_verifier_env *env, int off, i
- 	bpf_diag_memory(env, env->insn_idx, problem, reason, suggestion);
+diff --git a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
+index 56a316d787a..87bfd96cc63 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
++++ b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
+@@ -1432,7 +1432,7 @@ __naked void imprecise_scalar_spill_half_dead(void)
+ 	"goto 2f;"
+ "1:"
+ 	/* causes out of bounds access on a second path. */
+-	"r6 = 100500;"
++	"r6 = 0x1889400018894 ll;" /* 100500 in both halves */
+ "2:"
+ 	/* Force a checkpoint before the spill. */
+ 	"goto +0;"
+@@ -1512,6 +1512,77 @@ __naked void fill_32_bits_spill_16_bits_bad(void)
  }
+ #endif
  
-+static void scalar_rsh_const(struct scalar *s, u32 bits)
++/* struct { u32 off, len; } c = { 7, 1 }; c.off is dead after the jump */
++SEC("raw_tp")
++__success
++__naked void fill_2nd_u32_of_const(void)
 +{
-+	struct scalar cnt = {};
-+
-+	scalar_set_const(&cnt, bits);
-+	scalar_alu(s, &cnt, &BPF_ALU64_IMM(BPF_RSH, 0, bits));
++	asm volatile (
++	"call %[bpf_ktime_get_ns];"
++	"r0 = 0x100000007 ll;"
++	"r0 = le64 r0;"
++	"*(u64 *)(r10 - 8) = r0;"
++	"goto +0;"
++	"r7 = *(u32 *)(r10 - 4);"
++	"r7 = le32 r7;"
++	/* r7 is an offset into two bytes */
++	"r1 = %[two_byte_buf] ll;"
++	"r1 += r7;"
++	"r0 = *(u8 *)(r1 + 0);"
++	"r0 = 0;"
++	"exit;"
++	:
++	: __imm(bpf_ktime_get_ns),
++	  __imm_addr(two_byte_buf)
++	: __clobber_all);
 +}
 +
- /* Read the stack at 'off' and put the results into the register indicated by
-  * 'dst_regno'. It handles reg filling if the addressed stack slot is a
-  * spilled reg.
-@@ -4352,6 +4360,7 @@ static int check_stack_read_fixed_off(struct bpf_verifier_env *env,
- 
- 	if (bpf_is_spilled_reg(ss)) {
- 		u8 spill_size = bpf_spill_size(ss);
-+		int pos = off & (BPF_REG_SIZE - 1);
- 
- 		if (size != BPF_REG_SIZE || spill_size != BPF_REG_SIZE) {
- 			if (reg->type != SCALAR_VALUE) {
-@@ -4360,31 +4369,32 @@ static int check_stack_read_fixed_off(struct bpf_verifier_env *env,
- 				return -EACCES;
- 			}
- 
--			if (size <= spill_size &&
--			    bpf_stack_narrow_access_ok(off, size, spill_size)) {
-+			if (pos + size <= spill_size) {
- 				if (dst_regno < 0)
- 					return 0;
- 
- 				/* coerce_scalar_to_size will adjust the boundaries. */
- 				state->regs[dst_regno] = *reg;
--				bpf_equations_fill(env, reg_state, spi, size);
-+				if (IS_ENABLED(CONFIG_CPU_BIG_ENDIAN))
-+					pos = spill_size - size - pos;
-+				if (pos)
-+					scalar_rsh_const(scalar_of(&state->regs[dst_regno]),
-+							 pos * BITS_PER_BYTE);
-+				else
-+					bpf_equations_fill(env, reg_state, spi, size);
- 			} else {
- 				/* the low bytes are from the spill */
- 				bool fill_exceeds_spill =
- 					size > spill_size && !(off % BPF_REG_SIZE) &&
- 					!IS_ENABLED(CONFIG_CPU_BIG_ENDIAN);
--				int spill_cnt = 0, zero_cnt = 0;
-+				int zero_cnt = 0;
- 
- 				if (fill_exceeds_spill)
- 					bpf_equations_fill(env, reg_state, spi, spill_size);
- 
- 				for (i = 0; i < size; i++) {
- 					type = stype[(slot - i) % BPF_REG_SIZE];
--					if (type == STACK_SPILL) {
--						spill_cnt++;
--						continue;
--					}
--					if (type == STACK_MISC)
-+					if (type == STACK_SPILL || type == STACK_MISC)
- 						continue;
- 					if (type == STACK_ZERO) {
- 						zero_cnt++;
-@@ -4406,10 +4416,7 @@ static int check_stack_read_fixed_off(struct bpf_verifier_env *env,
- 				if (dst_regno < 0)
- 					return 0;
- 
--				if (spill_cnt == size &&
--				    tnum_is_const(reg->var_off) && reg->var_off.value == 0) {
--					__mark_reg_const_zero(&state->regs[dst_regno]);
--				} else if (zero_cnt == size) {
-+				if (zero_cnt == size) {
- 					/* similarly to mark_reg_stack_read(), preserve zeroes */
- 					__mark_reg_const_zero(&state->regs[dst_regno]);
- 				} else {
++/* The third byte of a spill of 0 .. 0x1ffff is 0 or 1 */
++SEC("raw_tp")
++__success
++__naked void fill_3rd_byte_of_range(void)
++{
++	asm volatile (
++	"call %[bpf_ktime_get_ns];"
++	"r0 &= 0x1ffff;"
++	"r0 = le64 r0;"
++	"*(u64 *)(r10 - 8) = r0;"
++	"r7 = *(u8 *)(r10 - 6);"
++	/* r7 is an offset into two bytes */
++	"r1 = %[two_byte_buf] ll;"
++	"r1 += r7;"
++	"r0 = *(u8 *)(r1 + 0);"
++	"r0 = 0;"
++	"exit;"
++	:
++	: __imm(bpf_ktime_get_ns),
++	  __imm_addr(two_byte_buf)
++	: __clobber_all);
++}
++
++/* The third byte of a spill of 0 .. 0x2ffff can be 2 */
++SEC("raw_tp")
++__failure __msg("access may be outside object bounds")
++__naked void fill_3rd_byte_of_range_bad(void)
++{
++	asm volatile (
++	"call %[bpf_ktime_get_ns];"
++	"r0 &= 0x2ffff;"
++	"r0 = le64 r0;"
++	"*(u64 *)(r10 - 8) = r0;"
++	"r7 = *(u8 *)(r10 - 6);"
++	/* r7 is an offset into two bytes */
++	"r1 = %[two_byte_buf] ll;"
++	"r1 += r7;"
++	"r0 = *(u8 *)(r1 + 0);"
++	"r0 = 0;"
++	"exit;"
++	:
++	: __imm(bpf_ktime_get_ns),
++	  __imm_addr(two_byte_buf)
++	: __clobber_all);
++}
++
+ /* check valid spill/fill, ptr to tp buffer */
+ SEC("raw_tracepoint.w")
+ __success
 -- 
 2.53.0
 
