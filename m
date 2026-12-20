@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797796853;
-	b=1yXnFCQ65Xo1N5bxttWzr+MdpGeVmF+T8PxSYnMFBpyCabmfjZWAm/QqxUth2IxL9HW4
-	 YoXVRxUwG6YaNR83jphLZffmaSWrQIVD+Tn3814UPAVm7J+b53Pqh00VF5XTUQW9DNDQZ
-	 dhgUfJOtTwyPvEkx84UnJ5wRc4EEjTaAWmR4yAk0he65fu2dm12+2cKPFU/Jk04cypamC
-	 78Hohce8L2iQw2oQLJI52W2kZpT+MzBuKXmwJH9PdLkHbricrNNLDRsb6LDQiIwEgrHPL
-	 Wdd+QZ9Tyif8nzyN2vUVVGRkyelxmKwibqO22O7kGZAsfF9/sBgBmlXtpbxytbXyTmw==
+	t=1797797847;
+	b=BKmSaDs+utlE5KbKcUzVFQX7oSKOJSCzjjELdfg2CraRi8gBQujv8ZURgTmGc2WcBajq
+	 +RHnrpSNMOUvnL16VVhg76kSRTB/UkgJV8+i15ttMa5qfUhmIj9Lm9oRYZ6+BAst/GA2k
+	 Cj+0h3bq4rnSKLWmCRAJtRpV9QmQJBTl1RnTnvlxbNuwgbOXK45wPdbmEJCenFUFN/puZ
+	 YpTTqM+jSRBQ5evpIMtBN7gBiE2b0s66CNZ/Fo7EZF+uWo94P0ke2awfQB3AL140OETH6
+	 WNo2VNZ5Q2bCje15XXkHIA6qfw+uO2Eb0ZlFfRjO5yhOcTPjmyc2sbI9T/Nd1Lwjofg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797796853;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797847;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YjRoIOsOsc7D/F7FIq2Na9XrHmJSl7ReYYHErESl7eI=;
-	b=Ep4lofOj2mOqui+6Hrn7oFqdBbcERW5yVuvtqLpH+txes9vEZK7gdkVPfn2O8I+rsz4W
-	 zi9M0iZWWjZRT8pR03A07YSv4WqYXOo2Kg/0Egz1fCvEmgrXsO0pQ5XkzA2XR1JdbpkFA
-	 gbq3W6KoYH/4VBAoWDn3a01oCRQBanGfTZwgmMJcWUEjfyzblu3XlcB4LTEWE9V4Yy9M4
-	 zoaz+a9E0ds732GlfiDimKMG14DLCdlyH9IhS3qU143JZ3M1bIGlLxAxe8Ske+2jvaIkC
-	 3WyMmIOKL+dhGtJp4RZ6DXKywjhxGr+il79aiFiJZ3ZZiE4Z9K+7k+rwD9MMOFsTxRA==
+	bh=TWrJErnd6FJtE1MSajdlRMy1IuI8l9AQ0Y7KxQ9sH5M=;
+	b=ukHKir0rk40OYavgZPFPkSL7GdarXV+3KY3WfLhj2AUG+LbFmYiv2DeZdxBYLRzJ4Im3
+	 Naxkq6hZDRokYrs3OfUIvOzm0uhJHQqP+/rL/MP7SjxY/n2Hzgocq0mggO6yD2ReFEA92
+	 S2NChycqH6rYyX4rHy+izNn2kGj1SKRKzLWjHVxYH+stadLETuBzVJpDxwi41Hv/0b6Qz
+	 VQxb5E6WGHS4+od9+zelVbqVN/QEUpeR4zr7eC3804Uc4zN4Ct8x4Yum+vUGy5c2WMbJ9
+	 t8lP92yJQ5iXwCwqN7SJTWEqpgnUoloqzNUaiG2akO4kE/R+jhSQqipAVRTXkpsWr8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzLBGL1x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlHByOh5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5469C606A31A
-	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 20:00:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDD51606A31A;
+	Sun, 20 Dec 2026 20:17:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzLBGL1x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1754F1F000D9;
-	Sun, 20 Dec 2026 20:00:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlHByOh5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381D61F000DB;
+	Sun, 20 Dec 2026 20:17:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797796853;
-	bh=YjRoIOsOsc7D/F7FIq2Na9XrHmJSl7ReYYHErESl7eI=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=dzLBGL1xAznwV4O9bS7sVlMxL7TSowztFdx2g3hvHz54FcRxqtbDr3CsV8fRWHK2B
-	 6MnZHvg9jKhL9HDUlM4D9U4FKytLP8Q7NBQqM4qf7+s8zlJ6aivi/L8Dihjj46BJyM
-	 w820RyZYW4LAXwusazIAD79T0pWmHZ6TQFqClow6QvPvYUMDg2RVZw6jV8sqNCHd9h
-	 9juEcrHwXIQROuZEzvI8puNqRO9X+0WnWcQ8TRrODMJxJEiHnlLkrL9GAhKFRuCV7F
-	 Dx5amOgfGs+rdyWjWUvFY6+GjXRBjfXK4oD0yz4OwRSzaQh0a/B5oVt1vcRo429yKz
-	 ylvp7Izf3o/Pw==
-Message-ID: <sashiko-outbox-280656@kernel.org>
+	s=k20260515; t=1797797847;
+	bh=TWrJErnd6FJtE1MSajdlRMy1IuI8l9AQ0Y7KxQ9sH5M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LlHByOh522OZN7yRjiUuFThKHt5cDY2/4Ldsk5j+aLirY3v4LSXbmDm6agHf06iDn
+	 QpyvOY6hWGAQLzwWsLsrgn5oiBwluAmyez9m5ncLPTj6o4HjmgTsw8MCiBYRwhHv2i
+	 AhiNjptLrsLuvKxIwIzQJBWJwFV1YWf4AZxzeUDQcZuJobWYufWU9w8G5xbPBjeOrp
+	 L4q+8HywYkUiM3En8UaZq2sazFgTydsRiZSOcWJFFOjgDUzweTi6PsgdG9H1eG61iE
+	 TbVAnm4V/fzoEQYI+H5pqH4wVuc91L0I0LMhdl7hKFj7IEe2jAarusPRVTC7qQa4Wl
+	 gpttpqeKo8PPA==
+Message-ID: <sashiko-outbox-280657@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v3 1/2] bpf: Fill a narrow read from inside an
- 8-byte scalar spill
+Subject: Re: [PATCH net v3 1/3] hv_netvsc: delete the NAPIs of the channels
+ a lower count drops
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Swarn Priya" <priya13swarn@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261220193845.4016153-2-priya13swarn@gmail.com>
-References: <20261220193845.4016153-1-priya13swarn@gmail.com>
- <20261220193845.4016153-2-priya13swarn@gmail.com>
+To: "Julius Bairaktaris" <julius@bairaktaris.de>, linux-hyperv@vger.kernel.org
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261219201701.1672758-2-julius@bairaktaris.de>
+References: <20261219201701.1672758-1-julius@bairaktaris.de>
+ <20261219201701.1672758-2-julius@bairaktaris.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,63 +61,118 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 20:00:52 +0000
+Date: Sun, 20 Dec 2026 20:17:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] bpf: keeping dead half of const spills in
-  __clean_func_state() breaks pruning
+- [High] hv_netvsc: netvsc_drop_channels() races with lockless
+  netvsc_sc_open()
 --
 
-commit c9775c5e4c5ba0265ca0a46d2a8aa95a8384e0f6
-Author: Swarn Priya <priya13swarn@gmail.com>
+commit 9a1592fe7406e83eb517d65b37733e3b73ebb2da
+Author: Julius Bairaktaris <julius@bairaktaris.de>
 
-bpf: Fill a narrow read from inside an 8-byte scalar spill
+hv_netvsc: delete the NAPIs of the channels a lower count drops
 
-This commit fills narrow reads from any offset inside an 8-byte scalar spill
-by right-shifting the spilled value, and keeps 8-byte constant scalar spills
-intact during stack cleanup when only one half is live.
+This patch adds netvsc_drop_channels() to lower nvdev->num_chn, delete
+the NAPIs for dropped channels, and put their XDP program references, and
+defers populating the RSS indirection table until rndis_set_subchannel()
+has the final channel count.
 
-Link: https://lore.kernel.org/bpf/20261207212227.1207691-1-priya13swarn@gma=
-il.com/
+> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+> index fc6548b16c91e..2e247c505d73b 100644
+> --- a/drivers/net/hyperv/netvsc.c
+> +++ b/drivers/net/hyperv/netvsc.c
+> @@ -93,6 +93,40 @@ int netvsc_switch_datapath(struct net_device *ndev, bo=
+ol vf)
+>  	return 0;
+>  }
+> =20
+> +/**
+> + * netvsc_drop_channels - lower the channel count of a netvsc device
+> + * @nvdev: the netvsc device
+> + * @num_chn: the new channel count, at most @nvdev->num_chn
+> + *
+> + * Deletes the NAPIs of the dropped channels, which must not be enabled,=
+ and
+> + * puts their XDP program references.
+> + *
+> + * Context: RTNL held.
+> + */
+> +void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn)
+> +{
+> +	u32 i, old_num_chn =3D nvdev->num_chn;
+> +	struct bpf_prog *prog;
+> +
+> +	if (num_chn >=3D old_num_chn)
+> +		return;
+> +
+> +	/* netvsc_sc_open() checks the channel index against it */
+> +	WRITE_ONCE(nvdev->num_chn, num_chn);
+> +
+> +	for (i =3D num_chn; i < old_num_chn; i++) {
+> +		prog =3D rtnl_dereference(nvdev->chan_table[i].bpf_prog);
+> +		if (prog) {
+> +			RCU_INIT_POINTER(nvdev->chan_table[i].bpf_prog, NULL);
+> +			bpf_prog_put(prog);
+> +		}
+> +
+> +		__netif_napi_del(&nvdev->chan_table[i].napi);
+> +	}
+> +
+> +	synchronize_net();
+> +}
 
-> diff --git a/kernel/bpf/states.c b/kernel/bpf/states.c
-> index 4a2dbe48b26d7..942824b9c097d 100644
-> --- a/kernel/bpf/states.c
-> +++ b/kernel/bpf/states.c
-> @@ -246,6 +246,9 @@ static void __clean_func_state(struct bpf_verifier_en=
-v *env,
->  					/* keep what is known about the low half */
->  					if (bpf_register_is_null(spill))
->  						continue;
-> +					if (bpf_spill_size(slot) =3D=3D BPF_REG_SIZE &&
-> +					    tnum_is_const(spill->var_off))
-> +						continue;
+[Severity: High]
+Can netvsc_drop_channels() race with netvsc_sc_open() and leave enabled
+or dangling NAPIs behind?
 
-[Severity: Medium]
-Can skipping cleanup here leave differing values in the dead 32-bit half of
-spilled_ptr and break state pruning?
+netvsc_sc_open() runs asynchronously on handle_sub_chan_wq without RTNL
+or rcu_read_lock(), so WRITE_ONCE(nvdev->num_chn, num_chn) and the
+trailing synchronize_net() do not exclude or drain in-flight
+netvsc_sc_open() callbacks:
 
-Previously, non-zero 8-byte scalar spills with a dead high half were degrad=
-ed
-to STACK_MISC and STACK_POISON, so paths with different constants pruned.
-Now stacksafe() compares the full 64-bit spilled_ptr via regsafe(), so stat=
-es
-that differ only in the dead half fail to subsume each other.
+CPU0 (RTNL)                       CPU1 (handle_sub_chan_wq)
+                                  netvsc_sc_open()
+                                    chn_index < READ_ONCE(num_chn)
+netvsc_drop_channels(nvdev, n)
+  WRITE_ONCE(nvdev->num_chn, n)
+  __netif_napi_del(&chan[i].napi)
+  synchronize_net()
+                                    napi_enable(&chan[i].napi)
+                                    netif_queue_set_napi(..., &napi)
+                                    vmbus_open(...)
+...
+netvsc_device_remove()
+  for (i < num_chn) ...
+  vmbus_close()
+  free_netvsc_device_rcu(nvdev)   <-- rxq->napi / txq->napi now dangling
 
-During PARTITION_ADD_DEPS, data_deps tracks slots at 8-byte spi granularity
-and compare_slots() compares the full 64-bit constant.  When branches differ
-by more than U16_MAX in the dead half, scalar_union() resets step to 1,
-has_gap() sets CMP_GAP, and bpf_must_keep_apart() prevents joining.
+Because napi_enable() does not check NAPI_STATE_LISTED, netvsc_sc_open()
+re-adds the deleted NAPI to napi_hash and binds it to the RX/TX queues.
+During teardown, netvsc_device_remove() only disables and unbinds
+channels below the lowered num_chn, so vmbus_close() frees the subchannel
+rings while the NAPI is still active and free_netvsc_device_rcu() leaves
+dangling queue NAPI pointers that netdev_nl_queue_fill_one() ->
+nla_put_napi_id() can dereference (use-after-free).
 
-Across N such branches, states can grow as 2^N until env->over_limit is hit.
-Since bpf_undo_precision() does not undo PARTITION_ADD_DEPS, programs that
-previously verified can be rejected with -E2BIG.
+Similarly, if a misbehaving or untrusted host (such as in a confidential
+VM) sends subchannel offers before returning a smaller num_subchannels or
+an error in rndis_set_subchannel(), or before netvsc_detach() sees
+open_chn < num_chn, netvsc_drop_channels() calls bpf_prog_put() before
+synchronize_net() while netvsc_poll() may still run XDP, and calls
+__netif_napi_del() on an enabled NAPI without disabling it or clearing
+the queue NAPI bindings.
 
-Zeroing the dead 32-bit half of the constant spill here (accounting for
-endianness) would preserve the live half while allowing states that differ
-only in the dead half to prune.
+In addition, if netvsc_sc_open() increments open_chn past the lowered
+num_chn, wait_event() in rndis_set_subchannel() checks exact equality
+(atomic_read(&nvdev->open_chn) =3D=3D nvdev->num_chn) and hangs forever with
+RTNL held.
+
+Finally, netvsc_get_stats64() reads nvdev->num_chn with a plain load
+under rcu_read_lock() without RTNL, which is a data race against
+WRITE_ONCE(nvdev->num_chn, num_chn).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220193845.4016=
-153-1-priya13swarn@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219201701.1672=
+758-1-julius@bairaktaris.de?part=3D1
