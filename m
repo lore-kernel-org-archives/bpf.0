@@ -1,71 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797719707;
-	b=hN7PSgpYTe5lv0NiS+j2uNPk+mE5kgzWyZhKGuQ6EhVHcqyu7voF3fgCS5Cot0vslRrs
-	 u4wnSaWVG6UQFsmDwcghOGO4tSAO5NJDo8iI8rHgRJIi91KVaRaFyOkU1ryrigyL+xFTQ
-	 YwpoIEjzLjPDRUdJI//yjHlak7LI4j9lVd8OZVzkVccuk7zlzIsA+FfiHJAkhMe5Hf6G7
-	 JmnnXO6oXIIZB6VVTba6FYpO23jMHX7MTqdwYWxDKDXysHv4EgdJj7XOdIxQ/so7Wdhk7
-	 ZQggtIR8BILNTxwv/794PJaciSc2bUsJwC6ii6wUEKe/FPM9QfSwt3S4xy/+80kmQ3A==
+	t=1797726353;
+	b=R+cg6kakvyzBlqUJ++GRywZt5U6wlaajk5H+rBs8gfJlNSPFYsJBHkdFagcyAW59xMmx
+	 sDTqxjAm3dnbjrlrrY2oyViznPD/BJe4ZOHlrwqGBlnWkl0WZ07rJVKVYIULs0R0fO8ZL
+	 a4DyqsRZriWQZoXruBt/k1LPOR2vfvlU+q4U3coCbeBuLeasP3ncgPil9V+RPa2oxAuYh
+	 vm+3hYtYAMIWxSImX15fyuriZU1UaZteBhUs1lGs30Zqrj0bCCcYAStrCaEVbwEJSSNuj
+	 sTqsziYKIKc50nG5CjrEVCr6tqgadK7U43Vqu3sRwu1yKjZOEP5bDgE3Ylaivv/UGbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797719707;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=SKhh5jb5Fcph//jLqrh9R8D7Cat7MnoQ1M0ya9kIUWc=;
-	b=woBMLcyeoM5GEEih+d6z2uwzzF5iQV0VzMDyEf/ZesdCwx37HjbNr5QfgfKBg7/b0oqs
-	 rtyNAdXxgZDDmQ+24IujG6rLcNR3qNZUCDxj+OQP5k135iT4eXETvdHUYIqroGWIPKP9E
-	 bzDmy8XT8cWZxeNSmMuQt0U6UOMHvRHn1zsNQCVsnvG84/sxetxiJn5ADxu75boyM2TzN
-	 aADkUxmRf1nRwHjfNfRok9iAtIa2trqXjXjDSQ56nhP/wCjf4ZbfrVjI80ehivaQt379f
-	 Uh1s7H9l6lsMpwRklDfZzO5noByL5t3PicFcoFQon+U6y5Sank7U+rmcYidCa+bufUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797726353;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=b1krRZIj74Y8TXzAa+pWJnQy3raGxs3BgvWE9OxgpoM=;
+	b=utaM3F4kS2fB9YNVS8WSPBUgT9aQRt2hGhiCYVAqMrz9KHfqpcDGtr/G67DUwBiwuNK1
+	 NU+afmEGwt5NKde0e0Xd43nMkwaKTjHnkj1tTIH1kHHiVLx3L1efznMvbJHx/IzsDlnAI
+	 S2nd2j6AXBjMR1rgVWYRxwobi+ojZaUf/yuRBbMbiNeHEha7D87AwIfCF9qXDrf5CLU7H
+	 u18VxleK+QKy23xSxDtKGn7hsnOzoz1pghpTN82BIESCbhCXdhMNlVitHvXlRHyNUqLXE
+	 QzJd/SHQxZmpDYxNIuNO/NDd0+Ac0W6j6zpADVOZRGNLyZFcYT9D2O1Fgy+0L2v3IVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=pJqMLxh7;
-	arc=none smtp.remote-ip=45.157.188.11
-Received: from smtp-bc0b.mail.infomaniak.ch (smtp-bc0b.mail.infomaniak.ch [45.157.188.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="sdanwRj/";
+	arc=none smtp.remote-ip=95.215.58.22
+Received: from mta1.migadu.com (out-22.mta1.migadu.com [95.215.58.22])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0617B606A32F
-	for <bpf@vger.kernel.org>; Sat, 19 Dec 2026 22:35:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0617B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A08606A32F
+	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 00:25:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72A08606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=pJqMLxh7
-Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jsK8c4ms4zPQX;
-	Sat, 19 Dec 2026 23:34:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1797719696;
-	bh=SKhh5jb5Fcph//jLqrh9R8D7Cat7MnoQ1M0ya9kIUWc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=pJqMLxh7TyIczp2fa0TXg/16VlrcaR/su9QS0lygKP3Jej+IT2IjdhIdtCd9/cOp8
-	 MypKFcPfKQIZWyJsF+1Xlvny0Tlb/D0eUUbbi6rEeAgBlGUBB9cYnsrnf9VvixpjpV
-	 5ZkvP6PJAf7oxebbCXKSBOal3TiuSDv2ByX83dB4=
-Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jsK8Z46gRzL8b;
-	Sat, 19 Dec 2026 23:34:54 +0100 (CET)
-Date: Sat, 19 Dec 2026 23:34:49 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: Paul Moore <paul@paul-moore.com>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, James Morris <jmorris@namei.org>, 
-	John Johansen <john.johansen@canonical.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
-	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-Message-ID: <20261219.phepheiYa2ih@digikod.net>
-References: <20261117101845.2523770-1-mic@digikod.net>
- <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
- <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
- <axwoL9x/q2WJSkvN@hallyn.com>
- <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sdanwRj/
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=YEB5xOaX2LuWEleawgOqbbyWs03avA5YwfnHnPMgiFY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797726349; v=1; x=1798331149;
+ b=sdanwRj/bx+ZzM0iQWeVMAnLO+XwRZPjvA5yOU3A4h3ZRsGrDEQiAC5o5t7fpOiA/XCbzfg4
+ LGQhW2dRhmEIBZw7RoQHJrz+HsSLRXYyzS8Zfk9iogw9BwgDcPkuTFKj9O5tJIXFdhPQXCqh8o3
+ dUY99fPKLjulpZz+CkzaxPHQ=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d0a794575060f1f9;
+	Sun, 20 Dec 2026 00:25:49 +0000
+X-Mizu-Trace-ID: d0a794575060f1f9
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: netdev@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Lorenzo Colitti <lorenzo@google.com>,
+	Aditi Ghag <aditi.ghag@isovalent.com>,
+	Martin KaFai Lau <martin.lau@kernel.org>,
+	bpf@vger.kernel.org
+Subject: [PATCH net] tcp: fix race with a child's owner in inet_csk_listen_stop()
+Date: Sun, 20 Dec 2026 08:25:36 +0800
+Message-ID: <20261220002537.114902-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -75,124 +74,180 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
-X-Infomaniak-Routing: alpha
 
-On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
-> On Fri, Dec 11, 2026 at 11:43 AM Serge E. Hallyn <serge@hallyn.com> wrote:
-> > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
-> > > On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
-> > > > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
-> > > > >
-> > > > > AppArmor, Smack and SELinux check the capabilities that guard their own
-> > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
-> > > > > Smack's ptrace rule) with cap_capable(), usually followed by their own
-> > > > > internal check.  They use cap_capable() instead of capable() on purpose:
-> > > > > other stacked LSMs should not have to authorize these capabilities,
-> > > > > which may mean something else for their security model.  This also hides
-> > > > > these capability uses from LSMs that restrict capability use in general:
-> > > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
-> > > > > from managing AppArmor policy.
-> > > > >
-> > > > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
-> > > > > it calls after cap_capable().  Only LSMs that implement this new hook
-> > > > > see these checks, so LSMs that only implement the capable hook are still
-> > > > > not asked about another LSM's policy, and the calling LSM's own capable
-> > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
-> > > > > the capability guards, so that BPF LSM programs can tell these checks
-> > > > > apart, and so that an LSM calling the helper can recognize its own
-> > > > > checks.  Landlock implements this hook in the next commit.
-> > > > >
-> > > > > The new hook changes nothing for current users of the capable hook, and
-> > > > > only adds a new BPF LSM attach point.  Calling every capable hook except
-> > > > > the caller's would not keep this property: BPF LSM programs attached to
-> > > > > the capable hook would start seeing, and could deny, these checks after
-> > > > > a kernel update, and the other MAC LSMs would be asked about another
-> > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
-> > > > > the same effect on BPF LSM programs, and would require every MAC LSM to
-> > > > > explicitly ignore the flagged checks.
-> > > > >
-> > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > > > > Cc: Günther Noack <gnoack@google.com>
-> > > > > Cc: John Johansen <john.johansen@canonical.com>
-> > > > > Cc: KP Singh <kpsingh@kernel.org>
-> > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > > > > Cc: Paul Moore <paul@paul-moore.com>
-> > > > > Cc: Serge Hallyn <serge@hallyn.com>
-> > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > > > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> > > > > ---
-> > > > >  include/linux/lsm_hook_defs.h |  2 ++
-> > > > >  include/linux/security.h      |  9 +++++++
-> > > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
-> > > > >  3 files changed, 58 insertions(+)
-> > > >
-> > > > My apologies, you had a couple of patchsets in flight with similar
-> > > > names and when I was clearing out my review queue I mistakenly thought
-> > > > this was superseeded by the patchset below (based solely on the name).
-> > > > I'll try to get to this today, this weekend, or early next week.
-> > > >
-> > > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
-> > >
-> > > I'm quickly skimming the code and descriptions and I thought I would
-> > > put this out for a quick sanity check: this patchset allows any LSM
-> > > that registers a security_capable_lsm() to enforce policy on other
-> > > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
-> >
-> > Yes.
-> >
-> > I was wondering whether there would be objections on those grounds.  But
-> > it's what landmark needs (well, wants).
-> 
-> Yeah, to be honest I'm kinda surprised this was even proposed, but I
-> guess it doesn't hurt to toss an idea out to see if there is any
-> interest.  However, in this particular case I'm not convinced the new
-> security_capable_lsm() hook has much value as it is currently
-> implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
-> behavior in SELinux at this moment (patch 5/6).
-> 
-> Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
-> is being introduced as a way of enforcing a capability check on a
-> specific LSM.  Unfortunately, the only LSM to register a callback in
-> this patchset is Landlock, and it ignores the LSM parameter, removing
-> the only thing that makes this hook unique, effectively turning this
-> into another security_capable() hook.  This is not a very convincing
-> argument for the new hook.
+A child is in ehash before accept(), so its socket lock can be owned
+while the listener is closed. Three owners are known:
 
-The reason for the separate hook is to preserve what the existing
-capable hook sees. These call sites deliberately use cap_capable() so
-that existing capable consumers aren't asked to authorize capability
-checks that guard another LSM's policy. Changing the call sites to
-security_capable() would expose these checks to those consumers,
-including existing BPF LSM programs. The separate hook keeps the
-commoncap check and lets interested consumers opt in.
+- the bpf tcp iterator, lock_sock() on every full socket
+- tcp_abort() from SOCK_DESTROY
+- sockmap, sk_msg redirect to a child added by a sockops prog
 
-Landlock applies the same restriction in both hooks, but the distinction
-is which consumers are called, not how Landlock decides. Landlock
-doesn't need the LSM ID, and I'd leave it out unless there's a concrete
-use for it.
+The first two have been reported a few times already, and sockmap hit
+it recently as well.
 
-> 
-> Even if Landlock incorporated the specified LSM into the capability
-> check, I'm not convinced this is a good idea, or even in keeping with
-> the basic concept of capabilities.  If Landlock wants to enfoce
-> capability restrictions on other LSMs, LSMs that have explicitly
-> avoided this in the past, I think Landlock first needs to convince
-> those other LSMs to use security_capable().
+In all of them inet_csk_listen_stop() does not take the child's socket
+lock. It only takes bh_lock_sock() and then disconnects and destroys
+the child under the owner:
 
-Wherever the kernel checks a task's capability to authorize an
-operation, that check should be subject to LSM mediation. That includes
-checks made by SELinux. A direct call to cap_capable() checks the
-capability without invoking the LSM capability hooks, so other stacked
-LSMs cannot deny that capability use at this call site.
+WARNING: net/ipv4/inet_connection_sock.c:1539 at inet_csk_listen_stop+0x7ad/0xc80, CPU#3: lsw/1027
+CPU: 3 UID: 0 PID: 1027 Comm: lsw Tainted: G        W           7.4.0-rc5+ #2 PREEMPT
+Tainted: [W]=WARN
+RIP: 0010:inet_csk_listen_stop+0x7ad/0xc80
+RSP: 0018:ffff88811130f8e0 EFLAGS: 00010202
+RAX: 0000000000000000 RBX: ffff8881083e4e00 RCX: 0000000000000001
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff8881083e4fc0
+RBP: ffff88811130f970 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000000 R12: ffff888113a0bc28
+R13: dffffc0000000000 R14: ffff88800d0fce00 R15: ffff888113a0b2b8
+FS:  00007ff673761740(0000) GS:ffff888164074000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ff673762060 CR3: 000000010daf2004 CR4: 0000000000770ef0
+PKRU: 55555554
+Call Trace:
+ <TASK>
+ __tcp_close+0xb64/0xee0
+ tcp_close+0x24/0xf0
+ inet_release+0x10a/0x240
+ __sock_release+0xaf/0x270
+ sock_close+0x18/0x30
+ __fput+0x360/0xa90
+ fput_close_sync+0xe6/0x1d0
+ __x64_sys_close+0x80/0xe0
+ x64_sys_call+0x2680/0x27e0
+ do_syscall_64+0xe7/0x630
+ entry_SYSCALL_64_after_hwframe+0x76/0x7e
+RIP: 0033:0x7ff67387a724
+RSP: 002b:00007fffa5bb9198 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
+RAX: ffffffffffffffda RBX: 0000000000000005 RCX: 00007ff67387a724
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000005
+RBP: 0000000000000040 R08: 0000000000000040 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000006
+R13: 000055ccaf7303a0 R14: 0000000000000000 R15: 0000000000000040
+ </TASK>
 
-In the SELinux case, Landlock would enforce the task's restriction on
-using CAP_MAC_ADMIN, not decide what a security context means or
-whether SELinux policy allows the operation. SELinux would still make
-its own policy decision. I'd keep SELinux in scope for the design
-discussion: the goal is to mediate the task's use of the capability
-without changing what existing capable consumers see or how SELinux
-makes its own policy decision.
+Wait for the owner: take the child's lock with lock_sock_nested()
+before bh_lock_sock(). The callers hold the listener's lock, and the
+order, listener then child, is the one the comment in tcp_fastopen.c
+describes. Destroying a socket with its lock owned and releasing it
+afterwards is what tcp_close() does.
+
+BPF is the exception, it can't wait. bpf_sock_destroy() on a listener
+gets here from tcp_abort(), inside the iterator prog. So skip
+inet_csk_listen_stop() in tcp_abort() in BPF context and call it from
+bpf_iter_tcp_seq_show() once the prog has returned, the listener's lock
+is still held there. The accept queue can't change in between: accept()
+needs the listener's lock, and inet_csk_reqsk_queue_add() drops a new
+child when the listener is not in TCP_LISTEN.
+
+Other options:
+1. Fix the owners one by one. This was done for one race in
+   tcp_abort() by commit dbd62ad55a4c ("tcp: avoid double destroy in
+   tcp_abort() of an unaccepted child"), which notes that the WARN can
+   still trigger.
+2. Let the owner do it from tcp_release_cb(). It needs a new deferred
+   flag, and the listener and the req must stay around until then.
+
+Fixes: c1e64e298b8c ("net: diag: Support destroying TCP sockets.")
+Fixes: 4ddbcb886268 ("bpf: Add bpf_sock_destroy kfunc")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+ net/ipv4/inet_connection_sock.c | 12 ++++++++++--
+ net/ipv4/tcp.c                  |  4 +++-
+ net/ipv4/tcp_ipv4.c             | 11 ++++++++++-
+ 3 files changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 1404f2132e84..395fdad0a621 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1515,6 +1515,12 @@ struct sock *inet_csk_complete_hashdance(struct sock *sk, struct sock *child,
+ 	return NULL;
+ }
+ 
++/* MPTCP locks the listener subflow with SINGLE_DEPTH_NESTING */
++#define INET_CSK_CHILD_DEPTH_NESTING	2
++#if INET_CSK_CHILD_DEPTH_NESTING == SINGLE_DEPTH_NESTING
++#error "The child requires its own lockdep subclass"
++#endif
++
+ /*
+  *	This routine closes sockets which have been at least partially
+  *	opened, but not yet accepted.
+@@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
+ 		struct sock *child = req->sk, *nsk;
+ 		struct request_sock *nreq;
+ 
++		sock_hold(child);
++		/* The child is in ehash and can have an owner, wait for it */
++		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
+ 		local_bh_disable();
+ 		bh_lock_sock(child);
+-		WARN_ON(sock_owned_by_user(child));
+-		sock_hold(child);
+ 
+ 		nsk = reuseport_migrate_sock(sk, child, NULL);
+ 		if (nsk) {
+@@ -1574,6 +1581,7 @@ void inet_csk_listen_stop(struct sock *sk)
+ 		reqsk_put(req);
+ 		bh_unlock_sock(child);
+ 		local_bh_enable();
++		release_sock(child);
+ 		sock_put(child);
+ 
+ 		if (!has_current_bpf_ctx())
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index f4a0afa862ba..4375d2d680c9 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -5174,7 +5174,9 @@ int tcp_abort(struct sock *sk, int err)
+ 
+ 	if (sk->sk_state == TCP_LISTEN) {
+ 		tcp_set_state(sk, TCP_CLOSE);
+-		inet_csk_listen_stop(sk);
++		/* bpf_iter_tcp_seq_show() does it after the prog */
++		if (!has_current_bpf_ctx())
++			inet_csk_listen_stop(sk);
+ 		listener = true;
+ 	}
+ 
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 216339cea9bc..dff823577590 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -3282,6 +3282,7 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
+ {
+ 	struct bpf_iter_meta meta;
+ 	struct bpf_prog *prog;
++	bool listener = false;
+ 	struct sock *sk = v;
+ 	uid_t uid;
+ 	int ret;
+@@ -3289,8 +3290,10 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
+ 	if (v == SEQ_START_TOKEN)
+ 		return 0;
+ 
+-	if (sk_fullsock(sk))
++	if (sk_fullsock(sk)) {
+ 		lock_sock(sk);
++		listener = sk->sk_state == TCP_LISTEN;
++	}
+ 
+ 	if (unlikely(sk_unhashed(sk))) {
+ 		ret = SEQ_SKIP;
+@@ -3312,6 +3315,12 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
+ 	prog = bpf_iter_get_info(&meta, false);
+ 	ret = tcp_prog_seq_show(prog, &meta, v, uid);
+ 
++	/* The prog may have aborted the listener, see tcp_abort().
++	 * Close the children left in its accept queue here.
++	 */
++	if (listener && sk->sk_state == TCP_CLOSE)
++		inet_csk_listen_stop(sk);
++
+ unlock:
+ 	if (sk_fullsock(sk))
+ 		release_sock(sk);
+-- 
+2.43.0
+
