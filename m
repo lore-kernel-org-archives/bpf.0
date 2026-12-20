@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787598;
-	b=z3XqdRml4rk2SjsDkq26RNghMDIPG64cJk3WLACmaJkibFXrWHPY8RGx0XdsXgyWm8jS
-	 k5UnkZblHPHwGwClfXXFT01cKv8sA63n4xq6GN39Hr66F2y32fbJ9Z2IT0R9vUt/Zpmrw
-	 6CqkhtauPFoUS6OiK+egBCkCe3xI2ckk7gIPG2GSscXH4xxpzVhUbzKJnl9KlxopGFGf1
-	 KcQX5kXhKBXaDwSeLg4wJrggjfgInjQftYtNt6Dm5fHIk9YC8iSDVXIfBHMuQSwe1tHLt
-	 2m1BRnnoeWo3Vl8hCoCTg1b1QoUJ3Vv2tR5kp57831EV9Dxy7M0ATSHtuTfc+Ssk0DA==
+	t=1797795542;
+	b=rmqJcgJ10TQgPTE5rqnVpbcjhnh1AY81/X4/necC32ACQe5Cufnyi/4poUftBIAALEkX
+	 bKLTV2fUpbpu9fyPVNMkBrb4PVEg7cm/bRwhsZGkbb3Wfc8GluwPTb2+gKty3NJxTkSon
+	 +gJ+l5YjFO7LPQ3pTvgiH7bqV7NXtT/8yZQvp6I4EoAqV7GunjZi1rBak8VUH06dTyaxa
+	 05wqTwI6Ccw2gtCnVdcU+UN//+5F7X2cPXEoOBRE0wZ7HjhqzbUbQXEAFV2mMQwheY7H8
+	 HDu2Nv270RmsYTTU8YTUPXD24rkVy2DEKWK8fOaDL5AsAv88OsF1/jmhaS3mLqGw2Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Vo2YlbY2D6/NXotVfbopJb1CoC22xTCISvuTrQYRM+c=;
-	b=Urr5Ft3vO6s1RwfoGJA69/OtTh8QVtAnzg4VrTrh8Rk/vWCNcn8gB2vO3NfLCJoXHvjU
-	 vLbZ8O5kzEtPCRjnuYu2tsKqe5AiCPfMo2mp+mjG4j9WUxcLankd7HeHOdRc2p0ms+NAS
-	 B3QoqnJvCtYsbyhKvWQ5TujEUCTq6nc1CXm1dXLLrEsfgX838UmvwQRo6BAlifpcrbK0+
-	 7bAQZyBPWRvf2FuclF+jF8pJRV5OoxLceMpsd7ASiMGhRWCkBPakVrbibhx7mytLoIOBr
-	 5lCPmwmHah7WIgQHzJmyjhVTTOiZd18+uyZ7N9M7Z3qwKbM4DGCDi4XvDPNyI5U9Z9g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZK2oxLVx/VGSYx71wZ79zxdhM5v3/JG+bqgCfyoboQ4=;
+	b=GL/lajG0i6LFRFagFzXCaJYr29rFbK6XMXG1ErMkgwnd1NE+tChmvlvzCgKHbPQgiYCD
+	 BEcj+fP9uYLfioyZ1IyC10SMFG3FF54nu4hwqKabePWGQMn4kDY/19czMWPXXv68WdOiG
+	 qcQUeFa34BJhxsSCn/kMvCHCLRsoDpafMcTdHeSr+LnS34OD+hNBag7diMN4UATlQSNJH
+	 QZSsZmyPtI/ZxR++l5sswzN8TuqdHpy/qYWuG3SNdKlbG3MR658bc8DrTweLhfaHoh/ts
+	 YEGSkl6M1XrjhXXQKjL6AFJdXC/wsZTAClgoEIuxSUyQc3FB56Yu/sbpBFKFaRsGCLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHCI7UkF;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xT+ATzJ+;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D809606A31A
-	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 17:26:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D809606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321DD606A31A
+	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 19:39:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 321DD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHCI7UkF
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so15956025e9.0
-        for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 09:26:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xT+ATzJ+
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b9ad194012so588240a91.0
+        for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 11:39:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797787597; x=1798392397; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Vo2YlbY2D6/NXotVfbopJb1CoC22xTCISvuTrQYRM+c=;
-        b=BHCI7UkFPxNi8gR+HVYHsbmwOutlrGAe/Yce/kmIXaNDgidgG8I5sj4sntb2zr7x/Q
-         gswpc6DC9QKBFJNS7NIArD9yvNYeu1omndM6bU6vfuacki47KfOw3EsXTzkC0/7owXEf
-         b1K1XHqJ1vmsnfydhoR8/e2wqJTNRCgY0d3TxxIDrxHFVYbnAiOwixeFjgB+n4zyNxVF
-         3qWEWkdf8YsEk0v1tv4cqCGCm0UbXgP2G76rSr7o1q9UUayH9TX+uZHEoIAciKcexVq8
-         mwI0o9oVg+8k5MlVU8bnUdAT3niWTba5zsRplloizNX/3upH1rSvptbqBdVA16KkM5Tf
-         U9YQ==
+        d=gmail.com; s=20260707; t=1797795541; x=1798400341; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZK2oxLVx/VGSYx71wZ79zxdhM5v3/JG+bqgCfyoboQ4=;
+        b=xT+ATzJ+jkgFIVdkPhDhfdfl2E3Fec8Q3n6+GLvPFtikJF9oXroG+kaRZ5UzgYwHQu
+         EwpgxSo/9unlbMXdtcHs4tNF0XFtmRLl/rNFlmUe2oZg+0gR/fE0KZIrIemMZy7P2z2/
+         UMWQ10wbZTuOhsv7W3hkfapKl4tXf468ispLUymGllrUb5/FJzmrleatl2oCe/JVNIqN
+         GBGGPO8YrnzXi3kF3EJeA0o+jkcEzV0pYV7Vtie5QWhe8SthtgQGY37KNxFh/K+6RILX
+         7giBqoKAigoUJt7mBmSQdizfpkv3xmcTKeP2Ab6sSCgPtNHmGPbtSj3q0g5zKe8NI+WC
+         rCvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797787597; x=1798392397;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797795542; x=1798400342;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Vo2YlbY2D6/NXotVfbopJb1CoC22xTCISvuTrQYRM+c=;
-        b=SeNXHOLaf6pwmDK7s7Yavk4jG7rPlx7bA8bIfTnm7PkeXoMpcQS/fswqMQZQwOrLkm
-         yH6W74voA7Xp0JV4NSESYivRtqrc1ljhGBRtwFXkmBGIkmzPdm0F7k+opJPsfdSRukxQ
-         n8DbPWdjsg0h2nj1juqyBtoFMkRwTibRhE4UaHWe8sVbeLGK4QLBvQMjYAqCOFOC43q1
-         01HSPuhYD+oWBNGx+uo7PuK4KLziaP6ZyXg5ZKh/OfCnlGja7TtqKpdhYpMHQeCWnBF9
-         1v+RGY3B0Ztxx+FPCdEYymjV13spB/P0mjz9mhyUTjbkyW8dVwaBnij3YxCAM6Lf6U3B
-         M/Mg==
-X-Forwarded-Encrypted: i=1; AL+hErFJGmhj3ZrqBQwxDcF58ZyO4DMG61hdx8mICVPWtvNNj29E9fU98FLEXDdxqzztnidkFuw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3nxOs6qVcETKD7uUwX8y5OEMJnk07nWnJ/7/QO5+WcbjOpAX3
-	DB78xI3+GVaGmVezC0orK5c2j+WlTPRR8VA+pA5FjdmhsLSsk0xH5iPx
-X-Gm-Gg: AZFdTZcEBNxVfePbYaa5KjE/OQKcKg8oHyUirjZ7v2Wsfn73w2S6W0+eDj8tCKsnC0Y
-	4eClCl48yTIAZp0DFdhgwiiqs3A5BXMd4RKAxEVS7T9PXp/HFLcGa5Xt4CsCi/eB81LsY7Fnm/y
-	taZm0u9/FxSyA0+I4EzHpy8rWlln6eOzhGzByO0cD9bVGS87GKOuhs9Slq+4Y4Tu6J5hIlIncJP
-	BVU8UxwWKPZKUcazWtKAOnUBRzabUSvCib+98jA12VMR+6s9PZaqUbf15PvUpEkCxR6HR+xC6JJ
-	BeifY/YivnpJhZEbQsCxxzYBfQ4ASEjKEgl1B4Ik6UEJZ38M3pTDGXrH1Y1bXk4OSY2dyq3Shqr
-	ZZ3vswBLfnbrwOPHt2jTuOVbdfrpRP9RHRTJICw6fxN3zAaoh6pwRz09uAYChLIIEI7ZEY6wvef
-	KyyMEQsLyiaXwee7us8dRqkzuMyQn/mQZsKjYN9A7YjxU9qC/rYkMUCUBLHK6blTwrWtMI4+Ens
-	vUly7//LJZYnjUTvswqfdMt9igwsn0BNMRskrN5wRArm/+eI33+EWuqId0WL0/k4fqScdIStBJF
-	unYsxbiZQ+sanu4iLDPMOGb1XA83+V3OwIVu/FaUC9x7IGPUCeCLDyX9aivF2pzIoNxKOvMEBPW
-	qzrvWtSDxUllDU03JooTn55f4fRD3BLr3Ng==
-X-Received: by 2002:a05:600c:5248:b0:4bd:999d:9a99 with SMTP id 5b1f17b1804b1-4bdb2575f87mr90385965e9.8.1797787596600;
-        Sun, 20 Dec 2026 09:26:36 -0800 (PST)
-Received: from ?IPV6:2a02:8109:a307:d900:43b0:a42f:f5c2:e298? ([2a02:8109:a307:d900:43b0:a42f:f5c2:e298])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm155657295e9.12.2026.12.20.09.26.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 09:26:36 -0800 (PST)
-Message-ID: <fd7c5e7d-8188-4590-b559-f0651bb467bc@gmail.com>
-Date: Sun, 20 Dec 2026 17:26:35 +0000
+        bh=ZK2oxLVx/VGSYx71wZ79zxdhM5v3/JG+bqgCfyoboQ4=;
+        b=sLGf3REQuug5XQhIRHQ5jcUkmzNdSOt/HwcZJDYjz+ptsx7iOaXIlxBqw1TnZoj8+J
+         WtUlyroFmFy4ynW3p+9s9UKEauPsCtcD8EY4oclgjwPcEqsFjQHpS6tWxbOrDg5lD1xv
+         1CrkZjCPSIJvEHumHjRSTqtRUniXUJ8ysCXIdCJJG33d4ko8P6/12ukezqhBe55fCWPF
+         jBFqjlSFqHB5Wmht9jx4Tpp2v/8WabDsEisgUbqSwzZs2UGJbRXdyfRTFrrJI2YIl+Aa
+         ECYtr7ptGJeUm4U6FbBrFWO/j4nXRQc4VjPAcKx5e6pHKm0DX07JOs2mOsCwLjJjKRD+
+         0R1Q==
+X-Gm-Message-State: AB4q+uEz3EGMnXjeXIfJ46E3KdZDpFcpymPo9XdaoJUSnnfWiGsqwD8m
+	R3r8ocSMWWpBu1kLAn9cDDGljMHEGEjiLS9BxfvllymH1pWCHeUFhecm8WE54m8w
+X-Gm-Gg: AZFdTZcXPbPoOhWGTDC/2Gx7o9Lewy+wh5mGnSYQAcZ11ttlJoYm5D552WOez7cC9jd
+	9fQjvL7mBXSdIOcpMb6vcDPkUMdZNMI54dDuxpD6XaxDyLlwTkXiz5s5CLAFXXFCjUq/98vBtXw
+	HFqL3PWIA4IyosquCLGFpld5rH+xIaPcJS0JPTpmO2eB72SG5uNBV3GLpM02D7my4cY1cKYMb4f
+	nJEfEiLa7JCe5igMgmg+BJpx9Fpmy8Ey5xsGbblY/QUWRFJa9I0m6IWjPkIEmlqyihzt3AvSl1y
+	C6ckUGftkJf+QMhqKUz4DPXk988L3QEAdRmQPdZmnaD8RzXLfgbXZaAyUEregYW3496wXL0Qos2
+	jylW3rPExjNPSwZWFAKJY78lEpKSa1A263BB/G3ApgQGaOQSJQaw71DNz1BgvUWm5DrTI7RSJyW
+	4bV+woho0a+HcZ+N2kgSnzOnJ7cUi0EmHLBc8sK8XtnoiW+gTlJBGxSzMT/oR6cAyrSHccPUN2l
+	y0Dw0bkkovvsKToHOceYOl/W4a1EZ9x152YXs3sjK1RSyGS8XX2FfnuukMQHerPub+uy30V/Qj7
+	djjobm43tPiZGQSa/u60S1SiAe0MtDAeSJ6UM8+iZCbzuEIA1YNEIc5/u9seom2OUlqkch2rJw8
+	R/hJDttvL1yxSniK68MhlJ1n/h0f33I9sbWS3Z+5+2IamUpGp5yqxgq1a6DE=
+X-Received: by 2002:a17:90b:5107:b0:3b9:9dff:b5e8 with SMTP id 98e67ed59e1d1-3b9b3c23eecmr3401824a91.48.1797795541512;
+        Sun, 20 Dec 2026 11:39:01 -0800 (PST)
+Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm7880637a91.6.2026.12.20.11.39.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 11:39:01 -0800 (PST)
+From: Swarn Priya <priya13swarn@gmail.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Swarn Priya <priya13swarn@gmail.com>
+Subject: [PATCH bpf-next v3 0/2] bpf: Fill a narrow read from inside an 8-byte scalar spill
+Date: Sun, 20 Dec 2026 11:38:43 -0800
+Message-ID: <20261220193845.4016153-1-priya13swarn@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,128 +106,66 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 2/3] libbpf: Find fd_array_cnt and per-CPU
- data with a narrow BPF token
-To: Eduard Zingerman <eddyz87@gmail.com>, bpf@vger.kernel.org,
- ast@kernel.org, andrii@kernel.org, daniel@iogearbox.net, kernel-team@meta.com
-Cc: Mykyta Yatsenko <yatsenko@meta.com>
-References: <20261217-token_narrow-v3-0-1a0032f1df47@meta.com>
- <20261217-token_narrow-v3-2-1a0032f1df47@meta.com>
- <db75f00c8e2643040c76af8ff62c2117a721955b.camel@gmail.com>
-Content-Language: en-US
-From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-In-Reply-To: <db75f00c8e2643040c76af8ff62c2117a721955b.camel@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+
+A read of 1, 2 or 4 bytes from an 8-byte scalar spill gets the spilled
+value only when it starts at the low end of the spill; at any other
+offset it gets an unknown scalar. clang -O2 emits such reads, for example
+for a struct passed to a bpf_loop() callback (patch 1). This series fills
+such a read with the spill shifted right by the position of the read, as
+Alexei suggested in his review of v1, and keeps a constant 8-byte spill
+whose low half is dead.
+
+Testing, on x86_64 with the selftests config, bpf-next 6eb627effe3d
+with and without the series:
+- The bpf_loop() example of patch 1, built with clang -O2: rejected
+  without the series, accepted with it.
+- test_progs, test_progs-no_alu32 and test_progs-cpuv4 -t verifier:
+  only seven groups fail, in the same way with and without the series
+  (verifier_ctx, default_trusted_ptr, kfunc_uninit, kfunc_uninit_multi,
+  private_stack, tailcall_jit, zext: they need bpf_testmod, which does
+  not load on this machine). At patch 1 alone, verifier_spill_fill,
+  verifier_trip_count and verifier_equations pass.
+- veristat over the clang-20 objects of bpf-corpus (all projects,
+  239104 programs): the same 233325 programs load with and without the
+  series. 24 programs need fewer instructions and 29 fewer states (the
+  largest change: retsnoop retsn_inj_*, 6646 -> 6430 insns); no program
+  needs more.
+I have not run the series on big endian.
+
+Changes in v3:
+- Move the change of imprecise_scalar_spill_half_dead from patch 2 to
+  patch 1, so that test_progs passes at each patch (review of v2).
+- verifier_trip_count/spill_64_bits_fill_32 is accepted on big endian
+  too: it reads the high half of a spill of 0 .. 63, which patch 1 knows
+  to be 0. Expect success on both byte orders, in patch 1 (s390x CI of
+  v2).
+
+Changes in v2:
+- Drop patch 2 of v1 (a 4-byte spill into the half of a slot closer to
+  FP). It lost the equation of a 4-byte spill and was costly to verify.
+- Replace patches 1, 3 and 4 of v1 with Alexei's diff: any fill inside a
+  spill is the spill shifted right by its position, on either endianness;
+  a constant 8-byte spill is kept when its low half is dead.
+- Put the bpf_loop() example in the commit log of patch 1.
+- Write the three new selftests out without a macro (checkpatch).
+- Drop the RFC tag.
+
+v2: https://lore.kernel.org/bpf/20261220081215.3950615-1-priya13swarn@gmail.com/
+v1: https://lore.kernel.org/bpf/20261207212227.1207691-1-priya13swarn@gmail.com/
+
+Swarn Priya (2):
+  bpf: Fill a narrow read from inside an 8-byte scalar spill
+  selftests/bpf: Test narrow reads from inside an 8-byte scalar spill
+
+ kernel/bpf/states.c                           |  3 +
+ kernel/bpf/verifier.c                         | 33 +++++----
+ .../selftests/bpf/progs/verifier_spill_fill.c | 73 ++++++++++++++++++-
+ .../selftests/bpf/progs/verifier_trip_count.c |  7 +-
+ 4 files changed, 100 insertions(+), 16 deletions(-)
 
 
-
-On 12/19/26 5:27 AM, Eduard Zingerman wrote:
-> On Thu, 2026-12-17 at 02:54 -0800, Mykyta Yatsenko wrote:
->> From: Mykyta Yatsenko <yatsenko@meta.com>
->>
->> The fd_array_cnt and per-CPU data probes load a SOCKET_FILTER program.
->> If the token does not allow this program type, the load fails with
->> -EPERM, and libbpf marks the features as missing.
->>
->> The kernel checks the attributes of BPF_PROG_LOAD before the token, and
->> a kernel without fd_array_cnt returns -EINVAL. Thus -EPERM with a token
->> means that the kernel knows fd_array_cnt.
->>
->> Only a kernel with per-CPU data accepts a DATASEC value type for a
->> PERCPU_ARRAY map. Thus after -EPERM, create such a map with the token.
->>
->> With a token, libbpf now binds the arena of an object to each program,
->> as it does without a token, so each program needs CAP_PERFMON and the
->> JIT.
->>
->> Suggested-by: Alexei Starovoitov <ast@kernel.org>
->> Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
->> ---
-> 
-> Tbh, both checks seem to be fragile.
-> 
->>  tools/lib/bpf/features.c | 31 +++++++++++++++++++++++++++++++
->>  1 file changed, 31 insertions(+)
->>
->> diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
->> index 0367fe520a74a..f94a493c01c76 100644
->> --- a/tools/lib/bpf/features.c
->> +++ b/tools/lib/bpf/features.c
->> @@ -111,6 +111,9 @@ static int probe_kern_fd_array_cnt(int token_fd)
->>  	prog_opts.fd_array = &map;
->>  	ret = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, insn_cnt, &prog_opts);
->>  	close(map);
->> +	/* the kernel rejects an unknown attribute before it checks the token */
->> +	if (token_fd && ret == -EPERM)
->> +		return 1;
-> 
-> Dependence on the order of the checks is not really future proof,
-> e.g. commit [1] changed the order in which checks are applied and
-> error codes are returned already.
-> 
-> Additionally security_bpf() can return -EPERM early in __sys_bpf() and
-> it can filter by program type too.
-> 
-> [1] 1d28635abcf1 ("Move unprivileged checks into map_create() and bpf_prog_load()")
-> 
->>  	return probe_fd(ret);
->>  }
->>  
->> @@ -696,6 +699,32 @@ static int probe_bpf_syscall_common_attrs(int token_fd)
->>  	return probe_sys_bpf_ext();
->>  }
->>  
->> +/* PERCPU_ARRAY takes DATASEC as the value only in a kernel with per-CPU data */
->> +static int probe_percpu_datasec(int token_fd)
->> +{
->> +	static const char strs[] = "\0.percpu";
->> +	__u32 types[] = {
->> +		/* .percpu DATASEC with no variables */
->> +		BTF_TYPE_ENC(1, BTF_INFO_ENC(BTF_KIND_DATASEC, 0, 0), 8),
->> +	};
->> +	LIBBPF_OPTS(bpf_map_create_opts, opts,
->> +		.token_fd = token_fd,
->> +		.map_flags = token_fd ? BPF_F_TOKEN_FD : 0,
->> +		.btf_value_type_id = 1,
->> +	);
->> +	int btf_fd, map;
->> +
->> +	btf_fd = libbpf__load_raw_btf((char *)types, sizeof(types),
->> +				      strs, sizeof(strs), token_fd);
-> 
-> Note that this probe loads BTF and this command can be rejected by
-> token configured e.g. as follows:
-> 
->   .allowed_cmds    = bit(BPF_MAP_CREATE) | bit(BPF_PROG_LOAD),
->   .allowed_maps    = bit(BPF_MAP_TYPE_PERCPU_ARRAY),
->   .allowed_progs   = bit(BPF_PROG_TYPE_CGROUP_SKB),
->   .allowed_attachs = bit(BPF_CGROUP_INET_EGRESS),
-> 
-> BTF is not a requirement for creating BPF_MAP_TYPE_PERCPU_ARRAY maps
-> or using such maps from BOF programs.
-> 
->> +	if (btf_fd < 0)
->> +		return 0;
->> +
->> +	opts.btf_fd = btf_fd;
->> +	map = bpf_map_create(BPF_MAP_TYPE_PERCPU_ARRAY, "libbpf_percpu", sizeof(int), 8, 1, &opts);
->> +	close(btf_fd);
->> +	return probe_fd(map);
->> +}
->> +
->>  static int probe_kern_percpu_data(int token_fd)
->>  {
->>  	struct bpf_insn insns[] = {
-> 
-> Mykyta, previously you suggested iterating through all the program
-> types present in the object, did you decide not to pursue this
-> approach?
-
-It's too complex in general case: you need attach type, sometimes
-attach target, sometimes you need to return value different from 0
-from the probe. An object may not have programs or just struct_ops 
-programs.
-
+base-commit: 6eb627effe3d01088c29ad34b9d9434141efd8a3
+-- 
+2.53.0
 
