@@ -1,79 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771694;
-	b=Pdh0nXr3PKPD/gP7Xfm9hXb9Jb9nghYyBYMmG2P/t++ITfqeIB2v9e6VlH3vvcB6xZKS
-	 UCS7HtK0hUim7Ny46U/MNb9zG4WAm6sc5P2pQzDFMyWBJZSxBMJ5HvE1jvwC8Ix2DOdme
-	 ExFyPevHnr4imb08qYcc8Q/N/A7uddZVC1/AC7+EMTSKKdJ478v0zpZcle+hri+Jbmz3w
-	 TyekjpD5NK/GQK0lTf2X+klylDA1NcuO8D6KFbLq9MBmxQG5SzK3IhO8veQU4lUVZtoAV
-	 t/L2S6KGd12ZNhQhVTDT4RE0mxmtmyvqm++QroB7OBR90HwKbLDyhtDkyuWGXrqxYvQ==
+	t=1797773513;
+	b=W71x1sJAcjshgghdvtryiGFJ2+aIeL5dan+QVK/IC+TcIg7zzyRYru3lBP3ehgVvUPaG
+	 ERAGCNGxj99AWTUSJsU7Sml4yexhKTK2YB17N1Gi++MA/eWshTRFo8SqLBvK7CmIU/DAn
+	 y6K3pldYFKlbqA9BTIBPW0FTEb19wHOvf2PGHd9ZtegrmalStS+GHWtdxmfWxtAh3XW05
+	 CWqMOS6IldG0DmtNUF/gl+CKhQfs05cfnMiSYiRKqGBjhN1YlA3RZSGO4ICDmwCGdZWb7
+	 AZpk7GAa+b04vvaaK7U19op3dpYeAk/ngR75u0WeCDKiCQRE27EvxqBmbZzz9WvpZzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771694;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=l58hrJRZ+84sbSUahsUyPpgtPSXUYooTH09Oo1q7XcY=;
-	b=Slw+aRasU42au17dHkkacc99jtA+YRj8RNdjdy/l4vyvLKVhM5RODwVOw3RL+NToPAde
-	 uAkJV5T3NnWjugULtlh2b++wOrXF6gYPqi9IFAplxkTzMLM51Z8kCXM92VssOB3D3Bbm2
-	 lE2XLQu3uj36Z4kGnjgay1pvUE4wLu4ycZ+fhaF9ca3io+gXvPM7+NOWJJpsVb2sOaDZy
-	 JN+sPFwKWhDGzxyh/CL9FEv+0L6GHoysL3kdrVg7lfC8LRhxB8cWnXgKEyXIX4/acyNqY
-	 lKwp3AssX78N/d1ocbZt/kFJT1rmXWArR+bmVYbgEQ05qkqlO5A7Z/TJX7j4tktWtbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797773513;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ugygqCd51PS8grZAnf/C0HXIYZZd7wGyrJKl79wdQdI=;
+	b=DEAefaDcA40yYJhuBed8DdORC0VYtdhzPjmdgqKg4JVD+ZUd9hibOFnLjnuE3g8sZsvs
+	 Rd99SQEkATCdE2So0aL3i2Lz2tP12kd1xrDrNZNL38m8m4+NPk/SUuGn705LiPHowC5Qm
+	 338ztOFpAj/PMIpeM3wXKlK6OjD20nm28uUow5Sm23O8cAyi/zmiIVp1vtW4d6K2RScM3
+	 mgPWQ+DaecrWDg4E7AwD1vq3nHhJ0FWtUDg/RRKYfYVCFiBoL/n/67dBoRV5vRU94NgbU
+	 E0eR8VFfeJe8J7CUJxKqu1QGOpSnyeF8K/+iknLCEYXzP74v8gtU/F9vFfK4to6I53A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=mVtO5bN4;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10512606A31A;
-	Sun, 20 Dec 2026 13:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10512606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXDCeNpG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDB4606A31A;
+	Sun, 20 Dec 2026 13:31:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=mVtO5bN4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=mVtO5bN41K04KzQSI23FH5Mb/2jUXlpubevq6xFNHH1VMZQ/cHxCOprJQ9qgnxIxE1OumeJ4yZHMf
-	 r/0Rg/GO3JOtldp1fgR6oU1dLgwryMm2CZZvM67lE4L1CAWd+Cdfez3zeC+XVS/e46YdhynW8bEGII
-	 S9Uc4KQc9isqtph0=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b27d1a1678-d2f1d;
-	Sun, 20 Dec 2026 21:01:23 +0800 (CST)
-X-RM-TRANSID:2ee46b27d1a1678-d2f1d
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b27d18ee6d-ce094;
-	Sun, 20 Dec 2026 21:01:22 +0800 (CST)
-X-RM-TRANSID:2ee46b27d18ee6d-ce094
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	bpf@vger.kernel.org
-Subject: [PATCH net v4 0/3] virtio_net: restore the receive filters and XDP on resume
-Date: Sun, 20 Dec 2026 05:01:00 -0800
-Message-ID: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXDCeNpG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA50B1F000D9;
+	Sun, 20 Dec 2026 13:31:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797773513;
+	bh=ugygqCd51PS8grZAnf/C0HXIYZZd7wGyrJKl79wdQdI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XXDCeNpGCSsgCosEVn1Y6BbwjiBzD5FLYNGoQv0Y4lM8VMW1M2IpekfkA01p1sNR1
+	 P41chL2ENs0d0vKOAZ5EXJxczvDhoxFdr2ghRvo/HAtc0CP3Cewrb8cCTbRKB7Hc3K
+	 rF455KFRvC7ymF8TuJv5lSfpYbmrPn6jLlBNmETsLPt/nIKWv8zJzx54A/5DrZm7UP
+	 kmxQuivGaCw3FWm6LYbsrq7I4MUkIxUp5teZ8qPO+w2ICu9t1ey1mff7pi6h7PM6r1
+	 MbJgP2AhJwYWZh2ZDX21Fo7JhHXe4Wq+8Ql1/frvXK/zBQ5rWzgxpQ7qke3j/ubNLM
+	 85xL6JEQa1N4Q==
+Date: Sun, 20 Dec 2026 14:31:42 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	John Fastabend <john.fastabend@gmail.com>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Petr Pavlu <petr.pavlu@suse.com>, Daniel Gomez <da.gomez@kernel.org>, 
+	Sami Tolvanen <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Samuel Wu <wusamuel@google.com>, 
+	kernel-team@android.com, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v5 0/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME and
+ KALLSYMS_QUERY_BY_ADDR ioctls
+Message-ID: <20261220-ertrugen-insgeheim-kopfsache-57a7f10df47a@brauner>
+References: <20261211013215.2443888-10-wusamuel@google.com>
+ <20261218-imstande-beiwohnen-entnimmt-732463346627@brauner>
+ <DNNZXDNUC1BF.HHNHER7BQFBM@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,49 +71,17 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <DNNZXDNUC1BF.HHNHER7BQFBM@gmail.com>
 
-A virtio_net interface can lose traffic after suspend/resume: the reset
-restores the default MAC address, empties the VLAN filter table and drops
-an attached XDP program, and the driver doesn't put them back. Patch 1
-restores the MAC, patch 2 the VLAN table, patch 3 keeps the XDP program.
+On Fri, Dec 18, 2026 at 08:23:47AM -0800, Alexei Starovoitov wrote:
+> On Fri, Dec 18, 2026 at 11:14 AM Christian Brauner <brauner@kernel.org> wrote:
+> > [3/8] bpf: Add bpf_kallsyms_query_name()
+> >       https://git.kernel.org/vfs/vfs/c/be3b1d4466a6
+> 
+> FYI there is a conflict with Emil's
+> commit eb7f20bd44b7 ("bpf: Speed up kallsyms dumps") in bpf-next.
+> It's one trivial hunk in include/linux/filter.h.
 
-Tested with s2idle on arm64 (TCG), KASAN and lockdep on, 8021q as a
-module. Before the fixes, after resume a new unicast MAC, a VLAN device
-and a VLAN-filtering bridge (8021q.ko not loaded) each got 0/5 ARP
-replies; with them, 5/5. With XDP_DROP, ping gets 0/5 after resume with
-patch 3 (5/5 without), at 1 and 4 queue pairs. v2 was also tested with S3
-and hibernation on x86 (KVM); not repeated since. The restore error paths
-and a detach while suspended were not tested.
-
-The issues were found with the help of an AI coding assistant.
-
-v4:
-- patch 3: Cc: stable, since leaving xdp_queue_pairs set without a
-  program after resume lets "ethtool -L" trigger a TX watchdog, block
-  further attach, or divide by zero in virtnet_rss_update_by_qpairs()
-  (an oops); reported and Tested-by Kees Cook.
-- patch 2: move active_vlans to the cold tail of struct virtnet_info, and
-  keep restoring the remaining VLAN IDs if one add fails, matching
-  ndo_vlan_rx_add_vid() (Sashiko).
-- Tested-by: Kees Cook on the series.
-v3: https://lore.kernel.org/netdev/20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com/
-v2: https://lore.kernel.org/netdev/20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com/
-v1: https://lore.kernel.org/netdev/20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com/
-
-Haishuang Yan (3):
-  virtio_net: restore the MAC address on resume
-  virtio_net: restore the VLAN filter table on resume
-  virtio_net: keep the XDP program across suspend
-
- drivers/net/virtio_net.c | 146 +++++++++++++++++++++++++++++++--------
- 1 file changed, 118 insertions(+), 28 deletions(-)
-
-
-base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
--- 
-2.43.0
-
-
-
+Thanks!
