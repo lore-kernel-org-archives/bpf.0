@@ -1,61 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728098;
-	b=P4xpvf8Xf44t9QdEBh3i5DH8mo49/2d9iWmDq68U8b/5zWkLVSu/okcBv+yoZ9wERn75
-	 BbHpgpjcRO9I/hy6sH7eBeSCh6XeU34NUgj7afCH+zsqxujMm7W2fn7CXwbPo/SR6MMM2
-	 Ck0AwUfMpYlHKqdIWNw4zl9Us2DAKWn6dlFCz3zqPrDXU6224jrfBDVb/+P8206fBa1yv
-	 pZQxMhd8PGarCLsgEVt7ReVe5NFRhaPRZMiFc+2XIk0SxqPlM6MrMCtAQu3rqLAL8OQw8
-	 Cww6LKhYZ42Mln4uWf4fiI0nokXnnpDpGswqjAzQuW9bLsd9Vb/1epZjxFzKwYqDCeA==
+	t=1797728142;
+	b=ZYG0oZJWE06a10zc6nGurBk3IS0KKUpdcljPeH6ibWbkUEfuAmc2nI9B1WL7ld8zF1gg
+	 1Un1Cw/s3smo1SGJJ5xYKlR5zWsT1xXtMlbc89Kivh54LpaPJJ2d7JbNcbE2doJ7DfhYt
+	 6Y0JHbFcqo9agKD6MiKIhOS3o3+qOMrbsxn9XPFaQ0jgsBy55k5RF6NYklMUseUNb+B8M
+	 1VBccZ+ClpXmN83TFCmkv2qqGS260zEgEeDPDwkXJ/cWys2qxLY2syPStIEX3tQlKT1a1
+	 Oe20xT42cALa58aZY6zSXMrLi4pEIlq/9IU3vuyY53Dyj4LDTv6tPx1n/VBa3uNoXbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728142;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=BmZEs5vHkBKjgVpQCJBlrtMs6P5yXJc7KIzLnwoWUxw=;
-	b=GE4a1OvvbJJyIsTAOY+yQOmRJLBnathSOxKco11Y0EW3PthrDch9+4b93H0OzV64cPl9
-	 mAAiA0pX7TICd2owEpsiVhcUuKrh2xBTrEeDjjEVW1h48/pgGrK3Zn4N3UsHvPb/BD9if
-	 wUbm7QY9cgWEOSHm1fB246MJ13NDsfJ9mxxwxGuAmmPdNwJCYXvsVi3Y2vBDXmZY8RyUh
-	 njEtla/oqlrSUSQjtbF3oFVtPJzAjhMWh18K/F675o6KKPN7HQQyrkJ8IunBw3WEs/Owa
-	 4wyARDzvWa2S8dpgnR5Tvv97Ip+dMXVLhUof+xFLrrcinxcGlv/Hb+b8Rot+bjXHoSw==
+	bh=7dzgfbtXwyiQAmvq3xH9lG0y0hJMVwSlE8/qEmDt+r8=;
+	b=gD83AYg5yfHXmQE1XdTl5Kqu0tkd/4XgVnib0euyuY7ofdxEPx6KVgNqPg/La6L4m64n
+	 hnGYanfg95m1tWj6B0h3gKm4lCwQmm1Eqzk+VYnT42mSatFJhpunu3/mRoeHKJG+AJ1yM
+	 X+I04lUczUmPiYQ9yMB4l2lpUpujDxv00Pl2KjQm6NaICESWNwmuLVHFeEC7Y4m8dBFQe
+	 eQI6vJVFTGcrX4EAV4HBi2fojiugqhzYdDGPeCiWVbZghULw25noHCRXg71b+K/qPA/PR
+	 /9ldKaOsjQbeAcn0L3PfO7ZW/LWRc0UvGiI5YLkV/nv2L8s0Y7DB7CNsdskDAPdB8mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZK3VaPKJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGFY+uam;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E79606A332;
-	Sun, 20 Dec 2026 00:54:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6AD606A338;
+	Sun, 20 Dec 2026 00:55:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZK3VaPKJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2613A1F000DD;
-	Sun, 20 Dec 2026 00:54:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGFY+uam
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2391F000DA;
+	Sun, 20 Dec 2026 00:55:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728098;
-	bh=BmZEs5vHkBKjgVpQCJBlrtMs6P5yXJc7KIzLnwoWUxw=;
+	s=k20260515; t=1797728142;
+	bh=7dzgfbtXwyiQAmvq3xH9lG0y0hJMVwSlE8/qEmDt+r8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZK3VaPKJCczW2VNakouq5uhN/j1EB2UAr+R9c5cSClozxX6qBUTasJJJs4ZzpTEFt
-	 vDdH/e0Ig6sxILW1uGg0SgaqyTl8fdhoZSZvmcLNn8nKrwfDM4pweLKmR+Dw69IK5g
-	 1BDslZjnDuolS+t1WjNgJKhvCPOi8pEFgQRCKTB0oemD+uEjAKmhkR7Xren/PR54EV
-	 TKJ6+BI/t2ABmakEbIU40qT3f9YpEnj/6l+66bdREsfz6XLr9LcBaa++e4Aot6wnMu
-	 TOHna2HAD7d8Nn+Z690/tgMRZPrR+6YAasyuCOdjFzIfu9nmRsoQuiarOVC+D/RkiP
-	 UD4CYwkuclofQ==
-Subject: Re: [PATCH net-next 2/2] selftests: xsk: drop the zero-copy tailroom
+	b=MGFY+uamPKZy9HlU3PDj9bLB8MFgbTorTRIP/JdAyc+LSxPsPurEKV6UPafBPDI7M
+	 7w4TKkSCHI44WYsB9uVPztr3Zoy6Qi6lbuYSx864Ck/LykkeAV+YQixIV/GICXV70s
+	 2Ov7OMppiZKQgcs+Uaw69Ky0MB6xPK11UqofW/4YoeB2oZsctEmKptCpgcWB5pDje+
+	 tMIUIyN7uQf9eiZAanW/VLnigo2c+PYfY2ksT0I6F2X7Kozkutw5nXs3h+dsMdTWmG
+	 ztQBajyplKmuYpKpRcBrTCne5txTZ1rLvw+kba3UM5t8nWW+4jYzHXacUDWuVzZnh5
+	 /gsyqMaTpFkFA==
+Subject:
+ Re: [PATCH net-next v16 2/5] net: stmmac: remove software VLAN tag stripping
 From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, ast@kernel.org,
+To: lorenzo.bianconi@oss.qualcomm.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, ast@kernel.org,
  daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- andrew+netdev@lunn.ch, shuah@kernel.org, dtatulea@nvidia.com,
- netdev@vger.kernel.org, bpf@vger.kernel.org, horms@kernel.org,
- sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, linux-kselftest@vger.kernel.org
-Date: Sun, 20 Dec 2026 00:54:56 +0000
-Message-ID: <179772809670.3147.8052663381794902010@kernel.org>
-In-Reply-To: <20261218081905.831289-3-bjorn@kernel.org>
-References: <20261218081905.831289-3-bjorn@kernel.org>
+ sdf@fomichev.me, Jose.Abreu@synopsys.com, boon.leong.ong@intel.com,
+ horms@kernel.org, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ matthew.gerlach@altera.com, boon.khai.ng@altera.com, linux@armlinux.org.uk,
+ willemb@google.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org, nb@tipi-net.de
+Date: Sun, 20 Dec 2026 00:55:40 +0000
+Message-ID: <179772814015.3147.13873630655765076704@kernel.org>
+In-Reply-To: <20261218-stmmac-rx-mb-v16-2-7b4c8bcc18c3@oss.qualcomm.com>
+References: <20261218-stmmac-rx-mb-v16-2-7b4c8bcc18c3@oss.qualcomm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,10 +72,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,85 +83,213 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch makes STAT_RX_DROPPED fail on every kernel that
-  lacks the previous patch in this series, commit "xsk: Give zero-copy…
+- [Medium] On DWXLGMAC, the RX checksum is now trusted for frames that
+  still carry a VLAN C-tag in the payload, and nothing in the hardware…
+- [Low] The patch carries 'Fixes: 534df0c1724b', but most of the diff is
+  unrelated cleanup with behaviour changes.
+- [Low] The comment this patch adds in stmmac_phylink_setup() gives a
+  reason that does not depend on VLAN, yet the condition only depends on…
 
 --
 
-selftests: xsk: drop the zero-copy tailroom
+net: stmmac: remove software VLAN tag stripping
 
-This patch removes the skb_shared_info tailroom from the RX_DROPPED and
-XDP_ADJUST_TAIL_GROW_MULTI_BUFF xsk selftest cases. It follows the previous
-patch, which gives zero-copy buffers the whole chunk. It also removes the
-TAILROOM_CASES expected-failure handling for veth in xsk.py and the
-umem_tailroom capability.
+This commit removes the stmmac_rx_vlan() software VLAN stripping fallback.
+It reworks stmmac_has_ip_ethertype() so that RX checksum trust depends on
+whether the core provides RX VLAN offload ops. It also changes which VLAN
+RX features are advertised on dwmac100/dwmac1000/DWXLGMAC, and makes the
+EEE RX clock-stop policy depend on CONFIG_VLAN_8021Q.
 
-> diff --git a/tools/testing/selftests/net/lib/xsk/test_xsk.c b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-> index 2aadb95c61faf..e46a9c50bc515 100644
-> --- a/tools/testing/selftests/net/lib/xsk/test_xsk.c
-> +++ b/tools/testing/selftests/net/lib/xsk/test_xsk.c
-> @@ -2212,17 +2212,16 @@ int testapp_headroom(struct test_spec *test)
->  int testapp_stats_rx_dropped(struct test_spec *test)
->  {
->  	struct xsk_umem_info *umem = test->ifobj_rx->xsk->umem;
-> -	u32 umem_tr = xsk_get_cap(test, umem_tailroom);
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> index db5d144adbc94..34add81e8b5aa 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> @@ -477,4 +477,16 @@ static inline int stmmac_selftest_get_count(struct stmmac_priv *priv)
+>  }
+>  #endif /* CONFIG_STMMAC_SELFTESTS */
 >  
->  	if (test->mode == TEST_MODE_ZC) {
->  		ksft_print_msg("Can not run RX_DROPPED test for ZC mode\n");
->  		return TEST_SKIP;
->  	}
->  
-> -	if (pkt_stream_replace_half(test, (MIN_PKT_SIZE * 3) + umem_tr, 0))
-> +	if (pkt_stream_replace_half(test, MIN_PKT_SIZE * 3, 0))
->  		return TEST_FAILURE;
->  	umem->frame_headroom = umem->frame_size -
-> -		XDP_PACKET_HEADROOM - (MIN_PKT_SIZE * 2) - umem_tr;
-> +		XDP_PACKET_HEADROOM - (MIN_PKT_SIZE * 2);
-
-[Severity: Medium]
-Will this make STAT_RX_DROPPED fail on every kernel without the previous
-patch in this series ("xsk: Give zero-copy multi-buffer pools the whole
-chunk")? That would include current stable kernels.
-
-With a 4096 byte frame and IPv4 (MIN_PKT_SIZE == 64), the headroom here is
-now 4096 - 256 - 128 = 3712. That is exactly the new limit in
-xdp_umem_reg():
-
-net/xdp/xdp_umem.c:xdp_umem_reg() {
-    ...
-	if (headroom > chunk_size - XDP_PACKET_HEADROOM - 128)
-		return -EINVAL;
-    ...
-}
-
-Before the previous patch, the check also subtracted
-SKB_DATA_ALIGN(sizeof(struct skb_shared_info)). On x86_64 with 17 frags,
-that puts the limit at 4096 - 256 - 320 - 128 = 3392.
-
-On those kernels UMEM registration returns -EINVAL through
-xsk_configure_umem(), and the case fails outright.
-
-The old values (headroom 3392 and a 512 byte packet) fit within both the
-old and the new limit, and they still produced drops on both kernels.
-
-This patch also removes the TAILROOM_CASES expected-failure branch from
-_setup_veth() in tools/testing/selftests/drivers/net/xsk.py. Nothing else
-probes the limit, falls back to the old headroom on -EINVAL, or skips.
-
-The commit message notes "RX_DROPPED now fails on kernels without the
-previous patch". However, Documentation/dev-tools/kselftest.rst says that
-mainline kselftests are run on older stable kernels and that "it is
-important to keep code that can still test an older kernel".
-
-Could this case fall back or skip when the larger headroom is rejected?
-Otherwise stable test rings would see a new failure in
-skb_/drv_STAT_RX_DROPPED.
-
->  	if (pkt_stream_receive_half(test))
->  		return TEST_FAILURE;
->  	test->ifobj_rx->validation_func = validate_rx_dropped;
+> +static inline bool stmmac_rx_8021q_offload(struct stmmac_priv *priv)
+> +{
+> +	return priv->hw->vlan && priv->hw->vlan->set_hw_vlan_mode &&
+> +	       priv->hw->vlan->rx_hw_vlan;
+> +}
 
 [ ... ]
 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 889e3975fe1c9..602fbc6e3e578 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -1418,10 +1418,12 @@ static int stmmac_phylink_setup(struct stmmac_priv *priv)
+>  	config->mac_requires_rxc = true;
+>  
+>  	/* Disable EEE RX clock stop to ensure VLAN register access works
+> -	 * correctly.
+> +	 * correctly. Some register accesses, e.g. from ndo_set_rx_mode(),
+> +	 * need RXC and cannot block clock stop, so keep the RX clock running
+> +	 * whenever VLAN support is enabled.
+>  	 */
+>  	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
+> -	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
+> +	    !IS_ENABLED(CONFIG_VLAN_8021Q))
+>  		config->eee_rx_clk_stop_enable = true;
+
+[Severity: Low]
+This isn't a bug, but does the new comment in stmmac_phylink_setup() match
+the condition below it?
+
+The comment says ndo_set_rx_mode() needs RXC and cannot block clock stop.
+That is true whether or not VLAN is configured. The FIXME above
+stmmac_set_rx_mode() says the same thing:
+
+ *  FIXME: This may need RXC to be running, but it may be called with BH
+ *  disabled, which means we can't call phylink_rx_clk_stop*().
+
+The condition, however, only keeps RXC running when CONFIG_VLAN_8021Q is
+enabled. On CONFIG_VLAN_8021Q=n kernels eee_rx_clk_stop_enable is still
+set. The PHY can then stop RXC in LPI while
+stmmac_set_rx_mode()->stmmac_set_filter() runs.
+
+Runtime behaviour matches the old NETIF_F_VLAN_FEATURES test, so this
+only concerns the wording. Could the comment say that the
+ndo_set_rx_mode() case is only avoided on VLAN-enabled kernels? The other
+option is to keep the original VLAN-specific reason.
+
+[ ... ]
+
+> @@ -4895,16 +4899,26 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
+>   * Return: true if the ethertype can trigger the checksum engine, false
+>   * otherwise
+>   */
+> -static bool stmmac_has_ip_ethertype(struct sk_buff *skb)
+> +static bool stmmac_has_ip_ethertype(struct stmmac_priv *priv,
+> +				    struct sk_buff *skb, bool xmit)
+>  {
+> -	int depth = 0;
+> -	__be16 proto;
+> +	__be16 proto, h_proto = eth_header_parse_protocol(skb);
+> +	int max_l2_hlen, depth = 0;
+> +
+> +	/* An S-tag still in the payload may not have been parsed by the
+> +	 * checksum engine; only trust it when the hardware stripped it, in
+> +	 * which case h_proto is no longer ETH_P_8021AD.
+> +	 */
+> +	if (h_proto == htons(ETH_P_8021AD))
+> +		return false;
+>  
+> -	proto = __vlan_get_protocol(skb, eth_header_parse_protocol(skb),
+> -				    &depth);
+> +	proto = vlan_get_protocol_offset_inline(skb, h_proto,
+> +						skb_mac_offset(skb), &depth);
+>  
+> -	return (depth <= ETH_HLEN) &&
+> -		(proto == htons(ETH_P_IP) || proto == htons(ETH_P_IPV6));
+> +	max_l2_hlen = xmit || stmmac_rx_8021q_offload(priv) ? ETH_HLEN
+> +							    : VLAN_ETH_HLEN;
+
+[Severity: Medium]
+With this change, is the RX checksum now trusted on DWXLGMAC for frames
+that still carry a C-tag in the payload?
+
+DWXLGMAC uses dwxgmac210_desc_ops together with dwxlgmac2_vlan_ops. Those
+VLAN ops have no .rx_hw_vlan:
+
+const struct stmmac_vlan_ops dwxlgmac2_vlan_ops = {
+	.update_vlan_hash = dwxgmac2_update_vlan_hash,
+	.enable_vlan = vlan_enable,
+	.set_hw_vlan_mode = dwxlgmac2_set_hw_vlan_mode,
+};
+
+So stmmac_rx_8021q_offload() is false and max_l2_hlen becomes
+VLAN_ETH_HLEN. An IPv4/IPv6 frame with a single 802.1Q tag then passes
+with depth 18. stmmac_rx() and stmmac_dispatch_skb_zc() set
+CHECKSUM_UNNECESSARY for it.
+
+Before this patch, probe set hw_vlan_en = true on every xmac core, so
+stmmac_rx_vlan() never ran on DWXLGMAC. The tag stayed in the payload,
+depth was above ETH_HLEN, and these frames always got a software checksum.
+
+The status check also can't catch a frame that the checksum engine
+skipped. dwxgmac2_get_rx_status() never returns csum_none and doesn't
+look at the L34T field:
+
+	if (unlikely((rdes3 & XGMAC_RDES3_ES) && (rdes3 & XGMAC_RDES3_LD)))
+		return discard_frame;
+	...
+	return good_frame;
+
+DWXGMAC uses the same descriptor ops. With rx-vlan-offload off it keeps
+the ETH_HLEN limit and rejects in-payload tags. The two cores share an RX
+status format but now get opposite trust policies. The choice depends on
+whether the driver implements .rx_hw_vlan, not on what the checksum
+engine does.
+
+The commit message puts DWXLGMAC among "cores that cannot strip VLAN tags
+in hardware". However, dwxlgmac2_set_hw_vlan_mode() already writes
+VLAN_EDVLP into the VLAN_TAG register. What the driver lacks for this core
+is .rx_hw_vlan.
+
+Is it known that the XLGMAC checksum engine verifies L4 checksums on
+frames with a single C-tag? If it doesn't, a corrupted TCP/UDP payload
+from a peer would be passed up as CHECKSUM_UNNECESSARY. The patch also
+carries a Fixes: tag, so this change would be backported to stable.
+
+> +	return depth <= max_l2_hlen &&
+> +	       (proto == htons(ETH_P_IP) || proto == htons(ETH_P_IPV6));
+>  }
+
+[ ... ]
+
+> @@ -8269,15 +8245,15 @@ static int __stmmac_dvr_probe(struct device *device,
+>  	ndev->features |= ndev->hw_features | NETIF_F_HIGHDMA;
+>  	ndev->watchdog_timeo = msecs_to_jiffies(watchdog);
+>  #ifdef STMMAC_VLAN_TAG_USED
+> -	/* Both mac100 and gmac support receive VLAN tag detection */
+> -	ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
+> -	if (priv->plat->core_type == DWMAC_CORE_XGMAC)
+> -		ndev->features |= NETIF_F_HW_VLAN_STAG_RX;
+> -
+> -	if (dwmac_is_xmac(priv->plat->core_type)) {
+> +	if (stmmac_rx_8021q_offload(priv)) {
+> +		ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
+>  		ndev->hw_features |= NETIF_F_HW_VLAN_CTAG_RX;
+>  		priv->hw->hw_vlan_en = true;
+>  	}
+> +
+> +	if (stmmac_rx_8021ad_offload(priv))
+> +		ndev->features |= NETIF_F_HW_VLAN_STAG_RX;
+> +
+
+[Severity: Low]
+The Fixes: tag points at 534df0c1724b. That commit only widened this probe
+gate from GMAC4 to all xmac cores. Gating CTAG_RX, hw_vlan_en and STAG_RX
+on .rx_hw_vlan here looks like the part that actually fixes it.
+
+The rest of the patch does other things:
+
+  - removes stmmac_rx_vlan() on all cores
+  - drops NETIF_F_HW_VLAN_CTAG_RX from dwmac100/dwmac1000
+  - reworks the checksum trust logic in stmmac_has_ip_ethertype()
+  - rewrites the EEE RX clock-stop condition
+
+stmmac_has_ip_ethertype() now calls vlan_get_protocol_offset_inline().
+That relies on the struct vlan_type_depth implementation from
+7a4cd71fa4514c (February 2026). Stable trees that contain 534df0c1724b
+(6.16 and later) don't have it. A backport will either fail to apply or
+need manual edits to the checksum code. If it does get backported, it
+also brings the dwmac100/dwmac1000 feature change and the DWXLGMAC
+checksum change to stable.
+
+The patch is also part of a net-next series (XDP RX multi-buff), not a
+standalone net submission.
+
+Would it make sense to send the probe gating fix to net on its own with
+the Fixes: tag? The software stripping removal and the checksum rework
+could then go to net-next without it.
+
+>  	if (priv->dma_cap.vlhash) {
+>  		ndev->features |= NETIF_F_HW_VLAN_CTAG_FILTER;
+>  		if (priv->plat->core_type == DWMAC_CORE_XGMAC)
+
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218081905.831289-1-bjorn%40kernel.org
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3%40oss.qualcomm.com
