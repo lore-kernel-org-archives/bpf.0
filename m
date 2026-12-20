@@ -1,62 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780216;
-	b=l4kMjMQDxY/AC0JzgCNmXZ0H7yA+fF2ijy3mZ99v4aU1jHxUjPpsKZnCe7BILaxx3SYJ
-	 UNLReOm36awCODBXoMV4OBsyfhb9EalMFYK/Me//sC/qPV/bTQ6Uqv4X1qiOY3o2NVzux
-	 pLIts/TQqKDYa7KzwhYP0ToMbC69lbXF4s7bE/7H7pUzDfW1ExU+rwBIs+SXr/Odrk+u2
-	 E14tQS7nSLrb2nEhCpIdraO3WrZCLQwzk0Zhd6xKU+/ME08TumdrJknyAlJZ+deMPD/1n
-	 /F6/7+11NjUoWDh7xogqbJY08ZbKtC5ANJbPCsCwN51TM9ZprcXUSUh/0MgUfjxDskQ==
+	t=1797780303;
+	b=DqWiJGW8m3iSLD0w2Sx0F7azITksUJeOdGC5CghFtY6VcaJamxrfqoPqfJpb9snlDlEM
+	 SuWvMuh8sKtCthHgydKEJ+EYVUNNJvsGPrJQd9hNq0/AFjW+t7MlaI9bEebetHUFPerSy
+	 rpmURtBRvDidA3Gx95CNbgefS9Lzt0iRCppBzqKxWv9JwnP4QAQ0VTtzg9QdeyoXcoTUR
+	 bnAxKcIAS0H9dpW0kXugbDFwDm5KuUCWfKF/W1cK4aWs/dguAftbL6WoQzAcQfM8AIgSC
+	 ng7r1UNUDZwynbyWDz2M/l3fVY7z2uC+XF5soqVSJtHxu23DcZNpbYExci9bygW1fLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780303;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=t3JWy45eH1T7D2NnCHoMoJh9S8GclGcqjFrrNvkPuqs=;
-	b=hzaNJ6Mpkru6mVb0IGyrmaCPlOacq1IMyJ/yLQkdCVU9k2MZW8tGtqiqJc0wrJT9OPtf
-	 6zjR3Lnue2XDF0OMSyZ8GC9y8RA5KxYhp4hSgtphsxNhqsuXKx7KL9CKKbMhtcCSHyCHl
-	 0xPecJe5cOLQld2dANZi6WXDJe6QEhc6yaSVuwJvSCWWnrqJKqMuL+1MGnMfY3oetixD7
-	 RZuIHvQaO+8u7HOQTfss7PQRW0Y8IDhpOgkYvMdt7VDNq9Z0QMjYBaswa+vXlfG0qoZAe
-	 ozEDc8gLz/rXqOqeYSPxP6rIH7qLmCT/lo3E+jg+mT+bNocHsRSiPve4slXMAvJ9rkg==
+	bh=QkOZ43CGSikukUE40axQ5uABGw0ktyQG9B8sENm89/8=;
+	b=X3ymkA8yQ2z6DsO+ZiTssN8sqUTvL2ywCnAJyaTEHuDFdb6atA0Re4jXglo70viJtiYk
+	 qysj6bEVaJflHn6XBDBWDAvikE68SLBJtE67FUg6z5o+3t4JyihuuPPTy21CEqWJmA1FN
+	 F1qNRLAiX277Hz2RuDCrNE6cP2oc/ARB9MFf992zcOMxSLWBBkLc0mAwSl409zMhFQBt6
+	 lUf1b/vbp241PbwFPr1FtVrbnYj6BxEsBijPZRMmtNnzQCNPbMgG0JQIBbtR553/8xAFc
+	 texBBlupyijEmtgNqzj/lN5PhY7oaFzvh5442969nvnxtV6JluCmQ0t/AOxfBPGvN3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLpOlCQm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su2Ss+pm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5684606A31A;
-	Sun, 20 Dec 2026 15:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FD9606A31A;
+	Sun, 20 Dec 2026 15:25:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLpOlCQm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265BF1F000D9;
-	Sun, 20 Dec 2026 15:23:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su2Ss+pm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3581F000DB;
+	Sun, 20 Dec 2026 15:25:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797780215;
-	bh=t3JWy45eH1T7D2NnCHoMoJh9S8GclGcqjFrrNvkPuqs=;
+	s=k20260515; t=1797780303;
+	bh=QkOZ43CGSikukUE40axQ5uABGw0ktyQG9B8sENm89/8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mLpOlCQmpyjZLTz9BOb4vglai4RwbBzvNzcMgGhAGrzDFQNY0vmuODSl3phbB9lmH
-	 6c8NOZjdq9xveTjSrn4OsIuMkDLEE38JovhipKhoHLKHjV0nDqW/R3KwSGapLIwBrm
-	 KERvj8v/nhXw8QSOGiS7DpxlYva/4u8Kw9gKTvEzDg2fRYRTug9guW1uMOqt4awg9L
-	 ofKR+K7HO++TdpX5aZ4lQISPreu8a/+otktwK+IpJevu5sP1lL+SCEdajp7fA8wTZs
-	 DzbPdPD5n6JqxLcyMpp67k92opC6SkkpiPFupC7j/i65vQnZxRoXQW0smzxXDGV3g+
-	 kClvyf1slAEcQ==
-Date: Sun, 20 Dec 2026 07:23:34 -0800
+	b=Su2Ss+pmPXVd8sC5N7CStebHSV2BdQBcmrlCFFGUaaUleYT114U0NsxNsTPEAUmbr
+	 AfsiLTntsjvnV7k8IkZHeqdsEq6C6Py1UG15jFZVoT+EohIlMQIMBJ+fdVTANLZhFv
+	 jFnEjO17DPLVYdOA2aeWhO5OJJFSEVmRw1sc7Z6cPnsFZDJZB0BI08HXDk4wEHUuxd
+	 4ePZQGQpjvrV5IcZhRgdjqFeM8pALe9k0sJpVU2QfNc6xqM3g90qupy5nRh0uDjh7U
+	 uczIrWRFAtazydMFjGMNlEk7Xv2VJmfbWdQV7LQ6wQ763OUi7B4+/if0jEROpdh2VC
+	 1neTZXw19LJGA==
+Date: Sun, 20 Dec 2026 07:25:01 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Tianyi Gao <tianyi@cloudflare.com>
-Cc: netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, Eric Dumazet
- <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>, "David S.
- Miller" <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>, Simon
- Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, Alexei
- Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Bryon
- Fryer <bryon@fryer.io>, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, kernel-team@cloudflare.com, tianyi.gao@linux.dev
-Subject: Re: [PATCH net-next 0/2] veth: use the peer's NAPI for TCP and
- forwarded skbs
-Message-ID: <20261220072334.5ebd0735@kernel.org>
-In-Reply-To: <20261217224415.51884-1-tianyi@cloudflare.com>
-References: <20261217224415.51884-1-tianyi@cloudflare.com>
+To: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
+Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ richardcochran@gmail.com, linux@armlinux.org.uk, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, linux-kernel@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org,
+ bcm-kernel-feedback-list@broadcom.com, bpf@vger.kernel.org,
+ horms@kernel.org, florian.fainelli@broadcom.com, quic_abchauha@quicinc.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com
+Subject: Re: [PATCH net-next v10 4/4] net: stmmac: Add BCM8958x driver to
+ build system
+Message-ID: <20261220072501.2933696a@kernel.org>
+In-Reply-To: <20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
+References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
+	<20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,14 +72,11 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 17 Dec 2026 22:44:13 +0000 Tianyi Gao wrote:
-> Enabling GRO on a veth device enables NAPI on its RX queues, but not
-> all skbs sent by the peer go through it. 47e550e0105b ("veth: refine
-> napi usage") [1] added a check in veth_xmit() to avoid the GRO
-> overhead. For skbs that GRO is unlikely to aggregate, the check skips
-> the NAPI and uses the backlog of the sending CPU. With GRO enabled on
-> veth1, the check on veth0 picks the path as follows:
+On Thu, 17 Dec 2026 17:56:00 -0800 Jitendra Vegiraju wrote:
+> +config DWMAC_BRCM
 
-We are wrapping up 7.5, please repost after the merge window
+We are wrapping up the 7.5 release, I'd prefer not to add new kconfig
+symbols this late. Please repost in the second week of Jan (once
+net-next reopens)
 -- 
-pw-bot: cr
+pw-bot: defer
