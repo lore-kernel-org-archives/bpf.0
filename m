@@ -1,108 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759467;
-	b=E+Lg06B1E04jCcqQUJ5seXAUMyY0In1L02mNrKuiTbF4Y1wIWaom1fWElOgSNXMRrsmZ
-	 1uKZ6f9hpskQAorLx95GcBOyEZj4qBt1Ig5bQBto4EFRoKCJK7FpNRHd2CBWiUQf5rDsS
-	 KsX5o8FS6T1pvqqp6q0ZlORD+B/2gBVx6YCuqdckSTNN6/xbrNcPvnE0Dhj7QzO2wKN1Q
-	 LpORXD3+VX2sA0aN9mZ3XJVZfqZX7QsP4RVlA4Ji+XLf7P7fK1LAr7Qj2uDkd5jvMJH6r
-	 C7BHSXagXmaR+dLP2trcLnWAZhcQ0ysNZrQa/qzQQadoQJNEjh7ErfN6YFEAWA7A/Wg==
+	t=1797764576;
+	b=DFK8FaycJqvfjOBJbhNah8SoJqy2CKtdr8CLNTZAnO77EvmU1Ow17vXGkJ7CpFDV3j3e
+	 thE9+rfbkKa9Smt0+pKzvcwwyP0c1TdkXLCXIwqn7LieG1REZpt06Cuh1tUixPI1GHblx
+	 iMeDSlDbbLUZygTQUoaYYskYNbd5T9yEdm+FQqxHv3WnEw2/U6SlB1tRmWcUs/IBzAL4C
+	 QTKZYIeL2c5KdCHGGrihbxbNYg0X71h9YPJANhPTqkbdSMh6Nwd6hc4yhHQ3AmDSrimOR
+	 6plfe252kOxFquZiXcymAs3yiWVGDS+6BeGdXCvlqGjgYrT/I37xAcLfp85VEGzPvLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759467;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+Rj35cHHDYg3ZMxD3yH6LsUXuuT1Yvj+qTpNKE6dFII=;
-	b=QVSbYAeVk1TS+uCo1sYTVpK59NTOVFAnUkVGHaYRL4KF97pO8VVXDMSWgw30yMkuas6G
-	 sGyll5MEoG6QVVBkgfWe3V5ot2CJyfdNElpLS8LPkfprHGTvCrQcIQfB370LMrrq8EOMY
-	 qOEqidkQUyAP2/IAciZvQqDLkgbdyZiZpOPvQ2UthVv9aTZG4hAKIiyq8+e0T6G7Tad4D
-	 4wTIUcOtNKbw1cVTSeMkAG83O3X3eYjfSiW2VPNnxSX5slzTSEj8OLg/gkA/n8OS4bNdh
-	 9J1VfhQE1UqsSVz0joVY8TO2l2etMn4TK6327MUnHPjEw39On38hapl6610+w6FZ10A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764576;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wY/Y6hBHQMNg/YAhOa8Obq1EMPE5IEsJXlfu1ub4faU=;
+	b=gi1WVwHqF0s95GIxrV9ad/kZbP+ek4pcdnE8XvrradGh6j8uGOf4+c2HPCxG/Fz6RsfF
+	 xFo22vwE61gEjdvkXhKv8Yjht90Bg3of6bW5d/W0xMNO6RDybo2UxjsiLZsYvFyr6ZDAE
+	 j4MRIbauuSo4QpfXW+vHdgUJD+FtthE0iPRJedbf9ghqFlkxux0jVDX//ip/g9X6P4C2m
+	 FE419TrF5/1fO7TKCAB9tDTqjzb6mN494oX87S1CRNpg1uDf7NTeLQpZ5cXlBgYosEN6Q
+	 c6RmdL/JAq5l/9GDrHo9ItX/hEsXb+dUf6nJ01ZKuYjmFa3u9TPR5U+5KmqxMtsqmZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f8whlQCV;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bWXtSveq;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCo5tFjZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC35606A325
-	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 09:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EC35606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD3A606A33D;
+	Sun, 20 Dec 2026 11:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=f8whlQCV;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bWXtSveq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797759465;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+Rj35cHHDYg3ZMxD3yH6LsUXuuT1Yvj+qTpNKE6dFII=;
-	b=f8whlQCVeQ1FC5VzYPFzQ0dXJYD88PjkO5bL5KAttK8vaFiR7Zk3FmiT3YDZsaiWZ5v2zp
-	74k9uV8RbsfKes3M+OMwac7TiY4haZcYLoLZzwyWsmxdUdzRf44jXNelVVxrMu6q5nP6Jh
-	aMTqSMVAlN8r0j5VkN5F20vFJjKOkGQ=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-546-KgFV8bYeNjyOjvugtlhe1g-1; Sun, 20 Dec 2026 09:37:43 +0000
-X-MC-Unique: KgFV8bYeNjyOjvugtlhe1g-1
-X-Mimecast-MFC-AGG-ID: KgFV8bYeNjyOjvugtlhe1g_1797759462
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-49953abe51fso24680395e9.1
-        for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 01:37:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797759462; x=1798364262; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+Rj35cHHDYg3ZMxD3yH6LsUXuuT1Yvj+qTpNKE6dFII=;
-        b=bWXtSveq/iHPtrWQoDQcVQ2w1B5+9EXd5IOlZJUh62lydaCbtRirIZRHlcP4QAY/7t
-         NAzfe5/B3s3SrphBq0E52L5kvJ2PRbyC+ttdfATrRcsSYySKn8c7IRKxM83+uRefbk90
-         2EfVX3VX4t45oY+jwCPgjB4aV06pvBzgyZkbyfKQYZVmlg02ZnGttqUkJT3dbLft53Gm
-         mEjY92U9n4a5+TPp8N48eKKSECxNM2Bj/pMa7lZrQ2uDndtARPX0beWjBgtkPAKXyyBh
-         y6u9sh43iv7W71DQGu3Mr8WoYAHjcI4EnoS3bvRqbVQmS9B1tCDPxlh/r+De/doW5ZvN
-         CkOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797759462; x=1798364262;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+Rj35cHHDYg3ZMxD3yH6LsUXuuT1Yvj+qTpNKE6dFII=;
-        b=QlAIp9uMehNiqZ1YARvlpBJOdjI/vC+IjCmIjbdW1+ugRrkBQs/ZdLVd4SvZCVDF5z
-         a6gULeAYk+PXJvQpri4T0auHDv84tDcVipBpNBQdK6a6hoTusNMUDULjWVemwEjacBNH
-         8E8+tLDQF2oFrM5sldUYALmwzPo6DxthHrUkpTqWFxo3oCR6nPjGaCBFz4XFNiMvtqM8
-         7xtCw/xOWCAWDewV9YBj2gOom5qlvQhY2tFTV6UBoTInLOQY+Vw8/oAw+kxPwM1m9Jzf
-         WxSJBoUQculpeeGuGozUkYm08s5Kn0Qfr4Jpoh/YTTyV7hkk7TxlCiEcnmja35JaRXOv
-         t/lg==
-X-Forwarded-Encrypted: i=1; AL+hErGfvuDkm++mEXpqlymBrkPwb80YBx69emkBFAqiJrd5lynjnH1Cl/OmL0ROLNQsPhKtEn0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEN8OVJGJ3rdS9mNwvtEtrvPuSwoUeapU3ialvcpKzSGlJYCCiV
-	NhrmA0+wJwRAKcy/QyThp3ICUP+KqrBjJPv/kYbYsxnnx+y6Hg4UvxuszKtQzaDZTqwnH+rZC2y
-	/nlDXlBASWPYJp/bi1KllzmE+yIHkXO0hjoTEWDoRtfRD/RzsYFz5og==
-X-Gm-Gg: AZFdTZfl04LQTQOnyLKL6gAni3HHZle6EZwDBJhhBEDfaV4HtmkTMHrT8F3FRUoG5yL
-	XOqQ8QKO4ZkVbG5MsKtWG3kXccqFPVHEKowBWG8AF4tLyxEXB59YfDu9hunJTEZNxwfBUKSRH3y
-	endPEy2MfPN5lZ/yLpxYWjxwSA7xcHITad0yQu3/cP98kdm0P5YR0kdZDW/pazEWVWdoisMjaeC
-	WYQa9QTydlaspcYCMzEfkophFeuZJFfM/Rh+OjeOMy/X+11dJFNHItkyVv2zmJr3T8awP3iySn/
-	zm417EC94SlWYf0t9r4lCh+nA5EAx+Yq82J5YJicurpBdKnzWiyfsscn4JfT9ReQ8tt4oOviinf
-	hGy9Dm+N51r/OrXNmIzFVOdRNAAayn/dQXLOeYVHTnNEhGsLc7rI6SWR1BFY6yev80b09PLgmI0
-	KshllOZIPtYVQq1pVPgD7k1H3cIKL0ZuIKDtysRQlKkjORjSFTUujijH4=
-X-Received: by 2002:a05:600c:4ecc:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdb28b8133mr71104995e9.31.1797759462054;
-        Sun, 20 Dec 2026 01:37:42 -0800 (PST)
-X-Received: by 2002:a05:600c:4ecc:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdb28b8133mr71104775e9.31.1797759461637;
-        Sun, 20 Dec 2026 01:37:41 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3704aaasm201864575e9.1.2026.12.20.01.37.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 01:37:41 -0800 (PST)
-Message-ID: <75f3e05e-048d-4d13-bcd3-cc2e0c9d52ef@redhat.com>
-Date: Sun, 20 Dec 2026 10:37:40 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCo5tFjZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EBBF1F000DC;
+	Sun, 20 Dec 2026 11:02:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797764575;
+	bh=wY/Y6hBHQMNg/YAhOa8Obq1EMPE5IEsJXlfu1ub4faU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gCo5tFjZvVqFLM2RaznerAbFfwCWHfdXcioXDfRuodsVtC88FQFu5zJiHZOi2pBPi
+	 fD3yyoyr6EpLAJYaPEgChEPj2O61FZdTXhintvVdXAbveP+nxnY/YyOj+I/wwwbSUw
+	 EN/jTT+554xWiOqXoSNEVkfzH/q+iKNVJ+F1MU9g1U84HS6Oxow2YXh1EHIW2R4VN3
+	 fmgHhXZOGZg1Q/hY36VHtzZEGKeZNSIhwGD2SPVX6ikynRHPHb664qF6ExkjAs90cZ
+	 /cCAmZyVJMNeLHuzOET9VGynqIwI8tf19kJArTnLmJWsN7/dwBr0JwNVSeBE+t9EEI
+	 bCo0lzEHojFXQ==
+Subject: Re: [PATCH net v9 5/6] igb: keep the stack's Rx queues that still
+ have an XSK pool
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
+ kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
+ joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
+ netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
+Date: Sun, 20 Dec 2026 11:02:54 +0000
+Message-ID: <179776457409.3147.14565390060631946663@kernel.org>
+In-Reply-To: <20261216102346.2580138-6-antonio@mandelbit.com>
+References: <20261216102346.2580138-6-antonio@mandelbit.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -112,81 +69,117 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 7/8] xsk: put cq_prod_lock of xsk_buff_pool on
- its own cacheline
-To: Jason Xing <kerneljasonxing@gmail.com>, willemb@google.com,
- magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, sdf@fomichev.me,
- bjorn@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- horms@kernel.org
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org
-References: <20261218021645.7963-1-kerneljasonxing@gmail.com>
- <20261218021645.7963-8-kerneljasonxing@gmail.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261218021645.7963-8-kerneljasonxing@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-On 12/18/26 03:16, Jason Xing wrote:
-> In copy mode the skb destructor takes cq_prod_lock for every completed
-> packet.  Which CPU runs it is up to the driver: drivers that
-> skb_orphan() in ndo_start_xmit(), such as tun, loopback and virtio_net
-> without napi_tx, run it right in the sendmsg() thread; virtio_net with
-> napi_tx runs it from the sq NAPI or from virtnet_poll_cleantx() in the
-> rq NAPI; veth runs it when the peer consumes the skb, in a softirq
-> scheduled on the sending CPU. In none of these cases is it tied to
-> the Rx softirq of the bound queue.
-> 
-> The Rx softirq takes rx_lock and updates the free list for every
-> received packet, so the two must not share a line.  Nor can
-> cq_prod_lock join the zero-copy NAPI writers, next to
-> cached_tx_need_wakeup which sendmsg() reads on every call.
-> 
-> Give it a ____cacheline_aligned_in_smp line of its own.  It is not
-> made a group: there is nothing to group it with and no size to assert.
-> 
-> Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-> Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
-> Reviewed-by: Björn Töpel <bjorn@kernel.org>
-> ---
->   include/net/xsk_buff_pool.h | 11 ++++++-----
->   1 file changed, 6 insertions(+), 5 deletions(-)
-> 
-> diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-> index e393ec631bb8..b176bafb0be0 100644
-> --- a/include/net/xsk_buff_pool.h
-> +++ b/include/net/xsk_buff_pool.h
-> @@ -100,6 +100,12 @@ struct xsk_buff_pool {
->   	u8 cached_tx_need_wakeup;
->   	__cacheline_group_end_aligned(xsk_pool_write_txrx);
->   
-> +	/* Mutual exclusion of the completion ring in the SKB mode.
-> +	 * Protect: NAPI TX thread and sendmsg error paths in the SKB
-> +	 * destructor callback.
-> +	 */
-> +	spinlock_t cq_prod_lock ____cacheline_aligned_in_smp;
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-This should be basically __cacheline_group_begin_aligned(xsk_pool_write_tx),
-right?
+Low priority / nit picks for your consideration:
 
-So the current layout is:
+- [Low] In drivers/net/ethernet/intel/igb/igb_main.c,
+  igb_set_real_num_queues() keeps netdev->real_num_rx_queues at the…
 
-	__cacheline_group_begin_aligned(xsk_pool_write_rxtx)
-	__cacheline_group_begin_aligned(xsk_pool_write_tx)
-	__cacheline_group_begin_aligned(xsk_pool_write_rx)
+--
 
-Note that an alternative alignment could be:
+igb: keep the stack's Rx queues that still have an XSK pool
 
-	__cacheline_group_begin_aligned(xsk_pool_write_tx)
-	__cacheline_group_begin(xsk_pool_write_rxtx)
-	__cacheline_group_begin(xsk_pool_write_rx)
+When igb lowers its own queue counts, either on an MSI fallback during
+resume or when VFs are enabled, this patch keeps the stack's real Rx queue
+count up to the highest queue that still has a zero-copy XSK pool. That
+lets the pool be disabled and its DMA mappings unmapped. The count is
+lowered again at the next open.
 
-have you experimented with that? could give better perf if
-the distance between xsk_pool_write_tx and xsk_pool_write_rx is
-more than one cacheline (not to be enforcement with alignment, but
-possibly checked at build time, or with padding between
-xsk_pool_write_tx and xsk_pool_write_rxtx.
+Closes: https://lore.kernel.org/netdev/xupy6jbpnziq2qji54zjbvm7neggrwkxg3sfrhlolmrd6ysifl@zptk6ynkbu5f/
 
-/P
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 7b93c0d53c381..da504264356eb 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+> @@ -4172,6 +4172,29 @@ static int igb_sw_init(struct igb_adapter *adapter)
+>  	return 0;
+>  }
+>  
+> +/* ethtool refuses to remove a queue that still has an XSK pool. igb can't
+> + * refuse when it lowers its queue counts by itself, so keep the stack's Rx
+> + * queue instead, or a zero-copy pool couldn't be disabled anymore: lower the
+> + * count once it's gone, at the next open.
+> + */
+> +static int igb_set_real_num_queues(struct igb_adapter *adapter)
+> +{
+> +	struct net_device *netdev = adapter->netdev;
+> +	unsigned int rxq = adapter->num_rx_queues;
+> +	struct xsk_buff_pool *pool;
+> +	unsigned int i;
+> +
+> +	for (i = netdev->real_num_rx_queues; i > rxq; i--) {
+> +		pool = xsk_get_pool_from_qid(netdev, i - 1);
+> +		if (pool && pool->dev) {
+> +			rxq = i;
+> +			break;
+> +		}
+> +	}
+> +
+> +	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
+> +}
 
+[Severity: Low]
+Because this keeps a count and not only the queues that hold a pool,
+the queues between adapter->num_rx_queues and the zero-copy queue are
+also advertised to the stack. Is that intended?
+
+For example, with num_rx_queues=1 and a zero-copy pool on queue 2, this
+sets real_num_rx_queues=3. Queue 1 has no pool and no igb ring.
+
+The core bind check in xsk_reg_pool_at_qid() only looks at the real
+counts:
+
+net/xdp/xsk.c:xsk_reg_pool_at_qid() {
+    ...
+	if (queue_id >= max(dev->real_num_rx_queues,
+			    dev->real_num_tx_queues))
+		return -EINVAL;
+    ...
+}
+
+Before this patch, a new AF_XDP bind to queue 1 failed there with
+-EINVAL. With this patch it passes the check.
+
+A zero-copy attempt then reaches igb_xsk_pool_enable(), which rejects
+it:
+
+	if (qid >= adapter->num_rx_queues)
+		return -EINVAL;
+
+Without XDP_ZEROCOPY, xp_assign_dev() takes the copy mode fallback:
+
+err_unreg_pool:
+	if (!force_zc)
+		err = 0; /* fallback to copy mode */
+
+An XDP_COPY bind succeeds directly.
+
+Can this leave a copy mode socket bound to a queue that igb never
+receives on?
+
+At the next open, igb_set_real_num_queues() skips copy mode pools
+because pool->dev is NULL, so it lowers the count again. That pool then
+stops showing up in xsk_get_pool_from_qid() until the count grows.
+
+Until then, the stack's view (sysfs rx-N, netdev-genl, the XSK bind
+range) also disagrees with igb's own counts. Those are
+igb_get_rx_ring_count(), the ethtool channel and stat counts, and the
+igb_xsk_pool_enable() limit.
+
+This doesn't look like a memory safety problem. __xsk_clear_pool_at_qid()
+clears up to dev->num_rx_queues, and igb_xsk_pool_disable() checks the qid
+against adapter->num_rx_queues before touching a ring.
+
+Would it make sense to refuse XSK binds to queues at or above
+adapter->num_rx_queues while the count is raised? Or could the commit
+message mention that the intermediate queues stay visible to the stack
+for this window?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216102346.2580138-1-antonio%40mandelbit.com
