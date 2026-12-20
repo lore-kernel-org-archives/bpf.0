@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797764572;
-	b=KKf7vypbfexx/XB4jqMS1Mx04eV+9Yx0iTe/063YxedqnBklecOl023IEXMcTgUTfZxg
-	 WtZ/iO8o0IfuOas9KibFlVyIO4vgUC8H+7WOsf3qjfu4gbg9HFpYP5VE9SlN6CQQB1J1F
-	 00UxQsAENN6NLqQRNitHx5MQurSFtRP1LOSA6yemINhnXwoXuB4vcpUfr/i/skBj5nCTd
-	 LR3YMeJDTKC1AM2vsz7nBLP6y0/jgN9l7fCvm4fKwaMYApYIlZgZefbjDN+XumqQVt5sh
-	 ZU9ujYzZdN+kWXwYgP7TxwtlpDV5Ub/xk2bySjEG5XlqrDdoeKakPAbZT7bItKoT+jA==
+	t=1797764574;
+	b=xxpBdds8S4Fcx20o82kU8lbzvIcnPYMV+VYzutCR6DlN7jrbbdogjQkz8mbLgI8bZ34i
+	 I9hQy2gH11/G/lNwgc6bv9SD+HVIaBDNLH0HoAxxMpzcquK+oO78kprS2s4qtqq57E3yx
+	 4WANzrZDaw6IipD0Mv7C+x/C4VifbLQSegf4uju6lyVKyxoyfImOaEtQ6U9yEO0qdS/hZ
+	 bbwLy7Kv9NNCOezPbo7FAKmO+jtZumm4jxFck3RUDqQjq+bEdmkJhxEo8UY++kM2rRWEX
+	 OGlgd4Ie60QGiHbpWKW/xzuwIxXqH5BUIxyQMYVNk4XyysHIymlrzbjAMWdg851Lfpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797764572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764574;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9vYXmxAs7RS07UNPmdK527cubbBuhkGCkmPcytSlTZM=;
-	b=31dhm+XJwSBuCiTrNj7nx6L5AvpYhv5lBqct6tk3ZTJ0qI/iMRtXDjjioE+TaerfXKFz
-	 ho9x0xfXykIkCSBwV0R67KocsxI3yasmLzFybOhPmW2+Fp8qC4fbeB16THyloHYoWmKu5
-	 Ug4x1DD6/iMkdpa91V/9RnOCurYM2/x+DYU8WY7OBgYtKbZRsT8kbpvvPINv4aQvUG/ur
-	 PxHpG4M9bNtljz3JSbIgTZ/0YDOuwQ/jdVN4D/RtvyaRy2N76/wVSnTvBFZaLI8dvaPZY
-	 9fz+yUGkoGApwvihvKQOq+QDNaWTzEft1UFBajgpDME5A3fXvyLBd4OAjH87QblrYoQ==
+	bh=5tzBz55L353hiDR5O48qYU+wpGjRSFYU2hbe8HlK1Lk=;
+	b=gfnLW9INYcBsxHgoNzQlkC+1mgAh2dZgR8Uq7BJx+jZd8sdabpoVU0iFVn9Jm9obxMhU
+	 //cFSEylrZDsc0lhOa9miOvmMFmUO4GjVe30OIm/JZLfOO8aKiV/aiJIU5nYSxTH5csfn
+	 MI9wpXAfbdOKl7GedtfP3tvpXOBnmn3NtsATo46I6TcX+MKNQurO1JqOYBdDnrR/q2wDc
+	 7XsGqmHRwfQS06auVkICZbgwJqc885kjgrjcVihzE6Cd0wAyphwHNI9BVhzZm1eedaoAk
+	 LKXaULFfveKuZBY2MS6AeYcBRNUvIdNmZHR1ZaBiGJfNOqKpkIHzVxr7vVW6jUIpDUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1B8wIx9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Evm5tGyY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13E6606A31A;
-	Sun, 20 Dec 2026 11:02:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0B7606A32F;
+	Sun, 20 Dec 2026 11:02:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1B8wIx9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 605F11F000D9;
-	Sun, 20 Dec 2026 11:02:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Evm5tGyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708801F000DC;
+	Sun, 20 Dec 2026 11:02:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797764571;
-	bh=9vYXmxAs7RS07UNPmdK527cubbBuhkGCkmPcytSlTZM=;
+	s=k20260515; t=1797764573;
+	bh=5tzBz55L353hiDR5O48qYU+wpGjRSFYU2hbe8HlK1Lk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=a1B8wIx9GGxB3el640uhVu+yNoe4Mg/t4I6rdYp8akoDkghXk6UhJF052Z5Zk+W3X
-	 5DFbw/WFfoCEVpUNWr1CXK9dsOWIMiM1lqpgmn/3Z9Nqv4nVnQkZUeBCdvVE1nNxBD
-	 C1wGTQdI5l+EX0T2W9K+SgZT7JqOxJvQ9VnuR3lAdE7rXRyhfItaeMuQq4eQjrCYGL
-	 VVzZHTTcXDQrjMnbaDcymN9e5GR3Fu1Rfnt0po+N75y4oi9DKUUqzAAx4FW8s6d54x
-	 LnVIYsh+iZ9bf0ucvMwYV9uk3bNvskTt1GRTHNqvpPjyNAnTSM4k8nydIvW5dNb6YS
-	 naTGOkBIHF47A==
-Subject: Re: [PATCH net v9 2/6] igb: resume the device before changing XDP or
- XSK settings
+	b=Evm5tGyY29EUbcTMr3bh7hdi3YV9tD73Xyg01OJrf79rqepP2jdkAzR9a3ZdxGQvq
+	 EfWlRrStlsyyw//lSCI7nsWiofIc7Tgujvzjx8X5rjRTul+eickdvRhmcRQj6xoSH8
+	 TEzCydIwNIyhZO6VtH0YWQvGwoi4qZ5fcyt2ICodawYTeQIKfRXWFhg7pkreO4ksPR
+	 nTIufx4ffUnwKdHwZa0Cej2Jg44bsHK4TsOKxuuoRNmQZWraHcrgmksxvj9kUJ7sza
+	 7FofAbtDfVR0pWAEE1Tqo3FvLPAz3605Qw0VOW/O0cqR6cbU9N6QB4bPpWEE9ZswqJ
+	 B2wkyFBCh5rEg==
+Subject: Re: [PATCH net v9 4/6] igb: fix RTNL assertions when resuming from
+ runtime suspend
 From: netdev-bot+sashiko@kernel.org
 To: antonio@mandelbit.com
 Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
@@ -53,11 +53,11 @@ Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
  joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
  netdev@vger.kernel.org, linux-pm@vger.kernel.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Sun, 20 Dec 2026 11:02:49 +0000
-Message-ID: <179776456990.3147.15288317823745213595@kernel.org>
-In-Reply-To: <20261216102346.2580138-3-antonio@mandelbit.com>
-References: <20261216102346.2580138-3-antonio@mandelbit.com>
-X-sashiko-severity: High
+Date: Sun, 20 Dec 2026 11:02:52 +0000
+Message-ID: <179776457200.3147.5237483525725191840@kernel.org>
+In-Reply-To: <20261216102346.2580138-5-antonio@mandelbit.com>
+References: <20261216102346.2580138-5-antonio@mandelbit.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -70,242 +70,151 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] igb: RTNL deadlock and rpm_lock inversion via
-  pci_disable_sriov() on resume
-- [Medium] igb_xdp_setup() still skips the XDP frame-size check when the
-  device has no rings at all.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the new
-  detached-device checks still misread the PCI error recovery state,…
+- [Low] In the commit message body of "igb: fix RTNL assertions when
+  resuming from runtime suspend", the patch does not say that it depends…
+- [Low] The new comment above igb_rtnl_resume_task() in
+  drivers/net/ethernet/intel/igb/igb_main.c names the wrong guards.
 
 --
 
-igb: resume the device before changing XDP or XSK settings
+igb: fix RTNL assertions when resuming from runtime suspend
 
-This commit makes igb_xdp() resume the device for the duration of the
-call. It also adds a new rpm_lock mutex that serializes igb_xdp() with
-the ring rebuild done by a runtime resume, and makes a system resume
-take RTNL before rebuilding the rings. XDP and XSK setup now handle the
-failed-resume state, and the frame size checks fall back to the largest
-possible Rx buffer for rings that have no resources.
+On runtime resume, which runs without RTNL, __igb_open() no longer sets
+the real queue counts or links queues to NAPIs. A new
+igb_rtnl_resume_task() work item takes RTNL and does that work instead.
+Until the work item runs, igb_xmit_frame() drops packets for stack queues
+the device no longer has, and the RTNL assertion for the RSS key moves
+from igb_write_rss_key() to igb_set_rxfh().
+
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
 
 > diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index c8123f07eea47..d11bb83ff70ab 100644
+> index d11bb83ff70ab..7b93c0d53c381 100644
 > --- a/drivers/net/ethernet/intel/igb/igb_main.c
 > +++ b/drivers/net/ethernet/intel/igb/igb_main.c
 
 [ ... ]
 
-> @@ -2895,15 +2905,32 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
->  	bool running = netif_running(dev);
->  	bool need_reset;
+> @@ -4169,10 +4172,45 @@ static int igb_sw_init(struct igb_adapter *adapter)
+>  	return 0;
+>  }
 >  
-> -	/* verify igb ring attributes are sufficient for XDP */
-> -	for (i = 0; i < adapter->num_rx_queues; i++) {
-> +	ASSERT_RTNL();
-> +	lockdep_assert_held(&adapter->rpm_lock);
+> +static void igb_link_queue_napis(struct igb_adapter *adapter)
+> +{
+> +	int i;
 > +
-> +	/* After a failed resume the device is detached and its rings have no
-> +	 * resources, and igb_close() wouldn't close it: only update the
-> +	 * software state
-> +	 */
-> +	if (running && !netif_device_present(dev) &&
-> +	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
-> +		running = false;
+> +	for (i = 0; i < adapter->num_q_vectors; i++)
+> +		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
+> +}
 > +
-> +	/* verify igb ring attributes are sufficient for XDP when adding or
-> +	 * replacing a program. Rings without resources, e.g. allocated by a
-> +	 * resume while the device is down, aren't configured yet: they get
-> +	 * large buffers if needed then.
-> +	 */
-> +	for (i = 0; prog && i < adapter->num_rx_queues; i++) {
+> +/* Some settings need RTNL, which isn't held when resuming from runtime
+> + * suspend: apply them from here instead, if the device is still up. Once
+> + * it's resumed, no resume or suspend can run until pm_runtime_put(). There
+> + * are no q_vectors after a failed resume, or a system suspend or shutdown
+> + * that started after the runtime resume.
+> + */
 
-[Severity: Medium]
-When the device has no rings at all, does this loop skip the frame size
-check completely?
+[Severity: Low]
+Is this comment accurate about what guards the work item?
 
-If igb_init_interrupt_scheme() fails during resume, the error path in
-igb_alloc_q_vectors() sets adapter->num_rx_queues to 0. __igb_resume()
-then returns with the device detached while netif_running() is still
-true.
+The usage reference taken by pm_runtime_get_sync() only blocks runtime
+suspend. A system suspend through igb_suspend()->__igb_shutdown() with
+runtime == false can still run, and so can __igb_resume() with
+rpm == false. Both take rtnl_lock(), and that is what keeps them out of
+this work item:
 
-The check above treats !adapter->num_rx_queues as a failed resume and
-only updates the software state. This loop then runs zero times, so the
-program is installed whatever dev->mtu is (for example 9000).
+__igb_shutdown() {
+	...
+	if (!runtime) {
+		rtnl_lock();
+	...
+}
 
-Rings without resources fall back to igb_rx_max_bufsz(), but nothing
-bounds the case where there are no rings. igb_change_mtu() has the same
-gap, although that path is blocked while the device is detached.
+The next sentence of the same comment also says a system suspend can
+start after the runtime resume.
 
-A later resume can succeed, for example on a system suspend/resume. In
-that case __igb_open() sets rx_ring->xdp_prog from adapter->xdp_prog,
-and igb_set_rx_buffer_len() picks a buffer of at most 3072 bytes. RLPML
-still allows mtu + IGB_ETH_PKT_HDR_PAD, so large frames span several
-descriptors.
+The part about "no q_vectors after a failed resume" only holds when
+igb_init_interrupt_scheme() fails. __igb_open() can also fail during
+resume, in igb_setup_all_tx_resources(), igb_setup_all_rx_resources() or
+igb_request_irq() on the MSI or legacy path. Its error labels free the
+IRQs and rings but never call igb_clear_interrupt_scheme():
 
-In igb_clean_rx_irq(), skb stays NULL after a DROP/TX/REDIRECT verdict.
-The next non-EOP buffer is then run through igb_run_xdp() as if it were
-a new packet. On XDP_PASS it is built into its own skb and delivered to
-the stack, with its headers taken from the sender's payload.
+err_set_queues:
+	igb_free_irq(adapter);
+err_req_irq:
+	igb_release_hw_control(adapter);
+	igb_power_down_link(adapter);
+	igb_free_all_rx_resources(adapter);
+err_setup_rx:
+	igb_free_all_tx_resources(adapter);
+err_setup_tx:
+	igb_reset(adapter);
 
-Should frame_size also be compared against igb_rx_max_bufsz(adapter)
-when num_rx_queues is 0?
+__igb_resume() doesn't clear them either, so adapter->num_q_vectors
+stays non-zero.
 
->  		struct igb_ring *ring = adapter->rx_ring[i];
-> +		unsigned int bufsz = ring->desc ? igb_rx_bufsz(ring) :
-> +						  igb_rx_max_bufsz(adapter);
+After a failed runtime resume, the num_q_vectors check isn't what
+protects the work item. pm_runtime_get_sync() returns -EINVAL because
+power.runtime_error is set.
+
+A failed system resume doesn't set runtime_error, and the runtime status
+stays RPM_ACTIVE. Suppose a work item queued by an earlier runtime
+resume is still pending at that point. It would see pm_runtime_get_sync()
+return 1, netif_running() true and num_q_vectors != 0. Could it then
+call netif_set_real_num_queues() on a detached device and link the stack
+queues to NAPIs that were never enabled?
+
+Could the comment name RTNL and the return value of
+pm_runtime_get_sync() as the actual guards?
+
+> +static void igb_rtnl_resume_task(struct work_struct *work)
+> +{
+> +	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
+> +						   rtnl_resume_task);
+> +	struct device *dev = &adapter->pdev->dev;
+> +
+> +	rtnl_lock();
+> +	if (pm_runtime_get_sync(dev) >= 0 && netif_running(adapter->netdev) &&
+> +	    adapter->num_q_vectors) {
+
+[Severity: Low]
+This work item takes RTNL and then resumes the device synchronously.
+That is only deadlock-free if the runtime suspend path never waits for
+RTNL. That guarantee comes from the earlier patch "igb: don't wait for
+RTNL when runtime suspending":
+
+__igb_shutdown() {
+	...
+	if (!runtime) {
+		rtnl_lock();
+	} else if (!rtnl_trylock()) {
+		schedule_work(&adapter->rpm_retry_task);
+		return -EBUSY;
+	}
+	...
+}
+
+Without that patch, __igb_shutdown() calls rtnl_lock() unconditionally,
+including on runtime suspend. If a runtime suspend is in RPM_SUSPENDING,
+rpm_resume() here waits uninterruptibly for it to finish. Meanwhile the
+suspend waits for the RTNL this work item holds.
+
+Should the commit message body state the dependency on "igb: don't wait
+for RTNL when runtime suspending" and on "igb: resume the device before
+changing XDP or XSK settings"? The only mention is the "patch 1" remark
+in the notes below the --- line, and those notes are dropped on apply.
+
+The patch has Cc: stable, its Fixes: tags differ from those of the
+prerequisites, and there is no "# depends on" note. The other patches
+in the series that have prerequisites name them in their bodies.
 
 [ ... ]
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-> index aa00c36fe63f6..a4c0287753edc 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-
-[ ... ]
-
-> @@ -148,7 +152,12 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
->  		return -EINVAL;
->  
->  	rx_ring = adapter->rx_ring[qid];
-> -	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
-> +	/* After a failed resume the rings don't exist, or have no resources:
-> +	 * skip them
-> +	 */
-> +	if_running = netif_running(adapter->netdev) &&
-> +		     igb_xdp_is_enabled(adapter) &&
-> +		     qid < adapter->num_rx_queues && rx_ring->desc;
->  	if (if_running)
->  		igb_txrx_ring_disable(adapter, qid);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Still,
-can the rx_ring->desc check misread the PCI error recovery state? The
-commit message says that state isn't changed.
-
-For a non-permanent failure, igb_io_error_detected() does:
-
-    netif_device_detach(netdev);
-    ...
-    if (netif_running(netdev))
-        igb_down(adapter);
-    ...
-    pci_disable_device(pdev);
-
-igb_down() disables every q_vector NAPI but keeps the descriptor rings.
-This state lasts until igb_io_resume(). If igb_io_slot_reset() fails, it
-lasts until the device is removed.
-
-In that window, if_running here is true because rx_ring->desc is still
-set. Closing a zero-copy AF_XDP socket then goes through:
-
-igb_xdp()
-  igb_xsk_pool_setup()
-    igb_xsk_pool_disable()
-      igb_txrx_ring_disable()
-        napi_disable()
-
-The NAPI it reaches was already disabled by igb_down(). Won't
-napi_disable_locked() then spin forever while RTNL and rpm_lock are
-held?
-
-The detached-device check in igb_xdp_setup() has the same problem,
-because it only looks at rx_ring[0]->desc:
-
-	if (running && !netif_device_present(dev) &&
-	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
-		running = false;
-
-So running stays true. igb_close() does nothing on a detached device.
-igb_open() then allocates new rings over the existing ones, programs the
-ring registers of the frozen function, and requests the IRQs again.
-
-The patch fixes this napi_disable() hang and double open for the resume
-case. Should these checks also cover a detached device whose NAPIs were
-disabled by igb_down()?
-
-[ ... ]
-
-> @@ -9633,9 +9679,19 @@ static int __igb_resume(struct device *dev, bool rpm)
->  	pci_enable_wake(pdev, PCI_D3hot, 0);
->  	pci_enable_wake(pdev, PCI_D3cold, 0);
->  
-> +	/* Don't let RTNL holders that use the rings (e.g. XDP and XSK changes)
-> +	 * see them being rebuilt. A runtime resume can't take RTNL, as RTNL
-> +	 * holders resume the device synchronously: it takes rpm_lock instead.
-> +	 */
-> +	if (rpm)
-> +		mutex_lock(&adapter->rpm_lock);
-> +	else
-> +		rtnl_lock();
-> +
->  	if (igb_init_interrupt_scheme(adapter, true)) {
->  		dev_err(&pdev->dev, "Unable to allocate memory for queues\n");
-> -		return -ENOMEM;
-> +		err = -ENOMEM;
-> +		goto unlock;
->  	}
->  
->  	igb_reset(adapter);
-
-[Severity: High]
-Can this deadlock when igb_init_interrupt_scheme() falls back from
-MSI-X while SR-IOV VFs are enabled?
-
-Neither __igb_shutdown() nor the suspend paths disable SR-IOV, so
-adapter->vf_data is still set when __igb_resume() runs. If
-pci_enable_msix_range() fails in igb_set_interrupt_capability(), the
-msi_only path tears down the VFs synchronously:
-
-__igb_resume()
-  igb_init_interrupt_scheme()
-    igb_set_interrupt_capability()
-      pci_disable_sriov()
-        sriov_disable()
-          sriov_del_vfs()
-            pci_iov_remove_virtfn()
-              pci_stop_and_remove_bus_device()
-                igbvf_remove()
-                  unregister_netdev()
-                    rtnl_lock()
-
-Before this patch, a system resume took RTNL only after
-igb_init_interrupt_scheme() and igb_reset(). It now holds RTNL across
-that call. With a VF bound to igbvf in the host, unregister_netdev()
-then waits on the RTNL that __igb_resume() already holds. The resume
-never completes, and every RTNL user on the system hangs with it.
-
-A runtime resume takes rpm_lock here instead, and the same chain then
-takes RTNL under it. That is rpm_lock then RTNL, the reverse of the
-order documented in igb.h and used by igb_xdp(). Lockdep will flag
-that. The commit message also says a failed resume can be retried
-without RTNL while igb_xdp() runs. In that case igb_xdp() holds RTNL
-and waits for rpm_lock, while the retry holds rpm_lock and waits for
-RTNL.
-
-The MSI-X failure may not need a platform allocation failure either.
-If I read the retry path right, an earlier resume whose __igb_open()
-failed leaves MSI-X enabled on the PF. A retried
-igb_init_interrupt_scheme() then gets -EINVAL from
-pci_enable_msix_range() and takes the msi_only path.
-
-The ring rebuild itself needs to stay serialized, so moving
-igb_init_interrupt_scheme() out of the locked section doesn't look
-right. Would it be better to fail the resume instead of disabling
-SR-IOV from this path, or to defer the SR-IOV teardown until after
-the locks are dropped? Which do you prefer?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216102346.2580138-1-antonio%40mandelbit.com
