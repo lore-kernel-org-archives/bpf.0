@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797798429;
-	b=qIIfsxTgThiQ1E9HRnHWEelPpgBhszwurZ0w5nah91dHcSSASkxX4BOzta644KCSvNce
-	 NpBM5eOs7eZMA4vkf71oS3Jwww801mskFF0hOcCerlv837d1lr4KWiq38EzDF3HEek6Fh
-	 Q9/IjaWmgYQRMiiQU+GgmeA2EPufMnPsGML9zL+POBISqbgK9HasF00tqKFG9O0eGs5PR
-	 GhssWMPtj8hzZTsiDEpoU4UvJWnwYwqxu5lun6A0mQcy4bLb3YQLNaQ0i/iDP+Hebm1/S
-	 mPyfhbNTwNLUQOv5a1fFNtXK3l3EtlxPiCTlg0BPkxtagliYnbCR9o/RkwgKT9DI2YQ==
+	b=QwUp7MY4zXVKN/siwcVlIB8WTQ9wh8OS9K77QcqND3kFuEoizdcTFUR/jj0Kr7WSuIsH
+	 cZ0agQ869+p3JGHrPqibXCnZiluf1Xzgagb+rp/WNazhZW18jeXtemwBVOZibFhctw2ZQ
+	 EdPItfeR38xGUp79dGfIlb77G2PTjGw87xNeKQwSlSBvGJtPbiY183wDVVubGV/Lqdzmi
+	 32AJGi/1qf/4vgRKRch48GkuLP6ye2zm1erXDd9hPB7pGlLSHjt22dGtS4UpU/7+D4O8J
+	 5fCqTnDT++NYj8Rqdmgy0mBnb03Wzg4zOIDHhjnpgj/wIIekKhlGGZq0BjAiVAJs31A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797798429;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=3+zlnTVfCOPQZszZ6bS++JVLcKOnMdGF24FAgF2XELU=;
-	b=bdsIZH4ErRp8iJFdnT5KjaoJJq/vIDTeG3YSojiMPkqtjre0IbzzxDULS+orZ5yV1Ewq
-	 Z5NEDtTrtpODzqIdvX03LgP5pa/+fixxg9J77Ec8sbjQ3cCJopFi+K5sfAcNAodI/JvYy
-	 QWyDMibLPMbHBi4jaWScKLQtIRCB/U/RkC+997LPFc9BdcDfP8Ddl4zXjMLF06UhtROTc
-	 LqtwUAE60xEm27+7aaXlB3Qgkn56Q2xBCna/eLLzr4E/QqC7E9Jin0N4RH1RCFceMRAjU
-	 fFRbiXBIdTldRUtUxonF4sisAQJyZFgmHDMh0pdObYKr8tGmLGimsJEKHCEAzju1mdQ==
+	bh=pXnmBd6/qD85zpXFjPnyye0SPHYjdVopk8m5vowDmVI=;
+	b=uXk0y9B70PDQ0ahwAMsM17ZARYWQQGTIIgCO9/+Ebmwk56UN5K1n8EKWLv2WQfFEcf6z
+	 SHzpDIvERyXWTIeKnu6pfeEBY1nEMvcpn4uiWknhP3h6eAGL3OQ7KfUNi0GXN+lavkAUb
+	 HSjcgeI86bWU2huSCMcYeKHaeDwiI7kCUYNdZQQjWEoobL8nbc0kxnfVSUBmjKX64gHTK
+	 H31DQ8Ux/3sb+bauW8KdxshPAFS1XsZruOrrTIkIDxN+cMPfHUnoc3zUMB+eOkEaYfvR/
+	 KYaqDxP9M9jsUUZijQf7VzigZHBOA2BiNcocA8nos1HWaS+8sbkd05U9mv1fYBDWwvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=xsOc28XM;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ZLKpcR5S;
+	arc=none smtp.remote-ip=195.10.208.46
+Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8CE0606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774A9606A32F
 	for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 20:27:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8CE0606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 774A9606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=xsOc28XM
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ZLKpcR5S
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jstGW2QsTzMW;
-	Sun, 20 Dec 2026 21:26:59 +0100 (CET)
+	by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jstGV4Br5zNkVk;
+	Sun, 20 Dec 2026 21:26:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797798419;
+	s=MBO0001; t=1797798418;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3+zlnTVfCOPQZszZ6bS++JVLcKOnMdGF24FAgF2XELU=;
-	b=xsOc28XMHJ+wQ+NKW7dU++MMsrHO/35LGbXF9yzQJxom5bNxbZO4ooSWa1oVpBldI+lzyc
-	ldUL2h+V1Gw+DQ+qoizna0nBPoJnn5/6/+zlXMMdaB4P6sCWv9TEBX3uhi9uSUlm0YGI1h
-	IeXhaL6JILf+kvqAyMv8Q8ocuMubYShcJ0ZxhCGHxMgCbtj2+2y8Y+SiTX9BvtXDw8CTow
-	v1O6kooSy7lLMGI3KO80/6St/jRhjnMJ2YiuvIDIfgWL638JjU9enOGHK76Y8p7IOGD+Fx
-	vYCQNr9FdqcRltFJXC00kmtpWPC1gj3B+IDufeINSjw2qU8xLqOkVyrkhqr/jQ==
+	bh=pXnmBd6/qD85zpXFjPnyye0SPHYjdVopk8m5vowDmVI=;
+	b=ZLKpcR5SPvdZ+K8nBOpAo+hoQrCm72STlZqYB9z6P9CnTYfog3jqLTV5POn9eebAvjHG7k
+	Ey3eH2OcKGAiU/HTTEcu5d/8oTQC05IaN3FhFdZGwiAHNoi741SE0PBgWuVB59JKcpfpmN
+	NeII8bMIZ1pJSkKcfuf4EM7EA7nzb9+bRpbzC+KQx1Q0UgBRAKW5BSbkTaTZsdvW08HKMB
+	e4DCdisjtaXmL0i2YG7TTlwqpticPgZDiqdaiq0ajmqKOG4pXweb61976PXmQSIhcIClck
+	51FJU/2LnLVeFGglBtp3SWsW7HSmN2QqzGI+mILNq32iJTJsKB03u5Mg7VHR6w==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -59,12 +59,12 @@ To: sashiko-reviews@lists.linux.dev
 Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	intel-wired-lan@lists.osuosl.org,
 	bpf@vger.kernel.org
-Subject: Re: [PATCH net v10 3/5] igb: fix RTNL assertions when resuming from runtime suspend
-Date: Sun, 20 Dec 2026 21:26:51 +0100
-Message-ID: <20261220202653.114253-2-antonio@mandelbit.com>
+Subject: Re: [PATCH net v10 1/5] igb: resume the device before changing XDP or XSK settings
+Date: Sun, 20 Dec 2026 21:26:50 +0100
+Message-ID: <20261220202653.114253-1-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-278094@kernel.org>
-References: <20261217154909.2455384-1-antonio@mandelbit.com> <20261217154909.2455384-4-antonio@mandelbit.com> <sashiko-outbox-278094@kernel.org>
+In-Reply-To: <sashiko-outbox-278092@kernel.org>
+References: <20261217154909.2455384-1-antonio@mandelbit.com> <20261217154909.2455384-2-antonio@mandelbit.com> <sashiko-outbox-278092@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -75,18 +75,22 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jstGW2QsTzMW
+X-Rspamd-Queue-Id: 4jstGV4Br5zNkVk
 
-> Can igb_rtnl_resume_task() race with system sleep resume on
-> adapter->num_q_vectors, adapter->num_tx_queues, and adapter->num_rx_queues?
+> Can calling pm_runtime_get_sync() here deadlock with igb_runtime_suspend()
+> over rtnl_mutex?
 
-Right, v11 cancels the work item in __igb_shutdown() for a system
-suspend or shutdown, as a system resume sets up the queues itself.
+Yes, and it's known: in v9 a patch avoided it by only trying to take RTNL
+in the runtime suspend, but it was dropped at the Intel reviewer's
+request, as the cause is that igb's runtime suspend frees the rings and
+so needs RTNL at all. The cover letter lists it for a runtime PM rework
+in net-next; until then igb_xdp() is exposed like ethtool and
+igb_open()/igb_close(), as the commit message says.
 
-> Does skipping igb_set_queue_napi() during runtime resume permanently break
-> AF_XDP busy polling when an AF_XDP socket is bound on a runtime-suspended
-> interface?
+> Can holding adapter->rpm_lock across igb_init_interrupt_scheme() invert the
+> RTNL -> rpm_lock ordering when SR-IOV is enabled?
 
-Right, reproduced: the socket got NAPI id 0. In v11 igb_xdp() sets the
-queue counts and links the NAPIs itself after resuming the device, with
-RTNL held, so xsk_bind() finds them for a zero-copy socket.
+Right, that's the narrow case the cover letter lists for the same
+rework. The retry hitting the fallback every time comes from a resume
+retried after a failed one not clearing the previous interrupt scheme,
+which predates the series; v11 adds it to the follow-ups.
