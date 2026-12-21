@@ -1,65 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874113;
-	b=U4aEC91PEEUAoMj+MdQJ2HY6l+LQx8MFIFe7Jj4xhz7gxbsgO/UDLcJ4XP30bogXWDy7
-	 YXGzwGtNGYHnBF/b5Yua+63qJLsux3UyQY2b5K4U88lrIXdoUnBTvG78eTRamvjWYr4kf
-	 /VTPNwVTeWH2eTLED1xkiq8U2DlLJecgKSYJXSAKWOzYwdjcZcvCTwoTw8V+f3x0uTo0E
-	 LBdugrXtNKT5i43kUBOLTJT9g7QGia2hz1zjZP3QVq+w31G4+78VUQYZ0qX//qzLFiAH3
-	 qBdfIyBCOtE+2kpzixAl5WaRlTOs4hC2knGlv1Sh7k//5Oeec1zNNlu7r+wAvO709sA==
+	t=1797874131;
+	b=Q7bITYyN7MtUEL9VBR9s/hiZAt+u8KUILOfR6thpmfUrbVfqhoRECNdoEH3kmPOv6HP3
+	 HiMXeUmBu3WjYJp/1i/MZmheaXLBb5zwmgphqkqaAIvnGDJgELG3ZDFIaZheE9u+SSRp9
+	 gmgpRd9no+J5+5daZhmveQqv87QLwl8ynxaX09IP402Q9bI+4Bp3z1Jn7nMwP5okMirom
+	 UhLm0GTV6F0A6pXLhkcfNrIgiOmIEEfSYJVamLUbA8vnTKC1IKJixIgFUd0er6PlYRy/3
+	 GeYZWhPZSnJKYK1eZCmCPu5jTmJSyZ6sduEeN988KMPOa9RyGzjYXhbVYY3XzWQiMow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874131;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9jHRzuM7mwuoX7nsUPgwWmRWsHUmL1k9yIfN5kdaZyE=;
-	b=4oCPHZWUwzaymRJx+m+KXOCkXkrkHH5hf64aTFYWht6mLjvpHQhM/yjNEneB6of0Qzir
-	 t/+8dDDFWVzm5Micxm62WmdfBpv336jevPIN0VD9fYV9CFybpJR5HcM14mJh7sCFQtGcr
-	 oz0F//iwZASs8c06jCyEZe96jQH7RYDqzo3le4fXZg3VtlDyoONEHRyONP5A50JGmMths
-	 BEwzKLeUv/hs1pFNzzGwwQeIRxmSLOfZQQ8RzYdKplx7G/CNbifGHwZ5lyULa0hbl6AaR
-	 +DfEsKwnQUJ7FwDQFiGSFcEyI9hhDAHgoTfeo2N9xl1WCEP/SPONWIrCZAMdAnVQI2A==
+	bh=QfrMCm7XwyTU8qabrBV5GY/sclUnczJeG3HzOIVh4MA=;
+	b=CHDSDR7jI9pqUFSqB1zi9326YOyHHCYb0ClurqWtG2qCG8Ls0Cfr3yRl3+ca0P00ufwD
+	 dxGrhAUVVMIt8BlkQBmBaAHoVgqp0G86/VSqd+WKhNy6F6A8bXvUbbhV8ksvuHVEMdyoq
+	 7mE03ossqwGkU822jUD+Q/CljSh7aFszA2jlrF0DnQ3qbUDHJAEmFObELuU5KMLW4Sxr3
+	 BUTgyb//VFWFUz9HcrtyzAMqZk/I7okHirwNBZXzP/VrDaDUQrlcrSlgz1qxh41jZFDK6
+	 rO+/4n/MSdjzs+3zEK75n+oelOmEf2RXaFU3+oGLNinsyru5PrK/H/BwHwuN3mLvv0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gikw5HpB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqNjTlfa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1F9606CC66;
-	Mon, 21 Dec 2026 17:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810CE606D417;
+	Mon, 21 Dec 2026 17:28:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gikw5HpB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1CEF1F000DB;
-	Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqNjTlfa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B06E1F008B4;
+	Mon, 21 Dec 2026 17:28:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874113;
-	bh=9jHRzuM7mwuoX7nsUPgwWmRWsHUmL1k9yIfN5kdaZyE=;
+	s=k20260515; t=1797874131;
+	bh=QfrMCm7XwyTU8qabrBV5GY/sclUnczJeG3HzOIVh4MA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gikw5HpBCf4ui9oOjq6hEpqTzS0jKfmiiFvy4v57ANnTpisvFFjVNDVJqpd+1zKN/
-	 2gLqK4WEYkYHbiRiu3V0Hj7JvxnsS4qGklb4nVBTrcs2AV2070I5viGDd3VGgQDEPJ
-	 d23ox2o5tUvlqQrECWvuXBVr4RIZPQQALnyWUyv+qUn1qktKsULKmYG88kDhN3lmCt
-	 ZhF2I621eOle45KzbNswSVYSfyvmnRdlTTR3f7I6QqDA1yuBKOnMxVTExf+NEUwTiE
-	 hBjkPdBjuGc79SQ6zYit6/zGaODEZiCtLtDx/r2Wua/+fYbbqdgOxccYCVu1wakrKQ
-	 8ui9zGB0zLjPQ==
+	b=NqNjTlfaJe9wXLhXu6wXCqYKOI8/Sh3ErQBjZPsC94yvyKspiLmex7JfMA+B6CA7l
+	 IXDm+WSR5xqxHn2Vsp0w/IYN4dPX4+6RsqYsW98XO4gY72TJ5UbJ4IWGT+bcJXZRJ1
+	 6pdM2VF37dk1NpsQE6kE0YukxGNgeahAfxiJ9lHtQQWhH7FivbCkPwRrBhTPRGTek7
+	 juuz7rtKF+7l80lCY+WXa28HLVcmkOdgzjPxiywz5L8KmgReoZwuxHLvgrpnic8JYx
+	 J8aVqq62oQfKb1X2/SE5f6bQvYpfnx9j61mroMnOcOSZ5YVcqPpI4a/heWzj7yHlc/
+	 2qY2ZQ7ABCIUQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Willem de Bruijn <willemb@google.com>,
+Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
 	Alexei Starovoitov <ast@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	daniel@iogearbox.net,
 	andrii@kernel.org,
-	corbet@lwn.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
 	bpf@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] docs: netdev: fix iproute2 process documentation
-Date: Mon, 21 Dec 2026 11:56:42 -0500
-Message-ID: <20261221171316.1184659-487-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.6] samples/bpf: Build the BPF programs with -fms-extensions
+Date: Mon, 21 Dec 2026 11:56:50 -0500
+Message-ID: <20261221171316.1184659-495-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,402 +71,323 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Willem de Bruijn <willemb@google.com>
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-[ Upstream commit c597eb68599eb8089df9fc473e7d2c142e56756f ]
+[ Upstream commit 12aa64bbce1247d24f410843e2b71dbc8316e3e7 ]
 
-The instructions on sending patches to iproute2 span both netdev and
-bpf docs, contain outdated references and miss some instructions.
-Address this:
+Commit 835a50753579 ("selftests/bpf: Add -fms-extensions to bpf build
+flags") gave the selftests the flag because the kernel is built with
+it, and the generated vmlinux.h carries anonymous members declared by
+tag:
 
-- Move all info to maintainer-netdev
-- Add a link in bpf_devel_QA to this location
-- Update URLs to git repositories
-- Update URLs to patchwork instance and delegates
-- Update subject prefix rules
-- Add suggestion to Cc: maintainers
-- Add pointer to iproute2 MAINTAINERS
-- Add pointer to iproute2 README.devel
+  struct slab {
+  	...
+  	struct freelist_counters;
+  };
 
-Acked-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261105184510.3230744-1-willemdebruijn.kernel@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+samples/bpf did not get it. clang without the flag reads such a line as
+a declaration that declares nothing, one warning per line for every
+sample that includes vmlinux.h:
+
+  ./vmlinux.h:34528:3: warning: declaration does not declare anything
+  [-Wmissing-declarations]
+
+and lays the struct out without the member, so the BTF of the object
+describes a struct the kernel does not have, and a program that touches
+the member does not build at all.
+
+Add the flag, and -Wno-microsoft-anon-tag with it, the way the
+selftests do.
+
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260925154937.3677406-1-eva.kurchatova@virtuozzo.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `c597eb68599e` to the checked-out **Linux
-v7.3.6** tree. Its BPF FAQ tells contributors to use `[PATCH iproute2
-net-next]`, while its netdev guide shows `[PATCH iproute2-next]`. The
-latter is the prefix iproute2 itself requests. Stephen Hemminger
-confirmed during review that patches often target the wrong tree and
-require manual correction. The patch resolves that contradiction,
-applies cleanly, and passes a focused documentation build. [Local BPF
-FAQ](/home/sasha/linux-cve/Documentation/bpf/bpf_devel_QA.rst:319) ·
-[Local netdev guide](/home/sasha/linux-
-cve/Documentation/process/maintainer-netdev.rst:329) · [iproute2
-submission instructions](https://raw.githubusercontent.com/iproute2/ipro
-ute2/main/README.devel) · [Hemminger’s
-review](https://lore.kernel.org/netdev/20261105143049.51af15a1@stephen-
-xps.local/)
+**Backport commit `12aa64bbce12` to the checked-out Linux v7.3.6 tree.**
+With a header generated from this checkout’s own `struct slab`, the
+existing sample flags produced BTF that described a 64-byte kernel
+structure as 48 bytes. They also caused Clang to reject access to its
+`freelist` member. The proposed one-line change corrected both results
+and passed `git apply --check` without adjustment.
 
 ## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `docs: netdev`. Action `fix`. The stated
-intent is to correct the instructions for submitting iproute2 patches. |
-| 1.2 Tags | `Acked-by: Alexei Starovoitov <ast@kernel.org>` · `Signed-
-off-by: Willem de Bruijn <willemb@google.com>` · `Link: https://patch.ms
-gid.link/20261105184510.3230744-1-willemdebruijn.kernel@gmail.com` ·
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are all four
-trailers. |
-| 1.3 Body | The author identifies duplicated, outdated and incomplete
-contributor instructions. The proposed corrections cover repository
-URLs, subject prefixes, Patchwork delegates and review recipients. The
-message gives no affected kernel version, crash or separate bug report.
+| 1.1 Subject | `samples/bpf` is the subsystem and “Build” is the
+action. The stated intent is to compile BPF samples with the C dialect
+their generated kernel header requires. |
+| 1.2 Tags | `Signed-off-by: Eva Kurchatova
+<eva.kurchatova@virtuozzo.com>` and `Signed-off-by: Alexei Starovoitov
+<ast@kernel.org>`. The sole other trailer is the `Link` to the [original
+submission](https://patch.msgid.link/20260925154937.3677406-1-
+eva.kurchatova@virtuozzo.com). |
+| 1.3 Body | The author reports that Clang warns about a tagged
+anonymous member in `vmlinux.h`, omits it from the enclosing structure,
+and rejects code that accesses the member. The body cites selftests
+commit `835a50753579` as precedent and names no affected release. |
+| 1.4 Hidden fix | The build-oriented subject understates the effect.
+Suppressing a warning alone would leave the layout wrong. The dialect
+flag restores the member, as the compiler and BTF tests below verified.
 |
-| 1.4 Hidden fix | This is an explicit documentation correctness fix.
-The substantive error is that following the FAQ produces a different
-submission prefix from the one the project requests. |
 
-## Phase 2 — Diff
+## Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `Documentation/bpf/bpf_devel_QA.rst` changes by +6/−24
-lines. `Documentation/process/maintainer-netdev.rst` changes by +35/−0.
-Total +41/−24 across two prose hunks. No functions change. |
-| 2.2 Before and after | **BPF FAQ:** replaces its repository, branch
-and delegate instructions with a pointer to the netdev guide. It keeps
-the netdev submission address and explicitly names the BPF list and
-maintainers for loader review. **Netdev guide:** adds a section giving
-both repositories, both prefixes, the corresponding delegates,
-recipients and links to iproute2’s own guidance. |
-| 2.3 Mechanism | The FAQ describes `master` and `net-next` in the
-subject and names one delegate. The replacement distinguishes `iproute2`
-and `iproute2-next` and identifies who handles each. This changes how a
-contributor addresses, labels and tracks a submission. |
-| 2.4 Quality | The prefixes, repositories and mailing list agree with
-iproute2’s own instructions. The maintainer assignments agree with the
-project’s `MAINTAINERS`, the review discussion and Patchwork’s API. Both
-hunks serve the same correction. Kernel runtime regression risk is
-negligible. [iproute2 development guide](https://raw.githubusercontent.c
-om/iproute2/iproute2/main/README.devel) · [iproute2 maintainers](https:/
-/raw.githubusercontent.com/iproute2/iproute2/main/MAINTAINERS) |
+| 2.1 Inventory | One file, `samples/bpf/Makefile`, **+1/−0**. One hunk
+changes the `$(obj)/%.bpf.o` pattern rule. No C function changes. |
+| 2.2 Before and after | The normal `.bpf.c` compilation invokes `clang
+-g -O2 --target=bpf`. The patch adds `-fms-extensions -Wno-microsoft-
+anon-tag` to that invocation. This rule compiles the BPF object side of
+the samples. [Sample build rule](/home/sasha/linux-
+cve/samples/bpf/Makefile:342) |
+| 2.3 Mechanism | Without the extension, Clang treats `struct
+freelist_counters;` inside `struct slab` as a declaration that
+contributes no member. `-fms-extensions` restores anonymous embedding.
+Testing that flag alone produced the correct layout and a `-Wmicrosoft-
+anon-tag` diagnostic. The second flag suppressed that specific
+diagnostic. |
+| 2.4 Quality | Both flags serve a verified purpose. Their scope is one
+compiler invocation, and the local BPF selftests use the same pair. All
+13 affected sample objects compiled with the change. [Selftest
+flags](/home/sasha/linux-cve/tools/testing/selftests/bpf/Makefile:472) |
 
 ## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and origin | `34f15bf31e73` introduced the old wording in
-the BPF FAQ, first released in v4.16. `542228384888` reformatted it as
-RST. `6f7a1f9c1af3` added the `[PATCH iproute2-next]` example to the
-netdev FAQ by v5.10. This dates the contradiction in the kernel
-documentation. The exact date iproute2 changed its external process is
-unverified. |
-| 3.2 Fixes target | The commit has no `Fixes:` trailer. The attribution
-above comes from blame, original diffs and release ancestry. |
-| 3.3 Related history | Netdev guide reorganizations `f4ef681115f8` and
-`ff249be5cca9` explain the present location. `0ea09cbf8350` and
-`6e457732c8a4` concern the adjacent selftest section. None supplies a
-missing prerequisite. |
-| 3.4 Author | Willem de Bruijn is listed as a packet-sockets maintainer
-and has authored networking documentation changes, including
-`a9725e1d3962` and `254941f32370`. The author search through the
-candidate found no companion change by him in these two files. [Local
-MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:20616) |
-| 3.5 Dependencies | The candidate references no prerequisite commit.
-Both documents and the insertion point exist locally. Applying the
-unmodified diff independently confirmed it stands alone. |
+| 3.1 Blame | `3f19956010d2` introduced the sample rule in the v5.15
+development cycle. `3993ca9d6495` introduced the specific anonymous
+`freelist_counters` member in the v6.19 development cycle. Both are
+ancestors of local `HEAD`. The second commit establishes when the
+demonstrated slab case became relevant. |
+| 3.2 Fixes target | There is no `Fixes` trailer. I inspected the body’s
+cited commit, `835a50753579`. It added these two flags to the selftests
+alone and is an ancestor of this checkout. |
+| 3.3 File history | The local Makefile history includes `548762f05d19`
+for LoongArch compilation and `94f53edc64e1` for `VMLINUX_BTF` path
+selection. The local file still has the original flag omission. Its
+entire contents match the candidate’s upstream parent. |
+| 3.4 Author | The path-limited author search through the candidate
+found this submission and no other Eva Kurchatova commit in the BPF
+paths searched. Alexei Starovoitov, who signed off and committed it, is
+a listed maintainer for `samples/bpf/`. [BPF
+maintainers](/home/sasha/linux-cve/MAINTAINERS:4950) |
+| 3.5 Dependencies | The added line references no new variable, helper,
+generated file, or API. The selftests change provides precedent. The
+candidate applied and built independently. |
 
-## Phase 4 — Submission and review
-
-| Step | Record: |
-|---|---|
-| 4.1 Thread and revisions | `b4 dig` matched the committed diff to
-**v2** by patch ID. It found v1 dated November 2 and v2 dated November
-5, 2026. Hemminger corrected the v1 delegate description and identified
-Ahern’s Patchwork username as `dsa`. V2 incorporated that correction and
-retained Starovoitov’s acknowledgment because the BPF portion was
-unchanged. No NAK or stable nomination appeared in the retrieved
-threads. [v1 discussion](https://lore.kernel.org/netdev/20261103033611.9
-49104-1-willemdebruijn.kernel@gmail.com/) · [v2 submission](https://patc
-h.msgid.link/20261105184510.3230744-1-willemdebruijn.kernel@gmail.com) |
-| 4.2 Recipients and review | `b4 dig -w` identified netdev, the BPF
-list, networking maintainers, Stephen Hemminger, David Ahern and Alexei
-Starovoitov. Hemminger gave substantive feedback, Starovoitov
-acknowledged the patch, and networking maintainer Jakub Kicinski signed
-it off. Receipt alone was not counted as review. |
-| 4.3 Bug report | The `Link:` points to the patch submission. The
-direct evidence of impact is Hemminger’s account that patches often
-target the wrong tree and maintainers correct them manually. He gave no
-count and did not attribute a specific misrouted patch to the FAQ.
-[Maintainer’s
-account](https://lore.kernel.org/netdev/20261105143049.51af15a1@stephen-
-xps.local/) |
-| 4.4 Series | Each revision is a single patch. V2 is the latest
-revision found and matches the commit. |
-| 4.5 Stable discussion | The cross-list exact-subject search returned
-the ten messages from the two review threads. Direct stable-archive
-searches returned access or server errors. A separate stable discussion
-remains **unverified** and carries no weight in the decision. |
-
-## Phase 5 — Semantic impact
+## Phase 4 — Mailing list and reports
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | Neither hunk modifies a function, declaration or
-executable file. |
-| 5.2 Callers | Kernel callers are inapplicable. The BPF FAQ is included
-in the documentation index, and the networking `MAINTAINERS` entry
-identifies the netdev guide as its process document. |
-| 5.3 Callees | Kernel callees are inapplicable. The relevant references
-are the FAQ-to-guide link and the guide’s six external URLs. All seven
-rendered in the focused build. |
-| 5.4 Reachability | A contributor encounters the error by reading the
-BPF loader submission FAQ. There is no syscall, device operation or
-configuration prerequisite. |
-| 5.5 Similar patterns | A scoped documentation search found the
-conflicting netdev example and several existing FAQ references to the
-same netdev guide. The new pointer follows a convention already used by
-this tree. [Existing FAQ reference](/home/sasha/linux-
-cve/Documentation/bpf/bpf_devel_QA.rst:132) |
+| 4.1 Original discussion | `b4 dig` matched the submission by exact
+patch ID. `-a` found one revision, v1. Both the saved thread and the
+directly fetched lore thread contained only the submission. Neither
+contained a reviewer objection, requested change, or stable nomination.
+[Original thread](https://lore.kernel.org/bpf/20260925154937.3677406-1-
+eva.kurchatova@virtuozzo.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the recipients included
+BPF maintainers Alexei Starovoitov, Daniel Borkmann, Andrii Nakryiko,
+Eduard Zingerman, and Kumar Kartikeya Dwivedi, along with the BPF, LLVM,
+and Linux kernel lists. The commit records Alexei’s sign-off and
+contains no `Reviewed-by` or `Tested-by` trailer. |
+| 4.3 Bug report | The linked submission contains the compiler
+diagnostic. A lore search for the diagnostic, `freelist_counters`, and
+`samples/bpf` returned the submission itself. I found no independent
+reporter or verified count of affected users. |
+| 4.4 Series | The original subject was `[PATCH bpf-next]`, unnumbered.
+Revision and author searches found a standalone patch. |
+| 4.5 Stable discussion | **Unverified.** The stable archive’s direct
+search returned HTTP 403, including on retry. Stable-list-filtered
+mailbox queries returned HTTP 404, and a separate web search found no
+result. I gave this no weight in the verdict. |
 
-## Phase 6 — Local applicability
+## Phase 5 — Build-path analysis
 
 | Step | Record: |
 |---|---|
-| 6.1 Present in this tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The checkout contains the old repository URL, old
-prefixes and single-delegate Patchwork URL in the FAQ, alongside the
-newer prefix in the netdev guide. |
-| 6.2 Application | `git apply --check --verbose --whitespace=error`
-passed. The FAQ hunk matched directly. The netdev hunk matched 36 lines
-earlier with intact context. Actual application to temporary copies of
-both `HEAD` files also passed without edits. |
-| 6.3 Equivalent fix | Direct inspection confirmed the contradictory
-text remains at `HEAD`. Path-limited history found no equivalent
-correction. The existing netdev example supplies the right prefix but
-leaves the FAQ’s explicit instructions in conflict. |
+| 5.1 Changed functions | None. The changed executable logic is the
+`.bpf.o` make recipe. |
+| 5.2 Callers | The checkout contains 13 `samples/bpf/*.bpf.c` files.
+They include `vmlinux.h` directly or, for `xdp_sample.bpf.c`, through
+`xdp_sample.bpf.h`. The build reached the affected rule for all 13. |
+| 5.3 Callees | The prerequisite rule runs `bpftool btf dump ... format
+c` or copies a supplied `VMLINUX_H`. Clang then compiles the sample
+against that header. The XDP skeleton rules subsequently consume the
+compiled objects. [Header generation and object
+rules](/home/sasha/linux-cve/samples/bpf/Makefile:313) |
+| 5.4 Reachability | The documented user entry point is `make
+M=samples/bpf`. An ordinary user can reach the fault by compiling a
+sample. I ran the builds as UID 1000 without loading a BPF program.
+[Build instructions](/home/sasha/linux-cve/samples/bpf/README.rst:59) |
+| 5.5 Sibling patterns | The selftests already pass both flags. The
+local kernel build also selects an anonymous-member dialect through
+`CONFIG_CC_MS_EXTENSIONS`. The separate legacy sample `%.o` recipe has
+its own compiler pipeline. [Kernel dialect selection](/home/sasha/linux-
+cve/Makefile:814) |
+
+## Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The sample rule omits both flags and `mm/slab.h`
+contains the tagged anonymous member. I compiled a reference object
+against this checkout and generated a BTF header from it to test that
+exact declaration. [Local slab definition](/home/sasha/linux-
+cve/mm/slab.h:124) |
+| 6.2 Backport difficulty | **Clean apply.** The local Makefile and the
+upstream parent both have blob ID `95a4fa1f1e447`. `git apply --check`
+passed on the actual candidate diff. |
+| 6.3 Equivalent fix | The local selftest Makefile has the fix for its
+own builds. Inspection of the sample command, its file history, and an
+unmodified sample build confirmed that those flags do not reach this
+rule. |
 
 ## Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL for runtime impact.** The affected
-material is networking and BPF contributor documentation. The networking
-stack and iproute2 executable are outside the diff. |
-| 7.2 Activity | The local 20-entry history shows ongoing maintenance of
-these documents, including 2026 changes to netdev review guidance and
-BPF test-build advice. Blame establishes that the conflicting submission
-guidance predates that activity. |
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects the
+optional BPF sample build. The modified file contains no running-kernel
+BPF or allocator code. |
+| 7.2 Activity | The latest 20 local `samples/bpf` history entries show
+intermittent maintenance, including compilation fixes, removals, and
+cleanups. The sample recipe predates the slab declaration that exposes
+the defect. |
 
 ## Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Contributors using this tree’s documentation to
-submit iproute2 changes, especially BPF loader changes, and maintainers
-handling those submissions. |
-| 8.2 Trigger | A reader follows the old branch-style subject
-instructions or uses the old delegate guidance. This requires no
-privilege or timing condition. Maintainer review establishes recurring
-wrong-tree submissions, although their frequency and cause were not
-quantified. |
-| 8.3 Severity | **LOW.** The observed consequence is manual routing
-work. The patch addresses a contributor-facing process error and has no
-kernel execution path. |
-| 8.4 Risk and benefit | The benefit is narrow and concrete.
-Contributors get consistent instructions that agree with the receiving
-project. Backport risk is very low because only prose changes, both
-hunks apply intact, and the changed sections render correctly. |
+| 8.1 Affected users | People compiling BPF samples against a generated
+kernel header containing tagged anonymous members. |
+| 8.2 Trigger | Including the header is enough to produce the warnings.
+Accessing a field supplied by the discarded member produces a hard
+compilation error. Both conditions were demonstrated with Clang 21.1.8
+targeting BPF. |
+| 8.3 Severity | **MEDIUM, build correctness.** All 13 shipped sample
+objects built before and after. Using the host’s full BTF as input, they
+produced 117 `-Wmissing-declarations` warnings before and zero after.
+None of those objects emitted `struct slab`. A separate test against the
+**v7.3.6 checkout’s own definition** verified the incorrect BTF and the
+hard member-access failure. |
+| 8.4 Risk versus benefit | **Low regression risk, concrete benefit.**
+One recipe gains the flag pair already used by selftests. All affected
+objects built, the measured layout matched the kernel reference, and
+member access compiled. Cross-architecture and other compiler-version
+testing remain unverified. |
 
-## Phase 9 — Stable decision
+The local reference test distinguishes the compiler bug from the
+warnings observed in the shipped samples. Offsets below are in bytes.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a demonstrable contradiction in v7.3.6,
-independent confirmation from iproute2, maintainer feedback, two
-contained hunks and successful applicability and rendering checks.
-**Against:** limited audience and low operational severity.
-**Unresolved:** the number of affected contributors, the exact external
-process-change date and any separate stable-list discussion. |
-| 9.2 Rules | The six requested criteria are scored below. The local
-rules exclude trivial changes *without user benefit*. Correcting
-actionable submission instructions has a documented benefit. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exception | **Documentation correction**, under the exception
-specified in the review criteria. |
-| 9.4 Decision basis | The documentation exception applies on technical
-merit. This checkout contains the error, the receiving project confirms
-the correction, and the patch requires no backport adjustment. |
+| v7.3.6 reference test | `sizeof(struct slab)` | `__page_type` offset |
+`slab->freelist` |
+|---|---:|---:|---|
+| Kernel reference BTF | 64 | 48 | Member present |
+| BPF compilation with existing flags | 48 | 32 | Compile error |
+| BPF compilation with candidate flags | 64 | 48 | Compiles |
 
-| Stable criterion | Result | Evidence |
+## Phase 9 — Stable rules and decision
+
+**9.1 Record:** The case for backporting rests on a measured type-layout
+error, a verified compilation failure, successful builds of all affected
+sample objects, and an exact preimage match. The limiting evidence is
+that the shipped samples compiled before the patch and did not directly
+exercise the slab member. Independent user impact, broader toolchain
+coverage, and stable-list discussion remain unverified.
+
+**9.2 Record:** The local stable rules explicitly recognize build
+errors. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:17)
+
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | **PASS** | Project instructions,
-maintainer review and Patchwork records corroborate the substantive
-changes. A focused Sphinx build passed with warnings treated as errors.
-|
-| 2. Fixes a real user-facing bug | **PASS** | The local FAQ prescribes
-the wrong prefix for contributors submitting to iproute2-next. |
-| 3. Important crash, security, corruption or comparable issue |
-**FAIL** | Low-severity submission-process error. The documentation
-exception supplies the basis for inclusion. |
-| 4. Small and contained | **PASS** | Two RST files, +41/−24 lines,
-88-line standard patch including headers and context. |
-| 5. No new feature or API | **PASS** | Both hunks change contributor
-instructions exclusively. |
-| 6. Applies to this tree | **PASS** | Strict dry-run and actual
-application to copies of v7.3.6 files both succeeded. |
+| Obviously correct and tested | PASS | The corrected BTF matches the
+kernel reference, member access compiles, and all 13 sample objects
+build. |
+| Fixes a real user-facing bug | PASS | An ordinary build emitted the
+reported warnings, and the checkout-derived header reproduced the
+compiler error. |
+| Important issue | PASS | Silently incorrect type metadata and a hard
+build failure meet the build-fix criterion. |
+| Small and contained | PASS | One added line in one Makefile recipe. |
+| No new feature or API | PASS | Only compiler options for existing
+targets change. |
+| Applies to the local tree | PASS | Identical parent blob and
+successful `git apply --check`. |
+
+**9.3 Record:** The applicable exception is a **build fix**.
+
+**9.4 Record:** Backport the upstream change unchanged to this checkout.
 
 ## Verification
 
-- **Phase 1:** Checked the repository root, project-memory location,
-  `Makefile`, `git describe` and `HEAD`. The matching project directory
-  had no memory index. Path-limited subject searches located the
-  candidate on `origin/master`. `git show` verified the full message,
-  trailers and authorship.
-- **Phase 2:** Inspected the parent text, complete diff, changed-file
-  list and `--numstat`. Verified two files, two hunks, +41/−24 and no
-  code changes.
-- **Phase 3:** Ran line-limited blame on both documents, inspected the
-  originating commits, traced the netdev example with a path-limited
-  `-S` search, and checked release ancestry with `merge-base --is-
-  ancestor`. Inspected recent file history, author history, related
-  subjects and local maintainer entries.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w` and `-m` and read both
-  mailboxes. An initial combined `-a -w` invocation was rejected, and
-  both checks succeeded separately. Direct lore web access failed, but
-  `b4` recovered both threads. The cross-list search succeeded after
-  initializing the archive client. Stable-specific searches remained
-  inconclusive. Read iproute2’s `README.devel` and `MAINTAINERS` through
-  its project mirror after the canonical file URLs returned HTTP 403.
-  Both Patchwork list URLs returned HTTP 200. The user-detail API
-  required authentication, but the public filtered patch API
-  independently confirmed `7961 → shemminger` and `123859 → dsa`.
-  [Stephen’s filtered API result](https://patchwork.kernel.org/api/1.2/p
-  atches/?project=netdevbpf&delegate=7961&per_page=1) · [David’s
-  filtered API result](https://patchwork.kernel.org/api/1.2/patches/?pro
-  ject=netdevbpf&delegate=123859&per_page=1)
-- **Phase 5:** Semcode was unavailable. Used the complete file
-  inventory, hunk inspection, scoped `git grep`, documentation index and
-  `MAINTAINERS` to verify the reader path and existing cross-reference
-  pattern.
-- **Phase 6:** Compared working files to `HEAD`, checked the candidate’s
-  ancestry, searched local history, ran the strict apply check and
-  applied the diff to temporary copies. Rendered the two changed
-  sections with Sphinx and this checkout’s `automarkup` extension.
-  Verified the FAQ hyperlink, target heading and all six external URL
-  strings in the HTML. This was a focused build. The working files
-  remained unchanged.
-- **Phase 7:** Inspected the last 20 path-scoped subsystem changes and
-  checked the networking and BPF ownership entries.
-- **Phase 8:** Compared the verified prose-only diff with the
-  maintainer’s report to distinguish observed manual work from
-  unquantified reader impact.
-- **Phase 9:** Read the checkout’s stable rules, verified mainline
-  ancestry, counted the standard patch and ran `checkpatch.pl`, which
-  reported no style problems. The verdict uses the verified local
-  contradiction, applicability and documentation benefit.
+- **Phase 1.** Located `12aa64bbce12` by a path-limited subject search
+  and read `git show --format=fuller`. The subject, message, author,
+  sign-offs, and link matched the supplied candidate.
+- **Phase 2.** Inspected the upstream patch, local sample recipe,
+  selftest flags, and kernel dialect selection. Tested the original
+  flags, the extension alone, and the candidate pair to distinguish
+  layout correction from warning suppression.
+- **Phase 3.** Ran line-limited blame on the sample Makefile,
+  `mm/slab.h`, and the selftest Makefile. Inspected the introducing and
+  cited commits. Bounded release-tag ancestry checks established the
+  introduction cycles, and `git merge-base --is-ancestor` confirmed
+  local presence. Path-limited file, subject, and author searches
+  supplied the history above.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the saved
+  mailbox and the separately fetched compressed lore thread. Both
+  contained one message. Author and diagnostic queries found the
+  original patch. The stable-list searches had the access limitations
+  recorded in step 4.5.
+- **Phase 5.** Enumerated the tracked `.bpf.c` files, traced their
+  includes, and read the documented build entry point, header-generation
+  rule, Clang invocation, and skeleton dependencies. Source searches
+  found no direct use of the slab type or its freelist in those
+  programs.
+- **Phase 6.** Checked the kernel version and `HEAD`, compared Makefile
+  blob IDs, inspected the local declaration, and ran `git apply
+  --check`. The working-tree Makefile and slab header remained
+  unchanged.
+- **Phase 7.** Read the `BPF [GENERAL]` entry in `MAINTAINERS` and the
+  latest 20 path-limited `samples/bpf` history entries.
+- **Phase 8.** Built all 13 object targets through Kbuild in temporary
+  copies of the checkout’s samples, using the running host’s full BTF.
+  Both builds exited successfully. Separately compiled the checkout’s
+  own `mm/slab.h` into a reference object, encoded its BTF with
+  `pahole`, generated its C header with `bpftool`, and compared Clang’s
+  emitted BTF and member-access diagnostics. The two tests used distinct
+  BTF inputs as identified above. [Original build log](/tmp/bpf-cflags-
+  review.iZnaev0u/before-build.log) · [Patched build log](/tmp/bpf-
+  cflags-review.iZnaev0u/after-build.log)
+- **Phase 9.** Checked the measured results and patch scope against the
+  local stable rules, including their explicit build-error criterion.
+  All verification commands finished before the decision.
 
 **YES**
 
- Documentation/bpf/bpf_devel_QA.rst          | 30 ++++--------------
- Documentation/process/maintainer-netdev.rst | 35 +++++++++++++++++++++
- 2 files changed, 41 insertions(+), 24 deletions(-)
+ samples/bpf/Makefile | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/bpf/bpf_devel_QA.rst b/Documentation/bpf/bpf_devel_QA.rst
-index edf8107a7beba..05adf4730d546 100644
---- a/Documentation/bpf/bpf_devel_QA.rst
-+++ b/Documentation/bpf/bpf_devel_QA.rst
-@@ -304,31 +304,13 @@ downstream distributions.
- 
- Q: Do you accept patches as well for iproute2's BPF loader?
- -----------------------------------------------------------
--A: Patches for the iproute2's BPF loader have to be sent to:
-+A: Patches for iproute2, including its BPF loader, are sent to
-+netdev@vger.kernel.org. For details on iproute2 patch submission, see
-+"Co-posting iproute2 patches" in Documentation/process/maintainer-netdev.rst.
- 
--  netdev@vger.kernel.org
--
--While those patches are not processed by the BPF kernel maintainers,
--please keep them in Cc as well, so they can be reviewed.
--
--The official git repository for iproute2 is run by Stephen Hemminger
--and can be found at:
--
--  https://git.kernel.org/pub/scm/linux/kernel/git/shemminger/iproute2.git/
--
--The patches need to have a subject prefix of '``[PATCH iproute2
--master]``' or '``[PATCH iproute2 net-next]``'. '``master``' or
--'``net-next``' describes the target branch where the patch should be
--applied to. Meaning, if kernel changes went into the net-next kernel
--tree, then the related iproute2 changes need to go into the iproute2
--net-next branch, otherwise they can be targeted at master branch. The
--iproute2 net-next branch will get merged into the master branch after
--the current iproute2 version from master has been released.
--
--Like BPF, the patches end up in patchwork under the netdev project and
--are delegated to 'shemminger' for further processing:
--
--  http://patchwork.ozlabs.org/project/netdev/list/?delegate=389
-+While iproute2 BPF loader patches are not processed by the BPF kernel
-+maintainers, please Cc bpf@vger.kernel.org and the BPF maintainers for
-+review.
- 
- Q: What is the minimum requirement before I submit my BPF patches?
- ------------------------------------------------------------------
-diff --git a/Documentation/process/maintainer-netdev.rst b/Documentation/process/maintainer-netdev.rst
-index 1739d9f856c3b..7e2fbd250babc 100644
---- a/Documentation/process/maintainer-netdev.rst
-+++ b/Documentation/process/maintainer-netdev.rst
-@@ -331,6 +331,41 @@ to the mailing list, e.g.::
- Posting as one thread is discouraged because it confuses patchwork
- (as of patchwork 2.2.2).
- 
-+Co-posting iproute2 patches
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+The official git repositories for iproute2 are:
-+
-+- iproute2: https://git.kernel.org/pub/scm/network/iproute2/iproute2.git
-+- iproute2-next: https://git.kernel.org/pub/scm/network/iproute2/iproute2-next.git
-+
-+Patches for iproute2 must have a subject prefix of ``[PATCH iproute2]``
-+or ``[PATCH iproute2-next]`` to indicate the target repository where the
-+patch should be applied. If kernel changes target net-next or bpf-next,
-+then the related iproute2 changes need to target iproute2-next, else they
-+must target iproute2. The iproute2-next tree will be merged into the
-+iproute2 tree after the current iproute2 version has been released.
-+
-+Patches are tracked in patchwork under the netdevbpf project. iproute2
-+patches are delegated to 'shemminger' (Stephen Hemminger), iproute2-next
-+patches to 'dsa' (David Ahern):
-+
-+- iproute2: https://patchwork.kernel.org/project/netdevbpf/list/?delegate=7961&state=*
-+- iproute2-next: https://patchwork.kernel.org/project/netdevbpf/list/?delegate=123859&state=*
-+
-+Send patches to netdev@vger.kernel.org and always include the iproute2
-+maintainers in the email Cc: list. See the MAINTAINERS file in the
-+repository for email addresses and other details:
-+
-+  https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/tree/MAINTAINERS
-+
-+For patches that target iproute2's BPF loader, also include
-+bpf@vger.kernel.org and the BPF maintainers.
-+
-+For more information, see also README.devel in the repository:
-+
-+  https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/tree/README.devel
-+
- Co-posting selftests
- ~~~~~~~~~~~~~~~~~~~~
- 
+diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
+index 95a4fa1f1e447..c28e65046986d 100644
+--- a/samples/bpf/Makefile
++++ b/samples/bpf/Makefile
+@@ -342,6 +342,7 @@ $(obj)/xdp_router_ipv4.bpf.o: $(obj)/xdp_sample.bpf.o
+ $(obj)/%.bpf.o: $(src)/%.bpf.c $(obj)/vmlinux.h $(src)/xdp_sample.bpf.h $(src)/xdp_sample_shared.h
+ 	@echo "  CLANG-BPF " $@
+ 	$(Q)$(CLANG) -g -O2 --target=bpf -D__TARGET_ARCH_$(SRCARCH) \
++		-fms-extensions -Wno-microsoft-anon-tag \
+ 		-Wno-compare-distinct-pointer-types -I$(srctree)/include \
+ 		-I$(srctree)/samples/bpf -I$(srctree)/tools/include \
+ 		-I$(LIBBPF_INCLUDE) $(CLANG_SYS_INCLUDES) \
 -- 
 2.53.0
 
