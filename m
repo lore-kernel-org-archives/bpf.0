@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875076;
-	b=4cOm5P8dKQMup85Y7vsLMEXTUC3ikK8DFClMZjFHrSdnRn5c5WYhLakqsBDLX6phGcMp
-	 9pp0diNP6+aGLL9LYnl7e3ugwy9Nhg7KTl7cUMAUMWz5qr/jMQGl+fi9d3ydOX61AQ+hx
-	 xy9BmworksYcuMyO+kn4uBSwRiN1QlFygiE8vsJMpQZQecmUYKMwfbTt1b2OqREF9MKL/
-	 /D43omyOb+GqZGWiPmZ6PbrSsa+gx84rYW3D+Te3rdvTRLksVe7XVz8qEHdo7xOIWl06s
-	 pKwdabbOMoFOmlDfV+RSUz83/PZWSKtLNfzVexni/Pzvh/ugeFduo0ZlRlR0nz7z51Q==
+	t=1797875260;
+	b=mFGqyWuatFrKpKowei0ExLW/EvoIyYsjNzoDIjmRHVne/p2MtAwjtLYQPah1rBFYSAWk
+	 qgR9k3i+KFMr9ddZULaJcZ0j1jnvvUSs/vGqCkAHZitWEXqx6/xI+1z4Slw4cXZEqF/+7
+	 kt0chltXkKN+5U1tE4mU1hPqeTElhCrvw1VVcDyipuy0gZvFi3Xs85GWgIz2NEV//ClsY
+	 bhoPyy7hLTw72sxGNVMb1mS9Vc8RjZhta3FvJsIya+WcJ3yfhC35P9ddxdMTqXpue86KC
+	 GKZjIRRDBHjn/n4p7+xJ3jd+2wQLwlTxsu5acmjChcfuYLOlsqGKUj0f4c2aKN6Ir1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875260;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=F/DlBGEF/H0W9Qcf/uEhrAdwLA8dLfCCE1MaUAZ7xCk=;
-	b=mqRPx+Tff0fcy8qR4i6biupsAdpQav0+gC3S5wAxkzNHfRfGMdF2Jw+1Uo9qRJU6prWX
-	 nItKw+rb6re9cUHVqy/mztqCqSxbrhaPeZC4wboKidee6P7yeFBZHWKkSmWjtmpdUvc48
-	 wABuqCXXsS5QjTjzjR37fqYbL2tg0PGXxNLLq3v+ZAvnMIIj4rBPuPmtr7Lb9UYYCAU/R
-	 nkp6/evqwaT1mSaDT/920Xx5AC3inCC3jjLcl9GHj4SCSscfe3inO3A6T3r1yG8gS6jg8
-	 FRi4dk3XzS481z3Dq2v6BR99PmjZvOIrhDvwi8RfuLyArDVbFxmCBrLr2MNKhkWT1jg==
+	bh=uYLMBpiNiF3yDZuNxJYdqB9c8NngZpzjl8Na6/5YidU=;
+	b=Cddv9i4KV080ph0pM3KKtDd++v9Y7ABzk9o/hiSHMUYiyqO2IgVqlR13qmYxyno90RsI
+	 fEfXySFQjcE6FkMwQ2npKfWniM04f1VW5el1/uDADQt4YIuzu4HTCalyzUtL5Nx7awH+p
+	 VpmLcfh81pL6AiwbXAESquZCrIJDz+uEwbXCg9MijT3xUTLddBPzoRCgI1OaKUQwKnB6R
+	 PNj6GmoC4te3FivmWxOnRjpdfJnYy0hBH1zw/d5+yXm9VerNGd6jZMxkzLDFAuXrJuyBw
+	 0yvMfd+Q12eHAdy4l0QhAst/ZEBIigGWJq5FQR/gxNxeG+VSSeZP8wLbypLbGzpUaLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYinEFMz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iE+HVm07;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835466178E57;
-	Mon, 21 Dec 2026 17:44:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4146F6195CC9;
+	Mon, 21 Dec 2026 17:47:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYinEFMz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D9101F000DB;
-	Mon, 21 Dec 2026 17:44:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iE+HVm07
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 036791F000E4;
+	Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875076;
-	bh=F/DlBGEF/H0W9Qcf/uEhrAdwLA8dLfCCE1MaUAZ7xCk=;
+	s=k20260515; t=1797875260;
+	bh=uYLMBpiNiF3yDZuNxJYdqB9c8NngZpzjl8Na6/5YidU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jYinEFMzRYvdK65EaK9zXLW9GV4TbBwycAiyrj0V36cAymX01prcvRxPqLXLum7BB
-	 jUCPlSUi9X8HXZ5JNOM8hv/EoOqwQ56gYjqbmhhvxLq2+w+3C+9hClmI7Wi7m48giy
-	 CVGa0TeYzXtk1ri63HeWZkj5YklWppAc7oGQ0tdDENyXahLVsZ5ZcmUtVCv9h3f4bz
-	 M8nSGEVC33LvBKzKeRGFPRj4oX4rQQycOqu4+KZVOu2bMQvXUbhPsjIcUxgCFerXyF
-	 HjLJT5ne7Gce6kT9HX1KXlqtr1GEsp7uE26tKEveS48Ugy5odd9hvS+/wQ2S9Tf4hU
-	 5yc91ijy8jYAg==
+	b=iE+HVm07fOeRXF3KcWtVxnbH+QgOtHtpG+6syX819nIfJ4oQbO7UoHmM/XUmPvf+O
+	 Ao0o5WmBx+KLVmZJzeYkA0jqYPZVLPX3qWS5e/6xY2v4GoWCbLkSTQHrTgaxHqy0J9
+	 3lmo9JFYw+EoTeb97Dy31Iqvgm1ANwAHoCjfWvNCfN/N1Oqf1s5IYRQb2WKnscu//i
+	 NuXteB+sHE7pPROfCpPM6Re+5wFo4Q00Vr9AypeI0IjU4Wcs9c3Wx1Frd18PZEj1k5
+	 5ZTahq5Vo2vdC5YCvzYhsQ5AWc+SBvoh/kVSQ2Op7ctQW2Iq9VRC87Aid5H6q2AdIH
+	 V83j6x7G3q4wA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Luczaj <mhal@rbox.co>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
 	andrii@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
 	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] bpf, sockmap: Restrict iter-context sockmap updates to iter/sockmap
-Date: Mon, 21 Dec 2026 12:05:42 -0500
-Message-ID: <20261221171316.1184659-1027-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test stack arguments across may_goto
+Date: Mon, 21 Dec 2026 12:07:19 -0500
+Message-ID: <20261221171316.1184659-1124-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,377 +72,317 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Luczaj <mhal@rbox.co>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 18f6c47d1097b703814e97c79239ce9dafb160f8 ]
+[ Upstream commit b433cdb1cc4f599d840ab33d97f8498625bef629 ]
 
-Among tracing progs, allow only iter/sockmap to update sockmaps and
-sockhashes. Previously, any BPF_TRACE_ITER program could perform these
-updates, which caused locking issues in specific scenarios [1][2][3]. This
-tightening is part of the broader effort to lock down the BPF API [4].
+Each test passes arguments 6-8 on the stack. Thus it uses all the registers
+in which the JITs of x86-64, arm64 and riscv64 pass stack arguments.
 
-[1]: commit 4d328dd69538 ("bpf, sockmap: Fix af_unix iter deadlock")
-[2]: commit 64c2f93fc325 ("bpf, sockmap: Take state lock for af_unix iter")
-[3]: https://msgid.link/87echn2fhd.fsf@cloudflare.com
-[4]: https://msgid.link/akRZ_e7DJh2aP-2i@john-p8
+  may_goto                                     then
+  -------------------------------------------  ---------------------------
+  70000 iterations in the callee               the callee reads the args
+  the time is up in the callee                 the callee reads the args
+  70000 iterations in the caller, after the    the caller calls the callee
+  writes of the args
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Suggested-by: Jakub Sitnicki <jakub@cloudflare.com>
-Signed-off-by: Michal Luczaj <mhal@rbox.co>
+70000 iterations have one look at the clock. Without the fix on x86-64 the
+second test fails, and the first test fails with the hpet clocksource. The
+third test passes there. The result depends on the registers that the C
+code uses.
+
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261107-sockmap-update-limit-iter-v3-2-7c0bad1ad036@rbox.co
-Closes: https://msgid.link/20260626205814.BAC3C1F000E9@smtp.kernel.org
+Link: https://patch.msgid.link/20261027190314.1440199-20-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `18f6c47d1097` to the checked-out v7.3.6 tree.** Its verifier
-still treats every tracing iterator as a safe context for sockmap
-mutation. The two earlier AF_UNIX fixes are present, but their locks
-protect the UNIX socket iterator. They do not supply socket ownership to
-`iter/task_file`, the specific gap the sockmap maintainers identified.
-The candidate closes that gap at program load time and applies cleanly.
+I recommend YES for 7.3.6. The commit is only a selftest, but the bug it
+checks is real and its fix is already in this tree, and the test applies
+cleanly.
 
-Carry the selftest adjustment `271e7fdce958` with the fix. For
-regression coverage, also take `e16c83fa764f` and its GCC BPF test
-correction `7543d8d314b2`. I verified that all three test changes apply
-in sequence to this checkout.
+## Phase 1: Commit message
 
-### Phase 1 — Commit message
+- **1.1 Subject.** Subsystem `selftests/bpf`, verb "Test". It adds
+  regression tests for passing stack arguments across `may_goto`.
+- **1.2 Tags.** Signed-off-by Alexei Starovoitov (BPF maintainer) and a
+  Link to patch 19/19 of "[PATCH v2 bpf 00/19]". It has no Fixes:,
+  Reported-by: or Cc: stable tags.
+- **1.3 Body.** Three tests pass arguments 6–8 on the stack, which
+  covers every register the x86-64, arm64 and riscv64 JITs use for stack
+  arguments.
+  - Without the fix on x86-64, test 2 fails, and test 1 fails when the
+    clocksource is hpet. Test 3 passes either way.
+  - The fix it checks is patch 18/19, 4d0f560f4926 ("bpf: Keep stack
+    arguments in arch_bpf_timed_may_goto()").
+  - That fix's message describes a program that writes through a kernel
+    address taken from a corrupted stack argument and crashes the
+    kernel. Reaching it needs hand-written asm and CAP_BPF.
+- **1.4 Hidden fix?** No. This changes only test code, no kernel code.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `bpf, sockmap` · `Restrict` · Among tracing iterators,
-permit only `iter/sockmap` to mutate sockmaps and sockhashes. |
-| 1.2 Trailers | `Reported-by` Sashiko `<sashiko-bot@kernel.org>`.
-`Suggested-by` Jakub Sitnicki `<jakub@cloudflare.com>`. `Signed-off-by`
-Michal Luczaj `<mhal@rbox.co>` and Alexei Starovoitov
-`<ast@kernel.org>`. `Reviewed-by` Jiayuan Chen
-`<jiayuan.chen@linux.dev>`. `Link` points to the [v3
-submission](https://patch.msgid.link/20261107-sockmap-update-limit-
-iter-v3-2-7c0bad1ad036@rbox.co). `Closes` points to the [Sashiko
-report](https://msgid.link/20260626205814.BAC3C1F000E9@smtp.kernel.org).
-No `Fixes`, `Tested-by`, `Acked-by`, or stable `Cc` appears. |
-| 1.3 Body | The author identifies the blanket iterator permission as
-the root cause and cites two earlier AF_UNIX locking fixes, a discussion
-of socket ownership, and the broader BPF API restriction effort. The
-message gives no affected release or new crash trace. [Ownership
-discussion](https://msgid.link/87echn2fhd.fsf@cloudflare.com) · [API
-discussion](https://msgid.link/akRZ_e7DJh2aP-2i@john-p8) |
-| 1.4 Hidden fix | The locking purpose is explicit. One detail is
-clearer in the code than in the subject: the restriction covers generic
-**delete** as well as **update**. |
+## Phase 2: Diff
 
-### Phase 2 — Diff
+- **2.1 Scope.** One file,
+  `tools/testing/selftests/bpf/progs/verifier_stack_arg.c`, with 119
+  lines added and none removed. It adds three naked 8-argument subprogs
+  and three `SEC("tc")` tests, each expecting `__retval(876)`.
+- **2.2 Flow.** These are new tests placed inside the existing `#if
+  x86||arm64 && __BPF_FEATURE_STACK_ARGUMENT` block. The `#else` dummy
+  test is unchanged.
+- **2.3 Category.** Test coverage for a register-clobber bug: the stack-
+  argument registers r9 / x5–x7 / a5–a7 were overwritten when
+  `arch_bpf_timed_may_goto()` called into C code.
+- **2.4 Quality.** The tests are self-contained and touch nothing at
+  runtime, so kernel risk is zero.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `kernel/bpf/verifier.c`, **+3/−1**. Only
-`may_update_sockmap()` changes. |
-| 2.2 Before and after | The first edit reads the attachment name from
-`prog->aux`. The second changes the tracing condition from accepting any
-`BPF_TRACE_ITER` to requiring the exact suffix `sockmap` after
-`bpf_iter_`. Other iterator targets reach the existing rejection
-diagnostic. This happens during normal program verification. |
-| 2.3 Mechanism | This corrects a permission check whose safety
-assumption depends on the iterator target. Both socket-map types use
-that check for generic mutation. Lookup, redirect, and the dedicated
-socket helpers have separate verifier cases. |
-| 2.4 Quality and risk | The local verifier validates the BTF target
-name and iterator prefix before it examines helper calls. The suffix
-comparison therefore has the precondition it needs. The material
-regression risk is compatibility: a previously accepted non-sockmap
-iterator using either mutation helper will fail to load. [Local
-verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:9088) · [Iterator
-target validation](/home/sasha/linux-cve/kernel/bpf/bpf_iter.c:346) |
+## Phase 3: Git history
 
-### Phase 3 — Git history
+- **3.1 Origin of the tested code.** The test file comes from
+  00c3ac4292a6b and is in this tree. The x86 and arm64 stack-argument
+  JITs (324c3ca6eed6, 235b2fe772f5) are in HEAD. The riscv JIT
+  (ba754185f902) is not, and this tree's test gate is x86/arm64 only.
+- **3.2 The fix being tested.** Upstream 4d0f560f4926 is already in
+  7.3.y as 009c5c6acd08f (v7.3.6~148). I checked that x86 saves and
+  restores r9 and arm64 saves and restores x5–x7 in this tree.
+- **3.3 Related changes.** Patch 19/19 of a bpf.git fixes series; its
+  only real dependency is 18/19, which is present. Two upstream commits
+  are missing here, 8928f5ffdb65f (`__skip` placeholder) and
+  8342d47ad791d, but they only shift context.
+- **3.4 Author.** The BPF maintainer.
+- **3.5 Dependencies.**
+  - Stack arguments 6–8 are within this tree's limit:
+    `MAX_BPF_FUNC_ARGS` is 12 and up to 7 stack arguments are allowed.
+  - The verifier here does not reject `may_goto` in subprogs that take
+    stack arguments.
+  - 90aedf8854c05 is absent, but the tests write every argument before
+    the call, so they don't need it.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `0126240f448d` introduced the broad iterator permission.
-`6550f2dddfab` enabled updates using the BTF socket pointers available
-to iterators. Both first appear in the v5.10 release cycle.
-`98e948fb60d4` later routed deletion through the same policy. All three
-are ancestors of local `HEAD`. |
-| 3.2 Introducing fix reference | The candidate has no `Fixes` trailer.
-I followed both body references. `4d328dd69538` records a recursive
-AF_UNIX socket lock. `64c2f93fc325` records a KASAN use-after-free
-involving the UNIX peer during a state transition. Both fixes are in
-v7.3.6, and its UNIX iterator takes `lock_sock()` and
-`unix_state_lock()` around the callback. [Local UNIX
-iterator](/home/sasha/linux-cve/net/unix/af_unix.c:3755) |
-| 3.3 Related history | `be39165224d0` already restricts mutation from
-several packet-processing program types. It leaves the tracing-iterator
-allowance intact. The candidate is patch 2 of an eight-patch series. Its
-immediate neighbors adjust the old positive selftest and add a negative
-one. |
-| 3.4 Author | Local history shows Michal Luczaj contributed multiple
-sockmap fixes, including `66efd3368ae1` for unhashed UDP sockets and
-`ed1fc5d76b81` for element replacement versus close. The local sockmap
-maintainer entry lists Jakub Sitnicki, Jiayuan Chen, and John Fastabend.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:5005) |
-| 3.5 Prerequisites | The cover letter identifies two iterator-target
-validation changes that allowed v2 to drop an extra program-type check.
-Their local equivalents, `b741414a94a7` and `85ffb0a65f29`, are both
-present. The latter rejects iterator programs with a target program
-before their target name can be used here. No missing runtime
-prerequisite was found. [Series cover
-letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
-iter-v3-0-7c0bad1ad036@rbox.co/) |
+## Phase 4: Mailing list
 
-### Phase 4 — Mailing list and external evidence
+- **4.1 Thread.** `b4 dig` found [PATCH v2 bpf 19/19] at https://patch.m
+  sgid.link/20261027190314.1440199-20-alexei.starovoitov@gmail.com.
+  Patchwork-bot says the series was applied to bpf/bpf.git.
+- **4.2 Review.** The 25-message thread has no NAKs on 19/19.
+- **4.3 Bug report.** None. The author found it himself.
+- **4.4 Discussion on the fix.** A bpf-ci bot reply to 18/19 raised a
+  similar LD_ABS issue. Alexei called that a separate, low-priority bug,
+  so it doesn't affect this test.
+- **4.5 Stable discussion.** None found.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
-found v1 on October 16, v2 on November 2, and v3 on November 7, 2026. V1
-discussion raised target-name validation and whether the retained
-`iter/sockmap` context guarantees the provenance of every socket
-argument. V3 is the matched revision. Jiayuan reviewed patch 2. I found
-no NAK or stable nomination for it in the retrieved v3 thread. [V1 discu
-ssion](https://lore.kernel.org/bpf/DM6O08VBRY20.1PFUYACCZ38JL@gmail.com/
-) · [V3 review](https://lore.kernel.org/bpf/47eae9bc-6d8b-4b73-8fe7-
-869753ef9600@linux.dev/) |
-| 4.2 Recipients | `b4 dig -w` identified all three local sockmap
-maintainers, BPF maintainer Alexei Starovoitov, iterator maintainer
-Yonghong Song, and the BPF, netdev, and kselftest lists among the
-recipients. Jiayuan’s review is independently present in the thread. |
-| 4.3 Report | Sashiko’s report concerned socket state and reference
-handling. In the replies, Michal identified `iter/task_file` as a
-context without exclusive socket access. Jakub agreed and proposed this
-restriction. John endorsed it. This establishes a concrete locking gap.
-The thread gives no production-user count or v7.3.6 crash attributable
-to that path. [Michal’s analysis](https://lore.kernel.org/bpf/26ecbce0-
-48ad-4b53-a0b7-34b59870e010@rbox.co/) · [Jakub’s
-conclusion](https://msgid.link/87echn2fhd.fsf@cloudflare.com) · [John’s
-endorsement](https://lore.kernel.org/bpf/akWbSP5aMxLYSmM8@john-p8/) |
-| 4.4 Series and tests | Patch 1 removes a now-invalid update from the
-UNIX iterator selftest. Patch 3 adds rejection coverage. Later patches
-cover iterator documentation, `bpf_sock_destroy()`, trusted pointers,
-and a build issue. The standard `test_progs` jobs passed on x86-64,
-arm64, and s390x. Two GCC BPF jobs failed specifically on the new
-negative test. `7543d8d314b2` identifies the CO-RE relocation error that
-prevented that test from reaching the verifier check. Both GCC BPF jobs
-passed in the correction’s CI run. [Original
-CI](https://github.com/kernel-patches/bpf/actions/runs/42401258507) ·
-[Test correction](https://patch.msgid.link/20261117122417.340562-1-
-jiayuan.chen@linux.dev) · [Corrected CI](https://github.com/kernel-
-patches/bpf/actions/runs/44083943280) |
-| 4.5 Stable history | The archive search located historical stable
-postings of the earlier AF_UNIX deadlock fix. Searches for an
-independent stable nomination or objection to **this** restriction were
-inconclusive. Neither result determines the verdict. |
+## Phase 5: Code semantics
 
-### Phase 5 — Code semantics
+- **5.1 / 5.2 / 5.3 / 5.4** Only the test_loader runs these programs.
+  The kernel path they exercise is the JIT's timed `may_goto` →
+  `arch_bpf_timed_may_goto()` → `bpf_check_timed_may_goto()`.
+- **5.5** No similar tests exist; nothing else in this file uses 8
+  arguments or `may_goto`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `may_update_sockmap()` is the sole modified
-function. |
-| 5.2 Callers | Its two call sites are the `BPF_MAP_TYPE_SOCKMAP` and
-`BPF_MAP_TYPE_SOCKHASH` branches of `check_map_func_compatibility()`,
-reached from `check_helper_call()`. [Verifier call
-sites](/home/sasha/linux-cve/kernel/bpf/verifier.c:9256) |
-| 5.3 Callees | The predicate resolves the effective program type,
-checks the helper and attachment, and issues the existing `verbose()`
-diagnostic on rejection. Its new operation is a string comparison. It
-acquires no socket or map lock. |
-| 5.4 Reachability | `BPF_PROG_LOAD` reaches `bpf_prog_load()` and
-`bpf_check()`. At execution time, a read of an iterator FD dispatches
-its `show` callback. The task-file callback runs the program with a file
-reference and takes no socket ownership. The local socket-map update
-operation takes `bh_lock_sock()` and checks socket state. That spinlock
-does not establish exclusive process-context ownership. This agrees with
-the maintainer discussion. [Program load](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:2940) · [Task-file callback](/home/sasha/linux-
-cve/kernel/bpf/task_iter.c:345) · [Map update](/home/sasha/linux-
-cve/net/core/sock_map.c:600) |
-| 5.5 Similar patterns | The local TCP and UDP iterators explicitly take
-the socket lock for full TCP sockets and UDP sockets respectively. The
-UNIX iterator also takes its state lock. These callbacks demonstrate why
-`BPF_TRACE_ITER` alone cannot establish a common locking guarantee. The
-local positive `iter/sockmap` selftest exercises the retained
-permission. [TCP](/home/sasha/linux-cve/net/ipv4/tcp_ipv4.c:3233) ·
-[UDP](/home/sasha/linux-cve/net/ipv4/udp.c:3558) · [Positive verifier
-test](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/progs/verifier_sockmap_mutate.c:108) |
+## Phase 6: This tree (v7.3.6)
 
-### Phase 6 — Local applicability
+- **6.1** The file, both JITs and the fix are all present.
+- **6.2** `git apply --check` succeeds with an offset of -1 line.
+- **6.3** No equivalent test exists yet.
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and code | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138`. The Makefile agrees. The broad condition is present at
-[verifier.c:9102](/home/sasha/linux-cve/kernel/bpf/verifier.c:9102). |
-| 6.2 Application | `git apply --check --verbose` accepted both
-candidate hunks with a line-number offset and no conflict. The current
-UNIX selftest calls the newly forbidden helper and expects program load
-to succeed. I applied the three companion test changes to temporary
-copies of the local files in sequence. All applied cleanly. [UNIX
-selftest](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/progs/bpf_iter_unix.c:87) · [Load
-expectation](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/bpf_iter.c:593) |
-| 6.3 Equivalent fixes | The AF_UNIX locking fixes, UDP state check, and
-restrictions on other program types are present. Inspection of the
-actual predicate confirms that none implements this iterator-target
-restriction. |
+## Phase 7: Subsystem
 
-### Phase 7 — Subsystem
+- **7.1** BPF selftests, part of the kernel's own test coverage. They
+  matter to anyone running kselftests on stable.
+- **7.2** The area is very active upstream.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** The changed file is the BPF verifier.
-The behavior change is confined to socket-map operations from tracing
-iterators. |
-| 7.2 Activity | The last 20 path-limited commits show active verifier
-maintenance, including stack validation, callback restrictions, and
-iterator-target checks. Blame establishes that this particular
-permission substantially predates that recent work. |
+## Phase 8: Impact and risk
 
-### Phase 8 — Impact and risk
+- **8.1** Only selftest users are affected.
+- **8.2** Not applicable.
+- **8.3** The test guards against a kernel crash or arbitrary write
+  (CAP_BPF, hand-written asm), whose fix is already shipped in 7.3.6.
+- **8.4** Benefit: a regression test for a fix in this tree on x86 and
+  arm64. Risk: none to the kernel; at worst a test failure if this
+  tree's verifier rejects something, which I couldn't run to confirm.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Config- and workload-specific: kernels supporting the
-BPF syscall and networking, running tracing iterators that mutate
-sockmaps or sockhashes. The workspace `.config` has `CONFIG_BPF_SYSCALL`
-disabled. The v7.3.6 source supports affected configurations. |
-| 8.2 Trigger | A suitably authorized user loads a tracing iterator
-using a generic socket-map mutation helper, and the iterator executes on
-read. Tracing-program load checks BPF and performance-monitoring
-capability, with the kernel’s capability fallback and token rules.
-Ordinary unprivileged load is rejected. Deployment frequency is
-unverified. [Capability checks](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:2983) · [Token rules](/home/sasha/linux-
-cve/kernel/bpf/token.c:11) |
-| 8.3 Severity | **High for locking correctness.** The remaining
-ownership gap is verified in local source and confirmed in review. The
-cited deadlock and KASAN use-after-free demonstrate the seriousness of
-incorrect socket-lock assumptions. Both historical failures have their
-own fixes in this tree. A fresh crash or leak through `iter/task_file`
-on v7.3.6 is unverified. |
-| 8.4 Balance | **Benefit outweighs the compatibility risk.** The
-verifier can exclude the identified context before execution, with four
-changed lines and no change to runtime locking. The cost is concrete:
-programs relying on mutation from another iterator will fail
-verification, including the existing UNIX selftest until updated. |
+## Phase 9: Synthesis
 
-### Phase 9 — Synthesis and stable rules
+**For:**
+- The fix it validates is already in 7.3.6.
+- It applies cleanly and only adds tests.
+- It comes from a bpf (fixes) series and covers a memory-safety bug.
 
-**9.1 Record:** The case for backporting rests on the local ownership
-gap, agreement from the sockmap maintainers, validated attachment names,
-retained `iter/sockmap` coverage, and clean application. The evidence
-against is the deliberate narrowing of accepted programs and the need to
-carry the test adjustment. Production prevalence, a new local crash, and
-independent stable-list nomination remain unverified. The candidate
-restricts iterator targets; it does not establish the provenance of
-every pointer a permitted program can obtain.
+**Against:**
+- It is not a kernel fix in itself, so it doesn't meet stable rule 2 on
+  its own terms.
 
-**9.2 Record:**
+**Stable rules:**
 
-| Stable criterion | Result | Evidence |
+| Rule | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Target validation precedes
-the comparison. Local predicate checks and upstream standard BPF test
-jobs passed. The GCC negative-test failure was identified and corrected.
-|
-| Fixes a real bug | **PASS** | The verifier admits a context that lacks
-the required socket ownership. Local code and the maintainer exchange
-agree. |
-| Important issue | **PASS** | The faulty permission concerns socket-
-state synchronization during map mutation, with documented serious
-failures in this class. |
-| Small and contained | **PASS** | One verifier function, +3/−1. |
-| No new features or APIs | **PASS** | Narrows an existing helper
-permission. |
-| Applies to this tree | **PASS** | Clean application to v7.3.6. Both
-attachment-validation prerequisites are present. |
+| 1. Obviously correct | PASS | Simple asm tests |
+| 2. Fixes a real bug | FAIL | Test only; it covers a real bug whose fix
+is present |
+| 3. Important issue | Not applicable | — |
+| 4. Small and contained | PASS | 119 lines, one file |
+| 5. No new features or APIs | PASS | — |
+| 6. Applies to this tree | PASS | Offset -1 |
 
-**9.3 Record:** No exception category is needed. This is a verifier
-correctness fix.
+Selftests that come with an already-backported fix are routinely taken
+into stable.
 
-**9.4 Record:** Include the runtime fix and align the selftests as
-described above.
+## Verification
 
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the checkout root and project memory location. No matching
-`memory/` directory existed. A bounded search on local `master` returned
-no match. A path-limited search including `origin/master` identified
-`18f6c47d1097b703814e97c79239ce9dafb160f8`. `git show` verified its
-author, subject, references, and trailers. |
-| 2 | `git show --numstat` and the full diff verified +3/−1. Read the
-local predicate, both callers, the BTF name assignment, the prefix
-check, and the order of attachment and instruction validation. |
-| 3 | Ran line-limited blame, path-limited file and author history,
-targeted message searches, `git show` on the introducing and related
-commits, and `merge-base --is-ancestor` against `HEAD` and release tags.
-These established the v5.10 origin, later delete policy, earlier fixes,
-and local prerequisite equivalents. Cross-checked reviewer roles in
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web fetches failed
-and an initial mbox request returned HTTP 503. A retry retrieved v3, and
-`b4 mbox` retrieved v1, v2, the report, and both linked discussions.
-Stable-index queries encountered HTTP 403/404; a configured archive
-query recovered postings of the historical fix. Cross-checked Patchwork,
-GitHub job results, failure annotations, the test correction, and its
-successful CI jobs. Raw GitHub job logs required repository-admin
-access. |
-| 5 | No semcode tool was available. Traced callers, helper dispatch,
-target registration, iterator reads, callback locking, socket lookup,
-and map operations directly in local source. Compared UNIX, TCP, UDP,
-and task-file iterator callbacks and the positive sockmap test. |
-| 6 | Verified `HEAD` and Makefile version. Dry-ran the runtime patch
-and applied the companion diffs to temporary copies. Compiled the exact
-baseline and patched predicate bodies in an isolated harness with
-program-type resolution and logging stubbed: **33 assertions passed
-before and 33 after**. This tested the decision logic. No patched v7.3.6
-kernel was booted. |
-| 7 | Read the BPF, iterator, and sockmap maintainer entries and
-inspected the last 20 path-limited commits for the verifier and
-subsystem. |
-| 8 | Checked Kbuild, `.config`, load authorization, iterator execution,
-socket locking, the earlier lockdep and KASAN reports, and the local
-selftest’s load expectation. No production incident count or new v7.3.6
-runtime failure was verified. |
-| 9 | Checked the conclusion against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7), confirmed upstream ancestry, and verified that the tracked
-checkout remained clean. |
+- [Phase 1] Read the upstream commit b433cdb1cc4f5 and its companion fix
+  4d0f560f4926 on linus-next.
+- [Phase 3] `merge-base --is-ancestor`: 324c3ca6eed6 and 235b2fe772f5
+  are in HEAD; ba754185f902, 7687f1cbbaf8f and 90aedf8854c05 are absent.
+  The fix is in as 009c5c6acd08f (`[ Upstream commit 4d0f560f4926… ]`,
+  v7.3.6~148).
+- [Phase 3] Confirmed `pushq/popq %r9` in
+  arch/x86/net/bpf_timed_may_goto.S and the x5–x7 save/restore in the
+  arm64 .S file.
+- [Phase 4] `b4 dig` and `lei q --threads` fetched 25 messages,
+  including the patchwork-bot "applied to bpf/bpf.git" notice and the
+  bot+bpf-ci exchange about LD_ABS.
+- [Phase 5] Checked the verifier: `MAX_BPF_FUNC_ARGS` is 12 with 5
+  register arguments, and the only x86 stack-argument restriction is
+  turning off the private stack.
+- [Phase 6] `git describe` gives v7.3.6, and `git apply --check`
+  succeeds (hunk at 432, offset -1).
+- UNVERIFIED: I did not run the tests on 7.3.6. That needs a clang with
+  `__BPF_FEATURE_STACK_ARGUMENT`.
 
 **YES**
 
- kernel/bpf/verifier.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../selftests/bpf/progs/verifier_stack_arg.c  | 119 ++++++++++++++++++
+ 1 file changed, 119 insertions(+)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 8af8d02332a41..57424172f8548 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -9114,6 +9114,7 @@ static bool may_update_sockmap(struct bpf_verifier_env *env, int func_id)
- {
- 	enum bpf_attach_type eatype = env->prog->expected_attach_type;
- 	enum bpf_prog_type type = resolve_prog_type(env->prog);
-+	const char *afname = env->prog->aux->attach_func_name;
+diff --git a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
+index 14152dae2a8f0..b89eb1de93c91 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
++++ b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
+@@ -432,6 +432,125 @@ __naked void stack_arg_sequential_calls(void)
+ 	);
+ }
  
- 	if (func_id != BPF_FUNC_map_update_elem &&
- 	    func_id != BPF_FUNC_map_delete_elem)
-@@ -9124,7 +9125,8 @@ static bool may_update_sockmap(struct bpf_verifier_env *env, int func_id)
- 	 */
- 	switch (type) {
- 	case BPF_PROG_TYPE_TRACING:
--		if (eatype == BPF_TRACE_ITER)
-+		if (eatype == BPF_TRACE_ITER &&
-+		    !strcmp(afname + strlen(BPF_ITER_FUNC_PREFIX), "sockmap"))
- 			return true;
- 		break;
- 	case BPF_PROG_TYPE_SOCK_OPS:
++/*
++ * A JIT passes the first stack arguments in registers. may_goto is not a call: they must be
++ * the same after it, also when it looks at the clock. That is once in 65535 iterations.
++ */
++__naked __noinline __used
++static long loops_then_reads_8args(long a, long b, long c, long d, long e, long f, long g, long h)
++{
++	asm volatile (
++		"r1 = 0;"
++	"1:"
++		"may_goto 2f;"
++		"r1 += 1;"
++		"if r1 < 70000 goto 1b;"
++	"2:"
++		"r0 = *(u64 *)(r11 + 8);"
++		"r1 = *(u64 *)(r11 + 16);"
++		"r0 += r1;"
++		"r1 = *(u64 *)(r11 + 24);"
++		"r0 += r1;"
++		"exit;"
++	);
++}
++
++SEC("tc")
++__description("stack_arg: may_goto looks at the clock, then the callee reads its args")
++__success __retval(876)
++__naked void stack_arg_may_goto_in_callee(void)
++{
++	asm volatile (
++		"r1 = 1;"
++		"r2 = 2;"
++		"r3 = 3;"
++		"r4 = 4;"
++		"r5 = 5;"
++		"*(u64 *)(r11 - 24) = 800;"
++		"*(u64 *)(r11 - 16) = 70;"
++		"*(u64 *)(r11 - 8) = 6;"
++		"call loops_then_reads_8args;"
++		"exit;"
++		::: __clobber_all
++	);
++}
++
++__naked __noinline __used
++static long spins_then_reads_8args(long a, long b, long c, long d, long e, long f, long g, long h)
++{
++	asm volatile (
++	"1:"
++		"may_goto 2f;"
++		"goto 1b;"
++	"2:"
++		"r0 = *(u64 *)(r11 + 8);"
++		"r1 = *(u64 *)(r11 + 16);"
++		"r0 += r1;"
++		"r1 = *(u64 *)(r11 + 24);"
++		"r0 += r1;"
++		"exit;"
++	);
++}
++
++SEC("tc")
++__description("stack_arg: the time of may_goto is up, then the callee reads its args")
++__success __retval(876)
++__naked void stack_arg_may_goto_timeout_in_callee(void)
++{
++	asm volatile (
++		"r1 = 1;"
++		"r2 = 2;"
++		"r3 = 3;"
++		"r4 = 4;"
++		"r5 = 5;"
++		"*(u64 *)(r11 - 24) = 800;"
++		"*(u64 *)(r11 - 16) = 70;"
++		"*(u64 *)(r11 - 8) = 6;"
++		"call spins_then_reads_8args;"
++		"exit;"
++		::: __clobber_all
++	);
++}
++
++__naked __noinline __used
++static long reads_8args(long a, long b, long c, long d, long e, long f, long g, long h)
++{
++	asm volatile (
++		"r0 = *(u64 *)(r11 + 8);"
++		"r1 = *(u64 *)(r11 + 16);"
++		"r0 += r1;"
++		"r1 = *(u64 *)(r11 + 24);"
++		"r0 += r1;"
++		"exit;"
++	);
++}
++
++SEC("tc")
++__description("stack_arg: may_goto looks at the clock between the stores of the args and the call")
++__success __retval(876)
++__naked void stack_arg_may_goto_in_caller(void)
++{
++	asm volatile (
++		"*(u64 *)(r11 - 24) = 800;"
++		"*(u64 *)(r11 - 16) = 70;"
++		"*(u64 *)(r11 - 8) = 6;"
++		"r6 = 0;"
++	"1:"
++		"may_goto 2f;"
++		"r6 += 1;"
++		"if r6 < 70000 goto 1b;"
++	"2:"
++		"r1 = 1;"
++		"r2 = 2;"
++		"r3 = 3;"
++		"r4 = 4;"
++		"r5 = 5;"
++		"call reads_8args;"
++		"exit;"
++		::: __clobber_all
++	);
++}
++
+ #else
+ 
+ SEC("socket")
 -- 
 2.53.0
 
