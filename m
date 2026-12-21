@@ -1,92 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797878666;
-	b=Pq3NlgR9vBvk1gjXMduvFwGuY/GBF6VkZyft5YdPs1meot5s5A5xQ0A/91zVFnaKSOrO
-	 j5mhBpaIIturoyXxsI/r7QQqSwTgX7wAi8eu+mSaKnEllepTkg8AgVbKdJbZ1j9NvQwfq
-	 8ySJsoTomoWNBSKYyiaBOREDTZ0p0pRl6l+Kew5mrumdJrgUrj7/0/xZ5xWiOW6cq0U5h
-	 R4FWyrQxjzoxpX1b+fakG6YsI38hZPREIITFtKyXF8ugAD2rqJDJ9SQmRD762BM9/bjKv
-	 Yug4GL3eD8zJZLwP97FYrm6/ttg8jYAeUyQX7jvYBQHGWnU6Bn2rhSm3z0feFRUHnvA==
+	t=1797878919;
+	b=TuYLSmcHYE76follB80ogAmL5pq33+iPhrbQTJAvklWp5s7iSq2ACtfml6OI8lQ84KzE
+	 39Cp6xLBwDmT/0Y6usOBRUFqPSH7X41GOoBsFeAlKVUHJxzImeNNfyB8M6Cvg1PVEmHnP
+	 7DVPM9uELxv5cD974q6/ONytT9iQ+gjb0BLnuIe4HI06woNzppOMBjQZCtBxRkHn4VZUs
+	 50027zDt80h2VjjOCmmxFJ6jmHAOx9kghzpIfW1Q4r9mpr87Pkc+mbTr8b1U6xmYwjBp0
+	 5nkHIkQar1lM2BbK+829mjYEK9FL9qnDou/8N/HUC3boPjc5LlNF6Tul3Ro2oWNZJqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797878666;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=tHt4Jt4bcWu2h94rxXUEaenQ0cbFgxkaGuhmlpBkkbdhqIIxbT7YMXB+C4YfwAX2pVp7
-	 1aa7TJYUAbFUjSOBjDJL7Lc+DUneeQpNTjwrC5pOGP233yI5qEKm0w5Vm2NKIcC1F6j9Y
-	 TBHgeTuNxGGL8UPT1cycFuIbfcxn59HYMGMOcoMyPGHVUli3LmmHodEJjK/W9GUCQkOsF
-	 vB7IHtI5K/E5Zc7hTCLvI9+6/e0KIwwiHkOXyvyvXZFM4YWndVoLwvEV4+5eo8BtkU6L4
-	 Eq5unv7LeVPnfHDFjlHSKCddgGaVqTurn/PQ09LrACQUepwotnJfNa8bXLqWhYehg6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878919;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cphYsNF71w7qi2PbsaYP7XJeiira2+BkBNQfbT+9JuM=;
+	b=GraN4ORUwVTObfxoGfkSWKiVgkvX0+QNFnxiqMBYjlN47G7mRNRbuxn8HXz8+W0RXxTa
+	 b8IfMYHrW7v0xJbW6Wkf3Lb3gq/WRaP83xwF+oIQAQHCJrp0n3vTYyIp2e+4qeQeOkTBG
+	 p0p35W/raQjZzouWvPASPM1ckHQrIldCWpNn2wn+X92yiahgC6nDOcJ72QumKIbOIWnZh
+	 Ax7BXRJbRJEGAcYX3mIHw+9VHIkxp18YpD6QKx9cjFcbiuwQC50qLZYRo2qy6hqBflh1j
+	 PQDflTVToeMVZwcskZVtzvIultwlSJyu+3SV4u4KZeU/l0wcWcNAxDteKqUeOKj3/7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8o+LtWc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVp0qZcx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E70606B9A0;
-	Mon, 21 Dec 2026 18:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296C7606AB01;
+	Mon, 21 Dec 2026 18:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8o+LtWc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58FA81F000D9;
-	Mon, 21 Dec 2026 18:44:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVp0qZcx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4471F000D9;
+	Mon, 21 Dec 2026 18:48:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797878665;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A8o+LtWcApuS//Qy9CxQMh/fNzVFCho5bycmKGFUXhbGwg1hE+Nj71gXGCP+Pi1dE
-	 Tu3xz33C1fhsFfrYeN8I7ETGzTF+q/CpTf8P0fiJpf65EUn3o79K0JI18TCklB0wly
-	 Lbj3cKyV18ICxhBd94YYGEd0W2BclbzqVnytBOVZ1MGIOs6EbsRnzIFaLNWLcYR4PE
-	 01EnK9a13og6YPry/gXTmsQZuF/mYBI2gt3nA8WLklYoBk7GQHH0+GXNlzLtN20HCb
-	 Kpdb4HMH7u2CQymO2tiKEzxO1Hl1qWuwYZUmIU7R3RNhNs1a1NU1ou0GbhhrL1WEu3
-	 Um70OORywVbmA==
-From: netdev-bot+sinfo@kernel.org
-To: Graeme Smecher <gsmecher@t0.technology>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org,
- Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>,
- Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org,
- Joshua Washington <joshwash@google.com>,
- Harshitha Ramamurthy <hramamurthy@google.com>,
- Gerhard Engleder <gerhard@engleder-embedded.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Dima Ruinskiy <dima.ruinskiy@intel.com>,
- Jacob Keller <jacob.e.keller@intel.com>,
- Jeroen de Borst <jeroendb@google.com>, Kurt Kanzenbach <kurt@linutronix.de>,
- Praveen Kaligineedi <pkaligineedi@google.com>,
- Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
- MD Danish Anwar <danishanwar@ti.com>, Roger Quadros <rogerq@kernel.org>,
- Meghana Malladi <m-malladi@ti.com>, David Carlier <devnexen@gmail.com>,
- linux-arm-kernel@lists.infradead.org, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ankit Garg <nktgrg@google.com>, Jordan Rhee <jordanrhee@google.com>,
- Philippe Schenker <philippe.schenker@impulsing.ch>,
- Sergey Temerkhanov <sergey.temerkhanov@intel.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: 
- Re: [PATCH net v4 0/9] xsk: fix leaks and Tx cleanup with zero-copy XDP_TX
-Date: Mon, 21 Dec 2026 18:44:22 +0000
-Message-ID: <179787866283.382735.17423169159874287954@kernel.org>
-In-Reply-To: <20261221183927.15351-11-gsmecher@t0.technology>
-References: <20261221183927.15351-11-gsmecher@t0.technology>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1797878918;
+	bh=cphYsNF71w7qi2PbsaYP7XJeiira2+BkBNQfbT+9JuM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=lVp0qZcxT77xU5xwFkIkLxzPICmJxtLMiq8TpABSdrpj20Kwa8Mn+IdgBukZ3EoLD
+	 9dPJD9bdWj6BcnCq8nKlRrPFMe8XlwNRrTAhU4rJuXfkP1ah91RM+zterVT0eGqJc+
+	 KOQGDcXgfYB71KBR+gxlE3DFS1WKg4X2HiPymchdG9DclF7dnJodUPqKtT9dj6Os5U
+	 8vZoYZDaxiykLGhhonhEUbEaGQ+4jDczH4uWPaXKYng+S70Vvk8mXdhC5gY4y93Rqy
+	 6GXe0Iwy/ZN3dH+IV30GF4yEuwn7V46CBt6FU57rCk3pf6VnaPvBP7OLyypa9mJVZG
+	 EaWeQoaXbsDtg==
+Date: Mon, 21 Dec 2026 08:48:37 -1000
+Message-ID: <dbe26a7de00fa862c09386a507959ddf@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Pavee Zheng <pavee.zheng@gmail.com>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
+ Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>,
+ Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>,
+ Cheng-Yang Chou <yphbchou0911@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+ sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, linux-mm@kvack.org,
+ Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Subject: Re: [PATCH 0/2] sched_ext: Fix two lockdep-invisible fork/hotplug deadlocks
+In-Reply-To: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
+References: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -96,22 +73,76 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Hi!
+Hello, Pavee.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On Mon, Dec 21, 2026 at 06:29:32PM +0800, Pavee Zheng wrote:
+> This 2-patch series fixes two lockdep-invisible deadlocks in sched_ext
+> between scx_fork_rwsem, CPU hotplug (kthreadd creation via completion),
+> and cgroup_mutex:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Thanks for tracking this down. It's a subtle problem. Given that CPU
+onlining depends on fork making progress, moving scx_fork_rwsem inwards in
+the locking order makes sense to me.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+> 1. Patch 1 moves static_branch_enable(&__scx_tid_to_task_enabled) out of
+>    the scx_fork_rwsem write section in scx_root_enable_workfn() so
+>    static_branch_enable() -> cpus_read_lock() cannot deadlock against
+>    _cpu_up() -> kthread_create_on_cpu() -> kthreadd -> scx_pre_fork().
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+I don't think this one is right. Can we instead set the locking order to
+
+  cgroup_mutex -> cpus_read_lock() -> scx_fork_rwsem
+
+and follow that everywhere? Then, the key can keep being flipped under
+scx_fork_rwsem.
+
+> 2. Patch 2 defers scx_pre_fork() from sched_fork() to
+>    sched_cgroup_fork() (re-evaluating p->sched_class under
+>    CONFIG_SCHED_CLASS_EXT, scx_fork_rwsem, and p->pi_lock) and reorders
+>    all four sched_ext writer paths (root/sub enable and disable) to take
+>    scx_cgroup_lock() before percpu_down_write(&scx_fork_rwsem).
+
+The direction looks right but picking the class twice is rather nasty and
+sched_cgroup_fork() becomes a misnomer. How about something like the
+following?
+
+1. Rename sched_fork() to sched_pre_fork() and sched_cgroup_fork() to
+   sched_fork() so that they line up with sched_post_fork() and the
+   scx_*_fork() hooks. No functional change.
+
+2. Move the class selection from sched_pre_fork() to sched_fork() so that
+   it's picked once there with __setscheduler_class(), along with whatever
+   else can be moved. AFAICS, nothing in between looks at p->sched_class.
+   What has to stay in sched_pre_fork() is the resetting of the sched
+   fields copied from the parent, TASK_NEW, the prio and reset-on-fork
+   handling and the -EAGAIN for deadline.
+
+3. Establish the locking order.
+
+   - Fork: Move scx_pre_fork() to sched_fork() so that scx_fork_rwsem is
+     read-locked after cgroup_can_fork() and thus nests inside cgroup_mutex
+     for CLONE_INTO_CGROUP. As the class selection is already there after
+     the previous patch, it stays under the rwsem.
+
+   - copy_process(): Add bad_fork_cancel_sched right above
+     bad_fork_cancel_cgroup and drop bad_fork_sched_cancel_fork. When
+     sched_fork() fails, can copy_process() jump to the new label instead
+     of the function calling scx_cancel_fork() itself? The current code
+     already cancels through the error label in that case and it'd keep a
+     single cancel site.
+
+   - Root and sub enable and disable: Take scx_cgroup_lock() before
+     scx_fork_rwsem as in this patch.
+
+4. In scx_root_enable_workfn(), take cpus_read_lock() between
+   scx_cgroup_lock() and scx_fork_rwsem, leave the
+   __scx_tid_to_task_enabled flip where it is and switch it to
+   static_branch_enable_cpuslocked().
+
+Thanks.
+
+--
+tejun
