@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873618;
-	b=Hae6fMrzOcw3BX5eIDINC8qcXrfVxCjXRDMFoRlb/E1tBTi/E1t2or5Knxf+MZiV/0hk
-	 /2zGdAFpyTnkH/VZZYdoFNQkbeIUf3TyePaZWpyZkkTRFfezud50tTRXPmALVc7fSiZaN
-	 XtGdDika5vbXUTwE1MvYsV+nSkAafsB8fzsX4PaXHrNa+ybTdVTrjwXAj3pbY2rZemL90
-	 nkj3ZW1bz93IW48bwSi72FH6baPXb6762Iezf6WfXs4tuFU3aD0z25DD5riyGl8m4t1UI
-	 g1ni+7eUrcqL3vWGNxwlf0rnsw9lJN/UIuVh/XRENASJnIQ3oKmsXUIH6WfSRYB+eyQ==
+	t=1797873691;
+	b=4jxXeiad1Od6MGYKbqmDImRF3CiYZmp4Q35zi2lJnu4l3/jN5cGi3VFvFQ3rAy1wUcVb
+	 Xsolqrn8L7+Q0ackp1+Dequ6lE6smbHZNFWlIdtP44z8agh36erHSJsInHKY74CW2uLw7
+	 G885unOugoFbhgM5WAUbVTj7vSVkL+p2qjua1qf1fD01uKQhyC7rWDR3mdWDJfY/KlGoY
+	 FRrlK88HtEz5BEtcjHuTgiSm2zKD1Ki67cdjtAYP2WsZty2bHElYbIJLlQbrtld73nldC
+	 Eu5TJdARJrKZUfNsI2Mq0bqtFER/0tZVY3SpgNbGiDVK1gIno9n5yhNgtzsBv7pfprA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873691;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=F4Jy2cNSh6awsFeWf1vpvlxorfxZ1Y1SYx0qRJOHhiw=;
-	b=jWwR29AGj47ZZN1fl9Kb17QPONpzkfCLcXn+QL3ceS2vLSiW4gclCg3NG4eGgTVGTrix
-	 w396bOg9Y+h+2GRuNMIiX2EFFup6KY2ykE8c3vDRDFItBkg1UWmxXOzZGR9bCJ2dcLQyy
-	 PaOhYQd/JdCmHuhHHK7jvhEPdCMuis4yYIoMCwIxGZUXLF/xNGdVK596gpMgaZbOm3m5x
-	 vCegN+sZ2gxYiWw8QnjghdYYGiV7N5KBunNXMdxEXsi9BbB/NQ8mgMDqqC2i+Ndp8046W
-	 L4I8/jtW5lVF9BQDyFSYR3LUABBhNTyQ9n31Qvamif7eYyfYHKbNWxquFA39t9MdOjQ==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=9sQtibMdwExujLl0Ni5VzcHfo9pgFU5a58snpng12G8=;
+	b=e1wzIPFVYtl1Di9KINtux3dEy6RHZzD+cV9A0q7vZrEjI2v00Ss28F32ZNpzEwYnv1fx
+	 vq9NpBdG/9ME5Fckel48LtsgMjCkWHHrHhnCCoFJHDrs7LKepfgq+o+mMlI3/1r34RcMn
+	 BGo6RdWx7NdXU/4oPJyAtbSG5FJlOUnvLqnUeV6NMhuu+Hwq6UuAqC/RrSF6xqZade0Wt
+	 NjeJ0ZzwZEATuSoYg2YtJLno6c7DNaJMwWrzJ/3qBQW+EFVGY7HCpC8LgVQlIbSuLy3ka
+	 oeIQVRCvIFN54lAYIi/ToNQXWkUQw+WUkbYRRqC4rdDv70rJLl0NoNnb8zYeK3ei44Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kxbm5dy2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhmE1VDJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B38D606A64C;
-	Mon, 21 Dec 2026 17:20:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C25606EB2E;
+	Mon, 21 Dec 2026 17:21:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kxbm5dy2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FDFB1F000E8;
-	Mon, 21 Dec 2026 17:20:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhmE1VDJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E1B21F000DA;
+	Mon, 21 Dec 2026 17:21:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873618;
-	bh=F4Jy2cNSh6awsFeWf1vpvlxorfxZ1Y1SYx0qRJOHhiw=;
+	s=k20260515; t=1797873691;
+	bh=9sQtibMdwExujLl0Ni5VzcHfo9pgFU5a58snpng12G8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kxbm5dy2paXQdUSYoUPH8JY1HrgCm4ZEdfxJnu2bahey8AT2Pm180jVVmKUBoR4Zb
-	 zpSL/bYcAJqOt6NObJiseMKLxZSCtIslrgjHZ0IhP0IKpZ2KV0RDr/d49BiPoVCm4k
-	 dBSpYhjrNWwSiyAwahQLTKRhzxoWi62rmcAbBQm5cnnbHZG60+1VbfmWGLeO74iQW9
-	 cgPKsnLP/RHV0d/xKQwd6GFHZHhdZKFGpNRq9tTKj+BjBYiV5qHAL+J56i9AxZ4pQ9
-	 yIvXoTOBQTepqYXHpYZ6aILDLET0Kx76rLAB6+srO0OwTOGHstarUyxbY9ZfRwscSt
-	 ytlcBHNSuACKg==
+	b=BhmE1VDJ45FV5fRxKZY0mXjsn/Nh6hkHwuiwdxkg51epyHU5Mc8VhUU/et55wVWY8
+	 HvtlWKzZkcbJMVBXPQrZG6ESSmLOUv+1diCfeaJJzXd2ve6W5EcWP5VVCOSRedPyl8
+	 jnTbAw10bPbbqn4TPpmSz1XEmjQsvGxmTRbckSQT1IBu4dlatreRf3Md/N3/3+30n6
+	 aR1rnHaqTCNSKYRIomH899+tHLSTpGQcvL0k/k+W7n5aPa7Exwh+Gxj6tk7SsKDQtE
+	 XkuFmN+WmNwBFgXqnLfJeRqA0dwtHOmpbGKFtt/5ZbQ6GZbrSW94bYU8B0ZMNGC3r5
+	 5SH2Vtzm3Z3DA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Woojin Ji <random6.xyz@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
+Cc: Luis Vieira <luisflavieira@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
+	ast@kernel.org,
 	daniel@iogearbox.net,
-	shuah@kernel.org,
 	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test out-of-range index bits in bpf_get_func_arg()
-Date: Mon, 21 Dec 2026 11:52:23 -0500
-Message-ID: <20261221171316.1184659-228-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] libbpf: Fix program log buffer size validation
+Date: Mon, 21 Dec 2026 11:53:03 -0500
+Message-ID: <20261221171316.1184659-268-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,266 +69,325 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Woojin Ji <random6.xyz@gmail.com>
+From: Luis Vieira <luisflavieira@gmail.com>
 
-[ Upstream commit 38dbc3047a2fa706f6b4485679eb5eb62ff55b87 ]
+[ Upstream commit 8cca9a6bb68181bf50f3a9b4c54c06cd695be4dc ]
 
-The inlined expansion of bpf_get_func_arg() bounds-checks only the low 32
-bits of the index, so a helper prototype that keeps the upper bits of the
-index is needed to reach it.
+bpf_program__set_log_buf() checks the existing prog->log_size instead
+of the incoming log_size argument when enforcing the UINT_MAX limit.
+As a result, an oversized value can be accepted.
 
-Add check_wide_index() and call it from the fexit and tp_btf tests. It
-drives the helper with indices that have upper bits set and with indices
-whose low 32 bits are out of range, and it checks that the destination is
-left untouched when the helper reports -EINVAL. Without the previous patch
-the wide index is shifted as 64-bit and the load uses an address far
-outside the context.
+The setter also accepts a non-NULL log_buf with a zero log_size, while
+bpf_prog_load() rejects mismatched log buffer and size values.
 
-Signed-off-by: Woojin Ji <random6.xyz@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Jiri Olsa <jolsa@kernel.org>
-Link: https://patch.msgid.link/20261018-get-func-arg-v2-2-048848b3eddf@gmail.com
+Validate the log buffer and size pair consistently with bpf_prog_load(),
+and check the supplied log_size against UINT_MAX.
+
+Signed-off-by: Luis Vieira <luisflavieira@gmail.com>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Acked-by: Mykyta Yatsenko <yatsenko@meta.com>
+Link: https://lore.kernel.org/bpf/20260915-libbpf-log-buf-fix-v2-1-2feca3fa4842@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6 (YES). It's the regression test
-for a fix this tree already has, and it applies cleanly.
+**Backport `8cca9a6bb681` to the checked-out Linux v7.3.6 tree.** I
+reproduced a failure that persists beyond the caller’s original mistake.
+On the unpatched 64-bit library, `bpf_program__set_log_buf()` accepted
+`UINT_MAX + 1`, stored it, and then rejected both a valid replacement
+buffer and a request to clear the buffer. With the patch, the setter
+rejected the oversized request, preserved the previous configuration,
+and accepted both subsequent calls.
 
-**The fix it tests is already here.** The companion patch is
-`1c1dda9ba9f3a ("bpf: Zero-extend the index in inlined
-bpf_get_func_arg()")`. It was backported as `85f8579916b99` and first
-shipped in v7.3.6. `kernel/bpf/fixups.c:2333` already has
-`BPF_ALU32_IMM(BPF_LSH, BPF_REG_2, 3)`. That fix closes a real verifier
-hole. The inlined helper checked only the low 32 bits of the index, then
-shifted all 64 bits to compute the address. An index like `1ULL << 32`
-passed the check as index 0, and the load then read from `ctx + (1ULL <<
-35)`, far outside the context.
+### Phase 1 · Commit message
 
-**It applies cleanly.** The local test file is byte-identical to the
-file this patch was written against, and `git apply --check` passes.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `libbpf`. Action `Fix`. The stated intent is
+to validate the buffer and size supplied to the per-program verifier-log
+setter. |
+| 1.2 Tags | `Signed-off-by: Luis Vieira <luisflavieira@gmail.com>`;
+`Signed-off-by: Andrii Nakryiko <andrii@kernel.org>`; `Acked-by: Mykyta
+Yatsenko <yatsenko@meta.com>`; `Link:` to the [v2
+submission](https://lore.kernel.org/bpf/20260915-libbpf-log-buf-
+fix-v2-1-2feca3fa4842@gmail.com/). The committed message has no `Fixes`,
+`Reported-by`, `Tested-by`, `Reviewed-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identifies two incorrect successes. The setter
+checks the *stored* size against `UINT_MAX`, and its pointer check
+accepts a non-NULL buffer with zero size. The lower-level loader rejects
+that second combination. The message gives no affected version, crash
+trace, or field report. |
+| 1.4 Hidden fix | The subject explicitly identifies a bug. The
+additional consequence established locally is that storing an oversized
+value prevents subsequent valid setter calls on the same program. |
 
-**It runs as-is here.** The harness already checks the two result
-variables the test feeds into. Both traced functions exist in this tree
-and are called with arguments 2 and 3, which the test assumes.
+### Phase 2 · Diff
 
-**There is precedent in this branch.** 31 commits since v7.3 touch the
-BPF selftests, and that includes fix-plus-test pairs. One pair is from
-the same author: `69fdbe63e1691` with its test `e693da913d2cd`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `tools/lib/bpf/libbpf.c`, with two
+insertions and two deletions in one hunk. The only modified function is
+`bpf_program__set_log_buf()`. |
+| 2.2 Before and after | The first condition used to reject only NULL
+with nonzero size. It now rejects either pointer/size mismatch. The
+second condition used to validate `prog->log_size`. It now validates the
+incoming `log_size` before assigning either field. |
+| 2.3 Mechanism | This is an input-validation and state-management bug.
+Once the old setter stores an oversized value, the stale-value check
+rejects every later otherwise-valid update. The new check prevents that
+state from being created. |
+| 2.4 Quality and risk | Both edits are confined to pre-load argument
+validation. The loaded-object guard and successful assignment path are
+intact. The observable compatibility change is earlier `-EINVAL` for
+invalid inputs, including a non-NULL zero-sized buffer that could
+previously go unused if loading succeeded without logging. [Local
+setter](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9979) · [Log
+selection and retry](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:8071)
+|
 
-**Risk is effectively zero.** It is 36 added lines in one test program
-and touches no kernel code.
+### Phase 3 · Git history
 
----
+| Step | Record: |
+|---|---|
+| 3.1 Origin | Blame attributes both faulty predicates to
+`b3ce90795035`, *libbpf: Add per-program log buffer setter and getter*.
+Its diff introduces both lines. Ancestry checks place it after v5.16 and
+in v5.17-rc1, and confirm it is an ancestor of this checkout. |
+| 3.2 `Fixes` target | The committed patch has no target to follow. The
+original v1 submission named `b3ce90795035`, independently corroborating
+blame. |
+| 3.3 Nearby changes | `e8af068239ca` changed error reporting through
+`libbpf_err()`. `9a9e347835d0` changed the object-state guard. Both
+predicates survived those edits. Recent local commit `ad60225d9958`
+concerns log-level propagation for light skeleton loaders. |
+| 3.4 Author | Luis Vieira also authored nearby libbpf fixes for ELF
+symbol-table entry size and cleanup on invalid CO-RE relocation offsets.
+The local `MAINTAINERS` file lists Andrii Nakryiko, the committer and
+original setter author, as a libbpf maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:5019) |
+| 3.5 Dependencies | The patch uses existing parameters, constants, and
+error handling. It is a standalone submission. Applying it to a copy of
+the checkout and building the library required no prerequisite change. |
 
-## Phase 1: Commit message
-- **1.1** Subject: `selftests/bpf`, verb "Test". It adds coverage for
-  out-of-range index bits in `bpf_get_func_arg()`. It is a test, not a
-  code fix.
-- **1.2** Tags: Signed-off-by Woojin Ji (author) and Alexei Starovoitov
-  (BPF maintainer); Acked-by Jiri Olsa; Link to the v2 patch 2/2
-  message. There is no Fixes:, Reported-by: or Cc: stable.
-- **1.3** The body says the helper's inlined form checks only the low 32
-  bits of the index. Without the previous patch, a wide index is shifted
-  as a 64-bit value and the load lands far outside the context. The test
-  sends indices with high bits set. It checks that low-32 in-range
-  values select arguments 0 and 1, and that out-of-range values return
-  -EINVAL without writing to the destination.
-- **1.4** This is not a hidden fix. It only verifies `1c1dda9ba9f3a`.
+### Phase 4 · Mailing-list review
 
-## Phase 2: The diff
-- **2.1** One file,
-  `tools/testing/selftests/bpf/progs/get_func_args_test.c`, +36/-0. It
-  adds a function-pointer alias `bpf_get_func_arg_wide` and a helper
-  `check_wide_index()`. Two programs now call it: `test2` (fexit) and
-  `tp_test2` (tp_btf).
-- **2.2** Before the change, only indices 0, 1 and 2 were tested. After
-  it, eight more checks run with bit 32 or bit 59 set: four in range and
-  four out of range.
-- **2.3** It is regression coverage for an out-of-bounds read reachable
-  from the verifier.
-- **2.4** It is test-only with no runtime kernel risk. Its only
-  weakness: it could fail in a tree that lacks the fix, and this tree
-  has the fix.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the commit by patch
+ID. V1 was posted September 14, 2026. Mykyta Yatsenko agreed with the
+size correction, suggested checking both pointer/size mismatches,
+questioned the need for a dedicated unit test, and suggested targeting
+`bpf-next`. V2 on September 15 incorporated that feedback and received
+his ack. It was the latest revision found. Neither retrieved thread
+contains a human NAK or explicit stable nomination. [V1 review](https://
+lore.kernel.org/bpf/05221557-59b5-4d93-ac55-d9e372d0862b@gmail.com/) ·
+[V2 thread](https://lore.kernel.org/bpf/20260915-libbpf-log-buf-
+fix-v2-1-2feca3fa4842@gmail.com/) |
+| 4.2 Review coverage | The recipients included both listed libbpf
+maintainers, Andrii Nakryiko and Eduard Zingerman, listed reviewer Ihor
+Solodrai, and the BPF and Linux kernel mailing lists. Mykyta supplied
+the explicit ack. [V2 acknowledgement](https://lore.kernel.org/bpf/f0508
+8d8-749f-450b-96d6-a1df93edc02d@gmail.com/) |
+| 4.3 Bug report and testing | The commit link leads to the patch. The
+two threads contain seven messages in total. I found no separate user
+report or affected-user count. V1 proposed an oversized-input selftest,
+which v2 removed during review. The linked CI job was an automated code
+review that raised a `Fixes`-tag question. Runtime evidence for this
+assessment comes from the local tests below. [V1
+submission](https://lore.kernel.org/bpf/20260914-libbpf-log-buf-
+fix-v1-1-f592caffcc71@gmail.com/) · [CI job](https://github.com/kernel-
+patches/bpf/actions/runs/35007077686) |
+| 4.4 Series | V1 and v2 are revisions of one patch. Neither submission
+identifies a companion patch required for the fix. |
+| 4.5 Stable discussion | I found no stable-specific discussion. The
+stable archive returned HTTP 404 for the targeted searches, while a
+control search found the v7.3.6 release thread. An archive-wide absence
+is unverified and has no bearing on the verdict. |
 
-## Phase 3: Git history
-- **3.1** The local file's last change is `c1eee8d1e84fd`. Its blob
-  `1bf47f64d0967` matches the parent of `38dbc3047a2fa` in linux-next
-  exactly.
-- **3.2** The companion's Fixes: target is `f92c1e183604`, first in
-  v5.17-rc1, and it is an ancestor of HEAD.
-- **3.3** The series has two patches: the fix (1/2) and this test (2/2).
-  The fix is already in this tree as `85f8579916b99`, so no other
-  prerequisites are needed.
-- **3.4** The author has an earlier fix-plus-test pair in this tree
-  (`69fdbe63e1691` and `e693da913d2cd`). This series was applied by
-  Alexei Starovoitov, the BPF maintainer.
-- **3.5** The only dependency is the fix, which is present.
+### Phase 5 · Code semantics and reachability
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds the series `[PATCH bpf v2 0/2]` dated
-  2026-10-18; v2 was applied. It was posted against `bpf`, the fixes
-  tree.
-- **4.2** Recipients included the BPF maintainers and reviewers (ast,
-  daniel, andrii, eddyz87, jolsa, yonghong, martin.lau, song), plus
-  linux-kselftest and LKML.
-- **4.3** There is no bug report. The thread has one reply from the bpf-
-  ci AI bot on patch 1/2. It questions only a changelog statement about
-  the raw_tp bound. It confirms the code is correct and that the shifted
-  value fits in 32 bits.
-- **4.4** There are no NAKs. The patchwork bot confirmed that both
-  patches were applied.
-- **4.5** I found no stable-specific discussion.
+| Step | Record: |
+|---|---|
+| 5.1 Function | `bpf_program__set_log_buf()` is the sole modified
+function. Its declaration is public and its symbol is exported by
+libbpf. [Declaration](/home/sasha/linux-cve/tools/lib/bpf/libbpf.h:1021)
+· [Symbol map](/home/sasha/linux-cve/tools/lib/bpf/libbpf.map:321) |
+| 5.2 Callers | A tree-wide exact-symbol search found 12 direct calls
+across seven BPF selftest files, covering log buffers, log fixups,
+tracing failures, function replacement, struct-ops, and the shared test
+loader. These are userspace callers configuring programs before load.
+[Log-buffer selftest](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/log_buf.c:64) · [Shared test
+loader](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/test_loader.c:755) |
+| 5.3 Callees | The setter’s only callee is `libbpf_err()`, which sets
+`errno` for a negative return. Success stores the pointer and size. The
+setter allocates no memory, takes no lock, and issues no syscall. [Error
+helper](/home/sasha/linux-cve/tools/lib/bpf/libbpf_internal.h:603) |
+| 5.4 Load path | `bpf_object__load()` reaches `bpf_object_load()` →
+`bpf_object__load_progs()` → `bpf_object_load_prog()` →
+`bpf_prog_load()`. The program’s custom buffer is selected when logging
+is active, including a retry after an initial load failure. Its `size_t`
+length is assigned to a `__u32` load option. The lower-level loader
+rejects non-NULL/zero before its program-load syscall. I also verified
+that rejection by calling it directly. [Buffer selection and
+conversion](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:8078) · [Option
+type](/home/sasha/linux-cve/tools/lib/bpf/bpf.h:119) · [Loader
+check](/home/sasha/linux-cve/tools/lib/bpf/bpf.c:355) |
+| 5.5 Similar checks | `bpf_prog_load()` already uses the proposed
+symmetric pointer/size check. Object-open and BTF-load code check the
+incoming length against `UINT_MAX`. The per-program setter was the only
+matching check against a stored `->log_size` in `tools/lib/bpf`.
+[Object-open check](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:8528) ·
+[BTF-load check](/home/sasha/linux-cve/tools/lib/bpf/bpf.c:1338) |
 
-## Phase 5: Code analysis
-- **5.1** Functions touched: `check_wide_index()` (new), `test2`,
-  `tp_test2`.
-- **5.2** The results are checked by
-  `prog_tests/get_func_args_test.c:40` (test2) and `:44` (test6).
-- **5.3** Traced functions: `bpf_fentry_test2(int a, u64 b)`, called
-  with 2 and 3 in `net/bpf/test_run.c:705`, and
-  `trace_bpf_testmod_fentry_test2_tp` in `bpf_testmod.c:537`. Both exist
-  locally and match the test's assumptions.
-- **5.4** Both program types are TRACING programs, so both hit the
-  inlined expansion in `bpf_do_misc_fixups()`. The fexit path reads the
-  argument count from `ctx-8`; the raw_tp path uses the BTF argument
-  count minus one.
-- **5.5** Not applicable; this is a test.
+### Phase 6 · Applicability to this checkout
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The fixed code is present at
-  `kernel/bpf/fixups.c:2317-2336`.
-- **6.2** It applies cleanly (`git apply --check` passes).
-- **6.3** The fix is already applied as `85f8579916b99`. This test is
-  the missing coverage for it.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The Makefile agrees. Both original checks are present
+in the local setter. [Version](/home/sasha/linux-cve/Makefile:2) ·
+[Faulty predicates](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9981) |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
+a 12-line offset. The unmodified upstream diff also applied to a
+temporary source copy, which built successfully. No adjustment was
+necessary. |
+| 6.3 Equivalent fix | The path-limited history search found no
+equivalent setter fix. Direct inspection and the unpatched runtime test
+confirm that both defects are still present. |
 
-## Phase 7: Subsystem
-- **7.1** BPF selftests. Coverage for the BPF verifier, which is
-  important for security.
-- **7.2** It is active in stable: 31 commits since v7.3 touch the BPF
-  selftests.
+### Phase 7 · Subsystem
 
-## Phase 8: Impact and risk
-- **8.1** It affects only people running the BPF selftests, such as
-  stable CI and distribution testing.
-- **8.2** Not applicable; no runtime trigger.
-- **8.3** The benefit is regression detection for an out-of-bounds
-  kernel read, which is serious if the fix ever regresses in this
-  branch.
-- **8.4** Benefit is moderate and risk is effectively zero.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, scoped to the userspace libbpf
+library shipped with the kernel source. The changed code configures per-
+program verifier logging. |
+| 7.2 Activity | The latest 20 local `tools/lib/bpf` history entries
+include November fixes to loader logging, struct-ops validation, BTF
+bounds checking, and program cloning. Blame establishes that the faulty
+predicates predate this recent activity. |
 
-## Phase 9: Synthesis
-- **9.1** For: the fix it tests is in this tree, it applies cleanly, the
-  maintainer applied it and Jiri Olsa acked it, the branch already takes
-  this kind of pair, and it has no runtime impact. Against: it fixes
-  nothing on its own. Open question: I did not build or run the test
-  locally.
-- **9.2** Stable rules:
-  1. Correct and tested: PASS (reviewed and acked).
-  2. Real bug: PASS (it covers a real fix that this tree has).
-  3. Important: PASS (it guards a fix for an out-of-bounds read).
-  4. Small: PASS (+36 lines, one file).
-  5. No new features: PASS (test only).
-  6. Applies: PASS (verified).
-- **9.3** It falls under "selftest accompanying a backported fix".
-- **9.4** YES.
+### Phase 8 · Impact and risk
 
-## Verification
-- [Phase 1] Read the full commit `38dbc3047a2fa` in `linux-next/master`.
-  Its parent is `1c1dda9ba9f3a`, the fix.
-- [Phase 2] Reviewed the diff: one file, +36 lines, two call sites
-  added.
-- [Phase 3] `git merge-base --is-ancestor f92c1e183604 HEAD`: present,
-  first in v5.17-rc1.
-- [Phase 3] Found the local backport of the fix, `85f8579916b99`, with
-  `[ Upstream commit 1c1dda9ba9f3a... ]`. `git describe --contains`
-  gives `v7.3.6~517`.
-- [Phase 3] `git rev-parse` showed the local test file and the upstream
-  parent have the same blob, `1bf47f64d0967`.
-- [Phase 3] Same author's earlier pair `69fdbe63e1691` + `e693da913d2cd`
-  is present in this tree.
-- [Phase 4] `b4 dig -a` found series v2 0/2 dated 2026-10-18. The saved
-  thread has one bpf-ci bot reply, which questions only the changelog
-  and confirms the code. The patchwork bot reports both patches applied.
-- [Phase 5] Grep confirmed the harness assertions (lines 40 and 44),
-  `bpf_fentry_test2(2, 3)` in `test_run.c`, and the testmod tracepoint.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `fixups.c:2333` already
-  has the 32-bit shift. `git format-patch | git apply --check` passed.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/bpf` lists 31
-  commits, including fix-plus-test pairs.
-- UNVERIFIED: I did not build or run the selftest on this tree. The pass
-  expectation rests on the identical test file and the fix being
-  present.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Applications using this tree’s libbpf to
+configure a per-program verifier-log buffer. The oversized-input case
+requires `size_t` to represent values above `UINT_MAX`. The non-
+NULL/zero case has no such width requirement. |
+| 8.2 Trigger | A single invalid setter call is sufficient. I reproduced
+the setter behavior under UID 1000 on an opened BPF object, without
+loading a program. No timing condition is involved. Field frequency is
+unknown. |
+| 8.3 Severity | **MEDIUM functional impact.** The old setter reports
+success, stores an unusable configuration, and in the oversized case
+prevents even a valid replacement or clear on that program. A non-
+NULL/zero pair can instead surface as a later load-time `-EINVAL` when
+logging is used. No kernel crash, corruption, or security impact was
+established. |
+| 8.4 Trade-off | **Modest, demonstrated benefit and very low backport
+risk.** The patch makes failures actionable at the API call that
+supplied the invalid arguments and preserves the preceding usable state.
+Valid configurations and the inclusive `UINT_MAX` setter boundary passed
+the before-and-after tests. |
+
+### Phase 9 · Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** reproducible false success and
+persistent configuration failure, a longstanding defect in this
+checkout, reviewer acknowledgement, successful build, and clean
+application. **Against:** the caller must supply invalid arguments, and
+applications can observe an earlier error. **Unresolved:** production
+incidence, separate stable-list discussion, and end-to-end effects in
+deployed applications. |
+| 9.2 Stable rules | **1 PASS** — both predicate changes are directly
+verifiable and the local API tests passed. **2 PASS** — an ordinary
+userspace caller can observe the wrong return and stored state. **3
+PASS** — the persistent rejection of valid corrections and potential
+loss of verifier diagnostics give this a concrete, moderate user impact
+under the local rules. **4 PASS** — one function, +2/−2. **5 PASS** —
+the existing API and ABI are preserved. **6 PASS** — the patch applied
+and built against v7.3.6. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10) |
+| 9.3 Exceptions | None applies. The technical basis is a user-visible
+correctness fix. |
+| 9.4 Decision | The demonstrated failure of subsequent valid calls is
+sufficient to justify this two-condition backport to v7.3.6. |
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the repository root, detached HEAD, release tag, and
+Makefile version. The matching project directory had no `memory/` index.
+A date- and path-limited subject search located the upstream commit on
+`origin/master`. `git show` confirmed its message, author, committer,
+and trailers. |
+| 2 | Inspected the original diff, `--numstat`, local setter body, and
+loader checks. Confirmed one hunk, +2/−2, and validation before
+assignment. `git diff --check` passed. |
+| 3 | Ran line-limited blame, inspected `b3ce90795035`, and checked
+ancestry against v5.16, v5.17-rc1, and HEAD. Inspected the two
+intervening error/state changes, recent file history, author-filtered
+libbpf history, function-name history, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes separately
+after the combined invocation reported mutually exclusive options.
+Retrieved v1 with `b4 mbox` and read both threads. Direct web fetches
+failed, but `b4` recovered the original mail. The archive search found
+the same seven messages. The dedicated stable queries returned 404 and
+the control query succeeded. Checked the linked CI job’s type and
+result. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to identify direct callers, follow the load chain, inspect
+the exported API and integer types, and compare sibling checks. A direct
+call to the local `bpf_prog_load()` with non-NULL/zero returned
+`-EINVAL` with `errno == EINVAL`. |
+| 6 | Dry-ran the upstream diff, applied it to a temporary copy, and
+built both local static libraries. The initial make invocation needed a
+trailing slash on `OUTPUT`; both corrected builds completed. Final
+status showed no changes under the library or selftest paths. |
+| 7 | Inspected the latest 20 path-limited subsystem history entries and
+the local libbpf maintainership entry. |
+| 8 | Linked the same public-API harness against each library. Checked
+return code, error `errno`, stored pointer, and stored size for clear,
+ordinary valid input, each pointer/size mismatch, `UINT_MAX`, `UINT_MAX
++ 1`, valid replacement, and subsequent clear. All eight observed
+outcomes per build matched the analysis. The test exercised the setter
+on a real opened object. Full kernel loading and 32-bit runtime behavior
+were not tested. |
+| 9 | Read the checked-out stable rules and compared them with the
+scope, applicability, review, and functional results. The verdict relies
+on the reproduced userspace failure. |
 
 **YES**
 
- .../selftests/bpf/progs/get_func_args_test.c  | 36 +++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ tools/lib/bpf/libbpf.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/progs/get_func_args_test.c b/tools/testing/selftests/bpf/progs/get_func_args_test.c
-index 1bf47f64d0967..9b0beb58d88d5 100644
---- a/tools/testing/selftests/bpf/progs/get_func_args_test.c
-+++ b/tools/testing/selftests/bpf/progs/get_func_args_test.c
-@@ -6,6 +6,40 @@
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index db9f790333cc7..06a7b948c8953 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -9976,9 +9976,9 @@ const char *bpf_program__log_buf(const struct bpf_program *prog, size_t *log_siz
  
- char _license[] SEC("license") = "GPL";
- 
-+/* Keep the upper index bits: the inlined expansion must truncate them. */
-+static long (*bpf_get_func_arg_wide)(void *ctx, __u64 n, __u64 *value) =
-+	(void *)BPF_FUNC_get_func_arg;
-+
-+/* Both traced functions are called with arguments 2 and 3. */
-+static __always_inline int check_wide_index(void *ctx)
-+{
-+	__u64 a = 0, z = 0xdeadbeefdeadbeefULL;
-+	__s64 err;
-+	int ok = 1;
-+
-+	/* The index is truncated to u32, so these select arguments 0 and 1. */
-+	err = bpf_get_func_arg_wide(ctx, 1ULL << 32, &a);
-+	ok &= err == 0 && ((int)a == 2);
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 1, &a);
-+	ok &= err == 0 && a == 3;
-+	err = bpf_get_func_arg_wide(ctx, 1ULL << 59, &a);
-+	ok &= err == 0 && ((int)a == 2);
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 1, &a);
-+	ok &= err == 0 && a == 3;
-+
-+	/* Out of range: -EINVAL and no store into the destination. */
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 2, &z);
-+	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 0xffffffffULL, &z);
-+	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 2, &z);
-+	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
-+	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 0xffffffffULL, &z);
-+	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
-+
-+	return ok;
-+}
-+
- __u64 test1_result = 0;
- SEC("fentry/bpf_fentry_test1")
- int BPF_PROG(test1)
-@@ -63,6 +97,7 @@ int BPF_PROG(test2)
- 	/* return value */
- 	err = bpf_get_func_ret(ctx, &ret);
- 	test2_result &= err == 0 && ret == 5;
-+	test2_result &= check_wide_index(ctx);
- 	return 0;
- }
- 
-@@ -162,6 +197,7 @@ int BPF_PROG(tp_test2)
- 	/* not valid argument */
- 	err = bpf_get_func_arg(ctx, 2, &z);
- 	test6_result &= err == -EINVAL;
-+	test6_result &= check_wide_index(ctx);
- 
- 	return 0;
- }
+ int bpf_program__set_log_buf(struct bpf_program *prog, char *log_buf, size_t log_size)
+ {
+-	if (log_size && !log_buf)
++	if (!!log_buf != !!log_size)
+ 		return libbpf_err(-EINVAL);
+-	if (prog->log_size > UINT_MAX)
++	if (log_size > UINT_MAX)
+ 		return libbpf_err(-EINVAL);
+ 	if (prog->obj->state >= OBJ_LOADED)
+ 		return libbpf_err(-EBUSY);
 -- 
 2.53.0
 
