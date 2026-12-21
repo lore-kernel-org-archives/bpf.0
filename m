@@ -1,72 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885563;
-	b=tloKS6Jqk6y+OpGIe+7KYmvooCM8kE2mYAJra+oDvRyebCcRsk/OyjB2uklusaLEWEv1
-	 wGp1v5xykNxFThA+5cIFBaPFuQUtQfkBY6LuZ1zX9LVXcfOya84VAVEd6+RXgJDSo6vLb
-	 hhQQIMgL95/tAXFFJwAXrfWiMpsonZHmDTX2Yz7SdbyXUXtjk4HEXhUXjKbunZitoT2z6
-	 h7JpHnMGftJU9Qu+USwuUhsFlg2dCFUkpExxsEMCwk7G/3/ErZ2pP/xd2z4lQgsbVOp4z
-	 pVE1Z2Rx0ZssE3axs04XsRE1vuhfzHWr0B+aoOwu5g6EvabP3cHbFOtscGe0/02ifXw==
+	t=1797886410;
+	b=u1i9LtKTaNzXkmy6aoVc2y4DUmzgh77nyQF9J7RjJkNo0M3AvGrOOh2FGtRyhycyxuxz
+	 2qfntDZtwFsh2z9kQ8qAUsVKIvkdABoLwnFGL48rGVdZYfa3/dnT3Ualw4kQFKP+5AY+t
+	 eWoePZjUvVR8Q2TFjr9mk4Lt+bzQVHxir7y/8CKPZxQwm/WGGfYykO5GyKPyEmJV1LOoy
+	 mXfje7YK6KCOpZgRCAwO4+8L0lBBWiY4y8Szn4e0MWjswww2/8/zWIxT8QPbBaUzkN5FR
+	 3U6Hq0uUbmExQTXX89YVmSBMyLWXPy08BpJnBS3QLSw7vPgYXBuoMibSnG63CH0xPXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885563;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xApdee38pM7gyeOIGGiIvFKU04kn7dnCEletHkE8UEs=;
-	b=cl79Cn7UJLkTdH7K+IsZzfu/+oZ8aL6EthhCcn7IWsVRVbNQC7p57SAPYN1ERYnRiFcU
-	 yG3wYX7PaTPn/t0xBiaeQgwE8FyAFtFnq0kXfcyX492bKt9pcU+oUXLDvf/EE5u4rIlmQ
-	 KDAOqvcO95BpO9zLvHaTC1iKCpft9BjiED2+MyM3+O2BLR6K2LaZxeUnD8GLMT0BtcPPQ
-	 alGnbrOz+FT2xH4pJWiIF0WQTnIOlCwK1mFabk9nqzzAaqEUig4tQBm6kRmVCyjsBgIyV
-	 LfDNHK6WcES6QDJ6VrXDMWMshqZzj5gTldpW+p3qNIvmLGFIsJC8rEibYbYcH8fDlag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886410;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=axSaEEN5nurSSRrxLNkwd6WuRC5vXxU6YVCw/CmG5so=;
+	b=iyfaO+W+KK9a4h1n0sttoShWOmUCTKmPyl9k/ihlBLjvm2y9OrDgRHplBVdNY4DS2UsE
+	 BKzhzfOxdfsoU7KlJLIji7WFrLHuxl8hn5i0MyPaQr4RfV3nRuQ2Hc2HRzSLe7QjfGh1k
+	 iAUoXowIymRhb+jgexFKdhVJIdTQw4gR9fzTQqu5lf38JSdITr/Po5LoYD1Fcpig814Ln
+	 N1YybGpJwED+IAY41MY8TKbttfC9IUPsd883TfDod4Ndzs9lXbuEzlJNTeuVnL+ugc/kE
+	 7edoKDtR1vX13f5wC5Z0nkhrcXjx7OiV/GdyaiBbspR5VhpDkpupuMtcPqFBjIgl06w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OWKBY6/P";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACglhknp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4230606A33A;
-	Mon, 21 Dec 2026 20:39:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8262B606A31A
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 20:53:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWKBY6/P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7031F000D9;
-	Mon, 21 Dec 2026 20:39:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACglhknp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262081F000D9;
+	Mon, 21 Dec 2026 20:53:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797885562;
-	bh=xApdee38pM7gyeOIGGiIvFKU04kn7dnCEletHkE8UEs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OWKBY6/PIrAQbfsRXOqwz7SAZISkZvr0niDfWOz8J9C8dWovfT+e5AFiMy1M1CpCs
-	 H61rCErV8Y63k4xmeTBPl4rFd65zllLqdWLQKNhfQ2T6iXF6HULNIeyivNbQfPSjHu
-	 dMky9Z9lYQERJRyr4Wmgdpq3cSPiHEGT0dQ7ecrlfl79+X58QDMe6ZXIJ53VVUpk/B
-	 MpsvpZ5XWwRFBMKtFpuorrbbBATau2DnWCgTtS/GH1ai25oHnhyHrjHAx7jTyhb69V
-	 eAVV/wzT1DYpI/3Ef92QcIJ1O8GUfUSMvx5Y3kZa2kFZmm+dqhNI9KXU8KMZwoNC3i
-	 Z7kQ7+CpDcDyg==
-Subject: Re: [PATCH net-next v3 15/15] Documentation: xsk: Describe explicit
- chunk return
-From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
- magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
- saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
- razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
- ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
- sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
- skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Mon, 21 Dec 2026 20:39:19 +0000
-Message-ID: <179788555996.3133.8446959772471152157@kernel.org>
-In-Reply-To: <20261218133846.1145413-16-bjorn@kernel.org>
-References: <20261218133846.1145413-16-bjorn@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797886410;
+	bh=axSaEEN5nurSSRrxLNkwd6WuRC5vXxU6YVCw/CmG5so=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ACglhknpFJRTWyYxFHE2BOJLJIvPKZJylGPpxNC7DvfmPg4DrmCJPBf08CKtS7BU2
+	 PRdkKcHTIit5e5wx7iY/oIp3ZZBbJqWnst2z8nLDA1/w49uSbg9CQsPUGdwckZ9dbH
+	 BMdk00bpdiDbCD8FADmkZ6dmRG7QxGpIeM54TNySUbmBnI1dk4G4xc6PLSwWUf32Wy
+	 oPzPGO9am3Nm0gIap1rsUfZAmrf783zvPaxSpCg7v+9LHQgmNANZQ6hqVhBbLgAVV2
+	 +eIUnnnV10pyHioHgeVwhDA0uLoVp1+P/LAWJAtXBl5afDS8hzbHjPJgx4CyWp1g8y
+	 BTNJmqJR5SU6Q==
+Message-ID: <6121ccb7-ab66-4e06-b9ad-67620ea2a822@kernel.org>
+Date: Mon, 21 Dec 2026 20:53:26 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -76,125 +51,41 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCHv2 bpf-next 0/6] bpf: Extend BTF_KIND_LOC_PARAM address
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Jiri Olsa <jolsa@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>
+Cc: bpf@vger.kernel.org, Martin KaFai Lau <martin.lau@linux.dev>,
+ Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
+References: <20261216114153.1076562-1-jolsa@kernel.org>
+ <add875e8-1169-401b-8705-762c72f1492a@kernel.org>
+ <DNQOV6WVQH5C.1ATNJCO9OP4I9@gmail.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <DNQOV6WVQH5C.1ATNJCO9OP4I9@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 12/21/26 8:21 PM, Alexei Starovoitov wrote:
+> On Mon, Dec 21, 2026 at 02:40 AM Alan Maguire <almagui@kernel.org> wrote:
+>> Thanks Jiri! The changes look good and pass CI, so I think all we need is a
+>> sync from the libbpf tree containing both
+>>
+>> 217877670ea6 ("libbpf: Do not merge FUNCs of split BTF into base BTF")
+>>
+>> (for Anton's work on dedup supporting fmod_ret) and
+>>
+>> 278ccb158101 ("libbpf: Make flags a parameter of btf__add_loc_param_opts")
+>>
+>> Andrii, would you be able to do this whenever you get a chance? Thanks!
+> 
+> I think anyone can do the sync.
+> send a PR to libbpf on github?
 
-Low priority / nit picks for your consideration:
+ah that's great, I filed
 
-- [Low] The intro of the new 'Explicit Chunk Return' section in
-  Documentation/networking/af_xdp.rst (line 782-783) says: "The UMEM…
-- [Low] The 'Receiving' subsection of the new 'Explicit Chunk Return'
-  section (af_xdp.rst lines 855-857) says that XDP_PKT_CONTD chains the…
+https://github.com/libbpf/libbpf/pull/1010
 
---
-
-Documentation: xsk: Describe explicit chunk return
-
-This adds an "Explicit Chunk Return" section to af_xdp.rst for the
-XDP_UMEM_EXPLICIT_RETURN UMEM mode. It covers setup and its errors, the
-XDP program rules, receive and chunk return, and need_wakeup. It also
-covers the driver requirements and TX of received buffers.
-
-> diff --git a/Documentation/networking/af_xdp.rst b/Documentation/networking/af_xdp.rst
-> index 538e71adb7593..6434b9605ea4a 100644
-> --- a/Documentation/networking/af_xdp.rst
-> +++ b/Documentation/networking/af_xdp.rst
-
-[ ... ]
-
-> @@ -761,6 +763,195 @@ processing. Note that the Tx batch API guarantees that it will provide
->  a batch of Tx descriptors that ends with full packet at the end. This
->  to facilitate extending a zero-copy driver with multi-buffer support.
->  
-> +Explicit Chunk Return
-> +=====================
-> +
-
-[ ... ]
-
-> +The UMEM backs the page pools of the bound queue through a memory
-> +provider, so the driver needs no AF_XDP code. A driver supports the
-> +mode if it runs native XDP with XDP_REDIRECT, takes its receive
-> +buffers from a page pool that allows such providers, and can restart a
-> +queue.
-
-[Severity: Low]
-Is "the driver needs no AF_XDP code" accurate?
-
-The Drivers subsection later in this section says a driver opts in with
-PP_FLAG_ALLOW_XSK_NETMEM. It also says the driver:
-
-  - lets only one context at a time use the buffers of the queue
-  - fills the rings outside the NAPI only under the instance lock
-  - runs the NAPI once after the queue starts
-  - sizes each page pool in the pages its rings may post
-
-The Setting up subsection also says that, while the device is down, a
-driver may refuse a larger RX ring or MTU with EBUSY.
-
-The in-tree drivers also have code just for this provider. In fbnic,
-fbnic_txrx.c sizes the page pool for xsk_mp queues:
-
-    if (netif_rxq_has_xsk_mp(fbn->netdev, rxq_idx))
-        pp_params.pool_size = fbnic_bdq_pages(fbn->hpq_size,
-                                              fbn->ppq_size);
-
-fbnic_ethtool.c returns -EBUSY when dev_has_xsk_mp() is true and the
-BDQs would grow while the device is down.
-
-In mlx5, en_main.c adds mlx5e_xsk_mp_busy() and mlx5e_xsk_mp_rq_grows().
-It also skips the min-WQE wait for xsk_mp queues and disables
-defer_close when dev_has_xsk_mp() is true. en_rx.c has its own
-xsk_mp_key paths.
-
-Would "the driver needs no separate AF_XDP zero-copy receive path" be
-closer to what is meant here?
-
-[ ... ]
-
-> +Receiving
-> +---------
-> +
-> +A FILL entry hands a whole chunk to the kernel, by its address. Each
-> +buffer of a packet becomes one RX descriptor that points at the data,
-> +anywhere in a chunk, and XDP_PKT_CONTD chains the buffers of a packet
-> +as described in the multi-buffer section. The device leaves the
-
-[Severity: Low]
-This points to the multi-buffer section, but that section is not
-qualified for this mode. Some of its general rules no longer hold here.
-
-Its definitions say:
-
-  * A descriptor in one of the AF_XDP rings always refers to a single
-    frame. In the case the packet consists of a single frame, the
-    descriptor refers to the whole packet.
-
-Its RX description says:
-
-  When a descriptor with XDP_PKT_CONTD == 0 is received, it
-  means that this is the last buffer of the packet.
-
-Its RX sample also derives end of packet the same way and then recycles
-desc->addr into the FILL ring:
-
-    bool eop = !(desc->options & XDP_PKT_CONTD);
-
-In this mode, xsk_mp_return() in net/xdp/xsk_mp.c posts return-only
-descriptors between packets:
-
-    __xskq_prod_reserve_desc(xs->rx, (u64)net_iov_idx(niov) << PAGE_SHIFT,
-                             0, XDP_RX_CHUNK_RETURNED);
-
-Such a descriptor has length zero and no XDP_PKT_CONTD. It belongs to no
-packet and refers to a chunk, not a frame. An RX loop written from the
-multi-buffer section would take it for a complete zero-length packet.
-
-Should the multi-buffer section note the XDP_UMEM_EXPLICIT_RETURN
-exception? Or should this text point to it with a qualification that
-the zero-length descriptors in the table below follow different rules?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218133846.1145413-1-bjorn%40kernel.org
+Thanks!
