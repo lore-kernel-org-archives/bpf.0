@@ -1,68 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849688;
-	b=v+1iDL4d5KFxdomBGy5C/nxuhP/cEWxLwNHcY+tKZm8RNV4bL0J85ONhCKTgAVEYERib
-	 ZvSC3JtLlkbOQCgo2VLS02HszFfy3xBck6MchLL1cp/du3g0feOUT3FAqO7g2lLmb90cX
-	 r498OBGMnox8Ql9LjGxDriy6u6yErNk5P85YqQMcYdvxv/lPX2PkAXByJGVMs8Ns69Ha7
-	 dj+0anLS85ALd7NNNmtzsTYYuajQWKOWBYIosAn40R634+JYKBrn3tGBX+E7f5TU9KdY8
-	 l9cjaw/uYu5jZJ6AfBi7xjfwugLwsAc5YwtPf5I4xaXPHWE45Fe356+/q105b2c97dA==
+	t=1797850490;
+	b=s5xY+2XjDhoEIQ7DLYG2Uf5He5XLjS9oaYiF8gfa54/7uY6nHVjzDr8SkEXCkWiPE0CB
+	 I7qJJCFsFlfi8vf4XQoRtE4tNCvdGA4/3Vsh2SnUqmdi8ZCP7EtlkOu4mLW35TMOn2LTh
+	 Q5HefsTRMq+A5yP4IhZlOENY9mR4+4rkSeYiG06zwxzJ6g/CZcezOb0+A4vkZ5bt62blU
+	 IgN+GJ1DZ71ZYCWp3bcbynPoNqKPbq7xtvJFQWXIDrnDZpAjFLdwVcl55J+WdGYhaIhu9
+	 r9MXiTP6rRkZAJFH3MWn9OPV7C9jtEElH5pgbqqUIp0ggdvkle7mQOIjmtbl8waCSOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849688;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mfpHa4J1K+ECv2hR4OatJ5G1rMvlT69kvawn6AqYIPI=;
-	b=agoumbis3syo/mwOnabpVFDFNTiRlGUADBFR5Kv3zN3NEQbSX+pEtrSsoM5Tag9OzJuB
-	 GnAnWPtKk6fLFhatSt7Yj6fvy7pmPdY8/lTMV0+rw0oX1Sxb19+I8bz9ioBEUkifogo5H
-	 AKQyCHAmGFgXqlCuu8fuMx2BImaa0Legj4U7mCDFKWaPYg1VRCb5dnmr037sqhv4NJmhv
-	 iELrdcyAWwd/AjVWJwMuIV3a9H8rmhXWR5bLWMYeaQTFRIdBAgRp/dDxXOU9X8mxSyyIG
-	 XQlfE/0f4YVYZ4ZBMq9ArUQRjFjsJcRSlT14oKN43KAJw9cNpEfOQjnGiIQttFBkA7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850490;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Pl9t+OIO96h5Y/LUD+RgiUJMRWZ/EM6XjRKHEowgv1M=;
+	b=0O/5pwhGaKiluCyLl4DzJehdIh7OUwzMCO6fxbyfj84Q4H+usI86QhkW7brEu/Ki4zW2
+	 Dh6jkMC43EqSsWDF3ZR3ijjZ++OtOpCspjr+G4wslnKwr12eFnJ0MxH7u36lZM8KiXWPd
+	 myHnNbiKdKhAlwDlywcfBjjsKLZ5o2sqab231bbNzAMdKJG+dzxfNLq5pQaBc/Rr+rLPc
+	 E7j1WGJf2z8+I9Y9n01SSTHMzu2qOEYt5nzVVUv1aJWksL2eM0CAtK3gg29sHppThz9Jn
+	 72GApKami92WXzYrKji/xWYOQDCoI69N7DvYrxnfN9hkXrNhO7DCh0fnkeCUgnQVhSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F52YVO0m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLgusBze;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8CB606A31A;
-	Mon, 21 Dec 2026 10:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE94606A31A;
+	Mon, 21 Dec 2026 10:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F52YVO0m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D6371F000D9;
-	Mon, 21 Dec 2026 10:41:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLgusBze
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF7DC1F000D9;
+	Mon, 21 Dec 2026 10:54:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849688;
-	bh=mfpHa4J1K+ECv2hR4OatJ5G1rMvlT69kvawn6AqYIPI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F52YVO0m9dU99nwA/nlzk4IuzfB+pZ5XRikbJUPmwl2jdsa0AoL6uP4JYuUFzs5eP
-	 rOb1Bjim7TSU4XEv2mSCbPDbt3M4QuShHIf1xoDWyC9JuDr58b/WOI1yRsVzhrYul5
-	 XzPMqnD80jKgAp5Lv0PfmYTVy6nabO6zw2JNRAiVNs92ZacfagFlrwv4Qx76ySDhLU
-	 8I4SWIJA2/8p9XVgprLOWPk2JkhWQnbbszb3ZnTcrO90IP5Wq5ueb4Hb6/v7qsEuwH
-	 muUM+FcWcIoVY8b8qGavUkbs4VE1G3++NPC1za0J7XTvMG6w2i7WbWy0760fPDY4e8
-	 rXJL6uoln8fPA==
-Message-ID: <sashiko-outbox-281496@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] sched_ext: Enable __scx_tid_to_task_enabled outside
- scx_fork_rwsem
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pavee Zheng" <pavee.zheng@gmail.com>, "Tejun Heo" <tj@kernel.org>, "David
- Vernet" <void@manifault.com>, "Andrea Righi" <arighi@nvidia.com>, "Changwoo
- Min" <changwoo@igalia.com>, "Ingo Molnar" <mingo@redhat.com>, "Peter
- Zijlstra" <peterz@infradead.org>
-Cc: "Juri Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
- Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Cheng-Yang
- Chou" <yphbchou0911@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Kees Cook" <kees@kernel.org>, sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org
-In-Reply-To: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-1-69cfb2ec7e8f@gmail.com>
-References: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
- <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-1-69cfb2ec7e8f@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797850490;
+	bh=Pl9t+OIO96h5Y/LUD+RgiUJMRWZ/EM6XjRKHEowgv1M=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=bLgusBzesTnRdlaehOoIEngRySdjMGr62EZ7KGARkAY/rXX31PPE5g9/baYaJt+Rt
+	 dVV16BGm2n/xZiTpA3GMMcGMts8e1iui7YmjxvNUnCld81EKsus+1FFQEexMkmFhLc
+	 AQm1JxCSSSshZzXYRw2pyErJqAchsVrt6uVVlxUUPjxKvZQW2lbCI6KqhvEJpFmI/+
+	 arNh0B4fFi6k2a7Pi64xuHGDI0KgM1La/30FvQtJmDubYbKW+1gAvWD7IkbWuRvRmn
+	 c3Jf1wl+EA3t+ZYOW0/eAH5rc3+tYKQCdTITHiM04whaKA5kiOOIMQVO/9QUTsoY03
+	 ZQVqajfzausSQ==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Dragos Tatulea <dtatulea@nvidia.com>, netdev-bot+sashiko@kernel.org
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com,
+ leon@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, cratiu@nvidia.com,
+ linux-rdma@vger.kernel.org
+Subject: Re: [PATCH net] net/mlx5e: Keep rx_page_size when reopening channels
+In-Reply-To: <ayVQmIXBBnhXgJZA@dtatulea-c5.nvidia.com>
+References: <20261216114211.1482684-1-bjorn@kernel.org>
+ <179751066351.3147.2428024595471394487@kernel.org>
+ <87h5gcovkv.fsf@all.your.base.are.belong.to.us>
+ <ayVQmIXBBnhXgJZA@dtatulea-c5.nvidia.com>
+Date: Mon, 21 Dec 2026 11:54:47 +0100
+Message-ID: <875wwmoqdk.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,81 +63,171 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 10:41:26 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] sched_ext: UAF in scx_tid_hash from unguarded
-  static_branch_enable()
---
+Dragos Tatulea <dtatulea@nvidia.com> writes:
 
-commit 4c79bf3e402158958b35b5b2163cb25463b26294
-Author: Pavee Zheng <pavee.zheng@gmail.com>
+> On Thu, Dec 17, 2026 at 03:01:04PM +0100, Bj=C3=B6rn T=C3=B6pel wrote:
+>> netdev-bot+sashiko@kernel.org writes:
+>> > [Severity: Medium]
+>> > Is it intended that the queue config is passed here even when the
+>> > channel won't run with SHAMPO?
+>> >
+>> > The check only looks at netif_rxq_has_unreadable_mp(), not at
+>> > chs->params.packet_merge.type. HW-GRO can be turned off while a zcrx
+>> > queue with a large rx_buf_len is still bound, for example:
+>> >
+>> > - ethtool -K rx off, since netdev_fix_features() drops NETIF_F_GRO_HW
+>> >   when RXCSUM is cleared
+>> > - ethtool -K rx-fcs on, which also drops NETIF_F_GRO_HW
+>> > - switching the eswitch to switchdev mode, where the uplink rep is
+>> >   opened through mlx5e_open() with MLX5E_PACKET_MERGE_NONE
+>> >
+>> > In each case the reopen now reaches mlx5e_alloc_rq() with a qcfg whose
+>> > rx_page_size is 16K..128K, but mlx5e_open_rq() leaves
+>> > MLX5E_RQ_STATE_SHAMPO clear. mlx5e_alloc_rq() still takes
+>> > rq->mpwqe.page_shift from mlx5e_mpwrq_page_shift(), so
+>> > mlx5e_alloc_mpwqe_rq_drop_page() allocates a high-order drop page and
+>> > pool_order becomes 2..5. PP_FLAG_ALLOW_UNREADABLE_NETMEM is only set
+>> > for SHAMPO, so page_pool_init() leaves pool->mp_ops NULL and accepts
+>> > the order since it is below MAX_PAGE_ORDER.
+>> >
+>> > The result is an ordinary buddy-allocator page pool of high-order pages
+>> > on a non-SHAMPO, non-zero-copy RQ. df5135fced85 only meant to allow
+>> > high-order pages for SHAMPO zero-copy. NAPI refill then goes through
+>> > __page_pool_alloc_page_order() one page at a time with GFP_ATOMIC, so
+>> > under fragmentation the RQ can fail to refill and drop packets.
+>> >
+>> > Before this patch these reopens passed a NULL qcfg, so page_shift
+>> > stayed at PAGE_SHIFT and the pool was order 0.
+>> >
+>> > Should the netdev_queue_config() call be limited to channels where
+>> > packet_merge.type is MLX5E_PACKET_MERGE_SHAMPO? Or would you rather
+>> > refuse disabling HW-GRO while a memory provider is bound, so this
+>> > configuration can't be reached at all?
+>>=20
+>> Hmm, good point. Limiting this to SHAMPO would be the smallest change,
+>> but does it even make sense to allow disabling SHAMPO while a memory
+>> provider is bound? We'd end up with a provider that's still bound but no
+>> longer used by the RQ.
+>>=20
+>> I'd like the mlx5 folks to chime in here. What's the intended behavior?
+>>=20
+> Checking it in mlx5e_open_channels() is indeed just patching things up.
+>
+> How about another patch in mlx5e_fix_features() to prevent turning
+> NETIF_F_RXCSUM and NETIF_F_RXFCS off when ETHTOOL_TCP_DATA_SPLIT_ENABLED
+> is on? We already don't allow turning HW-GRO off there.
 
-sched_ext: Enable __scx_tid_to_task_enabled outside scx_fork_rwsem
+Thanks, Dragos! I'll try that in the next version.
 
-This commit moves static_branch_enable(&__scx_tid_to_task_enabled) before
-percpu_down_write(&scx_fork_rwsem) in scx_root_enable_workfn() to avoid a
-deadlock with CPU hotplug, and teaches scx_tid_hash_insert() to tolerate
--EEXIST during the initial task walk.
+> Also, why call netdev_queue_config() only for unreadable MPs? I'd call
+> it all the time.
 
-> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-> index 6e1ce86813525..49a4ef6ab6b22 100644
-> --- a/kernel/sched/ext/ext.c
-> +++ b/kernel/sched/ext/ext.c
+Ok! (Modulo representors and IPoIB that has no queue_mgmt_ops)
 
-[ ... ]
+> It would be good though if netdev_queue_config() would forward the error
+> from __netdev_queue_config().
 
-> @@ -8951,6 +8951,16 @@ static void scx_root_enable_workfn(struct kthread_=
-work *work)
->  	if (sch->ops.cpu_acquire || sch->ops.cpu_release)
->  		sch->ops.flags |=3D SCX_OPS_HAS_CPU_PREEMPT;
-> =20
-> +	/*
-> +	 * Enable the tid hash static key before taking scx_fork_rwsem so
-> +	 * static_branch_enable() -> cpus_read_lock() cannot deadlock against
-> +	 * CPU hotplug creating kthreads via kthreadd -> scx_pre_fork().
-> +	 * Concurrent scx_post_fork() inserts before scx_fork_rwsem are handled
-> +	 * by tolerating -EEXIST in the enable task walk below.
-> +	 */
-> +	if (ops->flags & SCX_OPS_TID_TO_TASK)
-> +		static_branch_enable(&__scx_tid_to_task_enabled);
-> +
+Without validation, __netdev_queue_config() can't fail, so there is
+nothing to forward today. ...and returning a validation error needs an
+API change, so that's for net-next.
 
-[Severity: Medium]
-Can this leave a freed task_struct linked in scx_tid_hash?
+> Switchdev needs a different fix.
 
-static_branch_enable() does not switch all call sites atomically across CPU=
-s;
-jump-label sites are patched sequentially before synchronization completes.
-Because scx_post_fork() precedes sched_ext_dead() in ext.c, a newly forked
-task can be inserted into scx_tid_hash before sched_ext_dead() is patched:
+ACK!
 
-CPU0                   CPU1                   CPU2
-scx_root_enable_workfn()
-  static_branch_enable()
-    [patch scx_post_fork]
-                       scx_post_fork(p)
-                         scx_tid_hash_insert()
-                                              finish_task_switch()
-                                                sched_ext_dead(p)
-                                                  [unpatched: skips remove]
-                                                put_task_struct_rcu_user(p)
-                                                  ... -> free_task(p)
-                                                  <-- use-after-free
-    [patch sched_ext_dead]
+>> > [Severity: High]
+>> > This patch didn't introduce this issue, but it makes it reachable for
+>> > more setups. Can a zcrx queue end up in a state where it can't be unbo=
+und
+>> > cleanly?
+>> >
+>> > The per-queue restart path refuses several configurations:
+>> >
+>> > drivers/net/ethernet/mellanox/mlx5/core/en_main.c:mlx5e_queue_mem_allo=
+c() {
+>> >     ...
+>> > 	if (MLX5E_GET_PFLAG(&chs->params, MLX5E_PFLAG_TX_PORT_TS) ||
+>> > 	    chs->params.ptp_rx   ||
+>> > 	    chs->params.xdp_prog ||
+>> > 	    priv->htb) {
+>> > 		...
+>> > 		err =3D -EOPNOTSUPP;
+>> > 		goto unlock;
+>> > 	}
+>> >     ...
+>> > }
+>> >
+>> > mlx5e_open_channels() has no such check. With this change, a full
+>> > reopen keeps a >4K provider queue under any params. For example, enabl=
+ing
+>> > rx PTP after binding a zcrx queue goes through:
+>> >
+>> > mlx5e_hwstamp_config_ptp_rx()
+>> >   mlx5e_safe_switch_params(..., reset=3Dtrue)
+>> >     mlx5e_open_channels()
+>> >
+>> > Setting the tx_port_ts private flag also reopens the channels. Before
+>> > this patch that reopen failed for >4K providers, because io_pp_zc_init=
+()
+>> > rejects an order-0 pool. Now it succeeds.
+>> >
+>> > When the zcrx instance is closed later:
+>> >
+>> > io_close_queue()
+>> >   netif_mp_close_rxq()
+>> >     __netif_mp_close_rxq()
+>> >       memset(&rxq->mp_params, 0, ...)
+>> >       netdev_rx_queue_reconfig()
+>> >         mlx5e_queue_mem_alloc()   -> -EOPNOTSUPP
+>> >
+>> > so this fires:
+>> >
+>> > 	WARN_ON(err && err !=3D -ENETDOWN);
+>> >
+>> > The old channel stays installed, and its page pool is still backed by
+>> > the io_uring provider. io_close_queue() then unmaps the areas anyway:
+>> >
+>> > 		netif_mp_close_rxq(netdev, ifq->if_rxq, &p);
+>> >
+>> > 		scoped_guard(mutex, &ifq->pp_lock)
+>> > 			io_zcrx_unmap_areas(ifq);
+>> >
+>> > Could the hardware RQ keep DMAing into buffers from those areas after
+>> > their mappings are torn down and the niov DMA addresses are zeroed?
+>> >
+>> > The same sequence was already reachable with 4K zcrx queues, since the=
+ir
+>> > full reopen already succeeded. With HTB, unbind fails whatever the page
+>> > size. This patch extends it to providers with larger pages, which until
+>> > now the reopen failure kept out of this state.
+>> >
+>> > Should the two paths match? One option is for mlx5e_queue_mem_alloc() =
+to
+>> > accept the PTP/HTB configurations that a full reopen allows. Another is
+>> > to refuse PTP, tx_port_ts and HTB changes while a memory provider is
+>> > bound.
+>>=20
+>> Funny you should mention this. :D An internal Sashiko found this, and
+>> have patch that does the latter. I've reproduced the unbind issue with
+>> devmem on ConnectX-7. See below.
+>>=20
+>> This is an existing issue, but you're right that this patch makes it
+>> reachable with larger pages as well.
+>>=20
+>> Again, I'd appreciate some input from the mlx5 folks here. Would you
+>> prefer refusing these configuration changes while a provider is bound,
+>> or lifting the restrictions on queue restarts?
+>>=20
+> Checked the patch . Looks good to my vacation brain. I don't like the
+> fact that we have to patch the driver in all those places. But that
+> seems to be the best approach. Needs a more thorough review though.
 
-scx_tid_hash holds no task reference and relies on sched_ext_dead() to unli=
-nk
-p->scx.tid_hash_node before p is freed.  Leaving a freed task_struct in the
-table leads to slab use-after-free in scx_bpf_tid_to_task() and in later
-rhashtable rehash or unlink operations.
+Thanks for having a look! I'll post it as a separate patch.
 
-Gating the scx_post_fork() insertion on scx_init_task_enabled (set under
-scx_fork_rwsem after static_branch_enable() returns, similar to how
-task_should_scx() gates on scx_task_switch_enabled) would close this window
-and avoid needing allow_exist in scx_tid_hash_insert().
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-patch-fix-=
-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com?part=3D1
+Bj=C3=B6rn
+
+pw-bot: cr
