@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797895704;
-	b=j7cvIyg8tfInic1maz5r23uV0jmyeoh449P9gNca7PvJMPZKKrsTMDXCc0PS8INHvTZs
-	 EZVjt+PdMw80nBeoYLqnppoEE9CeERW1WCHoRTEx2XYobOkABLfZC3VMGWP5yabC4hPv7
-	 epV6HUGbdjZf1nUMeiedS0S9EbRF6OpTGOvvnmF6NAD16kkzm2FusIcEe7VKB9PGbgH9I
-	 AdMpd3unCKlKjuKKqdGIZ42vpXUVNeLxd81ZOP7gKu2JimJyxnW4/Bg5zHuE62Ml/Gydw
-	 wzp3nuCLTCVftw5CKqw70MGjxA5IDd9TRS9CsebI0IwZDKGiRVPh/J/4w0X13oZ6z1w==
+	b=kKt+ndCjpUEKIadarJivl9H3Em11PC6/9dRBoo9fd232qXZKRV1lCw25XwpO87LZfRfC
+	 s9b015HhQ3zfoLhQJM8x517r4VMjvExSUfR70E8Gt4Th0D7HG6LJE5VCWT3bwdSeqTRgO
+	 nfXsq/g4uY8851BEzrKKj3/uidoBZvGOd2g4kyrDVdD8LNeqnccxko38oM1+meA6L+GiK
+	 8hQNP1o8uL10g7Jmvz8/LXuNpZfEo9oaX9+yr/GYyXq7oc5NHaNhfH/7OARJDkYQMCXSF
+	 18YqImRpg7DJjNOHN4Ph0qh55Ki8/m02qx+5HYTkjTMlUYaFKIITRW1CYrY2jqRyurA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797895704;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YhEtnhpngFxdrvLp6LWPGUbXhHlLDRbEX5piFJgx4fE=;
-	b=mOAQc8tsFQJDV7R+1AKAcam3capPuZNDLfUlq7EqYZ0HMravNJy5HOsGbgSgtUV5asIS
-	 FmnNw+7VR3dxcnWfmjIncjWfaGP8y6ltkEMMq6RIwjw9IWwvPGX1JITbHEhx3tDB1Hvhx
-	 256EpGNdeLaQnJH8IP8ZCGAn7UHSu0v/HCRJM92aYmFUnGMLZdVaBzD0KcWUlFvtMQLnu
-	 PJ8Qxa/itSFQjU6H2bteKdU19mUU4k0+7IdNaU+HZvCHU0pJ/95fgYTzA4giP52pu57jP
-	 qzEtHYooOfKA6rhbYHbnd3Sqd1ptd/Rb6lGhEse9ZVpufl+vJb9xgYcUu6UiN2Vcf2A==
+	bh=VHu8TjhdIRv1NgrRDcN2FUcDUSktuu3ISJxpjzO6GEI=;
+	b=fxpZx4OtQ3kKcTrCScB97B31Uq/zXqwPyiAaWSuaue5QcRZK1fHZASl4dIX+eg9AnK78
+	 H3AQIdljUAO7j3c34sSdVoI5ZZPL20Ej5KGd4mhZETPKSRzWW041pWZ7+gBC5E9Utu7zY
+	 czJNoQsfFw7E4xjhE/zCT0mt+FVILdFHhuWZ9BpoyfWFqKBJsKdw2HAeAHd+jttD8hB8F
+	 O3iMoyvT5dzCKIrOD6iw2zqEf1b2TPX4BvrKlo8xOLpZJzOSHD4NrbT8RgIzj2J1FzEIy
+	 DoPd7ffqNCRqLMdBAjAvsTQ1Iv3/kpeW03N20Igenpm2IKchUU20/qdjexjfB8qmcEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7YjKRIE;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVAOsy46;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF38606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E2F8606A683
 	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 23:28:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF38606A680
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E2F8606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7YjKRIE
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8f2468a852dso104914b3a.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVAOsy46
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8f24950ad78so118327b3a.0
         for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 15:28:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797895702; x=1798500502; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797895703; x=1798500503; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YhEtnhpngFxdrvLp6LWPGUbXhHlLDRbEX5piFJgx4fE=;
-        b=y7YjKRIEae3eKrj+GdYrDwzqDxQ0fb/XRKVBgnEs/91qtW6lRxy+zcMKVGwduNjrfM
-         7iOatyTdGixIMqECZjZ4mnCr2o3iqWB+3hXiljD8MkKUhe7pLWrIvUjPTeXmZrEfUvoS
-         f1RH3v/WU6djjXIIai8C1WhXAvj01+5FBhtjXSLGloMVxTW0o3duYZTmsOApZp1juCX/
-         L33xqGCsIKgR646jqvF7/b5JEOXVr7OPdeW3pOLORSfqq/kLt3Cp1OIp6Gn7mAPzP4L3
-         yzO8dtAQ8no/MykDsfG894leefiI5ijb0qx1BDiidqpd0wUwkasnIdrW1YWR8IuzLwkg
-         Jnog==
+        bh=VHu8TjhdIRv1NgrRDcN2FUcDUSktuu3ISJxpjzO6GEI=;
+        b=kVAOsy46jAQyxJNAs62Oh6gSBLWwTl0ou0IIA9k2Au//W4C6bioSfAwzOz+UtJ2I+E
+         RXVHxYbl3FagRHlt0XLnsSPf9aJDChbghDrfEe3V609gcjy+Fvf9mqhzfSKYeXFFEf2s
+         GbZFBmTR5iuvvh7aDm3X29hL8RYostN9bXX6QKacchE+6+hPkMSYkpGcm0O+eIKyivB5
+         in53cBjNt+Jtp8mjpevjBGT9L7Wra3hhCDO4aVjdn8nerT/2PjmLO8xWLjxEa0mJJgnT
+         RrbBcNxtatVEZyLA+5YIodK3xN2syPdcF4FkgyiYhx2XLzwWWjX3OuFi0wZj6Eqxlxcz
+         tUeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797895702; x=1798500502;
+        d=1e100.net; s=20260707; t=1797895703; x=1798500503;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YhEtnhpngFxdrvLp6LWPGUbXhHlLDRbEX5piFJgx4fE=;
-        b=uL/u7mUm6tvS2W+PZCXAsu02wB++1yZrYCdZ7WF+IW7tihVoB0i+KSixQbSos9PXOQ
-         8I2ptdInyWA8w79Ul0XxcCB42kskG7dB85SKEr7mBrJT6JbsLjrafyRwbwh+N57hof65
-         E3rY6g1RDR6YBgjOvmvq7sPWDZUE5Azz6jCZgcVWiiFk34TkSby4/xQ6InQ1/R5WmHbG
-         07jTRBTnKtwqOkwzsZJvSdtjOMoSV8uHYoKcSkKKUhODx9yFWM1B/M8Pl2vXaNWG7iJk
-         8iXuQMOe9ruemBEOocT8JA5pRmG1AIui/0zMPtR2VkACCY68FuojahMqyKB/4Hv/9roV
-         FJfA==
-X-Gm-Message-State: AB4q+uEIo/MQOWBF6USe28+x9YlZNB7+Ld5doW3t8+fd/vV7M2ileZyP
-	IigU88uyawI3xw4LWfNzJmGOGORITS9G517ZdnTTDIuyz08xPEC+ejl3MqExh9p8
-X-Gm-Gg: AZFdTZcmPXv02xg67re0IJAZsmuwO1FDQNDzKJHphyuUOOBi+ZryrBBfY6C/TqGaEIz
-	NbcidflBw9g0dxElbog77PBxLa6inc3z6KB1sXrCCsnVEjTbYPzyuFV20/dAugqe/FfOyPSG7fP
-	SlPYsb873jOgZ1+lod3CyiSNgJtBuk6i58BJ7QjvgGCLJ9F/D6xI/tByYA1k5Wkj4byX5XE4BR/
-	dHpkcXvrVXzJa1A4RT7cSkDoNKm7Szs9C5YdwzYiDkPx/1PXMctSF1+zZdNXt1IWyv0tuoFs5Hb
-	RnT4vMQ3U9kQVvcVHQyuQmVhPebyeVaoTi4JR4nHCwA/U6aTMG16uoTKOIFn5kbeeiTIZl9bEYb
-	PMY3R1AsiDkHNMZvOyTWDZowaUWz/NW8FSZmG5F/vkc5ZSxa9/7f465VyZ+5WGeX+e3Kp/nTn0E
-	W0XBwD/f0xmfGD6rIA5IMu80MELq3iz3ohQoFHqXEG5QlbYmmL2hse9xUCfKB3GNoOxP4ZtUJOT
-	FUGzo1KNASyG5MvXGJ0V1BGPMe5Q27fQAWwmbN6zQIQ6d6+eoNan2NIBx4x4DwoS1yHdNdJAHyW
-	nP6G+FbJVGBXQ0e9i7SSv2hWm15ZdR+cALrrgK1/AyFiUko8D6wMT5YttZ1XIJ7SSurr8/9H5Q7
-	5ctWE7bCr7gKI2q8w8WcXQQCfxKmyCqNBT/1kg+ggC3A5YaQH5ahvXO61OQ==
-X-Received: by 2002:a05:6a00:2293:b0:8f1:e52:2274 with SMTP id d2e1a72fcca58-8f274daf8cbmr149635b3a.17.1797895702512;
-        Mon, 21 Dec 2026 15:28:22 -0800 (PST)
+        bh=VHu8TjhdIRv1NgrRDcN2FUcDUSktuu3ISJxpjzO6GEI=;
+        b=ds3DBtB4NxbCsOjqrk20QDOB3MqNTjonHVLmkcwwJMo8qEAq5gqBo05D7YLaosyDzv
+         GUB2OHDgZmZ+BlObItYKS0Fy4ZpCCo848ObBvzdU7PemWo+nmBOZCP3CZAVbK8xXRNiw
+         +rWbitG6Jdsz36en2EHi3PSa+00wn9tja81zI7avb0FzDJkqriEK48b6nQCvcRMarM6r
+         eLtdsi4gBNOgo05iHJvH34BPenx66NROw/PYOd57O8JTE4sMVnzD9wfSEL1gF4Kvc7tD
+         niw0T4Ld+jGVGW52E5Oc30B1zvIDxyNfCvUhHgw3yjI8b2zzJHCbRJEAnx3Tv06Ej8rj
+         YO4w==
+X-Gm-Message-State: AB4q+uGr9wk3Rp0oWqj4j/1TPDXW80vY1o+zU6IkvrzQTrcvaU/pK5za
+	40S0qiQVKzN4pv6hvF98fyAOONCgw1tCIogIcs/P9d9kEH5CuH738W5GxxmxEVOd
+X-Gm-Gg: AZFdTZcW8wtMC2qBGokyn4RnXS7WBYFiwZZhGHQPNP8xQlEiKAEfWxW9+GC/zoMJIkk
+	KfrJkqSVJMgVCtz25ElbBi2itgmARUImEVtFFEv0rVC3O9f5NhxP+2yaRzvqsNWoUdCCKuJLfJf
+	lXGVJRmx8zaX1znKAuVngLQ8mKSixIOusJEfmVLkqDWB/S5Do9cVfc87RfRBnsV75z8Hp3JbpUB
+	+YP8ksayRY0IaDmUhesV6p6W/EOsCeAbv9+v32O7NsMvtAudgZrPkCdFDIIey8F0U1erq4iYeRY
+	WVTsHW2eZQMKg9u24zDIgx/ApUX4i3781UwYd6cm4i9JqDaYfc//L8XgsemqS4tU/b0BwZZdCXT
+	eF772/KpHGkeo5B9GdGDzi3W8+2jYuAXJSf22O/hmF7SfxCrYYv6GQ6Ml8YRcTzf6faLlJufYpF
+	49XmFqQ434ZvbEv7PBmGGrtlv7QvWMgiZDhT1+9SoWkVkcmYU/7sInuRFkLKhwpdgPIQTqtDYOH
+	0bt4ZsF91U8lGji6H7sIpCqZAoHeERWFFOg3MqQoPcFUY6CrnjZa+surAOSNKr6nNvZLighepul
+	Hnad8pJS4X+eg3MdAHZ9wXveoNlEAD/w/J5J/yCTmolx8iwxqpSFaH62A7uoWaAIV3xNggNMeXT
+	bEl0E38iUmKB6YiteMkP0yad6dIqaIzL3iWgT8G1YUKuD6hP7PNCMN+oBlg==
+X-Received: by 2002:a05:6a00:1704:b0:8e9:3cca:a40e with SMTP id d2e1a72fcca58-8f274dfbad9mr156113b3a.48.1797895703437;
+        Mon, 21 Dec 2026 15:28:23 -0800 (PST)
 Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cbb5sm6657177b3a.38.2026.12.21.15.28.21
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cbb5sm6657177b3a.38.2026.12.21.15.28.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:28:22 -0800 (PST)
+        Mon, 21 Dec 2026 15:28:23 -0800 (PST)
 From: Swarn Priya <priya13swarn@gmail.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -95,9 +95,9 @@ Cc: ast@kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next 1/2] bpf: Keep the difference of two numbers that a jump compares
-Date: Mon, 21 Dec 2026 15:28:05 -0800
-Message-ID: <20261221232806.4149866-2-priya13swarn@gmail.com>
+Subject: [PATCH bpf-next 2/2] selftests/bpf: Test a bound that reaches a number through a compare
+Date: Mon, 21 Dec 2026 15:28:06 -0800
+Message-ID: <20261221232806.4149866-3-priya13swarn@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221232806.4149866-1-priya13swarn@gmail.com>
 References: <20261221232806.4149866-1-priya13swarn@gmail.com>
@@ -112,153 +112,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A jump that compares two registers refines each with the bounds of the
-other, and refines their difference if a sym already holds it. If none
-does, the relation that the jump proved is lost: a bound found later for
-one register does not reach the other. clang -O2 emits the checks of
-"i < len && len <= 64" in that order:
-
-  struct entry { u32 len; u32 idx; u8 table[64]; } *e;
-  u32 i = e->idx, len = e->len;          r3 = *(u32 *)(r1 + 0)
-                                         r2 = *(u32 *)(r1 + 4)
-  if (i < len && len <= 64)              if r2 >= r3 goto out
-                                         if r3 > 64 goto out
-          return e->table[i];            r1 += r2
-                                         r1 = *(u8 *)(r1 + 8)
-
-After the second jump len is at most 64, but i is only known to be below
-U32_MAX, and the read is rejected. With the checks the other way round
-the program is accepted.
-
-When the jump compares two numbers, "a - b op 0" is exact in 64 bits
-(an ordering jump passes the existing no-wrap test, or an equality
-compares numbers that fit in 32 bits), and no sym is a - b: give each
-operand a sym if it has none, make a sym d in the range that the jump
-gives, and add the equation d = a - b. propagate_bounds() then carries a
-later bound of either operand to the other. A jump of != gives no range
-and adds nothing.
+Four tests where an index is compared with a second number, which is
+bounded only after the compare: an unsigned, a 32-bit, a signed and an
+equality compare. Each is accepted for a stack buffer of 8 bytes and
+rejected for 7. A fifth test compares only the low 32 bits of the index,
+whose high bits stay unknown, and is rejected.
 
 Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
 ---
- kernel/bpf/equation.c | 73 ++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 66 insertions(+), 7 deletions(-)
+ .../selftests/bpf/progs/verifier_equations.c  | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
-diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-index c84ebcba948..2003278fe4e 100644
---- a/kernel/bpf/equation.c
-+++ b/kernel/bpf/equation.c
-@@ -931,27 +931,78 @@ static void skip_truncation(struct bpf_verifier_env *env, const struct bpf_equat
- 			*expr = expr_scale(rhs_expr(sym_eq, 0), expr->coef, expr->off);
+diff --git a/tools/testing/selftests/bpf/progs/verifier_equations.c b/tools/testing/selftests/bpf/progs/verifier_equations.c
+index 21a30e6c9b3..8384becd5a8 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_equations.c
++++ b/tools/testing/selftests/bpf/progs/verifier_equations.c
+@@ -1585,4 +1585,45 @@ __naked void rest_of_packet_bad(void)
+ 	: __clobber_all);
  }
  
--/* "@a - @b @op 0" holds */
--static void refine_diff(struct bpf_verifier_env *env, struct bpf_verifier_state *st,
-+/* "@a - @b @op 0" holds. False if no sym is @a - @b. */
-+static bool refine_diff(struct bpf_verifier_env *env, struct bpf_verifier_state *st,
- 			const struct expr *a, const struct expr *b, u8 op, bool jmp32)
- {
- 	struct equation_pos pos = {};
- 	struct scalar bounds, zero;
- 	struct expr diff;
-+	bool found = false;
- 
- 	while (bpf_find_next_diff(env, &st->equations, a, b, &pos, &diff)) {
-+		found = true;
- 		bpf_eval_expr(env, st, &diff, &bounds);
- 		scalar_set_const(&zero, 0);
- 		scalars_refine_cond_op(&bounds, &zero, op, jmp32);
- 		if (!scalar_intersect(&bounds, &bounds, 64)) {
- 			st->equations.infeasible = true;
--			return;
-+			return true;
- 		}
- 		if (!var_is_sym(diff.var))
- 			continue;
- 		refine_sym(env, &st->equations, diff, bounds, 1);
- 		propagate_bounds(env, st, false);
- 	}
-+	return found;
-+}
-+
-+/* Like assign_sym(), in @st: give @xreg a sym if its expr is @xreg itself */
-+static bool jump_operand_sym(struct bpf_verifier_env *env, struct bpf_verifier_state *st, u64 xreg,
-+			     struct expr *expr, bool is_ptr)
-+{
-+	if (!expr->coef || var_is_sym(expr->var))
-+		return true;
-+	if (expr->var != xreg)
-+		return false;
-+	expr->var = bpf_new_sym(env, &st->equations, bpf_find_var_bounds(env, st, xreg, &is_ptr));
-+	if (!var_is_sym(expr->var))
-+		return false;
-+	bpf_set_xreg_equation(env, &st->equations, xreg, expr, is_ptr);
-+	return true;
-+}
-+
 +/*
-+ * "@a - @b @op 0" holds and no sym is @a - @b: make one, in the range the jump gives, so that a
-+ * bound found later for one of @a and @b reaches the other.
-+ *	if (x < y) goto l; if (y > 64) goto l; ... x		d = x - y < 0, so x < 64
++ * A jump that compares two numbers relates them, so that a bound found later for one of them
++ * reaches the other: r7 < r6 and r6 <= 8, so r7 < 8. r7 is tested first.
 + */
-+static void add_diff(struct bpf_verifier_env *env, struct bpf_verifier_state *st, int idx,
-+		     const struct expr *a, const struct expr *b, u8 op)
-+{
-+	struct scalar bounds, zero, sa, sb;
-+	u64 d;
++INDEX_TEST(compare_then_bound, 8, 7,
++	"r6 >>= 1;"
++	"call %[bpf_ktime_get_ns];"
++	"r7 = r0; r7 >>= 1;"
++	"if r7 >= r6 goto 9f;"
++	"if r6 > 8 goto 9f;")
 +
-+	if (op == BPF_JNE || !var_is_sym(a->var) || !var_is_sym(b->var) || a->var == b->var ||
-+	    over_limit(env))
-+		return;
-+	bpf_eval_expr(env, st, a, &sa);
-+	bpf_eval_expr(env, st, b, &sb);
-+	scalar_add_scaled(&bounds, &sa, &sb, -1);
-+	scalar_bounds_sync(&bounds);
-+	scalar_set_const(&zero, 0);
-+	scalars_refine_cond_op(&bounds, &zero, op, false);
-+	if (!scalar_intersect(&bounds, &bounds, 64)) {
-+		st->equations.infeasible = true;
-+		return;
-+	}
-+	d = bpf_new_sym(env, &st->equations, &bounds);
-+	if (env->no_mem || d == VAR_NONE)
-+		return;
-+	if (!bpf_add_sym_equation(env, &st->equations, (struct bpf_sym_equation){
-+			{ -1, a->coef, -b->coef }, { d, a->var, b->var }, idx, a->off - b->off }))
-+		return;
-+	propagate_bounds(env, st, false);
- }
- 
- /* "@x != @low" holds. If @low is (u32)@x, then @x is above U32_MAX. */
-@@ -1008,9 +1059,8 @@ void bpf_equations_jump(struct bpf_verifier_env *env, struct bpf_verifier_state
- 	refine_from_reg(env, st, insn->dst_reg);
- 	if (src_is_reg)
- 		refine_from_reg(env, st, insn->src_reg);
--	if (!st->equations.xreg_equation_cnt)
--		return;
--	propagate_bounds(env, st, false);
-+	if (st->equations.xreg_equation_cnt)
-+		propagate_bounds(env, st, false);
- 	if (!src_is_reg || BPF_OP(insn->code) == BPF_JSET || !compares_numbers(st, insn) ||
- 	    !bpf_xreg_expr(env, st, bpf_reg_to_xreg(st, insn->dst_reg), &a, &is_ptr) ||
- 	    !bpf_xreg_expr(env, st, bpf_reg_to_xreg(st, insn->src_reg), &b, &is_ptr))
-@@ -1030,7 +1080,16 @@ void bpf_equations_jump(struct bpf_verifier_env *env, struct bpf_verifier_state
- 		op = bpf_signed_opcode(op);
- 		jmp32 = false;
- 	}
--	refine_diff(env, st, &a, &b, op, jmp32);
-+	/*
-+	 * "a - b op 0" is exact in 64 bits: a 64-bit jump, or the difference does not wrap (above),
-+	 * or an equality of two numbers that fit in 32 bits
-+	 */
-+	if (!refine_diff(env, st, &a, &b, op, jmp32) && op != BPF_JNE &&
-+	    (BPF_CLASS(insn->code) == BPF_JMP || !jmp32 ||
-+	     scalars_fit_in_bits(scalar_of(dst), scalar_of(src), 32)) &&
-+	    jump_operand_sym(env, st, bpf_reg_to_xreg(st, insn->dst_reg), &a, is_ptr) &&
-+	    jump_operand_sym(env, st, bpf_reg_to_xreg(st, insn->src_reg), &b, is_ptr))
-+		add_diff(env, st, idx, &a, &b, op);
- 	if (op == BPF_JNE && !jmp32) {
- 		refine_carry(env, st, a, b, src);
- 		refine_carry(env, st, b, a, dst);
++INDEX_TEST(compare_then_bound_32, 8, 7,
++	"w6 = w6;"
++	"call %[bpf_ktime_get_ns];"
++	"w7 = w0;"
++	"if w7 >= w6 goto 9f;"
++	"if w6 > 8 goto 9f;")
++
++INDEX_TEST(compare_then_bound_signed, 8, 7,
++	"r6 s>>= 1;"
++	"call %[bpf_ktime_get_ns];"
++	"r7 = r0; r7 s>>= 1;"
++	"if r7 s>= r6 goto 9f;"
++	"if r6 s> 8 goto 9f;"
++	"if r7 s< 0 goto 9f;")
++
++/* r7 == r6 and r6 <= 7, so r7 <= 7 */
++INDEX_TEST(equal_then_bound, 8, 7,
++	"call %[bpf_ktime_get_ns];"
++	"r7 = r0;"
++	"if r7 != r6 goto 9f;"
++	"if r6 > 7 goto 9f;")
++
++/* The jump compares the low 32 bits only. The high bits of r7 are not known. */
++ONE_TEST(compare_low_half_then_bound_bad,
++	 __failure __msg("math between fp pointer"), 8,
++	"call %[bpf_ktime_get_ns];"
++	"r7 = r0;"
++	"if w7 >= w6 goto 9f;"
++	"if r6 > 8 goto 9f;")
++
+ char _license[] SEC("license") = "GPL";
 -- 
 2.53.0
 
