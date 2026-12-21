@@ -1,80 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864536;
-	b=X3X+3orDGOnx/3OLqihJbWbr7w9iB+06r2fdsmFbzuZrN+TEaSqUgLRG1/RyZK2CX/+4
-	 FFj+bMVUul6eDx7E6/+qlI7jp7NTO9Rd59kX31sumTgKtR3eK7GvW8kjxN8fRA5NKfgJK
-	 9y/ylQ2GlRXL9hzsSIeN/jP9s1inBqT79otHqAhfOBC10uG86e86ZH8TguTJXJyvkyJrY
-	 zLsynQ4Ca3l1SJQqEuS0G4jjlM/OQryuIpCdB9xTjf59vWDluc9BcRw9QjgluzHgnyEss
-	 7KiscFojWvanlRbEaQRNb/K/OfzJWIT0VZIdXoh3uHnN7w8+xqM/G3ntS0isb0RyAaw==
+	t=1797864817;
+	b=YHtqRt21sSIMFMh8bKzYGWlJOy4HVa2MDfz25uAwM7fiRA+ncRKrn8FhKcfC87NV4zua
+	 sIvlhJ2GyuejO3a1ijsUV68N9jf4j7CdDnzGWoxHRkFAe7B/EaKuh+2r3QLFiD0LRt0Db
+	 LNE3dspxzJzg/3C35nsB1cKprBahBq+afwQ1O2sBZ2TD3uoVgC5zOZmmzFQKqxv5FdD7V
+	 gTX14FTQYWUzKtu9qSM4yVOm6DSM8xj7ChxLJXqzQ4ezNQCDYYkrmmHHyY4HVrnbpysuw
+	 svaIUqvwv7oi0AKorNI/fIFm7HqWBzWAI+UG8MAETxpN8DVQTr4XANEOkvEN8Rz90Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864536;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MamC4NG0SSyMvVZlY8lWtnR+/XDXAsnH5PakCtW0Dkc=;
-	b=xiyuz4eSAuBS4WTKEAUKwJIJHYWjMefqg4SAokTtbCLXXitemljyDtVKWygBRLHnVPJr
-	 mXkIkC6C/bocIxmTANtLMEwcG20890DdwYA4L5kylxSICKKqg9oVEItewJZr2iP4A5CHE
-	 otT70Af1jcxJ9XQIWbTG9c/zl1eIuxDR/d6H/k96sLzwQyPWASSaarD59DR2VWmZto/C7
-	 njBgQjA8ko1feOzy+M10Dk8wuQ9bQ7rc0aJrPFk6r56ag/LIKFIT7hJs7L0aOkpaYi3OE
-	 3f5cf7+/rY6Zi/+z/SdiD2I6z01KdqTvKgXJwhDdZcSIMj5aS2xHz7h6IzWPP7IFeXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864817;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FyQsDT7rVZny/ijkYMP74JDBoXz/maWLy+gyVl6m8aU=;
+	b=SsBDHGEEq2cpI7joxWStAcuvUm4pgDlpuGZu6FwsRqzbDiCh73j+pFuJVAjxsl63STdO
+	 WpA0ukswhu80F+cE7tmOscJtYMuxp7PKfTQnZsTCbam4L8GjDram84KV5F5YKUKX6MD7s
+	 +be19QC+RFvo0fNHRSaYKI/1PfCjgSXJGcrDe4ypPPUxfJVW0/WB5HvFgY1WEUo9kBn7E
+	 YzutEaFRGlnRMLKZNZOjqDmzoNtUIC7zPhPXoN/B8PF4s3913/A1x3R58qdDbjHgbn/v4
+	 xss7E93UVAYHWz52blGFaInbXWvIfSDw2wSVJ+TCyDiVEZtA0jPovV6atD2edzFM1VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkNCPtAv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVUfNo9L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33ED9606A31A;
-	Mon, 21 Dec 2026 14:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5150F606A33E;
+	Mon, 21 Dec 2026 14:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkNCPtAv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59DD21F000DA;
-	Mon, 21 Dec 2026 14:48:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVUfNo9L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6408F1F00AE7;
+	Mon, 21 Dec 2026 14:53:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797864535;
-	bh=MamC4NG0SSyMvVZlY8lWtnR+/XDXAsnH5PakCtW0Dkc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HkNCPtAvP0TvfYn2++XFUiQmJXuEYaBtnxKzcJOArnfVuWWqdVpM4YkjwpJ+RaEpm
-	 Fr3XHnbjXSSC0ulyaKsDHG2bsEAkJ95pVvvFJtrho3fuO8Q187/OlkDwGAC9YAwDkJ
-	 nccY+qze5V7pg7+gWzXSIezkOfH5+/9omU0JROrlVI9UOOHxv+Vr6SOvnLLBJ8Q8rz
-	 Vb5POdzjA5Ifz4him121zAg+GvTXY4Flfc0Dq4EZ2SoY7Nt49pjYp49LN8EbapiZ4f
-	 AuoecrBjMPzpzj3ZzbkomUclh4lN+wYTpZkB78y+ViHVjFSUXVULbaCy9aznbgs5nN
-	 ksELE46Qgb/Xg==
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Jesper Dangaard Brouer <hawk@kernel.org>,
-	netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	tianyi.gao@linux.dev,
-	jhs@mojatatu.com,
-	jiri@resnulli.us,
-	willemb@google.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	bpf@vger.kernel.org,
-	kernel-team@cloudflare.com,
-	simon.schippers@tu-dortmund.de,
-	j.koeppeler@tu-berlin.de,
-	toshiaki.makita1@gmail.com,
-	mkroemeke@cloudflare.com,
-	matt@readmodwrite.com,
-	alex.austin@amd.com,
-	andy.moreton@amd.com,
-	linux-net-drivers@amd.com,
-	ecree.xilinx@gmail.com,
-	habetsm.xilinx@gmail.com,
-	ihuguet@redhat.com
-Subject: Re: [PATCH net-next v2 5/5] veth: enable dev_watchdog and recover stalled peer NAPI
-Date: Mon, 21 Dec 2026 15:48:46 +0100
-Message-ID: <20261221144846.262427-1-hawk@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219182059.7eb7bc79@kernel.org>
-References: <20261219182059.7eb7bc79@kernel.org>
+	s=k20260515; t=1797864816;
+	bh=FyQsDT7rVZny/ijkYMP74JDBoXz/maWLy+gyVl6m8aU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=SVUfNo9Lmc1+8YUuQ9p5YYiKAYh+th2WZoLsvpK77GT/7YYAvAR4qmbImYXHtyikv
+	 vO6Z+8D13WmFU5VNWdYQnvhUEsTR/FvRtY2txE+7Z9IenY8+tvIain0mH8Ev+Gk825
+	 TwJQ4zCkx/VxMEmYfb0G23I1PkaJo944Q6aYrqtbXhzXMnHRZow7kYbH+x/9KdXspB
+	 wdczcKz4PZopeRsj5/IcC40m2eznytGqEviVtC3PX7rtx0RQUYs5yLd1jQmxNWrE6s
+	 DY4KjWlhqWCcXuFzA7j851wyqhmIDioJTnACGsa8sRLoh1k5kEX+IaWHmovtemUgKT
+	 dyaMAHMLvzlwA==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Tariq Toukan <tariqt@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>
+Cc: Alexei Starovoitov <ast@kernel.org>, Alice Mikityanska
+ <alice.kernel@fastmail.im>, bpf@vger.kernel.org, Cosmin Ratiu
+ <cratiu@nvidia.com>, Daniel Borkmann <daniel@iogearbox.net>, Dragos
+ Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>, Jesper
+ Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Leon Romanovsky <leon@kernel.org>,
+ linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>, Nimrod Oren
+ <noren@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Stanislav Fomichev
+ <sdf@fomichev.me>, Tariq Toukan <tariqt@nvidia.com>
+Subject: Re: [PATCH net] net/mlx5e: XSK, Set the pool RXQ info when the RQ
+ is activated
+In-Reply-To: <20261221100252.3190641-1-tariqt@nvidia.com>
+References: <20261221100252.3190641-1-tariqt@nvidia.com>
+Date: Mon, 21 Dec 2026 15:53:32 +0100
+Message-ID: <87o6aen0r7.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -84,54 +69,31 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 19 Dec 2026 18:20:59 -0800, Jakub Kicinski wrote:
-> On Fri, 18 Dec 2026 14:19:18 +0100 Jesper Dangaard Brouer wrote:
-> > +	xoff = READ_ONCE(txq->state) & QUEUE_STATE_ANY_XOFF;
+Tariq Toukan <tariqt@nvidia.com> writes:
+
+> The XSK RQ points the buffers of its pool to its xdp_rxq_info when it
+> is created. On a channels switch, the new channels are created while
+> the old ones still run, so the pool is pointed to the new RQ while the
+> old RQ still receives on it. If the switch then fails, the new
+> channels are closed and freed, and the old RQ goes on receiving into
+> buffers whose rxq points to freed memory.
 >
-> netif_xmit_stopped() ?
-> You can toss the READ_ONCE in the helper if that's why
-> you open code
-
-This series assumed that the veth BQL series would be applied first. I
-tested it on top of BQL v10. With BQL, two bits can stop the queue:
-DRV_XOFF when the ring is full, and STACK_XOFF from BQL. The xoff value
-tells them apart.
-
-netif_xmit_stopped() would not help here. dev_watchdog() only times out
-a queue that netif_xmit_stopped() reports as stopped, so it would always
-return true. That is why I open code it. READ_ONCE is not the reason.
-
-Without BQL, xoff is always DRV_XOFF, so I will drop it in v3. I will
-add it back when BQL is applied, where STACK_XOFF can happen.
-
-> > +			if (!(napi_state & NAPIF_STATE_SCHED))
-> > +				veth_napi_schedule(rq);
+> Point the pool to the RQ when the RQ is activated instead. A new RQ is
+> activated only after the old one stopped receiving, and is never
+> activated if the switch fails.
 >
-> Why are you checking _SCHED? You want to avoid MISSED?
-> Timer fired things must already be bad, I don't think MISSED matters
+> Found by an AI-assisted code review (Claude) of commit ff1ee9cc8993
+> ("net/mlx5e: Fix XSK pool corruption when switching channels").
+>
+> The use-after-free was reproduced on ConnectX-7 by making a channels
+> switch fail in a test build, with an AF_XDP socket receiving traffic,
+> and this patch was verified to fix it.
+>
+> Fixes: 39d6443c8daf ("mlx5, xsk: Migrate to new MEM_TYPE_XSK_BUFF_POOL")
+> Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+> Reviewed-by: Nimrod Oren <noren@nvidia.com>
 
-Agreed, the check is not needed anymore. I added it after a local
-Sashiko review of an earlier version. Since v2 the handler uses
-veth_napi_schedule() from commit d8dc2869c0cb ("veth: order
-rx_notify_masked store in the veth_poll() re-arm path"), and the check
-no longer protects anything. In v3 I will drop it and always call
-veth_napi_schedule(). If NAPI is already scheduled, that only sets
-MISSED, which costs one extra poll.
-
-> I'll apply other patches.
-
-Thanks for applying patches 1-4. I will send v3 of this patch when
-net-next opens again. I will also go through the Sashiko review of
-this patch for v3.
-
-This watchdog has run in our production kernel since October 2025. It
-found two of the lost wakeups listed in the commit message: the race
-fixed by commit 5442a9da6978 ("veth: more robust handing of race to
-avoid txq getting stuck"), and the ARM64 barrier bug fixed by commit
-3eebbf8fa996 ("veth: order rx_notify_masked store before
-__napi_schedule()"). I would like other veth users to have the same
-safety net.
-
---Jesper
+Reviewed-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
