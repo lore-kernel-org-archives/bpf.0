@@ -1,60 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874787;
-	b=HNpbZR1lDHALrqqhx0mEM+VisUEYvFlbzsC2c2vJM06JuNb3+fjXg9n7iJMLC0mxcZoz
-	 sNgHZUMvmopeFv8MUQPJ+5UQBgaNLO+DX2erfgykor86hqxBDvOqFooBfxD/QnI6zxsbY
-	 EpDsoNoXB7waemgubvuPJXJG1y7MNpvsLGAkzpYTMN9KEvxdSs+ifFrmpwhSNBjZzl0vY
-	 boLjnWdR3sesw7e/TNnWsUPgmH93rUlIQYVjtXFVNknQ+E3Nh0FeI+jBu6wFEH1RxX5hI
-	 DL4A+cTvbBW8jf0WtyEdVIgwf+WcbjHgTNTvwcwn1yHgyYRxvUylAXX38w/Ig9qMrKA==
+	t=1797874795;
+	b=wYx+uvGyu9lq3VzSAcD+TLVRG7NdltfRKPP65T46kHLuHMvFj4dZwcLKUqQC3ilm8VBK
+	 iAS4AFxypyWoAxEtk6zGNZ0nHXThkreSNIQioUvUn8NS5H3e9p5EuhZAoIdZt6N3J9VOm
+	 EgHz7lrMnVEi8aumqITKeUqrdUcAiRnh8y1soj9XoZqxgbuuD742+kXwoXqUMYg/Xof5D
+	 0LIA1TmMJjki+do/y8EV5QZtDPsTuFwaCM7sA3IxJ1TwqyPmOmctiys2mkMemRWgyro5C
+	 a+Q9DMKDUjhrTW3kBR3LfuS8EUYUilBFkGt/H2+/jMuZmHg1ljxeoOE/NVELsW+KSmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874795;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UyC3Bnb3b/9E/wonSWtaevdfhOklkS/7XgaP5pt4ZFE=;
-	b=LdXqGymfu9CxvwDYwHvBmHNQS7o74RPyAFmVBnvG7141SztL9XlL7++utLWjOicw3Jnw
-	 GnVFyaSF5Ka2/lqM6d/dsnqweYULtp6MIW9IBGs8ohB58VT3C61YZ3HPqBigPLzWw4AMJ
-	 8jSUBQoAUmsp2zZxvzyAXoqjzdAZkVdsXeFctMan1C+G2XvM8Gq94DYE42+WR6rO/Y19P
-	 2AdUXnP0Zv35H+f/R1XfX5bJwNxyYmDSSBYarza66aK4kP0e42QmOY+3ivZGITKhvPpd1
-	 KP8yPkLHQZq4qTHFg7AYEIzGskHwec0QztxcqNjHvd4gHUjNy3VzPIq2k7QKrfmcvHg==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=eOSBdG4QAVq1WKOjnYCKLiCBm/lHNA0ltTUs1rUaGBk=;
+	b=T+ThqaSPO7xSR6yR5gThiyFe/OJkSVtWGnwXWE5j0VFzHL4R1UTIfoR47TQ1Q8NCOoHO
+	 +uO8GDZcA2nfaiVK2JcXxTQjTbkBzcxpkKKnfYERHRFBu4hHPFKWYFRhbOQ9gw1RhJ81N
+	 L2O990lvyaCVa/Jb/ZxTyxzVDNMcdyj7vBOBTFBVPibmLUU4P3YCzK8Fd2KNxajF0gRxL
+	 +B8dKuYV4YDG1R5TDhCzOPfjDG2HfoVwTSZM7JsQp5z978gIuwR21JuDxecPGNlMHn25R
+	 bfYZtO4Tu2wxf06W0X5Cu8vwq08I+E4Fks9mPVs+3YZl1LEBJ8uxVRaYTxgVWv7JZ4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXdDp3X9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nijuePMQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD2E6149E0D;
-	Mon, 21 Dec 2026 17:39:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC14760BAC38;
+	Mon, 21 Dec 2026 17:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXdDp3X9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BF0E1F000DA;
-	Mon, 21 Dec 2026 17:39:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nijuePMQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2610B1F000D9;
+	Mon, 21 Dec 2026 17:39:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874787;
-	bh=UyC3Bnb3b/9E/wonSWtaevdfhOklkS/7XgaP5pt4ZFE=;
+	s=k20260515; t=1797874794;
+	bh=eOSBdG4QAVq1WKOjnYCKLiCBm/lHNA0ltTUs1rUaGBk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EXdDp3X9iEvAwU1lFCe53/oda2KNaAhoKTRFO/qsNJi9LlAKIk8pPLavZf0keakWD
-	 Fno8ir/dYuXyGjaDGXn/iXZdFOjnfm3Xs4lQwkNed5bBvZt+BBgVEPCLVaU2kbActp
-	 EJgImoSpt365LquhmbixtR181burKpM/3sUL6dw+Sa8L4TxMxiXUVhUMPmVne0zXPk
-	 2B/83RYhapjXywppHec/UNXiwmdv/9TbqGC3l44L0ShXZbt8TJa0HhiXCJMPvrEB5l
-	 ch7oGVRZo4yWWDV29X4Bnczan4vm7lQAFEZwJpOhh+g1V8VvkAq5Wb9CJVsQcAdfn0
-	 BsYJAX9R9NukQ==
+	b=nijuePMQ5zbtpOyrK2n6u/M8bIZfO3m9O1dPhAoqUKpcDB6KSrKv+lO9B1PSIkHtv
+	 ZRxx+mXxbegGadoXjCm2vEbjgMKSphMmQsTLoA5Fedt3HuXhMBPO4fP0TFg5SGm34a
+	 vvrqQolFiIARO2ooO00V1rietTa5KP7WLZE9Y9teyLSLme+vrSVokg6+c7dkFy11V0
+	 UgEbMAsd3w7XY3MFU2Z+ZqwLFAxwtRneAfWTsdu465GkHHkI2vv4aH0+TfLHhFOXEo
+	 dIAAbg/bJ20MRiYwfs2b2WC3JLTH49BQBR/hcs333VTbQjYIMmRkJM2qaUpJVBY49V
+	 RvGYYIDFTdlmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yonghong Song <yonghong.song@linux.dev>,
+Cc: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>,
 	Alexei Starovoitov <ast@kernel.org>,
+	Amery Hung <ameryhung@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
 	andrii@kernel.org,
 	daniel@iogearbox.net,
 	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
 	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test trampoline stack args in a program that can tail call
-Date: Mon, 21 Dec 2026 12:02:56 -0500
-Message-ID: <20261221171316.1184659-861-sashal@kernel.org>
+	linux-kselftest@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test borrowed iterator result lifetimes
+Date: Mon, 21 Dec 2026 12:02:59 -0500
+Message-ID: <20261221171316.1184659-864-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,403 +75,737 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yonghong Song <yonghong.song@linux.dev>
+From: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
 
-[ Upstream commit 6b26307ce697732224a5bfb26d77e25734b9d5d3 ]
+[ Upstream commit 2d7eaeb05ae265bd64270376e6a2c0d80244771f ]
 
-Test the previous patch with a target program made of two call chains:
+Exercise borrowed VMA results before and after iterator advancement
+and destruction, including NULL next, trusted fields, and a FILE
+dynptr that must be discarded before advancing. Keep positive controls
+for using the current element and discarding the dynptr first.
 
-	run() -> call_stack() -> callee_stack(a, b, c, d, e, f, g, h)
-	run() -> subprog_tail() -> bpf_tail_call()
+Use a test-module iterator returning current to verify the explicit
+independent-lifetime exception. Retain controls for RCU-protected
+results. Also check the generic trusted-field rule outside iterators:
+reading file->f_inode while holding an acquired file reference succeeds,
+but using the saved inode pointer after bpf_put_file() is rejected.
 
-callee_stack() takes eight u64 arguments, so g and h are passed on the
-stack. Because run() can reach a tail call, a trampoline on any function
-of the program keeps the tail call counter pointer. callee_stack()
-itself does not lead to the tail call, which is why the verifier still
-lets it take stack arguments.
+The annotated programs check verifier loading and diagnostics; they do
+not request runtime execution of the added programs.
 
-Attach fentry and fexit programs to callee_stack(). The fentry program
-checks that it sees g and h, and the test checks the value that
-callee_stack() returns when the fexit trampoline calls it.
-
-Without the previous patch, the function takes the counter pointer for
-its first stack argument:
-
-  test_stack_arg_tailcall:FAIL:stack ret unexpected stack ret: actual -359789677662885869 != expected 204
-  test_stack_arg_tailcall:FAIL:stack fexit ret unexpected stack fexit ret: actual -359789677662885869 != expected 204
-
-Signed-off-by: Yonghong Song <yonghong.song@linux.dev>
+Signed-off-by: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261016183049.1133231-1-yonghong.song@linux.dev
+Reviewed-by: Amery Hung <ameryhung@gmail.com>
+Link: https://patch.msgid.link/20261024100647.2579244-3-xyx2021@mail.ustc.edu.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: selftests/bpf: Test trampoline stack args in a program that
-can tail call (upstream 6b26307ce6977)
+I'm recommending YES. This is a selftest-only commit, but the kernel fix
+it tests is already in this 7.3.6 tree and its diff is identical to
+upstream. The test applies cleanly and only touches test code.
 
-**Recommendation: YES for v7.3.6.** This is a test-only commit. It is
-the companion regression test for the x86 fix that 7.3.6 already
-carries, and it applies cleanly.
+## Phase 1: Commit message
 
-### Phase 1: Commit message
-- **1.1 Subject.** Record: `selftests/bpf`, verb "Test", adds a
-  regression test for the previous patch in its series.
-- **1.2 Tags.** Record: Signed-off-by Yonghong Song (author) and Alexei
-  Starovoitov (BPF maintainer), plus a Link: to patch.msgid. There is no
-  Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body.** Record: the test builds a program where `run()` reaches
-  a tail call through `subprog_tail()`, and also calls `callee_stack()`
-  with 8 u64 args, so g and h go on the stack. fentry and fexit are
-  attached to `callee_stack()`. Without the fix, the fexit trampoline
-  places the tail-call-counter pointer where g belongs. The result is a
-  corrupted return value (`actual -359789677662885869 != expected 204`).
-- **1.4 Hidden fix?** Record: no. It is purely a test, and the bug fix
-  itself is patch 1/9.
+- **1.1 Subject.** Subsystem is `selftests/bpf:`, verb is "Test". It
+  adds verifier tests for how long a pointer returned by an open-coded
+  iterator stays valid.
+- **1.2 Tags.** SoB Xu Yunxiang (author) and Alexei Starovoitov (BPF
+  maintainer, applied it). Reviewed-by Amery Hung, who also suggested
+  the companion fix. Link to patch 2/2 of v8. There is no Fixes:,
+  Reported-by: or Cc: stable tag.
+- **1.3 Body.** The tests cover saved VMA iterator results, their
+  trusted fields (`vm_file`, `f_mode`) and FILE dynptrs used after
+  `next()` or `destroy()`. The verifier must reject these. The commit
+  also adds positive controls, a test-module iterator flagged
+  `KF_ITER_RET_INDEPENDENT`, and the non-iterator `file->f_inode` after
+  `bpf_put_file()` case. The tests only check that programs load or are
+  rejected; they don't run anything.
+- **1.4 Hidden fix?** No. This is test coverage for the fix in patch
+  1/2, upstream d09c2aa3109f5 ("bpf: Track borrowed iterator results by
+  default").
 
-### Phase 2: Diff
-- **2.1 Inventory.** Record: `prog_tests/tracing_struct.c` gains 59
-  lines (two includes, `test_stack_arg_tailcall()` and a subtest hook).
-  Two new BPF programs are added: `tracing_stack_arg_tailcall_tgt.c`
-  (+59) and `tracing_stack_arg_tailcall_tracer.c` (+23). Nothing outside
-  `tools/testing/selftests/bpf` changes.
-- **2.2 Flow.** Record: there is a new `stack_arg_tailcall` subtest. It
-  skips on architectures other than x86_64 and aarch64, and when clang
-  lacks `__BPF_FEATURE_STACK_ARGUMENT`. It checks that fentry sees g=7
-  and h=8, and that `callee_stack` returns 204 both directly and via
-  fexit.
-- **2.3 Bug category.** Record: not applicable. The test covers a
-  trampoline/calling-convention bug: x86 `push rax` placed between the
-  stack args and the return address.
-- **2.4 Quality.** Record: self-contained, with skip paths for
-  unsupported toolchains and architectures. It adds no kernel runtime
-  code, so it has no runtime regression risk.
+Record: test-only commit, paired with a verifier lifetime fix that
+carries `Fixes: 4ac454682158`.
 
-### Phase 3: Git history
-- **3.1 Blame / introduction.** Record: the bug comes from 324c3ca6eed6
-  ("bpf,x86: Implement JIT support for stack arguments"), which first
-  appeared around next-20260519 and is an ancestor of HEAD. This tree
-  has the buggy feature.
-- **3.2 Fixes target.** Record: the fix 9f9c30435ca92 is in 7.3.6 as
-  189c4356a409d. Its +/- lines are identical to upstream.
-- **3.3 File history.** Record: `tracing_struct.c` in this tree already
-  has 13cc6b788b1a3 (`test_int128_args`, `tracing_struct_int128`
-  skeleton), which is the context this patch's hunks need. Later
-  upstream tests in the same file (b68782116bfdc, 9c6fc12a8e4e2,
-  8395b40318816) are separate patches.
-- **3.4 Author.** Record: Yonghong Song is a long-time BPF core
-  contributor and wrote both the fix and the test.
-- **3.5 Dependencies.** Record: `bpf_tail_call_static` and `barrier_var`
-  are present in `tools/lib/bpf/bpf_helpers.h`.
-  `__BPF_FEATURE_STACK_ARGUMENT` is already used by several 7.3
-  selftests (`stack_arg.c` and others). The only kernel prerequisite is
-  the fix, which is already present.
+## Phase 2: Diff
 
-### Phase 4: Mailing list
-- **4.1 Thread.** Record: `b4 dig` matched [PATCH bpf-next v4 2/9]. The
-  thread has 12 messages, and the only replies are the patchwork-bot
-  "applied" notice on 0/9 and one reply on 8/9. There were no review
-  objections on 2/9.
-- **4.2 Reviewers.** Record: bpf@vger, ast, andrii, daniel and eddyz87
-  were on the To/Cc list. Alexei applied the series.
-- **4.3 Bug report.** Record: none. The failure output in the commit
-  message comes from the author's own run.
-- **4.4 Series.** Record: 9 patches. Only 1/9 (the fix) is in 7.3.6.
-  Patches 3–9 deal with __int128 and by-value struct placement and are
-  independent of this test. Patch 8/9 (refuse trampolines on unreliable
-  static functions) is absent here; that only means 7.3 attaches the
-  trampoline unconditionally, which this test needs anyway.
-- **4.5 Stable discussion.** Record: none found in the thread.
+- **2.1 Inventory.** About 420 lines added and nothing removed, across
+  six files:
+  - `progs/iters_testmod.c`: 15 new BPF programs.
+  - `verifier_vfs_accept.c` and `verifier_vfs_reject.c`: one program
+    each.
+  - `bpf_testmod.c/.h` and `bpf_testmod_kfunc.h`: a 3-kfunc test
+    iterator `bpf_iter_testmod_current_*`.
+- **2.2 Flow.** Only test programs and the test kernel module change. No
+  production kernel code is touched.
+- **2.3 Category.** Regression tests for a fix to a BPF verifier memory-
+  safety bug: a pointer borrowed from an iterator could be used after
+  `next()` or `destroy()` released the VMA.
+- **2.4 Quality and risk.** There is no runtime risk to the kernel. The
+  only risk is a test failing, and that would happen only if the
+  verifier fix were missing or behaved differently.
 
-### Phase 5: Code semantics
-- **5.1–5.4 Functions and reach.** Record: this is test code only. The
-  kernel path it exercises is the x86 `arch_prepare_bpf_trampoline`
-  fexit path, for a target in a tail-call-reachable program whose callee
-  takes stack args. That path is reachable by a privileged BPF user.
-- **5.5 Similar patterns.** Record: none in 7.3. No existing 7.3
-  selftest covers fentry/fexit on a BPF function with stack args; grep
-  of `progs/*stack_arg*` for fentry/fexit found nothing. This test fills
-  that gap.
+## Phase 3: Git history
 
-### Phase 6: This tree
-- **6.1 Buggy code and fix present?** Record: the tree is v7.3.6. Stack-
-  arg JIT support exists for x86 and arm64 (`bpf_out_stack_arg_cnt`,
-  `bpf_jit_supports_stack_args`), and the fix is present.
-- **6.2 Backport difficulty.** Record: `git apply --check` succeeds on
-  all three files, so it is a clean apply.
-- **6.3 Related fixes.** Record: 189c4356a409d is present. There are no
-  later upstream changes to the two new progs files.
+- **3.1 Blame.** Not relevant for an additive test. The bug being tested
+  comes from 4ac454682158 (the task_vma iterator).
+- **3.2 Fixes: target.** The companion fix is the relevant commit. It is
+  in this tree as 7162658a12e0c (`[ Upstream commit d09c2aa3109f5 ]`),
+  confirmed with `git merge-base --is-ancestor`. Its +/- lines are
+  identical to upstream d09c2aa3109f5.
+- **3.3 Series.** The upstream series is d09c2aa3109f5 (1/2), then
+  2d7eaeb05ae26 (this commit, 2/2), then merge 00d2cdf1637e3 ("Merge
+  branch 'bpf-track-borrowed-iterator-result-lifetimes'").
+- **3.4 Author.** Author of the companion fix; the series was applied by
+  Alexei.
+- **3.5 Dependencies.** All present here:
+  - `KF_ITER_RET_INDEPENDENT` (include/linux/btf.h:84) and its
+    validation in btf.c.
+  - `bpf_dynptr_from_file` and `bpf_dynptr_file_discard`
+    (helpers.c:4737/4747).
+  - `bpf_kfunc_trusted_task_test` and `bpf_kfunc_trusted_vma_test` in
+    the test module.
+  - The expected verifier messages: "invalid mem access '%s'", "Leaking
+    reference id=", "Possibly NULL pointer passed to trusted".
 
-### Phase 7: Subsystem
-- **7.1 Subsystem.** Record: BPF selftests, testing the x86 BPF JIT
-  (IMPORTANT tier).
-- **7.2 Activity.** Record: the BPF stack-argument support is new and
-  still changing quickly, so regression coverage in stable is useful.
+## Phase 4: Mailing list
 
-### Phase 8: Impact and risk
-- **8.1 Who is affected.** Record: only people who run BPF selftests.
-- **8.2 Trigger.** Record: not applicable (test only).
-- **8.3 Severity of the bug being guarded.** Record: silent argument
-  corruption in BPF programs traced with fexit (HIGH correctness
-  impact). The fix for it is already in 7.3.6.
-- **8.4 Benefit vs risk.** Record: benefit is regression coverage for a
-  fix backported to this exact tree. Risk is zero for kernel runtime,
-  and the test skips itself where the toolchain lacks support.
+- `b4 dig -a` shows v6 (2026-09-27), then v7 (2026-10-22), then v8 0/2
+  (2026-10-24). The committed version is v8, the latest.
+- I didn't read the full thread or search the stable list for this patch
+  (UNVERIFIED). The Reviewed-by and maintainer SoB are in the commit
+  itself.
 
-### Phase 9: Synthesis
+## Phase 5: Semantic analysis
+
+- New kfuncs `bpf_iter_testmod_current_{new,next,destroy}` exist only in
+  `bpf_testmod.ko`. They are registered in
+  `bpf_testmod_common_kfunc_ids`, so test-module users are the only
+  callers.
+- The test programs exercise `process_iter_next_call` and the release
+  and invalidation paths changed by the companion fix (verifier.c around
+  line 7837).
+- These tests do not reach any user-triggerable production path.
+
+## Phase 6: Local tree (v7.3.6)
+
+- **6.1** The fix under test is present (7162658a12e0c), so the tests
+  are meaningful here.
+- **6.2** `git apply --check` on the upstream patch succeeds with only
+  line offsets: -11 in iters_testmod.c, -48 and -175 in bpf_testmod.c,
+  -6 in bpf_testmod_kfunc.h.
+- **6.3** No later upstream follow-ups reference d09c2aa3109f or
+  2d7eaeb05ae2 under kernel/bpf or the bpf selftests.
+
+## Phase 7: Subsystem
+
+BPF selftests. The BPF verifier is security-critical and the selftests
+are actively developed.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** Only people running the BPF selftests (CI,
+  distributions, stable testers).
+- **8.2 Trigger.** None; this is test code.
+- **8.3 Benefit.** It gives regression coverage on this tree for a
+  verifier memory-safety fix that was just backported, and it checks
+  that the backport behaves like upstream.
+- **8.4 Risk/benefit.** Risk is close to zero (no production code).
+  Benefit is moderate: it validates a security-relevant backport. The
+  ratio favours backporting.
+
+## Phase 9: Synthesis
+
 **For:**
-- It is the dedicated companion test for a fix already in 7.3.6.
-- It applies cleanly, uses only helpers this tree has, and adds no
-  kernel code.
+- It is the paired test for a fix already in this tree.
+- It applies cleanly.
+- It touches no production code.
+- Every dependency is present.
 
 **Against:**
-- It fixes no bug by itself.
+- It is a selftest, not a fix on its own. Stable routinely takes
+  selftests that come with backported fixes, though.
 
-**Unresolved:**
-- I did not build or run the test.
-- I did not confirm it passes on arm64 7.3 at runtime. arm64 passes args
-  6–8 in x5–x7, so I expect it to pass.
+**Stable rules check:**
+1. Correct and tested: PASS (v8, reviewed, upstream).
+2. Real bug: PASS indirectly. It covers the verifier UAF-class bug fixed
+   in 7162658a12e0c.
+3. Important issue: PASS indirectly (verifier memory safety).
+4. Small and contained: PASS (test-only).
+5. No new user-facing features: PASS (the new kfuncs exist only in the
+   test module).
+6. Applies to this tree: PASS (`apply --check` clean).
 
-**Stable rules checklist:**
+No exception category applies directly; this is a companion test for an
+applied fix.
 
-| Rule | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS (unchanged upstream since
-merge) |
-| 2. Fixes a real bug | FAIL alone; covers one that is fixed in this
-tree |
-| 3. Important issue | Not applicable; the covered bug is argument
-corruption |
-| 4. Small and contained | PASS (~140 lines, selftests only) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS (clean apply) |
+## Verification
 
-**9.3 Exception category:** none formally. It is a selftest paired with
-a backported fix, which stable routinely accepts.
-
-### Verification
-- [Phase 1] Read the commit message and tags from `git show
-  6b26307ce6977` on origin/master (v7.4-rc5).
-- [Phase 2] Read the diff: three files under
-  `tools/testing/selftests/bpf`, no kernel changes.
+- [Phase 1] Parsed tags: SoB from author and Alexei Starovoitov,
+  Reviewed-by Amery Hung, Link to v8 patch 2/2.
 - [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor 324c3ca6eed6 HEAD` succeeded,
-  so the buggy commit is in the tree.
-- [Phase 3] Found the fix backport 189c4356a409d ("[ Upstream commit
-  9f9c30435ca9… ]"); its +/- lines diff identical to upstream.
-- [Phase 3] grep confirmed `bpf_tail_call_static`, `barrier_var`,
-  `__BPF_FEATURE_STACK_ARGUMENT` users and `tracing_struct_int128` exist
-  in the tree.
-- [Phase 4] `b4 dig -c 6b26307ce6977` found v4 2/9 at
-  patch.msgid.link/20261016183049.1133231-1-yonghong.song@linux.dev.
-- [Phase 4] Read the thread mbox: only the patchwork-bot "applied" reply
-  (on 0/9) and one reply on 8/9; no stable discussion.
-- [Phase 4] Listed the series commits upstream; only patch 1/9 is in
-  7.3.6.
-- [Phase 5] `git grep` found no existing fentry/fexit test on BPF
-  functions with stack args in 7.3.
-- [Phase 6] `git format-patch 6b26307ce6977` then `git apply --check`
-  gave a clean apply.
-- [Phase 6] `git log 6b26307ce6977..origin/master` on the new progs
-  files showed no follow-up changes.
-- [Phase 6] Checked afdbb4cdd3d27 (arm64 placement, not in 7.3): it
-  covers 16-byte aligned args only and does not affect this u64 test.
-- UNVERIFIED: the test was not built or run on x86_64 or arm64 v7.3.6.
+- [Phase 3] Companion fix found as 7162658a12e0c `[ Upstream commit
+  d09c2aa3109f5 ]` with `Fixes: 4ac454682158`. `git merge-base --is-
+  ancestor` confirms it is in HEAD, and its +/- lines are identical to
+  upstream.
+- [Phase 3] Upstream order is d09c2aa3109f5, then 2d7eaeb05ae26 (this
+  commit), then merge 00d2cdf1637e3.
+- [Phase 3] The prerequisite symbols listed under 3.5 exist in this
+  tree.
+- [Phase 4] `b4 dig -a` found v6, v7 and v8; v8 is the applied version.
+- [Phase 6] `git apply --check -v` on the upstream patch succeeds with
+  offsets only.
+- [Phase 6] The expected verifier messages exist in
+  kernel/bpf/verifier.c.
+- [Phase 6] No upstream follow-ups reference either commit under
+  kernel/bpf or the bpf selftests.
+- UNVERIFIED: I didn't build `bpf_testmod` or run `test_progs` against
+  this tree, and I didn't read the review thread or the stable list.
 
-The test is self-contained, applies cleanly, and covers a fix that 7.3.6
-already ships.
+This test-only companion to a BPF verifier fix already in v7.3.6 applies
+cleanly and gives regression coverage at essentially no risk.
 
 **YES**
 
- .../selftests/bpf/prog_tests/tracing_struct.c | 59 +++++++++++++++++++
- .../progs/tracing_stack_arg_tailcall_tgt.c    | 59 +++++++++++++++++++
- .../progs/tracing_stack_arg_tailcall_tracer.c | 23 ++++++++
- 3 files changed, 141 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tgt.c
- create mode 100644 tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tracer.c
+ .../selftests/bpf/progs/iters_testmod.c       | 370 ++++++++++++++++++
+ .../selftests/bpf/progs/verifier_vfs_accept.c |  17 +
+ .../selftests/bpf/progs/verifier_vfs_reject.c |  19 +
+ .../selftests/bpf/test_kmods/bpf_testmod.c    |  25 ++
+ .../selftests/bpf/test_kmods/bpf_testmod.h    |   4 +
+ .../bpf/test_kmods/bpf_testmod_kfunc.h        |   5 +
+ 6 files changed, 440 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/tracing_struct.c b/tools/testing/selftests/bpf/prog_tests/tracing_struct.c
-index 15b95d0235b52..8086586d3e196 100644
---- a/tools/testing/selftests/bpf/prog_tests/tracing_struct.c
-+++ b/tools/testing/selftests/bpf/prog_tests/tracing_struct.c
-@@ -5,6 +5,8 @@
- #include "tracing_struct.skel.h"
- #include "tracing_struct_many_args.skel.h"
- #include "tracing_struct_int128.skel.h"
-+#include "tracing_stack_arg_tailcall_tgt.skel.h"
-+#include "tracing_stack_arg_tailcall_tracer.skel.h"
+diff --git a/tools/testing/selftests/bpf/progs/iters_testmod.c b/tools/testing/selftests/bpf/progs/iters_testmod.c
+index 76012dbbdb413..0d2757132204f 100644
+--- a/tools/testing/selftests/bpf/progs/iters_testmod.c
++++ b/tools/testing/selftests/bpf/progs/iters_testmod.c
+@@ -8,6 +8,44 @@
  
- static void test_struct_args(void)
- {
-@@ -146,6 +148,61 @@ static void test_int128_args(void)
- #endif
- }
+ char _license[] SEC("license") = "GPL";
  
-+/*
-+ * A trampoline on a function of a tail_call_reachable program keeps the tail
-+ * call counter pointer on its stack, and has to hand the function its stack
-+ * arguments past it.
-+ */
-+static void test_stack_arg_tailcall(void)
++struct bpf_iter_testmod_current {
++	u64 __opaque;
++};
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_independent_lifetime_after_next(const void *ctx)
 +{
-+#if defined(__x86_64__) || defined(__aarch64__)
-+	struct tracing_stack_arg_tailcall_tracer *tracer = NULL;
-+	struct tracing_stack_arg_tailcall_tgt *tgt;
-+	LIBBPF_OPTS(bpf_test_run_opts, topts);
-+	int err, fd;
++	struct bpf_iter_testmod_current it;
++	struct task_struct *task;
 +
-+	tgt = tracing_stack_arg_tailcall_tgt__open_and_load();
-+	if (!ASSERT_OK_PTR(tgt, "tgt__open_and_load"))
-+		return;
-+	if (!tgt->rodata->has_stack_arg) {
-+		test__skip();
-+		goto out;
-+	}
-+	fd = bpf_program__fd(tgt->progs.run);
-+
-+	tracer = tracing_stack_arg_tailcall_tracer__open();
-+	if (!ASSERT_OK_PTR(tracer, "tracer__open"))
++	bpf_iter_testmod_current_new(&it);
++	task = bpf_iter_testmod_current_next(&it);
++	if (!task)
 +		goto out;
 +
-+	err = bpf_program__set_attach_target(tracer->progs.stack_entry, fd, "callee_stack");
-+	err = err ?: bpf_program__set_attach_target(tracer->progs.stack_exit, fd, "callee_stack");
-+	if (!ASSERT_OK(err, "set_attach_target"))
-+		goto out;
-+
-+	err = tracing_stack_arg_tailcall_tracer__load(tracer);
-+	if (!ASSERT_OK(err, "tracer__load"))
-+		goto out;
-+	err = tracing_stack_arg_tailcall_tracer__attach(tracer);
-+	if (!ASSERT_OK(err, "tracer__attach"))
-+		goto out;
-+
-+	err = bpf_prog_test_run_opts(fd, &topts);
-+	if (!ASSERT_OK(err, "test_run") || !ASSERT_EQ(topts.retval, 0, "retval"))
-+		goto out;
-+
-+	ASSERT_EQ(tracer->bss->stack_g, 7, "stack:g");
-+	ASSERT_EQ(tracer->bss->stack_h, 8, "stack:h");
-+	ASSERT_EQ(tgt->bss->ret_stack, 204, "stack ret");
-+	ASSERT_EQ(tracer->bss->stack_ret, 204, "stack fexit ret");
-+
++	bpf_iter_testmod_current_next(&it);
++	bpf_kfunc_trusted_task_test(task);
 +out:
-+	tracing_stack_arg_tailcall_tracer__destroy(tracer);
-+	tracing_stack_arg_tailcall_tgt__destroy(tgt);
-+#else
-+	test__skip();
-+#endif
++	bpf_iter_testmod_current_destroy(&it);
++	return 0;
 +}
 +
- static void test_union_args(void)
- {
- 	struct tracing_struct *skel;
-@@ -181,6 +238,8 @@ void test_tracing_struct(void)
- 		test_struct_many_args();
- 	if (test__start_subtest("int128_args"))
- 		test_int128_args();
-+	if (test__start_subtest("stack_arg_tailcall"))
-+		test_stack_arg_tailcall();
- 	if (test__start_subtest("union_args"))
- 		test_union_args();
++SEC("raw_tp/sys_enter")
++__success
++int iter_independent_lifetime_after_destroy(const void *ctx)
++{
++	struct bpf_iter_testmod_current it;
++	struct task_struct *task;
++
++	bpf_iter_testmod_current_new(&it);
++	task = bpf_iter_testmod_current_next(&it);
++	bpf_iter_testmod_current_destroy(&it);
++	if (task)
++		bpf_kfunc_trusted_task_test(task);
++	return 0;
++}
++
+ SEC("raw_tp/sys_enter")
+ __success
+ int iter_next_trusted(const void *ctx)
+@@ -28,6 +66,298 @@ int iter_next_trusted(const void *ctx)
+ 	return 0;
  }
-diff --git a/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tgt.c b/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tgt.c
-new file mode 100644
-index 0000000000000..5fde710c4e370
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tgt.c
-@@ -0,0 +1,59 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_PROG_ARRAY);
-+	__uint(max_entries, 1);
-+	__uint(key_size, sizeof(__u32));
-+	__uint(value_size, sizeof(__u32));
-+} jmp_table SEC(".maps");
-+
-+__u64 base;
-+__u64 ret_stack;
-+
-+#if defined(__clang__) && defined(__BPF_FEATURE_STACK_ARGUMENT)
-+
-+const volatile bool has_stack_arg = true;
-+
-+/* g and h are on the stack, for the x86-64 kernel convention too. */
-+static __noinline __u64 callee_stack(__u64 a, __u64 b, __u64 c, __u64 d,
-+				     __u64 e, __u64 f, __u64 g, __u64 h)
+ 
++SEC("raw_tp/sys_enter")
++__failure __msg("invalid mem access 'scalar'")
++int iter_next_trusted_after_destroy(const void *ctx)
 +{
-+	return a + b * 2 + c * 3 + d * 4 + e * 5 + f * 6 + g * 7 + h * 8;
-+}
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
 +
-+/* No stack args of its own, so it can share a program with a tail call. */
-+static __noinline __u64 call_stack(__u64 x)
-+{
-+	return callee_stack(x + 1, x + 2, x + 3, x + 4, x + 5, x + 6, x + 7,
-+			    x + 8);
-+}
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
 +
-+#else
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
 +
-+const volatile bool has_stack_arg = false;
-+
-+#endif
-+
-+/* Makes the program tail_call_reachable, though callee_stack() is not. */
-+static __noinline int subprog_tail(void *ctx)
-+{
-+	int ret = 0;
-+
-+	bpf_tail_call_static(ctx, &jmp_table, 0);
-+	barrier_var(ret);
-+	return ret;
-+}
-+
-+SEC("syscall")
-+int run(void *ctx)
-+{
-+#if defined(__clang__) && defined(__BPF_FEATURE_STACK_ARGUMENT)
-+	ret_stack = call_stack(base);
-+#endif
-+	return subprog_tail(ctx);
-+}
-+
-+char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tracer.c b/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tracer.c
-new file mode 100644
-index 0000000000000..1800e7b7afe2d
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/tracing_stack_arg_tailcall_tracer.c
-@@ -0,0 +1,23 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Meta Platforms, Inc. and affiliates. */
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+
-+long stack_g, stack_h, stack_ret;
-+
-+SEC("fentry/callee_stack")
-+int stack_entry(unsigned long long *ctx)
-+{
-+	stack_g = ctx[6];
-+	stack_h = ctx[7];
++	bpf_iter_task_vma_destroy(&vma_it);
++	return vma_ptr->vm_start;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
 +	return 0;
 +}
 +
-+SEC("fexit/callee_stack")
-+int stack_exit(unsigned long long *ctx)
++SEC("raw_tp/sys_enter")
++__failure __msg("invalid mem access 'scalar'")
++int iter_next_trusted_after_next(const void *ctx)
 +{
-+	stack_ret = ctx[8];
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr, *next_vma_ptr;
++	u64 vm_start;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!next_vma_ptr)
++		goto out;
++
++	vm_start = vma_ptr->vm_start;
++	bpf_iter_task_vma_destroy(&vma_it);
++	return vm_start;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
 +	return 0;
 +}
 +
-+char _license[] SEC("license") = "GPL";
++SEC("raw_tp/sys_enter")
++__failure __msg("invalid mem access 'scalar'")
++int iter_next_trusted_after_next_null(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr, *next_vma_ptr;
++	u64 vm_start;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (next_vma_ptr)
++		goto out;
++
++	vm_start = vma_ptr->vm_start;
++	bpf_iter_task_vma_destroy(&vma_it);
++	return vm_start;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__failure __msg("invalid mem access 'scalar'")
++int iter_next_trusted_field_after_destroy(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct file *file_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	file_ptr = vma_ptr->vm_file;
++	bpf_iter_task_vma_destroy(&vma_it);
++	if (file_ptr)
++		return file_ptr->f_mode;
++	return 0;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__failure __msg("invalid mem access 'scalar'")
++int iter_next_trusted_field_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr, *next_vma_ptr;
++	struct file *file_ptr;
++	u32 mode;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	file_ptr = vma_ptr->vm_file;
++	if (!file_ptr)
++		goto out;
++
++	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!next_vma_ptr)
++		goto out;
++
++	mode = file_ptr->f_mode;
++	bpf_iter_task_vma_destroy(&vma_it);
++	return mode;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__failure __msg("Leaking reference id=")
++int iter_next_file_dynptr_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct bpf_dynptr dynptr;
++	struct file *file_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	file_ptr = vma_ptr->vm_file;
++	if (!file_ptr)
++		goto out;
++
++	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
++	bpf_iter_task_vma_next(&vma_it);
++	bpf_dynptr_file_discard(&dynptr);
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__failure __msg("Leaking reference id=")
++int iter_next_file_dynptr_after_destroy(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct bpf_dynptr dynptr;
++	struct file *file_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	file_ptr = vma_ptr->vm_file;
++	if (!file_ptr)
++		goto out;
++
++	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
++	bpf_iter_task_vma_destroy(&vma_it);
++	bpf_dynptr_file_discard(&dynptr);
++	return 0;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_file_dynptr_discard_before_advance(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct bpf_dynptr dynptr;
++	struct file *file_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	file_ptr = vma_ptr->vm_file;
++	if (!file_ptr)
++		goto out;
++
++	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
++	bpf_dynptr_file_discard(&dynptr);
++	bpf_iter_task_vma_next(&vma_it);
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_trusted_current_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (vma_ptr)
++		bpf_kfunc_trusted_vma_test(vma_ptr);
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_trusted_rcu_field_after_destroy(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct mm_struct *mm_ptr;
++	struct file *file_ptr = NULL;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (vma_ptr) {
++		mm_ptr = vma_ptr->vm_mm;
++		/* exe_file has RCU protection independent of the iterator. */
++		if (mm_ptr)
++			file_ptr = mm_ptr->exe_file;
++	}
++
++	bpf_iter_task_vma_destroy(&vma_it);
++	if (file_ptr)
++		return file_ptr->f_mode;
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_trusted_rcu_field_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct mm_struct *mm_ptr;
++	struct file *file_ptr = NULL;
++	u32 mode = 0;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (vma_ptr) {
++		mm_ptr = vma_ptr->vm_mm;
++		if (mm_ptr)
++			file_ptr = mm_ptr->exe_file;
++	}
++
++	bpf_iter_task_vma_next(&vma_it);
++	if (file_ptr)
++		mode = file_ptr->f_mode;
++	bpf_iter_task_vma_destroy(&vma_it);
++	return mode;
++}
++
+ SEC("raw_tp/sys_enter")
+ __failure __msg("Possibly NULL pointer passed to trusted R1")
+ int iter_next_trusted_or_null(const void *ctx)
+@@ -66,6 +396,46 @@ int iter_next_rcu(const void *ctx)
+ 	return 0;
+ }
+ 
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_rcu_after_destroy(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task task_it;
++	struct task_struct *task_ptr;
++
++	bpf_iter_task_new(&task_it, cur_task, 0);
++
++	task_ptr = bpf_iter_task_next(&task_it);
++	bpf_iter_task_destroy(&task_it);
++	if (!task_ptr)
++		return 0;
++
++	bpf_kfunc_rcu_task_test(task_ptr);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_rcu_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task task_it;
++	struct task_struct *task_ptr;
++
++	bpf_iter_task_new(&task_it, cur_task, 0);
++
++	task_ptr = bpf_iter_task_next(&task_it);
++	if (!task_ptr)
++		goto out;
++
++	bpf_iter_task_next(&task_it);
++	bpf_kfunc_rcu_task_test(task_ptr);
++out:
++	bpf_iter_task_destroy(&task_it);
++	return 0;
++}
++
+ SEC("raw_tp/sys_enter")
+ __failure __msg("Possibly NULL pointer passed to trusted R1")
+ int iter_next_rcu_or_null(const void *ctx)
+diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
+index 55398c04290a8..25f37a3dd7cfb 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
++++ b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
+@@ -11,6 +11,23 @@
+ 
+ static char buf[64];
+ 
++SEC("lsm.s/file_open")
++__success
++int BPF_PROG(inode_field_before_file_put)
++{
++	struct file *file;
++	ino_t ino;
++
++	file = bpf_get_task_exe_file(bpf_get_current_task_btf());
++	if (!file)
++		return 0;
++
++	ino = file->f_inode->i_ino;
++	bpf_put_file(file);
++	__sink(ino);
++	return 0;
++}
++
+ SEC("lsm.s/file_open")
+ __success
+ int BPF_PROG(get_task_exe_file_and_put_kfunc_from_current_sleepable)
+diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
+index 8f0c45421f893..96be61b09a043 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
++++ b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
+@@ -12,6 +12,25 @@
+ 
+ static char buf[PATH_MAX];
+ 
++SEC("lsm.s/file_open")
++__failure __msg("invalid mem access 'scalar'")
++int BPF_PROG(inode_field_after_file_put)
++{
++	struct inode *inode;
++	struct file *file;
++	ino_t ino;
++
++	file = bpf_get_task_exe_file(bpf_get_current_task_btf());
++	if (!file)
++		return 0;
++
++	inode = file->f_inode;
++	bpf_put_file(file);
++	ino = inode->i_ino;
++	__sink(ino);
++	return 0;
++}
++
+ SEC("lsm.s/file_open")
+ __failure __msg("Possibly NULL pointer passed to trusted R1")
+ int BPF_PROG(get_task_exe_file_kfunc_null)
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
+index d507ba37731b8..8f06af601b55a 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
+@@ -233,6 +233,27 @@ __bpf_kfunc void bpf_iter_testmod_seq_destroy(struct bpf_iter_testmod_seq *it)
+ 	it->cnt = 0;
+ }
+ 
++__bpf_kfunc int bpf_iter_testmod_current_new(struct bpf_iter_testmod_current *it)
++{
++	it->remaining = 2;
++	return 0;
++}
++
++__bpf_kfunc struct task_struct *
++bpf_iter_testmod_current_next(struct bpf_iter_testmod_current *it)
++{
++	if (!it->remaining)
++		return NULL;
++	it->remaining--;
++	/* current remains alive independently of the iterator. */
++	return current;
++}
++
++__bpf_kfunc void bpf_iter_testmod_current_destroy(struct bpf_iter_testmod_current *it)
++{
++	it->remaining = 0;
++}
++
+ __bpf_kfunc void bpf_kfunc_common_test(void)
+ {
+ }
+@@ -841,6 +862,10 @@ BTF_ID_FLAGS(func, bpf_iter_testmod_seq_new, KF_ITER_NEW)
+ BTF_ID_FLAGS(func, bpf_iter_testmod_seq_next, KF_ITER_NEXT | KF_RET_NULL)
+ BTF_ID_FLAGS(func, bpf_iter_testmod_seq_destroy, KF_ITER_DESTROY)
+ BTF_ID_FLAGS(func, bpf_iter_testmod_seq_value)
++BTF_ID_FLAGS(func, bpf_iter_testmod_current_new, KF_ITER_NEW)
++BTF_ID_FLAGS(func, bpf_iter_testmod_current_next,
++	     KF_ITER_NEXT | KF_RET_NULL | KF_ITER_RET_INDEPENDENT)
++BTF_ID_FLAGS(func, bpf_iter_testmod_current_destroy, KF_ITER_DESTROY)
+ BTF_ID_FLAGS(func, bpf_kfunc_common_test)
+ BTF_ID_FLAGS(func, bpf_kfunc_arena_arg_test)
+ BTF_ID_FLAGS(func, bpf_kfunc_arena_cap_test)
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
+index 210b919290cc2..7a452e7cc6644 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
+@@ -31,6 +31,10 @@ struct bpf_iter_testmod_seq {
+ 	int cnt;
+ };
+ 
++struct bpf_iter_testmod_current {
++	u64 remaining;
++};
++
+ struct bpf_testmod_ops {
+ 	int (*test_1)(void);
+ 	void (*test_2)(int a, int b);
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
+index 7d81070eefe7f..e1ebd7ae3e5ec 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
+@@ -27,6 +27,11 @@ struct prog_test_ref_kfunc {
+ #endif
+ 
+ struct bpf_iter_testmod_seq;
++struct bpf_iter_testmod_current;
++
++int bpf_iter_testmod_current_new(struct bpf_iter_testmod_current *it) __ksym;
++struct task_struct *bpf_iter_testmod_current_next(struct bpf_iter_testmod_current *it) __ksym;
++void bpf_iter_testmod_current_destroy(struct bpf_iter_testmod_current *it) __ksym;
+ 
+ struct prog_test_pass1 {
+ 	int x0;
 -- 
 2.53.0
 
