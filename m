@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897258;
-	b=2UlSi0tVjJgeyKle+xvXMZpH+jtaEQclQKnsDJwWpUHEPyywj96xkoSJwnzkozF7upHE
-	 cL2r5gT9GJX5yrwugPeGWRJxfSMwhallHvBw7dE/aHfMQVgEGy2+74TPrq8cztd3xDGDd
-	 1vJZYYemw/GjdCyxPfUTfqTomljhKITS8w8tc4ZusqIlYLUgNcnrDdZWVmDwRl+b/RnyO
-	 JEhtFgPjqw63ixGz1pDHKOzol27eZZCX2YVQOqAq9Xdcc5BmAlyQC81l9dukr96V3FcKj
-	 cMIQcD8hoSx6+0lG9UJW7hQaryMmKUKyKlV+zqcdyz2wc1/BKCY2JepJTDzDWPLUQZQ==
+	t=1797897260;
+	b=RN3b7cT7RalfCVFnvD1C3IhfdvhUXXWzCFMXvy/vK+9QHivDBxXEwv81l7m4UUz/6e8M
+	 ww2x6mBrkD4HNSOTcw7TCVipyq+J2vPtpu11iu758ZL5cFMDpHBqmUFEyo946sWRLk1mb
+	 NxLdQoYiqvhXRMfvqnx4L9+3qO1N9O9BnkNB/NvDdr3ntiLes1bOvB47XU1BdeUioe9Yj
+	 nPjKmHGjafQWPiR97zP1Fww3OgqRC0xz8OEKe8kSl3plxUCSaFGq/goEb0KdtMyGw+J/W
+	 5jKczkRYVwM/SRJSdWeg3RBNHhv8KgLfVVD9M2uJHoflJRmAHq9DZky98oTlKsB98vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897260;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=g1NOWF4dBEwJ77cbGgJDXedXWaVuGzNXclwjZ1ecjfk=;
-	b=EmlMuJGqWFzO97aqlsaAvgyBPBm0oVjB2q6ZJAYooxdtL12SIifl27/mmf0I7kZghggR
-	 dKGZqFfy9hxPptXMMZRKtsygC2Clb9h9g1FTzkAB6rFB2lXfY4yPZbfuGdn8ntC5wWgid
-	 N1VOynrBCoUEYaxYNA9IC5GW0Xs3ho/CuQodVCGoiWhOaKxf6miKgXf18Ink32O2GERJ5
-	 Od6haJ9JjarycrmR9zPFIvMHmY6QVI9WEEa0xNlqubo16QrcpoBHo5YHkvAWbMU0MYTEA
-	 TjOCgdAgvxJyvSX9KEKcazHxlwDoSmhDhgVeAbVP3Bfv64bWn2nH4c68k4MR4uxbHFA==
+	bh=Vl9m3bdakVJNRDaQ1u6n4ul4DEu99GScLKTI2Bigp4Y=;
+	b=NxngFX06IfJZKRB38tDC3DaKHjMzWCdEsEESbLltDY0us3U217+6XZZqc4p4X2qTHdz8
+	 OqRRLnMIxMGRlMT4wDrlfn1pr+QCjftviX4kD5JI6CdZPvy7pTP1TjIyjfKJTs2IJHeOf
+	 LtUMez6K7WcV3cbR4XrzxweQacvRoKS7cOmrZK4fV7+GjIE6Uyzktw3bNSlse9zG8yitB
+	 vKeVGOVDn20xtlodb1350UkpyLcImwbfCLXhhkF9bNUY3/xIuOif65mgsayY3RQZRoubG
+	 ipTgzrDw8xN8qoDL1Rm78/vB14WrJn74aS2BcXBUTe/3p1K1Icy+oQ0pnOYfigqi2QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAqhXP2a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ALOL/FA0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB89F606A31A;
-	Mon, 21 Dec 2026 23:54:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA4E606A31A;
+	Mon, 21 Dec 2026 23:54:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAqhXP2a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ADD21F000D9;
-	Mon, 21 Dec 2026 23:54:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALOL/FA0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253201F000DA;
+	Mon, 21 Dec 2026 23:54:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897258;
-	bh=g1NOWF4dBEwJ77cbGgJDXedXWaVuGzNXclwjZ1ecjfk=;
+	s=k20260515; t=1797897260;
+	bh=Vl9m3bdakVJNRDaQ1u6n4ul4DEu99GScLKTI2Bigp4Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IAqhXP2a8F9dUxlqH88DEr0C3h0M+qQt2pA1+TaXsorTFIThaSWqb37Ps0znNGt3M
-	 R3o7dx7+U+LdSG1skRKAQ/9quqcv0IHWKwi8VpcDglfoiGJOJy8m2+DcJKe5focy88
-	 qNGuH/JV/oJcmlWcsJ93RQiPF9bQZjpt0nXI4spInZr+bm9ZEZjOQCL20BSlY1EQ/v
-	 d9SUA89UdnBvxIODg9ewMhTxVOGhUpD24bRVcAaKDXfy/EUQGrT6BggOWsWkTraqAQ
-	 BRgTjkoF9U1icifQFTdcaFxSV46Vwg8Wz97xMvUcoXBbNm3jP1TLjN3X0ifvfBprvf
-	 tcSqNc+fzVQ+g==
-Subject: Re: [PATCH net-next 1/3] net: sched: limit dev_watchdog() scan to
- real_num_tx_queues
+	b=ALOL/FA0WJlfcTnKwvMfFfOUeD5AmJhYmTxo5ABmsh73j7LzV2i/2tafIK4QZSG22
+	 dWSpFCKFRtlcHGlk0cEkhkpTj5IuHCRfSwZIMoMG9vC7pbCbe0pMfyQco4vz9kvLHP
+	 SqL01KURK0OgPzw15FfILz1OPgqp5p6Ly9StCYObgzTSMu9Hib4+Mlz7vbFi1RB3cP
+	 kqKsCVjBlVOknTkDbFCn4pe5kZdfg8RM8mKqIL9aGuFZGyeDFjIMdMd9SZNB3D/ufG
+	 Wpb/N0/UjZfNlhaIwF0n+Y4zBvtYXzmtXHgH0k3Obc99qBJ6X9WwKwwVnKCA13F+98
+	 AKIvHsAUlESWQ==
+Subject: Re: [PATCH net-next 3/3] veth: enable dev_watchdog and recover
+ stalled peer NAPI
 From: netdev-bot+sashiko@kernel.org
 To: hawk@kernel.org
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -52,10 +52,10 @@ Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  simon.schippers@tu-dortmund.de, j.koeppeler@tu-berlin.de,
  toshiaki.makita1@gmail.com, mkroemeke@cloudflare.com, matt@readmodwrite.com,
  alex.austin@amd.com, andy.moreton@amd.com, linux-net-drivers@amd.com
-Date: Mon, 21 Dec 2026 23:54:16 +0000
-Message-ID: <179789725666.3133.7372184915120370867@kernel.org>
-In-Reply-To: <20261217225712.4006907-2-hawk@kernel.org>
-References: <20261217225712.4006907-2-hawk@kernel.org>
+Date: Mon, 21 Dec 2026 23:54:18 +0000
+Message-ID: <179789725872.3133.201329563282013466@kernel.org>
+In-Reply-To: <20261217225712.4006907-4-hawk@kernel.org>
+References: <20261217225712.4006907-4-hawk@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,10 +69,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,111 +80,88 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch changes the dev_watchdog() loop bound in
-  net/sched/sch_generic.c:579 from num_tx_queues to real_num_tx_queues.
-- [Low] dev_watchdog() (net/sched/sch_generic.c:579) now uses
-  dev->real_num_tx_queues as its loop bound.
+- [Medium] veth: unratelimited netdev_err() in veth_tx_timeout() under
+  frozen TXQs
 
 --
 
-net: sched: limit dev_watchdog() scan to real_num_tx_queues
-
-This commit changes the loop in dev_watchdog() so it only checks the
-first real_num_tx_queues TX queues instead of all num_tx_queues. The goal
-is to skip work on devices that allocate many more queues than they use.
-The commit message notes that sfc EF10 and Siena with
-efx_separate_tx_channels=1 stop queues above real_num_tx_queues.
-
-> diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
-> index d2e0d20f3ba1c..2caff3468c387 100644
-> --- a/net/sched/sch_generic.c
-> +++ b/net/sched/sch_generic.c
-> @@ -576,7 +576,7 @@ static void dev_watchdog(struct timer_list *t)
->  			unsigned long trans_start;
->  			unsigned long oldest_start = jiffies;
->
-> -			for (i = 0; i < dev->num_tx_queues; i++) {
-> +			for (i = 0; i < dev->real_num_tx_queues; i++) {
+> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+> --- a/drivers/net/veth.c
+> +++ b/drivers/net/veth.c
+> @@ -1472,6 +1472,43 @@ static int veth_set_channels(struct net_device *dev,
+>  	goto out;
+>  }
+>  
+> +static void veth_tx_timeout(struct net_device *dev, unsigned int txqueue)
+> +{
+> +	struct netdev_queue *txq = netdev_get_tx_queue(dev, txqueue);
+> +	struct veth_priv *priv = netdev_priv(dev);
+> +	unsigned long napi_state = 0;
+> +	struct net_device *rcv;
+> +	bool masked = false;
+> +	unsigned long xoff;
+> +
+> +	xoff = READ_ONCE(txq->state) & QUEUE_STATE_ANY_XOFF;
+> +
+> +	rcu_read_lock();
+> +	rcv = rcu_dereference(priv->peer);
+> +	if (rcv && txqueue < rcv->real_num_rx_queues) {
+> +		struct veth_priv *rcv_priv = netdev_priv(rcv);
+> +		struct veth_rq *rq = &rcv_priv->rq[txqueue];
+> +
+> +		if (rcu_access_pointer(rq->napi)) {
+> +			masked = READ_ONCE(rq->rx_notify_masked);
+> +			napi_state = READ_ONCE(rq->xdp_napi.state);
+> +			/* Recover lost NAPI wakeup if rx_notify_masked stuck */
+> +			if (!(napi_state & NAPIF_STATE_SCHED)) {
+> +				WRITE_ONCE(rq->rx_notify_masked, false);
+> +				__veth_xdp_flush(rq);
+> +			}
+> +		}
+> +	}
+> +	rcu_read_unlock();
+> +
+> +	netdev_err(dev,
+> +		   "veth backpressure stalled(n:%ld) TXQ(%u) masked:%d state:%#lx xoff:%#lx\n",
+> +		   atomic_long_read(&txq->trans_timeout), txqueue,
+> +		   masked, napi_state, xoff);
+> +
+> +	netif_tx_wake_queue(txq);
+> +}
+> +
+>  static int veth_open(struct net_device *dev)
+>  {
+>  	struct veth_priv *priv = netdev_priv(dev);
 
 [Severity: Medium]
-Does this remove TX hang recovery for sfc EF10 and Siena when
-efx_separate_tx_channels=1 (or efx_siena_separate_tx_channels=1) is set?
+veth_tx_timeout() logs with a plain netdev_err() every time it runs.
+It is called from dev_watchdog() in timer softirq context. At that
+point dev->tx_global_lock is held and netif_freeze_queues() has frozen
+every one of dev->num_tx_queues. dev_watchdog() has also just printed
+its own unratelimited netdev_crit() line.
 
-In that mode, efx_allocate_msix_channels() sets n_tx_channels to about
-n_channels / 2 and does:
+For veth, num_tx_queues is num_possible_cpus() capped at 4096, so on
+large hosts the freeze and unfreeze loops are already not free. A slow
+console stretches the window in which every TXQ on the device stays
+frozen.
 
-    efx->tx_channel_offset =
-        n_channels - efx->n_tx_channels;
+The difference from hardware drivers is that an unprivileged user can
+create veth pairs inside a user namespace. The same user can attach a
+queuing qdisc and switch the peer to threaded NAPI. A stalled peer
+NAPI, or one that is just slow because of CPU contention or cgroup
+throttling, then produces two unratelimited lines per device on every
+watchdog period. With many veth pairs, or several stalled queues on one
+device handled one per dev_watchdog() run, a container can flood the
+host log this way.
 
-efx_set_channels() then calls:
+veth_xmit() already uses net_crit_ratelimited() for its error case.
+The per-queue trans_timeout counter in sysfs also records every
+occurrence, so the log line is not the only diagnostic.
 
-    rc = netif_set_real_num_tx_queues(efx->net_dev, efx->n_tx_channels);
-
-But efx_init_tx_queue_core_txq() in drivers/net/ethernet/sfc/tx.c maps
-each core_txq to the raw channel number:
-
-    /* Must be inverse of queue lookup in efx_hard_start_xmit() */
-    tx_queue->core_txq =
-        netdev_get_tx_queue(efx->net_dev,
-                            tx_queue->channel->channel);
-
-efx_siena_init_tx_queue_core_txq() in drivers/net/ethernet/sfc/siena/tx.c
-has the same mapping, and adds n_tx_channels for HIGHPRI.
-
-Because of this, every queue that efx_tx_maybe_stop_queue() stops with
-netif_tx_stop_queue(txq1->core_txq) has an index at or above
-real_num_tx_queues. With 16 channels, real_num_tx_queues is 8 and the
-driver stops queues 8 to 15.
-
-Before this patch, dev_watchdog() scanned those queues. A stalled ring
-would time out, and efx_watchdog() would schedule a RESET_TYPE_TX_WATCHDOG
-reset. After this patch the loop never reaches those indices, so
-efx_watchdog() is never called. A stuck TX ring then stays stuck, and
-nothing is logged.
-
-The commit message calls this "an existing sfc bug". The wrong mapping is
-old, but losing the watchdog coverage is new with this change.
-ef100_tx_init() already subtracts the offset:
-
-    tx_queue->core_txq =
-        netdev_get_tx_queue(tx_queue->efx->net_dev,
-                            tx_queue->channel->channel -
-                            tx_queue->efx->tx_channel_offset);
-
-Could the same fix for sfc/tx.c and sfc/siena/tx.c go in as a patch
-ordered before this one? Then this core change could not be applied or
-backported without it. The later patches in the series do not touch sfc,
-so the problem is still there at the end of the series.
-
-[Severity: Low]
-Is this a new data race on dev->real_num_tx_queues?
-
-dev_watchdog() runs in timer softirq context and holds only
-dev->tx_global_lock. netif_set_real_num_tx_queues() writes the field with
-a plain store under RTNL or the netdev instance lock, and never takes
-tx_global_lock:
-
-net/core/dev.c:netif_set_real_num_tx_queues() {
-    ...
-        dev->real_num_tx_queues = txq;
-    ...
-}
-
-The old bound, num_tx_queues, never changes after allocation, so the
-old read could not race. Now an ethtool set_channels call that overlaps
-a watchdog run, with carrier still up, could be reported by KCSAN.
-
-The effect looks harmless. The value is an aligned unsigned int and is
-never larger than num_tx_queues, so netdev_get_tx_queue() stays inside
-_tx. A reload in the middle of the loop can only end the scan early or
-extend it to an index that is still valid.
-
-Would it make sense to read READ_ONCE(dev->real_num_tx_queues) into a
-local variable once, before the loop?
-
->  				struct netdev_queue *txq;
->
->  				txq = netdev_get_tx_queue(dev, i);
+Could this message be ratelimited, for example through
+net_ratelimited_function()? Another option is to dump the full state
+once and rely on trans_timeout for the count. Is there a reason you
+want every occurrence in the log?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217225712.4006907-1-hawk%40kernel.org
