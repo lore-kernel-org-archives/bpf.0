@@ -1,92 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797896224;
-	b=l7RA2u+w4ir/2VCMJE6GcdSPsh/cLzsU0ZHWqqmko65xccTuzGETlBrjthWgldmlY4m4
-	 0PNmP7BmOMdJaJijUlsU8c/k/cAdHg6vb16yB7XECyzmTFL/uPY35MZIsK1zg138zusL9
-	 xSVnsYlqFZVZez4fzGiuFHSVq37lXzjjsBOBU/waxBfUlaU85zyDYKQGKpzeGoWZZAZOM
-	 gdyqUrl/cgepk6ZE86I2Ml7z1ZCSSlXVPk8N7J8SAD+CCKBGH5U32k3YvcRma+HUnSsyR
-	 7QJqN1L+hrY8t/Nb4ahuf821wN965cxbDGM06FxeR0gG7jmDVsu0dannFzyW95gpK1A==
+	t=1797896481;
+	b=wpemgATZsyD1BLhQE0+UMmvpR9fyilbhDPWa0Sw0Te0re7AxKDoRs7sm8EibkZUC0sl3
+	 3SC7NL9MSXb4+n2WjiC04KCHcX+LyeNqKg/Feol8UKuwJDTBfpRzHUhLWnE4JZ809ZNOx
+	 SubZH0k8VqpswMwC5ojgnwKv88AwByKdoFthKkxJ91AMsPQIBxcp/knUQ94CM7lZmnGii
+	 gSGlPys6kMDP2g1unsn6vuzWOAuFvsEhYo9RmIms0hi8obEBL+n0Kil0QA84ETt4KXBy2
+	 oCMKkglhxwGXHHzCSxQC2IyzX0iqspjWSy3ZJ+UruR3KF7fiaI5pe7K+O1RW5Y5LQJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797896224;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jvmxLwzSS/aGLqZEvPdbogtP76LWlxWyJUstVmgLspw=;
-	b=ZzcMgzaAwhw1FCoVkOTjmQB5rFYd4ceLCihH/UWzvE+mdbItm2zFBN/qKUdRtpV4xCfW
-	 j/FHORtHdu2ixD6wP7Vha6xqTL2DAG/ht6pwei5+0UVGaZVJmI/BIoWsgyJ//FQZx/76a
-	 Izf61Jo9NXgo4PJ1kdMcXIiMsJ/I0xMD7MU+/bjSbDEv+5htKGo6lvbFYH5FsB5xSMI13
-	 nwgnjNmpZlI3RCErhGXKcuArjkzueHbepDT79YJOQ7Jf4Az6jLLRalg0q06UxlOz7DDNy
-	 L7PdewMwSpy6Bzuu+VhSI78kb/L+VLmlosnXc2g4OTpsxMLWvXKSbiUE9CBHclUNImA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797896481;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Kz6y/aXLBjJls4NTYAfVmKGe1jdPyrZj/ioB7IiFs+E=;
+	b=dMe7Uo93qKBRlWE2fbOPqBiYUcayY5fcrXAUsXqGIVRDRKdX5ViA6cPK3x2LOPGYQMng
+	 OizyvgLPzT3OJsil7XybAkcg0g0Q4TBmZ7F2lnCmbwpM+H3YnePThm2kOUooiqEid6cQ/
+	 S6ZmFfihtCln/tipaAsqKVN1wyiIlS+OmwhzNTyZjO9i8Rqa7feOo4X+bJf/tfFEzokGM
+	 /GMoNFsUS6NJ4kfxIUAICZmcr3HKEHbwfR+R1hQYaVSQWuuQPcpv0bwEczLdId4IZUf9g
+	 OP9KgcYMdLhcc7sDGBzJ728xw8uf7dwxhBr2mh5eeQIFegq7YgHRWjjULto2nDYwmug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cMnp2QnD;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OygZKX1f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66462606A31A
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 23:37:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66462606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012E4606A31A
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 23:41:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cMnp2QnD
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so120644b3a.3
-        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 15:37:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797896224; x=1798501024; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jvmxLwzSS/aGLqZEvPdbogtP76LWlxWyJUstVmgLspw=;
-        b=cMnp2QnD7Dc6S/C0ElIsarXiNZFHa6m6GfdbtgxQtG9UiALNLYuyyrnL7sqW0F65NS
-         IK3mHWEmf7uqBllcD3ZoUz8Fx1wBQz4EvN10JUTrAHGHUKXXOaBHni6oZqSaVRQ/Px9e
-         BudeKmzqiOsvGHh9lyL40GuIO3KrRdLdZKL0SbcxbZBQS9ZST8mgnTxO16a1CcBgqPi+
-         KzugMzqRYcaxd2+bqI9yQal4rxIGauS0/KAoxKbo1Xh6pNAHPzot48FjGiU4lRZaiFog
-         OcxKxO0AO/cH3TvbQOHIZbUw0FQbS/75UaWnGrKGUuzQ41DJKJ648t/w5Zq9Qbov8ZoE
-         tDuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797896224; x=1798501024;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jvmxLwzSS/aGLqZEvPdbogtP76LWlxWyJUstVmgLspw=;
-        b=aV00l8VBCVH1xeXsoJ0id666bHaNCLbc3B3yNCe4ElnGuPPrXFtBvJHmVQtGuNdOTV
-         Mi9rkr3QfvqWEdybnvQOotdgiWIGe+oJpSMW4qKundgJFeVmLu804BVpW720iWuZyWJQ
-         PaOK3O6/KqyVmSyxBe0ctdKM0xDbze+hp7iC/XuCBsxpgVcnU9BdDSMMIbKcM8yisqND
-         Mog2I0PktG7Zz0yMPDNWzbcAswNYeh3x9b3DDA+W0cKXftCM4TWRavUDUsK+UESg4nvO
-         1K+R3gWAij0ZaWaghQYI8Zl84g/f2bH+zDDTeLf5ZXcuc6M6Yc/mR5q5L9OCk6uFSjbt
-         6Srg==
-X-Gm-Message-State: AB4q+uHVYMv58cift3+VOgZDQ+oLhZvALhVk89MXNjr25sZH/30cZgKV
-	KNTbK0Kr4rgBKgjMOQLXNmRaiwSvokUq/iISEnYPCWnR5Tbb8TgbZeaIjIuL1qkq
-X-Gm-Gg: AZFdTZcSOwx4V3QqZOf5fPufxI4a2I0SeSWysxa9RZRRnXxDCoPjGUqY2zAmX+G65ne
-	4QbJWWj9TRQf+A/i0m2uSsojOpvpVvpDvX59ZrgLQMCMQAA4S+Tc4NAyCKVLG85eA1670FN7yov
-	WQweHgddxYMqbQtPoWggDQIzTtz2APJcGLZuPVGlj1ItladZIKB/nUKjcso5ffJV2jnb4c0UaLh
-	xjs7EfkGWo66LGBvyfJFVeYmnFJlQA7M7944FNXDQwC6DhApnMxm7PnTZpF+bo4oFxZ2rRMPgH1
-	H5tkLNOQVeOyZNtL01FPpNWoAYn3GxhFUlrAhKxlqLOZvl2g0ZZHLZzQcBgNLJb1KZQiy2bYxJi
-	DLw2SRg1zWNg1Dw1OaV2z23XM3xd7DqcIpZQtRleQnHUz/Fd4MIoHrpTVfaqElE0kNN8Ad/StsZ
-	IKF00y7PmXiGb8YHdWctMsh2FZwhsvz/dnpncD5bTDSEW/Dzgy+K2cd6be6/OPZNRIVTV33x0Ca
-	0WQ7R00AThX3Ip6rZ8+W1nrC6kIEhjLfnOOKp7yWb2LdYStMUEGwdmhWfdsMmRIqF3XYWKZhmtG
-	1+m2YJRJ1wv7mZ5bKvMbH+5VQb7JkMm9XRN+NQyVcGXGpWsSanGX5m0lwjxb7G3ReFscjESvFqQ
-	E59R4TXzYdXjJgXtv2Js+7XBMMbpgg+fW+8Py2nIdwVlrv1Sj0hcYYbEqwg==
-X-Received: by 2002:a17:90b:4a45:b0:3bb:ac88:1af with SMTP id 98e67ed59e1d1-3bbbb48a76bmr284582a91.21.1797896223623;
-        Mon, 21 Dec 2026 15:37:03 -0800 (PST)
-Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afb8aesm14515557a91.3.2026.12.21.15.37.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:37:03 -0800 (PST)
-From: Swarn Priya <priya13swarn@gmail.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	yonghong.song@linux.dev
-Subject: Five more verifier false positives: patches would change how the verifier works
-Date: Mon, 21 Dec 2026 15:36:50 -0800
-Message-ID: <20261221233650.4151522-1-priya13swarn@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OygZKX1f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77721F000D9;
+	Mon, 21 Dec 2026 23:41:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797896480;
+	bh=Kz6y/aXLBjJls4NTYAfVmKGe1jdPyrZj/ioB7IiFs+E=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=OygZKX1fpCrRRa4G7+T2YiBR76DL1WX6VRksqRGinSKtceD8BYgTegsO3ghal66ja
+	 pUce1G/XPrS8QDMOAp7P4n6da0w9K+Bre+AJFVksFbSadEeULRI9gBOlLT6yah/7IX
+	 RyDZaA7EfRJbBCPO/ysQIpy0YHEyi/xA/O7XqRNqSu5AjvClzgIufXG3G+6V+ODju6
+	 RRDP7edlxXGwtokVzMNEiy/fMWLCAnEqa9axnnQGQuQYxWD7mYmDOV2JRVof911mZW
+	 plFeV3yKXgMzQi7zYYTa9cILrQfBW/WXKS/Zn4xREV4Sw2eOUSavfybuju9zXcG0/V
+	 w0NUZPcsk9BjQ==
+Message-ID: <sashiko-outbox-283494@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 6/6] selftests/bpf: Test ranges of callbacks,
+ ctx fields, rodata and stack
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Swarn Priya" <priya13swarn@gmail.com>, bpf@vger.kernel.org
+In-Reply-To: <20261221231643.4148390-7-priya13swarn@gmail.com>
+References: <20261221231643.4148390-1-priya13swarn@gmail.com>
+ <20261221231643.4148390-7-priya13swarn@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -96,88 +60,142 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 23:41:20 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] bpf: check_map_mem_read() rejects var-off reads on
+  multi-entry frozen arrays
+- [Medium] selftests/bpf: shared .bss map weakens verifier bounds tests
+  and ordering
+- [Medium] bpf: bpf_skb_field_max() returns unshifted PKT_TYPE_MAX on
+  big-endian
+--
 
-We sent patches for safe programs that the verifier rejects ("bpf: Ranges
-from callbacks, ctx fields, rodata and the stack",
-https://lore.kernel.org/bpf/20261221231643.4148390-1-priya13swarn@gmail.com/,
-and "bpf: Keep the difference of two numbers that a jump compares",
-https://lore.kernel.org/bpf/20261221232806.4149866-1-priya13swarn@gmail.com/).
+commit cc5374331f3d5e34b0afee0f65d7dac01d058c88
+Author: Swarn Priya <priya13swarn@gmail.com>
 
-We found five more kinds of such programs, on bpf-next (6eb627effe3d) and
-on Linux 7.0. We can send patches for them too, but unlike the ones
-above, each would change how the verifier works, not only add a range it
-already knows. So we would like to ask first whether you want them, and
-in what form, before we build the patches.
+selftests/bpf: Test ranges of callbacks, ctx fields, rodata and stack
 
-In each example, table is u8 table[64], and the index is below 64 on
-every input.
+This commit adds BPF verifier selftests covering range tracking for
+bpf_loop() indices, array map keys in callbacks, narrowed __sk_buff
+fields, variable-offset reads from .rodata, and variable-offset reads of
+spilled stack scalars.
 
-1. Global functions
+> diff --git a/tools/testing/selftests/bpf/progs/verifier_const.c b/tools/t=
+esting/selftests/bpf/progs/verifier_const.c
+> index e118dbb768bfc..908707b5b8df0 100644
+> --- a/tools/testing/selftests/bpf/progs/verifier_const.c
+> +++ b/tools/testing/selftests/bpf/progs/verifier_const.c
+> @@ -95,4 +95,30 @@ int BPF_PROG(bprm, struct linux_binprm *bprm)
+>  	return 0;
+>  }
+> =20
+> +const volatile __u8 entries_below_64[16] =3D {
+> +	3, 61, 4, 1, 59, 9, 2, 6, 53, 5, 8, 47, 7, 0, 33, 12
+> +};
+> +
+> +const volatile __u8 entry_64[16] =3D {
+> +	3, 61, 4, 1, 59, 9, 2, 6, 53, 5, 8, 47, 7, 0, 33, 64
+> +};
+> +
+> +__u8 table_64[64];
+> +
+> +SEC("tc/ingress")
+> +__description("rodata: read at a variable offset gets the range of the e=
+ntries")
+> +__success
+> +int rodata_var_off_range(struct __sk_buff *skb)
+> +{
+> +	return table_64[entries_below_64[skb->len & 15]];
+> +}
 
-A global function is verified once, for any argument, and its caller
-gets an unknown result. A bound the caller puts on the argument, or the
-function puts on its result, is lost:
+[Severity: Medium]
+Does check_map_mem_read() from commit "bpf: Bound a read-only map read at
+a variable offset" regress variable-offset reads on frozen multi-entry
+array maps?
 
-  __noinline int verdict(u32 i) { return table[i] ? 1 : 2; }
-  ... return verdict(x & 63);               /* rejected in verdict() */
+When bpf_map_is_rdonly(map) and map->ops->map_direct_value_addr are set,
+check_map_mem_read() calls mark_rdonly_read_range() without checking
+map->max_entries =3D=3D 1:
 
-  __noinline u32 pick(u32 x) { return x & 63; }
-  ... return table[pick(x)] ? 1 : 2;        /* rejected */
+kernel/bpf/verifier.c:check_map_mem_read() {
+	...
+	if (bpf_map_is_rdonly(map) && map->ops->map_direct_value_addr) {
+		err =3D mark_rdonly_read_range(map, reg, off, size, is_ldsx,
+					     &regs[value_regno]);
+		if (err !=3D -ENOENT)
+			return err;
+	}
+}
 
-The patch would give the caller a summary of the function's result
-range, computed when the function is verified.
+For a frozen BPF_F_RDONLY_PROG BPF_MAP_TYPE_ARRAY with max_entries > 1,
+mark_rdonly_read_range() calls bpf_map_direct_read() ->
+array_map_direct_value_addr(), which returns -ENOTSUPP.
 
-2. A value loaded twice
+Because check_map_mem_read() only falls back to mark_reg_unknown() on
+-ENOENT, valid programs doing variable-offset reads under 256 bytes on
+such maps are now rejected with -ENOTSUPP.  Checking map->max_entries =3D=
+=3D 1
+or treating -ENOTSUPP as -ENOENT would preserve the fallback.
 
-The verifier does not remember what a load returned, so a value that is
-checked and then loaded again is unbounded:
+[ ... ]
 
-  if (data + 16 > end || *(volatile u8 *)(data + 15) >= 64)
-          return XDP_PASS;
-  return table[*(volatile u8 *)(data + 15)] ? 1 : 2;   /* rejected */
+> diff --git a/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c b=
+/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c
+> index 5feba7e1af733..8284deb55ad5b 100644
+> --- a/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c
+> +++ b/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c
+> @@ -57,4 +57,39 @@ int skb_merge_loads(struct __sk_buff *skb)
+>  }
+>  #endif
+> =20
+> +__u8 ctx_table_8[8];
+> +__u8 ctx_table_2[2];
 
-The patch would remember the value of a load until the memory may change.
-If you consider this by design, we will leave it.
+[Severity: Medium]
+Does placing these lookup tables in the shared .bss section weaken the
+bounds checks and make the negative tests depend on symbol layout?
 
-3. Bit counts
+libbpf combines all default .bss globals into one BPF_MAP_TYPE_ARRAY
+sized to the whole section, and the verifier checks PTR_TO_MAP_VALUE
+against map->value_size rather than individual C arrays.
 
-clang computes __builtin_popcount() with shifts, masks and a multiply
-that adds the four byte counts. The verifier gives the result 0..127,
-not 0..32, so table[__builtin_popcount(x)] is rejected; clz has the same
-form. The patch would need a rule for this pattern, or clang could emit
-it differently for BPF. Which would you prefer?
+Here ctx_table_8 and ctx_table_2 share a 10-byte .bss map, so
+ctx_pkt_type_range() accepts pkt_type up to 9 instead of strictly 7, and
+ctx_pkt_type_past_table() only fails if ctx_table_2 is placed after
+ctx_table_8.
 
-4. Signed division and remainder by a constant
+The same applies to table_64 in verifier_const.c, loop_table in
+verifier_iterating_callbacks.c, and var_off_table in verifier_var_off.c.
+Giving each table its own SEC(".bss.<name>") or SEC(".data.<name>")
+section would match map->value_size to the exact array length.
 
-clang computes s % 64 for a signed s as s - ((s + b) & -64), with b = 63
-if s < 0 and 0 otherwise. The verifier does not know that both terms
-come from the same s, and gives the result only "below 2^31":
+> +
+> +SEC("tc")
+> +__description("ctx: pkt_type is at most 7")
+> +__success
+> +int ctx_pkt_type_range(struct __sk_buff *skb)
+> +{
+> +	return ctx_table_8[skb->pkt_type];
+> +}
 
-  int r = (int)x % 64;                      /* -63 <= r <= 63 */
-  if (r >= 0)
-          return table[r] ? 1 : 2;          /* rejected */
+[Severity: Medium]
+Will ctx_pkt_type_range() fail verification on big-endian kernels because
+bpf_skb_field_max() returns the unshifted PKT_TYPE_MAX mask?
 
-The patch would add an equation for "x & -2^k" (x minus a value in
-[0, 2^k - 1]) to the equations bpf-next keeps between registers.
+In commit "bpf: Give ranges to __sk_buff fields read from narrower
+fields", bpf_skb_field_max() returns PKT_TYPE_MAX for pkt_type, which
+check_mem_access() uses directly as the register upper bound.  Under
+__BIG_ENDIAN_BITFIELD, PKT_TYPE_MAX is (7 << 5) =3D 224 because
+bpf_convert_ctx_access() masks with PKT_TYPE_MAX and then right-shifts by
+5, leaving the runtime value in [0, 7].
 
-5. Relations the second patch above does not keep
+As a result, the verifier bounds skb->pkt_type to [0, 224] on big-endian
+architectures and rejects ctx_pkt_type_range() as an out-of-bounds map
+value access.  Returning 7 from bpf_skb_field_max() for pkt_type matches
+the shifted value seen by BPF programs on all architectures.
 
-  if (x != y || y >= 64) return;  table[x];          /* x == y */
-  if ((x | y) >= 64) return;      table[x];          /* x <= (x | y) */
-  if (y > x || x >= 64) return;   table[x - y];      /* 32-bit compares */
-
-and checks on the packet length that do not reach the packet pointer:
-
-  if (end - data < x + 4) return;  *(u32 *)(data + x);
-
-The patch would keep more kinds of relations between registers.
-
-We have the C programs, a variant of each that loads, and the verifier
-logs, and can send them. Please let us know which of these you would
-like patches for.
-
-Thanks,
-Swarn Priya
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221231643.4148=
+390-1-priya13swarn@gmail.com?part=3D6
