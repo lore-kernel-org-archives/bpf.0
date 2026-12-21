@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882716;
-	b=bnsNYhr/6zbdx2pW03ZlMeGut5wtyG1qgJvQyfilB9CtzfN7FkwxYVvhbtjQ0jsHNOXa
-	 g4MCHUuKuHJ9CbDjkK5wmjAGr1iep3ZKyBVgb2HGNJoBbvP5WEXACFMvFuqb2PxEfwSGY
-	 Tawsaczi4wfIjvNjh3dDwvdjvlanD6yNYvByoKFkfWoyPzZHCqcP+nhH4PfFoJQBMtdD4
-	 cmYGyv7HoUsEywsBdOOIAWjV4gc2Rro5T/0WCb1WUbnlw40iV2En6AFaotOuaGwEoeRRN
-	 QU19dKHWWYT1Rcxlh0ItAfk964IiUiPyvSW/pA/cTNdKg1+1lwhDP0gP3uBlrPUxvdQ==
+	t=1797883209;
+	b=mZUNYzM2BhRKAwU9bMjThapoE0VUmc3gXwkiUpv9jpDOMMOfxPy5tUSBGm9a/k9yHiXM
+	 x+8o9UInbJhj8iOCJcuMuro5acW0L2A96DVZxQEdv7h9JCmpjx232eTg8ClfadoNnmckX
+	 2xgttMCNXYjQ8B2x1vaqa3fG0MFOoIqcmxjpfToMlLioOY2X9K8Seh8o4JseGjupTUOVF
+	 +BgsS2XdTM/DROMVA4dbGgAQ1vhb8+aMPni09WyiCuhpjZc6iBr1L8h+O93boWtnvzIsS
+	 EveDiMQnHvc/EsI1PYRmRA0sS2j6WdfYveA0NJk3vpcwePon5wGDAJ7teIAq8GhqDww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883209;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xNmqbhSl5oqPznRJogzGKDpo4CIm/vRVsl8YXVJCYDc=;
-	b=L+jOgLzG3q6v9nMuEEn7MWSBk8kL5UGxQqSdZB3qnTVJHLrZLkqFVQ1wWmTbXRVHMj6B
-	 akfZnfKU7ICnAsbdOxv7xC+oh6peIZugCxpN03OG9IL9RfStt1y76UodkgVAa92vSwj8x
-	 HU9Qoyg0DSTCICleUUa8R3VjSBAJywK0N2nwoLsrZMvzxxs5zPvrhhLHkiBDyF/BfishL
-	 hLIHR5Y/YplY1Mpkc0XCtPtudvqPqhc4G2gurqYinEMs6X2gq3FbWgUXSz5XxPpZ2ZdhL
-	 ypKiRYOyvcjMG5Km052xJu3Pb92mFk5Bq/+k9/ylop6fpAV843BnkFWAbrSlb17usbQ==
+	bh=7OoxPrID4i5GbUHamRmc1cApm2/MhV46w+83eqcCdJk=;
+	b=GOZZsPr7j72iAW2q7M87EDp7FfiX0acZdUOKzOSEpGFAJaNPlaQgZb/Ngh5EkOKAyX1t
+	 xnyhUjyUgk19405zshX7TB6AnZPiDv5bTbm332Pz7O9xVOtg5dc67qnykShfWkuoiDG7C
+	 Juld+BbCrCo8xnEZp9arL1rm+FYI4H103y2EfOHfxN7qYcVPu5YpXt4E7g9ZanfhBCtN1
+	 2HBV/V5zmq/wnK1KDsN4ydwEiRDKpHf2Ox0D+dQjGkJmPs79q194frr0SHpsubHlcs8dW
+	 W+36U5T7jUFGGu573GXnbnYOdSxevB9OO04kKCviSpzzBhLAgzwDdPKLIXLX84Kj2aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0EIN8Lr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRhFzVt2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F832606A31A
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 19:51:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1249F606A334
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 20:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0EIN8Lr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59DEE1F000D9;
-	Mon, 21 Dec 2026 19:51:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRhFzVt2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EA3D1F000D9;
+	Mon, 21 Dec 2026 20:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797882716;
-	bh=xNmqbhSl5oqPznRJogzGKDpo4CIm/vRVsl8YXVJCYDc=;
+	s=k20260515; t=1797883208;
+	bh=7OoxPrID4i5GbUHamRmc1cApm2/MhV46w+83eqcCdJk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B0EIN8LrsFM2Qk8j5fEMzjUknSap4RBW5G4ov9L/RrZhwLaPU0Zml6xUuUlVDZ1Oq
-	 DBnklkDSjHwwBTWo5sJ9WvY3THAoqNgb7NLYH7vXxdjLCjPfSWW+eKHc8+QXHEFlx+
-	 Sn/OJaQj1uOXNOpOK1XCtrgGF4asrcnIKPmm48528N30IHeRzb9tP4S90ElwgEhmEl
-	 ykU5mscBM7UMbUAKeruH+eyafJTBP9AefJ5YiuRKIk5HXPMtsRxbJqkh6hQmN9hHWx
-	 Y+nGTHl39Nt9+BGgxQjJAu3yimBW+/3flx8ZGQHfvuAPjegAbtygx6XmZYjFJFS2I+
-	 KOkDqDyC3ODHQ==
-Message-ID: <sashiko-outbox-283048@kernel.org>
+	b=HRhFzVt2VGsBKfofBAdwkvqeQ2psS4tzNgBeas+Mgz/pmO9GL4VfO6v1vjwj0SNCU
+	 WhMLBNo+Em0q/xJMdIs1TkSagTsb+KJn5H86hewl3y9XAfrZbk2Ka/1RZolS3+okl1
+	 ihiToMzzOeFClLRR10ablLBsdR8otmE96r4yDk2L98SOp25e+6pQ/rx0uyc2GJ5+Eg
+	 QawqrOvvseE72bPa9RsRAfqH4dvHiZLLmHmkIMF7gZbPkYXZxZK5zZBQ2tXu0OJigI
+	 MLNSYeAmsEesehgT4j7xYsUSYjgu4zvQTWHJBS+DDQmVdJPvf4TMdGhR0LBofq1CcY
+	 XC2zSwAkJE7lw==
+Message-ID: <sashiko-outbox-283105@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] bpf, sockmap: Restrict iter-context
- sockmap updates to iter/sockmap
+Subject: Re: [PATCH AUTOSEL 7.3-6.6] selftests/bpf: Test narrow read of
+ bpf_tcp_sock u64 fields
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-1027-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-1130-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-1027-sashal@kernel.org>
+ <20261221171316.1184659-1130-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,81 +61,111 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 19:51:55 +0000
+Date: Mon, 21 Dec 2026 20:00:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] bpf: missing backport prerequisites allow bypassing
-  may_update_sockmap()
-- [Medium] bpf: omitted companion selftest update breaks bpf_iter/unix
-  selftest
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/bpf: backport omits prerequisite
+  bpf_tcp_sock_is_valid_access() fix
 --
 
-commit e9c02625a93942d0e52b746df52f165cedd0cec9
-Author: Michal Luczaj <mhal@rbox.co>
+commit c8d30de0d163bb021f51f309d31ea9fde169b797
+Author: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-bpf, sockmap: Restrict iter-context sockmap updates to iter/sockmap
+selftests/bpf: Test narrow read of bpf_tcp_sock u64 fields
 
-This backport restricts sockmap and sockhash updates and deletes from
-BPF_TRACE_ITER tracing programs to iter/sockmap targets only.
+This commit adds two BPF verifier selftests checking that u32 loads at
+offset + 4 into struct bpf_tcp_sock's bytes_received and bytes_acked fields
+are rejected with "invalid tcp_sock access".
 
-Link: https://patch.msgid.link/20261107-sockmap-update-limit-iter-v3-2-7c0b=
-ad1ad036@rbox.co
+Link: https://patch.msgid.link/20261017143819.209510-2-jiayuan.chen@linux.d=
+ev
 
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> index 5f874979b8d75..8aaea7f236ac9 100644
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-> @@ -8969,6 +8969,7 @@ static bool may_update_sockmap(struct bpf_verifier_=
-env *env, int func_id)
->  {
->  	enum bpf_attach_type eatype =3D env->prog->expected_attach_type;
->  	enum bpf_prog_type type =3D resolve_prog_type(env->prog);
-> +	const char *afname =3D env->prog->aux->attach_func_name;
+> diff --git a/tools/testing/selftests/bpf/progs/verifier_sock.c b/tools/te=
+sting/selftests/bpf/progs/verifier_sock.c
+> index bf9f6fb6582ca..d96463f57e414 100644
+> --- a/tools/testing/selftests/bpf/progs/verifier_sock.c
+> +++ b/tools/testing/selftests/bpf/progs/verifier_sock.c
+> @@ -611,6 +611,54 @@ l1_%=3D:	r0 =3D *(u64*)(r0 + %[bpf_tcp_sock_bytes_ac=
+ked__end]);\
+>  	: __clobber_all);
+>  }
 > =20
->  	if (func_id !=3D BPF_FUNC_map_update_elem &&
->  	    func_id !=3D BPF_FUNC_map_delete_elem)
-> @@ -8979,7 +8980,8 @@ static bool may_update_sockmap(struct bpf_verifier_=
-env *env, int func_id)
->  	 */
->  	switch (type) {
->  	case BPF_PROG_TYPE_TRACING:
-> -		if (eatype =3D=3D BPF_TRACE_ITER)
-> +		if (eatype =3D=3D BPF_TRACE_ITER &&
-> +		    !strcmp(afname + strlen(BPF_ITER_FUNC_PREFIX), "sockmap"))
->  			return true;
->  		break;
->  	case BPF_PROG_TYPE_SOCK_OPS:
-
-[Severity: High]
-Can a BPF_PROG_TYPE_EXT program bypass this check because the prerequisite
-commits rejecting target-program iterators are missing from this tree?
-
-In this tree, bpf_iter_prog_supported() accepts prog->aux->dst_prog and
-bpf_check_attach_target() lets BPF_PROG_TYPE_EXT extend BPF_TRACE_ITER.
-Targeting a bpf_iter_sockmap subprog in iter/task_file or iter/unix makes
-check_attach_btf_id() inherit BPF_TRACE_ITER and BPF_PROG_TYPE_TRACING.
-
-That lets the extension pass may_update_sockmap() and mutate sockmaps or
-sockhashes without safe socket locking, while also clobbering the sockmap
-iterator target's cached btf_id via cache_btf_id().
-
-Upstream commits 7cc639dc45c5 ("bpf: Don't take an extension for an
-iterator program") and b83bacf2161d ("bpf: Don't take a program with a
-target program for an iterator") need to be backported ahead of this
-patch.
+> +SEC("cgroup/skb")
+> +__description("bpf_tcp_sock(skb->sk): narrow load of tp->bytes_received")
+> +__failure __msg("invalid tcp_sock access")
+> +__failure_unpriv
+> +__naked void skb_sk_tp_bytes_received_narrow(void)
+> +{
+> +	asm volatile ("					\
+> +	r1 =3D *(u64*)(r1 + %[__sk_buff_sk]);		\
+> +	if r1 !=3D 0 goto l0_%=3D;				\
+> +	r0 =3D 0;						\
+> +	exit;						\
+> +l0_%=3D:	call %[bpf_tcp_sock];				\
+> +	if r0 !=3D 0 goto l1_%=3D;				\
+> +	exit;						\
+> +l1_%=3D:	r0 =3D *(u32*)(r0 + %[off]);			\
+> +	r0 =3D 0;						\
+> +	exit;						\
+> +"	:
+> +	: __imm(bpf_tcp_sock),
+> +	  __imm_const(__sk_buff_sk, offsetof(struct __sk_buff, sk)),
+> +	  __imm_const(off, offsetof(struct bpf_tcp_sock, bytes_received) + 4)
+> +	: __clobber_all);
+> +}
+> +
+> +SEC("cgroup/skb")
+> +__description("bpf_tcp_sock(skb->sk): narrow load of tp->bytes_acked")
+> +__failure __msg("invalid tcp_sock access")
+> +__failure_unpriv
+> +__naked void skb_sk_tp_bytes_acked_narrow(void)
+> +{
+> +	asm volatile ("					\
+> +	r1 =3D *(u64*)(r1 + %[__sk_buff_sk]);		\
+> +	if r1 !=3D 0 goto l0_%=3D;				\
+> +	r0 =3D 0;						\
+> +	exit;						\
+> +l0_%=3D:	call %[bpf_tcp_sock];				\
+> +	if r0 !=3D 0 goto l1_%=3D;				\
+> +	exit;						\
+> +l1_%=3D:	r0 =3D *(u32*)(r0 + %[off]);			\
+> +	r0 =3D 0;						\
+> +	exit;						\
+> +"	:
+> +	: __imm(bpf_tcp_sock),
+> +	  __imm_const(__sk_buff_sk, offsetof(struct __sk_buff, sk)),
+> +	  __imm_const(off, offsetof(struct bpf_tcp_sock, bytes_acked) + 4)
+> +	: __clobber_all);
+> +}
 
 [Severity: Medium]
-Does this break the in-tree bpf_iter/unix selftest?
+Is this tree missing the prerequisite fix in bpf_tcp_sock_is_valid_access()?
 
-dump_unix() in tools/testing/selftests/bpf/progs/bpf_iter_unix.c calls
-bpf_map_update_elem() on a sockmap from an iter/unix program, and
-test_unix() in tools/testing/selftests/bpf/prog_tests/bpf_iter.c asserts
-that it loads.
+In this tree, bpf_tcp_sock_is_valid_access() still matches only the exact
+start offsets of bytes_received and bytes_acked rather than their full
+bpf_ctx_range():
 
-Upstream companion commit 271e7fdce958 ("selftests/bpf: Remove sockmap
-update from bpf_iter_unix") needs to be backported alongside this patch.
+net/core/filter.c:bpf_tcp_sock_is_valid_access() {
+    ...
+	switch (off) {
+	case offsetof(struct bpf_tcp_sock, bytes_received):
+	case offsetof(struct bpf_tcp_sock, bytes_acked):
+		return size =3D=3D sizeof(__u64);
+	default:
+		return size =3D=3D sizeof(__u32);
+	}
+}
+
+A u32 load at bytes_received + 4 or bytes_acked + 4 falls through to the
+default case and is accepted.  bpf_tcp_sock_convert_ctx_access() then has no
+matching case and emits 0 instructions, so bpf_convert_ctx_accesses() hits
+verifier_bug() and returns -EFAULT instead of "invalid tcp_sock access".
+
+Both new selftests will therefore fail and emit a kernel warning when run on
+this tree.  The prerequisite fix converting these cases to bpf_ctx_range()
+should be backported before or together with this commit.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-1027-sashal@kernel.org?part=3D1
+659-1130-sashal@kernel.org?part=3D1
