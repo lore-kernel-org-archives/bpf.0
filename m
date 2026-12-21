@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873395;
-	b=cPfmxnmMHnkipiPjcbsX7sqaStqEdxzki8pU+Jiq7oPDsw2PWm/LUbf1/h1apJV21Fq9
-	 PlMPYJCuLLCbngzsseZ/H5DgVqsMYlwfQ4edbELikCNLmbGVoShzB3xHPqzAHd6nwFkKP
-	 09SnrzR36S40y0Pxs691a1BPZN7cP916M6knIxIuN8/lyh6FsSEqM1zj3sJrisqP6uwKP
-	 gsSlVtUVwgncbjSZGH606GWOvUyz36BrglhT3NjhgLJbtTkmCC7+YiLaNgzFBqRSovlVT
-	 RaYVcEUs2T3ngPVBJWB1wZtZR9gKZStWOtpb93pb9bVMtYyg2SQIiXjmlU1dCRnG/YQ==
+	t=1797873512;
+	b=3okkPrKUcnhtgmEaz02rjzIp6aAJ0TEOQgnCh7k0Y6vlmDBgB7uhQoxdZWSabKgEaMFZ
+	 B8St/n9HHvvp0rP9UcXfzPwzWYjAxo3MyPFNylmrfhqAaZ2XsC2EV6snJta0Vnh4ZIZZL
+	 knF7/m0kg5WM3ZXq4FNvsBDWF4X8cT8v9hNJ2d3sQxH8dGB3aXA2bR9b2VUeD4mwiqbnc
+	 aHHb5sa++HEG+va8GCpBO4iHUpQ8GrPa8w/Xm7S1NNmk19VitBhmIGlp+ZRyeGqqsSd6a
+	 MqQwZO/cXy5suK0b3AD0qZlCzXF0MzI6E1L804B7XJjNneckgdMJACCb8H6mWjcF8WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873512;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
-	b=NaoEZFg2hFHiOCsO6Lc16HQpdMW1vqBUs/n19DbnS79I9F0yogPnBW1mBAFMXLLvwWbu
-	 lhNNeSZCGv7WODUGvtoE62WxXTJnbrjZ3a1JsWvB929LEvH4TC3AwwB899uChixVjUFxo
-	 ZT568bBkQqvWAff8E8FE8ztCI8lkds/WibjFgVtvos3M+GZoUctrQjSvk/hcjkdA0CP5i
-	 ffaKOAtzwmOEpZWEqM+cZpp733D5uGIRltYcgCvlzCgfFKYDhXz0eBpTaqNOsmNwGiUCM
-	 xwj5dkqZXlCl1GNZ/v4pvYssplClS8BGXCpNRQZadtxqpeftQjJMaqtF6CW4BO73X0w==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=U7+aBSO7IKCj/LI7yxL5iP1XDIRPLWM/8RGWy3LYmME=;
+	b=xRrJYKCFQOfLgZQ/0GvONVqru6bWo+cRhQ0bkt5EWwiNyWs5hDi8SJzK6Q5mJQjFjd6L
+	 QsWvrRFyyfD7QjaLz3fKuSVi/UDChUl1ZHZGh+g36MH8SnPcDw3KacyRZnyed39wTwh0l
+	 /3Ur1ZzHNelA/44zd8eQFKWfpsF1l1rmlAPiW/otoJChXZippdX0gf6y5EpqjhT8SchWl
+	 a4fHPugwoxxMoFuISLCd0DsgWEcp7gQN91b/eJLqb11MVXBuMh0oHf9qEpZ5qMTNQPZ7v
+	 ubuXxfabiuNylQS2HuF0f6v2tF3p+F8KLydXGDaTSP0TsoerHz5UdWLqhQ4y6wSMA9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciE+esdi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3FC606A64E;
-	Mon, 21 Dec 2026 17:16:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCA3606AB27;
+	Mon, 21 Dec 2026 17:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85FF81F000D9;
-	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciE+esdi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEA51F00ACA;
+	Mon, 21 Dec 2026 17:18:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873394;
-	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
+	s=k20260515; t=1797873512;
+	bh=U7+aBSO7IKCj/LI7yxL5iP1XDIRPLWM/8RGWy3LYmME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZQ4LEFcnmufOn57fKUO0VD4R0fFyQQU2jkxWE4Yxqj7BOmtAxu3LlzDdo5OL36M83
-	 jWnlqX0JPzVi/Mjb3r/x3ClxzepMPfzSoQCve39xP5YvHapjTwobbUo1XlVeki4OWn
-	 1SkZQxMaUAeSOvRLOL9vNkYB2Z5BSBz/IJtUki4NJLMeDXYCBZEJSq/2biAVA3YbCR
-	 65ey45+lc6bJVeXaqMbJpCB2fmeMSEwTv3id3sFgAIRfioltbh3MUtekbZJo7B8HCe
-	 TmPl0Hi4MnVqq++HvQDObynNUTzIsx4Zh/spZzuLeIxTCt/wt532w4s4DuEtjOIMbn
-	 FA1Jg1OMM0HMA==
+	b=ciE+esdiA9cU3AiSDnv0IUDImYXQTsEldo3/TR2AJwmlz70i/iVhw1JRcW9gp1R2e
+	 eHj1/A4EwuBHv/yKsPHn5RlU3RRsVyaocIiqF7AkryuU2jjPedOLG33Pb3X5RRaNlH
+	 yKQgdpxoyCVO+LiT+mHAkylAf9f+5a1iGSlV98OfwJeLm2RG24T/Fl1uZkr08LP1cM
+	 gDV2p0AfOpQEUG8gogAHzC+z2U0H0JS5aYim0O0ntxQA9ZdzYBhoSRwfxiJ0CrtRC+
+	 pTzPltlQcyPxijN56/n1O9e3U369xAlsQ8BCV5zaSt03diyaAGSROnkrtk1PmtQpcy
+	 iUtm31k3cBk4w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
+Cc: Johan Almbladh <johan.almbladh@anyfinetworks.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
+	daniel@iogearbox.net,
 	andrii@kernel.org,
-	shuah@kernel.org,
+	paulburton@kernel.org,
+	tsbogend@alpha.franken.de,
 	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test non-sleepable kfunc context
-Date: Mon, 21 Dec 2026 11:50:22 -0500
-Message-ID: <20261221171316.1184659-107-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] bpf, mips: Add JIT support for unconditional BSWAP
+Date: Mon, 21 Dec 2026 11:51:25 -0500
+Message-ID: <20261221171316.1184659-170-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,248 +71,331 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
 
-[ Upstream commit 8295510622f35cf5721d412ec7d3c223f929ebea ]
+[ Upstream commit 89d8e19811f2b18c273fe4056d193e82afaa6e1a ]
 
-A sleepable kfunc call can be rejected because the program itself is
-not sleepable or because a sleepable program is inside an active
-critical section.
+The unconditional BSWAP instruction from the eBPF v4 ISA was not
+implemented. This caused programs using the instruction to fall
+back to the interpreter.
 
-Exercise the two causes separately. Call a sleepable kfunc directly
-from a non-sleepable tracing program, then call it from a sleepable
-tracing program inside an RCU read-side critical section. Assert both
-the legacy verifier messages and the structured reasons.
+Implement the unconditional BSWAP instruction.
 
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
-Link: https://lore.kernel.org/bpf/2e42a1a2bf45f4d2aba7495bdc9f147558055740e2f3c8b9dae255f6c57fc13c@mail.kernel.org/
-Link: https://lore.kernel.org/r/20260924170646.2366016-6-memxor@gmail.com
-Link: https://lore.kernel.org/bpf/20260926133048.2962553-2-memxor@gmail.com
+Signed-off-by: Johan Almbladh <johan.almbladh@anyfinetworks.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260925231932.1063678-2-johan.almbladh@anyfinetworks.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "selftests/bpf: Test non-sleepable kfunc context" (upstream
-8295510622f3) be backported to 7.3.y?
+**Backport `89d8e19811f2` to the checked-out Linux v7.3.6 tree.** Both
+MIPS JITs reject an unconditional byte swap that the local verifier
+accepts. When interpretation is available, the whole program falls back
+to the interpreter. With `CONFIG_BPF_JIT_ALWAYS_ON=y`, an otherwise
+valid program containing that instruction fails to load with
+`-ENOTSUPP`. The eight-line fix removes that failure. Both patched
+backends cross-compiled successfully. [Runtime
+selection](/home/sasha/linux-cve/kernel/bpf/core.c:2671) · [Patch with
+v7.3.6 context](/tmp/mips-bswap-review.awtWTp4T/bswap-v7.3.6.patch)
 
-**Recommendation: yes.** This commit fixes no bug on its own; it is a
-test. But it is the test for a verifier change that 7.3.6 already
-carries, it applies cleanly, and it touches no kernel code. The only way
-it gets into 7.3.y is with an explicit pick. The 7.3 code it exercises
-matches mainline, so it should pass here too. I did not build or run the
-BPF selftests.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds verifier
-  failure tests for calling a sleepable kfunc where sleeping isn't
-  allowed.
-- **1.2 Tags:** author Kumar Kartikeya Dwivedi (memxor), committed by
-  Daniel Borkmann. Three `Link:` tags: a bpf-ci review mail, the v3 6/7
-  posting and the v4 1/3 posting. No Fixes:, Reported-by:, Tested-by: or
-  Cc: stable.
-- **1.3 Body:** a sleepable kfunc can be rejected for two reasons.
-  Either the program is not sleepable, or a sleepable program is inside
-  a critical section. The commit tests each reason on its own and checks
-  both the old verifier message and the new structured diagnostic text.
-- **1.4 Hidden fix?** No. It is purely a test.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `bpf, mips`. Action `Add`. The stated intent
+is to implement native code generation for unconditional BSWAP. |
+| 1.2 Tags | `Signed-off-by: Johan Almbladh
+<johan.almbladh@anyfinetworks.com>` and `Signed-off-by: Alexei
+Starovoitov <ast@kernel.org>`. The `Link` trailer points to the
+[original submission](https://patch.msgid.link/20260925231932.1063678-2-
+johan.almbladh@anyfinetworks.com). These are the complete trailers. |
+| 1.3 Body | The author identifies a missing eBPF v4 instruction in the
+MIPS JIT and reports interpreter fallback. The message gives no kernel
+release, crash, or individual user report. |
+| 1.4 Hidden fix | The subject describes added support. The local
+runtime establishes a functional consequence beyond the reported
+fallback: configurations that require JIT compilation reject the program
+load. [JIT requirement](/home/sasha/linux-cve/kernel/bpf/core.c:130) ·
+[Load failure](/home/sasha/linux-cve/kernel/bpf/core.c:2705) |
 
-## Phase 2: Diff
-- **2.1 Scope:** one file,
-  `tools/testing/selftests/bpf/progs/preempt_lock.c`, +26/-0. It adds
-  two `extern` kfunc declarations and two programs,
-  `non_sleepable_kfunc` and `sleepable_kfunc_in_rcu`.
-- **2.2 What changes:** both programs are expected to fail loading.
-  - `non_sleepable_kfunc` (plain fentry) must log "program must be
-    sleepable to call sleepable kfunc bpf_copy_from_user_str" and
-    "cannot be used in non-sleepable program".
-  - `sleepable_kfunc_in_rcu` (fentry.s) must log "is sleepable within
-    rcu_read_lock region" and "cannot be used in RCU read lock region".
-- **2.3 Category:** test coverage. No bug mechanism.
-- **2.4 Quality and risk:** both programs are marked "?" (not auto-
-  loaded). Nothing outside the selftest changes, so there is no kernel
-  runtime risk.
+### Phase 2 — Diff
 
-## Phase 3: Git history
-- **3.1 Blame:** the code being tested comes from upstream dac3b7a30d7e
-  "bpf: Report non-sleepable kfunc programs accurately". That is v3
-  patch 5/7 of the same series, and this test was 6/7.
-- **3.2 Fixes: tag:** none. The relevant link is the companion fix
-  dac3b7a30d7e, which is **already in this tree** as e86347ee1ec5a. It
-  came in as `Stable-dep-of: 9bdd5e7f5d83` ("bpf: Forbid sleeping in
-  hash map for_each callbacks").
-- **3.3 File history:** the test file in 7.3.6 already has the
-  neighbouring tests (`preempt_sleepable_kfunc`, faultable stack helper
-  contexts). The commit applies standalone.
-- **3.4 Author:** Kumar is the author of the verifier-diagnostics series
-  and a long-time BPF verifier contributor.
-- **3.5 Dependencies:** the only dependency is the companion fix, which
-  is present. `bpf_copy_from_user_str` (KF_SLEEPABLE | KF_PERFMON) and
-  `bpf_rcu_read_lock` both exist in `kernel/bpf/helpers.c`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `arch/mips/net/bpf_jit_comp32.c` and
+`arch/mips/net/bpf_jit_comp64.c` each gain four lines in `build_insn()`.
+Eight insertions, zero deletions, two backend implementations of the
+same operation. |
+| 2.2 Hunk behavior | On MIPS32, opcode `BPF_ALU64 \| BPF_END` goes from
+the unknown-opcode path to `emit_bswap_r64(ctx, dst, imm)` on a register
+pair. On MIPS64, the same change dispatches to the native 64-bit
+register helper. Both hunks affect compilation during program load.
+[MIPS32 dispatch](/home/sasha/linux-
+cve/arch/mips/net/bpf_jit_comp32.c:1634) · [MIPS64
+dispatch](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp64.c:803) |
+| 2.3 Mechanism | This is an opcode-dispatch omission. The verifier
+accepts widths 16, 32, and 64. The ISA specifies an unconditional swap
+for the `ALU64` encoding, so the new case correctly bypasses the host-
+endian test used by the adjacent conversion instructions.
+[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:19282) · [ISA
+definition](/home/sasha/linux-
+cve/Documentation/bpf/standardization/instruction-set.rst:438) |
+| 2.4 Quality | Both backends already use the selected helper for byte
+swapping. Each local helper is byte-identical to its counterpart in the
+candidate’s upstream parent. The verifier limits the immediate to the
+widths those helpers implement. Regression risk is low. |
 
-## Phase 4: Mailing list
-- **4.1 Revisions (`b4 dig -a`):** it started as v3 6/7 on 2026-09-24
-  and was respun as v4 1/3 on 2026-09-26. v4 is the version that was
-  applied.
-- **4.2 Thread:** five messages, including the v4 0/3 cover letter, 2/3
-  and 3/3 ("Correct Program Structure diagnostic context" plus its test,
-  not needed here) and the patchwork-bot "applied" reply.
-- **4.3 Bug report:** none, since this is a test.
-- **4.4 Series:** this test only depends on dac3b7a30d7e, which is
-  present.
-- **4.5 Stable discussion:** none in the thread. No objections or NAKs.
+### Phase 3 — Git history
 
-## Phase 5: Code semantics
-- **5.1 Code exercised:** `check_kfunc_call()` (the sleepable check),
-  `non_sleepable_context_description()` and `bpf_diag_ctx_forbidden()`.
-- **5.2 Kfunc check:** the sleepable check block in `check_kfunc_call()`
-  is **byte-identical** between 7.3.6 and upstream 8295510622f3.
-- **5.3 Diagnostics:** `kernel/bpf/diagnostics.c` differs from upstream
-  only by an unrelated new `bpf_diag_arg_type_plain()` and a
-  `diag_record_mod()` condition. `bpf_diag_ctx_forbidden()`,
-  `diag_context_name()` and the line-wrapping code are the same. So the
-  structured text comes out the same as upstream, including "non-
-  sleepable program" and "RCU read lock region".
-- **5.4 Context description:** 7.3.6 has one extra fallback string,
-  "callback running under rcu_read_lock". Neither test reaches it: the
-  RCU test has `active_rcu_locks` set, and the non-sleepable test fails
-  `in_sleepable()`, which returns "non-sleepable prog".
-- **5.5 Runner:** `prog_tests/preempt_lock.c` runs everything in the
-  file through `RUN_TESTS(preempt_lock)`, so the new programs are picked
-  up automatically.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame traces the adjacent endian cases to
+`eb63cfcd2ee8` on MIPS32 and `fbc802de6b10` on MIPS64, both first
+released in v5.16. The support gap began in v6.6, when `0845c3db7bf5`
+introduced unconditional BSWAP in the verifier and interpreter. That
+commit is an ancestor of local `HEAD`. |
+| 3.2 Fixes trailer | The candidate has no `Fixes` trailer. The
+introduction above was established from the interpreter change and
+release-tag ancestry. |
+| 3.3 Related changes | Local history includes `8110ba0977787`, which
+corrected zero extension for 16- and 32-bit swaps on older MIPS64 CPUs.
+The corrected helper is present. The candidate was submitted as patch 1
+of 2. |
+| 3.4 Author | Johan Almbladh is a listed MIPS BPF JIT maintainer,
+authored both backend introductions, and authored the MIPS64 zero-
+extension fix. Alexei Starovoitov is a listed BPF core maintainer and
+the candidate’s committer. [MIPS JIT maintainers](/home/sasha/linux-
+cve/MAINTAINERS:4851) · [BPF core maintainers](/home/sasha/linux-
+cve/MAINTAINERS:4918) |
+| 3.5 Dependencies | The existing local emitters supply everything the
+new cases call. Upstream signed-division work changed an adjacent call’s
+arguments, which affects textual patch context. Neither that work nor
+the companion jump patch is required to compile the backport. |
 
-## Phase 6: Local tree
-- **6.1 Tree:** v7.3.6. The upstream commit first appears in v7.4-rc1
-  and is not an ancestor of HEAD. The code under test (e86347ee1ec5a) is
-  present.
-- **6.2 Apply:** `git apply --check` of the upstream patch succeeds
-  cleanly.
-- **6.3 Already here?** No other test checks these strings. Neither new
-  test function exists in the tree yet.
+### Phase 4 — Mailing list
 
-## Phase 7: Subsystem
-- **7.1** BPF selftests: only built and run by people who run BPF
-  selftests (peripheral).
-- **7.2** BPF is very active. 7.3.y has many recent verifier backports,
-  so regression coverage is useful.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID. Its
+revision search found v1 only. The retrieved thread contains the cover
+letter and two patches, with no reviewer objection or stable nomination.
+The author reported zero `test_bpf` failures across 12 QEMU targets
+covering MIPS32 and MIPS64, r1/r2/r6, and both byte orders. The tested
+configuration included the series and an additional MEMSX patch. [Series
+cover letter](https://lore.kernel.org/bpf/20260925231932.1063678-1-
+johan.almbladh@anyfinetworks.com/) |
+| 4.2 Review recipients | `b4 dig -w` confirmed that the submission
+included MIPS JIT co-maintainer Paul Burton, BPF maintainers Alexei
+Starovoitov and Daniel Borkmann, and the BPF, Linux MIPS, and kernel
+mailing lists. The thread contains no independent `Reviewed-by` or
+`Tested-by`. |
+| 4.3 Bug report | The commit link resolves to the patch submission. The
+retrieved thread supplies author testing but no separate bug report or
+affected-user count. |
+| 4.4 Series context | Patch 2, `f4f496decae1`, implements `JMP32_JA`.
+Its diff concerns jump handling. The isolated BSWAP backport built
+without it or MEMSX. [Companion patch](https://lore.kernel.org/bpf/20260
+925231932.1063678-3-johan.almbladh@anyfinetworks.com/) |
+| 4.5 Stable discussion | Exact-subject searches returned no match on
+the stable list. A broader MIPS byte-swap search found discussion of the
+separate MIPS64 zero-extension fix. I found no stable-specific technical
+objection to this candidate. |
 
-## Phase 8: Impact and risk
-- **8.1 Who benefits:** stable testers and CI running BPF selftests.
-- **8.2 Trigger:** only by running the selftests.
-- **8.3 Failure modes:** no runtime effect on the kernel. The worst case
-  is a test failure, and that is unlikely since the exercised code
-  matches upstream.
-- **8.4 Risk vs benefit:**
+### Phase 5 — Code semantics and reachability
 
-| | Level | Why |
-|---|---|---|
-| Benefit | low to medium | Regression coverage for a verifier change
-already shipped in 7.3.6, which the tree currently doesn't test. |
-| Risk | essentially zero | Selftest-only change. |
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The modified function is `build_insn()` in each
+backend. The MIPS networking Makefile selects the implementation for the
+configured word size. [Backend selection](/home/sasha/linux-
+cve/arch/mips/net/Makefile:4) |
+| 5.2 Callers | The shared `build_body()` calls `build_insn()` for each
+instruction and propagates a negative return. `bpf_int_jit_compile()`
+calls `build_body()` and returns the program without setting `jited`
+when that pass fails. [Caller](/home/sasha/linux-
+cve/arch/mips/net/bpf_jit_comp.c:871) · [Compilation failure
+path](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp.c:941) |
+| 5.3 Callees | For 16- and 32-bit swaps, MIPS32 clears the upper
+register and MIPS64 zero-extends the result. Each backend has an
+existing full-width swap implementation for 64 bits. [MIPS32
+helper](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp32.c:599) ·
+[MIPS64 helper](/home/sasha/linux-
+cve/arch/mips/net/bpf_jit_comp64.c:274) |
+| 5.4 Userspace reachability | The ordinary single-program path is
+`BPF_PROG_LOAD` → `bpf_prog_load()` → `bpf_check()` →
+`__bpf_prog_select_runtime()` → `bpf_prog_jit_compile()` → MIPS JIT.
+Runtime selection returns `-ENOTSUPP` when JIT compilation is required
+and `jited` remains clear. This error propagates to the loader. [Load
+entry](/home/sasha/linux-cve/kernel/bpf/syscall.c:6410) · [Verifier
+handoff](/home/sasha/linux-cve/kernel/bpf/verifier.c:21746) · [Runtime
+decision](/home/sasha/linux-cve/kernel/bpf/core.c:2705) |
+| 5.5 Similar patterns | The local x86 JIT routes the unconditional
+encoding to its byte-swap implementation. The local interpreter
+explicitly implements all three widths. Both corroborate the MIPS
+dispatch change. [x86 JIT](/home/sasha/linux-
+cve/arch/x86/net/bpf_jit_comp.c:2197) · [Interpreter](/home/sasha/linux-
+cve/kernel/bpf/core.c:2141) |
 
-## Phase 9: Synthesis
-- **9.1 For:** the companion verifier change is already in 7.3.6, from
-  the same series. The test applies cleanly, touches no kernel code, and
-  the exercised verifier and diagnostics code matches upstream, so it
-  should pass.
-- **9.1 Against:** it fixes no bug, and the verifier change it covers is
-  about diagnostic accuracy rather than a crash or security issue.
-- **9.1 Not verified:** I did not build or run the BPF selftests (clang,
-  BTF and a booted 7.3.6 VM would be needed). Expected behaviour comes
-  from reading the code only.
-- **9.2 Stable rules checklist:**
-  1. Obviously correct: PASS (merged upstream; strings checked against
-     this tree).
-  2. Fixes a real bug: FAIL on its own. It is a test for a fix already
-     backported here.
-  3. Important issue: FAIL (test only).
-  4. Small and contained: PASS (+26 lines, one test file).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (clean).
-- **9.3 Exception category:** a selftest that goes with a fix already in
-  this tree, which stable usually accepts.
-- **9.4 Decision:** take it. It locks in behaviour that 7.3.y already
-  ships, at no runtime risk.
+### Phase 6 — Local applicability
 
-## Verification
-- [Phase 1] Read the commit message and tags: author SoB, Daniel
-  Borkmann SoB, three Link: tags; no Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Diff: one selftest file, +26, two "?" failure programs, two
-  kfunc externs.
-- [Phase 3] `git log -- preempt_lock.c` on origin/master found upstream
-  8295510622f3. `merge-base --is-ancestor` shows it is in v7.4-rc1 and
-  not in HEAD; dac3b7a30d7e is in v7.4-rc1 and not in v7.3.
-- [Phase 3] `git show e86347ee1ec5a` confirms the backport of
-  dac3b7a30d7e is in 7.3.6, marked Stable-dep-of 9bdd5e7f5d83.
-- [Phase 4] `b4 dig -a` shows v3 6/7, then v4 1/3 (applied). `b4 dig -m`
-  gave a five-message thread with no stable mentions and no objections.
-- [Phase 5] grep of `verifier.c` found both legacy messages in this tree
-  (lines 14119 and 14123).
-- [Phase 5] `diag_context_name()` returns "RCU read lock region" and
-  "non-sleepable program".
-- [Phase 5] The `check_kfunc_call()` sleepable block is identical to
-  upstream. The diagnostics.c differences are unrelated.
-  `non_sleepable_context_description()` has one extra fallback that
-  these tests don't reach.
-- [Phase 5] `helpers.c` has `bpf_copy_from_user_str` with KF_SLEEPABLE |
-  KF_PERFMON, and `bpf_rcu_read_lock` is present.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
-  upstream patch is clean.
-- NOT RUN: building and running `test_progs -t preempt_lock` on 7.3.6.
-  The expected pass is inferred from the code comparison only.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both backend files and their swap helpers exist. Both
+dispatch switches lack opcode `0xd7`. |
+| 6.2 Backport difficulty | Plain `git apply --check` rejected both
+upstream hunks because of the adjacent arithmetic calls. A three-way
+merge resolved both files cleanly. I verified that its output adds
+exactly the intended four lines per file, refreshed the patch context,
+and cross-compiled both resulting objects. [Verified v7.3.6
+patch](/tmp/mips-bswap-review.awtWTp4T/bswap-v7.3.6.patch) |
+| 6.3 Related fixes | The local MIPS64 zero-extension fix corrects the
+value emitted by the helper. Inspection of the switches and path-limited
+history confirmed that the unconditional instruction still cannot reach
+that helper in this checkout. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by the requested classification. The
+change is confined to the architecture-specific MIPS eBPF JIT. Its load
+failure matters to users of that backend. |
+| 7.2 Activity | The last 20 local `arch/mips/net` history entries
+include the MIPS64 byte-swap correction, a MIPS32 jump correction, JIT
+interface updates, and CPU errata work. The backends remain maintained.
+|
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | MIPS32 and MIPS64 systems using the eBPF JIT. MIPS
+selects `HAVE_EBPF_JIT` when `CPU_MICROMIPS` is disabled. I confirmed
+that both tested MIPS configurations accept
+`CONFIG_BPF_JIT_ALWAYS_ON=y`. [MIPS Kconfig](/home/sasha/linux-
+cve/arch/mips/Kconfig:71) · [BPF Kconfig](/home/sasha/linux-
+cve/kernel/bpf/Kconfig:58) |
+| 8.2 Trigger | An otherwise valid program reaches the JIT with an
+unconditional BSWAP. The failure is deterministic. An unprivileged
+caller can reach this path with an allowed program type, such as a
+socket filter, when system policy permits unprivileged BPF. Deployment
+frequency is unknown. [Load permission checks](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:2983) |
+| 8.3 Severity | **MEDIUM.** An affected program cannot load when the
+JIT is mandatory. With an available interpreter and fallback permitted,
+it can still execute with the specified byte-swap semantics. The
+evidence establishes a load failure and loss of native execution. |
+| 8.4 Risk–benefit | **High benefit for affected JIT-required loads, low
+regression risk.** The patch restores a valid operation through tested
+emitters and changes dispatch for one opcode. That functional benefit
+justifies the small backport. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** deterministic load failure, existing ISA
+semantics, corrected local helpers, author-reported QEMU coverage, and
+successful local cross-compilation. **Against:** architecture-specific
+reach, working fallback for eligible programs, and minor context drift.
+**Unverified:** field prevalence and runtime execution of this isolated
+backport on v7.3.6 hardware or QEMU. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Verified dispatch
+and helper semantics, upstream emulation results, and local builds. **2.
+Real user-visible bug — PASS.** A valid program load can fail. **3.
+Important issue — PASS.** A supported JIT-required configuration loses
+the ability to load affected programs. **4. Small and contained —
+PASS.** Eight insertions in two backend switches. **5. No new feature or
+API — PASS.** The userspace opcode and its meaning already exist in this
+tree. **6. Applies locally — PASS.** The context-adjusted patch passes
+`git apply --check` and builds. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | No exception category is needed. The ordinary
+functional-fix criterion applies. |
+| 9.4 Decision basis | Restoring successful program loads on JIT-
+required MIPS kernels is sufficient reason to backport the two dispatch
+cases independently. |
+
+### Verification
+
+- **Phase 1.** Located the exact subject on `origin/master` and
+  inspected the commit object, body, author, committer, and trailers
+  with `git show`.
+- **Phase 2.** Inspected the diff, both local switches, both swap
+  helpers, the shared narrow-width emitter, the verifier’s width check,
+  and the ISA definition. The candidate adds four lines per file.
+- **Phase 3.** Ran line-limited `git blame`, path-limited file and
+  author histories, `git show` on the ISA and helper fixes, and `git
+  merge-base --is-ancestor` against release tags and `HEAD`. Checked
+  maintainer roles against `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then fetched the
+  full three-message thread with `b4 mbox`. Direct web fetches failed,
+  but the retrieved mbox supplied the submissions and test report.
+  Queried the stable archive by exact subject and broader terms. The
+  local `lib/test_bpf.c` and the candidate revision each contain eight
+  unconditional BSWAP test cases. [Local test cases](/home/sasha/linux-
+  cve/lib/test_bpf.c:8137)
+- **Phase 5.** Semcode was unavailable. Traced callers, error
+  propagation, interpreter handling, and sibling backend dispatch
+  directly in the local source.
+- **Phase 6.** Confirmed the exact kernel tag and Makefile version.
+  Tested the original diff, reduced-context application, and three-way
+  merging on temporary copies. Verified the merged files byte-for-byte
+  against the copies used to build. The refreshed patch passed `git
+  apply --check --whitespace=error`.
+- **Phase 7.** Checked the architecture Makefile, `MAINTAINERS`, and the
+  last 20 path-limited subsystem history entries.
+- **Phase 8.** Verified the syscall permission gates and JIT-required
+  error path. Enabled `BPF_JIT_ALWAYS_ON` in temporary configurations
+  derived from `econet_en751221_defconfig` and `loongson3_defconfig`.
+  Clang produced the patched big-endian MIPS32 and little-endian MIPS64
+  objects.
+- **Phase 9.** Applied the local stable rules to the verified load
+  failure, exact diff, and test evidence. The local checks cover
+  compilation. Runtime coverage comes from the author’s combined-series
+  QEMU tests.
 
 **YES**
 
- .../selftests/bpf/progs/preempt_lock.c        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ arch/mips/net/bpf_jit_comp32.c | 4 ++++
+ arch/mips/net/bpf_jit_comp64.c | 4 ++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/progs/preempt_lock.c b/tools/testing/selftests/bpf/progs/preempt_lock.c
-index 81c459435680d..955391da326ab 100644
---- a/tools/testing/selftests/bpf/progs/preempt_lock.c
-+++ b/tools/testing/selftests/bpf/progs/preempt_lock.c
-@@ -6,6 +6,8 @@
- #include "bpf_experimental.h"
- 
- extern int bpf_copy_from_user_str(void *dst, u32 dst__sz, const void *unsafe_ptr__ign, u64 flags) __weak __ksym;
-+extern void bpf_rcu_read_lock(void) __ksym;
-+extern void bpf_rcu_read_unlock(void) __ksym;
- 
- SEC("?tc")
- __failure __msg("BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region")
-@@ -179,6 +181,30 @@ int preempt_sleepable_kfunc(void *ctx)
- 	return 0;
- }
- 
-+SEC("?fentry/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("program must be sleepable to call sleepable kfunc bpf_copy_from_user_str")
-+__msg("cannot be used in non-sleepable program")
-+int non_sleepable_kfunc(void *ctx)
-+{
-+	u32 data;
-+
-+	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("kernel func bpf_copy_from_user_str is sleepable within rcu_read_lock region")
-+__msg("cannot be used in RCU read lock region")
-+int sleepable_kfunc_in_rcu(void *ctx)
-+{
-+	u32 data;
-+
-+	bpf_rcu_read_lock();
-+	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
-+	bpf_rcu_read_unlock();
-+	return 0;
-+}
-+
- int __noinline preempt_global_subprog(void)
- {
- 	preempt_balance_subprog();
+diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp32.c
+index 15a2a153dc873..c181cdc83f8fe 100644
+--- a/arch/mips/net/bpf_jit_comp32.c
++++ b/arch/mips/net/bpf_jit_comp32.c
+@@ -1631,6 +1631,10 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
+ 	case BPF_ALU64 | BPF_MOD | BPF_X:
+ 		emit_divmod_r64(ctx, dst, src, BPF_OP(code));
+ 		break;
++	/* dst = bswap(dst) */
++	case BPF_ALU64 | BPF_END:
++		emit_bswap_r64(ctx, dst, imm);
++		break;
+ 	/* dst = htole(dst) */
+ 	/* dst = htobe(dst) */
+ 	case BPF_ALU | BPF_END | BPF_FROM_LE:
+diff --git a/arch/mips/net/bpf_jit_comp64.c b/arch/mips/net/bpf_jit_comp64.c
+index 6681ccac9dd9e..ce5f0a82288a2 100644
+--- a/arch/mips/net/bpf_jit_comp64.c
++++ b/arch/mips/net/bpf_jit_comp64.c
+@@ -800,6 +800,10 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
+ 	case BPF_ALU64 | BPF_MOD | BPF_X:
+ 		emit_alu_r64(ctx, dst, src, BPF_OP(code));
+ 		break;
++	/* dst = bswap(dst) */
++	case BPF_ALU64 | BPF_END:
++		emit_bswap_r64(ctx, dst, imm);
++		break;
+ 	/* dst = htole(dst) */
+ 	/* dst = htobe(dst) */
+ 	case BPF_ALU | BPF_END | BPF_FROM_LE:
 -- 
 2.53.0
 
