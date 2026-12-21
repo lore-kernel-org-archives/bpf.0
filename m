@@ -1,84 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852541;
-	b=BvsGLKWIOhSDIUecm5dtomRPjWgCkytYNy6qPZkDQY+0a0gTOlZjQEhw2kezFb4hby6/
-	 ojRndK6zNrnLt6O+aP5yJ9/f6vjNRItHPWcbKC0uG+zCOvxvPlOoPqGjgJkC0rTCi3kP5
-	 Dnf2XtM5VnGKoL9NhrJG9GKaAVFThOQ111xaq+JaTnoyfP47cMuYl7PNV12eivm3/VXD3
-	 TCDcVcx3Li+w5mmys7ZxFSRVsfOaORyghgxoNsDwGED/f9EuB4kCf9jBR61j0adNo+lts
-	 BSwKQqltj+wll+VWgdmjXUZjcLr4mu4xttBLEVzU9/W3vUxN5Kiu3aZlWsNV6Z0HNVw==
+	t=1797852941;
+	b=tivVYhL+yhzBubxEpu9MrdEUONc3TweYYt/qkEuMrQZN9mCyYlusWt2AoIYbvnTWBaAx
+	 33fu5HS9CYoaUK7HeJVv930F3bY6CbreG67JdjgddsUhJV+Ovf5EhAZHU32ibPe9/cHia
+	 NR7BRKhF/MgZf8EzUTOUja4cYzWJrdAfhZCUXyQvHftD5HieCfPB3iJLOcevbU1S/82VW
+	 ukDlU5vkl2+glAsLm+4Val8XSZegdXVmzBdlg9K5UsZ9XMrXuOFiGStj8IMh85NfjViIc
+	 cUzOFHBTJ5AQtzLBN/tYNJ9Abk5/6fpw/Kb7WyB0EFS6/mKbgUZZFOoOEI07oG9sA6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852541;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:Message-ID:From:To:Cc:Subject:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=crn0X78SLeuASiGNCLjpuXDVbotEFWvSLNkOB5c7GtM=;
-	b=rNnAbp/ej3+N1NAueOXYZ/oW9Qrwnq8qdK3dZUBDVvuXAE59kxPmSmVvmivMK1C3oQKF
-	 Ziaso+4vDP9BtXClFc4BSgK6ivt5jbvNu7r/ZY5iUG7key3dztEE64rBZGHsz3qBt0wTO
-	 uPLYDg8YxCwlM4P6rrLwEpd5WOsV0ehlnTuF0C5HIFbw+ykx6SGv0Q3BX4KNmPKtK/8kQ
-	 4142rfXYkOc8lcKFVvkdb5GUvLcMm/KhnHc/SX72tnRVkj0425dyg61/OH7mh89DFczRO
-	 s9YGXejrsvBZNdK7tV5lfl5A5Ig5CQWz9dBkIzHWySJ5T0hqplvMUsAkZIxrI/oVhpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852941;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=0yKG6KGENxMEF/VHW11nMR6+HWoYyDS73/FWX/fqoPU=;
+	b=ccgOb+XPemnaX9iwHkCTdI6QZwis6kOItsaDBwElX/rttsm4a+WTAO3XVm8RCmmwQLbG
+	 SN+gE/otyrNlconq83XJXre/wH22XmaUQPWqQp54s/SAm3P4+BN4IJxNC6mMoIX93QuMf
+	 B6nW9nA0TutA8vlvkua35tVY79MKl5AkWJbf4715Dn9mQBu3hU9Pu49JMFmN6ERUFoiM4
+	 V9sLf73zkms7F867WebRs7GnVlHKDCRLsqs1qAx1VTFSRIPnOVjV/DI+hOdtQ5/rFHoc0
+	 asnU9LNMkTuzNaFjfwRJ2U2xCaC+YMVMLPJ2T1qxNageR7X9UMRDm3KiozxPsd1gKhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=velvetcuriosity.com;
-	spf=pass smtp.mailfrom=cf-bounce.velvetcuriosity.com;
-	dkim=pass header.d=velvetcuriosity.com header.i=@velvetcuriosity.com header.a=rsa-sha256 header.s=cf-bounce header.b=MyDGN1rn;
-	dkim=pass header.d=cloudflare-smtp.org header.i=@cloudflare-smtp.org header.a=rsa-sha256 header.s=cf2024-1 header.b=FCCY11zZ;
-	arc=none smtp.remote-ip=104.30.16.173
-Received: from bg-bhd.cloudflare-smtp.org (bg-bhd.cloudflare-smtp.org [104.30.16.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDDF606A31A
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 11:29:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDDF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=velvetcuriosity.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.velvetcuriosity.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=velvetcuriosity.com header.i=@velvetcuriosity.com header.a=rsa-sha256 header.s=cf-bounce header.b=MyDGN1rn;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-smtp.org header.i=@cloudflare-smtp.org header.a=rsa-sha256 header.s=cf2024-1 header.b=FCCY11zZ
-DKIM2-Signature: i=1; m=1; t=1797852540; d=velvetcuriosity.com; mf=PGIxYXVr
-	aWhncXUyaWo1ZDV5N3VrbWpyZGIyZnlocXVhaHYyYXQ2anNxaXI2YWdhdWQ0dXFAY2YtYm91
-	bmNlLnZlbHZldGN1cmlvc2l0eS5jb20+; rt=PGJwZkB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:NIoQo+5JVudaWqhK0/82vME1Ptt7roBQYPGSU8kURHaq9whLmL15
-	umzpba+bjL27UFjbERSSjjDH6eRWmHKjrqxgFciJkKGfwok/GjX6d798wxzLaFaIYWjpEcqV
-	wvfXJC4l/jbKx/mucIBvz9tCbzwuDe6rUbRTj8rquJ3oVH+Zeqjrjwj4iM/BwrE9Yf8scgwo
-	Gu1nNqlW9Si5zdnH39FeNzEsgfJnHQvNHN0PnC0plpV4sHKWndXA/hHfTuPOnuWnz9amiLov
-	LCwX+h7Z/aDuatKpvHKNSeb2QTFJejgQIhiEbRk9Ho4M6+dl1Z8lLYJ3ur+ogc7RDxGioayW
-	pg==;
-Message-Instance: m=1; h=sha256:2qzni83lGb3IAMQtMpH4gXvzVafg4OQci+7pKqX3
-	s84=:pc3sroNc5VSQaYlLFG+nkXuNBdqvrY/Lg7qxBIToJTY=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=velvetcuriosity.com; c=relaxed/relaxed;
-	h=Date:Subject:Cc:To:From:Feedback-ID:from:reply-to:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1797852540; x=1798457340; bh=
-	crn0X78SLeuASiGNCLjpuXDVbotEFWvSLNkOB5c7GtM=; b=MyDGN1rngf0v8bZOhmz+uD15k9R
-	8k78b5Slt7Nyns/dPwE8A3Xy1PrBdH62yOTKrCd7usJiXzGH3Yo7Mx8d+BbHw0xTKOjnEz1POxX
-	DT4m5ZCDdJAngWfAT4s8mEWX2zMYYXdM5kWwLoXyvRm1SyHmT9qGTHBjfA6zPXuVZ//ot4oAwVY
-	LKG/6Zz7S1/vf98IYZ7rlwUuRGUM24LEXqpqIFKcJUjNkyZp70E+L5Qn0XoE58Y2viA7hIXK62W
-	8+IAIB4PRR1Yn18NRjRu/JWq3ME8ZXL7YnwJEADu6aNEUhSu6YIp5tIbIlyrVb/3Lrytez5Wp1y
-	/idNeFN95MGMzTg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.org; c=relaxed/relaxed;
-	h=Date:Subject:Cc:To:From:Feedback-ID:from:reply-to:resent-date
-	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1797852540; x=1798457340; bh=
-	crn0X78SLeuASiGNCLjpuXDVbotEFWvSLNkOB5c7GtM=; b=FCCY11zZmy4MB/aYOBEv+TOXLNN
-	9ThNvlIdggXucia1qP4naOGPJy9E/f9kdSWaHRTbQEkmKUw3nFUrcpZuqN/eJ+TtPTScZKAZ33p
-	yXLQnabnVynAL3fbwexgFncGsSG1HppYeTSxcviX9VZBTIj/1cd3hnXl3dPYfkBXKHVAvBlMjix
-	LJQ085fWBXz5q/k+kVfbeq7bUC3kiws5jcZsEnFEd0U1AraM6ug7hpK5jH+ETXqZVbc7vGP8CHW
-	kNgnlA5e6IJg9BeouEh9BoZIx2APcUJrVO58elIpvxmfsHccScR2IFsZS42fnFUw6GcetKuadmK
-	Ivtng0DuRuLZ0oQ==;
-Feedback-ID: velvetcuriosity.com:5:6:Cloudflare
-Message-ID: <24stIfQpZ6oxQ5dw3mF37h0MQo3HBHnnoVfh@velvetcuriosity.com>
-From: jan@velvetcuriosity.com
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>,
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0EC5C606A6A4;
+	Mon, 21 Dec 2026 11:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC5C606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8AxS_AHDylrRtMqAA--.51014S3;
+	Mon, 21 Dec 2026 19:35:35 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxxMwADylr2ew_AA--.33676S2;
+	Mon, 21 Dec 2026 19:35:30 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: BPF: Advertise JIT support for kfunc
+ ret_reg_pair
+To: Yangyang Lian <lianyangyang@kylinos.cn>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Yonghong Song <yonghong.song@linux.dev>,
  Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Subject: [BUG] bpf: unbounded flexible-array walks bypass BPF_PROBE_MEM
-Date: Mon, 21 Dec 2026 11:28:35 GMT
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Hengqi Chen <hengqi.chen@gmail.com>, Huacai Chen <chenhuacai@kernel.org>
+Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-kselftest@vger.kernel.org
+References: <20261221092112.602204-1-lianyangyang@kylinos.cn>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <b430676f-d670-02ae-05ef-1ed2185c811a@loongson.cn>
+Date: Mon, 21 Dec 2026 19:35:28 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -88,115 +60,83 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=fixed
+In-Reply-To: <20261221092112.602204-1-lianyangyang@kylinos.cn>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
 Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:qMiowJDxxMwADylr2ew_AA--.33676S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7Zr47CF48Zw1kJFy8WFWkZrc_yoW8uFy8pF
+	WfGw4Ykr1DGr43JFn7Xa1jqr4fAFy3XFW5Kr10kryDuwnxJrWIyr4fKayq9as8u34rWFWY
+	vw4xXa9xCa1DAacCm3ZEXasCq-sJn29KB7ZKAUJUUUUx529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUPab4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2kKe7AKxVWUAVWUtwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
+	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
+	AVWUtwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
+	8JMxk0xIA0c2IEe2xFo4CEbIxvr21lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
+	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67
+	AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIY
+	rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14
+	v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8
+	JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcbAwUU
+	UUU
 
-Source-checked commits (2026-12-20):
-- bpf/bpf-next.git: 6eb627effe3d01088c29ad34b9d9434141efd8a3
-- bpf/bpf.git:      db76e4b3b62c3466ba829ce49da26324be6ae1f2
-- torvalds/linux:   87b69755cfd30f028f8f8822a7f1ea88036f7d88 (7.4)
+On 12/21/26 5:21 PM, Yangyang Lian wrote:
+> The verifier rejects a kfunc returning more than 8 bytes unless the JIT
+> declares support for the R0:R2 return register pair. LoongArch already
+> satisfies the ABI requirement: BPF_REG_2 maps to A1, which is the second
+> integer return register per the LoongArch psABI, so the upper half of a
+> 16-byte return naturally lands in BPF R2 and needs no extra move. The
+> lower half is covered by the existing a0 -> BPF R0 (a5) move emitted
+> after every call.
+> 
+> Opt in by overriding bpf_jit_supports_kfunc_ret_reg_pair() to return
+> true, like arm64 and riscv64 do. Enable the aggregate_ret_kfunc_precise
+> selftest on LoongArch and allow the i128 kfunc in bpf_testmod there so
+> the new capability is covered.
+> 
+> Testing:
+>    On LoongArch64, with the selftest enabled but without the override:
+>      # ./test_progs -n 2/12
+>      aggregate_ret/aggregate_ret_kfunc_precise:FAIL
+>        "kfunc bpf_kfunc_call_test_i128 with >8-byte return is not
+>         supported by JIT" (-EOPNOTSUPP)
+> 
+>    With the override:
+>      # ./test_progs -n 2/12
+>      aggregate_ret/aggregate_ret_kfunc_precise:OK
+>      Summary: 1/1 PASSED, 1 SKIPPED, 0/0 FAILED
+> 
+> Signed-off-by: Yangyang Lian <lianyangyang@kylinos.cn>
+> ---
+>   arch/loongarch/net/bpf_jit.c                            | 5 +++++
+>   tools/testing/selftests/bpf/progs/aggregate_ret_kfunc.c | 2 +-
+>   tools/testing/selftests/bpf/test_kmods/bpf_testmod.c    | 4 ++--
 
-Line numbers below refer to bpf-next unless noted.
+Please split this into two patches:
+one for the JIT changes and one for the selftests.
 
-Summary (static source audit only; no live reproducer or patch yet):
-btf_struct_access() passes walk_flex_arrays = !type_is_alloc(reg->type)
-to btf_struct_walk() (kernel/bpf/btf.c:8226-8228; 8146-8148 in bpf.git),
-permitting walks with no object-size bound into trailing nelems == 0
-arrays of BTF_KIND_INT or non-zero-sized BTF_KIND_STRUCT /
-BTF_KIND_UNION on PTR_TO_BTF_ID | PTR_TRUSTED, PTR_TO_BTF_ID | MEM_RCU,
-and CONST_PTR_TO_MAP (simulated as PTR_TO_BTF_ID with flag 0).
+Usually, the loongarch-next tree takes the JIT patches,
+while the bpf-next tree takes the selftest patches.
 
-btf_struct_access() never marks the dereference itself fault-prone.
-Because bpf_may_fault_on_deref() (include/linux/bpf_verifier.h:
-2737-2745) returns false for those three types:
+For now, please submit the JIT patch to the loongarch
+and bpf lists.
 
-1. Plain BPF_LDX reads are not rewritten to BPF_PROBE_MEM /
-   BPF_PROBE_MEMSX in bpf_convert_ctx_accesses()
-   (kernel/bpf/fixups.c:2088-2101; CONST_PTR_TO_MAP also fails
-   bpf_is_ptr_to_mem_or_btf_id()).
-2. BPF_STX | BPF_ATOMIC (imm == BPF_LOAD_ACQ) loads are not rejected by
-   is_load_acq_unsafe() (kernel/bpf/verifier.c:5568-5582; called via
-   atomic_ptr_type_ok() from check_atomic_load() at 8264-8281).
-3. ARG_PTR_TO_MEM | MEM_RDONLY helpers such as bpf_ringbuf_output()
-   (raw memcpy() at kernel/bpf/ringbuf.c:628) accept
-   PTR_TO_BTF_ID | PTR_TRUSTED with a constant non-negative offset via
-   check_helper_mem_access() (kernel/bpf/verifier.c:8550-8552). For
-   trailing BTF_KIND_INT flex arrays, btf_struct_walk() returns
-   WALK_SCALAR with no flex-array size check (kernel/bpf/btf.c:
-   7919-7920; bounded by check_mem_size_reg()'s BPF_MAX_VAR_SIZ in the
-   verifier and, for bpf_ringbuf_output(), by
-   round_up(size + BPF_RINGBUF_HDR_SZ, 8) <= ringbuf_total_data_sz(rb)).
-   For struct/union flex arrays, it wraps (off - moff) % t->size and
-   checks element layout (kernel/bpf/btf.c:7922-7926), so multi-element
-   copies of fixed-size elements fail while a single-field copy (or
-   single-element copy for unpadded single-member structs / multi-member
-   unions with a scalar first member) at a wrapped offset still reaches
-   memcpy().
+It is also recommended to send the selftest patch as
+[PATCH RFC] to the loongarch list only (without the bpf
+list) so reviewers can easily test it.
 
-bpf-next far-offset check (incidental):
-check_load_mem() (kernel/bpf/verifier.c:8091-8098) checks
-offset_is_far(&regs[insn->src_reg]) (reg_smin <= -BPF_MAX_VAR_OFF or
-reg_smax >= BPF_MAX_VAR_OFF, BPF_MAX_VAR_OFF = 512 MiB). It misses
-register offset ranges strictly inside
-(-BPF_MAX_VAR_OFF, BPF_MAX_VAR_OFF), passes only
-&regs[insn->src_reg] (ignoring insn->off in [S16_MIN, S16_MAX]), and
-does not cover check_helper_mem_access(). (CONST_PTR_TO_MAP also
-fails its PTR_TO_BTF_ID check, though reachable offsets are
-0 <= insn->off <= 32767, far below 512 MiB.) bpf.git and 7.4 do not
-have offset_is_far().
+Once the JIT patch lands in bpf-next (i.e., after the
+trees converge), please formally send the selftest patch
+with [PATCH bpf-next] in the subject to bpf@vger.kernel.org.
 
-Candidate types:
-- PTR_TRUSTED (constant register offset up to BPF_MAX_VAR_OFF - 1;
-  variable reg_smax is also capped by offset_is_far() on bpf-next, not
-  on bpf.git/7.4; plus insn->off up to S16_MAX = 32767 for BPF_LDX /
-  BPF_LOAD_ACQ):
-  mm_struct (iter/tp_btf/lsm), Qdisc (tp_btf/struct_ops), neighbour
-  (tp_btf), io_uring_cqe (tp_btf), lsm_ctx (lsm/*), pid (tp_btf),
-  posix_acl (lsm/*). (Only BTF_KIND_INT tails hit the early
-  size-unchecked WALK_SCALAR return above; pid and posix_acl are
-  BTF_KIND_STRUCT.)
-- MEM_RCU (same offset bound; in_rcu_cs(env), CONFIG_NUMA_BALANCING):
-  numa_group.
-- CONST_PTR_TO_MAP (insn->off only, up to S16_MAX = 32767):
-  bpf_bloom_filter, bpf_queue_stack. For maps <= 32 KiB on 4K pages,
-  __bpf_map_area_alloc() tries kmalloc_node() with __GFP_NORETRY
-  (falling back to vmalloc on failure); reads at 0x7ff8 past a small
-  map are normally direct-map OOB (slab/page-allocator) rather than a
-  page fault unless that fallback or an unmapped page boundary is hit.
+Also, when preparing the selftest patch, please enable all
+the remaining related test cases.
 
-Privilege & threat model:
-Requires CAP_BPF + CAP_PERFMON (or CAP_SYS_ADMIN) in init_user_ns, or a
-delegated bpf_token with those capabilities in token->userns and
-passing security_bpf_token_capable() (kernel/bpf/token.c:12-28). Kernel
-BTF via check_ptr_to_btf_access() also requires gpl_compatible
-(kernel/bpf/verifier.c:7223-7228; check_ptr_to_map_access() at
-kernel/bpf/verifier.c:7399-7462 does not check it). lsm/* hooks require
-CONFIG_BPF_LSM with "bpf" active. No new confidentiality impact over
-CAP_PERFMON; potential oops/panic only if a read hits an unmapped page
-(KASAN-only crashes are out of scope).
+Thanks,
+Tiezhu
 
-Possible fix direction:
-Propagate an optional (NULL-checked for btf_struct_ids_match())
-bool *may_fault from btf_struct_walk()/btf_struct_access() (set upon
-entering the flexible tail; defensively also check max_off + size >
-t->size or overflow) through check_mem_access(). When set:
-- In check_load_mem(), for BPF_LDX, save a fault-prone ptr_type via
-  save_aux_ptr_type() so bpf_convert_ctx_accesses() rewrites the load
-  to BPF_PROBE_MEM / BPF_PROBE_MEMSX. For CONST_PTR_TO_MAP, either save
-  PTR_TO_BTF_ID | PTR_UNTRUSTED (which rejects converging faulting and
-  non-faulting CONST_PTR_TO_MAP or other non-mem/non-btf_id loads on
-  the same insn with -EINVAL) or extend bpf_is_ptr_to_mem_or_btf_id()
-  (also used in save_aux_ptr_type() merging, where non-faulting
-  CONST_PTR_TO_MAP + PTR_TO_BTF_ID | PTR_TRUSTED would merge to plain
-  PTR_TO_BTF_ID and rewrite to BPF_PROBE_MEM) and add a
-  CONST_PTR_TO_MAP case in reg_type_mismatch_ok() returning
-  !bpf_may_fault_on_deref(type) so converging types cannot drop
-  PTR_UNTRUSTED or hit verifier_bug_if().
-- Reject may_fault when BPF_CLASS(insn->code) != BPF_LDX (or return it
-  to check_atomic_load() for BPF_LOAD_ACQ), and reject may_fault when
-  value_regno < 0 in check_ptr_to_btf_access().
-
-Disclosure (Documentation/process/generated-content.rst):
-Analysis and report text were drafted with AI/tool assistance and
-reviewed against upstream source at the commits above before sending.
-Fixes: has not yet been bisected.
