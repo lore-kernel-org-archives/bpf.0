@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852941;
-	b=tivVYhL+yhzBubxEpu9MrdEUONc3TweYYt/qkEuMrQZN9mCyYlusWt2AoIYbvnTWBaAx
-	 33fu5HS9CYoaUK7HeJVv930F3bY6CbreG67JdjgddsUhJV+Ovf5EhAZHU32ibPe9/cHia
-	 NR7BRKhF/MgZf8EzUTOUja4cYzWJrdAfhZCUXyQvHftD5HieCfPB3iJLOcevbU1S/82VW
-	 ukDlU5vkl2+glAsLm+4Val8XSZegdXVmzBdlg9K5UsZ9XMrXuOFiGStj8IMh85NfjViIc
-	 cUzOFHBTJ5AQtzLBN/tYNJ9Abk5/6fpw/Kb7WyB0EFS6/mKbgUZZFOoOEI07oG9sA6Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852941;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=0yKG6KGENxMEF/VHW11nMR6+HWoYyDS73/FWX/fqoPU=;
-	b=ccgOb+XPemnaX9iwHkCTdI6QZwis6kOItsaDBwElX/rttsm4a+WTAO3XVm8RCmmwQLbG
-	 SN+gE/otyrNlconq83XJXre/wH22XmaUQPWqQp54s/SAm3P4+BN4IJxNC6mMoIX93QuMf
-	 B6nW9nA0TutA8vlvkua35tVY79MKl5AkWJbf4715Dn9mQBu3hU9Pu49JMFmN6ERUFoiM4
-	 V9sLf73zkms7F867WebRs7GnVlHKDCRLsqs1qAx1VTFSRIPnOVjV/DI+hOdtQ5/rFHoc0
-	 asnU9LNMkTuzNaFjfwRJ2U2xCaC+YMVMLPJ2T1qxNageR7X9UMRDm3KiozxPsd1gKhQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0EC5C606A6A4;
-	Mon, 21 Dec 2026 11:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC5C606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8AxS_AHDylrRtMqAA--.51014S3;
-	Mon, 21 Dec 2026 19:35:35 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxxMwADylr2ew_AA--.33676S2;
-	Mon, 21 Dec 2026 19:35:30 +0800 (CST)
-Subject: Re: [PATCH] LoongArch: BPF: Advertise JIT support for kfunc
- ret_reg_pair
-To: Yangyang Lian <lianyangyang@kylinos.cn>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Yonghong Song <yonghong.song@linux.dev>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Hengqi Chen <hengqi.chen@gmail.com>, Huacai Chen <chenhuacai@kernel.org>
-Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev,
- linux-kselftest@vger.kernel.org
-References: <20261221092112.602204-1-lianyangyang@kylinos.cn>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <b430676f-d670-02ae-05ef-1ed2185c811a@loongson.cn>
-Date: Mon, 21 Dec 2026 19:35:28 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797854255;
+	b=kVPzz07pIgsA71QfiHOgv7OkZQyMpINEP1l1JjWdjMkDthAsj6Idw4moS/ckXTC14Nyf
+	 Zo7PPgtKL3pCoaHkoA0KWl0bhQei5ohgJsPlPqrU/9eiAbDpl4O875ja7QpD6VlBj0qgG
+	 Z2i6eoGzHiPBG9fyCSePiWKm4uR3RQMpTCV+0JTjOnixjkEuIKPcDirqqCml/EkravBru
+	 IHnBXg13AQViz12khHSm6gIr+Yca9AKPXbKSJ7VRbCrri93vdEVLxGaPYuj9c4rp+3g+5
+	 e0MqpvBhReX7E90tO/3ETySP7VQRKrrVv2GLRJ8dAsMf8VNZXh4HT4RF/snCynm2+mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854255;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
+	b=SsJn45aOhcvma+x8e0d+4vtU+WNwjAfjK5/jiawlKAfqnN1XeESNJuWV9HuvhfE2a+Q9
+	 DIxQejYgzC9fWWjandAG+lyPdPu4ngZxMgkrREezeS1SrfLUawY3Uc0ebQ2153JMTObwM
+	 kSBcGcUBEVMEGQ5z4+NwmJi+jz4x2ecpQLuyoLyntm4Zv7YUy9nNG8xxasWvt324QPdXK
+	 lo/Z5N8fcaRetV8GOJPO83HCvwTyxKQ++Y4zfD+bpO4c/ZhPDZt+MQvEeb90l/1xJt7Li
+	 7cu5T9rdNAk5TifGJIxjA5ACrdzEQkwHqHQUAFxOLMdOcotoIegFqCgSNhJjQB6lbwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qFBrreAi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4256606A332
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 11:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4256606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qFBrreAi
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so4926365a12.2
+        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 03:57:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797854253; cv=none;
+        d=google.com; s=arc-20260327;
+        b=X5uwRpAfo+nbu8Dq6dXpabUaaPnxI33iXQ0pq8RecRej41DYQU5zRO4G9tRim0uyoT
+         6Ptjnlmg1+huCdvmH/YiourrK/U12TCOK9Dfw5jTT7nSjGwoak4RhUdCQDV67P/36dfY
+         27MDk1695/I+B9TSh76zKaOxeuBCADfzeHI/PBx+adf8P5NZGtkjD0R9eY9IexlJBomD
+         Cub+5nr8x7m3blZU6Pg4BEMyYwP7mfOHwL9ntRZ91R1WYzMzKo/pWEd2dpUXmdEVhl3u
+         Lw77s5xS7DI3aOlsyFHkWTiY/rKvkBSShS6vjLKC/Ck5FrS7yneS+HCCb18jetTpZeFf
+         AqzA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
+        fh=WiyJSyq4zLJGqdlrxnWrKdihEsp1HiT3oSmIKKDy/HI=;
+        b=peHBGMgMESp1DY1gF5y9xP/3VtwXiCBVt7Qu+TIgiBR4cLSi9kZBjJaX2gf3Du+quk
+         1zi5c7EqS2dirv375mDkEzKy8LFtIOgA7tPuDr8xH9hUEgr4uGcanMt+3LhXrmK4jRKH
+         TY7qL6o8FWyuf/uzkr+LEQUqLSf/ZX0RUFCe3VHx83ZW8omv6frWQwOdca07c+/iJkPE
+         AjCrggjmVWiMtJBm035295noakxNPOImNqd07bfmgi40fs05dmVR0viTf6YxN6YIVy6i
+         IOWNi/LiMEw2x+JAi/faVMJXropA7TKmA47ONumZ2Eb9/HG7LsHJ6+Vwd0gDxdlPywDU
+         879A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797854253; x=1798459053; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
+        b=qFBrreAiuaMOiO8dmmmTRqmd/IB9OVc0MgbzpPNUH+2NE9Nr/ZwwW1aoBV6A34irgY
+         QAmlv+0CTghoPQ9/wlNcsoA1ntzcP9Zyq5qwugnDUKPdhpOcXtgyd+Vt+oiO//KwuKDK
+         YyL2PbHnPmMXaPBA9m/Vs4hBoU3Ixcx2bXp+czpEywGzaEl7iiTOLXRUJLMMYCMW5bvt
+         ZVU4XxljQhMjI6gvikQ9d4fwF6X/jYt3O8fR43mpj9U3IBIzgHhBs1YI2LgzjjolN4L1
+         KSvS7ycjRpRjQCWY2Z1H2nFAKDYpAJlbU7L5tkboIr2SvVP71RE/rkBN9feOfEPQ50A4
+         jx7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797854253; x=1798459053;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jC8FQ8JvjwfayeoKJHGB3wE+8slbIMe/BOlerV+qdII=;
+        b=Yb+7V/bzN/2lk+DysJvOQ76Pj26VtPnRSwL0BhCStDNE5B+8ZhoQO5fbY2nzIHtlh8
+         zLAnVF48BHmqykzIJq27pu2JVkzt5+DOrWaEMUYUMnyTqs46BFSpO1jICyl6Y2mILpp2
+         DcSofnExXG35KIHHSZhgBaOtx2PRtKQzVwshQZW/qFgFDO0luROetzQT9iw5Tk43Bfa1
+         wlnqAANGDDgUdRXKokxU/IqSJ4ajZ3I5MRJriTb0TPil2LMs8gMxYARAsqTLtOm1x6Gg
+         J/7PkQb9ZnPYEhvKduitmOyo45VJlI6jsi6mi/CWvHx1Oz2M9O4HZACG6PwvLFOWf5Fx
+         hGLw==
+X-Forwarded-Encrypted: i=1; AL+hErEqM1xZW8jwqCH9k0QkpcQI4/UoNsGxMJ2I2USGhgbl4gwj9N3D2tRQeCSvhYvUhK+imXo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuhhuk5IDncrVFaBhhBMlr2aMPMib6IPpRnIZCkdgbQ33K7rJl
+	QJN7Cz6HN/yuT7IGmqcR6+RtiKuBT8yHUKImSbAhE6c5ahbHkdGLt1Je6pjGPbZg8CSsK+loB3k
+	MW2gswEM0Xgquhg87Y5nR+nC/R3aFCvc=
+X-Gm-Gg: AZFdTZcXBs3P7U+znfJ5GqBpTt7a6yXnVG4ir/YTRStpIh1l3JhQfvJhgckTZ17G5ys
+	3JwH29t713TuvyRFaWGZaVIFr5v3sM1JNx+2SS2Sck1aalkNuvilTyaA/U2KKWgZMiTHVx1Un9B
+	rYqH5E2Kh6WKHLgRc7AhV9GuVQntEM9whBXR3G2lt5Azr9iiMc+5ifrnubobaLM3smnFBVdzHa/
+	Ix4ZW2F3yjsRwdBz935/etaRA8Kh8MBj8K13FunuCINnAAoAFlFn2cp2byBNuShzqofk+fzyjGN
+	nohrzRLcteAbspH+eqLa4UsScEvi4C9ugsyjRWrBfhNZ7mXUJXv3gojI3aIkUQXwN8mcBqWWokr
+	df19WrmifkP845LKL3YfLgtcxurC5Wt1WC/Lgt3jR1QmUUqzCvkBZ9KQy8vkvQSxZoRFYc8YbtQ
+	==
+X-Received: by 2002:a05:6402:2488:b0:6bc:5423:2976 with SMTP id
+ 4fb4d7f45d1cf-6ce612ece57mr3260828a12.2.1797854252948; Mon, 21 Dec 2026
+ 03:57:32 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,83 +105,66 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261221092112.602204-1-lianyangyang@kylinos.cn>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJDxxMwADylr2ew_AA--.33676S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7Zr47CF48Zw1kJFy8WFWkZrc_yoW8uFy8pF
-	WfGw4Ykr1DGr43JFn7Xa1jqr4fAFy3XFW5Kr10kryDuwnxJrWIyr4fKayq9as8u34rWFWY
-	vw4xXa9xCa1DAacCm3ZEXasCq-sJn29KB7ZKAUJUUUUx529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUPab4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2kKe7AKxVWUAVWUtwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
-	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
-	AVWUtwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
-	8JMxk0xIA0c2IEe2xFo4CEbIxvr21lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
-	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67
-	AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIY
-	rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14
-	v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8
-	JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcbAwUU
-	UUU
+References: <20260810164622.1829843-1-puranjay@kernel.org> <CANk7y0ixo5a3Vfzj_HVhVHRNce2Rsit4pP27GCtXd4jHHzmiKg@mail.gmail.com>
+ <CAEf4BzapC=7YM2QLMyKKfyOWGgBTfEJmPPN8e9Jf5xT9SutBTQ@mail.gmail.com>
+ <dfa8362e-0dad-4f23-9d2e-dde03cb5facc@linaro.org> <CAEf4BzZ=ahQNtA-1KdZFRONXMOEkV9Nb1OUY==JRQCarkbMM0Q@mail.gmail.com>
+ <5c7f4a5f-fe5e-4367-9c60-86f1818346e8@linaro.org> <20261126180214.GB809232@e132581.arm.com>
+ <9a471409-04c2-4f6e-aec9-0b23bb9b69f0@linaro.org> <20261127111128.GB861809@e132581.arm.com>
+ <20261127112426.GC861809@e132581.arm.com>
+In-Reply-To: <20261127112426.GC861809@e132581.arm.com>
+From: Puranjay Mohan <puranjay12@gmail.com>
+Date: Mon, 21 Dec 2026 11:57:21 +0000
+X-Gm-Features: Aa3M54pR-76Z5RdDw7DraGuD4p1L1TbjmqK7WvCRPT23vb1v0mHZcE6XGuN16Y4
+Message-ID: <CANk7y0hknQTKYwak=nEq0SWVUHQky3hY7Bq3AyS7fD4jm7sYjA@mail.gmail.com>
+Subject: Re: [PATCH v6 0/3] arm64: Add BRBE support for bpf_get_branch_snapshot()
+To: Leo Yan <leo.yan@arm.com>
+Cc: James Clark <james.clark@linaro.org>, vladimir.murzin@arm.com, 
+	Mark Rutland <mark.rutland@arm.com>, Will Deacon <will@kernel.org>, bpf@vger.kernel.org, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Rob Herring <robh@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Shuah Khan <shuah@kernel.org>, 
+	Breno Leitao <leitao@debian.org>, Ravi Bangoria <ravi.bangoria@amd.com>, 
+	Stephane Eranian <eranian@google.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
+	linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/21/26 5:21 PM, Yangyang Lian wrote:
-> The verifier rejects a kfunc returning more than 8 bytes unless the JIT
-> declares support for the R0:R2 return register pair. LoongArch already
-> satisfies the ABI requirement: BPF_REG_2 maps to A1, which is the second
-> integer return register per the LoongArch psABI, so the upper half of a
-> 16-byte return naturally lands in BPF R2 and needs no extra move. The
-> lower half is covered by the existing a0 -> BPF R0 (a5) move emitted
-> after every call.
-> 
-> Opt in by overriding bpf_jit_supports_kfunc_ret_reg_pair() to return
-> true, like arm64 and riscv64 do. Enable the aggregate_ret_kfunc_precise
-> selftest on LoongArch and allow the i128 kfunc in bpf_testmod there so
-> the new capability is covered.
-> 
-> Testing:
->    On LoongArch64, with the selftest enabled but without the override:
->      # ./test_progs -n 2/12
->      aggregate_ret/aggregate_ret_kfunc_precise:FAIL
->        "kfunc bpf_kfunc_call_test_i128 with >8-byte return is not
->         supported by JIT" (-EOPNOTSUPP)
-> 
->    With the override:
->      # ./test_progs -n 2/12
->      aggregate_ret/aggregate_ret_kfunc_precise:OK
->      Summary: 1/1 PASSED, 1 SKIPPED, 0/0 FAILED
-> 
-> Signed-off-by: Yangyang Lian <lianyangyang@kylinos.cn>
-> ---
->   arch/loongarch/net/bpf_jit.c                            | 5 +++++
->   tools/testing/selftests/bpf/progs/aggregate_ret_kfunc.c | 2 +-
->   tools/testing/selftests/bpf/test_kmods/bpf_testmod.c    | 4 ++--
+On Fri, Nov 27, 2026 at 11:24=E2=80=AFAM Leo Yan <leo.yan@arm.com> wrote:
+>
+> On Fri, Nov 27, 2026 at 11:11:28AM +0000, Leo Yan wrote:
+>
+> [...]
+>
+> > > If any sampling BRBE event gets scheduled then the snapshots just sta=
+rt
+> > > skipping and returning empty.
+> >
+> > BPF program can be attached to interrupt handlers (even it can be
+> > attached to PMU interrupt handler). As you suggested, we can use per-CP=
+U
+> > flag to return an empty snapshot for the nested call.
+>
+> I should have distinguished the two cases in my previous reply.
+>
+> BRBE driver could return an empty snapshot if a sampling event is active
+> on the CPU. In free-running mode, a nested call could do the same while
+> another snapshot is in progress on that CPU.
 
-Please split this into two patches:
-one for the JIT changes and one for the selftests.
+Hi Leo, James,
 
-Usually, the loongarch-next tree takes the JIT patches,
-while the bpf-next tree takes the selftest patches.
+Thanks for catching the PMCR_EL0.E problem, and for the free-running
+idea. Not having to mask NMIs or stop the counters is much simpler,
+and It removes that problem too. I'll work on it for v7.
 
-For now, please submit the JIT patch to the loongarch
-and bpf lists.
-
-It is also recommended to send the selftest patch as
-[PATCH RFC] to the loongarch list only (without the bpf
-list) so reviewers can easily test it.
-
-Once the JIT patch lands in bpf-next (i.e., after the
-trees converge), please formally send the selftest patch
-with [PATCH bpf-next] in the subject to bpf@vger.kernel.org.
-
-Also, when preparing the selftest patch, please enable all
-the remaining related test cases.
+Mark, Will, Vladimir, before I respin, could you say whether this
+direction works for you?
 
 Thanks,
-Tiezhu
-
+Puranjay
