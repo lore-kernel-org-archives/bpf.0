@@ -1,56 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845189;
-	b=N/iZa48YY/7yLKusDLXrSa9KQMzIqswIC3fioYxOumLASJi6yBrBCVvwHqpf9sUQlvYu
-	 fgiy0mbLIS0Uqu2/kINS0oB/9YZChZUcrxFik9DYHEHnOPCPHaROVWzxPop0KfTvn6zan
-	 uwt4YLPCyWo1957Ij8F4ViEn6+GXzhdp7t9edzz0vue5yzgJcgjwD97A/jxDtNWcv5l8G
-	 I2KrddZHVUT0mCvDxlOpAyy1ORbR9kGJ6YgZZwpjRTd8ZznPIgMyiHnOi8Rf/bn8x1DCr
-	 6VwzxNduXLorAqDFIOQRey/a+TJTpY0GRQ0H3+qrME43oXaKlwMQw4rgBWNNxIkTnQg==
+	t=1797845310;
+	b=EKI6eP32rxatLQy65v7VAQ+MMUF6gKxp+WQNDRNzXopGSzX4obj5T82q45FFoB/mb4Oi
+	 bXyC0r4Ps8yXZreTYmln1+vRWN/un/v31fGA6BVoq4WJOgdmkm5DgndBg32s3EiPTHWw+
+	 zr3zz/BSvqg9OL6VBcsVN3c2dOzxziAMSYJ7clIGLebbFxdw09jqeXf2b8mV0mgCFGaHr
+	 cEGUlNRIdMwmEWh63hklk2JjSyNRZQVRiL11PIGxn9cZdFh3JblajY/uzZ5GBtYiPyEp5
+	 aGaeaYqSM2djHnTMHJVugG+xzyZj8/Qv/J5CGwtHN/W2Uz+/k8XbJZviSEFori0sWIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845189;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=STKt7b3+L4KHJY7iNEBjQ6AhxeYL2rS9bVylQKK9Rh4=;
-	b=Ndo+koyy+J7DpU/k4/xDEtE17qBzU40ewY5x79PVvyQRUGY08jWCYlFkEX8N0hXEXOmr
-	 AUmiVaB7dCxz2+jwE2KHKdKy52TglkQ4ldydp+H8xTFtGrvBMzrTqyDQVxBH8rR0nx2OU
-	 7KryihWquQj/v+Z+1/p87GA6iy2a/nH7yMO7zn5hc+lDyqlmjbbwLEaTVkZb7TUa9A1AB
-	 LF2TxHzVrA/89DdEGFmBOuxHPQOk88c4DMie6FQv0jfNYwWx8kZ0oJ4SwWMpgdDm8sk7Z
-	 PQcJzfLdJtTA48fRo508sdj0mlAccyKya04VsaWxaby7u5E33n6sDTAYQUNTtf/llHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845310;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=K7KSJ3qHNl/z/mCmtfGyO2Mj92OF2tdds+tq3oIaCEA=;
+	b=KvKimhLzopP0Ij2W8EQxiA5h/ky4snkrmGavJ4EdRRB3cF8GNu/RF0xNMZCMcBhYuJ6I
+	 vvWt11UQtsFx5QGDu3642/QTCKznZ0VtmeyZe5HAKzNke3UrBJam2BokSGd5eRI6txj09
+	 BGbpaNTU7dvs9fWkhFAny5RB3wKUFysTRRJjHbitTpZi8J3Voz11K86uYTv3ObpNW7rZY
+	 UswrhmvAyPwYpuv99i1O03y53QD0Zu6RZd4X3jgKZk6Y7mKZve7kA+DWuQ6ieYGvnZSs7
+	 Aj85glrNOcwLRL0accwZZpd8h+Q4/kDGOUcx6mfuOs/fZvYC0BkgagVIEIUU7cXk99Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBjKLMz9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=AeWkWN+9;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60143606A31A
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 09:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6DB606A31A;
+	Mon, 21 Dec 2026 09:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A6DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBjKLMz9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7D391F000D9;
-	Mon, 21 Dec 2026 09:26:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797845188;
-	bh=STKt7b3+L4KHJY7iNEBjQ6AhxeYL2rS9bVylQKK9Rh4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KBjKLMz9Wef3K467bCfXzsdn1M2S+KQf1jsyBkPAqqoLH2k9EDmgK1moDRogaH+GN
-	 j9FOumRbEJwjxenyLvDVm9bbTXIkn96UV5GYxGjrJVyM0TMqzUBI6K2/XY4RhRxq1/
-	 2Oijw9mgDx5XdIbO0AcRF43C42OX8hyUgrYstngOt/+Q4Sm/ocPNE5D7oNTYUSt9vp
-	 55s+6TRJPXtaWiDvb8DDgZ2/b2vIno7L9ML8HObiwyQcSv1YhMZ3iJUBJKEHSVhryO
-	 UkmZ0vcvCBfPuNoGXiFaFv8kEvpQegExRxzjo03lOuNbcRiOU/VMOSPoH9froXr6iL
-	 sQBisBFU97ZLg==
-Message-ID: <sashiko-outbox-281337@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf] bpf: Charge map allocations made in ->map_alloc()
- to the creator
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qiliang Yuan" <qiliang.yuan@linux.dev>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261221-fix-bpf-map-alloc-memcg-v1-1-c21419799ded@linux.dev>
-References: <20261221-fix-bpf-map-alloc-memcg-v1-1-c21419799ded@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=AeWkWN+9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1797845258;
+	bh=K7KSJ3qHNl/z/mCmtfGyO2Mj92OF2tdds+tq3oIaCEA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=AeWkWN+9pfqdGgUdi99HwP+pWOYWLMuwJfCZz0Lw5MBYFKTiBkRYBbcMyObiAlbg4
+	 Z7IjegKxSanQWA37g1KeBe+Ubmw7Z3mkLhqjLaoxVKwz2D21zGjcdULPVOQJK4V7P8
+	 LZZjx+PENNPNSmt1pmWDLPOmZLBMDR7MJ9VQGJQo=
+Received: from [10.43.16.23] ([10.43.16.23])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BL9RWHu017371
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 10:27:32 +0100 (CET)
+Message-ID: <f7efc333-4216-48ab-abcd-c5af0bac66fe@tu-dortmund.de>
+Date: Mon, 21 Dec 2026 10:27:31 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,90 +56,46 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:26:28 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v10 4/4] veth: implement Byte Queue Limits (BQL)
+ for latency reduction
+To: j.koeppeler@tu-berlin.de, hawk@kernel.org
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        willemb@google.com, horms@kernel.org, corbet@lwn.net,
+        skhan@linuxfoundation.org, rdunlap@infradead.org,
+        akpm@linux-foundation.org, ast@kernel.org, daniel@iogearbox.net,
+        john.fastabend@gmail.com, sdf@fomichev.me,
+        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
+        mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
+        kernel-team@cloudflare.com, netdev-bot+sashiko@kernel.org
+References: <20261214164113.34508-5-simon.schippers@tu-dortmund.de>
+ <179761815663.3147.15445759560157447104@kernel.org>
+Content-Language: en-US
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+In-Reply-To: <179761815663.3147.15445759560157447104@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] bpf: data race on map->objcg after bpf_map_alloc_id() in
-  map_create()
---
+On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> Does putting packet counts under byte_queue_limits risk making a
+> mixed-unit ABI permanent?
 
-commit f97f903f20bdff4494e725cbc82d58820daf02b5
-Author: Qiliang Yuan <qiliang.yuan@linux.dev>
+...
 
-bpf: Charge map allocations made in ->map_alloc() to the creator
+> Once merged, packet counts under byte_queue_limits become ABI for
+> veth. Has this been agreed with the netdev maintainers? Could veth
+> account skb->len instead and let the limit adapt? If packet units are
+> really needed, could the unit be exposed somewhere userspace can read
+> it, with the inflight, limit_max and limit_min entries updated too?
 
-This commit saves map->objcg whenever memcg is enabled, checks
-memcg_bpf_enabled() in bpf_map_get_memcg(), and falls back to
-get_mem_cgroup_from_current() when map->objcg is NULL so that allocations
-made during ->map_alloc() are charged to the creating task.
+Jesper, Jonas: I am considering moving veth's BQL files to a new
+sysfs packet_queue_limits directory, documented in packets and selected
+by a net_device bit. It only needs a few lines of code changes and a
+bit of documentation. Are you fine with that?
 
-> diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-> index 91d078bb13d2d..c1ad8cfb5e8d9 100644
-> --- a/kernel/bpf/syscall.c
-> +++ b/kernel/bpf/syscall.c
-> @@ -485,12 +485,7 @@ void bpf_map_free_id(struct bpf_map *map)
->  #ifdef CONFIG_MEMCG
->  static void bpf_map_save_memcg(struct bpf_map *map)
->  {
-> -	/* Currently if a map is created by a process belonging to the root
-> -	 * memory cgroup, get_obj_cgroup_from_current() will return NULL.
-> -	 * So we have to check map->objcg for being NULL each time it's
-> -	 * being used.
-> -	 */
-> -	if (memcg_bpf_enabled())
-> +	if (!mem_cgroup_disabled())
->  		map->objcg =3D get_obj_cgroup_from_current();
->  }
-> =20
-> @@ -502,10 +497,17 @@ static void bpf_map_release_memcg(struct bpf_map *m=
-ap)
-> =20
->  static struct mem_cgroup *bpf_map_get_memcg(const struct bpf_map *map)
->  {
-> +	if (!memcg_bpf_enabled())
-> +		return root_mem_cgroup;
-> +
->  	if (map->objcg)
->  		return get_mem_cgroup_from_objcg(map->objcg);
-> =20
-> -	return root_mem_cgroup;
-> +	/*
-> +	 * Charge what ->map_alloc() allocates to the task creating the map,
-> +	 * as map_create() saves the memcg only after ->map_alloc() returns.
-> +	 */
-> +	return get_mem_cgroup_from_current();
->  }
-
-[Severity: Low]
-Can bpf_map_get_memcg() observe a NULL map->objcg after the map is already
-published, racing with bpf_map_save_memcg()?
-
-In map_create(), bpf_map_alloc_id() inserts the map into map_idr before
-bpf_map_save_memcg() runs.  A concurrent CAP_SYS_ADMIN task can look up
-the map via bpf_map_get_fd_by_id() and trigger a map allocation in that
-window:
-
-CPU0                              CPU1
-map_create()
-  bpf_map_alloc_id(map)
-                                  bpf_map_get_fd_by_id()
-                                    idr_find(&map_idr, id)
-                                  map_update_elem()
-                                    ...
-                                      bpf_map_get_memcg(map)
-                                        if (map->objcg)  <-- data race
-  bpf_map_save_memcg(map)
-    map->objcg =3D ...
-
-This is an unlocked data race on map->objcg, and if CPU1 sees NULL it
-now falls back to get_mem_cgroup_from_current(), charging the allocation
-to the concurrent caller's cgroup instead of the map creator's memcg.
-
-Calling bpf_map_save_memcg() before bpf_map_alloc_id() and releasing
-map->objcg on the error path would avoid both the data race and the
-post-publication NULL window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-fix-bpf-ma=
-p-alloc-memcg-v1-1-c21419799ded@linux.dev?part=3D1
+Happy holidays!
+Simon
