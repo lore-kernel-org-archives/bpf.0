@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873813;
-	b=voVNNi+bKdg664YfsM5m7d01QDiR6VlU4vXvsVmnhdSnzrHyWuBuTCTbi1LtCJDr7+EV
-	 s7iTgDIvsd5byUNB8bDVSiZz0k7G3WRcc9icZFLnheFEfIPLDYKQ6c1h6CnOYX/6jh+mc
-	 T3EHLQN4aK8X1w5AwM/tR9ntKhl9DMsTx5j3NMghRyWyOI1TIeDc5Re3QCdUJSwoE7eRq
-	 P9pKe64wMqFg38nguksRUt8vyBZx0pCHppm71B3am/j/cDLte9XE4+XEOxIG66yIu3fq0
-	 BAzfQ1NK30NhnH7iS1KDDAyFeI2i2zp+jun81ILlTXDz58Gq5ehp8nARB7mZvSZ2OLA==
+	t=1797873942;
+	b=0Ow10/ClCzTfgAubj0Jho5F9gIpDmtD8GNamonGMj63M2ZvdzLgyTc1+SeSW46hE9iIU
+	 xrD/RjVjdjTCdRyqM/SvH4hG5+n5KG7oxT/ePalpZzNS+hPE8etdmZzxaKYLrzaP9AcGa
+	 y42Udqo8thrUVs7O3Yl7I+Pj/+gOvad6+O4RtYkPAwnsThPsHtRh+JvAGEjNecAFWooTf
+	 fFw2WkZ+U+NhKxZSSDxXNB2tmbJc6sT29enlCDY3WPI30mCvIkLNI8mi/qvd/J8W62Ehw
+	 EDuaNDr+LyPy6FecpllPgDvHCpCTfknXwm+pOfzUa4P09iBYqICo/qpdims8QicQ10Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873942;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=kofXpb5ROsjVNLYkFsVvAgC7NC8H1nQ2hfiJ9Q1vwCQ=;
-	b=EO31zMniUQc6pM6DxeWgVqfXXegRFr5SuNEdGTQqvNp1zPN4DTu+Nz5uWvP0fZQPVc0I
-	 WPjTB6fbDhPcb5/QQYmdBWAoHvEKaCD5ptGdDPJj6Q285x6wPvirqrF0AjolAKtFopbER
-	 tE9pKAG6kzq85XrEP5ArxFUywxFITZBRuDO47Hvd4gaXYwwORw2a/IOhEdf0cFnHsDu0+
-	 uN3xnqq2bt18LKqobemPpEjBVU3mpJ9qx4LytNsJcgig53yTm/01tDXX1cHuVkwcMn9zb
-	 EVfpMa10E1bglhKui1lgzNKZ4TZuvvrWaoR3RsbcTJeoPN1/gnbqOnqnSkljc425Tcg==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=pUH/mXcpPPqC1VCgWITxLI0U1c4P1ob42e+Y7Yxehwk=;
+	b=lhs5SHjzRKM6et/Ft8+CWB23jlpZF4sLTl9uXQxH+zmfw/0Co0vmIuivjzaro2lort6D
+	 oHSDBFWo+FK3tW8shxQciqO/KcIIl/1QDKtN40k5XUB77+buN3JEQyjMi98rgZcVYsq9Y
+	 fwX6cMul+MP/AoKTsTqxggde1zLZsDC1qq5JVdh8+58xDW8HANQydx8a4dphkNdChT3a/
+	 uqxyMGjzVuz8rWLxOBe/VnXa/tbyHDj0OOnalr94I6vsKMj1EqNWjUKuzb41sNs9GC9C4
+	 P68C3UvXekYc2T+qp057IXEfrUqiz9Dz7XtntAaJ0f5/wtXbyGr6nzv9JSZlw8GxrCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3vVSwNk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HhL/2fPh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188E960BAC27;
-	Mon, 21 Dec 2026 17:23:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C9A60CF2D3;
+	Mon, 21 Dec 2026 17:25:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3vVSwNk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0E41F000E4;
-	Mon, 21 Dec 2026 17:23:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhL/2fPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901981F000D9;
+	Mon, 21 Dec 2026 17:25:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873812;
-	bh=kofXpb5ROsjVNLYkFsVvAgC7NC8H1nQ2hfiJ9Q1vwCQ=;
+	s=k20260515; t=1797873942;
+	bh=pUH/mXcpPPqC1VCgWITxLI0U1c4P1ob42e+Y7Yxehwk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J3vVSwNkXvVnOU9n3D32ZXARGiiTfpeiUecJOk68GACoUqkZxV+KBeHccZ3KvvlsR
-	 sDoKjE4Oy21twPCogpAeLEogEzARVDdaBuCXG3hHj5RYAEDTtnyNsUYv0N8bs2e9dd
-	 Eg6XDy/HH+/nWBWusZ501wr1PmkE8Acu6nNjgtz/YJpwfhdlpt0FKHlTZYeRuESY9L
-	 mPLSHGWKRak+UHn7ElLqyatl/b4WEWmUtQhndFDYNgzw9Q/2TTPasgoPt1kDQU4tkX
-	 YcgwihXICe3P0QOY2qV6ZO1q86JeeCA9xcQ9tdv2gAI1DlF9FRY1AGzgVABJFpZYK9
-	 Swp8Bj/ifshaQ==
+	b=HhL/2fPhUS2PmzQMn40Ea9e64+FWaR/1K/er4+ehItUJ5ZU47bD8Il+GRvZR4BFVR
+	 qqk7Gj6yfghiBDd4mXty0XmigMnFX5s2AoEf0j1tR4mGyw87OrN4a98kYhRkNUk/Wi
+	 35E+2EX0jDaotCcXn8e/8spEZiwjXuLdX8uBZfy38NwZHzvQDWcqXpZsxXD3pMRWU1
+	 gIIu0v48DEn23IOWdSh09tybMeXNxv/eYFvi36cFSvBb6iktWIq4nd33rszZJPo3G9
+	 hYrtYnQq1VpawLawStiQ/alxJPJuoEE5e6AZJhwf2YimOLxo1k5S07jwowX60xGZZP
+	 7PU8BL6yIpEEA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Luis Vieira <luisflavieira@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
+Cc: Aditya Sharma <adi.sharma@zohomail.in>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
+	andrii@kernel.org,
 	daniel@iogearbox.net,
+	shuah@kernel.org,
 	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] libbpf: Validate ELF symbol table entry size
-Date: Mon, 21 Dec 2026 11:54:10 -0500
-Message-ID: <20261221171316.1184659-335-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test bpf_send_signal_task() from kernel thread context
+Date: Mon, 21 Dec 2026 11:55:15 -0500
+Message-ID: <20261221171316.1184659-400-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,291 +70,380 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Luis Vieira <luisflavieira@gmail.com>
+From: Aditya Sharma <adi.sharma@zohomail.in>
 
-[ Upstream commit 6892723c5eb612c37ad57f50efec54406569a9f1 ]
+[ Upstream commit 2c79610f72bb880cbb42adacec5a4b1b335040bf ]
 
-elf_sym_iter_new() calculates the number of symbols by dividing the
-symbol table data size by sh_entsize. A malformed ELF file with a zero
-sh_entsize causes a division by zero.
+The existing send_signal tests, including the _remote variants that
+exercise bpf_send_signal_task() with a caller-supplied target, all
+gate on
 
-Reject symbol table sections with a zero entry size before calculating
-the number of symbols.
+  if ((bpf_get_current_pid_tgid() >> 32) == pid)
 
-Signed-off-by: Luis Vieira <luisflavieira@gmail.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20260916-libbpf-elf-entsize-fix-v1-1-cf181da33eab@gmail.com
+so the BPF program only ever runs while current is the test process.
+The caller-context dimension is therefore untested, which is how
+bpf_send_signal_task() failing from kernel thread context went
+unnoticed.
+
+Add a program attached to tp_btf/workqueue_execute_start, where
+current is always a kworker. It cannot filter on current, so it is
+driven by target_pid and gated on a kworker_test flag that only this
+test sets, and the test asserts the child receives the signal.
+Setting pid to 0 leaves the pre-existing programs in the skeleton
+inert. Workqueues run on their own, so nothing has to be triggered
+from userspace.
+
+Without removing the nmi_uaccess_okay() check, this test fails on x86.
+
+Signed-off-by: Aditya Sharma <adi.sharma@zohomail.in>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261001072449.1377267-3-adi.sharma@zohomail.in
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `6892723c5eb6` to the checked-out **Linux v7.3.6** tree. Its
-userspace libbpf still divides by an unchecked ELF symbol-table entry
-size. The one-line fix applies cleanly. In a build of the patched tree,
-all three affected lookup paths resolved a valid symbol correctly and
-returned `-EINVAL` when given a zero entry size.
+# Should 2c79610f72bb8 ("selftests/bpf: Test bpf_send_signal_task() from
+kernel thread context") go into 7.3.y?
 
-## Phase 1 — Commit message
+Yes. This is the selftest half of a two-patch series. The kernel fix
+from patch 1 is already in this tree, and the test applies cleanly.
 
-- **1.1 Record:** Subsystem `libbpf`. Action `Validate`. The stated
-  intent is to reject a zero symbol-table entry size before calculating
-  the symbol count.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Luis Vieira
-  <luisflavieira@gmail.com>`, `Signed-off-by: Andrii Nakryiko
-  <andrii@kernel.org>`, and `Link:` to the original submission. There
-  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`,
-  or `Cc` trailers. [Original
-  submission](https://lore.kernel.org/bpf/20260916-libbpf-elf-entsize-
-  fix-v1-1-cf181da33eab@gmail.com/)
-- **1.3 Record:** The author identifies the divisor, its source in the
-  ELF section header, and the division-by-zero failure. The message
-  gives no affected version, crash trace, or field report. [Upstream com
-  mit](https://git.kernel.org/linus/6892723c5eb612c37ad57f50efec54406569
-  a9f1)
-- **1.4 Record:** This is an explicit correctness fix. The subject says
-  “Validate,” and the body identifies the arithmetic operation that
-  fails.
+## Phase 1: Commit message
 
-## Phase 2 — Diff
+- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds a regression
+  test showing that `bpf_send_signal_task()` fails when called from
+  kernel thread context.
+- **1.2 Tags:** the author's SoB (Aditya Sharma) and Alexei
+  Starovoitov's SoB as BPF maintainer. Link points to msgid
+  `20261001072449.1377267-3`. There is no Fixes:, Reported-by:, Tested-
+  by: or Cc: stable tag.
+- **1.3 Body:** every existing send_signal program filters on
+  `current`'s pid. So nothing ever called the kfunc from a kworker, and
+  the `nmi_uaccess_okay()` bug went unnoticed. The commit says the test
+  "fails on x86" without the `nmi_uaccess_okay()` removal.
+- **1.4 Hidden fix?** No. It is purely a test, a regression test for a
+  specific kernel fix.
 
-- **2.1 Record:** One file, one hunk, one line replaced (`+1/−1`). The
-  only modified function is `elf_sym_iter_new()` in
-  [tools/lib/bpf/elf.c](/home/sasha/linux-cve/tools/lib/bpf/elf.c:96).
-- **2.2 Record:** Previously, a successful `gelf_getshdr()` let iterator
-  initialization proceed to `elf_getdata()` and then to the division.
-  The replacement condition also returns `-EINVAL` when the header
-  reports zero entry size. It does so before reading section data.
-  [Local check and division](/home/sasha/linux-
-  cve/tools/lib/bpf/elf.c:118)
-- **2.3 Record:** This is an input-validation bug with an arithmetic
-  consequence. In elfutils 0.196, `gelf_getshdr()` copies the section-
-  header field. For symbol tables, `elf_getdata()` checks the data
-  length using libelf’s own symbol size. A successful data read
-  therefore does not establish that libbpf’s divisor is nonzero.
-  [elfutils header reader](https://sourceware.org/git/?p=elfutils.git;a=
-  blob;f=libelf/gelf_getshdr.c;hb=elfutils-0.196) · [elfutils data reade
-  r](https://sourceware.org/git/?p=elfutils.git;a=blob;f=libelf/elf_getd
-  ata.c;hb=elfutils-0.196)
-- **2.4 Record:** The guard checks the exact field used in the division
-  and reuses the existing invalid-header return. It changes no
-  allocation, cleanup, locking, or public interface. The new error path
-  and the valid-input path both passed focused tests.
+## Phase 2: Diff
 
-## Phase 3 — Git history
+- **2.1 Scope:** two files, about +134/-0, selftests only, no kernel
+  code.
+  - `prog_tests/send_signal.c` gains `test_send_signal_kworker()` and a
+    new `send_signal_kworker` subtest.
+  - `progs/test_send_signal_kern.c` gains a `kworker_test` global and a
+    `SEC("tp_btf/workqueue_execute_start")` program.
+- **2.2 Behaviour:** the new BPF program runs in kworker context and
+  calls `bpf_task_from_pid()` and then `bpf_send_signal_task(target,
+  sig, PIDTYPE_TGID, 8)`. It sets `status = 1` on success. A forked
+  child waits for SIGUSR1 with `si_value` 8. Setting `pid = 0` keeps the
+  older programs in the skeleton inactive.
+- **2.3 Category:** test coverage for a logic fix. It does not fix a bug
+  itself.
+- **2.4 Quality:** small and self-contained.
+  - Error paths close every pipe, and the child is killed and reaped.
+  - The program only acts once: the `status != 0` gate stops it after
+    the first successful send.
+  - The parent waits at most 10 seconds.
+  - It adds no kernel runtime risk.
 
-- **3.1 Record:** Blame attributes the current division to
-  `3774705db171` (`libbpf: Add elf symbol iterator`), first released in
-  v6.6. Following the moved code back one step shows that `433966e3ae04`
-  introduced the same unchecked division for function-name uprobe
-  attachment, first released in v5.19. Both commits are ancestors of
-  local `HEAD`.
-- **3.2 Record:** The committed patch has no `Fixes:` trailer to follow.
-  I checked both historical commits directly. The distinction matters
-  because the iterator inherited the arithmetic from its predecessor.
-- **3.3 Record:** File history shows `7ace84c68929` added symbol-list
-  resolution, `e613d1d0f7d4` added pattern resolution, and
-  `137df1189d12` fixed a separate symbol-version issue. The candidate is
-  standalone.
-- **3.4 Record:** Luis Vieira also authored `8cca9a6bb681`, a separate
-  libbpf log-buffer validation fix. The local `MAINTAINERS` entry lists
-  signatory Andrii Nakryiko as a libbpf maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:5019)
-- **3.5 Record:** No prerequisite backport is needed. The condition uses
-  a field and error return already present in the local function. The
-  entire local `elf.c` matches the upstream patch’s input blob.
+## Phase 3: Git history
 
-## Phase 4 — Mailing-list research
+- **3.1 Blame:** the code under test is `bpf_send_signal_common()`. The
+  `nmi_uaccess_okay()` check came from 8b401f9ed244, and testing the
+  supplied task instead of `current` came from 6280cf718db0.
+- **3.2 Fixes target:** this commit has no Fixes: tag. Its companion,
+  upstream 93bd472336ac, has `Fixes: 6280cf718db0`.
+- **3.3 File history:** the base commit c13339039891d ("Fix failure
+  paths in send_signal test") is already in this tree. On origin/master
+  the selftest sits directly on top of it.
+- **3.4 Author:** a contributor, not a maintainer. Only these two
+  commits, both in this series.
+- **3.5 Dependencies:** the test needs the kernel fix to pass on x86.
+  That fix is in this tree as 8d418195f5f9d (`git describe --contains`
+  gives v7.3.6~270). The helpers the test uses (`read_with_timeout`,
+  `sigusr1_siginfo_handler`, `sigusr1_received`) and the tracepoint
+  (`workqueue_execute_start`) exist here.
 
-- **4.1 Record:** `b4 dig` found one posted revision, v1. It proposed a
-  separate check with a warning. Nakryiko’s reply shows his edit folding
-  the condition into the existing check and dropping the warning. The
-  resulting diff matches the commit. The three-message thread contains
-  no objection or stable nomination.
-  [Submission](https://lists.openwall.net/linux-kernel/2026/09/16/2998)
-  · [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/09/21/3049)
-- **4.2 Record:** Original recipients included libbpf maintainers Andrii
-  Nakryiko and Eduard Zingerman, listed reviewer Ihor Solodrai, and the
-  BPF and Linux kernel mailing lists. Nakryiko replied directly. The
-  automated reviewer suggested a `Fixes:` tag for `3774705db171`.
-  [Automated review](https://lists.openwall.net/linux-
-  kernel/2026/09/16/3078)
-- **4.3 Record:** The commit’s link leads to the patch submission. The
-  retrieved discussion contains no independent incident report or
-  affected-user count. The linked CI run was an AI code-review job
-  marked failed. It supplies no runtime test result. [CI
-  run](https://github.com/kernel-patches/bpf/actions/runs/35154126900)
-- **4.4 Record:** `b4 dig -a` identified one standalone patch. The
-  maintainer’s reply accounts for the difference between v1 and the
-  committed form.
-- **4.5 Record:** The stable-list mirror returned zero exact-subject
-  matches. Direct stable-list archive queries failed with HTTP 403/503,
-  so discussion under another subject remains unverified.
+## Phase 4: Mailing list
 
-## Phase 5 — Code semantics
+- **4.1:** `b4 dig -a` finds a single series, "[PATCH bpf-next v2 0/2]
+  bpf: Fix bpf_send_signal_task() from kernel thread context". This
+  commit is patch 2/2, the applied v2.
+- **4.2:** the thread was Cc'd to the bpf maintainers, the trace
+  maintainers (Steven Rostedt, Masami Hiramatsu), linux-kselftest and
+  Shuah Khan. Andrii Nakryiko wrote on 2026-10-23 that it "looks good to
+  me". The patchwork bot then reported it as applied.
+- **4.3:** there is no external bug report. The author found the problem
+  by code analysis.
+- **4.4:** patch 1/2 is the kernel fix, already in this tree. This patch
+  is its test.
+- **4.5:** the thread has no NAKs and no stable discussion.
 
-- **5.1 Record:** `elf_sym_iter_new()` is the sole changed function.
-- **5.2 Record:** It has three direct callers. `elf_find_func_offset()`
-  resolves one function, `elf_resolve_syms_offsets()` resolves a list,
-  and `elf_resolve_pattern_offsets()` resolves a pattern. All three stop
-  on `-EINVAL`. [Single lookup](/home/sasha/linux-
-  cve/tools/lib/bpf/elf.c:317) · [List lookup](/home/sasha/linux-
-  cve/tools/lib/bpf/elf.c:440) · [Pattern lookup](/home/sasha/linux-
-  cve/tools/lib/bpf/elf.c:521)
-- **5.3 Record:** The iterator reads the ELF header, finds the requested
-  section, reads its header, obtains its data, and computes the symbol
-  count. The new guard precedes both data access and division. [Iterator
-  initialization](/home/sasha/linux-cve/tools/lib/bpf/elf.c:106)
-- **5.4 Record:** `bpf_program__attach_uprobe_opts()` performs function-
-  name lookup for an ELF file or archive member before opening the probe
-  event. `bpf_program__attach_uprobe_multi()` reaches the list and
-  pattern resolvers after checking for a loaded program FD and before
-  creating the link. These are userspace call paths. [Single
-  attach](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:13222) · [Multi-
-  attach](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:13094)
-- **5.5 Record:** A comparable symbol-count calculation in
-  `bpf_object__collect_externs()` already checks that the entry size
-  equals `sizeof(Elf64_Sym)`. That check belongs to a separate parser
-  and does not protect the uprobe iterator. [Comparable
-  check](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:4354)
+## Phase 5: Code reach
 
-## Phase 6 — Local applicability
+- **5.1:** the diff adds `test_send_signal_kworker()` and
+  `send_signal_kworker()`.
+- **5.2 / 5.3:** both kfuncs the program needs are available to tracing
+  programs in this tree. `bpf_task_from_pid` and `bpf_send_signal_task`
+  are in `generic_btf_ids` (`kernel/bpf/helpers.c:4892`, `:4896`). That
+  set is registered for `BPF_PROG_TYPE_TRACING` (`:5038`).
+- **5.4:** this is userspace test code, reachable only by running
+  test_progs.
+- **5.5:** the existing `_remote` subtests use the same pattern but
+  always gate on `current`.
 
-- **6.1 Record:** `git describe HEAD` reports `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. The unchecked division is present
-  at [elf.c line 128](/home/sasha/linux-cve/tools/lib/bpf/elf.c:128).
-- **6.2 Record:** **Clean apply.** Local `HEAD` and the candidate’s
-  parent have the identical `elf.c` blob, `fe136d0259679`. `git apply
-  --check` passed. Applying the change to a temporary copy produced the
-  exact upstream result blob, `700c3911a0d54`.
-- **6.3 Record:** The candidate is not an ancestor of local `HEAD`. More
-  importantly, inspection of the iterator and its callers found no
-  equivalent guard. The path-limited history search also found no
-  intervening fix for this division.
+## Phase 6: This tree (v7.3.6)
 
-## Phase 7 — Subsystem context
+- **6.1:** the fix is present. `bpf_send_signal_common()`
+  (`kernel/trace/bpf_trace.c:850`) no longer has the
+  `nmi_uaccess_okay()` check, so the test is expected to pass.
+- **6.2:** `git apply --check` on the upstream patch succeeds: it
+  applies cleanly.
+- **6.3:** the selftest is not in the tree yet (`merge-base --is-
+  ancestor` fails).
 
-- **7.1 Record:** **IMPORTANT** for applications using libbpf’s uprobe
-  symbol resolution. The affected component is the userspace BPF library
-  shipped in the kernel source tree. [Subsystem
-  entry](/home/sasha/linux-cve/MAINTAINERS:5019)
-- **7.2 Record:** The subsystem is active. The local 20-entry libbpf
-  history includes recent fixes for BTF bounds checking, USDT
-  attachment, and log-level propagation. Blame independently establishes
-  the age of this particular division.
+## Phase 7: Subsystem
 
-## Phase 8 — Impact and risk
+- **7.1:** BPF selftests (tools/testing). They are not part of the
+  kernel at runtime.
+- **7.2:** the area is very active. 31 `selftests/bpf` commits have
+  already gone into v7.3..v7.3.6, including companion tests such as
+  "Test freeing a struct_ops map under a running prog".
 
-- **8.1 Record:** The affected population is applications using this
-  tree’s libbpf to resolve uprobe targets by name, list, or pattern. A
-  caller supplying explicit offsets bypasses these lookups. [Multi-
-  uprobe dispatch](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:13171)
-- **8.2 Record:** The failure requires a selected symbol table with zero
-  entry size and a successful section-data read. The parser runs in the
-  calling process. I exercised the patched resolvers as UID 1000. Field
-  frequency and the ability to affect a separate process are unverified.
-- **8.3 Record:** **HIGH for the affected process.** Integer division by
-  zero can terminate the libbpf application during symbol resolution.
-  The evidence supports a userspace availability impact. There is no
-  evidence here of a kernel panic, privilege escalation, or data
-  corruption.
-- **8.4 Record:** Benefit is high for an application encountering this
-  input. Regression risk is very low. A single guard turns the failure
-  into an ordinary error, and each of the three lookup modes passed a
-  valid-input control.
+## Phase 8: Impact and risk
 
-## Phase 9 — Stable criteria and synthesis
+- **8.1 Who benefits:** anyone running BPF selftests on 7.3.y.
+- **8.2 What it guards:** a regression of the `bpf_send_signal_task()`
+  fix in later 7.3.y releases.
+- **8.3 Failure mode it addresses:** a test-coverage gap, not a kernel
+  failure, so severity is low.
+- **8.4 Risk:** essentially none, since no kernel code changes. The only
+  risk is a flaky test, which the 10 s timeout and the status gate
+  limit. Benefit is low to medium: it is regression coverage for a fix
+  that has already shipped.
 
-- **9.1 Record:** The evidence for backporting is the reachable
-  unchecked division, long-standing local code, maintainer-reviewed
-  change, clean application, and successful focused tests. The limiting
-  factors are the specialized input and unknown field incidence. No
-  technical dependency or local conflict surfaced.
-- **9.2 Record:** The six requested criteria give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+## Phase 9: Decision
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The guard checks the
-divisor. All three patched resolvers passed valid-input and mocked zero-
-size checks. |
-| Fixes a real user-visible bug | **PASS** | Userspace uprobe symbol
-resolution reaches the unchecked arithmetic. |
-| Important issue | **PASS** | A malformed target can terminate the
-application performing the lookup. |
-| Small and contained | **PASS** | One line replaced in one internal
-function. |
-| No new feature or API | **PASS** | Reuses the existing `-EINVAL` path.
-|
-| Applies to this checkout | **PASS** | Exact input-blob match, clean
-apply, and successful static libbpf build. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  correctness fix.
-- **9.4 Record:** The process-crash consequence and verified local
-  applicability justify taking the one-line change for v7.3.6.
+- **9.1 Evidence:**
+  - For: companion test of a fix already backported here; applies
+    cleanly; zero runtime risk; the maintainer accepted it; the tree
+    routinely takes BPF selftests.
+  - Against: it does not fix a kernel bug by itself.
+- **9.2 Stable rules checklist:**
+  1. Correct and tested: PASS (maintainer-applied, reviewed by Andrii).
+  2. Real bug: PASS, as the test for one.
+  3. Important: PASS in the companion sense only. The underlying fix was
+     important enough to be backported.
+  4. Small: PASS.
+  5. No new feature: PASS (tests only).
+  6. Applies: PASS.
+- **9.3 Exception category:** selftest accompanying a backported fix.
+- **9.4 Verdict:** YES.
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit with a file-limited subject search. Read its
-full message and trailers with `git show`. |
-| 2 | Checked the complete diff, `--numstat`, local function body, and
-elfutils 0.196 header and data readers. Confirmed one changed condition
-and the source of the divisor. |
-| 3 | Ran line-limited blame on the iterator and predecessor, inspected
-both introducing commits, and checked release-tag and `HEAD` ancestry.
-Path-limited file, author, and function history established the related
-changes. |
-| 4 | Ran `b4 dig -c` and its separate `-a`, `-w`, and `-m` modes. Exact
-patch-ID lookup failed, but author/subject matching recovered the
-thread. A retry recovered the mbox after HTTP 503. Read all three
-messages, checked the CI run, and corroborated the discussion against
-public mirrors. The direct stable search failed, the local archive
-search timed out, and the stable mirror found no exact-subject match. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-identified the three direct callers, public attach paths, error
-handling, and analogous validation. In-tree uprobe selftests also call
-the symbol-list resolver. |
-| 6 | Checked `git describe HEAD`, Makefile version fields, ancestry,
-local source, file history, input/output blob IDs, and `git apply
---check`. The checkout matches the patch input exactly. |
-| 7 | Read the libbpf `MAINTAINERS` entry and the 20 most recent path-
-limited subsystem commits. |
-| 8 | Built the patched static libbpf from a temporary copy of `HEAD`
-after correcting the build output path. As UID 1000, single, list, and
-pattern lookups resolved the same valid symbol offset. With a mocked
-zero entry size, all three returned `-EINVAL` before section-data
-access. The test exercised the patched error path. An unpatched process
-crash and production incidence were not independently measured. |
-| 9 | Compared the evidence with the checked-out stable rules, verified
-upstream ancestry, and ran `git diff --check` and `checkpatch.pl`. Both
-checks passed. |
+- [Phase 1] Tags: only SoBs and a Link:. The commit is the `-3` message
+  of a series whose `-2` is the kernel fix.
+- [Phase 2] Read the full diff: two selftest files, about 134 added
+  lines, no kernel code.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git show 8d418195f5f9d`: the backport of upstream
+  93bd472336ac, in v7.3.6. The local `bpf_send_signal_common()` has no
+  `nmi_uaccess_okay()` check.
+- [Phase 3] `git log origin/master`: upstream commit is 2c79610f72bb8,
+  directly on top of c13339039891d. c13339039891d is in HEAD;
+  2c79610f72bb8 is not.
+- [Phase 3] grep: `read_with_timeout`, `sigusr1_siginfo_handler`,
+  `sigusr1_received` and `TRACE_EVENT(workqueue_execute_start` all exist
+  locally.
+- [Phase 4] `b4 dig -a`: one series, v2 0/2. Read the thread mbox:
+  Andrii says "looks good to me", patchwork reports it applied, no NAK,
+  no stable discussion.
+- [Phase 5] grep of `kernel/bpf/helpers.c`: both kfuncs are in
+  `generic_btf_ids`, which is registered for TRACING.
+- [Phase 6] `git apply --check` on the format-patch: applies cleanly.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/bpf/`: 31
+  commits.
+- UNVERIFIED: I did not build or run the BPF selftests on this tree.
 
 **YES**
 
- tools/lib/bpf/elf.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../selftests/bpf/prog_tests/send_signal.c    | 106 ++++++++++++++++++
+ .../bpf/progs/test_send_signal_kern.c         |  29 +++++
+ 2 files changed, 135 insertions(+)
 
-diff --git a/tools/lib/bpf/elf.c b/tools/lib/bpf/elf.c
-index fe136d0259679..700c3911a0d54 100644
---- a/tools/lib/bpf/elf.c
-+++ b/tools/lib/bpf/elf.c
-@@ -115,7 +115,7 @@ static int elf_sym_iter_new(struct elf_sym_iter *iter,
- 		return -ENOENT;
- 	}
+diff --git a/tools/testing/selftests/bpf/prog_tests/send_signal.c b/tools/testing/selftests/bpf/prog_tests/send_signal.c
+index 7ac4d5a488aa5..ecec2ee8b19a9 100644
+--- a/tools/testing/selftests/bpf/prog_tests/send_signal.c
++++ b/tools/testing/selftests/bpf/prog_tests/send_signal.c
+@@ -261,6 +261,110 @@ static void test_send_signal_nmi(bool signal_thread, bool remote)
+ 	test_send_signal_common(&attr, signal_thread, remote);
+ }
  
--	if (!gelf_getshdr(scn, &sh))
-+	if (!gelf_getshdr(scn, &sh) || !sh.sh_entsize)
- 		return -EINVAL;
++static void test_send_signal_kworker(void)
++{
++	struct test_send_signal_kern *skel;
++	int pipe_c2p[2], pipe_p2c[2];
++	struct sigaction sa = {};
++	char buf[256];
++	int err = -1;
++	pid_t pid;
++
++	if (!ASSERT_OK(pipe(pipe_c2p), "pipe_c2p"))
++		return;
++
++	if (!ASSERT_OK(pipe(pipe_p2c), "pipe_p2c")) {
++		close(pipe_c2p[0]);
++		close(pipe_c2p[1]);
++		return;
++	}
++
++	pid = fork();
++	if (!ASSERT_GE(pid, 0, "fork")) {
++		close(pipe_c2p[0]);
++		close(pipe_c2p[1]);
++		close(pipe_p2c[0]);
++		close(pipe_p2c[1]);
++		return;
++	}
++
++	if (pid == 0) {
++		/* install signal handler and notify parent */
++		sa.sa_sigaction = sigusr1_siginfo_handler;
++		sa.sa_flags = SA_RESTART | SA_SIGINFO;
++		ASSERT_NEQ(sigaction(SIGUSR1, &sa, NULL), -1, "sigaction");
++
++		close(pipe_c2p[0]); /* close read */
++		close(pipe_p2c[1]); /* close write */
++
++		/* notify parent signal handler is installed */
++		ASSERT_EQ(write(pipe_c2p[1], buf, 1), 1, "pipe_write");
++
++		/* make sure parent enabled bpf program to send_signal */
++		ASSERT_EQ(read(pipe_p2c[0], buf, 1), 1, "pipe_read");
++
++		/*
++		 * The signal is sent from workqueue context, so nothing has
++		 * to be triggered from here.
++		 */
++		while (!sigusr1_received)
++			sleep(1);
++
++		buf[0] = sigusr1_received;
++
++		ASSERT_EQ(sigusr1_received, 8, "sigusr1_received");
++		ASSERT_EQ(write(pipe_c2p[1], buf, 1), 1, "pipe_write");
++
++		close(pipe_c2p[1]);
++		close(pipe_p2c[0]);
++		exit(0);
++	}
++
++	close(pipe_c2p[1]); /* close write */
++	close(pipe_p2c[0]); /* close read */
++
++	skel = test_send_signal_kern__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
++		goto skel_open_load_failure;
++
++	/* wait until child signal handler installed */
++	ASSERT_EQ(read(pipe_c2p[0], buf, 1), 1, "pipe_read");
++
++	/* pid == 0 keeps the other programs of this skeleton inactive */
++	skel->bss->kworker_test = 1;
++	skel->bss->pid = 0;
++	skel->bss->sig = SIGUSR1;
++	skel->bss->target_pid = pid;
++
++	err = test_send_signal_kern__attach(skel);
++	if (!ASSERT_OK(err, "skel_attach")) {
++		err = -1;
++		goto destroy_skel;
++	}
++
++	/* notify child that bpf program can send_signal now */
++	ASSERT_EQ(write(pipe_p2c[1], buf, 1), 1, "pipe_write");
++
++	/* wait for result, workqueues run on their own */
++	err = read_with_timeout(pipe_c2p[0], buf, 1, 10 * 1000 * 1000);
++	if (!ASSERT_GT(err, 0, "reading pipe"))
++		goto destroy_skel;
++
++	ASSERT_EQ(buf[0], 8, "incorrect result");
++
++destroy_skel:
++	test_send_signal_kern__destroy(skel);
++skel_open_load_failure:
++	close(pipe_c2p[0]);
++	close(pipe_p2c[1]);
++	/*
++	 * Child is either about to exit cleanly or stuck in case of errors.
++	 * Nudge it to exit.
++	 */
++	kill(pid, SIGKILL);
++	wait(NULL);
++}
++
+ void test_send_signal(void)
+ {
+ 	if (test__start_subtest("send_signal_tracepoint"))
+@@ -289,4 +393,6 @@ void test_send_signal(void)
+ 		test_send_signal_perf(true, true);
+ 	if (test__start_subtest("send_signal_nmi_thread_remote"))
+ 		test_send_signal_nmi(true, true);
++	if (test__start_subtest("send_signal_kworker"))
++		test_send_signal_kworker();
+ }
+diff --git a/tools/testing/selftests/bpf/progs/test_send_signal_kern.c b/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
+index 176a355e30624..f9c4496d9fe11 100644
+--- a/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
++++ b/tools/testing/selftests/bpf/progs/test_send_signal_kern.c
+@@ -9,6 +9,7 @@ void bpf_task_release(struct task_struct *p) __ksym;
+ int bpf_send_signal_task(struct task_struct *task, int sig, enum pid_type type, u64 value) __ksym;
  
- 	iter->strtabidx = sh.sh_link;
+ __u32 sig = 0, pid = 0, status = 0, signal_thread = 0, target_pid = 0;
++__u32 kworker_test = 0;
+ 
+ static __always_inline int bpf_send_signal_test(void *ctx)
+ {
+@@ -60,6 +61,34 @@ int send_signal_tp_sched(void *ctx)
+ 	return bpf_send_signal_test(ctx);
+ }
+ 
++/*
++ * Send a signal to a task other than current, from a context where current
++ * is a kernel thread. No filtering on current is possible here, so this is
++ * driven by target_pid, and gated on kworker_test so that it stays inactive
++ * in the other tests.
++ */
++SEC("tp_btf/workqueue_execute_start")
++int send_signal_kworker(void *ctx)
++{
++	struct task_struct *target_task;
++	int ret;
++
++	if (status != 0 || !kworker_test || target_pid == 0)
++		return 0;
++
++	target_task = bpf_task_from_pid(target_pid);
++	if (!target_task)
++		return 0;
++
++	ret = bpf_send_signal_task(target_task, sig, PIDTYPE_TGID, 8);
++	bpf_task_release(target_task);
++
++	if (ret == 0)
++		status = 1;
++
++	return 0;
++}
++
+ SEC("perf_event")
+ int send_signal_perf(void *ctx)
+ {
 -- 
 2.53.0
 
