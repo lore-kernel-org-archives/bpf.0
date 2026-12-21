@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843590;
-	b=TCRRariCPVKjPyvqd7XeD1VfqEXmaGr0+lLstbZuzdKkaTiD4xyY4oAw5cclLyuCKxLB
-	 2Cg6xluiKZ+CHfHkgsTt5DodBvI/NYC+AyZbOl5fxIvIyo6MGA5ndE9fwL+aNXc708Mew
-	 LfHL8HXKWmSTcTOIdtq6aTwhByFGbAY16LcC839/O0/qvfKwGOKD0iha+SYaV3Y8ney+c
-	 00XDcf3b/3NnJjVt32GWQTnmrxmFP7wQty/npaPkkYPLM6uLwYjYJrLnSA283G8BWPql0
-	 DiQYv5mphQsR8oTzYRxW6v5EAvYCNvIR4dtXUAkswB46fjku/K1S0jsE1V+fNxR5qDQ==
+	t=1797844433;
+	b=MOqDsLY7KV5UcgEefbCr9jVZsWCiFTQza0npF8dqiiP6320D00d4RGI2e++4KwOT5XHY
+	 0ehE+1We4HGlS1mOyn3z1AQCmyg0xt+mLz1P1JQR389eglKyP3plS22vf8Gv19GKdgoyO
+	 NBgkwAmxZSiiU+Rr+qjlO6McdoAHs+jOogCaFantuhQ5Zy/ge4K6fpdaFTb0mkZj5UB9i
+	 BsWy/s8GPIkWbDYSbEtC92qxW+k+R6uwxGogMn7QSoZ4kxbtqzHCDln11PMuNk39yjff8
+	 aK+4KTFRcu131GFArrIDIYvgC5ntNo52lEfI1G24qyofDTZhavpWIuAWV40L8tC2kNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843590;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PLZ+9T2RDa6XJrFj5/QrMjxEq79hIj2e+8foIBhMbuw=;
-	b=IgqDXUwqG+eaqhl2JkPv+MqFqFmTdThBX1M15CscevC3Rcb/7+W5c7FAhP+HDF+WWLYN
-	 hqixcIKlLCvmljaaOBrl2GIX1mBzXWDOak2EyTPuoZcfDTzzoSbhdFH92YyD1y8nPufeo
-	 N0BL9pjpMpQ9LtiJ34mfa/sEj041OMx02tDC9/saocA8V3FEIaXMmvzB/xCZFmTzS/wIM
-	 v+TRHS0r9WfRC83qjEbF2zW04IMPgpZvF5VmF2eg3vaMztZcdMQA4o/CXTee+AzoG6+II
-	 rO0G5f70cQpJiSBOKJoekerhMKRmoUxCc7duhuv9vO2yRVDf26bzHlRcKBXZx+CMyHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844433;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=T/Q7haTLp7tG5i9Kpc7phZKVeXNQ8ZBYm+E0Gi+cu+g=;
+	b=mVjS+a/5oF6io8eY9p2pg3V5RD0dr+mwxnfNdvuIq3lR0pr1EBu8Rz20/UxNRqiXii8p
+	 Bc8SDrwvjCn8MHH9MB08RbNPTnOD9CdXcscg0zOrjq/PKggPvxwZ3bfYeCZLiGuP5o9a+
+	 BRLyAtTFS4/qIDLYlBlR3yD3LmTVX/iqJUJ2crnPyNvXi7/BPl6rKjDQiLlsUdw21plZL
+	 5kZh9IKHOP7IvdL5dJqa3fSvajny99JwEa5+U3Fvt5he/jTM/YvoiyGrEZHbcWk+Pkxms
+	 cTO8AO1+ofOHQkhvHbLOMVgtyG3xtGlUOT2fXDPwnnoC0layHtl8fEEqIqb2JujsQ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=uZe2tgef;
-	arc=none smtp.remote-ip=43.163.128.54
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MgW1++aD;
+	arc=none smtp.remote-ip=91.218.175.225
+Received: from mta0.migadu.com (out-225.mta0.migadu.com [91.218.175.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B821606A339
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 08:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B821606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A02FD606A31A
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 09:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A02FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=uZe2tgef
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797843587; bh=PLZ+9T2RDa6XJrFj5/QrMjxEq79hIj2e+8foIBhMbuw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uZe2tgefRUG8ri7zwcDOeFcyN2r4z+kYpf46shofNCxN6Djl7bhZrqrvY27VbyL/8
-	 nFvpJqqVq49e3wXRiUIKdnFlCsGk/Iz99L7nhglk3VGMpq0WYkbHabrxcgxDIgOK+y
-	 orugw2RCP9FRayL76Be08jOAyOh8C6ICEctlbbAU=
-Received: from kyz ([2409:8a00:1853:6640:54ec:ab2e:5394:1b76])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id EE92E2D6; Mon, 21 Dec 2026 16:59:41 +0800
-X-QQ-mid: xmsmtpt1797843581tmyvm0k3g
-Message-ID: <tencent_CFF67F8E46CE3D8137CD8B04637C86464607@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJcREJkrvuUFBOlbwsvwsWGA2G+Qdh5fuY5IW19CakFzim1okYld
-	 f9Y9U9zidkghJmQzyZhDPTlugbkIgniOIKHripE+YMgwXX8+5scw7E9JE2flrjH/V1z4ZJAOGpca
-	 s8pxl2nW7NoPEdxsdb1YoxMGrwiW7wMHdaAPOeUU5pp+lrJ6IpE+Wn7QYY28Vf4YiEW4LIYAs5VU
-	 7O6gAt7PN14wiIalbMXVVvx6pXBrW6EYO/Hse8c0Ip1qhHqQdaVOfVtA3Ej0FE7HvoS15bl5690o
-	 2REx8J5NUnUasYGF+JHY3s2xwsqsmfYWVeSWBXwhBfenxZx8BO7T2S44sHFpEfipJgfy8Af7v7WS
-	 KP0TU0LiVt5n/CLdQczG2cEFm6qVyq1Vc8GCHiYh1MNoEA5Ap9n1VGTVbtat2CG37wsyaacU3gsO
-	 joM4UX7RurYLHffg4XW60chYMYKqbKRQzHR3AuAWlGPEFVKLWkHKZPZiBaQvUMLwrykRVBfpiMXP
-	 iwj9NnzrW9QaiTvxgSUvzcUkX9zJyaHLB8BXrCwWxsqsYpNP6qjld8c6cXHj+oIVS5isZuBEpa89
-	 +qtHI1kW8pNpimiXKVTxZYQkFh/tTA27/fVlHXbcbCJTldYGTwcrKVApozE/+K9919kwNvAYlsgU
-	 SJ6zRAMV39rl+nJdByF6IQtOfsY2gZm7M1WPn+6ifGc8l3Dtnd5CeJAbxZ4+/rroLv4ncjLqgNo6
-	 9jUagP4Tx4FW3m5oqBSVTLwoAmGhBD5qicfipK7ExcGiBaeaG+FBfojj9mzHRGjRuau8oge1JPtB
-	 K5FDx7pmq7hl1uz602otD+ccMrxvErAVkSNBJYvYH6LXmHPY4if4RV2Eph8P6vkChmJXrJn8D6rr
-	 YatNaPkK6ftYuCTvxhgOtLh9JXASGcNYrCHwQZk/++dqGKBzffw+r89TPTKYjdUxT4TJhWem6unc
-	 9KTgVFKqZawHwkBKPs+lxHt1foWtmXNL1yXhL7rDS53jfKS34957wG+UjFjVIOhn7oncEOmMW+KF
-	 8Pvgi2pp7/IXBTxrgAPDAlUcySu4aa8QSY5Z+mLjENJUdstxXNCpC6prSdujKgzhiUjnsVRg==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Yunzhi Ke <1578597627@qq.com>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Stefano Salsano <stefano.salsano@uniroma2.it>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	bpf@vger.kernel.org
-Subject: [PATCH net v2 1/3] seg6: reject malformed SRH during decapsulation
-Date: Mon, 21 Dec 2026 16:59:37 +0800
-X-OQ-MSGID: <20261221085938.1055-1-1578597627@qq.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
-References: <tencent_0A28E05B355AB17B71C071620BC869EA240A@qq.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MgW1++aD
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pNGw1R/JkcFQBGlaO7s6+An1oqScRqdORavYPhZ12kc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797844430; v=1; x=1798449230;
+ b=MgW1++aDDIkysfqMNVP/m1ipiQOnj2HKP3kHYa7Qikpzf6Fa73TjF14WTnHVWUwYrkaWHX2c
+ c6NMCFab+4rzmN5AWyxB2zmo9pDTpIMWg4F6o5jds15Ho3mhUyOW29r2MUyjw2EkKNOxgl7n19a
+ v7NrjXQVKCeSZYsvcRvbEPTg=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1ba569dc614dfbb6;
+	Mon, 21 Dec 2026 09:13:50 +0000
+X-Mizu-Trace-ID: 1ba569dc614dfbb6
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 21 Dec 2026 04:13:42 -0500
+Subject: [PATCH bpf] bpf: Charge map allocations made in ->map_alloc() to
+ the creator
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,150 +60,107 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-fix-bpf-map-alloc-memcg-v1-1-c21419799ded@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAMXtKGsC/x2M0QqDMAwAf0XybGDpZB3+ivjQpakLWC0tyED89
+ wUfD+7uhCZVpcHYnVDl0Kb7ZkB9B/wN2yKo0Rjcw73IOcKkP/yUhDkUDOu6M2bJvOBbmGkg7/0
+ zgtWliqn3eQILYL6uP9vRXJRuAAAA
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>
+Cc: bpf@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-seg6_get_srh() returns NULL both when the packet carries no Routing Header
-and when a Routing Header is present but cannot be parsed or validated
-(truncated SRH, seg6_validate_srh() failure, ...).
+Since BPF maps are reparented on memcg offlining, bpf_map_kmalloc_node(),
+bpf_map_alloc_percpu() and the other map allocation helpers switch to
+the memcg saved in map->objcg, and use the root memcg when it is NULL.
+map_create() saves map->objcg only after ->map_alloc() has returned.
 
-decap_and_validate() treats NULL as "no SRH" and continues with the
-decapsulation, so a malformed SRH with Segments Left > Last Entry+1 is
-decapsulated instead of being dropped, bypassing both the Segments Left
-check and the HMAC validation required by seg6_require_hmac.
+Everything ->map_alloc() allocates through these helpers is therefore
+charged to the root memcg instead of the creator's memcg. That includes
+the per-CPU values of preallocated per-CPU arrays and hash maps, which
+make up most of such a map. A cgroup can create per-CPU maps many times
+larger than its memory.max, and memory.stat shows no percpu usage for
+them. This was found while trying to hit the ENOMEM path of per-CPU
+array creation with a memcg limit.
 
-Return an error pointer from seg6_get_srh() when a Routing Header was
-found but is invalid, while keeping NULL for:
+Charge the current task while map->objcg has not been saved yet, as
+before the reparenting. To tell that case apart from a map created
+while BPF accounting was off, save the objcg whenever memcg is enabled
+and test memcg_bpf_enabled() in bpf_map_get_memcg() instead. Tasks in
+the root memcg get the root objcg, so a saved map->objcg is never NULL.
 
-  - -ENOENT: no Routing Header at all;
-  - a Routing Header whose type is not 4 and whose Segments Left is 0:
-    RFC 8200 section 4.4 requires such an unrecognized Routing Type to be
-    ignored, so it is treated exactly like "no SRH".
+Holding a map with 1M entries of 8-byte values from a fresh cgroup on
+a 32-CPU VM, the cgroup's memory.current reads:
 
-A non-type-4 Routing Header with a non-zero Segments Left, a truncated
-SRH and any seg6_validate_srh() failure return ERR_PTR(-EINVAL). Other
-negative ipv6_find_hdr() errors (for example -EBADMSG on a malformed
-extension header chain) are propagated as ERR_PTR(ret).
+  map type          before (MB)  after (MB)   change
+  PERCPU_ARRAY              8.5       280.9   +3202%
+  PERCPU_HASH              48.5       321.5    +563%
+  LRU_PERCPU_HASH          80.8       353.3    +337%
 
-Update the callers (decap_and_validate, get_and_validate_srh,
-end_flv8986_core, seg6_icmp_srh and the BPF LWT seg6 helper in
-net/core/filter.c) to drop or ignore error pointers. seg6_icmp_srh()
-still ignores a non-type-4 Routing Header because it treats an error
-pointer as "no valid SRH", preserving the previous behaviour.
-
-This fix was developed with AI assistance (DeepSeek
-deepseek-v4-1-flash-261017): the model analyzed the code path, wrote the
-reproducer and the initial patch, and the human submitter reviewed,
-built it and ran the A/B/C/D/E/F reproducer plus the SRv6 selftests on
-v7.4-rc7.  Reproducing the issue does not require any kernel modification.
-
-Fixes: 140f04c33bbc ("ipv6: sr: implement several seg6local actions")
-Signed-off-by: Yunzhi Ke <1578597627@qq.com>
+Fixes: 4201d9ab3e42 ("bpf: reparent bpf maps on memcg offlining")
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- net/core/filter.c     |  2 ++
- net/ipv6/seg6.c       | 21 +++++++++++++++------
- net/ipv6/seg6_local.c |  8 +++++++-
- 3 files changed, 24 insertions(+), 7 deletions(-)
+This relies on tasks in the root memcg getting the root objcg, which
+came with d5aa8c1d136e ("mm: memcontrol: return root object cgroup for
+root memory cgroup") in v7.1. Kernels before v7.1 need a different
+backport.
+---
+ kernel/bpf/syscall.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 4e1e1b710..9d122366f 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -7128,6 +7128,8 @@ static void bpf_update_srh_state(struct sk_buff *skb)
- 
- 	/* Behind a decapsulation this is a header that nobody has looked at */
- 	srh_state->srh = seg6_get_srh(skb, 0);
-+	if (IS_ERR(srh_state->srh))
-+		srh_state->srh = NULL;
- 	if (srh_state->srh) {
- 		srh_state->hdrlen = srh_state->srh->hdrlen << 3;
- 		srh_state->valid = true;
-diff --git a/net/ipv6/seg6.c b/net/ipv6/seg6.c
-index 8c2b156c2..dd45a333f 100644
---- a/net/ipv6/seg6.c
-+++ b/net/ipv6/seg6.c
-@@ -79,28 +79,37 @@ bool seg6_validate_srh(struct ipv6_sr_hdr *srh, int len, bool reduced)
- struct ipv6_sr_hdr *seg6_get_srh(struct sk_buff *skb, int flags)
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 91d078bb13d2d..c1ad8cfb5e8d9 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -485,12 +485,7 @@ void bpf_map_free_id(struct bpf_map *map)
+ #ifdef CONFIG_MEMCG
+ static void bpf_map_save_memcg(struct bpf_map *map)
  {
- 	struct ipv6_sr_hdr *srh;
--	int len, srhoff = 0;
-+	int len, ret, srhoff = 0;
- 
--	if (ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags) < 0)
-+	ret = ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags);
-+	if (ret == -ENOENT)
- 		return NULL;
-+	if (ret < 0)
-+		return ERR_PTR(ret);
- 
- 	if (!pskb_may_pull(skb, srhoff + sizeof(*srh)))
--		return NULL;
-+		return ERR_PTR(-EINVAL);
- 
- 	srh = (struct ipv6_sr_hdr *)(skb->data + srhoff);
- 
- 	len = (srh->hdrlen + 1) << 3;
- 
- 	if (!pskb_may_pull(skb, srhoff + len))
--		return NULL;
-+		return ERR_PTR(-EINVAL);
- 
- 	/* note that pskb_may_pull may change pointers in header;
- 	 * for this reason it is necessary to reload them when needed.
- 	 */
- 	srh = (struct ipv6_sr_hdr *)(skb->data + srhoff);
- 
-+	/* An unrecognized Routing Type with SL == 0 must be ignored
-+	 * (RFC 8200 section 4.4); a non-zero SL is an error.
-+	 */
-+	if (srh->type != IPV6_SRCRT_TYPE_4)
-+		return srh->segments_left ? ERR_PTR(-EINVAL) : NULL;
-+
- 	if (!seg6_validate_srh(srh, len, true))
--		return NULL;
-+		return ERR_PTR(-EINVAL);
- 
- 	return srh;
+-	/* Currently if a map is created by a process belonging to the root
+-	 * memory cgroup, get_obj_cgroup_from_current() will return NULL.
+-	 * So we have to check map->objcg for being NULL each time it's
+-	 * being used.
+-	 */
+-	if (memcg_bpf_enabled())
++	if (!mem_cgroup_disabled())
+ 		map->objcg = get_obj_cgroup_from_current();
  }
-@@ -121,7 +130,7 @@ void seg6_icmp_srh(struct sk_buff *skb, struct inet6_skb_parm *opt)
- 	skb_reset_network_header(skb);
  
- 	srh = seg6_get_srh(skb, 0);
--	if (!srh)
-+	if (IS_ERR_OR_NULL(srh))
- 		goto out;
+@@ -502,10 +497,17 @@ static void bpf_map_release_memcg(struct bpf_map *map)
  
- 	if (srh->type != IPV6_SRCRT_TYPE_4)
-diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index 27157a445..b76e98eff 100644
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -232,7 +232,7 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
- 	struct ipv6_sr_hdr *srh;
+ static struct mem_cgroup *bpf_map_get_memcg(const struct bpf_map *map)
+ {
++	if (!memcg_bpf_enabled())
++		return root_mem_cgroup;
++
+ 	if (map->objcg)
+ 		return get_mem_cgroup_from_objcg(map->objcg);
  
- 	srh = seg6_get_srh(skb, IP6_FH_F_SKIP_RH);
--	if (!srh)
-+	if (IS_ERR_OR_NULL(srh))
- 		return NULL;
+-	return root_mem_cgroup;
++	/*
++	 * Charge what ->map_alloc() allocates to the task creating the map,
++	 * as map_create() saves the memcg only after ->map_alloc() returns.
++	 */
++	return get_mem_cgroup_from_current();
+ }
  
- 	/* IP6_FH_F_SKIP_RH makes ipv6_find_hdr() check segments_left in place,
-@@ -256,6 +256,8 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
- 	unsigned int off = 0;
- 
- 	srh = seg6_get_srh(skb, 0);
-+	if (IS_ERR(srh))
-+		return false;
- 	if (srh && srh->segments_left > 0)
- 		return false;
- 
-@@ -859,6 +861,10 @@ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
- 	int srhoff;
- 
- 	srh = seg6_get_srh(skb, 0);
-+	if (IS_ERR(srh)) {
-+		err = PTR_ERR(srh);
-+		goto drop;
-+	}
- 	srhoff = srh ? ((unsigned char *)srh - skb->data) : 0;
- 	pinfo = seg6_get_srh_pktinfo(srh);
- #ifdef CONFIG_IPV6_SEG6_HMAC
+ void bpf_map_memcg_enter(const struct bpf_map *map, struct mem_cgroup **old_memcg,
+
+---
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+change-id: 20261221-fix-bpf-map-alloc-memcg-8ecc1417773d
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
