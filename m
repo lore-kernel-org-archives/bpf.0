@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813171;
-	b=Ilug+g6a7yLA8yzFskKInjg8I3GmR/CnEHknQYRp2GP4Z9H1+9Y7tz262xJ9LJ6JySVA
-	 oiNUeiEsVF+nrMI4Yd29SMNgZcLAti+qD84JmzoATiuzXHCVeGorGckFubJFKC/W+EMmH
-	 fSIfCotPEiJQKJVg76Ez1GWQ5PfjgHwnIytld/hiCNlFz4PSnNzBUHOHWqeyw1DbSMwyK
-	 4rUCWF2mEMJ/hMU65VK6PfJjiNKwyvYMFszGQM6yyEG570Uisc8uToku6HKkegXKXIbiJ
-	 9oAEY392Wp1xUyFjFh7eCfyy9dO+JPPcDnPgqknj+1TV85ChG1XmAfVxKnNpnga2Ctw==
+	t=1797816070;
+	b=r6fOSnHLyH/CwvdpF1FogGLVgmCYd+dx5Fiuh4sjxMuCHJkVAwl+6SmwHftu5iRL5ZeF
+	 Vr3OrVsK3XFnqO1KZ+l4Xiaohuw3d80wBZ2fB+s+eNG5QJSrhEVaeIQ+I7w/L1sbtuIVt
+	 Nl617pE8RnN6AEt0hOlSyjsBYoFeiA9b+Avhc2Qogomb3zZSD8gRSo1nL+6taPXaRXudF
+	 xkoEzzZB3Vk+uziWJ+wuwnsnMbtMZMgqjO6HW8KhDyzPmny/1Ara82f4XO9yU/7trNI9R
+	 lnbYsWfo+mSq7q8cI8MljvKiXK2nsrrT2Bui/CSj5LBO8t4aY6FrrGjjm2UnTjb6mOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813171;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Envelope-From;
-	bh=4+RDz5pdWkGBboRmAHvR9MGiFyGQ5/RGAzTH5SYFE5U=;
-	b=aqlCT+ny7UmTck/RYbWP6KaF3I7MCrm4oBapS5HZ80qOLjYfeaNHgLTqacRGqrivOsz3
-	 uoWTIpGgunox5GiKPFjOuGq7Y4TNIl+dfiiEVLWfQl2Dydht9gzegNyljiWDAfwveNbUW
-	 nmvliiCgvDImEL9oH3AV6CMNlRE8kcDNmM+ghR5569IiF9HB5gx7aWrZs1bdfOQ1p0SUI
-	 f1frSJtvvz2L9fjfD1Zh+Teux6h1yJLStjsshumjHAUyWfbojXjZFyYhgd0BgWzRcY4lL
-	 gRWxxxRDszkyd8Ah0cfF9Ybl5FiuWMm/++1FRA6dr2EW7FiLaS0dTaUKiyqcrz4+ivQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816070;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PwHIUb9njviCcf0gQ9IB3vfzc0p6dLUbtbfOg6haJ1g=;
+	b=xbY+Uzbl+8uSw1NCF9E1kEdBdn2ggFAAd8oG3hO6J/+Yr6IGjs58hMUZ2clh7C/2NI/R
+	 u+463vILyEYVqEHc19cy2j+/kcMofaSKeMgnrtLS+OdnSLVnnb1ic0fF9V7+0VXBoIBQu
+	 kEyqH5YEEqjbwGjzp5UDYHLA5DidA3DIFesYbbrp+V8GUCL4RKv+BA/n0ucIcj8Hu0lm3
+	 idcGk+6RGVNBwi4rixEnVOWJH2IJ7R5vCZrhAR0e0RRsnI9orE7Og/uOQsvzhDBbH+yq8
+	 O8I9DLJKxjrO6Sdq/10XjTGnHWtHob7uhfEF2LoaS8+S33nGwGPnbWKY3FsSKDN7gMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=CI1xWo1m;
-	arc=none smtp.remote-ip=198.54.127.131
-Received: from out-2z4y-a131.jellyfish.systems (out-2z4y-a131.jellyfish.systems [198.54.127.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfDJn2vJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 023FC606A31A
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 00:32:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 023FC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491CE606A31A
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 01:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=CI1xWo1m
-Received: from [192.168.77.149] (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jszjm3pv9z6tkM;
-	Mon, 21 Dec 2026 00:32:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797813151;
-	bh=4+RDz5pdWkGBboRmAHvR9MGiFyGQ5/RGAzTH5SYFE5U=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=CI1xWo1m4cUvnDi2VZlfSo0ksTtNX0bTaXTxIYl2MO68EVPZUjoAA897UeAsqlT3u
-	 IwxwPXEG+AZ+2O8oQNBTap0ifFeenKTbewNhtcdFPjszXp0WA6dXxnPeTZSwu2LgVQ
-	 x9yepDRxTesEigpKXmPsovvS9pPIXVMU2hI3GCRsGWNzm3KWkORdAsioyXmgxd/zJy
-	 IjKafPIObVH/O/h1eh6Ej6ciGNeO3Z4+mNExinWZpH0QzGqT1qs/zcPrUSDm7fM/Yr
-	 5Ixdvb3vhx2mN9dn0tJw0vk68btC5w4aBA7KaIP1MH7YH4hoaKg0UML5hGGs97gw1B
-	 pa9cQNscI5KMA==
-From: Tianyi Chen <hi@tychen.cc>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
-    eddyz87@gmail.com, memxor@gmail.com, shuah@kernel.org,
-    linux-kselftest@vger.kernel.org, qmo@kernel.org,
-    ihor.solodrai@linux.dev, hi@tychen.cc
-Subject: Re: [PATCH bpf-next v10 0/2] bpftool: Use batch lookups for map dumps
-In-Reply-To: <cover.1794380384.git.hi@tychen.cc>
-References: <cover.1794380384.git.hi@tychen.cc>
-Date: Mon, 21 Dec 2026 09:32:26 +0900
-Message-ID: <179781314658.375865.8683680105133117276@tychen.cc>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfDJn2vJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11A031F000D9;
+	Mon, 21 Dec 2026 01:21:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797816070;
+	bh=PwHIUb9njviCcf0gQ9IB3vfzc0p6dLUbtbfOg6haJ1g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hfDJn2vJ4W4dW+KRA+w6akuDi+IFU6JbNQEVNuAk4fS5oHd0gp8Vxukh7FczCh0fq
+	 HZVOgse6+qrivf89CG+mhayaEJjwDDZrshjJUPIWO6kl1Eb5RqvSkZstx+//SouBFU
+	 Saf29SZr98HqRQgLjd+UnUk4MdPv2rBn5ZSjFDoJ6s2zlI0RYKkNRN/1+3ZMqd44RF
+	 StLY7A1ac2+02KB4KFB0VZQtI/i9IZdxoZ8vL4TVzfjmnBX2iX7sgB5+0/2HU0cWpW
+	 ojtSBi7JHkNeW8YKqnuerjqX+tpRK6exFI7eJOtQZYZjNBvE1VnwuyI8Osy+Lq/wIm
+	 MCIcKLCjAfwkA==
+Message-ID: <sashiko-outbox-280805@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v4 6/6] xfrm: clear encapsulation metadata after
+ tunnel mode decapsulation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kyuwon Cho" <kyuwoncho18@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <13178b0db26fe5b8c0dada9baadbfe320f0c0c00.1797722463.git.kyuwoncho18@gmail.com>
+References: <cover.1797722463.git.kyuwoncho18@gmail.com>
+ <13178b0db26fe5b8c0dada9baadbfe320f0c0c00.1797722463.git.kyuwoncho18@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -71,18 +61,51 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Envelope-From: hi@tychen.cc
+Date: Mon, 21 Dec 2026 01:21:09 +0000
 
-Hi Alexei,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] xfrm: leave stale tunnel GSO flags after skb_clear_encap() in
+  xfrm_input()
+--
 
-> RHASH concurrent-delete correctness requires "bpf: Fix RHASH batch
-> cursor loss" v2 [1]. Please take that kernel fix first.
+commit fc3de9c56d61999728ad84d6487e0d6603d310cf
+Author: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-Thanks for picking up the RHASH fix! :)
+xfrm: clear encapsulation metadata after tunnel mode decapsulation
 
-I gave v10 another spin on bpf-next and all the batch dump tests
-passed. I also tried forcing -EAGAIN on the second batch of an
-RHASH dump, with no difference in the output.
+This commit calls skb_clear_encap() in xfrm_input() before re-injecting
+a tunnel-mode decapsulated packet through gro_cells_receive().
 
-Thanks,
-Tianyi
+> diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
+> index 5ed87d51392a5..1e7c3a52ac8aa 100644
+> --- a/net/xfrm/xfrm_input.c
+> +++ b/net/xfrm/xfrm_input.c
+> @@ -747,6 +747,7 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be=
+32 spi, int encap_type)
+>  			sp->olen =3D 0;
+>  		if (skb_valid_dst(skb))
+>  			skb_dst_drop(skb);
+> +		skb_clear_encap(skb);
+
+[Severity: High]
+Does calling skb_clear_encap() here leave stale tunnel GSO bits (such as
+SKB_GSO_IPXIP4) in skb_shinfo(skb)->gso_type?
+
+When a GRO-coalesced IPIP packet (marked with SKB_GSO_IPXIP4 by
+ipip_gro_complete()) is decapsulated via xfrm_tunnel_rcv() -> xfrm_input()
+and forwarded out a driver like i40e, clearing skb->encapsulation without
+clearing gso_type creates a regression.
+
+With skb->encapsulation cleared, i40e_features_check() skips inner-header
+validation and i40e_tx_enable_csum() no longer drops the frame.  i40e_tso()
+still checks gso_type for SKB_GSO_IPXIP4, writes to stale inner header
+offsets (which can precede skb->data), and submits malformed TSO descriptor=
+s.
+
+Should this call iptunnel_pull_offloads(skb) instead (handling -ENOMEM from
+skb_unclone()), as other tunnel decapsulators do?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797722463.gi=
+t.kyuwoncho18@gmail.com?part=3D6
