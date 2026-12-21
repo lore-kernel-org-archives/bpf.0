@@ -1,65 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874795;
-	b=wYx+uvGyu9lq3VzSAcD+TLVRG7NdltfRKPP65T46kHLuHMvFj4dZwcLKUqQC3ilm8VBK
-	 iAS4AFxypyWoAxEtk6zGNZ0nHXThkreSNIQioUvUn8NS5H3e9p5EuhZAoIdZt6N3J9VOm
-	 EgHz7lrMnVEi8aumqITKeUqrdUcAiRnh8y1soj9XoZqxgbuuD742+kXwoXqUMYg/Xof5D
-	 0LIA1TmMJjki+do/y8EV5QZtDPsTuFwaCM7sA3IxJ1TwqyPmOmctiys2mkMemRWgyro5C
-	 a+Q9DMKDUjhrTW3kBR3LfuS8EUYUilBFkGt/H2+/jMuZmHg1ljxeoOE/NVELsW+KSmw==
+	t=1797874805;
+	b=OF4ZvDz5Ns4rIBtHeoc1/wvJAnoOhAPfAgADYnXRe1rkb1+uVzekV+4ITR5IOeWSTBzj
+	 wJQkT5QSYVHghQzOWE7DTSOZq8Fx6Wvi7rKzNOswQ/984vQi/P7vZtrj5ieVVjwDTOf1R
+	 W+PALip5YDsHZ8sYMeXn5vCzzZCjmOdMmFGFN0THV/Ukuqr+IsJeUVDRIFDI9ih+fHlat
+	 LDeqBr7tjtJd3EgHZT60DoSICiRXs7E4/pKfwIWDBsWTs4C7RrRP0NOQZUfV865G6Bt9u
+	 Cr82xfevB6yzBvS0txcqGjTMycoajr19shPeqPfvVHO0JM3pf9cuoRCK5Fp3ZKv/GLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874805;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Transfer-Encoding;
-	bh=eOSBdG4QAVq1WKOjnYCKLiCBm/lHNA0ltTUs1rUaGBk=;
-	b=T+ThqaSPO7xSR6yR5gThiyFe/OJkSVtWGnwXWE5j0VFzHL4R1UTIfoR47TQ1Q8NCOoHO
-	 +uO8GDZcA2nfaiVK2JcXxTQjTbkBzcxpkKKnfYERHRFBu4hHPFKWYFRhbOQ9gw1RhJ81N
-	 L2O990lvyaCVa/Jb/ZxTyxzVDNMcdyj7vBOBTFBVPibmLUU4P3YCzK8Fd2KNxajF0gRxL
-	 +B8dKuYV4YDG1R5TDhCzOPfjDG2HfoVwTSZM7JsQp5z978gIuwR21JuDxecPGNlMHn25R
-	 bfYZtO4Tu2wxf06W0X5Cu8vwq08I+E4Fks9mPVs+3YZl1LEBJ8uxVRaYTxgVWv7JZ4g==
+	bh=4Kezc317jpNvMsQVUamou4wqtJ4G7qf8/jh1Pv17WBo=;
+	b=mGLOhffayouySAdJa7Xa3uhq8VbYCVWWK30DgXovaKram9urQ60RAy7DdFlqapPNGP1k
+	 OX6ym6SKbIVoz73as6vu/C4vdJBGBvMY+25N9f0MbIA5mePa1RRhOIumPMsB82TeVbKig
+	 5XAcDLkHvCVYSU40UoaCr8VYQ3sb9kXXch3r+9Ft+wd6lmR9ahf68DvTjrYzPyNEcbPsL
+	 MYVvy+D0/nwG9zNvtefmUmAwS8+HRdrb+lSzSbbcamwT4ur243DyvN5mxWKDrx5IEeIyx
+	 lavITId9nbGlGBSbCzwSkXNp7LXLRxYuJs5oZWXCRuggqZDx9TEucz4wSpc3M8Zh0YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nijuePMQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkUGRosG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC14760BAC38;
-	Mon, 21 Dec 2026 17:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEF6607256A;
+	Mon, 21 Dec 2026 17:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nijuePMQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2610B1F000D9;
-	Mon, 21 Dec 2026 17:39:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkUGRosG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49C931F000E8;
+	Mon, 21 Dec 2026 17:40:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874794;
-	bh=eOSBdG4QAVq1WKOjnYCKLiCBm/lHNA0ltTUs1rUaGBk=;
+	s=k20260515; t=1797874805;
+	bh=4Kezc317jpNvMsQVUamou4wqtJ4G7qf8/jh1Pv17WBo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nijuePMQ5zbtpOyrK2n6u/M8bIZfO3m9O1dPhAoqUKpcDB6KSrKv+lO9B1PSIkHtv
-	 ZRxx+mXxbegGadoXjCm2vEbjgMKSphMmQsTLoA5Fedt3HuXhMBPO4fP0TFg5SGm34a
-	 vvrqQolFiIARO2ooO00V1rietTa5KP7WLZE9Y9teyLSLme+vrSVokg6+c7dkFy11V0
-	 UgEbMAsd3w7XY3MFU2Z+ZqwLFAxwtRneAfWTsdu465GkHHkI2vv4aH0+TfLHhFOXEo
-	 dIAAbg/bJ20MRiYwfs2b2WC3JLTH49BQBR/hcs333VTbQjYIMmRkJM2qaUpJVBY49V
-	 RvGYYIDFTdlmw==
+	b=gkUGRosG/2XMWFK85Xv40ECZ17TqpEzVJPOYe7gk3RXZhtGuCGMUe7zi7+ZS5ZenG
+	 taSvupQPSY5pxWtRDQ68QNIa+cTmlxtcoqkBieXSgm9UP+h++SdrPuxKixV9JfT35J
+	 esbFl9H4S+o251mNsHJegiXqxMo5E62MFaUhkS0pAjMVk6TAAr9Nrp09574qppYeci
+	 sZyQWg/gIu8kAlISOACtzW1R+jVrepNpJ6O5njA4ykTKBE31NoGUsdV4jXvYwMXt38
+	 PG9LT8ZXPkMDBxHCsg8f/AXMg5OAOzBZEO+GGYjDlpmr3j6wf5IjmmA9fw5Iq1XM13
+	 jGK910RmHuA3g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>,
+Cc: Masoud Aghasi <maghasi@disroot.org>,
 	Alexei Starovoitov <ast@kernel.org>,
-	Amery Hung <ameryhung@gmail.com>,
+	Leon Hwang <leon.hwang@linux.dev>,
 	Sasha Levin <sashal@kernel.org>,
 	andrii@kernel.org,
 	daniel@iogearbox.net,
 	shuah@kernel.org,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
 	bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test borrowed iterator result lifetimes
-Date: Mon, 21 Dec 2026 12:02:59 -0500
-Message-ID: <20261221171316.1184659-864-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Add tests for percpu map flags combination
+Date: Mon, 21 Dec 2026 12:03:05 -0500
+Message-ID: <20261221171316.1184659-870-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,735 +73,560 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
+From: Masoud Aghasi <maghasi@disroot.org>
 
-[ Upstream commit 2d7eaeb05ae265bd64270376e6a2c0d80244771f ]
+[ Upstream commit 22392799e251d8ddfbc766faf5c5fb0a5c69cf7d ]
 
-Exercise borrowed VMA results before and after iterator advancement
-and destruction, including NULL next, trusted fields, and a FILE
-dynptr that must be discarded before advancing. Keep positive controls
-for using the current element and discarding the dynptr first.
+All possible combinations of (BPF_EXIST, BPF_NOEXIST) and
+(BPF_F_ALL_CPUS, BPF_F_CPU) flags are covered for all percpu map types.
 
-Use a test-module iterator returning current to verify the explicit
-independent-lifetime exception. Retain controls for RCU-protected
-results. Also check the generic trusted-field rule outside iterators:
-reading file->f_inode while holding an acquired file reference succeeds,
-but using the saved inode pointer after bpf_put_file() is rejected.
+As BPF_MAP_TYPE_PERCPU_CGROUP_STORAGE does not support BPF_NOEXIST and
+also in order to reduce the amount of code duplicates, I added its
+new test scenarios to the existing cpu_flag_percpu_cgroup_storage test.
 
-The annotated programs check verifier loading and diagnostics; they do
-not request runtime execution of the added programs.
+But for other percpu map types, I added new tests to be able to
+exercise all flag combinations and the edge cases such as percpu LRU
+unnecessary deletion issue.
 
-Signed-off-by: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
+Signed-off-by: Masoud Aghasi <maghasi@disroot.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Amery Hung <ameryhung@gmail.com>
-Link: https://patch.msgid.link/20261024100647.2579244-3-xyx2021@mail.ustc.edu.cn
+Acked-by: Leon Hwang <leon.hwang@linux.dev>
+Link: https://patch.msgid.link/20261008120734.1565972-4-maghasi@disroot.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm recommending YES. This is a selftest-only commit, but the kernel fix
-it tests is already in this 7.3.6 tree and its diff is identical to
-upstream. The test applies cleanly and only touches test code.
+This is a test-only commit. It should go into 7.3.y because the two
+kernel fixes it checks are already in v7.3.6, and it applies cleanly.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Subsystem is `selftests/bpf:`, verb is "Test". It
-  adds verifier tests for how long a pointer returned by an open-coded
-  iterator stays valid.
-- **1.2 Tags.** SoB Xu Yunxiang (author) and Alexei Starovoitov (BPF
-  maintainer, applied it). Reviewed-by Amery Hung, who also suggested
-  the companion fix. Link to patch 2/2 of v8. There is no Fixes:,
-  Reported-by: or Cc: stable tag.
-- **1.3 Body.** The tests cover saved VMA iterator results, their
-  trusted fields (`vm_file`, `f_mode`) and FILE dynptrs used after
-  `next()` or `destroy()`. The verifier must reject these. The commit
-  also adds positive controls, a test-module iterator flagged
-  `KF_ITER_RET_INDEPENDENT`, and the non-iterator `file->f_inode` after
-  `bpf_put_file()` case. The tests only check that programs load or are
-  rejected; they don't run anything.
-- **1.4 Hidden fix?** No. This is test coverage for the fix in patch
-  1/2, upstream d09c2aa3109f5 ("bpf: Track borrowed iterator results by
-  default").
+**Step 1.1** Record: [selftests/bpf] [add] Tests for every combination
+of the BPF_EXIST/BPF_NOEXIST flags with the BPF_F_CPU/BPF_F_ALL_CPUS
+flags, on all percpu map types. That includes the "percpu LRU
+unnecessary deletion" edge case.
 
-Record: test-only commit, paired with a verifier lifetime fix that
-carries `Fixes: 4ac454682158`.
+**Step 1.2** Record:
+- Signed-off-by: Masoud Aghasi (author) and Alexei Starovoitov (BPF
+  maintainer).
+- Acked-by: Leon Hwang, who wrote the BPF_F_CPU/BPF_F_ALL_CPUS feature.
+- Link: `20261008120734.1565972-4-maghasi@disroot.org`, which is patch
+  3/3 of v6.
+- No Fixes:, Reported-by:, Tested-by: or Cc: stable tags.
 
-## Phase 2: Diff
+**Step 1.3** Record: The commit fixes no bug itself. It covers the flag
+handling that patches 1/3 and 2/3 of the same series fix. Before those
+fixes, BPF_EXIST and BPF_NOEXIST lost their effect when combined with
+the CPU flags. BPF_F_CPU|BPF_EXIST could insert a new element,
+BPF_F_CPU|BPF_NOEXIST could overwrite an existing one, and
+BPF_F_ALL_CPUS|BPF_EXIST was wrongly rejected with -EINVAL.
 
-- **2.1 Inventory.** About 420 lines added and nothing removed, across
-  six files:
-  - `progs/iters_testmod.c`: 15 new BPF programs.
-  - `verifier_vfs_accept.c` and `verifier_vfs_reject.c`: one program
-    each.
-  - `bpf_testmod.c/.h` and `bpf_testmod_kfunc.h`: a 3-kfunc test
-    iterator `bpf_iter_testmod_current_*`.
-- **2.2 Flow.** Only test programs and the test kernel module change. No
-  production kernel code is touched.
-- **2.3 Category.** Regression tests for a fix to a BPF verifier memory-
-  safety bug: a pointer borrowed from an iterator could be used after
-  `next()` or `destroy()` released the VMA.
-- **2.4 Quality and risk.** There is no runtime risk to the kernel. The
-  only risk is a test failing, and that would happen only if the
-  verifier fix were missing or behaved differently.
+**Step 1.4** Record: This is not a hidden bug fix. It is a pure test
+addition that goes with a fix series.
+
+## Phase 2: Diff analysis
+
+**Step 2.1** Record: One file,
+`tools/testing/selftests/bpf/prog_tests/percpu_alloc.c`, about +254/-0.
+It adds these functions:
+- `verify_map_value_all_cpus()` and `verify_map_value_first_cpu()`
+- `test_percpu_cgroup_storage_flags_combination()`
+- `test_percpu_map_flags_combination()` and `pin_current_cpu()`
+- three subtest wrappers
+
+It also adds one call in `test_percpu_cgroup_storage_cpu_flag()` and
+three subtests. Scope: a single selftest file.
+
+**Step 2.2** Record: Before, the file had no coverage of these flag
+combinations. After, it checks the following:
+- EXIST|NOEXIST returns -EINVAL.
+- On hash maps, NOEXIST inserts and then returns -EEXIST, and EXIST on a
+  missing key returns -ENOENT.
+- On arrays, NOEXIST returns -EEXIST and EXIST succeeds.
+- For cgroup storage, NOEXIST returns -EINVAL.
+- For LRU, updating key 2 with ALL_CPUS|EXIST in a full 3-entry map must
+  not evict key 0.
+
+**Step 2.3** Record: No kernel code changes, so this is not a bug fix.
+It is test coverage for logic and correctness fixes (category g) made
+elsewhere.
+
+**Step 2.4** Record: Kernel runtime risk is zero. The only possible risk
+is a failing selftest, and I checked in Phase 6 that the local kernel
+behaves the way the test expects.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Not relevant for an additive test. The bug being tested
-  comes from 4ac454682158 (the task_vma iterator).
-- **3.2 Fixes: target.** The companion fix is the relevant commit. It is
-  in this tree as 7162658a12e0c (`[ Upstream commit d09c2aa3109f5 ]`),
-  confirmed with `git merge-base --is-ancestor`. Its +/- lines are
-  identical to upstream d09c2aa3109f5.
-- **3.3 Series.** The upstream series is d09c2aa3109f5 (1/2), then
-  2d7eaeb05ae26 (this commit, 2/2), then merge 00d2cdf1637e3 ("Merge
-  branch 'bpf-track-borrowed-iterator-result-lifetimes'").
-- **3.4 Author.** Author of the companion fix; the series was applied by
-  Alexei.
-- **3.5 Dependencies.** All present here:
-  - `KF_ITER_RET_INDEPENDENT` (include/linux/btf.h:84) and its
-    validation in btf.c.
-  - `bpf_dynptr_from_file` and `bpf_dynptr_file_discard`
-    (helpers.c:4737/4747).
-  - `bpf_kfunc_trusted_task_test` and `bpf_kfunc_trusted_vma_test` in
-    the test module.
-  - The expected verifier messages: "invalid mem access '%s'", "Leaking
-    reference id=", "Possibly NULL pointer passed to trusted".
+**Step 3.1** Record: The test context comes from `07bf7aa58e5e7`
+(BPF_F_CPU tests, v7.0 cycle), `78980b4c7fcb5` and `3422808f4e959`
+(v7.3-rc5). All of them are in this tree.
+
+**Step 3.2** Record: There is no Fixes: tag on this commit. The fixes it
+tests carry these Fixes: tags:
+- `4a9b25fe8d138` has `Fixes: c6936161fd55`.
+- `a898ff0f3e996` has `Fixes: 8eb76cb03f0f`.
+
+Both targets landed in the next-20260205 cycle, so the bug is present in
+7.3.
+
+**Step 3.3** Record: The series is three patches: `a898ff0f3e996` (1/3,
+arraymap), `4a9b25fe8d138` (2/3, hashtab) and `22392799e251d` (3/3, this
+commit). The local tree already has backports of 1/3 and 2/3:
+- `3f6796683f043` is the backport of `a898ff0f3e996` (`v7.3.6~512`).
+- `f067d4893d125` is the backport of `4a9b25fe8d138` (`v7.3.6~511`).
+
+**Step 3.4** Record: The author's other commits in this area are
+`953824e508b27`, which is in this tree, and the two series fixes. The
+author is a regular contributor, not the maintainer. Alexei Starovoitov,
+the maintainer, applied the series.
+
+**Step 3.5** Record: The test depends only on 1/3 and 2/3, and both are
+in this tree. It uses the helpers `roundup`, `ASSERT_NEQ`,
+`sched_getcpu` and `<sched.h>`, all of which already exist locally. It
+is standalone for this tree.
 
 ## Phase 4: Mailing list
 
-- `b4 dig -a` shows v6 (2026-09-27), then v7 (2026-10-22), then v8 0/2
-  (2026-10-24). The committed version is v8, the latest.
-- I didn't read the full thread or search the stable list for this patch
-  (UNVERIFIED). The Reviewed-by and maintainer SoB are in the commit
-  itself.
+**Step 4.1** Record: `b4 dig -a` found revisions v1/v2 (2026-09-30)
+through v6 (2026-10-08). The committed version is v6, the latest. The
+series was posted against the `bpf` (fixes) tree, and patchwork-bot says
+it was applied to bpf/bpf-next.git.
 
-## Phase 5: Semantic analysis
+**Step 4.2** Record: Leon Hwang, who wrote the CPU-flags feature, acked
+all three patches. Alexei applied them.
 
-- New kfuncs `bpf_iter_testmod_current_{new,next,destroy}` exist only in
-  `bpf_testmod.ko`. They are registered in
-  `bpf_testmod_common_kfunc_ids`, so test-module users are the only
-  callers.
-- The test programs exercise `process_iter_next_call` and the release
-  and invalidation paths changed by the companion fix (verifier.c around
-  line 7837).
-- These tests do not reach any user-triggerable production path.
+**Step 4.3** Record: No bug report applies. This is a selftest.
 
-## Phase 6: Local tree (v7.3.6)
+**Step 4.4** Record: The series context is as described above, and the
+test is the companion to the two fixes.
 
-- **6.1** The fix under test is present (7162658a12e0c), so the tests
-  are meaningful here.
-- **6.2** `git apply --check` on the upstream patch succeeds with only
-  line offsets: -11 in iters_testmod.c, -48 and -175 in bpf_testmod.c,
-  -6 in bpf_testmod_kfunc.h.
-- **6.3** No later upstream follow-ups reference d09c2aa3109f or
-  2d7eaeb05ae2 under kernel/bpf or the bpf selftests.
+**Step 4.5** Record: The `lei` subject search found no review discussion
+or objections in the stable context. Its hits were stable release
+announcements, which the evaluation rules say to ignore. There were no
+NAKs.
+
+## Phase 5: Code semantics
+
+**Step 5.1** Record: The functions are the new test functions listed in
+Step 2.1.
+
+**Step 5.2** Record: Only `test_percpu_alloc()` in the `test_progs`
+runner calls them.
+
+**Step 5.3** Record: They call `bpf_map_create`, `bpf_map_update_elem`,
+`bpf_map_lookup_elem`, `bpf_map__update_elem` and `sched_setaffinity`.
+In the kernel these reach:
+- `bpf_percpu_array_update()`
+- `htab_map_check_update_flags()`, `check_flags()` and
+  `__htab_lru_percpu_map_update_elem()`
+- `bpf_percpu_cgroup_storage_update()`
+
+**Step 5.4** Record: These kernel paths are reachable from userspace
+through `bpf(BPF_MAP_UPDATE_ELEM)`, and the test exercises exactly those
+paths.
+
+**Step 5.5** Record: There are no similar patterns to look for. The
+checks cover the same kinds of cases as the existing `cpu_flag_*`
+subtests.
+
+## Phase 6: Local tree
+
+**Step 6.1** Record: The tree is v7.3.6. The kernel code under test is
+present and already has the fixed semantics. I checked each case against
+the code:
+- `arraymap.c:441-451` returns -EINVAL for EXIST|NOEXIST and -EEXIST for
+  NOEXIST.
+- In `hashtab.c`, `check_flags()` uses bit tests,
+  `htab_map_check_update_flags()` rejects EXIST|NOEXIST, and the LRU
+  path uses `!(map_flags & BPF_EXIST)`, which fixes the unnecessary LRU
+  eviction.
+- `local_storage.c:225` rejects BPF_NOEXIST with -EINVAL.
+
+Upstream has no follow-up changes to `bpf_lru_list.c`, `arraymap.c` or
+`local_storage.c`.
+
+**Step 6.2** Record: `git apply --check` of the upstream diff against
+HEAD succeeds, so it applies cleanly.
+
+**Step 6.3** Record: The fixes are present and the test is not. Mainline
+has no follow-up fixes or reverts to this test as of v7.4-rc5.
 
 ## Phase 7: Subsystem
 
-BPF selftests. The BPF verifier is security-critical and the selftests
-are actively developed.
+**Step 7.1** Record: BPF selftests (tools/). For runtime purposes this
+is PERIPHERAL, but it validates core BPF map semantics.
+
+**Step 7.2** Record: The file is actively developed.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Only people running the BPF selftests (CI,
-  distributions, stable testers).
-- **8.2 Trigger.** None; this is test code.
-- **8.3 Benefit.** It gives regression coverage on this tree for a
-  verifier memory-safety fix that was just backported, and it checks
-  that the backport behaves like upstream.
-- **8.4 Risk/benefit.** Risk is close to zero (no production code).
-  Benefit is moderate: it validates a security-relevant backport. The
-  ratio favours backporting.
+**Step 8.1** Record: The change affects stable testers and CI that run
+BPF selftests on 7.3.y (BPF CI, LKFT, distributions).
+
+**Step 8.2** Record: Nothing triggers at runtime. The new subtests only
+run when someone runs `test_progs`.
+
+**Step 8.3** Record: The commit fixes no failure mode. Its value is
+regression coverage for two fixes already in 7.3.y, including a case
+that could silently evict LRU entries.
+
+**Step 8.4** Record: The benefit is low to medium, since it lets testers
+validate the backported fixes. The risk is close to zero because it is
+test-only and applies cleanly. The ratio is favourable.
 
 ## Phase 9: Synthesis
 
-**For:**
-- It is the paired test for a fix already in this tree.
-- It applies cleanly.
-- It touches no production code.
-- Every dependency is present.
+**Step 9.1**
+- **For:**
+  - It is the 3/3 companion of a fix series whose patches 1/3 and 2/3
+    are already in v7.3.6.
+  - It applies cleanly and needs no new helpers.
+  - The local kernel matches what the test expects.
+  - It was acked by the author of the feature.
+  - It touches no kernel code.
+- **Against:** It fixes no bug by itself.
+- **Unresolved:** I did not run the test on a 7.3.6 kernel.
 
-**Against:**
-- It is a selftest, not a fix on its own. Stable routinely takes
-  selftests that come with backported fixes, though.
+**Step 9.2**
+1. Obviously correct and tested: PASS. It is v6, acked, and in mainline
+   with no follow-ups.
+2. Fixes a real bug: FAIL as a standalone change. It covers real bugs
+   whose fixes are already backported.
+3. Important issue: FAIL by itself. As coverage it supports the fixes,
+   which correct broken BPF_EXIST/BPF_NOEXIST handling.
+4. Small and contained: PASS. About 254 lines, all in one test file.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS.
 
-**Stable rules check:**
-1. Correct and tested: PASS (v8, reviewed, upstream).
-2. Real bug: PASS indirectly. It covers the verifier UAF-class bug fixed
-   in 7162658a12e0c.
-3. Important issue: PASS indirectly (verifier memory safety).
-4. Small and contained: PASS (test-only).
-5. No new user-facing features: PASS (the new kfuncs exist only in the
-   test module).
-6. Applies to this tree: PASS (`apply --check` clean).
+**Step 9.3** Record: Test-only companion to backported fixes. Such tests
+are routinely taken into stable together with their fixes.
 
-No exception category applies directly; this is a companion test for an
-applied fix.
+**Step 9.4** Decision: Take it. The kernel half of the series is already
+in this tree, so leaving out its test would leave 7.3.y unable to catch
+regressions in those fixes. It carries no runtime risk.
 
 ## Verification
-
-- [Phase 1] Parsed tags: SoB from author and Alexei Starovoitov,
-  Reviewed-by Amery Hung, Link to v8 patch 2/2.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] Companion fix found as 7162658a12e0c `[ Upstream commit
-  d09c2aa3109f5 ]` with `Fixes: 4ac454682158`. `git merge-base --is-
-  ancestor` confirms it is in HEAD, and its +/- lines are identical to
-  upstream.
-- [Phase 3] Upstream order is d09c2aa3109f5, then 2d7eaeb05ae26 (this
-  commit), then merge 00d2cdf1637e3.
-- [Phase 3] The prerequisite symbols listed under 3.5 exist in this
-  tree.
-- [Phase 4] `b4 dig -a` found v6, v7 and v8; v8 is the applied version.
-- [Phase 6] `git apply --check -v` on the upstream patch succeeds with
-  offsets only.
-- [Phase 6] The expected verifier messages exist in
-  kernel/bpf/verifier.c.
-- [Phase 6] No upstream follow-ups reference either commit under
-  kernel/bpf or the bpf selftests.
-- UNVERIFIED: I didn't build `bpf_testmod` or run `test_progs` against
-  this tree, and I didn't read the review thread or the stable list.
-
-This test-only companion to a BPF verifier fix already in v7.3.6 applies
-cleanly and gives regression coverage at essentially no risk.
+- [Phase 1] Read the commit tags: Acked-by from Leon Hwang, Link to v6
+  patch 4 of the thread (3/3 of the series).
+- [Phase 2] Diff: one selftest file, new functions only, plus one added
+  call and three subtests.
+- [Phase 3] `git describe HEAD` gives v7.3.6. Upstream commit is
+  `22392799e251d` (next-20261019) and is not an ancestor of HEAD.
+- [Phase 3] `git log --grep`: `f067d4893d125` (backport of
+  `4a9b25fe8d138`) and `3f6796683f043` (backport of `a898ff0f3e996`) are
+  in HEAD at `v7.3.6~511/~512`.
+- [Phase 3] `git show f067d4893d125`: confirmed the `check_flags`,
+  `htab_map_check_update_flags` and LRU `!(map_flags & BPF_EXIST)`
+  changes.
+- [Phase 4] `b4 dig -a`: v1 through v6, and the committed version is v6.
+- [Phase 4] `b4 dig -m`: Leon Hwang acked all three patches, the
+  patchwork-bot says it was applied to bpf-next, and there were no
+  objections.
+- [Phase 4] `lei` subject search: no stable discussion beyond release
+  announcements, which I ignored.
+- [Phase 6] `git apply --check` of the upstream diff succeeds.
+- [Phase 6] Grepped the local helpers: `roundup` in
+  `tools/include/linux/math.h`, `ASSERT_NEQ` in `test_progs.h`, and
+  `sched_getcpu`/`<sched.h>` already used in the file.
+- [Phase 6] Read the local `arraymap.c:431-451`, `hashtab.c:1452-1510`
+  and `local_storage.c:216-226`. They match the test's expected error
+  codes.
+- [Phase 6] `git diff HEAD 22392799e251d`: no changes to
+  `bpf_lru_list.c`, `arraymap.c` or `local_storage.c`.
+- [Phase 6] `git log 22392799e251d..origin/master` on the file: no
+  follow-ups.
+- UNVERIFIED: I did not build or run `test_progs` on a 7.3.6 kernel.
 
 **YES**
 
- .../selftests/bpf/progs/iters_testmod.c       | 370 ++++++++++++++++++
- .../selftests/bpf/progs/verifier_vfs_accept.c |  17 +
- .../selftests/bpf/progs/verifier_vfs_reject.c |  19 +
- .../selftests/bpf/test_kmods/bpf_testmod.c    |  25 ++
- .../selftests/bpf/test_kmods/bpf_testmod.h    |   4 +
- .../bpf/test_kmods/bpf_testmod_kfunc.h        |   5 +
- 6 files changed, 440 insertions(+)
+ .../selftests/bpf/prog_tests/percpu_alloc.c   | 254 ++++++++++++++++++
+ 1 file changed, 254 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/progs/iters_testmod.c b/tools/testing/selftests/bpf/progs/iters_testmod.c
-index 76012dbbdb413..0d2757132204f 100644
---- a/tools/testing/selftests/bpf/progs/iters_testmod.c
-+++ b/tools/testing/selftests/bpf/progs/iters_testmod.c
-@@ -8,6 +8,44 @@
- 
- char _license[] SEC("license") = "GPL";
- 
-+struct bpf_iter_testmod_current {
-+	u64 __opaque;
-+};
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_independent_lifetime_after_next(const void *ctx)
-+{
-+	struct bpf_iter_testmod_current it;
-+	struct task_struct *task;
-+
-+	bpf_iter_testmod_current_new(&it);
-+	task = bpf_iter_testmod_current_next(&it);
-+	if (!task)
-+		goto out;
-+
-+	bpf_iter_testmod_current_next(&it);
-+	bpf_kfunc_trusted_task_test(task);
-+out:
-+	bpf_iter_testmod_current_destroy(&it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_independent_lifetime_after_destroy(const void *ctx)
-+{
-+	struct bpf_iter_testmod_current it;
-+	struct task_struct *task;
-+
-+	bpf_iter_testmod_current_new(&it);
-+	task = bpf_iter_testmod_current_next(&it);
-+	bpf_iter_testmod_current_destroy(&it);
-+	if (task)
-+		bpf_kfunc_trusted_task_test(task);
-+	return 0;
-+}
-+
- SEC("raw_tp/sys_enter")
- __success
- int iter_next_trusted(const void *ctx)
-@@ -28,6 +66,298 @@ int iter_next_trusted(const void *ctx)
- 	return 0;
+diff --git a/tools/testing/selftests/bpf/prog_tests/percpu_alloc.c b/tools/testing/selftests/bpf/prog_tests/percpu_alloc.c
+index 7b4a1e24363b5..67124dd4d8a78 100644
+--- a/tools/testing/selftests/bpf/prog_tests/percpu_alloc.c
++++ b/tools/testing/selftests/bpf/prog_tests/percpu_alloc.c
+@@ -449,6 +449,95 @@ static void test_lru_percpu_hash_cpu_flag_create(void)
+ 	test_percpu_map_cpu_flag_create(BPF_MAP_TYPE_LRU_PERCPU_HASH, 0);
  }
  
-+SEC("raw_tp/sys_enter")
-+__failure __msg("invalid mem access 'scalar'")
-+int iter_next_trusted_after_destroy(const void *ctx)
++static bool verify_map_value_all_cpus(int map_fd, void *key, void *values, size_t elem_sz,
++				      u32 expected_value, int nr_cpus)
 +{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
++	int i, err;
 +
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++	err = bpf_map_lookup_elem(map_fd, key, values);
++	if (!ASSERT_OK(err, "bpf_map_lookup_elem all_cpus"))
++		return false;
 +
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return vma_ptr->vm_start;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("invalid mem access 'scalar'")
-+int iter_next_trusted_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr, *next_vma_ptr;
-+	u64 vm_start;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!next_vma_ptr)
-+		goto out;
-+
-+	vm_start = vma_ptr->vm_start;
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return vm_start;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("invalid mem access 'scalar'")
-+int iter_next_trusted_after_next_null(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr, *next_vma_ptr;
-+	u64 vm_start;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (next_vma_ptr)
-+		goto out;
-+
-+	vm_start = vma_ptr->vm_start;
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return vm_start;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("invalid mem access 'scalar'")
-+int iter_next_trusted_field_after_destroy(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct file *file_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	file_ptr = vma_ptr->vm_file;
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	if (file_ptr)
-+		return file_ptr->f_mode;
-+	return 0;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("invalid mem access 'scalar'")
-+int iter_next_trusted_field_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr, *next_vma_ptr;
-+	struct file *file_ptr;
-+	u32 mode;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	file_ptr = vma_ptr->vm_file;
-+	if (!file_ptr)
-+		goto out;
-+
-+	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!next_vma_ptr)
-+		goto out;
-+
-+	mode = file_ptr->f_mode;
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return mode;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("Leaking reference id=")
-+int iter_next_file_dynptr_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct bpf_dynptr dynptr;
-+	struct file *file_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	file_ptr = vma_ptr->vm_file;
-+	if (!file_ptr)
-+		goto out;
-+
-+	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
-+	bpf_iter_task_vma_next(&vma_it);
-+	bpf_dynptr_file_discard(&dynptr);
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("Leaking reference id=")
-+int iter_next_file_dynptr_after_destroy(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct bpf_dynptr dynptr;
-+	struct file *file_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	file_ptr = vma_ptr->vm_file;
-+	if (!file_ptr)
-+		goto out;
-+
-+	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	bpf_dynptr_file_discard(&dynptr);
-+	return 0;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_file_dynptr_discard_before_advance(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct bpf_dynptr dynptr;
-+	struct file *file_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	file_ptr = vma_ptr->vm_file;
-+	if (!file_ptr)
-+		goto out;
-+
-+	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
-+	bpf_dynptr_file_discard(&dynptr);
-+	bpf_iter_task_vma_next(&vma_it);
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_trusted_current_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (vma_ptr)
-+		bpf_kfunc_trusted_vma_test(vma_ptr);
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_trusted_rcu_field_after_destroy(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct mm_struct *mm_ptr;
-+	struct file *file_ptr = NULL;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (vma_ptr) {
-+		mm_ptr = vma_ptr->vm_mm;
-+		/* exe_file has RCU protection independent of the iterator. */
-+		if (mm_ptr)
-+			file_ptr = mm_ptr->exe_file;
++	for (i = 0 ; i < nr_cpus ; i++) {
++		if (!ASSERT_EQ(*(u32 *)(values + elem_sz * i), expected_value,
++			       "bpf_map_lookup_elem value all_cpus"))
++			return false;
 +	}
 +
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	if (file_ptr)
-+		return file_ptr->f_mode;
-+	return 0;
++	return true;
 +}
 +
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_trusted_rcu_field_after_next(const void *ctx)
++static bool verify_map_value_first_cpu(int map_fd, void *key, void *values, size_t elem_sz,
++				       u32 expected_value, int nr_cpus)
 +{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct mm_struct *mm_ptr;
-+	struct file *file_ptr = NULL;
-+	u32 mode = 0;
++	int i, err;
 +
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++	err = bpf_map_lookup_elem(map_fd, key, values);
++	if (!ASSERT_OK(err, "bpf_map_lookup_elem cpu"))
++		return false;
 +
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (vma_ptr) {
-+		mm_ptr = vma_ptr->vm_mm;
-+		if (mm_ptr)
-+			file_ptr = mm_ptr->exe_file;
++	if (!ASSERT_EQ(*(u32 *)values, expected_value, "bpf_map_lookup_elem value cpu"))
++		return false;
++
++	for (i = 1 ; i < nr_cpus ; i++) {
++		if (!ASSERT_NEQ(*(u32 *)(values + elem_sz * i), expected_value,
++				"bpf_map_lookup_elem value cpu"))
++			return false;
 +	}
 +
-+	bpf_iter_task_vma_next(&vma_it);
-+	if (file_ptr)
-+		mode = file_ptr->f_mode;
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return mode;
++	return true;
 +}
 +
- SEC("raw_tp/sys_enter")
- __failure __msg("Possibly NULL pointer passed to trusted R1")
- int iter_next_trusted_or_null(const void *ctx)
-@@ -66,6 +396,46 @@ int iter_next_rcu(const void *ctx)
- 	return 0;
- }
- 
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_rcu_after_destroy(const void *ctx)
++static void test_percpu_cgroup_storage_flags_combination(struct bpf_map *map, int nr_cpus,
++							 struct bpf_cgroup_storage_key *key)
 +{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task task_it;
-+	struct task_struct *task_ptr;
++	size_t value_sz = sizeof(u32), key_sz, elem_sz;
++	u32 *values, test_value = 0xAABBCCDD;
++	int err, map_fd;
++	u64 flags;
 +
-+	bpf_iter_task_new(&task_it, cur_task, 0);
++	key_sz = sizeof(*key);
++	elem_sz = roundup(value_sz, 8);
++	map_fd = bpf_map__fd(map);
++	values = calloc(nr_cpus, elem_sz);
++	if (!ASSERT_OK_PTR(values, "calloc values"))
++		return;
 +
-+	task_ptr = bpf_iter_task_next(&task_it);
-+	bpf_iter_task_destroy(&task_it);
-+	if (!task_ptr)
-+		return 0;
-+
-+	bpf_kfunc_rcu_task_test(task_ptr);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_rcu_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task task_it;
-+	struct task_struct *task_ptr;
-+
-+	bpf_iter_task_new(&task_it, cur_task, 0);
-+
-+	task_ptr = bpf_iter_task_next(&task_it);
-+	if (!task_ptr)
++	flags = BPF_NOEXIST | BPF_EXIST;
++	err = bpf_map__update_elem(map, key, key_sz, values, elem_sz * nr_cpus, flags);
++	if (!ASSERT_EQ(err, -EINVAL, "bpf_map__update_elem noexist|exist"))
 +		goto out;
 +
-+	bpf_iter_task_next(&task_it);
-+	bpf_kfunc_rcu_task_test(task_ptr);
++	flags = BPF_F_ALL_CPUS | BPF_NOEXIST;
++	err = bpf_map__update_elem(map, key, key_sz, values, value_sz, flags);
++	if (!ASSERT_EQ(err, -EINVAL, "bpf_map__update_elem all_cpus|noexist"))
++		goto out;
++
++	flags = BPF_F_CPU | BPF_NOEXIST;
++	err = bpf_map__update_elem(map, key, key_sz, values, value_sz, flags);
++	if (!ASSERT_EQ(err, -EINVAL, "bpf_map__update_elem cpu|noexist"))
++		goto out;
++
++	flags = BPF_F_ALL_CPUS | BPF_EXIST;
++	values[0] = test_value;
++	err = bpf_map__update_elem(map, key, key_sz, values, value_sz, flags);
++	if (!ASSERT_OK(err, "bpf_map__update_elem all_cpus|exist"))
++		goto out;
++
++	if (!verify_map_value_all_cpus(map_fd, key, values, elem_sz, test_value, nr_cpus))
++		goto out;
++
++	flags = BPF_F_CPU | BPF_EXIST;
++	values[0] = --test_value;
++	err = bpf_map__update_elem(map, key, key_sz, values, value_sz, flags);
++	if (!ASSERT_OK(err, "bpf_map__update_elem cpu|exist"))
++		goto out;
++
++	verify_map_value_first_cpu(map_fd, key, values, elem_sz, test_value, nr_cpus);
 +out:
-+	bpf_iter_task_destroy(&task_it);
-+	return 0;
++	free(values);
 +}
 +
- SEC("raw_tp/sys_enter")
- __failure __msg("Possibly NULL pointer passed to trusted R1")
- int iter_next_rcu_or_null(const void *ctx)
-diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-index 55398c04290a8..25f37a3dd7cfb 100644
---- a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-@@ -11,6 +11,23 @@
- 
- static char buf[64];
- 
-+SEC("lsm.s/file_open")
-+__success
-+int BPF_PROG(inode_field_before_file_put)
-+{
-+	struct file *file;
-+	ino_t ino;
-+
-+	file = bpf_get_task_exe_file(bpf_get_current_task_btf());
-+	if (!file)
-+		return 0;
-+
-+	ino = file->f_inode->i_ino;
-+	bpf_put_file(file);
-+	__sink(ino);
-+	return 0;
-+}
-+
- SEC("lsm.s/file_open")
- __success
- int BPF_PROG(get_task_exe_file_and_put_kfunc_from_current_sleepable)
-diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-index 8f0c45421f893..96be61b09a043 100644
---- a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-@@ -12,6 +12,25 @@
- 
- static char buf[PATH_MAX];
- 
-+SEC("lsm.s/file_open")
-+__failure __msg("invalid mem access 'scalar'")
-+int BPF_PROG(inode_field_after_file_put)
-+{
-+	struct inode *inode;
-+	struct file *file;
-+	ino_t ino;
-+
-+	file = bpf_get_task_exe_file(bpf_get_current_task_btf());
-+	if (!file)
-+		return 0;
-+
-+	inode = file->f_inode;
-+	bpf_put_file(file);
-+	ino = inode->i_ino;
-+	__sink(ino);
-+	return 0;
-+}
-+
- SEC("lsm.s/file_open")
- __failure __msg("Possibly NULL pointer passed to trusted R1")
- int BPF_PROG(get_task_exe_file_kfunc_null)
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-index d507ba37731b8..8f06af601b55a 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-@@ -233,6 +233,27 @@ __bpf_kfunc void bpf_iter_testmod_seq_destroy(struct bpf_iter_testmod_seq *it)
- 	it->cnt = 0;
- }
- 
-+__bpf_kfunc int bpf_iter_testmod_current_new(struct bpf_iter_testmod_current *it)
-+{
-+	it->remaining = 2;
-+	return 0;
-+}
-+
-+__bpf_kfunc struct task_struct *
-+bpf_iter_testmod_current_next(struct bpf_iter_testmod_current *it)
-+{
-+	if (!it->remaining)
-+		return NULL;
-+	it->remaining--;
-+	/* current remains alive independently of the iterator. */
-+	return current;
-+}
-+
-+__bpf_kfunc void bpf_iter_testmod_current_destroy(struct bpf_iter_testmod_current *it)
-+{
-+	it->remaining = 0;
-+}
-+
- __bpf_kfunc void bpf_kfunc_common_test(void)
+ static void test_percpu_cgroup_storage_cpu_flag(void)
  {
+ 	struct percpu_alloc_array *skel = NULL;
+@@ -489,6 +578,7 @@ static void test_percpu_cgroup_storage_cpu_flag(void)
+ 		goto out;
+ 
+ 	test_percpu_map_op_cpu_flag(map, &key, sizeof(key), 1, nr_cpus, false);
++	test_percpu_cgroup_storage_flags_combination(map, nr_cpus, &key);
+ out:
+ 	bpf_prog_detach2(-1, cgroup, BPF_CGROUP_INET_EGRESS);
+ 	close(cgroup);
+@@ -537,6 +627,164 @@ static void test_hash_cpu_flag(void)
+ 	test_map_op_cpu_flag(BPF_MAP_TYPE_HASH);
  }
-@@ -841,6 +862,10 @@ BTF_ID_FLAGS(func, bpf_iter_testmod_seq_new, KF_ITER_NEW)
- BTF_ID_FLAGS(func, bpf_iter_testmod_seq_next, KF_ITER_NEXT | KF_RET_NULL)
- BTF_ID_FLAGS(func, bpf_iter_testmod_seq_destroy, KF_ITER_DESTROY)
- BTF_ID_FLAGS(func, bpf_iter_testmod_seq_value)
-+BTF_ID_FLAGS(func, bpf_iter_testmod_current_new, KF_ITER_NEW)
-+BTF_ID_FLAGS(func, bpf_iter_testmod_current_next,
-+	     KF_ITER_NEXT | KF_RET_NULL | KF_ITER_RET_INDEPENDENT)
-+BTF_ID_FLAGS(func, bpf_iter_testmod_current_destroy, KF_ITER_DESTROY)
- BTF_ID_FLAGS(func, bpf_kfunc_common_test)
- BTF_ID_FLAGS(func, bpf_kfunc_arena_arg_test)
- BTF_ID_FLAGS(func, bpf_kfunc_arena_cap_test)
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
-index 210b919290cc2..7a452e7cc6644 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
-@@ -31,6 +31,10 @@ struct bpf_iter_testmod_seq {
- 	int cnt;
- };
  
-+struct bpf_iter_testmod_current {
-+	u64 remaining;
-+};
++static void test_percpu_map_flags_combination(enum bpf_map_type map_type)
++{
++	u32 max_entries = 3, key = 0, first_value = 0xAABBCCDD, test_value = first_value;
++	size_t value_sz = sizeof(u32), elem_sz;
++	int err, map_fd, nr_cpus;
++	bool is_hash_map;
++	u32 *values;
++	u64 flags;
 +
- struct bpf_testmod_ops {
- 	int (*test_1)(void);
- 	void (*test_2)(int a, int b);
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
-index 7d81070eefe7f..e1ebd7ae3e5ec 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
-@@ -27,6 +27,11 @@ struct prog_test_ref_kfunc {
- #endif
- 
- struct bpf_iter_testmod_seq;
-+struct bpf_iter_testmod_current;
++	is_hash_map = (map_type == BPF_MAP_TYPE_PERCPU_HASH ||
++		       map_type == BPF_MAP_TYPE_LRU_PERCPU_HASH);
++	nr_cpus = libbpf_num_possible_cpus();
++	if (!ASSERT_GT(nr_cpus, 0, "libbpf_num_possible_cpus"))
++		return;
 +
-+int bpf_iter_testmod_current_new(struct bpf_iter_testmod_current *it) __ksym;
-+struct task_struct *bpf_iter_testmod_current_next(struct bpf_iter_testmod_current *it) __ksym;
-+void bpf_iter_testmod_current_destroy(struct bpf_iter_testmod_current *it) __ksym;
- 
- struct prog_test_pass1 {
- 	int x0;
++	elem_sz = roundup(value_sz, 8);
++	values = calloc(nr_cpus, elem_sz);
++	if (!ASSERT_OK_PTR(values, "calloc values"))
++		return;
++
++	map_fd = bpf_map_create(map_type, "test_flags_combination_map",
++				sizeof(u32), value_sz, max_entries, NULL);
++	if (!ASSERT_GE(map_fd, 0, "bpf_map_create")) {
++		free(values);
++		return;
++	}
++
++	flags = BPF_NOEXIST | BPF_EXIST;
++	err = bpf_map_update_elem(map_fd, &key, values, flags);
++	if (!ASSERT_EQ(err, -EINVAL, "bpf_map_update_elem noexist|exist"))
++		goto out;
++
++	flags = BPF_F_ALL_CPUS | BPF_NOEXIST;
++	values[0] = test_value;
++	key = 0;
++	err = bpf_map_update_elem(map_fd, &key, values, flags);
++	if (is_hash_map) {
++		if (!ASSERT_OK(err, "bpf_map_update_elem all_cpus|noexist"))
++			goto out;
++
++		if (!verify_map_value_all_cpus(map_fd, &key, values, elem_sz, test_value, nr_cpus))
++			goto out;
++
++		err = bpf_map_update_elem(map_fd, &key, values, flags);
++	}
++	if (!ASSERT_EQ(err, -EEXIST, "bpf_map_update_elem all_cpus|noexist"))
++		goto out;
++
++	flags = BPF_F_CPU | BPF_NOEXIST;
++	values[0] = --test_value;
++	key = 1;
++	err = bpf_map_update_elem(map_fd, &key, values, flags);
++	if (is_hash_map) {
++		if (!ASSERT_OK(err, "bpf_map_update_elem cpu|noexist"))
++			goto out;
++
++		if (!verify_map_value_first_cpu(map_fd, &key, values, elem_sz, test_value, nr_cpus))
++			goto out;
++
++		err = bpf_map_update_elem(map_fd, &key, values, flags);
++	}
++	if (!ASSERT_EQ(err, -EEXIST, "bpf_map_update_elem cpu|noexist"))
++		goto out;
++
++	flags = BPF_F_ALL_CPUS | BPF_EXIST;
++	values[0] = --test_value;
++	key = 2;
++	err = bpf_map_update_elem(map_fd, &key, values, flags);
++	if (is_hash_map) {
++		if (!ASSERT_EQ(err, -ENOENT, "bpf_map_update_elem all_cpus|exist"))
++			goto out;
++	} else {
++		if (!ASSERT_OK(err, "bpf_map_update_elem all_cpus|exist"))
++			goto out;
++
++		if (!verify_map_value_all_cpus(map_fd, &key, values, elem_sz, test_value, nr_cpus))
++			goto out;
++	}
++
++	flags = BPF_F_CPU | BPF_EXIST;
++	values[0] = --test_value;
++	err = bpf_map_update_elem(map_fd, &key, values, flags);
++	if (is_hash_map) {
++		if (!ASSERT_EQ(err, -ENOENT, "bpf_map_update_elem cpu|exist"))
++			goto out;
++	} else {
++		if (!ASSERT_OK(err, "bpf_map_update_elem cpu|exist"))
++			goto out;
++
++		if (!verify_map_value_first_cpu(map_fd, &key, values, elem_sz, test_value, nr_cpus))
++			goto out;
++	}
++
++	if (map_type != BPF_MAP_TYPE_LRU_PERCPU_HASH)
++		goto out;
++
++	/* Percpu LRU hash map should not delete old entries unnecessarily */
++	flags = BPF_F_ALL_CPUS | BPF_NOEXIST;
++	key = 2;
++	err = bpf_map_update_elem(map_fd, &key, values, flags);
++	if (!ASSERT_OK(err, "bpf_map_update_elem lru_percpu_hash all_cpus|noexist"))
++		goto out;
++
++	flags = BPF_F_ALL_CPUS | BPF_EXIST;
++	err = bpf_map_update_elem(map_fd, &key, values, flags);
++	if (!ASSERT_OK(err, "bpf_map_update_elem lru_percpu_hash all_cpus|exist"))
++		goto out;
++
++	key = 0;
++	verify_map_value_all_cpus(map_fd, &key, values, elem_sz, first_value, nr_cpus);
++
++out:
++	close(map_fd);
++	free(values);
++}
++
++static bool pin_current_cpu(cpu_set_t *old_mask)
++{
++	cpu_set_t new_mask;
++	int err, cpu;
++
++	err = sched_getaffinity(0, sizeof(*old_mask), old_mask);
++	if (!ASSERT_OK(err, "sched_getaffinity"))
++		return false;
++
++	cpu = sched_getcpu();
++	if (!ASSERT_GE(cpu, 0, "sched_getcpu"))
++		return false;
++
++	CPU_ZERO(&new_mask);
++	CPU_SET(cpu, &new_mask);
++
++	err = sched_setaffinity(0, sizeof(new_mask), &new_mask);
++	return ASSERT_OK(err, "sched_setaffinity");
++}
++
++static void test_percpu_hash_flags_combination(void)
++{
++	test_percpu_map_flags_combination(BPF_MAP_TYPE_PERCPU_HASH);
++}
++
++static void test_lru_percpu_hash_flags_combination(void)
++{
++	cpu_set_t old_mask;
++
++	if (!pin_current_cpu(&old_mask))
++		return;
++
++	test_percpu_map_flags_combination(BPF_MAP_TYPE_LRU_PERCPU_HASH);
++
++	sched_setaffinity(0, sizeof(old_mask), &old_mask);
++}
++
++static void test_percpu_array_flags_combination(void)
++{
++	test_percpu_map_flags_combination(BPF_MAP_TYPE_PERCPU_ARRAY);
++}
++
+ void test_percpu_alloc(void)
+ {
+ 	if (test__start_subtest("array"))
+@@ -565,4 +813,10 @@ void test_percpu_alloc(void)
+ 		test_array_cpu_flag();
+ 	if (test__start_subtest("cpu_flag_hash"))
+ 		test_hash_cpu_flag();
++	if (test__start_subtest("cpu_flag_combination_percpu_hash"))
++		test_percpu_hash_flags_combination();
++	if (test__start_subtest("cpu_flag_combination_lru_percpu_hash"))
++		test_lru_percpu_hash_flags_combination();
++	if (test__start_subtest("cpu_flag_combination_percpu_array"))
++		test_percpu_array_flags_combination();
+ }
 -- 
 2.53.0
 
