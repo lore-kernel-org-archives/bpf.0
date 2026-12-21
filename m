@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875311;
-	b=ckfy+IKGTVvNVSW34PDPOVxcQJi4d3HF6Wm1ViF8D4kLkaTolXsmqZDW/yRhv6w1WjkH
-	 Qf96aVnpKil2+VcE272y1FTyuuqW139Kfi3IMalauY6DMB73ts7QXsk6mAsHREGw1ekYm
-	 4lI9r2NDWGt+Sb8nTsIkC8JIe6pLWeVjw9scroh4A8UsGBSbkTuhJZyhimFo2vIsFa8fa
-	 71MsoLhnPfg7x1cm+Gw8RZnTQtcqjiQfzawiuo9nkFUnW2cOtQKFXmftdqO+g054zs8Ty
-	 hoq7hqb/3yVj9aE3rrmfYWSzyAxERE5QdvJG9vqFkHnDCsSgzmBpugBohB152NuWZeA==
+	t=1797875428;
+	b=x5WDCH576lOFj8usTl3pqBy7QmCK/iNkHb+9XTY0kULDarBw57GKcTP5PQHE2AIO9g96
+	 K9UfLjYFFxsGgzB4Yv8hmkjtQBacFdSmFIn3hjwUmPLYvZc2CzeCIqwQzBAKgiCMkB9YR
+	 7PtT+yTXkYdc8Av9v9gA2EWceycIGROIR9v2hutQjreBy68wbBGSn83evNhBJdS2HqZla
+	 rSjTpge/5xzRKm81mwu4sIbB2LOkhsPASCUN//iNepGFN3HblewhbolYOFnDc+G50vym8
+	 JJOiRALJFWNUGrVyvsQV8Fy+JpeDGGVjGuLLIV5zS+J6fSo4n6RbJwu5MfsUff166Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875428;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lIFhrGowhsP+PcTh6yFlAkrPou/fyctfWOIjFO9WfgI=;
-	b=pK7RstxTMiHsKjcOs93Y0K7di/Gp8hirp8MYun/KWny6rc5FCpYpq8leMU3esRaDeFyR
-	 zuVdwE2hK3cYY0jyZ9D5R2k8qM+cxHmSqjbvzUp5EF9aiHEW5b0WeZUKhTnTe50oOiVr4
-	 kbk8Ah95HuGz36A6OpHgXTiCBdyr402DxZb7eMQJYdwAI39GbQZSocxWA+c3FPuzY4QVf
-	 9rmXpmYiB0RYQDpIYivvt4SiAkeF6flVaL0mJd3CeKzE8/XDaEHQ71HbucEci4T8MOwCI
-	 JqYHy/HlRZuwe+Q+QrE0+GXA0j0N1gY2wV3K//bRhTF0sXXjalqgL+6HvSHAKR3BNPg==
+	bh=PmkaVjdS5ewH3KnkrOmPQZ0p633kNc+VlzU/5+QmNRE=;
+	b=ufDLqo+02t0tAMXXSweUI9QzXgRJX/5K2GeCHO37W7YIA9zg6jBrUqjl6UQNaVJqW6ml
+	 gz5hzFtYVu+CbrVpNkcnGcTMFGce7FwKQdj/Dy/sAA7wR9NPdXMx2VgHfHrB5CpztszzN
+	 JO2lB+DOnkcQZypGBWjW8OLcNaOzFW8VNUQRSBCz20+3LcugGNMIUMiqdkwyWPI+S+NZG
+	 wF+mF/+4WC/chaHFonQXF4b/A0Ble8cDuweNlvb+LcKuaOweKcvmM9HQMBREzneK0XJbe
+	 jkyb4MmTdTdLNcKYeHO8j+0uVk6GFjJ6c3Sv619YCYhxD25QiVeNOTAm6+4uToB6fGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVFfkYzl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhO6U6i7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C6760D51F1;
-	Mon, 21 Dec 2026 17:48:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0E560DAA2B;
+	Mon, 21 Dec 2026 17:50:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVFfkYzl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8661F000DB;
-	Mon, 21 Dec 2026 17:48:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhO6U6i7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247C41F000DA;
+	Mon, 21 Dec 2026 17:50:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875310;
-	bh=lIFhrGowhsP+PcTh6yFlAkrPou/fyctfWOIjFO9WfgI=;
+	s=k20260515; t=1797875428;
+	bh=PmkaVjdS5ewH3KnkrOmPQZ0p633kNc+VlzU/5+QmNRE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DVFfkYzl4B1OUNZpatj98bOoSE9+Qfr8AU8OWzi3/Gi2vzLhVRf1wUxEBn8/2Lt40
-	 e7/Xspbkd4450KXEDWxB1PFpfL4QIo6vNCMw1ldiNa6GmkfknHa0xSl8PhRYMIYtIX
-	 96s9owO4wWIhA3okTn52VN2h5n+JlteUlaOg4WiKJmabHQXLHjobWgrvfM/Fbyvb5J
-	 kN7D161UAoEV3+OE6+h7XeudyNMUy9ZfoU2fceUWSHQQtNCZeorO2u5ACwXkSQsO8M
-	 Hotv8T6/3p05QIzZ2g0r7UuWn2KE6EIgm4pyChwPrUHxGJrH6V05X/ylhKsm9YjAC5
-	 sKb9bMZS3uYcQ==
+	b=NhO6U6i7PSOHoo8xxgkM6w3p6OavqtSiRmEyLFT9otmasycTs5xXWNHeZkPeR8Z4V
+	 nKBKN+7Z8KoxmD36lWtF7Vl7tfakdIf7Q2ZAawO1xJyQYoTeBthyepuTv8kwQrf+Do
+	 sO/+UrBs+vFhRWLjWKwVdcRFhVoOCVP8sbzPeAuUAHN2hga1O+SAdfvPCHXrvXkwKC
+	 TkKqlzVZf5qwGwXLOm0AA5nGZNW5L6U1TVvaxqXAEhimPbi337uG2tnMqlpyEMzQiW
+	 j7lKMvPRQM24MTbVKQdHFfirjdNOd9qg6SCplOI/rRDo3ogn9XAUMbPUzFSVkmoqjl
+	 tlaI7md+0tKmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emil Tsalapatis <emil@etsalapatis.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+Cc: Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
 	Sasha Levin <sashal@kernel.org>,
 	ast@kernel.org,
 	daniel@iogearbox.net,
-	andrii@kernel.org,
-	shuah@kernel.org,
 	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/bpf: libarena: Disable IRQs during allocation
-Date: Mon, 21 Dec 2026 12:07:45 -0500
-Message-ID: <20261221171316.1184659-1150-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] libbpf: Defer arena map size check to load time
+Date: Mon, 21 Dec 2026 12:08:50 -0500
+Message-ID: <20261221171316.1184659-1215-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,600 +72,332 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emil Tsalapatis <emil@etsalapatis.com>
+From: Mykyta Yatsenko <yatsenko@meta.com>
 
-[ Upstream commit 620e1e2b4377f03834894f86ac85ec865983ad0a ]
+[ Upstream commit a4c6292256f1172aaed795af9e0dbd2aab6de6ec ]
 
-The libarena buddy allocator currently uses arena_spin_lock/unlock
-to protect its internal data structures in its critical section.
-These locks disable preemption, but not IRQs. This in turns can cause
-ABBA deadlocks when an allocation/free operation gets an IRQ while
-in the critical section, and can only resume after another operation
-that in turn blocks on the buddy lock. We have concretely seen this
-with sched_ext schedulers:
+init_arena_map_data() used the build-host page size while it opened an
+object. This could reject skeleton generation when the build host and
+target use different page sizes.
 
-a) Task 1 on CPU A attempts an allocation during initialization,
-which is done without holding an rq lock. The task takes an IRQ
-in the middle of the allocation.
-b) Task 2 on CPU B exits. It attempts to take the buddy allocator
-lock during its sched-ext state teardown, and blocks on the spinlock.
-It does so while holding CPU B's rq lock.
-c) The scheduler run on CPU A and attempts to move tasks from CPU
-B's rq to CPU A's rq before resuming running Task 1. This requires
-B's rq lock, which requires Task 2 to take the buddy allocator lock
-first.
+Validate the size during load, before libbpf calculates the arena data
+offset. This uses the running kernel page size and rejects an
+undersized map before relocation.
 
-Fix this by disabling IRQs when taking the buddy lock. We use the
-already existing arena_spin_[lock_irqsave, unlock_irqrestore] calls
-for this.
+This problem manifested when cross compiling BPF selftests for
+arm64 (64K page) on x86 (4K page). In this setup skeleton generation
+fails.
 
-Signed-off-by: Emil Tsalapatis <emil@etsalapatis.com>
-Link: https://lore.kernel.org/bpf/20260817191616.11071-4-emil@etsalapatis.com
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Reviewed-by: Emil Tsalapatis <emil@etsalapatis.com>
+Link: https://lore.kernel.org/bpf/20260908-libbpf_arena_thing-v1-1-0092c0e0d91b@meta.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The buddy allocator in this tree still takes its lock with preemption
-disabled and IRQs left on. That is the deadlock this commit closes, and
-the change applies to v7.3.6 as written.
-
-## Phase 1: Commit message forensics
-
-**Step 1.1:** Subject is `selftests/bpf: libarena: Disable IRQs during
-allocation`. Subsystem is BPF selftests / libarena. The verb is
-"disable". The claimed intent is to mask IRQs around the buddy
-allocator's critical section.
-
-**Record:** [selftests/bpf: libarena] [disable] [mask IRQs while the
-buddy lock is held]
-
-**Step 1.2:** Tags in the committed message:
-
-- Signed-off-by: Emil Tsalapatis \<emil@etsalapatis.com\> (author)
-- Link: https://lore.kernel.org/bpf/20260817191616.11071-4-
-  emil@etsalapatis.com
-- Signed-off-by: Kumar Kartikeya Dwivedi \<memxor@gmail.com\> (BPF
-  maintainer, applied the series)
-
-No `Fixes:`, no `Reported-by:`, no `Tested-by:`, no `Cc: stable`. The
-lore thread shows this was `[PATCH 3/6]` of "selftests/bpf: Fixes and
-improvements for libarena". A bpf CI bot suggested `Fixes: 86426a28c52d
-("selftests/bpf: Add buddy allocator for libarena")`. That tag was not
-added.
-
-**Record:** Author SOB, maintainer SOB, lore Link. No syzbot, no stable
-tag. Patch 3 of 6.
-
-**Step 1.3:** `arena_spin_lock`/`unlock` disable preemption and leave
-IRQs enabled. An IRQ inside the critical section can form an ABBA
-deadlock with a sched_ext scheduler:
-
-- CPU A allocates without the rq lock and takes an IRQ while holding the
-  buddy lock.
-- CPU B's exiting task takes the buddy lock while holding CPU B's rq
-  lock and blocks.
-- The scheduler on CPU A needs CPU B's rq lock before it can resume the
-  allocator, so both sides wait.
-
-The fix switches those sites to the existing `arena_spin_lock_irqsave` /
-`arena_spin_unlock_irqrestore` helpers. The cover letter says NMI safety
-is a later, larger change. No kernel version list and no stack trace.
-
-**Record:** [IRQ taken inside the buddy critical section deadlocks
-against sched_ext rq-lock holders] [system hang] [no version range in
-the message] [lock masks preemption only, so IRQ re-entry waits on the
-same lock while the holder needs an rq lock]
-
-**Step 1.4:** This is an explicit deadlock fix, not a cleanup disguised
-as one.
-
-**Record:** Not a hidden bug fix. The message describes a concrete ABBA
-deadlock and the locking change that closes it.
-
-## Phase 2: Diff analysis
-
-**Step 2.1:** One file,
-`tools/testing/selftests/bpf/libarena/src/buddy.bpf.c`. About 22
-insertions and 22 deletions. The inline `buddy_lock`/`buddy_unlock`
-helpers become macros that pass a flags word into the irqsave helpers.
-`unsigned long flags` is added in `buddy_chunk_get`, `buddy_init`,
-`buddy_alloc_from_new_chunk`, `buddy_alloc`, and `buddy_free`. Every
-lock and unlock site in those functions is updated. No other file
-changes.
-
-**Record:** [buddy.bpf.c, +22/−22] [buddy_lock/unlock, buddy_chunk_get,
-buddy_init, buddy_alloc_from_new_chunk, buddy_alloc, buddy_free]
-[single-file surgical fix]
-
-**Step 2.2:**
-
-- Lock helpers: `arena_spin_lock` / `arena_spin_unlock` become
-  `arena_spin_lock_irqsave` / `arena_spin_unlock_irqrestore`.
-- Each critical section saves IRQ state, takes the lock, and restores
-  IRQs on unlock. The macro restores IRQs if the lock itself fails.
-- Paths covered are chunk refill, init, alloc, alloc-from-new-chunk, and
-  free, including the error unlocks inside `buddy_chunk_get`.
-- `buddy_alloc_from_existing_chunks` and `buddy_free_unlocked` stay
-  unlocked internally. Callers hold the lock.
-
-**Record:** [preempt-disabled critical sections] → [IRQ-disabled
-critical sections, IRQs restored on lock failure]. Normal and error
-paths both updated.
-
-**Step 2.3:** Synchronization fix. The lock already calls
-`bpf_preempt_disable()`. It does not call `bpf_local_irq_save()`. The
-irqsave macro, already in `bpf_arena_spin_lock.h`, does
-`bpf_local_irq_save`, then `arena_spin_lock`, and restores IRQs if the
-lock fails. Unlock order is spin unlock, then `bpf_local_irq_restore`,
-matching `spin_lock_irqsave`.
-
-**Record:** [deadlock / missing IRQ masking] [buddy lock could be taken
-from IRQ context while another CPU held an rq lock and waited for the
-buddy lock]
-
-**Step 2.4:** The transformation is mechanical and matches the existing
-helper. All five `buddy_lock` call sites in this file are updated, so
-the new macro signature stays consistent. IRQ-off time is the freelist
-update. `bpf_arena_alloc_pages` in `buddy_chunk_get` runs before the
-lock. A maintainer note on the thread points at a pre-existing leak: if
-`buddy_alloc_from_new_chunk` fails to take the lock, the new chunk is
-dropped. That leak is already in this tree and is not introduced here.
-NMI re-entry remains possible. The author deferred that on purpose.
-
-**Record:** [obvious and minimal] [regression risk is a longer IRQ-
-disabled section and the still-open NMI case; no new leak]
-
-## Phase 3: Git history
-
-**Step 3.1:** `git blame` shows `buddy_lock` using `arena_spin_lock`
-from `86426a28c52d7` ("selftests/bpf: Add buddy allocator for libarena",
-Emil Tsalapatis, 2026-04-26). `arena_spin_lock_irqsave` has been in the
-header since `88d706ba7cc5a` (Kumar Kartikeya Dwivedi, 2025-03-05).
-`bpf_local_irq_save` has been a kfunc since `c8e2ee1f3df05`
-(2024-12-04).
-
-**Record:** [buggy lock introduced by 86426a28c52d7, April 2026] [first
-release that contains it is v7.3]
-
-**Step 3.2:** No `Fixes:` tag in the commit. The CI suggestion points at
-`86426a28c52d7`, which is an ancestor of HEAD. No later commit in this
-tree changes the same lock.
-
-**Record:** [introducing commit is in this tree] [no intermediate fix on
-this file]
-
-**Step 3.3:** Recent libarena history is bitmap, rbtree, spmc, and ASAN
-work. None of it changes buddy locking. Upstream, this was patch 3 of 6.
-The other patches are SPDX normalization, inlined bitmap ops, a new
-`calloc()`, a benchmark, and a public `arena_memset`. The IRQ patch's
-diff does not depend on them. A later bpf-next patch (9 Oct 2026,
-Qiliang Yuan) changes `buddy_init` to return the lock error and is
-written against the irqsave version (`buddy_lock(buddy, flags)`, blob
-`2490ab1396de`). That follow-up is not required for this fix and is not
-in this tree.
-
-**Record:** [standalone relative to the rest of the series] [later
-error-code patch builds on it but is not a prerequisite]
-
-**Step 3.4:** Emil Tsalapatis wrote the buddy allocator and most of
-libarena. Kumar Kartikeya Dwivedi applied the series.
-
-**Record:** [author owns libarena; applied by the arena-spinlock
-maintainer]
-
-**Step 3.5:** The patch uses `arena_spin_lock_irqsave`,
-`arena_spin_unlock_irqrestore`, and `bpf_local_irq_save`. All three
-exist here. `libarena/common.h` already includes `bpf_arena_spin_lock.h`
-for BPF builds, and the Makefile defines `ENABLE_ATOMICS_TESTS`, which
-is what exposes those helpers. The extra include is redundant and
-guarded.
-
-**Record:** [no missing dependency] [applies on its own]
-
-## Phase 4: Mailing list
-
-`b4 mbox` retrieved the thread for
-`20260817191616.11071-4-emil@etsalapatis.com` (19 messages). Direct lore
-fetches returned an Anubis challenge page.
-
-**Step 4.1:** Cover letter: "Patch 3 makes it safe to use the arena
-allocator under IRQ reentrancy." Only one revision was on the list. bpf
-CI's only comment was to add a `Fixes:` tag. Sashiko flagged the pre-
-existing chunk leak on lock failure. Kumar applied the series, then
-wrote: "The rest are meh, but this one seems plausible. Please check and
-follow up." He did not NAK the IRQ change. No `Cc: stable` suggestion.
-
-**Record:** [https://lore.kernel.org/bpf/20260817191616.11071-4-
-emil@etsalapatis.com] [v1 only] [maintainer asked for a follow-up on a
-pre-existing leak, not on the IRQ change] [no stable nomination, no NAK]
-
-**Step 4.2:** Series copied to `bpf@vger.kernel.org`, Alexei
-Starovoitov, Daniel Borkmann, Andrii Nakryiko, Eduard Zingerman,
-Yonghong Song, and Kumar Kartikeya Dwivedi. Patchwork recorded the apply
-to bpf-next:
-
-- `[3/6]` → https://git.kernel.org/bpf/bpf-next/c/620e1e2b4377
-
-**Record:** [BPF maintainers were on the series; Kumar applied it]
-
-**Step 4.3:** No separate bug report, syzbot, or bugzilla link. The only
-report is the author's sched_ext scenario in the commit message.
-
-**Record:** [no external bug tracker; author reports a concrete
-sched_ext hang]
-
-**Step 4.4:** Patches 4–6 add a `calloc()` API and a benchmark. Those
-are features and are not part of this fix. Patch 3's file diff stands
-alone.
-
-**Record:** [series mixes one locking fix with unrelated features; this
-commit is the locking fix only]
-
-**Step 4.5:** No stable-list discussion showed up on the thread. Syzbot
-CI skipped the series as having no functional impact on the kernel,
-which matches a tools/selftests BPF source change.
-
-**Record:** [no stable discussion found; syzbot skipped it as non-
-kernel]
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Functions touched: `buddy_lock`, `buddy_unlock`,
-`buddy_chunk_get`, `buddy_init`, `buddy_alloc_from_new_chunk`,
-`buddy_alloc`, `buddy_free`.
-
-**Record:** [those seven]
-
-**Step 5.2:** In this tree, `buddy_alloc` / `buddy_free` are used by
-`arena_malloc` / `arena_free` in `common.bpf.c`, and from there by
-libarena bitmap, rbtree, and spmc, plus the libarena selftests
-(`test_buddy.bpf.c`, `test_asan_buddy.bpf.c`, `test_rbtree.bpf.c`).
-`prog_tests/libarena.c` loads that BPF and runs it from a syscall
-program. Nothing under `kernel/` or `tools/sched_ext` calls this
-allocator. The sched_ext deadlock in the message is from out-of-tree
-schedulers built from this source. That part of the call chain is not in
-this tree.
-
-**Record:** [in-tree callers are libarena selftests and the other
-libarena structures; sched_ext use is described by the author and is not
-an in-tree caller]
-
-**Step 5.3:** Under the lock the code updates freelist metadata, ASAN
-poison state, and chunk list pointers. Page allocation via
-`bpf_arena_alloc_pages` happens before `buddy_lock` in
-`buddy_chunk_get`. The irqsave macro calls `bpf_local_irq_save` /
-`bpf_local_irq_restore`.
-
-**Record:** [locked work is allocator metadata; IRQ mask is the new side
-effect]
-
-**Step 5.4:** A userspace test can reach `buddy_alloc` through the
-libarena syscall programs. The ABBA hang needs a sched_ext op that
-allocates, an IRQ inside that section, and another CPU freeing while
-holding an rq lock. That sequence is not what the in-tree selftests do.
-It is reachable for a scheduler built from this file.
-
-**Record:** [reachable from BPF programs compiled from this file; the
-hang needs sched_ext plus an IRQ, which the author reports having hit]
-
-**Step 5.5:** The only `arena_spin_lock(` call in libarena sources is
-this buddy lock. Bitmap, rbtree, and spmc do not take it. No sibling
-copy of the same bug in this tree.
-
-**Record:** [only the buddy allocator has this lock]
-
-## Phase 6: This tree
-
-**Step 6.1:** HEAD is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL = 3`,
-`SUBLEVEL = 6`, tag date of v7.3 is 2026-10-18).
-`tools/testing/selftests/bpf/libarena/src/buddy.bpf.c` exists.
-`buddy_lock()` still calls `arena_spin_lock(&buddy->lock)`. `git merge-
-base --is-ancestor 86426a28c52d7 HEAD` succeeds. `git merge-base --is-
-ancestor 620e1e2b4377 HEAD` fails. The blob of the file is
-`c674ee5cfcc1d4ef9a5d2c1d6db4fc7350d6fb71`, the same blob the patch was
-written against.
-
-**Record:** [bug is present in v7.3.6] [introduced in 7.3 by
-86426a28c52d7] [upstream bpf-next commit 620e1e2b4377 is not in this
-tree]
-
-**Step 6.2:** The pre-image matches the patch index exactly. irqsave
-helpers and the `bpf_local_irq_save` kfunc are already in this tree. No
-context drift.
-
-**Record:** [clean apply]
-
-**Step 6.3:** `git log --grep='Disable IRQs during allocation' --
-tools/testing/selftests/bpf/libarena/` is empty. No other IRQ masking
-was added around this lock.
-
-**Record:** [not already fixed here]
-
-## Phase 7: Subsystem
-
-**Step 7.1:** This is BPF selftest library code under
-`tools/testing/selftests/bpf/libarena/`, not code linked into vmlinux.
-It is a reusable allocator (LGPL-2.1 OR BSD-2-Clause) that sched_ext BPF
-programs compile in. Criticality is peripheral for the kernel image and
-important for anything that runs this allocator inside the scheduler.
-
-**Record:** [BPF selftests / libarena] [PERIPHERAL as kernel code,
-IMPORTANT for schedulers that embed it]
-
-**Step 7.2:** libarena was added in the 7.3 cycle and is still being
-extended (bitmap, rbtree, spmc, ASAN). Active new code.
-
-**Record:** [actively developed through the 7.3 cycle]
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Only processes that load BPF built from this allocator.
-In-tree, that is the libarena selftests. The reported hang is sched_ext
-schedulers that use the same source. Installing a new vmlinux does not
-update an already-loaded BPF program. The fix takes effect when that
-program is rebuilt from the updated source.
-
-**Record:** [users of libarena BPF, including sched_ext schedulers built
-from this tree; not every kernel user]
-
-**Step 8.2:** Trigger is an IRQ inside `buddy_alloc`/`buddy_free` while
-another CPU holds an rq lock and waits for the buddy lock. The author
-reports that this happened. An unprivileged user can hit it only if they
-can load such a scheduler. Loading sched_ext BPF is privileged.
-
-**Record:** [IRQ during alloc/free concurrent with sched_ext teardown on
-another CPU] [observed, timing-dependent] [not an unprivileged syscall
-trigger]
-
-**Step 8.3:** The failure is an ABBA deadlock between the buddy lock and
-a runqueue lock. The scheduler cannot migrate the task that holds the
-buddy lock, so the machine hangs.
-
-**Record:** [scheduler deadlock / hang] [CRITICAL when this allocator
-runs inside sched_ext; not hit by the plain libarena selftests]
-
-**Step 8.4:** Benefit is a hang fix for schedulers built from the 7.3
-libarena sources. This is the first release that contains the allocator,
-so 7.3.y is the series that has the bug. Risk is low: one file, existing
-helpers, same blob the patch was written against, no API or feature
-change. The open NMI case and the pre-existing lock-failure leak stay as
-they are.
-
-**Record:** [high benefit for embedders of this allocator, none for the
-kernel image alone] [low risk] [favorable]
-
-## Phase 9: Synthesis
-
-**Step 9.1:**
-
-For: observed ABBA deadlock with sched_ext; hang involves rq locks; fix
-is the standard irqsave pairing; helpers and kfunc already exist;
-introducing commit is in this tree; patch applies with an identical
-blob; maintainer applied it; independent of the feature patches in the
-same series.
-
-Against: code lives under selftests and is not in vmlinux; in-tree tests
-do not reproduce the sched_ext IRQ scenario; NMI re-entry is still
-unsafe; a pre-existing chunk leak on lock failure remains; syzbot
-treated the series as having no kernel impact; no stable nomination.
-
-Unresolved: the GitHub Actions run cited by bpf CI was not opened, so
-verifier success is inferred from the maintainer applying the patch and
-from a later bpf-next patch that still uses `buddy_lock(buddy, flags)`.
-The out-of-tree sched_ext caller is not in this tree, so that call path
-is taken from the commit message rather than from local callers.
-
-**Step 9.2:**
-
-1. Obviously correct and tested? **PASS** — mechanical switch to helpers
-   already in this tree; maintainer applied it. No separate `Tested-by`.
-2. Fixes a real bug that affects users? **PASS** — author reports the
-   deadlock with sched_ext schedulers using this allocator, which 7.3
-   ships.
-3. Important issue? **PASS** — scheduler ABBA deadlock, a hang.
-4. Small and contained? **PASS** — one file, about 44 lines of context,
-   well under the 100-line rule.
-5. No new features or APIs? **PASS** — same `buddy_alloc` / `buddy_free`
-   interface. The `calloc` and benchmark patches are not part of this
-   commit.
-6. Applies to this tree? **PASS** — blob `c674ee5cfcc1d` matches the
-   patch index; irqsave macros and `bpf_local_irq_save` are present.
-
-**Step 9.3:** Not a device ID, quirk, DT, build, or documentation
-exception.
-
-**Record:** [no exception category; it qualifies as a deadlock fix]
-
-**Step 9.4:** v7.3.6 contains the buggy buddy lock and does not contain
-the fix. The change is small, uses helpers this tree already has, and
-closes a scheduler hang that the author hit with sched_ext programs
-built from this source. The rest of the series should not come with it.
-The pre-existing leak Kumar mentioned is not caused by this patch.
+**Backport `a4c6292256f1` to the checked-out Linux 7.3.6 tree.** On a 4
+KiB-page x86 host, I reproduced the skeleton-generation failure with
+this tree’s `verifier_arena_globals2` selftest compiled for 64 KiB
+pages. Its 32-page arena holds 2 MiB on the intended target, but
+unpatched libbpf calculated a capacity of 128 KiB and rejected the
+object. Patched bpftool generated a working skeleton from the same
+object. The 4 KiB control produced byte-identical skeletons before and
+after the patch.
+
+## Verification
+
+### Phase 1 — Commit message
+
+- **1.1 Record:** `git log` located
+  `a4c6292256f1172aaed795af9e0dbd2aab6de6ec`. The subsystem is `libbpf`,
+  the verb is *defer*, and the stated intent is to validate arena
+  capacity when preparing to load the object.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Mykyta
+  Yatsenko <yatsenko@meta.com>`, `Signed-off-by: Andrii Nakryiko
+  <andrii@kernel.org>`, `Reviewed-by: Emil Tsalapatis
+  <emil@etsalapatis.com>`, and the `Link` below. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. [Original su
+  bmission](https://lore.kernel.org/bpf/20260908-libbpf_arena_thing-v1-
+  1-0092c0e0d91b@meta.com/)
+- **1.3 Record:** The author reports that skeleton generation failed
+  while cross-compiling BPF selftests on 4 KiB-page x86 for 64 KiB-page
+  arm64. Opening the ELF object used the build host’s page size to judge
+  a map whose capacity is specified in pages. The message gives no
+  affected kernel version or crash trace.
+- **1.4 Record:** This is an explicit build fix. The message identifies
+  the failing build step, and the before-and-after test reproduced it.
+
+### Phase 2 — Diff analysis
+
+- **2.1 Record:** `git show --numstat` and `git diff-tree` found one
+  changed file, `tools/lib/bpf/libbpf.c`, with 13 insertions and 18
+  deletions across three functions. The supplied blob IDs match the
+  commit.
+- **2.2 Record:** `init_arena_map_data()` loses the open-time capacity
+  check and still allocates and copies the ELF data.
+  `bpf_object__init_user_btf_maps()` drops the two obsolete section
+  arguments at its call site. `bpf_object__relocate()` now compares
+  page-rounded data size with arena capacity and returns `-E2BIG` if it
+  exceeds capacity. Only the subsequent end-of-arena offset calculation
+  depends on `FEAT_LDIMM64_FULL_RANGE_OFF`.
+- **2.3 Record:** The bug is a validation-timing error. For arenas,
+  `bpf_map_mmap_sz()` returns `max_entries × sysconf(_SC_PAGE_SIZE)`. An
+  open-only build tool therefore made a target-dependent decision using
+  its own kernel. [Arena size calculation](/home/sasha/linux-
+  cve/tools/lib/bpf/libbpf.c:1848)
+- **2.4 Record:** The new check runs after any CO-RE pass, before the
+  offset subtraction, ordinary data relocations, and arena map creation.
+  It protects the subtraction and preserves rejection of genuinely
+  undersized maps. The compatibility cost is that an open-only caller
+  can now copy an object’s arena data before a later prepare/load
+  reports the size error. [Relocation ordering](/home/sasha/linux-
+  cve/tools/lib/bpf/libbpf.c:7493) · [Prepare
+  ordering](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9116)
+
+### Phase 3 — Git history
+
+- **3.1 Record:** Bounded `git blame` and `git show` traced the original
+  open-time check to `2e7ba4f8fd1f`, *libbpf: Recognize __arena global
+  variables*. Ancestry checks placed it after v6.8 and in v6.9-rc1,
+  making v6.9 its first mainline release. Blame traced the current
+  prepare-time offset calculation to `d7988720ef3e`.
+- **3.2 Record:** There is no `Fixes` target to follow. Independently,
+  `git merge-base --is-ancestor` confirmed the introducing commit is in
+  local `HEAD`.
+- **3.3 Record:** Path-limited file history and blame identified
+  `0238c45fbbf8` for arena relocations, `c1f61171d44b` for end
+  placement, `728ff167910e` for feature gating, and `d7988720ef3e` for
+  moving the feature check to preparation. All four are ancestors of
+  local `HEAD`. The last change moved the feature probe while leaving
+  the size check at open.
+- **3.4 Record:** The author-filtered libbpf history shows Mykyta
+  Yatsenko previously split object preparation from loading
+  (`1315c28ed809`) and exported the prepare function (`2693227c1150`).
+  `MAINTAINERS` lists signer Andrii Nakryiko as a libbpf maintainer and
+  reviewer Emil Tsalapatis as a BPF reviewer.
+  [Maintainers](/home/sasha/linux-cve/MAINTAINERS:5019)
+- **3.5 Record:** The function-name history search, ancestry checks, and
+  successful patched build identified no missing prerequisite. The
+  change works standalone on this checkout.
+
+### Phase 4 — Mailing-list research
+
+- **4.1 Record:** `b4 dig -c a4c6292256f1` found the submission after
+  its patch-ID queries returned server errors. `-a` found a single
+  posted v1. `-m` retrieved five messages. Review identified a redundant
+  `obj->arena_data` condition, which Andrii removed when applying the
+  patch. Emil reviewed it and disputed a bot’s `SHT_NOBITS` concern. The
+  local ELF parser records arena data in the nonempty `SHT_PROGBITS`
+  branch. The thread contains no NAK or explicit stable nomination.
+  [Review thread](https://lore.kernel.org/bpf/20260908-
+  libbpf_arena_thing-v1-1-0092c0e0d91b@meta.com/#r) · [ELF section
+  handling](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:4038)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included the BPF
+  list, both listed libbpf maintainers, Alexei Starovoitov, Daniel
+  Borkmann, and Kumar Kartikeya Dwivedi. Emil supplied the review;
+  Andrii confirmed the edit. The linked CI failure was an automated
+  review job whose failing step checked for a review file. [CI
+  run](https://github.com/kernel-patches/bpf/actions/runs/34258328082)
+- **4.3 Record:** The linked submission contains the author’s firsthand
+  build-failure report. The number of other affected users is
+  unverified.
+- **4.4 Record:** The submission was one unnumbered patch. Neither the
+  retrieved thread nor the revision listing identified a companion
+  patch.
+- **4.5 Record:** Direct stable-lore searches returned HTTP 403. A
+  stable-list mirror returned zero matches for the subject and for the
+  combination of arena, skeleton generation, and page size. Wider
+  stable-list discussion remains unverified and carries no weight in the
+  verdict. [Stable-list mirror search](https://www.mail-archive.com/sear
+  ch?l=stable%40vger.kernel.org&q=%22Defer+arena+map+size+check%22)
+
+### Phase 5 — Code semantics
+
+- **5.1 Record:** No semcode tool was available. I used the diff, `git
+  grep`, and function bodies to inspect `init_arena_map_data()`,
+  `bpf_object__init_user_btf_maps()`, and `bpf_object__relocate()`.
+- **5.2 Record:** On open, `bpf_object__init_maps()` calls
+  `bpf_object__init_user_btf_maps()`, which calls
+  `init_arena_map_data()` for an arena with ELF data. On prepare/load,
+  `bpf_object_prepare()` calls `bpf_object__relocate()`. These are
+  userspace libbpf paths. [Open path](/home/sasha/linux-
+  cve/tools/lib/bpf/libbpf.c:3136) · [Prepare path](/home/sasha/linux-
+  cve/tools/lib/bpf/libbpf.c:9116)
+- **5.3 Record:** The relevant operations are `malloc()` and `memcpy()`
+  at open, followed during preparation by page-size lookup,
+  `bpf_map_mmap_sz()`, validation, and the feature-gated offset
+  calculation. Data relocation consumes that offset. Map creation
+  subsequently uses it when copying globals into the mapping. [Data
+  relocation](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:6503) ·
+  [Arena initialization](/home/sasha/linux-
+  cve/tools/lib/bpf/libbpf.c:5730)
+- **5.4 Record:** The selftest Makefile invokes `bpftool gen skeleton`.
+  Its `do_skeleton()` calls `bpf_object__open_mem()`, reaching the
+  faulty check during a normal unprivileged build. I verified this path
+  under UID 1000 with no effective capabilities. [Selftest build
+  rule](/home/sasha/linux-cve/tools/testing/selftests/bpf/Makefile:640)
+  · [bpftool open call](/home/sasha/linux-
+  cve/tools/bpf/bpftool/gen.c:1309)
+- **5.5 Record:** A nearby-code search found one arena-capacity
+  diagnostic. Array maps have a separate sizing helper. The local light-
+  skeleton change `2f81905d912b` addresses the mapping size emitted into
+  generated loaders and leaves this arena open-time check in place.
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`; the Makefile
+  confirmed 7.3.6 at `1a0388846138`. The checked-out file contains both
+  the host-size rejection and the later offset calculation. [Open-time
+  rejection](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:3030)
+- **6.2 Record:** `git apply --check --verbose` accepted all three
+  upstream hunks with line offsets only. I applied the exact patch to a
+  temporary copy of `HEAD` and rebuilt libbpf and bootstrap bpftool
+  successfully. The checkout’s `libbpf.c` remained identical to `HEAD`.
+- **6.3 Record:** Path-limited history and direct inspection found no
+  equivalent local fix. The unpatched binary’s failure on the same
+  object independently confirmed that the bug remains present.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT** for BPF tooling. The changed file
+  belongs to the maintained userspace libbpf library used by bpftool.
+  The patch changes one library source file and no kernel execution
+  path.
+- **7.2 Record:** The last 20 commits under `tools/lib/bpf/` show active
+  maintenance, including fixes for CO-RE relocation, BTF bounds
+  checking, and skeleton loading.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Affected users include cross-builders generating
+  ordinary skeletons for objects with arena globals. The local
+  `verifier_arena_globals2` test declares a 32-page arena and fills it
+  with a 32-page global. Its test runner includes the generated
+  skeleton. [Selftest declaration](/home/sasha/linux-
+  cve/tools/testing/selftests/bpf/progs/verifier_arena_globals2.c:12) ·
+  [Test runner](/home/sasha/linux-
+  cve/tools/testing/selftests/bpf/prog_tests/verifier.c:13)
+- **8.2 Record:** I compiled that selftest with the arm64 target define
+  and 4 KiB and 64 KiB page constants. An initial attempt with host BTF
+  failed on an architecture-specific `thread_info` field. For the
+  successful comparison I used an arm64 BTF header and changed only its
+  page-size constant for the 64 KiB case. `readelf` confirmed arena
+  sections of 131,072 and 2,097,152 bytes. Both objects passed the
+  selftest rule’s three link passes. [Arm64 header used for compilation]
+  (https://github.com/libbpf/vmlinux.h/blob/main/include/aarch64/vmlinux
+  _6.19.h)
+- **8.3 Record:** **MEDIUM severity, deterministic build failure.** On
+  the 64 KiB object, unpatched bpftool reported 131,072 bytes of
+  capacity for 2,097,152 bytes of globals and emitted an empty skeleton
+  file. Patched bpftool emitted the header, and a program compiled
+  against it successfully opened and destroyed the skeleton. On the 4
+  KiB control, `cmp` confirmed byte-identical headers.
+- **8.4 Record:** **High benefit for the affected build, low backport
+  risk.** I also exercised the patched load path using `gen skeleton -L`
+  on the 4 KiB host. It reached the new map-specific diagnostic and
+  rejected the 2 MiB object at load. This confirms the ordinary skeleton
+  build succeeds while the capacity check still operates when loading is
+  requested.
+
+### Phase 9 — Synthesis and stable rules
+
+- **9.1 Record:** The decisive evidence is the reproduced failure,
+  successful patched build, byte-identical control, preserved load-time
+  rejection, and clean application. The trade-off is later error
+  reporting for callers that open a genuinely undersized object.
+  **Unverified:** actual program loading on a 64 KiB arm64 kernel, a
+  full selftest-suite run, and wider stable-list discussion. The verdict
+  rests on the verified build failure and its correction.
+- **9.2 Record:** I checked the six requested criteria against the local
+  rules, which explicitly include build errors. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Same-object before/after test,
+  matching-page control, and load-path rejection |
+  | Fixes a real user-visible bug | PASS | Reproduced the reported
+  skeleton-generation failure |
+  | Important issue | PASS | Blocks building an existing BPF selftest
+  for the intended target |
+  | Small and contained | PASS | One file, three functions, +13/−18 |
+  | No new feature or API | PASS | Moves an existing internal check;
+  public interfaces are unchanged |
+  | Applies to this tree | PASS | All hunks applied and the patched
+  tools built successfully |
+
+- **9.3 Record:** The applicable stable category is a **build fix**.
+- **9.4 Record:** The exact candidate corrects a demonstrated build
+  failure on Linux 7.3.6 with no prerequisite or backport adjustment.
 
 **YES**
 
- .../selftests/bpf/libarena/src/buddy.bpf.c    | 44 +++++++++----------
- 1 file changed, 22 insertions(+), 22 deletions(-)
+ tools/lib/bpf/libbpf.c | 31 +++++++++++++------------------
+ 1 file changed, 13 insertions(+), 18 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/libarena/src/buddy.bpf.c b/tools/testing/selftests/bpf/libarena/src/buddy.bpf.c
-index c674ee5cfcc1d..2490ab1396de0 100644
---- a/tools/testing/selftests/bpf/libarena/src/buddy.bpf.c
-+++ b/tools/testing/selftests/bpf/libarena/src/buddy.bpf.c
-@@ -5,6 +5,8 @@
- #include <libarena/asan.h>
- #include <libarena/buddy.h>
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 81d4e0e4c265a..db9f790333cc7 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -3031,20 +3031,8 @@ static int bpf_object__init_user_btf_map(struct bpf_object *obj,
+ }
  
-+#include <bpf_arena_spin_lock.h>
-+
- /*
-  * Buddy allocator arena-based implementation.
-  *
-@@ -45,15 +47,8 @@ enum {
- 	BUDDY_CHUNK_PAGES	= BUDDY_CHUNK_BYTES / __PAGE_SIZE
- };
- 
--static inline int buddy_lock(struct buddy __arena *buddy)
--{
--	return arena_spin_lock(&buddy->lock);
--}
+ static int init_arena_map_data(struct bpf_object *obj, struct bpf_map *map,
+-			       const char *sec_name, int sec_idx,
+ 			       void *data, size_t data_sz)
+ {
+-	const long page_sz = sysconf(_SC_PAGE_SIZE);
+-	const size_t data_alloc_sz = roundup(data_sz, page_sz);
+-	size_t mmap_sz;
 -
--static inline void buddy_unlock(struct buddy __arena *buddy)
--{
--	arena_spin_unlock(&buddy->lock);
--}
-+#define buddy_lock(buddy, flags) (arena_spin_lock_irqsave(&(buddy)->lock, (flags)))
-+#define buddy_unlock(buddy, flags) (arena_spin_unlock_irqrestore(&(buddy)->lock, (flags)))
+-	mmap_sz = bpf_map_mmap_sz(map);
+-	if (data_alloc_sz > mmap_sz) {
+-		pr_warn("elf: sec '%s': declared ARENA map size (%zu) is too small to hold global __arena variables of size %zu\n",
+-			sec_name, mmap_sz, data_sz);
+-		return -E2BIG;
+-	}
+-
+ 	obj->arena_data = malloc(data_sz);
+ 	if (!obj->arena_data)
+ 		return -ENOMEM;
+@@ -3120,8 +3108,7 @@ static int bpf_object__init_user_btf_maps(struct bpf_object *obj, bool strict,
+ 		obj->arena_map_idx = i;
  
- /*
-  * Reserve part of the arena address space for the allocator. We use
-@@ -385,6 +380,7 @@ static struct buddy_chunk __arena *buddy_chunk_get(struct buddy __arena *buddy)
- {
- 	u64 order, ord, min_order, max_order;
- 	struct buddy_chunk __arena  *chunk;
-+	unsigned long flags;
- 	size_t left;
- 	int power2;
- 	u64 vaddr;
-@@ -416,7 +412,7 @@ static struct buddy_chunk __arena *buddy_chunk_get(struct buddy __arena *buddy)
- 		return NULL;
+ 		if (obj->efile.arena_data) {
+-			err = init_arena_map_data(obj, map, ARENA_SEC, obj->efile.arena_data_shndx,
+-						  obj->efile.arena_data->d_buf,
++			err = init_arena_map_data(obj, map, obj->efile.arena_data->d_buf,
+ 						  obj->efile.arena_data->d_size);
+ 			if (err)
+ 				return err;
+@@ -7509,12 +7496,20 @@ static int bpf_object__relocate(struct bpf_object *obj, const char *targ_btf_pat
+ 		bpf_object__sort_relos(obj);
  	}
  
--	if (buddy_lock(buddy)) {
-+	if (buddy_lock(buddy, flags)) {
- 		/*
- 		 * We cannot reclaim the vaddr space, but that is ok - this
- 		 * operation should always succeed. The error path is to catch
-@@ -520,7 +516,7 @@ static struct buddy_chunk __arena *buddy_chunk_get(struct buddy __arena *buddy)
- 			arena_stderr(
- 				"chunk has size of 0x%lx bytes (left %lx bytes)\n",
- 				sizeof(*chunk), left);
--			buddy_unlock(buddy);
-+			buddy_unlock(buddy, flags);
+-	/* place globals at the end of the arena (if supported) */
+-	if (obj->arena_map_idx >= 0 && kernel_supports(obj, FEAT_LDIMM64_FULL_RANGE_OFF)) {
++	if (obj->arena_map_idx >= 0) {
+ 		struct bpf_map *arena_map = &obj->maps[obj->arena_map_idx];
++		size_t data_sz = roundup(obj->arena_data_sz, sysconf(_SC_PAGE_SIZE));
++		size_t mmap_sz = bpf_map_mmap_sz(arena_map);
++
++		if (data_sz > mmap_sz) {
++			pr_warn("map '%s': declared ARENA map size (%zu) is too small to hold global __arena variables of size %zu\n",
++				arena_map->name, mmap_sz, obj->arena_data_sz);
++			return -E2BIG;
++		}
  
- 			return NULL;
- 		}
-@@ -531,7 +527,7 @@ static struct buddy_chunk __arena *buddy_chunk_get(struct buddy __arena *buddy)
- 		order = (power2 >= BUDDY_MIN_ALLOC_SHIFT) ? power2 - BUDDY_MIN_ALLOC_SHIFT : 0;
- 
- 		if (idx_set_allocated(chunk, idx, true)) {
--			buddy_unlock(buddy);
-+			buddy_unlock(buddy, flags);
- 			return NULL;
- 		}
- 
-@@ -547,7 +543,7 @@ static struct buddy_chunk __arena *buddy_chunk_get(struct buddy __arena *buddy)
- 		 */
- 		min_order = left ? order + 1 : order;
- 		if (add_leftovers_to_freelist(chunk, idx, min_order, max_order)) {
--			buddy_unlock(buddy);
-+			buddy_unlock(buddy, flags);
- 			return NULL;
- 		}
- 
-@@ -556,7 +552,7 @@ static struct buddy_chunk __arena *buddy_chunk_get(struct buddy __arena *buddy)
- 		max_order = order;
+-		obj->arena_data_off = bpf_map_mmap_sz(arena_map) -
+-				      roundup(obj->arena_data_sz, sysconf(_SC_PAGE_SIZE));
++		/* place globals at the end of the arena (if supported) */
++		if (kernel_supports(obj, FEAT_LDIMM64_FULL_RANGE_OFF))
++			obj->arena_data_off = mmap_sz - data_sz;
  	}
  
--	buddy_unlock(buddy);
-+	buddy_unlock(buddy, flags);
- 
- 	return chunk;
- }
-@@ -564,6 +560,7 @@ static struct buddy_chunk __arena *buddy_chunk_get(struct buddy __arena *buddy)
- __weak int buddy_init(struct buddy __arena *buddy)
- {
- 	struct buddy_chunk __arena *chunk;
-+	unsigned long flags;
- 	int ret;
- 
- 	if (!asan_ready())
-@@ -579,7 +576,7 @@ __weak int buddy_init(struct buddy __arena *buddy)
- 
- 	chunk = buddy_chunk_get(buddy);
- 
--	if (buddy_lock(buddy)) {
-+	if (buddy_lock(buddy, flags)) {
- 		bpf_arena_free_pages(&arena, chunk, BUDDY_CHUNK_PAGES);
- 		return -EINVAL;
- 	}
-@@ -591,7 +588,7 @@ __weak int buddy_init(struct buddy __arena *buddy)
- 	/* Put the chunk at the beginning of the list. */
- 	buddy->first_chunk = chunk;
- 
--	buddy_unlock(buddy);
-+	buddy_unlock(buddy, flags);
- 
- 	return chunk ? 0 : -ENOMEM;
- }
-@@ -730,9 +727,10 @@ static u64 buddy_alloc_from_existing_chunks(struct buddy __arena *buddy, int ord
-  */
- static u64 buddy_alloc_from_new_chunk(struct buddy __arena *buddy, struct buddy_chunk __arena *chunk, int order)
- {
-+	unsigned long flags;
- 	u64 address;
- 
--	if (buddy_lock(buddy))
-+	if (buddy_lock(buddy, flags))
- 		return (u64)NULL;
- 
- 
-@@ -745,7 +743,7 @@ static u64 buddy_alloc_from_new_chunk(struct buddy __arena *buddy, struct buddy_
- 
- 	address = buddy_chunk_alloc(buddy->first_chunk, order);
- 
--	buddy_unlock(buddy);
-+	buddy_unlock(buddy, flags);
- 
- 	return (u64)address;
- }
-@@ -754,6 +752,7 @@ void __arena *buddy_alloc(struct buddy __arena *buddy, size_t size)
- {
- 	void __arena *address = NULL;
- 	struct buddy_chunk __arena *chunk;
-+	unsigned long flags;
- 	int order;
- 
- 	if (!buddy)
-@@ -765,11 +764,11 @@ void __arena *buddy_alloc(struct buddy __arena *buddy, size_t size)
- 		return NULL;
- 	}
- 
--	if (buddy_lock(buddy))
-+	if (buddy_lock(buddy, flags))
- 		return NULL;
- 
- 	address = (u8 __arena *)buddy_alloc_from_existing_chunks(buddy, order);
--	buddy_unlock(buddy);
-+	buddy_unlock(buddy, flags);
- 	if (address)
- 		goto done;
- 
-@@ -880,6 +879,7 @@ static __always_inline int buddy_free_unlocked(struct buddy __arena *buddy, u64
- 
- __weak int buddy_free(struct buddy __arena *buddy, void __arena *addr)
- {
-+	unsigned long flags;
- 	int ret;
- 
- 	if (!buddy)
-@@ -889,13 +889,13 @@ __weak int buddy_free(struct buddy __arena *buddy, void __arena *addr)
- 	if (!addr)
- 		return 0;
- 
--	ret = buddy_lock(buddy);
-+	ret = buddy_lock(buddy, flags);
- 	if (ret)
- 		return ret;
- 
- 	ret = buddy_free_unlocked(buddy, (u64)addr);
- 
--	buddy_unlock(buddy);
-+	buddy_unlock(buddy, flags);
- 
- 	return ret;
- }
+ 	/* Before relocating calls pre-process relocations and mark
 -- 
 2.53.0
 
