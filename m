@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897109;
-	b=BjR9c2dkpbUaSrTXimdQGOLqp1F3pwoUDWUf+7ypBv62I6b3Bb+T4nRG8Jp4DRipRum0
-	 KcRhYUt+eVg4saJtbAlR9Ts9sj1gtlv6QV/HwZoyqqPXFYSURjX+ZBM0ZKm4J2imsnH9r
-	 zf4KbXnblV+VxRqdTmrwiphTg8UuskNBdD6KJXkdihPsow8ZA93RFiCH4CieWXsmMHzKW
-	 Kn1G6OSp86DosjloUMoX6dMwe0KCA1hiH3Xhj4gOdXABnkJywTvLcYLVsyl5VvEeRcuO6
-	 B1TgwNjvnptt0lepU26/1lAXdyjgcy4ApXfWshLCU8ub+OYTVcEmzJCiWQ+CdLTdqLA==
+	t=1797897114;
+	b=E5s82FyCEgyV/NEHXazCXMwcgbWN1VitPE3CFXdsSYus8noljN0wReooVM8QkJxpiTaB
+	 MYCRX2fXlf3qWcmQ/AbHvnGFa8D0TI99DLx09zsBiiSj0b/qNfx46g5c+mS1ZO96YzERz
+	 OUL8OexZuYSfR5FaE0fquq3YoLmVybFZpZxDt8knGlhdcOKBB3Kegjpn/iCkeBSKkl7SQ
+	 SC+wMzuykv6dfOD4UPBva8SfXkz429QnGx6e8SlRJOwDC9CV0K7TeKQsQnvrmo4NnrgLN
+	 K5a6/+MEF0cAmP7yn5bd9Nnmz+7aBfEx5wrVst0IsCdIvUn0RyR1PGuE2xqWGDfRi1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897114;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=j26v4xTuSwaa9+WxIKXcmjmq6q9UucgNo3qdWCJjmrk=;
-	b=fO7pBsl+pRYM7FjqpiNqiHFa5t4ncKsRHlPiIx0hQy3Kkh4Los3RW/iWtdKK99N+l8Di
-	 fMFQk+91vN+I5wR/cBsdSGp/aGtk2HSnyJtH71N66Kwdu1Y2lXmkDtXj0EwmpZXGrzCov
-	 I0q5iC4KpiG62EqBo1Y1z+T0isuPpmAhr5gBsBzvx2agk6Kfed2jUBoY0mq7tm+NMUqud
-	 XpzjRNZU3M/Cm0ksFnatIsx8/m5VrTAL65lHaI6xhqfZn9h8y3GsMZ1YO28Q8ZH1ypBs8
-	 q4yegxqyght4S9miGBfYIYprtEtvydSO8iIyxMmgkTLBnjPy+/2Ca4so2r4GREyHGgg==
+	bh=vdavBVtFOTyuaO+Znno+rdtwuUgoYVeD6KENiUnshAc=;
+	b=ulTsXn5J9/Yfepuyb5s3PuUcTeGjcBrf6yXx69QVdgdzVo9Bv2taJuuywZYxslqSM6MP
+	 Lx9ZWI+7A5OsQ4UjJtCK3Ou3xxSlRCu6Ec8/LznvnZIBRYb+wYmLubdykU3Ic/U6Myl6t
+	 NG+U/ERumBzse2U68wcHIMbiMu66IX3LlYyNVowucWaYSRc7n6xNbFM/DWaf/kusNkpic
+	 82ikEqBAphzxiyl4vJzEqk/bK7vIyX40D0Y8W+wNyXv5gp6O8advw5FAF0j4YN5YvOsWD
+	 hqZktPuZVznn1kEjCQ3TB9N96Cl6NmVuDfTCxnLOCqwp25Yu5+nKlXxylAkaD5jOC7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dErsFCiT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOdQ3PBH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B704F606A333;
-	Mon, 21 Dec 2026 23:51:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34DF1606A334;
+	Mon, 21 Dec 2026 23:51:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dErsFCiT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF4281F000DB;
-	Mon, 21 Dec 2026 23:51:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOdQ3PBH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60F771F000DA;
+	Mon, 21 Dec 2026 23:51:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897109;
-	bh=j26v4xTuSwaa9+WxIKXcmjmq6q9UucgNo3qdWCJjmrk=;
+	s=k20260515; t=1797897114;
+	bh=vdavBVtFOTyuaO+Znno+rdtwuUgoYVeD6KENiUnshAc=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=dErsFCiT41br5Jfa4oZwE1NA52iPaSA6yTXh2kLjVbDYAZ9EaL+H+lOn67dNuz6FZ
-	 MyoJTpWFHCUix6xjJAAFkNzGna7N0wmJq1nN6rIO/wErkKZJ09JDmxJTp0lfyDiOL+
-	 71r4kdyMXGRSTxbVZDr5JpJIIDRqlcJrvRSKLAugpRoo3w41sQgYSPi7CBowGhN6d7
-	 Eczd2Amsfg5PuDwgN5WqEGJeWj/fGIXKTyoROHBKN9LtQfKiw6cl9yDvHq333hxNgf
-	 wj2AcilhfZ/Ag2ppOZhVmMrsigzSlfZkzk5afJkW0uYnG3kzMCpvOmUTG3pONN7lDP
-	 NtJ4/xWNekaBw==
-Content-Type: multipart/mixed; boundary="===============1639307182375671596=="
+	b=LOdQ3PBHYOUWxPx+/AbltuZg2WEpTIU12mZpoXLKy8BXPqy1yRfdgxXQz9RXexB3I
+	 tp1HPXk2+Ln9DUSLZ1FhqzAIpx3Z2A+/fKbgeWta4KH9guEYWW86xNzA04nXcKBp+y
+	 q4J08gs7T1AfY3Jm54aGShMrH9jsc70QFwa9LrtznTtOUPqEjr0bJfpUksVv7h69XR
+	 iVtBDPmg2L7gyoXfTIoCArAL614hfd1ZRip50ZvcamLCKqC2IPLKfmzmo27rNSGf/a
+	 UQPfBfGQMFePglRZMSFoM44VSSq//E42tjyQkf4zLymfmxxpxZyEOMTJ3c1xxQAb61
+	 R11cdZ4uufn/Q==
+Content-Type: multipart/mixed; boundary="===============8027843625464021363=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,25 +49,25 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <e852a48602613865b4838a5e5b2122208ac5aab7f737398e04992f25b1889881@mail.kernel.org>
-In-Reply-To: <20261221231643.4148390-6-priya13swarn@gmail.com>
-References: <20261221231643.4148390-6-priya13swarn@gmail.com>
-Subject: Re: [PATCH bpf-next 5/6] bpf: Give the union of spilled scalars to a stack read at a variable offset
+Message-Id: <00bd8aa6b9de7839fcfee908e5516415c27404f037bc6223696d4f5f55c2cf33@mail.kernel.org>
+In-Reply-To: <20261221231643.4148390-5-priya13swarn@gmail.com>
+References: <20261221231643.4148390-5-priya13swarn@gmail.com>
+Subject: Re: [PATCH bpf-next 4/6] bpf: Bound a read-only map read at a variable offset
 From: bot+bpf-ci@kernel.org
 To: priya13swarn@gmail.com,bpf@vger.kernel.org
 Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,sdf@fomichev.me,netdev@vger.kernel.org,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,horms@kernel.org,shuah@kernel.org,linux-kselftest@vger.kernel.org,priya13swarn@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon, 21 Dec 2026 23:51:46 +0000 (UTC)
+Date: Mon, 21 Dec 2026 23:51:51 +0000 (UTC)
 
---===============1639307182375671596==
+--===============8027843625464021363==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: Give the union of spilled scalars to a stack read at a variable offset
+> bpf: Bound a read-only map read at a variable offset
 
-TL;DR: Nit only: the comment above check_stack_read_var_off() may now be
-stale, since variable-offset 8-byte reads of spilled scalars are now detected
-and unioned. Could it mention that case?
+TL;DR: Commit message and comment say the read-only map bounding limit is on
+the number of offsets, but the code limits offset range width, so strided
+tables over 256 bytes (e.g. 100 u32 entries) stay unbounded.
 
 > diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
 > --- a/kernel/bpf/verifier.c
@@ -75,40 +75,33 @@ and unioned. Could it mention that case?
 
 [ ... ]
 
-> @@ -4503,6 +4548,10 @@ static int check_stack_read_var_off(struct bpf_verifier_env *env, struct bpf_reg
->  	if (err)
->  		return err;
->  
-> +	if (size == BPF_REG_SIZE &&
-> +	    mark_stack_read_union(env, ptr_state, reg, off, dst_regno))
-> +		return 0;
-> +
->  	min_off = reg_smin(reg) + off;
->  	max_off = reg_smax(reg) + off;
->  	mark_reg_stack_read(env, ptr_state, min_off, max_off + size, dst_regno);
+> +/* Most offsets a read from a read-only map at a variable offset may take
+> + * for the verifier to read the value at each of them.
+> + */
+> +#define RDONLY_READ_MAX_OFFS 256
 
-This isn't a bug, but is the comment above check_stack_read_var_off() still
-accurate after this change?
+[ ... ]
 
- * As opposed to check_stack_read_fixed_off, this function doesn't deal with
- * filling registers (i.e. reads of spilled register cannot be detected when
- * the offset is not fixed). We conservatively mark 'dst_regno' as containing
- * SCALAR_VALUE. A fixed offset gets here only for a part of a spilled
- * pointer, see check_stack_read().
+> +	if (reg_umax(reg) - reg_umin(reg) >= RDONLY_READ_MAX_OFFS)
+> +		return -ENOENT;
 
-With this patch, an 8-byte read where every possible offset is the start of
-a slot holding an 8-byte spilled scalar does detect the spilled registers
-and returns early with their union:
+The commit message says "When the offset takes at most 256 values" and the
+comment above RDONLY_READ_MAX_OFFS also describes a limit on the number of
+offsets.  The code limits the width of the range, reg_umax(reg) -
+reg_umin(reg), which is a different quantity when the offset has a stride.
 
-    if (size == BPF_REG_SIZE &&
-        mark_stack_read_union(env, ptr_state, reg, off, dst_regno))
-            return 0;
+For example, with:
 
-mark_stack_read_union() reads ss->spilled_ptr for each candidate slot, which
-is the case the comment says cannot be detected.
+    static const u32 t[100];
+    ... t[x % 100] ...
 
-Could the comment mention this spilled-scalar union case, and that it is
-limited to 8-byte reads of full 8-byte scalar spills?
+the offset takes 100 values (tnum step 4) but spans [0, 396].
+mark_rdonly_read_range() returns -ENOENT and the result stays unknown,
+although the commit message suggests this case is handled.  Tables with
+entries wider than one byte are only bounded while entries * size <= 256.
+
+Could the comment and the commit message say that the limit is on the width
+of the offset range?
 
 
 ---
@@ -116,4 +109,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50924760826
---===============1639307182375671596==--
+--===============8027843625464021363==--
