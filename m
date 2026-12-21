@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873691;
-	b=4jxXeiad1Od6MGYKbqmDImRF3CiYZmp4Q35zi2lJnu4l3/jN5cGi3VFvFQ3rAy1wUcVb
-	 Xsolqrn8L7+Q0ackp1+Dequ6lE6smbHZNFWlIdtP44z8agh36erHSJsInHKY74CW2uLw7
-	 G885unOugoFbhgM5WAUbVTj7vSVkL+p2qjua1qf1fD01uKQhyC7rWDR3mdWDJfY/KlGoY
-	 FRrlK88HtEz5BEtcjHuTgiSm2zKD1Ki67cdjtAYP2WsZty2bHElYbIJLlQbrtld73nldC
-	 Eu5TJdARJrKZUfNsI2Mq0bqtFER/0tZVY3SpgNbGiDVK1gIno9n5yhNgtzsBv7pfprA==
+	t=1797873789;
+	b=kxCELrlgZkG4w1PFYIrqF256hVEdCfVngG0eracVb6atPG5icDtPB91FhaXHheIApM3V
+	 qdnkicG6zFRPZk1rCfBW2f1BT/B20OGoOLPbmt1upzZMNa5vsLw8DJ8PUTumxpWh6J1i+
+	 jqnhF2Lhd/9J+u1YQ/IPf3Jv94FbGXVuIe/VmCVmPYdYZZs09GMMM7k/uMs9hOKhqpTqQ
+	 T5QfD64p4eUCDU8Qta0Rm7NETmN0bcXKoahff8zH3QWheCFWw0ORvWoVV6HXh4MGSXocG
+	 Tbr4t5rCUKpU+xUFR6rH49hv6iorQNAza2ZS0AMlOSvgCimmEbWK+8rrvWIdVX5ufaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873789;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9sQtibMdwExujLl0Ni5VzcHfo9pgFU5a58snpng12G8=;
-	b=e1wzIPFVYtl1Di9KINtux3dEy6RHZzD+cV9A0q7vZrEjI2v00Ss28F32ZNpzEwYnv1fx
-	 vq9NpBdG/9ME5Fckel48LtsgMjCkWHHrHhnCCoFJHDrs7LKepfgq+o+mMlI3/1r34RcMn
-	 BGo6RdWx7NdXU/4oPJyAtbSG5FJlOUnvLqnUeV6NMhuu+Hwq6UuAqC/RrSF6xqZade0Wt
-	 NjeJ0ZzwZEATuSoYg2YtJLno6c7DNaJMwWrzJ/3qBQW+EFVGY7HCpC8LgVQlIbSuLy3ka
-	 oeIQVRCvIFN54lAYIi/ToNQXWkUQw+WUkbYRRqC4rdDv70rJLl0NoNnb8zYeK3ei44Q==
+	bh=yTkGS4hFrfmVRpTw5LOR1hoJpg9WOKIv+bYvzK+FsIE=;
+	b=sII8QWlTAPE1cWYZbnuPuoExfI2z67lwtVWCf94Lm+5q5f8jHbUB0bLT4CoNDAIAJlkZ
+	 uJ/1oluz3Muvtz/7KcdPo1eUrRAAHLe1Uq3ogDdq+LA1M13GiacofmbGSnOdAKtX/TCYm
+	 9poB9LsH7v87GiktopClAMRfA1hVQTPCibq3bJtvkWPp9+dxzVgdjZSCm3rRGTfBEabE+
+	 khwK8B25U6Sb00uChr3MqcbFAPqSrmw6Z+1eogGVhPRorBNK9QvYUJEd224TrPh2kJ7YN
+	 kLt9z+nXUMledMiq7oenICzKn16YbFkSVO8ri4FJEjqFacybn2eMBlUMCsgoY/3aT+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhmE1VDJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZswoFxVr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C25606EB2E;
-	Mon, 21 Dec 2026 17:21:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8013960B7165;
+	Mon, 21 Dec 2026 17:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhmE1VDJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E1B21F000DA;
-	Mon, 21 Dec 2026 17:21:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZswoFxVr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6116E1F00AE9;
+	Mon, 21 Dec 2026 17:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873691;
-	bh=9sQtibMdwExujLl0Ni5VzcHfo9pgFU5a58snpng12G8=;
+	s=k20260515; t=1797873789;
+	bh=yTkGS4hFrfmVRpTw5LOR1hoJpg9WOKIv+bYvzK+FsIE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BhmE1VDJ45FV5fRxKZY0mXjsn/Nh6hkHwuiwdxkg51epyHU5Mc8VhUU/et55wVWY8
-	 HvtlWKzZkcbJMVBXPQrZG6ESSmLOUv+1diCfeaJJzXd2ve6W5EcWP5VVCOSRedPyl8
-	 jnTbAw10bPbbqn4TPpmSz1XEmjQsvGxmTRbckSQT1IBu4dlatreRf3Md/N3/3+30n6
-	 aR1rnHaqTCNSKYRIomH899+tHLSTpGQcvL0k/k+W7n5aPa7Exwh+Gxj6tk7SsKDQtE
-	 XkuFmN+WmNwBFgXqnLfJeRqA0dwtHOmpbGKFtt/5ZbQ6GZbrSW94bYU8B0ZMNGC3r5
-	 5SH2Vtzm3Z3DA==
+	b=ZswoFxVrZofNO4GG4Bs/nBZ04rZVkPeK6I/0ZUj3rexSQEXG6sqagVaJbpsUagfgA
+	 hu3VwxhHwCKsU/+3bb5chQKKinjbOghP7182QS3u/B7FRSfFTqDm+6NngFOio9zkmA
+	 YIg/sRbKWbWsu/c5jJSMWpH5MkaGWTQV7kDXt2WetYGExnm3iSemRudRDCDhU0xnVZ
+	 c9ay+0TwVQbn3mu5DsDMTJcXQ8qQk2YrTxmsxZpJKqN6Z+vobcmucZmBb2KtH1GC/s
+	 xTFp7wnN6bHB8VOxcsHHpGdsBlvcNzN2Azj9kygzeXT84/IdmmMyBHkyEB1ABClR8h
+	 UZ5p+7s6kyFXQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Luis Vieira <luisflavieira@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
+Cc: Yuan Chen <chenyuan@kylinos.cn>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
 	daniel@iogearbox.net,
+	andrii@kernel.org,
 	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] libbpf: Fix program log buffer size validation
-Date: Mon, 21 Dec 2026 11:53:03 -0500
-Message-ID: <20261221171316.1184659-268-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] bpf: Fix range_tree_clear inconsistency on kmalloc_nolock failure in arena
+Date: Mon, 21 Dec 2026 11:53:58 -0500
+Message-ID: <20261221171316.1184659-323-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,322 +71,354 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Luis Vieira <luisflavieira@gmail.com>
+From: Yuan Chen <chenyuan@kylinos.cn>
 
-[ Upstream commit 8cca9a6bb68181bf50f3a9b4c54c06cd695be4dc ]
+[ Upstream commit 3941710a504a70502f3848145cee200807aae876 ]
 
-bpf_program__set_log_buf() checks the existing prog->log_size instead
-of the incoming log_size argument when enforcing the UINT_MAX limit.
-As a result, an oversized value can be accepted.
+range_tree_clear() pre-allocates the right-half node before modifying
+the tree, so an allocation failure returns -ENOMEM without altering the
+range tree.
 
-The setter also accepts a non-NULL log_buf with a zero log_size, while
-bpf_prog_load() rejects mismatched log buffer and size values.
-
-Validate the log buffer and size pair consistently with bpf_prog_load(),
-and check the supplied log_size against UINT_MAX.
-
-Signed-off-by: Luis Vieira <luisflavieira@gmail.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Acked-by: Mykyta Yatsenko <yatsenko@meta.com>
-Link: https://lore.kernel.org/bpf/20260915-libbpf-log-buf-fix-v2-1-2feca3fa4842@gmail.com
+Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260923085817.365930-2-chenyuan_fl@163.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8cca9a6bb681` to the checked-out Linux v7.3.6 tree.** I
-reproduced a failure that persists beyond the caller’s original mistake.
-On the unpatched 64-bit library, `bpf_program__set_log_buf()` accepted
-`UINT_MAX + 1`, stored it, and then rejected both a valid replacement
-buffer and a request to clear the buffer. With the patch, the setter
-rejected the oversized request, preserved the previous configuration,
-and accepted both subsequent calls.
+**Backport `3941710a504a7` to the checked-out v7.3.6 tree.** A failed
+BPF arena allocation can make the requested range **and every free slot
+to its right in the same interval** disappear from the allocator’s
+records. Later allocations can fail and later page faults can deliver
+`SIGBUS`, even after memory becomes available. The patch applies
+unchanged. An isolated test of the patched function verified that both
+tree indexes retain the full interval on failure and produce the correct
+split on a successful retry.
 
-### Phase 1 · Commit message
+### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 1.1 Subject | Subsystem `libbpf`. Action `Fix`. The stated intent is
-to validate the buffer and size supplied to the per-program verifier-log
-setter. |
-| 1.2 Tags | `Signed-off-by: Luis Vieira <luisflavieira@gmail.com>`;
-`Signed-off-by: Andrii Nakryiko <andrii@kernel.org>`; `Acked-by: Mykyta
-Yatsenko <yatsenko@meta.com>`; `Link:` to the [v2
-submission](https://lore.kernel.org/bpf/20260915-libbpf-log-buf-
-fix-v2-1-2feca3fa4842@gmail.com/). The committed message has no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies two incorrect successes. The setter
-checks the *stored* size against `UINT_MAX`, and its pointer check
-accepts a non-NULL buffer with zero size. The lower-level loader rejects
-that second combination. The message gives no affected version, crash
-trace, or field report. |
-| 1.4 Hidden fix | The subject explicitly identifies a bug. The
-additional consequence established locally is that storing an oversized
-value prevents subsequent valid setter calls on the same program. |
+| 1.1 Record: Subject | Subsystem `bpf`, action `Fix`. The stated intent
+is to preserve the arena range tree when `kmalloc_nolock()` fails during
+a split. |
+| 1.2 Record: Tags | `Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>`
+and `Signed-off-by: Alexei Starovoitov <ast@kernel.org>`. The only other
+trailer is `Link:
+https://patch.msgid.link/20260923085817.365930-2-chenyuan_fl@163.com`.
+There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
+stable-copy trailers. |
+| 1.3 Record: Body | The author explains that allocating the right-half
+node first lets `range_tree_clear()` return `-ENOMEM` with the tree
+intact. The message gives no affected version, user report, stack trace,
+or reproduction. The local callers establish the user-visible
+consequences. |
+| 1.4 Record: Hidden fix | This is an explicit error-path fix. Its less
+obvious consequence is that a failed request can consume arena address
+space outside the requested range. |
 
-### Phase 2 · Diff
+### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 Inventory | One file, `tools/lib/bpf/libbpf.c`, with two
-insertions and two deletions in one hunk. The only modified function is
-`bpf_program__set_log_buf()`. |
-| 2.2 Before and after | The first condition used to reject only NULL
-with nonzero size. It now rejects either pointer/size mismatch. The
-second condition used to validate `prog->log_size`. It now validates the
-incoming `log_size` before assigning either field. |
-| 2.3 Mechanism | This is an input-validation and state-management bug.
-Once the old setter stores an oversized value, the stale-value check
-rejects every later otherwise-valid update. The new check prevents that
-state from being created. |
-| 2.4 Quality and risk | Both edits are confined to pre-load argument
-validation. The loaded-object guard and successful assignment path are
-intact. The observable compatibility change is earlier `-EINVAL` for
-invalid inputs, including a non-NULL zero-sized buffer that could
-previously go unused if loading succeeded without logging. [Local
-setter](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9979) · [Log
-selection and retry](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:8071)
+| 2.1 Record: Inventory | One file, `kernel/bpf/range_tree.c`,
+**+11/−5**. One hunk changes one function, `range_tree_clear()`. |
+| 2.2 Record: Before and after | When a free interval strictly contains
+the requested range, the local code removes the node, shortens it to the
+left half, reinserts it, and then tries to allocate the right-half node.
+On `-ENOMEM`, only the left half remains. The patch allocates and checks
+the new node first. Success produces the same two intervals, with the
+same endpoints. |
+| 2.3 Record: Mechanism | Both the interval index and the size index
+record the shortened node. They agree with each other, but both
+understate the available space. Because the free intervals are disjoint,
+a node strictly containing the request is its only overlap. Returning
+before changing that node therefore preserves the entire tree, even
+though the function uses a loop. |
+| 2.4 Record: Quality and risk | The allocator, flags, NUMA argument,
+locking, return code, and number of allocations on success stay the
+same. Once allocation succeeds, the remaining split operations have no
+failure return. Regression risk is low. [Local split and index
+operations](/home/sasha/linux-cve/kernel/bpf/range_tree.c:114) |
+
+### Phase 3 — Git history
+
+| Step | Record |
+|---|---|
+| 3.1 Record: Origin | Blame and the original source identify
+`b795379757eb0`, which introduced the BPF range tree. Its original
+allocator was `bpf_mem_alloc()`, and it already ran after the node was
+shortened. Ancestry checks place the introduction in the v6.13
+development cycle and confirm it is in local `HEAD`. |
+| 3.2 Record: `Fixes` target | The commit has no `Fixes:` trailer. I
+checked the introducing commit directly. The review bot later suggested
+`f8c67d8550ee6`, but that commit changed the allocator after the faulty
+ordering already existed. |
+| 3.3 Record: Related history | The local file history contains
+migration-handling changes, `f8c67d8550ee6` switching to
+`kmalloc_nolock()`, and `e66fe1bc6d25d` restoring memcg accounting. All
+retain the faulty ordering. The candidate was patch 1 of 2. |
+| 3.4 Record: Author | Yuan Chen has other BPF fixes in local history,
+including queue/stack index overflow and recycled hash-table elements.
+`MAINTAINERS` lists signatory Alexei Starovoitov as a BPF maintainer.
+[BPF maintainer entry](/home/sasha/linux-cve/MAINTAINERS:4950) |
+| 3.5 Record: Dependencies | The allocator and both tree helpers already
+exist locally. The companion commit `b51b058999e0c` has this candidate
+as its parent and fixes a separate allocation failure in
+`range_tree_set()`. The clear-side fix works independently. |
+
+### Phase 4 — Mailing list and testing evidence
+
+| Step | Record |
+|---|---|
+| 4.1 Record: Submission and revisions | `b4 dig` matched the patch by
+exact patch ID. It found v1 through v7, with v7 matching the commit.
+Alexei asked the author to drop an earlier third patch about free-path
+handling and resubmit the two tree fixes. The v7 bot response to patch 1
+suggested a `Fixes:` tag. I found no outstanding objection to the split
+change in the retrieved thread. [Original patch](https://patch.msgid.lin
+k/20260923085817.365930-2-chenyuan_fl@163.com) · [Maintainer reply](http
+s://lore.kernel.org/bpf/DLMBR82RJV2B.3401V0ZRMT392@gmail.com/) |
+| 4.2 Record: Recipients | `b4 dig -w` confirmed delivery to the BPF and
+Linux kernel lists and to BPF maintainers Alexei Starovoitov, Daniel
+Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya
+Dwivedi. Alexei signed the commit. |
+| 4.3 Record: Reports and CI | The linked message is the submission. I
+found no independent incident report or affected-user count. Series CI
+built the kernel and selftests on x86-64, arm64, and s390x. `test_progs`
+passed on x86-64 and arm64. The s390x run reported one failure,
+`cgrp_local_storage/yes_rcu_lock`. The separate automated review
+workflow also reported failure and posted trailer feedback on this
+patch. [Series CI](https://github.com/kernel-
+patches/bpf/actions/runs/35841442704) · [s390x
+annotations](https://api.github.com/repos/kernel-patches/bpf/check-
+runs/107120454463/annotations) · [Automated
+review](https://github.com/kernel-patches/bpf/actions/runs/35841441642)
 |
+| 4.4 Record: Series | The v7 cover letter distinguishes patch 1, which
+preserves a containing interval on a failed clear, from patch 2, which
+preserves overlapping intervals on a failed set. Applying patch 1 alone
+fixes the direct arena callers below. [Series cover letter](https://lore
+.kernel.org/bpf/20260923085817.365930-1-chenyuan_fl@163.com/) |
+| 4.5 Record: Stable discussion | A stable-list search for both function
+names returned two v7.3.6 release messages containing related code.
+Neither discussed this candidate by subject. I found no candidate-
+specific stable nomination or objection in the records retrieved. |
 
-### Phase 3 · Git history
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 3.1 Origin | Blame attributes both faulty predicates to
-`b3ce90795035`, *libbpf: Add per-program log buffer setter and getter*.
-Its diff introduces both lines. Ancestry checks place it after v5.16 and
-in v5.17-rc1, and confirm it is an ancestor of this checkout. |
-| 3.2 `Fixes` target | The committed patch has no target to follow. The
-original v1 submission named `b3ce90795035`, independently corroborating
-blame. |
-| 3.3 Nearby changes | `e8af068239ca` changed error reporting through
-`libbpf_err()`. `9a9e347835d0` changed the object-state guard. Both
-predicates survived those edits. Recent local commit `ad60225d9958`
-concerns log-level propagation for light skeleton loaders. |
-| 3.4 Author | Luis Vieira also authored nearby libbpf fixes for ELF
-symbol-table entry size and cleanup on invalid CO-RE relocation offsets.
-The local `MAINTAINERS` file lists Andrii Nakryiko, the committer and
-original setter author, as a libbpf maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:5019) |
-| 3.5 Dependencies | The patch uses existing parameters, constants, and
-error handling. It is a standalone submission. Applying it to a copy of
-the checkout and building the library required no prerequisite change. |
+| 5.1 Record: Modified function | `range_tree_clear()` is the only
+function changed. |
+| 5.2 Record: Callers | The checkout has six call sites across five
+functions. `arena_vm_fault()` clears one slot. `arena_adjust_tree()` has
+explicit-address and best-fit allocation calls. `arena_free_range()`
+clears a span during synchronous or deferred free.
+`arena_reserve_pages()` clears an explicit reservation.
+`range_tree_set()` calls clear after an early containment check, which
+excludes this particular split. [Arena callers](/home/sasha/linux-
+cve/kernel/bpf/arena.c:736) · [Set-side containment
+check](/home/sasha/linux-cve/kernel/bpf/range_tree.c:200) |
+| 5.3 Record: Callees | `range_it_iter_first()` finds the overlap.
+`range_it_remove()` and `range_it_insert()` update both indexes.
+`kmalloc_nolock()` supplies the split node and documents `NULL` as
+allocation failure. `kfree_nolock()` is used in the separate whole-node
+removal branch. [Allocator contract](/home/sasha/linux-
+cve/include/linux/slab.h:1062) |
+| 5.4 Record: Reachability | An arena mapping installs
+`arena_vm_fault()` as its fault handler. A later fault on an unbacked
+slot lost from the free tree returns `VM_FAULT_SIGBUS`. Explicit-address
+allocation can return `NULL`, and reservation can reject the lost slot
+as busy. Automatic best-fit allocation starts at a free interval’s first
+slot, so it cannot initiate this interior split, but it can subsequently
+fail to find the lost capacity. The local free path also treats a failed
+split of an already-free span as a completed no-op. [Fault
+checks](/home/sasha/linux-cve/kernel/bpf/arena.c:546) · [Free
+path](/home/sasha/linux-cve/kernel/bpf/arena.c:936) ·
+[Reservation](/home/sasha/linux-cve/kernel/bpf/arena.c:1053) |
+| 5.5 Record: Similar pattern | The nearby `range_tree_set()` has its
+own clear-before-allocation case, addressed by the companion commit. The
+XFS `xbitmap32_clear()` code cited as the BPF implementation’s origin
+also shortens before allocating. The verdict here concerns the BPF
+function. [XFS comparison](/home/sasha/linux-
+cve/fs/xfs/scrub/bitmap.c:373) |
 
-### Phase 4 · Mailing-list review
+### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the commit by patch
-ID. V1 was posted September 14, 2026. Mykyta Yatsenko agreed with the
-size correction, suggested checking both pointer/size mismatches,
-questioned the need for a dedicated unit test, and suggested targeting
-`bpf-next`. V2 on September 15 incorporated that feedback and received
-his ack. It was the latest revision found. Neither retrieved thread
-contains a human NAK or explicit stable nomination. [V1 review](https://
-lore.kernel.org/bpf/05221557-59b5-4d93-ac55-d9e372d0862b@gmail.com/) ·
-[V2 thread](https://lore.kernel.org/bpf/20260915-libbpf-log-buf-
-fix-v2-1-2feca3fa4842@gmail.com/) |
-| 4.2 Review coverage | The recipients included both listed libbpf
-maintainers, Andrii Nakryiko and Eduard Zingerman, listed reviewer Ihor
-Solodrai, and the BPF and Linux kernel mailing lists. Mykyta supplied
-the explicit ack. [V2 acknowledgement](https://lore.kernel.org/bpf/f0508
-8d8-749f-450b-96d6-a1df93edc02d@gmail.com/) |
-| 4.3 Bug report and testing | The commit link leads to the patch. The
-two threads contain seven messages in total. I found no separate user
-report or affected-user count. V1 proposed an oversized-input selftest,
-which v2 removed during review. The linked CI job was an automated code
-review that raised a `Fixes`-tag question. Runtime evidence for this
-assessment comes from the local tests below. [V1
-submission](https://lore.kernel.org/bpf/20260914-libbpf-log-buf-
-fix-v1-1-f592caffcc71@gmail.com/) · [CI job](https://github.com/kernel-
-patches/bpf/actions/runs/35007077686) |
-| 4.4 Series | V1 and v2 are revisions of one patch. Neither submission
-identifies a companion patch required for the fix. |
-| 4.5 Stable discussion | I found no stable-specific discussion. The
-stable archive returned HTTP 404 for the targeted searches, while a
-control search found the v7.3.6 release thread. An archive-wide absence
-is unverified and has no bearing on the verdict. |
+| 6.1 Record: Target and presence | `git describe HEAD` returned
+**v7.3.6** at `1a0388846138`. The Makefile independently reports 7.3.6.
+The checked-out `range_tree.c` hash is `2f28886f3ff75`, identical to the
+candidate’s parent blob. [Local version](/home/sasha/linux-
+cve/Makefile:2) |
+| 6.2 Record: Application | `git apply --check --index --verbose` passed
+for the exact commit diff. No conflict resolution, caller change, or
+prerequisite backport is required. |
+| 6.3 Record: Equivalent fixes | Recent local arena commits
+`a9406fd559128` and `6557d00d3ec22` address free/allocate
+synchronization and faulted-page revalidation. The current source still
+shortens the interval before allocating, so those changes leave this
+failure path intact. |
 
-### Phase 5 · Code semantics and reachability
+### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 5.1 Function | `bpf_program__set_log_buf()` is the sole modified
-function. Its declaration is public and its symbol is exported by
-libbpf. [Declaration](/home/sasha/linux-cve/tools/lib/bpf/libbpf.h:1021)
-· [Symbol map](/home/sasha/linux-cve/tools/lib/bpf/libbpf.map:321) |
-| 5.2 Callers | A tree-wide exact-symbol search found 12 direct calls
-across seven BPF selftest files, covering log buffers, log fixups,
-tracing failures, function replacement, struct-ops, and the shared test
-loader. These are userspace callers configuring programs before load.
-[Log-buffer selftest](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/log_buf.c:64) · [Shared test
-loader](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/test_loader.c:755) |
-| 5.3 Callees | The setter’s only callee is `libbpf_err()`, which sets
-`errno` for a negative return. Success stores the pointer and size. The
-setter allocates no memory, takes no lock, and issues no syscall. [Error
-helper](/home/sasha/linux-cve/tools/lib/bpf/libbpf_internal.h:603) |
-| 5.4 Load path | `bpf_object__load()` reaches `bpf_object_load()` →
-`bpf_object__load_progs()` → `bpf_object_load_prog()` →
-`bpf_prog_load()`. The program’s custom buffer is selected when logging
-is active, including a retry after an initial load failure. Its `size_t`
-length is assigned to a `__u32` load option. The lower-level loader
-rejects non-NULL/zero before its program-load syscall. I also verified
-that rejection by calling it directly. [Buffer selection and
-conversion](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:8078) · [Option
-type](/home/sasha/linux-cve/tools/lib/bpf/bpf.h:119) · [Loader
-check](/home/sasha/linux-cve/tools/lib/bpf/bpf.c:355) |
-| 5.5 Similar checks | `bpf_prog_load()` already uses the proposed
-symmetric pointer/size check. Object-open and BTF-load code check the
-incoming length against `UINT_MAX`. The per-program setter was the only
-matching check against a stored `->log_size` in `tools/lib/bpf`.
-[Object-open check](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:8528) ·
-[BTF-load check](/home/sasha/linux-cve/tools/lib/bpf/bpf.c:1338) |
+| 7.1 Record: Criticality | **Important, workload-specific.** The
+affected code manages virtual address space in BPF arena maps. The local
+Makefile builds it with `CONFIG_BPF_SYSCALL`, `CONFIG_MMU`, and
+`CONFIG_64BIT`; map creation also checks `bpf_jit_supports_arena()`.
+[Build conditions](/home/sasha/linux-cve/kernel/bpf/Makefile:19) ·
+[Arena creation](/home/sasha/linux-cve/kernel/bpf/arena.c:271) |
+| 7.2 Record: Activity | The most recent 20 local `kernel/bpf/` commits
+include active arena, verifier, map, and lifetime fixes. The narrower
+`range_tree.c` history contains five commits, and the split ordering
+dates to the first. |
 
-### Phase 6 · Applicability to this checkout
+### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The Makefile agrees. Both original checks are present
-in the local setter. [Version](/home/sasha/linux-cve/Makefile:2) ·
-[Faulty predicates](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9981) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a 12-line offset. The unmodified upstream diff also applied to a
-temporary source copy, which built successfully. No adjustment was
-necessary. |
-| 6.3 Equivalent fix | The path-limited history search found no
-equivalent setter fix. Direct inspection and the unpatched runtime test
-confirm that both defects are still present. |
+| 8.1 Record: Affected users | Workloads using BPF arena maps on
+supported kernels. This checkout’s current `.config` disables
+`CONFIG_BPF_SYSCALL`, so a kernel built with that configuration excludes
+the affected objects. The v7.3.6 source supports configurations that
+build them. |
+| 8.2 Record: Trigger | The clear must fall strictly inside one free
+interval, and allocation of the split node must fail. No concurrent
+modification is required. Arena creation checks
+`bpf_token_capable(token, CAP_BPF)`. Once a process has a permitted
+arena mapping, its ordinary page faults reach the code without a fresh
+capability check. Field frequency is unverified. [Map permission
+check](/home/sasha/linux-cve/kernel/bpf/syscall.c:1523) · [Mapping and
+fault operations](/home/sasha/linux-cve/kernel/bpf/arena.c:619) |
+| 8.3 Record: Severity | **High for an affected arena.** A transient
+metadata allocation failure can cause persistent loss of usable virtual
+address space, including slots outside the failed request. The verified
+downstream consequences are allocation failure and `SIGBUS` on an
+unbacked, formerly free slot. |
+| 8.4 Record: Trade-off | **High benefit for affected workloads, low
+backport risk.** The fix eliminates the persistent effect of a single
+failed allocation. It changes only the order of operations in the one
+branch that needs a second node. |
 
-### Phase 7 · Subsystem
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to the userspace libbpf
-library shipped with the kernel source. The changed code configures per-
-program verifier logging. |
-| 7.2 Activity | The latest 20 local `tools/lib/bpf` history entries
-include November fixes to loader logging, struct-ops validation, BTF
-bounds checking, and program cloning. Blame establishes that the faulty
-predicates predate this recent activity. |
+**9.1 Record: Evidence and limits.** The local tree contains the exact
+faulty source. The caller behavior makes the impact observable, the
+patch applies unchanged, and the focused test exercises the failure
+condition. The limits are the unknown field incidence, the absence of a
+full local boot test, and the reported s390x CI failure in a different
+named selftest. The recommendation rests on the local code and focused
+test.
 
-### Phase 8 · Impact and risk
+**9.2 Record: Stable criteria.** [Local stable-kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Applications using this tree’s libbpf to
-configure a per-program verifier-log buffer. The oversized-input case
-requires `size_t` to represent values above `UINT_MAX`. The non-
-NULL/zero case has no such width requirement. |
-| 8.2 Trigger | A single invalid setter call is sufficient. I reproduced
-the setter behavior under UID 1000 on an opened BPF object, without
-loading a program. No timing condition is involved. Field frequency is
-unknown. |
-| 8.3 Severity | **MEDIUM functional impact.** The old setter reports
-success, stores an unusable configuration, and in the oversized case
-prevents even a valid replacement or clear on that program. A non-
-NULL/zero pair can instead surface as a later load-time `-EINVAL` when
-logging is used. No kernel crash, corruption, or security impact was
-established. |
-| 8.4 Trade-off | **Modest, demonstrated benefit and very low backport
-risk.** The patch makes failures actionable at the API call that
-supplied the invalid arguments and preserves the preceding usable state.
-Valid configurations and the inclusive `UINT_MAX` setter boundary passed
-the before-and-after tests. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Allocation precedes the
+first mutation. The isolated test checked both indexes after `-ENOMEM`
+and after a successful retry. |
+| Fixes a real user-visible bug | **PASS** | Fault, allocation, and
+reservation paths consult the damaged free-space records. |
+| Important issue | **PASS** | Free arena capacity can become unusable
+beyond the failed request, causing later allocation failures or
+`SIGBUS`. |
+| Small and contained | **PASS** | One hunk, one function, one file,
++11/−5. |
+| No new feature or API | **PASS** | Existing function signature, caller
+contract, and successful split result are preserved. |
+| Applies to the local tree | **PASS** | Exact parent blob match and
+successful indexed apply check. |
 
-### Phase 9 · Synthesis
+**9.3 Record: Exceptions.** None needed. This qualifies as a user-
+visible allocator correctness fix.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** reproducible false success and
-persistent configuration failure, a longstanding defect in this
-checkout, reviewer acknowledgement, successful build, and clean
-application. **Against:** the caller must supply invalid arguments, and
-applications can observe an earlier error. **Unresolved:** production
-incidence, separate stable-list discussion, and end-to-end effects in
-deployed applications. |
-| 9.2 Stable rules | **1 PASS** — both predicate changes are directly
-verifiable and the local API tests passed. **2 PASS** — an ordinary
-userspace caller can observe the wrong return and stored state. **3
-PASS** — the persistent rejection of valid corrections and potential
-loss of verifier diagnostics give this a concrete, moderate user impact
-under the local rules. **4 PASS** — one function, +2/−2. **5 PASS** —
-the existing API and ABI are preserved. **6 PASS** — the patch applied
-and built against v7.3.6. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10) |
-| 9.3 Exceptions | None applies. The technical basis is a user-visible
-correctness fix. |
-| 9.4 Decision | The demonstrated failure of subsequent valid calls is
-sufficient to justify this two-condition backport to v7.3.6. |
+**9.4 Record: Decision.** Backport this commit independently to v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the repository root, detached HEAD, release tag, and
-Makefile version. The matching project directory had no `memory/` index.
-A date- and path-limited subject search located the upstream commit on
-`origin/master`. `git show` confirmed its message, author, committer,
-and trailers. |
-| 2 | Inspected the original diff, `--numstat`, local setter body, and
-loader checks. Confirmed one hunk, +2/−2, and validation before
-assignment. `git diff --check` passed. |
-| 3 | Ran line-limited blame, inspected `b3ce90795035`, and checked
-ancestry against v5.16, v5.17-rc1, and HEAD. Inspected the two
-intervening error/state changes, recent file history, author-filtered
-libbpf history, function-name history, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes separately
-after the combined invocation reported mutually exclusive options.
-Retrieved v1 with `b4 mbox` and read both threads. Direct web fetches
-failed, but `b4` recovered the original mail. The archive search found
-the same seven messages. The dedicated stable queries returned 404 and
-the control query succeeded. Checked the linked CI job’s type and
-result. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to identify direct callers, follow the load chain, inspect
-the exported API and integer types, and compare sibling checks. A direct
-call to the local `bpf_prog_load()` with non-NULL/zero returned
-`-EINVAL` with `errno == EINVAL`. |
-| 6 | Dry-ran the upstream diff, applied it to a temporary copy, and
-built both local static libraries. The initial make invocation needed a
-trailing slash on `OUTPUT`; both corrected builds completed. Final
-status showed no changes under the library or selftest paths. |
-| 7 | Inspected the latest 20 path-limited subsystem history entries and
-the local libbpf maintainership entry. |
-| 8 | Linked the same public-API harness against each library. Checked
-return code, error `errno`, stored pointer, and stored size for clear,
-ordinary valid input, each pointer/size mismatch, `UINT_MAX`, `UINT_MAX
-+ 1`, valid replacement, and subsequent clear. All eight observed
-outcomes per build matched the analysis. The test exercised the setter
-on a real opened object. Full kernel loading and 32-bit runtime behavior
-were not tested. |
-| 9 | Read the checked-out stable rules and compared them with the
-scope, applicability, review, and functional results. The verdict relies
-on the reproduced userspace failure. |
+- **Phase 1.** Located the original commit with a file-scoped subject
+  search and read its complete message with `git show`. Verified the
+  three trailers against the original submission.
+- **Phase 2.** Compared the parent and result blobs, checked
+  `--numstat`, read the whole function and both index helpers, and ran
+  `git diff --check`. Confirmed +11/−5 and no whitespace errors.
+- **Phase 3.** Ran line-limited blame, inspected the original function
+  in `b795379757eb0`, checked release and `HEAD` ancestry, and searched
+  file- and author-scoped history. Verified the later allocator changes,
+  the companion’s parent, and candidate ancestry in `origin/master`.
+- **Phase 4.** Ran `b4 dig` in patch-ID, revision, recipient, and mbox
+  modes. Read the cover letter, patch, replies, and companion. Direct
+  lore web access failed, so I used the retrieved mbox, b4 archive
+  search, and the local mail index. Checked Patchwork and GitHub job
+  results. The raw s390x log endpoint returned HTTP 403; the public job
+  annotations identified the failed subtest.
+- **Phase 5.** Semcode was unavailable. Searched the checkout for direct
+  calls and read the callers, allocation and free paths, VMA
+  registration, interval helpers, allocator contract, and comparable XFS
+  branch. The local arena selftest source also confirms the ordinary
+  userspace fault-in path.
+- **Phase 6.** Verified `HEAD`, Makefile version, index and working-file
+  hashes, recent local arena fixes, and clean application against the
+  index. The sandbox initially could not start because `/tmp` had
+  exhausted its inodes. The checks completed through an approved shell.
+  Temporary review files were removed and the tracked source files were
+  unchanged.
+- **Phase 7.** Checked `MAINTAINERS`, the BPF Makefile, arena creation
+  checks, `.config`, and the last 20 path-limited subsystem commits.
+- **Phase 8.** Read the capability check, mmap and fault handlers,
+  caller error returns, and best-fit lookup. Compiled the exact patched
+  `range_tree.c` with the checkout’s userspace rbtree implementation and
+  a controllable allocator. A failed interior split preserved the full
+  range in both indexes. A successful retry left both expected free
+  intervals and excluded the cleared slots.
+- **Phase 9.** Compared the findings with the checked-out stable rules.
+  Production frequency, affected-user count, and full-kernel execution
+  of this particular allocation failure remain unverified.
 
 **YES**
 
- tools/lib/bpf/libbpf.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/bpf/range_tree.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index db9f790333cc7..06a7b948c8953 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -9976,9 +9976,9 @@ const char *bpf_program__log_buf(const struct bpf_program *prog, size_t *log_siz
+diff --git a/kernel/bpf/range_tree.c b/kernel/bpf/range_tree.c
+index 2f28886f3ff75..15b588377a769 100644
+--- a/kernel/bpf/range_tree.c
++++ b/kernel/bpf/range_tree.c
+@@ -143,16 +143,22 @@ int range_tree_clear(struct range_tree *rt, u32 start, u32 len)
+ 		if (rn->rn_start < start && rn->rn_last > last) {
+ 			u32 old_last = rn->rn_last;
  
- int bpf_program__set_log_buf(struct bpf_program *prog, char *log_buf, size_t log_size)
- {
--	if (log_size && !log_buf)
-+	if (!!log_buf != !!log_size)
- 		return libbpf_err(-EINVAL);
--	if (prog->log_size > UINT_MAX)
-+	if (log_size > UINT_MAX)
- 		return libbpf_err(-EINVAL);
- 	if (prog->obj->state >= OBJ_LOADED)
- 		return libbpf_err(-EBUSY);
++			/*
++			 * Pre-allocate the right-half node before modifying
++			 * the tree. If allocation fails we return -ENOMEM
++			 * without altering the range tree.
++			 */
++			new_rn = kmalloc_nolock(sizeof(struct range_node),
++						__GFP_ACCOUNT, NUMA_NO_NODE);
++			if (!new_rn)
++				return -ENOMEM;
++
+ 			/* Overlaps with the entire clearing range */
+ 			range_it_remove(rn, rt);
+ 			rn->rn_last = start - 1;
+ 			range_it_insert(rn, rt);
+ 
+-			/* Add a range */
+-			new_rn = kmalloc_nolock(sizeof(struct range_node), __GFP_ACCOUNT,
+-						NUMA_NO_NODE);
+-			if (!new_rn)
+-				return -ENOMEM;
++			/* Add right-half range */
+ 			new_rn->rn_start = last + 1;
+ 			new_rn->rn_last = old_last;
+ 			range_it_insert(new_rn, rt);
 -- 
 2.53.0
 
