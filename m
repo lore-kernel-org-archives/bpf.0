@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895019;
-	b=ZOLpER1Gl8LtuGWX6SAJ2VY/NQe2KC+1sOkLuA8sBDw4cH+2q2BTFanDeQm/hz0emY2p
-	 OVvP80tL0Ewj3gQ6htFsCg8YRumjkdidaEEMN7Ky2/7iXZvLVrXBfoz/93Lg9FEb0QpVD
-	 cTT8eZNiI0ApS4zJlsBGSoDMVV7AySfV6A2lfO5+1iH1U4oU4I4XWYFfzkP393XmJQKvU
-	 4iSNtW6vmMAQPoWjcJDY5POJm7FkOw87j2jGyct9Ppqt81HX5JvvuO6uiAmm3GR0iKMX9
-	 dweyE7UnXZxI2pdIknWQ9ZllhSDmusIZdb7lsWEU0q+R5Ei9vpeGmS/4B0dxWmj9fBw==
+	t=1797895021;
+	b=dlzrYnR1wvTGKfJLnJmUKU2wiqVB5So98rjDXJ7u/dgUrrp3U2ytwFw7CMlBhTTpoJ9m
+	 IPEx+yEHnACCmU88T4OXjp/NPud8i3zNtn42X4vO5Y3VCK5tdGJFxBpLs7Lz1vVjezeYl
+	 dd1zm7KMNNyHIsfLwTird4CA1NmpYSjmWnpAg6dtms0iehrr0hJrPd9IeJpGV4JSqg2+d
+	 13LWS6ls9RMxanDfruAkjvmwvRzVzcV8+PuznIrSIeOvvBYEV0NMSK2EZqkGnElo1G7Er
+	 xuv1M1v1oCpzx/DqeSowGFnmOLvM7/Zxw2BmreDcXPzo7I5ddDyLPoH2pLrMSkx5swQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895021;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mF7LEmK8cbHbqrhFWh60GNl32xsBSrjQMXzRqnReRo8=;
-	b=WYaeLlKWHmvSov7Igy2aFmQ+twwDaR6iDBLqPl2uViqaq2oUzrQidHp9JH2CThHqtpne
-	 iDe+N4ooIVVFBk8uzFv+Ah3Rsy7B0VLjIDJVMlBF2RfJatYoDbGcL9BxqpD/ebVr2Oyhz
-	 zC2uDYHsB4WoTcxFnT/8kIbmhHnVyNvcD61R2OboWVDwn28gYsXuH3PBHXZU2fqxats0L
-	 YsshU0m3FDANYb/9tFUakcvETDuAcbaOz0Cx4TgJgbqE/goKTeeUItHPrPt9BS2fGnj2a
-	 ULI4rYin7OvQAoQKrwIlubuP1JprJHHQYHNygZ9XYC5GwxYQVlGwGenjEm24sRxonzA==
+	bh=s7coRR+UZRDVh8l+QQIVQbmHKhCyrrrj3du4kMBG/mw=;
+	b=1leP4Um2xqj+uYMCrCxbgo7JsNXi7NxUF+YMvnmSNZqF8bm/5Jn6sfgdRGreB98f10Gd
+	 K/MKaPKQ00Gy+9OA6LlVKHTjVrHQtyl69CqMBuxTAgyLWoikSM5SZLM49UNW97XLIXB92
+	 oXErJOsYDnZTAMlqjisDRehaCTpRE/VGCo4mrtfp8kumtZVOPzGEtvV88HcWEhMgklKLI
+	 yYrkRvNZ4eFTZPI55m8hlxQdhG10dAmGFxMkN4Hk3ak9di2aqyCaeE6NIDu/QA3ONRfLV
+	 FMZ0MOcT5EP9DYAJdKuKWRyYyqf/NE9fwC26LP8OXbl+twLwLTEEjRTS7c+r77bY5uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=duxvoq4M;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fGgjvKpW;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EBFF606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1857C606A68A
 	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 23:16:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EBFF606A33B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1857C606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=duxvoq4M
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce420ef6a49so359996a12.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fGgjvKpW
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so77225a12.3
         for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 15:16:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797895018; x=1798499818; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797895019; x=1798499819; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mF7LEmK8cbHbqrhFWh60GNl32xsBSrjQMXzRqnReRo8=;
-        b=duxvoq4Mlz1vBoy6yDbZEgsQ3LsYoxIICPtBevLwh4LSZQFlwV3U4m7buBs0s8NSzE
-         MIOeiWPvRiR2L1bFfPAgaCGI++N8ZX1jDMZ4iR8hCTV4v49/oGQ4ZDrj/vy0x5EIQw94
-         kP00m1U966wUquDgAZSPPFElXg9QFL/YfMAfPWM4TOmt3rOcawp7zRkr0MA/Qh9Vo+4k
-         Pi9V1jPmbR0Lh8sX2cjzelSJK45sNO2PwJns9tl0cmXd+EZz8kG2fG5Eh9gjPvsSCzge
-         CUrodVA92EiPwaIojJNOZE/Pwww4ka6FUDee+y0FU0xJoqFPL94/oWXbRmmgHF6uv/Fw
-         CN+g==
+        bh=s7coRR+UZRDVh8l+QQIVQbmHKhCyrrrj3du4kMBG/mw=;
+        b=fGgjvKpWtDYRS71PbR3hEEt3tq/kZNMbvmXPr1zokUnV+cy7otGt3fURTvxu9DJmb5
+         joo9NlI4JYe9earKslEIYHPONIiZCkB/SUq3/7lvASFoLLnSDYUMXp2qxSgj1A/uZZxl
+         JyJnOdo5C72XmTGaY2thFv5xUirSV5p1duuZcrfGWeQU/wKvjhvDTrq74u71nBo5tCBf
+         0stFeNrIX5dHfZGXCS1fmL9897jRgbsOwne6T6pVYeHPSMo23JVBrbBMcKjXiZ9p0Zel
+         hxbA1AOQdNfJMibZm0OYTooxiIUoWgCmbZ9r5LorK1b4me/VIeJCrulwXnAcy2Tpx9gJ
+         axVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797895018; x=1798499818;
+        d=1e100.net; s=20260707; t=1797895019; x=1798499819;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mF7LEmK8cbHbqrhFWh60GNl32xsBSrjQMXzRqnReRo8=;
-        b=ljwb83cCcmh4cNWto9OvylHIrLItnzNrfIxfTjnD2yntDbxed/mryuRXK6YtJhoHWu
-         IyEyQU4BWfR/wouFsNM9lbGo8sN5neDTXA1fovIFw2q4kIAk7G4iWfJzypJttMmGY9kj
-         QfMgVBKVs/UBLtUaUY14chKIfioXkagKPf8PclyGvFsAmb2YHsl6caWnpFpCNJNwX3uR
-         JYW0OHmel4lxHWQB1VTpRl/SmYVELkJF1IUs2bdyhQ9vC7u1Yd1AAHYNB4RzINsGRKxT
-         TrhL3uy8xdiF/Uz4i+r8/nyRh2RX+kBhmYF84DFefnCdftjShTKydNgbDJY5j8E3Odyi
-         ZZnA==
-X-Gm-Message-State: AB4q+uEikwzLjS8z2CvvqqNETI0bw/WMYqSJGoUGOnxnarDc5KQNbI/f
-	pYmpMerauu9JHSkUzmItOCocOk3CnqKOVrcJ04DGZtQCIRk88UAJv+OCR6Eum98R
-X-Gm-Gg: AZFdTZfw4hOA38ZQBSQ6kxOOYeiT2pdPXtfCjALho4dD9RTAolKI4CGu24deAdUbsU7
-	Hs694ahdEMhsBhvsxDGBQ6gNbaigs632REyu+L2MZVO/wg8gBVxe3c/MUljH3Tkc4lKeGhaXofM
-	KQU44zM5HTLCDJuhI+pLrJ5QJAv4u65EFpQ2W7g3I6Pu7dfBII8hN/jfa4jIeK40JfXYWWicwEU
-	SZH9mfbH/BB8+YCSv9VNpzsr8UNMxFmUfPbu9O+HPV97v/+wHCtGYmM77gUVJaQnVcoYSKwJPKC
-	Y3sLNGaHppTElhe/l6BM2J0npQ1RtJNLFr4rienSVdoxB/qlH/NRosp0v4bp04OrTsQVdIZEZ2R
-	GAqBq3lEASDmIQusMaLled4awY10ekRBgBNWfMGAxAg4XRUemLyjlQKvVuABataCMaVy4q51amJ
-	Ms/Qd6yxnTXKF+6anO5bOUDE31ZuEU6Or/cK1wuUi+L/tG6aT1pDq37jB+aydR9ntDyGfmOQGLh
-	IG1JuPrBLd2CJDxZhP/nfoO/IoJ9FsExIciOETLjD7s1TKY0sovofcvgPT2OaCbz+exufPwUbY2
-	IQ/cXzK7TpaLxhDkLM9aZnoodWteHhU6JoTFB4xNFwb04Ix1g5IjZW6wYBg5+zESX/+UDNR/6DD
-	ZQ0C3aTEqhgrs/piVxBcxXAPFNDBl6scZjtFko6gRkfHZGL+jW2VJE3Xf1A==
-X-Received: by 2002:a05:6a20:488:b0:42d:6bba:ed3f with SMTP id adf61e73a8af0-4306ce7b367mr969093637.47.1797895018437;
-        Mon, 21 Dec 2026 15:16:58 -0800 (PST)
+        bh=s7coRR+UZRDVh8l+QQIVQbmHKhCyrrrj3du4kMBG/mw=;
+        b=vN5D15XcUiEY2Z+ieFayq4sYQQ7snVxvShbAGkxLVBQjTvYl0NfhuUvVu3kPSmd4Ot
+         5ebVEMKt0fM79yX8UnmVi0la+WTaH0FJpAEfkTgQHgXWGskKeNuoGiczkf8N7K8fyKCi
+         ZEowV6VU1ficJiugvUxGkyV7n9zIYf3OwBo8FY8O/Qk/H4egiNEWooSSGkEd51tB7Tai
+         GQfRlPwrE5/ARr7hcnFMUZAuHxNdFNpiKPLzucAJJ3UoYzQ0PzGMJWhXNFl35tYeUK7F
+         NbRdof9VLTnj6VojTc+DIWREZmLkexPICnx81Ovf43WjKU0vTqu+QiVoc0YXQsz3jvzY
+         6dGw==
+X-Gm-Message-State: AB4q+uFJHKxPa3+bHnndcyO0fCrA7bg6GImlT9R/Ctf/g+qg9aTcD1Xx
+	3LV734krkVpMB8CkmU4ghh70/dAPufibYA1vQLB4xMZ5+Rvy/4wxM14DfKFGDzSy
+X-Gm-Gg: AZFdTZcwJjBCRBQz2DgyA+2NtY9e3QJn/2S6IGoY2utgrT+CqJdgotuZCwcBr0w+tW5
+	qs8gFE7ldOm+6al1c+EC6Ivpm2NypCdhHZBmFHAyejhJeGl9gQwX0MZzvdPZ5VbvzrKlabO9lMN
+	0p3cCKOsMjkrTlieq2WG6KW9sDiKESzgr/+F2QniGi6XXBa1x63GX4PB3zouVxgklihSYjByD2c
+	wvEo+5tOD1H1A8ODTxTD59lvLu57fiYAP042M8wldcUT9h4YMoj7U2ErO29qnoIKgyVbT5EhFVv
+	0FBcwAAwMLRbyWiJAi8AK9vRzDvB4j1UlZ5bIv+TJN92izA3z/ARYlV37DKK7zp+f2e+I9YZke4
+	V6Kzbbx+k4oY7HWmUA4TshgNsHu9gg6yWLx+2oQ/+waT4y3Q5vFSsLfutPpcvfo1tea4wbuLONV
+	W1Ux/+kiz41A1kFMh5dCXD27HTs4GB0KtSbPfhTsRcuY7yuhLTUC4DoXPzFadbU26jbRb2FJI/h
+	J9tInUQRemDEhs/c9+WqnlH6r3M82j1HjfGfj6spl9UEKPqKzJ84GEY5mq4dh1HNWQsxNRV1WIe
+	l921nI0nvqN9l2wRu0cXOGG/lMWinpzB6c3MarEtHAs0GgToJvjI0hVbd0bs3DlDXntCJ38K7sw
+	x881Vu50P5KMDcWw9yc9AFiwEINlGBByMzNVjIH/cilJ28gMeD4uCdCyTNQ==
+X-Received: by 2002:a05:6372:4592:b0:42f:a5cf:d08 with SMTP id adf61e73a8af0-430daddc5f7mr196946637.2.1797895019456;
+        Mon, 21 Dec 2026 15:16:59 -0800 (PST)
 Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc77sm6872530a12.24.2026.12.21.15.16.57
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc77sm6872530a12.24.2026.12.21.15.16.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:16:58 -0800 (PST)
+        Mon, 21 Dec 2026 15:16:59 -0800 (PST)
 From: Swarn Priya <priya13swarn@gmail.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -102,9 +102,9 @@ Cc: ast@kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next 1/6] bpf: Bound the index that bpf_loop() passes to its callback
-Date: Mon, 21 Dec 2026 15:16:38 -0800
-Message-ID: <20261221231643.4148390-2-priya13swarn@gmail.com>
+Subject: [PATCH bpf-next 2/6] bpf: Bound the key of an array map read in a callback
+Date: Mon, 21 Dec 2026 15:16:39 -0800
+Message-ID: <20261221231643.4148390-3-priya13swarn@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221231643.4148390-1-priya13swarn@gmail.com>
 References: <20261221231643.4148390-1-priya13swarn@gmail.com>
@@ -119,59 +119,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-bpf_loop(nr_loops, cb, ctx, 0) calls cb with index 0 .. nr_loops - 1, and
-not at all when nr_loops > BPF_MAX_LOOPS. The verifier gives the index an
-unknown value, so a callback that uses it to index an array is rejected:
+The callback of bpf_for_each_map_elem() and of a timer gets a pointer to
+the key. For an array map the key is an index below max_entries, but a
+read of it gives an unknown value:
 
+  struct { __uint(type, BPF_MAP_TYPE_ARRAY);
+           __uint(max_entries, 64); ... } cells SEC(".maps");
   u8 table[64];
-  static int cb(u64 i, u64 *sum)
+  static int cb(struct bpf_map *map, u32 *key, u64 *val, u64 *sum)
   {
-          *sum += table[i];                 r1 += r2 /* r1 = &table */
-          return 0;                         w1 = *(u8 *)(r1 + 0)
-  }
-  ...
-  bpf_loop(64, cb, &sum, 0);
+          *sum += table[*key];              w2 = *(u32 *)(r2 + 0)
+          return 0;                         r1 += r2
+  }                                         w1 = *(u8 *)(r1 + 0)
 
-The read of table[i] is rejected: i is unbounded.
+The read of table[*key] is rejected: *key is unbounded.
 
-Give the index the range [0, min(umax32(nr_loops), BPF_MAX_LOOPS) - 1].
-The bound holds for every call, so it holds for the state the callback is
-verified with, however the calls are joined.
+A 4-byte read of the whole key of an array or per-CPU array map gets the
+range [0, max_entries - 1].
 
 Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
 ---
- kernel/bpf/verifier.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ kernel/bpf/verifier.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 03817f2f7ab..9dac2c117d0 100644
+index 9dac2c117d0..d78bd74afd2 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -12968,11 +12968,23 @@ static int set_loop_callback_state(struct bpf_verifier_env *env,
- 				   struct bpf_func_state *callee,
- 				   int insn_idx)
- {
-+	struct bpf_reg_state *index = &callee->regs[BPF_REG_1];
-+	u32 max_loops;
-+
- 	/* bpf_loop(u32 nr_loops, void *callback_fn, void *callback_ctx,
- 	 *	    u64 flags);
- 	 * callback_fn(u64 index, void *callback_ctx);
-+	 *
-+	 * bpf_loop() passes index 0 .. nr_loops - 1, and makes no call
-+	 * when nr_loops > BPF_MAX_LOOPS.
- 	 */
--	callee->regs[BPF_REG_1].type = SCALAR_VALUE;
-+	max_loops = min_t(u32, reg_u32_max(&caller->regs[BPF_REG_1]), BPF_MAX_LOOPS);
-+	bpf_mark_reg_unknown(index);
-+	if (max_loops) {
-+		reg_set_urange64(index, 0, max_loops - 1);
-+		reg_set_urange32(index, 0, max_loops - 1);
-+		reg_bounds_sync(index);
-+	}
- 	callee->regs[BPF_REG_2] = caller->regs[BPF_REG_3];
+@@ -7804,6 +7804,19 @@ static int check_map_mem_read(struct bpf_verifier_env *env, struct bpf_reg_state
+ 	return 0;
+ }
  
- 	callee->in_callback_fn = true;
++/* The key of an array map is an index below max_entries. Callbacks of
++ * bpf_for_each_map_elem() and of timers get a pointer to it.
++ */
++static void mark_array_key_range(struct bpf_map *map, struct bpf_reg_state *reg)
++{
++	if (map->map_type != BPF_MAP_TYPE_ARRAY &&
++	    map->map_type != BPF_MAP_TYPE_PERCPU_ARRAY)
++		return;
++	reg_set_urange64(reg, 0, map->max_entries - 1);
++	reg_set_urange32(reg, 0, map->max_entries - 1);
++	reg_bounds_sync(reg);
++}
++
+ /* check whether memory at (regno + off) is accessible for t = (read | write)
+  * if t==write, value_regno is a register which value is stored into memory
+  * if t==read, value_regno is a register which will receive the value from memory
+@@ -7839,8 +7852,12 @@ static int check_mem_access(struct bpf_verifier_env *env, int insn_idx, struct b
+ 					      reg->map_ptr->key_size, false);
+ 		if (err)
+ 			return err;
+-		if (value_regno >= 0)
++		if (value_regno >= 0) {
+ 			mark_reg_unknown(env, regs, value_regno);
++			if (size == sizeof(u32) && tnum_is_const(reg->var_off) &&
++			    off + reg->var_off.value == 0)
++				mark_array_key_range(reg->map_ptr, &regs[value_regno]);
++		}
+ 	} else if (reg->type == PTR_TO_MAP_VALUE) {
+ 		struct btf_field *kptr_field = NULL;
+ 
 -- 
 2.53.0
 
