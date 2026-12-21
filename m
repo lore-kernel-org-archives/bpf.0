@@ -1,89 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841304;
-	b=45cUM7za/OxlmJ4ilkboVp8JW5c6eumOmV2K1Io8zz4NZ/kcYe8zXaxy/lOe79oiJ/0+
-	 B7PunNFnsnYfl/6QPHwBHkV9LbymJEIhMNacBQWDSCTr8lmdO668hPeDUJJ2TH5LqLzEO
-	 vRwMLp8yWHw3BfYTdFivFY2iL8TZU3StiX9i59OllPuSHS3XHt8Sc1R5+XD/OT5X3mSnV
-	 jh2SYTt/BdSJNQa92WMyBT0RWZFXBlrszGVQx9V1goe8DYW52aj57G9agraYzcszruS8F
-	 DzZ0fdiq0XeATQOMLlIoY1oiYMGgdR7414a29xEEdPKhAfEKOubaNdEKM0ZeqliSJlg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841304;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=EmNx/C2DNA5RQe0TJ7gXI+YJH5iPi1BxES1U+oenno4=;
-	b=BksSiFbtzhdt/cwDO/QYdH2wo4SxcP3a768wj7LIIijM+zmj0Le5wr/3OiqJONXnmTZD
-	 FqC5daxbZoEalMxjTKUIxJo7U/vLpl23giHHEISG1hIp783iqq9XsaTPQf31tENn+VE0L
-	 iCmatorGkahS0JnPbxLiQAS1x3gPcqCdo7S+v6HJT/vexcsnA4trOnv3CydztQEelSriz
-	 ILkdz7BOYBxSnWIUsVixgpi9u5igc4mRLAftQW+4iOaSCVSXCXjUuMT5ltp5l0UDkCFKX
-	 +CB4Zc+7rbGXoUPaEDVDqxTMffNB8iom5U9JYoK/MiEBwJC/ICEUh36gyFugxTyTjVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=izBIe4YD;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797843040;
+	b=uZvdl3L3y33OvyzQTfiy4z6zp8HD33QSn/4w8C9yJvsbz/BTRnibTV4afRiyS+XOYzmz
+	 i4tXFJodOtnaYAuovSwWiQiYoaVZG9+HCN+HhzH0Ym+vz9TvIDRhwwiYPHcsCDFUDzQGO
+	 VqiNngs2j/Gn7lO/tfOmzIqfYxpbTlkbRKXtuMQvfm5rw+kRinw3dMuAmMRS5iL9PWX1S
+	 UN4Cb/v0iohoiB58GRlsLsP4zsChbPDNZqHyrLDDSG2cLjJoX/aM5B05jk7+kW+aDBgMW
+	 4tDmhP9kdNFwre/Lh4boo8+bo6DcEZlCUr5tr5pRZFLHWKVOEt3afcd5D4cQFYD6iRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843040;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=x1+npAbE/MuAkR+db5OEwy9Ppe0nUDTupi2654W/wZc=;
+	b=39C6QN/W0yMmX5Y0MpRYyKtKCUSbO+uTQc+8jK4E8r839CzSNX+X1AfY2d6ejXQGXii7
+	 q2ny9gt5NP/GfAjFPOyKLphqJqDbGcHaRHH2KT5M15OzuRp+T6lc+GDhTDDKZ8lLA3oV/
+	 STzWcY9sMGHrl2K+ZE3L0uCHjKeoPlkpdaowAP/TPvSuB0WZQYwZgl8z+mwn4b4ebur0Q
+	 /p89+nw9xKDZ9wg73UWk5dnOFhd1V5jIjVQ2JNGpky0cAEyM9wjb71VF3SaE9tn5+QpA5
+	 JbuHjLiMOGHMOA+z70dMkk8UhXgreR+3leVZ7fx9hHtVoT9YXtIkdKhTclMVwHfWlCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJqZPuR0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.52
+Received: from mail-oa1-f52.google.com (mail-oa1-f52.google.com [209.85.160.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B94606A31A
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 08:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0B94606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEC7606A334
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 08:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DEC7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=izBIe4YD
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL80IBi1069256;
-	Mon, 21 Dec 2026 08:21:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=EmNx/C
-	2DNA5RQe0TJ7gXI+YJH5iPi1BxES1U+oenno4=; b=izBIe4YDQIwQGaWu3YpFMa
-	XbVjlS8KgnwgNm9S8SqIW8zWwqMd6MKi2gjxJuoidwdVQacCsZIHIWfQWTgGlUif
-	qZ6uMqzUzTQ9rlUGiEgJF5Q1tlwThGxEcO9fAeq9HyZPu+SM6rzAPB8178VaRmQ7
-	+l30pHj+ENrUMJhU3qmgNQUwRfBGRH01hXvq0fZqMqNfh7JTwiC0muYmtEjtnD5W
-	VGMOwctNlISjbLBEOAXPXh6Qyd3wlsRjmr2Fv+NpgoM4WBIIDzqEze0fWDunk2TG
-	tUzB3k3MHdii6V0VN8arNdqhuXewqba0LVnTzJPt788MZ3qVawOsA1KAJCY/v8iA
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp4yqe7-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 08:21:41 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7oegI025976;
-	Mon, 21 Dec 2026 08:21:40 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp5rguxgr-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 08:21:40 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL8Kji365732980
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 08:20:45 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C311D58068;
-	Mon, 21 Dec 2026 08:21:39 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E77355805D;
-	Mon, 21 Dec 2026 08:21:37 +0000 (GMT)
-Received: from linux.ibm.com (unknown [9.43.50.64])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 21 Dec 2026 08:21:37 +0000 (GMT)
-Date: Mon, 21 Dec 2026 13:51:28 +0530
-From: Saket Kumar Bhaskar <skb99@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Lukas Stockner <lukas@lukasstockner.de>, bpf@vger.kernel.org
-Subject: Re: [PATCH v2 5/7] powerpc32/bpf: fix MOV folding with in-place
- operations
-Message-ID: <ayjhiGBR4a9U-eZx@linux.ibm.com>
-References: <20261201165313.413960-1-lukas@lukasstockner.de>
- <20261201165313.413960-6-lukas@lukasstockner.de>
- <sashiko-outbox-243804@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJqZPuR0
+Received: by mail-oa1-f52.google.com with SMTP id 586e51a60fabf-51484a13149so839110fac.0
+        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 00:50:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797843039; cv=none;
+        d=google.com; s=arc-20260327;
+        b=keRTpq/+r79ZW3pxFJnEXCL/gvjzIkwdcTGM7JML2ABYJEJAhcpFCKYHG8H9H3Yf+F
+         TO0eKRj8UuRwqkaFxlVuwCZqiKOYbHYHAM+y+rw3Zrn+3iGwBNHgzuljITX+qdqc/fcR
+         zL3CxZRMLdO/Iu+kKrhVr6LhCFNbj7bbTZ2kw5unEZ+tkJljGHwflTzmAyVTr1X+5bLc
+         xoe1/8QbzY8DSeNTJRzbO4sSox90RSj/ERzUGJ3oIsxzPTeHtfsYHtXV4VeS8GS7oapt
+         rM7dtGZweM4mFYG6wBXmvVKuFIgkkgUqRFFHPgXc4/afcJXNC0Ed0Tx0I94g7smvyq80
+         fFQA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=x1+npAbE/MuAkR+db5OEwy9Ppe0nUDTupi2654W/wZc=;
+        fh=fLqy6OqhqeIIShGcb0uZLVhPzoZbN1sQ8yMWXHTdMiY=;
+        b=HkF2daLRYB9vi4/nAXm05XnCEx/7kMTObISggLhcwK0RoImR1TLXJpbfyjsWzTzy0b
+         +3GkK8HFbuP/jsOzwMmHVn17sxbYfBlmmr3YdnIMhJYWPkHYywXM5dwvz82BLFI97TTg
+         6StVEVQB+SXyg3ydZjzFWkwCJ2rQf/Ou5Gue1D9M96JntLbGTh4B/kKLhqSputXTN/bp
+         DfyMEQSq7lpLK1ST5lgEAedHWkNBDyYxaBd/zB9gOp6HrpisNolenPM7vLWQudaBFXQq
+         BQ0RUL9s3/mK3IOv0b27KL1+lrXnNC7YYrCNrQhnKvX9aZZ23OMZHdfW/50lY/Ibf2qG
+         USaA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797843039; x=1798447839; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=x1+npAbE/MuAkR+db5OEwy9Ppe0nUDTupi2654W/wZc=;
+        b=kJqZPuR0b/0k/X1lnklGKxGXlBiAxsk/AK/88xHMlcgMzatX9zYhGEWxt6F1NKhd8K
+         ngp5W2U1BenN/ezBZQjva8/+94mc9SMT60hQLTQEHqXDhY4fiMMpSNbzrX0GNyY9bFx1
+         LvcTyu9NtWLi6o20dSZ+ieAaTh3Y5CeZjCmm4zZaGTjuaVhv6VRDV9YpKI1ls/xu4TAb
+         ue0uC8LnM8dAx1vDCqW3zK1GTLY1p7YOInE0f5SPakuIKRUAJwnjo5gW9NepgusoNcNW
+         r/tQe5NNHHEmuvg4XKco1o2PmAIq36VjKSFIoD86QBheHCivRnwU8/GqdfWPlJOw4Odn
+         uSDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797843039; x=1798447839;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x1+npAbE/MuAkR+db5OEwy9Ppe0nUDTupi2654W/wZc=;
+        b=nKlkfVybvYb9TN7tdxjeua5wbJIaQ5jPW4MLYUYva0yV2iFifkhjfIVCcOkT6IFcph
+         pMWEyyeNcj03VA6FoiBvmqHBcmCUvAi1cVDiLMJdixKcDWTELrYlo4Z7WZFA8uNR0A0W
+         Fa4RvwGJOf0BuagTHTAtfRu2uXAywaEPFC8//Ldc1RtL/sFZRhFielwYtmlMGqJikwVs
+         csnURk0hLoHBoIntiRkb/4rH07cevaP2PAKa2d1bId75LiH7isIvoRktpYbZRoG/IY4l
+         ddgHKhIuZwcahEq9ExTrFZc3Sur6rvgrcaX6snQXdQK4a5QkuWRVy5m8H5uKdTiHMZQN
+         OaGQ==
+X-Forwarded-Encrypted: i=1; AL+hErHG68CLwAr8O8W0gq7zEn2Odrl5DXSFqLjV7zcpXccKbGoKt+xCM/SGfQrUyQvcixJaWLw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF50ZunQEarQhzCcLefhRlERIB3E86X/0a0P2TEALKIFXD77VjG
+	sfoycqFfkhmTCHAKNAUqU56r6ud0ep+bGIsWgk/zwD4jeCjoWOVB2Hze12xWkYP7zZx+NKspKFr
+	Q1lqXZM1tVySadUQ7eA2xlFtD37G1d/A=
+X-Gm-Gg: AZFdTZclwODreUS3zwzQ0ifUWDGC4QB5JcJS8Ji9mIx/QDDZAMvGfrRCL21E6XDDixk
+	PHhKgvoM+oGlRPNQ/c/yJrxOBUR+Hoc+iinc8bsYW0KGHd3FArUt9jFBwHUauN21/3oCA4NvFnc
+	0AxBhGtUuai0oYp1fUBfNwjv7szkrto8udUCYfxLOlx6uTioGnyvQa+RSmFpwZ8KH7B11RKddzo
+	u5JhGgIy5dRHFJVcMwaTgnWUahOtrabWPnLafV8vEumMcf1PkBiWuDQGJ3a/CtY8XqqNC5f7AHV
+	4K+ql+ex1vcZAf9eHYwFGeVTOakIuaFP7B9utAYYvANWWg//s4UBEkfjn3GWtdIB3eIvUW/jsW3
+	TqDEAFwCQV8Uu+coLg3XYfHfzev2tL8qj//QRRBeKQlVB6vpCHT+UL/RUOwm3sODoDQWbN0eFTy
+	PI/6oyhf9CdYu+6Daf5xxHFsO1vuz7NlODhCXEGG4h9P0FZ5mKVj9HBAxl5UzPFHmGXQDLc5i8
+X-Received: by 2002:a05:6870:709f:b0:518:ac7b:d714 with SMTP id
+ 586e51a60fabf-518ac7bd8b0mr116901fac.23.1797843038908; Mon, 21 Dec 2026
+ 00:50:38 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,98 +105,98 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-243804@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfX2huC6DmrMAZl
- Hk0GvQcXfuFUQ2Xj7OH1Pp5oOUGjjRMZCcvqdhAVjiHaJiJyaVEdYAlKQGy79O1Xs3TIu26qK+s
- Hd64KeBFQw9PkIHbIKOiizHEwnIGe94=
-X-Proofpoint-GUID: zerDUBvI2CxoYrp-Q71ATKKBn-khJfQC
-X-Proofpoint-ORIG-GUID: zerDUBvI2CxoYrp-Q71ATKKBn-khJfQC
-X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b28e195 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=c92rfblmAAAA:8
- a=VwQbUJbxAAAA:8 a=nH2VIJXTuwQfSNq0s-AA:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
- a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMiBTYWx0ZWRfX8/B1XhHag0/J
- BiETyBcpwjYXx5AdQ6uXgKxXyr0nQqQP8+zFFZwaasmVmnpo9O29FUSWf+BiuNGHuIu2EsdZgpO
- ncphYeT/bBCl7yR0Wtl9rRb62tdn7kqstjnFTLdqBlNGdFYO2fKio5mCgWueBhQouP5krBfe4aL
- lHJTwufD9Ueom0lx4Shj4EsBfLWbdVHHUUFUFY5IME5yPkFe6gtdsMcH7H1+PN+OKIbE/dEZ8Ni
- E9ImJmU5773wRUBpEEWvhC0WIBmnFfUJzzSWwYEYjTqwO2HK/jfUUQ6ZjQfyxT3GXGbx54Qirme
- sAMUdc3Zv4hwaeRATBHa7bXQnav249jGC5CSbOMF8OGoG6wBaa0FsHUMEUFbLuSveUjFO6jznvL
- tS8J/09/A70uoIlEmY83RZinWbtjKzcu6gLgEe+DJyM26UIpQRQFzVPC177HSCnGOLNHbhpEQJf
- YBWxHAfYYBNvRKnt2vg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
- phishscore=0 clxscore=1011 malwarescore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210022
+References: <20261218021645.7963-1-kerneljasonxing@gmail.com>
+ <20261218021645.7963-8-kerneljasonxing@gmail.com> <75f3e05e-048d-4d13-bcd3-cc2e0c9d52ef@redhat.com>
+In-Reply-To: <75f3e05e-048d-4d13-bcd3-cc2e0c9d52ef@redhat.com>
+From: Jason Xing <kerneljasonxing@gmail.com>
+Date: Mon, 21 Dec 2026 16:50:02 +0800
+X-Gm-Features: Aa3M54pgX2pk5DOOntFOrVfgv_ZPq5Ltzi5FsTpg9X6K9WPBKsYTmF7jB7KFF2g
+Message-ID: <CAL+tcoCNAQ19rckWwJvmz2fsttksVuf-VAbEpDk=qmPky+AvpA@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 7/8] xsk: put cq_prod_lock of xsk_buff_pool on
+ its own cacheline
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: willemb@google.com, magnus.karlsson@intel.com, 
+	maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, horms@kernel.org, 
+	netdev@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 05:18:54PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] powerpc32/bpf: chained MOV folding via in-place MOV loses
->   source in bpf_jit_build_body()
-> --
-> 
-> commit 2571d56115a2072d4ce2b83007a90bba1702c77c
-> Author: Lukas Stockner <lukas@lukasstockner.de>
-> 
-> powerpc32/bpf: fix MOV folding with in-place operations
-> 
-> This commit updates the 3-operand MOV+ALU folding in bpf_jit_build_body() to
-> use the MOV source register for both operands when the subsequent ALU
-> instruction reads from the MOV destination register.
-> 
-> > diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-> > index c6cc562cf88c8..2c3d94c94ed78 100644
-> > --- a/arch/powerpc/net/bpf_jit_comp32.c
-> > +++ b/arch/powerpc/net/bpf_jit_comp32.c
-> > @@ -371,6 +371,10 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
-> >  		    insn[i - 1].off == 0) {
-> >  			src2_reg = bpf_to_ppc(insn[i - 1].src_reg);
-> >  			src2_reg_h = src2_reg - 1;
-> > +			if (BPF_SRC(code) == BPF_X && insn[i].src_reg == insn[i - 1].dst_reg) {
-> > +				src_reg = src2_reg;
-> > +				src_reg_h = src2_reg_h;
-> > +			}
-> >  			ctx->idx = addrs[i - 1] / 4;
-> >  		}
-> 
-> [Severity: High]
-> Can this lose the original MOV source register when an in-place MOV (such as
-> "w2 = w2" for 32-bit zero-extension) sits between a MOV and a third ALU
-> instruction on the same destination register?
-> 
-> For a sequence like "r2 = r1; w2 = w2; w2 += w3":
-> 
-> 1. At "w2 = w2" (i - 1), the new check folds it with "r2 = r1" (i - 2),
->    rewinds ctx->idx to addrs[i - 2] / 4, records addrs[i - 1] = addrs[i - 2],
->    and emits the move from r1 into r2.
-> 2. At "w2 += w3" (i), insn[i - 1] is itself a BPF_MOV | BPF_X with
->    dst_reg == r2, so it matches the folding check again.  However, src2_reg
->    is read from the unmodified insn[i - 1].src_reg (r2 instead of r1), and
->    ctx->idx is rewound to addrs[i - 1] / 4 (which equals addrs[i - 2] / 4).
-> 
-> The emitted instruction for "w2 += w3" then overwrites the move from r1 and
-> computes r2 = r2 + r3 using the stale value of r2 instead of r1.
-> 
- 		if (i && (BPF_CLASS(code) == BPF_ALU64 || BPF_CLASS(code) == BPF_ALU) &&
- 		    (BPF_CLASS(prevcode) == BPF_ALU64 || BPF_CLASS(prevcode) == BPF_ALU) &&
- 		    BPF_OP(prevcode) == BPF_MOV && BPF_SRC(prevcode) == BPF_X &&
- 		    insn[i - 1].dst_reg == insn[i].dst_reg && insn[i - 1].imm != 1 &&
--		    insn[i - 1].off == 0) {
-+		    insn[i - 1].off == 0 &&
-+		    insn[i - 1].src_reg != insn[i - 1].dst_reg) {
+On Sun, Dec 20, 2026 at 5:37=E2=80=AFPM Paolo Abeni <pabeni@redhat.com> wro=
+te:
+>
+> On 12/18/26 03:16, Jason Xing wrote:
+> > In copy mode the skb destructor takes cq_prod_lock for every completed
+> > packet.  Which CPU runs it is up to the driver: drivers that
+> > skb_orphan() in ndo_start_xmit(), such as tun, loopback and virtio_net
+> > without napi_tx, run it right in the sendmsg() thread; virtio_net with
+> > napi_tx runs it from the sq NAPI or from virtnet_poll_cleantx() in the
+> > rq NAPI; veth runs it when the peer consumes the skb, in a softirq
+> > scheduled on the sending CPU. In none of these cases is it tied to
+> > the Rx softirq of the bound queue.
+> >
+> > The Rx softirq takes rx_lock and updates the free list for every
+> > received packet, so the two must not share a line.  Nor can
+> > cq_prod_lock join the zero-copy NAPI writers, next to
+> > cached_tx_need_wakeup which sendmsg() reads on every call.
+> >
+> > Give it a ____cacheline_aligned_in_smp line of its own.  It is not
+> > made a group: there is nothing to group it with and no size to assert.
+> >
+> > Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
+> > Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
+> > Reviewed-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> > ---
+> >   include/net/xsk_buff_pool.h | 11 ++++++-----
+> >   1 file changed, 6 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
+> > index e393ec631bb8..b176bafb0be0 100644
+> > --- a/include/net/xsk_buff_pool.h
+> > +++ b/include/net/xsk_buff_pool.h
+> > @@ -100,6 +100,12 @@ struct xsk_buff_pool {
+> >       u8 cached_tx_need_wakeup;
+> >       __cacheline_group_end_aligned(xsk_pool_write_txrx);
+> >
+> > +     /* Mutual exclusion of the completion ring in the SKB mode.
+> > +      * Protect: NAPI TX thread and sendmsg error paths in the SKB
+> > +      * destructor callback.
+> > +      */
+> > +     spinlock_t cq_prod_lock ____cacheline_aligned_in_smp;
+>
+> This should be basically __cacheline_group_begin_aligned(xsk_pool_write_t=
+x),
+> right?
 
-This should fix issue flagged here.
+I doubt it because in most cases this lock is used in napi context (tx
+completion) rather than generic xmit path.
 
-- Saket
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201165313.413960-1-lukas@lukasstockner.de?part=5
+>
+> So the current layout is:
+>
+>         __cacheline_group_begin_aligned(xsk_pool_write_rxtx)
+>         __cacheline_group_begin_aligned(xsk_pool_write_tx)
+>         __cacheline_group_begin_aligned(xsk_pool_write_rx)
+>
+> Note that an alternative alignment could be:
+>
+>         __cacheline_group_begin_aligned(xsk_pool_write_tx)
+>         __cacheline_group_begin(xsk_pool_write_rxtx)
+>         __cacheline_group_begin(xsk_pool_write_rx)
+>
+> have you experimented with that? could give better perf if
+> the distance between xsk_pool_write_tx and xsk_pool_write_rx is
+> more than one cacheline (not to be enforcement with alignment, but
+> possibly checked at build time, or with padding between
+> xsk_pool_write_tx and xsk_pool_write_rxtx.
+
+Interesting point.
+
+I benchmarked the layout you suggested and the current one with
+virtio_net and mlnx. I observed nearly 4.3% drop between them with
+virtio_net, 2.3% drop with mlnx. The current layout outperforms the
+non aligned version. The main reason is that the current patch
+isolates different writer groups of fields.
+
+Thanks,
+Jason
