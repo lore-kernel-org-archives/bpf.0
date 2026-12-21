@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880444;
-	b=D4FyjHlt+OUvEVp/u8SU3xS/FXfb+c7xw2FyFNj24M11G5DBTjhoEaPfvB1X/EtiPaMB
-	 VmbPnVmE7d9zlo4q5/FTV9lWwtYvrubowvzMsP/jzRuRiKckryIycMGDPtihmvbciGrkr
-	 77NsAAz4p/Jm06FElxh7cJmQpJx/+D/dFMBJRadSfDyP/mjEw+QBOHxK03zM5MXtjHlFx
-	 IqeX3VaohiD7rGMehqp6PL/TJ43HTcBt5wBk0GKfkGfYBDbJEt3qSd2cn+NC/CU6NK0Up
-	 RB3Nfqoqn6FFpIoFsbpHaeRLahxch8yruDjedGjk+kVuRbyYpiLNn/DN5Mq4DlR0G1w==
+	t=1797880802;
+	b=JYng6GyoQgcApOonY/DOOOTF9gLOOmx/i5nhlHbUQELF43ayzNJHT21pLcBg9CnmFu0Y
+	 0LMQymuQ5cWFPk3jDBU4+kJZ6XURRj8ZnDZyk9cfq7KvGNpb5OQw1l2C8UL0+pqTJI+AO
+	 qbywn3gU+LWFLcFsWdTXfLrKUhbUdEVNGL8OioQYOVaRLCK/WLOCvCdkDO0HKl/Q4RsT2
+	 zZxWLMvW6sr5oRUZm2eQMp6klCrLkyOAOE17lOMAQKFqSjtnFgw5Ny6Nj8yDCN5tryQXy
+	 fC7AV0svG96FcWfL5sinel5q853Azw6d3Svhctav2ZDJc/NNNjtXxNzIU+d6NRnT8Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880444;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EOy5kOy76hQ/ckjHm8DerEA7qaCrwGznfDX7vgi/8SM=;
-	b=paYckIB77TSWypdE0cOjH0N0vYjwtN6pgo8dB17vz1Mqoxy8m/b9faEjXeiiZqcFm0b9
-	 Aw7WDRrbGxK+JFMGlhAazzSAcvWR3VjFoYPdVc1/55Nx/boxC/8OnI2p7xns2nucOHMTE
-	 LoDFKxNdC+ATgsXTVHP1Rebmxo3eKaf5bT2/o8n9neyUT7pv5d/+vTwfobDPZw8K6upWz
-	 tRiSqSjN/VwAc/zkRVAGs8wRMDhnVgXczG4LZ/kki4E+S34iMMqny9hUchMT5VFjIn3LC
-	 H04/kIQQ1TuMR/jLdVl3zAMoN3fV6qron/1YMVNYu+JcL1c3CH8RWbex7guVGdK9U2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880802;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IVL8ZApbQQwLv+bFdiSKiGw4mPCMq/Su/BIqgEOvoEA=;
+	b=dUdtQDAllDe71aUsN+GLkxptoTimTNrMlPjMPXgY7YaLtDwOeDmSD5/vOEnTny4u5190
+	 t8tHEDXq/WUYn0WchRWwIFg1y5LvtLnw3STT7sMcAKlzMt/DzxW5seGvp7jGSqt4sfvM6
+	 1bNQz4le44hy6BrJ56ONe5lVceN1DMmgrxI5cTpQms9TWrs3UzKIhMuzfxxZhkTM4GCaQ
+	 xnItu+VHVlBJ8RYhO0bW+DJrPv5eC5eM9riMXSMX5tRdMhjDibXyzDB3qrC3abymSBypI
+	 d4KLXdRPg3Z9yf6IMkOo9TONnFUIEu1jARIyzI66QiCB3iVk0WEicBeMrs/ysn+VZrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQIIltKM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRAsPgYc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D66606A333
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 19:14:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFA0606A31A;
+	Mon, 21 Dec 2026 19:20:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQIIltKM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 073E11F000DB;
-	Mon, 21 Dec 2026 19:14:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRAsPgYc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2F031F000D9;
+	Mon, 21 Dec 2026 19:20:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797880444;
-	bh=EOy5kOy76hQ/ckjHm8DerEA7qaCrwGznfDX7vgi/8SM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lQIIltKM2TA75BH2jblJcwX2t6HhS6nQs/h2Hggi4YCz5MxWQch/tUvcPnC9/7Oyz
-	 x01W9cmTRs+eArOEQiRCEudkT29ysXxl5HZB+Jr/yGNkw2WeGsjQ6lClJtXwEtRf2H
-	 I/S5bgn09iIFntJ73JgvPcD+YJL2fAFSKBkd0sp0jDHPnkFmQV4/cvClIpZuTy1X/m
-	 E49MwvHlhPfZRf9TTe/CUG5W8rNa10BOeZj+MgnAoYfEOcFcyXDB0zIUlFXni9DK+K
-	 3ApJp1O/dD064r5CmA7pAwVsGSTvTS6B9XOrK8MgNzJUyq4OMYhHQrWxqEy1StxoD6
-	 TOh5h0gLyo4gw==
-Message-ID: <sashiko-outbox-282762@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Cover test_run csum
- validation after bpf_skb_change_tail()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-772-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-772-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797880802;
+	bh=IVL8ZApbQQwLv+bFdiSKiGw4mPCMq/Su/BIqgEOvoEA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=GRAsPgYckhAl+bOjxEY55vCckyvGCWXnVDgW6GvaMtYuqzgFidmIXwDLqRp/CBqAo
+	 DzYRQttlrm1EarF3KS8DuHHup0jI47HpVlqqedl+bsTFVP/V/rVoGdLXS/CS+FEMYG
+	 EkNGIDQOV4MO9zagN+mHCzviRsSs1D6qd+tXbDlg/guLIV6oG+DMnnmyu/SU6rSfLU
+	 m5VqUAWacFgtVb4+naeE9xttVvVcLCWJ0f+lkb+ek+GIupAylv8d6Dw2s6R45Qmw4b
+	 ChkjWlm8DuZnnEGt3t2TZmyy0toNWRqyLqNmee+MLGbWuoqBcRxXvKTQtTAEhO5wKQ
+	 ONo7NhQpVuX/Q==
+Date: Mon, 21 Dec 2026 09:20:00 -1000
+Message-ID: <b8f545a958a03f5527d5d096c01beec0@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Chuyi Zhou <zhouchuyi@bytedance.com>
+Cc: hannes@cmpxchg.org, mkoutny@suse.com, shakeel.butt@linux.dev, jp.kobryn@linux.dev, yosry@kernel.org, ast@kernel.org, cgroups@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [RFC PATCH v2 1/4] cgroup/rstat: Skip CPUs with no pending updates in css_rstat_flush()
+In-Reply-To: <5fc71abbaadc8b6ce55d28d444d7b486d80856c4.1797845576.git.zhouchuyi@bytedance.com>
+References: <cover.1797845576.git.zhouchuyi@bytedance.com> <5fc71abbaadc8b6ce55d28d444d7b486d80856c4.1797845576.git.zhouchuyi@bytedance.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,62 +57,39 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 19:14:03 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests/bpf: skb_csum_complete fails without prerequisite
-  test_run.c fix
+Hello, Chuyi.
+
+On Mon, Dec 21, 2026 at 05:46:04PM +0800, Chuyi Zhou wrote:
+> @@ -892,7 +892,7 @@ struct cgroup_subsys {
+>  	unsigned int depends_on;
+>
+>  	spinlock_t rstat_ss_lock;
+> -	struct llist_head __percpu *lhead; /* lockless update list head */
+> +	struct rstat_backlog __percpu *rstat_backlog;
+
+Can you add a forward declaration of struct rstat_backlog at the top of the
+header with the others?
+
+...
+> @@ -421,10 +449,15 @@ __bpf_kfunc void css_rstat_flush(struct cgroup_subsys_state *css)
+>
+>  	might_sleep();
+>  	for_each_possible_cpu(cpu) {
+> +		struct rstat_backlog *backlog = ss_backlog_cpu(css->ss, cpu);
+>  		struct cgroup_subsys_state *pos;
+>
+> +		if (css_rstat_can_skip_cpu(backlog, css_rstat_cpu(css, cpu)))
+> +			continue;
+
+For the css_rstat_exit() case that sashiko pointed out, can you make the
+exit path always take the lock instead of going through the lockless skip?
+
+Generally, this looks like a good direction to me.
+
+Thanks.
+
 --
-
-commit 3a20e286cfd39f0fdcc3a3ab4edddb8e456438bc
-Author: Maxim Skokov <skokovmaksimevg@gmail.com>
-
-selftests/bpf: Cover test_run csum validation after bpf_skb_change_tail()
-
-This patch adds BPF selftests exercising BPF_F_TEST_SKB_CHECKSUM_COMPLETE
-validation after bpf_skb_change_tail() and bpf_skb_store_bytes().
-
-Link: https://patch.msgid.link/20261009174755.22026-3-skokovmaksimevg@gmail=
-.com
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c b=
-/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
-> new file mode 100644
-> index 0000000000000..919f24dbacd3d
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
-
-[ ... ]
-
-> +void test_skb_csum_complete(void)
-> +{
-> +	struct skb_csum_complete *skel;
-> +
-> +	skel =3D skb_csum_complete__open_and_load();
-> +	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
-> +		return;
-> +
-> +	if (test__start_subtest("change_tail_trim"))
-> +		run(skel->progs.change_tail_trim, 0);
-> +	if (test__start_subtest("change_tail_grow_write"))
-> +		run(skel->progs.change_tail_grow_write, 0);
-
-[Severity: Medium]
-Will the change_tail_trim and change_tail_grow_write subtests fail with
--EBADMSG in this tree?
-
-The prerequisite fix, commit 36edb1c7738d ("bpf: test_run: Fix false
--EBADMSG after skb leaves CHECKSUM_COMPLETE"), is missing from
-net/bpf/test_run.c in this tree.
-
-bpf_skb_change_tail() downgrades skb->ip_summed to CHECKSUM_NONE without
-updating skb->csum.  Without that fix, bpf_prog_test_run_skb() still
-validates the stale skb->csum and returns -EBADMSG, breaking both
-subtests in test_progs -t skb_csum_complete.
-
-Should that fix be backported ahead of this selftest patch?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-772-sashal@kernel.org?part=3D1
+tejun
