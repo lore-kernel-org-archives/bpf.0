@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.230
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844905;
-	b=JuPyRIW57JAyAcCQ8i6eAwbTtBXug3ZbAA8nFH1YHTiPwvc4KeH9pV8xB+DHwEJrBdm7
-	 3k7xlBPGxORTKfWsi1EQymWJ1DtuYjNtnNMCHGyTzPdLrKq3XnQKl10tWIZA8XMJhnFbu
-	 ngpznnKCdWfGWyaMmlQUmCLZg76I6gfEWm8TDbvea9sX/ctez6n5es2B6owCQqkRrJ1FJ
-	 mUnstq6QUX8XJyxoOUgiazahGb4Y8ytwKc3wxVSTzA9XWgi4JL4Dfkz9Tr0tJevS5cpGx
-	 0kVxUrhMHQVlzH8NQVUYIe2LDMBSLQtZiW/O8LnMczDrLUnpY/xAfRiguma7ekECOqA==
+	t=1797845145;
+	b=YE5JnZH98XuR2Fj3uNEq1mDjRY+X/7cX932HD7lGjSwHM/e2z3LqB6Eun0XbsP+HEf+L
+	 IJXX1aOihKv27eJRtUHGSPXIi2TtZqHoOY9Jh50tknkJdm6sSN8mlGGGVkr7D5n2NAasu
+	 +290Sn0q5fwO7dZdvW3cNbRN8cXmcHIY8VuLyqWWH+kl5fYIaFw+BE0M/V82RYXwjlErQ
+	 16WDm2LmwFzkUrD5jPCuQB6XJ67NjfIn5si2rm7+Z70z0/T4o2V96PTctkkpSazkXbgeb
+	 4SBI5Gv28GKnTp6bZHqr+xWEb3XuSoYDI2ggLWHlS33ueMweJA5XqmiyrhyKCY1Gm0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844905;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ucxVh2WpQfFgNm9fNpPhXL6QOjtQedqcfaFjkii0UOo=;
-	b=fjZ1xzC4rxuH2i+oSNNUsf0eNlOJnZBxGGlBlwLktppQ0/1wEZoI7Tx+iIZpOQ372uyc
-	 y2K1jXkJJmTzlTdjA1jHMSDrUgmMad/Zt7R/9vckL8CRNCPqnSQteg58fSEGbs2+s8dYx
-	 KW+9LdK/X6hmYNim/C7UdlGmimYIv0FLp1aXVieoYQz2TTsuA3jlZPyiLSglyZlJGuGAG
-	 tXu30U3kCUqt2DpKCc4z7Nm3tbM4hpYfrRR+3cp33IrKK7ZeNcgbZh4KcTRzHTsFwe+kM
-	 N1a1pahXx19t7Xonv8REYk6fHnG6uriHTMKhla+UBiU0Kv37RuQv2z54TiPiHzsnsYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845145;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=C2AppP9eIpc9PQhMtbOOF5nIP+nALtr0makDiVP9vWs=;
+	b=vka4CWiihH2k2DdMsx1h8EFp3U7mV5yuwPe9qZOjWYc/50hYz358mAbEYXiqFxD4SpMy
+	 ComNyYp9H7b1+tZvD63tXsUTS/IxBunsxBZERPeeVpwrej5jGCn0ofoVtORDdeFr8DNcw
+	 UZFw8+nHQD2DoZIT5Wgm36uiHzq2R+919A++Z1T5d3jvrMCUPNLJ4Q8zqJ52qx/XyAvdG
+	 yNZX59p7JiyJD3vx192vecM/erh4V5q5lbthMA2BtBAKfVVI8naJyRCNyDWCadbVqk/uc
+	 m2QcMnyJObnqpNfnf/4BPR1EtvjZ9bWe8TFLAW9vEsd8AohGAecKTckG+JloUyL1ASg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GihsXLT+;
+	arc=none smtp.remote-ip=95.215.58.230
+Received: from mta1.migadu.com (out-230.mta1.migadu.com [95.215.58.230])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22827606A332;
-	Mon, 21 Dec 2026 09:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22827606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: ebb088defd1f11f19a56ed5b684f684d-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:26b5b0e2-ca5f-49d0-a87d-5375d83141b4,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:5a1f48b46403b77c289ee33194c17bbe,BulkI
-	D:nil,BulkQuantity:0,SF:102|136|850|865|898,TC:nil,Content:0|15|50|99,EDM:
-	-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,O
-	SA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: ebb088defd1f11f19a56ed5b684f684d-20261221
-X-User: lianyangyang@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <lianyangyang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 125538766; Mon, 21 Dec 2026 17:21:36 +0800
-From: Yangyang Lian <lianyangyang@kylinos.cn>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Hengqi Chen <hengqi.chen@gmail.com>,
-	Huacai Chen <chenhuacai@kernel.org>
-Cc: bpf@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	Yangyang Lian <lianyangyang@kylinos.cn>
-Subject: [PATCH] LoongArch: BPF: Advertise JIT support for kfunc ret_reg_pair
-Date: Mon, 21 Dec 2026 17:21:12 +0800
-Message-Id: <20261221092112.602204-1-lianyangyang@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4629606A31A
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 09:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4629606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GihsXLT+
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0bA+bu1MiRK3SIBU4JTYEvlpQBc/c1vOOHM5mjU6o6s=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797845143; v=1; x=1798449943;
+ b=GihsXLT+Q9s/waC2ndbfzLBgIZ9mhMaQaBFuv900xmL6nMRWpAppgMKprvcVqs6skVnkn7O4
+ yXSyde4KoHSyOPpofSZhIccOvOQ2TBnzdOMKfHs5LZJN34HzJsU0PJhwFgYSXA2OjYwDt3QOLpA
+ KitGJDxvgR9Fnm0tZFDh3arI=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8b4375e97a990668;
+	Mon, 21 Dec 2026 09:25:41 +0000
+X-Mizu-Trace-ID: 8b4375e97a990668
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d0d78105-7e00-4901-ac42-c303de33403e@linux.dev>
+Date: Mon, 21 Dec 2026 17:25:16 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,91 +58,120 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (macOS/Intel)
+Subject: Re: [RFC PATCH bpf-next v3 0/6] memcg_ext: dynamic memory.low
+ protection requests
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ JP Kobryn <jp.kobryn@linux.dev>, Andrew Morton <akpm@linux-foundation.org>,
+ Shuah Khan <shuah@kernel.org>, davem@davemloft.net,
+ Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>,
+ Stanislav Fomichev <sdf@fomichev.me>, KP Singh <kpsingh@kernel.org>,
+ Tao Chen <chen.dylane@linux.dev>, Mykyta Yatsenko <yatsenko@meta.com>,
+ Leon Hwang <leon.hwang@linux.dev>,
+ Anton Protopopov <a.s.protopopov@gmail.com>, Amery Hung
+ <ameryhung@gmail.com>, Tobias Klauser <tklauser@distanz.ch>,
+ Eyal Birger <eyal.birger@gmail.com>, Rong Tao <rongtao@cestc.cn>,
+ Hao Luo <haoluo@google.com>, Peter Zijlstra <peterz@infradead.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+ Kees Cook <kees@kernel.org>, Tejun Heo <tj@kernel.org>,
+ Jeff Xu <jeffxu@chromium.org>, mkoutny@suse.com,
+ Jan Hendrik Farr <kernel@jfarr.cc>, Christian Brauner <brauner@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Brian Gerst <brgerst@gmail.com>,
+ Masahiro Yamada <masahiroy@kernel.org>, Willem de Bruijn
+ <willemb@google.com>, Jason Xing <kerneljasonxing@gmail.com>,
+ Paul Chaignon <paul.chaignon@gmail.com>, Lance Yang <lance.yang@linux.dev>,
+ Jiayuan Chen <jiayuan.chen@linux.dev>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Barry Song <baohua@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, cgroups@vger.kernel.org,
+ linux-mm@kvack.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Hui Zhu <zhuhui@kylinos.cn>
+References: <cover.1797488932.git.zhuhui@kylinos.cn>
+ <DNOI61CZNXJK.1TEZ3CBC97RYO@gmail.com>
+Content-Language: en-US
+From: Hui Zhu <hui.zhu@linux.dev>
+In-Reply-To: <DNOI61CZNXJK.1TEZ3CBC97RYO@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-The verifier rejects a kfunc returning more than 8 bytes unless the JIT
-declares support for the R0:R2 return register pair. LoongArch already
-satisfies the ABI requirement: BPF_REG_2 maps to A1, which is the second
-integer return register per the LoongArch psABI, so the upper half of a
-16-byte return naturally lands in BPF R2 and needs no extra move. The
-lower half is covered by the existing a0 -> BPF R0 (a5) move emitted
-after every call.
 
-Opt in by overriding bpf_jit_supports_kfunc_ret_reg_pair() to return
-true, like arm64 and riscv64 do. Enable the aggregate_ret_kfunc_precise
-selftest on LoongArch and allow the i128 kfunc in bpf_testmod there so
-the new capability is covered.
+2026/12/19 14:41, Alexei Starovoitov:
+> On Thu, Dec 17, 2026 at 02:55 PM Hui Zhu <hui.zhu@linux.dev> wrote:
+>> arm that claims something userspace cannot do.  The workload places a
+>> victim A (32M file re-read on a 500ms pace, hooks attached), a filler B
+>> (112M of file cache rewritten continuously) and a one-shot 64M anon burst
+>> C under T (memory.max=160M, memory.low=64M, swap off); the metric is A's
+>> pgsteal over a 30s window.  On QEMU 8 GiB, no swap, psi=1, kernel
+> No. This workload doesn't need bpf or an agent. One write is enough:
+>
+>    echo max > T/A/memory.low
+>
+> Then reclaim skips A as long as B has pages to reclaim:
+>
+>    shrink_node_memcgs(T)
+>      mem_cgroup_calculate_protection(T, A)   elow = max
+>      mem_cgroup_below_low(T, A)              elow >= usage, skip A
+>
+> The prog gets the same skip, but only after A loses pages.
+> That wait can help only B and C. The cover shows no gain for them.
+>
+> Tejun asked for a realistic case that user space can't handle:
+> https://lore.kernel.org/all/5572f45165fa3ec7d16e1d17eb2c3fb6@kernel.org/
+> Pls don't respin without a workload where the prog beats a static
+> memory.low.
+>
+>> Patches 1-3 are Shakeel Butt's base [3], included so the series stands
+>> alone.  Patch 4 adds a prog_tests harness for the lock-holder sample.
+> Shakeel's newer RFC removes the call that high_policy() defers:
+> https://lore.kernel.org/all/20261122024737.2741569-7-shakeel.butt@linux.dev/
+> Then patch 2 has nothing to hook.
+>
+> pw-bot: cr
+Hi Alexei,
 
-Testing:
-  On LoongArch64, with the selftest enabled but without the override:
-    # ./test_progs -n 2/12
-    aggregate_ret/aggregate_ret_kfunc_precise:FAIL
-      "kfunc bpf_kfunc_call_test_i128 with >8-byte return is not
-       supported by JIT" (-EOPNOTSUPP)
+You are right about the workload. Let me say what the measurement was
+trying to answer, and where it falls short.
 
-  With the override:
-    # ./test_progs -n 2/12
-    aggregate_ret/aggregate_ret_kfunc_precise:OK
-    Summary: 1/1 PASSED, 1 SKIPPED, 0/0 FAILED
+It answered the question Tejun narrowed to in [1]: "what's left is how
+quickly and how often the protection gets adjusted." The three arms - U
+(a userspace agent writing memory.low), B1 (a bpf_wq poller), B2 (the
+in-hook decision) - run the same policy on the same evidence and differ
+only in where the decision runs, to isolate deciding at the collection
+point from merely running in the kernel. On that narrow question the data
+holds: B2 decides within the pass that steals the working set, the
+out-of-band arms decide after it.
 
-Signed-off-by: Yangyang Lian <lianyangyang@kylinos.cn>
----
- arch/loongarch/net/bpf_jit.c                            | 5 +++++
- tools/testing/selftests/bpf/progs/aggregate_ret_kfunc.c | 2 +-
- tools/testing/selftests/bpf/test_kmods/bpf_testmod.c    | 4 ++--
- 3 files changed, 8 insertions(+), 3 deletions(-)
+But that is only one point, and I leaned on it too hard. The measurement
+assumed dynamic adjustment is needed and never showed it in the workload.
+A's working set is constant, so one static write to memory.low protects it
+with zero loss - better than any arm. Beating a dynamic agent does not
+justify the hook when a static knob beats them all.
 
-diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index 15af1abb5cb6..4779613cc477 100644
---- a/arch/loongarch/net/bpf_jit.c
-+++ b/arch/loongarch/net/bpf_jit.c
-@@ -265,6 +265,11 @@ bool bpf_jit_supports_kfunc_call(void)
- 	return true;
- }
- 
-+bool bpf_jit_supports_kfunc_ret_reg_pair(void)
-+{
-+	return true;
-+}
-+
- bool bpf_jit_supports_far_kfunc_call(void)
- {
- 	return true;
-diff --git a/tools/testing/selftests/bpf/progs/aggregate_ret_kfunc.c b/tools/testing/selftests/bpf/progs/aggregate_ret_kfunc.c
-index 0361a7b42c9b..c4d27fd8578e 100644
---- a/tools/testing/selftests/bpf/progs/aggregate_ret_kfunc.c
-+++ b/tools/testing/selftests/bpf/progs/aggregate_ret_kfunc.c
-@@ -28,7 +28,7 @@ void __kfunc_btf_root(void)
- }
- 
- SEC("tc")
--__arch_x86_64 __arch_arm64
-+__arch_x86_64 __arch_arm64 __arch_loongarch
- __load_if_JITed()
- __success __retval(0)
- __log_level(2)
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-index 7c5255ac49a3..ce2d12fa76d4 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-@@ -1162,7 +1162,7 @@ __bpf_kfunc int bpf_kfunc_call_test5(u8 a, u16 b, u32 c)
- 	return 0;
- }
- 
--#if defined(__x86_64__) || defined(__aarch64__)
-+#if defined(__x86_64__) || defined(__aarch64__) || defined(__loongarch__)
- __bpf_kfunc __int128 bpf_kfunc_call_test_i128(u64 a, u64 b)
- {
- 	return (__int128)(((unsigned __int128)(a + b) << 64) | (a - b));
-@@ -1921,7 +1921,7 @@ BTF_ID_FLAGS(func, bpf_kfunc_call_test2)
- BTF_ID_FLAGS(func, bpf_kfunc_call_test3)
- BTF_ID_FLAGS(func, bpf_kfunc_call_test4)
- BTF_ID_FLAGS(func, bpf_kfunc_call_test5)
--#if defined(__x86_64__) || defined(__aarch64__)
-+#if defined(__x86_64__) || defined(__aarch64__) || defined(__loongarch__)
- BTF_ID_FLAGS(func, bpf_kfunc_call_test_i128)
- BTF_ID_FLAGS(func, bpf_kfunc_call_test_ret_pair)
- BTF_ID_FLAGS(func, bpf_kfunc_call_test_ret_fastcall, KF_FASTCALL)
--- 
-2.25.1
+The next version will cover both points in a workload whose protection
+need changes over time (idle/active phases):
+   - the program beats a static memory.low: a fixed value over-protects the
+     idle phase and starves the siblings, or under-protects the active one;
+   - the program beats a userspace agent: the collection-point decision
+     tracks the changing need faster than out-of-band polling.
+Only the second was measured here; the first is the premise I skipped. I
+will not respin until that workload is in place.
+
+Thanks for the pointer to Shakeel's newer series [2]; I will rebase onto
+it.
+
+Best,
+Hui
+
+[1] https://lore.kernel.org/all/5572f45165fa3ec7d16e1d17eb2c3fb6@kernel.org/
+[2] 
+https://lore.kernel.org/all/20261122024737.2741569-7-shakeel.butt@linux.dev/ 
 
