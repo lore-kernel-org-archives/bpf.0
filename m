@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874131;
-	b=Q7bITYyN7MtUEL9VBR9s/hiZAt+u8KUILOfR6thpmfUrbVfqhoRECNdoEH3kmPOv6HP3
-	 HiMXeUmBu3WjYJp/1i/MZmheaXLBb5zwmgphqkqaAIvnGDJgELG3ZDFIaZheE9u+SSRp9
-	 gmgpRd9no+J5+5daZhmveQqv87QLwl8ynxaX09IP402Q9bI+4Bp3z1Jn7nMwP5okMirom
-	 UhLm0GTV6F0A6pXLhkcfNrIgiOmIEEfSYJVamLUbA8vnTKC1IKJixIgFUd0er6PlYRy/3
-	 GeYZWhPZSnJKYK1eZCmCPu5jTmJSyZ6sduEeN988KMPOa9RyGzjYXhbVYY3XzWQiMow==
+	t=1797874222;
+	b=DEIhW+aZOxqaS/+kerEJxJ/tCrA/+9ZsuCskLuic4tfy0XHPKnvNoMxlvqWC9A6Ipqr8
+	 TQ73J4064fDoieK39Am2smjEY3ioq7yTD287ZgW98W3ZBureVkN4AL+gT81GrSsxPEdsO
+	 Z40fRHRY49W+SOXRJCa4PD5nURWtIB9pUIGCqgozoCW8HWgTaVT0xg9tFBXc+pFSAMsAX
+	 XnqgTvPBinnoco3J9kzbulxZTNhFb5VJUMbonU5RLQLfyYGUja1cnFrn9HJnkmArDjEdg
+	 y3MkJ5QSaYHDNUdK01NOXtr5ff7Rx1uWNyc7VimQnPD8dublsGfj5JNDiSoAJToLQJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874222;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=QfrMCm7XwyTU8qabrBV5GY/sclUnczJeG3HzOIVh4MA=;
-	b=CHDSDR7jI9pqUFSqB1zi9326YOyHHCYb0ClurqWtG2qCG8Ls0Cfr3yRl3+ca0P00ufwD
-	 dxGrhAUVVMIt8BlkQBmBaAHoVgqp0G86/VSqd+WKhNy6F6A8bXvUbbhV8ksvuHVEMdyoq
-	 7mE03ossqwGkU822jUD+Q/CljSh7aFszA2jlrF0DnQ3qbUDHJAEmFObELuU5KMLW4Sxr3
-	 BUTgyb//VFWFUz9HcrtyzAMqZk/I7okHirwNBZXzP/VrDaDUQrlcrSlgz1qxh41jZFDK6
-	 rO+/4n/MSdjzs+3zEK75n+oelOmEf2RXaFU3+oGLNinsyru5PrK/H/BwHwuN3mLvv0Q==
+	bh=p8Khh314yadZjiAkbaIikX3E2NYR90tvXvBPjHZS3zI=;
+	b=qr9mxJAXP/vdFS9aFyXPvoQyjnB+XVsEqceOtZes5WwRNsT3fILIkSFX96MXayp/0yOt
+	 cMvV9Kj6NU4mqiEKGAeNTyMpxb3tADw32hon9QkNOlBVlvr3R67/KCq3KsLySg4lY3Ngq
+	 0/bVVhbQ39/iF767G10gVzNbpA4UuW+02bWKkOmp5SI+Ik3v3HGqZWvr08jdAfnhaQI4V
+	 cZ2mNs8WgAAK4D9AgU3vXUdQIpSSRTfd+USYfZxslN6/rw7aD+7qFA7sYbMgEmQH8//+e
+	 w6t+RdYX1AOrnhV4U36zbwLiVaEGx7C52QA0DgoYnTlHZDyLN9UF4H4cdJVCZk1Lehg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqNjTlfa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqppw5n0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810CE606D417;
-	Mon, 21 Dec 2026 17:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E24607960B;
+	Mon, 21 Dec 2026 17:30:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqNjTlfa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B06E1F008B4;
-	Mon, 21 Dec 2026 17:28:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqppw5n0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53E41F000DA;
+	Mon, 21 Dec 2026 17:30:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874131;
-	bh=QfrMCm7XwyTU8qabrBV5GY/sclUnczJeG3HzOIVh4MA=;
+	s=k20260515; t=1797874222;
+	bh=p8Khh314yadZjiAkbaIikX3E2NYR90tvXvBPjHZS3zI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NqNjTlfaJe9wXLhXu6wXCqYKOI8/Sh3ErQBjZPsC94yvyKspiLmex7JfMA+B6CA7l
-	 IXDm+WSR5xqxHn2Vsp0w/IYN4dPX4+6RsqYsW98XO4gY72TJ5UbJ4IWGT+bcJXZRJ1
-	 6pdM2VF37dk1NpsQE6kE0YukxGNgeahAfxiJ9lHtQQWhH7FivbCkPwRrBhTPRGTek7
-	 juuz7rtKF+7l80lCY+WXa28HLVcmkOdgzjPxiywz5L8KmgReoZwuxHLvgrpnic8JYx
-	 J8aVqq62oQfKb1X2/SE5f6bQvYpfnx9j61mroMnOcOSZ5YVcqPpI4a/heWzj7yHlc/
-	 2qY2ZQ7ABCIUQ==
+	b=lqppw5n0+rvav62H/aoEkD1HltojtfmWQIpwscKpHKgHuQY0goF4q5vuN0kjBaOGM
+	 99876wLMDXHYxslazFMwUXJNEEofcnm3RuNVv7FoRsImNfdva/meGjbHhLZwAgmuZt
+	 /lKdJJPwYxpCwMY5ScYJuAjRs1jRb62MAKIwHsRS7cIudGBUzTA27M/S2T1Kfy2WpJ
+	 hfDy05yDNRzHbUitrHPSd9KGJ/j//gm2jN0q0iXs0+kmxDPNExjCuX3ngl+iAyqwFx
+	 vmy+3uB4Yz6aTsNPlbOQGsZW0UIkMHYQOE45s25GnyZrFK6zz8hkIWaoaQe8bcV4tr
+	 nPF+kys0AIJRQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Nicholas Dudar <main.kalliope@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Helge Deller <deller@gmx.de>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
+	ast@kernel.org,
 	andrii@kernel.org,
+	James.Bottomley@HansenPartnership.com,
 	bpf@vger.kernel.org,
+	linux-parisc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] samples/bpf: Build the BPF programs with -fms-extensions
-Date: Mon, 21 Dec 2026 11:56:50 -0500
-Message-ID: <20261221171316.1184659-495-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] bpf, parisc: Add support for BPF_SDIV and BPF_SMOD in the parisc64 JIT
+Date: Mon, 21 Dec 2026 11:57:42 -0500
+Message-ID: <20261221171316.1184659-547-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,323 +74,429 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+From: Nicholas Dudar <main.kalliope@gmail.com>
 
-[ Upstream commit 12aa64bbce1247d24f410843e2b71dbc8316e3e7 ]
+[ Upstream commit 32a7b17bc8e7a198dc5cfb4601e1eef819e8e316 ]
 
-Commit 835a50753579 ("selftests/bpf: Add -fms-extensions to bpf build
-flags") gave the selftests the flag because the kernel is built with
-it, and the generated vmlinux.h carries anonymous members declared by
-tag:
+emit_call_libgcc_ll() zero-extends the ALU32 operands and calls the
+unsigned hppa_div64()/hppa_div64_rem() helpers regardless of the BPF
+instruction's signedness, so the parisc64 JIT does not implement
+signed BPF_SDIV and BPF_SMOD (off == 1). Signed ALU32 and ALU64
+div/mod get an unsigned quotient and remainder rather than the
+verifier's and the interpreter's signed result for negative operands.
 
-  struct slab {
-  	...
-  	struct freelist_counters;
-  };
+Add hppa_sdiv64()/hppa_sdiv64_rem() wrapping div64_s64(), thread
+is_signed = (insn->off == 1) through the div/mod emit sites, and on the
+signed path sign-extend the ALU32 operands (and the immediate divisor)
+instead of zero-extending them before calling the signed helpers.
+bpf_do_misc_fixups() rewrites the zero-divisor and INT_MIN/-1 cases out
+of the instruction stream before the JIT runs.
 
-samples/bpf did not get it. clang without the flag reads such a line as
-a declaration that declares nothing, one warning per line for every
-sample that includes vmlinux.h:
-
-  ./vmlinux.h:34528:3: warning: declaration does not declare anything
-  [-Wmissing-declarations]
-
-and lays the struct out without the member, so the BTF of the object
-describes a struct the kernel does not have, and a program that touches
-the member does not build at all.
-
-Add the flag, and -Wno-microsoft-anon-tag with it, the way the
-selftests do.
-
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20260925154937.3677406-1-eva.kurchatova@virtuozzo.com
+Signed-off-by: Nicholas Dudar <main.kalliope@gmail.com>
+Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Tested-by: Helge Deller <deller@gmx.de>
+Acked-by: Helge Deller <deller@gmx.de>
+Link: https://lore.kernel.org/bpf/20260915022905.1535566-2-main.kalliope@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `12aa64bbce12` to the checked-out Linux v7.3.6 tree.**
-With a header generated from this checkout’s own `struct slab`, the
-existing sample flags produced BTF that described a 64-byte kernel
-structure as 48 bytes. They also caused Clang to reject access to its
-`freelist` member. The proposed one-line change corrected both results
-and passed `git apply --check` without adjustment.
+**Backport `32a7b17bc8e7` to the checked-out `v7.3.6` tree.** Its 64-bit
+PA-RISC JIT silently miscompiles signed BPF arithmetic. For example, the
+local kernel test expects `-7 % 2` to return `-1`, but the JIT’s
+unsigned helper produces `1`. The patch applies cleanly, and the author
+reported that the signed arithmetic tests failed before the change and
+passed afterward under QEMU. [Local test cases](/home/sasha/linux-
+cve/lib/test_bpf.c:6305) · [Upstream test
+report](https://lkml.iu.edu/2609.1/17574.html)
 
 ## Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `samples/bpf` is the subsystem and “Build” is the
-action. The stated intent is to compile BPF samples with the C dialect
-their generated kernel header requires. |
-| 1.2 Tags | `Signed-off-by: Eva Kurchatova
-<eva.kurchatova@virtuozzo.com>` and `Signed-off-by: Alexei Starovoitov
-<ast@kernel.org>`. The sole other trailer is the `Link` to the [original
-submission](https://patch.msgid.link/20260925154937.3677406-1-
-eva.kurchatova@virtuozzo.com). |
-| 1.3 Body | The author reports that Clang warns about a tagged
-anonymous member in `vmlinux.h`, omits it from the enclosing structure,
-and rejects code that accesses the member. The body cites selftests
-commit `835a50753579` as precedent and names no affected release. |
-| 1.4 Hidden fix | The build-oriented subject understates the effect.
-Suppressing a warning alone would leave the layout wrong. The dialect
-flag restores the member, as the compiler and BTF tests below verified.
-|
+- **1.1 Record:** Subsystem `bpf, parisc`. Action `Add support`. The
+  stated intent is to implement signed division and remainder correctly
+  in the 64-bit PA-RISC JIT.
+- **1.2 Record:** `Signed-off-by` Nicholas Dudar
+  `<main.kalliope@gmail.com>` and Daniel Borkmann
+  `<daniel@iogearbox.net>`. `Tested-by` and `Acked-by` Helge Deller
+  `<deller@gmx.de>`. One `Link` trailer points to the submission. The
+  commit has no `Fixes`, `Reported-by`, `Reviewed-by`, or stable `Cc`
+  trailer. [Commit’s Link trailer](https://lore.kernel.org/bpf/202609150
+  22905.1535566-2-main.kalliope@gmail.com)
+- **1.3 Record:** The author describes a wrong numerical result for
+  negative operands. The JIT ignores the signedness field when choosing
+  helpers and zero-extends ALU32 operands. The body gives no affected
+  release, crash trace, or separate user report.
+- **1.4 Record:** This is a correctness fix despite the subject’s
+  wording. The local verifier already accepts `off == 1` for division
+  and remainder, and the interpreter implements that encoding at both
+  widths. The existing JIT accepts the instruction and emits the wrong
+  operation. [Encoding validation](/home/sasha/linux-
+  cve/kernel/bpf/verifier.c:19322) · [Interpreter](/home/sasha/linux-
+  cve/kernel/bpf/core.c:2005)
 
-## Phase 2 — Diff and correctness
+## Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `samples/bpf/Makefile`, **+1/−0**. One hunk
-changes the `$(obj)/%.bpf.o` pattern rule. No C function changes. |
-| 2.2 Before and after | The normal `.bpf.c` compilation invokes `clang
--g -O2 --target=bpf`. The patch adds `-fms-extensions -Wno-microsoft-
-anon-tag` to that invocation. This rule compiles the BPF object side of
-the samples. [Sample build rule](/home/sasha/linux-
-cve/samples/bpf/Makefile:342) |
-| 2.3 Mechanism | Without the extension, Clang treats `struct
-freelist_counters;` inside `struct slab` as a declaration that
-contributes no member. `-fms-extensions` restores anonymous embedding.
-Testing that flag alone produced the correct layout and a `-Wmicrosoft-
-anon-tag` diagnostic. The second flag suppressed that specific
-diagnostic. |
-| 2.4 Quality | Both flags serve a verified purpose. Their scope is one
-compiler invocation, and the local BPF selftests use the same pair. All
-13 affected sample objects compiled with the change. [Selftest
-flags](/home/sasha/linux-cve/tools/testing/selftests/bpf/Makefile:472) |
+- **2.1 Record:** `arch/parisc/net/bpf_jit.h` changes by +2/−0,
+  `bpf_jit_comp64.c` by +26/−9, and `bpf_jit_core.c` by +14/−0. Total
+  **+42/−9**, confined to one architecture’s JIT.
+- **2.2 Record:** The header declares two signed helpers.
+  `emit_call_libgcc_ll()` gains a signedness argument and uses it to
+  choose sign extension or zero extension for ALU32 inputs.
+  `bpf_jit_emit_insn()` passes `false` for multiplication, reads `off ==
+  1` for division and remainder, extends immediate divisors
+  appropriately, and selects the matching helper for register and
+  immediate forms. The core hunk defines `hppa_sdiv64()` and
+  `hppa_sdiv64_rem()`.
+- **2.3 Record:** The bug is instruction-selection logic on the normal
+  execution path. The signed quotient uses `div64_s64()`. The remainder
+  is `dividend − quotient × divisor`, which gives the truncated-division
+  remainder required by the BPF instruction set. [BPF arithmetic
+  specification](/home/sasha/linux-
+  cve/Documentation/bpf/standardization/instruction-set.rst:396)
+- **2.4 Record:** The fix preserves ALU32 result handling, unsigned
+  helper selection, and the multiplication path. I verified the
+  exceptional inputs separately. The verifier rejects an immediate zero
+  divisor. Its fixups handle register zero and signed `-1` before
+  execution reaches the division helper, covering signed-minimum
+  overflow. [Immediate validation](/home/sasha/linux-
+  cve/kernel/bpf/verifier.c:16333) · [Division
+  fixups](/home/sasha/linux-cve/kernel/bpf/fixups.c:1656)
 
 ## Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `3f19956010d2` introduced the sample rule in the v5.15
-development cycle. `3993ca9d6495` introduced the specific anonymous
-`freelist_counters` member in the v6.19 development cycle. Both are
-ancestors of local `HEAD`. The second commit establishes when the
-demonstrated slab case became relevant. |
-| 3.2 Fixes target | There is no `Fixes` trailer. I inspected the body’s
-cited commit, `835a50753579`. It added these two flags to the selftests
-alone and is an ancestor of this checkout. |
-| 3.3 File history | The local Makefile history includes `548762f05d19`
-for LoongArch compilation and `94f53edc64e1` for `VMLINUX_BTF` path
-selection. The local file still has the original flag omission. Its
-entire contents match the candidate’s upstream parent. |
-| 3.4 Author | The path-limited author search through the candidate
-found this submission and no other Eva Kurchatova commit in the BPF
-paths searched. Alexei Starovoitov, who signed off and committed it, is
-a listed maintainer for `samples/bpf/`. [BPF
-maintainers](/home/sasha/linux-cve/MAINTAINERS:4950) |
-| 3.5 Dependencies | The added line references no new variable, helper,
-generated file, or API. The selftests change provides precedent. The
-candidate applied and built independently. |
+- **3.1 Record:** Blame traces the unconditional unsigned calls and
+  ALU32 zero extension to `c95e269773b3`, the original 64-bit PA-RISC
+  JIT. The shared unsigned helpers came from `22de5d626231`. Generic
+  signed BPF division and remainder came from `ec0e2da95f72`. All three
+  first coexist in the v6.6 development cycle and are ancestors of local
+  `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. Independent
+  history checks found `7dd34d7b7dcf`, which supplied signed-overflow
+  fixups, and `44fdd581d273`, which added verifier range tracking. Both
+  are in this checkout. The architecture emitter still calls the
+  unsigned helpers.
+- **3.3 Record:** The affected files’ intervening history includes an
+  unaligned-access fix and common JIT plumbing changes. Patch 1 of the
+  submitted two-patch series is independently usable on parisc64. Patch
+  2, `dbda00ac6f0a`, uses patch 1’s helpers in the parisc32 backend.
+- **3.4 Record:** The author-filtered local PA-RISC history returned no
+  earlier Nicholas Dudar commits. Upstream history returned both patches
+  in this series. `MAINTAINERS` identifies tester Helge Deller as a PA-
+  RISC maintainer and signatory Daniel Borkmann as a BPF maintainer.
+  [PA-RISC maintainers](/home/sasha/linux-cve/MAINTAINERS:20730) · [BPF
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:4918)
+- **3.5 Record:** The local tree supplies `emit_hppa64_sext32()`,
+  `div64_s64()`, and the verifier fixups. The candidate supplies its own
+  new helper definitions. No prerequisite backport was identified.
 
-## Phase 4 — Mailing list and reports
+## Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the submission by exact
-patch ID. `-a` found one revision, v1. Both the saved thread and the
-directly fetched lore thread contained only the submission. Neither
-contained a reviewer objection, requested change, or stable nomination.
-[Original thread](https://lore.kernel.org/bpf/20260925154937.3677406-1-
-eva.kurchatova@virtuozzo.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the recipients included
-BPF maintainers Alexei Starovoitov, Daniel Borkmann, Andrii Nakryiko,
-Eduard Zingerman, and Kumar Kartikeya Dwivedi, along with the BPF, LLVM,
-and Linux kernel lists. The commit records Alexei’s sign-off and
-contains no `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 Bug report | The linked submission contains the compiler
-diagnostic. A lore search for the diagnostic, `freelist_counters`, and
-`samples/bpf` returned the submission itself. I found no independent
-reporter or verified count of affected users. |
-| 4.4 Series | The original subject was `[PATCH bpf-next]`, unnumbered.
-Revision and author searches found a standalone patch. |
-| 4.5 Stable discussion | **Unverified.** The stable archive’s direct
-search returned HTTP 403, including on retry. Stable-list-filtered
-mailbox queries returned HTTP 404, and a separate web search found no
-result. I gave this no weight in the verdict. |
+- **4.1 Record:** `b4 dig` matched the July v1 submission by patch ID.
+  The September v2 submission and the committed diff have the same patch
+  ID as v1. Review raised two questions about patch 1: whether parisc32
+  was covered and whether the original JIT deserved a `Fixes` tag. Dudar
+  identified patch 2 as the parisc32 change and explained the `bpf-next`
+  submission choice. I found no unresolved objection to the parisc64
+  code in the retrieved threads. [July review
+  exchange](https://lkml.iu.edu/2607.2/04473.html) · [September submissi
+  on](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/17575.html)
+- **4.2 Record:** `b4 dig -w` and the saved submission headers confirm
+  that BPF maintainers, PA-RISC maintainers Helge Deller and James
+  Bottomley, and the `bpf`, `linux-parisc`, and `linux-kernel` lists
+  received the patch. Deller supplied the testing and acknowledgment.
+- **4.3 Record:** The author reported signed `test_bpf` cases failing
+  before v1 and passing afterward under QEMU. The v2 cover letter also
+  reports Deller testing the series on physical machines and QEMU. The
+  author rebuilt both JITs and `test_bpf.o` with `W=1` for v2 and
+  explicitly claimed no fresh runtime run for the rebase. The number of
+  affected installations is unknown. [Author’s test
+  report](https://lkml.iu.edu/2609.1/17574.html)
+- **4.4 Record:** The cover letter and both diffs confirm the dependency
+  direction. Patch 1 fixes the 64-bit backend and provides shared
+  helpers. Patch 2 consumes them. [Series
+  description](https://lkml.iu.edu/2609.1/17574.html)
+- **4.5 Record:** Dudar explicitly asked the BPF maintainers to consider
+  both patches for stable after mainline inclusion. This was an **author
+  request**. Direct stable-list archive queries failed, so I could not
+  verify a separate stable-maintainer response. [Author’s stable
+  request](https://lkml.iu.edu/2609.1/20253.html)
 
-## Phase 5 — Build-path analysis
+## Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The changed executable logic is the
-`.bpf.o` make recipe. |
-| 5.2 Callers | The checkout contains 13 `samples/bpf/*.bpf.c` files.
-They include `vmlinux.h` directly or, for `xdp_sample.bpf.c`, through
-`xdp_sample.bpf.h`. The build reached the affected rule for all 13. |
-| 5.3 Callees | The prerequisite rule runs `bpftool btf dump ... format
-c` or copies a supplied `VMLINUX_H`. Clang then compiles the sample
-against that header. The XDP skeleton rules subsequently consume the
-compiled objects. [Header generation and object
-rules](/home/sasha/linux-cve/samples/bpf/Makefile:313) |
-| 5.4 Reachability | The documented user entry point is `make
-M=samples/bpf`. An ordinary user can reach the fault by compiling a
-sample. I ran the builds as UID 1000 without loading a BPF program.
-[Build instructions](/home/sasha/linux-cve/samples/bpf/README.rst:59) |
-| 5.5 Sibling patterns | The selftests already pass both flags. The
-local kernel build also selects an anonymous-member dialect through
-`CONFIG_CC_MS_EXTENSIONS`. The separate legacy sample `%.o` recipe has
-its own compiler pipeline. [Kernel dialect selection](/home/sasha/linux-
-cve/Makefile:814) |
+- **5.1 Record:** Two functions change, `bpf_jit_emit_insn()` and
+  `emit_call_libgcc_ll()`. Two arithmetic helpers are added,
+  `hppa_sdiv64()` and `hppa_sdiv64_rem()`.
+- **5.2 Record:** During compilation, PA-RISC `build_body()` calls
+  `bpf_jit_emit_insn()` for each instruction. Its multiplication,
+  division, and remainder cases call the helper-call emitter. During
+  program execution, the generated machine code calls the selected
+  arithmetic helper. [JIT compiler loop](/home/sasha/linux-
+  cve/arch/parisc/net/bpf_jit_core.c:16) · [Emitter call
+  sites](/home/sasha/linux-cve/arch/parisc/net/bpf_jit_comp64.c:654)
+- **5.3 Record:** The emitter uses the existing register-extension and
+  function-call machinery. The signed helpers perform arithmetic through
+  `div64_s64()`. I compiled the candidate’s helper bodies with the local
+  64-bit math implementation and UBSan on the host. Both quotient and
+  remainder matched an independent integer calculation for **224 operand
+  pairs**, including 32- and 64-bit boundaries. This test covers helper
+  arithmetic only.
+- **5.4 Record:** I traced `BPF_PROG_LOAD` through `bpf_prog_load()`,
+  `bpf_check()`, runtime selection, `bpf_int_jit_compile()`, and
+  `build_body()`. The JIT installs its generated code as
+  `prog->bpf_func`. A socket filter is one userspace-loadable program
+  type that can execute through this path. [Program
+  load](/home/sasha/linux-cve/kernel/bpf/syscall.c:3156) · [Runtime
+  selection](/home/sasha/linux-cve/kernel/bpf/core.c:2671) · [Socket-
+  filter execution](/home/sasha/linux-cve/net/core/filter.c:168)
+- **5.5 Record:** The local parisc32 backend also selects unsigned
+  operations. Its separate follow-up corroborates the pattern. The local
+  interpreter provides an independent reference for the required result
+  at both widths. [32-bit backend](/home/sasha/linux-
+  cve/arch/parisc/net/bpf_jit_comp32.c:607) ·
+  [Interpreter](/home/sasha/linux-cve/kernel/bpf/core.c:2005)
 
-## Phase 6 — Applicability to this checkout
+## Phase 6 — Local-tree applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The sample rule omits both flags and `mm/slab.h`
-contains the tagged anonymous member. I compiled a reference object
-against this checkout and generated a BTF header from it to test that
-exact declaration. [Local slab definition](/home/sasha/linux-
-cve/mm/slab.h:124) |
-| 6.2 Backport difficulty | **Clean apply.** The local Makefile and the
-upstream parent both have blob ID `95a4fa1f1e447`. `git apply --check`
-passed on the actual candidate diff. |
-| 6.3 Equivalent fix | The local selftest Makefile has the fix for its
-own builds. Inspection of the sample command, its file history, and an
-unmodified sample build confirmed that those flags do not reach this
-rule. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The Makefile agrees. The exact unconditional unsigned
+  calls are present locally. [Local division and remainder
+  cases](/home/sasha/linux-cve/arch/parisc/net/bpf_jit_comp64.c:663)
+- **6.2 Record:** All three affected files are byte-identical between
+  local `HEAD` and the candidate’s parent. `git apply --check --index
+  --verbose` exited successfully for all three. **Clean application, no
+  adjustments.**
+- **6.3 Record:** Path-limited history and direct inspection found no
+  equivalent architecture fix. The generic verifier and interpreter
+  changes leave these PA-RISC helper selections intact.
 
 ## Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects the
-optional BPF sample build. The modified file contains no running-kernel
-BPF or allocator code. |
-| 7.2 Activity | The latest 20 local `samples/bpf` history entries show
-intermittent maintenance, including compilation fixes, removals, and
-cleanups. The sample recipe predates the slab declaration that exposes
-the defect. |
+- **7.1 Record:** **PERIPHERAL** under the requested classification. The
+  behavioral change is specific to the 64-bit PA-RISC eBPF JIT.
+  [Architecture build selection](/home/sasha/linux-
+  cve/arch/parisc/net/Makefile:3)
+- **7.2 Record:** `git log -20 HEAD -- arch/parisc/net` returned nine
+  commits spanning 2023–2026. The directory receives maintenance, but
+  blame still attributes these arithmetic call sites to the original
+  backend.
 
 ## Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | People compiling BPF samples against a generated
-kernel header containing tagged anonymous members. |
-| 8.2 Trigger | Including the header is enough to produce the warnings.
-Accessing a field supplied by the discarded member produces a hard
-compilation error. Both conditions were demonstrated with Clang 21.1.8
-targeting BPF. |
-| 8.3 Severity | **MEDIUM, build correctness.** All 13 shipped sample
-objects built before and after. Using the host’s full BTF as input, they
-produced 117 `-Wmissing-declarations` warnings before and zero after.
-None of those objects emitted `struct slab`. A separate test against the
-**v7.3.6 checkout’s own definition** verified the incorrect BTF and the
-hard member-access failure. |
-| 8.4 Risk versus benefit | **Low regression risk, concrete benefit.**
-One recipe gains the flag pair already used by selftests. All affected
-objects built, the measured layout matched the kernel reference, and
-member access compiled. Cross-architecture and other compiler-version
-testing remain unverified. |
+- **8.1 Record:** Affected users run a 64-bit PA-RISC kernel with
+  `CONFIG_BPF_JIT` enabled and execute a JIT-compiled program using
+  signed division or remainder.
+- **8.2 Record:** The trigger is deterministic and operand-dependent.
+  The local tests cover negative dividends with both immediate and
+  register divisors. Unprivileged socket-filter loading is possible
+  where local BPF policy permits it. Deployment frequency is unverified.
+  [Load-policy checks](/home/sasha/linux-cve/kernel/bpf/syscall.c:2983)
+  · [Arithmetic tests](/home/sasha/linux-cve/lib/test_bpf.c:6305)
+- **8.3 Record:** **HIGH correctness impact** for affected programs.
+  Valid bytecode silently produces a result inconsistent with both the
+  interpreter and the verifier’s arithmetic model. The demonstrated
+  failure is a wrong result. A crash, privilege escalation, or other
+  security outcome remains unverified.
+- **8.4 Record:** **High benefit for affected programs, low regression
+  risk.** The change corrects an observable numerical error, passes the
+  reported architecture tests, and applies against identical source. Its
+  principal risk is architecture-specific code generation. I did not run
+  a PA-RISC kernel locally.
 
-The local reference test distinguishes the compiler bug from the
-warnings observed in the shipped samples. Offsets below are in bytes.
+## Phase 9 — Stable decision
 
-| v7.3.6 reference test | `sizeof(struct slab)` | `__page_type` offset |
-`slab->freelist` |
-|---|---:|---:|---|
-| Kernel reference BTF | 64 | 48 | Member present |
-| BPF compilation with existing flags | 48 | 32 | Compile error |
-| BPF compilation with candidate flags | 64 | 48 | Compiles |
+- **9.1 Record:** Evidence for inclusion is the local miscompile,
+  existing regression tests with explicit expected results, upstream
+  before-and-after testing, the PA-RISC maintainer’s acknowledgment, and
+  exact applicability. The limiting factors are the architecture-
+  specific population and lack of a fresh local PA-RISC runtime test.
+  The 32-bit follow-up is a downstream dependency and poses no obstacle
+  to this commit.
+- **9.2 Record:** The six requested criteria against the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8) are:
 
-## Phase 9 — Stable rules and decision
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Correct and tested | PASS | Matches the instruction semantics,
+  reported QEMU tests, maintainer testing, and host helper checks |
+  | Real user-visible bug | PASS | Existing signed instructions can
+  return the wrong quotient or remainder |
+  | Important issue | PASS | Silent JIT miscompilation contradicts the
+  verifier and interpreter |
+  | Small and contained | PASS | +42/−9 across three PA-RISC JIT files |
+  | No new user feature or API | PASS | Implements arithmetic already
+  accepted by this tree |
+  | Applies to this checkout | PASS | Identical source preimages and
+  successful indexed apply check |
 
-**9.1 Record:** The case for backporting rests on a measured type-layout
-error, a verified compilation failure, successful builds of all affected
-sample objects, and an exact preimage match. The limiting evidence is
-that the shipped samples compiled before the patch and did not directly
-exercise the slab member. Independent user impact, broader toolchain
-coverage, and stable-list discussion remain unverified.
-
-**9.2 Record:** The local stable rules explicitly recognize build
-errors. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:17)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The corrected BTF matches the
-kernel reference, member access compiles, and all 13 sample objects
-build. |
-| Fixes a real user-facing bug | PASS | An ordinary build emitted the
-reported warnings, and the checkout-derived header reproduced the
-compiler error. |
-| Important issue | PASS | Silently incorrect type metadata and a hard
-build failure meet the build-fix criterion. |
-| Small and contained | PASS | One added line in one Makefile recipe. |
-| No new feature or API | PASS | Only compiler options for existing
-targets change. |
-| Applies to the local tree | PASS | Identical parent blob and
-successful `git apply --check`. |
-
-**9.3 Record:** The applicable exception is a **build fix**.
-
-**9.4 Record:** Backport the upstream change unchanged to this checkout.
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary correctness fix.
+- **9.4 Record:** The wrong arithmetic is demonstrated, the prerequisite
+  code is present, and the published fix can be taken directly.
 
 ## Verification
 
-- **Phase 1.** Located `12aa64bbce12` by a path-limited subject search
-  and read `git show --format=fuller`. The subject, message, author,
-  sign-offs, and link matched the supplied candidate.
-- **Phase 2.** Inspected the upstream patch, local sample recipe,
-  selftest flags, and kernel dialect selection. Tested the original
-  flags, the extension alone, and the candidate pair to distinguish
-  layout correction from warning suppression.
-- **Phase 3.** Ran line-limited blame on the sample Makefile,
-  `mm/slab.h`, and the selftest Makefile. Inspected the introducing and
-  cited commits. Bounded release-tag ancestry checks established the
-  introduction cycles, and `git merge-base --is-ancestor` confirmed
-  local presence. Path-limited file, subject, and author searches
-  supplied the history above.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the saved
-  mailbox and the separately fetched compressed lore thread. Both
-  contained one message. Author and diagnostic queries found the
-  original patch. The stable-list searches had the access limitations
-  recorded in step 4.5.
-- **Phase 5.** Enumerated the tracked `.bpf.c` files, traced their
-  includes, and read the documented build entry point, header-generation
-  rule, Clang invocation, and skeleton dependencies. Source searches
-  found no direct use of the slab type or its freelist in those
-  programs.
-- **Phase 6.** Checked the kernel version and `HEAD`, compared Makefile
-  blob IDs, inspected the local declaration, and ran `git apply
-  --check`. The working-tree Makefile and slab header remained
-  unchanged.
-- **Phase 7.** Read the `BPF [GENERAL]` entry in `MAINTAINERS` and the
-  latest 20 path-limited `samples/bpf` history entries.
-- **Phase 8.** Built all 13 object targets through Kbuild in temporary
-  copies of the checkout’s samples, using the running host’s full BTF.
-  Both builds exited successfully. Separately compiled the checkout’s
-  own `mm/slab.h` into a reference object, encoded its BTF with
-  `pahole`, generated its C header with `bpftool`, and compared Clang’s
-  emitted BTF and member-access diagnostics. The two tests used distinct
-  BTF inputs as identified above. [Original build log](/tmp/bpf-cflags-
-  review.iZnaev0u/before-build.log) · [Patched build log](/tmp/bpf-
-  cflags-review.iZnaev0u/after-build.log)
-- **Phase 9.** Checked the measured results and patch scope against the
-  local stable rules, including their explicit build-error criterion.
-  All verification commands finished before the decision.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the upstream commit by path-limited subject search and
+read its full message and trailers. Compared the claimed semantics with
+local instruction validation, interpreter code, and the ISA
+specification. |
+| 2 | Read every diff hunk, counted changes with `--numstat`, and
+checked the extension macros, math helpers, verifier exception handling,
+and ALU32 result handling. `git diff --check` passed. |
+| 3 | Blamed the modified regions in all three files. Inspected
+introduction and related commits, ran path-limited file, function, and
+author history searches, and checked ancestry against `v6.5`,
+`v6.6-rc1`, and `HEAD`. Compared contributor roles with `MAINTAINERS`. |
+| 4 | Ran `b4 dig` and its `-a`, `-w`, and `-m` modes, retrieved the v1
+thread, read the v2 mailbox and archived messages, and compared both
+submitted patch IDs with the commit. Initial lore lookups returned HTTP
+503. The retry and saved threads established the review and tests.
+Direct stable-list access returned HTTP 403, including on retry. |
+| 5 | Semcode was unavailable. Traced callers and callees directly,
+inspected the sibling backend and constant-blinding preservation of
+`off`, and ran the 224-pair UBSan host arithmetic check successfully. |
+| 6 | Checked `git describe`, `HEAD`, and Makefile version fields.
+Compared the candidate parent’s affected files with `HEAD`, searched for
+equivalent local fixes, and verified clean application without modifying
+the checkout. |
+| 7 | Read the PA-RISC JIT Makefile and Kconfig and checked the last 20
+path-limited history entries for subsystem activity. |
+| 8 | Read program-load capability checks, runtime selection, socket-
+filter dispatch, and the local `test_bpf` expectations. The host is
+x86-64 and no PA-RISC compiler or emulator was found on `PATH`. Local
+PA-RISC runtime behavior, deployment counts, and security consequences
+were not independently measured. |
+| 9 | Read the local stable rules, confirmed upstream ancestry, and
+assessed the six criteria using the verified numerical failure, test
+evidence, scope, and apply check. |
 
 **YES**
 
- samples/bpf/Makefile | 1 +
- 1 file changed, 1 insertion(+)
+ arch/parisc/net/bpf_jit.h        |  2 ++
+ arch/parisc/net/bpf_jit_comp64.c | 35 ++++++++++++++++++++++++--------
+ arch/parisc/net/bpf_jit_core.c   | 14 +++++++++++++
+ 3 files changed, 42 insertions(+), 9 deletions(-)
 
-diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
-index 95a4fa1f1e447..c28e65046986d 100644
---- a/samples/bpf/Makefile
-+++ b/samples/bpf/Makefile
-@@ -342,6 +342,7 @@ $(obj)/xdp_router_ipv4.bpf.o: $(obj)/xdp_sample.bpf.o
- $(obj)/%.bpf.o: $(src)/%.bpf.c $(obj)/vmlinux.h $(src)/xdp_sample.bpf.h $(src)/xdp_sample_shared.h
- 	@echo "  CLANG-BPF " $@
- 	$(Q)$(CLANG) -g -O2 --target=bpf -D__TARGET_ARCH_$(SRCARCH) \
-+		-fms-extensions -Wno-microsoft-anon-tag \
- 		-Wno-compare-distinct-pointer-types -I$(srctree)/include \
- 		-I$(srctree)/samples/bpf -I$(srctree)/tools/include \
- 		-I$(LIBBPF_INCLUDE) $(CLANG_SYS_INCLUDES) \
+diff --git a/arch/parisc/net/bpf_jit.h b/arch/parisc/net/bpf_jit.h
+index 8b8896959f044..074115c93c909 100644
+--- a/arch/parisc/net/bpf_jit.h
++++ b/arch/parisc/net/bpf_jit.h
+@@ -467,6 +467,8 @@ static inline u32 hppa_t21_insn(u8 opcode, u8 r2, u8 r1, u8 ext8, u8 t)
+ 
+ u64 hppa_div64(u64 div, u64 divisor);
+ u64 hppa_div64_rem(u64 div, u64 divisor);
++u64 hppa_sdiv64(u64 div, u64 divisor);
++u64 hppa_sdiv64_rem(u64 div, u64 divisor);
+ 
+ /* Helper functions that emit HPPA instructions when possible. */
+ 
+diff --git a/arch/parisc/net/bpf_jit_comp64.c b/arch/parisc/net/bpf_jit_comp64.c
+index 54b0d5e25e024..c326fa737ec8c 100644
+--- a/arch/parisc/net/bpf_jit_comp64.c
++++ b/arch/parisc/net/bpf_jit_comp64.c
+@@ -502,14 +502,19 @@ static void emit_call(u64 addr, bool fixed, struct hppa_jit_context *ctx)
+ 	emit_hppa_copy(HPPA_REG_RET0, regmap[BPF_REG_0], ctx);
+ }
+ 
+-static void emit_call_libgcc_ll(void *func, const s8 arg0,
+-		const s8 arg1, u8 opcode, struct hppa_jit_context *ctx)
++static void emit_call_libgcc_ll(void *func, const s8 arg0, const s8 arg1,
++		u8 opcode, bool is_signed, struct hppa_jit_context *ctx)
+ {
+ 	u64 func_addr;
+ 
+ 	if (BPF_CLASS(opcode) == BPF_ALU) {
+-		emit_hppa64_zext32(arg0, HPPA_REG_ARG0, ctx);
+-		emit_hppa64_zext32(arg1, HPPA_REG_ARG1, ctx);
++		if (is_signed) {
++			emit_hppa64_sext32(arg0, HPPA_REG_ARG0, ctx);
++			emit_hppa64_sext32(arg1, HPPA_REG_ARG1, ctx);
++		} else {
++			emit_hppa64_zext32(arg0, HPPA_REG_ARG0, ctx);
++			emit_hppa64_zext32(arg1, HPPA_REG_ARG1, ctx);
++		}
+ 	} else {
+ 		emit_hppa_copy(arg0, HPPA_REG_ARG0, ctx);
+ 		emit_hppa_copy(arg1, HPPA_REG_ARG1, ctx);
+@@ -600,6 +605,8 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct hppa_jit_context *ctx,
+ 	u8 rd = -1, rs = -1, code = insn->code;
+ 	s16 off = insn->off;
+ 	s32 imm = insn->imm;
++	bool is_signed;
++	void *func;
+ 
+ 	init_regs(&rd, &rs, insn, ctx);
+ 
+@@ -656,29 +663,39 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct hppa_jit_context *ctx,
+ 		fallthrough;
+ 	case BPF_ALU | BPF_MUL | BPF_X:
+ 	case BPF_ALU64 | BPF_MUL | BPF_X:
+-		emit_call_libgcc_ll(__muldi3, rd, rs, code, ctx);
++		emit_call_libgcc_ll(__muldi3, rd, rs, code, false, ctx);
+ 		if (!is64 && !aux->verifier_zext)
+ 			emit_zext_32(rd, ctx);
+ 		break;
+ 	case BPF_ALU | BPF_DIV | BPF_K:
+ 	case BPF_ALU64 | BPF_DIV | BPF_K:
+-		emit_imm(HPPA_REG_T1, is64 ? (s64)(s32)imm : (u32)imm, HPPA_REG_T2, ctx);
++		is_signed = (off == 1);
++		emit_imm(HPPA_REG_T1,
++			 is64 || is_signed ? (s64)(s32)imm : (u32)imm,
++			 HPPA_REG_T2, ctx);
+ 		rs = HPPA_REG_T1;
+ 		fallthrough;
+ 	case BPF_ALU | BPF_DIV | BPF_X:
+ 	case BPF_ALU64 | BPF_DIV | BPF_X:
+-		emit_call_libgcc_ll(&hppa_div64, rd, rs, code, ctx);
++		is_signed = (off == 1);
++		func = is_signed ? &hppa_sdiv64 : &hppa_div64;
++		emit_call_libgcc_ll(func, rd, rs, code, is_signed, ctx);
+ 		if (!is64 && !aux->verifier_zext)
+ 			emit_zext_32(rd, ctx);
+ 		break;
+ 	case BPF_ALU | BPF_MOD | BPF_K:
+ 	case BPF_ALU64 | BPF_MOD | BPF_K:
+-		emit_imm(HPPA_REG_T1, is64 ? (s64)(s32)imm : (u32)imm, HPPA_REG_T2, ctx);
++		is_signed = (off == 1);
++		emit_imm(HPPA_REG_T1,
++			 is64 || is_signed ? (s64)(s32)imm : (u32)imm,
++			 HPPA_REG_T2, ctx);
+ 		rs = HPPA_REG_T1;
+ 		fallthrough;
+ 	case BPF_ALU | BPF_MOD | BPF_X:
+ 	case BPF_ALU64 | BPF_MOD | BPF_X:
+-		emit_call_libgcc_ll(&hppa_div64_rem, rd, rs, code, ctx);
++		is_signed = (off == 1);
++		func = is_signed ? &hppa_sdiv64_rem : &hppa_div64_rem;
++		emit_call_libgcc_ll(func, rd, rs, code, is_signed, ctx);
+ 		if (!is64 && !aux->verifier_zext)
+ 			emit_zext_32(rd, ctx);
+ 		break;
+diff --git a/arch/parisc/net/bpf_jit_core.c b/arch/parisc/net/bpf_jit_core.c
+index 172770132440d..a2f93202a2ef9 100644
+--- a/arch/parisc/net/bpf_jit_core.c
++++ b/arch/parisc/net/bpf_jit_core.c
+@@ -190,3 +190,17 @@ u64 hppa_div64_rem(u64 div, u64 divisor)
+ 	div64_u64_rem(div, divisor, &rem);
+ 	return rem;
+ }
++
++u64 hppa_sdiv64(u64 div, u64 divisor)
++{
++	s64 sdiv = div64_s64((s64)div, (s64)divisor);
++
++	return (u64)sdiv;
++}
++
++u64 hppa_sdiv64_rem(u64 div, u64 divisor)
++{
++	s64 sdiv = div64_s64((s64)div, (s64)divisor);
++
++	return (u64)((s64)div - sdiv * (s64)divisor);
++}
 -- 
 2.53.0
 
