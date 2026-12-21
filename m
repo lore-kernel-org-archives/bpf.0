@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874628;
-	b=eG6l/FUjdOC7WuDN+tyq4RAeQFblIm1YjfgvlDDhbaV8KIKKOby5Ar9pESL8l/cz0U0k
-	 RhlG4KVNZCqyea7GueJXa8nh/n1PBKyZEMowe5hXeyinD5ylxJ4CCaPK6tNpkmquvf3yc
-	 4rfzfSg6m5L68/FI5iPE6HufWL5Oq2cKukNZgc3JF75ZYaFQ15RQQppnOm0GaxY9pRMbf
-	 gzG775oAcAEl9WGWm/rCyRooVugIsBlUTYCu4wojiSFH3nLBPZra3+GhII87Fa3pxtAQG
-	 D7E0/Xdh48fpjFXlOXcaO110KULVhTf4lqFBBVALoFXGcM4Jbdy8h0gc3lWPUNBhhHw==
+	t=1797874702;
+	b=idsJNEtuuFpCVh+GmsLMVRUONXxbuu5gZKAKJqNRxauFa3HTgusbH2vkkdfJCp8hcaxw
+	 j8hR1mDhCclMNB8WJbdQn3YQuNsq5W1N99TiD5mysEIoPYWWBfuvFzFWrJelzjz7R612I
+	 Vodqf27+3MnJS4wCYIHmljlYJGXvX6Wp726SimTqiSdRgvIR9hzVfbZgBNWqyupgbZwnf
+	 s+McTzQcznW4BUhtXtf3EPds0ai/hxpXKdwVxf8lS+uANaHj6/jSrcX6CvXphee3AmspA
+	 XTOP2QURolJf7dgeIoM6QSPKsdfjVXx4FswlQVhHsuUUxGIwK+iiApY6SqXtyD7oVpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874702;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=nesh64qXmek9udXh6tuwLltSO+fSmNGCfxQHG0Ivgcw=;
-	b=p+JteivZy5lsMh5aD+tu+QTyIcx43XFLfkZzSporhV8hXUM7/0mnx/qu5A2XCT+Z0WnW
-	 RlBC5wnOOpW+onTpyCZtNjA4/hEn8ipBap/oo5PjO7bevAHOMggSs+F6TG9b51jNaRP5U
-	 RzAP1ZNK4tAjgZZPKycs9xyMqLKNMbB7UYGRA77ge/AQ/fgrIAa5+Fe0l8fgVYHF/8jHz
-	 6UZNOZk2QsC0aVlQZJ76vB4kk5jFApIAPEHDey/BpOEm9QMM7DiNov/UdC8KHgwLGKn4u
-	 e2qrF+GskvyNuZQe7+9C54PBl5+y0UrOAIrqHxFAlRFojW4UJyuPGxZiF2wToABEU7g==
+	bh=FqDAkV227BfiJsIIc5a+guYDgZQT3IqLT+Rdwwwk4pY=;
+	b=3a3CNT5369+7TUjOieJ8jPEDXf7Qy4pGS/kpgbeiPhvcoQjlX50mMUl0WfH6X66YKHG/
+	 kfabVnIZpnha0Ud/fyRC9Z1MhdORt8StLUw8IKW6VFAT9/nxbmUQ3E0u1p7PLT3leWxE6
+	 RTQWbKlN+3NjiyNYzXJbabJYveIohCXUkmMeGb/Mpxh/GUibjODGvnqKC34ZFhkFOyY/M
+	 AvLt4ajhgzAstSOEZOvQAzZ+8nOV7llcalREJA2BUnET6sVSNroUxySnjjMpPQDa/4dpI
+	 RZRaHQmxCQnWuZyYKgZRo9V/+t6BNAS5RwRpBXuc5TU+hiCTtUgEuTz+w/xYzv1xZMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVFX101I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIdTPrA1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBB460B139B;
-	Mon, 21 Dec 2026 17:37:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897A8606B984;
+	Mon, 21 Dec 2026 17:38:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVFX101I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACBD31F000D9;
-	Mon, 21 Dec 2026 17:37:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIdTPrA1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268A91F00AEA;
+	Mon, 21 Dec 2026 17:38:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874627;
-	bh=nesh64qXmek9udXh6tuwLltSO+fSmNGCfxQHG0Ivgcw=;
+	s=k20260515; t=1797874702;
+	bh=FqDAkV227BfiJsIIc5a+guYDgZQT3IqLT+Rdwwwk4pY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RVFX101Izp62AIXj2oZ6ufw5hrqdOBVr+NVZxQso9Vkvo51KC3YtsfCen1pWATyPB
-	 iBIE9sravOSlzfvxEAbkHvyd0lgsBf+KE5IZOFB8F7LH8D4IoSeMvwjsVFMqYcCJzR
-	 QnQkxIY8kBqsE4xU+VdbtWw2/KLj2wFcvQhWtCwVttFKWD00yM3h9bSHVHwGusOOqG
-	 5Bu21ZVGoXL+LmZdSM2aW54o46fGzYXeIn9sLQbf76KvhKjDSRjf5hYRWhf5zIQMIH
-	 LyYfX/FvILwxWsYA/8q6EbVjfYKdBS10y3onDYbhEpQnh5iTVDKKi6SgC6ygMx7nb0
-	 djJwblhbZMiXw==
+	b=eIdTPrA14jLkgJPHAJDBbPK/QYRJyjrCd2QYZ9ceun+iRdZY/gYZHWyuQzzxO3dzk
+	 ulYXYZwmD+2ka4oBvjKfTj6u6wjfAL808u3QnIR8Ivqz6JbFvOClyZQqt3mmFYlmSL
+	 qxIREeNzg/1SwxgzQ9Z2KtuzfXoZX8vxWVcYO61TTxtK1NETWpmZGvc/3mJjOdiWHw
+	 0OnEMUl55UIAe0gCA98x1Nvm+XSKJBh7mCE3iE5lL1QqMUjDomJoUFKvoVnECjB3bs
+	 /iS6wEU1XWxTtoO/+eGbMtkYDb0jqLjP9qsz9qxxmAOzFc5THGx41fPN4bqu1Ix1Mz
+	 sGOOQalDSFIeA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Maxim Skokov <skokovmaksimevg@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
 	daniel@iogearbox.net,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
+	andrii@kernel.org,
 	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Cover test_run csum validation after bpf_skb_change_tail()
-Date: Mon, 21 Dec 2026 12:01:27 -0500
-Message-ID: <20261221171316.1184659-772-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] bpf: Fix infinite loop in check_max_stack_depth()
+Date: Mon, 21 Dec 2026 12:02:09 -0500
+Message-ID: <20261221171316.1184659-814-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,246 +71,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Maxim Skokov <skokovmaksimevg@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 2e6be13e8ca42348ca9c68544f014f29cc677894 ]
+[ Upstream commit f2c33a159190c7186bd5f2aac0812663130d20b2 ]
 
-Add BPF_F_TEST_SKB_CHECKSUM_COMPLETE tests for tc programs that move the
-skb out of CHECKSUM_COMPLETE with bpf_skb_change_tail():
+sort_subprogs_topo() rejects recursion via direct calls, but allows cycles
+that go through ld_imm64 BPF_PSEUDO_FUNC, since the address could be taken
+for an async callback. The main verifier pass limits the number of frames,
+but it doesn't follow calls into global functions.
+So the following program passes both:
 
-- change_tail_trim trims the last 4 bytes of pkt_v4. They hold the
-  non-zero tcp.urg_ptr, so the stale skb->csum no longer matches the
-  packet.
-- change_tail_grow_write appends 4 zero bytes, which on their own do
-  not change the sum, and then writes a byte with BPF_F_RECOMPUTE_CSUM.
-  That write can no longer update skb->csum.
+  static int cb(u32 i, void *ctx) { return foo(i); }
+  static int foo(int x)           { return bar(x); }
+  int bar(int x)                  { bpf_loop(1, cb, NULL, 0); return 0; }
 
-Both return -EBADMSG without the preceding test_run fix and pass with
-it.
+  SEC("socket") int prog(void *ctx) { return cb(0, NULL); }
 
-Also add store_no_recompute as a negative test. It writes a byte
-without BPF_F_RECOMPUTE_CSUM, so the skb stays CHECKSUM_COMPLETE with a
-stale skb->csum, and test_run must keep returning -EBADMSG. This checks
-that the validation still runs for CHECKSUM_COMPLETE skbs. The passing
-case, a CHECKSUM_COMPLETE skb whose checksum is updated correctly, is
-already covered by test_skb_pkt_end.
+cb -> foo -> bar -> bpf_loop -> cb is unbounded recursion.
+check_max_stack_depth_subprog() walks this cycle too. None of
+the functions use stack and the frame counter is reset by every global
+function, so neither stack size nor frame limit is hit and bpf_prog_load()
+spins forever.
 
-Signed-off-by: Maxim Skokov <skokovmaksimevg@gmail.com>
+Reject a call into a subprog that is already in the chain of callers.
+Async callbacks are skipped earlier and are not affected.
+
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261009174755.22026-3-skokovmaksimevg@gmail.com
+Acked-by: Eduard Zingerman <eddyz87@gmail.com>
+Link: https://patch.msgid.link/20260924031042.1690890-2-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: selftests/bpf: Cover test_run csum validation after
-bpf_skb_change_tail()
+Backport `f2c33a159190` to the checked-out **Linux v7.3.6**
+(`1a0388846138e`). This tree contains the verifier bug that can hang a
+BPF program load. The fix rejects a recursive call before it overwrites
+an active caller link. The upstream patch applies cleanly, and the later
+`callx` changes are unnecessary.
 
-**Recommendation: YES.** This commit only adds tests. The kernel fix it
-tests is already in this 7.3.6 tree, the two test files are new so the
-patch applies cleanly, and it carries no runtime risk.
+## Verification
 
-### Phase 1: Commit message
-- **1.1 Subject.** Prefix `selftests/bpf`, verb "Cover". It adds tests
-  for the checksum check that `bpf_prog_test_run` does under
-  `BPF_F_TEST_SKB_CHECKSUM_COMPLETE`.
-- **1.2 Tags.** SoB from the author (Maxim Skokov) and from Alexei
-  Starovoitov, the BPF maintainer. The Link is patch 2 of the series
-  (`...22026-3-...`); patch 1 is `...22026-2-...`. There is no Fixes:,
-  Reported-by: or Cc: stable.
-- **1.3 Body.** It adds three subtests:
-  - `change_tail_trim` and `change_tail_grow_write` return -EBADMSG
-    without "the preceding test_run fix" and pass with it.
-  - `store_no_recompute` is a negative test: the check must still fire
-    when the skb stays CHECKSUM_COMPLETE but `skb->csum` is stale.
-- **1.4 Hidden fix?** No. It is test coverage only, the companion to a
-  kernel fix.
+### Phase 1 — Commit message
 
-### Phase 2: Diff
-- **2.1** Two new files: `prog_tests/skb_csum_complete.c` (+39) and
-  `progs/skb_csum_complete.c` (+46). Nothing existing changes.
-- **2.2–2.3** The BPF programs use the existing helpers
-  `bpf_skb_change_tail` and `bpf_skb_store_bytes`. The runner uses the
-  existing `pkt_v4` and the existing `BPF_F_TEST_SKB_CHECKSUM_COMPLETE`
-  flag. No kernel code is touched.
-- **2.4** Zero runtime risk. The only failure mode would be a failing
-  test in this tree, and the fix that makes it pass is present (Phase
-  3).
+- **1.1 Record:** `git show` identified the subsystem as `bpf`, the
+  action as **Fix**, and the intent as preventing an infinite loop
+  during maximum-stack-depth verification.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Alexei
+  Starovoitov <ast@kernel.org>`, `Acked-by: Eduard Zingerman
+  <eddyz87@gmail.com>`, and the submission `Link:` below. There is no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable `Cc`
+  trailer. [Original submission](https://patch.msgid.link/20260924031042
+  .1690890-2-alexei.starovoitov@gmail.com)
+- **1.3 Record:** The author describes a program load that spins in the
+  verifier. An earlier pass allows a function-address reference on an
+  active path because it could represent an asynchronous callback.
+  Global functions are verified separately. During the subsequent stack
+  walk, entering a global function resets the frame counter, and a zero-
+  stack path can leave the byte counter unchanged. The message gives a
+  concrete example and names no affected release.
+- **1.4 Record:** This is an explicit termination fix. The diff adds a
+  check that can end a previously unbounded walk with `-EINVAL`.
 
-### Phase 3: Git history
-- **3.1/3.2** No Fixes: tag of its own. The companion fix is
-  80a72fea12e77 "bpf: test_run: Fix false -EBADMSG after skb leaves
-  CHECKSUM_COMPLETE" (upstream 36edb1c7738d). It is in this tree's
-  `net/bpf/test_run.c` history, and that fix carries `Fixes:
-  a3cfe84cca28`.
-- **3.3** This is patch 2 of a two-patch series. Patch 1 is already
-  here, so nothing else is needed.
-- **3.4** The author also wrote the fix, and the patch was applied by
-  the BPF maintainer.
-- **3.5** Dependencies are the flag (present at
-  `include/uapi/linux/bpf.h:1486`), `pkt_v4` (present at
-  `network_helpers.h:56`) and the test_run fix (present). It stands
-  alone otherwise.
+### Phase 2 — Diff and fix quality
 
-### Phase 4: Mailing list
-I did not run b4 dig or fetch lore. Series membership comes from the
-Link msgid numbering (-2 is the fix, -3 is this test). Review
-discussion: UNVERIFIED.
+- **2.1 Record:** `git show --numstat --patch` showed one hunk, **21
+  additions and zero deletions**, entirely in
+  `check_max_stack_depth_subprog()` in `kernel/bpf/verifier.c`.
+  [Upstream commit](https://git.kernel.org/bpf/bpf-next/c/f2c33a159190)
+- **2.2 Record:** The local walker resolves the callee, handles the
+  asynchronous-callback exception, saves the return state, and writes
+  `dinfo[sidx].caller = idx`. The patch checks the current subprogram
+  and its ancestors immediately before those writes. A match emits a
+  diagnostic and returns `-EINVAL`. [Local descent
+  logic](/home/sasha/linux-cve/kernel/bpf/verifier.c:5494)
+- **2.3 Record:** This is a call-graph traversal bug. Each subprogram
+  has one caller slot. Re-entering an active subprogram can overwrite a
+  link needed to unwind the walk. The new guard preserves the caller
+  chain, whose root is initialized to `-1`. [Root
+  initialization](/home/sasha/linux-cve/kernel/bpf/verifier.c:5383)
+- **2.4 Record:** Checking only active ancestors lets separate branches
+  share a callee. The cost is one walk up the current chain per descent
+  during verification. I compiled the exact added guard with diagnostic
+  calls stubbed out and checked 1,625 synthetic cases. All 1,305 on-
+  chain targets returned `-EINVAL`, and all 320 off-chain targets
+  passed.
 
-### Phase 5: Semantics
-Only selftest code is involved. The kernel path it exercises is
-`bpf_prog_test_run_skb()`, where the post-run check is at about
-`net/bpf/test_run.c:1245`. That function is reachable through the
-BPF_PROG_TEST_RUN syscall.
+### Phase 3 — Git history
 
-### Phase 6: This tree
-- **6.1** The tree is v7.3.6. The fix under test is present and the test
-  files are not.
-- **6.2** New files, so it applies cleanly.
-- **6.3** No equivalent test exists in the tree.
+- **3.1 Record:** Line-scoped `git blame` and `git show` traced the
+  caller-slot bookkeeping and global frame reset to `ad95d3c758d8`,
+  *bpf: Only enforce 8 frame call stack limit for all-static stacks*.
+  The more recent blame on the reset line, `33dfc521c20d`, only renamed
+  the helper. `e6898ec751e4` introduced the topological-sort exception.
+  Ancestry checks placed both relevant behavioral changes in v7.1-rc1,
+  after v7.0, and confirmed both are ancestors of this checkout.
+- **3.2 Record:** There is no `Fixes:` trailer to follow. I inspected
+  the introducing diff directly. It replaced an unconditional frame
+  increment with a reset on entry to a global subprogram.
+- **3.3 Record:** The last 20 local verifier changes and path-limited
+  function-history searches showed related tail-call accounting work,
+  including `3513ea9dab6c` and `54c27ea6dadb`. Neither supplies the
+  active-chain guard. Upstream, the immediate child of the candidate is
+  its regression test, `6cec7366b5ce`.
+- **3.4 Record:** `MAINTAINERS` lists both Starovoitov and Zingerman as
+  BPF maintainers. Author-scoped history also shows Starovoitov’s
+  earlier frame-limit change, `2148794eeaf2`. [BPF
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:4950)
+- **3.5 Record:** The caller array, scratch index, name lookup, and
+  diagnostic helper all exist locally. The candidate is patch 1 of its
+  series. The companion test and later indirect-call implementation are
+  downstream of it. I found no missing implementation prerequisite.
 
-### Phase 7: Subsystem
-BPF selftests. The subsystem is active, and stable trees routinely take
-selftests that go with backported fixes.
+### Phase 4 — Mailing list and test evidence
 
-### Phase 8: Impact and risk
-- **Benefit:** a regression test for a fix that was backported to this
-  tree. It stops that fix from silently regressing in later stable
-  updates.
-- **Risk:** none at runtime. It only affects the bpf selftest build and
-  run.
+- **4.1 Record:** `b4 dig -c` matched the committed patch by patch ID.
+  `b4 dig -a` found v1 on September 22 and v2 on September 24. Comparing
+  the submissions confirmed that both had the ancestry guard. V2 added
+  the structured diagnostic suggested during v1 review. The author
+  declined a bot’s proposed attribution to the older async-callback
+  change. I found no objection to the guard itself in either retrieved
+  thread. [V1 review](https://lore.kernel.org/bpf/58bd021020f98b1ae36acb
+  f611049344613d50ea0c768de4430c6923d3544e2f@mail.kernel.org/) ·
+  [Author’s reply](https://lore.kernel.org/bpf/DLLI9W7O2V5G.1PNFXWYX854F
+  U@gmail.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that the BPF list and
+  maintainers Daniel Borkmann, Andrii Nakryiko, Eduard Zingerman, and
+  Kumar Kartikeya Dwivedi were included. Zingerman explicitly
+  acknowledged the fix. [Acknowledgment](https://lore.kernel.org/bpf/c90
+  dc97e7ce0362564468a3604acae7b942e4623.camel@gmail.com/)
+- **4.3 Record:** In the cover letter, the author says he encountered
+  the load hang in a program without `callx`. I found no independent
+  user count or syzbot report. [Series cover letter](https://lore.kernel
+  .org/bpf/20260924031042.1690890-1-alexei.starovoitov@gmail.com/)
+- **4.4 Record:** Patch 2 adds a selftest expecting verifier rejection
+  with the recursion diagnostic. Patchwork and GitHub report that the
+  series’ x86-64 `test_progs` job passed. The series also drew a GCC
+  build complaint about later `callx` test files. The individual
+  regression-test log was inaccessible, so the verified CI result is at
+  suite level. [Regression test](https://git.kernel.org/bpf/bpf-
+  next/c/6cec7366b5ce) · [CI job](https://github.com/kernel-
+  patches/bpf/actions/runs/35951148694/job/107481643120) · [Build discus
+  sion](https://lore.kernel.org/bpf/cd0ce2d0-8c56-4382-a384-
+  24c8a52d6494@linux.dev/)
+- **4.5 Record:** Stable-archive searches by subject, function, and
+  commit ID found no technical nomination or objection specific to this
+  fix. The v7.3.6 release-mail match mentioned the function in a
+  different change. Direct web fetches failed, b4 encountered
+  intermittent HTTP 503 responses, and the first `lei` queries exhausted
+  `/tmp` inodes. I recovered both review threads through b4 and
+  completed the archive searches with workspace temporary storage.
 
-### Phase 9: Synthesis
-- **For:** it is the companion test to a fix already in 7.3.6. The patch
-  is small, self-contained and new-file-only, and the BPF maintainer
-  applied it.
-- **Against:** it fixes no kernel bug by itself.
-- **Stable rules:**
-  1. Correct: PASS
-  2. Real bug: PASS (it validates a real fix)
-  3. Important: PASS (support material for an included fix)
-  4. Small: PASS
-  5. No new features: PASS
-  6. Applies: PASS
-- **Exception category:** selftest that accompanies a backported fix.
+### Phase 5 — Code semantics and reachability
 
-### Verification
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git log -- net/bpf/test_run.c` shows 80a72fea12e77
-  (upstream 36edb1c7738d), the preceding fix, in the tree.
-- [Phase 3] `git grep BPF_F_TEST_SKB_CHECKSUM_COMPLETE` finds the flag
-  in the uapi header and in test_run.c.
-- [Phase 6] Neither `skb_csum_complete.c` test file exists, so the patch
-  is a clean new-file apply.
-- [Phase 3] `network_helpers.h` declares `pkt_v4`.
-- UNVERIFIED: lore review thread (b4 dig not run). I did not build or
-  run the selftest in this tree.
+- **5.1 Record:** The sole modified function is
+  `check_max_stack_depth_subprog()`. Semcode was unavailable, so I used
+  the hunk, `git grep`, and the local function bodies.
+- **5.2 Record:** Its sole direct caller is `check_max_stack_depth()`,
+  which starts walks for the main program and asynchronous callback
+  roots. `bpf_check()` invokes it after the main and global-subprogram
+  verification passes. [Direct caller](/home/sasha/linux-
+  cve/kernel/bpf/verifier.c:5604) · [Verifier pass
+  order](/home/sasha/linux-cve/kernel/bpf/verifier.c:21637)
+- **5.3 Record:** The existing walker uses `bpf_find_subprog()`,
+  `round_up_stack_depth()`, and `bpf_subprog_is_global()`. The added
+  code reads the existing caller links and uses existing diagnostic
+  helpers on rejection. It adds no allocation or lock.
+- **5.4 Record:** I traced the userspace path from `bpf()` through
+  `BPF_PROG_LOAD`, `bpf_prog_load()`, and `bpf_check()` to the stack-
+  depth walk. The affected operation is program loading. [Syscall
+  dispatch](/home/sasha/linux-cve/kernel/bpf/syscall.c:6409) · [Verifier
+  entry from program load](/home/sasha/linux-
+  cve/kernel/bpf/syscall.c:3156)
+- **5.5 Record:** `sort_subprogs_topo()` already rejects a direct call
+  back to an active subprogram and explicitly skips a function-address
+  reference in that case. Other loops in the stack walker already use
+  the same `dinfo[tmp].caller` traversal. [Topological
+  check](/home/sasha/linux-cve/kernel/bpf/verifier.c:3185) · [Existing
+  ancestor walk](/home/sasha/linux-cve/kernel/bpf/verifier.c:5390)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, corroborated
+  by the Makefile. The checked-out verifier has the unchecked caller
+  assignment and the global frame reset. [Caller
+  assignment](/home/sasha/linux-cve/kernel/bpf/verifier.c:5508) · [Frame
+  reset](/home/sasha/linux-cve/kernel/bpf/verifier.c:5520)
+- **6.2 Record:** `git apply --check --verbose` passed against the
+  worktree with 20 lines of context. The index-only check also passed.
+  Both reported a nine-line offset. No backport edits were needed, and
+  the verifier file remained clean.
+- **6.3 Record:** Ancestry, path-limited history, and direct inspection
+  found no equivalent guard in this checkout. In particular, the earlier
+  topological check leaves the relevant reference case open.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT**, the BPF verifier. The local Makefile
+  builds the verifier and syscall implementation under
+  `CONFIG_BPF_SYSCALL`. [BPF build rules](/home/sasha/linux-
+  cve/kernel/bpf/Makefile:9)
+- **7.2 Record:** `git log -20 -- kernel/bpf` showed active maintenance,
+  including recent fixes to verifier stack arguments, callback lifetime,
+  and object references. The introducing diff and ancestry establish the
+  age of this particular bug.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Affected users are BPF program loaders on kernels with
+  the BPF syscall enabled. `add_subprogs()` rejects the required
+  subprogram operations when the loader lacks BPF capability. The local
+  capability check accounts for `CAP_BPF`, the `CAP_SYS_ADMIN` fallback,
+  and the applicable token namespace. [Verifier capability
+  gate](/home/sasha/linux-cve/kernel/bpf/verifier.c:2982) · [Token
+  capability check](/home/sasha/linux-cve/kernel/bpf/token.c:12)
+- **8.2 Record:** A qualifying recursive call graph can reach the stack
+  walk during verification. The failure follows from the graph and
+  accounting rules without a timing race. Its frequency in deployed
+  workloads is unverified.
+- **8.3 Record:** **High severity.** The reported failure is a program-
+  load syscall spinning indefinitely in kernel verification. The
+  author’s report and local control flow support that consequence. A
+  whole-machine lockup or panic was not established.
+- **8.4 Record:** **High benefit, low regression risk.** The patch
+  restores termination for the affected load. Its cost on valid programs
+  is proportional to active caller depth per traversed edge and confined
+  to verification. The guard’s placement preserves the existing
+  asynchronous-reference skip.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** The evidence for backporting is the locally present
+  bug, the author-observed hang, the bounded fix, clean application,
+  maintainer acknowledgment, and regression coverage. The trade-off is
+  extra verification work on deep call paths. I did not boot a patched
+  v7.3.6 kernel or verify an individual CI subtest log. The isolated
+  guard test and upstream suite result are the testing evidence used
+  here.
+- **9.2 Record:** I checked the six requested criteria against the local
+  stable rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Guard precedes the caller-link
+write. All 1,625 isolated cases passed, and upstream `test_progs`
+passed. |
+| Fixes a real user-affecting bug | PASS | The author encountered a hung
+load, and v7.3.6 contains the implicated code. |
+| Important issue | PASS | A program-load syscall can spin indefinitely.
+|
+| Small and contained | PASS | One verifier function, 21 added lines,
+one hunk. |
+| No new feature or API | PASS | Uses existing verifier state,
+diagnostics, and error handling. |
+| Applies to the local tree | PASS | Both worktree and index
+applicability checks succeeded. |
+
+- **9.3 Record:** No exception category is needed. The ordinary stable
+  rule for a hang applies.
+- **9.4 Record:** The fix has standalone value on v7.3.6 and can be
+  taken as written.
 
 **YES**
 
- .../bpf/prog_tests/skb_csum_complete.c        | 39 ++++++++++++++++
- .../selftests/bpf/progs/skb_csum_complete.c   | 46 +++++++++++++++++++
- 2 files changed, 85 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
- create mode 100644 tools/testing/selftests/bpf/progs/skb_csum_complete.c
+ kernel/bpf/verifier.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c b/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
-new file mode 100644
-index 0000000000000..919f24dbacd3d
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/skb_csum_complete.c
-@@ -0,0 +1,39 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <test_progs.h>
-+#include <network_helpers.h>
-+#include "skb_csum_complete.skel.h"
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index ec3e02ae6b98a..8af8d02332a41 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -5501,6 +5501,27 @@ static int check_max_stack_depth_subprog(struct bpf_verifier_env *env, int idx,
+ 			}
+ 		}
+ 
++		/*
++		 * sort_subprogs_topo() tolerates cycles in the call graph that
++		 * go through the address of a function being taken, since it
++		 * doesn't know what it is taken for. Such cycle is a recursion
++		 * unless it's an async callback, which are skipped above.
++		 * The main verification pass limits the depth of the recursion,
++		 * but it doesn't follow calls of global functions.
++		 */
++		for (tmp = idx; tmp >= 0; tmp = dinfo[tmp].caller) {
++			if (tmp != sidx)
++				continue;
++			verbose(env, "recursive call from %s() to %s()\n",
++				bpf_subprog_name(env, idx), bpf_subprog_name(env, sidx));
++			bpf_diag_program_structure(
++				env, i, "recursive subprogram call",
++				"Rewrite the recursion as an explicit bounded loop, or split the logic so subprogram calls do not form a cycle.",
++				"This call or callback would make the subprogram call graph recursive. "
++				"The verifier requires a finite, acyclic call graph so it can bound stack depth and analysis.");
++			return -EINVAL;
++		}
 +
-+static void run(struct bpf_program *prog, int expected_err)
-+{
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.data_in = &pkt_v4,
-+		.data_size_in = sizeof(pkt_v4),
-+		.repeat = 1,
-+		.flags = BPF_F_TEST_SKB_CHECKSUM_COMPLETE,
-+	);
-+	int err;
-+
-+	err = bpf_prog_test_run_opts(bpf_program__fd(prog), &topts);
-+	if (!ASSERT_EQ(err, expected_err, "test_run"))
-+		return;
-+	if (!expected_err)
-+		ASSERT_EQ(topts.retval, 0, "retval");
-+}
-+
-+void test_skb_csum_complete(void)
-+{
-+	struct skb_csum_complete *skel;
-+
-+	skel = skb_csum_complete__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "skel_open_and_load"))
-+		return;
-+
-+	if (test__start_subtest("change_tail_trim"))
-+		run(skel->progs.change_tail_trim, 0);
-+	if (test__start_subtest("change_tail_grow_write"))
-+		run(skel->progs.change_tail_grow_write, 0);
-+	if (test__start_subtest("store_no_recompute"))
-+		run(skel->progs.store_no_recompute, -EBADMSG);
-+
-+	skb_csum_complete__destroy(skel);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/skb_csum_complete.c b/tools/testing/selftests/bpf/progs/skb_csum_complete.c
-new file mode 100644
-index 0000000000000..644731a12dc87
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/skb_csum_complete.c
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+
-+SEC("tc")
-+int change_tail_trim(struct __sk_buff *skb)
-+{
-+	/*
-+	 * Drops CHECKSUM_COMPLETE. skb->csum still covers the trimmed bytes,
-+	 * which hold the non-zero tcp.urg_ptr of pkt_v4, so it no longer
-+	 * matches the packet.
-+	 */
-+	if (bpf_skb_change_tail(skb, skb->len - 4, 0))
-+		return 1;
-+	return 0;
-+}
-+
-+SEC("tc")
-+int change_tail_grow_write(struct __sk_buff *skb)
-+{
-+	__u8 val = 0xab;
-+
-+	/*
-+	 * Drops CHECKSUM_COMPLETE. The new bytes are zero and do not change
-+	 * the sum, but the write below can no longer update skb->csum.
-+	 */
-+	if (bpf_skb_change_tail(skb, skb->len + 4, 0))
-+		return 1;
-+	if (bpf_skb_store_bytes(skb, skb->len - 1, &val, sizeof(val),
-+				BPF_F_RECOMPUTE_CSUM))
-+		return 2;
-+	return 0;
-+}
-+
-+SEC("tc")
-+int store_no_recompute(struct __sk_buff *skb)
-+{
-+	__u8 val = 0xab;
-+
-+	/* skb stays CHECKSUM_COMPLETE, but skb->csum is not updated. */
-+	if (bpf_skb_store_bytes(skb, skb->len - 1, &val, sizeof(val), 0))
-+		return 1;
-+	return 0;
-+}
-+
-+char _license[] SEC("license") = "GPL";
+ 		/* store caller info for after we return from callee */
+ 		dinfo[idx].frame = frame;
+ 		dinfo[idx].ret_insn = i + 1;
 -- 
 2.53.0
 
