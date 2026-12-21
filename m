@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873512;
-	b=3okkPrKUcnhtgmEaz02rjzIp6aAJ0TEOQgnCh7k0Y6vlmDBgB7uhQoxdZWSabKgEaMFZ
-	 B8St/n9HHvvp0rP9UcXfzPwzWYjAxo3MyPFNylmrfhqAaZ2XsC2EV6snJta0Vnh4ZIZZL
-	 knF7/m0kg5WM3ZXq4FNvsBDWF4X8cT8v9hNJ2d3sQxH8dGB3aXA2bR9b2VUeD4mwiqbnc
-	 aHHb5sa++HEG+va8GCpBO4iHUpQ8GrPa8w/Xm7S1NNmk19VitBhmIGlp+ZRyeGqqsSd6a
-	 MqQwZO/cXy5suK0b3AD0qZlCzXF0MzI6E1L804B7XJjNneckgdMJACCb8H6mWjcF8WQ==
+	t=1797873618;
+	b=Hae6fMrzOcw3BX5eIDINC8qcXrfVxCjXRDMFoRlb/E1tBTi/E1t2or5Knxf+MZiV/0hk
+	 /2zGdAFpyTnkH/VZZYdoFNQkbeIUf3TyePaZWpyZkkTRFfezud50tTRXPmALVc7fSiZaN
+	 XtGdDika5vbXUTwE1MvYsV+nSkAafsB8fzsX4PaXHrNa+ybTdVTrjwXAj3pbY2rZemL90
+	 nkj3ZW1bz93IW48bwSi72FH6baPXb6762Iezf6WfXs4tuFU3aD0z25DD5riyGl8m4t1UI
+	 g1ni+7eUrcqL3vWGNxwlf0rnsw9lJN/UIuVh/XRENASJnIQ3oKmsXUIH6WfSRYB+eyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873618;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=U7+aBSO7IKCj/LI7yxL5iP1XDIRPLWM/8RGWy3LYmME=;
-	b=xRrJYKCFQOfLgZQ/0GvONVqru6bWo+cRhQ0bkt5EWwiNyWs5hDi8SJzK6Q5mJQjFjd6L
-	 QsWvrRFyyfD7QjaLz3fKuSVi/UDChUl1ZHZGh+g36MH8SnPcDw3KacyRZnyed39wTwh0l
-	 /3Ur1ZzHNelA/44zd8eQFKWfpsF1l1rmlAPiW/otoJChXZippdX0gf6y5EpqjhT8SchWl
-	 a4fHPugwoxxMoFuISLCd0DsgWEcp7gQN91b/eJLqb11MVXBuMh0oHf9qEpZ5qMTNQPZ7v
-	 ubuXxfabiuNylQS2HuF0f6v2tF3p+F8KLydXGDaTSP0TsoerHz5UdWLqhQ4y6wSMA9g==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=F4Jy2cNSh6awsFeWf1vpvlxorfxZ1Y1SYx0qRJOHhiw=;
+	b=jWwR29AGj47ZZN1fl9Kb17QPONpzkfCLcXn+QL3ceS2vLSiW4gclCg3NG4eGgTVGTrix
+	 w396bOg9Y+h+2GRuNMIiX2EFFup6KY2ykE8c3vDRDFItBkg1UWmxXOzZGR9bCJ2dcLQyy
+	 PaOhYQd/JdCmHuhHHK7jvhEPdCMuis4yYIoMCwIxGZUXLF/xNGdVK596gpMgaZbOm3m5x
+	 vCegN+sZ2gxYiWw8QnjghdYYGiV7N5KBunNXMdxEXsi9BbB/NQ8mgMDqqC2i+Ndp8046W
+	 L4I8/jtW5lVF9BQDyFSYR3LUABBhNTyQ9n31Qvamif7eYyfYHKbNWxquFA39t9MdOjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciE+esdi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kxbm5dy2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCA3606AB27;
-	Mon, 21 Dec 2026 17:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B38D606A64C;
+	Mon, 21 Dec 2026 17:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciE+esdi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEA51F00ACA;
-	Mon, 21 Dec 2026 17:18:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kxbm5dy2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FDFB1F000E8;
+	Mon, 21 Dec 2026 17:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873512;
-	bh=U7+aBSO7IKCj/LI7yxL5iP1XDIRPLWM/8RGWy3LYmME=;
+	s=k20260515; t=1797873618;
+	bh=F4Jy2cNSh6awsFeWf1vpvlxorfxZ1Y1SYx0qRJOHhiw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ciE+esdiA9cU3AiSDnv0IUDImYXQTsEldo3/TR2AJwmlz70i/iVhw1JRcW9gp1R2e
-	 eHj1/A4EwuBHv/yKsPHn5RlU3RRsVyaocIiqF7AkryuU2jjPedOLG33Pb3X5RRaNlH
-	 yKQgdpxoyCVO+LiT+mHAkylAf9f+5a1iGSlV98OfwJeLm2RG24T/Fl1uZkr08LP1cM
-	 gDV2p0AfOpQEUG8gogAHzC+z2U0H0JS5aYim0O0ntxQA9ZdzYBhoSRwfxiJ0CrtRC+
-	 pTzPltlQcyPxijN56/n1O9e3U369xAlsQ8BCV5zaSt03diyaAGSROnkrtk1PmtQpcy
-	 iUtm31k3cBk4w==
+	b=Kxbm5dy2paXQdUSYoUPH8JY1HrgCm4ZEdfxJnu2bahey8AT2Pm180jVVmKUBoR4Zb
+	 zpSL/bYcAJqOt6NObJiseMKLxZSCtIslrgjHZ0IhP0IKpZ2KV0RDr/d49BiPoVCm4k
+	 dBSpYhjrNWwSiyAwahQLTKRhzxoWi62rmcAbBQm5cnnbHZG60+1VbfmWGLeO74iQW9
+	 cgPKsnLP/RHV0d/xKQwd6GFHZHhdZKFGpNRq9tTKj+BjBYiV5qHAL+J56i9AxZ4pQ9
+	 yIvXoTOBQTepqYXHpYZ6aILDLET0Kx76rLAB6+srO0OwTOGHstarUyxbY9ZfRwscSt
+	 ytlcBHNSuACKg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johan Almbladh <johan.almbladh@anyfinetworks.com>,
+Cc: Woojin Ji <random6.xyz@gmail.com>,
 	Alexei Starovoitov <ast@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
 	andrii@kernel.org,
-	paulburton@kernel.org,
-	tsbogend@alpha.franken.de,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
 	bpf@vger.kernel.org,
-	linux-mips@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] bpf, mips: Add JIT support for unconditional BSWAP
-Date: Mon, 21 Dec 2026 11:51:25 -0500
-Message-ID: <20261221171316.1184659-170-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test out-of-range index bits in bpf_get_func_arg()
+Date: Mon, 21 Dec 2026 11:52:23 -0500
+Message-ID: <20261221171316.1184659-228-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,331 +71,266 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
+From: Woojin Ji <random6.xyz@gmail.com>
 
-[ Upstream commit 89d8e19811f2b18c273fe4056d193e82afaa6e1a ]
+[ Upstream commit 38dbc3047a2fa706f6b4485679eb5eb62ff55b87 ]
 
-The unconditional BSWAP instruction from the eBPF v4 ISA was not
-implemented. This caused programs using the instruction to fall
-back to the interpreter.
+The inlined expansion of bpf_get_func_arg() bounds-checks only the low 32
+bits of the index, so a helper prototype that keeps the upper bits of the
+index is needed to reach it.
 
-Implement the unconditional BSWAP instruction.
+Add check_wide_index() and call it from the fexit and tp_btf tests. It
+drives the helper with indices that have upper bits set and with indices
+whose low 32 bits are out of range, and it checks that the destination is
+left untouched when the helper reports -EINVAL. Without the previous patch
+the wide index is shifted as 64-bit and the load uses an address far
+outside the context.
 
-Signed-off-by: Johan Almbladh <johan.almbladh@anyfinetworks.com>
+Signed-off-by: Woojin Ji <random6.xyz@gmail.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20260925231932.1063678-2-johan.almbladh@anyfinetworks.com
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+Link: https://patch.msgid.link/20261018-get-func-arg-v2-2-048848b3eddf@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `89d8e19811f2` to the checked-out Linux v7.3.6 tree.** Both
-MIPS JITs reject an unconditional byte swap that the local verifier
-accepts. When interpretation is available, the whole program falls back
-to the interpreter. With `CONFIG_BPF_JIT_ALWAYS_ON=y`, an otherwise
-valid program containing that instruction fails to load with
-`-ENOTSUPP`. The eight-line fix removes that failure. Both patched
-backends cross-compiled successfully. [Runtime
-selection](/home/sasha/linux-cve/kernel/bpf/core.c:2671) · [Patch with
-v7.3.6 context](/tmp/mips-bswap-review.awtWTp4T/bswap-v7.3.6.patch)
+I recommend backporting this to 7.3.6 (YES). It's the regression test
+for a fix this tree already has, and it applies cleanly.
 
-### Phase 1 — Commit message
+**The fix it tests is already here.** The companion patch is
+`1c1dda9ba9f3a ("bpf: Zero-extend the index in inlined
+bpf_get_func_arg()")`. It was backported as `85f8579916b99` and first
+shipped in v7.3.6. `kernel/bpf/fixups.c:2333` already has
+`BPF_ALU32_IMM(BPF_LSH, BPF_REG_2, 3)`. That fix closes a real verifier
+hole. The inlined helper checked only the low 32 bits of the index, then
+shifted all 64 bits to compute the address. An index like `1ULL << 32`
+passed the check as index 0, and the load then read from `ctx + (1ULL <<
+35)`, far outside the context.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `bpf, mips`. Action `Add`. The stated intent
-is to implement native code generation for unconditional BSWAP. |
-| 1.2 Tags | `Signed-off-by: Johan Almbladh
-<johan.almbladh@anyfinetworks.com>` and `Signed-off-by: Alexei
-Starovoitov <ast@kernel.org>`. The `Link` trailer points to the
-[original submission](https://patch.msgid.link/20260925231932.1063678-2-
-johan.almbladh@anyfinetworks.com). These are the complete trailers. |
-| 1.3 Body | The author identifies a missing eBPF v4 instruction in the
-MIPS JIT and reports interpreter fallback. The message gives no kernel
-release, crash, or individual user report. |
-| 1.4 Hidden fix | The subject describes added support. The local
-runtime establishes a functional consequence beyond the reported
-fallback: configurations that require JIT compilation reject the program
-load. [JIT requirement](/home/sasha/linux-cve/kernel/bpf/core.c:130) ·
-[Load failure](/home/sasha/linux-cve/kernel/bpf/core.c:2705) |
+**It applies cleanly.** The local test file is byte-identical to the
+file this patch was written against, and `git apply --check` passes.
 
-### Phase 2 — Diff
+**It runs as-is here.** The harness already checks the two result
+variables the test feeds into. Both traced functions exist in this tree
+and are called with arguments 2 and 3, which the test assumes.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `arch/mips/net/bpf_jit_comp32.c` and
-`arch/mips/net/bpf_jit_comp64.c` each gain four lines in `build_insn()`.
-Eight insertions, zero deletions, two backend implementations of the
-same operation. |
-| 2.2 Hunk behavior | On MIPS32, opcode `BPF_ALU64 \| BPF_END` goes from
-the unknown-opcode path to `emit_bswap_r64(ctx, dst, imm)` on a register
-pair. On MIPS64, the same change dispatches to the native 64-bit
-register helper. Both hunks affect compilation during program load.
-[MIPS32 dispatch](/home/sasha/linux-
-cve/arch/mips/net/bpf_jit_comp32.c:1634) · [MIPS64
-dispatch](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp64.c:803) |
-| 2.3 Mechanism | This is an opcode-dispatch omission. The verifier
-accepts widths 16, 32, and 64. The ISA specifies an unconditional swap
-for the `ALU64` encoding, so the new case correctly bypasses the host-
-endian test used by the adjacent conversion instructions.
-[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:19282) · [ISA
-definition](/home/sasha/linux-
-cve/Documentation/bpf/standardization/instruction-set.rst:438) |
-| 2.4 Quality | Both backends already use the selected helper for byte
-swapping. Each local helper is byte-identical to its counterpart in the
-candidate’s upstream parent. The verifier limits the immediate to the
-widths those helpers implement. Regression risk is low. |
+**There is precedent in this branch.** 31 commits since v7.3 touch the
+BPF selftests, and that includes fix-plus-test pairs. One pair is from
+the same author: `69fdbe63e1691` with its test `e693da913d2cd`.
 
-### Phase 3 — Git history
+**Risk is effectively zero.** It is 36 added lines in one test program
+and touches no kernel code.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | Blame traces the adjacent endian cases to
-`eb63cfcd2ee8` on MIPS32 and `fbc802de6b10` on MIPS64, both first
-released in v5.16. The support gap began in v6.6, when `0845c3db7bf5`
-introduced unconditional BSWAP in the verifier and interpreter. That
-commit is an ancestor of local `HEAD`. |
-| 3.2 Fixes trailer | The candidate has no `Fixes` trailer. The
-introduction above was established from the interpreter change and
-release-tag ancestry. |
-| 3.3 Related changes | Local history includes `8110ba0977787`, which
-corrected zero extension for 16- and 32-bit swaps on older MIPS64 CPUs.
-The corrected helper is present. The candidate was submitted as patch 1
-of 2. |
-| 3.4 Author | Johan Almbladh is a listed MIPS BPF JIT maintainer,
-authored both backend introductions, and authored the MIPS64 zero-
-extension fix. Alexei Starovoitov is a listed BPF core maintainer and
-the candidate’s committer. [MIPS JIT maintainers](/home/sasha/linux-
-cve/MAINTAINERS:4851) · [BPF core maintainers](/home/sasha/linux-
-cve/MAINTAINERS:4918) |
-| 3.5 Dependencies | The existing local emitters supply everything the
-new cases call. Upstream signed-division work changed an adjacent call’s
-arguments, which affects textual patch context. Neither that work nor
-the companion jump patch is required to compile the backport. |
+---
 
-### Phase 4 — Mailing list
+## Phase 1: Commit message
+- **1.1** Subject: `selftests/bpf`, verb "Test". It adds coverage for
+  out-of-range index bits in `bpf_get_func_arg()`. It is a test, not a
+  code fix.
+- **1.2** Tags: Signed-off-by Woojin Ji (author) and Alexei Starovoitov
+  (BPF maintainer); Acked-by Jiri Olsa; Link to the v2 patch 2/2
+  message. There is no Fixes:, Reported-by: or Cc: stable.
+- **1.3** The body says the helper's inlined form checks only the low 32
+  bits of the index. Without the previous patch, a wide index is shifted
+  as a 64-bit value and the load lands far outside the context. The test
+  sends indices with high bits set. It checks that low-32 in-range
+  values select arguments 0 and 1, and that out-of-range values return
+  -EINVAL without writing to the destination.
+- **1.4** This is not a hidden fix. It only verifies `1c1dda9ba9f3a`.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch ID. Its
-revision search found v1 only. The retrieved thread contains the cover
-letter and two patches, with no reviewer objection or stable nomination.
-The author reported zero `test_bpf` failures across 12 QEMU targets
-covering MIPS32 and MIPS64, r1/r2/r6, and both byte orders. The tested
-configuration included the series and an additional MEMSX patch. [Series
-cover letter](https://lore.kernel.org/bpf/20260925231932.1063678-1-
-johan.almbladh@anyfinetworks.com/) |
-| 4.2 Review recipients | `b4 dig -w` confirmed that the submission
-included MIPS JIT co-maintainer Paul Burton, BPF maintainers Alexei
-Starovoitov and Daniel Borkmann, and the BPF, Linux MIPS, and kernel
-mailing lists. The thread contains no independent `Reviewed-by` or
-`Tested-by`. |
-| 4.3 Bug report | The commit link resolves to the patch submission. The
-retrieved thread supplies author testing but no separate bug report or
-affected-user count. |
-| 4.4 Series context | Patch 2, `f4f496decae1`, implements `JMP32_JA`.
-Its diff concerns jump handling. The isolated BSWAP backport built
-without it or MEMSX. [Companion patch](https://lore.kernel.org/bpf/20260
-925231932.1063678-3-johan.almbladh@anyfinetworks.com/) |
-| 4.5 Stable discussion | Exact-subject searches returned no match on
-the stable list. A broader MIPS byte-swap search found discussion of the
-separate MIPS64 zero-extension fix. I found no stable-specific technical
-objection to this candidate. |
+## Phase 2: The diff
+- **2.1** One file,
+  `tools/testing/selftests/bpf/progs/get_func_args_test.c`, +36/-0. It
+  adds a function-pointer alias `bpf_get_func_arg_wide` and a helper
+  `check_wide_index()`. Two programs now call it: `test2` (fexit) and
+  `tp_test2` (tp_btf).
+- **2.2** Before the change, only indices 0, 1 and 2 were tested. After
+  it, eight more checks run with bit 32 or bit 59 set: four in range and
+  four out of range.
+- **2.3** It is regression coverage for an out-of-bounds read reachable
+  from the verifier.
+- **2.4** It is test-only with no runtime kernel risk. Its only
+  weakness: it could fail in a tree that lacks the fix, and this tree
+  has the fix.
 
-### Phase 5 — Code semantics and reachability
+## Phase 3: Git history
+- **3.1** The local file's last change is `c1eee8d1e84fd`. Its blob
+  `1bf47f64d0967` matches the parent of `38dbc3047a2fa` in linux-next
+  exactly.
+- **3.2** The companion's Fixes: target is `f92c1e183604`, first in
+  v5.17-rc1, and it is an ancestor of HEAD.
+- **3.3** The series has two patches: the fix (1/2) and this test (2/2).
+  The fix is already in this tree as `85f8579916b99`, so no other
+  prerequisites are needed.
+- **3.4** The author has an earlier fix-plus-test pair in this tree
+  (`69fdbe63e1691` and `e693da913d2cd`). This series was applied by
+  Alexei Starovoitov, the BPF maintainer.
+- **3.5** The only dependency is the fix, which is present.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The modified function is `build_insn()` in each
-backend. The MIPS networking Makefile selects the implementation for the
-configured word size. [Backend selection](/home/sasha/linux-
-cve/arch/mips/net/Makefile:4) |
-| 5.2 Callers | The shared `build_body()` calls `build_insn()` for each
-instruction and propagates a negative return. `bpf_int_jit_compile()`
-calls `build_body()` and returns the program without setting `jited`
-when that pass fails. [Caller](/home/sasha/linux-
-cve/arch/mips/net/bpf_jit_comp.c:871) · [Compilation failure
-path](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp.c:941) |
-| 5.3 Callees | For 16- and 32-bit swaps, MIPS32 clears the upper
-register and MIPS64 zero-extends the result. Each backend has an
-existing full-width swap implementation for 64 bits. [MIPS32
-helper](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp32.c:599) ·
-[MIPS64 helper](/home/sasha/linux-
-cve/arch/mips/net/bpf_jit_comp64.c:274) |
-| 5.4 Userspace reachability | The ordinary single-program path is
-`BPF_PROG_LOAD` → `bpf_prog_load()` → `bpf_check()` →
-`__bpf_prog_select_runtime()` → `bpf_prog_jit_compile()` → MIPS JIT.
-Runtime selection returns `-ENOTSUPP` when JIT compilation is required
-and `jited` remains clear. This error propagates to the loader. [Load
-entry](/home/sasha/linux-cve/kernel/bpf/syscall.c:6410) · [Verifier
-handoff](/home/sasha/linux-cve/kernel/bpf/verifier.c:21746) · [Runtime
-decision](/home/sasha/linux-cve/kernel/bpf/core.c:2705) |
-| 5.5 Similar patterns | The local x86 JIT routes the unconditional
-encoding to its byte-swap implementation. The local interpreter
-explicitly implements all three widths. Both corroborate the MIPS
-dispatch change. [x86 JIT](/home/sasha/linux-
-cve/arch/x86/net/bpf_jit_comp.c:2197) · [Interpreter](/home/sasha/linux-
-cve/kernel/bpf/core.c:2141) |
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds the series `[PATCH bpf v2 0/2]` dated
+  2026-10-18; v2 was applied. It was posted against `bpf`, the fixes
+  tree.
+- **4.2** Recipients included the BPF maintainers and reviewers (ast,
+  daniel, andrii, eddyz87, jolsa, yonghong, martin.lau, song), plus
+  linux-kselftest and LKML.
+- **4.3** There is no bug report. The thread has one reply from the bpf-
+  ci AI bot on patch 1/2. It questions only a changelog statement about
+  the raw_tp bound. It confirms the code is correct and that the shifted
+  value fits in 32 bits.
+- **4.4** There are no NAKs. The patchwork bot confirmed that both
+  patches were applied.
+- **4.5** I found no stable-specific discussion.
 
-### Phase 6 — Local applicability
+## Phase 5: Code analysis
+- **5.1** Functions touched: `check_wide_index()` (new), `test2`,
+  `tp_test2`.
+- **5.2** The results are checked by
+  `prog_tests/get_func_args_test.c:40` (test2) and `:44` (test6).
+- **5.3** Traced functions: `bpf_fentry_test2(int a, u64 b)`, called
+  with 2 and 3 in `net/bpf/test_run.c:705`, and
+  `trace_bpf_testmod_fentry_test2_tp` in `bpf_testmod.c:537`. Both exist
+  locally and match the test's assumptions.
+- **5.4** Both program types are TRACING programs, so both hit the
+  inlined expansion in `bpf_do_misc_fixups()`. The fexit path reads the
+  argument count from `ctx-8`; the raw_tp path uses the BTF argument
+  count minus one.
+- **5.5** Not applicable; this is a test.
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. Both backend files and their swap helpers exist. Both
-dispatch switches lack opcode `0xd7`. |
-| 6.2 Backport difficulty | Plain `git apply --check` rejected both
-upstream hunks because of the adjacent arithmetic calls. A three-way
-merge resolved both files cleanly. I verified that its output adds
-exactly the intended four lines per file, refreshed the patch context,
-and cross-compiled both resulting objects. [Verified v7.3.6
-patch](/tmp/mips-bswap-review.awtWTp4T/bswap-v7.3.6.patch) |
-| 6.3 Related fixes | The local MIPS64 zero-extension fix corrects the
-value emitted by the helper. Inspection of the switches and path-limited
-history confirmed that the unconditional instruction still cannot reach
-that helper in this checkout. |
+## Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The fixed code is present at
+  `kernel/bpf/fixups.c:2317-2336`.
+- **6.2** It applies cleanly (`git apply --check` passes).
+- **6.3** The fix is already applied as `85f8579916b99`. This test is
+  the missing coverage for it.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
+- **7.1** BPF selftests. Coverage for the BPF verifier, which is
+  important for security.
+- **7.2** It is active in stable: 31 commits since v7.3 touch the BPF
+  selftests.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by the requested classification. The
-change is confined to the architecture-specific MIPS eBPF JIT. Its load
-failure matters to users of that backend. |
-| 7.2 Activity | The last 20 local `arch/mips/net` history entries
-include the MIPS64 byte-swap correction, a MIPS32 jump correction, JIT
-interface updates, and CPU errata work. The backends remain maintained.
-|
+## Phase 8: Impact and risk
+- **8.1** It affects only people running the BPF selftests, such as
+  stable CI and distribution testing.
+- **8.2** Not applicable; no runtime trigger.
+- **8.3** The benefit is regression detection for an out-of-bounds
+  kernel read, which is serious if the fix ever regresses in this
+  branch.
+- **8.4** Benefit is moderate and risk is effectively zero.
 
-### Phase 8 — Impact and risk
+## Phase 9: Synthesis
+- **9.1** For: the fix it tests is in this tree, it applies cleanly, the
+  maintainer applied it and Jiri Olsa acked it, the branch already takes
+  this kind of pair, and it has no runtime impact. Against: it fixes
+  nothing on its own. Open question: I did not build or run the test
+  locally.
+- **9.2** Stable rules:
+  1. Correct and tested: PASS (reviewed and acked).
+  2. Real bug: PASS (it covers a real fix that this tree has).
+  3. Important: PASS (it guards a fix for an out-of-bounds read).
+  4. Small: PASS (+36 lines, one file).
+  5. No new features: PASS (test only).
+  6. Applies: PASS (verified).
+- **9.3** It falls under "selftest accompanying a backported fix".
+- **9.4** YES.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | MIPS32 and MIPS64 systems using the eBPF JIT. MIPS
-selects `HAVE_EBPF_JIT` when `CPU_MICROMIPS` is disabled. I confirmed
-that both tested MIPS configurations accept
-`CONFIG_BPF_JIT_ALWAYS_ON=y`. [MIPS Kconfig](/home/sasha/linux-
-cve/arch/mips/Kconfig:71) · [BPF Kconfig](/home/sasha/linux-
-cve/kernel/bpf/Kconfig:58) |
-| 8.2 Trigger | An otherwise valid program reaches the JIT with an
-unconditional BSWAP. The failure is deterministic. An unprivileged
-caller can reach this path with an allowed program type, such as a
-socket filter, when system policy permits unprivileged BPF. Deployment
-frequency is unknown. [Load permission checks](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:2983) |
-| 8.3 Severity | **MEDIUM.** An affected program cannot load when the
-JIT is mandatory. With an available interpreter and fallback permitted,
-it can still execute with the specified byte-swap semantics. The
-evidence establishes a load failure and loss of native execution. |
-| 8.4 Risk–benefit | **High benefit for affected JIT-required loads, low
-regression risk.** The patch restores a valid operation through tested
-emitters and changes dispatch for one opcode. That functional benefit
-justifies the small backport. |
-
-### Phase 9 — Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** deterministic load failure, existing ISA
-semantics, corrected local helpers, author-reported QEMU coverage, and
-successful local cross-compilation. **Against:** architecture-specific
-reach, working fallback for eligible programs, and minor context drift.
-**Unverified:** field prevalence and runtime execution of this isolated
-backport on v7.3.6 hardware or QEMU. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Verified dispatch
-and helper semantics, upstream emulation results, and local builds. **2.
-Real user-visible bug — PASS.** A valid program load can fail. **3.
-Important issue — PASS.** A supported JIT-required configuration loses
-the ability to load affected programs. **4. Small and contained —
-PASS.** Eight insertions in two backend switches. **5. No new feature or
-API — PASS.** The userspace opcode and its meaning already exist in this
-tree. **6. Applies locally — PASS.** The context-adjusted patch passes
-`git apply --check` and builds. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | No exception category is needed. The ordinary
-functional-fix criterion applies. |
-| 9.4 Decision basis | Restoring successful program loads on JIT-
-required MIPS kernels is sufficient reason to backport the two dispatch
-cases independently. |
-
-### Verification
-
-- **Phase 1.** Located the exact subject on `origin/master` and
-  inspected the commit object, body, author, committer, and trailers
-  with `git show`.
-- **Phase 2.** Inspected the diff, both local switches, both swap
-  helpers, the shared narrow-width emitter, the verifier’s width check,
-  and the ISA definition. The candidate adds four lines per file.
-- **Phase 3.** Ran line-limited `git blame`, path-limited file and
-  author histories, `git show` on the ISA and helper fixes, and `git
-  merge-base --is-ancestor` against release tags and `HEAD`. Checked
-  maintainer roles against `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then fetched the
-  full three-message thread with `b4 mbox`. Direct web fetches failed,
-  but the retrieved mbox supplied the submissions and test report.
-  Queried the stable archive by exact subject and broader terms. The
-  local `lib/test_bpf.c` and the candidate revision each contain eight
-  unconditional BSWAP test cases. [Local test cases](/home/sasha/linux-
-  cve/lib/test_bpf.c:8137)
-- **Phase 5.** Semcode was unavailable. Traced callers, error
-  propagation, interpreter handling, and sibling backend dispatch
-  directly in the local source.
-- **Phase 6.** Confirmed the exact kernel tag and Makefile version.
-  Tested the original diff, reduced-context application, and three-way
-  merging on temporary copies. Verified the merged files byte-for-byte
-  against the copies used to build. The refreshed patch passed `git
-  apply --check --whitespace=error`.
-- **Phase 7.** Checked the architecture Makefile, `MAINTAINERS`, and the
-  last 20 path-limited subsystem history entries.
-- **Phase 8.** Verified the syscall permission gates and JIT-required
-  error path. Enabled `BPF_JIT_ALWAYS_ON` in temporary configurations
-  derived from `econet_en751221_defconfig` and `loongson3_defconfig`.
-  Clang produced the patched big-endian MIPS32 and little-endian MIPS64
-  objects.
-- **Phase 9.** Applied the local stable rules to the verified load
-  failure, exact diff, and test evidence. The local checks cover
-  compilation. Runtime coverage comes from the author’s combined-series
-  QEMU tests.
+## Verification
+- [Phase 1] Read the full commit `38dbc3047a2fa` in `linux-next/master`.
+  Its parent is `1c1dda9ba9f3a`, the fix.
+- [Phase 2] Reviewed the diff: one file, +36 lines, two call sites
+  added.
+- [Phase 3] `git merge-base --is-ancestor f92c1e183604 HEAD`: present,
+  first in v5.17-rc1.
+- [Phase 3] Found the local backport of the fix, `85f8579916b99`, with
+  `[ Upstream commit 1c1dda9ba9f3a... ]`. `git describe --contains`
+  gives `v7.3.6~517`.
+- [Phase 3] `git rev-parse` showed the local test file and the upstream
+  parent have the same blob, `1bf47f64d0967`.
+- [Phase 3] Same author's earlier pair `69fdbe63e1691` + `e693da913d2cd`
+  is present in this tree.
+- [Phase 4] `b4 dig -a` found series v2 0/2 dated 2026-10-18. The saved
+  thread has one bpf-ci bot reply, which questions only the changelog
+  and confirms the code. The patchwork bot reports both patches applied.
+- [Phase 5] Grep confirmed the harness assertions (lines 40 and 44),
+  `bpf_fentry_test2(2, 3)` in `test_run.c`, and the testmod tracepoint.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `fixups.c:2333` already
+  has the 32-bit shift. `git format-patch | git apply --check` passed.
+- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/bpf` lists 31
+  commits, including fix-plus-test pairs.
+- UNVERIFIED: I did not build or run the selftest on this tree. The pass
+  expectation rests on the identical test file and the fix being
+  present.
 
 **YES**
 
- arch/mips/net/bpf_jit_comp32.c | 4 ++++
- arch/mips/net/bpf_jit_comp64.c | 4 ++++
- 2 files changed, 8 insertions(+)
+ .../selftests/bpf/progs/get_func_args_test.c  | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp32.c
-index 15a2a153dc873..c181cdc83f8fe 100644
---- a/arch/mips/net/bpf_jit_comp32.c
-+++ b/arch/mips/net/bpf_jit_comp32.c
-@@ -1631,6 +1631,10 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
- 	case BPF_ALU64 | BPF_MOD | BPF_X:
- 		emit_divmod_r64(ctx, dst, src, BPF_OP(code));
- 		break;
-+	/* dst = bswap(dst) */
-+	case BPF_ALU64 | BPF_END:
-+		emit_bswap_r64(ctx, dst, imm);
-+		break;
- 	/* dst = htole(dst) */
- 	/* dst = htobe(dst) */
- 	case BPF_ALU | BPF_END | BPF_FROM_LE:
-diff --git a/arch/mips/net/bpf_jit_comp64.c b/arch/mips/net/bpf_jit_comp64.c
-index 6681ccac9dd9e..ce5f0a82288a2 100644
---- a/arch/mips/net/bpf_jit_comp64.c
-+++ b/arch/mips/net/bpf_jit_comp64.c
-@@ -800,6 +800,10 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
- 	case BPF_ALU64 | BPF_MOD | BPF_X:
- 		emit_alu_r64(ctx, dst, src, BPF_OP(code));
- 		break;
-+	/* dst = bswap(dst) */
-+	case BPF_ALU64 | BPF_END:
-+		emit_bswap_r64(ctx, dst, imm);
-+		break;
- 	/* dst = htole(dst) */
- 	/* dst = htobe(dst) */
- 	case BPF_ALU | BPF_END | BPF_FROM_LE:
+diff --git a/tools/testing/selftests/bpf/progs/get_func_args_test.c b/tools/testing/selftests/bpf/progs/get_func_args_test.c
+index 1bf47f64d0967..9b0beb58d88d5 100644
+--- a/tools/testing/selftests/bpf/progs/get_func_args_test.c
++++ b/tools/testing/selftests/bpf/progs/get_func_args_test.c
+@@ -6,6 +6,40 @@
+ 
+ char _license[] SEC("license") = "GPL";
+ 
++/* Keep the upper index bits: the inlined expansion must truncate them. */
++static long (*bpf_get_func_arg_wide)(void *ctx, __u64 n, __u64 *value) =
++	(void *)BPF_FUNC_get_func_arg;
++
++/* Both traced functions are called with arguments 2 and 3. */
++static __always_inline int check_wide_index(void *ctx)
++{
++	__u64 a = 0, z = 0xdeadbeefdeadbeefULL;
++	__s64 err;
++	int ok = 1;
++
++	/* The index is truncated to u32, so these select arguments 0 and 1. */
++	err = bpf_get_func_arg_wide(ctx, 1ULL << 32, &a);
++	ok &= err == 0 && ((int)a == 2);
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 1, &a);
++	ok &= err == 0 && a == 3;
++	err = bpf_get_func_arg_wide(ctx, 1ULL << 59, &a);
++	ok &= err == 0 && ((int)a == 2);
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 1, &a);
++	ok &= err == 0 && a == 3;
++
++	/* Out of range: -EINVAL and no store into the destination. */
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 2, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 32) | 0xffffffffULL, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 2, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++	err = bpf_get_func_arg_wide(ctx, (1ULL << 59) | 0xffffffffULL, &z);
++	ok &= err == -EINVAL && z == 0xdeadbeefdeadbeefULL;
++
++	return ok;
++}
++
+ __u64 test1_result = 0;
+ SEC("fentry/bpf_fentry_test1")
+ int BPF_PROG(test1)
+@@ -63,6 +97,7 @@ int BPF_PROG(test2)
+ 	/* return value */
+ 	err = bpf_get_func_ret(ctx, &ret);
+ 	test2_result &= err == 0 && ret == 5;
++	test2_result &= check_wide_index(ctx);
+ 	return 0;
+ }
+ 
+@@ -162,6 +197,7 @@ int BPF_PROG(tp_test2)
+ 	/* not valid argument */
+ 	err = bpf_get_func_arg(ctx, 2, &z);
+ 	test6_result &= err == -EINVAL;
++	test6_result &= check_wide_index(ctx);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
