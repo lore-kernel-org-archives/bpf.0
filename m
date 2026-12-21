@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846455;
-	b=39NWNMgd5yJ/Syen+c6FZqV0cqdO8diJCct7uaWCL8+Fq+nP5k3Rui3g1MVUX/8NrA+n
-	 L+OnyJGSJCfTRdIzGZMCgnwFURDDHbHAw/vdJw9htfTmq7Km9T/qvrJ+4OGEjIpSRLboe
-	 aOj9tdeykvwiCZwg6fx3S2VtvvKsh/U+I5Im0U5D42GJ9nWFHbo4M8qHVLz37gnk47G8K
-	 asCA8OJRbK8gLhtS8RtBEblvf+iyuOkiL14QvhwghgG4IOy3ybI3xQP77pTps3+vAcgwQ
-	 Qje63lUJ9BMxv8KsXMuBlDX3pA2S8zB6P93YgGMsenLlen14s/xjK/m/NUAvZsYffGg==
+	t=1797847058;
+	b=Xgb7KRIjNuF5hiJChP1fg2KFtBMC8w/TwuCYyofCpf7YGzHinqihgYYCnhx4hEsbFkwI
+	 XkFBYU3OM+v34F3H4vPv+jsIKg9SKcX5l6geKrvZ8lYUkXAJkDnEfNpnpMjspWO3aQNU0
+	 eF8lZw0m3rgi6PFBN1U6UWbRnvx+L9L9CfEGvvPUaDMZ4+aFJ2jjwKGyLNGkl2O9pmuU/
+	 KTx0lShyq79atDqAXm6/G19jfK/G3GR1hKF/U22TKHiqTKfPyEjdCiE/08znssy0dC5AI
+	 q/3ETmTABqd91CFXtQFpFoofjXXJp+K95VuLayE+80bPATkK00ipjk1MOFNdU8uLKJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846455;
-	h=DMARC-Filter:DKIM-Signature:References:Subject:Message-Id:
-	 Content-Transfer-Encoding:In-Reply-To:X-Original-From:To:Cc:
-	 X-Lms-Return-Path:X-Mailer:Date:Mime-Version:Content-Type:From;
-	bh=OAx3cN9D+n9aflyihbMJPoZhikgh7uxiEbNgpMd/1h0=;
-	b=QhRhV2LsgLZjz1TX9vHtdvm47UN4kRjQxAYciyAjeHKF/B8g+WLvtnnB+0eJXeOzq12C
-	 NAaCZqO4X0wNcHxaxWalNyxCKPDiduRVI7CM4MYc2xHqZA4CQrc2vBCaylfGhO0Ku5Lm1
-	 C0t0kZ4erks4eTqzVsrQollNnEDaruJ4xcgOo6yusFfNqhbrSYa2wHKVAl9hBT5CZ8Eb1
-	 vMZJzBhKtmOJr3CbYZ3DRMq87mFUHO/97HIhOfkm/G3C1n+EEQ5AZorUbjtl6XaukbxLL
-	 tRVyJDVq8XM1StEdr1/XMNNESieOWuPDsqK2+jeaPmS+sDNlHzfHJ35wdq++JbhEWHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847058;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=wRqPROV17kQwIxcEpmgX9gfoqAZsLOJmPnCEsG4DVVE=;
+	b=BXSvaEw03610iWCuwTPLVmEKJvvUnD1f0Xpjn8DcTAK8BnTwPfbrqETHWTDLSa/Lh07i
+	 +g8wQ4JHucgg7Oj/9gO+CKnK0764Ee/PeokyG1cdAMF+KnJ7htjOmPAWKaGf9KwlVG5J4
+	 FLCvPM0mIvNs7PqnbUF8T0MTrZ6na67oYRgwrPm3B0vMpnwOfMkkWYB1f1yG5g9XlQWKA
+	 HtyB3cuqDA5OTT2My+uaGrxGDNw0A97U/4eXvMUJOirsAYCmwS5jRR5Q5Eqtf9O08N3su
+	 fLaPlUwEc5Rwa3idtVQBCYUnTZQhY4IsDl9KTkD0xDNWJ56jJKN87V/uz3AmLcmIp1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ImBTxQFw;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J6p5fn2F;
+	arc=none smtp.remote-ip=95.215.58.112
+Received: from mta1.migadu.com (out-112.mta1.migadu.com [95.215.58.112])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C95D606A31A
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 09:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C95D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 001E0606A31A
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 09:57:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 001E0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ImBTxQFw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797846450; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=OAx3cN9D+n9aflyihbMJPoZhikgh7uxiEbNgpMd/1h0=;
- b=ImBTxQFw0/87LZxyssAtidPgiU4o3+Qdj1LA1AWqo0Su5VHv7fThjugOdT93ULO2G6Uk3O
- gIk3ilFrddhHPDNSqT43x2koXvK8335U2j9r7Mf3y9I7Uz0sX4GD5B1WXAuUgXc6G98hwQ
- CyK0W1PgORjAkO1lnaWxKXjVVRRERDwwr8DUfnh9/mqrrurSc90Y7d5UQHDZ8VCmYZUpu9
- 4vX/kHhW8kLK+oxjGj3nCMQUGVivS73bLdovzZMZQWlFt6eBPoyc/PoRnFDINxutIhVvEn
- T8m6Vjb5twlXWknEXUYie06rae/vsNdOBU9tzRn2CNRSdWbIMFmJp70SLLdQsw==
-References: <cover.1797845576.git.zhouchuyi@bytedance.com>
-Subject: [RFC PATCH v2 4/4] cgroup/rstat: Stagger concurrent scans of per-CPU backlogs
-Message-Id: <07069881d56a43be24d2183032455c4831e5aeba.1797845576.git.zhouchuyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <cover.1797845576.git.zhouchuyi@bytedance.com>
-X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
-To: <tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
-Cc: <shakeel.butt@linux.dev>, <jp.kobryn@linux.dev>, <yosry@kernel.org>, 
-	<ast@kernel.org>, <cgroups@vger.kernel.org>, <bpf@vger.kernel.org>, 
-	"Chuyi Zhou" <zhouchuyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b28f5b0+5b4283+vger.kernel.org+zhouchuyi@bytedance.com>
-X-Mailer: git-send-email 2.20.1
-Date: Mon, 21 Dec 2026 17:46:07 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J6p5fn2F
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=J1ESGkT3YlWi8Ak0bzIMowu9x1hcZcTUNnOM4VQadrI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797847055; v=1; x=1798451855;
+ b=J6p5fn2FDkClA1RfU40++eYRVAA8ed+Vf8BUnu3DIVIP3aXTxna9Zbk/7fZoUkhOupALK+Px
+ JGvGGPGOLiLHMx15k8vRgINAScoOfzbY5ufHtxPKGNCR4F2ZBgWqOC42NoJHpqwLFrERZPT6wjO
+ RSUP33ELQmIL2rRWd8FvyDZo=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 757af507f9034213;
+	Mon, 21 Dec 2026 09:57:35 +0000
+X-Mizu-Trace-ID: 757af507f9034213
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 21 Dec 2026 04:57:25 -0500
+Subject: [PATCH bpf-next] bpf: Use synchronize_net() for XDP dispatcher
+ updates
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,66 +59,97 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-feat-xdp-dispatcher-sync-net-v1-1-e0ba1265669f@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAAT4KGsC/x3MQQrDIBBA0auEWXcgTiCmvUrowujYzMaKI8EQc
+ vdKlw8+/wLlIqzwGi4ofIjKN3WYxwB+d+nDKKEbaKTZEBmM7Cq2kDGIZlf9zgX1TB4TV7QzLWY
+ a7dMuFvoiF47S/vsVthx71Cq87/sHYbelQ3gAAAA=
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ Stanislav Fomichev <sdf@fomichev.me>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, 
+ Nikolay Aleksandrov <razor@blackwall.org>, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-All cgroups in a subsystem share a backlog per CPU. css_rstat_flush()
-starts every scan at the lowest-numbered possible CPU.
+Attaching or detaching an XDP program updates the XDP dispatcher, and
+bpf_dispatcher_update() then waits for a grace period so that callers
+leave the old half of the image before the next update rewrites it.
+dev_xdp_install() reaches it with RTNL held.
 
-Concurrent flushers visit CPUs in the same order and can queue
-on the same backlog locks. Even readers of unrelated cgroups
-can contend on these locks when the sequence check detects
-a flush in progress.
+That wait is a normal synchronize_rcu(), so every XDP attach and detach
+holds RTNL for a full grace period, and so does device removal for each
+device and mode with a program attached. This was found by timing XDP
+link creation and close on a guest and tracing synchronize_rcu() with a
+kprobe, which fires once per attach and detach from
+bpf_dispatcher_change_prog().
 
-Start at the current CPU and wrap around to spread concurrent flushers
-across the per-CPU locks.
+Use synchronize_net(), which expedites the grace period when RTNL is
+held, as tcx_entry_sync() and netkit_entry_sync() do. Readers run XDP
+programs with bottom halves disabled, which an expedited grace period
+waits for as well. BPF_PROG_TEST_RUN updates the dispatcher without
+RTNL and keeps the normal grace period.
 
-On a two-socket system with 240 logical CPUs, each of 1024 cgroups had
-two worker threads. Each worker ran for about 500 us every 20 ms and
-could run on any CPU. Sixteen readers pinned to separate CPUs each
-scanned 64 cpu.stat files once a second.
+Creating and closing a BPF_XDP link 200 times on a 32-vCPU guest,
+the first of two alternating runs per kernel gives (medians):
 
-Each run measured median wall time and average system CPU time (sys)
-per scan, with sys summed over all readers. The table shows the
-median of six runs for each traversal order.
+  operation               before (ms)  after (ms)  change
+  attach, dummy, generic         8.01        0.26  -96.8%
+  attach, veth, generic          8.01        0.24  -97.0%
+  attach, veth, native           8.01        0.21  -97.4%
+  detach, dummy, generic         3.99        0.26  -93.5%
+  detach, veth, generic          3.99        0.24  -94.0%
+  detach, veth, native           4.00        0.23  -94.3%
 
-    Time per scan (ms)     Before     After
-    Wall time               4.493     3.942
-    Total reader sys       70.039    61.083
-
-With 16 readers, wall time per scan dropped by about 12% and total
-reader system CPU time by about 13%.
-
-Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- kernel/cgroup/rstat.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Nikolay's multi-program XDP series [1] reworks XDP attachment and
+leaves batching these dispatcher waits to a follow-up. This change does
+not depend on it and can go in first; batching still applies on top.
 
-diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
-index 07758aee1a61..62f4f40cb13e 100644
---- a/kernel/cgroup/rstat.c
-+++ b/kernel/cgroup/rstat.c
-@@ -452,7 +452,7 @@ static void css_rstat_flush_list(struct cgroup_subsys_state *head, int cpu)
-  */
- __bpf_kfunc void css_rstat_flush(struct cgroup_subsys_state *css)
- {
--	int cpu;
-+	int cpu, start;
+[1] https://lore.kernel.org/r/20261217134102.1002987-1-razor@blackwall.org
+---
+ kernel/bpf/dispatcher.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/bpf/dispatcher.c b/kernel/bpf/dispatcher.c
+index 79f0c222c5834..feb15d2c11307 100644
+--- a/kernel/bpf/dispatcher.c
++++ b/kernel/bpf/dispatcher.c
+@@ -4,6 +4,7 @@
+ #include <linux/hash.h>
+ #include <linux/bpf.h>
+ #include <linux/filter.h>
++#include <linux/netdevice.h>
+ #include <linux/static_call.h>
  
- 	/*
- 	 * Since bpf programs can call this function, prevent access to
-@@ -462,7 +462,10 @@ __bpf_kfunc void css_rstat_flush(struct cgroup_subsys_state *css)
- 		return;
+ /* The BPF dispatcher is a multiway branch code generator. The
+@@ -128,7 +129,7 @@ static void bpf_dispatcher_update(struct bpf_dispatcher *d, int prev_num_progs)
+ 	/* Make sure all the callers executing the previous/old half of the
+ 	 * image leave it, so following update call can modify it safely.
+ 	 */
+-	synchronize_rcu();
++	synchronize_net();
  
- 	might_sleep();
--	for_each_possible_cpu(cpu) {
-+
-+	/* Stagger scans to reduce contention on per-CPU backlog locks. */
-+	start = raw_smp_processor_id();
-+	for_each_possible_cpu_wrap(cpu, start) {
- 		struct rstat_backlog *backlog = ss_backlog_cpu(css->ss, cpu);
- 		struct cgroup_subsys_state *head;
- 
+ 	if (new)
+ 		d->image_off = noff;
+
+---
+base-commit: 6eb627effe3d01088c29ad34b9d9434141efd8a3
+change-id: 20261221-feat-xdp-dispatcher-sync-net-762813079787
+
+Best regards,
 -- 
-2.20.1
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
