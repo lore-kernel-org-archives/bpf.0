@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875428;
-	b=x5WDCH576lOFj8usTl3pqBy7QmCK/iNkHb+9XTY0kULDarBw57GKcTP5PQHE2AIO9g96
-	 K9UfLjYFFxsGgzB4Yv8hmkjtQBacFdSmFIn3hjwUmPLYvZc2CzeCIqwQzBAKgiCMkB9YR
-	 7PtT+yTXkYdc8Av9v9gA2EWceycIGROIR9v2hutQjreBy68wbBGSn83evNhBJdS2HqZla
-	 rSjTpge/5xzRKm81mwu4sIbB2LOkhsPASCUN//iNepGFN3HblewhbolYOFnDc+G50vym8
-	 JJOiRALJFWNUGrVyvsQV8Fy+JpeDGGVjGuLLIV5zS+J6fSo4n6RbJwu5MfsUff166Hw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875428;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PmkaVjdS5ewH3KnkrOmPQZ0p633kNc+VlzU/5+QmNRE=;
-	b=ufDLqo+02t0tAMXXSweUI9QzXgRJX/5K2GeCHO37W7YIA9zg6jBrUqjl6UQNaVJqW6ml
-	 gz5hzFtYVu+CbrVpNkcnGcTMFGce7FwKQdj/Dy/sAA7wR9NPdXMx2VgHfHrB5CpztszzN
-	 JO2lB+DOnkcQZypGBWjW8OLcNaOzFW8VNUQRSBCz20+3LcugGNMIUMiqdkwyWPI+S+NZG
-	 wF+mF/+4WC/chaHFonQXF4b/A0Ble8cDuweNlvb+LcKuaOweKcvmM9HQMBREzneK0XJbe
-	 jkyb4MmTdTdLNcKYeHO8j+0uVk6GFjJ6c3Sv619YCYhxD25QiVeNOTAm6+4uToB6fGA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhO6U6i7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797876452;
+	b=ws2klSodqRhdPAIXxmBH8g848rfL5lDnLs8gRljxYJSpAHFuPpkZbNYkLKV8E3t6alwk
+	 anKc0vVtOINAVzcvFCJ2j+BDTE4N+qPPPvNNlVLQ54vc/Xqski0TjXe2p/cbCwc6WdqIJ
+	 7pFgN3PCuD6Zkgdb3kp0+3RB3IfYOoluD2TLWgb7AItpv8oN1i65+DTOhXnc2BbN3A9cD
+	 Z1h8/84XKGNgAbxbcJMxdQVlkjNZDYCjnVMhrCLFA8NGiaztvL6J/+/V8GBkvVqDSMpV+
+	 zaBXUPoF5Arabu3JeixcFXvCO3pdaQHjTmoTzYnr1l65TZX/6mNeF7KfMwgD3ujmegw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876452;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+	b=O/2zl+YJyWc5kZ4KoVHJMyvKagRctSTfc4lBy4v0wkxvrlBIA7qVuegLJURtbir3Pc2u
+	 OqaPqD0kNFNHx9sz86MC7E6sbPUn0hncX6Mfp9L+XhM2M4YPrQQXYHTFC85tiZREYrZd8
+	 CwNEWok8rM2GiqfaIAIFw+HO0hAnebt1JRum04VJbL2q83DPytWP+d06aX8LoeZZbVHfX
+	 cXVdiDyxVM/vijXCX9gqqNknCXZtBIfYhht0/D6y4lx2+QV8Vo6F6g5qF8Vnk//DcTU9x
+	 w9upQERvZIyQQIr7L19uQryvlppWB+CLTYZu14IIHQCdrZFSU9nDN53qc6J+WXH++3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Lah3CNTj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0E560DAA2B;
-	Mon, 21 Dec 2026 17:50:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A407E606A673
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 18:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A407E606A673
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhO6U6i7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247C41F000DA;
-	Mon, 21 Dec 2026 17:50:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875428;
-	bh=PmkaVjdS5ewH3KnkrOmPQZ0p633kNc+VlzU/5+QmNRE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NhO6U6i7PSOHoo8xxgkM6w3p6OavqtSiRmEyLFT9otmasycTs5xXWNHeZkPeR8Z4V
-	 nKBKN+7Z8KoxmD36lWtF7Vl7tfakdIf7Q2ZAawO1xJyQYoTeBthyepuTv8kwQrf+Do
-	 sO/+UrBs+vFhRWLjWKwVdcRFhVoOCVP8sbzPeAuUAHN2hga1O+SAdfvPCHXrvXkwKC
-	 TkKqlzVZf5qwGwXLOm0AA5nGZNW5L6U1TVvaxqXAEhimPbi337uG2tnMqlpyEMzQiW
-	 j7lKMvPRQM24MTbVKQdHFfirjdNOd9qg6SCplOI/rRDo3ogn9XAUMbPUzFSVkmoqjl
-	 tlaI7md+0tKmw==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] libbpf: Defer arena map size check to load time
-Date: Mon, 21 Dec 2026 12:08:50 -0500
-Message-ID: <20261221171316.1184659-1215-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Lah3CNTj
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f557f9bbceso250345ad.2
+        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 10:07:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797876451; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RlG+ct+qxqTRLnKAqBL5WcuOp9mHH1MCgHgtnYxUtllZTB/k2E00+sw0FBa32/ETKe
+         i1D2XylcVv5n9xCjlARDOYlihK8xJa3qapmFkHYqr2gIeMo1UdPDo3JHWrblkY4KK8pt
+         9tO6T/ljxFenJgak+Egu4769LvijvILdFXqF145Bk0PWlyGT9YHeLfJOhpWDSR+s8un0
+         XYuwqJMv6zoSvAqb6mbzSLm++xEEnSc6vutr0Yipy5h7e3FRA8dXQzdUzsdKwXsZUGdq
+         nSA9DWrj3F8jV9unFZ5MTrDeZLHIHZ3NvxlR/Gh5lgw8amHDTPTiYJfk9nhj/AQc1dKj
+         f0Nw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+        fh=1bnLIX1KMbcywmDtcJSYlFsu/l7l+6XGyNVm/0uxNyI=;
+        b=dJZkC0LkHfrSbbsO8RxhSv5Y6P9uPMrG+juOIf8TWxGAFlFJUkU8pw1FH2f83o1+at
+         ZW+Pn+swFBzIJPaYxTCeSmbwljvmVsPBYbkn9qVTGX0DTOvblXrV9Y6EJlZ1tRCYSyJg
+         s9d+e9UBlvhno5qoxF5vkTknc28d5gmjex88IqhqRTsAu233ik95uHAilVtGL+4/NMNG
+         N7bRRxWiw9bvEAF0TXAEP4L6HxLd41QrBZWViXaXIo9KfKhxDS/qT7C4RBOqjIsAD6i9
+         K4gCaWM2Q5hhZ98qNutHb12tzRopwRp2rAIE7B5ZIm2dmFyiptFMlhDNTgodR2JM+mXy
+         wwBQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1797876451; x=1798481251; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+        b=Lah3CNTju1njVk5Otkz2Z7EEukBG0UBip9W4c/8DycwmaEXlNAbHBNmvql9On4iKHo
+         rXA01VZ4mRSguMmYEQOxIHkvkjlnxU4au2uM26NjW+8Hbyx4yDTeFDXfGjfjffkOnIsd
+         AxTdCPYR6YVky8QwmcYBR06oNbZwZ6VY0fxw1RmCW700ObIid44HpJnE0f23636MkP7+
+         Duek/qkr1adAjFM4PD7mNuHJjXH4LvncR9R9GKfYELglUSGNpkvzcoDDO9/rzYK5+27G
+         kUEclB7libs0UKGVv8M4j/J8ilr5YSGArR0YKqGBbnLB0/CNQbVqBi++4IpiuxLMWTwB
+         l/yA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797876451; x=1798481251;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+        b=WJV8ObePoqVhCjuPxC4fOVA37wODZ531sXS84hCH5EHvhv525YmIQkgAQK9i+ffkMf
+         T1ml2xjBbUFzNVWOWtoBkGGJX4sLpUHAN1XJIfsu3j8raPngzxe9N5hype/AE1upmfB2
+         NCDK01I5MGROHNswED+8ppoDHq/m2Fn4c2hm42KuWd6/poaJSALGagu9kztKlzBYEDij
+         CPXcPO6Bg0Etb+5lyKJtvsrefIT/Jtod2OFT0iS5t7RWBDGWlIkplOu59vXqT9Z3UKN3
+         LH00POKqVCUWkHQDsviB9/oaXyU7T/Y7uIR1LNkqAGdqM84mx72iOh6i4VnrLBYAv0k4
+         RhGw==
+X-Forwarded-Encrypted: i=1; AL+hErHTsk9tV0SDsghkjPTjSks5nIIVgQe3spkcP9o3YqFDAHHw/i8WfiD0dbu02hMOq4nXcpg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtv0rLHA3QB9w9cFgBgvFUwQqQPhGknuGcFGL+dd98HbmpetiS
+	ySkemap3GPU8F7gNj1ALnz2T+jTxel8HdvkDoU6J3O6Aygz/IaSh8/e6wdZf6i1kT9yhWmT5bXw
+	DiRPsrS8HHK6cFOnEQNy1pz0sI96DEpdHB5aVpBMVYEWxz3igReEkgFTF
+X-Gm-Gg: AZFdTZczOcdznO7Dfa0TCmJEJYLGYfBcXLldrhKkImumSeD4vDbjHpuh8s7PFQPlnh5
+	abzlV6Jneam+sGaEGGTwB2zTPbmZ2qHkd5TLUNe0mRHXAhhIwsc2a4EpzfYeOt6LPvenjdqYfo8
+	bGcq2M3caf7HNroAry4QztnzL2OWw46r9TAfDulSZUjOUHp3TIZlIFqUcHhFcN19/wRxmo3kxHi
+	nsbngqVpVlr4QojSk+JRrmnFBkBguK3Hoa1tzHe9ibVrU71nUiG/bYcYjNSm11LOKNUlcIVbdnK
+	tp7DnMpjGSJqkaW+hvqiNsaNI3AmS0k7ThJ+D5gYP3CreSRNP6J3+Jv76/u9tnRgWtpCEOkoGVu
+	I1zKAtGKASsBH+I0F6KElzXBmKlcjCrhfj+f8jswSEkRxfKH+cNMy2gUO4gOvPoQAuNJ8AunDSL
+	aNqmS8A7isCE1ZJIeFvXy0qN8NVHT10HJdpDaWG8iJEe0BNUUb7p71SNGXnOvaDd9pMP4EgtI=
+X-Received: by 2002:a17:90b:3d84:b0:3b5:29e:11a8 with SMTP id
+ 98e67ed59e1d1-3b9b654291fmr5516636a91.8.1797876450607; Mon, 21 Dec 2026
+ 10:07:30 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -66,338 +105,228 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261117101845.2523770-1-mic@digikod.net> <20261117101845.2523770-2-mic@digikod.net>
+ <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
+ <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+ <axwoL9x/q2WJSkvN@hallyn.com> <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
+ <20261219.phepheiYa2ih@digikod.net> <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
+ <20261221.Gie0aere7fiz@digikod.net>
+In-Reply-To: <20261221.Gie0aere7fiz@digikod.net>
+From: Paul Moore <paul@paul-moore.com>
+Date: Mon, 21 Dec 2026 13:07:17 -0500
+X-Gm-Features: Aa3M54rPldlTaDnYm_g3YtjDtZM35pkPeKwEb-YAdJvsmyWHN5cPdhLlqh_FcLg
+Message-ID: <CAHC9VhTQ9kW=x0aW21nBO-ARHD28Lq+bQdUk_q7AA=w=aMzzYw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
+ guarding an LSM's policy
+To: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Georgia Garcia <georgia.garcia@canonical.com>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	James Morris <jmorris@namei.org>, John Johansen <john.johansen@canonical.com>, 
+	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
+	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Mykyta Yatsenko <yatsenko@meta.com>
+On Mon, Dec 21, 2026 at 9:34=E2=80=AFAM Micka=C3=ABl Sala=C3=BCn <mic@digik=
+od.net> wrote:
+> On Sun, Dec 20, 2026 at 12:23:14PM -0500, Paul Moore wrote:
+> > On Sat, Dec 19, 2026 at 5:34=E2=80=AFPM Micka=C3=ABl Sala=C3=BCn <mic@d=
+igikod.net> wrote:
+> > > On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
+> > > > On Fri, Dec 11, 2026 at 11:43=E2=80=AFAM Serge E. Hallyn <serge@hal=
+lyn.com> wrote:
+> > > > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
+> > > > > > On Fri, Dec 11, 2026 at 10:47=E2=80=AFAM Paul Moore <paul@paul-=
+moore.com> wrote:
+> > > > > > > On Tue, Nov 17, 2026 at 5:18=E2=80=AFAM Micka=C3=ABl Sala=C3=
+=BCn <mic@digikod.net> wrote:
+> > > > > > > >
+> > > > > > > > AppArmor, Smack and SELinux check the capabilities that gua=
+rd their own
+> > > > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PT=
+RACE for
+> > > > > > > > Smack's ptrace rule) with cap_capable(), usually followed b=
+y their own
+> > > > > > > > internal check.  They use cap_capable() instead of capable(=
+) on purpose:
+> > > > > > > > other stacked LSMs should not have to authorize these capab=
+ilities,
+> > > > > > > > which may mean something else for their security model.  Th=
+is also hides
+> > > > > > > > these capability uses from LSMs that restrict capability us=
+e in general:
+> > > > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not preven=
+t a process
+> > > > > > > > from managing AppArmor policy.
+> > > > > > > >
+> > > > > > > > Add security_capable_lsm() for these checks, and a capable_=
+lsm hook that
+> > > > > > > > it calls after cap_capable().  Only LSMs that implement thi=
+s new hook
+> > > > > > > > see these checks, so LSMs that only implement the capable h=
+ook are still
+> > > > > > > > not asked about another LSM's policy, and the calling LSM's=
+ own capable
+> > > > > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM =
+whose policy
+> > > > > > > > the capability guards, so that BPF LSM programs can tell th=
+ese checks
+> > > > > > > > apart, and so that an LSM calling the helper can recognize =
+its own
+> > > > > > > > checks.  Landlock implements this hook in the next commit.
+> > > > > > > >
+> > > > > > > > The new hook changes nothing for current users of the capab=
+le hook, and
+> > > > > > > > only adds a new BPF LSM attach point.  Calling every capabl=
+e hook except
+> > > > > > > > the caller's would not keep this property: BPF LSM programs=
+ attached to
+> > > > > > > > the capable hook would start seeing, and could deny, these =
+checks after
+> > > > > > > > a kernel update, and the other MAC LSMs would be asked abou=
+t another
+> > > > > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks =
+would have
+> > > > > > > > the same effect on BPF LSM programs, and would require ever=
+y MAC LSM to
+> > > > > > > > explicitly ignore the flagged checks.
+> > > > > > > >
+> > > > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
+> > > > > > > > Cc: G=C3=BCnther Noack <gnoack@google.com>
+> > > > > > > > Cc: John Johansen <john.johansen@canonical.com>
+> > > > > > > > Cc: KP Singh <kpsingh@kernel.org>
+> > > > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
+> > > > > > > > Cc: Paul Moore <paul@paul-moore.com>
+> > > > > > > > Cc: Serge Hallyn <serge@hallyn.com>
+> > > > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> > > > > > > > Signed-off-by: Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
+> > > > > > > > ---
+> > > > > > > >  include/linux/lsm_hook_defs.h |  2 ++
+> > > > > > > >  include/linux/security.h      |  9 +++++++
+> > > > > > > >  security/security.c           | 47 +++++++++++++++++++++++=
+++++++++++++
+> > > > > > > >  3 files changed, 58 insertions(+)
+> > > > > > >
+> > > > > > > My apologies, you had a couple of patchsets in flight with si=
+milar
+> > > > > > > names and when I was clearing out my review queue I mistakenl=
+y thought
+> > > > > > > this was superseeded by the patchset below (based solely on t=
+he name).
+> > > > > > > I'll try to get to this today, this weekend, or early next we=
+ek.
+> > > > > > >
+> > > > > > > https://lore.kernel.org/linux-security-module/20261118145217.=
+2551053-1-mic@digikod.net
+> > > > > >
+> > > > > > I'm quickly skimming the code and descriptions and I thought I =
+would
+> > > > > > put this out for a quick sanity check: this patchset allows any=
+ LSM
+> > > > > > that registers a security_capable_lsm() to enforce policy on ot=
+her
+> > > > > > LSMs when those LSMs call security_capable_lsm()?  Is that corr=
+ect?
+> > > > >
+> > > > > Yes.
+> > > > >
+> > > > > I was wondering whether there would be objections on those ground=
+s.  But
+> > > > > it's what landmark needs (well, wants).
+> > > >
+> > > > Yeah, to be honest I'm kinda surprised this was even proposed, but =
+I
+> > > > guess it doesn't hurt to toss an idea out to see if there is any
+> > > > interest.  However, in this particular case I'm not convinced the n=
+ew
+> > > > security_capable_lsm() hook has much value as it is currently
+> > > > implemented (patch 1/6), and I don't want to change the CAP_MAC_ADM=
+IN
+> > > > behavior in SELinux at this moment (patch 5/6).
+> > > >
+> > > > Looking at patch 1/6 and patch 2/6, we see that security_capable_ls=
+m()
+> > > > is being introduced as a way of enforcing a capability check on a
+> > > > specific LSM.  Unfortunately, the only LSM to register a callback i=
+n
+> > > > this patchset is Landlock, and it ignores the LSM parameter, removi=
+ng
+> > > > the only thing that makes this hook unique, effectively turning thi=
+s
+> > > > into another security_capable() hook.  This is not a very convincin=
+g
+> > > > argument for the new hook.
+> > >
+> > > The reason for the separate hook is to preserve what the existing
+> > > capable hook sees. These call sites deliberately use cap_capable() so
+> > > that existing capable consumers aren't asked to authorize capability
+> > > checks that guard another LSM's policy. Changing the call sites to
+> > > security_capable() would expose these checks to those consumers,
+> > > including existing BPF LSM programs. The separate hook keeps the
+> > > commoncap check and lets interested consumers opt in.
+> > >
+> > > Landlock applies the same restriction in both hooks, but the distinct=
+ion
+> > > is which consumers are called, not how Landlock decides. Landlock
+> > > doesn't need the LSM ID, and I'd leave it out unless there's a concre=
+te
+> > > use for it.
+> >
+> > There is no practical distinction in this patchset, and the argument
+> > that this new hook is different from the existing security_capable()
+> > hook simply because no other LSMs (currently) provide a callback
+> > implementation is tenuous at best.
+>
+> Does that mean that you're ok to just use the security_capable() hook?
 
-[ Upstream commit a4c6292256f1172aaed795af9e0dbd2aab6de6ec ]
+Please re-read my response from December 13th where I said the following:
 
-init_arena_map_data() used the build-host page size while it opened an
-object. This could reject skeleton generation when the build host and
-target use different page sizes.
+"If Landlock wants to enforce [spello fixed] capability restrictions
+on other LSMs, LSMs that have explicitly avoided this in the past, I
+think Landlock first needs to convince those other LSMs to use
+security_capable()."
 
-Validate the size during load, before libbpf calculates the arena data
-offset. This uses the running kernel page size and rejects an
-undersized map before relocation.
+> How would current LSMs handle their own capability checks?
 
-This problem manifested when cross compiling BPF selftests for
-arm64 (64K page) on x86 (4K page). In this setup skeleton generation
-fails.
+That is up to the individual LSMs.
 
-Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Reviewed-by: Emil Tsalapatis <emil@etsalapatis.com>
-Link: https://lore.kernel.org/bpf/20260908-libbpf_arena_thing-v1-1-0092c0e0d91b@meta.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+> > > > Even if Landlock incorporated the specified LSM into the capability
+> > > > check, I'm not convinced this is a good idea, or even in keeping wi=
+th
+> > > > the basic concept of capabilities.  If Landlock wants to enfoce
+> > > > capability restrictions on other LSMs, LSMs that have explicitly
+> > > > avoided this in the past, I think Landlock first needs to convince
+> > > > those other LSMs to use security_capable().
+> > >
+> > > Wherever the kernel checks a task's capability to authorize an
+> > > operation, that check should be subject to LSM mediation. That includ=
+es
+> > > checks made by SELinux. A direct call to cap_capable() checks the
+> > > capability without invoking the LSM capability hooks, so other stacke=
+d
+> > > LSMs cannot deny that capability use at this call site.
+> > >
+> > > In the SELinux case, Landlock would enforce the task's restriction on
+> > > using CAP_MAC_ADMIN, not decide what a security context means or
+> > > whether SELinux policy allows the operation. SELinux would still make
+> > > its own policy decision. I'd keep SELinux in scope for the design
+> > > discussion: the goal is to mediate the task's use of the capability
+> > > without changing what existing capable consumers see or how SELinux
+> > > makes its own policy decision.
+> >
+> > As I mentioned in my last response, I see no reason to change the
+> > existing SELinux behavior.
+>
+> Do you think SELinux is special wrt capability checks?
 
-LLM Generated explanations, may be completely bogus:
+I think every LSM is allowed its own security model.
 
-**Backport `a4c6292256f1` to the checked-out Linux 7.3.6 tree.** On a 4
-KiB-page x86 host, I reproduced the skeleton-generation failure with
-this tree’s `verifier_arena_globals2` selftest compiled for 64 KiB
-pages. Its 32-page arena holds 2 MiB on the intended target, but
-unpatched libbpf calculated a capacity of 128 KiB and rejected the
-object. Patched bpftool generated a working skeleton from the same
-object. The 4 KiB control produced byte-identical skeletons before and
-after the patch.
+> Why do you think SELinux behavior would be changed with this series?
 
-## Verification
+I read the patchset.
 
-### Phase 1 — Commit message
-
-- **1.1 Record:** `git log` located
-  `a4c6292256f1172aaed795af9e0dbd2aab6de6ec`. The subsystem is `libbpf`,
-  the verb is *defer*, and the stated intent is to validate arena
-  capacity when preparing to load the object.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Mykyta
-  Yatsenko <yatsenko@meta.com>`, `Signed-off-by: Andrii Nakryiko
-  <andrii@kernel.org>`, `Reviewed-by: Emil Tsalapatis
-  <emil@etsalapatis.com>`, and the `Link` below. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. [Original su
-  bmission](https://lore.kernel.org/bpf/20260908-libbpf_arena_thing-v1-
-  1-0092c0e0d91b@meta.com/)
-- **1.3 Record:** The author reports that skeleton generation failed
-  while cross-compiling BPF selftests on 4 KiB-page x86 for 64 KiB-page
-  arm64. Opening the ELF object used the build host’s page size to judge
-  a map whose capacity is specified in pages. The message gives no
-  affected kernel version or crash trace.
-- **1.4 Record:** This is an explicit build fix. The message identifies
-  the failing build step, and the before-and-after test reproduced it.
-
-### Phase 2 — Diff analysis
-
-- **2.1 Record:** `git show --numstat` and `git diff-tree` found one
-  changed file, `tools/lib/bpf/libbpf.c`, with 13 insertions and 18
-  deletions across three functions. The supplied blob IDs match the
-  commit.
-- **2.2 Record:** `init_arena_map_data()` loses the open-time capacity
-  check and still allocates and copies the ELF data.
-  `bpf_object__init_user_btf_maps()` drops the two obsolete section
-  arguments at its call site. `bpf_object__relocate()` now compares
-  page-rounded data size with arena capacity and returns `-E2BIG` if it
-  exceeds capacity. Only the subsequent end-of-arena offset calculation
-  depends on `FEAT_LDIMM64_FULL_RANGE_OFF`.
-- **2.3 Record:** The bug is a validation-timing error. For arenas,
-  `bpf_map_mmap_sz()` returns `max_entries × sysconf(_SC_PAGE_SIZE)`. An
-  open-only build tool therefore made a target-dependent decision using
-  its own kernel. [Arena size calculation](/home/sasha/linux-
-  cve/tools/lib/bpf/libbpf.c:1848)
-- **2.4 Record:** The new check runs after any CO-RE pass, before the
-  offset subtraction, ordinary data relocations, and arena map creation.
-  It protects the subtraction and preserves rejection of genuinely
-  undersized maps. The compatibility cost is that an open-only caller
-  can now copy an object’s arena data before a later prepare/load
-  reports the size error. [Relocation ordering](/home/sasha/linux-
-  cve/tools/lib/bpf/libbpf.c:7493) · [Prepare
-  ordering](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9116)
-
-### Phase 3 — Git history
-
-- **3.1 Record:** Bounded `git blame` and `git show` traced the original
-  open-time check to `2e7ba4f8fd1f`, *libbpf: Recognize __arena global
-  variables*. Ancestry checks placed it after v6.8 and in v6.9-rc1,
-  making v6.9 its first mainline release. Blame traced the current
-  prepare-time offset calculation to `d7988720ef3e`.
-- **3.2 Record:** There is no `Fixes` target to follow. Independently,
-  `git merge-base --is-ancestor` confirmed the introducing commit is in
-  local `HEAD`.
-- **3.3 Record:** Path-limited file history and blame identified
-  `0238c45fbbf8` for arena relocations, `c1f61171d44b` for end
-  placement, `728ff167910e` for feature gating, and `d7988720ef3e` for
-  moving the feature check to preparation. All four are ancestors of
-  local `HEAD`. The last change moved the feature probe while leaving
-  the size check at open.
-- **3.4 Record:** The author-filtered libbpf history shows Mykyta
-  Yatsenko previously split object preparation from loading
-  (`1315c28ed809`) and exported the prepare function (`2693227c1150`).
-  `MAINTAINERS` lists signer Andrii Nakryiko as a libbpf maintainer and
-  reviewer Emil Tsalapatis as a BPF reviewer.
-  [Maintainers](/home/sasha/linux-cve/MAINTAINERS:5019)
-- **3.5 Record:** The function-name history search, ancestry checks, and
-  successful patched build identified no missing prerequisite. The
-  change works standalone on this checkout.
-
-### Phase 4 — Mailing-list research
-
-- **4.1 Record:** `b4 dig -c a4c6292256f1` found the submission after
-  its patch-ID queries returned server errors. `-a` found a single
-  posted v1. `-m` retrieved five messages. Review identified a redundant
-  `obj->arena_data` condition, which Andrii removed when applying the
-  patch. Emil reviewed it and disputed a bot’s `SHT_NOBITS` concern. The
-  local ELF parser records arena data in the nonempty `SHT_PROGBITS`
-  branch. The thread contains no NAK or explicit stable nomination.
-  [Review thread](https://lore.kernel.org/bpf/20260908-
-  libbpf_arena_thing-v1-1-0092c0e0d91b@meta.com/#r) · [ELF section
-  handling](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:4038)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included the BPF
-  list, both listed libbpf maintainers, Alexei Starovoitov, Daniel
-  Borkmann, and Kumar Kartikeya Dwivedi. Emil supplied the review;
-  Andrii confirmed the edit. The linked CI failure was an automated
-  review job whose failing step checked for a review file. [CI
-  run](https://github.com/kernel-patches/bpf/actions/runs/34258328082)
-- **4.3 Record:** The linked submission contains the author’s firsthand
-  build-failure report. The number of other affected users is
-  unverified.
-- **4.4 Record:** The submission was one unnumbered patch. Neither the
-  retrieved thread nor the revision listing identified a companion
-  patch.
-- **4.5 Record:** Direct stable-lore searches returned HTTP 403. A
-  stable-list mirror returned zero matches for the subject and for the
-  combination of arena, skeleton generation, and page size. Wider
-  stable-list discussion remains unverified and carries no weight in the
-  verdict. [Stable-list mirror search](https://www.mail-archive.com/sear
-  ch?l=stable%40vger.kernel.org&q=%22Defer+arena+map+size+check%22)
-
-### Phase 5 — Code semantics
-
-- **5.1 Record:** No semcode tool was available. I used the diff, `git
-  grep`, and function bodies to inspect `init_arena_map_data()`,
-  `bpf_object__init_user_btf_maps()`, and `bpf_object__relocate()`.
-- **5.2 Record:** On open, `bpf_object__init_maps()` calls
-  `bpf_object__init_user_btf_maps()`, which calls
-  `init_arena_map_data()` for an arena with ELF data. On prepare/load,
-  `bpf_object_prepare()` calls `bpf_object__relocate()`. These are
-  userspace libbpf paths. [Open path](/home/sasha/linux-
-  cve/tools/lib/bpf/libbpf.c:3136) · [Prepare path](/home/sasha/linux-
-  cve/tools/lib/bpf/libbpf.c:9116)
-- **5.3 Record:** The relevant operations are `malloc()` and `memcpy()`
-  at open, followed during preparation by page-size lookup,
-  `bpf_map_mmap_sz()`, validation, and the feature-gated offset
-  calculation. Data relocation consumes that offset. Map creation
-  subsequently uses it when copying globals into the mapping. [Data
-  relocation](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:6503) ·
-  [Arena initialization](/home/sasha/linux-
-  cve/tools/lib/bpf/libbpf.c:5730)
-- **5.4 Record:** The selftest Makefile invokes `bpftool gen skeleton`.
-  Its `do_skeleton()` calls `bpf_object__open_mem()`, reaching the
-  faulty check during a normal unprivileged build. I verified this path
-  under UID 1000 with no effective capabilities. [Selftest build
-  rule](/home/sasha/linux-cve/tools/testing/selftests/bpf/Makefile:640)
-  · [bpftool open call](/home/sasha/linux-
-  cve/tools/bpf/bpftool/gen.c:1309)
-- **5.5 Record:** A nearby-code search found one arena-capacity
-  diagnostic. Array maps have a separate sizing helper. The local light-
-  skeleton change `2f81905d912b` addresses the mapping size emitted into
-  generated loaders and leaves this arena open-time check in place.
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`; the Makefile
-  confirmed 7.3.6 at `1a0388846138`. The checked-out file contains both
-  the host-size rejection and the later offset calculation. [Open-time
-  rejection](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:3030)
-- **6.2 Record:** `git apply --check --verbose` accepted all three
-  upstream hunks with line offsets only. I applied the exact patch to a
-  temporary copy of `HEAD` and rebuilt libbpf and bootstrap bpftool
-  successfully. The checkout’s `libbpf.c` remained identical to `HEAD`.
-- **6.3 Record:** Path-limited history and direct inspection found no
-  equivalent local fix. The unpatched binary’s failure on the same
-  object independently confirmed that the bug remains present.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT** for BPF tooling. The changed file
-  belongs to the maintained userspace libbpf library used by bpftool.
-  The patch changes one library source file and no kernel execution
-  path.
-- **7.2 Record:** The last 20 commits under `tools/lib/bpf/` show active
-  maintenance, including fixes for CO-RE relocation, BTF bounds
-  checking, and skeleton loading.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Affected users include cross-builders generating
-  ordinary skeletons for objects with arena globals. The local
-  `verifier_arena_globals2` test declares a 32-page arena and fills it
-  with a 32-page global. Its test runner includes the generated
-  skeleton. [Selftest declaration](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/progs/verifier_arena_globals2.c:12) ·
-  [Test runner](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/prog_tests/verifier.c:13)
-- **8.2 Record:** I compiled that selftest with the arm64 target define
-  and 4 KiB and 64 KiB page constants. An initial attempt with host BTF
-  failed on an architecture-specific `thread_info` field. For the
-  successful comparison I used an arm64 BTF header and changed only its
-  page-size constant for the 64 KiB case. `readelf` confirmed arena
-  sections of 131,072 and 2,097,152 bytes. Both objects passed the
-  selftest rule’s three link passes. [Arm64 header used for compilation]
-  (https://github.com/libbpf/vmlinux.h/blob/main/include/aarch64/vmlinux
-  _6.19.h)
-- **8.3 Record:** **MEDIUM severity, deterministic build failure.** On
-  the 64 KiB object, unpatched bpftool reported 131,072 bytes of
-  capacity for 2,097,152 bytes of globals and emitted an empty skeleton
-  file. Patched bpftool emitted the header, and a program compiled
-  against it successfully opened and destroyed the skeleton. On the 4
-  KiB control, `cmp` confirmed byte-identical headers.
-- **8.4 Record:** **High benefit for the affected build, low backport
-  risk.** I also exercised the patched load path using `gen skeleton -L`
-  on the 4 KiB host. It reached the new map-specific diagnostic and
-  rejected the 2 MiB object at load. This confirms the ordinary skeleton
-  build succeeds while the capacity check still operates when loading is
-  requested.
-
-### Phase 9 — Synthesis and stable rules
-
-- **9.1 Record:** The decisive evidence is the reproduced failure,
-  successful patched build, byte-identical control, preserved load-time
-  rejection, and clean application. The trade-off is later error
-  reporting for callers that open a genuinely undersized object.
-  **Unverified:** actual program loading on a 64 KiB arm64 kernel, a
-  full selftest-suite run, and wider stable-list discussion. The verdict
-  rests on the verified build failure and its correction.
-- **9.2 Record:** I checked the six requested criteria against the local
-  rules, which explicitly include build errors. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Same-object before/after test,
-  matching-page control, and load-path rejection |
-  | Fixes a real user-visible bug | PASS | Reproduced the reported
-  skeleton-generation failure |
-  | Important issue | PASS | Blocks building an existing BPF selftest
-  for the intended target |
-  | Small and contained | PASS | One file, three functions, +13/−18 |
-  | No new feature or API | PASS | Moves an existing internal check;
-  public interfaces are unchanged |
-  | Applies to this tree | PASS | All hunks applied and the patched
-  tools built successfully |
-
-- **9.3 Record:** The applicable stable category is a **build fix**.
-- **9.4 Record:** The exact candidate corrects a demonstrated build
-  failure on Linux 7.3.6 with no prerequisite or backport adjustment.
-
-**YES**
-
- tools/lib/bpf/libbpf.c | 31 +++++++++++++------------------
- 1 file changed, 13 insertions(+), 18 deletions(-)
-
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 81d4e0e4c265a..db9f790333cc7 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -3031,20 +3031,8 @@ static int bpf_object__init_user_btf_map(struct bpf_object *obj,
- }
- 
- static int init_arena_map_data(struct bpf_object *obj, struct bpf_map *map,
--			       const char *sec_name, int sec_idx,
- 			       void *data, size_t data_sz)
- {
--	const long page_sz = sysconf(_SC_PAGE_SIZE);
--	const size_t data_alloc_sz = roundup(data_sz, page_sz);
--	size_t mmap_sz;
--
--	mmap_sz = bpf_map_mmap_sz(map);
--	if (data_alloc_sz > mmap_sz) {
--		pr_warn("elf: sec '%s': declared ARENA map size (%zu) is too small to hold global __arena variables of size %zu\n",
--			sec_name, mmap_sz, data_sz);
--		return -E2BIG;
--	}
--
- 	obj->arena_data = malloc(data_sz);
- 	if (!obj->arena_data)
- 		return -ENOMEM;
-@@ -3120,8 +3108,7 @@ static int bpf_object__init_user_btf_maps(struct bpf_object *obj, bool strict,
- 		obj->arena_map_idx = i;
- 
- 		if (obj->efile.arena_data) {
--			err = init_arena_map_data(obj, map, ARENA_SEC, obj->efile.arena_data_shndx,
--						  obj->efile.arena_data->d_buf,
-+			err = init_arena_map_data(obj, map, obj->efile.arena_data->d_buf,
- 						  obj->efile.arena_data->d_size);
- 			if (err)
- 				return err;
-@@ -7509,12 +7496,20 @@ static int bpf_object__relocate(struct bpf_object *obj, const char *targ_btf_pat
- 		bpf_object__sort_relos(obj);
- 	}
- 
--	/* place globals at the end of the arena (if supported) */
--	if (obj->arena_map_idx >= 0 && kernel_supports(obj, FEAT_LDIMM64_FULL_RANGE_OFF)) {
-+	if (obj->arena_map_idx >= 0) {
- 		struct bpf_map *arena_map = &obj->maps[obj->arena_map_idx];
-+		size_t data_sz = roundup(obj->arena_data_sz, sysconf(_SC_PAGE_SIZE));
-+		size_t mmap_sz = bpf_map_mmap_sz(arena_map);
-+
-+		if (data_sz > mmap_sz) {
-+			pr_warn("map '%s': declared ARENA map size (%zu) is too small to hold global __arena variables of size %zu\n",
-+				arena_map->name, mmap_sz, obj->arena_data_sz);
-+			return -E2BIG;
-+		}
- 
--		obj->arena_data_off = bpf_map_mmap_sz(arena_map) -
--				      roundup(obj->arena_data_sz, sysconf(_SC_PAGE_SIZE));
-+		/* place globals at the end of the arena (if supported) */
-+		if (kernel_supports(obj, FEAT_LDIMM64_FULL_RANGE_OFF))
-+			obj->arena_data_off = mmap_sz - data_sz;
- 	}
- 
- 	/* Before relocating calls pre-process relocations and mark
--- 
-2.53.0
-
+--=20
+paul-moore.com
