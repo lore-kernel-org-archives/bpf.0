@@ -1,47 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849643;
-	b=pFkEOLVwd/Zi+q5XkWpmjP+KuyeAf6zfK/uoB+9Qv1opaekV/aU1Lw76wEnVnq+zqs0+
-	 P6No1Q8zFBVza35oCln4yIJ/+XKtJW/+nhlnbwf+JKgpn2CAT7eWXufFh/QPAsDLbeE/M
-	 hikoUevnGN7AResun0i5PZjIEHCoYrMjsdi9e55BaWVidjZHVsy8iQFxM26eU9ZTGH5OK
-	 CmsSj6PTe5EzERlqcZCCyeMJk1Bm5e4iNodlIcbeP3S8HnyfYdNkVYUaWBwKLTm/h24bd
-	 YzfaTnOOeejUTzeDg7ixrYnT6nOl8yzzJLhFRM4OV/QyBXvqQHEK5KSt2DPnvbSqmAQ==
+	t=1797849688;
+	b=v+1iDL4d5KFxdomBGy5C/nxuhP/cEWxLwNHcY+tKZm8RNV4bL0J85ONhCKTgAVEYERib
+	 ZvSC3JtLlkbOQCgo2VLS02HszFfy3xBck6MchLL1cp/du3g0feOUT3FAqO7g2lLmb90cX
+	 r498OBGMnox8Ql9LjGxDriy6u6yErNk5P85YqQMcYdvxv/lPX2PkAXByJGVMs8Ns69Ha7
+	 dj+0anLS85ALd7NNNmtzsTYYuajQWKOWBYIosAn40R634+JYKBrn3tGBX+E7f5TU9KdY8
+	 l9cjaw/uYu5jZJ6AfBi7xjfwugLwsAc5YwtPf5I4xaXPHWE45Fe356+/q105b2c97dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849643;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fdWeFX+se1Rqy0gZ7+T95iA/dwzQaAFx2bcKsYrejJw=;
-	b=iktzCceHtQi43yknNNhCgLB2p+JD0ZXwcZ9FfZ+3dkeyMscUjCXltsIJPBoj271k2eeZ
-	 GfvVAymBC0iVAlm29bNrT86N6bIKwEGP8+Q6hmIWIXQVXLMeXQVf3iMNj5xQ9Tl8NrR5I
-	 thqHFRf4A07H36dm0xmpIwtNKt9aWna0Ph3FZxrf6rq5Wqq5VSnDUF/9jaaPfL+kzX0Hj
-	 S2oMgy6ARMkuwYTUm7K6QQml5z3JfwmjYAvR2uYjCqOk0Fue6rmujnsb1tQ+N10j+hVrr
-	 Bbssa116wPpzOeNlyofl3Vd24mtZBwvX/WbtQwJqjM8jS8MtauxCA7wng4hv43/uOeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849688;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mfpHa4J1K+ECv2hR4OatJ5G1rMvlT69kvawn6AqYIPI=;
+	b=agoumbis3syo/mwOnabpVFDFNTiRlGUADBFR5Kv3zN3NEQbSX+pEtrSsoM5Tag9OzJuB
+	 GnAnWPtKk6fLFhatSt7Yj6fvy7pmPdY8/lTMV0+rw0oX1Sxb19+I8bz9ioBEUkifogo5H
+	 AKQyCHAmGFgXqlCuu8fuMx2BImaa0Legj4U7mCDFKWaPYg1VRCb5dnmr037sqhv4NJmhv
+	 iELrdcyAWwd/AjVWJwMuIV3a9H8rmhXWR5bLWMYeaQTFRIdBAgRp/dDxXOU9X8mxSyyIG
+	 XQlfE/0f4YVYZ4ZBMq9ArUQRjFjsJcRSlT14oKN43KAJw9cNpEfOQjnGiIQttFBkA7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvFuqSQE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F52YVO0m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D399B606A31A
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 10:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8CB606A31A;
+	Mon, 21 Dec 2026 10:41:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvFuqSQE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E8BF1F000D9;
-	Mon, 21 Dec 2026 10:40:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F52YVO0m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D6371F000D9;
+	Mon, 21 Dec 2026 10:41:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849643;
-	bh=fdWeFX+se1Rqy0gZ7+T95iA/dwzQaAFx2bcKsYrejJw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gvFuqSQEFsbu7p/te8U+S9fLsjBvqTuZjfDZhTjn+RScSIrYtIGat4kwxzeUnADyt
-	 wCyOnY8gQB8Wz7OnGNmhllgizER3Vs0WMfJD9s4gIK+uCx2hync+j37ieM9TvpxGGw
-	 73ALJZWc8ZZ92ch6YKIiibJx5i22LyQeUTZ8HpXzIJ0IhZRUB3tUoVA0DlY4P7F0Tp
-	 d2f4oZCd/9eup/pr/a315bvk6b0nz8CwkHGiSr5TAp38kgQg2RtdwxfkdQ/PR0YKhW
-	 MLIGj3jyqbo7j5O9cNib9wGmzNiXhK1mk+YtzgMoIM1tct9d3b23qN1j0gNaAxY4Nt
-	 ygZb6YHpBItKw==
-Message-ID: <add875e8-1169-401b-8705-762c72f1492a@kernel.org>
-Date: Mon, 21 Dec 2026 10:40:39 +0000
+	s=k20260515; t=1797849688;
+	bh=mfpHa4J1K+ECv2hR4OatJ5G1rMvlT69kvawn6AqYIPI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F52YVO0m9dU99nwA/nlzk4IuzfB+pZ5XRikbJUPmwl2jdsa0AoL6uP4JYuUFzs5eP
+	 rOb1Bjim7TSU4XEv2mSCbPDbt3M4QuShHIf1xoDWyC9JuDr58b/WOI1yRsVzhrYul5
+	 XzPMqnD80jKgAp5Lv0PfmYTVy6nabO6zw2JNRAiVNs92ZacfagFlrwv4Qx76ySDhLU
+	 8I4SWIJA2/8p9XVgprLOWPk2JkhWQnbbszb3ZnTcrO90IP5Wq5ueb4Hb6/v7qsEuwH
+	 muUM+FcWcIoVY8b8qGavUkbs4VE1G3++NPC1za0J7XTvMG6w2i7WbWy0760fPDY4e8
+	 rXJL6uoln8fPA==
+Message-ID: <sashiko-outbox-281496@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] sched_ext: Enable __scx_tid_to_task_enabled outside
+ scx_fork_rwsem
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pavee Zheng" <pavee.zheng@gmail.com>, "Tejun Heo" <tj@kernel.org>, "David
+ Vernet" <void@manifault.com>, "Andrea Righi" <arighi@nvidia.com>, "Changwoo
+ Min" <changwoo@igalia.com>, "Ingo Molnar" <mingo@redhat.com>, "Peter
+ Zijlstra" <peterz@infradead.org>
+Cc: "Juri Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Cheng-Yang
+ Chou" <yphbchou0911@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Kees Cook" <kees@kernel.org>, sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org
+In-Reply-To: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-1-69cfb2ec7e8f@gmail.com>
+References: <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com>
+ <20261221-patch-fix-kern4-scx-fork-hotplug-deadlock-v1-1-69cfb2ec7e8f@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -51,104 +72,81 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCHv2 bpf-next 0/6] bpf: Extend BTF_KIND_LOC_PARAM address
-To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
-Cc: bpf@vger.kernel.org, Martin KaFai Lau <martin.lau@linux.dev>,
- Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
-References: <20261216114153.1076562-1-jolsa@kernel.org>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <20261216114153.1076562-1-jolsa@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 10:41:26 +0000
 
-On 12/16/26 11:41 AM, Jiri Olsa wrote:
-> hi,
-> this patchset extends the BTF_KIND_LOC_PARAM address location, so
-> pahole can describe more parameters of inlined calls:
-> 
->   - the address can have a name, which is the ELF section the offset
->     is relative to. That's needed for kernel modules, which are
->     relocatable objects whose sections are loaded separately, so
->     there's no image base to add the offset to:
-> 
->       [19] LOC_PARAM '.data' size=8 flags=0x6 vlen=2 values='address .data+0x40'
-> 
->     A type without a name keeps the current meaning (offset relative
->     to the image base), so there's no change for vmlinux. The name is
->     still rejected for all the other locations.
-> 
->   - the address can be dereferenced (BTF_LOC_PARAM_DEREF), for
->     parameters that are values of global or static variables, so
->     the parameter is read from the memory at the variable's address:
-> 
->       [11] LOC_PARAM '.bss' size=4 flags=0x16 vlen=2 values='*(address .bss+0x20)'
-> 
->     As with the register dereference, the size is the size of the
->     value stored at the address. The section name is allowed for
->     the dereferenced address as well.
-> 
-> On top of the kernel changes (patches 1-2) the patchset adds:
-> 
->   - libbpf btf__add_loc_param_named function to add the address
->     location with the section name (patch 3)
->   - bpftool support to display the section together with the offset
->     in the LOC_PARAM, LOC_PROTO and LOCSEC output (patch 4)
->   - bpftool btf dump selftests for both encodings (patches 5-6)
-> 
-> 
-> The 7.4 kernel rejects both encodings, so BTF generated by pahole
-> with the follow up patchset (not posted yet), which stores the module
-> address location as section name and offset, will fail to load there.
-> 
-> It's too late to get this into 7.4, so the patchset is based on
-> bpf-next, and the two kernel fixes (patches 1-2) carry Fixes tags
-> and Cc stable so they get backported.
->
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] sched_ext: UAF in scx_tid_hash from unguarded
+  static_branch_enable()
+--
 
-Thanks Jiri! The changes look good and pass CI, so I think all we need is a
-sync from the libbpf tree containing both
+commit 4c79bf3e402158958b35b5b2163cb25463b26294
+Author: Pavee Zheng <pavee.zheng@gmail.com>
 
-217877670ea6 ("libbpf: Do not merge FUNCs of split BTF into base BTF")
+sched_ext: Enable __scx_tid_to_task_enabled outside scx_fork_rwsem
 
-(for Anton's work on dedup supporting fmod_ret) and
+This commit moves static_branch_enable(&__scx_tid_to_task_enabled) before
+percpu_down_write(&scx_fork_rwsem) in scx_root_enable_workfn() to avoid a
+deadlock with CPU hotplug, and teaches scx_tid_hash_insert() to tolerate
+-EEXIST during the initial task walk.
 
-278ccb158101 ("libbpf: Make flags a parameter of btf__add_loc_param_opts")
+> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> index 6e1ce86813525..49a4ef6ab6b22 100644
+> --- a/kernel/sched/ext/ext.c
+> +++ b/kernel/sched/ext/ext.c
 
-Andrii, would you be able to do this whenever you get a chance? Thanks!
+[ ... ]
 
-Alan
-> thanks,
-> jirka
-> 
-> 
-> v1: https://lore.kernel.org/bpf/20261214213350.856157-1-jolsa@kernel.org/T/#mf6366f75179c60a01446bdc4fdbb95724697e58a
-> 
-> v2 changes:
-> - changed to btf__add_loc_param_opts [Andrii]
-> - fixed Fixes tag for patch 2
-> - added acks from Alan
-> 
-> ---
-> Jiri Olsa (6):
->       bpf: Allow section name for BTF_KIND_LOC_PARAM address
->       bpf: Allow dereference of BTF_KIND_LOC_PARAM address
->       libbpf: Add btf__add_loc_param_opts function
->       bpftool: Show section of section-relative address location
->       selftests/bpf: Add section-relative address to bpftool btf dump test
->       selftests/bpf: Add dereferenced address to bpftool btf dump test
-> 
->  Documentation/bpf/btf.rst                                 | 16 +++++++--
->  include/uapi/linux/btf.h                                  | 10 +++++-
->  kernel/bpf/btf.c                                          | 16 ++++++++-
->  tools/bpf/bpftool/btf.c                                   | 23 ++++++++-----
->  tools/include/uapi/linux/btf.h                            | 10 +++++-
->  tools/lib/bpf/btf.c                                       | 52 ++++++++++++++++++++++++++----
->  tools/lib/bpf/btf.h                                       | 13 ++++++++
->  tools/lib/bpf/libbpf.map                                  |  1 +
->  tools/testing/selftests/bpf/prog_tests/bpftool_btf_dump.c | 47 ++++++++++++++++++++++++---
->  9 files changed, 164 insertions(+), 24 deletions(-)
+> @@ -8951,6 +8951,16 @@ static void scx_root_enable_workfn(struct kthread_=
+work *work)
+>  	if (sch->ops.cpu_acquire || sch->ops.cpu_release)
+>  		sch->ops.flags |=3D SCX_OPS_HAS_CPU_PREEMPT;
+> =20
+> +	/*
+> +	 * Enable the tid hash static key before taking scx_fork_rwsem so
+> +	 * static_branch_enable() -> cpus_read_lock() cannot deadlock against
+> +	 * CPU hotplug creating kthreads via kthreadd -> scx_pre_fork().
+> +	 * Concurrent scx_post_fork() inserts before scx_fork_rwsem are handled
+> +	 * by tolerating -EEXIST in the enable task walk below.
+> +	 */
+> +	if (ops->flags & SCX_OPS_TID_TO_TASK)
+> +		static_branch_enable(&__scx_tid_to_task_enabled);
+> +
 
+[Severity: Medium]
+Can this leave a freed task_struct linked in scx_tid_hash?
+
+static_branch_enable() does not switch all call sites atomically across CPU=
+s;
+jump-label sites are patched sequentially before synchronization completes.
+Because scx_post_fork() precedes sched_ext_dead() in ext.c, a newly forked
+task can be inserted into scx_tid_hash before sched_ext_dead() is patched:
+
+CPU0                   CPU1                   CPU2
+scx_root_enable_workfn()
+  static_branch_enable()
+    [patch scx_post_fork]
+                       scx_post_fork(p)
+                         scx_tid_hash_insert()
+                                              finish_task_switch()
+                                                sched_ext_dead(p)
+                                                  [unpatched: skips remove]
+                                                put_task_struct_rcu_user(p)
+                                                  ... -> free_task(p)
+                                                  <-- use-after-free
+    [patch sched_ext_dead]
+
+scx_tid_hash holds no task reference and relies on sched_ext_dead() to unli=
+nk
+p->scx.tid_hash_node before p is freed.  Leaving a freed task_struct in the
+table leads to slab use-after-free in scx_bpf_tid_to_task() and in later
+rhashtable rehash or unlink operations.
+
+Gating the scx_post_fork() insertion on scx_init_task_enabled (set under
+scx_fork_rwsem after static_branch_enable() returns, similar to how
+task_should_scx() gates on scx_task_switch_enabled) would close this window
+and avoid needing allow_exist in scx_tid_hash_insert().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-patch-fix-=
+kern4-scx-fork-hotplug-deadlock-v1-0-69cfb2ec7e8f@gmail.com?part=3D1
