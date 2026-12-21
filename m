@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895701;
-	b=kX+L6JMcdqvq52UMs/t3Ujovyvghxpp8MjY7zmvNl+GUrml8VJmRi7UX2LUF356zCEoA
-	 kJtQOKp1JGWqxL7DzKhjZquDJ9qpz57RB7UFzJltQDftjsPFfzUbXLG86NydyzCpUDvc4
-	 FshwIYaKUfSfV0vRhWm7L6XDU3LscmnR9TundaTpzYgKSp+XFaqYPzppPAOKXXUMaoENs
-	 c4X1tuTnyuFeFZ2laD7KJucmyS/grmSw1N4bE6NuLOYIpEcX4qzFvkxOjvAhdksZ4I9/Z
-	 8c0L51izEeGVC8oqSN4TaWkGqyD8Ld8u84q5LqNoIQoJBcn7XGBdy6Ed3rdBC7KBiCg==
+	t=1797895702;
+	b=KWDFaiHEFGBo4gakDHmiB94Vv6n9X2zoqWk1lbsHoe+n1ocYKZgJnX4Zpdv1yHtwnIH7
+	 gowirqLNo7+9aEcBvkVJj79A4VjSHNQMjtFKCxt/eA42vVgvVtHC3dT0hX9pD4mZSdW/h
+	 uBG/un8PmbjIMFJABiEtH/bxYpuWK6C3KTdWoUYnJ9rO5JvZ+GllxLjLGAVb4Im95yCB+
+	 Fnxh2l+OZSMVAkIuL93w4lIMuyVA0ArtsAXRv1G2PnKwh6hErg8jXCIYpKQxCfH0jexpk
+	 zaaRMWqwCQXNMh0xbgf7SgM7BilWyKJqrUwjOeepV0NBJD5WYjo47RM0eniPCD/S/Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895701;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PsXYcK/Z180r5POuvq7aNEw1wXn+ZYrJqz7QZkDt0uw=;
-	b=3pgDwDNYG/TyqbUA3rl/0Jkt/MWve7qRlsLrI5sf1fwGvL6M+nDDjsqu9q4yI/KqTksM
-	 zAM4dD35Kb/mg9decFf1yffjtjK0XNYovHNeYT21IgguIE6jn3kDxlgCZucg09jr7l6zS
-	 OYN9UAoDaXLZlR606rutYK33tv1JGW+3nauqGlTD9kiGVynnZyRwBz67sOUgGB6Sq0lNV
-	 QLV34Y1i3siVIbUIzdhCakWEoXEwVrXayNLhRlODMUVrvhYpNRcwtnnjvw+2RHvHH6Efs
-	 QFOZ32vRaXFFahEmuLQmZtZ99s4I99Xz2b7JgG9ZN0Awyaz5nQGoAbQ9JdmU5KcDdeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895702;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VdZIA3pTHlhcyty7TPPCy93x8TrKbVvtQXSwi+sL5QY=;
+	b=iP6lGr593k/ScLRM1Xkqg6VRNR+urEZ7OoBYlQOve25ROlnh/Z7ktcfBM3NCmsICKZw7
+	 WV17KQgRXoeCi5lQroTBX6wEOjp99CCf2GbWEbPgFXP5fc/gB9Z7HLuMKrBVLtHnv/G+Q
+	 iIPQ+Gpi/KRu3hmVf7uIonXzqfM5qBByZI5TzES+1oNFnWE635+Kw+JG/WsqWJ+XZhXnV
+	 T3IqF9CDXA6rMwhAgvmxgyNemnqBSRhH2U66iADjonB4oYykNcx0SBLjfCxfrKt76HQGv
+	 Vdvklos9BvQ0jBKLRl8qBMf1etjddNA3fiLlI7uGpTWAM006wyfD5FzDxq521jtdx5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgbaM21W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xJ3oMgph;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D45606A336
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 23:28:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43DC8606A339
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 23:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43DC8606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgbaM21W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B8A81F000DA;
-	Mon, 21 Dec 2026 23:28:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797895701;
-	bh=PsXYcK/Z180r5POuvq7aNEw1wXn+ZYrJqz7QZkDt0uw=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=HgbaM21WuLCsZyLQqH5z76dWEvoHnQjEP9if+EdsfijfgzT8hQFycVoFLYsuMRysI
-	 9PyDMsG8katl3MxQwA9O1gcvxOFEIhEPcDk1iDYu4j7xR2c1VSzY2b79nbL0sJ937z
-	 6lJw1N8LjXvZz3EPclpED6dZoF6tNRP32jhex3IdB7N+X7WCK/DYi0WHEtd+ZcT98r
-	 274Jt3ISE6ZIkMUgPbs9ATwbcwTJmRCg6p0TtDG6GupU3OiJPeTMlD880fYXdUr7x4
-	 lY9Vz5xcefAH7YG+o51PNphPQY5Q+8bjPkUx4f3E3Vro+ZMf/pMxJg/hWQ2vyUqyIj
-	 kOFKmOTb+B1IA==
-Message-ID: <sashiko-outbox-283483@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 2/6] bpf: Bound the key of an array map read in
- a callback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Swarn Priya" <priya13swarn@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261221231643.4148390-3-priya13swarn@gmail.com>
-References: <20261221231643.4148390-1-priya13swarn@gmail.com>
- <20261221231643.4148390-3-priya13swarn@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xJ3oMgph
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso138707b3a.1
+        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 15:28:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797895702; x=1798500502; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VdZIA3pTHlhcyty7TPPCy93x8TrKbVvtQXSwi+sL5QY=;
+        b=xJ3oMgph/3VhM6mkGvOIWHn35ZMWUy0Wa07z5GiJKJ7yBTpgp0TK/io9oABD9Etdiq
+         q6FskbRCKhL9PDvNiEnAoGE02FBOizn3Ow4GZPmAUfywg7nj+r9DCkffJ47CM7lFSosw
+         /KWNRgGsLiRu1k/krNO2VzzdCJjCYdodYsLBjIyPZfLtGsYo5zWgfr7rA2sJH9I6F4NI
+         YIivDk1vWU7IBb5miJowAspJvJkZ1vl0+6fY2tJEbsb6WnCd4VK+sPtUwB/DDSISgJ5r
+         1LjeNMrQvgMg/3aPKAzuNAWTv/6xzklNRg2IYvD83h3YRFFbzp/OfhXPKYxtDkULVXK1
+         tGJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797895702; x=1798500502;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VdZIA3pTHlhcyty7TPPCy93x8TrKbVvtQXSwi+sL5QY=;
+        b=pTgxkGZ2cInd2P8P5sTw6j5ts+URFfC3mCW6nltfIWHfRhBB6WWIFV7ZLAQvVtTl5A
+         PXG5Evam84XwrawkW9KYtpgp9uDg3QZdsp3/SOpdNZhFmutHTpSZswrDNs58cH19gjA7
+         gbWOrkqizEBcG6Bfb+Dlvx6qpcTGB9d+Y6zYkfTl8iM1pZQCKZrK3qnH+igxhSs+YwNS
+         6/olcxZ5RQcg8hq/h61x/HlfyzCm0KoxhT7lscpNTLDmOpmRrvOq4DmBbhQOaOPDIKZI
+         Etf2rNuRca5QvI59V9q6WACvTT/RKGyuovrYz7cOlcSEzv7QM7YRwsDhhfU4sylV1EWH
+         ItWg==
+X-Gm-Message-State: AB4q+uE+U72K7sj3gTWFPzRA19ZecVLZ7UvqPNjYMJWbWVuX7wpSI0/+
+	SSN7MuMAe1hWtDuLjtm0hC9dPplEmfzOFTnos65R5K3FTdAXmU9pb2Xb4n4+NZZ8
+X-Gm-Gg: AZFdTZdpCNrFpjpCKaYLCSRZCRbc1nwWqwTeB6NQG8ndPh16lUyVZUETs3X19fXChPA
+	SCGuM7a7pR+WWIWc8mEW9jeMVSUKT02gJ/v6kRaekML/EKvvaReZnsOifGPDA6e7iqHxrKCncRS
+	dr7a5yBXPq7JZaEEDMDowy21ZM7+k9BGB+lgzobTFn11yKvZGMfqzU/B7dov7/5wlNa0sA1ilNE
+	Taeq/BFx9aU3wMnhcDVQIgfn3c18CWNQZR7FZ52glHTO+3dO0s8kyWkgxKlIiXJZVX2a05Io4Nf
+	S2LSi4XEzPiD5MNWYMGaWbjYdoPExcgAXHJy7Np6tvi7I32o5R48xtABboZk+AnNupHj8dgc2NP
+	Qz0yHKBuAyD8EFCBJrXiiyhACfGmRXBvqLXV+oGxDNVRpPJtp3oH0tUPr6VzNLKVREBmwDV+nc1
+	lSsVTQgCzBie+NqGw3vrLHHyieJFK8ss4BxvZqckH9mdIBfictawfdJPtg9mGdyj95zT6BbExqC
+	WJVr6RisOrUyGP4w/fp5zfVw/uzj/Rc5aTuAqFy0WGXFU2QxDi+BLbpfZH4BPjLaZElsxpbb05N
+	MwJ/DhnWDjNBKn6br9FFHArjSt1LzUdFjNMA8VSZhs9r0/AO+nmwyiePK1S02H6Yev9S8JJDGFJ
+	5ULSOqIOBCr3AJ7FEFaj1QzQpV/xZRuMynW+dESS0LG7f7kKcKqyhiuY+KA==
+X-Received: by 2002:a05:6a00:2da7:b0:8a0:92e5:8856 with SMTP id d2e1a72fcca58-8f274d97e44mr112269b3a.5.1797895701633;
+        Mon, 21 Dec 2026 15:28:21 -0800 (PST)
+Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cbb5sm6657177b3a.38.2026.12.21.15.28.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:28:21 -0800 (PST)
+From: Swarn Priya <priya13swarn@gmail.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Swarn Priya <priya13swarn@gmail.com>
+Subject: [PATCH bpf-next 0/2] bpf: Keep the difference of two numbers that a jump compares
+Date: Mon, 21 Dec 2026 15:28:04 -0800
+Message-ID: <20261221232806.4149866-1-priya13swarn@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,93 +106,56 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 23:28:21 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Critical] bpf: mark_array_key_range() misses BPF_F_INNER_MAP check,
-  causing OOB access
-- [Medium] bpf: check_mem_access() clobbers reg before checking array
-  key bounds
-- [Low] bpf: multi-line comment above mark_array_key_range() violates
-  BPF style
---
+A jump that compares two registers refines each with the bounds of the
+other, but keeps no relation between them unless a sym already holds
+their difference. A bound found later for one of them then does not
+reach the other. clang -O2 orders "if (i < len && len <= 64) t[i]" that
+way, and the program is rejected; with the checks the other way round
+it is accepted (patch 1 has the example).
 
-commit a24ab6fe23e3b45d34d071ea0e85b9c8c24ecfcc
-Author: Swarn Priya <priya13swarn@gmail.com>
+Patch 1 makes a sym for the difference when the jump compares two
+numbers exactly in 64 bits and none exists, so that propagate_bounds()
+carries a later bound across. Patch 2 adds selftests.
 
-bpf: Bound the key of an array map read in a callback
+Testing, on x86_64 with the selftests config, bpf-next 6eb627effe3d
+with and without the series:
+- The C program of patch 1, built with clang -O2: rejected without the
+  series, accepted with it.
+- test_progs, test_progs-no_alu32 and test_progs-cpuv4 -t verifier:
+  the four programs the new tests expect to load are rejected without
+  the series, and all new tests pass with it. Only seven groups fail,
+  in the same way with and without the series (verifier_ctx,
+  default_trusted_ptr, kfunc_uninit, kfunc_uninit_multi, private_stack,
+  tailcall_jit, zext; bpf_testmod does not load on this machine).
+- veristat over the clang-20 objects of bpf-corpus (all projects,
+  239104 programs): the same 233325 programs load with and without the
+  series. 226 programs change in instructions, 114 up and 112 down;
+  in total +0.009% instructions and +0.017% states. The largest
+  increases: scx_qmap qmap_set_cmask 257 -> 439 insns, bpfjailer
+  bpfj_proc_file_open +23% insns, and +29% states in one obi program.
+  The largest decrease: systemd monitor-varlink -21% insns.
+- The range oracle of a syzkaller-based fuzzer (each register value seen
+  in a test run is checked against the ranges in the verifier's log):
+  50,000 generated programs, about 2.47 million values, no violation.
 
-This commit bounds a 4-byte read at offset 0 of a PTR_TO_MAP_KEY register
-to [0, max_entries - 1] when the map is an array or per-CPU array map.
+Not handled: jumps that compare only the low 32 bits of numbers that may
+not fit in 32 bits, which clang emits for some u32 variables. The new
+syms are what costs in qmap_set_cmask.
 
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> index 9dac2c117d020..d78bd74afd2f1 100644
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-> @@ -7804,6 +7804,19 @@ static int check_map_mem_read(struct bpf_verifier_=
-env *env, struct bpf_reg_state
->  	return 0;
->  }
-> =20
-> +/* The key of an array map is an index below max_entries. Callbacks of
-> + * bpf_for_each_map_elem() and of timers get a pointer to it.
-> + */
+Not run on big endian.
 
-[Severity: Low]
-BPF code uses the multi-line comment style with the opening /* on its own
-line, even where surrounding comments still use the older style.
+Swarn Priya (2):
+  bpf: Keep the difference of two numbers that a jump compares
+  selftests/bpf: Test a bound that reaches a number through a compare
 
-> +static void mark_array_key_range(struct bpf_map *map, struct bpf_reg_sta=
-te *reg)
-> +{
-> +	if (map->map_type !=3D BPF_MAP_TYPE_ARRAY &&
-> +	    map->map_type !=3D BPF_MAP_TYPE_PERCPU_ARRAY)
-> +		return;
-> +	reg_set_urange64(reg, 0, map->max_entries - 1);
-> +	reg_set_urange32(reg, 0, map->max_entries - 1);
-> +	reg_bounds_sync(reg);
-> +}
+ kernel/bpf/equation.c                         | 73 +++++++++++++++++--
+ .../selftests/bpf/progs/verifier_equations.c  | 41 +++++++++++
+ 2 files changed, 107 insertions(+), 7 deletions(-)
 
-[Severity: Critical]
-Can this bound keys using inner_map_meta->max_entries for inner array maps
-with BPF_F_INNER_MAP set?
 
-For a template with BPF_F_INNER_MAP, array_map_meta_equal() skips the
-max_entries check, so userspace can insert a larger inner array map.
-bpf_for_each_map_elem() then passes keys above inner_map_meta->max_entries
-- 1, breaking the verifier's range and allowing out-of-bounds access.
+base-commit: 6eb627effe3d01088c29ad34b9d9434141efd8a3
+-- 
+2.53.0
 
-Like can_elide_value_nullness(), mark_array_key_range() should bail out
-when map->map_flags & BPF_F_INNER_MAP is set.
-
-[ ... ]
-
-> @@ -7839,8 +7852,12 @@ static int check_mem_access(struct bpf_verifier_en=
-v *env, int insn_idx, struct b
->  					      reg->map_ptr->key_size, false);
->  		if (err)
->  			return err;
-> -		if (value_regno >=3D 0)
-> +		if (value_regno >=3D 0) {
->  			mark_reg_unknown(env, regs, value_regno);
-> +			if (size =3D=3D sizeof(u32) && tnum_is_const(reg->var_off) &&
-> +			    off + reg->var_off.value =3D=3D 0)
-> +				mark_array_key_range(reg->map_ptr, &regs[value_regno]);
-> +		}
-
-[Severity: Medium]
-Does mark_reg_unknown() clobber reg before reg->var_off and reg->map_ptr
-are read when dst_reg =3D=3D src_reg?
-
-check_load_mem() passes regs + insn->src_reg as reg, so an in-place load
-like w2 =3D *(u32 *)(r2 + 0) makes reg alias &regs[value_regno].
-mark_reg_unknown() then sets reg->var_off to tnum_unknown, so
-tnum_is_const(reg->var_off) is false and mark_array_key_range() is skipped.
-
-Evaluating the offset check and saving reg->map_ptr before calling
-mark_reg_unknown() would avoid the aliasing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221231643.4148=
-390-1-priya13swarn@gmail.com?part=3D2
