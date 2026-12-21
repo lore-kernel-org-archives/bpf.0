@@ -1,102 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797825009;
-	b=x3JwtXGGTQgBOEGemwbzWH7gQSDxvyxwft3X2hxyRBfNlZXXhxLKW6RKG1nvHbcm9nqz
-	 6MjVCmlw9H/Wd0mww6OT74BFqTSd557PGu4KC8ziSiEpbcLwatDzzMASAWdCHINw5l2D0
-	 v4ABePsWWjjvtJqZGfg0U4p56ZFxkdgTolRmEstzGmHbgADRAcjIhzf+Alf5RFBzpE0zq
-	 8kJOdczuLAPXnNdg7ASkavu9JuCcz4Qk4zi4MRnrGsgYSNeTL2Nl0tHw3Rmy0DmWJ19IE
-	 lsbag6zfoabdnK3/oE3lSxzBu014BHr7tpldon1BtVHs1NOB4iBoYMpNTaJoONBIyqw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797825009;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797828282;
+	b=kAUXsk7Dvkq3ie7Re5PPuVAKvAeJviStsglL6xQtnjB2QknYjpMR6lCPrsJ8IzM7LAVp
+	 glEnYymjZxMwP6vGju7fJV6aRqazaHPAIvDHVXNDCoQVCtjzm9Ays0CZtLkXdNMjF0X5i
+	 Mt7J0rGAat7HJUmKYly7LCDTCIIIA6KzmOKbAxbkYNSOfL2b25/IsQVNACedBT9OeYXAy
+	 eEVBPZIZDbtFBh71sWIGPdpz2GVbZI/Il8bSrHm/jc2WPpRtxZf5Wm/Gz8RN3ExvG/spf
+	 3DOqPH8NsPusOs1/I0K2CUC7LVVzHOgzFnpWZyM44gKAu+HAEYNKk7vuVjBlUdWmkaQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828282;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KGUsL9IJBj8VMEkmAVNQ3VdvR3JxLVvFrayMYk1INfA=;
-	b=yXCgsD0lXLH/QlnIfjplA+7A0shrNzI14ZKrfCZO1TH51czGnukOXRiVnnK1auk3DFik
-	 cTH9tYD/neRnqCBCx9b4xysCS0RgbdYo6hnUeIBrII1mcOCk8v02D/q2oRZwfLjYmg5sG
-	 C7GQlGYFztRX97+AfhxbG5QNAdSzSywe9JCme2ckfFg2ADN4KF33oA4husMNFohg6rXZS
-	 5YzXYxym1DQ39f0folXje+j19FKg4G1+Gr0poiB7eWmNQ+220rl5u31gVuZV1eRjYxOEZ
-	 cbdGkqaqYc99RTh9GUB9uScLA9WbS+zjYracunPcthzPWykrTNYUfj5kHro7D1zbT6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=IVwRD8ay9zxiqDaTb8JLkQk1Mi4eGXwQ9iSf79RApaw=;
+	b=b/OLxM+MXUOViQ5ueuiMXL1CS4malPELsbG4uqoX1wmMRs3mavl+n5tqM+5hCfZN26UF
+	 NalFU/xe6SD97RzIEJtXYsoA3UlAkog/5ZITvqjXI9hjfkt/AHzhFhRr2DTfqo+SnFxS7
+	 mptsK3vCDts0RruZiJjPPHY/eARW2OEW8bifDW5FJ81aanBtWeNvm4stZoNuz8AiAVBMw
+	 tZcImL7wknVMKxhcXA5y1rHvVUSeomNAELeDUH2EvJRTMXPkjpFlFuwJfa588tqGh7Mdo
+	 NwinxwvnoJoh7GRbzkd2lZnLeuhz7gXyyZF6Tm1dmdT5dogQ9bZGoXkoPXydbXgVNXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dUK9wIKR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="o7wnW/hC";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D14E606A31A
-	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 03:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D14E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E39606A334
+	for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 04:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E39606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dUK9wIKR
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-720bbdbdbd2so1515260eaf.0
-        for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 19:50:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797825007; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jEgtI8fCXiFs/6cnW3CCcm0lArF1ZyPIT8dq8KuN+DVBm/hcJ+EWBT0b1egDFW/AlV
-         uMxEGPlL0mUuZ2jHEuAjdrAIxR/aOuxBeV1dTs1nqnmwtOqAOmDCyfVLRash63wpQi7b
-         Z4eI/83gJDqwx1AFXkyoKowtIf5OWUVpjvU500Y+MCMn7WpIAnCNCgyjbJOhrl2mp/ZS
-         udMOSXORnXTLzMUNARAGTL4OKJSVB1+wWa8vOHXneMnKFiOoFtf/qUzGL0JncyEkMWfR
-         fWAtp1G9vrd4Yh9BnyO7bxgGbLWfBXJtX0CA45JhiYp6IBU0vy9WKS9opWSSqwZDbnGV
-         pBAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=KGUsL9IJBj8VMEkmAVNQ3VdvR3JxLVvFrayMYk1INfA=;
-        fh=3B+ELwqEAXhLOX5TCZdyYBH8Wo3c1XwzkVCxuqn5KoQ=;
-        b=GbjhZnd3qiqR9gktdKbR5dvOyd0IBAqsBZtKeeS8sGBps3AuYkvv9VTRr9kANx27Ht
-         pVxypcV0E/umXs5vZ77PTF0kddccDw59SX8IMxp3GWYdAhbFTzGvP1sGxDkcxVTkOUGx
-         FYcYWG2MHzTc1DvvtZcQV9ItchkB8BZ5EWC+g7rqa9SQFjeJUXBHm0FtiwiyBlAQlVDV
-         MAOq9sqNSY9hd4BnudmmM3A7H/1YtiIHAGg7meeIJypJ6JJ743caKrgtR3GM34OGoA1k
-         9wSudUkJoggVOQa/vARyL+d3bThSVALcHwdVMN2WxTrs4vo+gpclSyFbxJ40vV1hZedD
-         G7bA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7wnW/hC
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38abd922fc3so865528eec.0
+        for <bpf@vger.kernel.org>; Sun, 20 Dec 2026 20:44:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797825007; x=1798429807; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KGUsL9IJBj8VMEkmAVNQ3VdvR3JxLVvFrayMYk1INfA=;
-        b=dUK9wIKRNwoLvsj8L/+ZXYniaEIokiyLmAdeiZvKOx+HiJSKynFXGjiCWjRFAmOc+F
-         ErhNisqUdGeKZyQdn1ZqL89xNrSTftSJBeyjVdcvWgRs4wDJ2g6PEBX9Uubm4X9Y1Nnc
-         p2qST7+GKz/LgKgJTKKSiYEo3xzlcDYwS7gi//Jgpo/HZguGDztgKH+c4aIkveiW3S/D
-         DvEm9fmU6GyVIZMMQTLYziPMX3xq/XkcPYPaXgi2IbZwdQdeT9E9vUAP1fHAWWiOgDlJ
-         3qChyDKESt6xy8QifbYEFKH628N51oNj0I+XOPIH3pB4EbI2Ihjqr7eF4pkY7gSfA6Sb
-         wdSw==
+        d=gmail.com; s=20260707; t=1797828282; x=1798433082; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IVwRD8ay9zxiqDaTb8JLkQk1Mi4eGXwQ9iSf79RApaw=;
+        b=o7wnW/hCWOv/b9+qaDO6x2Z40hFYKTB65aGR6Vce6k9TZljlshC33HDpTgJaUyBUGT
+         ruzvOvlvvnTl87gObv2cMdYgBv0POVMZaixMZx0ql1fKc/NKf9psQttvOkiyJJgaU0sF
+         thlG/8qhmaKRej08YuOFEYNaaXXGi4Bqbz7BvCaGzYGQcFxQqPtDcdn3fCleOZiczOgr
+         5Vv7hvejtfzq+wISGoXmsIYHCvDNZUkYO70kxtJGQlJEaARztJDPsSq+bdyINB09VM1z
+         AcWY9jtldSDMWwwIXOcwc6zCnEJg+fQP6ijaXd5k8RoP7bJqEosUV0PUoSzfvdXvtx0X
+         66qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797825007; x=1798429807;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KGUsL9IJBj8VMEkmAVNQ3VdvR3JxLVvFrayMYk1INfA=;
-        b=ivEfZ+PbFEdWOH2fyPzdxIIi/s/DFmIaZr0qF6qmipc9RXjE2q9fLl9i6d3Gqsn84r
-         izjt7uzqmoyhxR9aFs8qAGwyZOrU82vnFQG1beXmsQ47lkou9jwc18HGog2OwSqnvZ8w
-         CxtR3AxYypwxhgKN7c5T59rxdVeQezTZMFyWaVIAx+/9nhwebl+yTSghZOzJUAOfSIK8
-         AOr5uOVAcJV4oe90eMrfd9pDwzmC3e4IDjYAky3lao992ZwhLMVpf5cDU1lk9f5WBdfC
-         jmvwYc0OvqwYwY5Hti2Dobpjru0Nx8XiS2TqJo047S4uDtNQDMaXajMGLIm1UbG3HkoB
-         3Nnw==
-X-Forwarded-Encrypted: i=1; AL+hErHicdJyV7Tpbts+3CmErhixxiJPmYpxLuzh1fxipc0SxMys0xwcEmMOY1lYSczsXhcguKc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5FeCLEImSo8ezrfJH4cUnoHpm4eSANjqwI7Bn7Uf+MRDGYiuE
-	fF2m+Z+eZHxfWqCbkKrxzzk7sXazRjNEbwVmY3+Gdg/AyXGaHZZTko5G1EZJF/U7wutAs94M6y8
-	ZNM0egPytWBm+Tmq8pU0bXcj9diY6PY++mlwXcEH3SQ==
-X-Gm-Gg: AZFdTZea6iGBpd723ffofkdqf3QjgMY/saneUJS7npBoO5+4eWZdTcdi51PF2YljA5t
-	Bar6ClwTPEcxw6ZEOiznqJpappMz9oVy5GXsjSYyc/Y9WFHKM5c7UtwAhto3F6UF3d8FpzyknXH
-	ZAbBeOIJwA7dD3FYXZ2S6xDoWlR997e0D+DOymPpP8z1f1ANmvqNpr4TSJIVuLzvBuYOUNkOPgu
-	MCTPcyFi4PKZ+/X9ZC7nPl57C7ZFHTNL7Nf4GDRaztShaHzGsJ871dNgKwNerfVY41YDEQssmA1
-	MtDGDHaPf3qtXX0UQQtA2vhREsEqB9FApLhoRmlLxs5xlA3hMoI9KEFwAB/2iJz9N32jariYVcD
-	GYLPZvslGJvMNQZXe+TfUJkP9PFHHwL2Qvj/xdihjlgaModuhId5/JK5rBTP2vCWbAzm/0YSQGK
-	zvRVkY7VRPg9PIB208swiIF6jPNXOkqvDYXlU1PQumrTcwuD08oqfzEIBL3kg3fRDa15AH2DmBM
-	w3hhRena9b63JatiVXlMw==
-X-Received: by 2002:a05:6820:7142:b0:6c0:7620:fccf with SMTP id
- 006d021491bc7-72ee85cd459mr3523564eaf.57.1797825007061; Sun, 20 Dec 2026
- 19:50:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797828282; x=1798433082;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IVwRD8ay9zxiqDaTb8JLkQk1Mi4eGXwQ9iSf79RApaw=;
+        b=ZiHYjkSpb5XE2usOMYT71ktaFfwuWVn8/Alm5jMeH3aiSqBPELTiTBr5378CKZA11Y
+         GTgXtBx0RgMdX5uQJIoge/TFNFJ7cEB1Z3xuf7c/RG77Or4gkV8WtNtN8GG72MV35544
+         rxW9jq7OyogVdaj4EcgZgD8wvFjWVeJf+URI5T/xCBug+iZ7KPM2OAxT8ZM1/W4FatIZ
+         gvkN90YxGOWZf4gOsI5pmOjnlDFL/2qhu43hBhb0ltiTPnU96MdLuZblyfEmf7STveih
+         ljf7uWCYJSor+2aoiGA9ibGzMc2mofVEEtoNdij+InULRCKLtDqTc4njgH3ZupEqWv13
+         s6NA==
+X-Gm-Message-State: AB4q+uHlIxPwWuZ8sYlYHmOwPSEWFjcvmjPnxQqPn5X+M2j0qjSmvsoA
+	LjGaq9UgSdOZzNJr6yCt2aUt+ebbUF1fUsTY+htfh0X+a5mldNnFqEVV
+X-Gm-Gg: AZFdTZd26oRehEJ34qgf0goZHJd8yvSnZnzLuB/IaewaqlebbZu1Ps+R21abIGuN4au
+	WjQiWd/2pyTGoSf/hCkRm9i8EywGatCULchZb24v2N7ZiWNmi3ebihWZuO047zjPDB5AKIjkRkJ
+	UaDewWtCRc14sit9kSVsBVwX5/qh4r6c7Fmsb01s/JiWXaR64JK+pcONOydygjTo5Hj5O5io4l8
+	INQDQGjAmWXg1SB7+Ecz/BQcM1fS0tA6Scqi8eNFs1kg07svbdByDhvn+5W/MDS8z5hthi6HFnP
+	PhjHKMUBzxbl/lw5hMXErcJitve+xK/wO4+/yJi/ORdksHDFYkK9YBgGOlxR/R1yG7kbs+xl26F
+	o9c3l1br0GvB1VSvrlnLBMwzp6fvaOJnNi0g5ksp9b9X9t14Hy2DUO3ol+LrghhmokydawJo8De
+	Qw9MflI+Pj3DnynETrHIc3YnGTIHO2/uS/TLlnDc16zQio3r7SBlvEKF1qb+Sh+Xc9/XHQypjRQ
+	7MsgTvW7/xN4B7bF76JwuAxQHsIfxn6VusqGIf7J5nfXyoRNRObmw5LXitv/6E3yCLdLQJYMyX2
+	uzgq54sKTSuMBCR8njjh1EjmlBiPDRm0PfpIxqOndNpMcOJo0tQzXn801efrbPiwQ8Vx2DO+I2z
+	rymyDIAz7pGEGFzH9ha5csYpn4xsDYRW39doamalKU1vI
+X-Received: by 2002:a05:693c:894b:20b0:38a:b324:3aa8 with SMTP id 5a478bee46e88-38ab3243e10mr2869278eec.11.1797828281612;
+        Sun, 20 Dec 2026 20:44:41 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394418sm20745270eec.27.2026.12.20.20.44.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 20:44:41 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: KP Singh <kpsingh@kernel.org>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+c4bff1ab7d214997@bugs.sh,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>
+Subject: [PATCH bpf v2] bpf, lsm: Reject sk_storage helpers on untrusted hooks
+Date: Sun, 20 Dec 2026 20:40:19 -0800
+Message-ID: <20261221044017.2504294-3-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -106,122 +116,78 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218021645.7963-1-kerneljasonxing@gmail.com>
- <20261218021645.7963-6-kerneljasonxing@gmail.com> <5d0bfb45-b55f-4bc0-a2c2-85332f471abd@redhat.com>
-In-Reply-To: <5d0bfb45-b55f-4bc0-a2c2-85332f471abd@redhat.com>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Mon, 21 Dec 2026 11:49:30 +0800
-X-Gm-Features: Aa3M54rg-CS8UA5KyOYTEwAk1oQ-CTZ4aBuAYk_8jFzF1f9PtH9qI5W1qSBZMXU
-Message-ID: <CAL+tcoA96_yRYcEg5wkBwawESRos1MeP7H3sHw=38DXOkG5ffw@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 5/8] xsk: group the Rx read-mostly members of xsk_buff_pool
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: willemb@google.com, magnus.karlsson@intel.com, 
-	maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, horms@kernel.org, 
-	netdev@vger.kernel.org, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 5:31=E2=80=AFPM Paolo Abeni <pabeni@redhat.com> wro=
-te:
->
-> On 12/18/26 03:16, Jason Xing wrote:
-> > Collect the members that only the Rx path reads into a xsk_pool_read_rx
-> > group:
-> >
-> >    - fq, heads, chunk_mask and chunk_shift are read by xp_alloc() and
-> >      xp_alloc_batch() for every buffer handed to the driver, chunk_mask
-> >      through xp_aligned_extract_addr(),
-> >    - headroom is read by the same allocation path, by xp_get_handle()
-> >      for every received buffer and by __xsk_pool_get_rx_frame_size()
-> >      in xsk_rcv_check(),
-> >    - frame_len is read by xp_dma_sync_for_cpu() and
-> >      xp_dma_sync_for_device().
-> >
-> > All of them are set up by xp_create_and_assign_umem() or
-> > xp_assign_dev() on bind and never written afterwards.
-> >
-> > Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-> > Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
-> > Reviewed-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> > ---
-> >   include/net/xsk_buff_pool.h | 17 +++++++++++------
-> >   net/xdp/xsk.c               |  9 +++++++++
-> >   2 files changed, 20 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-> > index 0c8a5b9eb89f..2d1b39203932 100644
-> > --- a/include/net/xsk_buff_pool.h
-> > +++ b/include/net/xsk_buff_pool.h
-> > @@ -82,18 +82,23 @@ struct xsk_buff_pool {
-> >       struct list_head xsk_tx_list;
-> >       __cacheline_group_end(xsk_pool_read_tx);
-> >
-> > +     /* RX read-mostly hotpath cache lines */
-> > +     __cacheline_group_begin(xsk_pool_read_rx);
-> >       struct xsk_queue *fq;
-> > -     /* Protects generic receive in shared and non-shared umem mode. *=
-/
-> > -     spinlock_t rx_lock;
-> > -     struct list_head free_list;
-> > -     struct list_head xskb_list;
-> >       struct xdp_buff_xsk *heads;
-> >       u64 chunk_mask;
-> > -     u32 free_list_cnt;
-> > -     u32 free_heads_cnt;
-> >       u32 headroom;
-> >       u32 chunk_shift;
-> >       u32 frame_len;
-> > +     __cacheline_group_end(xsk_pool_read_rx);
->
-> Since xsk_pool_read_rx and xsk_pool_read_tx are not aligned, the more
-> efficient layout should be:
->
-> __cacheline_group_begin_aligned(xsk_pool_read_rx)
-> __cacheline_group_begin(xsk_pool_read_rxtx)
-> __cacheline_group_begin(xsk_pool_read_tx)
+sk_clone() runs security_sk_alloc() and security_sk_clone() before
+clearing newsk->sk_bpf_storage or initializing newsk->sk_refcnt, and
+sk_prot_free() runs security_sk_free() after bpf_sk_storage_free().
+bpf_lsm_func_proto() exposes bpf_sk_storage_get() and
+bpf_sk_storage_delete() to all LSM hooks, and
+ARG_PTR_TO_BTF_ID_SOCK_COMMON accepts plain PTR_TO_BTF_ID without
+PTR_TRUSTED, so calling them from those hooks hits uninitialized or
+freed socket state:
 
-Thanks. Your suggestion is very spot-on. I missed this key methodology befo=
-re.
+  BUG: KASAN: slab-use-after-free in bpf_sk_storage_get (net/core/bpf_sk_storage.c:244)
+  Read of size 8 at addr ffff88800ee8e500 by task python3/127
+  Call Trace:
+   <IRQ>
+   bpf_sk_storage_get (net/core/bpf_sk_storage.c:244)
+   bpf_prog_1d4816f59791fee8_check_sk_alloc+0x43/0x60
+   bpf_trampoline_6442563747+0x65/0xfd
+   security_sk_alloc (security/security.c:4577)
+   sk_prot_alloc (net/core/sock.c:2284)
+   sk_clone (net/core/sock.c:2517)
+   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+   ...
 
-But I'm going to slightly adjust the order (tx - txrx - rx) like this :
-        /* --- cacheline 2 boundary (128 bytes) --- */
-        /* xsk_pool_read_tx: 128..170 (42 bytes) */
-        struct xsk_queue *         cq;                   /*   128     8 */
-        struct xdp_desc *          tx_descs;             /*   136     8 */
-        struct list_head           xsk_tx_list;          /*   144    16 */
-        u32                        tx_descs_nentries;    /*   160     4 */
-        u32                        xdp_zc_max_segs;      /*   164     4 */
-        u8                         tx_metadata_len;      /*   168     1 */
-        bool                       tx_sw_csum;           /*   169     1 */
-        /* xsk_pool_read_txrx: 170..216 (46 bytes, crosses CL2/CL3) */
-        bool                       unaligned;            /*   170     1 */
-        bool                       uses_need_wakeup;     /*   171     1 */
-        u32                        chunk_size;           /*   172     4 */
-        void *                     addrs;                /*   176     8 */
-        u64                        addrs_cnt;            /*   184     8 */
-        /* --- cacheline 3 boundary (192 bytes) --- */
-        struct device *            dev;                  /*   192     8 */
-        dma_addr_t *               dma_pages;            /*   200     8 */
-        struct xdp_umem *          umem;                 /*   208     8 */
-        /* xsk_pool_read_rx: 216..252 (36 bytes) */
-        struct xsk_queue *         fq;                   /*   216     8 */
-        struct xdp_buff_xsk *      heads;                /*   224     8 */
-        u64                        chunk_mask;           /*   232     8 */
-        u32                        headroom;             /*   240     4 */
-        u32                        chunk_shift;          /*   244     4 */
-        u32                        frame_len;            /*   248     4 */
-        /* XXX 4 bytes hole, try to pack */
+Add bpf_lsm_sk_clone_security alongside sk_alloc_security and
+sk_free_security in untrusted_lsm_hooks, and reject sk_storage helpers
+on untrusted LSM hooks.
 
->
-> Also it could be possibly useful to add an xsk_buff_pool file under
-> Documentation/networking/net_cachelines/, possibly LLMs could more
-> easily/strongly validated the assumptions.
+Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
+Fixes: c0c852dd1876 ("bpf: Do not mark certain LSM hook arguments as trusted")
+Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+v2:
+  - Drop dead prog->aux->dst_prog checks and freplace mention, since
+    commit f44d0e6a1d68 ("bpf: Check that an extension fits the hook of
+    its target") already disallows freplace on BPF_PROG_TYPE_LSM.
+v1: https://lore.kernel.org/bpf/20261219192910.1142731-5-bestswngs@gmail.com/
+  - Context from prior netdev discussion:
+    https://lore.kernel.org/netdev/20261207171102.3101477-1-bestswngs@gmail.com/
 
-Sure, will add this as a separate patch in the series.
+ kernel/bpf/bpf_lsm.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Thanks,
-Jason
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index ae23511fd811..d02afa7805b1 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -262,8 +262,12 @@ bpf_lsm_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 		return &bpf_inode_storage_delete_proto;
+ #ifdef CONFIG_NET
+ 	case BPF_FUNC_sk_storage_get:
++		if (!bpf_lsm_is_trusted(prog))
++			return NULL;
+ 		return &bpf_sk_storage_get_proto;
+ 	case BPF_FUNC_sk_storage_delete:
++		if (!bpf_lsm_is_trusted(prog))
++			return NULL;
+ 		return &bpf_sk_storage_delete_proto;
+ #endif /* CONFIG_NET */
+ 	case BPF_FUNC_spin_lock:
+@@ -417,6 +421,7 @@ BTF_ID(func, bpf_lsm_namespace_init)
+ BTF_ID(func, bpf_lsm_namespace_free)
+ #ifdef CONFIG_SECURITY_NETWORK
+ BTF_ID(func, bpf_lsm_sk_alloc_security)
++BTF_ID(func, bpf_lsm_sk_clone_security)
+ BTF_ID(func, bpf_lsm_sk_free_security)
+ #endif /* CONFIG_SECURITY_NETWORK */
+ BTF_ID(func, bpf_lsm_task_free)
+-- 
+2.56.1
 
->
-> /P
