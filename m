@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797898151;
-	b=ouwPK5T9Tt3qYlz3+zLYzhs9b5EqAATy+c3r8vGNi2ZordU+6b5t9IU/Rd0oz9CwkWDR
-	 VibEyIRLHp//PCgJ1WYUy+oYNqQ2xhkrSXI7GEORJMd/4QsHDkV5/Y8u5sawdjpzCLNml
-	 sL7R5hqrCcORU+Jdyrh9hF0cpkO3o8ebRNi5/IRsma0sfL6OY0TDb7ob8nBWG7PephccS
-	 eTfXTFWaFjiE1U90g9vPH+czPc5veTVC3m8nHF8jJxu8YMf6VHByQfXkdfFFgYe0YpsOx
-	 FX6btyfngOWZC8C+WOsT3pWjpN3D9w0eSo/sxjyAB5fo2THrg1iQk/3dInJnZO6PN6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898151;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797898464;
+	b=hzQVtT/8hrOdug9HWY3CLO/Spk6sfLiZiG6JstT3WtMAD8v5E10lqa9w07mP4zoppOH2
+	 yvlOwNYgZlQusU4LWF0uN1ILIuzTimZRa9qmjm2gDE6lhVzivHhB0g09N555YkGPA2dP5
+	 S4zQVcoqwb14KmJKtqTjqMt1ynwLYr83/gtTNgpoaMpTe4Ao54GU557wLz688RvsWuvff
+	 WVpWEflkckqyfDC44/TM6faBBfGo1bypJ3jUHO6+RiW0gTHlu23w289RRq0qjOgFqOnCb
+	 l0uHfGafEVrs9mOOodT5CzCETIh1aa2p1oEE8bZu+n6R5UqwnN9pJXy2C7VCA+/NCeg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898464;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nhv/iDT84BBbnRm7vLsRkz2/hFUSIIT6668TUBgavWk=;
-	b=28wJEWUmhH3jQpqQwkQ9Q0G0f23MT7mSdC0NJNDpRAUhrp5Lf/pywHCQcIVogpt/w6b7
-	 qCloEhxP819yOrVc+txnFIRwZg7xLgZIBGrKdpXhYAEvt9HeoAHjG97wNWkNTfKSHk1WQ
-	 dSY+kXlo2eGvsmni320kDM28JawiFuAD2XZ8+sipRTre8j3iQDsnc8AgHmtNb/zA4xNC5
-	 A01Q0s5txnP6wn/ZvOV77eeWvjrMxdkZcaVW9YhpgFhk4q7UUXkvumpwGzf9YBiag4UHg
-	 fe6ede6E9ZAOnp2BL6rie6mzOdWN1357Pr5SR82BjhDEliPa71Mct6acbFjhm29BZvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=fSky3aNZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
+	b=5KnA3IXomp2MixDlH3Byb1+gI6OnlK5749iH+iWuXqeKA8iDPWoNC8nnvg3hOzwWXYqj
+	 zCOo3DTYFv2iNjggogBYXjLnmW4zrXJSIXcZjcCSkIq2E1X27eLVKLZEXo4xy4R5Pyn/4
+	 p1iapDunPI4g4x73LU00yvrQinv48isFlwp1EkXG7eFD/PgZtZiBRIt9EUumJSY2uB8oE
+	 Qq6pmIJFxkUGrxp6hL3gpxi4Agq22p9G5gIb+gEHqtXczAzXJF7df1i6uCMxdwrynTB+C
+	 HDz2bQHz2hPZwxXAyHtApVUxQQshJLBlxyUG+0g1b9nmq6XLoBwlH1ZTiavcfH0lCVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mMz9neRM;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4EF606A31A
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 00:09:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4EF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F10606A333
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 00:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F10606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=fSky3aNZ
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f5a104417eso2127205ad.0
-        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 16:09:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797898151; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hHXeTfjZNVlOf6lM9c6yVRzN0NdUHdDPZz0DgTtRfzahWsvmUQDZKeVZi7eVjdyaov
-         O579rvKfr8DsrBTppHvfwRSkB+jrSVPdjTdzZhukzyXUXYD305Tlh+W1fQSibHJX2OLw
-         VWm1VCsmmk19Y0R/KbAiA1FaTLHmxWjtEvYzqptFOW6UESWzYHnrqrkGenp691Z3NgAr
-         hCJgeQqDX3nf6yBX86jmGfz1vJcUQ8fS7cxBuRKnyhKroTEG88mHW7NIkafU9zBhuHhd
-         uPX9ZNQ46ckPPu7rOimhh+76soTLmet8dk58diCjUc8Josm2Kyz0qk6ApKthKu93XrLh
-         SePQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nhv/iDT84BBbnRm7vLsRkz2/hFUSIIT6668TUBgavWk=;
-        fh=BQAR8Yv3MbkA/ZtHUv60oeAKRyHNBo8YeG1WiFkj7zY=;
-        b=U3xZ5+AxggEg9aoGrDPC0mmkiRMXhHAAs9hil68chNaGo2HMWO8QDO1HpJwkhEkpoE
-         ke3+xhukrQXcH8vyLp4Vys34LmIzRQTzjvV+vUzMciPfgzMsHjpnCAhuNHmzPhNQWK4j
-         uNjSI3WwcgSykjofOazT6RhSioOWcL+IKKm1h4HFOhVfH0MbeVEC+TF3nFKxjsMkMSfP
-         bP45kQDTkwhdOsbMslEtTRVmsawCn1YGbJ6E5nu7Jd+MCvhui/C/P3UtiyYu88GHZIM4
-         /VlHaomf1r2N/4lslCgfa3NDv4aVd4r0RA1nnXGAubTxIlnOidcsWdWaV1iEn1EW+gjM
-         zqpw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mMz9neRM
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so324289eec.1
+        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 16:14:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1797898151; x=1798502951; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nhv/iDT84BBbnRm7vLsRkz2/hFUSIIT6668TUBgavWk=;
-        b=fSky3aNZxBjUye6a42O1d8jH8fAXtPOxsojJrKo990lzPm2KAWIpUyWXqSID7NMnp6
-         RGQDyhZFXftNYF1WGq+Q7VPR0pQRdWPrch0bljLNNBzEBr+NHAEgWirqCeOawLmtfYsv
-         1N7kCCvywMM6TYEZJ/HrefMr1zx0DXDdKlrKDV4w78O6KDbr219aaSvL1lTzRcy4M2kL
-         iaf+2czWooZ4poWlFJJF/mGS55TcajXXkingnAZf75NZIerPBpcN2tIyv3a4qKWPkqTg
-         OQmss2j5WoDZH1936Lke+Y7uBdaLmQU+fXII6NVxM7nQXgi05Er0g2fKxV8fOAWAgNAH
-         uKJw==
+        d=google.com; s=20260707; t=1797898462; x=1798503262; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
+        b=mMz9neRMQO3LvzKe3NIAj4k1fHubucK8u9i8sCMKR6i4XziTCBO+xvHKY/UExI0RP9
+         2GfQrnxDfdmJW7N+0BrAeD2SYlVYYS70W9Y+qvnjCY1Kp9+EbURu35TiJ/sKgAKj5qT3
+         e3gF7o77BynZi6ZZmWfCV/7J0uPcn7iblfMnizsl0Rhvv/XLUIbnkT8kb6K0OYQrQZAl
+         ZZpYk2/X+cjmq40Xyke1MVJOPzUdBY91A/CfRDA5aG5BgivC+aViBmJa3WnviDCCWxe+
+         fTbYTBuK1NBy6X20KdKznWNEYgqLwpSA8rzWqzHn+RK4zoerzD/vsmw4EJzIm5Pg/4lX
+         qoGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797898151; x=1798502951;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797898462; x=1798503262;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nhv/iDT84BBbnRm7vLsRkz2/hFUSIIT6668TUBgavWk=;
-        b=s1jZtHW8DqIYvfB991vUiJpYndnZSBcq6CQN7kggmsx2Pyal+W1xPS4XpUqwvPtHbz
-         69Ofnjm0d1Pszj6OKiN4sJ6bVX4aTGljO0SF1sfNrmZl2JpHZFrQGOnbDDsag2k+0go8
-         Oj//ebd4KP2pGjS/+ArotD4yl4kn1liirho5VFKV7Yb+kBOV6y4CIW6E5AF+3N4mGnHL
-         0xhznhZM4FBUmBV0IbGLHZByDVdvFpdEBMsjhCjB8ilic4EDGyipDd6R4WykO4nKAgST
-         howlFXLn8IOrierxKebFPXt6ct2pAO+8D2NpxRlqizSqz0kgJnGrwJ/Y/3dGRNZeV7D1
-         s82A==
-X-Forwarded-Encrypted: i=1; AL+hErGLv7cmHdbtJrhrdTlnBPMLeJ1f+iIprfhcaNJ1cmAVrMyHKQIERanTX56+0K7vCjuG7h8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2IZEye/breeGtkcCBrkw7d36OMdXVpLW0JND9gLU8Q9lsCuSM
-	9r6teeMdybOIBvujA70nSBnHRFHdNvnsPQIZOcgoJOfSd4O25wGztFHzkkzzkh3MeJtV8s77qcT
-	HDkDvAzylx+ROs7h5uw2PH0jIlCz/mTSHWIIrH62B
-X-Gm-Gg: AZFdTZf9M0Kg/wneNeKf7zX3X37oxzSz1928Hcr547JuY237qMj/6VvdUiuqSsB/CZ+
-	At210Lpk7G2oUG7Gljbhfpz6vpqKEl3TQMSf3z97NxWDgkVkdt906z96xj6yY1qwDSi3A4Voy1V
-	VXfspD7vaYiHpkiOn+YREWpVQgkoqCV8qPQ3NmsM30JbJjr1KmE7UfXMaz2AW8d8ZJVHlZb4/35
-	604ZSZuLwV4GWRLdgG08MgZIdH5tu0Tt6gn/Gj2h9nhAn82IprMduryHgVU5iCA4kWZIuiqAoci
-	8Sdier8sShmHihhiornWnr0LmSxIHm6+8QK00oSGWqLRM/gg21fm8PwtoIIUIt1RpvuqlaeMPFn
-	kvQyBgi3yz4Bwt7Ul+a8Z090thmS6LaSUu1+2FtAeOc03PoDpl1uP0VZMBPM6R5M1RoffnKVGzO
-	efCvytsFhN4nNgKJWI4Wm5aVHla8nqos3que0ZFzZtUc38zHRjKA==
-X-Received: by 2002:a17:902:f546:b0:2f7:20be:8123 with SMTP id
- d9443c01a7336-2f7659e9ea4mr9155985ad.35.1797898150650; Mon, 21 Dec 2026
- 16:09:10 -0800 (PST)
+        bh=eh5duoE3jXveRhwNn/3WG2yAkrKsiU4a0dsV36c3qKU=;
+        b=HwJkrvbCZRhzykkIPhHwQi4vMcKPxCY/onTVy9B8HxNAAtDwCSlJk41TB/vKZWt3dm
+         AsWPFMwxAG4+2CSg7qqqwpbzD+BtFD83SGY/Vf/0BSIgpbnqEC0SX9jMitREpbT6yNv9
+         MUk/VpA8WSPaDsuIjIiruoLhGC1RAogqOXiXpIBQ6mYETFt+b0ZQ6eu24idXSOC4Q5dr
+         XqhJ+ETV0OtUWph2JJ7HUQycBMwK/FW3IMllNBrwog47T47Vwmp24WP+LF+IT5/Jscxu
+         slIzIjyd8U5L7pp12vz8ghbapqDPXlApUoSkhbltUv9VJNQ77W0gJd7/YDOuDLRriH9T
+         LuqA==
+X-Forwarded-Encrypted: i=1; AL+hErHmtCakftTL+QMGsAaM/7vu4w+7TPKg+c97R9tUTuOtcDWsHKdSTIIdVMETHUeWY9MqPV0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFhBAdUIU+cn0Q6eKzDvua4iInpmYs5pYY6U0ZHlhkpniKbFZb
+	eZCEjaOqIqu6irbr9xFrOPPy+TnxkX2TdfXNZpI4Dkki7TqvYeIk6Lf8OnsK3ugDJqBSXSyE9wo
+	jGqFfqQ==
+X-Received: from dybry4.prod.google.com ([2002:a05:7301:4d04:b0:386:9a0b:1f64])
+ (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:72cd:b0:378:1191:43ca
+ with SMTP id 5a478bee46e88-38b182dd204mr313412eec.18.1797898461456; Mon, 21
+ Dec 2026 16:14:21 -0800 (PST)
+Date: Tue, 22 Dec 2026 00:14:19 +0000
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,272 +75,90 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261117101845.2523770-1-mic@digikod.net> <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
- <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
- <axwoL9x/q2WJSkvN@hallyn.com> <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
- <20261219.phepheiYa2ih@digikod.net> <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
- <20261221.Gie0aere7fiz@digikod.net> <CAHC9VhTQ9kW=x0aW21nBO-ARHD28Lq+bQdUk_q7AA=w=aMzzYw@mail.gmail.com>
- <20261221.laivaiW7eid0@digikod.net>
-In-Reply-To: <20261221.laivaiW7eid0@digikod.net>
-From: Paul Moore <paul@paul-moore.com>
-Date: Mon, 21 Dec 2026 19:08:57 -0500
-X-Gm-Features: Aa3M54pVHiJ42XZPmR6KZqPyXzjblUahOX7Z44LPutVBRzxKMjoE1PTvorOY-p4
-Message-ID: <CAHC9VhTDvfqtvyVYBYNOmyxgLMRHqRTx_RBC2ALTg9aCs7eomw@mail.gmail.com>
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-To: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Georgia Garcia <georgia.garcia@canonical.com>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	James Morris <jmorris@namei.org>, John Johansen <john.johansen@canonical.com>, 
-	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
-	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222001419.2966196-1-weihsu@google.com>
+Subject: [PATCH] ARM: Enable 64-bit freelist cmpxchg for lockless SLUB
+From: Wei-chung Hsu <weihsu@google.com>
+To: Russell King <linux@armlinux.org.uk>, Vlastimil Babka <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Hao Li <hao.li@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Wei-chung Hsu <weihsu@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 5:52=E2=80=AFPM Micka=C3=ABl Sala=C3=BCn <mic@digik=
-od.net> wrote:
-> On Mon, Dec 21, 2026 at 01:07:17PM -0500, Paul Moore wrote:
-> > On Mon, Dec 21, 2026 at 9:34=E2=80=AFAM Micka=C3=ABl Sala=C3=BCn <mic@d=
-igikod.net> wrote:
-> > > On Sun, Dec 20, 2026 at 12:23:14PM -0500, Paul Moore wrote:
-> > > > On Sat, Dec 19, 2026 at 5:34=E2=80=AFPM Micka=C3=ABl Sala=C3=BCn <m=
-ic@digikod.net> wrote:
-> > > > > On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
-> > > > > > On Fri, Dec 11, 2026 at 11:43=E2=80=AFAM Serge E. Hallyn <serge=
-@hallyn.com> wrote:
-> > > > > > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
-> > > > > > > > On Fri, Dec 11, 2026 at 10:47=E2=80=AFAM Paul Moore <paul@p=
-aul-moore.com> wrote:
-> > > > > > > > > On Tue, Nov 17, 2026 at 5:18=E2=80=AFAM Micka=C3=ABl Sala=
-=C3=BCn <mic@digikod.net> wrote:
-> > > > > > > > > >
-> > > > > > > > > > AppArmor, Smack and SELinux check the capabilities that=
- guard their own
-> > > > > > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SY=
-S_PTRACE for
-> > > > > > > > > > Smack's ptrace rule) with cap_capable(), usually follow=
-ed by their own
-> > > > > > > > > > internal check.  They use cap_capable() instead of capa=
-ble() on purpose:
-> > > > > > > > > > other stacked LSMs should not have to authorize these c=
-apabilities,
-> > > > > > > > > > which may mean something else for their security model.=
-  This also hides
-> > > > > > > > > > these capability uses from LSMs that restrict capabilit=
-y use in general:
-> > > > > > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not pr=
-event a process
-> > > > > > > > > > from managing AppArmor policy.
-> > > > > > > > > >
-> > > > > > > > > > Add security_capable_lsm() for these checks, and a capa=
-ble_lsm hook that
-> > > > > > > > > > it calls after cap_capable().  Only LSMs that implement=
- this new hook
-> > > > > > > > > > see these checks, so LSMs that only implement the capab=
-le hook are still
-> > > > > > > > > > not asked about another LSM's policy, and the calling L=
-SM's own capable
-> > > > > > > > > > hook is not called.  The hook gets the LSM_ID_* of the =
-LSM whose policy
-> > > > > > > > > > the capability guards, so that BPF LSM programs can tel=
-l these checks
-> > > > > > > > > > apart, and so that an LSM calling the helper can recogn=
-ize its own
-> > > > > > > > > > checks.  Landlock implements this hook in the next comm=
-it.
-> > > > > > > > > >
-> > > > > > > > > > The new hook changes nothing for current users of the c=
-apable hook, and
-> > > > > > > > > > only adds a new BPF LSM attach point.  Calling every ca=
-pable hook except
-> > > > > > > > > > the caller's would not keep this property: BPF LSM prog=
-rams attached to
-> > > > > > > > > > the capable hook would start seeing, and could deny, th=
-ese checks after
-> > > > > > > > > > a kernel update, and the other MAC LSMs would be asked =
-about another
-> > > > > > > > > > LSM's policy again.  A new CAP_OPT_* flag for these che=
-cks would have
-> > > > > > > > > > the same effect on BPF LSM programs, and would require =
-every MAC LSM to
-> > > > > > > > > > explicitly ignore the flagged checks.
-> > > > > > > > > >
-> > > > > > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > > > > > > > > > Cc: G=C3=BCnther Noack <gnoack@google.com>
-> > > > > > > > > > Cc: John Johansen <john.johansen@canonical.com>
-> > > > > > > > > > Cc: KP Singh <kpsingh@kernel.org>
-> > > > > > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > > > > > > > > > Cc: Paul Moore <paul@paul-moore.com>
-> > > > > > > > > > Cc: Serge Hallyn <serge@hallyn.com>
-> > > > > > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > > > > > > > > > Signed-off-by: Micka=C3=ABl Sala=C3=BCn <mic@digikod.ne=
-t>
-> > > > > > > > > > ---
-> > > > > > > > > >  include/linux/lsm_hook_defs.h |  2 ++
-> > > > > > > > > >  include/linux/security.h      |  9 +++++++
-> > > > > > > > > >  security/security.c           | 47 +++++++++++++++++++=
-++++++++++++++++
-> > > > > > > > > >  3 files changed, 58 insertions(+)
-> > > > > > > > >
-> > > > > > > > > My apologies, you had a couple of patchsets in flight wit=
-h similar
-> > > > > > > > > names and when I was clearing out my review queue I mista=
-kenly thought
-> > > > > > > > > this was superseeded by the patchset below (based solely =
-on the name).
-> > > > > > > > > I'll try to get to this today, this weekend, or early nex=
-t week.
-> > > > > > > > >
-> > > > > > > > > https://lore.kernel.org/linux-security-module/20261118145=
-217.2551053-1-mic@digikod.net
-> > > > > > > >
-> > > > > > > > I'm quickly skimming the code and descriptions and I though=
-t I would
-> > > > > > > > put this out for a quick sanity check: this patchset allows=
- any LSM
-> > > > > > > > that registers a security_capable_lsm() to enforce policy o=
-n other
-> > > > > > > > LSMs when those LSMs call security_capable_lsm()?  Is that =
-correct?
-> > > > > > >
-> > > > > > > Yes.
-> > > > > > >
-> > > > > > > I was wondering whether there would be objections on those gr=
-ounds.  But
-> > > > > > > it's what landmark needs (well, wants).
-> > > > > >
-> > > > > > Yeah, to be honest I'm kinda surprised this was even proposed, =
-but I
-> > > > > > guess it doesn't hurt to toss an idea out to see if there is an=
-y
-> > > > > > interest.  However, in this particular case I'm not convinced t=
-he new
-> > > > > > security_capable_lsm() hook has much value as it is currently
-> > > > > > implemented (patch 1/6), and I don't want to change the CAP_MAC=
-_ADMIN
-> > > > > > behavior in SELinux at this moment (patch 5/6).
-> > > > > >
-> > > > > > Looking at patch 1/6 and patch 2/6, we see that security_capabl=
-e_lsm()
-> > > > > > is being introduced as a way of enforcing a capability check on=
- a
-> > > > > > specific LSM.  Unfortunately, the only LSM to register a callba=
-ck in
-> > > > > > this patchset is Landlock, and it ignores the LSM parameter, re=
-moving
-> > > > > > the only thing that makes this hook unique, effectively turning=
- this
-> > > > > > into another security_capable() hook.  This is not a very convi=
-ncing
-> > > > > > argument for the new hook.
-> > > > >
-> > > > > The reason for the separate hook is to preserve what the existing
-> > > > > capable hook sees. These call sites deliberately use cap_capable(=
-) so
-> > > > > that existing capable consumers aren't asked to authorize capabil=
-ity
-> > > > > checks that guard another LSM's policy. Changing the call sites t=
-o
-> > > > > security_capable() would expose these checks to those consumers,
-> > > > > including existing BPF LSM programs. The separate hook keeps the
-> > > > > commoncap check and lets interested consumers opt in.
-> > > > >
-> > > > > Landlock applies the same restriction in both hooks, but the dist=
-inction
-> > > > > is which consumers are called, not how Landlock decides. Landlock
-> > > > > doesn't need the LSM ID, and I'd leave it out unless there's a co=
-ncrete
-> > > > > use for it.
-> > > >
-> > > > There is no practical distinction in this patchset, and the argumen=
-t
-> > > > that this new hook is different from the existing security_capable(=
-)
-> > > > hook simply because no other LSMs (currently) provide a callback
-> > > > implementation is tenuous at best.
-> > >
-> > > Does that mean that you're ok to just use the security_capable() hook=
-?
-> >
-> > Please re-read my response from December 13th where I said the followin=
-g:
-> >
-> > "If Landlock wants to enforce [spello fixed] capability restrictions
-> > on other LSMs, LSMs that have explicitly avoided this in the past, I
-> > think Landlock first needs to convince those other LSMs to use
-> > security_capable()."
-> >
-> > > How would current LSMs handle their own capability checks?
-> >
-> > That is up to the individual LSMs.
-> >
-> > > > > > Even if Landlock incorporated the specified LSM into the capabi=
-lity
-> > > > > > check, I'm not convinced this is a good idea, or even in keepin=
-g with
-> > > > > > the basic concept of capabilities.  If Landlock wants to enfoce
-> > > > > > capability restrictions on other LSMs, LSMs that have explicitl=
-y
-> > > > > > avoided this in the past, I think Landlock first needs to convi=
-nce
-> > > > > > those other LSMs to use security_capable().
-> > > > >
-> > > > > Wherever the kernel checks a task's capability to authorize an
-> > > > > operation, that check should be subject to LSM mediation. That in=
-cludes
-> > > > > checks made by SELinux. A direct call to cap_capable() checks the
-> > > > > capability without invoking the LSM capability hooks, so other st=
-acked
-> > > > > LSMs cannot deny that capability use at this call site.
-> > > > >
-> > > > > In the SELinux case, Landlock would enforce the task's restrictio=
-n on
-> > > > > using CAP_MAC_ADMIN, not decide what a security context means or
-> > > > > whether SELinux policy allows the operation. SELinux would still =
-make
-> > > > > its own policy decision. I'd keep SELinux in scope for the design
-> > > > > discussion: the goal is to mediate the task's use of the capabili=
-ty
-> > > > > without changing what existing capable consumers see or how SELin=
-ux
-> > > > > makes its own policy decision.
-> > > >
-> > > > As I mentioned in my last response, I see no reason to change the
-> > > > existing SELinux behavior.
-> > >
-> > > Do you think SELinux is special wrt capability checks?
-> >
-> > I think every LSM is allowed its own security model.
->
-> Agreed. SELinux decides what its policy allows, and Landlock's model is
-> to let a sandbox restrict the use of any capability, regardless of where
-> in the kernel it's checked. The question is whether Landlock (or any
-> other LSM) should also be able to deny a task's use of CAP_MAC_ADMIN
+Commit 5063e7758899 ("bpf: Use kmalloc_nolock() universally in local
+storage") switched all BPF local storage allocations (socket, inode,
+task, and cgroup storage) to kmalloc_nolock(), joining bpf_timer and
+bpf_wq allocations in kernel/bpf/helpers.c.
 
-I believe that question has been answered for some time now:
+On 32-bit ARM, mm/slab.h leaves system_has_freelist_aba undefined unless
+both system_has_cmpxchg64 and CONFIG_HAVE_ALIGNED_STRUCT_PAGE are
+enabled, so SLUB clears __CMPXCHG_DOUBLE and __kmalloc_nolock_noprof()
+unconditionally returns NULL on non-debug caches. That breaks
+kmalloc_nolock() callers (including BPF_MAP_TYPE_SK_STORAGE, bpf_timer,
+and bpf_wq) on 32-bit ARM.
 
-% cgrep -w --name "cap_capable" --filename-only \
-    $(find security/ -type f -not -name "commoncap.c")
-security/smack/smack_access.c
-security/apparmor/domain.c
-security/apparmor/policy.c
-security/selinux/hooks.c
+ARMv6K and ARMv7-A (CONFIG_CPU_32v6K && !CONFIG_CPU_V6 && CONFIG_AEABI)
+already provide lock-free hardware 64-bit ldrexd/strexd compare-exchange
+via arch_cmpxchg64_relaxed() in arch/arm/include/asm/cmpxchg.h and
+already select ARCH_HAVE_NMI_SAFE_CMPXCHG. Guarding with
+CPU_32v6K && !CPU_V6 && AEABI matches the exact inverse of
+CONFIG_GENERIC_ATOMIC64 in arch/arm/Kconfig.
 
-... of course if a LSM wants to use security_capable() they are more
-than welcome to do so, it just appears that none currently do:
+Define system_has_cmpxchg64() and select HAVE_ALIGNED_STRUCT_PAGE under
+CPU_32v6K && !CPU_V6 && AEABI so SLUB enables __CMPXCHG_DOUBLE and
+native NMI-safe kmalloc_nolock().
 
-% cgrep -w --name "security_capable" \
-    $(find security/ -type f -not -name "commoncap.c")
-security/security.c:669:5:int security_capable(const struct cred *cred,
+struct page size impact (measured on ARMv7 multi_v7_defconfig):
+- CONFIG_MEMCG=n, CONFIG_SLAB_OBJ_EXT=n: sizeof(struct page) stays
+  32 bytes (already 8-byte aligned; 0 bytes overhead).
+- CONFIG_MEMCG=y or CONFIG_SLAB_OBJ_EXT=y: sizeof(struct page) grows
+  from 36 to 40 bytes (+4 bytes per 4 KiB page, or +1 MiB per GiB RAM).
 
-We've been well served over the years by limiting connectivity between
-different LSMs, and I'm personally not in favor of changing that for
-SELinux at this moment in time.
+Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
+CONFIG_SLUB_KUNIT_TEST=y: slub_test passes (9 passed, 0 failed, 3
+skipped; test_kmalloc_nolock_and_friends_kprobe: 16029/16029
+kmalloc_nolock() allocations succeeded, 0 failures, 0 slab errors).
+Compile-tested mm/slub.o across ARMv7 (ARM, Thumb-2, UP, with/without
+CONFIG_MEMCG), ARMv5 (multi_v5_defconfig), and OABI (assabet_defconfig).
 
---=20
-paul-moore.com
+Fixes: 5063e7758899 ("bpf: Use kmalloc_nolock() universally in local storage")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wei-chung Hsu <weihsu@google.com>
+---
+ arch/arm/Kconfig               | 1 +
+ arch/arm/include/asm/cmpxchg.h | 4 ++++
+ 2 files changed, 5 insertions(+)
+
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index 0cc289a71..fb65649eb 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -82,6 +82,7 @@ config ARM
+ 	select GENERIC_SMP_IDLE_THREAD
+ 	select HARDIRQS_SW_RESEND
+ 	select HAS_IOPORT
++	select HAVE_ALIGNED_STRUCT_PAGE if CPU_32v6K && !CPU_V6 && AEABI
+ 	select HAVE_ARCH_AUDITSYSCALL if AEABI && !OABI_COMPAT
+ 	select HAVE_ARCH_BITREVERSE if (CPU_32v7M || CPU_32v7) && !CPU_32v6 && BITREVERSE
+ 	select HAVE_ARCH_JUMP_LABEL if !XIP_KERNEL && !CPU_ENDIAN_BE32 && MMU && (!PREEMPT_RT || !SMP)
+diff --git a/arch/arm/include/asm/cmpxchg.h b/arch/arm/include/asm/cmpxchg.h
+index 9beb64d30..35e86ea2d 100644
+--- a/arch/arm/include/asm/cmpxchg.h
++++ b/arch/arm/include/asm/cmpxchg.h
+@@ -280,6 +280,10 @@ static inline unsigned long long __cmpxchg64(unsigned long long *ptr,
+ 
+ #define arch_cmpxchg64_local(ptr, o, n) arch_cmpxchg64_relaxed((ptr), (o), (n))
+ 
++#if defined(CONFIG_CPU_32v6K) && !defined(CONFIG_CPU_V6) && defined(CONFIG_AEABI)
++#define system_has_cmpxchg64()		1
++#endif
++
+ #endif	/* __LINUX_ARM_ARCH__ >= 6 */
+ 
+ #endif /* __ASM_ARM_CMPXCHG_H */
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
