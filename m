@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797907506;
-	b=LXPR9FvHe/HfSx2NIdutk7uDpRGMR4yC+VHlTAVX9HCZFwydhbOHhpS29HEJ1IHsfRyT
-	 Rk1z3INu46UC2okJfig3gagATfK9eEzT1lYftgpi/kIc4tIqMmKE09kHpjmI85B05vwhf
-	 T0wELRLnB5mlf4v3PGO6xsshJgDPexc3WwqDZU9caOBWQ0PU67iL8vCt1LpGTOswurekX
-	 ctmAwxICyZda0IWlxr8Ez+4j8unYbQx6XR7r/IAa0PiareRXei8MU/M1D5YGk/M7hqU1r
-	 OZESncH/Me2S9uVtjmSBRMHwpLOuLFsGsgsKWUYekx/mINpiO1riZ2SRSA8qZmAk1gw==
+	t=1797907557;
+	b=rB8zZCTIgDxwKhOTeyb2AEwgaLsdNkX6ANvhpaegaRQFTfLRGerRcQvDtbGK+gGy4E8V
+	 HCh8Ma2o+nqcHoa3IlUNbIf0/dy2CI/JNSpgzRYI/vPRBkNwcIBQ83/fDvBZ73+s3+sff
+	 zjvtAFm4oN1UsZ992eYB94F+n9zRALTxWC3TgwAnXjmpJN2+p3DeA08F54pFVVXApemMd
+	 O84lowncfWqvnVEbOgTMF991Riq5RhEOcYg/LHvSvG4IAnKHLDQXUVgs4zRmCZQqhTTOA
+	 h5fmwStPzYNgXHYvpqY7Omz6c/+fLv4FIZJr6RjNT6/sv6v4qKix8iZnbT4jVyS7KNw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907557;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=vShOmroL+IVFg5O2uaStzrQb0QmZuFGjGvaS0v9CdoQ=;
-	b=2aY65tK0m28s22yiCrHQ6uefWN3T2HJiSLzO00Vz3g+nwCywCosBqAHzUO4ujQRUfWma
-	 5gWtkhhEtIl9ukSj07rK8mGGf76e+WKwEGlAINse7jrqqasdT7rI3LCpnraKdwxACYU3S
-	 3Yo+eORUKhmnb29HHcYep1MeY2fj+3p+NDHFc7bbJzdnDLhzMPUyZDYKSzWALVulunNrc
-	 uFzuEJLiXfAHrM1+8Nvh0hwmaOcx2ceQcKVlikRN4SWszSJ+w3FN06b8O3Dyu3Wqxov0S
-	 s78i08ymo4fmt+YUs0kBn/16I5bbSQ+Kf8I0z1GDlJc/Ze+8/bHxjeqFvb8GzvjhstQ==
+	bh=ASktV7g/YIc1tQgglbPfeIZkIoRNMQro0qwD7oHBTfA=;
+	b=bWqUwrTem/+D9gUrRXTanvVI9I9JGAg23+9fGiLKCWoRe5Z2WmCfNWJpfh0Wdh5hm6o9
+	 RCWI8yNtiDLE9kSp89m8ebZpP9rLfMVpNJdwDJRMlIxFfEiqHqRUZwkp3nFRWis8aojaY
+	 qawzpu1pWBhqdYkadaASGnbOuwBlvbh1HiD1qXeeAUeuUckbj9mKIlt+Sh4CzQLHsNtFt
+	 tnENcG44b5dZS7b3IlWr/nZD9INDe9FyrJXkMphPsQbU17weGHCpztx6TW8orpwq9e0Re
+	 Hl8Zuf4lf0KzxWJgS2vGhybofNu6UZ9rFR0zyfeD9C9VViEewdlgrK9zHHNnkeYBo7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sQTCk/Ir";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s/NG50fk";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.46
+Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E28606A333
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 02:45:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E28606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EE7606A31A
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 02:45:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3EE7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQTCk/Ir
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-512d4493c85so122455fac.3
-        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 18:45:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797907505; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s/NG50fk
+Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-48e94879f02so131286fac.0
+        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 18:45:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797907556; cv=none;
         d=google.com; s=arc-20260327;
-        b=OhMObDjAH4rRQPwp8Rru4a33Ux4dmN0mdK3ytgrHFSDPsvArJHaGfakrh6flcFzhBc
-         ggXPl7nt79DZWCIYZPreM0fQSfPt0heor8als0FK8Nt+ky7MdfHTzjFSWK5HjMMEs8pV
-         V7gkrgx0x6QiRAOnoLfWB8ViR3fdVwouXplT93oi5IZSSH00odK8khFuWbESBlmXCaMv
-         d9hOqtoTCto23OZ/lARKnSJ66RuwHjPGwt7f1qq4m9ty2SBUkUXow168oo/f/amPawNm
-         rEFZYukFgCNakoktYs0p0rx0XY4bTmcVxrdQ10o2YK31YUJdu4H012S7xjKxwdifY7cF
-         ajKg==
+        b=sM1heIvfjeieiLZ7CKtBHAeXWyykHsCwOlR6PYo+qN12Z9kl2u8y1wHnCU9lDUC4iW
+         ORbZ2Icc+2W2EXqiWDhGjZ/tzQJxOgVZwGxCYGa9IlzORJ/oqGNuk5QyZRyoNYlvRnuJ
+         NZPqMZl7kmuNFqQs5elD4fqDvrNKwCwF2v2Yx9Py+Sjm/XdhffFPFQU+WT9aShERuiBd
+         h9TJhYOqZe2MEYgWv00bgvg8uYvjf0islPQERu4yYiyE7j6VCjR7xWkYKvXjY9S7I9ZU
+         3wwI6wWiyaTRBILgN/xNu0ebKOCCh5FI276kPokHRUWP4HHpEAX+mFNYsNR437VOYyQA
+         mnKA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=vShOmroL+IVFg5O2uaStzrQb0QmZuFGjGvaS0v9CdoQ=;
+        bh=ASktV7g/YIc1tQgglbPfeIZkIoRNMQro0qwD7oHBTfA=;
         fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
-        b=Dl+QWyWkC99BZGXQoK/UIDo/cNGtVroCul1zalCFRPVAeRWqncgNhqlgjzrmlQw/sy
-         tK+AKEHtAvCSaklH1CtD9SuhB5kVBlrxo4GThw47+aBORbFl9C3FCmduJ0Nnc093S/QR
-         lWKCRpI8x//mOYsV9K1q7bs3B+4wtYPh+dHKbh6ocWmDmVJuEVJbvDL5ze0wVV8Rhu0W
-         BnvcvLWbZ5k8+s19nsQukDgiQcMumtnwDE4mq4wwoj1aI83qVMUQa9TeSK5SwNUs/jDz
-         UayyFud/0VON8HZgEJs9viJf9ACZaMGAZUYgihDejfoC0HfFEytsvvXjxaBUAdHUzPKP
-         HaeQ==;
+        b=czmWulmUCqrEzNIcWBc9x5ge7Fy2bA41qP3qSfp9RQNq/z5GT5hq5Br5RjzJHh6cgb
+         K84ULk3I93xwC8F4tANYhaJgevr0GQN0KNXgWQZotub5AT8HWEkpOTuBFomT6bKLPEKr
+         kVxXICnt9JM4id6RWXWTZ2Kr4zUQ0vwpwYMWWIiMpvQVztjGznQuPsE7K7vlbbzUo4yy
+         ZMNoEAdSjvNMSbZHr+NvuWubeBy05qfeA6pn8NTVH8bzkLBH33yU9dTe+H/smWA+LjPr
+         1bH5cbK+zRsaGxGgdqMG0/7ba9iyYqJXL0PKFARVqa8vw9y5WHQWME3bWgcIuhlZwnxU
+         CkxQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797907505; x=1798512305; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797907556; x=1798512356; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=vShOmroL+IVFg5O2uaStzrQb0QmZuFGjGvaS0v9CdoQ=;
-        b=sQTCk/IrTVa0iwP0PTMvb1vUXMIcPZh1WzosQL5miO+GK/rhgQX/I5INm92x6oTFt/
-         2UD7xn1EuGp0AnXa9KKjZye3E4Tc2itIDm0XsLcx9BxEQCoScupG/LE0oRQmd4RXKDJC
-         uzcfsleS8fVOjn2SZuEEg5DftCpDlBYDhrfxsEUX+ynLmUvDnjWM/qv2lTYHXjHnkdIc
-         UMSu4DlXuxHu3YJnaXOPhSzsBYR0k9PVnUbe7fsXDBEp8rO09w8Bs+R2vvesJlSFrwaP
-         hNYTdH9obmsUG1YMCkyLHug6X+vqZvXeKOtiF+y1qS0Izq8Nel6A7u3gbddvkfis9X/W
-         f/Cw==
+        bh=ASktV7g/YIc1tQgglbPfeIZkIoRNMQro0qwD7oHBTfA=;
+        b=s/NG50fkjJIbC90Sgwr9LNpTTv//ejPhDQgD8b2JcSCACExrqV4l56XoQUdl3Uzr4X
+         twh3M+fwMgOjILFpx3uMDc+daMN7byY9H5qKUIZjgcUhx29qLiNMvltUKCubny7f1Ude
+         2K363lD4r5/FWwO/kJcKDOX06Y/sLvKYswAFxNpiFFzN+P47P6wNCbspqo4TezTDra6A
+         V/iHI5hlx8HR4o9696UWkaYdIMNkfFtwKVGGsCJ+S3ez9DK43zKceemsCEFAT9mYd8Ik
+         nhScnawj+b1EoIoBcxdl0/va63U+XiRJdVRlVPT+5L4sg6xshjcI8e82nv0opdwhwQqC
+         BQEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907505; x=1798512305;
+        d=1e100.net; s=20260707; t=1797907556; x=1798512356;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vShOmroL+IVFg5O2uaStzrQb0QmZuFGjGvaS0v9CdoQ=;
-        b=cE0P5MXqvH4pBM8otJWiVU8tlPLDNLX9T7iWZuAfwqIpiw1HcarYOtK20D/WxmxH9V
-         6QuQ//o6OBOPwLmp8akrKQiaZh1RP+BZXkh8LjXKgMS0ijlpdMsS8ZiANDtcbXqcj39d
-         DOx/8nWC+3od3ug3jRpTcBJQxWXd4lZQaM0dS11AmwvXZVu/6bH/Q0oWUhLfmyrWtPf8
-         s4CZWCDSx5N+l/Y9OnoThR2aKUzdr6v4RqmMCFrFLcbJdL8iFQ4KeBNfe8SdMY/thrkd
-         izGd9m/OR9PLspfbOsPiO/4wzxFdIia51Tb2n7NQHswyTX8qdmzqqr3re1+umuHDNP6p
-         mIdg==
-X-Gm-Message-State: AB4q+uHHLiMsG3E0C3vP/59VmEuGP23Q8z8mP6hHQ932bmVhJzbNKUu4
-	lD67teAyTpfBEa1kvXLSh+fPMPLhY6xO/YL+VN0MAtz2WaSCxOfTyyAfxUM4DY+3HHaFoA0REh+
-	uQLJWcjbvDjMqMOOFYRwYHDwi2YrKSGPpMtJ9Bbo=
-X-Gm-Gg: AZFdTZfLoffnBGqSMHFvf5LsmzBUOcgUZ0oJUn5dh9mci+d/Vm7Trm5OUCJbQIhteUf
-	U6ciImHDBTyJVETjtrbkO328WB7zucNo5zjIDaJjaZwXzsV1z7RzTCbruKO8TvS638ZOp86tuLf
-	q3TV4rCcCklP5kJjLWITVn9lVYd7gT128pQ3e6Ce4SARgijt2A+TjswnfbKzkToDZmjpdimWvMF
-	n55NRhFLDsA7qqD9wEH91Wos5hWOsZarSrwCdesC1TaozPP8Kno0/wjXgJOycy6Us4XQ/GP/2rQ
-	of91q5B/Dm+2BmpHwsxpcTWxOQDE9xfbQqCY3xb9MGN+A4pOBj4ssnHSdj0X/A2OPlmyB5Zp/Sn
-	28MY10A92NxOWemxCxzxKeky8QTtTAmAA2b58Rm7ZzN32nzPfSAABj9YkLfsl+kjTSNsj57UOs/
-	pKWSRGpGfgZpekKw==
-X-Received: by 2002:a05:6808:350b:b0:583:3349:d687 with SMTP id
- 5614622812f47-5899e2afdcfmr686399b6e.48.1797907504954; Mon, 21 Dec 2026
- 18:45:04 -0800 (PST)
+        bh=ASktV7g/YIc1tQgglbPfeIZkIoRNMQro0qwD7oHBTfA=;
+        b=yNGfpp/fFkxKE2axfo57xiR0GfL/4SE5/GLTGWhEYoWOAqllYolkPHjoG3QqU8gkR1
+         Py5vx2097p4f+wDxRMfnckz4R9/l/eKutnoYKMvtxUhLu1wZGzhjxX1q/lOM7DvOPb6Q
+         xSYKDRNnlBE5RMRfgyuWmWCOgii5wczLIgiSDYWvI0mZMwUAlrd+pTFyjSd8K6E7wQJk
+         D5TWd3Plmea9kOFuFvbdV2VqzAwkCZFDpuA6VXpbgbLrc510n5GDB8qPod9RMAADPmP4
+         PAzfz8N/LBaGDlHsdciDV4PgJC9u3eMaRzA4qullWpwlTxwYQLKaYYlYNLzia4rO00zO
+         1e9Q==
+X-Gm-Message-State: AB4q+uFn1UBTAv0LuwhB3+QbVoTePlviSRVsOKf+DKtguX38WLEq6gdg
+	uvLRZDgo1N2XWoBD3FXE9v/0ND5P2nr7LpjgzZfVl8hjg/BQhvV/Rg5HJNVW3nYm8MdCF+YzvR3
+	kB7CD0WOPephaytgHksS7HeWTZd9kz5c=
+X-Gm-Gg: AZFdTZf+QIl7YJEAi7N6ahqA0YVw0cK8lCOQh80ZNL8Fm0P73ecNi1wno1wR8zaSgLz
+	RtLEjap8YdQW9YhebDWbKUHXVBtK2u/wbDRn8oa01RNO4KjpeeblKs6UObU3MBmaBsu0usdnySO
+	9MKaIPfRit3+T9J2LYYTJlAXJJnDS3TtRuEjL5hboUjJ4aHytDZPdrxXArrEGGnJBDFxAk3bK3n
+	hK020NKc9m15eRC0URLbKS2s+1laBrCFIqFKWfjzvUhzQgThZyaYbU7LfOHfCEvPt/3QebD0Anl
+	7PDtpm+zX2C0ohPMySKnFN59LTtTyED2Qm1FHfHA3k1ScUKp97+S8zgpq4FhbXkzSkRL4QW9QQn
+	6Xu/PWvycHOfquPSaum1Y8RyeUQxHJ5y8KjbP5e1JLvoBk4FPGb305E1PpHyJy69Y7iuhhcwKQ2
+	5ug3sko5bGPP4xUQ==
+X-Received: by 2002:a05:6808:1905:b0:4d6:90f3:74b2 with SMTP id
+ 5614622812f47-5899e1b9d54mr583235b6e.50.1797907555741; Mon, 21 Dec 2026
+ 18:45:55 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,72 +105,89 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261222015417.4167978-1-priya13swarn@gmail.com>
- <20261222015417.4167978-2-priya13swarn@gmail.com> <sashiko-outbox-283610@kernel.org>
-In-Reply-To: <sashiko-outbox-283610@kernel.org>
+ <20261222015417.4167978-7-priya13swarn@gmail.com> <sashiko-outbox-283618@kernel.org>
+In-Reply-To: <sashiko-outbox-283618@kernel.org>
 From: Swarn Priya <priya13swarn@gmail.com>
-Date: Mon, 21 Dec 2026 18:44:54 -0800
-X-Gm-Features: Aa3M54qQFr385E-jm8vVzb75GxGcku1-oNTAYzqDdiA6W7aQ178T_aACSlaXWU4
-Message-ID: <CALwH25RqJrC_OE0N2uJuHJp2tESv1iGCCs_K8QkDdPpqTV_M+Q@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v2 1/6] bpf: Bound the index that bpf_loop()
- passes to its callback
+Date: Mon, 21 Dec 2026 18:45:44 -0800
+X-Gm-Features: Aa3M54o2ZGQO1ujN7KBdYtwMF8imR5EXTrMb7Vy-tt2NzjXS_5gllcMUN-708Fs
+Message-ID: <CALwH25RhNn3CaQ0DNv8S+L+cF7yUBefSf2AUpRkUouWS25OBdQ@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v2 6/6] selftests/bpf: Test ranges of callbacks,
+ ctx fields, rodata and stack
 To: sashiko-reviews@lists.linux.dev
 Cc: bpf@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Thanks, v3 puts the opening /* of that comment on its own line.
+Thanks, you are right: where bpf_jit_bypass_spec_v1() is true, as on
+LoongArch, the CAP_BPF runs get the ranges too and these five subtests
+would fail. v3 wraps the __caps_unpriv(CAP_BPF) __failure_unpriv
+annotations in #ifdef SPEC_V1, as verifier_passes.c does for
+string_at_index(). I will wait for the CI and other comments before
+sending v3.
 
+Thanks,
 Swarn
 
 
-On Mon, Dec 21, 2026 at 6:04=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+On Mon, Dec 21, 2026 at 6:15=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] bpf: multi-line comment in set_loop_callback_state() violates
->   BPF style
+> - [Medium] selftests/bpf: missing SPEC_V1 guard on unpriv Spectre v1
+>   failure subtests
 > --
 >
-> commit 372af1bfe44484cc2e70ae1ed4fc25b3c954cae7
+> commit 36ac45f175517f6970ba0e4ac7c1cfebe9fb9a01
 > Author: Swarn Priya <priya13swarn@gmail.com>
 >
-> bpf: Bound the index that bpf_loop() passes to its callback
+> selftests/bpf: Test ranges of callbacks, ctx fields, rodata and stack
 >
-> This commit bounds the callback index register in set_loop_callback_state=
-()
-> to [0, min(umax32(nr_loops), BPF_MAX_LOOPS) - 1] when Spectre v1 mitigati=
-on
-> is bypassed.
+> This commit adds verifier selftests covering range tracking for callback
+> indices and array map keys, rewritten context fields, rodata lookups, and
+> variable-offset stack reads.  Five socket tests also expect rejection whe=
+n
+> run with CAP_BPF and without CAP_PERFMON.
 >
-> > diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> > index 03817f2f7ab4c..5a6960be60581 100644
-> > --- a/kernel/bpf/verifier.c
-> > +++ b/kernel/bpf/verifier.c
-> > @@ -12968,11 +12968,25 @@ static int set_loop_callback_state(struct bpf=
-_verifier_env *env,
-> >                                  struct bpf_func_state *callee,
-> >                                  int insn_idx)
-> >  {
-> > +     struct bpf_reg_state *index =3D &callee->regs[BPF_REG_1];
-> > +     u32 max_loops;
-> > +
-> >       /* bpf_loop(u32 nr_loops, void *callback_fn, void *callback_ctx,
-> >        *          u64 flags);
-> >        * callback_fn(u64 index, void *callback_ctx);
-> > +      *
-> > +      * bpf_loop() passes index 0 .. nr_loops - 1, and makes no call
-> > +      * when nr_loops > BPF_MAX_LOOPS. A mispredicted loop exit may st=
-ill
-> > +      * call the callback with index nr_loops: bound the index only wh=
-en
-> > +      * Spectre v1 need not be mitigated.
-> >        */
+> > diff --git a/tools/testing/selftests/bpf/progs/verifier_const.c b/tools=
+/testing/selftests/bpf/progs/verifier_const.c
+> > index e118dbb768bfc..6a54a2ef57361 100644
+> > --- a/tools/testing/selftests/bpf/progs/verifier_const.c
+> > +++ b/tools/testing/selftests/bpf/progs/verifier_const.c
+> > @@ -95,4 +95,32 @@ int BPF_PROG(bprm, struct linux_binprm *bprm)
 >
-> [Severity: Low]
-> Should this multi-line comment put the opening /* on its own line?  BPF
-> uses the modern kernel multi-line comment style, where comment text
-> starts on the line after /*.
+> [ ... ]
+>
+> > +SEC("socket")
+> > +__description("rodata: read at a variable offset gets the range of the=
+ entries")
+> > +__success
+> > +__caps_unpriv(CAP_BPF) __failure_unpriv
+> > +__msg_unpriv("invalid access to map value, value_size=3D64 off=3D255 s=
+ize=3D1")
+> > +int rodata_var_off_range(struct __sk_buff *skb)
+> > +{
+> > +     return table_64[entries_below_64[skb->len & 15]];
+> > +}
+>
+> [Severity: Medium]
+> Will these CAP_BPF unprivileged subtests fail on architectures where
+> bpf_jit_bypass_spec_v1() returns true?
+>
+> bpf_bypass_spec_v1() returns true whenever bpf_jit_bypass_spec_v1() does,
+> even without CAP_PERFMON.  On LoongArch, bpf_jit_bypass_spec_v1() always
+> returns true, while can_execute_unpriv() still runs CAP_BPF @unpriv
+> subtests under default CONFIG_CPU_MITIGATIONS=3Dy.
+>
+> With env->bypass_spec_v1 still enabled, rodata_var_off_range() loads and
+> test_progs fails with unexpected_load_success.  The same applies to
+> ctx_pkt_type_range(), ctx_vlan_present_range(), loop_index_below_nr_loops=
+(),
+> and array_key_below_max_entries().
+>
+> Wrapping these __caps_unpriv(CAP_BPF) __failure_unpriv annotations in
+> #ifdef SPEC_V1, as in verifier_passes.c:string_at_index(), would restrict
+> them to architectures where Spectre v1 verifier mitigations are active.
 >
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222015417.41=
-67978-1-priya13swarn@gmail.com?part=3D1
+67978-1-priya13swarn@gmail.com?part=3D6
