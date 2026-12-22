@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972644;
-	b=t8i4UdkU1YI/nx3JBkn/1j9XRCLVGYlr5eHsaPIIeYP6P5AGkViEKzPL/aItVlXUBbwZ
-	 pBdMqOdVdtIa5B4yy6FifcAo5vTiXIpcKBjZ3sAVAYzJesMLr0INDXA2hl9rE2sF3nZC2
-	 KVIRyUGCuTaYwOXaNkn9/XndNioijNnPG6Z+ETuyGeVfRc+YfgyogpRkEPdhLuekyPudM
-	 CYYzBNol2a6elnJbXj/mn5RKrOp2GWWMwVIudajxNee/sSC6HWcUq7sxnNMoh4x5ZSYuW
-	 70A4abXzM5sq/+DPrV1W908MYk/Jq7oCfdmjEI2gC3rW4vxLppvIkQbegP52SbguxAA==
+	t=1797972791;
+	b=Hhsznl0bq+/xuaj56P/ADyGQdLtyjGAWQCDV4MMtDnaemq3UUsUjMnI3io1WLXW1PDxo
+	 l1p3Fq/lzpsiRuhhYBfGfa1xkfULxpdTF8XnLbbjap2F4/KJWkkGDuuAj+Jzl3swDXIYG
+	 /GIjqIBhWOSHGlAEk4OhoFE+3aLEudout7S2igyrWBD3eBA6RCuvbTMhiJPB2Z6P+njyk
+	 qO5d0sSoLXSNttg05sMgCfiUyTRWn3VSWQF/Vg4k0DN/KIpM3OsIvmtxVYT5Tg4ca/hcK
+	 pTWiLCZuSyb6nI0xnHZ3zTF4kpH2YOjaFGdDOojazOVF1ATDQyvPZ4wZDOohucZ/8mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972791;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=3CSMJNjg4KZR1dhd17QOMF6HAXI2d34NqqpcsOMRo7U=;
-	b=knZ9w0rmvnXid8fYLnjBsOeLtez0NIxVUHp1yQdwkNnqUfAU5/uMklMc7hlTY64pWvfW
-	 wFQopWwZ0amo8Xc03VhDsPP/fi0Mmpj0u2w88AKuwV16PMxfYdkw8tclQJrRljZ+Mmmwa
-	 inxlKi9jynRjdTul6zDvJUwO0hrUchlZTknQ5ITzy14UjuWnTHPXecgXOHv/f9T6S8yi3
-	 YXWZUDz6nqYYxgThDRAfPXSkWD/89cEdBdISU31S4avdw7h7xbVu4cPN9aCnGJHJ9qC3k
-	 vwVmN38KGnjE29SvA3Ph32/s2bYgbSlV4UO3S3SO+3zSywqVcvA+/+Om4a/3byurtaA==
+	bh=Ihu1Jw2oKv32Nup7zqjOpGzOT7LXFZdZry3clXgn57g=;
+	b=bjKFnbcFRMODafnkbwFcBCz5ml8G3L6LRf98GsiR0284awJYh8P46RwWhSAHyzPpxip8
+	 nX4GZ0cHtr9Gml45VpqW/H+5o4edXBx7DMoBu3P+0ZwWyuolldPGryRz6ZNduZOc/O7dk
+	 q1tyxgI9mjrEffOhT+q8aXucJdLVSxKzHoPPi6/a/g0lC825Q53m9+d8RYqXGmAwbwCMT
+	 LX8QLEJp9wbb3/NdACyDbd69xSl9DzQbTHFBJswNIgPBTpEWzckENO+xLJ4rCyuk7z4MD
+	 knaLbK1FbXxhfMWldBxeyNkaTaw4CwBo96K/aVX++qHUfAWqejQWJi4pHVyxjIU7aAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RePAIdCj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B16hNDKA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC90606A33F;
-	Tue, 22 Dec 2026 20:50:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C72606A31A;
+	Tue, 22 Dec 2026 20:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RePAIdCj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2440C1F008B3;
-	Tue, 22 Dec 2026 20:50:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B16hNDKA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698EF1F000D9;
+	Tue, 22 Dec 2026 20:53:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972644;
-	bh=3CSMJNjg4KZR1dhd17QOMF6HAXI2d34NqqpcsOMRo7U=;
+	s=k20260515; t=1797972790;
+	bh=Ihu1Jw2oKv32Nup7zqjOpGzOT7LXFZdZry3clXgn57g=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=RePAIdCjCPZFjWJhhcM+ZPij8U6022lb5ORI4YpBLNCt7DfXD5mSOELJpY5pjn/6r
-	 ZFUFJbmYBGSBrw/pT3+iRtcIJ9puie2H/wN23uYlvkxDdxjDszJBgHiiiKvD7j01ZP
-	 HKuFy+ZWymQipp+pm5gZDyh29qNwXix8/SuF/zsZPf6QctP0IIWUEivrg8jWbsEF9e
-	 HoYSSShmCEIzMB5tySZ5TFRW+knJCUj7zjROZUC1rzfWQX4oXgoHXJRqaqSTmYr5K5
-	 nCHAl5dD/fVfXW+6USQUiyeyXDMMnX/89lHR3x9JlhUKF0LLZ8HLQwSOyR9rYidSU6
-	 0XFF9zkuqquSQ==
-Date: Tue, 22 Dec 2026 10:50:43 -1000
-Message-ID: <fe1a839c7f05f52a9112cf6a85d3376f@kernel.org>
+	b=B16hNDKAeYAK15drQJgzliP7MuqkS1dijhbyipoO4/0gAJrPXYp40rr7dFFoArKL3
+	 ksau8/80ZZkvrOAnjoNYtecnRBUrFRyYg1h73B0PQ8rVGG0MMzHrLEr7ai4wiwYK43
+	 7QMU9aGcnv6frlE4wuxJSzNZqwtI/z91BL19Lo/dzv8af0Kqb2PTRnhA7u6VfLLzik
+	 jgRfVLSHInlx0qOV4yhdox4v4B7bqSWYNY5NLJrhukcfh0WOjpNj7qQky6i094PpYo
+	 oLfIN7i1SiBr/vsFH8xwCbNWq+B/AiiZYh/xaUUuTRum2EOoxoSMufUo+OC2NC8Oh9
+	 Jdeozl8voU7bQ==
+Date: Tue, 22 Dec 2026 10:53:09 -1000
+Message-ID: <fb5cce0d8e3aa81c848cf6646acb6322@kernel.org>
 From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, Andrew Morton <akpm@linux-foundation.org>
-Subject: Re: [PATCH 11/13] mm/memcontrol: Walk processes with css_proc_iter in OOM scans
-In-Reply-To: <ayWr04dDn-If5FWL@linux.dev>
-References: <20261215205342.1042564-1-tj@kernel.org> <20261215205342.1042564-12-tj@kernel.org> <ayWr04dDn-If5FWL@linux.dev>
+To: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Christian Brauner <brauner@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, Ridong Chen <ridong.chen@linux.dev>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Andrew Morton <akpm@linux-foundation.org>
+Subject: Re: [PATCHSET v2 cgroup/for-7.5] cgroup: Give processes their own cgroup membership
+In-Reply-To: <20261215205342.1042564-1-tj@kernel.org>
+References: <20261215205342.1042564-1-tj@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,18 +60,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-Hello, Shakeel.
+Hello,
 
-On Fri, Dec 18, 2026 at 01:59:31PM -0800, Shakeel Butt wrote:
-> > -	memcg = mem_cgroup_from_task(victim);
-> > +	/* @victim's own cgroup is not its process's if it's an exited leader */
-> > +	memcg = mem_cgroup_from_css(signal_css_set(victim->signal)->subsys[memory_cgrp_id]);
->
-> Any reason we are not changing mem_cgroup_from_task() to do this?
+v3 will have the following changes:
 
-The charge paths use mem_cgroup_from_task() too. On cgroup1, the threads of a
-process can be in different memcgs and each is charged to its own, which
-going through the process's css_set would change.
+- Rebase onto cgroup/for-7.6, which has ff056011e9f7 ("mm: memcontrol:
+  don't lose track of exiting OOM victims"), and pass
+  CSS_PROC_ITER_WITH_DEAD in mem_cgroup_scan_tasks() so that the scan keeps
+  seeing exiting OOM victims (#11).
+- Load the pid under RCU in signal_get_leader() (#1).
+- Check that the flags argument is a scalar before marking it precise in
+  the verifier (#12, Kumar).
+- Move cgroup_signal_free() into cgroup.c so that put_css_set_locked() and
+  css_set_skip_iters() don't have to be in include/linux/cgroup.h (#8,
+  Ridong). The two iterators in cgroup_file_ctx stay separate as the union
+  wouldn't save anything material.
+- Collect the review tags.
 
 Thanks.
 
