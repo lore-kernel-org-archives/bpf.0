@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797966257;
-	b=MwhE0NX6B9khZkDXtQ0JbIjLYuKslv2Du8DoQ3v4pg/SIw7bV9kibEd04uoifoKGjC4N
-	 iNhjCtS0bZJVO4CvHK4GKJJGYaDuXorup0nizW2WAvcQhvYE3i5ZUOWvHWVYro/ZA0hnj
-	 xXqL6rE1SdYptuK9uyY+yYf/hdYSdMPysxfy4o5nyfrAJP7oUL28k+i1gZ12b4X/OAVr5
-	 1M/JDprTehpwR59ftnB2l7vrvQhhwzAKhwuYMAvXeoLyF/eDvOd9NtomD2yXLN6RHONSV
-	 ZmldiM42m44BufXDIDIkNeBW5hanfZ2ow1hKHna3mM1MAbhHNTSmliduOZZ2Rs0sMNA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966257;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IA00mvt5AAJupn4s8Wvrr/HwBt7hC/JSqOtMd7XA4T4=;
-	b=DiWDPYwuQq9jhJ3WMAmNhZ8lDDPea5T+341Bp/VYxAzyEnEigRYjgUXXAdICB8joCPXN
-	 2CbxyAkqLQ0bFT8oRCatBABlFn1lALWB+m244ZhAeWxDR1xxuXsjjN0VYOwLzVoR88sI7
-	 u3M9C4w8oznQmXAxQXlmC+zde+mCdbRGTyuCv3H+yiHG6pO5b7t//qGM34r/8bvS70sQl
-	 R7cjFx8fJZVUk2/Zpt4tfmyftXOtioKpvBWkJHae7HKZz08MG6wAxz4+Bu/jAoM6r2z/M
-	 JkiaSPJqw22MG74NSJjs+Y3ar2e6jmZDqhV9dsgMSQ4xb34C/emwmzHoeQMATS6GItw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQ0KQHo6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797966274;
+	b=Dv+50TcEu4NhrsRPieBcN8Cu821j5Xij38WTDwgwqzu5udanrRSl46hS4RFcVs8Cm5vO
+	 BPDfNQS2tOHFG5YPZn1WVGFNJ+JKLsfDEv8zjIu5vs1BtnnS2JSGj4+huyXqYwpnEoWId
+	 jE0eCzfx140c0T261cck/7EwwgC7+RkpI89KsifWmV3UdU7xuT/PCOT8Ad+9enIs4ixFz
+	 wwcSbU3KB9xu7RlKIHqkvrQD31wQFg7i397D3DOp0pf1pi/GT1VQLQphE4Y8haU0I1KWU
+	 e6dMoqzGt2YOVFnFlQ41ZEvMYrHPGD6AhMYTvCjJDMgimf7eGn8Cqbu2S2BfsEHBpaw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966274;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zu8eLarzi2xGrNm/4nVbzI/x6UcNvfKsUv2rVJx4Z/g=;
+	b=LdLDfe+fcn+Y7jnHm/M6Rg9xzsQGSoT2i7gUl72o3UrdN69Oyrrfy51aBRnsFjfth4OI
+	 TakBb/XfvDmoXj+VLyzyjOf547MRv4K+B3P9sG93vDnv0cd8cjgJk+fmwyjG9VkbNoYJ6
+	 7ccAyUBAG9rEQfxmRmJGG/d84eZV606pan48Xn44v9FEQaILSAwmtIQGPvWiISuyzL8+L
+	 WI0TY1aFgOfPaaIYQW5xsWayFfIyqbnyJ/8qRtiJj1Xi7xaikEz3ANx83Ojc/XG8+avnx
+	 PzdvuUJzvzOmHjFZ4+iQm50k8w7PxiVopSvawZdBP/djgGpgR/oLPWTk2OsZXhxjUig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDdEj4Py;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D33606A336
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 19:04:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D33606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66768606A31A;
+	Tue, 22 Dec 2026 19:04:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQ0KQHo6
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so9202015e9.2
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 11:04:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797966255; cv=none;
-        d=google.com; s=arc-20260327;
-        b=i+tKJugxPvR1p06qdKulJyWvvntu+NYlHMwKlUU8dIQ5lunmJbmyvSo8IyD8j20XuS
-         FoN6e394sSrOVMKgjrC+T6ahXtSMnxWzrquDMdVMcw50Cu8a7aRd1JSUQ3G47EL7sJEK
-         VQFAAkMy+e3Fx582tpA0ZNfQTLTBfdhITWd7kMH0T6OYB9SVBldAMQ9D9cOrcJ5gqFPu
-         O94TETMFWXaXw3+LpKX4Zwrip+0iWMS+tjSUNvmRuwb4Q/itK/MgWAeoG2W0a3Ty9brm
-         ycjmUkK8+UndYOlgcggQLbVy/NtWwamOQeYu0y9jCyRZHq7Bih1vjx1EmVsDU08Ua/LL
-         HsBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IA00mvt5AAJupn4s8Wvrr/HwBt7hC/JSqOtMd7XA4T4=;
-        fh=vFX3Dl9EzmZ/GSYDox4xA/QvAJP8FJ7pV+JMeURdSu0=;
-        b=SSyGhAzVL7AdHMU/WC/Dms+B4j9Bihj6bPJGMlmbrKoVyKfIhrTfMst6KKrnelz1GH
-         Kr4vAjiGLk7ON/y4cVru9UjiRWwd91L8Vt3cLLABPDnm2WSFchfV0NZBapGGYqH8dxlj
-         P8iLbBYrPEoexosxHiPujvn0bqGru9WIUJPcQqy2g9ytWLLAFebBxWkhet7DkAin+kdX
-         ZqPRbZaBwz9IHhV+j/itkiwldOrRmAXe/Ij5VIxg0hMJ2zaNAhkFxMmBubUAw9HeWbcN
-         w2CIBdjDd9RjOtetMSji8T0lQnPbyp3rjgSeiBZhV19LHapvXEJZlYV4M1ASNKuIao7R
-         z1xA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797966255; x=1798571055; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IA00mvt5AAJupn4s8Wvrr/HwBt7hC/JSqOtMd7XA4T4=;
-        b=VQ0KQHo6c9ybimUAM+piosXGogiMmdTzZEdy4VUkdQI+FR+FKd9bvM+NJFVazohdAz
-         FrqG6rnIgqUO3WaTa2s9EgzzUziQPOY0cGvoO2/p0dapr3sCZVo5bwF4B+D4vkT6IsqQ
-         ZiTORccycYLEgZACs/3lD29EMQGqW8tcsGdH7IJpHj/+ZsB1+1qRKUVmRW2abm9r9UKA
-         mQ1cosTwOGRxwb5gjvOEZUPyci+UFLLVhBX1kOXnq1UwoqZRWAun7mFgVP3qdKYph5VZ
-         VjkH1flszPMcvJoWPkzINhMNzX3Yii2JfjSYYtdJQtbwhuJc+gsPQnkqkGPiig26aUeS
-         galg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966255; x=1798571055;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IA00mvt5AAJupn4s8Wvrr/HwBt7hC/JSqOtMd7XA4T4=;
-        b=ADa1ehqxt6VoO3TPaKEyZdGzXQ1Ooye6779NSODL2SXpTWccc82xnFl4cHDRGDkxPq
-         k/h6wRjvh/vhzgHXxqskktZzs+r1pW1l7yrHk6HImEQSyArjGDCeJRL8/nevinY0C4Ik
-         eOdva+iQYz5xBLP1xuzia+usNdK5FOHsv6rfFnZqeWfnnF+NFr+M72viSUlTtHvOgpFx
-         Goe3SeopzgmW4B2s3Q9BX0yMtEiuMfUKHcRr+LITIr+5e/VOIs62UcmpPBrKdsAOgKcO
-         UQcpHbjgyOBdwsikMlM7h5jj7HAUrDKPdux2OTn61ISPhBIUWmuORC/osj04LZFdx9N/
-         e7Sg==
-X-Forwarded-Encrypted: i=1; AL+hErG5CYG34mKp1U3GM5MYCEW3uzrkL4kOEwS6NBkU3ONOsWIelT8NsZSYIwyXpfW92DFXbdI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgiMu/ttaQh+iIjUVj3VsS5vMDuYLyWh7890PNJX+DyDecxHoT
-	7jOvfooWEMa/RtgyZJN8i0kdm/q+JFN29+YxgzYq+yLJf7fGUfIuWad0XeTdKOdB5Jm1xqR9tZ/
-	NSCT2g5Jwq2bVD0za3/LFAp3KP9GanIg=
-X-Gm-Gg: AZFdTZdeOHSNyOrCpkvc0KwKh399+60wreFJ2WQEjAHWSx4NnZLcGTvjrbei6b7mw5g
-	xrvjMKN59+yfd4121Y4ZvMSWbZFB9RDlXqBM/8CS6MfCktHxhUCnLc6GazgAjYUhS/fiWuJg9ho
-	qXnotR0ZG/V1Ul+3myUR5D8NgbdthEHfBmtaCtt6wCK/x6hpbm11lsRu+MWJfHIaqaizr9kFQ0p
-	VYntaah2c/rpzyrgeapDsglMbe3W0D128u58pthlFDcHbN8s1xbCYvtlVSodwq5XvN0ZUeQDFI+
-	wrIIUtSHcrRMcYeWsad4oPLFqh87yFKqGZGyCin/aenciFHUSLh8pmZaTh58oFrG4IZTiCYtfLb
-	MTP4Jd8n5yCxXP7tKfh4jYCj7Y657xtmdUhTguRNbzvC5kwWU1ukQpZ5JVqmDhG0ursOBkBedm7
-	PkS+LbSxPt0rzYZmd8afJzIzsVmfmc+yxFBOcYObE=
-X-Received: by 2002:a05:600c:4e0b:b0:4bd:9a29:3cee with SMTP id
- 5b1f17b1804b1-4bdcf8f1f22mr56813355e9.34.1797966254954; Tue, 22 Dec 2026
- 11:04:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDdEj4Py
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C51C1F000D9;
+	Tue, 22 Dec 2026 19:04:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797966273;
+	bh=zu8eLarzi2xGrNm/4nVbzI/x6UcNvfKsUv2rVJx4Z/g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=bDdEj4PyhcFMhSMC4FlRkk58ihxHlNWdgjdHNk48rUGuO9lgnk8UsBnZTmtOXmKAD
+	 8w9+u5aI1KPI/IkGWn/ibJHK/G5vMLMa6fZTZZkHQWDw1NpgXB1g14Qz+b5O4uSSfR
+	 QJhmgY847rAgzoFhVvuc4Dju1jb4ubhCvzETfhe3XzlBJ6ETAhdQGgIE+CixCxweQR
+	 LdCVikFmYQvyF4vtutP3JnvGT6apkHg8usn0ErntncI3m3n8OklascKBqJbB5NnuA/
+	 EBuDComNYfP/fu/liACD7rMJyZIELku/pRJ1cXrnVPRjbFwu74NeAi2+HqIwyh0c70
+	 QAt3OcUJmqCMA==
+Message-ID: <25cb23b0-86a4-4a49-86cf-37a48158ad82@kernel.org>
+Date: Tue, 22 Dec 2026 20:04:27 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,128 +51,135 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214202049.2647021-1-andrii@kernel.org> <20261214202049.2647021-2-andrii@kernel.org>
- <ayOyoVZ84G3a5rp-@J2N7QTR9R3.cambridge.arm.com> <ayO9Omtev599-DMo@J2N7QTR9R3.cambridge.arm.com>
-In-Reply-To: <ayO9Omtev599-DMo@J2N7QTR9R3.cambridge.arm.com>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Tue, 22 Dec 2026 11:04:02 -0800
-X-Gm-Features: Aa3M54qYCsXyC-Uphmy3Wk5i0_zdebrq4lMV_5wTKUxqLBQj7otX438EirFmmSY
-Message-ID: <CAEf4BzZxmRTkQE3q66vLqueJ04cc+1702LgLoYgD5cgG8FYcjw@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 1/3] arm64: perf: Don't report the caller
- twice in caller-regs callchains
-To: Mark Rutland <mark.rutland@arm.com>
-Cc: Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com, 
-	will@kernel.org, linux-perf-users@vger.kernel.org, peterz@infradead.org, 
-	jolsa@kernel.org, rostedt@goodmis.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v10 4/4] veth: implement Byte Queue Limits (BQL)
+ for latency reduction
+To: Simon Schippers <simon.schippers@tu-dortmund.de>
+Cc: j.koeppeler@tu-berlin.de, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, akpm@linux-foundation.org,
+ ast@kernel.org, daniel@iogearbox.net, john.fastabend@gmail.com,
+ sdf@fomichev.me,
+ wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+ david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, bpf@vger.kernel.org, carges@cloudflare.com,
+ mfreemon@cloudflare.com, toke@toke.dk, leitao@debian.org,
+ kernel-team@cloudflare.com, netdev-bot+sashiko@kernel.org
+References: <f7efc333-4216-48ab-abcd-c5af0bac66fe@tu-dortmund.de>
+ <20261222115408.1352511-1-hawk@kernel.org>
+ <83085d2a-10e3-4039-a721-f5aa901b490f@tu-dortmund.de>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <83085d2a-10e3-4039-a721-f5aa901b490f@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 2:45=E2=80=AFAM Mark Rutland <mark.rutland@arm.com>=
- wrote:
->
-> On Thu, Dec 17, 2026 at 10:00:05AM +0000, Mark Rutland wrote:
-> > On Mon, Dec 14, 2026 at 12:20:47PM -0800, Andrii Nakryiko wrote:
-> > > perf_arch_fetch_caller_regs() sets regs->pc to the return address of
-> > > the function it is used in (CALLER_ADDR0) and points regs->regs[29] a=
-t
-> > > that function's own frame record, whose saved LR is that same return
-> > > address.
-> >
-> > Why does perf_arch_fetch_caller_regs() do that?
-> >
-> > Compare with kunwind_init_from_caller(), which does:
-> >
-> > | /*
-> > |  * Start an unwind from a caller.
-> > |  *
-> > |  * The unwind will begin at the caller of whichever function this is =
-inlined
-> > |  * into.
-> > |  *
-> > |  * The function which invokes this must be noinline.
-> > |  */
-> > | static __always_inline void
-> > | kunwind_init_from_caller(struct kunwind_state *state)
-> > | {
-> > |         kunwind_init(state, current);
-> > |
-> > |         state->common.fp =3D (unsigned long)__builtin_frame_address(1=
-);
-> > |         state->common.pc =3D (unsigned long)__builtin_return_address(=
-0);
-> > |         state->source =3D KUNWIND_SOURCE_CALLER;
-> > | }
-> >
-> > Note the use of __builtin_frame_address(1) to get the function's caller=
-. Note
-> > also that doesn't create a synthetic pt_regs. We spent quite a while
-> > deliberately removing synthetic instances of struct pt_regs (e.g. remov=
-ing the
-> > kretprobes trampoline), so adding a new instance with
-> > perf_arch_fetch_caller_regs() was a mistake.
-> >
-> > From a scan I see that perf_arch_fetch_caller_regs() doesn't set regs->=
-lr at
-> > all, and it's relying on the current unwind behaviour where we skip the=
- LR.
-> >
-> > > The arm64 unwinder reports regs->pc and then unwinds from the
-> > > frame record at x29, so the caller shows up twice at the top of every
-> > > kernel callchain built from perf_fetch_caller_regs(): tracepoint
-> > > events, software events emitted by __perf_sw_event_sched()
-> > > (context-switches, cgroup-switches, cpu-migrations), and
-> > > bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
-> > > tp_btf and fentry/fexit programs. E.g., for a tracepoint program
-> > > attached to sched_process_fork:
-> > >
-> > >   __traceiter_sched_process_fork+0x44
-> > >   __traceiter_sched_process_fork+0x44
-> > >   kernel_clone+0x250
->
-> Looking at this again, given that arm64's unwinder skips the LR (and
-> given that perf_arch_fetch_caller_regs() doesn't even sample an LR), the
-> only way this can happen is if the caller of
-> perf_arch_fetch_caller_regs() is passing an inconsistent value for the
-> 'ip' argument.
->
-> Looking around, I see one callchain:
->
->         __perf_sw_event_sched() {
->                 ...
->                 perf_fetch_caller_regs(regs) {
->                         ...
->                         perf_arch_fetch_caller_regs(regs, CALLER_ADDR0);
->                         ...
->                 }
->                 ...
->         }
->
-> In that chain, perf_fetch_caller_regs() is just 'inline' rather that
-> '__always_inline' or 'noinline', so there's no guarantee as to whether
-> the compiler will inline or outline that function. Consequently there's
-> no guarantee which function CALLER_ADDR0 will point into, etc.
->
-> To give this any chance of working, I think we have to make
-> perf_fetch_caller_regs() __always_inline, do the same for
-> perf_arch_fetch_caller_regs(), and leave it to
-> perf_arch_fetch_caller_regs() to sample the caller IP.
->
-> That's what we do for kunwind_init_from_caller() already.
->
-> Can you give that a go, and see if you get a consistent trace?
 
-That made no difference because everything was already inlined
-properly. I'll still add that __always_inline in the next revision,
-but note that Will didn't initially like the
-__builtin_frame_address(1) approach on v1, but given all other
-alternatives are not very well liked, perhaps we can agree to move
-forward with that.
 
-Re: getting rid of synthetic pt_regs in perf and bpf subsystem,
-though.. I don't know, that's a much bigger effort and I haven't
-studied all the implications, so I'd rather not block on that (if
-that's at all possible).
+On 12/22/26 14:58, Simon Schippers wrote:
+> On 12/22/26 12:54, Jesper Dangaard Brouer wrote:
+>> On Mon, 21 Dec 2026 10:27:31 +0100, Simon Schippers wrote:
+>>> On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
+>>>> [Severity: Medium]
+>>>> Does putting packet counts under byte_queue_limits risk making a
+>>>> mixed-unit ABI permanent?
+>> [...]
+>>> Jesper, Jonas: I am considering moving veth's BQL files to a new
+>>> sysfs packet_queue_limits directory, documented in packets and selected
+>>> by a net_device bit. It only needs a few lines of code changes and a
+>>> bit of documentation. Are you fine with that?
+>>
+>> Yes, I am fine with that. Sashiko is right to point out the unit
+>> problem, and a packet_queue_limits directory makes sense to me.
+>>
+>> DQL (Dynamic Queue Limits), the library under BQL (Byte Queue Limits),
+>> already counts objects, not bytes. Its goal, from the comment in
+>> include/linux/dynamic_queue_limits.h, is "to calculate the limit as the
+>> minimum number of objects needed to prevent starvation". BQL makes the
+>> object a byte. So DQL can and should support a PQL (Packet Queue
+>> Limits) variant, where the object is a packet.
+>>
+>> We need PQL for virtual devices that have no physical bandwidth limit.
+>> Their limit is the cost to process each packet, which depends on the
+>> CPU speed and on CPU scheduling. Essentially, PQL finds the minimum
+>> packet queue needed to prevent starvation, that is, to hide the
+>> scheduling latency.
+> 
+> Thanks, will include it in v11.
+> 
+>> 	
+>> On 12/18/26 19:22, netdev-bot+sashiko@kernel.org wrote:
+>>> Inside the kernel, try_bulk_dequeue_skb() computes
+>>> qdisc_avail_bulklimit(txq) - skb->len and then keeps subtracting
+>>> nskb->len. So it mixes packet units from dql_avail() with skb lengths
+>>> in bytes. The commit message says this never dequeues more than the
+>>> limit allows, and that holds because skb->len is at least ETH_HLEN.
+>>> But it also suppresses bulk dequeue unless dql_avail(), counted in
+>>> packets, exceeds the length in bytes of the first skb. That is rarely
+>>> the case.
+>>
+>> But sysfs is not the only place where the unit matters. Sashiko is
+>> also right [1] that try_bulk_dequeue_skb() treats the BQL limit as
+>> a byte count. This series must include a patch that fixes it.
+>>
+>> try_bulk_dequeue_skb() in net/sched/sch_generic.c uses the BQL limit
+>> to decide how many skbs to dequeue in one go:
+>>
+>> 	int bytelimit = qdisc_avail_bulklimit(txq) - skb->len;
+>> 	...
+>> 	while (bytelimit > 0) {
+>> 		...
+>> 		bytelimit -= nskb->len; /* covers GSO len */
+>>
+>> qdisc_avail_bulklimit() returns dql_avail(), the room left under the
+>> limit. With this series, veth counts that room in packets, but the loop
+>> subtracts skb->len in bytes.
+>>
+>> The loop never takes more than the limit, but only by accident.
+>> skb->len is so large that the value soon drops to zero or below, and
+>> the while (bytelimit > 0) check then stops the loop. Subtracting bytes
+>> from a packet count is still wrong. Example: with room for 100 packets
+>> and a first skb of 1514 bytes, the start value is 100 - 1514 = -1414.
+>> The loop never runs, and the qdisc dequeues one skb at a time, while
+>> BQL allows 100.
+>>
+>> I added this bulk dequeue in commit 5772e9a3463b ("qdisc: bulk dequeue
+>> support for qdiscs with TCQ_F_ONETXQUEUE"), and it assumes that the
+>> BQL limit is in bytes. When the limit is in packets, the loop must
+>> subtract packets. But one skb is not always one packet: a GSO skb
+>> carries several. So the loop must subtract qdisc_pkt_segs(nskb), not
+>> one per skb. qdisc_pkt_segs() counts the packets in an skb, as
+>> nskb->len counts its bytes. Both cover GSO.
+>>
+>> The net_device bit that selects packet_queue_limits can also select
+>> the unit here. Please put the fix before the veth patch, so that no
+>> commit in the series mixes the units.
+>>
+>> [1] https://lore.kernel.org/all/179761815663.3147.15445759560157447104@kernel.org/
+>>
+>> --Jesper
+> 
+> I tried qdisc_pkt_segs(). TCP through fq_codel then loses 42% against
+> unpatched. Without bulk dequeue there is no regression.
+> 
+> With coalescing, the BQL limit grows larger than the ptr_ring. At
+> 100 us it is around 1000 packets, while the ptr_ring has 256 entries.
+> My suspicion is that bulk dequeue then overflows the ptr_ring, and the
+> rest is requeued. There are 23M requeues per 10 s instead of 2.5M.
+> 
 
->
-> Mark.
+That analysis sounds correct.
+
+> So I would rather not bulk dequeue for bql_coal devices at all, with
+> an early return in try_bulk_dequeue_skb() before the veth patch. It is
+> inactive for veth today anyway, as dql_avail() is 0 without BQL. Bulk
+> dequeue for them could then be fixed later... Or do you see a better
+> way? I am happy to test it.
+> 
+
+Based on your analysis I agree that we should not bulk dequeue for PQL.
+
+--Jesper
+
+
