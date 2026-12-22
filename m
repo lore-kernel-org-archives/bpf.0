@@ -1,69 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945642;
-	b=fm1VdmiDYPz5fmcjjTN6HVTrqHy1XtUeFX2DtCjePxVV1zIJnjzcjZrFNNineEBFdjxB
-	 CtEWUGhu9R5ImYzx3gDCvRNUbHL6+kYasLYtPAl0CQrTr9T4xi0gVImMlFycRdXw5JnQk
-	 ypPyS/D/VL5fNh7D7IL6dAn87lMKlU/crnhlls1XRrqcG0CAai70a+c52kCGpTd3RdMTf
-	 O7pUf+vIENmetUJXWJyP5KbeK5eQ4UZnMW4TaYXzOZBfzpXmLCJOzkXSb0SXk8C/XGgNT
-	 rwvjpxauN4I5XQZLOXTxCijpvSEqdPMxsNX+UUiaWrbLBXifHneij0arny7Pd4mhHng==
+	t=1797946058;
+	b=HVSnkWnXHQGFsykXJpJyJyYXjJ0TWv6xvAdnkZoZ5d+Ai8vWkOAlXtAZn852hN7S7DHR
+	 djt5PShiH+If+lajT/rqKaPxsaopeHRFzUAjRzNAZ8yRaoqVjcN8QYX+6BeNaA0pGZPNi
+	 Lp6H7K//pmVScbGSNEn26JT79Y8T63TSXxI/5aAB32bEwQmf9Dy5gI8yEIMDsb8WPRu5W
+	 9OhBU32QSq/kzRL1SKNCMWbhe869qK0fOk77zamVvRSJo+RbqAd0sJ660t7ra5jXLq4If
+	 eOvjKZO4WCR9WlX/1hO9dUy88rYNI3AZiRSZAIXraJtPfZrXueugSxXuUvgzu1BNwlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945642;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=YKxaNYGMIur1heuBvioDGPLXHNwpGqOh1+NmTCzewII=;
-	b=1QrcnuW8XkJfezUR0VykmV/EFkvhdR3aeCzMLHASB7uiiBRwu7Y0oALd0ri+KKyaABsX
-	 QZ4LUVNkJMFRgZcJIiuXxQImzFI1hsCTR7ar9HgxNZZkkWXll7JaUiNhlz8MvLlftNrxc
-	 In4WBt0cZWP8mWaZipAV+IqI339OETD96Wms74mg5yZyB3JD232jyvEzv8YVLratsWEXi
-	 I9VL+gg+gj6ZA/zFxa8fnsPOwqMtB7Gfm7f/WTF0Tz2AUueEVp/DU2qe9P31mN74hKhP3
-	 kBuTGZp6LXluU//+AgKC9vMnDoC0SMRUEjKVRBgP5aGAqhFrT0sDNsBAIEDsVVYvP2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946058;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=n6Hug8W1Vw5uYLntJ5S9c2tXFyhMmSg8cc1cyP2h2ZI=;
+	b=BbNsl96gWrVemHQwDdIZqxAJ3g8oLiQj/Tnf2cg+K4xQlgAYFyAxNU5SBTPPMg3omwkh
+	 pSVm+qSk2kdE4sML6Fd4ksmlDPuFy8mv3IenEfUmtxQsgubHSx2y9UERHJYDKA7EzvwgI
+	 /U3aLxvQWRSACDVXf3mhvZWyZZaFc6DmFomQOQfX3jeqNpN8NH4Q41/K8lmeT0w+k0FDE
+	 SX1onFjBlWgFN3OEgydGuTntBbvKbUNX03O5sPVE6eFQykvp+1PYW0o/2ZtSpeEdSk8Ug
+	 799Uy/8tBoV6fcmlg6cOhZngR7g5yw3G12y1MWg+mmdly9pEU5BOI4Iu494kMUsKvNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ea7jXHX7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHi5MAH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10FA606A334;
-	Tue, 22 Dec 2026 13:20:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D13606A31A;
+	Tue, 22 Dec 2026 13:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ea7jXHX7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2F6B1F000D9;
-	Tue, 22 Dec 2026 13:20:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwHi5MAH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3CE11F000D9;
+	Tue, 22 Dec 2026 13:27:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797945642;
-	bh=YKxaNYGMIur1heuBvioDGPLXHNwpGqOh1+NmTCzewII=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ea7jXHX7UOsllVS1jnkjBlIk+gyTCCT7yA+Ed8+AFkw1CM5wj/3EVStUrsCAQgHZH
-	 WawYfK946dAsfAM21yHvRL7g6J45SVOmkMT/ckwi56dL3TFjRFZ4pM5xpQDAu7OGYL
-	 mCe3T6lH0H/1jxAMl3jAAmOjQh+YWPj5bjUN4liArJJVluTmPe324Ws1LjXNl9/p0B
-	 /Vw9ssFXVdibOXBCKzHU0jDxp3enIBEXrHFXsMfzSlPYfYhhj2z/75gVJJVDnQ5Sju
-	 Z+GA0BZDQPfZCERD7FfbhJRFqjurayieULLzweXSvo0XzNi1H2tblw3IM/OfFnyoTB
-	 OWEEBNcTd8X7Q==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, donald.hunter@gmail.com,
- magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, corbet@lwn.net,
- saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, alexanderduyck@fb.com, daniel@iogearbox.net,
- razor@blackwall.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
- ast@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, stuclar@meta.com, ripatel@wii.dev, horms@kernel.org,
- sdf@fomichev.me, almasrymina@google.com, dtatulea@nvidia.com,
- skhan@linuxfoundation.org, rdunlap@infradead.org, kernel-team@meta.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v3 14/15] selftests: net: xsk: Test explicit
- chunk return
-In-Reply-To: <179788555641.3133.12554739644946765865@kernel.org>
-References: <20261218133846.1145413-15-bjorn@kernel.org>
- <179788555641.3133.12554739644946765865@kernel.org>
-Date: Tue, 22 Dec 2026 14:20:40 +0100
-Message-ID: <878q1hladz.fsf@all.your.base.are.belong.to.us>
+	s=k20260515; t=1797946058;
+	bh=n6Hug8W1Vw5uYLntJ5S9c2tXFyhMmSg8cc1cyP2h2ZI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IwHi5MAHoY/i4RIgdxZ9igO37Cugf3ZQqanIRzGyPF9wG7sp+Ip3PIJv7zFKiB24U
+	 c3Ln71t+2z6aQie8JDkAH0qEMcaHarr2YK2XI6ipB1q1/QzxN42nhfSzhU935L+WLU
+	 5ZsHlEbcooxTOzEX0MSrNduCyPYaiWdE8cKWa8PnAEGuKUMGyv5ODPymgHGNQS0MFc
+	 SjqhDKq5HbfGs6Hym/iIhwlA7DQiF2ItzoivsMVXiDEBuBf1u7dE0fJGAbB1JVUnH6
+	 IfQiS95u3a2KAfqMRiqIgZGg4XTEM3w3r8RQoYeeo4xQM3I4sGdgMkV+KH4BpcaQbZ
+	 HpU6DYcOvI4TA==
+From: Christian Brauner <brauner@kernel.org>
+To: Christoph Hellwig <hch@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	David Hildenbrand <david@kernel.org>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-unionfs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-mm@kvack.org,
+	Jens Axboe <axboe@kernel.dk>,
+	stable@vger.kernel.org,
+	syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com,
+	Ahelenia =?utf-8?Q?Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>,
+	Kir Kolyshkin <kolyshkin@gmail.com>,
+	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>
+Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
+Date: Tue, 22 Dec 2026 14:27:01 +0100
+Message-ID: <20261222-mundtot-schippen-besoffen-56b61d1756c6@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <ayo6Ae6-AHGdb2pY@infradead.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <ayo6Ae6-AHGdb2pY@infradead.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -73,33 +85,36 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1188; i=brauner@kernel.org; h=from:subject:message-id; bh=ZK9/XBK8pJVzdIQSCW5xjzDIPWNC1gbZwAbg/DWn3Bk=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrKnqmOn253tdP9xO38HFdFAIE5m9oU2cGreHmR jRXXYWjohuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayp6pgAKCRCOsFbVPuyx La8pD/0T/ya1wWdIuyPHruzWtIOKf9mynUU0KZEhziyHR2aEzhb5GvkPOoYq7tcugGxZeY+u2mX 0e6ckbqRdAVLU2V7VuYVZniPd2cw7MUicKVwSEJhL7b9dIy8ho/4R2R06LG1JKf1XRbmKQLf4Qp PiLkcsj4JhR8km4EfnBtLq1vR6DYpMze6sQ3m8PC15+Y0k4A8g117n5ua2SPS5yEJTJO25SNIMO 9ioVQ5It9nC4OcKJp+FG9ydU7BWu8ECTCXYPXvJ2LCzUxlXHge4CUG9Muj1MOcC24ojyJv+aory ZZFU9p3cky4ul9uOj0Hc6QFkANJHBROkQPNbHyXxJCrpLcriUzVoQQM7KnvR+AVTeILP4vTcOFP BAOGGpec7bwH8Cau4vIMuCjc7xRbzLrjo2yri97WDDp4RDQQKpI0BqSpyL9BsbIZqXv57p7hL0m 9alqnbVvJcT09eAT2hwoqExAFIB9foh1BFppg3VFs26pDhPWQpp9Oo6idS3/6k6y6eDvNnFtwLn WrBATJ0Jaip3+NNikZqnzfxG+LfnwB3RlvrHUZldBco3dusvT00tFuNUs6Tuqz5KujsqgGmLo2N 1HyrXmXtQgqGMhYkJvKRkG3Q2gEOuHgeA1+eu4rCx1UrwOzvmhr7K2UbpxlyKIekWHcfLsZSmML KoW2qGZeu7
+ 82ujg==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-netdev-bot+sashiko@kernel.org writes:
+On Tue, Dec 22, 2026 at 12:51:13AM -0800, Christoph Hellwig wrote:
+> One thing that springs to mind is that the historic reason we require
+> a ->splice_write because the pipe_lock contraints were considered a
+> blocker due to lock ordering issues with file systems locks, and this
+> series fortunately removes this.
 
-> [Severity: Medium]
-> Does this wait long enough for the sender? sync_endpoints() exchanges
-> XSK_PEER_READY, and then each host runs wait_link_up() on its own.
-> wait_link_up() polls ETHTOOL_GLINK every 100 ms, and there is no
-> barrier afterwards. XDP attach and the bind can bounce the link on
-> either host. The remote TX endpoint may therefore start sending a few
-> link polls after the RX endpoint gets here.
->
-> The RX stream has nb_valid_entries = 0, so receive_pkts() returns at
-> once. RX enters validate_rx_full_returns() right after its own link
-> came up. It then sleeps rx_full_wait_us, 50 ms for RX_RING_FULL_RETURNS,
-> and leaves the loop after RX_FULL_IDLE_POLLS empty polls of about 1 ms
-> each. If TX starts some 150 ms later, RX gives up before the first
-> packet arrives and fails with "the RX ring never filled".
->
-> For er_STAT_RX_FULL the sleep is 200 ms, but rx_full_step_us is 0. If
-> the sleep ends before traffic starts, RX drains every batch as it
-> arrives, and rx_ring_full may never go up.
->
-> The classic validate_rx_full() goes through wait_rx_stat(), which polls
-> for the statistic for up to thread_tmout, 20 s on NICs. Could this wait
-> within thread_tmout for the first descriptor, or for rx_ring_full,
-> before it starts counting idle polls? As it stands, the new cases look
-> flaky on NICs whose link takes a few polls to come back.
+Yes.
 
-Yes. I haven't seen it fail, but the race is there. I'll fix that.
+> So with this it might be a good time to finally make
+> iter_file_splice_write the default fallback and drop all the
+> boilerplate.
+
+Yes, I already started on this work. It needs care. If we just let
+iter_file_splice_write() be the default fallback then every
+->write_iter() suddently becomes splice-able. That would include a bunch
+of random devices, procfs, kernfs etc. So we need an FOP_* flag to
+opt-in to this.
+
+The one remaining problem will likely be fuse_dev_splice_write(). A
+reply has to go through fuse_dev_do_write() in one go and
+iter_file_splice_write() writes it out in chunks. I really don't like
+that fuse has splice support.
+
+But fuse_splice_write() and ovl_splice_write() do the same thing as
+their ->write_iter() so we can get rid of them as well.
+
+I deliberately didn't do it on top of this series right away (length and
+all).
