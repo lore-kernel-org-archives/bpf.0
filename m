@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953448;
-	b=lFhpb70WASCQldch1gHK8tylfgZELVh6qivOHL2PfYR7UUVk0BwXrOQQVzAuW5ta00Xf
-	 4uE9HWHlx1Kd7wTiU6Eo9Gvl/XqgneSatswYWfYbMiet5bsUG/g6I6vrbc4bd3FGDIgL0
-	 UqvLsyoO0RJfnZNtTJzQ+TReYRex/avC9yBt7t+kGUxcGqyFzy55WD10S7EvZF+OH/XYc
-	 G2qOXx5fsKIX7QLVGGbjqajAAgOUJeg8JwwAOAtSIx14abA2tfTy8WKIfe6kO4ZyG3h4Q
-	 NHSUXPrljP7INqdhoAjEnpH63IxJ1tfl7NNmCkNVygLWqHNNYqZWsHcq+uTE9L/SPQw==
+	t=1797959868;
+	b=gjRNVLOOljTSpw/WIykBLTSJhWhhi7okCV2glF8ddBVfG7s62I10v0mHIKVNvGyJE57o
+	 lZe4rAGXkGeMXGEL5vnPLfStW98O2pp80Lyk6qmbZImp2HFKHxFlGk/Zfc9ZyVIUxDku7
+	 g+VhlfM7f0v+vj7mRoEizSgPbQrGHhEYLWsO26ei8+keUEKIG35oBDyUmBdJjZ5wOm0qE
+	 z6w3bpwmNCHsw7df9q9mlJ5d7EIHZAK0xzIHAFd/zg6X/KcwZ/7A8OGy1oQZqDzw/2K23
+	 zzWMrgcHZcexG+fwg4tlL4vfU/if2tPMSA1rO4STEXi0EYoZ5aWMemy90zxV2SJoMIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953448;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DuVNZABH5oCJp1Q9ez/kaqsZ+Jgh0+lLjbqyiA/JRTY=;
-	b=OcO1NvF0wDh50qpUAtr8iqfhxLNLfOSoWzrc3vIlWopVUuSd0Ty6QpVEJsr/VRQbXAEj
-	 hw+MTlrxHQc6fEYLBrEMG/gGOH38ZB6VnSl2HAn7PQ/1VlV9jEPbEZuFY+9FGp1nS0NJW
-	 NoDpHCAuR5zNoCT7MeoUwFF5k6dcG6xHdkvd1FrLJ/x27ZhmFOY9a65/KvwNM30qLJ/ze
-	 LJYJ8PTtnEG5nraKbLnNLVd9pHRrXatR/m2k7naz4y+hQFD0ocf6YrenAa5ktfLdq9PmF
-	 zRVxydr4J8DSeqMbX0AKhQWQJMNQ5GDUy3e+/c5Qy1pzpt3wvNPubOHQ6JdXrfcDCag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959868;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=9ToBkrkf/uuZ8QqicpFt27UUzVCOAKiHQYiAot93Sqw=;
+	b=m+x7lGi3JXBkgw2NDm08hZDouPzfy5eRA1tXz/PZ2MJvIpz0Rs+dPn6mEcAXbQvJRtiB
+	 1Kj/hqEv9F/Wb68U5PYbewpnHR83FQSh79Q1EtmjtJTAty/HnpXJ8o8eQZcPOUzcr8Gnv
+	 F4N7JRwjRjcZhRnI2loxUFhS9DfIw3E9/JXnLU7Nx5M8XuAQBAtxrujPWDoWRV0BSGjb4
+	 8E/TYMCTfftNDtbmG3OZU4sL6m1aEXh7h/K8BEcobc4By52nfcjJeTWKPv5SbxeS9xSAK
+	 kScNt6eDMNZPD9dU/V4J04EEgD4/5q1EnvFMwY6ui14KXEEntVhNddrjMYA638q26kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="bMpUn/Mj";
-	arc=none smtp.remote-ip=79.135.106.119
-Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJEqkn+B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED01606A31A;
-	Tue, 22 Dec 2026 15:30:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED01606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFEE606A31A
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 17:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=bMpUn/Mj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797953443; x=1798212643;
-	bh=DuVNZABH5oCJp1Q9ez/kaqsZ+Jgh0+lLjbqyiA/JRTY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=bMpUn/MjuSNf5iwnmgx48Jq8B3Y4wGH8gjb/eECx5PXGiEFWBFri6W01oziP0EP+X
-	 GoTQn6WzBPOQhc0Edy+SwugQJ7iPn/bm/iKYPikmZd1TvMnJPhaCZbC+ya4uOc0l4G
-	 t0/B0cqGFR3OuJsxQTWJ/WnsHWl8AoyceBozKicaMI028seUfsewxqiMaLxrwLCjGh
-	 7Ag6JrkRfovgy3mByLVni+nIqx9moh0IZCZGtmtvsfk/tXTRCbIztgXkbwQGvarOfW
-	 PhkhIoWpp73Yv4RI4UcmO072aWi8uIoaoft+0DofF5gU+BHk3vCZIaxRNgCnaR8Qv3
-	 Oj8X4W3DOj/fA==
-Date: Tue, 22 Dec 2026 15:30:36 +0000
-To: netdev-bot+sashiko@kernel.org
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me
-Subject: Re: [PATCH net] seg6: reset IP6CB after BPF End.DT6 decapsulation
-Message-ID: <wo3w3XZW1DHtwgAVo0YOPP8cycBKjfUstl4TNWtRBl69WizPOKM6FDygxOE_iqHJsQaU2WVynl6XwIX6Z9jWYH_zJBNb1t91QdtU-8C3P0I=@proton.me>
-In-Reply-To: <179789762672.3133.8399021972368326013@kernel.org>
-References: <179755031766.264047.2738421551197204319@proton.me> <179789762672.3133.8399021972368326013@kernel.org>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: 645cf6525329b128534509265f25679128e6a766
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJEqkn+B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A801F000D9;
+	Tue, 22 Dec 2026 17:17:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797959868;
+	bh=9ToBkrkf/uuZ8QqicpFt27UUzVCOAKiHQYiAot93Sqw=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=KJEqkn+BAiqmP+i++BIGZf6TtSMHhUobngHuEIYZaVlL5VtAhMFJ1/kZ1CiYlpk25
+	 3Z9A+CWGKkSjzchV8S+3ISdO8WS18jHwzhMl3vq61LqO8iO8rIpjJeXpauvk2XCkqz
+	 agf13XHvDf4V0loVtWSmte65BTY6LnQ74bWYO3OW11PJlhzlM+kCCyZCy0hfKoTMLr
+	 cP0ysxv+zJQZO1nnaHzJqjehVvoGn5cqd2tReXjXPwQMXGlIVDZnpTXN3llzzHuN/r
+	 2G2jFSljdDFe4ARVoLMKTHgxdpLTOUsqdh3tUCAUcP1aZObyGbwCld9XHlVigLdd4U
+	 RjH0QtTKvgpBQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FBFC3808236;
+	Tue, 22 Dec 2026 17:17:48 +0000 (UTC)
+Subject: Re: [GIT PULL] BPF changes for 7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261220220522.3340437-1-alexei.starovoitov@gmail.com>
+References: <20261220220522.3340437-1-alexei.starovoitov@gmail.com>
+X-PR-Tracked-List-Id: <bpf.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261220220522.3340437-1-alexei.starovoitov@gmail.com>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git tags/bpf-next-7.5
+X-PR-Tracked-Commit-Id: 6eb627effe3d01088c29ad34b9d9434141efd8a3
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+Message-Id: <179795986687.963899.9421740295806617250.pr-tracker-bot@kernel.org>
+Date: Tue, 22 Dec 2026 17:17:46 +0000
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: torvalds@linux-foundation.org, bpf@vger.kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -63,145 +67,16 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-On Tuesday, December 22nd, 2026 at 9:00 AM, netdev-bot+sashiko@kernel.org <=
-netdev-bot+sashiko@kernel.org> wrote:
+The pull request you sent on Sun, 20 Dec 2026 22:05:22 +0000:
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 1
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->=20
-> - [High] The BPF End.DT6 fix brings back only half of the header state
->   that native End.DT6 sets up.
-> - [Low] No in-tree selftest exercises the path this patch fixes.
->=20
-> --
->=20
-> seg6: reset IP6CB after BPF End.DT6 decapsulation
->=20
-> This patch makes bpf_lwt_seg6_action() record an End.DT6 decapsulation
-> in the per-CPU seg6_bpf_srh_state. input_action_end_bpf() then resets
-> IP6CB(skb) after the BPF program returns. The IP6CB setup code from
-> decap_and_validate() moves into a new seg6_reset_ip6cb() helper that both
-> paths use.
->=20
-> > diff --git a/net/core/filter.c b/net/core/filter.c
-> > index 4e1e1b71049cd..79952830f7294 100644
-> > --- a/net/core/filter.c
-> > +++ b/net/core/filter.c
-> > @@ -7178,6 +7178,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *,=
- skb,
-> >  =09=09skb_reset_network_header(skb);
-> >  =09=09skb_reset_transport_header(skb);
-> >  =09=09skb->encapsulation =3D 0;
-> > +=09=09srh_state->reset_ip6cb =3D true;
->=20
-> [Severity: High]
-> Is this fix complete if the transport header is not moved as well?
->=20
-> seg6_reset_ip6cb() sets IP6CB(skb)->nhoff to
-> offsetof(struct ipv6hdr, nexthdr). That value assumes the ip6_rcv_core()
-> layout, where the transport header is sizeof(struct ipv6hdr) past the
-> network header.
->=20
-> Here, though, skb_reset_transport_header() puts the transport header at
-> the same offset as the network header. Nothing in input_action_end_bpf(),
-> seg6_lookup_nexthop() or dst_input() moves it later.
->=20
-> The native decap paths in net/ipv6/seg6_local.c set the transport header
-> alongside the IP6CB reset:
->=20
-> =09skb_set_transport_header(skb, sizeof(struct ipv6hdr));
->=20
-> They include input_action_end_dt6() in legacy mode, end_dt_vrf_core()
-> and End.DX6.
->=20
-> The inner packet can be delivered locally, for example through a VRF
-> table, or for a multicast inner destination via ip6_mc_input(). In that
-> case ip6_input_finish()->ip6_protocol_deliver_rcu() does:
->=20
-> =09nhoff =3D IP6CB(skb)->nhoff;
-> =09if (!have_final) {
-> =09=09if (!pskb_pull(skb, skb_transport_offset(skb)))
-> =09=09=09goto discard;
-> =09=09nexthdr =3D skb_network_header(skb)[nhoff];
-> =09}
->=20
-> With a transport offset of 0 the pskb_pull() removes nothing. Handlers
-> such as udpv6_rcv(), tcp_v6_rcv(), icmpv6_rcv() or ipv6_destopt_rcv()
-> would then get skb->data and the transport header pointing at the inner
-> IPv6 header.
->=20
-> Wouldn't udp_hdr(skb) then read the version and flow label bytes as
-> ports, and payload_len as the UDP length?
->=20
-> The skb_reset_transport_header() call itself comes from 486cdf21583e.
-> However, this patch follows the native End.DT6 path, and the commit
-> message says the inner packet was delivered.
->=20
-> Should the transport header also be set to sizeof(struct ipv6hdr), the
-> way input_action_end_dt6() does it?
->=20
-> [ ... ]
->=20
-> > diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> > index 27157a4456b54..306a5a1d93ba9 100644
-> > --- a/net/ipv6/seg6_local.c
-> > +++ b/net/ipv6/seg6_local.c
->=20
-> [ ... ]
->=20
-> > @@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *s=
-kb,
-> >
-> >  =09if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
-> >  =09=09goto drop;
-> > +=09if (srh_state->reset_ip6cb)
-> > +=09=09seg6_reset_ip6cb(skb);
-> >  =09local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
->=20
-> [Severity: Low]
-> This isn't a bug, but does any selftest reach this branch? The commit
-> message says:
->=20
->     The existing lwt_seg6local BPF selftest also passed.
->=20
-> The programs under tools/testing/selftests/bpf call bpf_lwt_seg6_action()
-> only with SEG6_LOCAL_ACTION_END_X and SEG6_LOCAL_ACTION_END_T. None of
-> them use SEG6_LOCAL_ACTION_END_DT6.
->=20
-> As a result, that test never sets reset_ip6cb =3D true in
-> bpf_lwt_seg6_action() and never calls seg6_reset_ip6cb() here.
->=20
-> Could a test be added where an End.BPF program calls End.DT6 and the
-> inner packet is delivered locally? That test would also cover the
-> transport header problem above.
->=20
-> [ ... ]
->=20
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/179755031766.264047.2738421551197204319%40proton.me
->=20
+> https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git tags/bpf-next-7.5
 
-Thanks for the review.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/52ea7895c537e60cb3b6e15831ab729d3f9fac2e
 
-The transport header also needs to be set to sizeof(struct ipv6hdr) after d=
-ecapsulation, as in the native End.DT6 path.
+Thank you!
 
-I'll address this in v2 and add a regression test covering local delivery a=
-fter BPF End.DT6.
-
-pw-bot: cr
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
