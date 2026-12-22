@@ -1,122 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960681;
-	b=xpZzLs2Hc8XTf061zXAg4ri+gaqK0wa7UDcfUndrTAST+9cK9rFhLpw3Z0g/587ICjN9
-	 37ejEs9yWIvW/coOr6+DTNnZD2LUnW931roqGQNBZozAEuRfLMNs01V0Hmw4E47j4vycy
-	 fL/gMgln+nqDHia5YX8IYrKoi9uYzkJxuwT4eCcTftgrV/FnRaAgaH8Pu/1Bgin6a5GOc
-	 G9DR49xkcuaa2Zs2sNHMGyCCEhlxrL+EcEGZfKbwXcvMWhzBAx8lY1zttxsk+Y9hFi2PC
-	 I5e8N50IfYjQCu5pBKjnswCyNigOYfIkQanL5Xaxxfrab01HMcC1rmZvi74nLGc9IYA==
+	t=1797960953;
+	b=N5IurgJluEYMQ3t1Ri1ygkjuxRP+Oco10hZ7HTcRjsLlMQDAEB+MV/2JXmu6pkclNZLo
+	 ej6koT8MBRhufwIBRK5nE1yvReu1FvjJ6Yo+3BxzwRqG8zr0vc5d799+vvnU+g1z8F7zI
+	 ZpOMR72Pf9abN3wRWjUzGb6QrxY0Kdo/Z8XhahACUgD/n1pfcCSy0UNDgy9l+ZXLNAyX1
+	 9+7dcQmMt0QR61d+yFtBpe+e42FcS8ReitDpQvT+LrNVcIzGbVFWj0X9/J0CkzF+BiAaa
+	 xfp5GVqa4+FvRGozeC3pshQmrg/GGL10U0nK5UVC10KmEVjGVYPPZSdvym2Cp0Agcsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xZ4n7uuosMBU7IXZNkuoRvRqUt7ww2VlCIRm3yg0q3U=;
-	b=a6w7IO2ZNtbBR1WuLVSvsWdHVZlho6Zc/zUDR8PSOoedTDIOgOmr/oQ0Id/Z5L1Ux7KG
-	 bed/alDj0DJZHKHxD6Lvdy/jXKS3SMKxzz3IvCz6U7LBz/Z75bxc7O87/lRPChI7F8pS4
-	 Vnk2bHzA38P4QlgNub9URGxfINA/gGgAa4mnp77FQZ65XxIWHFCXn1RfK5uJHZGTyQE3E
-	 o7x0x0TRo7m7lzA6GjLUi3F86c25xIxUEGX2sClgQJb6YDB8KWnbnJCCH1lFnU7HSXa0z
-	 QBCqMainl0a61i8o41Y0gcedZ2R9jdKy6UY/gXFOwJRvoJTvOr0QJJ1Y+hx1WaDTa4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960953;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=P5SxaB/u4zCaHu9Yqlg30QmiDNNla0K6tC1s2XbVQEY=;
+	b=PNJuCKD2rB4bM69Y/LvKZUzOwq110kIWVFJY3r2E0s+bAq9BTT0Sf9f9TqYNarViHikI
+	 e+4qrdgwPPH32HWVuc7r+liHU/0EQ+ynnAQPp4Ls75D0ban1Eze64fy4bB0FyxU5fYZe+
+	 vmD3VRPp5xzPCtn0gsfTx0njF+iTKWC6O9ea8Itu72aFr6DycftvNkulKynQUR7T0S230
+	 fRsLwf/FWEeJ7JQ94BVF1e/u1NLcfgwY9YUVWAaaGLrUxiV6bnZK/BdnrhffYI2hvr4oW
+	 s5p3npQNqdb2ZHPWp/fuKQ65SPG3dtr5KoPVniSw1lP2X/YZDe8jYBPm2Db59bKxNfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UAYJ8Cpd;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UvWin4pD;
+	arc=none smtp.remote-ip=91.218.175.244
+Received: from mta0.migadu.com (out-244.mta0.migadu.com [91.218.175.244])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F19606A33B
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 17:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F19606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B31606A336
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 17:35:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B31606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UAYJ8Cpd
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so8048095e9.2
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 09:31:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797960679; x=1798565479; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xZ4n7uuosMBU7IXZNkuoRvRqUt7ww2VlCIRm3yg0q3U=;
-        b=UAYJ8CpdRU1Vs5lyOvzO+R/gniD39STf6T9uP2+xKi3pArRVeLhTRCNONu2XQ+59Gr
-         BW2T0yCvKE5Cw/6TCgILKDWe0sEX31KQ61Q1GtVL16i+ATv3BvxDMat3sSTWZnh2BiBY
-         gehn4PXzlzWc4A0ODbP2YQX7Li9w+t7ia3m+s6yIxL64oaC0wC0u5BaXkmTQXaAXZzOm
-         iFgsLwZjVR3dZ0eQ/FCexIu/RWGZz3q7AQET5ZKdoJo6a86FgwmFUCnJiq3WRLCvfLOP
-         ZNu74jpfsHJGhHLvbOPm/bRdk39rs286bCmsmxC4uihKiOh6YVMKI4jtQcj4fBInrh6K
-         DXbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960679; x=1798565479;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xZ4n7uuosMBU7IXZNkuoRvRqUt7ww2VlCIRm3yg0q3U=;
-        b=xKG/sl7CeHHIIsCOHlLQwtH0Sar2WZjY8nout4Pi2SPLVsWNEMxbBvHmH0ely8Q6D5
-         +0pfwImmQ81PiZZA+r8H+nvG58ZxaeIljLBiRiAJV4WjC1i3UR3Od932QWd+FPh2/WsE
-         A/RjtIt62w3MLAZ0rLhodcydI+g734eSjQAq8KhPCIdLeATNygcECxfy7iWHc5blrMrt
-         hYu6V8voPlySiLyc4AtF3JrlAOJ+ZHZkF9Qh59GDjpO2jTQUC2I7AVSFEGGWqo8jmHBH
-         6K/el+IZF5AxguIAK4hopb89a+2Hyasv8xnDNMbIvtXX3OMJvE70qYI+9C56Im+P829A
-         DUoQ==
-X-Gm-Message-State: AB4q+uFs3JHG7In96P1xMbazQB8GzB8RhmRMFkJiSSP46vpqCHSA0Bde
-	SyYoJ+M9fNo+nXlOK7GN3+PjPfAHGo9vnXn3dTXGBLVEJraM1iUWrMh3tWWO566qNnI=
-X-Gm-Gg: AZFdTZdT+xY/Zo5WzoUptk3QlLCwqe3qMWom7ctdemzCAjkOGkKMi4GU7YJK1hKhKUW
-	IQ6AIwp4OlUG5KIvrpACggr4cNhylWkCLJ5UI+cJHrr7p6FL+7xyFlTMon3km/99o+QaDrqN43g
-	tLc3s7X+K0RPLviaJ1sYdIHXnWNkqXpzYzYVwiQ9CKcpxi25AGgMvqV95vW8jAIVtC7ozByDm8b
-	cXVwtc1IX7GIvd9zM2JuP5ouYerl3O4py8Qe16/EZMtgOX2mvjQWPIqXaHjwFngY1eCau1VSx2U
-	/pm1sE1zykk6VLYoheWZMtK3tKRcYjBGrj6/jPJT6lCP/UvizMp5uY3eziwVp6GnEvC0J17F+Xg
-	90pREQgS1lUmMaQUmoVc/jywjbJDSmITwoIuPln9NbEFwTYjEDA0iSZ+xisYsqAPcpl/1hYGro1
-	SkVOfDp1qt9SMRSypdQ9QHI/xtZQGrK2TdlN5kseAX6cwcLCTO+hkXrpCW1pKuYCIIZ/oJRCecS
-	RnF3tSb9D9rGu1B5lE0SikcjKHNT7CgRH5kwsfDMmD7dsf6X1zwn6G2iP5KP6xZOxQYgZby8cd0
-	Hi5mtXWGSePG4DcVSB5X0rheys4nRgL2Xl6Dime+q/lI70RGJWDpApcrRijCRFhDpxrRIXsiX+w
-	2nxzMRe5bQwy0Qql7iXXs24Qy3IJtu4sllbOb6TMTNklSG7ilK0PSpz+ZEg==
-X-Received: by 2002:a05:600c:4f0e:b0:4bd:b4f1:45b4 with SMTP id 5b1f17b1804b1-4bdcf8a18cemr52940205e9.16.1797960678720;
-        Tue, 22 Dec 2026 09:31:18 -0800 (PST)
-Received: from ypw-gentoo.ts.ypw.org.il ([46.121.7.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm18050585f8f.27.2026.12.22.09.31.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:31:18 -0800 (PST)
-From: Yehoshua P Wallach <yehoshuapw@gmail.com>
-To: bpf@vger.kernel.org,
-	ast@kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UvWin4pD
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PXDG2h3olK4QfMJPAq35U4vqvtLqPGN4u0JuCcHVxSk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797960949; v=1; x=1798565749;
+ b=UvWin4pDbzFGb23rYYQ4n2Es+DF6UwT5s/94xdHG9M4opUJO7ULHiXe4PidzZKlHdRLhErVp
+ DGyMMxSvaSt0Nkcfq4khqQcM3e8MFMVCh3EiGFCwRjDgIErHFh4WL+SmucdjBLLoFb7SRunP1MX
+ PxlPrBCSrdSm0zZjoNu5pMOI=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id c4ed4f6d2db51377;
+	Tue, 22 Dec 2026 17:35:47 +0000
+X-Mizu-Trace-ID: c4ed4f6d2db51377
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: ast@kernel.org,
 	daniel@iogearbox.net,
-	andrii@kernel.org
-Cc: martin.lau@linux.dev,
-	eddyz87@gmail.com,
+	andrii@kernel.org,
+	bpf@vger.kernel.org
+Cc: eddyz87@gmail.com,
 	memxor@gmail.com,
+	martin.lau@linux.dev,
 	song@kernel.org,
 	yonghong.song@linux.dev,
 	jolsa@kernel.org,
 	emil@etsalapatis.com,
 	ihor.solodrai@linux.dev,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	x86@kernel.org,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	jpoimboe@kernel.org,
-	xukuohai@huaweicloud.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	naveen@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	linux-trace-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf 2/2] selftests/bpf: Test fexit together with fail_function
-Date: Tue, 22 Dec 2026 19:30:18 +0200
-Message-ID: <20261222173018.679096-3-yehoshuapw@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222173018.679096-1-yehoshuapw@gmail.com>
-References: <20261222173018.679096-1-yehoshuapw@gmail.com>
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	kees@kernel.org,
+	puranjay@kernel.org,
+	yatsenko@meta.com,
+	Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH bpf-next] bpf: keep only the header of JITed classic filters and subprograms
+Date: Tue, 22 Dec 2026 09:35:35 -0800
+Message-ID: <20261222173535.770611-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -128,100 +87,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fail_function is a kprobe with a post_handler, so it is an IPMODIFY
-ftrace_ops even when it injects nothing. With a fexit program on the same
-function the trampoline has to reach regs->ip itself
-(BPF_TRAMP_F_ORIG_STACK). Test the two addresses it can find there,
-neither of which has an ENDBR:
+Every program lives in its own vmalloc area, rounded up to PAGE_SIZE, so
+that bpf_prog_lock_ro() can make an interpreted program read-only. On 64K
+page kernels, each seccomp filter, classic socket filter and subprogram
+therefore takes 64K for a few KB of instructions.
 
- - resume: nothing is injected, so the function continues right after its
-   __fentry__ call;
- - redirect: an error is injected, so the call goes to just_return_func.
+Once JITed, these programs never read their instructions again. The
+original of a classic filter is kept in orig_prog, which is what
+SO_GET_FILTER, sock_diag and seccomp use, and the instructions of a
+subprogram are a copy of those of its main program, which is the one that
+gets dumped. So after the JIT, move their header to a slab cache of its
+own and free the vmalloc area, the way constant blinding already moves a
+program to its clone. If the header cannot be allocated, the program
+keeps its area.
 
-Without the previous patch, on an IBT kernel (IBT-capable CPU,
-CONFIG_X86_KERNEL_IBT=y) each subtest takes a #CP: by default the kernel
-BUGs, with ibt=warn the test passes but the kernel warns. Elsewhere it
-still exercises the ORIG_STACK return sequence.
+Loading does not change: the user copy, the cBPF conversion, the verifier
+rewrites, blinding and the JIT still work on the page-rounded area with
+its guard page. The cache only holds fixed-size headers that the kernel
+writes, so no object whose size or content a user picks goes to a slab.
+Main programs and interpreted programs keep their area. A trimmed program
+has no insns[] left, and its insnsi, which JITed code ignores, points past
+the end of the object.
 
-The injected value is not checked: it does not survive the trampoline,
-before or after the previous patch, which is a separate issue. What the
-caller gets instead is arbitrary, so use a system call, whose return
-value only goes back to user space. The error is injected through
-fail-nth, which affects only the calling task. The test is serial because
-fail_function is global and other tests attach to nanosleep. It is
-limited to x86, the only architecture it was run on.
+Memory of the BPF programs on two arm64 hosts with 64K pages, computed
+from the size of each program (about 3800 programs per host: 2100 seccomp
+filters, 1300 subprograms, 330 main programs), and memcg charge of 2000
+seccomp filters, 200 socket filters and 300 programs of 3 functions in an
+arm64 VM with 64K pages:
 
-Signed-off-by: Yehoshua P Wallach <yehoshuapw@gmail.com>
+                before      after
+  host A     235.4 MiB   20.9 MiB   -91.1%
+  host B     240.9 MiB   20.9 MiB   -91.3%
+  VM         238.2 MiB   45.3 MiB   -81.0%
+
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 ---
- .../bpf/prog_tests/fexit_fail_function.c      | 59 +++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
+ include/linux/filter.h |  6 ++++++
+ kernel/bpf/core.c      | 34 +++++++++++++++++++++++++++++++++-
+ kernel/bpf/fixups.c    |  3 +++
+ net/core/filter.c      |  2 +-
+ 4 files changed, 43 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
-new file mode 100644
-index 000000000000..84601cf4b51a
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
-@@ -0,0 +1,59 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <sys/syscall.h>
-+#include <test_progs.h>
-+#include "fexit_sleep.lskel.h"
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index f98b21e904d925..457834d6dfc77d 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -1769,6 +1769,7 @@ const char *bpf_jit_get_prog_name(struct bpf_prog *prog);
+ 
+ struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bpf_prog *prog);
+ void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other);
++struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp);
+ 
+ static inline bool bpf_prog_need_blind(const struct bpf_prog *prog)
+ {
+@@ -1928,6 +1929,11 @@ struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bp
+ static inline void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other)
+ {
+ }
 +
-+#define FAIL_FUNC_INJECT "/sys/kernel/debug/fail_function/inject"
++static inline struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp)
++{
++	return fp;
++}
+ #endif /* CONFIG_BPF_JIT */
+ 
+ void bpf_prog_kallsyms_del_all(struct bpf_prog *fp);
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index d7bebffbb9d28d..167b77b7528ba2 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -298,7 +298,7 @@ void __bpf_prog_free(struct bpf_prog *fp)
+ 		kfree(fp->aux);
+ 	}
+ 	free_percpu(fp->stats);
+-	vfree(fp);
++	kvfree(fp);
+ }
+ 
+ int bpf_prog_calc_tag(struct bpf_prog *fp)
+@@ -1928,6 +1928,38 @@ void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other)
+ 	bpf_prog_clone_free(fp_other);
+ }
+ 
++static struct kmem_cache *bpf_prog_cachep __ro_after_init;
 +
 +/*
-+ * fail_function is IPMODIFY even when it injects nothing. With fexit on the
-+ * same function the trampoline has to reach regs->ip itself, which has no
-+ * ENDBR. An injection makes the return value garbage, so use a syscall.
++ * Nothing reads the insns of a JITed classic filter or subprogram: classic
++ * getters use orig_prog, and dumps use the insns of the main prog. Keep only
++ * the header, in a cache of its own.
 + */
-+static void test_fail_function(bool inject)
++struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp)
 +{
-+	struct fexit_sleep_lskel *skel;
++	struct bpf_prog *hdr;
 +
-+	skel = fexit_sleep_lskel__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+	skel->bss->pid = getpid();
++	if (!fp->jited)
++		return fp;
 +
-+	if (!ASSERT_OK(fexit_sleep_lskel__attach(skel), "attach"))
-+		goto out;
-+	if (write_sysctl(FAIL_FUNC_INJECT, SYS_NANOSLEEP_KPROBE_NAME))
-+		goto out;
-+	if (inject && write_sysctl("/proc/thread-self/fail-nth", "1"))
-+		goto disarm;
++	hdr = kmem_cache_alloc(bpf_prog_cachep, bpf_memcg_flags(GFP_KERNEL | BPF_GFP_MAYFAIL));
++	if (!hdr)
++		return fp;
 +
-+	/* EFAULT, unless the call is redirected */
-+	errno = 0;
-+	syscall(__NR_nanosleep, NULL, NULL);
-+	if (inject)
-+		ASSERT_NEQ(errno, EFAULT, "redirected");
-+	else
-+		ASSERT_EQ(errno, EFAULT, "resumed");
-+	ASSERT_EQ(skel->bss->fexit_cnt, 1, "fexit_cnt");
-+
-+disarm:
-+	write_sysctl(FAIL_FUNC_INJECT, "!" SYS_NANOSLEEP_KPROBE_NAME);
-+out:
-+	fexit_sleep_lskel__destroy(skel);
++	memcpy(hdr, fp, sizeof(*hdr));
++	hdr->pages = 0;
++	hdr->aux->prog = hdr;
++	bpf_prog_clone_free(fp);
++	return hdr;
 +}
 +
-+void serial_test_fexit_fail_function(void)
++static int __init bpf_prog_cache_init(void)
 +{
-+#ifndef __x86_64__
-+	test__skip();
-+	return;
-+#endif
-+	if (access(FAIL_FUNC_INJECT, W_OK)) {
-+		test__skip();
-+		return;
-+	}
-+
-+	if (test__start_subtest("resume"))
-+		test_fail_function(false);
-+	if (test__start_subtest("redirect"))
-+		test_fail_function(true);
++	bpf_prog_cachep = KMEM_CACHE(bpf_prog, SLAB_NO_MERGE | SLAB_PANIC);
++	return 0;
 +}
++early_initcall(bpf_prog_cache_init);
++
+ /*
+  * Apply the patches queued for 'prog' without a verifier env, which can't
+  * remove insns. Return the patched program, which may have moved.
+diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+index e8bfd89b17d2a1..84d57edb24d55d 100644
+--- a/kernel/bpf/fixups.c
++++ b/kernel/bpf/fixups.c
+@@ -2477,6 +2477,9 @@ static int jit_subprogs(struct bpf_verifier_env *env)
+ 			goto out_free;
+ 	}
+ 
++	for (i = 0; i < env->subprog_cnt; i++)
++		func[i] = bpf_prog_trim(func[i]);
++
+ 	for (i = 1; i < env->subprog_cnt; i++)
+ 		bpf_prog_kallsyms_add(func[i]);
+ 
+diff --git a/net/core/filter.c b/net/core/filter.c
+index dd154bd92097d4..b5fcb2f985156f 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -1325,7 +1325,7 @@ static struct bpf_prog *bpf_migrate_filter(struct bpf_prog *fp)
+ 		goto out_err_free;
+ 
+ 	kfree(old_prog);
+-	return fp;
++	return bpf_prog_trim(fp);
+ 
+ out_err_free:
+ 	kfree(old_prog);
 -- 
-2.53.0
+2.53.1-Meta
 
