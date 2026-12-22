@@ -1,114 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797904512;
-	b=vn7lf9kTBcrnRCYR4dykkY/cYxoFpkJc29nrfhb13Cq6uR5SFS0yktuPP9XV6phYAd69
-	 winMK5V3Eb6OAAvg321DwLZhJ5M0MUEAscMzBvqSyvpUT2QjZFjii7s7U3Uuz9j7B7I3k
-	 tDlcZsyfpbFTQQxrvvlmLMDL72HJfhECayricfWWbx6MZXd1I9cL0eQjFzaxA0nBp08i2
-	 JoINXdmzKCJLTrGHVB5rd2BjgU9hXcT40uMYvCnFFskNsgwQIxNCrC6CU0cSTji8zj8Pz
-	 MnZCG5plWRltRiNXgkZwCy/mKYbZOX2iIzrplRwaOkyX5Oc6VaFZrMqkgLcX3bGXMCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797904512;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797904945;
+	b=ApPsiWX6IZK4XC0qLh5sJldyDTGFkdePCbPGfRmbWAU+vlIPHG/lXRHYhGkgAiMO4UF/
+	 IKS55zvvFUBFRd5lou3MwN/QVWVbVfTQXTQyh01JGEsYIojjt2qUv3f0AwEDQqLv71oBw
+	 5/AMyApzUrqlgctsEBtp1gBiSZDS65/lgcpVQ32S1AKAh2u9w/k6r+9KMmb2kzyaM3pTd
+	 s0IFMVboAg5J8m3DfIlyb/zDRH3idvXPhm3cXbcSiJLSnCozCRPKv1XDeRFfBx6MW7oxj
+	 cqMqiLD3MasjvBXKwKdpcpLi3feVwtNP/4vgb1lP+6PaTUyV52FqivG5o+qzgWIZURw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904945;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=L9aIpqJX/Wlcse2hCL5Q4MXOz9SiuiPHDOWVn1GsmkM=;
-	b=QnXAWOaGA4RWy46D66E7+GYq+dA8I/O+frat3i8DZ8TgU4QxADp314dSvBl0qZgU9tM0
-	 aDRg0NcGHeNO398R6rlHuiWQW+ciuXLYZNY2umNiMFOaCVV8ifahotHBX17Kx+xadzyri
-	 kU1rTWZ9svFELDFyUCCavzOThEQcjKtlBkOyVewfpuuar/AKpCH8sIA0THC1Acj1ZFIub
-	 4h5xpCm3JiN0m7a6nFXnkLQtxXXInUpo5vktsYU2Ppdzg8LZfjq1P9HRvog4yEi9IfPRU
-	 gNdyQagph2RQyxzIHfdOHJ77oz4BWZyPeBu++BwVh0mBBV7Qu+K6N5AX7Ta7tIaLbhw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mTGVQ4acTUEc4OeIoiYaNCjY/DS0LCGi2R+7l5tSLIc=;
+	b=wZJVyxur3L57YkIEMC4uGBXruV3QacR10OPf3xgsR/L7OgfkqaUg7N7FZcOuiZ38tG6b
+	 XSgsgzKymiP/QniuJPnhyPhE6MJvZzZwZiS3vY3+WfySstEf+iHcFjW8rS9SuMxAAR4aR
+	 3vbZ7wGaIUeNbuI9g0wlLKVNdI0ePzpYPagng+sYEgh0ZU+ddoRWcNhFYFZmicJ1JJhO3
+	 6nPSX10lOCrmHu/TbX5wu33Baj2e7jahzTHn3/TE6xB88ryvYxrqiu1/aZEv9W1cd0I0X
+	 3A7hl013HKttzLJsik2j8bNiknideTM0MVdakw0qvB7i0aVSkkJ++Q3cTYbnS+oi26A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="m/QlHCkN";
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PnWPrkSU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.53
+Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B981606A33B
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 01:55:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B981606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7965606A334
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 02:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7965606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m/QlHCkN
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f723cd65f8so3368035ad.0
-        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 17:55:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PnWPrkSU
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-515a87ee2c8so159107fac.2
+        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 18:02:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797904944; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PfFLhpFg/V6brrB34gGy/Wfxc/tZiPSrPW+qOYeG9Wp8CQ/n/CiWBpX081tN2ATCMY
+         Oe+8ryAX6FKYu9VpnJ4Me1qpb8nP2yuQBumtD/+zjrvxXCNDhJlsRaHBVEWil6bQikkF
+         4hNdYOkJsOUpGv5M/7rZWD0qL+wqWXk7VWEEbuGgyDSZgIB27qSkKMhw6u1xhgA1Qh9D
+         Ujbv9EztEKgMPDP2hcM8qjVj0NohEMnl8ag682ne5RNKyvBZqMyMNNpslZxdk6entzKn
+         XRsKZaJ0oA8ETbpstAHVslxj8yWKcGFGyBs6FGD/JEHtRGfYhRfod5SNIBV6baxEnEi3
+         m7Fw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mTGVQ4acTUEc4OeIoiYaNCjY/DS0LCGi2R+7l5tSLIc=;
+        fh=LJoLPs4HHkLLkd2o41KA3mKN+hXT5YoHUQ+W8rAf6o0=;
+        b=B2wXL13DpeAWjXQbgEcA708GnHokSz2KoNjfON8T0gYPqpcFVdwXSeJ0sMykPqeycz
+         rGJvx62rGwAvNB82Ic3fPj9ZYtgT7/vWU3Kc7mNmFbjShJDdDKwAPhZcNp0fYg4NIhdZ
+         J8ZWTScWNcsXY8lhNMtPYMZQLduso1pXd5dy5+uzql0946cKXNQBW8XkASF8uU1gqquz
+         CiTtZTK+4mESgO7PzoCZ/kjd5qDSWYEVdmWkQsNXpKqMhRPwGPb9qq70+sDq2LobRL/u
+         KEFJcoxZSRLiYaL4FrAp5OMA91ZlMMzcNMGMcDXOw5WpVC6xdKfxeQF8QC7l+IOglt/A
+         aqUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797904512; x=1798509312; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L9aIpqJX/Wlcse2hCL5Q4MXOz9SiuiPHDOWVn1GsmkM=;
-        b=m/QlHCkN1dq5Vrz7sQTMD2Oim+avdxVMivSv+qtJUmoX869cHm1t6rcf2RPDLiS9/X
-         AJnvutBdcXBDYOC5gudptLNcz+C5Lx6k8tPjETrZ9w9B9gs05Of3dsUlkjmVNHaAed/R
-         Jv20ae78/AMA1MRmImFftDNZFXoZrL2Briqwo9ztq8qdlcbhqfpiQNki5rhVpKzLb7wE
-         SYedBdkATTJfbahdctzrNCtWVpyYlrlzJ6TmQAFIFKBEMcqwvDzJVB9qCZVMzHid9ciD
-         WnolWLl9R/USnD6iv31UIdHn6D1rCUQ/D4A14LpznlY43ajfLy6BE9SwSEHBKpCLDiaO
-         3JFg==
+        d=gmail.com; s=20260707; t=1797904944; x=1798509744; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mTGVQ4acTUEc4OeIoiYaNCjY/DS0LCGi2R+7l5tSLIc=;
+        b=PnWPrkSUKz3RtgVb4MrYTNq69k4O7llkdcSihmsx3+1Zyj1qeMAft55dp8KfKx+ztZ
+         sZoF5gssspmKid2S6fxyGWp4idhY4gMDOZquJjQ1bNyveynsFZXORo8JfaXrgvYiqoUu
+         Mw6yr/To0/O0fFLAcnBabFUAWcaUf3S+4KmE7v7A3KxqZjdy2u7BhmE1m4RMi/i1iRj8
+         Dim/9LwxRFovqA6eSG5JM6JFEhQw2Z1WPL2hfQ1BbGXWCaG10rAY2/2sSAuDp84kHfXW
+         Qo8Z9D3poC7doOWY8bNiY0qLtmbxHzc5y5SCgATSSRpV5SIxvNAYa3VpYpe7jy3XVdH/
+         ELsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797904512; x=1798509312;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L9aIpqJX/Wlcse2hCL5Q4MXOz9SiuiPHDOWVn1GsmkM=;
-        b=z3eHVL0xPjSPCnl3mCt1+7AkPwiMuQibvwppJelcFUr0QuBpXE9Vq/1/ueCv7mgD1/
-         Q+uRRobrd+861IxN8HD2bsOpnfQbzO1hfJEyN7fSMkEw+j/N7PctZRq5/Iev7kKy+j+U
-         kLpqldpDVasVJmuAqN6L/d6y0ktT2QJGLiEpzd+DwkxBiFMUHPWyBUArxjPfaEyM4M/F
-         hF5VL5tJ4YQopMCwWXJKRT57kPUsAxj29N1as4TsgOPTd3cKNePkoLTVPqlOPXx91DWt
-         ygN9laFWn0gjydJdMzuWvKih7Y5LLIf+IRRHhhTdOShJ3QzToUeKuHmGy+dKYblh8cCQ
-         HSwQ==
-X-Gm-Message-State: AB4q+uEQyarwf6K5iskApS0v5kl2BVRb1Eg/Hp8cB2agFUjPIdVoKtDU
-	YFQiI8fB+h+9gRtdPb5hbzvPwvbKKmN8GC0xGL9kYXg17f2rGJ9J00BUmFHkF9Tr
-X-Gm-Gg: AZFdTZcRMwEmOihdchg64mUbxjymf7XbElOZcrU0mICdojzuRbtDxvFbvp6iSy0di8o
-	ysT28oiFxVc6InVyqLidr7pPNLn9f6lM+Wy4z8jnWdyTtyBPkQHk7Ksi3LOuGy69LjfIj9orZXn
-	Csr5S8l2SvkS+R/wKKFE3+qFRWbscSuv23AbjHUDUGwhtIu1l7U9iXP1pEiUnoh+91WODafvAho
-	5bafHzx+3svWbvrimOyuwUomdshnwH5E4PGopUmZWbxtCw2hNSp3jQUZTqRWPSLPfD3XnI7o7it
-	/NdcrjtuWjQAaCH376jOTLILLdqjHq0Gfr4evyWjdye/vid5y9H1UzuVYrdquk21Fk5Rmk5KR5M
-	7zedAHbzoVstv3t3yqlkiVzltXSVhiNW9Z4RNcvybXtNbQiRoPCzhQpObMvsAsRXHlNCQqCzN7z
-	F/BDYOMr7ccH6udiqAdUxKxclj2O2vq7rye2RNkK22F+EyuQejI04eGY5ROgIxs2Ih3KBu1+sMO
-	r2RFmwqOk7EpetPSphbA+/EuyxBNzSw4Bq0REVFekNjPwu+vjqs9kev1ON9YrJH1WTEvsBZQNCm
-	CwJeAsxlSn03ZE4pOMo07YnxwNSkruCTA6+qmq+ErW+kFTsAaF8TodMp9MBOjy6Sa+Kt7xjb+FV
-	5BuEK29ApurNb1Y2QDnL8PN9f2FTIFvayj0El29vPHRurm3GOax/RJ6kmyQZjIg+OERM7Jgjw0h
-	6l6BU=
-X-Received: by 2002:a17:902:e811:b0:2f5:33bf:1f0e with SMTP id d9443c01a7336-2f77213c462mr2627495ad.13.1797904511584;
-        Mon, 21 Dec 2026 17:55:11 -0800 (PST)
-Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm34880445ad.12.2026.12.21.17.55.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 17:55:11 -0800 (PST)
-From: Swarn Priya <priya13swarn@gmail.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next v2 6/6] selftests/bpf: Test ranges of callbacks, ctx fields, rodata and stack
-Date: Mon, 21 Dec 2026 17:54:17 -0800
-Message-ID: <20261222015417.4167978-7-priya13swarn@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222015417.4167978-1-priya13swarn@gmail.com>
-References: <20261222015417.4167978-1-priya13swarn@gmail.com>
+        d=1e100.net; s=20260707; t=1797904944; x=1798509744;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mTGVQ4acTUEc4OeIoiYaNCjY/DS0LCGi2R+7l5tSLIc=;
+        b=Va0xbRsNtWbM+zhpzOAWdfSLiZvNEWR+/ekUvIGGCgelb8vNjYulUh5toHJjltBvJL
+         sxY+vk5vuNf+9JZmks2K3C5GW5K3Gue0Lx371oTkbG7en08kibD13feVU4YheB3dQnWm
+         KZMBV82YrJSJeMDi1kMm6huV14kC02Z0MFaP46LrEwLG0HeQzK22QT8zI3O44B5SfG4f
+         OqgohGIxa356zU/QwTWJ7BFTCHeynCu9eUrrYQ7NzHPPmAlMzdBH/yavP1XqYk5Vsw9W
+         q10OoHra7fRxT6S8+d/11Zacxl3hDp5wk6Zh8Y+tsax/mHJ+KxGqgUzWDns0LypF0iWP
+         TFkA==
+X-Gm-Message-State: AB4q+uHPcNjlPnxiBm0vhIEM/bjEU+dt22JTzpNbGRXXZKxHKbLO/pvt
+	ixsVpGrE/i1rJDgjNREUstDXJOOE7Hq0NrtcjweFlJgCjTdZAIxQrSFSeEij7NyA5VVNlZmDaL0
+	z5qTprgyd4zR5kh7ldaSKSn1wQEglJog=
+X-Gm-Gg: AZFdTZfzaO0H2ZDxrc7Gmt6Q74weT9ILVcWcRs6OyCYqlwYAnafSftDEVNTfjZXGoUJ
+	XnnAvjL1mJrq6UnkvD+/KW9sf/kB28cUsOlUJ9H+Y5AZW+MYAuZuWq7vTQi6o1aIj6rpdlKbawX
+	mZIaIocjAOKKYF2l5QozThZ7nI5q2kYgFTJSNHcbAssUpGi2hx0IZCAhGPW7bJXspiPAwDH1/Ts
+	QFRTvuAQTjszmS+DYC5VOEbEbfGALGUXCHe0vUTGw6xnhvhhdFtGAEjVeP1b8Wr84zk1vH/SS5v
+	6v2Ajp42eWiRZWFXB4E9NIyMJnHVQzTlGYr6CBLr4NiXDMfjxxkiD1zgJ/8SdL0mGkZQlis1gsO
+	Q56hOIFn67YfiBSEaNlkAIfOnJ5Kdw5AJ0c0g4Dsoad5FUYS8qTUe0VuAi3UfDa8PP0XIkqxZh1
+	2+lu+ZLAhbFwvQ+Q==
+X-Received: by 2002:a05:6808:c125:b0:580:426a:63e3 with SMTP id
+ 5614622812f47-589a396ee03mr563418b6e.51.1797904943490; Mon, 21 Dec 2026
+ 18:02:23 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -118,357 +104,245 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221232806.4149866-1-priya13swarn@gmail.com>
+ <20261221232806.4149866-2-priya13swarn@gmail.com> <sashiko-outbox-283497@kernel.org>
+In-Reply-To: <sashiko-outbox-283497@kernel.org>
+From: Swarn Priya <priya13swarn@gmail.com>
+Date: Mon, 21 Dec 2026 18:02:12 -0800
+X-Gm-Features: Aa3M54pl5LPasULzI-6aoWD7ywD5bKi25F6JFiZTuylNPnbTwK5tkntpcmv-KzM
+Message-ID: <CALwH25RRC01r=AH6rYCw5oWMYUnpE-95ViwGHp0pN=OmdRCadA@mail.gmail.com>
+Subject: Re: [PATCH bpf-next 1/2] bpf: Keep the difference of two numbers that
+ a jump compares
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org, ast@kernel.org, eddyz87@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-For each of the previous patches, a program that reads a table at an
-index that is in bounds, and a near program whose index can be one past
-the end and that must stay rejected. Each table that is indexed is in
-its own .data.* section, so that the map is exactly the table and the
-rejected programs do not depend on the order of the variables.
+Thanks for the review. These are fair points. v2 will build the
+difference on the existing equation helpers (assign_sym(),
+bpf_eval_diff()), keep the gating that add_distance_equation() uses,
+skip speculative states, check over_limit() before allocating syms,
+reset equation_added for the other branch, and drop the extra
+propagate_bounds() call. Please don't spend review time on v1.
 
-One accepted program of each of patches 1-4 is a socket program that
-also runs with CAP_BPF and without CAP_PERFMON, where it must be
-rejected for the same reason as without the series (Spectre v1). The
-stack one needs bypass_spec_v1 for its variable offset anyway.
+Thanks,
+Swarn
 
-- verifier_iterating_callbacks.c: the bpf_loop() index with nr_loops 64
-  and 65; the key of an array map with 64 and 65 entries, of a per-CPU
-  array, and of an inner array map without BPF_F_INNER_MAP; the key
-  loaded into the register that points to it; the key of an inner array
-  map with BPF_F_INNER_MAP, which must stay rejected.
-- verifier_ctx_rewritten.c: pkt_type (at most 7), vlan_present (0 or 1);
-  mark has no range, pkt_type may be above 1.
-- verifier_const.c: a .rodata table whose entries are all below 64, and
-  one whose last entry is 64.
-- verifier_var_off.c: four spilled scalars below 64, and one below 128.
 
-Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
----
- .../selftests/bpf/progs/verifier_const.c      |  28 +++
- .../bpf/progs/verifier_ctx_rewritten.c        |  37 ++++
- .../bpf/progs/verifier_iterating_callbacks.c  | 180 ++++++++++++++++++
- .../selftests/bpf/progs/verifier_var_off.c    |  36 ++++
- 4 files changed, 281 insertions(+)
-
-diff --git a/tools/testing/selftests/bpf/progs/verifier_const.c b/tools/testing/selftests/bpf/progs/verifier_const.c
-index e118dbb768b..6a54a2ef573 100644
---- a/tools/testing/selftests/bpf/progs/verifier_const.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_const.c
-@@ -95,4 +95,32 @@ int BPF_PROG(bprm, struct linux_binprm *bprm)
- 	return 0;
- }
- 
-+const volatile __u8 entries_below_64[16] = {
-+	3, 61, 4, 1, 59, 9, 2, 6, 53, 5, 8, 47, 7, 0, 33, 12
-+};
-+
-+const volatile __u8 entry_64[16] = {
-+	3, 61, 4, 1, 59, 9, 2, 6, 53, 5, 8, 47, 7, 0, 33, 64
-+};
-+
-+__u8 table_64[64] SEC(".data.table_64");
-+
-+SEC("socket")
-+__description("rodata: read at a variable offset gets the range of the entries")
-+__success
-+__caps_unpriv(CAP_BPF) __failure_unpriv
-+__msg_unpriv("invalid access to map value, value_size=64 off=255 size=1")
-+int rodata_var_off_range(struct __sk_buff *skb)
-+{
-+	return table_64[entries_below_64[skb->len & 15]];
-+}
-+
-+SEC("tc/ingress")
-+__description("rodata: read at a variable offset, one entry too large")
-+__failure __msg("invalid access to map value, value_size=64 off=64 size=1")
-+int rodata_var_off_large_entry(struct __sk_buff *skb)
-+{
-+	return table_64[entry_64[skb->len & 15]];
-+}
-+
- char LICENSE[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c b/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c
-index 5feba7e1af7..55f72d73f0c 100644
---- a/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_ctx_rewritten.c
-@@ -57,4 +57,41 @@ int skb_merge_loads(struct __sk_buff *skb)
- }
- #endif
- 
-+__u8 ctx_table_8[8] SEC(".data.ctx_table_8");
-+__u8 ctx_table_2[2] SEC(".data.ctx_table_2");
-+
-+SEC("socket")
-+__description("ctx: pkt_type is at most 7")
-+__success
-+__caps_unpriv(CAP_BPF) __failure_unpriv __msg_unpriv("unbounded memory access")
-+int ctx_pkt_type_range(struct __sk_buff *skb)
-+{
-+	return ctx_table_8[skb->pkt_type];
-+}
-+
-+SEC("socket")
-+__description("ctx: vlan_present is 0 or 1")
-+__success
-+__caps_unpriv(CAP_BPF) __failure_unpriv __msg_unpriv("unbounded memory access")
-+int ctx_vlan_present_range(struct __sk_buff *skb)
-+{
-+	return ctx_table_2[skb->vlan_present];
-+}
-+
-+SEC("tc")
-+__description("ctx: mark has no range")
-+__failure __msg("unbounded memory access")
-+int ctx_mark_no_range(struct __sk_buff *skb)
-+{
-+	return ctx_table_8[skb->mark];
-+}
-+
-+SEC("tc")
-+__description("ctx: pkt_type may be above 1")
-+__failure __msg("invalid access to map value, value_size=2 off=7 size=1")
-+int ctx_pkt_type_past_table(struct __sk_buff *skb)
-+{
-+	return ctx_table_2[skb->pkt_type];
-+}
-+
- char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/verifier_iterating_callbacks.c b/tools/testing/selftests/bpf/progs/verifier_iterating_callbacks.c
-index 45ed4487ca7..973842a787c 100644
---- a/tools/testing/selftests/bpf/progs/verifier_iterating_callbacks.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_iterating_callbacks.c
-@@ -956,4 +956,184 @@ int array_park_map_value(void *ctx)
- 	return 0;
- }
- 
-+__u8 loop_table[64] SEC(".data.loop_table");
-+
-+static int loop_table_cb(__u64 idx, __u64 *sum)
-+{
-+	*sum += loop_table[idx];
-+	return 0;
-+}
-+
-+SEC("socket")
-+__success
-+__caps_unpriv(CAP_BPF) __failure_unpriv
-+__msg_unpriv("math between map_value pointer and register with unbounded min value")
-+int loop_index_below_nr_loops(void *unused)
-+{
-+	__u64 sum = 0;
-+
-+	/* bpf_loop() calls loop_table_cb() with idx 0 .. 63 */
-+	bpf_loop(64, loop_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+SEC("?raw_tp")
-+__failure __msg("invalid access to map value, value_size=64 off=64 size=1")
-+int loop_index_past_table(void *unused)
-+{
-+	__u64 sum = 0;
-+
-+	/* idx 64 is past the end of loop_table */
-+	bpf_loop(65, loop_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 64);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} array_64 SEC(".maps");
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 65);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} array_65 SEC(".maps");
-+
-+static int key_table_cb(struct bpf_map *map, __u32 *key, __u64 *val, __u64 *sum)
-+{
-+	*sum += loop_table[*key];
-+	return 0;
-+}
-+
-+SEC("socket")
-+__success
-+__caps_unpriv(CAP_BPF) __failure_unpriv __msg_unpriv("unbounded memory access")
-+int array_key_below_max_entries(void *unused)
-+{
-+	__u64 sum = 0;
-+
-+	/* the key of an array map with 64 entries is below 64 */
-+	bpf_for_each_map_elem(&array_64, key_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+SEC("?raw_tp")
-+__failure __msg("invalid access to map value, value_size=64 off=64 size=1")
-+int array_key_past_table(void *unused)
-+{
-+	__u64 sum = 0;
-+
-+	/* key 64 is past the end of loop_table */
-+	bpf_for_each_map_elem(&array_65, key_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+/* The key is loaded into the register that points to it */
-+static __naked __noinline __used void key_same_reg_cb(void)
-+{
-+	asm volatile (
-+	"w2 = *(u32 *)(r2 + 0);"
-+	"r1 = %[loop_table] ll;"
-+	"r1 += r2;"
-+	"r0 = *(u8 *)(r1 + 0);"
-+	"r0 = 0;"
-+	"exit;"
-+	:: __imm_addr(loop_table)
-+	: __clobber_all
-+	);
-+}
-+
-+SEC("?raw_tp")
-+__success
-+int array_key_same_reg(void *unused)
-+{
-+	bpf_for_each_map_elem(&array_64, key_same_reg_cb, NULL, 0);
-+	return 0;
-+}
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
-+	__uint(max_entries, 64);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} percpu_array_64 SEC(".maps");
-+
-+SEC("?raw_tp")
-+__success
-+int percpu_array_key_below_max_entries(void *unused)
-+{
-+	__u64 sum = 0;
-+
-+	bpf_for_each_map_elem(&percpu_array_64, key_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+struct fixed_inner_array_64 {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(max_entries, 64);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} fixed_inner_array SEC(".maps");
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY_OF_MAPS);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__array(values, struct fixed_inner_array_64);
-+} fixed_outer_array SEC(".maps") = {
-+	.values = { [0] = &fixed_inner_array },
-+};
-+
-+SEC("?raw_tp")
-+__success
-+int fixed_inner_array_key(void *unused)
-+{
-+	__u32 zero = 0;
-+	__u64 sum = 0;
-+	void *inner;
-+
-+	/* without BPF_F_INNER_MAP every inner array has 64 entries */
-+	inner = bpf_map_lookup_elem(&fixed_outer_array, &zero);
-+	if (!inner)
-+		return 0;
-+	bpf_for_each_map_elem(inner, key_table_cb, &sum, 0);
-+	return sum;
-+}
-+
-+struct inner_array_64 {
-+	__uint(type, BPF_MAP_TYPE_ARRAY);
-+	__uint(map_flags, BPF_F_INNER_MAP);
-+	__uint(max_entries, 64);
-+	__type(key, __u32);
-+	__type(value, __u64);
-+} inner_array SEC(".maps");
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARRAY_OF_MAPS);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__array(values, struct inner_array_64);
-+} outer_array SEC(".maps") = {
-+	.values = { [0] = &inner_array },
-+};
-+
-+SEC("?raw_tp")
-+__failure __msg("unbounded memory access")
-+int inner_array_key_unbounded(void *unused)
-+{
-+	__u32 zero = 0;
-+	__u64 sum = 0;
-+	void *inner;
-+
-+	/* BPF_F_INNER_MAP: the array at run time may have more entries */
-+	inner = bpf_map_lookup_elem(&outer_array, &zero);
-+	if (!inner)
-+		return 0;
-+	bpf_for_each_map_elem(inner, key_table_cb, &sum, 0);
-+	return sum;
-+}
-+
- char _license[] SEC("license") = "GPL";
-diff --git a/tools/testing/selftests/bpf/progs/verifier_var_off.c b/tools/testing/selftests/bpf/progs/verifier_var_off.c
-index bc45adafca3..c9032a0787d 100644
---- a/tools/testing/selftests/bpf/progs/verifier_var_off.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_var_off.c
-@@ -19,6 +19,42 @@ struct {
- 	__type(value, long long);
- } map_array_8b SEC(".maps");
- 
-+__u8 var_off_table[64] SEC(".data.var_off_table");
-+
-+SEC("socket")
-+__description("stack read at a variable offset gets the union of the spilled scalars")
-+__success
-+int stack_var_off_spilled_union(void *ctx)
-+{
-+	volatile __u64 v[4];
-+	__u64 x = bpf_get_prandom_u32();
-+	__u32 i;
-+
-+	v[0] = x & 63;
-+	v[1] = (x >> 6) & 63;
-+	v[2] = (x >> 12) & 63;
-+	v[3] = (x >> 18) & 63;
-+	i = bpf_get_prandom_u32() & 3;
-+	return var_off_table[v[i]];
-+}
-+
-+SEC("socket")
-+__description("stack read at a variable offset, one spilled scalar too large")
-+__failure __msg("invalid access to map value, value_size=64 off=127 size=1")
-+int stack_var_off_spilled_large(void *ctx)
-+{
-+	volatile __u64 v[4];
-+	__u64 x = bpf_get_prandom_u32();
-+	__u32 i;
-+
-+	v[0] = x & 63;
-+	v[1] = (x >> 6) & 63;
-+	v[2] = (x >> 12) & 127;
-+	v[3] = (x >> 18) & 63;
-+	i = bpf_get_prandom_u32() & 3;
-+	return var_off_table[v[i]];
-+}
-+
- SEC("lwt_in")
- __description("variable-offset ctx access")
- __failure __msg("variable ctx access var_off=(0x0; 0x4)")
--- 
-2.53.0
-
+On Mon, Dec 21, 2026 at 3:47=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [Medium] bpf: unconditional diff equation creation in
+>   bpf_equations_jump()
+> - [Medium] bpf: shared equation_added skips forget_sym_equations() on
+>   other_branch
+> - [Medium] bpf: missing speculative guard in bpf_equations_jump()
+> - [Low] bpf: add_diff() and jump_operand_sym() duplicate existing
+>   equation helpers
+> - [Low] bpf: jump_operand_sym() allocates syms before over_limit() check
+>   in add_diff()
+> - [Low] bpf: add_diff() calls propagate_bounds() without marking new sym
+>   refined
+> --
+>
+> commit 94305ee629825a1b0677985f18afa45eeba8f1bc
+> Author: Swarn Priya <priya13swarn@gmail.com>
+>
+> bpf: Keep the difference of two numbers that a jump compares
+>
+> This commit updates bpf_equations_jump() to record a new sym and differen=
+ce
+> equation d =3D a - b when a conditional jump compares two registers whose
+> difference is not already tracked and is exact in 64 bits.
+>
+> > diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
+> > index c84ebcba9486b..2003278fe4e88 100644
+> > --- a/kernel/bpf/equation.c
+> > +++ b/kernel/bpf/equation.c
+>
+> [ ... ]
+>
+> > +/* Like assign_sym(), in @st: give @xreg a sym if its expr is @xreg it=
+self */
+> > +static bool jump_operand_sym(struct bpf_verifier_env *env, struct bpf_=
+verifier_state *st, u64 xreg,
+> > +                          struct expr *expr, bool is_ptr)
+> > +{
+> > +     if (!expr->coef || var_is_sym(expr->var))
+> > +             return true;
+> > +     if (expr->var !=3D xreg)
+> > +             return false;
+> > +     expr->var =3D bpf_new_sym(env, &st->equations, bpf_find_var_bound=
+s(env, st, xreg, &is_ptr));
+> > +     if (!var_is_sym(expr->var))
+> > +             return false;
+> > +     bpf_set_xreg_equation(env, &st->equations, xreg, expr, is_ptr);
+> > +     return true;
+> > +}
+> > +
+> > +/*
+> > + * "@a - @b @op 0" holds and no sym is @a - @b: make one, in the range=
+ the jump gives, so that a
+> > + * bound found later for one of @a and @b reaches the other.
+> > + *   if (x < y) goto l; if (y > 64) goto l; ... x            d =3D x -=
+ y < 0, so x < 64
+> > + */
+> > +static void add_diff(struct bpf_verifier_env *env, struct bpf_verifier=
+_state *st, int idx,
+> > +                  const struct expr *a, const struct expr *b, u8 op)
+> > +{
+> > +     struct scalar bounds, zero, sa, sb;
+> > +     u64 d;
+> > +
+> > +     if (op =3D=3D BPF_JNE || !var_is_sym(a->var) || !var_is_sym(b->va=
+r) || a->var =3D=3D b->var ||
+> > +         over_limit(env))
+> > +             return;
+> > +     bpf_eval_expr(env, st, a, &sa);
+> > +     bpf_eval_expr(env, st, b, &sb);
+> > +     scalar_add_scaled(&bounds, &sa, &sb, -1);
+> > +     scalar_bounds_sync(&bounds);
+>
+> [Severity: Low]
+> Can jump_operand_sym() and add_diff() reuse assign_sym() and
+> bpf_eval_diff() instead of duplicating them?
+>
+> jump_operand_sym() only differs from assign_sym() by taking st instead of
+> using env->cur_state, and its is_ptr parameter is never read before
+> bpf_find_var_bounds() overwrites it.
+>
+> In add_diff(), calling bpf_eval_expr() on both operands followed by
+> scalar_add_scaled() and scalar_bounds_sync() reimplements bpf_eval_diff()=
+,
+> with extra intermediate syncs and BPF_COST_XREG charges even when bounds
+> is unknown.
+>
+> > +     scalar_set_const(&zero, 0);
+> > +     scalars_refine_cond_op(&bounds, &zero, op, false);
+> > +     if (!scalar_intersect(&bounds, &bounds, 64)) {
+> > +             st->equations.infeasible =3D true;
+> > +             return;
+> > +     }
+> > +     d =3D bpf_new_sym(env, &st->equations, &bounds);
+> > +     if (env->no_mem || d =3D=3D VAR_NONE)
+> > +             return;
+> > +     if (!bpf_add_sym_equation(env, &st->equations, (struct bpf_sym_eq=
+uation){
+> > +                     { -1, a->coef, -b->coef }, { d, a->var, b->var },=
+ idx, a->off - b->off }))
+> > +             return;
+>
+> [Severity: Medium]
+> Will calling bpf_add_sym_equation() from bpf_equations_jump() skip
+> forget_sym_equations() on other_branch?
+>
+> check_cond_jmp_op() calls bpf_equations_jump() on this_branch and then
+> other_branch for the same jump, while env->eq_env->equation_added is only
+> cleared in bpf_equations_before_insn().  Once this_branch sets
+> equation_added in append_sym_equation(), other_branch skips cleanup.
+>
+> On revisited loop jumps, stale equations accumulate in
+> other_branch->equations between cleanups, inflating copy and scan costs a=
+nd
+> displacing newer equations in normalize_equations().  Resetting
+> env->eq_env->equation_added in bpf_equations_jump() avoids this.
+>
+> > +     propagate_bounds(env, st, false);
+> >  }
+>
+> [Severity: Low]
+> Is this propagate_bounds() call a no-op?
+>
+> Before add_diff() runs, either propagate_bounds() already cleared all
+> refined_sweep flags or no xreg equations existed, and refine_diff()
+> returned false.  bpf_new_sym() initializes refined_sweep to 0 and neither
+> jump_operand_sym() nor add_diff() calls mark_sym_refined().
+>
+> As a result, propagate_bounds() scans all syms and charges
+> eqs->sym_cnt * BPF_COST_SCAN only to return immediately with
+> refined_cnt =3D=3D 0.  Should add_diff() call mark_sym_refined() on d bef=
+ore
+> propagating, or drop the propagate_bounds() call?
+>
+> [ ... ]
+>
+> > @@ -1008,9 +1059,8 @@ void bpf_equations_jump(struct bpf_verifier_env *=
+env, struct bpf_verifier_state
+> >       refine_from_reg(env, st, insn->dst_reg);
+> >       if (src_is_reg)
+> >               refine_from_reg(env, st, insn->src_reg);
+> > -     if (!st->equations.xreg_equation_cnt)
+> > -             return;
+> > -     propagate_bounds(env, st, false);
+> > +     if (st->equations.xreg_equation_cnt)
+> > +             propagate_bounds(env, st, false);
+>
+> [Severity: Medium]
+> Should bpf_equations_jump() skip equation creation when st->speculative i=
+s
+> set?
+>
+> When CAP_BPF is held without CAP_PERFMON, env->eq_env is allocated while
+> speculative simulation stays active.  Removing the !xreg_equation_cnt ear=
+ly
+> return lets speculative states reach jump_operand_sym() and add_diff(),
+> which allocate a 1024-byte buffer via realloc_equations().
+>
+> Every other equation producer skips st->speculative, and
+> bpf_equations_clean() zeroes the counts on speculative states at the next
+> instruction or bpf_flow_deliver() without freeing the buffer.  The dead
+> capacity remains charged to env->mem by bpf_equations_bytes().
+>
+> [ ... ]
+>
+> > @@ -1030,7 +1080,16 @@ void bpf_equations_jump(struct bpf_verifier_env =
+*env, struct bpf_verifier_state
+> >               op =3D bpf_signed_opcode(op);
+> >               jmp32 =3D false;
+> >       }
+> > -     refine_diff(env, st, &a, &b, op, jmp32);
+> > +     /*
+> > +      * "a - b op 0" is exact in 64 bits: a 64-bit jump, or the differ=
+ence does not wrap (above),
+> > +      * or an equality of two numbers that fit in 32 bits
+> > +      */
+> > +     if (!refine_diff(env, st, &a, &b, op, jmp32) && op !=3D BPF_JNE &=
+&
+> > +         (BPF_CLASS(insn->code) =3D=3D BPF_JMP || !jmp32 ||
+> > +          scalars_fit_in_bits(scalar_of(dst), scalar_of(src), 32)) &&
+> > +         jump_operand_sym(env, st, bpf_reg_to_xreg(st, insn->dst_reg),=
+ &a, is_ptr) &&
+> > +         jump_operand_sym(env, st, bpf_reg_to_xreg(st, insn->src_reg),=
+ &b, is_ptr))
+> > +             add_diff(env, st, idx, &a, &b, op);
+>
+> [Severity: Medium]
+> Could creating diff equations unconditionally on pass 0 regress verificat=
+ion
+> time and memory usage on large programs?
+>
+> add_distance_equation() gates non-equality jump diff equations behind
+> tests_rest() (env->path_sensitive or bpf_xreg_in_data_deps()) and calls
+> bpf_equations_clean().  This path creates syms and a retained diff equati=
+on
+> for every qualifying two-register jump without data_deps or liveness chec=
+ks.
+>
+> Once sym_cnt becomes non-zero, bpf_equations_copy() loses its
+> zero-allocation fast path and allocates via kvmalloc(), and
+> bpf_equations_subsume() loses its empty-equations fast path, increasing
+> verification latency, memory churn, and -E2BIG rejections.
+>
+> [Severity: Low]
+> Should over_limit(env) be checked before calling jump_operand_sym()?
+>
+> When over_limit(env) is true, bpf_find_next_diff() returns false
+> immediately, so !refine_diff() succeeds and jump_operand_sym() allocates =
+up
+> to two syms and xreg equations (potentially calling realloc_equations())
+> before add_diff() checks over_limit(env) and returns.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221232806.41=
+49866-1-priya13swarn@gmail.com?part=3D1
