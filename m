@@ -1,105 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797902552;
-	b=fLOeUIl7rzvkY63aaVhNBLhTEuztVMaoffkPZvzKQ55AeivT+VIvxdpcgOZ7YuFYUNKl
-	 GOFexA1nUTFm0hF2iUiEt4NV1vYpbBRll+p8DDjpOHAUarr8v7v3R9p+UH49Z3eKkrY3r
-	 EwYANOI0WxmKjdQTnUBuXovtZ5OWeHp8+bK4kNvLyaYeGLpSAd3LPUsLXaiAQ/or10uGa
-	 w3L5OZLzm56oymOXnDLO0aeazHDm4wGulpYOFleVwARKHx5LLS3vGjCCxDeLLYijEkojX
-	 iqMQ8ViGnJJFENanHugTD/YUprXeZaC1Jkye08oYqvB9ebXcPp0RmOSWxZNAip9KvqQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797902552;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797902638;
+	b=k+9DsNmaDCloqWiiz0fxyrj5pfw7myhIR6Scx9OLUnqMXA9TfQqXwmKwr4pUvtSH7HUB
+	 Shur0ISsGjBZ2g0IXUkYnKJxOzN4myuIP/TJKpiNLU3iB9io7OKbdmD8kCqAVyqoWKzTE
+	 FD4hbQcjctchQT3vcgFNAPpv/I5lW9jtXf51yuyhQcV0V+0Xc8zt6kTnmRYEYyn6fW52D
+	 2JOCleFVoiHezQqYD0wO1aCAO/LOfaO0+VgVRE8TsiL+5GXqcS35wR9G/C5CxwW/7mLT5
+	 IfphnYQop40HQniw2ftGtwXZ8tymLvsVz97SBucK9otWdIZSeBpDgEBd4vkdxWmcIYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797902638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=;
-	b=jemIMlTCSxsPJUTzqxYiQuQcroNSXDwgEyRWkv0xnO3pOwp3cUvorPaLp3711O7ka6jN
-	 rlupGhtVdRim45v4gV+pKhvDEw7MHaG6Ib+zw2wrs436y+DWVgIM+zR7hsyNaGxy+VPrC
-	 jLv7EFf25H17+p8mqvJGHSxum5pOwBf0t724LKE7VIA9YAi6Dh8mBARBms13UbAKBb0Jd
-	 +UTzMVQXGgZui/3a8KDc8Z/0q173UeOqPHE//+oP4yNiuPd8XJLvD+EW1smfVfge+Zm9I
-	 O/wzqWt+BBXaHuKFwdyE6JekM6p820XbFGk3HywVE35+P37ex5/qoLzAvqcIJPyuu8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=le91IIEA;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zVGyiHDEB+Bt5arUnLu+6N3VB3ikFHxOGtXWdzjDib4=;
+	b=RXbmTR+TW8Q9RKtVAftDECvJqpizBxkmGJfNe4g/27bU5cnSwq/Zrigt3S3/XzXAt6RL
+	 SfuBRwtUXdc2FQGxLVgg3ol6ZlR86ChydGqrW37CfewgqOGamVkWq2LgZNUBxIpLEXLxK
+	 co5HC7PItVY/Eej9PfMCgd5btsfB5C/5avmJ6f4I3Ea/b0O5rYhBB3bytI9aKOZAy1zYY
+	 i1c27VbT6eEOa7xJvz2oH5x0cNQrmNv7AA+zx99D6/sPgtYnfvgIKEWV6TNCl1ApUYhKa
+	 CUo5Tyx9+3ib4QpMZWwzO+qlt6+Hz0U+M55F3jmn2syW9Uvx35pizpGgNHs+YaSHoxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="qRvHAl0/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42003606A31A
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 01:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42003606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA757606A333
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 01:23:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA757606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=le91IIEA
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f715bcb8fcso2082725ad.0
-        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 17:22:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qRvHAl0/
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5588e01920so115270366b.0
+        for <bpf@vger.kernel.org>; Mon, 21 Dec 2026 17:23:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797902636; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CzsSmYG0hrlPLFVaVOItytwDneJFEFwQuxVm1BOKOe2D7ofu4QXND+1Ce8XiZE9SZ6
+         xC7EKcytJSyfXKNYfoGsW7ZAV7DE1nBHLQo2+ZOoGwbjyRbxF1Z9VjojhWHg/RNEMeVW
+         P9jAIoyzGtUsWrGetELA9THS43DNRNMR56pExfFhCT50SOK6x9DUsS8xw/kgt+Yjfpuk
+         Romw487kjJYQvegusH3MTNf4M1/P/Ln5A6qnjm44HPwbRxu5Q7feby1dRn4bo5IisPBB
+         bkEed9uOOSLQTikuPvHOWM2XiuC9kSVl/XcTLZr6kIShxsbGOPzyArhb0A8/ELpDhDz3
+         1a4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zVGyiHDEB+Bt5arUnLu+6N3VB3ikFHxOGtXWdzjDib4=;
+        fh=c1G0Px8KQaYSld7K5tl79ZimuHEOSZE8fghCo11Awzg=;
+        b=jwjZ3bvcEkADXl1k8KtvGfA7yaDEXvtOPYxMCYvnfqGzmaVH4z2hgL+ZMltJVmB30w
+         ROZpVVwzfujUEQrKr7RSmmdOrz/6DSKUAeKpHlzXO405GIvJxV1+61ByBLn1wBc3nvlE
+         1G5JLvNJE+Zju5krnz/xjKBGf0TKS3wzCR1iJNREmwBC3tNGPXuOMVO3nIIFmrsxLX/v
+         f+zOQ68LchMK2ci+GUJu+DzPB/g4DI/ggC4WFttFLP2CioHre0ZKDhwS5JSBlsn02gVH
+         vewAt9aJC9FNpZZUUEOprDVdfYhnb8bjRUk5BBCKSXDZlRvweAIusvBy5EvLtW4xivCs
+         t/QQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797902551; x=1798507351; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=google.com; s=20260707; t=1797902636; x=1798507436; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=;
-        b=le91IIEAoMO525oO2as8RAWFJR9peoscR0aj85+i5WQ1akH+UQGuVaVd6ULIiR4VGB
-         kH5bhGAxrJ9irNlBiF1uaV5MaOiFa8aMbJ86xYmU7qyetm7LvH/YcjTUD4EewHFmOlPB
-         20afFZSevxmOH7pyC3Lz7j/9Tor5m3FfrlUWwEp8PUq+ldtA9vPS2V6J6sGApehAJCUZ
-         krP1YhtcwMwjEUXJAaItcSBzubvsVtPDyuQyD2/s056WmQNw/Co2VwoEALKubSKIp+yV
-         JUBe8mgzwYOCBP4a+m00qf2nNTP0Qg3+az/WLNYIweK9qc+cCA4SAMaCpdOi2ji7XvdL
-         Qmrg==
+        bh=zVGyiHDEB+Bt5arUnLu+6N3VB3ikFHxOGtXWdzjDib4=;
+        b=qRvHAl0/NZaqAz8wQun+OLbVD1rAXnr/cPkcPtSqMSZhkRgXfNKq4K4aFhm19PVS1X
+         zIdb/UwCQxdHgHeRACQMnTsU5W/J3awBg8GFWEOdD60MsBOhYQo6V720UHPrilnADijK
+         VASVGzSKnXrdUEQR2KpIhWCWgNlwzUmhGKD0c3jYCz7vwgWItV8fj3b/dCcuQMRFLKH8
+         rNpOq+FBEjms0Pw2U4VPJ6Ulas9tnIXWwoQI6hXnojxeGU4+I12i/EdFxPnU4vh8eH6o
+         Hu6c+rvVIaKCco+eZZ3HwlkKW8JGx4tkyrFJvgMg2183/jTmnZDZFY/GKuD1Ny29aoN+
+         PQig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797902551; x=1798507351;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797902636; x=1798507436;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=;
-        b=YXtcjpZ7XtmXEwta7uuEwAjVric5lSLJYLIaTqgTG3HOf2Vrw35Ip2DN0vUYWQqu53
-         HtIreSNDRCf4P7aJRDS2gOZUP0nQXr4G0sN6sgma2eTtHiSNl3WT6PNKgqMNmcJbPORM
-         qqUHQ+irQDRdcmKmcOwIrMmVyRXvGgu6y2iHNcLEnq8h4Ohs7T3FLQn02jgV5nUNXc4E
-         xIb+gvnbtfX1W96zEL5zT39AbdPThwqHJhT9lRlk6dnHQzHSQ30J2ymFWWqNkB775hTB
-         bMfNyCkIx2R6FDjBU0svjrZ+mIQsNB/YQCMkgRVWdEyCzyY+aiaJ6D87vqIE0YXDOvAW
-         aXxw==
-X-Forwarded-Encrypted: i=1; AL+hErF6y44J2isg2sd/shmoGgb0lSANIRP39o7sbXZzm65XqbE1fIIcjlIQ/oVIil4c+OIk6dM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoywZDIHt4ycB7wGfnkAwG6ILymadowF0GDG3jWCG4bbbFX4fP
-	Kzn335R7MCMgtGnTA13uOBR63Va79Xc1RVfbq2iJjpEoP8Ib5hqQ6wQX
-X-Gm-Gg: AZFdTZdeqesFTyvRuWxWlDt/SBbXcY1kljkVfzUIzgEd2JozCwkasoyX0waHwcXVto5
-	7vpliop966lki33Emr1q0wLNVIAmGB5JsrTDgdhCMN7oanjFEfOdOvbFArFTOfhrcJmKyohBys0
-	vtQu6pzRjxqO0FhcDZXWM8fue3hyueui9Wj0+FjOfxSeoboZPR+vu4kl3xke4yCmL1mZKT8hbiU
-	YQ3/6GFXE/fkLsZoFDUAEiDYzE47waA+ep+zdq6T079d8rp1U7Al5bbFWedQ7MKr4hiM7YJTjqG
-	N03kt4DuVQePYphCVTY+2P9fRWYFipT/mW0EJrKzN7Uf2ZPvhn3wzylAcqjA70lzvRgXSrwJYQ/
-	fznkSbjU4BJAoKfGqFP4avkL/QIspvQ19T8/A5AlapLPgoFSXJAc2Xlbap/YhTqIQhR+8OySMBA
-	8CjH9xry2dvX4nwSmg2O9dvXOUWToBsTUmRsYbU4sJQZERJN7p2CG1JbDISgkOBFlCDwHhmdFoB
-	nzaNA6LAZQ5UOfPlLKZNvtVfU4HJxPYG7UE2tfhMVqPsYqke92fJstymXqKhXG68eZNL5Mj1QnY
-	4WCFrGJNCGiSRu+xisfIZ9ywZw70kUyKyJg/ZfoW1PimAcQKOayE7HFKscGMT37sng0B1xLUaNL
-	stieYBPIj
-X-Received: by 2002:a17:903:2285:b0:2f7:2bd5:6df5 with SMTP id d9443c01a7336-2f772360a33mr3327765ad.47.1797902551386;
-        Mon, 21 Dec 2026 17:22:31 -0800 (PST)
-Received: from google.com ([2a00:79e0:2039:4:19dc:e9ae:5de2:97b])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f4acsm55240415ad.44.2026.12.21.17.22.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 17:22:30 -0800 (PST)
-Date: Tue, 22 Dec 2026 09:22:26 +0800
-From: Kuan-Wei Chiu <visitorckw@gmail.com>
-To: Wei-chung Hsu <weihsu@google.com>
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next] bpf, arm32: Implement 32- and 64-bit BPF_ATOMIC
- JIT
-Message-ID: <aynQ0gwcyI9qBzrD@google.com>
-References: <20261222001432.2966576-1-weihsu@google.com>
+        bh=zVGyiHDEB+Bt5arUnLu+6N3VB3ikFHxOGtXWdzjDib4=;
+        b=sH8txSL4StjbMFSPrmoky/quR4lGpTJb4Erlr8fmlx+rCM7yoQbHs6PExMeyFiTWN5
+         KcQ6SkBWHVxmQ1l3ORORgmg4Q6YRxvGvwJrJWqC9W7M6UwLh2MND5A+k37X51XPJplyY
+         TIGuFgMjuOl6C8b2OET7Y+CfCG+xnV4I0jQ2ttzXkUswOcRWj7yZe4EHXsPmu+CJzVeZ
+         sbNuZwWqmrX0aLEkwk8EXkAtunYc/itKGH2Ikf//uPUnfJ6W4T19WHf2E6T07QUhFtjt
+         g+TWwNIv5J0rZD8oibVviRDWwoZj2AMNDVUQhMPSgPJlFpmBSuRNUF17l/EmxmxJyNhD
+         KYCA==
+X-Forwarded-Encrypted: i=1; AL+hErFpninbj5kcx7+pflho9ExawBJn61uVlFrgTh9Kfgb6LitIU9xCG4aTow3jJCR0mV1Ly9c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZQ1PvSE0DHNwBr3dgz3nmysC7RVxD+x70zIe657ejxNdcQhlU
+	Rxw2whrZMOns7oG0ANO2CtKCzQG66j3zXrLJbJqa7ej2vXSlLIVKGJo44QZ/psT+MIitSeOCueJ
+	LdKTdCojVrxRdFFxkuNj0ZYhQaUxQV6q8UEKk5YKd
+X-Gm-Gg: AZFdTZcsr2KXr6IfyF7q0W7sz9cyy8qyqD6NkvCz06YFHny5GPIwaXgdob1dVsl7rCS
+	iPDVZxzqsGRxH/4rP8GK0VVe+1scVVe3XjoJJqki8oRHczfE03PW4r222Jc6V409Kd3wUn0dl+f
+	fYOXpUNbxZtjVWs4E/ZgzHp0X9esK0AMlXqnumYpnQ25BvH3yc5SzURCw6WvLMygEbLbsHtRLkX
+	CEQiqZL7z4UYC6jIiG+1j1fWIRExVz3E+Oe3/AW7LJbxoB1XPEzhZPMKDPbp3Aaf35Vau6MrPIz
+	5U7/CcxXeZlwqRe5DbMrDN7E8hhMkJ/LcqOmVwPKOKph6DrqkqXAYjxz+bfcswTqLw0XhKjxL/Y
+	QydXPcY2cdWsnQiUZDtu/omd9G+yxClrOzQ4kLr1MNd1i/i/+3Kb3uBfQIQV29udeMbWQUxaKKG
+	aOGacUbnVmpg==
+X-Received: by 2002:a17:907:2d92:b0:c55:a2bc:f847 with SMTP id
+ a640c23a62f3a-c59ea4957d8mr18378766b.0.1797902635690; Mon, 21 Dec 2026
+ 17:23:55 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -109,340 +105,126 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222001432.2966576-1-weihsu@google.com>
+References: <20261221183927.15351-11-gsmecher@t0.technology> <20261221183927.15351-17-gsmecher@t0.technology>
+In-Reply-To: <20261221183927.15351-17-gsmecher@t0.technology>
+From: Joshua Washington <joshwash@google.com>
+Date: Mon, 21 Dec 2026 17:23:42 -0800
+X-Gm-Features: Aa3M54pirvPWRH7HID_bEBq-maXVwpZgVadtepwIkM2CAqY1EFFfSw08_jOaTtM
+Message-ID: <CALuQH+XU7o=bt6c1x8q9FmkVRtJaEhmYr-k4wdXkx7RmpbHksQ@mail.gmail.com>
+Subject: Re: [PATCH net v4 6/9] gve: free the frame copy when XSK zero-copy
+ XDP_TX fails
+To: Graeme Smecher <gsmecher@t0.technology>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
+	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
+	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org, 
+	Harshitha Ramamurthy <hramamurthy@google.com>, Gerhard Engleder <gerhard@engleder-embedded.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Dima Ruinskiy <dima.ruinskiy@intel.com>, 
+	Jacob Keller <jacob.e.keller@intel.com>, Jeroen de Borst <jeroendb@google.com>, 
+	Kurt Kanzenbach <kurt@linutronix.de>, Praveen Kaligineedi <pkaligineedi@google.com>, 
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, MD Danish Anwar <danishanwar@ti.com>, 
+	Roger Quadros <rogerq@kernel.org>, Meghana Malladi <m-malladi@ti.com>, David Carlier <devnexen@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Ankit Garg <nktgrg@google.com>, Jordan Rhee <jordanrhee@google.com>, 
+	Philippe Schenker <philippe.schenker@impulsing.ch>, 
+	Sergey Temerkhanov <sergey.temerkhanov@intel.com>, 
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Wei-chung,
+On Mon, Dec 21, 2026 at 10:39=E2=80=AFAM Graeme Smecher <gsmecher@t0.techno=
+logy> wrote:
+>
+> xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new page
+> and releases the original. If gve_xdp_xmit_one_dqo() then fails, the
+> copy is leaked. Free it.
+>
+> gve_xdp_tx_dqo() serves both the zero-copy and the copy-mode path, so
+> let the callers say which. Use that for the buff freed after a failed
+> conversion too, instead of rx->xsk_pool, which is set before NAPI is
+> stopped when a pool is enabled.
+>
+> Compile-tested only.
+>
+> Fixes: c1fffc5d66a7 ("gve: implement DQO RX datapath and control path for=
+ AF_XDP zero-copy")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
+Reviewed-by: Joshua Washington <joshwash@google.com>
 
-On Tue, Dec 22, 2026 at 12:14:31AM +0000, Wei-chung Hsu wrote:
-> Implement BPF_STX | BPF_ATOMIC | BPF_W and BPF_STX | BPF_ATOMIC | BPF_DW
-> (BPF_ADD, BPF_AND, BPF_OR, BPF_XOR with and without BPF_FETCH, BPF_XCHG,
-> and BPF_CMPXCHG) in arch/arm/net/bpf_jit_32.c. Unhandled atomic opcodes
-> (such as BPF_LOAD_ACQ / BPF_STORE_REL) continue to fall through to
-> notyet.
-> 
-> Use C atomic32/atomic64 wrapper helpers matching the existing
-> jit_udiv64 / jit_mod64 helper pattern in arch/arm/net/bpf_jit_32.c (and
-> similar to MIPS32's emit_atomic_r64() helper calls). Dispatching via C
-> helpers covers all 32-bit ARM sub-architectures uniformly (ARMv5/ARMv6
-> with CONFIG_GENERIC_ATOMIC64, ARMv6K/ARMv7-A ldrex/strex and
-> ldrexd/strexd, SMP/UP barriers, OABI/EABI, and Thumb-2 interworking)
-> without duplicating sub-arch assembly loops in the JIT.
-
-Hmm, I'm curious how much divergence there would actually be across
-sub-arches if we emitted native instructions directly. IIUC, jit_udiv64
-and MIPS32's emit_atomic_r64() use helpers because those 32 bit
-platforms don't have straightforward native 64 bit instructions for
-those operations.
-
-Regards,
-Kuan-Wei
-
-> 
-> Non-fetching atomics (BPF_ADD/AND/OR/XOR without BPF_FETCH) dispatch to
-> atomic_*() / atomic64_*() instead of atomic*_fetch_*() to avoid
-> unnecessary full memory barriers (dmb ish) on counter updates.
-> jit_atomic64_cmpxchg() takes (u64 old, u64 new_val, atomic64_t *ptr) so
-> both 64-bit arguments occupy r0:r1 and r2:r3 and ptr sits at [sp+0]
-> identically under EABI and OABI while keeping sp 8-byte aligned.
-> 
-> Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
-> CONFIG_BPF_JIT_ALWAYS_ON=y:
-> - Verified all 20 32-bit and 64-bit BPF_ATOMIC operations, positive and
->   negative imm8m offsets (+16, -8), non-imm8m offset (+1032), R0
->   aliasing, and stacked registers on bpf-next via BPF_PROG_TEST_RUN
->   (29/29 passed).
-> - Also verified all 148 BPF_ATOMIC vectors in Linux 7.3's test_bpf.ko
->   (basic ops, side effects, 32-bit src zext preservation, all register
->   combinations, and all operand magnitudes): 148/148 jited:1 PASS.
-> - Compile-tested arch/arm/net/bpf_jit_32.o with W=1 across ARMv7 (ARM,
->   Thumb-2, UP, CONFIG_FRAME_POINTER) and ARMv5 (multi_v5_defconfig with
->   CONFIG_GENERIC_ATOMIC64=y).
-> 
-> Signed-off-by: Wei-chung Hsu <weihsu@google.com>
 > ---
->  arch/arm/net/bpf_jit_32.c | 245 +++++++++++++++++++++++++++++++++++++-
->  1 file changed, 244 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
-> index 16ae9c435..b728cf41c 100644
-> --- a/arch/arm/net/bpf_jit_32.c
-> +++ b/arch/arm/net/bpf_jit_32.c
-> @@ -7,6 +7,7 @@
->   * Copyright (c) 2011 Mircea Gherzan <mgherzan@gmail.com>
->   */
->  
-> +#include <linux/atomic.h>
->  #include <linux/bpf.h>
->  #include <linux/bitops.h>
->  #include <linux/compiler.h>
-> @@ -256,6 +257,111 @@ static s64 jit_smod64(s64 dividend, s64 divisor)
->  	return dividend - q * divisor;
+>  drivers/net/ethernet/google/gve/gve_rx_dqo.c | 12 ++++++++----
+>  1 file changed, 8 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/e=
+thernet/google/gve/gve_rx_dqo.c
+> index b4dbfb1ba39b0..67d1a8a2d5776 100644
+> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> @@ -649,7 +649,7 @@ static int gve_rx_append_frags(struct napi_struct *na=
+pi,
 >  }
->  
-> +/* Wrappers for 32-bit and 64-bit eBPF atomic operations */
-> +static void jit_atomic32_add(u32 val, atomic_t *ptr)
-> +{
-> +	atomic_add(val, ptr);
-> +}
-> +
-> +static void jit_atomic32_and(u32 val, atomic_t *ptr)
-> +{
-> +	atomic_and(val, ptr);
-> +}
-> +
-> +static void jit_atomic32_or(u32 val, atomic_t *ptr)
-> +{
-> +	atomic_or(val, ptr);
-> +}
-> +
-> +static void jit_atomic32_xor(u32 val, atomic_t *ptr)
-> +{
-> +	atomic_xor(val, ptr);
-> +}
-> +
-> +static u32 jit_atomic32_fetch_add(u32 val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_fetch_add(val, ptr);
-> +}
-> +
-> +static u32 jit_atomic32_fetch_and(u32 val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_fetch_and(val, ptr);
-> +}
-> +
-> +static u32 jit_atomic32_fetch_or(u32 val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_fetch_or(val, ptr);
-> +}
-> +
-> +static u32 jit_atomic32_fetch_xor(u32 val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_fetch_xor(val, ptr);
-> +}
-> +
-> +static u32 jit_atomic32_xchg(u32 val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_xchg(ptr, val);
-> +}
-> +
-> +static u32 jit_atomic32_cmpxchg(u32 old, u32 new_val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_cmpxchg(ptr, old, new_val);
-> +}
-> +
-> +static void jit_atomic64_add(u64 val, atomic64_t *ptr)
-> +{
-> +	atomic64_add(val, ptr);
-> +}
-> +
-> +static void jit_atomic64_and(u64 val, atomic64_t *ptr)
-> +{
-> +	atomic64_and(val, ptr);
-> +}
-> +
-> +static void jit_atomic64_or(u64 val, atomic64_t *ptr)
-> +{
-> +	atomic64_or(val, ptr);
-> +}
-> +
-> +static void jit_atomic64_xor(u64 val, atomic64_t *ptr)
-> +{
-> +	atomic64_xor(val, ptr);
-> +}
-> +
-> +static u64 jit_atomic64_fetch_add(u64 val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_fetch_add(val, ptr);
-> +}
-> +
-> +static u64 jit_atomic64_fetch_and(u64 val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_fetch_and(val, ptr);
-> +}
-> +
-> +static u64 jit_atomic64_fetch_or(u64 val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_fetch_or(val, ptr);
-> +}
-> +
-> +static u64 jit_atomic64_fetch_xor(u64 val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_fetch_xor(val, ptr);
-> +}
-> +
-> +static u64 jit_atomic64_xchg(u64 val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_xchg(ptr, val);
-> +}
-> +
-> +/*
-> + * Keep both u64 arguments first so old sits in r0:r1, new_val sits in
-> + * r2:r3, and ptr is passed at [sp+0] identically under both EABI and OABI.
-> + */
-> +static u64 jit_atomic64_cmpxchg(u64 old, u64 new_val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_cmpxchg(ptr, old, new_val);
-> +}
-> +
->  static inline void _emit(int cond, u32 inst, struct jit_ctx *ctx)
+>
+>  static int gve_xdp_tx_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
+> -                         struct xdp_buff *xdp)
+> +                         struct xdp_buff *xdp, bool is_zc)
 >  {
->  	inst |= (cond << 28);
-> @@ -1490,6 +1596,140 @@ static inline void emit_push_r64(const s8 src[], struct jit_ctx *ctx)
->  	emit(ARM_PUSH(reg_set), ctx);
+>         struct gve_tx_ring *tx;
+>         struct xdp_frame *xdpf;
+> @@ -658,7 +658,7 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, stru=
+ct gve_rx_ring *rx,
+>
+>         xdpf =3D xdp_convert_buff_to_frame(xdp);
+>         if (unlikely(!xdpf)) {
+> -               if (rx->xsk_pool)
+> +               if (is_zc)
+>                         xsk_buff_free(xdp);
+>                 return -ENOSPC;
+>         }
+> @@ -669,6 +669,10 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, str=
+uct gve_rx_ring *rx,
+>         err =3D gve_xdp_xmit_one_dqo(priv, tx, xdpf);
+>         spin_unlock(&tx->dqo_tx.xdp_lock);
+>
+> +       /* With zero-copy, xdpf is a copy: free it */
+> +       if (unlikely(err) && is_zc)
+> +               xdp_return_frame(xdpf);
+> +
+>         return err;
 >  }
->  
-> +static int emit_a32_atomic(const s8 dst[], const s8 src[], s16 off, s32 imm,
-> +			   bool is_dw, struct jit_ctx *ctx)
-> +{
-> +	const s8 *tmp = bpf2a32[TMP_REG_1];
-> +	const s8 *tmp2 = bpf2a32[TMP_REG_2];
-> +	const s8 *rs;
-> +	s8 rd32;
-> +	u32 fn;
-> +
-> +	switch (imm) {
-> +	case BPF_ADD:
-> +		fn = is_dw ? (u32)jit_atomic64_add : (u32)jit_atomic32_add;
-> +		break;
-> +	case BPF_ADD | BPF_FETCH:
-> +		fn = is_dw ? (u32)jit_atomic64_fetch_add :
-> +			     (u32)jit_atomic32_fetch_add;
-> +		break;
-> +	case BPF_AND:
-> +		fn = is_dw ? (u32)jit_atomic64_and : (u32)jit_atomic32_and;
-> +		break;
-> +	case BPF_AND | BPF_FETCH:
-> +		fn = is_dw ? (u32)jit_atomic64_fetch_and :
-> +			     (u32)jit_atomic32_fetch_and;
-> +		break;
-> +	case BPF_OR:
-> +		fn = is_dw ? (u32)jit_atomic64_or : (u32)jit_atomic32_or;
-> +		break;
-> +	case BPF_OR | BPF_FETCH:
-> +		fn = is_dw ? (u32)jit_atomic64_fetch_or :
-> +			     (u32)jit_atomic32_fetch_or;
-> +		break;
-> +	case BPF_XOR:
-> +		fn = is_dw ? (u32)jit_atomic64_xor : (u32)jit_atomic32_xor;
-> +		break;
-> +	case BPF_XOR | BPF_FETCH:
-> +		fn = is_dw ? (u32)jit_atomic64_fetch_xor :
-> +			     (u32)jit_atomic32_fetch_xor;
-> +		break;
-> +	case BPF_XCHG:
-> +		fn = is_dw ? (u32)jit_atomic64_xchg : (u32)jit_atomic32_xchg;
-> +		break;
-> +	case BPF_CMPXCHG:
-> +		fn = is_dw ? (u32)jit_atomic64_cmpxchg :
-> +			     (u32)jit_atomic32_cmpxchg;
-> +		break;
-> +	default:
-> +		return -EFAULT;
-> +	}
-> +
-> +	rd32 = arm_bpf_get_reg32(dst_lo, tmp[1], ctx);
-> +	if (off != 0) {
-> +		int off_imm = off > 0 ? imm8m(off) : imm8m(-(s32)off);
-> +
-> +		if (off_imm >= 0) {
-> +			emit(off > 0 ? ARM_ADD_I(tmp[1], rd32, off_imm) :
-> +				       ARM_SUB_I(tmp[1], rd32, off_imm), ctx);
-> +		} else {
-> +			emit_a32_mov_i(tmp[0], off, ctx);
-> +			emit(ARM_ADD_R(tmp[1], rd32, tmp[0]), ctx);
-> +		}
-> +	} else if (rd32 != tmp[1]) {
-> +		emit(ARM_MOV_R(tmp[1], rd32), ctx);
-> +	}
-> +
-> +	if (is_dw) {
-> +		rs = arm_bpf_get_reg64(src, tmp2, ctx);
-> +		if (rs != tmp2) {
-> +			emit(ARM_MOV_R(tmp2[1], rs[1]), ctx);
-> +			emit(ARM_MOV_R(tmp2[0], rs[0]), ctx);
-> +		}
-> +	} else {
-> +		s8 rs32 = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
-> +
-> +		if (rs32 != tmp2[1])
-> +			emit(ARM_MOV_R(tmp2[1], rs32), ctx);
-> +	}
-> +
-> +	emit(ARM_PUSH(CALLER_MASK), ctx);
-> +
-> +	if (imm == BPF_CMPXCHG) {
-> +		if (is_dw) {
-> +			emit(ARM_MOV_R(ARM_R2, tmp2[1]), ctx);
-> +			emit(ARM_MOV_R(ARM_R3, tmp2[0]), ctx);
-> +			/*
-> +			 * tmp[1] (r6) < tmp[0] (r7), so pushing both places
-> +			 * ptr at [sp+0] and keeps sp 8-byte aligned across
-> +			 * EABI and OABI.
-> +			 */
-> +			emit(ARM_PUSH(BIT(tmp[1]) | BIT(tmp[0])), ctx);
-> +		} else {
-> +			emit(ARM_MOV_R(ARM_R1, tmp2[1]), ctx);
-> +			emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
-> +		}
-> +	} else {
-> +		if (is_dw) {
-> +			emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
-> +			emit(ARM_MOV_R(ARM_R1, tmp2[0]), ctx);
-> +			emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
-> +		} else {
-> +			emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
-> +			emit(ARM_MOV_R(ARM_R1, tmp[1]), ctx);
-> +		}
-> +	}
-> +
-> +	emit_mov_i(ARM_IP, fn, ctx);
-> +	emit_blx_r(ARM_IP, ctx);
-> +	if (is_dw && imm == BPF_CMPXCHG)
-> +		emit(ARM_ADD_I(ARM_SP, ARM_SP, 8), ctx);
-> +
-> +	if (imm & BPF_FETCH) {
-> +		emit(ARM_MOV_R(tmp2[1], ARM_R0), ctx);
-> +		if (is_dw)
-> +			emit(ARM_MOV_R(tmp2[0], ARM_R1), ctx);
-> +		else if (!ctx->prog->aux->verifier_zext)
-> +			emit(ARM_MOV_I(tmp2[0], 0), ctx);
-> +	}
-> +
-> +	emit(ARM_POP(CALLER_MASK), ctx);
-> +
-> +	if (imm & BPF_FETCH) {
-> +		const s8 *ret_reg = (imm == BPF_CMPXCHG) ?
-> +				    bpf2a32[BPF_REG_0] : src;
-> +		if (is_dw) {
-> +			arm_bpf_put_reg64(ret_reg, tmp2, ctx);
-> +		} else {
-> +			arm_bpf_put_reg32(ret_reg[1], tmp2[1], ctx);
-> +			if (!ctx->prog->aux->verifier_zext)
-> +				arm_bpf_put_reg32(ret_reg[0], tmp2[0], ctx);
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->  static void build_prologue(struct jit_ctx *ctx)
->  {
->  	const s8 arm_r0 = bpf2a32[BPF_REG_0][1];
-> @@ -1866,7 +2106,10 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx)
->  	/* Atomic ops */
->  	case BPF_STX | BPF_ATOMIC | BPF_W:
->  	case BPF_STX | BPF_ATOMIC | BPF_DW:
-> -		goto notyet;
-> +		if (emit_a32_atomic(dst, src, off, imm,
-> +				    BPF_SIZE(code) == BPF_DW, ctx))
-> +			goto notyet;
-> +		break;
->  	/* STX: *(size *)(dst + off) = src */
->  	case BPF_STX | BPF_MEM | BPF_W:
->  	case BPF_STX | BPF_MEM | BPF_H:
-> -- 
-> 2.98.0.rc2.307.g244b56dba8-goog
-> 
-> 
+>
+> @@ -683,7 +687,7 @@ static void gve_xsk_done_dqo(struct gve_priv *priv, s=
+truct gve_rx_ring *rx,
+>                 xsk_buff_free(xdp);
+>                 break;
+>         case XDP_TX:
+> -               if (unlikely(gve_xdp_tx_dqo(priv, rx, xdp)))
+> +               if (unlikely(gve_xdp_tx_dqo(priv, rx, xdp, true)))
+>                         goto err;
+>                 break;
+>         case XDP_REDIRECT:
+> @@ -720,7 +724,7 @@ static void gve_xdp_done_dqo(struct gve_priv *priv, s=
+truct gve_rx_ring *rx,
+>                 gve_free_buffer(rx, buf_state);
+>                 break;
+>         case XDP_TX:
+> -               err =3D gve_xdp_tx_dqo(priv, rx, xdp);
+> +               err =3D gve_xdp_tx_dqo(priv, rx, xdp, false);
+>                 if (unlikely(err))
+>                         goto err;
+>                 gve_reuse_buffer(rx, buf_state);
+> --
+> 2.47.3
+>
+
+Thanks!
