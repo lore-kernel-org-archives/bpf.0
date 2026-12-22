@@ -1,101 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797965147;
-	b=pmpSLUP25oH2fh3eIz+ljXV8DKqG/dFCGGDes5EEFrA2R2EaELhWM1nIA7DDxiMV/OnQ
-	 ekCIly/+FuK3CqdtTkqvcDjzoKtlJB1e1gcTIrdiVfdb2vVVmRmfrIDQF+n2r2pwy1mTS
-	 J3xHufsslW08laS5J67olbCocSilHdxJteKZsz9n6A2yE6H5lgZaP8kHmFEL+wXwLH7+g
-	 0jji9iHTc4KxiKszdLMMN3NMB9m4L/TN00UjxopKWXmKg5Nncou6fEr85eapON9hJIpRK
-	 /Xx74+o8zqwqlbsOHTY5fmwVeWcRkTcgNjoWgXOThcTNjRKh2I02oxGB+SeR/6vBOmQ==
+	t=1797966035;
+	b=otFRX7Sw2OV5dTABjSn90I3n8RweOhj0tf+tmP13m0UPk65NGrl3Lg3VSBS37DHF1gma
+	 zNppWnzXl2CUFU5MqS2WiQQW45bZJANJogNseQbbNHo2eHXbLjudE0YZpy74zqciKkOuR
+	 lj8HCo4jEvwGSQ0E1Wet1WyD6Vq6c3Ppzv/P4GcPgJk7wIYsRHbz26NLLv+MB9WXjX5V/
+	 masujo5k2Rlg/ENzxEN5NOXHCLpzE+ru0C3ifxqGK+vqGdb8xRIWx14BgznqjiO+iekOC
+	 W6uE+hOhqvcSWW7Woxz6QypFdEKJzkkXpASCvAqDkx/fgLfWqyq1ewUGXo3NSIe4MLw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965147;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DP3J2JuBU3T9MAWwBf4HRTTnujfrOzorngfqBIqN4YY=;
-	b=sDZnApagT5XfhL/E6XmXDHsPye9SOSSNpDEl9hdjILMC0Tyohq2nM3rqcfxfG10GzsYs
-	 7cJVURpJBEcRl7wGaThIepbU77gYNU4DqjlU/ZRazFMaDi7L79hFA1fksrkBgJfr0TLGS
-	 b2FTqw4v3l7MSpZTS7hOE7/oop6gWqvISLBtWwn35xnI+Z+ZqtVbkMbdNPPBc4OyLwruh
-	 MXWScDlZvdbAh7zqzfFgUeyKT5CZxzu+UacK+ywlUztLO+GYjfaUwwWhxwdPX6hl/BX0F
-	 y+kCOk/f7n7rS/iDaabcSeYijUwaGsiNYnY6MM6vR03dc3b5hVhHTDpbiW4VpmVqqkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966035;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=7q0xuwrAnJwrA0tXzLO8nmHwIRZXIRLXsOPf8SSrJec=;
+	b=hDiEmun6HTbBzVuzMKT/EsHf9e9quwFFuuVPk6bJuEzo+AJoA+BJnVXNM0DA5JgGpIeZ
+	 EDVBovmktO0cZV8HZw8Lpanzm+7u4wEAWabrMijYZD6F25vhR3zzLNkK9F2xbzm2WR6d9
+	 SJFkP5AZnZLluvn7RvLGtSflx65SNJamiTJpy50I9daEaq3/nF68UujijoegP1gbz/rU+
+	 /fXo0UeqdtHTDWov9R08pWpGPQNaAX7/3bnh35q11TtxLhssc7/4L0htpSzqDK1SULt6R
+	 1p0xi6gst7uOxedCSnyHM+gSKgngRJJdC66KWq/eIVh6LXeTqixgu2Uhyt64l0G4RDw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XWnoE1GX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzmPc13i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5803D606A333
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 18:45:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5803D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE37606A31A;
+	Tue, 22 Dec 2026 19:00:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AE37606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XWnoE1GX
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso673662f8f.0
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 10:45:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797965146; cv=none;
-        d=google.com; s=arc-20260327;
-        b=omcf6b8EOGI6Wrevlqet4+xDTRc1ZOM9Vuv70KeuAR4c8wRNseNV2TfV68XjOQhRcw
-         /IxK2jimp4vDGHxEP3a5208YXdNSp6U2Nzq21CYchk4IJdkkE2QMRU6rIy7FdBtdj51C
-         dCQeBIhaWr5vxDLyjG7UYjsG84cXRxczpBiV77pzGRvq+0cIXv/D6n199ijiEroYpdOh
-         QQTX61pfvJ043lVSLv/Z+aIiVAnd7ZxZ9W5+OVqxcJLmaVSLHIXrAPOoAxE2dEczD/u2
-         iApSuX9FWWWSrGPqZlyQ2ef5y3nBfDbDaguM6Yl/lTWkx939vbmsbY0KL93xMKO9Ct/k
-         cTeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DP3J2JuBU3T9MAWwBf4HRTTnujfrOzorngfqBIqN4YY=;
-        fh=CRFhN7iT07L6RDIKhH0gbGNZrUsScxR2o+8ZvTg3tH0=;
-        b=mv3db1gJs4CeB3+8jpNJkJ1cfSaR6wfzjtr9ZWWnxR5gND/KpMclTk5cG3P3PXKA01
-         KihL23zgmUFiuhm12dR4vWRUdpdjvsz09cnP2NACZzEy/Ny95ernWRnUdLDUAVDPQSRP
-         vUXRU/f7sOnCKUtDxfENT019Vf40i8gS96ZDk7V+mTT0C7RL0rI6CtiUahG6zyEFcv5I
-         wdTenZP9LX67MeQAi9bc+IhK0kAyXF3tJNgjuVx1Tj0pDa/IKmJmDUK2DzvLYXzv0iKB
-         KVGvnH6jtiY9Gl/hJlDqkDH7MVnJCSeh8867weOMzOTJy4bH/v5xcAEyTtXRjEMpX+vC
-         HjeA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797965146; x=1798569946; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DP3J2JuBU3T9MAWwBf4HRTTnujfrOzorngfqBIqN4YY=;
-        b=XWnoE1GX6r69tuGqdBba5Ulb2pFiqW0hgjbvDpBEH9Y243N8ixoSWccaFGk+8MkfXm
-         xFKRJ7xjm/WvmTwA70SbXE5mPV9MkX4Cm85j58+HReqE3b5G20vaOie8xtfciEt1VU6J
-         apflMGO9DpDzBbKkpSKyOjTGDcboc+Y0PP2IkALdCiuKduZG5JEw5GkIaUB9c0MGLkqn
-         IBTukfzj9BU78F9EYXoIMA/WHeM2GrbjCpyUYe3AiNwOl1y1J68VcEabZ0+4zQosSve/
-         4zTCmwmGw2TMEr6WNyCpDzH3F7CCS7VKvk5LTDsy/oYXmNSEFnsr4P5tm/vWYTm+8bcq
-         kTQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797965146; x=1798569946;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DP3J2JuBU3T9MAWwBf4HRTTnujfrOzorngfqBIqN4YY=;
-        b=hZorzXu//KGtmhDKkky8d6oK5kO4gM6dxk6Y+zNY8InmlbXGJsOWKwvE370cRQX3y6
-         /Zqw4sDszwjIpUH+DeflhTzKXTBdH/fR83zwDZLY1TpGnJUVHZRXiVSg9EihqYcNgxQt
-         N7/Urj2Tr3Eqvia4XJyinZubpyqkTXLUe4mwHOiRWzJHqyrEzHnMxywboe0bjAD2twpe
-         TiB6p/OYK41jTfiU4RwsgUA/XwhPyNIB3ESopxSt5Lz6wLRpcWEc8ZDFKo5scMBT1gma
-         WaPBwDqWeXXLqDPRPmc3agFzOFuKC/LfY02iIyQpOw8uCup6qfaoZIYWNU/tIww2YN9D
-         wN6Q==
-X-Forwarded-Encrypted: i=1; AL+hErGeY04OrfuHFPdoXKBu+bkPOKxCoQ6EoYPja5YpGPyj9gAnPBi9fiHEyW9oOgn3r5W4X7w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMGrnqNj/l8VakcJs92f4nN+lozZrBFNwufVPZrqeF7S63i4KL
-	QJWV6aa1xrsDcUWEVUBX31h+VaxwQTJwh3fjsEtUyuqwlwXI5Drz1jv4T0jceO6mUWYltV+GHdw
-	YDdIzAj0IsYbsmmYUtF9ie4yzO3RwGLbyZTFn4RUm
-X-Gm-Gg: AZFdTZcoxPq3wOm+W88mE3AKRVpFx66QAThtvdBHw//OHlQBwY0JQ7P9cZx/DegRFcU
-	3PLOGfh7VP0O6pOy0AwnDVZAZIxyOy79CxioZcRjzvD2roQA/k5IIva9fUN9aTQVM4ZqpzpWG2y
-	anx9FysF4VSfqH2ZlqL9YxDsmxihu9N2TU7REwpdzV+6ZhwgQztlLmOtZlcojekAxGup1HOJcDt
-	7Fy6XVxtYs22FVp1vFIMKzCqsfMtyEUH477BFt5QC09pTvxe+Cw4eYfIKdGeu+swEozwee4UapE
-	EThdick7YG4aoednQjCv+jSg/HdFH1Y5UWWSUHkro87rf7EyKQDiTlaF+ZTZi1T58CGLiiX5zv/
-	h9ywqtN/JNuQLJEOiDbbCSpQcm/DVz1N5ovHcM/quxIKNemAYL3j1SWtCb82Rrd5Rqf6a2Wq10W
-	DoBSkJHqoPuYpnKgzMhCYQqBX+0lI2rJ47DzupSiPz17jbe6+H
-X-Received: by 2002:a05:6000:4555:b0:4ce:4963:cbe3 with SMTP id
- ffacd0b85a97d-4effbcc8e12mr4230579f8f.17.1797965144909; Tue, 22 Dec 2026
- 10:45:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzmPc13i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797966034; x=1829502034;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=bbDw/PqbGJ4xAE7wQ9e5YYgVnxi5Vk6ePky0iWI42iI=;
+  b=nzmPc13iL6g50SkbzAfD+BXykgW3A+8h42tqPnPZGgaJZsmvdavoPLTy
+   M8lHapbczROM6d4qWsndEpaVSBxE8r40FpIGBBpVa6WfmfK2YD0hHivtL
+   EXLGuwoiRnyIv4ft/MXYYM0rJC6D1RvQIzmKml/BYUBviTawUIa0G6HaZ
+   HBCDyof/VRLxDAwXAeqS0fE3nAL4C8s732T9rghTGOjeD6UAIUaoUDa3r
+   ZlpOPP7vy0aaNC7QP7t8rDblAju9+9DK50FlXs1j8kK6n7Zgcmuk2hAAq
+   K7uQJy2x/LSH3aGeFDzMkILAiHNeaeRxJ5+3ITx5dXPjwNtzUwVwVGyRi
+   Q==;
+X-CSE-ConnectionGUID: DgEJraTQTMuKV5INW4et8Q==
+X-CSE-MsgGUID: tsamTo0wQCexQbhZdreZBQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="1839792"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="1839792"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 11:00:33 -0800
+X-CSE-ConnectionGUID: 76Gnu6p2SBW9IHvZ4yvTPQ==
+X-CSE-MsgGUID: fjj49NjpT7GPxEt8FIhCJw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19278234"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 11:00:34 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 11:00:33 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 11:00:33 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.47) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 11:00:32 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UuTfmV8gFyZP62eTDfMDr8fdO0Aj45upCbBAnBTs+aq0v5edUg/+Dcprn6en3lMMkfQLgOuKEvies9OxHG6wXfCAZE0jwVEDLUCYhmn7dXgMLVqjeApYXxSjIB7MVGf/PS2857aDRISn3/3VycE8xb8IDXnHyy1EgwBYE1mAa6sl8Ch2B8III4vMquPjKQ6JLzMmyGNMm4ovkL/jcd3ZvQJ6bD7tgy/Y3NNB8ZogOqzRkyubWi8+7l11Pjk+nCOPHvkwknt4IhUFHARtF9CUOC8mPSmkGHn2Wzl/8z+G+snKXeYFUg0orcRDJtfNUrM3EFQJRpVnpet5CN361EfSRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7q0xuwrAnJwrA0tXzLO8nmHwIRZXIRLXsOPf8SSrJec=;
+ b=n39Ii/SYeCYYKvCPCut5NZ3gXaK1K47o62nPNlivJG2JSXmQGKRvF5mdKkvV7XU2DnKXVp7ZOUEOpgU7l43KqQ++lyUNtyeATkRjKZ7EMheYKoG9zjsbU4eaM3ZbBCht6wkJq/gXlidGoyr9t3JMYOtQgGhjxKHkYMJHD7/ge7lkxEQ12hDeF6j8edSGi3pP7Ib35e/odk0w8ZCXGlxhJ0J3rW2NpBH4fnCPUk3Da0pO7kPdm2KFaPmPsJ5zNkMx88r/X5uKLdz946a7tGN7EhZOK0pHP20pfBRomL4nmiYrucHR91faWRKo1yQV6WOIyIRNEhkpHXYNyGf28HotXA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV2PR11MB868673.namprd11.prod.outlook.com
+ (2603:10b6:408:422::13) by SJ0PR11MB8272.namprd11.prod.outlook.com
+ (2603:10b6:a03:47d::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 19:00:11 +0000
+Received: from LV2PR11MB868673.namprd11.prod.outlook.com
+ ([fe80::5bfd:6afe:a9db:b7de]) by LV2PR11MB868673.namprd11.prod.outlook.com
+ ([fe80::5bfd:6afe:a9db:b7de%7]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 19:00:10 +0000
+Date: Tue, 22 Dec 2026 19:59:59 +0100
+From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+To: Graeme Smecher <gsmecher@t0.technology>
+CC: <intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>,
+	<bpf@vger.kernel.org>, Tony Nguyen <anthony.l.nguyen@intel.com>, "Przemek
+ Kitszel" <przemyslaw.kitszel@intel.com>, Jacob Keller
+	<jacob.e.keller@intel.com>, Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Michal Kubiak <michal.kubiak@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Alexei
+ Starovoitov" <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+	"Jesper Dangaard Brouer" <hawk@kernel.org>, John Fastabend
+	<john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>
+Subject: Re: [PATCH iwl-net v2] ice: set the Rx buffer length of AF_XDP rings
+Message-ID: <ayrIr4DPByXTjzfl@boxer>
+References: <20261218190250.53230-2-gsmecher@t0.technology>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218190250.53230-2-gsmecher@t0.technology>
+X-ClientProxiedBy: DU2PR04CA0182.eurprd04.prod.outlook.com
+ (2603:10a6:10:28d::7) To LV2PR11MB868673.namprd11.prod.outlook.com
+ (2603:10b6:408:422::13)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,413 +139,121 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222001432.2966576-1-weihsu@google.com> <aynQ0gwcyI9qBzrD@google.com>
-In-Reply-To: <aynQ0gwcyI9qBzrD@google.com>
-From: Wei-chung Hsu <weihsu@google.com>
-Date: Tue, 22 Dec 2026 10:45:32 -0800
-X-Gm-Features: Aa3M54rKRitjS-pzfuyibAyKIyXeg5f1bEP8hLB3RcnJehEBBbOVOG2Y8bQtUEI
-Message-ID: <CAAaw+0W9d4mU3iOVZYCCqcX9-8+3VTNGPLWygC0nrnWES8n6-A@mail.gmail.com>
-Subject: Re: [PATCH bpf-next] bpf, arm32: Implement 32- and 64-bit BPF_ATOMIC JIT
-To: Kuan-Wei Chiu <visitorckw@gmail.com>
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Russell King <linux@armlinux.org.uk>, 
-	Puranjay Mohan <puranjay@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR11MB868673:EE_|SJ0PR11MB8272:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8a6702b2-c006-4905-96bb-08df605dcd6f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|22082099003|18002099003|10067099003|261022105027099003|261026121527099003|261028144727099003|261026140227099003|261021135927099003|261102123227099003|261021121427099003|261009223027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: m7/cMeiOP8lQe2p2RShpWsDYsp96uKKiSoQxaW0+pCdusT089fSx46/71CnltyP42aQ6AnuOXVLiX7GLoLrFt1AqVNeZKjPUIMGTf5OA2cXiKUxCXrodh5fNZfRyhPiC2TuTLsuwI9HIBfpS7U4lUiseOB5gGP6R7P+kcsvummwcsRZev1Na+LWBtXavMqoJUlKXgLrrRPJvwGh0DaEKxQQdh17maR8NfzV1o/nvM09PXX9c6r+YxosiFE0+65yov8lZoexEbbI4k5gkGlRCX+2vgsJlJwRuDAoWrcTSHibceN4t9+Q1kRU9Y1H0C4XhuS9FXAiDpPGzgGmF6WJab9KQ4F4480A+gvWyUpfkLPiUcPWV5IzZ13xhuD9Q2P0Ae2rFIhwAqSozbXsbgh9FvqyxHo/Gyez1b51hUXsKR8Fnis8xd8PqSabslaMrwCiZaa/pmFiZ1le9eZ7F7u5ohRdnrsDFTB1dnU2NapsVQ4WmSUJN2LvVwhgRbVTcPkb+6m/Ilwykipz8mREOXqyVVlddBbxDOvouLBWmjNCpijdBZvjImtjaV5Liod44teHDNrmhqdXHF6iao7hQenIRZiwdNGBTvIw+luaOiw6eD5RCMGqz6GtiL06gzIiC575j
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB868673.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261021135927099003)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Dv4sCE4XfMpG36eOWD91zQMMMiHlMeygf99zWR1eO2Rl4oefp8shnRhXqD2Q?=
+ =?us-ascii?Q?TlbtoUCJMm0EU2S1lXvK0vtqFr6ogg8uJVOFp03TJPVBc+Yudy7alGBfdqma?=
+ =?us-ascii?Q?+wdDgjimaQHlHRhh3DioKk2p9ajv9OsFv2Cfqvi/SE+QZC6xB3K0i3f2wEkE?=
+ =?us-ascii?Q?92yc+/aDOuNhMN9PXpFQE54mOTz2jz6g9dvJQfOA4Wfmf/byuFGXKsX779j/?=
+ =?us-ascii?Q?Q4pbK73I11CXFzUBJbNp+ga5EYpvYT+bXRcoLpbHL8KSBiTMJnnQBSgU3j8W?=
+ =?us-ascii?Q?Kr1U0kF4coCpP4Io/O3y50D9ZEaYrAXf8daO8H+yxIcT3UQgsk6lyzUmfBid?=
+ =?us-ascii?Q?SOyNcHdIeGf6uL+OfRMVEa/OXtxUZ57ItE6quX09/6+j0M/hV2DXAeOOV4ih?=
+ =?us-ascii?Q?jV9eMoRQome9Bq+IZNIGOwwQCaDZUHvHqizI1kFL9HaND5tsTbZnbxe7pHAZ?=
+ =?us-ascii?Q?c/+gbtcvSZWxsLAXt/elLF+AROqInS0SoJ4BOIINKx6e/UtuWwm96RP3r0CQ?=
+ =?us-ascii?Q?IyD/9m7YX90s/6IPk/3K7rvIlLH1Ryzp3KSCc2Lyf/DJEqDOaryQByBvGs4Y?=
+ =?us-ascii?Q?K05w2zBfbawMMtzKbixkWY+eSgA/ChSJbbf/fwa90YW8K1KWQO6/pSvPFHKD?=
+ =?us-ascii?Q?Cu3dXWYUIlC8zwWFdiXqqvnvqkwWAd3VTkrPOrupzXk+S59b/2w24aPhL5P0?=
+ =?us-ascii?Q?SsDfYmk+rwsOwHVf+IoaowvbRN5pXpeKunwyoeTYPCMgDpgbTMFVE4Ab1xe8?=
+ =?us-ascii?Q?/ykNM9M45NM2yj33H3gDiElozq5A0CbUoAM8KCV/xKZUQqNy5ojAmkLOnFGg?=
+ =?us-ascii?Q?IK7vDZWLQmKqVCuTJQfzoGJXKGg6vsjBazhKTH+sdIwEB6N2Cp/D+aJjDoJ3?=
+ =?us-ascii?Q?x8uZM9Aj7hMK9xlTNoDFWIuFiAqjCwp3mtZq1AYrgXJi7HU9wQYNN88IStO6?=
+ =?us-ascii?Q?Sdo0f1ykf3FB2st/6hAWZZm9Ttd7yntG1MYd3T4g/eBhAjzL0TGB/UeKYSKa?=
+ =?us-ascii?Q?M7OpQTCitWNLVIdGeY3LkNlzI4qQbV5PkFlIvEaz97299wwRlJklktuuPyBh?=
+ =?us-ascii?Q?KcInbHHIvAtJYmw0nhlLELnNBH/PSQRGV0UNIgl55Fy3XOzGLedy5b7zwOnN?=
+ =?us-ascii?Q?mOrb2ijxglv0zo9P+NTVG0pT8Ha7koBRL63CSRZ62PuZ72HZ5ZnzKggP7dcn?=
+ =?us-ascii?Q?RHD6SiRasdXo4M1RoSdK8qgvMKNjodjomWYq+I83uUw0aLroR2u941cB1M3y?=
+ =?us-ascii?Q?uPkcUcQrv50asdx00uFU1QmaCyvjuoDOoML9qXaWFgs4+cmEPNILTRvt4G52?=
+ =?us-ascii?Q?SOZO8MR0AwbS3YJZFDqTtQqaghd+IZe+QOdzbgxvXVYZQsYaoPGX081yBfCv?=
+ =?us-ascii?Q?WlNLoQbmMomCA7trccDE6hfQHnFin25nixxYGX2OZ5O/hzbBXjkO7f/M8Grg?=
+ =?us-ascii?Q?Aq0La23GUclx5FOJyDEum+skYvk/MG+9Eut5J5p0A/UJyx03W/KJPRTfnFQL?=
+ =?us-ascii?Q?Rox+MLBZ+uX9UMnpbDKOX6aGXmyTlvmOv1GuaTcWQDS9SqPr9AA/OLqR/w+8?=
+ =?us-ascii?Q?E0DixCIscwLhvndUIpinnQIegjhLiHtsUdP5jU/pAlTV73AdgHnN0I8a3qBw?=
+ =?us-ascii?Q?Gy8L/OWlmGLNb2uXQ2NQVkEXFLBnuxLQbgcimsbl68tcNLWvmPWP5oHeeUcX?=
+ =?us-ascii?Q?O7QIlZdQIs6fHTZeW3lPr6UJZWQ8+WvXpaw3V6DHkK1MBfk+PWCnYdGiTzE3?=
+ =?us-ascii?Q?rL1OoSxRSOqqN6+TPxN1K2Enq/hR0qw=3D?=
+X-Exchange-RoutingPolicyChecked: Rvt45UtLmV3rv2VpMIlgRxAwaF+/uZJXDAgITFHDj4MoFlWhgKlA1DYayyKy5WQnWKbfpkLOqUi8p0d2tc10f7HiEomFjVkuGcKJCyllftbRUNcZ/cwfJihDz2aXRQkWIVJaJi3T3ALUaxHNz3m8fkyrgQKkB5dv4FNinZWRl7XxvnwOIyg90nSsDAO7JAXMXQ+A5DcRW4JD3YzAarZnVJM/+1UvPqOTuqIWseX/gMGvsriJhstn3ZPwl+qR6LrNX7hb4Jyur/vnWwzYm5mqdOt7U0DKpsx26Qm9oBzFYxTu7s4dWQGYDQfFMjokWeWvhDVHSUDLYic06yRmluUAxg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8a6702b2-c006-4905-96bb-08df605dcd6f
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB868673.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 19:00:10.5956
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 04bL065u9EOJTOYkROBrDUEgrg3tl6Msd6HkqaUuiAj168fCNvQ+SeZ2kxGXnvcVL5V45iNwkzzQkpis4exPXgOArp5y1rtYQTfDhJpxbPQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB8272
+X-OriginatorOrg: intel.com
 
-On Mon, Dec 21, 2026 at 5:22=E2=80=AFPM Kuan-Wei Chiu <visitorckw@gmail.com=
-> wrote:
->
-> Hi Wei-chung,
->
-> On Tue, Dec 22, 2026 at 12:14:31AM +0000, Wei-chung Hsu wrote:
-> > Implement BPF_STX | BPF_ATOMIC | BPF_W and BPF_STX | BPF_ATOMIC | BPF_D=
-W
-> > (BPF_ADD, BPF_AND, BPF_OR, BPF_XOR with and without BPF_FETCH, BPF_XCHG=
-,
-> > and BPF_CMPXCHG) in arch/arm/net/bpf_jit_32.c. Unhandled atomic opcodes
-> > (such as BPF_LOAD_ACQ / BPF_STORE_REL) continue to fall through to
-> > notyet.
-> >
-> > Use C atomic32/atomic64 wrapper helpers matching the existing
-> > jit_udiv64 / jit_mod64 helper pattern in arch/arm/net/bpf_jit_32.c (and
-> > similar to MIPS32's emit_atomic_r64() helper calls). Dispatching via C
-> > helpers covers all 32-bit ARM sub-architectures uniformly (ARMv5/ARMv6
-> > with CONFIG_GENERIC_ATOMIC64, ARMv6K/ARMv7-A ldrex/strex and
-> > ldrexd/strexd, SMP/UP barriers, OABI/EABI, and Thumb-2 interworking)
-> > without duplicating sub-arch assembly loops in the JIT.
->
-> Hmm, I'm curious how much divergence there would actually be across
-> sub-arches if we emitted native instructions directly. IIUC, jit_udiv64
-> and MIPS32's emit_atomic_r64() use helpers because those 32 bit
-> platforms don't have straightforward native 64 bit instructions for
-> those operations.
->
-> Regards,
-> Kuan-Wei
->
-> >
-> > Non-fetching atomics (BPF_ADD/AND/OR/XOR without BPF_FETCH) dispatch to
-> > atomic_*() / atomic64_*() instead of atomic*_fetch_*() to avoid
-> > unnecessary full memory barriers (dmb ish) on counter updates.
-> > jit_atomic64_cmpxchg() takes (u64 old, u64 new_val, atomic64_t *ptr) so
-> > both 64-bit arguments occupy r0:r1 and r2:r3 and ptr sits at [sp+0]
-> > identically under EABI and OABI while keeping sp 8-byte aligned.
-> >
-> > Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
-> > CONFIG_BPF_JIT_ALWAYS_ON=3Dy:
-> > - Verified all 20 32-bit and 64-bit BPF_ATOMIC operations, positive and
-> >   negative imm8m offsets (+16, -8), non-imm8m offset (+1032), R0
-> >   aliasing, and stacked registers on bpf-next via BPF_PROG_TEST_RUN
-> >   (29/29 passed).
-> > - Also verified all 148 BPF_ATOMIC vectors in Linux 7.3's test_bpf.ko
-> >   (basic ops, side effects, 32-bit src zext preservation, all register
-> >   combinations, and all operand magnitudes): 148/148 jited:1 PASS.
-> > - Compile-tested arch/arm/net/bpf_jit_32.o with W=3D1 across ARMv7 (ARM=
-,
-> >   Thumb-2, UP, CONFIG_FRAME_POINTER) and ARMv5 (multi_v5_defconfig with
-> >   CONFIG_GENERIC_ATOMIC64=3Dy).
-> >
-> > Signed-off-by: Wei-chung Hsu <weihsu@google.com>
-> > ---
-> >  arch/arm/net/bpf_jit_32.c | 245 +++++++++++++++++++++++++++++++++++++-
-> >  1 file changed, 244 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
-> > index 16ae9c435..b728cf41c 100644
-> > --- a/arch/arm/net/bpf_jit_32.c
-> > +++ b/arch/arm/net/bpf_jit_32.c
-> > @@ -7,6 +7,7 @@
-> >   * Copyright (c) 2011 Mircea Gherzan <mgherzan@gmail.com>
-> >   */
-> >
-> > +#include <linux/atomic.h>
-> >  #include <linux/bpf.h>
-> >  #include <linux/bitops.h>
-> >  #include <linux/compiler.h>
-> > @@ -256,6 +257,111 @@ static s64 jit_smod64(s64 dividend, s64 divisor)
-> >       return dividend - q * divisor;
-> >  }
-> >
-> > +/* Wrappers for 32-bit and 64-bit eBPF atomic operations */
-> > +static void jit_atomic32_add(u32 val, atomic_t *ptr)
-> > +{
-> > +     atomic_add(val, ptr);
-> > +}
-> > +
-> > +static void jit_atomic32_and(u32 val, atomic_t *ptr)
-> > +{
-> > +     atomic_and(val, ptr);
-> > +}
-> > +
-> > +static void jit_atomic32_or(u32 val, atomic_t *ptr)
-> > +{
-> > +     atomic_or(val, ptr);
-> > +}
-> > +
-> > +static void jit_atomic32_xor(u32 val, atomic_t *ptr)
-> > +{
-> > +     atomic_xor(val, ptr);
-> > +}
-> > +
-> > +static u32 jit_atomic32_fetch_add(u32 val, atomic_t *ptr)
-> > +{
-> > +     return (u32)atomic_fetch_add(val, ptr);
-> > +}
-> > +
-> > +static u32 jit_atomic32_fetch_and(u32 val, atomic_t *ptr)
-> > +{
-> > +     return (u32)atomic_fetch_and(val, ptr);
-> > +}
-> > +
-> > +static u32 jit_atomic32_fetch_or(u32 val, atomic_t *ptr)
-> > +{
-> > +     return (u32)atomic_fetch_or(val, ptr);
-> > +}
-> > +
-> > +static u32 jit_atomic32_fetch_xor(u32 val, atomic_t *ptr)
-> > +{
-> > +     return (u32)atomic_fetch_xor(val, ptr);
-> > +}
-> > +
-> > +static u32 jit_atomic32_xchg(u32 val, atomic_t *ptr)
-> > +{
-> > +     return (u32)atomic_xchg(ptr, val);
-> > +}
-> > +
-> > +static u32 jit_atomic32_cmpxchg(u32 old, u32 new_val, atomic_t *ptr)
-> > +{
-> > +     return (u32)atomic_cmpxchg(ptr, old, new_val);
-> > +}
-> > +
-> > +static void jit_atomic64_add(u64 val, atomic64_t *ptr)
-> > +{
-> > +     atomic64_add(val, ptr);
-> > +}
-> > +
-> > +static void jit_atomic64_and(u64 val, atomic64_t *ptr)
-> > +{
-> > +     atomic64_and(val, ptr);
-> > +}
-> > +
-> > +static void jit_atomic64_or(u64 val, atomic64_t *ptr)
-> > +{
-> > +     atomic64_or(val, ptr);
-> > +}
-> > +
-> > +static void jit_atomic64_xor(u64 val, atomic64_t *ptr)
-> > +{
-> > +     atomic64_xor(val, ptr);
-> > +}
-> > +
-> > +static u64 jit_atomic64_fetch_add(u64 val, atomic64_t *ptr)
-> > +{
-> > +     return (u64)atomic64_fetch_add(val, ptr);
-> > +}
-> > +
-> > +static u64 jit_atomic64_fetch_and(u64 val, atomic64_t *ptr)
-> > +{
-> > +     return (u64)atomic64_fetch_and(val, ptr);
-> > +}
-> > +
-> > +static u64 jit_atomic64_fetch_or(u64 val, atomic64_t *ptr)
-> > +{
-> > +     return (u64)atomic64_fetch_or(val, ptr);
-> > +}
-> > +
-> > +static u64 jit_atomic64_fetch_xor(u64 val, atomic64_t *ptr)
-> > +{
-> > +     return (u64)atomic64_fetch_xor(val, ptr);
-> > +}
-> > +
-> > +static u64 jit_atomic64_xchg(u64 val, atomic64_t *ptr)
-> > +{
-> > +     return (u64)atomic64_xchg(ptr, val);
-> > +}
-> > +
-> > +/*
-> > + * Keep both u64 arguments first so old sits in r0:r1, new_val sits in
-> > + * r2:r3, and ptr is passed at [sp+0] identically under both EABI and =
-OABI.
-> > + */
-> > +static u64 jit_atomic64_cmpxchg(u64 old, u64 new_val, atomic64_t *ptr)
-> > +{
-> > +     return (u64)atomic64_cmpxchg(ptr, old, new_val);
-> > +}
-> > +
-> >  static inline void _emit(int cond, u32 inst, struct jit_ctx *ctx)
-> >  {
-> >       inst |=3D (cond << 28);
-> > @@ -1490,6 +1596,140 @@ static inline void emit_push_r64(const s8 src[]=
-, struct jit_ctx *ctx)
-> >       emit(ARM_PUSH(reg_set), ctx);
-> >  }
-> >
-> > +static int emit_a32_atomic(const s8 dst[], const s8 src[], s16 off, s3=
-2 imm,
-> > +                        bool is_dw, struct jit_ctx *ctx)
-> > +{
-> > +     const s8 *tmp =3D bpf2a32[TMP_REG_1];
-> > +     const s8 *tmp2 =3D bpf2a32[TMP_REG_2];
-> > +     const s8 *rs;
-> > +     s8 rd32;
-> > +     u32 fn;
-> > +
-> > +     switch (imm) {
-> > +     case BPF_ADD:
-> > +             fn =3D is_dw ? (u32)jit_atomic64_add : (u32)jit_atomic32_=
-add;
-> > +             break;
-> > +     case BPF_ADD | BPF_FETCH:
-> > +             fn =3D is_dw ? (u32)jit_atomic64_fetch_add :
-> > +                          (u32)jit_atomic32_fetch_add;
-> > +             break;
-> > +     case BPF_AND:
-> > +             fn =3D is_dw ? (u32)jit_atomic64_and : (u32)jit_atomic32_=
-and;
-> > +             break;
-> > +     case BPF_AND | BPF_FETCH:
-> > +             fn =3D is_dw ? (u32)jit_atomic64_fetch_and :
-> > +                          (u32)jit_atomic32_fetch_and;
-> > +             break;
-> > +     case BPF_OR:
-> > +             fn =3D is_dw ? (u32)jit_atomic64_or : (u32)jit_atomic32_o=
-r;
-> > +             break;
-> > +     case BPF_OR | BPF_FETCH:
-> > +             fn =3D is_dw ? (u32)jit_atomic64_fetch_or :
-> > +                          (u32)jit_atomic32_fetch_or;
-> > +             break;
-> > +     case BPF_XOR:
-> > +             fn =3D is_dw ? (u32)jit_atomic64_xor : (u32)jit_atomic32_=
-xor;
-> > +             break;
-> > +     case BPF_XOR | BPF_FETCH:
-> > +             fn =3D is_dw ? (u32)jit_atomic64_fetch_xor :
-> > +                          (u32)jit_atomic32_fetch_xor;
-> > +             break;
-> > +     case BPF_XCHG:
-> > +             fn =3D is_dw ? (u32)jit_atomic64_xchg : (u32)jit_atomic32=
-_xchg;
-> > +             break;
-> > +     case BPF_CMPXCHG:
-> > +             fn =3D is_dw ? (u32)jit_atomic64_cmpxchg :
-> > +                          (u32)jit_atomic32_cmpxchg;
-> > +             break;
-> > +     default:
-> > +             return -EFAULT;
-> > +     }
-> > +
-> > +     rd32 =3D arm_bpf_get_reg32(dst_lo, tmp[1], ctx);
-> > +     if (off !=3D 0) {
-> > +             int off_imm =3D off > 0 ? imm8m(off) : imm8m(-(s32)off);
-> > +
-> > +             if (off_imm >=3D 0) {
-> > +                     emit(off > 0 ? ARM_ADD_I(tmp[1], rd32, off_imm) :
-> > +                                    ARM_SUB_I(tmp[1], rd32, off_imm), =
-ctx);
-> > +             } else {
-> > +                     emit_a32_mov_i(tmp[0], off, ctx);
-> > +                     emit(ARM_ADD_R(tmp[1], rd32, tmp[0]), ctx);
-> > +             }
-> > +     } else if (rd32 !=3D tmp[1]) {
-> > +             emit(ARM_MOV_R(tmp[1], rd32), ctx);
-> > +     }
-> > +
-> > +     if (is_dw) {
-> > +             rs =3D arm_bpf_get_reg64(src, tmp2, ctx);
-> > +             if (rs !=3D tmp2) {
-> > +                     emit(ARM_MOV_R(tmp2[1], rs[1]), ctx);
-> > +                     emit(ARM_MOV_R(tmp2[0], rs[0]), ctx);
-> > +             }
-> > +     } else {
-> > +             s8 rs32 =3D arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
-> > +
-> > +             if (rs32 !=3D tmp2[1])
-> > +                     emit(ARM_MOV_R(tmp2[1], rs32), ctx);
-> > +     }
-> > +
-> > +     emit(ARM_PUSH(CALLER_MASK), ctx);
-> > +
-> > +     if (imm =3D=3D BPF_CMPXCHG) {
-> > +             if (is_dw) {
-> > +                     emit(ARM_MOV_R(ARM_R2, tmp2[1]), ctx);
-> > +                     emit(ARM_MOV_R(ARM_R3, tmp2[0]), ctx);
-> > +                     /*
-> > +                      * tmp[1] (r6) < tmp[0] (r7), so pushing both pla=
-ces
-> > +                      * ptr at [sp+0] and keeps sp 8-byte aligned acro=
-ss
-> > +                      * EABI and OABI.
-> > +                      */
-> > +                     emit(ARM_PUSH(BIT(tmp[1]) | BIT(tmp[0])), ctx);
-> > +             } else {
-> > +                     emit(ARM_MOV_R(ARM_R1, tmp2[1]), ctx);
-> > +                     emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
-> > +             }
-> > +     } else {
-> > +             if (is_dw) {
-> > +                     emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
-> > +                     emit(ARM_MOV_R(ARM_R1, tmp2[0]), ctx);
-> > +                     emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
-> > +             } else {
-> > +                     emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
-> > +                     emit(ARM_MOV_R(ARM_R1, tmp[1]), ctx);
-> > +             }
-> > +     }
-> > +
-> > +     emit_mov_i(ARM_IP, fn, ctx);
-> > +     emit_blx_r(ARM_IP, ctx);
-> > +     if (is_dw && imm =3D=3D BPF_CMPXCHG)
-> > +             emit(ARM_ADD_I(ARM_SP, ARM_SP, 8), ctx);
-> > +
-> > +     if (imm & BPF_FETCH) {
-> > +             emit(ARM_MOV_R(tmp2[1], ARM_R0), ctx);
-> > +             if (is_dw)
-> > +                     emit(ARM_MOV_R(tmp2[0], ARM_R1), ctx);
-> > +             else if (!ctx->prog->aux->verifier_zext)
-> > +                     emit(ARM_MOV_I(tmp2[0], 0), ctx);
-> > +     }
-> > +
-> > +     emit(ARM_POP(CALLER_MASK), ctx);
-> > +
-> > +     if (imm & BPF_FETCH) {
-> > +             const s8 *ret_reg =3D (imm =3D=3D BPF_CMPXCHG) ?
-> > +                                 bpf2a32[BPF_REG_0] : src;
-> > +             if (is_dw) {
-> > +                     arm_bpf_put_reg64(ret_reg, tmp2, ctx);
-> > +             } else {
-> > +                     arm_bpf_put_reg32(ret_reg[1], tmp2[1], ctx);
-> > +                     if (!ctx->prog->aux->verifier_zext)
-> > +                             arm_bpf_put_reg32(ret_reg[0], tmp2[0], ct=
-x);
-> > +             }
-> > +     }
-> > +
-> > +     return 0;
-> > +}
-> > +
-> >  static void build_prologue(struct jit_ctx *ctx)
-> >  {
-> >       const s8 arm_r0 =3D bpf2a32[BPF_REG_0][1];
-> > @@ -1866,7 +2106,10 @@ static int build_insn(const struct bpf_insn *ins=
-n, struct jit_ctx *ctx)
-> >       /* Atomic ops */
-> >       case BPF_STX | BPF_ATOMIC | BPF_W:
-> >       case BPF_STX | BPF_ATOMIC | BPF_DW:
-> > -             goto notyet;
-> > +             if (emit_a32_atomic(dst, src, off, imm,
-> > +                                 BPF_SIZE(code) =3D=3D BPF_DW, ctx))
-> > +                     goto notyet;
-> > +             break;
-> >       /* STX: *(size *)(dst + off) =3D src */
-> >       case BPF_STX | BPF_MEM | BPF_W:
-> >       case BPF_STX | BPF_MEM | BPF_H:
-> > --
-> > 2.98.0.rc2.307.g244b56dba8-goog
-> >
-> >
+On Fri, Dec 18, 2026 at 12:02:51PM -0700, Graeme Smecher wrote:
+> Since the commit below, rx_buf_len is not set for a ring with an XSK pool,
+> and the NIC uses the value left by the page pool: 3712 bytes instead of
+> 3456 for 4K chunks. Multi-buffer packets then use the tailroom reserved
+> for the shared info, where xsk_buff_add_frag() can overwrite packet data.
 
-Hi Kuan-Wei,
+I think this description is out of date now as we merged Bjorn's set where
+we move the skb_shared_info storage onto xdp_rxq_info.
 
-On Mon, Dec 21, 2026 at 5:22 PM Kuan-Wei Chiu <visitorckw@gmail.com> wrote:
-> Hmm, I'm curious how much divergence there would actually be across
-> sub-arches if we emitted native instructions directly. IIUC, jit_udiv64
-> and MIPS32's emit_atomic_r64() use helpers because those 32 bit
-> platforms don't have straightforward native 64 bit instructions for
-> those operations.
+https://lore.kernel.org/netdev/20261210075229.2611142-5-bjorn@kernel.org/
 
-Good question. On 32-bit ARM there are three distinct sub-arch atomic
-implementations in arch/arm/include/asm/atomic.h:
+Can you update the commit message accordingly and send v3?
 
-- ARMv5 (< v6): no ldrex/strex at all (uses raw_local_irq_save/restore
-  for 32-bit and CONFIG_GENERIC_ATOMIC64 hashed spinlocks for 64-bit,
-  similar to MIPS32's non-ll/sc fallback emit_atomic_r32()).
-- Base ARMv6 (CPU_V6): 32-bit ldrex/strex with mcr p15 barriers, but no
-  64-bit ldrexd/strexd (still CONFIG_GENERIC_ATOMIC64).
-- ARMv6K / ARMv7+: 32-bit ldrex/strex and 64-bit ldrexd/strexd with
-  dmb ish under CONFIG_SMP (or no barrier on UP / SMP_ON_UP).
+pw-bot: cr
 
-In addition, arch/arm/net/bpf_jit_32.h currently has no ldrex/strex/
-ldrexd/strexd/dmb/mcr encoders, and native 64-bit BPF_CMPXCHG needs
-three 64-bit even/odd register pairs live simultaneously (old, new,
-loaded) plus the address and strexd status register (8 GPRs), which
-exceeds the two scratch pairs (TMP_REG_1/TMP_REG_2) without spilling
-registers anyway.
-
-That said, emitting native ldrex/strex inline for 32-bit BPF_W atomics
-on ARMv7+ (keeping the C helpers as the fallback for ARMv5, ARMv6, and
-64-bit ops, similar to MIPS32's cpu_has_llsc split) is definitely
-feasible as a follow-up optimization if profiling warrants it. Starting
-with uniform C helpers keeps initial BPF_ATOMIC support compact across
-all ARM sub-architectures.
-
-(I will also address the sashiko-bot finding on bpf_insn_maybe_misaligned()
-for PTR_TO_MEM atomics in v2.)
-
-Thanks,
-Wei-chung
+> 
+> With smaller chunks or with UMEM headroom, the NIC can also write past the
+> end of the chunk.
+> 
+> With 64K pages, chunks can be larger than what the NIC supports. Limit the
+> length, as for the page pool.
+> 
+> Tested on E810 by receiving 60 to 9014 byte frames, without and with 256
+> bytes of UMEM headroom.
+> 
+> Fixes: 3a4f419f7509 ("ice: drop page splitting and recycling")
+> Cc: stable@vger.kernel.org
+> Reported-by: Alexei Starovoitov <ast@kernel.org>
+> Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+> Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
+> ---
+> AI assisted (Opus 5.5).
+> 
+> Independent of my other AF_XDP fixes, can be applied in any order.
+> 
+> v2:
+> - Limit the length to what the NIC supports, for 64K pages.
+> - Don't cite 4c75f44bd87d, which isn't in net.
+> - Kept Aleksandr's Reviewed-by; the only code change is the limit.
+> 
+> v1: https://lore.kernel.org/r/20261217184937.29985-2-gsmecher@t0.technology
+> 
+>  drivers/net/ethernet/intel/ice/ice_base.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/intel/ice/ice_base.c b/drivers/net/ethernet/intel/ice/ice_base.c
+> index 3c44e112acf96..9a359dcadf7be 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_base.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_base.c
+> @@ -673,6 +673,10 @@ static int ice_vsi_cfg_rxq(struct ice_rx_ring *ring)
+>  		if (ring->xsk_pool) {
+>  			u32 frag_size =
+>  				xsk_pool_get_rx_frag_step(ring->xsk_pool);
+> +
+> +			ring->rx_buf_len =
+> +				min(xsk_pool_get_rx_frame_size(ring->xsk_pool),
+> +				    LIBIE_MAX_RX_BUF_LEN);
+>  			err = __xdp_rxq_info_reg(&ring->xdp_rxq, ring->netdev,
+>  						 ring->q_index,
+>  						 ring->q_vector->napi.napi_id,
+> 
+> base-commit: 484e57d2728ce26614e362891e2567e84245eab3
+> -- 
+> 2.47.3
+> 
+> 
