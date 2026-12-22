@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974702;
-	b=ObrrGt6X9KMdWeIQ8QRWyj99ByS4x7mho6qiuX4jrU9w9bqYxI82+SrSJg1hZV/1JW+3
-	 ZsHyQn/qmc8Kdv5a7ss9oiiiTmsd3mI5ghtyiLw9VTEYN/DspMzxdAzlZePTXa4RxoDyh
-	 r4SiWen/6M+k0rH2Rvug1o1JjPhPWeGlwn2pnXxJbHOaVB/0qwQPlyKb01rIYu+ios6ai
-	 aE5y0COKXP8uTz+nG/ZJHnaH/PkL+yofSqJIAwse8JuCZDdeoQI/yqmWC4Zm3imkLuXRQ
-	 xF0Udn37VLbrZUYAzZDFI15T1WQO9jwptllUnXuRhg70zGD36eL/dnb0iXWqBNTOZcw==
+	t=1797974873;
+	b=3pkxbAVx49J4lSv9luKf0j6ZHPqqAH4MxlHgRGCbAXec5kuE4N7qGWIVHx94FCLT0DjT
+	 uq7oSnOtbU1Cosz2cdZ2kWYMWK8P82rYV3Q+lq9rWKB+rIFCDTTWHz4S7jNreGBtr7qfp
+	 QI7357zkTKQxcyPnVUH7MVXfUOgAgWF9Lagoi9FtlariwesQvDCw7pTGk8fYxkUwD9mlU
+	 npLuC5bSyb5wYl4kJZr60YH4AeNcB1Ndjcih38pvszciC+8rjueZ9nDUL8wzailsstxLg
+	 62onfkfKrrDG1fGeitrRkrgN0vAxpCUkPqadJpTOPCTcRbGFKH7Ms2l4SRryF0NRuYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974873;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=XrBri0ld6L6q/k8omY5/wpIeIw2TY/1nRGXpHIKh9dI=;
-	b=4j4kRpEojzIG0urZvGXw0UgEA/sNl1qAfMOkpKaZrB8Pg4nK5sEe2wFjrC+MsWl9EWBP
-	 tdRAVbGdvbWjp8eaT74hYsbKN0dKkIrPGfJWJJ/wk3UT86sv8rmMx6f+IrewMaK3RBde7
-	 8lZkz1a4LBCR39br8HPL2jBCqUGXWIK9zj4YM+XA2ysDo9tR95RPVhkuBT9/E8qzyDw9w
-	 QUFOuyE0SuovgIba7j4H2rgsdJyyA7Owwh8NRA93fr7iOxA0aolS8ih/2VX/bEty4YcEH
-	 vKlax9AaEQZJ7Hhj3eUhf4t1K3vs11BzzlpVRyafIPEioeGoQ+y7hvYXsbVlOOgXHRw==
+	bh=orXJUfEgTivDxZIIiGNTgb9AyOYjU6uSHPM93fUZCIc=;
+	b=4eI67ggZmGt9PoBcefGyPiT0lEZ7jluGPkXQbI24wo9aOrzBNKyaKL7Ht4yiRLQ01YTn
+	 IzvnBnMNyi/Q54S+7Vr/Pdpf/eLL6iiRO55gDJ1ak6UigNtIty8dgczlkPB7T19nJUwUv
+	 u/DoD74ffZnxPqYAdqCJJFDNLSNl38zPjZbLydc/GJrWbBETp0M2k1oM9eDbfRXTAQ5mY
+	 1RFKf9x0Gne35mqAGuEgID8DqUIJ91YQoSz+jLWyCS/2a3RJgz/TANs20ecIPWpJ1ra0Y
+	 56VBxj6tws7JbNyfsG8JvJDNEHI2Zq4LulqUdbzobppPUWOniDL6fWs3t4+dCqrh5AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgpbBxfa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgKBgjGs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B5D7606A31A;
-	Tue, 22 Dec 2026 21:25:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F0C606A31A;
+	Tue, 22 Dec 2026 21:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgpbBxfa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7837F1F000DA;
-	Tue, 22 Dec 2026 21:25:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgKBgjGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AEBE1F000D9;
+	Tue, 22 Dec 2026 21:27:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797974702;
-	bh=XrBri0ld6L6q/k8omY5/wpIeIw2TY/1nRGXpHIKh9dI=;
+	s=k20260515; t=1797974872;
+	bh=orXJUfEgTivDxZIIiGNTgb9AyOYjU6uSHPM93fUZCIc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=QgpbBxfaA/7UxEQi3QackX7MgoEZXL6LgompPANQvscjvIu81HFowEBQ4UiXmF76U
-	 R4YzS5ZYG0hNHeu/4+EVtOZoEjweeArvpwzrsyFoyTU5jJBQECTJfIXGn1O447oF/i
-	 ENeAo4SUUj5P9r02iarmRiAkooyQoHIaJzaJiPMXOhJFPJ776WGucwkbR1MBqKQY3G
-	 lK3LoEphn/ReZMPlg9ZVnfe6gLlwJlvsjQyGgLdgJRTyVcNn0oBb1gZtzlG11d2MKO
-	 Miws9771IbDox+HurIUhkqF36Oc7zrKFQkzZf4EjnPboLv90eJzLQOJGTgKHKQt3cW
-	 J+mTp6so0vCdw==
-Date: Tue, 22 Dec 2026 13:25:00 -0800
+	b=XgKBgjGsMxPjvf/uV4l6jQgoFzPIGl8/FLQmn6B2PXruc/tY7Sj0SdpVqvgvcnL++
+	 5I9Y6ZYWtnqALDEhInHYJWVR2suTGMkZODt+gAlrJShN6riDwMmpZJ/GnP3Byuflp5
+	 2evzLC1bZxmtE3NiGkTN6xzIMunQ3zM+5AyDs65srTwoMNr8eCUZoVzS91M3drsPx9
+	 7KFg+HqQR6jnrMOvTGrOUoW1H68YcyzWi3N5Xf4OTJ30daz8S3P+7vZTZEpN/vnzjI
+	 934OOputN2eZL6WEZroyF3MEZ7ok5+W1/vD9GknUgBEEnFxFC7VPioQKCPLnE13hbz
+	 PgfXUiQl6pi1g==
+Date: Tue, 22 Dec 2026 13:27:51 -0800
 From: Jakub Kicinski <kuba@kernel.org>
 To: Octavian Purdila <tavip@google.com>
 Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric
@@ -55,12 +55,12 @@ Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric
  <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>,
  Herbert Xu <herbert@gondor.apana.org.au>, Edward Cree
  <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
-Subject: Re: [PATCH net v4 2/9] net: gro: reset unreadable and pp_recycle in
- napi_reuse_skb
-Message-ID: <20261222132500.76af2063@kernel.org>
-In-Reply-To: <85ad88a0c9f2e6d81326abe15c749d9153645b9a.1797037761.git.tavip@google.com>
+Subject: Re: [PATCH net v4 7/9] tls: handle skb_copy_bits() errors in
+ tls_strp
+Message-ID: <20261222132751.3de796ba@kernel.org>
+In-Reply-To: <0f8f1899f4dc7ddefb4a31031b94cb6f1948f914.1797037761.git.tavip@google.com>
 References: <cover.1797037761.git.tavip@google.com>
-	<85ad88a0c9f2e6d81326abe15c749d9153645b9a.1797037761.git.tavip@google.com>
+	<0f8f1899f4dc7ddefb4a31031b94cb6f1948f914.1797037761.git.tavip@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -73,14 +73,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 12 Dec 2026 02:29:09 +0000 Octavian Purdila wrote:
-> Leaving skb->pp_recycle set across reuse leaks stale recycling state
-> onto subsequent non-page_pool packets, causing skb_gro_receive() to
-> refuse GRO merges due to mismatched flags or recycling a non-page_pool
-> skb. In addition, if skb->head is page_pool-backed with skb->head_frag
-> set (for instance via tun IFF_NAPI_FRAGS with generic XDP
-> skb_pp_cow_data()), clearing pp_recycle without freeing the skb would
-> later release the page_pool page through the buddy allocator.
+On Sat, 12 Dec 2026 02:29:14 +0000 Octavian Purdila wrote:
+> tls_strp_skb_copy() and tls_strp_copyin_frag() wrap skb_copy_bits() in
+> WARN_ON_ONCE() and ignore its return value. When skb_copy_bits() fails
+> (for instance with -EFAULT on unreadable net_iov fragments in the
+> receive queue), tls_strp triggers kernel warnings and advances skb->len,
+> skb->data_len, and fragment sizes over uninitialized pages allocated by
+> alloc_page() or alloc_skb_with_frags().
 
-XDP support in tun is one of the top bad ideas :/
-I think tun should not be swapping the NAPI's skb behind it's back.
+TLS sockets obviously can't deal with unreadable memory.
+Could you try to find a way to fence them off more centrally
+instead of sprinkling fragile error handling all over the place?
+-- 
+pw-bot: cr
