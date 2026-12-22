@@ -1,56 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930851;
-	b=G/5oD34KAINA07o2GqQCSHl2kxBbYYhJ3Oy9zkepT43R7VdWqEWsWpVywE84bvo1BQxl
-	 wM5nyX0zS8LfqUZP/n/uagUjCIgWJgOIKaUCC2BoKLK9lTb+LEMgk1+b3sW7T8itHJl42
-	 9OPD80YsFvJkZZ2xTAHr8uBF6uUq2CKUEj3e2UN7IdH8F/tp9+Pe4n/B1k+4yPE54KsUD
-	 qiWYZCjZn3n1jg07HWbj07PWbnp0LFLOlMWI35jW5dN1x58WC5wtaWdb4H6+Svs+9UlUo
-	 ZZ7Wss127khYy4oe9p9ChkgZ+2nG9DWf2aijeOImUYtr0UBPYxDIR4C6EAnmcvjRlWw==
+	t=1797931261;
+	b=Y6rfVNy42tSVG231pyNFN4Fh+G+QulHOPROd4JgkHJGwJuxX7JalxaRdkOC/ZdvUedPr
+	 Lz3anmazcTV+TihDqwcVjXVE34lVzltooQZ45NDtHmurGIqcwASdEhV0SKQp1vyBHRQFC
+	 LdvLUpXjDkOMw7TvQwWmj23ObFKXtMjn/W6RCjOIElQGoCy2EoE6cOtYOgBlJ4E3kpmZ8
+	 kw6Fl9ICCIgxK3P58Hm26Q33gtgDXVmRNNZA12RfdLhO80MaWRK+qeKrNlgkjf9cRVMIl
+	 NMCdXDTv9JWsDxkUYHly7bxOf+hHKjRaG0KH8jaWlyGlxb5f2n4ETMHWZYaNPjEx//A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930851;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=yWOGj7Oj+A/iEItYnQ7nCiHSWB0YHbnueTX7V9p/Gzw=;
-	b=zG+Fse8XfRxmV1rxvGQI5amA23R4vO+bQ4y79YwbnQuMJOJxUvJOZUMtd2r7nk/8kinP
-	 AdxnJM1a+oDv3T4yHHQK138QF/3FFd2nbZepcWClAqqmF7IGBP7Tl7N9zR2NN8AdpBsvs
-	 BeRt5dfn1mZs+yLAsaWcvZZQwABABnMYsSN/zmiGGSKwdfSBDiV1sWrihhSiRBG3qXsyd
-	 gQLoMIlgo5Wj4svOdtNXObvebQRj1bnONGX9eA6eSDAO5fnvLC9YTBj5eLqLmmwc3QarU
-	 6YNBFeAi1IS+YkEHIV2rIB+Z9u0mj+tzCcpkoXF7rqRMw7Svdk3J/b6jVFYz9TRuUkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931261;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JZyyxJ4kE0bRaop4ZNwCayXl9r0C3hoK4oG/nbDyRW4=;
+	b=T2DfiQqX3v6ZUQ/dJ1p1krKzYJk/q8Xmr6lbJrFgk5aNi/T2KhRtgV0c+RI8ykymrN7L
+	 wmtw0qamGiqTVtYF2h8b/qMD1gduW7p66OA0XP3gXrgK0ZnrN5HUBpFuOJjWWmEQNIq7C
+	 vkrZWoFpSt+yOtkl+9Y6EbOl05wlyXB2VsdoGXFAXFLm78Id+nQS+kf8ymJjYWM93Ob30
+	 mdp6DUbECWQVSRseuzrTFHesi+/f8jUrsQx86xLYMTurCzTIXhkIQ+Qsp0WCAW/KAoYb5
+	 oG1zCsIR9p3xTKS59vjAD+EfgA+iWFuwCRr2wJcJytplLDkKdYn0APbjNCaF8wAcfUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qj2Q1GHI;
-	arc=none smtp.remote-ip=91.218.175.194
-Received: from mta0.migadu.com (out-194.mta0.migadu.com [91.218.175.194])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F65606A31A
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 09:14:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F65606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=totVTQ1B;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B96D8606A31A;
+	Tue, 22 Dec 2026 09:20:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B96D8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Qj2Q1GHI
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=f73G0WY9Tdhsn/qXJJz2OdZeggckkiNX0KZw2ENBpn8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797930848; v=1; x=1798535648;
- b=Qj2Q1GHIX9o9/b0f4pTdZn+rGpq51gDEEHOAFuQ4wgBqWAZiUZJrIdHSJ5ojZjjF+nHt0qwz
- nDQNYNDC21CRTzsPbDy4skf1/UAUwmTmiD5zfGMkw0VS7ojGlHhVEL4zvTCLxBZzhOpCJRffEc6
- jt7iZoDgzzBbaXO5mROa/Ukg=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3c08bd370888709f;
-	Tue, 22 Dec 2026 09:14:07 +0000
-X-Mizu-Trace-ID: 3c08bd370888709f
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 22 Dec 2026 04:13:55 -0500
-Subject: [PATCH bpf v2] bpf: Charge map allocations made in ->map_alloc()
- to the creator
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=totVTQ1B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=totVTQ1BqJJqnUlhGIaD6ik17y9ZRuSfYu+Zky3LkdCZhLB+O/DNrcM6Ao1mxPoCzIHxw3We3hCoD
+	 yjqQIf/DGqM91MSsa5t7qA6ZOd5x9Li6QTtr+KvVVF2lVvCrxy8CbdMnaR3ScGca7qaz7cvcN6DLlS
+	 ouIyAQmWLGZ7PJ0M=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b2a40fa139-4bf26;
+	Tue, 22 Dec 2026 17:20:58 +0800 (CST)
+X-RM-TRANSID:2ee96b2a40fa139-4bf26
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b2a40f3ae4-af060;
+	Tue, 22 Dec 2026 17:20:58 +0800 (CST)
+X-RM-TRANSID:2ee26b2a40f3ae4-af060
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: netdev@vger.kernel.org,
+	ralf@mandelbit.com,
+	horms@kernel.org,
+	pablo@netfilter.org,
+	netfilter-devel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	lvjunyu@cmss.chinamobile.com
+Subject: [PATCH RFC net-next 0/5] net: handle LCO complete checksums in inet_proto_csum_replace*()
+Date: Tue, 22 Dec 2026 17:20:45 +0800
+Message-ID: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,132 +75,73 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-fix-bpf-map-alloc-memcg-v2-1-07b87da48434@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAFI/KmsC/4WNSQ7CMAxFr1J5jREOiFBW3AN1URK3tdRJCURFV
- e6OlQuw/NP7O0QOwhHu1Q6Bk0RZZhXmUIEb2rlnFK8azMlcyRjCTjZ8rR1O7YrtOC4OJ55cjzd
- 2ji5krT170PUaWKuF/AQdQKPmIPG9hG95S1Siv+BESOiMsmtb1579Y5T5sx09J2hyzj+GM0ruw
- wAAAA==
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>
-Cc: bpf@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: 8bit
 
-Since BPF maps are reparented on memcg offlining, bpf_map_kmalloc_node(),
-bpf_map_alloc_percpu() and the other map allocation helpers switch to
-the memcg saved in map->objcg, and use the root memcg when it is NULL.
-map_create() saves map->objcg only after ->map_alloc() has returned.
+This is the shared-helpers fix for the LCO checksum issue.  It
+supersedes the netfilter-local workaround series ("netfilter: Fix
+stale outer UDP checksum on VXLAN encapsulated packets"): those
+caller-level fixes stay correct on their own, but landing both would
+create churn, and Ralf Lici independently suggested fixing the root
+cause in the helpers during review of the netfilter series
+(https://lore.kernel.org/netfilter-devel/20261216173654.894971-1-ralf@mandelbit.com/).
 
-Everything ->map_alloc() allocates through these helpers is therefore
-charged to the root memcg instead of the creator's memcg. That includes
-the per-CPU values of preallocated per-CPU arrays and hash maps, which
-make up most of such a map. A cgroup can create per-CPU maps many times
-larger than its memory.max, and memory.stat shows no percpu usage for
-them. This was found while trying to hit the ENOMEM path of per-CPU
-array creation with a memcg limit.
+The seed semantics of inet_proto_csum_replace*() under
+CHECKSUM_PARTIAL is kept for the actual offload target and for the
+SKB_GSO_UDP_TUNNEL_CSUM seed.  A field that is neither holds a
+complete checksum - the LCO state of a locally generated encapsulated
+packet, a fraglist GRO aggregation, or a UDP header embedded in an
+ICMP error - and is updated in place; a zero field is a nocheck
+tunnel and stays zero.  The offload target test runs first, so the
+common non-encapsulated path does not touch skb_shinfo.
 
-Charge the current task while map->objcg has not been saved yet, as
-before the reparenting. To tell that case apart from a map created
-while BPF accounting was off, save the objcg whenever memcg is enabled
-and test memcg_bpf_enabled() in bpf_map_get_memcg() instead. Tasks in
-the root memcg get the root objcg, so a saved map->objcg is never NULL.
-Save it before bpf_map_alloc_id() publishes the map, so that a lookup
-by ID cannot charge the looking-up task.
+An audit of all 55 in-tree callers is included in the patch: the
+behaviour only changes for CHECKSUM_PARTIAL skbs where the updated
+field is not the offload target and does not carry a GSO tunnel
+seed - the states that produce a wrong or stale outer UDP checksum
+today.  Seed users (TCP sequence adjustment and friends) are
+bit-identical, and the GRO/GSO segmentation helpers are unaffected.
+inet_proto_csum_replace2() is a wrapper and the BPF
+bpf_l4_csum_replace() helper forwards to these functions, both get
+the fix for free.
 
-Holding a map with 1M entries of 8-byte values from a fresh cgroup on
-a 32-CPU VM, the cgroup's memory.current reads:
+The netfilter workarounds can be simplified away once this lands; a
+follow-up will take care of that, and of the remaining same-pattern
+callers (act_nat, OVS actions, IPVS, nft_payload) which this fix
+covers already.
 
-  map type          before (MB)  after (MB)   change
-  PERCPU_ARRAY              8.5       280.9   +3202%
-  PERCPU_HASH              48.5       321.5    +563%
-  LRU_PERCPU_HASH          80.8       353.3    +337%
+Testing: the netns/vxlan repro of the original report (netfilter
+path) plus a matrix of {checksum on/off} x {GSO on/off} x {v4/v6}
+planned for the follow-up; the caller audit covers the static side.
 
-Fixes: 4201d9ab3e42 ("bpf: reparent bpf maps on memcg offlining")
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
-V1 -> V2:
-- Save the memcg before bpf_map_alloc_id() publishes the map (Sashiko
-  review)
+Comments welcome, in particular on the seed-state discrimination
+and the nocheck handling.
 
-v1: https://lore.kernel.org/r/20261221-fix-bpf-map-alloc-memcg-v1-1-c21419799ded@linux.dev
+Ralf Lici <ralf@mandelbit.com> is Cc'd, he offered to review this
+approach.
 
-This relies on tasks in the root memcg getting the root objcg, which
-came with d5aa8c1d136e ("mm: memcontrol: return root object cgroup for
-root memory cgroup") in v7.1. Kernels before v7.1 need a different
-backport.
----
- kernel/bpf/syscall.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+Suggested-by: Ralf Lici <ralf@mandelbit.com>
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 91d078bb13d2d..5841b86fdb6fd 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -485,12 +485,7 @@ void bpf_map_free_id(struct bpf_map *map)
- #ifdef CONFIG_MEMCG
- static void bpf_map_save_memcg(struct bpf_map *map)
- {
--	/* Currently if a map is created by a process belonging to the root
--	 * memory cgroup, get_obj_cgroup_from_current() will return NULL.
--	 * So we have to check map->objcg for being NULL each time it's
--	 * being used.
--	 */
--	if (memcg_bpf_enabled())
-+	if (!mem_cgroup_disabled())
- 		map->objcg = get_obj_cgroup_from_current();
- }
- 
-@@ -502,10 +497,17 @@ static void bpf_map_release_memcg(struct bpf_map *map)
- 
- static struct mem_cgroup *bpf_map_get_memcg(const struct bpf_map *map)
- {
-+	if (!memcg_bpf_enabled())
-+		return root_mem_cgroup;
-+
- 	if (map->objcg)
- 		return get_mem_cgroup_from_objcg(map->objcg);
- 
--	return root_mem_cgroup;
-+	/*
-+	 * Charge what ->map_alloc() allocates to the task creating the map,
-+	 * as map_create() saves the memcg only after ->map_alloc() returns.
-+	 */
-+	return get_mem_cgroup_from_current();
- }
- 
- void bpf_map_memcg_enter(const struct bpf_map *map, struct mem_cgroup **old_memcg,
-@@ -1682,11 +1684,13 @@ static int map_create(union bpf_attr *attr, bpfptr_t uattr, struct bpf_common_at
- 	if (err)
- 		goto free_map;
- 
-+	bpf_map_save_memcg(map);
- 	err = bpf_map_alloc_id(map);
--	if (err)
-+	if (err) {
-+		bpf_map_release_memcg(map);
- 		goto free_map_sec;
-+	}
- 
--	bpf_map_save_memcg(map);
- 	bpf_token_put(token);
- 
- 	err = bpf_map_new_fd(map, f_flags);
+lvjunyu (5):
+  net: update complete checksums in inet_proto_csum_replace*()
+  docs: checksum-offloads: describe inet_proto_csum_replace*() behaviour
+  net: do not mangle a zero UDP checksum to CSUM_MANGLED_0
+  netfilter: nft_payload: fix L4 csum update for CHECKSUM_PARTIAL
+  ipvs: use inet_proto_csum_replace*() for CHECKSUM_PARTIAL updates
 
----
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-change-id: 20261221-fix-bpf-map-alloc-memcg-8ecc1417773d
+ .../networking/checksum-offloads.rst          | 21 ++++++
+ net/core/utils.c                              | 67 ++++++++++++++++---
+ net/ipv6/ila/ila_common.c                     |  5 +-
+ net/netfilter/ipvs/ip_vs_proto_tcp.c          | 25 +++----
+ net/netfilter/ipvs/ip_vs_proto_udp.c          | 25 +++----
+ net/netfilter/nf_flow_table_core.c            |  6 +-
+ net/netfilter/nf_flow_table_ip.c              | 12 ++--
+ net/netfilter/nft_payload.c                   | 18 ++++-
+ net/openvswitch/actions.c                     | 10 +--
+ net/sched/act_nat.c                           |  6 +-
+ 10 files changed, 142 insertions(+), 53 deletions(-)
 
-Best regards,
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+2.43.0
+
+
 
