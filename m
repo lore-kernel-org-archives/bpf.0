@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966604;
-	b=V7M5JgxcERb8T+/7ggYPMiP5g7MswkZr+XpDhpSQCAKsGyP9jAq+rbJs9QYUKsiCpxgF
-	 YL5bF+t9FHlhBJbeWmlXGDCg8qXaJrUo7zH5LYZtHKsZnbf9rcywUG0T2uXe9gW9uEykB
-	 yCb0tzV8vvRapBjKdv4Y9zEaZdtKtySABIyaB6Gtv7XCczCgdt1pj8C/8IEle64VsDs68
-	 Fb3FkxMP61cKKQCQq8o3qVqLvQHh0EUXtQnULxkH9I+5pu1akJl07IBZu1dwFnk1prdRa
-	 qFjRunhdc8sps2mmRAS730UnpVQrRI34AoqmEXKwxnQVfrirJgJQBDO9RmgUqr0l3Jw==
+	t=1797966611;
+	b=NsfeCu4FJBRvFrJHtKajF0GELXWicGRAiCVRl8Sqkb1Ssm4ksqbWxEtfmMQuLRhS/t5V
+	 eCT6aP9Q2ML7HQHU02niT63KyE36HPnNJy1WlT8qeuGibIOsKSqCFW5Gya3YQ8FwCGWa8
+	 ufqSF9y1CMxxgHZdG5M41JU1wd0sloRvlMO4XXfKKHHWywN3eEzJDRIDg/TqC+C9Z0hYX
+	 7fB/6w1pMtvndKyGwPQ+l25Ul6jlINn2tDhORHheKVg3AUebs2bE9dvQOJQvFMikdNdyr
+	 IRNYJ7sgP+Tl/cA0kq5EQ5sCNn7yF5DjJ0eidHiog3GBZFl+W7pqmw/8FUo8LyAKMRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966611;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Bj05vwD5joXV82lDHU1olvDpBh6EdfupDPu8RcIYZWk=;
-	b=uF9I9giYCZ1CYO0lP965YspZJi++laJW7x6bclJbPzIo3Cc2Oo2XHTQTiLv8Gv6rjk/T
-	 IIn5F8KZvJAhqakYT/PMGdLzxPJVzZ/9eilBFBG7JCmvCloRJqy3F9ateK7IMLIHr9AWx
-	 wSDz9yJl/ShTfNmaQC8S1CuH/K8j61FTqCZRT2MhAecQh8ld4jvU4EtfCXSHNlW0p4Rnm
-	 0USvWisWJmxWL+FGeZOKJZsaEcgG7rjisRk61psSSLUgEu0abqLc26CRERdlIplUYj8u1
-	 E+Xd7/kNe/Iq8hVTUzLx03XtwuYt/lvS8121Iv2WxOcrB9yvzF/zPZDA1tmzD9ArU8Q==
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LgFp1pbw7lP4AJ4GCqYzwd+LQF6gfD9DChaFZSWW00k=;
+	b=jxepZrNlZLoqBqmEvcMuQNVO+XQ6Dm/MzFoCOZ5c/W0BhAxcNyL3mjXbnyRMWU3NDMzN
+	 8ndZaKdnJJi4VGOhNYg/j5ooOuNKbrKOiu0iMYxzgzpEl7OzVMsjwaMAbIx4wLt0zK8zs
+	 rqeJUGe1cx05PRB459w+VIyjHDoJvmSZvdKegL0qcCM3hmWHJaTRgKBmDJj62yF2WhKdf
+	 Qu+fGO2Fq9E6Hp1/OJN9dRcwIunqSsEziS1BPQY4lxBWqYDOC9pKR23018xVL6F2sF692
+	 VuGKqh+WcoiI5T9p8l1gwM9kTdmrXuIYgM4P/USvonWTE50dym5XS8g+XjEc+WJSwDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="b/clEWLc";
-	arc=none smtp.remote-ip=79.135.106.119
-Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=t4wcyugdubdmhdgmjkzvta6ofu.protonmail2 header.b=k7C1e9Ne;
+	arc=none smtp.remote-ip=109.224.244.116
+Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F19606A33A
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 19:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8F19606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E881C606A33A
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 19:10:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E881C606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=b/clEWLc
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=t4wcyugdubdmhdgmjkzvta6ofu.protonmail2 header.b=k7C1e9Ne
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797966600; x=1798225800;
-	bh=Bj05vwD5joXV82lDHU1olvDpBh6EdfupDPu8RcIYZWk=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=b/clEWLcmhRN49joEnxrzIXHt01rJrd4NXUPOez4AD7aojWbHxCDskg/J6tmMBZmi
-	 CncjdRoja3sGpSbKIQoZM01rbdZzbrimwAh7vnO5lPycZ1bPR3Fjf8H/yyY6riwTCP
-	 bDc+CzEc8ONYZYD4AqznuasIf6HkiS0brN0ZReppbu1Fx/iCNoI36APfZVTkOf2JCl
-	 lgujDbAG7w23WNLG/KDbjOYxUZlMPxpcarIsKN0EaLSTxKi6dbKBNIJHJeyERnnWgx
-	 PZtxmXLd+DWMW6F9XFm2rRwL5aHj1G3Bx2RCdNPC/qzmRpX5uReexx+9oyykNYmBnm
-	 tBoid6uhmDxqw==
-Date: Tue, 22 Dec 2026 19:09:52 +0000
+	s=t4wcyugdubdmhdgmjkzvta6ofu.protonmail2; t=1797966607;
+	x=1798225807; bh=LgFp1pbw7lP4AJ4GCqYzwd+LQF6gfD9DChaFZSWW00k=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=k7C1e9NeCIQjX5NTae6a3kWjrT04E74WzzDguEvnYN1C7yd35IiyLzngDh6LMxpI6
+	 hH4Ho4S0+la+0+ArqJ2dlAcn73RU5tg9rLPRBCKQIu1mCq+t3gZArsVn1grL5mOPBI
+	 YcaOZ22k6Su1BaqbwTzEjh/ZV1yTajYVsCGsigD0S4l8ToYU0KvhKFwKghsLotTGgc
+	 FFq74Z2B27jNKCzwRGODc9GjfS1XJWpiXUX3RAI54UsPXlKwSdDPkSKmt5YUmo4ogR
+	 32WYby7yu45uZF0aeP3gd6dD7rgOjeeCOezMeHZAA1RdehpcP3GVwPejL/mUzj5Z2M
+	 tPDEG+tyU5bAQ==
+Date: Tue, 22 Dec 2026 19:10:00 +0000
 To: netdev@vger.kernel.org
 From: Lee Keon-Hyeong <leegun25@proton.me>
 Cc: bpf@vger.kernel.org, andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me, stefano.salsano@uniroma2.it, hangbin.liu@linux.dev
-Subject: [PATCH net v2 1/2] seg6: fix IPv6 receive state after BPF End.DT6 decapsulation
-Message-ID: <20261222190943.162435-1-leegun25@proton.me>
+Subject: [PATCH net v2 2/2] selftests/bpf: test local delivery after End.DT6 decapsulation
+Message-ID: <20261222190943.162435-2-leegun25@proton.me>
+In-Reply-To: <20261222190943.162435-1-leegun25@proton.me>
+References: <20261222190943.162435-1-leegun25@proton.me>
 Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: 6a5767a6ac6f2222ae6f888fa43fca288851d5a3
+X-Pm-Message-ID: 7972a746099c7fe5e444e19d13dec3224fee70a9
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,167 +67,140 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-The End.DT6 action in bpf_lwt_seg6_action() removes the outer IPv6
-headers but leaves IP6CB(skb) containing offsets and flags from the
-outer packet. It also leaves the transport header at the network header.
-As a result, upper-layer protocol handlers can interpret the inner IPv6
-header as a transport header.
+Add an End.DT6 subtest alongside the existing forwarding test.
+Verify UDP payload delivery in NS5 after End.BPF decapsulation.
 
-An outer packet with Hop-by-Hop, Destination Options and an SRH reaches
-a local End.BPF SID through ipv6_rthdr_rcv(), lwtunnel_input() and
-seg6_local_input(). The BPF program calls bpf_lwt_seg6_action() with
-SEG6_LOCAL_ACTION_END_DT6, which decapsulates the inner multicast
-packet. After End.BPF returns, dst_input() follows the non-loopback
-multicast route selected by seg6_lookup_nexthop() to ip6_mc_input();
-local delivery then calls ip6_input(), ip6_input_finish() and
-ip6_protocol_deliver_rcu(). The last function reads
-skb_network_header(skb)[nhoff] using the stale nhoff relative to the
-inner IPv6 header, beyond the skb head.
+Use a VRF local route because seg6_lookup_nexthop() rejects
+loopback routes.
 
-KASAN reports on 7.4.0-rc7-g9e74372f2d5d:
+Tested in QEMU on net/main (8092f60a2062). The new subtest fails
+on the unpatched and v1 kernels and passes after the fix.
+The existing forwarding subtest passes on all three kernels.
 
-  BUG: KASAN: slab-out-of-bounds in ip6_protocol_deliver_rcu+0x123d/0x1270
-  Read of size 1 at addr ffff8880099210a0 by task poc/2069
-  Call Trace:
-   <IRQ>
-   ip6_protocol_deliver_rcu+0x123d/0x1270
-   ip6_input_finish+0x1db/0x3b0
-   ip6_input+0xd1/0x210
-   ip6_mc_input+0x355/0x990
-   input_action_end_bpf+0xc63/0xda0
-   seg6_local_input_core.isra.0+0xe3/0x1f0
-   seg6_local_input+0xc4/0x3c0
-   lwtunnel_input+0x258/0x360
-   ipv6_rthdr_rcv+0x4a6f/0x5aa0
-
-Commit f967455fb2a5 ("seg6: reset IP6CB after IPv6 decapsulation")
-fixed this issue in decap_and_validate(), but does not cover End.BPF.
-
-Record End.DT6 decapsulation in the per-CPU SEG6 BPF state and reset
-IP6CB after the BPF program returns, since bpf_prog_run_save_cb() can
-restore stale control block fields.
-
-Extract the IP6CB initialization from decap_and_validate() into
-seg6_reset_ip6cb() and reuse it in the End.BPF path, preserving iif and
-IP6SKB_L3SLAVE. Clear reset_ip6cb at each End.BPF entry.
-
-Set the transport header to sizeof(struct ipv6hdr) after decapsulation,
-as in the native End.DT6 path.
-
-Found during an LLM-assisted code review. Reproduced on v7.4-rc7
-and net/main (8092f60a2062) with KASAN and VRF enabled, without
-kernel modifications or fault injection.
-
-On patched net/main, local delivery completed without a KASAN
-report. Both lwt_seg6local subtests passed.
-
-Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper=
-")
 Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
 ---
 Changes in v2:
-- Fix the transport header offset.
-- Add a UDP local-delivery regression test.
-- Document the local delivery path and include the KASAN trace.
-- Rebase onto net/main (8092f60a2062).
-- Drop the v1 Reviewed-by tag due to code changes.
+- New patch.
 
 v1: https://lore.kernel.org/netdev/179755031766.264047.2738421551197204319@=
 proton.me/
 
- include/net/seg6_local.h |  1 +
- net/core/filter.c        |  3 ++-
- net/ipv6/seg6_local.c    | 24 ++++++++++++++++--------
- 3 files changed, 19 insertions(+), 9 deletions(-)
+ .../selftests/bpf/prog_tests/lwt_seg6local.c  | 48 ++++++++++++++++---
+ .../selftests/bpf/progs/test_lwt_seg6local.c  | 12 +++++
+ 2 files changed, 53 insertions(+), 7 deletions(-)
 
-diff --git a/include/net/seg6_local.h b/include/net/seg6_local.h
-index 888c1ce6f..0431b2797 100644
---- a/include/net/seg6_local.h
-+++ b/include/net/seg6_local.h
-@@ -23,6 +23,7 @@ struct seg6_bpf_srh_state {
- =09struct ipv6_sr_hdr *srh;
- =09u16 hdrlen;
- =09bool valid;
-+=09bool reset_ip6cb;
- };
+diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c b/tools=
+/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+index 1b25d5c5f..4b7efb2e3 100644
+--- a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
++++ b/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+@@ -22,8 +22,9 @@
+  * Each End.BPF action will validate the operations applied on the SRH by =
+the
+  * previous BPF program in the chain, otherwise the packet is dropped.
+  *
+- * An UDP datagram is sent from fb00::1 to fb00::6. The test succeeds if t=
+his
+- * datagram can be read on NS6 when binding to fb00::6.
++ * A UDP datagram is sent from fb00::1 to fb00::6. The forwarding test
++ * receives it in NS6, while end_dt6_local receives it in NS5 via a VRF
++ * local route after End.DT6 decapsulation.
+  */
 =20
- DECLARE_PER_CPU(struct seg6_bpf_srh_state, seg6_bpf_srh_states);
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 4e1e1b710..f8b8542dd 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -7176,8 +7176,9 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb=
-,
- =09=09__skb_pull(skb, hdroff);
- =09=09skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
- =09=09skb_reset_network_header(skb);
--=09=09skb_reset_transport_header(skb);
-+=09=09skb_set_transport_header(skb, sizeof(struct ipv6hdr));
- =09=09skb->encapsulation =3D 0;
-+=09=09srh_state->reset_ip6cb =3D true;
+ #include "network_helpers.h"
+@@ -111,11 +112,23 @@ static int setup(void)
 =20
- =09=09bpf_compute_data_pointers(skb);
- =09=09bpf_update_srh_state(skb);
-diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index 27157a445..306a5a1d9 100644
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -250,6 +250,18 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct=
- sk_buff *skb)
- =09return srh;
- }
-=20
-+static void seg6_reset_ip6cb(struct sk_buff *skb)
+ #define SERVER_PORT 7330
+ #define CLIENT_PORT 2121
+-void test_lwt_seg6local(void)
++static int bind_server_vrf(int fd, void *opts)
 +{
-+=09bool l3slave =3D ipv6_l3mdev_skb(IP6CB(skb)->flags);
-+=09int iif =3D IP6CB(skb)->iif;
++=09const char *device =3D opts;
 +
-+=09memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
-+=09IP6CB(skb)->iif =3D iif;
-+=09IP6CB(skb)->nhoff =3D offsetof(struct ipv6hdr, nexthdr);
-+=09if (l3slave)
-+=09=09IP6CB(skb)->flags |=3D IP6SKB_L3SLAVE;
++=09return setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE,
++=09=09=09  device, strlen(device) + 1);
 +}
 +
- static bool decap_and_validate(struct sk_buff *skb, int proto)
++static void run_lwt_seg6local(bool local_dt6)
  {
- =09struct ipv6_sr_hdr *srh;
-@@ -286,14 +298,7 @@ static bool decap_and_validate(struct sk_buff *skb, in=
-t proto)
- =09=09if (l3slave)
- =09=09=09IPCB(skb)->flags |=3D IPSKB_L3SLAVE;
- =09} else if (proto =3D=3D IPPROTO_IPV6) {
--=09=09bool l3slave =3D ipv6_l3mdev_skb(IP6CB(skb)->flags);
--=09=09int iif =3D IP6CB(skb)->iif;
--
--=09=09memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
--=09=09IP6CB(skb)->iif =3D iif;
--=09=09IP6CB(skb)->nhoff =3D offsetof(struct ipv6hdr, nexthdr);
--=09=09if (l3slave)
--=09=09=09IP6CB(skb)->flags |=3D IP6SKB_L3SLAVE;
-+=09=09seg6_reset_ip6cb(skb);
- =09}
++=09struct network_helper_opts server_opts =3D {
++=09=09.post_socket_cb =3D bind_server_vrf,
++=09=09.cb_opts =3D "vrf-dt6",
++=09};
+ =09struct sockaddr_in6 server_addr =3D {};
+ =09const char *ns1 =3D NETNS_BASE "1";
+-=09const char *ns6 =3D NETNS_BASE "6";
++=09const char *server_ns =3D local_dt6 ? NETNS_BASE "5" : NETNS_BASE "6";
+ =09struct nstoken *nstoken =3D NULL;
+ =09const char foobar[] =3D "foobar";
+ =09ssize_t bytes;
+@@ -125,11 +138,24 @@ void test_lwt_seg6local(void)
+ =09if (!ASSERT_OK(setup(), "setup"))
+ =09=09goto out;
 =20
- =09return true;
-@@ -1631,6 +1636,7 @@ static int input_action_end_bpf(struct sk_buff *skb,
- =09srh_state->srh =3D srh;
- =09srh_state->hdrlen =3D srh->hdrlen << 3;
- =09srh_state->valid =3D true;
-+=09srh_state->reset_ip6cb =3D false;
+-=09nstoken =3D open_netns(ns6);
+-=09if (!ASSERT_OK_PTR(nstoken, "open ns6"))
++=09if (local_dt6) {
++=09=09SYS(out, "ip -n %s5 link add vrf-dt6 type vrf table 118", NETNS_BASE=
+);
++=09=09SYS(out, "ip -n %s5 link set dev vrf-dt6 up", NETNS_BASE);
++=09=09SYS(out, "ip -n %s5 link set dev veth8 master vrf-dt6", NETNS_BASE);
++=09=09SYS(out, "ip -n %s5 -6 addr replace fb00::87/16 dev veth8 scope link=
+ nodad",
++=09=09    NETNS_BASE);
++=09=09SYS(out, "ip -n %s5 -6 addr add fb00::6/128 dev vrf-dt6 nodad", NETN=
+S_BASE);
++=09=09SYS(out,
++=09=09    "ip -n %s5 -6 route add fd00::3 table 118 encap seg6local action=
+ End.BPF endpoint obj %s sec end_dt6 dev veth8",
++=09=09    NETNS_BASE, BPF_FILE);
++=09}
++
++=09nstoken =3D open_netns(server_ns);
++=09if (!ASSERT_OK_PTR(nstoken, "open server ns"))
+ =09=09goto out;
 =20
- =09rcu_read_lock();
- =09bpf_compute_data_pointers(skb);
-@@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
+-=09sfd =3D start_server_str(AF_INET6, SOCK_DGRAM, "fb00::6", SERVER_PORT, =
+NULL);
++=09sfd =3D start_server_str(AF_INET6, SOCK_DGRAM, "fb00::6", SERVER_PORT,
++=09=09=09       local_dt6 ? &server_opts : NULL);
+ =09if (!ASSERT_OK_FD(sfd, "start server"))
+ =09=09goto close_netns;
 =20
- =09if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
- =09=09goto drop;
-+=09if (srh_state->reset_ip6cb)
-+=09=09seg6_reset_ip6cb(skb);
- =09local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
+@@ -174,3 +200,11 @@ void test_lwt_seg6local(void)
+ out:
+ =09cleanup();
+ }
++
++void test_lwt_seg6local(void)
++{
++=09if (test__start_subtest("forwarding"))
++=09=09run_lwt_seg6local(false);
++=09if (test__start_subtest("end_dt6_local"))
++=09=09run_lwt_seg6local(true);
++}
+diff --git a/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c b/tools=
+/testing/selftests/bpf/progs/test_lwt_seg6local.c
+index fed66f36a..c550154e9 100644
+--- a/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c
++++ b/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c
+@@ -425,4 +425,16 @@ int __inspect_t(struct __sk_buff *skb)
+ =09return BPF_REDIRECT;
+ }
 =20
- =09if (ret !=3D BPF_REDIRECT)
-
-base-commit: 8092f60a2062c617212ef365fc78259a89286a02
++SEC("end_dt6")
++int __end_dt6(struct __sk_buff *skb)
++{
++=09int table =3D 118;
++
++=09if (bpf_lwt_seg6_action(skb, SEG6_LOCAL_ACTION_END_DT6,
++=09=09=09=09&table, sizeof(table)))
++=09=09return BPF_DROP;
++
++=09return BPF_REDIRECT;
++}
++
+ char __license[] SEC("license") =3D "GPL";
 --=20
 2.56.1
 
