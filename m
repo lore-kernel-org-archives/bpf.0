@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797966205;
-	b=aJmMhKzh8y9NuMl6VmUOOGMLt5xVKJv8Kp/IXVTcu4iqdpwJf+kklWeDiFpLnYrxzL+s
-	 3W1Xa9udnyUYP8Wg24zIIab2tPS39gCGGEM9bJx01hOX08ATwW65838NtAfd25EmNG/bE
-	 tgBwk8bad629XJu5MwZf7xKrZJ4Tpv/gsm8GE8X0xusBkquBwJetDoljh6joSr3XBQaX3
-	 IyDZyAN/aa5suJnvP2UjJ8BtwaA/J3iNadQ+BvXvCKy03V+8+9jTZzUPiqbF3Gd/BHh35
-	 6GmsPG6+IK4Y4kcOA/T9gfrNb0hilTVuB9csxNkTvGyu2pZ095yND70EAXWdhqq6YJg==
+	t=1797966257;
+	b=MwhE0NX6B9khZkDXtQ0JbIjLYuKslv2Du8DoQ3v4pg/SIw7bV9kibEd04uoifoKGjC4N
+	 iNhjCtS0bZJVO4CvHK4GKJJGYaDuXorup0nizW2WAvcQhvYE3i5ZUOWvHWVYro/ZA0hnj
+	 xXqL6rE1SdYptuK9uyY+yYf/hdYSdMPysxfy4o5nyfrAJP7oUL28k+i1gZ12b4X/OAVr5
+	 1M/JDprTehpwR59ftnB2l7vrvQhhwzAKhwuYMAvXeoLyF/eDvOd9NtomD2yXLN6RHONSV
+	 ZmldiM42m44BufXDIDIkNeBW5hanfZ2ow1hKHna3mM1MAbhHNTSmliduOZZ2Rs0sMNA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966257;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Z2r47HpYTx4Nx7XzMO5qdAbcujhZviheFciOkgnDU7c=;
-	b=c+x7XgsnMO0L5+06oUJtiMVtvmDbxCgkMtqBlrBqOiJGpXM9uhFXLzxVSF203+VywxLD
-	 TwrclBaMlY2wKlunKvQiB3kPIAtY5qz7iIN7b8BuH9j1Yd8a2lmiJAvRyxxdLJac4mbl/
-	 XU2odUhD4I6Cxv8tlj2S9hcIByTwczMgETS3MbeIhg+taxGAFMF7V6W/7QVwG6H4H3SF1
-	 8n5FhoP+dcasOHFrATMueYQqHfJq8AozZDVacIgMoNTrrwvYEzfOwBri+LpVSBnUlR8wU
-	 9u+7IsI9YJNPpkn2U/4PS6xFd63WDCXSqbAJBkWN03GPL6tGlq3yRPopN7u3lZI1pDQ==
+	bh=IA00mvt5AAJupn4s8Wvrr/HwBt7hC/JSqOtMd7XA4T4=;
+	b=DiWDPYwuQq9jhJ3WMAmNhZ8lDDPea5T+341Bp/VYxAzyEnEigRYjgUXXAdICB8joCPXN
+	 2CbxyAkqLQ0bFT8oRCatBABlFn1lALWB+m244ZhAeWxDR1xxuXsjjN0VYOwLzVoR88sI7
+	 u3M9C4w8oznQmXAxQXlmC+zde+mCdbRGTyuCv3H+yiHG6pO5b7t//qGM34r/8bvS70sQl
+	 R7cjFx8fJZVUk2/Zpt4tfmyftXOtioKpvBWkJHae7HKZz08MG6wAxz4+Bu/jAoM6r2z/M
+	 JkiaSPJqw22MG74NSJjs+Y3ar2e6jmZDqhV9dsgMSQ4xb34C/emwmzHoeQMATS6GItw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgHGHetM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQ0KQHo6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57105606A334
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 19:03:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57105606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D33606A336
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 19:04:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D33606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgHGHetM
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-68081eb31cfso931575d50.0
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 11:03:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797966204; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQ0KQHo6
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so9202015e9.2
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 11:04:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797966255; cv=none;
         d=google.com; s=arc-20260327;
-        b=mfmQiLsZNCxUrruluIcgb7q9NtRLhb8Y4OmI88Wwr1E7kwbSa9JmtFdtvEOwJr5r3K
-         yZqgaD5A6JTlhHmjVh0xBq/T/bN88NVcEVfFn+mTb69KrBdfd5ovuNBw/ymzu/upibf7
-         9bX4zQWShmQLKvwUC9Zq7EblcK4nt6wPUgTfeIt9AcYwtPUREKZHK42Q2Idx0eyEP1T7
-         aAhy7wamTgo8C+l6gPv4GirGRCT9BO80I2K+ypfAVoTdfb+fFIZ1hf24rSrFVkrdXtdd
-         gnzRz8+RDeXgbxaAhidelPGHADkzBOu1vkxzEblrhSkr9ppvIvNA93RIOyV9SPxqnXrq
-         fgvw==
+        b=i+tKJugxPvR1p06qdKulJyWvvntu+NYlHMwKlUU8dIQ5lunmJbmyvSo8IyD8j20XuS
+         FoN6e394sSrOVMKgjrC+T6ahXtSMnxWzrquDMdVMcw50Cu8a7aRd1JSUQ3G47EL7sJEK
+         VQFAAkMy+e3Fx582tpA0ZNfQTLTBfdhITWd7kMH0T6OYB9SVBldAMQ9D9cOrcJ5gqFPu
+         O94TETMFWXaXw3+LpKX4Zwrip+0iWMS+tjSUNvmRuwb4Q/itK/MgWAeoG2W0a3Ty9brm
+         ycjmUkK8+UndYOlgcggQLbVy/NtWwamOQeYu0y9jCyRZHq7Bih1vjx1EmVsDU08Ua/LL
+         HsBA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Z2r47HpYTx4Nx7XzMO5qdAbcujhZviheFciOkgnDU7c=;
-        fh=9SNByiT6mtHlHwivvf9W1sEGSjjAd+njpt7b5ANdqtw=;
-        b=gLwsJaDyr6Gnlgdi85dCfKbK0Wh8qlwxj8qoVep8QqYxFFvz2XfKrzX8TGPEoOTaNq
-         +LF0pZ5k/xaYQYMEvnTZvlD5UyC+aZ9BatxBD3+XMbLG4wWtEwvCfgfu3sW/csIbPr0C
-         Yh38CyItqvFDpT+yc6NXxQg51axZt0DM1vISpv8rGZTIHlam3S/7H1wYsgRB9fflvZnN
-         tImMN6oipuBylaUKn+eeGSxRIUKUfrWXj2/+8rnOl9cQvjAo0fLVU0VryIQPMQF39CIE
-         Tv4a6Yz7q4gT7Vmkv8stryu9YRHqSt2yvW2c3RhKqMittUNkfo7kfaWRyGXh8NZxKPtM
-         qTpQ==;
+        bh=IA00mvt5AAJupn4s8Wvrr/HwBt7hC/JSqOtMd7XA4T4=;
+        fh=vFX3Dl9EzmZ/GSYDox4xA/QvAJP8FJ7pV+JMeURdSu0=;
+        b=SSyGhAzVL7AdHMU/WC/Dms+B4j9Bihj6bPJGMlmbrKoVyKfIhrTfMst6KKrnelz1GH
+         Kr4vAjiGLk7ON/y4cVru9UjiRWwd91L8Vt3cLLABPDnm2WSFchfV0NZBapGGYqH8dxlj
+         P8iLbBYrPEoexosxHiPujvn0bqGru9WIUJPcQqy2g9ytWLLAFebBxWkhet7DkAin+kdX
+         ZqPRbZaBwz9IHhV+j/itkiwldOrRmAXe/Ij5VIxg0hMJ2zaNAhkFxMmBubUAw9HeWbcN
+         w2CIBdjDd9RjOtetMSji8T0lQnPbyp3rjgSeiBZhV19LHapvXEJZlYV4M1ASNKuIao7R
+         z1xA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797966204; x=1798571004; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797966255; x=1798571055; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Z2r47HpYTx4Nx7XzMO5qdAbcujhZviheFciOkgnDU7c=;
-        b=GgHGHetMn7cD4D35iEqGLtClBry5y05gusMHc6qM2b8lzgJALt3TJyDwCaFvIROWM2
-         05vKJxukBGOz0AU5YL02tsMCK2BKgYwDw/FUnueCrYZoDzhkw7FHhJFI0ihQCq5X164d
-         XBgtOqkpT6O9sMISQMBNqTeZw8FjkqOhSrcZQUOtiC18e9vQtsaI2FOH1uiq3sP2uT2O
-         fKUcHMF8Wp0XVyEh5EFqoCBtLV9r+cG3UuvYPJBILz74LSWX5rr4RODZQ3DN8e6wVD1D
-         8RNS1YelHMuwrrsgNheR+BrhiCB5UOOCzYiNO7Kd3gAE+jZN4ObJLaLymr4bfe+3KU1a
-         OecQ==
+        bh=IA00mvt5AAJupn4s8Wvrr/HwBt7hC/JSqOtMd7XA4T4=;
+        b=VQ0KQHo6c9ybimUAM+piosXGogiMmdTzZEdy4VUkdQI+FR+FKd9bvM+NJFVazohdAz
+         FrqG6rnIgqUO3WaTa2s9EgzzUziQPOY0cGvoO2/p0dapr3sCZVo5bwF4B+D4vkT6IsqQ
+         ZiTORccycYLEgZACs/3lD29EMQGqW8tcsGdH7IJpHj/+ZsB1+1qRKUVmRW2abm9r9UKA
+         mQ1cosTwOGRxwb5gjvOEZUPyci+UFLLVhBX1kOXnq1UwoqZRWAun7mFgVP3qdKYph5VZ
+         VjkH1flszPMcvJoWPkzINhMNzX3Yii2JfjSYYtdJQtbwhuJc+gsPQnkqkGPiig26aUeS
+         galg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966204; x=1798571004;
+        d=1e100.net; s=20260707; t=1797966255; x=1798571055;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Z2r47HpYTx4Nx7XzMO5qdAbcujhZviheFciOkgnDU7c=;
-        b=GaWKD+cAbBGX2hRbLsSvCQRGrai9JTNpPznBADw/kf5d4YeLZD70pztjYN2VCGZzHW
-         b2OlrbezQRItZs+pZT9KSgsh209vVWtRPjgpfvp40A8TAIg3DtQdjHCkugROldpqr8D2
-         GE51K1QMii5QNMFr1hUWrmTjLjJELRz+UUiq7byhIRANhtaHwT3Mkr3iXptd+xPXhQIU
-         QDqbC7zfD09orfajwieuN+WThBF3uWcuvjC8g81qozY5d/TBaaiDsdFqH9UpOyovfmF4
-         lFG5HzXduwE6TbWMZxsKQjC3KXZ6c4WJMwaLm7ENuvRnDO2zwbbZg4mgLqEnsoCGnmwe
-         txOg==
-X-Forwarded-Encrypted: i=1; AL+hErFPrn6rQ4s9fbBkJBWSPgvtZ41x+WB6x9d4b49RxKdx6D7hYktfOsP1ipGmQHkhmqQtHgM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpyVo2tFvsSmJN9Nyl7eiVbtC0dCnHiQF9Oaw2EnEG2rLU6Eos
-	qwsrMEZSvoT3zyA4jOGnPUGRkklLE6kirGhSlzYvN0JqXMw+rgNHlSQNa9pef4Lsw1+sVox9BRH
-	SHxqAwW1JOY4pjFwSDNK8cVjHb8Md4YM=
-X-Gm-Gg: AZFdTZd9IVnaMwgOQ2N6lz3WwWM4g2m6Whi04++aOCXQxp4po1fLv2t7fPuO2hY3Rjt
-	xDxeQ0TGKgbg1TI0uC5dc2SjWoaAsd71CY3aOkuuDG9n3kcJICILxwiNGzdcFbU2yRXZy0OwGeX
-	+y7YqPd6tOm5TAO/UhjrQfyo+8A14V+99zv3xEKgsSH7QfwkZdWpGLZyPu1FQYpr7sotbD9CsjB
-	Stqo+hny8rteD2QTO361OeJT5TSaGhmQXULioKKyGjUdfk7yUwatnRjW+lyU7CNElpULvVsEBDu
-	PNA4eNANaJuVz0yaujapmxct/ID80Yj7fSWKHyOlrpGrKhM27GaD1KQgyH/x7mrm9jt4t+kFJaf
-	9IumgwaEKrQn1Kcd8qWHK1meGjk41EBL1cGDVjJUYFoVUosMjlcA26hMO6c6UF9bwq5uF2Pi3Z4
-	UMpx2xRk7NgLqu
-X-Received: by 2002:a05:690e:138e:b0:680:abd7:d4ae with SMTP id
- 956f58d0204a3-6820eb9e6e0mr1017911d50.94.1797966204077; Tue, 22 Dec 2026
- 11:03:24 -0800 (PST)
+        bh=IA00mvt5AAJupn4s8Wvrr/HwBt7hC/JSqOtMd7XA4T4=;
+        b=ADa1ehqxt6VoO3TPaKEyZdGzXQ1Ooye6779NSODL2SXpTWccc82xnFl4cHDRGDkxPq
+         k/h6wRjvh/vhzgHXxqskktZzs+r1pW1l7yrHk6HImEQSyArjGDCeJRL8/nevinY0C4Ik
+         eOdva+iQYz5xBLP1xuzia+usNdK5FOHsv6rfFnZqeWfnnF+NFr+M72viSUlTtHvOgpFx
+         Goe3SeopzgmW4B2s3Q9BX0yMtEiuMfUKHcRr+LITIr+5e/VOIs62UcmpPBrKdsAOgKcO
+         UQcpHbjgyOBdwsikMlM7h5jj7HAUrDKPdux2OTn61ISPhBIUWmuORC/osj04LZFdx9N/
+         e7Sg==
+X-Forwarded-Encrypted: i=1; AL+hErG5CYG34mKp1U3GM5MYCEW3uzrkL4kOEwS6NBkU3ONOsWIelT8NsZSYIwyXpfW92DFXbdI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgiMu/ttaQh+iIjUVj3VsS5vMDuYLyWh7890PNJX+DyDecxHoT
+	7jOvfooWEMa/RtgyZJN8i0kdm/q+JFN29+YxgzYq+yLJf7fGUfIuWad0XeTdKOdB5Jm1xqR9tZ/
+	NSCT2g5Jwq2bVD0za3/LFAp3KP9GanIg=
+X-Gm-Gg: AZFdTZdeOHSNyOrCpkvc0KwKh399+60wreFJ2WQEjAHWSx4NnZLcGTvjrbei6b7mw5g
+	xrvjMKN59+yfd4121Y4ZvMSWbZFB9RDlXqBM/8CS6MfCktHxhUCnLc6GazgAjYUhS/fiWuJg9ho
+	qXnotR0ZG/V1Ul+3myUR5D8NgbdthEHfBmtaCtt6wCK/x6hpbm11lsRu+MWJfHIaqaizr9kFQ0p
+	VYntaah2c/rpzyrgeapDsglMbe3W0D128u58pthlFDcHbN8s1xbCYvtlVSodwq5XvN0ZUeQDFI+
+	wrIIUtSHcrRMcYeWsad4oPLFqh87yFKqGZGyCin/aenciFHUSLh8pmZaTh58oFrG4IZTiCYtfLb
+	MTP4Jd8n5yCxXP7tKfh4jYCj7Y657xtmdUhTguRNbzvC5kwWU1ukQpZ5JVqmDhG0ursOBkBedm7
+	PkS+LbSxPt0rzYZmd8afJzIzsVmfmc+yxFBOcYObE=
+X-Received: by 2002:a05:600c:4e0b:b0:4bd:9a29:3cee with SMTP id
+ 5b1f17b1804b1-4bdcf8f1f22mr56813355e9.34.1797966254954; Tue, 22 Dec 2026
+ 11:04:14 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,178 +105,128 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261111170528.495116-3-bestswngs@gmail.com> <20261115112058.GA3951124@shredder>
-In-Reply-To: <20261115112058.GA3951124@shredder>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Wed, 23 Dec 2026 03:02:47 +0800
-X-Gm-Features: Aa3M54qb3cY0ZuFwiwzFGVL0qZ8OEGrJQ4V65J7l3axEg6G7Ms2qILnvRNm-mPc
-Message-ID: <CANgPUi3ntQ=ni1kbr-krNw7C=UO2GxifQD1JwPYx1obfOybPnw@mail.gmail.com>
-Subject: Re: [PATCH net] net: initialize ICMP error queue opt_stats
-To: Ido Schimmel <idosch@idosch.org>
-Cc: "David S . Miller" <davem@davemloft.net>, David Ahern <dsahern@kernel.org>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A . R . Silva" <gustavoars@kernel.org>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
-	bpf@vger.kernel.org, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org, 
-	co+beaa1ed2d7aaec16@bugs.sh
+References: <20261214202049.2647021-1-andrii@kernel.org> <20261214202049.2647021-2-andrii@kernel.org>
+ <ayOyoVZ84G3a5rp-@J2N7QTR9R3.cambridge.arm.com> <ayO9Omtev599-DMo@J2N7QTR9R3.cambridge.arm.com>
+In-Reply-To: <ayO9Omtev599-DMo@J2N7QTR9R3.cambridge.arm.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Tue, 22 Dec 2026 11:04:02 -0800
+X-Gm-Features: Aa3M54qYCsXyC-Uphmy3Wk5i0_zdebrq4lMV_5wTKUxqLBQj7otX438EirFmmSY
+Message-ID: <CAEf4BzZxmRTkQE3q66vLqueJ04cc+1702LgLoYgD5cgG8FYcjw@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v4 1/3] arm64: perf: Don't report the caller
+ twice in caller-regs callchains
+To: Mark Rutland <mark.rutland@arm.com>
+Cc: Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com, 
+	will@kernel.org, linux-perf-users@vger.kernel.org, peterz@infradead.org, 
+	jolsa@kernel.org, rostedt@goodmis.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Nov 15, 2026 at 7:21=E2=80=AFPM Ido Schimmel <idosch@idosch.org> wr=
-ote:
+On Thu, Dec 17, 2026 at 2:45=E2=80=AFAM Mark Rutland <mark.rutland@arm.com>=
+ wrote:
 >
-> On Wed, Nov 11, 2026 at 09:05:30AM -0800, Weiming Shi wrote:
-> > ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
-> > building its error queue entry.  skb_clone() preserves the complete con=
-trol
-> > buffer, while the IP receive paths initialize only the portion aliased =
-by
-> > sock_exterr_skb::header.  The two functions initialize ee, addr_offset,=
- and
-> > port, but leave the final byte containing opt_stats and unused untouche=
-d.
-> > A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
-> > forging opt_stats and making __sock_recv_timestamp() pass skb->len byte=
-s
-> > from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads be=
-yond
-> > its linear head.
+> On Thu, Dec 17, 2026 at 10:00:05AM +0000, Mark Rutland wrote:
+> > On Mon, Dec 14, 2026 at 12:20:47PM -0800, Andrii Nakryiko wrote:
+> > > perf_arch_fetch_caller_regs() sets regs->pc to the return address of
+> > > the function it is used in (CALLER_ADDR0) and points regs->regs[29] a=
+t
+> > > that function's own frame record, whose saved LR is that same return
+> > > address.
 > >
-> > Initialize both bitfields in the two clone-based producers.  Do not cle=
-ar
-> > the whole sock_exterr_skb because the error receive paths consume the s=
-aved
-> > IP control-buffer header.
+> > Why does perf_arch_fetch_caller_regs() do that?
 > >
-> >   usercopy: Kernel memory exposure attempt detected from SLUB object
-> >             'skbuff_small_head' (offset 72, size 59964)!
-> >   kernel BUG at mm/usercopy.c:102!
-> >   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-> >   RIP: usercopy_abort (mm/usercopy.c:102)
-> >   Call Trace:
-> >    __check_heap_object (mm/slub.c:8146)
-> >    __check_object_size (mm/usercopy.c:258)
-> >    put_cmsg (net/core/scm.c:276)
-> >    __sock_recv_timestamp (net/socket.c:1061)
-> >    ip_recv_error (net/ipv4/ip_sockglue.c:550)
-> >    udp_recvmsg (net/ipv4/udp.c:2034)
-> >    inet_recvmsg (net/ipv4/af_inet.c:896)
-> >    sock_recvmsg (net/socket.c:1159)
-> >    ____sys_recvmsg (net/socket.c:2918)
-> >    ___sys_recvmsg (net/socket.c:2961)
-> >    __sys_recvmsg (net/socket.c:2993)
-> >    do_syscall_64 (arch/x86/entry/syscall_64.c:94)
-> >    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
-> >   Kernel panic - not syncing: Fatal exception
+> > Compare with kunwind_init_from_caller(), which does:
 > >
-> > With HARDENED_USERCOPY enabled, the reproducer aborted the unpatched ke=
-rnel
-> > on its first packet.  With runtime usercopy checks disabled and KASAN l=
-eft
-> > in report mode, the same recvmsg() returned 59,964 control-message data
-> > bytes sourced past a 704-byte skb head.  Beyond offset 1,024, 58,932 by=
-tes
-> > differed from the prefilled userspace marker, including 6,288 nonzero
-> > bytes.  The patched build completed 2,000 packets under both configurat=
-ions
-> > without a forged SCM_TIMESTAMPING_OPT_STATS message or sanitizer report=
-.
-> > Networking selftests were not run.
+> > | /*
+> > |  * Start an unwind from a caller.
+> > |  *
+> > |  * The unwind will begin at the caller of whichever function this is =
+inlined
+> > |  * into.
+> > |  *
+> > |  * The function which invokes this must be noinline.
+> > |  */
+> > | static __always_inline void
+> > | kunwind_init_from_caller(struct kunwind_state *state)
+> > | {
+> > |         kunwind_init(state, current);
+> > |
+> > |         state->common.fp =3D (unsigned long)__builtin_frame_address(1=
+);
+> > |         state->common.pc =3D (unsigned long)__builtin_return_address(=
+0);
+> > |         state->source =3D KUNWIND_SOURCE_CALLER;
+> > | }
 > >
-> > Fixes: 4ef1b2869447 ("tcp: mark skbs with SCM_TIMESTAMPING_OPT_STATS")
-> > Cc: stable@vger.kernel.org
-> > Reported-by: <co+beaa1ed2d7aaec16@bugs.sh>
-> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> > Note the use of __builtin_frame_address(1) to get the function's caller=
+. Note
+> > also that doesn't create a synthetic pt_regs. We spent quite a while
+> > deliberately removing synthetic instances of struct pt_regs (e.g. remov=
+ing the
+> > kretprobes trampoline), so adding a new instance with
+> > perf_arch_fetch_caller_regs() was a mistake.
 > >
-> > ---
-> >  net/ipv4/ip_sockglue.c | 2 ++
-> >  net/ipv6/datagram.c    | 2 ++
-> >  2 files changed, 4 insertions(+)
+> > From a scan I see that perf_arch_fetch_caller_regs() doesn't set regs->=
+lr at
+> > all, and it's relying on the current unwind behaviour where we skip the=
+ LR.
 > >
-> > diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-> > index a55ef327ec93..3ab84a4c31e5 100644
-> > --- a/net/ipv4/ip_sockglue.c
-> > +++ b/net/ipv4/ip_sockglue.c
-> > @@ -429,6 +429,8 @@ void ip_icmp_error(struct sock *sk, struct sk_buff =
-*skb, int err,
-> >       serr->addr_offset =3D (u8 *)&(((struct iphdr *)(icmp_hdr(skb) + 1=
-))->daddr) -
-> >                                  skb_network_header(skb);
-> >       serr->port =3D port;
-> > +     serr->opt_stats =3D 0;
-> > +     serr->unused =3D 0;
-> >
-> >       if (skb_pull(skb, payload - skb->data)) {
-> >               if (inet_test_bit(RECVERR_RFC4884, sk))
-> > diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-> > index ca3605acb433..85f646f8d059 100644
-> > --- a/net/ipv6/datagram.c
-> > +++ b/net/ipv6/datagram.c
-> > @@ -330,6 +330,8 @@ void ipv6_icmp_error(struct sock *sk, struct sk_buf=
-f *skb, int err,
-> >       serr->addr_offset =3D (u8 *)&(((struct ipv6hdr *)(icmph + 1))->da=
-ddr) -
-> >                                 skb_network_header(skb);
-> >       serr->port =3D port;
-> > +     serr->opt_stats =3D 0;
-> > +     serr->unused =3D 0;
-> >
-> >       __skb_pull(skb, payload - skb->data);
+> > > The arm64 unwinder reports regs->pc and then unwinds from the
+> > > frame record at x29, so the caller shows up twice at the top of every
+> > > kernel callchain built from perf_fetch_caller_regs(): tracepoint
+> > > events, software events emitted by __perf_sw_event_sched()
+> > > (context-switches, cgroup-switches, cpu-migrations), and
+> > > bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
+> > > tp_btf and fentry/fexit programs. E.g., for a tracepoint program
+> > > attached to sched_process_fork:
+> > >
+> > >   __traceiter_sched_process_fork+0x44
+> > >   __traceiter_sched_process_fork+0x44
+> > >   kernel_clone+0x250
 >
-> How about [1] instead?
+> Looking at this again, given that arm64's unwinder skips the LR (and
+> given that perf_arch_fetch_caller_regs() doesn't even sample an LR), the
+> only way this can happen is if the caller of
+> perf_arch_fetch_caller_regs() is passing an inconsistent value for the
+> 'ip' argument.
 >
-> Allows us to avoid potential issues in the future.
+> Looking around, I see one callchain:
 >
-> [1]
-> diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-> index e06c1f48ecad..096546727c3d 100644
-> --- a/net/ipv4/ip_sockglue.c
-> +++ b/net/ipv4/ip_sockglue.c
-> @@ -419,13 +419,12 @@ void ip_icmp_error(struct sock *sk, struct sk_buff =
-*skb, int err,
->                 return;
+>         __perf_sw_event_sched() {
+>                 ...
+>                 perf_fetch_caller_regs(regs) {
+>                         ...
+>                         perf_arch_fetch_caller_regs(regs, CALLER_ADDR0);
+>                         ...
+>                 }
+>                 ...
+>         }
 >
->         serr =3D SKB_EXT_ERR(skb);
-> +       memset_after(serr, 0, header);
->         serr->ee.ee_errno =3D err;
->         serr->ee.ee_origin =3D SO_EE_ORIGIN_ICMP;
->         serr->ee.ee_type =3D icmp_hdr(skb)->type;
->         serr->ee.ee_code =3D icmp_hdr(skb)->code;
-> -       serr->ee.ee_pad =3D 0;
->         serr->ee.ee_info =3D info;
-> -       serr->ee.ee_data =3D 0;
->         serr->addr_offset =3D (u8 *)&(((struct iphdr *)(icmp_hdr(skb) + 1=
-))->daddr) -
->                                    skb_network_header(skb);
->         serr->port =3D port;
-> diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-> index ff7a7ffbf983..f932d5a0d618 100644
-> --- a/net/ipv6/datagram.c
-> +++ b/net/ipv6/datagram.c
-> @@ -324,13 +324,12 @@ void ipv6_icmp_error(struct sock *sk, struct sk_buf=
-f *skb, int err,
->         skb->protocol =3D htons(ETH_P_IPV6);
+> In that chain, perf_fetch_caller_regs() is just 'inline' rather that
+> '__always_inline' or 'noinline', so there's no guarantee as to whether
+> the compiler will inline or outline that function. Consequently there's
+> no guarantee which function CALLER_ADDR0 will point into, etc.
 >
->         serr =3D SKB_EXT_ERR(skb);
-> +       memset_after(serr, 0, header);
->         serr->ee.ee_errno =3D err;
->         serr->ee.ee_origin =3D SO_EE_ORIGIN_ICMP6;
->         serr->ee.ee_type =3D icmph->icmp6_type;
->         serr->ee.ee_code =3D icmph->icmp6_code;
-> -       serr->ee.ee_pad =3D 0;
->         serr->ee.ee_info =3D info;
-> -       serr->ee.ee_data =3D 0;
->         serr->addr_offset =3D (u8 *)&(((struct ipv6hdr *)(icmph + 1))->da=
-ddr) -
->                                   skb_network_header(skb);
->         serr->port =3D port;
+> To give this any chance of working, I think we have to make
+> perf_fetch_caller_regs() __always_inline, do the same for
+> perf_arch_fetch_caller_regs(), and leave it to
+> perf_arch_fetch_caller_regs() to sample the caller IP.
 >
+> That's what we do for kunwind_init_from_caller() already.
+>
+> Can you give that a go, and see if you get a consistent trace?
 
-Hi Ido,
+That made no difference because everything was already inlined
+properly. I'll still add that __always_inline in the next revision,
+but note that Will didn't initially like the
+__builtin_frame_address(1) approach on v1, but given all other
+alternatives are not very well liked, perhaps we can agree to move
+forward with that.
 
-Sorry for the late reply. Using memset_after() looks good to me.
-I will send a v2 shortly.
+Re: getting rid of synthetic pt_regs in perf and bpf subsystem,
+though.. I don't know, that's a much bigger effort and I haven't
+studied all the implications, so I'd rather not block on that (if
+that's at all possible).
 
-Thanks,
-Weiming
+>
+> Mark.
