@@ -1,81 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960953;
-	b=N5IurgJluEYMQ3t1Ri1ygkjuxRP+Oco10hZ7HTcRjsLlMQDAEB+MV/2JXmu6pkclNZLo
-	 ej6koT8MBRhufwIBRK5nE1yvReu1FvjJ6Yo+3BxzwRqG8zr0vc5d799+vvnU+g1z8F7zI
-	 ZpOMR72Pf9abN3wRWjUzGb6QrxY0Kdo/Z8XhahACUgD/n1pfcCSy0UNDgy9l+ZXLNAyX1
-	 9+7dcQmMt0QR61d+yFtBpe+e42FcS8ReitDpQvT+LrNVcIzGbVFWj0X9/J0CkzF+BiAaa
-	 xfp5GVqa4+FvRGozeC3pshQmrg/GGL10U0nK5UVC10KmEVjGVYPPZSdvym2Cp0Agcsw==
+	t=1797961228;
+	b=TBJrjqp2kPna1Ka3gAtkRAKcvTaAeBxuq733DZGk5ANVAt/8ceooeYaTGY4J/nKyfVtF
+	 rHkDuX/d9qBf/BpYTfrEVxn71xZk5/BFYxcVF7ECjAVqepkkbf8AIQpQ6hQLCDyGNSQB9
+	 x5YL5mm1qmGFl/jNRv41BMIPXL8/n6ysIcpbGqrQNZ/MRmS9pIE6k1DFskcugVJT0VCAQ
+	 2Y7FgON0QFqOdjqX3nckp4dqEN6dHXXryAcbW5r5Jv0MosKlT6T7dTpU/ZM3aki3E4adT
+	 ypggrik2RJZvuKjSovF37nn9jRovMHHCUrfEyTPdeRWWZe3nrXw38hgf2FUywvD/rJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960953;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=P5SxaB/u4zCaHu9Yqlg30QmiDNNla0K6tC1s2XbVQEY=;
-	b=PNJuCKD2rB4bM69Y/LvKZUzOwq110kIWVFJY3r2E0s+bAq9BTT0Sf9f9TqYNarViHikI
-	 e+4qrdgwPPH32HWVuc7r+liHU/0EQ+ynnAQPp4Ls75D0ban1Eze64fy4bB0FyxU5fYZe+
-	 vmD3VRPp5xzPCtn0gsfTx0njF+iTKWC6O9ea8Itu72aFr6DycftvNkulKynQUR7T0S230
-	 fRsLwf/FWEeJ7JQ94BVF1e/u1NLcfgwY9YUVWAaaGLrUxiV6bnZK/BdnrhffYI2hvr4oW
-	 s5p3npQNqdb2ZHPWp/fuKQ65SPG3dtr5KoPVniSw1lP2X/YZDe8jYBPm2Db59bKxNfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961228;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7aFuT9kOpHbuFDOyAR3OwGYWeOqlD8DabGdAOY+cJIQ=;
+	b=HQHYxHQRqr2IiZvY6pQP2K/3M4OYWqBaTspfK3E83dgEkNntV4GR8+HsnFr6gYLlKub7
+	 qXMPlcfkpWzQd5m/VqfhnAWwPuG6w+HHIUOAYcqYHLzuihv/U0S8FSgJ/bFQvMPjfwE3N
+	 ukq1wcUtTq7iK2+8jgP2+KgEW5y7vop5zP94V1rAvFq4d6OJzsMdgbx91dIY5qRGOtnzh
+	 qQvVgfvb+F4fB6FTWtMYdWj1XrFgAJFU3l+tuxqPpU3CMseKOgsl1r/kwbvIFvyBxHKrU
+	 oVRbnnsxIBUFONIkUX/INsxQxpN2AI5nzBIz/Y2GREIcnC/jWgQjYXfdKj9M1qyzWjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UvWin4pD;
-	arc=none smtp.remote-ip=91.218.175.244
-Received: from mta0.migadu.com (out-244.mta0.migadu.com [91.218.175.244])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3ciMPe3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B31606A336
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 17:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B31606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EBB606A334;
+	Tue, 22 Dec 2026 17:40:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UvWin4pD
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PXDG2h3olK4QfMJPAq35U4vqvtLqPGN4u0JuCcHVxSk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797960949; v=1; x=1798565749;
- b=UvWin4pDbzFGb23rYYQ4n2Es+DF6UwT5s/94xdHG9M4opUJO7ULHiXe4PidzZKlHdRLhErVp
- DGyMMxSvaSt0Nkcfq4khqQcM3e8MFMVCh3EiGFCwRjDgIErHFh4WL+SmucdjBLLoFb7SRunP1MX
- PxlPrBCSrdSm0zZjoNu5pMOI=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id c4ed4f6d2db51377;
-	Tue, 22 Dec 2026 17:35:47 +0000
-X-Mizu-Trace-ID: c4ed4f6d2db51377
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	bpf@vger.kernel.org
-Cc: eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	kees@kernel.org,
-	puranjay@kernel.org,
-	yatsenko@meta.com,
-	Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH bpf-next] bpf: keep only the header of JITed classic filters and subprograms
-Date: Tue, 22 Dec 2026 09:35:35 -0800
-Message-ID: <20261222173535.770611-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3ciMPe3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48ACB1F000DA;
+	Tue, 22 Dec 2026 17:40:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797961228;
+	bh=7aFuT9kOpHbuFDOyAR3OwGYWeOqlD8DabGdAOY+cJIQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=o3ciMPe3psA1VM2WkWDOz1rj4Eq0kgV/CxmIze9GhWPp+8nKT5beYt7qGNmpvvcKC
+	 TG84VV074FLhY6BSCSWR9e/gs6OInbAJh0wceDmRMcSQDmkYWHaJg0iCEYrVVzUnCD
+	 XPeGVOqPWi1VJDaSatlSdaNN8M9xI67GaH4ae9pVc7O9C9T9ux6Kog2MgtFjNyis4i
+	 76KLWE8Ctyq42EbCvyF1Y+pmFry3STQZxAad4gorWb5x6pCDNdWBWl1ORzvIA8OCz3
+	 GLQm/7WYZJP8HyVfJAdGFqmSyXQzqtESOC1mBqXyxa/UYmR0hSfb0kME4nPWKftkLw
+	 wLvTWFef+2nGA==
+Message-ID: <sashiko-outbox-284744@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test fexit together with
+ fail_function
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yehoshua P Wallach" <yehoshuapw@gmail.com>, bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org
+Cc: martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com, song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, peterz@infradead.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, x86@kernel.org, rostedt@goodmis.org, mhiramat@kernel.org, jpoimboe@kernel.org, xukuohai@huaweicloud.com, shuah@kernel.org, naveen@kernel.org, mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org
+In-Reply-To: <20261222173018.679096-3-yehoshuapw@gmail.com>
+References: <20261222173018.679096-1-yehoshuapw@gmail.com>
+ <20261222173018.679096-3-yehoshuapw@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -85,152 +61,115 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 17:40:26 +0000
 
-Every program lives in its own vmalloc area, rounded up to PAGE_SIZE, so
-that bpf_prog_lock_ro() can make an interpreted program read-only. On 64K
-page kernels, each seccomp filter, classic socket filter and subprogram
-therefore takes 64K for a few KB of instructions.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Low] selftests/bpf: ad hoc x86_64 skip instead of DENYLIST in
+  fexit_fail_function
+- [Low] selftests/bpf: silent test__skip() calls in
+  serial_test_fexit_fail_function()
+- [Low] selftests/bpf: write_sysctl() can consume fail-nth before
+  nanosleep syscall
+- [Low] selftests/bpf: missing fail-nth teardown reset in
+  test_fail_function()
+--
 
-Once JITed, these programs never read their instructions again. The
-original of a classic filter is kept in orig_prog, which is what
-SO_GET_FILTER, sock_diag and seccomp use, and the instructions of a
-subprogram are a copy of those of its main program, which is the one that
-gets dumped. So after the JIT, move their header to a slab cache of its
-own and free the vmalloc area, the way constant blinding already moves a
-program to its clone. If the header cannot be allocated, the program
-keeps its area.
+commit a75fbc2643cf08409cb16eb3a5fb4528022f9a53
+Author: Yehoshua P Wallach <yehoshuapw@gmail.com>
 
-Loading does not change: the user copy, the cBPF conversion, the verifier
-rewrites, blinding and the JIT still work on the page-rounded area with
-its guard page. The cache only holds fixed-size headers that the kernel
-writes, so no object whose size or content a user picks goes to a slab.
-Main programs and interpreted programs keep their area. A trimmed program
-has no insns[] left, and its insnsi, which JITed code ignores, points past
-the end of the object.
+selftests/bpf: Test fexit together with fail_function
 
-Memory of the BPF programs on two arm64 hosts with 64K pages, computed
-from the size of each program (about 3800 programs per host: 2100 seccomp
-filters, 1300 subprograms, 330 main programs), and memcg charge of 2000
-seccomp filters, 200 socket filters and 300 programs of 3 functions in an
-arm64 VM with 64K pages:
+This commit adds a serial BPF selftest exercising an fexit trampoline
+attached to nanosleep together with fail_function in both the resume and
+error-injection redirect paths.
 
-                before      after
-  host A     235.4 MiB   20.9 MiB   -91.1%
-  host B     240.9 MiB   20.9 MiB   -91.3%
-  VM         238.2 MiB   45.3 MiB   -81.0%
+> diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c=
+ b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
+> new file mode 100644
+> index 0000000000000..84601cf4b51ad
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/fexit_fail_function.c
+> @@ -0,0 +1,59 @@
 
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
----
- include/linux/filter.h |  6 ++++++
- kernel/bpf/core.c      | 34 +++++++++++++++++++++++++++++++++-
- kernel/bpf/fixups.c    |  3 +++
- net/core/filter.c      |  2 +-
- 4 files changed, 43 insertions(+), 2 deletions(-)
+[ ... ]
 
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index f98b21e904d925..457834d6dfc77d 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -1769,6 +1769,7 @@ const char *bpf_jit_get_prog_name(struct bpf_prog *prog);
- 
- struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bpf_prog *prog);
- void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other);
-+struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp);
- 
- static inline bool bpf_prog_need_blind(const struct bpf_prog *prog)
- {
-@@ -1928,6 +1929,11 @@ struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bp
- static inline void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other)
- {
- }
-+
-+static inline struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp)
-+{
-+	return fp;
-+}
- #endif /* CONFIG_BPF_JIT */
- 
- void bpf_prog_kallsyms_del_all(struct bpf_prog *fp);
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index d7bebffbb9d28d..167b77b7528ba2 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -298,7 +298,7 @@ void __bpf_prog_free(struct bpf_prog *fp)
- 		kfree(fp->aux);
- 	}
- 	free_percpu(fp->stats);
--	vfree(fp);
-+	kvfree(fp);
- }
- 
- int bpf_prog_calc_tag(struct bpf_prog *fp)
-@@ -1928,6 +1928,38 @@ void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other)
- 	bpf_prog_clone_free(fp_other);
- }
- 
-+static struct kmem_cache *bpf_prog_cachep __ro_after_init;
-+
-+/*
-+ * Nothing reads the insns of a JITed classic filter or subprogram: classic
-+ * getters use orig_prog, and dumps use the insns of the main prog. Keep only
-+ * the header, in a cache of its own.
-+ */
-+struct bpf_prog *bpf_prog_trim(struct bpf_prog *fp)
-+{
-+	struct bpf_prog *hdr;
-+
-+	if (!fp->jited)
-+		return fp;
-+
-+	hdr = kmem_cache_alloc(bpf_prog_cachep, bpf_memcg_flags(GFP_KERNEL | BPF_GFP_MAYFAIL));
-+	if (!hdr)
-+		return fp;
-+
-+	memcpy(hdr, fp, sizeof(*hdr));
-+	hdr->pages = 0;
-+	hdr->aux->prog = hdr;
-+	bpf_prog_clone_free(fp);
-+	return hdr;
-+}
-+
-+static int __init bpf_prog_cache_init(void)
-+{
-+	bpf_prog_cachep = KMEM_CACHE(bpf_prog, SLAB_NO_MERGE | SLAB_PANIC);
-+	return 0;
-+}
-+early_initcall(bpf_prog_cache_init);
-+
- /*
-  * Apply the patches queued for 'prog' without a verifier env, which can't
-  * remove insns. Return the patched program, which may have moved.
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index e8bfd89b17d2a1..84d57edb24d55d 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -2477,6 +2477,9 @@ static int jit_subprogs(struct bpf_verifier_env *env)
- 			goto out_free;
- 	}
- 
-+	for (i = 0; i < env->subprog_cnt; i++)
-+		func[i] = bpf_prog_trim(func[i]);
-+
- 	for (i = 1; i < env->subprog_cnt; i++)
- 		bpf_prog_kallsyms_add(func[i]);
- 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index dd154bd92097d4..b5fcb2f985156f 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -1325,7 +1325,7 @@ static struct bpf_prog *bpf_migrate_filter(struct bpf_prog *fp)
- 		goto out_err_free;
- 
- 	kfree(old_prog);
--	return fp;
-+	return bpf_prog_trim(fp);
- 
- out_err_free:
- 	kfree(old_prog);
--- 
-2.53.1-Meta
+> +	if (inject && write_sysctl("/proc/thread-self/fail-nth", "1"))
+> +		goto disarm;
+> +
+> +	/* EFAULT, unless the call is redirected */
+> +	errno =3D 0;
+> +	syscall(__NR_nanosleep, NULL, NULL);
+> +	if (inject)
+> +		ASSERT_NEQ(errno, EFAULT, "redirected");
 
+[Severity: Low]
+Can write_sysctl() consume current->fail_nth before syscall(__NR_nanosleep)
+runs?
+
+After write() sets current->fail_nth to 1, write_sysctl() still executes
+close(fd) and ASSERT_EQ().  In verbose mode (test_progs -v), stdout is not
+redirected to open_memstream() for serial tests, so ASSERT_EQ() flushes via
+a write(1, ...) syscall.
+
+With CONFIG_FAULT_INJECTION_USERCOPY=3Dy, copy_from_user() during that write
+calls should_fail_usercopy() -> should_fail_ex(), which decrements
+current->fail_nth to 0 before checking attr->probability =3D=3D 0.  The
+subsequent nanosleep then returns EFAULT and fails the redirect assertion.
+
+Writing directly to an already-open fail-nth descriptor without intermediate
+stdio or syscalls, or using fail_function's own probability/times/task-filt=
+er
+attributes with /proc/thread-self/make-it-fail, would avoid consuming
+fail-nth early.
+
+[ ... ]
+
+> +disarm:
+> +	write_sysctl(FAIL_FUNC_INJECT, "!" SYS_NANOSLEEP_KPROBE_NAME);
+> +out:
+> +	fexit_sleep_lskel__destroy(skel);
+> +}
+
+[Severity: Low]
+Should teardown reset /proc/thread-self/fail-nth back to 0 when inject is
+true?
+
+If nanosleep does not consume current->fail_nth (for example when
+kprobes_all_disarmed is set and fei_kprobe_handler() never runs), fail_nth
+stays armed at 1.  That can fail the disarm write_sysctl() and leave the
+kprobe registered globally, or leak into later serial tests on this thread.
+
+> +
+> +void serial_test_fexit_fail_function(void)
+> +{
+> +#ifndef __x86_64__
+> +	test__skip();
+> +	return;
+> +#endif
+
+[Severity: Low]
+Why gate this on #ifndef __x86_64__ instead of using
+tools/testing/selftests/bpf/DENYLIST.<arch>?
+
+Per tools/testing/selftests/bpf/README.rst, per-architecture exclusions use
+DENYLIST.<arch>.  The test is architecture-neutral (arm64 and s390x also
+support BPF_TRAMP_F_ORIG_STACK, and kernels without CONFIG_FAIL_FUNCTION
+already skip via access()), so hardcoding __x86_64__ blocks other arches.
+
+> +	if (access(FAIL_FUNC_INJECT, W_OK)) {
+> +		test__skip();
+> +		return;
+> +	}
+
+[Severity: Low]
+Should both test__skip() paths in serial_test_fexit_fail_function() log why
+the test was skipped?
+
+test__skip() only updates the skip counter without printing any message, so
+kselftest logs cannot tell whether the test skipped due to the architecture
+guard, missing CONFIG_FAIL_FUNCTION, unmounted debugfs, or permissions.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222173018.6790=
+96-1-yehoshuapw@gmail.com?part=3D2
