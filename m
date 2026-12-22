@@ -1,107 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797980886;
-	b=2b3CphTAkcYWMGqVJOS0VB/PgST5NKYscNpgRlsmIqKbFbjfMDlB8WbzAZJ3EAJfkMRi
-	 tK75uojLbq6iP+669by1YkX2W9rLPXB2gqZbS0O2gtb81fMJJTw6zlVwcd6NMdEXE8nCc
-	 qUcc4Jjj8iotNVNCe76QFjpmX8Fg8q0iEuKuhfCvm9TjTb1snfckh3rrVav8f7DIVsfzS
-	 BdKBlp7x9GZigfOEvdyPMSAvGC1Hrk6DwDBOe4vcHL/YmIdbDLjqwz2yMHeQyyLCXaFXQ
-	 gFGr7+77wVE8zN+Ozw3X4Nz0AW/5xYStrcnQOiGkE802TEhZsm09wfRBa82OhZnWdjA==
+	t=1797981132;
+	b=G5kZ4mvpih+kkM02HubbtR0XGbYUyuua2E+FDpOkl+JCA2jbt2gPecd6I0mrw4TGO0hM
+	 9gM2WJOC29+LOjcHF8bzJQyVLMAg/AD+jh4lqV+DlsZoPrxaBe6oOZOs1cKZJNq65czRv
+	 33fkWRAsu7Q7M0EvcYZlri6FyE3fEJbuCa2qmwlnk/peKi797hzpeRAuMIKWuADwbX8uW
+	 AFhO5JdYAASMyTaY1UVATG2wbiYL9yAWYDlcA/KtKgYO1WYf/ZgppNDiCUgM1IjP/x1/L
+	 HZ4e0CW5Qi0PE89hJL4R4dX7q+Z2XL0SpTyapHJacjez3iVc7z6svGmeBBR0IxdmIhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797980886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797981132;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ia8HcYbL9oY008t3i1XlrHqoNa3nOaEddL9aboCCPgM=;
-	b=AUjLxk39FxAO2R+eqHBPKHJi4oILglZ5AzDBCWvyjQu5NW5gSaVDeGfV54C0sFJnYPsP
-	 kQrArOevoFjejs8VGJJQN9PAq/ofhPaxj6btNfs+ytWmS5reewk5SE+iH2X58CYKB45LS
-	 H1mJtdjfKnMoUSMH0Ea6VSNAsLg+9cb4I/q1ns3PyIGuuzzKptvPgXrYTDVfJOvSDcX1+
-	 YlaNZ8iy177eDOdLPiivQA4sL5tAIcOKnTfx/P4lhcEFi4Z9uiqzWd5ajr9YjQtetOL2W
-	 7kSd1DnNVlP9uF8BZT7wsh/oEVhpahxUQqZYTZfwW0uGws/uFRjYMa46zwybYmwc+sQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Mt/WScwXx4PnEaJR5pKehtjsqHOSkiKlTYu2xR84UAc=;
+	b=cyoiTiPxTotHQdjmlvQLEfyBCJGAemSRoH7Z/eDMOZtEI+ITuDHLSgOoR5HZqBRCJKyb
+	 z0usXsRStXJRJ0G0K1hVbV3dvFG6YehI0qfP26djF/X58j0j0vtxjXP8nrTZ3QSq01h8d
+	 AAIGep8sMNs3gUiETWRRKweA8wz3ktE34w9iXbhME3TfUeLPvGJORDY63Gls5scsnN5lH
+	 y1QcPRlErD7ebsBoTYX5aYInqUplBKcpeLZoR908ipV82FzIIaGFELwoU57Ktu3bnGAId
+	 Dv8MjUSRtlJseWDKk/+nYBq9rH6XOcEBhBR4rxyLomsJM6sgU0CaxOZ4xqw483MZ2aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4CIL7J0;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fnbdK7oH;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3213B606A333
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 23:08:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3213B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46467606A31A
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 23:12:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46467606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O4CIL7J0
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f59c999af7so10154975ad.2
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 15:08:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fnbdK7oH
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4dc57e2a3f2so1679328b6e.0
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 15:12:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797980886; x=1798585686; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ia8HcYbL9oY008t3i1XlrHqoNa3nOaEddL9aboCCPgM=;
-        b=O4CIL7J0gNBizxtkegaW4WCEEZ3pabKQfpr+AEhbKl980GToZV3c7R/dme31BrHYR6
-         YfoGUSvQ1FNl3LsL9ol4bX124AzbQlIl0qLVeiigOamdpaOj01jy74EUv+gKAaSPFhG7
-         V7K3z2Mqei//UvbGvVN3F7KzfVvuLUMLYk2tXvZpCMNrwiWJ56ZCGwsrmdPWqM/fgE5D
-         9SZCIe+rYxTbGva7NQLBxo8tDTNkg5fMlY7mTtPa4akxPtSS39xA/yY0TS3nmvrw2EWb
-         yQ8/u6QUMAUMpY0hZc/9ViIk2xj+o6ZkZa618phiyUezsDcVCCd73FIOy03NA+y9R0SB
-         Bqew==
+        d=google.com; s=20260707; t=1797981130; x=1798585930; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Mt/WScwXx4PnEaJR5pKehtjsqHOSkiKlTYu2xR84UAc=;
+        b=fnbdK7oHDG7KuEcIcwh8+PpmdohPwMsCWrwOKlgdsZd4ZegSTfg0k/ryTzybRlsOeo
+         Aj1mK/vlV6TKf+HE/E///C0UPRwOY+8amYly2HTEoSNpyPyjkwKIAE8HfbP428xPRyUy
+         3OjLCjrMSKmYKhmdpoScdtF6OI+qeRyyhoREXdLJ2oh79Q2z9nb3ndfDYznlguJjkUoV
+         EHRbUC+VSodRbOum/GiKtDBY5X50q2GvKpgmtJ+WpJdqHh8vWToq5BtCXKODkKqWieaz
+         BQkJUbJ6lTYOOX7ZTYsFV/OwT7s+8vNPpqowQMDHCfHvvyXQdIJuwpj7308rpXrJFVnk
+         MArg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797980886; x=1798585686;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ia8HcYbL9oY008t3i1XlrHqoNa3nOaEddL9aboCCPgM=;
-        b=L7hx/IkwLhy6gj2n79uX93vmCEpRV5uTXCE/AG1EtAI3wgLCnfidHTVNVNApeU1cpf
-         Ry2CULtWYsIFLqIVL18AjmQaCB2ocCo112EoXNo0Do6OR6Ghquf3qTEtGFspM3Dey4Rm
-         frqsJjddHZQx2rhkt+VAiUOuBvF4G0myjaEAm7WMmugCwVTtlPdS35ViD65aWU1SVrux
-         f0kLHmPFbKhxXLbdRqyrMSWfJwXslHithIhy0uMrLejdxoAap1y7lKp5kccFmFXJgqLB
-         USfJvbv+5yLtNmxadZtC0xHe9OAjATu37Dg5aAG15PWc5PH2e8Oh3afhDPg/glKE6Txk
-         RLnA==
-X-Gm-Message-State: AB4q+uFhO5L8N8uygxNHm5q+4+xboiaL7xoyBUxytkRN0v56a1UTfY9V
-	1T4uEz8Aj8wYtSXnLDmVmh+3FNgHA8+oImxR7+NVhdjf169qPSgSD425zMrnhDhn
-X-Gm-Gg: AZFdTZe7yiQaykVfSi4YJzKNBJZ2s9DCNJbpmTTjqtGuN+EmnLPTNvpc3Keswgw29ld
-	WykZ+858fnBI5ifsNjaHVb/4zjHnxXwRrh4m6wglMRkTpI/sNRAhT2QF9P+GOlmvRpMCMWbroXp
-	7EKTdheuSOanz3L+4+Rh/DuyCRzJWnlN+7O85us2v9ogUVNj/71AjajA/IFmY6etnoNyqcX/hVu
-	iLd2RlRMz7m1GTQ6+1Rdc/ydt8sWmUg+xnOJwtZP2f/7BzlQTxQfyWDZ8wqNCzgEAKePbYulUiS
-	YL9hWVZ+KVMSuRsKSzaevvX7OXYrbHktHKASJZU49aKIxh6GMpdXVE4MjxFso7Nraf7QwrDh3tJ
-	OI2u+/HSha1I3VaI3PumLlSHckgGTSpzccqXY5jn3v19j2kczEVZyRfi0mLRyDancX3capCDPh1
-	t5mwcHIvLRv8C2WybfsBS0MGETMyX+hNyCKnTvlj5+NqQIBLc/2TCVifX5zHriPbkp3Z5IGIJyD
-	OLpi1skYYt1CfoV8d681op6WmHNBPEmIaT16tonieAFNmYz1QhQ7HI/xVhWNbLny2r9Rq/FhhVn
-	6Lc+pg+mpAv4N4ulAmBk7bPTLrRCX4pM/Ly4wSY4opVlGZsGmNv4MoMHlRIXt1aHstca54+hQZd
-	BnbX4jsFEBKwzCjvsAXjdj+WkbiM9He0NEjFRH/ybPX+WYNsVHrNTg99J3w==
-X-Received: by 2002:a17:902:f651:b0:2f5:3bfb:320 with SMTP id d9443c01a7336-2f772339366mr29375205ad.41.1797980885590;
-        Tue, 22 Dec 2026 15:08:05 -0800 (PST)
-Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51c09dsm77729995ad.59.2026.12.22.15.08.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 15:08:04 -0800 (PST)
-From: Swarn Priya <priya13swarn@gmail.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Swarn Priya <priya13swarn@gmail.com>
-Subject: [PATCH bpf-next 2/2] selftests/bpf: Test stack writes at a variable offset over spilled scalars
-Date: Tue, 22 Dec 2026 15:07:43 -0800
-Message-ID: <20261222230743.19188-3-priya13swarn@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222230743.19188-1-priya13swarn@gmail.com>
-References: <20261222230743.19188-1-priya13swarn@gmail.com>
+        d=1e100.net; s=20260707; t=1797981130; x=1798585930;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Mt/WScwXx4PnEaJR5pKehtjsqHOSkiKlTYu2xR84UAc=;
+        b=PlKoJwKRD3J+3ha9SzIDD65NEIzleqRhlYUxeaHvPoT99ksGavXk0wLu6UTxAiuMpR
+         iONbk1aubB9TddqV3BA2+vPLd6qMR3feeQRtCY2HcJGeZihV228k/TIPERZYiEuLrClC
+         CcwAP4lXfxRrMrwZGyPS+1u+BJah3Y+2y7EvUqWAbo34KLgziCIRIF+QOdHz7VGaabvA
+         5pFOc8WXNxtV9duqOhpt67vxBvfaegeC1VFpvJUdi79+vhfLoIAcVSP0x52poymKb0+H
+         4KZ2V/lj4LMUCqfoZ7mVUAZU4meqrr2zrl8ZQCiW4Dh2KQUelMg1tPK+EbazcIMnqs+g
+         pMkg==
+X-Forwarded-Encrypted: i=1; AL+hErE6L/bCk5fO6JZdviGv9t1Epm1rYM195ZTffVxjb2hTnOrg1G59ugsnKb33KrLuxFwbvcc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2gLFfp98/V6yxn5kioiisvtREv6fpsrSyIRjCmSKVeQxPRY8I
+	JCRZ9KvXZIExNiNFXYZ1plwOi5A2AckkSRCHvT62SUOwkzvB9M4W0VJxclPjM7a4Ao7wqu+erwW
+	HDpg/Kg==
+X-Received: from oacpl10.prod.google.com ([2002:a05:6871:d28a:b0:506:90b3:5c07])
+ (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c234:b0:586:73a8:c8df
+ with SMTP id 5614622812f47-5899ebcbc9cmr3384243b6e.57.1797981130042; Tue, 22
+ Dec 2026 15:12:10 -0800 (PST)
+Date: Tue, 22 Dec 2026 23:12:06 +0000
+In-Reply-To: <20261222001419.2966196-1-weihsu@google.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -110,320 +78,107 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261222001419.2966196-1-weihsu@google.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222231206.482365-1-weihsu@google.com>
+Subject: [PATCH v2] ARM: Enable 64-bit freelist cmpxchg for lockless SLUB
+From: Wei-chung Hsu <weihsu@google.com>
+To: Russell King <linux@armlinux.org.uk>, Vlastimil Babka <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Hao Li <hao.li@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Wei-chung Hsu <weihsu@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-An 8-byte store of a number below 8 at a variable offset into four slots
-that hold spilled zeros: right after the stores of 0, after two paths
-meet (where the slots that are not read again are cleaned), into four
-slots of 4-byte zero stores (a spill of 0 and four zero bytes each), and
-at an offset with holes that skips a slot the store could not keep (a
-one-byte spill); each is followed by a table read with the value of one
-slot. Unprivileged, they stay rejected, for the variable stack access.
+Commit af92793e52c3 ("slab: Introduce kmalloc_nolock() and
+kfree_nolock().") introduced lockless slab allocation backed by 64-bit
+freelist cmpxchg. BPF subsequently adopted kmalloc_nolock() for
+bpf_timer and bpf_wq allocations in commit 5fb750e8a9ae ("bpf: Replace
+bpf_map_kmalloc_node() with kmalloc_nolock() to allocate bpf_async_cb
+structures."), for task and cgroup local storage in commit f484f4a3e058
+("bpf: Replace bpf memory allocator with kmalloc_nolock() in local
+storage"), and for socket and inode local storage in commit 5063e7758899
+("bpf: Use kmalloc_nolock() universally in local storage").
 
-Near variants that must stay rejected: a number that may be 15; a slot
-that held 8 before the store, so that its value is 0 to 8 after it; an
-unknown number, where the slot must be STACK_MISC as before; a read of a
-slot of data bytes that the store may reach.
+On 32-bit ARM, mm/slab.h leaves system_has_freelist_aba undefined unless
+both system_has_cmpxchg64 and CONFIG_HAVE_ALIGNED_STRUCT_PAGE are
+enabled, so SLUB clears __CMPXCHG_DOUBLE and __kmalloc_nolock_noprof()
+unconditionally returns NULL on non-debug caches. That breaks
+kmalloc_nolock() callers (including BPF local storage, bpf_timer,
+bpf_wq, and BPF program streams) on 32-bit ARM.
 
-Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
+ARMv6K and ARMv7-A (!CONFIG_GENERIC_ATOMIC64, i.e., CPU_32v6K && !CPU_V6
+&& !CPU_V7M && AEABI) already provide lock-free hardware 64-bit
+ldrexd/strexd compare-exchange via arch_cmpxchg64_relaxed() in
+arch/arm/include/asm/cmpxchg.h and already select
+ARCH_HAVE_NMI_SAFE_CMPXCHG.
+
+Define system_has_cmpxchg64() and select HAVE_ALIGNED_STRUCT_PAGE under
+!CONFIG_GENERIC_ATOMIC64 (matching arch/arm/include/asm/atomic.h) so
+SLUB enables __CMPXCHG_DOUBLE and native NMI-safe kmalloc_nolock().
+
+struct page size impact (measured on ARMv7 multi_v7_defconfig):
+- CONFIG_MEMCG=n, CONFIG_SLAB_OBJ_EXT=n: sizeof(struct page) stays
+  32 bytes (already 8-byte aligned; 0 bytes overhead).
+- CONFIG_MEMCG=y or CONFIG_SLAB_OBJ_EXT=y: sizeof(struct page) grows
+  from 36 to 40 bytes (+4 bytes per 4 KiB page, or +1 MiB per GiB RAM).
+
+Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
+CONFIG_SLUB_KUNIT_TEST=y: slub_test passes (9 passed, 0 failed, 3
+skipped; test_kmalloc_nolock_and_friends_kprobe: 16029/16029
+kmalloc_nolock() allocations succeeded, 0 failures, 0 slab errors).
+Verified Kconfig and compile-tested mm/slub.o across ARMv7 (ARM,
+Thumb-2, UP, with/without CONFIG_MEMCG), ARMv6K (bcm2835_defconfig),
+ARMv5 (multi_v5_defconfig), ARMv7-M (stm32_defconfig), and OABI
+(assabet_defconfig).
+
+Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wei-chung Hsu <weihsu@google.com>
 ---
- .../selftests/bpf/progs/verifier_var_off.c    | 284 ++++++++++++++++++
- 1 file changed, 284 insertions(+)
+Changes in v2:
+- Use !GENERIC_ATOMIC64 in arch/arm/Kconfig and #ifndef CONFIG_GENERIC_ATOMIC64
+  in arch/arm/include/asm/cmpxchg.h instead of duplicating the CPU_32v6K &&
+  !CPU_V6 && AEABI condition (per bpf-ci AI review), matching asm/atomic.h.
+- Point Fixes: tag to commit af92793e52c3 ("slab: Introduce kmalloc_nolock()
+  and kfree_nolock().") so stable kernels back to 6.18.y pick up the fix,
+  and clarify the progression of BPF kmalloc_nolock() commits in the
+  commit message (per Sashiko AI review).
+- Link to v1: https://lore.kernel.org/all/20261222001419.2966196-1-weihsu@google.com/
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_var_off.c b/tools/testing/selftests/bpf/progs/verifier_var_off.c
-index bc45adafca3..caf178edbc3 100644
---- a/tools/testing/selftests/bpf/progs/verifier_var_off.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_var_off.c
-@@ -805,4 +805,288 @@ __naked void stack_ptr_var_off_in_loop(void)
- "	::: __clobber_all);
- }
+ arch/arm/Kconfig               | 1 +
+ arch/arm/include/asm/cmpxchg.h | 4 ++++
+ 2 files changed, 5 insertions(+)
+
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index 0cc289a71..aaa00cb42 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -82,6 +82,7 @@ config ARM
+ 	select GENERIC_SMP_IDLE_THREAD
+ 	select HARDIRQS_SW_RESEND
+ 	select HAS_IOPORT
++	select HAVE_ALIGNED_STRUCT_PAGE if !GENERIC_ATOMIC64
+ 	select HAVE_ARCH_AUDITSYSCALL if AEABI && !OABI_COMPAT
+ 	select HAVE_ARCH_BITREVERSE if (CPU_32v7M || CPU_32v7) && !CPU_32v6 && BITREVERSE
+ 	select HAVE_ARCH_JUMP_LABEL if !XIP_KERNEL && !CPU_ENDIAN_BE32 && MMU && (!PREEMPT_RT || !SMP)
+diff --git a/arch/arm/include/asm/cmpxchg.h b/arch/arm/include/asm/cmpxchg.h
+index 9beb64d30..d4b39d826 100644
+--- a/arch/arm/include/asm/cmpxchg.h
++++ b/arch/arm/include/asm/cmpxchg.h
+@@ -280,6 +280,10 @@ static inline unsigned long long __cmpxchg64(unsigned long long *ptr,
  
-+__u8 var_write_table[8] SEC(".data.var_write_table");
+ #define arch_cmpxchg64_local(ptr, o, n) arch_cmpxchg64_relaxed((ptr), (o), (n))
+ 
++#ifndef CONFIG_GENERIC_ATOMIC64
++#define system_has_cmpxchg64()		1
++#endif
 +
-+SEC("socket")
-+__description("variable-offset stack write of a bounded number keeps spills bounded")
-+__success __failure_unpriv
-+__msg_unpriv("R2 variable stack access prohibited for !root")
-+__naked void stack_var_write_spills(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write of a bounded number into 4-byte zero stores")
-+__success __failure_unpriv
-+__msg_unpriv("R2 variable stack access prohibited for !root")
-+__naked void stack_var_write_zeros(void)
-+{
-+	asm volatile ("					\
-+	*(u32 *)(r10 - 8) = 0;				\
-+	*(u32 *)(r10 - 4) = 0;				\
-+	*(u32 *)(r10 - 16) = 0;				\
-+	*(u32 *)(r10 - 12) = 0;				\
-+	*(u32 *)(r10 - 24) = 0;				\
-+	*(u32 *)(r10 - 20) = 0;				\
-+	*(u32 *)(r10 - 32) = 0;				\
-+	*(u32 *)(r10 - 28) = 0;				\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write after two paths meet keeps spills bounded")
-+__success __failure_unpriv
-+__msg_unpriv("R2 variable stack access prohibited for !root")
-+__naked void stack_var_write_after_branch(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	/* a block starts at l0: unread slots may be cleaned there */	\
-+	if r0 == 0 goto l0_%=;				\
-+	r6 += 0;					\
-+l0_%=:	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write keeps the value it may not overwrite")
-+__failure __msg("invalid access to map value, value_size=8 off=8 size=1")
-+__naked void stack_var_write_keeps_old(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	/* fp-32 holds 8, one past the table */		\
-+	r1 = 8;						\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	/* 0..7 if the store went to fp-32, else still 8 */	\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write of a number that may be 15")
-+__failure __msg("invalid access to map value, value_size=8 off=15 size=1")
-+__naked void stack_var_write_large(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 15;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write of an unknown number")
-+__failure __log_level(2)
-+__msg("*(u64 *)(r2 +0) = r6 {{.*}} fp-32=mmmmmmmm")
-+__msg("math between map_value pointer and register with unbounded min value")
-+__naked void stack_var_write_unknown(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 <<= 32;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 |= r0;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 32);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write that skips a slot it could not keep")
-+__success __failure_unpriv
-+__msg_unpriv("R2 variable stack access prohibited for !root")
-+__naked void stack_var_write_holes(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 16) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u8 *)(r10 - 24) = 1;				\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	call %[bpf_get_prandom_u32];			\
-+	/* fp-32 or fp-16, never fp-24 */		\
-+	r0 &= 16;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	r6 = *(u64 *)(r10 - 16);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
-+SEC("socket")
-+__description("variable-offset stack write leaves a slot of data bytes unknown")
-+__failure __log_level(2)
-+__msg("fp-16=mmmmmmmm fp-24=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,")
-+__msg("math between map_value pointer and register with unbounded min value")
-+__naked void stack_var_write_over_data(void)
-+{
-+	asm volatile ("					\
-+	r1 = 0;						\
-+	*(u64 *)(r10 - 8) = r1;				\
-+	*(u64 *)(r10 - 24) = r1;			\
-+	*(u64 *)(r10 - 32) = r1;			\
-+	*(u8 *)(r10 - 9) = 1;				\
-+	*(u8 *)(r10 - 10) = 1;				\
-+	*(u8 *)(r10 - 11) = 1;				\
-+	*(u8 *)(r10 - 12) = 1;				\
-+	*(u8 *)(r10 - 13) = 1;				\
-+	*(u8 *)(r10 - 14) = 1;				\
-+	*(u8 *)(r10 - 15) = 1;				\
-+	call %[bpf_get_prandom_u32];			\
-+	r6 = r0;					\
-+	r6 &= 7;					\
-+	call %[bpf_get_prandom_u32];			\
-+	r0 &= 3;					\
-+	r0 <<= 3;					\
-+	r2 = r10;					\
-+	r2 += -32;					\
-+	r2 += r0;					\
-+	*(u64 *)(r2 + 0) = r6;				\
-+	/* the slot of data bytes stays unknown */	\
-+	r6 = *(u64 *)(r10 - 16);			\
-+	r1 = %[var_write_table] ll;			\
-+	r1 += r6;					\
-+	r0 = *(u8 *)(r1 + 0);				\
-+	exit;						\
-+"	:
-+	: __imm(bpf_get_prandom_u32),
-+	  __imm_addr(var_write_table)
-+	: __clobber_all);
-+}
-+
- char _license[] SEC("license") = "GPL";
+ #endif	/* __LINUX_ARM_ARCH__ >= 6 */
+ 
+ #endif /* __ASM_ARM_CMPXCHG_H */
 -- 
-2.53.0
+2.98.0.rc2.307.g244b56dba8-goog
 
