@@ -1,66 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.243
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797979447;
-	b=oHTw6cEBIEg3321GkESrzQVrQwfe9hoiDyy4cV4wmKD3HFdQ3z/cupx5Bng4qIk+CVzf
-	 P2puAXT3dqjBF3ra8zq8zvOxKbA3o/kGsqaEz7NIolsOuOFbVPMmIpBVLJhN6SqiEYN/A
-	 HPHes3NWU80L5uJS2x2elI+Uqg/1UlNWhLU8klyx3EcnR1gZOBoucVCtYxfVXiV8jpwE/
-	 VFnuLkPY9t0q568jIZcl/ixHP5jVs956p6Tj0vGLW9vFw1JPZrncwrJb5VR73t7/Ofngc
-	 ZQd7d9YTBTpYjBokfbBWgBzOMwlhiAtK6x0zVCEtRnIP4ENiBTQ/i06A6eIP5VZFNWw==
+	t=1797979734;
+	b=RMt2q5GdZC2siTSBYL0uwpbUv06grzx8Iy4gU75iAGnXo9bp3Py5IMnKBt1HqsjbRRB4
+	 HRWKXlR6nPFpYe39TTQlPxxdW8o9mdCRDiN8AVa3hOFDVhtPssDpKy/dX0DIgWDSc8Pam
+	 XyUeVoTI22iW8mGeXOLBsZ7bI7NrqKcVN68E5oIOaRUdkpfLUQoP2jk2LKXivU/ihSp6M
+	 Az7ohkC43hDrMRNPgfq6ChuQuw+/4JhVSR6XPV1xiko/BzmFAzOTMbX8qMamaUlUQeHLG
+	 JAETaimRII2NfYZztaC8mGkvs9cfDivCn5p8pCYoKwt/FyQOtMmvZE+Yiab3uo/BGxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797979447;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TJsA/f6P9c4ZNnHzkX18KWOOcbrz8IODOpuc1utzDZg=;
-	b=IQhGNFBlkYj08eL2NDvXcxQLII2HAFmOk2oHY1fMKD1LAil8cu22n20s5N6xsnBt9dn+
-	 sFflJkFJP8Y+tJ3ZiwXUSwDsYV6Plpf4EbuJKx4K/BhxODx5SVeELx42eJRGNxP1uh0Fg
-	 +yfJ49JU9BDG5z8BXB05qdhjlQVHBrzdQdMCOGAK//EfHOcqsA7f2SmZLWG1tQtb3naM7
-	 gcir9+rvVGMy3qXMkrAJXJvpnXufcE3t5Od29ky5Ybwbag82Ivts9AM6VxSLHK4E1hTo2
-	 dyTPLIH5msdR/XafiWgm0ayZNFOHshcQ66fXnjjWRCgACY+NvXnhAS2Fu2Fn8FB9okg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979734;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sNheWVQB8k+91ZCP6gyr8ne1pXSKyLR1colDcOfqJPI=;
+	b=XwLebkB/Pon/dRKScrHJrUN1lz+M46LTx8jzP5yHQ9PjopzIvqFNz0Kmga/T2GgXJyP6
+	 qPDnMTHlF+iQFSHJcKcYoPd+X3xubCzhz2ZOQfG82ZQMDgjJm9T9l2g3Mg5BrMcVg6hEf
+	 sYgoAj+Fc7z0/UzM83cqOBBm96fGX5PllWKjwic9tFv91sqMi6bPi/r+1SdPMGj+9XrAw
+	 oXxvmq9ZSsZoYKhdUAsxNRrZJbHcOtMPlq+E6DYkmTthiWkTFcLCZsWjjG4SLP7sghtsd
+	 DegiSv+PIGSNdPk064auKwApn0aG/qzFSuGMWNq/zHXLKd2ItKVbzF+YlvSbpdVUzZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7m9EcJl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wgPJ8Anp;
+	arc=none smtp.remote-ip=95.215.58.243
+Received: from mta1.migadu.com (out-243.mta1.migadu.com [95.215.58.243])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EB9606A31A;
-	Tue, 22 Dec 2026 22:44:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC15A606A31A
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 22:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC15A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7m9EcJl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163D81F000D9;
-	Tue, 22 Dec 2026 22:44:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797979447;
-	bh=TJsA/f6P9c4ZNnHzkX18KWOOcbrz8IODOpuc1utzDZg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=E7m9EcJlyhQ+2j7c3dlx4MbYQcbdjQ3z9tSKm09/f1cE6WMDQfRgSQZlhiZYbiTNr
-	 VqmioiX3uL/NyhYGGT7DI02borCgHlp1aaMmkJ6Q1U3k5BHLdG3tBxIvGWfjLUvcxY
-	 OILy1GxbimCnx5JG1RYGrw+KLdjBGHk7iAmrbGRucjxsAHwDeQaMfV9Np0OSJ0K7Yc
-	 njb98Rz/e1aSLkRUBYo9+bRhZa4FtH39DDzCSPfbcvzT7h2jklPGI0i9xaIpCQRaEU
-	 pEimYdBR+sYant3MgNVCpLlXWjB6ppyujk46uTjQzaRWj8SY23D0/flSS9vsmnlHWO
-	 CDieBTeZ0CeRQ==
-Date: Tue, 22 Dec 2026 14:44:06 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: netdev-bot+sinfo@kernel.org, Maxime Chevallier
- <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin
- <mcoquelin.stm32@gmail.com>, Alexandre Torgue
- <alexandre.torgue@foss.st.com>, Alexei Starovoitov <ast@kernel.org>, Daniel
- Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev
- <sdf@fomichev.me>, Ong Boon Leong <boon.leong.ong@intel.com>,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- bpf@vger.kernel.org
-Subject: Re: [PATCH net v3] net: stmmac: bound XDP TX buffers to the
- descriptor length limits
-Message-ID: <20261222144406.278e8e8c@kernel.org>
-In-Reply-To: <ayEEX-6Dr-4Mw2F_@lore-desk>
-References: <20261215-stmmac_xdp_tx_unmap_fix-v3-1-31bc456967ff@oss.qualcomm.com>
-	<179732471391.3294.17878501813801075374@kernel.org>
-	<ayEEX-6Dr-4Mw2F_@lore-desk>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wgPJ8Anp
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=mVT7HHUTOqr7jAA+mPuIO2diRnTmD/OeIAkbPKZV2x8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797979732; v=1; x=1798584532;
+ b=wgPJ8AnpibycQFzUA20rd+Zn+lMt9VGtgM2qsWbZhufQvPOr4XpD1n5NX+vxiSWVHVfkckdF
+ QNllN/DWNRoHKWelqvH+I/lzmyUjh7Ukdh4zwnj/zKFaTaXcuwv6wQwjC0wx8TGdtynI3RsWtN/
+ N6JHq1oIpchonsDAeUfZmKTQ=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d33e4b7ce526fca2;
+	Tue, 22 Dec 2026 22:48:51 +0000
+X-Mizu-Trace-ID: d33e4b7ce526fca2
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 22 Dec 2026 14:48:47 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, 
+	Zhan Xusheng <zhanxusheng1024@gmail.com>, Michal Hocko <mhocko@suse.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Subject: Re: [PATCH 11/13] mm/memcontrol: Walk processes with css_proc_iter
+ in OOM scans
+Message-ID: <ayr91X8RtKhnmYcW@linux.dev>
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-12-tj@kernel.org>
+ <ayWr04dDn-If5FWL@linux.dev>
+ <fe1a839c7f05f52a9112cf6a85d3376f@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -70,18 +72,23 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fe1a839c7f05f52a9112cf6a85d3376f@kernel.org>
 
-On Tue, 15 Dec 2026 10:11:59 +0100 Lorenzo Bianconi wrote:
-> >  - Whether the issue was actually triggered, or is only theoretical
-> >    (e.g. found by LLM and not proven at runtime). If it was triggered
-> >    please include the symptoms, like the stack trace or kernel messages.  
+On Tue, Dec 22, 2026 at 10:50:43AM -1000, Tejun Heo wrote:
+> Hello, Shakeel.
 > 
-> This is a real issue reported by sashiko
+> On Fri, Dec 18, 2026 at 01:59:31PM -0800, Shakeel Butt wrote:
+> > > -	memcg = mem_cgroup_from_task(victim);
+> > > +	/* @victim's own cgroup is not its process's if it's an exited leader */
+> > > +	memcg = mem_cgroup_from_css(signal_css_set(victim->signal)->subsys[memory_cgrp_id]);
+> >
+> > Any reason we are not changing mem_cgroup_from_task() to do this?
+> 
+> The charge paths use mem_cgroup_from_task() too. On cgroup1, the threads of a
+> process can be in different memcgs and each is charged to its own, which
+> going through the process's css_set would change.
 
-You're not really answering the question.
-
-The patch no longer applies
--- 
-pw-bot: cr
+Oh yeah, I keep forgetting about v1. (one more reason to push for v1
+deprecation).
