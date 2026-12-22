@@ -1,120 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971207;
-	b=lcs3ZVAMUNUhLD6zClyAjAvciNIWHysOPHwWkcEMkIZQZyrw3az+jR6TlLOSAC9t3ALI
-	 edKNLxJd0xW4/TDc//qZDPjMpJrd7v9q1KC6lzbvlqETPF5eJG28dT8GFZiBsVmP+zZzp
-	 0tmmP3iH1njHZadd6KUeCRgoCFkywJrIcJDSibcfF95cle862I8mmQWc3nw6jj7aGsv8l
-	 qW6eT9w/RgtTQUQvZR+G4IN1W6uiBI+2HK85Siwo4CB9nTRSkBGTb7Q1Ht33mIp8QbwKf
-	 4kYVUEnG+YhjhT2wQonBGQ3kfFyBlRrV9RpZEQjQQN4BHkWJAtamuGXAXfI+Ncmus9Q==
+	t=1797972129;
+	b=G6lbAwiAy74megmDz1qeWGTXMld8nproPEGdIINMxGIawLMMh/eE/oHDrqOC/AkRRZAQ
+	 E7c5W+D7KHGQtuThLQbqr7FpbPo03fXlvs4Yb/+DS54Xulbtv8xyFmhkhW8JIzvdg0r4Q
+	 k9YmEP0q8W37QCZsO24jaXLxRiwVBhKXqxNwid1qeMBwclKpN0Xmodu/zPC5JQUxegrcM
+	 TFCh2yDsJNucDtURimu02S7rRWjlvnnMCvxtIlT9fG3J7RyEZRRf1cpwtQW8912fma+tb
+	 UVJsec5DMMpC9oO8sYLhhWCpbRqPPDlcEhrUt5i3KxMOsVeDEpXRmbd86p8WiJ0Hedg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971207;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Fijo/me7ANI1Atb8jIwF73BTbkuhv17skukFgI02krk=;
-	b=M4N00nt4XUuyxQgo2tCWWBrCxhhIyy8nZIs4ilfEb5+2okKxeVhyvuKmVWLPJlA/Exq7
-	 4ywoSODsFLxRO78Ykitz9G0Va9mAEtfgB2WFMnQ1349NPGxXlGr/6r7h26+T0L1JhLG8O
-	 yv+POlXJIz+n39Si4vVPfDMKVt4hlZKyBVQYPjXKCz4Sw4l9s/tAFYDOqZVI54n0/dzkB
-	 CH4/IwBHvpurOs5vmftg6s6mTA2ps13RLTZN5kGZ4aQtqm46XQ1kbam7gJiPFzH7HCQLF
-	 BNXCWlVJUed5HffUnQ7S6EvckMtxaGaDFUPkVzq1GWkWiErfFjpzFzNhxIFpYq6ndzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972129;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aDaQMRCKxP4WsAVprhp6W5MMwL6uXfNUciLrLv54hUw=;
+	b=a13zo9ZdYF7szX8T6ua9+bjPEvh4QkU46u82PmFoPuFS42Kzp6WChKCSrrjczrd0gO+1
+	 eVUVw5GPe6dYTdsaNy7+pjfUgz+tuUi9lrO5MIirFlmNWM5S9efCiOuYqQIaJPqPSlJbT
+	 3/GCtcUFfu5ubq1a4OzFlvbxj+ztzFIj9ogOunZCmWehLPXVqGPqi5KEgQ0ji1m1Puoui
+	 s0TugQOWg4EWusaLQkUk00pXGU+InY+wYWWMN+8qbdd8gv7WMmarSZKIeDL3ER70ff1MY
+	 LlDMbcxlzFZ+JIZ0+cZfMf4NjmzK/Ud6C9ZVd6Mcspk/zkABVuAG2yH4WhTDABNzTbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zG1HSZd4;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRBMhMPT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3685606A685
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 20:26:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3685606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5451606A31A;
+	Tue, 22 Dec 2026 20:42:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zG1HSZd4
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c598e3634b5so237397066b.1
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 12:26:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797971205; x=1798576005; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Fijo/me7ANI1Atb8jIwF73BTbkuhv17skukFgI02krk=;
-        b=zG1HSZd4feoCY/NymYHUDY4NWq59C4KCK2bg2CkTLT7LPC1BXAGDCVzQVH9MfhTviz
-         a0tpNPNKBNQtpcC5+LhQQP63wQ1w5Wxqn3jVWJlV+UN42aDCTHF5mh9BJZBkLybb5nzq
-         NxcQvGwcdWhIcbsHkjDGinCbzIGOacdJr/GKrBPfSOdz22HtfoArzYOWFPfToHM+aeUz
-         5i1mHZLVFkhmqTvMZM2b6cP789ANXb0BVVq51p3N9vd9lt0Zzp9hO2iUx+tQhNrd/8eo
-         pdMeVR/I/OOOZF1umtb6+2umopUoUQBCtuLuDgURXoZEMTQTseiy8vl9v6WyA+Fr+f3Y
-         3UfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797971205; x=1798576005;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Fijo/me7ANI1Atb8jIwF73BTbkuhv17skukFgI02krk=;
-        b=Cb8Gp5qM7zQQH/Tzk1MtxQey3dmEWHHmGkv65cdznhzGg4McGDnbUeWWHZAkKW9lVG
-         +5UQD8iFSMnSay5EnDD4u1aDH57a54KAVpzIORGqRAbIzRCR4kOKcfNoteaD9r/eRkP0
-         L0eppEqFbG5euUpgO9SfHgCIluTSVXgKt/8srgvsBKdiBx4UdGZkny4z5MbMqS55ZXRw
-         nQXhlAxzmJDHB10j0RpjU9kE47hn6slV+Z1fJGy2MnCgnwVE6aTU9Dvh/Yh27CzjoXz4
-         FWFcS2vzibJ3Cm1anj1MA+tAhEk56gcBOToIXtgcpk2MH3O569UTthjC+L+g6vfxhpjq
-         ganw==
-X-Forwarded-Encrypted: i=1; AL+hErF1hA1Cvn+HGpRG7oc+YghRaxMrfsRHwelORc4IoeG7Gllc11iQCOnwzF1GEJhqak9XQMg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9D7f0WPDU6+1IkP2DWeg8pIBeuwqUiU9cML9GWHOtuS39+Kbq
-	4OytkIAZ7O1DWcQnOHg2HIm8CWD477HDaAcNJCcSUwvxRQwAY0+yJGd5j9IQRfJcAA==
-X-Gm-Gg: AZFdTZeRmRDBxwJh2aadyxVXTlmRs/5a3YcUtKGhvl6Omtg5QZYXJEQaDbeKTUNqJP+
-	k/YNNncq/fh/6M+ewoL93gKIQXADLfhgSnoVIFsdhF4n0hEa4+zWzm5Lf/wFZeIgfpyo0L9RkT6
-	qCH87fBOHybNYrruGhIluRJ5uqThU8lFifJ2IP/B4Pl40oDLtRvRGT+A04tl4A8Rs0pDiGN25vk
-	xsI4RTal5fyPlbmiesnp1t1rsxh6kigyPcCHt/cjvEEAhtAJa3rOrHyO2BYcBDrZtI8ueCV0cQY
-	vn8iYb1qmcGjYo8v8QEQh3n/GEDcQaZvUtLZ4eaf+msrKbEBqztRebYQPz0i37RF95i+xwcRQ3J
-	FkxPF3rkJXoEqX4naKg+9m0MWmExO+mTtIoC9rDPIyQie7twefec0xpEmnqWngo47t93NQ/8Z8o
-	p09XawkJ9IjYZIGjHdSwLrWyMfZTeKGNQ6MqTc/Q9jUJyfRjUeibrPObuvF9BZQaqtehYS/ta+v
-	+EWanf19Xe2JyyRxlPwSVaHhfyeY+vObv8yZZ4Ozl/XFi/2vnt6RSDT1azCOB6M5sbxWS6hRNRy
-	eXFY7ZM4dp09HoLxa5d6GPPJQO7XwWgPwv1cBJQQwtIJiz7blr5ytV4VgHuZavyAaZORX8Tl+gC
-	/3sNhtqT4iBdnwoT3wwE+4uoMrG83Y2MrHHVL0iG4S53QZ9OUlzkKwnitYGhK16cNjVaK8oBQYw
-	sPM5HIXtdsZhTTikT6YIGLygHVIoUigtEUfNsn6eAsJ9q/FO2dYILSEvqSQQ8k7Ses4vLYoQCqN
-	MJqMZH/qGGoFPPeg5xq3tXfZFbUqJpiV8FSmYiddBi6an6Cu5IVhoAoSbLbviFHsbaHav2vmMNn
-	DprcwJ6qIoWYYJBb8dbIwo7Tz/zS5ns=
-X-Received: by 2002:a17:907:9407:b0:c3e:f39b:2286 with SMTP id a640c23a62f3a-c59ea4ce15fmr223392866b.0.1797971205108;
-        Tue, 22 Dec 2026 12:26:45 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a660d0asm271165966b.83.2026.12.22.12.26.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:26:43 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netdev@vger.kernel.org,
-	linux-hyperv@vger.kernel.org
-Cc: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	bpf@vger.kernel.org,
-	gargaditya@linux.microsoft.com,
-	mhklinux@outlook.com,
-	mikelley@microsoft.com,
-	sashal@kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	ernis@linux.microsoft.com,
-	stephen@networkplumber.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3 0/3] hv_netvsc: fall back to one queue when a sub channel fails to open
-Date: Tue, 22 Dec 2026 21:26:41 +0100
-Message-ID: <20261222202642.2284585-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219201701.1672758-1-julius@bairaktaris.de>
-References: <20261219201701.1672758-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRBMhMPT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FF51F000D9;
+	Tue, 22 Dec 2026 20:42:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797972129;
+	bh=aDaQMRCKxP4WsAVprhp6W5MMwL6uXfNUciLrLv54hUw=;
+	h=From:To:Cc:Subject:Date;
+	b=mRBMhMPTJC0V/x704NcvFn5hdQLJxRPE0rlGOe343WWYSxgm41c5pjUdHYvkwkwyx
+	 7oi/8uSeM1xCqo/KrkBpb5oJ2e/6E/NtVFygwPMT1pY6gv+E3MSYFOglN4hfyGwp/o
+	 V0Z9nCjgV9Ggv73SbFOIADi2LEsjm2v+UHaWL249u9yWXuKSAP+UjqfMSsyB+6qyuW
+	 Yx4t92typBMG2upjxECOB1Nj8xCwQKIMltmNKPu7TkIivSV73Os3nl/Utf3ofz9VxB
+	 27cbKO1NHodg/tCiA3gkQjLuT6HLIJGSmNgpsG7j5FFXWuHeG5wle6TbiN4a+W4XcU
+	 BMZnsWWdEAGEw==
+From: Andrii Nakryiko <andrii@kernel.org>
+To: bpf@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	linux-perf-users@vger.kernel.org,
+	peterz@infradead.org,
+	jolsa@kernel.orrg,
+	rostedt@goodmis.org,
+	mingo@redhat.com,
+	acme@kernel.org,
+	namhyung@kernel.org,
+	linux-kernel@vger.kernel.org,
+	leo.yan@arm.com,
+	Andrii Nakryiko <andrii@kernel.org>
+Subject: [PATCH bpf-next v5 0/4] Fix duplicate caller frame in arm64 stack traces
+Date: Tue, 22 Dec 2026 12:42:02 -0800
+Message-ID: <20261222204206.847953-1-andrii@kernel.org>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -124,21 +68,67 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, 19 Dec 2026 21:16:58 +0100, Julius Bairaktaris wrote:
-> Patch 3 records which sub channels opened and falls back to one queue
-> otherwise. Patch 1 makes the channel count, the NAPIs added for it and
-> the XDP program references held for it agree wherever the count is
-> lowered, which the fallback relies on.
+On arm64 the caller is reported twice when the kernel builds a callchain for
+the current task from regs filled by perf_fetch_caller_regs(), instead of regs
+saved by a real exception. There was a similar problem on x86-64, but it was
+since fixed. Now it's time for arm64.
 
-Please drop this series. Erni's "Hyper-V: VMBus and netvsc hot-remove
-fixes" v2 changes the same functions, and it deletes the sub channel
-NAPIs and falls back to one queue when no sub channel opened:
-https://lore.kernel.org/all/20261222125904.95118-1-ernis@linux.microsoft.com/
+Patch 1 makes perf_fetch_caller_regs() __always_inline, patch 2 has the fix,
+patches 3-4 add BPF selftests for this.
 
-The hang that is left when only some sub channels open is in my reply to
-its 6/9.
+I'm targeting bpf-next because of BPF selftests and to have BPF CI test
+everything. Patches 1-2 don't have to go through bpf-next, but they are simple
+enough, so if perf and arm64 folks are ok with that, please ack and then we'll
+land everything in one go into bpf-next.
 
-Julius
+v4->v5:
+  - as suggested [0], drop the perf_callchain_kernel() dedupe and go back to
+    v1's __builtin_frame_address(1) in perf_arch_fetch_caller_regs();
+  - new patch 1 makes perf_fetch_caller_regs() __always_inline, as
+    suggested [1];
+
+  [0] https://lore.kernel.org/bpf/ayOyoVZ84G3a5rp-@J2N7QTR9R3.cambridge.arm.com/
+  [1] https://lore.kernel.org/bpf/ayO9Omtev599-DMo@J2N7QTR9R3.cambridge.arm.com/
+
+v3->v4:
+  - v3 marked these regs with PSR_MODE_EL1t and skipped regs->pc in
+    kunwind_stack_walk(), but PSR_MODE_EL1t has architectural significance
+    and can't be used as a marker; as suggested [0], filter out the
+    duplicate in perf_callchain_kernel() instead, by dropping the second
+    entry reported by the unwinder if it is the same as regs->pc;
+
+  [0] https://lore.kernel.org/bpf/ax7K9P47YsNEPQaO@willie-the-truck/
+
+v2->v3:
+  - skip the duplicate leaf for PSR_MODE_EL1t regs in kunwind_stack_walk()
+    by stepping to the frame record at x29, instead of dropping it in
+    perf_callchain_kernel(); perf_callchain.c is not changed anymore (Alexei);
+
+v1->v2:
+  - keep __builtin_frame_address(0) in perf_arch_fetch_caller_regs(), mark
+    these regs with PSR_MODE_EL1t instead, and have perf_callchain_kernel()
+    skip the duplicate leaf regs->pc for them, like x86 does with
+    perf_hw_regs() (Will);
+
+v4: https://lore.kernel.org/bpf/20261214202049.2647021-1-andrii@kernel.org/
+v3: https://lore.kernel.org/bpf/20261201230247.73877-1-andrii@kernel.org/
+v2: https://lore.kernel.org/bpf/20261119000112.2377949-1-andrii@kernel.org/
+v1: https://lore.kernel.org/bpf/20261114001846.873499-1-andrii@kernel.org/
+
+Andrii Nakryiko (4):
+  perf: Make perf_fetch_caller_regs() __always_inline
+  arm64: perf: Don't report the caller twice in caller-regs callchains
+  selftests/bpf: Add stacktrace_ips test for tracepoint
+  selftests/bpf: Run stacktrace_ips raw_tp, tp and fentry tests on arm64
+
+ arch/arm64/include/asm/perf_event.h           |  2 +-
+ include/linux/perf_event.h                    |  2 +-
+ .../selftests/bpf/prog_tests/stacktrace_ips.c | 67 ++++++++++++++++++-
+ .../selftests/bpf/progs/stacktrace_ips.c      | 18 ++++-
+ 4 files changed, 82 insertions(+), 7 deletions(-)
+
+-- 
+2.53.1-Meta
+
