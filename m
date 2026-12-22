@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973785;
-	b=MWklmJ1oJNqCyPSviuDQ82CLnywNE7v1zeZNdCPv9GvI8GQHRmiH6b3atxUBOf6Q04+A
-	 Cvasvo783KDsxKKTAFMd04zKFdXJelfsI3bulFY7/vqUFKTa6HpfDW4I7QpTgcYw1MdCf
-	 WW6j9Vl81+UQph6B03gVEJydGcNCVDl9VPGJHK6+QOXCZ+mkKrb26JqVWdsa/dNx3c8hV
-	 mEVf2VHL7kbovU74VdU1oNqMIe5poWwVyZUOBsJBM5x+wOrhe7Wis2x2Xu7kpUu3NtuzT
-	 vxFoHKchGnSIOqooAXPuGmnGTWa4yhFmsOZGDeKWalqakp9bIX+JjDDUiJlyxKl/66g==
+	t=1797974214;
+	b=sJqcUk6nzAKW5GMBTWLvAYqXrBE0wOGS3FOJzcpYrW3cr+HFlfLOT0C4hD1ugP9t82F7
+	 wNEFdN41YsXCsTF6xaokfLxHZEDSg3iCLfl/05s9ARcPAu5jmCXW7dgjVqiM9XI6sNDkX
+	 2/SsQeO3cbj6x2mURYUWmQ1chJado4F2yLQBqhQonvzV5RpbjWogaY2FfrvZbhZ3fv6w4
+	 TS4IEhraZx2Fbu5yBSQPntNLFzseDrj70AUyuXYQM+N5Gb9+3+y3QInF6JhJl9jC4YbKE
+	 8z93U63KgQLeB66H8khODowGK4f8V++KssF5Mrz5rvAf3hMcA5jWZXY7c+Abelv3QIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973785;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+Mr6vYucG0FKAnlqw7qGuXVLq7np7Hz+sQa/mF09UiA=;
-	b=hr8kKQa+k1YuyJ+nzPHKelzevRC3vVFM//mf8fVmLN/qczMv4YZBo00DI7xaR8YbEms3
-	 S+LmD3ybaEND/kfWkho/RZvwMe1qhx54rEQVcUoiB5Mjij/P9IBzcZInW1RLgK9gKgynK
-	 OR40o1uFGoTwFAQGzNtmKWpr1AOp2F/tO4L8nW6qjloYWbZhL5e3Tv88wpkg/zE2SmhJx
-	 hldsP9NAF6qBdpU4CViYORM/KmjrrOkDVn9pmnxhsITTGfDoKlQMjvgrLDz940tekVgyV
-	 d3D2XiCxJDzq6iJF4EQCU5dpD8XrOWbFHPmwVYO0pCO5OHDY2KPIOy7uAFI9UUQt84A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974214;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5A/olaJksHtiLEmY06wSntNUWMZAdVILohRspkbbSuk=;
+	b=v2x2ofuE342CabGaa4xgaqtntywf22nq/RuMFQEcbEEW2MLvIJDXu4DFQTPrw+wBPukp
+	 pieRFS7hPedHmBg3+4/SnQFM1vq8awVYKDlWVHFQDh6Jijg0ejK5GJilCgqdJ9sxMRzsC
+	 SfpAxF1/eSiSEizfwlJ9jm7S5DPICrXHIh5t56p5ePPaibrY1h37SIaBY0xLeJ7UtlTMG
+	 14BkcycT75MvpP+xaC8CBHR2WD8oxJQ2xl5p7okPdUHaHRpIEscmcq6DnpXQ683ml7swv
+	 eCHESj4usHg+fyVSgd/jgj+9830WcY/FdYfFYGKjopwtHT6f8xHzrYjwKPQOCxXp9eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=Ot8E1VNS;
-	arc=none smtp.remote-ip=79.135.106.118
-Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/hcR8++";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38BBB606A31A
-	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 21:09:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38BBB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389B1606A31A
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 21:16:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=Ot8E1VNS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1797973781; x=1798232981;
-	bh=+Mr6vYucG0FKAnlqw7qGuXVLq7np7Hz+sQa/mF09UiA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Ot8E1VNSTTTpXSC95cm6quk7Ljl/U7Xrb8xO4bMK9KYTUTC8YGIQk3yh/W7SbCw4/
-	 uDEN9PcKCHgvxyMBewYZhNfy2jQQs1T26gZJaQaodeR/M3LgbdMfMLNShl4iDRuUR7
-	 E3MDhd4kSguV2UPBtlagzInlHjo3SHkhPUmd4sT+L3V7DZtv1+9NpLmT+61AINkmiO
-	 wXn5cbxMmjuJ824sKjE0cU1nwhbTw5ABhQnHSDDzKesGnWl8nPyzCIBvOyixwT1gle
-	 vrxuDM4ZZOQcsVk0rRt1KxpFIa17gts+qKYFdPXKGP5p2+tsScX5rN86Ki62KyMyLU
-	 Ee3cSXlm3FHsg==
-Date: Tue, 22 Dec 2026 21:09:37 +0000
-To: bpf@vger.kernel.org
-From: Vinicius Sampaio <vldsampaio@pm.me>
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev, puranjay@kernel.org, john.fastabend@gmail.com, shuah@kernel.org, linux-kselftest@vger.kernel.org, tangyazhou518@outlook.com, shenghaoyuan0928@163.com, Vinicius Sampaio <vldsampaio@pm.me>
-Subject: [PATCH bpf-next v2 2/2] selftests/bpf: Test xlated dumps of signed probe loads
-Message-ID: <20261222210905.43708-3-vldsampaio@pm.me>
-In-Reply-To: <20261222210905.43708-1-vldsampaio@pm.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/hcR8++
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025EC1F000D9;
+	Tue, 22 Dec 2026 21:16:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797974214;
+	bh=5A/olaJksHtiLEmY06wSntNUWMZAdVILohRspkbbSuk=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=F/hcR8++q1VQa31EIlFZT1kNR8xfA/LWZ89/mySI4gUPcheA5nyAzKoMc8+VmsYoQ
+	 oBxhEaSxDjQ7sFuvY4nqC9e1nxU25baSZgDTwQOm3kXReiZZejN5ahISzQ0ytmqmdV
+	 RBOStazEJro8hzFFm1soMiVeO0G9zlsQOyOQSsJcz7/QWnbln52E/y0C0pg6F7z+jJ
+	 Xwx/nHcwZnmvM0en3q8352cxrpDRV4WT7K0WviQDUVfRAdgfnBM4mYSQBkk1b1rDqv
+	 njLnRIFyiza9w/q3c1ch5WuaZmon8bNUgd0NxwGNPxtJ8w5myu8G+DzlizYu5nYxS8
+	 VD1oTWt1K6hkw==
+Message-ID: <sashiko-outbox-285027@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v2 2/2] selftests/bpf: Test xlated dumps of
+ signed probe loads
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vinicius Sampaio" <vldsampaio@pm.me>, bpf@vger.kernel.org
+In-Reply-To: <20261222210905.43708-3-vldsampaio@pm.me>
 References: <20261222210905.43708-1-vldsampaio@pm.me>
-Feedback-ID: 138063245:user:proton
-X-Pm-Message-ID: 46003cf6c3cc920f64be95c50a532aa804da1c76
+ <20261222210905.43708-3-vldsampaio@pm.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,95 +60,70 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 22 Dec 2026 21:16:53 +0000
 
-Check that translated instruction dumps show BPF_MEMSX instead of the
-internal BPF_PROBE_MEMSX and BPF_PROBE_MEM32SX modes.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/bpf: probe_memsx() xlated check fails on riscv64
+  and loongarch
+--
 
-Add __xlated checks to the arena signed load test and a new test for
-regular signed probe loads. Both cover 8-bit, 16-bit and 32-bit loads.
+commit 02ee77366317448c966d5854e96adcaeaf566a7c
+Author: Vinicius Sampaio <vldsampaio@pm.me>
 
-Co-developed-by: Yazhou Tang <tangyazhou518@outlook.com>
-Signed-off-by: Yazhou Tang <tangyazhou518@outlook.com>
-Co-developed-by: Shenghao Yuan <shenghaoyuan0928@163.com>
-Signed-off-by: Shenghao Yuan <shenghaoyuan0928@163.com>
-Signed-off-by: Vinicius Sampaio <vldsampaio@pm.me>
----
- .../selftests/bpf/progs/verifier_ldsx.c       | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
+selftests/bpf: Test xlated dumps of signed probe loads
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_ldsx.c b/tools/test=
-ing/selftests/bpf/progs/verifier_ldsx.c
-index acf4f0471e4c..e398a8076dc5 100644
---- a/tools/testing/selftests/bpf/progs/verifier_ldsx.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_ldsx.c
-@@ -1,8 +1,10 @@
- // SPDX-License-Identifier: GPL-2.0
-=20
-+#include <stdbool.h>
- #include <linux/bpf.h>
- #include <bpf/bpf_helpers.h>
- #include "bpf_misc.h"
-+#include "bpf_kfuncs.h"
- #include <bpf_arena_common.h>
-=20
- #if (defined(__TARGET_ARCH_arm64) || defined(__TARGET_ARCH_x86) || \
-@@ -266,6 +268,12 @@ struct {
- SEC("syscall")
- __description("Arena LDSX Disasm")
- __success
-+__xlated(": r8 =3D *(s32 *)(r0 +16)")
-+__xlated(": r8 =3D *(s16 *)(r0 +24)")
-+__xlated(": r8 =3D *(s8 *)(r0 +32)")
-+__xlated(": r9 =3D *(s32 *)(r1 +16)")
-+__xlated(": r9 =3D *(s16 *)(r1 +24)")
-+__xlated(": r9 =3D *(s8 *)(r1 +32)")
- __arch_x86_64
- __jited("movslq=090x10(%rax,%r12), %r14")
- __jited("movswq=090x18(%rax,%r12), %r14")
-@@ -453,9 +461,40 @@ __naked void arena_ldsx_s32(void *ctx)
- =09);
- }
-=20
-+SEC("socket")
-+__description("Signed probe loads disasm")
-+__success
-+__arch_x86_64
-+__arch_arm64
-+__arch_riscv64
-+__arch_s390x
-+__arch_loongarch
-+__xlated(": r1 =3D *(s32 *)(r0 +0)")
-+__xlated(": r2 =3D *(s16 *)(r0 +0)")
-+__xlated(": r3 =3D *(s8 *)(r0 +0)")
-+__naked void probe_memsx(void)
-+{
-+=09asm volatile (
-+=09"r1 =3D 0;"
-+=09"r2 =3D 0;"
-+=09"call %[bpf_rdonly_cast];"
-+=09"r1 =3D *(s32 *)(r0 + 0);"
-+=09"r2 =3D *(s16 *)(r0 + 0);"
-+=09"r3 =3D *(s8 *)(r0 + 0);"
-+=09"r0 =3D r1;"
-+=09"r0 +=3D r2;"
-+=09"r0 +=3D r3;"
-+=09"exit;"
-+=09:
-+=09: __imm(bpf_rdonly_cast)
-+=09: __clobber_all
-+=09);
-+}
-+
- /* to retain debug info for BTF generation */
- void kfunc_root(void)
- {
-+=09bpf_rdonly_cast(0, 0);
- =09bpf_arena_alloc_pages(0, 0, 0, 0, 0);
- }
-=20
+This commit adds __xlated checks to the arena signed load test and adds
+probe_memsx() to check translated dumps of regular signed probe loads.
+
+> diff --git a/tools/testing/selftests/bpf/progs/verifier_ldsx.c b/tools/te=
+sting/selftests/bpf/progs/verifier_ldsx.c
+> index acf4f0471e4c0..e398a8076dc5e 100644
+> --- a/tools/testing/selftests/bpf/progs/verifier_ldsx.c
+> +++ b/tools/testing/selftests/bpf/progs/verifier_ldsx.c
+
+[ ... ]
+
+> @@ -453,9 +461,40 @@ __naked void arena_ldsx_s32(void *ctx)
+>  	);
+>  }
+> =20
+> +SEC("socket")
+> +__description("Signed probe loads disasm")
+> +__success
+> +__arch_x86_64
+> +__arch_arm64
+> +__arch_riscv64
+> +__arch_s390x
+> +__arch_loongarch
+> +__xlated(": r1 =3D *(s32 *)(r0 +0)")
+> +__xlated(": r2 =3D *(s16 *)(r0 +0)")
+> +__xlated(": r3 =3D *(s8 *)(r0 +0)")
+> +__naked void probe_memsx(void)
+
+[Severity: Medium]
+Will these consecutive __xlated() checks fail on riscv64 and loongarch,
+or on x86_64 and arm64 kernels built without CONFIG_BPF_JIT?
+
+In tools/testing/selftests/bpf/test_loader.c, push_disasm_msg() sets
+on_next_line between consecutive __xlated() patterns unless separated by
+__xlated("..."), so validate_msgs() requires them to match adjacent
+lines.
+
+When bpf_arch_uaddress_limit() is non-zero, bpf_do_misc_fixups() in
+kernel/bpf/fixups.c inserts address-limit guard instructions around each
+BPF_PROBE_MEMSX load.
+
+The weak bpf_arch_uaddress_limit() in kernel/bpf/core.c returns
+TASK_SIZE on riscv64 and loongarch, as well as on x86_64 and arm64 when
+CONFIG_BPF_JIT is disabled, since those configs select
+CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE without an override.
+
+On those targets, the three signed loads are separated by guard
+instructions in the xlated dump, causing probe_memsx() to fail.
+Inserting __xlated("...") between the three load expectations should
+keep the test passing across all enabled architectures.
+
 --=20
-2.56.1
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222210905.4370=
+8-1-vldsampaio@pm.me?part=3D2
