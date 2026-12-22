@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897260;
-	b=RN3b7cT7RalfCVFnvD1C3IhfdvhUXXWzCFMXvy/vK+9QHivDBxXEwv81l7m4UUz/6e8M
-	 ww2x6mBrkD4HNSOTcw7TCVipyq+J2vPtpu11iu758ZL5cFMDpHBqmUFEyo946sWRLk1mb
-	 NxLdQoYiqvhXRMfvqnx4L9+3qO1N9O9BnkNB/NvDdr3ntiLes1bOvB47XU1BdeUioe9Yj
-	 nPjKmHGjafQWPiR97zP1Fww3OgqRC0xz8OEKe8kSl3plxUCSaFGq/goEb0KdtMyGw+J/W
-	 5jKczkRYVwM/SRJSdWeg3RBNHhv8KgLfVVD9M2uJHoflJRmAHq9DZky98oTlKsB98vQ==
+	t=1797897628;
+	b=K+48hFCgBbOsGIc2iEXM8C7Nx7E37I1YIH2M0LN6MWeNgO1iOVRQY1eZoWD88BNwFd6C
+	 BKHHfbAfCw+zu8EfeT21Ke5D2FE8KAl8awpmMGkJgRKm5d7a1xdxxlp7uUmPc1ypFL29P
+	 ha60Qqy1UwDYTmX4DRDwpTia2H+kQrs7GkkKfr5bnTqsDTSWfHDmLhILZsjeTf42VYRsG
+	 xJ3XPqpa+PHC4q8nYEDmmayUhrz77KDvPewiFHYd8DnoTXnCOJqb5Q/dY0JBmZAUZ+MBT
+	 OjEc6xDm/B95yUpW3Xzn+NbuWt6j0LrAfldKAYm0QKg+SxrwG20MjT36DQxjph/yshw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897628;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Vl9m3bdakVJNRDaQ1u6n4ul4DEu99GScLKTI2Bigp4Y=;
-	b=NxngFX06IfJZKRB38tDC3DaKHjMzWCdEsEESbLltDY0us3U217+6XZZqc4p4X2qTHdz8
-	 OqRRLnMIxMGRlMT4wDrlfn1pr+QCjftviX4kD5JI6CdZPvy7pTP1TjIyjfKJTs2IJHeOf
-	 LtUMez6K7WcV3cbR4XrzxweQacvRoKS7cOmrZK4fV7+GjIE6Uyzktw3bNSlse9zG8yitB
-	 vKeVGOVDn20xtlodb1350UkpyLcImwbfCLXhhkF9bNUY3/xIuOif65mgsayY3RQZRoubG
-	 ipTgzrDw8xN8qoDL1Rm78/vB14WrJn74aS2BcXBUTe/3p1K1Icy+oQ0pnOYfigqi2QA==
+	bh=HKUwjqGRitGsmPSVt6xDI3QIq3AFP46w6HmKju1X4Ao=;
+	b=pZf2woQTWTkUvbHAJYpkH9QefP2ZxzqYaHglVwAkSxUln4PHF7aotQJRypcujxpqariq
+	 K6oiYlRaGMNmBe7EDIYmwRpqYOTMRdhhlbWpNhe60my4SEqyshlO25Hvq33mB0wt16Lm+
+	 AV6dT79iWaArSYJLMYEtrRbZ3IAGmXtJE5gpxx4hvCEqFgQcHqq1jDagFtE4spf7601LO
+	 kCSLZM0+gRLqYxp3WtK0lNiZ3hAyxUTqZHVzzciuk2nKQRYZa1wWhKJl/cg5Ywu/Devfp
+	 i4hn+6NTItMIfX607peqQ7RhdvPZUr04fO7BPGOHn82MndbKAinpa/GLVbsIff2yjAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ALOL/FA0";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIwOPuvC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA4E606A31A;
-	Mon, 21 Dec 2026 23:54:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1BE606A31A;
+	Tue, 22 Dec 2026 00:00:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALOL/FA0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253201F000DA;
-	Mon, 21 Dec 2026 23:54:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIwOPuvC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E711F000DB;
+	Tue, 22 Dec 2026 00:00:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897260;
-	bh=Vl9m3bdakVJNRDaQ1u6n4ul4DEu99GScLKTI2Bigp4Y=;
+	s=k20260515; t=1797897628;
+	bh=HKUwjqGRitGsmPSVt6xDI3QIq3AFP46w6HmKju1X4Ao=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ALOL/FA0WJlfcTnKwvMfFfOUeD5AmJhYmTxo5ABmsh73j7LzV2i/2tafIK4QZSG22
-	 dWSpFCKFRtlcHGlk0cEkhkpTj5IuHCRfSwZIMoMG9vC7pbCbe0pMfyQco4vz9kvLHP
-	 SqL01KURK0OgPzw15FfILz1OPgqp5p6Ly9StCYObgzTSMu9Hib4+Mlz7vbFi1RB3cP
-	 kqKsCVjBlVOknTkDbFCn4pe5kZdfg8RM8mKqIL9aGuFZGyeDFjIMdMd9SZNB3D/ufG
-	 Wpb/N0/UjZfNlhaIwF0n+Y4zBvtYXzmtXHgH0k3Obc99qBJ6X9WwKwwVnKCA13F+98
-	 AKIvHsAUlESWQ==
-Subject: Re: [PATCH net-next 3/3] veth: enable dev_watchdog and recover
- stalled peer NAPI
+	b=KIwOPuvC5blBY7xgOmFqpTwIg+VyG4WYDjmCbTrkMU8FOon0IZlP30U0PdcaFJ7IH
+	 1D3CwRSAhaZD3cEbRBITttSSmXT64CRlziHmh7uCm/MwdjzWJZrtK7/rcrWNqX20iK
+	 lPw863+juSEdI4TqSJdmXi+N6js5UX0j8Bph37dOKEVo8zBWogqMXxSdI7gQ1yZIe6
+	 jSdbAMzE8SRa0YOKMQPbTNCJ0vYCb1cYV3Rc0qu2H11WzsinEYmI+lxRtZUSiBiB9g
+	 gqa96PQ595dsnLlOL8YsHQk2CFmuQMGk88ekaluMBxOpgponMn+b6IdPjzdDH8KI/r
+	 n78bRFKL3lnCw==
+Subject: Re: [PATCH net] seg6: reset IP6CB after BPF End.DT6 decapsulation
 From: netdev-bot+sashiko@kernel.org
-To: hawk@kernel.org
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- tianyi.gao@linux.dev, jhs@mojatatu.com, jiri@resnulli.us, willemb@google.com,
- ast@kernel.org, daniel@iogearbox.net, john.fastabend@gmail.com,
- sdf@fomichev.me, bpf@vger.kernel.org, kernel-team@cloudflare.com,
- simon.schippers@tu-dortmund.de, j.koeppeler@tu-berlin.de,
- toshiaki.makita1@gmail.com, mkroemeke@cloudflare.com, matt@readmodwrite.com,
- alex.austin@amd.com, andy.moreton@amd.com, linux-net-drivers@amd.com
-Date: Mon, 21 Dec 2026 23:54:18 +0000
-Message-ID: <179789725872.3133.201329563282013466@kernel.org>
-In-Reply-To: <20261217225712.4006907-4-hawk@kernel.org>
-References: <20261217225712.4006907-4-hawk@kernel.org>
-X-sashiko-severity: Medium
+To: leegun25@proton.me
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me
+Date: Tue, 22 Dec 2026 00:00:26 +0000
+Message-ID: <179789762672.3133.8399021972368326013@kernel.org>
+In-Reply-To: <179755031766.264047.2738421551197204319@proton.me>
+References: <179755031766.264047.2738421551197204319@proton.me>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -69,10 +65,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,88 +76,111 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] veth: unratelimited netdev_err() in veth_tx_timeout() under
-  frozen TXQs
+- [High] The BPF End.DT6 fix brings back only half of the header state
+  that native End.DT6 sets up.
+- [Low] No in-tree selftest exercises the path this patch fixes.
 
 --
 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-> @@ -1472,6 +1472,43 @@ static int veth_set_channels(struct net_device *dev,
->  	goto out;
->  }
+seg6: reset IP6CB after BPF End.DT6 decapsulation
+
+This patch makes bpf_lwt_seg6_action() record an End.DT6 decapsulation
+in the per-CPU seg6_bpf_srh_state. input_action_end_bpf() then resets
+IP6CB(skb) after the BPF program returns. The IP6CB setup code from
+decap_and_validate() moves into a new seg6_reset_ip6cb() helper that both
+paths use.
+
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 4e1e1b71049cd..79952830f7294 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -7178,6 +7178,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
+>  		skb_reset_network_header(skb);
+>  		skb_reset_transport_header(skb);
+>  		skb->encapsulation = 0;
+> +		srh_state->reset_ip6cb = true;
+
+[Severity: High]
+Is this fix complete if the transport header is not moved as well?
+
+seg6_reset_ip6cb() sets IP6CB(skb)->nhoff to
+offsetof(struct ipv6hdr, nexthdr). That value assumes the ip6_rcv_core()
+layout, where the transport header is sizeof(struct ipv6hdr) past the
+network header.
+
+Here, though, skb_reset_transport_header() puts the transport header at
+the same offset as the network header. Nothing in input_action_end_bpf(),
+seg6_lookup_nexthop() or dst_input() moves it later.
+
+The native decap paths in net/ipv6/seg6_local.c set the transport header
+alongside the IP6CB reset:
+
+	skb_set_transport_header(skb, sizeof(struct ipv6hdr));
+
+They include input_action_end_dt6() in legacy mode, end_dt_vrf_core()
+and End.DX6.
+
+The inner packet can be delivered locally, for example through a VRF
+table, or for a multicast inner destination via ip6_mc_input(). In that
+case ip6_input_finish()->ip6_protocol_deliver_rcu() does:
+
+	nhoff = IP6CB(skb)->nhoff;
+	if (!have_final) {
+		if (!pskb_pull(skb, skb_transport_offset(skb)))
+			goto discard;
+		nexthdr = skb_network_header(skb)[nhoff];
+	}
+
+With a transport offset of 0 the pskb_pull() removes nothing. Handlers
+such as udpv6_rcv(), tcp_v6_rcv(), icmpv6_rcv() or ipv6_destopt_rcv()
+would then get skb->data and the transport header pointing at the inner
+IPv6 header.
+
+Wouldn't udp_hdr(skb) then read the version and flow label bytes as
+ports, and payload_len as the UDP length?
+
+The skb_reset_transport_header() call itself comes from 486cdf21583e.
+However, this patch follows the native End.DT6 path, and the commit
+message says the inner packet was delivered.
+
+Should the transport header also be set to sizeof(struct ipv6hdr), the
+way input_action_end_dt6() does it?
+
+[ ... ]
+
+> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+> index 27157a4456b54..306a5a1d93ba9 100644
+> --- a/net/ipv6/seg6_local.c
+> +++ b/net/ipv6/seg6_local.c
+
+[ ... ]
+
+> @@ -1650,6 +1656,8 @@ static int input_action_end_bpf(struct sk_buff *skb,
 >  
-> +static void veth_tx_timeout(struct net_device *dev, unsigned int txqueue)
-> +{
-> +	struct netdev_queue *txq = netdev_get_tx_queue(dev, txqueue);
-> +	struct veth_priv *priv = netdev_priv(dev);
-> +	unsigned long napi_state = 0;
-> +	struct net_device *rcv;
-> +	bool masked = false;
-> +	unsigned long xoff;
-> +
-> +	xoff = READ_ONCE(txq->state) & QUEUE_STATE_ANY_XOFF;
-> +
-> +	rcu_read_lock();
-> +	rcv = rcu_dereference(priv->peer);
-> +	if (rcv && txqueue < rcv->real_num_rx_queues) {
-> +		struct veth_priv *rcv_priv = netdev_priv(rcv);
-> +		struct veth_rq *rq = &rcv_priv->rq[txqueue];
-> +
-> +		if (rcu_access_pointer(rq->napi)) {
-> +			masked = READ_ONCE(rq->rx_notify_masked);
-> +			napi_state = READ_ONCE(rq->xdp_napi.state);
-> +			/* Recover lost NAPI wakeup if rx_notify_masked stuck */
-> +			if (!(napi_state & NAPIF_STATE_SCHED)) {
-> +				WRITE_ONCE(rq->rx_notify_masked, false);
-> +				__veth_xdp_flush(rq);
-> +			}
-> +		}
-> +	}
-> +	rcu_read_unlock();
-> +
-> +	netdev_err(dev,
-> +		   "veth backpressure stalled(n:%ld) TXQ(%u) masked:%d state:%#lx xoff:%#lx\n",
-> +		   atomic_long_read(&txq->trans_timeout), txqueue,
-> +		   masked, napi_state, xoff);
-> +
-> +	netif_tx_wake_queue(txq);
-> +}
-> +
->  static int veth_open(struct net_device *dev)
->  {
->  	struct veth_priv *priv = netdev_priv(dev);
+>  	if (srh_state->srh && !seg6_bpf_has_valid_srh(skb))
+>  		goto drop;
+> +	if (srh_state->reset_ip6cb)
+> +		seg6_reset_ip6cb(skb);
+>  	local_unlock_nested_bh(&seg6_bpf_srh_states.bh_lock);
 
-[Severity: Medium]
-veth_tx_timeout() logs with a plain netdev_err() every time it runs.
-It is called from dev_watchdog() in timer softirq context. At that
-point dev->tx_global_lock is held and netif_freeze_queues() has frozen
-every one of dev->num_tx_queues. dev_watchdog() has also just printed
-its own unratelimited netdev_crit() line.
+[Severity: Low]
+This isn't a bug, but does any selftest reach this branch? The commit
+message says:
 
-For veth, num_tx_queues is num_possible_cpus() capped at 4096, so on
-large hosts the freeze and unfreeze loops are already not free. A slow
-console stretches the window in which every TXQ on the device stays
-frozen.
+    The existing lwt_seg6local BPF selftest also passed.
 
-The difference from hardware drivers is that an unprivileged user can
-create veth pairs inside a user namespace. The same user can attach a
-queuing qdisc and switch the peer to threaded NAPI. A stalled peer
-NAPI, or one that is just slow because of CPU contention or cgroup
-throttling, then produces two unratelimited lines per device on every
-watchdog period. With many veth pairs, or several stalled queues on one
-device handled one per dev_watchdog() run, a container can flood the
-host log this way.
+The programs under tools/testing/selftests/bpf call bpf_lwt_seg6_action()
+only with SEG6_LOCAL_ACTION_END_X and SEG6_LOCAL_ACTION_END_T. None of
+them use SEG6_LOCAL_ACTION_END_DT6.
 
-veth_xmit() already uses net_crit_ratelimited() for its error case.
-The per-queue trans_timeout counter in sysfs also records every
-occurrence, so the log line is not the only diagnostic.
+As a result, that test never sets reset_ip6cb = true in
+bpf_lwt_seg6_action() and never calls seg6_reset_ip6cb() here.
 
-Could this message be ratelimited, for example through
-net_ratelimited_function()? Another option is to dump the full state
-once and rely on trans_timeout for the count. Is there a reason you
-want every occurrence in the log?
+Could a test be added where an End.BPF program calls End.DT6 and the
+inner packet is delivered locally? That test would also cover the
+transport header problem above.
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217225712.4006907-1-hawk%40kernel.org
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179755031766.264047.2738421551197204319%40proton.me
