@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945305;
-	b=UnsKKtbhTtiMr+g4mN4DNVwBiEiZ5iLB8K+DFCRxZPX7vt9hlpEhHNlQ9fLfJPzOjwqJ
-	 DI3Fq9gmiTP1ibrURcnq6ttXkNPrJ5HF1sHQmfJdM/g5+cHBJiE1CbUxJBf866YfyBIyr
-	 +ncUnT4iTuivY2oH9qoGlvq3/zSlUSpi8ydcCKjNwfvC0ZKAAAimJ9JpCFxWnuF6vnutW
-	 XOdA1GlQ6EFlQfxCUD2ocSRQYOn8urwAjGBCQRMBlRRsu9FQAfLBuyzoJw5MbDJYUw+vx
-	 4bsWCXazdvZwjQMBx77giFf5GTdmwg1mplji0osZUONpK2mWsHnxbN86PzSJoSzBGdg==
+	t=1797945557;
+	b=Ust3cQkO2URNcUrtC/I4KFk/izfSwf569you7hRSSSg0wA13I+JOK2Einvl7IwWxh6eU
+	 HA8EaSCt7BeQMLmZ2WmC4jCZ6xJvvaCOXQcrqpgWsXQx+9XPphLxEb6kUH9ivU2xuwYd1
+	 alUiokdN1YHXWkjHPbP1Mm5iqyJlqbA8YpxwMueghF397G9UVABnVE9SuTgT9mQtAYMrH
+	 MPt3R7iLbO3ZkIQ6nbjiR8LtuvAMTIAeOzFUUQVnQi8tRhepRudxCHhCZkRuYNnkEcTym
+	 b9VfqCVLrwOpTbLIhBUy2N9aDabuRHMRdWAMTJaQSBkmeyYCYSeNBn4lMoTDjZ7OOww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945557;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ev5LMwP8cESudifsoKomLmYk1ZShH8Tswg+FFCUyjRk=;
-	b=q1BSuX5tbpxRmO8Ywv6y4kRFgt3RjAkPGsKq0l/HexMC7a1v6Wu304ThwI6HuiORzf5u
-	 qA66Fe0Efzwd1jg6caVzThk2hyAbhMQKvPMj3ETNt/FNMfxq7P0qBRwRF1BPOlFws5Jun
-	 T7jFQZgsNKf9AdDQ19wSuEbmUFPp4zueuuwbueMONhNiGasT4zD0Raio1/3tLQ0LI0MMy
-	 PoNEXF+KWeM58arWoQclcLp9KOY1B5H/MCWE0jGI744FxWeUeNLaBqWuJ4fO0VnGFi7ax
-	 5QVL4vw1keL6lIS/JtVIqHlazXoyB02oBna3Gr76rUZFDdXxL28GVxw9eKOsIhhSDsA==
+	bh=Vv64WcrG41TjtCKW2sP4I1hQD14XhI9lebYx3Tn90yU=;
+	b=zdGpmdt4q194XE+icvTbn9f9eyY9AQp7SbdfIBwF0tNhW4KyxrS7KxSOI7vhsxOjRVsK
+	 Kf/eeuift83GtUQIwvhit9AoOxJxFL5F069sI7/W9e+BklAhlcIT4QrEU2Ydqa274KVCK
+	 7G155/zqPumaxpTxedGjwOSxtYcV+S6Y0dnAKPHYpeqW6yZOrr91x/5puQ0aDZaw7qc5z
+	 NamgooCh8oHnLd46UbgRsDzGbY/Fzj3BI1qm099mev8Izemc2cY/GWd0APmVK2/0K/zK6
+	 vMYxWNorRbz92z24gPdY934Zzg4AGhsN4C2YuRyvxv0IByJHp3xN+EkaOtckYYow+4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le281H0F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCp6kIcf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6F3606A336;
-	Tue, 22 Dec 2026 13:15:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC3D606A31A;
+	Tue, 22 Dec 2026 13:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Le281H0F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2510B1F000D9;
-	Tue, 22 Dec 2026 13:15:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCp6kIcf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711EC1F000D9;
+	Tue, 22 Dec 2026 13:19:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797945304;
-	bh=Ev5LMwP8cESudifsoKomLmYk1ZShH8Tswg+FFCUyjRk=;
+	s=k20260515; t=1797945557;
+	bh=Vv64WcrG41TjtCKW2sP4I1hQD14XhI9lebYx3Tn90yU=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Le281H0FcxyxYYCXohekge17t8/NK3IgnZDZ3ZMdXZ0fKkdtjDuDuZrUcqAyqz6FA
-	 2KDcqaYlClsWLelNINU5IqmvmX5shpvH6ZTTpqUg2WlvrP8F0WkCbGHfRU3pk5f4YT
-	 RShXVI6zi/68xikoPhOhwPrLvjrMi7V1qRBjioMD+O3+1u0OkFReRD3T+AC1DwxIAa
-	 R8N7ulfw9UHsjnA0KzclVydp/d4cu6OaxZWhnH3C8skplaWYdYKh72MOlrQLZYFdaE
-	 KZ2WocAl7XHwyPSg6SLU6zii4JIoOUGE71V2XqAPIzM5DYiS58A8BKRRhtLv81lcNG
-	 5GkJi6aWaLuQw==
+	b=HCp6kIcft3NA5KF+/C9M5YfG2w6VrY7wq1JWU3VLx2rS4oHp8ZDBrsHOIV3/tR2Ry
+	 qeyto5LnDoxrUxwM8K6Qcp4Jc+r4fMs1oeF9JfTS656Y4yQBXa+Cl+okq7fLWMcqnp
+	 Eg0ZztTEpIKJayH4rR4fvieB2OwzR9XbiwDgIzi/piioCnBQQurtWtS7mACrjG6B/h
+	 3+TmkJMuMZqIXYI/vXr9b6ULGo+xd6h080ErW9tkO2QtSlYs1UC0ok/jI1OjmOm6sF
+	 S7r7V+XIoji4OW2giVXb5b1G4gy9XUIleotyr3K9k/MuXXYr7b+vyJlB5AVrul3VPg
+	 WgXAiINVMvQlA==
 From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -57,13 +57,13 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  mike.marciniszyn@gmail.com, dw@davidwei.uk, cuitao@kylinos.cn,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v3 09/15] eth: fbnic: Receive into AF_XDP
- memory providers
-In-Reply-To: <179788554971.3133.4930149003914901422@kernel.org>
-References: <20261218133846.1145413-10-bjorn@kernel.org>
- <179788554971.3133.4930149003914901422@kernel.org>
-Date: Tue, 22 Dec 2026 14:15:02 +0100
-Message-ID: <87jyl1land.fsf@all.your.base.are.belong.to.us>
+Subject: Re: [PATCH net-next v3 12/15] net/mlx5e: Receive into AF_XDP memory
+ providers
+In-Reply-To: <179788555318.3133.5729192796412631236@kernel.org>
+References: <20261218133846.1145413-13-bjorn@kernel.org>
+ <179788555318.3133.5729192796412631236@kernel.org>
+Date: Tue, 22 Dec 2026 14:19:14 +0100
+Message-ID: <87cxqtlagd.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,95 +78,115 @@ Content-Transfer-Encoding: quoted-printable
 
 netdev-bot+sashiko@kernel.org writes:
 
-> [Severity: Medium]
-> This flag commits fbnic to refilling the rings only from NAPI softirq
-> context or with the netdev instance lock held, as documented for
-> PP_FLAG_ALLOW_XSK_NETMEM in include/net/page_pool/types.h. Does the
-> netpoll path keep to that?
->
-> fbnic does not set IFF_DISABLE_NETPOLL, so with netconsole attached,
-> netpoll_send_skb() -> netpoll_poll_dev() -> poll_one_napi() can call
-> fbnic_poll(napi, 0) with interrupts disabled from process or hardirq
-> context, and without netdev->lock.
->
-> fbnic_clean_twq() already skips its page pool work for a zero budget,
-> but fbnic_poll() still calls fbnic_clean_rcq() with budget 0. That
-> skips the completion loop, but then still refills both rings:
->
-> 	fbnic_fill_bdq(&qt->sub0);
-> 	...
-> 	fbnic_fill_bdq(&qt->sub1);
->
-> When a BDQ has free slots and the pool cache is empty, which is normal
-> once the AF_XDP FILL ring has run dry, fbnic_fill_bdq() ends up in
-> page_pool_dev_alloc_netmems() -> xsk_mp_alloc_netmems(). There napi is
-> in_softirq() && !in_hardirq(), which is false here, and netdev->lock is
-> not held, so the lockdep_assert_once() in xsk_mp_alloc_netmems() fires.
-> That function also skips its rx_need_wakeup update on this path, so
-> the flag userspace sees can be left stale.
->
-> netpoll_poll_lock() still serializes this against the regular NAPI
-> poll, so this looks like a lockdep splat and wrong wakeup accounting
-> rather than corruption. Would it be enough to skip
-> fbnic_clean_rcq(), or at least the BDQ refills, when fbnic_poll() runs
-> with a zero budget?
-
-Ya, and this is an existing issue with zcrx, so I'll send that fix to
-net on its own.
-
 > [Severity: High]
-> With PP_FLAG_ALLOW_XSK_NETMEM set, an AF_XDP provider can now back an
-> fbnic queue. Can that provider end up on a queue index above
-> dev->real_num_rx_queues?
+> The commit message says a devlink eswitch mode change bypasses the
+> new checks and leaves the queue on system pages that the socket
+> drops. Is that the whole story when the provider is bound on a queue
+> other than 0?
 >
-> While the device is down, fbnic can leave real_num_rx_queues larger
-> than fbn->num_rx_queues. fbnic_netdev_alloc() allocates the netdev
-> with FBNIC_MAX_RXQS queues and calls fbnic_reset_queues() with
-> default_queues, but never calls netif_set_real_num_queues().
-> fbnic_set_channels() on a down device also only updates
-> fbn->num_rx_queues.
+> mlx5_devlink_eswitch_mode_set() does not look at dev_has_xsk_mp(), so
+> a switch to switchdev goes through esw_offloads_start() ->
+> mlx5e_vport_uplink_rep_load() -> mlx5e_netdev_change_profile(). The
+> uplink rep profile then runs mlx5e_build_rep_params(), which sets
+> params->num_channels to MLX5E_REP_PARAMS_DEF_NUM_CHANNELS. After that,
+> mlx5e_attach_netdev() -> mlx5e_num_channels_changed() shrinks
+> real_num_rx_queues to 1.
 >
-> xsk_mp_bind() and netif_mp_open_rxq() check queue_id only against
-> dev->real_num_rx_queues. So with a native program attached and the
-> device down, a provider can be bound to a queue_id with
-> fbn->num_rx_queues <=3D queue_id < real_num_rx_queues. The temporary pool
-> built by fbnic_queue_mem_alloc() through fbnic_alloc_qt_page_pools()
-> accepts it, and dev->_rx[queue_id].mp_params is installed. The next
-> fbnic_open() -> __fbnic_open() -> fbnic_set_netif_queues() then shrinks
-> real_num_rx_queues to fbn->num_rx_queues without looking at that queue.
+> Nothing touches dev->_rx[q].mp_params for q >=3D 1 along the way, so
+> mp_priv still points at the struct xsk_mp. Because dev_has_xsk_mp()
+> only scans up to real_num_rx_queues, it now returns false. The XDP
+> detach and cyclic RQ guards from this patch therefore stop applying
+> as well.
 >
-> When the socket is closed, xsk_mp_unbind() calls netif_mp_close_rxq(),
-> which returns -EINVAL from this check and leaves mp_params in place:
+> When the AF_XDP socket is then closed:
 >
-> 	if (WARN_ON_ONCE(rxq_idx >=3D dev->real_num_rx_queues))
-> 		return -EINVAL;
+> xsk_mp_unbind()
+>   netif_mp_close_rxq()  <- WARN_ON_ONCE(rxq_idx >=3D real_num_rx_queues)
+>   netif_close()
+>   xsk_mp_detach()
+>     xsk_mp_put()
+>       xsk_mp_free()
 >
-> xsk_mp_unbind() still goes on to xsk_mp_detach() -> xsk_mp_put(), which
-> frees the struct xsk_mp. If the channel count is later grown past
-> queue_id, page_pool_create() from fbnic_alloc_qt_page_pools() reaches
-> page_pool_init(), which takes the stale mp_priv from
-> __netif_get_rx_queue() without a real_num_rx_queues check, and
-> xsk_mp_init() reads and refcounts the freed object.
+> netif_mp_close_rxq() returns -EINVAL before it clears mp_params, but
+> xsk_mp_unbind() frees the struct xsk_mp anyway. That leaves
+> dev->_rx[q].mp_params.mp_priv dangling.
 >
-> Even before the close, the hidden provider defeats the new checks.
-> dev_has_xsk_mp() scans only below real_num_rx_queues, so
-> dev_xdp_attach() lets the native program be detached, and the BDQ
-> growth check in fbnic_set_ringparam() does not fire. In
-> fbnic_set_channels() and __fbnic_open(), fbnic_alloc_resources() also
-> runs before fbnic_set_netif_queues() raises real_num_rx_queues, so
-> netif_rxq_has_xsk_mp() returns false here for such a queue and
-> pool_size is not the fbnic_bdq_pages() value, while page_pool_init()
-> still attaches the provider.
+> real_num_rx_queues can later grow back above q, for example through
+> ethtool -L or a switch back to legacy mode. Opening queue q with an
+> XDP program then reaches page_pool_create() -> xsk_mp_init() with the
+> freed mp_priv. Unregistering the netdev reaches
+> dev_memory_provider_uninstall() -> xsk_mp_uninstall() ->
+> xsk_mp_stop() on the same freed object. Either path is a
+> use-after-free.
 >
-> Part of this sits in the core, but this patch is what makes it
-> reachable on fbnic. Should fbnic keep real_num_rx_queues in sync with
-> fbn->num_rx_queues while down, or refuse to drop below a queue with a
-> bound provider?
+> This needs CAP_NET_ADMIN, but it is a deterministic sequence of
+> ordinary admin commands. The result is heap corruption, not just
+> dropped packets.
+>
+> Should mlx5_devlink_eswitch_mode_set() refuse with -EBUSY while a
+> provider is bound, the way the other paths in this patch do?
 
-The former. This is not new with the series, io_uring zcrx hits it too.
-I have a fbnic fix for it [1] that needs a respin.
+I think so, and you're right that the commit message only holds for
+queue 0. I'll fix that. I think devmem and io_uring zcrx have the same
+problem, so this should be a net fix for all providers.
+
+Nvidia/Mellanox folks: would refusing the mode change work for you?
+
+> [Severity: Medium]
+> This check runs on bind, and it also runs on the restart that removes the
+> provider when the AF_XDP socket is closed. What happens if PTP RX, TX port
+> timestamps or HTB offload is turned on after the bind?
+>
+> The new mlx5e_xsk_mp_busy() guard is used only in
+> set_pflag_rx_striding_rq() and mlx5e_xsk_mp_rq_grows(). I don't see a
+> similar check in mlx5e_hwstamp_config_ptp_rx(), set_pflag_tx_port_ts() or
+> the HTB setup path. So it looks like these features can be enabled while a
+> provider is bound.
+>
+> If the socket is closed after that, the unbind goes through:
+>
+> xsk_mp_unbind()
+>   netif_mp_close_rxq()
+>     __netif_mp_close_rxq()
+>       netdev_rx_queue_reconfig()
+>         mlx5e_queue_mem_alloc()  <- returns -EOPNOTSUPP
+>
+> __netif_mp_close_rxq() treats only -ENETDOWN as benign:
+>
+> 	err =3D netdev_rx_queue_reconfig(dev, rxq_idx, &qcfg[0], &qcfg[1]);
+> 	if (err =3D=3D -ENETDOWN)
+> 		return 0;
+> 	WARN_ON(err);
+> 	return err;
+>
+> xsk_mp_unbind() then takes the whole interface down:
+>
+> 	if (READ_ONCE(mp->rxq) &&
+> 	    netif_mp_close_rxq(pool->netdev, pool->queue_id, &p))
+> 		netif_close(pool->netdev);
+>
+> Can a CAP_NET_ADMIN user trigger a WARN and a forced netif_close() this
+> way? Two examples would be SIOCSHWTSTAMP enabling PTP RX, or "ethtool
+> --set-priv-flags tx_port_ts on", run between the bind and closing the
+> socket.
+>
+> The commit message says:
+>
+>     Binds fail with -EOPNOTSUPP while PTP RX, TX port timestamps or HTB
+>     offload is on.
+>
+> It does not say what happens when these features are enabled after the
+> bind. The v3 changelog also notes that the AF_XDP-only PTP, TX port
+> timestamp and HTB checks were dropped.
+>
+> Should enabling these features also be refused through
+> mlx5e_xsk_mp_busy() while a provider is bound?
+
+Refused, yes, but for any provider. devmem has the same problem. I have
+a patch for that [1].
 
 
 Bj=C3=B6rn
 
-[1] https://lore.kernel.org/netdev/20261002125617.409447-1-bjorn@kernel.org/
+[1] https://lore.kernel.org/netdev/87h5gcovkv.fsf@all.your.base.are.belong.=
+to.us/
