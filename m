@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972132;
-	b=enWR4OSrGn5SoSQG12frtd5AKn0JyxMLGU0Hij1pBrk3r+oc2XNk+xtPEEBNXSp2RLTZ
-	 Z4GjlC7xZmFikplH+WMkax28F6HJiGA3NAADPSKlyT57Yx/RJ3D2ZdzTfpZZuY4ySRaiZ
-	 NoLsyUkR7BzHxkVFVxbf6SNoNPioJy/DrwyM2BtOsgOyAo2frydz9K7fx1U0WRXsF3JV2
-	 h2j6OgbErShxQYsv20i/A7jBTU1ieMPBICWcj+YDwmVK5lqH4HmJPGR00AbX//t4+8J7C
-	 uGdhO8YHfLMMOAbqWY4RydpBVq2X+KLYlwmw1VGZok3aR9MFKpgaQHppm7l/U/C0/sg==
+	t=1797972135;
+	b=SedJWjTei2gGSdmJh7YTZLbgLkaKieXUQy3sEoyyrfrAfuvlO7ttVg9ggZYTz8Db07Hb
+	 hfPZ6psMcfQZbq2pQIxkAb2f6l8hloQovHvsLyCMAm96mmbS/xhnJJk33RZhTfmRlwepW
+	 M5Hza4GO9i8K2dmg//wbI3AQzqkL2SkTMUrae9v2LSS81CahxqxVsRFk9yycb1YfuImwn
+	 NtxQHlqH/S5gmz9gemiG36N2HNQX1YC5UQj7UTnKJavytfFm3AG5hTe6QN5SxtaBgTrgz
+	 VrriOUnhDSW8XbzcQX1pDOOcF0sNcLOTKAYcdHV0FdU/yiV/c3wI7WyyCD9tol3WpYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972135;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sz+sQQgo5yOpP/Ka/S7Yq0yayFVl1JlPcvhqxlph+Lo=;
-	b=gJCfowWewS5yAlE22gEx5YCDFqojSZ7QalPcn9ykh23kYdwAL1vvkqx7ZcNbqnlADNjt
-	 VbUqSsxhB6jJC89S7w9up+UvovQgrCQIOuMhizxjFszlzQzvUg9LnbE1LbNslOdms2YD0
-	 s0Eqt5L85Dedn/8yD5akjvzSMQBAWIJohDrDyBSahC7oOd6MKMdbSFEly8uuWkKPHg2by
-	 jVx0dmDYJi9Tf94/EWFacHmX42wbhW9gkHzNcmrJEWV/lAeMONy+8BMyCUYsnR8N6xQfF
-	 T1Md0XuXQgFH6E9LjwsNFOTrgm5df+URcogUHjxL0kJWc6/dCIZq3wWJTMfZDNJqRYw==
+	bh=XC39EoQxqXZBxV5yVfh4X90y2EZvdADwsRguMqO/shs=;
+	b=2OFs3dN4HQaC+cjY92j9M6s4bqp7onJGaD3I/j12YPc09Xum5x9SJ7lbt2sgdnpCJJ7K
+	 eo5ItC/2biWZ0Qd2SBJoT7Ctj4HibSx35J2jaele7JHvyn0aCzxUmT/QqfrWVcuioF2pX
+	 G4o3Pf9OGqCK8S5N/nhDAzYT34pUSbTJX96XOrOzxJKHh2YINuhxwiGLUocC/CnQuofHE
+	 UgqvJ+StWAYF+Ip4Genn1r9pkybERhCpXPtBhN9puEwsgw++oXj+QR653yskz4cyIxuo/
+	 yS5hbIW3YrJti5EX3I+I5J8/4VvQ4xjLCjV0zxRKYy7p9wSzC99AqbGRNm73rae3Brg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iryXSsXZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vl2qOCXI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B517A606A33F;
-	Tue, 22 Dec 2026 20:42:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C292F606A333;
+	Tue, 22 Dec 2026 20:42:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iryXSsXZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73B111F000E4;
-	Tue, 22 Dec 2026 20:42:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vl2qOCXI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FFE61F008B5;
+	Tue, 22 Dec 2026 20:42:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972132;
-	bh=sz+sQQgo5yOpP/Ka/S7Yq0yayFVl1JlPcvhqxlph+Lo=;
+	s=k20260515; t=1797972135;
+	bh=XC39EoQxqXZBxV5yVfh4X90y2EZvdADwsRguMqO/shs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iryXSsXZuMkzQQCX9oWFcXSDT3R0VhY2yBtMcf47VEGREpaIDXQnSnNKPd9322J/U
-	 7UCIbZPvBOTThyWojahfu32Qq0eGme5bQK/S4ejJdTiaS3GZj8TqHGyMnmnhxkzt9j
-	 UO1ckV38lmhsd4w72tcafmNojJNme/JihYReONPC1KHimgIMbn7Tf/XV4bBlvvEQKV
-	 mkRST8V2/WZBapSr2Qim3e8tEkudqxzfw2jHE1lWFT1Me/QMwlaR99Jp3l/frvpsG3
-	 FbkUZVZMtlNYNPLCAqCrmOrRK0OBrbg0U/oGgwByG8D/WeRXDLaoCCG7tO1SZQyEw9
-	 AYNFxxuljFWEw==
+	b=Vl2qOCXIsMiIpWHSPy7+2mWWzvSSaxq3H/SRD2OJa29t2F3ojOlbNW/j56QR4nl7k
+	 yX4WNFWw6mSJTACnZADEWWLeQ2wpiYe48bwVJUQ+HUwIPeK/zSDjCszVvFR5fqhudP
+	 e93L3d0VNGB0alR9erMX14k7muCT77lLo1b7m+dnYK6s4RUdOgjgJs99OVOp7XkAWL
+	 njljsDlrllvhRRIaYFBxA1Lwmijpsombw+l8PD9iJyOix2aFJwVDhNZ1y4dQTvc2oK
+	 3Y7rey58r3maUHAL4Jw1SAoIyaNmyQLl5vVtWyfO/XVKTMOYxIv6VXyNRupIk49VK4
+	 9yR/Hlx1Gbq0A==
 From: Andrii Nakryiko <andrii@kernel.org>
 To: bpf@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
@@ -55,9 +55,9 @@ Cc: catalin.marinas@arm.com,
 	linux-kernel@vger.kernel.org,
 	leo.yan@arm.com,
 	Andrii Nakryiko <andrii@kernel.org>
-Subject: [PATCH bpf-next v5 1/4] perf: Make perf_fetch_caller_regs() __always_inline
-Date: Tue, 22 Dec 2026 12:42:03 -0800
-Message-ID: <20261222204206.847953-2-andrii@kernel.org>
+Subject: [PATCH bpf-next v5 2/4] arm64: perf: Don't report the caller twice in caller-regs callchains
+Date: Tue, 22 Dec 2026 12:42:04 -0800
+Message-ID: <20261222204206.847953-3-andrii@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261222204206.847953-1-andrii@kernel.org>
 References: <20261222204206.847953-1-andrii@kernel.org>
@@ -72,37 +72,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-perf_fetch_caller_regs() passes CALLER_ADDR0 to
-perf_arch_fetch_caller_regs(), which architectures implement as macros
-that also take the frame or stack pointer in place, e.g., with
-__builtin_frame_address(0) or current_stack_pointer. All of these are
-meant to describe the function calling perf_fetch_caller_regs(), so
-they have to be evaluated in it. If the compiler outlined
-perf_fetch_caller_regs(), they would be taken one frame deeper, in
-perf_fetch_caller_regs() itself.
+perf_arch_fetch_caller_regs() sets regs->pc to the return address of
+the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
+that function's own frame record, whose saved LR is that same return
+address. The arm64 unwinder reports regs->pc and then unwinds from the
+frame record at x29, so the caller shows up twice at the top of every
+kernel callchain built from perf_fetch_caller_regs(): tracepoint
+events, software events emitted by __perf_sw_event_sched()
+(context-switches, cgroup-switches, cpu-migrations), and
+bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
+tp_btf and fentry/fexit programs. E.g., for a tracepoint program
+attached to sched_process_fork:
 
-Make perf_fetch_caller_regs() __always_inline, so this doesn't depend
-on the compiler's inlining decisions. GCC and clang already inline it,
-so this is not expected to change generated code.
+  __traceiter_sched_process_fork+0x44
+  __traceiter_sched_process_fork+0x44
+  kernel_clone+0x250
+  ...
 
-Suggested-by: Mark Rutland <mark.rutland@arm.com>
+Use __builtin_frame_address(1), the frame record of the function that
+regs->pc points into, so that pc and x29 describe the same frame.
+kunwind_init_from_caller() does the same, and commit c607ab4f916d
+("arm64: stacktrace: don't trace arch_stack_walk()") notes that
+__builtin_frame_address(1) is safe on arm64.
+
+x86 had the same duplicate entry, fixed by commit 6d08340d1e35
+("Revert "perf/x86: Always store regs->ip in perf_callchain_kernel()"").
+
+Fixes: 5b09a094f2fb ("arm64: perf: Fix callchain parse error with kernel tracepoint events")
 Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
 ---
- include/linux/perf_event.h | 2 +-
+ arch/arm64/include/asm/perf_event.h | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index e1e11500df09..ddd3ad5b265d 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1598,7 +1598,7 @@ static inline void perf_arch_fetch_caller_regs(struct pt_regs *regs, unsigned lo
-  * NOTE: assumes @regs is otherwise already 0 filled; this is important for
-  * things like PERF_SAMPLE_REGS_INTR.
-  */
--static inline void perf_fetch_caller_regs(struct pt_regs *regs)
-+static __always_inline void perf_fetch_caller_regs(struct pt_regs *regs)
- {
- 	perf_arch_fetch_caller_regs(regs, CALLER_ADDR0);
+diff --git a/arch/arm64/include/asm/perf_event.h b/arch/arm64/include/asm/perf_event.h
+index ee45b4e77347..13efb46f0fe8 100644
+--- a/arch/arm64/include/asm/perf_event.h
++++ b/arch/arm64/include/asm/perf_event.h
+@@ -15,7 +15,7 @@
+ 
+ #define perf_arch_fetch_caller_regs(regs, __ip) { \
+ 	(regs)->pc = (__ip);    \
+-	(regs)->regs[29] = (unsigned long) __builtin_frame_address(0); \
++	(regs)->regs[29] = (unsigned long) __builtin_frame_address(1); \
+ 	(regs)->sp = current_stack_pointer; \
+ 	(regs)->pstate = PSR_MODE_EL1h;	\
  }
 -- 
 2.53.1-Meta
