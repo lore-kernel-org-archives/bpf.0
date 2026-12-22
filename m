@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797921025;
-	b=c40vUlzGtli+ySODn+PjhXPylL3wmL2H3gFQrnbYbpKRtcRbYj+3rFTK/3P0OszF/W8K
-	 4MWDLnkzbNXMspx89l2FyT/1KP+hJ45CFUBrJCdxvd864TOFix2hxDvYyl0YujhnOsZ2P
-	 OJghiFZW+eszLkisWgutrVGgSRHo684QsQz0b/e31vP27yZYNSTFrAX1baShkAiOIRYSa
-	 At8xGg6i/teCNxdhTN17NfohKWtWjGt8g1NUWOsBNXqhgXYbTscE0t3VTBbzQuLW8YwH1
-	 VO6efNX+HM/xgCJxll5zSy7zAB2vtYxtKxwJ6zkuZP8bTvgwfFF1beC/DHZ9TGgroqQ==
+	t=1797921787;
+	b=WW7CJQKj4kOHrH4yA239pm1qeIGw/W4pGiIMfeaD/EOVAK0LdPyEUFRlgq2T7sRlFFki
+	 8F8srB4azpe9FdTD9GUZVnkutVQ8fcZUp4gyUJzb8V2scw3FjAWhLmOpd+yVsuKFg6Hix
+	 2C4nyht6QbQJ38M+AM9AicQrf2md/MQ3q79JnlwT1EU4oRDP7+NiMuroa1JI7wZV3Pdje
+	 n6y7yAC4YozCg11tus5T17DblI+BXG9sniSLZeJS4qJy03qUoagUhJoPvqR8gImK2rtjl
+	 WYYgZoZmyDsMvDJ7KPgGZid4WNtbZewFv+weDReuAuXs1zZn6cOMDMF2nBvpuh+Nlmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921025;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=gqMmTmcEubnVo9SUgcyi/ATOKSd1CUVMUoxSmmii4Es=;
-	b=z6csNmpqQmfwoT2B91NCQaQvGyPxg2dvQDyzmNzlcAt1KLvP6xSVskEJ+1WxvcDmYpp/
-	 1TGqArEFDsoNzdzaG8aIDYb9gCR7HwwkXcL+wpUE4Xp3vHvjf9ZX0pxyfZrDgoX9WaiYu
-	 fPOr76x/c7i1Ga8q7hMscSTk+pEewZcKENecQ5rbGGWA8mkACnrfENTZt1hgPZU4DHgMs
-	 vvSrlLB4eNQDi+jZp3+lDGkOJsI4tetIgRD2Lr2TF80lkinCMmYw21+ehMVUYZS+N1WA4
-	 5jWo+Mrdk4LGRPlHP1z+mVWOtlkPQe08Bq3JPiZyiFJjhAHtdq/St29lh1p8ENslbbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921787;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uh5MIHVGUNIoqa79xg5SuUpfQjvFlplgtRzDM1OIOcc=;
+	b=DA0p9wX+A7/UMquXNa+JleShYRev7oJbUU0RncEp9Gnl6H6lPBn5DHIXKRrLMZHikLgn
+	 VM1cPG+QcjiknucMRwFOMxwxSKNj7mSIwlOaNQ2RYc2VfkTG+2I9B+++urULgfqL3I1u4
+	 +vLbW8N29fxsAQyw/vqwO6ZV7zSqe/70gTvFOL3JKBIo+WKeHZEn7DeKtwySya81rL9zr
+	 cY4f0Skn6XpMCudKQwDsHlSidK6pW/ABKeRwVbgJmrC7fvp9if3Ea1OMnW56az8Kz2U4f
+	 dzO2PL72Cdd3lCxEAL1L0lrgUeYPxShlRYes8dNRGxzfzFqrqfwZqgbAvGN+dWjiEQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gX85EqeC;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AonnaEzY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45E8606A31A;
-	Tue, 22 Dec 2026 06:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A45E8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6D6606A31A
+	for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 06:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gX85EqeC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=gq
-	MmTmcEubnVo9SUgcyi/ATOKSd1CUVMUoxSmmii4Es=; b=gX85EqeCCKfu7gG4xa
-	nAHZoFYR/HRhNxLtxd6QS+HWKV6yUBAIdcn/OGFkou1M/kMWRE8/3PJ23Hgf9hCk
-	8ei91MNL6Ue6CtZZXNM76ySr4/tAdd0SICB1ju8S21+RmxUg76JS/rvt36Y/8swX
-	l1SB+HW6Fi2seN0gH8Pgegg9U=
-Received: from shaos.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnj4TfGCprSwB_Lw--.1941S2;
-	Tue, 22 Dec 2026 14:29:51 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf] bpf: check token permissions for attachment commands
-Date: Tue, 22 Dec 2026 06:29:51 +0000
-Message-Id: <20261222062951.1681609-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AonnaEzY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C45311F000D9;
+	Tue, 22 Dec 2026 06:43:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797921786;
+	bh=uh5MIHVGUNIoqa79xg5SuUpfQjvFlplgtRzDM1OIOcc=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=AonnaEzYE7lUxXajHB9f94pJpxT4TuOv+zEBnSHgLyCPRdqW3jS3LOUrcvnNbVaMU
+	 FzsiAzOlpw5FC8feNy99G78IMgS9C2WAWrbl1SVn4hD88Lr+M6UKE+nLGS2RTwdU/r
+	 W8xrfrR/ReIj/d8dh5NuFQfpdi5tqI5FkgAWzMo+fcUfGlh2IUqZ12Daj7TL5nvJOW
+	 ePGAYo1qsxVV2zc9ZPTr0XKH8swNDEg+aaRC/ei+yVmSNRktBk77Mq2jq21jjT2CRy
+	 nTAf18+iARBij6i6Z5wNcqYz61P5oXgni9RKSDZ0iItStISjGfu0/EaVVTWq7K05Yp
+	 L1phgNtzYL5ig==
+Message-ID: <sashiko-outbox-283872@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf] bpf: check token permissions for attachment
+ commands
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shawn Shao" <shawnq1@163.com>, bpf@vger.kernel.org
+In-Reply-To: <20261222062951.1681609-1-shawnq1@163.com>
+References: <20261222062951.1681609-1-shawnq1@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -63,296 +59,164 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDnj4TfGCprSwB_Lw--.1941S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3AF1kKF4UWF1rtFW3Jw4rAFb_yoWfZr48pF
-	Z5X34Utr4UJr4aqwn5t34xuryjya10q343GrWDury3ZFsrXrs2qryrKayagr13WFZ5X3Wf
-	Z34ayayDXry2vFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jxyCJUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0ACjsWsqGOCLnwAA3v
+Date: Tue, 22 Dec 2026 06:43:06 +0000
 
-bpf: check token permissions for attachment commands
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Critical] bpf: enforcing delegate_cmds on attach breaks UAPI and
+  libbpf probes
+- [High] bpf: unconditional token denial blocks privileged init_user_ns
+  callers
+- [Medium] bpf: struct_ops links bypass new token command checks in
+  link_create/update
+- [Medium] bpf: link_update() ignores link->prog->aux->token, allowing
+  update bypass
+- [Low] bpf: Fixes trailer cites wrong commit 6fe01d3cbb92 instead of
+  caf8f28e036c
+--
 
-BPF tokens use delegate_cmds to limit the commands available to token-backed
-programs. The command mask is checked when loading a program, but not for
-attachment operations. A program loaded through a token can therefore be
-attached or updated with commands that the token did not delegate.
+commit 4fb48964b0cbaf694b0e51631bb00fc1e2becc1d
+Author: Shawn Shao <shawnq1@163.com>
 
-Check the token command mask for raw tracepoint opens, program attachment,
-link creation, and link updates. Add selftests for the denied commands.
+> bpf: check token permissions for attachment commands
+>
+> bpf: check token permissions for attachment commands
+>
+> BPF tokens use delegate_cmds to limit the commands available to token-bac=
+ked
+> programs. The command mask is checked when loading a program, but not for
+> attachment operations. A program loaded through a token can therefore be
+> attached or updated with commands that the token did not delegate.
+>
+> Check the token command mask for raw tracepoint opens, program attachment,
+> link creation, and link updates. Add selftests for the denied commands.
+>
+> Fixes: 6fe01d3cbb92 ("bpf: Add BPF token delegation mount options to BPF =
+FS")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-Fixes: 6fe01d3cbb92 ("bpf: Add BPF token delegation mount options to BPF FS")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+[Severity: Low]
+Does the Fixes tag point to the right commit?
 
----
-Tested: Baseline and patched x86-64 QEMU tests for BPF_PROG_ATTACH,
-        BPF_LINK_CREATE, BPF_LINK_UPDATE, and BPF_RAW_TRACEPOINT_OPEN;
-        positive controls for delegated commands; BPF token selftest object
-        build; git apply --check; strict checkpatch.pl.
-Reproducer: A deterministic reproducer, kernel configuration, and
-        baseline/patched logs are available to maintainers on request.
-Patch summary:
-https://gist.github.com/shaos26/8db2138686dae492ac41f48a9888138b
+6fe01d3cbb92 ("bpf: Add BPF token delegation mount options to BPF FS") only
+added the bpffs mount options and predates prog->aux->token.  If a Fixes tag
+is appropriate here, caf8f28e036c ("bpf: Add BPF token support to
+BPF_PROG_LOAD command") introduced prog->aux->token and attach-time checks.
 
- kernel/bpf/syscall.c                           |   20 +++
- tools/testing/selftests/bpf/prog_tests/token.c |  187 ++++++++++++++++++++++++
- 2 files changed, 207 insertions(+)
+> diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+> index 91d078bb13d2d..ebb4bb81a5aca 100644
+> --- a/kernel/bpf/syscall.c
+> +++ b/kernel/bpf/syscall.c
+> @@ -4462,6 +4462,11 @@ static int bpf_raw_tracepoint_open(const union bpf=
+_attr *attr)
+>  	prog =3D bpf_prog_get(attr->raw_tracepoint.prog_fd);
+>  	if (IS_ERR(prog))
+>  		return PTR_ERR(prog);
+> +	if (prog->aux->token &&
+> +	    !bpf_token_allow_cmd(prog->aux->token, BPF_RAW_TRACEPOINT_OPEN)) {
+> +		bpf_prog_put(prog);
+> +		return -EPERM;
+> +	}
+> =20
+>  	tp_name =3D u64_to_user_ptr(attr->raw_tracepoint.name);
+>  	cookie =3D attr->raw_tracepoint.cookie;
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 91d078bb13d2d..ebb4bb81a5aca 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -4462,6 +4462,11 @@ static int bpf_raw_tracepoint_open(const union bpf_attr *attr)
- 	prog = bpf_prog_get(attr->raw_tracepoint.prog_fd);
- 	if (IS_ERR(prog))
- 		return PTR_ERR(prog);
-+	if (prog->aux->token &&
-+	    !bpf_token_allow_cmd(prog->aux->token, BPF_RAW_TRACEPOINT_OPEN)) {
-+		bpf_prog_put(prog);
-+		return -EPERM;
-+	}
- 
- 	tp_name = u64_to_user_ptr(attr->raw_tracepoint.name);
- 	cookie = attr->raw_tracepoint.cookie;
-@@ -4682,6 +4687,11 @@ static int bpf_prog_attach(const union bpf_attr *attr)
- 	prog = bpf_prog_get_type(attr->attach_bpf_fd, ptype);
- 	if (IS_ERR(prog))
- 		return PTR_ERR(prog);
-+	if (prog->aux->token &&
-+	    !bpf_token_allow_cmd(prog->aux->token, BPF_PROG_ATTACH)) {
-+		ret = -EPERM;
-+		goto out;
-+	}
- 
- 	if (bpf_prog_attach_check_attach_type(prog, attr->attach_type)) {
- 		bpf_prog_put(prog);
-@@ -5895,6 +5905,11 @@ static int link_create(union bpf_attr *attr, bpfptr_t uattr)
- 	prog = bpf_prog_get(attr->link_create.prog_fd);
- 	if (IS_ERR(prog))
- 		return PTR_ERR(prog);
-+	if (prog->aux->token &&
-+	    !bpf_token_allow_cmd(prog->aux->token, BPF_LINK_CREATE)) {
-+		ret = -EPERM;
-+		goto out;
-+	}
- 
- 	ret = bpf_prog_attach_check_attach_type(prog,
- 						attr->link_create.attach_type);
-@@ -6046,6 +6061,11 @@ static int link_update(union bpf_attr *attr)
- 		ret = PTR_ERR(new_prog);
- 		goto out_put_link;
- 	}
-+	if (new_prog->aux->token &&
-+	    !bpf_token_allow_cmd(new_prog->aux->token, BPF_LINK_UPDATE)) {
-+		ret = -EPERM;
-+		goto out_put_progs;
-+	}
- 
- 	if (flags & BPF_F_REPLACE) {
- 		old_prog = bpf_prog_get(attr->link_update.old_prog_fd);
-diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testing/selftests/bpf/prog_tests/token.c
-index f2f5d36ae00a4..7860c797bc598 100644
---- a/tools/testing/selftests/bpf/prog_tests/token.c
-+++ b/tools/testing/selftests/bpf/prog_tests/token.c
-@@ -719,6 +719,152 @@ static int userns_prog_load(int mnt_fd, struct token_lsm *lsm_skel)
- 	return err;
- }
- 
-+static int token_test_cgroup_fd = -1;
-+
-+static int userns_raw_tp_cmd_denied(int mnt_fd, struct token_lsm *lsm_skel)
-+{
-+	LIBBPF_OPTS(bpf_prog_load_opts, prog_opts);
-+	struct bpf_insn insns[] = {
-+		BPF_MOV64_IMM(BPF_REG_0, 0),
-+		BPF_EXIT_INSN(),
-+	};
-+	int err, token_fd = -1, prog_fd = -1, link_fd = -1;
-+
-+	token_fd = bpf_token_create(mnt_fd, NULL);
-+	if (!ASSERT_GT(token_fd, 0, "token_create")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	prog_opts.prog_flags = BPF_F_TOKEN_FD;
-+	prog_opts.token_fd = token_fd;
-+	prog_fd = bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,
-+				"token_raw_tp", "GPL", insns,
-+				ARRAY_SIZE(insns), &prog_opts);
-+	if (!ASSERT_GT(prog_fd, 0, "prog_load")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	link_fd = bpf_raw_tracepoint_open("sched_process_exec", prog_fd);
-+	if (!ASSERT_EQ(link_fd, -EPERM, "raw_tp_command_denied")) {
-+		zclose(link_fd);
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	err = 0;
-+cleanup:
-+	zclose(link_fd);
-+	zclose(prog_fd);
-+	zclose(token_fd);
-+	return err;
-+}
-+
-+static int userns_prog_attach_cmd_denied(int mnt_fd, struct token_lsm *lsm_skel)
-+{
-+	LIBBPF_OPTS(bpf_prog_load_opts, prog_opts);
-+	struct bpf_insn insns[] = {
-+		BPF_MOV64_IMM(BPF_REG_0, 1),
-+		BPF_EXIT_INSN(),
-+	};
-+	int err, token_fd = -1, prog_fd = -1, link_fd = -1;
-+
-+	token_fd = bpf_token_create(mnt_fd, NULL);
-+	if (!ASSERT_GT(token_fd, 0, "token_create")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	prog_opts.prog_flags = BPF_F_TOKEN_FD;
-+	prog_opts.token_fd = token_fd;
-+	prog_opts.expected_attach_type = BPF_CGROUP_INET_INGRESS;
-+	prog_fd = bpf_prog_load(BPF_PROG_TYPE_CGROUP_SKB, "token_cgroup_skb",
-+				"GPL", insns, ARRAY_SIZE(insns), &prog_opts);
-+	if (!ASSERT_GT(prog_fd, 0, "prog_load")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	err = bpf_prog_attach(prog_fd, token_test_cgroup_fd,
-+			      BPF_CGROUP_INET_INGRESS, 0);
-+	if (!ASSERT_EQ(err, -EPERM, "prog_attach_command_denied")) {
-+		if (!err)
-+			bpf_prog_detach2(prog_fd, token_test_cgroup_fd,
-+					 BPF_CGROUP_INET_INGRESS);
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	link_fd = bpf_link_create(prog_fd, token_test_cgroup_fd,
-+				  BPF_CGROUP_INET_INGRESS, NULL);
-+	if (!ASSERT_EQ(link_fd, -EPERM, "link_create_command_denied")) {
-+		zclose(link_fd);
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	err = 0;
-+cleanup:
-+	zclose(link_fd);
-+	zclose(prog_fd);
-+	zclose(token_fd);
-+	return err;
-+}
-+
-+static int userns_link_update_cmd_denied(int mnt_fd, struct token_lsm *lsm_skel)
-+{
-+	LIBBPF_OPTS(bpf_prog_load_opts, prog_opts);
-+	struct bpf_insn insns[] = {
-+		BPF_MOV64_IMM(BPF_REG_0, 1),
-+		BPF_EXIT_INSN(),
-+	};
-+	int err, token_fd = -1, prog_fd = -1, new_prog_fd = -1, link_fd = -1;
-+
-+	token_fd = bpf_token_create(mnt_fd, NULL);
-+	if (!ASSERT_GT(token_fd, 0, "token_create")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	prog_opts.prog_flags = BPF_F_TOKEN_FD;
-+	prog_opts.token_fd = token_fd;
-+	prog_opts.expected_attach_type = BPF_CGROUP_INET_INGRESS;
-+	prog_fd = bpf_prog_load(BPF_PROG_TYPE_CGROUP_SKB, "token_cgroup_skb",
-+				"GPL", insns, ARRAY_SIZE(insns), &prog_opts);
-+	if (!ASSERT_GT(prog_fd, 0, "prog_load")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+	new_prog_fd = bpf_prog_load(BPF_PROG_TYPE_CGROUP_SKB, "token_cgroup_skb",
-+				    "GPL", insns, ARRAY_SIZE(insns), &prog_opts);
-+	if (!ASSERT_GT(new_prog_fd, 0, "new_prog_load")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	link_fd = bpf_link_create(prog_fd, token_test_cgroup_fd,
-+				  BPF_CGROUP_INET_INGRESS, NULL);
-+	if (!ASSERT_GT(link_fd, 0, "link_create")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	err = bpf_link_update(link_fd, new_prog_fd, NULL);
-+	if (!ASSERT_EQ(err, -EPERM, "link_update_command_denied")) {
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
-+
-+	err = 0;
-+cleanup:
-+	zclose(link_fd);
-+	zclose(new_prog_fd);
-+	zclose(prog_fd);
-+	zclose(token_fd);
-+	return err;
-+}
-+
- static int userns_obj_priv_map(int mnt_fd, struct token_lsm *lsm_skel)
- {
- 	LIBBPF_OPTS(bpf_object_open_opts, opts);
-@@ -1142,6 +1288,47 @@ static int userns_bpf_token_info(int mnt_fd, struct token_lsm *lsm_skel)
- 
- void serial_test_token(void)
- {
-+	if (test__start_subtest("raw_tp_cmd_denied")) {
-+		if (libbpf_probe_bpf_prog_type(BPF_PROG_TYPE_RAW_TRACEPOINT, NULL) != 1) {
-+			test__skip();
-+		} else {
-+			struct bpffs_opts opts = {
-+				.cmds = bit(BPF_PROG_LOAD),
-+				.progs = bit(BPF_PROG_TYPE_RAW_TRACEPOINT),
-+				.attachs = ~0ULL,
-+			};
-+
-+			subtest_userns(&opts, userns_raw_tp_cmd_denied);
-+		}
-+	}
-+	if (test__start_subtest("prog_attach_cmd_denied")) {
-+		struct bpffs_opts opts = {
-+			.cmds = bit(BPF_PROG_LOAD),
-+			.progs = bit(BPF_PROG_TYPE_CGROUP_SKB),
-+			.attachs = bit(BPF_CGROUP_INET_INGRESS),
-+		};
-+
-+		token_test_cgroup_fd = test__join_cgroup("/token_prog_attach_cmd_denied");
-+		if (ASSERT_OK_FD(token_test_cgroup_fd, "join_cgroup")) {
-+			subtest_userns(&opts, userns_prog_attach_cmd_denied);
-+			close(token_test_cgroup_fd);
-+			token_test_cgroup_fd = -1;
-+		}
-+	}
-+	if (test__start_subtest("link_update_cmd_denied")) {
-+		struct bpffs_opts opts = {
-+			.cmds = bit(BPF_PROG_LOAD) | bit(BPF_LINK_CREATE),
-+			.progs = bit(BPF_PROG_TYPE_CGROUP_SKB),
-+			.attachs = bit(BPF_CGROUP_INET_INGRESS),
-+		};
-+
-+		token_test_cgroup_fd = test__join_cgroup("/token_link_update_cmd_denied");
-+		if (ASSERT_OK_FD(token_test_cgroup_fd, "join_cgroup")) {
-+			subtest_userns(&opts, userns_link_update_cmd_denied);
-+			close(token_test_cgroup_fd);
-+			token_test_cgroup_fd = -1;
-+		}
-+	}
- 	if (test__start_subtest("map_token")) {
- 		struct bpffs_opts opts = {
- 			.cmds_str = "map_create",
+[Severity: Critical]
+Won't enforcing delegate_cmds in bpf_raw_tracepoint_open(), bpf_prog_attach=
+(),
+link_create(), and link_update() break existing userspace and libbpf feature
+probes?
 
+Up to now, bpf_token_allow_cmd() only governed commands taking BPF_F_TOKEN_=
+FD
+in union bpf_attr (BPF_MAP_CREATE, BPF_PROG_LOAD, BPF_BTF_LOAD, and
+BPF_BTF_GET_FD_BY_ID).  Existing bpffs mounts that only delegate those
+commands will now fail attach and update calls with -EPERM.
+
+This also regresses probe_perf_link() in tools/lib/bpf/features.c, which
+loads a program with a token and calls bpf_link_create(prog_fd, -1, ...)
+expecting -EBADF.  Returning -EPERM before fd validation causes libbpf to
+misreport FEAT_PERF_LINK (and similarly FEAT_UPROBE_MULTI_LINK) as absent.
+
+> @@ -4682,6 +4687,11 @@ static int bpf_prog_attach(const union bpf_attr *a=
+ttr)
+>  	prog =3D bpf_prog_get_type(attr->attach_bpf_fd, ptype);
+>  	if (IS_ERR(prog))
+>  		return PTR_ERR(prog);
+> +	if (prog->aux->token &&
+> +	    !bpf_token_allow_cmd(prog->aux->token, BPF_PROG_ATTACH)) {
+> +		ret =3D -EPERM;
+> +		goto out;
+> +	}
+> =20
+>  	if (bpf_prog_attach_check_attach_type(prog, attr->attach_type)) {
+>  		bpf_prog_put(prog);
+
+[Severity: High]
+Should a denied token check block privileged callers in init_user_ns?
+
+In bpf_prog_load(), map_create(), bpf_btf_load(), and bpf_btf_get_fd_by_id(=
+),
+a BPF token is strictly additive: when bpf_token_allow_cmd() returns false,
+the token is ignored and the kernel falls back to system-wide capability
+checks.
+
+Here and in the other three attachment commands, returning -EPERM directly
+turns prog->aux->token into a permanent deny-list on the program.  Even root
+in init_user_ns can no longer attach or update a program fd originally load=
+ed
+with a least-privilege token (for example, delegate_cmds=3Dprog_load).
+
+> @@ -5895,6 +5905,11 @@ static int link_create(union bpf_attr *attr, bpfpt=
+r_t uattr)
+>  	prog =3D bpf_prog_get(attr->link_create.prog_fd);
+>  	if (IS_ERR(prog))
+>  		return PTR_ERR(prog);
+> +	if (prog->aux->token &&
+> +	    !bpf_token_allow_cmd(prog->aux->token, BPF_LINK_CREATE)) {
+> +		ret =3D -EPERM;
+> +		goto out;
+> +	}
+> =20
+>  	ret =3D bpf_prog_attach_check_attach_type(prog,
+>  						attr->link_create.attach_type);
+
+[Severity: Medium]
+Can BPF_STRUCT_OPS links bypass the new BPF_LINK_CREATE and BPF_LINK_UPDATE
+checks?
+
+Above this hunk, link_create() returns early to bpf_struct_ops_link_create(=
+),
+and link_update() dispatches map-backed links to link_update_map() before
+checking the token.  Neither path calls bpf_token_allow_cmd(), so struct_ops
+links can still be created and updated when those commands are not delegate=
+d.
+
+> @@ -6046,6 +6061,11 @@ static int link_update(union bpf_attr *attr)
+>  		ret =3D PTR_ERR(new_prog);
+>  		goto out_put_link;
+>  	}
+> +	if (new_prog->aux->token &&
+> +	    !bpf_token_allow_cmd(new_prog->aux->token, BPF_LINK_UPDATE)) {
+> +		ret =3D -EPERM;
+> +		goto out_put_progs;
+> +	}
+> =20
+>  	if (flags & BPF_F_REPLACE) {
+>  		old_prog =3D bpf_prog_get(attr->link_update.old_prog_fd);
+
+[Severity: Medium]
+Does link_update() miss checking link->prog->aux->token?
+
+When unprivileged_bpf_disabled is 0, an unprivileged caller can load a
+tokenless BPF_PROG_TYPE_CGROUP_SKB program and pass it to BPF_LINK_UPDATE on
+a cgroup link whose token withheld BPF_LINK_UPDATE.
+
+Because only new_prog->aux->token is checked and __cgroup_bpf_replace() does
+not re-check capabilities or tokens, the replacement succeeds.  The same
+bypass applies if new_prog was loaded under a different token that allows
+BPF_LINK_UPDATE.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222062951.1681=
+609-1-shawnq1@163.com?part=3D1
