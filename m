@@ -1,56 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798003851;
-	b=oPEwb/VIdPbbEyjX9BL/k1s5TDF3gclESeFqC7znmIvi6kdzJCWfBR2ulXGasgbHW2Ri
-	 2tbVOB8aQ043hqR0SO0Egvh1MT+C4CxYcWytPC/3hBAWA3A7BZyXIZMAol+9bETOixGwf
-	 t2M36yzgo4nt3j/Fp6ONCGBMbGFIBg+LTWnuD7cveTcOWUU5quyWD+Wj/sAKqrwI6oPbG
-	 HlIT3VLaiBfjl2HUaFSUSTPSXIe7t/ivlcGTKWrRmaSF6SMjxlItGS2AzxV+IWNTIOj6K
-	 bLF5UwCm4OBw6krx8tMwzwo/71I0QafTYska7BD00CsdG8qU6cXvvXcQiY+/pZEsBvw==
+	t=1798004856;
+	b=wjaDnFAIncSapPiqr/wurrfzIwxS2ugyloFSIDrGXqTD6gwWlW83dvd7sRBgOxdD4tf5
+	 g4ar8RkKKaf2WjS/op7lsBaLswP9suQPY01prFF/fNQyW47EzqrZObumuP5HRe81qdh6O
+	 kIOPS5se15ObS+8pyDKTkLb5YOPMVVUPDlsXKLtynlAGEPe1PlLW1oMm7/JU+paJ3+bG0
+	 3aWmawltM/QiGpVvHsMcu4xX9N7ZlQ9wunB++3FEOur12EDUjO21R918tSe8IVSSWzL3l
+	 dDNXWvecfFNobjk0VfZQQnNBkH+eUHfcGeTpnwN3Sne9I70aZfSSuZlezXEduhYCmjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798003851;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FgclSrb9KxvyAXkDkccwuGImuWd3Kk+XVSEe9R4A8rs=;
-	b=nOHga28fGAgY4Fev6NgQPxTlMSd4js1gLRepQ1ImcQ/Wggf16coyvsLtwCNWk42xcRa3
-	 SNT7ZyjMr+AiT+gw0y2w4lcd9rwH2cOFZUp/oDJcQaUO6WAaj/Uqq4JuNs/vj/LzPgK51
-	 XKGd5YFcZXCSmW7tVwozc/FfibRBjcGnIs9b4RhuY9Kojplw/cBG1YhurSnlZgVTnTEgj
-	 dSNFJhh5dWSdiswdpJWxYAjtTmU2AdFjka+ywfCCywhaNR1UUeecynaKb47TmYNqUevIM
-	 +586zL34UFrrzncLuBq0QEyLIiAd9hVK5rPgLXR8ZxSemyXQIzCyNrPDfy3zLjy687Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798004856;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
+	b=S83e46CtrXUzIh+r7TCDv003wpfx1clUzs4hfb3eQa8SFead5ORz5VZmeTpj3QTQTRYm
+	 smSWjUcLZ1BlAHgRuHPcpnPDStomXqw3ttDlz+prDWassHt1KZRzjuUreQnGsmzh7tmMX
+	 ijjGM0l2VHOR06gEw7uITLmIsau1PJxG8c/IX9Aa9whd++Njp58UV0/yypTitBG+YJsgB
+	 OtAt7czI69InBJXrz254eLs9zKoavCX6jMAfFtVuIMgoaQDRMmYaDfi8Jub4dmBFWFwod
+	 kb6gOxMz0v8s27QnXZ1lvV8ih9bT47HsJBDevR7iy/LUJRt3sSolPUYjcewdg2AxZ3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsdZN2Aw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F1iA0JHL;
+	arc=none smtp.remote-ip=74.125.229.137
+Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2A3606A31A
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 05:30:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905B0606A334
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 05:47:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 905B0606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsdZN2Aw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13E011F000D9;
-	Wed, 23 Dec 2026 05:30:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798003851;
-	bh=FgclSrb9KxvyAXkDkccwuGImuWd3Kk+XVSEe9R4A8rs=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=JsdZN2AwfcPog3cmetuX3BC7WNxscwHapIj5qlcmse1yDOUQEuri34O/kvMyZbAQ2
-	 ZpfjsSCJ5slXPrnyg7ONaPfqXcejFkg5fP++rTmkfKchy+6KUkllDIMcSMuoxuK1gA
-	 1pRj0qfU3V4DxAYQ2fk4KzJbTX+/HzZm1zK/urNy0pybGkl16LsLwbV9aGC/tzoreP
-	 Y6m8HwSGZRuCAAJuXgde5CSbBlL79JA9PMnV230MgAQ8hFo2mSmf8jSMV33gOijR6I
-	 O0y/r1mR7E3mWc1DuBh/l6blu59AP5E2yxN3TZoomWV8A+56vi49ztQvecYjxn7VT1
-	 VDXtlMi9bXWHw==
-Message-ID: <sashiko-outbox-285578@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next v2 4/6] bpf: Protect loaded instruction
- pages before verification
-Reply-To: sashiko-reviews@lists.linux.dev
-To: nullKratos <jorgeekratos@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <c7c57b57436c4e7be7a345655a2637a4e0b60bdb.1798001241.git.jorgeekratos@gmail.com>
-References: <cover.1798001241.git.jorgeekratos@gmail.com>
- <c7c57b57436c4e7be7a345655a2637a4e0b60bdb.1798001241.git.jorgeekratos@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F1iA0JHL
+Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-1b56ef9fef7so74096c88.0
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 21:47:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798004855; x=1798609655; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
+        b=F1iA0JHLRb8pONt+t4DsBx/rH9k93rZxllmysAe2Ai4IL/PvF5O2nsog4pxPxdFJKK
+         HK1BHdg7WSUClDWP4iIhJLYV+SatUZUI3cNi5vryppJsfhbUx8lhX4IZ5LQM7jZSKWWo
+         Ob/y60p5iWPDa5vHWkNkT40EDhSVzIPjiS2RsNdSmQSCMmGJQ2XbRuT6zTcv4PPKnLKN
+         0aQ/2GAUY2AncRDGLJNr+tjH0eHUrYBl9ngyB1r+LJuCR8uXP4f7XIKNJOWH94yRto7e
+         LC1yR000UFkDMZE9vntlnJR6zgttny2COzuikxp2Ny09cylcwUWxenM4ADTAOh+xQSSb
+         BInw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798004855; x=1798609655;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
+        b=PezGOFB/HmP/945KwNmyplGNhN1AtjXAHdEzd4GYC0B6Ivt0hlgwYbgOBS9VA9l8Ar
+         WrpCFSCYt5b0Toxp+iiuuiciydhnHmkTlchMckVXqYnFnJhu9Y1fp+UUeE91uFHmP3jp
+         0zTBrd7hM8VzMaUiFLL0MH3rTeBYfJQ4BLnQxA3qS49/nmCMdev/5llMDAaQyt0XDw7J
+         4sUoIcZvngtQ195fTPQenKRKyUQgOSaBVOl7ZstuX+SKNN/zdY1fMuyAW9RHz/Wxkz31
+         tpjxzQxV/fUkkOHLSKedceQsQGmb2w9QybIEwxflX4l95xEp/M5nzxySX4cWwjSRE2yX
+         LnPA==
+X-Forwarded-Encrypted: i=1; AL+hErFtDEkRNf7U/CQHJOmsP6cxGJMcw3PFWwnt8TZZ0n4gNtAyS/Hr8JIZsw+rM/QvsfcinAw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsMLgw398zdhqDR1uWfEAihJeixn0IMShJ0WzsoHu6JNNEAZ6x
+	+liODklp9GBwVkPgVd4dhggG1D5xAXwy1TLBgipzqZjmW6obbYTKxvdv
+X-Gm-Gg: AZFdTZe32A4DRmfOfZ0Zp6Km58DVKlbQUmYNZUuaqlLwdEOOjHTMGTZrMk4peINwn3X
+	ViERC7VCmuIHex8A9gH/CUfoihCIrvSq0gFyEMg1FCVFbLsd/jaU1DlWNk9xLA390A6BDRx7izA
+	Yh0fcG8d5HLvb1VLjp0ur0fEoBGHCiAGwwYJK7Fv9vQRYlTpEDLCBYu0D1a2fbgq3EEWHje7q9i
+	D1T/q1JVtuBXDA+fIfZUlqOZG9A9vlA/MSuRk16qy8wv2bLUb42zUNxNbHW6dPEFHwvbtSSui3T
+	erh9i9Fw/vj4wP8rULBuiJ1wsAp+cQ9ZiYyBSgZDkyeVQiWVHeKh6Xh0jL8SSZIGEr7AupEwGp5
+	X+gdQ7D4wPfEstbIl3VeEoy+4w9SKr0RLzMgWMZizBtwdhdknJpV34ysa2/WOIWbtTfY7RvRdkw
+	IGNnedsyeYBVqfHBm9+CQKzqutXlymqwRx8cNNoDMHOpUMrTYK74fB7GuI9bHbB6q9L3+OiAuWV
+	Gx6OBEsFHrCx2Mk1/fu7P56jgkbSlNlARsWZ7gyIxxe+7jliAP35/57jEIB4TFJeLrQNWq3Dym7
+	rxM8gj5sQFGR4qRbgesWP0M+SaLTmMnwaX9Mt+Pp9/ln5RJ8rmQ=
+X-Received: by 2002:a05:701b:4582:20b0:1b5:aa3f:5eda with SMTP id a92af1059eb24-1c9bbc5bb1emr4017465c88.13.1798004855407;
+        Tue, 22 Dec 2026 21:47:35 -0800 (PST)
+Received: from [127.0.1.1] ([38.71.27.225])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm38065383c88.14.2026.12.22.21.47.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 21:47:35 -0800 (PST)
+From: Li Ruijian <li.richking@gmail.com>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	=?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
+	Pu Lehui <pulehui@huawei.com>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Huacai Chen <chenhuacai@kernel.org>
+Cc: Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Hengqi Chen <hengqi.chen@gmail.com>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Shuah Khan <shuah@kernel.org>,
+	bpf@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	loongarch@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v2 0/3] bpf: Fix bpf_strrchr() char handling and RV64/LoongArch64 narrow unsigned kfunc args
+Date: Wed, 23 Dec 2026 13:47:12 +0800
+Message-ID: <20261223054712.3047320-1-li.richking@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,192 +119,55 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 05:30:50 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] bpf: missing arm64 bpf_arch_copy_insns() triggers broadcast
-  IPIs on RO edits
-- [Medium] bpf: jit_subprogs() patches frozen maps before fallible dump
-  rewrite
-- [Medium] bpf: bpf_prog_alloc_entries() causes O(N) TLB shootdowns
-  sealing placeholders
-- [Low] bpf: jit_subprogs() mixes __free() cleanup helpers with goto
-  unwinding
---
+v1 of "bpf: Take a char in bpf_strrchr()" changed bpf_strrchr()'s second
+parameter from int to char to match bpf_strchr(), bpf_strnchr() and
+bpf_strchrnul(), and added a selftest with a byte >= 0x80 ('\xe9').
 
-commit 0769a8040876d4714f08d49ebc3989001bb407ea
-Author: nullKratos <jorgeekratos@gmail.com>
+As Sashiko pointed out on v1, changing c to char fixes x86_64 and arm64,
+but the new high-bit selftest (as well as existing bpf_strchr(),
+bpf_strnchr() and bpf_strchrnul() calls with bytes >= 0x80) still fails
+on RV64 and LoongArch64:
 
-bpf: Protect loaded instruction pages before verification
+- The kernel builds with -funsigned-char, so BTF encodes char as an
+  unsigned 1-byte scalar (BTF_FMODEL_SIGNED_ARG unset).
+- Both the RISC-V LP64 and LoongArch LP64D ABIs require callers to
+  zero-extend unsigned 8-bit and 16-bit arguments to 64 bits, so C
+  callees compare the register without masking upper bits.
+- Both BPF JITs skipped unsigned 1-byte and 2-byte kfunc arguments,
+  leaving sign-extended upper bits in the argument register when a BPF
+  program passes a signed char >= 0x80.
 
-This commit adds CONFIG_BPF_PROG_INSN_RO to make loaded BPF instruction
-pages read-only before verification, packs JIT subprograms so their
-instruction pages are sealed in one operation, and adds a riscv64
-bpf_arch_copy_insns() implementation.
+Fix the RV64 and LoongArch64 BPF JITs first (patches 1 and 2) so narrow
+unsigned kfunc arguments are properly zero-extended, then switch
+bpf_strrchr() to char and enable the high-bit selftest (patch 3).
 
-Link: https://github.com/KSPP/linux/issues/154
+Verified under QEMU across x86_64, arm64, riscv64 (both Zbb and non-Zbb)
+and loongarch64. AI tooling assisted with the cross-architecture JIT
+audit, patch preparation and QEMU test automation.
 
-> diff --git a/kernel/bpf/Kconfig b/kernel/bpf/Kconfig
-> index 307aa5a2b2938..5baca86e90cce 100644
-> --- a/kernel/bpf/Kconfig
-> +++ b/kernel/bpf/Kconfig
-> @@ -84,6 +84,22 @@ config BPF_JIT_DEFAULT_ON
->  	def_bool ARCH_WANT_DEFAULT_BPF_JIT || BPF_JIT_ALWAYS_ON
->  	depends on HAVE_EBPF_JIT && BPF_JIT
-> =20
-> +config BPF_PROG_INSN_RO
-> +	bool "Protect BPF instruction pages during verification and JIT compila=
-tion"
-> +	depends on BPF_SYSCALL && BPF_JIT && ARCH_HAS_SET_MEMORY
-> +	depends on X86_64 || ARM64 || (RISCV && 64BIT)
+Changes in v2:
+- Prepend patch 1/3 (RV64 BPF JIT narrow unsigned kfunc zero-extension)
+  and patch 2/3 (LoongArch64 BPF JIT narrow unsigned kfunc
+  zero-extension) as reported by Sashiko on v1.
+- Shorten test_strrchr_hi() within 80 columns in patch 3/3.
 
-[Severity: Medium]
-Should arm64 provide its own bpf_arch_copy_insns() override like riscv64
-does?
+Link to v1: https://lore.kernel.org/r/20261221065554.10647-1-li.richking@gmail.com
 
-Without one, arm64 falls back to the weak bpf_arch_copy_insns() ->
-bpf_arch_text_copy() -> aarch64_insn_copy() -> __text_poke() for every
-16 KiB chunk in bpf_prog_write_insns().  __text_poke() unconditionally
-calls flush_icache_range() -> kick_all_cpus_sync(), issuing a synchronous
-all-CPU broadcast IPI on non-executable BPF instruction data.
+Li Ruijian (3):
+  riscv, bpf: Zero-extend narrow unsigned kfunc arguments on RV64
+  LoongArch: BPF: Zero-extend narrow unsigned kfunc arguments
+  bpf: Take a char in bpf_strrchr()
 
-For a 1M-instruction program, a single rewrite pass can emit up to 512
-broadcast IPIs.  An arm64 bpf_arch_copy_insns() that writes through the
-temporary fixmap without flushing the I-cache would avoid this.
+ arch/loongarch/net/bpf_jit.h                              | 14 +++++---
+ arch/riscv/net/bpf_jit_comp64.c                           | 45 ++++++++++++---------
+ kernel/bpf/helpers.c                                      |  2 +-
+ tools/testing/selftests/bpf/progs/string_kfuncs_success.c |  2 ++
+ 4 files changed, 38 insertions(+), 25 deletions(-)
 
-[ ... ]
 
-> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-> index 9d914929dd12f..d7b8113f055e8 100644
-> --- a/kernel/bpf/fixups.c
-> +++ b/kernel/bpf/fixups.c
-
-[ ... ]
-
->  static int jit_subprogs(struct bpf_verifier_env *env)
->  {
-> +	struct bpf_insn_batch dump __free(bpf_insn_batch) =3D {};
->  	struct bpf_prog *prog =3D env->prog, **func, *tmp;
-
-[ ... ]
-
-> @@ -2475,14 +2491,21 @@ static int jit_subprogs(struct bpf_verifier_env *=
-env)
->  	 * run last pass of JIT
->  	 */
->  	for (i =3D 0; i < env->subprog_cnt; i++) {
-> +		struct bpf_insn_batch batch __free(bpf_insn_batch) =3D {};
-
-[Severity: Low]
-This isn't a bug, but jit_subprogs() mixes __free(bpf_insn_batch) with
-its existing goto out_done and goto out_free error unwinding.  Freeing
-dump and batch explicitly, or converting the rest of the function to
-scope-based cleanup, would follow the Cleanup API convention.
-
-[ ... ]
-
-> @@ -2519,26 +2542,35 @@ static int jit_subprogs(struct bpf_verifier_env *=
-env)
->  		func[i]->aux->used_map_cnt =3D 0;
->  	}
-> =20
-> -	/* finally lock prog and jit images for all functions and
-> -	 * populate kallsysm. Begin at the first subprogram, since
-> -	 * bpf_prog_load will add the kallsyms for the main program.
-> -	 */
-> -	for (i =3D 1; i < env->subprog_cnt; i++) {
-> +	/* Finalize every JIT image, including the main function's separate cop=
-y. */
-> +	for (i =3D 0; i < env->subprog_cnt; i++) {
->  		err =3D bpf_prog_lock_ro(func[i]);
->  		if (err)
->  			goto out_free;
->  	}
-> =20
-> -	for (i =3D 1; i < env->subprog_cnt; i++)
-> -		bpf_prog_kallsyms_add(func[i]);
-> -
->  	/* Last step: make now unused interpreter insns from main
->  	 * prog consistent for later dump requests, so they can
->  	 * later look the same as if they were interpreted only.
->  	 */
-> -	for (i =3D 0, insn =3D prog->insnsi; i < prog->len; i++, insn++)
-> -		if (bpf_pseudo_func(insn))
-> -			insn[1].imm =3D insn_callee(env, i);
-> +	for (i =3D 0, insn =3D prog->insnsi; i < prog->len; i++, insn++) {
-> +		struct bpf_insn hi;
-> +
-> +		if (!bpf_pseudo_func(insn))
-> +			continue;
-> +		hi =3D insn[1];
-> +		hi.imm =3D insn_callee(env, i);
-> +		err =3D bpf_prog_queue_insns(prog, &dump, i + 1, &hi, 1);
-> +		if (err)
-> +			goto out_free;
-> +	}
-> +	err =3D bpf_prog_flush_insns(prog, &dump);
-> +	if (err)
-> +		goto out_free;
-> +
-> +	/* The loader registers the main program after the last fallible edit. =
-*/
-> +	for (i =3D 1; i < env->subprog_cnt; i++)
-> +		bpf_prog_kallsyms_add(func[i]);
-
-[Severity: Medium]
-Can a failure in this dump rewrite leave frozen maps permanently poisoned
-with freed JIT function addresses?
-
-Earlier in jit_subprogs(), resolve_func_ptrs() sets BPF_MAP_USER_PATCHED
-in map->user and writes func[subprog]->bpf_func into frozen array maps.
-Under CONFIG_BPF_PROG_INSN_RO, bpf_prog_queue_insns() can now fail with
--ENOMEM and jump to out_free.
-
-When out_free frees the func[i] JIT images, __bpf_free_used_maps() runs
-cmpxchg(&map->user, (unsigned long)aux, 0), which fails to match once
-BPF_MAP_USER_PATCHED is set.  Every future load using that map is then
-rejected in bpf_map_claim() with -EBUSY, leaving freed JIT pointers behind.
-
-Since the dump rewrite only depends on prog->insnsi and
-env->subprog_info, moving it before resolve_func_ptrs() would avoid this.
-
-[ ... ]
-
-> diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-> index 53b4d5c840fc4..b56fabd1dadf2 100644
-> --- a/kernel/bpf/syscall.c
-> +++ b/kernel/bpf/syscall.c
-
-[ ... ]
-
-> @@ -3137,7 +3138,13 @@ static struct bpf_prog *bpf_prog_alloc_attr(union =
-bpf_attr *attr, bpfptr_t uattr
->  			     make_bpfptr(attr->insns, uattr.is_kernel),
->  			     bpf_prog_insn_size(prog)) !=3D 0)
->  		goto free_prog;
-> +	/* Protect the submitted image before the first verifier or LSM read. */
-> +	err =3D bpf_prog_seal_insns(prog);
-> +	if (err)
-> +		goto free_prog;
-
-[Severity: Medium]
-Does sealing every program here cause O(entry_cnt) global TLB shootdowns
-during multi-entry BPF_PROG_LOAD?
-
-bpf_prog_alloc_entries() loops entry_cnt + 1 times calling
-bpf_prog_alloc_attr() with eattr.insn_cnt =3D 1 for throwaway placeholder
-entries that are never verified or JITed directly.  Each call now runs
-set_memory_ro() and sets VM_FLUSH_RESET_PERMS.
-
-When finish_entry() later resizes entries larger than one page via
-bpf_prog_realloc(), each one triggers another set_memory_ro() and a
-vm_reset_perms() shootdown when the placeholder is freed, and
-bpf_prog_free_entries() frees them individually on teardown.
-
-Deferring sealing for placeholder entries until finish_entry() populates
-them, or batching them like bpf_alloc_subprog_pack(), would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798001241.gi=
-t.jorgeekratos@gmail.com?part=3D4
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.43.0
