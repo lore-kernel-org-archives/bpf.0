@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028446;
-	b=RtZz13O4Be3pI0iRnH/Ah/rGNM+GVCUtAr+ejo60OcU0Nvx83Wjzol/UYEoxB7UNPMAD
-	 8zKQc88CxLVqV0/qV8eobN2wnyUbtXEyg3n2iwJZlvm7Tr4dtofmJBjOXnA7S0AZ8RbKF
-	 Kxk1E1uyLJcY0tDrx9L62KlpJrVK4EnKejnGwEJm85gDxXh4BqdreJU7QwfHX/WceDzRO
-	 hT2CYcHgOoWsrOo7OrifzDyno8tKVOIYknKI5e68ckT6q1e7e+PdTZQUOWRfRGWwCuw9y
-	 7B5eESxuqvH2a8Q9yROw7KUXovomTvTCtbVRUywNVGoPmGCmntRbSpmM84WbmABAtzg==
+	t=1798028448;
+	b=KJdmHhuGtlYrD4o5xFhrA6SigNm+ZlMPKS4pZc6EHD2eLHuERePQRecBMUxgidBs4W2E
+	 tWsl+rHHdp1/JxE9RvoSBHkaQQpWtHAbdg/Srw51m+8poLbau27fLoV4LLqJHQY1iqah9
+	 ye5TbtTWl2TR8tT1XpqEccZihPwfR86GMXfDBa9IgQ82tXk5krWZC5GyJdcCrV8zqxAER
+	 1sJ2Bb6SAZC+JRHQMLJwOYzHjU0b6lAl2vbwgRCp9tnI597QZLr0ARBskaMFrYDabjFUq
+	 SqJ4W4k717adxJoFx3Hi9UoL/tVxuSuHM+hsMrY/vorC7nF2B5aTFuUlSHFYOnzZo3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028448;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=qrUZ3Je87x32GCuX5PsXO7zFMQ5ug4g15V4oyIGPv8U=;
-	b=JaUzHB5ff11C6RmnCS36zjdZOYZP6Y0jSbZ3qWJPxaPHEavCEQkEqPGc+NQcgDj0ne8y
-	 LDbaeiV4F9p9Oh+juFs4sOTsmQtEIJdCelDga2cDlS+vT7LZlDzdg+0T7WoKpzz4KTHJG
-	 zsdHoBlINCw7AXI4Gh/6fzneIdASy7//2w5mhZG4Q0rrboRSKJxdL5DfgaldOvsH8ID6/
-	 dgDMSzvbe1uj14a6/eJJYvHlcddGRqk2f9wPXoUYchimNDlY+8ZJQu+e8TOrX4tyWfp1U
-	 SA37L8znQxgBHEDpGHArVdtLkV2TFaUbIeZ1yQx1QEWsc+dxnPbJxLy6jVwDub+qEmg==
+	bh=OUVsGI0+PjTUs4pJyg0d+O9sALihYfN0VK3lZA/HIXc=;
+	b=RmwFXvXKVV3YuAMdo4U8j2lTqulDHXp+KyxQYREb5HkH+ox6XV+B4I6PY1vrpDJhczU0
+	 atYwrzEH3g1WpsDIcuQqlqAus2VUneqeSlq74XwMYCZ1TwopOdCPmGORXZoerTNNtOUrg
+	 m6r62nRwquWGpaM/WQamFIUh2PqGEOfrFsUDtI01OCpMNlqYlVsmCyAjq9MbuVTX8n/UW
+	 3vcX1nMDyzHSguE0gjA24vp2g9NgwkduAyrVO9/gbZOYUqKqhOsrhcJGMAannAxE740MJ
+	 bRDMZ7J1WrIX4BszfV5xwSLVdbiFcn0lZS/wKsyFdaJvKhTVhyFYfIuup27ZCQxOG1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuMmuzJ7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVtKWr3L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E697606A333;
-	Wed, 23 Dec 2026 12:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28AB2606A31F;
+	Wed, 23 Dec 2026 12:20:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuMmuzJ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C28C31F000D9;
-	Wed, 23 Dec 2026 12:20:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVtKWr3L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7CEA1F000D9;
+	Wed, 23 Dec 2026 12:20:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798028446;
-	bh=qrUZ3Je87x32GCuX5PsXO7zFMQ5ug4g15V4oyIGPv8U=;
+	s=k20260515; t=1798028448;
+	bh=OUVsGI0+PjTUs4pJyg0d+O9sALihYfN0VK3lZA/HIXc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SuMmuzJ7e3RY6om4GUt3nMaA1JHQNAixTZQXIvXXs4tIWrmB5l8RWabpWlP68JlK/
-	 eKX7TY0MGxqbA/F7WGS87rZqiNo9+swd1Z7T2tP3ex7WzoBbNpbdLgEnGjC1Cs0XE+
-	 St0NE4rnkLImwY6tvYpWsRx5FQJZZxDP86AcJYifpxca8jYRBlr4YdXtK9uXQLS8Vp
-	 81PojPTusqBAf3Cbr5OkMY0LneEpT8+Xic+5qhYtrzivNhNM9yTqMm9Z5C/G9jQktV
-	 DhEAtJcWrH2YFEQB543lwGggQ/+025fn3g1yQkbuOQJp9JUl/JXC6NOx6qmM5IUJYt
-	 dkO1I3VOxWGyQ==
-Subject: Re: [PATCH net v3 1/3] hv_netvsc: delete the NAPIs of the channels a
- lower count drops
+	b=hVtKWr3L77UoULS4jFDIOvd0PvbnmO2D2dSgt7ObWtSPJZLCsBVNPwiRTUNY8a8ta
+	 i4EuVq1qV/ohh+UfsbtJzINhEjcatrtdbZboqXR9Gu8dTREXFgTM14VtdTnfSj5y5P
+	 74BamyarmIXrXdF9WHeICvYfQhO2bDLTbSutgxyFlKDOGkZYamKqLIqz3Q9+i4MCxy
+	 JHaL5UuohmUYTauV1TsYmyJm4TSNGTR6mUfrdbI4+WStzAfBgafwFZuD3xPOvss9vi
+	 Cz81WCZWIW/7EsyrLuAo+0dU/vkN8YohR3wxMBS5DHWNo/Dl2eCvG0vcgGuLgL2smZ
+	 rUsBKBOL7VEAQ==
+Subject: Re: [PATCH net v3 3/3] hv_netvsc: fall back to one queue when a sub
+ channel fails to open
 From: netdev-bot+sashiko@kernel.org
 To: julius@bairaktaris.de
 Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
@@ -53,11 +53,11 @@ Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
  mhklinux@outlook.com, mikelley@microsoft.com, sashal@kernel.org,
  sashiko-reviews@lists.linux.dev, ernis@linux.microsoft.com,
  stephen@networkplumber.org, linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 12:20:44 +0000
-Message-ID: <179802844435.179043.724087211789140505@kernel.org>
-In-Reply-To: <20261219201701.1672758-2-julius@bairaktaris.de>
-References: <20261219201701.1672758-2-julius@bairaktaris.de>
-X-sashiko-severity: Medium
+Date: Wed, 23 Dec 2026 12:20:46 +0000
+Message-ID: <179802844633.179043.14887204899608365331@kernel.org>
+In-Reply-To: <20261219201701.1672758-4-julius@bairaktaris.de>
+References: <20261219201701.1672758-4-julius@bairaktaris.de>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -70,10 +70,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 2 · Low: 0
+Critical: 0 · High: 1 (1) · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,255 +81,276 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] A user-configured RSS indirection table can still name queues
-  that do not exist after num_chn is lowered.
-- [Medium] netvsc_drop_channels() lowers num_chn with WRITE_ONCE() and
-  then calls __netif_napi_del() and synchronize_net().
+- [High] The new fallback in netvsc_attach() and netvsc_subchan_setup()
+  runs on every non-zero return from rndis_set_subchannel().
+- [Medium] In the new reopen branch of netvsc_subchan_setup(),
+  __netvsc_detach() (netvsc_drv.c:1145) runs on a device that may be up.
+- [Medium] hv_netvsc: orphaned unopened subchannels break CPU offline
+  when none open
 
 Pre-existing issues:
-- [High] This was not introduced by this patch, but it sits in
-  rndis_filter_device_add(), which the patch edits: the recv-completion-…
+- [High] This problem wasn't introduced by this patch, but the hang the
+  commit message describes for netvsc_close() is still reachable through…
 
 --
 
-hv_netvsc: delete the NAPIs of the channels a lower count drops
+hv_netvsc: fall back to one queue when a sub channel fails to open
 
-This patch adds netvsc_drop_channels(). It lowers num_chn, deletes the
-NAPIs of the dropped channels and puts their XDP program references, and
-it is now used wherever num_chn is lowered. netvsc_detach() now drops to
-one channel when open_chn is below num_chn, and the RSS indirection table
-is filled in rndis_set_subchannel() once the count is final.
+This commit records in netvsc_sc_open() which sub channels opened. It
+falls back to one queue unless all of them did. When at least one sub
+channel opened, netvsc_attach() and the new netvsc_subchan_setup() set
+the device up again with a single channel; otherwise they only drop to
+one channel.
 
-Closes: https://lore.kernel.org/netdev/93b9f942-2d5b-414b-82ed-973cbebce681@linux.microsoft.com/
+Link: https://github.com/microsoft/WSL/issues/41622
 
-> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-> index fc6548b16c91e..2e247c505d73b 100644
-> --- a/drivers/net/hyperv/netvsc.c
-> +++ b/drivers/net/hyperv/netvsc.c
-> @@ -93,6 +93,40 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
+> index ab9f13d7b6211..e246f2f03a6b6 100644
+> --- a/drivers/net/hyperv/netvsc_drv.c
+> +++ b/drivers/net/hyperv/netvsc_drv.c
+
+[ ... ]
+
+> @@ -1025,14 +1013,34 @@ static int netvsc_detach(struct net_device *ndev,
 >  	return 0;
 >  }
 >  
-> +/**
-> + * netvsc_drop_channels - lower the channel count of a netvsc device
-> + * @nvdev: the netvsc device
-> + * @num_chn: the new channel count, at most @nvdev->num_chn
-> + *
-> + * Deletes the NAPIs of the dropped channels, which must not be enabled, and
-> + * puts their XDP program references.
-> + *
-> + * Context: RTNL held.
-> + */
-> +void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn)
+> +static int netvsc_detach(struct net_device *ndev,
+> +			 struct netvsc_device *nvdev)
 > +{
-> +	u32 i, old_num_chn = nvdev->num_chn;
-> +	struct bpf_prog *prog;
+> +	/* Don't try continuing to try and setup sub channels */
+> +	cancel_work_sync(&nvdev->subchan_work);
 > +
-> +	if (num_chn >= old_num_chn)
-> +		return;
-> +
-> +	/* netvsc_sc_open() checks the channel index against it */
-> +	WRITE_ONCE(nvdev->num_chn, num_chn);
-> +
-> +	for (i = num_chn; i < old_num_chn; i++) {
-> +		prog = rtnl_dereference(nvdev->chan_table[i].bpf_prog);
-> +		if (prog) {
-> +			RCU_INIT_POINTER(nvdev->chan_table[i].bpf_prog, NULL);
-> +			bpf_prog_put(prog);
-> +		}
-> +
-> +		__netif_napi_del(&nvdev->chan_table[i].napi);
-> +	}
-> +
-> +	synchronize_net();
-> +}
-
-[Severity: Medium]
-Does anything here exclude a netvsc_sc_open() that is still running, or
-has already finished, on one of the channels being dropped?
-
-netvsc_sc_open() is the sc_creation_callback. vmbus_add_channel_work()
-calls it without RTNL and outside any RCU read-side section, and it can
-sleep. It checks num_chn once and then enables the NAPI:
-
-    if (!nvscdev || chn_index >= READ_ONCE(nvscdev->num_chn))
-        return;
-    ...
-    napi_enable(&nvchan->napi);
-    netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
-                         &nvchan->napi);
-    ...
-    ret = vmbus_open(new_sc, ...);
-
-synchronize_net() does not wait for that code. Nothing enforces the
-"must not be enabled" rule from the kerneldoc either.
-
-The host picks sub_channel_index, and it decides when to send offers
-relative to the NVSP_MSG5 completion. Say it offers index j and then
-completes with one of these:
-
-  - num_subchannels < j
-  - a failure status
-  - a count above the request (the -EINVAL branch)
-
-NAPI j may then already be enabled, or about to be. Next,
-rndis_set_subchannel() or the fallbacks in netvsc_subchan_work() and
-netvsc_attach() call __netif_napi_del() on an enabled NAPI. That hits the
-WARN_ON(!test_bit(NAPI_STATE_SCHED, ...)) in __netif_napi_del_locked(). If
-the offer is still in flight, napi_enable() runs on a NAPI that has
-already been deleted.
-
-Later, netvsc_device_remove() only disables NAPIs below the lowered count:
-
-    for (i = 0; i < net_device->num_chn; i++) {
-        ...
-            napi_disable(&net_device->chan_table[i].napi);
-
-So NAPI j is never disabled, and its queue's napi pointer is never
-cleared. After vmbus_close() of the primary and free_netvsc_device_rcu(),
-a still-scheduled NAPI or the netdev queue napi back-pointer could point
-into the freed netvsc_device. Is that reachable?
-
-The stray offer also increments open_chn, which can then go past the
-lowered num_chn. wait_event(open_chn == num_chn) would then block forever
-under RTNL. That part predates this patch.
-
-The problem is still there at the end of the series. The later patch
-"fall back to one queue when a sub channel fails to open" disables the
-opened NAPIs only on its new partial-open -EIO path. The status-failure
--EIO and -EINVAL returns still leave opened sub-channel NAPIs enabled,
-and netvsc_drop_channels(nvdev, 1) then deletes them.
-
-[ ... ]
-
-> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-> index 9622513275069..dc0ec780b068c 100644
-> --- a/drivers/net/hyperv/rndis_filter.c
-> +++ b/drivers/net/hyperv/rndis_filter.c
-
-[ ... ]
-
-> @@ -1318,12 +1320,12 @@ int rndis_set_subchannel(struct net_device *ndev,
->  	}
->  
->  	/* Check that number of allocated sub channel is within the expected range */
-> -	if (init_packet->msg.v5_msg.subchn_comp.num_subchannels > nvdev->num_chn - 1) {
-> +	num_subchn = init_packet->msg.v5_msg.subchn_comp.num_subchannels;
-> +	if (num_subchn > nvdev->num_chn - 1) {
->  		netdev_err(ndev, "invalid number of allocated sub channel\n");
->  		return -EINVAL;
->  	}
-> -	nvdev->num_chn = 1 +
-> -		init_packet->msg.v5_msg.subchn_comp.num_subchannels;
-> +	netvsc_drop_channels(nvdev, 1 + num_subchn);
->  
->  	/* wait for all sub channels to open */
->  	wait_event(nvdev->subchan_open,
-> @@ -1332,6 +1334,12 @@ int rndis_set_subchannel(struct net_device *ndev,
->  	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
->  		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
->  
-> +	if (!netif_is_rxfh_configured(ndev)) {
-> +		for (i = 0; i < ndev_ctx->rx_table_sz; i++)
-> +			ndev_ctx->rx_table[i] =
-> +				ethtool_rxfh_indir_default(i, nvdev->num_chn);
-> +	}
-> +
-
-[Severity: Medium]
-After num_chn is lowered, can a user-configured indirection table still
-point at queues that do not exist?
-
-The refill only runs when !netif_is_rxfh_configured(ndev).
-netvsc_probe() registers the netdev and schedules subchan_work, and
-netvsc_subchan_work() only uses rtnl_trylock(). So ethtool -X can run
-first, while nvdev->num_chn is still the requested count.
-netvsc_set_rxfh() checks entries against that count:
-
-    if (rxfh->indir[i] >= ndev->num_chn)
-        return -EINVAL;
-
-It then sends the table to the host through rndis_filter_set_rss_param().
-
-Suppose subchan_work then runs and the host grants fewer sub channels.
-netvsc_drop_channels(nvdev, 1 + num_subchn) lowers num_chn and the refill
-is skipped. rndis_filter_set_rss_param() then sends the host the table
-again, with entries >= num_chn.
-
-If setup fails instead, the fallback in netvsc_subchan_work() does:
-
-    netvsc_drop_channels(nvdev, 1);
-    nvdev->max_chn = 1;
-
-This does not touch rx_table or reprogram RSS. The host keeps a table
-that points at sub channels that were never allocated.
-
-The ethtool core normally refuses to lower the channel count below the
-largest configured indirection entry, but this host-driven lowering skips
-that check. Should ethtool_rxfh_indir_lost() be called here when num_chn
-drops below a configured entry?
-
-As it stands, get_rxfh can report queue indices >= num_chn, and later
-ethtool -L checks run against the stale table. The commit message says
-the table "keeps entries for queues that do not exist", but this case is
-not covered.
-
-It is also still open after the later patch in the series, "fall back to
-one queue when a sub channel fails to open". That patch's no-reopen
-fallback does not touch rx_table either.
-
->  	/* ignore failures from setting rss parameters, still have channels */
->  	if (dev_info)
->  		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
-> @@ -1570,12 +1578,6 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
->  	/* We will use the given number of channels if available. */
->  	net_device->num_chn = min(net_device->max_chn, device_info->num_chn);
->  
-> -	if (!netif_is_rxfh_configured(net)) {
-> -		for (i = 0; i < ndc->rx_table_sz; i++)
-> -			ndc->rx_table[i] = ethtool_rxfh_indir_default(
-> -						i, net_device->num_chn);
-> -	}
-> -
->  	atomic_set(&net_device->open_chn, 1);
->  	vmbus_set_sc_create_callback(dev->channel, netvsc_sc_open);
->  
+> +	/*
+> +	 * cancel_work_sync() also returns false when the work was running and
+> +	 * its requeue after a failed rtnl_trylock() was dropped. Setting up the
+> +	 * sub channels leaves open_chn >= num_chn, so a lower open_chn means
+> +	 * that never happened.
+> +	 */
+> +	if (atomic_read(&nvdev->open_chn) < nvdev->num_chn)
+> +		netvsc_drop_channels(nvdev, 1);
 
 [Severity: High]
-This isn't a bug introduced by this patch, but since the patch touches
-rndis_filter_device_add(): does the recv completion ring error path free
-the per-channel rings twice?
+This is a pre-existing issue, not one introduced by this patch. The
+commit message names netvsc_close() as a hang site, but the
+open_chn < num_chn guard exists only in netvsc_detach(). Can
+netvsc_close() still hang the same way?
 
-rndis_filter_device_add() {
+After netvsc_probe() schedules subchan_work and drops RTNL,
+nvdev->num_chn holds the requested count (> 1). By then
+rndis_filter_device_add() has called netif_napi_add() for channels
+1..num_chn-1. Those NAPIs have NAPI_STATE_SCHED set and are never
+enabled.
+
+netvsc_device_add() points every chan_table[i].channel at the primary
+channel. So this skip in netvsc_wait_until_empty() never applies to
+those slots:
+
+	if (!chn)
+		continue;
+
+netvsc_subchan_work() only uses rtnl_trylock(). If userspace opens and
+then closes the device before the work gets RTNL:
+
+netvsc_close()
+  netvsc_wait_until_empty()
+    napi_synchronize(&nvdev->chan_table[1].napi)
+
+Would this loop forever with RTNL held? That would also keep
+subchan_work from ever taking RTNL.
+
+> +
+> +	return __netvsc_detach(ndev, nvdev);
+> +}
+> +
+
+[ ... ]
+
+> @@ -1042,13 +1050,27 @@ static int netvsc_attach(struct net_device *ndev,
+>  	if (nvdev->num_chn > 1) {
+>  		ret = rndis_set_subchannel(ndev, nvdev, dev_info);
+>  
+> -		/* if unavailable, just proceed with one queue */
+> +		/* If unavailable, proceed with one queue */
+>  		if (ret) {
+> +			reopen = netvsc_subchan_opened(nvdev);
+>  			netvsc_drop_channels(nvdev, 1);
+> -			nvdev->max_chn = 1;
+> +			if (reopen) {
+> +				rndis_filter_device_remove(hdev, nvdev);
+
+[Severity: Medium]
+What happens to the sub channels the host offered when none of them
+opened?
+
+When rndis_set_subchannel() returns -EIO after wait_event() with
+opened == 0, NVSP_SUBCHANNEL_ALLOCATE has already succeeded with
+num_subchn >= 1. The host has offered those sub channels.
+vmbus_process_offer() bound a target_cpu for each one and linked it on
+primary_channel->sc_list. vmbus_add_channel_work() then left it in
+CHANNEL_OPEN_STATE after vmbus_open() failed in netvsc_sc_open().
+
+With reopen == false, netvsc_attach() and netvsc_subchan_setup() only
+call netvsc_drop_channels(nvdev, 1) and keep the primary channel open.
+As the commit message says, sub channels only go away when
+vmbus_close() closes the primary. So these offers stay on sc_list for
+as long as the device stays attached.
+
+Offlining a CPU that one of them targets then fails:
+
+hv_synic_cleanup()
+  hv_pick_new_cpu(sc)            /* sc->target_cpu == cpu */
+    vmbus_channel_set_cpu()
+      /* sc->state != CHANNEL_OPENED_STATE */
+      return -EIO
+
+CPU hot-unplug is refused until the NIC is detached some other way.
+This is the same fragmented-memory case the patch is fixing. On a
+2-vCPU guest num_subchn is 1, so a single failed ring buffer
+allocation is enough to get here.
+
+The leftover offers predate this patch. However, the new branch that
+only drops to one channel when none opened is now where this state is
+chosen. The post-wait_event() -EIO path always has at least one
+offered sub channel, because opened == num_chn - 1 holds trivially
+when num_subchn is 0.
+
+Should the reopen decision be keyed on whether the host offered any
+sub channels, rather than on whether one opened? Or is there a way to
+hand the unopened offers back to the host without closing the
+primary channel?
+
+[Severity: High]
+Is the opened snapshot reliable on every error return from
+rndis_set_subchannel()?
+
+The opened flags are final, and the new loop that disables opened
+NAPIs runs, only after wait_event(). But rndis_set_subchannel() can
+also return earlier, after NVSP_SUBCHANNEL_ALLOCATE has been sent:
+
+drivers/net/hyperv/rndis_filter.c:rndis_set_subchannel() {
     ...
-	for (i = 1; i < net_device->num_chn; i++) {
-		ret = netvsc_alloc_recv_comp_ring(net_device, i);
-		if (ret) {
-			while (--i != 0)
-				vfree(net_device->chan_table[i].mrc.slots);
-			goto out;
-		}
+	wait_for_completion(&nvdev->channel_init_wait);
+	if (init_packet->msg.v5_msg.subchn_comp.status != NVSP_STAT_SUCCESS) {
+		netdev_err(ndev, "sub channel request failed\n");
+		return -EIO;
+	}
+    ...
+	if (num_subchn > nvdev->num_chn - 1) {
+		netdev_err(ndev, "invalid number of allocated sub channel\n");
+		return -EINVAL;
 	}
     ...
 }
 
-The pointers are not cleared, and out: returns the still-live net_device
-with num_chn = 1. When that device is torn down later,
-__free_netvsc_device() does:
+On those exits the sc_create callback is still registered, and num_chn
+still holds the requested count. netvsc_sc_open() runs from the vmbus
+sub channel workqueue without RTNL. It can pass its READ_ONCE(num_chn)
+check and be anywhere between napi_enable() and setting opened:
 
-	for (i = 0; i < VRSS_CHANNEL_MAX; i++) {
+CPU1 (netvsc_sc_open)          CPU2 (netvsc_attach, RTNL held)
+napi_enable(&nvchan->napi)
+vmbus_open(...)
+                               rndis_set_subchannel() returns -EINVAL
+                               reopen = netvsc_subchan_opened(nvdev)
+                                 /* false */
+                               netvsc_drop_channels(nvdev, 1)
+                                 __netif_napi_del(<enabled napi>)
+nvchan->opened = true
+
+With reopen == false, can __netif_napi_del() hit the
+WARN_ON(!test_bit(NAPI_STATE_SCHED, ...)) in __netif_napi_del_locked()?
+
+The sub channel would then stay VMBus-open with netvsc_channel_cb and
+an enabled NAPI, while num_chn is 1. netvsc_device_remove() only
+disables NAPIs for i < num_chn before vmbus_close() frees the sub
+channel rings. Could that NAPI then poll freed rings and the freed
+netvsc_device that embeds it?
+
+With reopen == true, rndis_filter_device_remove() runs right away. The
+NAPIs of the opened sub channels were never disabled, because the
+disable loop exists only on the post-wait_event() -EIO path. Doesn't
+that tear down the rings under enabled NAPIs in the same way?
+
+netvsc_subchan_setup() has the same snapshot followed by
+netvsc_drop_channels().
+
+The early exits and their race with netvsc_sc_open() predate this
+patch. The new reopen decision, though, assumes the opened flags are
+final, and that only holds after wait_event(). The kernel-doc of
+netvsc_subchan_opened() makes the same assumption.
+
+Reaching this needs a host that answers NVSP_SUBCHANNEL_ALLOCATE with a
+failure status or too many sub channels. That is the untrusted-host
+case the -EINVAL check is there for.
+
+[ ... ]
+
+> @@ -1087,6 +1109,50 @@ static int netvsc_attach(struct net_device *ndev,
+>  	return ret;
+>  }
+>  
+
+[ ... ]
+
+> +void netvsc_subchan_setup(struct net_device *ndev, struct netvsc_device *nvdev)
+> +{
+
+[ ... ]
+
+> +	/* fallback to only primary channel */
+> +	reopen = netvsc_subchan_opened(nvdev);
+> +	netvsc_drop_channels(nvdev, 1);
+> +	if (reopen) {
+> +		dev_info->num_chn = 1;
+> +		ret = __netvsc_detach(ndev, nvdev);
+> +		if (!ret)
+> +			ret = netvsc_attach(ndev, dev_info);
+> +		if (ret)
+> +			netdev_err(ndev, "unable to set up one channel: %d\n",
+> +				   ret);
+
+[Severity: Medium]
+What state is the device left in if __netvsc_detach() fails here?
+
+On a running device, __netvsc_detach() does:
+
+	netvsc_tx_disable(nvdev, ndev);
+
+	ret = rndis_filter_close(nvdev);
+	if (ret) {
 		...
-		vfree(nvdev->chan_table[i].mrc.slots);
+		return ret;
 	}
 
-so chan_table[1..i-1].mrc.slots are vfree()d a second time. If the vmap
-area has been reused by then, this frees another user's allocation.
-Otherwise it triggers the "Trying to vfree() nonexistent vm area" warning.
+	ret = netvsc_wait_until_empty(nvdev);
+	if (ret) {
+		...
+		return ret;
+	}
 
-The error path dates back to commit 7426b1a51803 ("netvsc: optimize
-receive completions"). Would it be enough to set mrc.slots to NULL after
-each vfree() in the error loop, or to leave the freeing to
-__free_netvsc_device()?
+If rndis_filter_close() fails, or netvsc_wait_until_empty() times out
+after RETRY_MAX retries, it returns before netif_device_detach() and
+rndis_filter_device_remove(). netvsc_subchan_setup() then only logs
+"unable to set up one channel".
+
+The interface stays up with carrier on, but tx_disable is set, so
+netvsc_send_tx_complete() won't wake the queues. The host RNDIS filter
+may already be cleared as well. The opened sub channels stay
+VMBus-open.
+
+This runs from a work item, so no caller gets the error back. TX and
+the filter stay that way until someone toggles the link by hand.
+
+The commit message covers a failed re-add in netvsc_attach(), but not a
+failure in __netvsc_detach(). Is this outcome intended?
+
+> +	}
+> +out:
+> +	netvsc_devinfo_put(dev_info);
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219201701.1672758-1-julius%40bairaktaris.de
