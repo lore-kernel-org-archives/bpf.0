@@ -1,55 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000756;
-	b=hGIKe04mhjol8OptqliKRfHvlgUf8p2BXu/GLvzkbrt9FPU4QSZsPkYf+ysSAzcQaG9P
-	 BiTxh6qOOmITdObvVcw00DD9KLfpcDtjgy7pTxXT3fVh2ChcZsmn/P58U3a3LZM+v9Una
-	 NOahFmw7494Stl6Z0gt/bcACFXHEG7A+/b0YD8UbtHPYlVtEinANOk9PVFMqSJ6DwcLWJ
-	 mfiYbtXwhXKX/utYw2i4CRbPJEP64HWNJFQ/syLhUI4Wl6LC6L6wRTsov/dHtKxX72oXC
-	 bjzo7D/cV2qShdWCW6NVWhF91rMvJn/MKB1wCNr0mhhgm4aFdJ0xscI6UFpMd2MG1sw==
+	t=1798001809;
+	b=AUcdSA7Wsr/afqsW1rL8f29wMISdRjWC25GC8IQo6CczVEugWXI9D5pgX/L3gQwzWEpI
+	 PPNnD+yi4Bg2+Q5yPaK+r6xNmMybGTjoM1VzobOPxmfjbj73vfl7j1dP+TvXfZCpwEOrP
+	 z3GjCdkSuJaGK/TUBrTXEbBBJvzkxkOgafyqhHVTxV3/xycTjM0ATDfb2xTks4+fg/BRq
+	 hI4kWO2DArSoslU8BL9N9hHus3juKOJsSnIvJ9JRApxx5hC1G+2NO2jq55Nw6WkF/y2RA
+	 us9Mw+fn6sSJgmleSMU41y+06KomWIDvlQpTL522Dzck9TSvbtl8LnZdnd8sQ2PPhRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000756;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qjr76GsFirsEb07T9w/0qZNVyDw6pkcKDf/um6L4hTc=;
-	b=UiAVRv375gdQgw6omEMbPy7ZThI8ljCl3MLGsF9m4tPTbvoPt+MVetK+1FZccXFp91wX
-	 g3RBZV75MTkyMAV0eMBnRAzqQ/mh1AhvJM0Lg68uJhd014nDEqL2+xItzJd6iALGoCd2j
-	 yCXD/lc82nUAdlID1GVnFx0HbtGwiD66bGk1TXXor47zmFd2cuTB40DvJI1g3xxq0DD9Z
-	 JnjebICHvkII513a2JL4q2U8+gC7orx0ZT5HjL0fL0VCW55ax50PwkoCnKgIhC3riW3rB
-	 aEcxi/vul81pxJaczgwLsag1o+ZDD06gqdgaZOJKO/IzMwdM2jbgdOiAum1eKUwv3YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001809;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4gyLy+bKW0VZf/YUnOZV9wdRLlJzjRh5NAMzeVIRni0=;
+	b=LZh0VuPmPcmNEvdFIsx5wWWMOaZ2JTG1IuabNFrxjSjuQqv2rjgCdT+DivTPgYcbCCrA
+	 k5ObfMT8C22e14an8tOcaGYrXsIpC83JECXUn87IK+kq90u993rumo7ANFkBLLMEPBifk
+	 5793swF9FNb1K8VA2QnUWzKptQ186Qoi4W8sq+DRoKW3otRZyFMAb79xKbsE2vVDQe6kV
+	 6d/tcpjV8ybWsAYClbC3uo/F5bQw1yoENp8BURmzQETLEh88vPUAQRgovvoyj44zzp7ur
+	 SEV2bRc41fwuTyAHreEanUt6OQFfYn7tYah8Zm3qVcJHLqIY76nbSLqiQlkJOBpVGLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICxKPs59;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Um81yq/G";
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBE7606A333
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 04:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A36606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 04:56:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2A36606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICxKPs59
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7BF1F000E4
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 04:39:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000756;
-	bh=qjr76GsFirsEb07T9w/0qZNVyDw6pkcKDf/um6L4hTc=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=ICxKPs59FHBxEm+Hf8J+yQKb3UONJ04zNaAsDWnf9pbcorlL6HBqbcSYv8wrwb/0H
-	 B6vUY7HB1hR2RH90aftXkeEjZx3JmDU9BBhvJ0HN6BJLz25biJNZaI7e+d6Zmi9SfK
-	 yPVE2iBHX10tHqN3l3Tk2m2fu0SmYh3UWj9vykOEOemz6zxsIh0A93dOGp7UZ1VcvA
-	 UC2G1tohnfsvYZPlbiLzy4Ca3sX6iYRVj/0DggBS2No2GVRYKhzddwUvfiDA/zXQ0e
-	 mqUucp9RCK8a0vfdtOz+1aB6jprIkcgBjGe0O6dYIpU/UeKoXbMB+n3zwOG28VOCC8
-	 aYLvZhcZ0mQiQ==
-Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5f1ccf9eb00so468657e0c.2
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 20:39:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGNgNO1e8pLGOFaAVdZZ3EV9oYWIftnPdHME2yrgGfm1F3mAUJWOcrkIW0AfqwrO8ikOPM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyaa+IIJtGSPr6YFi5CmKU2oef9l9CPHFwo7v1w05yHS01IvJ/
-	ttS5cdESgOFKoWoTK1U/veX2QVqKsUI8OGRBvw3iobFP5PZeXQlgZb1Jee5tNOjqDFEt2auVsRW
-	LPNsfeLWp8Oewd5FLo/AbAG7ndJXc1as=
-X-Received: by 2002:a05:6122:6603:b0:5f0:3a4c:dc1f with SMTP id
- 71dfb90a1353d-5f1f4b9df86mr1653852e0c.17.1798000755356; Tue, 22 Dec 2026
- 20:39:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Um81yq/G
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7607efdb3so12527765ad.3
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 20:56:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798001808; x=1798606608; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4gyLy+bKW0VZf/YUnOZV9wdRLlJzjRh5NAMzeVIRni0=;
+        b=Um81yq/GGny/JC0fBPjM/oReuiMFLsZvhgAttERZxkLaX9jx5FLyZjBvtpf24leAY0
+         K0obVLa28BGkF5AnWh6xb7pwKQ3Wc1XDjEeu1B1pZrVprEQOcobvFN+UYVV8OoOcxpcF
+         pSX1+yCo+QSgV/2yDAUMDNfOxw/Lyon/VcdddDaKqulWUW8tDt9gKOqtkJagQZwqcPxW
+         ui+OfEAT7aK0MGEbrldO3vPRGaIwK9Cqc0vW/NfsHkF9qju4uzME2iktyPQnkVpX4fXE
+         +NQUPXyg2pPQT/b2MN3JEKU5/0afmp69phkTvaEidyyGYRm4I++QJXalgUQ33E2nhiSx
+         GO+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798001808; x=1798606608;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4gyLy+bKW0VZf/YUnOZV9wdRLlJzjRh5NAMzeVIRni0=;
+        b=ww3KeBdm93Ad8y5/QD7HgWtWs3LEFhG3Wzs8sElu9GsjCZqIZJg6PovQh0q8TefJ5h
+         mA/9XoMc/Q88TVa+9/8bJmHKRQdt+UkMvRpUw05xjSNr+J2HgvvlUinqb3Lak+pUX3e1
+         krI2aO1Vw0uRLf8+QCIRWol5oiwe3sXSIG/+jgPLwmk06YaHwbDrxhdKTW3Tf45dyzbV
+         m2U+kGBm9jSA7+9jZj1K6NhXh1DYRLEzDb2QgJ2FHpl8cunglnQySsdAhWN771Hng7ww
+         O8a6pA9tjZPfq91+UDt0ODoW2MDSre172msLzBUYLdwPkZgSfuwcnIv8n5OkCtyjLABx
+         iNJg==
+X-Gm-Message-State: AB4q+uHnRGpHGlZ8ZcvYPSGTwISrqTmbaNuClmn8XIe6i8qOFyxLuqh9
+	bUNFsBKC7paNdHDDkpL3p4Mv6GDXmzcdaQ3lX1fm/yfCFFLjkFmDiFHwMc0qPTZY6as=
+X-Gm-Gg: AZFdTZcN4fAZnOhJhpX2xo/K7+tJHxABTRLMswAFpgg1Mhq2W+UeKTJoupTq6jtX3XX
+	sOdMX7Kdqq67mteG13LlS4KkhDl6mtfxsFZmRtBIbw9Z8oIGYi7kuVI0rSjImFFuCYuNVFQlFFs
+	V/AfqBnwI7+HExohtBwsAE331tJUl55ii8cY9GOp+eiyHGdlBojF1uUfnc2E2c+TYgpTjZXn0RE
+	Knrb5fCtvCgtnuyosFX8FM/5pMeGDunHe6OAYg1m3OwKDR7/5+O1wDJjY8mAZp2QVV5zHhyNqaP
+	VWmLbqk4bHxOAOQPs9wiwIDg5nEfU6NIGWwKLABPvQe1elCiwr88vxv/e6ZWBMtPuZNsL2+27jN
+	0garmwu49Omgi6W43yQk0N2m/BpRT9NFO2GPOZLirjVGT0rIDd61ldp+gJjCqF5CzdQOXXieg6J
+	sduZ8D0qhJotJEaDsmODoqQkkMbFnk188VKwCmfXpxfMiBwMquFcD4/NyYTFR5qzcPFJRVX0lmO
+	yxOzhLF7p5Nn28fDMzjGmnym3RYNc2GOiDAgQJPhR8LyzuyykAecosJZLOAayzLSfAlqCYFTcJD
+	sxim/fB+YT/ghDdJ5TPcSi7SuiOdbI0/nL1zxZWp1IQILe3xHgdnApd1i4JdoDRjVORApiSf5b+
+	u02K+lvwax0eASDr0
+X-Received: by 2002:a17:90b:1a88:b0:3bb:b6dd:5299 with SMTP id 98e67ed59e1d1-3bbbb31d877mr3974846a91.17.1798001807898;
+        Tue, 22 Dec 2026 20:56:47 -0800 (PST)
+Received: from FLYINGPENG-MC2.tencent.com ([43.132.141.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm10960391a91.4.2026.12.22.20.56.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 20:56:47 -0800 (PST)
+From: Peng Hao <flyingpenghao@gmail.com>
+X-Google-Original-From: Peng Hao <flyingpeng@tencent.com>
+To: ast@kernel.org,
+	daniel@iogearbox.net
+Cc: bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] bpf: Fix abuse of kprobe_write_ctx via tail calls
+Date: Wed, 23 Dec 2026 12:56:42 +0800
+Message-ID: <20261223045643.55814-1-flyingpeng@tencent.com>
+X-Mailer: git-send-email 2.47.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,231 +96,76 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-stmmac_xdp_tx_unmap_fix-v3-1-31bc456967ff@oss.qualcomm.com>
-In-Reply-To: <20261215-stmmac_xdp_tx_unmap_fix-v3-1-31bc456967ff@oss.qualcomm.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Wed, 23 Dec 2026 12:39:04 +0800
-X-Gmail-Original-Message-ID: <CAGb2v648qsuppFFTapSTN5hdx0g6BN8ZLGkzfoh6yoz+86Ebxw@mail.gmail.com>
-X-Gm-Features: Aa3M54odIZ3ZS1lF-j0O69QEHSXkDQdq4VLdkKhKSagsdj_YVCJyujLF-FUkJzU
-Message-ID: <CAGb2v648qsuppFFTapSTN5hdx0g6BN8ZLGkzfoh6yoz+86Ebxw@mail.gmail.com>
-Subject: Re: [PATCH net v3] net: stmmac: bound XDP TX buffers to the
- descriptor length limits
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Ong Boon Leong <boon.leong.ong@intel.com>, netdev@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 4:47=E2=80=AFPM Lorenzo Bianconi
-<lorenzo.bianconi@oss.qualcomm.com> wrote:
->
-> The XDP TX path programs each buffer into a single TX descriptor and
-> stores its length in the buffer1 length field. The width of that field,
-> and whether a second buffer is usable, depends on the descriptor type and
-> DMA mode:
->
->  - GMAC4/XGMAC use a 14-bit B1L; the driver caps it at BUF_SIZE_16KiB.
->  - Legacy enhanced descriptors use 13 bits in chain mode, capped at
->    BUF_SIZE_8KiB. In ring mode a buffer larger than BUF_SIZE_4KiB is spli=
-t
->    into buffer1/buffer2, but the XDP path never programs des3 (the buffer=
-2
->    DMA address), so the DMA would read buffer2 from a stale or zero
->    address.
->  - Legacy normal descriptors only have 11 bits (TDES1_BUFFER1_SIZE_MASK),
->    and ring mode has the same buffer2 problem.
->
-> stmmac_xdp_xmit_xdpf() does not enforce these limits, so lengths that are
-> too large are silently truncated (chain mode, GMAC4/XGMAC) or
-> misprogrammed (ring mode). An XDP_TX program can grow a frame with
-> bpf_xdp_adjust_tail() up to the RX page size, which exceeds the
-> normal-descriptor limit with 4K pages and every limit with 64K pages.
-> A devmap egress program can grow the head of a redirected frame the same
-> way, up to the source device's frame size, after the MTU check in
-> xdp_ok_fwd_dev() has already run.
->
-> Check the head and every fragment against the maximum buffer length for
-> the current descriptor setup. If one does not fit, drop the frame and
-> roll back the descriptors already programmed. For normal descriptors, cap
-> the length at min(BUF_SIZE_2KiB, TDES1_BUFFER1_SIZE_MASK), so the limit
-> stays within the field and the ring-mode buffer1 split threshold whether
-> or not BUF_SIZE_2KiB is aligned to the bus width. On GMAC4/XGMAC, also
+A KPROBE program that writes its ctx gets kprobe_write_ctx set, and
+__perf_event_set_bpf_prog() and kprobe_multi refuse to attach such a
+program to anything but a uprobe. Commit 611fe4b79af7 ("bpf: Fix abuse
+of kprobe_write_ctx via freplace") closed the freplace way around that
+check, but tail calls are another one: bpf_prog_map_compatible() doesn't
+look at kprobe_write_ctx, so a writing program can be put into the
+PROG_ARRAY of a non-writing KPROBE program, and the latter can be
+attached to a kprobe and tail call it:
 
-AFAIK the TX buffer size does not need to be aligned? So just use
-TDES1_BUFFER1_SIZE_MASK. And please use FIELD_MAX(TDES1_BUFFER1_SIZE_MASK).
+  ctx-writing prog attached directly to kprobe:          Invalid argument
+  ctx-writing prog put into caller's prog array:         ACCEPTED
+  non-writing caller (tail-calls it) attached to kprobe: ACCEPTED
 
-> reject frames whose total length does not fit in the 15-bit TDES3
-> packet-size field, as a defensive check.
->
-> This patch only fixes the XDP_TX and ndo_xdp_xmit paths handled by
-> stmmac_xdp_xmit_xdpf() (page_pool backed XDP_TX and redirected
-> xdp_frames). The AF_XDP zero-copy TX path, stmmac_xdp_xmit_zc(), is not
-> covered and will be addressed separately.
->
-> Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
-> Fixes: 8b278a5b69a2 ("net: stmmac: Add support for XDP_REDIRECT action")
-> Fixes: 74c553648fb8 ("net: stmmac: add XDP multi-buff support for TX side=
-")
-> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-> ---
-> Changes in v3:
-> - Drop XSK fix for the moment.
-> - Link to v2: https://lore.kernel.org/r/20261210-stmmac_xdp_tx_unmap_fix-=
-v2-1-d0f3cd5d5ebe@oss.qualcomm.com
->
-> Changes in v2:
-> - Add missing TX max buffer length check in AF_XDP path.
-> - Link to v1: https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-=
-v1-1-061724dd4624@oss.qualcomm.com
-> ---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 36 +++++++++++++++++=
-++++--
->  1 file changed, 33 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab..150be5492e39 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -82,6 +82,9 @@ MODULE_PARM_DESC(phyaddr, "Physical device address");
->
->  #define STMMAC_TX_THRESH(x)    ((x)->dma_conf.dma_tx_size / 4)
->
-> +/* Maximum frame length encoded in the TDES3 packet size field (GMAC4/XG=
-MAC) */
-> +#define STMMAC_TX_MAX_FRAME_LEN        GENMASK(14, 0)
+The writing program then modifies the pt_regs of the probed kernel
+function, which is exactly what the attach check is meant to prevent.
 
-Just use FIELD_MAX(TDES3_PACKET_SIZE_MASK). Adding a new generic (not
-specific to a type of descriptor or hardware core) ends up being confusing
-down the road.
+Record kprobe_write_ctx in the map owner and require it to match, the
+same rule the freplace fix uses. A uprobe program that writes ctx can
+still tail call other writing programs, and the owner is set by whichever
+of the caller or the callee is seen first, so both orders are covered:
+bpf_check_tail_call() at caller load time and prog_fd_array_get_ptr() at
+map update time.
 
-> +
->  /* Limit to make sure XDP TX and slow path can coexist */
->  #define STMMAC_XSK_TX_BUDGET_MAX       256
->  #define STMMAC_TX_XSK_AVAIL            16
-> @@ -5294,19 +5297,31 @@ static unsigned int stmmac_rx_buf2_len(struct stm=
-mac_priv *priv,
->         return plen > len ? plen - len : 0;
->  }
->
-> +static int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
-> +{
-> +       if (dwmac_is_xmac(priv->plat->core_type))
-> +               return BUF_SIZE_16KiB;
-> +
-> +       if (!priv->plat->enh_desc)
-> +               return min_t(int, BUF_SIZE_2KiB, TDES1_BUFFER1_SIZE_MASK)=
-;
+Note that this also disallows mixing ctx-writing and non-writing uprobe
+programs in the same PROG_ARRAY, matching the freplace check above.
 
-As mentioned above the TX path has no size alignment requirement. So
-this can simply be "return FIELD_MAX(TDES1_BUFFER1_SIZE_MASK)"
+Fixes: 7384893d970e ("bpf: Allow uprobe program to change context registers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Peng Hao <flyingpeng@tencent.com>
+---
+ include/linux/bpf.h | 1 +
+ kernel/bpf/core.c   | 4 +++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-> +
-> +       return priv->descriptor_mode =3D=3D STMMAC_RING_MODE ? BUF_SIZE_4=
-KiB
-> +                                                        : BUF_SIZE_8KiB;
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index fdbf638300fc..8fe0077de7ed 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -297,6 +297,7 @@ struct bpf_map_owner {
+ 	bool jited;
+ 	bool xdp_has_frags;
+ 	bool sleepable;
++	bool kprobe_write_ctx;
+ 	u64 storage_cookie[MAX_BPF_CGROUP_STORAGE_TYPE];
+ 	const struct btf_type *attach_func_proto;
+ 	enum bpf_attach_type expected_attach_type;
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 0b8456f2dce9..8fdf054b55eb 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -2536,6 +2536,7 @@ static bool __bpf_prog_map_compatible(struct bpf_map *map,
+ 		map->owner->jited = fp->jited;
+ 		map->owner->xdp_has_frags = aux->xdp_has_frags;
+ 		map->owner->sleepable = fp->sleepable;
++		map->owner->kprobe_write_ctx = aux->kprobe_write_ctx;
+ 		map->owner->expected_attach_type = fp->expected_attach_type;
+ 		map->owner->attach_func_proto = aux->attach_func_proto;
+ 		for_each_cgroup_storage_type(i) {
+@@ -2548,7 +2549,8 @@ static bool __bpf_prog_map_compatible(struct bpf_map *map,
+ 		ret = map->owner->type  == prog_type &&
+ 		      map->owner->jited == fp->jited &&
+ 		      map->owner->xdp_has_frags == aux->xdp_has_frags &&
+-		      map->owner->sleepable == fp->sleepable;
++		      map->owner->sleepable == fp->sleepable &&
++		      map->owner->kprobe_write_ctx == aux->kprobe_write_ctx;
+ 		if (ret &&
+ 		    map->map_type == BPF_MAP_TYPE_PROG_ARRAY &&
+ 		    map->owner->expected_attach_type != fp->expected_attach_type)
+-- 
+2.47.0
 
-And this
-          return priv->descriptor_mode =3D=3D STMMAC_RING_MODE ? BUF_SIZE_4=
-KiB
-                                                           :
-FIELD_MAX(ETDES1_BUFFER1_SIZE_MASK);
-
-Preferably with a comment saying the BUF_SIZE_4KiB limit comes from the
-(broken) ring mode buffer split (which should just be removed).
-
-> +}
-> +
->  static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
->                                 struct xdp_frame *xdpf, bool dma_map)
->  {
->         struct skb_shared_info *sinfo =3D xdp_get_shared_info_from_frame(=
-xdpf);
->         struct stmmac_tx_queue *tx_q =3D &priv->dma_conf.tx_queue[queue];
->         bool csum =3D !priv->plat->tx_queues_cfg[queue].coe_unsupported;
-> +       int i =3D 0, max_buf_len =3D stmmac_xdp_max_buf_len(priv);
->         unsigned int txq_thr =3D STMMAC_TX_THRESH(priv);
->         unsigned int first_entry =3D tx_q->cur_tx;
->         unsigned int entry =3D tx_q->cur_tx;
->         unsigned int num_frames =3D 1;
->         struct dma_desc *desc;
->         u32 tx_coal;
-> -       int i =3D 0;
->
->         if (unlikely(xdp_frame_has_frags(xdpf)))
->                 num_frames +=3D sinfo->nr_frags;
-> @@ -5321,6 +5336,18 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv=
- *priv, int queue,
->                 return STMMAC_XDP_CONSUMED;
->         }
->
-> +       /* On GMAC4/XGMAC the total frame length is stored in the 15-bit
-> +        * TDES3 packet-size field (TDES3_PACKET_SIZE_MASK/XGMAC_TDES3_FL=
-).
-> +        * This cannot overflow today: XDP_TX frames are linear and the f=
-rags
-> +        * of redirected frames are bounded by the MTU in xdp_ok_fwd_dev(=
-),
-> +        * so with the head capped by the per-buffer check below the tota=
-l
-> +        * always fits. Keep it as a defensive check in case larger
-> +        * multi-buffer frames become possible.
-> +        */
-> +       if (dwmac_is_xmac(priv->plat->core_type) &&
-> +           xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN)
-> +               return STMMAC_XDP_CONSUMED;
-> +
->         /* Disable TX checksum offload for jumbo frames on cores where
->          * checksum insertion is broken for oversized frames, matching th=
-e
->          * stmmac_fix_features() workaround used by the skb path.
-> @@ -5336,6 +5363,9 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv =
-*priv, int queue,
->                 enum stmmac_txbuf_type buf_type;
->                 dma_addr_t dma_addr;
->
-> +               if (len > max_buf_len)
-> +                       goto error_drop;
-> +
->                 desc =3D stmmac_get_tx_desc(priv, tx_q, entry);
->                 if (dma_map) {
->                         if (frag)
-> @@ -5347,7 +5377,7 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv =
-*priv, int queue,
->                                                           xdpf->data, len=
-,
->                                                           DMA_TO_DEVICE);
->                         if (dma_mapping_error(priv->device, dma_addr))
-> -                               goto error_dma_unmap;
-> +                               goto error_drop;
->
->                         buf_type =3D STMMAC_TXBUF_T_XDP_NDO;
->                 } else {
-> @@ -5407,7 +5437,7 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv =
-*priv, int queue,
->
->         return STMMAC_XDP_TX;
->
-> -error_dma_unmap:
-> +error_drop:
->         while (first_entry !=3D entry) {
->                 desc =3D stmmac_get_tx_desc(priv, tx_q, first_entry);
->                 stmmac_release_tx_desc(priv, desc, priv->descriptor_mode)=
-;
->
-> ---
-> base-commit: 4f5fcf28ef40d1da0e6d7fd8334500a1d96b9165
-> change-id: 20261207-stmmac_xdp_tx_unmap_fix-c7baf6390b15
->
-> Best regards,
-> --
-> Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
->
->
