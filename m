@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000112;
-	b=kKzCmC1Nz+jdDQOSOK+veMk91W4B52all7c6HYqr+WRaBVCgAx0Fmvyi1Ov7jDyLGWoR
-	 gxPZiF9+7BybvYSWMqi1Q0Zge5bC4eTlju+4jSxfqbALtXccovZpt2PgWjfslurUXmU/H
-	 dQ6bZHlItVNrfZ9xlY4m1glo5ahGPGj1vHUiHy/xGUHEKncgvfyaAVmfgQUV27YiMQlB9
-	 kwlD8QEcN+K+qHqBFCzK8iCIXbWxouXNh9LgBQpRWzpKDGc2HgqrStGCquhuJP4ub/nw5
-	 vmabsICIjF1Rb5Hbht66hkudeSScfSW/cYxSv9NR0reCEsLQZIU66F86Np2e5uecdkg==
+	t=1798000756;
+	b=hGIKe04mhjol8OptqliKRfHvlgUf8p2BXu/GLvzkbrt9FPU4QSZsPkYf+ysSAzcQaG9P
+	 BiTxh6qOOmITdObvVcw00DD9KLfpcDtjgy7pTxXT3fVh2ChcZsmn/P58U3a3LZM+v9Una
+	 NOahFmw7494Stl6Z0gt/bcACFXHEG7A+/b0YD8UbtHPYlVtEinANOk9PVFMqSJ6DwcLWJ
+	 mfiYbtXwhXKX/utYw2i4CRbPJEP64HWNJFQ/syLhUI4Wl6LC6L6wRTsov/dHtKxX72oXC
+	 bjzo7D/cV2qShdWCW6NVWhF91rMvJn/MKB1wCNr0mhhgm4aFdJ0xscI6UFpMd2MG1sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000112;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=08P5czLj8dg3f0czSIeERnchmooBJYgzHP+FmEZR9yI=;
-	b=I02XFoExEx5VTiJDtYqyLONv6masWtMGWjJ9idzCKratIqDDysJfQ6wflwWdW6JcaB5z
-	 S7HewpNc6Vegq1r1D5oK5agiCB5OC4DglHVuZtwvUYpzkPJYZ/lwYE2h2ymcxorZ19etE
-	 Qj40TJLNZhvg1guj+wbSUY9EVlSo4cISik/YGOtuC9oz5oT94oizIuKTqzRGYbinbbmEF
-	 ewnktVI0HnQdnVyGQQ8jUhpWX/k/dvM716HFaOW11ZjjU8URAQvpSxrvgJmosO1xgWYyI
-	 xFWRXfv5mI6rITozH9ztKGPxQ6erQKUI6Rycrig8QAjGF33wiZ39dmKTLP/GOlRONig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000756;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qjr76GsFirsEb07T9w/0qZNVyDw6pkcKDf/um6L4hTc=;
+	b=UiAVRv375gdQgw6omEMbPy7ZThI8ljCl3MLGsF9m4tPTbvoPt+MVetK+1FZccXFp91wX
+	 g3RBZV75MTkyMAV0eMBnRAzqQ/mh1AhvJM0Lg68uJhd014nDEqL2+xItzJd6iALGoCd2j
+	 yCXD/lc82nUAdlID1GVnFx0HbtGwiD66bGk1TXXor47zmFd2cuTB40DvJI1g3xxq0DD9Z
+	 JnjebICHvkII513a2JL4q2U8+gC7orx0ZT5HjL0fL0VCW55ax50PwkoCnKgIhC3riW3rB
+	 aEcxi/vul81pxJaczgwLsag1o+ZDD06gqdgaZOJKO/IzMwdM2jbgdOiAum1eKUwv3YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGGAigX2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICxKPs59;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3622606A31A;
-	Wed, 23 Dec 2026 04:28:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBE7606A333
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 04:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGGAigX2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A4B51F000D9;
-	Wed, 23 Dec 2026 04:28:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICxKPs59
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7BF1F000E4
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 04:39:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000112;
-	bh=08P5czLj8dg3f0czSIeERnchmooBJYgzHP+FmEZR9yI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dGGAigX2eFLR7jMy2Qeq2y5JofdmAqbGlqR51v5PryhlNYIbUEiNeGMnOdTnWsS3c
-	 7d4Qlczi3dWY9d9bqyvA2Uhf2+G1B1eRgAAxKaqRGHRHTy1D/hnMYIgi2ThQRfM3Wu
-	 Ao1wBBtGiwYaYAaE5+X8IpYiKyc7WCoabppmrsPsG2p//7ws8x0J0h/lvn9VhzbigO
-	 OBtVed1P0O3R3tdf9k6HH42958WeQBFdoOkxtEUqk+b886VtMS8buVIfZUuWe8sYEh
-	 G2i05rcn5ooHiyyw0AFjhObfklQEGaIpI9NAehVq9zKMwHtpUJrXriP5aXWYiM7/FM
-	 BsvTbroYN6ZOg==
-Message-ID: <sashiko-outbox-285489@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v8 2/2] net: stmmac: fix MAC safety IRQ storm before
- handler registration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261222-stmmac-safety-fixes-v8-2-b9c81659dd5d@oss.qualcomm.com>
-References: <20261222-stmmac-safety-fixes-v8-0-b9c81659dd5d@oss.qualcomm.com>
- <20261222-stmmac-safety-fixes-v8-2-b9c81659dd5d@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798000756;
+	bh=qjr76GsFirsEb07T9w/0qZNVyDw6pkcKDf/um6L4hTc=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=ICxKPs59FHBxEm+Hf8J+yQKb3UONJ04zNaAsDWnf9pbcorlL6HBqbcSYv8wrwb/0H
+	 B6vUY7HB1hR2RH90aftXkeEjZx3JmDU9BBhvJ0HN6BJLz25biJNZaI7e+d6Zmi9SfK
+	 yPVE2iBHX10tHqN3l3Tk2m2fu0SmYh3UWj9vykOEOemz6zxsIh0A93dOGp7UZ1VcvA
+	 UC2G1tohnfsvYZPlbiLzy4Ca3sX6iYRVj/0DggBS2No2GVRYKhzddwUvfiDA/zXQ0e
+	 mqUucp9RCK8a0vfdtOz+1aB6jprIkcgBjGe0O6dYIpU/UeKoXbMB+n3zwOG28VOCC8
+	 aYLvZhcZ0mQiQ==
+Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5f1ccf9eb00so468657e0c.2
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 20:39:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGNgNO1e8pLGOFaAVdZZ3EV9oYWIftnPdHME2yrgGfm1F3mAUJWOcrkIW0AfqwrO8ikOPM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyaa+IIJtGSPr6YFi5CmKU2oef9l9CPHFwo7v1w05yHS01IvJ/
+	ttS5cdESgOFKoWoTK1U/veX2QVqKsUI8OGRBvw3iobFP5PZeXQlgZb1Jee5tNOjqDFEt2auVsRW
+	LPNsfeLWp8Oewd5FLo/AbAG7ndJXc1as=
+X-Received: by 2002:a05:6122:6603:b0:5f0:3a4c:dc1f with SMTP id
+ 71dfb90a1353d-5f1f4b9df86mr1653852e0c.17.1798000755356; Tue, 22 Dec 2026
+ 20:39:15 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,351 +59,231 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:28:31 +0000
+References: <20261215-stmmac_xdp_tx_unmap_fix-v3-1-31bc456967ff@oss.qualcomm.com>
+In-Reply-To: <20261215-stmmac_xdp_tx_unmap_fix-v3-1-31bc456967ff@oss.qualcomm.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Wed, 23 Dec 2026 12:39:04 +0800
+X-Gmail-Original-Message-ID: <CAGb2v648qsuppFFTapSTN5hdx0g6BN8ZLGkzfoh6yoz+86Ebxw@mail.gmail.com>
+X-Gm-Features: Aa3M54odIZ3ZS1lF-j0O69QEHSXkDQdq4VLdkKhKSagsdj_YVCJyujLF-FUkJzU
+Message-ID: <CAGb2v648qsuppFFTapSTN5hdx0g6BN8ZLGkzfoh6yoz+86Ebxw@mail.gmail.com>
+Subject: Re: [PATCH net v3] net: stmmac: bound XDP TX buffers to the
+ descriptor length limits
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Ong Boon Leong <boon.leong.ong@intel.com>, netdev@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] net: stmmac: XDP reopen cycles IRQs without draining safety
-  HW or phylink
-- [Medium] net: stmmac: unsynchronized safety status drain races with
-  safety ISR
-- [Medium] net: stmmac: __stmmac_open() registers IRQs before
-  phylink_start() and NAPI
-- [Medium] net: stmmac: NULL safety_cfg skips status drain on link up
-- [Medium] net: stmmac: dwxgmac3_safety_feat_config() omits BIT(5) in
-  ECC disable mask
-- [Medium] net: stmmac: toggle safety checkers while MAC Rx/Tx and DMA
-  are active
-- [Low] net: stmmac: safety_feat_config() relies on fragile all-zero
-  sentinel checks
-- [Low] net: stmmac: Fixes-tagged patch bundles new features and ethtool
-  -S counters
---
+On Tue, Dec 15, 2026 at 4:47=E2=80=AFPM Lorenzo Bianconi
+<lorenzo.bianconi@oss.qualcomm.com> wrote:
+>
+> The XDP TX path programs each buffer into a single TX descriptor and
+> stores its length in the buffer1 length field. The width of that field,
+> and whether a second buffer is usable, depends on the descriptor type and
+> DMA mode:
+>
+>  - GMAC4/XGMAC use a 14-bit B1L; the driver caps it at BUF_SIZE_16KiB.
+>  - Legacy enhanced descriptors use 13 bits in chain mode, capped at
+>    BUF_SIZE_8KiB. In ring mode a buffer larger than BUF_SIZE_4KiB is spli=
+t
+>    into buffer1/buffer2, but the XDP path never programs des3 (the buffer=
+2
+>    DMA address), so the DMA would read buffer2 from a stale or zero
+>    address.
+>  - Legacy normal descriptors only have 11 bits (TDES1_BUFFER1_SIZE_MASK),
+>    and ring mode has the same buffer2 problem.
+>
+> stmmac_xdp_xmit_xdpf() does not enforce these limits, so lengths that are
+> too large are silently truncated (chain mode, GMAC4/XGMAC) or
+> misprogrammed (ring mode). An XDP_TX program can grow a frame with
+> bpf_xdp_adjust_tail() up to the RX page size, which exceeds the
+> normal-descriptor limit with 4K pages and every limit with 64K pages.
+> A devmap egress program can grow the head of a redirected frame the same
+> way, up to the source device's frame size, after the MTU check in
+> xdp_ok_fwd_dev() has already run.
+>
+> Check the head and every fragment against the maximum buffer length for
+> the current descriptor setup. If one does not fit, drop the frame and
+> roll back the descriptors already programmed. For normal descriptors, cap
+> the length at min(BUF_SIZE_2KiB, TDES1_BUFFER1_SIZE_MASK), so the limit
+> stays within the field and the ring-mode buffer1 split threshold whether
+> or not BUF_SIZE_2KiB is aligned to the bus width. On GMAC4/XGMAC, also
 
-commit 3dc091ef9e6ab90227ae66403d455f971e3cd580
-Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+AFAIK the TX buffer size does not need to be aligned? So just use
+TDES1_BUFFER1_SIZE_MASK. And please use FIELD_MAX(TDES1_BUFFER1_SIZE_MASK).
 
-net: stmmac: fix MAC safety IRQ storm before handler registration
-
-This patch disables and drains hardware safety interrupt sources during
-stmmac_hw_setup() and stmmac_mac_link_down(), and re-enables them in
-stmmac_mac_link_up(), while moving phylink_start() and stmmac_vlan_restore()
-after stmmac_request_irq() in __stmmac_open().  It also adds per-feature
-gating and new error descriptors to the XGMAC3 safety code.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/e=
-thernet/stmicro/stmmac/dwmac5.c
-> index f1bb981cab7cd..36e1de772a1ac 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> @@ -202,8 +202,45 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, =
-unsigned int asp,
->  	if (!asp)
->  		return -EINVAL;
-> =20
-> -	if (!safety_feat_cfg)
-> +	if (safety_feat_cfg) {
-[ ... ]
-> +		/* All-zero cfg: disable-only path, return without re-enabling */
-> +		if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &&
-> +		    !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
-> +		    !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen &&
-> +		    !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &&
-> +		    !safety_feat_cfg->epsi)
-> +			return 0;
-> +	} else {
->  		safety_feat_cfg =3D &all_safety_feats;
-> +	}
-
-[Severity: Low]
-Can safety_feat_config() take an explicit bool enable parameter (or use a
-separate disable callback) instead of encoding disablement as an all-zero
-struct?
-
-stmmac_safety_feat_configuration() already receives bool en, and
-safety_feat_config is a driver-private callback with only two
-implementations (dwmac5_safety_feat_config() and
-dwxgmac3_safety_feat_config()) and one call site.  Overloading a single
-pointer forces both callbacks to duplicate a manual per-field zero check
-that is easy to desync when struct stmmac_safety_feature_cfg grows.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
-/ethernet/stmicro/stmmac/dwxgmac2.h
-> index f8ab347f7b5b9..c7bb4d3d215cb 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -274,10 +274,20 @@
->  #define XGMAC_ADDR			GENMASK(9, 0)
->  #define XGMAC_MTL_RXP_IACC_DATA		0x000010b4
->  #define XGMAC_MTL_ECC_CONTROL		0x000010c0
-> +#define XGMAC_MTL_ECC_CONTROL_MTXED	BIT(0)   /* MTL Tx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXED	BIT(1)   /* MTL Rx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MGCLED	BIT(2)   /* MTL GCL ECC Checker Dis=
-able */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXPED	BIT(3)   /* MTL Rx Parser ECC Check=
-er Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_TSOED	BIT(4)   /* TSO Memory ECC Checker D=
-isable */
-> +#define XGMAC_MTL_ECC_CONTROL_HDMAED	BIT(6)   /* HDMA ECC Checker Disabl=
-e */
-> +#define XGMAC_MTL_ECC_CONTROL_RXFED	BIT(16)  /* MAC RXF Memory ECC Check=
-er Disable */
-
-[Severity: Medium]
-Does XGMAC_MTL_ECC_CONTROL omit BIT(5) for the DMA descriptor cache ECC
-checker?
-
-XGMAC_DMA_ECC_INT_ENABLE defines XGMAC_DCEIE right after XGMAC_TCEIE, and
-dwxgmac3_dma_errors[] defines DCES/DAMS/DUES right after TCES/TAMS/TUES.
-Because XGMAC_MTL_ECC_CONTROL uses active-high disable bits and clearing
-XGMAC_DMA_ECC_INT_ENABLE only masks correctable-error interrupts, leaving
-BIT(5) cleared in dwxgmac3_safety_feat_config() on cores with descriptor
-cache ECC would allow uncorrectable or address-mismatch faults to assert the
-safety IRQ during setup or link-down.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index c43e8c597a09c..cd19210258fb3 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-[ ... ]
-> @@ -837,26 +839,113 @@ static int
->  dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
->  			    struct stmmac_safety_feature_cfg *safety_cfg)
->  {
-[ ... ]
-> +	if (safety_cfg) {
-> +		/* 1. Disable and drain ECC interrupt sources */
-> +		writel(0x0, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
-> +		writel(0x0, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
-[ ... ]
-> +		value =3D readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS);
-> +		writel(value, ioaddr + XGMAC_MTL_ECC_INT_STATUS);
-> +
-> +		value =3D readl(ioaddr + XGMAC_DMA_ECC_INT_STATUS);
-> +		writel(value, ioaddr + XGMAC_DMA_ECC_INT_STATUS);
-[ ... ]
-> +	} else {
-> +		safety_cfg =3D &all_safety_feats;
-> +	}
-
-[Severity: Medium]
-Should the status drain also run when safety_cfg is NULL?
-
-All in-tree XGMAC platforms and DT-based DWMAC5 platforms leave
-priv->plat->safety_feat_cfg as NULL, so stmmac_mac_link_up() takes the else
-branch in both dwxgmac3_safety_feat_config() and dwmac5_safety_feat_config()
-without draining stale status registers.
-
-Because stmmac_hw_setup() starts the MAC and DMA after the initial drain
-(and stmmac_xdp_release() frees IRQs without disabling safety hardware), any
-fault latched before link-up stays pending and fires a spurious safety IRQ
-or triggers a reset via stmmac_global_err() as soon as link comes up.
-Assigning all_safety_feats before draining avoids this asymmetry.
-
+> reject frames whose total length does not fit in the 15-bit TDES3
+> packet-size field, as a defensive check.
+>
+> This patch only fixes the XDP_TX and ndo_xdp_xmit paths handled by
+> stmmac_xdp_xmit_xdpf() (page_pool backed XDP_TX and redirected
+> xdp_frames). The AF_XDP zero-copy TX path, stmmac_xdp_xmit_zc(), is not
+> covered and will be addressed separately.
+>
+> Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
+> Fixes: 8b278a5b69a2 ("net: stmmac: Add support for XDP_REDIRECT action")
+> Fixes: 74c553648fb8 ("net: stmmac: add XDP multi-buff support for TX side=
+")
+> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> ---
+> Changes in v3:
+> - Drop XSK fix for the moment.
+> - Link to v2: https://lore.kernel.org/r/20261210-stmmac_xdp_tx_unmap_fix-=
+v2-1-d0f3cd5d5ebe@oss.qualcomm.com
+>
+> Changes in v2:
+> - Add missing TX max buffer length check in AF_XDP path.
+> - Link to v1: https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-=
+v1-1-061724dd4624@oss.qualcomm.com
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 36 +++++++++++++++++=
+++++--
+>  1 file changed, 33 insertions(+), 3 deletions(-)
+>
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
 net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 39a65e9753ab9..74f8eafc035bf 100644
+> index 39a65e9753ab..150be5492e39 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -1085,11 +1085,32 @@ static int stmmac_mac_finish(struct phylink_confi=
-g *config, unsigned int mode,
->  	return 0;
+> @@ -82,6 +82,9 @@ MODULE_PARM_DESC(phyaddr, "Physical device address");
+>
+>  #define STMMAC_TX_THRESH(x)    ((x)->dma_conf.dma_tx_size / 4)
+>
+> +/* Maximum frame length encoded in the TDES3 packet size field (GMAC4/XG=
+MAC) */
+> +#define STMMAC_TX_MAX_FRAME_LEN        GENMASK(14, 0)
+
+Just use FIELD_MAX(TDES3_PACKET_SIZE_MASK). Adding a new generic (not
+specific to a type of descriptor or hardware core) ends up being confusing
+down the road.
+
+> +
+>  /* Limit to make sure XDP TX and slow path can coexist */
+>  #define STMMAC_XSK_TX_BUDGET_MAX       256
+>  #define STMMAC_TX_XSK_AVAIL            16
+> @@ -5294,19 +5297,31 @@ static unsigned int stmmac_rx_buf2_len(struct stm=
+mac_priv *priv,
+>         return plen > len ? plen - len : 0;
 >  }
-> =20
-> +static void stmmac_safety_feat_configuration(struct stmmac_priv *priv, b=
-ool en)
+>
+> +static int stmmac_xdp_max_buf_len(struct stmmac_priv *priv)
 > +{
-> +	if (priv->dma_cap.asp) {
-> +		if (en) {
-> +			netdev_dbg(priv->dev, "Enabling Safety Features\n");
-> +			stmmac_safety_feat_config(priv, priv->ioaddr, priv->dma_cap.asp,
-> +						  priv->plat->safety_feat_cfg);
-> +		} else {
-> +			struct stmmac_safety_feature_cfg disable_cfg =3D {};
+> +       if (dwmac_is_xmac(priv->plat->core_type))
+> +               return BUF_SIZE_16KiB;
 > +
-> +			netdev_dbg(priv->dev, "Disabling Safety Features\n");
-> +			stmmac_safety_feat_config(priv, priv->ioaddr,
-> +						  priv->dma_cap.asp, &disable_cfg);
-> +		}
-> +	} else {
-> +		netdev_dbg(priv->dev, "No Safety Features support found\n");
-> +	}
+> +       if (!priv->plat->enh_desc)
+> +               return min_t(int, BUF_SIZE_2KiB, TDES1_BUFFER1_SIZE_MASK)=
+;
+
+As mentioned above the TX path has no size alignment requirement. So
+this can simply be "return FIELD_MAX(TDES1_BUFFER1_SIZE_MASK)"
+
+> +
+> +       return priv->descriptor_mode =3D=3D STMMAC_RING_MODE ? BUF_SIZE_4=
+KiB
+> +                                                        : BUF_SIZE_8KiB;
+
+And this
+          return priv->descriptor_mode =3D=3D STMMAC_RING_MODE ? BUF_SIZE_4=
+KiB
+                                                           :
+FIELD_MAX(ETDES1_BUFFER1_SIZE_MASK);
+
+Preferably with a comment saying the BUF_SIZE_4KiB limit comes from the
+(broken) ring mode buffer split (which should just be removed).
+
 > +}
-
-[Severity: Medium]
-Can draining safety status registers in stmmac_safety_feat_configuration()
-race with stmmac_safety_feat_interrupt() in hardirq context?
-
-There is no lock shared with the safety ISR and no synchronize_irq() when
-disabling safety features in stmmac_mac_link_down(), stmmac_mac_link_up()
-(with non-NULL safety_feat_cfg), or stmmac_resume() -> stmmac_hw_setup():
-
-CPU0 (kworker / process)            CPU1 (<hardirq>)
-stmmac_mac_link_down()              stmmac_safety_interrupt()
-  stmmac_safety_feat_config()         stmmac_safety_feat_irq_status()
-                                        readl(MTL_SAFETY_INT_STATUS)
-    val =3D readl(MTL_ECC_INT_STATUS)
-    writel(val, MTL_ECC_INT_STATUS) <-- drains detail status
-                                        handle_mtl_err()
-                                          readl(MTL_ECC_INT_STATUS) =3D=3D 0
-                                        returns non-zero (!corr)
-                                      stmmac_global_err() <-- no fault logg=
-ed
-
-In the reverse order, draining before the ISR reads the summary status
-silently drops an uncorrectable error and skips stmmac_global_err()
-recovery.
-
-Without synchronize_irq() in stmmac_mac_link_down(), an in-flight safety ISR
-can also keep accessing safety registers across stmmac_mac_set(..., false)
-or platform clock gating during stmmac_suspend().  In addition,
-stmmac_suspend() leaves the safety IRQ registered, so stmmac_resume() ->
-stmmac_hw_setup() runs DMA SW reset (re-enabling default FuSa interrupts)
-and drains status while stmmac_safety_interrupt() is live.
-
->  static void stmmac_mac_link_down(struct phylink_config *config,
->  				 unsigned int mode, phy_interface_t interface)
+> +
+>  static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+>                                 struct xdp_frame *xdpf, bool dma_map)
 >  {
->  	struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev));
-> =20
-> +	stmmac_safety_feat_configuration(priv, false);
+>         struct skb_shared_info *sinfo =3D xdp_get_shared_info_from_frame(=
+xdpf);
+>         struct stmmac_tx_queue *tx_q =3D &priv->dma_conf.tx_queue[queue];
+>         bool csum =3D !priv->plat->tx_queues_cfg[queue].coe_unsupported;
+> +       int i =3D 0, max_buf_len =3D stmmac_xdp_max_buf_len(priv);
+>         unsigned int txq_thr =3D STMMAC_TX_THRESH(priv);
+>         unsigned int first_entry =3D tx_q->cur_tx;
+>         unsigned int entry =3D tx_q->cur_tx;
+>         unsigned int num_frames =3D 1;
+>         struct dma_desc *desc;
+>         u32 tx_coal;
+> -       int i =3D 0;
+>
+>         if (unlikely(xdp_frame_has_frags(xdpf)))
+>                 num_frames +=3D sinfo->nr_frags;
+> @@ -5321,6 +5336,18 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv=
+ *priv, int queue,
+>                 return STMMAC_XDP_CONSUMED;
+>         }
+>
+> +       /* On GMAC4/XGMAC the total frame length is stored in the 15-bit
+> +        * TDES3 packet-size field (TDES3_PACKET_SIZE_MASK/XGMAC_TDES3_FL=
+).
+> +        * This cannot overflow today: XDP_TX frames are linear and the f=
+rags
+> +        * of redirected frames are bounded by the MTU in xdp_ok_fwd_dev(=
+),
+> +        * so with the head capped by the per-buffer check below the tota=
+l
+> +        * always fits. Keep it as a defensive check in case larger
+> +        * multi-buffer frames become possible.
+> +        */
+> +       if (dwmac_is_xmac(priv->plat->core_type) &&
+> +           xdp_get_frame_len(xdpf) > STMMAC_TX_MAX_FRAME_LEN)
+> +               return STMMAC_XDP_CONSUMED;
 > +
->  	stmmac_mac_set(priv, priv->ioaddr, false);
-[ ... ]
-> @@ -1199,6 +1220,8 @@ static void stmmac_mac_link_up(struct phylink_confi=
-g *config,
-> =20
->  	if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
->  		stmmac_hwtstamp_correct_latency(priv, priv);
+>         /* Disable TX checksum offload for jumbo frames on cores where
+>          * checksum insertion is broken for oversized frames, matching th=
+e
+>          * stmmac_fix_features() workaround used by the skb path.
+> @@ -5336,6 +5363,9 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv =
+*priv, int queue,
+>                 enum stmmac_txbuf_type buf_type;
+>                 dma_addr_t dma_addr;
+>
+> +               if (len > max_buf_len)
+> +                       goto error_drop;
 > +
-> +	stmmac_safety_feat_configuration(priv, true);
->  }
-
-[Severity: Medium]
-Does toggling safety features outside stmmac_mac_set() leave live traffic
-running without hardware ECC, DPP, and FSM protection?
-
-Both dwmac5_safety_feat_config() and dwxgmac3_safety_feat_config() disable
-the hardware ECC, data-path parity, and FSM checkers themselves, not just
-interrupt reporting.  Disabling them before stmmac_mac_set(..., false) on
-link-down and re-enabling them after stmmac_mac_set(..., true) on link-up
-(and after stmmac_start_all_dma() in stmmac_hw_setup()) lets frames traverse
-the FIFOs while checkers are off, which can break safety coverage or trigger
-spurious uncorrectable errors once checkers are turned back on.
-
-Should safety features be disabled after stmmac_mac_set(..., false) in
-stmmac_mac_link_down() and re-enabled before stmmac_mac_set(..., true) in
-stmmac_mac_link_up()?
-
-[ ... ]
-
-> @@ -3734,8 +3749,10 @@ static int stmmac_hw_setup(struct net_device *dev)
->  			return ret;
->  	}
-> =20
-> -	/* Initialize Safety Features */
-> -	stmmac_safety_feat_configuration(priv);
-> +	/* Disable and drain FuSa HW before IRQ registration to prevent
-> +	 * a default-enabled safety IRQ storm during request_irq().
-> +	 */
-> +	stmmac_safety_feat_configuration(priv, false);
-
-[Severity: Medium]
-Does stmmac_xdp_set_prog() still hit the safety IRQ storm on XDP attach or
-detach?
-
-When toggling XDP on a running interface, stmmac_xdp_release() calls
-stmmac_free_irq() and stops DMA/MAC without calling
-stmmac_safety_feat_configuration(priv, false), and stmmac_xdp_open() later
-calls stmmac_request_irq() without draining latched safety status.
-
-In addition, phylink stays active during stmmac_xdp_set_prog(), so
-phylink_resolve() can run stmmac_mac_link_up() ->
-stmmac_safety_feat_configuration(priv, true) between stmmac_xdp_release()
-and stmmac_request_irq(), re-arming safety interrupts right before IRQ
-registration.
-
-[ ... ]
-
-> @@ -4226,14 +4243,14 @@ static int __stmmac_open(struct net_device *dev,
-> =20
->  	stmmac_init_coalesce(priv);
-> =20
-> -	phylink_start(priv->phylink);
-> -
-> -	stmmac_vlan_restore(priv);
-> -
->  	ret =3D stmmac_request_irq(dev);
->  	if (ret)
->  		goto irq_error;
-> =20
-> +	phylink_start(priv->phylink);
-> +
-> +	stmmac_vlan_restore(priv);
-> +
->  	stmmac_enable_all_queues(priv);
->  	netif_tx_start_all_queues(priv->dev);
->  	stmmac_enable_all_dma_irq(priv);
-
-[Severity: Medium]
-Can moving stmmac_request_irq() ahead of phylink_start() and
-stmmac_vlan_restore() drop RX interrupt notifications on GMAC and MAC100?
-
-At this point MAC Rx/Tx and DMA are already running from stmmac_hw_setup(),
-while NAPI queues and DMA IRQs are still disabled.  On DWMAC_CORE_GMAC and
-DWMAC_CORE_MAC100 in single-IRQ mode, any shared or MAC/PCS/LPI interrupt
-firing during phylink_start() or stmmac_vlan_restore() enters
-dwmac_dma_interrupt(), which unconditionally writes (intr_status & 0x1ffff)
-to DMA_STATUS even when DMA_INTR_ENA_RIE is 0.
-
-Any RX frame DMA'd during link bring-up has its DMA_STATUS_RI cleared
-without scheduling NAPI, stalling reception until another packet arrives.
-
-> diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
-> index 528da651ed7f0..dda37b711eb21 100644
-> --- a/include/linux/stmmac.h
-> +++ b/include/linux/stmmac.h
-> @@ -159,15 +159,17 @@ struct stmmac_txq_cfg {
->  };
-> =20
->  struct stmmac_safety_feature_cfg {
-> -	u32 tsoee;
-> -	u32 mrxpee;
-> -	u32 mestee;
-> -	u32 mrxee;
-> -	u32 mtxee;
-> -	u32 epsi;
-> -	u32 edpp;
-> -	u32 prtyen;
-> -	u32 tmouten;
-> +	u32 mrxfee;   /* XGMAC3: enable MAC RXF memory ECC */
-> +	u32 hdmaee;   /* XGMAC3: enable HDMA memory ECC */
-> +	u32 tsoee;    /* enable TSO memory ECC */
-> +	u32 mrxpee;   /* enable MTL RX parser memory ECC */
-> +	u32 mestee;   /* enable MTL EST (GCL) memory ECC */
-> +	u32 mrxee;    /* enable MTL RX FIFO memory ECC */
-> +	u32 mtxee;    /* enable MTL TX FIFO memory ECC */
-> +	u32 epsi;     /* GMAC4: enable parity port for external interface */
-> +	u32 edpp;     /* enable data path parity protection */
-> +	u32 prtyen;   /* enable FSM parity checking */
-> +	u32 tmouten;  /* enable FSM timeout feature */
->  };
-
-[Severity: Low]
-Should the new XGMAC3 feature additions be split out of this Fixes-tagged
-patch?
-
-Because this commit carries Fixes: 5c2215167d12 ("net: stmmac: Add driver
-support for common safety IRQ"), it is queued for stable backporting.
-Adding unused mrxfee and hdmaee fields to struct stmmac_safety_feature_cfg,
-exposing six new ethtool -S counters in dwxgmac3_mtl_errors[], and changing
-XGMAC_RCWE handling in dwxgmac3_handle_mac_err() are unrelated to the IRQ
-storm fix and widen the backport surface; feature additions belong in a
-separate patch for net-next.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-stmmac-saf=
-ety-fixes-v8-0-b9c81659dd5d@oss.qualcomm.com?part=3D2
+>                 desc =3D stmmac_get_tx_desc(priv, tx_q, entry);
+>                 if (dma_map) {
+>                         if (frag)
+> @@ -5347,7 +5377,7 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv =
+*priv, int queue,
+>                                                           xdpf->data, len=
+,
+>                                                           DMA_TO_DEVICE);
+>                         if (dma_mapping_error(priv->device, dma_addr))
+> -                               goto error_dma_unmap;
+> +                               goto error_drop;
+>
+>                         buf_type =3D STMMAC_TXBUF_T_XDP_NDO;
+>                 } else {
+> @@ -5407,7 +5437,7 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv =
+*priv, int queue,
+>
+>         return STMMAC_XDP_TX;
+>
+> -error_dma_unmap:
+> +error_drop:
+>         while (first_entry !=3D entry) {
+>                 desc =3D stmmac_get_tx_desc(priv, tx_q, first_entry);
+>                 stmmac_release_tx_desc(priv, desc, priv->descriptor_mode)=
+;
+>
+> ---
+> base-commit: 4f5fcf28ef40d1da0e6d7fd8334500a1d96b9165
+> change-id: 20261207-stmmac_xdp_tx_unmap_fix-c7baf6390b15
+>
+> Best regards,
+> --
+> Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>
+>
