@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992034;
-	b=FWcmweqSfEvh9fkjwYtfHdbbvXkaScNkdm73HK7JeyI+AZOf+I/rVmdWX09ZbclpzixR
-	 nA4MY77gaak5RpqwFdL+/N0+R6E/k2DJBoWIGdzE4lPxZH+5zs/2n16CljXe6TZ4G63UH
-	 rFJmDWZTaTA+bDDJ6lHBhX7FABVOVdEnWsuqGw3rJ+25cUY0ebLepR53rX4hseXV6gh7o
-	 upJNtAsEgJ28W7Qorqs02GBfTlPljlPlt+e0AtLoLjpvAPW/3RqWI0E5OaQnLC9BzSHE5
-	 WylsJKDEYM+0HWq8G0Awxodrse9FqU3tbRGp4RSvICKVXBkhM5p9K3KIOxMKK60wftQ==
+	t=1797994650;
+	b=g9gMkqUgZR5CRtLyl5AF5CWEIUbxE3T077RKKvC0c4KTNqnDGWy6lvlG1k0k3KfGjuuS
+	 Wjs1WwhSyGqh9/rR5BP5kmL8nfwQPhVAStsPoLWrAvF34P0XljJsuUaZLpT4cipIRmBrk
+	 uHD+UI5XqFl9+KUJTyb/boNjZAbRWr3mkWesbH//Xg7rcdXeoeKBtt9E69450SJTNdu5q
+	 7/hUD+fPAhCjYxQ2UrC3gn4MDSMfDsmtRcaxjyna6JwFmRcOtTu+ITkbFTyZnnSl2UOnV
+	 zvepKd5GlkQJUu4995gmSXKtVSgQnj4WQhYAVI5TtdYxpWBCUS1KXuKwJvN1VMBDMEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994650;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=m/vJI8BiHjQEPhCL6G7MXoLeHdt6HfX47RsJiIdAaXc=;
-	b=Kkgn3cMlIXGkoKR/5rAtLu54Blrw0bmKP6QUVbYlDmf1JR234ChNbprpaQczom0fcI2N
-	 RXcRyrl7cQChF0OWfonFwziyeUIlXmHYrACq50fHeabxipUexRJzIUp/SUw2GYdoVU/01
-	 D48v7iDS86trkGvDibLWyc/ldAUvuQX+tFWemvPqXP0181RMUF6PI4xN9aFjTYN/qH2FX
-	 xniBXgIn6aQkeimSgNqdnIKGc2uku8EvRTeQlBY3GRLslqSMrF9zF3TWN1WBW02NERo8D
-	 5JvpiN9DmRXmFUVT35rWuDu/CRbpvFOhqlVL7n8lDyUSWpu78H6fsSdYa0Gmx1/WQaw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MWO7ocRW42nT+FIH6/NnquY5r8RIxu3mGcJXd2ZO+os=;
+	b=eDwQL8j35jZ9ImS9NDesd+ETllPPMeGWFXo8o6G9unWjVhcekf4HC8AtG6rcuyX7OTPk
+	 UYBITLi7MZnPcylN9JFk2C04Xr+fI6/Vg6yWrCIKSsk44dzAzzTqa+Pcxu1h+XEe7t+9S
+	 nQM/jC2Zf8FXJVrV9c1ubyFf54zEy9kM0YEOR1NtugIEk/t7iGYkVZ4bYNh9WgrHZ9BVb
+	 ofmcsEzm9Wufi9MK9J3x94ZYWRQ/2WDGDwunocdr6dMBzcmv5TZ+1CXB/aicD+gQgDmCz
+	 GPnib7JepHVFSUMI1hlJg61PjD7KIhzPfRfHkTeM2hN9OLfU6iCjKQsgiC/92iOT1yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=t0.technology;
-	spf=pass smtp.mailfrom=t0.technology;
-	dkim=pass header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=PUKJrCdx;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2nitRyY;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB24606A31A
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 02:13:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AB24606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=t0.technology
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=t0.technology
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6527606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 02:57:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6527606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=PUKJrCdx
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b271e573adso666764b3a.2
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 18:13:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2nitRyY
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso672617a91.0
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 18:57:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797992033; x=1798596833; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m/vJI8BiHjQEPhCL6G7MXoLeHdt6HfX47RsJiIdAaXc=;
-        b=PUKJrCdxJTjHB3dLlZSy1yXhPZd5Nh1JBOejXLpQu2BxO6ZZKfSOcRfVuOcosTd7cJ
-         FuhsY2zN2ht9bucKs5/Raa+luURRRk0uTqp73dmvf+Ly2vFxetcCTxjHqznWLReiFg7w
-         OgAIZUvP5jIUxpUPGQeYGbvZaKLMiIX2vUs8ffE2ZQlxKAmdDdMj2OYO8tZ6xbfqy0sK
-         CnwG20oA2ZeX65Zqn/xvxT8V9JQCuXM3/wzvRjdtq2fltAUjTnMuT3L4fDsrGzHYO4et
-         L3+MIHsbZ26CdmBPTXPvEXJjPvPZTSvPpsxuBlKVyK/4xpVpsy+OT3Z67McPw0f2iuSe
-         s5ng==
+        d=gmail.com; s=20260707; t=1797994649; x=1798599449; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MWO7ocRW42nT+FIH6/NnquY5r8RIxu3mGcJXd2ZO+os=;
+        b=U2nitRyYXxFDKHc4LuD0NDPOL77irag7Mnp/7mqKypNyD3rhfvFC00iOI8x+6QGFMJ
+         GOb+BwxF/44EdWepQGibyVgKFptvuwTU3l0K8eVbwIUvI00ja8eluTQMuX0hnCEsHGMd
+         Xy+gIPmp9GFkq2Y1561r9o3gpqEumiKFHZ4wdB2dmIEKYZqM/gnwIGZIKf24h/GlfIWb
+         CAHlVhrzKarCbRhych1OoXkyOOXK65vj/al2vzLO9eYmJJBUpsKmtDPOLGstjqlOvxS1
+         HVrFFjGxnRrAbcxFbjksy9Wx7AcdyMw5oxrBcW5pXwucXpJE/jCYkM2RnH6/eJ1NOJwr
+         b+IQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797992033; x=1798596833;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797994649; x=1798599449;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=m/vJI8BiHjQEPhCL6G7MXoLeHdt6HfX47RsJiIdAaXc=;
-        b=DPcNh9/Akmmm1+1avj1UPxHZNF/sYnexX8Bcz/dPZyP+xduQcP2stZDDeDBz7u6XTv
-         5ErJISBpBrdYxktfp5DfrJBPm+PN4D/Z2CBnTI9IUILkMhTID5WbW3Nfyt7/jUGW1yzl
-         W6iwbgPKHeFKpeuTUeb12XOXDpQc1fzyewBfIXwGelPy7CB7zh5N+ndNRARjbQOKvhj/
-         yxXkjo2/bMv1kASmkjprlBEdoCqxkdIljHwn92BHVIzjKbc1SS8qHZPvo4kbGw9OO82w
-         hM56NS+2V7CJjcRHxUBxF1hS+aSE2v/qWH80QfDVZh9g81Dh7vxQeRmGUN0n8ntItbRB
-         g6aw==
-X-Forwarded-Encrypted: i=1; AL+hErHe/4fHh/2vnciOHR8mQpPHJacveyAvRCKWOZd+OUFHf8GO/WEGif7nWkFbhjB+soqvHaA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSErwUMY25JOFZDEYRByQ5g5STjVndiINK2Ol6+nPpq7LF0eqC
-	DFeX3LueD+cHSv0Orc/ob2SkN+IdQtaOQPrCUyJ+0xJOkhUaUTSur+Q8KkEv424za3Q=
-X-Gm-Gg: AZFdTZelT/XUOPLyx1Bbf0QgOQZizJ2fT3A3EyvMeCfatm2Y5eilDKRaQIcNWCdQCo4
-	jo/ccOBllIOyKa9MFs4IFEwllAOURCSAfaM/jWs9W1QrO7Rl1tVEpOLh0mp2skLiQb9VXZGdFwC
-	4Gxy9v+CdYphjHoPOTuNAPLYQVCLcQVV1Z2xb95j0oqZX1jF0myrOcT7YvhcR/qQ3MyCcIW95GH
-	IadxgnvFnJ2XOkLeoDgY/HVw6nQowOV1itNhn2CIIFPokCXCtnbj6uCEcf90Hu56w66plOnw10P
-	W/qRhBtkFNNI7Gkc6TlsDVF4i4LeTEZdrnnSmynUVWkndvzO3i2tMCuTdwiEmiFIrHEv6PCOoWW
-	SOT7UDb4y2faWZkUkJTAubsKx+c4vES5bLgMiZb3d5o0GL24ZStUSZIxiOH6iPxCk+eXGFbq6kR
-	ahmNEApJ7HDrcfv5AAzEZjVdaL1EPWnFNaLev/VIRSss5tiGrRT8P2jlnpNJ8sNSnX5K3akpLP+
-	ZD4pLyaE3FWf+TzSfZ/Y24LCsEPFVDg0Dczet1w6EtQdBE1N+dUPfrGIXpYvhEF1RDXICt4F2Lt
-	n2B2kjVbOx4yv78xiOVthGvKZXcS/KAWjbugxjj1VxBk7wLd/yxwle1FSGSTSA==
-X-Received: by 2002:a17:90b:3c46:b0:3bb:bda3:b33 with SMTP id 98e67ed59e1d1-3bbc4060688mr2781811a91.46.1797992032725;
-        Tue, 22 Dec 2026 18:13:52 -0800 (PST)
-Received: from [192.168.0.226] ([142.179.127.166])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe762eb75sm267633a91.3.2026.12.22.18.13.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 18:13:52 -0800 (PST)
-Message-ID: <155824e5-b740-4fe2-8c5c-bfbfad970405@t0.technology>
-Date: Tue, 22 Dec 2026 19:12:26 -0700
+        bh=MWO7ocRW42nT+FIH6/NnquY5r8RIxu3mGcJXd2ZO+os=;
+        b=U1e7e9cqc7Jg1WllzYNBotbGWiQLFQGwfhUfrGk/z9djKIqK8rpjAmZCNuVKiRCKzl
+         SrH0gGxoas4Iry2I6dOGFz/FK8utNi9qa30GWP3IjiyxQD89mKzeuFWhfFbf1GNRU4to
+         P7hUBLZ9AczlQq3yNC9l+rTx1Ctxpee3LYKiSnyb22jOPWNHYWh153DuHbtk3+uBsb1x
+         THJO9CLUSx1rTSPivAAHzP06KjJ6M8VUVFInYTHWEzwQL/Fm9hmcKdZkWi8gP2Rsg7N/
+         c6A2YrcdCKsAz6B+nFpoBRkAiCh1ohl8qscBULFW8oZzps8deeMXZ3R22ygqSw3imgcX
+         q67g==
+X-Gm-Message-State: AB4q+uE+mq3ME7WeUn4zqMhFGlt2GmT1X5hUGOCTc1WjMnUiowXEQsNk
+	sGrJeHytViyhPnNMg8iQF+EjwWzGvcoYx9eYdGAk0aioXjUDIjxJhjtVdK0lcg==
+X-Gm-Gg: AZFdTZcw80A2QCAD6WTGqF6AuaznlFjS1dffb/bY+5UZlks7YMGYP8eWg185U7PqgWq
+	vrn4OGlR0f8WYcdBnt6npf2FCFyUT/mEHQxZvMpdi3KVnu12ZbOP9L6ON2cmhRwjAdLMoZ7T/8v
+	BGNqPYdcIjveriOJB7Qme7wkI5tQSJ1EXGP9IWOsveuIv9KDI5ZON7bCE/VPxU3DwAOmfP063JJ
+	4P2Vg3DUCKQ9dcT4/fgmntVoD0ZsJSL1wfRuHqzvswT/Tz9wJ9tzcchPBYbMc/irjU31tAwN0lA
+	uOi4QL9Z6ewvBjVfbWe5sPSF6zdxg4yncc0PNGvfTf5wswBcLfZlWNRv/5TTUQCi2gJ+1kIdIWr
+	JluODqiHgyiS7M0VZ7ZyxW6hgDyT0yMi+LgiyUYdtRnmx8JRQLeAlDlywZOaZ/CcFM0z0EYwxez
+	YPwcsFQMocShyMFZse+JBkYUt0mzvi/J3VIvPlnzwEAj2Qv8oib82EUyhJH9G2VflKCa8SKiC+m
+	qONEcym9+qDOh30j9UMpWEx0cQnLpdH6SeREfHpGj3ZNxTYslCsXvt0pfB0vYSd40TtXqFMpQ1G
+	euWNTw5NG9/9basNQc82PtIxc41Q6NHifjJuAi+Gir7C9sCLhKHrHf3JmKk3JzYEt7t5U71g1NY
+	7XECYc3NLj/u56GEr3S/uey1q0F+Bi2BDxWAaClHXDDR/T+WJBXFWHlZTW69AI4Q/wXdhnAIWYW
+	arS4e+53TdfVGMelw+7Es=
+X-Received: by 2002:a17:90b:564d:b0:3bb:8e76:56c3 with SMTP id 98e67ed59e1d1-3bbbb7b6ffdmr3691790a91.43.1797994648675;
+        Tue, 22 Dec 2026 18:57:28 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.251])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm14739037a91.14.2026.12.22.18.57.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 18:57:28 -0800 (PST)
+From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+To: bpf@vger.kernel.org
+Cc: daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com
+Subject: [PATCH bpf] bpf: Mark btrfs and vmscan tracepoint arguments as nullable
+Date: Wed, 23 Dec 2026 02:57:25 +0000
+Message-ID: <20261223025725.4158324-1-alexei.starovoitov@gmail.com>
+X-Mailer: git-send-email 2.55.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,60 +96,63 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net] ice: xsk: fix leak of the Rx buffer array
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- bpf@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Jacob Keller <jacob.e.keller@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Michal Kubiak <michal.kubiak@intel.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>
-References: <20261216231711.8020-2-gsmecher@t0.technology>
- <ayr8goQim7bviVN8@boxer>
-Content-Language: en-US
-From: Graeme Smecher <gsmecher@t0.technology>
-In-Reply-To: <ayr8goQim7bviVN8@boxer>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Maciej,
+From: Alexei Starovoitov <ast@kernel.org>
 
-On 2026-12-22 15:41, Maciej Fijalkowski wrote:
-> On Wed, Dec 16, 2026 at 04:17:12PM -0700, Graeme Smecher wrote:
-> Thanks for catching this. The fix is correct, but I would rather remove
-> ice_realloc_rx_xdp_bufs() than fixing it. We have a good clean-up
-> opportunity here.
-> 
-> It is a leftover from before the page pool conversion. Back then,
-> ice_setup_rx_ring() allocated the rx_buf array and ice_free_rx_ring()
-> freed it, so the zero-copy array had to be swapped in and out when a pool
-> was attached or detached; see:
-> 
-> 617f3e1b588c ("ice: xsk: allocate separate memory for XDP SW ring") and
-> 7e753eb675f0 ("ice: Fix DMA mappings leak").
-> 
-> Since 93f53db9f9dc, rx_fqes, which shares a union with xdp_buf, is created
-> in ice_vsi_cfg_rxq() and destroyed in ice_clean_rx_ring(), so there is
-> nothing left to swap with. xdp_buf can simply have the same lifetime:
-> allocate it in the XSK branch of ice_vsi_cfg_rxq() and free it in
-> ice_xsk_clean_rx_ring(). When the queue pair is running,
-> ice_xsk_pool_setup() reconfigures it through ice_qp_dis()/ice_qp_ena()
-> anyway, so it does not need to touch the array at all.
-> 
-> Something like below.
+These tracepoints can pass NULL, but are not in raw_tp_null_args[]:
 
-I agree this is cleaner - it worked on my e810 (including kmemleak). I 
-can send out a v2 tomorrow, but really, this is your code and it seems 
-more accurate for you to take it over (with a Tested-By or Reported-By 
-if you like).
+  tracepoint                      argument     NULL
+  btrfs_log_new_name_enter        old_dir      new name is a hard link
+  btrfs_log_new_name_exit         old_dir      new name is a hard link
+  btrfs_prelim_ref_insert         newref       always
+  prepare_allocation_zoned        block_group  no block group is picked
+  mm_vmscan_direct_reclaim_begin  memcg        always
+  mm_vmscan_direct_reclaim_end    memcg        always
+  mm_vmscan_node_reclaim_end      memcg        always
+  mm_shrink_slab_start            memcg        memcg is disabled
+  mm_shrink_slab_end              memcg        memcg is disabled
 
-thanks,
-Graeme
+The verifier takes the argument for a trusted pointer that is never NULL,
+and a load through it in a tp_btf program oopses. A NULL check in the
+program doesn't help, since the verifier can remove it as dead code.
+
+Mark these arguments PTR_MAYBE_NULL. The verifier now keeps the check and
+rejects a program that dereferences the argument without it.
+
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+---
+ kernel/bpf/btf.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index c6fc32a8c565..6bac41705afd 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -7341,6 +7341,11 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
+ 	{ "afs_make_fs_call2", 0x10 },
+ 	{ "afs_protocol_error", 0x1 },
+ 	{ "afs_flock_ev", 0x10 },
++	/* btrfs */
++	{ "btrfs_log_new_name_enter", 0x100 },
++	{ "btrfs_log_new_name_exit", 0x100 },
++	{ "btrfs_prelim_ref_insert", 0x100 },
++	{ "prepare_allocation_zoned", 0x100 },
+ 	/* cachefiles */
+ 	{ "cachefiles_lookup", 0x1 | 0x200 },
+ 	{ "cachefiles_unlink", 0x1 },
+@@ -7410,6 +7415,12 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
+ 	{ "tegra_dma_tx_status", 0x100 },
+ 	/* timer_migration */
+ 	{ "tmigr_update_events", 0x1 },
++	/* vmscan */
++	{ "mm_vmscan_direct_reclaim_begin", 0x10 },
++	{ "mm_vmscan_direct_reclaim_end", 0x10 },
++	{ "mm_vmscan_node_reclaim_end", 0x10 },
++	{ "mm_shrink_slab_start", 0x10000000 },
++	{ "mm_shrink_slab_end", 0x1000000 },
+ 	/* writeback, from writeback_folio_template event class */
+ 	{ "writeback_dirty_folio", 0x10 },
+ 	{ "folio_wait_writeback", 0x10 },
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
