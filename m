@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798004856;
-	b=wjaDnFAIncSapPiqr/wurrfzIwxS2ugyloFSIDrGXqTD6gwWlW83dvd7sRBgOxdD4tf5
-	 g4ar8RkKKaf2WjS/op7lsBaLswP9suQPY01prFF/fNQyW47EzqrZObumuP5HRe81qdh6O
-	 kIOPS5se15ObS+8pyDKTkLb5YOPMVVUPDlsXKLtynlAGEPe1PlLW1oMm7/JU+paJ3+bG0
-	 3aWmawltM/QiGpVvHsMcu4xX9N7ZlQ9wunB++3FEOur12EDUjO21R918tSe8IVSSWzL3l
-	 dDNXWvecfFNobjk0VfZQQnNBkH+eUHfcGeTpnwN3Sne9I70aZfSSuZlezXEduhYCmjg==
+	t=1798004862;
+	b=veBS19BjNScoNtaAUNbLW5zDOljasGeAKi1pTBPuZBWN75tclw439C1WPBDceuOJ6lLn
+	 QrWHQBs0b96y7liqCyol8xBwSlY2Tppz5lSRsp1vJcImPMvbyRkt0Gse/LEwvNOFlD+aZ
+	 2qL/AS94n4uJH/pwgUb2VIQ0baYrYKS7NzjbyZLZVXH8nZMvwu/BJJ+CnZgH1lM+/qn8n
+	 qYFBSLugqzxU0Qp/9IbOQ7yvQolOdy9n5KWa1CW8e7AEnXgaKc30WLCFmA1X7f8w7xNiy
+	 2goIusddKv/VBq5NplqJw1c+nBRJ4wXlpT3IgDpP8CeCH6yaOnGzb1iCHyuNbxDKCQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798004856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798004862;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
-	b=S83e46CtrXUzIh+r7TCDv003wpfx1clUzs4hfb3eQa8SFead5ORz5VZmeTpj3QTQTRYm
-	 smSWjUcLZ1BlAHgRuHPcpnPDStomXqw3ttDlz+prDWassHt1KZRzjuUreQnGsmzh7tmMX
-	 ijjGM0l2VHOR06gEw7uITLmIsau1PJxG8c/IX9Aa9whd++Njp58UV0/yypTitBG+YJsgB
-	 OtAt7czI69InBJXrz254eLs9zKoavCX6jMAfFtVuIMgoaQDRMmYaDfi8Jub4dmBFWFwod
-	 kb6gOxMz0v8s27QnXZ1lvV8ih9bT47HsJBDevR7iy/LUJRt3sSolPUYjcewdg2AxZ3Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=0JoxYjJEHHOMZqOLjhRfubRSJNjEa49nlztrw25a+CY=;
+	b=32iBmCOazd7Pb6x4mQTSo7JQ5uxNQPWwUfrntLI+mFLOsSaBo5koOjk+QsedjEjotyhl
+	 2xH0xkZDic92pskfgZ6t+tsKffoqW+0dsDVXA3bnHB86CFyjmUFTGittsqEYb0IpYbmPu
+	 /blNDPDg6ZjJogPHAlB64+b7CCYo7mOpptteg6KsAIPWUfE+rGSZLtRrnTzRzg0w9CYcQ
+	 gyfxNriAcsGVvzJKAVfwQFZFY/af8R0jXnoiAFpbiLcuCxykzWFNN9berMK5/aa7SHAG+
+	 0STebtV5xxQIMtzAEFcFxhoHm/75doSHTsK7+QV0dqqUEwY44mSpOhZ4z4GCmMsnR2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F1iA0JHL;
-	arc=none smtp.remote-ip=74.125.229.137
-Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UQ0rSiVN;
+	arc=none smtp.remote-ip=74.125.82.193
+Received: from mail-dy1-f193.google.com (mail-dy1-f193.google.com [74.125.82.193])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905B0606A334
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 05:47:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 905B0606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C26606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 05:47:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C26606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F1iA0JHL
-Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-1b56ef9fef7so74096c88.0
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 21:47:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UQ0rSiVN
+Received: by mail-dy1-f193.google.com with SMTP id 5a478bee46e88-38d01d7e090so886566eec.1
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 21:47:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798004855; x=1798609655; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
-        b=F1iA0JHLRb8pONt+t4DsBx/rH9k93rZxllmysAe2Ai4IL/PvF5O2nsog4pxPxdFJKK
-         HK1BHdg7WSUClDWP4iIhJLYV+SatUZUI3cNi5vryppJsfhbUx8lhX4IZ5LQM7jZSKWWo
-         Ob/y60p5iWPDa5vHWkNkT40EDhSVzIPjiS2RsNdSmQSCMmGJQ2XbRuT6zTcv4PPKnLKN
-         0aQ/2GAUY2AncRDGLJNr+tjH0eHUrYBl9ngyB1r+LJuCR8uXP4f7XIKNJOWH94yRto7e
-         LC1yR000UFkDMZE9vntlnJR6zgttny2COzuikxp2Ny09cylcwUWxenM4ADTAOh+xQSSb
-         BInw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798004855; x=1798609655;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798004861; x=1798609661; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EjkOVQdAFY4WnVx5x/gcFupr9leBTuQCPmMK3EdVtN8=;
-        b=PezGOFB/HmP/945KwNmyplGNhN1AtjXAHdEzd4GYC0B6Ivt0hlgwYbgOBS9VA9l8Ar
-         WrpCFSCYt5b0Toxp+iiuuiciydhnHmkTlchMckVXqYnFnJhu9Y1fp+UUeE91uFHmP3jp
-         0zTBrd7hM8VzMaUiFLL0MH3rTeBYfJQ4BLnQxA3qS49/nmCMdev/5llMDAaQyt0XDw7J
-         4sUoIcZvngtQ195fTPQenKRKyUQgOSaBVOl7ZstuX+SKNN/zdY1fMuyAW9RHz/Wxkz31
-         tpjxzQxV/fUkkOHLSKedceQsQGmb2w9QybIEwxflX4l95xEp/M5nzxySX4cWwjSRE2yX
-         LnPA==
-X-Forwarded-Encrypted: i=1; AL+hErFtDEkRNf7U/CQHJOmsP6cxGJMcw3PFWwnt8TZZ0n4gNtAyS/Hr8JIZsw+rM/QvsfcinAw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsMLgw398zdhqDR1uWfEAihJeixn0IMShJ0WzsoHu6JNNEAZ6x
-	+liODklp9GBwVkPgVd4dhggG1D5xAXwy1TLBgipzqZjmW6obbYTKxvdv
-X-Gm-Gg: AZFdTZe32A4DRmfOfZ0Zp6Km58DVKlbQUmYNZUuaqlLwdEOOjHTMGTZrMk4peINwn3X
-	ViERC7VCmuIHex8A9gH/CUfoihCIrvSq0gFyEMg1FCVFbLsd/jaU1DlWNk9xLA390A6BDRx7izA
-	Yh0fcG8d5HLvb1VLjp0ur0fEoBGHCiAGwwYJK7Fv9vQRYlTpEDLCBYu0D1a2fbgq3EEWHje7q9i
-	D1T/q1JVtuBXDA+fIfZUlqOZG9A9vlA/MSuRk16qy8wv2bLUb42zUNxNbHW6dPEFHwvbtSSui3T
-	erh9i9Fw/vj4wP8rULBuiJ1wsAp+cQ9ZiYyBSgZDkyeVQiWVHeKh6Xh0jL8SSZIGEr7AupEwGp5
-	X+gdQ7D4wPfEstbIl3VeEoy+4w9SKr0RLzMgWMZizBtwdhdknJpV34ysa2/WOIWbtTfY7RvRdkw
-	IGNnedsyeYBVqfHBm9+CQKzqutXlymqwRx8cNNoDMHOpUMrTYK74fB7GuI9bHbB6q9L3+OiAuWV
-	Gx6OBEsFHrCx2Mk1/fu7P56jgkbSlNlARsWZ7gyIxxe+7jliAP35/57jEIB4TFJeLrQNWq3Dym7
-	rxM8gj5sQFGR4qRbgesWP0M+SaLTmMnwaX9Mt+Pp9/ln5RJ8rmQ=
-X-Received: by 2002:a05:701b:4582:20b0:1b5:aa3f:5eda with SMTP id a92af1059eb24-1c9bbc5bb1emr4017465c88.13.1798004855407;
-        Tue, 22 Dec 2026 21:47:35 -0800 (PST)
+        bh=0JoxYjJEHHOMZqOLjhRfubRSJNjEa49nlztrw25a+CY=;
+        b=UQ0rSiVNtAlqP5o30RUxnnGHYL1J3oX7Jv/4q1FcUQj5O1W2cW1DWurMOwORLbvhgT
+         DTtXygU2KfuLsqPmqcYOomipaj2obcUbp3CMthNYjqpZdRxRiyZLyniL2KxrinsjIXU+
+         qtnT8sCnJ28eTN+JRiU1C5hw1QWys1hdH9e4iOvREYDvPMqWdIPJvunCReEz7/go4D+T
+         u6iLGfN4mrwQtTJ6yrI71xE7ALSLcaPaOoUx62Rp1NyMK0cbeQsubP67qbMKOADOC4Zv
+         DfCuz9fz+diRLH58uzKbukim9/mAnpPhsLIP+sGiXCmBqa9+ymkqmMgygUPis4V7N0Fm
+         OR8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798004861; x=1798609661;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0JoxYjJEHHOMZqOLjhRfubRSJNjEa49nlztrw25a+CY=;
+        b=lUZwBqBOBFWclqI5v4FLv0yw3MpWl5leIDsoNhTcT0qxHoAZwQhbP+a+C0x2WliahK
+         +9PU0Yn7lTittEAvfoTx+TU5uc3aDvH+dJF6/7t9z3GgvHh8fIUUtuJo+NLVHOdSUYAW
+         HKONAZTmZQF/cCcwsN5i0LUr1FXXeF43oqWZzTcTLYOxRwYzZyICtWN2q+jgBmtMCRfJ
+         kj6A0RNBQEyjXZXaOGkevkd6PDrynQ2QzJE3g8FPfmCv4d1rJRWxBaPisufYDVF6FTQN
+         SMAkj8NQOrI/JjSlpO1tM6cM7/mdnnreenVrD0uw8YSAX9Jpa+R/9b2o8yuu89uZ2F5+
+         SI1A==
+X-Forwarded-Encrypted: i=1; AL+hErGMJI5sTd9YU8z0R86fqyAHEGZbLDkYfMTzKJNqrMaTTAOVTPPLmBS2k98M3vCXeFOqeKA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEkU8gC3vRd7XfK+SPXriYukMFbmAJCA7oAw6qNmw6LQqb8olv
+	eVC0Tj+73rMArwb0dNEdvCRyfepXIU719dmii8Pt4Uvp0ZmiuBfUhzFS
+X-Gm-Gg: AZFdTZc4XiRRSVCZyr8NGwV/n9usf0HEHI90vWUOzkaa9o7rNL0X546A3GrwutZpwLj
+	NzO+AX5wVuBBGm4Q9hkMm3NeanRPPm4BZCQl0a6+gHiMoFU5UKnTHDcWLXjDSZEJobCsa2Ps/Xt
+	1BfnDhwn+5WgA9C1QfWu0fMuEWz5kq+7mg3avhYROTDuX9aBxl6ESc4DrpAyqRcUe1Ktu/uOzsR
+	D6swktPzk8BfQLika25pzA0gECfo9An0oJeqZub/CuTeE5Xgh0SJ4KqQOLMCTMQq1ankHQ7RYPo
+	kmkiUbL8R/L0BARZIR630c8Fs4n5/VQPp4JLV9hjAS1P6jCTZOKXCvBtDeaqdTVdPQtaLttXI3H
+	VTOSkrziBIZaBurLCFy/WCp7maheBW1zFx4x/l3dLEQbCHU6ghnufA6yzPspuX9+urMBC0V12BM
+	/ELYaX/+Kr4Onryj3L08gT+/MVq6Ku9rDniojGiaeRnaGo20ICoEMLMhxnO3qU8tqBt+KtYAsZt
+	AnSL0nKm/D+VrCiNcOPdHG6jeLOzP/tAihs+rw6/p8D2h6c6UoaZ6+A7FPLajJqftjpGP6/mL0H
+	ZiKWdgd76NpBO98BU3lMYQTevjoNREzCORICO7V4UP3UZ1remfg=
+X-Received: by 2002:a05:7301:d185:b0:38d:e85:e413 with SMTP id 5a478bee46e88-38d0e85e6bamr936365eec.3.1798004861125;
+        Tue, 22 Dec 2026 21:47:41 -0800 (PST)
 Received: from [127.0.1.1] ([38.71.27.225])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm38065383c88.14.2026.12.22.21.47.29
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm38065383c88.14.2026.12.22.21.47.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 21:47:35 -0800 (PST)
+        Tue, 22 Dec 2026 21:47:40 -0800 (PST)
 From: Li Ruijian <li.richking@gmail.com>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	=?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
-	Pu Lehui <pulehui@huawei.com>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Huacai Chen <chenhuacai@kernel.org>
+	Pu Lehui <pulehui@huawei.com>
 Cc: Eduard Zingerman <eddyz87@gmail.com>,
 	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Martin KaFai Lau <martin.lau@linux.dev>,
@@ -99,17 +98,14 @@ Cc: Eduard Zingerman <eddyz87@gmail.com>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
 	Albert Ou <aou@eecs.berkeley.edu>,
 	Alexandre Ghiti <alex@ghiti.fr>,
-	Hengqi Chen <hengqi.chen@gmail.com>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Shuah Khan <shuah@kernel.org>,
 	bpf@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	loongarch@lists.linux.dev,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 0/3] bpf: Fix bpf_strrchr() char handling and RV64/LoongArch64 narrow unsigned kfunc args
-Date: Wed, 23 Dec 2026 13:47:12 +0800
-Message-ID: <20261223054712.3047320-1-li.richking@gmail.com>
+	linux-riscv@lists.infradead.org
+Subject: [PATCH bpf v2 1/3] riscv, bpf: Zero-extend narrow unsigned kfunc arguments on RV64
+Date: Wed, 23 Dec 2026 13:47:13 +0800
+Message-ID: <20261223054712.3047320-2-li.richking@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223054712.3047320-1-li.richking@gmail.com>
+References: <20261223054712.3047320-1-li.richking@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -122,52 +118,139 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v1 of "bpf: Take a char in bpf_strrchr()" changed bpf_strrchr()'s second
-parameter from int to char to match bpf_strchr(), bpf_strnchr() and
-bpf_strchrnul(), and added a selftest with a byte >= 0x80 ('\xe9').
+The RV64 ABI requires unsigned 8-bit and 16-bit scalars to be
+zero-extended to 64 bits. The JIT skips these arguments when preparing
+a kfunc call, so the callee can see nonzero bits above the argument.
 
-As Sashiko pointed out on v1, changing c to char fixes x86_64 and arm64,
-but the new high-bit selftest (as well as existing bpf_strchr(),
-bpf_strnchr() and bpf_strchrnul() calls with bytes >= 0x80) still fails
-on RV64 and LoongArch64:
+For example, bpf_strchr() takes a char, unsigned in the kernel. Given
+the bytes 61 62 e9 63 64 e9 00 (hex) and -23 in R2, the callee compares
+each byte with 0xffffffffffffffe9. It returns -ENOENT instead of finding
+0xe9 at index 2.
 
-- The kernel builds with -funsigned-char, so BTF encodes char as an
-  unsigned 1-byte scalar (BTF_FMODEL_SIGNED_ARG unset).
-- Both the RISC-V LP64 and LoongArch LP64D ABIs require callers to
-  zero-extend unsigned 8-bit and 16-bit arguments to 64 bits, so C
-  callees compare the register without masking upper bits.
-- Both BPF JITs skipped unsigned 1-byte and 2-byte kfunc arguments,
-  leaving sign-extended upper bits in the argument register when a BPF
-  program passes a signed char >= 0x80.
+Use andi for bytes and emit_zexth() for halfwords in the shared ABI
+helper. Apply it to kfunc arguments in registers and on the stack,
+and to struct_ops return values. Keep the existing sign extension for
+32-bit arguments and skip sizes other than 1, 2 and 4 bytes in the
+argument loop. This leaves 8-byte scalars and 3-, 5-, 6- and 7-byte
+structs passed by value alone.
 
-Fix the RV64 and LoongArch64 BPF JITs first (patches 1 and 2) so narrow
-unsigned kfunc arguments are properly zero-extended, then switch
-bpf_strrchr() to char and enable the high-bit selftest (patch 3).
-
-Verified under QEMU across x86_64, arm64, riscv64 (both Zbb and non-Zbb)
-and loongarch64. AI tooling assisted with the cross-architecture JIT
-audit, patch preparation and QEMU test automation.
-
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-281059@kernel.org
+Fixes: 443574b03387 ("riscv, bpf: Fix kfunc parameters incompatibility between bpf and riscv abi")
+Fixes: fd2e08128944 ("riscv, bpf: Sign extend struct ops return values properly")
+Signed-off-by: Li Ruijian <li.richking@gmail.com>
+---
 Changes in v2:
-- Prepend patch 1/3 (RV64 BPF JIT narrow unsigned kfunc zero-extension)
-  and patch 2/3 (LoongArch64 BPF JIT narrow unsigned kfunc
-  zero-extension) as reported by Sashiko on v1.
-- Shorten test_strrchr_hi() within 80 columns in patch 3/3.
+- New patch in the series to fix narrow unsigned kfunc argument
+  zero-extension in the RV64 BPF JIT before enabling the high-bit
+  bpf_strrchr() selftest, as reported by Sashiko on v1.
+- Link to v1: https://lore.kernel.org/r/20261221065554.10647-1-li.richking@gmail.com
 
-Link to v1: https://lore.kernel.org/r/20261221065554.10647-1-li.richking@gmail.com
+Tested on QEMU with CONFIG_BPF_JIT_ALWAYS_ON=y. Both rv64 (Zbb) and
+sifive-u54 (no Zbb) gave the following results.
 
-Li Ruijian (3):
-  riscv, bpf: Zero-extend narrow unsigned kfunc arguments on RV64
-  LoongArch: BPF: Zero-extend narrow unsigned kfunc arguments
-  bpf: Take a char in bpf_strrchr()
+  Tests passing                                 Before    After
+  bpf_strchr(), bpf_strchrnul(), bpf_strnchr()    6/18     18/18
+  Temporary kfunc module                         5/12     12/12
 
- arch/loongarch/net/bpf_jit.h                              | 14 +++++---
- arch/riscv/net/bpf_jit_comp64.c                           | 45 ++++++++++++---------
- kernel/bpf/helpers.c                                      |  2 +-
- tools/testing/selftests/bpf/progs/string_kfuncs_success.c |  2 ++
- 4 files changed, 38 insertions(+), 25 deletions(-)
+The module covers signed and unsigned values, bool, stack arguments
+and 3-byte and 5-byte structs passed by value. These tests exercise
+kfunc calls. The struct_ops return path was checked by inspection.
 
+OpenAI Codex assisted with the analysis, patch and test harness.
 
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+ arch/riscv/net/bpf_jit_comp64.c | 45 ++++++++++++++++++++-------------
+ 1 file changed, 27 insertions(+), 18 deletions(-)
+
+diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
+index 7d15617aee1b..293931a6b35e 100644
+--- a/arch/riscv/net/bpf_jit_comp64.c
++++ b/arch/riscv/net/bpf_jit_comp64.c
+@@ -758,22 +758,23 @@ static int emit_atomic_rmw(u8 rd, u8 rs, const struct bpf_insn *insn,
+ }
+ 
+ /*
+- * Sign-extend the register if necessary
++ * Sign- or zero-extend the register according to the RISC-V LP64 ABI.
+  */
+-static int sign_extend(u8 rd, u8 rs, u8 sz, bool sign, struct rv_jit_context *ctx)
++static int emit_abi_ext(u8 rd, u8 rs, u8 sz, bool sign,
++			struct rv_jit_context *ctx)
+ {
+-	if (!sign && (sz == 1 || sz == 2)) {
+-		if (rd != rs)
+-			emit_mv(rd, rs, ctx);
+-		return 0;
+-	}
+-
+ 	switch (sz) {
+ 	case 1:
+-		emit_sextb(rd, rs, ctx);
++		if (sign)
++			emit_sextb(rd, rs, ctx);
++		else
++			emit_andi(rd, rs, 0xff, ctx);
+ 		break;
+ 	case 2:
+-		emit_sexth(rd, rs, ctx);
++		if (sign)
++			emit_sexth(rd, rs, ctx);
++		else
++			emit_zexth(rd, rs, ctx);
+ 		break;
+ 	case 4:
+ 		emit_sextw(rd, rs, ctx);
+@@ -783,7 +784,7 @@ static int sign_extend(u8 rd, u8 rs, u8 sz, bool sign, struct rv_jit_context *ct
+ 			emit_mv(rd, rs, ctx);
+ 		break;
+ 	default:
+-		pr_err("bpf-jit: invalid size %d for sign_extend\n", sz);
++		pr_err("bpf-jit: invalid size %d for ABI extension\n", sz);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -1416,8 +1417,10 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ 	if (save_ret) {
+ 		emit_ld(regmap[BPF_REG_0], -(retval_off - 8), RV_REG_FP, ctx);
+ 		if (is_struct_ops) {
+-			ret = sign_extend(RV_REG_A0, regmap[BPF_REG_0], m->ret_size,
+-					  m->ret_flags & BTF_FMODEL_SIGNED_ARG, ctx);
++			bool sign = m->ret_flags & BTF_FMODEL_SIGNED_ARG;
++
++			ret = emit_abi_ext(RV_REG_A0, regmap[BPF_REG_0],
++					   m->ret_size, sign, ctx);
+ 			if (ret)
+ 				goto out;
+ 		} else {
+@@ -1995,17 +1998,23 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct rv_jit_context *ctx,
+ 				bool sign = fm->arg_flags[idx] & BTF_FMODEL_SIGNED_ARG;
+ 				u8 arg_sz = fm->arg_size[idx];
+ 
+-				if (arg_sz == 8 || (arg_sz != 4 && !sign))
++				if (arg_sz != 1 && arg_sz != 2 && arg_sz != 4)
+ 					continue;
+ 
+ 				if (idx < RV_MAX_REG_ARGS) {
+-					if (sign_extend(RV_REG_A0 + idx, RV_REG_A0 + idx, arg_sz, sign, ctx))
++					u8 reg = RV_REG_A0 + idx;
++
++					if (emit_abi_ext(reg, reg, arg_sz,
++							 sign, ctx))
+ 						return -EINVAL;
+ 				} else {
+-					emit_ld(RV_REG_T1, (idx - RV_MAX_REG_ARGS) * 8, RV_REG_SP, ctx);
+-					if (sign_extend(RV_REG_T1, RV_REG_T1, arg_sz, sign, ctx))
++					int off = (idx - RV_MAX_REG_ARGS) * 8;
++
++					emit_ld(RV_REG_T1, off, RV_REG_SP, ctx);
++					if (emit_abi_ext(RV_REG_T1, RV_REG_T1,
++							 arg_sz, sign, ctx))
+ 						return -EINVAL;
+-					emit_sd(RV_REG_SP, (idx - RV_MAX_REG_ARGS) * 8, RV_REG_T1, ctx);
++					emit_sd(RV_REG_SP, off, RV_REG_T1, ctx);
+ 				}
+ 			}
+ 		}
+
 -- 
 2.43.0
