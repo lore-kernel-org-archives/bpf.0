@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798017679;
-	b=xWaqxFZO0U+wwMsKEUe4MHnkv0a+8v4KGfLE0W7lMXUfWC8rsC+XtcHX8NW30Yq6dUIy
-	 Wk9Bugv99qcBDcumPmpLIZBHKILc5uY4kvKTr/uhbmZSjO9AYc+7LME2Ft2y4MsbbunJN
-	 lzTB0Y85qoTj6PZBsP5nZYK5JArIMkzyO+CbjH3dSCiBT8da1r8i9sm0AyXUv9ThcrXgK
-	 5XYMwY5we2m398mj+KcUBqLaixg04dqqZ93EY4fOpdZWvPhlRfGcv5AFIC4jwfTEE5/PN
-	 FpWU8Px8d9mIs3CrCdKZOJumBesvS44QqBmUIc3xkHzDHw75ukUmV3dRiXDnK7o8ECw==
+	t=1798017680;
+	b=rITHcnRfFSRtbZLeofYwg3CHaSbrfTGqecchnwytsgVnBV6fSNPblcg/mc6+g86kIGpV
+	 3KJlqsqa/+XnS/iqV0U1qRnn+e1/LhqhvEbwGvgJimoBvAKQRsJty70LJoZ8yruwjrtbc
+	 36QAlp2ezVIphUKbaDOqe1/FXsm4/Mu0Ske6yymz/BPgWg6q+WyYYbFdx6yVvobKoi+rl
+	 ZV/EYxWZjga5XcoTopcVOaqvDu7hPYJqTvsZd/9AVVenZjUe7+XuhkZoKckCNY19MUreQ
+	 GUunSfI/7twAT30zLDSi1+tZpiWXxx0/Y30sgAemnh40Ref/sEoqEWznj7wePApgrmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798017679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798017680;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YcHqxaN8Qk/VltAwrRPjNEtOJwGvBuw+tFcS0o/jUKk=;
-	b=zfLMo0cmc+yo7vTDbSE/ajTJVHmUuaIIeJbtqn8nXmTWRu/H9MGiUvN6mud+VxPDeg1Y
-	 kQYs5DMSLl5vPp1sW4kDyi2WKNxgVSAgPXgTFcmNLFsvX4cnszfXqmhHWRFACWo+GqAdZ
-	 U7uXILBR9Ku9UqGGEq54tAA1YVpOmGXGICg1fPhFW/NqdZZPVTtOUx4WXVi2NJqJC2xtA
-	 A92KuFmtdgjzwu7l1KetcA+/5TDgY0zK2n6Cie2+jReLas7NcWwmsyhOP6TeABULtPv3A
-	 e9sdz9GPqv3l1cyCKkbgXs6KiG6Iga4/ngRsu44A3MdF2C2E2u0e91yXzxdiZE2KRoA==
+	bh=sn3GHIwAw93/C8aWZwKTv0Z5ZctW3ZhlJ62wCDujIOc=;
+	b=EhmQYdHm5gSs3BvcuXIdg/r4vJg+4QzPMG4KGkW122zs4MjS4tW8lI+e+D5fcKtSgK4f
+	 f5hSh5mz0Z6fX9/L37Lxighwvj1+wuvWaNUK1cFnXsspKvvT7uoxoOZn20EXPFyBYbiK7
+	 2cyI+rOpk3MmPSsSzJUPc4ZKrE6FXHbCumqJtUQIAg9x7QwIcAsZ7RNJwXaWSMyJxXYv+
+	 wypb+ne+8IFMB+AToT030XJOwQ2vaJ8iXR6LXMTgCRhPIOi83z+fVXyEq3b9wKO25OZzi
+	 QVExlrCFELbkLmQLfYxO0lphmHqf/V1q832NcPlw4JOUCvIxDhmIRbGDjmNtOLCGhSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLv8OCqv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVvi8pug;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C72FE606A336
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 09:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82287606A33E
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 09:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLv8OCqv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FDE71F000DA;
-	Wed, 23 Dec 2026 09:21:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVvi8pug
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224561F000D9;
+	Wed, 23 Dec 2026 09:21:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798017679;
-	bh=YcHqxaN8Qk/VltAwrRPjNEtOJwGvBuw+tFcS0o/jUKk=;
+	s=k20260515; t=1798017680;
+	bh=sn3GHIwAw93/C8aWZwKTv0Z5ZctW3ZhlJ62wCDujIOc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bLv8OCqvkDtAsMZi8phFo0rXw3HBW2/aqkqWpD+bgnFGiAxRhm9wrYQCXBOA5AmlR
-	 wHewUeRJxgyDhZUztvhYyv5nh1dL064ZsfXq1HJ9s6ClEY0U9tQfwCUPDByNSiJ4VA
-	 hVbXVUYPuJhtbGg4MJkJ70MAGztojXE7d8geu371q6cyJ+P8TBSWJdLs4uAtnpPvdT
-	 YO4i1x6iSvKexVtUqdkvZgJAyl4hc4n35Jg3Q26hKcodxi30lqRzHx7IAiWK9etYPQ
-	 o0WTnQGdN4F59SpLpnONdIsCrCTyc0Hg5jr9tESIlkiBJ8Wtyt41WjJtZ0VGmgRXhs
-	 crNpw0HwZeZWg==
-Message-ID: <sashiko-outbox-285862@kernel.org>
+	b=mVvi8pughGcdGYAUSY/Egv/rQ90337LsaPxsBIOVBKADs1Fvn7qbu9N9bIdu5m9rj
+	 nx7ACx5jSCRBCQl3aT/TePCP9lhGV5cINwYvbDLJx6VGMk560AXdUGrsxjr8/K+++t
+	 dnq8TeUuZ8aInxg1pMWDBdJ/+SeMVmjZL2wL5nVMi84Jt4fNaKHA7CvBkG1ZJzyk8s
+	 gnxgi6yt7AsjGy3KvhQd7YEEDipmrv5ySn6ZyFvoap7CrPscvaphk5VD7gfAXIxbu8
+	 SgDYLWVBcqm186S4mdf0QkNNauWFt0F+9ZrJAXl9fid9PjHKiapLgg1yLraNfDs46/
+	 RXa8hK6megpSQ==
+Message-ID: <sashiko-outbox-285864@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next 2/5] docs: checksum-offloads: describe
- inet_proto_csum_replace*() behaviour
+Subject: Re: [PATCH RFC net-next 4/5] netfilter: nft_payload: fix L4 csum
+ update for CHECKSUM_PARTIAL
 Reply-To: sashiko-reviews@lists.linux.dev
 To: lvjunyu <lvjunyu@cmss.chinamobile.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261222092050.523576-3-lvjunyu@cmss.chinamobile.com>
+In-Reply-To: <20261222092050.523576-5-lvjunyu@cmss.chinamobile.com>
 References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
- <20261222092050.523576-3-lvjunyu@cmss.chinamobile.com>
+ <20261222092050.523576-5-lvjunyu@cmss.chinamobile.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -65,75 +65,75 @@ Date: Wed, 23 Dec 2026 09:21:19 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] docs: inet_proto_csum_replace*() doc omits chained-call
-  zero-fold bug
-- [Low] docs: checksum-offloads misstates zero-field meaning for
-  non-nocheck protocols
+- [Medium] netfilter: nft_payload_l4csum_update() misses CSUM_MANGLED_0
+  on LCO/GRO
+- [Low] netfilter: nft_payload_l4csum_update() commit log and comment
+  contradict code
 --
 
-commit e8c4e21dc62b624bb3f0b8bfca7f74844bed3e92
+commit 799cbacd490527d6ecd1aa625c3f9d48e4161d13
 Author: lvjunyu <lvjunyu@cmss.chinamobile.com>
 
-docs: checksum-offloads: describe inet_proto_csum_replace*() behaviour
+netfilter: nft_payload: fix L4 csum update for CHECKSUM_PARTIAL
 
-This commit documents how inet_proto_csum_replace*() updates complete
-checksums outside the CHECKSUM_PARTIAL offload target and describes the
-zero-checksum handling expected from helpers and UDP callers.
+This commit delegates the CHECKSUM_PARTIAL branch of
+nft_payload_l4csum_update() to inet_proto_csum_replace_by_diff() instead
+of open-coding the offload seed update.
 
-> diff --git a/Documentation/networking/checksum-offloads.rst b/Documentati=
-on/networking/checksum-offloads.rst
-> index d4ded890011b2..96e5580d3c2c4 100644
-> --- a/Documentation/networking/checksum-offloads.rst
-> +++ b/Documentation/networking/checksum-offloads.rst
-> @@ -116,6 +116,27 @@ This does mean that the 'middle' header will get sum=
-med multiple times, but
->  there doesn't seem to be a way to avoid that without incurring bigger co=
-sts
->  (e.g. in SKB bloat).
-> =20
-> +LCO and checksum rewriting helpers
-> +----------------------------------
-
-[ ... ]
-
-> +outer UDP header as before.  When the updated field is neither, it holds=
- a
-> +complete checksum (the LCO state of a locally generated encapsulated
-> +packet, a fraglist GRO aggregation, or a transport header embedded in an
-> +ICMP error) and is updated in place with the complete-checksum formula.
-> +A zero field outside the offload target stays zero: under
-> +CHECKSUM_PARTIAL it means the checksum is disabled (a nocheck tunnel,
-> +e.g. GENEVE by default).
+> diff --git a/net/netfilter/nft_payload.c b/net/netfilter/nft_payload.c
+> index 5b76af68b7049..6dbb0fa06862f 100644
+> --- a/net/netfilter/nft_payload.c
+> +++ b/net/netfilter/nft_payload.c
+> @@ -742,8 +742,22 @@ static int nft_payload_l4csum_update(const struct nf=
+t_pktinfo *pkt,
+>  					      tsum);
+>  		}
+>  	} else {
+> -		sum =3D ~csum_fold(csum_add(csum_sub(csum_unfold(sum), fsum),
+> -					  tsum));
+> +		/* Under CHECKSUM_PARTIAL this is only reached for a network
+> +		 * header rewrite, i.e. a pseudo-header change.  Let the
+> +		 * helper tell the seed at the offload target apart from a
+> +		 * complete checksum (LCO, fraglist GRO) and from a disabled
+> +		 * one.  It writes the field in place, so make it writable
+> +		 * first; skb_ensure_writable() may move skb->data.
+> +		 */
 
 [Severity: Low]
-Does a zero field outside the offload target always mean the checksum is
-disabled under CHECKSUM_PARTIAL?
+Does a disabled checksum ever reach this branch?
 
-GRE LCO (via gre_build_header()) and ICMP-embedded TCP headers have no
-nocheck mode and can carry a valid zero checksum.  As the comment in
-inet_proto_csum_replace4() notes, those are indistinguishable from a
-disabled tunnel checksum and are silently left un-updated too.
+nft_payload_l4csum_update() calls nft_payload_l4csum_offset() before
+checking skb->ip_summed, and the IPPROTO_UDP case returns early when
+uh->check is zero via nft_payload_udp_checksum().
 
+TCP, UDP-Lite, and ICMPv6 have no disabled checksum mode, so neither this
+comment nor the commit message's claim about nocheck tunnels matches the
+actual control flow.
+
+> +		if (skb_ensure_writable(skb, l4csum_offset + sizeof(sum)))
+> +			return -1;
 > +
-> +This only holds under CHECKSUM_PARTIAL.  For the other ip_summed values
-> +the helpers still rewrite a zero field, so callers rewriting a UDP field
-> +keep their own zero check, and they must not turn a zero result into
-> +CSUM_MANGLED_0 when the field was zero before the update.
+> +		inet_proto_csum_replace_by_diff((__sum16 *)(skb->data +
+> +							   l4csum_offset),
+> +						skb, csum_sub(tsum, fsum),
+> +						true,
+> +						pkt->state->pf =3D=3D NFPROTO_IPV6);
+> +		return 0;
 
-[Severity: Low]
-Should this also warn about chaining multiple inet_proto_csum_replace*()
-calls on the same complete checksum under CHECKSUM_PARTIAL?
+[Severity: Medium]
+Can this leave a 0x0000 checksum on a UDP or UDP-Lite packet instead of
+converting it to CSUM_MANGLED_0?
 
-In net/core/utils.c, the helpers skip the update whenever *sum is zero and
-do not mangle a zero result to CSUM_MANGLED_0.  When a caller like
-__udp_manip_pkt() chains nf_csum_update() and inet_proto_csum_replace2(),
-the first call can fold a nonzero checksum to zero.
+For LCO or fraglist GRO packets where CHECKSUM_PARTIAL targets the inner
+header, inet_proto_csum_replace_by_diff() calls csum_replace_by_diff(),
+which can fold to 0x0000 (for example, on a no-op rewrite of a 0xffff
+checksum).
 
-The second call then mistakes that intermediate zero for a disabled nocheck
-checksum and silently drops the port update, corrupting the packet checksum.
-Callers either need to mangle zero to CSUM_MANGLED_0 after each call or
-combine deltas into a single inet_proto_csum_replace_by_diff() call.
+Unlike nft_csum_replace() in the non-PARTIAL branch, this path never
+converts a zero result to CSUM_MANGLED_0.  For IPv6 UDP and UDP-Lite that
+causes the receiver to drop the packet, and for IPv4 UDP it silently
+turns a checksummed packet into a nocheck one.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222092050.5235=
-76-1-lvjunyu@cmss.chinamobile.com?part=3D2
+76-1-lvjunyu@cmss.chinamobile.com?part=3D4
