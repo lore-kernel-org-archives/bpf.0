@@ -1,95 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045407;
-	b=BX70Ejxp7AMJncXK7plNW2q0yNNfHB36EJeGA5TzxTyKW5qclrysh4WClXc2uQFXYEAM
-	 vC4IF2IUBC978i0arGaytqq/nQd7At7ExsOv/F6d+S9RjvbzkAkgNAoh0vMdFqrewcVWv
-	 +/i0deYpQdXXW9oD6aK9YpdouClLmfJ9bGtF9F6vPJfOmitfyvHQG7GOHFfM7fn8paRlb
-	 1DeLre1XofRg5GFSLkkV4+vtZ1+Jv3xeWOTV70Odi9ln3nGNIOsDuY77cRSmAonlFxQcB
-	 MYjTTbH5VdLvswCeg7FK0Y0RCjokGLBBHvIA8NXnnxiMAJ/MXkl3UtqZ3HuxxfB/5SA==
+	t=1798045611;
+	b=CcaiwHly158liVSdEb7IBSTYi+kFpCk01Zx8k9tVCA5SdTff4870w4rhQ7kq+kEtxd3V
+	 PoYibUmsYZYEYhL7NxJ5E97olykOYJcF/NmHWvN+K2st6oeHFhQB6OV9KvEER7y0URUl5
+	 SAns3+52mdrxRNbV9Wl5qE7Xdc/kPEpF2/ijMDfOUSF02LJOmCqDZUPoI8pZbiJPcxkVo
+	 X5LbM8CbBRXpBl3cHGFXSizpTMxqLScTmgtNjVwQKrgRpKRAq+jLoCP0MWaOh/w3eJ413
+	 PS4H3tum1i1eT1+tmOO0nA+O0JdkU/5i8zHFcsU4KHXTaDVGSalxtUeUbOo3fX6s65g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045611;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Ti0XF0LOmIleTDqYozvubl3yBE8MDKzTJsyswWby+fc=;
-	b=GPTDf9VjrdZr0h8z80MVd5gPMbSXif5GkIP53ynKYZP07f2gvMZzgTyI1KctjPsSqOOq
-	 Y2blfvdnCmVKzkK/feDD4KzhyPAT+Kbom+kVbqkpVFxom7M/FtTyxrLz9XQ2kUfKcDTTl
-	 o+0YJX8RZQp1jz0YsT2YyF/X6HMuEYEpkNeX2CxYEHCxGZ49mkCq6P0S0/It/YBv4LbY5
-	 ExbX/8mLy9veoKCH/hNJVHMgJsManbWp5p7EsxL/QKHE4nWgiUHVylGxmkBl0lWHPf7Vy
-	 QO9Uamn6cSspVmXYo/TdCXeZ4Z4hfqUISdiPZRvvNWj52BoG+M7oLOAMzvl864JuNbQ==
+	bh=SS/k4LKCPbaiofYrNS6oBfULv2HvQl1xiMSnQ0Bq8TQ=;
+	b=oGBmugLaMtMaYkgrX/0MaZXvyS9CT5vu8jXDSK3uJRmPFEd/8WlmvVaro9Gh1EnRynYx
+	 MmQ1J7GTOlST8wh2+FY17V2TDkW5JyPxHG/VDA8DH3zF6SXgjIS/o9VarFiz5q/Xm6n21
+	 FGmT8TwJviQAIDV49DSrhEdPwuTCyHEqnxYdkV7QeIjXf5+hK+MrgCFc8iEw0OM/8DY/L
+	 MmaHPNg9mGt+8z3gAhcbTcB7MVjEOsu3qL9lrXzjPkaRWrD5ToGgSNiVbu611ksMtfbrn
+	 O4YG91d6kfJtx1Gy4fe5P4Lr3OYBY4KagM4IPUZYvjX0SMgD0xJuaxre9dOLHUywTrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvdb6mto;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9ZgQIM6;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B51E606A31A
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 17:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B51E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 831D6606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 17:06:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 831D6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvdb6mto
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7763c26e0so8324765ad.0
-        for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 09:03:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9ZgQIM6
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f71d900664so17895425ad.0
+        for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 09:06:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798045406; x=1798650206; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798045611; x=1798650411; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ti0XF0LOmIleTDqYozvubl3yBE8MDKzTJsyswWby+fc=;
-        b=bvdb6mtonGh1qpmg3W71FN02etq3dFg6/9ahsT9bvaDP4HokUqwpPAshYLYduZhoz0
-         RHMYGiYwObWKxLB70E4FVHe+b9e15KVREcy1BhrXdwR97pr5wVynA/siKMUGm4D0GYNz
-         0+Nk0xOH2Lt4x0kabeIe3Oo5WlzjP2efXXfKIuDqr9A/IsFx1jkNgh3H8Wbq5pIZET3v
-         i8J2HTu+l30pBz62Bd4725RB2PD1s4Y3azJgTpC6ogpaaQ3573JoPhXHicIjAnGYhD4G
-         SkElPTaS+zlZdlNjEU6MxYz9xx7MRO9AkcEA+jSS0XabDVUV9J95IMSj5+2Zdw9cGMds
-         sc+A==
+        bh=SS/k4LKCPbaiofYrNS6oBfULv2HvQl1xiMSnQ0Bq8TQ=;
+        b=X9ZgQIM6rh/nSPr61ikvaVQ7GtJg4zAy02s7snQiaf4YKGEJ27n25c7Wt8hGUZ1ry2
+         OEuw4RC7qV4K8N2Cg0hQNsyOq+t1TpEifc89CbFUZaR2Y9EGUP8A9gP86WjeYytYbMyA
+         JuC4GyUgd5b9pHuSBg/I1Idg8j3EEWdVphYdNTwpnU5NPNsK3XFHfAzJL/5yOQ2W+8i3
+         1Q2yqQJsXr/ua0j/v1GtEZ2Y1iFzuQ1E4dkcBWb1TRTJjGrYEXejbfM5eTlnSayP/U4E
+         fOREc22DGvsXrO2T36U3JdAClu1nR0pbCsPp8V1dJ4iBDwYXrsLt8BmqOdWQNYN8v8l7
+         F4YQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798045406; x=1798650206;
+        d=1e100.net; s=20260707; t=1798045611; x=1798650411;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ti0XF0LOmIleTDqYozvubl3yBE8MDKzTJsyswWby+fc=;
-        b=uxVAJNWbzwqEjz53SQ9ULp2nQhYxHITv9LmYKTTyRXcssdSn0NgruSZmyXr5ERDmXF
-         gMHQZUkduBZ3CvF5ahmcrAD4e0yJjdF7wG491peHctxEvRMvmg7Z3ZPSz9SjXL51LmeP
-         rkuzpnO+xC8XbiEd7aycbQRn6m8H5vv53HMdFE7xMtdKouvoUHa7sX55FTJSuKllCquo
-         vKfI0Yu7emAonyyoxDYIDNeo6Nk9phqWFjd5zbPODLWZb1edNS++8elJvSnXrIBA07NY
-         CaXY1pQzN92gvmMz949rU2yz4G5AE2UYw9/sMFH5fNGB1tsY5Bp8Fro4w6EFYqgnw15Z
-         M9qg==
-X-Gm-Message-State: AB4q+uEEtzCr2Sl0SksHFznUeeyXg4tFLCrFUmo5AI06IkzZfIi6Ocgw
-	1zJe1clLt+WCitqdcQuFGC4oemIWBJAgR5gEw8oPWziP8+F3/OdeAlcvJL4Obg==
-X-Gm-Gg: AZFdTZcHZkxbcBqkC2V7rJksKQFWtDLDK5WcdbB+eIc9XfryDsKFrauJ2CEhGQIP4D5
-	1ZpsQ0aC8mdwp21G/qln222OQKDPbQNyYSaN+qCvuxjBcEWFcTTdSpIJLeWUzknMwBfkDaM2CjM
-	f8jMbFfpajhsHyaBlk2vmH/25czLko53KI1KbYW5sIMgRnh36Zc70FX9rENPsOKNi+DDU/etUgD
-	2YnPONBY4G+Pv1s+y+RyO0cucMY+MibZA0z/Gm104pe+05nSdPFDyeOFT1nswveO+6sngQ7Vxrt
-	dpMpjGsPV/q9DJwXrbxRlB03r7IHmFIYyu7Roby5ssDrexwVYxDwC3tKv70LMADd9yFWWeBKGOq
-	tSY0eJK0Fd7n04PtRyKC/PYAaTlxO2euGJ76acUuvGp2XwsX8vEs97w1tP+s7l7uVoSeO4+XavD
-	zGivCr4Sd00g4waZre4F7RBrQ1i1F+W4hUIXJqzVeRU3F00rarnhHsoSHTrUF7/gydu1Q3cEGPp
-	/o7tTheV/9nQHs2fy4pKrB8/AWT+f3eQQllKeRWZl7+/nIrea+PzTZdg99HPrgv2w+snyIJ1yY2
-	vnHLefWwE6Du8vsHCLAMsU97DGtluqCKtIXQj/rem+CHxz3XbYgUcsuzkSmlhplKmglteyHbqt8
-	MIbMScb7EAJLfTQcSGOvTwS5TF0iufFtta9TYC1s2z8M7Q3Twok30WlZqce4R+M3ymTLGwXzbLJ
-	Y+FaITBegS0LtYeaZZQUwUQXWgi/3lLfermTIn+pqNEg==
-X-Received: by 2002:a17:902:f688:b0:2f4:34aa:c07d with SMTP id d9443c01a7336-2f7722e88c6mr56580155ad.16.1798045405837;
-        Wed, 23 Dec 2026 09:03:25 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.242])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm98246365ad.2.2026.12.23.09.03.25
+        bh=SS/k4LKCPbaiofYrNS6oBfULv2HvQl1xiMSnQ0Bq8TQ=;
+        b=FxSDmFR5ow/ItYuvnR7sW4nGh2Qdog90wAN9CO/0rzoqgTLQXIHdru6nwWwdHaYs5S
+         sW5CyFmpYVPZk7+rKGV0lp9kALoqEyW+1AHQfprKS4n4jHn3B3WRR3QLddxaH2RsMKNC
+         ma+rzPhm04RzHncSfyHurwUmjvQuWcCTBKm28IYsW13HEI/GmeO//G4q1es9jMmCRpfM
+         j6OewrSFrLm06iEGsCM+lUl3SkFS3TziGL8V81eienM3TQDynHMqL5pd+kcOMkE53Znd
+         KgxjnqbZMoYh3TLrKf4AHB9is1Cmvj82zA75Gllgt5EZgn9ndv22xpQLMSwdk2NUllXk
+         KdJQ==
+X-Gm-Message-State: AB4q+uEcc1oilFUu7v6nEwbZZraxmvwC/a2rzAa5nGIPrVO+FPeapfSB
+	lmpv+OupNtlyMSQkAQYafbYIUbK292QpoEm372TSpiczsTpz4oGIfuwcEEtHGw==
+X-Gm-Gg: AZFdTZesfWoCInuu1Bl+DxZwG7pf6OFmFtXPFLCpYTs8qu6Q9ZrLgQpg3/C4RzJ+c6o
+	00dESJSsIT71H3U6iSVdenlg3cfQRRmiA6Jie4Bt803OMxg8wBoVzgVB34CpdrqCcy3Sr38F5Iz
+	fx3DudigJ+zoL8pQAVQRRf1ppL8MiX12LAqlTTSV3IpWryncFk00+5sm/dtf2eTf60epeiSCYt/
+	ATLhJJjfd+ySrvKQuAeySWzv1f7o0MLzwcce4GA3mTySGDItuBj3vclK77NdliG+zDgC/ZImpEX
+	bpPl/1s1Y7HHyG07OqpBdzn7mpsAZQixXgJCp9AhRioInTSSpMs+bkWOMl2gl9qGB2XpcURveQ/
+	7X7QMkki9TmIJ0bpG3yxXaSkxsBGiO7POae6FFVp2w8cXIF7yW0Q9sQhDqzsUNKYHBVc/yKjy1G
+	F4bx1NUIFg8Of2pPiFOhzIgF1iVQzGgI5T/tfYQFoLQBxY+NZds01bNF80fRMfTzUmcyXpZf4Vd
+	/B+U8p0qkmbmLomrYEj8josLeQ/lnkWpOLhMD6JQ3hFbXjEK49nzmBX3E/IPwp4eLWky5mm3Lys
+	ECf2yWdNfIbGsWc5nco8n5gXVOvyIq3uj12z0BANpanzvOrGuhCPLttPp8c5Odu/U0sY0aHRmEt
+	18Ww+9ZYJgcU35sfAppa1bne7vc4jYMFBnF3NdhoZjkL2s5uxnRs+cI5TslSEusiVXdjtBqmehY
+	mmRld8Fst+vQNDlhFWxtQ=
+X-Received: by 2002:a17:903:181:b0:2f5:319:a2e5 with SMTP id d9443c01a7336-2f77239a9afmr58909595ad.62.1798045610593;
+        Wed, 23 Dec 2026 09:06:50 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.246])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59b4b341esm94998665ad.1.2026.12.23.09.06.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:03:25 -0800 (PST)
+        Wed, 23 Dec 2026 09:06:50 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
-Cc: sched-ext@lists.linux.dev,
-	tj@kernel.org,
-	daniel@iogearbox.net,
+Cc: daniel@iogearbox.net,
 	andrii@kernel.org,
 	eddyz87@gmail.com,
 	memxor@gmail.com,
-	ihor.solodrai@linux.dev,
-	jpiecuch@google.com
-Subject: [PATCH] selftests/sched_ext: Fix unresolved kfunc in sub_caps_kfunc
-Date: Wed, 23 Dec 2026 17:03:23 +0000
-Message-ID: <20261223170323.1169784-1-alexei.starovoitov@gmail.com>
+	leitao@debian.org
+Subject: [PATCH bpf] bpf: Fix deadlock in bpf_getsockopt() with hardened usercopy
+Date: Wed, 23 Dec 2026 17:06:48 +0000
+Message-ID: <20261223170648.1178799-1-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -104,35 +101,61 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-sub_caps_kfunc fails:
+bpf_getsockopt() can run in softirq. Since the conversion to sockopt_t
+do_ip_getsockopt() and do_ipv6_getsockopt() return the value with
+copy_to_iter(). Unlike copy_to_sockptr(), it does the
+CONFIG_HARDENED_USERCOPY check even when it copies to a kernel buffer.
 
-  kfunc 'scx_bpf_reenqueue_local___v2___compat' is referenced but wasn't resolved
-  Expected -EACCES loading fail_reenq_local, got -22
+In softirq the value is on the vmapped IRQ stack, so the check calls
+find_vmap_area(). Its lock is not softirq safe. The cpu deadlocks when the
+interrupted task holds that lock:
 
-libbpf now selects a kfunc variant by prototype and no longer resolves
-foo___v2___compat to foo___v2. The wrappers in compat.bpf.h were updated
-to try the ___v2 name first, but this test calls the kfunc directly.
+  inconsistent {SOFTIRQ-ON-W} -> {IN-SOFTIRQ-W} usage.
+  (&vn->busy.lock){+.?.}-{3:3}, at: find_vmap_area_lock
+   find_vmap_area
+   __check_object_size
+   do_ip_getsockopt
+   sol_ip_sockopt
+   __bpf_getsockopt
 
-Use the ___v2 name.
+The check skips find_vmap_area() when page faults are disabled, see
+commit d319f344561d ("mm: Fix copy_from_user_nofault()."). Disable them in
+__bpf_getsockopt(), which never accesses user memory. Breno's pending
+conversion of SOL_TCP does the same for TCP only. Do it for all levels.
 
-Fixes: 222a47a64742 ("libbpf: Resolve kfunc variants by prototype")
+Fixes: 67582bdf5349 ("ipv4: convert do_ip_getsockopt() to sockopt_t")
+Fixes: 52f243f4ff04 ("ipv6: convert do_ipv6_getsockopt() to sockopt_t")
+Closes: https://lore.kernel.org/bpf/179476205975.2199510.5756511034430735330@kernel.org/
+Link: https://lore.kernel.org/bpf/20261112-getsockopt_phase7-v1-2-1eb759dd0929@debian.org/
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/core/filter.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
-index c33e030c62df..b091ce7e0289 100644
---- a/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
-+++ b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
-@@ -74,7 +74,7 @@ SCX_OPS_CID_DEFINE(fail_dsq_reenq_ops,
- void BPF_STRUCT_OPS(fail_reenq_local_cb, const struct scx_cmask *cmask, u64 caps)
- {
- 	assoc_arena();
--	scx_bpf_reenqueue_local___v2___compat();
-+	scx_bpf_reenqueue_local___v2();
- }
+diff --git a/net/core/filter.c b/net/core/filter.c
+index a89c777a3da6..3fc75e5e14ac 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -5877,6 +5877,12 @@ static int __bpf_getsockopt(struct sock *sk, int level, int optname,
+ 		goto done;
+ 	}
  
- SCX_OPS_CID_DEFINE(fail_reenq_local_ops,
++	/*
++	 * This can run in softirq. Disable page faults, so that the usercopy
++	 * check in copy_to_iter() skips find_vmap_area(). Its lock is not
++	 * softirq safe.
++	 */
++	pagefault_disable();
+ 	if (level == SOL_SOCKET)
+ 		err = sol_socket_sockopt(sk, optname, optval, &optlen, true);
+ 	else if (IS_ENABLED(CONFIG_INET) && level == SOL_TCP)
+@@ -5887,6 +5893,7 @@ static int __bpf_getsockopt(struct sock *sk, int level, int optname,
+ 		err = sol_ipv6_sockopt(sk, optname, optval, &optlen, true);
+ 	else
+ 		err = -EINVAL;
++	pagefault_enable();
+ 
+ done:
+ 	if (err)
 
 base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
