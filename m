@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798003582;
-	b=go23KwxMiXJso2Sf0wqCXF7ZAWB29Ux+au/DRBMgSfyt0CwpXBcJfKvUwWZg4Efd92Vu
-	 N5G4y6g+u7hhBcMKzveQxCbaKxFq3FaoOCvUsBxNMYJG0NVL/bBkdfQgtIXSl+m87PC/Q
-	 oo3iakC01RNU5Ok4OHczX3Ypns+8P4hQrLwOGH6S63+hj+u9t60rRAGx+wgTo90sjibmg
-	 /4TRq9XKLJTSSp4wTpN/KI6xA0s/pR01dRmlRfFoUaaD7kzqu+NWuHAWsA05Fbn/SL7Xh
-	 sU0aXXb/nOupugUVmUJIXfrx+HHtjcFoeu3p04nwiES/kys327RlMS9y7c5M/gPIavg==
+	t=1798003824;
+	b=wbmDOCCqUzi/tjnLt/7RGsK1v9l8WQ4sAmwlOKqyu885xDWrW7lByGKv38T/Dm07z1xM
+	 BHweIBmgZce9fK+qs5Btfa5MFdjzBMRfdiLKXqagKwrQdgRw1rMTCbrz+/HcAOFl7uupv
+	 cHVwVELImPXUSTurWk7dj/N6kVvMxM9dfyUtp3BeILI+9lkrm5wdxLqcOcy0S0ysqhhcR
+	 8gluaPvK2AAw7r95oc/Zj4BJ6kH89mO9tdL+9RP4myGMfxAZDQSyZdTWPFysC9AcFcrh9
+	 A4gVWyrRa0mWl/osn99NK0JXW9YdeYa0oPQOLzmWWEomzkJL1pS9dA9MWDTrJF/ti/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798003582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003824;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Dhyc3vDGKICrPJ9RU9SXC6rncxNm6nzS6ylqBMEzXW8=;
-	b=IGS57ZMD++YCVpifyCkPSRZkiH+8iReox9xX42JWNJyUdRY5Hb3p+SFZGxNAzQaMx83V
-	 MwmRUecUI5xbbCaDYx12iLryNUuJWbP7EstXtQiDAjD+L4cwfsv+N264k5nzpPbJTavQ7
-	 fCzjdSHtfDK+odWRNoaVhcgoI8kC/DDZhbT7fbs+aagb8z6qVbaW/ZJUV0YzHUjukcsuv
-	 3+9W2hcigX2lp+Wn46dgnqANtP7WLN4Sqkh7od6Ei4W+z0vO8QVIwiz55Gk/cshaDmEO1
-	 j8DFlJe2tiXZnqnfrI1HFhnI3OONUoIL+eUv0zRBB4AyRIU/f5UJY2ZhLwo0OuLh7/w==
+	bh=74okf1nSkl2HzxBSYqrGbOeoJuIE/5Dmb0Jaleequi8=;
+	b=swlIpDhG4Bdd4AomYnqTKLDZg1C9AHNFZCrJONFQVJp07hFmhVpeAVY1qNXa+hrN1gi+
+	 udieG3JLsRWEeZMIEAPvJv7lsL9L1DsfNvWLcfySmnH44TuQc/dBAP8CIJqsn/ZiRbYOj
+	 o1m5fKh0/UlZ2Nky6JOAvpLIDTgIq/hyrXTqLGLh3SvQ9ZMoOUYXZzLtYrS2uvwFaevdt
+	 mZPEZoJa9t6MAnN8ikLJrTgf7ngVdor6DYsiF95xpBkZ2Z79VO2zhOZiSf+NjAw9dMCeZ
+	 GV6qF+ALyC0XEsO77KkKke7dR4NuJG3QPv0CUf5lYp89PYoCuX52buShmtrV5JRZRfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXarucSq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofekL6kr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CA8606A31A
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 05:26:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B52F606A333
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 05:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXarucSq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7F271F000D9;
-	Wed, 23 Dec 2026 05:26:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofekL6kr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8616C1F000D9;
+	Wed, 23 Dec 2026 05:30:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798003582;
-	bh=Dhyc3vDGKICrPJ9RU9SXC6rncxNm6nzS6ylqBMEzXW8=;
+	s=k20260515; t=1798003823;
+	bh=74okf1nSkl2HzxBSYqrGbOeoJuIE/5Dmb0Jaleequi8=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=OXarucSqlXfutgjcDRDOvIyakxvglgMexVC0UQAeAFZjLMJkM/eEKWxEGLD6KcAcW
-	 c/V88vrl/V9RfT3b4RI1/4EB6loxkLh+1EkwRI0x7fu32eBUj2xfCcbK4GFXFFoJwe
-	 J1UjSh/wdUDLBTl5ZKrPEjY8ax4B0xU/bLnj5jGksQo6jo0nuoS1C/C02wlpOpQK6P
-	 rbN9JWFhDSTHorNz0BRV574NrSEhv/qp4ercQo8KvOJ4gdTQv7t4mkLbp4ShYWlWiH
-	 vXMqAd3LN21u7IlOvmt2DBTGt10rslF4FL6EJ4x09JDlKBFV+IEFZf4lnlqMgNbOvD
-	 CJ+8n/p7w5rCw==
-Message-ID: <sashiko-outbox-285567@kernel.org>
+	b=ofekL6krsTcmJlpmvkuxNCNoHYghz8w97b/rqUx6g87Yzs1bKPCAlxYbfSu5NrtID
+	 epW+Kl7SLC9udGc8EHXl8fvky62xEah/KCdbQIdgfQS0AD/46vsIY5X8/0qufaB0pg
+	 5O2jdOUI9PhWrrM4XZ0rVwJmxi1cBetkYTXBfEQ8wrDHfJ8djqaFg9gkfX02CYzFW6
+	 jWYhTQ4TOTUG4DByncjmM3bvPe2XwzHMIXZ2k8uu2oj405CmWwcvfXhDJChQpd6HRu
+	 t8yewrhe7R1FiaqR+RJdqQMR96xw9odDKDcNHagyFN7JnsMMyPhiMN+95jT5lTtyNd
+	 6y4Aajjk0Vr4g==
+Message-ID: <sashiko-outbox-285576@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next v2 3/6] bpf: Finish instruction fixups
- before queuing edits
+Subject: Re: [RFC PATCH bpf-next v2 2/6] bpf: Reuse sealed images across
+ verifier rewrites
 Reply-To: sashiko-reviews@lists.linux.dev
 To: nullKratos <jorgeekratos@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <62ae0aa42ae478d4bfa0eda5c60ba012092c746e.1798001241.git.jorgeekratos@gmail.com>
+In-Reply-To: <b86b258107ba0508254bf137ba6aeb0ad09e4c41.1798001241.git.jorgeekratos@gmail.com>
 References: <cover.1798001241.git.jorgeekratos@gmail.com>
- <62ae0aa42ae478d4bfa0eda5c60ba012092c746e.1798001241.git.jorgeekratos@gmail.com>
+ <b86b258107ba0508254bf137ba6aeb0ad09e4c41.1798001241.git.jorgeekratos@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,107 +60,144 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 05:26:21 +0000
+Date: Wed, 23 Dec 2026 05:30:23 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] bpf: unbatched single-insn text pokes in bpf_patch_list_add()
-  fast path
-- [Medium] bpf: unbatched bpf_prog_replace_insn() in forward verifier
-  fixup loops
+- [Medium] bpf: patch_image_emit() causes per-16 KiB IPI storms and text
+  lock contention
+- [Low] bpf: bpf_patch_list_commit() misreports copy -EFAULT as bad jump
 --
 
-commit d245cf075ce39dbe51282192ac204e9008f98c8f
+commit 1a5baa9af0c791b229902d5b159eb849d75c1fc1
 Author: nullKratos <jorgeekratos@gmail.com>
 
-bpf: Finish instruction fixups before queuing edits
+bpf: Reuse sealed images across verifier rewrites
 
-This commit updates verifier instruction fixup passes to edit local copies
-and write them back through bpf_prog_replace_insn() or struct
-bpf_insn_batch, and returns a const pointer from the patch list helpers.
+This commit reworks bpf_patch_list_build() to compute jump targets and
+layout before allocating a replacement image and emitting instructions
+into it, while retaining the previous sealed allocation as a spare for
+subsequent rewrite passes of the same size.
 
-> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-> index 58c8cd02eb504..9d914929dd12f 100644
-> --- a/kernel/bpf/fixups.c
-> +++ b/kernel/bpf/fixups.c
+> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+> index d9282998eb879..1f3a9f503f327 100644
+> --- a/kernel/bpf/core.c
+> +++ b/kernel/bpf/core.c
 
 [ ... ]
 
-> @@ -186,8 +186,11 @@ struct bpf_insn *bpf_patch_list_add(struct bpf_verif=
-ier_env *env, u32 off,
+> @@ -940,6 +942,111 @@ static int patch_image_relax(struct bpf_patch_image=
+ *img, u32 *tgt)
+>  	return 0;
+>  }
 > =20
->  	if (len =3D=3D 1 && (!p || off !=3D p->off)) {
->  		struct bpf_insn *insn =3D &env->prog->insnsi[off];
-> +		int err;
-> =20
-> -		*insn =3D *patch;
-> +		err =3D bpf_prog_replace_insn(env->prog, off, *patch);
-> +		if (err)
-> +			return ERR_PTR(err);
->  		env->insn_aux_data[off].zext_dst =3D bpf_insn_def32(env->prog, insn) >=
-=3D 0;
+> +static int patch_image_alloc(const struct bpf_prog *prog, struct bpf_pat=
+ch_image *img,
+> +			     struct bpf_patch_list *pl)
+> +{
+
+[ ... ]
+
+> +	if (!new) {
+> +		gfp_t flags =3D bpf_memcg_flags(GFP_USER | BPF_GFP_MAYFAIL);
+> +
+> +		new =3D bpf_prog_new_image(prog, pages, flags);
+> +		if (IS_ERR(new))
+> +			return PTR_ERR(new);
+> +	}
+
+[ ... ]
+
+> +static int patch_image_emit(const struct bpf_patch_list *pl, const struc=
+t bpf_prog *prog,
+> +			    struct bpf_patch_image *img, const struct patch_jump *jmp)
+> +{
+
+[ ... ]
+
+> +			if (scratch && used + (j->far && !j->is_ja ? 3 : 1) > batch) {
+> +				err =3D bpf_prog_replace_insns(img->replacement, written, buf, used);
+> +				if (err)
+> +					return err;
+> +				written +=3D used;
+> +				used =3D 0;
+> +			}
 
 [Severity: Medium]
-Does the len =3D=3D 1 shortcut here defeat the batching in
-bpf_convert_ctx_accesses() and bpf_do_misc_fixups() under
-CONFIG_BPF_PROG_INSN_RO?
+Can emitting the entire replacement image through bpf_prog_replace_insns()
+in 16 KiB batches cause IPI storms on arm64 and text_mutex contention on
+x86_64 during large program loads?
 
-Common single-instruction rewrites, such as xdp_md field loads in
-bpf_convert_ctx_accesses(), take this path and issue an unbatched 8-byte
-bpf_prog_replace_insn() per instruction.  On x86_64 each write acquires the
-global text_mutex with CR3 switching and a TLB flush (and patch_lock with
-icache flushing on arm64), increasing BPF_PROG_LOAD latency on large progra=
-ms
-and serializing concurrent loads against ftrace, kprobes, and jump_label
-patching.
+With CONFIG_BPF_PROG_INSN_RO enabled, patch_image_alloc() seals even a
+newly allocated unpublished image read-only via bpf_prog_new_image()
+before populating it, so patch_image_emit() writes all instructions
+through bpf_prog_replace_insns() -> bpf_arch_copy_insns() on every
+verifier rewrite pass.
 
-When bpf_prog_headroom(env->prog) is non-zero, len =3D=3D 1 edits could ins=
-tead
-queue into env->patch_list or coalesce in a batch flushed before
-bpf_patch_list_commit().
+On arm64, weak bpf_arch_copy_insns() falls back to bpf_arch_text_copy()
+-> aarch64_insn_copy() -> __text_poke(), holding the global IRQ-disabled
+patch_lock and calling flush_icache_range() -> kick_all_cpus_sync() on
+every 16 KiB batch even though BPF bytecode pages are non-executable.
+On x86_64, each batch acquires global text_mutex via text_poke_copy(),
+serializing concurrent BPF loads against kprobes, ftrace, jump_labels,
+and JIT text copies.
+
+For freshly allocated unpublished images, populating the instructions
+before calling bpf_prog_seal_insns() would avoid the text-patching path
+entirely, and arm64 would benefit from a bpf_arch_copy_insns() override
+that avoids I-cache broadcast IPIs for non-executable data.
 
 [ ... ]
 
-> @@ -1277,7 +1292,9 @@ void bpf_opt_hard_wire_dead_code_branches(struct bp=
-f_verifier_env *env)
->  		 * Don't let the removal of dead code put something else there.
->  		 */
->  		if ((unwinds || (calls && !env->bypass_spec_v1)) && !aux_data[i + 1].s=
-een) {
-> -			memcpy(insn + 1, &trap, sizeof(trap));
-> +			err =3D bpf_prog_replace_insn(env->prog, i + 1, trap);
-> +			if (err)
-> +				return err;
->  			aux_data[i + 1].zext_dst =3D false;
->  			aux_data[i + 1].seen =3D env->check_cnt;
->  		}
-> @@ -1298,8 +1315,11 @@ void bpf_opt_hard_wire_dead_code_branches(struct b=
-pf_verifier_env *env)
->  		/* If both edges are dead, no run gets here. The driver keeps the old =
-target. */
->  		if (!aux_data[i + 1 + ja.off].seen)
->  			ja.off =3D -1;
-> -		memcpy(insn, &ja, sizeof(ja));
-> +		err =3D bpf_prog_replace_insn(env->prog, i, ja);
-> +		if (err)
-> +			return err;
->  	}
-> +	return 0;
+> @@ -1001,37 +1112,35 @@ int bpf_patch_list_build(const struct bpf_patch_l=
+ist *pl, const struct bpf_prog
+
+[ ... ]
+
+> +	err =3D patch_image_alloc(prog, img, pl);
+>  	if (err)
+>  		return err;
+> -
+> -	for (i =3D 0, map =3D img->relaxed; i < img->short_cnt; i++) {
+> -		if (tgt[i] =3D=3D NO_JUMP)
+> -			continue;
+> -		pos =3D map ? map[i] : i;
+> -		rel =3D (s64)(map ? map[tgt[i]] : tgt[i]) - pos - 1;
+> -		if (is_short_jump(&img->insns[pos]))
+> -			img->insns[pos].off =3D rel;
+> -		else
+> -			img->insns[pos].imm =3D rel;
+> -	}
+> -	return 0;
+> +	return patch_image_emit(pl, prog, img, jmp);
 >  }
 
-[Severity: Medium]
-Should bpf_opt_hard_wire_dead_code_branches() coalesce its edits with
-struct bpf_insn_batch instead of calling bpf_prog_replace_insn() per branch?
+[Severity: Low]
+Can -EFAULT from patch_image_emit() be misreported by
+bpf_patch_list_commit() as an out-of-bounds jump verifier bug at
+instruction 0?
 
-With CONFIG_BPF_PROG_INSN_RO enabled, every dead conditional branch and trap
-triggers an individual text poke under the global text_mutex (x86_64 and
-riscv64) or IRQ-disabling patch_lock (arm64), turning O(prog->len / 2048)
-batched writes into O(N) global-lock text-patching calls on privileged
-program loads.
+With CONFIG_BPF_PROG_INSN_RO enabled, patch_image_emit() calls
+bpf_prog_replace_insns() -> bpf_prog_write_insns(), which returns
+-EFAULT on an architecture copy failure or readback memcmp() mismatch
+without touching img->bad.
 
-The same unbatched forward-loop pattern also remains in bpf_insert_sites(),
-bpf_insert_arena_stack(), and inline_bpf_loop().
+kernel/bpf/fixups.c:bpf_patch_list_commit() {
+	...
+	err =3D bpf_patch_list_build(pl, prog, &img);
+	if (verifier_bug_if(err =3D=3D -EFAULT, env, "insn %u jumps out of the pro=
+gram",
+			    img.bad))
+		goto out;
+	...
+}
+
+Because bpf_patch_list_commit() treats any -EFAULT from
+bpf_patch_list_build() as a bad jump from patch_insn_target(), a sealed
+instruction write failure fires BPF_WARN_ONCE and sets env->bug blaming
+instruction 0.  Returning a distinct error code (or tracking bad jumps
+separately from write errors) would avoid the false verifier bug report.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798001241.gi=
-t.jorgeekratos@gmail.com?part=3D3
+t.jorgeekratos@gmail.com?part=3D2
