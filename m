@@ -1,87 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996552;
-	b=czYfKHKtDRHNUd+U4xMCVdDRQURBvcNG74YJF7IleA+JtojtqOLx55JX3ateo8hb0pzD
-	 1LoQQcnrFwFi0ybaZImLs/M9vNqB+nl0s2UwzIIbnYSbZK+57J0fU7rUcqIoLhpPc9qTJ
-	 /HavqW/cEVbXFQEtE8s7VAIk9gYSgX9BaEohgEEDyF2Heo8IkMzGi341hQyO9MhvhR0ak
-	 /5z3pmQMYnnjaQ1HYm4x0KEDGz07uEb8hEFXMCPe5M+BzNDG3BVHy8/3h6L0nDjbjnGqV
-	 vO2xuDrccOhAchPH0AvIuLabNbxziI2dBJVtjWpMsA+rofeLeVN9sdbTSv3RrbJetRA==
+	t=1797997192;
+	b=SuRJvEj/xwhgbvwOG5GjCBcWm2s/QtUp42KzEFZnO02AFRtYY45rGBMVqan+L/WL1/PX
+	 vmhs9NFXbWWgP4lHdow1E2Q7zXHEdAKf6b8IKTMkPBPrR/hD8zrN3ptA8FxhEP2xjBrEz
+	 bOoXKDN9sf9chRKlZ7zRHPQm3ptdB/QMybL6DUI1uW2TbxM24gpg1x+rKhPPFITUXsUd8
+	 1oo4XP25rIO4A7p1iY1G8iga+z7Za1TpK0Gw8psd5tXP0Lj3UD0gMuuh9xe0DQ5QyhEsU
+	 abPro5f+6jlAmqzpHUdRCR6GGeTTj+ppRofEoaks3nVw3SiRD1rUy18sbj7ReVJWv1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997192;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=L3cdUXq/XUIrcVj6XR4CcwZ/1xFVzKzQudlV5c60dMo=;
-	b=t7GPMJqaQZM5essJQBi9rY5PckA+YoJsPM3C5HnOit4VsgaQqUhKg5bv+TppK3/fhufs
-	 V9A5bI+t0qw2YkBkBKXOWDg9+TDnKTX/9VkRcZDQVkcr1tCrsny88a5THvgBfVo2QwxhE
-	 xrc0VStYRkbF8mHXdTbd6Mv/QiFo/mehYTp0mjwpswOZ8AMa/eNwwy2AReEwLnO+L6D0A
-	 aJr+NYQ9NEUgVvLgf/BiinT24z8WM4wbq9J8axX36em4Y/z/kEHvrA9m6OFVsvqOOuCY8
-	 D4OkJWwAMBrdYcKHYRhuT/F+8H9Cz74zAvk53gjPlj7r1x6E5kdIU+q9ip2kIVsoXEg==
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=OjX9h3Zkq3vtquWRS4ps2T3CfRfgkNolMb47cxYb7u4=;
+	b=p5T1/LS3CaNEQFkpLe+ni0nz+H3bQR6wVsBvg5Qse7BnMJs6VPLeaXXeU1eZ/GxRF+1y
+	 OUMlMO7CFnwDtott13hzDUjgMkiJ2AGw0LsOOZp4vFpZ8OC1hVsyoiR0OxRpbj9yPqTfK
+	 Xyd+k4FEQI719fZ0e9C8M1wd4/8YTkjfhbevuaxW0elNn1ZBp9IYawwBYQClbCO1jFk1i
+	 BBTseDr7wkDAqeSKF40QMxXS9Z+SIk+oBhJBcTqVbYZ64H4aqoZQefe1prexqp+63cvmE
+	 g0ExAP2RdUPxD0QJnvT+JAIVm/8OU20vzodQAVX6iDSrserKfVCI68K4I2ySWhr/80Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FmkyGZYu;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44159606A31A
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 03:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44159606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA20606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 03:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BA20606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so1735392eec.1
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 19:29:10 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=FmkyGZYu
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ffcf1681so2011602c88.1
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 19:39:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797996550; x=1798601350; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L3cdUXq/XUIrcVj6XR4CcwZ/1xFVzKzQudlV5c60dMo=;
-        b=SmsBG4uHKhtrRmfRsKvPH8xGpKoWDN1Sog4FHiUzp525nhm/Ir8ra4IV7uTyonU3Mp
-         5/CFavUUJb/FOlL/xx8oACkuBbutJfuF9X0TN0RoA09PBsO2eQgckxJLv6oiHdDypZTe
-         IqgeSNrJoOSjVR76FRuKi2ME4umKxzbepExKd/8rJfQPZEGT37SJYjHknSOOnncSmkUk
-         gcCvTynu24DW7TbXVcjKouc/ef5vEHaP8F2aoCrDxWyzWDjvddsjJLQDsshiUcAtsAWs
-         X1kxDSr41qyv5vifGy6Zh2zvSJNBUv8rWrcfEw+5KEZdx9eYkRCjhBN3k9QcKLz2rEBr
-         0/mQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996550; x=1798601350;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:subject:references:cc:to:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1797997191; x=1798601991; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L3cdUXq/XUIrcVj6XR4CcwZ/1xFVzKzQudlV5c60dMo=;
-        b=H9cc9K/cqwY5IcpTT7cWZ0mPYOMhTJw3OQ0mIS5p1GOhmH+Md3xdKNgfWuClWdCIlD
-         SwobPtS8wh5RBoPVgl9IXDQL2uQif1niAudoCVDraKDeMosuMOZQSYPeW2asCUJg2qTq
-         N4cXnPg9wjD6B1shERAiJKb45TtGWrs6ALPt3j7caK+wsWSPIJIKrvN6ZGbdW8FHAUbc
-         y5JT1cRoUj6CjDQ5cFUlVNHOJsLuzNcCU51xd11W3dGXG9WsOHDaFM/q+cRYKZT+NUir
-         UVRCsSZ+Xk4XbstpcW/Z+xgo0UbE1ztruYMNsK8gD35m/jhhV2yEU4RrFmomrY7LIwHa
-         6sJw==
-X-Forwarded-Encrypted: i=1; AL+hErEqLZGVDih34jviqn4RffvR4378L+pN44xZtT8R84yULeO3SGGJHPEmdtsTvSRo9fjjEss=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAe7ykI9bXnmZ/Gif5cp9FZCsHhkYMg7GMuZzi7+XC6pu6GSNX
-	UcLRUzRgCPhDNfDrqQnBxwo/7FJ5j2B0wo5KyAIMnVhDUcqzclREpuqhYOXSBiOxKHk=
-X-Gm-Gg: AZFdTZcQpmKA2JlYm9RAIN5EPSfljkmcVa3eUx7pG7pLUZto0noz3Up3CzsZ1bEWwz0
-	nEdn1TQxoibRqbneNJaknY8xnQogKVMYnXzmc/qWbUlpeuioUj4e1y2ES3Ynf76eFzb6EAzBkNT
-	J0sX69XQPCEjJQ6xBYdavzJZF2TvAmlUke6cU1a9sOupOz1EBhn0RZ/SnAKuWNW+zSaoIs52MUz
-	jobe8HEksSV83RjiLjwFkmMdefikCXZwa6vzhBcXcDGAXN2J3286nuQ/LRq8Ivto/p5ew3qbtEi
-	sQkALFG/dN/tyXBZuDqJlavFYg5zUDByTii8sXs3QFZDuGktVjriq3gqNN/qE5CFVjWfx6LeXjk
-	3BxrUjbZESsdVG3AcIVJgsghrOO6FdYNMVeBqThoLIpP6ltTSEKYJpr1LeTEgE9CJB7GCyr2Zcp
-	lmGQPj/TJH6tIIqKwygdfSX6pASr0O7NaHSIAx2G5UX74jYNuBzr90DQWc8DqXCEeL98KRocMck
-	PeJq8upnjIiFPMtbcfXizMLbGxKAJkM+vgAVZjm5bzy28/fuvNW0eLaKlS0NjdI5mTGZeJTsOuL
-	yvMJoDqm4rOpWyQwJi5gfeq0rsvf9KKI+BbTLSxdNTtvqAwnTcCHWpoSyx6x9zNxadGWkiNs+O0
-	uE4inLfGc3SR/1uTzbgT73ftyosptBsQznaA5XSKfHfzwI1FVBVZZtH99ou7fLo8tFm02Iy/sbA
-	nlprT3FLEYWsctxrt5EA==
-X-Received: by 2002:a05:693c:a8c9:10b0:387:2e08:8085 with SMTP id 5a478bee46e88-38b27972180mr3772960eec.31.1797996549679;
-        Tue, 22 Dec 2026 19:29:09 -0800 (PST)
+        bh=OjX9h3Zkq3vtquWRS4ps2T3CfRfgkNolMb47cxYb7u4=;
+        b=FmkyGZYuGtwmcUzo+J11h53mBbKoAFpx43vE9Q/wIAHRpI5XW+TYGxkdM1Cu7ztmEK
+         Zco6qFq+adBe08l1Se0qp6Q+ZTEclMczPZZQWDbHQpX2lfOiYQUPinnRvACwx6j7sDHQ
+         NfRMg/6hAdbZ8D2qrVJ1+lzPYUjvnp0HSusWbxfmw3aEvmDTH9aQ2Lxo6kRiWgp3vVw+
+         2yqvnEnsoj5n9CBPNWSX2s/SN3hWi6vMcKxgmS98K0f8hZwur1OG1Pc1uhkh4qA5f35h
+         fn0Uf4tR+aajpeNY7MaRWW5eysjLIV7yWgSoSgJrZSjQBh9uSXqaU0YYFgucAV3yKzlg
+         3D2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797997191; x=1798601991;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OjX9h3Zkq3vtquWRS4ps2T3CfRfgkNolMb47cxYb7u4=;
+        b=wfNrjEGH7VbGjTlwayCGv0VGIAavmJ3c7uvSoiurCOZsaYICk6TtjwDVMNPHND0GuR
+         KmMFuECxFVKmGprMlfgw01h1SO6L3QZ3+zGBVDJ9oXD1MwNBtl6E/3CgVBytdS1ST2Wx
+         iczLFlBqLsunzxCyVDBuWc03plcHBs3BXnY0n3rhoYdEM9ao3P2YqX/Beo3SrKPHR589
+         jpZyu9+bOzVkYL229AoE5vwGwAM3uFbNPsYjKDhGD2gVziWiMtiSVYr/kRsd2uT/8Lzb
+         PDN7tPF7e2EvqfGBFJNZ1nxtSKlIz+Wsp3GCForrcb+WnlCtZuRXFhpZXEtO+PzC0XVG
+         IDxA==
+X-Forwarded-Encrypted: i=1; AL+hErHHRU4/oiZZDDKqO4O5FufP5mO1iGXnuFAKC8nkBvPwBQS95ar5MLAvtqUI6Nr9mOWRqyU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDg77WT0o003snizZUkQrqn97YIyzGSvU8QJMi6P7E5mD3fnUM
+	B7HDjEppqJPmtwGSiOqSb1mK94HlZ93uawSkt4TGkk3rlnjWBWRo8NXF4jfZaGwnBYs=
+X-Gm-Gg: AZFdTZf487aKcf/p81xzZFwyd/G3FYICFvSxCFombLPNFuzTxIaNRsOfE32VOcBzMbm
+	/1VGXVYgZCk97b+5foyrrKf1NJ81P4n7BAlHB1NbkaZlVSzNwjz4JJ0IRzvAkBd2xKuJ6gsePWU
+	hRoaEInjModdd2owlEIkyXyoLXvX4WFoCi5SyP0XRNlxC1E53RCigfpFLoRIdBGm5AgsuZJXGIU
+	6lWvP/YCupjbyM2pG0k9B4XbSqae2Qg73tU8KaiCM4dCZxwWRYZahXpJqAPt5haXLDk5M7qrue0
+	k4eLr4bzNc9fe56kWUBSxJ7RFLf0mY/0gL/aSmhZ4DpbkiT70uL9iWZtHSKh4Cv8/uqL0Z7rnle
+	hsUopK9bdP/XKLyZaRaYUD/o5sTof4hzFO9kNaQhfqtuR/BbS7HWzplK2Iv7tUF8hDITdvFLnBt
+	pIr6AUCjEtWKOJpWTJZ6L+F6VLDqmwp1job9FC44YC/3ojp13xIuSudl7udEucuIa2QF8J9x1r2
+	qgWvWnYu/goj6ASBIQVZjhhPm6rHCMH0QbpiIcitNJ1yvoQKa06yaRdovZk2UsCkYzRXBHaChVj
+	zVbZIjT08D0h2i0Ktl1oaOlbHjjYFAp9n0SIjC9SiZ4eSkc+GiZ5dvTGfGD+S0PccjfDcNOh8Yf
+	IAAAihBNDdzpGmPGEvEgrxI6ZgUBpAqdaj5sfd3UkM6Zwzg+Kv+69D6CuTlZdI2LvEZrm+BbA
+X-Received: by 2002:a05:701a:cb8b:20b0:1c8:2aa:425 with SMTP id a92af1059eb24-1c9b8e1439dmr3859762c88.12.1797997191468;
+        Tue, 22 Dec 2026 19:39:51 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c46ccsm37393507eec.28.2026.12.22.19.29.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 19:29:09 -0800 (PST)
-Message-ID: <47bba591-07f4-439d-a049-5e670f144b10@kernel.dk>
-Date: Tue, 22 Dec 2026 20:29:08 -0700
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm37831921c88.7.2026.12.22.19.39.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 19:39:51 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Pavel Begunkov <asml.silence@gmail.com>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Yun Wang <arsenova@a7snv.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ John Fastabend <john.fastabend@gmail.com>, io-uring@vger.kernel.org, 
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261219034738.2729132-1-arsenova@a7snv.com>
+References: <20261219034738.2729132-1-arsenova@a7snv.com>
+Subject: Re: [PATCH 0/3] io_uring: fix bpf_link release deadlock and loop
+ task_work wait
+Message-Id: <179799719037.13110.1515211093001580428.b4-ty@b4>
+Date: Tue, 22 Dec 2026 20:39:50 -0700
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -91,89 +106,33 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: w1355457260@gmail.com
-Cc: io-uring@vger.kernel.org, asml.silence@gmail.com,
- linux-api@vger.kernel.org, brauner@kernel.org, bpf@vger.kernel.org,
- auxcorelabs@gmail.com
-References: <179776880693.62062.447167484027149051@gmail.com>
-Subject: Re: [RFC PATCH v3 0/2] io_uring/net: expose sockaddr filter context
- for send and BIND
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <179776880693.62062.447167484027149051@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Sun, 20 Dec 2026 04:13:26 -0800, Zixin Wang <w1355457260@gmail.com> wrote:
-> Hi everyone,
->
-> Thanks to Jens for the feedback on v2.
->
-> This is v3 of the RFC. The cBPF admission filters expose a sockaddr
-> context for CONNECT, open_how for OPENAT/OPENAT2, and socket creation
-> fields for SOCKET. The send opcodes and BIND can carry a sockaddr that
-> filters cannot see.
->
-> v1 exposed the SENDMSG/SENDMSG_ZC destination and BIND local address by
-> reusing the CONNECT layout. Review identified that omitted msg_name and
-> an explicit AF_UNSPEC sockaddr both produced an all-zero context, that
-> some protocols interpret the sockaddr family differently, and that SEND
-> and SEND_ZC also carry a destination via sqe->addr2/addr_len.
->
-> v2 added an extended sockaddr context with ADDR_PRESENT, but also looked
-> up the socket family to derive an effective family. That lookup ran at
-> submit time while the request file is assigned later at issue time, so
-> linked SQEs or fd replacement could make the filter and the operation
-> see different sockets. Protocol-specific family guesses could also fail
-> open, for example IPv6 UDP vs L2TPv6 AF_UNSPEC or dual-stack SCTP BIND.
->
-> v3 drops the socket lookup entirely. The context describes only what
-> the request supplied:
->
-> - family is the sockaddr family supplied by the user (zero-extended),
->   not an inferred socket or protocol family;
-> - flags carries IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT and is set whenever
->   addr_len > 0, including addr_len == 1;
-> - addr_len records the length of the sockaddr copy used by the request,
->   at most 128 bytes;
-> - port and address are populated only for AF_INET (when addr_len covers
->   sockaddr_in) and AF_INET6 (when addr_len covers the 24 bytes through
->   sin6_addr), and are zero otherwise.
->
-> This keeps an explicit AF_UNSPEC destination distinct from an omitted
-> one. Because AF_UNSPEC can still carry an address that a protocol
-> interprets (for example IPv4 bind or L2TPv6 send), filters must reject
-> families and layouts they do not understand instead of treating zero
-> port/address as a wildcard or connected send. The UAPI comment documents
-> this; BIND has no valid address-less form, so filters should reject
-> requests with ADDR_PRESENT clear and still reject AF_UNSPEC/unknown
-> families when it is set.
->
-> The context covers all four send opcodes (SEND, SEND_ZC, SENDMSG,
-> SENDMSG_ZC) and BIND. CONNECT and the size/layout of the existing
-> io_uring_bpf_ctx fields are unchanged.
->
-> Known limitations: non-INET families are family-only; AF_UNIX paths and
-> similar data are not exposed (unchanged from CONNECT). Because the
-> context describes only the request-supplied sockaddr, filters cannot
-> restrict SEND, SEND_ZC, SENDMSG, SENDMSG_ZC or BIND by the target
-> socket's actual family, type or protocol; SOCKET opcode filters can
-> restrict socket creation fields.
->
-> The changes were tested in QEMU with updated local liburing tests
-> covering SEND, SEND_ZC, SENDMSG, SENDMSG_ZC and BIND, including
-> explicit AF_UNSPEC handling and short/long addr_len boundaries. The
-> liburing patches are not included in this series.
->
-> AI assistance: an AI coding assistant was used to analyze the v1/v2 RFC
-> and the review feedback; the changes were modified and validated
-> manually.
+On Sat, 19 Dec 2026 03:47:48 +0000, Yun Wang wrote:
+> Since commit aa001b5a2660 ("io_uring: put request files before posting
+> the completions"), __io_submit_flush_completions() drops request files
+> with __fput_sync() while holding ctx->uring_lock. io_uring files are
+> still deferred, because releasing a ring takes its uring_lock.
+> 
+> A BPF_LINK_TYPE_STRUCT_OPS link attached to a ring has the same
+> problem: bpf_link_release() runs bpf_io_unreg() synchronously, and that
+> takes io_bpf_ctrl_mutex and then uring_lock. Dropping the last
+> reference to such a link under ctx->uring_lock self-deadlocks inside
+> io_run_loop(), and across two rings it is an AB-BA lock inversion.
+> (patches 2 and 3)
+> 
+> [...]
 
-This looks better. Since we're in the merge window now, a bit too
-late to look seriously at this. But it's in my queue to properly
-review and test post that.
+Applied to io_uring-7.5, thanks!
 
+[1/3] io_uring/loop: check task_work_pending() before sleeping in io_loop_wait()
+      commit: 70cd010f372233edf428b085b96a17b889ca88f0
+
+Best regards,
 -- 
 Jens Axboe
+
+
 
