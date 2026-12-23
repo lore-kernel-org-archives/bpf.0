@@ -1,79 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797986060;
-	b=hd5gySGaq8d5sFNmeHipvlDFxjsajG57E12NB2mMkGdHKCW6QCY7SYEX1JKbmikiVsOy
-	 ZXCNGUTia7sJ8gWTSiUouF4X6Fqukjf1t9MEabs9nSVzAhCK17tvqDn39A4tILOCq61ac
-	 InpQHcSRQfCX8MUsoHm3TOqCZpbevMobTj3CfhWNFYLWF2tHnb0+XrET2ekhY6PUSqx53
-	 xLNSXF0q829s7G7YAV01JHKcefs3KHtULw8HYV4XBSwzKxRbrlRsXGHAe0krerQAUx8oQ
-	 XuxMrM5QabRlAZKqSaFWj4nDORd5FYCiDBKEzSNxTrRFK+l8ChMSScyR/r9nJs+i/eg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986060;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DIksOxsds/UZo6ixliIbqaGVW7byAO0JwMG4qnyfnGo=;
-	b=iIOaO6nBwzBzj3E0QhtS/lq4lBH3Y1AZXUVStkijK1T2nq02KMYeQ1pD4VnVcbcgQJ0H
-	 rLtUh9867rSGzhtJFkp2MbOT3N7b/Lfs8YW2bze3G9zb2C8T0UBen8V3+6Ix3Vy4T5Tbx
-	 qZMVXfxJK/q8A5nX1qMmBFRI1bMhwh7xJW3Fc7gZWib2KGmdIzrliCuVcGYzT7nYeKgLa
-	 gUAD8SjnBTeqbScKIt1EHLYhKtuGGUqcQj6nns9TdDXVYwYWxap2pz7I2rWHcPYYflf7H
-	 E+bX6sRFXAbDUWTCg2CNc9gYgu40Z3HoxKTB22l4jMe/o/9ISNnspoy/5bkB/v0CfZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EULxL0r3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17FA360A2603;
-	Wed, 23 Dec 2026 00:34:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EULxL0r3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797986059;
-	b=W5YltajDX6pYg/7rLTQWN5fs/wtlPzn2+wjOvpYpzeckNIWR7HO7X5EFEQOoH6BplcOa
-	 4Z/5rdsy6vglr4TFD449cxW3KjZL+p+ef4QM0dGTJaeFB1IyFC64zXuEb2CQaLZR9ZS5D
-	 i/XYdNJxXiDRy97lRGIIdd++edUSSksooeVSh5uUzyz29um4mxDGMEZuJkUg5T+fK2b2+
-	 WGHk+9TCwF9pvyGmp23sS/Fgs0SNTiKX1X2EDszC7Ts8kE3bn+83omhL8RR+BHJ9yI0PC
-	 2jhBXkXu7jV8whHPpCn0Bc2D5rhsbKQoLYM8UQxVMwYhIOFCMkeFaA4PpycBkoyM1Gg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797986059;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DIksOxsds/UZo6ixliIbqaGVW7byAO0JwMG4qnyfnGo=;
-	b=b9hrzvHKcNlf5ROVUYQPujZPVrEfLGRRQmFOB6K6CEjSu6i1Guc576LxN03WbQJSs4Db
-	 9h96avfB5uN20WszjHh0LFnwkKt9b+4zrxieLcTE9XFHGrCC4EJxo8sCbFm0ZP9girUB3
-	 mortAB1aj1TTR8BrXM7tmqTFUY+zXdNea2uSNkdP7tQaxFPBxpAzq/XAJSHXBq0qVobrL
-	 9kDEzgCc6H/8Y3+nyWUOUsRajyly6SQcWc+LsRfixjqPP4ZfWaLfFwHEItWaKZHJMAcXt
-	 r8xv03T7V3YPyMdmfev8h2mcPPm9ppDi/XKS0YjgqPSksIkpLDW6Kt0Za0GnHbEkcjg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797986310;
+	b=cYTtrOiz0CMAm5fEfJmLJlBZdzNSjq1pp6+cTbazayqsBFmyXwFGAO8fKyEtVAaBOgsN
+	 34EBuoFbW0f8SgjzWFLr9Vpwtg00BIN4nbe/mh/lfLqz8qJiRzq1Q51zIg4IIuTSXWO94
+	 z/IzpVBZ936U6SG2beXOitHulVCAIIeUBY6JOi9ygl/vD4++VIdZW708fWtpUmqH2Snn2
+	 rUpAR+I8aNMlRGMBjq666JRJR6sEpLPN7tioc3ZfU3/LOPsNAVD5rm+5mnItiqCcKmqTD
+	 P8Q/WRZ0Mxhr7GqiP9z76IBcr0CKGPLFZnG9dJcCLsHdrAR97ROkxKIDh//JsjD0S/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986310;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=3qBjSt/lIT5h5AArEWBcZiQry8JBeVkr+arVdZjy1OI=;
+	b=j7xvmX1b7EK3sDqXEP/Jz92MTG8BtgN1MwZF2O5YBym65sVDK3LnBheveBSbijZ/csSw
+	 +3a43BHE0pQ+YKgJNde5U/MAuTZkzNCyjZ8JyRQwopXahViffd7yMqSnrSQXGuvDyl/RD
+	 MIlDOG+XcbQMG3FKyTWkVTqLaxtFFEwy4Ca5cRRZVRWqgDjLHhcEmGsjcVCrDLeqx4Jou
+	 B6YTlDNiUE1plS9QUaaQt7KAZESp7VPzCwG31jIYNIKcYM46WxV6Q8qHB9SX2XmbPORsC
+	 pkIFD2C6d5UF+NSv3jG3PKqJptBv6wrG8OCYK5m90ANohSG20MR7Ce+5X98zi8oOlNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akC8wrLO;
+	arc=none smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 06A911F000E7;
-	Wed, 23 Dec 2026 00:34:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797986059;
-	bh=DIksOxsds/UZo6ixliIbqaGVW7byAO0JwMG4qnyfnGo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EULxL0r3PbSWLzqSTvD6qph+RvWLgWW6NkDeN5kgAmkesUzgKuVbu+BnwUyat71iE
-	 iQmp+CRvGdfaA9c7u+tdzUn+dkwUWxsRzyFxLybniG3t2kGM1z+4PMT4eP4Vpg+I9X
-	 dIAbBH0sqhD6jOYFiK/MkY2dZKN3PE9K+b5XrZfjaLxBv9mlSi2KYasorilBl0A8Qt
-	 +oxRXI9qYYnh8DBV7L50JZm9ewDk4phQkqJA1x0+R+xZ1DPtNGM2eVQr/fxsIf4jFF
-	 gjsBFL7e+gNgXoIeKZAAkbzQR3tBJDvFX6mmjaKb1uqLADeZ/TV1NAIMSjn3CGIIen
-	 GjFjIblCmCLQA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 57E8F56C92;
-	Wed, 23 Dec 2026 00:34:18 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 00:34:17 +0000
-Subject: [PATCH net v3 8/8] net: ethernet: mtk_eth_soc: gate TX on per-MAC
- DMA ownership
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 740A3606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 00:38:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 740A3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akC8wrLO
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7db7f87b82aso399077137.0
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 16:38:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797986309; x=1798591109; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3qBjSt/lIT5h5AArEWBcZiQry8JBeVkr+arVdZjy1OI=;
+        b=akC8wrLOSVpxucYpUd36YRa7jtNzYBz4YAgDbzMhZ1N6OUYlowG52TLIwvv6FS8Aon
+         G1+hh/hdzSXtwvyeiHjFOA2sRXkTaW6biH3VH6npF2nBvU+xO78rxaR7mViMi9zan+X3
+         cMRJrEnJVnbu8U8/q9JKwOMnD3PSAfF6mdOEZ31XA60BIc0R2Rzhpv5CU1wA62eukK6m
+         jDfVduIHli7l4c8DGi5wr3ja/Mi8irQ35b0ygXaD2RAKkuGMFH586C6Nze65e8mVRjkv
+         sJpwMBa0jBiuMzv+HiUEsaMuQwmCPUhiZGlRw+sGlZY5jB8yvHtsK9kBs6k+LS5FdH4D
+         whSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797986309; x=1798591109;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3qBjSt/lIT5h5AArEWBcZiQry8JBeVkr+arVdZjy1OI=;
+        b=DnmzNvmDX6V2AIYy4PHGAlx0oUT7JXe1GvSTFRM8otJYzU7ofJi+iUnOAGlO+0W0yY
+         gDAHxTChZF9x06LeS/WvF8SDURNelvnNM4Z2KXjaRhKIarTP54pp1sLqUrb2PSUTTT6P
+         FBy+W+VAS+EdR9FxaTxdUqrEUBu4w7j13lSedSANecSrLv8rHw9bbhuGCjeLIOubZGU+
+         XuU2YBIJSgrUJSrN8r8Fz2nsFlMqxoaY71jRv9kqvPwbXCvujQynqSRoylQE3K0RyDru
+         G49MPI0wnMMqnC1Ggaj6zSc1nTKeb7um720tTH8aNqxm5rzjfYlwHFnoxIsWCGs1PyYO
+         OsOg==
+X-Forwarded-Encrypted: i=1; AL+hErGPBw45CC6pOFKyJcFr67dcQ1u1urg0somYNq5qIxLHEYq7j9nuUOlsv/wxWd972aKptek=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuaCZRffpYlGn7cwh+6t2yI+P3mDf9lFUAAwtvQJqnezRr4Gf3
+	KJEx5D74SdAuT58gHds5jF7CQ5UsYBY9PE1lF4SycfkCH8CCHWmFayLE
+X-Gm-Gg: AZFdTZfYl2VuOMBphc6rI7Fw89xeSMsKjV8mn0ZdPZB1bYU8j0s09zpFinRrfxn6LPP
+	mdSORiuyJWEVpnRGkbF04u3zMJ5t2LjDbV5kQc3cEkclxux7/VS2BMnf9XVa2AsnZunWqQC7IBf
+	0PswAsZmQ8m06aDOVEuVXiuijPVWd01wjm/ZJMlDGvkYaShIy74eAyslDJl6CSrAPtcX65/TARV
+	YXNcQ1TdQ+G25cw+COLx8dIfvP0FCx8KPO5hun0bQAvjAqGg+2mQTZ52CrR2Dxn/GRPHn7aJX5v
+	XgHO7yOt9NKi9MOidCycp3zYa/A97Gb752W7zOpuwWiDao7f5VU0g3EOiKp0uw9I+LcsC/Nyj4B
+	KbFAFtmugzT7kj+1CDZwWAnNO4KUBAW2S5iOSQxuE30AkxDSTzON8MYGBZLjNuTN3TIEdO01Myr
+	IBd4Yrl0agsd9bW8RkhhqVjU9DIX+MQoMhRCtJIIe+mDpefdocJdTzc2RwlrZY9810FCn/H0a8F
+	5W+85TE16MoRF9CFO5lAfx0UZ5vrBZPFTOhTBNm3FQvPunAwZmgYvUrmpZMbTuI5o3q8ZM2KO/K
+	4O7HqKgb8GUzUOyymWEf8HWOTKtxWVqzNDatXtupxQqIwQeg8gTFjtvYu7Yr+5wlvUHJAD/AlhY
+	qFCFz95f1iGhAnZHC+HX1Ln6TdQyyrZt1r8eojRl3Aer2deqJK2ROzKYNkCThkwc/AA78yXjMCw
+	==
+X-Received: by 2002:a05:6102:3e84:b0:7dd:8006:bade with SMTP id ada2fe7eead31-7ddbffe4f04mr1300763137.7.1797986309305;
+        Tue, 22 Dec 2026 16:38:29 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908f8bd3sm3893399137.9.2026.12.22.16.38.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 16:38:28 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 16:38:25 -0800
+Message-Id: <DNROY9S7E74R.3OTQO0H6W9ZWK@gmail.com>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, <bpf@vger.kernel.org>,
+ <linux-parisc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH RESEND bpf-next 0/2] bpf, parisc: Add support for
+ BPF_MOVSX in the JITs
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Nicholas Dudar" <main.kalliope@gmail.com>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "James E.J. Bottomley"
+ <James.Bottomley@HansenPartnership.com>, "Helge Deller" <deller@gmx.de>
+In-Reply-To: <20261222-parisc_bpf_jit_movsx_20261112-v1-0-6ac19397562b@gmail.com>
+References: <20261222-parisc_bpf_jit_movsx_20261112-v1-0-6ac19397562b@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,218 +109,25 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-mtk-eth-resource-fixes-v3-8-1d01af3e6104@gmail.com>
-References: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
-In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Russell King <linux@armlinux.org.uk>, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>, Sean Wang <sean.wang@mediatek.com>
-Cc: Frank Wunderlich <frank-w@public-files.de>, 
- =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- John Crispin <john@phrozen.org>, Michael Lee <igvtee@gmail.com>, 
- Stefan Roese <sr@denx.de>, bpf@vger.kernel.org, 
- Piotr Kubik <piotr@kubik.pl>, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797986055; l=6030;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=WUFugzGSU5BafqyLvZrGLhmHzi4gtPvTskE9TtrvzHg=;
- b=c8YYZuG8zrUu9Wer2HeVZxIP+LRbT62sLfOfjoRsCmQt3z+N6/0KwJGTRXUK0m1RtIpz4oZsJ
- /+O3ZOC4Nl0AbReW7RZEaMhrn/mdIRkm3gRAJ+ghvbPAq0D7W+CKU/u
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+On Tue, Dec 22, 2026 at 01:21 PM Nicholas Dudar <main.kalliope@gmail.com> wrote:
+> Tested under QEMU on a 32-bit and a 64-bit kernel, with test_progs
+> built as a static 32-bit binary with jit_insns only. jit_insns/movsx
+> fails without and passes with the patch for the respective JIT, and no
+> other jit_insns subtest changes. jit_insns/helper_calls is left out on
+> the 64-bit kernel, where it does not complete with or without the
+> series. Not tested on physical hardware. The commands and output are in
+> the patches.
 
-A reset can stop one MAC while another still owns the shared DMA
-rings. If the stopped MAC fails to reopen, mtk_poll_tx() can wake
-its queue from a completion on the other MAC. The core closes the
-failed MAC shortly afterwards, but TX and XDP redirect can run
-before that close. The failed MAC must not submit through its
-former ring ownership.
+Helge,
+could you pls review the series and test it on hardware if you have it?
+On 32-bit and 64-bit kernels with CONFIG_BPF_JIT=y:
 
-Set and clear dma_user under the page lock used by both TX paths.
-Check ownership after taking that lock, before touching TX ring
-descriptors. Wake only queues belonging to MACs that still own
-DMA, under the same lock. This also keeps a stopped sibling from
-making mtk_queue_stopped() report a full active ring.
+  ./test_progs -t jit_insns/movsx
 
-An AI code review agent identified the half-open TX risk.
-OpenAI Codex (GPT-6) assisted with the implementation and tests.
+With your ack I can take it via bpf-next.
 
-Reject a busy XDP ring before taking the lock, then check again
-under the lock. Avoid taking the lock on completions unless an
-active queue is stopped. Pair the stop and completion barriers so
-a concurrent completion cannot strand a queue.
+> base-commit: 0021f17128de5dc0b19f1a523f448df2440d8088
 
-Fixes: 656e705243fd ("net-next: mediatek: add support for MT7623 ethernet")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 64 +++++++++++++++++++++--------
- 1 file changed, 48 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 503651209071..191791221789 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1773,7 +1773,7 @@ static int mtk_queue_stopped(struct mtk_eth *eth)
- 	int i;
- 
- 	for (i = 0; i < MTK_MAX_DEVS; i++) {
--		if (!eth->netdev[i])
-+		if (!eth->netdev[i] || !READ_ONCE(eth->mac[i]->dma_user))
- 			continue;
- 		if (netif_queue_stopped(eth->netdev[i]))
- 			return 1;
-@@ -1787,12 +1787,23 @@ static void mtk_wake_queue(struct mtk_eth *eth)
- 	int i;
- 
- 	for (i = 0; i < MTK_MAX_DEVS; i++) {
--		if (!eth->netdev[i])
-+		if (!eth->netdev[i] || !READ_ONCE(eth->mac[i]->dma_user))
- 			continue;
- 		netif_tx_wake_all_queues(eth->netdev[i]);
- 	}
- }
- 
-+static void mtk_tx_stop(struct net_device *dev, struct mtk_tx_ring *ring)
-+{
-+	netif_tx_stop_all_queues(dev);
-+	/* Pair with mtk_poll_tx() so a concurrent completion cannot
-+	 * miss the stop while we miss the newly freed descriptors.
-+	 */
-+	smp_mb();
-+	if (atomic_read(&ring->free_count) > ring->thresh)
-+		netif_tx_wake_all_queues(dev);
-+}
-+
- static netdev_tx_t mtk_start_xmit(struct sk_buff *skb, struct net_device *dev)
- {
- 	struct mtk_mac *mac = netdev_priv(dev);
-@@ -1815,12 +1826,13 @@ static netdev_tx_t mtk_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 	 */
- 	spin_lock(&eth->page_lock);
- 
--	if (unlikely(test_bit(MTK_RESETTING, &eth->state)))
-+	if (unlikely(!mac->dma_user ||
-+		     test_bit(MTK_RESETTING, &eth->state)))
- 		goto drop;
- 
- 	tx_num = mtk_cal_txd_req(eth, skb);
- 	if (unlikely(atomic_read(&ring->free_count) <= tx_num)) {
--		netif_tx_stop_all_queues(dev);
-+		mtk_tx_stop(dev, ring);
- 		netif_err(eth, tx_queued, dev,
- 			  "Tx Ring full when queue awake!\n");
- 		spin_unlock(&eth->page_lock);
-@@ -1846,7 +1858,7 @@ static netdev_tx_t mtk_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 		goto drop;
- 
- 	if (unlikely(atomic_read(&ring->free_count) <= ring->thresh))
--		netif_tx_stop_all_queues(dev);
-+		mtk_tx_stop(dev, ring);
- 
- 	spin_unlock(&eth->page_lock);
- 
-@@ -2008,6 +2020,14 @@ static int mtk_xdp_frame_map(struct mtk_eth *eth, struct net_device *dev,
- 	return 0;
- }
- 
-+static bool mtk_xdp_tx_busy(struct mtk_mac *mac, struct mtk_tx_ring *ring,
-+			    unsigned int nr_frags)
-+{
-+	return !READ_ONCE(mac->dma_user) ||
-+	       test_bit(MTK_RESETTING, &mac->hw->state) ||
-+	       atomic_read(&ring->free_count) <= 1 + nr_frags;
-+}
-+
- static int mtk_xdp_submit_frame(struct mtk_eth *eth, struct xdp_frame *xdpf,
- 				struct net_device *dev, bool dma_map)
- {
-@@ -2026,14 +2046,16 @@ static int mtk_xdp_submit_frame(struct mtk_eth *eth, struct xdp_frame *xdpf,
- 	struct mtk_tx_dma *htxd, *txd;
- 	void *data = xdpf->data;
- 
--	if (unlikely(test_bit(MTK_RESETTING, &eth->state)))
--		return -EBUSY;
--
- 	nr_frags = unlikely(xdp_frame_has_frags(xdpf)) ? sinfo->nr_frags : 0;
--	if (unlikely(atomic_read(&ring->free_count) <= 1 + nr_frags))
-+
-+	if (unlikely(mtk_xdp_tx_busy(mac, ring, nr_frags)))
- 		return -EBUSY;
- 
- 	spin_lock(&eth->page_lock);
-+	if (unlikely(mtk_xdp_tx_busy(mac, ring, nr_frags))) {
-+		spin_unlock(&eth->page_lock);
-+		return -EBUSY;
-+	}
- 
- 	txd = ring->next_free;
- 	if (txd == ring->last_free) {
-@@ -2597,9 +2619,14 @@ static int mtk_poll_tx(struct mtk_eth *eth, int budget)
- 			  &dim_sample);
- 	net_dim(&eth->tx_dim, &dim_sample);
- 
--	if (mtk_queue_stopped(eth) &&
--	    (atomic_read(&ring->free_count) > ring->thresh))
--		mtk_wake_queue(eth);
-+	/* Pair with mtk_tx_stop() after returning descriptors. */
-+	smp_mb();
-+	if (mtk_queue_stopped(eth)) {
-+		spin_lock(&eth->page_lock);
-+		if (atomic_read(&ring->free_count) > ring->thresh)
-+			mtk_wake_queue(eth);
-+		spin_unlock(&eth->page_lock);
-+	}
- 
- 	return state.total;
- }
-@@ -3718,7 +3745,9 @@ static int mtk_open(struct net_device *dev)
- 		refcount_inc(&eth->dma_refcnt);
- 	}
- 
--	mac->dma_user = true;
-+	spin_lock_bh(&eth->page_lock);
-+	WRITE_ONCE(mac->dma_user, true);
-+	spin_unlock_bh(&eth->page_lock);
- 	phylink_start(mac->phylink);
- 	netif_tx_start_all_queues(dev);
- 
-@@ -3772,10 +3801,13 @@ static int mtk_stop(struct net_device *dev)
- 	/* Recovery can close a MAC after a failed reopen. Removal
- 	 * can also stop a MAC that is already down.
- 	 */
--	if (!mac->dma_user)
-+	spin_lock_bh(&eth->page_lock);
-+	if (!mac->dma_user) {
-+		spin_unlock_bh(&eth->page_lock);
- 		return 0;
--
--	mac->dma_user = false;
-+	}
-+	WRITE_ONCE(mac->dma_user, false);
-+	spin_unlock_bh(&eth->page_lock);
- 	phylink_stop(mac->phylink);
- 
- 	netif_tx_disable(dev);
-
--- 
-2.53.0
-
-
+That's bpf-next from Nov 12.
+Pls rerun the test on the current bpf-next.
