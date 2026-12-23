@@ -1,97 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798005651;
-	b=cdQkOCda/obIZL4H2M8u4FPVYrAcwSqLnGMlM6yJQZc338HGv2ZB3GgGtKySu962ZLPe
-	 Noi1rqMQtNZoDsgiBDUNJIET8yn4wQrY7qc1EumUQK1SNEZNLULwYIVU5TjQVtjMgOqT/
-	 Ku+5x43laaXqz+pwL+eYYogU/c1ZXyAvirD2+2V98MMcG1oAVlxZYDZ0CxQM80+oCIgCK
-	 oC8u4dlP3CVIfCvVTd8Pv6/SECbe3Gpm5pyXjdjm5yRRyXZMWQnPjB9SXazgbpDLg0Wll
-	 7QKtKtwmQeVGubwlwU7aRGXSCfet9IvImpkSqEB/Fiue6yGtKjecZSy7JtfSKmG0ZKA==
+	t=1798005713;
+	b=4EQBMeH8r3ZebMEG/nai7B04RNCpSRFlUq2Q6qWbHr+3OYKNgDnP4HXg8JwZgGti4sfL
+	 d/KkN/PUYMhGEwaGMoiYReZAJg0YxvSj9BNz4tQAlFJXHX+2OcI1EWLNL6Hd5GbTTWT1R
+	 kpBucOL2QZEx5RdZAciuM7m3Q9r5MoU5PhmHDm/I3Cvu1dtXiCBMz/L7wicTEkyhXylby
+	 T5ZxTM3pCArlomXiB2aOx3V5YG54MDFKdSZdWuHQjxpM4ICtHyvdNr2USqhGVhe4r2od6
+	 LOpurWhxrpXNT/uMxg3sInRwKVNvXIG1psNkEWYR4mOOFBe9Xh0c4wlJ41+FXs03WiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798005651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798005713;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
 	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=5B0l/znijpPXldE7XcerdnKolx2jQ3DhE/QoMOJJvFg=;
-	b=wuDwGWZlnng0Q/dMuUZPK1/x1RLO/MF/AM65hWPGQrp2oTA06vTxDQKzEwKSPB4LQF5S
-	 dh5V5rndiT3DOrnHlGofH2aNTaMYBs9+2D8hLhQ1imspOW/qCzNcz1WeR2xBenbzMiv+P
-	 ZXiyQ6dW2iTDc0qVhf64oNTxWgXM83B0KWOeSHj63mn966NELT+TFJgJzfz5i39TgkJSh
-	 RW8tzaRN1Qx3N9W6ZPZrK2u2cD/9+ocXDQ7K+VWQYLuzTVVqK3HnnQQwjYhC6kKGPiPPo
-	 bb6UpqipR4c+MRzhXjWC55nhemNRefTyqrqR2Kg0LnnBLUwR7+apbaf17u2RH+ISOVg==
+	bh=qEREo8LxLOuf6YyWPmTzDB+IZElXYROnyMs57bKkKZI=;
+	b=3TvPs4jkFOMcbeQtBnDLj5JtUKCfvU1yHQyUeHs5bCgU8UkHUfKb95zYm/hZl8QOBVoi
+	 ExQzWfKBs1L4RpysoItZPNtvFTaUPiydQbWQNLo92hGx2hYzZeZzUyMofggkCjJw99mP1
+	 TVN3P+O7DZ6zgjDMvMgboqYPhLjPIVQqw0A8iUk4YBSj75ZHFv/LhukXQOAFq1lGGa+qt
+	 rP7RglNH2N4GIFwrJ36HF7CopuxXEA1VmE6YWfqevulN9Knrjh7NVwuu99AuB107OYASF
+	 xPfX0bMEPAwIYNCb6G4xkt1ubwUBckBVuriiIeon3ltVzI2CVkuUqAyM0aCXGSVz6gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFpYz5Vt;
-	arc=none smtp.remote-ip=209.85.222.49
-Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j8O0VDis;
+	arc=none smtp.remote-ip=209.85.221.182
+Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C81606A31A
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 06:00:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C81606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EFD606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 06:01:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08EFD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFpYz5Vt
-Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-9a37c38413fso847910241.2
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 22:00:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j8O0VDis
+Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f1c50656d8so515825e0c.2
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 22:01:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798005650; x=1798610450; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798005712; x=1798610512; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=5B0l/znijpPXldE7XcerdnKolx2jQ3DhE/QoMOJJvFg=;
-        b=iFpYz5Vt3CYdfmzBgssNSNvzJHh1j+nFYCo32/TUqABsmLls7ayNOlaokPgmW88mEV
-         mPHPwmvmycZVtwpPzq4FjYc2GHl90pTExFar6e1KEntAJVbCbdOml4+w0B9lqYib/5PZ
-         qLXI1e9R6kexS4Pr5JJIbVxA+UaG1DPGRSevTwTeFWFBpXKBJxBp+r8txN9XonSfRjDZ
-         c1As0+W+YNnzhovftM8yWsOCn70H5zQ9C4QD2dBcTsbQe52CyUqJjkAVCmemspHAB2xs
-         GE7mnE+ds070RATDhDecutyuErqDRo0AYfTpVMPr+tRu9zVpHEu5kwU+msHOiS1xzzRT
-         F1sg==
+        bh=qEREo8LxLOuf6YyWPmTzDB+IZElXYROnyMs57bKkKZI=;
+        b=j8O0VDisfWpHsKoA930zlKJGpowZQjXRFilbCgxqc72hiYSSYis+WXnw1YPYl92sVA
+         BhS41HvWV3R/BkM+mzNT37cpRALcoghz1mR8CaoVMou1xyB643Nkuh8bzAOHkEwX4rUB
+         5JChBfh8ltNpD226vVBDKMz2+LweJg2gLmW9kHvlo3fsyfgJfO/oAh+QPAav4Dttf+2P
+         Rwkmmw2LfudtUdpCxD/k2MqKISGq4txom+CWUEWcK9HdI8YPWk+PuQl3/RFmqxBNAi/v
+         F7VHwJfZs/iaRA+2RNBepNmVT9DRTjDtBfHTxDBk1UeCv7/RlfrtrQI0XD/MwCOSUb7q
+         IftQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798005650; x=1798610450;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1798005712; x=1798610512;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5B0l/znijpPXldE7XcerdnKolx2jQ3DhE/QoMOJJvFg=;
-        b=J0VmzRFXpzgG0q8xGsZqsvwjQLHMffsT28DKYbyK1M3tljJab4teZi90p9au8Fp5RZ
-         C48rDwI3E++aor3xw7+ukSnf6ARbyIny054eABp9EfsNYj4ESzB73N1CIkJlpkOGBS6g
-         eDyS7gm7XmeGaWBeRCveNdVRw/UmG+lrc87F6YWEcSKw4S0sOxQZNpOajZyYqAlxX7Yn
-         EBFictwcUpzcVukbvWYJaQ1p8pbhEeDAJoNwf/bzhhnTXwtNbl+0brhKOr+M8SxnjpTo
-         tEzy6AxAZynatn0inWjpo8ShNuemufX+m0oeXFPBUq6eld2hx7jdfIadD50PcBX2KvvO
-         7U+A==
-X-Forwarded-Encrypted: i=1; AL+hErH/vx9DPA3jp/HMilTM5if1FmV6taLyH23PUEfU9z3/0etLBCHxWM3jKnv9XqZQ/FS+OBg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWeBSEJZhBl80xSL+LHyH2cDXd5NbYPA/OFzDjLYaDv8gIWA3i
-	rbG6/flUrDwZembn4axmHkb5yIfqPHUNZkxei+Oqc9wIvoBf0SR3voN5
-X-Gm-Gg: AZFdTZdco7SQsn0OeunDzOlIS8o7CNW+5eM71XMyajsdCRVFJT17AiCbJY59dpMBRyC
-	UE0LX1/OGXnhC0BGY9nP/vAAEqMYez4Edofa1oY+0GPvYMqynRhLpJ93PgIy94TTLX0MNIAXyN6
-	UsAJmR6Yl5NRuIAKW2GuHGGsc8w/h81EDMq8SXJMIq6nAZaJXakJaLsbbbMPqPQP2h4UwmMM2bY
-	BcfG/eoLlrshPnn68tEETvaQMYd/BXzWkqNduEk8Zeh1Tua9NXUUG3TGWYc+bvGBRiFzfdfnrNP
-	rh+6NTSsMhP1s5OBp756sPNFFuvz8Sp+RRez7aPdOK2GfQG7N+G36CW7Hf6246xrbME4X1toiRy
-	liXybTY1mqActUq4dzUlm8do9vxjtXD7F56AzW+F2PLtOJgRdgNeFrHe1ZV1bLetmTSj+h5Ly4Z
-	FO42BxLWqm6HhhX3ikfPohXX6XXhuO8gvqkGk+O4Xkk807VksZQ6ofKnIG5G3+sJxxIUYpxo2qn
-	KtpmjedXlbkRUg/HCcD4W/bolG8X8HsOWhtJc4Y9ETaVhqoYS7TkDbLCwyg+qXxQzhuqq2JS0DL
-	QQRCHwyZ5IzJp0bIIr1fu25BFCNno5MCZxwIvD/GC23gHwolGjNr0KwAkWwi09C95kxoRVIC0r8
-	JQze4kj2WX/snmm4uYo5gMsun7FCSPoSqdjiap+hgt6UizU2hobktXhy3fMVSSS1bwlWoP8QaAw
-	==
-X-Received: by 2002:a05:6102:5049:b0:7da:c675:10cc with SMTP id ada2fe7eead31-7ddc005af7bmr1851153137.21.1798005649961;
-        Tue, 22 Dec 2026 22:00:49 -0800 (PST)
+        bh=qEREo8LxLOuf6YyWPmTzDB+IZElXYROnyMs57bKkKZI=;
+        b=VCEGTBCrvBtUAEmzrihoItqSva/v6mWQSNogRWBx28fKzcqKU3KOWIO55tEWUss07Q
+         KfUfHtVFXOnd1paeC526HfNAl0PFXvv3eD6YdE0bHzHeHlUVfpNN9558YfPkrrkuVaXx
+         Ve5OLg+uWV6b47U/3ce78pMBa/GZv0pym/AihZHCGcWJPjIo/ZgpA2kBJ6Akf/rWxcZR
+         c7ou0GiMOPbFnCAIVzboW1CqCtNEM0vBh9wTh9jPA5Nf5MDifY7OqV/nrluvqjIs2XeR
+         GQinZLHESyoJfPGHB6NKa9NGj3j26an8FhOhrY+vBF4Z6NhuulyLNe8f8zQhoC80wLLu
+         BQDw==
+X-Forwarded-Encrypted: i=1; AL+hErHhU4DHfD2snNb74KHoS5HZrH3gUv2i7DkEzy3JGYl9iOJHgeqMXTne7hQ6myZoKiAT0Co=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvtsWzC5CcmrkvZOnbciZP/1X5LqIjI8gkRQvN5JYTOugeyBMX
+	hu5cZFsieCCM+HvaadORRNlGQIs3t4BcXmh0ChCbK7DsUCAYiyUV6CMn
+X-Gm-Gg: AZFdTZfGzdwPM9eUIJBqLjOEcT6cAn1VWzoOrbF6D8R9Gvy3nHS1QW86oLw5UKBD5Y+
+	qi0iVX7pb8ITto4aoaZeToXw8EzlZ1taKFgfLdAx192rhSTZPcbsz1mglqZ6tfhUg7x6rWULkRd
+	EexUfNvTxRIIV1tEhHWoOfV5MtxjVqhOlbEaoGFk2LGzoUPtN9X4Pzmw6SgZiF3A3jwnJwe2uyX
+	Ta9mxbn+qhs13yrCCMisJqff40FYSeR5ecpLf4MM7RS+dYZOvapWxPBi5Jpfk+t5eHG3ruC4cUS
+	uN4lOZTOPv3I6yPzcPnWi6QlJ0AM12IqRPcg5npgDA6enwnFRg5MGpQA+vaZn6UlbwpefI2TfaJ
+	O8ZHaeq9pG7Ev92BwfsLV1zVasVDOGPj4OhvBwK+gtzdzSxCbEwMCnQN4B1KhrXUD8KthLIIOWI
+	YTBnRfKWsMPcJM81x3sxUsiST1GoEccjiPnd5KFO0kijeoSc9U0Y/tP2PNqcY/oPUc2g++8fI/d
+	Z+Tgfzc9ZSTQFiQ+SlhvDzwOKZUaLDXT/taW/KWsNbLhHOEGc2TgkRZXHHtb/mM5Y/w3ar+HQAA
+	my5LZB1FWAvGmaD63HaTplbJ/VV8aAD5yLrNFOW2zul7arEZ9V5j7v5ihUyF0PEldU1wDBS9dzB
+	iUFyR89yxkvJWDFwxnWU4/oRe3vXbTuHYvXnVk+LK7uBIUMHcWr7+lj0Ed1YGPW0U0DEAdSwPRh
+	YPIKMVlHN5F490G780b4M=
+X-Received: by 2002:a05:6122:469c:b0:5f0:4e65:6b14 with SMTP id 71dfb90a1353d-5f1f4bc2385mr1423097e0c.5.1798005711763;
+        Tue, 22 Dec 2026 22:01:51 -0800 (PST)
 Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a359267fd4sm2976063241.10.2026.12.22.22.00.48
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d902913esm3675358e0c.10.2026.12.22.22.01.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:00:48 -0800 (PST)
+        Tue, 22 Dec 2026 22:01:50 -0800 (PST)
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 22:00:47 -0800
-Message-Id: <DNRVT3C3XMM4.1PQ74PUIDESX3@gmail.com>
+Date: Tue, 22 Dec 2026 22:01:48 -0800
+Message-Id: <DNRVTVJ1Y4WB.1ZPSVPHBDI7Y4@gmail.com>
+Cc: "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
+ <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Puranjay Mohan"
+ <puranjay@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt"
+ <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>, "Hengqi Chen" <hengqi.chen@gmail.com>, "WANG
+ Xuerui" <kernel@xen0n.name>, "Shuah Khan" <shuah@kernel.org>,
+ <bpf@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <loongarch@lists.linux.dev>, <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf v2 0/3] bpf: Fix bpf_strrchr() char handling and
+ RV64/LoongArch64 narrow unsigned kfunc args
 From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "nullKratos" <jorgeekratos@gmail.com>, <bpf@vger.kernel.org>
-Cc: <linux-riscv@lists.infradead.org>, <linux-kselftest@vger.kernel.org>,
- <bjorn@kernel.org>, <pulehui@huawei.com>, <shuah@kernel.org>
-Subject: Re: [RFC PATCH bpf-next v2 0/6] bpf: Protect instruction pages
- during verification and JIT compilation
-In-Reply-To: <cover.1798001241.git.jorgeekratos@gmail.com>
-References: <cover.1798001241.git.jorgeekratos@gmail.com>
+To: "Li Ruijian" <li.richking@gmail.com>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>,
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, "Pu Lehui"
+ <pulehui@huawei.com>, "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Huacai Chen"
+ <chenhuacai@kernel.org>
+In-Reply-To: <20261223054712.3047320-1-li.richking@gmail.com>
+References: <20261223054712.3047320-1-li.richking@gmail.com>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
@@ -103,53 +116,78 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Tue, Dec 22, 2026 at 09:10 PM nullKratos <jorgeekratos@gmail.com> wrote:
-> The verifier changes BPF instructions as it resolves map references,
-> rewrites context accesses and fixes up helper calls. Today the loader
-> leaves the instruction pages writable while those passes run.
+On Tue, Dec 22, 2026 at 09:47 PM Li Ruijian <li.richking@gmail.com> wrote:
+> Fix the RV64 and LoongArch64 BPF JITs first (patches 1 and 2) so narrow
+> unsigned kfunc arguments are properly zero-extended, then switch
+> bpf_strrchr() to char and enable the high-bit selftest (patch 3).
 
-Nack. That's a lot of complexity for no real gain in security.
-An attacker who can write to kernel memory doesn't need bpf.
-And the verified prog still goes through writable memory:
+No need to change the JITs for this.
+llvm already zero-extends u8 and u16 args in the prog.
+The problem is plain char. It's signed in the prog and unsigned
+in the kernel. A kfunc shouldn't take it by value.
 
-  patch_image_emit()    scratch[] = insnsi[]        <- writable
-                        insnsi[] = scratch[]
-  JIT                   rw_image[] = native code    <- writable
-                        image[] = rw_image[]
-                        prog->bpf_func = image      <- stays writable
+strchr(), strnchr(), strchrnul() and strrchr() in lib/string.c
+take int and compare with (char)c. Do the same in the kfuncs.
+Drop patches 1 and 2. Keep the selftest.
 
-> The option defaults to off on x86-64, arm64 and riscv64. Small
-> programs can cost an extra page. In x86-64 QEMU, memlock for 64
-> two-instruction programs rose from 256 KiB to 512 KiB. DirectMap4k
-> stayed 6 to 10 MiB above its starting value 30 seconds after close
-> in three runs with boot tests disabled. I'd appreciate feedback on
-> whether that cost is acceptable for an opt-in setting.
 
-No. Not even as opt-in. It undoes commit e1608f3fa857.
-The cost for insns of a JITed prog:
-
-                       today      with the option
-  -------------------  ---------  ----------------------------------
-  load                 vmalloc()  + TLB flush, direct map split
-  rewrite of skb->len  one store  text_mutex on x86-64 and riscv64,
-                                  IPI to all CPUs on arm64
-  hard-wired branch    one store  text_mutex or IPI
-  patch list commit    memcpy()   text_mutex or IPI for every
-                                  16 Kbytes of the whole prog
-  free                 vfree()    + TLB flush, 2 per page on riscv64
-
-Every entry from bpf_prog_alloc_entries() pays for load and free too.
-It pays twice when its insns don't fit in one page.
-
-More batching or bpf_arch_copy_insns() for arm64 won't change
-the answer. Every load still calls set_memory_ro().
-
-> All 13 KUnit cases passed on x86-64, arm64 and riscv64. The timer and
-> per-CPU selftests passed with KASAN and lockdep at all three hardening
-> levels on x86-64.
-
-Patch 1 breaks the build of selftests/bpf and sched_ext progs.
-
-Pls PLEASE be human and teach your bots some sanity.
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index b35b37ca09f0..c0efe1cf3e0d 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -4142,7 +4142,7 @@ __bpf_kfunc int bpf_strncasecmp(const char *s1__ign, const char *s2__ign, size_t
+  * * %-E2BIG  - @s__ign is too large
+  * * %-ERANGE - @s__ign is outside of kernel address space
+  */
+-__bpf_kfunc int bpf_strnchr(const char *s__ign, size_t count, char c)
++__bpf_kfunc int bpf_strnchr(const char *s__ign, size_t count, int c)
+ {
+ 	char sc;
+ 	int i;
+@@ -4153,7 +4153,7 @@ __bpf_kfunc int bpf_strnchr(const char *s__ign, size_t count, char c)
+ 	guard(pagefault)();
+ 	for (i = 0; i < count && i < XATTR_SIZE_MAX; i++) {
+ 		__get_kernel_nofault(&sc, s__ign, char, err_out);
+-		if (sc == c)
++		if (sc == (char)c)
+ 			return i;
+ 		if (sc == '\0')
+ 			return -ENOENT;
+@@ -4179,7 +4179,7 @@ err_out:
+  * * %-E2BIG  - @s__ign is too large
+  * * %-ERANGE - @s__ign is outside of kernel address space
+  */
+-__bpf_kfunc int bpf_strchr(const char *s__ign, char c)
++__bpf_kfunc int bpf_strchr(const char *s__ign, int c)
+ {
+ 	return bpf_strnchr(s__ign, XATTR_SIZE_MAX, c);
+ }
+@@ -4196,7 +4196,7 @@ __bpf_kfunc int bpf_strchr(const char *s__ign, char c)
+  * * %-E2BIG  - @s__ign is too large
+  * * %-ERANGE - @s__ign is outside of kernel address space
+  */
+-__bpf_kfunc int bpf_strchrnul(const char *s__ign, char c)
++__bpf_kfunc int bpf_strchrnul(const char *s__ign, int c)
+ {
+ 	char sc;
+ 	int i;
+@@ -4207,7 +4207,7 @@ __bpf_kfunc int bpf_strchrnul(const char *s__ign, char c)
+ 	guard(pagefault)();
+ 	for (i = 0; i < XATTR_SIZE_MAX; i++) {
+ 		__get_kernel_nofault(&sc, s__ign, char, err_out);
+-		if (sc == '\0' || sc == c)
++		if (sc == '\0' || sc == (char)c)
+ 			return i;
+ 		s__ign++;
+ 	}
+@@ -4239,7 +4239,7 @@ __bpf_kfunc int bpf_strrchr(const char *s__ign, int c)
+ 	guard(pagefault)();
+ 	for (i = 0; i < XATTR_SIZE_MAX; i++) {
+ 		__get_kernel_nofault(&sc, s__ign, char, err_out);
+-		if (sc == c)
++		if (sc == (char)c)
+ 			last = i;
+ 		if (sc == '\0')
+ 			return last;
 
 pw-bot: cr
