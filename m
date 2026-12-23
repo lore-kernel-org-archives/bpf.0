@@ -1,79 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038337;
-	b=RM4XMH4rF572O1jxGFLyGMmkuOtpo3OUzAnn1CFl2povWSy+aTOf+1JCqdmQDWt+2Le2
-	 Tg2muhiOpG1Wz0OGZ2YkbdRtETxTCqV7Xdo+jm5joQA/TaouFrMLPtm1cLr3jxx7rrIsa
-	 PnUuQuLEpoa8W0fN5V0UCVakx20z4h18aUOpu8QvI2hgHCktGI3pKRZM9E1SevWEI1x5/
-	 J3E4eUR9pYQ9HsHNuBlEAdvc/dswh0pWJAgf0GpTxG5Nl+39nXeKrrbaotN93AX0gacme
-	 utSujHCbVOkvX80YrBxKOpETuHsncH3lVhccuok2NbqaBu8p/0HjnT8YsyxGipIRf0Q==
+	t=1798038822;
+	b=aF1sLZI2v+LRvt+aFsoxsPC0zUXFFoziweXlfB8vD8+V9/BGDvlNubr4Nfrujo38obCH
+	 4aaxHfe4PBuZr2sY+x9XiPxqJ4r9p5BGrNc42TxMagedx6i3voCme9QumfFy87lTdov5K
+	 x0/pEec0rNOHxGqRtu/09TjahU3ardilHYFL/V74inaJH8aIrc7zoSer9tqSfkxNE/NFW
+	 12/LxOrNeXeKHekC+o70OwvUaGubUYZxG+rK8b+Od7PNk/9RMePW6Jy9KxxgsvNhOHMgC
+	 5NNKEoeLlw1Obxx/bHN4Q9N8Qs1+wWfzeRMZi2ET7fiFel0MDbh1W+CaQumTURBcUEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038337;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=s38ahvggCQKe6Rx6Q9S40w3MbqwCfdtSu7Y1/FTlHeE=;
-	b=25dqN6KrxPYtqCSyoZlNGgN/tbfGjnFPe1iDEbbJ3VxqYcPyLu7cKEAtgJWhtRj/gnup
-	 zOSx7Pb3lC2jsNBkDsLk1IHi/LVIAlDbEW+NMk/ilCiyedpCizp+BKR9Vq3VTRgcWujdN
-	 ZamJX2IJXAXvrJS91T3XflXnQMauebKp2HS78DggYP9zHs/2itPS+q2CAxhiVeY2OHzkD
-	 XQwM5cq4ueA1Tw/m4WIYdCthJO7QtBhRouwbT26qZb3Y1VYq+3aaaxWGKcVWDE0P9ss9+
-	 ZOeJz/vOOVAssBSXcNJg3IxNsdytmQ2lLWRiaLXd2OcEUIq1LIYh5q3gO20LPGTimZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038822;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=+k632SDi2ZW2xYbXEF3m1TTQ3iXgNXz9xc0jGJA58f0=;
+	b=DaANHuLy3FMoEcGZmTNZ8eszzPt8FK8y/WUDrOrpUZa8NY9PkGEl4AKd3V34NG6vJzK8
+	 CRMuvfqUF36rjGhr+YO6rP2QdpVPhIkAHcJIyKZnUApbWWIPgGW9CJNIUSTc1/g6D+kiW
+	 c5CBs1aNQkLXlQWHigebOFRyhwsvsJtEcum7mtD8N2qgxr0zFCTKSsDVi8Pe8el7hGY2H
+	 PgQ01mNdYkkKoeHhgsGplrb0O949NRtSXp79WWOR7vrg5tNvXz6+oLQi6QVGhqvEx7g02
+	 H10ZbjvlJx50yKrrLra28Q+Guum30h7jGptAUEM9g85xoBEBUfhr0rpDZrD+iUTwETA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=AW8QOEQu;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4N+uCzE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC429606A31A;
-	Wed, 23 Dec 2026 15:05:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC429606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B29606A31A;
+	Wed, 23 Dec 2026 15:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=AW8QOEQu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=s38ahvggCQKe6Rx6Q9S40w3MbqwCfdtSu7Y1/FTlHeE=;
-	t=1798038336; x=2113398336; b=AW8QOEQuKeyl8rmpOcxgQBhtVJMEznSjyKqDA9Do5pLPKAd
-	icYHkVHBAOpexrZapNiqOJsi2aXD9XyaeBHzYzce4fBMkALV5PSt8F7e0CjES/C1GWzsRCHW44wDS
-	N1LHbLNMedDrv6BlN8Une2pvu4A8RwKFNiEToC2FZkuR+rKPjj3ES7AWIkQlO+sZT+dAE3g1olqNw
-	qIw3lTUtF2V6W4/mV8Xzdp8Fs2K9cHaLVUxojMCIKhEWFfjNOiAA4SFgB1fKR0PhpoC5DkIjOb2OD
-	tstit168lUpSRvNxpHeZjG3+V/76Vz//C9KtpvdAjw9G8qLQnEdCG/Bs90T794DQ==;
-Received: from [58.29.145.179] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <changwoo@igalia.com>)
-	id 1xgNuG-00000009WFK-1Soo;
-	Wed, 23 Dec 2026 16:05:33 +0100
-From: Changwoo Min <changwoo@igalia.com>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	david.dai@linux.dev,
-	Gavin Guo <gavinguo@igalia.com>,
-	bpf@vger.kernel.org,
-	sched-ext@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	changwoo@igalia.com,
-	kernel-dev@igalia.com
-Subject: [PATCH bpf-next v4 3/3] selftests/bpf: libarena: Cache the rbtree's leftmost node and count
-Date: Thu, 24 Dec 2026 00:05:06 +0900
-Message-ID: <20261223150506.447388-4-changwoo@igalia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223150506.447388-1-changwoo@igalia.com>
-References: <20261223150506.447388-1-changwoo@igalia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4N+uCzE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FEE71F000D9;
+	Wed, 23 Dec 2026 15:13:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798038821;
+	bh=+k632SDi2ZW2xYbXEF3m1TTQ3iXgNXz9xc0jGJA58f0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=L4N+uCzEp/PQuwrYk9M4kZCoksSyOtRLFwM+YOf1A7/XkOhPbnxampXu56usGoDwr
+	 q8pNR1Nrx3nbJ9dCWZlC54jqKk3Rgnb8IpNaitBPEqfh3NlIgcQ1IVYNQOJtWbsUlv
+	 xKeWX98TCIc+enasQydTKUMmOTTJa6Y3jIRUBA7nTlC+dhYIUpmW7FYqM+N/DeiO08
+	 L4smorw3UD7CMHwZW7S89meyo/eff1/Oa8cdH5+6PQTJZFzlccoIma2sG9igz36c/R
+	 fHjE/rsLPl/qqZArEMojqD+KuU/Eg6Kc92WMgW+/D7z7emfBKn8LDvNWwLNZJrmj7e
+	 8ycj/qOKMx9ew==
+Subject: Re: [PATCH v7 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+From: netdev-bot+sashiko@kernel.org
+To: hongmei.xu@oss.qualcomm.com
+Cc: mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, brgl@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
+ linux@armlinux.org.uk, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, fancer.lancer@gmail.com,
+ andrew@lunn.ch, netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ bpf@vger.kernel.org
+Date: Wed, 23 Dec 2026 15:13:39 +0000
+Message-ID: <179803881974.179043.3418396988199386561@kernel.org>
+In-Reply-To: <20261218-stmmac-safety-fixes-v7-1-389c805d33e1@oss.qualcomm.com>
+References: <20261218-stmmac-safety-fixes-v7-1-389c805d33e1@oss.qualcomm.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -83,518 +71,131 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A run queue built on the tree needs lockless peeks at its head and
-length, like scx_bpf_dsq_peek() and scx_bpf_dsq_nr_queued() for
-sched_ext DSQs.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Keep the leftmost node and the node count in struct rbtree. An insert
-changes the head only when it links left of it, and removing the head
-hands it to its in-order successor before the tree changes. rb_least()
-and rb_pop() use the cached head. rb_first_lockless(),
-rb_first_key_lockless() and rb_nr_nodes_lockless() read them without
-the lock. The head pointer, published with release ordering, decides
-emptiness, and the key is read through it.
+Low priority / nit picks for your consideration:
 
-Add rb_init() for a tree embedded in another object, such as a queue
-that keeps its lock next to the tree, and rb_fini() to empty it, since
-rb_destroy() also frees the tree's memory.
+- [Low] The commit message does not explain the real precondition for the
+  failure, and part of its wording is wrong.
+- [Low] The comment added above qcom_ethqos_dma_pre_reset() (dwmac-qcom-
+  ethqos.c:635-639) says that "QCOM GMAC4 DMA soft reset requires an…
 
-Add selftests for the head and count across inserts, removals and
-updates, and for an embedded tree.
+--
 
-Signed-off-by: Changwoo Min <changwoo@igalia.com>
-Reviewed-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Emil Tsalapatis <emil@etsalapatis.com>
----
- .../bpf/libarena/include/libarena/rbtree.h    |  50 +++++
- .../bpf/libarena/selftests/test_rbtree.bpf.c  | 209 ++++++++++++++++++
- .../selftests/bpf/libarena/src/rbtree.bpf.c   |  94 ++++++--
- 3 files changed, 336 insertions(+), 17 deletions(-)
+net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
 
-diff --git a/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h b/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-index 788e25fcd7fd..7b8afa38474b 100644
---- a/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-+++ b/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-@@ -59,11 +59,28 @@ struct rbtree {
- 	struct rbnode __arena *root;
- 	enum rbtree_alloc alloc;
- 	enum rbtree_insert_mode insert;
-+
-+	/*
-+	 * The leftmost node and the node count. The writer keeps them current,
-+	 * and readers may read them without the writer's lock (see
-+	 * rb_first_lockless() and friends).
-+	 */
-+	struct rbnode __arena *first;
-+	uint64_t nr;
- };
- 
- #ifdef __BPF__
- struct rbtree __arena *rb_create(enum rbtree_alloc alloc, enum rbtree_insert_mode insert);
- 
-+/*
-+ * Initialize and finalize a tree embedded in another arena object.
-+ * rb_fini() frees the nodes of an RB_ALLOC tree and fails with -EBUSY on a
-+ * non-empty RB_NOALLOC tree. It leaves the tree's memory to its owner.
-+ */
-+int rb_init(struct rbtree __arena *rbtree, enum rbtree_alloc alloc,
-+	    enum rbtree_insert_mode insert);
-+int rb_fini(struct rbtree __arena *rbtree);
-+
- int rb_destroy(struct rbtree __arena *rbtree);
- int rb_insert(struct rbtree __arena *rbtree, u64 key, u64 value);
- int rb_remove(struct rbtree __arena *rbtree, u64 key);
-@@ -81,4 +98,37 @@ void rb_node_free(struct rbnode __arena *rbnode);
- 
- int rb_integrity_check(struct rbtree __arena *rbtree);
- 
-+/*
-+ * Lockless reads of the head and the node count. They need not be called
-+ * under the writer's lock, so they are advisory: the tree may change before
-+ * the caller acts on the result. The node rb_first_lockless() returns may
-+ * have left the tree, or been freed in an RB_ALLOC tree, by the time the
-+ * caller reads it. A caller that dereferences it must keep the node's memory
-+ * valid itself, for example by embedding the node in an object that is freed
-+ * only after an RCU grace period and reading it inside an RCU read-side
-+ * critical section. The count is a separate read and need not agree with the
-+ * head.
-+ */
-+static inline struct rbnode __arena *rb_first_lockless(struct rbtree __arena *rbtree)
-+{
-+	return READ_ONCE(rbtree->first);
-+}
-+
-+/* -ENOENT if the tree is empty, 0 with the leftmost key in @key otherwise. */
-+static inline int rb_first_key_lockless(struct rbtree __arena *rbtree, u64 *key)
-+{
-+	struct rbnode __arena *first = READ_ONCE(rbtree->first);
-+
-+	if (!first)
-+		return -ENOENT;
-+
-+	*key = READ_ONCE(first->key);
-+	return 0;
-+}
-+
-+static inline u64 rb_nr_nodes_lockless(struct rbtree __arena *rbtree)
-+{
-+	return READ_ONCE(rbtree->nr);
-+}
-+
- #endif /* __BPF__ */
-diff --git a/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c b/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-index a92b00f799f8..4da6f293e286 100644
---- a/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-+++ b/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-@@ -285,6 +285,146 @@ __weak int test_rbtree_duplicate_fifo(void)
- 	return rb_destroy(rbtree);
- }
- 
-+/*
-+ * Check the lockless head and count against a walk to the leftmost node,
-+ * which does not use the cached head.
-+ */
-+__weak int rbtree_check_first(struct rbtree __arena *rbtree, u64 nr)
-+{
-+	struct rbnode __arena *least = rbtree->root;
-+	u64 key;
-+
-+	while (least && least->left && can_loop)
-+		least = least->left;
-+
-+	if (rb_first_lockless(rbtree) != least)
-+		return 1;
-+
-+	if (rb_nr_nodes_lockless(rbtree) != nr)
-+		return 2;
-+
-+	if (!least)
-+		return rb_first_key_lockless(rbtree, &key) == -ENOENT ? 0 : 3;
-+
-+	if (rb_first_key_lockless(rbtree, &key) || key != least->key)
-+		return 4;
-+
-+	return 0;
-+}
-+
-+#define FIRST_NR_NODES	64
-+
-+static struct rbnode __arena *first_nodes[FIRST_NR_NODES];
-+
-+SEC("syscall")
-+__weak int test_rbtree_first(void)
-+{
-+	struct rbtree __arena *rbtree;
-+	struct rbnode __arena *node;
-+	u64 seed = 12345, nr = 0;
-+	int ret, i;
-+
-+	rbtree = rb_create(RB_NOALLOC, RB_DUPLICATE);
-+	if (!rbtree)
-+		return 1;
-+
-+	ret = rbtree_check_first(rbtree, 0);
-+	if (ret)
-+		return 10 + ret;
-+
-+	/* Pseudo-random keys with repeats, so the head moves and gets ties. */
-+	for (i = 0; i < FIRST_NR_NODES && can_loop; i++) {
-+		seed = seed * 6364136223846793005ULL + 1442695040888963407ULL;
-+		node = rb_node_alloc((seed >> 33) % 32, i);
-+		if (!node)
-+			return 2;
-+
-+		first_nodes[i] = node;
-+
-+		ret = rb_insert_node(rbtree, node);
-+		if (ret)
-+			return 3;
-+
-+		ret = rbtree_check_first(rbtree, ++nr);
-+		if (ret)
-+			return 20 + ret;
-+	}
-+
-+	/* Remove every other node in insertion order, head or not. */
-+	for (i = 0; i < FIRST_NR_NODES && can_loop; i += 2) {
-+		ret = rb_remove_node(rbtree, first_nodes[i]);
-+		if (ret)
-+			return 4;
-+
-+		rb_node_free(first_nodes[i]);
-+
-+		ret = rbtree_check_first(rbtree, --nr);
-+		if (ret)
-+			return 30 + ret;
-+	}
-+
-+	/* Remove the head of the remaining half, emptying the tree. */
-+	for (i = 0; i < FIRST_NR_NODES / 2 && can_loop; i++) {
-+		node = rb_first_lockless(rbtree);
-+		if (!node)
-+			return 5;
-+
-+		ret = rb_remove_node(rbtree, node);
-+		if (ret)
-+			return 6;
-+
-+		rb_node_free(node);
-+
-+		ret = rbtree_check_first(rbtree, --nr);
-+		if (ret)
-+			return 40 + ret;
-+	}
-+
-+	return rb_destroy(rbtree);
-+}
-+
-+SEC("syscall")
-+__weak int test_rbtree_first_update(void)
-+{
-+	struct rbtree __arena *rbtree;
-+	struct rbnode __arena *node;
-+	int ret;
-+
-+	rbtree = rb_create(RB_ALLOC, RB_UPDATE);
-+	if (!rbtree)
-+		return 1;
-+
-+	if (rb_insert(rbtree, 5, 1))
-+		return 2;
-+
-+	if (rb_insert(rbtree, 5, 2))
-+		return 3;
-+
-+	node = rb_first_lockless(rbtree);
-+	if (!node || node->key != 5 || node->value != 2)
-+		return 4;
-+
-+	ret = rbtree_check_first(rbtree, 1);
-+	if (ret)
-+		return 10 + ret;
-+
-+	if (rb_insert(rbtree, 3, 3))
-+		return 5;
-+
-+	ret = rbtree_check_first(rbtree, 2);
-+	if (ret)
-+		return 20 + ret;
-+
-+	if (rb_remove(rbtree, 3) || rb_remove(rbtree, 5))
-+		return 6;
-+
-+	ret = rbtree_check_first(rbtree, 0);
-+	if (ret)
-+		return 30 + ret;
-+
-+	return rb_destroy(rbtree);
-+}
-+
- #define NEXT_NR_NODES	64
- 
- static struct rbnode __arena *next_nodes[NEXT_NR_NODES];
-@@ -342,6 +482,75 @@ __weak int test_rbtree_next(void)
- 	return rb_destroy(rbtree);
- }
- 
-+struct rb_embed {
-+	u64 pad;
-+	struct rbtree tree;
-+};
-+
-+SEC("syscall")
-+__weak int test_rbtree_embedded(void)
-+{
-+	struct rb_embed __arena *embed;
-+	struct rbtree __arena *rbtree;
-+	struct rbnode __arena *node;
-+	int ret, i;
-+
-+	embed = arena_malloc(sizeof(*embed));
-+	if (!embed)
-+		return 1;
-+
-+	rbtree = &embed->tree;
-+
-+	/* Poison the fields rb_init() must set. */
-+	WRITE_ONCE(rbtree->root, (struct rbnode __arena *)~0ULL);
-+	WRITE_ONCE(rbtree->first, (struct rbnode __arena *)~0ULL);
-+	WRITE_ONCE(rbtree->nr, ~0ULL);
-+
-+	if (rb_init(rbtree, RB_NOALLOC, RB_DUPLICATE))
-+		return 2;
-+
-+	ret = rbtree_check_first(rbtree, 0);
-+	if (ret)
-+		return 10 + ret;
-+
-+	for (i = 0; i < 4 && can_loop; i++) {
-+		node = rb_node_alloc(4 - i, i);
-+		if (!node)
-+			return 3;
-+
-+		if (rb_insert_node(rbtree, node))
-+			return 4;
-+
-+		ret = rbtree_check_first(rbtree, i + 1);
-+		if (ret)
-+			return 20 + ret;
-+	}
-+
-+	if (rb_fini(rbtree) != -EBUSY)
-+		return 7;
-+
-+	for (i = 0; i < 4 && can_loop; i++) {
-+		node = rb_first_lockless(rbtree);
-+		if (!node || node->key != i + 1)
-+			return 5;
-+
-+		if (rb_remove_node(rbtree, node))
-+			return 6;
-+
-+		rb_node_free(node);
-+
-+		ret = rbtree_check_first(rbtree, 3 - i);
-+		if (ret)
-+			return 30 + ret;
-+	}
-+
-+	if (rb_fini(rbtree))
-+		return 8;
-+
-+	arena_free(embed);
-+	return 0;
-+}
-+
- static inline int
- clean_up_noalloc_tree(struct rbtree __arena *rbtree)
- {
-diff --git a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-index bf39cb2aa751..90fa0036e9d2 100644
---- a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-+++ b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-@@ -15,14 +15,12 @@ static int rbnode_replace(struct rbtree __arena *rbtree,
- 			  struct rbnode __arena *existing,
- 			  struct rbnode __arena *replacement);
- 
--struct rbtree __arena *rb_create(enum rbtree_alloc alloc,
--				 enum rbtree_insert_mode insert)
-+__weak
-+int rb_init(struct rbtree __arena *rbtree, enum rbtree_alloc alloc,
-+	    enum rbtree_insert_mode insert)
- {
--	struct rbtree __arena *rbtree;
--
--	rbtree = arena_malloc(sizeof(*rbtree));
- 	if (unlikely(!rbtree))
--		return NULL;
-+		return -EINVAL;
- 
- 	/*
- 	 * RB_UPDATE overwrites existing values in the nodes, but RB_NOALLOC
-@@ -32,19 +30,47 @@ struct rbtree __arena *rb_create(enum rbtree_alloc alloc,
- 	 */
- 	if (alloc == RB_NOALLOC && insert == RB_UPDATE) {
- 		arena_stderr("WARNING: Cannot combine RB_NOALLOC and RB_UPDATE");
-+		return -EINVAL;
-+	}
-+
-+	WRITE_ONCE(rbtree->root, NULL);
-+	WRITE_ONCE(rbtree->alloc, alloc);
-+	WRITE_ONCE(rbtree->insert, insert);
-+	WRITE_ONCE(rbtree->first, NULL);
-+	WRITE_ONCE(rbtree->nr, 0);
-+
-+	return 0;
-+}
-+
-+struct rbtree __arena *rb_create(enum rbtree_alloc alloc,
-+				 enum rbtree_insert_mode insert)
-+{
-+	struct rbtree __arena *rbtree;
-+
-+	rbtree = arena_malloc(sizeof(*rbtree));
-+	if (unlikely(!rbtree))
-+		return NULL;
-+
-+	if (rb_init(rbtree, alloc, insert)) {
- 		arena_free(rbtree);
- 		return NULL;
- 	}
- 
--	rbtree->alloc = alloc;
--	rbtree->insert = insert;
--	rbtree->root = NULL;
--
- 	return rbtree;
- }
- 
-+static void rb_set_first(struct rbtree __arena *rbtree,
-+			 struct rbnode __arena *node)
-+{
-+	/*
-+	 * Publish the new leftmost node with release ordering, so a lockless
-+	 * reader that sees it also sees the node's fields.
-+	 */
-+	smp_store_release(&rbtree->first, node);
-+}
-+
- __weak
--int rb_destroy(struct rbtree __arena *rbtree)
-+int rb_fini(struct rbtree __arena *rbtree)
- {
- 	int ret = 0;
- 
-@@ -63,11 +89,11 @@ int rb_destroy(struct rbtree __arena *rbtree)
- 		 * the now freed nodes. Throw an error instead.
- 		 */
- 		if (rbtree->root) {
--			arena_stderr("WARNING: Destroying RB_NOALLOC tree with > 0 nodes");
-+			arena_stderr("WARNING: Finalizing RB_NOALLOC tree with > 0 nodes");
- 			return -EBUSY;
- 		}
- 
--		goto out;
-+		return 0;
- 	}
- 
- 	while (rbtree->root && can_loop) {
-@@ -76,11 +102,22 @@ int rb_destroy(struct rbtree __arena *rbtree)
- 			break;
- 	}
- 
--out:
--	arena_free(rbtree);
- 	return ret;
- }
- 
-+__weak
-+int rb_destroy(struct rbtree __arena *rbtree)
-+{
-+	int ret;
-+
-+	ret = rb_fini(rbtree);
-+	if (ret)
-+		return ret;
-+
-+	arena_free(rbtree);
-+	return 0;
-+}
-+
- static inline int rbnode_dir(struct rbnode __arena *node)
- {
- 	/* Arbitrarily choose a direction for the root. */
-@@ -249,6 +286,8 @@ int rb_node_insert(struct rbtree __arena *rbtree,
- 
- 	if (!parent) {
- 		rbtree->root = node;
-+		rb_set_first(rbtree, node);
-+		WRITE_ONCE(rbtree->nr, 1);
- 		return 0;
- 	}
- 
-@@ -267,6 +306,10 @@ int rb_node_insert(struct rbtree __arena *rbtree,
- 			if (ret)
- 				return ret;
- 
-+			/* Same key and place, so only the head's identity changes. */
-+			if (rbtree->first == parent)
-+				rb_set_first(rbtree, node);
-+
- 			if (rbtree->alloc == RB_ALLOC)
- 				rb_node_free(parent);
- 
-@@ -284,6 +327,14 @@ int rb_node_insert(struct rbtree __arena *rbtree,
- 	else
- 		parent->right = node;
- 
-+	/*
-+	 * The node is the new head only if it went left of the old one. The
-+	 * rotations below never change which node is leftmost.
-+	 */
-+	if (parent == rbtree->first && parent->left == node)
-+		rb_set_first(rbtree, node);
-+	WRITE_ONCE(rbtree->nr, rbtree->nr + 1);
-+
- 	while (can_loop) {
- 		parent = node->parent;
- 		if (!parent)
-@@ -404,7 +455,7 @@ __weak int rb_least(struct rbtree __arena *rbtree, u64 *key, u64 *value)
- 	if (!rbtree->root)
- 		return -ENOENT;
- 
--	least = rbnode_least(rbtree->root);
-+	least = rbtree->first;
- 	if (key)
- 		*key = least->key;
- 	if (value)
-@@ -601,6 +652,15 @@ int rb_node_remove(struct rbtree __arena *rbtree,
- 	bool is_red;
- 	int dir;
- 
-+	/*
-+	 * Hand the head to its successor before the tree changes. The removal
-+	 * frees @node in an RB_ALLOC tree, so the head must not point to it
-+	 * by then.
-+	 */
-+	if (rbtree->first == node)
-+		rb_set_first(rbtree, rb_next(node));
-+	WRITE_ONCE(rbtree->nr, rbtree->nr - 1);
-+
- 	/* Both children present, replace with next largest key. */
- 	if (node->left && node->right) {
- 		/*
-@@ -827,7 +887,7 @@ int rb_pop(struct rbtree __arena *rbtree, u64 *key, u64 *value)
- 	if (rbtree->alloc != RB_ALLOC)
- 		return -EINVAL;
- 
--	node = rbnode_least(rbtree->root);
-+	node = rbtree->first;
- 	if (unlikely(!node))
- 		return -ENOENT;
- 
+This adds a pre_reset hook to plat_stmmacenet_data. stmmac_reset() calls
+it before the DMA soft reset. The Qualcomm ETHQOS glue uses the hook to
+enable SGMII TX-to-RX loopback and the functional clock, so the DMA reset
+no longer times out after safety error recovery does
+dev_close()/dev_open().
+
+> After a functional safety error (TXUES), stmmac_reset_subtask() performs
+> dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts down
+> the SerDes. When dev_open() calls stmmac_reset() shortly after
+> serdes_powerup(), the external PHY has not yet recovered its CDR lock,
+> so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
+>
+> Add a new pre_reset hook to plat_stmmacenet_data, and assign callback
+> in Qualcomm ETHQOS glue driver implementing pre-reset setup (SGMII loopback
+> and function clock enable), and performing the pre-reset check in
+> stmmac_reset() before the actual DMA reset in stmmac core.
+
+[Severity: Low]
+Does this description leave out the real precondition for the timeout?
+
+ethqos_mac_finish_serdes() turns the loopback off on every phylink major
+config:
+
+ethqos_mac_finish_serdes() {
+    ...
+	qcom_ethqos_set_sgmii_loopback(ethqos, false);
+    ...
+}
+
+Before this patch, the only runtime path that turned it back on was
+ethqos_clks_config(true). That function is only reached through
+stmmac_runtime_resume()->stmmac_bus_clks_config().
+
+stmmac_release() drops its reference with the asynchronous
+pm_runtime_put(). stmmac_reset_subtask() then calls dev_open() right after
+dev_close():
+
+	dev_close(priv->dev);
+	dev_open(priv->dev, NULL);
+
+The device usually never runtime suspends in between, so no resume runs.
+This path then runs with the loopback still off from the last mac_finish:
+
+stmmac_open()->__stmmac_open()->stmmac_hw_setup()->
+    stmmac_init_dma_engine()->stmmac_reset()
+
+Could the commit message mention this runtime PM dependence? It could
+also say what was incomplete in the Fixes: target 3c466d6537b9, rather
+than only the PHY CDR lock.
+
+The subject and body also tie the problem to TXUES safety errors. The hook
+is called from the generic stmmac_reset(), though, so it runs on every DMA
+reset. That includes any quick close/open, stmmac_resume(), and possibly
+stmmac_change_mtu() via __stmmac_release()/__stmmac_open(). Should the
+description reflect this wider scope?
+
+The phrase "performing the pre-reset check in stmmac_reset()" also seems
+off. plat->pre_reset() only writes registers and doesn't check anything.
+
+Finally, the hook is installed for RGMII-only compatibles too, where it
+only sets RGMII_CONFIG_FUNC_CLK_EN again. That looks harmless, since the
+bit is already set after the POR writes and nothing clears it. Could the
+commit message say so?
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7f..6596b5b9d74ca 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -632,6 +632,20 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_priv,
+>  	ethqos_pcs_set_inband(ethqos, interface == PHY_INTERFACE_MODE_SGMII);
+>  }
+>  
+> +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGMII
+> + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g. after
+> + * a safety error brings the link down). Without this loopback, the DMA
+> + * reset bit never auto-clears and the reset times out.
+> + */
+
+[Severity: Low]
+This isn't a bug, but this comment reads as if all QCOM GMAC4 hardware
+needs the loopback.
+
+qcom_ethqos_probe() installs qcom_ethqos_dma_pre_reset() for every
+compatible. However, qcom_ethqos_set_sgmii_loopback() returns early unless
+needs_sgmii_loopback is set:
+
+	if (!ethqos->data->needs_sgmii_loopback ||
+	    (ethqos->phy_mode != PHY_INTERFACE_MODE_2500BASEX &&
+	     ethqos->phy_mode != PHY_INTERFACE_MODE_SGMII))
+		return;
+
+Only emac_v4_0_0_data (sa8775p) and emac_v4_0_0_scmi_data (sa8255p) set
+that flag. On other GMAC4 variants such as emac_v3_0_0_data (sc8280xp),
+the hook only sets RGMII_CONFIG_FUNC_CLK_EN.
+
+Commit 3c466d6537b9 limited the loopback to sa8775p-ride-r3 on purpose,
+because its AQR115C PHY gives no RX clock at reset time. Could the comment
+say that only platforms with needs_sgmii_loopback need the loopback?
+
+> +static void qcom_ethqos_dma_pre_reset(struct stmmac_priv *priv)
+> +{
+> +	struct plat_stmmacenet_data *plat = priv->plat;
+> +	struct qcom_ethqos *ethqos = plat->bsp_priv;
+> +
+> +	qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> +	ethqos_set_func_clk_en(ethqos);
+> +}
+
+[ ... ]
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-stmmac-safety-fixes-v7-0-389c805d33e1%40oss.qualcomm.com
