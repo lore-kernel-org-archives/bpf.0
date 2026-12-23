@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014843;
-	b=oDaQeNGXI7k6XHQfXuO5UXtJB3RC8x8cZyXvqu1yiODTz2l8XUdr+VKsbZslGYIY6/nY
-	 O1uihWev3/dM2igXp9A8jzobwlkXqnvmb9qhkb/9Bg0Ibbh6e7kYpLdI7KCmHxnMffsXJ
-	 v7ngU5mBuNya2wLyHiKw7lpxEuduR2w6KRCSavPhAraAiKqxJSjvF0iJ2Ah5CSsmzCIjF
-	 YyGiD9UVLirlQW+IEITzKiePUh9HBUe+XfyNRgCvabwJr8Sl/FswXmRNg9t15CzJBmK7s
-	 SLDSK6ZgLdF0P4fX7L33qrTsEYWaQ2LJYEFlqGMVb8EtzYhlSTgVFkBe2KcFfwxRkAQ==
+	t=1798017679;
+	b=4gXgHkgVb2AF1+/fouwGKIqGSMeMBHHJDJ56EJKl/foQskgBPZGblo8qDPhrETCm/27Q
+	 krISfzFcWoBJU7Jjhbz4peAauv6T3e4IFbANbN1KXw0/E9vkx2sRer8cIrtSKG69tYdgK
+	 hYU3uf8x55N/FUadk0sKWMqLUHFKnaa5haeOZcSMyUWuCe3PLVOdID0vW1sq9Ddze8Z/K
+	 2BIRIM6B0OWrxN1N+G9Vpc1yKAmW1wePvvQrI0D+yNOHJXXtoqBDB5EO/ukfmddq33Phh
+	 07fP+YCATA+x8QTuO5ZM1owsfHtnPPJUoAt0nMjpZ2sMMCmd4KAMBBnJatxY9XpklPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014843;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/P7Fscfv7NfU+7EH+DRQuoqqqPF1hliEC5hGofW7HLI=;
-	b=J+uXVp388PA9LcotlEUpLLKn4dZ8n56g0FDb2oLU2XrJykpncMRHEMU9S4kcPfl1SP3R
-	 ZcZVKysU3IQ3Op7MpIob7tFyoiYyaed1ocy3Ze49i04s0581vkk7NnVEgVOo9Bc/JFqFl
-	 CeUIVQmWyFgpWB05YtfkuX9w//IgW2korf8MKbpq+0E/1QchkZQUkivIAQnZzLk0coOc7
-	 4oPlZNAvqHYzb843UBpuyMrS/sCaT6V1TAhMbji4jP912B0uNqYObekJk/KdayJiMGtlk
-	 g0BxoRRWiPdMSO+k0SBTAXL59XKD+Ila8pUPIz33TjkPRYTw640rSi1bCTKQvBD+EaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798017679;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uEuR2hDswNUXfh1W9IwWngMowvza9s2/PIAfEDdfUFM=;
+	b=gf+wDpma9YwajSJcZ8k99BQ4Wpt5TlkKDrFYyLRh3fSCG8If/9prm6NdsckvUD4MEWMF
+	 giJD3JsvfzPvvuVpG/Oi9281oolHb3TjeU3zY85I8i/zfHtBUtg+sYO/VkNHd9PIeLjUl
+	 yZl6SiVurXzGFJiTK5sZKK8RTOnWMmDLCD37eVxyofKXX+0/FW+kOG5l7VQE7l2CaLg7M
+	 TQf2W4AP2y9qTEm7v2cxwwwIjOWz+bt/GrBDxyGfNogPCaq89QJwAr19mg4vhSRx2y4ez
+	 2DjwAlXs5MTbxI734CZlyBO5fDuVYpbrZHC9xbs/N9mGI+C/6RGLe6YjinPSapIIhWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTgXJ1n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MyN/TL9y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B43606A31A;
-	Wed, 23 Dec 2026 08:34:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC39606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 09:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTgXJ1n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4C51F000DE;
-	Wed, 23 Dec 2026 08:34:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyN/TL9y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086501F000D9;
+	Wed, 23 Dec 2026 09:21:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798014843;
-	bh=/P7Fscfv7NfU+7EH+DRQuoqqqPF1hliEC5hGofW7HLI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=epTgXJ1naPMrcHiQm1X52mA4Q0xE1b13itMCQ0mlYvjF2WNAZLGIWFIIv5k1B22XB
-	 5y7VK+sIDjTTLm96yFBUqk2TqzzVo5smyaDrJUQO/lGQ4UA5ND5bX1p+XqUhmDGO7i
-	 46oeEF7+8yTYhRo5FrapMIqNnamKV0K8vpmKE1+DIri/dHZFvudChskPJ2De8ei4mf
-	 4yVgLEWgnl89S3h9dx5CIDyYs75hpgnwV9pLKRXp8p/3JVpd1DRM/rU6vF9NF1poi+
-	 BR3St0UYDajNA1/6Thw1ynXdZkVY1hiF/dF+c3eC8nk15e8toPgjS013qapZJlMeSV
-	 Mm/N5tyPVx2GA==
-Subject: Re: [PATCH] gve: free XSK buffer when DQO redirect fails
-From: netdev-bot+sashiko@kernel.org
-To: l1za0.sec@gmail.com
-Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, jordanrhee@google.com,
- nktgrg@google.com, kees@kernel.org, eddiephillips@google.com,
- maolson@google.com, jeroendb@google.com, willemb@google.com,
- pkaligineedi@google.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bpf@vger.kernel.org, l1zao@zju.edu.cn, stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 08:34:01 +0000
-Message-ID: <179801484151.179043.13385521005262785384@kernel.org>
-In-Reply-To: <20261219082030.725312-1-l1za0.sec@gmail.com>
-References: <20261219082030.725312-1-l1za0.sec@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798017679;
+	bh=uEuR2hDswNUXfh1W9IwWngMowvza9s2/PIAfEDdfUFM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MyN/TL9yYh6t5EVtTtwTn37qK2YA6Uv1XAZtbG03Zgt2duL6j0Fpe0NXcGMDFUfrv
+	 HkWovQ5Nwq5Yocqs5ELADawU9TQ8Y3/THoOXJuElMxoKVZvtVFz1RhVHxkiJ2jRsaz
+	 OmAUMYYnklcy/5OcqfY1E0uzkDlSjOfhQIJWo7M9tzYqVgI1k7St/ByymbzoShmnqA
+	 tw0xt/zNa9aA29XaShOC8nP7rIbYUIGEniXRBLu1dviBWd0lxiJoM5KrayiMyfHoJo
+	 HcFxALVjYFNV6E5Z2tiw1WMqtR7vaosu6+Bhv5bd0cGFQHSk2b8MxYd3Z/g5VAwdt6
+	 HMVnlj8b9n6bA==
+Message-ID: <sashiko-outbox-285861@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC net-next 1/5] net: update complete checksums in
+ inet_proto_csum_replace*()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: lvjunyu <lvjunyu@cmss.chinamobile.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261222092050.523576-2-lvjunyu@cmss.chinamobile.com>
+References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
+ <20261222092050.523576-2-lvjunyu@cmss.chinamobile.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,161 +61,150 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 23 Dec 2026 09:21:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The fix is incomplete, and its commit message gives a wrong
-  reason for leaving XDP_TX unchanged.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch's
-  premise, "A failed redirect leaves ownership of the XSK buffer with…
-
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] net: unscoped SKB_GSO_UDP_TUNNEL_CSUM check misclassifies
+  inner checksums
+- [Medium] net: inet_proto_csum_replace*() fails to exclude
+  SKB_GSO_PARTIAL
+- [Medium] net: inet_proto_csum_replace*() skips valid and intermediate
+  zero checksums
+- [Low] net: commit message falsely claims nf_nat and flowtable carry
+  workarounds
 --
 
-gve: free XSK buffer when DQO redirect fails
+commit 54bac8a16a84b41d4ece480c5e5fb36c1ec66b80
+Author: lvjunyu <lvjunyu@cmss.chinamobile.com>
 
-This patch frees the XSK buffer in gve_xsk_done_dqo() when
-xdp_do_redirect() fails on a DQO AF_XDP zero-copy queue. The goal is to
-stop leaking the UMEM frame. The XDP_TX error path is left as it is.
+net: update complete checksums in inet_proto_csum_replace*()
 
-> Keep XDP_TX error handling unchanged because it has separate ownership
-> and conversion failure cleanup.
+This commit updates inet_proto_csum_replace4(), inet_proto_csum_replace16(),
+and inet_proto_csum_replace_by_diff() to distinguish complete checksums from
+pseudo-header seeds under CHECKSUM_PARTIAL, updating non-zero complete
+checksums in place instead of applying the seed formula.
 
-[Severity: High]
-Is the XDP_TX path really fine here? The conversion failure cleanup in
-gve_xdp_tx_dqo() only runs when xdp_convert_buff_to_frame() returns NULL:
+> Rewriting the outer addresses or ports of such a packet through the
+> helpers either corrupts the checksum (pseudohdr applies the seed
+> formula to a complete checksum, so the delta ends up with the wrong
+> sign) or drops the update (no pseudohdr, no-op), and the peer drops
+> the packet with a bad outer UDP checksum.  The netfilter NAT path
+> and the flowtable fastpath carry local workarounds today; act_nat,
+> the OVS actions, IPVS and nft_payload have the same problem.
+[ ... ]
+> This is the shared-helpers fix that supersedes the netfilter-local
+> workarounds (the nf_nat and flowtable series of the same author);
+> those can be simplified away once this lands.
 
-drivers/net/ethernet/google/gve/gve_rx_dqo.c:gve_xdp_tx_dqo() {
-	xdpf = xdp_convert_buff_to_frame(xdp);
-	if (unlikely(!xdpf)) {
-		if (rx->xsk_pool)
-			xsk_buff_free(xdp);
-		return -ENOSPC;
-	}
-	...
-	err = gve_xdp_xmit_one_dqo(priv, tx, xdpf);
-	spin_unlock(&tx->dqo_tx.xdp_lock);
+[Severity: Low]
+Are these references to existing netfilter workarounds accurate for the
+current tree?  Neither net/netfilter/nf_nat_proto.c nor
+net/netfilter/nf_flow_table_ip.c carries a local LCO workaround today;
+nf_nat_ipv4_csum_update() calls inet_proto_csum_replace4() directly and
+nf_flow_nat_ip_udp() still uses the original check.  Referencing unmerged
+out-of-tree patch series as already present leaves inaccurate history in
+the commit log.
 
-	return err;
-}
+> diff --git a/net/core/utils.c b/net/core/utils.c
+> index dd86913988f4d..51d35a2610568 100644
+> --- a/net/core/utils.c
+> +++ b/net/core/utils.c
+> @@ -432,10 +432,33 @@ void inet_proto_csum_replace4(__sum16 *sum, struct =
+sk_buff *skb,
+>  			skb->csum =3D ~csum_add(csum_sub(~(skb->csum),
+>  						       (__force __wsum)from),
+>  					      (__force __wsum)to);
+> -	} else if (pseudohdr)
+> -		*sum =3D ~csum_fold(csum_add(csum_sub(csum_unfold(*sum),
+> -						    (__force __wsum)from),
+> -					   (__force __wsum)to));
+> +	} else if (sum =3D=3D (__sum16 *)(skb_checksum_start(skb) +
+> +				      skb->csum_offset) ||
+> +		   skb_shinfo(skb)->gso_type & SKB_GSO_UDP_TUNNEL_CSUM) {
 
-In zero-copy mode the rxq memory model is MEM_TYPE_XSK_BUFF_POOL, so the
-conversion goes through xdp_convert_zc_to_xdp_frame(). That function:
+[Severity: Medium]
+Can this unscoped SKB_GSO_UDP_TUNNEL_CSUM check misclassify a complete inner
+transport checksum as a pseudo-header seed?
 
-  - allocates a new page with dev_alloc_page()
-  - copies the packet into it
-  - sets mem_type to MEM_TYPE_PAGE_ORDER0
-  - calls xsk_buff_free(xdp) and returns the new xdpf
+When a non-GSO packet with a complete inner checksum is encapsulated in a
+checksummed UDP tunnel and aggregated via inner fraglist GRO,
+udp_gro_complete() sets SKB_GSO_UDP_TUNNEL_CSUM and clears encap_mark so
+inner tcp4_gro_complete() or udp4_gro_complete() takes the is_flist path.
+That leaves the inner transport checksum complete while CHECKSUM_PARTIAL
+still points to the outer UDP header.
 
-After that, the caller owns the page.
+If inet_proto_csum_replace*() is then called on the inner checksum (for
+example via bpf_l4_csum_replace() before decapsulation), the seed formula is
+applied to the complete inner checksum, corrupting it and causing peer drop=
+s.
+The same applies to inet_proto_csum_replace16() and
+inet_proto_csum_replace_by_diff(); the SKB_GSO_UDP_TUNNEL_CSUM branch should
+verify that sum actually points to the outer UDP checksum field.
 
-gve_xdp_xmit_one_dqo() can then fail without taking ownership of xdpf:
+[Severity: Medium]
+Should this SKB_GSO_UDP_TUNNEL_CSUM check also exclude SKB_GSO_PARTIAL?
 
-drivers/net/ethernet/google/gve/gve_tx_dqo.c:gve_xdp_xmit_one_dqo() {
-	if (unlikely(!gve_has_tx_slots_available(tx, num_descs)))
-		return -EBUSY;
+When a GSO UDP tunnel skb undergoes GSO-partial segmentation (for example on
+a bnxt VF representor forwarding to pf_dev via dev_queue_xmit()),
+__skb_udp_tunnel_segment() replaces the outer uh->check seed with a complete
+LCO checksum via gso_make_checksum(skb, ~uh->check) while leaving both
+SKB_GSO_UDP_TUNNEL_CSUM and SKB_GSO_PARTIAL set and CHECKSUM_PARTIAL pointi=
+ng
+at the inner header.
 
-	pkt = gve_alloc_pending_packet(tx);
-	if (unlikely(!pkt))
-		return -EBUSY;
-	...
-err:
-	pkt->xdpf = NULL;
-	pkt->num_bufs = 0;
-	gve_free_pending_packet(tx, pkt);
-	return err;
-}
+A subsequent egress outer IP or UDP port rewrite (such as egress NAT, TC
+act_nat, or BPF) then enters the seed branch and corrupts the outer UDP
+checksum across every hardware TSO segment, causing peer drops.  The same
+applies to inet_proto_csum_replace16() and inet_proto_csum_replace_by_diff(=
+);
+requiring (skb_shinfo(skb)->gso_type & (SKB_GSO_UDP_TUNNEL_CSUM |
+SKB_GSO_PARTIAL)) =3D=3D SKB_GSO_UDP_TUNNEL_CSUM avoids this.
 
-On that error, gve_xsk_done_dqo() only increments xdp_tx_errors, and
-gve_rx_xsk_dqo() only calls gve_free_buf_state(). Nothing else keeps the
-xdpf pointer.
+[ ... ]
 
-Does this leak the page allocated by xdp_convert_zc_to_xdp_frame() on every
-failed XDP_TX in zero-copy mode? One example is the XDP TX ring being full
-under load.
+> +	} else {
+> +		/* *sum is not the offload target and does not carry a GSO
+> +		 * tunnel seed: it holds a complete checksum - the LCO state
+> +		 * of a locally generated encapsulated packet, a fraglist
+> +		 * GRO aggregation, or a transport header embedded in an
+> +		 * ICMP error - or zero when the tunnel has the outer
+> +		 * checksum disabled.  Update a nonzero checksum in place,
+> +		 * keep a zero field zero; a zero checksum of a protocol
+> +		 * that has no nocheck mode is indistinguishable from the
+> +		 * latter and is left alone too.
+> +		 */
+> +		if (*sum)
+> +			csum_replace4(sum, from, to);
+> +	}
 
-The non-XSK path doesn't have this problem. There the xdpf lives inside
-the RX buffer, and gve_xdp_done_dqo() calls gve_free_buffer() on error.
+[Severity: Medium]
+Can this if (*sum) guard drop checksum updates when an intermediate or valid
+complete checksum is 0x0000?
 
-Could gve_xdp_tx_dqo() call xdp_return_frame(xdpf) when
-gve_xdp_xmit_one_dqo() fails and rx->xsk_pool is set? The commit message's
-statement about XDP_TX would then need updating too.
+csum_fold() produces raw 0x0000 whenever a ones-complement sum equals 0xfff=
+f.
+In multi-step UDP callers such as __udp_manip_pkt() or
+__udpv4_gso_segment_csum(), if the IP address update folds the outer UDP
+checksum to 0x0000 on an LCO CHECKSUM_PARTIAL packet, the subsequent
+inet_proto_csum_replace2() port update is skipped by if (*sum), and the
+caller then turns 0x0000 into CSUM_MANGLED_0, silently corrupting the
+checksum.
 
-> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> index b4dbfb1ba39b0..349b42d60fc2d 100644
-> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> @@ -687,8 +687,10 @@ static void gve_xsk_done_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
->  			goto err;
->  		break;
->  	case XDP_REDIRECT:
-> -		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog)))
-> +		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog))) {
-> +			xsk_buff_free(xdp);
+For TCP or ICMP headers embedded in a CHECKSUM_PARTIAL ICMP error (such as =
+in
+tcp_manip_pkt()), 0x0000 is a valid complete checksum and is left un-update=
+d.
+In bpf_l4_csum_replace() with BPF_F_MARK_MANGLED_0 | BPF_F_MARK_ENFORCE on a
+zero checksum, if (*sum) skips the diff before net/core/filter.c overwrites
+*ptr with CSUM_MANGLED_0, violating the UAPI contract.
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. The
-commit message says "A failed redirect leaves ownership of the XSK buffer
-with the driver". Is that true for every redirect target?
+The same guard is in inet_proto_csum_replace16() and
+inet_proto_csum_replace_by_diff(); because a valid UDP CHECKSUM_PARTIAL
+pseudo-header seed is never 0x0000, UDP callers can guard on uh->check !=3D=
+ 0
+directly and this else branch can update *sum unconditionally.
 
-It is true for XSKMAP redirects and for conversion failure (-EOVERFLOW).
-For DEVMAP, DEVMAP_HASH and ifindex redirects, xdp_do_redirect() converts
-the buffer first:
-
-net/core/filter.c:xdp_do_redirect() {
-	...
-	return __xdp_do_redirect_frame(ri, dev, xdp_convert_buff_to_frame(xdp),
-				       xdp_prog);
-}
-
-For a ZC buffer, this conversion allocates a new page and already calls
-xsk_buff_free(xdp).
-
-__xdp_do_redirect_frame() can still fail after that, with -ENOENT, -EINVAL
-for a missing ifindex, or -EBADRQC. __xdp_enqueue() can also fail:
-
-  - -EOPNOTSUPP when the target lacks NETDEV_XDP_ACT_NDO_XMIT
-  - -ENETDOWN or -EMSGSIZE from xdp_ok_fwd_dev()
-
-The error label only traces and returns:
-
-net/core/filter.c:__xdp_do_redirect_frame() {
-	...
-err:
-	_trace_xdp_redirect_map_err(dev, xdp_prog, fwd, map_type, map_id, ri->tgt_index, err);
-	return err;
-}
-
-Can this leak the copied page on each failed non-XSKMAP redirect from a
-zero-copy queue? The driver never sees xdpf, so it has no way to free it.
-
-In that case, the new xsk_buff_free(xdp) here frees an xskb that was
-already freed. It does no harm only because xp_free() returns early:
-
-net/xdp/xsk_buff_pool.c:xp_free() {
-	if (!list_empty(&xskb->list_node))
-		return;
-	...
-}
-
-The core redirect error path seems to have been written for drivers whose
-xdpf lives inside their own RX buffer. It doesn't handle frames that the
-core allocated during ZC conversion.
-
->  			goto err;
-> +		}
->  		break;
->  	}
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219082030.725312-1-l1za0.sec%40gmail.com
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222092050.5235=
+76-1-lvjunyu@cmss.chinamobile.com?part=3D1
