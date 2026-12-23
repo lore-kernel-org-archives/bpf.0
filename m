@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798017681;
-	b=Y6fdWP+2yfbj6hZejijIhW7kR4Knvn2OlrEpcmV8IL0qsFuOg5UogsKWLeAnK4w7ds6T
-	 G+prYE5iGly/K/LZfXoq7AFYE9lcKGr9VnYNUTDCVq3DkrPocw4yBUxhDtvbZqd2HqA2Z
-	 +iX2FVbMi/voLhTcMKTS22kcQ7QpG4XwOFAsYfWMqOAg7wbnWgGAIzvBrAfkIFjICxSAD
-	 7/0brtYwVWiZ9Wwoj7WLgv0Wi94P/Q+J6reI2RaN0/PS2TuYVXFBTpx/ZmyrDgedF3Vth
-	 17ArvTeJkDLM613CZuFlkJx225wPMEFpxO/mJQkLwLGVEykXK3f8ommHgLWesFOyPxw==
+	t=1798018698;
+	b=vqWOl+coTYEqef4oHCQHDCgybNDypVqdPfq+fRmLWpdYlmvJfsy/mZdyS6En2uNf7hgi
+	 4urKWSS4sOzfIOtPN6Iknk93HMjL91EMHTLnOFYJc5fkHK928qBXnqgtm5LNT/S18PEMD
+	 bsHdscbwCLPgrcT5WtE2/G/lEpWmHfySq87u/ywCdM4qeWAFeWYTkP9qWzPQju9COeH5U
+	 nnE8tXgDSUvmV35/iTmfkCGZ7SB/uHT0znxzYtQ/9A4s7JiaKH7bz8WarGk8iLtPZItes
+	 S50FfTCcHJYP4etnSX4FlCF/ayPdkA6TAqca1NfLd/S5m9gmcmktAnPk8QWmMsP7r0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798017681;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZbMydtRQI92m6kFRQGGnlc5qikYCZXpBPsKZaVFlMG8=;
-	b=ULAYp5bB5KWR+NylegwGZLonDezAn/MV2dA8WsQiq1YXYwH6++utLpVcTOsv/qMPt7lO
-	 +dOMwhWYvzgCJcZuEbbUTxTxjm0HiXg32jimJ0crBsuSt8pQSiL1uX0HdXJVqAQsz/UjH
-	 pgxoeGJGlJHJ3nYRtdHE5W8KXATZAnR5pmL959cAu7ZIfq3ItVTIdApg/LQ3f1U4Ldcre
-	 AUC4NdIojizgoxIwQYyCd6vhCikP6vUAcPJdKoPTQzbqTj7tfp894XD9x2lmyJmqnDwpC
-	 jzRJaJtvMlK8Y2evNESZDwsD1hLFBCkycqBArtTGKg11722o68yaQJAtcJO/UH9FQQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018698;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8wPrTEAciGz9qaQkfRGLnMG9sOFf4QVfQAk40DPlLbI=;
+	b=enphUriO9U/Wa5Km4Rgw8lSuDeWIV+HwwCz+XwAc5bglBW9gKl+lJsr/kVvh2YoGBxy/
+	 Tm9K0Mo2BhaQN29xcAVBzbKmIGreYsjmwqgEUZzAt4r4opHVUF6DJ8Ov/JZafloBy7p6R
+	 vQ4QMPa1QkXbOCtT7UY7zoBX8Xmq8LREDYOgOtOz6R62AWqqJSdlfnFSFSFpqVc/7Vd4j
+	 siPHQFFkd7Tv0mGDD7nU0GVpFb901T0jUTXAOl6Uii7qbu7NoSXrQTCwS7O8YgRDnKeoa
+	 ceyIQOCq+Fx43G9SDzovg/gH+Lpcz9WN/MQEYuMpWf1z2X3nfD+fVQpUo2Ou+yakIAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJmllign;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE921606A680
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 09:21:20 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="qGxmBTL/";
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 191AA606A33D;
+	Wed, 23 Dec 2026 09:38:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 191AA606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJmllign
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A47C31F000D9;
-	Wed, 23 Dec 2026 09:21:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798017680;
-	bh=ZbMydtRQI92m6kFRQGGnlc5qikYCZXpBPsKZaVFlMG8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BJmllignMI9mGPodHZhFsfzK3OPwgtFV55f4JIN5oUCspTeli0kzUSIftZxsQBn9/
-	 Ct4bzqX6GlMSm5aKW2CSPrRnZhDysHkRL4lNf5gZYXazEKpCVm9tr1i698WtVjkGsz
-	 9ZwPXkDvv7ryDncyMvyara/z/rr/rX7st6pe3HHB7bLAS5hrAC0BzVVaR/EEPScCAd
-	 QFlRMOXkBACvWnYVuLmPJnSXTUQOtMj1c7UwMoIx18jyEuKyaoaBFk9xlPAymXyDmJ
-	 rDIvFt2gP9PZKV9opbznbHhpRjgzVdLTRHdOX3TC+CC0uhr4b8/xLJaNXR0g9xEoVT
-	 qW/MnUzmUJhVw==
-Message-ID: <sashiko-outbox-285865@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next 5/5] ipvs: use inet_proto_csum_replace*()
- for CHECKSUM_PARTIAL updates
-Reply-To: sashiko-reviews@lists.linux.dev
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261222092050.523576-6-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
- <20261222092050.523576-6-lvjunyu@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=qGxmBTL/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=qGxmBTL/1S19QG3Doag1Abl1UUO/2PNNMxqQ0yJa1lVIdK4wO5/oasxR+utDcbeTntDOS30iOlzmW
+	 XnT7/vJC/KTfo7kWVFkoZYQYH8LiGt/a9gSwCzrxNfcvJIkgdd2EBtE+/FEe5KgqC10CGHvlskfxQf
+	 PNjsTr6KcNjS3Jk0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b2b9670902-f12d7;
+	Wed, 23 Dec 2026 17:37:54 +0800 (CST)
+X-RM-TRANSID:2ee46b2b9670902-f12d7
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b2b9665cbf-802ef;
+	Wed, 23 Dec 2026 17:37:54 +0800 (CST)
+X-RM-TRANSID:2eea6b2b9665cbf-802ef
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Kees Cook <kees@kernel.org>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v5 3/3] virtio_net: keep the XDP program across suspend
+Date: Wed, 23 Dec 2026 01:37:44 -0800
+Message-ID: <20261223093744.5708-4-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,138 +86,213 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 09:21:20 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ipvs: tcp_partial_csum_update() and udp_partial_csum_update()
-  omit port delta
-- [Medium] ipvs: udp_partial_csum_update() omits CSUM_MANGLED_0 for
-  complete checksums
---
+virtnet_freeze() drops the XDP program with the receive queues and
+virtnet_restore() never reinstalls it, so after resume packets bypass the
+program (e.g. an XDP_DROP filter stops dropping). Detaching it then leaves
+vi->xdp_enabled set, and "ethtool -K eth0 rx-gro-hw off" fails -EBUSY.
 
-commit 19492463643e9d118d7430792182dcb3d2885bf1
-Author: lvjunyu <lvjunyu@cmss.chinamobile.com>
+Keep a reference at freeze and install it on all queues before the device
+is opened at restore, clearing the guest offloads the reset turned back
+on. While the device is detached (suspended, or after a failed restore)
+the queues are gone: ndo_xdp_xmit() returns -ENXIO, a detach only drops
+the kept program, and an attach is refused. If restore fails, release the
+program before the queues are freed.
 
-ipvs: use inet_proto_csum_replace*() for CHECKSUM_PARTIAL updates
+Found by code review, reproduced in QEMU: with the fix XDP_DROP still
+drops and XDP_PASS sees every packet after resume, and rx-gro-hw can be
+turned off after detaching.
 
-This commit replaces the open-coded CHECKSUM_PARTIAL updates in
-tcp_partial_csum_update() and udp_partial_csum_update() with calls to
-inet_proto_csum_replace*() so that non-offload-target headers carrying a
-complete checksum are updated properly.
+Fixes: f600b6905015 ("virtio_net: Add XDP support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+ drivers/net/virtio_net.c | 100 ++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 94 insertions(+), 6 deletions(-)
 
-> diff --git a/net/netfilter/ipvs/ip_vs_proto_tcp.c b/net/netfilter/ipvs/ip=
-_vs_proto_tcp.c
-> index 25d4576d0e129..30159d4c18a87 100644
-> --- a/net/netfilter/ipvs/ip_vs_proto_tcp.c
-> +++ b/net/netfilter/ipvs/ip_vs_proto_tcp.c
-> @@ -130,23 +130,20 @@ tcp_fast_csum_update(int af, struct tcphdr *tcph,
-> =20
-> =20
->  static inline void
-> -tcp_partial_csum_update(int af, struct tcphdr *tcph,
-> -		     const union nf_inet_addr *oldip,
-> -		     const union nf_inet_addr *newip,
-> -		     __be16 oldlen, __be16 newlen)
-> +tcp_partial_csum_update(struct sk_buff *skb, int af, struct tcphdr *tcph,
-> +			const union nf_inet_addr *oldip,
-> +			const union nf_inet_addr *newip,
-> +			__be16 oldlen, __be16 newlen)
->  {
->  #ifdef CONFIG_IP_VS_IPV6
->  	if (af =3D=3D AF_INET6)
-> -		tcph->check =3D
-> -			~csum_fold(ip_vs_check_diff16(oldip->ip6, newip->ip6,
-> -					 ip_vs_check_diff2(oldlen, newlen,
-> -						csum_unfold(tcph->check))));
-> +		inet_proto_csum_replace16(&tcph->check, skb, oldip->ip6,
-> +					  newip->ip6, true);
->  	else
->  #endif
-> -	tcph->check =3D
-> -		~csum_fold(ip_vs_check_diff4(oldip->ip, newip->ip,
-> -				ip_vs_check_diff2(oldlen, newlen,
-> -						csum_unfold(tcph->check))));
-> +		inet_proto_csum_replace4(&tcph->check, skb, oldip->ip,
-> +					 newip->ip, true);
-> +	inet_proto_csum_replace2(&tcph->check, skb, oldlen, newlen, true);
->  }
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 3885eb95dc66..5a0a4ce3eb6b 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -401,6 +401,9 @@ struct virtnet_info {
+ 	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
+ 	bool xdp_enabled;
+ 
++	/* XDP program kept across freeze/restore */
++	struct bpf_prog *frozen_xdp_prog;
++
+ 	/* I like... big packets and I cannot lie! */
+ 	bool big_packets;
+ 
+@@ -1688,6 +1691,16 @@ static int virtnet_xdp_xmit(struct net_device *dev,
+ 	return ret;
+ }
+ 
++static int virtnet_ndo_xdp_xmit(struct net_device *dev, int n,
++				struct xdp_frame **frames, u32 flags)
++{
++	/* The queues are freed while the device is suspended */
++	if (unlikely(!netif_device_present(dev)))
++		return -ENXIO;
++
++	return virtnet_xdp_xmit(dev, n, frames, flags);
++}
++
+ static void put_xdp_frags(struct receive_queue *rq, struct xdp_buff *xdp)
+ {
+ 	struct skb_shared_info *shinfo;
+@@ -5812,6 +5825,36 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+ }
+ 
+ static int init_vqs(struct virtnet_info *vi);
++static int virtnet_set_guest_offloads(struct virtnet_info *vi, u64 offloads);
++static void _free_receive_bufs(struct virtnet_info *vi);
++
++static void virtnet_put_frozen_xdp(struct virtnet_info *vi)
++{
++	if (vi->frozen_xdp_prog) {
++		bpf_prog_put(vi->frozen_xdp_prog);
++		vi->frozen_xdp_prog = NULL;
++	}
++}
++
++static void virtnet_restore_xdp(struct virtnet_info *vi)
++{
++	struct bpf_prog *prog = vi->frozen_xdp_prog;
++	int i;
++
++	if (!prog)
++		return;
++
++	vi->frozen_xdp_prog = NULL;
++	bpf_prog_add(prog, vi->max_queue_pairs - 1);
++	for (i = 0; i < vi->max_queue_pairs; i++)
++		rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
++
++	/* The reset turned all guest offloads back on, whatever
++	 * vi->guest_offloads says, so clear them unconditionally.
++	 */
++	if (vi->guest_offloads_capable && virtnet_set_guest_offloads(vi, 0))
++		netdev_warn(vi->dev, "Failed to disable guest offloads for XDP\n");
++}
+ 
+ static void virtnet_restore_vlans(struct virtnet_info *vi)
+ {
+@@ -5847,7 +5890,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	err = init_vqs(vi);
+ 	if (err)
+-		return err;
++		goto err_put_xdp;
+ 
+ 	err = virtnet_create_page_pools(vi);
+ 	if (err)
+@@ -5859,16 +5902,25 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
+ 	virtnet_restore_vlans(vi);
++	virtnet_restore_xdp(vi);
+ 
+-	if (netif_running(vi->dev))
++	if (netif_running(vi->dev)) {
+ 		err = virtnet_open(vi->dev);
+-	rtnl_unlock();
+-	if (err)
+-		goto err_destroy_pools;
++		if (err) {
++			/* Drop the XDP program before the queues are freed */
++			_free_receive_bufs(vi);
++			rtnl_unlock();
++			goto err_destroy_pools;
++		}
++	}
+ 
++	/* Attach under RTNL, so virtnet_xdp_set() never sees the device
++	 * absent while the queues are back in use.
++	 */
+ 	netif_tx_lock_bh(vi->dev);
+ 	netif_device_attach(vi->dev);
+ 	netif_tx_unlock_bh(vi->dev);
++	rtnl_unlock();
+ 
+ 	enable_rx_mode_work(vi);
+ 	return 0;
+@@ -5883,6 +5935,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ err_del_vqs:
+ 	virtio_reset_device(vdev);
+ 	virtnet_del_vqs(vi);
++err_put_xdp:
++	rtnl_lock();
++	virtnet_put_frozen_xdp(vi);
++	rtnl_unlock();
+ 	return err;
+ }
+ 
+@@ -6126,6 +6182,25 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+ 	u16 xdp_qp = 0, curr_qp;
+ 	int i, err;
+ 
++	/* Suspended, or the restore failed: the queues are gone, only
++	 * forget the program.
++	 */
++	if (!netif_device_present(dev)) {
++		if (prog) {
++			NL_SET_ERR_MSG_MOD(extack, "Device is suspended");
++			return -EBUSY;
++		}
++		/* Let a running ndo_xdp_xmit() finish with the old counts */
++		synchronize_net();
++		virtnet_put_frozen_xdp(vi);
++		vi->curr_queue_pairs -= vi->xdp_queue_pairs;
++		vi->xdp_queue_pairs = 0;
++		netif_set_real_num_rx_queues(dev, vi->curr_queue_pairs);
++		xdp_features_clear_redirect_target(dev);
++		vi->xdp_enabled = false;
++		return 0;
++	}
++
+ 	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
+ 	    && (virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO4) ||
+ 	        virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO6) ||
+@@ -6364,7 +6439,7 @@ static const struct net_device_ops virtnet_netdev = {
+ 	.ndo_vlan_rx_add_vid = virtnet_vlan_rx_add_vid,
+ 	.ndo_vlan_rx_kill_vid = virtnet_vlan_rx_kill_vid,
+ 	.ndo_bpf		= virtnet_xdp,
+-	.ndo_xdp_xmit		= virtnet_xdp_xmit,
++	.ndo_xdp_xmit		= virtnet_ndo_xdp_xmit,
+ 	.ndo_xsk_wakeup         = virtnet_xsk_wakeup,
+ 	.ndo_features_check	= virtnet_features_check,
+ 	.ndo_get_phys_port_name	= virtnet_get_phys_port_name,
+@@ -7301,6 +7376,7 @@ static void virtnet_remove(struct virtio_device *vdev)
+ 	net_failover_destroy(vi->failover);
+ 
+ 	remove_vq_common(vi);
++	virtnet_put_frozen_xdp(vi);
+ 
+ 	free_netdev(vi->dev);
+ }
+@@ -7311,6 +7387,18 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
+ 
+ 	virtnet_cpu_notif_remove(vi);
+ 	virtnet_freeze_down(vdev);
++
++	/* remove_vq_common() drops the XDP program, keep it for restore,
++	 * unless it was detached after the device was detached above.
++	 */
++	rtnl_lock();
++	if (vi->xdp_enabled) {
++		vi->frozen_xdp_prog = rtnl_dereference(vi->rq[0].xdp_prog);
++		if (vi->frozen_xdp_prog)
++			bpf_prog_inc(vi->frozen_xdp_prog);
++	}
++	rtnl_unlock();
++
+ 	remove_vq_common(vi);
+ 
+ 	return 0;
+-- 
+2.43.0
 
-[Severity: High]
-Does tcp_partial_csum_update() (and udp_partial_csum_update() below) miss
-the transport port delta when the header is not the offload target?
 
-Before calling these helpers, the TCP and UDP SNAT/DNAT handlers rewrite
-the source or destination port.  For a non-offload-target CHECKSUM_PARTIAL
-header such as an LCO outer UDP header, inet_proto_csum_replace*() updates
-a complete checksum in place and the NIC does not recompute it.
 
-Whenever vport !=3D dport, the port change is left out of that checksum and
-the peer drops the packet.
-
-Passing oldport and newport with pseudohdr =3D false would cover complete
-checksums while staying a no-op for offload-target seeds.  Care is also
-needed if an earlier update folds a complete checksum to 0x0000, since
-inet_proto_csum_replace*() skips updating when *sum is zero.
-
-[ ... ]
-
-> diff --git a/net/netfilter/ipvs/ip_vs_proto_udp.c b/net/netfilter/ipvs/ip=
-_vs_proto_udp.c
-> index ab3ab95241687..452184a7534e3 100644
-> --- a/net/netfilter/ipvs/ip_vs_proto_udp.c
-> +++ b/net/netfilter/ipvs/ip_vs_proto_udp.c
-> @@ -118,23 +118,20 @@ udp_fast_csum_update(int af, struct udphdr *uhdr,
->  }
-> =20
->  static inline void
-> -udp_partial_csum_update(int af, struct udphdr *uhdr,
-> -		     const union nf_inet_addr *oldip,
-> -		     const union nf_inet_addr *newip,
-> -		     __be16 oldlen, __be16 newlen)
-> +udp_partial_csum_update(struct sk_buff *skb, int af, struct udphdr *uhdr,
-> +			const union nf_inet_addr *oldip,
-> +			const union nf_inet_addr *newip,
-> +			__be16 oldlen, __be16 newlen)
->  {
->  #ifdef CONFIG_IP_VS_IPV6
->  	if (af =3D=3D AF_INET6)
-> -		uhdr->check =3D
-> -			~csum_fold(ip_vs_check_diff16(oldip->ip6, newip->ip6,
-> -					 ip_vs_check_diff2(oldlen, newlen,
-> -						csum_unfold(uhdr->check))));
-> +		inet_proto_csum_replace16(&uhdr->check, skb, oldip->ip6,
-> +					  newip->ip6, true);
->  	else
->  #endif
-> -	uhdr->check =3D
-> -		~csum_fold(ip_vs_check_diff4(oldip->ip, newip->ip,
-> -				ip_vs_check_diff2(oldlen, newlen,
-> -						csum_unfold(uhdr->check))));
-> +		inet_proto_csum_replace4(&uhdr->check, skb, oldip->ip,
-> +					 newip->ip, true);
-> +	inet_proto_csum_replace2(&uhdr->check, skb, oldlen, newlen, true);
->  }
-
-[Severity: Medium]
-Can udp_partial_csum_update() turn a nonzero complete UDP checksum into
-0x0000?
-
-For a non-offload-target CHECKSUM_PARTIAL packet with a nonzero outer UDP
-checksum, inet_proto_csum_replace*() delegates to csum_replace4() /
-csum_fold(), which returns 0x0000 instead of CSUM_MANGLED_0 when the sum
-folds to 0xffff.
-
-Even when uhdr->check is already 0xffff (CSUM_MANGLED_0), the
-unconditional inet_proto_csum_replace2() call with oldlen =3D=3D newlen fol=
-ds
-it to 0x0000.  IPv6 peers drop such packets as illegal zero-checksum UDP
-packets, and IPv4 receivers treat them as having no checksum.
-
-Saving uhdr->check beforehand and setting it to CSUM_MANGLED_0 when it was
-nonzero and folded to zero preserves disabled 0x0000 outer checksums while
-avoiding zero checksums on checksum-enabled packets.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222092050.5235=
-76-1-lvjunyu@cmss.chinamobile.com?part=3D5
