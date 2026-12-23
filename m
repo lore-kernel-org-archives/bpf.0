@@ -1,75 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.82
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064219;
-	b=huF8QiqJBl3UZDLWFncjyuHFrFLaUZA+BvfBrL2RnTsXFDmNsfP0bOAMz4nj3QQrdJjA
-	 +Efmr8GFeQcykt6/SzxgvUjlCU3u0HpLwTYX7TXD+jKm2eeE3L1/rQzOEVOP61sm5763J
-	 qraFeNcqDMJoMhTHqPpdmkf+GfHV5M8+eVVZp5vtKpc6UPBeYE37kbr2z3wCHL5x0gLVT
-	 i/hwo2Rt6LFiHA6H0jqzjeFNeqXZqVKSisddJSRXtWEtUaw3Uu4k1AyASHpnygF7mv4Uc
-	 +lRJW9Swq9OEWPFWNimGtN8ZRxskVcrdZasUDQguHipbCmxheZzgT535wifbwVPyEKQ==
+	t=1798066841;
+	b=whpXtbroOldTDqvTEfHqJupzp/fQKeVMZHeKc2qKKTVxb/Hs7G/kGcF+ncLq+/FDMIrf
+	 rn41hvcrVJvYe9xqPNCyqqdCLoXq9kl/A9//zTyX9gQPkTEetAE8buCweP3v9FdEkElDB
+	 xvNr+SWts1F2SKRMa63jioxGi0fxeGm6dSNCKV8+yg3kfyeEC278Irjuhb8hSh5GZb6Z9
+	 R0NIp6RasSuHjS+t1nuHUsmGj/19VvxoqTc9mpYl9o0DGPa1D8Pr8hWvw+K+9BIxlMz/s
+	 /a04069D08H/7jH/Q5Gkm4jj3ahcvR2WvygSIdPS8V+h+f+sxBh4xs2MCI8Wwognuxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064219;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=m2mWBC0zmSmDQHE2XJhZ1T0G+sp8vZ/2vfK2l4tjiQE=;
-	b=Gq9UDchrkZFoD+SvWelz0EvAydpGa8m4JEyDlzXk92zXHmDYHsl1XMp4j5BRrgTLVMYa
-	 7oGzRvwi0dlzZ8PYrL+pf9jimdVCrXGzFTS4N9M+ELumRPJ+gtRxUVfnMLFcAnqsebdRc
-	 WWJDSMSQApqqPF7AQ+At3UV3cTkmAi7knrasiQnToMpuAl6+tN6G2v3S7M+qsyIhAI4cn
-	 QXO7CNzrKQa7En8E4RS3AME42B5dX+l68AWMhjRPrXT/Dmg1SyT0ugPuSuIPGKnZa2kwe
-	 lFjLKrkFD48h7dcx+X8MV6rhaAYa/ecsJs5egg5diC5Vaq+7mDpyvvWHSFsjDZYJOYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066841;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=+3/InkMVNYlW5l3IiGzXtf+qsr7ILSM2txKvXtNaBnE=;
+	b=KgOJyS0Dnqsp9IMiNOKd+7uq+DdIgOkuC3GpVTOyp96SLiY6vYrvRsei6vTYdpQgjAqe
+	 J4kKrOqWQisQEiL2qUysG+NpSBeevitzzoaJypeuedWX32pUA4asRHUcRtH1JkerhII5w
+	 Fl2eDHXAVbsrAnwFuLNlm8lPLqHSohdLV4P0dApyaVAM2DOyJ+AaSEU4yWTHGzOzG/E+Q
+	 ljkfiQQUfi3CctwHIQsulBMsAWemEvaKzgnSsTWUjFzc3/IUvbrRsqh6lg31Fo+sRfTil
+	 X3zfev9tSz4rWvDkGM0zOSLKBKg/67zWEuBgSMW+NVu+GplAFwCOPllYXc6b2fsW3Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ye56OULw;
-	arc=none smtp.remote-ip=95.215.58.82
-Received: from out-82.mta1.migadu.com (out-82.mta1.migadu.com [95.215.58.82])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR7YZ3ob;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7914606A334
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 22:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7914606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C0C5606A31A;
+	Wed, 23 Dec 2026 23:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ye56OULw
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=uqIBoQj90/XbuD3H/n4UGjPLmsMPgGH9NJE6rep/hCE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798064216; v=1; x=1798669016;
- b=Ye56OULw53sTChqypUdB4sU6+5lFxT/a3nBqAXE4lURpVPsjKpzMAspofXjeuIyNYbAM6HRQ
- jbpvvvNiq6C4XKZjw12tI5vdEkQOJgNJNnn3cTI2CzkK5RBD8zY38yqYk2Lvt+Xe5v2//I2nBcC
- gM00rS5HGmkRkzwQD2dfQhos=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bab43c06f0a48665;
-	Wed, 23 Dec 2026 22:16:56 +0000
-X-Mizu-Trace-ID: bab43c06f0a48665
-X-Migadu-Flow: FLOW_OUT
-From: Vineet Gupta <vineet.gupta@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Vineet Gupta <vineet.gupta@linux.dev>
-Subject: [PATCH bpf v2 2/2] selftests/bpf: Avoid an int overflow in verifier_arena_large with 64K pages
-Date: Wed, 23 Dec 2026 14:16:35 -0800
-Message-ID: <20261223221635.551202-3-vineet.gupta@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223221635.551202-1-vineet.gupta@linux.dev>
-References: <20261223221635.551202-1-vineet.gupta@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZR7YZ3ob
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F3291F000D9;
+	Wed, 23 Dec 2026 23:00:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798066841;
+	bh=+3/InkMVNYlW5l3IiGzXtf+qsr7ILSM2txKvXtNaBnE=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=ZR7YZ3obcGJJyNRsAL+yogfklkBbIaC5CJFnkdYqu4jewMbih7NDIe7XVHbp9a28G
+	 22dHXyOpV9u52Tu4ypiSfyGSPgR9ARH9rzPwYOBQLexhMWljULuRhhgVTrGZKuCigk
+	 VvIY9AS/nh9AyQgkgbD2/wrTmmeRoWFhYMKPKr5wqnlO57eeYL5SUAIF7DNwi1xjDq
+	 YDUTIcNNh/8u/JrS99V4Yi9JRLoeIrPRNDJeHHPy9k2wZdM9pM8/ckPxyT5KV5QpTa
+	 KQHgAf3XGSZsDNJeRPmFpYhPdVcupJ67JC6OmdO6U35eXUV1W6VneWgVxjlLCtkZ3v
+	 aOrZk1w2KD0nw==
+Content-Type: multipart/mixed; boundary="===============4643288916857509828=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -79,47 +49,66 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-Id: <f19ea32217f36ff4d4f4d9f28368a94528bca03855684daefcc5b9832a5e2c2b@mail.kernel.org>
+In-Reply-To: <20261223221635.551202-2-vineet.gupta@linux.dev>
+References: <20261223221635.551202-2-vineet.gupta@linux.dev>
+Subject: Re: [PATCH bpf v2 1/2] selftests/bpf: Stop the arena_htab inserts when the arena is full
+From: bot+bpf-ci@kernel.org
+To: vineet.gupta@linux.dev,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,martin.lau@linux.dev,eddyz87@gmail.com,memxor@gmail.com,yonghong.song@linux.dev,song@kernel.org,jolsa@kernel.org,ihor.solodrai@linux.dev,emil@etsalapatis.com,puranjay@kernel.org,shuah@kernel.org,linux-kselftest@vger.kernel.org,vineet.gupta@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed, 23 Dec 2026 23:00:39 +0000 (UTC)
 
-With 64K pages, the bpf_gcc flavour of the selftests does not build:
+--===============4643288916857509828==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-  progs/verifier_arena_large.c:113:43: error: integer overflow in expression of type 'int' results in '-2147483648' [-Werror=overflow]
-    113 |         addr = arena_base(&arena) + 32768 * __PAGE_SIZE;
+> selftests/bpf: Stop the arena_htab inserts when the arena is full
 
-__PAGE_SIZE is an enum constant from vmlinux.h, so its type is int, and
-32768 * 65536 is 2^31. clang compiles the line without a warning and
-wraps the product to -2^31, so free_reserved() uses an address 2GB
-below the arena base. The test passes because the kernel uses only the
-low 32 bits of the address to find the page, and both addresses give
-page 32768.
+TL;DR: Commit message only: it blames 16a4ef70ff73 for the plain_c_arena_htab
+failure, but that test has no program-written may_goto, so 782f1b24ba78 may be
+the cause and may need its own Fixes: tag.
 
-Make the constant unsigned long. The product is then 2^31, and the
-address is 2GB above the base, inside the 4GB arena. With 4K and 16K
-pages the product fits in int, and nothing changes.
+>     selftests/bpf: Stop the arena_htab inserts when the arena is full
+>
+>     arena_htab fails intermittently in BPF CI:
+>       test_arena_htab_llvm:FAIL:retval unexpected error: 4294967171 (errno 95)
+>     plain_c_arena_htab has the same loop and fails the same way.
+>     Since commit 16a4ef70ff73 ("bpf: Cancel the program when the time of its
+>     own may_goto is up"), the kernel cancels a program when its may_goto
+>     runs out of time. may_goto reads the clock once every 65,535
+>     executions. The first read records the start time, and a later read
+>     cancels the program after about 256ms. A cancelled syscall program
+>     returns -ECANCELED, the 4294967171 above.
+>     [ ... ]
+>     Fixes: 16a4ef70ff73 ("bpf: Cancel the program when the time of its own may_goto is up")
+>     Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
 
-On arm64 with 64K pages, test_progs-bpf_gcc now builds, and
-verifier_arena_large passes in test_progs, test_progs-no_alu32 and
-test_progs-cpuv4.
+The changelog says plain_c_arena_htab "has the same loop and fails the same
+way" because of 16a4ef70ff73, and carries only that Fixes: tag.  But
+16a4ef70ff73 changes the handling of a may_goto written by the program
+itself (can_loop, cond_break), and plain_c_arena_htab.c has none of those.
 
-Fixes: 9f9559f0acc4 ("selftests/bpf: add selftests for bpf_arena_reserve_pages")
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+Its only may_goto is the one the verifier adds to the list_for_each_entry()
+walk in lookup_elem_raw(), which is called from the global htab_update_elem().
+The 16a4ef70ff73 changelog says "A may_goto of the verifier jumps to a
+landing pad, and the kernel cancels the program.  Do the same for a may_goto
+of the program."
+
+Cancellation from a global subprog came from 782f1b24ba78 ("bpf: Let the
+kernel cancel a program in a global subprog"), which is 33 commits earlier.
+Both commits are in the same unreleased series, so backports are not
+affected.
+
+Should the changelog describe this for plain_c_arena_htab, and should the
+commit also carry:
+
+  Fixes: 782f1b24ba78 ("bpf: Let the kernel cancel a program in a global subprog")
+
+
 ---
- tools/testing/selftests/bpf/progs/verifier_arena_large.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_arena_large.c b/tools/testing/selftests/bpf/progs/verifier_arena_large.c
-index 67c16993227b..f8a6f8209f1b 100644
---- a/tools/testing/selftests/bpf/progs/verifier_arena_large.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_arena_large.c
-@@ -110,7 +110,7 @@ int free_reserved(void *ctx)
- 	int ret;
- 
- 	/* Add an arbitrary page offset. */
--	addr = arena_base(&arena) + 32768 * __PAGE_SIZE;
-+	addr = arena_base(&arena) + 32768UL * __PAGE_SIZE;
- 
- 	page = bpf_arena_alloc_pages(&arena, addr, 2, NUMA_NO_NODE, 0);
- 	if (!page)
--- 
-2.53.1-Meta
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51452883580
+--===============4643288916857509828==--
