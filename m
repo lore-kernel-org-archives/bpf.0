@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986441;
-	b=Szmk4H7WJ7MjzOHo1pHOo3rtYriEsWMJTKFkH9nLrpkeFExphbLoy4BQNuFz0lHa1v8B
-	 sQTcpR2e5WPj9uo5CRa6Efq5W/B4fNN0f9/g/RKEQTtwNy4SVy6Bg+/kZVVSIDjJBxc/i
-	 q5XcPpwfer38q7vyXjBA3PlEGZfBJf3ttywdX5imXXIQkERPPbsXmDknnQqgFcJlQUfbc
-	 gBo4xl9bIpP50bO19nhO+LZhluYQz3aA9ut/QxfIMbvi/VBWCzC9Lv2FfwBaOeRTxBQu3
-	 gENvck369svA+Np71X6Jbxd8i7HF1mUHQyuamd7OM4m1bnEO827iiwbDMNexleUcIRA==
+	t=1797986767;
+	b=fvWETqd1bmd40xGYDS0v0k6fO7jAcRRZMw3AGcKqIOL1OyqIcLrLbnJAGV/J0ORBbC0P
+	 ZuYX2qzfeUV0gsxl1ouZywNHWyWkv/OelQpbCgTh8VTPlgHuXbBuSNhBaIkTchNauF/Wk
+	 eAJJBKrloParFNxGE87rxmrkLNjo3Wxf0rvF5a6hlE994GBMsIzkI2gO2oQPkGBveqSnq
+	 6zTcOxXymrjBe7A/5AsSb5FdDP2Xuc0uulybKP7fnqLQv0c+kjbTfepHFyhHPYZp/UlM8
+	 7qJ6BlgMCUF4+S9U+4i/hCA28HIIwy2xMgRjjSacPbzzo7Z/912lokaXOVzm4WtyxJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=089edMGNnGiJPVAFK/FOLbzvMH27Z27lrLp+oS/VPEU=;
-	b=AyHvGyH7fcqOAOZ1wJTAbYHTRTTyY6tAYzGJOC1sE9evUTjigc9T8B1sjyyOdX8bTcTC
-	 PeaCKNrndG91BirRSj56AK4Xy7L6rV/mnqM4YpW6EOLSaXvHTuHWnIY+Igw0ENZ4d1TI2
-	 amE69MfECD936+rV6921XlacNNb0BhXhvZznMO7JwRzBhXpf5v9jpEN/aihxag6/rP2L+
-	 7ldvtlogb30XToFAWBz2yEQQ19DJRGs5f9kVf7KgAhzmvnzSW4lRQeaVTDhWQHMzCJxuh
-	 giUPdr8iE6OVEfoA6dD2IG+ElziVFHugaWTzW8rmI1ghCMR7hqKW2WINtTgcgH5sm/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986767;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EtES4yeVHa5g7HJM85yfaDJUqWs3muMgNSku7WpdTXg=;
+	b=N5PqvMgbrD+8GrFlQDcCZ71RM/rR3tJ9ltnW14W2CzkgcisCZiwih6HnMSYVYkLxO4Xq
+	 U0ACgvdIFuMmqLxeAHZT1NYVS9vzLheh0nj13bMgjwo4plCs8BUwzbljn/tQboEK5CQzo
+	 V/HhRARAX5zSt8sKoV5YBnfDLYBpnjEOUzyeZkzku1dpbEOLIj8HdkKE7NjQ7g7gmIHlu
+	 pA6zQHKVum+T9LVx2cgPhUfuG1ocyqH9fETDtauFMTWReN+f02P8WYFeNmrbrbLJyKUSB
+	 BJKJKwmV2EsyQoly6aBwjT+CQjdrWurAMUiQo50v5FuvKgBwpJwNKo3L/xXh8Rp72FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLOcEzOP;
-	arc=none smtp.remote-ip=209.85.222.43
-Received: from mail-ua1-f43.google.com (mail-ua1-f43.google.com [209.85.222.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPbXX943;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5129F606A31A
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 00:40:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5129F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF82606A336;
+	Wed, 23 Dec 2026 00:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLOcEzOP
-Received: by mail-ua1-f43.google.com with SMTP id a1e0cc1a2514c-98fea7e52b7so586371241.0
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 16:40:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797986440; x=1798591240; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=089edMGNnGiJPVAFK/FOLbzvMH27Z27lrLp+oS/VPEU=;
-        b=jLOcEzOPi+l8nLOYgFrK4vcKvTh1wyxoTZlVgYHnaovvsR4kpIJB9KBqvwIDtIURdw
-         BJipAOAGGBMDyqAwUDFOmTFEAI9OCqFZTA9nJBWpB3Yo1JdF0we76pu+spXDa9xrf/Sw
-         oqVCnv0RduGCVeTsxBACweJiBQv117FqEY+qxC2tFGOfSwUxSRp+QRWN2JnzEbdrXiYA
-         7boV91gcnk65WfKg8upM51rZ0MeqhEWswY80gn1S1eU7rZ4ZhIyRRRtiV0QLKjqug4NC
-         7CwNouq+DBM7nnWF2DBX4JDMhV5Kdno80Xx8b8n1i7Qq0exT4PApnd37BJqcTbDbvOFd
-         MA2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797986440; x=1798591240;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=089edMGNnGiJPVAFK/FOLbzvMH27Z27lrLp+oS/VPEU=;
-        b=FYcNExaJhcVTRz50VOzhd1HIa6dsP4DD0bsh9WZH0efgpOXc1X/RqKPUtWFlFo3MlA
-         QLTJtmpIhMwAXWEQlPYTym3W9hg3u+WRqoOpri26bIKuH1sMHgA9AYeOR+dPbUd7GkoL
-         QQvdnpiMNXTqKNKK4huMPB3CH+L0iFW7imHCRuraUErhTtaCz1hSLcXjVJ/JYf39oECD
-         J6r6a/JkGEScoT8Ns7Q2fyALEw7oXCAmDwiUmjW7gcKsXnMCZjy4UesU67wJPAW37OnK
-         P0rnThDgkGMDHbGQzhmIUYnilXIvi5cKIDWXV/JCllSdRsBbHVcq8RbLDxNGZozMY/uc
-         wn1w==
-X-Forwarded-Encrypted: i=1; AL+hErGk0J9h3ATK3pafzoTLlfFn09Yhqfp6wc00aNgbjVThyfdgx9LfMsUjtylCzwEkJYVw1eQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3gc/xqseTgBfzcnYEUiySpw/R9h1CKIrsnqzE1uA0wZ+LKgAC
-	Clx0moxzeTxBNcaPjcsIf7CazQt1xXxJj2SrXYzWvTYXowU1Ef1G1GJl
-X-Gm-Gg: AZFdTZdtmXdX5gLv9d1IFL3k16Rak6dzw1q5k70cXVTcj0Emd8XsDLjeNksfm8fZTuk
-	P7qjXimd0rOlZ01+h2LYcPvMSER01BEf+MNCSsHNvhB50VzaDd835CVeJoK6/gAlTjpdhK5WS+n
-	oaXjmLvXL4NhFGZTF6cFwId1BHRjcVBQjEkmUXmefehDqebor5afJuyHjg1hhANvAeJzg3OdgGN
-	hCjn+0t17qUwSM9sgkIUm7GO6gqMzRqQ5Fvt4Sup5x3EldD8RweCiOxLDyCf3lAp3/p1xDSTz0z
-	oFLG9gKp6QE8Hij9evSfC5oUgliMdbbhvR1bfwImwDTLpYxuST/20Ch5/ALH6qPMtXv8I3L5RUg
-	K5TpTQLKUwzw2vuy7SvcvePbgGz5QXUB28UgPum4dm8bKFEHRHvxZwSMwD32La6PyB2EY3YwWJi
-	0ADWdxV21aTtG6LgFZcMWxew50JRNTfJ0ULuGpFWPXTxWj4qUsMFcSBrsQCv5HDx1hCQA3In7wA
-	NPfz3EjYDx2sYf+nEBxp9jO/CEi7/BSH1MZ+yFPH2uJ85K98lM5iRGM4RNXBhI8FoPEU5HfZs24
-	Q4tpmqVTidCQhuviN5OtAGQ2w/b7p7Z/PgQX2BzWBicX6SsS3IN4umLMo2jkPo7g0RBQzV7t2Eu
-	fLSvE3e5jd0nCPoTtbSKx8ZiB/QKPtIGPMWIL4GkYJEpfPbQrj5zMQi2Xz1krpORxKxZdnvRozQ
-	==
-X-Received: by 2002:a05:6102:f8b:b0:7d2:c786:5a98 with SMTP id ada2fe7eead31-7ddbffd91eemr1560066137.8.1797986440175;
-        Tue, 22 Dec 2026 16:40:40 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a35922cfb5sm3147884241.4.2026.12.22.16.40.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:40:39 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:40:36 -0800
-Message-Id: <DNROZXXLUD8H.2CEL9VIWKUN2J@gmail.com>
-Cc: <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
- <memxor@gmail.com>, <martin.lau@linux.dev>, <song@kernel.org>,
- <yonghong.song@linux.dev>, <jolsa@kernel.org>, <emil@etsalapatis.com>,
- <ihor.solodrai@linux.dev>, <john.fastabend@gmail.com>, <sdf@fomichev.me>,
- <shuah@kernel.org>, <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH bpf-next 0/2] bpf: Keep spilled scalars over a stack
- write at a variable offset
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Swarn Priya" <priya13swarn@gmail.com>, <bpf@vger.kernel.org>
-In-Reply-To: <20261222230743.19188-1-priya13swarn@gmail.com>
-References: <20261222230743.19188-1-priya13swarn@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPbXX943
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7079E1F000D9;
+	Wed, 23 Dec 2026 00:46:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797986767;
+	bh=EtES4yeVHa5g7HJM85yfaDJUqWs3muMgNSku7WpdTXg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=HPbXX943jczOrp+Stmqeb/GCf78420nfynfQvhq1E4Bwhq+65KKGpzzOFkVVzWlgm
+	 ZJj71NWXw76DI+x8K5Xmr0Iy1GEmPtB4FXu9bNc7JktMMXns41qyVZ1iHukV/9YttY
+	 xn7sdUKI2oejOm4pV5mu5Uk2PQ9FL7sIch+/B7pZJOZCw9E4C3fWiZ7Ykn59uq6Zx3
+	 ZUan7/rybanVyhZhQc3S4NnMkG1+HCJHIxqbQm8lbsf3JgNxXaliaLz15jmsobK6ay
+	 VYZJYk3oF4cWidGhKXgjYNx40XrhR4N8escDxyFSIJAK2KP0LcGLSGwsWce58VVf4Z
+	 WWwkOWF6ubqHQ==
+Date: Tue, 22 Dec 2026 16:46:05 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Slawomir Stepien <sst@poczta.fm>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov
+ <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard
+ Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org,
+ netdev@vger.kernel.org, Jiayuan Chen <jiayuan.chen@linux.dev>, Dudu Lu
+ <phx0fer@gmail.com>, Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Tianyi Gao <tianyi@cloudflare.com>, Matt Fleming <mfleming@cloudflare.com>,
+ Octavian Purdila <tavip@google.com>, Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdl?=
+ =?UTF-8?B?bnNlbg==?= <toke@redhat.com>, Alexander Lobakin
+ <aleksander.lobakin@intel.com>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, Andrew Lunn <andrew+netdev@lunn.ch>, Willem de
+ Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Andrii
+ Nakryiko <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>,
+ Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>, Yonghong
+ Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Kumar
+ Kartikeya Dwivedi <memxor@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net v10 0/6] xdp: fix page_pool leaks
+Message-ID: <20261222164605.2ef81c31@kernel.org>
+In-Reply-To: <20261215125616.908046-1-sst@poczta.fm>
+References: <20261215125616.908046-1-sst@poczta.fm>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,46 +76,19 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 03:07 PM Swarn Priya <priya13swarn@gmail.com> wrote:
->   volatile u64 v[4] = {};
->   if (x >= 64)
->           return 0;
->   v[y & 3] = x;
->   return table[v[0]];       /* table has 64 entries */
+On Tue, 15 Dec 2026 13:56:10 +0100 Slawomir Stepien wrote:
+> when an XDP program shrinks a frag away with bpf_xdp_adjust_tail(),
+> bpf_xdp_shrink_data() frees it according to xdp->rxq->mem.type. Generic
+> XDP and veth copy skbs into page_pool memory with skb_pp_cow_data(), but
+> run the program with an rxq info that says MEM_TYPE_PAGE_SHARED, so a
+> page_pool page is freed with page_frag_free(). syzbot reports it as
+> "BUG: Bad page state ... page_pool leak", and it can end in a
+> use-after-free.
 
-The example is contrived. It's not worth 170 lines in the verifier.
-Change one line and the series still rejects it:
-
-  volatile u32 v[4] = {};       4-byte store
-  v[y & 3] = 5;                 BPF_ST with -mcpu=v4
-  return table[v[y & 3]];       read at a variable offset
-
-All of them load today with a mask on the index:
-
-  return table[v[0] & 63];      r1 = *(u64 *)(r10 - 32)
-                                r1 &= 63
-
-llvm keeps that mask, even without volatile.
-
-> syzkaller-based generator of BPF programs. It is the write counterpart
-> of patch 5 of "bpf: Ranges from callbacks, ctx fields, rodata and the
-> stack" (a read at a variable offset); the two do not depend on each
-> other.
-
-Patch 5 also handles u64 arrays only. The same mask works there.
-
-> - veristat on the 239,104 programs of bpf-corpus (clang-20 objects):
->   233,325 load with and without the series; no program changes in
->   verdict, instructions or states.
-
-So none of these progs needs it.
-I see one change in 389587 progs, and it's a selftest:
-
-  prog              insns               states
-  ----------------  ------------------  ----------------
-  ring_above_spill  1029 -> 1008 (-2%)  530 -> 515 (-3%)
-
-Focus on the cases that real progs hit.
-
+No longer applies after the merge window convergence.
+Please rebase and repost.
+-- 
 pw-bot: cr
