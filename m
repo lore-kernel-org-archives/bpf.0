@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996341;
-	b=GW7VtjzB8UBcaBx9z3f0Bw3LKqyND/dOoGiQgrkcs17wtt3rNST3UCBuKRPOf31q0mtK
-	 8XwB0XfwKwGybnCScCRRG9aGXSD21ZqbDp+f8xFoUcf59zJRfswhiSm4pHsdejmVboo5a
-	 eQ8XuROS9lmJoumwgW3d3vs8P7/s3ZFx02ln03dYZ0N+rAczKTa/upriLHGl7SAA2gWfE
-	 fpDsI8DSwcS2jox7bkxs0nabh+r+f6DNoiIgEvHaRVDQ7B37Bb+l10NA4cVORyMrks8cQ
-	 fACSgcZdxUMTWcz71tI8Q1o1EeoRfs5qGthOLbzKnrIz+RX+lNlLb/vK2Dy9h8Nx3FA==
+	t=1797996552;
+	b=czYfKHKtDRHNUd+U4xMCVdDRQURBvcNG74YJF7IleA+JtojtqOLx55JX3ateo8hb0pzD
+	 1LoQQcnrFwFi0ybaZImLs/M9vNqB+nl0s2UwzIIbnYSbZK+57J0fU7rUcqIoLhpPc9qTJ
+	 /HavqW/cEVbXFQEtE8s7VAIk9gYSgX9BaEohgEEDyF2Heo8IkMzGi341hQyO9MhvhR0ak
+	 /5z3pmQMYnnjaQ1HYm4x0KEDGz07uEb8hEFXMCPe5M+BzNDG3BVHy8/3h6L0nDjbjnGqV
+	 vO2xuDrccOhAchPH0AvIuLabNbxziI2dBJVtjWpMsA+rofeLeVN9sdbTSv3RrbJetRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996341;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=keiSglxt1hyl7AVVziI8x2+M3ms70ZVt8y1EO789pK0=;
-	b=Y8hMsBatL9y8skX/R9yRtdXRFvdBlA+P+/NZayhbFz4DZo4dlkc2M7KuNcAK+oKReIW5
-	 6ab3V421+Kxh4OPUv2WL047hKl2e/YFHv+eg4FVoSFDWOtt0Rk88cOiDhNn3VFMRC/GUr
-	 9D+BS0hgfcDa2wTaLwjPy+E8OzVLS8niHMWKkPJlCaVj2hKWhHyepnJonPpB7SpH8wNQL
-	 HHf9iA2CInY4/etfrjTsiSDIZ9KYKY+/XlT44QPMDp4nMYlWTYc+v5k17fdc6Mp/5XKOX
-	 WZdrQ+85Yfx/Xo8IwWiIp4Gir9LWQyw8IRfNQrIyPgBSTEX0wHMowxrRD5pLfmaVTEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996552;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=L3cdUXq/XUIrcVj6XR4CcwZ/1xFVzKzQudlV5c60dMo=;
+	b=t7GPMJqaQZM5essJQBi9rY5PckA+YoJsPM3C5HnOit4VsgaQqUhKg5bv+TppK3/fhufs
+	 V9A5bI+t0qw2YkBkBKXOWDg9+TDnKTX/9VkRcZDQVkcr1tCrsny88a5THvgBfVo2QwxhE
+	 xrc0VStYRkbF8mHXdTbd6Mv/QiFo/mehYTp0mjwpswOZ8AMa/eNwwy2AReEwLnO+L6D0A
+	 aJr+NYQ9NEUgVvLgf/BiinT24z8WM4wbq9J8axX36em4Y/z/kEHvrA9m6OFVsvqOOuCY8
+	 D4OkJWwAMBrdYcKHYRhuT/F+8H9Cz74zAvk53gjPlj7r1x6E5kdIU+q9ip2kIVsoXEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a080Y0A2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC11D606A333
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 03:25:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a080Y0A2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291021F000DA;
-	Wed, 23 Dec 2026 03:25:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797996341;
-	bh=keiSglxt1hyl7AVVziI8x2+M3ms70ZVt8y1EO789pK0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=a080Y0A2RVfZNX4woF583+BCIBzo68zsgi48b9y1GhDwuBUBxG0M5qp1Z+Q4CmBG2
-	 /hAWdj6DyRDsIiM7ThPRtW4EV6YlMNHi49TxG2Z5QCPoufc62bfGbyVEFifJ27HME5
-	 juNNLQxlHE/wvMcfuf+x8ydEConJwuvyGdwq5Ns69i1oGVW7nWf4nFeo3rDkmcTItJ
-	 4YTyBgc5WLcls92fceDVa99N2aw3KW/caHPCWvILG/IqvVRfwbHQ1Zg4wcPXQBsmcx
-	 vMjJEyWYfy6H0hry3msQwFjoTqJZAI21eY4StA1+IdqE95OulE3TRkcsi1MRQOZb9H
-	 DTsA9yBWmzXDQ==
-Message-ID: <sashiko-outbox-285388@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC bpf-next] Read-only BPF instruction pages during
- verification and JIT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jorgee Kratos" <jorgeekratos@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <CABFT46b9QZ28K+sUxbgPEUQv=nkH5xVN-LppZGT_zxvtL5E3gg@mail.gmail.com>
-References: <CABFT46b9QZ28K+sUxbgPEUQv=nkH5xVN-LppZGT_zxvtL5E3gg@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44159606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 03:29:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44159606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so1735392eec.1
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 19:29:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797996550; x=1798601350; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L3cdUXq/XUIrcVj6XR4CcwZ/1xFVzKzQudlV5c60dMo=;
+        b=SmsBG4uHKhtrRmfRsKvPH8xGpKoWDN1Sog4FHiUzp525nhm/Ir8ra4IV7uTyonU3Mp
+         5/CFavUUJb/FOlL/xx8oACkuBbutJfuF9X0TN0RoA09PBsO2eQgckxJLv6oiHdDypZTe
+         IqgeSNrJoOSjVR76FRuKi2ME4umKxzbepExKd/8rJfQPZEGT37SJYjHknSOOnncSmkUk
+         gcCvTynu24DW7TbXVcjKouc/ef5vEHaP8F2aoCrDxWyzWDjvddsjJLQDsshiUcAtsAWs
+         X1kxDSr41qyv5vifGy6Zh2zvSJNBUv8rWrcfEw+5KEZdx9eYkRCjhBN3k9QcKLz2rEBr
+         0/mQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797996550; x=1798601350;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L3cdUXq/XUIrcVj6XR4CcwZ/1xFVzKzQudlV5c60dMo=;
+        b=H9cc9K/cqwY5IcpTT7cWZ0mPYOMhTJw3OQ0mIS5p1GOhmH+Md3xdKNgfWuClWdCIlD
+         SwobPtS8wh5RBoPVgl9IXDQL2uQif1niAudoCVDraKDeMosuMOZQSYPeW2asCUJg2qTq
+         N4cXnPg9wjD6B1shERAiJKb45TtGWrs6ALPt3j7caK+wsWSPIJIKrvN6ZGbdW8FHAUbc
+         y5JT1cRoUj6CjDQ5cFUlVNHOJsLuzNcCU51xd11W3dGXG9WsOHDaFM/q+cRYKZT+NUir
+         UVRCsSZ+Xk4XbstpcW/Z+xgo0UbE1ztruYMNsK8gD35m/jhhV2yEU4RrFmomrY7LIwHa
+         6sJw==
+X-Forwarded-Encrypted: i=1; AL+hErEqLZGVDih34jviqn4RffvR4378L+pN44xZtT8R84yULeO3SGGJHPEmdtsTvSRo9fjjEss=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAe7ykI9bXnmZ/Gif5cp9FZCsHhkYMg7GMuZzi7+XC6pu6GSNX
+	UcLRUzRgCPhDNfDrqQnBxwo/7FJ5j2B0wo5KyAIMnVhDUcqzclREpuqhYOXSBiOxKHk=
+X-Gm-Gg: AZFdTZcQpmKA2JlYm9RAIN5EPSfljkmcVa3eUx7pG7pLUZto0noz3Up3CzsZ1bEWwz0
+	nEdn1TQxoibRqbneNJaknY8xnQogKVMYnXzmc/qWbUlpeuioUj4e1y2ES3Ynf76eFzb6EAzBkNT
+	J0sX69XQPCEjJQ6xBYdavzJZF2TvAmlUke6cU1a9sOupOz1EBhn0RZ/SnAKuWNW+zSaoIs52MUz
+	jobe8HEksSV83RjiLjwFkmMdefikCXZwa6vzhBcXcDGAXN2J3286nuQ/LRq8Ivto/p5ew3qbtEi
+	sQkALFG/dN/tyXBZuDqJlavFYg5zUDByTii8sXs3QFZDuGktVjriq3gqNN/qE5CFVjWfx6LeXjk
+	3BxrUjbZESsdVG3AcIVJgsghrOO6FdYNMVeBqThoLIpP6ltTSEKYJpr1LeTEgE9CJB7GCyr2Zcp
+	lmGQPj/TJH6tIIqKwygdfSX6pASr0O7NaHSIAx2G5UX74jYNuBzr90DQWc8DqXCEeL98KRocMck
+	PeJq8upnjIiFPMtbcfXizMLbGxKAJkM+vgAVZjm5bzy28/fuvNW0eLaKlS0NjdI5mTGZeJTsOuL
+	yvMJoDqm4rOpWyQwJi5gfeq0rsvf9KKI+BbTLSxdNTtvqAwnTcCHWpoSyx6x9zNxadGWkiNs+O0
+	uE4inLfGc3SR/1uTzbgT73ftyosptBsQznaA5XSKfHfzwI1FVBVZZtH99ou7fLo8tFm02Iy/sbA
+	nlprT3FLEYWsctxrt5EA==
+X-Received: by 2002:a05:693c:a8c9:10b0:387:2e08:8085 with SMTP id 5a478bee46e88-38b27972180mr3772960eec.31.1797996549679;
+        Tue, 22 Dec 2026 19:29:09 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c46ccsm37393507eec.28.2026.12.22.19.29.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 19:29:09 -0800 (PST)
+Message-ID: <47bba591-07f4-439d-a049-5e670f144b10@kernel.dk>
+Date: Tue, 22 Dec 2026 20:29:08 -0700
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,271 +91,89 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:25:40 +0000
+User-Agent: Mozilla Thunderbird
+To: w1355457260@gmail.com
+Cc: io-uring@vger.kernel.org, asml.silence@gmail.com,
+ linux-api@vger.kernel.org, brauner@kernel.org, bpf@vger.kernel.org,
+ auxcorelabs@gmail.com
+References: <179776880693.62062.447167484027149051@gmail.com>
+Subject: Re: [RFC PATCH v3 0/2] io_uring/net: expose sockaddr filter context
+ for send and BIND
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <179776880693.62062.447167484027149051@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] bpf: missing Signed-off-by trailer in commit message
-- [High] bpf: direct write to read-only patch-list insns in
-  bpf_do_misc_fixups()
-- [Medium] bpf: unbatched bpf_arch_text_copy() calls cause lock and IPI
-  storms
-- [Medium] bpf: sealing transient verifier allocations amplifies TLB and
-  vmap stalls
-- [Medium] bpf: bpf_convert_ctx_accesses() clobbers zext_dst via
-  bpf_patch_list_add()
-- [Low] bpf: off-by-one range_overflows() check in
-  patch_list_reserve_insns()
---
-
-commit d8232a59dbaef1d3086d9223734fe914fc273347
-Author: Jorgee Kratos <jorgeekratos@gmail.com>
-
-> Read-only BPF instruction pages during verification and JIT
+On Sun, 20 Dec 2026 04:13:26 -0800, Zixin Wang <w1355457260@gmail.com> wrote:
+> Hi everyone,
 >
-> Hi all,
+> Thanks to Jens for the feedback on v2.
 >
-> KSPP issue 154 asks whether the kernel can make BPF instruction pages
-> read-only before verification [1]. The verifier still needs to relocate
-> map references and apply fixups, so the attached patch routes those
-> edits through bpf_prog_replace_insns().
+> This is v3 of the RFC. The cBPF admission filters expose a sockaddr
+> context for CONNECT, open_how for OPENAT/OPENAT2, and socket creation
+> fields for SOCKET. The send opcodes and BIND can carry a sockaddr that
+> filters cannot see.
 >
-> The patch adds CONFIG_BPF_PROG_INSN_RO to bpf-next 6eb627effe3d. The
-> option defaults to off. When enabled, BPF_PROG_LOAD puts the writable
-> program header at the end of one page and starts the instructions on
-> the next. The loader makes the instruction mapping read-only
-> immediately after copying in the program.
+> v1 exposed the SENDMSG/SENDMSG_ZC destination and BIND local address by
+> reusing the CONNECT layout. Review identified that omitted msg_name and
+> an explicit AF_UNSPEC sockaddr both produced an all-zero context, that
+> some protocols interpret the sockaddr family differently, and that SEND
+> and SEND_ZC also carry a destination via sqe->addr2/addr_len.
 >
-> The helper checks the offset and count against both the program length
-> and the allocation before calling bpf_arch_text_copy(). Edits that
-> change the layout build a replacement image first. Finalization closes
-> the edit path for the program and its JIT subprograms.
+> v2 added an extended sockaddr context with ADDR_PRESENT, but also looked
+> up the socket family to derive an effective family. That lookup ran at
+> submit time while the request file is assigned later at issue time, so
+> linked SQEs or fd replacement could make the filter and the operation
+> see different sockets. Protocol-specific family guesses could also fail
+> open, for example IPv6 UDP vs L2TPv6 AF_UNSPEC or dual-stack SCTP BIND.
 >
-> The tradeoff I'd like feedback on is the direct map fragmentation that
-> commit e1608f3fa857 sought to avoid [2]. On x86-64 under QEMU, the
-> total memory reported in fdinfo for 64 two-instruction programs rose
-> from 256 KiB to 512 KiB with protection enabled. That's one extra 4 KiB
-> page per program.
+> v3 drops the socket lookup entirely. The context describes only what
+> the request supplied:
 >
-> In three fresh boots with protection enabled, DirectMap4k was still 2
-> MiB above its starting value 30 seconds after closing all 64 program
-> fds. It stayed at its initial value on the original kernel and with the
-> option off.
+> - family is the sockaddr family supplied by the user (zero-extended),
+>   not an inferred socket or protocol family;
+> - flags carries IO_URING_BPF_SOCKADDR_F_ADDR_PRESENT and is set whenever
+>   addr_len > 0, including addr_len == 1;
+> - addr_len records the length of the sockaddr copy used by the request,
+>   at most 128 bytes;
+> - port and address are populated only for AF_INET (when addr_len covers
+>   sockaddr_in) and AF_INET6 (when addr_len covers the 24 bytes through
+>   sin6_addr), and are zero otherwise.
 >
-> All eight KUnit cases passed on x86-64, arm64 and riscv64 with the JIT
-> enabled at boot. They check page permissions before and after rewrites,
-> including an edit that spans two pages.
+> This keeps an explicit AF_UNSPEC destination distinct from an omitted
+> one. Because AF_UNSPEC can still carry an address that a protocol
+> interprets (for example IPv4 bind or L2TPv6 send), filters must reject
+> families and layouts they do not understand instead of treating zero
+> port/address as a wildcard or connected send. The UAPI comment documents
+> this; BIND has no valid address-less form, so filters should reject
+> requests with ADDR_PRESENT clear and still reject AF_UNSPEC/unknown
+> families when it is set.
 >
-> The patch keeps the instruction mapping read-only until release. For
-> JITed programs, would you end protection once compilation finishes?
-> Which workloads would you use to measure the cost of frequent program
-> loads and teardown on hardware?
+> The context covers all four send opcodes (SEND, SEND_ZC, SENDMSG,
+> SENDMSG_ZC) and BIND. CONNECT and the size/layout of the existing
+> io_uring_bpf_ctx fields are unchanged.
 >
-> [1] https://github.com/KSPP/linux/issues/154
-> [2] https://git.kernel.org/linus/e1608f3fa857
+> Known limitations: non-INET families are family-only; AF_UNIX paths and
+> similar data are not exposed (unchanged from CONNECT). Because the
+> context describes only the request-supplied sockaddr, filters cannot
+> restrict SEND, SEND_ZC, SENDMSG, SENDMSG_ZC or BIND by the target
+> socket's actual family, type or protocol; SOCKET opcode filters can
+> restrict socket creation fields.
+>
+> The changes were tested in QEMU with updated local liburing tests
+> covering SEND, SEND_ZC, SENDMSG, SENDMSG_ZC and BIND, including
+> explicit AF_UNSPEC handling and short/long addr_len boundaries. The
+> liburing patches are not included in this series.
+>
+> AI assistance: an AI coding assistant was used to analyze the v1/v2 RFC
+> and the review feedback; the changes were modified and validated
+> manually.
 
-[Severity: High]
-This patch is missing a Signed-off-by trailer.
+This looks better. Since we're in the merge window now, a bit too
+late to look seriously at this. But it's in my queue to properly
+review and test post that.
 
-[ ... ]
+-- 
+Jens Axboe
 
-> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-> index 67397b3a3aecc..62598eadf54de 100644
-> --- a/kernel/bpf/core.c
-> +++ b/kernel/bpf/core.c
-> @@ -103,26 +103,163 @@ enum page_size_enum {
-
-[ ... ]
-
-> +int bpf_prog_seal_insns(struct bpf_prog *prog)
-> +{
-> +#ifdef CONFIG_BPF_PROG_INSN_RO
-> +	struct vm_struct *area;
-> +
-> +	if (!PAGE_ALIGNED(prog->insnsi) || prog->pages < 2 || !bpf_prog_fits(pr=
-og, prog->len))
-> +		return -EINVAL;
-> +	area =3D find_vm_area(bpf_prog_base(prog));
-> +	if (!area || area->nr_pages !=3D prog->pages)
-> +		return -EINVAL;
-> +
-> +	/* Even a failed permission change can update a prefix of the range. */
-> +	area->flags |=3D VM_FLUSH_RESET_PERMS;
-> +	return set_memory_ro((unsigned long)prog->insnsi, prog->pages - 1);
-> +#else
-> +	return 0;
-> +#endif
-> +}
-
-[Severity: Medium]
-Does sealing every transient verifier allocation multiply TLB shootdowns
-and vmap lock contention during program load?
-
-With CONFIG_BPF_PROG_INSN_RO enabled, bpf_prog_seal_insns() runs not just
-once on initial load, but on every pl->storage resize in
-patch_list_reserve_insns(), every bpf_patch_list_commit() via
-patch_image_alloc(), and every subprogram in jit_subprogs().  Each seal
-calls set_memory_ro() (splitting direct-map huge pages and flushing TLBs
-across CPUs, under init_mm's mmap_write_lock on riscv64), and each vfree()
-of a VM_FLUSH_RESET_PERMS area runs vm_reset_perms() under the global
-vmap_purge_lock.
-
-On multi-pass programs with subprograms, this multiplies system-wide TLB
-shootdowns and lock stalls by the number of rewrite passes and subprograms
-rather than paying the cost once per program.
-
-[ ... ]
-
-> +int bpf_prog_replace_insns(struct bpf_prog *prog, u32 off,
-> +			   const struct bpf_insn *insns, u32 cnt)
-> +{
-
-[ ... ]
-
-> +	/* Keep the time spent in the architecture's patching section bounded. =
-*/
-> +	while (bytes) {
-> +		size_t n =3D min(bytes, PAGE_SIZE - offset_in_page(dst));
-> +
-> +		ret =3D bpf_arch_text_copy(dst, (void *)insns, n);
-> +		if (IS_ERR(ret))
-> +			return PTR_ERR(ret);
-
-[Severity: Medium]
-Can unbatched bpf_arch_text_copy() calls cause severe lock contention and
-broadcast IPI storms on non-trivial programs?
-
-Most verifier passes (such as bpf_do_misc_fixups(), bpf_check_core_relo(),
-sanitize_dead_code(), and per-patch writes into pl->storage) call
-bpf_prog_replace_insns() per instruction or per patch, patch_image_emit()
-flushes every 64 instructions, and the loop here further splits multi-page
-copies into PAGE_SIZE chunks.
-
-Every bpf_arch_text_copy() call acquires global text_mutex (x86_64 and
-riscv64) or raw_spin_lock_irqsave(&patch_lock) (arm64), and on riscv64
-patch_text_nosync() -> flush_icache_all() broadcasts a synchronous IPI to
-every online CPU for non-executable BPF data.  Batching verifier rewrites
-and letting multi-page copies run in a single patching pass would avoid
-repeating these locks and cross-CPU flushes.
-
-[ ... ]
-
-> @@ -356,23 +554,81 @@ static int patch_list_reserve_patch(struct bpf_patc=
-h_list *pl)
->  	return 0;
->  }
-> =20
-> -static int patch_list_reserve_insns(struct bpf_patch_list *pl, u32 cnt)
-> +/*
-> + * Blinding and verifier passes can queue replacements for most of a
-> + * program. Keep the queue under the same permissions as the final image.
-> + */
-> +static int patch_list_reserve_insns(struct bpf_patch_list *pl, const str=
-uct bpf_prog *prog,
-> +				    u32 cnt)
->  {
->  	struct bpf_insn *insns;
->  	u32 cap;
-> =20
-> +	if (range_overflows(pl->insn_cnt, cnt, (u32)BPF_PROG_MAX_LEN))
-> +		return -E2BIG;
-
-[Severity: Low]
-Is range_overflows() off by one here when cnt is 0?
-
-range_overflows(start, size, max) rejects start =3D=3D max even when size is
-0.  When __bpf_patch_list_add() overwrites the tail of an already-queued
-patch with len =3D=3D 1 (such as store_access in bpf_convert_ctx_accesses()
-after a nospec prefix), it calls patch_list_reserve_insns() with cnt =3D=3D=
- 0
-and will spuriously return -E2BIG if pl->insn_cnt is already
-BPF_PROG_MAX_LEN.
-
-Using range_end_overflows(pl->insn_cnt, cnt, (u32)BPF_PROG_MAX_LEN) (or
-returning early on !cnt) would allow zero-growth reservations at the
-limit.
-
-[ ... ]
-
-> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-> index e8bfd89b17d2a..fce4a8346527a 100644
-> --- a/kernel/bpf/fixups.c
-> +++ b/kernel/bpf/fixups.c
-
-[ ... ]
-
-> @@ -2180,6 +2217,14 @@ int bpf_convert_ctx_accesses(struct bpf_verifier_e=
-nv *env)
->  		insn =3D bpf_patch_list_add(env, i, insn_buf, cnt);
->  		if (IS_ERR(insn))
->  			return PTR_ERR(insn);
-> +		continue;
-> +store_access:
-> +		if (memcmp(&edited, &env->prog->insnsi[i], sizeof(edited))) {
-> +			/* A nospec prefix puts the instruction in the queue. */
-> +			ret =3D PTR_ERR_OR_ZERO(bpf_patch_list_add(env, i, &edited, 1));
-> +			if (ret)
-> +				return ret;
-> +		}
->  	}
-
-[Severity: Medium]
-Does calling bpf_patch_list_add() unconditionally at store_access clobber
-the liveness-derived zext_dst flag when nospec is false?
-
-When nospec is false, bpf_patch_list_add() takes its len =3D=3D 1 fast path
-and overwrites env->insn_aux_data[i].zext_dst with
-bpf_insn_def32(env->prog, insn) >=3D 0 (and clears non_stack_access).  For
-narrow BPF_PROBE_MEM, BPF_PROBE_MEM32, and 32-bit BPF_PROBE_ATOMIC
-instructions whose upper 32 bits were computed dead by
-bpf_compute_live_registers(), this flips zext_dst from false to true even
-when CONFIG_BPF_PROG_INSN_RO is disabled.
-
-In bpf_opt_subreg_zext_lo32_rnd_hi32(), that skips BPF_F_TEST_RND_HI32
-randomization for probed loads and arena atomics, and emits unnecessary
-BPF_ZEXT_REG instructions on bpf_jit_needs_zext() architectures and for
-32-bit arena BPF_CMPXCHG on all architectures.  Calling
-bpf_prog_replace_insn(env->prog, i, edited) when !nospec would preserve
-the aux metadata.
-
-[ ... ]
-
-> @@ -3998,6 +4071,12 @@ int bpf_do_misc_fixups(struct bpf_verifier_env *en=
-v)
->  		}
->  		insn->imm =3D BPF_CALL_IMM(fn->func);
->  next_insn:
-> +		/* A queued replacement already owns its copy of the instruction. */
-> +		if (insn =3D=3D &edited && memcmp(insn, &prog->insnsi[i], sizeof(*insn=
-))) {
-> +			ret =3D bpf_prog_replace_insn(prog, i, edited);
-> +			if (ret)
-> +				return ret;
-> +		}
-
-[Severity: High]
-Will insn->imm =3D BPF_CALL_IMM(fn->func) fault on a read-only page when
-reached from the aux->arg_prog or call_with_percpu_alloc_ptr branches?
-
-Earlier in bpf_do_misc_fixups(), both branches queue a multi-instruction
-patch and jump to patch_call_imm:
-
-kernel/bpf/fixups.c:bpf_do_misc_fixups() {
-	...
-	insn =3D bpf_patch_list_add(env, i, insn_buf, cnt);
-	if (IS_ERR(insn))
-		return PTR_ERR(insn);
-	goto patch_call_imm;
-	...
-}
-
-With CONFIG_BPF_PROG_INSN_RO enabled, bpf_patch_list_add() returns a
-pointer into the read-only pl->storage->insnsi page, so the direct store
-at patch_call_imm causes an immediate kernel page fault when loading any
-program that calls helpers such as bpf_timer_set_callback() or
-bpf_per_cpu_ptr().  Resolving the helper immediate before queuing the
-patch would avoid writing through insn.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/CABFT46b9QZ28K+sUxb=
-gPEUQv=3DnkH5xVN-LppZGT_zxvtL5E3gg@mail.gmail.com?part=3D1
