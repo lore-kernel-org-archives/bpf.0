@@ -1,57 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039013;
-	b=rzWGz7dm4ozTU5/FZ80KLGqp8NywRvQOKD0OwAcyfxwO/U4Q5vPM77SAs/asB/QYrWse
-	 BgoCpgCfo4fwYPwlBGMs+FR1hwpiwPOANOR7T0P6uwRlimi7xnpiP6WIWwNh6FjRXSrHy
-	 YM5TbjjZxU6VIyr6yqmRrC/XxoSxQqRkmbi5vIosyuQrbu9Yq3fpOybX3Tg6ZBPqDzFVz
-	 YVZ9GzeMvLhSPol17Mt96NeQa6P9zG7ol6UVM6SrT+SKDQHMMVT2S72tr/l6Evqu4b0mc
-	 XJqo+U5EdixVJL0dsAT+ysjOgGjYoLYdBPziAAEXaNsBbZh1XIyajAJA+Yorfh9k44g==
+	t=1798039999;
+	b=xQjEIvH2NKTTU6cU7WUS0QjXFa6pxLWxx3slaM5Iu0qCR08zC17ScGSwmHb8DSqFCk6C
+	 2by148H5urQR1oi8nUf8KocyYMvc1PnxGeiPEmFV9jh2xLxemA5nZi59JuM7Iv0fFRRdG
+	 xCq+pP6qj4cEeNenOSdsO2qnHPMq6k/Nyvq0sTvcA9PIYk4geLiJvVpF00xHupQDoLP5q
+	 zkojYGxPbYjILFW0hTiapvLj+o0WTAHOehtN7PLC7kUHx+fYANjLK9IGCS3NYOP+KQtNB
+	 XWLLeiEguufhFf2qPXLYGgyvoXQLl2igkHJlDt90lncYmh588OLu0W7CLGwB4b2p+xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039013;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MtaQsLyFJbhlwesZ5PY0xwau9ctfVbrKkya8cua6uwM=;
-	b=qu05jWfjWDdrIjq/Z2j9cQVyofdmkl9f2F0x2jyGhb70nazCqYmk7l3HQhs7LIMB6bMk
-	 rT1xKtEdZiE5/OeBeMAnLBdUcDfJembrRYuCEAii9UzplBog9Ot3n1iQ93HMmwolCCpbO
-	 LJS6g0bw0KgtN+se/t4Yyw/X0ZA992Su0dDTOxo2x9ihVfnl/+CIV6MmivD8y99EioVGR
-	 bEL9vghX644GAfLc8/Og7By75MxGrxikZGCd3PWyecrkRJAYiBlxVAlNVO5TPcj8geSMm
-	 tIxlvDrdhF0K1p0+7QkbdeD/U2CSsQKMWUT72hl/VwsncV3I96a6FAuxoRAx83MkTfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039999;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vwXqZsjKKYriX5kAWCNxXNDGXUQswZjTvw8VC3+Dgdo=;
+	b=CKx9C2mElu2lYRshxyS/Na1n/BfqVOND0lwxyJlAjibJSLJclo1LDOg75FpEcXPt1LZw
+	 xFKBCswsgNqtj7h4NnvYIlS1PFDUb/AlLAlM2bHjhNM7af2euV0os9uCIevuGaqgFgO1q
+	 ubXCFUvYKbqWuf7TRLrEyJ/VdOqdnwUgrX5bQ9cv3+weMRFUx2pKxLXi1EjjemKFjNibO
+	 Eqpkl0NflhrFlyAtaZ/XvXFFS75Z2npW6NEhZf3j8hDyPXEWM0SHOqAWoVuXvrjPre9D1
+	 K4dPqqNiMZsY8SA/XUFMye0Nh/k8nEzi3Iu8VUxfb71i3NJA1Ld3uDv9ym0mtCdxthQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNAcDLLu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHGXiC9X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B903606A33F;
-	Wed, 23 Dec 2026 15:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC4F606A31F;
+	Wed, 23 Dec 2026 15:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNAcDLLu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C2F21F000DA;
-	Wed, 23 Dec 2026 15:16:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHGXiC9X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D821F000D9;
+	Wed, 23 Dec 2026 15:33:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798039013;
-	bh=MtaQsLyFJbhlwesZ5PY0xwau9ctfVbrKkya8cua6uwM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LNAcDLLuLMKzQfi8oFzhRNDWx7owu3F9DRwkV6m/kQ4u5VKSpTYEj6i/nV8wRSkWi
-	 EJ2TfFJnSdLLBzxxoudysgap/Zfjjge9BipVo+XQJY9rDzSkhu3gwzIPmBWhpqBqpW
-	 rDd4LCcKqz5xQrERqG0WPppEidkoeMhwDRKEwcEuFslbbOnielD1UROY7pMHHTI9W0
-	 MES/tedkD8LpzDn1xxoPIuxL6Yz8O+OPRDP2hUrdCEyJB/y9vCSu2JDGt1zL3MEemu
-	 5rgA+08Ghp91k6d3zZ27xA18nZVs2Bm+8YZAJhjjtPln1LtrWYkFsEztjN7rJYbQOH
-	 MzmkJnnI4ma9A==
-Message-ID: <sashiko-outbox-286335@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v4 3/3] selftests/bpf: libarena: Cache the
- rbtree's leftmost node and count
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Changwoo Min" <changwoo@igalia.com>
-Cc: bpf@vger.kernel.org, sched-ext@lists.linux.dev
-In-Reply-To: <20261223150506.447388-4-changwoo@igalia.com>
-References: <20261223150506.447388-1-changwoo@igalia.com>
- <20261223150506.447388-4-changwoo@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798039999;
+	bh=vwXqZsjKKYriX5kAWCNxXNDGXUQswZjTvw8VC3+Dgdo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IHGXiC9XKpryM/7J2wYBtJjEilSvbFJdTPjpH6SPDSYysGYEsrvGICNRis8jEitTL
+	 M+QmMS4NXuhVyBHEnLxJTWCEtCvmp2dA+N/Rwtn3snGRmJUy0DGnKWK3Q8dCBrAFhJ
+	 T2SXQ/uVwlP00qkvA/v1gzhyCP1RYW5wV8o1qol+hOpdr029xI4YhicdTZAnua9yzT
+	 n+p2DlD46NMy5lX5AYE8xOrOuy/WkIbnG2i2FQC6YSDJ1Xm/CxKOc1YgdyaROuTQ2z
+	 yw7+AOYGvCpCYXfqyI1uYLnPlCdMv0RQ0jSVIInsM+kEwwT/Lx+ugF9VMojYDX35W8
+	 a9rVhTVugf+4w==
+Date: Wed, 23 Dec 2026 15:33:10 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com, peterz@infradead.org, 
+	jannh@google.com, eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org, 
+	jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, 
+	david@kernel.org, vbabka@kernel.org, hughd@google.com, kees@kernel.org, 
+	mingo@redhat.com, tglx@kernel.org, x86@kernel.org, gourry@gourry.net, 
+	martin.kelly@crowdstrike.com, andrey.grodzovsky@crowdstrike.com, 
+	linux-open-source@crowdstrike.com, linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
+ mmap_lock is busy
+Message-ID: <ayvpoqhS0PES-hDM@gremlin>
+References: <20261216034126.786115-1-jp.kobryn@linux.dev>
+ <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
+ <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev>
+ <ayVQdeotgdsx7ZI9@gremlin>
+ <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev>
+ <ayV0ZGOfSrMpPRdE@gremlin>
+ <ayV13vZnYfP-M4NO@gremlin>
+ <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,63 +71,40 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 15:16:52 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8a28bfcb-8404-459b-8ccb-c145b13b754c@linux.dev>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: rb_node_remove() updates nr/first before
-  detached/error checks
+On Fri, Dec 18, 2026 at 10:51:21AM -0800, JP Kobryn (CrowdStrike) wrote:
+> On 12/18/26 10:05 AM, Lorenzo Stoakes (ARM) wrote:
+> > On Fri, Dec 18, 2026 at 06:01:09PM +0000, Lorenzo Stoakes (ARM) wrote:
+> >> Hmm but we're talking about quite a big redesign in v3? It's last working day of
+> >> -rc7 and you're talking about a respin right?
+> >>
+> >> You're also putting a bunch of work in the fork path too potentially here in
+> >> dup_mmap().
+> >>
+> >> I don't want any of that merged until VMA maintainers have had a chance to
+> >> review it, and Linus said to send early and not later.
+> >>
+> >> So can this wait until 7.6?
+> >>
+>
+> v3 might not be the final revision anyway so I think that would be ok.
+>
+> >> I am also on holiday from, well now at least in theory :)
+>
+> Enjoy. I'm going to explore the SRCU approach in parallel and I'll just respond
+> to this thread letting you and others know how it goes. I'll wait though for
+> your input before a v3.
+>
+> >
+> > I have no issue with you sending patches 1 + 2 separately for 7.5 obviously.
+> >
+>
+> Let me go ahead and split those off.
+
+Thanks for all and happy holidays :)
+
 --
-
-commit 98e1261a1c4e52be2b50be96ce5fcbd78fc2e078
-Author: Changwoo Min <changwoo@igalia.com>
-
-selftests/bpf: libarena: Cache the rbtree's leftmost node and count
-
-This commit caches the leftmost node and node count in struct rbtree with
-lockless read helpers, adds rb_init() and rb_fini() for embedded trees, and
-adds selftests for them.
-
-> diff --git a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c b/tool=
-s/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-> index bf39cb2aa7517..90fa0036e9d22 100644
-> --- a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-> +++ b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-
-[ ... ]
-
-> @@ -601,6 +652,15 @@ int rb_node_remove(struct rbtree __arena *rbtree,
->  	bool is_red;
->  	int dir;
-> =20
-> +	/*
-> +	 * Hand the head to its successor before the tree changes. The removal
-> +	 * frees @node in an RB_ALLOC tree, so the head must not point to it
-> +	 * by then.
-> +	 */
-> +	if (rbtree->first =3D=3D node)
-> +		rb_set_first(rbtree, rb_next(node));
-> +	WRITE_ONCE(rbtree->nr, rbtree->nr - 1);
-> +
->  	/* Both children present, replace with next largest key. */
->  	if (node->left && node->right) {
->  		/*
-
-[Severity: Low]
-Can this corrupt rbtree->nr when rb_remove_node() is called on a detached
-node?
-
-Later in rb_node_remove(), the !parent branch checks rbtree->root =3D=3D no=
-de
-and leaves the tree intact on a detached node.  Because rbtree->nr is
-already decremented here, an empty RB_NOALLOC tree underflows rbtree->nr
-to UINT64_MAX, leaving rb_nr_nodes_lockless() permanently wrong.
-
-Similarly, if rbnode_remove_node_single_child() returns -EINVAL without
-unlinking node, both rbtree->first and rbtree->nr are left out of sync.
-Checking that node is attached before updating them (or deferring the
-updates until removal cannot fail) would keep the cached state consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223150506.4473=
-88-1-changwoo@igalia.com?part=3D3
+Cheers, Lorenzo
