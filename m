@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798050303;
-	b=iNXgyCRj0UK6pm0IAcF7Oj50ALNu6RVqsLw65YlBLCeOVp+UhT2G24WkG10X5xRHS16V
-	 Q0KZoxMqi6BZCb/uspmgkB9DSGJp6NCG7F6Osbw0ghil9QxHC0z/RjrkGnu2kgQniwKYX
-	 YX8ncaPzao5+5H2zVlrggGXpbv5efcSolTgbT35B6rKj1WJWbdNR3MASku1FWbngSKWpp
-	 uim33Awb3lu9WDN18BItSdlHLOSb01CzkO6Dtjhs7w1z29U7c3ZNmhNbgUQM1z0W0kW+Z
-	 HXXGSGPWKUv1xz5e24klAC3rs811f78IFdwh1wcmW/pNNpPQdhxd7zpgmtj5A5+hqkg==
+	t=1798051365;
+	b=as8vMi2T2RWOgHIG6v3x2BMuuZkzCtx84iqJPtLA17Hft/Tlj6i3J9EFsYE1pp8P2uAd
+	 J2IHuARt8bPwYOURiyKk42/bhj1Z8O8a5BX5NXddYM056VfqNEENp/SjLwXGSPZpNbCdx
+	 S97ZyMuHLNI+IUlgKuX6Dh2o41WFhW2ANlu/TaLnt7JllrgvLdnQSx9M3qblIroMA5pQd
+	 NrHzXwVegB6WZY6A+kPcchdNW85SrHoEkDC1GCjbaKN+DSnJquPxJAYA8u6ce6GI2z2Up
+	 zzyTcAxqNYyoEaFMUAoj9XVHMJmqRpyZSmHGjUCtHYPdy4T3QFq49rJ5BPABgd1ICOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798050303;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UMSQSEH8OIbdIJIpDOJ3jPAtl2wEo+sWbHwpDmI1RHg=;
-	b=Nx6sLNGuVk7yQw9ws/SyWgf21lAPipDhAD7f6lMmQtFN2gp+WM35wFulZx6sSmOuhqo5
-	 F0/Pr/+JIlFIKkeQu28ZZpenYSm69Z98tpAnJ+cFP4N0JYYpcwAGTCRAeM0f4pmNBrzl6
-	 Anj/r2v6namk7PN4rlaxvGu0/n/piEoW6vJ/lwEZ3l+HMHI64rX3TbxDNqmxnt4M6/Eqc
-	 oSixMPnbVU23gRv5y+KfTNHfvGWj4RqsqlKxHQq/IVVhXZAxrjEeGOe7De8sT+hRoEK94
-	 To8v8UAyKADdqA6dx7zMep97Do5AFyTcisWKD7maGcd0i42CKEgYyDzwEbJQ5rg/VGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798051365;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=UxZAKyDQS/gQpZcsXQwuhskfFORya1S45cF70ZJIBhs=;
+	b=aP6wZ86N9m76gpkYoKRbszhVTELg3qpSkkbMQEnZyh0Olwh/epH+1ugiJ9N1jNPeeL0/
+	 /REcS2qsUrIo0wKKR0PMSSVUuPbi5rfInvdf9XNK5iq7kJmYqsGlt1PMHq128PxHowlvW
+	 BujV5oj0nzqSvzLRymL3Qs5pqbTgMAJ893OJJWFj1/NPXlKTKOL9XL3NMGOe0fNiDO+Aa
+	 ZzMPwi7KAPlouQ+irAtFfe5rXM39ODfjX44VQ34dTQmLueoDRoXvhmiauSoCZl+ObDQT4
+	 /YaobTu3khz7eA2kmDFjeHhAiWG3b+xBsT4vLvZ8PkMNVwltrM+lvKGQBX2fejgATLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Dup/X1cK";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 566C4606A31A
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 18:25:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dup/X1cK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0264F1F000D9;
-	Wed, 23 Dec 2026 18:25:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798050303;
-	bh=UMSQSEH8OIbdIJIpDOJ3jPAtl2wEo+sWbHwpDmI1RHg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Dup/X1cKxwR4CXtWKAZwWpG51/rgV/2pN2uT4pbtmDcVqmlZteae1c8v56WWhG8NZ
-	 j+YEYTNDkTu0jDDIo4FYfgI3eXx5HQEtH/62x8f88Uz8gV2KSxr+GeO9vN8RiwTkZu
-	 c1GE8eW+V+1tJ1Ar+Q6uPHUvwGzGt1nJ1CLUKj17hUk3Bp4aIIz8NDXQbIk4h/r2+T
-	 NiIXfS26yDjTgnsqotZ4sR8Xn3vsmJS56h+Laot7tyC8E+hkw/t0kEdVWLhO4HM46K
-	 lAn2RXx4oqjnR8YkWR3wIV2TYX4KtJ/paprGsf/bvkCqJs5dhUw75oHgLeICWNxJjO
-	 knjuaIHrZ2IBQ==
-Message-ID: <sashiko-outbox-286533@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net: gro: do not inflate truesize of socket-owned
- skbs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Sawyer" <james@jamessawyer.co.uk>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261222-gro-truesize-v1-1-614dfc9f072e@jamessawyer.co.uk>
-References: <20261222-gro-truesize-v1-1-614dfc9f072e@jamessawyer.co.uk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9747C606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 18:42:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9747C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so765899b6e.1
+        for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 10:42:44 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798051363; x=1798656163;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UxZAKyDQS/gQpZcsXQwuhskfFORya1S45cF70ZJIBhs=;
+        b=IQE6mA/u0rgSkCQv17SH1LA838KV05zQ7J9YKr/BIHtx+NvuHufa9D4KGw7woVoYKG
+         SjJReVQXhEaVZBE7BejEvuLdGgk8NSjN2VHmzCG3NolRbVznGkq6GYTKBhsl76wQt7Fn
+         wZCp2f89JMZ/YFlSI/YXKil6xjcO1azJIxuG7StGn8MdPmet2bRd1enCIX8PZ2lliuoB
+         1HgGOX0VWNT7v5AUG8CoUxwQ8XZi9NQDBobCCBB+8iy0leE4cJJvFgqyE7Z1yNMsDtt5
+         eYRZihlesZWdrp7FnFQxrbeCDa/gfaUhY/gf1TmhGxPT2B56OFxrT+JqLijO1/iQYQJ7
+         E1Cg==
+X-Forwarded-Encrypted: i=1; AL+hErEGmuGiptfpIfO9k3TwVV1gGIuBc1F6JeE0mS5HNmEQEQ35uFQNNIDQXoVHKQ5eCGGWnY8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHi662UXjQf0c/zI+jFeEM7JUangYeoagTiKS76QHGrlqe98g7l
+	VBhtwu699Y7Kes8Eunv+5HLWqiQiPPlPUWS38frbg1ptIrQEH9HwWKXgvTxRpBIbK3DtHKOoUQT
+	n7bwNjHIgtDoDJX7g0MX31MtT5kxk3eLmdO7uXg69Ge5OMdwUHN1LiDRwzx8=
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,56 +58,147 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 18:25:02 +0000
+X-Received: by 2002:a05:6808:4fe3:b0:580:4e95:e93b with SMTP id
+ 5614622812f47-5899e5aede7mr5990598b6e.40.1798051363601; Wed, 23 Dec 2026
+ 10:42:43 -0800 (PST)
+Date: Wed, 23 Dec 2026 10:42:43 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2c1623.eb87b31e.378437.0012.GAE@google.com>
+Subject: [syzbot] [bpf?] KMSAN: uninit-value in check_ptr_to_map_access
+From: syzbot <syzbot+b91a44b39eb17d062f5c@syzkaller.appspotmail.com>
+To: andrii@kernel.org, ast@kernel.org, bpf@vger.kernel.org, 
+	daniel@iogearbox.net, eddyz87@gmail.com, emil@etsalapatis.com, 
+	ihor.solodrai@linux.dev, john.fastabend@gmail.com, jolsa@kernel.org, 
+	kafai@fb.com, linux-kernel@vger.kernel.org, martin.lau@linux.dev, 
+	memxor@gmail.com, rdna@fb.com, song@kernel.org, 
+	syzkaller-bugs@googlegroups.com, yonghong.song@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: gro: skb_gro_receive() guard still allows delta_truesize
-  < len
---
+Hello,
 
-commit 63f0a35fd9b231ae3eb1f63f15d0734c0bb767ca
-Author: James Sawyer <james@jamessawyer.co.uk>
+syzbot found the following issue on:
 
-net: gro: do not inflate truesize of socket-owned skbs
+HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=14fb9fbb580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=e827de4d0c646b4
+dashboard link: https://syzkaller.appspot.com/bug?extid=b91a44b39eb17d062f5c
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-This commit makes skb_gro_receive() fall back to the frag_list merge path
-when SKB_TRUESIZE(skb_end_offset(skb)) exceeds skb->truesize, avoiding
-unsigned underflow of delta_truesize and sk_wmem_alloc saturation for
-socket-owned skbs whose linear head was expanded by pskb_expand_head().
+Unfortunately, I don't have any reproducer for this issue yet.
 
-> diff --git a/net/core/gro.c b/net/core/gro.c
-> index c093fe388dfe8..87aa28c47a9d9 100644
-> --- a/net/core/gro.c
-> +++ b/net/core/gro.c
-> @@ -135,6 +135,16 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buf=
-f *skb)
->  		if (nr_frags > MAX_SKB_FRAGS)
->  			goto merge;
-> =20
-> +		/* all fragments truesize : remove (head size + sk_buff) */
-> +		new_truesize =3D SKB_TRUESIZE(skb_end_offset(skb));
-> +
-> +		/* pskb_expand_head() does not grow the truesize of a socket-owned
-> +		 * skb, so its head can be larger than what was charged for it.
-> +		 * Stealing the frags would then uncharge more than was charged.
-> +		 */
-> +		if (unlikely(new_truesize > skb->truesize))
-> +			goto merge;
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/8ab3b45173a6/disk-204d9a62.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/e76b1142288d/vmlinux-204d9a62.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/1520606c3d42/bzImage-204d9a62.xz
 
-[Severity: Medium]
-Can this check still allow delta_truesize to be smaller than len?
+The issue was bisected by AI to:
 
-When pskb_expand_head() expands a sock_wfree-owned skb's head without
-growing skb->truesize (e.g. pulling IPv6 extension headers in
-ipv6_gro_pull_exthdrs()), new_truesize can reach skb->truesize without
-exceeding it, stealing len bytes of frags into p for as little as 0 bytes.
+commit 41c48f3a98231738c5ce79f6f2aa6e40ba924d18
+Author: Andrey Ignatov <rdna@fb.com>
+Date:   Fri Jun 19 21:11:43 2020 +0000
 
-This undercharges p->truesize, bypassing receive-side sk_rmem_alloc
-accounting, and hits WARN_ON_ONCE(delta < 0 || delta < len) in
-skb_try_coalesce() on local TCP delivery.  Also falling back to merge when
-skb->truesize - new_truesize < len would avoid undercharging p->truesize.
+    bpf: Support access to bpf map fields
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-gro-truesi=
-ze-v1-1-614dfc9f072e@jamessawyer.co.uk?part=3D1
+reasoning:      https://syzkaller.appspot.com/ai_job?id=1b4e9fee-b7d8-487f-9074-db0c3e205797
+
+AI-generated root cause summary:
+In check_ptr_to_map_access() (kernel/bpf/verifier.c:6914), the local variable
+`u32 btf_id` is declared uninitialized and passed to btf_struct_access() at line
+6955. When a BPF program reads a scalar field (WALK_SCALAR -> SCALAR_VALUE) or a
+pointer to a non-struct field (WALK_PTR_UNTRUSTED -> PTR_TO_MEM) from a
+CONST_PTR_TO_MAP register, btf_struct_access() returns without writing
+*next_btf_id. check_ptr_to_map_access() then passes the uninitialized btf_id by
+value to mark_btf_ld_reg() at line 6960, triggering a KMSAN uninit-value report
+under CONFIG_KMSAN_CHECK_PARAM_RETVAL=y even though mark_btf_ld_reg() ignores
+btf_id for all types other than PTR_TO_BTF_ID.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b91a44b39eb17d062f5c
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+b91a44b39eb17d062f5c@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 41c48f3a9823 ("bpf: Support access to bpf map fields")
+
+=====================================================
+BUG: KMSAN: uninit-value in check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
+ check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
+ check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
+ check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
+ do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
+ do_check_block kernel/bpf/verifier.c:23295 [inline]
+ do_check kernel/bpf/verifier.c:23429 [inline]
+ do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
+ do_check_main kernel/bpf/verifier.c:24892 [inline]
+ check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
+ check_pass kernel/bpf/verifier.c:25186 [inline]
+ do_check_all kernel/bpf/verifier.c:25456 [inline]
+ do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
+ bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27994
+ bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
+ __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
+ __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
+ __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
+ __x64_sys_bpf+0x111/0x310 kernel/bpf/syscall.c:6883
+ x64_sys_call+0x1203/0x3350 arch/x86/include/generated/asm/syscalls_64.h:322
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was stored to memory at:
+ check_ptr_to_map_access+0xe58/0xec0 kernel/bpf/verifier.c:7456
+ check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
+ check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
+ do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
+ do_check_block kernel/bpf/verifier.c:23295 [inline]
+ do_check kernel/bpf/verifier.c:23429 [inline]
+ do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
+ do_check_main kernel/bpf/verifier.c:24892 [inline]
+ check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
+ check_pass kernel/bpf/verifier.c:25186 [inline]
+ do_check_all kernel/bpf/verifier.c:25456 [inline]
+ do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
+ bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27994
+ bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
+ __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
+ __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
+ __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
+ __x64_sys_bpf+0x111/0x310 kernel/bpf/syscall.c:6883
+ x64_sys_call+0x1203/0x3350 arch/x86/include/generated/asm/syscalls_64.h:322
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Local variable btf_id created at:
+ check_ptr_to_map_access+0xc8/0xec0 kernel/bpf/verifier.c:7410
+ check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
+
+CPU: 1 UID: 0 PID: 8292 Comm: syz.1.941 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
