@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022320;
-	b=MbTcKz+bsEOdZmKtbpq4QiE83RNXh7R0ODemQaMmXKcnGJY4iIHsORLTVj6sX156e77i
-	 xXFLUzALvLLKfnaBDded/NXIcVzdkcHz5d/DsNaHd6RH/2EZVDQrz15EeDokbUo9faRs2
-	 M4/h4OPlj8oZLjedQoc0C1B/I9H42DodUDWn2syZuQQp0CvJczNt+gf3lk7+hD4Pka9VG
-	 IwXrT+AEGGQnuYebPix5bWftx9gfoej/WKMTLV3jPZwNQ3EoyYy/GnO5tn/eGd5svl8pv
-	 seNnFc416f6M1yzGzFA7zI8VkHoA+XY30CCD2eeZX7y65IfQW6HwHhZn9GU7eJ54NLQ==
+	t=1798026147;
+	b=CRMzJOLodU+5GPUSeFD6QAyyIjb3EjJXKacJA318Otn+wxTtffRv062i7mSBSvTEjeNy
+	 ofITy2kpuuGRs86G+KymZ53cC2ZkqG7UPaRC6rFAjzwRsNUciPHjdLL+9TFToZxuwZvCy
+	 6wi7XgD09PyVpiMvKNgzAzFLNzCxfl1ZC01uGpFGcYE9MOddw6Xw4b5k8ZjfmSfpLw/Nj
+	 XygtbA5QFSQkBp8Dzq3xYDAjpipCDgBVaU3vt+pM3FvvwBTNK1jT5zUWYBuE+1zoci/8j
+	 GbY2xkwBLp0Q7O5r/aM60GBkh3pQG+In9hkV4XGs22rG0xwaOm5j1VF0LgIZmuom2Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022320;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:Content-Language:
-	 From:Cc:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nTt/Q3Gu9kEQS6SIWVJz+tZrdy4au5hrYPHWvGUXuR8=;
-	b=lahl7+e60YhHR+33Et4n5TBA7bU+xKbbxNqrDvUa9kdpC8J99zMtwJ2Mvjx3WlfdFaml
-	 HCaa0fsOsa2LCmbhy9EawP+U4rg8lcCelUD2RuYvg5uzIPO7geQ98GVUeY8mD1ZgrC+et
-	 k4ldEUsvEHJd0OIWVbM6xztN5DQaD+KTd7Vsfp/btNCnjeSVIb0l7nEN8/t15wr5FNUk1
-	 Zoh56ZVuZPHOfPgYCYyJdLnOwl4NW7gBZI4ep2fAWwisFT/LnGfYyQdyy1mICGELPPL2/
-	 3HCTpQz/WPBKwqCjehsVs+SIAaW6WcpCTbfmKNQOyt0dxaUPVx1pyiANmnSfg+Wx1EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026147;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BH/s9kZuzLNSBGOLT8cY/qPupLn5STrTUKsbPAiFmCA=;
+	b=hEczFbbtU/4FshWEocMCnmeTcnTlJiyNtPZU5mhU7JqUVkFjJQh9T9rAKNjahUGBzS8/
+	 jOvTTbFQLf2e7IXt2xssEPYULFpFszpJdHcqMAVBsTvjBC40GEuYQNIESPExiGZJNxIuA
+	 5tZ+2NUTuZmYl0gpbOMJKuCMLUBE/xozBddcG4yPrQd+a8nMEv/SSoGsyBkw0IFyqCvnO
+	 7Dec7SQ7a72x5kGnPnLFc7zzZONKTgaDQc41IEomFR/hBS8AHejW25adxZJzAiXwJt5vI
+	 u2jvYkYYrgcbUXm3FlLb6GaDwn1D7SBbiYn79c8w+j8x/wFInVeXMx37YT/YU2r136g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlZswdCJ;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A28606A333
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 10:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16A28606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 01442f72febd11f19a56ed5b684f684d-20261223
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:3e6bd40d-6937-4072-a161-91d6b8fc0310,IP:0,U
-	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:7db8b62,CLOUDID:091135d138326171c72336a025c5105b,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|865|898,TC:nil,Content:0|15|50|99,ED
-	M:2|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,
-	OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 01442f72febd11f19a56ed5b684f684d-20261223
-X-User: lianyangyang@kylinos.cn
-Received: from [172.30.80.68] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <lianyangyang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 203736626; Wed, 23 Dec 2026 18:38:34 +0800
-Message-ID: <c9a0dd08-f0f5-4f51-8e32-19cf00fa8500@kylinos.cn>
-Date: Wed, 23 Dec 2026 18:38:32 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4436606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 11:42:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4436606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlZswdCJ
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8f156ce1844so988332b3a.1
+        for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 03:42:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798026146; x=1798630946; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BH/s9kZuzLNSBGOLT8cY/qPupLn5STrTUKsbPAiFmCA=;
+        b=qlZswdCJEkQAPYnelqAMVAitahm99aN4EkBmTLWv1e+uPbGLygYdTMe8WCnC2u0mDI
+         J2046VrMaxRW4r2MvFcycJpiUtqo5USFXg14UiqUpdO8HuKoUUT8PifpAAbPFw8YxHlr
+         JnxW3yj7Li1JsIHcFlcucCLWluvDuPdHqJKO8OTPj3co5ooLAsnwBnrRYNVo4wRVWlNA
+         TkcJiIeqc9/oYGVZrVMJwx5fVrFVRyaOwjsi51xf71XZm05wWuvfuXyuyZ808P/QaFcM
+         GkoFzk4eRewKAA/3S+xT+noIIA5tIXkL4qDIzTE07mc+aWbQcZV2owyx8bsqxSqJc6WT
+         oBGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798026146; x=1798630946;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BH/s9kZuzLNSBGOLT8cY/qPupLn5STrTUKsbPAiFmCA=;
+        b=MfdBbf4ujM134fkfJVlCXq510bTa2s0NSPVMrz6BAl992/onM4whnsVsDUAtYOa3CS
+         pHEZFGmiwSvCczVcLq9Fq9bzFMLTe1GKNOSlqYj7PVgkHRhwghSEZsLWlbZ9GmIE3Az7
+         j5UK87WQeN8vbWhCL/ziXI+9U2+wIcNbc1kSpQBkEkFZJhKOVGJNhtsFHCvLnTR6rdJt
+         J7K4Es5YfEI6OqUxG4//KeBYxNhXjW2J2gS4+HwCrcqTwq7NLYUJhbKkBjgvi90q9nPS
+         EI8aslq0+Nvk2iEaTtz2eV/cfSnPUhALv+Ktuz835lzue/8Vkn4aGkOKgctFOyTGctGF
+         uF6g==
+X-Gm-Message-State: AB4q+uE3oORYNwebNHKJUzsjF+1RhXrRqWmU0GCUdjz95WjFOFAA8otR
+	xIC9GKtB8hK7MeuFZ6gxlZDk1Nt0NSB4bas5uISVrmVpSNl0yZZw6G/EWQhQ0hcv
+X-Gm-Gg: AZFdTZfbir+5jq+0RWV7siw69nLX5DuwLJi4WiBRl7/DJ5EwFg2C++Y7uC9vDKDArKi
+	ed7+6mt07pO3Dh1TQeX80eWXwcMNIZPFmT6XYQLCPSbeiWzrprEVTXbG/DLF0ZuUtVY1o4IXxBB
+	fLydKSMS3YX1GQ9GAGxnUTn568QWHe/OSsjmPkFAFdGSOhumy38qWP4j0tJyzvfUsdhQ4kpUt72
+	V3+qzZN6wDE0LE7ylWXUh2lpPx+RPlU6Hu+bmC9LZ0Y1IIXQxeIUV+m7SGfzsBFJqFVjvAeSVYw
+	9LQ0gKQRDiBJJZom0IzFNjdjfSnaEApFhvnxuj5ZaGyN6tJtKxpK2PStBjDnRx0ZaWzN9Ue5UzK
+	uzglGOFJRvZJ4CnXRQ6igvS0xuraImydVWjpSe0r5yVxz057lb1ifetTUpZedpQcRFP9HTGV2j6
+	xOODg6nrlJd/mp/4SavxtOEIDscdda60xwcbjip9idT1Y3xj5JWpiWNwOoFYD+D6wS3ZlRa5gtS
+	XGaxlM+d6OfvkAP1GvBaX6LGUNa+Q/yNffr6eorxUA48kirVI3+Vls6il04KNv211ckV6PcsLyW
+	OIwDU25emt2DmTIvKFu3H4aGQ3pWt0eqotEzy/g2TUSX9+uvw1b6lTE=
+X-Received: by 2002:a17:90b:48c1:b0:3b9:60b7:c27d with SMTP id 98e67ed59e1d1-3bbbb46ef5cmr3783862a91.31.1798026146012;
+        Wed, 23 Dec 2026 03:42:26 -0800 (PST)
+Received: from dreamer-R7000P ([52.141.46.75])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm20172254a91.10.2026.12.23.03.42.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 03:42:25 -0800 (PST)
+From: Haowen Deng <denghaowen59@gmail.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf-next 0/2] libbpf: Allow clearing program log buffers after object load
+Date: Wed, 23 Dec 2026 19:42:08 +0800
+Message-ID: <20261223114210.675-1-denghaowen59@gmail.com>
+X-Mailer: git-send-email 2.56.0.windows.4
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,78 +103,38 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH v2] LoongArch: BPF: Advertise JIT support for kfunc
- ret_reg_pair
-To: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- martin.lau@linux.dev, yonghong.song@linux.dev, eddyz87@gmail.com,
- memxor@gmail.com, yangtiezhu@loongson.cn, hengqi.chen@gmail.com,
- chenhuacai@kernel.org
-References: <20261221092112.602204-1-lianyangyang@kylinos.cn>
-Content-Language: en-US
-From: Yangyang Lian <lianyangyang@kylinos.cn>
-Cc: bpf@vger.kernel.org, loongarch@lists.linux.dev
-In-Reply-To: <20261221092112.602204-1-lianyangyang@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Split out the JIT change from the previously posted series, as suggested by
-Tiezhu. The corresponding selftest enablement is sent separately as [PATCH RFC]
-to the loongarch list only.
+Applications can free a per-program verifier log buffer after loading
+the object, but bpf_program__log_buf() still reports the original
+pointer and size. Allow callers to clear that reference with
+bpf_program__set_log_buf(prog, NULL, 0) before freeing the buffer.
 
-The verifier rejects a kfunc returning more than 8 bytes unless the JIT
-declares support for the R0:R2 return register pair. LoongArch already
-satisfies the ABI requirement: BPF_REG_2 maps to A1, which is the second
-integer return register per the LoongArch psABI, so the upper half of a
-16-byte return naturally lands in BPF R2 and needs no extra move. The
-lower half is covered by the existing a0 -> BPF R0 (a5) move emitted
-after every call.
+The first patch updates libbpf and its API documentation. The second
+checks that clearing the buffer resets both the pointer and the size
+and that setting a new buffer still fails for an automatically loaded
+program.
 
-Opt in by overriding bpf_jit_supports_kfunc_ret_reg_pair() to return
-true, like arm64 and riscv64 do.
+Tested in an x86-64 QEMU guest with Clang/LLVM 20 and pahole 1.32:
 
-Testing (with the accompanying selftest patch applied):
-  On LoongArch64 with SCQ, clang 24 and a clang-built bpf_testmod.ko,
-  without the override:
-    # ./test_progs -t aggregate_ret -v
-    aggregate_ret/aggregate_ret_kfunc_precise:FAIL
-      "kfunc bpf_kfunc_call_test_i128 with >8-byte return is not
-       supported by JIT" (-EOPNOTSUPP)
+  ./test_progs -t log_buf,manual_load
 
-  With the override:
-    # ./test_progs -t aggregate_ret -v
-    Summary: 2/33 PASSED, 0 SKIPPED, 0/0 FAILED
+With only the test patch, log_buf/clear_prog_log_buf failed with
+-EBUSY and the getter returned the old pointer and size. With both
+patches, all 10 subtests passed with no skips.
 
-Changes since v1:
-  - Split the JIT change out of the previously posted combined patch as
-    [PATCH v2], per Tiezhu's suggestion; the corresponding selftest
-    enablement is sent separately as [PATCH RFC] to the loongarch list only.
-  - Switched the Testing command from -n numbering to -t name matching, since
-    the number of enabled selftests grew from one to sixteen. The JIT override
-    itself is unchanged.
+Codex assisted with implementation and regression testing.
 
-Signed-off-by: Yangyang Lian <lianyangyang@kylinos.cn>
+Link: https://github.com/libbpf/libbpf/issues/750
 
----
- arch/loongarch/net/bpf_jit.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Haowen Deng (2):
+  libbpf: Allow clearing a program's log buffer after object load
+  selftests/bpf: Test clearing a program log buffer after object load
 
-diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index 15af1abb5cb6..4779613cc477 100644
---- a/arch/loongarch/net/bpf_jit.c
-+++ b/arch/loongarch/net/bpf_jit.c
-@@ -265,6 +265,11 @@ bool bpf_jit_supports_kfunc_call(void)
- 	return true;
- }
- 
-+bool bpf_jit_supports_kfunc_ret_reg_pair(void)
-+{
-+	return true;
-+}
-+
- bool bpf_jit_supports_far_kfunc_call(void)
- {
- 	return true;
--- 
-2.25.1
+ tools/lib/bpf/libbpf.c                        |  2 +-
+ tools/lib/bpf/libbpf.h                        |  8 +++--
+ .../selftests/bpf/prog_tests/log_buf.c        | 33 +++++++++++++++++++
+ 3 files changed, 39 insertions(+), 4 deletions(-)
 
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
