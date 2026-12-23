@@ -1,51 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014245;
-	b=Ud306GYdXJPRThYjtz0UN/smKCMOmDWeD8Rn7LJwqbfyNJZkSTyqix98mWfUSA3jTj4s
-	 ijCSYWR8eQpqQmRKwdAJ8FZLP1lt5Bp+PDzxs5B3JHkCtqOI+VYMVp2WG9CCnrUCgjtzh
-	 M1ddSRpzYGpwhRyFIi1zdM605RBtLNX4ik5AS4ZXOhKgzyA/CJS5BBgAuq1b36lDsEc9i
-	 TyohB85/MihmbnGhG9M4bkpjwxi+tATZ32pl+30RLVFGEYcMeaj+86JPWKihXOjbDTOsL
-	 0LMNZU53bChMBRb/6PuF5bnJ8Nbc5wxtKB+Kl9Lv8wIt2nKDhN1Nlw5unnAP615hgvA==
+	t=1798014843;
+	b=oDaQeNGXI7k6XHQfXuO5UXtJB3RC8x8cZyXvqu1yiODTz2l8XUdr+VKsbZslGYIY6/nY
+	 O1uihWev3/dM2igXp9A8jzobwlkXqnvmb9qhkb/9Bg0Ibbh6e7kYpLdI7KCmHxnMffsXJ
+	 v7ngU5mBuNya2wLyHiKw7lpxEuduR2w6KRCSavPhAraAiKqxJSjvF0iJ2Ah5CSsmzCIjF
+	 YyGiD9UVLirlQW+IEITzKiePUh9HBUe+XfyNRgCvabwJr8Sl/FswXmRNg9t15CzJBmK7s
+	 SLDSK6ZgLdF0P4fX7L33qrTsEYWaQ2LJYEFlqGMVb8EtzYhlSTgVFkBe2KcFfwxRkAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014245;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=YgeOf8gwqueR5DrQ2mcS6x6vnnMCiE0FpG4+tbtUPIc=;
-	b=MxcEB8AaqdF7PZOsM8rh6AkBNrGyHDVgH4oKg+aNTfIGqnqxXpmA3frHz/bhxUzej78R
-	 hn/UnXtGH7cF5+cN77/w50s12u/TQ110EIrLOoB+5RaUPg1RPRG0Qd3txBQDYYbxyKfJ4
-	 /X9WjDWBMBDMzA3UUPZBNCa6qwJr3unPdnKazirZ1yNGPuT5Pl7MxgIMReAXJYEtvkEb8
-	 qVhtV6IyTXgB3g4YfFo3LMPAoe7Th9YX55FtGHxgtlXFatLrWPC698DxZiZ/V33K3Fi2a
-	 OnrFvV4Wh9vRaukKkp9GRM9cnSDGjvoL8i/bCfOtu2NlD5nHK07Lv3R0zVaFSagSQKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014843;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/P7Fscfv7NfU+7EH+DRQuoqqqPF1hliEC5hGofW7HLI=;
+	b=J+uXVp388PA9LcotlEUpLLKn4dZ8n56g0FDb2oLU2XrJykpncMRHEMU9S4kcPfl1SP3R
+	 ZcZVKysU3IQ3Op7MpIob7tFyoiYyaed1ocy3Ze49i04s0581vkk7NnVEgVOo9Bc/JFqFl
+	 CeUIVQmWyFgpWB05YtfkuX9w//IgW2korf8MKbpq+0E/1QchkZQUkivIAQnZzLk0coOc7
+	 4oPlZNAvqHYzb843UBpuyMrS/sCaT6V1TAhMbji4jP912B0uNqYObekJk/KdayJiMGtlk
+	 g0BxoRRWiPdMSO+k0SBTAXL59XKD+Ila8pUPIz33TjkPRYTw640rSi1bCTKQvBD+EaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACE8E606A334;
-	Wed, 23 Dec 2026 08:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE8E606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMAG7kcdhStr_eRDAA--.49222S2;
-	Wed, 23 Dec 2026 16:23:57 +0800 (CST)
-Received: from LAPTOP-JT1HMN2S.localdomain (unknown [10.12.191.55])
-	by gateway (Coremail) with SMTP id _____wAXEZkahStr18AeAA--.45211S2;
-	Wed, 23 Dec 2026 16:23:56 +0800 (CST)
-From: Quan Sun <m202672221@hust.edu.cn>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next v5 0/2] Free BPF graph roots without taking the object lock
-Date: Wed, 23 Dec 2026 16:23:51 +0800
-Message-Id: <20261223082353.29507-1-m202672221@hust.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTgXJ1n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B43606A31A;
+	Wed, 23 Dec 2026 08:34:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epTgXJ1n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4C51F000DE;
+	Wed, 23 Dec 2026 08:34:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798014843;
+	bh=/P7Fscfv7NfU+7EH+DRQuoqqqPF1hliEC5hGofW7HLI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=epTgXJ1naPMrcHiQm1X52mA4Q0xE1b13itMCQ0mlYvjF2WNAZLGIWFIIv5k1B22XB
+	 5y7VK+sIDjTTLm96yFBUqk2TqzzVo5smyaDrJUQO/lGQ4UA5ND5bX1p+XqUhmDGO7i
+	 46oeEF7+8yTYhRo5FrapMIqNnamKV0K8vpmKE1+DIri/dHZFvudChskPJ2De8ei4mf
+	 4yVgLEWgnl89S3h9dx5CIDyYs75hpgnwV9pLKRXp8p/3JVpd1DRM/rU6vF9NF1poi+
+	 BR3St0UYDajNA1/6Thw1ynXdZkVY1hiF/dF+c3eC8nk15e8toPgjS013qapZJlMeSV
+	 Mm/N5tyPVx2GA==
+Subject: Re: [PATCH] gve: free XSK buffer when DQO redirect fails
+From: netdev-bot+sashiko@kernel.org
+To: l1za0.sec@gmail.com
+Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, jordanrhee@google.com,
+ nktgrg@google.com, kees@kernel.org, eddiephillips@google.com,
+ maolson@google.com, jeroendb@google.com, willemb@google.com,
+ pkaligineedi@google.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, l1zao@zju.edu.cn, stable@vger.kernel.org
+Date: Wed, 23 Dec 2026 08:34:01 +0000
+Message-ID: <179801484151.179043.13385521005262785384@kernel.org>
+In-Reply-To: <20261219082030.725312-1-l1za0.sec@gmail.com>
+References: <20261219082030.725312-1-l1za0.sec@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -55,59 +67,161 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMAG7kcdhStr_eRDAA--.49222S2
-Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7tryxtw1DZFWUZrWUtrW5ZFb_yoW8Jw4fpF
-	W3Gw1ayFs7tF12kanxJw409ry5Jws5WryrG3W7trWrZr45ZFy8Xr10yryrur9FgrZ7JryF
-	vay2qasYg3WUZ3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBKb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0EF7xvrVAajcxG14v26F4j6r4UJwAv7VCjz4
-	8v1sIEY20_GFW3Jr1UJwAv7VCY1x0262k0Y48FwI0_Gr1j6F4UJwAm72CE4IkC6x0Yz7v_
-	Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc2xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcV
-	Cjz48v1sIEY20_GFW3Jr1UJwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v2
-	6r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2
-	Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_
-	Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMI
-	IF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IUbNtxDUUUUU=
-	=
-X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
 
-BPF list heads and rbtree roots can use a resilient spin lock, but
-bpf_obj_free_fields() looks for a regular spin lock when it frees them.
-If the object has only a resilient lock, cleanup skips both roots. The
-containers leak their references, and nodes that survive teardown still
-point to their old owners.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Patch 1 drains both containers without taking the lock once BPF programs
-can no longer access the roots. Patch 2 adds a selftest that inserts a
-surviving node into a new list and rbtree.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
----
-Changes in v5:
-- Explain why backports of patch 1 require a3a81d247651.
-  No changes to the code or selftest.
-- Link to v4: https://patch.msgid.link/20261219160616.2099464-1-m202672221@hust.edu.cn
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Changes in v4:
-- Split the selftest into a separate patch (Kumar Kartikeya Dwivedi)
-- Link to v3: https://patch.msgid.link/20261218105201.1446236-1-m202672221@hust.edu.cn
+- [High] The fix is incomplete, and its commit message gives a wrong
+  reason for leaving XDP_TX unchanged.
 
-Quan Sun (2):
-  bpf: Free graph roots without taking the object lock
-  selftests/bpf: Test graph root teardown with a resilient spin lock
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch's
+  premise, "A failed redirect leaves ownership of the XSK buffer with…
 
- include/linux/bpf.h                           |  6 +--
- kernel/bpf/helpers.c                          | 48 ++++---------------
- kernel/bpf/syscall.c                          |  8 +---
- .../selftests/bpf/progs/refcounted_kptr.c     | 44 +++++++++++++++++
- 4 files changed, 57 insertions(+), 49 deletions(-)
+--
 
+gve: free XSK buffer when DQO redirect fails
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+This patch frees the XSK buffer in gve_xsk_done_dqo() when
+xdp_do_redirect() fails on a DQO AF_XDP zero-copy queue. The goal is to
+stop leaking the UMEM frame. The XDP_TX error path is left as it is.
 
+> Keep XDP_TX error handling unchanged because it has separate ownership
+> and conversion failure cleanup.
+
+[Severity: High]
+Is the XDP_TX path really fine here? The conversion failure cleanup in
+gve_xdp_tx_dqo() only runs when xdp_convert_buff_to_frame() returns NULL:
+
+drivers/net/ethernet/google/gve/gve_rx_dqo.c:gve_xdp_tx_dqo() {
+	xdpf = xdp_convert_buff_to_frame(xdp);
+	if (unlikely(!xdpf)) {
+		if (rx->xsk_pool)
+			xsk_buff_free(xdp);
+		return -ENOSPC;
+	}
+	...
+	err = gve_xdp_xmit_one_dqo(priv, tx, xdpf);
+	spin_unlock(&tx->dqo_tx.xdp_lock);
+
+	return err;
+}
+
+In zero-copy mode the rxq memory model is MEM_TYPE_XSK_BUFF_POOL, so the
+conversion goes through xdp_convert_zc_to_xdp_frame(). That function:
+
+  - allocates a new page with dev_alloc_page()
+  - copies the packet into it
+  - sets mem_type to MEM_TYPE_PAGE_ORDER0
+  - calls xsk_buff_free(xdp) and returns the new xdpf
+
+After that, the caller owns the page.
+
+gve_xdp_xmit_one_dqo() can then fail without taking ownership of xdpf:
+
+drivers/net/ethernet/google/gve/gve_tx_dqo.c:gve_xdp_xmit_one_dqo() {
+	if (unlikely(!gve_has_tx_slots_available(tx, num_descs)))
+		return -EBUSY;
+
+	pkt = gve_alloc_pending_packet(tx);
+	if (unlikely(!pkt))
+		return -EBUSY;
+	...
+err:
+	pkt->xdpf = NULL;
+	pkt->num_bufs = 0;
+	gve_free_pending_packet(tx, pkt);
+	return err;
+}
+
+On that error, gve_xsk_done_dqo() only increments xdp_tx_errors, and
+gve_rx_xsk_dqo() only calls gve_free_buf_state(). Nothing else keeps the
+xdpf pointer.
+
+Does this leak the page allocated by xdp_convert_zc_to_xdp_frame() on every
+failed XDP_TX in zero-copy mode? One example is the XDP TX ring being full
+under load.
+
+The non-XSK path doesn't have this problem. There the xdpf lives inside
+the RX buffer, and gve_xdp_done_dqo() calls gve_free_buffer() on error.
+
+Could gve_xdp_tx_dqo() call xdp_return_frame(xdpf) when
+gve_xdp_xmit_one_dqo() fails and rx->xsk_pool is set? The commit message's
+statement about XDP_TX would then need updating too.
+
+> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> index b4dbfb1ba39b0..349b42d60fc2d 100644
+> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> @@ -687,8 +687,10 @@ static void gve_xsk_done_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
+>  			goto err;
+>  		break;
+>  	case XDP_REDIRECT:
+> -		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog)))
+> +		if (unlikely(xdp_do_redirect(priv->dev, xdp, xprog))) {
+> +			xsk_buff_free(xdp);
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+commit message says "A failed redirect leaves ownership of the XSK buffer
+with the driver". Is that true for every redirect target?
+
+It is true for XSKMAP redirects and for conversion failure (-EOVERFLOW).
+For DEVMAP, DEVMAP_HASH and ifindex redirects, xdp_do_redirect() converts
+the buffer first:
+
+net/core/filter.c:xdp_do_redirect() {
+	...
+	return __xdp_do_redirect_frame(ri, dev, xdp_convert_buff_to_frame(xdp),
+				       xdp_prog);
+}
+
+For a ZC buffer, this conversion allocates a new page and already calls
+xsk_buff_free(xdp).
+
+__xdp_do_redirect_frame() can still fail after that, with -ENOENT, -EINVAL
+for a missing ifindex, or -EBADRQC. __xdp_enqueue() can also fail:
+
+  - -EOPNOTSUPP when the target lacks NETDEV_XDP_ACT_NDO_XMIT
+  - -ENETDOWN or -EMSGSIZE from xdp_ok_fwd_dev()
+
+The error label only traces and returns:
+
+net/core/filter.c:__xdp_do_redirect_frame() {
+	...
+err:
+	_trace_xdp_redirect_map_err(dev, xdp_prog, fwd, map_type, map_id, ri->tgt_index, err);
+	return err;
+}
+
+Can this leak the copied page on each failed non-XSKMAP redirect from a
+zero-copy queue? The driver never sees xdpf, so it has no way to free it.
+
+In that case, the new xsk_buff_free(xdp) here frees an xskb that was
+already freed. It does no harm only because xp_free() returns early:
+
+net/xdp/xsk_buff_pool.c:xp_free() {
+	if (!list_empty(&xskb->list_node))
+		return;
+	...
+}
+
+The core redirect error path seems to have been written for drivers whose
+xdpf lives inside their own RX buffer. It doesn't handle frames that the
+core allocated during ZC conversion.
+
+>  			goto err;
+> +		}
+>  		break;
+>  	}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219082030.725312-1-l1za0.sec%40gmail.com
