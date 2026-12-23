@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798002719;
-	b=ThPHYrtCVxc4naO8tmMROjlK5dW2mXUTYQg68Jhr7ayfWa23LlgRhibhJamGYD1l2FOM
-	 21f1C8JxCwzgGBQKxi2Anxeu1Hb7pOmTaexUSsMV1xMcJwWXVqXyH+y0H/VYScdUkCNeV
-	 RnnuYXAHX8r28gdOrGhlQ5q4lVC6HQvYY34TvFU+cuCxtlhADAigmxksYDx0aFt0GsMTh
-	 28yDKNs9IGmBg/mFhlwI+91D6aEBO57y3XqI22ibAvtkxWraMDLUScCepvmfevO1i5ao3
-	 DmM2kIZWviKuOpHA3SZbfl7q/bbDDjBma5OloEZBpcV7Ij/RqVSBADEdEPilBS5YiHQ==
+	t=1798002720;
+	b=U94FXNZeWhNdPBPGPYJdAfoAzMtmMeP4f3iPVYmqkPwN5mMn6TxIVuT9/27hXyGN3FYV
+	 rHzfRa3NC7f9gTF7C1oXp126tTlFtByVvucjWhyNi2th2o7Ny13m0xHe7h6NAKaIsyLBj
+	 K2HbaU5tHYHMBn2EzzHGrTLwk5vXUvTit2i3U8Nip/IoSNzKaCOgCnEcRCgrGnxzciKZo
+	 BpQY2qtDYcc5jHvguUSvTJgTdvDM9WJTO94OlDUf57JGIaK9a7fy2NP8sHkCdpBJtdhrj
+	 zaR4wRqapv3MD9Rh23pAwjig7LTYCRoLXtOA3rn3UWJDITEgW/oOER+rUrIBg7PE3WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798002719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798002720;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vbZWh3D4PjYQIwBIGcEC8eKPUVvj6prGMnzFackCogk=;
-	b=ZX3Hu1Rti7VOSo5s9+5FAw4imyS0lQxV85Flm/fS81Pj3S2YRps4cdVJ4Ak6PhxQ3ZMK
-	 gsvcB5ZBGrAAhvzdiuJsCni1utEP8Sgr+hjpv5Ie69Nn7DoJzKLty46pALcqLKYgbASpO
-	 eb02GH4HpmDZ5rt/IRpA2mRmyYWoYN4vMQpQHjfccFICoKJ30EnB1/nYFZkk6HG39RVI6
-	 9U+Jtcuosjc/aosrP3l4KectoSa17TdCO6kDbST+kfy+Grn0iej8agfNIybV4/OS5aMwj
-	 iv8SOufKS+aPM7fC4GF3fQxuLdDw/FIL7fo3nIsfuBsZOCDp78el0ONZI28fw3fW/Yg==
+	bh=3Y5eD+8rXVTcfhYkscbLrP85NuABOPjl507ZIGfmL+4=;
+	b=ssV1QOSIH0G6SBTqMOiCfE9pPsA5D4ydCzLSSr/J/OHgQ2YbZaa29f8QgpZc44n/og/Y
+	 hJg/i0RynrHY+jaIDhBdAoFgh6In5utrQYmsWToZQXmA+SrO+gsfWzUwdLvXQkstxJOWo
+	 6HT6hn5z+oJdBtkar1gAKWEjARLdf5YgzqC6tWCH3g+t8Ilquk9ns9wcmGDJEXNXvuF89
+	 x4cNEVogiE68EzWzF/vu4blPGd0yVhPGnZwx/x+k7qaBtemfYZwGyO6lO+hXB7NpGe5x6
+	 rk218qalUDo4drQs0Gj15mUk/+2qABeW9o7ETpJNkx3+JRPv9d3SvH7DLJVuXIDhupA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lE1287Kn;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7tLzeNy;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8593D606A333
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 05:11:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8593D606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4218C606A333
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 05:12:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4218C606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lE1287Kn
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so1111701f8f.3
-        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 21:11:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7tLzeNy
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso1074740f8f.0
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 21:12:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798002717; x=1798607517; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798002719; x=1798607519; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vbZWh3D4PjYQIwBIGcEC8eKPUVvj6prGMnzFackCogk=;
-        b=lE1287KnIp7vb5D/Q72guOASwmdp6r3q46gHutqLhkuki3RIZwJsxkB8KRgsH3XM4j
-         vclK/L9bRfXJA6aEZpWBEIWmLiJC1jqIuN1uBmoUA3mIsbpbZmu96S79kSK3l+LT8Yn6
-         GwPc0xQkzOrG8GBGrMxjELl/7XMEi/cBCMCQ4Io0U9R512rAEUkBKsQZulAPxNAa/NXp
-         VCnmvnODFnefhafgji1XgLomkbRbWE/UFtDOFjMCqt8weeZkzxqOx833J/x68sZaLZRL
-         47/e1FdJ+ubwRYKlDwo2AY4GrH4SluT1KPdmG9JIoOvt8xHYuf3Td8WvWNRcNAJ4OgOX
-         4Aig==
+        bh=3Y5eD+8rXVTcfhYkscbLrP85NuABOPjl507ZIGfmL+4=;
+        b=D7tLzeNyXaEumeCHvyGIc4pJF6NQftBuKLfR/2fQeiKg9sDXwafAPA03EExXcaSxNO
+         7c9mdOm/XiNzHdwrwJoEc8nG+BmuVUEiUooNC58gxheT6yeu20xdhy9SJXbC3BBif2ax
+         ALHheUNwWOxoPx4JLaCv+qtrl/L+7c0rQlwdSfyC/vqQZ8itKf7S/EaA8E3erIqyovdR
+         r8thWMbXenwtJZMwcwSIu1UcMzbm9cwtvxsbAngUiXClerbqzmPVtxgzMQKN8PkqZuC5
+         EPKL84eI2awFDS6Pciwtbirh9oqBy5b29t8AXnYnBFtfpGMoGynpi0L91xmHMrorn+EU
+         0Z9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798002717; x=1798607517;
+        d=1e100.net; s=20260707; t=1798002719; x=1798607519;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vbZWh3D4PjYQIwBIGcEC8eKPUVvj6prGMnzFackCogk=;
-        b=Ic+xW1W6pnL6UZ4dJ+BroTvTNUPRioVZYidmR2dWY98xMDZv8hGG6+P/gVoXqen/Vi
-         v2WnUD5flWiJn20NSSx6xx22UwE3XpK25vZ+vqwjN56oCfQaSE5TuOZIeyxWmmzTSmRT
-         MH5Y7Rgv5MXk2gmyEuXCIlaIA3I0OS42sKeReGCWrBEc5vRbVA6tWw2UhraKmEyg1qjE
-         lmG0jkhgf7U/TLenSBDDv1rCYaSBY9MUXPf41fw71jm3T3cGcqgu0djgYJT/AEneORfn
-         SFIKllslGtGd0gMiUCLZxtf6LeqKmtYIPI9PADIcNv7ZcoD/FWnDml+GLXPkQIfG9PKA
-         pheg==
-X-Gm-Message-State: AB4q+uFLvKUHB+amwT/4iXuaI0P6knX8ng8urbx+dfqNpQ3cLaJPYcik
-	EJBQvcbY0BAOPeXQ3fPtbq9zy6c5m5fYkdlweItETVzDf3ALpsVbCgDXGIW8DI8Ugfc=
-X-Gm-Gg: AZFdTZe8dMi05LcMCpiMQ+XbwmvponuDxlpX5GfMgQRXOz/h2wO3JZM3JFV2O1Sk9cd
-	W2l8ZGPsytVmRim9v8L+x+ChHfBWZu1WvoFXjBUF24wX49rvVfutxndbMClHUEeRSVqVFrXr6yo
-	HBaM9qxqXro44OB1LpURVdDhaL3qukcrkpe8iPVAMrH3fPavtdiKbHK+2LgK3K6vTg3UgS1NzYx
-	aj1FGyTfC7nfHM5qCrO2PX2yL4jeI1mOw305dx7CgMxEE4D1kSZV+paspx+/5FhZUxnJkiOERWN
-	wqWpHl0ExQwFMKgHP1Kt2Hr+aKgxpeZTsXMuMv4A+EUhQBkHke/Hs9+J79RGoeISiBneclQh9c+
-	UqRSO4MOzZtFRiji+oG8uBx4AvANYN3MtcuMOWU4gtbofxLW/SHc0reXo9VI97tAPe0caAAokUK
-	WBQMhdomUP0i21Tqwf88V0FqMfFUK7b6WfQMmMGiOq1CCgcsotrm5xUbq91hAdg6j/bYbMEbl2n
-	wTpxsr20ugUJGWBQzF81jh9yxmR+HdcUKnE+XbfkS9EMk6XB+5mw0UZh1u0GLz+S7ID57Wo8l3w
-	TAscWo0Tg7HVzb2b5rCZ2UPEpHPI3Zikj2JSFChvZRt6KzjxW0tBheDPpi94M0+98boLKOEzxxC
-	mLJ2asDwNl7diWAShb8/ybAtxGNfU0ndMXt4hW1D1OXra3osIgQ/TKcBX8c1Q0iPUnCSf0UFdyM
-	u34QhXBV3MJV/srG3oxtXCA7oCvODQDY9PasyazWXLg+ilruDwrGeLnnKfxhwKI6dKDWe+ZS4TM
-	diW9Mb379tYfi3P8uC56/ElB9AcU83QbdbOUezkEUKg5LCkO9OPD/AhODHtvjhY24mB34Un9W4y
-	mGd+B6LgIw==
-X-Received: by 2002:adf:e00d:0:20b0:4e9:23ed:9400 with SMTP id ffacd0b85a97d-4effb7a7022mr6284498f8f.6.1798002716787;
-        Tue, 22 Dec 2026 21:11:56 -0800 (PST)
+        bh=3Y5eD+8rXVTcfhYkscbLrP85NuABOPjl507ZIGfmL+4=;
+        b=bolxrYriXvIVLBaq0eGTK/zjJPwg7v9o5Mx0pXMetE9zPO08RtFc/Qia0cFlMhplmm
+         3QIryScGQk99rCEEwIaYeAZosgcvfp2qpdFKEnCFQFi9MlRCnItio2suflERWt/fOxnt
+         Hx4LQ+/VVkMdifZwZ3vnGJbq8iZ9uwwy3ph+O/N3Sq7HfuS0MoeHBJKnQyvlE4HCP0xp
+         ueg3q31Z0wnujlcNbxmgxIbc988nEBATW9Bw+ubclV1wsrt+7W72SB16sOzoZNIkH9zv
+         WtuumLxC3uALaro6pDWSqpjfGOTOWtW93i3OYE8uPcS5VI2WvpaiGFA0L+/iIl3kXhsH
+         LC7Q==
+X-Gm-Message-State: AB4q+uGUwtJ0HfdzYovMHF4WraaXa7i0DZ2PN7kSd7ZhMtLVCb4Ppvbu
+	QutQrC8PEeuRMkBxJJsPvNbw1kXIPVKm3H8EJWuS1AMAsWjQonrAtwN/apzFf/tqDAM=
+X-Gm-Gg: AZFdTZfUt1/+jvXTPRjCJJvnH/oq7Y3TZh4F8dvS4QH+arZPAAItOyIFSQuSrfRhrkE
+	maQwCMRqCz7wLnGEearDEHTD4FnUs5F/vbwkAY4V7nI/wEjk2WG2bNzaCbGurxZYMYl8rsHYhpy
+	10ykXi/xdmhvjIxPfsQSRJ9Nv9ShN5ElC8bxbBs6a/WnqLMf2spu9+1apAKBXdwKL3o6Kv3J1Di
+	o8TRs5leZ38VXuh/YjcedrFYKWCWQnU4OVRoazIlTWKLVilXVJEOSLrXd650jMAtyLBG1WKDkA+
+	iFpR+dSNouwdKJgv71kom97jMP866JlqAFutrVK3Pxfc4qPGNgj4QRN5E7QRajaBLUwE6IfqiTn
+	QQCUuXcOm6BW1Dx8W2HyI8fjhY1j4xrdMQ0jJH82/Z0gQn0Eto043pns9/XKAs0uPsdndMhHng+
+	HnLrY6/4LbCNIzZw5hlfvLCLzUczJxWSAw2zbMCcPIaozTbopz0qNeR8tGFm0xQbQ3VodbvhQ6f
+	b1lS67sNI4ngb6vkqMMAD3m7Gkx2f2RGD9eEMrCoOIQ9t3qS+3isKtmWPcfbmGU/YS13EgX81i0
+	N8YgAfGSUoZe2dOEym/i8CPfzc260DxpJt9WvAJw7HtdRaq+ngnoyyWR44AjU0wSKgaTyMcostp
+	mWw995yGrwt1sJ66K3HbJdKkC0rYyt0E4hNDdSpBgK4JFIFCng9EaeVirejVHnoNeDPqM6E4WKA
+	fhAYNGv1HwWeh+DQcB3IQzL10AXBS23F54Rsn1J7eDWvOiUo/K/a5i6PIX89NmIrh3wh8hT4omA
+	3062Yx9GfH19TWa5WA7DwAScfyFIF1iqGvTxmn0oqkPkhG/FRh2USOlAZkQ2HYpC7OY+E+kl2BI
+	iarRQpb5DA==
+X-Received: by 2002:a5d:5f86:0:b0:4ab:1d39:92c3 with SMTP id ffacd0b85a97d-4eff7c2179fmr10479961f8f.20.1798002718431;
+        Tue, 22 Dec 2026 21:11:58 -0800 (PST)
 Received: from DESKTOP-CFF38A7 (ppp-94-67-74-170.home.otenet.gr. [94.67.74.170])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm10587120f8f.33.2026.12.22.21.11.54
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm10587120f8f.33.2026.12.22.21.11.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 21:11:55 -0800 (PST)
+        Tue, 22 Dec 2026 21:11:57 -0800 (PST)
 From: nullKratos <jorgeekratos@gmail.com>
 To: bpf@vger.kernel.org
 Cc: linux-riscv@lists.infradead.org,
@@ -88,9 +88,9 @@ Cc: linux-riscv@lists.infradead.org,
 	bjorn@kernel.org,
 	pulehui@huawei.com,
 	shuah@kernel.org
-Subject: [RFC PATCH bpf-next v2 1/6] bpf: Prepare page-aligned verifier instruction storage
-Date: Wed, 23 Dec 2026 07:10:26 +0200
-Message-ID: <d8a47c11939dbb18579e9ad183ccb04e608ce4c6.1798001241.git.jorgeekratos@gmail.com>
+Subject: [RFC PATCH bpf-next v2 2/6] bpf: Reuse sealed images across verifier rewrites
+Date: Wed, 23 Dec 2026 07:10:27 +0200
+Message-ID: <b86b258107ba0508254bf137ba6aeb0ad09e4c41.1798001241.git.jorgeekratos@gmail.com>
 In-Reply-To: <cover.1798001241.git.jorgeekratos@gmail.com>
 References: <cover.1798001241.git.jorgeekratos@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
@@ -104,567 +104,658 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The program header stays mutable while the verifier and JIT work. Put
-the header at the end of one page to give the instructions separate
-permissions. Keep the existing layout for classic filters.
+Compute branch targets and the final layout before emitting a
+replacement image. Keep the old image intact until allocation and
+copying succeed. Transfer the auxiliary data and statistics at
+installation.
 
-Check the logical length and backing allocation before each edit. Batch
-adjacent edits up to 16 KiB, including copies across page boundaries.
-This bounds the time spent in the arm64 patching routine with interrupts
-disabled. Track finalization in the header since a JIT function can lack
-a program ID.
-
-Keep the new layout disabled until the verifier and JIT paths are
-converted.
+Retain the previous allocation for the next rewrite of the same size.
+This lets a sequence of passes alternate between two sealed allocations.
+Constant blinding keeps the original for fallback. Pending changes use
+the verifier's existing scratch queue. A zero-growth edit at the
+instruction limit can replace the last queued instruction.
 
 Signed-off-by: nullKratos <jorgeekratos@gmail.com>
 ---
- include/linux/bpf.h          |   6 +-
- include/linux/bpf_verifier.h |  27 +++
- include/linux/filter.h       |  30 +++-
- kernel/bpf/core.c            | 327 +++++++++++++++++++++++++++++------
- kernel/bpf/fixups.c          |   3 +-
- 5 files changed, 335 insertions(+), 58 deletions(-)
+ include/linux/bpf_verifier.h |  13 +-
+ kernel/bpf/core.c            | 344 ++++++++++++++++++++++++-----------
+ kernel/bpf/fixups.c          |   8 +-
+ 3 files changed, 254 insertions(+), 111 deletions(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 9530379258f1c8fd491faa7abd7845d5247cf179..deca1e71563b119af56023d3f2445079ae98c69e 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2108,7 +2108,8 @@ struct bpf_prog {
- 				call_session_cookie:1, /* Do we call bpf_session_cookie() */
- 				tstamp_type_access:1, /* Accessed __sk_buff->tstamp_type */
- 				sleepable:1,	/* BPF program is sleepable */
--				percpu_state:1; /* Runs must not overlap on a CPU */
-+				percpu_state:1, /* Runs must not overlap on a CPU */
-+				insns_final:1;	/* No more verifier or JIT fixups */
- 	enum bpf_prog_type	type;		/* Type of BPF program */
- 	enum bpf_attach_type	expected_attach_type; /* For some prog types */
- 	u32			len;		/* Number of filter blocks */
-@@ -4529,6 +4530,9 @@ void bpf_arch_poke_desc_update(struct bpf_jit_poke_descriptor *poke,
- 			       struct bpf_prog *new, struct bpf_prog *old);
- 
- void *bpf_arch_text_copy(void *dst, void *src, size_t len);
-+#ifdef CONFIG_BPF_PROG_INSN_RO
-+int bpf_arch_copy_insns(void *dst, const void *src, size_t len);
-+#endif
- int bpf_arch_text_invalidate(void *dst, size_t len);
- 
- struct btf_id_set;
 diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 7a59e737e0c08a94dec7035dc90250da092fd5aa..c8ad0261c8735764644100ec9707fbea590cf953 100644
+index c8ad0261c8735764644100ec9707fbea590cf953..1f0016f84670e3bac664404cd1349c0d6ea63bb9 100644
 --- a/include/linux/bpf_verifier.h
 +++ b/include/linux/bpf_verifier.h
-@@ -1907,6 +1907,33 @@ int bpf_patch_list_build(const struct bpf_patch_list *pl, const struct bpf_prog
- void bpf_patch_image_free(struct bpf_patch_image *img);
- void bpf_patch_image_install(struct bpf_prog *prog, const struct bpf_patch_image *img);
- 
-+int __must_check bpf_prog_seal_insns(struct bpf_prog *prog);
-+int __must_check bpf_prog_replace_insns(struct bpf_prog *prog, u32 off,
-+					const struct bpf_insn *insns, u32 cnt);
-+
-+static inline int __must_check
-+bpf_prog_replace_insn(struct bpf_prog *prog, u32 off, struct bpf_insn insn)
-+{
-+	return bpf_prog_replace_insns(prog, off, &insn, 1);
-+}
-+
-+/* Keep pending edits separate from the instruction generator buffers. */
-+struct bpf_insn_batch {
-+	struct bpf_insn *insns;
-+	u32 cap;
-+	u32 start;
-+	u32 cnt;
-+};
-+
-+DEFINE_FREE(bpf_insn_batch, struct bpf_insn_batch, kvfree(_T.insns))
-+
-+int __must_check bpf_prog_flush_insns(struct bpf_prog *prog, struct bpf_insn_batch *batch);
-+int __must_check bpf_prog_queue_insns(struct bpf_prog *prog, struct bpf_insn_batch *batch,
-+				      u32 off, const struct bpf_insn *insns, u32 cnt);
-+
-+int __must_check bpf_prog_queue_imm64(struct bpf_prog *prog, struct bpf_insn_batch *batch,
-+				      u32 off, u64 imm);
-+
- /* single container for all structs
-  * one verifier_env per bpf_check() call
+@@ -1857,16 +1857,19 @@ struct bpf_insn_patch {
+  * bpf_patch_list_commit() in O(prog->len + inserted insns).
   */
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index f98b21e904d92550f8b4b3b284d1241f324449c6..cd741f7c9f0a113b2ac0e21c026d56d030b7de2d 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -1376,9 +1376,18 @@ static inline unsigned int bpf_prog_size(unsigned int proglen)
- 		   offsetof(struct bpf_prog, insns[proglen]));
- }
- 
-+/*
-+ * Put the header at the end of the first page when the verifier needs
-+ * separate permissions for insnsi. Keep bpf_prog_size() and the layout
-+ * seen by the interpreter, JITs and socket memory accounting unchanged.
-+ */
-+#define BPF_PROG_HEADROOM \
-+	(IS_ENABLED(CONFIG_BPF_PROG_INSN_RO) ? PAGE_SIZE - offsetof(struct bpf_prog, insnsi) : 0)
-+
- /* The most insns that a program has room for: bpf_prog->pages counts its pages in 16 bits */
- #define BPF_PROG_MAX_LEN \
--	((U16_MAX * PAGE_SIZE - offsetof(struct bpf_prog, insnsi)) / sizeof(struct bpf_insn))
-+	((U16_MAX * PAGE_SIZE - BPF_PROG_HEADROOM - offsetof(struct bpf_prog, insnsi)) / \
-+	 sizeof(struct bpf_insn))
- 
- bool bpf_prog_has_arena_insns(const struct bpf_prog *prog);
- 
-@@ -1450,10 +1459,27 @@ bpf_ctx_narrow_access_offset(u32 off, u32 size, u32 size_default)
- 
- #define bpf_classic_proglen(fprog) (fprog->len * sizeof(fprog->filter[0]))
- 
-+/*
-+ * Only BPF_PROG_LOAD and its derived programs use headroom. Classic
-+ * filters and trampolines still start at the vmalloc base. The offset
-+ * describes the allocation layout. The loader sets the instruction page
-+ * permissions after importing the program.
-+ */
-+static inline unsigned int bpf_prog_headroom(const struct bpf_prog *prog)
-+{
-+	return IS_ENABLED(CONFIG_BPF_PROG_INSN_RO) ? offset_in_page(prog) : 0;
-+}
-+
- static inline int __must_check bpf_prog_lock_ro(struct bpf_prog *fp)
- {
-+	/* A JIT subprogram need not have an ID of its own. */
-+	if (bpf_prog_headroom(fp))
-+		fp->insns_final = 1;
- #ifndef CONFIG_BPF_JIT_ALWAYS_ON
- 	if (!fp->jited) {
-+		/* Only the header page is still writable for verifier allocations. */
-+		if (fp->insns_final)
-+			return set_memory_ro((unsigned long)fp & PAGE_MASK, 1);
- 		set_vm_flush_reset_perms(fp);
- 		return set_memory_ro((unsigned long)fp, fp->pages);
- 	}
-@@ -1498,7 +1524,7 @@ int bpf_prog_alloc_jited_linfo(struct bpf_prog *prog);
- void bpf_prog_jit_attempt_done(struct bpf_prog *prog);
- 
- struct bpf_prog *bpf_prog_alloc(unsigned int size, gfp_t gfp_extra_flags);
--struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int size, gfp_t gfp_extra_flags);
-+struct bpf_prog *bpf_prog_alloc_for_verifier(unsigned int size, gfp_t extra, bool stats);
- struct bpf_prog *bpf_prog_realloc(struct bpf_prog *fp_old, unsigned int size,
- 				  gfp_t gfp_extra_flags);
- void __bpf_prog_free(struct bpf_prog *fp);
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index d7bebffbb9d28d663bc6428c5ac685ec2b81e2de..d9282998eb87953fccae9ca43d3ffc83eae093b8 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -103,26 +103,176 @@ enum page_size_enum {
- 	__PAGE_SIZE = PAGE_SIZE
+ struct bpf_patch_list {
++	struct bpf_prog *spare;		/* previous sealed image, owned by this load */
+ 	struct bpf_insn_patch *patches;
+ 	struct bpf_insn *insns;
+ 	u32 cnt;
+ 	u32 cap;
+ 	u32 insn_cnt;
+ 	u32 insn_cap;
++	bool keep_prog;		/* constant blinding needs the original for fallback */
  };
  
--struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int size, gfp_t gfp_extra_flags)
-+static void *bpf_prog_base(const struct bpf_prog *prog)
- {
--	gfp_t gfp_flags = bpf_memcg_flags(GFP_KERNEL | __GFP_ZERO | gfp_extra_flags);
--	struct bpf_prog_aux *aux;
--	struct bpf_prog *fp;
-+	return (void *)prog - bpf_prog_headroom(prog);
-+}
- 
--	size = round_up(size, __PAGE_SIZE);
--	/* fp->pages cannot count more */
--	if (size / PAGE_SIZE > U16_MAX)
--		return NULL;
--	fp = __vmalloc(size, gfp_flags);
--	if (fp == NULL)
--		return NULL;
-+static u32 bpf_prog_pages(unsigned int size, unsigned int headroom)
-+{
-+	if (size > U16_MAX * PAGE_SIZE - headroom)
-+		return 0;
-+	return DIV_ROUND_UP(size + headroom, PAGE_SIZE);
-+}
- 
--	aux = kzalloc_obj(*aux, bpf_memcg_flags(GFP_KERNEL | gfp_extra_flags));
--	if (aux == NULL) {
--		vfree(fp);
--		return NULL;
-+static bool bpf_prog_fits(const struct bpf_prog *prog, u32 len)
-+{
-+	size_t capacity = (size_t)prog->pages * PAGE_SIZE;
-+	size_t prefix = bpf_prog_headroom(prog) + offsetof(struct bpf_prog, insnsi);
-+
-+	return capacity >= prefix && len <= (capacity - prefix) / sizeof(struct bpf_insn);
-+}
-+
-+int bpf_prog_seal_insns(struct bpf_prog *prog)
-+{
-+#ifdef CONFIG_BPF_PROG_INSN_RO
-+	struct vm_struct *area;
-+
-+	if (!PAGE_ALIGNED(prog->insnsi) || prog->pages < 2 || !bpf_prog_fits(prog, prog->len))
-+		return -EINVAL;
-+	area = find_vm_area(bpf_prog_base(prog));
-+	if (!area || area->nr_pages != prog->pages)
-+		return -EINVAL;
-+
-+	/* Even a failed permission change can update a prefix of the range. */
-+	area->flags |= VM_FLUSH_RESET_PERMS;
-+	return set_memory_ro((unsigned long)prog->insnsi, prog->pages - 1);
-+#else
-+	return 0;
+ /* the image of a program with the queued patches applied, see bpf_patch_list_build() */
+ struct bpf_patch_image {
++	struct bpf_prog *replacement;
+ 	struct bpf_insn *insns;
+ 	u32 *new_off;
+ 	u32 *new_tgt;
+@@ -1901,12 +1904,16 @@ int __bpf_patch_list_del(struct bpf_patch_list *pl, const struct bpf_prog *prog,
+ int __bpf_patch_list_insert(struct bpf_patch_list *pl, const struct bpf_prog *prog,
+ 			    u32 off, const struct bpf_insn *insns, u32 cnt, bool behind);
+ void bpf_patch_list_jump(struct bpf_patch_list *pl, const struct bpf_insn *insn, u32 to, u32 back);
++#if IS_ENABLED(CONFIG_KUNIT)
++int bpf_patch_list_reserve_insns(struct bpf_patch_list *pl, u32 cnt);
 +#endif
-+}
-+
-+/* Limit time with interrupts disabled on arm64, independent of page size. */
-+#define BPF_INSN_BATCH_SIZE (SZ_16K / sizeof(struct bpf_insn))
-+
-+#ifdef CONFIG_BPF_PROG_INSN_RO
-+int __weak bpf_arch_copy_insns(void *dst, const void *src, size_t len)
-+{
-+	void *ret = bpf_arch_text_copy(dst, (void *)src, len);
-+
-+	if (IS_ERR(ret))
-+		return PTR_ERR(ret);
-+	return ret == dst ? 0 : -EFAULT;
-+}
-+
-+static int bpf_prog_write_insns(struct bpf_insn *dst, const struct bpf_insn *src, u32 cnt)
-+{
-+	while (cnt) {
-+		u32 n = min_t(u32, cnt, BPF_INSN_BATCH_SIZE);
-+		size_t bytes = n * sizeof(*src);
-+		int err;
-+
-+		/* Each architecture already handles crossings within a copy. */
-+		err = bpf_arch_copy_insns(dst, src, bytes);
++void bpf_patch_list_reset(struct bpf_patch_list *pl);
+ void bpf_patch_list_release(struct bpf_patch_list *pl);
+-int bpf_patch_list_build(const struct bpf_patch_list *pl, const struct bpf_prog *prog,
++int bpf_patch_list_build(struct bpf_patch_list *pl, const struct bpf_prog *prog,
+ 			 struct bpf_patch_image *img);
+ void bpf_patch_image_free(struct bpf_patch_image *img);
+-void bpf_patch_image_install(struct bpf_prog *prog, const struct bpf_patch_image *img);
+-
++struct bpf_prog *bpf_patch_image_install(struct bpf_prog *prog, struct bpf_patch_image *img,
++					 struct bpf_patch_list *pl);
+ int __must_check bpf_prog_seal_insns(struct bpf_prog *prog);
+ int __must_check bpf_prog_replace_insns(struct bpf_prog *prog, u32 off,
+ 					const struct bpf_insn *insns, u32 cnt);
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index d9282998eb87953fccae9ca43d3ffc83eae093b8..1f3a9f503f3275e2424779ced6eca07ebc7d601a 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -45,6 +45,7 @@
+ #include <linux/memcontrol.h>
+ #include <linux/execmem.h>
+ #include <crypto/sha2.h>
++#include <kunit/visibility.h>
+ 
+ #include <asm/barrier.h>
+ #include <linux/unaligned.h>
+@@ -586,11 +587,15 @@ static int patch_list_reserve_patch(struct bpf_patch_list *pl)
+ 	return 0;
+ }
+ 
+-static int patch_list_reserve_insns(struct bpf_patch_list *pl, u32 cnt)
++/* Pending edits are verifier scratch. Only a built image becomes a program. */
++VISIBLE_IF_KUNIT int bpf_patch_list_reserve_insns(struct bpf_patch_list *pl, u32 cnt)
+ {
+ 	struct bpf_insn *insns;
+ 	u32 cap;
+ 
++	/* Replacing the last queued insn can reserve zero at the limit. */
++	if (range_end_overflows(pl->insn_cnt, cnt, (u32)BPF_PROG_MAX_LEN))
++		return -E2BIG;
+ 	if (pl->insn_cnt + cnt <= pl->insn_cap)
+ 		return 0;
+ 
+@@ -688,8 +693,8 @@ static int patch_insn_target(const struct bpf_patch_image *img, const struct bpf
+  * Patching 'off' again replaces the last insn of its patch, and the insns in
+  * front of it must not jump past it.
+  *
+- * Return the copy of the last insn of the patch, which stays valid until the
+- * next call.
++ * The returned instruction identifies a jump until the next call. Finish all
++ * edits before queuing the patch.
+  *
+  * The caller sees to the order, to off < prog->len and to len > 0.
+  */
+@@ -704,7 +709,7 @@ struct bpf_insn *__bpf_patch_list_add(struct bpf_patch_list *pl,
+ 		if (WARN_ON_ONCE(p->self != p->len - 1 ||
+ 				 patch_list_jumps_past(pl->insns + p->start, p->len)))
+ 			return ERR_PTR(-EFAULT);
+-		err = patch_list_reserve_insns(pl, len - 1);
++		err = bpf_patch_list_reserve_insns(pl, len - 1);
+ 		if (err)
+ 			return ERR_PTR(err);
+ 		/* the last patch is at the end of pl->insns */
+@@ -715,7 +720,7 @@ struct bpf_insn *__bpf_patch_list_add(struct bpf_patch_list *pl,
+ 		return &pl->insns[p->start + p->len - 1];
+ 	}
+ 
+-	err = patch_list_reserve_patch(pl) ?: patch_list_reserve_insns(pl, len);
++	err = patch_list_reserve_patch(pl) ?: bpf_patch_list_reserve_insns(pl, len);
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
+@@ -762,13 +767,13 @@ int __bpf_patch_list_insert(struct bpf_patch_list *pl, const struct bpf_prog *pr
+ 	int err;
+ 
+ 	if (!p || off != p->off) {
+-		insn = __bpf_patch_list_add(pl, prog, off, &prog->insnsi[off], 1);
+-		if (IS_ERR(insn))
+-			return PTR_ERR(insn);
++		err = PTR_ERR_OR_ZERO(__bpf_patch_list_add(pl, prog, off, &prog->insnsi[off], 1));
 +		if (err)
 +			return err;
-+		if (memcmp(dst, src, bytes))
-+			return -EFAULT;
-+		dst += n;
-+		src += n;
-+		cnt -= n;
+ 		p = &pl->patches[pl->cnt - 1];
  	}
--	fp->pages = size / PAGE_SIZE;
-+	return 0;
+ 
+-	err = patch_list_reserve_insns(pl, cnt);
++	err = bpf_patch_list_reserve_insns(pl, cnt);
+ 	if (err)
+ 		return err;
+ 
+@@ -821,11 +826,20 @@ void bpf_patch_list_jump(struct bpf_patch_list *pl, const struct bpf_insn *insn,
+ 	p->jmp_back = back;
+ }
+ 
+-void bpf_patch_list_release(struct bpf_patch_list *pl)
++void bpf_patch_list_reset(struct bpf_patch_list *pl)
+ {
+ 	kvfree(pl->patches);
+ 	kvfree(pl->insns);
+-	memset(pl, 0, sizeof(*pl));
++	*pl = (struct bpf_patch_list){ .spare = pl->spare };
 +}
-+#endif
 +
-+/*
-+ * Only for unpublished programs. The verifier may edit instructions,
-+ * but the mapping it reads, and later hands to the JIT, stays read-only.
-+ * Bound the copy by both the logical length and the backing allocation.
-+ */
-+int bpf_prog_replace_insns(struct bpf_prog *prog, u32 off,
-+			   const struct bpf_insn *insns, u32 cnt)
++void bpf_patch_list_release(struct bpf_patch_list *pl)
 +{
-+	if (!bpf_prog_fits(prog, prog->len) || range_end_overflows(off, cnt, prog->len))
-+		return -EINVAL;
-+	if (!cnt)
-+		return 0;
-+
-+#ifdef CONFIG_BPF_PROG_INSN_RO
-+	if (bpf_prog_headroom(prog)) {
-+		if (prog->insns_final)
-+			return -EPERM;
-+		return bpf_prog_write_insns(prog->insnsi + off, insns, cnt);
++	if (pl->spare) {
++		vfree(bpf_prog_base(pl->spare));
++		pl->spare = NULL;
 +	}
-+#endif
-+	memcpy(prog->insnsi + off, insns, cnt * sizeof(*insns));
++	bpf_patch_list_reset(pl);
+ }
+ 
+ /*
+@@ -869,7 +883,18 @@ static bool is_short_jump(const struct bpf_insn *insn)
+ }
+ 
+ /*
+- * Some jump is out of its 16-bit range. 'tgt' has the targets of all jumps.
++ * Keep only layout information while sizing an image. Instructions come
++ * from the old program or the patch list when we emit the final layout.
++ */
++struct patch_jump {
++	u32 target;
++	bool is_short;
++	bool is_ja;
++	bool far;
++};
++
++/*
++ * Some jump is out of its 16-bit range. The targets are still in the short layout.
+  *
+  *   goto far          ->  gotol far
+  *
+@@ -880,57 +905,34 @@ static bool is_short_jump(const struct bpf_insn *insn)
+  * That moves the targets of other jumps away. One pass is enough: take each
+  * jump for far that would be far with all jumps that it goes over relaxed.
+  */
+-static int patch_image_relax(struct bpf_patch_image *img, u32 *tgt)
++static int patch_image_relax(struct bpf_patch_image *img, struct patch_jump *jmp)
+ {
+-	u32 cnt = img->new_cnt, pos, to, lo, hi, n, *map;
+-	unsigned long *far __free(kvfree) = NULL;
+-	struct bpf_insn *insns = img->insns;
++	u32 cnt = img->new_cnt, pos, lo, hi, n, *map;
+ 
+-	far = kvcalloc(BITS_TO_LONGS(cnt), sizeof(long), BPF_VERIFIER_GFP);
+ 	map = img->relaxed = kvmalloc_array(cnt + 1, sizeof(u32), BPF_VERIFIER_GFP);
+-	if (!far || !map)
++	if (!map)
+ 		return -ENOMEM;
+ 
+ 	for (pos = 0, n = 0; pos <= cnt; pos++) {
+ 		map[pos] = pos + n;
+-		n += pos < cnt && is_short_jump(&insns[pos]) ? 2 : 0;
++		n += pos < cnt && jmp[pos].is_short ? 2 : 0;
+ 	}
+ 	for (pos = 0; pos < cnt; pos++) {
+-		if (!is_short_jump(&insns[pos]))
+-			continue;
+-		lo = min(pos, tgt[pos]);
+-		hi = max(pos + 1, tgt[pos]);
+-		if (map[hi] - map[lo] <= S16_MAX)
++		if (!jmp[pos].is_short)
+ 			continue;
+-		if (insns[pos].code == (BPF_JMP | BPF_JA))
+-			insns[pos] = BPF_JMP32_A(0);
+-		else
+-			__set_bit(pos, far);
++		lo = min(pos, jmp[pos].target);
++		hi = max(pos + 1, jmp[pos].target);
++		jmp[pos].far = map[hi] - map[lo] > S16_MAX;
+ 	}
+ 	for (pos = 0, n = 0; pos <= cnt; pos++) {
+ 		map[pos] = pos + n;
+-		n += pos < cnt && test_bit(pos, far) ? 2 : 0;
++		n += pos < cnt && jmp[pos].far && !jmp[pos].is_ja ? 2 : 0;
+ 	}
+ 
+-	/* like kvmalloc(): the size of a prog fits into 32 bits */
+-	if (map[cnt] > INT_MAX / sizeof(*insns))
++	if (map[cnt] > INT_MAX / sizeof(struct bpf_insn))
+ 		return -ENOMEM;
+ 	if (map[cnt] > BPF_PROG_MAX_LEN)
+ 		return -E2BIG;
+-	insns = kvrealloc(insns, array_size(map[cnt], sizeof(*insns)), BPF_VERIFIER_GFP);
+-	if (!insns)
+-		return -ENOMEM;
+-	img->insns = insns;
+-	for (pos = cnt; pos--;) {
+-		to = map[pos];
+-		insns[to] = insns[pos];
+-		if (!test_bit(pos, far))
+-			continue;
+-		insns[to].off = 1;
+-		insns[to + 1] = BPF_JMP_A(1);
+-		insns[to + 2] = BPF_JMP32_A(map[tgt[pos]] - to - 3);
+-		tgt[pos] = NO_JUMP;
+-	}
+ 	for (pos = 0; pos <= img->cnt; pos++) {
+ 		img->new_off[pos] = map[img->new_off[pos]];
+ 		img->new_tgt[pos] = map[img->new_tgt[pos]];
+@@ -940,6 +942,111 @@ static int patch_image_relax(struct bpf_patch_image *img, u32 *tgt)
+ 	return 0;
+ }
+ 
++static int patch_image_alloc(const struct bpf_prog *prog, struct bpf_patch_image *img,
++			     struct bpf_patch_list *pl)
++{
++	unsigned int headroom = bpf_prog_headroom(prog);
++	struct bpf_prog *new;
++	u32 pages;
++
++	pages = bpf_prog_pages(bpf_prog_size(img->new_cnt), headroom);
++	if (!pages)
++		return -E2BIG;
++	if (!headroom && pages <= prog->pages) {
++		/* Keep the in-place install for small unprotected programs. */
++		img->insns = kvmalloc_array(img->new_cnt, sizeof(*img->insns), BPF_VERIFIER_GFP);
++		return img->insns ? 0 : -ENOMEM;
++	}
++
++	/* Alternate sealed images while successive passes need the same size. */
++	new = pl->spare;
++	pl->spare = NULL;
++	if (new && new->pages != pages) {
++		vfree(bpf_prog_base(new));
++		new = NULL;
++	}
++	if (!new) {
++		gfp_t flags = bpf_memcg_flags(GFP_USER | BPF_GFP_MAYFAIL);
++
++		new = bpf_prog_new_image(prog, pages, flags);
++		if (IS_ERR(new))
++			return PTR_ERR(new);
++	}
++	new->len = img->new_cnt;
++	img->replacement = new;
++	img->insns = new->insnsi;
 +	return 0;
 +}
 +
 +/*
-+ * Batch a forward pass that consumes the result only after the last edit.
-+ * Take gaps from the current image when extending the batch. A relocation
-+ * between map loads may have already changed these instructions.
++ * Emit directly into the replacement's sealed pages in bounded batches.
++ * Neither a complete writable image nor a permission change is needed at
++ * commit time. A conditional jump can expand to three instructions.
 + */
-+int bpf_prog_flush_insns(struct bpf_prog *prog, struct bpf_insn_batch *batch)
++static int patch_image_emit(const struct bpf_patch_list *pl, const struct bpf_prog *prog,
++			    struct bpf_patch_image *img, const struct patch_jump *jmp)
 +{
-+	u32 cnt = batch->cnt;
-+
-+	if (!cnt)
-+		return 0;
-+	batch->cnt = 0;
-+	return bpf_prog_replace_insns(prog, batch->start, batch->insns, cnt);
-+}
-+
-+int bpf_prog_queue_insns(struct bpf_prog *prog, struct bpf_insn_batch *batch,
-+			 u32 off, const struct bpf_insn *insns, u32 cnt)
-+{
-+	u32 end = batch->start + batch->cnt;
-+	u32 gap = off - end;
++	struct bpf_insn *scratch __free(kvfree) = NULL;
++	u32 i, k, n, pos = 0, used = 0, written = 0;
++	struct bpf_insn *buf = img->insns;
++	const u32 *map = img->relaxed;
++	u32 batch = min_t(u32, BPF_INSN_BATCH_SIZE, max(img->new_cnt, 3U));
 +	int err;
 +
-+	if (!IS_ENABLED(CONFIG_BPF_PROG_INSN_RO))
-+		return bpf_prog_replace_insns(prog, off, insns, cnt);
-+	if (!bpf_prog_fits(prog, prog->len) || range_end_overflows(off, cnt, prog->len))
++	if (bpf_prog_headroom(prog)) {
++		scratch = kvmalloc_array(batch, sizeof(*scratch), BPF_VERIFIER_GFP);
++		if (!scratch)
++			return -ENOMEM;
++		buf = scratch;
++	}
++
++	for (i = 0, k = 0; i < prog->len; i++) {
++		const struct bpf_insn *src = &prog->insnsi[i];
++		u32 len = 1;
++
++		if (k < pl->cnt && pl->patches[k].off == i) {
++			const struct bpf_insn_patch *p = &pl->patches[k++];
++
++			len = p->len;
++			src = pl->insns + p->start;
++		}
++		for (n = 0; n < len; n++, pos++) {
++			const struct patch_jump *j = &jmp[pos];
++			struct bpf_insn insn = src[n];
++			s32 rel;
++
++			if (scratch && used + (j->far && !j->is_ja ? 3 : 1) > batch) {
++				err = bpf_prog_replace_insns(img->replacement, written, buf, used);
++				if (err)
++					return err;
++				written += used;
++				used = 0;
++			}
++			if (j->target != NO_JUMP) {
++				rel = (map ? map[j->target] : j->target) - written - used - 1;
++				if (j->far && !j->is_ja) {
++					insn.off = 1;
++					buf[used++] = insn;
++					buf[used++] = BPF_JMP_A(1);
++					insn = BPF_JMP32_A(rel - 2);
++				} else if (j->far) {
++					insn = BPF_JMP32_A(rel);
++				} else if (j->is_short) {
++					insn.off = rel;
++				} else {
++					insn.imm = rel;
++				}
++			}
++			buf[used++] = insn;
++		}
++	}
++	if (WARN_ON_ONCE(written + used != img->new_cnt))
 +		return -EINVAL;
-+	if (!cnt)
++	if (!scratch)
 +		return 0;
++	return bpf_prog_replace_insns(img->replacement, written, buf, used);
++}
++
+ /*
+  * Build the image of 'prog' with the queued patches applied in img->insns,
+  * without touching 'prog'. img->new_off[] maps each old insn to the start of
+@@ -950,16 +1057,21 @@ static int patch_image_relax(struct bpf_patch_image *img, u32 *tgt)
+  * BPF_PROG_MAX_LEN insns, and nothing of that size was allocated.
+  * No list has both removed and inserted insns.
+  */
+-int bpf_patch_list_build(const struct bpf_patch_list *pl, const struct bpf_prog *prog,
++int bpf_patch_list_build(struct bpf_patch_list *pl, const struct bpf_prog *prog,
+ 			 struct bpf_patch_image *img)
+ {
+-	u32 cnt = prog->len, i, k, n, pos, *map;
+-	u32 *tgt __free(kvfree) = NULL;
++	struct patch_jump *jmp __free(kvfree) = NULL;
++	u32 cnt = prog->len, i, k, n, pos;
+ 	bool far = false;
+ 	int err;
+ 	s64 rel;
+ 
+ 	memset(img, 0, sizeof(*img));
 +	if (prog->insns_final)
 +		return -EPERM;
-+	if (!batch->insns) {
-+		batch->cap = min_t(u32, prog->len, BPF_INSN_BATCH_SIZE);
-+		batch->insns = kvmalloc_array(batch->cap, sizeof(*insns), BPF_VERIFIER_GFP);
-+		if (!batch->insns)
-+			return -ENOMEM;
-+	}
-+	if (cnt > batch->cap)
++	/* The split layout always uses separate replacement storage. */
++	if (pl->keep_prog && !bpf_prog_headroom(prog))
 +		return -EINVAL;
-+
-+	if (!batch->cnt || off < end || off + cnt - batch->start > batch->cap) {
-+		err = bpf_prog_flush_insns(prog, batch);
+ 	img->cnt = cnt;
+ 	img->new_off = kvmalloc_array(cnt + 1, sizeof(u32), BPF_VERIFIER_GFP);
+ 	img->new_tgt = kvmalloc_array(cnt + 1, sizeof(u32), BPF_VERIFIER_GFP);
+@@ -985,9 +1097,8 @@ int bpf_patch_list_build(const struct bpf_patch_list *pl, const struct bpf_prog
+ 			return err;
+ 	}
+ 
+-	img->insns = kvmalloc_array(img->new_cnt, sizeof(*img->insns), BPF_VERIFIER_GFP);
+-	tgt = kvmalloc_array(img->new_cnt, sizeof(*tgt), BPF_VERIFIER_GFP);
+-	if (!img->insns || !tgt)
++	jmp = kvcalloc(img->new_cnt, sizeof(*jmp), BPF_VERIFIER_GFP);
++	if (!jmp)
+ 		return -ENOMEM;
+ 
+ 	for (i = 0, k = 0, pos = 0; i < cnt; i++) {
+@@ -1001,37 +1112,35 @@ int bpf_patch_list_build(const struct bpf_patch_list *pl, const struct bpf_prog
+ 		}
+ 
+ 		for (n = 0; n < p->len; n++, pos++) {
+-			img->insns[pos] = src[n];
+-			err = patch_insn_target(img, p, &src[n], n, &tgt[pos]);
++			err = patch_insn_target(img, p, &src[n], n, &jmp[pos].target);
+ 			if (err) {
+ 				img->bad = i;
+ 				return err;
+ 			}
+-			rel = (s64)tgt[pos] - pos - 1;
+-			far |= is_short_jump(&src[n]) && rel != (s16)rel;
++			jmp[pos].is_short = is_short_jump(&src[n]);
++			jmp[pos].is_ja = src[n].code == (BPF_JMP | BPF_JA);
++			rel = (s64)jmp[pos].target - pos - 1;
++			far |= jmp[pos].is_short && rel != (s16)rel;
+ 		}
+ 	}
+ 
+-	err = far ? patch_image_relax(img, tgt) : 0;
++	if (far) {
++		err = patch_image_relax(img, jmp);
 +		if (err)
 +			return err;
-+		batch->start = off;
-+		gap = 0;
 +	}
-+	if (gap)
-+		memcpy(batch->insns + batch->cnt, prog->insnsi + end, gap * sizeof(*insns));
-+	memcpy(batch->insns + batch->cnt + gap, insns, cnt * sizeof(*insns));
-+	batch->cnt += gap + cnt;
-+	return 0;
-+}
-+
-+int bpf_prog_queue_imm64(struct bpf_prog *prog, struct bpf_insn_batch *batch, u32 off, u64 imm)
-+{
-+	struct bpf_insn pair[2];
-+
-+	if (!bpf_prog_fits(prog, prog->len) || range_overflows(off, 2U, prog->len))
-+		return -EINVAL;
-+	memcpy(pair, prog->insnsi + off, sizeof(pair));
-+	pair[0].imm = lower_32_bits(imm);
-+	pair[1].imm = upper_32_bits(imm);
-+	return bpf_prog_queue_insns(prog, batch, off, pair, ARRAY_SIZE(pair));
-+}
-+
-+static struct bpf_prog *bpf_prog_init(struct bpf_prog *fp, u32 pages, gfp_t extra)
-+{
-+	struct bpf_prog_aux *aux;
-+
-+	aux = kzalloc_obj(*aux, bpf_memcg_flags(GFP_KERNEL | extra));
-+	if (!aux)
-+		return NULL;
-+	fp->pages = pages;
- 	fp->aux = aux;
- 	fp->aux->main_prog_aux = aux;
- 	fp->aux->prog = fp;
-@@ -145,20 +295,40 @@ struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int size, gfp_t gfp_extra_flag
- 	return fp;
++	err = patch_image_alloc(prog, img, pl);
+ 	if (err)
+ 		return err;
+-
+-	for (i = 0, map = img->relaxed; i < img->short_cnt; i++) {
+-		if (tgt[i] == NO_JUMP)
+-			continue;
+-		pos = map ? map[i] : i;
+-		rel = (s64)(map ? map[tgt[i]] : tgt[i]) - pos - 1;
+-		if (is_short_jump(&img->insns[pos]))
+-			img->insns[pos].off = rel;
+-		else
+-			img->insns[pos].imm = rel;
+-	}
+-	return 0;
++	return patch_image_emit(pl, prog, img, jmp);
  }
  
--struct bpf_prog *bpf_prog_alloc(unsigned int size, gfp_t gfp_extra_flags)
-+static struct bpf_prog *bpf_prog_alloc_mem(unsigned int size, gfp_t gfp_extra_flags,
-+					   unsigned int headroom)
-+{
-+	gfp_t gfp_flags = bpf_memcg_flags(GFP_KERNEL | __GFP_ZERO | gfp_extra_flags);
-+	u32 pages = bpf_prog_pages(size, headroom);
-+	struct bpf_prog *fp;
-+	void *base;
-+
-+	if (!pages)
-+		return NULL;
-+	base = __vmalloc(pages * PAGE_SIZE, gfp_flags);
-+	if (!base)
-+		return NULL;
-+	fp = bpf_prog_init(base + headroom, pages, gfp_extra_flags);
-+	if (!fp)
-+		vfree(base);
-+	return fp;
-+}
-+
-+static struct bpf_prog *bpf_prog_alloc_stats(unsigned int size, gfp_t gfp_extra_flags,
-+					     unsigned int headroom)
+ void bpf_patch_image_free(struct bpf_patch_image *img)
  {
- 	gfp_t gfp_flags = bpf_memcg_flags(GFP_KERNEL | __GFP_ZERO | gfp_extra_flags);
- 	struct bpf_prog *prog;
- 	int cpu;
+-	kvfree(img->insns);
++	if (img->replacement)
++		vfree(bpf_prog_base(img->replacement));
++	else
++		kvfree(img->insns);
+ 	kvfree(img->relaxed);
+ 	kvfree(img->new_linfo);
+ 	kvfree(img->new_tgt);
+@@ -1041,10 +1150,11 @@ void bpf_patch_image_free(struct bpf_patch_image *img)
  
--	prog = bpf_prog_alloc_no_stats(size, gfp_extra_flags);
-+	prog = bpf_prog_alloc_mem(size, gfp_extra_flags, headroom);
- 	if (!prog)
- 		return NULL;
- 
- 	prog->stats = alloc_percpu_gfp(struct bpf_prog_stats, gfp_flags);
- 	if (!prog->stats) {
- 		kfree(prog->aux);
--		vfree(prog);
-+		vfree(bpf_prog_base(prog));
- 		return NULL;
+ /*
+  * Move the poke descriptors and the line info of 'prog' along, then put the
+- * new image in 'prog', which has room for it. The new value of an entry
++ * new image in place. The new value of an entry
+  * depends on its old value and on the maps of 'img' only.
+  */
+-void bpf_patch_image_install(struct bpf_prog *prog, const struct bpf_patch_image *img)
++struct bpf_prog *bpf_patch_image_install(struct bpf_prog *prog, struct bpf_patch_image *img,
++					 struct bpf_patch_list *pl)
+ {
+ 	struct bpf_line_info *linfo = prog->aux->linfo;
+ 	u32 i, j;
+@@ -1063,8 +1173,27 @@ void bpf_patch_image_install(struct bpf_prog *prog, const struct bpf_patch_image
  	}
+ 	prog->aux->nr_linfo = j;
  
-@@ -171,6 +341,19 @@ struct bpf_prog *bpf_prog_alloc(unsigned int size, gfp_t gfp_extra_flags)
- 	return prog;
- }
- 
-+struct bpf_prog *bpf_prog_alloc(unsigned int size, gfp_t gfp_extra_flags)
-+{
-+	return bpf_prog_alloc_stats(size, gfp_extra_flags, 0);
-+}
+-	memcpy(prog->insnsi, img->insns, sizeof(*img->insns) * img->new_cnt);
++	if (img->replacement) {
++		struct bpf_prog *new = img->replacement;
 +
-+struct bpf_prog *bpf_prog_alloc_for_verifier(unsigned int size, gfp_t extra, bool stats)
-+{
-+	BUILD_BUG_ON(offsetof(struct bpf_prog, insnsi) >= PAGE_SIZE);
-+	if (stats)
-+		return bpf_prog_alloc_stats(size, extra, BPF_PROG_HEADROOM);
-+	return bpf_prog_alloc_mem(size, extra, BPF_PROG_HEADROOM);
-+}
-+
- int bpf_prog_alloc_jited_linfo(struct bpf_prog *prog)
- {
- 	if (!prog->aux->nr_linfo || !prog->jit_requested)
-@@ -253,35 +436,82 @@ void bpf_prog_fill_jited_linfo(struct bpf_prog *prog,
- 			insn_to_jit_off[linfo[i].insn_off - insn_start - 1];
- }
- 
-+/*
-+ * A new image starts with empty instruction pages. The old program owns
-+ * its auxiliary data and statistics until all fallible work is complete.
-+ */
-+static struct bpf_prog *bpf_prog_new_image(const struct bpf_prog *old, u32 pages, gfp_t flags)
-+{
-+	struct bpf_prog *new;
-+	void *base;
-+	int err;
-+
-+	base = __vmalloc(pages * PAGE_SIZE, flags | __GFP_ZERO);
-+	if (!base)
-+		return ERR_PTR(-ENOMEM);
-+	new = base + bpf_prog_headroom(old);
-+	new->pages = pages;
-+	if (!bpf_prog_headroom(old))
++		bpf_prog_copy_header(new, prog);
++		new->len = img->new_cnt;
++		if (bpf_prog_headroom(prog) && !pl->keep_prog) {
++			/* Retain only the allocation. Ownership moved to new. */
++			bpf_prog_move(prog, new, true);
++			prog->aux = NULL;
++			prog->stats = NULL;
++			pl->spare = prog;
++		} else {
++			bpf_prog_move(prog, new, pl->keep_prog);
++		}
++		img->replacement = NULL;
++		img->insns = NULL;
 +		return new;
-+	err = bpf_prog_seal_insns(new);
-+	if (err) {
-+		vfree(base);
-+		return ERR_PTR(err);
 +	}
-+	return new;
-+}
-+
-+static void bpf_prog_copy_header(struct bpf_prog *new, const struct bpf_prog *old)
-+{
-+	u16 pages = new->pages;
-+
-+	memcpy(new, old, offsetof(struct bpf_prog, insnsi));
-+	new->pages = pages;
-+}
-+
-+static struct bpf_prog *bpf_prog_copy(const struct bpf_prog *old, u32 pages, gfp_t flags)
-+{
-+	struct bpf_prog *new;
-+
-+	if (!bpf_prog_fits(old, old->len))
-+		return NULL;
-+	new = bpf_prog_new_image(old, pages, flags);
-+	if (IS_ERR(new))
-+		return NULL;
-+	bpf_prog_copy_header(new, old);
-+	if (bpf_prog_replace_insns(new, 0, old->insnsi, old->len)) {
-+		vfree(bpf_prog_base(new));
-+		return NULL;
-+	}
-+	return new;
-+}
-+
-+static void bpf_prog_move(struct bpf_prog *old, struct bpf_prog *new, bool keep_old)
-+{
-+	new->aux->prog = new;
-+	bpf_prog_dev_bound_moved(new);
-+	if (keep_old)
-+		return;
-+	old->aux = NULL;
-+	old->stats = NULL;
-+	__bpf_prog_free(old);
-+}
-+
- struct bpf_prog *bpf_prog_realloc(struct bpf_prog *fp_old, unsigned int size,
- 				  gfp_t gfp_extra_flags)
- {
- 	gfp_t gfp_flags = bpf_memcg_flags(GFP_KERNEL | __GFP_ZERO | gfp_extra_flags);
-+	u32 pages = bpf_prog_pages(size, bpf_prog_headroom(fp_old));
- 	struct bpf_prog *fp;
--	u32 pages;
- 
--	size = round_up(size, PAGE_SIZE);
--	pages = size / PAGE_SIZE;
-+	if (!pages)
-+		return NULL;
- 	if (pages <= fp_old->pages)
- 		return fp_old;
--	/* fp->pages cannot count more */
--	if (pages > U16_MAX)
--		return NULL;
- 
--	fp = __vmalloc(size, gfp_flags);
--	if (fp) {
--		memcpy(fp, fp_old, fp_old->pages * PAGE_SIZE);
--		fp->pages = pages;
--		fp->aux->prog = fp;
--		bpf_prog_dev_bound_moved(fp);
--
--		/* We keep fp->aux from fp_old around in the new
--		 * reallocated structure.
--		 */
--		fp_old->aux = NULL;
--		fp_old->stats = NULL;
--		__bpf_prog_free(fp_old);
--	}
-+	fp = bpf_prog_copy(fp_old, pages, gfp_flags);
-+	if (fp)
-+		bpf_prog_move(fp_old, fp, false);
- 
- 	return fp;
+ 	prog->len = img->new_cnt;
++	memcpy(prog->insnsi, img->insns, bpf_prog_insn_size(prog));
++	return prog;
  }
-@@ -298,7 +528,7 @@ void __bpf_prog_free(struct bpf_prog *fp)
- 		kfree(fp->aux);
+ 
+ static void bpf_prog_kallsyms_del_subprogs(struct bpf_prog *fp)
+@@ -2154,7 +2283,6 @@ void bpf_jit_prog_release_other(struct bpf_prog *fp, struct bpf_prog *fp_other)
+ static struct bpf_prog *bpf_patch_list_apply(struct bpf_prog *prog, struct bpf_patch_list *pl)
+ {
+ 	struct bpf_patch_image img;
+-	struct bpf_prog *new;
+ 	int err;
+ 
+ 	if (!pl->cnt)
+@@ -2163,15 +2291,8 @@ static struct bpf_prog *bpf_patch_list_apply(struct bpf_prog *prog, struct bpf_p
+ 	err = bpf_patch_list_build(pl, prog, &img);
+ 	if (!err && WARN_ON_ONCE(img.del))
+ 		err = -EINVAL;
+-	if (!err) {
+-		new = bpf_prog_realloc(prog, bpf_prog_size(img.new_cnt), GFP_USER);
+-		if (new) {
+-			prog = new;
+-			bpf_patch_image_install(prog, &img);
+-		} else {
+-			err = -ENOMEM;
+-		}
+-	}
++	if (!err)
++		prog = bpf_patch_image_install(prog, &img, pl);
+ 
+ 	bpf_patch_image_free(&img);
+ 	bpf_patch_list_release(pl);
+@@ -2184,10 +2305,12 @@ static struct bpf_prog *bpf_patch_list_apply(struct bpf_prog *prog, struct bpf_p
+  */
+ struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bpf_prog *prog)
+ {
+-	struct bpf_insn insn_buff[16], aux[2], *last;
++	struct bpf_insn insn_buff[16], aux[2];
++	const struct bpf_insn *last;
+ 	u32 *linfo_unblinded = NULL, nr_linfo;
+-	struct bpf_patch_list pl = {};
+-	struct bpf_prog *clone, *tmp;
++	struct bpf_patch_list pl = {}, *list = env ? &env->patch_list : &pl;
++	bool split_layout = bpf_prog_headroom(prog) != 0;
++	struct bpf_prog *source, *tmp;
+ 	struct bpf_insn *insn;
+ 	int i, insn_cnt, rewritten, err = 0;
+ 
+@@ -2205,18 +2328,22 @@ struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bp
+ 			linfo_unblinded[i] = prog->aux->linfo[i].insn_off;
  	}
- 	free_percpu(fp->stats);
--	vfree(fp);
-+	vfree(bpf_prog_base(fp));
- }
  
- int bpf_prog_calc_tag(struct bpf_prog *fp)
-@@ -1879,18 +2109,9 @@ static struct bpf_prog *bpf_prog_clone_create(struct bpf_prog *fp_other,
- 					      gfp_t gfp_extra_flags)
- {
- 	gfp_t gfp_flags = GFP_KERNEL | __GFP_ZERO | gfp_extra_flags;
--	struct bpf_prog *fp;
+-	clone = bpf_prog_clone_create(prog, GFP_USER);
+-	if (!clone) {
++	/*
++	 * With a split layout, commit installs a separate image.
++	 * Queue all blinding edits against the original and retain it
++	 * for interpreter fallback. Other images allow in-place edits,
++	 * so those still need a clone before the first change.
++	 */
++	source = split_layout ? prog : bpf_prog_clone_create(prog, GFP_USER);
++	if (!source) {
+ 		kvfree(linfo_unblinded);
+ 		return ERR_PTR(-ENOMEM);
+ 	}
 -
--	fp = __vmalloc(fp_other->pages * PAGE_SIZE, gfp_flags);
--	if (fp != NULL) {
--		/* aux->prog still points to the fp_other one, so
--		 * when promoting the clone to the real program,
--		 * this still needs to be adapted.
+-	/* make sure the patches go to the clone */
+ 	if (env)
+-		env->prog = clone;
++		env->prog = source;
+ 
+-	insn_cnt = clone->len;
+-	insn = clone->insnsi;
++	insn_cnt = source->len;
++	insn = source->insnsi;
+ 
+ 	for (i = 0; i < insn_cnt; i++, insn++) {
+ 		if (bpf_pseudo_func(insn)) {
+@@ -2238,23 +2365,39 @@ struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bp
+ 			memcpy(aux, insn, sizeof(aux));
+ 
+ 		rewritten = bpf_jit_blind_insn(insn, aux, insn_buff,
+-						clone->aux->verifier_zext);
++						source->aux->verifier_zext);
+ 		if (!rewritten)
+ 			continue;
+ 
+-		last = env ? bpf_patch_list_add(env, i, insn_buff, rewritten) :
+-			     __bpf_patch_list_add(&pl, clone, i, insn_buff, rewritten);
++		/* Even a single replacement must leave the original intact. */
++		if (env && split_layout && bpf_must_abort()) {
++			err = -EINTR;
++			break;
++		}
++		if (env && !split_layout)
++			last = bpf_patch_list_add(env, i, insn_buff, rewritten);
++		else
++			last = __bpf_patch_list_add(list, source, i, insn_buff, rewritten);
+ 		if (IS_ERR(last)) {
+ 			err = PTR_ERR(last);
+ 			break;
+ 		}
+ 	}
+ 
+-	if (!err && env) {
++	if (!err && split_layout && !list->cnt) {
++		/* The caller needs two distinct images even without edits. */
++		tmp = bpf_prog_clone_create(prog, GFP_USER);
++		if (!tmp)
++			err = -ENOMEM;
++		else if (env)
++			env->prog = tmp;
++	} else if (!err && env) {
++		list->keep_prog = split_layout;
+ 		err = bpf_patch_list_commit(env);
+ 		tmp = env->prog;
+ 	} else if (!err) {
+-		tmp = bpf_patch_list_apply(clone, &pl);
++		pl.keep_prog = split_layout;
++		tmp = bpf_patch_list_apply(source, &pl);
+ 		err = PTR_ERR_OR_ZERO(tmp);
+ 	}
+ 
+@@ -2265,11 +2408,8 @@ struct bpf_prog *bpf_jit_blind_constants(struct bpf_verifier_env *env, struct bp
+ 			env->prog = prog;
+ 		}
+ 		bpf_patch_list_release(&pl);
+-		/*
+-		 * The clone is reallocated when nothing else can fail, so
+-		 * 'clone' is still valid.
 -		 */
--		memcpy(fp, fp_other, fp_other->pages * PAGE_SIZE);
--	}
- 
--	return fp;
-+	/* aux->prog still names the original until the clone is promoted. */
-+	return bpf_prog_copy(fp_other, fp_other->pages, gfp_flags);
- }
- 
- static void bpf_prog_clone_free(struct bpf_prog *fp)
-@@ -1898,9 +2119,7 @@ static void bpf_prog_clone_free(struct bpf_prog *fp)
- 	/* aux was stolen by the other clone, so we cannot free
- 	 * it from this path! It will be freed eventually by the
- 	 * other program on release.
--	 *
--	 * At this point, we don't need a deferred release since
--	 * clone is guaranteed to not be locked.
-+	 * The vmalloc area owns any permission reset on release.
- 	 */
- 	fp->aux = NULL;
- 	fp->stats = NULL;
+-		bpf_jit_prog_release_other(prog, clone);
++		if (source != prog)
++			bpf_jit_prog_release_other(prog, source);
+ 		kvfree(linfo_unblinded);
+ 		if (env && fatal_signal_pending(current))
+ 			return ERR_PTR(-EINTR);
 diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index e8bfd89b17d2a12326043baa7eea307337d47fe0..77b157e63d9aa4d6e3533f35bb9a0f0ab9f04522 100644
+index 77b157e63d9aa4d6e3533f35bb9a0f0ab9f04522..58c8cd02eb5049af39fe121a575519de6618cb56 100644
 --- a/kernel/bpf/fixups.c
 +++ b/kernel/bpf/fixups.c
-@@ -2295,7 +2295,8 @@ static int jit_subprogs(struct bpf_verifier_env *env)
- 		 * subprogs don't have IDs and not reachable via prog_get_next_id
- 		 * func[i]->stats will never be accessed and stays NULL
- 		 */
--		func[i] = bpf_prog_alloc_no_stats(bpf_prog_size(len), GFP_USER | BPF_GFP_MAYFAIL);
-+		func[i] = bpf_prog_alloc_for_verifier(bpf_prog_size(len),
-+						      GFP_USER | BPF_GFP_MAYFAIL, false);
- 		if (!func[i])
- 			goto out_free;
- 		memcpy(func[i]->insnsi, &prog->insnsi[subprog_start],
+@@ -552,10 +552,6 @@ int bpf_patch_list_commit(struct bpf_verifier_env *env)
+ 	if (!data)
+ 		goto out;
+ 
+-	prog = bpf_prog_realloc(prog, bpf_prog_size(img.new_cnt), GFP_USER | BPF_GFP_MAYFAIL);
+-	if (!prog)
+-		goto out;
+-	env->prog = prog;
+ 	err = 0;
+ 
+ 	if (img.del)
+@@ -568,11 +564,11 @@ int bpf_patch_list_commit(struct bpf_verifier_env *env)
+ 		bpf_insn_array_remap(env->insn_array_maps[i], img.new_off,
+ 				     img.new_tgt, img.cnt, img.grow);
+ 
+-	bpf_patch_image_install(prog, &img);
++	env->prog = bpf_patch_image_install(prog, &img, pl);
+ out:
+ 	vfree(data);
+ 	bpf_patch_image_free(&img);
+-	bpf_patch_list_release(pl);
++	bpf_patch_list_reset(pl);
+ 	return err;
+ }
+ 
