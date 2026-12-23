@@ -1,49 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044727;
-	b=njSlfGTmS6KSIw/IsklDjYoLYFI52N1Ol8g7BH4tXhHmalEx/JHUU63HfE4k/dcHnJUE
-	 rsaio+MpKSF7uv4uIv5MFAsnIs9vfNIls/RTaEYRwH6OG+f1xyqvHhvvBt0CYTtwZPWag
-	 D7dNb8QaFHJ4YZR1hHyIBbKALO6rSXrpXx3BcICGlGoFU5fWK3ly0XPFG8C7gQU+rpRU3
-	 kvrKDgLEbB0rD/07eGhqOZOjJfZ4bWgk6Zvt1pzIUR+XeC05sxLn7Z1JfDHZOb79XMIGH
-	 X04A1P9ClyPIuOCM4r1tnZE4Ze26LDFd2g3FT51mfjdd8WG15akP1rpg1rkkCpjDpsw==
+	t=1798045407;
+	b=BX70Ejxp7AMJncXK7plNW2q0yNNfHB36EJeGA5TzxTyKW5qclrysh4WClXc2uQFXYEAM
+	 vC4IF2IUBC978i0arGaytqq/nQd7At7ExsOv/F6d+S9RjvbzkAkgNAoh0vMdFqrewcVWv
+	 +/i0deYpQdXXW9oD6aK9YpdouClLmfJ9bGtF9F6vPJfOmitfyvHQG7GOHFfM7fn8paRlb
+	 1DeLre1XofRg5GFSLkkV4+vtZ1+Jv3xeWOTV70Odi9ln3nGNIOsDuY77cRSmAonlFxQcB
+	 MYjTTbH5VdLvswCeg7FK0Y0RCjokGLBBHvIA8NXnnxiMAJ/MXkl3UtqZ3HuxxfB/5SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044727;
-	h=DMARC-Filter:DKIM-Signature:Date:Mime-Version:X-Original-From:
-	 References:X-Lms-Return-Path:From:Subject:In-Reply-To:
-	 Content-Transfer-Encoding:To:Cc:Message-Id:X-Mailer:Content-Type;
-	bh=1/0LbASPSrVY7GbWCMiCZv3y3HGNJqTxHwO25fvNhYI=;
-	b=JO4Gf+DMH8tLS/JUaGbQdSy8Ernr5qqwxt7ZGdjSyRW/04WJHH4vFq6AuDcp9+kJyODu
-	 ZHzSqQewC59iMlFxjCT51ALTo1XUDIx4saDDTbj9NViAlXF2iLZjw/hIq6x0cdokKKfp7
-	 0o3ydtBEPVEVgmRqzxjAW+rKz8jCjzOzDxX1VJ13AU7slMWbN+kJLTLUHHn5ao5+6GnXM
-	 XPqJHfKpJDA4JRpdHHVXWRvNDTAzvIxDFkI17CkDgD5VAK/+tCZH7ZpdX9KQ17nAyLjRz
-	 485Jtfc8F7hYlOgkE1oapAMUdQ5Efq9hMS7DOwBGY4gn/hihF4QUN9n95GU6PYUDSlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045407;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Ti0XF0LOmIleTDqYozvubl3yBE8MDKzTJsyswWby+fc=;
+	b=GPTDf9VjrdZr0h8z80MVd5gPMbSXif5GkIP53ynKYZP07f2gvMZzgTyI1KctjPsSqOOq
+	 Y2blfvdnCmVKzkK/feDD4KzhyPAT+Kbom+kVbqkpVFxom7M/FtTyxrLz9XQ2kUfKcDTTl
+	 o+0YJX8RZQp1jz0YsT2YyF/X6HMuEYEpkNeX2CxYEHCxGZ49mkCq6P0S0/It/YBv4LbY5
+	 ExbX/8mLy9veoKCH/hNJVHMgJsManbWp5p7EsxL/QKHE4nWgiUHVylGxmkBl0lWHPf7Vy
+	 QO9Uamn6cSspVmXYo/TdCXeZ4Z4hfqUISdiPZRvvNWj52BoG+M7oLOAMzvl864JuNbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=p9FdWSjC;
-	arc=none smtp.remote-ip=209.127.231.111
-Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvdb6mto;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A226A606A333
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 16:52:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A226A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B51E606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 17:03:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B51E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=p9FdWSjC
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798044722; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=1/0LbASPSrVY7GbWCMiCZv3y3HGNJqTxHwO25fvNhYI=;
- b=p9FdWSjCkjDt39wBCSZJs+3WHM4q6h5YuNvbZig/IMi+NIPYT5g6u+3HnZTo9mVjE30+en
- e5wek3lPBCxkaXo3sLRuhUA7xujENvRpQfYRuN5hed/30jtN+m5VSwzCbd1i0kRECy88C2
- UyQf8IR0LjsrjvFKZr56H1R6KAfcJQT1GQK0A3RpeuxKau6wwXHNxlaRdNHtow3ovqDf9t
- 8RNND7x5JuBRjZ1G0Smp6qZRCjk8opoK9sf2rLpb5lKdu7iosrwb7SGFxZAOJd4F2X1lIK
- khAERoNETlZw42yAdRvltxnCkv8f4ixesCAZQTInmSAtW/B4B2DBExxcbEnrsA==
-Date: Thu, 24 Dec 2026 00:50:31 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvdb6mto
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7763c26e0so8324765ad.0
+        for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 09:03:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798045406; x=1798650206; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ti0XF0LOmIleTDqYozvubl3yBE8MDKzTJsyswWby+fc=;
+        b=bvdb6mtonGh1qpmg3W71FN02etq3dFg6/9ahsT9bvaDP4HokUqwpPAshYLYduZhoz0
+         RHMYGiYwObWKxLB70E4FVHe+b9e15KVREcy1BhrXdwR97pr5wVynA/siKMUGm4D0GYNz
+         0+Nk0xOH2Lt4x0kabeIe3Oo5WlzjP2efXXfKIuDqr9A/IsFx1jkNgh3H8Wbq5pIZET3v
+         i8J2HTu+l30pBz62Bd4725RB2PD1s4Y3azJgTpC6ogpaaQ3573JoPhXHicIjAnGYhD4G
+         SkElPTaS+zlZdlNjEU6MxYz9xx7MRO9AkcEA+jSS0XabDVUV9J95IMSj5+2Zdw9cGMds
+         sc+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798045406; x=1798650206;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ti0XF0LOmIleTDqYozvubl3yBE8MDKzTJsyswWby+fc=;
+        b=uxVAJNWbzwqEjz53SQ9ULp2nQhYxHITv9LmYKTTyRXcssdSn0NgruSZmyXr5ERDmXF
+         gMHQZUkduBZ3CvF5ahmcrAD4e0yJjdF7wG491peHctxEvRMvmg7Z3ZPSz9SjXL51LmeP
+         rkuzpnO+xC8XbiEd7aycbQRn6m8H5vv53HMdFE7xMtdKouvoUHa7sX55FTJSuKllCquo
+         vKfI0Yu7emAonyyoxDYIDNeo6Nk9phqWFjd5zbPODLWZb1edNS++8elJvSnXrIBA07NY
+         CaXY1pQzN92gvmMz949rU2yz4G5AE2UYw9/sMFH5fNGB1tsY5Bp8Fro4w6EFYqgnw15Z
+         M9qg==
+X-Gm-Message-State: AB4q+uEEtzCr2Sl0SksHFznUeeyXg4tFLCrFUmo5AI06IkzZfIi6Ocgw
+	1zJe1clLt+WCitqdcQuFGC4oemIWBJAgR5gEw8oPWziP8+F3/OdeAlcvJL4Obg==
+X-Gm-Gg: AZFdTZcHZkxbcBqkC2V7rJksKQFWtDLDK5WcdbB+eIc9XfryDsKFrauJ2CEhGQIP4D5
+	1ZpsQ0aC8mdwp21G/qln222OQKDPbQNyYSaN+qCvuxjBcEWFcTTdSpIJLeWUzknMwBfkDaM2CjM
+	f8jMbFfpajhsHyaBlk2vmH/25czLko53KI1KbYW5sIMgRnh36Zc70FX9rENPsOKNi+DDU/etUgD
+	2YnPONBY4G+Pv1s+y+RyO0cucMY+MibZA0z/Gm104pe+05nSdPFDyeOFT1nswveO+6sngQ7Vxrt
+	dpMpjGsPV/q9DJwXrbxRlB03r7IHmFIYyu7Roby5ssDrexwVYxDwC3tKv70LMADd9yFWWeBKGOq
+	tSY0eJK0Fd7n04PtRyKC/PYAaTlxO2euGJ76acUuvGp2XwsX8vEs97w1tP+s7l7uVoSeO4+XavD
+	zGivCr4Sd00g4waZre4F7RBrQ1i1F+W4hUIXJqzVeRU3F00rarnhHsoSHTrUF7/gydu1Q3cEGPp
+	/o7tTheV/9nQHs2fy4pKrB8/AWT+f3eQQllKeRWZl7+/nIrea+PzTZdg99HPrgv2w+snyIJ1yY2
+	vnHLefWwE6Du8vsHCLAMsU97DGtluqCKtIXQj/rem+CHxz3XbYgUcsuzkSmlhplKmglteyHbqt8
+	MIbMScb7EAJLfTQcSGOvTwS5TF0iufFtta9TYC1s2z8M7Q3Twok30WlZqce4R+M3ymTLGwXzbLJ
+	Y+FaITBegS0LtYeaZZQUwUQXWgi/3lLfermTIn+pqNEg==
+X-Received: by 2002:a17:902:f688:b0:2f4:34aa:c07d with SMTP id d9443c01a7336-2f7722e88c6mr56580155ad.16.1798045405837;
+        Wed, 23 Dec 2026 09:03:25 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.242])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm98246365ad.2.2026.12.23.09.03.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:03:25 -0800 (PST)
+From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+To: bpf@vger.kernel.org
+Cc: sched-ext@lists.linux.dev,
+	tj@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	ihor.solodrai@linux.dev,
+	jpiecuch@google.com
+Subject: [PATCH] selftests/sched_ext: Fix unresolved kfunc in sub_caps_kfunc
+Date: Wed, 23 Dec 2026 17:03:23 +0000
+Message-ID: <20261223170323.1169784-1-alexei.starovoitov@gmail.com>
+X-Mailer: git-send-email 2.55.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -52,70 +99,40 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
-References: <20261223165031.435143-1-zhouchuyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b2bfc30+4ccf6a+vger.kernel.org+zhouchuyi@bytedance.com>
-From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
-Subject: [PATCH v3 5/5] cgroup/rstat: Stagger concurrent scans of per-CPU backlogs
-In-Reply-To: <20261223165031.435143-1-zhouchuyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
-To: <tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
-Cc: <shakeel.butt@linux.dev>, <jp.kobryn@linux.dev>, <yosry@kernel.org>, 
-	<ast@kernel.org>, <cgroups@vger.kernel.org>, <bpf@vger.kernel.org>, 
-	"Chuyi Zhou" <zhouchuyi@bytedance.com>
-Message-Id: <20261223165031.435143-6-zhouchuyi@bytedance.com>
-X-Mailer: git-send-email 2.20.1
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-All cgroups in a subsystem share a backlog per CPU. css_rstat_flush()
-starts every scan at the lowest-numbered possible CPU.
+From: Alexei Starovoitov <ast@kernel.org>
 
-Concurrent flushers visit CPUs in the same order and can queue
-on the same backlog locks. Even readers of unrelated cgroups
-can contend on these locks when the sequence check detects
-a flush in progress.
+sub_caps_kfunc fails:
 
-Start at the current CPU and wrap around to spread concurrent flushers
-across the per-CPU locks.
+  kfunc 'scx_bpf_reenqueue_local___v2___compat' is referenced but wasn't resolved
+  Expected -EACCES loading fail_reenq_local, got -22
 
-On a two-socket Xeon 8582C system with 240 logical CPUs, each of 1024
-cgroups had two worker threads. Each worker ran for about 500 us every
-20 ms and could run on any CPU. Sixteen readers pinned to separate CPUs
-each scanned 64 cpu.stat files once a second, with synchronized starts.
+libbpf now selects a kfunc variant by prototype and no longer resolves
+foo___v2___compat to foo___v2. The wrappers in compat.bpf.h were updated
+to try the ___v2 name first, but this test calls the kfunc directly.
 
-Each run measured median wall time and average system CPU time (sys)
-per scan, with sys summed over all readers. The table shows the
-median of six runs for each traversal order.
+Use the ___v2 name.
 
-    Time per scan (ms)     Before     After
-    Wall time               4.468     4.083
-    Total reader sys       69.281    63.861
-
-With 16 readers, wall time per scan dropped by about 9% and total
-reader system CPU time by about 8%.
-
-Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+Fixes: 222a47a64742 ("libbpf: Resolve kfunc variants by prototype")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- kernel/cgroup/rstat.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
-index 1d94c5bdcc36..b0d41daad0be 100644
---- a/kernel/cgroup/rstat.c
-+++ b/kernel/cgroup/rstat.c
-@@ -434,10 +434,13 @@ static void css_rstat_flush_list(struct cgroup_subsys_state *head, int cpu)
- 
- static void __css_rstat_flush(struct cgroup_subsys_state *css, bool force_lock)
+diff --git a/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
+index c33e030c62df..b091ce7e0289 100644
+--- a/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
++++ b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
+@@ -74,7 +74,7 @@ SCX_OPS_CID_DEFINE(fail_dsq_reenq_ops,
+ void BPF_STRUCT_OPS(fail_reenq_local_cb, const struct scx_cmask *cmask, u64 caps)
  {
--	int cpu;
-+	int cpu, start;
+ 	assoc_arena();
+-	scx_bpf_reenqueue_local___v2___compat();
++	scx_bpf_reenqueue_local___v2();
+ }
  
- 	might_sleep();
--	for_each_possible_cpu(cpu) {
-+
-+	/* Stagger scans to reduce contention on per-CPU backlog locks. */
-+	start = raw_smp_processor_id();
-+	for_each_possible_cpu_wrap(cpu, start) {
- 		struct rstat_backlog *backlog = ss_backlog_cpu(css->ss, cpu);
- 		struct cgroup_subsys_state *head;
+ SCX_OPS_CID_DEFINE(fail_reenq_local_ops,
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
