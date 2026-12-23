@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038324;
-	b=JXN5yOzxVHzd+KQH+QZ1tIVFT8z/6HsXlXnOdU/TIEL6HOJZEf3imPrl6xEZTW9i5Y2c
-	 x2l0oNB7GREY/krVF92nHLkTvqiV+ImCYQlKnb20wVgiPvbY4nERaKjJZqn17ViGuC4DX
-	 1tcAnnEtYILFMIbafnB52YLf5iawnju1XE3QCeKB3oVVPBzspB98ZVoFYD0GEiAcu4epZ
-	 g3oO6IFbtWbJ3ZVSU+9HRIXgWMFOFGjPFRPaW84kzdCKVuJIMh0luy5fSNMjRlL0TgZtZ
-	 rjAnMOrxvJqY1xTZC02Y6d6pgpNa8yx/8XAKjudbX6uy/c7NYvK7AZuvyHZORMrIPLg==
+	t=1798038321;
+	b=5OzouhkV/CtXSAis+abxMVBsse6K1xr2vSAGrFWTa3hmVhpLPlwXTf2qePx+qvddM4k7
+	 cPm80TGtzfCokoOs799kyBLCHBNPV5hJ1v6j++WsEUWZD71FHqw3navDUzYSNpXVsuVvl
+	 M0nHCjGJdFSb1n7NoKr+ffN9ET6iHd+HzxnFtaWxR+VqPActhGQjbnjbMGHf+7DwSISQp
+	 utVrU0yjTdzxB6NqfnRDiL/4hY6T4hxkDKf6WV06lHg3H4qIDabrRrmDmewWRNWAWufu9
+	 IrYyb6uYUGoa7/jk/f9uuDUBafp6RvE1fEVvM/9x3gIxpa3SCjx+umm+fwSX1BvVnIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038321;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Jil+DQA7mP+/CrBuUM1dJJfcr6XSgu3e6pTFALbe2a8=;
-	b=O9ISi5z7RgBvdW0gwPUSno1sLpBe7UIicMxKquxKYV5yS7fBDtLBbx4DZvOQq6cywbDZ
-	 kLJ7EpTbo8vEx+selTXXQlxTbw9iSkxOmcHmKAaFPG1VTj1EwjninIQVmfFL7aBaf/4jb
-	 mR0MTbXSb3CIrlKtNCl4XyNjW+wo0RjcqZxjMJdVwz3naQWhLzzbae6fuWZpXTvYGyniH
-	 BpYNCp9WjBltuH291fBEnonhLPfgHzFjJDdMmss/1aUDluXlYektHoez0VRmJviIcHmk9
-	 Le0KjhASJ54yS89XeOFZWlrLmwy2m0y8uCKCSO4eY+8taQRsyE4ZtvhesPQmPb1Vqzg==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=tSqJdk+WpRtvaf5cgYsgg9nHiAw2muMHoenSOB1/dhk=;
+	b=5dY+bId9i1iAifeDYCkDPi1R05J6tcpyxv6pyO6Qf4W63djWwJeIzGLlJmySSZIFhj79
+	 294zQLpAXyBMFAcvJTu/5EBuuYHdxYZOIRF4V4ve0L3IBBVn4bjEhAtawzS2kbEZ/fOWu
+	 CpgRSDubIOuPTbaEq48kMlvwJ1CsTQ0u1AuLkeWK3le4L0a2tUZLwo2vyNsMdNbLJfKXp
+	 EP4k4XyHRleFmmRgVIep2mJx2sx6/jDrAZtaqMqpGOKdp5fvlcXfefXnefCAAC6AE9CNO
+	 snqi+rvd0xQKjez5N1Lu8m2K0E9kklzXhuBmwWfLZKyhl+Pzye2SVz5x4Sj1VbxULzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b="bQAFO/4f";
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=jShnPl+8;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB87606A31A;
-	Wed, 23 Dec 2026 15:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB87606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33A9606A31F;
+	Wed, 23 Dec 2026 15:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E33A9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=bQAFO/4f
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=jShnPl+8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=Jil+DQA7mP+/CrBuUM1dJJfcr6XSgu3e6pTFALbe2a8=;
-	t=1798038324; x=2113398324; b=bQAFO/4fUL8EEnXWTIuaw4XEbaNQ5kNsY9DjsGDnwGXfyKh
-	Llc/I+ISQS2XIlQSLioBpwofWuLSC1QxLwLrGyL+rXyDhBtz752X2dEOV9FcXmQn1RDOO6vy+OSem
-	RE70qWzxGh9gPlWapD0LCr+UFcWQ8t3y/0nPSOZARR+HyBotHVmmGm/0p3vpPSDid0BIzt8YeX7dW
-	80QE8V4EEWza/cS+8y2h4SbezmH/u9pDOhrFEVSgRD6VN+SzeHshDQtIOPeysep1BvIh6QnXUc/tR
-	QI7Nj97o29H0bLXRe6X65vFcyZY25x1IU013SuSQn2wzTgD+YSgHmOPE1XW/Bqbg==;
+	Cc:To:From:From:Reply-To; bh=tSqJdk+WpRtvaf5cgYsgg9nHiAw2muMHoenSOB1/dhk=;
+	t=1798038320; x=2113398320; b=jShnPl+88ZkvSRGErKWfNYBwTO+t/Ww1gb4CZ5o6Pa8oWxg
+	jLMSsygRA95bGQJ/l9phAMcTKvohXdJJ6ha9dPFSijMTbwO67uCQelVo5U4EvjSVWyCbrFfzQDUaU
+	AYz0SI5oPuxREs2w/f/LtCpuEGwZCXyjbt870Rz/S30uVAEe4RGp6P+SpWHYzsJonMRgpePSr7Zft
+	25g+bjXsMrhP0nvfSdWqRKQCnGA9ulS4jsuDhH/izCBfPZZR4/Ot3dx7+O9ciwGVGhUkP2ctcRkVA
+	1pXWa14FQywmnPJB1koLf/nQuPluM1euF/ZGpz8GOjwayrfw8amcGXDnEp54DGWg==;
 Received: from [58.29.145.179] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <changwoo@igalia.com>)
-	id 1xgNu3-00000009WEa-3ss2;
-	Wed, 23 Dec 2026 16:05:21 +0100
+	id 1xgNty-00000009WEN-0E1r;
+	Wed, 23 Dec 2026 16:05:15 +0100
 From: Changwoo Min <changwoo@igalia.com>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -68,12 +67,10 @@ Cc: Martin KaFai Lau <martin.lau@linux.dev>,
 	linux-kernel@vger.kernel.org,
 	changwoo@igalia.com,
 	kernel-dev@igalia.com
-Subject: [PATCH bpf-next v4 1/3] selftests/bpf: libarena: Order equal rbtree keys FIFO
-Date: Thu, 24 Dec 2026 00:05:04 +0900
-Message-ID: <20261223150506.447388-2-changwoo@igalia.com>
+Subject: [PATCH bpf-next v4 0/3] selftests/bpf: libarena: Add ordered-walk and lockless-peek support to the rbtree
+Date: Thu, 24 Dec 2026 00:05:03 +0900
+Message-ID: <20261223150506.447388-1-changwoo@igalia.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223150506.447388-1-changwoo@igalia.com>
-References: <20261223150506.447388-1-changwoo@igalia.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -85,117 +82,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An RB_DUPLICATE tree links a new key to the left of an equal one, so
-rb_least() and rb_pop() return the newest of several equal keys. A
-queue of tasks keyed by vtime should instead serve equal keys in
-arrival order, as sched_ext's vtime-ordered DSQs do.
+A sched_ext scheduler can build a task queue on libarena's rbtree, keyed
+by vtime, in place of a vtime-ordered DSQ. Such a queue needs three things
+the tree lacks. This series adds them:
 
-Send equal keys right on insert, as the kernel's rb_add() does. A new
-node then lands after every node with an equal key. Rotations and
-removals preserve the in-order sequence, so equal keys stay in
-insertion order without a tie-break field.
+- Serve equal keys in insertion order, as vtime-ordered DSQs do (1/3).
+- Add rb_next(), so that a consumer can walk past tasks it cannot run
+  in key order (2/3).
+- Cache the leftmost node and the node count, so that other CPUs can
+  peek at the head and the length without the writer's lock, like
+  scx_bpf_dsq_peek() and scx_bpf_dsq_nr_queued(). Add rb_init() and
+  rb_fini() for a tree embedded in another object (3/3).
 
-Add a selftest that interleaves equal keys while the tree grows and
-checks the pop order.
+Each patch adds selftests, which run with:
 
-Signed-off-by: Changwoo Min <changwoo@igalia.com>
-Reviewed-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Emil Tsalapatis <emil@etsalapatis.com>
----
- .../bpf/libarena/include/libarena/rbtree.h    |  6 +--
- .../bpf/libarena/selftests/test_rbtree.bpf.c  | 37 +++++++++++++++++++
- .../selftests/bpf/libarena/src/rbtree.bpf.c   |  6 +--
- 3 files changed, 43 insertions(+), 6 deletions(-)
+  $> ./test_progs -t 'libarena/test_rbtree*'
 
-diff --git a/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h b/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-index 486428911d96..00e63b12d82e 100644
---- a/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-+++ b/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
-@@ -45,9 +45,9 @@ enum rbtree_alloc {
-  * the existing node.
-  *
-  * RB_DUPLICATE: Allow nodes with identical keys in the rbtree.
-- * Finding/popping/removing a key acts on any of the nodes
-- * with the appropriate key - there is no ordering by time
-- * of insertion.
-+ * Nodes with identical keys are kept in insertion order, so
-+ * rb_least() and rb_pop() return the oldest of them. Finding
-+ * or removing by key acts on any of them.
-  */
- enum rbtree_insert_mode {
- 	RB_DEFAULT,
-diff --git a/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c b/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-index 856c484a009a..1e2a0fac1e4f 100644
---- a/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-+++ b/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
-@@ -248,6 +248,43 @@ __weak int test_rbtree_duplicate(void)
- 	return rb_destroy(rbtree);
- }
- 
-+#define FIFO_NR_NODES	64
-+#define FIFO_NR_KEYS	4
-+
-+SEC("syscall")
-+__weak int test_rbtree_duplicate_fifo(void)
-+{
-+	const u64 per_key = FIFO_NR_NODES / FIFO_NR_KEYS;
-+	struct rbtree __arena *rbtree;
-+	u64 key, value;
-+	int ret, i;
-+
-+	rbtree = rb_create(RB_ALLOC, RB_DUPLICATE);
-+	if (!rbtree)
-+		return 1;
-+
-+	for (i = 0; i < FIFO_NR_NODES && can_loop; i++) {
-+		ret = rb_insert(rbtree, i % FIFO_NR_KEYS, i);
-+		if (ret)
-+			return 2;
-+	}
-+
-+	for (i = 0; i < FIFO_NR_NODES && can_loop; i++) {
-+		ret = rb_pop(rbtree, &key, &value);
-+		if (ret)
-+			return 3;
-+
-+		/* All of key 0 in insertion order, then all of key 1, ... */
-+		if (key != i / per_key)
-+			return 4;
-+
-+		if (value != key + FIFO_NR_KEYS * (i % per_key))
-+			return 5;
-+	}
-+
-+	return rb_destroy(rbtree);
-+}
-+
- static inline int
- clean_up_noalloc_tree(struct rbtree __arena *rbtree)
- {
-diff --git a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-index 7f0f6dc3e17d..831a1ef1c2a1 100644
---- a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-+++ b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
-@@ -171,7 +171,7 @@ struct rbnode __arena *rbnode_least_upper_bound(struct rbnode __arena *subtree,
- 		return NULL;
- 
- 	while (can_loop) {
--		dir = (key <= node->key) ? 0 : 1;
-+		dir = (key < node->key) ? 0 : 1;
- 
- 		if (!node->child[dir])
- 			break;
-@@ -278,8 +278,8 @@ int rb_node_insert(struct rbtree __arena *rbtree,
- 	}
- 
- 	node->parent = parent;
--	/* Also works if key == parent->key. */
--	if (key <= parent->key)
-+	/* An equal key goes right, after the existing ones. */
-+	if (key < parent->key)
- 		parent->left = node;
- 	else
- 		parent->right = node;
+Changes in v4:
+- Rebase on bpf-next. No code changes.
+
+Changes in v3:
+- Make the lockless readers static inline. A plain static function in
+  a header fails -Wunused-function under -Werror in a file that does
+  not call it (bot+bpf-ci, 3/3).
+
+Changes in v2:
+- Drop the comment on the insert helper and keep the name
+  rbnode_least_upper_bound() (Emil, 1/3).
+- Move rb_next() before the caching patch and into rbtree.bpf.c with the
+  other traversal functions (Alexei, Emil, 2/3).
+- Hand the head to its successor at the top of rb_node_remove(), before
+  an RB_ALLOC tree frees the node, so that a lockless reader never sees a
+  freed head. This drops the wrapper, was_first and the rename to
+  rbnode_remove() (Alexei, 3/3).
+- Drop the cache line alignment of the lockless fields, which showed no
+  measurable benefit (Alexei, 3/3).
+- Rename the lockless readers to rb_first_lockless(),
+  rb_first_key_lockless() and rb_nr_nodes_lockless(), and document that
+  a caller that dereferences the head must keep the node valid itself
+  (Emil, 3/3).
+- Drop __always_inline from static functions (Emil, 3/3).
+- Add Reviewed-by tags from Alexei and Emil.
+- Rebase on bpf-next.
+
+v3: https://lore.kernel.org/bpf/20261111100951.230730-1-changwoo@igalia.com/
+v2: https://lore.kernel.org/bpf/20261111073416.203153-1-changwoo@igalia.com/
+v1: https://lore.kernel.org/bpf/20261028060046.549097-1-changwoo@igalia.com/
+
+Changwoo Min (3):
+  selftests/bpf: libarena: Order equal rbtree keys FIFO
+  selftests/bpf: libarena: Add rb_next()
+  selftests/bpf: libarena: Cache the rbtree's leftmost node and count
+
+ .../bpf/libarena/include/libarena/rbtree.h    |  57 +++-
+ .../bpf/libarena/selftests/test_rbtree.bpf.c  | 303 ++++++++++++++++++
+ .../selftests/bpf/libarena/src/rbtree.bpf.c   | 120 +++++--
+ 3 files changed, 457 insertions(+), 23 deletions(-)
+
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
 2.56.1
 
