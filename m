@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798003534;
-	b=JqQTmz02OG0xhOePNmYlRjOsalFZM0ubXDgAM4Fcy8MqrcTEuEIuCopbSCbD1rz8wZ68
-	 cdnLAtsYpLgLdAi5XyZ0SS4fxYelx9EDCtb8ePEondSnl0aEIfttZy1svoZ3rX8F+9fvZ
-	 iGBsupM+5tg5HRqzOFEWgki/nShKm9BX0I/za6U7mX4k4r5Jf2ZHPQM6EOlMzZPBnifYt
-	 bvBB5SiL397sB7ULJQzM08QHNXtNKz8Z9xMayo+9FI/yscquSq/XbnzvdUf9cvMN7+s8J
-	 CSDmgjtGZj5oumm3GZ8xHTTDeTmstfLrZ55ap4kh4MoA0cDLfSQkzGhFP/7FO+kC8Kg==
+	t=1798003582;
+	b=go23KwxMiXJso2Sf0wqCXF7ZAWB29Ux+au/DRBMgSfyt0CwpXBcJfKvUwWZg4Efd92Vu
+	 N5G4y6g+u7hhBcMKzveQxCbaKxFq3FaoOCvUsBxNMYJG0NVL/bBkdfQgtIXSl+m87PC/Q
+	 oo3iakC01RNU5Ok4OHczX3Ypns+8P4hQrLwOGH6S63+hj+u9t60rRAGx+wgTo90sjibmg
+	 /4TRq9XKLJTSSp4wTpN/KI6xA0s/pR01dRmlRfFoUaaD7kzqu+NWuHAWsA05Fbn/SL7Xh
+	 sU0aXXb/nOupugUVmUJIXfrx+HHtjcFoeu3p04nwiES/kys327RlMS9y7c5M/gPIavg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798003534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003582;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gy9/SnvQvhIl9ZdeIj5qlv5BT6J5eNs5g1WLZoS44a4=;
-	b=mRzTkNNeYWyqObllyNYRgEDjtgvKc4egckBYKMaQXwtMYLfFxgUm/IBEnXaajK55nOOb
-	 mHAnAvJR7vEbij2CDfBKssfUcG4EiiMWeSmpK2NwDydLzSl4NLq+l61QBcfWrmMOGJ9j7
-	 KurWFA4OUJ+mXTznnojpEMPQU1D5TasLP8bpJ8wgh5A6c9nF0xOoBY0tT0FVCnsHr7irz
-	 PCPIL3qzac5pki6vpv/3OvL5YLYZUstpQ6f9MkrfdZ0LKVCBH5wELwAfZSbXWlK3k3q+Q
-	 JQB72cDNYOhNiHVkCiLfAiNfszeW29Ltz+5Xtyywi+IKBue1cLrmDiHV45ivybbpPEw==
+	bh=Dhyc3vDGKICrPJ9RU9SXC6rncxNm6nzS6ylqBMEzXW8=;
+	b=IGS57ZMD++YCVpifyCkPSRZkiH+8iReox9xX42JWNJyUdRY5Hb3p+SFZGxNAzQaMx83V
+	 MwmRUecUI5xbbCaDYx12iLryNUuJWbP7EstXtQiDAjD+L4cwfsv+N264k5nzpPbJTavQ7
+	 fCzjdSHtfDK+odWRNoaVhcgoI8kC/DDZhbT7fbs+aagb8z6qVbaW/ZJUV0YzHUjukcsuv
+	 3+9W2hcigX2lp+Wn46dgnqANtP7WLN4Sqkh7od6Ei4W+z0vO8QVIwiz55Gk/cshaDmEO1
+	 j8DFlJe2tiXZnqnfrI1HFhnI3OONUoIL+eUv0zRBB4AyRIU/f5UJY2ZhLwo0OuLh7/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZhHj3T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXarucSq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F67606A31A
-	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 05:25:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CA8606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 05:26:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZhHj3T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4F61F000DA;
-	Wed, 23 Dec 2026 05:25:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXarucSq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7F271F000D9;
+	Wed, 23 Dec 2026 05:26:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798003534;
-	bh=gy9/SnvQvhIl9ZdeIj5qlv5BT6J5eNs5g1WLZoS44a4=;
+	s=k20260515; t=1798003582;
+	bh=Dhyc3vDGKICrPJ9RU9SXC6rncxNm6nzS6ylqBMEzXW8=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=LTZhHj3Tq+Crv2i+R55rkVg54cLWN9EsnyPtgjQeY9O2Vg+g6quwd5a1BMxwj8LxM
-	 /jkpj2Mth+IhyEuioQv5WFrdsuX8QUU+vfpT6v6bWtjp+EBVa8KlheCm3gArUvs5W4
-	 eePfCeYM3NPvP8rvv/FGqVHCt79zOxkQCj4rHvbdd2km4Edb74ZOD78aSIorctyHwz
-	 P4qSW6JkOAJfC/MJoOXhbxCmVtYCk/UXYLBdJ5SbIZYn8lXuOHuRn2HMjbdqOQPrc3
-	 XEhcpj/3l/xZSRWf/Oc00ikLTHPHuGVfGA49N3BzJlJAPjsyHw9bJhyeTlk0STtAFe
-	 ka7luMOzh9aAA==
-Message-ID: <sashiko-outbox-285565@kernel.org>
+	b=OXarucSqlXfutgjcDRDOvIyakxvglgMexVC0UQAeAFZjLMJkM/eEKWxEGLD6KcAcW
+	 c/V88vrl/V9RfT3b4RI1/4EB6loxkLh+1EkwRI0x7fu32eBUj2xfCcbK4GFXFFoJwe
+	 J1UjSh/wdUDLBTl5ZKrPEjY8ax4B0xU/bLnj5jGksQo6jo0nuoS1C/C02wlpOpQK6P
+	 rbN9JWFhDSTHorNz0BRV574NrSEhv/qp4ercQo8KvOJ4gdTQv7t4mkLbp4ShYWlWiH
+	 vXMqAd3LN21u7IlOvmt2DBTGt10rslF4FL6EJ4x09JDlKBFV+IEFZf4lnlqMgNbOvD
+	 CJ+8n/p7w5rCw==
+Message-ID: <sashiko-outbox-285567@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next v2 5/6] bpf: Test helper fixups and
- instruction permissions
+Subject: Re: [RFC PATCH bpf-next v2 3/6] bpf: Finish instruction fixups
+ before queuing edits
 Reply-To: sashiko-reviews@lists.linux.dev
 To: nullKratos <jorgeekratos@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <c410627cf0cc5edbf372ab2c054f80f5e5148ce1.1798001241.git.jorgeekratos@gmail.com>
+In-Reply-To: <62ae0aa42ae478d4bfa0eda5c60ba012092c746e.1798001241.git.jorgeekratos@gmail.com>
 References: <cover.1798001241.git.jorgeekratos@gmail.com>
- <c410627cf0cc5edbf372ab2c054f80f5e5148ce1.1798001241.git.jorgeekratos@gmail.com>
+ <62ae0aa42ae478d4bfa0eda5c60ba012092c746e.1798001241.git.jorgeekratos@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,112 +60,107 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 05:25:33 +0000
+Date: Wed, 23 Dec 2026 05:26:21 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] bpf: insn_ro_blinding() leaks blinded bpf_prog on KUnit
-  assertion abort
-- [Low] bpf: __free(bpf_insn_batch) leaks buffer on KUnit assertion
-  abort
-- [Low] bpf: fixup_env() uses high-order kunit_kzalloc() for
-  bpf_verifier_env
+- [Medium] bpf: unbatched single-insn text pokes in bpf_patch_list_add()
+  fast path
+- [Medium] bpf: unbatched bpf_prog_replace_insn() in forward verifier
+  fixup loops
 --
 
-commit a9c7f9d46ebcce130ed60ab418f5bfaab90a2e84
+commit d245cf075ce39dbe51282192ac204e9008f98c8f
 Author: nullKratos <jorgeekratos@gmail.com>
 
-bpf: Test helper fixups and instruction permissions
+bpf: Finish instruction fixups before queuing edits
 
-This commit adds a KUnit test suite for BPF helper fixups, probe metadata,
-patch list limits, and BPF_PROG_INSN_RO instruction page permissions, and
-declares kern_sys_bpf() in bpf_verifier.h.
+This commit updates verifier instruction fixup passes to edit local copies
+and write them back through bpf_prog_replace_insn() or struct
+bpf_insn_batch, and returns a const pointer from the patch list helpers.
 
-> diff --git a/kernel/bpf/insn_ro_test.c b/kernel/bpf/insn_ro_test.c
-> new file mode 100644
-> index 0000000000000..7e47af2b53b62
-> --- /dev/null
-> +++ b/kernel/bpf/insn_ro_test.c
-> @@ -0,0 +1,572 @@
+> diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
+> index 58c8cd02eb504..9d914929dd12f 100644
+> --- a/kernel/bpf/fixups.c
+> +++ b/kernel/bpf/fixups.c
 
 [ ... ]
 
-> +static struct bpf_verifier_env *fixup_env(struct kunit *test, const stru=
-ct bpf_insn *insns,
-> +					  u32 len)
-> +{
-> +	static const struct bpf_verifier_ops ops =3D { .get_func_proto =3D bpf_=
-base_func_proto };
-> +	struct bpf_verifier_env *env;
-> +
-> +	env =3D kunit_kzalloc(test, sizeof(*env), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, env);
+> @@ -186,8 +186,11 @@ struct bpf_insn *bpf_patch_list_add(struct bpf_verif=
+ier_env *env, u32 off,
+> =20
+>  	if (len =3D=3D 1 && (!p || off !=3D p->off)) {
+>  		struct bpf_insn *insn =3D &env->prog->insnsi[off];
+> +		int err;
+> =20
+> -		*insn =3D *patch;
+> +		err =3D bpf_prog_replace_insn(env->prog, off, *patch);
+> +		if (err)
+> +			return ERR_PTR(err);
+>  		env->insn_aux_data[off].zext_dst =3D bpf_insn_def32(env->prog, insn) >=
+=3D 0;
 
-[Severity: Low]
-Should fixup_env() allocate env with kvzalloc() instead of kunit_kzalloc()?
+[Severity: Medium]
+Does the len =3D=3D 1 shortcut here defeat the batching in
+bpf_convert_ctx_accesses() and bpf_do_misc_fixups() under
+CONFIG_BPF_PROG_INSN_RO?
 
-struct bpf_verifier_env is over 220 KiB due to idmap_scratch, so
-kunit_kzalloc() (which calls kmalloc_array() with no vmalloc fallback)
-needs an order-6 contiguous allocation on 4 KiB page kernels.  Under
-fragmented memory, this can stall in reclaim or fail the test spuriously.
+Common single-instruction rewrites, such as xdp_md field loads in
+bpf_convert_ctx_accesses(), take this path and issue an unbatched 8-byte
+bpf_prog_replace_insn() per instruction.  On x86_64 each write acquires the
+global text_mutex with CR3 switching and a TLB flush (and patch_lock with
+icache flushing on arm64), increasing BPF_PROG_LOAD latency on large progra=
+ms
+and serializing concurrent loads against ftrace, kprobes, and jump_label
+patching.
 
-bpf_check() uses kvzalloc_obj() to avoid this; allocating env with
-kvzalloc() and freeing it with kvfree() in free_fixup_env() would match.
-
-[ ... ]
-
-> +static void insn_ro_batch(struct kunit *test)
-> +{
-> +	const struct bpf_insn first =3D BPF_MOV64_IMM(BPF_REG_0, 11);
-> +	const struct bpf_insn gap =3D BPF_MOV64_IMM(BPF_REG_0, 23);
-> +	const struct bpf_insn last =3D BPF_MOV64_IMM(BPF_REG_0, 37);
-> +	struct bpf_insn_batch batch __free(bpf_insn_batch) =3D {};
-> +	struct bpf_prog *prog;
-> +
-> +	alloc_prog(test, 5, true);
-> +	prog =3D test->priv;
-> +	KUNIT_ASSERT_EQ(test, bpf_prog_queue_insns(prog, &batch, 0, &first, 1),=
- 0);
-> +	KUNIT_ASSERT_EQ(test, bpf_prog_replace_insn(prog, 1, gap), 0);
-
-[Severity: Low]
-Does __free(bpf_insn_batch) leak batch.insns if a KUNIT_ASSERT_* fails?
-
-Once bpf_prog_queue_insns() allocates batch.insns via kvmalloc_array(), a
-failing KUNIT_ASSERT_* (including inside expect_sealed()) aborts the test
-via kunit_try_catch_throw() -> kthread_exit(0) without unwinding the stack,
-so the __free() destructor never runs.
-
-insn_ro_cross_page() has the same issue.  Registering a cleanup callback
-with kunit_add_action_or_reset() instead of __free() would free batch.insns
-on assertion failure.
+When bpf_prog_headroom(env->prog) is non-zero, len =3D=3D 1 edits could ins=
+tead
+queue into env->patch_list or coalesce in a batch flushed before
+bpf_patch_list_commit().
 
 [ ... ]
 
-> +	/* Multi-insn replacement and fallback to the original. */
-> +	new =3D bpf_jit_blind_constants(NULL, orig);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, new);
-> +	KUNIT_ASSERT_PTR_NE(test, new, orig);
-> +	KUNIT_EXPECT_TRUE(test, new->blinded);
-> +	KUNIT_EXPECT_GT(test, new->len, orig->len);
-> +	KUNIT_EXPECT_EQ(test, orig->insnsi[0].imm, 7);
-> +	expect_sealed(test, new);
-> +	expect_sealed(test, orig);
-> +	bpf_jit_prog_release_other(orig, new);
+> @@ -1277,7 +1292,9 @@ void bpf_opt_hard_wire_dead_code_branches(struct bp=
+f_verifier_env *env)
+>  		 * Don't let the removal of dead code put something else there.
+>  		 */
+>  		if ((unwinds || (calls && !env->bypass_spec_v1)) && !aux_data[i + 1].s=
+een) {
+> -			memcpy(insn + 1, &trap, sizeof(trap));
+> +			err =3D bpf_prog_replace_insn(env->prog, i + 1, trap);
+> +			if (err)
+> +				return err;
+>  			aux_data[i + 1].zext_dst =3D false;
+>  			aux_data[i + 1].seen =3D env->check_cnt;
+>  		}
+> @@ -1298,8 +1315,11 @@ void bpf_opt_hard_wire_dead_code_branches(struct b=
+pf_verifier_env *env)
+>  		/* If both edges are dead, no run gets here. The driver keeps the old =
+target. */
+>  		if (!aux_data[i + 1 + ja.off].seen)
+>  			ja.off =3D -1;
+> -		memcpy(insn, &ja, sizeof(ja));
+> +		err =3D bpf_prog_replace_insn(env->prog, i, ja);
+> +		if (err)
+> +			return err;
+>  	}
+> +	return 0;
+>  }
 
-[Severity: Low]
-Can insn_ro_blinding() leak the blinded bpf_prog image new if
-expect_sealed() fails?
+[Severity: Medium]
+Should bpf_opt_hard_wire_dead_code_branches() coalesce its edits with
+struct bpf_insn_batch instead of calling bpf_prog_replace_insn() per branch?
 
-bpf_jit_blind_constants() allocates a separate vmalloc-backed struct
-bpf_prog for new, and expect_sealed() uses KUNIT_ASSERT_* checks.  If an
-assertion fails before bpf_jit_prog_release_other(orig, new), the test
-exits via kthread_exit(0) and free_prog() only frees orig in test->priv.
+With CONFIG_BPF_PROG_INSN_RO enabled, every dead conditional branch and trap
+triggers an individual text poke under the global text_mutex (x86_64 and
+riscv64) or IRQ-disabling patch_lock (arm64), turning O(prog->len / 2048)
+batched writes into O(N) global-lock text-patching calls on privileged
+program loads.
 
-The second blinding sub-case below has the same issue before its
-bpf_jit_prog_release_other() call.  Registering a KUnit cleanup action for
-new (and releasing or cancelling it when done) would prevent the leak.
+The same unbatched forward-loop pattern also remains in bpf_insert_sites(),
+bpf_insert_arena_stack(), and inline_bpf_loop().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798001241.gi=
-t.jorgeekratos@gmail.com?part=3D5
+t.jorgeekratos@gmail.com?part=3D3
