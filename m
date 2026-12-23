@@ -1,45 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797987388;
-	b=41LQf6k5Ojf7PiTJMk+LOeWodRr5LaYsHay6D5H92T8O3NC6MudNLAEIDeYfhPWBi9r4
-	 VJWy3LPqQmM1cNlnuEdr23q6/HGzgiKZAuYVdfjrPlOZbHPuSEQjzKvOMbIrz5b/laep2
-	 wE0PyBo0uWf2ZMNb0VkglxbxPq2UP3bbi078+P+UEPnxvUI/lYU87zjj79EsU/BMt8EGZ
-	 U4qfrdAXor4YmhZwtxenMMJROaDTJGoBsKhvaK3ARdwYXBhvgQQXXms1PD9QpF0HmHR7h
-	 kntj36mQhARJ5n4aKjKeuTb8qvVFYxOwtkacYmhS4DfiRNkMPNPGLotAvHIuNNkBnrQ==
+	t=1797987510;
+	b=HpMzP/qBDgpeGrV9pcesnmZWyg7QRayLukQDEezzG7gMs5yTXMa5cgq79XyAYBrLk3qA
+	 jPX7wopLt8xs6hUPznvb9ud8544HVeb19pAxmdp96xMlSizxc5gWaUUrtQ9LpOVKnnxcj
+	 nYJUDDWQekAzsklS1uBpoGVj46AKbkHBYvuBqRgP6PYgXu5f3r1gZNrk+pxn5SYhyo/zY
+	 n7F2Dd0PoH41T30dXsC4x8t/8OX/R5obWjP7D/4ksjUyVN2cvBLuxwim/UJTKZsQv5Pgc
+	 H+JK9p8SboNp5tiPcjO1pG0HzpBIjNRs2dvVdqtV2kRWR1//5ZR3kvnhKZ86stJ/HEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797987388;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=WZ1JGSCVz1MU128+Za0zoGWyO0abYUViU6Un9ZVJbx8=;
-	b=y8OxHRkVleozJge2zYnnICuuWRluxel8yY0sThwXzDIonlEiOKIu6Olqn0hb9830LCd4
-	 /bdNpDsL/R98Qtjx7dVvbJCqX4zFSYfTo/7eddBg4z+UpeT070hAWBkC6pUXiKouB+9FX
-	 1o5JU2mwGG1wVb/+GDVTCReyM/D6sBPktkgl3dmQMfLAPF5eiAnOOwSI6Cb2RAj0tAbSc
-	 NLONRysFm6cAfVL9xSib3sl65R1iK0QgdD2t4F5iUd2NV+TU8o4iBz7GJ3QEOzTp8gX+K
-	 4Ay1ER4Pv2b+lheVHuCHv2HIF2wK+JDNj4O6Efuiys97SRPW9EARAYuq3dA80Cup4iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797987510;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
+	 From:X-Mailer:References:In-Reply-To;
+	bh=bgn+ejXuohPLRMtysYDrN6U+t7kp8LPsiPerQYPaZlw=;
+	b=Wpcy2rew+or7qEn0w2yUejyq0zM82i6SlyUvuAWY0bMdmH2vn/+faSm9+ah8PVSNohRY
+	 aWxnXtr33E7VwyMVxbMY3NAQzvBTsjDuDflrTnu7pqDUIm0HRObhKaKGM6ZFrg4rfTOGQ
+	 n21d5fyyXJ8ey+HyKZvRxP8Jh8MGwgpDK66Ibx5iHgjuerUvdGDDr06V95EEWLwRbEef/
+	 l8rlwHs/gxf3qsMeVy1Z79wgqRqr3FrCoKkMFCGEinIS4j+UTw3MZf2bXyMZq2SSomaQ0
+	 YV8DWFVYFhDxELe7WfORR4gXWoQkHr80XAV0O29sEeJmO7eXgmTW/sANOfZ2MOPt7xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5hk2GxP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h4PCK6AL;
+	arc=none smtp.remote-ip=209.85.222.46
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7638A606A31A;
-	Wed, 23 Dec 2026 00:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A27606A31A
+	for <bpf@vger.kernel.org>; Wed, 23 Dec 2026 00:58:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A27606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5hk2GxP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C1901F000D9;
-	Wed, 23 Dec 2026 00:56:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797987388;
-	bh=WZ1JGSCVz1MU128+Za0zoGWyO0abYUViU6Un9ZVJbx8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=R5hk2GxPDlG1LSPVjnuE+B2OMZInNF3iJWBnVw4KLoDCJMykyEOF4z7jy3KnW5Vzz
-	 7/SwE/Cnbcl/dPjRP5bmV2SxtfPqDoMWi4epKhZGzbg/hzLzA+kG4/Sv5p2xToOcTf
-	 sbn98fkQ6G91lZixA/seo5yniGcsQ8juN3bvJty6ktDSQwGgK6xyNzoTM87XhoOM10
-	 Wt4KGmp+NvU7eoQ04FVfjUdV0WSyyCVE971avR0nu212JpMfQkRz7lITElLD5ZK+bl
-	 lCQRPZTlefnaFN4UJHrOCTzcW7c9qQE6IlpaiynJvE5jTkDfT6Xa3FGPgtRz00jBW/
-	 GK80YO38NdVag==
-Content-Type: multipart/mixed; boundary="===============0130223123962456422=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h4PCK6AL
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-9a36679832cso580144241.3
+        for <bpf@vger.kernel.org>; Tue, 22 Dec 2026 16:58:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797987509; x=1798592309; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bgn+ejXuohPLRMtysYDrN6U+t7kp8LPsiPerQYPaZlw=;
+        b=h4PCK6ALfWJscqisiTdz274lpZN4uj0b1L3BznnXMgU1PesTgAQ85V0JaF478lKRPT
+         n/Mozk4trXr0kLm0aRsC+fiJ30lWiE5uPcecvjKV/3Xqq/UCBfac0kfyDa23z6DBpyYs
+         L5XQyRgVYO6zi68Jrxs0U3lpXy178vKYxNNTGHZbHGEBw9igAG3IpWIU3A+SaOZGCmB9
+         HsG6vOHMkwlB6fwrwj4QcjGa6lOZxBuOkfvqAITM1mT06mGestbBN5jRqXVLP1iNULM5
+         de9QkAE0g8xuvEtF0tyTQZw8T1u73ohr+COB1bY3urBCcTG5gtOvTZ6YYqCU1y7odyYK
+         CyvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797987509; x=1798592309;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bgn+ejXuohPLRMtysYDrN6U+t7kp8LPsiPerQYPaZlw=;
+        b=Y2N2hfhbhfq5eoZiLeVxU9IJTMWAh5dKp/rHwWDqE24IwLLSnu6Rns1BokyFPfzikv
+         N+ZxN+ugQSqRpDhp+sGDYjNVg7o6LPfSyR/0P+yhr4MucxoGDAvVFnx+RUo7vJvy22j5
+         HkXXLSxbj63aLUGCmbWVNXqRV4cmOU7NouX4YTV9goj6JJtv8KmTz+6zz7LqkWJk45fv
+         +3ALmtUXC1/7Lz0TKzd+mhI1YL/eBICD28mGc/mpYIAjZG8zLQbWl0OpaDr9QAS8Kg4R
+         Nrkd/jXYoZdRdESzE6r+C7GnEzxlwWOURslaWzgFy8lfZRpj252gZj0fuxFm6vAk0DlR
+         8tAg==
+X-Gm-Message-State: AB4q+uFG2CeqMQY1s0wGP7mYsvuczhYMNJLbPG8zPCnud7volMaMFeNR
+	JHImnvgvo6Yv8ptIxVHFNCbwgsesIB4ND/lxpImURWjiNh+zO1LqebHc
+X-Gm-Gg: AZFdTZfDyjDZsN9+jdENFV2oIcUArEZiGnEfG9uWv94UKh3wak8DH1dpJq/XNtHiJly
+	8CcjiF2NF+R7+OA32jE409iv+JwoHec0Oj14MdnLFqLRvdnli+YG8kFq9gg9UJnnvKJUy7uJ6Ns
+	3V1ZrxYOHLu6KENVE7alZobl8T8JiW5DAHwfVcCn/+H7ONIJXmoZTPFJWp+malb9+zSRWxpxRru
+	d9z9ePuNSExDJ1lMEQPX/l9x+XaTp7B9gLm70y/8mg5RHbkmBOs9bRw/AuapFbeTAz6ke7q4AOs
+	+lJ0yki8Hbk5FfqLVHmEOUubERrEwYr18OqOVJ6eVgwIybdJ9jibQnHKSVegvSBlzdjNy3n1ZUr
+	aCG3oVV5R4T2hh1+pAVMLMunlgTIE036k+iDuxtawTsvc5b0deNU73+d3T60BUvUrAUg/z9KGEV
+	R/waCIGkmsh41pqIQamgRDZHEgTsHNvRkJN0ab7XYUuhKwcUlPhGtymEoEgmqi84x8/643n/dwz
+	mxOfASTF4qZuTbeb4AT5Kh72zksDxjl0KkXXU3wWFIla5flV2x9LSwO5saVENdYGa2hWcRD4I3q
+	ufVU2PuK1p7D0+nFi9AEQ99Vn/DvaBWQYc5s9UEFh/jSP5mISq/9mGME+nwyDhD0sytd/20YKNN
+	75Fj1Xi4pmek+LFfAMquRZRva7kptIdMlDLSZ1+8R49yWRHsTjGHAC0WnkW/NvzXSmdnrQNx7HA
+	==
+X-Received: by 2002:a05:6102:1624:b0:7dd:abac:a0cb with SMTP id ada2fe7eead31-7ddc0036223mr1698483137.8.1797987508639;
+        Tue, 22 Dec 2026 16:58:28 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a363279e59sm2754543241.12.2026.12.22.16.58.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 16:58:27 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -48,58 +88,31 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <c08b875e83f755684ef18a0b606382dc093e186e2cafe5cddc9777df3318562f@mail.kernel.org>
-In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-19-dae7bfb60e48@kernel.org>
-References: <20261222-wip-hid-bpf-fixes-v1-19-dae7bfb60e48@kernel.org>
-Subject: Re: [PATCH 19/20] selftests/hid: test a device event on a refused report descriptor
-From: bot+bpf-ci@kernel.org
-To: bentiss@kernel.org,jikos@kernel.org,ast@kernel.org,shuah@kernel.org
-Cc: yfzhang23@stu.pku.edu.cn,rhkrqnwk98@gmail.com,xmei5@asu.edu,yassine.ouamer@proton.me,linux-kernel@vger.kernel.org,linux-input@vger.kernel.org,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,bentiss@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 23 Dec 2026 00:56:26 +0000 (UTC)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 16:58:24 -0800
+Message-Id: <DNRPDKLZUVEU.OPJVUYXC1SK@gmail.com>
+To: "Swarn Priya" <priya13swarn@gmail.com>
+Cc: <bpf@vger.kernel.org>, <daniel@iogearbox.net>, <andrii@kernel.org>,
+ <eddyz87@gmail.com>, <memxor@gmail.com>, <martin.lau@linux.dev>,
+ <song@kernel.org>, <yonghong.song@linux.dev>, <jolsa@kernel.org>,
+ <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>,
+ <john.fastabend@gmail.com>, <sdf@fomichev.me>, <shuah@kernel.org>,
+ <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf-next 0/2] bpf: Keep spilled scalars over a stack
+ write at a variable offset
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+X-Mailer: aerc 0.22.0
+References: <20261222230743.19188-1-priya13swarn@gmail.com>
+ <DNROZXXLUD8H.2CEL9VIWKUN2J@gmail.com>
+ <CALwH25SEqOdiACEbnUQ0vtf_G3CLQuienhPow00VK6DHY+L5hg@mail.gmail.com>
+In-Reply-To: <CALwH25SEqOdiACEbnUQ0vtf_G3CLQuienhPow00VK6DHY+L5hg@mail.gmail.com>
 
---===============0130223123962456422==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Tue Dec 22, 2026 at 4:52 PM PST, Swarn Priya wrote:
+> Thanks Alexie, Agreed. Real programs don't need it and the mask is an eas=
+y
+> fix. I will drop this patch.
 
-> selftests/hid: test a device event on a refused report descriptor
-
-TL;DR: Commit message only: it cites a fix, "HID: bpf: don't allocate an empty
-device event buffer", that isn't in the history. Should it name 4a962ec1da2d
-instead?
-
-> selftests/hid: test a device event on a refused report descriptor
->
-> Create a uhid device whose report descriptor the HID core refuses,
-> attach a struct_ops with both a report descriptor fixup that makes it
-> valid and a hid_device_event hook, then inject one event: the program
-> must see it and be able to change it. Without "HID: bpf: don't
-> allocate an empty device event buffer", this oopses in
-> dispatch_hid_bpf_device_event().
->
-> The device only starts once the fixup is attached, so the uhid events
-> are listened to after the programs are loaded.
->
-> Signed-off-by: Yassine Ouamer <yassine.ouamer@proton.me>
-> Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
-
-The commit message refers to a fix named "HID: bpf: don't allocate an empty
-device event buffer", but no commit with that subject appears in the
-history leading to this one.
-
-The "if (!alloc_size) return 0;" guard in hid_bpf_allocate_event_data(), and
-the "if (!event_data) return data;" check in
-dispatch_hid_bpf_device_event(), are added by 4a962ec1da2d ("HID: bpf:
-protect the device event buffer with hdev->bpf.srcu").
-
-Should the message name that commit instead, so the prerequisite can be
-found?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51210592659
---===============0130223123962456422==--
+Pls don't top post.
+Teach your bot manners.
