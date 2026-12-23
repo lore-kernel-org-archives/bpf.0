@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988319;
-	b=tsQmPNQplgchFBU3oBIt9P3LS0FGi0Yl8LksDlXgM40oqSUKFViAz96dHqDPRTvBP8C+
-	 LWsKdW8NsdHNx0oEO58KVOzrkDnKdwgs3abdzyvAKPbQ409JvVNdlO6x+aSXgUzYhO7ez
-	 oevh9F9Hb8CtVrXQUYFYhO8FA9oc7BUJKy0WwxDaY2dm5CEdhG1Hr6OvvLCiovuG5pp1Z
-	 i8DWhF5hew26zXugT5Yy4t6FkXkDAiVye9vF2S55LFtw4QpuEdYvH6NZA8zbKUaRBfNeZ
-	 raTBZTLcdcEyWA+bek4hhWjKzF0xsOrJx6E5pVyUweR47Z0vTPN7wKK7CNgiPbZz8KQ==
+	t=1797988326;
+	b=tv29h2t4h9mxxDiw2ioNO64HP1bI/lojkj2rjVfNQWU6z3+cxZ3GtYJOGK4azSVY2FX9
+	 kuXY13csK8/UNwhWZrmD3TnxrOjpgTJuKX9o1l8Ijow04riSCzO10rwUHoOrGgD6v4pwo
+	 jBA8E7LyzR960WtmNvc0PuEPZ4zIVznyOi3+ZuzS2g3cLnxtzvEfD4NHmjG0g2rj8MLHr
+	 L0iGjgl+D2KKN07I//BIzjaQ/OHHthP5Dvq/Wqxgk0U4weeGx3Fzk2in3PYiEB7Ez9h9K
+	 o6Ub3rQsk/boHIZ6DOAo1MTgdzf+MvwjRYC9Q56jUS/pOHJUmp40m0EJyUAXSeF/DVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797988326;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=qYRx/elYPdlPc8n848TWJ5sNBnoE4Pik9Fay1yIpmJ0=;
-	b=Xf6gLxHraPoYKFpbUKdNJyvl3FtfY7HELzv2xrQOXBBUhCoMElzLkGoZdNnMRfjW3NI5
-	 ei+rWh9o4iReRp3xcP+XQBu8EHIPniBE7pO6gt/gah7+xWrv8RbEM/jR5at6/lEd/YoPP
-	 1G6yFvNW4jdJBy4jaVdBQJPkfIEbC/KzO1JkFW5+Nts+y33lR5XT+3j2lI27L/LNCT8uI
-	 WMxLMVYMi7CvGLqF4I7KFSsTnzW7Pf88fauUSxlpZqoFYl4ynuefW/ftxwVn/3CbUVgN1
-	 qkWQ4WDvQPn8WESzj4KYlAC+Ixon0NTEzU8082QMK5el9dz9lQycfXSJx8SS+VS0GWA==
+	bh=1jhNwbaBpadDxhrf4K6Vwbv1xBksEBtzIN/2NO56VOY=;
+	b=O+A7PRfU3ScrxdwI/xAbEYczqZ3cfajM2Kp6J8Pkud09Y6J7keOKnmedDDzULmsUySyw
+	 CATWuHu51PwloqsnsWv/aS3MnDE+3dNuqwnNEyQLxfmXj9gaYRpZK8l/4kJP3+3Aebo3+
+	 +TH4zI/nsKAb5g162nw6InMQ69VuYlVhUmLBtFsB056vppO0kxkJwGvHb0Qtv4pxNVcCQ
+	 gzdSPMiIz3zMwsTK2ai5D6lGPZTVafcHVht+nKNyFqD3ALO21IK+ff4m+8kNrcd9ug5cA
+	 cp3nIKPycNmMkEDJoJ/cFThdV8wEwvX+de7q0yXL9AW83iThys03K6G3WH8WilMowwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsjDD9Yy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0yyTjO5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1211606A31A;
-	Wed, 23 Dec 2026 01:11:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A47B606A33D;
+	Wed, 23 Dec 2026 01:12:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsjDD9Yy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92EA61F000D9;
-	Wed, 23 Dec 2026 01:11:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0yyTjO5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45B451F000DA;
+	Wed, 23 Dec 2026 01:12:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988318;
-	bh=qYRx/elYPdlPc8n848TWJ5sNBnoE4Pik9Fay1yIpmJ0=;
+	s=k20260515; t=1797988326;
+	bh=1jhNwbaBpadDxhrf4K6Vwbv1xBksEBtzIN/2NO56VOY=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=NsjDD9YyBldx7y7v55X84B0Yk8v7YOE2sFoOnpVLnxMr4pY9gaKiXnxipETzfRKcD
-	 oCsyKVuhyr2Rwl5u7fajMxtDK6GAy/omfcRba7CSideRZQ9jKYFbCoNX6I5pD3yfxZ
-	 GjXhFxEUn0TDjCtqHfRp7rhCtRKtTs67WImvudk4o+AigWWWp5qA6+Ph5L1tYqq+gL
-	 cJN3wii/pLRV9aFE0SdfoJJpY3Xj4RIw0e+Q4BXwsvt93wkSXgmu4AnG1G07z0UKrA
-	 inWfn20dDCJf8sm+N7lUjnK08wQwUr6LLsGForChwTtVbZxp6yK+of3HZFA7C8tEvC
-	 tE0VbhsmrcUqQ==
-Content-Type: multipart/mixed; boundary="===============4405417104249852066=="
+	b=M0yyTjO5mH5TdaJOyxfetbgWuDlkctCuMqyuTLVD4yvu4HX/5njHqOS6mh4JXYeT5
+	 +lGKPAVS+cyo/z3sk+tuUQIjH473PIGxk6jOO2wTCrJM8fM7yd8oUBjs9OmC6xduu9
+	 fbApzIXvH8XuVbTn46cNqPjXsEJsSGs0BLZHT1Aj7+R8uAhVY5nZNV6z68eojxE/9s
+	 a8ubYW73y6ojLpZm0nDJjXERoVyFuVd3sx4ycDpfbso5hhtyWE5LmyoshP7YA7aDaF
+	 QDoXkxFTH/E6tifs4Ctjqtyr4+hC4IG39of2KodtNwH5AFHwwmBxv1dXOUhcv+RTwa
+	 gYo4BKGCVFKMA==
+Content-Type: multipart/mixed; boundary="===============8646980545882186274=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,52 +49,119 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <f54fd0ac4caafb74b22993a1f94900d7fb83eef18b0b8abb95a056267693db22@mail.kernel.org>
-In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-11-dae7bfb60e48@kernel.org>
-References: <20261222-wip-hid-bpf-fixes-v1-11-dae7bfb60e48@kernel.org>
-Subject: Re: [PATCH 11/20] selftests/hid: test unbind and detach racing HID-BPF users
+Message-Id: <86593c66269171868ec074eb6067ff0d85493e5d5dae30e303347924af383941@mail.kernel.org>
+In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-7-dae7bfb60e48@kernel.org>
+References: <20261222-wip-hid-bpf-fixes-v1-7-dae7bfb60e48@kernel.org>
+Subject: Re: [PATCH 07/20] HID: bpf: walk prog_list under hdev->bpf.srcu in device events
 From: bot+bpf-ci@kernel.org
 To: bentiss@kernel.org,jikos@kernel.org,ast@kernel.org,shuah@kernel.org
 Cc: yfzhang23@stu.pku.edu.cn,rhkrqnwk98@gmail.com,xmei5@asu.edu,yassine.ouamer@proton.me,linux-kernel@vger.kernel.org,linux-input@vger.kernel.org,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,bentiss@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 23 Dec 2026 01:11:56 +0000 (UTC)
+Date: Wed, 23 Dec 2026 01:12:04 +0000 (UTC)
 
---===============4405417104249852066==
+--===============8646980545882186274==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> selftests/hid: test unbind and detach racing HID-BPF users
+> HID: bpf: walk prog_list under hdev->bpf.srcu in device events
 
-TL;DR: Commit message only, not a bug: the new selftest's description states
-the RCU/SRCU mismatch and unbind race in present tense, though earlier patches
-in the series already fixed them.
+TL;DR: Walking prog_list under hdev->bpf.srcu may race with struct_ops map
+free after the device is destroyed, risking a use-after-free of freed ops; a
+later patch fixes it, so ordering or backporting alone may leave the window
+open.
 
-> selftests/hid: test unbind and detach racing HID-BPF users
->
-> Add two tests for HID-BPF users racing the device or their own detach:
->
-> - A device can still be used through hid_bpf_hw_request() while being
->   unbound. The unbind must not complete before the answer.
->
-> - dispatch_hid_bpf_device_event() walks the programs under RCU, while
->   hid_bpf_unreg() only waits for SRCU readers.
->
-> Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
+> diff --git a/drivers/hid/bpf/hid_bpf_dispatch.c b/drivers/hid/bpf/hid_bpf_dispatch.c
+> --- a/drivers/hid/bpf/hid_bpf_dispatch.c
+> +++ b/drivers/hid/bpf/hid_bpf_dispatch.c
 
-This isn't a bug, but the second bullet describes the RCU/SRCU mismatch in
-the present tense.
+[ ... ]
 
-Earlier in this series, 626874092de5 ("HID: bpf: walk prog_list under
-hdev->bpf.srcu in device events") changed dispatch_hid_bpf_device_event() to
-use guard(srcu)(&hdev->bpf.srcu) and list_for_each_entry_srcu(), so at this
-commit the mismatch no longer exists.
+> @@ -35,12 +35,14 @@ dispatch_hid_bpf_device_event(struct hid_device *hdev, enum hid_report_type type
+>  	u32 allocated_data;
+>  	int ret;
+>  
+> -	if (unlikely(hdev->bpf.destroyed))
+> -		return ERR_PTR(-ENODEV);
+> -
+>  	if (type >= HID_REPORT_TYPES)
+>  		return ERR_PTR(-EINVAL);
+>  
+> +	/* hid_bpf_unreg() and hid_bpf_destroy_device() wait for us */
+> +	guard(srcu)(&hdev->bpf.srcu);
+> +	if (unlikely(hdev->bpf.destroyed))
+> +		return ERR_PTR(-ENODEV);
+> +
 
-Could the bullet say this was the old behaviour and that the test checks the
-fix, for example by naming 626874092de5?
+Is the comment above accurate at this commit?  Once
+hid_bpf_destroy_device() has run, __hid_bpf_ops_destroy_device() leaves
+every ops on hdev->bpf.prog_list and only sets e->hdev = NULL.  After that,
+hid_bpf_unreg() returns early:
 
-The first bullet has the same ambiguity.  Since 293e68071fc8 ("HID: bpf:
-keep the kfuncs away from a stopped device"), hid_hw_stop() calls
-hid_bpf_stop_device(), which clears bpf.started and waits for SRCU readers.
+	hdev = ops->hdev;
+	/* check if __hid_bpf_ops_destroy_device() has been called */
+	if (!hdev)
+		return;
+
+so it never reaches list_del_rcu() or synchronize_srcu().  The caller then
+does bpf_map_put(), and the struct_ops map is freed after
+call_rcu_tasks_trace().  e is &st_map->kvalue.data, so that memory is the
+ops itself.  That grace period does not wait for hdev->bpf.srcu readers.
+
+Before this patch the walk ran under rcu_read_lock(), so the map free
+waited for it.  Now it can race like this on a CONFIG_PREEMPT_RCU kernel:
+
+CPU0 (hidp session kthread)
+hid_input_report()
+  __hid_input_report()
+    dispatch_hid_bpf_device_event()
+      guard(srcu)(&hdev->bpf.srcu);
+      /* walking prog_list, preempted after a program returns */
+
+CPU1
+hidp_session_remove()
+  hid_destroy_device()
+    hid_bpf_destroy_device()
+      /* sets destroyed and ops->hdev = NULL, then synchronize_srcu()
+         blocks on CPU0 */
+
+CPU2 (userspace closes the struct_ops link)
+hid_bpf_unreg()
+  /* returns early since ops->hdev == NULL */
+bpf_map_put()
+  /* RCU tasks trace grace period completes, st_map and the trampoline
+     image are freed */
+
+CPU0 then reads e->list.next from freed st_map memory, or loads
+e->hid_device_event and calls into the freed trampoline image.
+
+Can this walk touch freed ops memory?
+
+[ ... ]
+
+> @@ -634,15 +633,17 @@ int hid_bpf_connect_device(struct hid_device *hdev)
+>  {
+>  	bool need_to_allocate = false;
+>  	struct hid_bpf_ops *e;
+> +	int idx;
+>  
+> -	rcu_read_lock();
+> -	list_for_each_entry_rcu(e, &hdev->bpf.prog_list, list) {
+> +	idx = srcu_read_lock(&hdev->bpf.srcu);
+> +	list_for_each_entry_srcu(e, &hdev->bpf.prog_list, list,
+> +				 srcu_read_lock_held(&hdev->bpf.srcu)) {
+
+hid_bpf_connect_device() does not check destroyed, so it looks like it has
+the same exposure if a probe runs between hid_bpf_destroy_device() and
+device_del().
+
+The problem is fixed later in the series by 33b948198d12 ("HID: bpf: keep
+the registration reference until hid_bpf_unreg()"), which removes the early
+return so that hid_bpf_unreg() always does list_del_rcu() and
+synchronize_srcu(), and stops clearing ops->hdev in
+__hid_bpf_ops_destroy_device().  Applying this patch without 33b948198d12,
+for example as a stable backport selected by its Fixes: tag, leaves the
+window open.  Should the two commits be kept together, or should
+33b948198d12 come first?
 
 
 ---
@@ -102,4 +169,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51210592659
---===============4405417104249852066==--
+--===============8646980545882186274==--
