@@ -1,96 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115521;
-	b=qnnKxq7kQ3Q/vKFhKmSdQvMBypDgBMuNsG6yAJzkw4r9rkk/VyTf01uHeeznpTbB0ixb
-	 xq6sdsO8FhBWWTGmKz9wI/G09FGIgZOOLTXPylpnJrLcn6BcDoOYXjvpmDFquD2fEFCT1
-	 EyS2n6J26DA7Jv57Rk+wSRgMYB+0h95uP4fzIdwUpkXBY/dxEVSvjt3yUCxNLmbiklsq4
-	 D6NHayW8xV7bDQRby9vJdAAwpAZW2qiGbW8wOc0Xy8ul54S+2Gqz7M0AgV/ZjY2PlgdsG
-	 mwtk5g+qD3kfS/DjSw/CO4H9mbKGe0HoQoigZTsQuXGR6YRW1j+v5Mm9Vd7jbodI30A==
+	t=1798127143;
+	b=HaR3GNTWghRXz6ffZP5QwqmdDFBdV7swfCNSrmOwJdsdHnkZm0JpoONk5UIYZM8MccBY
+	 3Z64GVKnm3m3zuG8BvIBvpZn9ALFW2Gd/6ATlZt/No2qcHC3bJsc+b4bPmAr57wnYvE0Y
+	 wcKS0kDhFnypdbxB7mVZ7V/lKVq/MBGY1iWy6uJpuXB4deJUHQ+1im83kfkiTlqJi+n0c
+	 l1CGSQ9IQdtuiDmreWh8G0Re9kMPdoEW91XScW/WJp3m5aFqDDEG8iQUZM4CtIEFWfzl1
+	 n4DvtsWkgtoJMzUsbfzFl60dlc7c7sa+jg9/0R4atMzsYRTQO4lx4GrxqCWdJXjRRiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115521;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=stRwVaWagSWNAHvbuT2DIB9ZnwxObcx+oNd80dLg8no=;
-	b=4Emeqb0XJAyO5IR9Ht08oj5tJbNBa1rh4JU4zuxz/1D/OvSSeSLgv1lEp0Pp2GEfqM3o
-	 YpQgJoWtsys6jjFl200QQ14uVehY/8WL2OYsITmtn370hoShxJEU+mAvIij0QoCJc3g+m
-	 4pETlKbnHEsjLrErJrs403uJA3Kj7ihohVp43QjASfL7VL2lkTrSB5cOsNcP8iWgCqQlS
-	 cJdkyZZ2TLMoDxVfUVda8vyzNKvb7xqF11QvPv0lot+a1STCqXdelevg3eZlSD/ZiZ6CL
-	 Q6eYn9XK0a59Xmm2X43tyfvDQecpxk93a+rjos443NeY76VTEsqLBS259cyezjuStMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798127143;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RrYYnXr4qjC5nx+TinmKE7mLTHX5vxuLzk8LOrCokS0=;
+	b=XgbCS1tbKsLEJmzr3cPa37PjORSiff+ugR8RmtQWPd9sHf/HomThoWuAedB4xUlj0dcc
+	 Q0DVyQBncMqx7Lh4hf0l5NUJpyFKDThe6aTJaq1iK6ff8hzcjdKSgoCWDW5v9QUEO+m0A
+	 kMu7IQFbiERuIgCBhV832JcWjPrFCUoJFZQPjBjmQ1qA3pgy+lszCshLcVzzc28JpZD+L
+	 nb0Vnx/Q+oo4/kwoPEzBBUvh/D9amfMjty/HtJDu4S75/me8offHtltaPk08JsSkP4gZy
+	 g1wWWtZkhf1Hba6akXIan9kxj0F2Rt+FpC4FJDogaIGfWVXtbWmJBVzppO9wRC1X03g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kCEdRfjK;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=S6Ii9ZOT;
+	arc=none smtp.remote-ip=95.215.58.32
+Received: from out-32.mta1.migadu.com (out-32.mta1.migadu.com [95.215.58.32])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C5D606A31A
-	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 12:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C5D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D200E606A31F
+	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 15:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D200E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kCEdRfjK
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so1415688b3a.3
-        for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 04:32:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798115520; x=1798720320; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=stRwVaWagSWNAHvbuT2DIB9ZnwxObcx+oNd80dLg8no=;
-        b=kCEdRfjKMf2WMslO78+PcyIWBdFZv2Zvs51ukLBL2VJ88Cqme0Rx9A+58gdQ8gzqAO
-         roONss+VopDPKJgWPOKub1XCUFSx2+A6ISQPqiH/GDKC7/t+l4bPyW/WPLwbdSF8dLZJ
-         Ngqsmbl2LqbMTcYYOGXOBE4lGS9w46YgL81815fGxOyDbgogid2V0OH+e5icdYMQcO2k
-         Mz33j54PR1vwRC6cjsNK6MOeyozvKgpU2oTHINN+eSvuSARQlJcX8ta5G7IgkoYHfkFN
-         ccVAt3X6HFOd1HeObfUyxd+q6U7VXvMKrTP3Lt0LdGV04sHglk4cXIjYO55RLTT+CP6r
-         /ROw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798115520; x=1798720320;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=stRwVaWagSWNAHvbuT2DIB9ZnwxObcx+oNd80dLg8no=;
-        b=Tr9TeXcHhzBhhMZJxWAYArN+navi+Ff0jZBXknLtMskZdwc/SmsOmIcpL41t7Q0UbQ
-         xHfWo3sqwakQMSU1pEg2NpQh1Sf5lmXqAShaZuIBYMKMWruj/ZUlfB1Hn1rSiLgnJBgH
-         PZ6LWncBFQwhSHUrdmjxJl+yLcyDSqsBWSNIIoJ3HU75+a7E/xdGOguecF6Gw1SrE84X
-         qAoZLP4e5HNCKIi1Ot6PBY2Qj/+N2ksOKoSjrP0ajVaPWElQ/5WQvRxhJFYL/OwWby3V
-         YRD9QQBP42d3fpk4QI3he8qiVA0DK7m+gaP8r/tyRHwByLrm6q+2P/OGeCE9kVK7dJbN
-         b4mA==
-X-Forwarded-Encrypted: i=1; AL+hErFtVT9Y+/+t72486yGVxPy1wqe5CB//+wQBByMO1y5weI276j1qrlXpQrD89vFjndnE+Qg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCu6HmraM1D6cpXSTg/nXnqjkSCBcOm9ENmif7oicXxMSckddh
-	CcgJoRQghkIJ2Er/j9FsHddE+VIu6axzP55foMBuD5UxrvAZ++gXUfJs
-X-Gm-Gg: AZFdTZf6nCtoxfJArHpvuXCw58+kJz15fWp7F6177CZrsetZ5jMEMzw9oiZ3KgpvNPQ
-	uBJLo6p6oboqz+nUqJHm6fEHuKymr1NUcMJcpTbo52OYWTr3MOxpL6Yn0D/N7KsugMV7zdQO7G+
-	dm6pwkM4ZPqhUJrBP4TJYl3Ru/Lcqd9z5w5ZjQGTBQxXVhH0xWvwT4y74KR6QjJsU3MNUgm0EcW
-	XFdC4TE+97sZKQ6bCAvusj37lxjzwvZVJs3IPZeoNbPrQhQ9Gn3nnJgCchnfPUN81v8pNb+GoHu
-	zpghKnMQsEz/PyQVlBR2E2+7pyYKumHHqpkz9gxM8Fpbu1ZeLeDxqUIVSCD1VcQ7LIDrYBNTCRC
-	8iQN0KezFCXfo65EmvIzZccc3xL1MSVJm/BXakbPtoH/SJQ/8t1fQ9blw9lZxdjssc0cVUN90kG
-	yb2FKgliyLY2GGqu5FJPteUkzjXL+WEo7X9FhCV228jixQNnVDCiMhPfUmezhvkUXdE9zVDpum2
-	DL1ed+b2ueTWhZkIG8m/Wxk73HX+fKmYVFvo1Q+a+8gglTMpH3ewr2zGhS4hdGhtpcwVITDIzpQ
-	oG9xoemGIwYHT90K1Bvk0+9gbVez++1B6z8vuASbQeUTfA==
-X-Received: by 2002:a17:90b:2fc6:b0:3b1:bee2:223d with SMTP id 98e67ed59e1d1-3bbbb7bd990mr7277779a91.53.1798115519889;
-        Thu, 24 Dec 2026 04:31:59 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm13303885b3a.44.2026.12.24.04.31.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 04:31:59 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Alexei Starovoitov <ast@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=S6Ii9ZOT
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jndjdJdSHXerYpXMuqBrYdnjE+u8sjF4d1jNxzCC2Dk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798127139; v=1; x=1798731939;
+ b=S6Ii9ZOTIzA26LifWMRkBbvq8GgnbfaK5pcTkVukBADbascLpOG/mOXZYb1kzaphr0zSKgfe
+ lakocKNQ6L1vScxbx6valG8xFfYDqUwYeHJzM/twWxQkGf/hJClMFb+fs3qF83LECtoJGXz5l+z
+ S9CQbXq/1j6GPlRzubKJ/AWk=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ecc565da15d895e2;
+	Thu, 24 Dec 2026 15:45:39 +0000
+X-Mizu-Trace-ID: ecc565da15d895e2
+X-Migadu-Flow: FLOW_OUT
+From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+To: bpf@vger.kernel.org
+Cc: sched-ext@lists.linux.dev,
+	Tejun Heo <tj@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
 	Daniel Borkmann <daniel@iogearbox.net>,
 	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>
-Cc: Eduard Zingerman <eddyz87@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf] bpf: struct_ops: return -EINVAL for a non-zero module member
-Date: Thu, 24 Dec 2026 19:31:52 +0700
-Message-Id: <20261224123152.1241512-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Kuba Piecuch <jpiecuch@google.com>,
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
+	Chia-Ping Tsai <chia7712@gmail.com>,
+	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Subject: [PATCH v2 bpf] selftests/sched_ext: Fix sub_caps_kfunc failure
+Date: Thu, 24 Dec 2026 23:44:11 +0800
+Message-ID: <20261224154512.5846-1-cheng-yang.chou@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,39 +78,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__bpf_struct_ops_map_update_elem() requires the "struct module *" member
-of the user-supplied value to be zero and fills it with BPF_MODULE_OWNER
-itself. When that member is non-zero, it jumps to reset_unlock without
-setting err. At that point err still holds 0 from check_zero_holes() or
-a positive value from an earlier st_ops->init_member() call, so the
-function resets the map back to BPF_STRUCT_OPS_STATE_INIT but returns a
-non-negative value to the caller.
+libbpf no longer resolves scx_bpf_reenqueue_local___v2___compat() since
+commit 222a47a64742 ("libbpf: Resolve kfunc variants by prototype"), so
+the test program is rejected with -EINVAL, not the expected -EACCES.
 
-Set err to -EINVAL before jumping to reset_unlock, matching the other
-validation checks in the loop.
+Call scx_bpf_reenqueue_local___v2() instead, as compat.bpf.h does since
+commit fb54cf39d92b ("sched_ext: Prefer ___v2 kfunc names in compat.bpf.h").
 
-Fixes: 85d33df357b6 ("bpf: Introduce BPF_MAP_TYPE_STRUCT_OPS")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+Fixes: 222a47a64742 ("libbpf: Resolve kfunc variants by prototype")
+Acked-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 ---
- kernel/bpf/bpf_struct_ops.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Resend for the bpf tree with a Fixes tag and Tejun's ack.
+v1: https://lore.kernel.org/all/20261223122046.11075-1-cheng-yang.chou@linux.dev/
 
-diff --git a/kernel/bpf/bpf_struct_ops.c b/kernel/bpf/bpf_struct_ops.c
-index fa97cadb1d0a..f7db6826047b 100644
---- a/kernel/bpf/bpf_struct_ops.c
-+++ b/kernel/bpf/bpf_struct_ops.c
-@@ -1011,8 +1011,10 @@ static long __bpf_struct_ops_map_update_elem(struct bpf_map *map, void *key,
- 		mname = btf_name_by_offset(st_map->btf, member->name_off);
- 		ptype = btf_type_resolve_ptr(st_map->btf, member->type, NULL);
- 		if (ptype == module_type) {
--			if (*(void **)(udata + moff))
-+			if (*(void **)(udata + moff)) {
-+				err = -EINVAL;
- 				goto reset_unlock;
-+			}
- 			*(void **)(kdata + moff) = BPF_MODULE_OWNER;
- 			continue;
- 		}
+ tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
+index c33e030c62df..b091ce7e0289 100644
+--- a/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
++++ b/tools/testing/selftests/sched_ext/sub_caps_kfunc_fail.bpf.c
+@@ -74,7 +74,7 @@ SCX_OPS_CID_DEFINE(fail_dsq_reenq_ops,
+ void BPF_STRUCT_OPS(fail_reenq_local_cb, const struct scx_cmask *cmask, u64 caps)
+ {
+ 	assoc_arena();
+-	scx_bpf_reenqueue_local___v2___compat();
++	scx_bpf_reenqueue_local___v2();
+ }
+ 
+ SCX_OPS_CID_DEFINE(fail_reenq_local_ops,
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
-2.25.1
+2.56.1
 
