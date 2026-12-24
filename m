@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798079941;
-	b=E+5w+6/LqO/xxqM/OiGOgmVqBpp0B9prZfbSbDpXs0Go23jJ6qrQeztrb/ZZGE/cYLrA
-	 MD3fWmAhDI6mMEnVaJSj/M+blGBBEGsvBotaw6qX3/RhXJ80aBkHYmGRL3rmLlBJSlJqI
-	 SQRAvpmpCGJJV4N/D2GBhZGF0GqrDF5zAgUsYtizWvdgHLCsHfFgfMZtNwxFvhI95PnB9
-	 m+Oc9DQ+apB+BvLFlluunjdzLfaq0uUZTKgi7rbOe/arB8q2wahXr8l60XkfysflZWidE
-	 FYq+JQDWXYdenM5SGrAOwOit5MEbKi7kfigPSG29yAT2Dbe6lQlvDA7btJzDEuEF19w==
+	t=1798080708;
+	b=uUGdy0d3ONy6l7w/vTlrE2N4y/rE0PowbUdsBYCb5RLnjT+NJU+mzHVzeXMWOV0ngeLf
+	 4weKL801lx2eCVhcEh129tYOaKAGksGyRxmqAWpWbgQmvLzl1tkBWjMFqNc+ORQFeQ4YN
+	 BuyojiXqiRS/0wZESVi+l4QU3BXJYhyGrVtt9iSC8RGogHZIsJxlKbfLkxkO09CnJzngA
+	 xi/wF7DJNlmbYygDeOgeClntYzXQA/RzOE7oqO/u2Er0voVsX8DggFSejhMcoqUDf/Yir
+	 RDTIf/IqKh3f2cYTqyKIjUcQPOeXX71xO6ZL+ZwgsBMVjENpC5eiDCypR9l+UMHPZaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079941;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VC3E0UTN16sdFB+pSPn/vWbE7RTNBUH8/3Y8YWeoFnQ=;
-	b=dhOhkpdwCeixiU1TJKMKFJM+Cvt6+Nt4ZxQ7WaFjAW4/3ZAklG+DE+3zrIM8jD/Mch2U
-	 86v3mloTxSPHQiTwM55Jv6nco0O6D80YVlnzr8r+VUKovCLkcqonlp1WKHVBOa1yXJ0aF
-	 tO9nk7RIR4wwyr6vsDibvBScQGwLeAzjOc4NkgGBt2zRKIfcdOSEZJXtpYQ1dvqZIyPev
-	 URtRJnkEve8oBkraCZMZdrxXHUlwLtHqjYElErcuSd9O5U4XVOSUD6gxbD+7GNRtSxkca
-	 ha/AGmaMwCLvsHWL784FLilnf+URRWYffh1kMO3dCAcFeda9h/MWdNxxdk26sDUDtkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798080708;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:Cc:
+	 X-Lms-Return-Path:Message-Id:Mime-Version:In-Reply-To:References:
+	 X-Original-From:To:Date:Content-Type:User-Agent:From:Subject;
+	bh=eG7hUR642sywN3EMgeyWVvg/lWh2tV77NwrobyY3EZA=;
+	b=GZb6dsE1T8olCgcIX0bWcVr2jDWcE8zjS70CyXCAxQhLTImtVH1juQBdde8GaHvCEpyL
+	 xnNtyAGrThT/KLRzm92lHMifKgxyStP7t5OKKjOOqP3Eu0mrZUbVQHGwPj1C25s0g4nbQ
+	 v10H2Vrjvc/HuYUOhHzPUERviZMhUiQuh3qk53tjzrajhX1i5pshMc5oW64Vdc9/6kZaI
+	 mtqKwn9m5jHWPuH5zs98WvSuAko5s1sZ+hcYiKQEhvWU2RDfTbFptH8pK3JCxKGA1P0e4
+	 6SwSsPboTf3v7TV2fFhX9P/FgqnVcSaMdD/27eS9R4SxtHDRDxGqy9f/yJ+rmsge96Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="l5E9O/Wy";
-	arc=none smtp.remote-ip=95.215.58.104
-Received: from out-104.mta1.migadu.com (out-104.mta1.migadu.com [95.215.58.104])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AOiESyCR;
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A75606A31A
-	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 02:39:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93A75606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5FD2606A31A
+	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 02:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5FD2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l5E9O/Wy
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AcgJFYHRPY/4orj/Ab67RaM2YC8MTFnf3Q5cjRgYcHg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798079938; v=1; x=1798684738;
- b=l5E9O/Wycf9HafEy5cMqX13gP/SHL8eBnUj1t3PBYTln5aBWrV42eiOguR3QprgkoOCbxh79
- mZGcs6KxHF8uySyyI1boocR1Xs7isg4lgldhWEiP6NkL57uzsuhawFDECCvHK69HixQ/0du78wV
- twg0YmsxPBwjorPuzvSvw2ec=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 22740dae32361014;
-	Thu, 24 Dec 2026 02:38:58 +0000
-X-Mizu-Trace-ID: 22740dae32361014
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <16bfe962-b065-41da-9932-5bf7814405ff@linux.dev>
-Date: Thu, 24 Dec 2026 10:38:53 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=AOiESyCR
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1798080697; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=eG7hUR642sywN3EMgeyWVvg/lWh2tV77NwrobyY3EZA=;
+ b=AOiESyCR0kV8DK9exAkEnWEdCHhHnwpg8kCdOBAXL8uwUTjfPx3ioS1HKJcruUovbDL4pI
+ KzjPEJgIsFTsFsw0bYZvDfs96zf9oQ6pW8z995gEmuuxmrYmRAfOZl4k1Iu1Zy676Pu84m
+ 9DkfFtDcISMrbFX0K62dIX6tPAkVISQQiisWaZVWv603Vusq+rQYWBtzGLV9T0l1eM2hYN
+ ewBwqKyIcvjhZfUrDJLSriwBL3opXck0vSwWCZTC1TsMEG6iXsghhWaA0zXfO/8C3R/vuN
+ 1IpLjMjJoBYNQT3knzuNzDGFN5SUC+aqOV6oa36RuyhUeP1dwF0Cz2MrS7QxyQ==
+Content-Transfer-Encoding: 7bit
+Cc: <hannes@cmpxchg.org>, <mkoutny@suse.com>, <shakeel.butt@linux.dev>, 
+	<jp.kobryn@linux.dev>, <yosry@kernel.org>, <ast@kernel.org>, 
+	<cgroups@vger.kernel.org>, <bpf@vger.kernel.org>
+X-Lms-Return-Path: <lba+26b2c88b7+ab55f2+vger.kernel.org+zhouchuyi@bytedance.com>
+Message-Id: <e22b2ebc-1a89-44d1-b8fc-812e0116540c@bytedance.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -57,83 +57,43 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf] bpf: Fix deadlock in bpf_getsockopt() with hardened
- usercopy
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, leitao@debian.org
-References: <20261223170648.1178799-1-alexei.starovoitov@gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261223170648.1178799-1-alexei.starovoitov@gmail.com>
+Mime-Version: 1.0
+In-Reply-To: <1ee10ffcb2f2942f22b0e1850b1a7338@kernel.org>
+References: <20261223165031.435143-1-zhouchuyi@bytedance.com> <20261223165031.435143-4-zhouchuyi@bytedance.com> <1ee10ffcb2f2942f22b0e1850b1a7338@kernel.org>
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+To: "Tejun Heo" <tj@kernel.org>
+Date: Thu, 24 Dec 2026 10:51:17 +0800
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
+Subject: Re: [PATCH v3 3/5] cgroup/rstat: Make the flush list per-CPU
+
+Hi Tejun,
+
+On 2026-12-24 7:35 a.m., Tejun Heo wrote:
+> Hello, Chuyi.
+> 
+> On Thu, Dec 24, 2026 at 12:50:29AM +0800, Chuyi Zhou wrote:
+> ...
+>> +	union {
+>> +		struct cgroup_subsys_state **updated_pprev;	/* back link for O(1) unlink */
+>> +		struct cgroup_subsys_state *flush_next;
+>> +	};
+> 
+> Can you make ->flush_next a separate field instead? Sharing the storage with
+> ->updated_pprev is too error-prone.
+> 
 
 
+OK. My earlier measurements showed that the memory overhead of
+the extra pointer was small. Keeping the two fields separate should
+make the code easier to maintain.
 
-On 12/24/26 1:06 AM, Alexei Starovoitov wrote:
-> From: Alexei Starovoitov <ast@kernel.org>
-> 
-> bpf_getsockopt() can run in softirq. Since the conversion to sockopt_t
-> do_ip_getsockopt() and do_ipv6_getsockopt() return the value with
-> copy_to_iter(). Unlike copy_to_sockptr(), it does the
-> CONFIG_HARDENED_USERCOPY check even when it copies to a kernel buffer.
-> 
-> In softirq the value is on the vmapped IRQ stack, so the check calls
-> find_vmap_area(). Its lock is not softirq safe. The cpu deadlocks when the
-> interrupted task holds that lock:
-> 
->   inconsistent {SOFTIRQ-ON-W} -> {IN-SOFTIRQ-W} usage.
->   (&vn->busy.lock){+.?.}-{3:3}, at: find_vmap_area_lock
->    find_vmap_area
->    __check_object_size
->    do_ip_getsockopt
->    sol_ip_sockopt
->    __bpf_getsockopt
-> 
-> The check skips find_vmap_area() when page faults are disabled, see
-> commit d319f344561d ("mm: Fix copy_from_user_nofault()."). Disable them in
-> __bpf_getsockopt(), which never accesses user memory. Breno's pending
-> conversion of SOL_TCP does the same for TCP only. Do it for all levels.
-> 
-> Fixes: 67582bdf5349 ("ipv4: convert do_ip_getsockopt() to sockopt_t")
-> Fixes: 52f243f4ff04 ("ipv6: convert do_ipv6_getsockopt() to sockopt_t")
-> Closes: https://lore.kernel.org/bpf/179476205975.2199510.5756511034430735330@kernel.org/
-> Link: https://lore.kernel.org/bpf/20261112-getsockopt_phase7-v1-2-1eb759dd0929@debian.org/
-> Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+I'll drop the union in v4.
 
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Thanks.
 
-> ---
->  net/core/filter.c | 7 +++++++
->  1 file changed, 7 insertions(+)
+> Thanks.
 > 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index a89c777a3da6..3fc75e5e14ac 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -5877,6 +5877,12 @@ static int __bpf_getsockopt(struct sock *sk, int level, int optname,
->  		goto done;
->  	}
->  
-> +	/*
-> +	 * This can run in softirq. Disable page faults, so that the usercopy
-> +	 * check in copy_to_iter() skips find_vmap_area(). Its lock is not
-> +	 * softirq safe.
-> +	 */
-> +	pagefault_disable();
->  	if (level == SOL_SOCKET)
->  		err = sol_socket_sockopt(sk, optname, optval, &optlen, true);
->  	else if (IS_ENABLED(CONFIG_INET) && level == SOL_TCP)
-> @@ -5887,6 +5893,7 @@ static int __bpf_getsockopt(struct sock *sk, int level, int optname,
->  		err = sol_ipv6_sockopt(sk, optname, optval, &optlen, true);
->  	else
->  		err = -EINVAL;
-> +	pagefault_enable();
->  
->  done:
->  	if (err)
-> 
-> base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-
+> --
+> tejun
