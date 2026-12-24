@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798154949;
-	b=mNS3hZcqnhMI1cdpnKLX53JGhUocsA3DPUB7tUa2Gia62rBi3fequa+9T2ST+5Y/2zNz
-	 yagYQw3oLRUjqCvubXNOKmOR639NImBfwDi/svzXjmVpxoK+FIAI+hl76THVqjukTk0oh
-	 lUabG/ZnTLcz58xeoqnZor25WmUgQPATmZzHeJK+AQPQYQKiRiUBJeoT/8Ro6Djo7WS6V
-	 /RaVX1QoBOW9xDMKx2z0isH1GM8fuxSs6Rs1bCVCvA8yyNGJQ9GEcsYENL9HdlFsEnSCq
-	 FIk9K//0VGqUZrPfv1JQNQWRBsCatGb6GM56lYSvjY4bLak+IzVMcnYqTVzum1EZb2Q==
+	t=1798154950;
+	b=4/hsZKqzQefACUE94AURdxyx5bH7z7gjA4a0a6obzKsaqvOtTj3MxCBsXNditbG3uDtR
+	 YoSNS/+zEXbKGlDvXXa7KfUmm+O4dHMdd5UaYEjL31RE6Fh/dQ7o41t3tBJnIby6da1SF
+	 YaEnXBnn5R77gkGRGkCZhNMuF9kTsIQ9y5D8joo5mmL5W//QPXzAwntmONqRMnm5gRv3B
+	 EMFfPrWFt5hlB8t6kaxIAyhXUTe+QgZGHlGwz77++GYw4UhrcsJsnh97Vz4Yr0cK0n1ho
+	 Xf+NACSVXADSk7aaE3EyimwhW+nO678SEN/HVQ3n3RwPCWqknrvdsloQ9qmDs7W+aQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798154949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798154950;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=DpUx7lwA8O95EBDy76e2f/D72zjnp5445nvOOSTIUEI=;
-	b=vNnyOD1yW/PzRE83ujLSgBkgiDOFfK+3XGY6Owlj4CJEW05pmx0T6D5nW67a8wE8ZQXt
-	 2oxBTDYmFK+HHok8ZvcHpnf4JE8CIvqPGkaU64RQwzCtZQMLD4X6S9KT2CIRYf/I7UVCI
-	 hgmta3FLLWw19y3AHQCSZZPFFPrPG5H7i2WUSDOuKdpif7IwWwd8Eqx/T56OLf0IYfejc
-	 kGps6HUNYIHMOgRs9r3HwkhdetpDTpVojXQ0gnQcHMpFDpEqv1Keye6z2/2hYE965EdHn
-	 SbGeC2+P5iwjiOyj51DAbJq8ULKzW8x8gKmN0zkiU2JqYLLNYDYfJ0Q/OYjkomKcxyQ==
+	bh=7yZ83+E69n9kz9YM7zMh0+AsHlNDpn8ZOw5c09D5Anc=;
+	b=xBq3xv215+ITpfkM06qfSQacsQOmeDpuHbTuxw37UmZmYUur1/l/cYWRP3aNzrJ8V/2w
+	 z5tdMd9UHyyC1x6VuMaQ4OklXHwdRfLOF/9NEezhb0B1OGwAti2E5ZD+0fb4yeLJcm3Cg
+	 +W6Aw/JBSHfudWDgaYglN619q+N4IiJ0yDcarmGhzUq3OQvrq7kNK/2z/oVhfpweK+GwK
+	 Pbgh/rRGpU0t5gp3f7mfvkfjYBrkZgyqLlYIFxJ0Z61srf3IaIBUzIr2of20PqA1Vsz7S
+	 g59bz3FTVucJEiCW/wy0J+GFc63cEzdtqpofuA2/amUrt/IK9W9A0LoQwsoqezBWQgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JnHpGoS2;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=xk1+cghc;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEC09606A324
-	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 23:29:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEC09606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E649F606A321
+	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 23:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E649F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JnHpGoS2
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=xk1+cghc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
 	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=DpUx7lwA8O95EBDy76e2f/D72zjnp5445n
-	vOOSTIUEI=; b=JnHpGoS298oP9FCPuzwXSfMUaxEHwNCfcOftx7o+9s9zs2DPho
-	sW6u7aNA/nD3kEO1T9wzZbQrKkdiIwhURuhOFCz9JSiAyZbud/C/4tN588mVR/ax
-	YIpNsDzusdDafQ/Jfp1t9PaR1hkLzueUe/sUldGK9PuV+an8iBLT8E9oI=
+	Content-Transfer-Encoding; bh=7yZ83+E69n9kz9YM7zMh0+AsHlNDpn8ZOw
+	5c09D5Anc=; b=xk1+cghcTpwhREXI9P8s2xXQh7bQrEFxsYi+fogWuvg9QFZig9
+	vv8OqsOABWhIsfkg2gQ9IIAUVZrT4dDEQBob5dt69RYH7RvK2BgQZVF2tqnWrdM6
+	5QvvW+7SOcUsSnFmb+aBekYy/+ZXTeNPUMVm211nE4TC9d09bcqguwnd0=
 Received: from DESKTOP-F439VFF.tailf7878c.ts.net (unknown [222.195.81.67])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnMke1qi1rstGYAQ--.3271S4;
-	Fri, 25 Dec 2026 07:28:58 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnMke1qi1rstGYAQ--.3271S3;
+	Fri, 25 Dec 2026 07:28:57 +0800 (CST)
 From: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -51,9 +51,9 @@ Cc: ast@kernel.org,
 	ameryhung@gmail.com,
 	yonghong.song@linux.dev,
 	haoluo@google.com
-Subject: [PATCH bpf 2/2] selftests/bpf: Add nullable helper buffer non-zero size tests
-Date: Fri, 25 Dec 2026 07:28:46 +0800
-Message-ID: <20261224232846.904025-3-xyx2021@mail.ustc.edu.cn>
+Subject: [PATCH bpf 1/2] bpf: Reject nullable helper buffers for non-zero sizes
+Date: Fri, 25 Dec 2026 07:28:45 +0800
+Message-ID: <20261224232846.904025-2-xyx2021@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261224232846.904025-1-xyx2021@mail.ustc.edu.cn>
 References: <20261224232846.904025-1-xyx2021@mail.ustc.edu.cn>
@@ -67,14 +67,14 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCnMke1qi1rstGYAQ--.3271S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxAr17try3CryfWFWkJw15XFb_yoWrWw4xpr
-	1xCw45CrWjyr9Ivr93J3WkAFyfXrZY9rs0qrs7JayUCF48Cr1aqr109F4Sqrn8uF1rJwna
-	vFn0q3WUArWUArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmSb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+X-CM-TRANSID:3pYKCgCnMke1qi1rstGYAQ--.3271S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxCr17GrWfWFWxGFy7KF4rZrb_yoWrAFWkpr
+	WrGw1UAr4kJF42yw1Ivan7Aa45G398X3y7CFWrJ3yIvF15ursFqr45Kr43XFn8CFs7A3sa
+	vw1Yvw4kuw1UJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmSb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcV
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
 	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
 	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
 	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0E
@@ -84,145 +84,97 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxAr17try3CryfWFWkJw15XFb_yoWrWw4xpr
 	8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWU
 	CwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
 	1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBI
-	daVFxhVjvjDU0xZFpf9x07jqq2NUUUUU=
+	daVFxhVjvjDU0xZFpf9x07bcVysUUUUU=
 X-CM-SenderInfo: h010jiysr6zt1loo32lwfovvfxof0/
 
-Extend verifier_helper_access_var_len with coverage for typed
-PTR_MAYBE_NULL helper buffers paired with a length argument:
+Since commit 216e3cd2f28d ("bpf: Add MEM_RDONLY for helper args that are
+pointers to rdonly mem."), check_reg_type() strips PTR_MAYBE_NULL from a
+copy of the register type when matching ARG_PTR_TO_MEM | PTR_MAYBE_NULL.
+When that buffer argument is paired with ARG_MEM_SIZE or
+ARG_MEM_SIZE_OR_ZERO, check_helper_mem_access() switches on
+base_type(reg->type) and validates the memory extent without checking
+whether the buffer register still carries PTR_MAYBE_NULL.
 
-- ptr_to_mem_or_null_14 checks that an unchecked PTR_MAYBE_NULL map
-  value pointer remains accepted and returns 0 when size == 0;
-- ptr_to_mem_or_null_15 checks that an unchecked PTR_MAYBE_NULL map
-  value pointer is rejected when size is a positive constant;
-- ptr_to_mem_or_null_16 checks that an unchecked PTR_MAYBE_NULL map
-  value pointer is rejected when size is a bounded variable range [0, 4]
-  whose upper bound is positive;
-- ptr_to_mem_or_null_17 checks that bpf_read_branch_records() in
-  BPF_F_GET_BRANCH_RECORDS_SIZE mode still loads with an unchecked
-  PTR_MAYBE_NULL map value pointer and a positive size.
+While a literal scalar NULL (R == 0) with a non-zero size is rejected in
+check_helper_mem_access(), a typed pointer carrying PTR_MAYBE_NULL (for
+example an unchecked map lookup or nullable kfunc result) passes both
+type matching and paired-size validation even when the size is positive
+or may be positive at runtime. At runtime, NULL can then reach classic
+helpers such as bpf_csum_diff(), bpf_redirect_neigh(), and
+bpf_snprintf() (for its output buffer), which may dereference the buffer
+for non-zero lengths.
+
+After check_mem_size_reg() validates the paired size and object range,
+require the buffer register to be proven non-NULL via
+check_func_arg_nullability() with PTR_MAYBE_NULL cleared on the expected
+argument type whenever is_helper(meta) holds and reg_umax(reg) > 0.
+Exempt bpf_read_branch_records(): its UAPI contract allows a NULL buffer
+in BPF_F_GET_BRANCH_RECORDS_SIZE query mode without requiring size == 0,
+and its implementation returns early on that flag and checks !buf before
+copying on non-query calls.
+
+For the format-argument arrays of bpf_snprintf(), bpf_trace_vprintk(),
+and bpf_seq_printf(), passing a NULL pointer with a non-zero data_len
+currently fails at runtime with -EINVAL and is already rejected at load
+time for literal scalar NULL; rejecting PTR_MAYBE_NULL pointers there as
+well restores pre-216e3cd2f28d consistency without restricting valid
+(NULL, 0) calls. BTF kfuncs (__nullable with __sz/__szk),
+BTF_FUNC_GLOBAL subprograms, and fixed-size ARG_PTR_TO_MAP_VALUE_OR_NULL
+local-storage helpers do not take the is_helper(meta) paired-size path
+and remain unchanged.
+
+This issue was found during BPF verifier testing with an in-house
+runtime semantic checker.
 
 AI assistance was used in preparing this patch.
 
+Fixes: 216e3cd2f28d ("bpf: Add MEM_RDONLY for helper args that are pointers to rdonly mem.")
 Signed-off-by: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
 ---
- .../progs/verifier_helper_access_var_len.c    | 104 ++++++++++++++++++
- 1 file changed, 104 insertions(+)
+ kernel/bpf/verifier.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_helper_access_var_len.c b/tools/testing/selftests/bpf/progs/verifier_helper_access_var_len.c
-index 2782faf0a..a2bf4b40c 100644
---- a/tools/testing/selftests/bpf/progs/verifier_helper_access_var_len.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_helper_access_var_len.c
-@@ -747,6 +747,110 @@ l0_%=:	exit;						\
- 	: __clobber_all);
- }
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 03817f2f7..6d369eb74 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -10578,6 +10578,7 @@ static int check_func_arg(struct bpf_verifier_env *env, u32 arg, u32 slot, u32 p
+ 	{
+ 		struct bpf_reg_state *buff_reg = get_func_arg_reg(caller, regs, prev_slot);
+ 		argno_t buff_argno = argno_from_arg(prev_slot + 1);
++		enum bpf_arg_type buff_arg_type;
+ 		enum bpf_mem_size_failure failure;
+ 		const char *buff_arg, *size_arg;
+ 		bool zero_size_allowed;
+@@ -10586,14 +10587,26 @@ static int check_func_arg(struct bpf_verifier_env *env, u32 arg, u32 slot, u32 p
+ 		if (meta->btf && bpf_register_is_null(buff_reg))
+ 			break;
  
-+SEC("tc")
-+__description("ARG_PTR_TO_MEM_OR_NULL: size = 0 allowed on PTR_MAYBE_NULL map value pointer")
-+__success __retval(0)
-+__naked void ptr_to_mem_or_null_14(void)
-+{
-+	asm volatile ("r1 = 0;\n"
-+		      "*(u64 *)(r10 - 8) = r1;\n"
-+		      "r2 = r10;\n"
-+		      "r2 += -8;\n"
-+		      "r1 = %[map_hash_8b] ll;\n"
-+		      "call %[bpf_map_lookup_elem];\n"
-+		      "r1 = r0;\n"
-+		      "r2 = 0;\n"
-+		      "r3 = 0;\n"
-+		      "r4 = 0;\n"
-+		      "r5 = 0;\n"
-+		      "call %[bpf_csum_diff];\n"
-+		      "exit;\n"
-+		      :
-+		      : __imm(bpf_csum_diff),
-+			__imm(bpf_map_lookup_elem),
-+			__imm_addr(map_hash_8b)
-+		      : __clobber_all);
-+}
-+
-+SEC("tc")
-+__description("ARG_PTR_TO_MEM_OR_NULL: size > 0 rejected on PTR_MAYBE_NULL map value pointer")
-+__failure __msg("Possibly NULL pointer passed to trusted R1")
-+__naked void ptr_to_mem_or_null_15(void)
-+{
-+	asm volatile ("r1 = 0;\n"
-+		      "*(u64 *)(r10 - 8) = r1;\n"
-+		      "r2 = r10;\n"
-+		      "r2 += -8;\n"
-+		      "r1 = %[map_hash_8b] ll;\n"
-+		      "call %[bpf_map_lookup_elem];\n"
-+		      "r1 = r0;\n"
-+		      "r2 = 4;\n"
-+		      "r3 = 0;\n"
-+		      "r4 = 0;\n"
-+		      "r5 = 0;\n"
-+		      "call %[bpf_csum_diff];\n"
-+		      "exit;\n"
-+		      :
-+		      : __imm(bpf_csum_diff),
-+			__imm(bpf_map_lookup_elem),
-+			__imm_addr(map_hash_8b)
-+		      : __clobber_all);
-+}
-+
-+SEC("tc")
-+__description("ARG_PTR_TO_MEM_OR_NULL: size [0, 4] rejected on PTR_MAYBE_NULL map value pointer")
-+__failure __msg("Possibly NULL pointer passed to trusted R1")
-+__naked void ptr_to_mem_or_null_16(void)
-+{
-+	asm volatile ("r6 = *(u32 *)(r1 + 0);\n"
-+		      "r1 = 0;\n"
-+		      "*(u64 *)(r10 - 8) = r1;\n"
-+		      "r2 = r10;\n"
-+		      "r2 += -8;\n"
-+		      "r1 = %[map_hash_8b] ll;\n"
-+		      "call %[bpf_map_lookup_elem];\n"
-+		      "r1 = r0;\n"
-+		      "r2 = r6;\n"
-+		      "r2 &= 4;\n"
-+		      "r3 = 0;\n"
-+		      "r4 = 0;\n"
-+		      "r5 = 0;\n"
-+		      "call %[bpf_csum_diff];\n"
-+		      "exit;\n"
-+		      :
-+		      : __imm(bpf_csum_diff),
-+			__imm(bpf_map_lookup_elem),
-+			__imm_addr(map_hash_8b)
-+		      : __clobber_all);
-+}
-+
-+SEC("perf_event")
-+__description("bpf_read_branch_records: size > 0 allowed on PTR_MAYBE_NULL map value pointer")
-+__success
-+__naked void ptr_to_mem_or_null_17(void)
-+{
-+	asm volatile ("r6 = r1;\n"
-+		      "r1 = 0;\n"
-+		      "*(u64 *)(r10 - 8) = r1;\n"
-+		      "r2 = r10;\n"
-+		      "r2 += -8;\n"
-+		      "r1 = %[map_hash_48b] ll;\n"
-+		      "call %[bpf_map_lookup_elem];\n"
-+		      "r1 = r6;\n"
-+		      "r2 = r0;\n"
-+		      "r3 = 24;\n"
-+		      "r4 = %[flag];\n"
-+		      "call %[bpf_read_branch_records];\n"
-+		      "r0 = 0;\n"
-+		      "exit;\n"
-+		      :
-+		      : __imm(bpf_map_lookup_elem),
-+			__imm(bpf_read_branch_records),
-+			__imm_addr(map_hash_48b),
-+			__imm_const(flag, BPF_F_GET_BRANCH_RECORDS_SIZE)
-+		      : __clobber_all);
-+}
-+
- SEC("socket")
- __description("helper access to variable memory: 8 bytes leak")
- /* in privileged mode reads from uninitialized stack locations are permitted */
+-		access_type = func_arg_access_type(fn->arg_type[arg - 1]);
++		buff_arg_type = fn->arg_type[arg - 1];
++		access_type = func_arg_access_type(buff_arg_type);
+ 
+ 		zero_size_allowed = meta->btf || base_type(arg_type) == ARG_MEM_SIZE_OR_ZERO;
+ 
+ 		err = check_mem_size_reg(env, buff_reg, reg, buff_argno, argno,
+ 					 access_type, zero_size_allowed, meta, &failure);
+-		if (!err)
++		if (!err) {
++			/* Classic helpers other than bpf_read_branch_records()
++			 * accept a NULL buffer only for size zero.
++			 */
++			if (is_helper(meta) &&
++			    !is_helper_call(meta, BPF_FUNC_read_branch_records) &&
++			    reg_umax(reg) && type_may_be_null(buff_reg->type))
++				err = check_func_arg_nullability(env, buff_reg, arg - 1,
++								 buff_argno,
++								 buff_arg_type & ~PTR_MAYBE_NULL,
++								 meta, insn_idx);
+ 			break;
++		}
+ 
+ 		buff_arg = bpf_diag_arg_name(env, buff_argno);
+ 		size_arg = bpf_diag_arg_name(env, argno);
 -- 
 2.43.0
 
