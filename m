@@ -1,129 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798153775;
-	b=mz5N4c+n9XOEGd3/xnU6NDzPxnzEeSwE0tRhmZP0teeMRCNheoqFlMy5YDqAOHntNE83
-	 +SpTobcIBKf1xFEI0uAmhcoEMAngl1fo2Pu+Hb1a2nqD1FCv9+c7VmGwaNJKwzS1GTv3R
-	 DgaAOuJQ97+NFs3FYQDQLzkwCptD4WwjVv33we7T745gH9XipHEjZnI8fjtgb/0qzhJiG
-	 5KsoIbJoSpPIt2YgUM6qrgnVvWYEPDMsSd+wvvUYjsEEIYy9xrFsqkulL/GfNNNKbTGPC
-	 i0HS9eUTSR7PB0dZlUGiFeATJCZasgOvKdmxp/zA/YNfKB2v+pR/XldpgSH7M5Zn++w==
+	t=1798154949;
+	b=TBitUvjkFrsoLFWReA8VDkxrAmopEeHpYyZg7BcKfyrfEdmh3rzx6KF3nxiza50Dyis6
+	 cvijeE2JQlue15BEA9JadtLUmodpY1Sl7ZhPka9mQuXihcr0XwOozRwcXwsRycSLrJhq7
+	 aoT0MYt1+CggaDsOqdPnW8Hx7h3b1WsVydgl+G1bOJhH+jUUK7c0YQTQ96dRqDM75Cd28
+	 syoFKS7uIshSctGxRZt1/oxmlQb52gBQqM7ncfpiN+WixKlz/XYZbgjECKxI++4WQM3dT
+	 n6Bqtvoda7U2GutbiCjaM39NQXSnDkKvikQ46S7d6L2Nmm92EtlJI4d9hP9mWE3uPNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798153775;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dwJJFPVm7BpkXhLwIqCaXZywNZMG4DY3K99JTyjNFYg=;
-	b=JnwEyXYbxzvVYUoV/eCqXe3lrpBZ35oVDEwlIebqMOA9SRluBRKLtYnd5+8I8N9mOWCu
-	 DXML4BiUZots2A63Y14FO4Qd0eHS8YkeujYa+0CQTax9UjTv+Zm4A4a1P58rjJ6+Avt0k
-	 QppxO6bdpzoL9icGYh2/L+jav7snmmq/u0wjtzJZYxQ/WW10iBNmR46zEed3QoP6SV+6F
-	 BW3pnG74SL8sj4TOV10zYoEJioa/2dt5sZK1AjFO+bwP7FLupX7dNTVFXP/nG5BBCAOoV
-	 JhpUqrTjaeFRtp7ObpFaV9jD4PEh6kz03DblkWaCssARavLeBGJOkwnUUqMHO31TE/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798154949;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=V5FeWAWHKDAE5qB0niSO988cQv2j/j61faJA9qnOnGE=;
+	b=iKQBWChfzCIaiTM2e067xRsZZC9WU41BqpyhpagaUucgGtrdTT+SxRC5kmWUq17IASGs
+	 /zRYeisIJA0kwIYdvyJ6/S36wq45UhUdPr53o5Nzy12G8tMGV9vjsAVzkXUjR50wO7vpp
+	 QqstVG6qyaJDR6Hlr2Hr7ylAWtT6hfhgkeT0sAz0yHrfwrp2fibL4hg46avxW9Ueoz3Sj
+	 StFeqItrWiKB9347tRi/xKFXdtTYbQw221DXlALGlaNmm9qkP7qFQiCzZ67r6tdR2Vjlg
+	 bgWnSQK0jCD6wwqeoQCvYxqYFl3Wi7qpgbgNABRGuCunY4bUAEc4okoyT32cRscLjBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U7yV5pxn;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=g9IQ59bK;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BC8606A31F
-	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 23:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3BC8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FYvrzmV7;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADAD0606A321
+	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 23:29:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAD0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U7yV5pxn;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=g9IQ59bK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798153773;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dwJJFPVm7BpkXhLwIqCaXZywNZMG4DY3K99JTyjNFYg=;
-	b=U7yV5pxn+RFIMUFC0YVOgCTQVp4DcgC0Yp5FoLNXiyv6Bul8I0BpDDkEgkhgsXu4kdEK7u
-	SL9pLjeo00Fz75zYECQiOA5ZAN6yAxf6KjxiGnQOgJcIBP4Rix8DDSBGdi+VtP74+/MleU
-	3t4Xj+vXf6HNVTxjo4pg3fRHTaew5hM=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-637-5C_F-yqRPn6bOo3O7LvWCg-1; Thu, 24 Dec 2026 23:09:31 +0000
-X-MC-Unique: 5C_F-yqRPn6bOo3O7LvWCg-1
-X-Mimecast-MFC-AGG-ID: 5C_F-yqRPn6bOo3O7LvWCg_1798153770
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4eff229ccb0so2318734f8f.1
-        for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 15:09:31 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=FYvrzmV7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798153770; x=1798758570; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dwJJFPVm7BpkXhLwIqCaXZywNZMG4DY3K99JTyjNFYg=;
-        b=g9IQ59bKjP1EluUOzoB3tNYnQ/5sHskJDVJV1uvXDcKfWt7W5mMwCUQn6vIpaplL7M
-         pozCGar5MpzcLb/E8WqEymscmqnCvxUrDVvVoyxaMvrIjfW+2k+qzlg0bXH4ZcmQ5mIB
-         LCHz/sv1m2c3dg5uN0cT/f8Fbdy65DD7tXdked1rF0Q8QvahUZvIydb8rWetrpgbornj
-         7F/PMlV992tRxbsbvY3ggc/c0DTxiH4NZbCYHV9R8ltc9tAObib89g1B7DxFnTheQmhC
-         D9tzSM3smzVTXMsg0gahwBis2Opj2Swc8e5ZqjLPHyHxKvX7+VHfpoVOJgHKbs9iWNJP
-         NU3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798153770; x=1798758570;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dwJJFPVm7BpkXhLwIqCaXZywNZMG4DY3K99JTyjNFYg=;
-        b=CjI163unFQJgNC735CeroYGz3bX/WzhOU4ahxNNpH+g6nAcmVZz/tpz0hqNzrnxc9F
-         Rx+793Awh369dNH7Oppug8WSXDUbP2Bg+WhiwWZf4h0yLE6ltZvlxUXKU3tbWCSdywMW
-         rB1dqn/z5yliG0k77Njx132JnrS+a7HyDInl4FvjnEZ/1BdQZTEPmudkekQsO8mwZtoJ
-         zwTuel6DgRqX2ZKWj4cau6OZs+gN6bSTPhxQve6msAtKQ9BYxl06gdkpqAAJ2F0wGiTq
-         nN6A55wU9ars03S2fl82z5b9VzuSdv3Ig0ndqMWoqNxxNUK6UsqHWcQ8fWl6cSvMddJu
-         apoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGljva8dwtUKJlLmcUN1muJ4ga8v0g6WM7lGGCZtqT/I4NCpohwkVJK7GI9xIo+AghZeSk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDaUEyst9BBaOd8fDeqWQuNhyfvfDKVFnINRB2IXgqWl8iQqj9
-	33T7/R6sCBWrsyPT/FXitLHSj25TpzlHUbDpdZomWMzodITqO/bcstCuqaWU3R00Jp2pyjetzsC
-	wmYAQnqBai1lU8Ml1iWLbP/P4kW+UBDumGpeMJWLER8VeoC8vDa+xyg==
-X-Gm-Gg: AZFdTZcObZF98Z9Ij+4BWwMQqgE/fs5TO5uTiJ3t7WIW5QjUKYFUl4AFGQp6cGSiDyx
-	5PItx3reeSq7E5HLiwWw+mTMqs93yzit7gbQJZPqDChlxkCOHKNP5qyiOcDEDm2vkTmKE7ShJXL
-	/sUgoPdJoGduCrHy6G5iSMm9pQMU5t4DZhLTfPvIDvV/mRjjABul7HIlExwUnBWE2YKefHGyh4H
-	HYey4IDu1L7CQOWr1hmQDo8/gr4yWtzE15wwnfY+jv75aBz/JfyWBctxpRtnUXqOkpM3BvLlcyp
-	oXaDwaUmp3wuXonABnZOkz3kJo5u416hiDEoveDWM1GStVuE7Yg2/3be9APRIY+Skme/eObHR4r
-	qDQSQyRQ1f71Pd8GUTSB2JNCHDBiM1lnJZmvT5Sl9ssF+QqI0354GsA==
-X-Received: by 2002:a05:6000:220e:b0:4ef:f933:e492 with SMTP id ffacd0b85a97d-4f00e1d5c7cmr18365778f8f.48.1798153770402;
-        Thu, 24 Dec 2026 15:09:30 -0800 (PST)
-X-Received: by 2002:a05:6000:220e:b0:4ef:f933:e492 with SMTP id ffacd0b85a97d-4f00e1d5c7cmr18365742f8f.48.1798153769954;
-        Thu, 24 Dec 2026 15:09:29 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm14229574f8f.43.2026.12.24.15.09.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 15:09:28 -0800 (PST)
-Date: Thu, 24 Dec 2026 18:09:23 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Steffen Trumtrar <s.trumtrar@pengutronix.de>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Eric Dumazet <edumazet@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Liang Chen <liangchen.linux@gmail.com>,
-	Heng Qi <hengqi@linux.alibaba.com>, virtualization@lists.linux.dev,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org, kvm@vger.kernel.org, kernel@pengutronix.de
-Subject: Re: [PATCH net-next v5 2/9] virtio-net: zero the whole tx header
-Message-ID: <20261224180632-mutt-send-email-mst@kernel.org>
-References: <20261112-v6-7-topic-virtio-net-ptp-v5-0-7ab67b572f4f@pengutronix.de>
- <20261112-v6-7-topic-virtio-net-ptp-v5-2-7ab67b572f4f@pengutronix.de>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=V5FeWAWHKD
+	AE5qB0niSO988cQv2j/j61faJA9qnOnGE=; b=FYvrzmV73EqQn3T1De7RWhKhy+
+	1ZyYCBewZoSHTY68I8FI2tEM27dGOM8polqzqri2+FTEOrkqcvdPSk6UiSCuFNlX
+	vcI40PpaDHHxOiKIOl0LqkxEB1ty2d1OrvrA9vw6VsAhceQ4JLChnKKizOUa1KQI
+	qI73MiVEtJavGtNws=
+Received: from DESKTOP-F439VFF.tailf7878c.ts.net (unknown [222.195.81.67])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnMke1qi1rstGYAQ--.3271S2;
+	Fri, 25 Dec 2026 07:28:57 +0800 (CST)
+From: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	ameryhung@gmail.com,
+	yonghong.song@linux.dev,
+	haoluo@google.com
+Subject: [PATCH bpf 0/2] bpf: Reject nullable helper buffers for non-zero sizes
+Date: Fri, 25 Dec 2026 07:28:44 +0800
+Message-ID: <20261224232846.904025-1-xyx2021@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -133,67 +63,78 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261112-v6-7-topic-virtio-net-ptp-v5-2-7ab67b572f4f@pengutronix.de>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgCnMke1qi1rstGYAQ--.3271S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxuF17try3Xw4kXFW3urW3Jrb_yoW5Ar1DpF
+	95KwnYv3yDAa4fu3W7Aa1xCa4YqF1rJw17uFykArZFy3WDXF9Iqryjkr15WFn8A3Z8Ww1F
+	q3sIqFnru3WUAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Sb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r
+	1DMcIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6FWl42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r
+	4UYxBIdaVFxhVjvjDU0xZFpf9x07bzmRUUUUUU=
+X-CM-SenderInfo: h010jiysr6zt1loo32lwfovvfxof0/
 
-On Thu, Nov 12, 2026 at 12:19:34PM +0100, Steffen Trumtrar wrote:
-> xmit_skb() builds the virtio-net header either in skb->cb or in the
-> headroom in front of the packet. virtio_net_hdr_tnl_from_skb() only
-> clears struct virtio_net_hdr (10 bytes) and, for tunnel GSO, the hash
-> fields; num_buffers is cleared only with mergeable rx buffers. With a
-> larger negotiated header the remaining bytes go to the device as they
-> were in skb->cb or the headroom:
-> 
->   - num_buffers with VIRTIO_F_VERSION_1 but without
->     VIRTIO_NET_F_MRG_RXBUF (header size 12),
->   - hash_value, hash_report and padding with
->     VIRTIO_NET_F_HASH_REPORT (header size 20),
->   - additionally outer_th_offset and inner_nh_offset for packets
->     without tunnel GSO if a UDP tunnel GSO feature was negotiated
->     (header size 24).
-> 
-> Clear the whole header before filling it in. This also covers
-> num_buffers, so drop the separate assignment.
-> 
-> The helpers still clear struct virtio_net_hdr and, for tunnel GSO, the
-> hash fields themselves; that is now redundant here, but they are
-> shared with tun, tap, af_packet and the UML vector driver and stay as
-> they are.
-> 
-> Signed-off-by: Steffen Trumtrar <s.trumtrar@pengutronix.de>
+Classic BPF helpers declaring ARG_PTR_TO_MEM | PTR_MAYBE_NULL paired
+with ARG_MEM_SIZE or ARG_MEM_SIZE_OR_ZERO currently strip PTR_MAYBE_NULL
+during type matching and validate object bounds without checking whether
+the buffer register may still be NULL. As a result, while a literal
+scalar NULL with a positive length is rejected, a typed PTR_MAYBE_NULL
+pointer with a positive or potentially positive length is accepted.
+
+Patch 1 enforces non-NULL buffer proof after check_mem_size_reg()
+succeeds whenever is_helper(meta) holds and reg_umax(size_reg) > 0,
+while exempting bpf_read_branch_records() to preserve UAPI compatibility
+for BPF_F_GET_BRANCH_RECORDS_SIZE queries with nullable buffers and
+non-zero lengths. Format-argument arrays of bpf_snprintf(),
+bpf_trace_vprintk(), and bpf_seq_printf() (where non-zero data_len with
+NULL has no valid UAPI meaning, returns -EINVAL at runtime, and is
+already rejected for literal NULL) are likewise checked when size > 0,
+leaving valid (NULL, 0) calls intact. BTF kfuncs (__nullable with
+__sz/__szk), BTF_FUNC_GLOBAL subprograms, and fixed-size
+ARG_PTR_TO_MAP_VALUE_OR_NULL local-storage helpers remain unaffected.
+
+Patch 2 adds four asm tests in verifier_helper_access_var_len.c covering
+zero-size acceptance, constant and variable non-zero size rejection, and
+the bpf_read_branch_records() query-mode compatibility case.
+
+Validation on x86-64 in QEMU (base 204d9a62039b, JIT enabled,
+CONFIG_WERROR=y, oops=panic):
+- Built the patched kernel and ran test_progs across 16 built-in suites:
+  verifier_helper_access_var_len (64/64), verifier_mem_size_reg (3/3),
+  verifier_value_or_null (11/11), verifier_jeq_infer_not_null (17/17),
+  verifier_global_subprogs (32/32), verifier_global_ptr_args (21/21),
+  verifier_cgroup_storage, verifier_kfunc_packet_access,
+  verifier_kfunc_perfmon, verifier_kfunc_prog_types (12/12),
+  perf_branches, dynptr (156/156), kfunc_dynptr_param (4/4),
+  test_local_storage, cgrp_local_storage, and task_local_storage
+  (16/390 passed, 1 skipped without hardware LBR, 0 failed; no kernel
+  WARN, Oops, or panic).
+- test_progs was built with BPF_STRICT_BUILD=0 on Clang 18 (using empty
+  stub skeletons only for 13 unselected Clang-19+ verifier sub-suites);
+  the unfiltered full suite and bpf_testmod tests were not run.
+
+Codex and Gemini assisted with patch drafting, review, test integration,
+commit messages, and validation.
+
+Xu Yunxiang (2):
+  bpf: Reject nullable helper buffers for non-zero sizes
+  selftests/bpf: Add nullable helper buffer non-zero size tests
+
+ kernel/bpf/verifier.c                         |  17 ++-
+ .../progs/verifier_helper_access_var_len.c    | 104 ++++++++++++++++++
+ 2 files changed, 119 insertions(+), 2 deletions(-)
 
 
-so why are other users of virtio_net_hdr_tnl_from_skb not affected?
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+-- 
+2.43.0
 
-> ---
->  drivers/net/virtio_net.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index dd2c41ef6fbe7..4c740b403ad1e 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -3326,14 +3326,16 @@ static int xmit_skb(struct send_queue *sq, struct sk_buff *skb, bool orphan)
->  	else
->  		hdr = &skb_vnet_common_hdr(skb)->tnl_hdr;
->  
-> +	/* Fields the helper below does not fill in must not carry stale
-> +	 * skb->cb or headroom bytes to the device.
-> +	 */
-> +	memset(hdr, 0, hdr_len);
-> +
->  	if (virtio_net_hdr_tnl_from_skb(skb, hdr, vi->tx_tnl,
->  					virtio_is_little_endian(vi->vdev), 0,
->  					false, feature_hdrlen))
->  		return -EPROTO;
->  
-> -	if (vi->mergeable_rx_bufs)
-> -		hdr->hash_hdr.hdr.num_buffers = 0;
-> -
->  	sg_init_table(sq->sg, skb_shinfo(skb)->nr_frags + (can_push ? 1 : 2));
->  	if (can_push) {
->  		__skb_push(skb, hdr_len);
-> 
-> -- 
-> 2.56.0
