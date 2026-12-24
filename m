@@ -1,69 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078847;
-	b=5ZAFHhlWF/JfZWtwZsD72aJ/iLAXJR8nr/0qaJBCQsjAY1sK3XnEmiijoWACvdqynEo7
-	 TlWUOHqqRCj0kZ+KVMp2nyfkCokHFK/B+wxcqHcBlmMhhIaG7tsMFqneUChhm213fQrrh
-	 Q/uiesZvDfg9AAJjL/ZwLEdfkytOo0hzUWLLTqoSJifMyrKSzpVbUzyzoo3CABC4Vny6r
-	 lkh0PXdEr8X9Co6q2UtKaqvaz2DpkLQJ3xpfwVY6lrbz2jciWBhfCndr8sope0eB4Bb2U
-	 HhOUgVykMEo2zfHYZnUyEsDVxr+E/nbfAMfmISm08q+Gka3A4t8vZ4GwIRcTT7q3cDA==
+	t=1798079091;
+	b=RoBF3r/nTJyN7kq2s2eAjHY4jYMXtmTIZqrP4MnGefwXxxsPCjQlEoHFcZFi34LWM94U
+	 whBwLaW1hBrcLNPIHgVwrGirYmk4wsBKZKLbYwScesRjYZcBBmX9+paBGaIyKxfFodTbo
+	 w7JoZNHbBrBY2C79vPUPhGUIW86uHFyfs1Xb+0zv5dDLR+TTqJRrjvOrUBuqmCzN23eP9
+	 0rQHyHZoI0h+Ec7YJv1S0JTRNVBiOOCv7ap5jMkP59xUCnwtIFlNd9nzapZvCf6ovvHy/
+	 Y4PHmISptPB2MM2xCxfMQoTisIqVwSbfvY/XfRMr/HY25ZapY/543bVMc7XC9dmb9iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078847;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eYxoIIiEhg1F645ieBvVH35aGBknczC/TrLp+qZ4OqA=;
-	b=3H95S8Hvuf2ihUrctSsGAThOaQi/NqhKHlyGCbInYRlpH85nsiPg+UKCViAjuYryBZ60
-	 9hUoWjGwzOwOyxwVPOOdTldFNtrZkr95yO/yolao5H/Avfz5PKBfAEkaeNFmfITtddN6r
-	 kyj0SrbrgMCMU7km6LqTBJTZYMsxWNmPi9UpFLjDrrQzvcvOgZNU5tuG1vZJmfAUnmjzi
-	 JpUaPKRxVSaKIrygw/dXjtNiS+DTGAW+m2IWeH/WKXhkY6KJrYtvFCqq9LsW/klcMQh+v
-	 lFzWVZGCJKbl0Q9eNURcpD6VPEVbBbctXN8SUniSHWTxOK0PuVZ4A0xtFJl3D4HVTfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079091;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=lKWgDBjpziD8XKoE6fkouHVwBpqmR6PrOo23ipQhnlo=;
+	b=OGyJEm3thSYGJZ089MeJZQCM5c0VJd/7ACrO8ym2zi+1A025BpoDhH7Al4f3ylmySd2F
+	 l0kHYIEDAyjCYcO08Rnw4ni4r9Hd05xnFqNIz1vceItP9kuPRJXOHFSRTd9yirZ34AoQ1
+	 fBoLFr2BU8IMtWLnK652irSO6CIW2EVnPCq0aWbQsrX99HqAivv/dTEzQirJftzfX5WLH
+	 iljaRo4zpk445HSbmFAnCHrgidUfhXwV4mk0HfFJfggUuSnuoFuJrgBHaDhvt8DoYCIF5
+	 ZCk8Fmv2Asu0BwdhSVMXDR+kbBYWrhqOolSYI8nB+zntnykqLyXaxW4JmujtSPk4/Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHVnTEKw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dzrVbtT0;
+	arc=none smtp.remote-ip=91.218.175.72
+Received: from out-72.mta0.migadu.com (out-72.mta0.migadu.com [91.218.175.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52730606A333;
-	Thu, 24 Dec 2026 02:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3613E606A31F
+	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 02:24:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3613E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHVnTEKw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD91A1F000D9;
-	Thu, 24 Dec 2026 02:20:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798078846;
-	bh=eYxoIIiEhg1F645ieBvVH35aGBknczC/TrLp+qZ4OqA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MHVnTEKwCTO4eA9OHCgrGr0smQvCD9c8jQDUq9fnkWplEfNePXIfy86e2V95yxXOJ
-	 UK69eoihTrjIKi74HH6gLbvYp+kNc8Nu/e1V8NYkPUB1g5COW2Wi6XSeZy0XEAyYEL
-	 5Ylu3KzKGKhK0dDniUwfZ/BP+CPTIPSRv4MJmcPlTlYbRXm6H4Phfp+7PKMuJEJff1
-	 pxPQ+QT968/EXtHeED1rD+MPrKQ2NHxZOQT/GzxzdQmXiTYC83lC4EgCnARpW2xjus
-	 5N//bE54oZpx/f87m1h1Mzht2mZvXHs1TRdwww2WFnM1c1leCizJvC5ONmTIP8ZznH
-	 BWoyGf1SMrtog==
-Subject: Re: [PATCH net v4 6/6] xfrm: clear encapsulation metadata after
- tunnel mode decapsulation
-From: netdev-bot+sashiko@kernel.org
-To: kyuwoncho18@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, willemb@google.com,
- horms@kernel.org, i.maximets@ovn.org, jbenc@redhat.com, ecree@solarflare.com,
- ecree.xilinx@gmail.com, jesse@kernel.org, julius@bairaktaris.de,
- hangbin.liu@linux.dev, steffen.klassert@secunet.com,
- herbert@gondor.apana.org.au, andrew+netdev@lunn.ch, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- john.fastabend@gmail.com, sdf@fomichev.me, david.lebrun@uclouvain.be,
- alex.aring@gmail.com, nhudson@akamai.com, mtottenh@akamai.com,
- aglasgal@akamai.com, m.xhonneux@gmail.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, ipsec@lists.linux.dev
-Date: Thu, 24 Dec 2026 02:20:44 +0000
-Message-ID: <179807884441.179043.6438018916671510086@kernel.org>
-In-Reply-To: <13178b0db26fe5b8c0dada9baadbfe320f0c0c00.1797722463.git.kyuwoncho18@gmail.com>
-References: <13178b0db26fe5b8c0dada9baadbfe320f0c0c00.1797722463.git.kyuwoncho18@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dzrVbtT0
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=b6A/TzAZI8BVDqEpyKLNabiJlXitq+bquuQbYON7nzw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798079089; v=1; x=1798683889;
+ b=dzrVbtT0VUZDw1KsaBJI/ksZzHHMJ7wZ3DxW8AENaT6pJWUQQt1E9vl7M5bABGY8rltOcobj
+ dTzybve5ZCvSSO0hv9Oz2CcorGHnGewWvoiZainkfWQVZbxQ3dn936QUGhNCihJtkoXr95aJucS
+ QsrczA17/J+L+OiK9VpaWFaQ=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2643d1eaa22118bf;
+	Thu, 24 Dec 2026 02:24:49 +0000
+X-Mizu-Trace-ID: 2643d1eaa22118bf
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Wed, 23 Dec 2026 21:24:39 -0500
+Subject: [PATCH bpf v3] bpf: Charge map allocations made in ->map_alloc()
+ to the creator
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -73,123 +60,140 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261223-fix-bpf-map-alloc-memcg-v3-1-1c5c20c1e9cc@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAGeCLGsC/4XNPQ7CMAwF4Ksgzxg1bkRaJu6BGNLEbSP1TwlER
+ VXvTpSpC2J8tt/nDQJ7xwFupw08RxfcPKVQnk9gej11jM6mDFTQVRAJbN2KzdLiqBfUwzAbHHk
+ 0HVZsjJBCKVVaSO3FczrN8gNSAZ5p2Lvwmv0nf4sir/7CUaBAQ8muVV1btvfBTe/1YjlmM9LRo
+ d8OJadQTaWslpUs5dHZ9/0LG+U/PwsBAAA=
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>
+Cc: bpf@vger.kernel.org, stable@vger.kernel.org, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>, Roman Gushchin <roman@kernel.org>
+X-Mailer: b4 0.13.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Since BPF maps are reparented on memcg offlining, bpf_map_kmalloc_node(),
+bpf_map_alloc_percpu() and the other map allocation helpers switch to
+the memcg saved in map->objcg, and use the root memcg when it is NULL.
+map_create() saves map->objcg only after ->map_alloc() has returned.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Everything ->map_alloc() allocates through these helpers is therefore
+charged to the root memcg instead of the creator's memcg. That includes
+the per-CPU values of preallocated per-CPU arrays and hash maps, which
+make up most of such a map. A cgroup can create per-CPU maps many times
+larger than its memory.max, and memory.stat shows no percpu usage for
+them. This was found while trying to hit the ENOMEM path of per-CPU
+array creation with a memcg limit.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Charge the current task while map->objcg has not been saved yet, as
+before the reparenting. To tell that case apart from a map created
+while BPF accounting was off, save the objcg whenever memcg is enabled
+and test memcg_bpf_enabled() in bpf_map_get_memcg() instead. Save it
+before bpf_map_alloc_id() publishes the map, so that a lookup by ID
+cannot charge the looking-up task.
 
-- [Medium] In xfrm_input() (net/xfrm/xfrm_input.c:750), the new
-  skb_clear_encap() call in the decaps branch clears skb->encapsulation,…
+A saved map->objcg is never NULL, as tasks in the root memcg get the root
+objcg since commit d5aa8c1d136e ("mm: memcontrol: return root object
+cgroup for root memory cgroup") in v7.1. Older kernels lack that commit
+and need a different backport.
 
---
+Holding a map with 1M entries of 8-byte values from a fresh cgroup on
+a 32-CPU VM, the cgroup's memory.current reads:
 
-xfrm: clear encapsulation metadata after tunnel mode decapsulation
+  map type          before (MB)  after (MB)   change
+  PERCPU_ARRAY              8.5       280.9   +3202%
+  PERCPU_HASH              48.5       321.5    +563%
+  LRU_PERCPU_HASH          80.8       353.3    +337%
 
-This commit adds skb_clear_encap() to the decaps branch of xfrm_input().
-The goal is to drop stale inner protocol and inner header state after
-tunnel, BEET or IP-TFS decapsulation, before the inner packet is
-re-injected through gro_cells. The commit message says this fixes stale
-inner_network_header offsets that MPLS push and OVS fragmentation can
-later misuse.
+Fixes: 4201d9ab3e42 ("bpf: reparent bpf maps on memcg offlining")
+Cc: stable@vger.kernel.org # 7.1+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Reviewed-by: Roman Gushchin <roman@kernel.org>
+---
+V2 -> V3:
+- Move the dependency on d5aa8c1d136e into the commit message and add
+  Cc: stable for v7.1+ (Roman Gushchin)
+- Add Reviewed-by from Roman Gushchin
 
-Closes: https://lore.kernel.org/netdev/179752402947.3147.14305599023090182482@kernel.org/
+V1 -> V2:
+- Save the memcg before bpf_map_alloc_id() publishes the map (Sashiko
+  review)
 
-> diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
-> index 5ed87d51392a5..1e7c3a52ac8aa 100644
-> --- a/net/xfrm/xfrm_input.c
-> +++ b/net/xfrm/xfrm_input.c
-> @@ -747,6 +747,7 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
->  			sp->olen = 0;
->  		if (skb_valid_dst(skb))
->  			skb_dst_drop(skb);
-> +		skb_clear_encap(skb);
+v2: https://lore.kernel.org/r/20261222-fix-bpf-map-alloc-memcg-v2-1-07b87da48434@linux.dev
+v1: https://lore.kernel.org/r/20261221-fix-bpf-map-alloc-memcg-v1-1-c21419799ded@linux.dev
+---
+ kernel/bpf/syscall.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-[Severity: Medium]
-Should the tunnel GSO bits in skb_shinfo(skb)->gso_type be cleared here
-as well?
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 91d078bb13d2d..5841b86fdb6fd 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -485,12 +485,7 @@ void bpf_map_free_id(struct bpf_map *map)
+ #ifdef CONFIG_MEMCG
+ static void bpf_map_save_memcg(struct bpf_map *map)
+ {
+-	/* Currently if a map is created by a process belonging to the root
+-	 * memory cgroup, get_obj_cgroup_from_current() will return NULL.
+-	 * So we have to check map->objcg for being NULL each time it's
+-	 * being used.
+-	 */
+-	if (memcg_bpf_enabled())
++	if (!mem_cgroup_disabled())
+ 		map->objcg = get_obj_cgroup_from_current();
+ }
+ 
+@@ -502,10 +497,17 @@ static void bpf_map_release_memcg(struct bpf_map *map)
+ 
+ static struct mem_cgroup *bpf_map_get_memcg(const struct bpf_map *map)
+ {
++	if (!memcg_bpf_enabled())
++		return root_mem_cgroup;
++
+ 	if (map->objcg)
+ 		return get_mem_cgroup_from_objcg(map->objcg);
+ 
+-	return root_mem_cgroup;
++	/*
++	 * Charge what ->map_alloc() allocates to the task creating the map,
++	 * as map_create() saves the memcg only after ->map_alloc() returns.
++	 */
++	return get_mem_cgroup_from_current();
+ }
+ 
+ void bpf_map_memcg_enter(const struct bpf_map *map, struct mem_cgroup **old_memcg,
+@@ -1682,11 +1684,13 @@ static int map_create(union bpf_attr *attr, bpfptr_t uattr, struct bpf_common_at
+ 	if (err)
+ 		goto free_map;
+ 
++	bpf_map_save_memcg(map);
+ 	err = bpf_map_alloc_id(map);
+-	if (err)
++	if (err) {
++		bpf_map_release_memcg(map);
+ 		goto free_map_sec;
++	}
+ 
+-	bpf_map_save_memcg(map);
+ 	bpf_token_put(token);
+ 
+ 	err = bpf_map_new_fd(map, f_flags);
 
-As written, a GSO skb leaves this branch with skb->encapsulation == 0
-while SKB_GSO_IPXIP4 or SKB_GSO_IPXIP6 is still set. Neither the decaps
-branch nor xfrm4_remove_tunnel_encap()/xfrm6_remove_tunnel_encap()
-touches gso_type.
+---
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+change-id: 20261221-fix-bpf-map-alloc-memcg-8ecc1417773d
 
-Other in-tree decap helpers keep these two pieces of state in step. For
-example, iptunnel_pull_offloads() in include/net/ip_tunnels.h:
-
-static inline int iptunnel_pull_offloads(struct sk_buff *skb)
-{
-	if (skb_is_gso(skb)) {
-		...
-		err = skb_unclone(skb, GFP_ATOMIC);
-		...
-		skb_shinfo(skb)->gso_type &= ~(NETIF_F_GSO_ENCAP_ALL >>
-					       NETIF_F_GSO_SHIFT);
-	}
-
-	skb_clear_encap(skb);
-	return 0;
-}
-
-bpf_skb_net_shrink() in net/core/filter.c also clears encapsulation
-"only when no tunnel GSO flags remain".
-
-Such skbs can reach this path. ipip_gro_complete() sets
-skb->encapsulation = 1 and SKB_GSO_IPXIP4. sit_gro_complete(),
-ip6ip6_gro_complete() and ip4ip6_gro_complete() do the same with
-IPXIP4 or IPXIP6. When no ipip device claims the packet, the call chain
-is:
-
-tunnel4 -> xfrm_tunnel_rcv() -> xfrm_input() -> decaps branch
-
-This is the same IPcomp IPIP state path that the commit message
-describes.
-
-Once encapsulation is 0, netif_skb_features() no longer masks the skb
-with hw_enc_features. A device that advertises NETIF_F_GSO_IPXIP4 then
-gets a TSO skb whose flags disagree.
-
-i40e is one example. i40e_tso() picks tunnel TSO from the gso_type
-bits, while i40e_tx_enable_csum() builds the tunnel context only when
-skb->encapsulation is set:
-
-drivers/net/ethernet/intel/i40e/i40e_txrx.c:i40e_tx_enable_csum() {
-    ...
-	if (skb->encapsulation) {
-	...
-	default:
-		if (*tx_flags & I40E_TX_FLAGS_TSO)
-			return -1;
-    ...
-}
-
-Take a nested IPIP-in-IPIP GSO skb, for example one built with stacked
-ipip devices and sent over veth. The xfrm IPIP state strips the outer
-layer, and the remaining IPIP packet is forwarded out such a NIC.
-
-i40e_tx_enable_csum() then takes the non-encap branch and sees
-l4_proto == IPPROTO_IPIP with TSO. It returns -1 and the packet is
-dropped. Before this patch, encapsulation=1 plus IPXIP4 still described
-the remaining tunnel consistently.
-
-In the common single-level GRO case the inner offsets still point at
-live headers, so there is no crash. The skb still leaves the decap path
-with offload metadata that contradicts itself.
-
-Could the encap GSO bits be stripped here the way
-iptunnel_pull_offloads() does it? The skb is already uncloned in
-xfrm4/6_remove_tunnel_encap(). If the mismatch is intended, could the
-commit message explain why it is acceptable?
-
->  		if (async)
->  			dev_put(dev);
->  		gro_cells_receive(&gro_cells, skb);
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797722463.git.kyuwoncho18%40gmail.com
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
