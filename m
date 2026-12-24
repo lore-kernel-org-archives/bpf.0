@@ -1,58 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105125;
-	b=p42089D2X7tLHzsrQhN4bUc0kjtA1XnCfO95joe1S95laag+RSFnDBUJu25Gn4S8F6LA
-	 /mHXK+O5jRL+1Qa7902LYIwdZsGDtV2uM4xzCcsqClXl1fnOh7MISUYHf6zyfLSjX8OD7
-	 wmnS4s7aW5WAOaLm6H81d6PJ1z8d3Dyn/UwQqI3IGM/7Pd49rIP2qDah16sU8+WJdSMmg
-	 RNxpjbPJIz6BpYNwG/DWK27lj1fP3qY3X8q9fdLXz9M+KQtNCkDd9Rx9gg5Mf6qZjMTGS
-	 LREvLpkNnDmfw7io3kMrMyn2LbJe7RtiwHLGs6e4uFh6QPbMd5BVJM4QpXEWYebkfsA==
+	t=1798109183;
+	b=S3iqKPzV5WjefhL7AFjHZ1XK/eR+RlfFl6MJplV5jz3m6o0sVjYz7+Qj3uY+R1bf5ypI
+	 9gBZyMKHHLqDgeytQVU4DZPvtO+k29/LxdrWoVW8SjoL41UIczMZ6byMLjqNjQ0VmQcXg
+	 xcYCUpYqUcKVntK3aLJUKQk6bKjSRy6Lf4Qjar1TQJq+Z5L/qqd3qKc/8LY+bhBa6lyF5
+	 LWdhZnO5ErZljfrvT0pvM3FbsJQR31/eYJ2ERpcYTIEquih8PLoHdCUjAkgImDDapRmEM
+	 I2HO2H/Ph3WjIoaJTobadNOlzE6MNt8R9pzazGilZPzO7PPY7wGRWX2u4Vpnyff16Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105125;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2b3hgIAkOdwTM8YPIz5shjz7z+53RMzJRZkyntfiy6k=;
-	b=y9LRjtjqDbmiRFpcrlZI1/q4lnmGX02lViUBulu1jAwpd5y3ymSFuuqVWYxo+Lt0pVWL
-	 FheLcR0Ix+xLD+rwXlaa9a6zN4znP7HxWFMFI5IYrK6XomsZuuJx1+xhq4oAEefoQL3Ut
-	 zMvr3+118tC4GS3sObhCRiiJs9DEc7bHu4NY8Ky5hWnNK0WKYf8h4dmFZh/SmBWM2GsNv
-	 iOCXwozB7vnWJSC7Ks6E0EUe2TpmOoE0MymnibzQ97VcLiUJuDc1+niy+pH+kGwPQlfXx
-	 k8sYcCL4Bt9XA1uA8TRI+EdLld3j4Myx7LwzwPFA7ABF4y0kS7w6EcFFt83HWo6K/hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109183;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wT5QERhYxaAY/2h4Vm2HPuUmmZ39umobu5ucP7i4PUA=;
+	b=YLT3fOHnieyB+aPjYQqP5wrwD9BKZfCyq0dZhfDtNXSpbH7q5GNHHLbR3DWDXebUxEnu
+	 mvtEMIn/yXDOjMeJGnhKDppUryrFkovogOyZMPiSmQ2sD3BtAgzmxToVogUnFMLa0cgUz
+	 +yPN52KHFkAKFxRO9/cz575Q24tUFiw8r2sQHtvNwR/rCg/EGjrAM1Rn4teI6f+6mrSth
+	 z3yiHx+zprtxp+17P/E7C9Jy4g61jUe7xB4XCGpDFSVb5zRtF+WwHgOWhim5xwoXl4p+L
+	 8Jyrf0jx+9WHvB1AB1vc9UsxV8X0zSroK7gPFR7MbljwqcSGZNAFmE2Q8/3JlqE/oGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWpybr1D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mCd9YoNn;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00686606A31A;
-	Thu, 24 Dec 2026 09:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F92606A31A
+	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 10:46:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91F92606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWpybr1D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FBF41F000D9;
-	Thu, 24 Dec 2026 09:38:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798105124;
-	bh=2b3hgIAkOdwTM8YPIz5shjz7z+53RMzJRZkyntfiy6k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hWpybr1DT0r7osRIPEm3EHZAGgT9tuOgsjS2pl7FtCx6iwdDQRCHMssBCcDA1CXvv
-	 wr/7e3s+fZOqMzV9i6DykSj35/q3mcO2TkMjew6W+S54eHtF15KPoRKFCP2bya91Nr
-	 X44XkxbucjiQ1bb/0E2upzamzbDIM0bgYnboFVRxyy7Vt19pQbhbIU7G4hLTJy2s2l
-	 QJKvYxEoBlRHqepZIyzuD24xJ3npeCV/NNHhXjTP48eMssztwxkdKD6UFSLYOmpvIa
-	 ueX3eZOiouCWJ1eQ58ryr6mmxvH4jO2BI0zD4Ffv66vbO8FYWNIe8erAdhCCKIYJ5n
-	 j6ao94EBznm9Q==
-Message-ID: <sashiko-outbox-287142@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v5 3/3] virtio_net: keep the XDP program across
- suspend
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
-Cc: virtualization@lists.linux.dev, bpf@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261223093744.5708-4-yanhaishuang@cmss.chinamobile.com>
-References: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
- <20261223093744.5708-4-yanhaishuang@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mCd9YoNn
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38ada2def17so2149061eec.1
+        for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 02:46:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798109182; x=1798713982; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wT5QERhYxaAY/2h4Vm2HPuUmmZ39umobu5ucP7i4PUA=;
+        b=mCd9YoNnqhQTI2R1sSqLxYPQJt3GIqDXXqAV2NKVDz4PBJcUo4l38/Dmg8uyCbeHO1
+         xtcaWkIQKwyLmO8ZmP5Gv72rYTh3Z1rW5vM31cpeqfsa3OeLoCXDbWwpiselpoQ4xoSr
+         cTRFtCBZjU6+sgl8+ROJcXinoYcmgQRSJFplDLA2AJvE0Bu4OPw9RZAYisMVHYxRgGB8
+         rtWji/WaMU6A72qbtFVjoZsSBwAH+QJaQGX5th9ZX8Tq/YDhFyHHw+auK+UeDRqV7zsX
+         gGkm3cwflUdb8feEAVnGGUuuchsWWqJDRlkiyO6mplEay3++OQil3qLK3fxRn+GCw96v
+         pLlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798109182; x=1798713982;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wT5QERhYxaAY/2h4Vm2HPuUmmZ39umobu5ucP7i4PUA=;
+        b=sKbJ9VlzwFqv9aL/j7DN/aslw+13bVkwEVyzGpSsLcDyqq3E2wHspp75yh4PG7KZI8
+         bsV/mu3Pa/NKLhDg67TVgrHOTUCDUcxWeoL5sSsvuciNRpoYnycLDKc36VfCFeIisKy+
+         96bzhmTzbkM4mYdbaEjNSNECa5dipGvBXTaIwbhydrdpZrP70/BcZtt8Lhe6Tw75AOE1
+         FhTSqspJGbncAKJ6fTiw3eBrXpLsj16ps6volnDCeKlluIN3sK36qLdRaZsLXEEbD/Qd
+         IDJh9yeMfJcJQPJ0ZVXxMKeY0PokBB3nqzyfks6ya2CfvizIBGxaWtFLcXmY6epZ+/7U
+         KwoQ==
+X-Forwarded-Encrypted: i=1; AL+hErGgEV0AR/3Q6lnB9ZNzAxhqKDkLTy4pmEMzasg47p5ttyDFc+OsI4PJAOA++VT3F89z2C4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFi/cJTmuVUTwmU1WRPUi8QHH/NcExzIquGzZHm2Ithm9qZ8yMI
+	opPfflnbEwcnnLLvsCEDMJhMIfbswH2fWReWIokgBDqooFvKS+rUGIGw
+X-Gm-Gg: AZFdTZf+NVUAq00Ssxm0ZT1/BBte9e3kXdLekCtNlTvbsCbqoNBanFK0Q+pZhgXS9yC
+	6TURIQvvZ+OIrWJO3bL8jS/Q4urcTcpxN4iaLgnPQ/WQOpTGjYGixgpl2oPAzcCOJZalteRa8cK
+	meAsUBcT+hVXv3v07WsgjCAKmJM1A+4L1jfuDaxN7MNxbiMIuZvO4UbV2bfiNVzcrthP4ynmi5B
+	6BFZ0th92qf+enhT3bbF904o9bqOG3KJMrfHXlnb3F+1nMg36s9DuloGPD8FbQCFzSq8qAGMOAK
+	NqBcazDudxe/kzs9gme47xq4fVBJfz/7u06d+KbEzjZCMf7gfG6WhUEoB11xaIDRykYKBwHBrq8
+	IVkRaVOfmO17XwcAQ1BrVyaRNbuSstlEYRfPcSD/5PZ7XFKFRTJhrGGYuGUw1Zp5QzrbTfr6qXz
+	qCZpTookIRx/DjG6H/wRK7fSuVSaSFhaLkcu7152rzweEgsXC1QeOyTjDOPGts8u7LmESw+ZZIS
+	L6ee1E95mvCcenq7+P/j5bQn/wKZeOriMAJcneDbfnfijLZWiXiwy6XQfgQk62OYkKCt7gXoJgN
+	OCXaqO6W74GP+8SsrXWf7fCn8NVbVxao9lRqm/YYWqf4+Q==
+X-Received: by 2002:a05:7300:d505:b0:38a:bcd5:59d with SMTP id 5a478bee46e88-38b27967c3dmr12273211eec.20.1798109181647;
+        Thu, 24 Dec 2026 02:46:21 -0800 (PST)
+Received: from MS-A2.. ([38.71.27.225])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm1460677eec.22.2026.12.24.02.46.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 02:46:21 -0800 (PST)
+From: Li Ruijian <li.richking@gmail.com>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	Viktor Malik <vmalik@redhat.com>,
+	Yuzuki Ishiyama <ishiyama@hpc.is.uec.ac.jp>,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf v3] bpf: Compare search characters as char in string kfuncs
+Date: Thu, 24 Dec 2026 18:46:09 +0800
+Message-ID: <20261224104612.3158986-1-li.richking@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -62,161 +108,115 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 09:38:43 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] virtio_net: missing synchronize_net() after
-  netif_device_detach() races XDP TX
-- [Medium] virtio_net: missing read barrier after netif_device_present()
-  in ndo_xdp_xmit
-- [Low] virtio_net: data race on curr_queue_pairs in init_vqs() and
-  virtnet_xdp_set()
---
+Plain char can be signed in a BPF program and unsigned in the kernel.
+When a program passes '\xe9' as -23, bpf_strrchr() compares that int
+with the byte value 233 and returns -ENOENT instead of 5 for the last
+occurrence in "ab\351cd\351".
 
-commit 4eb6808826801c8ad51d76c22e9619ceb166bd53
-Author: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+The other three character searches take a plain char by value, so
+they depend on how the argument is extended at the call site. Match
+lib/string.c by taking an int in bpf_strnchr(), bpf_strchr(),
+bpf_strchrnul(), and bpf_strrchr() and converting it to char when
+comparing it with a string byte.
 
-virtio_net: keep the XDP program across suspend
+Add a regression test for the last occurrence of a high-bit byte.
 
-This commit saves a reference to the attached XDP program during
-virtnet_freeze() and reinstalls it across receive queues in
-virtnet_restore_up(), while rejecting XDP transmit and attach operations
-when the device is detached.
+Fixes: e91370550f1f ("bpf: Add kfuncs for read-only string operations")
+Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Link: https://lore.kernel.org/r/DNRVTVJ1Y4WB.1ZPSVPHBDI7Y4@gmail.com
+Signed-off-by: Li Ruijian <li.richking@gmail.com>
+---
+Changes since v2:
+- Drop both JIT patches and convert the int argument to char at the
+  comparison in all four string search kfuncs (Alexei Starovoitov).
+- Keep the high-bit selftest from v2 3/3.
+- v2: https://lore.kernel.org/r/20261223054712.3047320-1-li.richking@gmail.com
 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 3885eb95dc661..5a0a4ce3eb6b0 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
+Tested with test_progs -t string_kfuncs on x86_64 and arm64 (139/139
+subtests pass).
+OpenAI Codex helped apply the review feedback and run the tests.
 
-[ ... ]
+ kernel/bpf/helpers.c                                 | 12 ++++++------
+ .../selftests/bpf/progs/string_kfuncs_success.c      |  2 ++
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-> @@ -1688,6 +1691,16 @@ static int virtnet_xdp_xmit(struct net_device *dev,
->  	return ret;
->  }
-> =20
-> +static int virtnet_ndo_xdp_xmit(struct net_device *dev, int n,
-> +				struct xdp_frame **frames, u32 flags)
-> +{
-> +	/* The queues are freed while the device is suspended */
-> +	if (unlikely(!netif_device_present(dev)))
-> +		return -ENXIO;
-> +
-> +	return virtnet_xdp_xmit(dev, n, frames, flags);
-> +}
-
-[Severity: Medium]
-Can weakly ordered CPUs reorder the loads in virtnet_xdp_xmit() ahead of
-the netif_device_present() check during resume?
-
-virtnet_free_queues() frees vi->rq and vi->sq during suspend without
-clearing the pointers.  During virtnet_restore_up(), init_vqs() allocates
-new queue arrays and netif_device_attach() publishes them with
-test_and_set_bit(__LINK_STATE_PRESENT, &dev->state).
-
-Because netif_device_present() uses unordered test_bit() and a control
-dependency does not order subsequent loads, virtnet_xdp_xmit() can
-speculatively load the stale freed vi->rq or vi->sq pointers (or
-uninitialized fields) before observing __LINK_STATE_PRESENT set.
-
-That leads to a use-after-free during resume.  Pairing
-netif_device_attach() with smp_rmb() (or test_bit_acquire()) here and
-READ_ONCE()/WRITE_ONCE() on vi->rq and vi->sq would enforce the ordering.
-
-[ ... ]
-
-> @@ -6126,6 +6182,25 @@ static int virtnet_xdp_set(struct net_device *dev,=
- struct bpf_prog *prog,
->  	u16 xdp_qp =3D 0, curr_qp;
->  	int i, err;
-> =20
-> +	/* Suspended, or the restore failed: the queues are gone, only
-> +	 * forget the program.
-> +	 */
-> +	if (!netif_device_present(dev)) {
-> +		if (prog) {
-> +			NL_SET_ERR_MSG_MOD(extack, "Device is suspended");
-> +			return -EBUSY;
-> +		}
-> +		/* Let a running ndo_xdp_xmit() finish with the old counts */
-> +		synchronize_net();
-> +		virtnet_put_frozen_xdp(vi);
-> +		vi->curr_queue_pairs -=3D vi->xdp_queue_pairs;
-
-[Severity: Low]
-Does this update to vi->curr_queue_pairs race with virtnet_set_affinity()
-during resume?
-
-In virtnet_restore_up(), init_vqs() runs before rtnl_lock() is acquired
-while netif_device_present() is still false.  init_vqs() calls
-virtnet_set_affinity() under cpus_read_lock() only, reading
-vi->curr_queue_pairs four times to compute stride, stragglers, and the
-loop bound.
-
-If an XDP detach enters this branch under rtnl_lock() concurrently, the
-unsynchronized write causes a data race and can leave
-virtnet_set_affinity() mixing old and new queue counts, skewing IRQ
-affinity and XPS mappings on the restored queues.
-
-[ ... ]
-
-> @@ -7311,6 +7387,18 @@ static __maybe_unused int virtnet_freeze(struct vi=
-rtio_device *vdev)
-> =20
->  	virtnet_cpu_notif_remove(vi);
->  	virtnet_freeze_down(vdev);
-> +
-> +	/* remove_vq_common() drops the XDP program, keep it for restore,
-> +	 * unless it was detached after the device was detached above.
-> +	 */
-> +	rtnl_lock();
-> +	if (vi->xdp_enabled) {
-> +		vi->frozen_xdp_prog =3D rtnl_dereference(vi->rq[0].xdp_prog);
-> +		if (vi->frozen_xdp_prog)
-> +			bpf_prog_inc(vi->frozen_xdp_prog);
-> +	}
-> +	rtnl_unlock();
-> +
->  	remove_vq_common(vi);
-> =20
->  	return 0;
-
-[Severity: High]
-Is a synchronize_net() missing after netif_device_detach() before
-remove_vq_common() tears down the virtqueues?
-
-BPF devmap invokes virtnet_ndo_xdp_xmit() under BH/RCU without holding
-netif_tx_lock, and dedicated XDP TX queues take no txq lock in
-virtnet_xdp_get_sq() (shared queues also check netif_device_present()
-before locking).
-
-Without an RCU grace period after netif_device_detach(),
-remove_vq_common() resets the device, detaches unused buffers, and frees
-sq->vq via del_vqs() -> vring_del_virtqueue() before virtnet_free_queues()
-runs synchronize_net():
-
-CPU0                                CPU1
-virtnet_ndo_xdp_xmit()
-  netif_device_present() =3D=3D true
-                                    virtnet_freeze_down()
-                                      netif_device_detach()
-                                    remove_vq_common()
-                                      virtio_reset_device()
-                                      free_unused_bufs()
-                                      virtnet_del_vqs()
-                                        vring_del_virtqueue() -> kfree(vq)
-  virtnet_xdp_xmit()
-    __virtnet_xdp_xmit_one(sq->vq)  <-- use-after-free
-
-This causes a use-after-free of sq->vq and vring DMA memory (or a double
-free of xdp_frame against free_unused_bufs()) when XDP_REDIRECT traffic
-from another interface is active during suspend, or on the
-virtnet_restore() failure path after virtnet_cpu_notif_add() fails.
-
-Calling synchronize_net() after netif_device_detach() in
-virtnet_freeze_down() would drain in-flight virtnet_ndo_xdp_xmit()
-callers before queue teardown.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223093744.5708=
--1-yanhaishuang@cmss.chinamobile.com?part=3D3
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index b35b37ca09f0..c0efe1cf3e0d 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -4142,7 +4142,7 @@ __bpf_kfunc int bpf_strncasecmp(const char *s1__ign, const char *s2__ign, size_t
+  * * %-E2BIG  - @s__ign is too large
+  * * %-ERANGE - @s__ign is outside of kernel address space
+  */
+-__bpf_kfunc int bpf_strnchr(const char *s__ign, size_t count, char c)
++__bpf_kfunc int bpf_strnchr(const char *s__ign, size_t count, int c)
+ {
+ 	char sc;
+ 	int i;
+@@ -4153,7 +4153,7 @@ __bpf_kfunc int bpf_strnchr(const char *s__ign, size_t count, char c)
+ 	guard(pagefault)();
+ 	for (i = 0; i < count && i < XATTR_SIZE_MAX; i++) {
+ 		__get_kernel_nofault(&sc, s__ign, char, err_out);
+-		if (sc == c)
++		if (sc == (char)c)
+ 			return i;
+ 		if (sc == '\0')
+ 			return -ENOENT;
+@@ -4179,7 +4179,7 @@ __bpf_kfunc int bpf_strnchr(const char *s__ign, size_t count, char c)
+  * * %-E2BIG  - @s__ign is too large
+  * * %-ERANGE - @s__ign is outside of kernel address space
+  */
+-__bpf_kfunc int bpf_strchr(const char *s__ign, char c)
++__bpf_kfunc int bpf_strchr(const char *s__ign, int c)
+ {
+ 	return bpf_strnchr(s__ign, XATTR_SIZE_MAX, c);
+ }
+@@ -4196,7 +4196,7 @@ __bpf_kfunc int bpf_strchr(const char *s__ign, char c)
+  * * %-E2BIG  - @s__ign is too large
+  * * %-ERANGE - @s__ign is outside of kernel address space
+  */
+-__bpf_kfunc int bpf_strchrnul(const char *s__ign, char c)
++__bpf_kfunc int bpf_strchrnul(const char *s__ign, int c)
+ {
+ 	char sc;
+ 	int i;
+@@ -4207,7 +4207,7 @@ __bpf_kfunc int bpf_strchrnul(const char *s__ign, char c)
+ 	guard(pagefault)();
+ 	for (i = 0; i < XATTR_SIZE_MAX; i++) {
+ 		__get_kernel_nofault(&sc, s__ign, char, err_out);
+-		if (sc == '\0' || sc == c)
++		if (sc == '\0' || sc == (char)c)
+ 			return i;
+ 		s__ign++;
+ 	}
+@@ -4239,7 +4239,7 @@ __bpf_kfunc int bpf_strrchr(const char *s__ign, int c)
+ 	guard(pagefault)();
+ 	for (i = 0; i < XATTR_SIZE_MAX; i++) {
+ 		__get_kernel_nofault(&sc, s__ign, char, err_out);
+-		if (sc == c)
++		if (sc == (char)c)
+ 			last = i;
+ 		if (sc == '\0')
+ 			return last;
+diff --git a/tools/testing/selftests/bpf/progs/string_kfuncs_success.c b/tools/testing/selftests/bpf/progs/string_kfuncs_success.c
+index f65b1226a81a..53b97fdb1b1a 100644
+--- a/tools/testing/selftests/bpf/progs/string_kfuncs_success.c
++++ b/tools/testing/selftests/bpf/progs/string_kfuncs_success.c
+@@ -6,6 +6,7 @@
+ #include "errno.h"
+ 
+ char str[] = "hello world";
++char str_hi[] = "ab\351cd\351";
+ 
+ #define __test(retval) SEC("syscall") __success __retval(retval)
+ 
+@@ -34,6 +35,7 @@ __test(11) int test_strnchr_null(void *ctx) { return bpf_strnchr(str, 12, '\0');
+ __test(-ENOENT) int test_strnchr_notfound(void *ctx) { return bpf_strnchr(str, 5, 'w'); }
+ __test(9) int test_strrchr_found(void *ctx) { return bpf_strrchr(str, 'l'); }
+ __test(11) int test_strrchr_null(void *ctx) { return bpf_strrchr(str, '\0'); }
++__test(5) int test_strrchr_hi(void *ctx) { return bpf_strrchr(str_hi, '\xe9'); }
+ __test(-ENOENT) int test_strrchr_notfound(void *ctx) { return bpf_strrchr(str, 'x'); }
+ __test(11) int test_strlen(void *ctx) { return bpf_strlen(str); }
+ __test(11) int test_strnlen(void *ctx) { return bpf_strnlen(str, 12); }
