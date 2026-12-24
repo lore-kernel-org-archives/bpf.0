@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798072465;
-	b=Qa+DHX+7yxuVWiZUvAnsF7BpH2HYUlvBCAdwteJTI7xokqcQgifGnXCa+ADkpIfNugf7
-	 wkiuc4CevsvLH/lDjg0Ow33zVluhvqilkidYBIMYSX+hzrl62KZ26mi+OlKaaB506ixKI
-	 iNQe/vjJxiHRTwnGz60wvoKxhPAEN/jQ1tSfGL10BQm3veGo5iMBwKBUTfNBZ4XXvaIS9
-	 jfFUttJfghEGufARj5Gns6Yv5pwod1Wm+2TOCoHpfIE40IbmCjbymHxl1SA8CDoDw8JC+
-	 c/nhJ6RU6RRVqLhooIU2OlOCk5bNoGpIWVnKwUKKsgx04VAg/Jg6kcS3ae5Luues55A==
+	t=1798074974;
+	b=2ZmRsfZCKwBn0DTUoqLC997MStPzHI402pAQYdMDp/93nvKJKzLgqE5LbQwE6VqZn317
+	 pgIHBcwh15uN7brNCiwPLXCD31zLqfWpbMQSKLCrf3c5gzemc9bSFXxPnL2G2WAhLGK1T
+	 gVRxu392HQ7hIwFtDpf/+hYtM3DKPmtsEoYdPxitDgi7ehiwwE5Z7dldB2ksE4JE65sDL
+	 9dv5fayGNWL3R5WYCRiZfPF8S+/P/zYkEWZsBDo06a7Y2HqB6T/UPhbmR/H1KLjXMZOEe
+	 ZwdTX5j3NaTdTy+NftIQdA2Fh2bivB3C4rw72DVY6D7WEF7TfcGDrF3fzpSyJqvNSWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798072465;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=F3GRTFLU2bUmJGnjNaCfhJrOoWcf9oeGu08Onzeb2lk=;
-	b=n39BHFVWr7+7QCclUPtM4lnNaZm4YeSBNeiCIxL4XjvbIKpDD5gLywImHZQ0DU5K+ynX
-	 BNhtlXoXpyYbgtab8NwGw36NpbD4o2/EOe/MLCEXHeGYfUB7X7ZHxMdTbFfqaKl8M/9Sc
-	 dayKDPIKJDzKOQ52Nnc/4+/JA/mfLEvrMCWHLqq1HEgSdO8YR/5rL+KVIg7aLNcUWeRpw
-	 eAqG6cXQU+aQdPmNJFi8wmSbcGXdHe/Uy5OUbHEdl2l8xSRNC2sD6eCBWvxvat4OqNhZa
-	 NcNb867zulp8Q5Kwfp0f4pz0VpJLNviW8afdJolcsBfAUMr5Il8FWxaDUST7PVzV6bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074974;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=UZaF2VmhBa+++P7d9RnbwYYJe+uN7o5Y3dMrYR0iTAU=;
+	b=md3MbQBXT+7lAHHHFZlblBKAhsEnwR6m3l4U1UzZGO+1rKjmNCnE5yJlfkuy8nrlfSGg
+	 tTtyOYeiO2HRjf+xIaN2LLq3PBh0yxrKT/EP1SjFBt94DcsL4IzKLwv2EKBHg2EnwP/zb
+	 +RMM0PB7/b1Vo1ItQmfYRs83+wEDNy0W38eRQx8rwrQVbZ1dQyjbdS7GEhljBhJS/WaH1
+	 XSqtybAFQVpYb5S+EBq6rLxfgPpn/EwhLgYTHEBC6+o1d1yAudiPkaSF36xYkWAjI8agl
+	 xLs+Z8PzmLTpbINAB3khvkWrLZNmtpgXVB8CB4+gQ5xjaCrQuIcZtlbOhOhHT07rauA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW4xZ1rd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMfP6ztt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F65606A31A
-	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 00:34:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549A1606A334
+	for <bpf@vger.kernel.org>; Thu, 24 Dec 2026 01:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW4xZ1rd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6242D1F000D9;
-	Thu, 24 Dec 2026 00:34:24 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMfP6ztt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5DE1F000DC;
+	Thu, 24 Dec 2026 01:16:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798072464;
-	bh=F3GRTFLU2bUmJGnjNaCfhJrOoWcf9oeGu08Onzeb2lk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IW4xZ1rdoLyWjGT8zSlraW/nhCMUyfvgT9q30Lw+GC8drAQLlC6D0FCpZhu0NGWKt
-	 mP2QUCqhV0JHynzx01p56yXEiUlWD+IhsMFODD/7mAHtlSqjsPjlwPZ2f/GmR1RiU6
-	 iwHtjgKftebrx621tFh8q8v3nACFeQs7B+YUcO861MEx0/07hrXQ/rTN7nntk4pN1E
-	 szy8IrXIRrKD70gCFnhx1lQISl7Qk/PWyVoEsFfYpTtjpY88IafP6gU/gD+HR7DDBa
-	 Lmptm+oDsniM/PWw6+NkMOXEoVnClSlfjY/yxJBAm1018XpRhL35JaMnDiEVcdYFe0
-	 y1JSve+NHIT7A==
-Message-ID: <sashiko-outbox-286675@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 8/8] net: ethernet: mtk_eth_soc: gate TX on
- per-MAC DMA ownership
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gleb Pesin" <dormancygrace@gmail.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-8-1d01af3e6104@gmail.com>
-References: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
- <20261223-mtk-eth-resource-fixes-v3-8-1d01af3e6104@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798074973;
+	bh=UZaF2VmhBa+++P7d9RnbwYYJe+uN7o5Y3dMrYR0iTAU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=hMfP6ztt4S+o/FcpiYeqnolbYPp0smLg54Fq95ZXZDoRM8oIvEIrWbWxzd/GnpYjI
+	 dRoxAVWzBsAe+OpADAovzpIil3kQ6uau8wqAQOdJbyts8nvVT7g9Kv1QHKbWGCa3G4
+	 +d2do8lbFgydYRe733CBWUFmZHjXQB49Wi7nFCcXjRx9+h2G1FC1pVnFeLae6WGRk0
+	 xWC/JtfsupKWdkqxiqjpj8qTQfit4gXqJXlBsbWrrJhChA8iiEx5hSXBrvIBOOLQaB
+	 ABejyKtj33Ioi/j3ethCC5yO/cLMgTyOlcYKI2aXh1vAn0B3kduf+JqeZUBYI4cYXq
+	 5FM/9lhqy572Q==
+From: Roman Gushchin <roman@kernel.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Alexei Starovoitov <ast@kernel.org>,  Daniel Borkmann
+ <daniel@iogearbox.net>,  John Fastabend <john.fastabend@gmail.com>,
+  Andrii Nakryiko <andrii@kernel.org>,  Eduard Zingerman
+ <eddyz87@gmail.com>,  Kumar Kartikeya Dwivedi <memxor@gmail.com>,  Martin
+ KaFai Lau <martin.lau@linux.dev>,  Song Liu <song@kernel.org>,  Yonghong
+ Song <yonghong.song@linux.dev>,  Jiri Olsa <jolsa@kernel.org>,  Emil
+ Tsalapatis <emil@etsalapatis.com>,  Ihor Solodrai
+ <ihor.solodrai@linux.dev>,  Roman Gushchin <roman.gushchin@linux.dev>,
+  Shakeel Butt <shakeel.butt@linux.dev>,  bpf@vger.kernel.org
+Subject: Re: [PATCH bpf v2] bpf: Charge map allocations made in
+ ->map_alloc() to the creator
+In-Reply-To: <20261222-fix-bpf-map-alloc-memcg-v2-1-07b87da48434@linux.dev>
+	(Qiliang Yuan's message of "Tue, 22 Dec 2026 04:13:55 -0500")
+References: <20261222-fix-bpf-map-alloc-memcg-v2-1-07b87da48434@linux.dev>
+User-Agent: mu4e 1.14.2; emacs 30.2
+Date: Thu, 24 Dec 2026 01:16:13 +0000
+Message-ID: <7ia4ld5fxyua.fsf@castle.c.googlers.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,118 +67,59 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 00:34:23 +0000
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] net: mtk_eth_soc: mtk_tx_stop() re-wakes TX queues on
-  NETDEV_TX_BUSY
-- [Medium] net: mtk_eth_soc: mtk_poll_tx() takes page_lock before
-  checking free_count
---
+Qiliang Yuan <qiliang.yuan@linux.dev> writes:
 
-commit da269cfdbe366a81b1554657586e1e28ed9e40c6
-Author: Gleb Pesin <dormancygrace@gmail.com>
+> Since BPF maps are reparented on memcg offlining, bpf_map_kmalloc_node(),
+> bpf_map_alloc_percpu() and the other map allocation helpers switch to
+> the memcg saved in map->objcg, and use the root memcg when it is NULL.
+> map_create() saves map->objcg only after ->map_alloc() has returned.
+>
+> Everything ->map_alloc() allocates through these helpers is therefore
+> charged to the root memcg instead of the creator's memcg. That includes
+> the per-CPU values of preallocated per-CPU arrays and hash maps, which
+> make up most of such a map. A cgroup can create per-CPU maps many times
+> larger than its memory.max, and memory.stat shows no percpu usage for
+> them. This was found while trying to hit the ENOMEM path of per-CPU
+> array creation with a memcg limit.
+>
+> Charge the current task while map->objcg has not been saved yet, as
+> before the reparenting. To tell that case apart from a map created
+> while BPF accounting was off, save the objcg whenever memcg is enabled
+> and test memcg_bpf_enabled() in bpf_map_get_memcg() instead. Tasks in
+> the root memcg get the root objcg, so a saved map->objcg is never NULL.
+> Save it before bpf_map_alloc_id() publishes the map, so that a lookup
+> by ID cannot charge the looking-up task.
+>
+> Holding a map with 1M entries of 8-byte values from a fresh cgroup on
+> a 32-CPU VM, the cgroup's memory.current reads:
+>
+>   map type          before (MB)  after (MB)   change
+>   PERCPU_ARRAY              8.5       280.9   +3202%
+>   PERCPU_HASH              48.5       321.5    +563%
+>   LRU_PERCPU_HASH          80.8       353.3    +337%
+>
+> Fixes: 4201d9ab3e42 ("bpf: reparent bpf maps on memcg offlining")
+> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+> ---
+> V1 -> V2:
+> - Save the memcg before bpf_map_alloc_id() publishes the map (Sashiko
+>   review)
+>
+> v1: https://lore.kernel.org/r/20261221-fix-bpf-map-alloc-memcg-v1-1-c21419799ded@linux.dev
+>
+> This relies on tasks in the root memcg getting the root objcg, which
+> came with d5aa8c1d136e ("mm: memcontrol: return root object cgroup for
+> root memory cgroup") in v7.1. Kernels before v7.1 need a different
+> backport.
+> ---
+>  kernel/bpf/syscall.c | 22 +++++++++++++---------
+>  1 file changed, 13 insertions(+), 9 deletions(-)
 
-net: ethernet: mtk_eth_soc: gate TX on per-MAC DMA ownership
+Reviewed-by: Roman Gushchin <roman@kernel.org>
 
-This commit gates SKB and XDP transmit paths and TX queue wakeups on
-per-MAC DMA ownership under eth->page_lock, and pairs barriers between
-queue stops and TX completions.
+Please, add Cc: stable@vger.kernel.org # 7.1+
+and/or move the dependency above --- to not miss it during the stable backport.
 
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/et=
-hernet/mediatek/mtk_eth_soc.c
-> index 5036512090715..1917912217894 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-
-[ ... ]
-
-> +static void mtk_tx_stop(struct net_device *dev, struct mtk_tx_ring *ring)
-> +{
-> +	netif_tx_stop_all_queues(dev);
-> +	/* Pair with mtk_poll_tx() so a concurrent completion cannot
-> +	 * miss the stop while we miss the newly freed descriptors.
-> +	 */
-> +	smp_mb();
-> +	if (atomic_read(&ring->free_count) > ring->thresh)
-> +		netif_tx_wake_all_queues(dev);
-> +}
-> +
->  static netdev_tx_t mtk_start_xmit(struct sk_buff *skb, struct net_device=
- *dev)
->  {
->  	struct mtk_mac *mac =3D netdev_priv(dev);
-> @@ -1815,12 +1826,13 @@ static netdev_tx_t mtk_start_xmit(struct sk_buff =
-*skb, struct net_device *dev)
->  	 */
->  	spin_lock(&eth->page_lock);
-> =20
-> -	if (unlikely(test_bit(MTK_RESETTING, &eth->state)))
-> +	if (unlikely(!mac->dma_user ||
-> +		     test_bit(MTK_RESETTING, &eth->state)))
->  		goto drop;
-> =20
->  	tx_num =3D mtk_cal_txd_req(eth, skb);
->  	if (unlikely(atomic_read(&ring->free_count) <=3D tx_num)) {
-> -		netif_tx_stop_all_queues(dev);
-> +		mtk_tx_stop(dev, ring);
->  		netif_err(eth, tx_queued, dev,
->  			  "Tx Ring full when queue awake!\n");
->  		spin_unlock(&eth->page_lock);
-
-[Severity: High]
-Can mtk_tx_stop() re-wake the TX queues here and return NETDEV_TX_BUSY
-with the queues still awake?
-
-mtk_tx_alloc() sets ring->thresh to MAX_SKB_FRAGS, while mtk_cal_txd_req()
-returns up to MAX_SKB_FRAGS + 1 for non-GSO skbs and more for GSO skbs.
-When ring->thresh < free_count <=3D tx_num, mtk_tx_stop() sees
-free_count > ring->thresh and immediately wakes all queues.
-
-Returning NETDEV_TX_BUSY with awake queues makes sch_direct_xmit()
-requeue and retry the same skb in a tight NET_TX_SOFTIRQ spin loop on
-eth->page_lock, and keeps dev_watchdog() from detecting a stalled ring.
-
-Passing the required threshold (max_t(int, ring->thresh, tx_num)) to
-mtk_tx_stop() avoids waking the queues before enough descriptors are free.
-
-[ ... ]
-
-> @@ -2597,9 +2619,14 @@ static int mtk_poll_tx(struct mtk_eth *eth, int bu=
-dget)
->  			  &dim_sample);
->  	net_dim(&eth->tx_dim, &dim_sample);
-> =20
-> -	if (mtk_queue_stopped(eth) &&
-> -	    (atomic_read(&ring->free_count) > ring->thresh))
-> -		mtk_wake_queue(eth);
-> +	/* Pair with mtk_tx_stop() after returning descriptors. */
-> +	smp_mb();
-> +	if (mtk_queue_stopped(eth)) {
-> +		spin_lock(&eth->page_lock);
-> +		if (atomic_read(&ring->free_count) > ring->thresh)
-> +			mtk_wake_queue(eth);
-> +		spin_unlock(&eth->page_lock);
-> +	}
-> =20
->  	return state.total;
->  }
-
-[Severity: Medium]
-Should mtk_poll_tx() check atomic_read(&ring->free_count) > ring->thresh
-before taking eth->page_lock?
-
-Only mtk_poll_tx() on the single eth->tx_napi instance increments
-ring->free_count, while concurrent TX paths only decrement it.  If
-free_count <=3D ring->thresh before locking, it cannot rise above
-ring->thresh while waiting for eth->page_lock.
-
-Taking eth->page_lock whenever a queue is stopped contends with
-mtk_start_xmit() and mtk_xdp_submit_frame() on partial completion batches
-and mixed SKB/XDP workloads.  Checking free_count > ring->thresh before
-locking, while keeping the check under the lock, avoids futile takes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-mtk-eth-re=
-source-fixes-v3-0-1d01af3e6104@gmail.com?part=3D8
+Thanks!
