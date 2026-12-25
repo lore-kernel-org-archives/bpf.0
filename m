@@ -1,54 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798233347;
-	b=QSSrZPdQK1Qg8BE0HlIrFZtfXolKXmv5YOZXyE7LC8dXHXRk9ySPpYBnLVuMol1qjK1N
-	 ihzU0c8ah1qG5JearsjkbIiG2SLgHOhbdMX7MgDopTtQG1q6JqmR0o+W6duea6bpEg3rq
-	 rU4LxquEUWDMqsWcWmkBwsNpdV/pK5qCzdpJ+f5eXwPlpplGUc0U4JvsaOljjfvM6846z
-	 HAS/vWIyStSXuQIyDd3/fvua2AKFq9w+cFRrQFRzMxpiwfb4rh0zYVA3yxQW5cJdxIV83
-	 QD5magX0KPUWRLs54XS1xTDdKXws/9cUXnzn64jSVXDOBlp9I70SUfM/9CrcH/O8dNA==
+	t=1798235362;
+	b=ti50aF00UCu+GiaqWwUAiYY3hlFM3QYU0WnHdteF9IyqsggPk7EPQK0z5UFYj1iDki9q
+	 5BHJgZS0bqpAneMES+QQVyhweAud9R38hPK5GZbryj7lmyRyORS12GU29aRR06Y2JNi0z
+	 PoG2xukO9zoM6jzwNhpERehoKkSq9jkGC3RnFll82ry93laL+gDGb0U4Fmzwzk/C0cfu4
+	 DLAor0nRIhX/VdZV0kNBZXEzg5xNtutlrM8prT1KIBGHFzchmuBujTZB43JF41VD6THyc
+	 nlD4NlUv/bUVBu5rd+l8fCYYRYjqxcC2zAiXzYr0NYmaIQbgmHRDNwk3B0EB9YG+d4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798233347;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=xrM5SdT9l3bBHhU8A0+LO89ETQSx6sgLNYg0pCpKrRA=;
-	b=imE5WgRm63Sy7x0UTCRu/nKqCWFgq32Fm4e7R0aD4PTMDoO/6MQc2wZAjnXdHnvfmnhS
-	 3Iu3COLDPVlt/jtnYNgmGvyrCQR7EMGqaydwngLZrm0+TCXUFKfz6MDlSqmEZnjx9qier
-	 afVkZ3P10BYwHBnE/3a8o+dHDjvF4vLM49tqKFBy5le95Vy71JfwFbPX2H4v07B/fLy+V
-	 eiGdf7K+lp/cjNDkK+Jeopb1VvvTH++yACo/fVuxR27eaw3u77WvNpcptvn5ngsFMfbec
-	 pQOQqG5hfvUwkR9KfXfbf+TqmcOLZB437JUWB4DO1I8yn317ADUCBbLH4Dq1zRrIDrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798235362;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wiXdfZ6XTcyCGnCXdSHFszW/07xzpyfFA3YXibVTYVI=;
+	b=PWRCzt82cnNgxz188Fs9OoHJU0G+g0VttYq8450z0QOxR8CWA4LIu3Z6Bo/iHsA+ozzT
+	 WBRF6tMptYrkCLV0LhnPx6COXFNCwf083iVBwu9+MGCo0rUsSkRpfWV1ZhhkPvrE4mxrv
+	 mKdhQY42dtTKEuspaZsbp/EwrfF4WrUmISHBIAIe5BzPKr0t6LEIW39Pp575vCb7fQDur
+	 xvpHILnnJPX6Ggw5q8rZKMpiahnz7jy0YkkGRWvwN7fmZ2fwN/3RaxWy00o0zJad945tf
+	 JzZHSBJg3Wpvqe23MvD+uFApiHLK461dBUCANGqvbbSeyCCe6eek4jE+hFBwai/H1kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jr+BwhWJ;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C8A606A31F
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 21:15:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C8A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-86667e950fcso811528a34.0
-        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:15:47 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C253C606A31F
+	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 21:49:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C253C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jr+BwhWJ
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so1268456b3a.2
+        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:49:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798235361; x=1798840161; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wiXdfZ6XTcyCGnCXdSHFszW/07xzpyfFA3YXibVTYVI=;
+        b=Jr+BwhWJr3Sb68Hxiz8xoCDkAf4VFrcppXHHmHawxAnsKObIqPhOrvepDIRtllaWJ4
+         JE0DaTA+g/t1+TsgtQvb24Ep2JNi6OQF2VO3DfAB1LIfFro/NEWpujhP1WQcnVNGGB/X
+         vstNkP3MrLOJxfKEvDN2d3JBiDYHFlJewzhTnIWkYPj4z6yDxaOOEl/PxozDzPqiT87l
+         2XYRH2YT+CcfaasMSm48w0WPaakYao7O+J4UVxQJ/bY4IqEQ7XSQ8I1zyokxBoKsiibw
+         nasV2NvzuGqMwF3VSDQrsvRnCZ8L+WAU5WCcZPEoZSvTidjSTTe3XCwJI7VIBW43109r
+         AyBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798233346; x=1798838146;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=xrM5SdT9l3bBHhU8A0+LO89ETQSx6sgLNYg0pCpKrRA=;
-        b=XxjhqiVwzK/RMhncJ+mH6NFELoyvM705aG/Rd/GmWIk2D0GmfSmDJ3Ej1qah9u6PgC
-         PxgZF57Fsa5JkSg7qPbMU90jiGtDIx+u4X7hrmYuzC9qqUtsdg5JKADDmq8hn+/XO2Ux
-         4Ifpfo8fQJrYCMwWPOLsUiaHTLLmVeb9wB/ZGthRREY3TItuM0o/kvq0LWD+SJUi0vdf
-         uBt2nYtvxXQtg6jhQ1qkEbr98nKLSmdmvDaOmbKIAh06/JwOahc1RBxBC1EcIhC3dvFN
-         kBqoYK6dP0lWlI9Dr7lxWfqH0zrXNOOEbXPlrI/NKoQhUxyu72RBC8z5bvmo1dc4feXn
-         wj0w==
-X-Forwarded-Encrypted: i=1; AL+hErHsGF9VbE5V8Ovf10oLD5b+lyh6FOMQHRS13oMrYvO+WJTm8iMUZyWPNsJIEJsdr8GONEA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0NFrdd4AhWhesuRtIDFHV/yP7IPTWEVrr6oRDMOyb3IJi/fv2
-	xx7K9IuJsdt4fzkZN7FwxGNvEVzuc1Q4++x41FrIeZF0OmbTzJLkmAcaZZc5qbU1zCUsImgKfnq
-	FyI5VeP1HVhMlAOpDawh8FxVIASvFiaZGM5UHwkpJ0rC+X3nDCtYgETiNIUM=
+        d=1e100.net; s=20260707; t=1798235361; x=1798840161;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wiXdfZ6XTcyCGnCXdSHFszW/07xzpyfFA3YXibVTYVI=;
+        b=Wv7c6mkFo25Wt4HU2gBAHsn0jf6QsybupEuqRpSeEvgb/FK4+ehrdbGKc6m5zBtiXk
+         5V+SqhaMTTvjiKPQPu0Zy+N2aWhEnarX+5jHRfABW0ztazNjFjTtnoTe0Q0n6A24b8Jl
+         SdbAZCb1E3OJn6LHjPT1muPo+F4oL/xMkM7dPgBP3aPiuduspscH1PrHRQxFSBYCbITq
+         5ZW/Iu9odSo4mI7OiO0IceF+fF2Ct9iLZjPlK9MxVNxe86bX0SfB3HLOo0w6g8innkJm
+         2y4wqweknYdYQQh7N6TD/Ox+8C4CwBI7m/fIOB9I2PoactT/t/AHf2CEb4ydH7IHr8Vi
+         eDSQ==
+X-Gm-Message-State: AB4q+uF3pV1l8vR9tdCQX+Ca2ojfSG4SBHhLNSyuKJQejPRUr5t8+Ca2
+	o7pL0gaSSNvDFXAYEaAPyBcLFbYKk324em0q5kETq3qKZwOFI4QQ1Ad0A+ujU451
+X-Gm-Gg: AZFdTZdL/++yJoWU2znAE15XbF32rdfRpu8RVvEPRB+8GW/wK4qZlRlcDmvhBAHT7Wn
+	ufn8MmtnoY7LiyOCZLKLRlTuLLXTsQGLAf2yTgYmIlhgp8NpxJr8tu7/nsxDTZnGkwD508u+CC8
+	IJ8NWkrsCcKQ8pSOV2Dmo5JybB+NsaYHPPv3AXY8XfQKe0CV2Hvy4r1lpg6mGimAdZ+ngF3Hda0
+	f+iR7mRpDLygwZQ1CbOM6V6SIIRc2C52VAkdvGfB0TXoir49zSgpmu8j6lMRlYWWTzDmdvyKW/t
+	eeQI6bpY7B+5j9H0xHZJdmjdpViNAYJ7HL6tgh05G1B8Qzjmfb4vc0JTt9rbzypVoG0Ps1FOtMH
+	DKb6ZT5PpPjP+BFHnYLCqtr58iDdu3F7jPj3gAWiQS1NIVfdCDvvQoLEfOuvAbqU/IFeefwyZab
+	Q3ohr3kGGh8OkzNCc9ND2O0Va2Wry3grQ8tva4RuHlCFzIOfV5Yns5KKf6Zf9izKO4z2QIDhk81
+	p1KeS8ph9ya7mGNh0Bnn1T/RPYU9rCAGPOyXGOyKlQXWO1ocjRJQK3/DqsnQBTnZT9KbhBUx8Pj
+	Wj9l3nSwDce4ldiQGecOJ1850XIdu2da4tagErwfCCoNmAuH+v9+R0vRYV+S1ldgQY8H1KuoyXD
+	P5tUv6lCr6qS6N7GQExRtcru+tzW1vmIxduf05nOIxd4Gyw67cxfjJf1tgg==
+X-Received: by 2002:a05:6a00:999:b0:8e1:2adb:635e with SMTP id d2e1a72fcca58-8f274e281dbmr10921984b3a.47.1798235361105;
+        Fri, 25 Dec 2026 13:49:21 -0800 (PST)
+Received: from swarn-linux.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628e3edsm15680415b3a.45.2026.12.25.13.49.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 13:49:20 -0800 (PST)
+From: Swarn Priya <priya13swarn@gmail.com>
+To: bpf@vger.kernel.org
+Cc: eddyz87@gmail.com,
+	ast@kernel.org,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
+	regressions@lists.linux.dev
+Subject: [REGRESSION] bpf: map value access with negative constant offset rejected since 7.1
+Date: Fri, 25 Dec 2026 13:48:50 -0800
+Message-ID: <20261225214850.419544-1-priya13swarn@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,128 +96,76 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:30a6:b0:572:d0fb:ae5f with SMTP id
- 5614622812f47-5899d8b0dddmr10952028b6e.22.1798233346437; Fri, 25 Dec 2026
- 13:15:46 -0800 (PST)
-Date: Fri, 25 Dec 2026 13:15:46 -0800
-In-Reply-To: <6b2c1623.eb87b31e.378437.0012.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2edd02.4e65ba38.df62d.021e.GAE@google.com>
-Subject: Re: [syzbot] [bpf?] KMSAN: uninit-value in check_ptr_to_map_access
-From: syzbot <syzbot+b91a44b39eb17d062f5c@syzkaller.appspotmail.com>
-To: andrii@kernel.org, ast@kernel.org, bpf@vger.kernel.org, 
-	daniel@iogearbox.net, eddyz87@gmail.com, emil@etsalapatis.com, 
-	ihor.solodrai@linux.dev, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kafai@fb.com, linux-kernel@vger.kernel.org, martin.lau@linux.dev, 
-	memxor@gmail.com, omermetekaya0@gmail.com, rdna@fb.com, song@kernel.org, 
-	syzkaller-bugs@googlegroups.com, yonghong.song@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-syzbot has found a reproducer for the following issue on:
+Hello,
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=103941ff980000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=460eede322bee63d
-dashboard link: https://syzkaller.appspot.com/bug?extid=b91a44b39eb17d062f5c
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: i386
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=16b2014b580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=17c95f9b580000
+I found a BPF verifier regression introduced by commit 022ac0750883
+("bpf: use reg->var_off instead of reg->off for pointers"), which first
+appeared in Linux 7.1.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/299566f4ffac/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/28298482c882/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/75e07973354a/bzImage-a79543c1.xz
+The verifier rejects the following memory access, where r7 initially
+points to the beginning of a map value:
 
-The issue was bisected by AI to:
+  r7 += -8;
+  *(u64 *)(r7 + 8) = r1;
 
-commit 41c48f3a98231738c5ce79f6f2aa6e40ba924d18
-Author: Andrey Ignatov <rdna@fb.com>
-Date:   Fri Jun 19 21:11:43 2020 +0000
+The actual memory access is at offset 0 and is therefore within the
+bounds of the map value.
+The verifier reports: "R7 unbounded memory access, make sure to bounds
+check any such access".
 
-    bpf: Support access to bpf map fields
+Reproducer (XDP; map "scratch": array, 1 entry, value u64[100]):
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=1b4e9fee-b7d8-487f-9074-db0c3e205797
+   0: r1 = 0
+   1: *(u32 *)(r10 - 4) = r1
+   2: r2 = r10
+   3: r2 += -4
+   4: r1 = scratch ll
+   6: call bpf_map_lookup_elem
+   7: if r0 == 0x0 goto pc+4
+   8: r7 = r0
+   9: r7 += -8
+  10: r1 = 1
+  11: *(u64 *)(r7 + 8) = r1
+  12: r0 = 2
+  13: exit
 
-AI-generated root cause summary:
-In check_ptr_to_map_access() (kernel/bpf/verifier.c:6914), the local variable
-`u32 btf_id` is declared uninitialized and passed to btf_struct_access() at line
-6955. When a BPF program reads a scalar field (WALK_SCALAR -> SCALAR_VALUE) or a
-pointer to a non-struct field (WALK_PTR_UNTRUSTED -> PTR_TO_MEM) from a
-CONST_PTR_TO_MAP register, btf_struct_access() returns without writing
-*next_btf_id. check_ptr_to_map_access() then passes the uninitialized btf_id by
-value to mark_btf_ld_reg() at line 6960, triggering a KMSAN uninit-value report
-under CONFIG_KMSAN_CHECK_PARAM_RETVAL=y even though mark_btf_ld_reg() ignores
-btf_id for all types other than PTR_TO_BTF_ID.
+Verifier log on bpf-next 204d9a62039b:
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b91a44b39eb17d062f5c
+   9: (07) r7 += -8              ; R7=map_value(map=scratch,ks=4,vs=800,imm=-8)
+  10: (b7) r1 = 1                ; R1=1
+  11: (7b) *(u64 *)(r7 +8) = r1
+  R7 unbounded memory access, make sure to bounds check any such access
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+b91a44b39eb17d062f5c@syzkaller.appspotmail.com
+It looks like the problem is that the negative offset (-8) is now
+included in the register's unsigned bounds, resulting in a very large
+unsigned value. Before the commit, the constant offset was combined with
+the instruction offset before checking the memory access.
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 41c48f3a9823 ("bpf: Support access to bpf map fields")
+I tested the same programs on the following kernels:
 
-=====================================================
-BUG: KMSAN: uninit-value in check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
- check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
- check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
- check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
- do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
- do_check_block kernel/bpf/verifier.c:23295 [inline]
- do_check kernel/bpf/verifier.c:23429 [inline]
- do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
- do_check_main kernel/bpf/verifier.c:24892 [inline]
- check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
- check_pass kernel/bpf/verifier.c:25186 [inline]
- do_check_all kernel/bpf/verifier.c:25456 [inline]
- do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
- bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27992
- bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
- __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
- __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
- __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
- __ia32_sys_bpf+0x110/0x310 kernel/bpf/syscall.c:6883
- ia32_sys_call+0x2c9d/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:358
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+(1) Linux v7.0: accepted
+(2) ed20a14309e0 (parent of the above commit): accepted
+(3) 022ac0750883: rejected
+(4) Latest tested bpf-next (204d9a62039b): rejected
 
-Uninit was stored to memory at:
- check_ptr_to_map_access+0xe58/0xec0 kernel/bpf/verifier.c:7456
- check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
- check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
- do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
- do_check_block kernel/bpf/verifier.c:23295 [inline]
- do_check kernel/bpf/verifier.c:23429 [inline]
- do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
- do_check_main kernel/bpf/verifier.c:24892 [inline]
- check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
- check_pass kernel/bpf/verifier.c:25186 [inline]
- do_check_all kernel/bpf/verifier.c:25456 [inline]
- do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
- bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27992
- bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
- __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
- __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
- __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
- __ia32_sys_bpf+0x110/0x310 kernel/bpf/syscall.c:6883
- ia32_sys_call+0x2c9d/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:358
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+This pattern is also generated by Clang when compiling ordinary array
+loops.
 
-Local variable btf_id created at:
- check_ptr_to_map_access+0xc8/0xec0 kernel/bpf/verifier.c:7410
- check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
+During my testing, I found 21 affected Elastic BPF programs per target
+configuration (63 compiled programs across three configurations).
+Elastic has already run into this on real kernels: they changed their
+code to avoid it in https://github.com/elastic/quark/pull/360 ("fixes
+kernel 7.1.2+"), without reporting it upstream.
 
-CPU: 0 UID: 0 PID: 5983 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
+I would be happy to send the constant and variable offset cases as BPF
+selftests.
+
+Claude (Anthropic) assisted with the analysis; I verified the results
+myself.
+
+#regzbot introduced: 022ac0750883
+
+Thanks,
+Swarn Priya
