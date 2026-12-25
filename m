@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798209945;
-	b=GKl01FaiRoZGHxL1jG6kWlTmY+7al28HfBwnRJixmSJhUMinu69BNM0L658ebTqNOslP
-	 0djUaVvWxQVPPRjFY4AnouiCkMze53SdnKbm8bVPjwYHKYkBYCKj9jl2kH7nvUxRAm3as
-	 6pEwbNhyUPu23hUAQWLt0P/qgO2x2uTCWTmN6u/Ly13yxZRimAlpwO5F6TI2eMAsOVXdN
-	 rE7DBOJe9eOOPksxiCYpi5hQFQzOYG8PSPgocy1GQ7a/Zd/NIvbD3n9X6eNseZcJ+oWGF
-	 ET1MO8iBxdLERBdyPIt/4sUcgWcVcVN7u0eWIRhpVjS1/fu437An8iaFQH//g+1Ydhg==
+	t=1798209949;
+	b=yDCFKtQNblgrknpNolcsz4ObT7IKZeGLLHnY38BdPeIhvLywjcxVFYXGLU4YlieBAIi2
+	 db3sBrpnVvdZrKFEYd+FuAT7skn/odrIN++oNDWnbW/xEsruinFLbOLf8uedGfynLVCXx
+	 DGcFK6UFEYltwctFn445Vs6Y/xqu9KB64XqZGwVl6og21e3lZpf1iPnz0CKGJn3MAE5ty
+	 TeygrBqV3GTgyMQWpUYd83kOODUh4tjRtgmH1gbd/t1sLn3S41XTRTVWKjM4TG5x6bIb8
+	 5VBBIG1iyfk390dcbbqobq1OQCXbcwadwCYiJusFONOQQW/Fl7vk0R+dPa53SgqUXTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798209945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798209949;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TkVeMXdFgcoQWZRI5+kM1SHpEH+MzhevE+6+8HS75PY=;
-	b=SnpNoERRacAnXfhaBN4zyiizIvcozvFwvtw6ZW0zksO5dgdqEduCjKViiootr5UL5/wL
-	 UWuffS/bxsDyiyFt2MY5lrOXDe2XSQLN7xGCmJmdQlB9VjPj0+DL7AmrnvzTPiphOUJdk
-	 Xjdx+3qlJNAMyXTeZoFxwDIy099viyMOJ5vbFGOTbfpz2d/6TJxkiU/lHQHXdh1bkcGY+
-	 /R5PSKqxnZqWHN4Fu7KGdI9ODNUq0wICucZcL3G0YCDLpzKAHJ2Z0VQPzjaNB8Qk65Gkb
-	 q1Rnw08UTcrxTyD3V+Zb27WfMHV26K840+XX876g44Va89YHWPDHBxy7qpOXBXeOxMQ==
+	bh=uPa6SDfu6BLDg2/y+mLjtGNxSAO4L+X9IZVZpTC4+bc=;
+	b=rz32+F54/pj91rC5cuCuOAkooHsKeDXOu1fIMws1EhXcp2OUpgZIU8sWX8hA5lOUIth+
+	 j+NRVViWdMdjz3uJfT3RVqQpBGrbtKoEMod5UFfbhKmB3aWbRF/OOfY+E2+Ghd2fCsC3p
+	 msC5gI76hHZKUzL/lbmdXOUCaB4+Mfyi04O4MdhSmdZFFtZ2Mhhb4fXayleqDUe+gOj+T
+	 aEZVAvm2gxi5sKXYpZNq+ug8o6MbUygDpWdNduIm/kblS/A2tmidZclidXseyDsnq0y6V
+	 eSTJYhyakYc4U74xwI64O1k2xvMMKmPNALKrHVuOGIG1bFe8xtC6s6mczQnn4Bq3zdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sebastiandrazsky.com;
 	spf=pass smtp.mailfrom=sebastiandrazsky.com;
-	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=B3z15s3a;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=CHU7bPFf;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D13606A31A
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 14:45:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D13606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B17606A31A
+	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 14:45:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39B17606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=B3z15s3a
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so24096045e9.1
-        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 06:45:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=CHU7bPFf
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so25452025e9.0
+        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 06:45:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastiandrazsky.com; s=google; t=1798209943; x=1798814743; darn=vger.kernel.org;
+        d=sebastiandrazsky.com; s=google; t=1798209948; x=1798814748; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TkVeMXdFgcoQWZRI5+kM1SHpEH+MzhevE+6+8HS75PY=;
-        b=B3z15s3a6EIM1yRKP4B5I3Y4leVl5qbAkr0bSgryFPGeT/HEfPuB07dDFedsXN7734
-         ZYe0Uxi3mHmw3zDS0khzu2lenT5NYa+4grRAV07vZMf1hUXZ5FbW/x5CBZMUUSFfm7hw
-         iwawdKlDxEGy90weW2OiKnhDCipz30UW23FezWC9QFTZBRCx+6/6kgadOg6yR1RbHlT1
-         bFM1iRlgeAOLy+vV+usLi1IzSf6rAZkcflWrL9oaKWM2snx4SlHqcZ05zX2IZ30t/Ee5
-         KBEztHls16rLYUctypTy9n4lWMWCXSWZlTDsuOFd+wZFrqrSR0Ho0xrYwe5Vqy3EGwbz
-         lABA==
+        bh=uPa6SDfu6BLDg2/y+mLjtGNxSAO4L+X9IZVZpTC4+bc=;
+        b=CHU7bPFfMIg0nbYhinuVk1P1jdyrrTNhs0altVKlWMIX/oJav46RPqCNo39zSq4buH
+         Mqla2jFT9Wyow63rdZM94jzc8vfvoHqswx4RmL2cOEckwVecIVfUgjr059ox1WIQiAw/
+         EdMR5xlNBOigOOvIvS/dtuwpbLPLX+ibum/mKIocM1HgwYH32NbRh+sVb2kjwDvJti9g
+         J/8rDHICdX6KHtXrTVI79f09c1AkaMwT/A42rQqh5hIoMdW4TdtTm9HYflpfEcEfB3Ge
+         i5Fxo52qMT/ye9FlxNYLyzxORBp9zZtAPhyWjkTo6em7HIdleqVpik5Rw1cFq+6PEqX8
+         qAxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798209943; x=1798814743;
+        d=1e100.net; s=20260707; t=1798209948; x=1798814748;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TkVeMXdFgcoQWZRI5+kM1SHpEH+MzhevE+6+8HS75PY=;
-        b=QDjkvenUCWapngYGE2KSuCVMZEGHxu/qoUxioXqpOTncMS+q+mZhwBx99YAYergmZt
-         xsbR6EfGzkrmDaPWWNIgg+o4kINWn0jCjKvYlygGnP5uez7WUHcEaKclVlzu6mK1zMA0
-         Gs2KogWSvSwXpXzaQ+bfq5CXAKJl7uxM2eSpjirG0goj/CafLBdBqaVwym+2/nqnvGK2
-         0y57Z8EUhPUM6efcFtSA6kWuA7jjBhtyWg1JGrB9g7uDABAwN+sJ35SJT9myI9M14YzN
-         CFlqCfKFscxsYoM1hW0+5H3Ey92KBz2eEQ3oJ5I2z0bMtwlgIhlUgpRsgNKdfTT0jNDC
-         gKmg==
-X-Gm-Message-State: AB4q+uF5+ZFP2SfC+8nY55b3S53Tith7LVDULDFHttL+8LobwNh+Rni/
-	eGzKVQMHO4XGAKDj6c+eiFdN/n2j5+v7mGR/p4Psls6ylmdPE/2heB3n4VfUGS2viVtX
-X-Gm-Gg: AZFdTZepCGqAqA12qNePNb329qF6TmWpPwk3PTgynse2fHzOR+KbA8sPqOcb3JvBk4q
-	Ne8dll1UpUSROJr4bxwcRM5l7vFAbEZBdTlZhbuGYvEaD9aoQUg1UP3wsz+lx+XsKYlP/Zh0rVa
-	MxshChuFVJ5f1gYLM5HXg6EHxpku3kYr7lJloocaIMMzUvCatYC4GjD2Bd0APqVM3+sKNiLtIdM
-	q2fDzioLgXXuCLFpOgD3zbIgcCrNpn+H5xVdWpF4bsiMBxXdI+PWFDU6ZQF/6QdRpptF0jTExvn
-	IHCQtRMCIawHszCzjivP0dFj2wvG7uuC39emTDruyalVHB7fDg0FZqfFnRLlsxnTh/EZG/mChjh
-	crfhSb0EwUWv4gh9IsqzWE47RO48oeIVqcDQyXwCTTdanUGmmr4h5wR7cT8besqESel9ipbOJSJ
-	mSI8FBerD2Wi3xX3Ery0mudQ46px1ts37wOf3YsFknoqMCUgBk+U5rVcoCQhnaLZs3S8dTmoUHe
-	ylErc42EbRDCIAfhVCXN8xEFEnBcxAuIQ6bf8/SiCQOOzjgo98hgBP2AvEzwzcOUyzWx7TFlPKR
-	WKLi3COP2bSsKwxtEQhGU/hkM2X+00LgUV91BdzZvn0B06ZixmpIXZ/f/R1KJQPfU6uZSw320Iz
-	1ARiFmOnSc4S86SDnREfBj6nZxfALVZALjoOgM9bRXpsDx9EZw/AqBxbM353vLMVOkA4QLMau3U
-	mSWZebyDB8gCQiPsj5gjy1r5wNg2qeQQzUl1hO+qVlrMIcAMyDCXRCXQciAA==
-X-Received: by 2002:a05:600c:4f06:b0:4bb:f74e:eafc with SMTP id 5b1f17b1804b1-4bdcf8bed1fmr203416345e9.31.1798209942976;
-        Fri, 25 Dec 2026 06:45:42 -0800 (PST)
+        bh=uPa6SDfu6BLDg2/y+mLjtGNxSAO4L+X9IZVZpTC4+bc=;
+        b=o9sW3mzA86QSfeJ66OMmjE837Fp1XG74ow19338Q/gEvWm9jl0aUBasOwQ5oTQXQe2
+         HOOj/14t4HIowgp7Er1fACvGcqLz1TCAHak7cjZYo8/q5F0R7LEXkhoP1sBFjU00Xk66
+         inI+t194TXvaDe4Wrc8OA+Z10sy18UvDpbzJyomWnaJe2T1OUbZoTvotfTev/0U1YjBR
+         xbjpGXQ+guHZMsOrA/Q2D39LoJfBpWr1jioyDEi/lmkDR2yM1JIHK0AODeColhaYS2iv
+         y8B2tR0WsILXRTLg2RBuvj7vNwlY9HqrGds4oZGXfkFXUVaPEqCVzDkYnAUgjpptR3Lw
+         cEEg==
+X-Gm-Message-State: AB4q+uE/VaS45GqxWFO1am2GMCM66sfzE6z5a31I+gOYaLFBWJ5gsHo+
+	JdWa+S2W6mBQOoKpRNlQpv85mvcUN8/qFVfl6Ib5lSJt/ILAG99OrHXOBYIyVf4H1CcqdWxOnCm
+	Xl6hGGyPdvyA=
+X-Gm-Gg: AZFdTZcsNs8hD6Zi1Ut7KJ/q0NMsHmhT70ioZF004f/IuY8cSuNIJ62WeMKWci2pkH6
+	Wro1N+Q6GFyGJELam4nuG9EPwQz5RCElhqVsX4r+kypbz2Z2RjPYr2yHWV5gSc6XQR4g3hM2Hrl
+	z/zJzuxIQGZ2qvNKvll0FGmFyzW/+pwqIjeZEicn596j0txyTDKj2AiOBx+c+XGZDcWn+qghcrV
+	s60R3DAhAV4GRk6GNTEs4G95AyBBuJ5FG8mbTg6FWX+41Rcm8ane6FJ2j/g2QAHpRsMzJuK5/2O
+	hz1cTq+gIIjwhXwCd+b91FpkQQl9iLx5fedDCVbc2the4kpupO5llPxoNNjPybdT1Hzdo8vjQ51
+	UajROnQHg1IlKm5/FUA0tHd/FlYx/CSM0HFZYyTg9/EfHURyS4u6TNvtc/bNCvnncS/oLPe83Vw
+	SUNsGQ+L8URcmTUQ3XaAaAY4AtSyozAcpTOEAJ0k4nfa4xY+PAaKbm/ehVQq/g55U8Uc6bYHcF+
+	WuyY2KZn3kDI/GmjGZxqXGjkWTlyQbJ4e3iT8M+0INkNoxo1lz/j7yACkWsJDCbFHa5QWmWxFh9
+	thAuEvVJntVa7jdCQez026520k2/VwgppNxUt+9Fe5CDEXyPxG00ZpWVtVaQJ9nS1Ew+tznyIC9
+	pyMYD/cxWxHHydoWtvJ+sKPJiwwRCICvAqFYbQNHbx0ECDb1rjpqpl2bBHwsWdyHJ5/rbmDVRqH
+	hUwpqmypNqgvrqLlyaWL90ieW9XSqTo34ot8og+bzfar/9Bh3sBQu05FJ25g==
+X-Received: by 2002:a05:600c:8b17:b0:4bc:67b9:d1ed with SMTP id 5b1f17b1804b1-4bdcf8e8992mr206621115e9.35.1798209947685;
+        Fri, 25 Dec 2026 06:45:47 -0800 (PST)
 Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm507121675e9.12.2026.12.25.06.45.42
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm458667425e9.9.2026.12.25.06.45.47
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 06:45:42 -0800 (PST)
+        Fri, 25 Dec 2026 06:45:47 -0800 (PST)
 From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: bpf@vger.kernel.org
-Subject: Re: [PATCH bpf-next 06/15] bpf: Search the equations for the largest offset of an access
-Date: Fri, 25 Dec 2026 15:45:41 +0100
-Message-ID: <20261225144541.26551-1-sebastian@sebastiandrazsky.com>
+Subject: Re: [PATCH bpf-next 13/15] bpf: Bound the pointers of a loop that only data_end stops
+Date: Fri, 25 Dec 2026 15:45:46 +0100
+Message-ID: <20261225144546.26585-1-sebastian@sebastiandrazsky.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <sashiko-outbox-288275@kernel.org>
-References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com> <20261225130949.55536-7-sebastian@sebastiandrazsky.com> <sashiko-outbox-288275@kernel.org>
+In-Reply-To: <sashiko-outbox-288283@kernel.org>
+References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com> <20261225130949.55536-14-sebastian@sebastiandrazsky.com> <sashiko-outbox-288283@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -100,38 +101,25 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 On Fri, 25 Dec 2026, sashiko-bot@kernel.org wrote:
-> Can max_of_sum() skip link_sym_equations() when none of the terms in
-> forms[0].sum is a sym?
+> Returning early when env->precision->live_types_over is set, saving and
+> restoring those four fields around the lookup, and skipping the scan when
+> s->hash is unchanged would avoid both the redundant rescan and the third
+> flow_find().
 
-Yes, v2 does. It only cost time. Kernel instructions to load a program
-with 200 helper calls and 45 unrelated sums:
+The extra work is there, but two of the three proposals refuse correct
+programs. I tried them:
 
-	without the series	20.7M
-	v1			21.8M
-	v2			20.9M
+- Skip the scan if the hash is unchanged: the selftest crc32 loads with
+  3491 insns now, and is refused after 2 million insns then. The first
+  search leaves out states that must not be joined, see
+  bpf_must_keep_apart(). They have the same hash and can still subsume the
+  new state. About half of the hits in my test programs were of this kind.
 
-> Does each pass with longer > 0 re-evaluate every form already checked in
-> the previous pass and charge it against MAX_FORMS?
+- Return early if live_types_over is set: three correct programs that load
+  with 81000 insns are refused.
 
-Yes, and that can refuse a correct program: one with 31 live sums that
-share a number was refused, with 30 it loaded. v2 evaluates and counts each
-form once. The new selftest many_sums has 32 such sums.
-
-The search still walks the branches that are too short for a new form.
-They do not count against the limit any more, so I left that as it is.
-
-> Should mem_end() return map_mem_size(reg->map_ptr) here instead of
-> reg->map_ptr->value_size?
-
-Yes. This was a regression: a program that passes a part of a jump table
-with one target to a helper was refused. Fixed in v2, with the selftests
-read_table_of_1 and read_table_of_3 in verifier_gotox.c.
-
-> Can size_at_max_offset() return early when size_reg is constant, and pass
-> reg_smax(mem_reg) + (s64)reg_umin(size_reg) instead of S64_MIN?
-
-Yes, v2 does both. The same measurement, for calls with a constant size:
-
-	without the series	26.8M
-	v1			42.5M
-	v2			26.7M
+Saving and restoring the four fields is correct. It saves the last
+flow_find(), which was at most 0.05% of the verifier's cost units in each
+of my sets of programs. The scan and that search together were at most 0.6%
+in each set. I found no program that this cost pushes over the limit for
+live types. So v2 keeps the code, and its comment now names both cases.
