@@ -1,105 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798206405;
-	b=NjzQOHuo7o+6rkxNgwlZeQR4dKCAQfrQTHYis/oNloTxAsYlSAAOc/kt5NmQq5T8yQwO
-	 qzSHZKuJ7LZl5gvKs+8aWE3w1IhJN3syIWRIdKzbrG4KgwrNxsrVfK7WYw1+NSHolM0jl
-	 29PcUV8gO3n3x1pJ3mWlCTS2ZLpQ+RAeLAjoibHXn7f2jLELvCeFTbclH94XZzIh1sSi9
-	 4fNCdBRk5Fw2d24BkFuu4tmElsAk51Yc7ksX5bYSY15fXLOobaF3++98d3tEnn/7H7gL3
-	 MJOOYwEt+wZ26UvcQ8Dxf1gVBMEDCrW+uwc6ZgnuZ5GqPJJBTuags0jp3u+wTqrxPxw==
+	t=1798206988;
+	b=BnujYoXMu+lCBrcpJubNWcouvKFJ5r91Ydk4fRmtZjBh98zIdskasmPo6SuyP9I0fD6a
+	 EmgnGXqQL54+NA01NZeD2HKZ+NgGI8eloWFm++rZeCEM9RMNa3nSS24D0f3FfqO1b3XdA
+	 yUUPcrNY5B8ey158SDtGLR9SfF9Cb/tt9FW+D5j1xg9UNXllb424UsujIVNy/eqhHdSyj
+	 YplYl2Z6RIp6tZ1oEd2B2OyRXggXCa/ohRdNLnyMh7D6VcZTRP6Wqs7YRGndmIw2Hns+5
+	 5evY1k9+5OJg7J0LcG0SiQS4Rx3yhGRxiqNbyi/GYXNjQp+uxm7/N1gOkSJVMHi/dJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798206405;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dNx67AAOObW3d5q9ZMH0pwBnVMTThkoR60oQWIgX42o=;
-	b=yp2CSqftKBQUCvVfzaFfDClaznf6SvmSAkP38YapUJmTK4oFV5U7o4Gg/By9umtWv6e6
-	 N1EBnmmcJw4VZJilqIJaN7XdDy894dFDpFVYGZqvY+JNi5ME0eYTC4OeBEeMRdx8/HCq2
-	 iWdRW9NtwV0gXdeKuQzyQfBC8hmFdY1DIznILghY6HwLu9wjjADAylpjkeEhRsDvjDCH/
-	 UsTQfK8bRCcjBN3N1uwo/8lHFffti8c8cy5JeDSaBBAOxYz0Vtvd7yqEB/6xf1vvdhiMi
-	 SNKKUYDt9tawDums+U8UlOUjxfBF0CtildYHBiR4aJBUdBN7I9mnLJj9epqM2r4ji4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798206988;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=NQyGcV9Wa8+xDNHUD73cuZuxZQ/e4oAMJP+ReHmlUCc=;
+	b=iEEzxRDCr3Up3QAm2ousNsN1nlg+WItG4dQZKhfdfQp7UtxZ+WlXIELVjCr7EQVi3jvj
+	 6Vm+h2xO+z3O6uZj0ZFdrYDFYnZ8O2jum4PBSMAYCTQi48W0zMcQO5kJerdVV1Vv3ySL4
+	 TZTIm4mLHlKbptUgtLiMVJSgCGvYD8/jYkRAISjLAUNka2lTkUL2wVpGIfP49iv68qe1T
+	 mgAXWkw9xaZIgR7bLSo7/1aJ7OK+devsBLs6MxbUqzZC8bDYuIS1USBnVsP8I261L34VP
+	 271uY14WecHCZyYJa0poz1O7Hv+Yua4CL16zu//T4oEVQ39EQhkaHuYwUMC2W+AKmww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNHcKdRS;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRWaW0QJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF9F606A320
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:46:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF9F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0407606A321;
+	Fri, 25 Dec 2026 13:56:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNHcKdRS
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f7c08fa3bdso4962665ad.0
-        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 05:46:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798206405; x=1798811205; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dNx67AAOObW3d5q9ZMH0pwBnVMTThkoR60oQWIgX42o=;
-        b=dNHcKdRS+Hwp4tyWfKWz92808mKodkzXTi5m3enDHzG6V8j57be8hVg/HyLn5if+o+
-         g/ChGfiIpoEQI9TIPejsYTWGQfBlVshAcNH3mOy2P3o8i/hX2fqhdusltLzMQXT2tBtF
-         ilG5zGAu/yht1GxD/1NYPcG7fqeZ3nwgnfWlsL3BR68GoAzxQo5bZ4vOX7I3NbLBeR3p
-         JokSu4tqXmXuZ8DdF5NMdfBJ3kSNWo+a0zjv+NILKNg2toQX58XOI3WYeiM0jjSHtIlb
-         xxMS0ENrA5Gidg55MQBqhi3JuLU2uI4BNQIWh4HdSE5AEwpILizbFd8XTJ2kjWwUfVs8
-         M7bA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798206405; x=1798811205;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dNx67AAOObW3d5q9ZMH0pwBnVMTThkoR60oQWIgX42o=;
-        b=cu3IZr9qA0qKZ02prIh9dHDDkozYxUoiXr2xa2PPiN6qB4HktfgJ3iAdS+GMHl0JTp
-         GxUhFfMbO/hee3312GRlsfQHsHiVV9n7skUvQgpeKAEfvGyl3Ht3oVeHrC/pYH+91ERN
-         zOms8hoAYPWC8JwYENBZTXPc1DwPZ8ROGsVOZK0YATZZgi26pLyQuc1M4KIz+t3NtLmv
-         CXc/IwM+tTRZP4nWiYyCDKHJwSiRGBYWj0ECWVqY5VRe550xBJx6sN+YRjyDJSaFrtQ1
-         A6l/I+gaifJ7ZjFt7Hftmd3bFhP8FeNse7Tt1D2dLOGCXawAxnTD7BhCVaAExfCjsHQW
-         deLw==
-X-Forwarded-Encrypted: i=1; AL+hErEZwgm3UdjjjkSHpXf3wWPmiNSy9xCOe752H17ogAEEeJGvf/wWHzvk9rKSYTU9OzR1MBc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7JAwH5VRLhNx4/eYjttbXI61SGDCgNaTVhOsSXQtuupFBXXYF
-	NDpLD44v+R0dFskNzOHBywpNk3I9NCshqPahfBIdmBRUV7eaPip3JtyQ
-X-Gm-Gg: AZFdTZeR0yME+A6GMPam5Qeb84jOcPw/2Q8urTnfgVN8+bxpITCkBoFNomwGzGc99PC
-	xFfLR7lKfo+5JBnuENlV1HM1D/0QnbugVL0OL8VeXZ7pnuMMODkZTAIllZGlfx++Qc/Dxz70byT
-	sKUQEIHIWVIC6HZfNj5fdCv2VDkVOl7mHpS3lYI4FiclvYWfWLmTbLHOzp3/7ns2AL4P5hyZUAl
-	fWDChIkf0lHym2WglGoYgmav1f3r8X00+xoTt1ibKYiP0wD4HANsl3YsypUtEfEEi4gj7l/nq7G
-	4dbcr9u5MF/813AxjzLgo852z7/a47Nh1xQyry1ESSSzSY5UIKZsOUEkXqEXGKZVcX2X8AGGX8n
-	QJ86RneWFcJB6eKpFE5HK1F9Lys33US93ED6Sv4GHvto5Km9ojUC3TljBeoiOPfTKX32X0BtJXh
-	F8iN53JlNjw0WpWF3N6UvsVKzIw1gSLR4/ehCJgKkjQIbaMs57wn3JYAs28xV+VChkwD2tYvea4
-	rO/ef10cFb8xs+Dcmx4Yph64K1tB/EgaAH56SUcPXdCRg5ie1yDeY6NO82HrWwchYTHH6xl92Ix
-	OHC25BSfOAVlcb0hYJauNM7GxwMgNQ6+sCexsuot8Fo2C5VHWQVMik//fx8VKmoAtsds/k38Cwk
-	52J6wByadxxeW
-X-Received: by 2002:a17:902:d54f:b0:2e9:3dd2:a8fe with SMTP id d9443c01a7336-2f7722e886emr107300005ad.21.1798206404616;
-        Fri, 25 Dec 2026 05:46:44 -0800 (PST)
-Received: from MSI.localdomain ([14.245.68.170])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7bfsm131457045ad.37.2026.12.25.05.46.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 05:46:44 -0800 (PST)
-From: Nhat-Trieu Huynh-Pham <vikingtc4@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: [PATCH] sched_ext: Mark tasks cancelled when root enable fails
-Date: Fri, 25 Dec 2026 20:45:39 +0700
-Message-ID: <20261225134540.330298-1-vikingtc4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRWaW0QJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26D111F000D9;
+	Fri, 25 Dec 2026 13:56:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798206988;
+	bh=NQyGcV9Wa8+xDNHUD73cuZuxZQ/e4oAMJP+ReHmlUCc=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=IRWaW0QJQt6IiUO7rvyPY3kfoXCBFA/YdR6MLRcpx0fPqEa17Fx1YvORxfHb1YgRM
+	 uK63/prdqxpEnmKfSxKhduMCYeR7o2okTgsQWp8CD/rwjlJa2Edl8LNj6nEkqVS/E1
+	 AYB1wPnInnEjB1JLTUSlDkaJqARyfT170NTbmwLcDz2REKgQyh7pTJiwJGR9OeHL5R
+	 STzoQnc45QGJgQ9ul0ao7Rm+jK1LQT3unnI1AMHaXGGgPJi8mmIWWFkLJs6uvYf0uS
+	 wd1GwWk7PIpUH/l97UV4/irEqVOebxZ6+qlXWNt8iXCrapPb1BHJCwzqi3iPC5LeS+
+	 aSt1KPj13CZGw==
+Content-Type: multipart/mixed; boundary="===============3479583637838934508=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -109,114 +49,83 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-Id: <34c10510a015be63e61da18e7a25e8a29b34c99e5d8100d83ccfa0fa859dd64d@mail.kernel.org>
+In-Reply-To: <20261225130949.55536-16-sebastian@sebastiandrazsky.com>
+References: <20261225130949.55536-16-sebastian@sebastiandrazsky.com>
+Subject: Re: [PATCH bpf-next 15/15] bpf, docs: Describe the length of the packet in the equations
+From: bot+bpf-ci@kernel.org
+To: sebastian@sebastiandrazsky.com,bpf@vger.kernel.org
+Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,sebastian@sebastiandrazsky.com,linux-doc@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Fri, 25 Dec 2026 13:56:26 +0000 (UTC)
 
-When root enable aborts after some tasks have completed ops.init_task(),
-those tasks remain in SCX_TASK_READY. __scx_disable_and_exit_task() then
-calls ops.exit_task() with args.cancelled == false even though the
-scheduler enable never committed and ops.enable() never ran for them.
-The sub-scheduler abort path already reports cancelled == true through
-scx_sub_init_cancel_task(), so the root path is inconsistent with the
-documented meaning of cancelled and with the sub-scheduler behavior.
+--===============3479583637838934508==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Fix by tracking whether enable has committed in scx_sched and setting
-cancelled=true for READY tasks when it has not. The flag is published
-before the enable state transitions to SCX_ENABLED (and cleared if the
-transition fails) and before sub-scheduler bypass is lifted, avoiding a
-window where READY tasks exiting concurrently could observe a committed
-scheduler with the flag still clear. Tasks remaining READY on a normally
-enabled scheduler, such as partial-mode or non-ext-class tasks, still get
-cancelled=false on unload.
+> bpf, docs: Describe the length of the packet in the equations
 
-Steps to reproduce
-==================
+TL;DR: Docs only: the verifier.rst sentence saying that without CAP_PERFMON
+only ranges count seems inaccurate, since helper call sizes may still be
+bounded by equations for CAP_BPF-only programs.
 
-On virtme-ng with 4-vCPU, 4-GB VM:
+> diff --git a/Documentation/bpf/verifier.rst b/Documentation/bpf/verifier.rst
+> --- a/Documentation/bpf/verifier.rst
+> +++ b/Documentation/bpf/verifier.rst
 
-(*) Start stress-ng to keep more than 16384 tasks alive
+[ ... ]
 
-root@virtme-ng:# stress-ng --loadavg 1 --loadavg-max 17000 --timeout 120s &
+> @@ -625,8 +644,137 @@ largest size do not have to go together::
+> +it runs only if the range leaves the whole stack or the whole map value. So
+> +``buf[a + b]`` can still be refused if a lock is behind ``buf``.
+> +
+> +Without CAP_PERFMON only the ranges count: the CPU can go on behind a jump that
+> +it guessed wrong.
+> +
 
-/proc/loadavg reports ~17080 tasks.
+Is this sentence accurate for call sizes?  It follows the paragraph about
+max_of_sum(), which covers both the size of a call and the offset of a
+pointer, but the code only applies the limit to pointer offsets and packet
+proofs.
 
-(*) Run stock scx_qmap with default settings:
+Pointer offsets are limited, since bpf_equations_refine_ptr() returns early
+when !env->bypass_spec_v1.  Packet proofs are limited too, since
+add_distance_equation() returns for "pkt && !env->bypass_spec_v1" and
+subs_ptrs() needs ptr_off_is_tracked(), which checks bypass_spec_v1.
 
-root@virtme-ng:# scx_qmap -i 1
+Call sizes have no such check:
 
-Root enable aborts with:
+check_mem_size_reg()
+  size_at_max_offset()
+    bpf_equations_max_sum()
+      max_of_sum()
 
-EXIT: scx_bpf_error (scx_qmap.bpf.c:1035: task_ctx slab exhausted (max_tasks=16384)) on CPU 2
-[   46.875469] sched_ext: BPF scheduler "qmap" disabled (scx_bpf_error)
-[   46.875476] sched_ext: qmap: scx_qmap.bpf.c:1035: task_ctx slab exhausted (max_tasks=16384)
+env->eq_env is allocated when env->bpf_capable is set (see
+bpf_equation_env_init()), not only with CAP_PERFMON.  For a stack pointer,
+size_at_max_offset() even forces the search with end = S64_MIN.  So a
+CAP_BPF-only program can have a helper size proven by the equations and not
+by the ranges:
 
-(*) Observe SCX_TASK_READY tasks passed to ops.exit_task() during the
-    aborted enable (e.g. with a kprobe on the exit_task call): all 16384
-    READY tasks are reported with args.cancelled == false.
+  if (off + len > 64) return;   /* sum <= 64 */
+  if (i >= len) return;         /* sym0 < 0 */
+  bpf_skb_load_bytes(skb, 0, fp - 64, off + i);
 
-root@virtme-ng:# grep 'scx_exit_call:' /sys/kernel/tracing/trace
- sched_ext_helpe-17240   [003] d.Z2.    46.842931: scx_exit_call: (__scx_disable_and_exit_task+0x180/0x230) flags=100663300 cancelled=0
+The range of off + i is 0..127, while max_of_sum() finds sum + sym0 < 64.
 
-With the fix, the same run reports args.cancelled == true for all 16384
-READY tasks.
+The sentence also seems to disagree with the capability table later in the
+same document, which lists "equations" under CAP_BPF and only "equations of
+pointers" under "CAP_PERFMON or no mitigations".
 
-Fixes: 9753358a6a2b ("sched_ext: Fix SCX_TASK_INIT -> SCX_TASK_READY transitions in scx_ops_enable()")
-Signed-off-by: Nhat-Trieu Huynh-Pham <vikingtc4@gmail.com>
+Could the sentence be limited to what the code limits, for example "Without
+CAP_PERFMON the equations do not bound the offset of a pointer or prove a
+packet access"?  Otherwise, if call sizes are meant to depend on ranges only,
+should a bypass_spec_v1 check be added in size_at_max_offset() or
+bpf_equations_max_sum()?
+
+
 ---
- kernel/sched/ext/ext.c      | 5 +++++
- kernel/sched/ext/internal.h | 2 ++
- kernel/sched/ext/sub.c      | 2 ++
- 3 files changed, 9 insertions(+)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 09e8b0bed..d40c80345 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -4826,6 +4826,8 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
- 		args.cancelled = true;
- 		break;
- 	case SCX_TASK_READY:
-+		if (!READ_ONCE(sch->enable_committed))
-+			args.cancelled = true;
- 		break;
- 	case SCX_TASK_ENABLED:
- 		scx_disable_task(sch, p);
-@@ -9111,7 +9113,10 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 
- 	scx_bypass(sch, false);
- 
-+	WRITE_ONCE(sch->enable_committed, true);
-+
- 	if (!scx_tryset_enable_state(SCX_ENABLED, SCX_ENABLING)) {
-+		WRITE_ONCE(sch->enable_committed, false);
- 		WARN_ON_ONCE(atomic_read(&sch->exit_kind) == SCX_EXIT_NONE);
- 		ret = -EBUSY;
- 		goto err_disable;
-diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
-index 82491eaf3..144e38ca5 100644
---- a/kernel/sched/ext/internal.h
-+++ b/kernel/sched/ext/internal.h
-@@ -1782,6 +1782,8 @@ struct scx_sched {
- 	atomic_t		bypass_dsp_enable_depth;
- 
- 	bool			aborting;
-+	/* enable has committed and won't be cancelled, see exit_task() */
-+	bool			enable_committed;
- 	bool			dump_disabled;	/* protected by scx_dump_lock */
- 	u32			dsp_max_batch;
- 	s32			level;
-diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
-index 8850894ce..52302b6a5 100644
---- a/kernel/sched/ext/sub.c
-+++ b/kernel/sched/ext/sub.c
-@@ -2534,6 +2534,8 @@ void scx_sub_enable_workfn(struct kthread_work *work)
- 	ecaps_enable(sch);
- 	ecaps_report(sch);
- 
-+	WRITE_ONCE(sch->enable_committed, true);
-+
- 	scx_bypass(sch, false);
- 
- 	pr_info("sched_ext: BPF sub-scheduler \"%s\" enabled\n", sch->ops.name);
--- 
-2.53.0
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/51792296267
+--===============3479583637838934508==--
