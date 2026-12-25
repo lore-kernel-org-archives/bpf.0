@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.72
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798230217;
-	b=WBYHE64YQ1lvxcYX+l3H4CsuyxSE4hOXd456sGODyo64ca/VW3jHYCyUc1YMqDP975RQ
-	 snc//H1TJxRA5+Sh1jFAckkusSLuBhrRzsKXLctQhEja7ZT1jeqhFkhhVDbgc393pEu7j
-	 BPsYrYKqzHeR2JAo6X5kYYrnP7GWXHJWCofagocJShqifN70m7d84o4hhFuvMFwS2418J
-	 15kCpPq7714qOl9hKeg9WijDaqCfKaq4wb3qozAZZE9b4s6pZDg28ZRsWFVEyzI9CQ3sw
-	 I3V/DA/jwMFndUSG+nvJcYRpFkILMVyr9Eo2o0XUF73bWUgljDGkChoMZeUXaFSK3uQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798230217;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Kkz1VznGOZU+egR0x15d5mbc3SH/yZQjIaoNZqD/XGo=;
-	b=hc9RmZ3aNEqOA1AyvjWBRfPTaCi6z2DuyujfL3PWQQkyN7qCojjFF5VtT/pBN9BxqmUJ
-	 Ox2JgAE/N1IWhBaXiD+WjnoPoWJGd/J7FEIaCGmSQpFrBomxaEpL1gNMykCERdSPSfqGG
-	 4QJSj+wbMYnlMn0PiJhjXy59ABaMpVglc+uhuhN6l8MM5J/yLMkA2ujhIG8c5kZ/ywKk7
-	 /3slCV5utQ6pUMhEPMuomyVdAnJJxw/AiqC3qV0MVChTfsBUPWtoHstdRk/al54+AiTNg
-	 iE/dXJSzJK8m8bZdogz/XmeBV7Yuj+wkhbsBVNilmZBaxeUVF2KfoPlqUb6vERN9kkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azN3EvQx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.72
-Received: from mail-wr2-f8.google.com (mail-wr2-f8.google.com [74.125.225.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798233347;
+	b=QSSrZPdQK1Qg8BE0HlIrFZtfXolKXmv5YOZXyE7LC8dXHXRk9ySPpYBnLVuMol1qjK1N
+	 ihzU0c8ah1qG5JearsjkbIiG2SLgHOhbdMX7MgDopTtQG1q6JqmR0o+W6duea6bpEg3rq
+	 rU4LxquEUWDMqsWcWmkBwsNpdV/pK5qCzdpJ+f5eXwPlpplGUc0U4JvsaOljjfvM6846z
+	 HAS/vWIyStSXuQIyDd3/fvua2AKFq9w+cFRrQFRzMxpiwfb4rh0zYVA3yxQW5cJdxIV83
+	 QD5magX0KPUWRLs54XS1xTDdKXws/9cUXnzn64jSVXDOBlp9I70SUfM/9CrcH/O8dNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798233347;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=xrM5SdT9l3bBHhU8A0+LO89ETQSx6sgLNYg0pCpKrRA=;
+	b=imE5WgRm63Sy7x0UTCRu/nKqCWFgq32Fm4e7R0aD4PTMDoO/6MQc2wZAjnXdHnvfmnhS
+	 3Iu3COLDPVlt/jtnYNgmGvyrCQR7EMGqaydwngLZrm0+TCXUFKfz6MDlSqmEZnjx9qier
+	 afVkZ3P10BYwHBnE/3a8o+dHDjvF4vLM49tqKFBy5le95Vy71JfwFbPX2H4v07B/fLy+V
+	 eiGdf7K+lp/cjNDkK+Jeopb1VvvTH++yACo/fVuxR27eaw3u77WvNpcptvn5ngsFMfbec
+	 pQOQqG5hfvUwkR9KfXfbf+TqmcOLZB437JUWB4DO1I8yn317ADUCBbLH4Dq1zRrIDrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1738E606A31A
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 20:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1738E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azN3EvQx
-Received: by mail-wr2-f8.google.com with SMTP id ffacd0b85a97d-4efb30daef8so1764695f8f.0
-        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 12:23:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798230215; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MuM5sdBLTVs5BpEW/eVyod/IC9VtgYfkcHne2LnJ3ONMntg3NY2qlhmb/5/xPeY1Gu
-         eL+sjc1UlP+e+z3NRIKX7Uy8Xyn/Fv1qgR5oBJ0F+NhJlX0/x7vIzvFWZhpC2DyItYEd
-         yt65GBA7EQmibH67rC9B774nNqo84TlG67vdgXiHqcVqr0UJPIchSqbnVtHD/gNiZ3Aq
-         BP5DrV+IvOl5/urefQEKVCQmvpNsSXrmBDA/nYCAZVccrfy6pTh/HHUQ0znu7yweZBJV
-         96zACNVGZ/zQ9JOnVsPxboO3vMxPwToyARN0z2hGv8uHsGKxAE3HOivgeu6GMh8IVjgy
-         stFg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Kkz1VznGOZU+egR0x15d5mbc3SH/yZQjIaoNZqD/XGo=;
-        fh=I0dGtcppTWBy6XPMVdUctXzhV/ZX/JHaDeOTyc10PPE=;
-        b=Mth/lDmz9+d6EgBeUYNnI8IHSmoJx8BYYdu3omk9h+c58Zu/y2ERLF4qx0kmFIFnKS
-         bDiJyPRGVqgXQhl1UGeOQFtUcB3+3mJHMxnXuRp7o8ZdB3HBsALhNpqYI4sS3cDwwtls
-         s4AXRz5uyCTCV2csIXHkXkEd9H8emsV9UZLFbzbSJyKaLKDgi+3azzyzys9cRaEuV4G7
-         4CU1CX0wlTJvqrxv4WXDmY25YpCKxAJYrBgBYIfvv33b6qdz7hD1a9tiYvHHMnT+WUta
-         bjlKw+DQf8CarTWs8Lt/fApDSe0wYAHh1j3tj7tuxNMTGLYOFGXNRtHwMYJ0sRL/QDS3
-         ZI5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798230215; x=1798835015; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Kkz1VznGOZU+egR0x15d5mbc3SH/yZQjIaoNZqD/XGo=;
-        b=azN3EvQxtNwVWONecB1uoD/lDIQ+KLt8Jt1m+zBiKRH/S0PDu4FkCcD5QeszBm821d
-         ad7EOpEgJnA9TvIYJgGGuhBI72MP+rFTQJ2gD5RfEBSNBgJ8OJmyetxhOEewzDeKinNZ
-         SXAWsJNKm7h4cpp94U2KJhWxYGKZ7qmmW9X8p4Z7rgyQAzKT0kLWiXpJWLGz259BVGer
-         jKji6fiwQUk3/QlwcOE2Pme8N8UZ+vv9kg59hoEoRbK1W0IwUrMTnSOm5W4aBQu5paVJ
-         Y7vsDHwINvPRXMG4oK+waWEVIqx6Zdvu4k8prJG9++9ASKLb1q+/Gjl16YIQ569dTfUq
-         CVDA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C8A606A31F
+	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 21:15:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C8A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-86667e950fcso811528a34.0
+        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:15:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798230215; x=1798835015;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Kkz1VznGOZU+egR0x15d5mbc3SH/yZQjIaoNZqD/XGo=;
-        b=ujsbTz7gOs8KiF7suVk/417W4KaCKQpnO78xgt8gAHqTeGP56cUvVDnIxBwIXVUnJi
-         oBgyTD5zbbNZAa6TJM09/x8g/lZQo7aydp5KK4W6mX0rXCTgpui3ovBHOydIwd7ulCDc
-         sNA7u5rUsIzepXZI8TMVQK5KK+IJ+pm6PCk22BWYF+Oo1D2FTH5T7NDoP8xX5SaWqUl4
-         eldKE+7roZbozFhIDxVj69KCQzGgdgEJf0Cajd3MpDp/icsbT22fPa05+Rf4AHo++UcY
-         o6W0quSQw8aup4YRWRMQX5NTOpzcVrf1UCrt75gcsldfG4K91oEzPBPKZd5NCzAup/TI
-         bFgg==
-X-Gm-Message-State: AB4q+uFHuj73SxFCX7+uepMgMVuwRO7wFJwtQnPc7wNRvrqPqysTCCXF
-	7ev28trzdUpfp9EfrOdnDD8DhDyFFmQBbq8b5At0a77EWZpRJtc++AczCS/ZRkT/BZmBPXTdHuM
-	0FSBeB2MtvTqsvaxOMcZ3o64SbMlS2P/FpMNU
-X-Gm-Gg: AZFdTZfdSkCwnX81sESKQHqUdQexnI/kDg+cWwdWtW1d9AkLkgfeJrJLg/gG6qSvJyJ
-	zCW03RKrUw6QX9VvdkqWPa/cHEZO9U8JnparBNR9CHiJozrmnKFHDJ1wg16S5irxglSQfR17YmV
-	/VPMsciz+hoJsTu1NFj4GFWgWBhmW/Au0mLRK0f0owewBZpiOOLoFcq+AhsV2BLhW+Q1qaGF8ug
-	ecGx3U3IOwkiFlZxdarrO8jC5u8/Cnj93e0BjI3sOtXi3nCzDOoHj7UQJN3CTaYshFuZFh2XWCX
-	N9aWctVe7l/sO4AM/HCWh0GY8FWfPBtzySKCVR24Bz8BJYHwweBfzu76Htk7JPlgzp0iydNfAOj
-	ZdtbMdgppIf8oMQaHE1S0uf/kOZeK+wH8d8AJlrRKrYMzBkrtLiNPolgSjrRxtf6MApy200qnFJ
-	WyqwRsaf6D3V6XoZpBajS6Xyyn2JbWWHTJ8iRn8+Ffxghbfluf++yUju8OF5ceRyeErPgylQllU
-	9mec+vI4cmgfPk1NSZ+0DuBuUnP9OR+08w=
-X-Received: by 2002:a05:6000:184b:b0:4ef:f9ac:8c1b with SMTP id
- ffacd0b85a97d-4f005ffb9a0mr22922339f8f.27.1798230215274; Fri, 25 Dec 2026
- 12:23:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798233346; x=1798838146;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xrM5SdT9l3bBHhU8A0+LO89ETQSx6sgLNYg0pCpKrRA=;
+        b=XxjhqiVwzK/RMhncJ+mH6NFELoyvM705aG/Rd/GmWIk2D0GmfSmDJ3Ej1qah9u6PgC
+         PxgZF57Fsa5JkSg7qPbMU90jiGtDIx+u4X7hrmYuzC9qqUtsdg5JKADDmq8hn+/XO2Ux
+         4Ifpfo8fQJrYCMwWPOLsUiaHTLLmVeb9wB/ZGthRREY3TItuM0o/kvq0LWD+SJUi0vdf
+         uBt2nYtvxXQtg6jhQ1qkEbr98nKLSmdmvDaOmbKIAh06/JwOahc1RBxBC1EcIhC3dvFN
+         kBqoYK6dP0lWlI9Dr7lxWfqH0zrXNOOEbXPlrI/NKoQhUxyu72RBC8z5bvmo1dc4feXn
+         wj0w==
+X-Forwarded-Encrypted: i=1; AL+hErHsGF9VbE5V8Ovf10oLD5b+lyh6FOMQHRS13oMrYvO+WJTm8iMUZyWPNsJIEJsdr8GONEA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0NFrdd4AhWhesuRtIDFHV/yP7IPTWEVrr6oRDMOyb3IJi/fv2
+	xx7K9IuJsdt4fzkZN7FwxGNvEVzuc1Q4++x41FrIeZF0OmbTzJLkmAcaZZc5qbU1zCUsImgKfnq
+	FyI5VeP1HVhMlAOpDawh8FxVIASvFiaZGM5UHwkpJ0rC+X3nDCtYgETiNIUM=
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,130 +58,128 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1797349889.git.memxor@gmail.com>
-In-Reply-To: <cover.1797349889.git.memxor@gmail.com>
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Date: Fri, 25 Dec 2026 21:22:59 +0100
-X-Gm-Features: Aa3M54pSlVHnSZdaK5SOiB22A8JwzEFkcAhBiVjdcRava296__gM9bzL_MAzPKA
-Message-ID: <CAP01T75zfSOeyXXL2bOKsO2ey1dYQ8sZ2Myp4JAMR=1bVaE8mw@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v2 00/10] Ring Buffer Record API
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, kkd@meta.com, 
-	kernel-team@meta.com, Tamir Duberstein <tamird@kernel.org>, 
-	Xu Kuohai <xukuohai@huaweicloud.com>
+X-Received: by 2002:a05:6808:30a6:b0:572:d0fb:ae5f with SMTP id
+ 5614622812f47-5899d8b0dddmr10952028b6e.22.1798233346437; Fri, 25 Dec 2026
+ 13:15:46 -0800 (PST)
+Date: Fri, 25 Dec 2026 13:15:46 -0800
+In-Reply-To: <6b2c1623.eb87b31e.378437.0012.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2edd02.4e65ba38.df62d.021e.GAE@google.com>
+Subject: Re: [syzbot] [bpf?] KMSAN: uninit-value in check_ptr_to_map_access
+From: syzbot <syzbot+b91a44b39eb17d062f5c@syzkaller.appspotmail.com>
+To: andrii@kernel.org, ast@kernel.org, bpf@vger.kernel.org, 
+	daniel@iogearbox.net, eddyz87@gmail.com, emil@etsalapatis.com, 
+	ihor.solodrai@linux.dev, john.fastabend@gmail.com, jolsa@kernel.org, 
+	kafai@fb.com, linux-kernel@vger.kernel.org, martin.lau@linux.dev, 
+	memxor@gmail.com, omermetekaya0@gmail.com, rdna@fb.com, song@kernel.org, 
+	syzkaller-bugs@googlegroups.com, yonghong.song@linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 15 Dec 2026 at 16:52, Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
->
-> Currently, libbpf can only consume a BPF ring buffer through a sample callback,
-> e.g. via ring_buffer__poll() or ring__consume(). This series adds an API that
-> returns records to the caller one by one instead.
->
-> It is needed for overwritable ring buffers (BPF_F_RB_OVERWRITE). There, the
-> kernel doesn't wait for the consumer and overwrites the oldest records when the
-> ring buffer is full, so a record can be overwritten while it is being read,
-> which callback-based consumption cannot handle safely.
->
-> The API works for regular ring buffers too, e.g. to process a number of records
-> before consuming them, or to consume a ring buffer from the application's own
-> event loop without a ring_buffer manager.
->
-> API
-> ===
->
->   struct ring_rec {
->         const void *data;
->         unsigned long pos;
->         __u32 len;
->   };
->
->   const struct ring_rec *ring__next(struct ring *r);
->   int ring__release(struct ring *r);
->   void ring__rewind(struct ring *r);
->   bool ring__invalidated(const struct ring *r);
->
->   struct ring *ring__new(int map_fd, const struct ring_opts *opts);
->   void ring__free(struct ring *r);
->
->   int ring_buffer__wait(struct ring_buffer *rb, int timeout_ms);
->
-> ring__next() returns the next record without consuming it, or NULL if there is
-> nothing to consume (or on error, with errno set). ring__release() consumes all
-> records returned since the last release or rewind. It returns 1 if the next
-> record is already committed: the kernel sends no wakeup for that record, so the
-> caller has to call ring__next() again instead of waiting. In overwrite mode it
-> also returns 1 if the producer has lapped the consumer. ring__rewind() rewinds
-> to the first unreleased record, so that ring__next() returns the same records
-> again.
->
-> ring__invalidated() is for overwritable ring buffers. It returns true if the
-> record last returned by ring__next() may have been overwritten. The caller has
-> to copy record data first, and use the copy only if ring__invalidated() returns
-> false afterwards.
->
-> ring__new() and ring__free() create and free a ring without a ring_buffer
-> manager. ring_buffer__wait() waits for data in any ring managed by a
-> ring_buffer without consuming it, regardless of whether the rings have
-> callbacks.
->
-> ring__next() and ring__release() fail with EINVAL on a ring that has a sample
-> callback.
->
-> Usage
-> =====
->
-> Wait with the ring_buffer manager:
->
->         rb = ring_buffer__new(map_fd, NULL, NULL, NULL);
->         r = ring_buffer__ring(rb, 0);
->
->         while (ring_buffer__wait(rb, -1) >= 0) {
->                 do {
->                         while ((rec = ring__next(r)))
->                                 handle(rec->data, rec->len);
->                 } while (ring__release(r) > 0);
->         }
->
-> Wait in the application's event loop:
->
->         r = ring__new(map_fd, NULL);
->         epoll_ctl(epfd, EPOLL_CTL_ADD, ring__map_fd(r), &ev);
->         for (;;) {
->                 epoll_wait(epfd, &ev, 1, -1);
->                 do {
->                         while ((rec = ring__next(r)))
->                                 handle(rec->data, rec->len);
->                 } while (ring__release(r) > 0);
->         }
->
-> Consume an overwritable ring buffer:
->
->         do {
->                 while ((rec = ring__next(r))) {
->                         memcpy(copy, rec->data, rec->len);
->                         if (ring__invalidated(r))
->                                 continue;
->                         handle(copy, rec->len);
->                 }
->         } while (ring__release(r) > 0);
->
-> Dump an overwritable ring buffer without consuming it:
->
->         while ((rec = ring__next(r))) {
->                 memcpy(copy, rec->data, rec->len);
->                 if (!ring__invalidated(r))
->                         dump(copy, rec->len);
->         }
->         ring__rewind(r);
->
-> Patches
-> =======
->
-> Patches 1-2 are kernel fixes for overwrite mode; they don't depend on the rest
-> of the series. Patch 3 documents overwrite mode. Patches 4-9 are the libbpf
-> changes and patch 10 adds the selftests.
->
+syzbot has found a reproducer for the following issue on:
 
-Addressed all other comments from Tamir and Xu and will respin shortly.
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=103941ff980000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=460eede322bee63d
+dashboard link: https://syzkaller.appspot.com/bug?extid=b91a44b39eb17d062f5c
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: i386
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=16b2014b580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=17c95f9b580000
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/299566f4ffac/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/28298482c882/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/75e07973354a/bzImage-a79543c1.xz
+
+The issue was bisected by AI to:
+
+commit 41c48f3a98231738c5ce79f6f2aa6e40ba924d18
+Author: Andrey Ignatov <rdna@fb.com>
+Date:   Fri Jun 19 21:11:43 2020 +0000
+
+    bpf: Support access to bpf map fields
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=1b4e9fee-b7d8-487f-9074-db0c3e205797
+
+AI-generated root cause summary:
+In check_ptr_to_map_access() (kernel/bpf/verifier.c:6914), the local variable
+`u32 btf_id` is declared uninitialized and passed to btf_struct_access() at line
+6955. When a BPF program reads a scalar field (WALK_SCALAR -> SCALAR_VALUE) or a
+pointer to a non-struct field (WALK_PTR_UNTRUSTED -> PTR_TO_MEM) from a
+CONST_PTR_TO_MAP register, btf_struct_access() returns without writing
+*next_btf_id. check_ptr_to_map_access() then passes the uninitialized btf_id by
+value to mark_btf_ld_reg() at line 6960, triggering a KMSAN uninit-value report
+under CONFIG_KMSAN_CHECK_PARAM_RETVAL=y even though mark_btf_ld_reg() ignores
+btf_id for all types other than PTR_TO_BTF_ID.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b91a44b39eb17d062f5c
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+b91a44b39eb17d062f5c@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 41c48f3a9823 ("bpf: Support access to bpf map fields")
+
+=====================================================
+BUG: KMSAN: uninit-value in check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
+ check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
+ check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
+ check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
+ do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
+ do_check_block kernel/bpf/verifier.c:23295 [inline]
+ do_check kernel/bpf/verifier.c:23429 [inline]
+ do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
+ do_check_main kernel/bpf/verifier.c:24892 [inline]
+ check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
+ check_pass kernel/bpf/verifier.c:25186 [inline]
+ do_check_all kernel/bpf/verifier.c:25456 [inline]
+ do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
+ bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27992
+ bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
+ __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
+ __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
+ __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
+ __ia32_sys_bpf+0x110/0x310 kernel/bpf/syscall.c:6883
+ ia32_sys_call+0x2c9d/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:358
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Uninit was stored to memory at:
+ check_ptr_to_map_access+0xe58/0xec0 kernel/bpf/verifier.c:7456
+ check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
+ check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
+ do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
+ do_check_block kernel/bpf/verifier.c:23295 [inline]
+ do_check kernel/bpf/verifier.c:23429 [inline]
+ do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
+ do_check_main kernel/bpf/verifier.c:24892 [inline]
+ check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
+ check_pass kernel/bpf/verifier.c:25186 [inline]
+ do_check_all kernel/bpf/verifier.c:25456 [inline]
+ do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
+ bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27992
+ bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
+ __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
+ __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
+ __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
+ __ia32_sys_bpf+0x110/0x310 kernel/bpf/syscall.c:6883
+ ia32_sys_call+0x2c9d/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:358
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Local variable btf_id created at:
+ check_ptr_to_map_access+0xc8/0xec0 kernel/bpf/verifier.c:7410
+ check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
+
+CPU: 0 UID: 0 PID: 5983 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
