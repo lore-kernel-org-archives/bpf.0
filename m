@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798205075;
-	b=1H0sHvh6Xxag0pANxI7Bl8dNqxULhfjbngnM56TK9qOMuV55JrhbXsfOmflTRSiq6Ek6
-	 11plcaWCMPSBYgf8Lh96uW5ZEszZ2JDZYrNVBUMcnjUDKHe3dcqX3aI3UioRTiZnxKSmK
-	 2OJ/pETG249nASteTo0bXdXPH1wxOS0E1k3AWCl1gdpuubfIsy5t+mWSCSuEJmzwRx/jR
-	 V2ixgXXUgz5Oo8mJI2sQDhJJNB2Mo7QoonG4mCsscS4VOtx0uRgRVLDWs+mQLyCED4QY5
-	 x89CR5CEl5K2RKLQViWs8Cc7BzHRLqEVnuVQfDQ8jgv+sue9zN98vpdsXQ/L8vX8D+g==
+	t=1798205170;
+	b=InLS7FpHqK1EJak6lJn0NdvNyQHMjn5dhFR20QRv96bhnZefhASrMYBzmPK+ZFA2/P5Q
+	 O9v5cx9rvPFnok2lIVeSsqgZ6OYHsQiAQvzQ6ixT3RYGBFMuVJucbZY01nsYYN5TSxBdY
+	 iYej5bG2SP3KgUXPG3tyVLPqT3yX269XiJQeebYjE4aq2eE4WssZIlaKzWLPBjcyGwt1U
+	 TRXOdVbwnneue6pHrUaYIOeD6dtx5fx6KiM4KCsfTGYLhkAaBh/bUJ4Kqk+WFVLPkhYmv
+	 V1wF50mhqOPfYCNCYSXES56CNqhkrT5yuz9p3CZOzhik42JSIpukpV7m29eoxVsWbsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798205075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798205170;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lQpEByj91Aq8XzF0VXga54homyUS90MtpNaX95aHyUo=;
-	b=BViEJqgt/j5TI4j28rMoD6Zb7Z0PzuJOV7WVpa+ZShSD1yf5Er4arqlIS8iwUIjiPlfc
-	 UGlKI/n6gUoC4b/eBsSBmQhmOZ9oCRo5ZRWrWbUS5RMi5yHKhWIREEFvfoBzgs3XqttQU
-	 0csUqRip0CePhsGKKWo4RoadPG3dW7uykN5ODZulsNZSKGBGvE0lib3DPJFVrUwK3WMxc
-	 /mnumrKuhwSQQHC/as8ylXP2khEx81H0jVAQfPCbptCtnWdMS6XBqom2F+NOksthouH9x
-	 sKkKGYwnhbVcjOsw27FI973Ak//nWbIbipd9geSHzj6cGR8EdUpxGAjvDlMrfE5aArg==
+	bh=I8mqrBUoGEaeHEiz/9KFWlb4mxj3mqX2c9aNphp92Oo=;
+	b=Oqu8JWr7zwXg+NIfOiWO0IqpQg/s5oPQh2KIOwwW2FQkj8nxRFk5avt/qopGCvFMLNVQ
+	 RIsHW2AvJbl/2XeIibWpCsIc+5/zoczWaA3zexSK+NjZOaAluy3yBe1p05PGUN1rjt52R
+	 qabO8CTyI4XtbaX3FEmCvll4jtLOledLBWSc4OVLKeIXLLoN+CAwNX08SDPiaN/osLeBo
+	 FZGZNTrPXcN/vKg9rNV7Dg8hUWGO9RZ6V2GlsumkIxPyTDajaTH3m018xpeb8L7r459ST
+	 Zg8xGvr8ylOHgeL9ywem0nDbJUTBcKCx7iR7OJ8+uAppuOyzUUiuBD+u4nWuXb6vlCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFnIczvA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjriaomv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEED2606A31A
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC90606A31A
+	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:26:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFnIczvA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB571F000D9;
-	Fri, 25 Dec 2026 13:24:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjriaomv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F5C61F000DB;
+	Fri, 25 Dec 2026 13:26:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798205074;
-	bh=lQpEByj91Aq8XzF0VXga54homyUS90MtpNaX95aHyUo=;
+	s=k20260515; t=1798205170;
+	bh=I8mqrBUoGEaeHEiz/9KFWlb4mxj3mqX2c9aNphp92Oo=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=UFnIczvAu42mXkToTxomVPjYIZMJWiGZFPnSErvp9f6aCC1MDIP6Ttm7DPVtVhXzo
-	 QSgh8OqyYMe2oVH7IKkbVup/D+32pLRZhP0YLTtohrl2C1RVQxky21Z/uFBE9V09xK
-	 cCHrQuRdAB5CfLLKWMuq1k4fhKn64dRWGsXpFJAu2BFLlWg4WHRjUCPxUPsCBqTZ5P
-	 Hdj+8HZCpvrkSvGPdSVcI7vjv+HvjBz5wCNjZfMyGagG1nXzlPrqILshTjWoW75fLo
-	 6uvVL6rfxK06v/BepFbJSWocR6LB5K5VknpVU8oI61m6fJQ5d0mpnJlTeUbueKiADh
-	 RFpzGK3UieoRQ==
-Message-ID: <sashiko-outbox-288273@kernel.org>
+	b=MjriaomvATebqYUqRqkQ06z/dRF4KhDwDGC0XZ+c9gWvUH4GIXTRtR1mIIglYzM2t
+	 +ksCOK+o2kv8/3OOcsZecNlnelLvcEJlj8Sz13EEo9qAw4t18sU2msq3C3v+A2oPf0
+	 cTBWf3VlULi4mhW/sVYSw82oXTwOOLEoedZ4W1eTPU4jO2ejdLB6DH49UXgBDif7pJ
+	 KvkV6r/XeDpg3ep9JLx60dexjAt+/0mhcvGGtBsx/WEQ0f234PJnZFN1CMEBXCSc7j
+	 bc6X0a7B4iyTqTICJkbqmmFJ98beZJnE+FgqiwDqky/ZiwF8IZco+XLhjMzzXMEL1R
+	 YFJqia7ODC0/w==
+Message-ID: <sashiko-outbox-288275@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 07/15] bpf: Relate two numbers that a jump
- compares
+Subject: Re: [PATCH bpf-next 06/15] bpf: Search the equations for the
+ largest offset of an access
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sebastian Drazsky" <sebastian@sebastiandrazsky.com>, bpf@vger.kernel.org
-In-Reply-To: <20261225130949.55536-8-sebastian@sebastiandrazsky.com>
+In-Reply-To: <20261225130949.55536-7-sebastian@sebastiandrazsky.com>
 References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
- <20261225130949.55536-8-sebastian@sebastiandrazsky.com>
+ <20261225130949.55536-7-sebastian@sebastiandrazsky.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,81 +60,194 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 13:24:34 +0000
+Date: Fri, 25 Dec 2026 13:26:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] bpf: needs_distance() ignores sym_equations for
-  loop-invariant rest checks
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] bpf: unnecessary link_sym_equations() in max_of_sum() with no
+  sym terms
+- [Medium] bpf: redundant form re-evaluation and budget burn in
+  max_of_sum()
+- [Medium] bpf: mem_end() uses value_size instead of map_mem_size() for
+  INSN_ARRAY
+- [Medium] bpf: size_at_max_offset() runs wasted searches with S64_MIN
+  and const sizes
 --
 
-commit e869458e55a78e60a278f5b161ced211352549a1
+commit 59b3536494bf0df1e49378ea2225bb3d526884e5
 Author: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 
-bpf: Relate two numbers that a jump compares
+bpf: Search the equations for the largest offset of an access
 
-This commit generalizes distance equations in add_distance_equation() beyond
-"constant - number" comparisons to arbitrary pairs of scalars and pointers
-into the same object, adding heuristics in needs_distance() to limit when
-equations are created.
+This commit replaces the single-equation lookup in bpf_equations_max_sum()
+with a multi-step equation rewrite search in max_of_sum(), and adds
+bpf_equations_refine_ptr() to tighten pointer upper bounds before memory
+accesses.
 
 > diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-> index ed26dec1c5d35..37afcd770a0c7 100644
+> index 7e08e910658ce..ed26dec1c5d35 100644
 > --- a/kernel/bpf/equation.c
 > +++ b/kernel/bpf/equation.c
-> @@ -1369,27 +1369,94 @@ void bpf_equations_next_trip(struct bpf_verifier_=
-env *env, struct bpf_verifier_s
->  	bpf_equations_clean(env, st);
->  }
-> =20
-> +/* Another xreg has the number in @regno, or a number that is made of it=
- */
-> +static bool reg_has_copy(struct bpf_verifier_env *env, u32 regno)
-> +{
-> +	const struct bpf_equations *eqs =3D &env->cur_state->equations;
-> +	const struct bpf_xreg_equation *xreg_eq, *own;
-> +
-> +	own =3D bpf_find_xreg_equation(eqs, bpf_reg_to_xreg(env->cur_state, reg=
-no));
-> +	if (!own)
-> +		return false;
-> +	for_each_xreg_equation(env, eqs, xreg_eq)
-> +		if (xreg_eq !=3D own && xreg_eq->sym =3D=3D own->sym)
-> +			return true;
-> +	return false;
-> +}
 
 [ ... ]
 
-> +	/* the loop does not write the numbers: all trips go the same way, and =
-no copy needs it */
-> +	if (e && e->loop->kind =3D=3D BPF_LOOP_JUMPS &&
-> +	    !(e->loop->def_regs & operands) &&
-> +	    !reg_has_copy(env, insn->dst_reg) && !reg_has_copy(env, insn->src_r=
-eg))
-> +		return false;
+> +static s64 max_of_sum(struct bpf_verifier_env *env, const struct bpf_ver=
+ifier_state *st, s64 enough)
+> +{
+> +	struct sum_form *forms =3D env->eq_env->forms;
+> +	s64 max =3D sum_max(env, st, &forms[0].sum);
+> +	int depth, cnt =3D 0, longer;
+> +
+> +	if (max <=3D enough || !forms[0].sum.cnt || !st->equations.sym_equation=
+_cnt ||
+> +	    !link_sym_equations(env, &st->equations))
+> +		return max;
 
 [Severity: Medium]
-Can this loop-invariant filter reject valid programs that tests_rest()
-previously accepted when the remaining-space operand is tied to other
-registers through sym_equations?
+Can max_of_sum() skip link_sym_equations() when none of the terms in
+forms[0].sum is a sym?
 
-For example, before a BPF_LOOP_JUMPS loop a program can compute r1 =3D r8 +=
- r9
-(relating r1's sym to r8 and r9 in sym_equations), compute r6 =3D 64 - r1, =
-and
-overwrite r1.  Inside the loop, which writes neither r6 nor r7, it checks
-if (r7 > r6) break; and accesses buf + r8 + r9 with length r7.
+bpf_xreg_expr() returns make_expr(1, xreg, 0) for any non-constant register
+without an xreg equation, so forms[0].sum can be non-empty even when no term
+satisfies var_is_sym().  On a stack helper call with a constant fp offset a=
+nd
+a variable size that has no xreg equation, size_at_max_offset() passes
+enough =3D S64_MIN and max_of_sum() runs link_sym_equations() in
+O(sym_cnt + sym_equation_cnt) time and charges BPF_COST_COPY * sym_equation=
+_cnt,
+only for sum_next_form() to skip every term.  Before this patch,
+bpf_find_next_diff() checked var_is_sym() in O(1) before scanning
+sym_equations.
 
-reg_has_copy() only scans xreg_equations for another xreg with own->sym,
-missing ties in sym_equations that number_is_used() checks.  needs_distance=
-()
-then returns false without setting env->imprecise, even in path-sensitive
-mode, so the distance equation is never added and verification fails.
+> +	/* Few steps make a sum shorter, and each proof ends with them: the oth=
+ers are rare */
+> +	for (longer =3D 0; longer <=3D MAX_LONGER; longer++) {
+> +		forms[0].longer =3D longer;
+> +		forms[0].term =3D forms[0].link =3D 0;
+> +		depth =3D 0;
+> +		while (cnt < MAX_FORMS && depth >=3D 0 && max > enough && !over_limit(=
+env)) {
+> +			if (depth =3D=3D MAX_REWRITES || !sum_next_form(env, &st->equations, =
+depth)) {
+> +				depth--;
+> +				continue;
+> +			}
+> +			depth++;
+> +			cnt++;
+> +			max =3D min(max, sum_max(env, st, &forms[depth].sum));
+> +		}
+> +	}
+> +	return max;
+> +}
 
-Checking sym_equations here (or exempting is_rest(), as the binary-search
-check above does) would avoid this regression.
+[Severity: Medium]
+Does each pass with longer > 0 re-evaluate every form already checked in
+the previous pass and charge it against MAX_FORMS?
+
+When pass longer - 1 finishes without hitting cnt =3D=3D MAX_FORMS or
+max <=3D enough, every node reached in pass longer with
+forms[depth].longer > 0 used at most longer - 1 non-shortening steps and was
+already visited.  Yet the loop still increments cnt and calls sum_max() on
+each duplicate, and sum_next_form() does not prune branches where
+MAX_REWRITES - depth < forms[depth].longer cannot reach any new form.  This
+inflates verifier cost and can exhaust the 64-form budget on duplicates
+before exploring forms that need more non-shortening steps.  Skipping
+sum_max() and cnt++ when forms[depth].longer > 0 (and pruning when remaining
+depth is below longer) would avoid the redundant work.
+
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> index b84cd6b3b1fcb..8d455bca89c3c 100644
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
+> @@ -5336,6 +5336,21 @@ static bool may_access_direct_pkt_data(struct bpf_=
+verifier_env *env,
+>  	}
+>  }
+> =20
+> +/* Where the memory of the pointer ends, S64_MAX if that is not known he=
+re */
+> +static s64 mem_end(const struct bpf_reg_state *reg)
+> +{
+> +	switch (base_type(reg->type)) {
+> +	case PTR_TO_STACK:
+> +		return 0;
+> +	case PTR_TO_MAP_VALUE:
+> +		return reg->map_ptr->value_size;
+> +	case PTR_TO_MEM:
+> +		return reg->mem_size;
+> +	default:
+> +		return S64_MAX;
+> +	}
+> +}
+
+[Severity: Medium]
+Should mem_end() return map_mem_size(reg->map_ptr) here instead of
+reg->map_ptr->value_size?
+
+For BPF_MAP_TYPE_INSN_ARRAY, check_map_access() bounds the region with
+map_mem_size(), which is max_entries * sizeof(long), while value_size is
+fixed at 16 bytes (sizeof(struct bpf_insn_array_value)).  When
+max_entries =3D=3D 1 on 64-bit, mem_end() overestimates the end as 16, so
+size_at_max_offset() can take the fast path and skip bpf_equations_max_sum(=
+),
+causing check_map_access() to reject a valid access that was accepted before
+this patch.  When max_entries > 2, mem_end() underestimates the end as 16
+and makes refine_far_ptr() run unnecessary max_of_sum() searches on
+in-bounds jump-table loads.
+
+[ ... ]
+
+> @@ -8594,13 +8624,23 @@ enum bpf_mem_size_failure {
+>  static u32 size_at_max_offset(struct bpf_verifier_env *env, struct bpf_r=
+eg_state *mem_reg,
+>  			      struct bpf_reg_state *size_reg, argno_t mem_argno, argno_t size=
+_argno)
+>  {
+> -	u32 type =3D base_type(mem_reg->type);
+> -	s64 end;
+> +	s64 end =3D mem_end(mem_reg);
+> =20
+> -	if ((type !=3D PTR_TO_MAP_VALUE && type !=3D PTR_TO_MEM && type !=3D PT=
+R_TO_STACK) ||
+> -	    reg_smin(mem_reg) <=3D -BPF_MAX_VAR_OFF || reg_smax(mem_reg) >=3D B=
+PF_MAX_VAR_OFF)
+> +	if (end =3D=3D S64_MAX || reg_smin(mem_reg) <=3D -BPF_MAX_VAR_OFF ||
+> +	    reg_smax(mem_reg) >=3D BPF_MAX_VAR_OFF)
+> +		return reg_umax(size_reg);
+> +	/*
+> +	 * The bytes of the stack that the call can use are marked, and a map v=
+alue can have a lock
+> +	 * or a kptr behind the buffer. So there the smallest bound counts.
+> +	 */
+> +	if (base_type(mem_reg->type) =3D=3D PTR_TO_STACK ||
+> +	    (base_type(mem_reg->type) =3D=3D PTR_TO_MAP_VALUE &&
+> +	     !IS_ERR_OR_NULL(mem_reg->map_ptr->record)))
+> +		end =3D S64_MIN;
+> +	else if (reg_smax(mem_reg) + (s64)reg_umax(size_reg) <=3D end)
+>  		return reg_umax(size_reg);
+> -	end =3D bpf_equations_max_sum(env, reg_from_argno(mem_argno), reg_from_=
+argno(size_argno));
+> +	end =3D bpf_equations_max_sum(env, reg_from_argno(mem_argno), reg_from_=
+argno(size_argno),
+> +				    end);
+>  	end =3D clamp(end, reg_smax(mem_reg) + (s64)reg_umin(size_reg),
+>  		    reg_smax(mem_reg) + (s64)reg_umax(size_reg));
+>  	return end - reg_smax(mem_reg);
+
+[Severity: Medium]
+Can size_at_max_offset() return early when size_reg is constant, and pass
+reg_smax(mem_reg) + (s64)reg_umin(size_reg) instead of S64_MIN?
+
+When reg_umin(size_reg) =3D=3D reg_umax(size_reg) (such as ARG_CONST_MEM_SI=
+ZE or
+a constant-length helper call on a variable-offset stack pointer), clamp()
+forces end to reg_smax(mem_reg) + reg_umax(size_reg) regardless of what
+bpf_equations_max_sum() returns, so the entire search is discarded.  Even
+when size_reg is variable, clamp() never uses a value below
+reg_smax(mem_reg) + (s64)reg_umin(size_reg); passing S64_MIN keeps
+max > enough true in max_of_sum() even after reaching that floor, forcing it
+to explore up to 64 forms and inflate verifier cost.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225130949.5553=
-6-1-sebastian@sebastiandrazsky.com?part=3D7
+6-1-sebastian@sebastiandrazsky.com?part=3D6
