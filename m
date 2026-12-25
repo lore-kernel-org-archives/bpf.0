@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.75
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.72
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798230096;
-	b=Oj6s56rOnSrMqRWgnTeaQr1GOWY5nfTIZ3wmay2eG0SsJGGvVn+EQ8dpHGpHXo/bmBjt
-	 uQr3GN/8MvF9vvwFu6s9tspkDPthHDIx2+5zmitmg4FpXFiZ8/EYObMm9Wp2EAzSITOfZ
-	 SvBUS//fy2tpFodd2ZRbDhP3gSr3+fihw7lPzX9621dGq8vatidrQTzKqu4hanMXkAJQu
-	 ar5ChFRbILDo6nXavk1QQaWGmAgXS/rt6aQlD7JRfs33uUX6pDEFV00i0I80n4CJxyarX
-	 UpqXAjqWshP7HT6d93Zp0GxaQ3ki3uiUewelufQoX0hUJvcANz7cHoUUyb2Xwpt8hnQ==
+	t=1798230217;
+	b=WBYHE64YQ1lvxcYX+l3H4CsuyxSE4hOXd456sGODyo64ca/VW3jHYCyUc1YMqDP975RQ
+	 snc//H1TJxRA5+Sh1jFAckkusSLuBhrRzsKXLctQhEja7ZT1jeqhFkhhVDbgc393pEu7j
+	 BPsYrYKqzHeR2JAo6X5kYYrnP7GWXHJWCofagocJShqifN70m7d84o4hhFuvMFwS2418J
+	 15kCpPq7714qOl9hKeg9WijDaqCfKaq4wb3qozAZZE9b4s6pZDg28ZRsWFVEyzI9CQ3sw
+	 I3V/DA/jwMFndUSG+nvJcYRpFkILMVyr9Eo2o0XUF73bWUgljDGkChoMZeUXaFSK3uQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798230096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798230217;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=XjrwvP+hg0CRbrI2kYlbx6I4G9Udd9ARFStSChpF73k=;
-	b=MuMcTXtyVwG767WRNmZ3wWET/vM0JuXOp5MaWYJ1SKpAKXRkErnLNlFPgCShiqV3zqkZ
-	 pBgThDp1mcS4jLr4vg1jn/QIXVdyCpxJiKiT/1gXPysVRmhQyYLjaVlWweDr8osXTRE4T
-	 1q+vIqDuy6IXmA51jMmDv5slVm+3mgNQUW6ue5m+pfcCMmvdJXDIFpI5V3pY46CRXXgve
-	 siLSmkE3dm+PEVhpPg3WlyX6WGpeu8YJy/eFG4B3MWU1LiwuGDBoQacK2okm28W9a9sS8
-	 ldsjj96X+peIGbPjMJPUOzkRTuhHVlBanlBR+PhegcXjlz3pIcNirsIT2MwDjce2Cvg==
+	bh=Kkz1VznGOZU+egR0x15d5mbc3SH/yZQjIaoNZqD/XGo=;
+	b=hc9RmZ3aNEqOA1AyvjWBRfPTaCi6z2DuyujfL3PWQQkyN7qCojjFF5VtT/pBN9BxqmUJ
+	 Ox2JgAE/N1IWhBaXiD+WjnoPoWJGd/J7FEIaCGmSQpFrBomxaEpL1gNMykCERdSPSfqGG
+	 4QJSj+wbMYnlMn0PiJhjXy59ABaMpVglc+uhuhN6l8MM5J/yLMkA2ujhIG8c5kZ/ywKk7
+	 /3slCV5utQ6pUMhEPMuomyVdAnJJxw/AiqC3qV0MVChTfsBUPWtoHstdRk/al54+AiTNg
+	 iE/dXJSzJK8m8bZdogz/XmeBV7Yuj+wkhbsBVNilmZBaxeUVF2KfoPlqUb6vERN9kkg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J7UAY7pN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.75
-Received: from mail-wr2-f11.google.com (mail-wr2-f11.google.com [74.125.225.75])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azN3EvQx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.72
+Received: from mail-wr2-f8.google.com (mail-wr2-f8.google.com [74.125.225.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A13606A31A
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 20:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A13606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1738E606A31A
+	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 20:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1738E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J7UAY7pN
-Received: by mail-wr2-f11.google.com with SMTP id ffacd0b85a97d-4ef70e93884so653080f8f.1
-        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 12:21:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798230094; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azN3EvQx
+Received: by mail-wr2-f8.google.com with SMTP id ffacd0b85a97d-4efb30daef8so1764695f8f.0
+        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 12:23:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798230215; cv=none;
         d=google.com; s=arc-20260327;
-        b=ozzb3eCuqzg+nqWRo1FSg7A7t1CjdgdsywXivh/jvTp2BNJYQx55+A0rYd8sAHGTct
-         nV2qmpn575q7rF91tflZqL1ZcNu11KYzNT5nGnl7QyifSTj7uUz/YbMktmTSRT04Ol3B
-         uNp5O/RoU35jGno+2y0kbTQegoVhQm0OO0+Q0fi/RXZrvO+8v4pRolUeE0ZEl+cTrPjg
-         mm1JlVIQRg9YcYWTSWrgmWDIOvbnvhGb02tsVdetC8LPd9V9EWNoCcMruSKuPbiuTVBP
-         b+CAXq2JcEAULVdmsZaUu6LcBVbQorfkbNL2AednYJ09OgJpJ+j1kltFCq7Fbfg0uatx
-         TuGg==
+        b=MuM5sdBLTVs5BpEW/eVyod/IC9VtgYfkcHne2LnJ3ONMntg3NY2qlhmb/5/xPeY1Gu
+         eL+sjc1UlP+e+z3NRIKX7Uy8Xyn/Fv1qgR5oBJ0F+NhJlX0/x7vIzvFWZhpC2DyItYEd
+         yt65GBA7EQmibH67rC9B774nNqo84TlG67vdgXiHqcVqr0UJPIchSqbnVtHD/gNiZ3Aq
+         BP5DrV+IvOl5/urefQEKVCQmvpNsSXrmBDA/nYCAZVccrfy6pTh/HHUQ0znu7yweZBJV
+         96zACNVGZ/zQ9JOnVsPxboO3vMxPwToyARN0z2hGv8uHsGKxAE3HOivgeu6GMh8IVjgy
+         stFg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=XjrwvP+hg0CRbrI2kYlbx6I4G9Udd9ARFStSChpF73k=;
-        fh=ek8qO9I17VdAdczI1yMfAYBYOHR+ZWKBwsxydxK/2jY=;
-        b=OIq2sGkz1IJ/ObTAst2B8xooyIrD8+xTWqKIL8/kcOHR/fI2wbZDgSc/wu93M52S/k
-         LzHCDVq1c/CH8YZHgmifi+8NwGXLrt5TeuC1yneagkRGgLUm5jauRLWCv4mqJ06zVE5X
-         Twf2Tl9cg6fIGAUW9MIhBAE7iSLJHfStuZPiu/NZ6ZNmc2vkSr0XfLlKAs2SS0OBKilh
-         IGL/vWenCL/K4sUqfp09vXvfS8/rZJKpcWs/Y3l0Kcf2UhxnzVWxcTz9OWgovAvlLi+B
-         M5eHcHkR8uvvok2uDOl81z+Th5//d1zi1z+iJjAMaI7IP9nlDufNpXuQiQJ+897QxWa0
-         7s5Q==;
+        bh=Kkz1VznGOZU+egR0x15d5mbc3SH/yZQjIaoNZqD/XGo=;
+        fh=I0dGtcppTWBy6XPMVdUctXzhV/ZX/JHaDeOTyc10PPE=;
+        b=Mth/lDmz9+d6EgBeUYNnI8IHSmoJx8BYYdu3omk9h+c58Zu/y2ERLF4qx0kmFIFnKS
+         bDiJyPRGVqgXQhl1UGeOQFtUcB3+3mJHMxnXuRp7o8ZdB3HBsALhNpqYI4sS3cDwwtls
+         s4AXRz5uyCTCV2csIXHkXkEd9H8emsV9UZLFbzbSJyKaLKDgi+3azzyzys9cRaEuV4G7
+         4CU1CX0wlTJvqrxv4WXDmY25YpCKxAJYrBgBYIfvv33b6qdz7hD1a9tiYvHHMnT+WUta
+         bjlKw+DQf8CarTWs8Lt/fApDSe0wYAHh1j3tj7tuxNMTGLYOFGXNRtHwMYJ0sRL/QDS3
+         ZI5A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798230094; x=1798834894; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798230215; x=1798835015; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XjrwvP+hg0CRbrI2kYlbx6I4G9Udd9ARFStSChpF73k=;
-        b=J7UAY7pNf+5df2A1iDvQPRHq4JcH68USo7y1fDWZQbgUSVNZBUCPWvH4dUS9NpuAmX
-         Lw02jrTVjs9EzzoYQBrNXdZjfbpqqRO74L+oq7YtPoLsP/7J15gHp2RyGZFH7hsJRJE8
-         VVKp910t0FQVKNkkOjhrNlV6Acx+Rgdpzvh3J5EcqEdtyf16NQApAIdlf8yYOlDEXgSI
-         jpLVvcex5nBSjp1RjuPdgMlO6yStLjZzSj9m+pQObl1kL9wpxtcsm69xIDiG14e7MD3o
-         ZOn+bnR/4tX8Qo791hoHkPnUPXNZGPIctQ2LXeFbpRASmJmnJqUJyRcyH0l95UHekE8r
-         A2qw==
+        bh=Kkz1VznGOZU+egR0x15d5mbc3SH/yZQjIaoNZqD/XGo=;
+        b=azN3EvQxtNwVWONecB1uoD/lDIQ+KLt8Jt1m+zBiKRH/S0PDu4FkCcD5QeszBm821d
+         ad7EOpEgJnA9TvIYJgGGuhBI72MP+rFTQJ2gD5RfEBSNBgJ8OJmyetxhOEewzDeKinNZ
+         SXAWsJNKm7h4cpp94U2KJhWxYGKZ7qmmW9X8p4Z7rgyQAzKT0kLWiXpJWLGz259BVGer
+         jKji6fiwQUk3/QlwcOE2Pme8N8UZ+vv9kg59hoEoRbK1W0IwUrMTnSOm5W4aBQu5paVJ
+         Y7vsDHwINvPRXMG4oK+waWEVIqx6Zdvu4k8prJG9++9ASKLb1q+/Gjl16YIQ569dTfUq
+         CVDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798230094; x=1798834894;
+        d=1e100.net; s=20260707; t=1798230215; x=1798835015;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=XjrwvP+hg0CRbrI2kYlbx6I4G9Udd9ARFStSChpF73k=;
-        b=b/bgpDUvRzkfk8mrieXDk/RF4A/xgM5euwaSipkRQBEOl/dou+oBBm0UHJF8XLwTYP
-         Oy0sPhoc2/phW3ekFppet4gVSRpt67KjKAWP98hnfNmn7zRrtPZBOGzbHT1aMCj5gE07
-         9EoL78ipNcdjapbK6LbXzBl3ILIUVNRS+xu9Tf5kMQ3F6raR8NMiarVbNfJz1YIJX/t6
-         kUV9dlWcNsA4QLjC2gwPV2oKDQP5bUcGvcCYEnf/DOQFddczJ5KDme2pvX46gfkX/KDh
-         miL+jUTyyjiy1WciMf+ON4wsoj2yogkNDtZ+lA31FZxBrkVcq8dDbc8qhXynpf9DHV4j
-         YVAw==
-X-Gm-Message-State: AB4q+uFLUU4F6INwp+l56Lu0tLkZzvzFormd5r0/NoqfOGEBDA2sjugc
-	bQ4u/73DUuTaAe18PHKExxQNeNQggwmJxRtI/+ICSORon6sY8+3bOpr5NBKFalaSR8080TUnz6j
-	7Y/pFDegAmSFEmXbyXFMWu1Jb2l0wiT0=
-X-Gm-Gg: AZFdTZe+Ef5K6K4CPSL02AbvBsi+fM7x/QrXnEvz/tSJ+4R7PbwgfzprGRDbhqveAtd
-	Y0eGlaeNJiY3OD+trW3+TSe7AqBT2NFuaaA82EGpDqvOnG3AcRSLHY0q4t/HwxLVcLiwkLkh1np
-	2X5ZmljeEyTox8tN/qPcn1xGMIQ/7cKOyIMgfOtpvCnF85KMWBXh9MTy3SBR3rDcRTP7knPtLn/
-	w8I5WLwml7v+gy0y29tVxISYCAcgw1wOwXuSovAkfpFokQRtn++h6IN7JJi3moJLBf5coy4xR7x
-	L3wYQe6DxjkSfnF4wtGwwKJE4V7fTINUSx1KxlaHIJrlRqGlz+e9uh5EguaVN3RMfbIfaLdv9wa
-	BeMSIx6/xA134IaFepeqLHAdba/uLItHveLRlCgXdjjFo01z5DoqpsnQ9RFmegRuVZNoBdFgjkT
-	OYop2KUv9/Bm3zeF97Db3lDmCvn4nAJVQ1bqDDL94z6TyYD52aRKAs29kYfMkpJZZKPB9jKeyF4
-	nsB0oj/2ydWmBriPA6qcR6B577/PKmPkXvGqSYuYSuba0TVtUyW3avYZQ==
-X-Received: by 2002:a5d:5f4d:0:b0:4ec:1f58:3286 with SMTP id
- ffacd0b85a97d-4effbcc109bmr22683651f8f.24.1798230094006; Fri, 25 Dec 2026
- 12:21:34 -0800 (PST)
+        bh=Kkz1VznGOZU+egR0x15d5mbc3SH/yZQjIaoNZqD/XGo=;
+        b=ujsbTz7gOs8KiF7suVk/417W4KaCKQpnO78xgt8gAHqTeGP56cUvVDnIxBwIXVUnJi
+         oBgyTD5zbbNZAa6TJM09/x8g/lZQo7aydp5KK4W6mX0rXCTgpui3ovBHOydIwd7ulCDc
+         sNA7u5rUsIzepXZI8TMVQK5KK+IJ+pm6PCk22BWYF+Oo1D2FTH5T7NDoP8xX5SaWqUl4
+         eldKE+7roZbozFhIDxVj69KCQzGgdgEJf0Cajd3MpDp/icsbT22fPa05+Rf4AHo++UcY
+         o6W0quSQw8aup4YRWRMQX5NTOpzcVrf1UCrt75gcsldfG4K91oEzPBPKZd5NCzAup/TI
+         bFgg==
+X-Gm-Message-State: AB4q+uFHuj73SxFCX7+uepMgMVuwRO7wFJwtQnPc7wNRvrqPqysTCCXF
+	7ev28trzdUpfp9EfrOdnDD8DhDyFFmQBbq8b5At0a77EWZpRJtc++AczCS/ZRkT/BZmBPXTdHuM
+	0FSBeB2MtvTqsvaxOMcZ3o64SbMlS2P/FpMNU
+X-Gm-Gg: AZFdTZfdSkCwnX81sESKQHqUdQexnI/kDg+cWwdWtW1d9AkLkgfeJrJLg/gG6qSvJyJ
+	zCW03RKrUw6QX9VvdkqWPa/cHEZO9U8JnparBNR9CHiJozrmnKFHDJ1wg16S5irxglSQfR17YmV
+	/VPMsciz+hoJsTu1NFj4GFWgWBhmW/Au0mLRK0f0owewBZpiOOLoFcq+AhsV2BLhW+Q1qaGF8ug
+	ecGx3U3IOwkiFlZxdarrO8jC5u8/Cnj93e0BjI3sOtXi3nCzDOoHj7UQJN3CTaYshFuZFh2XWCX
+	N9aWctVe7l/sO4AM/HCWh0GY8FWfPBtzySKCVR24Bz8BJYHwweBfzu76Htk7JPlgzp0iydNfAOj
+	ZdtbMdgppIf8oMQaHE1S0uf/kOZeK+wH8d8AJlrRKrYMzBkrtLiNPolgSjrRxtf6MApy200qnFJ
+	WyqwRsaf6D3V6XoZpBajS6Xyyn2JbWWHTJ8iRn8+Ffxghbfluf++yUju8OF5ceRyeErPgylQllU
+	9mec+vI4cmgfPk1NSZ+0DuBuUnP9OR+08w=
+X-Received: by 2002:a05:6000:184b:b0:4ef:f9ac:8c1b with SMTP id
+ ffacd0b85a97d-4f005ffb9a0mr22922339f8f.27.1798230215274; Fri, 25 Dec 2026
+ 12:23:35 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,44 +104,130 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1797349889.git.memxor@gmail.com> <716d3d570aaba7f18e1f3c4310cbaa8b73bf6b0e.1797349889.git.memxor@gmail.com>
- <179738367697.23203.1640421223779271971.b4-review@b4>
-In-Reply-To: <179738367697.23203.1640421223779271971.b4-review@b4>
+References: <cover.1797349889.git.memxor@gmail.com>
+In-Reply-To: <cover.1797349889.git.memxor@gmail.com>
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Date: Fri, 25 Dec 2026 21:20:58 +0100
-X-Gm-Features: Aa3M54qUfnAHoaz1hEHZehOw0jq3YgKl7hZFxUz02w7mPfBQ4n8d-KB6OXoJ9UI
-Message-ID: <CAP01T778aAcJyVCPDY3T2zG9+eJLG-LwEeMsX+n4gL0+VVC=Dg@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v2 05/10] libbpf: Add a record API for consuming
- BPF ring buffers
-To: Tamir Duberstein <tamird@kernel.org>
-Cc: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, kkd@meta.com, kernel-team@meta.com, 
+Date: Fri, 25 Dec 2026 21:22:59 +0100
+X-Gm-Features: Aa3M54pSlVHnSZdaK5SOiB22A8JwzEFkcAhBiVjdcRava296__gM9bzL_MAzPKA
+Message-ID: <CAP01T75zfSOeyXXL2bOKsO2ey1dYQ8sZ2Myp4JAMR=1bVaE8mw@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v2 00/10] Ring Buffer Record API
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, kkd@meta.com, 
+	kernel-team@meta.com, Tamir Duberstein <tamird@kernel.org>, 
 	Xu Kuohai <xukuohai@huaweicloud.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 16 Dec 2026 at 02:14, Tamir Duberstein <tamird@kernel.org> wrote:
+On Tue, 15 Dec 2026 at 16:52, Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
 >
-> On Tue, 15 Dec 2026 16:52:13 +0100, Kumar Kartikeya Dwivedi <memxor@gmail.com> wrote:
-> > +      * bpf_ringbuf_commit() clears the busy bit of a record and then checks
-> > +      * consumer_pos to see if it has to wake us up. We update consumer_pos
-> > +      * and then check the record, so without a full barrier in between both
-> > +      * sides can miss each other's update.
-> > +      */
-> > +     smp_mb();
+> Currently, libbpf can only consume a BPF ring buffer through a sample callback,
+> e.g. via ring_buffer__poll() or ring__consume(). This series adds an API that
+> returns records to the caller one by one instead.
 >
-> The tools smp_mb() falls back to a compiler barrier on LoongArch.
-> The same problem applies to smp_rmb() in patch 7.
+> It is needed for overwritable ring buffers (BPF_F_RB_OVERWRITE). There, the
+> kernel doesn't wait for the consumer and overwrites the oldest records when the
+> ring buffer is full, so a record can be overwritten while it is being read,
+> which callback-based consumption cannot handle safely.
 >
-> I'm addressing this for the existing ringbuf implementation using
-> compiler atomics. Can we use those here too?
+> The API works for regular ring buffers too, e.g. to process a number of records
+> before consuming them, or to consume a ring buffer from the application's own
+> event loop without a ring_buffer manager.
+>
+> API
+> ===
+>
+>   struct ring_rec {
+>         const void *data;
+>         unsigned long pos;
+>         __u32 len;
+>   };
+>
+>   const struct ring_rec *ring__next(struct ring *r);
+>   int ring__release(struct ring *r);
+>   void ring__rewind(struct ring *r);
+>   bool ring__invalidated(const struct ring *r);
+>
+>   struct ring *ring__new(int map_fd, const struct ring_opts *opts);
+>   void ring__free(struct ring *r);
+>
+>   int ring_buffer__wait(struct ring_buffer *rb, int timeout_ms);
+>
+> ring__next() returns the next record without consuming it, or NULL if there is
+> nothing to consume (or on error, with errno set). ring__release() consumes all
+> records returned since the last release or rewind. It returns 1 if the next
+> record is already committed: the kernel sends no wakeup for that record, so the
+> caller has to call ring__next() again instead of waiting. In overwrite mode it
+> also returns 1 if the producer has lapped the consumer. ring__rewind() rewinds
+> to the first unreleased record, so that ring__next() returns the same records
+> again.
+>
+> ring__invalidated() is for overwritable ring buffers. It returns true if the
+> record last returned by ring__next() may have been overwritten. The caller has
+> to copy record data first, and use the copy only if ring__invalidated() returns
+> false afterwards.
+>
+> ring__new() and ring__free() create and free a ring without a ring_buffer
+> manager. ring_buffer__wait() waits for data in any ring managed by a
+> ring_buffer without consuming it, regardless of whether the rings have
+> callbacks.
+>
+> ring__next() and ring__release() fail with EINVAL on a ring that has a sample
+> callback.
+>
+> Usage
+> =====
+>
+> Wait with the ring_buffer manager:
+>
+>         rb = ring_buffer__new(map_fd, NULL, NULL, NULL);
+>         r = ring_buffer__ring(rb, 0);
+>
+>         while (ring_buffer__wait(rb, -1) >= 0) {
+>                 do {
+>                         while ((rec = ring__next(r)))
+>                                 handle(rec->data, rec->len);
+>                 } while (ring__release(r) > 0);
+>         }
+>
+> Wait in the application's event loop:
+>
+>         r = ring__new(map_fd, NULL);
+>         epoll_ctl(epfd, EPOLL_CTL_ADD, ring__map_fd(r), &ev);
+>         for (;;) {
+>                 epoll_wait(epfd, &ev, 1, -1);
+>                 do {
+>                         while ((rec = ring__next(r)))
+>                                 handle(rec->data, rec->len);
+>                 } while (ring__release(r) > 0);
+>         }
+>
+> Consume an overwritable ring buffer:
+>
+>         do {
+>                 while ((rec = ring__next(r))) {
+>                         memcpy(copy, rec->data, rec->len);
+>                         if (ring__invalidated(r))
+>                                 continue;
+>                         handle(copy, rec->len);
+>                 }
+>         } while (ring__release(r) > 0);
+>
+> Dump an overwritable ring buffer without consuming it:
+>
+>         while ((rec = ring__next(r))) {
+>                 memcpy(copy, rec->data, rec->len);
+>                 if (!ring__invalidated(r))
+>                         dump(copy, rec->len);
+>         }
+>         ring__rewind(r);
+>
+> Patches
+> =======
+>
+> Patches 1-2 are kernel fixes for overwrite mode; they don't depend on the rest
+> of the series. Patch 3 documents overwrite mode. Patches 4-9 are the libbpf
+> changes and patch 10 adds the selftests.
+>
 
-For now letting it be as stated in the final 10/10 email, also this is
-probably something to fix on LoongArch side in the tools header as
-well. Their smp_mb__{before,after}_atomic implementations are also
-broken.
-
->
-> --
-> Tamir Duberstein <tamird@kernel.org>
+Addressed all other comments from Tamir and Xu and will respin shortly.
