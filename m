@@ -1,56 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798205780;
-	b=CxuDtywmS4kHxvZmQ8+heYgz8pLMuWVd4v0ZL+VM+KLJmBccK2+sFJ2COgelp46TDdGm
-	 A8qA9o5F8T45Qxo8NsNRli5qN571iwTsKtLiiB8vFLtZz80oIlW/ZVtJ7YqdfaOPl5Zz9
-	 2XUKr0bpHvcZfFy6KJKrLoIVgVHWY0cRGi0cbvjcF9s1tfNF+WCiFrGoeTxOXDDjo/aEK
-	 qsGg8I8APNFy8fMktndahVahpW16UhTNP3cmrKyNsmR2e+MWa/awuhPKbJxkEz7Omz3+C
-	 eoe1ADIIcPd8a/9tHojHPBQsGxprju4xw8Dc3z9xzcElkpSX3q/soct1bYO+KjOsZnw==
+	t=1798206405;
+	b=NjzQOHuo7o+6rkxNgwlZeQR4dKCAQfrQTHYis/oNloTxAsYlSAAOc/kt5NmQq5T8yQwO
+	 qzSHZKuJ7LZl5gvKs+8aWE3w1IhJN3syIWRIdKzbrG4KgwrNxsrVfK7WYw1+NSHolM0jl
+	 29PcUV8gO3n3x1pJ3mWlCTS2ZLpQ+RAeLAjoibHXn7f2jLELvCeFTbclH94XZzIh1sSi9
+	 4fNCdBRk5Fw2d24BkFuu4tmElsAk51Yc7ksX5bYSY15fXLOobaF3++98d3tEnn/7H7gL3
+	 MJOOYwEt+wZ26UvcQ8Dxf1gVBMEDCrW+uwc6ZgnuZ5GqPJJBTuags0jp3u+wTqrxPxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798205780;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=disewBiSSsIVlG41jnN2fBuRNSSsxDP+HYa5awj2y7M=;
-	b=qCqNOzmz9yed+MSf6taMHsq/Jg3xSP8VTh12essZhfEbOqvcZq6sPtYXV0Z9jQl9m7e2
-	 xw3Ewyy1yHK/v1ktg+Ie0VoBeAhY6FIkgrFjQMJcXtYRq81HBAE6j+v0vglxsYRsa9MKv
-	 qPEg2o5gx0pbL8bmwuNeDWOX+VM9Yd3Y25tYywRVY3kuf22tiPanMsyj6+v5ZD+WyfTQ9
-	 J1WLYbznNXXbotMaEFQkibnXlzeGJ3Hcrdk6QpcIMHWSeuPg0lOeARJgxszgi8vOsvW1N
-	 ISBUH1UmbQ6w4loIfHQkJ5HXc1Tyh87VtN6zopBGOmsGWKXsJWmlC+WC5MIQ6DdwJEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798206405;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dNx67AAOObW3d5q9ZMH0pwBnVMTThkoR60oQWIgX42o=;
+	b=yp2CSqftKBQUCvVfzaFfDClaznf6SvmSAkP38YapUJmTK4oFV5U7o4Gg/By9umtWv6e6
+	 N1EBnmmcJw4VZJilqIJaN7XdDy894dFDpFVYGZqvY+JNi5ME0eYTC4OeBEeMRdx8/HCq2
+	 iWdRW9NtwV0gXdeKuQzyQfBC8hmFdY1DIznILghY6HwLu9wjjADAylpjkeEhRsDvjDCH/
+	 UsTQfK8bRCcjBN3N1uwo/8lHFffti8c8cy5JeDSaBBAOxYz0Vtvd7yqEB/6xf1vvdhiMi
+	 SNKKUYDt9tawDums+U8UlOUjxfBF0CtildYHBiR4aJBUdBN7I9mnLJj9epqM2r4ji4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+JAMbDT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNHcKdRS;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67AF606A31A
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF9F606A320
+	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF9F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+JAMbDT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79DEF1F000D9;
-	Fri, 25 Dec 2026 13:36:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798205780;
-	bh=disewBiSSsIVlG41jnN2fBuRNSSsxDP+HYa5awj2y7M=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=I+JAMbDTFZ1EjQwuJmQcykmOIgYFcd42v5U6DDsModdcK+XNcRr8O3T8fyPtJD270
-	 FI1xCuurqKNNHaPasHA9EVKuqhBF7hJElYQDtCmYQ4hRg9J4Nqh7Zty4JeL8rq6wAw
-	 FdYhr9vECmrb9rVF6oFS/vmqpPxwUWyoM2avl/N5oHaSnHM4e7EeLQQG9O/iYNHdgF
-	 ojz1QUYa4qlG+xtHOyFCdBOeMJVGcpd9+EmDTwnX516iJ4/jbQQ9lngC4HtCGbGlW5
-	 hkdt2EvHEhojAtfXmBaKtyK8qJKNEbDyfmcVuwp4V0vpraMIZE7bm79LTzyez0lrRv
-	 HM8dAJAYxRmKg==
-Message-ID: <sashiko-outbox-288285@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 11/15] bpf: Track the length of the packet in
- the equations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sebastian Drazsky" <sebastian@sebastiandrazsky.com>, bpf@vger.kernel.org
-In-Reply-To: <20261225130949.55536-12-sebastian@sebastiandrazsky.com>
-References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
- <20261225130949.55536-12-sebastian@sebastiandrazsky.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNHcKdRS
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f7c08fa3bdso4962665ad.0
+        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 05:46:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798206405; x=1798811205; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dNx67AAOObW3d5q9ZMH0pwBnVMTThkoR60oQWIgX42o=;
+        b=dNHcKdRS+Hwp4tyWfKWz92808mKodkzXTi5m3enDHzG6V8j57be8hVg/HyLn5if+o+
+         g/ChGfiIpoEQI9TIPejsYTWGQfBlVshAcNH3mOy2P3o8i/hX2fqhdusltLzMQXT2tBtF
+         ilG5zGAu/yht1GxD/1NYPcG7fqeZ3nwgnfWlsL3BR68GoAzxQo5bZ4vOX7I3NbLBeR3p
+         JokSu4tqXmXuZ8DdF5NMdfBJ3kSNWo+a0zjv+NILKNg2toQX58XOI3WYeiM0jjSHtIlb
+         xxMS0ENrA5Gidg55MQBqhi3JuLU2uI4BNQIWh4HdSE5AEwpILizbFd8XTJ2kjWwUfVs8
+         M7bA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798206405; x=1798811205;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dNx67AAOObW3d5q9ZMH0pwBnVMTThkoR60oQWIgX42o=;
+        b=cu3IZr9qA0qKZ02prIh9dHDDkozYxUoiXr2xa2PPiN6qB4HktfgJ3iAdS+GMHl0JTp
+         GxUhFfMbO/hee3312GRlsfQHsHiVV9n7skUvQgpeKAEfvGyl3Ht3oVeHrC/pYH+91ERN
+         zOms8hoAYPWC8JwYENBZTXPc1DwPZ8ROGsVOZK0YATZZgi26pLyQuc1M4KIz+t3NtLmv
+         CXc/IwM+tTRZP4nWiYyCDKHJwSiRGBYWj0ECWVqY5VRe550xBJx6sN+YRjyDJSaFrtQ1
+         A6l/I+gaifJ7ZjFt7Hftmd3bFhP8FeNse7Tt1D2dLOGCXawAxnTD7BhCVaAExfCjsHQW
+         deLw==
+X-Forwarded-Encrypted: i=1; AL+hErEZwgm3UdjjjkSHpXf3wWPmiNSy9xCOe752H17ogAEEeJGvf/wWHzvk9rKSYTU9OzR1MBc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7JAwH5VRLhNx4/eYjttbXI61SGDCgNaTVhOsSXQtuupFBXXYF
+	NDpLD44v+R0dFskNzOHBywpNk3I9NCshqPahfBIdmBRUV7eaPip3JtyQ
+X-Gm-Gg: AZFdTZeR0yME+A6GMPam5Qeb84jOcPw/2Q8urTnfgVN8+bxpITCkBoFNomwGzGc99PC
+	xFfLR7lKfo+5JBnuENlV1HM1D/0QnbugVL0OL8VeXZ7pnuMMODkZTAIllZGlfx++Qc/Dxz70byT
+	sKUQEIHIWVIC6HZfNj5fdCv2VDkVOl7mHpS3lYI4FiclvYWfWLmTbLHOzp3/7ns2AL4P5hyZUAl
+	fWDChIkf0lHym2WglGoYgmav1f3r8X00+xoTt1ibKYiP0wD4HANsl3YsypUtEfEEi4gj7l/nq7G
+	4dbcr9u5MF/813AxjzLgo852z7/a47Nh1xQyry1ESSSzSY5UIKZsOUEkXqEXGKZVcX2X8AGGX8n
+	QJ86RneWFcJB6eKpFE5HK1F9Lys33US93ED6Sv4GHvto5Km9ojUC3TljBeoiOPfTKX32X0BtJXh
+	F8iN53JlNjw0WpWF3N6UvsVKzIw1gSLR4/ehCJgKkjQIbaMs57wn3JYAs28xV+VChkwD2tYvea4
+	rO/ef10cFb8xs+Dcmx4Yph64K1tB/EgaAH56SUcPXdCRg5ie1yDeY6NO82HrWwchYTHH6xl92Ix
+	OHC25BSfOAVlcb0hYJauNM7GxwMgNQ6+sCexsuot8Fo2C5VHWQVMik//fx8VKmoAtsds/k38Cwk
+	52J6wByadxxeW
+X-Received: by 2002:a17:902:d54f:b0:2e9:3dd2:a8fe with SMTP id d9443c01a7336-2f7722e886emr107300005ad.21.1798206404616;
+        Fri, 25 Dec 2026 05:46:44 -0800 (PST)
+Received: from MSI.localdomain ([14.245.68.170])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7bfsm131457045ad.37.2026.12.25.05.46.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 05:46:44 -0800 (PST)
+From: Nhat-Trieu Huynh-Pham <vikingtc4@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: [PATCH] sched_ext: Mark tasks cancelled when root enable fails
+Date: Fri, 25 Dec 2026 20:45:39 +0700
+Message-ID: <20261225134540.330298-1-vikingtc4@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,191 +109,114 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 13:36:20 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] bpf: LoongArch64 KFENCE packet pointer can wrap 2^64 under
-  MAX_PKT_PTR_OFF
-- [Medium] bpf: O(X * S) scan and unbounded cost billing in
-  pkt_len_has_number()
-- [Low] bpf: forget_useless_equations() checks raw sym bounds for
-  BPF_XREG_PKT_LEN
-- [Low] bpf: BUILD_BUG_ON(MAX_PKT_LEN < KMALLOC_MAX_SIZE - 1) fails high
-  MAX_ORDER
---
+When root enable aborts after some tasks have completed ops.init_task(),
+those tasks remain in SCX_TASK_READY. __scx_disable_and_exit_task() then
+calls ops.exit_task() with args.cancelled == false even though the
+scheduler enable never committed and ops.enable() never ran for them.
+The sub-scheduler abort path already reports cancelled == true through
+scx_sub_init_cancel_task(), so the root path is inconsistent with the
+documented meaning of cancelled and with the sub-scheduler behavior.
 
-commit 0daff892996722d242eb6135d1d0b68e85451e6f
-Author: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
+Fix by tracking whether enable has committed in scx_sched and setting
+cancelled=true for READY tasks when it has not. The flag is published
+before the enable state transitions to SCX_ENABLED (and cleared if the
+transition fails) and before sub-scheduler bypass is lifted, avoiding a
+window where READY tasks exiting concurrently could observe a committed
+scheduler with the flag still clear. Tasks remaining READY on a normally
+enabled scheduler, such as partial-mode or non-ext-class tasks, still get
+cancelled=false on unload.
 
-bpf: Track the length of the packet in the equations
+Steps to reproduce
+==================
 
-This commit tracks the packet length (data_end - data) as an xreg in the
-verifier's equation table so pointer comparisons and pointer differences
-against data_end can be related across instructions and loops.
+On virtme-ng with 4-vCPU, 4-GB VM:
 
-Link: https://lore.kernel.org/bpf/20230913122827.91591-1-gerhorst@amazon.de/
+(*) Start stress-ng to keep more than 16384 tasks alive
 
-> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-> index 1bce5a8f4fd89..f4a6b1caaf74d 100644
-> --- a/include/linux/bpf_verifier.h
-> +++ b/include/linux/bpf_verifier.h
+root@virtme-ng:# stress-ng --loadavg 1 --loadavg-max 17000 --timeout 120s &
 
-[ ... ]
+/proc/loadavg reports ~17080 tasks.
 
-> @@ -3201,6 +3206,12 @@ static inline bool bpf_is_mem_insn(struct bpf_insn=
- *insn)
->   */
->  #define MAX_PKT_LEN	(BPF_MAX_VAR_OFF - 1)
-> =20
-> +/*
-> + * A packet pointer with this offset does not wrap: no packet is in the =
-last GB of the address
-> + * space. On LoongArch vmalloc() and KFENCE can have addresses close to =
-the end.
-> + */
-> +#define MAX_PKT_PTR_OFF	(IS_ENABLED(CONFIG_LOONGARCH) ? MAX_PACKET_OFF :=
- 2 * MAX_PKT_LEN)
-> +
->  #define CALLER_SAVED_REGS 6
+(*) Run stock scx_qmap with default settings:
 
-[Severity: Medium]
-Can a KFENCE-allocated packet buffer still wrap past 2^64 within
-MAX_PACKET_OFF on 64-bit LoongArch?
+root@virtme-ng:# scx_qmap -i 1
 
-With 4KB pages, CONFIG_KFENCE=3Dy, !CONFIG_KASAN, and a non-default
-CONFIG_KFENCE_NUM_OBJECTS such as 253, aligning VMALLOC_END up to
-VMEMMAP_ALIGN places KFENCE_AREA_END 8 KB below 2^64 and the highest
-KFENCE object at 0xffffffffffffa000 (24 KB below 2^64).
+Root enable aborts with:
 
-Adding an offset within MAX_PACKET_OFF (0xffff) to a packet pointer in
-that object wraps 64-bit arithmetic to a small address.  At runtime
-p < data_end then evaluates true, while bpf_equations_jump() assumes no
-wrap occurred and refines pkt_len and pointer-difference equations to
-unsound bounds.
+EXIT: scx_bpf_error (scx_qmap.bpf.c:1035: task_ctx slab exhausted (max_tasks=16384)) on CPU 2
+[   46.875469] sched_ext: BPF scheduler "qmap" disabled (scx_bpf_error)
+[   46.875476] sched_ext: qmap: scx_qmap.bpf.c:1035: task_ctx slab exhausted (max_tasks=16384)
 
-> diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-> index 6dda7117137ba..cb1afe5075f9d 100644
-> --- a/kernel/bpf/equation.c
-> +++ b/kernel/bpf/equation.c
+(*) Observe SCX_TASK_READY tasks passed to ops.exit_task() during the
+    aborted enable (e.g. with a kprobe on the exit_task call): all 16384
+    READY tasks are reported with args.cancelled == false.
 
-[ ... ]
+root@virtme-ng:# grep 'scx_exit_call:' /sys/kernel/tracing/trace
+ sched_ext_helpe-17240   [003] d.Z2.    46.842931: scx_exit_call: (__scx_disable_and_exit_task+0x180/0x230) flags=100663300 cancelled=0
 
-> @@ -514,6 +516,20 @@ static bool ptr_off_is_tracked(struct bpf_verifier_e=
-nv *env, const struct bpf_re
->  	       !(reg->type & PTR_UNTRUSTED);
->  }
-> =20
-> +/* No register has the length of the packet, so its range is made here. =
-It is not inlined. */
-> +static noinline struct scalar *pkt_len_bounds(struct bpf_verifier_env *e=
-nv)
-> +{
-> +	struct scalar *len =3D &env->eq_env->pkt_len;
-> +
-> +	/* The allocation has other data too, or a sk_msg helper checks the len=
-gth */
-> +	BUILD_BUG_ON(MAX_PKT_LEN < KMALLOC_MAX_SIZE - 1);
-> +	scalar_set_unknown(len);
-> +	len->var_off =3D tnum_range(0, MAX_PKT_LEN);
-> +	len->r64 =3D cnum64_from_urange(0, MAX_PKT_LEN);
-> +	len->r32 =3D cnum32_from_urange(0, MAX_PKT_LEN);
-> +	return len;
-> +}
+With the fix, the same run reports args.cancelled == true for all 16384
+READY tasks.
 
-[Severity: Low]
-Will this BUILD_BUG_ON() break builds with a custom
-CONFIG_ARCH_FORCE_MAX_ORDER?
+Fixes: 9753358a6a2b ("sched_ext: Fix SCX_TASK_INIT -> SCX_TASK_READY transitions in scx_ops_enable()")
+Signed-off-by: Nhat-Trieu Huynh-Pham <vikingtc4@gmail.com>
+---
+ kernel/sched/ext/ext.c      | 5 +++++
+ kernel/sched/ext/internal.h | 2 ++
+ kernel/sched/ext/sub.c      | 2 ++
+ 3 files changed, 9 insertions(+)
 
-KMALLOC_MAX_SIZE is 1UL << (MAX_PAGE_ORDER + PAGE_SHIFT), and
-architectures like LoongArch and MIPS allow CONFIG_ARCH_FORCE_MAX_ORDER
-above 13 with 64KB pages under CONFIG_FLATMEM (where the default 13 + 16
-already sits at 29).  Setting CONFIG_ARCH_FORCE_MAX_ORDER=3D14 makes
-KMALLOC_MAX_SIZE 1 GB and triggers a compile-time failure here.
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 09e8b0bed..d40c80345 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -4826,6 +4826,8 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+ 		args.cancelled = true;
+ 		break;
+ 	case SCX_TASK_READY:
++		if (!READ_ONCE(sch->enable_committed))
++			args.cancelled = true;
+ 		break;
+ 	case SCX_TASK_ENABLED:
+ 		scx_disable_task(sch, p);
+@@ -9111,7 +9113,10 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+ 
+ 	scx_bypass(sch, false);
+ 
++	WRITE_ONCE(sch->enable_committed, true);
++
+ 	if (!scx_tryset_enable_state(SCX_ENABLED, SCX_ENABLING)) {
++		WRITE_ONCE(sch->enable_committed, false);
+ 		WARN_ON_ONCE(atomic_read(&sch->exit_kind) == SCX_EXIT_NONE);
+ 		ret = -EBUSY;
+ 		goto err_disable;
+diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
+index 82491eaf3..144e38ca5 100644
+--- a/kernel/sched/ext/internal.h
++++ b/kernel/sched/ext/internal.h
+@@ -1782,6 +1782,8 @@ struct scx_sched {
+ 	atomic_t		bypass_dsp_enable_depth;
+ 
+ 	bool			aborting;
++	/* enable has committed and won't be cancelled, see exit_task() */
++	bool			enable_committed;
+ 	bool			dump_disabled;	/* protected by scx_dump_lock */
+ 	u32			dsp_max_batch;
+ 	s32			level;
+diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
+index 8850894ce..52302b6a5 100644
+--- a/kernel/sched/ext/sub.c
++++ b/kernel/sched/ext/sub.c
+@@ -2534,6 +2534,8 @@ void scx_sub_enable_workfn(struct kthread_work *work)
+ 	ecaps_enable(sch);
+ 	ecaps_report(sch);
+ 
++	WRITE_ONCE(sch->enable_committed, true);
++
+ 	scx_bypass(sch, false);
+ 
+ 	pr_info("sched_ext: BPF sub-scheduler \"%s\" enabled\n", sch->ops.name);
+-- 
+2.53.0
 
-[ ... ]
-
-> @@ -1376,15 +1446,96 @@ void bpf_equations_fill(struct bpf_verifier_env *=
-env, struct bpf_func_state *fra
->  	env->eq_env->fill_bits =3D size * BITS_PER_BYTE;
->  }
-> =20
-> +/* An equation relates the length of the packet to a number that is not =
-a trip index */
-> +static bool pkt_len_has_number(struct bpf_verifier_env *env)
-> +{
-> +	const struct bpf_verifier_state *st =3D env->cur_state;
-> +	const struct bpf_xreg_equation *xreg_eq, *len, *trip;
-> +	const struct bpf_sym_equation *sym_eq;
-> +
-> +	len =3D bpf_find_xreg_equation(&st->equations, BPF_XREG_PKT_LEN);
-> +	trip =3D bpf_find_xreg_equation(&st->equations,
-> +				      bpf_xreg(st->curframe, BPF_XREG_TRIP +
-> +					       st->frame[st->curframe]->loop_stack_cnt - 1));
-> +	if (!len)
-> +		return false;
-> +	for_each_xreg_equation(env, &st->equations, xreg_eq) {
-> +		if (xreg_eq->is_ptr || (u32)xreg_eq->xreg >=3D BPF_XREG_TRIP ||
-> +		    (trip && xreg_eq->sym =3D=3D trip->sym))
-> +			continue;
-> +		if (xreg_eq->sym =3D=3D len->sym)
-> +			return true;
-> +		for_each_sum(env, &st->equations, sym_eq)
-> +			if (find_sym_pos(sym_eq, len->sym) < 3 &&
-> +			    find_sym_pos(sym_eq, xreg_eq->sym) < 3)
-> +				return true;
-> +	}
-> +	return false;
-> +}
-
-[Severity: Medium]
-Does nesting for_each_sum() inside for_each_xreg_equation() cause
-quadratic scanning and cost billing here?
-
-for_each_sum() unconditionally scans all sym_equation_cnt entries and
-charges sym_equation_cnt * BPF_COST_COPY to env->cost, even when len->sym
-appears in zero sum equations, with no over_limit(env) check.  Both
-callers (forget_pkt_len_after_trip() in bpf_equations_next_trip() and
-add_distance_equation()) run before bpf_equations_clean(), so this can
-inflate env->cost and push valid programs over the verification limit.
-
-Checking xreg_eq->sym =3D=3D len->sym in one pass and then scanning
-for_each_sum() once, only checking scalar xregs when len->sym is in
-sym_eq (with an over_limit(env) check), would keep this linear in the
-common case.
-
-[ ... ]
-
-> @@ -2280,7 +2497,11 @@ static void forget_useless_equations(struct bpf_ve=
-rifier_env *env, struct bpf_ve
->  	forget_sym_equations(env, eqs, S32_MIN);
->  	next =3D eqs->xreg_equations;
->  	for_each_xreg_equation(env, eqs, xreg_eq) {
-> -		if (xreg_eq->coef && !sym_has_one_use(scratch, xreg_eq->sym))
-> +		/* the bounds of the packet length are only here, a register has its o=
-wn */
-> +		if (xreg_eq->coef && (!sym_has_one_use(scratch, xreg_eq->sym) ||
-> +				      (xreg_eq->xreg =3D=3D BPF_XREG_PKT_LEN &&
-> +				       (cnum64_smin(eqs->syms[xreg_eq->sym].r64) > 0 ||
-> +					cnum64_smax(eqs->syms[xreg_eq->sym].r64) < MAX_PKT_LEN))))
->  			*next++ =3D *xreg_eq;
->  		else if (xreg_eq->coef)
->  			scratch[xreg_eq->sym].use_cnt =3D 0;
-
-[Severity: Low]
-Should this check the evaluated packet length rather than raw sym bounds?
-
-substitute_sym() during normalization can give BPF_XREG_PKT_LEN a
-non-zero off or negative coef, such as pkt_len =3D sym + 14.  Even when
-pkt_len spans the full [0, MAX_PKT_LEN], sym spans [-14, MAX_PKT_LEN - 14],
-so cnum64_smax() < MAX_PKT_LEN falsely retains the useless equation.
-
-Keeping an unconstrained BPF_XREG_PKT_LEN entry leaves xreg_equation_cnt
-non-zero and bypasses both pkt_jump_shows_nothing() and the empty-table
-fast path in bpf_equations_jump().  Evaluating coef * sym + off via
-eval_expr_nosync() before comparing against 0 and MAX_PKT_LEN would avoid
-this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225130949.5553=
-6-1-sebastian@sebastiandrazsky.com?part=3D11
