@@ -1,106 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798212471;
-	b=yKN4ScOWTS3PPejGRiO82+e6mStWyFYrGtMY1LlXtwQewgEgbkZoyKWf6mREFoowjQUH
-	 3EO0PlEUgjvEIdnZx+quhzfv/58hgJ8EhP868232uGXD9Xh6YPnZj545rFkeEj/h/uomS
-	 1vpcXxxcTUSqFo3gT+MGIDYO3CeWgMpacSYw5IMCuoQ0r5Yha7HtTlz949PRo1z2AkGnw
-	 vPNNsuF5ukMqb9llhtMuua7eFGlxKDbzFNZbN6A+ptgWMD/jYbjb43qXOF4vDodAgWuWH
-	 j/eHuoK9HMO40qmgUB19OSkSKeVLxstT+WJyw93jp8OJd2WaI1uWuzKzPdCV+05G8Vg==
+	t=1798217683;
+	b=Ui3lRgwbBeyEZHXj81scUjeoHrQZiJY1mJbKs7w4Cgh9uzq2aoqgAfSzv2orpNcI+Zqk
+	 tpFzg4JGw4XmVUWDyIeDAij68JXYA//+dpa36gRL1zN1mWCkajr9sSLi+7Kp/3IwAsMTl
+	 9eWxzqHXMP4gJjM6s3/wzgzslE3lvxch8O6NZzpFHFyv12sdX8sCazGBW3VXMyXCbb2pN
+	 jOcJrVxmZFsXFqQ9ng7K6+bl7ankpYEb5yMVgMAqMibSKF/PCp7aB1FwWwz7QQlmDCiwv
+	 9u9nQ8cy6wLQQJqgHmA3L/cqYNNdrH0NtUd5QamOeMjoYHblHYRLulBG2SBrmWwCiuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798212471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217683;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wf7jIwRc1/JV+TbpLRDzasLO010Lf2vtEhwojjrpmh0=;
-	b=VW5LyfZ6p4tOeVfwMkX1wInS9/kB5Edd4NdUsH44gjRzqb49DSRnXNsn5ERYUfYbR5KN
-	 4LPslXxeqU5Xg0k453MAhn216BBxCxJVn5PLvq2UGSXpNUCVHKLQvDncc1L83MtkooXmN
-	 20bppLI32xfW8l+BWO1PoU5Z+D6lhhXEM5q+A/mfYS8aqnmo6csZcHAsso+gLS22x67TC
-	 pZSMxrsvs1tz2/DbuyJmJydFquMjFzMQlhRX3pDtunYrhF5NATEpsCYr3PsH9gf+eqI7w
-	 RlUP17OM3epUdJRUNZ1al93n0CyjbNM6k271WhSMFg0e5fpUWEtGKHMVGrNeW5pBvFg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=4TVoTd+qgVisbzSwhlFw92//L9G0BcyhSpk7zdz40hc=;
+	b=TKQXPkJRXkv5pTh6ZjP3PhvceeRCcLfOC4k4BAp7zqe+QJF4gWjEhOtGpFDiCDIFXIXQ
+	 7LsKxAT6Hk00RN8We9aHkCOeHiGmKiZrnfYRlK12jF7bhsAkcznsAoUe21R/0CrwpI/tS
+	 ku0MGINOsfnc71sd9mkhykRxa5YThCXbovdgTMiQH8OozwcFlBF3AI4x6cBLlddILpoEa
+	 0SGY++hV1vv0lLNjYiK362/Ah7kvGowp0Z0pYH+BIYTkq9uuoomtjIpvFQe4KrxVsG02x
+	 mfGBe4UX1DrOo1XVvkJoD5p3PPh58oQOekm163tEwtQCFN2EgqcYu2pTyyKqPm09m/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sebastiandrazsky.com;
-	spf=pass smtp.mailfrom=sebastiandrazsky.com;
-	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=Ix+N2N6r;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WNThsC1i;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCCD606A31A
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 15:27:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBCCD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44572606A322
+	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 16:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44572606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=Ix+N2N6r
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso2633012f8f.0
-        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 07:27:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WNThsC1i
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-934963b2bc0so687979385a.3
+        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 08:54:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastiandrazsky.com; s=google; t=1798212469; x=1798817269; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wf7jIwRc1/JV+TbpLRDzasLO010Lf2vtEhwojjrpmh0=;
-        b=Ix+N2N6r4eVzL96Rvqu0bbI3SXlNDd30YIKf0hGdjUbgSLM4cYR+RRz87vWwSmbx65
-         /Y0JDRG9OyeVaUFyWiRdReWqs5OIoAJQ4Sk+UczWCMnoGzMnJQtfHTmSGugrh5f1Oie+
-         /QfyXj2Dr490KRotCWEwRDvbAtVtqFipZH6ZiivcU7JtxtrMfIlfwSLePR1HBQ2Mp6wc
-         XJkXbnNCjBL7RRlcOC9BbZv8wW5itnZWQ3YMzS/R23RLB/8j5u4k2DEDk3ocA+WSIIyA
-         jCaQAfitSbNJXtE0ghrzuizi99ty+ygPr6P2vFBVPhJK4ITUVbZ+KIFW59EOau4R9LQS
-         FNzQ==
+        d=google.com; s=20260707; t=1798217681; x=1798822481; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4TVoTd+qgVisbzSwhlFw92//L9G0BcyhSpk7zdz40hc=;
+        b=WNThsC1i3g8gQxxYlwsxFltIkWOuaBRV55GnTq9MH7mQEIxuSPkWwFuD3Summw6y49
+         Hofdn3+lNCCjrkZsgsN5Xy0hPBgf6b9J/NVVok2fMnLnQh8dbZMgR11R6/bYVe1nBiQH
+         J8xQ/uc6XG4+4OZJ+F6Vsz+95oiAEBniSqbO2lqWCtYfQngpbXH9MVRO20unfdAVoln0
+         QYfV0KtR7IYeAzHABn/FrjH1WBG+t9vgCHkI8kx+OBsszl1pN8aL9jXOnuaI+CQJsF+9
+         1RU9PZYX0hxpzbJHo0EoTbQUG+MudKXMmfREJaOh7iJ29buCVrAuzPpw/u72hhqKVYj3
+         N5Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798212469; x=1798817269;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wf7jIwRc1/JV+TbpLRDzasLO010Lf2vtEhwojjrpmh0=;
-        b=Nkg6lAeqW+8x5lxzOa/SUIfijm3AFCRlONGpo2pddnrgL48zabrgufnL9hYJ1/QFVz
-         r73j6V/owATyuJPF2tGKWRpzH05oTB7F5GCTBJBpOW5/RtA+VwhEbZr3vuqk+Jwn47CS
-         +a9AJuyKz+VeY3NEvTNOdrX6cTm8q0hmMGNmESDdZtpPOauf35iAUnwrlvuPsxwgm+Vw
-         iE9oQF7I8rQ1E9BPBqx+humhCdSUxcEz0smqeFxkmJbqE9Q2KLdnCaRTpEBftHkZDcsH
-         tz3BSyCwpT2vWEX9mHlZnlsZeSycriOolofjdZVXQNdQwbsZ6h3Ad5oaI0kcJudze216
-         iH/w==
-X-Gm-Message-State: AB4q+uHcKW7Gi2nuZkx0c/08Qv0L8d+436M+DScKDgflfZDhJTQSkulW
-	WpBMdHZGTqTCUlVZyhZKAgZvbGMqR08OHZ8kHe21FsrCvsEgG30mkhhyDWuACf3SVc9N
-X-Gm-Gg: AZFdTZcJekyWh01TZsNFlldrhtkeuP+8/0eTbnbanr/xfMgBPfvYhLBgbA412KiQtDz
-	GLT8ZQp6UG86OVYF/g+clmaro/XHdMxleilD9VpowDLXgiWaYFTHsngkXiVXvtR48CiLedyxxHF
-	PoNv7KOCFkguCsOy9GSOO8kDCHpt9qZkX36aDeCGmDys6ftoPJE5yqj2aLy1D+UG0dMNM5qcgjY
-	p8U5SrnQXLoJ7NzEsCG2lZyKnQFo9XjCbbF+JvugVPJAyOlj7hKOh7tVGLgsz9QWP9ApknzQBQa
-	cMOus0HQhHYG2geaNziA6EEOtFybTO5HvZrX1n3dLFMnjchPNhl7sGJs6RzyljGaamUVDIJSsnl
-	qwJjpDa7y3Q+y98TTKj+ymVRfRFz2Oy1ikVPHEpLJDVd2TgGiBTTQ55mGBK5eI4JMXwabaBOWUQ
-	40ydDigSIny3bY18+/IdsAAo2TwTEC5tRh5T1/PE7V5TLVYoDGpj0hDmpna7Oi2OUC/HVU9SQL3
-	okM8BPVEAwtZ7Mluux/hE1mrv5Jq51awqLM4XZ35+qDq91sCoxqYw+uAAGzVWlbaENEZ3AsOIpi
-	oVsXGRG+bncVq9Axovb/ufNi6dzmRCLZriqeW3HX8qjqDC9EUM1dQ/F/JN7PdVLD/RgAZVAU5Z2
-	1pOMBAmIwEF5dKEmBNnM2Lck4fPR1Ts2nLICh106YJD7vxDgzqmnhjB1/bs8krdmeEtu7oOzFmF
-	XbBmyWMaDxzQlKK/TQMnFEQdDklWKuBVukz4VvZwGbECxeijGYRQsk5R7sgS3IDF8=
-X-Received: by 2002:a5d:5d81:0:b0:4ef:b21f:b245 with SMTP id ffacd0b85a97d-4effe8c376cmr23363425f8f.19.1798212468672;
-        Fri, 25 Dec 2026 07:27:48 -0800 (PST)
-Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm21234575f8f.55.2026.12.25.07.27.47
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 07:27:48 -0800 (PST)
-From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
-To: bot+bpf-ci@kernel.org
-Cc: bpf@vger.kernel.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	martin.lau@kernel.org,
-	mason@kernel.org
-Subject: Re: [PATCH bpf-next 14/15] selftests/bpf: Test sizes and loops that depend on the packet length
-Date: Fri, 25 Dec 2026 16:27:46 +0100
-Message-ID: <20261225152746.36653-1-sebastian@sebastiandrazsky.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <a6baf47fc90a8aa40e05ec80aa82a16920b8d3e29b2998c1dd2dc3759802961b@mail.kernel.org>
-References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com> <20261225130949.55536-15-sebastian@sebastiandrazsky.com> <a6baf47fc90a8aa40e05ec80aa82a16920b8d3e29b2998c1dd2dc3759802961b@mail.kernel.org>
+        d=1e100.net; s=20260707; t=1798217681; x=1798822481;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4TVoTd+qgVisbzSwhlFw92//L9G0BcyhSpk7zdz40hc=;
+        b=aerCAKLaGgWbpb7J83hWT5qXbFrS441Dcer9IM2AE8/aSe9yECnvJypKSk7fZbsrzC
+         TF2AMOrRaJ7iLsl2XsWQQXRmyt8xeb1iHCcjr1b7m2VBkwJnUV0smluwpInayJqFtlp7
+         eliww7Wn5X1X+T1M0WrnRz/LhXcGr6FIX5MZT2WS1xHOewf7m0PGdkRZSpf7p6n0h597
+         W3zcqVn4gCB7cpHPDOs8ZjgIgLsHKL7QpYEaNV9A2+6V0+o2dstxz8I3mlS93BXU0OUj
+         xVwbfMXA4VOuY0BM30bfNyEelWXvroqVMMR6lLLbOJ5kP4YXXrsE+v0SNJQq1Vnhc/0p
+         YJ4g==
+X-Forwarded-Encrypted: i=1; AL+hErHPZp8pJoYcInHyICLFo1tyPZAKxez/o5uMkXhuloQb4xXUXCn+XcjOdQfgDdw1ezSmWzw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDcbxJviTrF39eAgVsceK9eGAbVp04eXspN28whMSpp41A3yTX
+	yDS8ba0e7N2nUVHCcou4BWnsvrHzOXy0eIuzEHl7PTxadm7//BnZJEzFwXSH1CZ0T/fK+6hl6uy
+	/HZ0y0oJ3Tw==
+X-Received: from qknrb10.prod.google.com ([2002:a05:620a:8d0a:b0:94b:302:f222])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:31a2:b0:955:7112:6f6
+ with SMTP id af79cd13be357-9562c0009e5mr2190473385a.81.1798217680840; Fri, 25
+ Dec 2026 08:54:40 -0800 (PST)
+Date: Fri, 25 Dec 2026 11:54:39 -0500
+In-Reply-To: <20261223212209.39051-1-juanagusnicco@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -109,30 +77,75 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261223212209.39051-1-juanagusnicco@gmail.com>
+Message-ID: <willemb.3230431235903@google.com>
+Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
+ confusions in 14 subsystems
+From: Willem de Bruijn <willemb@google.com>
+To: Juan Agustin Niccolini <juanagusnicco@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Pablo Neira Ayuso <pablo@netfilter.org>, 
+	Florian Westphal <fw@strlen.de>, Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
+	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>
+Cc: Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
+	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
+	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 
-On Fri, 25 Dec 2026, bot+bpf-ci@kernel.org wrote:
-> That means the test would pass with or without the rule it is named for.
+Juan Agustin Niccolini wrote:
+> A packet can carry a route of the other IP family, because code that sets
+> the packet's type does not drop the route it already has.
+> 
+> 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
+> HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
+> and ovpn.
+> 
+> I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
+> kernel BUG [1]. An unprivileged user can reach 36 of them through a
+> user namespace. There are both reads and writes.
+> 
+> Fix this by dropping a route whose family does not match the packet's
+> type. Do it once for every received packet, in __netif_receive_skb_core(),
+> and wherever the type changes on a path that can send the packet without
+> going through there.
+> 
+> Link: https://github.com/agusnicco/very-confused [1]
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 
-Yes. It needed a packet of at least one byte, and the jump does not show
-that in either case. In v2 only the jump that must not count could prove
-the access:
+This combines a lot of code in a single fix.
 
-	p = data + off - 3;
-	if (p > data_end)
-		goto out;
-	if (off < 4)
-		goto out;
-	/* an access to the first off - 3 bytes */
+Can it be split up, a patch per root cause.
 
-Here p can be before the packet at the first test. A kernel without the
-rule loads this program, so the test fails there. In v1 only
-before_packet_wraps_bad in verifier_pkt_args.c noticed that. The new test
-before_packet_test_first has the two tests the other way round. That is
-correct, and it loads.
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-> Should
-> that last item be dropped from the comment?
+> @@ -6299,6 +6300,9 @@ another_round:
+>  
+>  	__this_cpu_inc(softnet_data.processed);
+>  
+> +	/* A device may have changed the type of a packet that has a route */
+> +	skb_dst_drop_wrong_family(skb);
+> +
+>  	if (static_branch_unlikely(&generic_xdp_needed_key)) {
+>  		int ret2;
+>  
 
-Yes, v2 does not have it.
+This patch introduces checks in the hot path. It is preferable to detect
+and address issues at the root. I think the patch includes a few of those
+already, such as in OVS.
+
+Additionally, the current checks only detect type confusion when the L3
+protocol switches between IPv4 and IPv6, which is a subset of the class
+of bugs of stale routes.
+
