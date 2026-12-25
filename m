@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798204229;
-	b=Oi580KIP1SFJEzaLpYUukx+GLYu1xgx/1S1jgzZ9eUXBmHEqTs0RWO5ufSDtv5U6s5zS
-	 GNsLKrm9mjzIbQS8WsQ9U1QOxT9AdNl7t5OB6fxxP3eShBO/g/3qx1Qh5Gm3yXGBUTyDA
-	 3WLxrBuaVgScit1LLazRMj4Qifp5hu9msClfOsOGOSoZ6cQrpSwBwrES/dX4UcwsbgHbo
-	 fpr8yuP6Je1OEVHu0zhAb+q4w0YNsUByZoktuLhmBz5rncZZ+zPTJKlh9ChVrq4wnqveJ
-	 oLmztqK/EBjo7Xbgrz7EF0IwOjxXLENA5NmS0KVew6sASaZfxI1LjTjE9oljIYuEKtw==
+	t=1798204233;
+	b=3xy7IAmk9rfGaB/jFDAd/WhM/m3sMJDT8DEe+lMi0en/ozY0pZEzWy8tPd9qyhK8tiTV
+	 CJwdHSYCrly3B/BwP25OqaWKYRQyypbQ4LYWtPzyo9b2JWab5GnPT1M0EUTLvh8rIZXJY
+	 AQSgfFEaro+dC6FLjdEAFt/+dS3vrsPQSE0pTAPBcYpXq63BZM+HO/mDcS1AiY3wfMtl0
+	 Mu/26icX0kvFrf46efRjpgIukYkfHTPcULUkNzzwyMI8k+YfG4TAoGqlKaZ0zy3XWnztN
+	 8sKeChCmwlKUAa6bl1aK+cvg23tm4QxUM7RvfTZ9nGytC5UZwz2k1q0cGIJ1o71bmfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798204229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798204233;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/H3x8L9jr0LZpwHTj+8mOhC+3Xg3Cwu7e5Td0R9lQlU=;
-	b=vdMYO7I5RKFVTZkAbdT/6EcZigtNdyfL0Wr/MNW+xZ67cax+uJubYVYSaK0TfbjFkK/r
-	 L8/vSxMI95OOahYx2x38WiRbKklE5COqPGY9zURmTgEdRds6cbX6efIaQapeKzXup990Z
-	 Gi7dWg6qbGG/RYEMt0TmFvhLWJH+Gw50Kn8oxxNAPDFjsFPGhhdE4PIP8cBKoiGbZo70o
-	 tWvSKmeg9snbI7yOV1QkfjWm0YmJk+fAaY/kPKthaXNN/dVXp7jb00z5xN7Nt1ca5HrTJ
-	 17X0V5GhVvhvTIM6IrQFnDWDpoqSpmheI71IJEeRdkPHrm9cjzr7zSZZCuvoPMGibyw==
+	bh=8/bvRk/Vx2Fn1VdlMlttbNnGQlrUe/wQoPBnp9GXEfg=;
+	b=YoqQhVFB62tia2l/M/k5YpVtI6UyPtZMG+oZ7o9QGyNFczk6m+d+pV59EMl3oRGAbBFZ
+	 Aj+fuswNyvgkaUYjcKUIpeLqdUSfqwSTkL+Sohrco/P1MZYQZ4m+QkUFy6AmEE+u/G/EC
+	 2Sp+E8yHM4TbQjBAgHjtJo/Q6JiFZOX0OpWOAn7Gno+UZ69fPxcplTGQUWlswbBWeYOqF
+	 CypBN6kkGDwoTFBM7rtfa7w3Ej8TmsgveOtLT3A/egazuSdYxnAiyjP6JZbwHH4uuKukz
+	 jDOU3Z4jV21ppAPfq5KkV+3Z4GaO8cNMTJIKbD+lrbIzkHfvlo/ne/Np/9vbyPr/BzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sebastiandrazsky.com;
 	spf=pass smtp.mailfrom=sebastiandrazsky.com;
-	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=XHtHogK9;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=vNq7j3Jd;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322B9606A33E
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:10:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 322B9606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78693606A31A
+	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:10:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78693606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=XHtHogK9
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f152bd44b5so830636f8f.1
-        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 05:10:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=vNq7j3Jd
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1642819f8f.2
+        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 05:10:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastiandrazsky.com; s=google; t=1798204227; x=1798809027; darn=vger.kernel.org;
+        d=sebastiandrazsky.com; s=google; t=1798204231; x=1798809031; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/H3x8L9jr0LZpwHTj+8mOhC+3Xg3Cwu7e5Td0R9lQlU=;
-        b=XHtHogK9xlSgDIiDsxEf2NzlwJIoWd8WODBYjCWJYGPrI2jPbfHXGbF+PK6IUZmvMR
-         FfvbFHEyViHgz7BlkpVSQ9aFjPnvhYaX1SLgF9lKfdelKiwqniU9cBhJUSvp8JzfPBHe
-         Aojj7ZngXB7A21k5CSSFTdOpS07P74uxmQTA1sR4eciSG09qCUzHAaj2Br3T4kl4BLcQ
-         SeGD6hJHRDVoStaNF0pf6xAY51Y7/2F5Jaf8dk1RDSKrB9NxAhfUbdmRfbHhmFENY6vr
-         h6KCBzS+DfdfZlWa0qtadJbXY2B2Jds+aw8lcH36eOe0VLnTMzwqErVJryXIzSpuFBZU
-         plMA==
+        bh=8/bvRk/Vx2Fn1VdlMlttbNnGQlrUe/wQoPBnp9GXEfg=;
+        b=vNq7j3Jdnx1lKz1gm7qKRkRsiqI7RPC8+cqhqeh/F7oJG7C6VnS2qLt2K5Z2G4k9u+
+         sCrrDnTtln0OpYxPrQm3FDBNwXCMxVeBwVTqFviuQjoCtwwjsqk5UUoBkxRLpA6HU+Ms
+         jwU6l3oEkH/nhjho/sNwNX6C0U5WgpYVk6msQWHHJnYJKO+iAEAk80L9GVSWHvW0e6p1
+         XKwUP3+Zu/WcziBL4NEUY0MYMF2hJr6IDnV5lYCFTyGBKSSAHtkgLs835xdgm0Z0MaMn
+         CVWY33P299EPKI+1C62CU/JPHBl4bC0zaj5Vdptg+u/+wWkrXS30Wez2bW+rSS9t5MFp
+         YZBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798204227; x=1798809027;
+        d=1e100.net; s=20260707; t=1798204231; x=1798809031;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/H3x8L9jr0LZpwHTj+8mOhC+3Xg3Cwu7e5Td0R9lQlU=;
-        b=MC1fevw6kNL3mQMvR4DDR0hg3uhtHZJ+5K4WgSSyxFOHHbCz34TcmXEeIHDy8uuZ+m
-         ovUxFSBAlYE88rPyzokjORL11ubQY2OX+d7A0Y1MGlaPOn2YCEBdspGjFZeyz0j+n+cU
-         4HKTbjrnK+KSTcpXdjZuNab/mQ0gd/7qaiUTSal5gIGZa0nBl6X+rRoOYU6s7COYkihr
-         3xLH51ReeQR7yt1D5VBKIQlJOgYQindBmU0gwyO4ojY2mDlIq/sZ+RjDrss8TPdMv5lD
-         eBCfQpKVMhLtLlgWBNljFcO634xcciyaBeWlQJoqpfHVHY0IWVhH6ub5BCNA2twfRAlq
-         CPdw==
-X-Gm-Message-State: AB4q+uG/g+PDAfUGPYLjnHyiJmnqf5CrPudjCovgN9GPWU3NKgE+KARj
-	qFUxkJI4XzcISgkxhmaxVx08+/OZQ7yWKYkj9fOKeMPY1nkOElwKChFwHyQMFGZ2IxXTZcu3Y7r
-	5G3Oa9oOv9O4=
-X-Gm-Gg: AZFdTZeS0GVBQSsXy6wW6tLBsB1Xc6UCNKMbGoVYbmGjqmlTFOduKEQZpJtaFtob3aA
-	VtI17eg+2tYl6AfaemByiFNlE/hfLl4jA9YMYxiyNXz8BANfTpH9j5h5VBEEcmysiU6I1C8a3Ke
-	TxB3YhusF0vviVVTI9+FloAUv6apRh/SQ4wJK5yXJybbEzURxLcMBknHsHOwbGSEPDv89hcLKEQ
-	2I6Iw4X7PUrnISBZzzgUefpInditYYCqAbGBvWDNX+d3CN0CU8Ab7uQ9v4T35qm4LlkWn0UjvFt
-	pPfDFcHYz/aMN2o1FBagXiNCi+uBf/WkfQYNWVddpZJTPYnzzfMvl5IEYIg9Pr9AScEDN/di2C4
-	yHbNtwyGgH4Tx1xl8WyQPdM7BpOkQTKE+UlxfUijOxJ+aLejPaWgefEqVMYfXP7aQNpyEAOS/ix
-	y+oWHLo6vePb89OORjwqFEjjDQkxyFED2iYD5BANBUov+54xMFTumfw+seQPm20/KuY8YnJrWTm
-	chRNNHRYsUOVMTazbJBAD2XrO4C0ylnwFLpRx4j0J0Va/t1i6acUO4gqyh6TXNG+L1mrQ3UYK4R
-	f17oz1k91gvIU550Q1SQePpN7Pd4DAMBv+nfTzcRz5rVwg0wMbIKZbG1kbRnMps98oHeLTL2+96
-	5h3pgNpOlqiwKKzmkieaBordsbfD1GJnHQ95liHKz9nlEavTaF/ugX0lfnoA7E8ZLkXAu+hGXiD
-	mviq6d/RwyxuZ83/IXw4HtWL/nY3WpEzq2mM2dZ4/QWloez1AoarWGAU01gV4379vC
-X-Received: by 2002:a05:6000:4549:b0:4f1:4d43:28fa with SMTP id ffacd0b85a97d-4f14d432a7fmr5906030f8f.16.1798204227457;
-        Fri, 25 Dec 2026 05:10:27 -0800 (PST)
+        bh=8/bvRk/Vx2Fn1VdlMlttbNnGQlrUe/wQoPBnp9GXEfg=;
+        b=PP18WEX3Sp4/cE5EaIYt8m3Lf/jLCr5I/AXIfvvKFX2rulSgNeGD00qSQNWrII+fOV
+         YiN4WzlgCSce6cfH1iSYHsc9wTrm5x4icdQRN2kwCVY3J/5CNzkdyig2AE5P66WSA/nd
+         DAnBUYE/4gA7h/Gg45A6gbUrsDQvz6ZUrEFXjhdGt/LBhwWZLYEk/wUlCQ6YZTK0ARKH
+         nu1AntohPj5Jl/3JR7Nyae0q8lQzYy5dMnh6FfUS9bNDhhySwyLXczU0cUIRV7cixZI8
+         4jv2vtcguzSaw0D9N+wN44n9yLCt97W/BHpxQDCghVRWJrjx0oet0r8eJYkyoN/KOy9L
+         ZC/A==
+X-Gm-Message-State: AB4q+uGWw9wuVdzYrzXGrSnlrXThIGJBYGCWyr2A2LP6PIv4arEjbRV0
+	qwDnLXBKWE7lqn2XVYKUQtZqIVsRD3y87XKpM7gUYCxYNCP89EjA+9DbTcS484DLce+Cxbze5dF
+	i1kaFdHv1HdE=
+X-Gm-Gg: AZFdTZfmS+un52JFYu8t+q/kixsa3ONtmygtI5poydmGuEhjE1YfuTxsNSnUyiZtdw3
+	LfwencKMU3ZDJYaGlSKbqifAu21S8ThHwFQgulTKc+x7syT8bhDAD9jn4dkoDEW+TRgKSKryiob
+	QcWFpexMmDyNltppTeOGHqoifz6oUiux/evwzwvFD2FG0BQM7On+xfX7Lq3L7WqP4usC+Z50IfT
+	yvS2g8T8F2V9rBED4VTHWteU/G1ZAgifvQW2xvVelMzek+ZqaKVPElETpkgIvr8Et/fq20HVE8G
+	jaPLhpQbERyD2hHEe2N3ZbSMDVjZ/+ev4MmzQvqmEwKXqVVib2EK8rwvfCxxFXphumTcSDP3f55
+	46/VjR9EgX6vK65m/bB5UIRi7ulkbAXiYSvCrfIrNYLj6BfII7D2hvg0BemZf8qXVoKqk8zXL90
+	L4BbmMaRuKT4iKzSgDF6OVpC/9tqsoUlx7NCqUdAFFCwTlQo38K89X3GOGgStyRFbGc2Wn3/rVe
+	2vAtOmnVDbnNKFa7AVBNrIjrLkIj7iW3ZxaZu83vKX1Wt3b55gmD5hEfSbMGwKmrUyViHZG5t+a
+	g+iQHsE/Xlf4jUZF6a3kVJn61SCmGU/oMjsth/nbryEU7b3eP5k8KLJElznMrAmrUNoUUbTAGVH
+	FRvWn1L8+hOpApRIvzUMd/khSuqVDKsHDsuHNDCdVx3b+0ogkB9d2j5er6MrK51KEh/FpPeeeVk
+	ZVD5+Mwd0iVJPe6PRFlFHdxaXflP4qExCYRD7An13dW6eV/1zN1RAiqCgn3/bdkHJeZtlp68pCX
+	PuppD3+fRUr
+X-Received: by 2002:a05:6000:3109:b0:4f1:3f11:970e with SMTP id ffacd0b85a97d-4f13f11973amr13399562f8f.18.1798204230929;
+        Fri, 25 Dec 2026 05:10:30 -0800 (PST)
 Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm40807007f8f.19.2026.12.25.05.10.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm40807007f8f.19.2026.12.25.05.10.29
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 05:10:27 -0800 (PST)
+        Fri, 25 Dec 2026 05:10:30 -0800 (PST)
 From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -93,10 +94,11 @@ Cc: ast@kernel.org,
 	jolsa@kernel.org,
 	emil@etsalapatis.com,
 	ihor.solodrai@linux.dev,
-	Sebastian Drazsky <sebastian@sebastiandrazsky.com>
-Subject: [PATCH bpf-next 13/15] bpf: Bound the pointers of a loop that only data_end stops
-Date: Fri, 25 Dec 2026 14:09:47 +0100
-Message-ID: <20261225130949.55536-14-sebastian@sebastiandrazsky.com>
+	Sebastian Drazsky <sebastian@sebastiandrazsky.com>,
+	linux-doc@vger.kernel.org
+Subject: [PATCH bpf-next 15/15] bpf, docs: Describe the length of the packet in the equations
+Date: Fri, 25 Dec 2026 14:09:49 +0100
+Message-ID: <20261225130949.55536-16-sebastian@sebastiandrazsky.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
 References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
@@ -111,338 +113,210 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Three bounds are missing for such loops: one for a pointer that gets a step
-behind the packet, one that comes from the jump itself, and a trip count.
-And the states of a loop with a branch on the data do not meet.
-
-Today this loop is refused after 717113 insns:
-
-  bpf_for(i, 0, 8000) {
-	if (p + 8 > data_end) break;
-	sum += *(u64 *)p;
-	p += 8;
-  }
-
-clang keeps p + 8 in the register:
-
-	r9 = data + 8
-  loop:
-	if r9 > data_end goto out
-	r1 = *(u64 *)(r9 - 8)
-	r9 += 8
-
-So at the loop header r9 can be 8 bytes behind the packet. A join widens a
-pointer to MAX_PKT_LEN and gives up above that, because the length does not
-bound r9 there. The verifier then walks the loop trip by trip.
-
-Add a second threshold, MAX_PACKET_OFF below the largest offset that a jump
-can compare (MAX_PKT_PTR_OFF). After a step of up to MAX_PACKET_OFF bytes
-the jump against data_end still counts, and it says that r9 is not above
-the length. So the next join finds nothing new. The loop needs 321 insns.
-On LoongArch no such offset is compared, and there is no second threshold.
-
-A loop can also test one register and load with another that is a trip
-behind. clang makes this when it puts the test at the end:
-
-  loop:
-	r4 = r1
-	r0 = *(u32 *)(r3 + 0)
-	r1 += 4
-	r3 = r4
-	if r1 <= data_end goto loop
-
-An access lowers the range of its pointer, but there is none with r1, so
-its range grows without an end. The jump knows a limit: a pointer that is
-at or before data_end has an offset of at most MAX_PKT_LEN. Use it. This
-loop is refused after 387626 insns today and after 3.8 million with the
-patch before this one. Now it needs 84.
-
-The register in the jump can be a sum that is made for it:
-
-  for (;;) {
-	q = p;
-	p += 4;
-	if (p + 4 > data_end) break;
-	sum += *(u32 *)q;
-  }
-
-The equations have p + 4 and p as the same sym, so p gets the limit too.
-The sym is a trip count without a limit here, and 4 * sym can wrap. For
-numbers refine_from_reg() already takes the bound from the register in that
-case. Let it do that for packet pointers.
-
-For most loops the threshold or the limit from the jump is enough. Some
-need both. The selftest test_another_pointer tests one register and loads
-with another, and no equation relates the two. It needs 158 insns. If one
-of the two is missing it is refused after about 2.8 million.
-
-A loop that loads with the pointer it tests, and has it at or before
-data_end at the header, needs neither of them. This one can be compiled
-that way:
-
-  for (p = data; p + 8 <= data_end; p += 8)
-	sum += *(u64 *)p;
-
-It loads since the patch before this one, but it gets may_goto, because its
-step is above 2 bytes and nothing else limits the trips.
-
-The verifier has p = 8 * k with the trip index k, and p is at most
-MAX_PKT_LEN. This gives k no limit, because 8 * k can wrap. Only steps of 1
-and 2 bytes have a trip count, k is below 2^63.
-
-A trip over the packet takes at least one byte. So if no jump gives k a
-threshold, and the state has an equation for the length, take MAX_PKT_LEN.
-It is a guess like the other thresholds: the join drops it if a later trip
-does not fit. With it 8 * k does not wrap, the jump lowers k, and this loop
-has the trip count 67108863.
-
-The same holds if a trip calls a helper that can move the packet and then
-reads data and data_end again. Without this threshold the verifier walks
-such a loop trip by trip. One needs 314 insns with it and 4407810 without
-it. Today it is refused after 566444.
-
-Then the loop needs no may_goto, and an offloaded program can have it. The
-insns of the loop above stay the same. The threshold does not say in which
-trip the loop ends, so it does not go to exit_trip, and the verifier does
-not peel more trips.
-
-A loop can have a branch on the data in each trip, such as a CRC:
-
-  do {
-	crc ^= *p++;
-	for (k = 0; k < 8; k++)
-		crc = (crc >> 1) ^ (crc & 1 ? 0xedb88320 : 0);
-  } while (p < data_end);
-
-The other side of a branch is checked when the header state has settled.
-That one lost the checked bytes of p when it was widened, and the length
-proves the access. A state of the first trips still has some.
-bpf_hash_live_types() keeps the two apart. So this state does not meet the
-header state that subsumes it and goes on trip by trip, until the rule is
-over its budget. With p = data before the loop this needs 107549 insns. If
-the loop ends with "p + 1 <= data_end", as in the selftest crc32, it is
-refused after 614761 insns.
-
-Before such a state becomes one more state of the header, look for a state
-without checked bytes that subsumes it. Then the two loops need 3677 and
-3491 insns. The hash keeps the checked bytes: without them these states
-would be joined, and the join has no checked bytes. So this only prunes, it
-adds no join. A few loops need more insns, because a later state no longer
-finds this one to join with: one goes from 3712 to 4256, a generated one
-from 368763 to 1192810. Two of 3408 generated loops get a may_goto that
-they did not need, so they cannot be offloaded. Today both are refused.
+Document pkt_len, the search for a bound and its limits, 32-bit jumps on
+packet pointers, and what the verifier still cannot prove.
 
 Signed-off-by: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 ---
- include/linux/bpf_verifier.h |  2 +-
- kernel/bpf/equation.c        | 43 +++++++++++++++++++++++++++++++++++-
- kernel/bpf/flow.c            | 34 +++++++++++++++++++++++++++-
- kernel/bpf/join.c            |  4 ++++
- kernel/bpf/precision.c       |  7 +++---
- 5 files changed, 84 insertions(+), 6 deletions(-)
+ Documentation/bpf/verifier.rst | 160 +++++++++++++++++++++++++++++++--
+ 1 file changed, 155 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index f904339e62..d56cac6ec3 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -2377,7 +2377,7 @@ bool bpf_must_keep_apart(struct bpf_verifier_env *env, const struct bpf_verifier
- bool bpf_values_grew_in_deps(struct bpf_verifier_env *env, const struct bpf_verifier_state *old,
- 			     const struct bpf_verifier_state *new);
- u64 bpf_hash_live_types(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
--			u64 hash);
-+			u64 hash, bool pkt_bytes);
- bool bpf_live_types_go_over(struct bpf_verifier_env *env, u64 apart_cost);
- u64 bpf_hash_apart_xregs(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
- 			 u64 hash, bool consts);
-diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-index 19dfb4b3d5..d384401bac 100644
---- a/kernel/bpf/equation.c
-+++ b/kernel/bpf/equation.c
-@@ -903,7 +903,8 @@ static void refine_from_reg(struct bpf_verifier_env *env, struct bpf_verifier_st
- 	if (!xreg_eq)
- 		return;
- 	refine_sym_from_xreg(env, st, xreg_eq);
--	if (is_plus_minus_one(xreg_eq->coef) || xreg_eq->is_ptr ||
-+	if (is_plus_minus_one(xreg_eq->coef) ||
-+	    (xreg_eq->is_ptr && !type_is_pkt_pointer(reg->type)) ||
- 	    !equation_xreg_bounds(env, st, xreg_eq))
- 		return;
- 	/* the sym cannot show it if the product wraps */
-@@ -1029,6 +1030,34 @@ static bool same_packet(const struct bpf_reg_state *a, const struct bpf_reg_stat
- 	       (a->type == PTR_TO_PACKET_END && b->type == PTR_TO_PACKET);
- }
+diff --git a/Documentation/bpf/verifier.rst b/Documentation/bpf/verifier.rst
+index d6af2f6308..2c01430aed 100644
+--- a/Documentation/bpf/verifier.rst
++++ b/Documentation/bpf/verifier.rst
+@@ -281,6 +281,10 @@ goes with the largest offset: 82 - 60 = 22 bytes after r2 are checked::
+ This holds only for offsets up to 64K (``MAX_PACKET_OFF``). A helper that can
+ move the packet data makes all packet pointers unusable.
  
-+/*
-+ * A pointer that is at or before data_end is in the packet. A loop can test one pointer and
-+ * load with another, then no access lowers the range of the first:
-+ *	for (q = p, p += 4; p <= data_end; q = p, p += 4) *(u32 *)q
-+ * If it tests p + 4 instead, p gets its limit from there.
-+ */
-+static void refine_ptr_by_pkt_end(struct bpf_verifier_env *env, struct bpf_verifier_state *st,
-+				  const struct bpf_insn *insn, u8 op)
-+{
-+	struct bpf_reg_state *regs = st->frame[st->curframe]->regs;
-+	struct bpf_reg_state *dst = &regs[insn->dst_reg], *src = &regs[insn->src_reg];
-+	struct scalar bounds;
-+	u32 regno = insn->dst_reg;
++``r`` goes with the largest offset. If the size of the access is the number that
++the program added, ``r`` is too small. Then the equations have the proof, see
++`A packet has a length`_.
 +
-+	if (dst->type == PTR_TO_PACKET_END) {
-+		swap(dst, src);
-+		regno = insn->src_reg;
-+		op = bpf_flip_opcode(op);
-+	}
-+	if (src->type != PTR_TO_PACKET_END || (op != BPF_JEQ && op != BPF_JSLT && op != BPF_JSLE))
-+		return;
-+	scalar_set_unknown(&bounds);
-+	bounds.r64 = cnum64_from_srange(S64_MIN, MAX_PKT_LEN);
-+	scalar_bounds_sync(&bounds);
-+	if (refine_ptr(env, st, scalar_of(dst), &bounds))
-+		bpf_equations_refine_by_reg(env, st, regno);
-+}
+ A pointer also keeps how many bytes are checked from the start of the packet.
+ The log shows that as ``min_len``, if it is not ``r``. If the largest offset
+ gets below ``min_len``, ``r`` is at least ``min_len``::
+@@ -401,6 +405,9 @@ If the two states are joined, an error is almost sure, and it costs a pass. So
+ states with two types or two objects in a live xreg stay apart already in pass
+ 0, see ``bpf_hash_live_types()``. The same holds for a packet pointer with and
+ without checked bytes. Values of two maps that have a join to mem are joined.
++If the length of the packet is tracked, a state at a loop header that has no
++checked bytes can still prune one that has some, see
++``flow_prune_with_pkt_len()``.
+ 
+ N such xregs can make 2^N states. So this rule has a budget. If a pass is over
+ it, the pass joins from there on, and so do the next passes. The states that the
+@@ -597,9 +604,21 @@ cannot wrap::
+   if (len > left) goto out           len = sym1, sym2 = len - left, sym2 <= 0
+                                      so off + len = 64 + sym2 <= 64
+ 
+-An equation has a cost. So this jump makes sym2 only if left is a constant minus
+-a number, and len is in data_deps. If len is not there, the pass is imprecise.
+-Pass 0 has no deps, so this example needs pass 1.
++An equation has a cost. So this jump makes sym2 only if one of the operands is
++in data_deps. If none is there, the pass is imprecise. Pass 0 has no deps, so
++this example needs pass 1. If one of two numbers has only one value, there is no
++sym2: the range of the other one shows the same. There is also none if nothing
++can use one of the two after the jump. In a loop each trip would have two paths,
++so there one of two numbers must have an equation already. If the loop writes
++neither of them, another register or slot must have a copy of one. If each trip
++gets both numbers from the trip before and changes them, as a binary search
++does, the loop must subtract one of them, or one is a constant minus a number.
++Two pointers to one object need no equation before the jump and no subtraction.
++None of these limits is for packet pointers. A jump that compares them guards
++the accesses behind it, so control_deps count there too.
 +
- /* The jump compares two numbers, or the offsets of two pointers into one object */
- static bool compares_numbers(const struct bpf_verifier_state *st, const struct bpf_insn *insn)
- {
-@@ -1116,6 +1145,8 @@ void bpf_equations_jump(struct bpf_verifier_env *env, struct bpf_verifier_state
- 		jmp32 = false;
- 	}
- 	refine_diff(env, st, &a, &b, op, jmp32);
-+	if (same_packet(dst, src))
-+		refine_ptr_by_pkt_end(env, st, insn, op);
- 	if (op == BPF_JNE && !jmp32) {
- 		refine_carry(env, st, a, b, src);
- 		refine_carry(env, st, b, a, dst);
-@@ -2889,8 +2920,18 @@ static void join_trip_index(struct bpf_verifier_env *env, struct bpf_verifier_st
- 			if (!threshold || threshold < cnum64_umax(e->trip_index.r64))
- 				continue;
- 			e->trip_widened = true;
-+			/*
-+			 * If no jump limits the trip index k, the loop can still be one over the
-+			 * packet:
-+			 *	for (p = data; p + 8 <= data_end; p += 8)
-+			 * A trip takes at least one byte, so the threshold of k is MAX_PKT_LEN.
-+			 * With it 8 * k does not wrap, and the jump lowers k.
-+			 */
- 			if (threshold != S64_MAX)
- 				e->loop->exit_trip = max(e->loop->exit_trip, threshold + 1);
-+			else if (cnum64_umax(e->trip_index.r64) <= MAX_PKT_LEN &&
-+				 bpf_find_xreg_equation(&dst->equations, BPF_XREG_PKT_LEN))
-+				threshold = MAX_PKT_LEN;
- 			scalar_set_unknown(&old);
- 			old.r64 = cnum64_from_urange(cnum64_umin(e->trip_index.r64), threshold);
- 			scalar_bounds_sync(&old);
-diff --git a/kernel/bpf/flow.c b/kernel/bpf/flow.c
-index 4ccd538680..687aa1757f 100644
---- a/kernel/bpf/flow.c
-+++ b/kernel/bpf/flow.c
-@@ -29,6 +29,7 @@
- #include <linux/slab.h>
++A pointer minus a pointer to the same object is a number too: the difference of
++their offsets.
  
- #include "diagnostics.h"
-+#include "equation.h"
+ A jump can compare a number with its low 32 bits. Code with no 32-bit insns does
+ that to test the carry of a sum::
+@@ -625,8 +644,137 @@ largest size do not have to go together::
+   equations      sym0        800 - sym0    800
  
- #define verbose(env, fmt, args...) bpf_verifier_log_write(env, fmt, ##args)
- 
-@@ -60,6 +61,7 @@ struct flow_state {
- 	bool returned;			/* FLOW_FUNC_EXIT: the calls have a part of it */
- 	bool late_exit_reaches;		/* a late exit state can get to it */
- 	bool from_apart;		/* it comes from a state that was not alone */
-+	bool no_pkt_bytes;		/* not in @hash, see flow_prune_with_pkt_len() */
- 	/* it is kept until the states leave this loop, see flow_loop_is_left() */
- 	u8 kept_frameno, kept_depth;
- 	/* the order of pending states, see flow_set_pending() */
-@@ -895,7 +897,7 @@ static struct flow_state *flow_find(struct bpf_verifier_env *env, struct flow_st
- 				    s->kind == FLOW_PEELED);
- 	/* the arguments are joined, else calls do not share an instance */
- 	if (s->kind != FLOW_FUNC_ENTRY && s->kind != FLOW_JOINED_CALLS)
--		hash = bpf_hash_live_types(env, &s->st, hash);
-+		hash = bpf_hash_live_types(env, &s->st, hash, !s->no_pkt_bytes);
- 	if (s->kind == FLOW_FUNC_ENTRY && (!e || e->peeled))
- 		hash = bpf_hash_args(env, &s->st, hash);
- 	if (s->kind == FLOW_AT ? !aux->loop && !aux->callback_loop :
-@@ -1191,6 +1193,32 @@ static bool flow_is_stale(const struct flow_state *t, const struct flow_state *s
- 	return false;
- }
- 
-+/*
-+ * @s came around a loop and is about to become one more state of the header. The header state
-+ * that has settled can subsume it, and they do not meet: that one lost the checked bytes of a
-+ * packet pointer when it was widened, @s has some, see bpf_hash_live_types(). The length of the
-+ * packet proves the accesses instead. Without this, @s goes on trip by trip.
-+ */
-+static bool flow_prune_with_pkt_len(struct bpf_verifier_env *env, struct flow_state *s)
-+{
-+	struct flow_state *t, *tn;
+ The check asks the equations for the largest sum. It does that for map_value, fp
+-and mem. It does not do that for packets: their checked bytes are relative to
+-the pointer.
++and mem. A packet has no constant size, see below.
 +
-+	if (!bpf_find_xreg_equation(&s->st.equations, BPF_XREG_PKT_LEN))
-+		return false;
-+	s->no_pkt_bytes = true;
-+	flow_for_each_near(env, s, t, tn) {
-+		if (!flow_same_join_key(env, t, s) || !bpf_state_subsumes(env, &t->st, &s->st))
-+			continue;
-+		if (env->log.level & BPF_LOG_LEVEL2)
-+			verbose(env, "from %d to %d: pruned\n", s->prev_insn_idx, s->st.insn_idx);
-+		flow_check_trip_counts(env, t, s);
-+		return true;
-+	}
-+	s->no_pkt_bytes = false;
-+	flow_find(env, s);
-+	return false;
-+}
++One equation is not always enough. The check replaces the syms of the sum with
++the other side of the equations that have them, one after another. See
++``max_of_sum()``::
 +
- /*
-  * All states arrive here. @s is
-  * - pruned, if a state subsumes it,
-@@ -1267,6 +1295,10 @@ static int flow_prune_or_join(struct bpf_verifier_env *env, struct flow_state *s
- 		goto again;
- 	}
++  __u16 off, len, i;
++  if (off + len > 64) return;        sum = off + len, sum <= 64
++  if (i >= len) return;              sym0 = i - len,  sym0 < 0
++  buf[off + i]                       off + i = off + len + sym0
++                                             = sum + sym0        < 64
++
++Each of these forms is the same number. So the smallest bound holds, and the
++search can stop at any time. It starts with the steps that make the sum shorter.
++Then it allows one step that does not, and then two. It looks at 64 forms at
++most, and only if the ranges have no proof for an access. For the size of a call
++that gets a pointer to the stack it always runs, because the bytes that the call
++can use are marked. The same holds for a pointer to a map value with a lock, a
++timer or a kptr, because the call must not reach it. For the offset of a pointer
++it runs only if the range leaves the whole stack or the whole map value. So
++``buf[a + b]`` can still be refused if a lock is behind ``buf``.
++
++Without CAP_PERFMON only the ranges count: the CPU can go on behind a jump that
++it guessed wrong.
++
++A packet has a length
++---------------------
++
++The length of the packet is a number that no register has: ``data_end`` minus
++the start of the packet. It has its own xreg, the log shows it as ``pkt_len``.
++A compare with ``data_end`` is a compare of an offset with the length::
++
++  end = p + len                      p = 14, end = 14 + len
++  if (end > data_end) return         sym0 = 14 + len - pkt_len, sym0 <= 0
++  csum(p, len)                       14 + len - pkt_len = sym0 <= 0
++
++``data_end - p`` is the length minus the offset of p. An access is safe if its
++end minus the length is not above 0. The check asks that only if ``r`` is too
++small.
++
++The linear data of a packet is one allocation, so the length is at most
++``MAX_PKT_LEN``. It is never below 0. The verifier relies on both limits, so code
++that sets ``data`` and ``data_end`` for a program has to keep to them. Native XDP
++drivers trust the length that the device reports.
++
++The offset of a compared pointer must be in 0..2 * ``MAX_PKT_LEN``, that is less
++than 1 GB. No packet is in the last GB of the address space. So the address of
++the pointer does not wrap, and the order of the addresses is the order of the
++numbers. LoongArch can have a packet there, so its limit is 64K. A helper that
++can move the packet data deletes the equation of the length: the next
++``data_end`` is another number.
++
++A loop over a packet needs no other bound than its end::
++
++  for (p = data; p + 8 <= data_end; p += 8)
++    sum += *(u64 *)p;
++
++At the first join of the loop header p is 0 in one state and 8 in the other, and
++the smallest length is 8 larger in the second state too. So the join has
++p = 8 * k and a length of at least 8 * k, see `The trip index`_. The next join
++lets p grow to ``MAX_PKT_LEN``. Behind the jump p + 8 is not above the length,
++so p is not above ``MAX_PKT_LEN`` after the addition, and the join after that
++finds nothing new. The cost does not depend on the size of a packet.
++
++The compiler can keep p + 8 in the register. Then p is a step behind the end at
++the header, and it grows to a second threshold: 2 * ``MAX_PKT_LEN`` minus 64K.
++A step of less than 64K stays in the range where the addresses have the order of
++the offsets, so the jump against ``data_end`` still counts.
++
++A loop can test one pointer and load with another that is a step behind. Then no
++access lowers the range of the first. The jump does: a pointer at or before
++``data_end`` has an offset of at most ``MAX_PKT_LEN``. The equations give this
++limit to the pointers that it was made of, as p in ``if (p + 4 > data_end)``.
++
++The checked range of a pointer can get smaller in each trip, if the loop checks
++another pointer than the one that it moves. If it still gets smaller after 16
++trips, the join sets it to 0.
++
++A trip over the packet takes at least one byte. So if no jump limits the trip
++index k, and there is an equation for the length, the threshold of k is
++``MAX_PKT_LEN``. Then 8 * k in the first loop above does not wrap, the jump lowers
++k, and the loop has a trip count.
++
++For the compiler ``__sk_buff->data`` and ``xdp_md->data`` are 32-bit numbers. It
++can compare two of them with a 32-bit jump, and the lower halves of two pointers
++do not have the order of the pointers. The verifier makes it a 64-bit jump if
++both registers have packet pointers on every path to the jump.
++
++What it does not know:
++
++* the metadata of an XDP program, the bytes from ``data_meta`` to ``data``. There
++  a constant check has to show the bytes, as before
++* ``n = bpf_ntohs(x)``, one check of n records, and then a loop up to n. The
++  compiler tests x for 0 before the loop, and this does not show that n is not
++  0. ``barrier_var(n)`` before the check or a check in each trip works
++* a length that a function returns, if the function is checked on its own. A
++  static function that gets only the context is
++* a packet pointer after a 32-bit move, ``w2 = w1``. clang can make one for
++  ``__u32 len = data_end - data``. A 64-bit length works
++* a second check of a pointer that was behind ``data_end`` in an earlier one, as
++  after a loop with a ``break``: ``for (; p + 4 <= data_end; p += 4)`` and then
++  ``if (p + 1 <= data_end)``. Such a program can be refused
++* a sum with a large number: ``if (data + off + len > data_end)`` with any u32
++  in off. ``if (off > data_end - data - len)`` works for any u32 in off and len,
++  because the compare is signed. With an unsigned compare the program must check
++  first that len is not above the length
++* ``if (data_end - data != len) return;``. Outside of a loop only an ordered
++  compare makes an equation of two numbers. ``if (data + len != data_end)
++  return;`` works
++* the length after a call that can move the data, also if the call fails
++* the length after ``if (p == data_end) break;`` in a loop, if p can also be
++  behind data_end and no equation relates the length to a number other than a
++  trip index
++* two nested loops over the packet that start at a constant offset, if the inner
++  one starts at the pointer of the outer one and runs to ``data_end`` too, and its
++  step is not a multiple of the step of the outer one. The verifier walks it trip
++  by trip and gives up
++* two pointers with one step, if one is compared with ``data_end`` and the other
++  one starts a step or more ahead of it and loads behind itself, as ``b[-8]``. If
++  they start at a variable offset, less than a step can be enough
++* a pointer that moves by another amount in each trip, as w in
++  ``if (v & 1) *w++ = v;``, if only another one is tested. Such a loop can be
++  refused if w can move as far as the tested one in a trip, if an insn behind the
++  loop uses w, or if they start at a variable offset
++* a loop with two exits, if only the first trip can take one of them and an insn
++  behind it is safe only for this reason. If the tested pointer starts at a
++  constant offset, the verifier peels the first trip and forgets the length after
++  it. So it does not see that later trips cannot leave there. This and the two
++  above can need millions of insns before the verifier gives up
++* ``if (p + a + b > data_end || i >= b) return; p[a + i];`` if no insn uses b
++  later. An equation has three numbers, and without b this one needs four.
  
-+	if (loop && !enters && !flow_loop_entry(&s->st, loop)->peeled &&
-+	    flow_prune_with_pkt_len(env, s))
-+		goto free;
-+
- 	/*
- 	 * The state is printed when its turn comes. That says enough about a state that
- 	 * is new, and about a state that goes on to the next insn.
-diff --git a/kernel/bpf/join.c b/kernel/bpf/join.c
-index 8c388cd556..6c4b66682b 100644
---- a/kernel/bpf/join.c
-+++ b/kernel/bpf/join.c
-@@ -58,6 +58,10 @@ static void join_range(struct join *j, struct bpf_reg_state *dst, const struct b
- 		if (dst->type != SCALAR_VALUE) {
- 			if (reg_smax(dst) < BPF_MAX_VAR_OFF)
- 				max_threshold = BPF_MAX_VAR_OFF - 1;
-+			/* data_end stops a loop when the pointer is a step behind it, not before */
-+			else if (type_is_pkt_pointer(dst->type) &&
-+				 reg_smax(dst) <= MAX_PKT_PTR_OFF - MAX_PACKET_OFF)
-+				max_threshold = MAX_PKT_PTR_OFF - MAX_PACKET_OFF;
- 			if (reg_smin(dst) > -BPF_MAX_VAR_OFF)
- 				min_threshold = -BPF_MAX_VAR_OFF + 1;
- 		}
-diff --git a/kernel/bpf/precision.c b/kernel/bpf/precision.c
-index afd04c7741..40cfadbeae 100644
---- a/kernel/bpf/precision.c
-+++ b/kernel/bpf/precision.c
-@@ -159,9 +159,10 @@ static u64 hash_type(const struct bpf_reg_state *reg, u64 hash)
-  *
-  * N such xregs can give 1 << N states. If a pass is over the budget, it joins from there on,
-  * and so do the next passes. Then an error selects the xregs, see add_deps().
-+ * @pkt_bytes: with the checked bytes, see flow_prune_with_pkt_len()
-  */
- u64 bpf_hash_live_types(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
--			u64 hash)
-+			u64 hash, bool pkt_bytes)
- {
- 	struct bpf_precision *prec = env->precision;
- 	const struct bpf_insn_aux_data *aux;
-@@ -194,8 +195,8 @@ u64 bpf_hash_live_types(struct bpf_verifier_env *env, const struct bpf_verifier_
- 				continue;
- 			}
- 			hash = hash_type(reg, hash);
--			if (type_is_pkt_pointer(reg->type) && pkt_has_bytes_left(reg) &&
--			    pkt_bytes_left(reg) > 0)
-+			if (pkt_bytes && type_is_pkt_pointer(reg->type) &&
-+			    pkt_has_bytes_left(reg) && pkt_bytes_left(reg) > 0)
- 				hash = ~hash;
- 		}
- 	}
+ A join guesses them
+ -------------------
+@@ -1597,6 +1745,8 @@ Other limits:
+ ``MAX_BPF_STACK``        512 bytes of stack; 2048 if the JIT supports it
+ ``BPF_MAX_VAR_OFF``      a pointer that can be 2^29 away gives no access without
+                          a fault handler
++``MAX_PKT_LEN``          a packet has less than 2^29 bytes of linear data
++``MAX_FORMS``            64 forms of a sum in the search for a bound
+ ``BPF_MAX_TRIPS``        a loop gets ``may_goto`` if k can be above 2^32
+ =======================  =======================================================
+ 
