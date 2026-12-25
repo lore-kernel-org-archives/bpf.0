@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798204212;
-	b=iLOMjar8/duf5idrXX4gV7udAvwLLs7GNpwn+8uktHG80y3ejfFRlQJhjhCj0v8WLsuF
-	 XVCsdMXFYQEZt1DKGDqop4E5UPiaUNrrWRwYjUCdW70Ra/xxgCrmLHpGkttVtbsFuQcqJ
-	 Yso/dqX0A5hRa/6o0ueHeohTeNrrpK6i37//Gm1PutwCLK6ntY/n3J1OgOZ92JOKul3vc
-	 Y7LRVESyT+x7lyOvCaC86noKE8N4COzyOFRjdsiiDr4uPLQ56SWIxknuCVWh8klwzQiXC
-	 XCzk8GiCAF+/p4ckgr2RxOKVlL+3ocXvjVIUJ5O0Zbrnby/ZPJnETR/AHuK6iTg9BIw==
+	t=1798204214;
+	b=PVgzVVdX9WK9Tt9hkmVRcX9TrcWF/vvdHWBLWZjLOuQyrT0FQP7Qb7BhPdA/S7hSLBIE
+	 0QQ0mXafvV0puOxyrurhIWP/ep51jJsSQzSJHbvdgiReBgMnlefVG8Bwlah8qg3AKmT0+
+	 BQ3s//Un6sqst7o/5qpbSAXyNGUvgEiA9ECjjvOt14EIinnk7eTZThYMqNt9MvASktUZy
+	 XtgUUGCxOxrRxT7u5bJcHAWyUYQu0wGWtHPildre2CXEXOZnjaWRpbmBx7R/e0CkEprfX
+	 77YpheDhnGSHXYhVDQiWb/NKJOt2/mwuoYJodYFjcujshnaLftHiCYnb1gQ9qRujYrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798204212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798204214;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ku5ltjUQuFO0AQEKYcyznKnEFVWyitl6eidhYJG0HoQ=;
-	b=aWITvgLFHZnSucbowVJFbLxP4V7gM8RVIJrYxIzSMhNhR3pzx5X58FDVsxgBz0qtUGg0
-	 za9ugxXECLVyzy2N6rk4RxDvxgmR4m2my1pryXmHLIQVDn2gJ1HRRR3snwhVF50Zkp9K0
-	 sCqAnA0DfMSymy5KOpmiJgqst206Mjb7IisT4Bl8r6tWAXaNAgfwhKMJC5nnNUFtfi6R+
-	 9L4g6PyYAKlqPH0Oua14vTPY8TKWxT6S+zjRfGT3eBMakgBPZNd8zX/2FG7X/XMK3Y/E5
-	 5kg8iyCDNCA3X8X2gRMLQDYM54n4sfOChqvvLm54kmEp+TtRYpP7HiRwVutUH+e17jQ==
+	bh=oihTXMv2nzAXypyB/u5wPm4rYhvn/a+cqJ/rFt4AChk=;
+	b=0L14zASkXmNloEXl6OSRIu9V9lcPwtBNgRPpkgGM1etZHUB6IgsN6PK507YqYJw8sKE/
+	 vAGiRjIOQijxNYHeg8s3R3Jp9kvXi43drIhHUZ/UmdB7AdQRdfqqermbXl4LzbvaayI/u
+	 L69noJDYoiAB8B686EAK+3eUKe93pAMpAS7oU6CmbMxGaAiZptOcyPD1ojh4654MFH8Z/
+	 Nz+mrn595DoLQA20MgJ77hMiCnP8ZIn6IT/WoyK5FawFarJYyyg66QG9SwNI+dfIf8Ir9
+	 lhOlAgNR3+UQb4/ljarZG8H6SrQ4yASjQxXLvVc2a/Ta0oKdLXvszUisaTQasmSZYpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sebastiandrazsky.com;
 	spf=pass smtp.mailfrom=sebastiandrazsky.com;
-	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=GOx3dg8q;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=yTb122b+;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EC85606A31A
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EC85606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B75606A31A
+	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:10:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B75606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=GOx3dg8q
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso2042394f8f.2
-        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 05:10:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=yTb122b+
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f1540b4945so433492f8f.1
+        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 05:10:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastiandrazsky.com; s=google; t=1798204211; x=1798809011; darn=vger.kernel.org;
+        d=sebastiandrazsky.com; s=google; t=1798204213; x=1798809013; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ku5ltjUQuFO0AQEKYcyznKnEFVWyitl6eidhYJG0HoQ=;
-        b=GOx3dg8qaeCyCtRJc5KD/AbatWNwpJfK++xYMhGkozTiFnEdvbcSmaOfru0QNTKQt+
-         edySBI+O3zEK9cbrXwo2TQRTOH3gCV12dHBwo/CA/4fpq6I0fbp6MhHtwqnYC5anPaBR
-         JHXjHIz8oB6ilTWGvIGnOhuULMvLf2EUjBj4nwZau89SEeV3LFlEfsVIr+rWgxVEgbj/
-         Dnp2qHch5GCQ7u0+I6eelDZbKFefytxkey6FNhPAhvlX47Aw04l7X6aZcash07oIfVTp
-         xbcfWwo2Llgoh2rRVMIIVGnSbHn8p0xRnns/6pV+VOdZtLBE8Bz9XUvOEfEjbiZk+Exw
-         BzBA==
+        bh=oihTXMv2nzAXypyB/u5wPm4rYhvn/a+cqJ/rFt4AChk=;
+        b=yTb122b+5Jcpg4+5Y/KbsYMPnu6q/rC+/DM8gYrW52S1kpuIHF1u+RtRVojCEN5vdS
+         0lr0W3NbDR5P6Zv0HHMRhBam3JUcDFEpBLx06ZKtZV4SMpFGN6Wrr/ysE8qYkmBYsMWn
+         bCfPmfZrJpIR8aN8L7lQ9pCb4fW7MRf+3qsg4cg50Kxb3YE3xfrKW5FhqTK9BFg0pdSV
+         pqtQRuGAEoTIRntB/V4KGZSmttIzx7LuU1OeS5t24J+iQ1ZbY+56wASe5Xz3y8UVMzoR
+         tHWys8pjuNGg6Ly2AhD2585p4xdAxoS+/w+1+Iorx5qGPiHev54myp5r7GCwjWhtal3c
+         pXUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798204211; x=1798809011;
+        d=1e100.net; s=20260707; t=1798204213; x=1798809013;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ku5ltjUQuFO0AQEKYcyznKnEFVWyitl6eidhYJG0HoQ=;
-        b=puLCXpOMRPVaQwiKxYueAWe2MjWNJKzTmfNXIZG3dnA4Rd0zHScSEA8dWrFhJL9DOZ
-         f0nfHNUW3La6qldIuiTcp7fjCl9dFqceCfCGKIFszqCI0TlfMCk5Wxpwe3JmysRcNTkq
-         yaqXz1NKzLXp5bfCfLo5RrW+OqYsXfHs8fPDm9XL6tFrkArPBpaocNZYH30nu12bhhNZ
-         eqGNC8EvdsygPFMGtJvwmkUp421QnrmOf6c9aXX4kfYtkhJ23dkhLYMaRcxUf3OrL9h0
-         4q/soeNP1ppXLOCxcPk+7uUUdTWtpC357bGXYxbWqhz/xx6oPtmuEWYSK9rgjSenO7wa
-         x7hw==
-X-Gm-Message-State: AB4q+uG+HdHHqhyNEXhEo4ZNxQ5JxntU6xcj3Kj0Ty+6sBQ0c259MDFG
-	5DN7FcYlOMhtkVSKH6Yk1rjMheWpN+PEN2DcagsnPk92LFVHiRgjvlNZxcQ2fJf5V+XOjWVXcQi
-	LPZFbAnbLC0A=
-X-Gm-Gg: AZFdTZdnT+Z9K9kwxZYqbwsoBpfO0RPO2Tf+uYj9Xf5Uw2jKGYNuruWxNErcO46n+f4
-	DoosoSp2DLT1XgMyqIJjM78DLyu7rQjJ8Dl0zcSb0QRT5UEpId3fflPPQCdp2HAJntFRDfoJrDn
-	tUFuQdWKDESVt1oE4mZHY2zPrVSZoGdrHiZE8rvMhvu9BHO++pA41Yiv4wu+EKVAobBmrAmcz7d
-	ewRI64aCTmbilfJfGg0+OSOfwKjzTJyh2qRuzNLyeTBdz+fOQIx3ElyKBbnqqRMLh8PSbE7rLW4
-	UrC7wyqrv6k+ErtmO9FyJYFxyRX50adwdRnoWR+pYIXyE4uwCN00ZYDI8LtrL83qTHCSG94j6Xn
-	niUZTEBFH4VrgF6HchTfCk+D4jvuap1N2VLd5isuDIkfhq6DmnQim634o1iyg7hvyLLp5F/qWbK
-	40VSkDkvR1+epxv9fvl/ZYpJ2uTfthWTjTsOcxnJoYtz3QgKaxJPXbgAwKGwMJm5MDlswi3t8Mj
-	LMstHYPvuDTSgaIDI+AVfHlarHoHrZ9kX1dKaCZzTMEBQgfz8IQYCnl5NclEjd96KeIXrObA6rA
-	cyDxPUeDGcz2E2d6cuR6dFiwfIZfTVYuOpFYvG0eE3TSXw7cQwHdPvlbPoI+4gI8XN39FE22GNl
-	vhnB41yNM3WyYy97giTXOb+44TzHJgOv3SUQUN4DAVC8hZMyGcjVbe8tmYWghfE09lvUsLSI097
-	Jm34/3x9yv6Y71kwUIAtp3ivxqZ+MPBd/nE9lulQ89XKBR+6Tfdd10Fqp+j7h+sgTyptdq9dbnW
-	cDIEnd6FPjV
-X-Received: by 2002:a05:6000:2381:b0:4a2:ee0f:4fa3 with SMTP id ffacd0b85a97d-4effb7a5b37mr19903964f8f.8.1798204210832;
-        Fri, 25 Dec 2026 05:10:10 -0800 (PST)
+        bh=oihTXMv2nzAXypyB/u5wPm4rYhvn/a+cqJ/rFt4AChk=;
+        b=c00Hn1x4oBZUQXiO8FTHRjHslNJa3STWQfobHKin735g9DF0VYJ5Rwq7kJxH7DkayG
+         Mpnrxds4efa8bH1qrABKRPg/u8F91D/yB99/m10P+ZagANA25ngkBlLVnaGmH6B3ARE7
+         2EFe8Tq/O0byOAfaxi5eCuGjFvUnPkXWMs0JgOOkoAt3AgXxYeoVC8B5bljwqfMB73uh
+         iswZesIyj9HiWCJ4oYhRAuaWoWR56iM/94C4W53sBBMyv95XZ03NNSVW7N+5tFxTZPbZ
+         J5ITne+fqZoKhNGTe43LBkfZAU/cduwYiNsdeJUjliSj5o+PK6tFrGRCOagvYrlMReEM
+         Fu0w==
+X-Gm-Message-State: AB4q+uFk2HqbrFT3ER3CxyWiJOK/HH+IkiHiR5arwZqMiRc0zDIAgcow
+	GWFmPhSydJ132d7esKWS220Uk4x+r7CKO7qmIxGz7iUbQJg8rJZpWONd4XMXFSvEPlWrkKIfk4E
+	irwOenoMmJHc=
+X-Gm-Gg: AZFdTZdbT32w7VcmTAIn3f/z3vQKWa1jNx8BCxVVBKOOWXDhlvMtU/wek3+YHaUk+o7
+	x0ifNfHZ7dMvFVpyOxZ65BUkPIGtosjvoZ9+oQiKXMh8zL9+WFhZALygP+flH7W35Gd0yskoN6O
+	ibzXGwByxZsQopTrl26P9u4C2V1o+dNXyXNhcdPREwlbeB+8AtL+n7uW8untdLRxkTGnqsb0AKc
+	cNCu3RYHOqhIud+6Y2mbmpeZEKbVBwk8/36t+jocPEwC6nC2bCCM1RZW4NUL8nx8kqmYZhb27UE
+	qIhM18K6SQnbVHnrU2f8byFD1lZr9kAkDFnJeiYxg6BgAkN9sAkiwn90u2WhITX2gyf0eKYAbj3
+	JnncBR8r2ahmZKgiFhw6J10Ay50d3/x6eH232PT7Q1B0DrKbBO6yIESNLE3pEwsoEIEmHXODH/7
+	f1bRM8r/xqX0vPdNdhbUl2ld/te+u2Q3LMoiFStsi3bT89nb8sMIUNnJH8h6wMNwX+m50MuiBgm
+	2G2idaXvXlUY3+b74yKcWE00Jl2tEx8/cshZESok99A1ICA7qBwtfL4GocEJKvbI1XMdUOEUBZL
+	FxXbBqmZG1UcFdPByvr7u1Y91npGosRFkF5973VjZwFcFJ9LQy3GuNLsHaCsq/JpCUwhu2RWoS8
+	EqTKdqXh4KrbV6V5usPsnre5iwxKN7jKMZ9tvttc413/YtzxXMXEK3zE7bSxW6THowK6M9/J7o0
+	Mx5TBMTdCejRrpRVs2z9C9JMP14A6djABkFjuN8W4rf/zrHLYbBwfyx7In38228J8=
+X-Received: by 2002:a05:6000:26cd:b0:4f1:5964:fb0a with SMTP id ffacd0b85a97d-4f159650370mr2552898f8f.24.1798204212783;
+        Fri, 25 Dec 2026 05:10:12 -0800 (PST)
 Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm40807007f8f.19.2026.12.25.05.10.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm40807007f8f.19.2026.12.25.05.10.11
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 05:10:10 -0800 (PST)
+        Fri, 25 Dec 2026 05:10:12 -0800 (PST)
 From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -95,9 +94,9 @@ Cc: ast@kernel.org,
 	emil@etsalapatis.com,
 	ihor.solodrai@linux.dev,
 	Sebastian Drazsky <sebastian@sebastiandrazsky.com>
-Subject: [PATCH bpf-next 03/15] bpf: Compare packet pointers with a 64-bit jump
-Date: Fri, 25 Dec 2026 14:09:37 +0100
-Message-ID: <20261225130949.55536-4-sebastian@sebastiandrazsky.com>
+Subject: [PATCH bpf-next 04/15] bpf: Find with the equations that a branch of >= is never taken
+Date: Fri, 25 Dec 2026 14:09:38 +0100
+Message-ID: <20261225130949.55536-5-sebastian@sebastiandrazsky.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
 References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
@@ -112,141 +111,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__sk_buff->data and data_end are __u32 in the uapi header, so clang knows
-that the upper halves are zero. With -mcpu=v3 it can compare the values as
-they come from the context with a 32-bit jump:
+If the equations know that r7 is 1 to 8 above r6, no run gets into the
+branch of either of these jumps:
 
-  void *p = (void *)(long)skb->data;
-  if (p >= (void *)(long)skb->data_end)		if w1 >= w2 goto ...
+  if (r7 <= r6) ...
+  if (r6 >= r7) ...
 
-The registers have 64-bit pointers. The verifier takes nothing from this
-jump, so the access behind it is refused. And the jump compares the low
-halves of two addresses, which is wrong if the packet crosses a 4 GB
-boundary.
+The verifier skips the first branch and follows the second one, so a
+program with a bad access there is refused.
 
-If both operands of a 32-bit jump are packet pointers, make it a 64-bit
-jump. That is what the source says, and with the patch before this one it
-proves a byte. BPF_JSET stays as it is.
+refine_diff() compares the difference of the two registers with a constant
+0. For ">" and ">=" scalars_refine_cond_op() swaps its operands, so it
+lowers the range of the 0 first. That range is empty then, and the range of
+the difference is made from the minimum of an empty range. It can be one
+number, and refine_diff() looks only at this range.
 
-An insn has one code for all paths. If one of the registers has something
-else on another path, the jump stays a 32-bit jump, and the pass is
-repeated. This must be known before something is proven with the 64-bit
-jump. Programs that are loaded together can share a function, and what is
-proven for one is not checked again for the next. If an earlier program,
-or an earlier pass, is proven with the 64-bit jump, refuse the program that
-needs 32 bits. libbpf then loads the programs one by one.
+Look at both ranges. If the op holds for some values, neither of them is
+empty.
+
+This matters more with the patches behind it, because they use
+refine_diff() for "if (p > data_end)", the usual form of that check.
+
+No program is accepted by mistake today, so this is not for stable.
 
 Signed-off-by: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 ---
- include/linux/bpf_verifier.h |  4 +++
- kernel/bpf/verifier.c        | 48 +++++++++++++++++++++++++++++++++++-
- 2 files changed, 51 insertions(+), 1 deletion(-)
+ kernel/bpf/equation.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 7a59e737e0..437287a640 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -1366,6 +1366,9 @@ struct bpf_insn_aux_data {
- 	u32 acquires:1; /* a reference or a lock */
- 	u32 releases:1;
- 	u32 fault_full:1; /* an access to arena: its plan records every state */
-+	/* for widen_pkt_jmp32() */
-+	u32 pkt_jmp:1; /* a 32-bit jump that is a 64-bit jump now */
-+	u32 number_jmp32:1; /* a 32-bit jump that has to stay one */
- 
- 	/* below flags are initialized once */
- 	u32 bb_end:1; /* last instruction of a basic block */
-@@ -1943,6 +1946,7 @@ struct bpf_verifier_env {
- 	bool pass_again;		/* the pass is repeated, see pass_needs_restart() */
- 	bool fallthrough_first;		/* see find_failing_path() */
- 	bool run_has_guess;		/* see run_path_sensitive() */
-+	bool has_good_pass;		/* this main prog has a pass without errors */
- 	u32 failing_path_budget_shift;	/* see func_failing_path_budget() */
- 	u32 failing_path_max_trips;	/* see failing_path_trip() */
- 	u32 pass;			/* number of the pass, see do_check_all() */
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 410131e5ee..b84cd6b3b1 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -20194,6 +20194,48 @@ static int cut_range(struct bpf_verifier_env *env, const struct bpf_insn *insn,
- 	return 1;
- }
- 
-+/*
-+ * __sk_buff->data is a u32 for the compiler. It knows that the upper half is 0 and can use a
-+ * 32-bit jump for
-+ *	if (data < data_end)
-+ * The registers have pointers, so make it the 64-bit jump that the program means.
-+ */
-+static int widen_pkt_jmp32(struct bpf_verifier_env *env, struct bpf_insn *insn)
-+{
-+	const struct bpf_subprog_info *sub = &env->subprog_info[cur_func(env)->subprogno];
-+	const struct bpf_reg_state *regs = cur_regs(env);
-+	struct bpf_insn_aux_data *aux = cur_aux(env);
-+	bool pkt = BPF_SRC(insn->code) == BPF_X && BPF_OP(insn->code) != BPF_JSET &&
-+		   reg_is_pkt_pointer_any(&regs[insn->dst_reg]) &&
-+		   reg_is_pkt_pointer_any(&regs[insn->src_reg]);
-+
-+	/* An unproven insn can have made the operand. The pass fails, the next one looks again. */
-+	if (!pkt && env->err)
-+		return 0;
-+	if (aux->pkt_jmp && !pkt) {
-+		/* the 64-bit jump is what an earlier pass or main prog is proven with */
-+		if (env->has_good_pass || sub->proven) {
-+			verbose(env, "jump at insn %d compares packet pointers for some programs only\n",
-+				env->insn_idx);
-+			return -EINVAL;
-+		}
-+		/* A path has numbers here. Repeat the pass, and leave the jump as it is. */
-+		aux->pkt_jmp = false;
-+		aux->number_jmp32 = true;
-+		insn->code = BPF_JMP32 | BPF_OP(insn->code) | BPF_X;
-+		env->faults_late = true;
-+		return 0;
-+	}
-+	if (BPF_CLASS(insn->code) != BPF_JMP32)
-+		return 0;
-+	aux->number_jmp32 |= !pkt;
-+	if (aux->number_jmp32)
-+		return 0;
-+	aux->pkt_jmp = true;
-+	insn->code = BPF_JMP | BPF_OP(insn->code) | BPF_X;
-+	return 0;
-+}
-+
- static int check_cond_jmp_op(struct bpf_verifier_env *env,
- 			     struct bpf_insn *insn, int *insn_idx)
- {
-@@ -23292,13 +23334,15 @@ static int do_check_block(struct bpf_verifier_env *env, int prev_insn_idx)
- 		if (err)
- 			return err;
- 
-+		if (bpf_insn_is_cond_jump(insn->code))
-+			err = widen_pkt_jmp32(env, insn);
- 		bpf_equations_before_insn(env);
- 		held = held_cnt(state);
- 		from_unproven = reads_from_unproven(env);
- 		fixups = insn_aux->fixups;
- 		prog_requirements = get_prog_requirements(env);
- 		env->no_report = state->speculative;
--		err = do_check_insn(env, &do_print_state) ?: bpf_equations_after_insn(env);
-+		err = err ?: do_check_insn(env, &do_print_state) ?: bpf_equations_after_insn(env);
- 		env->no_report = false;
- 		new_requirements = get_prog_requirements(env);
- 		/* a join adds values only to a range */
-@@ -25448,6 +25492,7 @@ static int do_check_all(struct bpf_verifier_env *env)
- 	bool guess = false, real;
- 	u64 max_cost = 0, load_max_cost = env->max_cost;
- 
-+	env->has_good_pass = false;
- 	initial = save_snapshot(env, NULL);
- 	if (!initial || bpf_precision_init(env)) {
- 		bpf_precision_free(env);
-@@ -25504,6 +25549,7 @@ static int do_check_all(struct bpf_verifier_env *env)
- 			if (!replayed && !env->for_log && bpf_partition_for_pessimized(env) > 0) {
- 				env->max_cost = min(env->max_cost, env->cost + BPF_MIN_BUDGET);
- 				good_pass = save_snapshot(env, good_pass);
-+				env->has_good_pass = good_pass;
- 				if (good_pass)
- 					continue;
- 			}
+diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
+index c84ebcba94..037258e01b 100644
+--- a/kernel/bpf/equation.c
++++ b/kernel/bpf/equation.c
+@@ -943,7 +943,9 @@ static void refine_diff(struct bpf_verifier_env *env, struct bpf_verifier_state
+ 		bpf_eval_expr(env, st, &diff, &bounds);
+ 		scalar_set_const(&zero, 0);
+ 		scalars_refine_cond_op(&bounds, &zero, op, jmp32);
+-		if (!scalar_intersect(&bounds, &bounds, 64)) {
++		/* never true: one of the two is empty, for ">" and ">=" it is @zero */
++		if (cnum64_is_empty(zero.r64) || cnum32_is_empty(zero.r32) ||
++		    !scalar_intersect(&bounds, &bounds, 64)) {
+ 			st->equations.infeasible = true;
+ 			return;
+ 		}
