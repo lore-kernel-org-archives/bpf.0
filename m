@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798204214;
-	b=PVgzVVdX9WK9Tt9hkmVRcX9TrcWF/vvdHWBLWZjLOuQyrT0FQP7Qb7BhPdA/S7hSLBIE
-	 0QQ0mXafvV0puOxyrurhIWP/ep51jJsSQzSJHbvdgiReBgMnlefVG8Bwlah8qg3AKmT0+
-	 BQ3s//Un6sqst7o/5qpbSAXyNGUvgEiA9ECjjvOt14EIinnk7eTZThYMqNt9MvASktUZy
-	 XtgUUGCxOxrRxT7u5bJcHAWyUYQu0wGWtHPildre2CXEXOZnjaWRpbmBx7R/e0CkEprfX
-	 77YpheDhnGSHXYhVDQiWb/NKJOt2/mwuoYJodYFjcujshnaLftHiCYnb1gQ9qRujYrQ==
+	t=1798204216;
+	b=GxUIj+vpWsasfAt9i6VbAo0fcFW89G9NFfrIOdMnxIbUdEbTe3UvCCt+CBNBLyFzY6MW
+	 1jZwYhH4cmZZs3zc1FbfbrJg/Mc0MjdbSxBSdCjPfDI/KG1U3Cxv4nUkTtZSr5+2qSomK
+	 H2zbmU+L0Tyu9VOJN90s8a9SjgsfV9vDQB/DAcoue83JuOf5pJnQ+JgQy1ncqxdydwgQ8
+	 DpCZDNnruQVWhPhnhq3DBC2aXViyFtppnMxDG7Kw9++ylF4U8OJTOErZtVj7eozZ3VweY
+	 dXXUM7EjvDJX1GSgEbfoYspn6+/GxXBADviMM0av8jvgo2ykxHyz7pZC7Xp6dAhO/BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798204214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798204216;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oihTXMv2nzAXypyB/u5wPm4rYhvn/a+cqJ/rFt4AChk=;
-	b=0L14zASkXmNloEXl6OSRIu9V9lcPwtBNgRPpkgGM1etZHUB6IgsN6PK507YqYJw8sKE/
-	 vAGiRjIOQijxNYHeg8s3R3Jp9kvXi43drIhHUZ/UmdB7AdQRdfqqermbXl4LzbvaayI/u
-	 L69noJDYoiAB8B686EAK+3eUKe93pAMpAS7oU6CmbMxGaAiZptOcyPD1ojh4654MFH8Z/
-	 Nz+mrn595DoLQA20MgJ77hMiCnP8ZIn6IT/WoyK5FawFarJYyyg66QG9SwNI+dfIf8Ir9
-	 lhOlAgNR3+UQb4/ljarZG8H6SrQ4yASjQxXLvVc2a/Ta0oKdLXvszUisaTQasmSZYpg==
+	bh=ly996NJlacXc7IB9qhsmWSgl7AjFn7AZeO1TBvd5wUQ=;
+	b=Gy09vhto4J/V+T/S3BSqNYN+s8iM/iQHzdIu6wCBm2bQjY+69EBH4tc8Esx5XCFKu312
+	 YCF46rV2KSs0dTcA14weEGMODQO4Grsj5F26SjnKX1pOvLkFwNZ6l48axij3CkNgUc9VV
+	 gGn2QLxjxCqdOEUOB4aQlDIV6qAx4XpVgG2An+7b7evePHn3gmRCaaKQG946yZ5kijmML
+	 uJGQ+vvLIsomWkutDZn261PLk/e3nSzarC3K2LZXGX3qy5uAmde3WpcBGay9KofOeLdwt
+	 FQ32MsJpt56DJtYO8QqgIdZyl7PaKw/hfFwHny8BHM8lGnJqhhNIh+OeR9jgTnrPv8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sebastiandrazsky.com;
 	spf=pass smtp.mailfrom=sebastiandrazsky.com;
-	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=yTb122b+;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=CpOp8tlp;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B75606A31A
-	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B75606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 747FC606A31A
+	for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 13:10:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 747FC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=yTb122b+
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f1540b4945so433492f8f.1
-        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 05:10:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=CpOp8tlp
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso2581339f8f.0
+        for <bpf@vger.kernel.org>; Fri, 25 Dec 2026 05:10:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastiandrazsky.com; s=google; t=1798204213; x=1798809013; darn=vger.kernel.org;
+        d=sebastiandrazsky.com; s=google; t=1798204215; x=1798809015; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oihTXMv2nzAXypyB/u5wPm4rYhvn/a+cqJ/rFt4AChk=;
-        b=yTb122b+5Jcpg4+5Y/KbsYMPnu6q/rC+/DM8gYrW52S1kpuIHF1u+RtRVojCEN5vdS
-         0lr0W3NbDR5P6Zv0HHMRhBam3JUcDFEpBLx06ZKtZV4SMpFGN6Wrr/ysE8qYkmBYsMWn
-         bCfPmfZrJpIR8aN8L7lQ9pCb4fW7MRf+3qsg4cg50Kxb3YE3xfrKW5FhqTK9BFg0pdSV
-         pqtQRuGAEoTIRntB/V4KGZSmttIzx7LuU1OeS5t24J+iQ1ZbY+56wASe5Xz3y8UVMzoR
-         tHWys8pjuNGg6Ly2AhD2585p4xdAxoS+/w+1+Iorx5qGPiHev54myp5r7GCwjWhtal3c
-         pXUQ==
+        bh=ly996NJlacXc7IB9qhsmWSgl7AjFn7AZeO1TBvd5wUQ=;
+        b=CpOp8tlpBxj+XI9ZGuFE/+0UEc830LxOAP6DYAdKNwbghmSay0n8FX+82/m09ZNCXc
+         UX7CfILu38AhEbZu4oiW25PNepiKSM1LfXHHXZAVW2Yw+zabAZmCfTn8ZY4VAaCR0TNh
+         8I8AUUtrMjOlaC6+V+O/QEwqbxNIfZ0c/5lSiNEBQKaUUavu8lM2vxNas+JxfRZTCpoP
+         GnCVcVIBjeZ8aZeoWZxiU/o94Outx3KVGJ8ZyCYSbZF4YUFxZcPOKNaqUTuwUpg1QNSO
+         EsHUnvYHPwywK3LPkSqd9BHUaNF0fHqzdGm+ArKbAQ5fWYXoRv2jYkb6mzrolH8GE9P6
+         AG6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798204213; x=1798809013;
+        d=1e100.net; s=20260707; t=1798204215; x=1798809015;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oihTXMv2nzAXypyB/u5wPm4rYhvn/a+cqJ/rFt4AChk=;
-        b=c00Hn1x4oBZUQXiO8FTHRjHslNJa3STWQfobHKin735g9DF0VYJ5Rwq7kJxH7DkayG
-         Mpnrxds4efa8bH1qrABKRPg/u8F91D/yB99/m10P+ZagANA25ngkBlLVnaGmH6B3ARE7
-         2EFe8Tq/O0byOAfaxi5eCuGjFvUnPkXWMs0JgOOkoAt3AgXxYeoVC8B5bljwqfMB73uh
-         iswZesIyj9HiWCJ4oYhRAuaWoWR56iM/94C4W53sBBMyv95XZ03NNSVW7N+5tFxTZPbZ
-         J5ITne+fqZoKhNGTe43LBkfZAU/cduwYiNsdeJUjliSj5o+PK6tFrGRCOagvYrlMReEM
-         Fu0w==
-X-Gm-Message-State: AB4q+uFk2HqbrFT3ER3CxyWiJOK/HH+IkiHiR5arwZqMiRc0zDIAgcow
-	GWFmPhSydJ132d7esKWS220Uk4x+r7CKO7qmIxGz7iUbQJg8rJZpWONd4XMXFSvEPlWrkKIfk4E
-	irwOenoMmJHc=
-X-Gm-Gg: AZFdTZdbT32w7VcmTAIn3f/z3vQKWa1jNx8BCxVVBKOOWXDhlvMtU/wek3+YHaUk+o7
-	x0ifNfHZ7dMvFVpyOxZ65BUkPIGtosjvoZ9+oQiKXMh8zL9+WFhZALygP+flH7W35Gd0yskoN6O
-	ibzXGwByxZsQopTrl26P9u4C2V1o+dNXyXNhcdPREwlbeB+8AtL+n7uW8untdLRxkTGnqsb0AKc
-	cNCu3RYHOqhIud+6Y2mbmpeZEKbVBwk8/36t+jocPEwC6nC2bCCM1RZW4NUL8nx8kqmYZhb27UE
-	qIhM18K6SQnbVHnrU2f8byFD1lZr9kAkDFnJeiYxg6BgAkN9sAkiwn90u2WhITX2gyf0eKYAbj3
-	JnncBR8r2ahmZKgiFhw6J10Ay50d3/x6eH232PT7Q1B0DrKbBO6yIESNLE3pEwsoEIEmHXODH/7
-	f1bRM8r/xqX0vPdNdhbUl2ld/te+u2Q3LMoiFStsi3bT89nb8sMIUNnJH8h6wMNwX+m50MuiBgm
-	2G2idaXvXlUY3+b74yKcWE00Jl2tEx8/cshZESok99A1ICA7qBwtfL4GocEJKvbI1XMdUOEUBZL
-	FxXbBqmZG1UcFdPByvr7u1Y91npGosRFkF5973VjZwFcFJ9LQy3GuNLsHaCsq/JpCUwhu2RWoS8
-	EqTKdqXh4KrbV6V5usPsnre5iwxKN7jKMZ9tvttc413/YtzxXMXEK3zE7bSxW6THowK6M9/J7o0
-	Mx5TBMTdCejRrpRVs2z9C9JMP14A6djABkFjuN8W4rf/zrHLYbBwfyx7In38228J8=
-X-Received: by 2002:a05:6000:26cd:b0:4f1:5964:fb0a with SMTP id ffacd0b85a97d-4f159650370mr2552898f8f.24.1798204212783;
-        Fri, 25 Dec 2026 05:10:12 -0800 (PST)
+        bh=ly996NJlacXc7IB9qhsmWSgl7AjFn7AZeO1TBvd5wUQ=;
+        b=I22RNcH6KqCCRzA/jSYK+jdoXU5nrl6l8O3hyv+oXc2rZvOo7I2zQMWmF8lZolTjzL
+         ub4s6H4FRrzE+Qaffq+3phdPpsVIoGihNyMiJLw0LM64Woe2uHvPdDz+yv0alleBNVkQ
+         U5yPUq0FYpiEGVtbTDPO1QUjYBXPCkSYeknynMpMAHOyWWHHVDHXGBeexs7LYFDs38GX
+         6gxzahlOmdKm4qBCTEQRWrZROz9pPOB1JYrsn5NT4lqjV4Jp0hG9kSnL6Ix71CP4x7pd
+         lQhZgg15HzHH1OeUQWbrRoubnzXaeh2BSF0n4OP8bckyNRb1JIKWI+wMuuIN8qZQanwW
+         MKmQ==
+X-Gm-Message-State: AB4q+uHbpNC3Zt00kMOaq5gQnCanVadlJJssGLn9L94XyG/hkFN9ujyU
+	5+x7fWNCola8iOuuaJtTtP/B34bwXKhirWlBYZmb8z7fcl8+wvIu8AfqlO2ABykL2kulC3dgIVk
+	6COSNubBpgpE=
+X-Gm-Gg: AZFdTZc677Kw7QSbPacP6rtbzoxLxVbd9gdxpXYSaugb4wyvUzy9o6cS6RiyrLhDnm7
+	0OSxHyafawd8OhyuDIKviVXh6BpLDD9Ph/jjrWuq0U7WvniyIPydnNj32cxwd+WduA0pRo5aAKe
+	YqvBeQgojFElOfvNGI5XAgk5qCpXuXYaLXWlQXLEmy9LDaOGAh/a2k5kZfhD/Nks7JQea1I79Ct
+	2WrhanmtSdcXEdxKEF5U01nws7JN5h4uzq1brECHsP8SHa/DKIbaaNL8bJ5RMyS88OOmIPa6dsG
+	Hcq7kTc2fX3k92XMvW7hIWM3ygEQXDBOKFBMiRf9yC74KyvNy0hZRtkvBLDw4UPioki9rRqNbt/
+	szqJCcutvQ33kpT3ISK4ZAC7dwSMnWlN/S8gqdp2vJ1sLH5ViCVvo4P7VrjcfxXR+O9jiCHdN0l
+	9d4ypd11Om1G5bfWQCqLf1Vz1cMOcUc/9FPn3YPvL5O6V9eIqqtmb458z53QM6EtbnFmoaZfWRG
+	5FsGVhZ99753IVh5mSiYIx6a+jfNm4h2SKh/zDt07AFykxnv5/uKIQNBgQx2ieiY1/buWu5Vvfd
+	TAJwlRb+Z8ishxiC777Rd985p6TVbLw2wLfuoXfNhw6ZnRgLXwzeB/YAfbaNpIOpsmsyEDJ7epl
+	oe4qMRUzLlKbNMV8MmiaKrTed5vUHLLVl5Hkm6n5nBkUxAmqLSWgVlWIgxnbeajxXiwX32DKPZ9
+	eqqWrdMsZAAYu7kdk+b8NT6oqTHi+ManrKbQMzW0wYkkui2cOwEBp0V238xyDPj9o=
+X-Received: by 2002:a05:6000:240f:b0:4f1:5b2b:5a52 with SMTP id ffacd0b85a97d-4f15b2b5ebamr2625117f8f.8.1798204214714;
+        Fri, 25 Dec 2026 05:10:14 -0800 (PST)
 Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm40807007f8f.19.2026.12.25.05.10.11
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm40807007f8f.19.2026.12.25.05.10.12
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 05:10:12 -0800 (PST)
+        Fri, 25 Dec 2026 05:10:13 -0800 (PST)
 From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -94,9 +94,9 @@ Cc: ast@kernel.org,
 	emil@etsalapatis.com,
 	ihor.solodrai@linux.dev,
 	Sebastian Drazsky <sebastian@sebastiandrazsky.com>
-Subject: [PATCH bpf-next 04/15] bpf: Find with the equations that a branch of >= is never taken
-Date: Fri, 25 Dec 2026 14:09:38 +0100
-Message-ID: <20261225130949.55536-5-sebastian@sebastiandrazsky.com>
+Subject: [PATCH bpf-next 05/15] bpf: Add a constant to a scalar without a copy in memory
+Date: Fri, 25 Dec 2026 14:09:39 +0100
+Message-ID: <20261225130949.55536-6-sebastian@sebastiandrazsky.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
 References: <20261225130949.55536-1-sebastian@sebastiandrazsky.com>
@@ -111,46 +111,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If the equations know that r7 is 1 to 8 above r6, no run gets into the
-branch of either of these jumps:
+Most equations have a constant offset. To add it, scalar_add_const() makes
+a struct scalar on the stack, and scalar_add() reads it back.
 
-  if (r7 <= r6) ...
-  if (r6 >= r7) ...
+The later patches change what gcc inlines into the caller, and this struct
+moves. On an Apple arm64 cpu a read in scalar_add() then waits for the
+write, although the machine code of scalar_add() is the same. In a profile
+of the kernel, loading the programs of tetragon takes 0.8% to 1.1% longer
+with the whole series but without this patch, and 0.3% with it.
 
-The verifier skips the first branch and follows the second one, so a
-program with a bad access there is refused.
+Keep the constant in registers. A constant has one value and no step, so
+the result is the same. Both versions agree on 300 million random scalars.
 
-refine_diff() compares the difference of the two registers with a constant
-0. For ">" and ">=" scalars_refine_cond_op() swaps its operands, so it
-lowers the range of the 0 first. That range is empty then, and the range of
-the difference is made from the minimum of an empty range. It can be one
-number, and refine_diff() looks only at this range.
-
-Look at both ranges. If the op holds for some values, neither of them is
-empty.
-
-This matters more with the patches behind it, because they use
-refine_diff() for "if (p > data_end)", the usual form of that check.
-
-No program is accepted by mistake today, so this is not for stable.
+No functional change.
 
 Signed-off-by: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 ---
- kernel/bpf/equation.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ kernel/bpf/equation.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
 diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-index c84ebcba94..037258e01b 100644
+index 037258e01b..7e08e91065 100644
 --- a/kernel/bpf/equation.c
 +++ b/kernel/bpf/equation.c
-@@ -943,7 +943,9 @@ static void refine_diff(struct bpf_verifier_env *env, struct bpf_verifier_state
- 		bpf_eval_expr(env, st, &diff, &bounds);
- 		scalar_set_const(&zero, 0);
- 		scalars_refine_cond_op(&bounds, &zero, op, jmp32);
--		if (!scalar_intersect(&bounds, &bounds, 64)) {
-+		/* never true: one of the two is empty, for ">" and ">=" it is @zero */
-+		if (cnum64_is_empty(zero.r64) || cnum32_is_empty(zero.r32) ||
-+		    !scalar_intersect(&bounds, &bounds, 64)) {
- 			st->equations.infeasible = true;
- 			return;
- 		}
+@@ -76,14 +76,27 @@ static void scalar_add_scaled(struct scalar *dst, const struct scalar *a,
+ 	scalar_add(dst, a, &tmp);
+ }
+ 
++/*
++ * @dst += @off, like scalar_add() with a constant. Most of the equations have an offset, so the
++ * constant stays in registers.
++ */
+ static void scalar_add_const(struct scalar *dst, u64 off)
+ {
+-	struct scalar tmp;
++	s64 tmp;
+ 
+ 	if (!off || scalar_is_unknown(dst))
+ 		return;
+-	scalar_set_const(&tmp, off);
+-	scalar_add(dst, dst, &tmp);
++	/* see scalar_step_add() */
++	if (dst->step != 1 && (check_add_overflow(cnum64_smin(dst->r64), (s64)off, &tmp) ||
++			       check_add_overflow(cnum64_smax(dst->r64), (s64)off, &tmp))) {
++		dst->base = 0;
++		dst->step = 1;
++	} else if (dst->step != 1) {
++		dst->base = (dst->base + imod(off, dst->step)) % dst->step;
++	}
++	dst->r32 = cnum32_add(dst->r32, (struct cnum32){ .base = off });
++	dst->r64 = cnum64_add(dst->r64, (struct cnum64){ .base = off });
++	dst->var_off = tnum_add(dst->var_off, (struct tnum){ .value = off });
+ }
+ 
+ static void scalar_set_below(struct scalar *dst, u64 end)
