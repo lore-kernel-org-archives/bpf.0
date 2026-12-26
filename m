@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291309;
-	b=24vSL1Jhhmz26hUfb5j8b8eGYnYWZb9LxmUt1dsfQIsDAnBeaolGVuUFVFF1q9rwxxwc
-	 nAY4stC9uzjZbdIaQ5sJG86yAzUBNpuA0NghnEX0rfqk0CEm52TuaxY36xYc35BCvTHzH
-	 ouZPgzwjjn4bCukEvZR1w6nFF+hrlNg0lw/v8gfeXVp23iBwbnv2qD46j4zHEmmBrUQfV
-	 A9ukNWaiiQrH/bfcQHYFnqcAFve0L7+JPqO3oZIVZOxR88oiOcNAXRIVwX4S1g39TXa7U
-	 bmtPE79wXp3RXDgg4K7pZktCH1NoqoIV5Xi0TGDA1U+ET6FeSx4cdT+8rWtHKk0D0Rg==
+	t=1798291310;
+	b=08y4H2cuALnGZ0VcW8oJ86lofA+x0775U02nM7qNGXUZIv+q1apz4GJzT5lVzyAU2/Ug
+	 gury1hpZY9T8CDm4CJt22rl9LRMjP0MQfP4BtFmoQaVF56p788arbIelUWijbFY813EtL
+	 IsjUsMduJSokqlFQo8cGhtsyTFF/BOzl9o7jxXQiEHO1r3nBNFD0e9YVtdzFXkQZW+FEi
+	 hlaMGHN2NDYdCXtSrFVO9XG1y6jGJz4GW+8DK2QY1enSTg4OzT47TiMsCV80zeX+y0Apd
+	 JaHUJXRl99QrGfyKgIguA2VIeZRLugBDWDp0DWJb75+b9pZtcA/4El8Io4bZJJ5/e9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291310;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LSd7Qab/PcS2inAJlKZQVUZbPfuNK04pawV4A89X6dQ=;
-	b=CLB0zxmgnj/FOH4/CfBQ98z/Y8sOzAV/0ZPUHVFX/ehRc79JBpeuaG16MS1dRWpFRI2d
-	 +HWhUTvSfP0OSurR5bV4HaWjXock8DFYIOgofobgf18/MpBJhK+MwA6qVPV2f6bFi8Dq2
-	 o2zZ2RMkyro5VS9Spyj+Km+nwE0a2gOs9nDmeE0JuTUXlQGK0y1Q1Ih6MVo7DUgvm1xC3
-	 R0X+x9qbkcehIaSye4xnFlp6UtPOb8Yi1PljnbvCHsndkaVjugbUQx2pQ+rW19H1PWPE5
-	 DQ/tMC+LAIf2KeKWEF7TyrLwfKTeKlpkwMgV/ywaljpG6P7t2IBhuN0rhire3V5MPqw==
+	bh=5EosP3YokRVYQj+otAJaVBMeaZhwYp1YCwSfKQjZFOY=;
+	b=vUKSO3ZS9MsgcPuYqlepRmcFBl3sId0X/n3MgS8+Uf6+NM3x33ocn2XzpDJDV5Q4hcEF
+	 u+qMIr27U47VJT4OKddRAcuZ6R+9yBSG8YHyDFKenCAi4nFcDKzanTgrZnr4+1pAngccw
+	 meMKBpWB98qoExHqdeZ1wt73yK7DtGc5GsLPHyM4VqTM+4hRq2Jot2fRBD5sblAHzzsff
+	 syZLHUrkIcIPtKQH3rUWs5mt8NwcvM1fBclQMucPNsPawJ6tFqaOi/uwbvcEofYBNtK3/
+	 ZxmJeCNODFTMgIC9QnPw50ySgbEpZI/oRCXY5ld3eRGlOwHotvkvxGVkXivzWt0gusA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sebastiandrazsky.com;
 	spf=pass smtp.mailfrom=sebastiandrazsky.com;
-	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=e5NxJZ8O;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=0lqCFIXt;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D29606A31A
-	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 13:21:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08D29606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C15606A324
+	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 13:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38C15606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=e5NxJZ8O
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so37726585e9.2
-        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 05:21:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=0lqCFIXt
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so36725775e9.1
+        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 05:21:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastiandrazsky.com; s=google; t=1798291307; x=1798896107; darn=vger.kernel.org;
+        d=sebastiandrazsky.com; s=google; t=1798291309; x=1798896109; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LSd7Qab/PcS2inAJlKZQVUZbPfuNK04pawV4A89X6dQ=;
-        b=e5NxJZ8OBUc45ph9NjUkzp8xkigHXu8LAwbXqU9fpaWjSE4Pz6+mPHWN5M35KeKNnU
-         ZGJJr/hqkGf7/ateit+fIGPL6coz2Fb4HC6Kvzpb+13wBBrtMjBVPELnSf82eKqucspw
-         u0ccUtjO2iUd5IFpuFsowcv9c/nUxDGcPLw8ZJJ7KW3ipfKR2VsZszFe7C/SFiXaUHIj
-         f3N53v9sPer5uGoiiGeVTadOWFLPqrLKqraKJknafwTxHuvBYvmg7J3ZyL+ap1s3ZqWt
-         lUuL9EA8ADn0siKnqaP1h2revZ3QSXZBLiBj10bSyb9Eiw4039KwxE0Uzd9VvrHIuZkv
-         mHwA==
+        bh=5EosP3YokRVYQj+otAJaVBMeaZhwYp1YCwSfKQjZFOY=;
+        b=0lqCFIXtxcx+Yy4xHoR6sGanu8q4fzb6nEAdj73B97uibMKlQW3NOLiGmxEaSaJuhE
+         wtdzP1fjRYSHpT+gDnV6jV+K8e7cJNiuG/ifqTGEaPzvsdyP6xMFRVJCbe4Bapi3DIr6
+         GwTIWVeFbVJYq8wa5ulVHJMtWyytCiIPs86r73cBqXa+b4VMZlVOG199O6pxv7QL/z09
+         K1W2/yd9qJADrizxFNXQXjQ77TcLkzS8heS/EqyGp7KCQ0qmKbgIBl7jQQGHrpbobNC+
+         thobyqTpA/nYg5wqOiee25yB0uA5vBf6gu6JGg6Ssgz2ATLGCqMWBJQmqrC82ggLZf6A
+         4Low==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798291307; x=1798896107;
+        d=1e100.net; s=20260707; t=1798291309; x=1798896109;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LSd7Qab/PcS2inAJlKZQVUZbPfuNK04pawV4A89X6dQ=;
-        b=s1HccqmR2hrlZ8HdjWDskvgFyslfVweHgIocy553eYIL+iVpnOSVOuACymfg01EV/y
-         mT8oM1MSxItoAFZk8VMl3SZCEl7rqzPnYqtyQb6dhyYX4Jhbi0Vn6/Tm61mAH6TtZjw8
-         6yU0DopsxrhZLThTjRp85XCfUFk+4+gz7unOZUC5vEOgTEZpiex9B9M7l//h3k+gKdYe
-         02LoBoRax1eNMIXxELz1aBnLtSa5vXYKutiMemVZ+nJHHzDRoCzw2a8I9s5+C5wcifEr
-         7LiikzmckfepfoGxiyGu/ZnTI7OgjGwpjgoVhLGs+Q8eZlRrOCRnSlo/+p/6v4zFWHE5
-         8sXg==
-X-Gm-Message-State: AB4q+uEKxCgjD0nurlhWlR/IgVVLR84TVK27DyNQJagp6FzogOYyx9Jb
-	OApgvHAJDlDufThnAqb6FwzDe2Fum0C3yV8pcmF2t2bRA5Z4S7LRxjShKhpwO8sR/TdByuGPSM0
-	nyKTEqNw0hL0=
-X-Gm-Gg: AZFdTZc2bVmMvyzwd/K8wnsBA6MWHERvv0ymgdbtfqAbJBAnzxOPFYKbexGNePc/97u
-	3EcfENd/arCJSbfqzMEj1PXUP/+KB+NJXfz9nIL9mzSSFSazBHGOz4+NfM7nEcJ8ypCw0okSKSO
-	8b1Vec9WzMiMt543bwbmzXubzY7ly7Jts/JJEBX3PMyR7EWMdj3bHxTu7OEJDRN+VEirs0IxInM
-	M+4bZganKKCdMqO+EnQjjzQPl9XqOrltrHI/rLqmRyLDUTH4Czgc1YYptiMKCs5Jmx9AM5g9YBW
-	8rvnFnfkm4hUZqGihclJwocqqP7BZDujwewv5Z5lqlPTPO77B2MNAyyx663ffxnd3ZR0chh9ldV
-	oJYY1dDb27qGFy3QBvi4zVlKH1gvIOSwVNEWoPrrcpQ8lmnwvsaqJxi/umYwD9PqUEK4ej4OiiM
-	VWr7PiTuDwNskisjb3FD41TvlDgz5i74Luzob3gca+Vwt2peK7P0mbxvccdwZMDdytT6c9ZhrQL
-	Uh/UmJCxxUfLYyLhl+18cQpnrXPrj2wqKYoV+qFrrIKyH1F+Q3rvW8Al/x28lpCDlKxpuT7Altc
-	fcUbXpPSClh+VfW/EbNnBgS+3pjIQjS7gL+GFTnPCbn+HxauL49j9dLm7zvajqaKFE7XOhfhz9/
-	aIphaOUJ7mxr4s5LzDdIzDRqcOFgqhfrz/Q3JI4Pzbkp/Duqw2KiiJiU0PSTm5iTw9dPOD8b82y
-	p7ynMIDQ0zckfyLNSJ/qAqmB8vO0X/mkIloRxZ8LYMEH1SJua2MFW3AnLfsTR+tiDsqLQWO1LtA
-	dz5vtl8/0mFcapr7il2QJw1l29JKPdLgssRbTZIOLJqIHQq
-X-Received: by 2002:a05:600c:4746:b0:4bd:cc5a:d91 with SMTP id 5b1f17b1804b1-4bdcf8ce812mr253613645e9.24.1798291307144;
-        Sat, 26 Dec 2026 05:21:47 -0800 (PST)
+        bh=5EosP3YokRVYQj+otAJaVBMeaZhwYp1YCwSfKQjZFOY=;
+        b=PlQWnMvau44jHJvtG+Dz1RfT5JKaflljKwJ/ZuN/JaRHLIbd7k9cTMs+9jLquJ2sX5
+         bCwtBGWVEvcy9z2KNj7ItYvZ8BmCZTWR5D1PlfXnYs+djaTw3oOpazp7R4swHqhBCBl6
+         GDdjj6gHCKa8TuvSwhDvwLgJ9T9cJuFl06GFY+LuBIxNjq8QtqKUma7XvdvPYPRsR5lF
+         GEUDj2oEoIvrqcYNS1b4eq0B2HHGrjdQSDnRzrp9TPr70qIbQj5NC7IHHZJWaN0FA+uC
+         8cJUtDuRfiNAaVR+a2I67WRPuZz6TFCmNwNM+fYgw6G02XkNRPVhUl2Ar2JBD+aCx1V0
+         rsDw==
+X-Gm-Message-State: AB4q+uGTpcfPpzIHlxnAaN31aRCWyddarWmdGkzqtu+dTB/PNIZymdGY
+	eJ2taAD5lWsBS3UZUA4Fg6f3yWsQ3F6lBIq/MdJL17VV10RPvBR7/1oR6NpQ2olyOoQxpc0M7NU
+	wJfm2FjimvRc=
+X-Gm-Gg: AZFdTZeZPM5iTP0AQk5CyRC65CjfGyrflVs1lxiAkUHTXFmzUPVb22KR3RspSLM/pcC
+	+Tpv1cSxMFxhY/1xnv2sX4RHOu0FA1SG/r9C6eAWNZdxNbIEh7MR9kfH6JIkp8TyujBYw+d6lkZ
+	vvKrOriplIqWSMpwW6j0G+9j5o60CaDf39E8OUqA2R5hlCx7l6yGhHIiA7tLjxBivO2YduTKvfa
+	rCcPKUyIqlE1roxuVeMj1pAFZRBCqwvV6qQmAR/7W8V4NkT3z/2gJfjJ1+4BJfxLVQfPnSPC8L4
+	u0Wabm8y2WGrW9aLLBjYyAwytJyIDAN//V6qNnltdSDfEOcPWcdMJQPGMwPWBO6JqiFXoZ0Ra90
+	dlxJjLKdtBl9ZYSgTH/mpasQ6Y5G03ueaJSMoi9Jb+2CSx2T6vOdxGtDoGXWngjgagA3ZRIDku5
+	/YJ8OQp9iUiS9ZVoRYABuipTj+8iZprJ+tARdVr8DsDGSsgUDHGiefYGEvI3cEDOvUn7kzUQ+EP
+	EC8qvtpsTEjIMq29ohASEAJgIkKy3c38so8/FzoSJL99e1956g9HLCwgBq6QJnPeMOi8zQyiAhV
+	Np0HoJE5Ms0VVlw1dQlEQZvlc2Km6DnrSwpsOebfnCxJZKuE07Py0hLaxX5SNl8CRhJWJkFHOC9
+	bFlTTCslKEWdD84QITTMQ/uGIuN58ys5FbLOekB9fFXK9O0nDWm38RJ2IL+6ndf7qzt5L/OReM3
+	Dab9JfONw1RIoBeDL4E/DJ87tJMJEXQ6gtWd21eA+/hY9BmUKKh9mhOqFjR2nTCaddoxUipd30n
+	L6IiaXnry87Zkwxjc73iNTCrbL8ZlInKk46eLa7X5x25fut
+X-Received: by 2002:a05:600c:a00e:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bdcf8b5779mr248565865e9.20.1798291308616;
+        Sat, 26 Dec 2026 05:21:48 -0800 (PST)
 Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm399397625e9.4.2026.12.26.05.21.45
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm399397625e9.4.2026.12.26.05.21.47
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 05:21:46 -0800 (PST)
+        Sat, 26 Dec 2026 05:21:48 -0800 (PST)
 From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -94,10 +94,11 @@ Cc: ast@kernel.org,
 	jolsa@kernel.org,
 	emil@etsalapatis.com,
 	ihor.solodrai@linux.dev,
-	Sebastian Drazsky <sebastian@sebastiandrazsky.com>
-Subject: [PATCH bpf-next v2 06/15] bpf: Search the equations for the largest offset of an access
-Date: Sat, 26 Dec 2026 14:21:17 +0100
-Message-ID: <20261226132126.95296-7-sebastian@sebastiandrazsky.com>
+	Sebastian Drazsky <sebastian@sebastiandrazsky.com>,
+	priya13swarn@gmail.com
+Subject: [PATCH bpf-next v2 07/15] bpf: Relate two numbers that a jump compares
+Date: Sat, 26 Dec 2026 14:21:18 +0100
+Message-ID: <20261226132126.95296-8-sebastian@sebastiandrazsky.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261226132126.95296-1-sebastian@sebastiandrazsky.com>
 References: <20261226132126.95296-1-sebastian@sebastiandrazsky.com>
@@ -112,507 +113,261 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For a load from buf[off + i] only the range of the pointer counts: the
-largest off plus the largest i. So this is refused, although for __u16
-off, len and i the two jumps are a complete check:
+A jump that compares two numbers makes an equation for their difference
+only if one of them is "constant - number". So the first of these programs
+is refused, and the second is not:
 
-  if (off + len > 64) return;		sum = off + len, sum <= 64
-  if (i >= len) return;			i = len + d, d < 0
-  x = buf[off + i];			off + i = off + len + d = sum + d
+  if (len > 64 || off > len) return;	if (len > 64 - off) return;
+  read(buf + off, len - off);		read(buf + off, len);
 
-bpf_equations_max_sum() adds two numbers and looks for one equation that
-has both. This check needs two of them, so add a search.
+Drop this condition, and do the same for the offsets of two pointers into
+one object.
 
-Keep a sum of up to four terms. An equation says that a sum of three syms
-is 0. So a multiple of it can be added to replace one sym by the others.
-Each form of the sum is the same number mod 2^64. The smallest bound of all
-forms holds, and a search that stops early is only less precise.
+An equation costs memory and time, and it keeps the two paths of the jump
+apart. These rules limit that:
 
-Most proofs get shorter with each step. Try those steps first, then allow
-one and then two that do not make the sum shorter. The limits are 4 steps
-and 64 forms. The selftest index_in_second_part needs all 4 steps.
+ - As before, it is made in a later pass, and only if an unproven insn
+   needs one of the operands.
+ - If one of two numbers has only one value there is no equation. The range
+   of the other one shows the same.
+ - If nothing can use one of the two numbers after the jump, how far they
+   are from each other shows nothing. Without this rule tcppktlat of bcc,
+   which this kernel refuses because of a helper, needs 244 insns instead
+   of 106.
+ - In a loop one of two numbers must have an equation already, for example
+   with the trip index. Pointers do not need that.
+ - If each trip gets both numbers from the trip before and changes them, as
+   a binary search does with low and high, no trip index gives them a
+   bound, and each trip would pay for two paths. There is no equation
+   unless the loop subtracts a register from one of the two or one of them
+   from a register, or one is "constant - number":
+	if (len > rest) break; read(buf + off, len); off += len; rest -= len;
+   Without this rule a selftest that must be refused, second_choice_bad,
+   needs 15% more insns.
+ - If the loop writes neither number, all trips go the same way at this
+   jump. Then another register or slot must have a copy of one of them, or
+   one is "constant - number". After rest = 64 - (a + b) there may be no
+   copy of the sum, but the equations relate rest to a and b.
+   bpf_compute_live_registers() collects the registers that a loop writes.
+   Without this rule the selftest many_trips, a loop of 2100 trips that is
+   proven trip by trip, needs 290911 insns with the whole series instead of
+   267096.
 
-The search does not start if the ranges show the bound, and it stops at the
-bound that the caller needs. The smallest bound counts for the stack, where
-the bytes that a call can use are marked, and for a map value with a lock,
-a timer or a kptr, which the call must not reach.
+"==" and "!=" make an equation only in a loop, as before.
 
-If the range of a pointer does not fit, search for its largest offset and
-refine the pointer. This works for memory with a known end, see mem_end():
-the stack, map values and PTR_TO_MEM. It covers loads and stores, memory
-arguments with and without a size, map keys and map values. An access that
-fits pays nothing.
+The rules do not help three or more nested loops over numbers if the limits
+are large. This one needs 3001 insns today and 476314 with this patch. With
+"& 127" it needs no more than today. All numbers are __u32, x and r start
+at 0, and the tables are char a[64], b[512], c[1024]. With c[1017], which
+is large enough too, the insns do not grow.
 
-The example loads with the next patch, which relates i and len. The
-equations of pointers need CAP_PERFMON, so this patch does too. If the
-program adds off and i before it adds the pointer, the range of that sum
-shows the bound, also without CAP_PERFMON.
-
-The equations of the arguments of a call are gone before the check, and so
-are those of r1 in r1 = *(u8 *)(r1 + 0). The arguments have a copy. Keep
-one for the address of such a load too.
-
-For a memory argument with a size, refine the pointer first. The largest
-size is then computed for the offset that is left.
-
-The search can also make nested loops over numbers cost far more. This one
-loads today with 146586 insns and is refused with this patch, after
-4752620. All numbers are __u32, the tables are of char and just large
-enough, and there is a barrier_var(r) behind the sum:
-
-  n = skb->hash & 63;
-  for (i = 0; i < n; i++)
+  n = skb->mark & 255;
+  for (i = 0; i < n; i++) {
+	if (x >= 8) break;
+	if (r & 1) a[x++] = r;
 	for (j = 0; j < n; j++)
-		for (k = 0; k < n; k++) {
-			if (a[k + j + 2] > b[4 * k + 2 * i + 2]) break;
-			for (l = 0; l < n; l++) {
-				r += c[i + 2];
-				if (d[l + j + 2] > e[l + 16 * i]) break;
-			}
-		}
+		for (k = 0; k < n; k++) { b[j + k] = r; r += c[4 * i]; }
+  }
 
-It was found by a search for such programs. Of 22400 random loop nests none
-is lost with the whole series, and one more loads.
+A nest of four loops to 63 that loads today with 419721 insns is refused
+after 2197741. 10 nests like those in real code, for example a string
+search, hash buckets, a matrix product and a sort, need the same insns as
+today with the whole series, each with limits from 7 to 127 and in two
+forms.
 
 Signed-off-by: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 ---
- include/linux/bpf_verifier.h |   3 +-
- kernel/bpf/equation.c        | 217 ++++++++++++++++++++++++++++++++---
- kernel/bpf/equation.h        |  32 +++++-
- kernel/bpf/verifier.c        |  62 ++++++++--
- 4 files changed, 288 insertions(+), 26 deletions(-)
+ include/linux/bpf_verifier.h |   4 +-
+ kernel/bpf/equation.c        | 109 +++++++++++++++++++++++++++++------
+ kernel/bpf/liveness.c        |  13 +++++
+ 3 files changed, 106 insertions(+), 20 deletions(-)
 
 diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index aa634b9c37..2841989c69 100644
+index 2841989c69..5d80b4c604 100644
 --- a/include/linux/bpf_verifier.h
 +++ b/include/linux/bpf_verifier.h
-@@ -3295,7 +3295,8 @@ int bpf_equations_copy(struct bpf_verifier_env *env, struct bpf_equations *dst,
- 		       const struct bpf_equations *src);
- void bpf_equations_free(struct bpf_equations *eqs);
- void bpf_equations_clean(struct bpf_verifier_env *env, struct bpf_verifier_state *st);
--s64 bpf_equations_max_sum(struct bpf_verifier_env *env, int regno1, int regno2);
-+s64 bpf_equations_max_sum(struct bpf_verifier_env *env, int regno1, int regno2, s64 enough);
-+void bpf_equations_refine_ptr(struct bpf_verifier_env *env, int regno, s64 max);
- void bpf_equations_before_insn(struct bpf_verifier_env *env);
- int bpf_equations_after_insn(struct bpf_verifier_env *env);
- void bpf_equations_forget_xreg(struct bpf_verifier_env *env, struct bpf_verifier_state *st,
+@@ -1221,7 +1221,9 @@ struct bpf_loop {
+ 	bool backedges_overflow;
+ 	/* every trip goes through an insn that stops the loop, see flow_is_bound() */
+ 	bool rt_bounded;
+-	/* insns in the loop, nested loops included */
++	/* registers that the loop writes, and its insns. Nested loops included. */
++	u16 def_regs;
++	u16 sub_regs;		/* operands of its "r1 -= r2" */
+ 	u32 nr_insns;
+ 
+ 	/* What one pass gives to the next pass. Up to @steps: see flow_reset_loop() */
 diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-index 7e08e91065..fce9cf09c4 100644
+index fce9cf09c4..082e0b92e5 100644
 --- a/kernel/bpf/equation.c
 +++ b/kernel/bpf/equation.c
-@@ -1083,26 +1083,211 @@ void bpf_equations_fork(struct bpf_verifier_env *env, struct bpf_verifier_state
- 	propagate_bounds(env, st, false);
+@@ -1382,27 +1382,98 @@ void bpf_equations_next_trip(struct bpf_verifier_env *env, struct bpf_verifier_s
+ 	bpf_equations_clean(env, st);
  }
  
--/* The largest sum of two arguments of a call: numbers, or offsets of pointers. Modulo 2^64. */
--s64 bpf_equations_max_sum(struct bpf_verifier_env *env, int regno1, int regno2)
-+/* @sum += @factor * @expr. False if it has too many terms. */
-+static bool sum_add(struct sum *sum, struct expr expr, s64 factor)
++/* Another xreg has the number in @regno, or a number that is made of it */
++static bool reg_has_copy(struct bpf_verifier_env *env, u32 regno)
 +{
-+	u32 i;
++	const struct bpf_equations *eqs = &env->cur_state->equations;
++	const struct bpf_xreg_equation *xreg_eq, *own;
 +
-+	expr = expr_scale(expr, factor, 0);
-+	sum->off += expr.off;
-+	if (!expr.coef)
-+		return true;
-+	for (i = 0; i < sum->cnt && sum->term[i].var != expr.var; i++)
-+		;
-+	if (i == MAX_TERMS)
++	own = bpf_find_xreg_equation(eqs, bpf_reg_to_xreg(env->cur_state, regno));
++	if (!own)
 +		return false;
-+	if (i == sum->cnt)
-+		sum->term[sum->cnt++] = make_expr(expr.coef, expr.var, 0);
-+	else if (sum->term[i].coef == -expr.coef)
-+		sum->term[i] = sum->term[--sum->cnt];
-+	else
-+		sum->term[i].coef += expr.coef;
-+	return true;
-+}
-+
-+/* The sum stays the same: @sym_eq says that a sum of three syms is 0. Take out the sym at @pos. */
-+static bool sum_rewrite(struct sum *sum, const struct bpf_sym_equation *sym_eq, int pos)
-+{
-+	struct expr factor;
-+	u32 i, k;
-+
-+	for (i = 0; i < sum->cnt && sum->term[i].var != (VAR_SYM | sym_eq->sym[pos]); i++)
-+		;
-+	if (i == sum->cnt)
-+		return false;
-+	factor = make_expr(0, 0, sum->term[i].coef);
-+	if (!bpf_expr_div_exact(&factor, 0, sym_eq->coef[pos]))
-+		return false;
-+	sum->off -= factor.off * sym_eq->off;
-+	for (k = 0; k < 3; k++)
-+		if (!sum_add(sum, sym_expr(sym_eq->coef[(pos + k) % 3],
-+					   sym_eq->sym[(pos + k) % 3], 0), -factor.off))
-+			return false;
-+	return true;
-+}
-+
-+static s64 sum_max(struct bpf_verifier_env *env, const struct bpf_verifier_state *st,
-+		   const struct sum *sum)
-+{
-+	struct scalar bounds, term;
-+	u32 i;
-+
-+	bpf_add_cost(env, sum->cnt + 1, BPF_COST_COPY);
-+	scalar_set_const(&bounds, sum->off);
-+	for (i = 0; i < sum->cnt; i++) {
-+		eval_expr_nosync(env, st, &sum->term[i], &term);
-+		scalar_add_scaled(&bounds, &bounds, &term, 1);
-+	}
-+	scalar_bounds_sync(&bounds);
-+	return cnum64_smax(bounds.r64);
-+}
-+
-+/*
-+ * Make the next form of the sum at @depth, with an equation that has one of its syms: first the
-+ * forms with fewer terms, and then the others, if this form can still get longer.
-+ */
-+static bool sum_next_form(struct bpf_verifier_env *env, const struct bpf_equations *eqs, u32 depth)
- {
- 	struct bpf_equation_env *eq_env = env->eq_env;
-+	struct sum_form *form = &eq_env->forms[depth], *next = form + 1;
-+	u32 cnt = form->sum.cnt, link, i;
-+	u64 var;
-+
-+	while (form->link || form->term < (form->longer ? 2 * cnt : cnt)) {
-+		bpf_add_cost(env, 1, BPF_COST_COPY);
-+		if (!form->link) {
-+			var = form->sum.term[form->term++ % cnt].var;
-+			if (var_is_sym(var))
-+				form->link = eq_env->scratch[var_symno(var)].first_use;
-+			continue;
-+		}
-+		link = form->link - 1;
-+		form->link = eq_env->use_links[link];
-+		/* no equation is good for two steps */
-+		for (i = 1; i <= depth && eq_env->forms[i].equation != link / 3; i++)
-+			;
-+		if (i <= depth || is_op(&eqs->sym_equations[link / 3]))
-+			continue;
-+		bpf_add_cost(env, 1, BPF_COST_XREG);
-+		next->sum = form->sum;
-+		if (!sum_rewrite(&next->sum, &eqs->sym_equations[link / 3], link % 3) ||
-+		    (next->sum.cnt >= cnt) != (form->term > cnt))
-+			continue;
-+		next->equation = link / 3;
-+		next->longer = form->longer - (next->sum.cnt >= cnt);
-+		next->term = next->link = 0;
-+		return true;
-+	}
-+	return false;
-+}
-+
-+static bool sum_has_sym(const struct sum *sum)
-+{
-+	u32 i;
-+
-+	for (i = 0; i < sum->cnt; i++)
-+		if (var_is_sym(sum->term[i].var))
++	for_each_xreg_equation(env, eqs, xreg_eq)
++		if (xreg_eq != own && xreg_eq->sym == own->sym)
 +			return true;
 +	return false;
 +}
 +
-+/*
-+ * The largest value of the sum in forms[0]. An equation can replace some of its terms:
-+ *
-+ *	sum = off + len; if (sum > 64) return; if (i >= len) return; buf[off + i];
-+ *
-+ *	off + i			one term for two:	i = len + sym0		sym0 < 0
-+ *	off + len + sym0				off + len = sum		sum <= 64
-+ *	sum + sym0		< 64
-+ *
-+ * Each form is the same number mod 2^64. So the smallest bound holds, whatever the search finds.
-+ * It stops at @enough. An access that the ranges prove does not get here, unless it is a call that
-+ * uses the stack or a map value with a lock, a timer or a kptr.
-+ */
-+static s64 max_of_sum(struct bpf_verifier_env *env, const struct bpf_verifier_state *st, s64 enough)
++/* After the jump @insn, can the program use the number in @regno, or one that is tied to it? */
++static bool number_is_used(struct bpf_verifier_env *env, const struct bpf_insn *insn, u32 regno)
 +{
-+	struct sum_form *forms = env->eq_env->forms;
-+	s64 max = sum_max(env, st, &forms[0].sum);
-+	int depth, cnt = 0, longer;
++	const struct bpf_insn_aux_data *next = &env->insn_aux_data[env->insn_idx + 1];
++	const struct bpf_equations *eqs = &env->cur_state->equations;
++	const struct bpf_xreg_equation *own;
++	const struct bpf_sym_equation *sym_eq;
++	int i;
 +
-+	if (max <= enough || !sum_has_sym(&forms[0].sum) || !st->equations.sym_equation_cnt ||
-+	    !link_sym_equations(env, &st->equations))
-+		return max;
-+	/* Few steps make a sum shorter, and each proof ends with them: the others are rare */
-+	for (longer = 0; longer <= MAX_LONGER; longer++) {
-+		forms[0].longer = longer;
-+		forms[0].term = forms[0].link = 0;
-+		depth = 0;
-+		while (cnt < MAX_FORMS && depth >= 0 && max > enough && !over_limit(env)) {
-+			if (depth == MAX_REWRITES || !sum_next_form(env, &st->equations, depth)) {
-+				depth--;
-+				continue;
-+			}
-+			depth++;
-+			/* a round before this one had the forms with fewer long steps */
-+			if (forms[depth].longer)
-+				continue;
-+			cnt++;
-+			max = min(max, sum_max(env, st, &forms[depth].sum));
-+		}
-+	}
-+	return max;
-+}
-+
-+/* The number in @regno before the insn deleted its equation */
-+static bool operand_number(struct bpf_verifier_env *env, int regno, struct expr *expr)
-+{
- 	struct bpf_verifier_state *st = env->cur_state;
--	struct equation_pos pos = {};
--	struct expr neg, sum;
-+	bool is_ptr;
-+
-+	if (regno < 0 || regno >= MAX_BPF_REG)
++	if (((next[0].live_regs_before | next[insn->off].live_regs_before) & BIT(regno)) ||
++	    reg_has_copy(env, regno))
++		return true;
++	own = bpf_find_xreg_equation(eqs, bpf_reg_to_xreg(env->cur_state, regno));
++	if (!own)
 +		return false;
-+	if (!(env->eq_env->has_arg_expr & BIT(regno)))
-+		return bpf_xreg_expr(env, st, bpf_reg_to_xreg(st, regno), expr, &is_ptr);
-+	*expr = env->eq_env->arg_expr[regno];
-+	return true;
++	for_each_sym_equation(env, eqs, sym_eq)
++		for (i = 0; i < 3; i++)
++			if (sym_eq->coef[i] && sym_eq->sym[i] == own->sym)
++				return true;
++	return false;
 +}
 +
-+/*
-+ * An access needs that the pointer in @regno is not above @max, but its range is larger:
-+ *	if (off + len > 64) return; if (i >= len) return; buf[off + i]
-+ */
-+void bpf_equations_refine_ptr(struct bpf_verifier_env *env, int regno, s64 max)
++/* len <= rest with rest = 64 - off: the distance of the two is what is left behind off + len */
++static bool is_rest(const struct bpf_verifier_state *st, u32 regno)
 +{
-+	struct bpf_verifier_state *st = env->cur_state;
-+	struct sum *sum;
- 	struct scalar bounds;
--	s64 max = S64_MAX;
-+	struct expr expr;
++	const struct bpf_xreg_equation *xreg_eq;
 +
-+	if (!env->eq_env || !env->bypass_spec_v1 || st->speculative ||
-+	    !operand_number(env, regno, &expr) || !expr.coef)
-+		return;
-+	sum = &env->eq_env->forms[0].sum;
-+	*sum = (struct sum){};
-+	sum_add(sum, expr, 1);
-+	scalar_set_unknown(&bounds);
-+	bounds.r64 = cnum64_from_srange(S64_MIN, max_of_sum(env, st, max));
-+	scalar_bounds_sync(&bounds);
-+	refine_ptr(env, st, scalar_of(&cur_regs(env)[regno]), &bounds);
++	xreg_eq = bpf_find_xreg_equation(&st->equations, bpf_reg_to_xreg(st, regno));
++	return xreg_eq && !xreg_eq->is_ptr && xreg_eq->coef < 0;
 +}
 +
-+/*
-+ * The largest sum of two arguments of a call: numbers, or offsets of pointers. Modulo 2^64.
-+ * The caller does not need less than @enough.
-+ */
-+s64 bpf_equations_max_sum(struct bpf_verifier_env *env, int regno1, int regno2, s64 enough)
-+{
-+	struct bpf_equation_env *eq_env = env->eq_env;
-+	struct sum *sum;
+ /*
+- * @rest is a constant minus a number, and not an iv that counts down. An equation has a cost,
+- * so wait until an unproven insn needs @len.
++ * An equation has a cost, so wait until an unproven insn needs one of the operands. It also keeps
++ * the two paths apart. In a loop each trip has two paths, so one of the numbers has to be tied to
++ * something: to a trip index, or to the number it was made of.
+  */
+-static bool tests_rest(struct bpf_verifier_env *env, u32 len, u32 rest)
++static bool needs_distance(struct bpf_verifier_env *env, const struct bpf_insn *insn)
+ {
+ 	const struct bpf_verifier_state *st = env->cur_state;
+-	const struct bpf_xreg_equation *xreg_eq, *trip;
+-	u32 i;
++	const struct bpf_reg_state *regs = st->frame[st->curframe]->regs;
++	const struct bpf_reg_state *dst = &regs[insn->dst_reg], *src = &regs[insn->src_reg];
++	const struct loop_stack_entry *e = bpf_top_loop(st->frame[st->curframe]);
++	bool has_rest = is_rest(st, insn->dst_reg) || is_rest(st, insn->src_reg);
++	u16 operands = BIT(insn->dst_reg) | BIT(insn->src_reg);
  
- 	if (!eq_env || regno1 < 0 || regno2 < 0 ||
- 	    (~eq_env->has_arg_expr & (BIT(regno1) | BIT(regno2))))
--		return max;
--	neg = expr_scale(eq_env->arg_expr[regno2], -1, 0);
--	while (bpf_find_next_diff(env, &st->equations, &eq_env->arg_expr[regno1], &neg, &pos,
--				  &sum)) {
--		bpf_eval_expr(env, st, &sum, &bounds);
--		max = min(max, cnum64_smax(bounds.r64));
+-	xreg_eq = bpf_find_xreg_equation(&st->equations, bpf_reg_to_xreg(st, rest));
+-	if (!xreg_eq || xreg_eq->is_ptr || xreg_eq->coef > 0)
++	/* the range of the other operand shows it all */
++	if (tnum_is_const(dst->var_off) || tnum_is_const(src->var_off))
+ 		return false;
+-	for (i = 0; i < st->frame[st->curframe]->loop_stack_cnt; i++) {
+-		trip = bpf_find_xreg_equation(&st->equations,
+-					      bpf_xreg(st->curframe, BPF_XREG_TRIP + i));
+-		if (trip && trip->sym == xreg_eq->sym)
+-			return false;
 -	}
--	return max;
-+		return S64_MAX;
-+	sum = &eq_env->forms[0].sum;
-+	*sum = (struct sum){};
-+	sum_add(sum, eq_env->arg_expr[regno1], 1);
-+	sum_add(sum, eq_env->arg_expr[regno2], 1);
-+	return max_of_sum(env, env->cur_state, enough);
- }
- 
- /* Insns write */
-@@ -1322,6 +1507,12 @@ void bpf_equations_before_insn(struct bpf_verifier_env *env)
- 			if (bpf_xreg_expr(env, st, bpf_xreg(fr, r), &eq_env->arg_expr[r], &is_ptr))
- 				eq_env->has_arg_expr |= BIT(r);
- 	}
-+	/* r1 = *(u8 *)(r1 + 0): the check of the access needs the address */
-+	r = insn->src_reg;
-+	if (class == BPF_LDX && r < BPF_REG_FP && (def & BIT(r)) &&
-+	    !tnum_is_const(cur_regs(env)[r].var_off) && eqs->xreg_equation_cnt &&
-+	    bpf_xreg_expr(env, st, bpf_xreg(fr, r), &eq_env->arg_expr[r], &is_ptr))
-+		eq_env->has_arg_expr |= BIT(r);
- 	for (r = 0; r < BPF_REG_FP && def >> r && eqs->xreg_equation_cnt; r++) {
- 		if (!(def & BIT(r)))
- 			continue;
-diff --git a/kernel/bpf/equation.h b/kernel/bpf/equation.h
-index 2142869092..0b44599020 100644
---- a/kernel/bpf/equation.h
-+++ b/kernel/bpf/equation.h
-@@ -44,6 +44,31 @@ struct equation_pos {
- 	u32 next, seen_cnt;
- };
- 
-+/*
-+ * The limits of max_of_sum(). A sum starts with three terms at most, a rewrite can need one more
-+ * for a while. The longest known proof needs all four rewrites.
-+ */
-+#define MAX_TERMS	4
-+#define MAX_REWRITES	4
-+#define MAX_LONGER	2	/* rewrites that do not make the sum shorter */
-+#define MAX_FORMS	64
-+
-+/* A sum of numbers */
-+struct sum {
-+	struct expr term[MAX_TERMS];	/* they have no off */
-+	u32 cnt;
-+	u64 off;
-+};
-+
-+/* The sum after some rewrites, and where the search for the next one is */
-+struct sum_form {
-+	struct sum sum;
-+	u32 equation;	/* the last rewrite used it */
-+	u32 longer;	/* so many of the next rewrites may keep or raise the term count */
-+	u32 term;	/* the terms that were tried: first to shorten the sum, then all */
-+	u32 link;	/* the next use of the sym in the last of them, see link_sym_equations() */
-+};
-+
- /* Scratch data of a function about a sym */
- struct sym_scratch {
- 	u32 use_cnt;		/* equations that use it */
-@@ -68,14 +93,15 @@ struct bpf_equation_env {
- 	struct expr operand_expr[2];
- 	struct scalar operand_bounds[2];
- 	bool has_expr[2], is_ptr[2], equation_added, divided;
--	/* the arguments of a call */
--	struct expr arg_expr[BPF_REG_5 + 1];
--	u8 has_arg_expr;
-+	/* the arguments of a call, or the address of a load that overwrites it */
-+	struct expr arg_expr[MAX_BPF_REG];
-+	u16 has_arg_expr;
- 	u64 fill_xreg;
- 	u32 fill_bits;
- 	/* the operand of a jump and its bounds, see refine_from_reg() */
- 	struct expr jump_expr;
- 	struct scalar jump_bounds;
-+	struct sum_form forms[MAX_REWRITES + 1];	/* each is made of the one before it */
- 	/* equation_join.c */
- 	struct bpf_verifier_state join_state;	/* it has equations and no frames */
- 	struct join_phi *phis;
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 3d6da088c5..cbb9f7fe0d 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -5336,6 +5336,21 @@ static bool may_access_direct_pkt_data(struct bpf_verifier_env *env,
- 	}
- }
- 
-+/* Where the memory of the pointer ends, S64_MAX if that is not known here */
-+static s64 mem_end(const struct bpf_reg_state *reg)
-+{
-+	switch (base_type(reg->type)) {
-+	case PTR_TO_STACK:
-+		return 0;
-+	case PTR_TO_MAP_VALUE:
-+		return map_mem_size(reg->map_ptr);
-+	case PTR_TO_MEM:
-+		return reg->mem_size;
-+	default:
-+		return S64_MAX;
-+	}
-+}
-+
- static int check_packet_access(struct bpf_verifier_env *env, struct bpf_reg_state *reg, argno_t argno, int off,
- 			       int size, bool zero_size_allowed)
- {
-@@ -7804,6 +7819,20 @@ static int check_map_mem_read(struct bpf_verifier_env *env, struct bpf_reg_state
- 	return 0;
- }
- 
-+/*
-+ * The access ends @end bytes after the pointer. If that can be too far, ask the equations.
-+ */
-+static void refine_far_ptr(struct bpf_verifier_env *env, const struct bpf_reg_state *reg,
-+			   argno_t argno, s64 end)
-+{
-+	s64 size = mem_end(reg);
-+	int regno = reg_from_argno(argno);
-+
-+	if (size != S64_MAX && reg_smax(reg) > size - end && regno >= 0 &&
-+	    reg == &cur_regs(env)[regno] && !tnum_is_const(reg->var_off))
-+		bpf_equations_refine_ptr(env, regno, size - end);
-+}
-+
- /* check whether memory at (regno + off) is accessible for t = (read | write)
-  * if t==write, value_regno is a register which value is stored into memory
-  * if t==read, value_regno is a register which will receive the value from memory
-@@ -7827,6 +7856,7 @@ static int check_mem_access(struct bpf_verifier_env *env, int insn_idx, struct b
- 		bpf_note_needs_ptr(env, reg);
- 		return err;
- 	}
-+	refine_far_ptr(env, reg, argno, (s64)off + size);
- 
- 	if (reg->type == PTR_TO_MAP_KEY) {
- 		if (t == BPF_WRITE) {
-@@ -8594,16 +8624,25 @@ enum bpf_mem_size_failure {
- static u32 size_at_max_offset(struct bpf_verifier_env *env, struct bpf_reg_state *mem_reg,
- 			      struct bpf_reg_state *size_reg, argno_t mem_argno, argno_t size_argno)
- {
--	u32 type = base_type(mem_reg->type);
--	s64 end;
-+	u32 min_size = reg_umin(size_reg), max_size = reg_umax(size_reg);
-+	s64 end = mem_end(mem_reg), max_off = reg_smax(mem_reg);
- 
--	if ((type != PTR_TO_MAP_VALUE && type != PTR_TO_MEM && type != PTR_TO_STACK) ||
--	    reg_smin(mem_reg) <= -BPF_MAX_VAR_OFF || reg_smax(mem_reg) >= BPF_MAX_VAR_OFF)
--		return reg_umax(size_reg);
--	end = bpf_equations_max_sum(env, reg_from_argno(mem_argno), reg_from_argno(size_argno));
--	end = clamp(end, reg_smax(mem_reg) + (s64)reg_umin(size_reg),
--		    reg_smax(mem_reg) + (s64)reg_umax(size_reg));
--	return end - reg_smax(mem_reg);
-+	if (end == S64_MAX || reg_smin(mem_reg) <= -BPF_MAX_VAR_OFF ||
-+	    max_off >= BPF_MAX_VAR_OFF || min_size == max_size)
-+		return max_size;
+-	if (env->path_sensitive || bpf_xreg_in_data_deps(env, st, st->curframe, len))
+-		return true;
++	/* a distance to a number that is gone shows nothing */
++	if (!(number_is_used(env, insn, insn->dst_reg) &&
++	      number_is_used(env, insn, insn->src_reg)))
++		return false;
 +	/*
-+	 * The bytes of the stack that the call can use are marked, and a map value can have a lock
-+	 * or a kptr behind the buffer. So there the smallest bound counts.
++	 * low and high of a binary search: each trip gets both and changes them, so no trip
++	 * index bounds them, and nothing uses how far they are from each other.
 +	 */
-+	if (base_type(mem_reg->type) == PTR_TO_STACK ||
-+	    (base_type(mem_reg->type) == PTR_TO_MAP_VALUE &&
-+	     !IS_ERR_OR_NULL(mem_reg->map_ptr->record)))
-+		end = max_off + min_size;
-+	else if (max_off + max_size <= end)
-+		return max_size;
-+	end = bpf_equations_max_sum(env, reg_from_argno(mem_argno), reg_from_argno(size_argno),
-+				    end);
-+	return clamp(end, max_off + min_size, max_off + max_size) - max_off;
++	if (dst->type == SCALAR_VALUE && e && !(operands & e->loop->sub_regs) &&
++	    !has_rest &&
++	    !(operands & ~(e->loop->def_regs &
++			   env->insn_aux_data[e->loop->header].live_regs_before)))
++		return false;
++	/*
++	 * The loop does not write the numbers: all trips go the same way, and no copy needs it.
++	 * With rest = 64 - (a + b) there can be a and b and no copy.
++	 */
++	if (e && e->loop->kind == BPF_LOOP_JUMPS &&
++	    !(e->loop->def_regs & operands) && !has_rest &&
++	    !reg_has_copy(env, insn->dst_reg) && !reg_has_copy(env, insn->src_reg))
++		return false;
++	if (env->path_sensitive ||
++	    bpf_xreg_in_data_deps(env, st, st->curframe, insn->dst_reg) ||
++	    bpf_xreg_in_data_deps(env, st, st->curframe, insn->src_reg))
++		return dst->type != SCALAR_VALUE || !st->frame[st->curframe]->loop_stack_cnt ||
++		       bpf_find_xreg_equation(&st->equations,
++					      bpf_reg_to_xreg(st, insn->dst_reg)) ||
++		       bpf_find_xreg_equation(&st->equations,
++					      bpf_reg_to_xreg(st, insn->src_reg));
+ 	env->imprecise |= !env->err;
+ 	return false;
+ }
+@@ -1411,6 +1482,7 @@ static bool tests_rest(struct bpf_verifier_env *env, u32 len, u32 rest)
+  * The ranges of two numbers do not show how far they are from each other:
+  *	for (i = 0..3; i != n; i++)		for (p = t + 0..3; p != t + n; p++)
+  *	if (len > 64 - off) return; read(buf + off, len);
++ *	if (off > len) return; read(buf + off, len - off);
+  * Give the difference a sym. bpf_equations_jump() refines it if it does not wrap.
+  * For an iv and its bound the first trip makes the equation. The other trips find it.
+  */
+@@ -1423,13 +1495,12 @@ static void add_distance_equation(struct bpf_verifier_env *env, const struct bpf
+ 	struct equation_pos pos = {};
+ 	u8 op = BPF_OP(insn->code);
+ 	bool is_ptr, is_eq = op == BPF_JEQ || op == BPF_JNE;
++	/* the first trip, or a trip that stands for all */
++	bool eq_in_loop = is_eq && e && !(e->peeled && e->trip);
+ 
+ 	if (op == BPF_JSET || !compares_numbers(st, insn))
+ 		return;
+-	if (is_eq && (!e || (e->peeled && e->trip)))
+-		return;
+-	if (!is_eq && !tests_rest(env, insn->dst_reg, insn->src_reg) &&
+-	    !tests_rest(env, insn->src_reg, insn->dst_reg))
++	if (!eq_in_loop && (is_eq || !needs_distance(env, insn)))
+ 		return;
+ 	bpf_equations_clean(env, st);
+ 	if (!assign_sym(env, bpf_reg_to_xreg(st, insn->dst_reg), true, &a, &is_ptr) ||
+diff --git a/kernel/bpf/liveness.c b/kernel/bpf/liveness.c
+index 948f19eefd..14ec486034 100644
+--- a/kernel/bpf/liveness.c
++++ b/kernel/bpf/liveness.c
+@@ -2681,6 +2681,14 @@ static int callee_subprog(struct bpf_verifier_env *env, const struct bpf_insn *i
+ 	return bpf_find_subprog(env, insn - env->prog->insnsi + insn->imm + 1);
  }
  
- /* verify arguments to helpers or kfuncs consisting of a pointer and an access
-@@ -8664,6 +8703,8 @@ static int check_mem_size_reg(struct bpf_verifier_env *env,
- 		goto size_error;
- 	}
- 
-+	/* This can lower the maximum offset, so it goes first */
-+	refine_far_ptr(env, mem_reg, mem_argno, reg_umin(size_reg));
- 	size = size_at_max_offset(env, mem_reg, size_reg, mem_argno, size_argno);
- 	if (access_type & BPF_READ)
- 		err = check_helper_mem_access(env, mem_reg, mem_argno, size,
-@@ -8711,6 +8752,7 @@ static int check_mem_reg(struct bpf_verifier_env *env, struct bpf_reg_state *reg
- 	size = (is_subprog(meta) &&
- 		base_type(reg->type) == PTR_TO_STACK) ? -(int)mem_size : mem_size;
- 
-+	refine_far_ptr(env, reg, argno, mem_size);
- 	if (access_type & BPF_READ)
- 		err = check_helper_mem_access(env, reg, argno, size, BPF_READ, true, meta,
- 					      known_memory);
-@@ -10341,6 +10383,7 @@ static int check_func_arg(struct bpf_verifier_env *env, u32 arg, u32 slot, u32 p
- 			return -EFAULT;
- 		}
- 		key_size = meta->map.ptr->key_size;
-+		refine_far_ptr(env, reg, argno, key_size);
- 		err = check_helper_mem_access(env, reg, argno, key_size, BPF_READ, false, meta,
- 					      NULL);
- 		if (err)
-@@ -10370,6 +10413,7 @@ static int check_func_arg(struct bpf_verifier_env *env, u32 arg, u32 slot, u32 p
- 			return -EFAULT;
- 		}
- 
-+		refine_far_ptr(env, reg, argno, meta->map.ptr->value_size);
- 		err = check_helper_mem_access(env, reg, argno, meta->map.ptr->value_size,
- 					      arg_type & MEM_WRITE ? BPF_WRITE : BPF_READ,
- 					      false, meta, NULL);
++static bool is_sub_of_regs(const struct bpf_insn *insn)
++{
++	u8 class = BPF_CLASS(insn->code);
++
++	return (class == BPF_ALU || class == BPF_ALU64) && BPF_OP(insn->code) == BPF_SUB &&
++	       BPF_SRC(insn->code) == BPF_X;
++}
++
+ /* Compute info->{use,def} fields for the instruction */
+ static void compute_insn_live_regs(struct bpf_verifier_env *env,
+ 				   struct bpf_insn *insn,
+@@ -2998,6 +3006,11 @@ int bpf_compute_live_registers(struct bpf_verifier_env *env)
+ 		insn_aux[i].live_regs_before = mask_lo(in) | mask_hi(in);
+ 		insn_aux[i].use_regs = mask_lo(state[i].use) | mask_hi(state[i].use);
+ 		insn_aux[i].def_regs = mask_lo(state[i].def);
++		for (int h = bpf_loop_at_index(env, i); h >= 0; h = insn_aux[h].loop_header) {
++			insn_aux[h].loop->def_regs |= insn_aux[i].def_regs;
++			if (is_sub_of_regs(&insns[i]))
++				insn_aux[h].loop->sub_regs |= insn_aux[i].use_regs;
++		}
+ 		insn_aux[i].live_hi32_before = mask_hi(in);
+ 		/*
+ 		 * On architectures where 32-bit operations do not reset upper halves
