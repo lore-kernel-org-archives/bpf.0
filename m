@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291314;
-	b=wTQEVdDZuXhciW9yh5vyFVtK7wLg3+p6bgCZUdwHtk+WLAPHa+1Kw/eyPcPl+xXI8Y19
-	 MOwwtqhNfk6Ks8rZ3Ri9M+RjNxROgCUeb4Sa7rzQFVTxJ2tSWV86WCnSgKf70vyU4289e
-	 olUTNeZ3BiR0bLW9WrWYqmRgppZa3lZSuIBo+qCJx1ligzaH9UWoTxrIEsiZFDLK7DMGu
-	 TzfEBPnEfRZra1iN8i1TvXI1Vndq06RMOC2mirWcALpow+kXjNaQR6Qb6XlnUvmC5IuIv
-	 vg1aGio+3OeW1idAPumhVTSeIN+rl+RB1H2pj7khtElYVRNCjCV52kxYSZR/vuAhWJA==
+	t=1798291318;
+	b=c1QTJP3ii1T/RDcHNewIdA6YfxgJbJPDB1WL5nE1Zg1/Lhak8SgNLkaLO42g2UIsFpIA
+	 j8jVQ+w/LedrXpniKzTglR8LtiEQcDMHARm/25fvN6SXHyB3rdcoHOHFfFZkrRHHpnmUt
+	 +3DCpN4pBICcqMNixxU/vgHP6JSzme7njsrKXB/BgL+PLc/87Jbb8SKsGsQYMHUFUK7dR
+	 kX1V0lGX/V+eNj292CMLOW0tHrCtl50IpO4HI2EN3/mXz51yi6acakuQ99+ngOburd0w4
+	 UIWrgRHwNGk9L0Ll5a7RJ9bUxqVHnebvxHYD8jAhw6Ojppv0pAiD1ZXYDwKHI8NK+Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291318;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cETa1XZfQrwR7uDeG6Ubs9YzbTLIB4yhqf0CmA0d84Q=;
-	b=WgnumXyL4+c6UzMGhvgTJAFFntNek0AsJqJAjKZkorvXVdVIwgvruQnwvACTbGPzLrEC
-	 3lgfvYW8lIPNfeFN8niM48fVXDN7Qu6y7Hf40MoiYSNr0RbF/LhT5biMNfzHs9hOC6aLB
-	 9FN+74hqg+/0tyRuX6z82uoYgIrmag8JJ4x6nXzcYNJSE0jvKjxukEVUvETqScqyNt0Cp
-	 59C+vM8QbqesXNrS5pye5aAW1UzNe1LGihbVpFnwai67phGRwCBkzearbhObiBhVTLCsF
-	 l29o91TMde7O+maDZuBt6Oix78FytnEP53M/Qo7d9GZ8fcjZCsfi20xh7cG9CD3gIUQ==
+	bh=KJTPWMjA+i8AnfUmnrgT97qYw05p0dKfj9eh7q58DxE=;
+	b=IaTMwwcDtWdTtYbMiIdbO41maL8Oz82zy1X5W25+DeBqCydXzhj3YWShk7e3lx2LoQXp
+	 vLNRqoJx44lbyjkTkGfSx4e/s+2Y8OCrSR8Mh4QGFcz0sjfUKKky3AzhKLSMgc94NK5Nw
+	 re+LieeS1TUIo5iqS7dj0963ztXqBNScBof3AmFy6dbpms0PXcRdZfWrs43VOTakzZ0cW
+	 Jilj8D+duryLhHvKpMF86JnN55m8VStYL3meaqqLF7HCRcWqIXy9db1JfEDAwZfcAMq8P
+	 SiQAO+JOOJP+FB9Yh2iBZubta2OtBq9B41qAAsSAG8VyF0yUA1LNqJsxIVYqGPsYuVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sebastiandrazsky.com;
 	spf=pass smtp.mailfrom=sebastiandrazsky.com;
-	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=S98h8SUC;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=FSw29eEl;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50DEF606A31A
-	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 13:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50DEF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 483A3606A31F
+	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 13:21:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 483A3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=S98h8SUC
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so25177565e9.2
-        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 05:21:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=FSw29eEl
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so29264315e9.2
+        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 05:21:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastiandrazsky.com; s=google; t=1798291313; x=1798896113; darn=vger.kernel.org;
+        d=sebastiandrazsky.com; s=google; t=1798291316; x=1798896116; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cETa1XZfQrwR7uDeG6Ubs9YzbTLIB4yhqf0CmA0d84Q=;
-        b=S98h8SUCxjPAJ4u01jz5lxXcWhDRZe2kdBUCPccV0Sis/NtC0zdLPe15kULWFfzroS
-         iRY4UDN4Js8iYnGqsK3eLfvWUlDLOksIlSWP4jNkxJDP0UI7FrcAI4MbeF7/t+U7G5/4
-         HTz6hQfFxYATSfAISYrcxabaAg/2PqRkySXZlSe8BYT9sa1PwzkIort+TBMC+JgaINGE
-         gPnc2YpM/T0fzRO93rofB2vwsbWMMNvSh6q8IiuE0HjNiXOzBWCroRquOOPOz8HAIcz0
-         3jeqUBZWYu/fZTf4KHyf/bV81SZ+YiaqAEHgYAQbtp/NP/K2Ql7BBs8SVC0y13qBFN9c
-         bIpw==
+        bh=KJTPWMjA+i8AnfUmnrgT97qYw05p0dKfj9eh7q58DxE=;
+        b=FSw29eElwdB5jZfxOqhKpqSqwCbc9huqMBxge71hTl3DFODaNcQJ0lqWnN5JWTV78g
+         Tny6oj5LGCVTNi6/TTu8J9oQzHwB8+88G+w+0AK2IEuQeaLcXNJ4r4pJOHLTusU6fVxS
+         BWct5c+rHTf0fyga3hXCss5MjwtLoU15zwl3QfX1K36Tzo5H5yR6qD/LBpecmungz/vl
+         92ZLnFWuOtC9hV9Fn9XCa/ARZbPZKqp45BEKcCdchEH3J/ZlmM3m/07ZSh2MefsvhlFg
+         nh8w3Mpp+2hPqcBIJvV2p3xqk8Z3guhFhCzs7J6EJAUdzJSNNNNvQgvbZtCDZoLSydzO
+         JefA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798291313; x=1798896113;
+        d=1e100.net; s=20260707; t=1798291316; x=1798896116;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cETa1XZfQrwR7uDeG6Ubs9YzbTLIB4yhqf0CmA0d84Q=;
-        b=bL4h4wXU1Z6yYLf/90pckZCLektvgl+QPMp69SAVpqTkqykgNsKTFM3LRfGtzCosv7
-         td0T5CnjSh6bqaBoqKu/T2Jfs6114GwTzSJ7b/4LWOtXVmh5tpu10Dqt6ibz4dBSrfCZ
-         s95+UWyluvBhO+wAu5jOYpyFm6CTBhRehLwnCZR+9K4yoWOLZbNvZwUULtDs7TDCgeLp
-         Zau2Q6V2OkRsDiGJZJ0Pau3e8cJ3XOInP55Lwss2fNi0dCHkLbh8GfeTtq55jZiS6NeQ
-         cd6Q5/af3zGTB5fJsN/X8WUcmyrR/R++V86cQiXr4dNTMxQaWEPtgyrRbr3+Ai6EEPRM
-         EpQA==
-X-Gm-Message-State: AB4q+uHdC5+Oy96r89CtFDc3bHMtdd4WjWrHqk0fP3S2bAZZ8FQKcxp8
-	IBZhVuYHjkGCCqZUTgdl129TVHCvYXzU9S+iE5JBSxQRAURwLRQkSrgxKTx5baPXayWbGIdhVWq
-	opSb4g0TrGhE=
-X-Gm-Gg: AZFdTZfEKW3mTt5f1RQxzfK8ohoI3ZHEBPOJzPXD+UD8gxSZN0F1pJOgEGMELLepBCh
-	X/y5INTvPaGNtb4K4xHzaZpBdD0B7oI7QiyGemlq4Bw0SlJI2oJ8JWpkkOLpDpJqh4n8it47NUz
-	LRiilKHiaN22kp6AxgUwDsSrjFMykkMF/jbyzFV6Gojc8NMo8P2YC2r18iUjaaR1KBkt9QvLBDZ
-	8clcaWuoQn9n/oeERTjfOWTX9CbNrrnfNbHx1/09idm/YQ37iSy/u7Of05ThVygnug5vLYgAa9b
-	gNroyBXsOXFglM8g3+V8RM0IvyOYZU24y+SHxVQOrNMGhJWUTzABOfF10/ExmQl5tmwhG/6CqOr
-	m1yq/Hle1kKB2vYOnAlMR36noLqccq3X/rmijC4MZkIpQD9Y0FIrVlDQjbcJR4sGNAiP3IcNAdx
-	NtY12HC4LExJarY+9lSc3Ay5evl1BTDweadW110dunUtmpQ9bMGa+jCS/0h8v17UPcM7KfyIepv
-	mEDCE2J09LFfy+2eH6OQccoWev+FYhIKaEB0VZGixyGt3COBALl0Ifs3ihCspTQjvJRE4/g+t1G
-	YyfTwV7qDu0YXA89mvzlOHcl8EkDgK415CA4jz06bjApbQo51PLJy/YeiW+fw0efjl6p+RV3zN5
-	272Fx2jbqxOYWpKigVin6HAo3HQl6YOXON3kgfO95iFqPquxTTdmgZLXA9k6O7eDGWEEM+UsRpl
-	m++UbypbPG+YLB0FCXCYSUSHXLjI0S86abzbbPLb2o874GMzrFBYuSLJUR/oogC3ng+gQyy9zF7
-	P+7t7OsZKMCRipUm8sHhT1Y5mkoULv+QiIZYSJqdljX8tS7
-X-Received: by 2002:a05:600d:82e4:b0:4bd:a1a5:ec5e with SMTP id 5b1f17b1804b1-4bdcf8de21cmr235039845e9.29.1798291312631;
-        Sat, 26 Dec 2026 05:21:52 -0800 (PST)
+        bh=KJTPWMjA+i8AnfUmnrgT97qYw05p0dKfj9eh7q58DxE=;
+        b=FeIsYj/1AqUOqxeZ/em+ldbmQgQs3u8hmRKypmQeM3Vm6nTh2h/gp0bK7faXrBrLPv
+         EvBmLvQ3IvC1i2nhAZCZWfW3WYSZitL3p4MVBPAtpbjp4wl/4VUt0vQn8m0zFEWXTC9O
+         yU+Le55/bYh0HLaEvIdxRqUBZIBzvIhSrLQeWZ1ezgDf2xiAYMUpyIZsEjZ8gZxKDFFY
+         or/zxpEj9Yysu4mf6qo6HBQkL8GZ+7+thfstpBPWaNSJWlZBhAA46O6I/WJ4FxtsOQby
+         p87vDDch/prfwak9hbofG0aUkLEdocrj+0msx8BoKxfcz8vqgQtdErG/XeaVYl5XBJw7
+         sE9g==
+X-Gm-Message-State: AB4q+uHx5hkUyNUZd1azH8uRZUhH7mizZc8jg8+w7lDYuLRvQbwhZmUE
+	QrvHPwtW/QB5OSgr/Wj6StOhlSYo0JKI9vA2RjveXrJLqewz6LayENcD1vpfsx0uhuyo/NCMaU6
+	rQW2aFZAK7iY=
+X-Gm-Gg: AZFdTZfjZzcf5Zz8NPGhXfbLwtX+qe9dE2YCwFwSWT+ZR8eILj4WjfXmZ6LDOsb41kL
+	Dkq77jaNodlThohzT1kt1yZRsNYI2KcspVoAMaLiTIf9Fk6eRfZqK3l8zzAUCmOlFRC3sXjQtGm
+	GAExvk+/d4HHRY4pkuEzAmi2N/B7q+YLT22HsbYsfC+HOJilhyQfgzvLL3i+qzsSCBh8pSUr4P0
+	ARqLj/hsQuKxUFVfvJGqxWfD3Arjlv0CV4EkqLPlyTCjU13YLQ/jtJvox/mSyrI5Smk02fFZPeG
+	nLzBDVelzvG+lHSvOrEJHzSCFPH6Dxb2/G4R9OxySzOiviaVA7aPKRyTrc6OAsYMkQUxU1SBadE
+	4eQT47JmDUN/gVuFLPZqVygaQg/g2mzXrahUheszxKbnC3hi+Dk4fAJ7LVeSnRq+sIu4c7Iqyub
+	V18tn53lx6ixJGnF+YFpLYlFwSvdi6g22vPb2y0ZYH11JSb+cDWH16nGZzW2Bl04/dJVGKOI8/L
+	L1RSsOWxJ/Mp8r1hUShM9+DeYwv84RS+odVv/3tNv0hzl8/WWDAvHlxztUmwtr+cmuMPwa4L48W
+	GuIHSMqElYhgD10bSYXrZ5oSuHNUQZhpBruiIJX1xt3+/yFiqGho+sRomVqP3X9betTZ8wCa4ls
+	OpQ2j8rnjGTQrXwW/WrKy+KWiz/4Nce0MKMQRnim7nt/BFyIKtGz7DPNVnMCUmX/e/u79ZY6LFD
+	A06IPPtyM5nOS9dwTaPYumzvoqWnD2VZUeoPwWxo9wzfOI2mXYdxopguhF8eMqC8jmBPqAbhdy/
+	UyKjRPpyWCl5RjOYEE6PWY3j27zy8iLnCu6UXb615p8d3az
+X-Received: by 2002:a05:600c:8b74:b0:4bd:be32:98a2 with SMTP id 5b1f17b1804b1-4bdcf8924f0mr230687975e9.11.1798291315739;
+        Sat, 26 Dec 2026 05:21:55 -0800 (PST)
 Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm399397625e9.4.2026.12.26.05.21.50
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm399397625e9.4.2026.12.26.05.21.52
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 05:21:51 -0800 (PST)
+        Sat, 26 Dec 2026 05:21:54 -0800 (PST)
 From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 To: bpf@vger.kernel.org
 Cc: ast@kernel.org,
@@ -94,10 +94,19 @@ Cc: ast@kernel.org,
 	jolsa@kernel.org,
 	emil@etsalapatis.com,
 	ihor.solodrai@linux.dev,
-	Sebastian Drazsky <sebastian@sebastiandrazsky.com>
-Subject: [PATCH bpf-next v2 09/15] bpf: Bound the part that a truncation drops
-Date: Sat, 26 Dec 2026 14:21:20 +0100
-Message-ID: <20261226132126.95296-10-sebastian@sebastiandrazsky.com>
+	Sebastian Drazsky <sebastian@sebastiandrazsky.com>,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH bpf-next v2 10/15] bpf: Keep the length of a packet between 0 and 2^29 - 1 bytes
+Date: Sat, 26 Dec 2026 14:21:21 +0100
+Message-ID: <20261226132126.95296-11-sebastian@sebastiandrazsky.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261226132126.95296-1-sebastian@sebastiandrazsky.com>
 References: <20261226132126.95296-1-sebastian@sebastiandrazsky.com>
@@ -112,153 +121,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A size is often masked for the verifier, or the program has it in a u16.
-The low bits are not above the number, but the verifier does not know that:
+The verifier will rely on 0 <= data_end - data <= MAX_PKT_LEN = 2^29 - 1
+for all programs. Two places do not keep to it.
 
-  r3 = 8192; r3 -= r2;		r2 = off is 0..8192
-  r1 = buf; r1 += r2;
-  w3 &= 0xfff;
-  read(r1, r3);			refused
+__skb_flow_dissect() subtracts the tag of a DSA switch from the length of
+the linear part, if the device is the conduit of the switch. The linear
+part can be shorter than the tag. With 14 linear bytes before
+eth_type_trans() and an EDSA tag, a flow dissector program gets
+data_end = data - 8. That is harmless today, because each check against
+data_end fails then. But a negative length is a large number for
+"if (i < data_end - data)". Give the program an empty packet. hlen itself
+does not change, __skb_header_pointer() can handle a negative one.
 
-The equation for the low bits is "x - 2^bits * (x >> bits)", and x >> bits
-is a new sym without a range. Give it the range of x, shifted. It is not
-negative, so the equation says that the low bits are at most x.
-
-This holds if the bits above are zero. A sign extension keeps a sym without
-a range.
-
-An equation with a range stays in the state longer. So set the range only
-if an unproven insn or a jump before it needs the low bits. A pass knows
-that from the pass before it. If the search for the bound of a sum meets
-such a sym without a range and fails, it asks for another pass. If the
-range is always set, eevdf_dispatch of scx_eevdf takes 9.5% more kernel
-instructions to load, and the programs of tetragon take 1% more.
-
-Nested loops over 32-bit numbers can cost far more with the range. Take the
-three loops in the message of "bpf: Relate two numbers that a jump
-compares" with "& 127", a barrier_var(x) behind x++ and a barrier_var(r)
-behind both statements of the inner loop. With the same tables they need
-24637 insns before this patch and 1276611 with it. Another nest of loops
-over numbers, which needs 600463 insns before this patch, is refused after
-2077455.
+bpf_msg_pull_data() and bpf_msg_push_data() copy data into one page
+allocation. With 64k pages alloc_pages() can return 2^29 bytes, and the
+data can fill all of them. Refuse this one size with -EINVAL. Kernels with
+smaller pages cannot allocate that much at once. All other packets have
+other data or room in their allocation, so they stay below it.
 
 Signed-off-by: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 ---
- kernel/bpf/equation.c | 70 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
+ include/linux/bpf_verifier.h | 8 ++++++++
+ net/core/filter.c            | 6 ++++--
+ net/core/flow_dissector.c    | 3 ++-
+ 3 files changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-index 0db500e225..6784e27706 100644
---- a/kernel/bpf/equation.c
-+++ b/kernel/bpf/equation.c
-@@ -1181,6 +1181,39 @@ static bool sum_next_form(struct bpf_verifier_env *env, const struct bpf_equatio
- 	return false;
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index 340da56f4b..3da8b7eebe 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -3195,6 +3195,14 @@ static inline bool bpf_is_mem_insn(struct bpf_insn *insn)
  }
  
+ #define MAX_PACKET_OFF 0xffff
++
 +/*
-+ * Is the sym at @pos the quotient in 'low bits = x - 2^n * quotient'? With zeros above the low
-+ * bits it gets a range, but only if a check needs it, see expr_low_bits().
++ * Who sets data and data_end for a program has to keep 0 <= data_end - data <= MAX_PKT_LEN.
++ * A packet is in one allocation of at most KMALLOC_MAX_SIZE bytes, with other data or room behind
++ * it. The buffer of a sockopt program and an XSk frame have at most one page.
 + */
-+static bool is_quotient(const struct bpf_equations *eqs, const struct bpf_sym_equation *sym_eq,
-+			int pos)
-+{
-+	return pos == 2 && !is_op(sym_eq) && sym_eq->coef[2] < -1 &&
-+	       cnum64_umax(eqs->syms[sym_eq->sym[0]].r64) < -(u64)sym_eq->coef[2];
-+}
++#define MAX_PKT_LEN	(BPF_MAX_VAR_OFF - 1)
 +
-+/* The sum has a quotient without a range */
-+static bool sum_lacks_range(struct bpf_verifier_env *env, const struct bpf_equations *eqs,
-+			    const struct sum *sum)
-+{
-+	struct bpf_equation_env *eq_env = env->eq_env;
-+	u32 i, link;
-+	u64 var;
-+
-+	for (i = 0; i < sum->cnt; i++) {
-+		var = sum->term[i].var;
-+		if (!var_is_sym(var) || !scalar_is_unknown(&eqs->syms[var_symno(var)]))
-+			continue;
-+		for (link = eq_env->scratch[var_symno(var)].first_use; link;
-+		     link = eq_env->use_links[link - 1]) {
-+			bpf_add_cost(env, 1, BPF_COST_COPY);
-+			if (is_quotient(eqs, &eqs->sym_equations[(link - 1) / 3], (link - 1) % 3))
-+				return true;
-+		}
-+	}
-+	return false;
-+}
-+
- static bool sum_has_sym(const struct sum *sum)
- {
- 	u32 i;
-@@ -1209,10 +1242,12 @@ static s64 max_of_sum(struct bpf_verifier_env *env, const struct bpf_verifier_st
- 	struct sum_form *forms = env->eq_env->forms;
- 	s64 max = sum_max(env, st, &forms[0].sum);
- 	int depth, cnt = 0, longer;
-+	bool lacks_range;
+ #define CALLER_SAVED_REGS 6
  
- 	if (max <= enough || !sum_has_sym(&forms[0].sum) || !st->equations.sym_equation_cnt ||
- 	    !link_sym_equations(env, &st->equations))
- 		return max;
-+	lacks_range = sum_lacks_range(env, &st->equations, &forms[0].sum);
- 	/* Few steps make a sum shorter, and each proof ends with them: the others are rare */
- 	for (longer = 0; longer <= MAX_LONGER; longer++) {
- 		forms[0].longer = longer;
-@@ -1229,8 +1264,13 @@ static s64 max_of_sum(struct bpf_verifier_env *env, const struct bpf_verifier_st
- 				continue;
- 			cnt++;
- 			max = min(max, sum_max(env, st, &forms[depth].sum));
-+			lacks_range = lacks_range ||
-+				      sum_lacks_range(env, &st->equations, &forms[depth].sum);
- 		}
- 	}
-+	/* The next pass knows which numbers this check needs */
-+	if (max > enough && lacks_range)
-+		env->imprecise |= !env->err;
- 	return max;
- }
+ enum bpf_reg_arg_type {
+diff --git a/net/core/filter.c b/net/core/filter.c
+index a89c777a3d..88daf28e23 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2776,7 +2776,8 @@ BPF_CALL_4(bpf_msg_pull_data, struct sk_msg *, msg, u32, start,
+ 	} while (i != msg->sg.end);
+ 	last_sge = i;
  
-@@ -1724,6 +1764,22 @@ static bool take_expr_if_fits(struct bpf_verifier_env *env, const struct scalar
- 	return true;
- }
+-	if (unlikely(bytes_sg_total > copy))
++	/* the verifier relies on the limit */
++	if (unlikely(bytes_sg_total > copy || copy > MAX_PKT_LEN))
+ 		return -EINVAL;
  
-+/*
-+ * An unproven insn needs the number that this insn makes, or a jump before it does. Then it needs
-+ * the source too, and the deps are those before the insn.
-+ */
-+static bool result_is_needed(struct bpf_verifier_env *env)
-+{
-+	const struct bpf_insn *insn = &env->prog->insnsi[env->insn_idx];
-+	const struct bpf_verifier_state *st = env->cur_state;
-+	u64 xreg = env->eq_env->fill_xreg;
-+
-+	if (xreg == VAR_NONE)
-+		xreg = bpf_xreg(st->curframe, BPF_OP(insn->code) == BPF_MOV &&
-+				BPF_SRC(insn->code) == BPF_X ? insn->src_reg : insn->dst_reg);
-+	return env->path_sensitive || bpf_xreg_in_deps(env, st, xreg >> 32, xreg);
-+}
-+
- /* @res is an extension of the low @bits bits of @expr. Make @expr the value of @res. */
- static bool expr_low_bits(struct bpf_verifier_env *env, struct scalar *res,
- 			  struct expr *expr, u32 bits)
-@@ -1751,6 +1807,20 @@ static bool expr_low_bits(struct bpf_verifier_env *env, struct scalar *res,
- 			return true;
- 	}
- 	scalar_set_unknown(&bounds);
-+	/*
-+	 * The low bits are @expr - 2^bits * (@expr >> bits). With zeros above them the quotient is
-+	 * not negative, so they are not above @expr. A sign extension has another quotient.
-+	 * An equation with a range stays in the state longer, so do it only if a check needs it,
-+	 * see sum_lacks_range().
-+	 */
-+	if (cnum64_umax(res->r64) <= low_bits(bits) && result_is_needed(env)) {
-+		struct scalar whole;
-+
-+		bpf_eval_expr(env, st, expr, &whole);
-+		bounds.r64 = cnum64_from_urange(cnum64_umin(whole.r64) >> bits,
-+						cnum64_umax(whole.r64) >> bits);
-+		scalar_bounds_sync(&bounds);
-+	}
- 	if (!add_divmod_equation(env, expr, BIT_ULL(bits), &bounds, res, false))
- 		return false;
- 	/* a number has a range for 32 bits */
+ 	page = alloc_pages(__GFP_NOWARN | GFP_ATOMIC | __GFP_COMP,
+@@ -2908,7 +2909,8 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
+ 	if (!space || (space == 1 && start != offset && start < offset + l))
+ 		copy = msg->sg.data[i].length;
+ 
+-	if (unlikely(copy + len < copy))
++	/* the verifier relies on the limit */
++	if (unlikely(copy + len < copy || copy + len > MAX_PKT_LEN))
+ 		return -EINVAL;
+ 
+ 	page = alloc_pages(__GFP_NOWARN | GFP_ATOMIC | __GFP_COMP | __GFP_ZERO,
+diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
+index 1be6c739e3..51c398ab51 100644
+--- a/net/core/flow_dissector.c
++++ b/net/core/flow_dissector.c
+@@ -1145,7 +1145,8 @@ bool __skb_flow_dissect(const struct net *net,
+ 			struct bpf_flow_dissector ctx = {
+ 				.flow_keys = &flow_keys,
+ 				.data = data,
+-				.data_end = data + hlen,
++				/* a DSA tag can be longer than the linear part */
++				.data_end = data + max(hlen, 0),
+ 			};
+ 			__be16 n_proto = proto;
+ 			struct bpf_prog *prog;
