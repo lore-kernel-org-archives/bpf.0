@@ -1,105 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798298648;
-	b=wv9xx/PjwhNu/HO9KobC+AL3Ai2TDBI+qSkOHEm0IkXQu0s/3sYYUm7Zgw5fFYbZwli9
-	 S3Aj3d64plr8fp6/8+H67u51bpulzJrIUGcfON2Szus7kfzGTLuR1pGOx4gyNYETpa4Yg
-	 EfwtmCZ4XWDBzVS0N4GGFGCMJTVBjBh95M6khp7CMLtNnggWPyQjtg+jnhlCSVU/tdZcW
-	 zoZXNhcHKX65UvNSnywIBUEsj23eoz3gYXtnczvQeJoZniDMqM/zhM+7Q5eZxdKT6ER7/
-	 AboEbOyLYhEXtORFRh3JgPTKkRF4ZbDgMI0T91vhAMYS3ajHzwrX4fTKyL50TgGA4EA==
+	t=1798305256;
+	b=XUsnrLiJJ+QkOfuyccNThNYOZHNIwTcMdcI5ihD2lOLx239ftT4haFGPfb2ySFYHrt0k
+	 EfJy4HG541Njy3c5VAl/GkMvgyxkGh9g7PXepIogf9X4bNgnvXGBY37g9Zc6YkZlHeEj6
+	 OU/MtrVR7zbyRTiYJq1zrPRQ8t9cXxXnQ44Cp0IQo+8ZN42/8ygr1RZzAkkESxQmf4ukO
+	 dOIbdMRzhyZqoWoJmmVOYt7H8kykHwku7Jm3FQp/czwf/oepMQvaj9nBU5dnd84a+a27V
+	 hFy18VeJVCL96XS0lIDgD6j8NkQy7wzfHCpAWiVOXyO0JIgXtdWYguxRbAWEkHd2gCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798298648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798305256;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=jaeS36fZ7jr6oRIrFMevaICq30rdSXS+/iJ3Z26GEbk=;
-	b=adNPKVyQovnsXKGQUW/6gfQX6RxqooM1Kr6hzjhjp2xtDxRHIzfHRAxZ/SdRF5g+rAYk
-	 sCKp7mq4WMBeH2JT+iHFeBnzrSmihICTJStgQ3Mxy1DQWyBybBOVidJv6LdTIUt4Vunti
-	 79etfcH53C6ZXSCD+2zDL/Ze7T4hX+5vatzS9Os6TJgFKvTJOOsNsQU45l5XH7fNmQCBi
-	 kw0WIpChLlSoJ2v5dwSKreJMvLsl2A8TmvUSB6ns2aCJ5XwWvFKp1bhqCYcHKF923i/QD
-	 bE39tmGGWQsOKnTec9k5GcJkbcasnTxUz8fStZ0ZgmtnfRX9WbVSSMq9fwuY7iRzYYA==
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=EPISRN0mCg2Uyju3UYymFOuyqow9uhIsPuPwxk079k8=;
+	b=qzEAKPQAugzuYoDiNnhigqAoI68qoNqOHwEHTSnhgn9Dxx/sbWMmF2v2UtfgQ1D7YPgt
+	 SM65eKq3s9oMzHhWo5Kx6+xB6RbB37N+LhMH/S5aDFGBpf67iuwMheiIqLlASgqJYtNkz
+	 1iX66l5P1g8ZT8iFf6+vw3+9mRIxKZ3V2kfi+i3CAPKC2LqWWTgcm7GdadGwnMx8CFHzz
+	 F3sM8LGNBPz3KPca/+IMvApFNdTQHRSg+ZJRt32Agzt9G5TPHy6LAwb3M+WaaSF+U+1vY
+	 brtA+z9oobfClgeibSR/tKDVY8j/Y5UfttN8a5fTcCvhZ3DOkpsCPw7KZVOnezeACzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gCwQV7Hk;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=VifecRw5;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E258606A31A
-	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 15:24:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E258606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E11C606A31F
+	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 17:14:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E11C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gCwQV7Hk
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so2393559f8f.3
-        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 07:24:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=VifecRw5
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so37883015e9.1
+        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 09:14:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798298646; x=1798903446; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=jaeS36fZ7jr6oRIrFMevaICq30rdSXS+/iJ3Z26GEbk=;
-        b=gCwQV7Hk2YQb348g2MSwmVlJMRbEoDvQ14dZJ12NTxzGaknuwdVqvyTqKaXvs22tQj
-         ZtyNMlbDCWe6TOuroZatYbdFXVj8gyb6meC5j9XUztwI1w5XflymWVKF2c3aC75rdPar
-         P7CIf9vmYrcoxt7F4CENg8fhPwtakFbustofE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798298646; x=1798903446;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=chrisdown.name; s=google; t=1798305254; x=1798910054; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jaeS36fZ7jr6oRIrFMevaICq30rdSXS+/iJ3Z26GEbk=;
-        b=oJky2IWEpQ5TUJAnacHMDl3tlP5Wp11LB4gRZ/blXULnmmlJJ+oi7Y6QRtR/0Z9sZy
-         5yFaZYSOoOlLMU6KHbGAQL7vH/dhjN9Sn4QoGruMlFz7dxFaBfjnerrKfAOPWiodRSMD
-         6kjPv4e1CmqucElSYpVd7XUNcdDRda+J9aaVyXLimZQ6jQZUo72qY0XzLhEkrOxCowd+
-         zDZD4vYhDqZzxLFljvQmTcqzNFFPuifW+tmc6mXvryLY4cfz6Kbz07faTF1cWodGFVbr
-         Sq0w6ilDxazfEuV4O4dKLDVGUwcqLjpeuWth/7eCqTxs6ioo1igrcdDH4bZ4K0yjVImj
-         +WPA==
-X-Forwarded-Encrypted: i=1; AL+hErFldHWgY1LVF8tzisEJ8c+ZhpyAOxvSWwstGgKeP36zVYzD2mU2I8fi3KlBKWuM+9g799k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH31vq0usuZAkd1UXYlQbvyHoXFa5+gy+qJO/9s9P5QgYKqvfUo
-	dYw4Pb1zDrPKFpktafyLk26/wDCr/tOsnM297Bfk9BfMpKFuHv5abbTDe7FVdvTJeCo=
-X-Gm-Gg: AZFdTZegKa3XqhXc4YKYyMdd91Y43X0mE/lzukryZR6SgI3cfj18iSybIQNkf9wVZtm
-	7hC16J9NQ/6YVRyev1Ywy45PgxRFXTnXtzcQxe55CrvvgPrWV0NjVheZ7m2JtFqmmKZZbvUAHQl
-	au2/tJrFZoaIH6CBnV/kxLvGkr8TZJZ/NHAux1l8P8xy5p/R3RZKHMK5bJouh/24sDavIqD5mfA
-	qjPUvLwYLViCWuiI4N2M4+qCIIS3vrFfE31M/O1G1Gvfgkadn71QbbhGcZ0LXNhHmdKOt7/p1Nw
-	z7+lqNMM52Bxn3O7Q7bm43a6fI7jklqFplG+26nFyX8r0YloLEzGQZmW9hpoIFpqkuMHW0S6Us/
-	Vh3VjvS04YtTcmBze/aMhf6A/b0MvV9wVWarEHyY/m1YJ8CslZxm/kjsMS8KjCEbnkX4hynNWkj
-	bdzSxXdPTTsbxQCCd8jk9gzgL+zVKbKoT/8pdoILhi3BfsFO9gdIdU12ts0Sk0iIQbBbjCX2nq8
-	au0QNk8ZI8cykdbr3xZt8S8ckp83hg5jwI42VDRWRO0oNM8TtTtpdg3XIEAo+k/JsfKwDNimGVB
-	tRxxclnHw/ieH6R6p3J6Cd7/RcM8zM2k83qgWs9mu+CsDjMgcxVWnrYdYFUAJ6/TCbgjCpaVqt6
-	XpC4KV3eRppAaKPqUPoZhtqSxbajcvZ6TM2oVDKH2AH+LLQJ8ULK/9f+ofZ3vLUqSnCFmnK+kBD
-	dQqXsu8xlsbkUh3qb6fZKskt3U2o+Gsw1vtiynbJXvzg9HSc+YioxEDXhdW2DYHYPLLWjAiFbUZ
-	rA4CIJK1Q==
-X-Received: by 2002:a05:6000:2489:b0:4ee:48b6:c0b6 with SMTP id ffacd0b85a97d-4effe7bca8fmr24210463f8f.36.1798298645987;
-        Sat, 26 Dec 2026 07:24:05 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a01::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm36768725f8f.31.2026.12.26.07.24.04
+        bh=EPISRN0mCg2Uyju3UYymFOuyqow9uhIsPuPwxk079k8=;
+        b=VifecRw5sIBMhPHTjfhTNB2BDdbMi+HHGpW5knKXn2GCvt1aBtW7cqNLxgkFVQSMmz
+         yjdGk1+09fj/BXqK2w4kIf7vSu9dMxOwjiO3JPgbBBWEIxTOjRHZxrs1CeVeyMeBudyh
+         9Kf3Fq1c9EmGIDXWbnBiV0XvzhvAs7mr5Z9sk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798305254; x=1798910054;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EPISRN0mCg2Uyju3UYymFOuyqow9uhIsPuPwxk079k8=;
+        b=tha0+3Hh4sdC69eseUyQhsEUzqPwWh1i4wVDbr95ewjXE4uZEJsUSfDG8JpnDEtRgD
+         RkX6fhNQ97yiyMxLaRPW66YW/T6b4g9PeBEHsEvrI+CEID6Nw72+VwsyfjsUjk6lSHhY
+         NlY9obfhJYFYM98mr+OSdIhDf7vVzAmGvQYA/xmO4Sk1peTLPWaKB1hHkaUYtmsXGyzj
+         2jpRR/2SI9y3Z2TXzdLKdWlv3UDkofuMj9z+tL3P43ziUHOIXMdcviv9qXoDyEflLj53
+         CnACOxPoUp3DHUn5dPrWc2LDdE0jnAAE3m2JJbjVDUhRXIheqemZi+iPyD8YZlJM1HcJ
+         WtKw==
+X-Forwarded-Encrypted: i=1; AL+hErH2Q9Zv/q1QHDOEEh1QsaIb+LKciYjtnuo+f10nyWV7qq2/XfubYiUnIa6Tv6wftBd66a4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKgRqGSnFzue2rYyP1JGSdcEAh0vQAlsUI8xRzQGHlorRsPSo3
+	aZ0UQpOQ1/geiAeHYZrRAfasb1okY++sl+5n82n951pbHpUq8KHI+HHkv5BaIe2Wevc=
+X-Gm-Gg: AZFdTZfJN7JEuzCB3u5pzS5lkVKZN8gZxeR0tXuJGgmz7GuT26sZA+lkJ4ds/TOValX
+	9KDpi2HpKLSpUR6/HAKESTqh/YPl6NZ/OsPrsYR2vw5FuLJc/D4BRsYRcGtW/lucXpA+E648uoo
+	aj/3KQXErEPTR37JpIwq7xVWEwM77syhN+vx8hjabGyKuRmLjWzS1LtXVKeWIjPCY+FZMzUuYDW
+	chXEWpj4WtU9g9K7jC2XprUJJamvTtC/oJpCUBN/rUzYUTvyWYsdK7xYVTSe07Mh83TLVFe9rV7
+	Oyi4mAgMwzqCkughIbXs6IHCa6O78SLb12Ga9Lqrg/rpfNrPPtYokJ/GyN8ubentn0+jRYtAOlW
+	U7mdugb3q38ep6vbogPREXauU3xg+M4bynFBkCNIO9WXucVYJYPse5btza2ckb1J5rzE8v1MBqh
+	NaIDqtSgRJCgAmojFkNzFuBEZFeCbET81/g3YGNRNwN0LqBD+5+K836VEIuTdDTFE34yAfKxvwU
+	4lcuCmTfWVmBqHaXBjlSvIKusC17xZnHoo/Bri9+jPn+pymgNnWO3HEfhqkO8KyNY0+gQsiC8SQ
+	o8UK3PvIcPZXu3LZSlj25PTNruJClmeteI9ywyeDP0rc6DCZZs2BoMNi+k+xHfhYdIZtxusr+ij
+	j/9hW14TI6sKzmR068pdzu7hhTTIdo431tHuLPVbTnyos8qFU16/fXJFG4RY2LUnJOjU9e8RTiP
+	HsDhQGySgmFbqhXMNQtdNKOyok41Eb4OWLh3IDEj7J7DDGIDndEE6mimKPP5/0PQCGU4Nnawlzc
+	0RLrB45
+X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr261411125e9.13.1798305254050;
+        Sat, 26 Dec 2026 09:14:14 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a03::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm179567095e9.0.2026.12.26.09.14.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 07:24:05 -0800 (PST)
-Date: Sat, 26 Dec 2026 15:24:00 +0000
+        Sat, 26 Dec 2026 09:14:13 -0800 (PST)
+Date: Sat, 26 Dec 2026 17:14:09 +0000
 From: Chris Down <chris@chrisdown.name>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>, bpf@vger.kernel.org,
-	linux-mm@kvack.org, Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Federico Di Pierro <nierro92@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	"kees@kernel.org" <kees@kernel.org>, Jann Horn <jannh@google.com>,
-	adrian.ratiu@collabora.com
-Subject: Re: [PATCHv3 bpf-next 2/8] bpf: Add user memory kfuncs
-Message-ID: <ay_cEM8Cbzp4j1ZA@chrisdown.name>
-References: <20261105102343.311331-1-jolsa@kernel.org>
- <20261105102343.311331-3-jolsa@kernel.org>
- <af5933f4-4306-41d6-a5de-c78d1aedbf75@kernel.org>
+Cc: linux-kernel@vger.kernel.org, John Hubbard <jhubbard@nvidia.com>,
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	bpf@vger.kernel.org, kernel-team@meta.com
+Subject: [PATCH] MAINTAINERS: add FOLL_FORCE keyword to GUP entry
+Message-ID: <def34702207068bcd57ae7471aabf135a128ac2a.1798304455.git.chris@chrisdown.name>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -111,71 +97,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <af5933f4-4306-41d6-a5de-c78d1aedbf75@kernel.org>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-Hi David,
+Commit 0efac50f3e2e ("bpf: Add user memory kfuncs") recently added a new
+user of FOLL_FORCE without GUP folks copied.
 
-Thanks for copying me in.
+FOLL_FORCE is only meant for ptrace and a few similar core mechanisms,
+so new users really want GUP review. Let's add it as a keyword so that
+the GUP entry is picked up when a patch touches it.
 
-David Hildenbrand (Arm) writes:
->NAK to the usage here, please send a patch to remove FOLL_FORCE usage for 7.5.
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ MAINTAINERS | 1 +
+ 1 file changed, 1 insertion(+)
 
-Yes, agreed. With this a program can overwrite the .text of the process it
-runs in even with proc_mem.force_override=never :-(
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..e107b11f07e9 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17575,6 +17575,7 @@ F:	mm/gup_test.h
+ F:	tools/mm/gup_bench.c
+ F:	tools/testing/selftests/mm/gup.c
+ F:	tools/testing/selftests/mm/gup_longterm.c
++K:	\bFOLL_FORCE\b
+ 
+ MEMORY MANAGEMENT - KSM (Kernel Samepage Merging)
+ M:	David Hildenbrand <david@kernel.org>
 
-For context, FOLL_FORCE is evil because it ignores the protections that
-userspace chose for its own memory. Or that is, things made read-only on
-purpose, like .text and RELRO, can change underneath the process (think
-Dirty COW and so on).
+base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
+-- 
+2.98.0
 
-More recently, just this merge window d0c30c99c3a9 ("selinux: require
-PROCESS__PTRACE for FOLL_FORCE introspection") closed a hole that was used
-in a remote Android exploit chain. As such a few of us have been on a bit
-of a bent to remove it as widely as possible.
-
-Jiri, I'd provisionally suggest the following:
-
-- Make bpf_copy_to_user() a plain copy_to_user() after a bpf_user_mm_ok()
-  check. If we only drop FOLL_FORCE then it's still a remote access, which
-  ignores pkeys.
-- Reject PROT_EXEC in bpf_user_anon_mmap() for now. Programs will not be
-  able to fill an r-x mapping any more, so otherwise people will just ask
-  for rwx.
-
-For replacing functions, I think we need to have the code ready before it's
-mapped. For example, userspace could put it in a sealed memfd, and
-something like the bpf_user_mmap(struct file *, ...) that Andrii mentioned
-on v1 could map it rx. How the program should get hold of the file needs a
-bit of thought, but.
-
->Chris has a patch to remove the latter pending. I don't quite care about MIPS.
-
-Tetsuo has now sent the tomoyo one out for 7.5 [1]. MIPS could write to its
-own page behind an _install_special_mapping(), like uprobes does for its
-XOL area (and Andy kindly suggested that back in 2018 [2]). Then all that's
-left outside mm is ptrace, uprobes and /proc/pid/mem, and presumably then
-the FOLL_PTRACE rename can go ahead.
-
-Longer term, I also liked your idea from that patch of separate flags for
-the access_vm interface. That is, we could move the flag to mm/internal.h
-and give the remaining users their own helpers so any new one has to come
-through mm.
-
->Unfortunately Vlasta just flagged this patch to me. Next time when you mess with
->GUP stuff, CC the GUP maintainer directly please. I don't have time to scan
->linux-mm nowadays.
-
-I think probably a good idea to add this for now for mm in MAINTAINERS:
-
-    K:	\bFOLL_FORCE\b
-
-Let me send that now.
-
-Merry Christmas all!
-
-Chris
-
-[0]: https://lore.kernel.org/r/CAEf4BzaAbWxWfjn4u8vieaWzhjE+Af+KV8sLFH9kfgGT5PtAGw@mail.gmail.com
-[1]: https://lore.kernel.org/r/52f17d5d-7422-4597-9653-497370255294@I-love.SAKURA.ne.jp
-[2]: https://lore.kernel.org/r/CALCETrWaWTupSp6V=XXhvExtFdS6ewx_0A7hiGfStqpeuqZn8g@mail.gmail.com
