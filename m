@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798292431;
-	b=o4ufgRyUZpJYBaEN1eSGUloPhyfMqI6mLFqTkEMOT5kO1oo9Y/uSQaQCSoDPelCB+kaV
-	 mmu46NkgGNflU6Faw3NrfvBj6ZypYyL3sxJnhtIfwpRmnUnuhMJ84lV0gtnxV/QtovGdR
-	 +wCIwQwuufbTanWgqq4bP2RBuCZDsDepaUzNPGMEfybqVftt9fJHXFlFHuZcSuZ2hnpe/
-	 Kd9UVeGh3tzQQeUAp1ymeyX/y5N2SrKMrvdhC5XGD2YfFQmMUT3wYW4OYM+ZlAdoGg3VA
-	 IkkPfTtBpY6CBWqtrbqky+NNF9dfKvvMJ3a5dtXbVXovExX1J95Qf1MulQRJq+ssxKg==
+	t=1798292489;
+	b=FdSBLzBHSxTyhoOAIoJTvuT6ymWS9FlhmJnyuC8uUu3rzrDp3UuRLlnTrmLZjhk1akGh
+	 Yg0rGTeSgrkBS6EsnUB1KfLimWF1gJ7kLNnll87JwmUDwlnq6C8rT5XMpHZGOKkjp9NWo
+	 UMoQGffWP56lOEvE/pHqR0qv3QU4V8j2pEp/Yp+osgGD0Uzv/kL4HPvibTubCOZo9lCFZ
+	 shJbamtN5VJSf0lYCwbUnmPHfNuNvoj2SGtdPwUCaCoUH8IedLqabGWdWB5CuQgTlIlg6
+	 6QVuUFNuwfHjvs7Qf7BywvLCWWExsJqlPUPvtN8e0UPt0MEyN+Ws4d09CXSNGb/Q2hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292489;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ivzxUvlaNgF+rCI5AqcFlj7+owjKQK1PK/mRNDd201Q=;
-	b=cTtvxaI8HSW/YcKAS4r5nkMCnITrmQzIa5x6q6Ohqg7DjOVLQKy3MbT7601YyrVRBEi8
-	 wHCCILP3BAIbRSUV8b3zzzPmf/nlKgiRrTdECuWaEZaxqz1Zy7v9msXHN7XSOX/JW6m+X
-	 ozzPPBaf0r/YNfZUC4jZ3WotLrlXA7OU3RvIMaMbjrVwrVglXRPOeGLIg/4b6uMxh/O+h
-	 FUgMnN8jI3MO0Grcs7x5CIyZl4Jqx38uW5i2eMKq0R77cx4EfqX5og607STc4yLktxSYA
-	 9hc3R0aR+4txpxkN+NwJSP7varoldbF/Sxuhk8zhWqJ0oVAuiVDyAGpeVtxLsQI8W9Q==
+	bh=pKDl4hhbSs+KdQc8Sv0YXl4/UmSTwcnefkeYWp/1B8M=;
+	b=eP7iG5yjNPOUgvC8a44ZVlCJsX40J88zEHi9/HGVuUSjpD3R3OOiTiOPdplagNpikuyi
+	 dk84r8QBFviVsQx8FB3t49W4cGkh4/cqmiYKbDVcztmDXtXTki6v5nMp1czLakBQoCSv+
+	 XcSIRYFi9EwqjTOu83AUYT9g6T2jkZolKA0Y+EXuP+MjwC8SzCv9z2soBHT/toMkVYHpQ
+	 V2T2ZgE/05fgESJs4HwRPI3P16Pxv+do38UGQcfz50skoDN+l/GLYXOkqRZ+CkHZryI7t
+	 io46paBYL2QpinyJMK25a9VA1A/Ipqrml+L+I3/5kEgo4GKw4XZHi8GYaknU340VmrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMVKIH2p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6u6zdUG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D79606A31A
-	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 13:40:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0412F606A31A
+	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 13:41:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMVKIH2p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CE201F000DA;
-	Sat, 26 Dec 2026 13:40:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6u6zdUG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 736A71F000DA;
+	Sat, 26 Dec 2026 13:41:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292431;
-	bh=ivzxUvlaNgF+rCI5AqcFlj7+owjKQK1PK/mRNDd201Q=;
+	s=k20260515; t=1798292488;
+	bh=pKDl4hhbSs+KdQc8Sv0YXl4/UmSTwcnefkeYWp/1B8M=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=NMVKIH2pVefK37cr9d64eF9rqw7vMMXfaLXyuTY2a7I+NcolaWsQztPIM5usnk9zu
-	 Bc279YTpYmE2rg/vhRIZY0wOfHLareoWCzTdzPSo4h0OBQuqAvDcg2OG7ZEDLHRShq
-	 pxoFOVtG/sjKMnyfyO+iM4C/haiKPlTXcxG1Gn0FCgMbLgzWCx4BSmL3mRq2vt1AX4
-	 5fm7uCNQy/n8jbSl5z8nVDK7e/KYN5AuNCwsh9CQ1zsEplDuAQWEEPygTUFqjK9pQA
-	 cyuKIXxnEVldupnPhtcPGb9JYHwpZcpj+mo6pKJKcSoDacJmV+W13AAYdvO8QzCnxG
-	 lI8Hpa2CoVb1Q==
-Message-ID: <sashiko-outbox-288976@kernel.org>
+	b=P6u6zdUGBuoRRHX9Hx+b9zYqOsNLyFPndhhxQQj3Bl8RYHF9aBRBfgRmWPryhNv8J
+	 NNdsWVoF6X8QfrQYWhA3Or7sqQpVjycGZwz48MDaBiQRhXN/RrmvuG4WFqUPAIEDBc
+	 9vi0BCdfuBO7Kmk2FFKTvMHCfx+HE7vhfuQlfdCgp34kF+IjMlBbqwxI9NMEi+LYDh
+	 w5c8hBp+MpJ/fJcX9UuEIbz++pKW6QPklNkvDmIjakYbTI8sW0gymROIG3MYpOIGIg
+	 6UoT1OpZJhgL8GiLbAb750jcJCV4LXlCwHskTrKPhlcn9LA14cVLrzb2y5fEbGO0L9
+	 peJ5SdloxNC3Q==
+Message-ID: <sashiko-outbox-288981@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 07/15] bpf: Relate two numbers that a jump
- compares
+Subject: Re: [PATCH bpf-next v2 08/15] bpf: Keep the difference of two
+ pointers into one object
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sebastian Drazsky" <sebastian@sebastiandrazsky.com>, bpf@vger.kernel.org
-In-Reply-To: <20261226132126.95296-8-sebastian@sebastiandrazsky.com>
+In-Reply-To: <20261226132126.95296-9-sebastian@sebastiandrazsky.com>
 References: <20261226132126.95296-1-sebastian@sebastiandrazsky.com>
- <20261226132126.95296-8-sebastian@sebastiandrazsky.com>
+ <20261226132126.95296-9-sebastian@sebastiandrazsky.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,159 +60,76 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 13:40:30 +0000
+Date: Sat, 26 Dec 2026 13:41:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] bpf: add_distance_equation() runs bpf_equations_clean() on
-  every peeled trip
-- [Low] bpf: needs_distance() scans equation tables before checking
-  data_deps
+- [Low] bpf: pkt_range_falls() counts unchecked packet pointers toward
+  pkt_falls
+- [Low] bpf: pkt_range_falls() calls pkt_bytes_left() before checking
+  src->range
 --
 
-commit 7ff2efbeecf76cbee6d0e716c9aedf089bbe0e94
+commit 79819f69c5531e8e37808c02aeacde66bc516fc0
 Author: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 
-bpf: Relate two numbers that a jump compares
+bpf: Keep the difference of two pointers into one object
 
-This commit generalizes add_distance_equation() so inequality jumps
-between two scalars or two pointers into one object can create a
-difference equation, bounded by heuristics in needs_distance() and
-per-loop register masks from bpf_compute_live_registers().
+This commit records a linear equation for the subtraction of two pointers
+into the same object when a later unproven instruction depends on the
+result, and accelerates shrinking packet pointer ranges during widening
+joins in loops.
 
-> diff --git a/kernel/bpf/equation.c b/kernel/bpf/equation.c
-> index fce9cf09c4afb..082e0b92e5b17 100644
-> --- a/kernel/bpf/equation.c
-> +++ b/kernel/bpf/equation.c
+> diff --git a/kernel/bpf/join.c b/kernel/bpf/join.c
+> index 1383eb531567a..9b393c70e0513 100644
+> --- a/kernel/bpf/join.c
+> +++ b/kernel/bpf/join.c
 
 [ ... ]
 
-> +static bool needs_distance(struct bpf_verifier_env *env, const struct bp=
-f_insn *insn)
->  {
->  	const struct bpf_verifier_state *st =3D env->cur_state;
-> -	const struct bpf_xreg_equation *xreg_eq, *trip;
-> -	u32 i;
-> +	const struct bpf_reg_state *regs =3D st->frame[st->curframe]->regs;
-> +	const struct bpf_reg_state *dst =3D &regs[insn->dst_reg], *src =3D &reg=
-s[insn->src_reg];
-> +	const struct loop_stack_entry *e =3D bpf_top_loop(st->frame[st->curfram=
-e]);
-> +	bool has_rest =3D is_rest(st, insn->dst_reg) || is_rest(st, insn->src_r=
-eg);
-> +	u16 operands =3D BIT(insn->dst_reg) | BIT(insn->src_reg);
-> =20
-> -	xreg_eq =3D bpf_find_xreg_equation(&st->equations, bpf_reg_to_xreg(st, =
-rest));
-> -	if (!xreg_eq || xreg_eq->is_ptr || xreg_eq->coef > 0)
-> +	/* the range of the other operand shows it all */
-> +	if (tnum_is_const(dst->var_off) || tnum_is_const(src->var_off))
->  		return false;
-> -	for (i =3D 0; i < st->frame[st->curframe]->loop_stack_cnt; i++) {
-> -		trip =3D bpf_find_xreg_equation(&st->equations,
-> -					      bpf_xreg(st->curframe, BPF_XREG_TRIP + i));
-> -		if (trip && trip->sym =3D=3D xreg_eq->sym)
-> -			return false;
-> -	}
-> -	if (env->path_sensitive || bpf_xreg_in_data_deps(env, st, st->curframe,=
- len))
-> -		return true;
-> +	/* a distance to a number that is gone shows nothing */
-> +	if (!(number_is_used(env, insn, insn->dst_reg) &&
-> +	      number_is_used(env, insn, insn->src_reg)))
-> +		return false;
-> +	/*
-> +	 * low and high of a binary search: each trip gets both and changes the=
-m, so no trip
-> +	 * index bounds them, and nothing uses how far they are from each other.
-> +	 */
-> +	if (dst->type =3D=3D SCALAR_VALUE && e && !(operands & e->loop->sub_reg=
-s) &&
-> +	    !has_rest &&
-> +	    !(operands & ~(e->loop->def_regs &
-> +			   env->insn_aux_data[e->loop->header].live_regs_before)))
-> +		return false;
-> +	/*
-> +	 * The loop does not write the numbers: all trips go the same way, and =
-no copy needs it.
-> +	 * With rest =3D 64 - (a + b) there can be a and b and no copy.
-> +	 */
-> +	if (e && e->loop->kind =3D=3D BPF_LOOP_JUMPS &&
-> +	    !(e->loop->def_regs & operands) && !has_rest &&
-> +	    !reg_has_copy(env, insn->dst_reg) && !reg_has_copy(env, insn->src_r=
-eg))
-> +		return false;
-> +	if (env->path_sensitive ||
-> +	    bpf_xreg_in_data_deps(env, st, st->curframe, insn->dst_reg) ||
-> +	    bpf_xreg_in_data_deps(env, st, st->curframe, insn->src_reg))
-> +		return dst->type !=3D SCALAR_VALUE || !st->frame[st->curframe]->loop_s=
-tack_cnt ||
-> +		       bpf_find_xreg_equation(&st->equations,
-> +					      bpf_reg_to_xreg(st, insn->dst_reg)) ||
-> +		       bpf_find_xreg_equation(&st->equations,
-> +					      bpf_reg_to_xreg(st, insn->src_reg));
->  	env->imprecise |=3D !env->err;
->  	return false;
->  }
+> +static s64 pkt_range_falls(struct join *j, const struct bpf_reg_state *o=
+ld,
+> +			   const struct bpf_reg_state *src)
+> +{
+> +	const struct loop_stack_entry *top =3D bpf_top_loop(j->dst->frame[j->ds=
+t->curframe]);
+> +	s64 left =3D pkt_bytes_left(src);
 
 [Severity: Low]
-Can needs_distance() avoid scanning the equation tables when neither
-operand is in data_deps?
+Can pkt_bytes_left(src) underflow s64 here when src->range is negative?
 
-Before checking env->path_sensitive or bpf_xreg_in_data_deps(),
-needs_distance() calls number_is_used() and reg_has_copy(), which walk
-xreg_equations and sym_equations via for_each_xreg_equation() and
-for_each_sym_equation().  Both macros unconditionally charge
-BPF_COST_COPY times the table length against env->cost.
+Adding a [0, S64_MAX] scalar to a packet pointer leaves reg_smax(src) at
+S64_MAX, and a pkt > data_end branch calls mark_pkt_end() to set
+src->range to BEYOND_PKT_END (-2).  Since pkt_bytes_left(src) runs before
+the src->range < 0 check below, it computes (-2) - S64_MAX on that join.
 
-When neither operand is in data_deps (as in pass 0 when
-env->precision->data_deps is NULL) and env->imprecise or env->err is
-already set, needs_distance() always returns false and the
-env->imprecise update is a no-op, so those scans only inflate env->cost
-and per-loop budgets.
+Moving pkt_bytes_left(src) after the src->range < 0 check avoids the
+signed underflow and skips the subtraction on early-return paths.
 
-Checking env->path_sensitive || bpf_xreg_in_data_deps() first and
-returning early when neither holds and env->imprecise || env->err is
-already set would avoid the wasted scans and cost charges.
+> +
+> +	/* a join at the entry of a function has call_loop, that is not on the =
+stack */
+> +	if (!j->env->bypass_spec_v1 || src->type !=3D PTR_TO_PACKET || !top ||
+> +	    top->loop !=3D j->leftover_loop || !j->widen || old->range < 0 || s=
+rc->range < 0 ||
+> +	    left >=3D pkt_bytes_left(old))
+> +		return 0;
+> +	j->pkt_fell =3D true;
 
-[ ... ]
+[Severity: Low]
+Should old->range < 0 be old->range <=3D 0 so unchecked packet pointers do
+not count toward top->pkt_falls?
 
-> @@ -1423,13 +1495,12 @@ static void add_distance_equation(struct bpf_veri=
-fier_env *env, const struct bpf
->  	struct equation_pos pos =3D {};
->  	u8 op =3D BPF_OP(insn->code);
->  	bool is_ptr, is_eq =3D op =3D=3D BPF_JEQ || op =3D=3D BPF_JNE;
-> +	/* the first trip, or a trip that stands for all */
-> +	bool eq_in_loop =3D is_eq && e && !(e->peeled && e->trip);
-> =20
->  	if (op =3D=3D BPF_JSET || !compares_numbers(st, insn))
->  		return;
-> -	if (is_eq && (!e || (e->peeled && e->trip)))
-> -		return;
-> -	if (!is_eq && !tests_rest(env, insn->dst_reg, insn->src_reg) &&
-> -	    !tests_rest(env, insn->src_reg, insn->dst_reg))
-> +	if (!eq_in_loop && (is_eq || !needs_distance(env, insn)))
->  		return;
->  	bpf_equations_clean(env, st);
+When old->range and src->range are both 0, pkt_bytes_left() is
+-reg_smax().  If reg_smax(src) grows past reg_smax(old) during a widening
+join, left < pkt_bytes_left(old) is true and sets j->pkt_fell even though
+neither state had any checked bytes.
 
-[Severity: Medium]
-Does this call bpf_equations_clean() on every peeled trip of an
-inequality loop?
-
-Unlike eq_in_loop, needs_distance() does not skip peeled trips after
-trip 0, so a loop check like for (i =3D 0; i < n; i++) reaches
-bpf_equations_clean() on every peeled trip.  Loop-body updates clear
-eqs->normalized, so each trip runs the full normalize_equations() pass.
-
-That defeats the amortized cleaning in bpf_equations_before_insn(),
-only for bpf_find_next_diff() to find the difference equation already
-created on trip 0 and return without adding anything.  It inflates
-verification cost and the risk of hitting -E2BIG on peeled loops.
-
-Checking whether a difference equation already exists via
-bpf_xreg_expr() and bpf_find_next_diff() before calling
-bpf_equations_clean() would avoid these redundant normalizations.
+Because bpf_states_join() increments the loop-wide top->pkt_falls counter
+whenever j.pkt_fell is set, unchecked pointers can exhaust the 16-fall
+grace period early and cause other checked packet pointers in the same
+loop to lose half their remaining bytes prematurely.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226132126.9529=
-6-1-sebastian@sebastiandrazsky.com?part=3D7
+6-1-sebastian@sebastiandrazsky.com?part=3D8
