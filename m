@@ -1,108 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798326454;
-	b=TbxflL8mZE3PAq/2MllZU3xVt/iENdQVsHfF0laGAaKC4FKXrNYIuFJDnEf7Qohe0bsr
-	 1Wz8V9pY/aWdpXx9BjRwgra+e77PT/3r9vI5xXBg59XCppqAEDRh7Nlf5cYE7PDbUPUYe
-	 8vwQ/4fDTQGhdpHbEsZIf7qeeQ+VeXvjiVN6Y1tqv0O0q2T9ldTTTxEp0SZrWu7iUZua6
-	 Pr/iy0TkZWWBNpn1iRr6IMPFt76GMR2ykLrLXHR+5u+yirkKJBaXBvmFj3DqR2W+TPMBm
-	 FKqeMGh4+Qkv95qAfo32LQKjY35EadaXODA2uiVYUElsmUx4HT4QtYlu6FDLxCsT4kA==
+	t=1798326489;
+	b=uPMUJDji1u45UGNTRQP/3VS9+pqY0gUUxKLgbyVMpMAS9k7eKm4GRX3IoNLKi0yhqksj
+	 t0TGvO2BDeNvLZDCz333jcL8PXpc0JpfbqDTMmoN8jFSGORrA2H76tDqLngOaz2eXmhhQ
+	 kEd469cjhVrxBR15u02/6QVfgaiPLBrRM5PmMNosx5BphPpBHaKIdrO9at6metMvmv84h
+	 1Z1Odj3gY8JfGOsQ4tFDr+e/dhEN7gthY6wmJ04j7vofHBg48rbTrRZ2SPMHc6m4pkk/f
+	 mDai1xyD+19zB0eGb5pNmfplrEexXAEYpJGJLy0nGe01gmNUH7Lol7AJ25UKBjsqIDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798326454;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326489;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=oDUCwuZbSxHRgYEFAGY9g5ni8/zlMJkTzXtpWbMcNko=;
-	b=GK0qu5VUPM4I0MCVZC/qQ6DnpP1A2VN419TjCRXPFW44xKJa6wSuMpZi8Iz9Fqp3lpXx
-	 xyBxaPxZ0ZI4UKmJOBPdZEYqHm88zatFdlrrSgdFvfW1mJ23OgElHkGRTkuImlJaUcLyE
-	 nDpgVb3cbUz0X1RdEKvRSPWJZjDD11LZdqHBfgBtsIxIaxXaQQnC7fdvQEOo+z0XV81r1
-	 xBud2lCfVRN8jVTqzsUIy2tmguulr7QFkpxjovN4xH/cElYFLlDV+E+un84WXSTxNQ4KJ
-	 XXMwiaYnayef0eOr0RRKgWbFojVNGIVm3taXFYBHXLu5wjZ2kEOS/mzc+4cQyE7SsVw==
+	bh=nVxsaWlxDrbJ63NTg9A07nQRPEJwNQTyebGj3ATo0OY=;
+	b=M01dEQXQC+Zk2GvaaFqbAJt5/xG4NcGSPs3l/shcoYqONi6YcOK0a+Yfrxbh6VFM9JOv
+	 SQUzmnJz4a2SPVC//2ICkxWj7YPgyOnKW1scxxuMx+rzj36rPK0FIaRrzdR+OqT83L1hQ
+	 xFFTlb9u9jQvOfqRnw1GU+MmPTnf5HhrvHXiBT26TfCnBsGI7nXzA0/AZdYQ284Uozelg
+	 2WQZoxZT2qhslqI0x8FkZKM2lHLunSXvybVPi42UN9GuW3Kc7CkQMplRocuGDmbPJnqSh
+	 hFVyAh2eitAQ8fQsLEYG8Tc8uD4QzgnTsrO//YaxDgz4N8yaOWXZMeVckfN59C2BHpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sebastiandrazsky.com;
-	spf=pass smtp.mailfrom=sebastiandrazsky.com;
-	dkim=pass header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=Nh0UywBp;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcqJnryN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A9A606A31A
-	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 23:07:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0A9A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sebastiandrazsky.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sebastiandrazsky.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D682B606A31A;
+	Sat, 26 Dec 2026 23:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sebastiandrazsky.com header.i=@sebastiandrazsky.com header.a=rsa-sha256 header.s=google header.b=Nh0UywBp
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f14dee8137so1392569f8f.0
-        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 15:07:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sebastiandrazsky.com; s=google; t=1798326452; x=1798931252; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oDUCwuZbSxHRgYEFAGY9g5ni8/zlMJkTzXtpWbMcNko=;
-        b=Nh0UywBp2eeZXt9eKr/B3WdI6WFzr53ab90cqTBdo/kGjYCn8adMAn6cW3lCE8miD7
-         zfpoH8n2N8lAG9UVzEtC20VuVulYq0Z1Ej8DKjSxPUrviN/KuM/hum4hD9B+5hG7hl2O
-         t2/fhmOXeNYpHLkyLbqUTJwSKwC7nCxORPCjZ8sCsfHa/mv+EW4Rw13SbXDLw4+ei689
-         NFAUlpcPTRqA7g3TUWZSClsGlZ/cdVSagixqM2WNEX/TMwJmWYiSDnU0V6kjEzg01beB
-         dxIZJ8yu7Jwl4J580P+tPKfGI8Wws0MhpERRo9h1V8Mdfe665dkmhT+yQVJMu/hs4l63
-         F5VA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798326452; x=1798931252;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oDUCwuZbSxHRgYEFAGY9g5ni8/zlMJkTzXtpWbMcNko=;
-        b=bt/n8kem5f9fUg590Wv4Qf/JQl+JyZMUxmXVTFMFdJ0OtKPoERjKeUfIHJOFl4R1I2
-         jZaVbXU5DqtMqxXGXgF2dfizBXK6SQjhRLOEndG4GrAMX4FCsI+UcfIH8qzkB6tkytUw
-         KNJ8CYvXVxtmwmYwpBdE6GqYpw2SQNF+4896JpkLVGW3Rf7D5wwY0Ov7Ckv+e0qsoZUT
-         v/v2c1V6AvicDrEMEEG9Hxm1vUVcMLolhcA8Gg1ChALbYiswVDoS6ix4fk32VIxqHeOF
-         vUhBi8tyDY8rql3DkBMdMx9Ch5agEwnWiqepciNu+zrRpjfSDGpEIZqYx27jcQzJRvzJ
-         tmxQ==
-X-Gm-Message-State: AB4q+uGPgNk5TzKmjqts2BBb7vIldkWYGfEzRbTT9KG0Yxs8n4gfgWkO
-	UeDk1tA7jA5JEO24HAQnbCtdTpj5f7fY8xj9vpO2qAMvHB/rOHt9oJberXvyR6kOJFpG
-X-Gm-Gg: AZFdTZcZ8o1sOcJBj9tPS99mV8wo0Y++db8SdEeuCzt6vDdznZccKupqJuZzlLOc/4h
-	IR3s66tI0MmXByKeESUBiK3wjMFTg1tlz+l4E/HPnDT9OGViXxaKTmtSnDDcmCghP4+CR17rZ6k
-	12o2lSA2rvW86TfebMMrt6tZtCvE75nzIdwNBCTfh6htpzeq3srFX/9+Bjxjx9HOko5v5C0SUcQ
-	gV5qiXixD8Yj5eBowMjejN26+1nfsq5uqbdLGR5HIomJ96WbTBJ/2Tbit+L2Pxr0ENsYIUdxHMn
-	E+4LpkUOPL7wNU1joY+TPcFdUm1JH7rKxWhXkNEjCi8Ihy9qlFzy9/oDioCy2GqiLfQ+5xvgUsz
-	rOLgUtAIRwuq4fgF0knqB9F9HJ0VAXUEkadg/SvJIDt0lRRkSzLu6upVL8wB7JsuGI7K2TVrNGC
-	CFKDZIWU8O3RpMbQ2GuXLHrY4wNrdMj8mt/IAOncxvAvwhwpSg6Tj9OCx4SEuh9UZwN4/vYnZf2
-	t0SFXR6gP6GVDmW2c2MKsHxvHaO2EAUJ9hzJH99xTcu5vDJp+RobahGg9nweJQ4EsupJLxdG7oy
-	aINJA8uuNMCDoRo/Jcav1/R5hDvoewHnjVEPoTd5s07IpK6FcGnt6YjBW+RWT2L/RLgcEz/ROmP
-	FKBrfZhJggyVnUXEMwjOj9O2FneRsMECK5k+oZ0UQTToq8AnalqTpJ6ufTxHmwARMCNS7QQSx3j
-	0+rsVfbEAmfyFIPwk/lDByn2fN7vsLcmQUhtgve/1skYzO6j2D0O2TjAV4pb5iK2Hd2Nzbz1TXw
-	UWPp/KooeC+EyPpgQpUoz5UxTRfKa7Z20xYSWucjNTmQIZh
-X-Received: by 2002:a5d:5f83:0:b0:4eb:b329:ea72 with SMTP id ffacd0b85a97d-4f00ddf4d7fmr27441108f8f.21.1798326452169;
-        Sat, 26 Dec 2026 15:07:32 -0800 (PST)
-Received: from localhost.localdomain (h082218055176.host.wavenet.at. [82.218.55.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm35564898f8f.54.2026.12.26.15.07.29
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 15:07:31 -0800 (PST)
-From: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
-To: bot+bpf-ci@kernel.org
-Cc: bpf@vger.kernel.org,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	martin.lau@kernel.org,
-	mason@kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH bpf-next v2 15/15] bpf, docs: Describe the length of the packet in the equations
-Date: Sun, 27 Dec 2026 00:07:28 +0100
-Message-ID: <20261226230728.42052-1-sebastian@sebastiandrazsky.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <0a976276ba7dddc61b5276e1808e76636764fa843ca5fda423cb53432223890f@mail.kernel.org>
-References: <20261226132126.95296-1-sebastian@sebastiandrazsky.com> <20261226132126.95296-16-sebastian@sebastiandrazsky.com> <0a976276ba7dddc61b5276e1808e76636764fa843ca5fda423cb53432223890f@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcqJnryN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47451F000DA;
+	Sat, 26 Dec 2026 23:08:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798326489;
+	bh=nVxsaWlxDrbJ63NTg9A07nQRPEJwNQTyebGj3ATo0OY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jcqJnryN66uADx6ZdQqMDy8RH1izRAM+kFE4PoMeoR/0NRfFEKjDb3wWOC36/+VfP
+	 +4CQbHJreBmEzHFlH6FdtW7rHBWyO8JLN+SMClZKtOY+jgill3vVPBnYSvK0FUtc1x
+	 Dc+LiRULFI22YmC1wn5jU9MoKZqvepuhWVZeQrPmfKvX02qYGkPEWO6SUrpsq8gRG5
+	 TQrTgj29D8r/O9BsnH4f+HJmezxt9xij+lJDqVPE80RIAOhqxUnX1GpwUAJn/GahII
+	 MCydfJKocD/4qbzkpoz2TUXH5uXPfy//dDk5oTg5p46lMvW6qxewCm1tIxuZ9gOTZ7
+	 B/xUrD8FeK+VA==
+Date: Sat, 26 Dec 2026 15:08:08 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, Boris Pismenny
+ <borisp@nvidia.com>, <bpf@vger.kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman
+ <gal@nvidia.com>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Leon Romanovsky <leon@kernel.org>,
+ <linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>, Nils
+ Juenemann <nils.juenemann@gmail.com>, Nimrod Oren <noren@nvidia.com>, Saeed
+ Mahameed <saeedm@mellanox.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Tariq Toukan <tariqt@mellanox.com>,
+ William Tu <witu@nvidia.com>
+Subject: Re: [PATCH net] net/mlx5e: kTLS, Prevent RX offload from using
+ removed channels
+Message-ID: <20261226150808.3597bbc8@kernel.org>
+In-Reply-To: <20261218060934.2262413-1-tariqt@nvidia.com>
+References: <20261218060934.2262413-1-tariqt@nvidia.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -112,16 +70,22 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, 26 Dec 2026, bot+bpf-ci@kernel.org wrote:
-> Is this limit unconditional?  bpf_pkt_len_is_tracked() only tracks the
-> length when one allocation cannot exceed MAX_PKT_LEN:
+On Fri, 18 Dec 2026 08:09:34 +0200 Tariq Toukan wrote:
+> mlx5e_ktls_add_rx() takes the RX queue of the socket from
+> sk_rx_queue_get(), and uses it to index priv->channels.c[] and to set
+> up the TIR of the offload. The resync paths later index
+> priv->channels.c[] with the same stored queue. The queue is never
+> checked against the current number of channels:
 
-It is not, and the text should say so. The code is right: if the length is
-not tracked, nothing relies on the limit. v3 will add this to the paragraph:
+This fix looks highly unusual, could you spare a paragraph and explain
+what the internal/device requirements are? I'm guessing the device
+requires us to use the channel on which the packets are flowing?
+This should be moot after a restart?
+Are you also blocking RSS indir table changes?
 
-	If ``KMALLOC_MAX_SIZE`` is above 2^29, a packet can be longer, and
-	the verifier does not track the length.
-
-The table "Other limits" has the same gap, and v3 will correct it too.
+Other than that sashiko's last comment seems legit.
+-- 
+pw-bot: cr
