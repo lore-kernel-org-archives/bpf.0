@@ -1,61 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798252017;
-	b=JzVctPj4jzNIM1RxLXJ1UfMn+DUO1HOqrwAvIUprguwnkkLjrroEs4/94qlD1FM/hOPk
-	 jNmqnFsPqXgu7WtHR8Y/vQBSWoRHPvo3RQy4JKFTw2clFLJ7JuVMdQTvV2wpaF0/Alfzb
-	 i3fiwbKZJmgZg0Z/2jAA3Wc/0kIKd0QMZSwcwfm6U3w2+rrUgIY5GFHbnITOcZFyjKIss
-	 ltURGiLW4ijIxq3L5F0Qtfjm3pk3Fl32/G7c9Bm4I0B8Rzf7WNuiEUMRDCFMRlFtExmaS
-	 sGtGUwQ7skbYSy+K1P+zJn/liHltgcQVuHxFoCw+JCsyjGzLTmQcD/AbSEwA/GVo1dA==
+	t=1798260193;
+	b=HJspyVPqlmL3xw39IzsCPcOV1OXhiALz510w2CqJOilEF0KbwXhYWdoG8uoK3RYgfkkc
+	 xXOAzy5aiYBH29OagTEkoGAIBLyPaiQ77qz12b0t22hyM9W3igsLHg5VaP5ynyPsNUi2d
+	 uBcaIIIZXoOgba91SOJbwj5n4YC9WbLu04vHUgsF+CHTTT/sYJ4nay+QesU2f3yi2RWiQ
+	 nppVohUt45uPjQDd55Whbc5eRfP5RHEzoGO+uHO5eYcx+1XLjPb/Yno+RCYyh9Ex28JLT
+	 qRAlBY4Y5+96ncKnp0DI4Xq2TKgbRYJRDTMAdXD8GwvR5lVtglPPRuz54arkEyDweww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798252017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798260193;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=K492PE2SFC2A6CoUQTkOrUWQ/c6e4vorusYiOJ+FR+o=;
-	b=vpyvy0xdjz/HOQYYy3pRtFHwgIqOsjCeXGNkaVDt9DNLOTGc1r2syCwLHbSwLqHEnsxX
-	 +8XqUQoTuNDkOCNeqwqGl17gPNS0hn2NX2KJkuw568e1zxDwSMXAavKN8J0CrWxmbhoIP
-	 y01yyQRN0lrmFB8ykNAg2bu4QLGTUNH7i9vmhkA3bgOCpriEfYZgxgnNGHPvp1LLPTFqx
-	 O7Mh6jQxwt1tsaewBmrtFoC1Ige9K1vbxnRpilQwjZF7Z2KzE3/JVMZXRljZZAveIyTyh
-	 0jpzZkNiTA+5kgEOLS+/jVJmRrRpGouzswmGrGDJvxATUMwY9cmqBVsF40U5B03nKVg==
+	bh=96RDz/59/esGcR4jJGIF70gsxCYBkbLlpGC2+aps9UA=;
+	b=hiMnjbaYFJ3cZkAV3OtLNCseEo6W/LqBzbzpicBtK4CjsIGikX6ZsQhVnklwxG/DmMDh
+	 NHfwpmhyNfE3yIgRbkiR6bSlMttNUYFW8WQLcUuu1uow/EAa0GEq5dRJYCNe5hXrA01hY
+	 y8uqmPSadEqlPkbk5tR8dd67NYJpIDS8+84KDzveblZbcDkzzBAl03gAi7q7ottqXrpeX
+	 yqwqn98p9DT1fJJGoxiaHU3XOiN97c1fztC75wSEZGIlDW+30LYJcYatsg8w4WURX9rMX
+	 m0BtqQJcMj4URVU9g1LMNWHMT5n3i68A1bh0p4sa5eMvCCbl9BhOU4m8mRBahQLvP0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipvhecw+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jf7albN/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85110606A338;
-	Sat, 26 Dec 2026 02:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C92606A323;
+	Sat, 26 Dec 2026 04:43:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipvhecw+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C63651F000D9;
-	Sat, 26 Dec 2026 02:26:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf7albN/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03E5E1F000DA;
+	Sat, 26 Dec 2026 04:43:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798252017;
-	bh=K492PE2SFC2A6CoUQTkOrUWQ/c6e4vorusYiOJ+FR+o=;
+	s=k20260515; t=1798260193;
+	bh=96RDz/59/esGcR4jJGIF70gsxCYBkbLlpGC2+aps9UA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ipvhecw+zok2S9ooIs2qiodiKxPBFmjRcAqCT+fugeMNbWljbzvVsIwStSxxu4KmX
-	 q4jVT8zylGMlmkoYimxsRSoYS4T7Kx9FVgmyAJ/AaiPIExx2siilaWS4uAn0x9UgAq
-	 tqh0xTk+gA6UWnW9UPLFi98UAy9+rrivnr+SExW28XqMhu05nEc8Ppy42wgM9XSyYy
-	 VOfBD/z8ANIizLJ1Aj/z6y3xAPn7g2Qn/BmZbCfFS/MHeMdF35R8pBUXOC6Vfzls/W
-	 zzPWpop+ikiQKpNRFADrhkwuo2qw78y2dootpAvR0Ouj25iYhWFksbgfA+V5jMYwVe
-	 MbiT0AszN+Jkg==
-Subject: Re: [PATCH net v3 6/8] net: ethernet: mtk_eth_soc: update XDP without
- reopening the MAC
+	b=Jf7albN/vHvRh1LiLEY2XnLBaM6zO9JJrhUHaWBleMTZaEjBq5dWNF/ctVbkZlNxp
+	 JIPu+qorvzxyDxAlWqlhKtlrCHA/4h2LjEvC7vCr3KxMNzsglyba/XHSJo4GjQkySY
+	 0mZCfTIOexAmQNRpriJPgLnxjNKVPJwPELbSPo1zu30vJHQGG680ehdVebA9aJWN8v
+	 9SFgGDRJUxtyzs8v4RpjNM5ICxLkJZPy9RzvyPSEQuMdkyhbVNTcmKBSgkpdrg4u1Z
+	 6cZ1cheodVV8DFOUVPxCh54zmtqJhSWQ5KK7C/+1OIkIBhmU9phlaPHG+CoBfWPpGA
+	 pCb09cGV9wzPw==
+Subject: Re: [PATCH net v8 2/2] net: stmmac: fix MAC safety IRQ storm before
+ handler registration
 From: netdev-bot+sashiko@kernel.org
-To: dormancygrace@gmail.com
-Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+To: hongmei.xu@oss.qualcomm.com
+Cc: mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, brgl@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
  linux@armlinux.org.uk, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, sean.wang@mediatek.com, sr@denx.de,
- arinc.unal@arinc9.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mediatek@lists.infradead.org, john@phrozen.org, bpf@vger.kernel.org,
- igvtee@gmail.com, piotr@kubik.pl, linux-arm-kernel@lists.infradead.org
-Date: Sat, 26 Dec 2026 02:26:55 +0000
-Message-ID: <179825201539.179043.919453090716500531@kernel.org>
-In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-6-1d01af3e6104@gmail.com>
-References: <20261223-mtk-eth-resource-fixes-v3-6-1d01af3e6104@gmail.com>
+ john.fastabend@gmail.com, sdf@fomichev.me, fancer.lancer@gmail.com,
+ andrew@lunn.ch, netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ bpf@vger.kernel.org
+Date: Sat, 26 Dec 2026 04:43:11 +0000
+Message-ID: <179826019159.179043.10940432695822498270@kernel.org>
+In-Reply-To: <20261222-stmmac-safety-fixes-v8-2-b9c81659dd5d@oss.qualcomm.com>
+References: <20261222-stmmac-safety-fixes-v8-2-b9c81659dd5d@oss.qualcomm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,10 +72,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 12 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 (3) · Low: 3
+Critical: 0 · High: 0 · Medium: 10 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,283 +83,598 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] Attaching XDP no longer invalidates hardware-offloaded flows.
-- [Low] The commit message says "Detach succeeds even if the device has
-  subsequently changed MTU or HWLRO state." HWLRO state cannot change…
-- [Low] mtk_xdp_setup() now rejects every program on SoCs without a page
-  pool (NETSYS v1), but the shared mtk_netdev_ops still provides…
-- [Low] The new comment in mtk_create_page_pool() justifies
-  DMA_BIDIRECTIONAL with "A sibling MAC can enable XDP_TX while this…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but at this commit
-  eth->prog is one slot shared by all MACs, while the networking core…
-- [Medium] This problem wasn't introduced by this patch, but
-  mtk_rx_clean() calls dma_unmap_single(..., DMA_FROM_DEVICE) on every…
-- [Medium] This problem wasn't introduced by this patch, but native XDP
-  programs on this driver read the dummy NAPI device's ifindex from…
-- [Medium] This problem wasn't introduced by this patch, but a partial
-  mtk_rx_alloc() failure leaks memory.
+- [Medium] The commit message says safety interrupts are 'suppressed'
+  before request_irq() and across link-down/up.
+- [Medium] The commit message blames the IRQ storm on stale status
+  latched during boot that fires once request_irq() is called.
+- [Medium] The patch changes what an existing zero field in struct
+  stmmac_safety_feature_cfg means, and the existing platform…
+- [Medium] The RCWE-based write-back gating is applied to only one of the
+  four safety status registers, and the commit message gives no reason.
+- [Medium] The new XGMAC_RXFCEIE define (BIT(16) of
+  XGMAC_MTL_ECC_INT_ENABLE, dwxgmac2.h:290) contradicts the…
+- [Medium] The new drain of FuSa status registers now also runs from the
+  phylink mac_link_down() callback, and from mac_link_up() when…
+- [Medium] ECC checkers, data-path parity and FSM parity/timeout are now
+  switched off and back on at runtime while the datapath is live.
+- [Medium] net: stmmac: XDP reopen cycles IRQs without draining safety HW
+  or phylink
+- [Medium] net: stmmac: __stmmac_open() registers IRQs before
+  phylink_start() and NAPI
+- [Medium] net: stmmac: NULL safety_cfg skips status drain on link up
+- [Low] A patch tagged Fixes: 5c2215167d12 also carries unrelated feature
+  work.
+- [Low] net: stmmac: safety_feat_config() relies on fragile all-zero
+  sentinel checks
 
 --
 
-net: ethernet: mtk_eth_soc: update XDP without reopening the MAC
+net: stmmac: fix MAC safety IRQ storm before handler registration
 
-This commit always creates the shared page pools with bidirectional DMA
-mapping, so mtk_xdp_setup() can swap the XDP program with RCU instead of
-stopping and reopening the MAC. It also rejects native XDP on devices without
-a page pool, and skips the HWLRO and MTU checks on detach.
+This commit tries to fix a safety IRQ storm. It disables and drains the
+FuSa interrupt sources in stmmac_hw_setup() before request_irq(), turns
+safety features back on in stmmac_mac_link_up() and turns them off again
+in stmmac_mac_link_down().
 
-> Create page pools with bidirectional DMA mapping from the start
-> on NETSYS v2/v3. Program changes can then use RCU replacement
-> without stopping either MAC. Reject native XDP on devices
-> without a page pool. Detach succeeds even if the device has
-> subsequently changed MTU or HWLRO state.
+It also reworks the dwmac5 and dwxgmac3 safety_feat_config() helpers to
+add a disable path. On XGMAC it adds per-field gating and new RXF/SGF
+error counters. Finally, it reorders __stmmac_open() so that
+phylink_start() runs after request_irq().
 
-[Severity: Low]
-This isn't a bug in the code, but is the last sentence accurate?
-
-In drivers/net/ethernet/mediatek/mtk_eth_soc.c, eth->hwlro is assigned only
-once, in mtk_probe(), from fixed SoC capabilities:
-
-	eth->hwlro = MTK_HAS_CAPS(eth->soc->caps, MTK_HWLRO);
-
-so a device that accepted an attach can't gain HWLRO later.
-
-For the MTU, mtk_change_mtu() already rejects an oversized value while a
-program is set:
-
-	if (rcu_access_pointer(eth->prog) &&
-	    length > MTK_PP_MAX_BUF_SIZE) {
-		netdev_err(dev, "Invalid MTU for XDP mode\n");
-		return -EINVAL;
-	}
-
-The MTU case looks reachable only after a detach on a sibling MAC has cleared
-the shared eth->prog, which the message doesn't mention.
-
-Skipping the checks on detach still looks correct. Could the justification be
-reworded?
-
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index 5fb4631b2a4d6..f8d36e0271d33 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -1918,14 +1918,14 @@ static struct page_pool *mtk_create_page_pool(struct mtk_eth *eth,
->  		.pool_size = size,
->  		.nid = NUMA_NO_NODE,
->  		.dev = eth->dma_dev,
-> +		/* A sibling MAC can enable XDP_TX while this pool is live. */
-
-[Severity: Low]
-This isn't a bug, but should this comment in mtk_create_page_pool() cover more
-than sibling MACs?
-
-mtk_xdp_setup() no longer stops the MAC being configured, so that MAC can also
-go from no program to XDP_TX on a live pool. As written, the comment could
-suggest that DMA_FROM_DEVICE is safe on a system with a single MAC.
-
-Could it say that any MAC can attach a program without the pool being
-recreated?
-
-> +		.dma_dir = DMA_BIDIRECTIONAL,
+> MAC fault HW interrupt is enabled by default at power-on. Stale status
+> accumulated during boot asserts the HW interrupt line before the handler
+> is registered. When the safety IRQ is registered in stmmac_open() on
+> ifconfig up, the IRQ fires immediately. On a PREEMPT_RT system, ifconfig
+> is preempted continuously, leading to RCU stalls and a watchdog crash.
 
 [Severity: Medium]
-This is a pre-existing issue, but should mtk_rx_clean() in mtk_eth_soc.c skip
-its unmap when ring->page_pool is set?
+Is stale status really the whole root cause? The handler that
+request_irq() installs already reads and writes back every safety status
+register:
 
-The pool is created with PP_FLAG_DMA_MAP, so it owns the mapping and releases
-it later in __page_pool_unmap_netmem_dma(). On the last close or a reset,
-mtk_rx_clean() also unmaps every RX buffer:
+stmmac_safety_interrupt()
+  stmmac_safety_feat_interrupt()
+    dwxgmac3_safety_feat_irq_status()
+      dwxgmac3_handle_mac_err()  /* XGMAC_MAC_DPP_FSM_INT_STATUS */
+      dwxgmac3_handle_mtl_err()  /* XGMAC_MTL_ECC_INT_STATUS */
+      dwxgmac3_handle_dma_err()  /* XGMAC_DMA_ECC_INT_STATUS,
+                                    XGMAC_DMA_DPP_INT_STATUS */
 
-	dma_unmap_single(eth->dma_dev, ((u64)rxd->rxd1 | addr64),
-			 ring->buf_size, DMA_FROM_DEVICE);
-	mtk_rx_put_buff(ring, ring->data[i], false);
+dwmac5_safety_feat_irq_status() does the same for the dwmac5 registers.
 
-For page pool buffers, this is an extra unmap. The address is offset by
-MTK_PP_HEADROOM from the pool's mapping, and the size differs as well.
+The first invocation would clear a one-shot stale latch, so it isn't
+clear how that alone causes a storm. The new drain in stmmac_hw_setup()
+also runs after the DMA software reset in stmmac_init_dma_engine().
 
-With every pool now DMA_BIDIRECTIONAL, the direction also mismatches when no
-XDP program was ever attached.
+For a real storm, one of two things seems necessary. Either the
+condition keeps re-asserting, for example an FSM timeout while the link
+or clocks are down. Or stmmac_global_err() forms a loop: reset subtask,
+dev_close()/dev_open(), re-enable, fire again.
 
-If the buffers were bounced through swiotlb or mapped by an IOMMU, could this
-release a mapping that the pool still owns?
+Could the commit message say which mechanism actually drives the storm?
+That would show whether the fix is minimal or whether it hides a
+persistent hardware fault.
 
->  		.offset = MTK_PP_HEADROOM,
->  		.max_len = MTK_PP_MAX_BUF_SIZE,
->  	};
->  	struct page_pool *pp;
->  	int err;
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> index f1bb981cab7cd..36e1de772a1ac 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> @@ -202,8 +202,45 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
+>  	if (!asp)
+>  		return -EINVAL;
 >  
-> -	pp_params.dma_dir = rcu_access_pointer(eth->prog) ? DMA_BIDIRECTIONAL
-> -							  : DMA_FROM_DEVICE;
->  	pp = page_pool_create(&pp_params);
->  	if (IS_ERR(pp))
->  		return pp;
+> -	if (!safety_feat_cfg)
+> +	if (safety_feat_cfg) {
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, but do native XDP programs on this
-driver see the wrong ctx->ingress_ifindex?
+Should the NULL case skip the status drain?
 
-Right after this, mtk_create_page_pool() registers the shared RX queue against
-the dummy NAPI device:
+Only dwmac-intel, dwmac-mediatek and stmmac_pci allocate
+plat->safety_feat_cfg. Every in-tree XGMAC platform and the DT-based
+dwmac5 platforms, including dwmac-qcom-ethqos, pass NULL. On those,
+stmmac_mac_link_up() takes this else branch and unmasks the interrupts
+without clearing the ECC and DPP/FSM status registers first.
+dwmac5_safety_feat_config() has the same structure.
 
-	err = __xdp_rxq_info_reg(xdp_q, eth->dummy_dev, id,
-				 eth->rx_napi.napi_id, PAGE_SIZE);
+The earlier drain in stmmac_hw_setup() doesn't fully cover this. It runs
+before stmmac_mac_set(true), stmmac_start_all_dma(), the PTP/EST setup
+and phylink_start(), so status can still latch between there and link
+up.
 
-mtk_poll_rx() then builds each xdp_buff from that queue:
+On XGMAC, for example, the disable path masks XGMAC_DCEIE but none of
+the XGMAC_MTL_ECC_CONTROL bits it sets cover the descriptor cache
+checker. DMA activity before link up can still latch DCES/DAMS/DUES, and
+XGMAC_DCEIE is then set again unconditionally further down.
 
-	xdp_init_buff(&xdp, PAGE_SIZE, &ring->xdp_q);
+The XDP path is another way in. stmmac_xdp_release() calls
+netif_carrier_off() without disabling the safety features. If
+phylink_resolve() runs before stmmac_xdp_open() restores the carrier, it
+can call stmmac_mac_link_up() with no stmmac_mac_link_down() before it,
+so nothing has been drained.
 
-xdp_convert_ctx_access() in net/core/filter.c turns ingress_ifindex into a
-load of xdp->rxq->dev->ifindex. The program would then read the ifindex of
-eth->dummy_dev instead of the receiving MAC.
+In either case the safety IRQ fires on link up for an old event. That
+logs a misleading error, and if the error is uncorrectable,
+stmmac_global_err() resets the adapter for no good reason.
 
-mtk_poll_rx() knows the real netdev, but passes it only to mtk_xdp_run(). Can
-a program that branches on ingress_ifindex take the wrong branch here?
-
-> @@ -3815,35 +3815,18 @@ static int mtk_xdp_setup(struct net_device *dev, struct bpf_prog *prog,
->  	struct mtk_mac *mac = netdev_priv(dev);
->  	struct mtk_eth *eth = mac->hw;
->  	struct bpf_prog *old_prog;
-> -	bool need_update;
->  
-> -	if (eth->hwlro) {
-> -		NL_SET_ERR_MSG_MOD(extack, "XDP not supported with HWLRO");
-> +	if (prog && (eth->hwlro || !mtk_page_pool_enabled(eth))) {
-> +		NL_SET_ERR_MSG_MOD(extack, "XDP unavailable on this device");
->  		return -EOPNOTSUPP;
->  	}
-
-[Severity: Low]
-Does an XDP attach with no mode flag now fail on NETSYS v1 instead of using
-generic XDP?
-
-With this check, mtk_xdp_setup() rejects every program on SoCs without a page
-pool, but the shared mtk_netdev_ops in mtk_eth_soc.c still sets .ndo_bpf for
-them. When no mode flag is given, dev_xdp_mode() in net/core/dev.c looks only
-at whether ndo_bpf is present:
-
-	return dev->netdev_ops->ndo_bpf ? XDP_MODE_DRV : XDP_MODE_SKB;
-
-The core picks native mode, gets -EOPNOTSUPP, and dev_xdp_attach() has no
-fallback to SKB mode.
-
-Would a separate netdev_ops without ndo_bpf for v1 let the core choose SKB
-mode?
+The commit message says the skip is deliberate, but doesn't explain why
+NULL should differ from a cfg with every field set, which does drain at
+the same point. Could both helpers select all_safety_feats first and
+then run the same disable/drain sequence for everyone?
 
 [ ... ]
 
-> -	need_update = !!eth->prog != !!prog;
-> -	if (netif_running(dev) && need_update)
-> -		mtk_stop(dev);
-> -
+> +		/* 2. Disable FSM parity/timeout and DPP */
+> +		if (asp > 0x1) {
+> +			value = readl(ioaddr + MAC_FSM_CONTROL);
+> +			value &= ~(PRTYEN | TMOUTEN);
+> +			writel(value, ioaddr + MAC_FSM_CONTROL);
+> +
+> +			value = readl(ioaddr + MTL_DPP_CONTROL);
+> +			value &= ~(EPSI | EDPP);
+> +			writel(value, ioaddr + MTL_DPP_CONTROL);
 
 [Severity: Medium]
-Can a newly attached XDP program now miss flows that were already offloaded to
-hardware?
+Does this change what a zero field in struct stmmac_safety_feature_cfg
+means for existing platforms?
 
-On NETSYS v2/v3, ingress goes through the PPE. From the driver's PPE design,
-flows in bind state appear to be forwarded in hardware without reaching
-mtk_poll_rx()->mtk_xdp_run(). This was not tested on hardware.
+Before this patch, dwmac5_safety_feat_config() only OR'ed bits in. A zero
+field left the register at its reset or firmware value:
 
-Before this patch, attaching a program while this MAC was the only DMA user
-went through:
+	if (safety_feat_cfg->edpp)
+		value |= EDPP;
 
-  mtk_xdp_setup()
-    mtk_stop()
-      mtk_ppe_stop()
+Now this block runs first for any non-NULL cfg. That includes the enable
+call from stmmac_mac_link_up() with plat->safety_feat_cfg. Afterwards,
+only fields set to 1 are turned back on.
 
-and mtk_ppe_stop() in mtk_ppe.c invalidated every entry:
+ehl_common_data(), tgl_common_data() and adln_common_data() in
+dwmac-intel.c set these fields to zero:
 
-	for (i = 0; i < MTK_PPE_ENTRIES; i++) {
-		struct mtk_foe_entry *hwe = mtk_foe_get_entry(ppe, i);
+	plat->safety_feat_cfg->epsi = 0;
+	plat->safety_feat_cfg->edpp = 0;
+	plat->safety_feat_cfg->prtyen = 0;
+	plat->safety_feat_cfg->tmouten = 0;
 
-		hwe->ib1 = FIELD_PREP(MTK_FOE_IB1_STATE,
-				      MTK_FOE_STATE_INVALID);
-	}
+On those parts, wouldn't data path parity and FSM parity/timeout now be
+forced off on every hw_setup and link cycle, rather than left at their
+default? Whether protection is actually reduced depends on the reset
+values of these bits, which I couldn't confirm.
 
-mtk_open() then cleared the table. In the RX path, mtk_poll_rx() calls
-mtk_ppe_check_skb() only after XDP_PASS, so dropped flows were not bound again
-that way.
+The field comments in include/linux/stmmac.h still say "enable ...",
+even though zero now means "force off".
 
-mtk_xdp_setup() now only swaps the program pointer. With flow offload enabled
-and an active bound flow, would an XDP_DROP program have no effect on that
-flow for as long as its traffic keeps it bound?
+The two implementations now also read the struct differently.
+dwxgmac3_safety_feat_config() gates RPCEIE/ECEIE/RXCEIE/TXCEIE/TCEIE on
+the fields. dwmac5_safety_feat_config() still sets them unconditionally,
+so tgl/adln with mrxpee = 0 still get RPCEIE on dwmac5.
 
-Could the FOE entries and the PPE cache be invalidated when a program is first
-attached, without stopping the MAC?
+No existing initializer sets the new mrxfee and hdmaee fields. A future
+XGMAC glue driver that copies the current pattern would silently disable
+RXF and HDMA ECC.
 
->  	old_prog = rcu_replace_pointer(eth->prog, prog, lockdep_rtnl_is_held());
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> index f8ab347f7b5b9..c7bb4d3d215cb 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
 
-[Severity: High]
-This is a pre-existing issue, but can an XDP operation on one MAC replace or
-remove the program of a sibling MAC?
+[ ... ]
 
-mtk_xdp_setup() is called for one netdev, but eth->prog is a single slot
-shared by all MACs. mtk_xdp_run() in mtk_eth_soc.c uses it for packets from
-any of them:
-
-	prog = rcu_dereference(eth->prog);
-
-The networking core tracks attachment per net_device, so the checks in
-dev_xdp_attach() in net/core/dev.c cover only the requested netdev and can't
-protect a sibling.
-
-Attaching on one MAC runs that program on every MAC's traffic and displaces a
-sibling's program. Detaching on one MAC disables XDP on all of them, while the
-core still reports the sibling's program as attached.
-
-This is fixed by the next patch in the series, "net: ethernet: mtk_eth_soc:
-keep XDP programs per MAC", which moves the pointer to mac->prog.
-
-> -
-> -	if (netif_running(dev) && need_update) {
-> -		int err;
-> -
-> -		err = mtk_open(dev);
+>  #define XGMAC_MTL_ECC_INT_ENABLE	0x000010c8
+> +#define XGMAC_RXFCEIE			BIT(16)
+>  #define XGMAC_RPCEIE			BIT(12)
+>  #define XGMAC_ECEIE			BIT(8)
+>  #define XGMAC_RXCEIE			BIT(4)
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, and the patch removes one caller
-that could reach it, but does a partial mtk_rx_alloc() failure leak ring->data
-and the RX buffers?
+Is BIT(16) the right bit for the RXF correctable error enable?
 
-The failure path in mtk_eth_soc.c is:
+Each existing enable uses the same bit as its status bit in
+XGMAC_MTL_ECC_INT_STATUS:
 
-  mtk_open()
-    mtk_start_dma()
-      mtk_dma_init()
-        mtk_rx_alloc()     <- fails under memory pressure
-      mtk_dma_free()
-        mtk_rx_clean()
+  TXCEIE BIT(0)  / TXCES
+  RXCEIE BIT(4)  / RXCES
+  ECEIE  BIT(8)  / ECES
+  RPCEIE BIT(12) / RPCES
 
-mtk_rx_clean() frees ring->data only when ring->dma is also set:
+Later in this patch, dwxgmac3_mtl_errors[] puts the new status bits
+here:
 
-	if (ring->data && ring->dma) {
-		for (i = 0; i < ring->dma_size; i++) {
+	{ true, "SCES", "MTL SGF GCL Memory Correctable Error" }, /* 16 */
+	...
+	{ true, "RXFCES", "MAC RXF Memory Correctable Error" }, /* 20 */
 
-If the page pool or descriptor ring allocation fails, ring->dma is NULL and
-ring->data is not freed.
+By that pairing, the RXF correctable enable would be BIT(20) and BIT(16)
+would be the SGF GCL enable.
 
-If a buffer allocation fails on the first open, ring->dma_size is still 0,
-because mtk_rx_alloc() sets it only after the fill loop completes:
+dwxgmac3_safety_feat_config() always sets XGMAC_RXFCEIE on XGMAC. No
+XGMAC platform passes a cfg, and all_safety_feats has mrxfee = 1.
 
-	ring->dma_size = rx_dma_size;
+If the table is right, this unmasks SGF GCL correctable errors and never
+unmasks the RXF ones. If the header is right, RXF errors are counted as
+SCES and the RXFCES counter never moves.
 
-The cleanup loop then releases none of the buffers already allocated, and the
-descriptor ring is freed with size 0. Any page pool pages lost this way also
-stay in flight and delay the release of the pool.
+Which one matches the databook?
 
-> -		if (err) {
-> -			rcu_assign_pointer(eth->prog, old_prog);
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index c43e8c597a09c..cd19210258fb3 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> @@ -684,10 +684,12 @@ static void dwxgmac3_handle_mac_err(struct net_device *ndev,
+>  				    void __iomem *ioaddr, bool correctable,
+>  				    struct stmmac_safety_stats *stats)
+>  {
+> +	bool w1c = !!(readl(ioaddr + XGMAC_MAC_CSR_SW_CTRL) & XGMAC_RCWE);
+>  	u32 value;
+>  
+>  	value = readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
+> -	writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
+> +	if (w1c)
+> +		writel(value, ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
+
+[Severity: Medium]
+Why does only XGMAC_MAC_DPP_FSM_INT_STATUS get the RCWE gate?
+
+The other three status registers are still written back
+unconditionally:
+
+  XGMAC_MTL_ECC_INT_STATUS in dwxgmac3_handle_mtl_err()
+  XGMAC_DMA_ECC_INT_STATUS and XGMAC_DMA_DPP_INT_STATUS in
+  dwxgmac3_handle_dma_err()
+
+The new drain in dwxgmac3_safety_feat_config() does the same, and dwmac5
+has no RCWE handling at all.
+
+Writing back the value just read is a no-op in clear-on-read mode. In
+write-1-to-clear mode it clears exactly the bits that were read. So the
+old unconditional write-back already worked in both modes.
+
+RCWE resets to 0, so by default the MAC DPP/FSM status is now never
+written back. Two cases look risky:
+
+  - an XGMAC/XLGMAC revision sharing this code needs a write to clear
+    this register regardless of RCWE
+  - 0x290 is not MAC_CSR_SW_Ctrl on some core
+
+In either case, wouldn't the safety IRQ stay asserted and
+stmmac_global_err() reset the device every time? That is the same storm
+this patch is trying to fix.
+
+Also, the new XGMAC_MAC_CSR_SW_CTRL define sits inside the MTL register
+block in dwxgmac2.h.
+
+> @@ -710,13 +712,13 @@ static const struct dwxgmac3_error_desc dwxgmac3_mtl_errors[32]= {
+>  	{ true, "RPAMS", "MTL RX Parser Memory Address Mismatch Error" },
+>  	{ true, "RPUES", "MTL RX Parser Memory Error" },
+>  	{ false, "UNKNOWN", "Unknown Error" }, /* 15 */
+> -	{ false, "UNKNOWN", "Unknown Error" }, /* 16 */
+> -	{ false, "UNKNOWN", "Unknown Error" }, /* 17 */
+> -	{ false, "UNKNOWN", "Unknown Error" }, /* 18 */
+> +	{ true, "SCES", "MTL SGF GCL Memory Correctable Error" }, /* 16 */
+> +	{ true, "SAMS", "MTL SGF GCL Memory Address Mismatch Error" }, /* 17 */
+> +	{ true, "SUES", "MTL SGF GCL Memory Uncorrectable Error" }, /* 18 */
+>  	{ false, "UNKNOWN", "Unknown Error" }, /* 19 */
+> -	{ false, "UNKNOWN", "Unknown Error" }, /* 20 */
+> -	{ false, "UNKNOWN", "Unknown Error" }, /* 21 */
+> -	{ false, "UNKNOWN", "Unknown Error" }, /* 22 */
+> +	{ true, "RXFCES", "MAC RXF Memory Correctable Error" }, /* 20 */
+> +	{ true, "RXFAMS", "MAC RXF Memory Address Mismatch Error" }, /* 21 */
+> +	{ true, "RXFUES", "MAC RXF Memory Uncorrectable Error" }, /* 22 */
+
+[Severity: Low]
+This isn't a bug, but this patch has a Fixes: tag and also adds new
+features:
+
+  - new mrxfee/hdmaee fields in include/linux/stmmac.h
+  - new XGMAC register and bit definitions
+  - the newly enabled XGMAC_RXFCEIE interrupt
+  - six new ethtool -S counters here (SCES, SAMS, SUES, RXFCES, RXFAMS,
+    RXFUES)
+
+It also changes XGMAC per-field semantics, log levels, RCWE handling in
+the IRQ handler and the order of __stmmac_open(). The commit message
+lists all of this under "Additional changes".
+
+Could this be split, so the IRQ storm fix can go to net and stable on
+its own and the new interrupt sources, struct fields and counters go to
+net-next?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 39a65e9753ab9..74f8eafc035bf 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -1085,11 +1085,32 @@ static int stmmac_mac_finish(struct phylink_config *config, unsigned int mode,
+
+[ ... ]
+
+>  static void stmmac_mac_link_down(struct phylink_config *config,
+>  				 unsigned int mode, phy_interface_t interface)
+>  {
+>  	struct stmmac_priv *priv = netdev_priv(to_net_dev(config->dev));
+>  
+> +	stmmac_safety_feat_configuration(priv, false);
+> +
+>  	stmmac_mac_set(priv, priv->ioaddr, false);
+
+[Severity: Medium]
+Can this drain race with the safety IRQ handler?
+
+The safety IRQ is registered by the time this runs.
+stmmac_mac_link_down() is called from the phylink resolve worker, and
+also from phylink_stop() in __stmmac_release(), which runs before
+stmmac_free_irq().
+
+The disable path reads and writes back the same status registers that
+the IRQ handler clears. That is stmmac_safety_interrupt(), or
+stmmac_interrupt() when sfty_irq <= 0. Nothing serializes the two paths:
+
+CPU1 (safety IRQ)
+dwxgmac3_safety_feat_irq_status()
+    mtl = readl(ioaddr + XGMAC_MTL_SAFETY_INT_STATUS); /* MEUIS set */
+
+CPU0 (link down)
+stmmac_mac_link_down()
+  stmmac_safety_feat_configuration(priv, false)
+    dwxgmac3_safety_feat_config()
+        value = readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS);
+        writel(value, ioaddr + XGMAC_MTL_ECC_INT_STATUS);
+
+CPU1
+    dwxgmac3_handle_mtl_err()
+        value = readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS); /* now 0 */
+
+CPU1 then logs nothing and updates no sstats counter. It still reports
+an uncorrectable error, so stmmac_global_err() resets the device with no
+recorded cause.
+
+The same drain also runs from stmmac_mac_link_up() when
+plat->safety_feat_cfg is non-NULL (dwmac-intel, dwmac-mediatek,
+stmmac_pci).
+
+Doesn't this throw away real pending safety errors on every link
+transition? The stated purpose of the drain is only to clear stale
+status before request_irq().
+
+> @@ -1199,6 +1220,8 @@ static void stmmac_mac_link_up(struct phylink_config *config,
+>  
+>  	if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
+>  		stmmac_hwtstamp_correct_latency(priv, priv);
+> +
+> +	stmmac_safety_feat_configuration(priv, true);
+>  }
+
+[Severity: Medium]
+Does the XDP reopen path need the same treatment?
+
+stmmac_xdp_set_prog() on a running interface calls stmmac_xdp_release()
+and then stmmac_xdp_open(). Neither goes through stmmac_hw_setup(),
+phylink_stop()/phylink_start() or stmmac_safety_feat_configuration().
+
+With the link up, stmmac_mac_link_up() has already armed the safety
+interrupts, and they stay armed across the whole sequence:
+
+stmmac_xdp_set_prog()
+  stmmac_xdp_release()
+    stmmac_free_irq()       /* safety sources still enabled */
+    stmmac_stop_all_dma()
+    stmmac_mac_set(false)
+  stmmac_xdp_open()
+    stmmac_mac_set(true)
+    stmmac_start_all_dma()
+    stmmac_request_irq()    /* no mask or drain before this */
+
+A fault latched in that window fires as soon as the handler is
+registered, which is the situation the commit message sets out to fix.
+On a shared line it can also fire with no stmmac handler to claim it. If
+stmmac_request_irq() fails in stmmac_xdp_open(), the sources stay armed
+with no handler at all.
+
+That gap predates this patch, but the new call here adds another way to
+hit it. phylink stays active during the XDP reopen, and
+phylink_resolve() runs from a workqueue without holding rtnl_lock. A
+link-up at the wrong moment can therefore call stmmac_mac_link_up() and
+arm the safety interrupts between stmmac_xdp_release() and
+stmmac_request_irq().
+
+Should stmmac_xdp_release() disable the safety features before freeing
+the IRQs, with stmmac_xdp_open() draining before stmmac_request_irq()
+and re-enabling afterwards? That alone would not close the race with
+phylink_resolve(), so how would you serialize the two?
+
+[Severity: Medium]
+Is it safe to switch the ECC checkers, data path parity and FSM
+parity/timeout off and on while the datapath is live?
+
+Before this patch, they were programmed once in stmmac_hw_setup(): after
+the DMA software reset, and before stmmac_mac_set(true) and
+stmmac_start_all_dma().
+
+Now stmmac_mac_link_down() disables them before stmmac_mac_set(false),
+while DMA is still running. This call turns them back on as the last
+step, after stmmac_mac_set(true), when frames may already be in the MTL
+FIFOs.
+
+__stmmac_open() also runs stmmac_setup_est() after stmmac_hw_setup() has
+disabled the EST/GCL ECC. So the GCL can be written while ECC is off.
+
+Suppose clearing these bits also stops ECC or parity generation. Could
+data written while protection was off, or an FSM caught mid-transaction,
+then trip the re-armed checkers? Those errors are uncorrectable, so
+stmmac_global_err() would reset the device, possibly on every link flap.
+I couldn't confirm how the hardware behaves here.
+
+[ ... ]
+
+> @@ -3734,8 +3749,10 @@ static int stmmac_hw_setup(struct net_device *dev)
+>  			return ret;
+>  	}
+>  
+> -	/* Initialize Safety Features */
+> -	stmmac_safety_feat_configuration(priv);
+> +	/* Disable and drain FuSa HW before IRQ registration to prevent
+> +	 * a default-enabled safety IRQ storm during request_irq().
+> +	 */
+> +	stmmac_safety_feat_configuration(priv, false);
+
+[Severity: Medium]
+The commit message says this suppresses safety interrupts. Doesn't it
+also switch off the protection itself?
+
+On dwmac5, the disable path clears:
+
+  - TSOEE/MRXPEE/MESTEE/MRXEE/MTXEE in MTL_ECC_CONTROL
+  - PRTYEN/TMOUTEN in MAC_FSM_CONTROL
+  - EPSI/EDPP in MTL_DPP_CONTROL
+
+On XGMAC, it sets the MTXED/MRXED/MGCLED/MRXPED/TSOED/HDMAED/RXFED
+checker disable bits in XGMAC_MTL_ECC_CONTROL, and also sets
+XGMAC_DPP_DISABLE:
+
+	value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
+	value |= XGMAC_DPP_DISABLE;
+	writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
+
+stmmac_hw_setup() then enables the MAC and starts DMA with protection
+off. The only place that turns it back on is stmmac_mac_link_up(), and
+stmmac_mac_link_down() turns it off again. Memory and parity errors in
+those windows are neither detected nor counted in the ethtool safety
+stats.
+
+stmmac_mac_link_up() can also return before reaching the new enable
+call:
+
+	default:
+		netdev_err(priv->dev,
+			   "unsupported speed %s on %s, leaving the MAC disabled\n",
+			   phy_speed_to_str(speed), phy_modes(interface));
+		return;
+
+An ASP-capable platform whose carrier never comes up, or that hits this
+return, now runs with ECC/DPP/FSM protection off. Before this patch it
+was on.
+
+Is that intended? If so, could the commit message describe it?
+
+[ ... ]
+
+> @@ -1085,11 +1085,32 @@ static int stmmac_mac_finish(struct phylink_config *config, unsigned int mode,
+>  	return 0;
+>  }
+>  
+> +static void stmmac_safety_feat_configuration(struct stmmac_priv *priv, bool en)
+> +{
+> +	if (priv->dma_cap.asp) {
+> +		if (en) {
+> +			netdev_dbg(priv->dev, "Enabling Safety Features\n");
+> +			stmmac_safety_feat_config(priv, priv->ioaddr, priv->dma_cap.asp,
+> +						  priv->plat->safety_feat_cfg);
+> +		} else {
+> +			struct stmmac_safety_feature_cfg disable_cfg = {};
+> +
+> +			netdev_dbg(priv->dev, "Disabling Safety Features\n");
+> +			stmmac_safety_feat_config(priv, priv->ioaddr,
+> +						  priv->dma_cap.asp, &disable_cfg);
+> +		}
+> +	} else {
+> +		netdev_dbg(priv->dev, "No Safety Features support found\n");
+> +	}
+> +}
+> +
+>  static void stmmac_mac_link_down(struct phylink_config *config,
+>  				 unsigned int mode, phy_interface_t interface)
+>  {
+>  	struct stmmac_priv *priv = netdev_priv(to_net_dev(config->dev));
+>  
+> +	stmmac_safety_feat_configuration(priv, false);
+> +
+>  	stmmac_mac_set(priv, priv->ioaddr, false);
+>  	if (priv->dma_cap.eee)
+>  		stmmac_set_eee_pls(priv, priv->hw, false);
+
+[Severity: Low]
+This isn't a bug, but could the disable request be passed explicitly
+instead of being encoded as an all-zero struct?
+
+stmmac_safety_feat_configuration() already has a bool en, but it drops
+that information and passes a zeroed disable_cfg. The callbacks then
+have to work out what was meant from a single pointer with three
+meanings:
+
+  NULL                   skip disable/drain, enable everything
+  non-NULL, all zero     disable/drain, return early
+  non-NULL, some set     disable/drain, enable the selected fields
+
+To detect the second case, dwmac5_safety_feat_config() and
+dwxgmac3_safety_feat_config() each open-code a list of field checks. The
+lists already differ: dwmac5 tests 9 fields and leaves out mrxfee and
+hdmaee, while dwxgmac3 tests 10 and leaves out epsi. Anyone adding a
+field to struct stmmac_safety_feature_cfg has to remember to update
+them. If they forget, a cfg that sets only the new field is silently
+treated as a disable request.
+
+The safety_feat_config callback is private to the driver, with two
+implementations and one call site. Would a bool enable argument, or a
+separate disable callback, work here? Either would remove both field
+lists.
+
+[ ... ]
+
+> @@ -4226,14 +4243,14 @@ static int __stmmac_open(struct net_device *dev,
+>  
+>  	stmmac_init_coalesce(priv);
+>  
+> -	phylink_start(priv->phylink);
 > -
-> -			return err;
-> -		}
-> -	}
+> -	stmmac_vlan_restore(priv);
 > -
->  	if (old_prog)
->  		bpf_prog_put(old_prog);
->
+>  	ret = stmmac_request_irq(dev);
+>  	if (ret)
+>  		goto irq_error;
+>  
+> +	phylink_start(priv->phylink);
+> +
+> +	stmmac_vlan_restore(priv);
+> +
+>  	stmmac_enable_all_queues(priv);
+>  	netif_tx_start_all_queues(priv->dev);
+>  	stmmac_enable_all_dma_irq(priv);
+
+[Severity: Medium]
+Can this reorder lose an RX notification on older cores?
+
+stmmac_hw_setup() has already enabled the MAC and started DMA by this
+point. With stmmac_request_irq() moved up, dev->irq is now live across
+all of phylink_start() and stmmac_vlan_restore(), while NAPI is still
+disabled and the DMA interrupts are still masked. phylink_start() can
+sleep in PHY/PCS setup and also kicks off phylink_resolve(), so this
+window is much longer than before.
+
+In single-IRQ mode the line is requested with IRQF_SHARED. Another
+device on the line, or a MAC/PCS/LPI interrupt, can then get us here:
+
+stmmac_interrupt()
+  stmmac_dma_interrupt()
+    stmmac_napi_check()
+      dwmac_dma_interrupt()
+        writel((intr_status & 0x1ffff), ioaddr + DMA_STATUS);
+
+On DWMAC_CORE_GMAC and DWMAC_CORE_MAC100, that write clears
+DMA_STATUS_RI even though DMA_INTR_ENA_RIE is not set, and handle_rx is
+not returned. If a frame was already received into the ring during link
+bring-up, its RX status is gone and NAPI is never scheduled for it. The
+frame then sits there until another one arrives.
+
+dwmac4_dma_interrupt() and dwxgmac2_dma_interrupt() mask the clear with
+intr_en, so they don't lose the event. They can still bump
+rx_normal_irq_n/tx_normal_irq_n while NAPI is disabled.
+
+I can see why the handler must be registered before
+stmmac_mac_link_up() arms the safety interrupts. But could
+phylink_start() go last instead, after stmmac_enable_all_queues() and
+stmmac_enable_all_dma_irq()? stmmac_resume() already uses that order: it
+restores VLANs and enables the queues and DMA IRQs before calling
+phylink_resume(). Is there a reason __stmmac_open() can't do the same?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-stmmac-safety-fixes-v8-0-b9c81659dd5d%40oss.qualcomm.com
