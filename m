@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798252021;
-	b=14Kp7gT9rkNRzDqc7gvoxyrMUaNmnME/TRycGjZn6BpDxipI3xONldSkRJ6S6wh+KzHr
-	 z1CIEeUGSgUwzgAAFSwsqPjrOcxnGDjEopfNYk0Iw9KXHj8QZZT4TvL3EFv6bn7M/UZyb
-	 ZKXwKwtM7JeMJpNrQaiBeertCpBPeBxJ7q+oJd0tRpquZKHmxLRjFkwKnAHwxn6sACL67
-	 Y0SgnCVWd25znTwI+Hfbo4GeF2p5uCdBGB8IdRbv8vAIbf6/3uJmha883G4lS1/uFcODn
-	 Gj5Wp6DCSCtt8kJ6wrin3vhDYsCvKTE0hMp8vMrbCFBSTBlzSaecFi8z6lHiNTdFoww==
+	t=1798252017;
+	b=JzVctPj4jzNIM1RxLXJ1UfMn+DUO1HOqrwAvIUprguwnkkLjrroEs4/94qlD1FM/hOPk
+	 jNmqnFsPqXgu7WtHR8Y/vQBSWoRHPvo3RQy4JKFTw2clFLJ7JuVMdQTvV2wpaF0/Alfzb
+	 i3fiwbKZJmgZg0Z/2jAA3Wc/0kIKd0QMZSwcwfm6U3w2+rrUgIY5GFHbnITOcZFyjKIss
+	 ltURGiLW4ijIxq3L5F0Qtfjm3pk3Fl32/G7c9Bm4I0B8Rzf7WNuiEUMRDCFMRlFtExmaS
+	 sGtGUwQ7skbYSy+K1P+zJn/liHltgcQVuHxFoCw+JCsyjGzLTmQcD/AbSEwA/GVo1dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798252021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798252017;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=RIGE7UaWJPM2m8a5gvugk70ru7fPd2JwOEm7dD5GgSc=;
-	b=5FyVPcE6faa6qPG2JCelfA8ALMwIjPLqncD9CbCDFMq9NIytidGj0m8tl57v6aQbuCXg
-	 z1UM/c+C/vGxkrUk9hJz18gpGLLvgFF2fk0gWX2383WrFTIJOenOfc6ZF/gd1PokTOIzQ
-	 lTTljpZdTnhkc+oKU35vAiSDtXPz7+cBSiuZcO3zZ4fqqogctR2oc8jyb6mbilXoWuG1o
-	 p2uEPgjUynseZfUkt+ZD0MyEJ2wOulajfNG6BZ0NL+jXXc8T+8n4TTbvWeVU3tNzmAmHv
-	 yCAS0RoZWOHIPelnV3Jgh3rSChVer7GlgLTG0iDKu7Kj6LnXzXBWnM8Ofv7nu+qgQtQ==
+	bh=K492PE2SFC2A6CoUQTkOrUWQ/c6e4vorusYiOJ+FR+o=;
+	b=vpyvy0xdjz/HOQYYy3pRtFHwgIqOsjCeXGNkaVDt9DNLOTGc1r2syCwLHbSwLqHEnsxX
+	 +8XqUQoTuNDkOCNeqwqGl17gPNS0hn2NX2KJkuw568e1zxDwSMXAavKN8J0CrWxmbhoIP
+	 y01yyQRN0lrmFB8ykNAg2bu4QLGTUNH7i9vmhkA3bgOCpriEfYZgxgnNGHPvp1LLPTFqx
+	 O7Mh6jQxwt1tsaewBmrtFoC1Ige9K1vbxnRpilQwjZF7Z2KzE3/JVMZXRljZZAveIyTyh
+	 0jpzZkNiTA+5kgEOLS+/jVJmRrRpGouzswmGrGDJvxATUMwY9cmqBVsF40U5B03nKVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izlguYZS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipvhecw+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D0AD606A337;
-	Sat, 26 Dec 2026 02:27:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85110606A338;
+	Sat, 26 Dec 2026 02:26:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izlguYZS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B805C1F000DC;
-	Sat, 26 Dec 2026 02:26:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipvhecw+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C63651F000D9;
+	Sat, 26 Dec 2026 02:26:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798252021;
-	bh=RIGE7UaWJPM2m8a5gvugk70ru7fPd2JwOEm7dD5GgSc=;
+	s=k20260515; t=1798252017;
+	bh=K492PE2SFC2A6CoUQTkOrUWQ/c6e4vorusYiOJ+FR+o=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=izlguYZS0M5JYd1sd5UYN4XqKcwe8A+eH+j5p08429qh/oc41O0aQZUXTZ8EhGlje
-	 p0RoJZtNQ4vX2N18mVn8KfKf2P2n4xyWqt3K2s82ryBXIKqOsLaGYxQDuWXOh8jcuK
-	 eIZxcq9/4kQx+XECTihbH8X0P0gWDJgCXMRBj9wPkYZUnoHJufXx0/GUFNNPOTbR1y
-	 w/NLNHQj5oxrpR68JVPyAnA2dPIPuEtUNwJlc5fJlClMM1K8ZCqNZBncHYqQBrNCjL
-	 Ui45D07xS+f/5+nYwBulcGpy4wlsJbJLEZ2b3+oThtI657YBPb2kcyS+s8DUMgXNKj
-	 y8BP6H4hMNAZg==
-Subject: Re: [PATCH net v3 8/8] net: ethernet: mtk_eth_soc: gate TX on per-MAC
- DMA ownership
+	b=ipvhecw+zok2S9ooIs2qiodiKxPBFmjRcAqCT+fugeMNbWljbzvVsIwStSxxu4KmX
+	 q4jVT8zylGMlmkoYimxsRSoYS4T7Kx9FVgmyAJ/AaiPIExx2siilaWS4uAn0x9UgAq
+	 tqh0xTk+gA6UWnW9UPLFi98UAy9+rrivnr+SExW28XqMhu05nEc8Ppy42wgM9XSyYy
+	 VOfBD/z8ANIizLJ1Aj/z6y3xAPn7g2Qn/BmZbCfFS/MHeMdF35R8pBUXOC6Vfzls/W
+	 zzPWpop+ikiQKpNRFADrhkwuo2qw78y2dootpAvR0Ouj25iYhWFksbgfA+V5jMYwVe
+	 MbiT0AszN+Jkg==
+Subject: Re: [PATCH net v3 6/8] net: ethernet: mtk_eth_soc: update XDP without
+ reopening the MAC
 From: netdev-bot+sashiko@kernel.org
 To: dormancygrace@gmail.com
 Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
@@ -52,10 +52,10 @@ Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
  arinc.unal@arinc9.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-mediatek@lists.infradead.org, john@phrozen.org, bpf@vger.kernel.org,
  igvtee@gmail.com, piotr@kubik.pl, linux-arm-kernel@lists.infradead.org
-Date: Sat, 26 Dec 2026 02:26:59 +0000
-Message-ID: <179825201933.179043.249855429178679129@kernel.org>
-In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-8-1d01af3e6104@gmail.com>
-References: <20261223-mtk-eth-resource-fixes-v3-8-1d01af3e6104@gmail.com>
+Date: Sat, 26 Dec 2026 02:26:55 +0000
+Message-ID: <179825201539.179043.919453090716500531@kernel.org>
+In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-6-1d01af3e6104@gmail.com>
+References: <20261223-mtk-eth-resource-fixes-v3-6-1d01af3e6104@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,10 +69,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (2) · Medium: 3 (6) · Low: 4
+Critical: 0 · High: 0 (1) · Medium: 1 (3) · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,526 +80,283 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The failure described in the commit message does not appear
-  reachable.
-- [Medium] mtk_tx_stop() can undo the stop that its caller just
-  requested.
-- [Medium] net: mtk_eth_soc: mtk_poll_tx() takes page_lock before
-  checking free_count
-- [Low] The commit message omits the most important problem this change
-  fixes.
-- [Low] The commit message says an AI tool "assisted with the
-  implementation and tests" but does not say what was tested, how, or…
-- [Low] The patch has a Fixes: tag for the original 2016 driver commit
-  but depends on mac->dma_user, which is introduced earlier in this…
-- [Low] The struct comments in mtk_eth_soc.h no longer match how this
-  patch uses page_lock and dma_user.
+- [Medium] Attaching XDP no longer invalidates hardware-offloaded flows.
+- [Low] The commit message says "Detach succeeds even if the device has
+  subsequently changed MTU or HWLRO state." HWLRO state cannot change…
+- [Low] mtk_xdp_setup() now rejects every program on SoCs without a page
+  pool (NETSYS v1), but the shared mtk_netdev_ops still provides…
+- [Low] The new comment in mtk_create_page_pool() justifies
+  DMA_BIDIRECTIONAL with "A sibling MAC can enable XDP_TX while this…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  mtk_start_xmit() can return without flushing a deferred QDMA doorbell.
-- [High] This problem wasn't introduced by this patch, but mtk_stop()
-  frees the shared DMA rings even when the hardware still reports active…
+- [High] This problem wasn't introduced by this patch, but at this commit
+  eth->prog is one slot shared by all MACs, while the networking core…
 - [Medium] This problem wasn't introduced by this patch, but
-  mtk_poll_tx() under-reports its work when it completes XDP frames.
-- [Medium] This problem wasn't introduced by this patch, but
-  mtk_xdp_submit_frame() can return 0 after submitting nothing.
-- [Medium] This problem wasn't introduced by this patch, but the TX
-  completion paths publish returned descriptors without proper ordering.
-- [Medium] This problem wasn't introduced by this patch, but XDP
-  statistics writers share one per-MAC u64_stats_sync without excluding…
-- [Medium] This problem wasn't introduced by this patch, but
-  mtk_start_xmit() increments dev->stats.tx_dropped with a plain…
-- [Medium] This problem wasn't introduced by this patch, but reset
-  recovery ignores a failed hardware reset.
+  mtk_rx_clean() calls dma_unmap_single(..., DMA_FROM_DEVICE) on every…
+- [Medium] This problem wasn't introduced by this patch, but native XDP
+  programs on this driver read the dummy NAPI device's ifindex from…
+- [Medium] This problem wasn't introduced by this patch, but a partial
+  mtk_rx_alloc() failure leaks memory.
 
 --
 
-net: ethernet: mtk_eth_soc: gate TX on per-MAC DMA ownership
+net: ethernet: mtk_eth_soc: update XDP without reopening the MAC
 
-This patch makes both TX paths check mac->dma_user under page_lock, so a MAC
-that no longer owns the shared DMA rings cannot submit to them. It also limits
-queue wakeups to MACs that own DMA, and adds a barrier pair between stopping a
-queue and completing descriptors.
+This commit always creates the shared page pools with bidirectional DMA
+mapping, so mtk_xdp_setup() can swap the XDP program with RCU instead of
+stopping and reopening the MAC. It also rejects native XDP on devices without
+a page pool, and skips the HWLRO and MTU checks on detach.
 
-> A reset can stop one MAC while another still owns the shared DMA
-> rings. If the stopped MAC fails to reopen, mtk_poll_tx() can wake
-> its queue from a completion on the other MAC. The core closes the
-> failed MAC shortly afterwards, but TX and XDP redirect can run
-> before that close. The failed MAC must not submit through its
-> former ring ownership.
+> Create page pools with bidirectional DMA mapping from the start
+> on NETSYS v2/v3. Program changes can then use RCU replacement
+> without stopping either MAC. Reject native XDP on devices
+> without a page pool. Detach succeeds even if the device has
+> subsequently changed MTU or HWLRO state.
 
-[Severity: Medium]
-Can the failure described here actually be reached? In mtk_eth_soc.c,
-mtk_pending_work() keeps MTK_RESETTING set across the whole window, including
-the synchronous close of a MAC that failed to reopen:
+[Severity: Low]
+This isn't a bug in the code, but is the last sentence accurate?
 
-mtk_pending_work()
-	set_bit(MTK_RESETTING, &eth->state);
-	...
-	mtk_stop(eth->netdev[i]);
-	...
-	if (mtk_open(eth->netdev[i])) {
-		...
-		dev_close(eth->netdev[i]);
+In drivers/net/ethernet/mediatek/mtk_eth_soc.c, eth->hwlro is assigned only
+once, in mtk_probe(), from fixed SoC capabilities:
+
+	eth->hwlro = MTK_HAS_CAPS(eth->soc->caps, MTK_HWLRO);
+
+so a device that accepted an attach can't gain HWLRO later.
+
+For the MTU, mtk_change_mtu() already rejects an oversized value while a
+program is set:
+
+	if (rcu_access_pointer(eth->prog) &&
+	    length > MTK_PP_MAX_BUF_SIZE) {
+		netdev_err(dev, "Invalid MTU for XDP mode\n");
+		return -EINVAL;
 	}
-	...
-	clear_bit(MTK_RESETTING, &eth->state);
 
-Before this patch, mtk_start_xmit() already dropped skbs on MTK_RESETTING
-under page_lock, and mtk_xdp_submit_frame() already returned -EBUSY on it. A
-spurious wake in that window looks like it could cause drops, but not a ring
-submission.
+The MTU case looks reachable only after a detach on a sibling MAC has cleared
+the shared eth->prog, which the message doesn't mention.
 
-The old XDP check ran before page_lock was taken, so a frame could race with
-the start of a reset, but that is not the failed reopen window described
-above.
-
-Is there a path that gets past MTK_RESETTING? If not, could the changelog be
-rewritten around what the patch actually fixes?
-
-> Set and clear dma_user under the page lock used by both TX paths.
-> Check ownership after taking that lock, before touching TX ring
-> descriptors. Wake only queues belonging to MACs that still own
-> DMA, under the same lock. This also keeps a stopped sibling from
-> making mtk_queue_stopped() report a full active ring.
-
-[Severity: Low]
-Should the changelog also mention the ordinary close of the last MAC? That
-looks like a use-after-free which this change fixes.
-
-__dev_close_many() in net/core/dev.c clears IFF_UP only after ndo_stop()
-returns:
-
-	if (ops->ndo_stop)
-		ops->ndo_stop(dev);
-
-	netif_rx_mode_cancel_retry(dev);
-	netif_set_up(dev, false);
-
-xdp_ok_fwd_dev() in include/linux/filter.h therefore still accepts redirects
-while mtk_stop() is freeing the TX ring. mtk_tx_clean() frees ring->buf and
-ring->dma, but leaves ring->next_free and ring->free_count unchanged.
-
-MTK_RESETTING is not set on a normal close, so the old checks in
-mtk_xdp_submit_frame() could pass and the function would then use the stale
-next_free pointer. Clearing dma_user under page_lock before teardown closes
-this.
-
-Could the message describe this case, so that the severity is clear for
-stable triage?
-
-> An AI code review agent identified the half-open TX risk.
-> OpenAI Codex (GPT-6) assisted with the implementation and tests.
-
-[Severity: Low]
-What was tested here, how, and with what result? The commit message mentions
-tests but gives no method, outcome or hardware coverage.
-
-The patch adds a full barrier to every mtk_poll_tx() call, takes page_lock in
-the completion path, and changes queue stop and wake behaviour on all
-supported SoCs. Could the changelog describe the tests and their limits,
-including whether a multi-MAC configuration was covered, or state that the
-patch is untested on hardware?
-
-[ ... ]
-
-> Fixes: 656e705243fd ("net-next: mediatek: add support for MT7623 ethernet")
-
-[Severity: Low]
-Could the message name the prerequisite patch? The Fixes: tag points at the
-original driver commit, but mac->dma_user in struct mtk_mac (mtk_eth_soc.h)
-only exists after this earlier patch in the series:
-
-  net: ethernet: mtk_eth_soc: track DMA ownership per MAC
-
-If a stable tree picks this patch alone, it will not build. The patch named
-above already carries a note of this kind for its own dependency.
+Skipping the checks on detach still looks correct. Could the justification be
+reworded?
 
 > diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index 5036512090715..1917912217894 100644
+> index 5fb4631b2a4d6..f8d36e0271d33 100644
 > --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 > +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-
-[ ... ]
-
-> @@ -1787,12 +1787,23 @@ static void mtk_wake_queue(struct mtk_eth *eth)
-
-[ ... ]
-
-> +static void mtk_tx_stop(struct net_device *dev, struct mtk_tx_ring *ring)
-> +{
-> +	netif_tx_stop_all_queues(dev);
-> +	/* Pair with mtk_poll_tx() so a concurrent completion cannot
-> +	 * miss the stop while we miss the newly freed descriptors.
-> +	 */
-> +	smp_mb();
-> +	if (atomic_read(&ring->free_count) > ring->thresh)
-> +		netif_tx_wake_all_queues(dev);
-> +}
-
-[Severity: Medium]
-Can mtk_tx_stop() undo the stop that mtk_start_xmit() just asked for? The
-ring-full path stops the queues on a different condition from the one that is
-rechecked here:
-
-	if (unlikely(atomic_read(&ring->free_count) <= tx_num)) {
-		mtk_tx_stop(dev, ring);
-		...
-		return NETDEV_TX_BUSY;
-	}
-
-ring->thresh is MAX_SKB_FRAGS. tx_num from mtk_cal_txd_req() is 1 + nr_frags,
-and larger for GSO skbs with fragments above dma_max_len, so it can exceed
-the threshold.
-
-With MAX_SKB_FRAGS=17, take free_count == 18 and an skb with 17 fragments:
-
-mtk_start_xmit()
-	18 <= 18, ring full
-	mtk_tx_stop()
-		netif_tx_stop_all_queues()
-		18 > 17, netif_tx_wake_all_queues()
-	return NETDEV_TX_BUSY
-sch_direct_xmit()
-	dev_requeue_skb()
-
-The queue is awake without any completion having occurred, so the same skb is
-retried from softirq until enough descriptors are freed. Previously the queue
-stayed stopped until mtk_poll_tx() ran.
-
-dev_watchdog() also skips queues that are not stopped, so could this hide a
-real TX stall as well?
-
-Would it be better to pass the required descriptor count to mtk_tx_stop() and
-wake only when free_count > max(tx_num, ring->thresh)?
-
-[ ... ]
-
-> @@ -1815,12 +1826,13 @@ static netdev_tx_t mtk_start_xmit(struct sk_buff *skb, struct net_device *dev)
->  	 */
->  	spin_lock(&eth->page_lock);
->  
-> -	if (unlikely(test_bit(MTK_RESETTING, &eth->state)))
-> +	if (unlikely(!mac->dma_user ||
-> +		     test_bit(MTK_RESETTING, &eth->state)))
->  		goto drop;
-
-[Severity: Medium]
-This is a pre-existing issue, but can tx_dropped lose counts on the path that
-the new !dma_user check also uses? In mtk_start_xmit() the counter is updated
-with a plain increment after page_lock is released:
-
-drop:
-	spin_unlock(&eth->page_lock);
-	dev_kfree_skb_any(skb);
-dropped:
-	stats->tx_dropped++;
-
-QDMA devices have several TX queues, and mtk_select_queue() spreads DSA
-conduit traffic across them, so the per-queue TX lock does not serialize this
-counter. Two CPUs dropping packets on different queues of one device can
-overlap here.
-
-Would DEV_STATS_INC(dev, tx_dropped), with DEV_STATS_READ() in
-mtk_get_stats64(), be appropriate?
-
-[ ... ]
-
-> @@ -1846,7 +1858,7 @@ static netdev_tx_t mtk_start_xmit(struct sk_buff *skb, struct net_device *dev)
->  		goto drop;
->  
->  	if (unlikely(atomic_read(&ring->free_count) <= ring->thresh))
-> -		netif_tx_stop_all_queues(dev);
-> +		mtk_tx_stop(dev, ring);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can mtk_start_xmit() return
-with a QDMA doorbell still pending? By the time the queue is stopped here,
-mtk_tx_map() in mtk_eth_soc.c may already have skipped the ctx_ptr write:
-
-	if (netif_xmit_stopped(txq) || !netdev_xmit_more())
-		mtk_w32(eth, txd->txd2, soc->reg_map->qdma.ctx_ptr);
-
-If more skbs remain in the batch, dev_hard_start_xmit() then sees the stopped
-queue and breaks out with NETDEV_TX_BUSY, so the transmit that would have
-written ctx_ptr never happens.
-
-The drop path and the NETDEV_TX_BUSY return in mtk_start_xmit() have the same
-gap. Neither one flushes descriptors deferred by earlier skbs in the batch.
-
-The usual result is a delay until some later transmit writes ctx_ptr. If the
-unflushed descriptors fill almost the whole ring, though, completions of the
-published ones cannot raise free_count above ring->thresh, and nothing wakes
-the queue. That looks possible with MAX_SKB_FRAGS=45, where 45 skbs of 46
-descriptors exhaust the ring, if BQL allows that many bytes.
-
-mtk_tx_timeout() returns early unless mtk_hw_reset_check() reports an error,
-so the watchdog may not recover this. The new smp_mb() pairing only orders
-CPU accesses.
-
-Should the driver write the pending ctx_ptr on these exits, and when it stops
-the queue with deferred descriptors outstanding?
-
-[ ... ]
-
-> @@ -2026,14 +2046,16 @@ static int mtk_xdp_submit_frame(struct mtk_eth *eth, struct xdp_frame *xdpf,
-
-[ ... ]
-
->  	spin_lock(&eth->page_lock);
-> +	if (unlikely(mtk_xdp_tx_busy(mac, ring, nr_frags))) {
-> +		spin_unlock(&eth->page_lock);
-> +		return -EBUSY;
-> +	}
->  
->  	txd = ring->next_free;
->  	if (txd == ring->last_free) {
-
-[Severity: Medium]
-This is a pre-existing issue, but can mtk_xdp_submit_frame() return 0 without
-submitting anything? Later in the function, a multi-buffer frame that reaches
-last_free partway through mapping jumps to unmap without setting err:
-
-	txd = mtk_qdma_phys_to_virt(ring, txd->txd2);
-	if (txd == ring->last_free)
-		goto unmap;
-
-err is still 0 from the previous successful mtk_xdp_frame_map() call, and the
-unmap path ends with return err.
-
-mtk_xdp_xmit() then counts the frame as sent, and mtk_xdp_run() treats XDP_TX
-as successful. Does that leak the xdp_frame and its pages?
-
-The free_count check normally prevents this, so it would need a nearly full
-ring and a CPU that sees a new free_count with a stale last_free. The recheck
-added here narrows that window.
-
-Would setting err = -ENOMEM before the goto fix it, matching the check on the
-first descriptor?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but are the XDP statistics writers
-serialized against each other? mtk_xdp_xmit(), which calls
-mtk_xdp_submit_frame(), updates the per-MAC counters with no lock held:
-
-	u64_stats_update_begin(&hw_stats->syncp);
-	hw_stats->xdp_stats.tx_xdp_xmit += nxmit;
-	hw_stats->xdp_stats.tx_xdp_xmit_errors += num_frame - nxmit;
-	u64_stats_update_end(&hw_stats->syncp);
-
-Devmap bulk queues are per-CPU, so bq_xmit_all() in kernel/bpf/devmap.c can
-enter this for the same MAC on several CPUs at once, and counts can be lost.
-
-mtk_xdp_run() and mtk_stats_update_mac() write the same syncp too, and only
-the latter runs under stats_lock.
-
-Should all of these writers take stats_lock, or should the XDP counters be
-per-CPU?
-
-> @@ -2597,9 +2619,14 @@ static int mtk_poll_tx(struct mtk_eth *eth, int budget)
->  			  &dim_sample);
->  	net_dim(&eth->tx_dim, &dim_sample);
->  
-> -	if (mtk_queue_stopped(eth) &&
-> -	    (atomic_read(&ring->free_count) > ring->thresh))
-> -		mtk_wake_queue(eth);
-> +	/* Pair with mtk_tx_stop() after returning descriptors. */
-> +	smp_mb();
-
-[Severity: Medium]
-This is a pre-existing issue, but is there any ordering between last_free and
-free_count when descriptors are returned? mtk_poll_tx_qdma() and
-mtk_poll_tx_pdma() both do this without page_lock:
-
-	ring->last_free = desc;
-	atomic_inc(&ring->free_count);
-
-The increment is relaxed. mtk_tx_map() and mtk_xdp_submit_frame() run after
-free_count has been checked, then compare against last_free under page_lock,
-which the completion side does not hold.
-
-On a weakly ordered CPU with a nearly full ring, can a producer see the new
-free_count with a stale last_free, and abort a mapping although descriptors
-are available?
-
-The new smp_mb() runs after the whole completion loop, so it does not order
-the individual returns. Would release/acquire ordering on free_count, with
-marked accesses to last_free, be needed here?
-
-> +	if (mtk_queue_stopped(eth)) {
-> +		spin_lock(&eth->page_lock);
-> +		if (atomic_read(&ring->free_count) > ring->thresh)
-> +			mtk_wake_queue(eth);
-> +		spin_unlock(&eth->page_lock);
-> +	}
->  
->  	return state.total;
-
-[Severity: Medium]
-Does mtk_poll_tx() need to take page_lock when free_count is still at or
-below ring->thresh? The old code checked both conditions before doing
-anything:
-
-	if (mtk_queue_stopped(eth) &&
-	    (atomic_read(&ring->free_count) > ring->thresh))
-		mtk_wake_queue(eth);
-
-Now the free_count check is only done under the lock. While any active
-MAC has a stopped queue, each TX NAPI poll takes page_lock, even if too
-few descriptors have been returned for a wakeup to be possible.
-
-page_lock is shared by all MACs and is held across descriptor setup and
-DMA mapping in mtk_start_xmit() and mtk_xdp_submit_frame(). The extra
-acquisitions therefore make completions wait behind producers just when
-the ring is saturated. Mixed skb and XDP traffic can prolong this, since
-mtk_xdp_submit_frame() only needs free_count > 1 + nr_frags and can keep
-the ring below ring->thresh while the skb queues stay stopped.
-
-At runtime only mtk_poll_tx_qdma() and mtk_poll_tx_pdma() raise
-free_count, and both run from this same NAPI context. The producers only
-lower it. A value at or below ring->thresh before the lock therefore
-cannot rise above it while waiting for the lock, and a later completion
-poll will check again.
-
-Could the free_count check be added to the outer condition, after the
-smp_mb(), while keeping the recheck under page_lock?
-
-	if (mtk_queue_stopped(eth) &&
-	    atomic_read(&ring->free_count) > ring->thresh) {
-		spin_lock(&eth->page_lock);
-		if (atomic_read(&ring->free_count) > ring->thresh)
-			mtk_wake_queue(eth);
-		spin_unlock(&eth->page_lock);
-	}
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does mtk_poll_tx() under-report
-its work when it completes XDP frames? In mtk_poll_tx_qdma() and
-mtk_poll_tx_pdma(), budget is consumed for every non-dummy buffer, while
-state->total is only incremented in mtk_poll_tx_done(), for skbs:
-
-	if (tx_buf->data != (void *)MTK_DMA_DUMMY_DESC) {
-		if (tx_buf->type == MTK_TYPE_SKB)
-			mtk_poll_tx_done(eth, state, tx_buf->mac_id,
-					 tx_buf->data);
-
-		budget--;
-	}
-
-A poll that spends its whole budget on XDP frames returns 0, so the
-tx_done == budget check in mtk_napi_tx() fails. If no new TX-done status is
-pending, NAPI completes with finished descriptors still in the ring, and they
-wait for the next TX interrupt.
-
-Should the returned count include every buffer type that consumes budget?
-
->  }
-> @@ -3718,7 +3745,9 @@ static int mtk_open(struct net_device *dev)
->  		refcount_inc(&eth->dma_refcnt);
->  	}
->  
-> -	mac->dma_user = true;
-> +	spin_lock_bh(&eth->page_lock);
-> +	WRITE_ONCE(mac->dma_user, true);
-> +	spin_unlock_bh(&eth->page_lock);
-
-[Severity: Medium]
-This is a pre-existing issue, but can mtk_open() get here during recovery
-after the hardware reset has failed? On MT7628-class SoCs, mtk_hw_init()
-returns early if device_reset() fails, before it reprograms interrupt delays
-and masks interrupts:
-
-	ret = device_reset(eth->dev);
-	if (ret) {
-		dev_err(eth->dev, "MAC reset failed!\n");
-		goto err_disable_clks;
-	}
-
-mtk_pending_work() ignores that result and goes on to reopen the interfaces:
-
-	mtk_hw_init(eth, true);
-
-	/* restart DMA and enable IRQs */
-
-mtk_dma_init() only checks the DMA busy bits, so an engine that is idle but
-was never reset would pass, and dma_user would be set.
-
-Should mtk_pending_work() check the return value and avoid restarting DMA
-after a failed reset?
-
->  	phylink_start(mac->phylink);
->  	netif_tx_start_all_queues(dev);
->  
-> @@ -3772,10 +3801,13 @@ static int mtk_stop(struct net_device *dev)
->  	/* Recovery can close a MAC after a failed reopen. Removal
->  	 * can also stop a MAC that is already down.
->  	 */
-> -	if (!mac->dma_user)
-> +	spin_lock_bh(&eth->page_lock);
-> +	if (!mac->dma_user) {
-> +		spin_unlock_bh(&eth->page_lock);
->  		return 0;
-> -
-> -	mac->dma_user = false;
-> +	}
-> +	WRITE_ONCE(mac->dma_user, false);
-> +	spin_unlock_bh(&eth->page_lock);
+> @@ -1918,14 +1918,14 @@ static struct page_pool *mtk_create_page_pool(struct mtk_eth *eth,
+>  		.pool_size = size,
+>  		.nid = NUMA_NO_NODE,
+>  		.dev = eth->dma_dev,
+> +		/* A sibling MAC can enable XDP_TX while this pool is live. */
 
 [Severity: Low]
-This isn't a runtime bug, but do the struct comments in mtk_eth_soc.h need an
-update to match this use of page_lock and dma_user? They currently say:
+This isn't a bug, but should this comment in mtk_create_page_pool() cover more
+than sibling MACs?
 
- * @page_lock:		Make sure that register operations are atomic
- * @dma_user:		This MAC holds a reference to the shared DMA engine
+mtk_xdp_setup() no longer stops the MAC being configured, so that MAC can also
+go from no program to XDP_TX on a live pool. As written, the comment could
+suggest that DMA_FROM_DEVICE is safe on a system with a single MAC.
 
-page_lock now also serializes dma_user changes and queue wakeups.
+Could it say that any MAC can attach a program without the pool being
+recreated?
 
-dma_user is now a TX submission gate, and mtk_stop() clears it here, well
-before refcount_dec_and_test(&eth->dma_refcnt) drops the reference.
+> +		.dma_dir = DMA_BIDIRECTIONAL,
 
-Could the comments describe this, including the rule that writes to dma_user
-require page_lock?
+[Severity: Medium]
+This is a pre-existing issue, but should mtk_rx_clean() in mtk_eth_soc.c skip
+its unmap when ring->page_pool is set?
 
->  	phylink_stop(mac->phylink);
+The pool is created with PP_FLAG_DMA_MAP, so it owns the mapping and releases
+it later in __page_pool_unmap_netmem_dma(). On the last close or a reset,
+mtk_rx_clean() also unmaps every RX buffer:
+
+	dma_unmap_single(eth->dma_dev, ((u64)rxd->rxd1 | addr64),
+			 ring->buf_size, DMA_FROM_DEVICE);
+	mtk_rx_put_buff(ring, ring->data[i], false);
+
+For page pool buffers, this is an extra unmap. The address is offset by
+MTK_PP_HEADROOM from the pool's mapping, and the size differs as well.
+
+With every pool now DMA_BIDIRECTIONAL, the direction also mismatches when no
+XDP program was ever attached.
+
+If the buffers were bounced through swiotlb or mapped by an IOMMU, could this
+release a mapping that the pool still owns?
+
+>  		.offset = MTK_PP_HEADROOM,
+>  		.max_len = MTK_PP_MAX_BUF_SIZE,
+>  	};
+>  	struct page_pool *pp;
+>  	int err;
 >  
->  	netif_tx_disable(dev);
+> -	pp_params.dma_dir = rcu_access_pointer(eth->prog) ? DMA_BIDIRECTIONAL
+> -							  : DMA_FROM_DEVICE;
+>  	pp = page_pool_create(&pp_params);
+>  	if (IS_ERR(pp))
+>  		return pp;
 
-[Severity: High]
-This isn't a bug introduced by this patch, but can mtk_stop() go on to free
-the shared DMA rings while the hardware still reports active DMA?
-mtk_stop_dma() in mtk_eth_soc.c polls the busy bits ten times and then
-returns void, with no error or message if they are still set:
+[Severity: Medium]
+This isn't a bug introduced by this patch, but do native XDP programs on this
+driver see the wrong ctx->ingress_ifindex?
 
-	for (i = 0; i < 10; i++) {
-		val = mtk_r32(eth, glo_cfg);
-		if (val & (MTK_TX_DMA_BUSY | MTK_RX_DMA_BUSY)) {
-			msleep(20);
-			continue;
-		}
-		break;
-	}
+Right after this, mtk_create_page_pool() registers the shared RX queue against
+the dummy NAPI device:
 
-For the last DMA user, mtk_stop() then calls mtk_dma_free() unconditionally,
-which unmaps and frees the TX ring, the RX rings and the RX buffers.
+	err = __xdp_rxq_info_reg(xdp_q, eth->dummy_dev, id,
+				 eth->rx_napi.napi_id, PAGE_SIZE);
 
-When recovering from a DMA hang, the hardware reset only comes afterwards:
+mtk_poll_rx() then builds each xdp_buff from that queue:
 
-mtk_pending_work()
-	mtk_stop()
-		mtk_stop_dma()
-		mtk_dma_free()
-	mtk_hw_init(eth, true)
+	xdp_init_buff(&xdp, PAGE_SIZE, &ring->xdp_q);
 
-If the engine is still processing descriptors at that point, can it write
-received data into pages that have already been freed? Whether a given SoC
-does this after the enable bits are cleared can't be determined from the
-source, but nothing in the driver guards against it.
+xdp_convert_ctx_access() in net/core/filter.c turns ingress_ifindex into a
+load of xdp->rxq->dev->ifindex. The program would then read the ifindex of
+eth->dummy_dev instead of the receiving MAC.
 
-Should teardown confirm that the engine is idle, or reset it, before freeing
-the rings?
+mtk_poll_rx() knows the real netdev, but passes it only to mtk_xdp_run(). Can
+a program that branches on ingress_ifindex take the wrong branch here?
+
+> @@ -3815,35 +3815,18 @@ static int mtk_xdp_setup(struct net_device *dev, struct bpf_prog *prog,
+>  	struct mtk_mac *mac = netdev_priv(dev);
+>  	struct mtk_eth *eth = mac->hw;
+>  	struct bpf_prog *old_prog;
+> -	bool need_update;
+>  
+> -	if (eth->hwlro) {
+> -		NL_SET_ERR_MSG_MOD(extack, "XDP not supported with HWLRO");
+> +	if (prog && (eth->hwlro || !mtk_page_pool_enabled(eth))) {
+> +		NL_SET_ERR_MSG_MOD(extack, "XDP unavailable on this device");
+>  		return -EOPNOTSUPP;
+>  	}
+
+[Severity: Low]
+Does an XDP attach with no mode flag now fail on NETSYS v1 instead of using
+generic XDP?
+
+With this check, mtk_xdp_setup() rejects every program on SoCs without a page
+pool, but the shared mtk_netdev_ops in mtk_eth_soc.c still sets .ndo_bpf for
+them. When no mode flag is given, dev_xdp_mode() in net/core/dev.c looks only
+at whether ndo_bpf is present:
+
+	return dev->netdev_ops->ndo_bpf ? XDP_MODE_DRV : XDP_MODE_SKB;
+
+The core picks native mode, gets -EOPNOTSUPP, and dev_xdp_attach() has no
+fallback to SKB mode.
+
+Would a separate netdev_ops without ndo_bpf for v1 let the core choose SKB
+mode?
 
 [ ... ]
+
+> -	need_update = !!eth->prog != !!prog;
+> -	if (netif_running(dev) && need_update)
+> -		mtk_stop(dev);
+> -
+
+[Severity: Medium]
+Can a newly attached XDP program now miss flows that were already offloaded to
+hardware?
+
+On NETSYS v2/v3, ingress goes through the PPE. From the driver's PPE design,
+flows in bind state appear to be forwarded in hardware without reaching
+mtk_poll_rx()->mtk_xdp_run(). This was not tested on hardware.
+
+Before this patch, attaching a program while this MAC was the only DMA user
+went through:
+
+  mtk_xdp_setup()
+    mtk_stop()
+      mtk_ppe_stop()
+
+and mtk_ppe_stop() in mtk_ppe.c invalidated every entry:
+
+	for (i = 0; i < MTK_PPE_ENTRIES; i++) {
+		struct mtk_foe_entry *hwe = mtk_foe_get_entry(ppe, i);
+
+		hwe->ib1 = FIELD_PREP(MTK_FOE_IB1_STATE,
+				      MTK_FOE_STATE_INVALID);
+	}
+
+mtk_open() then cleared the table. In the RX path, mtk_poll_rx() calls
+mtk_ppe_check_skb() only after XDP_PASS, so dropped flows were not bound again
+that way.
+
+mtk_xdp_setup() now only swaps the program pointer. With flow offload enabled
+and an active bound flow, would an XDP_DROP program have no effect on that
+flow for as long as its traffic keeps it bound?
+
+Could the FOE entries and the PPE cache be invalidated when a program is first
+attached, without stopping the MAC?
+
+>  	old_prog = rcu_replace_pointer(eth->prog, prog, lockdep_rtnl_is_held());
+
+[Severity: High]
+This is a pre-existing issue, but can an XDP operation on one MAC replace or
+remove the program of a sibling MAC?
+
+mtk_xdp_setup() is called for one netdev, but eth->prog is a single slot
+shared by all MACs. mtk_xdp_run() in mtk_eth_soc.c uses it for packets from
+any of them:
+
+	prog = rcu_dereference(eth->prog);
+
+The networking core tracks attachment per net_device, so the checks in
+dev_xdp_attach() in net/core/dev.c cover only the requested netdev and can't
+protect a sibling.
+
+Attaching on one MAC runs that program on every MAC's traffic and displaces a
+sibling's program. Detaching on one MAC disables XDP on all of them, while the
+core still reports the sibling's program as attached.
+
+This is fixed by the next patch in the series, "net: ethernet: mtk_eth_soc:
+keep XDP programs per MAC", which moves the pointer to mac->prog.
+
+> -
+> -	if (netif_running(dev) && need_update) {
+> -		int err;
+> -
+> -		err = mtk_open(dev);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, and the patch removes one caller
+that could reach it, but does a partial mtk_rx_alloc() failure leak ring->data
+and the RX buffers?
+
+The failure path in mtk_eth_soc.c is:
+
+  mtk_open()
+    mtk_start_dma()
+      mtk_dma_init()
+        mtk_rx_alloc()     <- fails under memory pressure
+      mtk_dma_free()
+        mtk_rx_clean()
+
+mtk_rx_clean() frees ring->data only when ring->dma is also set:
+
+	if (ring->data && ring->dma) {
+		for (i = 0; i < ring->dma_size; i++) {
+
+If the page pool or descriptor ring allocation fails, ring->dma is NULL and
+ring->data is not freed.
+
+If a buffer allocation fails on the first open, ring->dma_size is still 0,
+because mtk_rx_alloc() sets it only after the fill loop completes:
+
+	ring->dma_size = rx_dma_size;
+
+The cleanup loop then releases none of the buffers already allocated, and the
+descriptor ring is freed with size 0. Any page pool pages lost this way also
+stay in flight and delay the release of the pool.
+
+> -		if (err) {
+> -			rcu_assign_pointer(eth->prog, old_prog);
+> -
+> -			return err;
+> -		}
+> -	}
+> -
+>  	if (old_prog)
+>  		bpf_prog_put(old_prog);
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104%40gmail.com
