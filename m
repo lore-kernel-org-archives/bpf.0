@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798252015;
-	b=DtxmkscJnZ4FfGdpmbOt8n6D0Kfj2cMuR5ya+iZqYCshDAhjMkxaFHV6jCMlefIKr1jk
-	 StIlCVUHhpViHXWcqsdNv3JbPY7C7ql3CmAM3M+cwyqdZSkn8FORcGoNT7JoRnBjs4DLl
-	 idS9wDlTcwoK78wZna4gDYStLyfT47086HjGeOigf9FnoDwhhw4Vfx0RNPbz+A5iZ2GW9
-	 wgn4g1o+QW19Ru3fQIUzmelXnbnRtWuNNV5IDh0fR/lBzWvb9kOhI/7KHVCfqHL5tpa6h
-	 IW1MmaFgfHPgeg+gF6qQ7uFM1rl3Wtfr7QZBn4dmPoyG04q9QjvizjsJmay9JGWv01g==
+	t=1798252019;
+	b=BmkERGtXyA1FQgIHnNsGI1vwhdnqDyEFQtLGd/Milp4wshANaHQF2WucjECbjqoI1Yrp
+	 wEQbQ3uM3QNc8vC/h3ioSKpNn6LKHP8Hv09kotZX1DaFam5/nb+4KgsSKU1KYnGD3IAJH
+	 lvgLdp4bWGm2DnTLcZLCks5x6t9p/l+T1E4lobqawA+5p6QhInLCGWSGYT76zhydVXIbb
+	 6xJbsJVULyJHqd9mp4NdxI70jkggAOc8iz51I/6oyDB83E2dEX0bxLcIhnbAX7LS1vwKI
+	 UVvJOjfed9hp65nd9cvhpA8ewJM5S+Tc0lY09frwAWHywVmlSbGIQkjsBau3jhL42Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798252015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798252019;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Nsw/CYX71A6nILv+fkxNs7h0zf17iwJOrAiBzO19gUk=;
-	b=5tiHFpa36DfhQS4nM9NaFd9XVMZh9qTdcFNi91YCUM3yZQ9VKgjcSzgQqgGXfMv0t7/e
-	 XJhGrdTp6dbIc5c9DnAv8LfWChnoXQix3VL8iY4uimCqPgkxTzaqC0asLRhMq71otn0LJ
-	 DaRjfub5IGQmc1q2WL+u1t8sFtSovMQsk5qVh9J+3ARX9jp0ZReLgxo41yPEYBWQCx1fW
-	 SAoLEhUvyYDg5ruzT51nAIQWVLez598xtx3/HL7aVUuhKPjqeH9e4Q/9vQxafaSRsOj6c
-	 0WyfEexq2TXmw9xeHDCnGIKzv48clBCDy7aNwPVPzRhF7DvI5FjI5nKnkhOu03xZKgQ==
+	bh=cKnzocfsORzlgpLC8CMgPdgXjEerFh9KxGlKpA2rDqg=;
+	b=S7fe2uJPxM5hNXucCD6aqt76rPCZXbUlDUhhXruJi/TonYE0OiEMPUp4Hzlvvy/esOTp
+	 vEamuFHOcZfrnoxP7inibo3ZIHcNVUTiS1ym/RMuumTD+hIkEhHT6QNEubT4haEuicxIY
+	 TBCACM7GtIRzDzHIPzfXVw6oPBVB60YarlLqWzVoT2192lMtboASITS64MJmL6pvZ7Cu4
+	 4IYG8ciXM8Eun7s4giJkW1QwJdQ0+rbmxxKx9pVxnUPLgAKBEbgFlcZ3UY/9YG1HTUsrp
+	 5oJQ9mxpP25LoBJv/Ljl8267AAXl1axQLIbumrJnLA7OA51sxGssg/jR8CGmXgtrNtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meq53vOd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4CgDnlI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8390D606A326;
-	Sat, 26 Dec 2026 02:26:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F240606A32C;
+	Sat, 26 Dec 2026 02:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meq53vOd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93E71F000D9;
-	Sat, 26 Dec 2026 02:26:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4CgDnlI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B583A1F000DC;
+	Sat, 26 Dec 2026 02:26:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798252015;
-	bh=Nsw/CYX71A6nILv+fkxNs7h0zf17iwJOrAiBzO19gUk=;
+	s=k20260515; t=1798252019;
+	bh=cKnzocfsORzlgpLC8CMgPdgXjEerFh9KxGlKpA2rDqg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=meq53vOdXHy1OpDQQk21sED32DHdiMkRUoW28pQ4VYoDS1gARKLdPauMk7HOiUCRE
-	 810BjmdhPyPkXtJnX3h2kRVW3/JpZMSw6IV1p4A/rZAPlgp3pPwo9sANMGpK0HQ0AZ
-	 qZIt+DpxbUK/jB4rN1n2qm7isnjUOvu/Or2vzZJE0Dr9FFnCyAPeZUw2c8Cto4M2rr
-	 MUAJZSDiC2qiUx1fXpwpZ39lVw+34O0gPjHKiU+1RokeziZR9zFDGO7f9Uw8ZzmhKF
-	 zMOZWvRcQSSqoyQYRVGz9sMp6gS1gOio42nxzqrDmKUfCCic3afgqGFIdzXOLzgtjU
-	 EP4lIIehG3Gng==
-Subject: Re: [PATCH net v3 5/8] net: ethernet: mtk_eth_soc: unregister MACs
- together on removal
+	b=R4CgDnlIKU4qUp565mRX5oUcUgc/7ZQRQP/IIrVYSxi3ctpY3ezOsq1hZGsaz14Hv
+	 o4t1y9Sj8nNny+jN6WOWaXlztwHtgUFvZoDNE5sYXMObeSqkDw492Dp1srpFJC+BQ+
+	 O4uZkaTtzXwCOspR+w4Ey5KGq9O7ViOPt/ZDpQ7n1sjuFJ5o9XstO5CXojVgyvxrLK
+	 8omoVhr7EF0U5GDuA9BmG1krMKupZtgyWeOhkPMvyT9ywF+YLfpWFeZxnAVZrYL/S+
+	 RjuT1vTlPUDWzhtMMy3cBNZj+G4rhJcc7X2KU4K4+J2MoBY7dq4GbXSoLGwpRVxdDR
+	 2nyaFTUefRJdg==
+Subject:
+ Re: [PATCH net v3 7/8] net: ethernet: mtk_eth_soc: keep XDP programs per MAC
 From: netdev-bot+sashiko@kernel.org
 To: dormancygrace@gmail.com
 Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
@@ -52,11 +52,11 @@ Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
  arinc.unal@arinc9.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-mediatek@lists.infradead.org, john@phrozen.org, bpf@vger.kernel.org,
  igvtee@gmail.com, piotr@kubik.pl, linux-arm-kernel@lists.infradead.org
-Date: Sat, 26 Dec 2026 02:26:53 +0000
-Message-ID: <179825201336.179043.13233003784945196985@kernel.org>
-In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-5-1d01af3e6104@gmail.com>
-References: <20261223-mtk-eth-resource-fixes-v3-5-1d01af3e6104@gmail.com>
-X-sashiko-severity: Medium
+Date: Sat, 26 Dec 2026 02:26:57 +0000
+Message-ID: <179825201728.179043.15916261770352313796@kernel.org>
+In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-7-1d01af3e6104@gmail.com>
+References: <20261223-mtk-eth-resource-fixes-v3-7-1d01af3e6104@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -69,10 +69,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (5) · Medium: 1 (1) · Low: 1
+Critical: 0 · High: 1 · Medium: 0 (3) · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,315 +80,239 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message does not match the change.
-- [Low] The comment in mtk_stop() says "Removal can also stop a MAC that
-  is already down." This patch removes the unconditional mtk_stop() loop…
+- [High] On NETSYS v2 (MT7981/MT7986), mtk_xdp_run() can still run the
+  wrong MAC's program for DSA special-tagged frames.
+- [Low] The commit message says "NETSYS v1 has no page pool and cannot
+  attach native XDP" as an unconditional fact and uses it to drop the…
+- [Low] The commit message says that real BPF links on two synthetic MACs
+  "showed the same program ID on both with the old driver".
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but mtk_remove()
-  calls mtk_wed_exit() without detaching or stopping an attached WED…
-- [High] This problem wasn't introduced by this patch, but mtk_remove()
-  never destroys the PPE rhashtables.
-- [High] This problem wasn't introduced by this patch, but mtk_remove()
-  never removes the PPE debugfs files.
-- [High] This problem wasn't introduced by this patch, but mtk_wed_exit()
-  clears hw_list[] and frees each struct mtk_wed_hw without taking…
-- [High] This problem wasn't introduced by this patch, but RTNL and the
-  WED hw_lock are taken in opposite orders.
-- [Medium] This problem wasn't introduced by this patch, but teardown
-  ignores hardware stop timeouts.
+- [Medium] This problem wasn't introduced by this patch, but the per-MAC
+  program selected in mtk_xdp_run() still runs with an xdp_buff whose…
+- [Medium] This problem wasn't introduced by this patch, but the per-MAC
+  hw_stats->syncp and XDP counters have writers that do not exclude each…
+- [Medium] This problem wasn't introduced by this patch, but
+  mtk_rx_get_desc() checks RX_DMA_DONE in rxd2 and then reads rxd1,…
 
 --
 
-net: ethernet: mtk_eth_soc: unregister MACs together on removal
+net: ethernet: mtk_eth_soc: keep XDP programs per MAC
 
-This patch replaces the direct mtk_stop() and phylink_disconnect_phy() loop
-in mtk_remove() with a single batched unregister of all MACs under RTNL. It
-also reorders the rest of mtk_remove() so that the WED, SGMII and clock
-teardown run after the MACs have been unregistered.
+This patch moves the XDP program pointer from the shared struct mtk_eth into
+struct mtk_mac, so that each net_device owns its own program. mtk_xdp_run()
+now selects the program from the RX source MAC, and the eth->prog checks are
+dropped from the NETSYS v1 DSA setup in mtk_open().
 
-> mtk_remove() directly calls mtk_stop() and
-> phylink_disconnect_phy() without RTNL, then unregisters each MAC.
-> The first unregister runs ndo_uninit() while a sibling may still
-> be using shared DMA and IRQs. A concurrent reset or userspace
-> link change can also overlap the direct stop.
->
-> Drain reset work before teardown. Collect the registered MACs
-> and unregister them under RTNL in one batch. The netdev core
-> closes every MAC before running ndo_uninit() on the first one.
-
-[Severity: Medium]
-Does this description match the change to mtk_remove() in
-drivers/net/ethernet/mediatek/mtk_eth_soc.c?
-
-The message says "Drain reset work before teardown", but the
-mtk_stop_reset_work(eth) call is an unchanged context line here. It was
-added by the preceding patch, "net: ethernet: mtk_eth_soc: drain reset work
-before teardown".
-
-The old code also stopped every MAC before the first unregister. Should the
-message say that a sibling can only be active at that point if it was
-reopened after the unlocked stop loop?
-
-The teardown reordering is not mentioned either:
-
-  - mtk_hw_deinit() moves from before unregistration to the very end
-  - mtk_wed_exit() moves from before to after unregistration
-  - mtk_sgmii_destroy() moves to after mtk_free_dev()
-
-The new design depends on that order. ndo_stop now runs inside
-unregister_netdevice_many() and needs live clocks and PCS instances, and
-mtk_uninit() writes the IRQ mask registers. Before this patch, those
-mtk_uninit() writes happened after mtk_hw_deinit() had disabled the clocks.
-
-Could the message describe these ordering requirements, and also note that
-the mtk_probe() failure path changes behaviour because it shares
-mtk_unreg_dev()?
-
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index a9926a29e0623..5fb4631b2a4d6 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -4563,21 +4563,21 @@ static void mtk_stop_reset_work(struct mtk_eth *eth)
->  	disable_work_sync(&eth->pending_work);
->  }
->  
-> -static int mtk_unreg_dev(struct mtk_eth *eth)
-> +static void mtk_unreg_dev(struct mtk_eth *eth)
->  {
-> +	LIST_HEAD(unreg_list);
->  	int i;
->  
-> +	/* All MACs must stop before ndo_uninit masks shared IRQs. */
-> +	rtnl_lock();
-
-[ ... ]
-
-> +		if (dev && dev->reg_state == NETREG_REGISTERED)
-> +			unregister_netdevice_queue(dev, &unreg_list);
->  	}
-> -
-> -	return 0;
-> +	unregister_netdevice_many(&unreg_list);
-> +	rtnl_unlock();
->  }
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-RTNL and the WED hw_lock deadlock against each other during removal?
-
-The two locks are taken in opposite orders:
-
-CPU0                              CPU1
-mtk_wed_attach()                  mtk_pending_work()
-  mutex_lock(&hw_lock);             rtnl_lock();
-  mtk_eth_set_dma_device()          mtk_wed_fe_reset()
-    rtnl_lock();                      mutex_lock(&hw_lock);
-
-The attach side takes RTNL when the ethernet node is DMA coherent, which is
-the case in mt7622.dtsi. __mtk_wed_detach() has the same order when dma_dev
-differs from eth->dev.
-
-If these interleave, mtk_remove() would then block forever in
-mtk_stop_reset_work():
-
-	disable_work_sync(&eth->pending_work);
-
-There also seems to be an indirect path from mtk_unreg_dev() itself. With
-RTNL held, closing a MAC can flush the flow offload delete work, and that
-work needs hw_lock:
-
-mtk_unreg_dev()
-  unregister_netdevice_many()
-    nf_flow_table_cleanup()
-      nf_flow_table_offload_flush()
-        waits for mtk_flow_offload_destroy()
-          mtk_wed_flow_remove()
-            mutex_lock(&hw_lock);
-
-If an attach or detach holds hw_lock while waiting for RTNL, can any of these
-tasks make progress?
-
-[ ... ]
-
-> @@ -5461,28 +5452,17 @@ static int mtk_probe(struct platform_device *pdev)
->  static void mtk_remove(struct platform_device *pdev)
->  {
->  	struct mtk_eth *eth = platform_get_drvdata(pdev);
-> -	struct mtk_mac *mac;
-> -	int i;
->  
->  	mtk_stop_reset_work(eth);
-> -
-> -	/* stop all devices to make sure that dma is properly shut down */
-> -	for (i = 0; i < MTK_MAX_DEVS; i++) {
-> -		if (!eth->netdev[i])
-> -			continue;
-> -		mtk_stop(eth->netdev[i]);
-> -		mac = netdev_priv(eth->netdev[i]);
-> -		phylink_disconnect_phy(mac->phylink);
-> -	}
-> -
-> +	mtk_unreg_dev(eth);
+> Move the RCU program pointer into struct mtk_mac and use the
+> RX source MAC to select it. NETSYS v1 has no page pool and
+> cannot attach native XDP; remove the unrelated program
+> check from its DSA setup.
 
 [Severity: Low]
-This isn't a runtime bug, but is the comment in mtk_stop() in mtk_eth_soc.c
-now stale?
+This isn't a runtime bug, but could the commit message name the patch that
+makes the NETSYS v1 statement true?
 
-	/* Recovery can close a MAC after a failed reopen. Removal
-	 * can also stop a MAC that is already down.
-	 */
-	if (!mac->dma_user)
-		return 0;
+The preceding patch in this series, "net: ethernet: mtk_eth_soc: update XDP
+without reopening the MAC", adds the rejection in
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_xdp_setup():
 
-The second sentence described the mtk_stop() loop removed here. Removal now
-goes through unregister_netdevice_many(), and netif_close_many() in
-net/core/dev.c drops devices without IFF_UP before ndo_stop is called. A MAC
-that is administratively down no longer reaches mtk_stop() during removal.
+	if (prog && (eth->hwlro || !mtk_page_pool_enabled(eth))) {
 
-The check is still needed for the failed reopen case, so could just the
-second sentence be dropped?
+Before that patch, mtk_xdp_setup() only rejected hwlro or an oversized MTU,
+so a program could be installed on NETSYS v1 and the eth->prog tests in
+mtk_open() were still reachable.
 
->  	mtk_wed_exit();
+The preceding patch also removes the other eth->prog users, in
+mtk_create_page_pool():
 
-[Severity: High]
-This isn't a bug introduced by this patch, but what happens here if a WED
-client is still attached when the ethernet driver is unbound?
+	pp_params.dma_dir = rcu_access_pointer(eth->prog) ? DMA_BIDIRECTIONAL
+							  : DMA_FROM_DEVICE;
 
-mtk_wed_exit() in drivers/net/ethernet/mediatek/mtk_wed.c frees every struct
-mtk_wed_hw without checking hw->wed_dev, and it calls neither mtk_wed_stop()
-nor __mtk_wed_detach(). The WLAN driver keeps the pointer that
-mtk_wed_attach() stored:
+and in the reopen and rollback logic of mtk_xdp_setup():
 
-	dev->hw = hw;
+	need_update = !!eth->prog != !!prog;
 
-mtk_wed_attach() only takes a module reference, which does not prevent a
-sysfs unbind. A later WLAN removal would then do:
+Both patches carry the same Fixes: tag, so they can be considered separately
+for stable. If this one is applied alone, wouldn't it conflict in
+mtk_xdp_setup() and leave references to the deleted eth->prog member?
 
-mtk_wed_device_detach()
-  mtk_wed_detach()
-    __mtk_wed_detach()
-      mtk_eth_set_dma_device(hw->eth, hw->eth->dev);
+The patch "net: ethernet: mtk_eth_soc: track DMA ownership per MAC" in this
+series already documents its prerequisite. Could a similar sentence be added
+here?
 
-Is that a use-after-free of hw, and then of hw->eth and the netdevs freed by
-mtk_free_dev()?
+> An AI code review agent flagged the XDP reopen path. OpenAI
+> Codex (GPT-6) found this shared-program error while testing
+> the fix. In QEMU, real BPF links on two synthetic MACs showed
+> the same program ID on both with the old driver. With the
+> change, replacing and detaching one program left the other
+> port's ID unchanged.
 
-mtk_wed_setup_tc_block_cb() looks exposed in the same way, since flow blocks
-on the WLAN netdev remain registered and dereference hw->eth.
+[Severity: Low]
+How was the program ID read in this test?
 
-The WED and WDMA engines also appear to be left running when mtk_hw_deinit()
-gates the frame engine clocks. Should an attached client be detached or
-stopped before this point?
+The standard interfaces don't look at the driver's eth->prog pointer.
+net/core/dev.c:dev_xdp_prog_id() uses dev_xdp_prog(), which returns
+per-device state:
 
-[Severity: High]
-This is another pre-existing issue that the patch does not introduce, but can
-mtk_wed_exit() race with a WED operation that is already in progress?
+	if (link)
+		return link->link.prog;
+	return dev->xdp_state[mode].prog;
 
-mtk_wed_exit() clears hw_list[] and frees each entry without taking hw_lock.
-Its synchronize_rcu() does not cover all of mtk_wed_attach(), which leaves
-the RCU read section before acquiring the mutex:
+and kernel/bpf/syscall.c:bpf_link_get_info_by_fd() reports from link->prog:
 
-CPU0                              CPU1
-                                  mtk_wed_attach()
-                                    rcu_read_unlock();
-                                    mutex_lock(&hw_lock);
-                                    hw = mtk_wed_assign(dev);
-mtk_wed_exit()
-  synchronize_rcu();
-  hw_list[i] = NULL;
-  kfree(hw);
-                                    dev->hw = hw;
-                                    dev->dev = hw->dev;
+	info.prog_id = prog->aux->id;
 
-mtk_wed_flow_add() and mtk_wed_flow_remove() also load hw_list[index] before
-taking hw_lock, so the pointer can be stale once the lock is held.
+Wouldn't both of these have shown different IDs on the two MACs with the old
+driver?
 
-RTNL does not exclude any of this, because mtk_unreg_dev() has already
-released it. Could an attach running here also reach netdevs freed by
-mtk_free_dev() through mtk_eth_set_dma_device(), given that eth->netdev[] is
-not cleared?
+The message also doesn't say whether a received packet was shown to run its
+own MAC's program in mtk_xdp_run(), which is the behavior changed here. Could
+the commit message state how the ID was obtained, and whether RX program
+selection was exercised?
 
-> -	mtk_hw_deinit(eth);
-> -
->  	netif_napi_del(&eth->tx_napi);
->  	netif_napi_del(&eth->rx_napi);
-> -	mtk_cleanup(eth);
-> +	mtk_free_dev(eth);
-> +	mtk_sgmii_destroy(eth);
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> index f8d36e0271d33..5036512090715 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> @@ -2164,7 +2164,7 @@ static u32 mtk_xdp_run(struct mtk_eth *eth, struct mtk_rx_ring *ring,
+>  
+>  	rcu_read_lock();
+>  
+> -	prog = rcu_dereference(eth->prog);
+> +	prog = rcu_dereference(mac->prog);
 
 [Severity: High]
-This problem predates the patch and was not introduced by it, but does
-mtk_remove() leak the PPE rhashtables?
+Can this select the wrong MAC's program for DSA special-tagged frames on
+NETSYS v2 (MT7981/MT7986)?
 
-The mtk_probe() error path calls mtk_ppe_deinit(), which destroys each
-ppe->l2_flows table. mtk_remove() has no such call, so the bucket tables
-allocated by mtk_ppe_init() in mtk_ppe.c are lost on every unbind of an
-offload-capable SoC.
+The mac used here comes from the source port decode in
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_poll_rx(). On v2 that decode
+is skipped when RX_DMA_SPECIAL_TAG is set, so mac stays 0:
 
-eth->flow_table has no rhashtable_destroy() anywhere in the driver. On SoCs
-with more than one PPE, mtk_probe() also calls mtk_eth_offload_init() from
-mtk_ppe_offload.c once per PPE, and each call re-initializes the same table:
-
-	return rhashtable_init(&eth->flow_table, &mtk_flow_ht_params);
-
-Can the deferred resize work also outlive its container? Both tables enable
-automatic_shrinking, so removing flows while the MACs are unregistered can
-queue ht->run_work. Only the rhashtable destroy path cancels that work, and
-devres frees the mtk_ppe and mtk_eth structures after mtk_remove() returns.
-
->  	free_netdev(eth->dummy_dev);
->  	mtk_mdio_cleanup(eth);
-
-[Severity: High]
-This one is also pre-existing rather than introduced by this patch, but
-should mtk_remove() remove the PPE debugfs files?
-
-mtk_ppe_debugfs_init() in mtk_ppe_debugfs.c passes a raw ppe pointer to the
-files and does not save the directory dentry:
-
-	root = debugfs_create_dir(ppe->dirname, NULL);
-	debugfs_create_file("entries", S_IRUGO, root, ppe, &mtk_ppe_debugfs_foe_all_fops);
-	debugfs_create_file("bind", S_IRUGO, root, ppe, &mtk_ppe_debugfs_foe_bind_fops);
-
-The ppe object and its FOE table are device-managed, so both are freed once
-mtk_remove() returns. If ppe0/entries is read after an unbind, does
-mtk_ppe_debugfs_foe_show() walk freed memory through m->private and print it
-to userspace?
-
-mtk_ppe_deinit() does not remove the files either, so a probe failure after
-mtk_ppe_init() appears to leave them behind as well.
-
-> +	mtk_hw_deinit(eth);
->  }
-
-[Severity: Medium]
-This is a pre-existing issue, not something introduced by this patch, but is
-it safe to free the DMA memory and gate the clocks if the hardware did not
-stop?
-
-mtk_stop_dma() in mtk_eth_soc.c polls the busy bits for about 200 ms and then
-returns void, with no error or log message:
-
-	for (i = 0; i < 10; i++) {
-		val = mtk_r32(eth, glo_cfg);
-		if (val & (MTK_TX_DMA_BUSY | MTK_RX_DMA_BUSY)) {
-			msleep(20);
-			continue;
-		}
-		break;
+	} else if (!MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_MT7628) &&
+		   !(trxd.rxd4 & RX_DMA_SPECIAL_TAG)) {
+		mac = RX_DMA_GET_SPORT(trxd.rxd4) - 1;
 	}
 
-mtk_stop() then calls mtk_dma_free() unconditionally. It also ignores the
-return value of mtk_ppe_stop() in mtk_ppe.c, which returns before clearing
-MTK_PPE_GLO_CFG_EN on a timeout:
+mtk_gdm_config() enables the special tag on every GDM whose netdev uses DSA,
+not only the first one:
 
-	if (mtk_ppe_wait_busy(ppe))
-		return -ETIMEDOUT;
+	if (eth->netdev[id] && netdev_uses_dsa(eth->netdev[id]))
+		val |= MTK_GDMA_SPECIAL_TAG;
 
-The source does not show whether the hardware can still issue writes after
-the DMA enable bits have been clear for that long. If the engine is hung at
-unbind, is there anything that guarantees no outstanding transactions, or
-would a reset be needed before the memory is freed?
+When commit d5c53da2b4a5 ("net: ethernet: mtk_eth_soc: fix parsing packets in
+GDM") introduced the "special tag means mac 0" decode, the tag was only
+enabled on GDM 0.
+
+If GMAC2 is a DSA conduit, are its tagged frames then attributed to MAC 0? A
+program attached to GMAC2 would never see them, and a program attached to
+GMAC1 would run on them instead.
+
+The topology looks reachable with in-tree boards. mt7986a-rfb.dts and
+mt7986b-rfb.dts wire both GMACs to an MT7531 switch, and
+mt753x_port_change_conduit() allows moving user ports to the second conduit
+on that switch.
+
+Before this patch the engine-wide program still ran on these frames. With the
+change, is an XDP filter attached to GMAC2 silently bypassed for its DSA
+traffic?
+
+This is from code inspection. It has not been confirmed on hardware that
+frames received through GDM2 report the special tag bit.
+
+Could the source GMAC be recovered for special-tagged frames on v2, or native
+XDP be refused on a conduit whose frames can't be attributed? NETSYS v3 looks
+unaffected, since it reads the source port from rxd5.
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should the per-MAC program
+also run with an xdp_buff whose rxq->dev is that MAC?
+
+mtk_create_page_pool() registers the shared ring's rxq info against the dummy
+device:
+
+	err = __xdp_rxq_info_reg(xdp_q, eth->dummy_dev, id,
+				 eth->rx_napi.napi_id, PAGE_SIZE);
+
+and mtk_poll_rx() uses it for every packet, even though the source netdev is
+already known:
+
+	xdp_init_buff(&xdp, PAGE_SIZE, &ring->xdp_q);
+
+The dummy device comes from alloc_netdev_dummy() and is never registered. For
+a native XDP program on a NETSYS v2/v3 MAC, doesn't this mean:
+
+  - ctx->ingress_ifindex reads 0 on every MAC, so one program attached to two
+    ports can't tell them apart
+
+  - bpf_xdp_check_mtu() with ifindex 0 checks the dummy device's MTU
+
+  - bpf_xdp_fib_lookup() and the bpf_xdp_sk*_lookup_*() helpers use init_net,
+    even if the MAC was moved to another namespace
+
+  - the XDP_TX master redirect in bpf_prog_run_xdp() is skipped for a MAC
+    enslaved to a bond, because netif_is_bond_slave(xdp->rxq->dev) is false
+
+Would one xdp_rxq_info per source MAC work here?
+
+[Severity: Medium]
+This is a pre-existing issue, but is a dma_rmb() missing in the descriptor
+read that now also decides which program runs?
+
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_rx_get_desc() checks
+RX_DMA_DONE and then loads the remaining words with only READ_ONCE():
+
+	rxd->rxd2 = READ_ONCE(dma_rxd->rxd2);
+	if (!(rxd->rxd2 & RX_DMA_DONE))
+		return false;
+
+	rxd->rxd1 = READ_ONCE(dma_rxd->rxd1);
+	rxd->rxd3 = READ_ONCE(dma_rxd->rxd3);
+	rxd->rxd4 = READ_ONCE(dma_rxd->rxd4);
+
+READ_ONCE() doesn't order loads from different addresses on arm64. If rxd4
+(or rxd5 on v3) is loaded before the hardware writes the descriptor, and rxd2
+is loaded after, the CPU can see the done bit together with source port bits
+left over from the slot's previous packet.
+
+mtk_poll_rx() would then pick the wrong netdev. With this patch, wouldn't
+another MAC's XDP program, or none, also run on that packet?
+
+Would adding dma_rmb() right after the RX_DMA_DONE check address this?
+
+>  	if (!prog)
+>  		goto out;
+>  
+
+[Severity: Medium]
+This problem wasn't introduced by this patch, but can XDP counter updates be
+lost because the writers of hw_stats->syncp don't exclude each other?
+
+Later in mtk_xdp_run(), RX NAPI updates the per-MAC counters without a lock:
+
+	u64_stats_update_begin(&hw_stats->syncp);
+	*count = *count + 1;
+	u64_stats_update_end(&hw_stats->syncp);
+
+drivers/net/ethernet/mediatek/mtk_eth_soc.c:mtk_xdp_xmit() does the same from
+any CPU redirecting to the netdev:
+
+	u64_stats_update_begin(&hw_stats->syncp);
+	hw_stats->xdp_stats.tx_xdp_xmit += nxmit;
+	hw_stats->xdp_stats.tx_xdp_xmit_errors += num_frame - nxmit;
+	u64_stats_update_end(&hw_stats->syncp);
+
+mtk_stats_update_mac() uses the same syncp under stats_lock, which neither XDP
+path takes. include/linux/u64_stats_sync.h requires mutual exclusion between
+writers.
+
+If two CPUs run mtk_xdp_xmit() for the same MAC at the same time, can both
+read tx_xdp_xmit and lose one of the updates?
+
+Would per-CPU XDP stats or a common lock be suitable here?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104%40gmail.com
