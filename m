@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798292489;
-	b=FdSBLzBHSxTyhoOAIoJTvuT6ymWS9FlhmJnyuC8uUu3rzrDp3UuRLlnTrmLZjhk1akGh
-	 Yg0rGTeSgrkBS6EsnUB1KfLimWF1gJ7kLNnll87JwmUDwlnq6C8rT5XMpHZGOKkjp9NWo
-	 UMoQGffWP56lOEvE/pHqR0qv3QU4V8j2pEp/Yp+osgGD0Uzv/kL4HPvibTubCOZo9lCFZ
-	 shJbamtN5VJSf0lYCwbUnmPHfNuNvoj2SGtdPwUCaCoUH8IedLqabGWdWB5CuQgTlIlg6
-	 6QVuUFNuwfHjvs7Qf7BywvLCWWExsJqlPUPvtN8e0UPt0MEyN+Ws4d09CXSNGb/Q2hA==
+	t=1798292576;
+	b=V09ZOslZXGZoMQCPiH8ld/hMlzZad0meJziNRDM9jQ4oJD+a00mE3KjRmDyU8Rq0SNNj
+	 YV1bHz/CRgCmV+JsEpvDdgvBgpmfXbHnTXgcarzRCZDQmQTPo286lSxIdc1m5xWNa/tRs
+	 0QFkRdyYYKXgzYEawJsYufrDHGLSzb22+PzE+NUOwhJPl/sJkyts3twXZTZTDJWPs/OzB
+	 KhpnIZHsz4wPEeutagUC9jOErwIsHnqZbAtQu7AiEaiDQLI5m3WHCxTB4h3ksUePSRmrE
+	 LiSPPr4kmTn/Z1El7uQT0llGWx1YxDS4q+D3WfAdWRh/RkHIDtiQkUINHuWYH4egyjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292576;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pKDl4hhbSs+KdQc8Sv0YXl4/UmSTwcnefkeYWp/1B8M=;
-	b=eP7iG5yjNPOUgvC8a44ZVlCJsX40J88zEHi9/HGVuUSjpD3R3OOiTiOPdplagNpikuyi
-	 dk84r8QBFviVsQx8FB3t49W4cGkh4/cqmiYKbDVcztmDXtXTki6v5nMp1czLakBQoCSv+
-	 XcSIRYFi9EwqjTOu83AUYT9g6T2jkZolKA0Y+EXuP+MjwC8SzCv9z2soBHT/toMkVYHpQ
-	 V2T2ZgE/05fgESJs4HwRPI3P16Pxv+do38UGQcfz50skoDN+l/GLYXOkqRZ+CkHZryI7t
-	 io46paBYL2QpinyJMK25a9VA1A/Ipqrml+L+I3/5kEgo4GKw4XZHi8GYaknU340VmrA==
+	bh=qLrrFh/xuuPFf+LcUtQCSm/+Ea1l3xbyOBXPs+H8RAI=;
+	b=YxzY/OEPvKZOMhgEAo/adz4RIenNEOLgr1Ip+SuczMOvvIUjVmkr0DjlpoDMsXJ+Gvbd
+	 /ItdHcnw4gJ/wm7mX2K3eTaOlRWrfbMmcL5qCEZuROyiBAmfK6AFJ3KyJUxNzc5sZGMJ1
+	 vpF6fnz7ZoTdUcShf9kMwtgsDBiXxgpRJXCjmx9gPrUR/vd26SWI/VLpdZErvtMful0Kn
+	 6KpJq0jct1CWtT0B2Ns9c0s9AqiNntVlPvw5cUg+jL/z3Rd/YZAMZy+UzzRMIS9M5znhN
+	 u95NHIGjSfzqe8HAH6090HiDxb2Lrq01XmmjoasfzEnh5jsjOAG+pB62o+lbbcuGS8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6u6zdUG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaSdFL5k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0412F606A31A
-	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 13:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EADD606A31A
+	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 13:42:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6u6zdUG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 736A71F000DA;
-	Sat, 26 Dec 2026 13:41:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaSdFL5k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD72C1F000D9;
+	Sat, 26 Dec 2026 13:42:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292488;
-	bh=pKDl4hhbSs+KdQc8Sv0YXl4/UmSTwcnefkeYWp/1B8M=;
+	s=k20260515; t=1798292576;
+	bh=qLrrFh/xuuPFf+LcUtQCSm/+Ea1l3xbyOBXPs+H8RAI=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=P6u6zdUGBuoRRHX9Hx+b9zYqOsNLyFPndhhxQQj3Bl8RYHF9aBRBfgRmWPryhNv8J
-	 NNdsWVoF6X8QfrQYWhA3Or7sqQpVjycGZwz48MDaBiQRhXN/RrmvuG4WFqUPAIEDBc
-	 9vi0BCdfuBO7Kmk2FFKTvMHCfx+HE7vhfuQlfdCgp34kF+IjMlBbqwxI9NMEi+LYDh
-	 w5c8hBp+MpJ/fJcX9UuEIbz++pKW6QPklNkvDmIjakYbTI8sW0gymROIG3MYpOIGIg
-	 6UoT1OpZJhgL8GiLbAb750jcJCV4LXlCwHskTrKPhlcn9LA14cVLrzb2y5fEbGO0L9
-	 peJ5SdloxNC3Q==
-Message-ID: <sashiko-outbox-288981@kernel.org>
+	b=EaSdFL5kt20e7r3P9iabODpXneOm5TUS64z2K33rAeS7ib8qd1x0CBD2lGg83HjsJ
+	 eYUTBvrGB0YX9miUODT7zAM3enINrM40iWCUZbd3WkY5YnmXJoQTxuQtMGjpCAmNMc
+	 jQVWjr4VcXTiMAt+4VxlxtLr7jNgpwD2iLxY5VnSb8NJmnOxidY2u/nKwKhcwiLdlh
+	 n08UvNksYdhKj0rpGRr7ys6KMSngYRbtajuiZ4e/OL0Wr/acKmtglnNg7ubrDM9deo
+	 9P7c6g7+MnvGuR4WmjEN7rQNEUuOeOMYf9pWTItZ0c80iLiP2aMMtx1qp2VDv7y8ed
+	 k5BRLyWtz9Rvg==
+Message-ID: <sashiko-outbox-288983@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 08/15] bpf: Keep the difference of two
- pointers into one object
+Subject: Re: [PATCH bpf-next v2 06/15] bpf: Search the equations for the
+ largest offset of an access
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sebastian Drazsky" <sebastian@sebastiandrazsky.com>, bpf@vger.kernel.org
-In-Reply-To: <20261226132126.95296-9-sebastian@sebastiandrazsky.com>
+In-Reply-To: <20261226132126.95296-7-sebastian@sebastiandrazsky.com>
 References: <20261226132126.95296-1-sebastian@sebastiandrazsky.com>
- <20261226132126.95296-9-sebastian@sebastiandrazsky.com>
+ <20261226132126.95296-7-sebastian@sebastiandrazsky.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,76 +60,90 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 13:41:28 +0000
+Date: Sat, 26 Dec 2026 13:42:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] bpf: pkt_range_falls() counts unchecked packet pointers toward
-  pkt_falls
-- [Low] bpf: pkt_range_falls() calls pkt_bytes_left() before checking
-  src->range
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] bpf: size_at_max_offset() forces exhaustive equation search
+  on stack and maps
 --
 
-commit 79819f69c5531e8e37808c02aeacde66bc516fc0
+commit 5fe5855f532bafb26e35fbca44ee19548949214d
 Author: Sebastian Drazsky <sebastian@sebastiandrazsky.com>
 
-bpf: Keep the difference of two pointers into one object
+bpf: Search the equations for the largest offset of an access
 
-This commit records a linear equation for the subtraction of two pointers
-into the same object when a later unproven instruction depends on the
-result, and accelerates shrinking packet pointer ranges during widening
-joins in loops.
+This commit replaces the single-equation lookup in bpf_equations_max_sum()
+with a multi-step equation search and uses it to refine pointer offsets
+when memory accesses exceed known ranges.
 
-> diff --git a/kernel/bpf/join.c b/kernel/bpf/join.c
-> index 1383eb531567a..9b393c70e0513 100644
-> --- a/kernel/bpf/join.c
-> +++ b/kernel/bpf/join.c
+> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+> index 3d6da088c5166..cbb9f7fe0dc4c 100644
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
 
 [ ... ]
 
-> +static s64 pkt_range_falls(struct join *j, const struct bpf_reg_state *o=
-ld,
-> +			   const struct bpf_reg_state *src)
-> +{
-> +	const struct loop_stack_entry *top =3D bpf_top_loop(j->dst->frame[j->ds=
-t->curframe]);
-> +	s64 left =3D pkt_bytes_left(src);
+> @@ -8594,16 +8624,25 @@ enum bpf_mem_size_failure {
+>  static u32 size_at_max_offset(struct bpf_verifier_env *env, struct bpf_r=
+eg_state *mem_reg,
+>  			      struct bpf_reg_state *size_reg, argno_t mem_argno, argno_t size=
+_argno)
+>  {
+> -	u32 type =3D base_type(mem_reg->type);
+> -	s64 end;
+> +	u32 min_size =3D reg_umin(size_reg), max_size =3D reg_umax(size_reg);
+> +	s64 end =3D mem_end(mem_reg), max_off =3D reg_smax(mem_reg);
+> =20
+> -	if ((type !=3D PTR_TO_MAP_VALUE && type !=3D PTR_TO_MEM && type !=3D PT=
+R_TO_STACK) ||
+> -	    reg_smin(mem_reg) <=3D -BPF_MAX_VAR_OFF || reg_smax(mem_reg) >=3D B=
+PF_MAX_VAR_OFF)
+> -		return reg_umax(size_reg);
+> -	end =3D bpf_equations_max_sum(env, reg_from_argno(mem_argno), reg_from_=
+argno(size_argno));
+> -	end =3D clamp(end, reg_smax(mem_reg) + (s64)reg_umin(size_reg),
+> -		    reg_smax(mem_reg) + (s64)reg_umax(size_reg));
+> -	return end - reg_smax(mem_reg);
+> +	if (end =3D=3D S64_MAX || reg_smin(mem_reg) <=3D -BPF_MAX_VAR_OFF ||
+> +	    max_off >=3D BPF_MAX_VAR_OFF || min_size =3D=3D max_size)
+> +		return max_size;
+> +	/*
+> +	 * The bytes of the stack that the call can use are marked, and a map v=
+alue can have a lock
+> +	 * or a kptr behind the buffer. So there the smallest bound counts.
+> +	 */
+> +	if (base_type(mem_reg->type) =3D=3D PTR_TO_STACK ||
+> +	    (base_type(mem_reg->type) =3D=3D PTR_TO_MAP_VALUE &&
+> +	     !IS_ERR_OR_NULL(mem_reg->map_ptr->record)))
+> +		end =3D max_off + min_size;
+> +	else if (max_off + max_size <=3D end)
+> +		return max_size;
+> +	end =3D bpf_equations_max_sum(env, reg_from_argno(mem_argno), reg_from_=
+argno(size_argno),
+> +				    end);
+> +	return clamp(end, max_off + min_size, max_off + max_size) - max_off;
+>  }
 
-[Severity: Low]
-Can pkt_bytes_left(src) underflow s64 here when src->range is negative?
+[Severity: Medium]
+Can setting end to max_off + min_size here force an exhaustive equation
+search on common stack and map-value calls?
 
-Adding a [0, S64_MAX] scalar to a packet pointer leaves reg_smax(src) at
-S64_MAX, and a pkt > data_end branch calls mark_pkt_end() to set
-src->range to BEYOND_PKT_END (-2).  Since pkt_bytes_left(src) runs before
-the src->range < 0 check below, it computes (-2) - S64_MAX on that join.
+Consider a helper call like bpf_probe_read_user() with a constant-offset
+stack buffer and a genuinely variable size in [min_size, max_size] whose
+register has a sym while sym_equation_cnt > 0.  Before this patch,
+bpf_find_next_diff() returned in O(1) whenever mem_reg was constant.
 
-Moving pkt_bytes_left(src) after the src->range < 0 check avoids the
-signed underflow and skips the subtraction on early-return paths.
+Now max_of_sum() sees max > enough, rebuilds use_links via
+link_sym_equations(), and runs all three rounds to exhaustion (up to
+MAX_FORMS =3D 64) since max_off + min_size cannot be proven.  Across loop
+states, this inflates env->cost and can push complex programs to -E2BIG.
 
-> +
-> +	/* a join at the entry of a function has call_loop, that is not on the =
-stack */
-> +	if (!j->env->bypass_spec_v1 || src->type !=3D PTR_TO_PACKET || !top ||
-> +	    top->loop !=3D j->leftover_loop || !j->widen || old->range < 0 || s=
-rc->range < 0 ||
-> +	    left >=3D pkt_bytes_left(old))
-> +		return 0;
-> +	j->pkt_fell =3D true;
-
-[Severity: Low]
-Should old->range < 0 be old->range <=3D 0 so unchecked packet pointers do
-not count toward top->pkt_falls?
-
-When old->range and src->range are both 0, pkt_bytes_left() is
--reg_smax().  If reg_smax(src) grows past reg_smax(old) during a widening
-join, left < pkt_bytes_left(old) is true and sets j->pkt_fell even though
-neither state had any checked bytes.
-
-Because bpf_states_join() increments the loop-wide top->pkt_falls counter
-whenever j.pkt_fell is set, unchecked pointers can exhaust the 16-fall
-grace period early and cause other checked packet pointers in the same
-loop to lose half their remaining bytes prematurely.
+For PTR_TO_MAP_VALUE with a btf_record, check_map_access() only restricts
+fields in [reg_smin(mem_reg), max_off + max_size).  Using the first
+overlapping field offset as end (keeping mem_end() when none overlaps) and
+skipping the search when mem_reg is constant would avoid the regression.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226132126.9529=
-6-1-sebastian@sebastiandrazsky.com?part=3D8
+6-1-sebastian@sebastiandrazsky.com?part=3D6
