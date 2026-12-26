@@ -1,65 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798325488;
-	b=MGy82J5VmI4Dso5Ri79NKvYf++Lwsjk47HAzQIroYGi6v0vxbjpSz8j8juwu8gkTUil5
-	 v2RYr+lf0mWbEfWeRTstlG4ryqWWh6br4hPwhTdaRcCLQ2OpkL99zMwgzsWMaWf9NeXcQ
-	 7kmS10knSG/Z3G9uUmrrSnkeyk1/WFPhrpNFwKCWWzIK7T1+US7dcI6Ji6mtPAuGx78b3
-	 ppEU+Tq6WkgTzQweO2J3Dwle027pTzEAKr5fTAFmK6P7vaN6xckSpbwedNw7suAGi+98v
-	 7aHJI1tabrWssBDgptUcAznY5K5qLZhwKmPdeXp9/BfTOMV8AvQ0/bhB3STFRcWN8iQ==
+	t=1798325823;
+	b=nhNhzi5+6Y7LO+gQ1HpA4/t2hAEyUsYj9UtCBjPfI06bbdxCNwqecD07MryW0GOj2Ip1
+	 XjguMa3ceyKDWLi8lqS8vM7WntfZbAqyWU8MRl/hwKjHXlJNkxM//nqrV7/P5GyDKPmZL
+	 2yIcpj02sXWmG/Ssbs+924MNA5hADZG5DUaSvE2bso+VrpDkRWSGJ51dJqIo15WgresR3
+	 FfHFHve+UkdS0DkydQZzOfAlqfkKK2KcgB3GFN0Aif2WGjb0sdlgx0Q8UsDYcFA7H8iJ7
+	 GtnbWo1NNpLPEUJf3sCgm4fTOsh8xKkT23/7JN3wPd55jN4nM9AIVB4rVagK/j3yoHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798325488;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GvBRSI0PsxPfXLU0TE6cAPkoT1q5XyftAdKyHgeRNuc=;
-	b=LBavcSIYY9k8Tt3wC3q1r6jlYWImZ1R/f+toxGHeezws7bJ8V/NTq/nqOwzFB5ZGbJ6i
-	 DyRzW5b5+MPlO0wnDqjqjGJZplWaB3YY++Hxz5Ym6QZ6V3Cbwi02GlRdDy8IDuZPG1xQ9
-	 FGQQllKehBFTCcOIuGeftfY/H6Sd7wKed67dELa7nIU/xjI7lc2nJX+nwz8E5r3q7MzPD
-	 XPoZ7HFOvepAQekah0RFBFiqrGwRKmPZGnvM8XvHxsRPlM1ZdLohQY8E3Tya1iA/x6Rlu
-	 4/6kapLYJbpM1Ns4y1XUhAD31FA4DKatFtKeyBcUyotaxe75T5YecYnhgoAaNDh2tWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798325823;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4Xgf/GvkDjdROWYyoos30b+3vKc0mwR1/4fosxTihj4=;
+	b=gGNwtX4FHwn7fctiBp6YxSC0wyw3iA9rbeCmpjVnHXPf2Faa61xLqOMGqrHIyBg04pCU
+	 A24d41ksW2pEhJrl025EN5/t6vf54xjwKConXYKbaq883e3/207V13LKCpBSJekU++V1u
+	 ttNMwE3E3o2wNeCWCUFCwKlbH7YPhEgqub7GKZNBuF4DgbG/TBIY7MCeVfzQtvA5tsk2z
+	 pj7/bGJSPY1rQXEDYD/4DnZivOsgAznoWbDxNrqLhDjiNL2JiHM3jyKlgCPRGfq6O/W0y
+	 uZQoODshPN6mmCZsTO59Rfj3MY+um+a42IthX2aXGtjosNwjLb0HiKdMouCNfMJHZmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5V6URrJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HdjwEafa;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B94606A31A;
-	Sat, 26 Dec 2026 22:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D4A606A31A
+	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 22:57:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73D4A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5V6URrJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CFC1F000D9;
-	Sat, 26 Dec 2026 22:51:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798325488;
-	bh=GvBRSI0PsxPfXLU0TE6cAPkoT1q5XyftAdKyHgeRNuc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X5V6URrJupTeWQ6DZo+2ilfYVMHnV40vTkim64zbNTW2IbDT0qhJAfgGPjsqttdPg
-	 gnQWoks3dQfgH5q1DcvP42oBVeTjwFw/jCgCl/sLzrj+KVA87fmtj5PWOR17XGXDHX
-	 l1ifNFA8eqFBbjoq8/Kuw7pPJ3HYVJvDBqa3sZ/vcnNp3rcHKrZvGNxSmX3gS3jAcY
-	 jmd2C+DkBvWnj6CCZkvcOWYc/FjvneIO+TVVRt5oYv1ddmGIwxpP7WnELQ2EJScQ0n
-	 xvBaPHtMT+UTLBqDl8nCcH3x1ruPYyAjOhDNIS3lvoJiDh3EOlrwWXhvrdxWahMnTj
-	 uzJ3mb1uWOmBw==
-From: Jakub Kicinski <kuba@kernel.org>
-To: jiayuan.chen@linux.dev
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	netdev@vger.kernel.org,
-	edumazet@kernel.org,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	davem@davemloft.net,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	lorenzo@google.com,
-	aditi.ghag@isovalent.com,
-	martin.lau@kernel.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net] tcp: fix race with a child's owner in inet_csk_listen_stop()
-Date: Sat, 26 Dec 2026 14:51:18 -0800
-Message-ID: <20261226225117.1256451-2-kuba@kernel.org>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261220002537.114902-1-jiayuan.chen@linux.dev>
-References: <20261220002537.114902-1-jiayuan.chen@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HdjwEafa
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso26826805e9.2
+        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 14:57:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798325822; x=1798930622; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4Xgf/GvkDjdROWYyoos30b+3vKc0mwR1/4fosxTihj4=;
+        b=HdjwEafaoTNrGOa95g0JxDlXImyM3QjoXFt7TFpcg6SXFphd2i0KgNJc6DjlkdGDc4
+         vcpt0GI1gv3j9qXK4mI+3Krva3+A2SYGhUI+hE9SJ2PwL+tek6Afx4JMjJfj8g9sVzyo
+         6fUDefodh67Uroa8FiXgokb3rbbT+4tykc9MfM5SaJ739Lk/AULvgXrtoON6JNrFNNQR
+         e4JvUZy1YVtg2NoEzWTaRwOiduwQMCXO/AXiviixiMRmBzW+ZbGN61VOlW1uj2581Hy1
+         Bp+0QqhJfv/zp0XVUf7SjBwGzFBjGsC3YfWORPE0jKls4FxaXSORN27oWSwS1qHBdm9e
+         x2Cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798325822; x=1798930622;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4Xgf/GvkDjdROWYyoos30b+3vKc0mwR1/4fosxTihj4=;
+        b=rxZv+GGUThBJk7J7WAsnH7n1/1Y9wKl5qoaoAAx16kuGmQ//PK77R/IBLji6UhpMFX
+         T3400rBdzUpvKHCGJng0g2DrI3rkq/qjZ21IWf3kjYEHn2T9mmniGm6tRe5y4/U7ZbXr
+         rk8rpFscgy8vdtyEg6muuq+aJ/0NryBP2qxlHzb7qDS+Qyq2sFeVP6CdlTKYKSIePXwh
+         /50fJtjmVmJcs4wq5em3RGfUmrDrEwnpWUefGOxlyoQDApJEx97AxO94KCCDchYco6qE
+         +T8nbsG9XLpmD1xHNTUEQ2i5pXXs9lf5+Q0+rENb06is6S/EQgZXbuX7TeJ6JQ/zYdKr
+         woog==
+X-Forwarded-Encrypted: i=1; AL+hErFcAAMds5xC8JWj/qZgXb4V1w0965fv9Abc45/vfPBTrfCvepkt1LreG0H8Vbq15P+SDTw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8M/A8fCJsASLh7MsUxv9jU2maqPjnZCeI5BzEj6VvS5ceZfZ0
+	p8y3rVCA0NzQnhSIjj9m8gC1pTlrUH+O0hw5OGoJRoBFOL/8f+DYCkXd
+X-Gm-Gg: AZFdTZe9zceVd2ymCV/6ffYFKv+5rOqFKGWaPlP6uddNa2Y9faMM0FBxcMpP900yUZ5
+	IUQmOmopo+wQDDwBuH8+JDvFWlFmyYa+X0EbZ7bNc5kR1pzC23ySp/QYrHVIFaqfRvyNg4gt1nY
+	q7UotH5t9w1x9j5n5at+4cXdbonAGnn/3DjfP/vmqQFStFWEquk5ahV+hLuYCl1t93JmgEaV9mi
+	M5MtqUBWOrHTk7MLpEALfmS8xDcPMdIv/OUHJuzFtc9Lp6tlpqoU0/sXw5ohCwI8Xqv1qzvcq1q
+	DLsPMoUG8J62IiQeyv+EOJ8iR8OtOMiCbIBvHyqBpRjptRKIp/AJ5fuJ6qz0nBtpNOhMQgUyPd0
+	NH4QEfmDbmOt5GhLi0gqGwz8S7zzlPue8MWICUUTtxOQvDDXxR9TnTI/qqrh+vGeJvvTbEDuc64
+	zwSss1Ec61Y0wMI+1ZM2xe5461bcz4BBxpGUHxY2cW3c2bjkH6GUkhr2TX08sCbVKl9BOBLRHMb
+	N9PJEcsV4MOsTLd7aCnchowl3imGCMBqX2cPhokTc/FTaABEsq1YH2WAwDfXgMCN/apb95An0+w
+	l30GuOAiJ0dF3opV4rMEitNlheCmT3M9oS7xHA==
+X-Received: by 2002:a05:600c:c107:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdcf85bd45mr201464075e9.1.1798325821644;
+        Sat, 26 Dec 2026 14:57:01 -0800 (PST)
+Received: from krava ([176.74.159.170])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm418420945e9.4.2026.12.26.14.57.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 14:57:01 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Sat, 26 Dec 2026 23:56:58 +0100
+To: Chris Down <chris@chrisdown.name>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>, bpf@vger.kernel.org,
+	linux-mm@kvack.org, Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Federico Di Pierro <nierro92@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	"kees@kernel.org" <kees@kernel.org>, Jann Horn <jannh@google.com>,
+	adrian.ratiu@collabora.com
+Subject: Re: [PATCHv3 bpf-next 2/8] bpf: Add user memory kfuncs
+Message-ID: <azBGOkzK6Ekvuheh@krava>
+References: <20261105102343.311331-1-jolsa@kernel.org>
+ <20261105102343.311331-3-jolsa@kernel.org>
+ <af5933f4-4306-41d6-a5de-c78d1aedbf75@kernel.org>
+ <ay_cEM8Cbzp4j1ZA@chrisdown.name>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,122 +112,76 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ay_cEM8Cbzp4j1ZA@chrisdown.name>
 
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
----
-tcp: fix race with a child's owner in inet_csk_listen_stop()
+On Sat, Dec 26, 2026 at 03:24:00PM +0000, Chris Down wrote:
+> Hi David,
+> 
+> Thanks for copying me in.
+> 
+> David Hildenbrand (Arm) writes:
+> >NAK to the usage here, please send a patch to remove FOLL_FORCE usage for 7.5.
+> 
+> Yes, agreed. With this a program can overwrite the .text of the process it
+> runs in even with proc_mem.force_override=never :-(
 
-This patch makes inet_csk_listen_stop() take each child's socket lock with
-lock_sock_nested() before bh_lock_sock(). It now waits for an existing
-owner instead of destroying the child underneath it. BPF context can't
-sleep, so tcp_abort() skips inet_csk_listen_stop() when
-has_current_bpf_ctx() is true. In that case bpf_iter_tcp_seq_show() calls
-it once the iterator prog has returned.
+hi,
+I'll send the fix for 7.5, sorry for not cc-ing you guys directly
 
-> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-> index 1404f2132e84c..395fdad0a6216 100644
-> --- a/net/ipv4/inet_connection_sock.c
-> +++ b/net/ipv4/inet_connection_sock.c
+> 
+> For context, FOLL_FORCE is evil because it ignores the protections that
+> userspace chose for its own memory. Or that is, things made read-only on
+> purpose, like .text and RELRO, can change underneath the process (think
+> Dirty COW and so on).
+> 
+> More recently, just this merge window d0c30c99c3a9 ("selinux: require
+> PROCESS__PTRACE for FOLL_FORCE introspection") closed a hole that was used
+> in a remote Android exploit chain. As such a few of us have been on a bit
+> of a bent to remove it as widely as possible.
+> 
+> Jiri, I'd provisionally suggest the following:
+> 
+> - Make bpf_copy_to_user() a plain copy_to_user() after a bpf_user_mm_ok()
+>   check. If we only drop FOLL_FORCE then it's still a remote access, which
+>   ignores pkeys.
 
-[ ... ]
+ok, we use current now anyway
 
-> @@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
->  		struct sock *child = req->sk, *nsk;
->  		struct request_sock *nreq;
->  
-> +		sock_hold(child);
-> +		/* The child is in ehash and can have an owner, wait for it */
-> +		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
->  		local_bh_disable();
->  		bh_lock_sock(child);
-> -		WARN_ON(sock_owned_by_user(child));
-> -		sock_hold(child);
->  
->  		nsk = reuseport_migrate_sock(sk, child, NULL);
->  		if (nsk) {
-> @@ -1574,6 +1581,7 @@ void inet_csk_listen_stop(struct sock *sk)
->  		reqsk_put(req);
->  		bh_unlock_sock(child);
->  		local_bh_enable();
-> +		release_sock(child);
->  		sock_put(child);
->  
->  		if (!has_current_bpf_ctx())
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index f4a0afa862ba9..4375d2d680c9e 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -5174,7 +5174,9 @@ int tcp_abort(struct sock *sk, int err)
->  
->  	if (sk->sk_state == TCP_LISTEN) {
->  		tcp_set_state(sk, TCP_CLOSE);
-> -		inet_csk_listen_stop(sk);
-> +		/* bpf_iter_tcp_seq_show() does it after the prog */
-> +		if (!has_current_bpf_ctx())
-> +			inet_csk_listen_stop(sk);
->  		listener = true;
->  	}
->  
+> - Reject PROT_EXEC in bpf_user_anon_mmap() for now. Programs will not be
+>   able to fill an r-x mapping any more, so otherwise people will just ask
+>   for rwx.
 
-[Severity: Low]
-With this guard in place, and with bpf_iter_tcp_seq_show() calling
-inet_csk_listen_stop() only after the prog has returned, does any caller
-still reach inet_csk_listen_stop() with a BPF run ctx set?
+we have a use case for executable page [1], uprobe redirects
+replaced function to a small trampoline in that page, which loads
+the new function and jumps to it
 
-The remaining callers are inet_csk_listen_start(), __tcp_close(),
-tcp_disconnect(), tcp_abort() (non-BPF only), bpf_iter_tcp_seq_show()
-(after bpf_iter_run_prog() has reset the run ctx), mptcp_check_listen_stop()
-and mptcp_listen(). None of them appear to run with a BPF run ctx set.
+could we add mprotect kfunc instead? both mmap and mprotect kfuncs
+would reject PROT_WRITE and PROT_EXEC used together, bpf program
+would map the page rw-, fill it and then change it to r-x
 
-If so, this check at the end of the loop in inet_csk_listen_stop() is now
-always true:
+> 
+> For replacing functions, I think we need to have the code ready before it's
+> mapped. For example, userspace could put it in a sealed memfd, and
+> something like the bpf_user_mmap(struct file *, ...) that Andrii mentioned
+> on v1 could map it rx. How the program should get hold of the file needs a
+> bit of thought, but.
 
-net/ipv4/inet_connection_sock.c:inet_csk_listen_stop() {
-    ...
-		if (!has_current_bpf_ctx())
-			cond_resched();
-    ...
-}
+is the reason for the file that we don't want the program to write
+the page before it's executable?
 
-It also suggests that BPF context is still supported, while the same loop
-now calls the sleeping lock_sock_nested() on every child. Should this
-guard be dropped?
+in both cases it's the same privileged user who decides what gets
+executed, it either puts the bytes in the sealed file or loads the
+program that writes them, I'm not sure what the file gives us on
+top of that
 
-Two comments further down in tcp_abort() also look stale now that
-inet_csk_listen_stop() takes the child's owner lock:
+would the mprotect way above be acceptable instead?
 
-net/ipv4/tcp.c:tcp_abort() {
-    ...
-	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
-	local_bh_disable();
-	bh_lock_sock(sk);
+happy holidays ;-)
 
-	/* An unaccepted child might have been closed by
-	 * inet_csk_listen_stop() while we were not holding its BH lock.
-	 */
-	if (!listener && sk->sk_state == TCP_CLOSE) {
-		ret = -ENOENT;
-		goto out;
-	}
-    ...
-}
+thanks,
+jirka
 
-The re-check came from commit dbd62ad55a4c ("tcp: avoid double destroy in
-tcp_abort() of an unaccepted child"). It covers inet_csk_listen_stop()
-closing the child while holding only the child's BH lock.
 
-With lock_sock_nested(child) added, inet_csk_listen_stop() now waits for
-the owner. That owner is tcp_abort()'s own lock_sock(), or the lock_sock()
-in bpf_iter_tcp_seq_show() in the BPF case.
-
-If inet_csk_listen_stop() gets the lock first, tcp_abort() already sees
-TCP_CLOSE at the earlier "Avoid closing the same socket twice" check and
-returns -ENOENT.
-
-Can the window described by that comment still be hit? The commit message
-mentions dbd62ad55a4c as the alternative approach. It doesn't say whether
-this re-check is kept on purpose as a defence.
-
-Should these comments and the re-check be updated or removed?
+[1] https://github.com/olsajiri/shirudo/tree/pr/jolsa/replace_trampoline
