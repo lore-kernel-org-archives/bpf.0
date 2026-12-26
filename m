@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798310323;
-	b=ZBajFxWLO2sbJ9ekjoHAZUkuVeTV1cuNM8l5L6KmrQH7CAwDs7GE8es9jdzhBBwiZ/F/
-	 aylbx7wLQCIh80B3jbTpcxNeC7rqafTCKkcLSv/PWXqLmNoRy0vc7mAJ4KEXNk7GqYYOm
-	 OaunAC45vAot8XVaepybSkBGqO/hLU2MSX3YVdZtz2BUqQwjMAAFH/PoexbyflAbFiLJR
-	 U1VNAEJLPLVGqEOIh8Gf4ZK3WusUUbBK0JbfCe6AXvsW6awuWdFAEueP9RRyn/tmbA1z9
-	 3H8gXYJ0Oh66SythBslorozLMOYEC5tY6TntmGzdiA7MG2e30c4VLK5aWn01wwYwt4g==
+	t=1798310338;
+	b=hftUuj84G7sNRYjgyeDrSSHWDHwnhAqBX10Zzc/Uyu3T5iKoU/Fs+sbigp7xvtBSd2Xu
+	 74XJxa6kftLbaj4ERrl3iH6qZe1aaUHIwwzkYk5ScK7S6WdCKdjmhhB0vM9EchmBuJ8tM
+	 qilxQjCr5eEgoMgPljUBJKb9SWXQ6JS1jUTGVt8SbRLX2FTTz9KtsKrp7ewtMXvkKrEVH
+	 CCKYu45fbuJLQTHB1LPEQNmz/rw2+/7hysaBQh2yjrU+6moE1+1j4/mzNZMOPHCNlum2C
+	 XMCX32P+eHA809mmAy0r4QRf+3wU83XKBETYm/5gwdBoAHWYyS5PRj2oM5WnLiEgFMA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798310323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798310338;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2xFYgaB0crYWaXWBcZtcMswcd4WLM922Cmsmg1XGbLY=;
-	b=0H6Ff+WqvK0E2jDqRpaE34Gn54tXLjvw5tKYEH1I+jw07mlsz6eNdSOBbizTeTZl+FvJ
-	 HC7fXDMAE8Fh7ZbBWH/3TId3bgkALUKxALIDUIggddeRSQoldTbCipyjQc6/enXgHd6Xj
-	 LRwLAw6dtaxozUUDg8+nobpqwk64K/lmdvcb3MTRkcJKUMRjYqmQE60BYm6LSdkK/2Ohu
-	 IiYfqtIvaJ+QpjIWNjBI3p0t4HNFfrQjWCIkppnuyzUL92AgP3owDzXkc5RN+uooZbh12
-	 sSJ4ux1dksno7dpEWeXpHv+KLqD6FFokbCBIq8W40phzLON/vY3kQ4IDKA1HzrLJejA==
+	bh=EA00EUdAQupzYTQdhrfC+RF1g072LAX6n3+iuCR5Mek=;
+	b=QhFLhE7FSe64IBE/t3pgGJr8otXDoKu7sgdKFBYfjFpf/P1b3iBi0cs74/5pFyflBSYu
+	 lecXNiYIETpjPa86hBOb9tKnO+mHwBcbbtxrZI0PqMgQrGUrUM39bEQNl9oa6hYuQ4itZ
+	 hoaadSI+1TR1zcmD/YoGLs6GI+HOqFptrFgIKixaeT+UdhUEJ88g7N12xg3molIjdjNfQ
+	 YCdG5N5L7Ed70GaE+G4zj/t15XhlY76QJemUVZ+2/XPKbbLqbvu5uCmDr/9Vvwgz1VrRC
+	 YGdknm2iaqQbtxQNYL57hDFt0b2z1fzPZeGUv7UnjpdA/t4srlIrjYzRCgEttwqe1fQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ndbzru84;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="hn/M9F/B";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C94DF606A31A
-	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 18:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C94DF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A67606A320
+	for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 18:38:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10A67606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ndbzru84
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a018493d57so266505e9.0
-        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 10:38:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798310321; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hn/M9F/B
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdb723cd09so227105e9.0
+        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 10:38:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798310336; cv=none;
         d=google.com; s=arc-20260327;
-        b=TWyDy88oGgCgR/p2O7SeY4Nnd/+8Owsv14A0waLZrTyjFOmGMyY+oxBKI66bp9MDqV
-         d1/XaqooahlyMYKSmE44bwqPGeHnuEvkdZrzCLdiUgpTEOWx2Y94BNICoaJ95u9e60QE
-         NBOx14c5GIe2//9wsksN5hmUtB6upbdsBqpsM73qFcrxfMpWW5yqTckMnyWwD5vZ2Pb6
-         stqXtp8O583HiHbH5PbP/O47LY2Rpub4dT6lQQrdo00QouL2NFGjKxa2egZ37dWdIlRe
-         eXfqedxAhyGHWD9FyhfhfWiWGDJNiqWoFAIqnQtyx8qT5+2tg6reQ3CMwSJpIpIfyuI1
-         G++Q==
+        b=OKZbN6ivIGQcIBtpSR57cxXh4RABWxkaIuidMMq2xyp8vXUdZhSyKrThx/JGbXpGlN
+         uRWCk0aQIKM9VbobY8udHdBYrG4JEWzx7LhHm0HCYVpkIMOocg+0B6kX6xNRO959Oxux
+         aTEkCgozdIBIlvtEH3V86Ev1VLWu0kfMuZhgWQuWub8cCikM+8QU+wIvD8jF5dlqqb6Y
+         tAZOuUKlFHca+2rtvsVpRXhK+xEuQU2ty7pvPgztsddtSp06+J8FCA4s+/6u8ql8D8LI
+         dnm+EDNX9cSBk9IP9WNGzJog0+4GLr+n2FqTgUSzkO8UuR3WxFUmrzV6CYKNZseWE+EJ
+         fZvA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=2xFYgaB0crYWaXWBcZtcMswcd4WLM922Cmsmg1XGbLY=;
-        fh=EvDcCRB4ODapVKotAOvsbmcBFjQb9tOgzxk4qyRdmeY=;
-        b=IxhkieIodsPGvFqInYp0PyEmP7k9lV+tkDPi1894hMkoVhljeO2tfnMyp4XFPwCjZ0
-         TRXLL2ocIQ92Kju/IkY/n9AMnX1LxZTb2h/w4O0X+llGIVuBdIm59xVlk7DHsJEz+IGI
-         WWA5voZVWNOfCLTd4m+1ugy7EHwH3xr2/zW2aabix3xrA6IoxKRGSsmTcn/Lew6vnP4b
-         /9sRQ0l5WRofBpVKXdIdTsuyEfUwObXv2mURd44Df27+fQqaN8aWcho7ozAIvYCbceqi
-         rYkL9vNtACZpcELk5y+YdRczTjaCOKn8IQSLdrzoMVNaMfpp+PXwLTHu/lY4WbAS1iyl
-         rvyQ==;
+        bh=EA00EUdAQupzYTQdhrfC+RF1g072LAX6n3+iuCR5Mek=;
+        fh=iAgjXNz/u7GkhgssgKXVKuzZ6foFv4Deszc+Mhcoyqw=;
+        b=MtR25IV67QHI4bbGaTiywvB5TGAkSeE3tjJL7LE+dhrrHh4efoWheZNaCw7T/swf+3
+         t/9Qq5VEUYybmyWy7D95udy8VueD+XQ9bQKB7bQgqPPae5MSgQn2V6wH+JKcGkuwDUeV
+         V+rgYUs5T/5s0CxdtHoQSL0gCVmkOxkl5kgZjSl6dIud34aluqEJ8Uwb99eYc8p8m1c2
+         yiQe1xK0vmVOV7ap7qMxC2futDMfNVJiK66kZbUGEfXrpQcPYnt3fyCS4l4KLLgcFQ8n
+         mUV0D4MsAgzrINI+3DdTAvcFEyG/MVFDY9Ndi++zV6mZS3Ab38+ypSexasCl/kqQvBfn
+         n1ug==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798310321; x=1798915121; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798310336; x=1798915136; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2xFYgaB0crYWaXWBcZtcMswcd4WLM922Cmsmg1XGbLY=;
-        b=ndbzru84rUxa0Egf5froab8/stYbjwAnM+YWWuZ0COFSrVUZjX3aguPY0pof7yAGjN
-         mEzSqfL3TjJgYRE3inp8n+RlJ8zrkB8VkUbZK86Yp9y/TuCMlC6e33uktxhq9FTFVyCX
-         ucTX6Kn09ZL6E5i2wsrNylIE1/8meICE4h99n61Nz+tn6iroARLE/es+CiFMZrkRO/FQ
-         jdu8kESKITaBDnN9oLu2rz+2NNvTgdTDSvT6KdEoqpC+KWV71F1Zg3Yuze9qE/+CngQ5
-         x+TgnPuw3NSqKwMErmwCEk3fdZshNnwEW6rSN8zLG7qcluJQce65NZHvWHVZKFOJ4QjR
-         5OHA==
+        bh=EA00EUdAQupzYTQdhrfC+RF1g072LAX6n3+iuCR5Mek=;
+        b=hn/M9F/BM6O8qStkXvy0HK5m2eoSkdsjwEQkYP9F/wi9wH+saSweU7VRFirWwPJOsq
+         s+qC5GiL8btwykgIlP6lLizWlJRmKtwHy3F717W9WqE+Q49ESsiBCgby2RjV25AefWp1
+         FIcmx3CVrn9J9uAH7z9VrFYC9NzW9tmqEqSnbApKdBLEp25o4yRqnF/squI7czAHmcCb
+         E69nRaNf5LmQs6VNrJBph9CjjmKU1tD00DULLe8hENNpODXOd+naShfTmM3e86YEVC6l
+         x9LftvInVM2aOD+kdErZS4ANYqlN9yRZssZNx4wlT1UJV31TQRNwt6lYsks7U0kKeYob
+         UODw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798310321; x=1798915121;
+        d=1e100.net; s=20260707; t=1798310336; x=1798915136;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2xFYgaB0crYWaXWBcZtcMswcd4WLM922Cmsmg1XGbLY=;
-        b=QMtkO02inneiBgvJFwa0oDJ38Dvf7swIavFO+zebguJsH7C+/00w8hP39LzWA8Cz/u
-         tafTu5LXcIATVgg6WVXvz+zZnsPDNJ1kuM/NX1lOa2OAbqjIVE7me5N8yOGSBB9RKKsp
-         ZLUuPqyaSjEuxVyskpio+y4cqrq+bkhqnWzYF74L6ji2DCJozjgWS01Q45QIkvqB+Qox
-         8/Jt6GymmCqugWatKUW9gbBGV5pqyaQ8rOp9WrVqdq6wgCREN/saEFTAnvlLbhLER1lW
-         YVSFbNHVP3F9kzDqVO5GNOdA0ZP2QLAl+4HVheNBxkXRdkwqc/0WEqSszBLjYoQyQQQU
-         Eukg==
-X-Forwarded-Encrypted: i=1; AL+hErHTT4GbpEpuKlCCPwcVj1Al/Trt35LY2C0RbRYj1+RrUk4NSc2j/cs6tDPNl+xLaeY4cjM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQ1iWlnqBuoGvqvY/RXL+gMkpQZgc2vRs29Bm29RRzVuf07/iP
-	8XJ2ma/M+pK4yZzbvGuTLL6PGGEHWFLmOzsPB39gQlYt6e2mh8KMYH9qo7qW2LpaZDig+/IIec3
-	cChhRGZfBAOcW7j/0EomYbHstP5TUCCuV240UIVwI
-X-Gm-Gg: AZFdTZdVDKr6qcOE7CNsJO7ppgxwwTYBh/MByB2k/GpZQm7wcCfIydm4eVfB8iK/KHK
-	uWZylxA/rNNxGsrJ/ZkqZCM96WSV4sDEXkfilXnw7XSjwcq5wXCppa43pSFJWo+qqS6zlnaLxgn
-	+JdVJSXIoNWqB8YHGRm21f2bS0yjDbOKIPz93FBGfU9u5evm7U2eNRDvTXrkWrgHAKm4GALtXtR
-	VhB8Q3Sg01T9Zf/PmQxOjxX5M3EoViBglttf5fxpeh7IrJcgR0DwcMCVHc5FMPZCpYY8eno7KLw
-	r2I6cVhlusdSm7um6B/f8iYNViW/vkM7+lIsBuKRh9VBEZlhUw2vYAmyvH+07MJRk+MuM3aJXXR
-	PixvLFDJ2ITn4nB5STAtoqF/dXw1vI/vLsfhckAPaH5WmbFZemFZABA9nZ6lIiocHqCl+aHOM+r
-	gWhVClMHvCvotlbg==
-X-Received: by 2002:a05:600c:858d:b0:4bd:c261:8b91 with SMTP id
- 5b1f17b1804b1-4bdcde65b26mr1824565e9.3.1798310320790; Sat, 26 Dec 2026
- 10:38:40 -0800 (PST)
+        bh=EA00EUdAQupzYTQdhrfC+RF1g072LAX6n3+iuCR5Mek=;
+        b=Hduo+nlPBe+t83Ae+bEitKPR5kom5rj3kNbgF9Ya/XY671D4q1PxnqL7/pq03q+t9B
+         xrbCSumdP5PiwTroOw8Q2nCNIcaENBBbKDOCajDs8ElM6xETMt7uOtaNIL5llBwP0hHV
+         7fFrQIU7l+Jpen7qN//PDa1yjdO/9am6aVFYbyME4dR+g0BSR3yRMvbebxhkdlhiwJrK
+         2pVmAphG7oYcXmHgKltVgfOf6FxUPvGaAUIw4M5VyhwNFClZq9J6RBQrRtpzxaUb8q6D
+         mou+cpf8p5+cfPzkWjW0TxWdMWUCderHraWA8kMoEY49/PKoxEsrSEQJuLYP3KQUnMko
+         8zWA==
+X-Forwarded-Encrypted: i=1; AL+hErHsRurOyjKccLj+5FJVHNUhWoo+1X2mkbTyFtSZ/9HE9yLvUd918ZJnnN9xi0+TCA94DlQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExsdjmmMAwV2QLKm6e8aKEpVWnSQUwmedO2FgSwTsKwGwBn7AA
+	OPhfmSy5une8JYbPaHNbPFMzd0HPx+rZIZAAbEYJ+Q4IfZvenuOqdFW85FP5mEp5XMztuOrfTYZ
+	V69vrp1QYoREQ7Qh4tw5JZ8IamtJWkaMFedgL8zeT
+X-Gm-Gg: AZFdTZcEsc9FbFZSPPxOPPvLaDNgh8pvbYwVIzJ2ISAhb9fLPETZXrf4C+9y5/eYY25
+	OBF1NewpuEIOBhDBLJrC7U0PlnwFOocI7lQ0xrI6gKbWuw3nJH3BFoRAu0Z/skAmy/pSPkWsHCc
+	Sfip5Dph5pFDZ/QfYn7X+12VHaAmta35zdikr3OkhzOcp/P8Pd7xt5SfH+J98Wpz+qB6CPp6IbU
+	rdNuumhP6L1kQ0lVKJKF1NJYY8Hy98Inwz6jhmRG0LixB8Tazf8/n0NLvqVUiPbzTx3p8O5ynKX
+	IRsmh642piknsZtHgEmWwjuSlLNuH6Df12jPGs+OcIOrpAOWhgVWajuUPLx4dOzfPlpSrQ5lUZJ
+	FRc0d44YGMOr8Rd3yb/W0UL6rVbbFWy9Zm4CMub14BqrdcisxUC7PXADzz/oKvg6FvpB/CMTuNx
+	Aw5Iau+1oK2M+/Yg==
+X-Received: by 2002:a05:600c:8708:b0:4bd:c09c:eb4b with SMTP id
+ 5b1f17b1804b1-4bdceadb811mr2984125e9.15.1798310335968; Sat, 26 Dec 2026
+ 10:38:55 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,13 +105,13 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226151801.371978-1-aaron.ilift@gmail.com> <20261226151801.371978-2-aaron.ilift@gmail.com>
-In-Reply-To: <20261226151801.371978-2-aaron.ilift@gmail.com>
+References: <20261226151801.371978-1-aaron.ilift@gmail.com> <20261226151801.371978-3-aaron.ilift@gmail.com>
+In-Reply-To: <20261226151801.371978-3-aaron.ilift@gmail.com>
 From: "T.J. Mercier" <tjmercier@google.com>
-Date: Sat, 26 Dec 2026 10:38:28 -0800
-X-Gm-Features: Aa3M54pMVshiOkIMIApSffP1VbwZKAnmnTIbpB9gzy_8Es--Is2NI75G3SPjjv0
-Message-ID: <CABdmKX2Phh8drSTU-NDy1CiV1yTEw8tjBU6modY-H7GPa_-s3g@mail.gmail.com>
-Subject: Re: [PATCH bpf 1/2] bpf: Fix reference leak in the dmabuf iterator
+Date: Sat, 26 Dec 2026 10:38:43 -0800
+X-Gm-Features: Aa3M54rc8dOSY8yT0QgBqMbJMmbRD989MSYC9Pb32WVSsNxwgIAitCJMK8i1ZH4
+Message-ID: <CABdmKX3WemV1ZwPCp8p9dfgTnmtGoNqNg_oGYLNK_M-9uM0LdA@mail.gmail.com>
+Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test a retry in the dmabuf iterator
 To: Aaron Lloyd <aaron.ilift@gmail.com>
 Cc: Yonghong Song <yonghong.song@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
 	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
@@ -131,25 +131,92 @@ On Sat, Dec 26, 2026 at 7:18=E2=80=AFAM Aaron Lloyd <aaron.ilift@gmail.com>=
 >
 > From: Aaron Lloyd <aaron@iterationlab.io>
 >
-> If a dmabuf iterator program returns 1 to retry the first buffer, or its
-> output for that buffer overflows the seq_file buffer, read() fails and us=
-er
-> space can try again. dmabuf_iter_seq_stop() has saved the buffer and its
-> reference in p->dmabuf, but *pos is still 0, so dmabuf_iter_seq_start()
-> ignores p->dmabuf and takes a new reference.
+> Ask for one retry of the first buffer, read to the end and check that the
+> next read() doesn't run the program again. Without the fix, the iterator
+> starts over from the first buffer:
 >
-> If a later read() stops before the end, the saved reference is overwritte=
-n
-> and the buffer is never freed. Otherwise the read() after the end resumes
-> from p->dmabuf and outputs all buffers again.
+>   subtest_dmabuf_iter_check_retry:FAIL:runs after the end unexpected
+>       runs after the end: actual 5 !=3D expected 3
+>   #135/5   dmabuf_iter/retry:FAIL
 >
-> Advance *pos before dma_buf_iter_begin(), as cgroup_iter_seq_start() does=
-.
-> If the list is empty, later reads now stay at the end too.
->
-> Loading the program needs CAP_BPF and CAP_PERFMON.
->
-> Fixes: 234483565dbb ("bpf: Fix truncated dmabuf iterator reads")
 > Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
+> ---
+>  .../selftests/bpf/prog_tests/dmabuf_iter.c    | 20 +++++++++++++++++++
+>  .../testing/selftests/bpf/progs/dmabuf_iter.c |  9 +++++++++
+>  2 files changed, 29 insertions(+)
+>
+> diff --git a/tools/testing/selftests/bpf/prog_tests/dmabuf_iter.c b/tools=
+/testing/selftests/bpf/prog_tests/dmabuf_iter.c
+> index 1a5dc1adae73..f6f1acb1623c 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/dmabuf_iter.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/dmabuf_iter.c
+> @@ -265,6 +265,24 @@ static void subtest_dmabuf_iter_check_open_coded(str=
+uct dmabuf_iter *skel, int m
+>         } while (bpf_map_get_next_key(map_fd, key, key));
+>  }
+>
+> +static void subtest_dmabuf_iter_check_retry(struct dmabuf_iter *skel)
+> +{
+> +       int iter_fd, runs;
+> +       char buf;
+> +
+> +       iter_fd =3D bpf_iter_create(bpf_link__fd(skel->links.dmabuf_retry=
+));
+> +       if (!ASSERT_OK_FD(iter_fd, "iter_create"))
+> +               return;
+> +
+> +       ASSERT_EQ(read(iter_fd, &buf, sizeof(buf)), -1, "read with retry"=
+);
+> +       ASSERT_EQ(errno, EAGAIN, "errno");
+> +       ASSERT_EQ(read(iter_fd, &buf, sizeof(buf)), 0, "read to the end")=
+;
+> +       runs =3D skel->bss->runs;
 
-Reviewed-by: T.J. Mercier <tjmercier@google.com>
+How about adding a named constant like NUM_TEST_BUFFERS and doing this
+as well here: ASSERT_GE(runs, NUM_TEST_BUFFERS + 1, "runs")
+
+If the retry hit EOF without resuming for some reason, the test would
+still pass without it.
+
+> +       ASSERT_EQ(read(iter_fd, &buf, sizeof(buf)), 0, "read after the en=
+d");
+> +       ASSERT_EQ(skel->bss->runs, runs, "runs after the end");
+> +       close(iter_fd);
+> +}
+> +
+>  void test_dmabuf_iter(void)
+>  {
+>         struct dmabuf_iter *skel =3D NULL;
+> @@ -315,6 +333,8 @@ void test_dmabuf_iter(void)
+>         }
+>         if (test__start_subtest("open_coded"))
+>                 subtest_dmabuf_iter_check_open_coded(skel, map_fd);
+> +       if (test__start_subtest("retry"))
+> +               subtest_dmabuf_iter_check_retry(skel);
+>
+>  destroy:
+>         destroy_test_buffers();
+> diff --git a/tools/testing/selftests/bpf/progs/dmabuf_iter.c b/tools/test=
+ing/selftests/bpf/progs/dmabuf_iter.c
+> index 9cbb7442646e..d4da81d52478 100644
+> --- a/tools/testing/selftests/bpf/progs/dmabuf_iter.c
+> +++ b/tools/testing/selftests/bpf/progs/dmabuf_iter.c
+> @@ -59,6 +59,15 @@ int dmabuf_collector(struct bpf_iter__dmabuf *ctx)
+>         return 0;
+>  }
+>
+> +int runs;
+> +
+> +SEC("iter/dmabuf")
+> +int dmabuf_retry(struct bpf_iter__dmabuf *ctx)
+> +{
+> +       /* Ask for one retry of the first buffer */
+> +       return runs++ =3D=3D 0;
+> +}
+> +
+>  SEC("syscall")
+>  int iter_dmabuf_for_each(const void *ctx)
+>  {
+> --
+> 2.53.0
+>
