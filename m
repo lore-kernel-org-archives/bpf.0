@@ -1,52 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798337677;
-	b=Kj8uBHoEslQWY0q1X/7ea4e3zKK33ku/MQF8+DI14Gn7b236sQIjvLhrZtj25IDaoLjQ
-	 tEPMS1Xa5AMDOPBFk4qDvr3fT2OOgyBI4dqv6qOMiB6+Xs5xE7kn4YK/YmBsEFQ+IvgeF
-	 5OWciFiXqAUvNG1iakCM+Uqvdig69Pe1VZ6dF3ve9OFU49YOM1LbfH1b1+N6Yin3otXA3
-	 7JXnEdIXfz/PKEs/cpu50n3AiLaF868CnfZ4y7zuxRY7TsuB+ubQvyEkh/MhqbvqzwnXF
-	 wldSPKy5HjFhOakTTyfZq2TL552xaXjNIpDs37xmZisGjEKIU0Jpr1b+vHQEEBdAbPA==
+	t=1798338542;
+	b=nP3DLarFG+Db1lrLjJADUktDxbSVhViHEv/es6Kt9eC4IsPqe9da2gpjnyoXAgbkFdn0
+	 DTt1Lh/lMy6lgW7v2P3yflrsQzCSCyu/Dwlwb8ADgoU5LSsAfqT8BQHiEwP2NQF9RwQ91
+	 C2sFpNUpRVMsYNUfw7EMmmK2sS7efyXOk7pWfuXczyj1wDBWfn5lYBWvR1BEQE7E1lY6q
+	 20IyQ80E+m3LCwMuG2cUMK67CZfNKfLQHrkrcetLzkN8auqWc7cAAKPosnGI45sIkmSO0
+	 cotttNprRPzy0FGCwieM3XMU9Y/drRvprf+t5xsO0Keusp0xJsSOujZTur8pq8M1nQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798337677;
-	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:X-Original-From:
-	 Subject:Date:Mime-Version:To:Cc:From:Content-Transfer-Encoding:
-	 Message-Id:X-Mailer:Content-Type;
-	bh=ywezeV4x2RUHc7Uppy261t4hbk7uG7RbS8DxFJEYcms=;
-	b=EdcJN8K4osfWzf92Iz8+tD0jEw6DQ3ysOoJdt3cuZwGhW45f/qtuwFth9oS0/hnnD1YW
-	 gtaZIZfjUNqHltYzSdDam93EczozkBgkEkHkQV3ZAB8zQXNNk8vSWFbnFa4UMqXYfPGem
-	 rkFvjgiXHRGOw3CW7MLcDVpMDZSKd9NobWpuOxEBZq0kvXXmANAmGT+0kGKZTWp8MYVDj
-	 sslxpagSiapEzBefDTJQgZb54+Mrd019FC4D0lDBx7JZxxp0ZUOMtmc/a8VdsaMVRLSzu
-	 nDoFgvssckBxGEEOMWxfoOckJm50uKQIGBylIpVlJpBpMe6sdnspQi5qUv7oKEjjzgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798338542;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+Bpr0E5Dq4EKvPs+DXfEhF0Z5zCqq3ykvbhPe+owxNo=;
+	b=wQK5PU91p6i7dMp9icCr5JRXOLl3uX7goPksIK1WoBDXggIiU6+cWnziAp9tLD0itCej
+	 uQvGEgc6TZt3lFefgaIg1JWCFN+jiRyxZrKZxOENj4SrQYtyfiCL8AtZibLItizKH3QXm
+	 X8E2j21yRI2n99zTh8VjrhGSpXZs8SPtlSvmMqfMwIvo7NNpQfiQf12BSa8MdjZdKMJUj
+	 YhtrevU1i5gVdCRscPJFm2hByb3CChpFVolIRRaYQ3kVP4J1hM+3ObHQNIR3f+o9v0YEX
+	 8wz6x4qBJcooTm7CvKgpxXyVMIRA3R8Wzlags0sxO6rHqBTnlc19KR23ibzi6q8oLxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="OnWX+/df";
-	arc=none smtp.remote-ip=209.127.231.115
-Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7880E606A31A
-	for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 02:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7880E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=v89UtaIZ;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D619F606A31A;
+	Sun, 27 Dec 2026 02:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D619F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=OnWX+/df
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798337670; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=ywezeV4x2RUHc7Uppy261t4hbk7uG7RbS8DxFJEYcms=;
- b=OnWX+/dflsv87NtcB7ogLVApxplGStZrinpKPgRMtgsZkHRhedhxBQGe/h7GLtM+9mBD/k
- KW2UjBBKb/7lnQmAc4fsB+itdfxzs29+XDJc0yn4a2YJ6PtzjD7Z0urgeX8oY/SUP9OjIs
- d914f3DX41GXL8FXZQk1LY+pgwzK9A3b1vV/A7bG7+7FJOtVvz4a1fdmockEv7JFDBw6d9
- XYa0aaNMdhStQSLss/69TB39zG1iXaBmuHQNBdbR7QphoncMWVdlvZqYipnwbNqpO0pWO7
- pnpfSJ0GN9vr4/xuOczqe3wLa0VDVVpEEg5+2Vzi5+nRmoWS+8GO7InfCXq1ig==
-X-Lms-Return-Path: <lba+26b307484+ed1bb2+vger.kernel.org+panweiping@bytedance.com>
-X-Original-From: panweiping <panweiping@bytedance.com>
-Subject: [PATCH bpf] bpf: Fix refcnt leak in prog_array_map_clear()
-Date: Sun, 27 Dec 2026 10:14:12 +0800
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=v89UtaIZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=v89UtaIZJD8+KuEj4nTnICfUENkNzIOcHt2FmfC0mdj9+mOJDdAsqiZW4uxoiaudBhodsanU5R8l5
+	 WSRctmO7JsvgwecIFYGBO5paPduXe0ywdxdTfrIwzh6VgjMKNvJ5FfP/ZVUmXhXttCkXdDQzSq7rbF
+	 r6DsnsDB1HSWntzA=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b3077e4c66-73d2b;
+	Sun, 27 Dec 2026 10:28:59 +0800 (CST)
+X-RM-TRANSID:2ee96b3077e4c66-73d2b
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b3077e4b86-1193f;
+	Sun, 27 Dec 2026 10:28:59 +0800 (CST)
+X-RM-TRANSID:2ee56b3077e4b86-1193f
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Kees Cook <kees@kernel.org>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v6 0/3] virtio_net: restore the receive filters and XDP on resume
+Date: Sat, 26 Dec 2026 18:28:49 -0800
+Message-ID: <20261227022852.12286-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -55,96 +83,56 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-To: <bpf@vger.kernel.org>
-Cc: "panweiping" <panweiping@bytedance.com>, 
-	"Alexei Starovoitov" <ast@kernel.org>, 
-	"Daniel Borkmann" <daniel@iogearbox.net>, 
-	"Andrii Nakryiko" <andrii@kernel.org>, 
-	"Eduard Zingerman" <eddyz87@gmail.com>, 
-	"Kumar Kartikeya Dwivedi" <memxor@gmail.com>, 
-	"Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, 
-	"Yonghong Song" <yonghong.song@linux.dev>, 
-	"Jiri Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, 
-	"Ihor Solodrai" <ihor.solodrai@linux.dev>
-From: "panweiping" <panweiping@bytedance.com>
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261227021412.379994-1-panweiping@bytedance.com>
-X-Mailer: git-send-email 2.20.1
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-prog_array_map_clear() is the map_release_uref callback for
-BPF_MAP_TYPE_PROG_ARRAY. It is invoked from bpf_map_put_uref() when
-the last user reference (usercnt) drops to zero, and it defers the
-expensive slot cleanup to aux->work:
+A virtio_net interface can lose traffic after suspend/resume: the reset
+restores the default MAC address and empties the VLAN filter table, and
+the driver drops an attached XDP program. Patch 1 restores the MAC, patch
+2 the VLAN table, patch 3 keeps the XDP program and AF_XDP pools.
 
-    bpf_map_inc(map);
-    schedule_work(&aux->work);
+Patch 3 is a new approach. v2-v5 saved the program aside and guarded each
+path that could reach the freed queue arrays; now the arrays are kept.
 
-The increment is meant to keep the map alive until the deferred work
-calls bpf_map_put(). However schedule_work() only queues a new work
-item when the work was not already pending. queue_work_on() returns
-false if WORK_STRUCT_PENDING_BIT was already set; in that case the
-already queued work will run exactly once and performs only a single
-bpf_map_put(), while this invocation has still taken a new reference.
+Tested with KASAN and lockdep, s2idle on arm64 (TCG), S3 and hibernation
+on x86 (KVM): MAC, VLAN, bridge VLAN filtering, XDP_DROP/PASS/TX, AF_XDP
+zero-copy traffic, XDP_REDIRECT into the device during 16 suspend cycles,
+and removing the program and the AF_XDP pool after a failed restore. The
+virtio_net selftest passes. Only tested with QEMU's virtio-net.
 
-Repeated user reference release cycles while the work is pending are
-coalesced into one work execution, but each cycle increments refcnt:
+After a failed restore, another suspend still hangs, as before. Jiaming
+Fan's patch [1] fixes that. It touches the same code; I ported it on top
+of this series and tested both together.
 
-close cycle #1      close cycle #2      kworker
--------------       -------------      ---------
-clear():
-  refcnt++
-  schedule_work()
-    -> true, queued
-                    clear():
-                      refcnt++
-                      schedule_work()
-                        -> false, already pending
-                                       run work once:
-                                         bpf_fd_array_map_clear()
-                                         bpf_map_put()   (one put only)
+The issues were found with the help of an AI coding assistant.
 
-Two increments, one deferred put => one reference is leaked per
-coalesced clear. The pending bit is cleared before the work callback
-runs, so a return of false always means an already queued execution
-will put the reference taken by the first clear; the extra increment
-has no matching put.
+[1] https://lore.kernel.org/netdev/OS3PR01MB10251117FA7F17F9A35C844D4E7512@OS3PR01MB10251.jpnprd01.prod.outlook.com/
 
-After every legitimate reference to the map has been released,
-including the kernel reference held by a BPF program using it,
-refcnt remains above zero, so the bpf_map, its bpf_array/bpf_array_aux
-and the map ID are never freed. The leak can be triggered with a
-program that is loaded but never attached: create a PROG_ARRAY, load a
-program referencing it, and close the creation fd. While the deferred
-work is still pending, repeatedly open the map by ID with
-BPF_MAP_GET_FD_BY_ID and close the returned fd. After the program is
-released, the leaked references keep the map alive, so
-BPF_MAP_GET_FD_BY_ID still succeeds instead of returning ENOENT.
+v6:
+- patch 2: restore before taking RTNL, one warning instead of one per VLAN
+  ID, plain kfree() (Sashiko).
+- patch 3: keep the queue arrays; wait for running ndo_xdp_xmit() calls
+  before deleting the virtqueues (Sashiko); also fixes AF_XDP.
+- Rebased.
+v5: https://lore.kernel.org/netdev/20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com/
+v4: https://lore.kernel.org/netdev/20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com/
+v3: https://lore.kernel.org/netdev/20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com/
+v2: https://lore.kernel.org/netdev/20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com/
+v1: https://lore.kernel.org/netdev/20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com/
 
-Put the extra reference immediately when schedule_work() does not
-queue a new execution.
+Haishuang Yan (3):
+  virtio_net: restore the MAC address on resume
+  virtio_net: restore the VLAN filter table on resume
+  virtio_net: keep the XDP program across suspend
 
-Fixes: da765a2f5993 ("bpf: Add poke dependency tracking for prog array maps")
-Reported-by: panweiping <panweiping@bytedance.com>
-Signed-off-by: panweiping <panweiping@bytedance.com>
----
- kernel/bpf/arraymap.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/virtio_net.c | 249 +++++++++++++++++++++++++++++----------
+ 1 file changed, 188 insertions(+), 61 deletions(-)
 
-diff --git a/kernel/bpf/arraymap.c b/kernel/bpf/arraymap.c
-index 100aef6ce90f..82fe017f9a0e 100644
---- a/kernel/bpf/arraymap.c
-+++ b/kernel/bpf/arraymap.c
-@@ -1253,7 +1253,8 @@ static void prog_array_map_clear(struct bpf_map *map)
- 	struct bpf_array_aux *aux = container_of(map, struct bpf_array,
- 						 map)->aux;
- 	bpf_map_inc(map);
--	schedule_work(&aux->work);
-+	if (!schedule_work(&aux->work))
-+		bpf_map_put(map);
- }
- 
- static struct bpf_map *prog_array_map_alloc(union bpf_attr *attr)
+
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
 -- 
-2.20.1
+2.43.0
+
+
+
