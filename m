@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798365161;
-	b=arvqO2U11HKhlDSsMwXhPvA/yAsuixjqXwf67b5TO96fzSS9QASzcg2COqeL9LVa0Jh3
-	 9S7Lq64JJEO/fU5ZeOi5eyPOHQfKoIAkKBiEn0WtotjEzXXyh7tb2sv6WcZbcuWpjVIy9
-	 j8Z85HkSN1kkIUETGtvJWyxnD9BHYeko/Y9dslPrvxK+ijftTK6C5gllG/qq3Jyv27Q0q
-	 PVCfM25rk+VWk2DnDJuI1aT0EHL3qs5/iNhA/aJSUhKX8Kqfa0JfsYg1OKtzjAEL4Cbc8
-	 N3M0tD+QV4BnqRG+Hx1feKxVtpb1rZwP8tte6eAecml8ZvTOHI/8BWd+g8cUufRuhPA==
+	t=1798365163;
+	b=a/vkSWlXTCqCAaC44f7D1WIo9v3eh7JQwtmcZhLVDfSU5q3rayXsHGleVeUZf/SmApZn
+	 iA+uaTeeUh21PnoNJuUuArGro3KIKB3UYvLPahhgjshb7ILmjX4mc96UhfXUlp2N5/EJy
+	 /D8xonCeA6YFqgx9ULEAR2welk7oqZlOARdmys7BLs/mLadbY5rWsMwMleU2OlX1NoyvF
+	 UnHtgzWy3l7AS5q6C/9hyBhYcfJWO/Rc4qKLcEIQlFNZtz/S6tD0bdGH8dwyctw6h9LQj
+	 wxW+BwNYasyKdiKYPNwIy95aSkNbaugx2x31sH2pa7+bLzCJUZVQOddBpVk3xVJobjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798365163;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=mwj8hoyKRAgYkiszLp9DY5rz37xotzREc8yv7NEDqWM=;
-	b=oq647D6sPOo89SqozANrrotAFe9CMdMaHkXS+MgLx0XF5tSM7DKRW+Ahfn6OFa3NvQDV
-	 uLZKwuKjUX7nZw3qSQPjOHbmAzMW2JaeKT1MXglUi+NgcNPOJCSXm47NbAAkhGytw1oxc
-	 mqA44oU6l8AxFQHa8BSCh6pQp+XU4oV7AldYzZk11hD72rVmMdT0UdKG06JsOpV6gphzp
-	 aJZf+gh1YQdR/+Fc1iPADCoQ/qPQvHn6cm7Kse2JqimtS87D3l0C7j2uarMxj3TLbwhQC
-	 KBRJnQhdR6HsvO3hK5Xr5gXrpFFw5/CuDGskhdeRc4LTRpT5V6NLpmg4ulT4jkAzZPw==
+	bh=8V3nhZgFqalEYP2WnQZmUNy3gTX7icpN5JggJacDfL8=;
+	b=jv5XWxoW8i1GUhZZCh8PtWJc0QbGLc6F+Md1aFalBtjKgniX4GGPJW86+Q1aab/C8INl
+	 JLj/T3t39X0kDjhiR7lpAeq5Q7Ljlu+GbABeYUcKgHJ50oRrTyx4zew96rFVynRRi8Vae
+	 Y+wiVZMt59HGnBi1YxUJfxK81rs9KVputk0c5xIQuWp4PrOAiJG3pVKM5lybcrP/htwGC
+	 vlZt+zXWetGN2GZp75ZJOB6GQLkLD2w3aOvv/0n8QWITSGYdjIvLnEVrx2RsDkC7nWM2T
+	 g3/DSUn3cPWe7WoEESUhvss66MTBJWc16uf5YEKfy+MMosIgn3XjaDTgvFiZA9qYpAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbRrA13h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMnpvOqW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6638B606A31A;
-	Sun, 27 Dec 2026 09:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C59606A33B;
+	Sun, 27 Dec 2026 09:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbRrA13h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 173551F000D9;
-	Sun, 27 Dec 2026 09:52:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMnpvOqW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8ACD1F000D9;
+	Sun, 27 Dec 2026 09:52:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798365161;
-	bh=mwj8hoyKRAgYkiszLp9DY5rz37xotzREc8yv7NEDqWM=;
+	s=k20260515; t=1798365162;
+	bh=8V3nhZgFqalEYP2WnQZmUNy3gTX7icpN5JggJacDfL8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EbRrA13hW9gA32eUOotyydeAUAjHVpfhD1Ek+BlEHuhXRXTFLsEy6EWBMM8Vk4Cl9
-	 Kw/PF54J3hWSyK1aA44ib1oNMX7sFZL5GFtuqrsY9IG0o8MqaWW5j/6rLubEee5xpZ
-	 H5jFJaWDneIkcFVUulhRojqoAytPPWq+uC6ixtoXSgUJRO+BurkB13tOVKj/mh9bAV
-	 JjLmTNcP3U9MzvhSw5QXqkgo/jm5MGMvd6TxH0T9eZZJuPn+sSl00DnRHfB9PiaS5k
-	 CVpAkevewG2dXZ1yPq68/2Jgj1baHq4oFwVrVoi5c6y/dHlwEScZrlaCmwrxDeHs9R
-	 x1c36/tFNceFw==
-Subject: Re: [PATCH net v5 1/3] virtio_net: restore the MAC address on resume
+	b=TMnpvOqWis1rN0+H706DgDmbKIwVKBA93Ci8+V4fhXCsSAnfuTp97932SziCxmdge
+	 CfGGnwK4/+8PwrvgMSmvxbDWJTbb8sx+A5RrtYEE53OBpq2RaN2EhlwfegoYzZMSJH
+	 PwoRJRp/3OquaKTzo8klmDQG52YlGPPLqdXboO11rNavrC4IkcMYx22WeqT3hQi4BS
+	 cTcofzccnUpYjZ2oRikeHRMe2JbHSyUnRCkzX1yVBWe8CfjalCSJF/46mL6FMlTFUM
+	 tC3RZwiVWkMhRw/q4S/F/haa26dZxt3j2OqAolALtq/emRnlyruFfLgOaUldJ7WO14
+	 ldEaASzufEh5w==
+Subject:
+ Re: [PATCH net v5 2/3] virtio_net: restore the VLAN filter table on resume
 From: netdev-bot+sashiko@kernel.org
 To: yanhaishuang@cmss.chinamobile.com
 Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
@@ -50,11 +51,11 @@ Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
  john.fastabend@gmail.com, sdf@fomichev.me, kees@kernel.org,
  virtualization@lists.linux.dev, bpf@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Sun, 27 Dec 2026 09:52:39 +0000
-Message-ID: <179836515963.179043.18397735439784973477@kernel.org>
-In-Reply-To: <20261223093744.5708-2-yanhaishuang@cmss.chinamobile.com>
-References: <20261223093744.5708-2-yanhaishuang@cmss.chinamobile.com>
-X-sashiko-severity: Medium
+Date: Sun, 27 Dec 2026 09:52:41 +0000
+Message-ID: <179836516122.179043.8741168770396100068@kernel.org>
+In-Reply-To: <20261223093744.5708-3-yanhaishuang@cmss.chinamobile.com>
+References: <20261223093744.5708-3-yanhaishuang@cmss.chinamobile.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -67,218 +68,292 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 (2) · Medium: 1 (1) · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] virtnet_restore_up() discards the return value of
-  virtnet_send_mac_address().
+- [Low] The comment on the new active_vlans field in struct virtnet_info
+  (drivers/net/virtio_net.c) says it holds the "VLAN IDs in the device…
+- [Low] The active_vlans bitmap can keep a VLAN ID the core has already
+  deleted, and virtnet_restore_vlans() in drivers/net/virtio_net.c then…
+- [Low] virtio_net: unratelimited netdev_warn() in
+  virtnet_restore_vlans() loop
+- [Low] virtio_net: split __free(kfree) init for _vid in
+  virtnet_restore_vlans()
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but if
-  virtnet_restore() fails, vi->rq, vi->sq and usually vi->ctrl are left…
-- [High] This problem wasn't introduced by this patch, but
-  virtnet_freeze_down() checks netif_running() before taking RTNL and…
-- [Medium] This problem wasn't introduced by this patch, but on a
-  VERSION_1 device without VIRTIO_NET_F_CTRL_MAC_ADDR,…
+- [High] This problem wasn't introduced by this patch, but a failed
+  virtnet_restore_up() in drivers/net/virtio_net.c leaves vi->rq, vi->sq…
+- [Medium] This problem wasn't introduced by this patch, but
+  virtnet_vlan_rx_add_vid() and virtnet_vlan_rx_kill_vid() in…
 
 --
 
-virtio_net: restore the MAC address on resume
+virtio_net: restore the VLAN filter table on resume
 
-This commit sends the interface's MAC address to the device again during
-restore, because the reset done at suspend puts it back to the default. The
-programming code is split out of virtnet_set_mac_address() into a new helper,
-virtnet_send_mac_address(), which virtnet_restore_up() calls before the
+Suspend resets the device and empties its VLAN filter table, so tagged
+packets are dropped after resume once promiscuous mode is off. This commit
+tracks the VLAN IDs added through ndo_vlan_rx_add_vid() in a bitmap allocated
+at probe. virtnet_restore_up() then adds them to the device again before the
 queues are enabled.
 
 > diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 1cd64f9e12e74..cb336f9cc5b39 100644
+> index cb336f9cc5b39..3885eb95dc661 100644
 > --- a/drivers/net/virtio_net.c
 > +++ b/drivers/net/virtio_net.c
-> @@ -3667,45 +3667,54 @@ static bool virtnet_send_command(struct virtnet_info *vi, u8 class, u8 cmd,
+> @@ -473,6 +473,9 @@ struct virtnet_info {
+>  
+>  	struct virtio_net_rss_config_hdr *rss_hdr;
+>  
+> +	/* VLAN IDs in the device filter table, added again after a reset */
+> +	unsigned long *active_vlans;
+> +
+
+[Severity: Low]
+This isn't a runtime bug, but does the comment on active_vlans in struct
+virtnet_info match what the bitmap holds? It looks like the bitmap tracks the
+IDs requested by the stack rather than the contents of the device table.
+
+virtnet_vlan_rx_add_vid() sets the bit even when VIRTIO_NET_CTRL_VLAN_ADD
+failed:
+
+	dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
+	set_bit(vid, vi->active_vlans);
+
+virtnet_vlan_rx_kill_vid() clears the bit before the allocation and before
+VIRTIO_NET_CTRL_VLAN_DEL. Either of those can fail and leave the ID in the
+device.
+
+If the behaviour is intended, could the comment say something like "VLAN IDs
+requested by the stack, re-added to the device filter table after a reset"?
+
+>  	/* Must be last as it ends in a flexible-array member. */
+>  	TRAILING_OVERLAP(struct virtio_net_rss_config_trailer, rss_trailer, hash_key_data,
+>  		u8 rss_hash_key_data[NETDEV_RSS_KEY_LEN];
+> @@ -3996,6 +3999,7 @@ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
+>  	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
+>  				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
+>  		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
+> +	set_bit(vid, vi->active_vlans);
+>  	return 0;
+>  }
+
+[Severity: Medium]
+This is a pre-existing issue and wasn't introduced by this patch, but should
+virtnet_vlan_rx_add_vid() and virtnet_vlan_rx_kill_vid() in
+drivers/net/virtio_net.c return an error when virtnet_send_command() fails?
+
+virtnet_send_command() returns false when the command can't be queued or when
+the device answers with a status other than VIRTIO_NET_OK. Both callbacks
+only warn in that case and then return 0.
+
+After a failed VIRTIO_NET_CTRL_VLAN_ADD, __vlan_vid_add() in
+net/8021q/vlan_core.c keeps the ID as if it had been programmed. A later
+vlan_vid_add() for the same ID doesn't retry the device, it only does:
+
+	vid_info->refcount++;
+
+Can tagged traffic for that ID then be dropped even though the configuration
+call succeeded?
+
+In the other direction, after a failed VIRTIO_NET_CTRL_VLAN_DEL the device
+can keep an entry that the stack considers removed.
 
 [ ... ]
 
->  	} else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
->  		   !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
->  		unsigned int i;
+> @@ -5807,6 +5813,33 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
 >  
->  		/* Naturally, this has an atomicity problem. */
-> -		for (i = 0; i < dev->addr_len; i++)
-> +		for (i = 0; i < ETH_ALEN; i++)
->  			virtio_cwrite8(vdev,
->  				       offsetof(struct virtio_net_config, mac) +
-> -				       i, addr->sa_data[i]);
-> +				       i, addr[i]);
->  	}
+>  static int init_vqs(struct virtnet_info *vi);
 >  
-> +	return 0;
-> +}
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but what happens here for a
-VERSION_1 device that does not offer VIRTIO_NET_F_CTRL_MAC_ADDR?
-
-Neither branch of virtnet_send_mac_address() in drivers/net/virtio_net.c runs
-in that case, and the function returns 0. virtnet_set_mac_address() then
-commits the new address:
-
-	ret = virtnet_send_mac_address(vi, addr->sa_data);
-	if (ret)
-		goto out;
-
-	eth_commit_mac_addr_change(dev, p);
-
-The device was never told about the new dev->dev_addr.
-virtnet_rx_mode_work() doesn't compensate, since it fills the unicast table
-only from the secondary addresses:
-
-	netdev_for_each_uc_addr(ha, dev)
-		memcpy(&mac_data->macs[i++][0], ha->addr, ETH_ALEN);
-
-Can a device that enforces its unicast filter then drop packets sent to the
-new address? The code before this refactor had the same two conditions and
-the same silent success.
+> +static void virtnet_restore_vlans(struct virtnet_info *vi)
+> +{
 
 [ ... ]
 
-> @@ -5813,13 +5822,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+> +	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
+> +		*_vid = cpu_to_virtio16(vi->vdev, vid);
+> +		if (virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
+> +					 VIRTIO_NET_CTRL_VLAN_ADD, &sg))
+> +			continue;
+
+[Severity: Low]
+Can this loop in virtnet_restore_vlans() (drivers/net/virtio_net.c) add back
+a VLAN ID that the core has already deleted?
+
+After virtnet_freeze_down() calls netif_device_detach(), a VLAN deletion no
+longer reaches the driver:
+
+net/8021q/vlan_core.c:vlan_kill_rx_filter_info() {
+	...
+	if (netif_device_present(dev))
+		return dev->netdev_ops->ndo_vlan_rx_kill_vid(dev, proto, vid);
+	else
+		return -ENODEV;
+}
+
+__vlan_vid_del() only warns about that error and then frees the vid_info. The
+clear_bit() in virtnet_vlan_rx_kill_vid() never runs, and the core has no
+reason to issue another kill for that ID.
+
+The stale ID would then be programmed on this resume and on every later one,
+until the same ID is added and removed again while the device is present.
+
+One way to get there seems to be a container exiting around suspend, with its
+VLAN device on top of a virtio_net device in another netns. The cleanup runs
+from netns_wq, which isn't freezable:
+
+cleanup_net()
+  default_device_exit_batch()
+    unregister_vlan_dev()
+      vlan_vid_del(real_dev)
+
+The patch "virtio_net: keep the XDP program across suspend" in this series
+moves netif_device_attach() under rtnl_lock(). That closes the smaller window
+inside virtnet_restore_up(), but the window between detach and restore
+appears to remain.
+
+Would it make sense to check the bitmap against the core list with
+vlan_for_each() here, since this already runs under rtnl_lock()?
+
+[ ... ]
+
+>  static int virtnet_restore_up(struct virtio_device *vdev)
+>  {
+>  	struct virtnet_info *vi = vdev->priv;
+> @@ -5825,6 +5858,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+>  	rtnl_lock();
 >  
->  	virtio_device_ready(vdev);
+>  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
+> +	virtnet_restore_vlans(vi);
 >  
-> -	if (netif_running(vi->dev)) {
-> -		rtnl_lock();
-> +	rtnl_lock();
-> +
-> +	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-
-[Severity: Medium]
-Should virtnet_restore_up() in drivers/net/virtio_net.c check the return
-value here?
-
-virtnet_send_command() returns false if virtqueue_add_sgs() fails, if the
-kick fails, or if the device doesn't answer VIRTIO_NET_OK. The helper then
-returns -EINVAL, which is dropped, so the interface is still opened and
-attached and restore reports success.
-
-If VIRTIO_NET_CTRL_MAC_ADDR_SET fails after the reset, can the device keep
-its default MAC address while dev->dev_addr holds the user's address? That
-would leave unicast packets being dropped after resume, with only the
-dev_warn() to show for it.
-
-Nothing appears to retry later. virtnet_open() doesn't program the primary
-address, and virtnet_rx_mode_work() sends only promisc, allmulti and the
-secondary address table.
-
-The other senders treat this failure as an error: virtnet_set_mac_address()
-doesn't commit the address, and virtnet_probe() returns -EINVAL.
-
-If continuing after a failure is intended, could a short comment at this call
-say so?
-
-> +
-> +	if (netif_running(vi->dev))
+>  	if (netif_running(vi->dev))
 >  		err = virtnet_open(vi->dev);
 
 [Severity: High]
-This is a pre-existing issue, but the suspend-side counterpart of this check,
-virtnet_freeze_down() in drivers/net/virtio_net.c, still tests
-netif_running() before taking RTNL:
+This isn't a bug introduced by this patch, but can a failed
+virtnet_restore_up() in drivers/net/virtio_net.c lead to a use-after-free and
+double free of vi->rq, vi->sq and vi->ctrl?
 
-	if (netif_running(vi->dev)) {
-		rtnl_lock();
-		virtnet_close(vi->dev);
-		rtnl_unlock();
-	}
-
-Can a concurrent close make virtnet_close() run twice? Network namespace
-cleanup runs on netns_wq, which isn't freezable, so it can overlap with
-suspend:
-
-freeze path                           netns cleanup
-virtnet_freeze_down()                 default_device_exit_batch()
-                                        rtnl_lock()
-  netif_running() is true
-  rtnl_lock() waits
-                                        netif_close()
-                                          __dev_close_many()
-                                            virtnet_close()
-                                        rtnl_unlock()
-  virtnet_close()
-    virtnet_disable_queue_pair()
-
-The first napi_disable() leaves NAPIF_STATE_SCHED and NAPIF_STATE_NPSVC set,
-and napi_disable_locked() in net/core/dev.c has no timeout:
-
-	while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
-		usleep_range(20, 200);
-		val = READ_ONCE(n->state);
-	}
-
-Would the second call then never return, with RTNL held?
-
-The opposite order also looks like a problem. virtnet_freeze_down() leaves
-__LINK_STATE_START set after closing the device, and __dev_close_many() calls
-ndo_stop even when the device is detached.
-
-If the cleanup work closes the device after remove_vq_common() has run, does
-virtnet_close() walk the already freed vi->rq and vi->sq?
-
-Taking RTNL before the netif_running() check and holding it through
-netif_device_detach() would close the first window. The second case would
-also need virtnet_close() to skip a device that isn't present.
-
-> -		rtnl_unlock();
-> -		if (err)
-> -			goto err_destroy_pools;
-> -	}
-> +	rtnl_unlock();
-> +	if (err)
-> +		goto err_destroy_pools;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but what state is the device left
-in when virtnet_restore_up() fails, here or earlier in init_vqs() or
-virtnet_create_page_pools()?
-
-virtnet_restore() in drivers/net/virtio_net.c just returns the error. The
-netdev stays registered, with __LINK_STATE_START set if it was running, and
-the driver stays bound.
-
-virtnet_free_queues() has freed the queue arrays without clearing the
-pointers:
+If virtnet_create_page_pools() or virtnet_open() fails, the err_del_vqs and
+err_destroy_pools paths call virtnet_del_vqs()->virtnet_free_queues(). A
+virtnet_find_vqs() failure inside init_vqs() also ends up in
+virtnet_free_queues(), which frees the pointers without clearing them:
 
 	kfree(vi->rq);
 	kfree(vi->sq);
 	kfree(vi->ctrl);
 
-If the interface was up and is then set down, does virtnet_close() use the
-freed vi->sq and vi->rq?
+The driver stays bound and the netdev stays registered after the failed
+resume. A later unbind or hot-unplug through virtnet_remove(), or another
+suspend through virtnet_freeze(), then reaches:
 
-__dev_close_many()
-  virtnet_close()
-    virtnet_disable_queue_pair(vi, i)
+remove_vq_common()
+  free_unused_bufs()
+    reads vi->sq[i].vq and vi->rq[i].vq from freed memory
+  virtnet_del_vqs()
+    virtnet_free_queues()
+      frees vi->rq, vi->sq and vi->ctrl again
 
-Device removal looks affected as well. virtnet_freeze() has already called
-virtnet_cpu_notif_remove(), and virtnet_remove() calls it again
-unconditionally:
+If the interface was up, virtnet_close() also walks the freed arrays before
+that.
 
-virtnet_remove()
-  virtnet_cpu_notif_remove()
-    __cpuhp_state_remove_instance()
-      hlist_del()
+The patch "virtio_net: keep the XDP program across suspend" in this series
+only deals with the XDP program after a failed restore, so this appears to
+remain at the end of the series.
 
-Can this second hlist_del() dereference the list poison left by the first
-one? If execution got past that, remove_vq_common() would use the freed queue
-arrays and free them again.
+Could the pointers be cleared in virtnet_free_queues(), with the teardown
+paths skipping the queue handling when the queues are already gone?
+
+[ ... ]
+
+> @@ -5807,6 +5813,33 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+>  
+>  static int init_vqs(struct virtnet_info *vi);
+>  
+> +static void virtnet_restore_vlans(struct virtnet_info *vi)
+> +{
+> +	__virtio16 *_vid __free(kfree) = NULL;
+> +	struct scatterlist sg;
+> +	unsigned int vid;
+> +
+> +	if (!vi->active_vlans || bitmap_empty(vi->active_vlans, VLAN_N_VID))
+> +		return;
+> +
+> +	_vid = kzalloc_obj(*_vid);
+> +	if (!_vid) {
+> +		netdev_warn(vi->dev, "Failed to restore the VLAN filter table\n");
+> +		return;
+> +	}
+> +	sg_init_one(&sg, _vid, sizeof(*_vid));
+> +
+> +	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
+> +		*_vid = cpu_to_virtio16(vi->vdev, vid);
+> +		if (virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
+> +					 VIRTIO_NET_CTRL_VLAN_ADD, &sg))
+> +			continue;
+> +		netdev_warn(vi->dev, "Failed to restore VLAN ID %u\n", vid);
+> +		if (virtqueue_is_broken(vi->cvq))
+> +			break;
+> +	}
+> +}
+> +
+>  static int virtnet_restore_up(struct virtio_device *vdev)
+>  {
+>  	struct virtnet_info *vi = vdev->priv;
+
+[Severity: Low]
+This isn't a runtime bug, but could _vid in virtnet_restore_vlans() be
+declared and initialized in a single statement?
+
+The function declares _vid with __free(kfree) = NULL at the top and only
+assigns it from kzalloc_obj() after the early return for an empty
+bitmap. The guidance in include/linux/cleanup.h recommends defining and
+initializing __free() variables together. Cleanup runs in reverse order
+of definition, so splitting the two makes ordering mistakes easier to
+introduce when a guard() or another __free() variable is added later.
+
+The current code is safe, since kfree() of a NULL _vid is a no-op and
+there is no other scope-based cleanup in the function. As this is a new
+function, though, it could follow the convention from the start by
+moving the declaration below the early return:
+
+	if (!vi->active_vlans || bitmap_empty(vi->active_vlans, VLAN_N_VID))
+		return;
+
+	__virtio16 *_vid __free(kfree) = kzalloc_obj(*_vid);
+	if (!_vid) {
+
+The existing virtnet_vlan_rx_add_vid() and virtnet_vlan_rx_kill_vid()
+use the same split form, so was this done on purpose to match them?
+
+[Severity: Low]
+Can this loop flood the kernel log during resume? virtnet_restore_vlans()
+calls netdev_warn() for every VLAN ID that fails, and it only stops early
+when virtqueue_is_broken(vi->cvq) is true.
+
+virtnet_send_command() also returns false when the device simply rejects
+the command, because virtnet_send_command_reply() ends with:
+
+	ok = vi->ctrl->status == VIRTIO_NET_OK;
+	mutex_unlock(&vi->cvq_lock);
+	return ok;
+
+A VIRTIO_NET_ERR answer doesn't mark the control queue as broken, so the
+loop carries on through the remaining IDs. With a large VLAN trunk and a
+backend that rejects the filter updates, that could be up to VLAN_N_VID
+(4096) messages, all printed with rtnl_lock() held. On a slow serial
+console this could noticeably stall resume.
+
+virtnet_vlan_rx_add_vid() also sets the bit in vi->active_vlans when the
+initial VIRTIO_NET_CTRL_VLAN_ADD was rejected. A backend with a limited
+filter table could therefore trigger these warnings on every resume.
+
+This needs many configured VLANs and a rejecting device, so it is an edge
+case. Would it make sense to count the failures and print one summary
+after the loop, or to ratelimit the message if the individual IDs are
+useful?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223093744.5708-1-yanhaishuang%40cmss.chinamobile.com
