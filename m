@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798372141;
-	b=TLih5JAMdFD3BlcmkkAUC7GCpgkuAJrPYFczwnht+RPyCwIt1EqnWIuIWe3jT6GvrMZS
-	 DcuMoX82nz6xaZGObarxwb136xmCYJBWMciA9nuYeQ9mAS64elK6AJFfwlIVI6PshaZ9L
-	 h1gQbDyx30MwfNnIqfSBgnEFREY28obNPJOfJ0iijsJhrGd+1XV6kAuM6a3XcyYiUMGyR
-	 0+Vm6u8hLdTMeS7uVqXXfz5qbliftXxhhoKuUvjXohKrdyJthiqvS2piodJvNVxu0kxiJ
-	 U+i638SMBG4O7tw1zFP5sWjPo35n8D15ZohbQkXeBxnhny1Z2ocjrgoFSwQ6m2aHY0A==
+	t=1798372903;
+	b=YYQ7u/A36f7BxLuzucvd8d5GwwFp92mcmcVqkbnP6WLjKvqfobZFiyXIW69nAfj+5Op1
+	 +Jnmk9K/9f59O4RzV6t9z/Pts48vut3VWoAZlOR3T3Dzs8EUgjM7yVZdh9ZsnHhpEQI7f
+	 oGJqrNUtdfrM+WJ4shiDx8y8fx1MA05r6xNY//4/BsSVMih0imy9YBR4ehtUFT5IYpErf
+	 ZeRvjNk0kDHH/BTeuI9uN4kDz4kqDcXqwlGatqhk7bp6Et6gMwAg0yzE5pT9gXqbqn0pa
+	 7bnv3ylwAiGhQFU+vMCG2QNiwiWMHJOD9mxNCZo5bln5UxoYFItdhPyse1j1YpNSauQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798372141;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UzmvWCUm4jPmFhfvqyEDz1gkiUsqgQSLAmZWBcrUhAo=;
-	b=SaeCHAgHy+IMX033btxSOhaTVwrqXVsPJmctYrMfI1bbtBIGYqOMW4Anb/5+mnML2fw1
-	 tWpVWkqDCHZ+p5YQBfbfotDOZzfjJzxyR71U+ba2Th1kgtiLfJ4M4JEYYu5NYilKiu32h
-	 zvTe+wpS1NNrPBNNjUmie1KBrtoLImC0TRspeqLsniUVR3aErgzgFvKFPmtBHE6VFQZeq
-	 kP+eL8dKJCa8CHdHz1csgQlyR5IQ2BhJBTzLojvfBFdnexJZlMoNvC4HRTF/P5aHnOrBd
-	 1wmhNNzLXxwCBoMOFAHjiGG52DwIiuQmsf7b7stBHts2g/lTdrk/uN+XkoachGRMuBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798372903;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
+	 References;
+	bh=ZJWXndKMBHg6+kIPJAG5I/umU0hoybNah+L2ev6q8YI=;
+	b=QjvrJoc1EhlC7df4q2y2/t/TPVyPd5KzhwHC9Xe4uzTvtXgKl54iink1kOiRFWfdfPHi
+	 Dyvss5LeuGmaGOJSsDUy8y2GZrqr3lgK43clLyO7sAe8j71jQ+kXJQolSmIp+4XaAH/pQ
+	 2UJ7bL/hFMez5Ge0TR/P3/SUr0qMQ+EHGpQTmqms7oDscsGSZ7wA/+KkJi+dTY/uhJ030
+	 BvSgWuKu+3FkRiD9IKz4naX0W9bkghm5BYihXDc0BZ9DsTDrqLb74DMPL8iR8LUtVO64l
+	 xaRPkIKxFXZGpVJumiVTcUOZOQkOW7wt34Ty8kCrgq9Irul9fMUjkbLG45V7KZNALuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgvxImlO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ULVXlHby;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6A2606A31A
-	for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 11:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697A1606A31A
+	for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 12:01:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 697A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgvxImlO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97DCD1F000DA;
-	Sun, 27 Dec 2026 11:49:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798372140;
-	bh=UzmvWCUm4jPmFhfvqyEDz1gkiUsqgQSLAmZWBcrUhAo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fgvxImlO3xFrtNl122QZFol0qdlbpsBsu2aF8PMjH+gAI2W7raTy44PBx2tz2AHwQ
-	 BLZnH8S2NKzOmLClNo6Mux62807QPyOhYd3oDq/lnAMRyzcndjeQru7qpAbp1GtZsd
-	 6ip/yf/MgvOsRUEP54QLaRjQajqs05J30g4k4a4cGBne32Y3gfXawFmyZ9iKZyqEPP
-	 9D9fQ7d/XtmKhCOG76uQxl64ZOWP0K2XbjhHJCeE6MsTjjcoOG/Vw5wY/M5jfriuq3
-	 KdXqfrhfrlyCKKbarHBcl3ZKGrcYXEjzUgQPiOFbybrTh97C0WW7MUy2YWa5RgTCFT
-	 3nlsODkvG14MQ==
-Message-ID: <sashiko-outbox-289561@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [BUG] bpf: bpf_bind() from an IPv4 cgroup connect hook oopses
- in __inet6_bind() on the NULL ipv6_pinfo
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junzhe Yu" <junzheyu1@gmail.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261227193857.311091553-1-junzheyu1@gmail.com>
-References: <20261227193857.311091553-1-junzheyu1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ULVXlHby
+Received: from epcas1p3.samsung.com (unknown [182.195.41.47])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261227120139epoutp0237df140984c8f6ffdcd4f0d6dd14197c~1Gp_sTsAq1400714007epoutp027
+	for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 12:01:39 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261227120139epoutp0237df140984c8f6ffdcd4f0d6dd14197c~1Gp_sTsAq1400714007epoutp027
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798372899;
+	bh=ZJWXndKMBHg6+kIPJAG5I/umU0hoybNah+L2ev6q8YI=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=ULVXlHbyhsNJEnv90+968eP8SdcXVmjokAnBhXCQq208NoYokzTari+Pv/72lGyIf
+	 W8LleFdM5bgm/kvh9AgmgTGsu4C+H+MTycTpK2QUycPt4Pnoxf7UD7ca9nH3JNgAUf
+	 IZ514mSWfaEQopr3z4BRVbf7qKkTdmBQMEphicV8=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+	epcas1p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261227120137epcas1p4e4cc2c91637880aad9226a54b6cec4c1~1Gp9aRXDW1469314693epcas1p4i;
+	Sun, 27 Dec 2026 12:01:37 +0000 (GMT)
+Received: from epcas1p2.samsung.com (unknown [182.195.38.115]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jxyk9529Gz3hhT4; Sun, 27 Dec
+	2026 12:01:37 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261227120136epcas1p215387db1cd7ca5425011237734386d1e~1Gp8Z9DcO2397623976epcas1p2k;
+	Sun, 27 Dec 2026 12:01:36 +0000 (GMT)
+Received: from sangmoon-ubuntu-400 (unknown [10.253.105.252]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261227120136epsmtip1edcc697b709a909a04cd7c5170d7f4b3~1Gp8VghiZ2245922459epsmtip14;
+	Sun, 27 Dec 2026 12:01:36 +0000 (GMT)
+From: Sangmoon Kim <sangmoon.kim@samsung.com>
+To: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+	johan@kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, hk416.an@samsung.com, soohyung75.lee@samsung.com,
+	bpf@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	sashiko-bot@kernel.org, Sangmoon Kim <sangmoon.kim@samsung.com>
+Subject: [PATCH v4] driver core: add device_shutdown tracepoints
+Date: Sun, 27 Dec 2026 21:00:55 +0900
+Message-ID: <20261227120105.3230695-1-sangmoon.kim@samsung.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,142 +82,164 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 11:49:00 +0000
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261227120136epcas1p215387db1cd7ca5425011237734386d1e
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 101P
+cpgsPolicy: CPGSC10-712,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261227120136epcas1p215387db1cd7ca5425011237734386d1e
+References: <CGME20261227120136epcas1p215387db1cd7ca5425011237734386d1e@epcas1p2.samsung.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] bpf: commit message is missing mandatory Signed-off-by trailer
-- [Low] bpf: multi-line comment in bpf_bind() violates BPF comment style
-- [Low] bpf: commit message is missing Fixes trailer for crash fix
---
+Add device_shutdown_start/end tracepoints so that a hang during
+device_shutdown() can be attributed to the device whose shutdown did
+not complete: the last start event without a matching end event
+identifies the device, its driver and its parent.
 
-commit e8b20171c777076656bdefa6acebe113d983f98f
-Author: Junzhe Yu <junzheyu1@gmail.com>
+The shutdown phase currently has no ftrace coverage: pm_print_times
+and the existing device_pm_callback_start/end events only cover the
+suspend/resume callbacks. These events mirror device_pm_callback_start/end
+and are consumed the same way: live tracing, or post-mortem analysis
+of a persistent ring buffer (reserve_mem / trace_instance) after a
+soft reset.
 
-> bpf: bpf_bind() from an IPv4 cgroup connect hook oopses in __inet6_bind()=
- on the NULL ipv6_pinfo
->
-> Hello,
->
-> connect() on an AF_INET socket panics the kernel when a cgroup sock-addr
-> program attached for BPF_CGROUP_INET4_CONNECT calls bpf_bind() with an
-> AF_INET6 address.
->
-> bpf_bind() (net/core/filter.c) picks the bind implementation purely from
-> the address family in its program-controlled buffer:
-> addr->sa_family =3D=3D AF_INET6 dispatches straight to __inet6_bind(), wi=
-th
-> no check that sk itself is an IPv6 socket. sock_addr_func_proto() grants
-> the helper to both BPF_CGROUP_INET4_CONNECT and BPF_CGROUP_INET6_CONNECT
-> programs, so an IPv4 socket gets there easily.
->
-> __inet6_bind() does np =3D inet6_sk(sk), which is inet_sk(sk)->pinet6 --
-> NULL for every AF_INET socket, since pinet6 is only set in
-> inet6_create(). With an all-zero sin6_addr (in6addr_any, IPV6_ADDR_ANY)
-> both address-validation branches are skipped and the function reaches
->
->   np->saddr =3D addr->sin6_addr;     /* net/ipv6/af_inet6.c:383 */
->
-> saddr is the first member of struct ipv6_pinfo, so this is a 16-byte
-> store at address 0.
->
-> The history: commit ad84b1eefe28 ("bpf: remove ipv6_bpf_stub completely
-> and use direct function calls") replaced the ipv6_bpf_stub indirection
-> with a direct __inet6_bind() call. The stub was .inet6_bind =3D
-> __inet6_bind, so the family mismatch oopsed the same way before that
-> commit; what the commit removed was the NULL-stub crash for the
-> ipv6-not-loaded case, together with a comment that overlooked the
-> INET4_CONNECT hook entirely ("cannot be NULL, since it's called from
-> bpf_cgroup_inet6_connect hook").
->
-> Reproducer
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> Run as root (CAP_BPF + CAP_NET_ADMIN) inside a cgroup v2:
->
->   1. load a BPF_PROG_TYPE_CGROUP_SOCK_ADDR program for
->      BPF_CGROUP_INET4_CONNECT whose body is, in C terms:
->
->        struct sockaddr_in6 sa6 =3D {};
->        sa6.sin6_family =3D AF_INET6;
->        bpf_bind(ctx, &sa6, sizeof(sa6));
->        return 1;
->
->      (raw instructions, no libbpf needed)
->   2. attach it to a cgroup and put the shell into it;
->   3. socket(AF_INET, SOCK_STREAM, 0) and connect() to 127.0.0.1:1.
->
-> Result on c44104f3642d (v7.4-rc3-803), KASAN inline + lockdep, oops=3Dpan=
-ic:
->   Oops: general protection fault, probably for non-canonical address 0xdf=
-fffc0000000000: 0000 [#1] SMP KASAN NOPTI
->   KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
->   CPU: 0 UID: 0 PID: 234 Comm: repro Not tainted 7.4.0-rc3 #1 PREEMPT(laz=
-y)
->   RIP: 0010:__inet6_bind+0x9d8/0x1a50
->   Call Trace:
->    <TASK>
->    bpf_bind+0xc7/0x1b0
->    bpf_prog_0740b31a883f364c+0x4e/0x59
->    __cgroup_bpf_run_filter_sock_addr+0x423/0x950
->    tcp_v4_pre_connect+0xd4/0x140
->    __inet_stream_connect+0x2fd/0xf90
->    inet_stream_connect+0x52/0xa0
->    __sys_connect+0xfc/0x130
->    __x64_sys_connect+0x6d/0xb0
->    do_syscall_64+0x10b/0x5f0
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
->   Kernel panic - not syncing: Fatal exception
->
-> RIP is the KASAN shadow check in front of the np->saddr store; without
-> KASAN it is the store itself. Master a79543c10b20 (2026-12-24) still
-> dispatches on the address family alone, and its __inet6_bind() still
-> takes np =3D inet6_sk(sk) before any check of sk->sk_family.
->
-> Refusing the mismatched family in bpf_bind() fixes it. With the check,
-> the same program makes bpf_bind() return -EAFNOSUPPORT; the program
-> ignores it and the connect proceeds over the normal IPv4 path (it
-> reports the usual ECONNREFUSED), no oops.
->
-> I can send the reproducer (a single C file, raw bpf() calls) and the
-> full log if you want them.
->
-> Thanks,
-> Junzhe Yu
-> junzheyu1@gmail.com
+For example, attributing a shutdown hang from a persistent buffer
+after a watchdog reset:
 
-[Severity: High]
-The commit message is missing a Signed-off-by: trailer, which is required
-for kernel patches under the Developer's Certificate of Origin:
+  device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
+  device_shutdown_end:   gpio-keys gpio-14
+  device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
 
-  Signed-off-by: Junzhe Yu <junzheyu1@gmail.com>
+Here foo-dev has a start event but no matching end, so the shutdown
+hung there.
 
-[Severity: Low]
-Since this fixes a kernel NULL pointer dereference introduced when
-bpf_bind() was added, should this include a Fixes: trailer?
+The parent argument of device_shutdown_start is marked __nullable for
+BPF, as device_shutdown() passes NULL for root devices.  If the named
+tracepoint template cannot be resolved, BPF falls back to the unnamed
+btf_trace_ typedef, where the suffix is lost; the event is therefore
+also listed in raw_tp_null_args[], mirroring device_pm_callback_start.
 
-  Fixes: d74bad4e74ee ("bpf: Hooks for sys_connect")
+Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
+---
+Changes in v4:
+- Add device_shutdown_start to raw_tp_null_args[]: the fallback to the
+  unnamed btf_trace_ typedef cannot see the __nullable suffix.
 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index a89c777a3da6c..3cffa5305af3d 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -6283,6 +6283,12 @@ BPF_CALL_3(bpf_bind, struct bpf_sock_addr_kern *, =
-ctx, struct sockaddr *, addr,
->  	} else if (addr->sa_family =3D=3D AF_INET6) {
->  		if (addr_len < SIN6_LEN_RFC2133)
->  			return err;
-> +		/* __inet6_bind() dereferences inet6_sk(sk), which is only
-> +		 * valid on an AF_INET6 socket; refuse instead of binding an
-> +		 * IPv6 address onto a socket of another family.
-> +		 */
+Changes in v3:
+- Mark the parent argument of device_shutdown_start as nullable for
+  BPF, as device_shutdown() passes NULL for root devices.
 
-[Severity: Low]
-BPF code, including net/core/filter.c, expects multi-line comments to
-place the opening /* on its own line with the comment text starting on
-the next line.
+Changes in v2:
+- Move the tracepoints inside the device_lock(dev) critical section.
+- Pass the pinned parent pointer to device_shutdown_start instead
+  of re-reading dev->parent.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227193857.3110=
-91553-1-junzheyu1@gmail.com?part=3D1
+v3: https://lore.kernel.org/all/20261226121806.2713670-1-sangmoon.kim@samsung.com/
+v2: https://lore.kernel.org/all/20261225112601.1718045-1-sangmoon.kim@samsung.com/
+v1: https://lore.kernel.org/all/20261222105026.10340-1-sangmoon.kim@samsung.com/
+---
+ drivers/base/core.c          |  6 ++++++
+ include/trace/events/power.h | 42 ++++++++++++++++++++++++++++++++++++
+ kernel/bpf/btf.c             |  1 +
+ 3 files changed, 49 insertions(+)
+
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index cbe05197d..2cfbfd354 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -33,6 +33,8 @@
+ #include <linux/swiotlb.h>
+ #include <linux/sysfs.h>
+ 
++#include <trace/events/power.h>
++
+ #include "base.h"
+ #include "physical_location.h"
+ #include "power/power.h"
+@@ -4912,6 +4914,8 @@ void device_shutdown(void)
+ 			device_lock(parent);
+ 		device_lock(dev);
+ 
++		trace_device_shutdown_start(dev, parent);
++
+ 		/* Don't allow any more runtime suspends */
+ 		pm_runtime_get_noresume(dev);
+ 		pm_runtime_barrier(dev);
+@@ -4931,6 +4935,8 @@ void device_shutdown(void)
+ 			dev->driver->shutdown(dev);
+ 		}
+ 
++		trace_device_shutdown_end(dev);
++
+ 		device_unlock(dev);
+ 		if (parent)
+ 			device_unlock(parent);
+diff --git a/include/trace/events/power.h b/include/trace/events/power.h
+index 4d17eb307..0d7191281 100644
+--- a/include/trace/events/power.h
++++ b/include/trace/events/power.h
+@@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
+ );
+ #endif
+ 
++TRACE_EVENT(device_shutdown_start,
++
++	TP_PROTO(struct device *dev, struct device *parent__nullable),
++
++	TP_ARGS(dev, parent__nullable),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++		__string(parent, parent__nullable ? dev_name(parent__nullable) : "none")
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++		__assign_str(parent);
++	),
++
++	TP_printk("%s %s, parent: %s",
++		__get_str(driver), __get_str(device), __get_str(parent))
++);
++
++TRACE_EVENT(device_shutdown_end,
++
++	TP_PROTO(struct device *dev),
++
++	TP_ARGS(dev),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++	),
++
++	TP_printk("%s %s",
++		__get_str(driver), __get_str(device))
++);
++
+ TRACE_EVENT(suspend_resume,
+ 
+ 	TP_PROTO(const char *action, int val, bool start),
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index 4e5a31d83..9bf17da9a 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -7335,6 +7335,7 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
+ 	{ "netfs_failure", 0x10 },
+ 	/* power */
+ 	{ "device_pm_callback_start", 0x10 },
++	{ "device_shutdown_start", 0x10 },
+ 	/* qdisc */
+ 	{ "qdisc_dequeue", 0x1000 },
+ 	/* rxrpc */
+-- 
+2.55.0
+
