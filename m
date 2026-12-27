@@ -1,105 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798333445;
-	b=LwMnpwmsonstuaz2enr/LPP/k5DVmgMBtJBVHv5aMHwW8z0eAdEeIozGBSXnVsuPS7xd
-	 1rhLF2cKO8pT2fKmBuGP+zaw43PICVoshg4x1v0UBWwxC6gt26v1lR00Qs2Aa7AYPD6Re
-	 TrI9uQwO1LvJaQ/SfQ9IF+PKIyTPZMk7VFGsRzkcE4IDNlcca9BFTby+qdGvPJFbKFQnM
-	 +foJLjIdvJszkMxJd0rCumbikXSbfU+Anxrr1ijMKt+HIXPLRsW2qEKA4xSytwiGrI0s7
-	 DQ/gVcTuAYseDa3oP7TleFDrYz2VNiO+nEJzfQVyUbmNnDgyQlfsBw052DGoKGdxmNA==
+	t=1798333748;
+	b=eK2NCV8rqak5zzoQeH2MrgbzHYOflbcAGonvjLKTGeBg4IqSRCo1ZRGH5glyQmvIXWkQ
+	 jTjA1MwFAfNTIaKcsXuQ+sMakphtmvJa5a1I/gYkZ5QFw/QHXIG3U//DhJs2rtFhTk+mV
+	 SXF1R6WUoQ+bhyGgFu2G6T46w9tGs2FQcUZgqsN4SO82H4B5cMWH+ffhNzgXRsQQfcEi/
+	 NQSPRknMPYB49j0WnmcDA8UYotdOA3z9Z21pVsskq/bj2+50bQrrJM4CGIY3BxOvU0+fn
+	 Tal1Mitb7o7A3OR6rVDo8bM0QA2gikcOsmFMzvG3mQyRE9s8mRXfJak6rN/A7m0zheA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798333445;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798333748;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=09T09+ieaQgihXGJV6oNPD4GifE4LRspOM905KNl02Q=;
-	b=jJ8tWFltKTdutozS3RR2pKq3RxxJPQcKPNCEyfyiI0vrKYOe/wDsH3B7/76waNHq7QOl
-	 cAZBk5UHD1byFZbNpEBMxH6JjQ7LrdaxwOcg3DuBeM8ksbEF5GY4xhnE7XQCRF2naQzsa
-	 gCUth1CuwNvxUHjx0LSQShRNKUCck6J2y2gspx22WtWUnLGeT6gVy/FZmPQGZezjmusNt
-	 vgEdv5xpMNflq2zJ1qtPrjmYAWEEZqmF7doaPWpzdM8jRDniYnGivpTjLcdetFq6+Lq1Y
-	 tAtifjtFoov2VORCxcmgpZ7Pf5RiHg1h8jVilqJye8a70xXg7KLrpwhuH5b0lA26eKQ==
+	bh=c1VQz3YsG5t79ESo0y5MBCiW1ctjn3kqTEkdbs4xRFc=;
+	b=RRW0Wnbe/XauZc/E9GdUtoAjTVKutA3+rJuMOPeRK0HGs7NX4YSRDkS+DnEUd1Bf19XU
+	 g2ZPQpAtMK4c0Q4fZad3yXwQmYEUpr8CWtr1DXgXHjkg151J/LdQ4fTAigm4VmLQhPQIi
+	 rrtkYvTSyZUCZFMdoHZ25Wi857m7IkdpVeTPJrOOdJbpMNmbSx9sXtB7WUg2Udo5hDQBV
+	 TMXsGMQcrMa9T1P2RrWofw7FnLSNM9Bfp+A9vZnikoibCERAlit4EiHYATS7G3EHtXmi2
+	 QHuvl/b5oC26jEMnB3R10Dm002j7XLx07mA0DwdHz2gOeCeAs6AL7oWQoFYCskSbwxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYtjTnJP;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QllLYqa3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3517606A68E
-	for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 01:04:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3517606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8361606A31F;
+	Sun, 27 Dec 2026 01:09:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYtjTnJP
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38af265f23cso9321491eec.1
-        for <bpf@vger.kernel.org>; Sat, 26 Dec 2026 17:04:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798333444; x=1798938244; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=09T09+ieaQgihXGJV6oNPD4GifE4LRspOM905KNl02Q=;
-        b=RYtjTnJPiGSoNUxUYM/+Aoig2eJhrJNlVCHFsCoCccbalPUiF0RWGpB9qCn7ZxSidq
-         KRJvxtHGT1U8dlhkd8xssu6gZuqAADDKh7du2MSqT1v7NInG5DERxoS7qhfJhur4aODa
-         ikwYgecYMD3uK1hPDWFKHmxNbNyrYFTqddX0YGw55nnLQE6L+7t/xPPMS23c+CbyqVAI
-         gcfZI3gJegodVEm02dd2MLzd0Cgyee2IBtRyPEJ0WETEi4jfO31r9bO4eFBtK1JeYbGq
-         6iqj+zLDyOdIA843ih5boRIVmtp4QUmJQuiqxtF189xQSmZGG86vTkZBLhgB4yowU7dm
-         thrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798333444; x=1798938244;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=09T09+ieaQgihXGJV6oNPD4GifE4LRspOM905KNl02Q=;
-        b=t9E6nW8tNDQ2U4G4S1FHBqYtgKQzex24aF+TJV7j8HcJxcBgFo9SBBTbj0eYLCnpxb
-         HtyT8S/GoSt0gKowv3Ic7HuYIesbE3eNcJs1XMVpkFnOBX7bWN3IESelUuoZjDG6kRWX
-         ok2o1HfU5CNkicbz20oSsN4Lr7zbI56QVopUq6KD/ICJ2yZFuo3OKWQme2TVQi9/MbEv
-         1YiZx9A8FKARXUi4hUdP2Fjkqm/MswF7QVbb+D/4p8cwvDkw+k5rwZbGcRuZY898tDUi
-         Ri8VytN9zmdOLvJOsmptmblyUGvklfPcMCSEG0Nbf83OuNZ7xRBBscOJzxBaWg4cAXbX
-         viiw==
-X-Forwarded-Encrypted: i=1; AL+hErHiLyIld1vs59/W9Rnb7DyzFVZsUeX/3y6Yx+m6t1FxxenXacsrD3x+z7SaL0jOAxcLQMo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGS37ZR7zb7MCO7pELvx07oW5NEb0Z54yOC+5YW/CNdRZTR8xlv
-	fdm4bEc2Jyepb72dgyFWQF/gsRV0KlaOI8hAC4Alk60gpyRIcSdhDWMd
-X-Gm-Gg: AZFdTZfvppWyEGmtk8sF5EC5LQFHAx+STprygz3c/3us3lQEGcvSi8rmNbNCqXxyybH
-	W9wFMyjcvfH2EMYd3sdG7OxElf/SlCgaT9lzxZx6o51bU5SPOutmi/X754lh+5lGgCJuCF5DabD
-	uAv13/iQnFFHxUxq9ICQ15LQJDczzG2JBSZEl8vVpRyRRhxKtZVbK9FDrcQmeVcRQGC0HTZoYyq
-	Cs6LwWzSbnoHxBMKOZhhKEwFRj00kEApMsU3YjaScwcIhhxUU25KeQMzUA3GUkMGDGO5D4FdG/2
-	Kvq7xt8mVv14/hgoFXC9MNJQiyLCcSh8D+j8/FiaChO9kblHKoIeeu2kPKCvbULAAiJg/HFZ8kK
-	6/YJi2iwUocJBXwbOqqplkSmp4Tezs7zRO476zYPyp+SNDxFECUcJA3HwC+h161T09Og/NmeDSW
-	OecWhPujinNW8wNIEDWme5pEho0LfiUA7y1vuChnb6QKMMaiOWhO/a35Qwf/3iPGbZFtke4QNz3
-	yf7t4DWaaEa2OX3ldDj+yXg+U+AwJ/4ZSavaD4NBrmQiah/yWVHbdPdxYYZis5QlFBarbtyb74t
-	y/18ax08ufzNMrSW6AO2uf/IM+JDekhr4XR6GmFHSHp+nbxeKSfiCscm3jDf7Ug5SoyRrvfJJ7O
-	M+omDWrBXdhu1oWRGx/eV8z/1++j69dKghdtM
-X-Received: by 2002:a05:701a:8149:20b0:1b7:796b:290a with SMTP id a92af1059eb24-1c9b3831faemr13355421c88.1.1798333443882;
-        Sat, 26 Dec 2026 17:04:03 -0800 (PST)
-Received: from MacBookAir.net ([2603:8000:bb00:6468:295c:251:151c:e556])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm77334295c88.8.2026.12.26.17.04.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 17:04:03 -0800 (PST)
-From: Mahdi Alizadeh <alizademhdi@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>
-Cc: Justin Suess <utilityemal77@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QllLYqa3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 699791F000D9;
+	Sun, 27 Dec 2026 01:09:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798333748;
+	bh=c1VQz3YsG5t79ESo0y5MBCiW1ctjn3kqTEkdbs4xRFc=;
+	h=From:To:Cc:Subject:Date;
+	b=QllLYqa3hAhictDZ9gkeOMgzorIzLueTHzyrab+UtWI3Uly8YH++SXO/JeyGKfOQD
+	 mWMeK9Df0lwvwxqLJNvvau41zmfcMLH7zkUIoGcdAkjG5AWds3SwGBkX+x79qrvtWf
+	 Z1KIPcxbxLrmFghyXLbePkE55bRo8qBsOgenlmRwsssk3XAJdE48hTs0y1pZ9K5/zU
+	 BT9NRuJwGeS12GWV9k2YkdLlh6Rug5MhRuVBv0KFdhesG3Te8vSwRdSoFdJf2dsGV2
+	 txvhjTe23JCRqI3adXrAecUv6G5m37Mrvj9TEgO89sLY9F/ad0N8/kby13VpeTrwqL
+	 ZveXNJrwu55bw==
+From: Sasha Levin <sashal@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>
+Cc: Andrii Nakryiko <andrii@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
-	Josh Don <joshdon@google.com>,
-	Barret Rhoden <brho@google.com>,
-	Hao Luo <haoluo@google.com>,
-	Tao Cui <cui.tao@linux.dev>,
-	sched-ext@lists.linux.dev,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	linux-kbuild@vger.kernel.org,
 	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] tools/sched_ext: scx_flatcg: Free the stashed cgv_node on cgroup exit
-Date: Sat, 26 Dec 2026 17:03:57 -0800
-Message-ID: <20261227010357.231-3-alizademhdi@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261227010357.231-1-alizademhdi@gmail.com>
-References: <20261227010357.231-1-alizademhdi@gmail.com>
+	linux-kernel@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] kbuild: Regenerate module BTF when the link command changes
+Date: Sat, 26 Dec 2026 20:09:06 -0500
+Message-ID: <20261227010906.3143020-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -111,132 +67,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit a3a81d247651 ("bpf: Cancel special fields on map value
-recycle"), deleting an element of a preallocated hash map no longer
-frees its kptrs. free_htab_elem() only cancels timer, workqueue and
-task_work fields, and the element goes back on the free list with its
-kptrs still attached.
+A module is relinked when one of its prerequisites is newer or when the
+link command has changed. BTF generation follows the link, but it only
+looks for newer prerequisites. A relink that happens just because the
+command changed leaves the module without its .BTF section:
 
-cgv_node_stash is such a map. fcg_cgroup_exit() deletes the cgroup's
-element without taking the node out, and the node is still there
-whenever the cgroup isn't on cgv_tree. A later fcg_cgroup_init() that
-gets the recycled element finds that node, and flatcg exits. On Linux
-7.3:
+  $ make V=2 modules
+  $ make V=2 modules LDFLAGS_MODULE=--no-warn-rwx-segments
+    LD [M]  lib/tests/lineinfo_kunit_test.ko - due to command line change
 
-  scx_bpf_error (scx_flatcg.bpf.c:901: unexpected !NULL cgv_node stash)
+An external module loses .BTF and .BTF.base in the same way, also when
+a configuration option changes nothing but the link command. The build
+does not report this, and the module then loads without its BTF.
 
-Creating and removing empty cgroups, with the cpu controller enabled at
-the root, is enough to trigger it:
+Use the condition of if_changed for the BTF step as well. An unchanged
+rebuild still runs neither step, and a newer vmlinux still regenerates
+the BTF of in-tree modules.
 
-  i=0; while :; do mkdir /sys/fs/cgroup/t$i; rmdir /sys/fs/cgroup/t$i
-                   i=$((i + 1)); sleep 0.02; done
-
-stopped flatcg in each of 17 runs, after 5 to 296 cycles. With this
-change, the loop ran for 60 s (about 2,160 cycles) in each of three
-runs without an error.
-
-Turning the cpu controller of cgroups off and on again hits it at
-once, as that runs fcg_cgroup_exit() and then fcg_cgroup_init() for
-the same cgroups. With two busy loops in each of four child cgroups
-of /sys/fs/cgroup/t,
-
-  echo -cpu > /sys/fs/cgroup/t/cgroup.subtree_control
-  echo +cpu > /sys/fs/cgroup/t/cgroup.subtree_control
-
-stopped flatcg on the first try in two of two runs. With this change,
-three runs of 30 tries each passed without an error.
-
-Take the node out of the stash and free it in fcg_cgroup_exit() before
-deleting the element. Also drop a node found in a fresh element in
-fcg_cgroup_init() instead of failing: try_pick_next_cgroup() can still
-put a node back into the element after fcg_cgroup_exit() deleted it,
-which the commit above mentions as parallel users recreating freed
-fields.
-
-This doesn't cover every reuse of an element. If another cgroup's
-fcg_cgroup_init() installs its node before try_pick_next_cgroup() puts
-the old one back, the dispatcher gets the new node and still reports
-"unexpected !NULL cgv_node stash". That race predates the commit above.
-The dispatcher, which runs with the rq lock held, has to stall between
-scx_bpf_dsq_nr_queued() and the xchg until ops.cgroup_exit() has run
-for the cgroup and another cgroup has been initialized in the recycled
-element. ops.cgroup_exit() runs two RCU grace periods after the css is
-killed, so the stall has to be long. Tao spotted the race in the code.
-I could trigger it only with test code that keeps the cgroup on the
-tree until its css is dying and then stalls the dispatcher there for
-300 ms. Describe it in a comment there.
-
-Fixes: a3a81d247651 ("bpf: Cancel special fields on map value recycle")
-Signed-off-by: Mahdi Alizadeh <alizademhdi@gmail.com>
+Fixes: 5f9ae91f7c0d ("kbuild: Build kernel module BTFs if BTF is enabled and pahole supports it")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/sched_ext/scx_flatcg.bpf.c | 37 ++++++++++++++++++++++++++------
- 1 file changed, 30 insertions(+), 7 deletions(-)
+ scripts/Makefile.modfinal | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/sched_ext/scx_flatcg.bpf.c b/tools/sched_ext/scx_flatcg.bpf.c
-index 9849306..29956d1 100644
---- a/tools/sched_ext/scx_flatcg.bpf.c
-+++ b/tools/sched_ext/scx_flatcg.bpf.c
-@@ -718,6 +718,14 @@ out_stash:
- 		bpf_spin_unlock(&cgv_tree_lock);
- 		stat_inc(FCG_STAT_PNC_RACE);
- 	} else {
-+		/*
-+		 * If the cgroup is exiting, fcg_cgroup_exit() may already have
-+		 * deleted @stash, and fcg_cgroup_init() may have reused it for
-+		 * another cgroup and put that cgroup's node in it. The xchg
-+		 * then returns that node and the error below triggers. The
-+		 * window is narrow and flatcg is an example scheduler, so the
-+		 * race is left alone.
-+		 */
- 		cgv_node = bpf_kptr_xchg(&stash->node, cgv_node);
- 		if (cgv_node) {
- 			scx_bpf_error("unexpected !NULL cgv_node stash");
-@@ -898,17 +906,19 @@ int BPF_STRUCT_OPS_SLEEPABLE(fcg_cgroup_init, struct cgroup *cgrp,
- 	cgv_node->cgid = cgid;
- 	cgv_node->cvtime = cvtime_now;
+diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
+index 458b56620ce70..e1692fe94c175 100644
+--- a/scripts/Makefile.modfinal
++++ b/scripts/Makefile.modfinal
+@@ -120,7 +120,7 @@ endif
+ %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
+ 	+$(call if_changed,ld_ko_o)
+ ifdef CONFIG_DEBUG_INFO_BTF_MODULES
+-	+$(if $(newer-prereqs),$(call cmd,btf_ko))
++	+$(if $(call if-changed-cond,ld_ko_o),$(call cmd,btf_ko))
+ endif
+ 	+$(call cmd,check_tracepoint)
  
-+	/*
-+	 * A recycled stash element can still hold a node. Deleting a
-+	 * preallocated hash map element does not free its kptrs, and a
-+	 * dispatcher can put a node back into an element right after
-+	 * fcg_cgroup_exit() deleted it. Such a node belongs to a removed
-+	 * cgroup and is on no tree. Drop it.
-+	 */
- 	cgv_node = bpf_kptr_xchg(&stash->node, cgv_node);
--	if (cgv_node) {
--		scx_bpf_error("unexpected !NULL cgv_node stash");
--		ret = -EBUSY;
--		goto err_drop;
--	}
-+	if (cgv_node)
-+		bpf_obj_drop(cgv_node);
- 
- 	return 0;
- 
--err_drop:
--	bpf_obj_drop(cgv_node);
- err_del_cgv_node:
- 	bpf_map_delete_elem(&cgv_node_stash, &cgid);
- err_destroy_dsq:
-@@ -918,8 +928,21 @@ err_destroy_dsq:
- 
- void BPF_STRUCT_OPS(fcg_cgroup_exit, struct cgroup *cgrp)
- {
-+	struct cgv_node_stash *stash;
-+	struct cgv_node *cgv_node;
- 	u64 cgid = cgrp->kn->id;
- 
-+	/*
-+	 * Deleting the stash element doesn't free the node it holds. The
-+	 * element is recycled with the node still attached. Free it here.
-+	 */
-+	stash = bpf_map_lookup_elem(&cgv_node_stash, &cgid);
-+	if (stash) {
-+		cgv_node = bpf_kptr_xchg(&stash->node, NULL);
-+		if (cgv_node)
-+			bpf_obj_drop(cgv_node);
-+	}
-+
- 	/*
- 	 * For now, there's no way find and remove the cgv_node if it's on the
- 	 * cgv_tree. Let's drain them in the dispatch path as they get popped
+-- 
+2.53.0
+
