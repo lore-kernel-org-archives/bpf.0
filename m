@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798374029;
-	b=yRh/fpPUKozK1Y0zG473wg+lGFT9iqJhf8xfuqQZdZKVK2I1j36yFjhtT3nUZakA4RnL
-	 A3lqhSwjEfiVmt+5RDq2xbE4xUgAeTmmfg4IUoSim6fNjlOc/pjuFvGaTSIBo5yEW/0p3
-	 y82cPRj417HE/Q94l/B+xKk+G9wIAel5fV/RKK4NHgLjJpXtCy5ky0uviEAZlYGPzexC0
-	 PIobmQOcXl/wCtiQfMn7hGYpVXptr0UIkQtt0LTbQYQ1D5zmyktSqls9iW+7pOid6WQsZ
-	 RYT/rmuwgiesnVZLvJ5dcWN8z0b4TyUlem98f//eTovZEXaTmKn6Iivf9CK/rQ4iEBg==
+	t=1798376015;
+	b=YBvAH6kc2Rtig9Ff1a7oKHaagfpTaYrGCP+aPoFkQKwNwp65mQ2uI5bPC5qUEL6eLKa1
+	 p+fTHg3k68ysPbBGvzrgWfO14V709DZS99yLmyD42Iqkyp5H1eUlA8NLuiZa+pOnX7GTz
+	 bvXe99wGfbIVJue0eqqgWRFsDFkuk2LZOhQaPfFXYRBsqkYSgXGDKSqvLNOtSA7h51Dd3
+	 dzQDSbveTVWPK3tFCT2z/ICvvDzW114GuzhW8MH+XbfZSEMhpmCZNvEA3NuS3XuB3yUdD
+	 3rlBPJHNJfDxOb4efNOOAenGedSy/zZzcTQfhN9usv7v06tTqJLPEk3UVfN+Jli6S6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798376015;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=3F5A44XZJhTqKsGGXZQx0LHW0hNfD7aH8HrTdGbhLNY=;
-	b=H1NtguFna7v/VixrhLsbLPaQpogW3g8SjCOxa3C9h96w9w51FhSZnOhWcEstAT7XIpcv
-	 DRCmB95DguqoiHLYAzbUFo9UqBYUl7MoMnDnJTNAlXtQg5sGYxCIkoK5YZ2wGNw0r/aOS
-	 HQEN20E11t7hgZbP0M7mziFXVWd11MFvyWjVjKIzfHpc2+L8dQgF9slwmHcJJ/SmBF0iD
-	 SZsTCbzsp6xrTpqoSAbdOhEJ7Y7jKzDigxj6boJYejoS++P+weO6sDvUPhZAU3TQGhlY9
-	 qh74q5J/KR8j/SVjyghgNA5djMsLqpqXOLOQzEzBc5p9mkzE+i2ILPj0sxSGtkvRF5w==
+	bh=TMbNejMmZL/aC2keCHExYe8pQJc/7vqMIkrnBovlBxg=;
+	b=ps7zTfOv3IpP0k+JvVzszGbV4Hn+dddoi9BmWvg3EmWOaModyRNhY3+7d9bkhDMtNnko
+	 f0f6d9GzkSlGxJ4GERje+d8wTJYi/Yp2vmDXmhZWSgvI0cL4JNEua4kNnobN2i6mbjcqO
+	 wc2cEY1jUrbc3pSa49cC2oNxE50Bu1XczkS7g2mMeenSYiQqzIe53Tg2fSwAFIPKub9uI
+	 VU5eOQGSfuUrXoC0DFxUjGtUmzi0ze+Bgw3j/0EmeONNpc4A/NTQW/AO7JZemb9cJrG2s
+	 XbU5fFGgnOPvRFjFmcr3qKDWw5aENdCQ0NOJJuE0TYen/v1DH+MR/id/422AeH33QZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V543H+UE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehZWUgPq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F270606A31A;
-	Sun, 27 Dec 2026 12:20:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4D0606A31A;
+	Sun, 27 Dec 2026 12:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V543H+UE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697F21F000D9;
-	Sun, 27 Dec 2026 12:20:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehZWUgPq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 454C91F000D9;
+	Sun, 27 Dec 2026 12:53:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798374028;
-	bh=3F5A44XZJhTqKsGGXZQx0LHW0hNfD7aH8HrTdGbhLNY=;
+	s=k20260515; t=1798376014;
+	bh=TMbNejMmZL/aC2keCHExYe8pQJc/7vqMIkrnBovlBxg=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=V543H+UEbdbtCLY3WFRyCM5IGT1+vklG2vleDhKM0Pk5U1pUZl30uowl0TimgDwmD
-	 7Ql2qBFgAwuPN/5Li8RPIuhlE2UsXx0qj9I2p1Av6u+Yqjqu98mx99IJtfSa65gkhT
-	 0mfezAPVVAHbV7/6gzu3qQka8FL3c1H7PUypb5kJbcTohyOQoLw4b2iMYlmK7ex5yr
-	 Pfe8kcbnQ9Vu758TbbFKqN6r/woi4lmmMU4B/2LDd2daPo+uqeIa383XLglPJ3tms9
-	 HfprEITude0XVysxD6qb6vz2b7aVXtudrHUw0UpecCBziIp08w8toTxGGSyZp8nTzX
-	 X8Ww0X9G03TqA==
-Content-Type: multipart/mixed; boundary="===============6231744582291489077=="
+	b=ehZWUgPqIj72yzmlXmtUCE4BJacdoasgnIJwTXhVGW+QeRNXyd0jOvh8l9pZgIaYp
+	 tAxJYj5BBPQfwel/B1VrZdz1Pb3s37rHgteLNdH3X0KLZem4zVNElx8lnpZ9VJ6zC3
+	 1YKeAwVhYXOh61xN6u2cHoN3SP/5X/pk8XBSXp6tXI3TNFfEF4RgQL0apyW93OvC4m
+	 usTa8S/9WQKeOqDlEG2m2vx7VKOnBz9tvfsQrcOfOAIj+JFowhbwNN69T1qe4J1KaT
+	 H0aUVqvRjWZln/+zjTwD8+dzdAPsRyZXmnDBAXYull3Z0M5Gy+dOA5BLY/rgLTUAbX
+	 6SD6hXiXaQNSA==
+Content-Type: multipart/mixed; boundary="===============4510361800384918421=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,49 +49,74 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <43cc95355451fa685769ad61abcc016c9098aff61359e6cec4a891c68009b2dd@mail.kernel.org>
-In-Reply-To: <20261227193857.311091553-1-junzheyu1@gmail.com>
-References: <20261227193857.311091553-1-junzheyu1@gmail.com>
-Subject: Re: [BUG] bpf: bpf_bind() from an IPv4 cgroup connect hook oopses in __inet6_bind() on the NULL ipv6_pinfo
+Message-Id: <da74940b64b3553e13d750960223428d066ba48962924185b6f7cc68c0f89e71@mail.kernel.org>
+In-Reply-To: <20261227120105.3230695-1-sangmoon.kim@samsung.com>
+References: <20261227120105.3230695-1-sangmoon.kim@samsung.com>
+Subject: Re: [PATCH v4] driver core: add device_shutdown tracepoints
 From: bot+bpf-ci@kernel.org
-To: junzheyu1@gmail.com,netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org,davem@davemloft.net,sdf@fomichev.me,eddyz87@gmail.com,john.fastabend@gmail.com,memxor@gmail.com,edumazet@google.com,daniel@iogearbox.net,ast@kernel.org,andrii@kernel.org,kuba@kernel.org,jolsa@kernel.org,horms@kernel.org,song@kernel.org,martin.lau@linux.dev,yonghong.song@linux.dev,pabeni@redhat.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 27 Dec 2026 12:20:26 +0000 (UTC)
+To: sangmoon.kim@samsung.com,gregkh@linuxfoundation.org,rafael@kernel.org,dakr@kernel.org,johan@kernel.org
+Cc: rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,hk416.an@samsung.com,soohyung75.lee@samsung.com,bpf@vger.kernel.org,driver-core@lists.linux.dev,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,sashiko-bot@kernel.org,sangmoon.kim@samsung.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sun, 27 Dec 2026 12:53:32 +0000 (UTC)
 
---===============6231744582291489077==
+--===============4510361800384918421==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> bpf: bpf_bind() from an IPv4 cgroup connect hook oopses in __inet6_bind() on the NULL ipv6_pinfo
+> driver core: add device_shutdown tracepoints
 
-TL;DR: Commit message only: the changelog reads like a pasted email, with a
-greeting and sign-off. The review asks to trim it to the problem, trigger and
-fix in imperative form, and to keep the oops trace.
+TL;DR: The device_shutdown_start tracepoint fires after device_lock(), so a
+hang while acquiring the device or parent lock may leave no unmatched start
+event. The trace might not identify the stuck device.
 
-> bpf: bpf_bind() from an IPv4 cgroup connect hook oopses in __inet6_bind() on the NULL ipv6_pinfo
->
-> Hello,
-> connect() on an AF_INET socket panics the kernel when a cgroup sock-addr
-> program attached for BPF_CGROUP_INET4_CONNECT calls bpf_bind() with an
-> AF_INET6 address.
->
-> [ ... ]
->
-> I can send the reproducer (a single C file, raw bpf() calls) and the
-> full log if you want them.
-> Thanks,
-> Junzhe Yu
-> junzheyu1@gmail.com
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
 
-This isn't a bug, but could the changelog be trimmed to the problem, the
-trigger and the fix in imperative form, with the oops trace kept and the
-letter-style "Hello," greeting and "Thanks," closing dropped?
+[ ... ]
+
+> @@ -4934,6 +4936,8 @@ void device_shutdown(void)
+>  			device_lock(parent);
+>  		device_lock(dev);
+>  
+> +		trace_device_shutdown_start(dev, parent);
+> +
+
+The commit message says the last start event without a matching end event
+identifies the device whose shutdown did not complete.
+
+Since trace_device_shutdown_start() fires only after device_lock(parent) and
+device_lock(dev) have succeeded, what happens if one of those mutexes is held
+indefinitely by another task, for example a hub_event() holding
+usb_lock_device() on a stuck hub, or a blocked sysfs bind/unbind store?
+
+device_shutdown() would block in device_lock() before any start event is
+written for that device, so the trace would end with the device_shutdown_end
+of the previous device and contain no unmatched start event.  A post-mortem
+read of the persistent buffer would then not identify the stuck device.
+
+In drivers/base/power/main.c the per-device watchdog is armed before the
+lock is taken:
+
+    dpm_watchdog_set(&wd, dev);
+    device_lock(dev);
+
+Could the start event (or a separate pre-lock event) be emitted before
+device_lock(parent)?  dev_driver_string() is written for unlocked use, and
+the reference from get_device(dev) keeps dev_name() valid.  Otherwise, should
+the commit message state that hangs while acquiring the device or parent lock
+are not covered?
+
+>  		/* Don't allow any more runtime suspends */
+>  		pm_runtime_get_noresume(dev);
+>  		pm_runtime_barrier(dev);
+
+[ ... ]
 
 
 ---
 AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52106031580
---===============6231744582291489077==--
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52107966271
+--===============4510361800384918421==--
