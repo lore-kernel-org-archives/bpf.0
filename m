@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798402369;
-	b=WEpRRG1KvMERiaWhhQo9vuc0cZJ0j+IghdntB2ucp3hM+df/bHcbRm4Tm9myzSRgW1WP
-	 01wHIA5EAH3xe/caduXXsQ/CHR1JPTfsH7mDG2PTrw41X6l92E3igj2mc2tJVWMKbqKpf
-	 s8sFhReLoH7ZYwWm7NxBbBflymCna1YcfySr6puy8fXetjgef8YGgJts+BJONanG51VTw
-	 2rYOTZMDt0Rg1p0A9HaWK+k3nJP/OG/7BmM21J6CNXgk/ORuW7LogkCdf02gbr9T7l/5+
-	 m8o76x1CxRNm1EMtBiCPV/R54BYqu3pwsSKsKGCUFMDCxSwrwSwvHzAMqyDvxdf/XhA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798402369;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798403471;
+	b=em9mg8GmJkN4d+ofWt4gZQ0JlsmeL8BtXwyEY+Q2f5eXCaUx2JNWRdNR99EDyEtupbuv
+	 a6qxRAH45auGm7TD6CmlKuCKOOlJ9jRSsFvLuR7Qs2CcHMFmSW6ekxpOFRpJEb7kTk6RF
+	 xpG6HRlulKls/v6YKTOMT2LRALPNcxKpVxxpfBCvIiyLEJW2ujmmYepgmgimvizV24pEM
+	 ohN6h60peV2r0oiFSK2VT8Tecpf6eD/oRzgzln/g5koN7sxI8KwxxoEDktQxyT36pVaDW
+	 qUonYMzIRf/cEGtc7/j+crQ3pLPPIMr50KXZzYetN6y8L0H9ATnuk96HHyrpSzN06Qw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798403471;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
-	b=1WC4hStWqeBTW9t1nBxkioHLIk1S1xzrGL3idPRbW5t8k29do1gy8I5f/pGwg1j4d4hm
-	 3MREmCR/5IpXb/3cgPbBU5Hsa/fF+i0AtNytoV8WkmoBmYRM5a3m995Q6h+vfqnPzESTx
-	 Y1DI7O3l63rGLOAEzyAq9FJL7TRNRRzrf+2JL9P/JmOp1/4N4ep3bI6JNVn8OltDzG+Mf
-	 tciErzyUKKZfYewl64JfT/w1lmqggwy3Wgjy9KAvzDuUhyjP32knoND70Qx6HuJsrDgCU
-	 bZELx4jZX+cbusxRYKpg4Dl4ZlqaRgOf5ZsMGN9V62i4NcJPlmlvY4lYlrriYldrzKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JrBrOrm19QrTr1nOcYguH2dch8AC5DsjX2xKI4zHbYw=;
+	b=j238fD3mhTMrJTMHvHNnW5BsKd0bNDJQRjvjiyvkpdiBGNbvBAQPFB1IPIVaN4oEB8VY
+	 HrSTnFZxOgSSOa8bvem83jZ2/6+oby9zs2s8oKFC1KGSAmj+WwmOFH/lNfu/QieLmQEfY
+	 CwxY9JRnJ2Y2wXOiYPgzC2pELkT8Cf7JPxCp7u3mwlgM32lnz+D5lGtH0WJmWwy4upD2v
+	 /gZnOxMvSdp2jW7RRJDwrdwoyI2sXmMH5H6BUBa7N4l0Yt7AsuremuimXUD3+lj0Zq5af
+	 xV+gox3Vq+F7pRB1DzNp+JQWqJHUsARVnpxbKaBOVxZEvDSq0uW/EYRshAuAWh4Ei6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3jCMiSn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChM5sM3v;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563C9606A31A
-	for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 20:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 563C9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B905606A31F
+	for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 20:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B905606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3jCMiSn
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6da6da36764so1436696a12.0
-        for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 12:12:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798402368; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WWrtVKdKn5yEV/ozjYOJZO1MR1aTMqG3qsn9FzUOa1cO6fMaiCIGVuoWIArkLIY2Cl
-         KfQDxlDI7aH5xC0FCpZuCgSS/+vAFyOagXQCrA0EQcaejii7WtTZY7vwXlo7DPxdMmwp
-         14SHbZ8YvPW9wbP5bSfyUqTjDLcCMjmCTiuZC/n122DqS9Q7nne5kritSWTNfGx5JxNk
-         PCr0883tKI5Ag152uTMc3w9LEJso2VwaWUp8I7AHehY/3oZ0rY80JF5pkzsTUXexnxHO
-         U9HYot2HWdlacYJhwrTHPvTx4Kl90QsY4SKeRptOBxtygFNZQb7M/Jf625lkCsGVT/ud
-         03vw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
-        fh=/4mlTDXC2jKsQFJmZATDaH6Adr+YgMDZ2euIsfAFIoU=;
-        b=eL6G1GOivCSji3Nl+NSGqfL9mtQ1Fc9k4VndsnJObciExQgRP1WNlcony0AYIymnDw
-         L/EPGe5EKAZn6XzV/U4OsKD3vJe3mu/M4dFwph+mTlxKKgjxk1cu1nhZXRoKQQMrAUEy
-         q8bgrGc7hvLxp4E6Tq9sHkIzY9sdzG1ph8IrPL1io73W6Kmb9GTtehohwJw3lI7E+oLG
-         cOBKGOuKVDxBybNb2AAER2/oxGtOfamBJbXg4zo5UbHl/kUAgcnsD1Rcz3CNzzVL5LdP
-         SaJSNP30z3kAX/ICk9t+GCtUc6QINyiKgVwxFVu1IHJ/rN+n0HdlPvbSgadh/zVIQrk9
-         Yigg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ChM5sM3v
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f16819c856so407180f8f.1
+        for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 12:31:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798402368; x=1799007168; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
-        b=q3jCMiSnredX+w1x1VXroO0BtnUIL05robUwu8gsFUZc1jiUx3ceGPWvPCA3A8vpqW
-         tubDfDVI0Ys4kIy1p3IUdgKnImok5HWV15+1S1WHGFLmjVKMDkasw9vjt+yGiBzAfpx0
-         MnPanhs3oedAC48tIZrPClJYOLQzrcHIXNGVC9oGL90zqIdEdHJ0e2fUUEj1YZWEj2c8
-         oT6RoS+IsltCGFkiPebmrNjHiQgGXZmygMkFgeGQunlpxYOOxBr0DZi/FZ1PROnRT9Mq
-         RG35kYjp27d2ykcW7pR+G0tp8Kjwwbp81zfITsdYxY5ARR+9vpqqJyMXUYt4ATLptfyu
-         t/bA==
+        d=gmail.com; s=20260707; t=1798403469; x=1799008269; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JrBrOrm19QrTr1nOcYguH2dch8AC5DsjX2xKI4zHbYw=;
+        b=ChM5sM3vZYTqvGIfBjkOFPM6nCIHcex+w5pgl7hZPH+sBsys34099bXQ368zsLqKPn
+         DdmgZHIfEJseugpOnKZFLLtjz7YoGIphMSx5JBlixDm3VjdK46BeBghruvnn2X4pl4V+
+         MqUe8dE9UE/IpQS5hRsRVf/yZWxz0P79eKAjfIiVYP1/kJh9rADmPG4hmCbAhCzzSeNJ
+         R1yAG8/3ax6WmesvylwYdCmLX1FX81YgVICRZc+ruHMcGnfwIzbuX51Uh53zMccFKgTM
+         QO4Zi5QDvAJ3NiU2dMXMHOoOT/TVfn0cNAJldN4olxdItSfu1yJc1P4KcLseI+7h7a5M
+         exWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798402368; x=1799007168;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
-        b=m3gWpx9MYUmk9LY4/ln91CSrpxgqiEsVaeRo2WcfuItEt8f55FCvhF6OuPMHlT6Tyn
-         hcDtzkajvfo4GEVmXGsYKNUn75oNKxVlyle/LT1MchhaZKMpyjgGIufgP2aOvOSvn584
-         s2Hy910IVPTa+YoWVngA0CaCY6qw7WwNamif6+WW8CmMALhsIez52kDK+esHVrWM4WfX
-         oSpiw9ZACI6dCpz566RxDbdDD0vahiksVQMNsHusQ0tPnLdnN8QSd/Xz5hcqMYrACHl+
-         +z/XjpTB07QsdRO3tZ0EuH/vueH0es8V23tnd78zGu45cu7EUvxSVOdTiWZya1nZ2P+c
-         nnRQ==
-X-Forwarded-Encrypted: i=1; AL+hErFyormDODz4TNGdJa6p7vJVG3cz2ZhtRQtnCK9HqYcQt9YAyDLvfWVuHGfdVhrScSeyg3E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTqVZ4UAXy4ELKV2ha9MhuCn/4QNt1+34epZKnDAqLOxgBKHl3
-	ZiBhN1Lx0sbW76yLnYU2WI693u87KgErco0aQ9GRSM+9Z2wR6t8bWTOtc4O15cRP/VUloDUS68Y
-	cX0mYnStIXyI4cobEDJB0ZuNzFvoU5wk=
-X-Gm-Gg: AZFdTZc25DvnutHLpcVFat/qyIgw1dz9qQ1hzbgf9dK/OhzQQQT3UuEhmCApN/J6yPH
-	ZVP/VP9nx8BeiIK5Ghj5+lic98ThE64Tz1uft5toJJVpnIR2+MdMun5ScuwBBxdBcNnuOL0NgX+
-	LIZ6hbVkG3s1kfOm2v+jYMDLTuY3q1Ugr4eeVc2WqBEvgVVwrr80DR8Z1gFSf5BXDyIQppddwQ4
-	BQdFU8k3P7zR/lR1orqmYS88cQUmmGHTS0lbawLhpCt2JoitB3ernL2/P0seNdIii8JOEZElAmw
-	zgJDAAqVzAYCJxyXeTiyO/tFzmVlPpXcEw6RX9yMt+7om43r63TXQr9F50OpHK95VcH6N0/l95+
-	CXWbjbTOgtQzPX2HTYbA34fxEVCJuJzf07GUPBmQeRo46RO+QwwbN52eEOGw=
-X-Received: by 2002:a05:6402:3646:b0:6bc:ab23:9871 with SMTP id
- 4fb4d7f45d1cf-6d2ff9c74bcmr8795877a12.21.1798402367354; Sun, 27 Dec 2026
- 12:12:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798403469; x=1799008269;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JrBrOrm19QrTr1nOcYguH2dch8AC5DsjX2xKI4zHbYw=;
+        b=pfl1yRDmz0Mthn4YK+KEghtYCIiPDLrFuW+bvDFdvhDl9BIUqzCWV4xnA2iKyKSQAW
+         s5ucj/z71XM1oMzjPPiXImCQkGYMmK+Rna6Wyes4JnTvd8j3SMbC4ClZxZ9F/Fs9rCn2
+         xTShI1gEmkifzr/F5jk0giNo0gw17BoOMybMVD7SLXhCR2N1wNiZXv4L0ndHUykwgtlJ
+         LoQPQA3Okbi8wjBreN8ZdREGikdPiT7KbXJ5IWgsnaQ4NTtaLb6oT/DoQ9Y9Aa44jVri
+         uioWsLQ+UcQI1p2UV1RUAwcZtzMApYzmfvrVhHOOGFHShaZysOnEMWjQS5g0qQjPyDlI
+         y+Lg==
+X-Forwarded-Encrypted: i=1; AL+hErFdj883fDd+77YUW4NsRPdsG3NhY/uxqGM/NRmiQnur5/k8JGaEjsm3RfHhJC0a6br5uZ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfGpa1JODgin/aGDiLMyTrvvL6g+ny5tL8WAMiyrKXiZD805KO
+	5kTFn2ge8mgcQNqEvZ7eyf88CiAL2hymsz2nfew17BovROQiXJxTnqVe
+X-Gm-Gg: AZFdTZcVYUJY7516SeblKSPYs1PHM63d+Oo7x84Axi5WyRS1ImhSSdzrlkliDBSSH1+
+	p2DWwcSBEDDcxKMZCf4zMMEL31LRDcP8hsnTQwH4wQE8s+hT9/JsfvF2bMk5OZP8mHURnIcetn8
+	E1LbgRCEe05TmSSDmIqnh2SHCx8B0DekTEUhydMHQ4E2Rj3XA5NkTYYSSNF5Ff/7c7ckrUx3XGK
+	jmo/pGYRUpDphADTguxOqK5/teoMXI/lvKlWc0d1NcHi/ReU6oUwZKqzKGOCmZxm7ZF56vj4BPy
+	k+kTxSsvW8y1sZn/IyXVTLxYqpWcJQrUZHPV63lJeaqKRQ9IQ7d8AYj6fqbh6ZQc42MyPFItO8U
+	jmrQF7NXDz5usCB7+xr6FFxNXa0HvZ6BbFoN4st0RMS7qNuZw7WM2Y7bj3maJq41gRHH92itsSM
+	wVs0xuG/rqnZuAA+OjUpGMu8TcnxUz9hKKqnVr3xJoRR0TeEb/+Gs1g2SQ8kdXRY8F7c7NFfahY
+	Bc+V5vuG4n+LBYhZ4lt+6ggCCVadIlAC7aSHOoBdGJ28N66y2b9odXBSxuqoenjw8ZocCe4We8e
+	ficgpu/hAdvZkq6G3eo2AwaapdXimP2wDZBxpd3gKobW3xFb7pwuRSadpu27e5FMojLceDkaQ8l
+	sJQCXLQ==
+X-Received: by 2002:a05:6000:40e1:b0:4ef:dfb5:d65b with SMTP id ffacd0b85a97d-4effe8b93cemr28791463f8f.4.1798403469293;
+        Sun, 27 Dec 2026 12:31:09 -0800 (PST)
+Received: from uwuputer.fritz.box ([2001:a61:25a8:4e01:89df:a57d:564f:f507])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm35081358f8f.41.2026.12.27.12.31.07
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 12:31:08 -0800 (PST)
+From: Artem Siryk <artemsiryk9@gmail.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu
+Cc: alex@ghiti.fr,
+	rppt@kernel.org,
+	bjorn@kernel.org,
+	linux-riscv@lists.infradead.org,
+	bpf@vger.kernel.org,
+	Artem Siryk <artemsiryk9@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] riscv: mm: Pre-allocate the bpf/modules PGD entries with CONFIG_EXECMEM
+Date: Sun, 27 Dec 2026 21:30:39 +0100
+Message-ID: <20261227203039.15575-1-artemsiryk9@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -103,96 +102,52 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223212209.39051-1-juanagusnicco@gmail.com> <willemb.3230431235903@google.com>
-In-Reply-To: <willemb.3230431235903@google.com>
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Date: Sun, 27 Dec 2026 15:12:36 -0500
-X-Gm-Features: Aa3M54pMzTXijYWHHbTV8IS6j4mbg3npIIoHju7mOsq-uxyZXer-Wy73HmIeYBs
-Message-ID: <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
-Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
- confusions in 14 subsystems
-To: Willem de Bruijn <willemb@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
-	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
-	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Willem de Bruijn wrote:
->
-> Juan Agustin Niccolini wrote:
-> > A packet can carry a route of the other IP family, because code that sets
-> > the packet's type does not drop the route it already has.
-> >
-> > 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
-> > HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
-> > and ovpn.
-> >
-> > I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
-> > kernel BUG [1]. An unprivileged user can reach 36 of them through a
-> > user namespace. There are both reads and writes.
-> >
-> > Fix this by dropping a route whose family does not match the packet's
-> > type. Do it once for every received packet, in __netif_receive_skb_core(),
-> > and wherever the type changes on a path that can send the packet without
-> > going through there.
-> >
-> > Link: https://github.com/agusnicco/very-confused [1]
-> > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
->
-> This combines a lot of code in a single fix.
->
-> Can it be split up, a patch per root cause.
->
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
->
-> > @@ -6299,6 +6300,9 @@ another_round:
-> >
-> >       __this_cpu_inc(softnet_data.processed);
-> >
-> > +     /* A device may have changed the type of a packet that has a route */
-> > +     skb_dst_drop_wrong_family(skb);
-> > +
-> >       if (static_branch_unlikely(&generic_xdp_needed_key)) {
-> >               int ret2;
-> >
->
-> This patch introduces checks in the hot path. It is preferable to detect
-> and address issues at the root. I think the patch includes a few of those
-> already, such as in OVS.
+The BPF JIT allocates its memory between BPF_JIT_REGION_START and
+MODULES_END. pgtable_cache_init() pre-allocates the PGD entries of this
+area only if CONFIG_MODULES is set. That was enough while CONFIG_BPF_JIT
+depended on CONFIG_MODULES, but it no longer does.
 
-I don't think the same mistake in 14 different subsystems has 14
-different root causes. The root cause fits in one sentence, it is in
-the commit message. It looks like one flaw with no clean fix to me.
+With CONFIG_BPF_JIT=y, CONFIG_MODULES=n and Sv39, the entry can be
+missing. It is then created in init_mm alone, and the process that loads
+the first program faults on the new memory:
 
-Also, is the code diff really that big? It adds a new function and
-puts it in a bunch of places. It does touch a hot path but it is only
-4 extra instructions on the common case, and I tested L1 or L2 cache
-hit rate to be 99.9%. It is not the most elegant, that's for sure.
+  Unable to handle kernel paging request at virtual address ffffffff78000000
+  [ffffffff78000000] pgd=0000000000000000, p4d=0000000000000000, pud=0000000000000000
+  epc : __memset+0x60/0xfe
+  [<ffffffff803152d0>] __memset+0x60/0xfe
+  [<ffffffff80067fd4>] bpf_prog_pack_alloc+0x256/0x2ba
+  [<ffffffff80069456>] bpf_jit_binary_pack_alloc+0x68/0x108
+  [<ffffffff8000e84a>] bpf_int_jit_compile+0x2fe/0x3d6
+  Kernel panic - not syncing: Fatal exception
 
-A serious option I have been thinking of is to add some quick and
-dirty padding to rtable so it is the same size of rt6_info. This would
-reduce the impact of most of these into a crash at most. I have been
-finding these type confusions all around.
+Check CONFIG_EXECMEM instead, which both modules and the BPF JIT select.
 
-> Additionally, the current checks only detect type confusion when the L3
-> protocol switches between IPv4 and IPv6, which is a subset of the class
-> of bugs of stale routes.
+Found while fuzzing the BPF JIT in QEMU. The analysis, the change and this
+message were drafted with an AI assistant (Claude); I reviewed them and
+tested the change in QEMU. Maintainers can get a reproducer from me.
 
-True
+Fixes: 2c9e5d4a0082 ("bpf: remove CONFIG_BPF_JIT dependency on CONFIG_MODULES of")
+Cc: stable@vger.kernel.org
+Signed-off-by: Artem Siryk <artemsiryk9@gmail.com>
+---
+ arch/riscv/mm/init.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Let me know your thoughts.
+diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
+index 3d4b5ebd89aa..3cb354143d9d 100644
+--- a/arch/riscv/mm/init.c
++++ b/arch/riscv/mm/init.c
+@@ -1452,7 +1452,7 @@ static void __init preallocate_pgd_pages_range(unsigned long start, unsigned lon
+ void __init pgtable_cache_init(void)
+ {
+ 	preallocate_pgd_pages_range(VMALLOC_START, VMALLOC_END, "vmalloc");
+-	if (IS_ENABLED(CONFIG_MODULES))
++	if (IS_ENABLED(CONFIG_EXECMEM))
+ 		preallocate_pgd_pages_range(MODULES_VADDR, MODULES_END, "bpf/modules");
+ 	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG)) {
+ 		preallocate_pgd_pages_range(VMEMMAP_START, VMEMMAP_END, "vmemmap");
+-- 
+2.56.0
+
