@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798363734;
-	b=1IZQBvMHI8fpfnu0/mEb16wINPp38xCGA3ema5BrjTeax15BTHjrrxwZvqDuzmrnsyml
-	 ewkdXjawQYqPqFea+781HMSdxDlq8f5cMutMG7Dbrrv7tlHGb/xCC8OFfIf8wksiC9bIP
-	 usxLcS7EgEwqya67vqYh1aJ3DSSjaGzE/iWQqhTEAlWZZoImsO9vsJSM4qcgDXHo+XRiC
-	 ZmnGxuK1mJQmP/9SPvfAJVyosRoHoINn/6N1a5+begU5m31gx/uxE06MtE319x5ZiLM9q
-	 WFFfXcCv40sQ8I5D1NJkbE/S2IQEgAJH7qyIAomIe0aCgKsVYwQhfubsLffN6XQJ1HA==
+	t=1798365161;
+	b=arvqO2U11HKhlDSsMwXhPvA/yAsuixjqXwf67b5TO96fzSS9QASzcg2COqeL9LVa0Jh3
+	 9S7Lq64JJEO/fU5ZeOi5eyPOHQfKoIAkKBiEn0WtotjEzXXyh7tb2sv6WcZbcuWpjVIy9
+	 j8Z85HkSN1kkIUETGtvJWyxnD9BHYeko/Y9dslPrvxK+ijftTK6C5gllG/qq3Jyv27Q0q
+	 PVCfM25rk+VWk2DnDJuI1aT0EHL3qs5/iNhA/aJSUhKX8Kqfa0JfsYg1OKtzjAEL4Cbc8
+	 N3M0tD+QV4BnqRG+Hx1feKxVtpb1rZwP8tte6eAecml8ZvTOHI/8BWd+g8cUufRuhPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798363734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
-	b=sqoFNcIume7LJYKjpZ4+oLcRndxYoiPN8Cr7+0Po8gdqzAJeJdTxUo0MTwuL52O43lbX
-	 5P7cXPW9jok6FlOvOXdJhsT9p0EgKTheghqEJFBJh56CmS7yaKFmcCLdBsn2vCrc51fJR
-	 X3wWXCsuW+6JQbzIIcYHlCM1jXPHm6T3NiyJv/nhNLlhbM0IKXlZ9f8Pf6HY+hUmIViMU
-	 mWGUE66aVWNwnjR7ejpA/A/adZqN+z/CDblEn6z3f85WhTzF9GuKtKtaK9f+MgRY9xHXy
-	 6XkzqlpUYXm/GSl0gbc5M1t/PWGedi0RG2uF0Yqfra+6ZBSp8rT3sVaG8dMy6yrHbfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798365161;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=mwj8hoyKRAgYkiszLp9DY5rz37xotzREc8yv7NEDqWM=;
+	b=oq647D6sPOo89SqozANrrotAFe9CMdMaHkXS+MgLx0XF5tSM7DKRW+Ahfn6OFa3NvQDV
+	 uLZKwuKjUX7nZw3qSQPjOHbmAzMW2JaeKT1MXglUi+NgcNPOJCSXm47NbAAkhGytw1oxc
+	 mqA44oU6l8AxFQHa8BSCh6pQp+XU4oV7AldYzZk11hD72rVmMdT0UdKG06JsOpV6gphzp
+	 aJZf+gh1YQdR/+Fc1iPADCoQ/qPQvHn6cm7Kse2JqimtS87D3l0C7j2uarMxj3TLbwhQC
+	 KBRJnQhdR6HsvO3hK5Xr5gXrpFFw5/CuDGskhdeRc4LTRpT5V6NLpmg4ulT4jkAzZPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIBMdMU4;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbRrA13h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C851E606A320
-	for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 09:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C851E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6638B606A31A;
+	Sun, 27 Dec 2026 09:52:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIBMdMU4
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38adaf3b69aso4705571eec.0
-        for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 01:28:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798363733; x=1798968533; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
-        b=UIBMdMU4TiN7etcyJL0Yb2/4ZvNGrlrkfsJGz63yBAtwRTpNdD63PkqdeRG4Yn30NN
-         SHqrETitpTxAtFaRTNJ+OlKwBhYEYeKdcyKmmoW4CUrOW69C3Kz6TQVt+5CVT9Wwq2+H
-         tXskkdmSlOiTSKsqPOPZFFm8ZfsEb8sntsmk2Tn7UbrG1wOpAg1bZhAkkSIlVGnHZYNC
-         QrUCDR0yaRryjk7iWjOsD0NX7X/w0z0ywJejuHmGjsbFTNCamLs382vBJPB9AtsEu7Iy
-         2VgmlXgWv6sSb95gon3X0mIS0y8m8GPSvawy6MNsR+TfqtYeEvxeqHNaeor27EvvFHS3
-         ydJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798363733; x=1798968533;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
-        b=vrR7I40VHZoZKISSk++SbYvw6xwe7gfuYjJMKEdsQdB2gd1lslfW8GaGoMdOj3Hdw/
-         TCUXPJoARFgasSMVNqlgA5oqM7gSjurhBtmsYdlthNhqs1+ieqrSoc8J3JYrE1yiFVt/
-         z+dpCckd6jaoOCyaYRzedQAp5oey+/tFlJ8lQ5xoIeQgMzESFC5wYL0xErEMAeGl0QY5
-         0/jPKC53FtQ97D7ffV8wBKidjwifjVLCSYX6lr5KuiyJXE5TMD+zUtCHys8zm7mQtXpN
-         l1tdjC5J45kftIpp816UHqFz1stqpigbEXQNUO1mety2kKlJ7vpPPStn+lmAbj8ozBq9
-         CRRA==
-X-Gm-Message-State: AB4q+uFBN5vEoJ0IfGx7/xUs/vzZtEUvcJX35/V83euyg3ED1uk9Q7iC
-	E6Ntt9NQnQRgUxhOsUY5/z2FPvDw8ahAWv1ZE8Z3LwC04I4p9mQq4g04
-X-Gm-Gg: AZFdTZdG/GsyqdPJoevfQCsIIBTLJx8HCW1+wQV8K6404/WZeuKWEElCmU+/vP5elur
-	Q3stDfOKLDBGq3Ba1twBtBYEqHil1zjbozhJgvXkHppH82hLM0Zx/GI6lahnlFW1om+QM/a1m0D
-	7a1EOMdpml3+DkutpERj24Q6f0L98uWVAAAvclPAKFggCGcAnpfXAY4X7e6FCJqBqGI2y3p4DJU
-	yLmHwESiBoEd0dvIU1Y/m2pbkaFNEV6lafAlw3g/G476qKB2ZPzrvjhdM325QUZ0FNmC+h8y9DU
-	r+fuENoAuhfAczTHkD+xJBHO7M/ZOTxzBumAePpdY/WaKuG+J6eK6cd+u8cDPHJiDm4yEnsDssj
-	qQV7cGsj5TypzZR+KISymY9jqhHXp5eKQnmspWKuDOeeFy6jFavfz+zpOJBcxFKU2ma+s1w4GcI
-	x5iHYI/5uaw+Xf6W+n5jls+v7JVi/9vuM2l3UImW9kEK2di3xpkGWJA0Q+FqGyJBmv/MpJzKorW
-	Ddkam8GClA7iDpuboU+I3aszWLm9wDR3oYVm6ScDLNMs/cnlM5r1eHmgd2dOCvCfM1++GYwrU3+
-	cg3W2yGIz54ubQh+ATQo3jWMm0n6CBgqIRZNEuCCeqjhJ381lcwbEhIRDUtPlgtcQFjuJ5TPktL
-	X9nS2wb4hfsKkIKdmYjwLaIQTKcItgWfJfOMr/xxgxvSv
-X-Received: by 2002:a05:7300:6d95:b0:38a:45de:f6e0 with SMTP id 5a478bee46e88-38b18231d6bmr23574035eec.6.1798363732543;
-        Sun, 27 Dec 2026 01:28:52 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm41851943eec.25.2026.12.27.01.28.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 01:28:52 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Daniel Borkmann <daniel@iogearbox.net>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org,
-	co+388b6aaeaf83499b@bugs.sh
-Subject: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
-Date: Sun, 27 Dec 2026 01:28:28 -0800
-Message-ID: <20261227092827.19088-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbRrA13h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 173551F000D9;
+	Sun, 27 Dec 2026 09:52:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798365161;
+	bh=mwj8hoyKRAgYkiszLp9DY5rz37xotzREc8yv7NEDqWM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EbRrA13hW9gA32eUOotyydeAUAjHVpfhD1Ek+BlEHuhXRXTFLsEy6EWBMM8Vk4Cl9
+	 Kw/PF54J3hWSyK1aA44ib1oNMX7sFZL5GFtuqrsY9IG0o8MqaWW5j/6rLubEee5xpZ
+	 H5jFJaWDneIkcFVUulhRojqoAytPPWq+uC6ixtoXSgUJRO+BurkB13tOVKj/mh9bAV
+	 JjLmTNcP3U9MzvhSw5QXqkgo/jm5MGMvd6TxH0T9eZZJuPn+sSl00DnRHfB9PiaS5k
+	 CVpAkevewG2dXZ1yPq68/2Jgj1baHq4oFwVrVoi5c6y/dHlwEScZrlaCmwrxDeHs9R
+	 x1c36/tFNceFw==
+Subject: Re: [PATCH net v5 1/3] virtio_net: restore the MAC address on resume
+From: netdev-bot+sashiko@kernel.org
+To: yanhaishuang@cmss.chinamobile.com
+Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
+ eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, kees@kernel.org,
+ virtualization@lists.linux.dev, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 27 Dec 2026 09:52:39 +0000
+Message-ID: <179836515963.179043.18397735439784973477@kernel.org>
+In-Reply-To: <20261223093744.5708-2-yanhaishuang@cmss.chinamobile.com>
+References: <20261223093744.5708-2-yanhaishuang@cmss.chinamobile.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,85 +66,219 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
-U16_MAX and store it directly in dev->needed_headroom and
-dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
-tailroom reservation on every locally generated skb, and when
-LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
-IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
-skb_reset_network_header() truncates the 16-bit skb->network_header
-offset and leaves skb_network_offset(skb) negative (-65536). In
-neigh_resolve_output(), __skb_pull() converts that to 0xffff0000 and
-moves skb->data ~4 GiB past skb->head before dev_hard_header() writes
-the link-layer header out of bounds:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-  BUG: unable to handle page fault for address: ffffed1040930001
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:eth_header (net/ethernet/eth.c:86)
-  Call Trace:
-   neigh_resolve_output (net/core/neighbour.c:1632)
-   ip_finish_output2 (include/net/neighbour.h:554 net/ipv4/ip_output.c:236)
-   ip_output (include/linux/netfilter.h:314 net/ipv4/ip_output.c:437)
-   ip_send_skb (include/net/dst.h:471 net/ipv4/ip_output.c:131 net/ipv4/ip_output.c:1536)
-   udp_send_skb (net/ipv4/udp.c:1212)
-   udp_sendmsg (net/ipv4/udp.c:1494)
-   __sys_sendto (net/socket.c:798 net/socket.c:816 net/socket.c:2281)
-   __x64_sys_sendto (net/socket.c:2288 net/socket.c:2284)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception
+Critical: 0 · High: 0 (2) · Medium: 1 (1) · Low: 0
 
-Cap IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes via
-NLA_POLICY_MAX() in netkit_policy, leaving ample room for tunnel and
-encryption encapsulation while rejecting excessive reservations at
-device creation. Found with LLM-assisted review, reproduced on an
-unmodified kernel in QEMU, and tested against netkit headroom/tailroom
-reproducers and tools/testing/selftests/net selftests.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: b9ed315d3c4c ("netkit: Allow for configuring needed_{head,tail}room")
-Cc: stable@vger.kernel.org
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Reported-by: <co+388b6aaeaf83499b@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
----
-v2:
-  - Limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netkit_policy instead of adding
-    skb_network_offset() checks in neighbour output (Ido Schimmel, Sashiko)
-  - Update Fixes tag to commit b9ed315d3c4c
-v1: https://lore.kernel.org/netdev/20261220132659.75794-4-bestswngs@gmail.com/
+- [Medium] virtnet_restore_up() discards the return value of
+  virtnet_send_mac_address().
 
- drivers/net/netkit.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but if
+  virtnet_restore() fails, vi->rq, vi->sq and usually vi->ctrl are left…
+- [High] This problem wasn't introduced by this patch, but
+  virtnet_freeze_down() checks netif_running() before taking RTNL and…
+- [Medium] This problem wasn't introduced by this patch, but on a
+  VERSION_1 device without VIRTIO_NET_F_CTRL_MAC_ADDR,…
 
-diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-index 0753c0b531c6..edc07d646e1e 100644
---- a/drivers/net/netkit.c
-+++ b/drivers/net/netkit.c
-@@ -25,6 +25,9 @@
- #define NETKIT_NUM_RX_QUEUES_REAL 1
- #define NETKIT_NUM_TX_QUEUES_REAL 1
- 
-+#define NETKIT_HEADROOM_MAX       1024
-+#define NETKIT_TAILROOM_MAX       1024
-+
- struct netkit {
- 	__cacheline_group_begin(netkit_fastpath);
- 	struct net_device __rcu *peer;
-@@ -1254,8 +1257,8 @@ static const struct nla_policy netkit_policy[IFLA_NETKIT_MAX + 1] = {
- 	[IFLA_NETKIT_MODE]		= NLA_POLICY_MAX(NLA_U32, NETKIT_L3),
- 	[IFLA_NETKIT_POLICY]		= { .type = NLA_U32 },
- 	[IFLA_NETKIT_PEER_POLICY]	= { .type = NLA_U32 },
--	[IFLA_NETKIT_HEADROOM]		= { .type = NLA_U16 },
--	[IFLA_NETKIT_TAILROOM]		= { .type = NLA_U16 },
-+	[IFLA_NETKIT_HEADROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_HEADROOM_MAX),
-+	[IFLA_NETKIT_TAILROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_TAILROOM_MAX),
- 	[IFLA_NETKIT_SCRUB]		= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
- 	[IFLA_NETKIT_PEER_SCRUB]	= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
- 	[IFLA_NETKIT_PAIRING]		= NLA_POLICY_MAX(NLA_U32, NETKIT_DEVICE_SINGLE),
+--
 
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+virtio_net: restore the MAC address on resume
+
+This commit sends the interface's MAC address to the device again during
+restore, because the reset done at suspend puts it back to the default. The
+programming code is split out of virtnet_set_mac_address() into a new helper,
+virtnet_send_mac_address(), which virtnet_restore_up() calls before the
+queues are enabled.
+
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 1cd64f9e12e74..cb336f9cc5b39 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -3667,45 +3667,54 @@ static bool virtnet_send_command(struct virtnet_info *vi, u8 class, u8 cmd,
+
+[ ... ]
+
+>  	} else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
+>  		   !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
+>  		unsigned int i;
+>  
+>  		/* Naturally, this has an atomicity problem. */
+> -		for (i = 0; i < dev->addr_len; i++)
+> +		for (i = 0; i < ETH_ALEN; i++)
+>  			virtio_cwrite8(vdev,
+>  				       offsetof(struct virtio_net_config, mac) +
+> -				       i, addr->sa_data[i]);
+> +				       i, addr[i]);
+>  	}
+>  
+> +	return 0;
+> +}
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but what happens here for a
+VERSION_1 device that does not offer VIRTIO_NET_F_CTRL_MAC_ADDR?
+
+Neither branch of virtnet_send_mac_address() in drivers/net/virtio_net.c runs
+in that case, and the function returns 0. virtnet_set_mac_address() then
+commits the new address:
+
+	ret = virtnet_send_mac_address(vi, addr->sa_data);
+	if (ret)
+		goto out;
+
+	eth_commit_mac_addr_change(dev, p);
+
+The device was never told about the new dev->dev_addr.
+virtnet_rx_mode_work() doesn't compensate, since it fills the unicast table
+only from the secondary addresses:
+
+	netdev_for_each_uc_addr(ha, dev)
+		memcpy(&mac_data->macs[i++][0], ha->addr, ETH_ALEN);
+
+Can a device that enforces its unicast filter then drop packets sent to the
+new address? The code before this refactor had the same two conditions and
+the same silent success.
+
+[ ... ]
+
+> @@ -5813,13 +5822,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+>  
+>  	virtio_device_ready(vdev);
+>  
+> -	if (netif_running(vi->dev)) {
+> -		rtnl_lock();
+> +	rtnl_lock();
+> +
+> +	virtnet_send_mac_address(vi, vi->dev->dev_addr);
+
+[Severity: Medium]
+Should virtnet_restore_up() in drivers/net/virtio_net.c check the return
+value here?
+
+virtnet_send_command() returns false if virtqueue_add_sgs() fails, if the
+kick fails, or if the device doesn't answer VIRTIO_NET_OK. The helper then
+returns -EINVAL, which is dropped, so the interface is still opened and
+attached and restore reports success.
+
+If VIRTIO_NET_CTRL_MAC_ADDR_SET fails after the reset, can the device keep
+its default MAC address while dev->dev_addr holds the user's address? That
+would leave unicast packets being dropped after resume, with only the
+dev_warn() to show for it.
+
+Nothing appears to retry later. virtnet_open() doesn't program the primary
+address, and virtnet_rx_mode_work() sends only promisc, allmulti and the
+secondary address table.
+
+The other senders treat this failure as an error: virtnet_set_mac_address()
+doesn't commit the address, and virtnet_probe() returns -EINVAL.
+
+If continuing after a failure is intended, could a short comment at this call
+say so?
+
+> +
+> +	if (netif_running(vi->dev))
+>  		err = virtnet_open(vi->dev);
+
+[Severity: High]
+This is a pre-existing issue, but the suspend-side counterpart of this check,
+virtnet_freeze_down() in drivers/net/virtio_net.c, still tests
+netif_running() before taking RTNL:
+
+	if (netif_running(vi->dev)) {
+		rtnl_lock();
+		virtnet_close(vi->dev);
+		rtnl_unlock();
+	}
+
+Can a concurrent close make virtnet_close() run twice? Network namespace
+cleanup runs on netns_wq, which isn't freezable, so it can overlap with
+suspend:
+
+freeze path                           netns cleanup
+virtnet_freeze_down()                 default_device_exit_batch()
+                                        rtnl_lock()
+  netif_running() is true
+  rtnl_lock() waits
+                                        netif_close()
+                                          __dev_close_many()
+                                            virtnet_close()
+                                        rtnl_unlock()
+  virtnet_close()
+    virtnet_disable_queue_pair()
+
+The first napi_disable() leaves NAPIF_STATE_SCHED and NAPIF_STATE_NPSVC set,
+and napi_disable_locked() in net/core/dev.c has no timeout:
+
+	while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
+		usleep_range(20, 200);
+		val = READ_ONCE(n->state);
+	}
+
+Would the second call then never return, with RTNL held?
+
+The opposite order also looks like a problem. virtnet_freeze_down() leaves
+__LINK_STATE_START set after closing the device, and __dev_close_many() calls
+ndo_stop even when the device is detached.
+
+If the cleanup work closes the device after remove_vq_common() has run, does
+virtnet_close() walk the already freed vi->rq and vi->sq?
+
+Taking RTNL before the netif_running() check and holding it through
+netif_device_detach() would close the first window. The second case would
+also need virtnet_close() to skip a device that isn't present.
+
+> -		rtnl_unlock();
+> -		if (err)
+> -			goto err_destroy_pools;
+> -	}
+> +	rtnl_unlock();
+> +	if (err)
+> +		goto err_destroy_pools;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but what state is the device left
+in when virtnet_restore_up() fails, here or earlier in init_vqs() or
+virtnet_create_page_pools()?
+
+virtnet_restore() in drivers/net/virtio_net.c just returns the error. The
+netdev stays registered, with __LINK_STATE_START set if it was running, and
+the driver stays bound.
+
+virtnet_free_queues() has freed the queue arrays without clearing the
+pointers:
+
+	kfree(vi->rq);
+	kfree(vi->sq);
+	kfree(vi->ctrl);
+
+If the interface was up and is then set down, does virtnet_close() use the
+freed vi->sq and vi->rq?
+
+__dev_close_many()
+  virtnet_close()
+    virtnet_disable_queue_pair(vi, i)
+
+Device removal looks affected as well. virtnet_freeze() has already called
+virtnet_cpu_notif_remove(), and virtnet_remove() calls it again
+unconditionally:
+
+virtnet_remove()
+  virtnet_cpu_notif_remove()
+    __cpuhp_state_remove_instance()
+      hlist_del()
+
+Can this second hlist_del() dereference the list poison left by the first
+one? If execution got past that, remove_vq_common() would use the freed queue
+arrays and free them again.
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223093744.5708-1-yanhaishuang%40cmss.chinamobile.com
