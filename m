@@ -1,68 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798407336;
-	b=ZpusY3gmMMhGk0YIHlikINakvrjNm604e2wJRrNLQOaPBGL9psD8yJ4IZwUp1pnDrUSa
-	 vEwfyIGe6uciu0DrOkYzCm3+wSXHeJk8KeDzIYHIgPWpW4sQWNNel+O2xJbRBoo7aJDGE
-	 ILPjURK0HmTtXY9whGN8fWVOJ+HZpXcPxLIoa2WCDW2M7/EnPeMvy3Fl8AVeDzN0yTvl7
-	 ALzT/ciuOWy0IQzpIUKgb5HMG7aSBhJ6bJHNCQZdxT4VTDpDA5c9Wx5ZVMKDEdrspymSK
-	 GhLGjeqZhFJ3FKetMAuvj18b3zuLoo5MAT5OieSUP5X/ZHJUl66MZ4AcMZNsHEHVYjw==
+	t=1798412465;
+	b=LeUZ+Up9zJUT0C79LQLcyj2GKyo2e2snwGPZ81X9W4xq7DbBn/bya7zP3ORriOfFnEqy
+	 o6Shyig2hF4yWwvu6zSvY3lyyW/46Q+iYOoFhhz2+4o7ldAqKxTL9MgiZBpx8fpJ7cjp+
+	 1pxMDU4/I/QmnMdPovnVj2I334Tem251eFE5ZVeBRLV05d6HqJY3TvwnDxo1h3JlzXCn5
+	 vdYEZGE7HhOjbAqCUDY/nzyaniKC2BW178YDBmF0aDK/5+Gm7Vllz9xvyxbgLz5AoSyqD
+	 lM67Jqa3W9ToSFFDpgKb++82PDxPvrG/jC56fckqWE9S+ItXdAurlB6q4oRh6IEkE1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798407336;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PYNkb0073JTIcO83/ZneBGylXfgYuvgz6Fdm1K6FAp8=;
-	b=AZTbT+CMnKZxgDKlr7j1cxPinm5flgE+q8sfpc7Wn8za3+QSbu4A7ddq5F32KdaNYcBk
-	 Fd++0MHzFe8zjkzcxQNlLc0n6U/TRglJSi9SNUyYhBTsaJ1Fio+yDoq137GrufXRO8Gt0
-	 l+1Rv4m2ebqdNFW2Z3GvRFCThcPrpvnZtmHHqkzeFju65KVBo1lB2mBYPHoKGyGEA/rD8
-	 Pq/Z4sCjDQfIbUT8+QVymWMDu1RfI2YZkWnc87QA1gQsCpQD9FP4r9ksh9R4rqgyfu4r1
-	 bvS6Q9DXIfJjbyBSoZjWrMxFa2I+Vy21emRWvrUySUqPeq0lAuhxG2sNCa6UlB4jpqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798412465;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=895eZdkaVFBfrxhwDFkLrLlspB9JYbWzxxt8Dp3wo54=;
+	b=wcYybatZqA7Nj1RTjKZEDNSbErmeGqHUhHhSVIufC6foBZoeJ3ZMks3LJSXwNL6dYBYO
+	 QHlC57i1uN1+Uh87guvNPnkfDcWGXN79xUjEHpw0yps3Kgl6eoNrqTq3tlliYj0uGhCTd
+	 uBkczQ6VxytzzpfyD4JMt3SXLEMOjIKuELDsxmrWZF/Bs1usfHadcsQKXyYvgpugFAnfy
+	 nM4ytnvWa1/PYoIx1jWgZWmWUo2HR+C+IHyUQl24aS9PcPVuI5zNsvkN91Tt2hbKIXBBT
+	 O7EHkgjGxJEsQpwVfFeU9vy5wHs96Q1tR+op6Z0qBI248hJYIPPmu1NbtzPbIpJCHkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwfrCNDR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kP/MiUHV";
+	arc=none smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBB6606A31F;
-	Sun, 27 Dec 2026 21:35:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71FE606A31F
+	for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 23:01:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E71FE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwfrCNDR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 592851F000D9;
-	Sun, 27 Dec 2026 21:35:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798407336;
-	bh=PYNkb0073JTIcO83/ZneBGylXfgYuvgz6Fdm1K6FAp8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AwfrCNDRbgM575zJXrMDE2HNbeQkd5lzop/StSedEGdyi31K43Htho6ZNpWnQoSYc
-	 T/tXfehbNT+tXgvFDRRaB5ctmewfuPMP1xEnPaCGSvA+NH01GLgHsQzYP286SG2JBk
-	 Cr0K5KALUmylYfW1dPKbWpHkLed+3e70PeUzssF2hdGFpcuM7GQU/L2XmLQP4ui7BC
-	 R0Ixz1ljP6VqFejvTZXuVxw7nZacEDg3J0uOJH3wJzs5i1dbtMakuB/hPRQ82B1wlT
-	 aDadsfKAgU4q6fc2Eb3cZ+6ztx9tsBljg892Um+S9kd6klCfeMtL4LJMkKptVoLZ06
-	 pFO7yJJMsz2kA==
-Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
- confusions in 14 subsystems
-From: netdev-bot+sashiko@kernel.org
-To: juanagusnicco@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, pablo@netfilter.org, fw@strlen.de,
- razor@blackwall.org, idosch@nvidia.com, daniel@iogearbox.net, ast@kernel.org,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, aconole@ovn.org,
- echaudron@ovn.org, i.maximets@ovn.org, jhs@mojatatu.com, jiri@resnulli.us,
- horms@kernel.org, phil@nwl.cc, john.fastabend@gmail.com, sdf@fomichev.me,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- netdev@vger.kernel.org, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, bridge@lists.linux.dev, bpf@vger.kernel.org,
- dev@openvswitch.org, sd@queasysnail.net, andrew+netdev@lunn.ch,
- steffen.klassert@secunet.com, herbert@gondor.apana.org.au
-Date: Sun, 27 Dec 2026 21:35:33 +0000
-Message-ID: <179840733390.179043.6748724113713380943@kernel.org>
-In-Reply-To: <20261223212209.39051-1-juanagusnicco@gmail.com>
-References: <20261223212209.39051-1-juanagusnicco@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kP/MiUHV
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c568ad69ddso3367856e87.3
+        for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 15:01:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798412463; x=1799017263; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=895eZdkaVFBfrxhwDFkLrLlspB9JYbWzxxt8Dp3wo54=;
+        b=kP/MiUHVCwjTdm8NM90hycVZM6JhEA52GbR1iz9foz8bNrxgfTv53JSoM3BN+C7zdu
+         k/uWphCBSDlb9WaUNusXizRkhwB8ihumNjqVjkLEG08D0MURCEn+23iV9t18HEfr5eJB
+         m7s4riN/h2tRLioXk4qMV+7KslOIjUff56p4Xo5ucXaJKv1/QxTNHegIe3RC0TPxlwZA
+         3fynQNWAYa7S94SqvPRMJUSuwEidY6Oey3zF1DGeV3A58Kyvs6XCdb0hi+Shm0tuhbGu
+         DWOaIZudksv0JR0qPHWGgpkI7CDU8ifYP7KaLFjjifAwIoAt3nqaenpXMUnXMFGVxfKT
+         oK9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798412463; x=1799017263;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=895eZdkaVFBfrxhwDFkLrLlspB9JYbWzxxt8Dp3wo54=;
+        b=wRDusCr/vZPjcI0306OXvD5hastmsMwWjNKkWPN6VYObGzxxt7ZGBQVc7OuAMK2w7c
+         23gjVwb5fnoEzVxALsUw/ImxzBbPVmqkFRxkWVq+Z9vk47KVUVXgPEhT0cQaumPOdRmA
+         HmqL+iyOxNjPquWJWjeGQhevT2B2XHH6+jTqg7GSvK3FWcbHhrQKRHPsxpKrI80AxHiM
+         eXYL3HPoXB5sySzHIiDkr2hqLQhJWOpXQy00enfFZ/x/htZGr68YNuTCWKOUrtMrYY1v
+         /dQ6zRGcYxIflH5UUQwtdSqZf+uQu1EKJTFywgmQ5BvhA6QzW00De1dzmgpOFu/iTns8
+         A6WQ==
+X-Forwarded-Encrypted: i=1; AL+hErHyJjl4WAXP6MXXUF1vg61PE+f1W46jb/0ta1J+CkMbZHTRiEnSGQDVq/g6i21z31YZQAc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9V44chO0ARPlvP709e47W46ikjZLpiOousWB/Nh0O6MZAfay1
+	EdohkQ/gIMf5wRKaPt40VObQB3o0joyB+mQ//7iwHTjzNwRhewW/+Ltb
+X-Gm-Gg: AZFdTZeiZ1f3f+A3CVdxtsMz28VpWFxueLqzwlwMA9bBWZ+uCJhSG8YJyOUHo+qYBlJ
+	FosKY0YWTFXH14aJqsC8eXeH5ThboH64wgjbtLEDZi+YdUze5+JOu5t4sKHhGLBs7kbPBgGKykj
+	zPd+yZdrcngq77KBadtVUvXy4qCz+gS6tE72r3wJACxY/ZKdfDyBCvw8XphcwXiuEY1eKC3M4qh
+	pA1ciddKSKZSX2Qx9oJgFH7e7MoRerA2Z/YtLsC4pRbfUQ/IN6iek4KBaLJdNkeql9YKMicBnXW
+	4rKMJwcTdgD+Av1r8mUX/e4fpAnjJFkrGDBz1ybRb6AwrIwvGaZMLGBCnVnsEJ3jIaVX1oekQuX
+	OM9yS6wiJzqdWbKc1QzmECVRQuRyp2K3+k/avRtQLwTtS6sdzAVVvLGShLC15pQ7KlPiviypLJi
+	1/JVfXBmr4BT4VhUDkN3b5AJ1bWUebr/qgM+Ib6t7N3bsGZHduNkt8KuSd6bJdZ+r1NZZYRsBbL
+	BIkPp5p6mO1rk9FGFvkci304xY/MZnMO7FQI4keXZ+lStZCEakQdebah9ljfUm3ps0S4OB6agxv
+	aypFHO47Jy5BlVIchEhKfmdxy1bCiWKarCn11Hg1gFsKPJiKHGEoWWZWcth68TeMD4ox0OVOyVt
+	ERUB05dP785mavSjsy4G8RbIqSz9g5GWuoTcGm8vad1M854292pI7qoA=
+X-Received: by 2002:a05:6512:3c91:b0:5c5:cfe1:37f1 with SMTP id 2adb3069b0e04-5c5cfe13e23mr2106452e87.62.1798412462749;
+        Sun, 27 Dec 2026 15:01:02 -0800 (PST)
+Received: from localhost.localdomain ([104.167.196.105])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea270e8sm4896445e87.82.2026.12.27.15.00.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 15:01:02 -0800 (PST)
+From: Ichimoku Kagenou <elmokinghamae259@gmail.com>
+To: Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ichimoku Kagenou <elmokinghamae259@gmail.com>,
+	bpf@vger.kernel.org,
+	dwarves@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>
+Subject: [BUG/PERF] libbpf: btf__dedup() approaches O(N^2) on Rust enums (+ ~9% in discarded pr_debug)
+Date: Sun, 27 Dec 2026 18:00:45 -0500
+Message-ID: <20261227230048.7236-1-elmokinghamae259@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,303 +105,173 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 3 · Medium: 1 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] SRv6 End.DX2 still transmits packets with a wrong-family route.
-- [High] SRv6 End.DX4 still runs IPv4 netfilter hooks on an skb that
-  carries an IPv6 route.
-- [High] skb_dst_drop_wrong_family() can be bypassed with an in-band VLAN
-  tag.
-- [Medium] The permanent changelog does not say that the fix is partial.
-- [Low] The commit message does not describe one concrete failure.
-- [Low] The commit message says the receive-side check is done "once for
-  every received packet, in __netif_receive_skb_core()".
-
---
-
-net: drop wrong family routes to fix 43 type confusions in 14 subsystems
-
-This commit adds skb_dst_drop_wrong_family(), which drops a route whose
-address family does not match skb->protocol. It calls the helper from
-__netif_receive_skb_core() and from a number of other sites that change
-skb->protocol.
-
-Link: https://github.com/agusnicco/very-confused [1]
-
-> 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
-> HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
-> and ovpn.
->
-> I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
-> kernel BUG [1]. An unprivileged user can reach 36 of them through a
-> user namespace. There are both reads and writes.
-
-[Severity: Low]
-This isn't a bug, but could the commit message describe at least one
-concrete failure?
-
-It gives totals and a list of subsystems, but it does not name a function
-that misreads the route, a call path or a sanitizer splat. The supporting
-evidence is behind an external link, with the reproducers in a password
-protected zip.
-
-MACsec, batman-adv, rmnet, IPsec and ovpn are listed but have no hunk of
-their own. Is the check in __netif_receive_skb_core() in net/core/dev.c what
-covers them?
-
-Would it be possible to add one trimmed representative splat with its call
-path, plus a short reason for each call site outside
-__netif_receive_skb_core()?
-
-> Fix this by dropping a route whose family does not match the packet's
-> type. Do it once for every received packet, in __netif_receive_skb_core(),
-> and wherever the type changes on a path that can send the packet without
-> going through there.
-
-[Severity: Medium]
-Should the changelog say that this fix is partial? The text above reads as if
-every such path is covered, but the notes below the --- separator say:
-
-    There are more bugs of this class that need special logic to
-    fix and this does not address. [...] I know of
-    8 more that need about 6 patches.
-
-git am discards those notes, so the permanent commit message will not mention
-the known remaining cases.
-
-Could the message state that known instances remain, narrow the "wherever the
-type changes" wording, and name the remaining cases at least by subsystem?
-Alternatively, could the remaining fixes be posted in the same series?
-
-> diff --git a/include/net/dst_metadata.h b/include/net/dst_metadata.h
-> index 02fffbb850998..8c223b1f7eb68 100644
-> --- a/include/net/dst_metadata.h
-> +++ b/include/net/dst_metadata.h
-> @@ -97,6 +97,29 @@ static inline bool skb_valid_dst(const struct sk_buff *skb)
->  	return dst && !(dst->flags & DST_METADATA);
->  }
->  
-> +/* Drops a route of the other IP family, which the packet got before its type
-> + * changed. Call this after setting skb->protocol.
-> + */
-
-[Severity: High]
-Does SRv6 End.DX2 also need to drop its route? input_action_end_dx2() in
-net/ipv6/seg6_local.c sets skb->protocol from the inner Ethernet header and
-transmits directly:
-
-	skb->dev = odev;
-	skb->protocol = eth->h_proto;
-
-	return dev_queue_xmit(skb);
-
-decap_and_validate() does not drop the outer IPv6 seg6local route, so it is
-still attached here. This path does not go back through
-__netif_receive_skb_core() and does not call the new helper.
-
-If the inner frame is IPv4 and odev keeps the dst, as gretap does through
-netif_keep_dst(), can the tunnel transmit code then use the rt6_info with an
-IPv4 packet?
-
-For a gretap device without a remote, ip_tunnel_xmit() in
-net/ipv4/ip_tunnel.c does:
-
-	} else if (payload_protocol == htons(ETH_P_IP)) {
-		rt = skb_rtable(skb);
-		dst = rt_nexthop(rt, inner_iph->daddr);
-
-With a fixed remote, the stale route is used for the PMTU update instead:
-
-tnl_update_pmtu()
-  skb_dst_update_pmtu_no_confirm()
-    ip6_rt_update_pmtu()
-      __ip6_rt_update_pmtu()
-
-Can __ip6_rt_update_pmtu() then parse the non-IPv6 frame as an ipv6hdr, and
-insert a route exception for addresses made of sender-chosen bytes?
-
-The outer route has no meaning after End.DX2 decapsulation. Would an
-unconditional skb_dst_drop(skb) before dev_queue_xmit() work here? That would
-also cover VLAN-tagged and non-IP inner frames.
-
-This comes from reading the code and was not reproduced.
-
-> +static inline void skb_dst_drop_wrong_family(struct sk_buff *skb)
-> +{
-> +	const struct dst_entry *dst = skb_dst(skb);
-> +	unsigned short family;
-> +
-> +	/* The bridge gives IPv6 packets a fake IPv4 route on purpose */
-> +	if (!dst || dst->flags & (DST_METADATA | DST_FAKE_RTABLE))
-> +		return;
-> +
-> +	if (skb->protocol == htons(ETH_P_IP))
-> +		family = AF_INET;
-> +	else if (skb->protocol == htons(ETH_P_IPV6))
-> +		family = AF_INET6;
-> +	else
-> +		return;
-
-[Severity: High]
-Can an in-band VLAN tag bypass this check? skb_dst_drop_wrong_family() looks
-at raw skb->protocol and keeps the route for ETH_P_8021Q and ETH_P_8021AD.
-
-ip_tunnel_xmit() in net/ipv4/ip_tunnel.c and ip6_tnl_xmit() in
-net/ipv6/ip6_tunnel.c choose how to interpret the route with a helper that
-skips VLAN tags:
-
-	payload_protocol = skb_protocol(skb, true);
-
-Several of the patched sites can leave a VLAN type in skb->protocol. For
-double-tagged frames, key_extract() in net/openvswitch/flow.c does this right
-before the new call, which then does nothing:
-
-	if (key->eth.cvlan.tci & htons(VLAN_CFI_MASK))
-		skb->protocol = key->eth.cvlan.tpid;
-
-In create_stripped_skb_hsr() and prp_fill_rct() in net/hsr/hsr_forward.c,
-h_proto is the VLAN type when frame->is_vlan is set. skb_vlan_untag() and
-__skb_vlan_pop() remove one tag, so a QinQ frame still has a VLAN type
-afterwards.
-
-If such a frame reaches a tunnel device without a remote that keeps the dst,
-is the wrong family route still misread?
-
-For inner IPv4 with an IPv6 route, ip_tunnel_xmit() applies skb_rtable() to an
-rt6_info.
-
-For inner IPv6 with an IPv4 route, ip6_tnl_xmit() can get an ARP neighbour
-with a 4-byte key and copy 16 bytes from it:
-
-	addr6 = (struct in6_addr *)&neigh->primary_key;
-	...
-	memcpy(&fl6->daddr, addr6, sizeof(fl6->daddr));
-
-Could the helper determine the protocol in the same VLAN-aware way as these
-consumers, or drop non-metadata routes when the type is a VLAN type?
-
-The mismatch is visible in the code, but an end-to-end trigger was not run.
-
-> +
-> +	if (unlikely(dst->ops->family != family))
-> +		skb_dst_drop(skb);
-> +}
-
-[ ... ]
-
-> diff --git a/net/bridge/br_netfilter_hooks.c b/net/bridge/br_netfilter_hooks.c
-> index e15355ff215a7..30fa7b5c3e639 100644
-> --- a/net/bridge/br_netfilter_hooks.c
-> +++ b/net/bridge/br_netfilter_hooks.c
-> @@ -535,6 +535,7 @@ static unsigned int br_nf_pre_routing(void *priv,
->  	nf_bridge->ipv4_daddr = ip_hdr(skb)->daddr;
->  
->  	skb->protocol = htons(ETH_P_IP);
-> +	skb_dst_drop_wrong_family(skb);
->  	skb->transport_header = skb->network_header + ip_hdr(skb)->ihl * 4;
->  
->  	NF_HOOK(NFPROTO_IPV4, NF_INET_PRE_ROUTING, state->net, state->sk, skb,
-
-[Severity: High]
-br_nf_pre_routing() now drops the wrong family route before entering this
-hook. Does SRv6 End.DX4 have the same problem on its way into the same hook?
-
-When nf_hooks_lwtunnel_enabled is set, input_action_end_dx4() in
-net/ipv6/seg6_local.c does this with the outer seg6local rt6_info still
-attached:
-
-	skb->protocol = htons(ETH_P_IP);
-	skb_set_transport_header(skb, hdrlen);
-	nf_reset_ct(skb);
-
-	if (static_branch_unlikely(&nf_hooks_lwtunnel_enabled))
-		return NF_HOOK(NFPROTO_IPV4, NF_INET_PRE_ROUTING,
-
-The route is dropped only later, in input_action_end_dx4_finish().
-
-With an nft "rt ip nexthop" expression in that hook, nft_rt_get_eval() in
-net/netfilter/nft_rt.c checks the hook family but not dst->ops->family. Can
-it then read the rt6_info as a struct rtable?
-
-	*dest = (__force u32)rt_nexthop(dst_rtable(dst),
-					ip_hdr(skb)->daddr);
-
-With an nft reject rule, nf_send_reset() in
-net/ipv4/netfilter/nf_reject_ipv4.c accepts any valid non-metadata dst and
-then tests:
-
-	if (skb_rtable(oldskb)->rt_flags & (RTCF_BROADCAST | RTCF_MULTICAST))
-		return;
-
-On 64-bit little-endian, rt_flags overlays the upper half of the rt6_info from
-pointer. Can the reset be silently skipped because of that? The path
-nf_send_unreach()->icmp_send() looks similar.
-
-Calling the new helper before the hook would not work here, because
-input_action_end_dx4_finish_nf() frees the packet if the seg6local dst is
-gone:
-
-	if (unlikely(!seg6_local_skb_has_lwtstate(skb))) {
-		kfree_skb(skb);
-		return -EINVAL;
-	}
-
-Could the seg6local state be carried another way, or the route replaced before
-the hook runs?
-
-This comes from reading the code and was not reproduced.
-
-[ ... ]
-
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index c28fc8e415edb..1da38baaa92b5 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-
-[ ... ]
-
-> @@ -6299,6 +6300,9 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
->  
->  	__this_cpu_inc(softnet_data.processed);
->  
-> +	/* A device may have changed the type of a packet that has a route */
-> +	skb_dst_drop_wrong_family(skb);
-> +
-
-[Severity: Low]
-This isn't a bug, but the commit message says:
-
-    Do it once for every received packet, in __netif_receive_skb_core()
-
-The call is below the another_round label in __netif_receive_skb_core(), so
-isn't it run once per receive round instead?
-
-The same packet jumps back to that label when sch_handle_ingress() sets
-another, when vlan_do_receive() succeeds, and when an rx_handler returns
-RX_HANDLER_ANOTHER.
-
-The quoted costs of 4 and 17 extra instructions would then be per execution
-and not an upper bound per packet, for example with VLAN devices or
-rx_handler-based upper devices.
-
-The placement looks reasonable, since the protocol can change between rounds.
-Could the wording and the performance note say "once per receive round"?
-
->  	if (static_branch_unlikely(&generic_xdp_needed_key)) {
->  		int ret2;
->  
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223212209.39051-1-juanagusnicco%40gmail.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hi,
+
+While profiling pahole's BTF encoding on multi-CU Rust objects
+(rustc 1.101.0, pahole 23e59e8 synced with libbpf mainline via
+028149b, 2026-10-02), I hit two bottlenecks inside libbpf's
+btf__dedup() that may matter as Rust BTF support moves forward.
+(I haven't re-tested on top of the Dec 23 libbpf sync posted to
+dwarves@, so line numbers below are from 028149b.)
+
+1. O(N^2) bucket scans in btf_dedup_struct_types()
+
+btf_hash_common() (btf.c:4565) hashes name_off, info, and size, and
+btf_hash_struct() (btf.c:4737) adds member name_off and offset while
+deliberately excluding referenced type IDs (since they may not be
+deduped yet).
+
+For Rust enums, each monomorphization generates nested
+DW_TAG_structure_type entries sharing the same short variant names
+(e.g. Some, None, Ok, Err, One, Pair, Named), field names, and
+offsets.  When many structs share the same name/size/field layout,
+each new candidate does a linear scan of the growing bucket ->
+overall cost approaches O(N^2) for that name class.
+
+Note that pahole already emits these inner structs in BTF today
+(before DW_TAG_variant_part encoding lands): on the larger test
+object below, the deduped BTF contains 97,309 types (92,174 STRUCT,
+0 UNION).
+
+Scaling a synthetic multi-CU Rust corpus 4x (8 CUs x 160 types/fns ->
+16 CUs x 320 types/fns; pahole built with -O2 -g
+-fno-omit-frame-pointer):
+
+  big_merged.o   (~239,712 DIEs, 11 MB):
+    btf-default:  0:00.44 wall,  26,896 KB max RSS
+    btf-merge:    0:00.45 wall,  77,180 KB max RSS
+    (perf record: 1,691,126,309 cycles)
+
+  huge_merged.o  (~958,144 DIEs, 41 MB):
+    btf-default:  0:05.67 wall,  90,640 KB max RSS
+    btf-merge:    0:05.70 wall, 199,160 KB max RSS
+    (earlier btf-merge perf run: 0:05.31 wall, 199,120 KB max RSS,
+     20,259,965,085 cycles)
+
+A 4x increase in DIE count produces ~12x more cycles and ~12-13x
+wall time, regardless of --btf_features=force_cu_merging.  In the
+huge_merged.o flat perf profile (~11K samples, -F 1999):
+
+  32.99%  btf_dedup_is_equiv        (~0.46B -> ~6.68B cycles, ~14.5x)
+  13.19%  btf_shallow_equal_struct  (~0.16B -> ~2.67B cycles, ~16.8x)
+  10.30%  btf_type_by_id (+2.29% @plt)
+   8.29%  btf__dedup
+   4.81%  btf__str_by_offset
+   1.33%  btf__type_by_id
+   1.02%  btf__name_by_offset@plt
+
+Those dedup symbols account for ~74% of total cycles.  Surviving
+duplicate STRUCT names after dedup in huge_merged.o:
+
+  10240 One, 10240 Pair, 10240 Named, 5120 Some, 5120 Ok
+  (Empty collapsed to 7, None to 6)
+
+Caveat: this corpus is synthetic, and all Mod<M>Type<K> structs share
+a 16-byte layout, which exaggerates bucket collisions compared to
+mixed real-world crates.  Still, common layouts such as Option<&T>,
+Option<u64>, or Result<T, Error> will typically share the same short
+names, field names, sizes, and offsets in real Rust code.
+
+2. ~9% spent in discarded pr_debug() calls
+
+In the same huge_merged.o flat profile (-F 1999, default log level):
+
+   4.77%  libbpf_print
+   2.33%  __base_pr
+   2.08%  __errno_location
+
+Combined, print-related symbols account for ~9% of cycles; the
+callgraph capture (-F 499) shows libbpf_print (4.01% total) almost
+exclusively under btf_dedup_is_equiv (3.83%), matching btf.c:5466:
+
+  pr_debug("%s '%s' size=%u vlen=%u cand_id[%u] canon_id[%u] "
+           "shallow-equal but not equiv for field#%d '%s': %d\n", ...)
+
+Because libbpf has no global "debug disabled" flag, custom callbacks
+registered via libbpf_set_print() must still receive LIBBPF_DEBUG
+messages since level filtering lives inside the callback itself.
+However, when the default __libbpf_pr == __base_pr is active (as in
+pahole without -V) or __libbpf_pr == NULL, __base_pr (libbpf.c:238)
+simply checks level > min_level and returns 0, after callers have
+already paid for entering variadic libbpf_print(), errno save/restore
+(__errno_location), va_start, and the indirect call.
+
+A fast path in __pr() (libbpf_internal.h:168) before calling
+libbpf_print() — skipping only when __libbpf_pr == NULL or when
+__libbpf_pr == __base_pr and the cached effective log level (honoring
+LIBBPF_LOG_LEVEL) excludes the message level — could avoid this
+overhead without changing behavior for custom loggers.
+
+Reproducer (tested with bash; not tested with fish, kitty, or other
+shells/terminals; override pahole binary via PAHOLE=/path/to/pahole):
+
+python3 -c '
+import concurrent.futures as cf, os, pathlib, subprocess as sp
+import tempfile, time
+pahole = os.environ.get("PAHOLE", "pahole")
+for ncu, nt in ((8, 160), (16, 320)):
+    d = pathlib.Path(tempfile.mkdtemp(prefix=f"btf_{ncu}x{nt}_"))
+    def build(m):
+        s = (
+            "#![allow(dead_code,unused_variables,"
+            "non_camel_case_types)]\n"
+            "#[repr(C)] pub struct Alpha<T,U>(pub T,pub U);\n"
+            "#[repr(C)] pub struct Beta<T,const N:usize>"
+            "{pub val:T,pub buf:[u64;N]}\n"
+            "pub enum Payload<A,B>"
+            "{Empty,One(A),Pair(A,B),Named{tag:u32,val:B}}\n"
+            "#[repr(C)] pub struct Node<A,B,const N:usize>{\n"
+            "pub meta:Beta<A,N>,pub opt:Option<Alpha<A,u32>>,\n"
+            "pub res:Result<B,u64>,pub pay:Payload<A,B>,"
+            "pub flag:bool}\n"
+            "impl<A,B,const N:usize> Node<A,B,N>{\n"
+            "#[inline(never)] pub fn score(&self,k:u64)->u64{\n"
+            "let a=match &self.opt{Some(_)=>1,None=>0};\n"
+            "let b=match &self.res{Ok(_)=>2,Err(e)=>*e};\n"
+            "let c=match &self.pay{Payload::Empty=>0,"
+            "Payload::One(_)=>1,Payload::Pair(_,_)=>2,"
+            "Payload::Named{tag,..}=>*tag as u64};\n"
+            "k.wrapping_add(a+b+c+self.meta.buf[0])}}\n"
+        )
+        s += "".join(
+            f"#[repr(C)] pub struct Mod{m}Type{k}"
+            "{pub f0:u64,pub f1:u32,pub f2:u16,pub f3:u8}\n"
+            for k in range(nt)
+        )
+        s += "".join(
+            f"pub fn fn_{m}_{k}(p:&Node<Alpha<Mod{m}Type{k},"
+            f"Beta<Mod{m}Type{(k+17)%nt},{(k%6)+1}>>,"
+            f"Payload<Mod{m}Type{(k+17)%nt},Mod{m}Type{k}>,"
+            f"{(k%6)+1}>)->u64{{p.score({k})}}\n"
+            for k in range(nt)
+        )
+        rs, obj = d / f"cu_{m}.rs", d / f"cu_{m}.o"
+        rs.write_text(s)
+        sp.check_call([
+            "rustc", "--edition", "2021", "--crate-type=lib",
+            "--emit=obj", "-C", "debuginfo=2", "-C", "opt-level=0",
+            str(rs), "-o", str(obj),
+        ])
+        return str(obj)
+    with cf.ThreadPoolExecutor() as ex:
+        objs = list(ex.map(build, range(ncu)))
+    merged = str(d / "merged.o")
+    sp.check_call(["ld", "-r", *objs, "-o", merged])
+    t0 = time.monotonic()
+    sp.check_call([
+        pahole, f"--btf_encode_detached={d}/out.btf", merged,
+    ])
+    print(f"{ncu}x{nt}: {time.monotonic()-t0:.2f}s ({d})")
+'
+
+I haven't prototyped a hash change for btf_hash_struct() since any
+extra field hashing has to preserve FWD -> STRUCT/UNION compatibility
+and unresolved type IDs, so I wanted to report the data first and ask
+whether this is worth addressing in libbpf (along with a fast path
+for the default __base_pr / NULL logger).
+
+Best regards,
+Ichimoku Kagenou
