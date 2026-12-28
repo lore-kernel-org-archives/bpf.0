@@ -1,45 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498537;
-	b=NA2ItUGljl2sWGmnUE0MrT0U5Auf7k5oePZnEPt+TGyFu8MN34oPYSeWaSUfRv0XZNdO
-	 ppGPM8os8qz3Tu450js1KDP2vjRs6n65YUuE4WIoNzzBfLmpwEGg9+UR+022lqrfqZIcu
-	 P7Ae388IMChok5EADbGhOrIys6YkTFBdZ+jHywdrqpcUIH7IIDCRNJW5nQnCxh+VYXgE5
-	 +VjwbbvOE5Ma0j1W3Xl4IHwVNiZ6vvFAGy46hNdAYW3wr/FitqeXuzF3o48TPmC2yvMBV
-	 LaQJADGTbshvU8J0heFh1QQ37RSCVxtSyKA3TvUHi0FaaKYAAAY0q1o00rL0+FgkK9w==
+	t=1798498617;
+	b=5mpsA5s+UMklqB5ml9bMXY5gI/1mBT0xKlQBgsSJyxP21pJg3ErBcqw3aBOl+udyX+Nm
+	 oh8Z/AEX+8WfUR/y3ybKItRmuHJ8ttzb1+XWf6SNkLHYxpfKbS26ekCsEEav2zMcTjjpK
+	 34VnI/7b56JYLN1rMqXM2PQGkVss19no9kMc/Zdsl539lC+YRL19clBqIZHalsSen8j5k
+	 IwivEuHjpn6fzVbFQNDCOJP8xzyVp65/v755/zNZPXyABuxVNbzZmUvMHXQnQ732B/ciy
+	 Jm7sTbd6vMA4Si7bzCdQ8ILnebmOyQxt4ZZCzfvF44GjseKLKILktBnsyOUbM5hRPwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498537;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=RjCDJJzfB165MMmAFFVG8sb0EZxsC/wS+jFvOZDb+3U=;
-	b=ytpMxtQnwa6k7I4J5SAaoOrcMxNWtPKzsFzzdYwx4KDHX3hVFk6HKM266fux/m6sB18C
-	 Bz9rljG5cyajRz0TWvewCd4n+RBZqPgG5gvxQ1vnxbHCleceMKWqi/pSntMp7TFXMNdnl
-	 lgBaUyzA00OzzzBf/k2bw5t890+FdW+T54aL6e5MghTO2R8R7AJc9HpBPcOgEKIhxxQoF
-	 cUAPN3wX8E+cWDy8MPJ0uM//MZBheiTj/5rwh90K+5t5M7QXV2yYn+l3JQYbNejfKTfi6
-	 MidBboZAsSB/cPoAz+/hxxYWLWQ6T86OIs2Ow+YZYEbDN9Dd0m9rWATDrqMCPHddwdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498617;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=rZ3qsDhxsB19rKF59RttisFJqZ4RVTflG0OSa2LRxCA=;
+	b=PCbMu2DnWQyTf6kN/nsnBSyKsUf0VjqkoHmn9L/sZdRzfQk5Vnjk14qz4Xb4suM/gRiR
+	 0vKFwSlO2f2k4phsH8GHGyRaoubbkwshiJ5MeNDjAtXFKKFHy7gzcoVn8aALqJFWwGDc0
+	 EP4ULrVny5uHMFPSNtv4XH2JlVm8qcj8fgGOwOyLC/gLZT2/ybMxoPot0bkSHD9Y7BZ3K
+	 3T+MlF50kYLkGI2l52oz61r7MqCluU+xFUZrDsqeGP0YAABqJn/w4U3fcTIrVAacAuSJ+
+	 MRx9sltJSBnc5Ze7yMatgcry+1cxoMaKu/74Fvn5EZ73XJ67Lk+TNr8rjBIvbvf3X+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYmPvZ1n;
+	arc=none smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85F8606A68E;
-	Mon, 28 Dec 2026 22:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6217606A684
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 22:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6217606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A199F1F000D9;
-	Mon, 28 Dec 2026 22:55:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798498537;
-	bh=RjCDJJzfB165MMmAFFVG8sb0EZxsC/wS+jFvOZDb+3U=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=I+pKsmWzyEaxHJY42xn8+hCaevg7XGGHqTfTTlq1mBxV97nwtMdKx4E3EB+zg4Y4u
-	 elo7/3X4b6gvJ2Q07Hx0V3OIPou9FZFpZGdJcwZPoMQPdwEMEfiiu1dg8MxDl7sz+t
-	 VLf48lo+TMPnjNLmDRAiTcfr9m5A0nAIxdcYpBofRTEHR9rUBhn1PF/yUyPRbzcPMs
-	 VhZK2frVpurGiOFF4xX4mCs32nkuf/UFTyHLOtfMaAgKkXl0e7CnrVpoX/g/8wIadN
-	 EbS0zj5Knq38Xe9XrYpt12lBTxyHFfma/4gpaCYvqyV9lEQlr9Lyhx5HGQVIu3Fi2B
-	 YB5vVwla+k4PQ==
-Content-Type: multipart/mixed; boundary="===============7336091254886489896=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYmPvZ1n
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f1cbd04987so1678516e0c.0
+        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 14:56:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798498616; x=1799103416; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rZ3qsDhxsB19rKF59RttisFJqZ4RVTflG0OSa2LRxCA=;
+        b=XYmPvZ1nU/q600R+ESgz35baM5dvXYjaSNTVdapC41wL9r0c/pMYscUhnXDZUE5X77
+         Y9zmguvv3hREy9pkGBePZlzi/WPaFUxemVWiH1VZU9uUAkNsEjER0QOBxnmHGvYbRAqZ
+         0cI0E4Je/hbh+FgsPFxcs5UmrSX7fpMFlhHf12r1qQ6gQRd+vd2aiudjFPC3AlgcR65c
+         zZgg67ERZuPPhL3qpdkKGU5x1qrCzmqsq9o1XmtWPXEj+R2C5NQru8hTAhJV1EngGf5T
+         zxA/nYRi0wbdz37qveGs//1kq54Wug6ZIQ11X/j3iL09KwRKP9CXjd0hQR+U57wjHHJ0
+         desQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798498616; x=1799103416;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rZ3qsDhxsB19rKF59RttisFJqZ4RVTflG0OSa2LRxCA=;
+        b=L0JKx3O+k0PKpISbbTbc9prp31g2knf5Tz8FeC9FDzcAEGLlGtAMQ3Qlqfj4JzWNsf
+         0IoGi7o+qsr+/sTmlQn0JyAoVvxswKHjTCgTFxfNC1Xj+xtSDDQEqUDensY2s4ymlSYT
+         4Iurb6a3VpXQohoK88jgBpc/NJK9njQE4reQEVErdcgKEN2Zc7wo4EA7guytZ75xXgGE
+         kq4gihiDIHtg6OZJwcSzpnatdDj2Sx1fm4Xgva6pQIXWGPToU5s8vW1qCbTALq0Oq7MK
+         lNy87L7OxWG9ECkxz7ApXn/qTOOPS71o5W63rSPidgE6od+s3jvKMy5nG4lWG83/h51k
+         pljQ==
+X-Forwarded-Encrypted: i=1; AL+hErH/gZPYsV+vgY3zQPMOh7MWqdhbwyzUYH5XDqrXN3UMTQVLDqGvr5sj+jmpgx/F4+Qltp8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWe1na7cu1kyt8kzQ0nGmy1+AEbNovs3MkQLhn2fZYB0U/7hqJ
+	x1Unfcx9NQ6samjsypo6uHvkgM6RAufPz+OeO57bzBeqO3xrW3bM9Zv5
+X-Gm-Gg: AZFdTZeGPAJCNWjgrWj99S1YhavS7eRVKb9m/a4vO9mZzLW8XThv67Lpjc2BImc/Ior
+	R0hXI129gzE3SUTcvL9AFQaCk0o2vXXHf3ztvVMY3ME7ko1F1yAaqDBnLAzftMEFaDidrwn8NdE
+	gJEReI+bX5zeMwmmJQ8lI7sQwjOB1Yrzw+yCW6gZB/DhSZvBMP6LM2Djh1nRWT/M+BGHZhKtBNs
+	7CKNm64XnyXZk1jzwIRQZuaSZithDJdKopus2sEbEYY6s7qS48unilyc+WMYjXxeCTxu+dP2gO4
+	730T7ceChb5AdqBrPU2pxNAZr1fvlCPTF+BX7U3K85/uQopsPOb4DCDBr6dkI7UTMqPJb/ynjMa
+	Cc816tgj7sqLU411gVXRpJlhzCCvxm7XycU3wWiyacuxzqzSiDnwMI9s91UDpItrA9Q3uyjVEAi
+	IXn9dNY4+P75kOI4bff76lcEVyJj2xhgySQsTHzze/02DGHTkD6/9BHHdS75QM0oF6CTHk+bHNR
+	qPOekt05NfcTT5hJukFt5MhEy8va0yqcpULkKZ4yZrXn+4zCUV+Nu/26i1QR32QBza4TtBRkR8w
+	qVFHyks4ufStCNYOt3rWP2W6QYXPykopmw9IEAZvHSfbxk4KozXcEXptyCrmd/1up4EQ0rP0qeY
+	smacmaHrN/juRGIhdlw6tas9PR/D2Lv6OFqZbZ6V1+llHnisWKhywSjhSQZ0l90UL1UJQ60+ySA
+	==
+X-Received: by 2002:a05:6122:e225:b0:5f0:42e1:d0b3 with SMTP id 71dfb90a1353d-5f1f4b88ad3mr5645189e0c.11.1798498615695;
+        Mon, 28 Dec 2026 14:56:55 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f20cbb2595sm3457408e0c.3.2026.12.28.14.56.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 14:56:54 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 28 Dec 2026 14:56:50 -0800
+Message-Id: <DNWQJRNPT0CT.2QEBDYQEBAQBV@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Henry Qiu" <linux@cbcicada.com>, <linux-integrity@vger.kernel.org>
+Cc: "Mimi Zohar" <zohar@linux.ibm.com>, "Roberto Sassu"
+ <roberto.sassu@huawei.com>, "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>,
+ "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul Moore"
+ <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, <linux-kernel@vger.kernel.org>,
+ <linux-security-module@vger.kernel.org>, <bpf@vger.kernel.org>
+Subject: Re: [RFC PATCH] ima: measure BPF program load attempts as critical
+ data
+In-Reply-To: <20261228084816.60894-1-linux@cbcicada.com>
+References: <20261228084816.60894-1-linux@cbcicada.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,100 +106,67 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <e0d541cc336e95e9e958ed9805d5c26b3849e502e2e18d21914c1a7cd394defc@mail.kernel.org>
-In-Reply-To: <20261228221547.711994-2-utkuerol71@gmail.com>
-References: <20261228221547.711994-2-utkuerol71@gmail.com>
-Subject: Re: [PATCH bpf 1/2] bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
-From: bot+bpf-ci@kernel.org
-To: utkuerol71@gmail.com,bpf@vger.kernel.org
-Cc: linuxppc-dev@lists.ozlabs.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,hbathini@linux.ibm.com,chleroy@kernel.org,naveen@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,ritesh.list@gmail.com,sshegde@linux.ibm.com,utkuerol71@gmail.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon, 28 Dec 2026 22:55:34 +0000 (UTC)
 
---===============7336091254886489896==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Mon, Dec 28, 2026 at 12:48 AM Henry Qiu <linux@cbcicada.com> wrote:
+> bpf_prog_calc_tag() already clears map FDs when computing the program
+> tag. IMA applies the same principle when measuring instructions: it
+> hashes a copy with direct map FDs set to zero. For BTF references, zero
 
-> bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
+Nack.
+LSMs should not parse bpf insns or keep their own copy of
+bpf_prog_calc_tag(). That's a layering violation.
 
-TL;DR: Commit message only: the patch looks correct, but the claim that the
-merge could be re-added with three conditions is questionable, since some JIT
-sequences (64-bit MUL by power of two, 16-bit BPF_END) read dst_reg directly.
+> When the hook runs, IMA records the event as "bpf_load" if the policy
+> selects it for measurement. Since BPF events are critical data, the rule
+> "measure func=CRITICAL_DATA" covers them, as does the
+> ima_policy=critical_data boot option. To select only BPF events, use
 
-> bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
->
-> When an ALU instruction follows a register MOV to the same destination,
-> the powerpc32 JIT drops the MOV and lets the ALU instruction read the
-> source of the MOV directly. The check for this only looks at the opcodes
-> and the destination registers, so it also merges when that changes the
-> result. For the merge to be correct, all of these would have to hold:
->
->  - insn[i] is not a jump target. Otherwise a branch that skips the MOV
->    lands on the merged instruction and still uses the source of the MOV
->    instead of the current value of the destination.
->
->  - The source register of insn[i], if it has one, is not its destination
->    register. Otherwise it is read as an operand while it still holds the
->    value from before the dropped MOV.
->
->  - The MOV is not sign extending (insn[i - 1].off == 0). Otherwise the
->    sign extension is lost.
->
-> None of them is checked. [ ... ]
->
-> Remove the merge. This costs a register move in the cases where it was
-> correct, but the JIT does not track jump targets, so keeping it would
-> need new code that is harder to backport. It can be added back on top
-> with the three conditions above. src2_reg is now always dst_reg, it is
-> left in place to keep the fix small.
+sashiko is right about the cost.
+It hits hosts that didn't ask to measure bpf.
 
-[ ... ]
+With ima_policy=critical_data a container with a bpf token can now
+OOM the host. Every load with a new prog name adds a record, even when
+the verifier rejects the prog. IMA keeps the record and doesn't charge
+it to memcg.
 
-This isn't a bug in the code, but the changelog says the merge "can be added
-back on top with the three conditions above".  Are those three conditions
-sufficient?
+With ima_policy=tcb IMA copies and hashes the insns on every load.
+Then it finds no rule for bpf and drops the digest.
 
-Some emission sequences in bpf_jit_build_body() read dst_reg directly
-instead of src2_reg, so the old merge gave wrong results for them even when
-all three conditions hold.
+> To generate a reference value for the insn_digest field shown above, use
+> the instruction array the loader is about to submit via the bpf()
+> syscall with the BPF_PROG_LOAD command, after any relocations.
 
-For example, ALU64 BPF_MUL by a power of two:
+This digest doesn't identify the prog.
+libbpf patches CO-RE offsets and kfunc ids into the insns,
+so the same prog has a different digest on another kernel.
 
-	} else if (imm > 0 && is_power_of_2(imm)) {
-		imm = ilog2(imm);
-		EMIT(PPC_RAW_RLWINM(dst_reg_h, src2_reg_h, imm, 0, 31 - imm));
-		EMIT(PPC_RAW_RLWIMI(dst_reg_h, dst_reg, imm, 32 - imm, 31));
-		EMIT(PPC_RAW_SLWI(dst_reg, src2_reg, imm));
+Different progs can have the same digest too.
+Take an unsigned xdp prog and add one BPF_CORE_TYPE_ID_LOCAL relo:
 
-The rlwimi reads the top bits of dst_reg, not src2_reg.  For the
-straight-line sequence "r1 = r2; r1 *= 4" there is no jump target, the MUL K
-has no source register, and the MOV has off == 0, so the old check would
-still merge it.  The high word would then come out as
-(r2_hi << 2) | (old_r1_lo >> 30) instead of (r2_hi << 2) | (r2_lo >> 30).
+  bpf_check()
+    security_bpf_prog_load()   r0 = XDP_DROP; exit   <- IMA hashes this
+    bpf_check_core_relo()      r0 = XDP_PASS; exit   <- this runs
 
-The same applies to BPF_END with BPF_FROM_LE and imm 16:
+libbpf loads progs that share a subprog as entries.
+Every entry gets a record with the digest of one insn:
 
-	case 16:
-		/* Copy 16 bits to upper part */
-		EMIT(PPC_RAW_RLWIMI(dst_reg, src2_reg, 16, 0, 15));
-		/* Rotate 8 bits right & mask */
-		EMIT(PPC_RAW_RLWINM(dst_reg, dst_reg, 24, 16, 31));
+  bpf_prog_alloc_entries()
+    eattr.insn_cnt = 1;
+    entry = bpf_prog_alloc_attr(&eattr, uattr);
+    security_bpf_prog_load(entry, ...);      <- entry->len == 1
 
-rlwimi keeps the low half of the old dst_reg.  With the merge,
-"r1 = r2; r1 = le16 r1" gives ((r2 & 0xff) << 8) | ((old_r1 >> 8) & 0xff)
-instead of the byte-swapped low half of r2.  BPF_END has no source register,
-so all three conditions hold here too.
+> A future BPF change could expose their digest so that measurements could
+> distinguish programs with identical instructions but different signed
+> map data.
 
-Removing the merge fixes these cases as well, so the patch itself looks
-correct.  Could the changelog either add a fourth condition (the JIT
-sequence for insn[i] must read only src2_reg/src2_reg_h, never
-dst_reg/dst_reg_h, before writing them) or drop the sentence about adding
-the merge back?
+No need. A light skeleton embeds the loader insns, the map data and
+the signature in the binary.
+IMA can measure that binary and the signing keys today:
 
+  measure func=BPRM_CHECK
+  measure func=KEY_CHECK keyrings=.bpf
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Use these rules instead, and let bpf-lsm reject unsigned loads.
+See Documentation/bpf/signing.rst.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52400728433
---===============7336091254886489896==--
+pw-bot: cr
