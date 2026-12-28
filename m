@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443212;
-	b=lfu9Hw2fzOTMw+r8xTuBbvo2AGv+djirWAqomhDElI0dP1d4y13U2ZZO6HIpf8LlFzVk
-	 bcFjzYQ0M0U9MoZ4JwvfPyJHeurbETdR3iaZDJc/BLEC3lP9i3SsMrYn2VWYEArOX4cLt
-	 O1zO5sp3E5FbxK+H1OP0XU6cqbmULkKSmMOzk2BYXmzCQiZ2WgahWNNKijwnfEWFCFoZD
-	 Qvg7F1WNN6/R+cxpyNAIX9CX03zhy0930x0ljhm4eGOM5Opz8f3RD1R0vHK1j7X8gDix6
-	 JkE862XYDah6oqQ6Gobhn3nKIZ8+4iz8qIE04QJWBgtOtYQt4LllMio1XdmzIbzY2Kg==
+	t=1798443335;
+	b=POCWRDvoIwCAgPFpXq3WyK7n1AL9ksIdkWanRmfTbx9Oceuj3/7rwAv9CyNCZM/hdgMK
+	 oDH7sYEBQ/07pGqvsQ9gm8nxJHRLXfZAQexyffAP+JrCMW/1AT9MA7cuo3buyhC9hrPbh
+	 BOOphxOP3gXSItwrLXKDey3gqY4MevdVXGHQV1+oc+zqeXfWIMPbJm5mjp1VBH8BiQbOM
+	 FdB0EF/AG0svn8GVpAGYB/HK1GdBpSu0exrfHZ3IlkMWNXKYO7/gDoIUPOKqa+bPHfnE5
+	 fehrixh355adRc7lfBGf9C6oBEoibNXu2qTspREmxcDNB/0btsx0YYauDmywiX2eEAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443212;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=V4nwiQMEr1g92Gq8l5JV7zuv0Y9RseoP+fLsj+JtU/k=;
-	b=GwbKkRSPMekIJQ8wInEuMc/vZF4aTbDAHT1ucGDFuJUR7Zu/yO2tnmYElnTxkgkfZMO9
-	 mN3WTsN7SMOFkpEh1Ytr59FGC0+LWqgekWnXwReB1xQvBPZpZZDV4YRbMTpADtKGsAJ5c
-	 mpljHTbHxbcm4wY+jxopBrpxO02foX2QwPWv4DLcD4yUwO+GJBjp3B2UMARC6MN/iPQIa
-	 PHyshfEmoHTW3nF8kYz6dydNlixC1h8eTKEpZjkxFkdBD4mBI4JnsXB1mPrHTT3c+2I0f
-	 Hb4YMXneE6R6aL8kZgmr6We3u/kN8J6n+YCbu/eGjWwK65fEQFGA6YM8ScVg2P+kc3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798443335;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OSx58XWbXjX9Ug9quDf43I2Xwm9oRiymcNzGrR1a2f8=;
+	b=1SWU0Eo53EySpW3SZl3aBS+iS/ksN0DL6DGVJeN4FarNqSv1yxDax8gDQ3EuyifpRUxc
+	 HGamjMZ0pmduAaGw6u8lFbktIzjm6WLrIBRuem8kFbBiyTR/HRvBA0KtyUHEuJFt6xIJF
+	 CdOp4OTY5VLLYLp4UbVm6U4GA27cfHM1b/KqVAbYWsLPVn9vNheQjeVjQ0dOX3/ArkMkK
+	 rrBnkGvFZPBOPrltwyrLgY3n4XOdsaboauStxnt8bt0QPsLLedhxtJTB6XSp85PqUi08B
+	 vOKeM87lGf5iTJRVpPHm+TzNT/hxZUvHjq1Nzi0mXorbB0WX4vJiMcTIbbdwWGK3eTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RxykTovb;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IFsTrGe7;
+	arc=none smtp.remote-ip=91.218.175.56
+Received: from out-56.mta0.migadu.com (out-56.mta0.migadu.com [91.218.175.56])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD82606A691
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 07:33:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AD82606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23198606A684
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 07:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23198606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RxykTovb
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so45086105e9.1
-        for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 23:33:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798443210; x=1799048010; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=V4nwiQMEr1g92Gq8l5JV7zuv0Y9RseoP+fLsj+JtU/k=;
-        b=RxykTovbaSCObkKY8Th/M2sv6/QZLf+18m7tzOwQd8xo6Qj9fPJi/tp6o+apd6+4BI
-         LKfisax2TA0JPs6UCDcqhgfucrRgf6ObuKLlg3heV9fz5ndqrnqyd7Xx6gCE/ndJW5b5
-         afCwdOLIRq7Lvj9E+LrE+6IX5vfHQEA42CCjtqXzDciWrrYZIQxTuawpN3rHW/fN3dBy
-         C9RsD83vRHD8wpiQZS0Xqy73lGothccKXbOwTyMMeEIPx7kLum+qx9qYsV40CexOwYvl
-         oyNN69mBZMpT/USWE89whkKTqPYI0ACi4XczmXOHI7x0ZjNslUDOyRRKZ2wE2zGETeUX
-         U2Tg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798443210; x=1799048010;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V4nwiQMEr1g92Gq8l5JV7zuv0Y9RseoP+fLsj+JtU/k=;
-        b=zpVI6U6VcWnT01fijQo8robQm3Wl3iA9ycbNKfriqsEYmNURs/PJZTjh8dRfRHoV1T
-         FwqqDD7Kth67LiN7+xFxmA1ZxJiE2FsTzoVyq7775GqbSY2VKTr8SOQa5T084Gkqq4r9
-         YHFt+5nGW6VhWJdoOAkuCGy10UChpP0uBhvMImHNTcQaLgIXInZf+UMrGWNS57Alo+D4
-         j7nhafCaaKPXcGaLE+US05n70LSV6/VM2W0w+UNed05r0SoFSLg9EF1arjhbQJJQlWk9
-         5RE5pAiErrq/z14rO7ORhlg/+S2HCn0kMNacGiu58YDsObXVN+SBndyLDsKANOuLFmRb
-         7c5A==
-X-Forwarded-Encrypted: i=1; AL+hErF5Gl1BhI5VH4Jrb4bDBWdtsaNuaJCHXNbrnYaGyYRBxR7R+jkzlmbgBOS5PEvOq+VhZtA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFICiySfc+OOjLph5xsSL2mwUWTgMYcLE6lphioieTeIFEeslGq
-	qm7BeSlN11zCd+QdkqyMp5tGupfdCcNc2zC3V0fJ4PKGMFj5YifoGTLnisgXZcYhaXA=
-X-Gm-Gg: AZFdTZeNX4wqLyavz0CWPI/4ejoYkGkzqvYebDbZxySsih1rEk8EBTHzAIfFQwrsk0p
-	CmoT1G/UsP/jLVmCYDsV3Y/WyeP5R6koYmVe1AEPRUEa41Bk43VUFvHJF+T1BKctDLQ68cnKxrZ
-	VUkXNl15jczaYGPADDuM7htNVa6WCEska0G6EadGLPVOgl+xk/QxxEGxUq+EB/my+1RetH7EEY0
-	NbTsm90nJC5FyQNPgsJ+DyhU9V/8xBZajC6BRj4nZH1h62WzheJ/tuCVfIOb62n7D7rel6lZ0/2
-	R6SLGnQteP07E9NsDMFrSyS3RUNgg5kkvssVCPd4rSJGblW+kmOucvfTWAIWawOrnW+wePque6x
-	3PQ9OImtyXPmR7tzwvw7nUS4skautW6Qkedp9ogHc9Yd3yBg6T/pKGdrhCUlKY9BGbsbIrEQKCI
-	nIx5ln6ves3CGjGLMevAScjHBVjpY9ZY3A1IADFOZ91dVjW5lM7Mt83EsqlBqvvhbfOhkNuHOJw
-	ZjRCtsTCd9fp5wzBmVT5H3jjo5pnTddcwegiTlpX2RSqK/6ky8ri9OJlUe6XQygvOukP4i9V8zh
-	qguXexkBEvklw+ROPSZEAviJKKN+rrusFpYHVAG7fsMc4fG96jgjEFdrZ735jQaHYf2PvD2mAno
-	3Up2sVRRgtKtHb4o/zL49don9+dUubMMX98C9iRXuKZgJHJO0WN8mFJqGbsyH01xl2OkEBIUytK
-	OHfUO1RYAMhuUxWaimDwF1MDIdUdqGlNCIcStV4ZD+AYa4X32rC9PahnkJIwKZDmwbiEkkUEt4d
-	A==
-X-Received: by 2002:a05:600c:6287:b0:4bd:9759:e14 with SMTP id 5b1f17b1804b1-4bdcf85c5cdmr300124905e9.4.1798443210512;
-        Sun, 27 Dec 2026 23:33:30 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm785160915e9.3.2026.12.27.23.33.30
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 23:33:30 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Tamir Duberstein <tamird@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	STAR Labs SG <info@starlabs.sg>
-Subject: Re: [PATCH 6.18 0/2] bpf: Fix missing zero extensions on pruned paths
-Date: Mon, 28 Dec 2026 08:33:29 +0100
-Message-ID: <20261228073329.52705-1-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261215-bpf-zext-6-18-v1-0-d32a88172720@kernel.org>
-References: <20261215-bpf-zext-6-18-v1-0-d32a88172720@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IFsTrGe7
+X-Envelope-To: bpf@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=J0WzJz08mQOTZnvya3Gb0bw2FzqBHIm4fJTPNCFbwVI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798443333; v=1; x=1799048133;
+ b=IFsTrGe71doJHngZ5KAirO8pFCibcsTRRlx3h8W2ISGZ/oyfkBwjZLm8wh3QVNoCf9CO92eT
+ 7rRiiwDJPUh/mHjapLhiFxN1rnoHq/pIMwzs4GpN+kNCxaze8DqS2RsrJuPUfAwL2Ny7zoCTCqd
+ EY/vaFey78vmu+K9BHs6357g=
+X-Envelope-To: bpf@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 67517ccbccd53ed5;
+	Mon, 28 Dec 2026 07:35:30 +0000
+X-Mizu-Trace-ID: 67517ccbccd53ed5
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1b71f010-b33c-402a-8e0c-e0518ce52b5a@linux.dev>
+Date: Mon, 28 Dec 2026 15:35:25 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,22 +58,146 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] tcp: fix race with a child's owner in
+ inet_csk_listen_stop()
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
+ kuniyu@google.com, davem@davemloft.net, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, lorenzo@google.com,
+ aditi.ghag@isovalent.com, martin.lau@kernel.org, bpf@vger.kernel.org
+References: <20261220002537.114902-1-jiayuan.chen@linux.dev>
+ <20261226225117.1256451-2-kuba@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261226225117.1256451-2-kuba@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 01:02:55PM -0500, Tamir Duberstein wrote:
-> Please queue Daniel Borkmann's two verifier patches [1, 2] for 6.18.y.
 
-This series also fixes wrong results on 32-bit MIPS.
 
-On 6.18.68 in QEMU (Malta, big-endian), the JIT and interpreter
-disagreed on 214 of 3465 random programs before this series.
-With the series, they agreed on all 3465.
+On 12/27/26 6:51 AM, Jakub Kicinski wrote:
+> This is an AI-generated review of your patch. The human sending this
+> email has considered the AI review valid, or at least plausible.
+> ---
+> tcp: fix race with a child's owner in inet_csk_listen_stop()
+> 
+> This patch makes inet_csk_listen_stop() take each child's socket lock with
+> lock_sock_nested() before bh_lock_sock(). It now waits for an existing
+> owner instead of destroying the child underneath it. BPF context can't
+> sleep, so tcp_abort() skips inet_csk_listen_stop() when
+> has_current_bpf_ctx() is true. In that case bpf_iter_tcp_seq_show() calls
+> it once the iterator prog has returned.
+> 
+>> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+>> index 1404f2132e84c..395fdad0a6216 100644
+>> --- a/net/ipv4/inet_connection_sock.c
+>> +++ b/net/ipv4/inet_connection_sock.c
+> 
+> [ ... ]
+> 
+>> @@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
+>>  		struct sock *child = req->sk, *nsk;
+>>  		struct request_sock *nreq;
+>>  
+>> +		sock_hold(child);
+>> +		/* The child is in ehash and can have an owner, wait for it */
+>> +		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
+>>  		local_bh_disable();
+>>  		bh_lock_sock(child);
+>> -		WARN_ON(sock_owned_by_user(child));
+>> -		sock_hold(child);
+>>  
+>>  		nsk = reuseport_migrate_sock(sk, child, NULL);
+>>  		if (nsk) {
+>> @@ -1574,6 +1581,7 @@ void inet_csk_listen_stop(struct sock *sk)
+>>  		reqsk_put(req);
+>>  		bh_unlock_sock(child);
+>>  		local_bh_enable();
+>> +		release_sock(child);
+>>  		sock_put(child);
+>>  
+>>  		if (!has_current_bpf_ctx())
+>> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+>> index f4a0afa862ba9..4375d2d680c9e 100644
+>> --- a/net/ipv4/tcp.c
+>> +++ b/net/ipv4/tcp.c
+>> @@ -5174,7 +5174,9 @@ int tcp_abort(struct sock *sk, int err)
+>>  
+>>  	if (sk->sk_state == TCP_LISTEN) {
+>>  		tcp_set_state(sk, TCP_CLOSE);
+>> -		inet_csk_listen_stop(sk);
+>> +		/* bpf_iter_tcp_seq_show() does it after the prog */
+>> +		if (!has_current_bpf_ctx())
+>> +			inet_csk_listen_stop(sk);
+>>  		listener = true;
+>>  	}
+>>  
+> 
+> [Severity: Low]
+> With this guard in place, and with bpf_iter_tcp_seq_show() calling
+> inet_csk_listen_stop() only after the prog has returned, does any caller
+> still reach inet_csk_listen_stop() with a BPF run ctx set?
+> 
+> The remaining callers are inet_csk_listen_start(), __tcp_close(),
+> tcp_disconnect(), tcp_abort() (non-BPF only), bpf_iter_tcp_seq_show()
+> (after bpf_iter_run_prog() has reset the run ctx), mptcp_check_listen_stop()
+> and mptcp_listen(). None of them appear to run with a BPF run ctx set.
+> 
+> If so, this check at the end of the loop in inet_csk_listen_stop() is now
+> always true:
+> 
+> net/ipv4/inet_connection_sock.c:inet_csk_listen_stop() {
+>     ...
+> 		if (!has_current_bpf_ctx())
+> 			cond_resched();
+>     ...
+> }
+> 
+> It also suggests that BPF context is still supported, while the same loop
+> now calls the sleeping lock_sock_nested() on every child. Should this
+> guard be dropped?
 
-Both kernels included the MIPS JIT fixes from 7.4 and one more fix
-I'll send separately.
 
-Tested-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Yes, it is dead now. I'll drop it in v2.
 
-Thanks,
-Josef
+> 
+> Two comments further down in tcp_abort() also look stale now that
+> inet_csk_listen_stop() takes the child's owner lock:
+> 
+> net/ipv4/tcp.c:tcp_abort() {
+>     ...
+> 	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
+> 	local_bh_disable();
+> 	bh_lock_sock(sk);
+> 
+> 	/* An unaccepted child might have been closed by
+> 	 * inet_csk_listen_stop() while we were not holding its BH lock.
+> 	 */
+> 	if (!listener && sk->sk_state == TCP_CLOSE) {
+> 		ret = -ENOENT;
+> 		goto out;
+> 	}
+>     ...
+> }
+> 
+> The re-check came from commit dbd62ad55a4c ("tcp: avoid double destroy in
+> tcp_abort() of an unaccepted child"). It covers inet_csk_listen_stop()
+> closing the child while holding only the child's BH lock.
+> 
+> With lock_sock_nested(child) added, inet_csk_listen_stop() now waits for
+> the owner. That owner is tcp_abort()'s own lock_sock(), or the lock_sock()
+> in bpf_iter_tcp_seq_show() in the BPF case.
+> 
+> If inet_csk_listen_stop() gets the lock first, tcp_abort() already sees
+> TCP_CLOSE at the earlier "Avoid closing the same socket twice" check and
+> returns -ENOENT.
+> 
+> Can the window described by that comment still be hit? The commit message
+> mentions dbd62ad55a4c as the alternative approach. It doesn't say whether
+> this re-check is kept on purpose as a defence.
+> 
+> Should these comments and the re-check be updated or removed?
+
+Right, the re-check can't be hit any more.
+
+
