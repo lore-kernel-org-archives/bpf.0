@@ -1,100 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498047;
-	b=ci08yu7QwSIKkLpEqtRqG7f31uFoGJ24FqKZs9Nl98IUPIznvAR9eptkHexnmrGE1jKw
-	 8G4re3hH4ds1CuwQFfsPs3bB8vuO7R2c57sATkzcf+bEgyG/nYvwWjY88z2ipqwKVd2cS
-	 xZ7nBetnRvPtoIThoUoADrKvFwJ/E3NJ31PMpvvAkUvBXehPw/+gb/oB8Ktgax5fst+TK
-	 eJjNpcDLjix3y1ZEAjE4fUdLg/a0+PoXE6MhOnKSDmCflr9XFK+QvzGtrTeAJRewf5Cz5
-	 PfqMJ9TjcK/kAqzPzuyaqapElnrqDWAEGyJZWWn4ShtHOnwNDvU/3/+5/yP2WMiXW9w==
+	t=1798498537;
+	b=NA2ItUGljl2sWGmnUE0MrT0U5Auf7k5oePZnEPt+TGyFu8MN34oPYSeWaSUfRv0XZNdO
+	 ppGPM8os8qz3Tu450js1KDP2vjRs6n65YUuE4WIoNzzBfLmpwEGg9+UR+022lqrfqZIcu
+	 P7Ae388IMChok5EADbGhOrIys6YkTFBdZ+jHywdrqpcUIH7IIDCRNJW5nQnCxh+VYXgE5
+	 +VjwbbvOE5Ma0j1W3Xl4IHwVNiZ6vvFAGy46hNdAYW3wr/FitqeXuzF3o48TPmC2yvMBV
+	 LaQJADGTbshvU8J0heFh1QQ37RSCVxtSyKA3TvUHi0FaaKYAAAY0q1o00rL0+FgkK9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498047;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wlYYb8TgTAWOvUL0O0Nffre6SPp1ce1bSas93S6XJYM=;
-	b=b0JLDQVmfw13X1oBESNqCm4zo1SsbRJ6MAnH013JEYauJZPX+NQZjVY0jQxarV/+XyfM
-	 OqELkIoVXOjFM6yAHrGikMnmiEi4BmTOIb0nDe0ysJBCAHQXQZS/p6h2KqdAN1xjesAL1
-	 58TtQvlJHP/Y/fm9PFVGnxNqHMk/L1m4Y9uOWh4lvS/X2/yWdAmFRLiISO7iUDNGi7jvB
-	 8/0k1PCEWLpunrM/KAy4RfCJUolKIlOzfTvy+Z4ZrpKuQnkARt043kcnIvAt9N8v0iUF1
-	 IDzBPBEByn2JCXGX/aOzVO+oxZqSAQbyMa3kFirx+mm65S96xL0VRZnPiDx7qnAVSog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498537;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=RjCDJJzfB165MMmAFFVG8sb0EZxsC/wS+jFvOZDb+3U=;
+	b=ytpMxtQnwa6k7I4J5SAaoOrcMxNWtPKzsFzzdYwx4KDHX3hVFk6HKM266fux/m6sB18C
+	 Bz9rljG5cyajRz0TWvewCd4n+RBZqPgG5gvxQ1vnxbHCleceMKWqi/pSntMp7TFXMNdnl
+	 lgBaUyzA00OzzzBf/k2bw5t890+FdW+T54aL6e5MghTO2R8R7AJc9HpBPcOgEKIhxxQoF
+	 cUAPN3wX8E+cWDy8MPJ0uM//MZBheiTj/5rwh90K+5t5M7QXV2yYn+l3JQYbNejfKTfi6
+	 MidBboZAsSB/cPoAz+/hxxYWLWQ6T86OIs2Ow+YZYEbDN9Dd0m9rWATDrqMCPHddwdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0KVeU53u;
-	arc=none smtp.remote-ip=74.125.229.2
-Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE40606A682
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 22:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE40606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85F8606A68E;
+	Mon, 28 Dec 2026 22:55:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0KVeU53u
-Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso5803683eec.1
-        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 14:47:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798498046; x=1799102846; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wlYYb8TgTAWOvUL0O0Nffre6SPp1ce1bSas93S6XJYM=;
-        b=0KVeU53uOEx74tBT/UpCBtNSjkmN237u2eFIStRbVHKTt9kK9W540HSlny3/tcBw5M
-         03rTjFfXAFV7i4AHGz0D+cLFG1+CGk5VRGrNbDp3q1qU5LX+SJPjf3Ztu3dEcWB4BigR
-         N+v7WhyDCJQrD/OP6QEaRyq2gal8/k4+2prYfo5DPft9rk5dBp3S7ZHSPFejiBR4DCPP
-         0/Q5nYBO0PZQQarEgMSzYiBnsBxYYMmrBUhf8EdPevYQMLX+rwH5xG1vhR8Wd2wMxX16
-         GbyWnR9ls6FEhuKXvglcxHJ18jGpqMh3qpCj2K6wIz74QYU39CKxHtzCffQY44Xo+M7C
-         dEKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498046; x=1799102846;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wlYYb8TgTAWOvUL0O0Nffre6SPp1ce1bSas93S6XJYM=;
-        b=yORvbyTbQbfpZc4d6He8nQM5PSXQmTUF+8tt10LK9dRoDCqRZG4jsmdcv85CrmOTDb
-         R6RzuL0zgB9uIU5ihUiNnbpY2Z4qha2EQU8N2LwLptYmBARdTN8DJgoXvpNYghM+LS8q
-         tuWHdCiV46Vx7og5eZhXuQ+Wbcswx17qxRUnjkMvlvbTFBDz6GhnIpPAWIQ5D9bwQ7R8
-         B9BkDHPt1/NAjh2v0XTYqpCzHnGTWxZIE/cDim//AAzn8Ra5g/O8+V5T/MScVtMHq/8y
-         iUV1PIu+jj3b348O25SXkcIhucKcYOxhtO+mwFboiMPI5qmSaBCYF2yb1iWTFaioXp3U
-         TCWQ==
-X-Forwarded-Encrypted: i=1; AL+hErFXE1yVb5kauUY60Vp1mwoCEk055wEwQeG5hG6yJrFLk3OkMJCEDGtrT7QuamNEUpsQYF8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH29lX34PZq64Fd7t0cWxpESu6jUfQWDpT2kYlyQaCgoi/vVC1O
-	4Uq3n09Ur1OylYoxlBWWipxWbn3dtOx1ersL3DwJUnTXkpN3jIHHtuP0
-X-Gm-Gg: AZFdTZeZIdSCvXEsKVhtc4Z1RlyV+7JPUt/P6g7pRn0BCg+7bQ1PgZD1Ig6KOiUF2Qw
-	6cooMllSsylbeyFf8WP8IC8/48UxLwCGUjkRw4u0S4wyumLeZqOezyNMvUM7ugAYhC2aXwp37+Y
-	oujvrA3g0rOd9b2/ww6q43glpffJKLv9+tn5QJRvhV/MWcaQWMAwXDjWdQ4e8qjqrcCGJBpWZAx
-	/6ioh/+x9zbYNfoRXLp5Op7/DmTuaNJEqpTexxifR3+b2NtdezO/lZZax/B8PhykL8+r6siFIBy
-	4LyREmal/qDIgi09kQBEJg6TQYGLv76g41OPCgs5FcFaKH8vcTuBC2awB0jxk/EZ889eCRNBxN6
-	em2fnBGufB/tYoWlKN1v5m6LuG7ht9NuRktcOjYkLi/puEsAg94uVoxsvE5wQjK6MgZbaqarCMc
-	cvySiWYZgiDgsHkdmio9+PomPZ2lx8ch40UFC+D/XesMKipPi/rzEBWQXdwrC4lm2KvIh9N6vOj
-	y4FU+e5ydUo3hlOXrjEPnSf8m9vQA4HUC9wEBst0U36f1QuRAa5pqZ+2xLeZiuKLjqnruh+Mz0R
-	IQARb+t6Z9x52Xv4NFpXVyX4x6RARnrIy1vHLCc059G6M9F/tYDSCjB/z/tszoqMTA==
-X-Received: by 2002:a05:7300:e686:b0:382:61d0:f375 with SMTP id 5a478bee46e88-38b18205cbfmr34414766eec.7.1798498045709;
-        Mon, 28 Dec 2026 14:47:25 -0800 (PST)
-Received: from localhost ([2a03:2880:9ff:6a::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm56455776eec.29.2026.12.28.14.47.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:47:25 -0800 (PST)
-Date: Mon, 28 Dec 2026 14:42:31 -0800
-From: Stanislav Fomichev <sdf.kernel@gmail.com>
-To: Minjun Choi <sbfmt06@gmail.com>
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] xsk: don't expose the TX metadata address as a
- hardware timestamp
-Message-ID: <azLlQXoOtGk_nHxS@devvm16445.scu0.facebook.com>
-References: <20261228121924.1200-1-sbfmt06@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+pKsmWz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A199F1F000D9;
+	Mon, 28 Dec 2026 22:55:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798498537;
+	bh=RjCDJJzfB165MMmAFFVG8sb0EZxsC/wS+jFvOZDb+3U=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=I+pKsmWzyEaxHJY42xn8+hCaevg7XGGHqTfTTlq1mBxV97nwtMdKx4E3EB+zg4Y4u
+	 elo7/3X4b6gvJ2Q07Hx0V3OIPou9FZFpZGdJcwZPoMQPdwEMEfiiu1dg8MxDl7sz+t
+	 VLf48lo+TMPnjNLmDRAiTcfr9m5A0nAIxdcYpBofRTEHR9rUBhn1PF/yUyPRbzcPMs
+	 VhZK2frVpurGiOFF4xX4mCs32nkuf/UFTyHLOtfMaAgKkXl0e7CnrVpoX/g/8wIadN
+	 EbS0zj5Knq38Xe9XrYpt12lBTxyHFfma/4gpaCYvqyV9lEQlr9Lyhx5HGQVIu3Fi2B
+	 YB5vVwla+k4PQ==
+Content-Type: multipart/mixed; boundary="===============7336091254886489896=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,36 +49,100 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228121924.1200-1-sbfmt06@gmail.com>
+Message-Id: <e0d541cc336e95e9e958ed9805d5c26b3849e502e2e18d21914c1a7cd394defc@mail.kernel.org>
+In-Reply-To: <20261228221547.711994-2-utkuerol71@gmail.com>
+References: <20261228221547.711994-2-utkuerol71@gmail.com>
+Subject: Re: [PATCH bpf 1/2] bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
+From: bot+bpf-ci@kernel.org
+To: utkuerol71@gmail.com,bpf@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,hbathini@linux.ibm.com,chleroy@kernel.org,naveen@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,ritesh.list@gmail.com,sshegde@linux.ibm.com,utkuerol71@gmail.com,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon, 28 Dec 2026 22:55:34 +0000 (UTC)
 
-On 12/28, Minjun Choi wrote:
-> xsk_skb_metadata() stores the kernel address of the completion timestamp
-> field in skb_shinfo(skb)->xsk_meta, which is in a union with hwtstamps.
-> That is fine while the skb belongs to the sender. But a packet sent over a
-> virtual device such as veth is received with the same shared info, and
-> clones for packet sockets share it as well. A socket with
-> SOF_TIMESTAMPING_RAW_HARDWARE then gets the address as the hardware
-> timestamp of the packet:
-> 
->   hardware timestamp -47801047.176400072 is address 0xff562d33803000c8
-> 
-> An unprivileged user can do this in a user and network namespace. It tells
-> them where the kernel maps the umem, that is memory whose content they
-> control.
-> 
-> Keep the pointer in struct xsk_addrs, which the skb destructor already
-> uses, and allocate that struct if a timestamp was requested. The hwtstamps
-> field then stays zero.
-> 
-> The bug was found, and this fix and changelog were written, with the help
-> of an AI assistant (Claude). It was tested in QEMU on x86-64 with single
-> and multi-buffer packets, with and without KASAN.
+--===============7336091254886489896==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-This approach works but it does require extra memory. I wonder whether
-we can solve it without it? Maybe for this sw tx path we can
-calculate the tx_tstamp offset in the destructor? Then we'd only
-need a single bit somewhere in the flag to mark the packet. The
-destructor then will look at the bit and do something like xsk_buff_raw_get_data
-- tx_tstamp_offset. I think that should be doable?
+> bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
+
+TL;DR: Commit message only: the patch looks correct, but the claim that the
+merge could be re-added with three conditions is questionable, since some JIT
+sequences (64-bit MUL by power of two, 16-bit BPF_END) read dst_reg directly.
+
+> bpf, powerpc: Do not merge MOV with the next ALU instruction on PPC32
+>
+> When an ALU instruction follows a register MOV to the same destination,
+> the powerpc32 JIT drops the MOV and lets the ALU instruction read the
+> source of the MOV directly. The check for this only looks at the opcodes
+> and the destination registers, so it also merges when that changes the
+> result. For the merge to be correct, all of these would have to hold:
+>
+>  - insn[i] is not a jump target. Otherwise a branch that skips the MOV
+>    lands on the merged instruction and still uses the source of the MOV
+>    instead of the current value of the destination.
+>
+>  - The source register of insn[i], if it has one, is not its destination
+>    register. Otherwise it is read as an operand while it still holds the
+>    value from before the dropped MOV.
+>
+>  - The MOV is not sign extending (insn[i - 1].off == 0). Otherwise the
+>    sign extension is lost.
+>
+> None of them is checked. [ ... ]
+>
+> Remove the merge. This costs a register move in the cases where it was
+> correct, but the JIT does not track jump targets, so keeping it would
+> need new code that is harder to backport. It can be added back on top
+> with the three conditions above. src2_reg is now always dst_reg, it is
+> left in place to keep the fix small.
+
+[ ... ]
+
+This isn't a bug in the code, but the changelog says the merge "can be added
+back on top with the three conditions above".  Are those three conditions
+sufficient?
+
+Some emission sequences in bpf_jit_build_body() read dst_reg directly
+instead of src2_reg, so the old merge gave wrong results for them even when
+all three conditions hold.
+
+For example, ALU64 BPF_MUL by a power of two:
+
+	} else if (imm > 0 && is_power_of_2(imm)) {
+		imm = ilog2(imm);
+		EMIT(PPC_RAW_RLWINM(dst_reg_h, src2_reg_h, imm, 0, 31 - imm));
+		EMIT(PPC_RAW_RLWIMI(dst_reg_h, dst_reg, imm, 32 - imm, 31));
+		EMIT(PPC_RAW_SLWI(dst_reg, src2_reg, imm));
+
+The rlwimi reads the top bits of dst_reg, not src2_reg.  For the
+straight-line sequence "r1 = r2; r1 *= 4" there is no jump target, the MUL K
+has no source register, and the MOV has off == 0, so the old check would
+still merge it.  The high word would then come out as
+(r2_hi << 2) | (old_r1_lo >> 30) instead of (r2_hi << 2) | (r2_lo >> 30).
+
+The same applies to BPF_END with BPF_FROM_LE and imm 16:
+
+	case 16:
+		/* Copy 16 bits to upper part */
+		EMIT(PPC_RAW_RLWIMI(dst_reg, src2_reg, 16, 0, 15));
+		/* Rotate 8 bits right & mask */
+		EMIT(PPC_RAW_RLWINM(dst_reg, dst_reg, 24, 16, 31));
+
+rlwimi keeps the low half of the old dst_reg.  With the merge,
+"r1 = r2; r1 = le16 r1" gives ((r2 & 0xff) << 8) | ((old_r1 >> 8) & 0xff)
+instead of the byte-swapped low half of r2.  BPF_END has no source register,
+so all three conditions hold here too.
+
+Removing the merge fixes these cases as well, so the patch itself looks
+correct.  Could the changelog either add a fourth condition (the JIT
+sequence for insn[i] must read only src2_reg/src2_reg_h, never
+dst_reg/dst_reg_h, before writing them) or drop the sentence about adding
+the merge back?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52400728433
+--===============7336091254886489896==--
