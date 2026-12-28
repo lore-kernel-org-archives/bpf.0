@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462627;
-	b=lj9CIRgXmCsVfHRs9wXb1CIRSDD/vSVanmbH5eu4MvQGied8XOQVACBSw8EKNR5gC6/Y
-	 by003xsvXOfT6KSr4MatJfhoUxKUvLcfvXF7nyTN7YbMQcf71GARpuostyAYBRmRa0Nzi
-	 CTmGQaU8xChEh5djSUCJvi6eciiibvxL1ywSsLp1DdTscrZrsDxj97ud9kThMiajr7YEQ
-	 KF6J4YYZLVqLjPSzUXsxStQ5TneIeTOIOJ6umTYT+YRrzbe5XPpTSzmehEssnRzS2Ge/n
-	 z+xqpmeZLzRDAabFUKlkvDSXS3L4A31PDfV2XRwqkHS64oP3TvYPuGcKxHJm0CukStA==
+	t=1798463225;
+	b=FHl0CilqfrD9E8vOZh3HWFYL1y97b7S/tOce+0pSR0KbB4qyCMT7B1gcamVE2jrvtTrU
+	 zrk+0ppe0NU0Fnfox1kpvXU8THEdgd+WPl9uMnSL08BKEWce96wzIujuPKWV70CNvX/5M
+	 uzTdOeQU17gS0/uyWpMsGQeXOkD9RbU0qu8ZrbuoxsG+6NVaqzSS5Ngz8i0KwGqhVjuyW
+	 3oUDiT7fzW5FqyiLmRiUCLrHIkLAlJlfbM11ezoaPYJORPFFRm6+I3D1jKkA3+otFrINW
+	 hBV4vPE/SQ01SebfW8VySvtlvJexKmByEiuhKa/ocXF41xW5hHNCaC5iIFwtOWQel7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463225;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=a7WPlQun1FtHLhCuSPJJ3yatSJscV2R9FUwW+U4aw5w=;
-	b=B4hWOJ8Ua1MpdW+QoPaAfdDn9JoLbFMgmDJ06/mB1LBPIEMnQ64DoirXCl1Qejea+9A1
-	 POk5oXSBgT3Mdlok2OrtBtb534tw/FeUBl0crN14MxBpL7vhELVu5uy2n6fvCcREmS4SP
-	 XOu7evLUkOiRQahpTDnPkUobshbDgZRt2DfyJOk//abCxIvcSkawOomq4tMFgQR7LV1tK
-	 0IalE2/vq+IX96ET11g5nyQBRCuqukI2m0D8c74Qotc6lztFOfE9ShlLNoPRh42Qti9Yj
-	 Jahvq0Nod8H4r0yGv/HQLBWgVZ2e/0WX4cdRRJqXCKZ/8M+7BAsH8h6qzy0eDAEaQlQ==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qjk+UxzKhfPugx4pyQHBwGZXIcnmukfGC/u4YB/8grU=;
+	b=QOYe5n/taURa10RVTSMbo8XxdGTCQMBr5OGcshaBEd8pC4Bb89yGW6BxpQRQ2ND6FVsF
+	 HGJbCdgPq/Cm2ai7awdYLI+lyk7bauDKt5oy3x/XjSJGZHgqp+jsD/6L7gvo/mm9AePzd
+	 fLL0+TcsSjU780+OvM/k9dtaPbCL2h08EgAmMupGR0vk03col/BTOm1SjudzdRCvKwzLn
+	 kyKgDVUpQXojYA9Cy13caJdT15/1UOWrN9bffIBPxNYEbPv/dvdmCtn8EZxfTzJuP6hvG
+	 TDGpui5F4PK4cfQRpCON5q7rpUEhwZ6Mj31lWr79xtUOwKxi5juL/VhXXNuutSIbJGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="V8XOA/Lk";
-	arc=none smtp.remote-ip=91.218.175.225
-Received: from out-225.mta0.migadu.com (out-225.mta0.migadu.com [91.218.175.225])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aeNbLQUb;
+	arc=none smtp.remote-ip=95.215.58.74
+Received: from out-74.mta1.migadu.com (out-74.mta1.migadu.com [95.215.58.74])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC44A606A31F
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 12:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC44A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC892606A683
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 13:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC892606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V8XOA/Lk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aeNbLQUb
 X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/WYI0IVcKUhCauBmaYMBz1ffXiXr9lygplj4hUfjdyU=;
+DKIM-Signature: a=rsa-sha256; bh=2zUwRJMt3cyZMGR9sKMxwbSPTDXvP49TWTpA4rHz62U=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462624; v=1; x=1799067424;
- b=V8XOA/LkL/2LMVkE38QkOoS/9q97BHQR3P3DCz7y+hgiwNNCNEf8RpB6G9HOWFZ5oIpW3J6A
- B9s74bo67H8o6FZ7qaB0Y2X5FVoMd2sRMDVnPc8w08co88IgZF9Efb+gFdkKJLarBijlN6+wtWS
- qB/oV7Q0keohJA1SZoxGz8Ds=
+ t=1798463223; v=1; x=1799068023;
+ b=aeNbLQUbgDZSDdImb3UCL3qf+PKjMM40PP8Auz/xmQTJkIICE4pFzhnB5j6A+u64X+sdWBD0
+ 6guimfQPkCjVgBx0D9mHOLqDgcuGywNrhQdZXOZoTv+IXy8u53gzZDQ0X8wr7WTqFHNliU5SIJi
+ ZZ6mI+p3p6s/ZpZrrKL8MEcU=
 X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 59b29eb885757084;
-	Mon, 28 Dec 2026 12:57:04 +0000
-X-Mizu-Trace-ID: 59b29eb885757084
+Received: by smtp.migadu.com with ESMTPS id c839514c5cb4e9f2;
+	Mon, 28 Dec 2026 13:07:03 +0000
+X-Mizu-Trace-ID: c839514c5cb4e9f2
 X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH bpf] bpf: devmap: fix wrong xdp_prog run on frames sharing a bulk queue
-Date: Mon, 28 Dec 2026 20:56:49 +0800
-Message-ID: <20261228125650.215117-1-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
+Message-ID: <8af28cce-ef5f-41cf-9f36-4b5a0c5b5bd2@linux.dev>
+Date: Mon, 28 Dec 2026 21:06:59 +0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -81,78 +58,78 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf] bpf: Fix family mismatch between socket and address
+ in bpf_bind()
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261228084543.312148-1-jiayuan.chen@linux.dev>
+ <sashiko-outbox-290166@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <sashiko-outbox-290166@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Two devmap entries can point to the same netdev with different progs,
-e.g. traffic of two tenants leaves through the same uplink and each
-entry has a prog that pushes its own VLAN tag:
 
-  map[0] = {eth1, progA}		<= push VLAN 100
-  map[1] = {eth1, progB}		<= push VLAN 200
 
-Frames redirected to map[0] should run progA and frames redirected to
-map[1] should run progB. But frames redirected to map[0] can run progB,
-and vice versa, so they leave with the wrong tag.
+On 12/28/26 4:56 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] bpf: TOCTOU race on repeated addr->sa_family reads in
+>   bpf_bind()
+> --
+> 
+> commit f5ec117771da1d25646ea0a9bb5b536e4d402774
+> Author: Jiayuan Chen <jiayuan.chen@linux.dev>
+> 
+> bpf: Fix family mismatch between socket and address in bpf_bind()
+> 
+> This commit adds a check in bpf_bind() to return -EAFNOSUPPORT when
+> addr->sa_family does not match sk->sk_family before dispatching to
+> __inet_bind() or __inet6_bind().
+> 
+>> diff --git a/net/core/filter.c b/net/core/filter.c
+>> index a89c777a3da6c..5b2c5932be3b0 100644
+>> --- a/net/core/filter.c
+>> +++ b/net/core/filter.c
+>> @@ -6273,6 +6273,8 @@ BPF_CALL_3(bpf_bind, struct bpf_sock_addr_kern *, ctx, struct sockaddr *, addr,
+>>  	err = -EINVAL;
+>>  	if (addr_len < offsetofend(struct sockaddr, sa_family))
+>>  		return err;
+>> +	if (addr->sa_family != sk->sk_family)
+>> +		return -EAFNOSUPPORT;
+>>  	if (addr->sa_family == AF_INET) {
+>>  		if (addr_len < sizeof(struct sockaddr_in))
+>>  			return err;
+> 
+> [Severity: Medium]
+> Can a concurrent write to addr->sa_family bypass this check via a compiler
+> reload between the family check and the dispatch below?
+> 
+> bpf_bind_proto declares addr as ARG_PTR_TO_MEM | MEM_RDONLY, which allows
+> a BPF program to pass a PTR_TO_MAP_VALUE from a shared or mmap-writable
+> array map.  Because the reads of addr->sa_family are unmarked, the compiler
+> can reload it after the check:
+> 
+> CPU0 (AF_INET sk, inet6_sk == NULL)  CPU1
+> bpf_bind(ctx, addr, addr_len)
+>   addr->sa_family != sk->sk_family
+>   /* reads AF_INET, passes */
+>                                      addr->sa_family = AF_INET6
+>   addr->sa_family == AF_INET
+>   /* reloads AF_INET6, false */
+>   addr->sa_family == AF_INET6
+>   /* true */
+>   __inet6_bind(sk, addr, ...)        <-- NULL pointer dereference
+> 
+> This creates a KCSAN data race and still lets an AF_INET socket reach
+> __inet6_bind() with inet6_sk(sk) == NULL, hitting the same crash on
+> np->saddr.
+> 
 
-The bulk queue is per netdev, not per devmap entry, and bq->xdp_prog is
-only set by the first frame queued after __dev_flush(). Frames queued
-after that are added no matter which prog they came with:
+make sense, it is double read problem.
+> Copying *addr into a local struct sockaddr_storage (and dispatching on
+> sk->sk_family or the private copy) would avoid both this TOCTOU race and
+> further reloads inside __inet_bind() and __inet6_bind().
+> 
 
-	if (!bq->dev_rx) {		<= first frame after __dev_flush()
-		bq->dev_rx = dev_rx;
-		bq->xdp_prog = xdp_prog;	<= used for all queued frames
-		list_add(&bq->flush_node, flush_list);
-	}
-
-	bq->q[bq->count++] = xdpf;
-
-The same goes for an entry with a prog mixed with an entry without one,
-or with bpf_redirect() to the same netdev.
-
-Fix it by sending the queued frames out before switching to another
-prog. Send them with XDP_XMIT_FLUSH, since the frames queued after the
-switch may all be dropped by the new prog and then nothing flushes them.
-
-The cost is that frames for different progs are no longer sent in one
-bulk when they arrive interleaved. That is the price to pay for such a
-setup.
-
-Saving a prog per frame would work too, but it grows the per-cpu bulk
-queue and needs more changes.
-
-Fixes: cb261b594b41 ("bpf: Run devmap xdp_prog on flush instead of bulk enqueue")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
-sashiko may point out a related case: 16 frames are queued, the 17th
-frame makes bq_enqueue() send them with bq_xmit_all(bq, 0), and then the
-prog returns XDP_DROP for the 17th frame. __dev_flush() has nothing left
-to send, so the first 16 frames are not flushed until later traffic does
-it.
-
-This is not handled here. It also comes from the blamed commit, but
-nobody has complained about it, so the use case looks limited. This
-patch only fixes the case we hit in production.
----
- kernel/bpf/devmap.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/kernel/bpf/devmap.c b/kernel/bpf/devmap.c
-index 2037d23364be..5bbc62b0f206 100644
---- a/kernel/bpf/devmap.c
-+++ b/kernel/bpf/devmap.c
-@@ -470,6 +470,12 @@ static void bq_enqueue(struct net_device *dev, struct xdp_frame *xdpf,
- 	local_lock_nested_bh(&dev->xdp_bulkq->bq_lock);
- 	bq = this_cpu_ptr(dev->xdp_bulkq);
- 
-+	if (bq->dev_rx && unlikely(bq->xdp_prog != xdp_prog)) {
-+		/* Queued frames must run the prog they were enqueued with. */
-+		bq_xmit_all(bq, XDP_XMIT_FLUSH);
-+		bq->xdp_prog = xdp_prog;
-+	}
-+
- 	if (unlikely(bq->count == DEV_MAP_BULK_SIZE))
- 		bq_xmit_all(bq, 0);
- 
--- 
-2.43.0
-
+Is this necessary ? 
