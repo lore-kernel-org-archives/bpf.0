@@ -1,45 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798434771;
-	b=nXglruB2b01VEHE0xIDCekS6Wzm/Emp4HWhmlA+dwyexWuo9FPijzlDLnghySw+41x1S
-	 +GzJEhlh/YDyscuRuRDNUVI8/kqZdLnsoxZat24U2qRnb7tc2yOqJE2odgCUawWmcIFoi
-	 1K1L1b3EfmLwNFrBx5pAC1PojzYV5HMGvefT2sPsqSuJAUHNKUdydUzG7+ACfRO8FXFlE
-	 qRtEQeXoQI9q72pbPhc9Ded+0fgvLyClvGVYtXoe5LGR6pgnkpiUjmHoH0d9Wzz7OzZkJ
-	 1rKtO3e24c9S8wMvLr2sAstPKb8cw5pIIHeoPylR640FSNUEKqY+cnKgDk6cMksJc1g==
+	t=1798435789;
+	b=sLkMD6mDNHoKlvEAJ/lCMeBdOU0sfcus5U+eGg8PmXJPcdc5TnPefl+CpxWCRWMcPOaW
+	 cwZ/o3sxSNFkWjKi+375o2qtzYKxgX0VKUUK61/vPh5C+mcHFpprykgh9WyPnbDJSobpx
+	 l323p/p0iSTHuc7hqLZXeJSGeUUKs8EnG5jAW6RXqcWofB++PvVFIDX4pxtuoRbOwSMwC
+	 5Fupl/cVaI9aGRHTkZu0dFDnbTUAMxOEac8Vcnfi4KcTd2fpoWFKks4xx8UvngwywWet6
+	 9lZ3jy5x+lW09vjgC+XS4EURNxuRNTgiGLvINQFSGOldcyVMIvJoZ8/POQ9uCAIoqhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798434771;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=Ypim/7cee+zv/+nq/7vPtg+r3gtq9Wma9H9HE9PqQCQ=;
-	b=L38UQwgR0k+vTVQVMFQxIdC0M9tB897SLJ5ZCArThxFUCURRVFYMO1mQqdYMteQlw4j/
-	 MuCcy72OzWngHjXc042dkc7Gkam6Pf/0Q+DI1m1ThyyTAFscjgNjdm9MqJfpDwXoAG2C4
-	 vH6Nq4XLXb4MOCn5jZjFQ9HkYYCE3CoQiq8IEliifRYHsIbDo8XB52dltcrxbCTrOtISz
-	 4WMzKVbaTw9Sw7vf6mZQH+1U35shDDdrh6D7HjNo3EBXUEBo6txZ5GgFVd8EvlKw3B4st
-	 rEE+nQU91m1Rx7uMbisil9vzUe9HXn1pfAoNTMy1NeWmZIogOd9wJcHO+oCBPXMad4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=LufxbEDh2HxBOKfukrF7k7QKNHTLcmr2UCeJVUQe3LY=;
+	b=kvgc3keeWODmQnqmHG0UimRx+OG6rXrAPpaGIEB62j0tpVHzKk0fUBr2aL1Dvo0l7zdm
+	 /eVqg4zKb8PS6dGggzcs4VnJxe1Rx2Acv6P8tPR8heiWwjtSob9Wv08MY/tK+zJNK5p98
+	 bqb+8zhZczvDD4IQSoetfJPFA7gwmkDIkzYfPjlSYqkPRSyHv2fJoWZOD5D6xEW9JJ/9B
+	 zscP3y2lLm5ls0v8U1i7VRRuMoIdZbxp0do9l3odrL+YyIaW6XVe2TuvS3QJp/ufL33Z8
+	 X0d0gR7y9nvERz3/Jp+Skx3MG1cxECKnIpv6IkEplB2r4vzYzo399lkKPiRca9Ov8xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxRE8fKX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmYhASwh;
+	arc=none smtp.remote-ip=209.85.217.50
+Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C63D606A31F;
-	Mon, 28 Dec 2026 05:12:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FAB2606A682
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 05:29:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FAB2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxRE8fKX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4971F000D9;
-	Mon, 28 Dec 2026 05:12:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798434770;
-	bh=Ypim/7cee+zv/+nq/7vPtg+r3gtq9Wma9H9HE9PqQCQ=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=IxRE8fKXiJoHctqpj1SShGtRpaOdN79nxH5ljsa9Glk0+DJ4tL7mm4KAKFjM7KAvM
-	 U5faPN8AVDhd2GCuHXeE0tSJ65ydSsak4R6h4Dwo2tjUbYLS8PPWC2bUoTsgVYnmK0
-	 YRfQ/zXCNuDPvcgkZgGX/55O5waJmzKGjt7pZUuHzP4vjMII+lTvOQSg8N/UtrE+LE
-	 THS+DunKVegTPJcOztmAKdRt695x9Cl/nnNHse+QZ0BXmU5artrjyAPDUvr2aQR0y4
-	 3QJq9u8h6ZmINMcDfPLQNR/eSyxyloRinUkwKtYhfdrIPiTC9EQmsIlzplM6w3WGUA
-	 Kq17AtGYGGDGQ==
-Content-Type: multipart/mixed; boundary="===============8142006705280487511=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmYhASwh
+Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7dd7d7a42dcso3092353137.3
+        for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 21:29:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798435788; x=1799040588; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LufxbEDh2HxBOKfukrF7k7QKNHTLcmr2UCeJVUQe3LY=;
+        b=WmYhASwhZf30lqW83XZqB2P+XJqkESgfCG/611ZzwBhSxbX1eYxcYha+MMwA2fbOdK
+         eFPFNs8gH7NQiG7JA+HzbObGc31hmpET++qVrhGKg86ZDhzIf63aAcsjgaLiOgW6cSdi
+         h4L6xA5RwedW1wU9zj6AmKwA8FRd48722JwzVOmxXQ+IgFjs3kXJ/8n2LrJAFJoGPxOc
+         s7zELCnxXn2nqz7BOTpCCy3H6dc43+VL9pUz5dzcZJ4v8h6AuPgnNHUVSZs43v5QEpZq
+         KvV0jm8OYTqIF4GPigaru+ePVV7boKIQnswhw2uZmVxuOknwFT2DMiBcPPTsZlNpjy06
+         kooA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798435788; x=1799040588;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LufxbEDh2HxBOKfukrF7k7QKNHTLcmr2UCeJVUQe3LY=;
+        b=zaBE0LvsiEMv1w372zs4Wu2ohdlFoqkYTTxJOTOfWvfHtZ3qA4QdgUwPs6lLAQRJC2
+         AWUBJ+FvQnFOYIZyeCA7DaoPKcWrFfrz8KTzhECStM3yIcaTuv5NRV1zbkAmumYstUXM
+         ofNtVvnIG64bxEHNX6QBrrKqdxl0cqQijDN9ry8gMDFbqUt/dLUnyhwFqsSwo7MtfM9k
+         KEzAu0LDcvRye/TCGEo//rAtLY8cbVL7xK0TwZZPU3LZlC47vcLFu/LQFKIuhOeeXeDe
+         ZHkKsMzbjFxIRMrLgag3GyJDvIX0eKpkJ5dGxAazzciG/Ds6RPK2PbpckES2k2pZATDk
+         YlMg==
+X-Forwarded-Encrypted: i=1; AL+hErGHOeM4fQcH9z7+mmtHzCAQBibdXYw+HyTJzihpcF7QJY6EJWjQA2VpUA8FpwJ52UqnuV8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERvtcg5oNQxMjqgeaMAIylvXuKluaOFMdlxOJXJKYgMmY94Afg
+	yLKrfCKBciMtvmbGmQgrVsC+7RmyUNimautiLaCuSex/5Af7FYSNe4Jm
+X-Gm-Gg: AZFdTZdIoPSlql5QfEpTAI2Yjo+lF628HQh39m/eKLKrNtcp6v0gXMMYTCuN9miNxOC
+	Z15Tz5nGuo2VzpPL39WCLKXPmKXdpEJOJPsxQPMXqVl2wTVUsNDokL3qwdi6wzFu/gsUHLMrTwO
+	JfUlARpw+SNNdYn3985SErclJ8OIfbsQTesrjzEsSD8q3b7NOYVrPXD3ap2CApyvaWtNpzw+MQp
+	O3cOW6RWCqqVFR8WDUSoXIkbsGB0wdLm/OuWu8KwT/Qlmbsa9y6y7y+uorVFuRzjISPfE1VGyYC
+	dICgjT8yxvLgaBEM4ANAG4Zw5Zv4PdptKbWraPtZT0KdFNeMyS/GMUVkXYtvCC2eS431aSrAv6F
+	1xBYOUhILXZyKZk8G8dCNzgQfQXLqktmttBulRaoFfAXut+Ndh9XtVQw6OoxvuKe1R+1NoaZwQ1
+	yomepfSYj3tbkMc39QpsoaaQnNfWridgOg9aboewR5MAnXKXl0I1uS63YWLoUen6fd6wwzk8Oeu
+	mQID7HBK1GCruRBplE52aNlm+GNYXqndwluKSfj1s0uJjfTyDzJNw7VcHbAFrzm2etlVQjcPsyk
+	zTPgDs+TDks+cG56pVAX3R9u5fFpmcx2+R9Cn0TZzgzkoJHoWzUv+Wd+Yfpz2pzGmczltvwDIGU
+	JaRoTFJHMwxr1qXaxLH8HadN4oOZSP8WZZMfitXa2V+CufGupBA3y1Zm1xqxFQgwh/uT3iW7gCg
+	==
+X-Received: by 2002:a05:6102:2c02:b0:7cc:2c52:47aa with SMTP id ada2fe7eead31-7ddbfcad5b7mr6143278137.0.1798435788203;
+        Sun, 27 Dec 2026 21:29:48 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a9e2sm8609908137.1.2026.12.27.21.29.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 21:29:47 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 27 Dec 2026 21:29:45 -0800
+Message-Id: <DNW4A29NJGZU.1X208OLIFJCS1@gmail.com>
+To: <luob87709@gmail.com>, "Bin Luo via B4 Relay"
+ <devnull+luob87709.gmail.com@kernel.org>, "John Fastabend"
+ <john.fastabend@gmail.com>, "Jakub Sitnicki" <jakub@cloudflare.com>,
+ "Jiayuan Chen" <jiayuan.chen@linux.dev>, "Kuniyuki Iwashima"
+ <kuniyu@google.com>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>
+Cc: <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: Re: [PATCH bpf v2] unix/bpf: fix wait loop and ingress_skb check in
+ unix_bpf_recvmsg()
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+In-Reply-To: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
+References: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,127 +108,12 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <a7e97d45e5b91b363c9b38e672de61914cb0e3364969973ada45330a4b7de4c4@mail.kernel.org>
-In-Reply-To: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
-References: <179843191967.388.7807124409604389024.unix-bpf-wait-data-v2@b4>
-Subject: Re: [PATCH bpf v2] unix/bpf: fix wait loop and ingress_skb check in unix_bpf_recvmsg()
-From: bot+bpf-ci@kernel.org
-To: luob87709@gmail.com,john.fastabend@gmail.com,jakub@cloudflare.com,jiayuan.chen@linux.dev,kuniyu@google.com,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,horms@kernel.org
-Cc: netdev@vger.kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org,stable@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon, 28 Dec 2026 05:12:48 +0000 (UTC)
 
---===============8142006705280487511==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Sun, Dec 27, 2026 at 08:21 PM Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org> wrote:
+> unix_msg_wait_data() has several issues when waiting for data on an
+> AF_UNIX socket in a sockmap:
 
-> unix/bpf: fix wait loop and ingress_skb check in unix_bpf_recvmsg()
+Let's reject unix sockets in sockmap instead. See
+https://lore.kernel.org/all/DJHKW8E1F6PI.P3WUIG9DZE1K@gmail.com/
 
-TL;DR: In unix_msg_wait_data(), an skb still in transit to a sockmap verdict
-program may make unix_bpf_recvmsg() fall back to __unix_recvmsg(), where a
-blocking recv() could sleep indefinitely or bypass the verdict.
-
-> diff --git a/net/unix/unix_bpf.c b/net/unix/unix_bpf.c
-> --- a/net/unix/unix_bpf.c
-> +++ b/net/unix/unix_bpf.c
-
-[ ... ]
-
->  static int unix_msg_wait_data(struct sock *sk, struct sk_psock *psock,
-> -			      long timeo)
-> +			      long *timeo)
->  {
->  	DEFINE_WAIT_FUNC(wait, woken_wake_function);
->  	struct unix_sock *u = unix_sk(sk);
->  	int ret = 0;
->  
-> -	if (sk->sk_shutdown & RCV_SHUTDOWN)
-> -		return 1;
-> +	if (unix_sk_has_data(sk, psock) || unix_rx_done(sk))
-> +		return 0;
-
-With a stream_verdict or skb_verdict program attached, can an skb in
-sk->sk_receive_queue be in transit to the verdict program here, so that
-returning 0 sends the caller to __unix_recvmsg() and the reader sleeps there?
-
-The sender queues the skb, drops the state lock and then calls sk_data_ready(),
-which is sk_psock_verdict_data_ready().  Its read_skb callback takes u->iolock
-to dequeue the skb and move it to psock->ingress_msg:
-
-unix_stream_sendmsg():
-	__skb_queue_tail(&other->sk_receive_queue, skb);
-	spin_unlock(&other->sk_receive_queue.lock);
-	unix_state_unlock(other);
-	READ_ONCE(other->sk_data_ready)(other);
-
-unix_stream_read_skb():
-	mutex_lock(&u->iolock);
-	spin_lock(&queue->lock);
-	skb = __skb_dequeue(queue);
-
-unix_bpf_recvmsg() holds u->iolock from the entry check, through
-sk_msg_recvmsg(), up to this new unix_sk_has_data() test.  A sender that
-queues in that window blocks on the iolock, and its skb stays visible in
-sk_receive_queue.
-
-Before this patch, finding unix_sk_has_data() true on entry made
-unix_msg_wait_data() return 0 and unix_bpf_recvmsg() return -EAGAIN.  Now it
-returns 0 and unix_bpf_recvmsg() takes the fallback:
-
-	if (sk_psock_queue_empty(psock)) {
-		mutex_unlock(&u->iolock);
-		sk_psock_put(sk, psock);
-		return __unix_recvmsg(sk, msg, len, flags);
-	}
-
-Once the iolock is dropped, the blocked sender dequeues the skb, runs the
-verdict and queues the data to ingress_msg:
-
-sk_psock_skb_ingress_self()
-  sk_psock_skb_ingress_enqueue()
-    sk_psock_data_ready()
-
-The reader in __unix_stream_recvmsg() -> unix_stream_read_generic() then finds
-sk_receive_queue empty and sleeps in unix_stream_data_wait(), which wakes up
-only when the tail changes:
-
-	tail = skb_peek_tail(&sk->sk_receive_queue);
-	if (tail != last ||
-	    sk->sk_err ||
-	    (sk->sk_shutdown & RCV_SHUTDOWN) ||
-	    signal_pending(current) ||
-	    !timeo)
-		break;
-
-sk_psock_data_ready() wakes it, but read_skb has already dequeued the skb, so
-the tail is still NULL and the reader sleeps again.  Later messages follow the
-same enqueue, read_skb dequeue and ingress_msg sequence.  A blocking recv()
-without SO_RCVTIMEO would then stay asleep until a signal arrives, while data
-piles up in ingress_msg where the native path cannot see it.  Dgram sockets
-behave the same way, since __unix_dgram_recvmsg() loops in
-__skb_wait_for_more_packets() until queue->prev changes.
-
-If the reader wins the iolock instead, unix_stream_read_generic() reads the skb
-straight from sk_receive_queue and bypasses the verdict program (SK_DROP or
-redirect).  In the old code that window returned -EAGAIN.
-
-The commit message names this hazard as the reason for handling sk_err under
-the iolock ("end up sleeping in __unix_recvmsg() where sockmap ingress data is
-not visible").  Doesn't this early return add another route into the same
-hazard for data that arrives right after sk_msg_recvmsg()?
-
-The comparison with tcp_bpf and vsock_bpf also doesn't seem to carry over,
-since AF_UNIX dequeues for the verdict in a separate u->iolock section after
-the enqueue, so the reader can see the in-transit skb while holding the lock.
-
-Should the sk_receive_queue part of unix_sk_has_data() be excluded when a
-verdict program is attached, or should the loop keep waiting while ingress_msg
-is empty and the queued skb is pending verdict processing?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52225416519
---===============8142006705280487511==--
+pw-bot: cr
