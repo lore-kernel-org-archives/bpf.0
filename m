@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497732;
-	b=RiEWkK9kqwEd1SGjwr//FJMuU8y51lW0Crt9v11ef0EKfwLq8nN3P3udZXklF5EzU3o0
-	 48IPwbj1aY5yHkRBnh30FOUBf95nZBN1Z681RJeCRAyE+P5eHkbNK/2fOY//OL3zF7VZU
-	 flVsGdohYe41YOQkLocQxTNbhtieuJxYi7gzP2SuvrOyHu/tfP+XhdrSrl8lC5rbc2ixe
-	 4uZtqQCwfT5jPjfpM2jPVedrDaz6G0IdLzLqx8+lTaMh8CI69okWBIcMpscG6spWeDLd5
-	 /Mpk40SkWR+4e/zMyV5wmNxmReFJE+ilgaTigcID4nTK3shkuzHWtB7f0LTg3kZm/dg==
+	t=1798497737;
+	b=s9J1E5OVkFpi9p5YTCF9eNS+Np/pxAyZ6mtKf6+Ut96YOckAO8x6WEoTjCuwNLaslFUm
+	 7PoeWGtcNhsaMksiyrF6NvC4Yg2P2AHz/WYbFBE6tnZx2Db6CaEgH53E7qZqw2kKotwfo
+	 AIQkOaagU+5jU0D4sBR+J0L5Rkb8xlurDjytylvGkiT/veUO/X/THWHXh7VLfWSADQQun
+	 fEkUJI8R6LcT/e76mYRl96gK01OMYLUOVtWK5Yt5SGln53x5VWOBYJ4Lxn9sCi4rIGgTP
+	 ix/NLoO22z2PtKTxN+aYSDNau97Rdxu+CKXFWsp9ovXs8R8KGMIWDjo9Ds2xBQt7ZUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497737;
 	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-Authenticated-Id;
-	bh=jMYtKcYua01LZuH0+0TzFr9bomnN2wsOXYU8DGN4CRI=;
-	b=yzfmfAECSxAJ9C57SzEnY3kMEmARWjcqw5JaqUwPFDdHbwWoVgy8bYFHdiZzTfZGEp68
-	 UTHhIbOzGrsYcowJ8ItVvTFA9/bHCTQ3EkV84WDL6hlUa+4rzJXe3CXj0L061zGMw+ges
-	 0GX6Nl0qqkHXtII6/6v0PwJXkKqX/3TsFgBWulkBWi9jKMBt+BODell86UwfnRt6X9AR7
-	 zzBnUvoEv1mc6P7EibOdrykW+3EIXTgnnK+RGwTxjJGFJKqpQo79x/fbYjkTW7PNC/9Ix
-	 sFnqoJznHvkqAibML5uM2GTtA3NJLlYsVDKjGQuZxasoZEO+bZb6Nt8PDz+kIqNx1xA==
+	bh=9a7bsNL6AEEZYBzvPGjDHyT0w9LAfWT3OA+iNErLwqI=;
+	b=o7Dgl3FBywlTdpM/Ju+1isXEB3vO1YH4rwwVmFbTHFKiTWO5vK5mxLyKEJpPLRaa2Pd6
+	 SN3eNEGws7VShKCxsx2VjYVV6Ui0PpoK9VesFUJGO9yJQIPbg6A6/ONx6jXUt37jq6Clo
+	 43/DXlqQjR2oEpIwRJ0StPi1zavYfaBtKlyKKmDa4nWtbyxJ5RSnDaj7gvRP4/TehQram
+	 SAephvVDvQVIPtN0XyKAJmDBFb4rOwvnnvVMOl9ZINaFNczbeC+O3LNwl6E7l1PTwpTJd
+	 2BhojlNa7suY/wu221t8YSojp07Xa7X0T6JOkkb2BKn8Tk0/2sB+cYjFT0z++e+6wTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=devling.xyz;
 	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=j87J9E6o;
-	arc=none smtp.remote-ip=136.175.108.106
-Received: from mail-108-mta106.mxroute.com (mail-108-mta106.mxroute.com [136.175.108.106])
+	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=UzYPim+y;
+	arc=none smtp.remote-ip=136.175.108.212
+Received: from mail-108-mta212.mxroute.com (mail-108-mta212.mxroute.com [136.175.108.212])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEF4606A31F
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 22:42:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FEF4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE11B606A683
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 22:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE11B606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=j87J9E6o
+	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=UzYPim+y
 Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
  (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta106.mxroute.com (ZoneMTA) with ESMTPSA id 1a2bed161a5000b42b.01c
+ by mail-108-mta212.mxroute.com (ZoneMTA) with ESMTPSA id 1a2bed17838000b42b.01c
  for <bpf@vger.kernel.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 28 Dec 2026 22:42:02 +0000
-X-Zone-Loop: 0af634c6dbed0fbf86fed35779b0125516a92a47dcc5
-Received: by filter007.mxroute.com (Postfix) id 4jyrtd6lcDzWZpZ;
-	Mon, 28 Dec 2026 22:42:01 +0000 (UTC)
+ Mon, 28 Dec 2026 22:42:08 +0000
+X-Zone-Loop: e8d01676cced2b6b32fcd278045c2e03666aa7355ee6
+Received: by filter007.mxroute.com (Postfix) id 4jyrtl6WBbzWZhk;
+	Mon, 28 Dec 2026 22:42:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
 	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
 	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=jMYtKcYua01LZuH0+0TzFr9bomnN2wsOXYU8DGN4CRI=; b=j87J9E
-	6ozqFXqmm833REvXxqK5JxGNThs25iarDJO/0RfuK3brNAGT+yZ68lzFUMQtzikDUiw5GNlITlTbS
-	h9loAfqqVEE6TfZg5LSsGUXXMc3t/8iV/Yaa8BflLhVT9NvGWAZCc48KPAToS8EpHPoMHmef6Rl5O
-	3wtj9AkdyAQMAjLlvifFSapWBB6QYZzjou9G2usxFAy68DSngFa4fAmPRRCDRtRH1XytNZ1T0qvTz
-	+Lm1ogHGeRtp6TCUb74f9fQgnXXmzq4Szsxvuvqf4UvnJ9eLDEOy0+ivJOPUNqhzIu/gwMkmq7Kz/
-	uK9S77rAlv1hVZCz23HwbxQs1KXQ==;
+	:Resent-Message-ID; bh=9a7bsNL6AEEZYBzvPGjDHyT0w9LAfWT3OA+iNErLwqI=; b=UzYPim
+	+ytbKkbWNZEu6eKMntzW1Xdkaa1VdLMTvionIppismuCKMa7vVoB1s7nFHywvoPZdE1C1tAM+6P6I
+	yjPsskgZeU41xw68qP1vZRZT1XDzuWsv/HLUKcnuekmFI4+kw6rUVS3D624Rdl1w2MfgfupAqEBKF
+	8HMQUv9AhXBQsWZhMb3RqwnKiyK6G9S4QTp49tPcWKhbE4lZmuBrR2osP48K7i+k6x5EC32MvQivs
+	9/6kyp46bPMFScfFNEOZ2nKjVFZkwar/mktW1BCCdr4jhUAwG3TS8tTIQn2oAq1Q9d4g510kGi1rq
+	d6enr3LIa2Sa3gqbTFgMOawQ0VRQ==;
 Received: from submission.mxroute.com
 	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <valentin@devling.xyz>)
-	id 1xiJPi-00000005vJJ-2vKQ;
-	Mon, 28 Dec 2026 23:41:58 +0100
+	id 1xiJPo-00000005vJJ-09dU;
+	Mon, 28 Dec 2026 23:42:04 +0100
 From: Valentin D'Emmanuele <valentin@devling.xyz>
 To: netdev@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -91,9 +91,9 @@ Cc: bpf@vger.kernel.org,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	Valentin D'Emmanuele <valentin@devling.xyz>
-Subject: [PATCH net 2/4] selftests: net: udpgro: do not attach an XDP program
-Date: Mon, 28 Dec 2026 23:41:05 +0100
-Message-ID: <20261228224107.3297441-3-valentin@devling.xyz>
+Subject: [PATCH net 3/4] veth: turn off the peer's checksum offload while XDP is attached
+Date: Mon, 28 Dec 2026 23:41:06 +0100
+Message-ID: <20261228224107.3297441-4-valentin@devling.xyz>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261228224107.3297441-1-valentin@devling.xyz>
 References: <20261228224107.3297441-1-valentin@devling.xyz>
@@ -109,91 +109,79 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Authenticated-Id: valentin@devling.xyz
 
-Since commit d7db7775ea2e ("net: veth: do not manipulate GRO when using
-XDP"), the program only turns off the sender's segmentation offload. Use
-ethtool for that, and turn GRO on where the scripts need it.
+XDP_TX and XDP_REDIRECT turn a CHECKSUM_PARTIAL skb into an xdp_frame,
+which has no checksum state. The receiver drops it for its incomplete
+checksum. With XDP_PASS, after the program removed the outer header, the
+stack could accept a wrong inner checksum.
 
-With the program, the next patch would let GRO merge the tunnel packets
-of udpgro_fwd.sh, as with tx-checksumming off. udpgro_frglist.sh would
-receive nothing: its tc program needs checksum-neutral addresses, and the
-script uses others.
+Turn the peer's checksum offload off while a program is attached, like
+GSO. TCP with XDP_PASS gets slower: sendfile() by about 40% in a KVM
+guest. Completing the checksum in veth, which must come before the program
+moves the headers, would cost sendfile() less but send() more.
+
+A program that changes a packet now has to update the checksum, as on a
+NIC. Two cases get worse. On a second veth, after GRO, a program that
+replaces the outer header by one of the same length hides a wrong inner
+checksum. A tc program at the peer's egress that removes only the IP and
+UDP headers can damage the packet, as on any device without checksum
+offload.
+
+Before v6.12 this also needs commit 10154dbded6d ("udp: Allow GSO
+transmit from devices with no checksum offload") and commit d96016a764f6
+("udp: Compute L4 checksum as usual when not segmenting the skb").
 
 This patch was written and tested with the help of an AI coding
 assistant; I reviewed it.
 
+Fixes: 948d4f214fde ("veth: Add driver XDP")
+Fixes: d1396004dd86 ("veth: Add XDP TX and REDIRECT")
 Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
 ---
- tools/testing/selftests/net/udpgro_frglist.sh | 11 ++---------
- tools/testing/selftests/net/udpgro_fwd.sh     |  4 ++--
- 2 files changed, 4 insertions(+), 11 deletions(-)
+ drivers/net/veth.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/net/udpgro_frglist.sh b/tools/testing/selftests/net/udpgro_frglist.sh
-index 9a2cfec115..c2e1c46517 100755
---- a/tools/testing/selftests/net/udpgro_frglist.sh
-+++ b/tools/testing/selftests/net/udpgro_frglist.sh
-@@ -7,8 +7,6 @@ source lib.sh
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 9dcc723b07..ae2f79c550 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -37,6 +37,10 @@
+ #define VETH_RING_SIZE		256
+ #define VETH_XDP_HEADROOM	(XDP_PACKET_HEADROOM + NET_IP_ALIGN)
  
- readonly PEER_NS="ns-peer-$(mktemp -u XXXXXX)"
++/* Off while the peer runs XDP: xdp_frames have no GSO or checksum state */
++#define VETH_FEATURES_NO_XDP	(NETIF_F_GSO_SOFTWARE | NETIF_F_HW_CSUM | \
++				 NETIF_F_SCTP_CRC)
++
+ #define VETH_XDP_TX_BULK_SIZE	16
+ #define VETH_XDP_BATCH		16
  
--BPF_FILE="lib/xdp_dummy.bpf.o"
--
- cleanup() {
- 	local -r jobs="$(jobs -p)"
- 	local -r ns="$(ip netns list|grep $PEER_NS)"
-@@ -37,10 +35,10 @@ run_one() {
- 	ip -netns "${PEER_NS}" addr add dev veth1 192.168.1.1/24
- 	ip -netns "${PEER_NS}" addr add dev veth1 2001:db8::1/64 nodad
- 	ip -netns "${PEER_NS}" link set dev veth1 up
--	ip netns exec "${PEER_NS}" ethtool -K veth1 rx-gro-list on
-+	ip netns exec "${PEER_NS}" ethtool -K veth1 gro on rx-gro-list on
-+	ethtool -K veth0 tso off tx-udp-segmentation off
+@@ -1545,7 +1549,7 @@ static netdev_features_t veth_fix_features(struct net_device *dev,
+ 		struct veth_priv *peer_priv = netdev_priv(peer);
  
+ 		if (peer_priv->_xdp_prog)
+-			features &= ~NETIF_F_GSO_SOFTWARE;
++			features &= ~VETH_FEATURES_NO_XDP;
+ 	}
  
--	ip -n "${PEER_NS}" link set veth1 xdp object ${BPF_FILE} section xdp
- 	tc -n "${PEER_NS}" qdisc add dev veth1 clsact
- 	tc -n "${PEER_NS}" filter add dev veth1 ingress prio 4 protocol ipv6 bpf object-file nat6to4.bpf.o section schedcls/ingress6/nat_6  direct-action
- 	tc -n "${PEER_NS}" filter add dev veth1 egress prio 4 protocol ip bpf object-file nat6to4.bpf.o section schedcls/egress4/snat4 direct-action
-@@ -84,11 +82,6 @@ run_all() {
- 	run_udp "${ipv6_args}"
- }
+ 	return features;
+@@ -1650,7 +1654,7 @@ static int veth_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+ 		}
  
--if [ ! -f ${BPF_FILE} ]; then
--	echo "Missing ${BPF_FILE}. Run 'make' first"
--	exit -1
--fi
--
- if [ ! -f nat6to4.bpf.o ]; then
- 	echo "Missing nat6to4 helper. Run 'make' first"
- 	exit -1
-diff --git a/tools/testing/selftests/net/udpgro_fwd.sh b/tools/testing/selftests/net/udpgro_fwd.sh
-index 9b722c1e4b..bdd8ab24b1 100755
---- a/tools/testing/selftests/net/udpgro_fwd.sh
-+++ b/tools/testing/selftests/net/udpgro_fwd.sh
-@@ -3,7 +3,6 @@
+ 		if (!old_prog)
+-			peer->hw_features &= ~NETIF_F_GSO_SOFTWARE;
++			peer->hw_features &= ~VETH_FEATURES_NO_XDP;
+ 		peer->max_mtu = max_mtu;
  
- source lib.sh
+ 		xdp_features_set_redirect_target(peer, true);
+@@ -1665,7 +1669,7 @@ static int veth_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+ 				veth_disable_xdp(dev);
  
--BPF_FILE="lib/xdp_dummy.bpf.o"
- readonly BASE="ns-$(mktemp -u XXXXXX)"
- readonly SRC=2
- readonly DST=1
-@@ -53,7 +52,7 @@ create_ns() {
- 		ip -n $BASE$ns addr add dev veth$ns $BM_NET_V4$ns/24
- 		ip -n $BASE$ns addr add dev veth$ns $BM_NET_V6$ns/64 nodad
- 	done
--	ip -n $NS_DST link set veth$DST xdp object ${BPF_FILE} section xdp 2>/dev/null
-+	ip netns exec $NS_SRC ethtool -K veth$SRC tx-udp-segmentation off
- }
- 
- create_vxlan_endpoint() {
-@@ -270,6 +269,7 @@ for family in 4 6; do
- 
- 	create_ns
- 	run_bench "UDP fwd perf" $BM_NET$DST
-+	ip netns exec $NS_DST ethtool -K veth$DST generic-receive-offload on
- 	ip netns exec $NS_DST ethtool -K veth$DST rx-udp-gro-forwarding on
- 	run_bench "UDP GRO fwd perf" $BM_NET$DST
- 	cleanup
+ 			if (peer) {
+-				peer->hw_features |= NETIF_F_GSO_SOFTWARE;
++				peer->hw_features |= VETH_FEATURES_NO_XDP;
+ 				peer->max_mtu = ETH_MAX_MTU;
+ 			}
+ 		}
 -- 
 2.53.0
 
