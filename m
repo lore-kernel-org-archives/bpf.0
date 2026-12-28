@@ -1,105 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467149;
-	b=MctQST5KMStGEpQflBMbc57yJwHHpV3PLJwCm2w8FS2v4ekhHtzP8DQq28VEdwnWAU9s
-	 MEF1meY4BZflH9ooSsTQbsbdp6dc8flwbQgt9nVIxYEev1VbChcj6wFSDMx8GG8Mxa4kB
-	 EOOzycgb0WphVpMuwBmW0jzwIRGQAJ+NOzalezsIkt9ZQ6oC0HI9xEqMPLT0SUs2VCLhB
-	 6npj42wQUfrYl2NxV1prem2i+hBTiwnlhMqMvDsAEqM0cV6oXw/RAUbRnJL9HoFi9jxz3
-	 HCj4TRDca0OcFFycHblkWf8xlvr/nw7qrNNBElgQgFnQN1Zs6mDTa29WQ3KQ9G/9E8w==
+	t=1798467956;
+	b=coZqO3ila4A/56dYaF5Aa8B9ILty/IKh0pFAw/R5zhsbVte769PSDreMMUhG2AAR9MT6
+	 Pq86SUHiZiQMFDqHTUpejdJDjIkDKcxD4vb/kxY384RRbsbaZ4m1V8ofowGV07Kt6kjIK
+	 YhqyvP8+fsuiNhFkUunldaBWEVlghxghW6nsC3sc6REl/QKrZ6j7HN6sNWtHQTnxNAjsx
+	 fVeyCxBlv6XLJNijua9afTuGCi04h+IudwldMPw2yT7mn9Oq1UPxMj+WlpohY2qXdXA6M
+	 JZrvZLzldi8AZRtm+MZOteFzrpIS4zvQ8CAgmt57CISbn5FAgDOK8HXdCK/i9naCQjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467956;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=4k5lFUN2jJQO6/CcTjS73M70LpQ9v/9FoGj/opwFXpw=;
-	b=tM9USlDeBHsW9OK7qqC9EJLQ48v3cmG2pZ87oNT5z2DP3jMIcJS6cs9dvI2N2IqmIjZc
-	 iNG3SWmkqNzgqfS1eMWV2ux9CQzmiKWRlox4GoWMvoFI8Q+VaOTSOytk4qPUBQQhZqyEG
-	 6FIt2mSOf+q2Cyrq4Kjeari/EHiYLaOqTb2t11EzQDWT7qSWjKLdjJC2RM+37XrB0C7Jp
-	 wbkLg02VF1sHDp5Mu8vUWtow0T2lrcEPIt3bt1ZwmDg/u6vJj+VGPAkLgQdxKwq1F1BN0
-	 TjKwJ+SaaLMb9+EFXXaJW7VRLoVKxb5L5JCqiMukIQ9PEE7Gw2zwWBg4tO692NYVTyw==
+	bh=RE/85VV7dViDFDGfYaOgMeZA0It/alVfCxlfmfmI4Wk=;
+	b=cij56aulpufszPcseN8qW06b8ki7mtwqdGY2OsMKcEu3A1DAkGAib8JDkhgNjKZg4yRt
+	 MeFbezomb4rKluh7Ehb+c/3Z83mv7zKwBPLyUG7sj96WFYQ+/YmA9zLnrP8+DUEzNXo2i
+	 ftONUu2w+tnzihqqZ2gCwZ0bBejXkjeWUxTlwp1mvugOl49bpvTJQnDws6NmzYY3CQVbu
+	 35OUDBe7EV20OYLa4+iYCfXhFDbR2Moz2rb67ql1h5DYMs42tR2OmfO1dsWo/UDbjFlc/
+	 A3AIkrLmcRUtF6kpeqmdKMlzrypvvarpPuVr4lIYykc67HiaH3FO52wamMJ0IjmP0Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aGhZ94Aj;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b="j5T+Gcd/";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2F5606A683
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 14:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C2F5606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C266606A68C
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 14:25:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C266606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aGhZ94Aj
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so35635995e9.3
-        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 06:12:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=j5T+Gcd/
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so49779675e9.0
+        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 06:25:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798467147; x=1799071947; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+        d=blackwall.org; s=google; t=1798467951; x=1799072751; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4k5lFUN2jJQO6/CcTjS73M70LpQ9v/9FoGj/opwFXpw=;
-        b=aGhZ94Aj0k3hiG/liqgWdocx62PWF0i9VY+7j98cZm6A44p9KuyBw2/MEKXUoZ/ni7
-         ndKTflC/btsOBDLoFuqCfK3SA8RZUxIhtjVtXxDNmtMw8z0S+4OqBuUCoPMJa0tHA4mM
-         jVw5v8eXMv27DfPZD8XBSw0HIn7sshEbqx0Om/whNqSNTdncPQeUBf3sHL8ijGPRRlEW
-         fVGHSebg8eMRE5FHRy/16jaRQobpYSAabJRhnq0fhAYW0zxSCss3SjWm0vZ3FXdLdhJ9
-         /zBmrESVr0DiTJvQt4vj+FVze6oLe6Xw4ihquRjcAgu46PJ/+qkd6cInfdxMQXlYI9xx
-         j/ag==
+        bh=RE/85VV7dViDFDGfYaOgMeZA0It/alVfCxlfmfmI4Wk=;
+        b=j5T+Gcd/KChT8F9JOaeRd/JmEvqTeyyQD0etlikMbuGPXHa65RSoso3wJGsrJJ0M3e
+         BeTWF0C1n8ld+iQIvmXg1QHhasscO0KHnzlEqK+IXIQqT74UJ/1yj1G7L8j2uAH9c6ew
+         DR+MTSsFfKBjn63Xv+iGNYY8n1xB63t2ujHWe42mTf2KOYi3A5SWHg0S3J7tMif8QrDe
+         xTL/DNEYqdNJWwRg7uKRXLWQj3ZAr+Y6bnIiM8a1zU+q1cggh8xjSRAQ+8bmgUQRXsJ+
+         vDjklbATsC9mwmeRNHsOwtXDI9QNrff/S0KN359qij/463yHTOU6hPqr01VhtVoTbaDK
+         OoSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798467147; x=1799071947;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4k5lFUN2jJQO6/CcTjS73M70LpQ9v/9FoGj/opwFXpw=;
-        b=cYC5SydkchqxR81QB/atd5Pvkc+bBS0Z7GqeS4oHbfpiIRJoRcbWXB0wr0CikOltdE
-         StKEqdmYA7vsa5VD8fnFz/7utuNtiZ/pCxGNbFN557CybCYW9NPnrXjoFQgQMmVENi31
-         y/f2QdDOKJEQq5Ey3XEOmC0GlY0mG8++pfVJS3hN3pIlPUNedTm7VcVuE0FuSMIi6r6y
-         UzMZKiIZoCc2e+uzBkX3rgx01bg1yq/xNypgjSDgz1+01zDkuEyojMb30K3uK+wdcy36
-         Z89+Fnz+XK3VMxV34boyZlvMiKwhQ7EKdi/6WEYevIpfw4Ttcpu026dHEYUox/kO4p4C
-         bc1w==
-X-Forwarded-Encrypted: i=1; AL+hErFcAjhltVE/OqIL+CTow44WmBHk70sRZ1SU0xZCO6NzjrH3bLqHfaeXosi3fulfYk0ytS0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUDQUsYvIN5k+bKmHImhH+Yi+Iqrwj70bK2YjbU5rFiJPFVszq
-	sDSDe73dJr0gD+8656FPVx1YC4zBtPrYT2tPU/WxW8XVntbz0B2LNUatjs/1qXk3
-X-Gm-Gg: AZFdTZcbxAVZ0c1tT2MuewoBr7btvhJdD3Y1i+Yv4lwU/Zv/9gvPBWrcYiLbsIYHEuV
-	5vw6YmUpdluKb3yszc11hLdGRQ04PyRNaH6W0ySh3wxIdvFbEchH2uSk3JDAPyUhCyeLviU65CP
-	Pn0gopooPhZCBwafvgTnqMYs10yvBQLVvpLL2/efANCmz475itupNh62IVWkSJWpGbf9e/wZXrm
-	VH3ybmlp8zNksNWo8YNOWvCB2lsBGrAdGBBDpi7kQvK9nr4i4Wl13WtGy3YbKchLPQn01X9tc8R
-	SQSTXbvq0g/2vnWSbE7efPz9lI2UG8X+9+u5nu2rSYgSGgZbguVHNiZBEs9Qea0cT05as+2xvaj
-	wyOtyC+gmSS+szpdN4H5LsqqC/K6Exwus1xK4Kh+XxEzT78Shyq4JePyyGn1xAFWXBjZosmlRBH
-	G6WcIQfduOEg/5yoImgrfyCpalaRoTXy9r9ln98szN1RbdErm5KQQI0rgMiXwnjVHe3hj/uBHvs
-	Rha7TN/TYg1UsMyk9Kr4JLpNON//W3iPU44dA7om8NGYRmeHRkMJjLfUz1Bqh5D3I/6txKw1Rv4
-	pkkUwQlYS1lnjgtKtWXqOcA50BeSPKMbCDuyrdxFVwcXqJBl
-X-Received: by 2002:a05:600c:3f0d:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdcf85be62mr279049565e9.3.1798467146899;
-        Mon, 28 Dec 2026 06:12:26 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm35195793f8f.39.2026.12.28.06.12.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:12:26 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org
-Subject: [PATCH net] virtio_net: fix XDP frame_sz in small buffer mode
-Date: Mon, 28 Dec 2026 17:08:17 +0300
-Message-ID: <20261228141159.295215-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        d=1e100.net; s=20260707; t=1798467951; x=1799072751;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RE/85VV7dViDFDGfYaOgMeZA0It/alVfCxlfmfmI4Wk=;
+        b=Fzn/O/Nak6SzAHS0UyYCocJXD/iBh0vc8YUJ4KzfknIMTAJFQEX1iWJnC7fm4fzD7P
+         bwrBAsxdpFNpdJk5DO1NQezYUslAQ16boWB5+9imXqLt3chPbp5auyRliK734N6pSFXe
+         7dybGvXvfGhSL6/gVaC/iKeTOQF9BzyEFI6GIVOApy1H2tUXTbYthL+V+WeASzod8xvM
+         CUNlCIeAJKleWn37TtvR9XXUYH9wgbQyhEU4oqo1pmxTT4xpwO1eqk2lPv+mrxuPD0Lm
+         eFWo18AQrfu7CqPaJDaRKnYNlv7MzSJzSFYtLeYqmzY5+Va2KsWMNib4C78Vsp+SUXEs
+         juXw==
+X-Forwarded-Encrypted: i=1; AL+hErF8ZAz3T1FKZWsKBkUaBDGEQPse3LagJdgo3ce+Rrax4gQyfXubhkO6nRaxhHqbFdY/gQE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHc7IGB8UjDaF2HAwH3bsrLaXat8Y5NS5U849lmn0doUo0p/zMm
+	/hl0zBD8IhtdTnxWW4UxbUXa8el0W4Sj3wDYkejRsQRcTw9ts5B0COMvJKpYUr18NHo=
+X-Gm-Gg: AZFdTZexJszrIPigjtF9AlHpMKu0Tz0bMOi7CoH5uAZrvX1+mbZfL/Ufkouh6TT6S3d
+	1Nd0BmWgJrSdJNx0phxB1Ec6peM6vOO/bonhipbCX3Cv2NLhNrfo3Y3823e2bYg9aDurUTDieZv
+	eGSo8ndWaNcxB6M/ct7KdXJwl4R95yGIF4IsIL7Qr62lkzYWsGRyWOdZxIepkmFCCk/FbLDhv8l
+	c3IGIM6mWx0NOb2bv+vFbEbvRL3BKGqM4GsVQBiINXaW2+JETr1TmW9HG0EDry4PTFvby1ZFaWX
+	mHm0UFkx+3U29DtB9gNFG3bh+JnRDlGuZogtLYQnwPuAYthoCwnZ5ZvaHRZdpCG/2+fc3kcg0tz
+	wQ0SEOlPZwXtKpgr8c59NdoLm0d/ih+qS8xyT7zIBJidByB8CIzzs2pcczt+7mnronmS3Iew9rl
+	NH01K8w6bksrR3TC7bBjbjFw7W78+1U55H0gLmeuK0CeOkbN8XmtG5nXvBZyLuG4uS5r2pA6jFT
+	3G9OLYzHNMYlAUdk0imOgKF4/NosvxqzfU4fqtWrgg7C5Gedhex11W3Dqnsg88J39DYWuKEzc5e
+	QH0ZiXv/fLHCO4/8XJdDBSzofvU/ZeUlvEVbxtROC5STafzVqIlyqnXyj3fNguxVW6r6gBa545f
+	0+w==
+X-Received: by 2002:a05:600c:3b0e:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bdd4b23460mr311279355e9.23.1798467951103;
+        Mon, 28 Dec 2026 06:25:51 -0800 (PST)
+Received: from [192.168.0.102] ([109.160.72.185])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm254313705e9.0.2026.12.28.06.25.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 06:25:50 -0800 (PST)
+Message-ID: <cca066df-e365-4dae-adfa-33bc3d06cb82@blackwall.org>
+Date: Mon, 28 Dec 2026 16:25:42 +0200
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -109,41 +93,100 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: bridge: drop packets without an Ethernet header
+To: Minjun Choi <sbfmt06@gmail.com>, Ido Schimmel <idosch@nvidia.com>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Shmulik Ladkani
+ <shmulik.ladkani@gmail.com>, bridge@lists.linux.dev, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, stable@vger.kernel.org
+References: <20261228115219.875-1-sbfmt06@gmail.com>
+Content-Language: en-US
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <20261228115219.875-1-sbfmt06@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-receive_small_xdp() passes the full buffer length as frame_sz, but
-data_hard_start is VIRTNET_RX_PAD + hdr_len bytes into that buffer. The
-frame is reported larger than it is, so bpf_xdp_adjust_tail() can grow
-the packet into the skb_shared_info area and build_skb() then panics in
-skb_over_panic().
+On 12/28/26 13:52, Minjun Choi wrote:
+> act_mirred can redirect packets from a device without link layer header,
+> for example an ip6gre tunnel, to the ingress of an Ethernet device. The
+> MAC header offset is then the start of the payload. If the Ethernet device
+> is a bridge port, the bridge takes the payload for the Ethernet header,
+> and doesn't check that it is long enough.
+> 
+> The ebtables targets snat, dnat and redirect write to that header. With a
+> payload of 8 bytes that ends at skb->end, ebt_snat_tg() writes the last
+> four bytes of the new address to struct skb_shared_info. One of them is
+> nr_frags, and skb_release_data() then releases whatever is in frags[],
+> which is not initialized:
+> 
+>   BUG: kernel NULL pointer dereference, address: 0000000000000008
+>   RIP: 0010:skb_release_data+0xc8/0x200
+>    consume_skb
+>    dummy_xmit
+>    dev_hard_start_xmit
+>    __dev_queue_xmit
+>    br_dev_queue_push_xmit
+>    br_forward_finish
+>    __br_forward
+>    br_flood
+>    br_handle_frame_finish
+>    br_handle_frame
+>    __netif_receive_skb_core
+>    netif_receive_skb
+>    tcf_mirred_to_dev
+>   Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> An unprivileged user can do this in a user and network namespace.
+> 
+> Drop packets with less than ETH_HLEN bytes between the MAC header and
+> skb->data. There can be more, a VLAN device with reorder_hdr off leaves
+> the tag there. bpf_redirect() and generic XDP also check for the header.
+> 
+> The bug was found, and this fix and changelog were written, with the help
+> of an AI assistant (Claude). It was tested in QEMU on x86-64: the
+> reproducer does not crash the kernel anymore, and ping still works between
+> bridge ports, with snat and dnat rules, and with a VLAN device as port
+> that has reorder_hdr off.
+> 
+> Fixes: 53592b364001 ("net/sched: act_mirred: Implement ingress actions")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+> ---
+> The reproducer is not posted here, I send it to the maintainers separately.
+> 
+> act_mirred itself can't refuse these packets: redirecting packets without a
+> link layer header to an Ethernet device is a normal setup, for example from
+> ppp to ifb.
+> 
+>  net/bridge/br_input.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+> index 74f8436dd90..4ec5b150ad0 100644
+> --- a/net/bridge/br_input.c
+> +++ b/net/bridge/br_input.c
+> @@ -361,6 +361,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+>  	if (unlikely(skb->pkt_type == PACKET_LOOPBACK))
+>  		return RX_HANDLER_PASS;
+>  
+> +	/* act_mirred can redirect packets here from devices without an
+> +	 * Ethernet header.
+> +	 */
+> +	if (unlikely(skb->data - skb_mac_header(skb) < ETH_HLEN))
+> +		goto drop;
+> +
+>  	if (!is_valid_ether_addr(eth_hdr(skb)->h_source)) {
+>  		reason = SKB_DROP_REASON_MAC_INVALID_SOURCE;
+>  		goto drop;
 
-Subtract the offset from frame_sz.
+Ugh.. so we have to sprinkle this check in multiple places because of broken ways of redirecting.
+Very ugly, at least drop the unnecessary comment.
 
-Found by Sashiko. Reproduced in QEMU with a program
-that grows the tail: the guest panics without this patch and passes
-traffic with it.
+I'd fix this in a more central place for everyone instead of sprinkling these checks all over.
 
-Fixes: 9ce6146ec7b5 ("virtio_net: Add XDP frame size in two code paths")
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
- drivers/net/virtio_net.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 5eef2c315963..2b58b7e4f059 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -1915,7 +1915,8 @@ static struct sk_buff *receive_small_xdp(struct net_device *dev,
- 		page = xdp_page;
- 	}
- 
--	xdp_init_buff(&xdp, buflen, &rq->xdp_rxq);
-+	xdp_init_buff(&xdp, buflen - VIRTNET_RX_PAD - vi->hdr_len,
-+		      &rq->xdp_rxq);
- 	xdp_prepare_buff(&xdp, buf + VIRTNET_RX_PAD + vi->hdr_len,
- 			 xdp_headroom, len, true);
- 
--- 
-2.43.0
-
+Cheers,
+ Nik
