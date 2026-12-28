@@ -1,103 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798479391;
-	b=luWAue6WjNkjlPtO6Jr3f4XUx1l6fuxYMge23lKSq2ZJN4ML3hQOSOWxxegXnmp0spBA
-	 wa0rtwz4Yxd1d5oqvt0FhVHtynsVRFNbdTfd1LKu8/KuEi8zRniM9a9KNVOL6rgJvqyvQ
-	 ohbZIkgw66faDajcswJXug/24R4S8oadwubZxBQZxLf94GNZGCVC0xMK7Yf1zQJe2O6zK
-	 /N3cJuJeyD1BrLTrA8nR+NS8FPBlxLdJV9D8CV2IpbHaYHpSUUr5bcP/6KFkGYDRHOddW
-	 DizxAW5fnf9TUq+eULYBOobmKCfsrfYXKYgwmrzs0rkBK6OsucgHCXoTlaFuHsY/8Sg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479391;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yOqiS7NdG4A6+heMZonGxVSGtIdOnpl/+rOX9FONWGw=;
-	b=z5zVmqlliKWpGgpB4Z/Xpic9Rs94T+GeMRe7FMF7SnfiuQZML5oAbzO8oSBTyVkkt3nG
-	 5k1RgAdG4XNzDG3UfJDofMjMT7YdfJUYMifKcpqEXVcvki1Lx+R1UB6uXili1Q6KlDm6F
-	 E2yBeFB7EtCIqXu9Kiv08tLhv3CW7PlNdafzazpDRtcOl01/ImNQ9Kvaf9ZsiRPA2GmFS
-	 qwuFP1NiG1EqcmrJtR2UYvjSqdow9673ZdcYggnl2AoDX0r2FDBRsA1aZnEqMD9Vplawr
-	 9+1eVg/iRgDoesOLrmycRhmrR0Y8Jbq/A/d+yZI3X92ZwAI2hTfbs4NFIH04E34G9gQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Jb26WT6C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.24
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazolkn19011024.outbound.protection.outlook.com [52.103.43.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798482456;
+	b=r2ONTtfMiUvaqPpOGBuxFIrYqDLFBB73gb3lDMlerR9G7rQzhfdj6bXDWmA8otAyxR8h
+	 cn96DgxXDBoLdzcWO3PAEM+tVfeZqsG6YS6fhegMwMz1NTLKfF3nPQabWp0v+S3x9+Anl
+	 7cxA5rt3NtgWAxi17vvPxSjhLvk/jPGVWR/eUlKkdFoLj6VUeE2m+tIB4AA56WEXSObop
+	 Dk10AIPAD5bwsmRSHAXiE/Sg7NQb9za54YyF/u/y/kzwEpW+7YaJ31ly1JrUh9SOtc6Tk
+	 huN2ruzB3goaN35B2V+3IuSOUFwwtEcBRcppYz+zB0Fs92yzCs8l5aTlf2TyH8gWkDg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482456;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7AMYwa9Xi3ILSUDFuvqdPR4UIUSaNdQjPay+m5j/1RI=;
+	b=Z7anfNPKrJKoVwPutaT0F9Fy2ycK5Cjzg6zcXQkmsVqITAS509ECkMF/rCJsvywl+dLZ
+	 igTQRQeCCmN/S23Iqsdy7lFOfSpjBkmKyISRcB5Qe3yNuIt/Ql9KV8PE3M46puTKmpwss
+	 g+EFz7+WEgixylXWpUPtT+3za3FQEee2owXvSIfSdmi3YiI2gWFMKDshuKsjeadC6gvzB
+	 0APsvS7qQP5l+nXyo/P9/vZb8IXPCnyzQ9uWW5O+We5NshEOolOAQ3y3+R1ceNbntoT5P
+	 SEXL8pOd4r/R6s+rnyvWWe7VupbGdev6+IvDPBx9sHgdqJaIX/XLF3dyZtuYvGcPVUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rYBVqzwr;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDB3606A31F;
-	Mon, 28 Dec 2026 17:36:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDB3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D91606A335
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 18:27:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26D91606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Jb26WT6C
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UL3po98576Qa8WhHRyCfDdQRC30lmiOGJjAa6o9yj1ew+HihOZ26PEKw6eSbnV81oQ6OsDMNaeyzIDUNh49Bpe/PcHuUtmjFpAR5gNEtEU5ag5cp1ndNfjEpGwocI4hYehKHcAgGRI5ha1s8k5z7WWt3AM+1sAFz3aOWkFoISAxThX3sfnrHdBcIrDh0trHBykQS7MA8vdKnTH3xuB+S+EzbguyuEzelgIZEi6NONDwYh7ACehzbosomVn5Ldv6egSgtzaJD9/E8ZaVzUgXQ77jnCKqjpq89u5Tcq841GmheEy/6TILbYAiadMKcY7TQCZkBYud45yeAEcbph0fa2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yOqiS7NdG4A6+heMZonGxVSGtIdOnpl/+rOX9FONWGw=;
- b=iiYo2cFNis8BDMPwtjvx1OilkF43NwJ7zQYfkAyKSwNdPeR9bcV+RVISitz5zTvfY6KzuBk0slePad5nk7hoYKXrR56zBFgPGUG18od0ZSZp6G4kRR3L50xbG6qctXSkjq99RAgav3QOuOtmJwL0l6iFcreSwt6jkQix330FzOnD+AqeTyyj+tCXrXaSovyzpCO4cPH96wNyAnrvIPdRUQIZUpavwz7TQzqO7YruEhLXqCBzzy2V7GQ1QCKX2WRNVXM7PevHdpKh3rkldpi53dsFxLdrtOV1CESJKu1H1GMZbW2n01nU4W6BMftSQuRl7F2kxkOa1uxSSuCalvVsPg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yOqiS7NdG4A6+heMZonGxVSGtIdOnpl/+rOX9FONWGw=;
- b=Jb26WT6Cf3dep5uDSZZAM87v/hAX5Q2ykaseGbFKlCuWA74ZAzk2g/M6Wtko/vDbuxZrXtU+0Q82jxdGGc8m1VF7hl8mGVaPIeIg6dJtpEIUwwaqNrXEyWphKE0VTJz2ECtQu6PE90Aavddxk2wx1dPRtLpjBs70yvdP62qmZkp33SLpu0VG+FXkyRj7K2AdgXKMdAxt3Zg5jE77/ANUxK5vcoZyj21ZFJPboYcmSq/4+FONmllUCXveMqpvxxsHyQ1GcmN89G8Cs4gSquS9ntxXcJUYaA+Wfrng+9rqOwTHzn/E384FE4MbrcU1Gs1BKjjbILkDd1uU996PRLzMtw==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by OS3PR01MB6967.jpnprd01.prod.outlook.com (2603:1096:604:120::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 17:36:24 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 17:36:24 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH net] virtio_net: fix out-of-bounds send queue index for XDP
-Message-ID:
- <OS3PR01MB10251D7D663873D960E2E1D87E722A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: "=?utf-8?Q?=C3=96mer_Mete_Kaya?=" <omermetekaya0@gmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	"Jason Wang" <jasowangio@gmail.com>, 
-	"=?utf-8?Q?Eugenio_P=C3=A9rez?=" <eperezma@redhat.com>, 
-	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, 
-	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
-	"Paolo Abeni" <pabeni@redhat.com>, "Alexei Starovoitov" <ast@kernel.org>, 
-	"Daniel Borkmann" <daniel@iogearbox.net>, 
-	"Jesper Dangaard Brouer" <hawk@kernel.org>, 
-	"John Fastabend" <john.fastabend@gmail.com>, 
-	"Xuan Zhuo" <xuanzhuo@linux.alibaba.com>, 
-	"Stanislav Fomichev" <sdf@fomichev.me>, 
-	"Dust Li" <dust.li@linux.alibaba.com>, <netdev@vger.kernel.org>, 
-	<virtualization@lists.linux.dev>, <bpf@vger.kernel.org>
-In-Reply-To: <20261228145343.299794-1-omermetekaya0@gmail.com>
-References: <20261228145343.299794-1-omermetekaya0@gmail.com>
-Date: Mon, 28 Dec 2026 17:36:13 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TP0P295CA0008.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:910:2::20) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <2ad173e5-7123-4d2a-ac51-79ec378314a7@milk.local>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rYBVqzwr
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6ceed5105cbso6701091a12.1
+        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 10:27:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798482454; x=1799087254; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7AMYwa9Xi3ILSUDFuvqdPR4UIUSaNdQjPay+m5j/1RI=;
+        b=rYBVqzwrcS1hFCYXCtVw5KRdRsJogMpi9KSsWuC3ZvtNxKNWmPogEoSZvG5iqZWH4D
+         6jJIQCuygAyS9WD9CYWJwgsgWQfRRZ12mOqE8fx3x3KK6UITmjfPzauqOhKu1Lguvpfy
+         QJuw11X3t2pG5xGMDB4VwwdtbsbOLFX2RFNnV79voit7xiDrTpEJQjaiDEkAx1v9+wJ1
+         2YNEXd5tZaZBVstCSBJJwiEDm1BtY4k+G7EsoC2Or2dGeJ3HbD57g/t349HZ+b0s9slU
+         JWxcw/f3JCsXzMY8vIjt7f2oKWrvU40wVpQaBbpKKGk+TKFPMYhPXr3oSGzncvRl6ZcN
+         J4RA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798482454; x=1799087254;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7AMYwa9Xi3ILSUDFuvqdPR4UIUSaNdQjPay+m5j/1RI=;
+        b=AdZiryjIwDqqAJ+E7gk7AXG6gQkGJ7sl7R+NFisnRXzX1KI5P8RWnlNuccyirHc1JQ
+         diLnB2yn9ZNV7tdIeuXNo4pYNkO6IME3Bbi1pX9FWTuel7wScnf6b9SK9BznRmMR09OJ
+         34UhVOe4wUDf6+ajMjq9kMXAce+j+KkwNFzG8hKtk6R4mB/MZL1soj1G/EdW7MGt54Cl
+         f44Q2/QF1V50HEcMg4I8R7rAokV5a+8+GkUUjE9hJVo8OKazF3WfaUN6eIBXmgCGFuUB
+         vejlPtYg1rGkivM4m4YlK1LgVwpf+q9Y4A6pE9K5RlDUuXEyZUvKrnkG+uc1EflGSHyW
+         vexg==
+X-Gm-Message-State: AB4q+uGUpzS1QpUQXzC5Z0gcFjZ5HISFCJF4oDfiz8r2KjoR0SM+1Apk
+	/+Sgz1yq2OUBXR1xHX3kPvnNebTuaMxnWkyVCbSU8J5Mp/nJH49TuJyo3CWelTEM
+X-Gm-Gg: AZFdTZeDnQLZ0Hz42SjlztTQoAm1Y19wAprne++DBE6cABBI1Ru9QD5VjnzTuHjsTHL
+	6rabfRz4Ldqr3B6JaoU6LLyeWQq5Qyw4jctaio/kXQc30TZlzkQgYOxd2HhN5boGN7wct5yPA8O
+	Ey+le+eO+uavB0ExneVIEZtHZi2GRqE5n8FjMSThlq3oFB9ymwCNcE/kogj0JUz5qZ/yakLPyEP
+	z9vv8r0JnHNc/d5KfToMhMNSMoggcB+HpRLb0j8HBemVfZNIOkUFUFPryt8KJqr5XRnM0G0WWKk
+	oZfK4JMG+gpYBbSWHASs14S2orS9myrkPadcnxMUqwheE8eDX4/AMW+3qcZqZ5GELlF4R490VOn
+	527ijNRynnCl+MM+RAOH0G1P2dgq7ksgyxYLZOyanJQcxdpCjUXJKeZQry3baShgN7+Nr/teSg2
+	n0AMI1RTF3wJPVeKQheacgJmSciBSVd/JmNBzh6LG8Qp+YhblHgCaII6Eni5xCSTYZD+lC+xQ0N
+	KRdwteVKEhpgIyr+bcwWnFkekF8ZKY+m2sIajGfL6+iZdcql67yevIKumvZd7d/HKGw+q8LB7GD
+	DVEET9KSMe2TpmT7CKy/YkinKmzArVilfaZOR3XGWBUiWeBF98dkn8CAJYRjRpHspKXcxPcAoZp
+	O+oFJ52A8A/k4QaSd9DRK8vbgDgggJm+ewkUHvPRriJdBaWJj8Gpi2pJh5HhQNmED9exZQdKaYS
+	qu5U4gBqKLxLhW55P9cCzXhCGUrcOEjlw9IE5gQbLGLQ==
+X-Received: by 2002:a05:6402:c550:b0:6d6:38e:ba62 with SMTP id 4fb4d7f45d1cf-6d6038ebf39mr4652053a12.43.1798482454476;
+        Mon, 28 Dec 2026 10:27:34 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d05609ad59sm6839191a12.16.2026.12.28.10.27.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 10:27:33 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: bpf@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Hari Bathini <hbathini@linux.ibm.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Naveen N Rao <naveen@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Utku Erol <utkuerol71@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH bpf] bpf, powerpc: Mask the count of shifts by register
+Date: Mon, 28 Dec 2026 21:27:23 +0300
+Message-Id: <20261228182723.664809-1-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -107,155 +114,138 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OS3PR01MB6967:EE_
-X-MS-Office365-Filtering-Correlation-Id: 47f3a661-93bd-42a7-4d6e-08df650917e4
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|8060799015|25010399006|4140399003|24121999003|55001999006|23021999003|15080799012|22091999003|5072599009|25031999004|6090799003|24021099003|19110799012|41001999006|261223233016899003|12091999003|40105399003|52005399003|56899033|440099028|3412199025;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?TElrZUUvUkp6S05QcENDMktsMWQzd0R3UStmTHYwVnlJZ0QyRnowRXozQ2Zs?=
- =?utf-8?B?OXNwcldjRHpuMUNNZ29aZlgzY3lLdFZQZ05CYmNTZDBSUkQvakd3eXR5UzNl?=
- =?utf-8?B?M2VpTVBIUUd2UHlVY2t2OFpSQlVqRE0vYXRwV0VZWWw4YTdEc3lVSi9QSWE1?=
- =?utf-8?B?LzRydUhpekEwbkkrUTZFUnA5OThhVHZXTE5xWmc2NXhWYThlaEJKTVdGK3M0?=
- =?utf-8?B?WjZzbFpySVFqY1gwZ2lVSzRUcVU5OE5sckQrOHE4UmxwdS8zUkh6aEd0SnJ6?=
- =?utf-8?B?RTZHOEFFZnJ2RnNoQmZ1U2h1dkxrUUVEdGlaMW9sQmR4a3FkNUgxVk42YnVa?=
- =?utf-8?B?VDZqOG10dktPNVV5dDNoYjVWY0xzVk9JazVKUXQ2Yk9mTmZhVXlEOUhvMFc5?=
- =?utf-8?B?WmtkRW1xeXVMUnZPL25vSThhcWhiNWd3K1M0ZEd3cE9sdG9obkFnUXZHdmIy?=
- =?utf-8?B?U1JPMlNBNzNRZUhSYW1OL2IvSjBpc3E3R0ozZ0llNDlWaEJEdGhvWDM5QVZT?=
- =?utf-8?B?M3psQmQrelNmYktZZ0JKaU84anZsRGE3VWdSU2JCaC9mNGdTaUhsazlIR0lN?=
- =?utf-8?B?RW9CN3JzdnlIS0drYnpaZjY0c212M0ZPSGtTSE56S054ZmNMb0JTcU1JV0Ir?=
- =?utf-8?B?YktXM1pvL1F1ZVVjZmQxRWsrdzdNUVd0bE1meWVQRlFXclRQWkFRWmFmSXMv?=
- =?utf-8?B?Q1JNQ0RtSlZGVjh3a05BWVcwTjBsRnlrekFaVVE1aXpaTS9MWHlBMitYRE0v?=
- =?utf-8?B?RFdMSWE4S21lK2JuOHQ2WUVZNWJacUk4Wi9MM1hnOWlPVG4xRjJha2RWS2dF?=
- =?utf-8?B?R09NZ0ovOVhlajM2K2RBdjExdmd5QmFEOVFYeXZIbFRpancyUFBpa3dBWTUv?=
- =?utf-8?B?Q1lKY2tmMFI0V09lRWF0R2JsK09ibCtVcEhuK0RPNXc1Q0ZoNjNEVW0wdWdB?=
- =?utf-8?B?RlpJWnVGV1prQU9vblBaeVIzeWV6ZFhqZ2tCQVdOUnNYZnJ1WGY1Q3lmTEds?=
- =?utf-8?B?MlczVzlsSWFLZ2FVTDFjRFBOUlloc0d3bkNobE9RQXIvd2pFazlBRFJGVmVB?=
- =?utf-8?B?SmJoOFc0TStaaS8weFpIZEpxZ0gzTHppL3JITGZQNGRlUnpLZm9lSnBrbmNn?=
- =?utf-8?B?VG9mSEt4UEQzWFV1VHJNZWl4dDVscWFtV1IwU29mZmpQWDNWZFJIRnBMa1pi?=
- =?utf-8?B?b0pzRFYyeno1WmVBNHQ0Wk1JOXFLOE9iNm0yWW05dmNESU9jTThReFZnM0J0?=
- =?utf-8?B?aUhIa2pveHc2cUNMUTlmd2wxYTk4YVNXanRsM3ZiM0RvendhOEN4Vk02NGFD?=
- =?utf-8?B?cTRhV0tycDV2aHppVnR0Z0JCUUNLekJtY2FWQ2tFSktYcFJDWXFuWEtSdlNs?=
- =?utf-8?B?bWhEVHlJOVl6MmI0TGgyaTlLOTJjU1duZEJheitMdEx6V1ZoaVdVcG1BZVEz?=
- =?utf-8?B?RzZEa0hkWVRPWVJmM0ltSzVxYnAwQ0pwQXE1Wmd6bjlwQkFUdThrNmVZR0Yy?=
- =?utf-8?B?c1h1aGFvaHcvbEEyWDJxdkxxcmpjbDBEYXc4dEZSd0RqMVltQzFCVjhlSTk0?=
- =?utf-8?B?Qm1Ndz09?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bTNCbXZURkpkVXA4NSt6VXZxMUoxb0tUK0tla0tlT05xNU5ucFBoRGZGdHV0?=
- =?utf-8?B?K2VRRTNtMkVjSGp0NGEzREdwcWViaVVYSkRUUDRtYWtralMyNGc4NVdic2Nl?=
- =?utf-8?B?a0ZTNXNlVHJibWJ6TzA4K1dsVHBGRzFJUlBEaGVWWjZvNkZsYnhmakhHdUFn?=
- =?utf-8?B?cGpNNUhOWGRzNFJyOUE2QkhaM0lzbzFud1oxU0FBVjBSMDdtcE5LVHRvY1U5?=
- =?utf-8?B?SVJFakxXR3U0a0NKMldkNGdDNEJNcVpZU1pLYlpySk9wdG1OS3NHdlJObkdp?=
- =?utf-8?B?ZWJQa3MzdFBsVXZNY3NWTVNaemUvZHNtVlhySHg4alZqLzFESXR0d0srRUI1?=
- =?utf-8?B?VmYxTTFuL21iYk5jdkJaeDcreElPd1dkVDdySVFEazhCdXZmc0ZGbXNMTTI4?=
- =?utf-8?B?b0FqaDBSMjRSanNJS3lmMURwZC9mbUFiWXlXVXZ3WEQ5b1hIVVh1ckxtS1JY?=
- =?utf-8?B?RWRzUGVlWkxkQjh1WG5lMDFVWHc0eHIvVXRrZDIyc0FpdTBEU1BnU3RIRjN1?=
- =?utf-8?B?VFJCamw5U3hnSEJITk9McUJmK29uUWIxdTFkVHVqTDFIVXlsZkpDdEt5aFJN?=
- =?utf-8?B?N0JFazllYVFIRXNzay9ZQ2VMSnlJU0JyU3MyMWFHb2ZIcG0rOFo0VlYwTWRx?=
- =?utf-8?B?Unp2RUpFMW56VVhnSEhZK090bVJZN1E4NEIxc2w2N2xseUtjdUVRdHh1UC9P?=
- =?utf-8?B?d2x2cXlRNnkrV1FCNDhWWiszVDhkU2d4YjVuQzN5WHRFa1k4eTNQdUpJSVhV?=
- =?utf-8?B?M2sreHJkaDU1NDFUajV5UjNZNTVxcGx0aWFZSWxMUWx5am9vdHJnM0M1Zmpn?=
- =?utf-8?B?eWNHdk9HSndWa0kyeXFHbHpKSzNTbXF2WEVCMzQwckRjNzdHZER5dHA3aUZB?=
- =?utf-8?B?UUk4SzFqTCtzelVQUW5qVkIyODhDT0JNb0dmckhUVjlwU2NvVm1tSGJNN0Nv?=
- =?utf-8?B?dFk4OEgwc0xvY2xaNklaRXpYR0prK3p5TzREK1E0eFIzcmdsUjk1czRodG1x?=
- =?utf-8?B?amFySXdoYkUvUkFJNTQ1eFB4Z2d4NmFtNzlScjBna3dFdEJyK3VQUFJ2Nk9L?=
- =?utf-8?B?bkx2VHgwRExTeEtMUVBGMFNSUkhkczdDOGtxOEZnaXJRdW1QamU3cDNvOW1m?=
- =?utf-8?B?aHkxTU5NUXlYclp0azNKa3ZDRWd1a3JXQUgrV2VsdXpkVWJTbE43WExYd1JY?=
- =?utf-8?B?d25hZnNqMGYwRmY0Mm85aXJsK0MvK25jN2R6K01vMVg5R1BZb2RSZWZ1enBV?=
- =?utf-8?B?WWlzZmdmQjh1cEg5MlNiVXZHWVVJS0dpOFhxTzdBamJYYlpNaXNYbzVnYmlG?=
- =?utf-8?B?NUc0cUlSU0VDRHREQ0hUT2EvQlVqaU5HM2xGMDhoNm83Sy9IWGNlVnFvTGE5?=
- =?utf-8?B?OGVmOHB1blBpSDR1Uld1aFJhVFQxdVRNVnhCdjd4SUVSRjh4dUEwY0s0ZVlU?=
- =?utf-8?B?WTZiWFVLN2pnUURidFV4N3BsODBhdTFnUVNxa0c5Q2pKRVEwUXBaZXd1WWRW?=
- =?utf-8?B?cDRNK1JqSXM2bkVXdEpOZklwUzd6OUNLOUZyZ1JweW4wYzA2Z1lPRENGY29j?=
- =?utf-8?B?OGVIQkZacUZwS3ZLMzZHdm1sbnVpcGJaSFZwRVRzaEtmZHZpNnNJaFd3M1Ir?=
- =?utf-8?B?bGpTV0kzN0JPOHEySmlxVHBUczZ6Nm9OeHlyc0Mzcks5S0dmUDBSa3pON2h0?=
- =?utf-8?B?dHBZdG1jY25yTS9XQ3VNbWpxRlh3V01VZmJqL0tpMzJ0VCtBRVpnQ2lwSDJx?=
- =?utf-8?B?aGc2dkFWeXJtVm9LL3JGOVhWVmpnSG5KVFAwOEJWcEtBdmx0TXRmTlRKKzBl?=
- =?utf-8?B?bWcrSUd0b1NIakphZm9FU21BQ2J3UGVTRCtiMlcrV3k0RVJSNHdvRVkvME9D?=
- =?utf-8?B?TXZEUWxOUjB0L0ZFTVVvTVFiSmoxR21kenF1ZUxZeWxaU0pwZWRCK2FXYUdM?=
- =?utf-8?Q?7LwhtqyDFD6BPrHsfSY+h1B2Xllo23Yq?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 47f3a661-93bd-42a7-4d6e-08df650917e4
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 17:36:24.3751
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB6967
+Content-Transfer-Encoding: 8bit
 
-> When there are not enough queues for XDP, xdp_queue_pairs is 0 and XDP
-> has to share the regular send queues. virtnet_xdp_get_sq() instead
-> checks curr_queue_pairs > nr_cpu_ids, which can also be true in that
-> case. It then picks sq[curr_queue_pairs + cpu], past the end of the
-> array, and does so without the tx lock.
->
-> Test xdp_queue_pairs, which says whether dedicated queues exist.
+RFC 9669 defines shifts by register as dst <<= (src & mask), dst >>=
+(src & mask) and the arithmetic variant, with a mask of 0x3F for
+64-bit and 0x1F for 32-bit operations (Section 4.1). The interpreter
+implements that. The x86-64 JIT gets it from the hardware, which
+masks the count, and so does arm64 for word shifts, so both conform
+without extra work.
 
-What if RSS is negotiated but MQ is not?
+The shifts by register of the powerpc64 JIT do not conform. The
+32-bit forms emit slw, srw and sraw, whose count is taken from the
+low six bits of the second operand, so a count of 32..63 clears the
+destination (or fills it with the sign for sraw) instead of
+shifting by the count masked with 31. The 64-bit forms emit sld,
+srd and srad, whose count is taken from the low seven bits, so a
+count of 64..127 does the same instead of masking with 63.
 
-virtnet_set_queues() returns 0 without updating curr_queue_pairs. But virtn=
-et_xdp_set() still sets xdp_queue_pairs.=20
+This mirrors commit 4d8c247f1a21 ("bpf, s390: Mask the count of
+32-bit shifts by register"), except that there only the 32-bit
+forms differed; here both widths do, because the Power ISA
+shift-count fields are wider than the operand.
 
-So XDP may pick a regular TX queue and skip the lock, race with start_xmit(=
-), right ?
+The impact is a silent semantic divergence, not a memory-safety
+violation: the verifier widens the result of a shift by register to
+the full range, so the JIT value stays inside the tracked range and
+bounds checks still hold. Logic that relies on the shift result
+(hashing, bucketing, indexing) silently computes a different value,
+e.g.
 
-In an RSS-only, driver may incorrectly record the number of XDP queues. thi=
-s might be a separate, pre-existing bug
+  r1 = 32
+  r7 = 1
+  w7 <<= w1
+  r7 &= 1
+  r7 *= 8
+  ... r6 = map_lookup(...); r6 += r7; *(u64 *)r6 = 1;
 
-> Found by Sashiko. Reproduced in QEMU with 8 queue
-> pairs, 2 CPUs and XDP_TX: KASAN reports slab-out-of-bounds in
-> __free_old_xmit() without this patch. With it, XDP_TX works and KASAN
-> is quiet.
->
-> Fixes: 97c2c69e1926 ("virtio-net: support XDP when not more queues")
-> Signed-off-by: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
-> ---
->  drivers/net/virtio_net.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 2b58b7e4f059..ac87a87574ef 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -1589,7 +1589,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_in=
-fo *vi,
->  	return 0;
->  }
-> =20
-> -/* when vi->curr_queue_pairs > nr_cpu_ids, the txq/sq is only used for x=
-dp tx on
-> +/* when vi->xdp_queue_pairs is not zero, the txq/sq is only used for xdp=
- tx on
->   * the current cpu, so it does not need to be locked.
->   *
->   * Here we use marco instead of inline functions because we have to deal=
- with
-> @@ -1603,7 +1603,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_in=
-fo *vi,
->  	typeof(vi) v =3D (vi);                                            \
->  	unsigned int qp;                                                \
->  									\
-> -	if (v->curr_queue_pairs > nr_cpu_ids) {                         \
-> +	if (v->xdp_queue_pairs) {                                       \
->  		qp =3D v->curr_queue_pairs - v->xdp_queue_pairs;          \
->  		qp +=3D cpu;                                              \
->  		txq =3D netdev_get_tx_queue(v->dev, qp);                  \
-> @@ -1621,7 +1621,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_in=
-fo *vi,
->  	typeof(vi) v =3D (vi);                                            \
->  									\
->  	txq =3D netdev_get_tx_queue(v->dev, (q) - v->sq);                 \
-> -	if (v->curr_queue_pairs > nr_cpu_ids)                           \
-> +	if (v->xdp_queue_pairs)                                         \
->  		__netif_tx_release(txq);                                \
->  	else                                                            \
->  		__netif_tx_unlock(txq);                                 \
-> --=20
-> 2.43.0
->
->
+stores into the second half of the map value under the interpreter
+and the x86-64 JIT, but into the first half under the powerpc64 JIT.
+The verifier accepts the program in all three cases.
+
+Mask the count with the operand width before the shift: rlwinm for
+the 32-bit forms (& 31) and rldicl for the 64-bit forms (& 63),
+emitted into a temporary so the source register is preserved.
+Shifts by immediate are unaffected.
+
+Only arch/powerpc/net/bpf_jit_comp64.c is covered here.
+arch/powerpc/net/bpf_jit_comp32.c appears to carry the same defect in
+its 32-bit forms, so it needs a follow-up patch.
+
+This bug was found and fixed with the assistance of AI coding tools.
+It was located by differential testing of the JIT against the eBPF
+interpreter after observing that the sibling s390x fix had no
+powerpc counterpart. Verified before and after on a pseries POWER9
+guest under qemu-system-ppc64 with CONFIG_BPF_JIT_ALWAYS_ON
+disabled: the reproducer returns JIT=0/INTERP=1 before and
+JIT=1/INTERP=1 after, over three boots each; x86-64 was checked as a
+conforming reference (JIT=1/INTERP=1).
+
+Fixes: 156d0e290e96 ("powerpc/ebpf/jit: Implement JIT compiler for extended BPF")
+Cc: stable@vger.kernel.org
+Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+
+---
+ arch/powerpc/net/bpf_jit_comp64.c | 28 ++++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/arch/powerpc/net/bpf_jit_comp64.c b/arch/powerpc/net/bpf_jit_comp64.c
+index 63606a123275..d56dfc7d5dfb 100644
+--- a/arch/powerpc/net/bpf_jit_comp64.c
++++ b/arch/powerpc/net/bpf_jit_comp64.c
+@@ -1094,15 +1094,27 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+ 					EMIT(PPC_RAW_XORIS(dst_reg, dst_reg, IMM_H(imm)));
+ 			}
+ 			goto bpf_alu32_trunc;
++		/*
++		 * The eBPF ISA defines shifts by register as dst <<= (src & 31)
++		 * for 32-bit and dst <<= (src & 63) for 64-bit (RFC 9669,
++		 * Section 4.1), which the interpreter implements. The Power ISA
++		 * word shifts (slw/srw/sraw) take a 6-bit count and doubleword
++		 * shifts (sld/srd/srad) a 7-bit count, so a count beyond the
++		 * operand width zeroes the result (or fills it with the sign for
++		 * sraw/srad) instead of shifting by the count masked with the
++		 * width. Mask the count into a temporary first.
++		 */
+ 		case BPF_ALU | BPF_LSH | BPF_X: /* (u32) dst <<= (u32) src */
+ 			/* slw clears top 32 bits */
+-			EMIT(PPC_RAW_SLW(dst_reg, dst_reg, src_reg));
++			EMIT(PPC_RAW_RLWINM(tmp1_reg, src_reg, 0, 27, 31));
++			EMIT(PPC_RAW_SLW(dst_reg, dst_reg, tmp1_reg));
+ 			/* skip zero extension move, but set address map. */
+ 			if (insn_is_zext(&insn[i + 1]))
+ 				addrs[++i] = ctx->idx * 4;
+ 			break;
+ 		case BPF_ALU64 | BPF_LSH | BPF_X: /* dst <<= src; */
+-			EMIT(PPC_RAW_SLD(dst_reg, dst_reg, src_reg));
++			EMIT(PPC_RAW_RLDICL(tmp1_reg, src_reg, 0, 58));
++			EMIT(PPC_RAW_SLD(dst_reg, dst_reg, tmp1_reg));
+ 			break;
+ 		case BPF_ALU | BPF_LSH | BPF_K: /* (u32) dst <<== (u32) imm */
+ 			/* with imm 0, we still need to clear top 32 bits */
+@@ -1115,12 +1127,14 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+ 				EMIT(PPC_RAW_SLDI(dst_reg, dst_reg, imm));
+ 			break;
+ 		case BPF_ALU | BPF_RSH | BPF_X: /* (u32) dst >>= (u32) src */
+-			EMIT(PPC_RAW_SRW(dst_reg, dst_reg, src_reg));
++			EMIT(PPC_RAW_RLWINM(tmp1_reg, src_reg, 0, 27, 31));
++			EMIT(PPC_RAW_SRW(dst_reg, dst_reg, tmp1_reg));
+ 			if (insn_is_zext(&insn[i + 1]))
+ 				addrs[++i] = ctx->idx * 4;
+ 			break;
+ 		case BPF_ALU64 | BPF_RSH | BPF_X: /* dst >>= src */
+-			EMIT(PPC_RAW_SRD(dst_reg, dst_reg, src_reg));
++			EMIT(PPC_RAW_RLDICL(tmp1_reg, src_reg, 0, 58));
++			EMIT(PPC_RAW_SRD(dst_reg, dst_reg, tmp1_reg));
+ 			break;
+ 		case BPF_ALU | BPF_RSH | BPF_K: /* (u32) dst >>= (u32) imm */
+ 			EMIT(PPC_RAW_SRWI(dst_reg, dst_reg, imm));
+@@ -1132,10 +1146,12 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+ 				EMIT(PPC_RAW_SRDI(dst_reg, dst_reg, imm));
+ 			break;
+ 		case BPF_ALU | BPF_ARSH | BPF_X: /* (s32) dst >>= src */
+-			EMIT(PPC_RAW_SRAW(dst_reg, dst_reg, src_reg));
++			EMIT(PPC_RAW_RLWINM(tmp1_reg, src_reg, 0, 27, 31));
++			EMIT(PPC_RAW_SRAW(dst_reg, dst_reg, tmp1_reg));
+ 			goto bpf_alu32_trunc;
+ 		case BPF_ALU64 | BPF_ARSH | BPF_X: /* (s64) dst >>= src */
+-			EMIT(PPC_RAW_SRAD(dst_reg, dst_reg, src_reg));
++			EMIT(PPC_RAW_RLDICL(tmp1_reg, src_reg, 0, 58));
++			EMIT(PPC_RAW_SRAD(dst_reg, dst_reg, tmp1_reg));
+ 			break;
+ 		case BPF_ALU | BPF_ARSH | BPF_K: /* (s32) dst >>= imm */
+ 			EMIT(PPC_RAW_SRAWI(dst_reg, dst_reg, imm));
+-- 
+2.34.1
+
