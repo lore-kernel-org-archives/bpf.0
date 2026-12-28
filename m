@@ -1,106 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469658;
-	b=SFJXO5SZBG7hLc7LePjeaGmakkDF/tXvuIBab+z5oeiB4m2ZgcFS6FTgfW4wO1Tjh4up
-	 jM9SRqk01+wN7MfRJZIs25fE245xL6Jld23bRaBdWkK1u90JPmPBe5v5xoweQGGBWggdl
-	 yyNnXErGWBgRm96le0SuwSAttpTT89TlH6xsQuoHpv+etnh7RqdQbiG+Gx6hZAlWZNtYC
-	 wayTPsEb7IUWlIm+cIYwsmOqxpaMTggZaN06PIAHDTHHRh2h/luSlpi7/cxs9A9/FlPoI
-	 EmcEITCjiP1uX7TO8r3rDUhyHEl0aM2gXdKbPgqfvg0/mJMJJ0hyWCjLjuE5oau2vEw==
+	t=1798470352;
+	b=zTrxMjaj7LChBWLtRCYcpiWk7sE6xG0X0s3HLSRg2ysRbRf7/VF/qjX+PXHZiZJI5//M
+	 HjVRXBxdvu7j0e3w2PGMZmBgzRn9tSfK7SXNmI8o/vHd3DSyP+KnuPkiaHI+syKpPUYph
+	 jQlPLYSYefINJMdZuhNf+dxQ5KkY+eicnxXQkv5/gUxh3eS6BwTyPI84Ld/6NAHSFyh5t
+	 QEeQ9FQUk41zATtLs6WjhQXjCc+mI3rI8+/QK2PjbrA1j6fjhqRUH8LOvhVyq/6BtCEuX
+	 9uDeJXWtzDQ+nFZ8JCratlLouT+MWUPPHYpdRlGmIGnluI2KOHoZbKleo6lq1+MOB+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oUd0hL3wUJoJFf4qSfEIaBOFOok27O0ZKAHHO6ItlrA=;
-	b=qPAwT3d3tndRxIHvndwxk/yC1UO20ryu6hP+X3XK871GAVr13vOxgpbCvYpIuD5+ihTa
-	 sD05dLPeysoCgPrfFKfUym9lF8silbdwltqWblpEbZYh01oEEi33zO2fSp3zbmJuhmN4n
-	 HWLArZdxovHi3WxMGhpPI0357h/+2JFDS7HeY0WdR87wiS15uHQpjdcVeHRnEKX6bHwt6
-	 IKD449isZOexCa0WAnGDbPygAIrwo2m4uvzvh/MHa1BlZH/hA0MeEGySUIOZsRIwvhyO1
-	 UpY6ozN75el/c0IFa+vxXb3ZpLDtyrqsORUZz4JLucP3dwqgBGAj0lVsU9MEaoNSyww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470352;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=+lCo/97DIO4RlA1YDwjJRx59OvNaXDrZdxKK0/zvzDg=;
+	b=2S66wAKZ6tkP3t1pNEF3GXcUAnAnB3aOWhBas8huv+wpuaknNGRPboKr27sUMaaHG8b8
+	 vnttNkZ03NghJnWQHynxJOgUUtAXoEMtdmNVagHacAnJQC7VVM7sQTrzY4p3dEya/K49/
+	 1AlLLHTWElbm/L3qjBwLHzwlNeudbMN8ZXdsH8O+yUpq4LHt0jTwW1qR50JvGPF+fqYx4
+	 gW/Ddci0hH831eNNU2vNzr8WjKLx4Wzi8PMA2fjlDHjCpevt1ZOvM5FIG8FMeUzI++sig
+	 Ffc9kcYzmNq0Q6hnmwJe1U1caKr8kelVMgDZMaxq9dSRY8jbJjnfNmH1uGxvTUQsqqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KtSJNpnT;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dBvAGqbk;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8573B606A682
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 14:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8573B606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B24606A31F;
+	Mon, 28 Dec 2026 15:05:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B24606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KtSJNpnT
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so42254575e9.1
-        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 06:54:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798469656; x=1799074456; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oUd0hL3wUJoJFf4qSfEIaBOFOok27O0ZKAHHO6ItlrA=;
-        b=KtSJNpnTFNS4khx7l4bp5G9oiN6uQRth68JjLOJ7Q5B83Po64h52/0mI5g5IQ6xUty
-         rgWD6HXysIJVoHnUm8QDoNWB9xzQL+Nkkt6xyQpC9hYtgp7YjajkT+CbF3sYOEcRCGTz
-         9Gs0OwZI0chcQg6KXgRTgnLoPyzl7xAgs3CO28EbrKJZeAWM2Ulz8Kug+8WL+eQkNcoJ
-         t8/W76tG2P8hNBn9KtTFrvGJEe3q9A5djEKFa6lxdeG8iHf7afUXRG8IgFRmp9xc85Wi
-         UMMOCEpuA6dg+AIz8otXyrjgK88gblFq4+MUoCEVOqdnXmPOBNiGDjlhpgnz/uo5qOLH
-         n9CA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469656; x=1799074456;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oUd0hL3wUJoJFf4qSfEIaBOFOok27O0ZKAHHO6ItlrA=;
-        b=ES4zNKdSaRdoTZfIFOMGq1s/+ht4FWri2MkcirJpwYJ9LxzEl8po7SpC6UiStNbCwE
-         xbqbsHpqADTt1LHP/x2uT78QfmMrUcKjvibnnvcrFLQ9q0/Ar0U2pO43IStNhISlPBas
-         FQB9yl9jAOgn22JdfCo1qxLy5Zj7EjG9EqjvM4r79k59Cfs7pwLzNf2Ici49p9MgOhuJ
-         ib2V4sA0zde5Wv64r9hHpWkM1aBqF9XC7M3jvvEYnz+kf8HInYUjBo/VKSWDfvnQv7yD
-         NshO04HfM+XE1JoOLLjWHyrUb3GG7hMehnK08PZSmiXXt4HbIqgMNDB1PRNKTRFI2QVn
-         ccMA==
-X-Forwarded-Encrypted: i=1; AL+hErFE8LkcDd8EOc5WgtiUs+oVARj/BXvAxtEcslutV+GXQy4kQKUEl/0pbPQPQeVaEq98MXk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeuOtfH3N7VqCVObiy3PN4lSBWsfMrPYtd832T6FziNMBJ41JD
-	PqbKNGUq5fo9jmrLYDJQawutIVKqnycuP2dMp+XqDaYlc1iCHccf9QQe
-X-Gm-Gg: AZFdTZfKdyHnjbzrXDi5zfOLkH76me9m7b4F52bIebXbECjrVBMsMf264VEBUc2P7OJ
-	RzMCFmCcrqv3NXe9te0LJNxKeElwN+bG46WxG3Mbx4uMIoZnibwiIsaH1YpEwHa47iUTWVQ7hFh
-	+zY9WqSh2V3MwkItwZM89rRW1VkRATRYsvVhLm3adNmzltK18SvF9PXTiPyWlPLc+ItLhBrUNkQ
-	FnYUW+NDxnGzbmf81sWRmp3rYyp/mmbdrdrlrQ5pDSpJFpSFUE1hj8ISwz56rbe2PJr2wHQu3bD
-	pRpl+ZPeCSME8Da7jEVdgh66rONzBFl4ApCnEOW++rPDvLkkDaDjXLOL5IZ6KfyVl/nt+8pQSVL
-	usXYvyEd4F9fQr+SDLbiyDNlT7q1d5W8yljuKzMuXSI1X8yoGTlxbL4c5jRK+lnVB4b4jJORG82
-	9l/LqxSlNdtldYRybR1CBRHKLnr/YblV50a4H4/wDCramXXk3NwTHMf41T+T4GW64V4vHny+930
-	QKFjMTRTFIWiFgHqY+iup7kB8jG6zZrbwzQz99J654Wi6ZgnA543RhsxgiJh9qTlmrwezwV6bZE
-	4QEdulWpnWyGVz1kzMHOjExpuFRjrzLyeE7+IxQdQeey0m6jFA0ADFuMPSURkybO4vtxxMk=
-X-Received: by 2002:a05:600c:8708:b0:4bd:ac38:3db8 with SMTP id 5b1f17b1804b1-4bdcf8d62e6mr322090185e9.24.1798469655858;
-        Mon, 28 Dec 2026 06:54:15 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm706914785e9.11.2026.12.28.06.54.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:54:15 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Dust Li <dust.li@linux.alibaba.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dBvAGqbk
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jyfm61nxTz9v1g;
+	Mon, 28 Dec 2026 16:05:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1798470342;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+lCo/97DIO4RlA1YDwjJRx59OvNaXDrZdxKK0/zvzDg=;
+	b=dBvAGqbkXEYbi1qvWjCpLGGDXrwpvd7CseWbzIeSc7k8MNC0t6Sp0ojhCxYpSPzztyfwui
+	8nAKnf82Tp6yT8aT+Ux1TAMKeQ9gPnxhz+InVnEHWXzGyANgjx0O5FlruRVRvSiJCDmJoQ
+	QUKQ4xwneN8ge9p+o332RLTjy2nE3hXJNPzV1FDOivub6p+N7cGwExiGcmELg8Pv1Jtv2Y
+	d+klR3cLzK6w9OiytyMW2pelFn6nAIH06DMxHS7JPfLdR8772D0uqfgVWqoZSO4yGT77Rc
+	3lSugRk3NNBMP+TejA9f+lgIP+Ei54ZGaC8n8IYitgwhQi55cMuWjKZIHuOujw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: lvjunyu <lvjunyu@cmss.chinamobile.com>
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
 	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
+	horms@kernel.org,
+	pablo@netfilter.org,
+	netfilter-devel@vger.kernel.org,
 	bpf@vger.kernel.org
-Subject: [PATCH net] virtio_net: fix out-of-bounds send queue index for XDP
-Date: Mon, 28 Dec 2026 17:25:29 +0300
-Message-ID: <20261228145343.299794-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+Subject: Re: [PATCH RFC net-next v2 2/5] docs: checksum-offloads: describe inet_proto_csum_replace*() behaviour
+Date: Mon, 28 Dec 2026 16:05:28 +0100
+Message-ID: <20261228150529.678032-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261228024749.1312869-3-lvjunyu@cmss.chinamobile.com>
+References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261228024749.1312869-3-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -110,59 +80,63 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jyfm61nxTz9v1g
 
-When there are not enough queues for XDP, xdp_queue_pairs is 0 and XDP
-has to share the regular send queues. virtnet_xdp_get_sq() instead
-checks curr_queue_pairs > nr_cpu_ids, which can also be true in that
-case. It then picks sq[curr_queue_pairs + cpu], past the end of the
-array, and does so without the tx lock.
+On Mon, 28 Dec 2026 10:47:46 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
+> Describe how the checksum rewriting helpers tell a pseudo-header seed
+> from a complete checksum under CHECKSUM_PARTIAL, and that the helpers
+> do not treat a zero checksum field specially, so callers that may
+> rewrite a disabled UDP checksum have to test for it themselves.
+>
+> Suggested-by: Ralf Lici <ralf@mandelbit.com>
 
-Test xdp_queue_pairs, which says whether dedicated queues exist.
+Erm... not that I remember actually :)
 
-Found by Sashiko. Reproduced in QEMU with 8 queue
-pairs, 2 CPUs and XDP_TX: KASAN reports slab-out-of-bounds in
-__free_old_xmit() without this patch. With it, XDP_TX works and KASAN
-is quiet.
+[...]
+> +LCO and checksum rewriting helpers
+> +----------------------------------
+> +
+> +When a header rewrite changes fields that are covered by a checksum field,
+> +inet_proto_csum_replace4(), inet_proto_csum_replace16() and
+> +inet_proto_csum_replace_by_diff() update that field.
+> +
+> +Under CHECKSUM_PARTIAL, two kinds of checksum fields hold the
+> +pseudo-header seed that the device combines with the checksum it
+> +computes, and both are updated as seeds:
+> +
+> +  - the offload target, the field at csum_start + csum_offset;
+> +  - the outer UDP checksum of a GSO tunnel (SKB_GSO_UDP_TUNNEL_CSUM),
+> +    which lies before csum_start.  After a GSO partial segmentation
+> +    (SKB_GSO_PARTIAL) it holds a complete checksum instead.
+> +
+> +skb_csum_is_seed() identifies these fields.
+> +
+> +Any other checksum field in the packet holds a complete checksum, for
+> +instance the LCO checksum of a locally generated encapsulated packet, a
+> +transport header aggregated by GRO, or a transport header embedded in an
+> +ICMP error.  It is updated in place, in the same way as when ip_summed is
+> +not CHECKSUM_PARTIAL.
+> +
+> +The helpers do not treat a zero checksum field specially when they
+> +update a complete checksum: zero is a valid checksum value, and a caller
+> +that chains several updates on the same field relies on a zero
+> +intermediate result being updated by the next call.  A UDP checksum of
+> +zero means that the checksum is disabled and cannot be told apart from a
+> +complete checksum of zero, so a caller that rewrites a UDP checksum under
+> +CHECKSUM_PARTIAL leaves a zero field alone unless skb_csum_is_seed()
+> +reports it, as it already does for the other ip_summed values.
 
-Fixes: 97c2c69e1926 ("virtio-net: support XDP when not more queues")
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
- drivers/net/virtio_net.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This sits under the LCO section, yet much of it describes non-LCO cases
+(offload target, GSO tunnel seed, GRO, ICMP errors) and the last
+paragraph reads like caller-contract instructions for
+inet_proto_csum_replace*.
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 2b58b7e4f059..ac87a87574ef 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -1589,7 +1589,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
- 	return 0;
- }
- 
--/* when vi->curr_queue_pairs > nr_cpu_ids, the txq/sq is only used for xdp tx on
-+/* when vi->xdp_queue_pairs is not zero, the txq/sq is only used for xdp tx on
-  * the current cpu, so it does not need to be locked.
-  *
-  * Here we use marco instead of inline functions because we have to deal with
-@@ -1603,7 +1603,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
- 	typeof(vi) v = (vi);                                            \
- 	unsigned int qp;                                                \
- 									\
--	if (v->curr_queue_pairs > nr_cpu_ids) {                         \
-+	if (v->xdp_queue_pairs) {                                       \
- 		qp = v->curr_queue_pairs - v->xdp_queue_pairs;          \
- 		qp += cpu;                                              \
- 		txq = netdev_get_tx_queue(v->dev, qp);                  \
-@@ -1621,7 +1621,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
- 	typeof(vi) v = (vi);                                            \
- 									\
- 	txq = netdev_get_tx_queue(v->dev, (q) - v->sq);                 \
--	if (v->curr_queue_pairs > nr_cpu_ids)                           \
-+	if (v->xdp_queue_pairs)                                         \
- 		__netif_tx_release(txq);                                \
- 	else                                                            \
- 		__netif_tx_unlock(txq);                                 \
+Keeping a short 3-4 line note under LCO pointing to skb_csum_is_seed
+(and moving any remaining detail into kernel-doc on
+inet_proto_csum_replace4/skb_csum_is_seed) would fit much better IMHO
+(and you could probably merge this into the previous patch).
+
 -- 
-2.43.0
-
+Ralf Lici
+Mandelbit Srl
