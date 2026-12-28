@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443335;
-	b=POCWRDvoIwCAgPFpXq3WyK7n1AL9ksIdkWanRmfTbx9Oceuj3/7rwAv9CyNCZM/hdgMK
-	 oDH7sYEBQ/07pGqvsQ9gm8nxJHRLXfZAQexyffAP+JrCMW/1AT9MA7cuo3buyhC9hrPbh
-	 BOOphxOP3gXSItwrLXKDey3gqY4MevdVXGHQV1+oc+zqeXfWIMPbJm5mjp1VBH8BiQbOM
-	 FdB0EF/AG0svn8GVpAGYB/HK1GdBpSu0exrfHZ3IlkMWNXKYO7/gDoIUPOKqa+bPHfnE5
-	 fehrixh355adRc7lfBGf9C6oBEoibNXu2qTspREmxcDNB/0btsx0YYauDmywiX2eEAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443335;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OSx58XWbXjX9Ug9quDf43I2Xwm9oRiymcNzGrR1a2f8=;
-	b=1SWU0Eo53EySpW3SZl3aBS+iS/ksN0DL6DGVJeN4FarNqSv1yxDax8gDQ3EuyifpRUxc
-	 HGamjMZ0pmduAaGw6u8lFbktIzjm6WLrIBRuem8kFbBiyTR/HRvBA0KtyUHEuJFt6xIJF
-	 CdOp4OTY5VLLYLp4UbVm6U4GA27cfHM1b/KqVAbYWsLPVn9vNheQjeVjQ0dOX3/ArkMkK
-	 rrBnkGvFZPBOPrltwyrLgY3n4XOdsaboauStxnt8bt0QPsLLedhxtJTB6XSp85PqUi08B
-	 vOKeM87lGf5iTJRVpPHm+TzNT/hxZUvHjq1Nzi0mXorbB0WX4vJiMcTIbbdwWGK3eTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IFsTrGe7;
-	arc=none smtp.remote-ip=91.218.175.56
-Received: from out-56.mta0.migadu.com (out-56.mta0.migadu.com [91.218.175.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798443720;
+	b=BFHHKZaY43LVOHD72cBcVorVyPslqZt/i7HSuHwp5eEA/MsUDqG5ODS62ZS++itwmQS/
+	 boH2Kqj09+aAIMvFngi9L7bUofvzkFd3hR3YiUP3q887MW+udkMbl9dVK2SPuuadzZfT4
+	 ySTKzoeweTtqm4UrzTtED13RvA1xOrjdKHyO8EjYy5IgMOlQsrGV+TrflWJxUySt/lGjr
+	 8sCIe6tfjrlNbh/0mS/zzP2INhNk8OVMMtaJCqWELt8DNR6uqLYCbo0TH7ZukBC9OnFvV
+	 660zL3G9n7mo+vM30TWbzEmMkUNwRDd1ih2KEuTUtrrkblXyh9vPgZNH1uuWWoySL1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798443720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=IlvWtkyM9ha+qbXZ7PUJeasKR8U8DfPf2NGFvTnDjUo=;
+	b=GOb04YAWYKFGGt3HgkXNAai9QvCASg4ZuQ8g7LBdUyJr1D0K0MeNzcUuzyqud2pm3Mr6
+	 PJfumV2zGF2G7D+68Z+b0EaXn6J81/RDOrx4RiIWmM5ID9ruxrn+H4mX24zePwfBJYKWO
+	 I+7cWNKb4/S3JshQ1BT5ylGZ6/4x56nV8CtTQnK846Ftnt6SM0kU3shMExOMgikyKMgj3
+	 ZpPS/u5qupQ5M08vMbslvUgLMcQs9oeQLBRrsSZriKsw3aEf3zW9PQUnpgi7Yr97VhhGC
+	 BIrZ3zSeiDkvoZVhNioBdyNFr/Hn2VOC5d8HbfmampjE6UqHao1IPmk4QDjwgl5qKMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zK4F2d2A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23198606A684
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 07:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23198606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F347606A683
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 07:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F347606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IFsTrGe7
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=J0WzJz08mQOTZnvya3Gb0bw2FzqBHIm4fJTPNCFbwVI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798443333; v=1; x=1799048133;
- b=IFsTrGe71doJHngZ5KAirO8pFCibcsTRRlx3h8W2ISGZ/oyfkBwjZLm8wh3QVNoCf9CO92eT
- 7rRiiwDJPUh/mHjapLhiFxN1rnoHq/pIMwzs4GpN+kNCxaze8DqS2RsrJuPUfAwL2Ny7zoCTCqd
- EY/vaFey78vmu+K9BHs6357g=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 67517ccbccd53ed5;
-	Mon, 28 Dec 2026 07:35:30 +0000
-X-Mizu-Trace-ID: 67517ccbccd53ed5
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <1b71f010-b33c-402a-8e0c-e0518ce52b5a@linux.dev>
-Date: Mon, 28 Dec 2026 15:35:25 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zK4F2d2A
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b90daf44d5so46758167b3.2
+        for <bpf@vger.kernel.org>; Sun, 27 Dec 2026 23:41:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798443718; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GJvbEcMCMoZtIdyhoJWTW6SLrC7XjOXcGO8EevWDs6PjRGEF8F6cgAgk3eUVqPUf+A
+         xsBOXV1kuPiepwN75pmM947M9ebQUiIQLqbcu4LkzeNao5xoQ2v325AWDOqfgkzImBV2
+         7puClR4dega5VDn7mYk6uWVNRdTniTGLlJMhNcyG5lmEqDwkOT2FbSs5bHW8pj/+9Uhh
+         bIiO457ywDvs4j7IVOGFJSojWtZwhJN6BUfgtEgLcoBbNyNN8r4MonE/RQUXulBU89vR
+         j91d8MXBi+Ot1aGw9VXScUuMkC5URn3rjhU4UBdEyFbadsURidOeeV09APoe8VDfxPbB
+         weCA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IlvWtkyM9ha+qbXZ7PUJeasKR8U8DfPf2NGFvTnDjUo=;
+        fh=XZZgosaRN+gx2xgwQi1vcfm/wTB42Y/NDTz6Ql3GhL8=;
+        b=PwZul9nIpOQlUDtY0FzEtRRqQaDg9fEisBPvzAks12qw4eZgWNhWwzV9e9wE1qLXEC
+         PaE5Jde76l8ZTGf8+t8YqJ5GXVe4mFQSfKsZqgz0fyHS/FaO9DwoBbO2ZD7lRZsgkWMl
+         YEIQcsvm/oa+ntbWm7dRIPAfxSZbNWH/LRa6wbsrya7zO+oa5yH15Z5+NldQ0z8iBcLS
+         OqvqdQm4L86VtHArgtF/VR+1pnBOEk5HctUv+jYs/GzQ4IDMpg82okkh1675CuMgQ2G6
+         eCREmlCbjRLz4jHv3z7SeYTHZMivFtc1WcMQdOKtObaUXd8YmLllZmH7smHt0OGr0z1R
+         tm+Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798443718; x=1799048518; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IlvWtkyM9ha+qbXZ7PUJeasKR8U8DfPf2NGFvTnDjUo=;
+        b=zK4F2d2ATUejK9mQDIjHhrfLhkK6lv35WEb+FixNz1YRIBEHrx9cfrUBMiMysPvwsm
+         wGmUYw9eLCgItghLYUWEjGs3efpWCb0dE8EI3ZYyDko25KusmIVfomWZZRhwT+ZMsbsc
+         /Xu8xldvM7ZD8jZsLvFpsZ9RQm8SeM1122iwVyfTm9gQtvi7SymjG0PurKQRBlIltYkr
+         xtXbV4i1PhgMuBl35Dm6D87drXNCQHt67wy3nidq1713Xm9QH5820a85M+0d2JHPJif9
+         CMoT0zEcJ/Whtod/gBy5S3KrDincUL/gH2riESOo3nTsUJWC8fZ5vqYYWtUV0K+mDLxG
+         sBrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798443718; x=1799048518;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IlvWtkyM9ha+qbXZ7PUJeasKR8U8DfPf2NGFvTnDjUo=;
+        b=mFDSZ6Lkn+2J5sbhsd47JZyWiMBCxSFWa2X9WBRO4CC3dsp3auDTKCXo2M2k5IRZ+E
+         qYs7EAmUxD3D1YFiPN1pM55/hA0IMFGAv3/F1DWWfXLtjOZQRoODv2OPdX0zmeAe52P9
+         pUKVXt58EuNU/GvH8MzaB1dJQWHUuaF0vxvjwsO7IJ8Rx/lkF9Kj64nCqoKjgXqi+W1Z
+         /G2D7d7bzLBvyR96RIgaPwf1j8so9Hv+6Nh1jjI82tyUqwW1kgRVTcm2G5NH8B7q3r7H
+         zP+CeBdkuUNTSG0Rt0hsgRpBr7F5Omxxwbk2q4yZwEBmfMNFz3GpxILMGY7oCHZwmxBu
+         oz3w==
+X-Forwarded-Encrypted: i=1; AL+hErFpZ7dcVvapWAHvSojlVLL7tA+/PQ5yqoAkiF8hRAaZhbyRBIou0aWTQVUt0TKBCWj3bAo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFOAmii14xAZpFwi2C1TbxfIu4H1xYm2NUyZ4DLCGQCgyrkrDD
+	yow4hEjvYnTZQyFYgFAOLvDQNnbitTHPiMIZmAWHDCrb+QGnJ5ZoMwZRq7bfO+lpFG8q+qiy7xC
+	Wnx9W7jaR5PjwHsg86fLqTVXe2+T1WVg=
+X-Gm-Gg: AZFdTZfaHbitUlkgvPEYv/xX9VIJDFm9vOOISK/V9aBC/7ACRti/ghydQ64td+LNlOl
+	mEwMZYQgGFrBa1nnftkU8fZ3LSgeeqZSF+oeXyDzqRYFhcS6WK9auOmkMWAtqotLFtFvH8JjnkI
+	DYA2S+rujerTA//0TYrfCjmIrSeSIWMcS53FLEAco8yRDhCpe0+I45RpooSFJAYG8eiiv9vhn2A
+	161Pl2zJCE/9/Ng2LSGMzfvjN7hQYtjK8+5moNhf3t1Yae9W5ZlCSvi5EYz+PVHAsFAoAm5DFBH
+	vi7tNz/xyfKGoAhH+k4BEcmdSQ0RlBqSnlX7HiElvqBY1ztzQ+Z19w2M5AWuE/r2/A47Fwq4Snm
+	6GPegCIStGpFMIdgbY3TdUf61m9r5ehF1PDZXy2JFALD9BGQrUIqtmxz2O8VFyXeVQQTSoI9Yog
+	6x53V8ZPZaa2bRves=
+X-Received: by 2002:a05:690c:d91:b0:8b9:4207:c0b7 with SMTP id
+ 00721157ae682-8b94207ceabmr27359367b3.62.1798443717992; Sun, 27 Dec 2026
+ 23:41:57 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,146 +105,51 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] tcp: fix race with a child's owner in
- inet_csk_listen_stop()
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
- kuniyu@google.com, davem@davemloft.net, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, lorenzo@google.com,
- aditi.ghag@isovalent.com, martin.lau@kernel.org, bpf@vger.kernel.org
-References: <20261220002537.114902-1-jiayuan.chen@linux.dev>
- <20261226225117.1256451-2-kuba@kernel.org>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261226225117.1256451-2-kuba@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261227092827.19088-2-bestswngs@gmail.com> <20261227103423.GA3890513@shredder>
+In-Reply-To: <20261227103423.GA3890513@shredder>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Mon, 28 Dec 2026 15:41:21 +0800
+X-Gm-Features: Aa3M54qaJR3rSeMER9qdqiXiD3qBjc7YDLpbeEKrogVk94OL9TVLihRlonqcDzI
+Message-ID: <CANgPUi3aot=Y6=BaWFQsSBtHGy1QCMsdL=2FSf-paGGBH2Q2ww@mail.gmail.com>
+Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
+ netlink policy
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: Daniel Borkmann <daniel@iogearbox.net>, Nikolay Aleksandrov <razor@blackwall.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	bpf@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Sun, Dec 27, 2026 at 6:34=E2=80=AFPM Ido Schimmel <idosch@nvidia.com> wr=
+ote:
+>
+> On Sun, Dec 27, 2026 at 01:28:28AM -0800, Weiming Shi wrote:
+>
+> [...]
+>
+> > Cap IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes via
+> > NLA_POLICY_MAX() in netkit_policy, leaving ample room for tunnel and
+> > encryption encapsulation while rejecting excessive reservations at
+> > device creation. Found with LLM-assisted review, reproduced on an
+> > unmodified kernel in QEMU, and tested against netkit headroom/tailroom
+> > reproducers and tools/testing/selftests/net selftests.
+> >
+> > Fixes: b9ed315d3c4c ("netkit: Allow for configuring needed_{head,tail}r=
+oom")
+> > Cc: stable@vger.kernel.org
+> > Suggested-by: Ido Schimmel <idosch@nvidia.com>
+>
+> FTR, I suggested adding the limit. Whether 1KB is OK is up to Nik /
+> Daniel. FWIW, it makes sense to me.
+>
+> > Reported-by: <co+388b6aaeaf83499b@bugs.sh>
+> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 
+Thanks for the suggestion and for reviewing the patch. I'll wait for Nikola=
+y and
+Daniel to weigh in on whether 1 KB is an appropriate limit.
 
-On 12/27/26 6:51 AM, Jakub Kicinski wrote:
-> This is an AI-generated review of your patch. The human sending this
-> email has considered the AI review valid, or at least plausible.
-> ---
-> tcp: fix race with a child's owner in inet_csk_listen_stop()
-> 
-> This patch makes inet_csk_listen_stop() take each child's socket lock with
-> lock_sock_nested() before bh_lock_sock(). It now waits for an existing
-> owner instead of destroying the child underneath it. BPF context can't
-> sleep, so tcp_abort() skips inet_csk_listen_stop() when
-> has_current_bpf_ctx() is true. In that case bpf_iter_tcp_seq_show() calls
-> it once the iterator prog has returned.
-> 
->> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
->> index 1404f2132e84c..395fdad0a6216 100644
->> --- a/net/ipv4/inet_connection_sock.c
->> +++ b/net/ipv4/inet_connection_sock.c
-> 
-> [ ... ]
-> 
->> @@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
->>  		struct sock *child = req->sk, *nsk;
->>  		struct request_sock *nreq;
->>  
->> +		sock_hold(child);
->> +		/* The child is in ehash and can have an owner, wait for it */
->> +		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
->>  		local_bh_disable();
->>  		bh_lock_sock(child);
->> -		WARN_ON(sock_owned_by_user(child));
->> -		sock_hold(child);
->>  
->>  		nsk = reuseport_migrate_sock(sk, child, NULL);
->>  		if (nsk) {
->> @@ -1574,6 +1581,7 @@ void inet_csk_listen_stop(struct sock *sk)
->>  		reqsk_put(req);
->>  		bh_unlock_sock(child);
->>  		local_bh_enable();
->> +		release_sock(child);
->>  		sock_put(child);
->>  
->>  		if (!has_current_bpf_ctx())
->> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
->> index f4a0afa862ba9..4375d2d680c9e 100644
->> --- a/net/ipv4/tcp.c
->> +++ b/net/ipv4/tcp.c
->> @@ -5174,7 +5174,9 @@ int tcp_abort(struct sock *sk, int err)
->>  
->>  	if (sk->sk_state == TCP_LISTEN) {
->>  		tcp_set_state(sk, TCP_CLOSE);
->> -		inet_csk_listen_stop(sk);
->> +		/* bpf_iter_tcp_seq_show() does it after the prog */
->> +		if (!has_current_bpf_ctx())
->> +			inet_csk_listen_stop(sk);
->>  		listener = true;
->>  	}
->>  
-> 
-> [Severity: Low]
-> With this guard in place, and with bpf_iter_tcp_seq_show() calling
-> inet_csk_listen_stop() only after the prog has returned, does any caller
-> still reach inet_csk_listen_stop() with a BPF run ctx set?
-> 
-> The remaining callers are inet_csk_listen_start(), __tcp_close(),
-> tcp_disconnect(), tcp_abort() (non-BPF only), bpf_iter_tcp_seq_show()
-> (after bpf_iter_run_prog() has reset the run ctx), mptcp_check_listen_stop()
-> and mptcp_listen(). None of them appear to run with a BPF run ctx set.
-> 
-> If so, this check at the end of the loop in inet_csk_listen_stop() is now
-> always true:
-> 
-> net/ipv4/inet_connection_sock.c:inet_csk_listen_stop() {
->     ...
-> 		if (!has_current_bpf_ctx())
-> 			cond_resched();
->     ...
-> }
-> 
-> It also suggests that BPF context is still supported, while the same loop
-> now calls the sleeping lock_sock_nested() on every child. Should this
-> guard be dropped?
-
-
-Yes, it is dead now. I'll drop it in v2.
-
-> 
-> Two comments further down in tcp_abort() also look stale now that
-> inet_csk_listen_stop() takes the child's owner lock:
-> 
-> net/ipv4/tcp.c:tcp_abort() {
->     ...
-> 	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
-> 	local_bh_disable();
-> 	bh_lock_sock(sk);
-> 
-> 	/* An unaccepted child might have been closed by
-> 	 * inet_csk_listen_stop() while we were not holding its BH lock.
-> 	 */
-> 	if (!listener && sk->sk_state == TCP_CLOSE) {
-> 		ret = -ENOENT;
-> 		goto out;
-> 	}
->     ...
-> }
-> 
-> The re-check came from commit dbd62ad55a4c ("tcp: avoid double destroy in
-> tcp_abort() of an unaccepted child"). It covers inet_csk_listen_stop()
-> closing the child while holding only the child's BH lock.
-> 
-> With lock_sock_nested(child) added, inet_csk_listen_stop() now waits for
-> the owner. That owner is tcp_abort()'s own lock_sock(), or the lock_sock()
-> in bpf_iter_tcp_seq_show() in the BPF case.
-> 
-> If inet_csk_listen_stop() gets the lock first, tcp_abort() already sees
-> TCP_CLOSE at the earlier "Avoid closing the same socket twice" check and
-> returns -ENOENT.
-> 
-> Can the window described by that comment still be hit? The commit message
-> mentions dbd62ad55a4c as the alternative approach. It doesn't say whether
-> this re-check is kept on purpose as a defence.
-> 
-> Should these comments and the re-check be updated or removed?
-
-Right, the re-check can't be hit any more.
-
-
+Best,
+Weiming Shi
