@@ -1,105 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490238;
-	b=RfuxwH1CJ4Ps5udCk40hYSf85nT13mXv5vClQytYNL2V1E1gny0pNItaysVXhZIm/Qmv
-	 q6aDJ21FTzRpnF5aT0tobFMuW4TvbzPcVC+pbQyto3Lu5sx4hykGNH8TnUwM7kh6zmmCZ
-	 XbwrrgZonNuytKsHhoXSB5g+qupmr2uofRjAmd5Nnn9xt3O1jndJzsrAY4xFlUJeu6B6V
-	 OvW5LIIiIEKIyLQCmUBQZuL0kTs8Qg5cQSS+jHiexciyFaKspiNl/CM33323sCzw74wKU
-	 zpWt1QXwNS56pYWpxZdB4NOI4nvnXTbeYhXQ/7lD7tzAx5JBhfWYgIUbBEUeftwqlxQ==
+	t=1798492986;
+	b=a8kjDEv52N4mh96XU0GtwVgMuPCs30Fzps5zqXt9FaPGn1ahzylXQ+DV8hlEayh7unBI
+	 WpO57AbpplAqB5M7q4yyTOpB9dDOqA+Wqm8AltBWbdcADP/Z6jwixSmsH+aaN5mH8Dh0m
+	 NlD6v2aGO4+rdm59J56yERo+sDYS7bKiLulfrJobE631jiavFwhqwrlGY48FH1UlO+Vx7
+	 90DxdSnh7wYdFUf0gbwfV50iOyTPtZFFJCn9/wN9/Dz/xOvZKb89rOqMCS1OcLCbQOWrh
+	 xFa9zRHcWKRztI/O0ZIJ09D7meKKvJOC6iojjuzmdC5BkjeeGUqWGVWrmsq9MDaqD3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492986;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=N+2mYKzOPA7N6aITUe54G3CEMYxNk0PrWG0Twn8q3ZI=;
-	b=wa5EhJZP/Qo6ZK3vXYgwjTA4glU115Ah7Lr8EkVgHEI4DW1Zonz+cMgORHiGPzGS9cpM
-	 3TULrN/QpcRR1xOoMT8E96OfnivkOj70cuJKPfT4taYbLVZkiYgXlB7nqzlbfyr2xGYfh
-	 8tVSp/IzcVIMaaV0PLjnc5LY5s5E7uSWWvygnPyV3r4TuEnsAxyMFubhwDky96KjvKr38
-	 kSsrD7U+uzx/BwqZ5Xwgl4tUtb1Va7qMwuAFQPKX0+9Bt1zhwogd4YESrRn68p36HHKM6
-	 mXhFGaR5w5LYk7ypie+XGlqt0cbFGy2002Efveu9kM1SB9znjJXPEOAVI3Nw69Ry4EA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UE55c0UoR9DmuOOr9EcmHA/kZVuD/fd2vh3J7uuVAGQ=;
+	b=4eUq39oeijjdMPq/IfqRR04K/0Jmv4FrSHjn0+2k1YIrIp/lZiWOLeqp0O3FceTBbBT3
+	 o+Q2G8eFih9+lsaCmlWlSrNcQOc0PTbvFTVAi9fP9Ig/C3eJVLFuJ1VuDgJdQoXZG8LJB
+	 PesiGk9wx9c8q318nOtOK+ng5In/lmnM1o0YBpNGlFLeHmbp4tBRpStrB73seLtssEV3h
+	 lwTWGFZallHtRStDC6XDauf39Y5Oe5LgUDcRG1sSHUNLlXvj7ovcy3iHbtfGSFPL/Ogej
+	 b3c5eLIGTiGkL5USVBTD2A26bYHloB5FGDQIFbQrXcikO8XVCeXgcPlxTmRPEfqRSdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PjNuXnCQ;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jn6n+fwp;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C80606A335
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 20:37:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C80606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8260606A682
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 21:23:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8260606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PjNuXnCQ
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b8f515db4bso47508437b3.3
-        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 12:37:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jn6n+fwp
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so2469209f8f.3
+        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 13:23:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798490237; x=1799095037; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N+2mYKzOPA7N6aITUe54G3CEMYxNk0PrWG0Twn8q3ZI=;
-        b=PjNuXnCQscNCSZ+Aaa94dcELyAJl2FB+yetMIaXdloDmgEDRuDS/NdjOyUi5tTGMeT
-         LxhWg/JZRMc4SsdqlJ8SxCVzkDahWp16ERGGDsAqZ5wDsM2TuEah5cq632MO2QnxMtqG
-         vC9UECz2CFoHtI/X1r5noDQDndbZGrud/w03x2VC7XHuPkL2Rl1/r6DTWHzKIdnq6qLp
-         eCYBttX3Pp5Pr2oOeoC9Y1oUY0RpO5Ea15hpUjXyI6vS47km6qgrCb0oq3PAIckOIaPR
-         jqgtPLeJ9tDrCgQ7nyO7+PP/5h6262/C6hfGMb+sDXw8UPqi86rIlRoNrda3IbP2jlqc
-         HJ4g==
+        d=gmail.com; s=20260707; t=1798492984; x=1799097784; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UE55c0UoR9DmuOOr9EcmHA/kZVuD/fd2vh3J7uuVAGQ=;
+        b=Jn6n+fwpNWUGwDv7Uc4owPOl9g5a/KseB9HXSranUVOhgz3GIp/5aiFwlxTka0hv19
+         J4XxcUKsMxIhVzRFAMkkPJdv1xgIclKLHdaB7SS+NtDZ95qOEvkpTzYttL+pLll+LT3P
+         TEmfSXJjrPipCPSBrgnwl/HvrCjo4JSGnvvSRRNKe7mTE7m5Fog96IriHEsBKqw0d9XI
+         eiUqRHEtbf50j94UnUWdfC8I4ekxHlgAQeaA4PoXfLJEfmLR29XCH86qsz1rPXJVmB0Z
+         L2Fefuf6TRqh9noTzO3zx+QmqDaytRDZ8GhPce85qqfMsZFujlCS5xv/2s1h0D12SAfv
+         yXjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798490237; x=1799095037;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N+2mYKzOPA7N6aITUe54G3CEMYxNk0PrWG0Twn8q3ZI=;
-        b=FdcQA1fj6rpdieyTGcesLLvmgaD2bT9mqv3M+ng9v/agRnnb2nCWQBW4uT8oJS3aHZ
-         3uFzGRE20sBYo22/9BIf/pbJmOi53TgjgdHAu/W5O+vIBptETj13C6tmxhJIPQNQQ13y
-         SJ4apYHy3tpNxjbNvPKjm0XNr48jPpugfv8Hr7v3AYl6eEQb7v1Bw+4PIu+hj6yHqkYq
-         mByoyNRvHAoKDPoGLSsoHSyci8WAwfniEkv/J22K81zqrKLQ15i1XJemXLHpJ2oRYOml
-         TIvUwaFMOSTmT/JbVaIevUxNCr9KvAmYFQzaen1pZsj36GNCu3EuIXH4+9tzJ3QQe1f0
-         KziQ==
-X-Forwarded-Encrypted: i=1; AL+hErHbdJtZw78nYWWvM0rDx/0bZpKCp5nwoRRkLtAhSKsI2IXn36AK8VzGY/F+ivM5eoww3xU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKAXUeg6p4oiWlWvoNAVmSLi+ZKFJ9/oSx7KVEgkwiLn+zmQBM
-	4EPs589lmSeVhR14I2HgAe/n4sgJkjWL3pUwfIskGKK3z+3g2dN27n4U
-X-Gm-Gg: AZFdTZdzRrjHZDPIV0JJVf59AJoHPWRjrZ5K9LwwLZQGOvhe3SnV7PpwtnkmxJWL1Pu
-	DbcLRyxPJK7jrrH0eWSLWYuIEqSP+Xe269/pzfR3QmhoIsNlwsG9yh8geUGXRqqOxRSjRFLY7R1
-	kXG8jaYmjhMPEFgtRxzeJg5foA9+ZutZmQZV3t3iAcsHcA2+uDmdRQHB7QoYSK7qdBeJ024lsV2
-	eDmd1I6n+8l0tYlB2cY73VRm1AEPcqDAkRHZf8dxPkT87/YWIHIPDwys10FSKRFd4wO4xBHvtY3
-	99Mok/svIAMwKz+G3/IVG183TjownOMUgkdcQ8jo+oWoqIh17p9Gn4Wvq8cCSuxsXIgjfY2kHNt
-	yxnAQzvVZxJZ4XHgMenrX9O5ygYPHDZjGf8wZBGibvcVdtfIzRCOIUmlwHNdveFcEdV7xC+l0z/
-	wVJZzLmyVfNvFLe6qHvRmPRq+UNf1UqTj4scgT4KQdqlVbIjjb4C31dgAPrgwY8KM9iZ8AQfK1X
-	uEvWiLtKrd4e45W4k1/uQTVdYPh7WGMAmAh7xws/48vBKSHIXoQ1bZIwf1I0gOV61Ri6pLNs9QK
-	tZTMcthaupFgJ/Hb9AlHZ46ZluEDs/CXxAelF7cD1vjcEWPMuwUrephAtmXOjoHi8gIEJ++Mx/w
-	=
-X-Received: by 2002:a05:690c:a1d8:b0:8b7:e3ee:a9e7 with SMTP id 00721157ae682-8b9193c025emr45399847b3.103.1798490237283;
-        Mon, 28 Dec 2026 12:37:17 -0800 (PST)
-Received: from VPN-156-211.vpn.usf.edu ([2607:fe50:0:f802::4046])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2eac80fsm127587187b3.24.2026.12.28.12.37.13
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 12:37:16 -0800 (PST)
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-To: jiayuan.chen@linux.dev
-Cc: netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	edumazet@kernel.org,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	lorenzo@google.com,
-	martin.lau@kernel.org,
-	aditi.ghag@isovalent.com
-Subject: Re: [PATCH net v2] tcp: fix race with a child's owner in inet_csk_listen_stop()
-Date: Mon, 28 Dec 2026 15:37:08 -0500
-Message-ID: <20261228203708.209-1-juanagusnicco@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228083526.298306-1-jiayuan.chen@linux.dev>
-References: <20261228083526.298306-1-jiayuan.chen@linux.dev>
+        d=1e100.net; s=20260707; t=1798492984; x=1799097784;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UE55c0UoR9DmuOOr9EcmHA/kZVuD/fd2vh3J7uuVAGQ=;
+        b=huDYzpvnLyu+v3y/xf0k/fSExakuWAM5ZZ6Y6gCnmDHt0r9aF9dF2Lijc0R7B6B5Nt
+         lCy0984Vslt8j/PVvxV0n7Fuoea2fRUj5ZtEA67oFu6cO1k8XPPfkMka4ioVpsk0HMz2
+         wIOvekPROXIUHyu3fYD1btP0NCDvug0mxtF16he/hL7tTI/2Ecb8FDe3qfBX/qpxRnD0
+         Zg0jFdve5cVQj2qQbXtudNLssKOa4gxcf2luJz4x/tRWmaJYbYM31xfTmlB1q1gNZ4ne
+         j3hPex4jK5vwd0p+eNCZqUdHiwlJBc/UsJrmvX2a8eO6ZCH69SfXy7JwcZPDK/oaziHX
+         qGww==
+X-Forwarded-Encrypted: i=1; AL+hErH7W+QmOVUD442MB+qsCPUK5S7yhRm9lRFHqbR3rxAg85VqR7EzcpfCVa0NNwfpl4zz/o0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLNNejk03rQZpjaG93ufW90ihLNrdDh84CpPD7fom/bAI4kk1E
+	MakKSfW5WzxJOTGcyU6JPzRB9YRbtoXB3KFF4WbBSwgBynNxYZ8sbFFf
+X-Gm-Gg: AZFdTZd0A62ChRR0KUcSStF3YTl+DTU2Szg2ICXq3RNNtYZcwIC0f885IkiuIcwXCL/
+	n8lVAxMDsce+u0O4ackKlkwdHViIHus4NTXc1Nonz4h0F253YHuqdjpb9X2l2vktket8K9b/0KT
+	zwJLW16TXdQJdtiX+b3GtLo2Ngf/RlL41zEWeLH2InZ4BFuOiNhN7UTuoz8/gQ8au1etIYzp8Sl
+	FibINsRciQ7Kw02QxppIsZ+Wr9UEls+niYJjIoYR5wklcpXIsLs+4t5qgPAIBxtWd62ZbEdp1Nq
+	zYefx/0xvkRxq5ouxRjABDBIo19TPnKwMre9435RJ19AZpot2RMrYmyYMnJDv884CrXR3lery6V
+	eI07+JuMxS0C5vG01hylG2Cf4Ham/ABgda6/SUqnjdo4trTlzelr+Esq/k3rYaqHdaenzVK5hoU
+	1GocHIY949o4bfOCjc6Ocwp/wdY+jPXaROHrGQxHqZzOyGCOXlcujc7HLiGBfeof8LLXHmlqAjV
+	DYBCZfVLFjNlfGFALaZFy1foVZ4KVGloo/UmymwdEujyRtSPo/CizM/Ic3TAZS29jDyOgIAt2QO
+	iidThC4yxOKLrgQKNAe7/qKsAerL/jhPG8ddJRugd+7PHdwRJUn2di+w8+t5FrxR2YbkzA7nq7k
+	Ko/MKRJI=
+X-Received: by 2002:a05:6000:652:b0:4ef:f2ca:97a0 with SMTP id ffacd0b85a97d-4f00e1d50f6mr30579621f8f.41.1798492983969;
+        Mon, 28 Dec 2026 13:23:03 -0800 (PST)
+Received: from [192.168.18.21] ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm38856755f8f.52.2026.12.28.13.23.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 13:23:02 -0800 (PST)
+Message-ID: <433a123c-5a60-4dbd-af2f-112eb67a1ff2@gmail.com>
+Date: Tue, 29 Dec 2026 00:22:59 +0300
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -109,231 +93,75 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] virtio_net: fix XDP frame_sz in small buffer mode
+To: Mohsin Bashir <mohsin.bashr@gmail.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev, bpf@vger.kernel.org
+References: <20261228141159.295215-1-omermetekaya0@gmail.com>
+ <f31b0f37-46b9-496d-8c39-a825172dd28e@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
+In-Reply-To: <f31b0f37-46b9-496d-8c39-a825172dd28e@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 28 Dec 2026 16:35:24 +0800, Jiayuan Chen wrote:
-> A child is in ehash before accept(), so its socket lock can be owned
-> while the listener is closed. Three owners are known:
->
-> - the bpf tcp iterator, lock_sock() on every full socket
-> - tcp_abort() from SOCK_DESTROY
-> - sockmap, sk_msg redirect to a child added by a sockops prog
->
-> The first two have been reported a few times already, and sockmap hit
-> it recently as well.
->
-> In all of them inet_csk_listen_stop() does not take the child's socket
-> lock. It only takes bh_lock_sock() and then disconnects and destroys
-> the child under the owner:
->
-> WARNING: net/ipv4/inet_connection_sock.c:1539 at inet_csk_listen_stop+0x7ad/0xc80, CPU#3: lsw/1027
-> CPU: 3 UID: 0 PID: 1027 Comm: lsw Tainted: G        W           7.4.0-rc5+ #2 PREEMPT
-> Tainted: [W]=WARN
-> RIP: 0010:inet_csk_listen_stop+0x7ad/0xc80
-> RSP: 0018:ffff88811130f8e0 EFLAGS: 00010202
-> RAX: 0000000000000000 RBX: ffff8881083e4e00 RCX: 0000000000000001
-> RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff8881083e4fc0
-> RBP: ffff88811130f970 R08: 0000000000000000 R09: 0000000000000000
-> R10: 0000000000000000 R11: 0000000000000000 R12: ffff888113a0bc28
-> R13: dffffc0000000000 R14: ffff88800d0fce00 R15: ffff888113a0b2b8
-> FS:  00007ff673761740(0000) GS:ffff888164074000(0000) knlGS:0000000000000000
-> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-> CR2: 00007ff673762060 CR3: 000000010daf2004 CR4: 0000000000770ef0
-> PKRU: 55555554
-> Call Trace:
->  <TASK>
->  __tcp_close+0xb64/0xee0
->  tcp_close+0x24/0xf0
->  inet_release+0x10a/0x240
->  __sock_release+0xaf/0x270
->  sock_close+0x18/0x30
->  __fput+0x360/0xa90
->  fput_close_sync+0xe6/0x1d0
->  __x64_sys_close+0x80/0xe0
->  x64_sys_call+0x2680/0x27e0
->  do_syscall_64+0xe7/0x630
->  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> RIP: 0033:0x7ff67387a724
-> RSP: 002b:00007fffa5bb9198 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
-> RAX: ffffffffffffffda RBX: 0000000000000005 RCX: 00007ff67387a724
-> RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000005
-> RBP: 0000000000000040 R08: 0000000000000040 R09: 0000000000000000
-> R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000006
-> R13: 000055ccaf7303a0 R14: 0000000000000000 R15: 0000000000000040
->  </TASK>
->
-> Wait for the owner: take the child's lock with lock_sock_nested()
-> before bh_lock_sock(). The callers hold the listener's lock, and the
-> order, listener then child, is the one the comment in tcp_fastopen.c
-> describes. Destroying a socket with its lock owned and releasing it
-> afterwards is what tcp_close() does.
->
-> BPF is the exception, it can't wait. bpf_sock_destroy() on a listener
-> gets here from tcp_abort(), inside the iterator prog. So skip
-> inet_csk_listen_stop() in tcp_abort() in BPF context and call it from
-> bpf_iter_tcp_seq_show() once the prog has returned, the listener's lock
-> is still held there. No child is lost in between: accept() needs the
-> listener's lock, and inet_csk_reqsk_queue_add() drops a new child once
-> the listener has left TCP_LISTEN.
->
-> Other options:
-> 1. Fix the owners one by one. This was done for one race in
->    tcp_abort() by commit dbd62ad55a4c ("tcp: avoid double destroy in
->    tcp_abort() of an unaccepted child"), which notes that the WARN can
->    still trigger.
-> 2. Let the owner do it from tcp_release_cb(). It needs a new deferred
->    flag, and the listener and the req must stay around until then.
->
-> inet_csk_listen_stop() no longer runs in BPF context, and it can't
-> close a child under tcp_abort() any more. So drop the
-> has_current_bpf_ctx() check in front of cond_resched(), and the
-> re-check in tcp_abort() from the commit above.
->
-> Fixes: c1e64e298b8c ("net: diag: Support destroying TCP sockets.")
-> Fixes: 4ddbcb886268 ("bpf: Add bpf_sock_destroy kfunc")
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-> ---
-> v2: Drop dead code.
-> v1: https://lore.kernel.org/netdev/20261220002537.114902-1-jiayuan.chen@linux.dev/
-> ---
->  net/ipv4/inet_connection_sock.c | 15 +++++++++++----
->  net/ipv4/tcp.c                  | 19 ++++---------------
->  net/ipv4/tcp_ipv4.c             | 11 ++++++++++-
->  3 files changed, 25 insertions(+), 20 deletions(-)
->
-> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-> index 1404f2132e84..c703051fc9c2 100644
-> --- a/net/ipv4/inet_connection_sock.c
-> +++ b/net/ipv4/inet_connection_sock.c
-> @@ -1515,6 +1515,12 @@ struct sock *inet_csk_complete_hashdance(struct sock *sk, struct sock *child,
->  	return NULL;
->  }
->  
-> +/* MPTCP locks the listener subflow with SINGLE_DEPTH_NESTING */
-> +#define INET_CSK_CHILD_DEPTH_NESTING	2
-> +#if INET_CSK_CHILD_DEPTH_NESTING == SINGLE_DEPTH_NESTING
-> +#error "The child requires its own lockdep subclass"
-> +#endif
-> +
->  /*
->   *	This routine closes sockets which have been at least partially
->   *	opened, but not yet accepted.
-> @@ -1537,10 +1543,11 @@ void inet_csk_listen_stop(struct sock *sk)
->  		struct sock *child = req->sk, *nsk;
->  		struct request_sock *nreq;
->  
-> +		sock_hold(child);
-> +		/* The child is in ehash and can have an owner, wait for it */
-> +		lock_sock_nested(child, INET_CSK_CHILD_DEPTH_NESTING);
->  		local_bh_disable();
->  		bh_lock_sock(child);
-> -		WARN_ON(sock_owned_by_user(child));
-> -		sock_hold(child);
->  
->  		nsk = reuseport_migrate_sock(sk, child, NULL);
->  		if (nsk) {
-> @@ -1574,10 +1581,10 @@ void inet_csk_listen_stop(struct sock *sk)
->  		reqsk_put(req);
->  		bh_unlock_sock(child);
->  		local_bh_enable();
-> +		release_sock(child);
->  		sock_put(child);
->  
-> -		if (!has_current_bpf_ctx())
-> -			cond_resched();
-> +		cond_resched();
->  	}
->  	reqsk_fastopen_purge_rst(queue);
->  	WARN_ON_ONCE(sk->sk_ack_backlog);
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index f4a0afa862ba..55d9f35782df 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -5137,8 +5137,6 @@ void tcp_done(struct sock *sk)
->  int tcp_abort(struct sock *sk, int err)
->  {
->  	int state = inet_sk_state_load(sk);
-> -	bool listener = false;
-> -	int ret = 0;
->  
->  	if (state == TCP_NEW_SYN_RECV) {
->  		struct request_sock *req = inet_reqsk(sk);
-> @@ -5174,32 +5172,23 @@ int tcp_abort(struct sock *sk, int err)
->  
->  	if (sk->sk_state == TCP_LISTEN) {
->  		tcp_set_state(sk, TCP_CLOSE);
-> -		inet_csk_listen_stop(sk);
-> -		listener = true;
-> +		/* bpf_iter_tcp_seq_show() does it after the prog */
-> +		if (!has_current_bpf_ctx())
-> +			inet_csk_listen_stop(sk);
->  	}
->  
-> -	/* Don't race with BH socket closes such as inet_csk_listen_stop. */
->  	local_bh_disable();
->  	bh_lock_sock(sk);
->  
-> -	/* An unaccepted child might have been closed by
-> -	 * inet_csk_listen_stop() while we were not holding its BH lock.
-> -	 */
-> -	if (!listener && sk->sk_state == TCP_CLOSE) {
-> -		ret = -ENOENT;
-> -		goto out;
-> -	}
-> -
->  	if (tcp_need_reset(sk->sk_state))
->  		tcp_send_active_reset(sk, SK_RST_REASON_TCP_STATE);
->  	tcp_done_with_error(sk, err);
->  
-> -out:
->  	bh_unlock_sock(sk);
->  	local_bh_enable();
->  	if (!has_current_bpf_ctx())
->  		release_sock(sk);
-> -	return ret;
-> +	return 0;
->  }
->  EXPORT_SYMBOL_GPL(tcp_abort);
->  
-> diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-> index ab0943e4fb2c..57b0e2003978 100644
-> --- a/net/ipv4/tcp_ipv4.c
-> +++ b/net/ipv4/tcp_ipv4.c
-> @@ -3289,6 +3289,7 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
->  {
->  	struct bpf_iter_meta meta;
->  	struct bpf_prog *prog;
-> +	bool listener = false;
->  	struct sock *sk = v;
->  	uid_t uid;
->  	int ret;
-> @@ -3296,8 +3297,10 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
->  	if (v == SEQ_START_TOKEN)
->  		return 0;
->  
-> -	if (sk_fullsock(sk))
-> +	if (sk_fullsock(sk)) {
->  		lock_sock(sk);
-> +		listener = sk->sk_state == TCP_LISTEN;
-> +	}
->  
->  	if (unlikely(sk_unhashed(sk))) {
->  		ret = SEQ_SKIP;
-> @@ -3319,6 +3322,12 @@ static int bpf_iter_tcp_seq_show(struct seq_file *seq, void *v)
->  	prog = bpf_iter_get_info(&meta, false);
->  	ret = tcp_prog_seq_show(prog, &meta, v, uid);
->  
-> +	/* The prog may have aborted the listener, see tcp_abort().
-> +	 * Close the children left in its accept queue here.
-> +	 */
-> +	if (listener && sk->sk_state == TCP_CLOSE)
-> +		inet_csk_listen_stop(sk);
-> +
->  unlock:
->  	if (sk_fullsock(sk))
->  		release_sock(sk);
-> -- 
-> 2.43.0
 
-Reviewed-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Tested-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+
+On 12/28/26 23:14, Mohsin Bashir wrote:
+> 
+> 
+> On 12/28/26 6:08 AM, Ömer Mete Kaya wrote:
+>> receive_small_xdp() passes the full buffer length as frame_sz, but
+>> data_hard_start is VIRTNET_RX_PAD + hdr_len bytes into that buffer. The
+>> frame is reported larger than it is, so bpf_xdp_adjust_tail() can grow
+>> the packet into the skb_shared_info area and build_skb() then panics in
+>> skb_over_panic().
+>>
+>> Subtract the offset from frame_sz.
+>>
+>> Found by Sashiko. Reproduced in QEMU with a program
+>> that grows the tail: the guest panics without this patch and passes
+>> traffic with it.
+>>
+>> Fixes: 9ce6146ec7b5 ("virtio_net: Add XDP frame size in two code paths")
+>> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+>> ---
+>>   drivers/net/virtio_net.c | 3 ++-
+>>   1 file changed, 2 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+>> index 5eef2c315963..2b58b7e4f059 100644
+>> --- a/drivers/net/virtio_net.c
+>> +++ b/drivers/net/virtio_net.c
+>> @@ -1915,7 +1915,8 @@ static struct sk_buff *receive_small_xdp(struct
+>> net_device *dev,
+>>           page = xdp_page;
+>>       }
+>>   -    xdp_init_buff(&xdp, buflen, &rq->xdp_rxq);
+>> +    xdp_init_buff(&xdp, buflen - VIRTNET_RX_PAD - vi->hdr_len,
+>> +              &rq->xdp_rxq);
+>>       xdp_prepare_buff(&xdp, buf + VIRTNET_RX_PAD + vi->hdr_len,
+>>                xdp_headroom, len, true);
+>>   
+> The bug looks real and the change should fix the issue.
+> 
+> I was wondering if instead of subtracting the offset from buflen, can we
+> update hard_start in xdp_prepare_buff() just like we are doing in the
+> merge path virtnet_build_xdp_buff_mrg()?
+> Basically, xdp_prepare_buff(&xdp, buf, header_offset + vi->hdr_len, ...)
+
+Makes sense, thanks for suggestion.
+
+Cheers,
+Mete
+
