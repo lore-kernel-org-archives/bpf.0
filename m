@@ -1,65 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.248
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798496651;
-	b=UbbgHt/aUgBCtbMjK4ET38vTN23FZQ+5teuMObX8gcnXx299WRc04Z2upfqhHW3rmjby
-	 WF3Rtl2v1S/vI96c5v7xLRjoqgKGQJNT67aL5lGVxl2R7ObKA+8M+PMZgo8R3gH12Gdp7
-	 /4V6etpSVJo5XQDBWH2gH4G6vCKlglI1XHOFfWkg7V9qmJnmZMxZsIM/m56PkcqFjQVx0
-	 1tl7JmoPcJmNqqcUBUAesG2cjhiJok+Li+EqelXj/An3epYxn+5Yf1SjtBnMg5LVGZHZq
-	 1xL2jc6Xas29RsASYF8EmA74cMabdebzB+cGm8vlaah2bFU6rUQZQVwhf9UGIz3c/2Q==
+	t=1798497727;
+	b=DQGymdjR7D+2O5Ink+Lqdps6ExEdjk91iPakVZbWvlcBd27W1DtBMQVDFtpKm2nmjUUf
+	 o5Q0b5ayX/kFgFUQgjM94ZldjXUNuZHYnNS+Hg0a6NvRbGc8PKsVRYdPknBEnbwMCRJ+0
+	 66ZWhTrbMRc07RY/7oWuX5BrfGG4XGVh0hr5CVq+WqXK4T9zPGpfXrIaDe58+xyjl6ZSp
+	 Zrg9e7i4Z3Vtr2Os+sjjm7Jy/oHUBj4L97JnJB8gndhMjpTglmr7jfad/HwYh65bA6YBV
+	 M8I9rypZPIu58+4L+mCJnkUq+kFBm347pDaUvanEzH3wQ3+uYHFsXLfglQIcoU4P66A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496651;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NK+/S6obBrEAlhLIQxVZ9dse5lni9CYhuzAkoBQi8/U=;
-	b=mzfCB58MIS+330+eZXmg8ObPK4PopjZUcYTVUfnnPIXTSBFx5eJ4QxobOOE8/E1mPExb
-	 fDL8kr7NZ2ix/Xqs0jTXsNc5H9KYJ6U/6yNZLKj8UXB+GQAU1hm627eab/DVjhiaq1x7+
-	 zRBdOVlOr1zBzuwPpLsHmqpTDZxPwiqfnCyNpK0XzPzPnr3c1EKTmYkEvNQhEKxj1RDDg
-	 gfVCpQK50IzPHfnuv0MaXHukvPudSHnHgT6V0ADLyzxZAbY+iLV3w0zkn++ZqpK320md+
-	 HDoEV1TfO+o8bRpCjAgAS6/xAR9eN2wMQDGmIsjTWsiatM3Akg89AGfsooY7pCeo76g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497727;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-Authenticated-Id;
+	bh=d/4ZYfUTwciKo/GJZUXsd/ywrUoU9yXa/TGy903Y4Us=;
+	b=AxqJn+zspIdkWYV5YXSUb8gnrsKD+ybR1wvYyfOUJkZJ2TKu9lqTR6hirasjSIv6lcda
+	 UK7qlz7DMZId0v0pwx191MEWAITZBXK73g0zLniRYV6L8O6/2nmUhGcdz2JtimOFgolpw
+	 O1gN+5t7snugT+h7vyXtDzzk0vZ7to3dOxAhmnkbatrzTRPmix8Dxoupk6gbOWAutG4hG
+	 7NexVeI8y6I9kXVu1NZAHF7P4t4AUwVCmF4fYhwwfb/WdazmTeyYiq1vzw/sjQfGI3riP
+	 g1z5MfLYuQRwbNIxKo/r8Oskd2qFqjaK9PICM8dPVb4pGPfkJ6Fvi+5blsuaS/g5q7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzZQQgvU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=devling.xyz;
+	spf=pass smtp.mailfrom=devling.xyz;
+	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=aa2w6GcY;
+	arc=none smtp.remote-ip=136.175.108.248
+Received: from mail-108-mta248.mxroute.com (mail-108-mta248.mxroute.com [136.175.108.248])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE3B606A31F;
-	Mon, 28 Dec 2026 22:24:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF6C606A31F
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 22:42:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF6C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzZQQgvU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643B61F000D9;
-	Mon, 28 Dec 2026 22:24:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496651;
-	bh=NK+/S6obBrEAlhLIQxVZ9dse5lni9CYhuzAkoBQi8/U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZzZQQgvUxCKT6jdcgTUuMA2JuPXk7rke5GUex97TN0i0CCJTFb1RNxb7ivB/s6TvE
-	 DSfcpp787X1Btw6ANYkEqBNJRw+udbLsrcn2Li7fD4Fn+XW/kQZe4AgKZ6V8EL0y8D
-	 GezPIzCrQdX5XTsrN8ongLw9xjJmm6u9IOuWlYRpK172G5BHrUEB3Tjcm1p6kX6T/S
-	 HFQqZfo+zIMEFsEp0fAbwNuIqKpFyNlIWZ11d56rdm00CC+C/zlVvQ/9sVm+wyKj8o
-	 jSYO2u0tJ4ETZwSYlHsEOfVvTrg8P0pJBy72mei/WyJ32YHGm7gRfIqEO7GpFn8v76
-	 Q3MN5fxzLrAiQ==
-Date: Mon, 28 Dec 2026 14:24:09 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: Lee Keon-Hyeong <leegun25@proton.me>, netdev@vger.kernel.org,
- bpf@vger.kernel.org, Andrea Mayer <andrea.mayer@uniroma2.it>, "David
- S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
- Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel
- Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
- <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, John Fastabend
- <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Stefano
- Salsano <stefano.salsano@uniroma2.it>
-Subject: Re: [PATCH net v3 2/3] seg6: fix transport header after End.BPF
- decapsulation
-Message-ID: <20261228142409.4364e851@kernel.org>
-In-Reply-To: <azIeL5JlHHRAHGet@fedora>
-References: <20261228163024.2263747-0-leegun25@proton.me>
-	<20261228163024.2263747-2-leegun25@proton.me>
-	<azIeL5JlHHRAHGet@fedora>
+	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=aa2w6GcY
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta248.mxroute.com (ZoneMTA) with ESMTPSA id 1a2bed144dd000b42b.01c
+ for <bpf@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 28 Dec 2026 22:41:55 +0000
+X-Zone-Loop: bf0ef91aa16e1917ceb69b35b82964ed620a568cc47c
+Received: by filter007.mxroute.com (Postfix) id 4jyrtS2b5dzWZpq;
+	Mon, 28 Dec 2026 22:41:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
+	; s=x; h=Content-Transfer-Encoding:MIME-Version:Date:Subject:Cc:To:From:
+	Sender:Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
+	References; bh=d/4ZYfUTwciKo/GJZUXsd/ywrUoU9yXa/TGy903Y4Us=; b=aa2w6GcYlTwYLE
+	a5/G/kE4REePpdCToofRErdUQyW7uj/o2o/Qzdlg+iAMbUlNjKCRavn2ApIoBiKoLxxoFNiVfQZMo
+	fvv4CQc6I1hM2HkupAltEquhA+JyEGMgTfx33gwpxt1f9552elYDOgJWQRQDrbs6H3zLud0E/5Xb7
+	kDKVOSv2I/qsD7b35hRpVC3DTovm+bu2nuTkrkF9ScEB9z8URkX4NnjzyZnugY5mfEGuPuMVMBkEy
+	7j+VYp70S5owuAzR9b435pplQ/+Ark3BJchESQb6377pDjQyCTul3GS9F86t2y29KXj3IHwoMiJxl
+	nEmkzVA4QIEiYhsxtyQA==;
+Received: from submission.mxroute.com
+	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <valentin@devling.xyz>)
+	id 1xiJPY-00000005vJJ-31ig;
+	Mon, 28 Dec 2026 23:41:48 +0100
+From: Valentin D'Emmanuele <valentin@devling.xyz>
+To: netdev@vger.kernel.org
+Cc: bpf@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Valentin D'Emmanuele <valentin@devling.xyz>
+Subject: [PATCH net 0/4] veth: turn off the peer's checksum offload while XDP is attached
+Date: Mon, 28 Dec 2026 23:41:03 +0100
+Message-ID: <20261228224107.3297441-1-valentin@devling.xyz>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,16 +103,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: valentin@devling.xyz
 
-On Mon, 28 Dec 2026 16:30:39 +0800 Hangbin Liu wrote:
-> > Fixes: 486cdf21583e ("bpf: add End.DT6 action to bpf_lwt_seg6_action helper")
-> > Link: https://lore.kernel.org/r/179789762672.3133.8399021972368326013@kernel.org  
-> 
-> Please use the `Closes` tag for the report link. The `Link` tag is added
-> by the bot for your patch link.
+An xdp_frame has no checksum state. After XDP_TX or XDP_REDIRECT, a
+locally sent packet arrives with an incomplete checksum and is dropped:
+TCP does not connect. Found while working on an eBPF data path for GTP-U.
 
-I don't think there's a hard rule like that, Link is fine. 
-Closes is a pre-AI attempt to automatically track when fixes
-appear in the tree. IMO it's unnecessary burden on developers.
+Patch 3 turns off the peer's checksum offload while a program is
+attached, as veth does with GSO (dc2248220a4a). virtio-net does so on
+receive (e59ff2c49ae1), mlx5 with CHECKSUM_COMPLETE (5d0bb3bac4b9), and
+the xdp_synproxy test by hand.
+
+Patches 1 and 3 also fix a silent bug: after a program removed an outer
+header, the stack could accept a wrong inner checksum. Tested with UDP in
+UDP: net delivers such a packet, the series drops it.
+
+TCP with XDP_PASS gets slower: in a KVM guest, sendfile() by about 40%,
+send() by up to 20%. A program that changes a packet now has to update
+the checksum, as on a NIC.
+
+The test_xdp_native_tx tests of drivers/net/xdp.py fail on veth without
+the series and pass with it (GRO on at the remote end). The XDP tests of
+test_progs, veth.sh, udpgro.sh and the two changed scripts pass with KASAN
+and lockdep.
+
+This series was written and tested with the help of an AI coding
+assistant; I reviewed it.
+
+Valentin D'Emmanuele (4):
+  veth: reset a verified checksum when XDP changes the header length
+  selftests: net: udpgro: do not attach an XDP program
+  veth: turn off the peer's checksum offload while XDP is attached
+  selftests/bpf: connect with TCP through veth's XDP redirect
+
+ drivers/net/veth.c                            | 12 ++++++--
+ .../selftests/bpf/prog_tests/test_xdp_veth.c  | 29 ++++++++++++++++++-
+ tools/testing/selftests/net/udpgro_frglist.sh | 11 ++-----
+ tools/testing/selftests/net/udpgro_fwd.sh     |  4 +--
+ 4 files changed, 41 insertions(+), 15 deletions(-)
+
+
+base-commit: 5622dfedaf514fd78a117364acdb40b4cbbfe2d0
+-- 
+2.53.0
+
