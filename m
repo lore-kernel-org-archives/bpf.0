@@ -1,89 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467956;
-	b=coZqO3ila4A/56dYaF5Aa8B9ILty/IKh0pFAw/R5zhsbVte769PSDreMMUhG2AAR9MT6
-	 Pq86SUHiZiQMFDqHTUpejdJDjIkDKcxD4vb/kxY384RRbsbaZ4m1V8ofowGV07Kt6kjIK
-	 YhqyvP8+fsuiNhFkUunldaBWEVlghxghW6nsC3sc6REl/QKrZ6j7HN6sNWtHQTnxNAjsx
-	 fVeyCxBlv6XLJNijua9afTuGCi04h+IudwldMPw2yT7mn9Oq1UPxMj+WlpohY2qXdXA6M
-	 JZrvZLzldi8AZRtm+MZOteFzrpIS4zvQ8CAgmt57CISbn5FAgDOK8HXdCK/i9naCQjg==
+	t=1798468222;
+	b=TXTQJTmmpNbv/Q2t/R9gyYRQVMJrqnI4E0fhm7Gy7W6sat6XPazaRk2MZma93zhzhhEz
+	 n0Q1CxtKhID8EPWRFm7NRtsNGMFCKXXOh7nD7HwuvMeM1QcfyWRqSX7/TmuULWbUVVRIj
+	 EtV/O9fJV4SU4b8Ip2MkQnOCvzZKPsfYclCe9FKg4oQDyiR3SRw2fXFIllUJQyEOyV42I
+	 m8uazNh+nVg1kaHXeA85/Q09c2fjT6GUuTYMhXkvp3TZwgt6nvjCug54656dkMHC5nF/Y
+	 +Jft4awvC5YXMIpYDVrJY0/UNmnajVX0X9zWYhOOzim7AqkwBCnKNHUXr/21tAmfZGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468222;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RE/85VV7dViDFDGfYaOgMeZA0It/alVfCxlfmfmI4Wk=;
-	b=cij56aulpufszPcseN8qW06b8ki7mtwqdGY2OsMKcEu3A1DAkGAib8JDkhgNjKZg4yRt
-	 MeFbezomb4rKluh7Ehb+c/3Z83mv7zKwBPLyUG7sj96WFYQ+/YmA9zLnrP8+DUEzNXo2i
-	 ftONUu2w+tnzihqqZ2gCwZ0bBejXkjeWUxTlwp1mvugOl49bpvTJQnDws6NmzYY3CQVbu
-	 35OUDBe7EV20OYLa4+iYCfXhFDbR2Moz2rb67ql1h5DYMs42tR2OmfO1dsWo/UDbjFlc/
-	 A3AIkrLmcRUtF6kpeqmdKMlzrypvvarpPuVr4lIYykc67HiaH3FO52wamMJ0IjmP0Lw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=cIFLCi0Ipncpy0n9kp97aXKzR3QJThA7bXtOkjKc3rU=;
+	b=EniuynNfM1C5zXT5XNLETfpARnL7pGi2vQAnkv2L2aVssu7TprcIhK9wbnHcp8lXIkaD
+	 KeIvjYqs0wN6bGoO4cyp9YDYifjfMVAR5NZTWemjiDqLqmyX+Y3ZXagKlkJX5a54GIVC/
+	 TYiwOnbMxfIcMiHRIM2FnP94qQuH/Z9XgAio4Qt9KeNJcC4JeoFCePqaOtdRaSfTVItA1
+	 l52QRNPF+u9eygegulfJOE5DGx4i1t0hsl45vNK8H2jZYfy7P4Yd9uQ/YSiKDGoqwIiwV
+	 iRI3Zm0sh6c8xrnIRvMY4jo2AaCKbqe6oUU2D0Kuef221JwLpir6TsBYltdM2AeSE+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=blackwall.org;
 	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b="j5T+Gcd/";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=f8iNRTKx;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C266606A68C
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 14:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C266606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37317606A699
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 14:30:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37317606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=j5T+Gcd/
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so49779675e9.0
-        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 06:25:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=f8iNRTKx
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so31692175e9.1
+        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 06:30:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1798467951; x=1799072751; darn=vger.kernel.org;
+        d=blackwall.org; s=google; t=1798468219; x=1799073019; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RE/85VV7dViDFDGfYaOgMeZA0It/alVfCxlfmfmI4Wk=;
-        b=j5T+Gcd/KChT8F9JOaeRd/JmEvqTeyyQD0etlikMbuGPXHa65RSoso3wJGsrJJ0M3e
-         BeTWF0C1n8ld+iQIvmXg1QHhasscO0KHnzlEqK+IXIQqT74UJ/1yj1G7L8j2uAH9c6ew
-         DR+MTSsFfKBjn63Xv+iGNYY8n1xB63t2ujHWe42mTf2KOYi3A5SWHg0S3J7tMif8QrDe
-         xTL/DNEYqdNJWwRg7uKRXLWQj3ZAr+Y6bnIiM8a1zU+q1cggh8xjSRAQ+8bmgUQRXsJ+
-         vDjklbATsC9mwmeRNHsOwtXDI9QNrff/S0KN359qij/463yHTOU6hPqr01VhtVoTbaDK
-         OoSA==
+        bh=cIFLCi0Ipncpy0n9kp97aXKzR3QJThA7bXtOkjKc3rU=;
+        b=f8iNRTKxJRMs0sRXpaeojzY6kr2PUidqXIwWlDABBzcMjDwu5D+KZTNpySpR/vAhzP
+         OL34gvFYClXP1su1sEqrj13uepjofFf/vKlxR44aO6IQX1yNygaNNgeJ4jlvKYOwBAYy
+         ZZm59jYSuTI679dgCVVV+IbF23kE+KaTSLpcnQXyvT+MyuhQuJ1d+Kyuv7OsU2sluCpI
+         ODoSLq3eXhMyCbT6vbRcoCb7T+xGw7/0Vgm6+Q0eom6zIgkNFtcr6gLVrbGTjY6eucg6
+         UI2wnh9WTiKCjk95gkHSY5Hv4tdO8IqG/jHg4kBoD6LHQuHd4UySnX+A159o6+fQDgpF
+         0koA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798467951; x=1799072751;
+        d=1e100.net; s=20260707; t=1798468219; x=1799073019;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RE/85VV7dViDFDGfYaOgMeZA0It/alVfCxlfmfmI4Wk=;
-        b=Fzn/O/Nak6SzAHS0UyYCocJXD/iBh0vc8YUJ4KzfknIMTAJFQEX1iWJnC7fm4fzD7P
-         bwrBAsxdpFNpdJk5DO1NQezYUslAQ16boWB5+9imXqLt3chPbp5auyRliK734N6pSFXe
-         7dybGvXvfGhSL6/gVaC/iKeTOQF9BzyEFI6GIVOApy1H2tUXTbYthL+V+WeASzod8xvM
-         CUNlCIeAJKleWn37TtvR9XXUYH9wgbQyhEU4oqo1pmxTT4xpwO1eqk2lPv+mrxuPD0Lm
-         eFWo18AQrfu7CqPaJDaRKnYNlv7MzSJzSFYtLeYqmzY5+Va2KsWMNib4C78Vsp+SUXEs
-         juXw==
-X-Forwarded-Encrypted: i=1; AL+hErF8ZAz3T1FKZWsKBkUaBDGEQPse3LagJdgo3ce+Rrax4gQyfXubhkO6nRaxhHqbFdY/gQE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHc7IGB8UjDaF2HAwH3bsrLaXat8Y5NS5U849lmn0doUo0p/zMm
-	/hl0zBD8IhtdTnxWW4UxbUXa8el0W4Sj3wDYkejRsQRcTw9ts5B0COMvJKpYUr18NHo=
-X-Gm-Gg: AZFdTZexJszrIPigjtF9AlHpMKu0Tz0bMOi7CoH5uAZrvX1+mbZfL/Ufkouh6TT6S3d
-	1Nd0BmWgJrSdJNx0phxB1Ec6peM6vOO/bonhipbCX3Cv2NLhNrfo3Y3823e2bYg9aDurUTDieZv
-	eGSo8ndWaNcxB6M/ct7KdXJwl4R95yGIF4IsIL7Qr62lkzYWsGRyWOdZxIepkmFCCk/FbLDhv8l
-	c3IGIM6mWx0NOb2bv+vFbEbvRL3BKGqM4GsVQBiINXaW2+JETr1TmW9HG0EDry4PTFvby1ZFaWX
-	mHm0UFkx+3U29DtB9gNFG3bh+JnRDlGuZogtLYQnwPuAYthoCwnZ5ZvaHRZdpCG/2+fc3kcg0tz
-	wQ0SEOlPZwXtKpgr8c59NdoLm0d/ih+qS8xyT7zIBJidByB8CIzzs2pcczt+7mnronmS3Iew9rl
-	NH01K8w6bksrR3TC7bBjbjFw7W78+1U55H0gLmeuK0CeOkbN8XmtG5nXvBZyLuG4uS5r2pA6jFT
-	3G9OLYzHNMYlAUdk0imOgKF4/NosvxqzfU4fqtWrgg7C5Gedhex11W3Dqnsg88J39DYWuKEzc5e
-	QH0ZiXv/fLHCO4/8XJdDBSzofvU/ZeUlvEVbxtROC5STafzVqIlyqnXyj3fNguxVW6r6gBa545f
-	0+w==
-X-Received: by 2002:a05:600c:3b0e:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bdd4b23460mr311279355e9.23.1798467951103;
-        Mon, 28 Dec 2026 06:25:51 -0800 (PST)
+        bh=cIFLCi0Ipncpy0n9kp97aXKzR3QJThA7bXtOkjKc3rU=;
+        b=BoGTpEWz/Wd16yDVLfEZYgN9dTvU9tfcqVs+wxw1sYgdaWuTFBhanYqxriQGHFvf9D
+         OavBzOPS1UsBunowgOOhSMD4sCStnMy1kYC31YISFReWWKsBSki5b0MVK9Mb4rht77AE
+         N+JtbDE0VIYXg6bpgInR58XI+4dRIi5dan8YIP64VXq+1viq68jF/cuuUvngSGiSQXOS
+         knSm3/IqB+UCCZuSbnwHh1/QSz8VVq9ZIffx/gCAYceSZtXsOKFgT4qy/n+twKMUq2OE
+         7khtqoE6r0GWyh2fFL2TQH6PMN2c2kBNOD/WfXBxOrznzttSl6XEzoJMCFNZPg4Tcd3M
+         Qvxw==
+X-Gm-Message-State: AB4q+uGq3FxkABlHZgTQBuiEevZO5FSzr3I7zPm21Lh0AIKDH+jCCnzK
+	3PzelrYzN7JsNuB42ECNbjRaRuqjKdAYkf0GhEDwEYCnlWXt088tAqteB7bSySNbHLY=
+X-Gm-Gg: AZFdTZeA+ogXd/5DZUgS6b95ZMj5UNE8XIzIkED7PS/AVrmqMlUm/zYOXrAwJr5ub6y
+	vWy7YEb3wJNKVbTInMR6xX9XYkgUhetTbPnSo3xijWCUHcYqpzh8MtR6J41+ZpQIMbPluTYcbeg
+	caHCZg9yW8aPdush2lLlljC8BdFTL6bgEGe5ZPWRrzKae+Gp0BGffBpedVHdiuFxeSgeK7et2sW
+	NgMDtW1iZjuHuZrDOHuEXdWYD4C1yZMHlAp/Bvab7sxETC+EjwMnSK4Y505om13G3lLaNdu0ThV
+	6sMqOGL19Zv79Oddv23vyJmkjiTxFovK7aP4qtggus7fIwPrx7Wn+72Xh3C8UAI/qGFKTcrXGNk
+	5QBoch4w1PDDEkuwb903VERmnk/Xq37KPM5roL8a89/Nu3E3DGgbF9S6qUw47nlgHY1JocO4raU
+	jUivJ1utqnLmtFEUqZVaj76Nk1QKFL4csINU1jIX7peA4BlgzTr06glQ5VFcYPtX1MByczeZ7P+
+	qAiVOs1PkzVQApGTN+lN+FpAwXFJ2HCDBR6yJzo0Ew8oZRXfObZ2Q0rjxOwEI8QjYcB5+xEICxl
+	JtAr4zzsixzmPocYE8rcEAZn69C6YxlgJ9wOZePEPptCDinOC4Lw1aU=
+X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr343096445e9.13.1798468219524;
+        Mon, 28 Dec 2026 06:30:19 -0800 (PST)
 Received: from [192.168.0.102] ([109.160.72.185])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm254313705e9.0.2026.12.28.06.25.49
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcec99e9asm414332835e9.10.2026.12.28.06.30.18
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 06:25:50 -0800 (PST)
-Message-ID: <cca066df-e365-4dae-adfa-33bc3d06cb82@blackwall.org>
-Date: Mon, 28 Dec 2026 16:25:42 +0200
+        Mon, 28 Dec 2026 06:30:19 -0800 (PST)
+Message-ID: <dc473b35-f96f-42dc-aa66-f58a16cda055@blackwall.org>
+Date: Mon, 28 Dec 2026 16:30:17 +0200
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -94,99 +91,108 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: bridge: drop packets without an Ethernet header
-To: Minjun Choi <sbfmt06@gmail.com>, Ido Schimmel <idosch@nvidia.com>
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shmulik Ladkani
- <shmulik.ladkani@gmail.com>, bridge@lists.linux.dev, netdev@vger.kernel.org,
- bpf@vger.kernel.org, stable@vger.kernel.org
-References: <20261228115219.875-1-sbfmt06@gmail.com>
+Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
+ netlink policy
+To: Weiming Shi <bestswngs@gmail.com>, Daniel Borkmann
+ <daniel@iogearbox.net>, Ido Schimmel <idosch@nvidia.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
+ stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
+References: <20261227092827.19088-2-bestswngs@gmail.com>
 Content-Language: en-US
 From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261228115219.875-1-sbfmt06@gmail.com>
+In-Reply-To: <20261227092827.19088-2-bestswngs@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/28/26 13:52, Minjun Choi wrote:
-> act_mirred can redirect packets from a device without link layer header,
-> for example an ip6gre tunnel, to the ingress of an Ethernet device. The
-> MAC header offset is then the start of the payload. If the Ethernet device
-> is a bridge port, the bridge takes the payload for the Ethernet header,
-> and doesn't check that it is long enough.
+On 12/27/26 11:28, Weiming Shi wrote:
+> IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
+> U16_MAX and store it directly in dev->needed_headroom and
+> dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
+> tailroom reservation on every locally generated skb, and when
+> LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
+> IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
+> skb_reset_network_header() truncates the 16-bit skb->network_header
+> offset and leaves skb_network_offset(skb) negative (-65536). In
+> neigh_resolve_output(), __skb_pull() converts that to 0xffff0000 and
+> moves skb->data ~4 GiB past skb->head before dev_hard_header() writes
+> the link-layer header out of bounds:
 > 
-> The ebtables targets snat, dnat and redirect write to that header. With a
-> payload of 8 bytes that ends at skb->end, ebt_snat_tg() writes the last
-> four bytes of the new address to struct skb_shared_info. One of them is
-> nr_frags, and skb_release_data() then releases whatever is in frags[],
-> which is not initialized:
+>   BUG: unable to handle page fault for address: ffffed1040930001
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   RIP: 0010:eth_header (net/ethernet/eth.c:86)
+>   Call Trace:
+>    neigh_resolve_output (net/core/neighbour.c:1632)
+>    ip_finish_output2 (include/net/neighbour.h:554 net/ipv4/ip_output.c:236)
+>    ip_output (include/linux/netfilter.h:314 net/ipv4/ip_output.c:437)
+>    ip_send_skb (include/net/dst.h:471 net/ipv4/ip_output.c:131 net/ipv4/ip_output.c:1536)
+>    udp_send_skb (net/ipv4/udp.c:1212)
+>    udp_sendmsg (net/ipv4/udp.c:1494)
+>    __sys_sendto (net/socket.c:798 net/socket.c:816 net/socket.c:2281)
+>    __x64_sys_sendto (net/socket.c:2288 net/socket.c:2284)
+>    do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+>    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+>   Kernel panic - not syncing: Fatal exception
 > 
->   BUG: kernel NULL pointer dereference, address: 0000000000000008
->   RIP: 0010:skb_release_data+0xc8/0x200
->    consume_skb
->    dummy_xmit
->    dev_hard_start_xmit
->    __dev_queue_xmit
->    br_dev_queue_push_xmit
->    br_forward_finish
->    __br_forward
->    br_flood
->    br_handle_frame_finish
->    br_handle_frame
->    __netif_receive_skb_core
->    netif_receive_skb
->    tcf_mirred_to_dev
->   Kernel panic - not syncing: Fatal exception in interrupt
+> Cap IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes via
+> NLA_POLICY_MAX() in netkit_policy, leaving ample room for tunnel and
+> encryption encapsulation while rejecting excessive reservations at
+> device creation. Found with LLM-assisted review, reproduced on an
+> unmodified kernel in QEMU, and tested against netkit headroom/tailroom
+> reproducers and tools/testing/selftests/net selftests.
 > 
-> An unprivileged user can do this in a user and network namespace.
-> 
-> Drop packets with less than ETH_HLEN bytes between the MAC header and
-> skb->data. There can be more, a VLAN device with reorder_hdr off leaves
-> the tag there. bpf_redirect() and generic XDP also check for the header.
-> 
-> The bug was found, and this fix and changelog were written, with the help
-> of an AI assistant (Claude). It was tested in QEMU on x86-64: the
-> reproducer does not crash the kernel anymore, and ping still works between
-> bridge ports, with snat and dnat rules, and with a VLAN device as port
-> that has reorder_hdr off.
-> 
-> Fixes: 53592b364001 ("net/sched: act_mirred: Implement ingress actions")
+> Fixes: b9ed315d3c4c ("netkit: Allow for configuring needed_{head,tail}room")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+> Suggested-by: Ido Schimmel <idosch@nvidia.com>
+> Reported-by: <co+388b6aaeaf83499b@bugs.sh>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 > ---
-> The reproducer is not posted here, I send it to the maintainers separately.
+> v2:
+>   - Limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netkit_policy instead of adding
+>     skb_network_offset() checks in neighbour output (Ido Schimmel, Sashiko)
+>   - Update Fixes tag to commit b9ed315d3c4c
+> v1: https://lore.kernel.org/netdev/20261220132659.75794-4-bestswngs@gmail.com/
 > 
-> act_mirred itself can't refuse these packets: redirecting packets without a
-> link layer header to an Ethernet device is a normal setup, for example from
-> ppp to ifb.
+>  drivers/net/netkit.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
 > 
->  net/bridge/br_input.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
-> index 74f8436dd90..4ec5b150ad0 100644
-> --- a/net/bridge/br_input.c
-> +++ b/net/bridge/br_input.c
-> @@ -361,6 +361,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
->  	if (unlikely(skb->pkt_type == PACKET_LOOPBACK))
->  		return RX_HANDLER_PASS;
+> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
+> index 0753c0b531c6..edc07d646e1e 100644
+> --- a/drivers/net/netkit.c
+> +++ b/drivers/net/netkit.c
+> @@ -25,6 +25,9 @@
+>  #define NETKIT_NUM_RX_QUEUES_REAL 1
+>  #define NETKIT_NUM_TX_QUEUES_REAL 1
 >  
-> +	/* act_mirred can redirect packets here from devices without an
-> +	 * Ethernet header.
-> +	 */
-> +	if (unlikely(skb->data - skb_mac_header(skb) < ETH_HLEN))
-> +		goto drop;
+> +#define NETKIT_HEADROOM_MAX       1024
+> +#define NETKIT_TAILROOM_MAX       1024
 > +
->  	if (!is_valid_ether_addr(eth_hdr(skb)->h_source)) {
->  		reason = SKB_DROP_REASON_MAC_INVALID_SOURCE;
->  		goto drop;
+>  struct netkit {
+>  	__cacheline_group_begin(netkit_fastpath);
+>  	struct net_device __rcu *peer;
+> @@ -1254,8 +1257,8 @@ static const struct nla_policy netkit_policy[IFLA_NETKIT_MAX + 1] = {
+>  	[IFLA_NETKIT_MODE]		= NLA_POLICY_MAX(NLA_U32, NETKIT_L3),
+>  	[IFLA_NETKIT_POLICY]		= { .type = NLA_U32 },
+>  	[IFLA_NETKIT_PEER_POLICY]	= { .type = NLA_U32 },
+> -	[IFLA_NETKIT_HEADROOM]		= { .type = NLA_U16 },
+> -	[IFLA_NETKIT_TAILROOM]		= { .type = NLA_U16 },
+> +	[IFLA_NETKIT_HEADROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_HEADROOM_MAX),
+> +	[IFLA_NETKIT_TAILROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_TAILROOM_MAX),
+>  	[IFLA_NETKIT_SCRUB]		= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
+>  	[IFLA_NETKIT_PEER_SCRUB]	= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
+>  	[IFLA_NETKIT_PAIRING]		= NLA_POLICY_MAX(NLA_U32, NETKIT_DEVICE_SINGLE),
+> 
+> base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
 
-Ugh.. so we have to sprinkle this check in multiple places because of broken ways of redirecting.
-Very ugly, at least drop the unnecessary comment.
+I think 1024 bytes are more than enough, I don't think we even have a valid use case even beyond 256
+at the moment so it should fit all comfortably with plenty of room.
 
-I'd fix this in a more central place for everyone instead of sprinkling these checks all over.
+Ido thank you for the nice suggestion, this is indeed much better.
 
-Cheers,
- Nik
+Acked-by: Nikolay Aleksandrov <razor@blackwall.org>
+
+Thanks,
+ Nik 
