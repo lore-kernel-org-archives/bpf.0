@@ -1,57 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446195;
-	b=Wm/W/IEcg3PiWu/nzo9vFPV9qf0RnK1k3Ir1foASbrHujsPHZrnw28jquf1+jUp9o9un
-	 dhtm2dcUz9lFAXMxoZpLgh42DqhtXYr8o4a2elPv4DOA3EZRyPPIq1So5Cqa6/CXH4gAL
-	 FSsZkEH6x0LnwHBa2HUAOH24GjUFWeKl2mukUwuyX+3U3cZ96mQwcRLV9CIlfS8Pv3Uah
-	 AEuzdKnLCEQE0xZSWI9ljsns6brC6VKsunQLmgx3BohqxY1Yz/4fMwDF7UY/QtalXGYsL
-	 HjGXLpyNrmuBE81ip0OSXZaRgWArSoQ9vBvHEa29AZRODmHqHqR2KY19P9PWb5GZgRQ==
+	t=1798446302;
+	b=izRD+gFdLZgf4zzV14XaWEz0v7lGBwXo89liHUvF1UDZhmFliWGUFUc+Jnh7fcb2Q9Ux
+	 5H/1CQLXQCXQF+prJdxzCzamuy7dVdwBHZ4Ec3+zScWKgQ3CSRSrguThzRIlR8EmtGD3o
+	 PuYnxaX+INcwRHSRYi/JOsH9psa3Cwrf/XyIf9+Tgmij2r1k66UOsm43xMKllfV/wPBdk
+	 ltaf57u67eSfXXLwclExCbjWE2vqMnzM5NlbTLp9L6B6SH44EYVvzrKni+I1wDjgHqC4Y
+	 FAtlv+9LmkWOk5fK6Pr1umdndoYJSj79Qj7Vu9HjqkX/aDBAv3d318olgonIidWXUxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446195;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eIZx0/N1aWfdKCFGuxPVNnkJAVIpBa8QzwX8jsRDYSc=;
-	b=YYa4Ih04xKB9iHQHERn7EKPFSpyXZJZnQq/tJSxPmWu6meb+tO3/aGA6+HqMeL1yNawL
-	 fhcFk0X3KHrDvQ2qP7kvjz+o1fSVbe+D92Dy/oSQmh/H6jmTm8L8q31hcPO0e53h9DQ4k
-	 g+cMbq5FlJpi1Nf0S8idw3jMnqenyNlQNCYbA8E3CjEg2wUtOglWKtUan2ug2fxipLYNp
-	 hfuStaGz7ZC6X4MhMK7G3Eu4W8mp6U/2uCadSG8i/WkawgS/D/JPYvwoeph9TiI0yAcZA
-	 crcVasN5HtaHJ8Av0O++GO/iToY8UiY8QDuLzjt4+i2dG79HlzHFw9+uYrkcrq/whkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446302;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OCGdSTHF5UZMcV+gENzYTSZ2ZQ73cAmRDZ8jVdzoaAM=;
+	b=hDS3kh9l/ycm98V6DpaJrO+oET3qDLL3V6nq0iCORSljLNJZWCW9TWTLjvzEZu+VFKPh
+	 +Y/CzJCyUCc/02MIFLhUIIYaUsl878QV4r06KspDstkgVJgdzz+0mkl42O2S39B30NNtS
+	 KhPVPkZtw/Lapo7zvV6B5aYtdXFEkaZ1NhvVtCB9rS/ndP8IILptbJuQYIyyDkqfwdLv4
+	 cDRrJaFrug4RCpiawf1NfILH9K7qp1f7JabE+PMQI4YHvLgIF5M3zQFFv3UrIJVHx0quE
+	 mDQolq8VDTC2Bxb7k+v7rTAQYgAEFFrPbsaJupUOug/vL0kTzGF6Ap0ufS7CelRPuQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+AhDXaF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zoc70qaC;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2A4606A31F
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 08:23:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD928606A683
+	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 08:25:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD928606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+AhDXaF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB2F81F000D9;
-	Mon, 28 Dec 2026 08:23:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798446194;
-	bh=eIZx0/N1aWfdKCFGuxPVNnkJAVIpBa8QzwX8jsRDYSc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U+AhDXaF2i0HPXfttWTSTqXwROQ0LrwzKSjBYPOx4m3jOYrKnrFQSh6/mMrD9HLvb
-	 ZCILgwGO3dxhWN9EQrAoHecuOlGnRiZ+kkbGhQoRdXncyTPPTtcz34RMdW9+M1O4va
-	 iIDNycU00qv5cksxnL/p6P4G51v/ivm37keH5cF6VyRDKVCbEEmTOqhe3qEfOMvyRe
-	 1HkZw6yTClKcAClKjvgilIuEF4+AW+NvIIq1SzbL55FoJQyLYEyYFo0FIgTRr8rFVH
-	 LDgY8rZpVDjp0TfEgN0bOnFRELe99006L52RNfk8ju51TyEiWOGjgHUHI2IrXRXEKB
-	 8ATaH9ShtVoAg==
-Message-ID: <sashiko-outbox-290156@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] gve: free converted XDP frame when DQO XDP_TX
- fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: l1za0.sec@gmail.com
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261228080926.1415359-3-l1za0.sec@gmail.com>
-References: <20261228080926.1415359-1-l1za0.sec@gmail.com>
- <20261228080926.1415359-3-l1za0.sec@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zoc70qaC
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f16f23042fso92567f8f.0
+        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 00:25:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798446300; x=1799051100; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OCGdSTHF5UZMcV+gENzYTSZ2ZQ73cAmRDZ8jVdzoaAM=;
+        b=zoc70qaCikLH115f5jxPT5i3kT6lOUpQpha6bqqvmqgLcQD079dRdw4k5AJ+Rv8EoT
+         3Gbhi0if3RewaF3+v9YQ0lud7zNxn6cZSezaNsP+k4pRUFHlJG8Zl3sUIGHKeDoYPXsB
+         3gCX5XxSNVOBTy27itbpN/yHl7gOP9ZpdfV/YkU6iEFpU4JYYUBF0rjmJnuxu1WpyxeV
+         NmOoUxtC+TEi07OIBv0JIaih8WdkhJQfADdpmwd5SO0/8zqYZd73j+Izuk2mjqFbJVLK
+         lcJ6p+RUae+tJaVAcU5wZWPwCzw5QpSUbDWiNSkAE+d/RYPMgEQ9wgnkl0wnN/cpNF95
+         rJBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798446300; x=1799051100;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OCGdSTHF5UZMcV+gENzYTSZ2ZQ73cAmRDZ8jVdzoaAM=;
+        b=v/J0mTM3Bu3UYk18xUA7X7skAIsYihZg8qTV72oYbxi4IV2rwrl1H7q/Qq8gr9CG91
+         wPSmVgG3PtPHE3U0pcu/1e2EPlOifODXmS3TTk/tSO1AJ8MB8zX/fTRC83/hVkBoPTvg
+         i89O+9OmDcmi3nvbJqabHM7Ae1+F0Dwl9QJFe6Kvt7n8plgyU08o1jRuGy93B/8O7fwN
+         3ALMo0W6wKog/NaVpRPN87O/yTGqaxgAUcUD2hOqRiBXSZhH1Pud9JySHc5MA5+Vxr9r
+         HLIZuRe2y/RAtvCEK6WMh4c6JomMoj400mOZd9cbH9D5KnX3VVdrJlwK6wsWHsJ93EaE
+         7j+Q==
+X-Forwarded-Encrypted: i=1; AL+hErHw+Qa8JPAhhOs8AX8y8ABxIKdXO3abGA7QbHViOAuUXSypqmr547uOa0Dg7nnt+/vKh64=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfaKhT62l/XGDeR1RRhFZ/5LAYFP5TNps4xTOx8HcfFFW8P5yf
+	qMR9Y4KA27SH9SSN1eVdtbaMCm70HP3NC/bGIv6kprukBSknNqsXy3HV
+X-Gm-Gg: AZFdTZcAnpcrovoBrxILCXUlIpajcAL6GOFhdlWtz3qhiS/eOoXgJQXsw+sM7qboWtn
+	k/DDk0ulbipt0FwwXtYVMmvRPIzFkrRIMvWYluvWGnWUV7DS8DyV8Yc1Aq8DrPlxobfP1646wIM
+	72mEhc7Z3fADcTHZMPsgOMu6m+RFFrFC1KVf8Nu2qA7ifANR6N8UGRNt/RMttjm+/O007K2gl9O
+	L6pYZwc5sLvDffAw1PoJzhWi2L4c9eruofQP74bumr9vPS66uQITyhEgyVOk2qhM4CqdTg3hRFz
+	67GnM4ni7n+kwJ7RADQEzXd9SehvxzmQgX9UWmWQqdzxBGBjMjaK6jTGVOJ7YTWiyhA7ekIUPZ9
+	EZFamifXwCcZmQTqHFFy7fOmfFPwwOyoRAd1boLammeHH0Z4FEJRwNWp64WRxW1m567/BrcdHXP
+	MsSxHB6P++4PdhHZIkCPM5mfOKrh34U16/ZdbxqZpZqVKZlVQzT0qDCHEeQ+RYeIGeyesTsK59z
+	O6rVVCkRJ8TWtT6Gea3l92u7sjGJ+IYqJBmWFk009HfUEm6lq1/GI7tghSco/o2iwkU3KzIOjVl
+	KOZAVBIhazJBJEXyreFU//VNRbT8/j4Vmss4hBS/mDRm+VIPOazkcKnKpZ4PT6hIlcuBOy1nX/v
+	sb8+ruawm6AsyC+RJRqs+CmB5lqVcZtjxmtOgrmJLuyxV3xpidx5Hlkus+qSfmXAqkWunn9xKQW
+	fKo0GctjNiOipEaxYTV4LOKTx8L1/jiTbGbsRYiE5sQm1cwmF+Ojr7MY1wOcv93uAQAaQjDhZrm
+	A==
+X-Received: by 2002:a05:6000:4387:b0:4f1:6ddc:e1dd with SMTP id ffacd0b85a97d-4f16ddce514mr1362119f8f.11.1798446299885;
+        Mon, 28 Dec 2026 00:24:59 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm35518575f8f.52.2026.12.28.00.24.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 28 Dec 2026 00:24:59 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Paul Burton <paulburton@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Gary Guo <gary@garyguo.net>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	llvm@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] MIPS: atomic: Fix the type of the result in atomic64_fetch_*()
+Date: Mon, 28 Dec 2026 09:24:58 +0100
+Message-ID: <20261228082458.97820-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,71 +110,41 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 08:23:14 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gve: rx->xsk_pool check in gve_xdp_tx_dqo() can double-free
-  page_pool buffer
---
+ATOMIC_FETCH_OP() creates the 64-bit functions too, but it always keeps
+the old value in an int. Clang sign extends it with a sll instruction,
+so the upper 32 bits are lost. GCC 14 returns the whole register, but it
+assumes that the value fits into an int and optimizes the callers based
+on that.
 
-commit 134489b1e6b7a5427e4898237060fcb6dd6afc6a
-Author: Haocheng Yu <l1za0.sec@gmail.com>
+A 64-bit kernel built with either of them hits a BUG during boot when
+CONFIG_ATOMIC64_SELFTEST is enabled. With Clang, the BPF interpreter
+also returns wrong values for 64-bit atomics with BPF_FETCH, and
+test_bpf fails.
 
-gve: free converted XDP frame when DQO XDP_TX fails
+Use the type from the parameter of the macro, as the other macros do.
 
-This commit frees the converted XDP frame with xdp_return_frame() when
-gve_xdp_xmit_one_dqo() fails on a zero-copy DQO queue.
+Fixes: a38ee6bb14a4 ("MIPS: atomic: Use one macro to generate 32b & 64b functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
+ arch/mips/include/asm/atomic.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/e=
-thernet/google/gve/gve_rx_dqo.c
-> index 349b42d60fc2d..b566a2e7220f3 100644
-> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> @@ -669,6 +669,9 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, stru=
-ct gve_rx_ring *rx,
->  	err =3D gve_xdp_xmit_one_dqo(priv, tx, xdpf);
->  	spin_unlock(&tx->dqo_tx.xdp_lock);
-> =20
-> +	if (unlikely(err) && rx->xsk_pool)
-> +		xdp_return_frame(xdpf);
-> +
->  	return err;
->  }
+diff --git a/arch/mips/include/asm/atomic.h b/arch/mips/include/asm/atomic.h
+index ba188e77768b..9b246de2e2df 100644
+--- a/arch/mips/include/asm/atomic.h
++++ b/arch/mips/include/asm/atomic.h
+@@ -106,7 +106,7 @@ arch_##pfx##_##op##_return_relaxed(type i, pfx##_t * v)			\
+ static __inline__ type							\
+ arch_##pfx##_fetch_##op##_relaxed(type i, pfx##_t * v)			\
+ {									\
+-	int temp, result;						\
++	type temp, result;						\
+ 									\
+ 	if (!kernel_uses_llsc) {					\
+ 		unsigned long flags;					\
+-- 
+2.54.0 (Apple Git-157)
 
-[Severity: Medium]
-Can checking rx->xsk_pool here double free a page_pool buffer?
-
-On a running DQO RDA interface, gve_xsk_pool_enable() calls
-gve_reg_xsk_pool() to set rx->xsk_pool before gve_configure_rings_xdp()
-stops NAPI.  While NAPI is still polling already-posted page_pool
-buffers, a concurrent transmit failure in gve_xdp_xmit_one_dqo() can
-observe the new rx->xsk_pool:
-
-CPU0                              CPU1 (<softirq>)
-gve_xsk_pool_enable()             gve_rx_dqo() [page_pool buffer]
-  gve_reg_xsk_pool()                gve_xdp_done_dqo()
-                                      gve_xdp_tx_dqo()
-                                        xdp_convert_buff_to_frame()
-    rx->xsk_pool =3D pool
-                                        gve_xdp_xmit_one_dqo() -> -EBUSY
-                                        if (err && rx->xsk_pool)
-                                          xdp_return_frame(xdpf)
-                                      gve_free_buffer()  <-- double free
-
-Because xdp_convert_buff_to_frame() built an in-place MEM_TYPE_PAGE_POOL
-frame backed by buf_state->page_info.netmem, both xdp_return_frame() and
-the error path in gve_xdp_done_dqo() return the same netmem to the page
-pool, corrupting its refcounting and risking a use-after-free.
-
-In the reverse case, if gve_configure_rings_xdp() fails and
-gve_xsk_pool_enable() clears rx->xsk_pool via gve_unreg_xsk_pool() while
-XSK buffers are still on the ring, a transmit failure skips
-xdp_return_frame() and leaks the converted order-0 page.
-
-Checking xdpf->mem_type =3D=3D MEM_TYPE_PAGE_ORDER0 (or passing the
-zero-copy state from the caller) avoids reading the mutable rx->xsk_pool.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228080926.1415=
-359-1-l1za0.sec@gmail.com?part=3D2
