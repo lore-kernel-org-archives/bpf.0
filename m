@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798424487;
-	b=Swzihh151gSJUOQDD5J1YCNRRRt7GOv65C37f2Mf7hpceXmk1RlHVtlSMSV2wVLE1s+K
-	 QbcHoMgdkEI9XfarvMNY17v8sjlCBN6KKjBAzg3tGInfa4oXJgyndAw0rYb5eJqaotq6j
-	 /xut29Oc83L8JXRutU+5l8hjyqnfI1t739per8CiElRd9v3MLRjoDX2XGOs5J3YPsKjvM
-	 Y2ZYYMbeaFLN8drdMwxM1Ht+lNtljl0nw1IY+VVd13YsuvRaRFM6CbcLNyyLoQB8cFttR
-	 ebqVgesROoIeJXWpizZ65sJ6XEg1xE/ft6BT7OOTFgBB0aTQvuyn5lAK5btfiFnQ5iQ==
+	t=1798424959;
+	b=p3TPLKJdcnsVal06ebLoKqgix8vImHx3IN/2mgNR6g1/5IEIGmpnSD/ZP8bLHwNZj2s0
+	 GFJtWXv3101vMnPFzx5icdsfmHR7rxHIRExn9GYfgboFpjCEcErD2qbTOsCrxw2ZOmJdF
+	 WJUjWK0aIjtkvXDsE3FTz1ozyyE1QlcCkESKZo78skcJ8aLsx5EcPSJDJH8mpWoH/jy+H
+	 nM5p77iWolyfrP21EsgN/Pu2qgfhTJkIKUriEmIc6CnTzKbhBV9zBHyWZuTM5ADY5Z8cc
+	 K+hC0UygSFBFZANpOh7tuJlcGpdZShUM+crpxCtrXpmGbzUhe0PPq32w8V/rFUOrw/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798424487;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vm4y8sx627Oq1eKGLgnCokQ6bZgsX5zokXdd40nGDUg=;
-	b=WwuF5+lFOzxetaiqScKfUXscrlVJyGZ9rQ8pAEpoacnKQVFEB/wFSyAVamOSQpkI0pJV
-	 XVHOxwTnU9vG7Vn/W+yN2bmfBsaIGCdG+WRHix/2nYEdnuxS6j5YwPsHJwzS6CwC+BnLB
-	 Yklxw3B3lDYbs6lY0LUnICVjA+/Idg92QZ9Yef/XrJ/gUn1ztH+nG8IvdbZF0pFJX+HtN
-	 LwVG+47HRChvfvNSoGWvfw0uOKMMFwy7gEA9d4h9cin4gJQ+j8FltHQu/yuhRO0h5I5Xf
-	 vBPxI+mFC0QFpe7RVk7I3f4hEj1cbXNHh6InHkQ6YvV26IsoyqQRAtSCKYaG94T11lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798424959;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iKpV6tbTm/i1fqCUFs4cuFmg0tAIYmnt27EvZqh3kmE=;
+	b=LgLdnpEca/4DO8k5fGrNgEl6ZIrkYPNelEYmY8CbVdiLRQCHLw6QTVc5LFnuAlAO1Y1T
+	 lhNllfwXNFb8MwM/45nfjU4PfTGUEFIGsJc905srYccewkCwt1Yg3wgJ39+aFVJOo1/gZ
+	 XNm8EMDr+NL2P/uB476ZpzbWwrXZseweKsJse7rPtpw4g6zz7lqnr7m68weDJA3Bpe5jV
+	 i3iHrVActwiz1nLn5ELnf1N0BS1QQvGcER1cpY+NCD20csv0d+YNB4bdak2oTpP9ckufw
+	 hSAUdRGp0ytk7EN0iD1yeAyEzxUby81Ba5AZGVUWPxXCt2EGodj0XtuS5NfL/WH30Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FkQH1Tb6;
-	arc=none smtp.remote-ip=91.218.175.102
-Received: from out-102.mta0.migadu.com (out-102.mta0.migadu.com [91.218.175.102])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axkSfXIl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDC1606A684
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 02:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BDC1606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E232606A687;
+	Mon, 28 Dec 2026 02:29:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FkQH1Tb6
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mUpJ3yMfVppftucOHjyEcYR86jJbIRp5BhuCukM/CwE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798424483; v=1; x=1799029283;
- b=FkQH1Tb6Bir1RujRHLwoLIg5bAM2zjUn5VmCJbgeT8Ff7vkpAL7EzdI6tneL3Z/dX0xNZKHr
- 0qba5sxKNmka4ULB+tx+d2NgDhFkek60dyEuA07At8zi2tlyVR6BPNdJVIyzqPG9GAt/9tz8dMH
- 5ZbYfpS/98NDqDfM5pKWxlvU=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8ad304d0a30fed0b;
-	Mon, 28 Dec 2026 02:21:23 +0000
-X-Mizu-Trace-ID: 8ad304d0a30fed0b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <11bba006-20df-4650-b7a0-e96449b6b586@linux.dev>
-Date: Mon, 28 Dec 2026 10:21:17 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axkSfXIl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A26251F000DA;
+	Mon, 28 Dec 2026 02:29:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798424958;
+	bh=iKpV6tbTm/i1fqCUFs4cuFmg0tAIYmnt27EvZqh3kmE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=axkSfXIl8Dbo5pLTt0Age1psAXBGAvzcGehOeZP+r9+9U2iMtwo3zHz7Gv/px7TLk
+	 17sKlcFJn8lOcexOFh9IxuJUXpDfxjnWxpBAizIcv5uFreo66+2fIyPle3SovqcSsS
+	 rLfRQ6zoSbyK2sn3vHZ7NedA1Ownr/HXZOHlvklrOXljQqSdJHrGHIZZJAf4UOTmwS
+	 6VkuohcmGL17roxFUjiDX5tjedo6b8z0pIMy/+JupwoMyTvmVf6HjRcDmyeoQS6eae
+	 feNfCOyWKXlsPnP3rVY7GYN3i371YwpwjJbzYG9JpY/ibuP2iikr/mt2WDQvL9Am3w
+	 qU5byrNA9LvvQ==
+Message-ID: <sashiko-outbox-289931@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v6 3/3] virtio_net: keep the XDP program across
+ suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
+Cc: virtualization@lists.linux.dev, bpf@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261227022852.12286-4-yanhaishuang@cmss.chinamobile.com>
+References: <20261227022852.12286-1-yanhaishuang@cmss.chinamobile.com>
+ <20261227022852.12286-4-yanhaishuang@cmss.chinamobile.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,108 +62,269 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] bpf: bpf_bind() from an IPv4 cgroup connect hook oopses in
- __inet6_bind() on the NULL ipv6_pinfo
-To: Junzhe Yu <junzheyu1@gmail.com>, netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Stanislav Fomichev <sdf@fomichev.me>, Eduard Zingerman <eddyz87@gmail.com>,
- John Fastabend <john.fastabend@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Eric Dumazet <edumazet@google.com>, Daniel Borkmann <daniel@iogearbox.net>,
- Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
- Simon Horman <horms@kernel.org>, Song Liu <song@kernel.org>,
- Martin KaFai Lau <martin.lau@linux.dev>,
- Yonghong Song <yonghong.song@linux.dev>, Paolo Abeni <pabeni@redhat.com>
-References: <20261227193857.311091553-1-junzheyu1@gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261227193857.311091553-1-junzheyu1@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 28 Dec 2026 02:29:18 +0000
 
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] virtio_net: heap OOB write in virtnet_add_recvbuf_xsk() after
+  suspend/resume
+- [Medium] virtio_net: bpf_prog refcount leak in virtnet_free_queues()
+  on remove error
+- [Medium] virtio_net: RTNL gap in virtnet_restore_up() races
+  free_unused_bufs() with XSK
+- [Medium] virtio_net: unconditional synchronize_net() IPIs on suspend
+  and resume
+- [Medium] virtio_net: virtnet_setup_vqs() desyncs sq->intr_coal from
+  sq->napi.weight
+- [Low] virtio_net: virtnet_xdp() reads inactive union member xsk.pool
+  when detached
+- [Low] virtio_net: data race on curr_queue_pairs in virtnet_setup_vqs()
+--
 
+commit fd28ded5852065c88fc96f5f9de67f2e49221d54
+Author: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 
-On 12/27/26 7:38 PM, Junzhe Yu wrote:
-> Hello,
-> 
-> connect() on an AF_INET socket panics the kernel when a cgroup sock-addr
-> program attached for BPF_CGROUP_INET4_CONNECT calls bpf_bind() with an
-> AF_INET6 address.
-> 
-> bpf_bind() (net/core/filter.c) picks the bind implementation purely from
-> the address family in its program-controlled buffer:
-> addr->sa_family == AF_INET6 dispatches straight to __inet6_bind(), with
-> no check that sk itself is an IPv6 socket. sock_addr_func_proto() grants
-> the helper to both BPF_CGROUP_INET4_CONNECT and BPF_CGROUP_INET6_CONNECT
-> programs, so an IPv4 socket gets there easily.
-> 
-> __inet6_bind() does np = inet6_sk(sk), which is inet_sk(sk)->pinet6 --
-> NULL for every AF_INET socket, since pinet6 is only set in
-> inet6_create(). With an all-zero sin6_addr (in6addr_any, IPV6_ADDR_ANY)
-> both address-validation branches are skipped and the function reaches
-> 
->   np->saddr = addr->sin6_addr;     /* net/ipv6/af_inet6.c:383 */
-> 
-> saddr is the first member of struct ipv6_pinfo, so this is a 16-byte
-> store at address 0.
-> 
-> The history: commit ad84b1eefe28 ("bpf: remove ipv6_bpf_stub completely
-> and use direct function calls") replaced the ipv6_bpf_stub indirection
-> with a direct __inet6_bind() call. The stub was .inet6_bind =
-> __inet6_bind, so the family mismatch oopsed the same way before that
-> commit; what the commit removed was the NULL-stub crash for the
-> ipv6-not-loaded case, together with a comment that overlooked the
-> INET4_CONNECT hook entirely ("cannot be NULL, since it's called from
-> bpf_cgroup_inet6_connect hook").
-> 
-> Reproducer
-> ==========
-> 
-> Run as root (CAP_BPF + CAP_NET_ADMIN) inside a cgroup v2:
-> 
->   1. load a BPF_PROG_TYPE_CGROUP_SOCK_ADDR program for
->      BPF_CGROUP_INET4_CONNECT whose body is, in C terms:
-> 
->        struct sockaddr_in6 sa6 = {};
->        sa6.sin6_family = AF_INET6;
->        bpf_bind(ctx, &sa6, sizeof(sa6));
->        return 1;
-> 
->      (raw instructions, no libbpf needed)
->   2. attach it to a cgroup and put the shell into it;
->   3. socket(AF_INET, SOCK_STREAM, 0) and connect() to 127.0.0.1:1.
-> 
-> Result on c44104f3642d (v7.4-rc3-803), KASAN inline + lockdep, oops=panic:
->   Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
->   KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
->   CPU: 0 UID: 0 PID: 234 Comm: repro Not tainted 7.4.0-rc3 #1 PREEMPT(lazy)
->   RIP: 0010:__inet6_bind+0x9d8/0x1a50
->   Call Trace:
->    <TASK>
->    bpf_bind+0xc7/0x1b0
->    bpf_prog_0740b31a883f364c+0x4e/0x59
->    __cgroup_bpf_run_filter_sock_addr+0x423/0x950
->    tcp_v4_pre_connect+0xd4/0x140
->    __inet_stream_connect+0x2fd/0xf90
->    inet_stream_connect+0x52/0xa0
->    __sys_connect+0xfc/0x130
->    __x64_sys_connect+0x6d/0xb0
->    do_syscall_64+0x10b/0x5f0
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
->   Kernel panic - not syncing: Fatal exception
-> 
-> RIP is the KASAN shadow check in front of the np->saddr store; without
-> KASAN it is the store itself. Master a79543c10b20 (2026-12-24) still
-> dispatches on the address family alone, and its __inet6_bind() still
-> takes np = inet6_sk(sk) before any check of sk->sk_family.
-> 
-> Refusing the mismatched family in bpf_bind() fixes it. With the check,
+virtio_net: keep the XDP program across suspend
 
-This is insufficient. A v6 socket also needs to reject a v4 addr,
-otherwise it triggers a bhash2 lock mismatch in __inet_put_port().
+This patch preserves the queue arrays, XDP programs, and AF_XDP pools across
+suspend/resume by deleting and recreating only the virtqueues while holding
+RTNL across device detach.
 
-I'm thinking about another way to fix it.
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 091e26caaee88..19b9ac68d37aa 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
 
+[ ... ]
 
+> @@ -5817,18 +5824,26 @@ static void virtnet_freeze_down(struct virtio_dev=
+ice *vdev)
+>  	flush_work(&vi->config_work);
+>  	disable_rx_mode_work(vi);
+> =20
+> -	if (netif_running(vi->dev)) {
+> -		rtnl_lock();
+> +	/* Under RTNL, the device is present only while it has virtqueues */
+> +	rtnl_lock();
+> +
+> +	if (netif_running(vi->dev))
+>  		virtnet_close(vi->dev);
+> -		rtnl_unlock();
+> -	}
+> =20
+>  	netif_tx_lock_bh(vi->dev);
+>  	netif_device_detach(vi->dev);
+>  	netif_tx_unlock_bh(vi->dev);
+> +
+> +	/* Wait for running ndo_xdp_xmit() calls */
+> +	synchronize_net();
+
+[Severity: Medium]
+Does synchronize_net() need to run unconditionally here (and in
+virtnet_restore_up()) when no XDP program is attached?
+
+Because rtnl_lock() is held, synchronize_net() calls
+synchronize_rcu_expedited(), broadcasting IPIs to all online non-idle CPUs
+twice per device on every suspend/resume cycle.
+
+When !vi->xdp_enabled, rq->xdp_prog is already NULL so virtnet_xdp_xmit()
+returns -ENXIO without touching sq->vq.  Gating both calls on
+vi->xdp_enabled avoids the expedited RCU IPIs for non-XDP devices.
+
+[ ... ]
+
+> @@ -5865,7 +5880,7 @@ static int virtnet_restore_up(struct virtio_device =
+*vdev)
+>  	struct virtnet_info *vi =3D vdev->priv;
+>  	int err;
+> =20
+> -	err =3D init_vqs(vi);
+> +	err =3D virtnet_setup_vqs(vi);
+>  	if (err)
+>  		return err;
+
+[Severity: Low]
+Can virtnet_setup_vqs() race with virtnet_xdp_drop() on vi->curr_queue_pair=
+s?
+
+virtnet_restore_up() calls virtnet_setup_vqs() before acquiring rtnl_lock()
+while the device is still detached, and virtnet_set_affinity() reads
+vi->curr_queue_pairs four times under only cpus_read_lock():
+
+CPU0 (resume)                       CPU1 (XDP detach)
+virtnet_restore_up()
+  virtnet_setup_vqs()
+    cpus_read_lock()
+    virtnet_set_affinity()
+      reads vi->curr_queue_pairs    rtnl_lock()
+                                    virtnet_xdp_drop()
+                                      vi->curr_queue_pairs -=3D xdp_qp
+      reads vi->curr_queue_pairs    <-- data race
+
+This triggers a KCSAN data race and can skew IRQ affinity and XPS mappings
+if stride and stragglers are computed with the old queue count while the
+loop uses the new one.
+
+[ ... ]
+
+>  	if (netif_running(vi->dev))
+>  		err =3D virtnet_open(vi->dev);
+> -	rtnl_unlock();
+> -	if (err)
+> +	if (err) {
+> +		rtnl_unlock();
+>  		goto err_destroy_pools;
+> +	}
+
+[Severity: Medium]
+Can dropping rtnl_lock() before err_destroy_pools race free_unused_bufs()
+with virtnet_xsk_pool_disable()?
+
+If virtnet_open() fills earlier queues with XSK buffers via try_fill_recv()
+and then fails on a later queue, releasing rtnl_lock() while the device is
+still detached lets xp_release_deferred() run virtnet_xsk_pool_disable() in
+the gap:
+
+CPU0 (resume error)                 kworker (xp_release_deferred)
+virtnet_restore_up()
+  rtnl_lock()
+  virtnet_open() -> try_fill_recv()
+    queues XSK bufs into rq->vq
+    fails on later queue
+  rtnl_unlock()
+                                    rtnl_lock()
+                                    virtnet_xsk_pool_disable()
+                                      rq->xsk_pool =3D NULL
+                                      xsk_pool_dma_unmap()
+err_destroy_pools:
+  free_unused_bufs()
+    virtnet_rq_unmap_free_buf()     <-- use-after-free
+
+Depending on timing, virtnet_rq_unmap_free_buf() either calls
+xsk_buff_free() on a torn-down pool or sees rq->xsk_pool =3D=3D NULL and pa=
+sses
+an xdp_buff_xsk pointer to page_pool_put_page() (since rq->page_pool is now
+created even for XSK queues), corrupting memory.
+
+err_destroy_pools also omits free_receive_bufs(vi), leaking any rq->pages
+in big-packets mode.  Keeping rtnl_lock() held across remove_vq_common(vi)
+on this error path fixes both.
+
+[ ... ]
+
+> @@ -6270,6 +6331,11 @@ static int virtnet_xdp_set(struct net_device *dev,=
+ struct bpf_prog *prog,
+> =20
+>  static int virtnet_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+>  {
+> +	/* Without virtqueues, a program or pool can only be removed */
+> +	if (!netif_device_present(dev) &&
+> +	    (xdp->command =3D=3D XDP_SETUP_PROG ? !!xdp->prog : !!xdp->xsk.pool=
+))
+> +		return -EBUSY;
+
+[Severity: Low]
+Does this ternary read the inactive xdp->xsk.pool union member for
+unsupported BPF commands when the device is detached?
+
+dev_xdp_bpf_op() dispatches XDP_SETUP_PROG_HW to ndo_bpf with xdp->flags set
+to XDP_FLAGS_HW_MODE, which shares offset 0 of the netdev_bpf union with
+xdp->xsk.pool.  While detached, virtnet_xdp() evaluates !!xdp->xsk.pool as
+true and returns -EBUSY instead of falling through to -EINVAL.  Checking
+!netif_device_present(dev) inside the XDP_SETUP_PROG and XDP_SETUP_XSK_POOL
+cases avoids this.
+
+[ ... ]
+
+> @@ -6468,29 +6534,16 @@ static void virtnet_free_queues(struct virtnet_in=
+fo *vi)
+>  	kfree(vi->ctrl);
+>  }
+> =20
+> -static void _free_receive_bufs(struct virtnet_info *vi)
+> +static void free_receive_bufs(struct virtnet_info *vi)
+>  {
+> -	struct bpf_prog *old_prog;
+>  	int i;
+> =20
+>  	for (i =3D 0; i < vi->max_queue_pairs; i++) {
+>  		while (vi->rq[i].pages)
+>  			__free_pages(get_a_page(&vi->rq[i], GFP_KERNEL), 0);
+> -
+> -		old_prog =3D rtnl_dereference(vi->rq[i].xdp_prog);
+> -		RCU_INIT_POINTER(vi->rq[i].xdp_prog, NULL);
+> -		if (old_prog)
+> -			bpf_prog_put(old_prog);
+>  	}
+>  }
+
+[Severity: Medium]
+Can removing the bpf_prog_put() loop here leak vi->max_queue_pairs
+references to the attached bpf_prog on virtnet_remove()?
+
+During virtnet_remove(), netif_device_present(vi->dev) is still true when
+unregister_netdev() -> dev_xdp_uninstall() calls virtnet_xdp_set(dev, NULL,
+NULL).  If virtnet_set_queues() fails (for example on surprise removal or a
+broken control virtqueue), virtnet_xdp_set() restores old_prog into every
+vi->rq[i].xdp_prog and returns an error.
+
+dev_xdp_uninstall() only warns and continues unregistering, after which
+virtnet_free_queues() frees vi->rq without releasing those references.
+Relocating the fallback bpf_prog_put() cleanup to virtnet_free_queues()
+avoids the leak.
+
+[ ... ]
+
+> @@ -6692,6 +6743,27 @@ static int virtnet_alloc_queues(struct virtnet_inf=
+o *vi)
+>  	return -ENOMEM;
+>  }
+> =20
+> +static int virtnet_setup_vqs(struct virtnet_info *vi)
+> +{
+> +	int ret, i;
+> +
+> +	ret =3D virtnet_find_vqs(vi);
+> +	if (ret)
+> +		return ret;
+
+[Severity: High]
+Can recreating the virtqueues in virtnet_setup_vqs() cause a heap
+out-of-bounds write into rq->xsk_buffs on resume?
+
+If an RX ring was shrunk via ethtool -G before binding an AF_XDP zero-copy
+pool, virtnet_xsk_pool_enable() allocates rq->xsk_buffs for that smaller
+vring size.  After suspend deletes the virtqueues, virtnet_find_vqs()
+recreates rq->vq at the hardware default vring size while keeping the
+smaller rq->xsk_buffs.
+
+virtnet_restore_up() then calls virtnet_open() -> try_fill_recv() ->
+virtnet_add_recvbuf_xsk(), which passes the larger rq->vq->num_free to
+xsk_buff_alloc_batch(pool, xsk_buffs, rq->vq->num_free).  When the fill
+queue has more entries than the shrunk ring size, xp_alloc_new_from_fq()
+writes xdp_buff pointers past the end of rq->xsk_buffs.
+
+> +
+> +	/* A new virtqueue has no interrupt coalescing */
+> +	for (i =3D 0; i < vi->max_queue_pairs; i++) {
+> +		memset(&vi->rq[i].intr_coal, 0, sizeof(vi->rq[i].intr_coal));
+> +		memset(&vi->sq[i].intr_coal, 0, sizeof(vi->sq[i].intr_coal));
+> +	}
+
+[Severity: Medium]
+Does zeroing vi->sq[i].intr_coal here break the invariant with
+vi->sq[i].napi.weight on devices with VIRTIO_NET_F_VQ_NOTF_COAL?
+
+virtnet_probe() sets vi->sq[i].intr_coal.max_packets =3D 1 whenever
+vi->sq[i].napi.weight is non-zero, and this patch preserves
+sq[i].napi.weight across suspend.  Zeroing sq[i].intr_coal leaves
+tx_max_coalesced_frames at 0 while TX NAPI is enabled, so later per-queue
+ethtool coalescing updates fail with -EBUSY while IFF_UP or silently clear
+sq[queue].napi.weight to 0 when the interface is down.
+
+The device-wide vi->intr_coal_rx and vi->intr_coal_tx fields are also left
+stale relative to the reset device.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227022852.1228=
+6-1-yanhaishuang@cmss.chinamobile.com?part=3D3
