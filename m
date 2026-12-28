@@ -1,55 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463680;
-	b=HrsxwxN2rM6YXOTG3Jnum2lQtdf0Ny9FP9h9ClOLldHIoY0BknonTeUHLrWXwnbOF2L4
-	 PoZfUZ7OrWSK/ksUqZUmGPr0YZnWudTN2y/ci97oRYkJ4c6hbGKcYYNjelcNkUxt8XBp6
-	 1jMIFe0X0Xv8B+Kj2qdnE781DBzNT/7gaxkMcD5p4S3JAvWsqTLu7pbM5mYBqw5lw/aKl
-	 k1kOhD6R8IYFZUmvZg7sX6l0+A9ncuuy7Gq+eK8x/jByn/yQ4H50MZncfBNsYM87srzaZ
-	 Olc2ohNU3wQGaKKS+xDcSyDozF/LPmQ1/RpHP5bizPiqkyK6zGrr3bC2OBMAfkocstQ==
+	t=1798464218;
+	b=cyToWDPaQKOrIhb/Fem3Ak6B3Q6IWHpgKjSG2tzpZD3z/GTqsD4Nk/jSUTrTUAFynbCK
+	 et7Ai5OEX7hs0Lum+ppPO71sUKqhYQeitUhKLqy/PxYXRQlBdBEe3iQCd5LOBnUEsMlXj
+	 PudcNcJ/eOHPvUFgvK8bc++Zs8ZFBpYWN4ZjICjqhXAyNPa3NSpO+AAtiZAqyFbgWB0yk
+	 rhdrhR4jG7CFuEn6bfXEoFNa+Ii3tZ6z5hn9Vv6/jLNSX3hxrnKpSJ70nE6+FcvnLG7LE
+	 ZBFnfu9n1kFjgPH9UzSpjdalYhF5NsijFCzcsN53z55eC8nOym5qtNrkw8p0/kAdMwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463680;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=J32OwXir5bk7H7NiDV0nG66WLyAETRGTzoKFjRhW8r4=;
-	b=SlzSGv019NyhFP9/ADawWcQym1BBxq1C7eNP8O8v8/fLI8GzuUgPIWNZirLDQDB5Fi2y
-	 yuYHmuUv0h/1sXPxrw+oY7ODZlMLUJ72LEFboAAkmcN6CPIecTRhjIEvAd3n1IUB91/OU
-	 Ymhxnp4azNVbfoTLrl9M+6BP/yNU/nZ14a9cfBFs6ArSURse6C9Y243UoHG56Xa9xncxL
-	 Rqof7zzgn0miDkhBOAfDLrRfFXz7/t3E4gMklIL+SNNogEzvAqc4ZixLnFqvgwqyOyH51
-	 qxLEBl7DCwWjmfiqGyK3A2HYTDyC6Yg3fMe/DZzhXj2hTh7VfDvbr9Nhdhe10YDIuAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798464218;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=1nbE8ZvJeOQpzDaoyhOLnXVbvDVXx+5C8dV1IxrBBuU=;
+	b=OHZ11LdnZ684pS6yfYpLGJwqwne+kmfMUcSbVbRu8sLuxSbd9gy//M9+VrphLNHWIaIH
+	 VNYkmI+6KOAcCkGefwHn4WGhEersogWMmBd8epeXoxeu8ZFTK6d2iAUjtCL+CFYSvZctn
+	 gLBtMhk7Y1qHmG/ePtVc0KRX2AZgIxgFdbe9BTNirszijpO5xgjUerMl4hNhnw4kkGcSS
+	 ltBcIA5Vc04h2Mx2oEOSiE0z7BFC4ui2M0F57oXkjOIcE8xo1R83UrlipIG/Al7vca4Ic
+	 dhQeQ7zKSyNIno/NIh/vTXbhObmLuDOi7M/7SJjQuW62PQ76KFbPfO+4VSdpldblPzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M/kCX6iw";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFbL4dgw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37631606A31F
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 13:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19061606A31F;
+	Mon, 28 Dec 2026 13:23:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/kCX6iw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B105E1F000D9;
-	Mon, 28 Dec 2026 13:14:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kFbL4dgw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15B5E1F000D9;
+	Mon, 28 Dec 2026 13:23:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798463679;
-	bh=J32OwXir5bk7H7NiDV0nG66WLyAETRGTzoKFjRhW8r4=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=M/kCX6iwCHpmoJTcGs0vRGF9s6x4z3T/DNpyWrkPpGo0H+1qRDHRsTl+y6rAti6Pg
-	 JDObO6vovAbQlSO3wYI4Tp9Te/4lKdtUF4dJsQNB99Q7MbH0I5sQTxK9Vc5IXFkV1m
-	 G6q6mDg1/AKlG5ngSgt0aUVSZqoCA8WtGvLV0+JE1npMbyotqVthaRegFneW+DmXjb
-	 9lRUNn6zBd2P3coCmEMcbntAHeSBPAqC6GHzCcS5P9MNSP/xmBp5XI1xKHWKEG/R9A
-	 nG5F8zCFGWfNoDahkebqsweNnQbEl1pOPM/gS7gOTbvAkGJ0MQx39zX/UyryjAU4Pw
-	 1quaA6/f69Xdw==
-Message-ID: <sashiko-outbox-290436@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf] bpf: devmap: fix wrong xdp_prog run on frames
- sharing a bulk queue
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiayuan Chen" <jiayuan.chen@linux.dev>, bpf@vger.kernel.org
-In-Reply-To: <20261228125650.215117-1-jiayuan.chen@linux.dev>
-References: <20261228125650.215117-1-jiayuan.chen@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798464217;
+	bh=1nbE8ZvJeOQpzDaoyhOLnXVbvDVXx+5C8dV1IxrBBuU=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=kFbL4dgw4pqXCYuBx5WwNnCJswTNrdWaNxabfXAoNcA+CVVj6Ie6+Eu+H2GDohZTA
+	 7hC7/o9A2Tq0Dsmnm7dIh/RoY+0dJHkabNv6ospRRr0mb3UIfMMRM04sxmxV6OfU7d
+	 7Qp2pN9n5Qg0R7LQBc8zZfoJOkblP4diXYAVKpS6t0biU71GFi0BVH8CYCUagvSU8n
+	 wT/vWuYs/I6ydfocNkxsnE85LAyI0Ed2BglV2nqAj9EyjuFSSuBosXl8DNybdt/wXE
+	 6xcyddaPPtjviN/mCL1Etz8LyLJKLcuoNXMBGkbYoAh6cozAOKtnSNhEti13akYDKy
+	 NXwPwO9Xc6MLg==
+Content-Type: multipart/mixed; boundary="===============7352081641420629647=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,76 +49,69 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 13:14:38 +0000
+Message-Id: <f47fbd122b1510173b43194bdd3fd9cbbcec42eca56d5caca62e9638b290042e@mail.kernel.org>
+In-Reply-To: <20261228125650.215117-1-jiayuan.chen@linux.dev>
+References: <20261228125650.215117-1-jiayuan.chen@linux.dev>
+Subject: Re: [PATCH bpf] bpf: devmap: fix wrong xdp_prog run on frames sharing a bulk queue
+From: bot+bpf-ci@kernel.org
+To: jiayuan.chen@linux.dev,bpf@vger.kernel.org
+Cc: jiayuan.chen@linux.dev,ast@kernel.org,daniel@iogearbox.net,davem@davemloft.net,kuba@kernel.org,hawk@kernel.org,john.fastabend@gmail.com,sdf@fomichev.me,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,hangbin.liu@linux.dev,toke@redhat.com,netdev@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon, 28 Dec 2026 13:23:35 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] bpf: per-packet XDP_XMIT_FLUSH doorbell/VMEXIT amplification
-  on prog switch
-- [Low] bpf: stale comment in bq_enqueue() contradicts new bq->xdp_prog
-  update
---
+--===============7352081641420629647==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit cdde0db0398ae4fcab36e1f72c6e52d39de41d83
-Author: Jiayuan Chen <jiayuan.chen@linux.dev>
+> bpf: devmap: fix wrong xdp_prog run on frames sharing a bulk queue
 
-bpf: devmap: fix wrong xdp_prog run on frames sharing a bulk queue
-
-This commit flushes the per-CPU devmap bulk queue in bq_enqueue() when
-the incoming xdp_prog differs from the currently queued bq->xdp_prog,
-then updates bq->xdp_prog before enqueuing the new frame.
+TL;DR: Nit only, not a bug: the existing comment in bq_enqueue() says
+xdp_prog, dev_rx and flush_list are only modified together, which the new
+xdp_prog write contradicts. Suggests updating the comment.
 
 > diff --git a/kernel/bpf/devmap.c b/kernel/bpf/devmap.c
-> index 2037d23364bee..5bbc62b0f2066 100644
 > --- a/kernel/bpf/devmap.c
 > +++ b/kernel/bpf/devmap.c
-> @@ -470,6 +470,12 @@ static void bq_enqueue(struct net_device *dev, struc=
-t xdp_frame *xdpf,
+> @@ -470,6 +470,12 @@ static void bq_enqueue(struct net_device *dev, struct xdp_frame *xdpf,
 >  	local_lock_nested_bh(&dev->xdp_bulkq->bq_lock);
->  	bq =3D this_cpu_ptr(dev->xdp_bulkq);
-> =20
-> +	if (bq->dev_rx && unlikely(bq->xdp_prog !=3D xdp_prog)) {
+>  	bq = this_cpu_ptr(dev->xdp_bulkq);
+>  
+> +	if (bq->dev_rx && unlikely(bq->xdp_prog != xdp_prog)) {
 > +		/* Queued frames must run the prog they were enqueued with. */
 > +		bq_xmit_all(bq, XDP_XMIT_FLUSH);
-
-[Severity: Medium]
-Can passing XDP_XMIT_FLUSH on every xdp_prog switch amplify TX doorbells
-and VM exits on interleaved multi-prog traffic?
-
-Previously, bq_enqueue() only called bq_xmit_all(bq, 0) at bulk size and
-amortized XDP_XMIT_FLUSH to once per NAPI poll in __dev_flush().  When
-interleaved traffic or dev_map_enqueue_multi() alternates progs on the
-same egress netdev, every switch now triggers XDP_XMIT_FLUSH.
-
-Egress drivers treat XDP_XMIT_FLUSH as the consumer wakeup (such as
-virtqueue_notify() in virtnet_xdp_xmit() causing a VM exit, or
-mlx5e_xmit_xdp_doorbell() in mlx5e_xdp_xmit() writing an MMIO doorbell),
-amplifying these notifications up to once per packet.
-
-Running dev_map_bpf_prog_run() on the pending slice of bq->q[] on a prog
-switch and keeping surviving frames queued (tracking the slice start in
-struct xdp_dev_bulk_queue) would preserve TX batching and NAPI-end
-flushing without stranding frames.
-
-> +		bq->xdp_prog =3D xdp_prog;
+> +		bq->xdp_prog = xdp_prog;
 > +	}
+> +
+>  	if (unlikely(bq->count == DEV_MAP_BULK_SIZE))
+>  		bq_xmit_all(bq, 0);
+>  
 
-[Severity: Low]
-Does the comment right below in bq_enqueue() need updating now that
-bq->xdp_prog is modified independently of bq->dev_rx and flush_list?
+[ ... ]
 
-The existing comment still states:
+This isn't a bug, but is the existing comment further down in bq_enqueue()
+still accurate?
 
-kernel/bpf/devmap.c:bq_enqueue() {
-	...
+	/* Ingress dev_rx will be the same for all xdp_frame's in
+	 * bulk_queue, because bq stored per-CPU and must be flushed
+	 * from net_device drivers NAPI func end.
+	 *
 	 * Do the same with xdp_prog and flush_list since these fields
 	 * are only ever modified together.
-	...
-}
+	 */
+	if (!bq->dev_rx) {
 
-Because this branch updates bq->xdp_prog while bq->dev_rx is already set
-and bq->flush_node remains on flush_list, that invariant no longer holds.
+It says xdp_prog is handled the same way as dev_rx and that the fields are
+only ever modified together, but the new block above now writes
+bq->xdp_prog while dev_rx and the flush_list membership stay unchanged.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228125650.2151=
-17-1-jiayuan.chen@linux.dev?part=3D1
+Could the comment be updated to say that dev_rx and flush_list are set once
+per flush cycle, while xdp_prog may change earlier, after the queued frames
+have been sent?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52301272336
+--===============7352081641420629647==--
