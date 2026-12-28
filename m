@@ -1,86 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468222;
-	b=TXTQJTmmpNbv/Q2t/R9gyYRQVMJrqnI4E0fhm7Gy7W6sat6XPazaRk2MZma93zhzhhEz
-	 n0Q1CxtKhID8EPWRFm7NRtsNGMFCKXXOh7nD7HwuvMeM1QcfyWRqSX7/TmuULWbUVVRIj
-	 EtV/O9fJV4SU4b8Ip2MkQnOCvzZKPsfYclCe9FKg4oQDyiR3SRw2fXFIllUJQyEOyV42I
-	 m8uazNh+nVg1kaHXeA85/Q09c2fjT6GUuTYMhXkvp3TZwgt6nvjCug54656dkMHC5nF/Y
-	 +Jft4awvC5YXMIpYDVrJY0/UNmnajVX0X9zWYhOOzim7AqkwBCnKNHUXr/21tAmfZGQ==
+	t=1798469577;
+	b=ctPvM+SNSisbT7Cpr/lEgic3zHaqLljOarcKKDw9tnSZ44pUcIJ2zoIKm80J9kjylT2V
+	 Z2c8EmDvMpisUbLcTcN07wFRXHnEYt9nMeCLzpdrXZj3rIZfIuhl6PWE0BkpqnI2AkP19
+	 fUWg+6cR3Km+XAp3ZuojeHApn6WZSHj8RoHpYD3XTZjHwKg54dxGEILCCUGjDosw73NCy
+	 7Y6o/PyPty6yrdrHL3uA6KizHxiEZEqhHNPU+xFfxNj/qYXpW/MkSXmKRP1tdKs7/7BLp
+	 K0KTmzh0GD5K/H2tv1V2gwfQiCwb4aWUV1tw8u1HMefyObmGRXJrpBv6/OUSAVWl/5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468222;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=cIFLCi0Ipncpy0n9kp97aXKzR3QJThA7bXtOkjKc3rU=;
-	b=EniuynNfM1C5zXT5XNLETfpARnL7pGi2vQAnkv2L2aVssu7TprcIhK9wbnHcp8lXIkaD
-	 KeIvjYqs0wN6bGoO4cyp9YDYifjfMVAR5NZTWemjiDqLqmyX+Y3ZXagKlkJX5a54GIVC/
-	 TYiwOnbMxfIcMiHRIM2FnP94qQuH/Z9XgAio4Qt9KeNJcC4JeoFCePqaOtdRaSfTVItA1
-	 l52QRNPF+u9eygegulfJOE5DGx4i1t0hsl45vNK8H2jZYfy7P4Yd9uQ/YSiKDGoqwIiwV
-	 iRI3Zm0sh6c8xrnIRvMY4jo2AaCKbqe6oUU2D0Kuef221JwLpir6TsBYltdM2AeSE+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469577;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=IJDZ/fV0eWEnl/ZNtNyUCSy9h5XvU/hEcBmihLp3cRw=;
+	b=qnFWyP79OKEP3LDmLmDepzNQUU1NYFfmhMFfEPHSEbyA18BaDocCP14P0oH+3jObrbck
+	 nsjfJmpEG2sPbEtOjXyKrLcLUd/tsb85jE+UskeH4+mHF3rSj2+5Nelt/Tk+0Cgb7KLEF
+	 dQWur4jOYUIRvApaBaE+54l2WwO8VvoRUsRfUzeVLm6E2+pKqDYWv1ET6JSzfgEsGrioW
+	 wOUzwVddLW499kyhjH8BLva/QMIvSTYX3qDXPs0QN62dPHGTeidsNMYHNwLU8rn5bNQPa
+	 uMoFXkkmVhNBo2gKROnsTx/Izw5sHbYaWu/2M2Sjha/cuxA8HdEiYS4nLpyiIn0J3pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=f8iNRTKx;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ejJz0+vD;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37317606A699
-	for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 14:30:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37317606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F45606A31F;
+	Mon, 28 Dec 2026 14:52:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F45606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=f8iNRTKx
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so31692175e9.1
-        for <bpf@vger.kernel.org>; Mon, 28 Dec 2026 06:30:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1798468219; x=1799073019; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cIFLCi0Ipncpy0n9kp97aXKzR3QJThA7bXtOkjKc3rU=;
-        b=f8iNRTKxJRMs0sRXpaeojzY6kr2PUidqXIwWlDABBzcMjDwu5D+KZTNpySpR/vAhzP
-         OL34gvFYClXP1su1sEqrj13uepjofFf/vKlxR44aO6IQX1yNygaNNgeJ4jlvKYOwBAYy
-         ZZm59jYSuTI679dgCVVV+IbF23kE+KaTSLpcnQXyvT+MyuhQuJ1d+Kyuv7OsU2sluCpI
-         ODoSLq3eXhMyCbT6vbRcoCb7T+xGw7/0Vgm6+Q0eom6zIgkNFtcr6gLVrbGTjY6eucg6
-         UI2wnh9WTiKCjk95gkHSY5Hv4tdO8IqG/jHg4kBoD6LHQuHd4UySnX+A159o6+fQDgpF
-         0koA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798468219; x=1799073019;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cIFLCi0Ipncpy0n9kp97aXKzR3QJThA7bXtOkjKc3rU=;
-        b=BoGTpEWz/Wd16yDVLfEZYgN9dTvU9tfcqVs+wxw1sYgdaWuTFBhanYqxriQGHFvf9D
-         OavBzOPS1UsBunowgOOhSMD4sCStnMy1kYC31YISFReWWKsBSki5b0MVK9Mb4rht77AE
-         N+JtbDE0VIYXg6bpgInR58XI+4dRIi5dan8YIP64VXq+1viq68jF/cuuUvngSGiSQXOS
-         knSm3/IqB+UCCZuSbnwHh1/QSz8VVq9ZIffx/gCAYceSZtXsOKFgT4qy/n+twKMUq2OE
-         7khtqoE6r0GWyh2fFL2TQH6PMN2c2kBNOD/WfXBxOrznzttSl6XEzoJMCFNZPg4Tcd3M
-         Qvxw==
-X-Gm-Message-State: AB4q+uGq3FxkABlHZgTQBuiEevZO5FSzr3I7zPm21Lh0AIKDH+jCCnzK
-	3PzelrYzN7JsNuB42ECNbjRaRuqjKdAYkf0GhEDwEYCnlWXt088tAqteB7bSySNbHLY=
-X-Gm-Gg: AZFdTZeA+ogXd/5DZUgS6b95ZMj5UNE8XIzIkED7PS/AVrmqMlUm/zYOXrAwJr5ub6y
-	vWy7YEb3wJNKVbTInMR6xX9XYkgUhetTbPnSo3xijWCUHcYqpzh8MtR6J41+ZpQIMbPluTYcbeg
-	caHCZg9yW8aPdush2lLlljC8BdFTL6bgEGe5ZPWRrzKae+Gp0BGffBpedVHdiuFxeSgeK7et2sW
-	NgMDtW1iZjuHuZrDOHuEXdWYD4C1yZMHlAp/Bvab7sxETC+EjwMnSK4Y505om13G3lLaNdu0ThV
-	6sMqOGL19Zv79Oddv23vyJmkjiTxFovK7aP4qtggus7fIwPrx7Wn+72Xh3C8UAI/qGFKTcrXGNk
-	5QBoch4w1PDDEkuwb903VERmnk/Xq37KPM5roL8a89/Nu3E3DGgbF9S6qUw47nlgHY1JocO4raU
-	jUivJ1utqnLmtFEUqZVaj76Nk1QKFL4csINU1jIX7peA4BlgzTr06glQ5VFcYPtX1MByczeZ7P+
-	qAiVOs1PkzVQApGTN+lN+FpAwXFJ2HCDBR6yJzo0Ew8oZRXfObZ2Q0rjxOwEI8QjYcB5+xEICxl
-	JtAr4zzsixzmPocYE8rcEAZn69C6YxlgJ9wOZePEPptCDinOC4Lw1aU=
-X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr343096445e9.13.1798468219524;
-        Mon, 28 Dec 2026 06:30:19 -0800 (PST)
-Received: from [192.168.0.102] ([109.160.72.185])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcec99e9asm414332835e9.10.2026.12.28.06.30.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 06:30:19 -0800 (PST)
-Message-ID: <dc473b35-f96f-42dc-aa66-f58a16cda055@blackwall.org>
-Date: Mon, 28 Dec 2026 16:30:17 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ejJz0+vD
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jyfT852kmzNm0b;
+	Mon, 28 Dec 2026 15:52:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1798469564;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IJDZ/fV0eWEnl/ZNtNyUCSy9h5XvU/hEcBmihLp3cRw=;
+	b=ejJz0+vDy0dinZNQb41cC9q80QozUrsF0IDjACm3szUIL2yTYyKgQc/vtpqcubNgbu2mg/
+	tl6jDdaGQZgY61e7uQsl3sHp+mcsHOg2Bhm5qU5mzkjH1n6oM1yq+ZVzQ11LjfauWI4QBs
+	eAJ5wRjuN8CslXfdMHiZ9fb15BzQe0Bo+ksSWpJ0UpW2wUXthQxVNvYr3u9OK2CGi/Kj+P
+	xCvP05MIPpn4rTIaEBmw/nrVcSG0Lm1Yr59M4XM3f1yicJ3h8YTObdj2Maq8kivVLIKDtj
+	+tSy46ucx4GTFjcMlxETtQ2oNwNPZON3ZPTD96tqIBsaKJn/j3Posl3PQqlpXw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: lvjunyu <lvjunyu@cmss.chinamobile.com>
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	horms@kernel.org,
+	pablo@netfilter.org,
+	netfilter-devel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH RFC net-next v2 1/5] net: update complete checksums in inet_proto_csum_replace*()
+Date: Mon, 28 Dec 2026 15:52:30 +0100
+Message-ID: <20261228145236.661743-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261228024749.1312869-2-lvjunyu@cmss.chinamobile.com>
+References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261228024749.1312869-2-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -90,109 +80,113 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
- netlink policy
-To: Weiming Shi <bestswngs@gmail.com>, Daniel Borkmann
- <daniel@iogearbox.net>, Ido Schimmel <idosch@nvidia.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
- stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
-References: <20261227092827.19088-2-bestswngs@gmail.com>
-Content-Language: en-US
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261227092827.19088-2-bestswngs@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jyfT852kmzNm0b
 
-On 12/27/26 11:28, Weiming Shi wrote:
-> IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
-> U16_MAX and store it directly in dev->needed_headroom and
-> dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
-> tailroom reservation on every locally generated skb, and when
-> LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
-> IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
-> skb_reset_network_header() truncates the 16-bit skb->network_header
-> offset and leaves skb_network_offset(skb) negative (-65536). In
-> neigh_resolve_output(), __skb_pull() converts that to 0xffff0000 and
-> moves skb->data ~4 GiB past skb->head before dev_hard_header() writes
-> the link-layer header out of bounds:
-> 
->   BUG: unable to handle page fault for address: ffffed1040930001
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->   RIP: 0010:eth_header (net/ethernet/eth.c:86)
->   Call Trace:
->    neigh_resolve_output (net/core/neighbour.c:1632)
->    ip_finish_output2 (include/net/neighbour.h:554 net/ipv4/ip_output.c:236)
->    ip_output (include/linux/netfilter.h:314 net/ipv4/ip_output.c:437)
->    ip_send_skb (include/net/dst.h:471 net/ipv4/ip_output.c:131 net/ipv4/ip_output.c:1536)
->    udp_send_skb (net/ipv4/udp.c:1212)
->    udp_sendmsg (net/ipv4/udp.c:1494)
->    __sys_sendto (net/socket.c:798 net/socket.c:816 net/socket.c:2281)
->    __x64_sys_sendto (net/socket.c:2288 net/socket.c:2284)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
->   Kernel panic - not syncing: Fatal exception
-> 
-> Cap IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes via
-> NLA_POLICY_MAX() in netkit_policy, leaving ample room for tunnel and
-> encryption encapsulation while rejecting excessive reservations at
-> device creation. Found with LLM-assisted review, reproduced on an
-> unmodified kernel in QEMU, and tested against netkit headroom/tailroom
-> reproducers and tools/testing/selftests/net selftests.
-> 
-> Fixes: b9ed315d3c4c ("netkit: Allow for configuring needed_{head,tail}room")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Ido Schimmel <idosch@nvidia.com>
-> Reported-by: <co+388b6aaeaf83499b@bugs.sh>
-> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-> ---
-> v2:
->   - Limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netkit_policy instead of adding
->     skb_network_offset() checks in neighbour output (Ido Schimmel, Sashiko)
->   - Update Fixes tag to commit b9ed315d3c4c
-> v1: https://lore.kernel.org/netdev/20261220132659.75794-4-bestswngs@gmail.com/
-> 
->  drivers/net/netkit.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-> index 0753c0b531c6..edc07d646e1e 100644
-> --- a/drivers/net/netkit.c
-> +++ b/drivers/net/netkit.c
-> @@ -25,6 +25,9 @@
->  #define NETKIT_NUM_RX_QUEUES_REAL 1
->  #define NETKIT_NUM_TX_QUEUES_REAL 1
->  
-> +#define NETKIT_HEADROOM_MAX       1024
-> +#define NETKIT_TAILROOM_MAX       1024
+Hi Lvjunyu,
+
+Thanks for addressing this with a core fix.
+
+On Mon, 28 Dec 2026 10:47:45 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
+> +static inline bool skb_csum_is_seed(const __sum16 *sum,
+> +				    const struct sk_buff *skb)
+
+Every skb_* helper in this file takes skb as the first argument so I
+think (skb, sum) would be more idiomatic.
+
+> +{
+> +	unsigned char *target = skb_checksum_start(skb) + skb->csum_offset;
+
+This reads skb->csum_start/skb->csum_offset even when ip_summed !=
+CHECKSUM_PARTIAL (when that union holds skb->csum instead). For
+instance, if skb->csum is 0xffff8000 it forms a pointer well past the
+end of skb->head (formally UB even without dereferencing). If instead
+skb->csum isn't set (for CHECKSUM_NONE) it may cause an uninitialized
+read under KMSAN.
+
+> +	unsigned int gso_type = skb_shinfo(skb)->gso_type;
+
+Maybe the compiler optimizes this away (although it's not guaranteed)
+but, as discussed in the former series, I don't see a good reason for
+potentially loading the shinfo cold cache line even on the
+non-CHECKSUM_PARTIAL and common non-encapsulated paths.
+
+Since gso_type is needed only once, inlining its access in the return
+statement would make this both clearer and safer.
+
 > +
->  struct netkit {
->  	__cacheline_group_begin(netkit_fastpath);
->  	struct net_device __rcu *peer;
-> @@ -1254,8 +1257,8 @@ static const struct nla_policy netkit_policy[IFLA_NETKIT_MAX + 1] = {
->  	[IFLA_NETKIT_MODE]		= NLA_POLICY_MAX(NLA_U32, NETKIT_L3),
->  	[IFLA_NETKIT_POLICY]		= { .type = NLA_U32 },
->  	[IFLA_NETKIT_PEER_POLICY]	= { .type = NLA_U32 },
-> -	[IFLA_NETKIT_HEADROOM]		= { .type = NLA_U16 },
-> -	[IFLA_NETKIT_TAILROOM]		= { .type = NLA_U16 },
-> +	[IFLA_NETKIT_HEADROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_HEADROOM_MAX),
-> +	[IFLA_NETKIT_TAILROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_TAILROOM_MAX),
->  	[IFLA_NETKIT_SCRUB]		= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
->  	[IFLA_NETKIT_PEER_SCRUB]	= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
->  	[IFLA_NETKIT_PAIRING]		= NLA_POLICY_MAX(NLA_U32, NETKIT_DEVICE_SINGLE),
-> 
-> base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+> +	if (skb->ip_summed != CHECKSUM_PARTIAL)
+> +		return false;
+> +
+> +	if (sum == (const __sum16 *)target)
+> +		return true;
 
-I think 1024 bytes are more than enough, I don't think we even have a valid use case even beyond 256
-at the moment so it should fit all comfortably with plenty of room.
+Nit: this cast (unsigned char * -> const __sum16 *) and similarly below,
+increases alignment from 1 to 2 bytes and converting a pointer to a type
+with stricter alignment when the address isn't aligned for that type is
+UB, even without dereferencing it. Most likely on x86/arm64 the
+generated instruction is identical, so it's mostly a C hygiene /
+-Wcast-align / UBSan-alignment point, but reversing the cast (that is,
+casting sum to const unsigned char *) is well-defined and costs nothing.
 
-Ido thank you for the nice suggestion, this is indeed much better.
+> +
+> +	return (gso_type & (SKB_GSO_UDP_TUNNEL_CSUM | SKB_GSO_PARTIAL)) ==
+> +		SKB_GSO_UDP_TUNNEL_CSUM &&
+> +	       sum < (const __sum16 *)skb_checksum_start(skb);
+> +}
+> +
+>  static inline int skb_transport_offset(const struct sk_buff *skb)
+>  {
+>  	return skb_transport_header(skb) - skb->data;
+> diff --git a/net/core/utils.c b/net/core/utils.c
+> index dd86913988f4..8593b6012d6d 100644
+> --- a/net/core/utils.c
+> +++ b/net/core/utils.c
+> @@ -432,10 +432,30 @@ void inet_proto_csum_replace4(__sum16 *sum, struct sk_buff *skb,
+>  			skb->csum = ~csum_add(csum_sub(~(skb->csum),
+>  						       (__force __wsum)from),
+>  					      (__force __wsum)to);
+> -	} else if (pseudohdr)
+> -		*sum = ~csum_fold(csum_add(csum_sub(csum_unfold(*sum),
+> -						    (__force __wsum)from),
+> -					   (__force __wsum)to));
+> +	} else if (skb_csum_is_seed(sum, skb)) {
+> +		/* A pseudo-header seed: update it as such for the fields
+> +		 * it covers; other fields lie within the range that is
+> +		 * checksummed, which needs no update.
+> +		 */
+> +		if (pseudohdr)
+> +			*sum = ~csum_fold(csum_add(csum_sub(csum_unfold(*sum),
+> +							    (__force __wsum)from),
+> +						   (__force __wsum)to));
+> +	} else {
+> +		/* A complete checksum: the LCO checksum of a locally
+> +		 * generated encapsulated packet, or a transport header
+> +		 * aggregated by GRO or embedded in an ICMP error.  Update
+> +		 * it in place, as on the non-CHECKSUM_PARTIAL path.
+> +		 *
+> +		 * Zero is a valid checksum value here, and a chained update
+> +		 * must not lose a zero intermediate result, so the field is
+> +		 * not skipped.  A UDP checksum of zero means that the
+> +		 * checksum is disabled and cannot be told apart from a
+> +		 * complete checksum of zero; callers that may rewrite a
+> +		 * disabled UDP checksum test for it before calling.
+> +		 */
+> +		csum_replace4(sum, from, to);
+> +	}
 
-Acked-by: Nikolay Aleksandrov <razor@blackwall.org>
+Instead of adding this else statement, you could handle the complete
+checksum case directly inside the pre-existing if (skb->ip_summed !=
+CHECKSUM_PARTIAL) branch by simply changing the condition to if
+(!skb_csum_is_seed(skb, sum)). That collapses both branches into one
+(since skb->ip_summed == CHECKSUM_COMPLETE is false under
+CHECKSUM_PARTIAL, skb->csum is still untouched for LCO), turns replace16
+and replace_by_diff into 1-line diffs, and automatically gets rid of all
+the redundant comments, whose rationale now lives in the
+skb_csum_is_seed kdoc.
 
-Thanks,
- Nik 
+The same idea applies to the other 2 helpers.
+
+-- 
+Ralf Lici
+Mandelbit Srl
