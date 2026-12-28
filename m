@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798448323;
-	b=vOX8foFyhAIKD/JygsSp6JQaoiqMiJhLrjguX7RrAv/BgkgzCDycjChmOcqFP6zhsCeN
-	 8G6jjJ5Nzq489JgDkNMcrzu3ClrONTBFvi6qwhY9LJhFioSR70O1AGdDNN5U3J1h5xavK
-	 Vy6nzYGnJIZ3iG2I9n9BxmtzD2RVn0EnGHn/EQQVqwHOrEnrG3P4GB7bFYxlisI1TOVXe
-	 RgzBgrryss0reXq+WMtzm1MrrZfdUBoo0XZMqyxOyqTcRCpVphxcbtpMDLHgjOiVHXijN
-	 SaTlWBmWnozMYbuix+HsVyC+bRuaL3P9qWcAXgOFymKE1aWPXjBDfPgEm9AOjV9vR3w==
+	t=1798448499;
+	b=Mw4R3WXY8dp+G3Fhl1YddaHHuD0Qd4xGGMl0WdtIzLpa2Kmo46wzLxBrullLk1bf0pSN
+	 Eu0iVVa3XlV2HXguoBAzKUVniJ0qQZv7keKOVTt6kG2m3OaKmoEqfklWgTJ8lG9aVk+24
+	 p6jFdVpq/WTudAfYonwhrzvW0ea83flTWGxggGuZnwXJuuEq8S7GqJAXa+8Fbzq2rvCSw
+	 lLewRIvMp7UBLd6DLLv+lLeobk1sL++3DdZGNPE3+Y68qyQqc2v1XF0jTaZ11cnuHXga8
+	 dEPQCcBWLccem7vB8bo2OUu9S09KeWxJZq33ktHMT1tIy/b6BEATk4Nd9IS/3Tx/Z0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448323;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=Xw9+p8C9dK7WBE3dJW4CeJ+u9qbrnWedLxdqoK479C8=;
-	b=Z4HHJv1pjjgtJfZFQ6XuDxh+j3zkfhhgoFQ+78W/ybjh4cI0y8xjXESuzbrMH0gQFK+g
-	 BRVTqflC3R0YsHm0ahru14nXYZKAcuUwhdQIoK5amQH1i2XZMN2h5F5YWA4li+utt/Kuy
-	 sbeqVNkOfwR/DXmoQOmRA9bUwR92q/ydjCAkgxg7kVLyb25mjHF1h09EAg+E7AcJSrTft
-	 lzurVeXjlJ2qVym4w85c8gNEShEbwhisiBiYXheeYS4z0A1qf3rljFjh7BlTKT9Iavtcg
-	 puBWC6Txgtg4dlR4FYPgk+Yg/M0Odgp+zC15QKoZg7cHhUwYOZ6L5oT3cJ4WRS7lpaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798448499;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jr7hxvO8arHZ+THCsQW+d0xJ/bAtthfz7sEZbGAy1oQ=;
+	b=ZiqnBLb76lcciXjZNWMMsvsSea/9LHilFzNacR/qlaLf73qogF+QvXJwhjICUImAYjPe
+	 CWsD80b0zMcNBf8XWC3NkxlZALZxM1Ciqn8cSDGDvDjeUVW13plgwSOwxcGzht+lJKFF+
+	 JPbeqVoR25k90Zydgb8qhkLF7hziUqXrAKHqVwkrOsgvuRPYXnNo19rM5N5ygpTSf1QXD
+	 BpfVGQJ6dyzmnSM0N23FCBxQL6ym+BmsaG/EgQRtzfZQgSbwn5LtW3Ij+IrFcR6k/hE38
+	 HZsJ78lRN2Yf/gucKXdWgIWlRdILlJZm5YC9MhWXTBQXAmyv5p7tncMZiJaPrWDp/1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmiIREYv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1kIu2vS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F12606A31F;
-	Mon, 28 Dec 2026 08:58:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1A5606A31F;
+	Mon, 28 Dec 2026 09:01:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmiIREYv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1F151F000DA;
-	Mon, 28 Dec 2026 08:58:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1kIu2vS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D14611F000DA;
+	Mon, 28 Dec 2026 09:01:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798448322;
-	bh=Xw9+p8C9dK7WBE3dJW4CeJ+u9qbrnWedLxdqoK479C8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=GmiIREYvyNf6Rbp556Juh6KxewDJAjfkvymzoAxsnej/ja7OQju6L5dBvNZwTSyiT
-	 6paY7WJoJJDJ2AD/MEm7fsxlHa9shs6P0B56LSza5y8dE1a4BEu/2HWaNCwPpLv8IC
-	 OJGmpcHioFUfGTAYyEvowRNLS1Jfe8vQwZiERfMVd/3vn+ceprQfsBhrsMIxfC7FzW
-	 7ONN5ZNSbYuKJp5afNswjHExH+iA4hMOYSN9VuMXVc7SRVPpPm6PFmeUPNPoSH49p4
-	 mx7yomI6Bc9LhnRyHVYYk+S89x90ZmM0VdXBmg4UOcRe3p3uM7Vo/XtSvxF7xJJlSx
-	 9nqqMD8MMQtLg==
-Content-Type: multipart/mixed; boundary="===============2232861194912662490=="
+	s=k20260515; t=1798448499;
+	bh=jr7hxvO8arHZ+THCsQW+d0xJ/bAtthfz7sEZbGAy1oQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Q1kIu2vSt0jTQb8fia5KzlA43MKUh1HZbLX2hgEfn0Q0XFBxba16bmVbt8xK9dWsk
+	 STcPkZozIu/h35gNknbl1UN7dUoPdK9KsZ3u2cd1a05PxfYcA01X95+KcxtniN5oVm
+	 57fzRF2Ar5gqWM8djvdhH07KxAxrW5IqayoCXq+yR6h92L/HKrIJj1Rv3pNNtX/7wQ
+	 SymPRA2TZr6LCFslZBRFRVtPOyB04aHaZYi6K+rSkc+pPWDdQ18nn8FPvFvhmzlpWW
+	 KT6f1ljHsH6B6ccojrKHwi8VPuduvkPvGs2OO5CT9rzxNRNyf5VNLZbrKAwaMm3sJI
+	 1Ksqu8lkJpU1g==
+Message-ID: <sashiko-outbox-290175@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH] ima: measure BPF program load attempts as critical
+ data
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Henry Qiu" <linux@cbcicada.com>
+Cc: linux-security-module@vger.kernel.org, bpf@vger.kernel.org
+In-Reply-To: <20261228084816.60894-1-linux@cbcicada.com>
+References: <20261228084816.60894-1-linux@cbcicada.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,78 +60,133 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <8eef17c2711180170311c955845a08601f2d622976f61cf181cdb4726fed46c9@mail.kernel.org>
-In-Reply-To: <20261228080926.1415359-4-l1za0.sec@gmail.com>
-References: <20261228080926.1415359-4-l1za0.sec@gmail.com>
-Subject: Re: [PATCH v2 3/3] xdp: do not release the ZC buffer when a frame redirect fails
-From: bot+bpf-ci@kernel.org
-To: l1za0.sec@gmail.com,joshwash@google.com,hramamurthy@google.com,andrew+netdev@lunn.ch,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,ast@kernel.org,daniel@iogearbox.net,hawk@kernel.org,john.fastabend@gmail.com,sdf@fomichev.me,martin.lau@linux.dev,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev
-Cc: jordanrhee@google.com,nktgrg@google.com,maolson@google.com,eddiephillips@google.com,kees@kernel.org,jeroendb@google.com,pkaligineedi@google.com,willemb@google.com,liuhangbin@gmail.com,toke@redhat.com,horms@kernel.org,netdev@vger.kernel.org,bpf@vger.kernel.org,linux-kernel@vger.kernel.org,l1za0.sec@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon, 28 Dec 2026 08:58:38 +0000 (UTC)
+Date: Mon, 28 Dec 2026 09:01:38 +0000
 
---===============2232861194912662490==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] ima: undeclared BPF_SIG_KEYRING_BPF breaks build in
+  ima_bpf_keyring_name()
+- [High] ima: unbounded ima_measurements growth via unprivileged
+  BPF_PROG_LOAD
+- [Medium] ima: silent measurement and audit skip on error in
+  ima_bpf_prog_load()
+- [Medium] ima: missing BPF policy pre-check in ima_bpf_prog_load()
+--
 
-> xdp: do not release the ZC buffer when a frame redirect fails
+commit 56634cf32fa4fde89a83a3daae762baa4a3dc9fe
+Author: Henry Qiu <linux@cbcicada.com>
 
-TL;DR: Commit message only: the claim that the caller keeps its buffer on
-error "as for XSKMAP redirects" looks inaccurate, since xsk_rcv_zc() frees the
-buffer on some errors. The code change itself looks correct.
+ima: measure BPF program load attempts as critical data
 
->     xdp: do not release the ZC buffer when a frame redirect fails
->
->     When a zero-copy buffer is redirected to a devmap, a cpumap or a
->     map-less target, xdp_do_redirect() converts it with
->     xdp_convert_buff_to_frame(). For MEM_TYPE_XSK_BUFF_POOL this calls
->     xdp_convert_zc_to_xdp_frame(), which copies the packet into a new
->     PAGE_ORDER0 frame and releases the original XSK buffer before
->     __xdp_do_redirect_frame() runs. If the redirect then fails, for example
->     with -EOPNOTSUPP, -ENETDOWN, -EMSGSIZE, -EINVAL or -ENOMEM, nothing
->     frees the copied page and the driver releases the XSK buffer a second
->     time. The copy leaks for every zero-copy driver; a driver that releases
->     the buffer later can also return a buffer that has been reallocated in
->     the meantime.
->
->     Keep xdp_convert_zc_to_xdp_frame() releasing the buffer for its XDP_TX
->     users. Add __xdp_convert_zc_to_xdp_frame() with a release argument and
->     use it from xdp_do_redirect() to copy a zero-copy buffer without
->     releasing the original. Release the XSK buffer only after the copied
->     frame has been redirected successfully, and release the copy if the
->     redirect fails. This leaves the caller owning its receive buffer on
->     error, as for XSKMAP redirects. Other memory types keep using
->     xdp_convert_buff_to_frame() and their existing cleanup.
->
->     Fixes: e624d4ed4aa8 ("xdp: Extend xdp_redirect_map with broadcast support")
->     Fixes: d53ad5d8b218 ("xdp: Move conversion to xdp_frame out of map functions")
->     Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+This commit registers an IMA LSM hook on security_bpf_prog_load() to hash
+an FD-normalized copy of the BPF instructions and record the digest and
+signature verdict via ima_measure_critical_data().
 
-The changelog says this leaves the caller owning its receive buffer on
-error, "as for XSKMAP redirects".  Is that comparison accurate?
+Link: https://lpc.events/event/20/contributions/2591/
 
-The XSKMAP path is xdp_do_redirect() -> __xdp_do_redirect_xsk() ->
-__xsk_map_redirect() -> xsk_rcv() -> xsk_rcv_zc().  In xsk_rcv_zc(), a
-failure of __xsk_rcv_zc() (RX ring full, -ENOBUFS) or of the multi-buffer
-free-slot check jumps to:
+> diff --git a/security/integrity/ima/ima_bpf.c b/security/integrity/ima/im=
+a_bpf.c
+> new file mode 100644
+> index 0000000000000..836b7ee4b0a0d
+> --- /dev/null
+> +++ b/security/integrity/ima/ima_bpf.c
+> @@ -0,0 +1,141 @@
 
-    err:
-            xsk_buff_free(xdp);
-            return err;
+[ ... ]
 
-So the buffer has already been released when that error is returned.  Only
-xsk_rcv_check() failures (-ENXIO, -EINVAL, -ENOSPC) leave the buffer with
-the caller.  The earlier gve patch in this series (54fbfef5b35c "gve: free
-XSK buffer when DQO redirect fails") notes this itself.
+> +static const char *ima_bpf_keyring_name(enum bpf_sig_keyring keyring)
+> +{
+> +	switch (keyring) {
+> +	case BPF_SIG_KEYRING_BUILTIN:
+> +		return "builtin";
+> +	case BPF_SIG_KEYRING_SECONDARY:
+> +		return "secondary";
+> +	case BPF_SIG_KEYRING_PLATFORM:
+> +		return "platform";
+> +	case BPF_SIG_KEYRING_BPF:
+> +		return "bpf";
+> +	case BPF_SIG_KEYRING_USER:
+> +		return "user";
+> +	default:
+> +		return "unknown";
+> +	}
+> +}
 
-The code change looks correct, only the parallel with XSKMAP seems
-inaccurate.  Could the changelog describe the actual ownership contract
-instead of comparing it to XSKMAP redirects?
+[Severity: High]
+Where is BPF_SIG_KEYRING_BPF defined?
 
+enum bpf_sig_keyring in include/linux/bpf.h only defines NONE, BUILTIN,
+SECONDARY, PLATFORM, and USER, and bpf_classify_keyring() in
+kernel/bpf/verifier.c has no .bpf keyring classification.  This breaks
+compilation whenever CONFIG_IMA and CONFIG_BPF_SYSCALL are both enabled,
+and the commit message example showing keyring=3Dbpf also does not match the
+tree.
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+[ ... ]
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52256748174
---===============2232861194912662490==--
+> +	/* IMA initializes hashing before activating its policy. */
+> +	if (!ima_policy_flag)
+> +		return 0;
+
+[Severity: Medium]
+Should ima_bpf_prog_load() check whether the active IMA policy actually
+measures bpf events before duplicating and hashing the program?
+
+ima_policy_flag is non-zero whenever any IMA rule is loaded, including
+default UEFI Secure Boot sb_arch_rules[] that do not measure label=3Dbpf.
+Every BPF_PROG_LOAD then allocates and hashes up to 8 MiB of instructions
+before process_buffer_measurement() calls ima_get_action() and discards
+the work with -ENOENT.
+
+Checking !(ima_policy_flag & IMA_MEASURE) and querying ima_get_action()
+for CRITICAL_DATA with label "bpf" first would avoid this overhead.
+
+> +	copy =3D ima_bpf_normalized_copy(prog);
+> +	if (!copy)
+> +		return 0;
+> +
+> +	hash_hdr->algo =3D ima_hash_algo;
+> +	rc =3D ima_calc_buffer_hash(copy, bpf_prog_insn_size(prog), hash_hdr);
+> +	kvfree(copy);
+> +	/* On a hash error, skip measurement without denying the load. */
+> +	if (rc)
+> +		return 0;
+
+[Severity: Medium]
+Should allocation, hashing, or seq_buf overflow failures emit an
+AUDIT_INTEGRITY_PCR record instead of silently returning 0?
+
+Existing IMA paths such as process_buffer_measurement() and
+ima_measure_policy() log AUDIT_INTEGRITY_PCR on ENOMEM or hash errors and
+use GFP_KERNEL rather than GFP_KERNEL_ACCOUNT.  Because
+ima_bpf_normalized_copy() charges the full copy to the caller's memcg, a
+caller near its cgroup memory limit (for instance with a delegated
+bpf_token) can force kvmemdup() to fail while letting the BPF load proceed
+with neither a measurement nor an audit failure record.
+
+[ ... ]
+
+> +	ima_measure_critical_data("bpf", "bpf_load", data.buffer,
+> +				  seq_buf_used(&data), false, NULL, 0);
+> +	return 0;
+> +}
+
+[Severity: High]
+Can an unprivileged caller exhaust host memory and stall TPM extensions by
+repeatedly triggering this measurement?
+
+Unlike existing ima_measure_critical_data() callers, which are restricted
+to initial-namespace privileged operations or boot, security_bpf_prog_load()
+is reachable from an unprivileged user namespace with a delegated bpf_token
+(or any unprivileged user when kernel.unprivileged_bpf_disabled is 0) and
+runs in bpf_check() before instruction verification.
+
+Under ima_policy=3Dcritical_data or a label=3Dbpf rule without a uid filter,
+looping on trivially invalid 1-instruction programs with distinct
+immediates consumes no BPF FDs or cgroup memory, yet appends permanent
+memcg-unaccounted entries to ima_measurements and runs synchronous
+tpm_pcr_extend() calls under ima_extend_list_mutex until host OOM.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228084816.6089=
+4-1-linux@cbcicada.com?part=3D1
