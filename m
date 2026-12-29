@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555002;
-	b=jsWB9Tt2EJilo1bXgsgwd7Fkr57PNZwzJnEnFBpIRDeRL86WggRva0EPhbjchVH6FSdx
-	 wEKnq9/QjA7/8ZnPl0q7KD3j642196vPQusmOs/nd1UV8dl6dx258zXW/AHiBe7PN9oSi
-	 sL1i42XRacg1kooLB4uwHRiZxJe5/OFPZhpa4+45QNOmkcZQSbsrhAT9/wiH0K/HOXuwx
-	 N/4VMAPVUieNkdCU4DYpzRzLIaLsqVjlYlvTInMXleJB3jg6HzpW9Mrh7GtuwPzbKGHX6
-	 jamsexapo7VH8Q8wr0nztRl7d4i9ukA0PFSWg2knNw6HBQ4PWZruCueMOLyMv6JDWQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555002;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HpJGIMD4M48/CGx8UF2GJxr6VOYh25Msy+GMF7s92qo=;
-	b=e/WyWDV42Di4WtqKYNFiLv1tbIrw6HuoWT/qj8l1TQ+tWFFTf2lt44Jl5RpkT/Q8qrBO
-	 4ZRPlucPvYrtshBZMBGxd2vcexwObcjOe/q8gbut+qCKySFjeIdtdwyCElQpP5DcN2CfE
-	 g6q64rVmyLGdQsMrjAK2yv1kWmC7wrF1Lr8q8DsP3k2n5DL+6NGWOhwDS4WyX1JB2CpyM
-	 +eLXhnmtq29Ccd4LT9swv3NbiesZ6iSdTfheTuAC39a4Q3fDl+DiF8chaef822RXvMp5h
-	 JH/UbRUWG9uuckGmxjgmS49F8sttO7lX8u5hyJhlWspq6dqGtYIPHjuSkxi5oT5dgsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyPr1hLv;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798555460;
+	b=ldsI3OT7MxhxdQs5QhlVkJdERPXrXGDd2PIyVy90qS02x5b/geMZ0xxnjQJF1lnxhxh6
+	 sjYz8QOdDvwFSE3WJqr2OHXD8tAyhs5gcY4bd0xew66IxUlhjVYb1s5rq2D04TBctJy06
+	 sg+ei/0mX8DMQRaM2GaguEZJsr+M/C+tzdf8dh8rDiuAbdzqfLULFqWgaRyNIrSXO+e3T
+	 M+f6WaZXv2QcJsK1EQ3J9rQNlUw55zo16psAteuHBp2AJvnsmRyGHSkHHmaG0XJFULuOv
+	 ksyMoIbaWedUUrH7KE2trL/BqvG9mL3IiRBOAhfI5KxYnU8QvQxzuwCr6WtF5BTaJCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555460;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BxYXyw1CllwsRQJHYkkYQN9BAoQhAfZ74Am0DGXI6I4=;
+	b=fbr5SdDvmN1TPZs5WQ3E18rvzyER5OTStXoeIFlpKoD6oyyLvNBvuZp7iDVA6fF1wyRM
+	 7ArRjpD8MfbGtQ8/b7d1/AfMRyUQ6QHM/9BrQk4paaOek37LhE4BdQrRJAH0USbAh7pFs
+	 uspYitysdsIHSWcKDBaWnac1NrcjC2bQP8itN5Wflz16Z6ZJhKIEOVTpHYNQxhg+UXFWt
+	 P4C0relYInGpluq2YI9GfDjkk1wXPH8Wc0fTRL7huXQnS0Kzu8XoScIhxxy1EFKawBdch
+	 BihEN6xgfEXAu7/Ao9nEo1qcSlcNhjmBmIEtLuTcBE9owqiSqnyx6buftSJv9r/pv3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FV0fbkGP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91489606A683
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 14:36:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BAF606A31F;
+	Tue, 29 Dec 2026 14:44:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyPr1hLv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E8AA1F000DA;
-	Tue, 29 Dec 2026 14:36:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FV0fbkGP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798555459;
+	b=B0kbbCji1DW74Wd67wWwvZ7cj6wHyHALg20BOqzAp9R7Ad2y6h0ojj1eqKKH9yev116o
+	 8s15w+T1npfD8lcKqm3AjAL5HiC641xags7PbTm0yfyw8TqACkzl4MM1nlfXsZ9rf3Xmm
+	 a5MJMtUOJr60xTmzUwXLfsv/MjaemfGoZo10+o/qMpk2BymwG/I9ASQm5Y4/TQquao73p
+	 q0eWWKN0+13/Ka8efbVnBuhcw7r/UhcCDh6hw/EoP/bRkgJulSsO8xVQRBF3IDQ+DsAiM
+	 OtbvZZVpciDaF+s9VawOkRkgk3g2BISsod22eE2hEAlFuvtVXKsjmAno0pCY/agRpxg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798555459;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BxYXyw1CllwsRQJHYkkYQN9BAoQhAfZ74Am0DGXI6I4=;
+	b=iaiEJ2H7qigPZlMjICKmSRs5+kvpghZgJKSYXB30jbSmds2yeI0sZgLIeiu2DaUoxYQ+
+	 U8YJE8EqQ3ntfsZAW8FbpgOnjZpY/bfvM6se78NZU4xEOaOcpCyMp8DsoHsyfPSrrUDN9
+	 hukUtG2ef/4KYC+B6cf0pZUjT60GcUzXHi642bvIWZeUxxQLpIIxMLC0bbVSm7LPlwTpy
+	 B8vY8+2UjsUcBCJUjehNBGD9MUXTjoFhx9UkLLPLpAopao7wvaemHgxVR5/2a1MxaJW7P
+	 0Ug+01N7XiE9KMo/8U3MTF1vxWAkbvvDVB4zrTD3Of8/aouvcd97I6QP9fa4jEfKKRQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EC1CE1F000D9;
+	Tue, 29 Dec 2026 14:44:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798555002;
-	bh=HpJGIMD4M48/CGx8UF2GJxr6VOYh25Msy+GMF7s92qo=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=WyPr1hLvm3y+d6xVbCF4jmCH+/Mqb97t8CSy4A0su1eGhVC34ZmBWfMSpLSfnENGl
-	 vuHuNx1xUMDjV+2s1tyapX+0/WNePANjXdB4QRndTMIR2SlJxO4aTQP5xJRBeIVwxm
-	 tjq2jccGaWPTCtmrJaSNoT0V+nGZlIj3FQ5Xcp9rlKsLDt76qkV84R796jLmRRtJH+
-	 CzVgc9yBVGSLEVco9h4UgStjtwE+dnG7y6+oHeJ5XrK5LY+JqPO6AxOvGA5TFyRk2X
-	 WpO95RfA+qYcHLMykW2OM/1mQEORqlHDkdeKbMi73J8lKCEcUMuD4/41LkT+Cg/Ksg
-	 v3odSlmeZdqYA==
-Message-ID: <sashiko-outbox-291658@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [BUG] bpf: percpu cgroup storage lookup copies
- round_up(value_size, 8) bytes per CPU out of a 4-byte-aligned allocation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junzhe Yu" <junzheyu1@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <20261229223002.850499986-1-junzheyu1@gmail.com>
-References: <20261229223002.850499986-1-junzheyu1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798555459;
+	bh=BxYXyw1CllwsRQJHYkkYQN9BAoQhAfZ74Am0DGXI6I4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=FV0fbkGPh2L+1lTEW5t90RwMSOOYJHrCpga5X3WbRr/pb5GiewkcC9Sp1cdfQGxII
+	 SbZyd7C7zE1PvHblNP+FNUcZmxPpdpIPc03EAxf9rqpyNWeOSVl+U5ioZbyt7xYFav
+	 K8oDCVgL2IBGGHhLtkaE2BPEn3tPBNfnk2/RXNPJRmM/PwyCc2B1/8lvu7Tf3Atcey
+	 xj7EXPgDOnZhzIsgVV3TgYIg+ZBPEbFVf3RPPiz3v+G0T3u8nwvKDIVv8nF+AVoGl1
+	 eZ+h8nAut++P4tsmX1ljxyraKBtif5/kfJAsdJThf0Q4g9MkpEtgOTQORONO0pLhW2
+	 C3p8wogJ13MKg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7C361586EC;
+	Tue, 29 Dec 2026 14:44:18 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Tue, 29 Dec 2026 14:44:17 +0000
+Subject: [PATCH net v2] net: gro: do not inflate truesize of socket-owned
+ skbs
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,102 +83,174 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 14:36:41 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-gro-truesize-v2-1-b507997b07dc@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NwQ6CMBBEf4Xs2RK6IAZP/ofhUMsWipGabkGR9
+ N8FvHqcyZs3CzB5SwznZAFPk2XrhjXgIQHdqaElYZs1A2ZYSkQUrXci+JHYfkhQnheqIqPlUcI
+ 6eXoy9r3rrjBQgPpX8njrSYdNtGGd5eD8vJ9Ocof/+ycppChl0RhdmeyEdOnVg5jVayafapeOd
+ 6hjjF9LV3bGxwAAAA==
+X-Change-ID: 20261222-gro-truesize-e334a9efc151
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555458; l=5849;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=GoJX838PSUOFuz1o1jmb6ao88VMHJ0TjYgkHlEH7GmI=;
+ b=JvSZkh/KkXCrOZuVd23Ej5F1rXqVVHuCNew373KbNeDQwh+IfViVSOipjyJ4AAkIotWsDHzh8
+ d+GFaZOzYz4AxhKzFvaYJKLr6DBDYb2TSFVfnxaFx7YoZSSg932QfTa
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] bpf: missing Signed-off-by trailer in commit message
---
+From: James Sawyer <james@jamessawyer.co.uk>
 
-commit 60c5ae22c68b900e8d0fd5ded89e0831f41c6cd5
-Author: Junzhe Yu <junzheyu1@gmail.com>
+Since commit 5e10da5385d2 ("skbuff: allow 'slow_gro' for skb carring
+sock reference"), skbs that still carry a sock_wfree() owner can be
+aggregated by GRO, and the GRO engine is expected to leave the owner's
+sk_wmem_alloc unchanged. When skb_gro_receive() steals the frags of
+such an skb, it sets
 
-> bpf: percpu cgroup storage lookup copies round_up(value_size, 8) bytes pe=
-r CPU out of a 4-byte-aligned allocation
->
-> Hello,
->
-> BPF_MAP_LOOKUP_ELEM on a BPF_MAP_TYPE_PERCPU_CGROUP_STORAGE map whose
-> value_size is not a multiple of 8 leaks 4 bytes of foreign percpu chunk
-> memory per CPU to userspace, for value_size % 8 in 1..4. The bug has been
-> there since the map type was introduced (b741f1630346, "bpf: introduce
-> per-cpu cgroup local storage").
->
-> The allocation side sizes each CPU's buffer with the raw value size:
->
->   kernel/bpf/local_storage.c:499-500 (bpf_cgroup_storage_calculate_size)
->         } else {
->                 size =3D map->value_size;
->         ...
->         storage->percpu_buf =3D bpf_map_alloc_percpu(map, size, 8, gfp);
->
-> The dynamic percpu allocator rounds the request to PCPU_MIN_ALLOC_SIZE
-> (4 bytes on x86_64, mm/percpu.c:1773) and, on __GFP_ZERO, zeroes exactly
-> those ALIGN(value_size, 4) bytes (mm/percpu.c:1900). So a value_size of 1
-> gets a 4-byte, fully zeroed allocation.
->
-> The lookup side copies more than that:
->
->   kernel/bpf/local_storage.c:206-210 (bpf_percpu_cgroup_storage_copy)
->         size =3D round_up(_map->value_size, 8);
->         for_each_possible_cpu(cpu) {
->                 copy_map_value_long(_map, value + off,
->                                     per_cpu_ptr(storage->percpu_buf, cpu)=
-);
->                 off +=3D size;
->         }
->
-> copy_map_value_long() copies round_up(map->value_size, 8) bytes
-> (include/linux/bpf.h). The in-kernel comment above the loop ("per_cpu
-> areas are zero-filled ... so copying rounded areas will not leak any
-> kernel data") assumes the allocation covers the rounded size, but it does
-> not: for value_size % 8 in 1..4, round_up(value_size, 8) is 4 bytes
-> larger than what was allocated and zeroed. The other percpu map types
-> avoid exactly this by allocating the rounded size -- array_map_alloc()
-> uses elem_size =3D round_up(value_size, 8) (kernel/bpf/arraymap.c:93),
-> htab percpu maps likewise (kernel/bpf/hashtab.c:2711).
->
-> Reproduced on c44104f3642d (v7.4-rc3-803), KASAN build, as root in a QEMU
-> guest: fill freed percpu slots with a 0xBB marker (percpu array maps,
-> value then close), create a percpu cgroup storage map with value_size=3D1,
-> attach a CGROUP_SOCK program that uses it to the root cgroup, and call
-> BPF_MAP_LOOKUP_ELEM. The kernel returns, per CPU:
->
->   00 00 00 00 bb bb bb bb
->
-> Bytes 4..7 are outside the allocation and are the planted marker --
-> un-zeroed percpu chunk memory (contents of freed or neighbouring percpu
-> allocations), copied verbatim to userspace. With value_size=3D5, where the
-> allocation covers the full rounded size, the padding comes back all zero,
-> which pins the mechanism. Generic KASAN does not instrument percpu
-> memory, so nothing splats.
->
-> Fix (one line, what the other percpu map types do):
->
-> Program-side bpf_get_local_storage() accesses stay bounded by value_size
-> (verifier), so the larger allocation changes nothing else.
-> kernel/bpf/local_storage.c is identical on master ec4bfec84a86
-> (2026-12-29).
->
-> The trigger needs the privileges to create the map and attach a cgroup
-> program, so this is a leak to a privileged user; the exposure is 4 bytes
-> per CPU of uninitialised percpu memory per lookup.
->
-> I can send the reproducer and the full log if you want them.
->
-> Thanks,
-> Junzhe Yu
-> junzheyu1@gmail.com
->
-> Fixes: b741f1630346 ("bpf: introduce per-cpu cgroup local storage")
+	new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
 
-[Severity: High]
-This patch is missing a Signed-off-by trailer, which is required to
-certify the Developer's Certificate of Origin before it can be merged.
-Should this include:
+and moves skb->truesize - new_truesize onto the aggregate.
 
-  Signed-off-by: Junzhe Yu <junzheyu1@gmail.com>
+That assumes skb->truesize covers the skb head. It does not when GRO
+had to pull headers into the head first: pskb_expand_head() only
+updates truesize when !skb->sk (or for sock_edemux), so for a
+socket-owned skb the head can grow well past what was charged to the
+socket. An IPv6 packet carrying a few KB of extension headers, sent
+from an AF_PACKET socket with a 14 byte linear part over a veth with
+GRO enabled and a jumbo MTU, gets its extension headers pulled by
+ipv6_gro_pull_exthdrs() and hits this. A debug print in this branch
+showed, at MTU 65535:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229223002.8504=
-99986-1-junzheyu1@gmail.com?part=3D1
+	truesize=37760 new_truesize=65792 skb_end_offset=65216
+
+delta_truesize then wraps. The freed skb uncharges 65792 bytes from a
+socket that was charged 37760 for it, and the aggregate's truesize is
+reduced by the same amount. Whenever sk_wmem_alloc is small enough
+when the freed skb is released, the refcount underflows and
+saturates:
+
+  refcount_t: underflow; use-after-free.
+  WARNING: lib/refcount.c:37 at refcount_warn_saturate+0xad/0xe0, CPU#0: napi/vv-65/221
+  Call Trace:
+   sock_wfree+0x1cb/0x490
+   skb_release_head_state+0x13c/0x1a0
+   __napi_kfree_skb+0x1a/0x70
+   gro_receive_skb+0x7ba/0xaa0
+   veth_xdp_rcv+0x6d0/0xb20
+   veth_poll+0x201/0x7d0
+   __napi_poll+0x9d/0x4a0
+   napi_threaded_poll_loop+0x508/0x6d0
+   napi_threaded_poll+0x253/0x300
+   kthread+0x2cd/0x3a0
+   ret_from_fork+0x3b6/0x5e0
+   ret_from_fork_asm+0x1a/0x30
+  refcount_t: saturated; leaking memory.
+
+A saturated sk_wmem_alloc never reaches zero, so the socket is never
+freed and it pins its network namespace. User namespaces let an
+unprivileged user create the netns, veth pair and packet socket
+involved, so this can be triggered repeatedly by an unprivileged user
+where unprivileged user namespaces are allowed. In a test that created
+and deleted 20 network namespaces running the trigger, about 18 were
+never freed.
+
+The wrap is the extreme case. If the head uses up only part of the
+charge, delta_truesize is positive but smaller than the payload that is
+moved, and the aggregate is undercharged. When TCP coalesces it,
+skb_try_coalesce() warns about delta < len.
+
+When the charge does not cover both the head and the payload, fall back
+to the frag_list merge path. It hands the skb's whole truesize and its
+socket ownership to the aggregate, as it already does when the frags do
+not fit, so sk_wmem_alloc stays balanced. Socket-owned skbs with a normal
+head are not affected.
+
+Reproduced on net-main (v7.4-rc7) and on v7.0.14 with KASAN, both as
+root and from an unprivileged user namespace, and on a stock Ubuntu
+7.0.0-48-generic kernel as root. With this patch the reproducer gives no
+refcount warning and no KASAN report, TCP trains of such packets no
+longer trigger the skb_try_coalesce() warning, and a GRO fuzzer still
+sees aggregation with all stream data verified. A reproducer is available
+to the maintainers on request.
+
+The bug was found with a custom GRO/reassembly fuzzer. The analysis,
+fix and testing were done with an AI coding assistant (Claude); I
+reviewed and tested the change.
+
+Fixes: 5e10da5385d2 ("skbuff: allow 'slow_gro' for skb carring sock reference")
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+The patch only covers packets that GRO merges. A single packet whose
+headers GRO pulls while a socket still owns it keeps a truesize that is
+too small, and TCP then still triggers the delta < len warning in
+skb_try_coalesce(), with or without this patch. That comes from
+pskb_expand_head(), which leaves the truesize of socket-owned skbs alone.
+I left it out because it needs a different fix. Suggestions are welcome.
+
+v2 was tested on v7.4 with KASAN. The namespace leak test was only run
+with v1.
+---
+Changes in v2:
+- Also take the merge path if the remaining charge is smaller than the
+  payload (Sashiko).
+- Drop the claim that the truesize of the aggregate stays accurate.
+- Link to v1: https://patch.msgid.link/20261222-gro-truesize-v1-1-614dfc9f072e@jamessawyer.co.uk
+---
+ net/core/gro.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/net/core/gro.c b/net/core/gro.c
+index c093fe388dfe..a529d2dbec94 100644
+--- a/net/core/gro.c
++++ b/net/core/gro.c
+@@ -135,6 +135,16 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
+ 		if (nr_frags > MAX_SKB_FRAGS)
+ 			goto merge;
+ 
++		/* all fragments truesize : remove (head size + sk_buff) */
++		new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
++
++		/* pskb_expand_head() does not grow the truesize of a socket-owned
++		 * skb, so what is left for the frags can be less than their size,
++		 * or even negative. Keep the skb and its whole charge then.
++		 */
++		if (unlikely(skb->truesize < new_truesize + len))
++			goto merge;
++
+ 		offset -= headlen;
+ 		pinfo->nr_frags = nr_frags;
+ 		skbinfo->nr_frags = 0;
+@@ -148,8 +158,6 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
+ 		skb_frag_off_add(frag, offset);
+ 		skb_frag_size_sub(frag, offset);
+ 
+-		/* all fragments truesize : remove (head size + sk_buff) */
+-		new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
+ 		delta_truesize = skb->truesize - new_truesize;
+ 
+ 		skb->truesize = new_truesize;
+
+---
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+change-id: 20261222-gro-truesize-e334a9efc151
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
+
