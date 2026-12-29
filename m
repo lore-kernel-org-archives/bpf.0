@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.7
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.27
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798509333;
-	b=hRFjdrJHTDjQqmiZJajHehyozARbSCmsv/2PUiZ6VGef+yxT4llzk1XLWHL9ovJ04yzg
-	 ImRbpk5rFllqDZ8M6Uj91Hh5Js86kI4BJo8JmWgfj5LJH+uYgZjCIZc5N8ushrU8VmzfG
-	 9OVgtdfuUHmFDji4kC7EVawvexcvPfLm3WAZJanqplPaGq1jDwGdWHyyqw58K3ls59Xem
-	 nscgLlW324H2Er7FiLmwmlmuSR8vxnqbCcgxxlCupnOdiAwAYxtvbY3/KBNUWQyibSGRj
-	 8aGCH2aY9rSNlFAHyJV75gZ1YjboPqUMyt69jLQrVa2USMR9QAqUEjSORgpI1YBGaVA==
+	t=1798509343;
+	b=VLnJLWQFfXueSyhzaUheWzGd30c0vVtSSSqTVb1wYrhoePtlD/l1sOn1Tub/hRS6fvob
+	 NyfvvG025JVo4GCWfkxdfTa//rVybCn5035UPFDPwgiMK08MErOO/F19y6RBkOZzlU8H+
+	 Km02WuqzkTtKaC15QdmfnjoQW9+keB10DPb/fNQNvWQ5NfirvkS6I9uMg7VReFfmYzAAz
+	 U97zBLw3iDCtZMcG0hg1grOnRgKFb9v8BzU9Na72LbX0EPhdNKYfR0SXBpY9TidVuE+YQ
+	 ZGUkUgLcSgZZ4Fyr03ffJrQg/1F4EVLmkmMRMIO9j+OlM9QYatOmpKKGBs/zW98oKeQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798509333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509343;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -25,52 +25,52 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eOi4Qogj2uFMVQA9EgTvD1LZcbwMguvfADevj+kORsw=;
-	b=PyzBIYyAAW29/CHmGbWp4c0nyFLv0yxgGVZwcPsomXtjCwuS1EmQfydVCiTegwL4ny8q
-	 7GMkKeVrOX/uRymhAWpBpUACwWJgUAttIiRxlSfBKGxwKVhpn4yxMlKBCXtybZJChl5Xf
-	 7bLjYUIjb23PSiDbUG8ZQnyskb4jLvujhGoY7S5kH3HoZ/nUjWNw3nejQg7ey8Udsg4jW
-	 bvQlhNBpldGYVnjJp34KmgBFD46KHDdwi95ZcvSG1WndnHGcLAnuBxd4k6G0lkjM932d2
-	 +bRvbTK0Yxe5y5eszkSUsD087lqeD1akJBmjFWW4rlDeFOreO3MVKjusrCsXvbzX7lg==
+	bh=3Hm/M/ebxrDtGKYPNbN7mGSg6yKOuOjPJmCg2SYtYHE=;
+	b=eGzukAx/SatJ05fY4p2hUGJI9Qdr4i2H/fz0w3r4uOrBYaLijCFjAXeWaYISgaw5z8C3
+	 ILd3ePnFlxuxLHWgZ3xX9+3pWnIj7VjZOw7yCnriSKIHnIc9yYK4A41KHvEbNe/9wfVsK
+	 X8DXZOgtak2jUH34zo4H9KlZL51u0WBIaEjs6323S8kvR6b3QK9vdb7CwuB2C/oZ8yV1G
+	 qTM0sh7phnOutLMwWrLgeomZ68NP8/Th+gLYL/64yC/AyQ/p8tawi2hPeaMmoO7JyXotG
+	 4hINvh09zgsM3kB4D1vIa2VaxModztkFNIroYSLD92fOjyGwCGAIZaUy7/aqmeaaBzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=a8llTQAC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.7
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013007.outbound.protection.outlook.com [40.107.162.7])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GSIr6PW3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.27
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010027.outbound.protection.outlook.com [52.101.84.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F94B606A686;
-	Tue, 29 Dec 2026 01:55:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F94B606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D9E606A687;
+	Tue, 29 Dec 2026 01:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49D9E606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=a8llTQAC
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GSIr6PW3
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BWkAYTL7WI7EuQSFEoDPCLjQWyhzqa2cCVUyzjXt12jrr6jQAyuMeBW3TsfZ7zbp5SXHX/oFnA2PACRUuCDbHjmlSl0XKitQLMEHg2gxvzbOw3zKLrizMN5njPg8o+HEJP9ma6bQfPpTKKZ5d3Y3eGn2E6Wlw1LtqDT8O6Yf7fK6F5IZ3kL/Bhuauuphnl7j3Q9+5CG8OO+MYiPC4YCw1jqnkcMDq2DdTHir/hSXk6azxAuXzdmrMxbnkJvrt9iA4oyENauYjAi0jQI8YVr10vgbHnh7fJOFmxrIja8FmOmjZz1GfTZs8M45iRBek/6gwkU/Kg0G47Qm0pDP8b99PA==
+ b=yjx7CAsCRgQF67Az45H6T4N4wvQTxI/nYkq2EwJAYbzuPCYfpQhh/CIAGHlWZhal18XpC5NPtM7u/10mvToru31Y1xl8dQKPzqQxG9uKXdaww6RuRIZYBgC1RWMt0/U0Z6dWLHMtUjon6Y3adMHE9QEkLeJQPc86FdyX8tgJpo9/ZpZjy5kgJz0aaCQgBsDmEkhbwFmbjRIrqqxGpbgDQEpRdjdjV0Ohq30E3H/+ye5wdKhamfDcl8ORPlGZaVeFJfj3AFwAwL3iMXMxsLzLHqrxx+9K9+hz6r6bagemNKUjosy+Cbrj7o63UMQZFZe5fKmlSEsVfd8Xm/W3XTIFWA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eOi4Qogj2uFMVQA9EgTvD1LZcbwMguvfADevj+kORsw=;
- b=MuLVWOzozzmm6pN+HeqbIjjAkudM2LKnickrJk0xUCnmGQYvX6MkebMyd2kk1fAbKjVlR4WsIP2dNGASsMxUBGf7OhXRYBmN0znt5C3ewEbJrEzh9wOxHA6GuZ6dUGGSeQQg/DFIbiIpVSRGZQSA4Xpa4g1xb+vzf+hWyhnhZzl3Nm1OyUePEyK9eYjh3FpNrAaRC8ZJPsKJNxd4vySRycYOUQopea/COLmmsyyhlffcO8Z44ehapdysUxQvCZ33CqtEiSNPi9+HssUTy4Ducmx1cWJujImsLKNAGRB9L/RB71TGUwOc1kPiwFEP/uvqfC8tUDcsZRYXHcazP8wZYg==
+ bh=3Hm/M/ebxrDtGKYPNbN7mGSg6yKOuOjPJmCg2SYtYHE=;
+ b=NPcvXgzENaQScnMWo/mhfpLEq4QmhzoqZxtIdGHcod+ZD0Br1azQhzY3NEx0MdDubE24uSGz2SC/lr7Ne3ycP0pt07v5o41czdCwNrHZP+IIvn7tY2CQrFh3e2+NGqQfteVGqvJAWSJCuwZP0uLd0AhxeVRq5KJNHv5MxwlZec1iAsvSHRXM3wcVpgW6amVdUFqQq6vjHVu08IqlOz+YkZ3/qVEF39UWq2huVPNyMpWsfeqCh0JQtCJJ7VLtMyHTo99jLO/SWX+7+Gv6r0gYQCXHmgwBv06fpuv+gpPVVQbXpi29qD7DzIMVj4mrkYsi9cNnH1b1h6tIbDafvO8O6w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eOi4Qogj2uFMVQA9EgTvD1LZcbwMguvfADevj+kORsw=;
- b=a8llTQACdLZ/RRZO4xHawB4mhc+244HZ9EsRQNlwnc9rIUXmzd48Qx0/aOMVS7AQgM/p30UKZBCWM9mOR2xT6mmXps1QFGiaP8TYLl45uMdUtoF5ORHBBHkK2SOBvkUB1DYScENCLgQGQV6KGsp4+MtGJP6hTjNZfwv1dK6CCfUq7XmuM5lge4CW8cIUKSo6+Yxmqc2ZIS9KOohxEcgecBUgn5qxjAwtEaKCyiSgsEaefjB94NzzIO3kK+Kt31LMZfqO6LUj6G6HtmqDvpHYFZnguIvYuRpSAgiP4K6LkhZ60v1jQiUhuFhswSdfVJfN34q3HvymhKT/afZjISX1hg==
+ bh=3Hm/M/ebxrDtGKYPNbN7mGSg6yKOuOjPJmCg2SYtYHE=;
+ b=GSIr6PW3xfbOW5ilH8d5HPhhy7JhvZh0AQdKrbRcn4JeODrZwzhiR+5fU6Tw8FAa87mBZytKtleQQccc7JoKxasTvRz6Zrh2hzg25dHHdzrJrPiqtjfVSxkRiLLzUCToF7+fym6Qc1nA255eO8nxiHKgfEYOmdaLcqFSoxdUV9vNBg9NDnPYVLWy/jCrahoy4TkCQipcPA5niiXpRTy35fakrPi8TiTiXWfick/Y5PI/9gHRczDNRlQAsH1vU8QlAaB3A2ipTjq0LeZVwjXlnB58fGuH1h6pPQpNw4/tfTHpeABr9YFYC87KePSwtJnBByDLd3zIpUxg7h3zcw948w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by DU2PR04MB8504.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 29 Dec
- 2026 01:55:29 +0000
+ by DU4PR04MB12346.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 29 Dec
+ 2026 01:55:41 +0000
 Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
  ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
  ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 01:55:27 +0000
+ 01:55:40 +0000
 From: wei.fang@oss.nxp.com
 To: claudiu.manoil@nxp.com,
 	vladimir.oltean@nxp.com,
@@ -89,17 +89,16 @@ Cc: wei.fang@nxp.com,
 	imx@lists.linux.dev,
 	netdev@vger.kernel.org,
 	bpf@vger.kernel.org
-Subject: [PATCH net 04/11] net: enetc: scrub tx_swbd when unwinding a TX frame
-Date: Tue, 29 Dec 2026 10:00:15 +0800
-Message-Id: <20261229020022.2017011-5-wei.fang@oss.nxp.com>
+Subject: [PATCH net 06/11] net: enetc: ensure enetc_xdp_xmit() calls enetc_update_tx_ring_tail()
+Date: Tue, 29 Dec 2026 10:00:17 +0800
+Message-Id: <20261229020022.2017011-7-wei.fang@oss.nxp.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261229020022.2017011-1-wei.fang@oss.nxp.com>
 References: <20261229020022.2017011-1-wei.fang@oss.nxp.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SG2PR06CA0231.apcprd06.prod.outlook.com
- (2603:1096:4:c8::23) To VE1PR04MB7216.eurprd04.prod.outlook.com
- (2603:10a6:800:1b0::22)
+X-ClientProxiedBy: SG2P153CA0005.APCP153.PROD.OUTLOOK.COM (2603:1096::15) To
+ VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -109,138 +108,136 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|DU2PR04MB8504:EE_
+X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|DU4PR04MB12346:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 337e720f-2eb2-44af-929d-4305204c9e84
-request-id: 72b56b1c-68be-4912-06ff-08df654ecfc1
-X-MS-Office365-Filtering-Correlation-Id: 72b56b1c-68be-4912-06ff-08df654ecfc1
+client-request-id: db274742-0a42-424d-a951-2eae9a28329c
+request-id: c7189e2e-2c7c-4724-9466-08df654ed768
+X-MS-Office365-Filtering-Correlation-Id: c7189e2e-2c7c-4724-9466-08df654ed768
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|19092799006|261223233116899003|18002099003|22082099003|921020|10067099003|261022075727099003|261022105027099003|261026121527099003|261021121427099003|261026140227099003|261021123027099003|261028144727099003|261102123227099003|261009223027099003|11063799006|56012099006;
+	BCL:0;ARA:13230040|23010399003|366016|19092799006|7416014|376014|1800799024|261223233116899003|11063799006|56012099006|6133799003|22082099003|18002099003|261026121527099003|261028144727099003|261022075727099003|261026140227099003|921020|261021121427099003|261022105027099003|261009223027099003|261102130727099003|261102123227099003|261021123027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	7LV8DBhAwlRprC+ZL94bqQqin5tdzTMDTOkfg5KBhohOuAOqwQYILDUFLWIfUgDZbC8xtUvvuGLC+avnSS23Hsp8SOT6Z40tAaAlkTrBu8t7DGeoT8kKOeOngaCsDO3uL23PFT6hE4qJ2SJWgLWj77ACKzEfSr7s0tnQJseJkYJ/fBymELV/xWymNTmvzQb4CP07VfdBbBpY84wJnaFy/MGZCDR3xLdeed94pXNsWvKsZ54ooZF5oBmbWLts66di2mQ1fDI5Mfr5zpuvfHcS/CGWmLaYlrKTV7sgAQExjQKMq1ZIxlp4Fz7j+Y7pnIVqffqdKDaVCjzV5+EkWbTHOKxilztk8kZ59GF4C3+DId19w3lABPb+pTmwPTVovuO0MI+UGPbor1XsoY0qDWFssv16McR26AULRVRksCEAWpxvRDP+pl1aNfuEUin8lwXy2nxZFLsG8/4LBU7hM7/MtTwCe1zG1iuFrc5+b+oI4DNg5nBQ+eu0X9pj0CzoZsU4im6DpbleSCtMVQKHUyfsJ6NUJMHGW9Z0zZ9sDyxGoNt3VBUez0aaD13omf/Cxud100PJj2dtnHy1xxFH6yxmYMpQ/VAzEfZU5fm+mVzo8hefmw0O76dU9LWp45/INdouCP+u1tyDEL1ZWpE/KxZSoNyFbmdXuPMwfnym2anpd+A+KDPSfuPqZo3wuFcOvMDIxwviCqArFyUpuARQdx4ZAQ==
+	qBeyOZtzE9ovMzDpbuRCRpsXVGTZQrdsLeiLn6Ykhz4cX0V2yc/MeqPWWRmFoUhtQ+cNVITfzOc9Exf9s5MxYzaJ+SlqObFT/HdgY8WOHGM9hvDzqJ+2i/IXDS+3DzilBzZl3MRMALF2aLhtLRj8yZZ/PgEzXmXmrnr/8NYbmrwxrTD5n4WgCGfi3ih567GtVKZ2fUV3t6hXYB0xh9X9FSwo+xcQi5cMmF9J88ySoG3YB7Q2LXlQnjBTMi7uXyy++7xM+Wbk6MspZNouzM99g5BftajBysKYQr7bA9STz65F1RNpFQq3VfOGLAvxNicuz9MxJkBt/Xd/Nfg40rt1CREsznqP5RsajDl2isyRrE7EaN67M2cvUUfQdSLvQ7bUUstXJnph055zFLScOq+WjYMuB/Ry5pBSuNB/exIL4seb72hRwcsePLUxCzeXRnwWdiPnQpN+DZGNN12mYZqBKoq7fQdMINg6YH04+uoWnlSYSH8QRglydVDPXqqBj4o83AfFH0yvMTX2IAS5x9r17v7+sJKtmdmaJVnBKK0oZ5MXq4X0RI1dJnt/HN1uvuQwEeFoclXx2jYGsPzJGDXBWoz2rCILWnYqtPAI/2cfJmBnvFvhAdzm7FlKaLppVtBZkp1krGY/9Ev/l22kx2r1nG/Z+kk9zpm5kWj13jtSh8MI0FIffXFWQh7I9xhAX9cwf8aIIImymE7e4JKBXScenA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(19092799006)(261223233116899003)(18002099003)(22082099003)(921020)(10067099003)(261022075727099003)(261022105027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(19092799006)(7416014)(376014)(1800799024)(261223233116899003)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261026121527099003)(261028144727099003)(261022075727099003)(261026140227099003)(921020)(261021121427099003)(261022105027099003)(261009223027099003)(261102130727099003)(261102123227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?C0hOcieAA1stp1JgGYujjH8KxZcDq9a3eOe+4aPGqe5m04Q3vFUOPDRXTcXY?=
- =?us-ascii?Q?GjV5FALw79vyxAf8GqQMTw1XAC20Zdv5SKKbCz0vghWPbPJlUeDtPySiN7Rv?=
- =?us-ascii?Q?Pkb9ZLWmIFKiIQBQOXxXNM9loEY+0yaoX+SXfaqUOAaCGZm5fHsUM4oasikB?=
- =?us-ascii?Q?W8LHw2F4cgAUrwxWI0UK7ZVF49v1tOrD+Ns8B4RglqLRq10i/0pcT9ohHlGB?=
- =?us-ascii?Q?QpbTxnB/TUfg0VMewyir7xcQn94cEM3CVcmBb+yChabUFEPU9NuGIOrYUsDI?=
- =?us-ascii?Q?AgXYKbF+5adndv1qDzt1uNrgK2+UNajW0qVbdf24s6Qf9n6StLKG0ZAfsQXz?=
- =?us-ascii?Q?MdKsonHdcT2OVCqFgBieAM2cL93xH8hNBh4pAXwWniXutfNsa4oe7jOnWjrQ?=
- =?us-ascii?Q?scFsq4LqBiREQm2A/AjLIkh3VvXpZWq6GSSz5HtgOuGGeHDntM+UhwxEPRGC?=
- =?us-ascii?Q?esA/yRvZM1mtdnbBUqaQZneb+0hY9kRjWmaCxXtfHhGD2uqzH1pLh1+b0NN7?=
- =?us-ascii?Q?q7sj26/vzXkTFD11lQfxrfEm4qxTwVLc1RWFSgQlXUHIAsKMF8x4DNbQK0z2?=
- =?us-ascii?Q?HG+zr62UCliilujc9a/ga+hrM46s4R8GHS7r5VQy69+mA7MvWYdNFsWGyEoH?=
- =?us-ascii?Q?K2nzIyoZxlyT7uBIhnVLGbHgjcveGPdriBVfU8yH7l5P1I5f1qfdI/F0fPvg?=
- =?us-ascii?Q?Dq0ENOY8TopDg+neg2zcnceecEou2GkTrIgcKXry22L2FvMbiBt2W5qn9Z7k?=
- =?us-ascii?Q?+JRUqJ0+xnaI1OIE4ymBQFROikvkCAulvviyyrGQQTABbpgyLtDt4A2s9e0v?=
- =?us-ascii?Q?+0wDUYOMOUKqahB0hyk2SE3kN6qXHYLwi74ukKYgweB7+8HuQR6kUa3vLB/p?=
- =?us-ascii?Q?h8TcZctpzNFpKUJCve9jYHBIprQ4cS/BdD8G83v7050dmemWjXStaNA2UiVR?=
- =?us-ascii?Q?A4mEvVOXiRcIXWCyHefM/oXPd4X1k2CXZ6EMQYGOGLEQowWcZSGOik8WD06S?=
- =?us-ascii?Q?1MnyxG3XG+voEo+M5gUm3rTVWDQEFhXsu/IV/a3HdKnjvq9U+Ym7WqizTVYw?=
- =?us-ascii?Q?YvXoAIvg6qQwkuVcb1LpxqRo1B9+u0Fzzylc0Mi/ViRNBg9Aa+2FTRUB/Qnr?=
- =?us-ascii?Q?sMIhoT8shkjWEFQa+viGsFg7LneHTgk0wsvSjLEn+Zwkkd6tnym9tiTyyChv?=
- =?us-ascii?Q?NVjpxLWJDtLmY8BJxlr7WLxQSgeiRkkPQ76voZBT3J8yMt7BDErO/i+bXn7T?=
- =?us-ascii?Q?XTcNIT0d/hFTxwKSulYRJmfqoAat/vFDYrWUVxAStacxNGpGyOOAefyglONq?=
- =?us-ascii?Q?o3ffnAn0sRK0DEwOjK7rje0gZ0ydrfhw5f5yGfz8AAvieSaJJsmq+KWMV8+H?=
- =?us-ascii?Q?6pRfAwEEH4FGxIHcezEIKqnA7kmdUqPp1LepwjO2hkYpa8DpPMARihYFWC+3?=
- =?us-ascii?Q?MBvMBDfEfoh2nieJe92XPNq5CGHie8j8GK5PMFjobzuD7jRR6rg/TPx8hgoR?=
- =?us-ascii?Q?0oay1cCySZXU9iK108NoyIm3GzzwjqESBEQrN6ScHVG39Q4k4JqfWU0e5Dhc?=
- =?us-ascii?Q?LkM+SmlPmBzu5nWzjkBZv23YqNm71g2jzXNWQ+mxomN66vphaTWefYlZg9F7?=
- =?us-ascii?Q?nQw6O+tIgTKKaUi9gvhzor4ZrRr/+Oz8TQydi4fGNxCXBfIfgujOC9+Jmewv?=
- =?us-ascii?Q?5LTucOaZpo98f40FFlfAi89KIcdXEjJHokkww5s+dMd25XbD5Ah1p/QpXtGE?=
- =?us-ascii?Q?NJlAwTNbjytoNlt0D443rk8Cdi2q0DVCxn8EX7aWNjLARQOw/VA9?=
+	=?us-ascii?Q?apQCkBCNEqMoIkJRwAv19CYiDhYHruPLnAeUQW9GrRj+Jwyk9YWIpFuw0b3r?=
+ =?us-ascii?Q?EO2fXvRw6HHEdfaUJ4j1K32iUo8BFPlsO1YrWvsWB2lNhq4TvKDUlH34OL27?=
+ =?us-ascii?Q?ITvZVLBxmrc0eUnxDUsmTHx1YtIjZD9/f+e8/N999QNa/Y6gqfmX60xKekRe?=
+ =?us-ascii?Q?DSfZ1GUslAXVAomwCy7bS6QcFXMdrWoZxwMfsKYi2cJIXWapKIiDgkrQOl+S?=
+ =?us-ascii?Q?IX0PvXhK3B+PXKL8B5VdfPYGolBgOIk/NZXZjM9v7EOK3SqRGTYhwP6fhj21?=
+ =?us-ascii?Q?KMdA3OKhyBbPfrENVNBQ+Nn0AvLCAnSaDv+0nYGhw0SRu1IY7aCzS3TmCfTH?=
+ =?us-ascii?Q?VuXAWp+G2oHI81oIprKqJfQBAnhBJbBXHakPcVwi7c8yijJYh7Te6kgney6C?=
+ =?us-ascii?Q?K0QElXUTJOIXTHB9xY9QTCOoiCu8Mc/ZJRRRhpeywuWWyfvdoomO93Bt7zxo?=
+ =?us-ascii?Q?SUbG9nGN765R9E1HNMz9iAHChRlIIPHWkJMMLzDkug+MZZi0xtU3QDF+JBTv?=
+ =?us-ascii?Q?Tf19/LiM0054q7c9I2QAJZ8er0vyI6oGdOQfMSfHeAfi1P13qxgT1iyUL+wS?=
+ =?us-ascii?Q?kEPsETL/15xaueTjVGqX6JYeDlDxOum3hJztpXZdkjMGAgqKx+rrCgFOVuhr?=
+ =?us-ascii?Q?B51JFO+is0A61dnYoJlgcupWd5qWyM7BisXzuXlNkI5hbdpQIDKTdQUxE9E0?=
+ =?us-ascii?Q?i0MJT+MkDt69jIqdZDjwa97GRkPknwamnMlB2FhVdi9t14B/LKP6nI0z8v5i?=
+ =?us-ascii?Q?n9RuXkztOCAJCNLoynBLZjAN0pI/ibru8Hs8MUDJ4HT4y7usLktSYbjdy6q8?=
+ =?us-ascii?Q?xkZM3xdYDLgJlwlTVRUcEU0CER7Ne14FJ+3vOIKAS21ygdN7KwxTAZ8pEF44?=
+ =?us-ascii?Q?b1smRaloG6W/BHIECE0eWN3toXwGNLIRaJ4CVy1DJj7LXbIPPz6Ug8cA7qLO?=
+ =?us-ascii?Q?jhDjhme0r8300o5Mzuvz/MZugnaIsJQKekAMf7JqTTa9tQzqGDHkJuOcUuLo?=
+ =?us-ascii?Q?cOl2jj5wX8iXYXpEAWB2o5o97JGKSDmfxCE89+brBobVZb96NtON3t3zumAC?=
+ =?us-ascii?Q?PttA7YWNACxxaWjWo/w9DQFTFeXUj2vPBKEQl0CZM8AEDjX0eV5yoQSrWMP2?=
+ =?us-ascii?Q?RSp73efE5yC7BWSy63EE1C6EPBZJIZ6E+8tdIPN3Qd3xXt0+hvHyWrDhjZaY?=
+ =?us-ascii?Q?mQp8GMbq193vI3l9zjVHnhghvduFy27FJFsS15ceXeKAjEYAGdY+KeaaA3LH?=
+ =?us-ascii?Q?64EoApV89Go6uS5iTOFA31GNLeTtASB20KdeOVTog36umXRP/0aZf2hBwgKC?=
+ =?us-ascii?Q?xRFrDfU0rxGRGNRdy7Bl1Lg/CKfgPIDQ4B2uCun/semZ+eO5hNmcyag3OsJS?=
+ =?us-ascii?Q?H7HXUwmIUYejZmbXqf29L+uJYkUQjrqza1Fe5UD96p9hGJ7WVUFJfqtfuR05?=
+ =?us-ascii?Q?tSMeEgqi1R7WfaNHfi5SYZzON5J3ZQrD4hLYtFxW71whnUOr6R3AtVPU/Ib9?=
+ =?us-ascii?Q?BLEYxKZrUwemd3cokk+hZlJxtnhZ3Ki6yF7Tuqc5vA4U1k1lfrztAe7ihcl6?=
+ =?us-ascii?Q?3Zhqg7sZ4gDwrfbj/O2yLFfOaYySyIkKQwuHDkxixZtintV9MStgsgwsLrsw?=
+ =?us-ascii?Q?T7jxitDoOLbD0n6DmrCLAs+1dAIt4XcDdIN6AMqRjLJJlOtPqIXDOlITTjkq?=
+ =?us-ascii?Q?mSEDt9OOfdjeHlACRg+SsmVDnMIO1TwH/FdTLK6hb22k/1kdYstRp7qAoXeu?=
+ =?us-ascii?Q?Q039euq+qg31PjCV6uwZZKmM+xfTE9mHUFIH63e662t3Ztqz2HVK?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 72b56b1c-68be-4912-06ff-08df654ecfc1
+X-MS-Exchange-CrossTenant-Network-Message-Id: c7189e2e-2c7c-4724-9466-08df654ed768
 X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 01:55:27.8325
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 01:55:40.8733
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FubytFOsl+QTaKqXWjwTZCfhEdrEzS2X32k78fV7Q37z6WudwTCiUI86vjw+WyG72l/3dBWbo3l3nj8zzSUtWWYYP4Aszuftf3S6/4CE4+vv5yftK79p1BuuONR3vnbx
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8504
+X-MS-Exchange-CrossTenant-UserPrincipalName: vYI98iEXMyQj379NPmQ0K8RFZhm8QEWPJBZGaK2OHCk0/XXY9T7woerPJASg25CRcJIwh1SA2v+JW75UmewLzx7IUBpL2MVqF05HXNkJ+Isc3FzrGCv9+LYzeeKq8bfI
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB12346
 
 From: Vladimir Oltean <vladimir.oltean@nxp.com>
 
-enetc_clean_tx_ring() zeroes each tx_swbd after cleaning it, so that
-the xmit paths don't need to reinitialize every field when reusing it.
-enetc_unwind_tx_frame() does not do that, so a DMA mapping failure
-leaves stale state in the swbds of the unwound frame.
+enetc_xdp_xmit() keeps track of 3 numbers:
+- num_frames: total length of passed struct xdp_frame **frames array
+- xdp_tx_frm_cnt: number of frames successfully sent
+- k: index of currently sent frame from array
 
-This matters for software TSO, where a frame spans several segments
-and enetc_map_tx_tso_data() sets is_eof on the last data BD of each
-segment, but never touches is_dma_page. If mapping fails in a later
-segment, the slots of earlier segments keep is_eof = 1 and possibly
-is_dma_page = 1 (left over from a previous frag BD). When these slots
-are reused by a later frame, enetc_clean_tx_ring() may then count a
-frame end in the middle of a BD chain, and unmap a dma_map_single()
-buffer with dma_unmap_page().
+With "k != xdp_tx_frm_cnt", the intention was to detect an early break
+due to an inability to send a frame, and to trigger a TX doorbell
+anyway.
 
-Scrub the swbd in enetc_free_tx_frame(), like enetc_clean_tx_ring()
-does. Also make enetc_lso_hw_offload() use enetc_unwind_tx_frame()
-instead of its own copy of the same loop, so that it also benefits.
+However, that doesn't work because every time when the loop breaks,
+k and xdp_tx_frm_cnt are mathematically equal.
 
-Fixes: fb8629e2cbfc ("net: enetc: add support for software TSO")
+Ring the doorbell on an explicit flush even if no frames were queued
+in this call, so descriptors from earlier batches reach the hardware.
+Without an explicit flush, ring it only if some but not all frames
+were queued.
+
+After updating the enetc_update_tx_ring_tail() calling condition, we can
+delete the 'xdp_tx_frm_cnt' variable, since it is equal to 'k' after the
+loop exits.
+
+Fixes: 9d2b68cc108d ("net: enetc: add support for XDP_REDIRECT")
 Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com>
 Signed-off-by: Wei Fang <wei.fang@nxp.com>
 ---
- drivers/net/ethernet/freescale/enetc/enetc.c | 21 ++++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ drivers/net/ethernet/freescale/enetc/enetc.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-index b9e083ac4b84..d84860c9ff9f 100644
+index 43d07d43c973..60480ae0d779 100644
 --- a/drivers/net/ethernet/freescale/enetc/enetc.c
 +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-@@ -166,13 +166,15 @@ static void enetc_free_tx_frame(struct enetc_bdr *tx_ring,
- 	if (tx_swbd->dma)
- 		enetc_unmap_tx_buff(tx_ring, tx_swbd);
+@@ -1874,8 +1874,8 @@ int enetc_xdp_xmit(struct net_device *ndev, int num_frames,
+ 	struct enetc_ndev_priv *priv = netdev_priv(ndev);
+ 	struct skb_shared_info *shinfo;
+ 	struct enetc_bdr *tx_ring;
+-	int xdp_tx_bd_cnt, i, k;
+-	int xdp_tx_frm_cnt = 0;
++	int xdp_tx_bd_cnt;
++	int i, k = 0;
+ 	int err = 0;
  
--	if (xdp_frame) {
-+	if (xdp_frame)
- 		xdp_return_frame(tx_swbd->xdp_frame);
--		tx_swbd->xdp_frame = NULL;
--	} else if (skb) {
-+	else if (skb)
- 		dev_kfree_skb_any(skb);
--		tx_swbd->skb = NULL;
--	}
-+
-+	/* Like enetc_clean_tx_ring(), scrub the swbd so that no
-+	 * stale state is inherited when it is reused during xmit.
-+	 */
-+	memset(tx_swbd, 0, sizeof(*tx_swbd));
+ 	tx_ring = priv->xdp_tx_ring[smp_processor_id()];
+@@ -1910,22 +1910,20 @@ int enetc_xdp_xmit(struct net_device *ndev, int num_frames,
+ 						    &xdp_redirect_arr[i]);
+ 			break;
+ 		}
+-
+-		xdp_tx_frm_cnt++;
+ 	}
+ 
+-	if (unlikely((flags & XDP_XMIT_FLUSH) || k != xdp_tx_frm_cnt))
++	if (unlikely((flags & XDP_XMIT_FLUSH) || (k && k < num_frames)))
+ 		enetc_update_tx_ring_tail(tx_ring);
+ 
+ 	enetc_unlock_mdio();
+ 
+ out:
+-	atomic_long_add(xdp_tx_frm_cnt, &tx_ring->stats.xdp_tx);
+-	if (unlikely(num_frames > xdp_tx_frm_cnt))
+-		atomic_long_add(num_frames - xdp_tx_frm_cnt,
++	atomic_long_add(k, &tx_ring->stats.xdp_tx);
++	if (unlikely(num_frames > k))
++		atomic_long_add(num_frames - k,
+ 				&tx_ring->stats.xdp_tx_drops);
+ 
+-	return err ?: xdp_tx_frm_cnt;
++	return err ?: k;
  }
+ EXPORT_SYMBOL_GPL(enetc_xdp_xmit);
  
- /* Let H/W know BD ring has been updated */
-@@ -882,7 +884,6 @@ static int enetc_lso_map_data(struct enetc_bdr *tx_ring, struct sk_buff *skb,
- 
- static int enetc_lso_hw_offload(struct enetc_bdr *tx_ring, struct sk_buff *skb)
- {
--	struct enetc_tx_swbd *tx_swbd;
- 	struct enetc_lso_t lso = {0};
- 	int err, i, count = 0;
- 
-@@ -906,13 +907,7 @@ static int enetc_lso_hw_offload(struct enetc_bdr *tx_ring, struct sk_buff *skb)
- 	return count;
- 
- dma_err:
--	do {
--		tx_swbd = &tx_ring->tx_swbd[i];
--		enetc_free_tx_frame(tx_ring, tx_swbd);
--		if (i == 0)
--			i = tx_ring->bd_count;
--		i--;
--	} while (--count);
-+	enetc_unwind_tx_frame(tx_ring, count, i);
- 
- 	return 0;
- }
 -- 
 2.34.1
 
