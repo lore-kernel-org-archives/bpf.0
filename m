@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584242;
-	b=VcOzzAp/Ns533qP3X9q9tM1So9nRT4bsBHxcUjRZNLTqaen2ZRtrp1LOvJJvcP+972C9
-	 SBWoVoK58GJS+WN5Fy8cpDddrL6cj1B7S7cRF1f0CEC9IheYxQZgz5v76Bfa6YwdGuVem
-	 ZK+Alm5W+nRajQ9mFVhShGd+66MOkiW+ERDW83XYy87xPg5sm16vRmz/CbyQwBWwkHSNy
-	 LVbiyht2eag/h7rYVPyZJI3tlt0qSfmI+XULssmznmcXgnGoKtV1XWmY1pl3FvJLg1VdQ
-	 K4vhVR6H/3EdsGQNeoTH5yRfMr5061nFx8dMLzW/ezYTeTdldFjr77J/IGMSnCVRu6A==
+	t=1798584695;
+	b=BZQD1Dixqqlg6Y4TbP3AfT19jtZPSNUSCGxgDxud8Dc6PJF4v/pxmK+Qw1w37hv1jaQm
+	 oIcnypDQG4fPCTGAHaY+nwUUTCG7AlP2gdaawyT8XogENdussQKY6p0Y7SD+Dm8w2p9GW
+	 b+sQ3nNFL+pd49gC5V5ZuLvqV3WaZac/zVmNcsIWLV4Df5zfoat5ov8jC29uWt658EozL
+	 b7c1oWrG3u3Xtkp8gcjbnPLZccAaJ2vhfAgwAK8PGi7NgMwcKghXOO/9vgFrG0ozTxzb/
+	 mubP8OJWNWXatM8sJFG9q+Kdcz4JbysvDAIaezXtV3BZJeJ9LO+Lka8tK9xczalqx7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584242;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YIiFpdWSfciKx/PLcvgGJNwrbTAfMwNgib1NQ3QVIkM=;
-	b=OO4fSGT1t5Wrnqh5iiMXI8EagE/uQJ2HOkc1ewCbX9w9a1KKWVRCzuWl/M3Pm85jKQeg
-	 QLH9Ry4DoSJ0zNqrro24/WZatnSNZgixijaxk+U0s3z5HKlNz18c18969gqB+1BekD4rS
-	 pFPZMbmqfpfAsr1stYR55G7+aTlxjidql2TrH4oijs0rpmDO1Wpo7jgduixLYbquXZCfu
-	 KLKKIB3kw6Ehf3q9gHn2135bnLGl90GyVlRWZnXDCOEBoQN/PNlsWArS+W93eGfk+m8Q8
-	 FnAZFaNEzGtSPWnrCDpGWzW0VbR3BqllMZGlONvjTbVsteM+HhMyxlQc5EF+pT/w72w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584695;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hUD2sboXxSVV7HiElUKOQmnptkNIWX+A9zBXcPKVPkQ=;
+	b=i4pZ4bEuuk4/Yp4VQY5Fn9dJETauvJUcGbonR2GXlIgFzcFp9Dz+hKDHL//6Vpqmtvdp
+	 4H/Pky+ubanGi+/ZmXO7MAVCH5U4dNJ2PPtbuksfg+/KctUbjAvBkkuY+RgRqIgfczPxk
+	 pZZoxNezF7gXIYNBW7CkZx3TOUIDj9NVJgPgZvO+JIRoObJV7oDogbwZQSC3BBZcbYVXQ
+	 x7Zis0cJkz3HTySq6nMew2awL+XI0yjNJjPFi5Csd5RVIYOj85x1QnRjIA9FTtrtR+XMa
+	 QdHea31B8OVmn8FZHH0CxISD9V1sCEl58RJiBaAhwZdn7ufFX4+jUCCmaM8e2IhwCgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNRAZEiy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMz3Sa8I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762EE606A31F
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 22:44:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B886606A31F;
+	Tue, 29 Dec 2026 22:51:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNRAZEiy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEF301F000D9;
-	Tue, 29 Dec 2026 22:44:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMz3Sa8I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83CC11F000DA;
+	Tue, 29 Dec 2026 22:51:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584242;
-	bh=YIiFpdWSfciKx/PLcvgGJNwrbTAfMwNgib1NQ3QVIkM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NNRAZEiyhF7LdBxLhJwcuGii7Ahh14w7MXpac/aMBrrorGy0AA9QTAvfmikZMhMRF
-	 oPqVs4ru3lIj9CGhAaXd8rotp1Nah/2R3ON95kvB4+ZlrF2fr9Q9AB5JrQoLhgImKE
-	 f3H9CyabigPzNxe+iaIUawb2q2Ty/bCFarH7lC/vdtg/D1nwWfz9L0oOQ1fXEsSAm2
-	 DTJ+Fd1BkNrqWqb3eyF8n9Xw6CIVNdLgukKm8GHr5Ef4yFXlYvwWUAWM2GJU7xWE7E
-	 /AWI/UoLchywlOHtyPcakFvyYYKv3wFGaacpf8hKrcWAw49a3iz4eO2PomLu3+Hy2e
-	 d+WZcsaw/8ZfQ==
-Message-ID: <sashiko-outbox-292141@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf 1/2] bpf, mips: Fix 64-bit shifts by the same
- register on MIPS32
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Utku Erol" <utkuerol71@gmail.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261229223714.1655609-2-utkuerol71@gmail.com>
-References: <20261229223714.1655609-1-utkuerol71@gmail.com>
- <20261229223714.1655609-2-utkuerol71@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798584695;
+	bh=hUD2sboXxSVV7HiElUKOQmnptkNIWX+A9zBXcPKVPkQ=;
+	h=From:Subject:Date:To:Cc;
+	b=jMz3Sa8I4VYHyOzJa8Es4oWW0EsCt4bplxmJlSLpAPjmdKCf+zBtk5rO87FP8+wjL
+	 Ij7TARNX5pwXubBgQA9mO3kIjjQK+4tZuGZXbiGdKcx/0gxPy8LisGqjz1WfMe3TYn
+	 hQIH7CpiBhQsigiVg8GWB06Laboq6u2Qx3rvuDPH1sEKpzrz4gDdGOG9ecChwuIB4H
+	 vbSprhX5rWiAuK/izhHT0zJQmPhWRle56XqL4Y0G6uKvUri5h4gp8mH29MjLqDiyjn
+	 yf72dopUv3TiRAyiCfyrblkTvtvsc/3SfuBjgTO1Dri574PtGrkAz6d+BTNNKkC5eJ
+	 4Qp7hI63JmBag==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH net 0/4] tcp: fix crashes when cloning a listener
+Date: Tue, 29 Dec 2026 23:51:03 +0100
+Message-Id: <20261229-net-tcp-ulp-listener-v1-0-ef9578898453@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,54 +53,73 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 22:44:01 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFc5NGsC/yWMwQqDMBAFf0XeuQu6WNH+SulB42q3SBqyUQTx3
+ 5u2xxmYOWASVQy34kCUTU3fPkN1KeCevZ+FdMwMLrmpmDvykii5QOsSaFFL4iVSy1N/bbtyrAd
+ GTkOUSfff9o5c4PGXtg4vcek7xHl+AMW6f259AAAA
+X-Change-ID: 20261229-net-tcp-ulp-listener-82fa5890d4b2
+To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+ Florian Westphal <fw@strlen.de>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org, 
+ Steffen Klassert <steffen.klassert@secunet.com>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ Sabrina Dubroca <sd@queasysnail.net>, Yonghong Song <yhs@fb.com>, 
+ Andrii Nakryiko <andriin@fb.com>, Martin KaFai Lau <kafai@fb.com>, 
+ Alexei Starovoitov <ast@kernel.org>, bpf@vger.kernel.org
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1708; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=2f0eKphrtrZSdnccg8AlIhpOjA3siSJePrdjp5tpIEg=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNLHMdHrydY/XKhInzJdfl7eyruN7VfXFJqN/erlfXJ
+ CR0O6m0o5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCLP1zMyvPMNk1CRFMrbvtLK
+ 6X3GxuJfxxfoR67c9XiaiHB1rOsuboZ/RuK79vPOdSsLWzOpjXdf1yZ1tjWnmLekNoi+mKbf/iu
+ eDwA=
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] bpf: emit_shift_r64() adds avoidable move instead of reordering
-  shifts
---
+A listener is cloned without its lock when accepting a connection: its
+ULP, or its congestion control, can be modified during the copy.
 
-commit 757ba302db645a24d1db2215a9b20a134c174202
-Author: Utku Erol <utkuerol71@gmail.com>
+- Patch 1: do not release the MPTCP context of the listener twice, when
+  its ULP has just been released. A fix for v5.7.
 
-bpf, mips: Fix 64-bit shifts by the same register on MIPS32
+- Patch 2: do not use a pointer to the ULP ops cleared in the middle of
+  the copy, when closing an MPTCP listener. A fix for v5.6.
 
-This commit copies the shift count to MIPS_R_T6 in emit_shift_r64() when
-src aliases lo(dst), preventing the low-word shift from overwriting the
-shift count before the high-word shift reads it.
+- Patch 3: refuse espintcp on a former listener: it might still be being
+  cloned, which this ULP doesn't support. A fix for v5.6.
 
-> diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp3=
-2.c
-> index 01f1fec7d9b7b..49b74c28b93ac 100644
-> --- a/arch/mips/net/bpf_jit_comp32.c
-> +++ b/arch/mips/net/bpf_jit_comp32.c
-> @@ -433,6 +433,12 @@ static void emit_shift_r64(struct jit_context *ctx,
->  	u8 t1 =3D MIPS_R_T8;
->  	u8 t2 =3D MIPS_R_T9;
-> =20
-> +	/* lo(dst) is written before the last use of src */
-> +	if (src =3D=3D lo(dst)) {
-> +		emit(ctx, move, MIPS_R_T6, src);
-> +		src =3D MIPS_R_T6;
-> +	}
-> +
->  	emit(ctx, andi, t1, src, 32);              /* t1 =3D src & 32          =
-*/
->  	emit(ctx, beqz, t1, 16);                   /* PC +=3D 16 if t1 =3D=3D 0=
-    */
->  	emit(ctx, nor, t2, src, MIPS_R_ZERO);      /* t2 =3D ~src (delay slot) =
-*/
+- Patch 4: similar to patch 2, but for the congestion control ops, when
+  switching from or to a BPF one. A fix for v5.6.
 
-[Severity: Low]
-Can emit_shift_r64() avoid this extra move and scratch register by
-shifting hi(dst) before lo(dst) in the shift < 32 paths?
+I initially wrote Patch 2 because I found this issue while validating
+a229aea7c95a ("mptcp: diag: do not dump a released subflow context"),
+but then Sashiko/Clashiko found other existing and related issues that
+seemed valid to me, so here are the suggested fixes.
 
-In BPF_LSH, BPF_RSH, and BPF_ARSH, the cross-word bits are already in t1
-before the word shifts run, and the shift >=3D 32 paths read src only once.
-Shifting hi(dst) before lo(dst) makes lo(dst) the last use of src without
-an extra move, MIPS_R_T6, or any change to the branch offsets.
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+---
+Matthieu Baerts (NGI0) (4):
+      mptcp: don't release the listener's context twice
+      tcp: ulp: fix torn ops when cloning a listener
+      tcp: ulp: deny espintcp on a former listener
+      tcp: fix torn CC ops when cloning a listener
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229223714.1655=
-609-1-utkuerol71@gmail.com?part=3D1
+ net/ipv4/inet_connection_sock.c |  6 ++++++
+ net/ipv4/tcp_ulp.c              |  7 +++++--
+ net/mptcp/subflow.c             | 16 +++++++++++++++-
+ 3 files changed, 26 insertions(+), 3 deletions(-)
+---
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git main
+change-id: 20261229-net-tcp-ulp-listener-82fa5890d4b2
+
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
