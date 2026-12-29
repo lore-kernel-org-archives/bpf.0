@@ -1,68 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584155;
-	b=FrHPEFQpwNLkudCqbI75YRQB/hubfvw9iNacmcOwQ0Z6aZXP4okcly8vhAJNkJA6vZL+
-	 4L/oRRP5a3PWU/bmFs25qJXti/w8MzW4Ae3jJ7bEGxzN2kEK62xAzuegre3atybVQd3lw
-	 UOgq9SpGFvvNpFjOIItZup2j9bGyLto+tagwsVeERLJX9Rg3m0PqjcHFSIWG3IZf1NqUr
-	 DUZeGZ54Bi+i0CYzAavE7CgjyCqsZQivm+B5ipUXXtNno75Fa6Tq0wMcL08mXzt1QwE+z
-	 TPUPjkTZllMB9aUlg4n6YYoYO145OAfAYS7SsRPsVUc3j94lSbvGJcW2cM1qn8tux7w==
+	t=1798584205;
+	b=f3zpsJotWejn2vwjbal1+dZaeRrAMeysQ/YxFxzT9lGVaGVGZYcPivFd3+LLnxZWEcKU
+	 /EiJMghslezqZzvAYdxPKa0vfiTCe3XbfImciney//DHvSh9QtlyeTu8Ct2FMpo49ZK4w
+	 LmraaAG96pOABzNm3N2r7a1mDfz/cy0/z3ajigkJnzS7B9ANHkVQRFWgJtGAcg/KuJ3EC
+	 HktxZQubhLZgeS+ajS2ans2tErdD9wTT2zRx88eume5Ym7ruOf8bmgj1yXlntMRqpZ7/N
+	 oFCBdgD1lnsc1l14cieThLv6R/a6B+M5NJr3qcsYHrXXFo2WFvlo4wZvRQA5huER8Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584155;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=H9SzbIYkC8kZpcO53VVw7mGbYAp5xraZoUVGl6gcbYA=;
-	b=RFlE0xj3Xfj7q47aFvm9nzkRonBctWV0OBdbn0JTiyjDHqslddUkP/t8FFCaCKyKgrRm
-	 mHryrhwiojT3jvSkkPyOHhhYJASVir+Q2Hb9ZKHXBbsk1+rIYPGuTfYHZZZcWkMBKWdmw
-	 RvvZ18076+GUL7vK4eZOioGhWEWLRqS+nCwzPuktPpUWS8PphoHu0FCbOdCn9peZ7u+MW
-	 UKUJCxxZg+eOoqBxknsY98RpzVofKBHXEX0Pfm7eHZwOl80Qkz7k8zLggiicP/OEo/mQK
-	 2p0t69wHq06uKfVZslLJ/uDK7SZIGrkrOge5I3Kwq1gC9QI8SPjIHVWYASGDQgf+dkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584205;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SWasWaTYM5nC34knHt9JFbecjxePj5IWUVJWZp13tTo=;
+	b=GZrHJecgSLqvtOUJrXbT5lzeCnY/P5SVvpItjuLiGxXVq3BhJjttj6Lk0GHTD/pRQnR8
+	 pvFc+PJ35olxPZn3iTsXtVdJhq6fFBM5Sh/NdyIbcoo+QqfudOvp5Jm8VuRS6oSCVjVmn
+	 306qs7BnrD0mMunMRGQQgbLvC/6wsNaEPqTA0mdOBZqVPogpinTE+39e0fTPx8cSmD0k6
+	 mIPkbOaZ5uZsroWfv5vVTihO7xdSLxd8FocKm+zr0ZKrZ12Myx0gNmUAXWGnpwa04Aoyz
+	 Ut6mpjg6cF/z81ZUeMNxSlDIegqRxattxtKkOU/R2s+3IdhKEHgR2dQDNwPqPqkSifA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=jdlwCYn8;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhQbK7CH;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F109606A31F;
-	Tue, 29 Dec 2026 22:42:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F109606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A16EB606A31F
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 22:43:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A16EB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=jdlwCYn8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=H9SzbIYkC8kZpcO53VVw7mGbYAp5xraZoUVGl6gcbYA=; b=jdlwCYn8rpWBPp8c6Ws5hSWohe
-	ChRHsQNXBmA3QilHALXPSCHB1JeJB0/P2/5kOef5/Yc6kx5BEzkK9hCKhyNX1Lnf+0gZCWtoquc5z
-	qvmbhS0phbdnBZ+Yn8bRI6E4i3Y68p/chr4zobCPjfTwrhJ6r+QKNkJhJiiUtcXGZj2w=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xiftd-007W5i-AR; Tue, 29 Dec 2026 23:42:21 +0100
-Date: Tue, 29 Dec 2026 23:42:21 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Minjun Choi <sbfmt06@gmail.com>
-Cc: Nikolay Aleksandrov <razor@blackwall.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-	Ido Schimmel <idosch@nvidia.com>, Jay Vosburgh <jv@jvosburgh.net>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	bridge@lists.linux.dev, bpf@vger.kernel.org
-Subject: Re: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for
- Ethernet devices
-Message-ID: <b768de97-473c-4e5b-9ab1-324bc57971d0@lunn.ch>
-References: <36937802-dad2-4386-abd3-ae6bda254f4d@lunn.ch>
- <20261229222317.472-1-sbfmt06@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhQbK7CH
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c599d98db65so830052866b.1
+        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 14:43:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798584203; x=1799189003; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SWasWaTYM5nC34knHt9JFbecjxePj5IWUVJWZp13tTo=;
+        b=lhQbK7CHGU7BwES1ySS5ng9Yx4kkVCdrYSxyt0LkI1uYfqVGwFr6WiP72ZY2fwCPtJ
+         A58TQQCZAAdULmnIqcUYbucCHJd9d8Qys3Ld3SeMQe6vI7Uww7OgSHDbmB6VMUmJXfJi
+         lD2+8d0Yzdd7NEDvDjVaicrM1X8e+vsVxSofArKqVgEPklaHQnn/O3VkWaL6+/7akSW1
+         IAmDoG8fpTzoES+C1oPU/Q9SPSaFLWGilOd49a4STYdT6CiIE5qfm+kZnDJUDdlGrAK1
+         d/Rt3avftFr+m5cv5atAZq17XXZgjE4xN7VRCAL4s7mOd/34JvjG68O6Yy3vZeuWTxtf
+         6FAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798584203; x=1799189003;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SWasWaTYM5nC34knHt9JFbecjxePj5IWUVJWZp13tTo=;
+        b=yDsFNg+EH7pfzfGxWA+T1RhZIwGkpTt4fhK2wZ/hKUoc/ef8QUY42b66jYfFPZaEfc
+         UNIl4TTYC8BxVwG12SOrCL0M3T6b90d6WAsTyzFPf/bOunpd8rdvDtOA5fTqU1EIvnm5
+         z0qxzc4trOxfxOgl7QZSfqBbFJ13IMcj1iIoqCrHxtmHUE9C5dsPPC1JczJ89Q6zG3ZX
+         bFzEXT4PDJDP2TY4qK/hFTrGbOmO0ci+300vazT7Rya+fjEQBOeiDNtRsPek3vZPitT0
+         uDYG9AS+mm+SfGMp7Go8cNVqIx2Lw0KfAfr71vLd8CIEcQQlIK/JqhKGyLgKML6PTjsv
+         diiA==
+X-Forwarded-Encrypted: i=1; AL+hErGuRS1086aOGLcWgixc3boAimVxnKqWwGBpCG9IdxadJZb/E4hh5CmRUTa03DqG0n65Je0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcp33K+P8/+GGM8UrGDn8FGW7v9zMwB2t8Mmz2hN4Y7MbrE95w
+	qqoTK9MRdWEbbwD9NyMv0R+rbplYr0bF05alpwa3F9+2e1uXeo2rBcOD
+X-Gm-Gg: AZFdTZcwSp0xAxQ0wvgemSeQ5W/KNQkJgup+SSPXew38aGDpAb3Y3fEycJmUxSVaeIE
+	0FBfoTsJk6EWeC7jz0kZYiEw37KYvrFkWMU2OI0Qh9/kzeYNHwxFJYMMfLSiOCy9f17pAF8R5md
+	n8wxb5riTa83BTWBI98TE3Q/v5BwsBRo2HagYV4SAmQ+kx7hR0IwH86fPs2TnsXDjLfvtNwdyoT
+	nO+YBrOE3zvw70ghHbIWGLoGeWUZX1IaYg4Gn1HGJgZNLU0+pspkyE2MXXxeRYSdbhJcZXQfd2p
+	RD504U2c7s292uO/vXU0inxlBBCpJkbE8Rok56riMFfA1k9XD6Mp42U7aphMBWedxwktkCxdok+
+	Wnp+gu8dXOy5a6+3sDvIcjV9IbQniMq+fqGFyy1iLDkiilHq6zf0cw7Tm8HtZ0ECghESvrMFijM
+	o5WwxHGuOkZsttXnEAUgq7g8oxWNKpvJBGmojwnykyUeyK+6CdquSz9n0UfZmos43MuI95GyAyV
+	06joXkRoy+0HDMrSac8XK6um4+zGsjdaiBemZk5x7zCTDfJI/JCHZAxwQKS6CwaYxbz7vbGYpue
+	SBgvvE7AcJOJXA0Ci/OCGd4xr4KYYdH5D8Z/cQ5xHScr33hgk8bD6CM6Jr150ytxwjR7lXU8oSB
+	XpP1RbDOYsciQnOiWXKWQ2dEqhZ/u7m8quAN9wOhX979kHli28KwxAb54Oo5d1mpuOaUnvbC6f/
+	tn80mkISFK38EdNZ/tF+Sg9/dU9UqA97F1yUzF86pm
+X-Received: by 2002:a17:907:b41d:b0:c59:a8e0:5280 with SMTP id a640c23a62f3a-c59ea82a182mr1305046566b.32.1798584202818;
+        Tue, 29 Dec 2026 14:43:22 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6326besm919317666b.50.2026.12.29.14.43.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 14:43:21 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: tsbogend@alpha.franken.de,
+	linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org
+Cc: mic@digikod.net,
+	bpf@vger.kernel.org,
+	paulburton@kernel.org,
+	will@kernel.org,
+	peterz@infradead.org,
+	boqun@kernel.org,
+	mark.rutland@arm.com,
+	gary@garyguo.net,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev,
+	Utku Erol <utkuerol71@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] MIPS: atomic: Fix truncated return value of atomic64_fetch_*()
+Date: Wed, 30 Dec 2026 01:43:15 +0300
+Message-Id: <20261229224315.1656672-1-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,53 +112,55 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229222317.472-1-sbfmt06@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 07:23:17AM +0900, Minjun Choi wrote:
-> On Tue, Dec 29, 2026 at 10:21:20PM +0100, Andrew Lunn wrote:
-> > A one time check in the control
-> > path vs a hot path check for every packet.
-> 
-> I tried it, as a test only: when a filter is added, compare the device types,
-> follow pop_eth and push_eth, and allow ifb. It is cheap and stops the simple
-> setups.
-> 
-> It can't be the only fix, because the bug is not only in one place and
-> act_mirred is only one way to it. The same packet breaks the bridge
-> (ebt_snat), bonding on receive and on transmit, and macsec on transmit. As an
-> unprivileged user in a new user and network namespace:
-> 
->                                                       with the check
->  mirred from a tunnel to a bridge port or a bond      rejected
->  pop_eth on the bridge port or on the bond itself     rejected
->  nft fwd from a tunnel to a bond (no act_mirred)      still crashes
->  mirred to a bridge port, filter in a shared block    still crashes
->  mirred to ifb, and from there to a bridge port       still crashes
-> 
-> nft fwd reads the target from a register, so it is not known when the rule is
-> added. A shared block has no device yet when the filter is added. With 2a)
-> none of these crash.
+On a mips64 kernel built with clang 20, Landlock domain IDs are wrong and
+its KUnit tests fail. The IDs start at 2^32 plus a random value, but the
+audit log shows, for example, domain=ffffffffac68650f. All IDs seen there
+in three boots were sign-extended 32-bit values. Over six boots, 3 to 6 of
+the 12 landlock_id tests failed; the number varies because the tests use
+random start values.
 
-My _guess_ is the bridge is used more in the hot path more than ntf
-fwd. So if we do need to add a hot path check it should be in ntf fwd.
+ATOMIC_FETCH_OP() declares its temporaries as int also when it generates
+the atomic64 functions, so atomic64_fetch_{add,sub,and,or,xor}() return
+only the low 32 bits of the old value, sign extended. The value in memory
+is correct. ATOMIC_OP_RETURN() uses the right type.
 
-Yes, we are playing wack-a-mole, but there is no point having correct
-code for a corner case which is unlikely if the fix makes all the
-normal cases slow.
+clang emits a sll for the conversion, which drops the high word. GCC 10
+happens to return the full register there: with the same config the tests
+pass and the IDs are correct. But GCC assumes the range of an int as well,
+and folds a comparison of the result with 2^32 to false. The path without
+LL/SC truncates with both compilers.
 
-> > Are the use cases you quote valid?
-> 
-> ifb: I think so. The packet only goes through its qdisc, and then back to the
-> device it came from. sqm-scripts, which OpenWrt uses, does this [1], for
-> example on pppoe-wan.
+Use the type passed to the macro.
 
-Does the qdisk look inside the frame? How does it know if there is a
-header? Some qdisk look for flows, so i assume they do look at the
-frame?
+Found using my test setup and fixed with AI assistance (Claude).
+With the fix, all 12 tests pass and the IDs are above 2^32 in three boots,
+with both compilers. The interpreter uses these functions for BPF_ATOMIC as
+well: with clang, 2160 cases of a BPF test of the 64-bit fetch operations
+returned a wrong value before, and none after. All tests were run under
+qemu-system-mips64el (malta).
 
-But lets consider PPPOE. What does the OE in PPPOE mean?
-When does the OE bit happen?
+Fixes: a38ee6bb14a4 ("MIPS: atomic: Use one macro to generate 32b & 64b functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+---
+ arch/mips/include/asm/atomic.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-	Andrew
+diff --git a/arch/mips/include/asm/atomic.h b/arch/mips/include/asm/atomic.h
+index ba188e77768b..9b246de2e2df 100644
+--- a/arch/mips/include/asm/atomic.h
++++ b/arch/mips/include/asm/atomic.h
+@@ -106,7 +106,7 @@ arch_##pfx##_##op##_return_relaxed(type i, pfx##_t * v)			\
+ static __inline__ type							\
+ arch_##pfx##_fetch_##op##_relaxed(type i, pfx##_t * v)			\
+ {									\
+-	int temp, result;						\
++	type temp, result;						\
+ 									\
+ 	if (!kernel_uses_llsc) {					\
+ 		unsigned long flags;					\
+-- 
+2.34.1
+
