@@ -1,48 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584708;
-	b=BIMxEcTk1BHzyzwqoCvihaAKNaN6JGFzNlEpXH8rq6A+0ii4686MM7XmaGH2BGpBZbSz
-	 qIwOvJ40lvsyfLMBotKMxzB/OVViqeJz8RLf4vxxagHuNZggQXWHZblZ3K+OABoGXGJF7
-	 2o+AJ2InZ2FXupGUveHoFs24XFbUcwXVDHBGRzOPvTcy/E8BVtUGqej+SrpaMoF2uZngk
-	 i+xcMVqd6L1nExV1o3d7sEhKbjgPf1xLbv0OC8MZaa/G/myFsNzzu/Hya31ITZnei+rwA
-	 ora9QuV99SYLJPKO/SZWL2jKh8gdodKcJLsxJvFnmMdviRpETCaPUQ5Ikwg4O34yUMQ==
+	t=1798584878;
+	b=TXqCVH9dhUXZzMCnz6/LskcQyRF9kerLjwsilXBB5DD51vj2SJB1NnVJXLGyjl1hPFcq
+	 J2eyGw0AZU8HLpRTxdllXczd4TDYeNRFhIB9TuSsezIvorSNx2gE8S3QOngUd0ZFfixCZ
+	 BS094/G+K4eYN/k3YYBxwJU8rL6HPNvhshg0wE9rYalf+vKy63jDExasqHI4BcEDCRI9X
+	 ya/jwAWvjBUlIW9vQP7kql+926xBsaduW/xs45yiovc9yaE0tagGcW77bZqC/8FXy8gKC
+	 Ec3GPpL7WbR5UJxYbUdDMo4+xFBYp7YoZy8k3fTgZg4gIopZyPOc4Du3wdyDQb/g1wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584708;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/9I2zZZXAxq5FIddKJkrmOVnv498DVCTyRYzGd5GR28=;
-	b=NvpLzGhm1C20A+kcIKK8VbV+J+8/xjsoLR1umPxDOJjjnHvEpBIje6zIN/1IL2Wbj0ZZ
-	 BMr2utzYAN5XKUxfW4qhfBmGzgWpwsTDFA36FY4vGqN5XtCNb3yjF/ChHEOXVFfNRPhmn
-	 WCkqanazKo3Zy98/tHwXWkZdeaqde/qqj10KyBZJ1J0v3f5GavSLNoH0ci01s4oyH5wwZ
-	 czsSHvgcF1ucHCuP10ausQDEV17ygNCcQQ1nC3Uofr40ZD+HR+3DP2ausEGNnr4f20Y3y
-	 ae3+Z3Pp9VXYQGOXweoM5xi6wpm1h8nFEnr+5i+XDslroUl+m5usCRIjpmM8IAZ+RSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584878;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=X5svHaPOjBXtheZnRq+Qc0ddKFUjren5iqQ/tzfpL0k=;
+	b=YWwA8VdQC+iSU8LX52Yv7K3BDxbZxTNHpdQOsWtftkldV9otxhaf0JiAigEWNkWniW+z
+	 DJkf7gAtwRmD0t9Zz16n04VMYcymd58fIGeQn7Fhcct9F4U31WbekZsGy0WHQepLkq3EQ
+	 Whjmcv6X0fFlZNuyWCOfv7et42Le29uG9Pps3TrRpsMjZOB+EMcm1k3OnHGrNVENcWysm
+	 QsW5VCwPjwXRA2hQGEIt81NNm62MQGUx93fg6r8klLyxNxSsCcJ+rPMMEwe+wpqBpy11g
+	 q86toLce1/F46uuKRDo2PmrN5G8xyEvIwaDKUf+gBVYgGe6JzCyYGqG2QVng9lkR4BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBxX0QY7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtVjeSQG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F449606A682;
-	Tue, 29 Dec 2026 22:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C03606A31F
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 22:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BBxX0QY7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 884601F000DC;
-	Tue, 29 Dec 2026 22:51:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtVjeSQG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD53D1F000D9;
+	Tue, 29 Dec 2026 22:54:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584707;
-	bh=/9I2zZZXAxq5FIddKJkrmOVnv498DVCTyRYzGd5GR28=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BBxX0QY7CfPkOAYt2TPDEv71Gqt6YLHLnhe3SfYeUL6Nza9/srDWorQmI3mVRyLV2
-	 6pAt+AIqwcEdV8uq0Mb1TFDchnHgAjmM6ndSovbr9m0mmXTibI79xgFt9QLfSkzKAS
-	 8Ot6Fsopgqns+wcI775qyqmdRmh5Ku98Q4KLJZ1/Mi5QXPWSYEO9VJKF6l4IlZc3gw
-	 w1LJMB4hp9TG7ZBxmvkrLpaY6Jl0vngzHn6/ZLsFxl3nPTuyl0QOFKGx0fu/e1MuBz
-	 gMMEThMBLvd1SkoZ1WktdrpzVMoO6Cih9vAhibQHLuj3CKUUFxItalRDAoa8kXMTVr
-	 E11Q81FLThFmg==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Tue, 29 Dec 2026 23:51:07 +0100
-Subject: [PATCH net 4/4] tcp: fix torn CC ops when cloning a listener
+	s=k20260515; t=1798584877;
+	bh=X5svHaPOjBXtheZnRq+Qc0ddKFUjren5iqQ/tzfpL0k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LtVjeSQG5FzvNgbEp8e4ZQqSf5mS4FoN3eGQsqK9Xxona07uOgJ+DpkI0T4/qBcGL
+	 Vq6hwaKXlA9RM1KNP0pdT/A0enJfW4lqFEDRNHdebL+CJ/VgQFo/6IY+2V07CHo/F+
+	 qwn5IPxz5OpwBsUrEylEwqOqu7WAfEB18glajT4bsi0/IWvtw0MCDEPE9bIfj2QYZj
+	 reZNmnOJOT3VgJf4T9vq8LfJP21JWf91mBNO2/E1PO7+TQOvhQbVe194/H88128AWb
+	 TLpqf/6U+79fn89oMGYdb1UsL4xj9ucr7e6zPzIdkzPmmgFApCNPuKL4bGawVto/bR
+	 ts2OGafl5B6PA==
+Message-ID: <sashiko-outbox-292150@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf 2/3] bpf, powerpc: Fix 64-bit right shifts by the
+ same register on PPC32
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Utku Erol" <utkuerol71@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261229224323.1656722-3-utkuerol71@gmail.com>
+References: <20261229224323.1656722-1-utkuerol71@gmail.com>
+ <20261229224323.1656722-3-utkuerol71@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -52,98 +61,57 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-net-tcp-ulp-listener-v1-4-ef9578898453@kernel.org>
-References: <20261229-net-tcp-ulp-listener-v1-0-ef9578898453@kernel.org>
-In-Reply-To: <20261229-net-tcp-ulp-listener-v1-0-ef9578898453@kernel.org>
-To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
- Florian Westphal <fw@strlen.de>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, stable@vger.kernel.org, 
- Yonghong Song <yhs@fb.com>, Andrii Nakryiko <andriin@fb.com>, 
- Martin KaFai Lau <kafai@fb.com>, Alexei Starovoitov <ast@kernel.org>, 
- bpf@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2877; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=9tksmqWNrsWEzes3+1fRSkNjWEgJMJxq4HqGyrcuc9s=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLJNLAtez6+Kv/zvSeSeuAbtU2fD6rjjau82n9nkKjPL2
- eRAWs3cjlIWBjEuBlkxRRbptsj8mc+reEu8/Cxg5rAygQxh4OIUgIloH2f475HJdMlxk73lAq09
- N5d/NjGbtkHyyGHl+eGL2h4v5cw4W8vwP6gwtvPQ7sbPui8SdqsqlTAmNd8NjjwhHcyv0641U/g
- 7PwA=
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+Date: Tue, 29 Dec 2026 22:54:37 +0000
 
-A listener is cloned without its lock when accepting a connection. Its
-congestion control can then be changed during the copy: the new socket
-can get one half of the pointer to the previous ops, and the other half
-from the new one. The kernel then crashes when using it.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf, powerpc: undocumented src2_reg_h fix in
+  bpf_jit_build_body()
+--
 
-The ops from the kernel image and its modules usually have the same
-upper half: this should only happen when switching from or to a BPF one,
-allocated dynamically.
+commit 507f8ab72b0fa7f75fbeb3442e2b9c7e0a2b5f22
+Author: Utku Erol <utkuerol71@gmail.com>
 
-To fix this, read this pointer from the listener again, in one go.
+> bpf, powerpc: Fix 64-bit right shifts by the same register on PPC32
+>
+> The 64-bit right shifts by register write the low word of dst before the
+> last use of the shift count. When dst and src are the same register, the
+> count is overwritten and the high word is shifted by a wrong amount. For
+> example, r1 >>=3D r1 with r1 =3D 0x5892c1e70000ffff gives 0x5892c1e700000=
+000
+> instead of 0.
+>
+> Write the low word after the last use of the count. The left shift
+> already does that.
+>
+> Found using my test setup and fixed with AI assistance (Claude).
+> Tested by comparing the JIT with the interpreter under qemu-system-ppc
+> (mac99) with BPF_JIT_ALWAYS_ON=3Dn, over three boots each: 105 test cases
+> gave a different result than the interpreter before, and none after.
+>
+> Fixes: 51c66ad849a7 ("powerpc/bpf: Implement extended BPF on PPC32")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Utku Erol <utkuerol71@gmail.com>
 
-This issue has been found by an AI code review agent (Clashiko), while
-reviewing a similar fix for the ULP ops, and confirmed with a debug
-patch registering a congestion control allocated dynamically, as with
-BPF. A listener was switching between it and Reno in a loop, while
-clients were connecting to it:
+[Severity: Low]
+In bpf_jit_build_body(), the BPF_ALU64 | BPF_RSH | BPF_X case also changes
+PPC_RAW_SRW(tmp_reg, dst_reg_h, tmp_reg) to read src2_reg_h instead of
+dst_reg_h.
 
-  BUG: unable to handle page fault for address: ffffffff02992af0
-  Oops: Oops: 0000 [#1] SMP NOPTI
-  RIP: 0010:tcp_ca_openreq_child (include/linux/bpf.h:2497 net/ipv4/tcp_minisocks.c:524)
-  Call Trace:
-   <IRQ>
-   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1781)
-   tcp_check_req (net/ipv4/tcp_minisocks.c:942)
-   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2228)
-   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207 (discriminator 2))
-   (...)
+That fixes a separate bug for three-operand fused shifts (such as
+r1 =3D r2; r1 >>=3D r3) where src2_reg_h differs from dst_reg_h, causing sh=
+ifts
+by 32 or more to shift a stale dst_reg_h.
 
-Note for the backports: before commit 55250b83b02a ("inet: reduce
-inet_csk_clone_lock() indent level"), in v6.15, this code was in a
-nested block: the new lines have to be added just after the call to
-inet_sk_set_state(), with one more tab.
+Commit c88da29b4d2c ("powerpc/bpf/32: introduce a second source register for
+ALU operations") missed updating that operand, and commit 19daf0aef84f
+("powerpc/bpf/32: perform three operands ALU operations") exposed it.
 
-Fixes: 0baf26b0fcd7 ("bpf: tcp: Support tcp_congestion_ops in bpf")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
-Cc: Yonghong Song <yhs@fb.com>
-Cc: Andrii Nakryiko <andriin@fb.com>
-Cc: Martin KaFai Lau <kafai@fb.com>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: bpf@vger.kernel.org
+Should the commit message mention this second fix and include:
 
-Note: a BPF program attached to the inet_csk_clone LSM hook can set the
-CC of the new socket before tcp_ca_openreq_child(): a reference which
-has not been taken yet is then released. This is not new, and not linked
-to a listener modified during the copy.
----
- net/ipv4/inet_connection_sock.c | 3 +++
- 1 file changed, 3 insertions(+)
+  Fixes: c88da29b4d2c ("powerpc/bpf/32: introduce a second source register =
+for ALU operations")
 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index d4185f561d3b..07bc242c8833 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1267,6 +1267,9 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
- 	newicsk->unhashed_state = 0;
- 	inet_sk_set_state(newsk, TCP_SYN_RECV);
- 
-+	/* the CC of the listener might have been changed during the copy */
-+	newicsk->icsk_ca_ops = READ_ONCE(inet_csk(sk)->icsk_ca_ops);
-+
- 	/* a closing listener might have cleared its ops during the copy */
- 	if (newicsk->icsk_ulp_ops)
- 		newicsk->icsk_ulp_ops = READ_ONCE(inet_csk(sk)->icsk_ulp_ops);
-
--- 
-2.55.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229224323.1656=
+722-1-utkuerol71@gmail.com?part=3D2
