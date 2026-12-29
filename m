@@ -1,61 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798558147;
-	b=KbZW8qwWQynF2iy62Y781O6WZ4A6mfAZtPPkLYhjLipxp0cv+1o442az/HxoS0ZOaEGb
-	 GXq0/NmBSX4mvZFMPDyBnbk6MFEyILZa9aa3xkMHVX4aywry9AFZhjveGN3frfvaRfQ2D
-	 Rm2wf8TA7U+x6oYA/x6qGX6QTVdZGIZ0U05w7He2NA7VbwA9va+GbRFliQ0lGu3cCoRZD
-	 SemoybNpNVaJFVvLXf5mhiBIlo8THfcZMakRNWbJ7FAyKBx2MxmTLNMo735/xwsPOBlBF
-	 1mYnzFVbl6oVUpsuUalG2YFLLMPLYQjbAXwjV3EOVfxIVSDY+29i6gNHarWMn6iNXJw==
+	t=1798559225;
+	b=0FmUqf/USOkwcsOvgv9cE4fFb/IJulKyabub72/37l0sk5tVM78133OY0efgxlltwXNi
+	 m6av10czib7KmQdEztWF3k/DC7t1X2JtBpiTL7RdAYyu7csE1ADFWVVCn4ZnuaY82VyNy
+	 tS+RGQoMBjbrBvFKKZHsm5Y/GZcKMpGBjDLcHdblV0jYknw0338fCBbEgFbvtjTl9VYAn
+	 DQXhl1HOzoN7NXQM3u5NLdfxuwtk3O6BbkEKrD6D1vO16R+e8nFuTbNIXkJMjYET9qAgY
+	 Tl37ZnF4X6WRGJvNS8NhLs7XwJ9O6oWbvgzBLRLASySb9nufUGK4YmXpxl0XzPxwJhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798558147;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YmroQ/TtKArBAICvBiXxnONJiRYTMqzq3T3Nj/yadWA=;
-	b=B8PI9Npzo1mAcmOLkZQTFK1HsZ6r3lLUOQYiUjzujzehUrsD56lPEumhPvb1qAbrGMf3
-	 Ip4anhOS1SwOn/e59M4mEI1WbJeNLed0W8CHjL24n6zuDtw97M09J9exYmG/VL/QaNL1o
-	 oQeJ+buSKmF3cIhUCxLKlobWlKOQObAWr1yycHl7VNuYI6VC6xrPJcwW3vMiboO2pM2Z/
-	 NK/wVT04ZNjt37BuFtLCHW7ca2F7YoppD4F/BUJk3wFuwYILtFqXTxcnnUI3p/8SuucQa
-	 Y1vxU2DWNPiugHcdJe//IqN6w+ijX6bNV7c/AEBmDlU/ZvRx/+FV80aPLayTipJm+iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559225;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ObWXfexoJzrDb7u1lx+eR+PS7zzy2IQoWWerCS/CvuI=;
+	b=PihIbUYterINSUtW3ulWzxQatIv852NXa/a6hedrryv4mibW86b+ROe/F7qVt+35F7Ba
+	 n2JzRSFLl+AtTmECn+ELcltrHQkHKLQ9cC3xJ9tNuAZii/zZSQlHTKfZIplEndSvrSXGm
+	 C6WUj0ixyIUDdkr1cLm/rqQVPbo/pc63aymoMBWuUzQHe0f9bM/75UXXIp1my9i7VXMYA
+	 QOSA/pydr7exw+oupCrVkhZtgOeVYXcjb4dTZecXSWPtAN+hMcuLdW50OJFNnxR4WXgfl
+	 A4bAykGXpVGqTuoUSoQNpnieQmE739SknxIBLN6xXwl3f3JeVzr6P5Q01qI6hHYhSnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8Lplike;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Z9b7uDh5;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C11606A31F;
-	Tue, 29 Dec 2026 15:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D3F0606A683
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 15:47:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D3F0606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8Lplike
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292D61F000DA;
-	Tue, 29 Dec 2026 15:29:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798558146;
-	bh=YmroQ/TtKArBAICvBiXxnONJiRYTMqzq3T3Nj/yadWA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=d8Lplike7XARj/Vvf2eYVpKcUUutA8e6CGwkk7PufSQgsYJrje2cjrBQYP4NjK1uJ
-	 nYLUEMHnh2yx0JGWqckkjZ3FPNQFwIGc6QTYbhsXxrO8YWqupKmBTXyUZWNVo/KjQS
-	 72ZK9CFO/S6EnutXn/65kkxkjD1pjTh8nwedYIE6A6+gpWcUApO/JEJv80CxuZGhPN
-	 x4qE90jMNNLyFV2vAEASn8ZoGTdpiJtsJyor9qAP3BeUR+lSmEqjyp+vKbiARh/toi
-	 uYI9hVEIuRjK/F60ASYb8iuFf3Kx1WsajwA91F3T98Vf0Tku2u0xuyo+KgQVD7BUdt
-	 beVTabPMaURqg==
-Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
- netlink policy
-From: netdev-bot+sashiko@kernel.org
-To: bestswngs@gmail.com
-Cc: daniel@iogearbox.net, razor@blackwall.org, idosch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, bpf@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
- stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
-Date: Tue, 29 Dec 2026 15:29:05 +0000
-Message-ID: <179855814569.2435140.6550107355122681933@kernel.org>
-In-Reply-To: <20261227092827.19088-2-bestswngs@gmail.com>
-References: <20261227092827.19088-2-bestswngs@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Z9b7uDh5
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so51395025e9.3
+        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 07:47:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798559222; x=1799164022; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ObWXfexoJzrDb7u1lx+eR+PS7zzy2IQoWWerCS/CvuI=;
+        b=Z9b7uDh5LqcgMkzdil12V1pA/e0KGtNadnNAVFDb2zJSICP7H+iUCS3w13HwRQjtlm
+         JHS9l8J/v/Dgz6wiQ/o9OkDUYYmKGj5yeVfxw0z8mNmu4Yi7olYM/RBILRr8uSuFwU8G
+         X28LV83ht/gmcDux9rYnnSnF491LMflpeFQgyWeNlvvpIRvggmgrKfWroolobJwkDL4D
+         r8zHBKThE95q1dCFTTeTuuxUITjPzcvKXBwnq096k2h0qasaSGJ4eOdk5zEXtSNr3Sht
+         9HVEF5hYeAlO9ywEfon+18F0yRi8P9Ik11nwLhDHAIf4r2Oo6sd48dg6nI8lkZo1YgUW
+         skug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798559222; x=1799164022;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ObWXfexoJzrDb7u1lx+eR+PS7zzy2IQoWWerCS/CvuI=;
+        b=wMVZF9iyViweuWu6w3+jYYgBQIkWlO0/qJx4TW1e3EYTdtJZN2dvvhmczST0TrX+63
+         uPP90TTFPaRYMvt3iHT742qwWGy7PmrV7uT7zmzmpvOdlkuWL3hcQ+rm/RpWY59Vfape
+         VW/abHA2P6F112wb6qfg/yBWfPmanV2F7r9dtc6tLtkVmGBMUeEwCAdh/qLwduCKUsOl
+         b8QbCsJaY6oLFVYIYAS1NXhCYiPzAMqFZaxbh4lyAgWb+DsWf1jlkjVaIwXhDs37BGu7
+         0UNwSWTnDBSOZdBNVeDu2r5Nupd6IPil86blDaT7Q/ikcVteHKgkGrwvwOwblYkJaLwc
+         mpQA==
+X-Forwarded-Encrypted: i=1; AL+hErEQDN7dSuKuuvkYDkT4m2/P93ByF0KFK6KljVPG0CQxV7b/fshPt1YmZFx6k8SDOBmT1Oc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwpgj/WWCDhzXmxO8wSiIxRYz9y1e8AqugslomgI69H4dmHMRl
+	r55MoS8byorfbttI/OkKQXS7w5nXq0dK5kLFvHArot66L1lnpV+xBDxd56oKCEU88nZfENAX0/4
+	MSzuqQZ0=
+X-Gm-Gg: AZFdTZc8azb2CarKdQRZ0dERBwRKieiPXe7JKVmfM3BHmZeJL49VHafvdIm3Rj7Uzjs
+	mQX6F5VPy8ojSvcJPpU2GScvskPbouGl0rwqEwyhpE4+TDpFVTW5tzlktvJQnk0nZC31+WKv1aI
+	/WrPbfxWgtC+ZTFHDPgVYjcE+hGAQuwMtLzAZ/kCH9yGtTNwPPbaR35Kx8mrCXIrBIkubAy/V79
+	j7yP1MILjmvy/heC3ORijoqpuMwqdBqj4Lx/Orx79kXmxZL87JhPEgvJzFpDZbUDKDTi0wwKNFQ
+	UW89WsG7LtwcgX2F1uSw8YGSPc/Ix0rVri2B7HLVnuyQq9ViwmiRpJfhXROtSmIGKx+U/niPtpc
+	LDUhvEUL0BE3XqxTOP1xuZQS//+TVvJQB5Zn+bzd/+7/K4Kz0S0sMp1l6Psy+O4XeLjtPGXtjXQ
+	B1Y3FReWLHgIRvlWGAySeH7WeYmNSVjjO7pqHmerTutFTLGXFs0WExJk71/S5N6O/x3OXmxUdjq
+	fFELHy2C5Qf0sbSE6ywNq8Qh/Ph2uFDl0mgGeN7jkrwpHJI0UhLR8/Yz2BFDf9YQ1nn+cIN7IBp
+	TuyQ1UCeMbBaKGcxjnP3x+LF6r4hczsRRJctmZq6LWu78B4miwLFnDN7OcDLCQoHhhkjpSuBIpy
+	oS2U4jLmNSr4=
+X-Received: by 2002:a05:600c:a06:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bdcf8b5dc6mr351610685e9.24.1798559222489;
+        Tue, 29 Dec 2026 07:47:02 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm648015295e9.7.2026.12.29.07.47.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 07:47:02 -0800 (PST)
+Message-ID: <0eaf9ad0-4add-4bd5-a652-acc454029f6a@suse.com>
+Date: Tue, 29 Dec 2026 16:47:01 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,180 +94,85 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] kbuild: Regenerate module BTF when the link command
+ changes
+To: Sasha Levin <sashal@kernel.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ linux-kbuild@vger.kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261227010906.3143020-1-sashal@kernel.org>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261227010906.3143020-1-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On 12/27/26 2:09 AM, Sasha Levin wrote:
+> A module is relinked when one of its prerequisites is newer or when the
+> link command has changed. BTF generation follows the link, but it only
+> looks for newer prerequisites. A relink that happens just because the
+> command changed leaves the module without its .BTF section:
+> 
+>   $ make V=2 modules
+>   $ make V=2 modules LDFLAGS_MODULE=--no-warn-rwx-segments
+>     LD [M]  lib/tests/lineinfo_kunit_test.ko - due to command line change
+> 
+> An external module loses .BTF and .BTF.base in the same way, also when
+> a configuration option changes nothing but the link command. The build
+> does not report this, and the module then loads without its BTF.
+> 
+> Use the condition of if_changed for the BTF step as well. An unchanged
+> rebuild still runs neither step, and a newer vmlinux still regenerates
+> the BTF of in-tree modules.
+> 
+> Fixes: 5f9ae91f7c0d ("kbuild: Build kernel module BTFs if BTF is enabled and pahole supports it")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>  scripts/Makefile.modfinal | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
+> index 458b56620ce70..e1692fe94c175 100644
+> --- a/scripts/Makefile.modfinal
+> +++ b/scripts/Makefile.modfinal
+> @@ -120,7 +120,7 @@ endif
+>  %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
+>  	+$(call if_changed,ld_ko_o)
+>  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
+> -	+$(if $(newer-prereqs),$(call cmd,btf_ko))
+> +	+$(if $(call if-changed-cond,ld_ko_o),$(call cmd,btf_ko))
+>  endif
+>  	+$(call cmd,check_tracepoint)
+>  
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
+Two other issues are that the BTF step isn't rerun when btf_ko changes
+and that %.ko is missing a dependency on scripts/gen-btf.sh. The latter
+is trivial to fix but the former would require extending if_changed to
+handle multiple commands in some form, which I'm not sure is desirable.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+With the addition of kallsyms-lineinfo support, which overrides
+cmd_ld_ko_o in a unusual way, it may be worth reworking this
+%.ko rule.
 
-New issues:
-- [High] The fix caps headroom only when it is supplied through
-  IFLA_NETKIT_HEADROOM at device creation.
-- [Low] The commit message says an unbounded tailroom "forces up to 64
-  KiB of tailroom reservation on every locally generated skb".
-- [Low] netkit_policy now rejects IFLA_NETKIT_HEADROOM and
-  IFLA_NETKIT_TAILROOM values above 1024, but the netlink spec was not…
+One approach would be to also move the gen-btf.sh invocation into
+cmd_ld_ko_o. The disadvantage is that the build output would then show
+only a single "LD [M]" line, hiding all the steps needed to link and
+post-process a module. This might be acceptable, but it would be
+somewhat misleading and inconsistent with the output for linking
+vmlinux.
 
---
-
-netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
-
-This commit caps IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes
-through NLA_POLICY_MAX() in netkit_policy. The goal is to stop an oversized
-needed_headroom from truncating skb->network_header, which leads to an out of
-bounds link-layer header write in neigh_resolve_output().
-
-> IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
-> U16_MAX and store it directly in dev->needed_headroom and
-> dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
-> tailroom reservation on every locally generated skb, and when
-
-[Severity: Low]
-This isn't a bug in the code, but is "every locally generated skb" accurate
-here?
-
-The common IPv4 datagram path, __ip_append_data() in net/ipv4/ip_output.c,
-does not read dev->needed_tailroom. It sizes the allocation from
-LL_RESERVED_SPACE(), the extension header length and the dst trailer length:
-
-	alloc_extra = hh_len + 15;
-	alloc_extra += exthdrlen;
-	...
-		alloc_extra += rt->dst.trailer_len;
-
-dst_init() in net/core/dst.c sets trailer_len to 0, and only the xfrm bundle
-code later sets it to something else, based on the xfrm state.
-
-The cost applies to paths that do read dev->needed_tailroom, such as
-raw_send_hdrinc() in net/ipv4/raw.c, ARP, IGMP and AF_PACKET.
-
-Would "on locally generated skbs in paths that honor dev->needed_tailroom" be
-more precise?
-
-> LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
-> IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
-> skb_reset_network_header() truncates the 16-bit skb->network_header
-> offset and leaves skb_network_offset(skb) negative (-65536).
-
-[ ... ]
-
-> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-> index 0753c0b531c61..edc07d646e1ed 100644
-> --- a/drivers/net/netkit.c
-> +++ b/drivers/net/netkit.c
-
-[ ... ]
-
-> @@ -1254,8 +1257,8 @@ static const struct nla_policy netkit_policy[IFLA_NETKIT_MAX + 1] = {
->  	[IFLA_NETKIT_MODE]		= NLA_POLICY_MAX(NLA_U32, NETKIT_L3),
->  	[IFLA_NETKIT_POLICY]		= { .type = NLA_U32 },
->  	[IFLA_NETKIT_PEER_POLICY]	= { .type = NLA_U32 },
-> -	[IFLA_NETKIT_HEADROOM]		= { .type = NLA_U16 },
-> -	[IFLA_NETKIT_TAILROOM]		= { .type = NLA_U16 },
-> +	[IFLA_NETKIT_HEADROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_HEADROOM_MAX),
-
-[Severity: High]
-Can needed_headroom still grow past NETKIT_HEADROOM_MAX through
-netkit_set_headroom()? The policy only covers values supplied through the
-netlink attribute, while the ndo_set_rx_headroom callback has no upper bound:
-
-drivers/net/netkit.c:netkit_set_headroom() {
-	...
-	if (headroom < 0)
-		headroom = NET_SKB_PAD;
-	...
-		headroom = max(nk->headroom, nk2->headroom);
-
-		peer->needed_headroom = headroom;
-		dev->needed_headroom = headroom;
-	...
-}
-
-The bridge calls this through br_add_if()->update_headroom() with the largest
-headroom among its ports, and OVS does the same in ovs_update_headroom().
-
->From reading the code (this was not reproduced at runtime), one L2 netkit pair
-nk0a/nk0b looks sufficient to ratchet the value up:
-
-  1. enslave nk0a to br0
-  2. create a vxlan device on top of nk0b
-  3. enslave the vxlan device to br0
-  4. repeat steps 2 and 3 with a new vxlan device
-
-In step 2, vxlan_config_apply() in drivers/net/vxlan/vxlan_core.c adds to the
-lower device's value without a limit:
-
-	needed_headroom = lowerdev->hard_header_len;
-	needed_headroom += lowerdev->needed_headroom;
-	...
-	needed_headroom += vxlan_headroom(flags);
-
-For IPv4 that is 64 bytes more than nk0b. In step 3 the bridge pushes the
-result into nk0a, and netkit_set_headroom() copies it to the peer nk0b, so
-each round raises nk0b by 64. vlan_dev_init() allows steps of 4 in the same
-way, and macsec_set_head_tail_room() also adds to the lower device's headroom.
-
-Older vxlan devices can be deleted along the way. del_nbp() in
-net/bridge/br_if.c only recalculates the headroom when the removed port holds
-the current maximum:
-
-	if (netdev_get_fwd_headroom(dev) == br->dev->needed_headroom)
-		update_headroom(br, get_max_headroom(br));
-
-Once nk0b's needed_headroom reaches 65506 or more, LL_RESERVED_SPACE(nk0b) is
-at least 65536. For example, starting from an allowed value of 40, 1023 rounds
-give 65512.
-
-Isn't that the same condition the commit message describes, where
-skb->network_header is truncated, skb_network_offset() goes negative and
-neigh_resolve_output() moves skb->data out of bounds before
-dev_hard_header() writes the link-layer header?
-
-	__skb_pull(skb, skb_network_offset(skb));
-
-The steps are link creation and bridge enslavement, so they need the same
-userns CAP_NET_ADMIN as the original trigger.
-
-As a side effect, netkit_fill_info() reports dev->needed_headroom as
-IFLA_NETKIT_HEADROOM, so a dump can return a value that the new policy would
-reject as input.
-
-Should netkit_set_headroom() clamp the value as well, or should an over-large
-offset be rejected where it is consumed?
-
-> +	[IFLA_NETKIT_TAILROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_TAILROOM_MAX),
-
-[Severity: Low]
-Should the netlink spec be updated along with these two policy entries?
-
-In Documentation/netlink/specs/rt-link.yaml, linkinfo-netkit-attrs still
-describes both attributes as plain u16 with no maximum:
-
-      -
-        name: headroom
-        type: u16
-      -
-        name: tailroom
-        type: u16
-
-A client that follows the spec and sends headroom=2048 in RTM_NEWLINK is now
-rejected, and the published description does not explain why.
-NETKIT_HEADROOM_MAX and NETKIT_TAILROOM_MAX are private to
-drivers/net/netkit.c, so the limit is not visible in
-include/uapi/linux/if_link.h either.
-
-Could a "checks: max: 1024" entry be added to both attributes, similar to what
-the same file already does for txqlen?
-
->  	[IFLA_NETKIT_SCRUB]		= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
-
-[ ... ]
+A better approach might be to introduce scripts/link-mod.sh to link
+modules, mirroring scripts/link-vmlinux.sh. A shell script offers more
+control over how modules are built than trying to express the same logic
+in makefiles. It also makes it possible to keep separate info lines for
+the different steps. At the makefile level, it would then be recorded
+that modules should be relinked if scripts/link-mod.sh or any of its
+dependencies (gen_lineinfo, gen-btf.sh) change.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227092827.19088-2-bestswngs%40gmail.com
+Cheers,
+Petr
