@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.208
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571186;
-	b=yBMnmXrcJOroCBxgrBDWhmFxM/1udsWUeAUi8HWp+C4MAE40Sh8mEHiaLiLCJm/Ildk4
-	 bWaMrb1R/3AdflCZyX5wq3Q7vQ+npmCdWC9frvxxcM9fowwut4WSvMkblvC7LVt2y33bA
-	 z+srZ2r4P5z9a4eRs+fgu4R2ADg6winsLeMJNxEStiC5B4BeYp9+hknk60y9iTxSARWuP
-	 R+axqlX8tEmKWJuO5fTOUcszKAgMhIpziriRGg55ioBPNAjOlrmElQhqir4X86gXpj73F
-	 X0iCw6HLaiyyPKxTfbXsZnKLy52z6AmFFZVyBq7lGZzDfT1+5RNb8rpvm6wISNRBELQ==
+	t=1798571207;
+	b=dk5DhlY0j09u7E4S3Mm4Ty5i+0FRs01guDC8eklqfYZCdSbC2chV3bZDERJdjaj4NOug
+	 U9qfcxnaJ5pXTEH+vZqgCG/eeC8EdU+qCHyq6n5RFG1/5TFKe1zLN9APSXmYYju52wcPN
+	 n3VgcYlvDUSmM37TLEqF4LByLScC3KDFgl73SlLk67jM3gitw+X2l7hWaSWj9ybJIrwwS
+	 ksm41bM4oS8NgbmczYj3DP+XDfGRIJqFejphsudSD/B1dNxzSdI0eVNbPWbDJuP1yDANw
+	 qI4IVFCtD5i0G8toCYbtkI86xX8rerIFfnAb+9B1/Uqir7MbLDa+Ofu9b0SQQMALcIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571207;
 	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-Authenticated-Id;
-	bh=Ln0Q9btdCaLk0YrTtsgu7MlLCmD1ZsfJWlm9kHk1+V0=;
-	b=Meeb/42hQ4kVdlbC6Yp3vSWp+c9uF4KPv98S0zD6ZOwiNlXSJh3oYXFsAD+CaCJwjvYO
-	 K7EiuRRg+fCE/3qcf+lCnidzyV/DzpO5irfTlN2JcelZy4jltgyFB5Bj4i7oUxJSzYTu1
-	 dlA/iL+W7mEQtZ2heRvwGVIDFlMsykInwg/AdGNGaJmuwLbmXuaFGWKkg1en9sZxjC82e
-	 0FRjE+zh6PoHfa4F2PjQBMF94YHcPf31TXXjQ2C2AjceP19FPHSp6/fXPMpwyM+cnRo6B
-	 ffd7RR2xZcvwcohBTb71hCAePG+3LeZi7TKn+4w4im7c7NIc1DT2ArvwmNf+25HYcIw==
+	bh=+IWMwlZRXG4sO8/5z2yUVx2BYDktUcNsyUGPw5nexcU=;
+	b=XJu+dye3LliCQo8wQvk5FgE2XYAAj9MjccLsX64huqqzasfWtBE71A30QsAJ6bccWAW2
+	 1hamDkxy5frJBuOAoOC646cdNkwhBMF7ctv4kCUSmMkfe5Hggw6kPBwPCXNY3Z1dbBW/H
+	 VFTr+yuADYHscnlvqBw0Y1+mbpppcswN+aT2RuiZuRDgawjE15jVfsG9S7DYOSZgZCbS5
+	 IrWgr0LMKlmgdDgyDHW85/zlEYcTUjhNIwCVatH+sxMfw7OszI/OowEKz+W2ajVkMuXdn
+	 rnqHMlzl6hTzF48rUyitnN6JrmWDOE4UjWJ4d6kfnCaKt76ERWtc3tVw9xA53ea+s6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=devling.xyz;
 	spf=pass smtp.mailfrom=devling.xyz;
-	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=Q+70no1P;
-	arc=none smtp.remote-ip=136.175.108.211
-Received: from mail-108-mta211.mxroute.com (mail-108-mta211.mxroute.com [136.175.108.211])
+	dkim=pass header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=L7B4vbB4;
+	arc=none smtp.remote-ip=136.175.108.208
+Received: from mail-108-mta208.mxroute.com (mail-108-mta208.mxroute.com [136.175.108.208])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAABA606A31F
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 19:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAABA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0DBD606A684
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 19:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0DBD606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=devling.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=Q+70no1P
+	dkim=pass (2048-bit key) header.d=devling.xyz header.i=@devling.xyz header.a=rsa-sha256 header.s=x header.b=L7B4vbB4
 Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
  (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta211.mxroute.com (ZoneMTA) with ESMTPSA id 1a2c33229fa000b42b.01d
+ by mail-108-mta208.mxroute.com (ZoneMTA) with ESMTPSA id 1a2c3327df7000b42b.01d
  for <bpf@vger.kernel.org>
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 29 Dec 2026 19:06:14 +0000
-X-Zone-Loop: fb9a85c87f29d08c9ed1455984283fb5da272603dd04
-Received: by filter007.mxroute.com (Postfix) id 4jzN374q8bzWZgj;
-	Tue, 29 Dec 2026 19:06:11 +0000 (UTC)
+ Tue, 29 Dec 2026 19:06:35 +0000
+X-Zone-Loop: 65b5e3543ecaf4de3868ca054b1f6a1778fee9b0ccbc
+Received: by filter007.mxroute.com (Postfix) id 4jzN3b1hJxzWZpn;
+	Tue, 29 Dec 2026 19:06:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=devling.xyz
 	; s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
 	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=Ln0Q9btdCaLk0YrTtsgu7MlLCmD1ZsfJWlm9kHk1+V0=; b=Q+70no
-	1Pu+YwHSvUaW4v1MpJPesbB8gURNEOaQBrShzuDOwt4bzjoXvwS4j2syPVG8DrY/JwIvJeJaD4RD2
-	P6ilREPlxAyojR5TEEchXrCMuRZ5rMcRJ+u8CsnpPaA/8BEsSjzxXl2XwqODMv01vBhbCXQaPF6pJ
-	k/jMVk1C5WVxy+cgupnW3GD7tpMwG/xt2SPt37gOfWAkcGxPbC2zI9kOK1pImVat4tMfH72+netJa
-	R2YDW7gg9yv0uPz7AYIrpXL0B2luSMTx/mbiH3jmvN/IFHcZhKFG1R5jJEPhZiIcs3K6pyhFtjxrg
-	3mjEYOUidmJxVIsUFVcDdyYsKofw==;
+	:Resent-Message-ID; bh=+IWMwlZRXG4sO8/5z2yUVx2BYDktUcNsyUGPw5nexcU=; b=L7B4vb
+	B4z91XKjm7xSEdazgnpHIyr5gZJeJI5ZHmFRZoAitm7crHcFr0LCwOycC1VLPleeo3wJuyKaz3ZcL
+	jH1mcYWEWoJt54gLrDDRfCYn2dK9ZkFJPrdYP/77xtxtFxOhyveKtWBeS8b32lEb9Z+vA8AQ6mBzI
+	VUfZHk0xD2Nn/qsCeUAjBQyGsRO658AeXXzFgyMMkUdmiZ9AiQpqp8Q8A/r4lt9MJjnaW4UFf+AEq
+	RdEtWL4wDWcFrgoPTzWDvVYgfCVytpoVhwNWaxwH6CTlIyB7kLfUF7LxPnjn/O2Ozh9SKK96tjH5F
+	T0/Mjv+8flsZMgASUfWFZHNKndkQ==;
 Received: from submission.mxroute.com
 	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <valentin@devling.xyz>)
-	id 1xicWP-000000083Jc-13Ka;
-	Tue, 29 Dec 2026 20:06:09 +0100
+	id 1xicWn-000000084Nn-1GpG;
+	Tue, 29 Dec 2026 20:06:33 +0100
 From: Valentin D'Emmanuele <valentin@devling.xyz>
 To: Mohsin Bashir <mohsin.bashr@gmail.com>
 Cc: netdev@vger.kernel.org,
@@ -91,12 +91,12 @@ Cc: netdev@vger.kernel.org,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 1/4] veth: reset a verified checksum when XDP changes the header length
-Date: Tue, 29 Dec 2026 20:05:48 +0100
-Message-ID: <20261229190551.1142264-1-valentin@devling.xyz>
+Subject: Re: [PATCH net 3/4] veth: turn off the peer's checksum offload while XDP is attached
+Date: Tue, 29 Dec 2026 20:06:17 +0100
+Message-ID: <20261229190618.1144434-1-valentin@devling.xyz>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <16c3add0-e39a-4ec3-8128-aa089ff02da6@gmail.com>
-References: <20261228224107.3297441-1-valentin@devling.xyz> <20261228224107.3297441-2-valentin@devling.xyz> <16c3add0-e39a-4ec3-8128-aa089ff02da6@gmail.com>
+In-Reply-To: <0135039f-8bd9-4db4-b5eb-52a062254fb6@gmail.com>
+References: <20261228224107.3297441-1-valentin@devling.xyz> <20261228224107.3297441-4-valentin@devling.xyz> <0135039f-8bd9-4db4-b5eb-52a062254fb6@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -109,21 +109,30 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Authenticated-Id: valentin@devling.xyz
 
-On Tue, 29 Dec 2026 09:03:16 -0800, Mohsin Bashir wrote:
-> Thinking out loud, should we handle the checksum complete case in
-> similar manner?
+On Tue, 29 Dec 2026 09:27:13 -0800, Mohsin Bashir wrote:
+> I was wondering that the software cost (as you noted) may be too high
+> for certain use-cases which may work fine without this fix such as
+> XDP_PASS. Should this patch be sent as RFC?
 
 Hi Mohsin,
 
-Thanks for looking at this!
+True, a program that only returns XDP_PASS works today and just gets
+slower. But with XDP_TX or XDP_REDIRECT these packets are dropped, TCP
+doesn't even connect! And if the program removes an outer header before
+XDP_PASS, a wrong inner checksum can be accepted. veth can't know the
+verdict when the peer sends, so the patch does it for every program.
 
-Yes, good catch. It can't depend on the length though: CHECKSUM_COMPLETE
-covers the whole packet, so any change can break it. mlx5 and ice already
-stop using it when a program is attached.
+The other way is to complete the checksum in veth, just before the program
+runs. With XDP_PASS in a KVM guest, compared to net:
 
-I'll test this and add it to patch 1 in v2:
+                          this patch    in veth
+  sendfile(), MTU 1500       -41%         -16%
+  sendfile(), MTU 9000       -32%         -13%
+  send(), MTU 1500            -3%         -11%
+  send(), MTU 9000           -16%         -18%
 
-	if (skb->ip_summed == CHECKSUM_COMPLETE)
-		skb->ip_summed = CHECKSUM_NONE;
+send() gets a bit slower, but the worst case is much better. I'm happy to
+switch to that one, or to resend as RFC if the maintainers prefer. What do
+you think?
 
 Valentin
