@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506957;
-	b=ESI/vS7TYmnLcxIWeYAgFT+kFgrT2Nj/N6JkmZP5UWLkMs7BMIjZGOklCFQdhwJ/bSYN
-	 OZrZOxAgsl+HIBG1nniZ+FXwVvH81kCPApjnEzWscqa5t/nQY8m5RGso5BF4HtHDp1HhR
-	 nWIy3pDet9cprIX9NaBqDcQTQUaeIw8F9Rbik5SSjcymM2sSEl9JUoMCTEuQO/nN/zqQY
-	 HDo6E6WY9VMBc2UaEXHyYUtyF/dqgc08a2ZL6YgZVKbIianxeiQ/ZpGqoYSMHNN0ML07t
-	 Sw1bcyXzRfssBmv1xzmE2vkIPx6cfrs2IoaSKLgv7yMdpTtc5ezTDjr53BiXwVRL0xg==
+	t=1798506971;
+	b=kB4/zudPmIiyzgwkWaFPDB8XkH+SKm0sVnpOpuX4fXoUGVTQFu1+88gLZ5u1wpkNstza
+	 ipYrfBoZZuXafqfrv/G+4PYugnaayEM+FcpjkmmRFHJrwgSql8hLiDhre0V7BJCxF+Ckr
+	 KChe99lLY6P6lpXO5EWexTp7DUPgrvFGzmRaePCauzD49nafBa7Y7x7VW0je+pDDlESqJ
+	 S2YTAyFClGOadDx2XaQH/yiMuDGR8ZWcY2+j6HeMMQ99MhIWdFHJL9aeQ4Bh1fI9vxGeP
+	 J2jzgPtqCk3iam/aEro3CNw6aeRNIP3tTucZXj+XfwN9+R79MeSzhy92tlO/TeWThhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506971;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Bu/wkOf/bK4kba/sLJy6h5dXOVz4Cc4I+Xo3I8AbClw=;
-	b=EpczG0A5btXoENWuuRcHVMhFMxkay1I3vDq8sgA/uqn4p9I2G55ZvxSAwZVMQTX9mDZI
-	 qM9px3ceeRjFy2piYTf/DqDx9JjWg90+n6wFcE29FWGvk7VorNziMaY1onwVXfEQXM9RU
-	 i3e1H97bAe+CJvc4VCyzQhUoAw8du2QJNYJ/YtWnTk8gYc/V7DXGz2WSAWt2BXmCTWroG
-	 0SHU844zKhRq0VMZYCHAvCspOta5DeViB3V11sDhJK73KobqGIYeev7pqNqdrTYnmHNxi
-	 72EM4Df6d4JF3pVMP3Z62BJHwqPs381lXG4TS4rs9+TAAO1bhFfAp7bXuV3rPldrFHw==
+	bh=iDE6Fpr/4TAvizNI+UACAZn6hW1l1qe9aIptzYXpNfE=;
+	b=EkclQjcOiywLnCRUikd2qt5nS6Oy7PKVi6h0RsHENEQl70GDXt2Y4yz1wSqNqwEzE7gz
+	 65TN9T0dR/DTFdTQLEwKKmIUHCin+y8/h96n89BeHJqw/M4hU4cuzqWCB8eGB3lbBllxy
+	 4auihMIEA6CY896pu6479+LZ0k/Qftu+GD163+a0EE7j3gP7UNVYMERxkELXyfX5LJfH1
+	 GusJnTtWe7wJ6+GzN3pTVTgvfQIVLLEeEGxCw3fhRO6AK20HBMwL6HCbDgXE0Zw/M7LMO
+	 cdQjm3SCWWobeJeq32td5wf6dz7kpuM9HNu66Nw52xsvLQDn1DgXoWqsQUTzq9ITzEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=luke.archi;
 	spf=pass smtp.mailfrom=luke.archi;
-	dkim=pass header.d=luke.archi header.i=@luke.archi header.a=rsa-sha256 header.s=protonmail3 header.b=uNnDgeqy;
-	arc=none smtp.remote-ip=185.70.43.23
-Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
+	dkim=pass header.d=luke.archi header.i=@luke.archi header.a=rsa-sha256 header.s=protonmail3 header.b=DafUwKhF;
+	arc=none smtp.remote-ip=109.224.244.20
+Received: from mail-24420.protonmail.ch (mail-24420.protonmail.ch [109.224.244.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134CB606A682;
-	Tue, 29 Dec 2026 01:15:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 134CB606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44215606A682
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 01:16:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44215606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=luke.archi
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=luke.archi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=luke.archi header.i=@luke.archi header.a=rsa-sha256 header.s=protonmail3 header.b=uNnDgeqy
+	dkim=pass (2048-bit key, unprotected) header.d=luke.archi header.i=@luke.archi header.a=rsa-sha256 header.s=protonmail3 header.b=DafUwKhF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=luke.archi;
-	s=protonmail3; t=1798506952; x=1798766152;
-	bh=Bu/wkOf/bK4kba/sLJy6h5dXOVz4Cc4I+Xo3I8AbClw=;
+	s=protonmail3; t=1798506968; x=1798766168;
+	bh=iDE6Fpr/4TAvizNI+UACAZn6hW1l1qe9aIptzYXpNfE=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=uNnDgeqyYRCZ6TKILuTrZ3p3puWmaGu7TVQYO00cxGK27hPTZmDV/5X4J3zxHyfaY
-	 l5mbdaoCjVt8dKDk9QiBMWY+uPdBNgeCEN2fk9/5VMwhlSMasWMH4rzpQObynHvD9i
-	 M4Gu6F5gEtxTSa8qrsIspWcJ5RmcxDERlCQdECdgQLGuvjsTcyofSPorApweddYZuX
-	 1vL9KMk0THCc0WFmi4Vhl9EAuQaIUD7Txe70GCg8e0HzK+NGKvK29kjXxMzC+5zH5t
-	 nwmGYZketp6rcaxmbBheclcOmB3qsijE6XvXmFdxVDlTQz36z1rd3RXxZETF5ittIR
-	 t8Rvwo4bydGCA==
-Date: Tue, 29 Dec 2026 01:15:45 +0000
+	b=DafUwKhFOVsb/HKara6GGjyoXEmiSU803GmPTyyFe3sNJHze3H7rrmBwhanOzB1TV
+	 MgFWPRInQDfSVU5/7tghmBEY81frwQIQf+/ZM7XGJuy6lqZmKitnzr7kn4zRKfaLRX
+	 TNVMSEwtopn7SBYVgIIQ2aEYDdff3SdLKk50P0KpBo2dFwWLFqLsdDV0YYCXQzHgkL
+	 D78q4uuGPSqNTKnFHa7c+pEIeWMDkijIhKcY/xZcVnCnR5e+tTJ6NQtcxEtZl30OYc
+	 QzLIMy4CUc8MTzB88oqDhsCy1yDidIIrtX48I4gsEDMR2XYC/g4e+Un9xS92DkAdo7
+	 tHueCpEN8rDeQ==
+Date: Tue, 29 Dec 2026 01:16:01 +0000
 To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
 From: "Jinyuan (Luke) Lu" <t@luke.archi>
 Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, James Sawyer <jamessawyer@outlook.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, linux-rt-devel@lists.linux.dev, Thomas Gleixner <tglx@kernel.org>, Sahil Chandna <chandna.sahil@gmail.com>
-Subject: [PATCH bpf 1/2] bpf: Leave the RCU section of a test run after a jiffy
-Message-ID: <20261229011511.24743-2-t@luke.archi>
+Subject: [PATCH bpf 2/2] selftests/bpf: Test RCU grace periods during BPF_PROG_TEST_RUN
+Message-ID: <20261229011511.24743-3-t@luke.archi>
 In-Reply-To: <20261229011511.24743-1-t@luke.archi>
 References: <20261229011511.24743-1-t@luke.archi>
 Feedback-ID: 108370102:user:proton
-X-Pm-Message-ID: a7f19b7a6ae10cf5dc3b2d80b62a51739f781984
+X-Pm-Message-ID: 3441e4872c9d8e24a157b5a691e774a2ea535935
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,93 +67,185 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-BPF_PROG_TEST_RUN repeats a program inside one RCU read section. It
-leaves the section between two runs only if need_resched() is true. On a
-preemptible kernel, the task can be preempted before this check: on return
-from an interrupt, or in the local_bh_enable() after a run. That clears
-the flag, but the read section stays open.
+Start two test runs with a huge repeat count on the same CPU, so that they
+preempt each other. Once both have started, wait for RCU 20 times. All
+waits together must finish within 5 seconds.
 
-When a reader is preempted, RCU records the task, and the CPU can report a
-quiescent state. A normal grace period then still waits for the task, but
-no longer asks this CPU to reschedule.
+Without the fix, the test failed in all 40 runs on a KASAN kernel with
+2 CPUs, with preempt=3Dfull and preempt=3Dlazy. On PREEMPT_RT without the f=
+ix,
+it passed with 2 CPUs but hung with 8 CPUs, despite the 10-second alarms.
+With the fix, it passed with both.
 
-A test run with a large repeat count can thus hold up RCU for seconds, or
-for as long as it runs. I measured this with MEMBARRIER_CMD_GLOBAL, which
-waits for RCU, during skb test runs with repeat=3D0xffffffff. The kernel is
-x86-64 without KASAN or lockdep, with 2 CPUs, HZ=3D1000 and preempt=3Dfull.
-
-With two test runs on one CPU, the only call took 19 s, about the time
-remaining on their 20 s alarms after a warm-up of 1 s. With this change,
-the median of 200 calls is 3 ms.
-
-With one test run, the median goes from 500 ms to 106 ms, and the maximum
-from 8 s to 106 ms.
-
-The check worked as long as the loop disabled preemption, see commit
-df1a2cb7c74b ("bpf/test_run: fix unkillable BPF_PROG_TEST_RUN"). For skb
-and xdp programs this ended when migrate_disable() stopped disabling
-preemption, for flow dissector and sk_lookup programs when their loops
-switched to migrate_disable().
-
-Leave the section also when jiffies has moved on since it was entered. All
-callers already allow this between two runs. For an empty skb program, I
-measured 19.5 ns per run before and after.
-
-Leaving the section after every run would be simpler. But compared with the
-unpatched kernel, it added about 9 ns per run (35 to 52%) for empty skb,
-xdp and flow dissector programs. The timer kept running meanwhile, so the
-reported duration went up too.
-
-Fixes: 74d862b682f5 ("sched: Make migrate_disable/enable() independent of R=
-T")
-Fixes: 7c33e97a6ef5 ("bpf: Do not disable preemption in bpf_test_run().")
 Signed-off-by: Jinyuan (Luke) Lu <t@luke.archi>
 ---
-I also counted the check with kprobes on a KASAN kernel with preempt=3Dfull=
-.
-In a window of 25 seconds, need_resched() was true 0 times in 12.3 million
-checks with a busy task on the same CPU, and 3 times in 14.1 million checks
-without one.
+ .../selftests/bpf/prog_tests/prog_run_rcu.c   | 125 ++++++++++++++++++
+ .../selftests/bpf/progs/test_prog_run_rcu.c   |  19 +++
+ 2 files changed, 144 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/prog_run_rcu.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_prog_run_rcu.c
 
-Leaving the section more often is safe for the route of the skb:
-seg6_lookup_nexthop() takes a reference for this reason, see commit
-dcbda564e19b ("seg6: skip the route refcount in seg6local IPv6 lookups").
-
- net/bpf/test_run.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
-index 8b8c4e9de..12952ae95 100644
---- a/net/bpf/test_run.c
-+++ b/net/bpf/test_run.c
-@@ -31,12 +31,14 @@
- struct bpf_test_timer {
- =09u32 i;
- =09u64 time_start, time_spent;
-+=09unsigned long rcu_start;
- };
-=20
- static void bpf_test_timer_enter(struct bpf_test_timer *t)
- =09__acquires(rcu)
- {
- =09rcu_read_lock_dont_migrate();
-+=09t->rcu_start =3D jiffies;
- =09t->time_start =3D ktime_get_ns();
- }
-=20
-@@ -67,8 +69,11 @@ static bool bpf_test_timer_continue(struct bpf_test_time=
-r *t, int iterations,
- =09=09goto reset;
- =09}
-=20
--=09if (need_resched()) {
--=09=09/* During iteration: we need to reschedule between runs. */
-+=09/* Preemption can clear need_resched() before this check, while the
-+=09 * RCU read section stays open. So also leave it when jiffies advances.
-+=09 */
-+=09if (need_resched() || time_after(jiffies, t->rcu_start)) {
-+=09=09/* During iteration: let RCU and other tasks make progress. */
- =09=09t->time_spent +=3D ktime_get_ns() - t->time_start;
- =09=09bpf_test_timer_leave(t);
- =09=09cond_resched();
+diff --git a/tools/testing/selftests/bpf/prog_tests/prog_run_rcu.c b/tools/=
+testing/selftests/bpf/prog_tests/prog_run_rcu.c
+new file mode 100644
+index 000000000..a444f90ed
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/prog_run_rcu.c
+@@ -0,0 +1,125 @@
++// SPDX-License-Identifier: GPL-2.0
++#define _GNU_SOURCE
++#include <sched.h>
++#include <test_progs.h>
++#include <network_helpers.h>
++#include <sys/wait.h>
++
++#include "test_prog_run_rcu.skel.h"
++
++#define NR_RUNNERS=09=092 /* size of started[] in the program */
++#define NR_GRACE_PERIODS=0920
++#define RUN_SECS=09=0910
++#define BUDGET_NS=09=09(5 * 1000000000ULL)
++
++/* Repeats until a signal arrives. The alarm is for the case that the pare=
+nt
++ * is stuck waiting for RCU.
++ */
++static void run_forever(int prog_fd, int cpu, int runner)
++{
++=09struct __sk_buff skb =3D { .mark =3D runner };
++=09LIBBPF_OPTS(bpf_test_run_opts, topts,
++=09=09.data_in =3D &pkt_v4,
++=09=09.data_size_in =3D sizeof(pkt_v4),
++=09=09.ctx_in =3D &skb,
++=09=09.ctx_size_in =3D sizeof(skb),
++=09=09.repeat =3D 0xffffffff,
++=09);
++=09cpu_set_t cpus;
++=09sigset_t set;
++
++=09CPU_ZERO(&cpus);
++=09CPU_SET(cpu, &cpus);
++=09if (sched_setaffinity(0, sizeof(cpus), &cpus))
++=09=09_exit(1);
++
++=09signal(SIGALRM, SIG_DFL);
++=09sigemptyset(&set);
++=09sigaddset(&set, SIGALRM);
++=09sigprocmask(SIG_UNBLOCK, &set, NULL);
++=09alarm(RUN_SECS);
++=09bpf_prog_test_run_opts(prog_fd, &topts);
++=09_exit(1);
++}
++
++static pid_t reap(pid_t pid)
++{
++=09pid_t ret;
++
++=09do {
++=09=09ret =3D waitpid(pid, NULL, 0);
++=09} while (ret < 0 && errno =3D=3D EINTR);
++=09return ret;
++}
++
++static bool all_started(struct test_prog_run_rcu *skel)
++{
++=09int i;
++
++=09for (i =3D 0; i < NR_RUNNERS; i++)
++=09=09if (!READ_ONCE(skel->bss->started[i]))
++=09=09=09return false;
++=09return true;
++}
++
++/* BPF_PROG_TEST_RUN must not hold up RCU grace periods while it repeats. =
+Two
++ * runners share a CPU, so that they preempt each other between the runs.
++ */
++void test_prog_run_rcu(void)
++{
++=09struct test_prog_run_rcu *skel;
++=09pid_t pids[NR_RUNNERS];
++=09int i, cpu, err, nr =3D 0;
++=09cpu_set_t cpus;
++=09__u64 start;
++
++=09/* membarrier() does not wait for RCU on one CPU or with nohz_full. */
++=09if (!ASSERT_OK(sched_getaffinity(0, sizeof(cpus), &cpus), "getaffinity"=
+))
++=09=09return;
++=09err =3D kern_sync_rcu();
++=09if (CPU_COUNT(&cpus) < 2 || (err && (errno =3D=3D EINVAL || errno =3D=
+=3D ENOSYS))) {
++=09=09test__skip();
++=09=09return;
++=09}
++=09if (!ASSERT_OK(err, "kern_sync_rcu"))
++=09=09return;
++=09for (cpu =3D CPU_SETSIZE - 1; !CPU_ISSET(cpu, &cpus); cpu--)
++=09=09;
++
++=09skel =3D test_prog_run_rcu__open_and_load();
++=09if (!ASSERT_OK_PTR(skel, "open_and_load"))
++=09=09return;
++
++=09for (nr =3D 0; nr < NR_RUNNERS; nr++) {
++=09=09pids[nr] =3D fork();
++=09=09if (!ASSERT_GE(pids[nr], 0, "fork"))
++=09=09=09goto cleanup;
++=09=09if (!pids[nr])
++=09=09=09run_forever(bpf_program__fd(skel->progs.mark_started), cpu, nr);
++=09}
++
++=09start =3D get_time_ns();
++=09while (!all_started(skel) && get_time_ns() - start < BUDGET_NS)
++=09=09usleep(1000);
++=09if (!ASSERT_TRUE(all_started(skel), "runners started"))
++=09=09goto cleanup;
++
++=09start =3D get_time_ns();
++=09for (i =3D 0; i < NR_GRACE_PERIODS; i++) {
++=09=09if (!ASSERT_OK(kern_sync_rcu(), "kern_sync_rcu"))
++=09=09=09break;
++=09=09if (get_time_ns() - start > BUDGET_NS)
++=09=09=09break;
++=09}
++=09ASSERT_EQ(i, NR_GRACE_PERIODS, "grace periods within the time budget");
++
++cleanup:
++=09while (nr--) {
++=09=09/* The result counts only if the runners were still active. */
++=09=09if (!ASSERT_EQ(waitpid(pids[nr], NULL, WNOHANG), 0, "runner active")=
+)
++=09=09=09continue;
++=09=09kill(pids[nr], SIGKILL);
++=09=09ASSERT_EQ(reap(pids[nr]), pids[nr], "runner reaped");
++=09}
++=09test_prog_run_rcu__destroy(skel);
++}
+diff --git a/tools/testing/selftests/bpf/progs/test_prog_run_rcu.c b/tools/=
+testing/selftests/bpf/progs/test_prog_run_rcu.c
+new file mode 100644
+index 000000000..84c982fe1
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_prog_run_rcu.c
+@@ -0,0 +1,19 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <linux/bpf.h>
++#include <stdbool.h>
++#include <bpf/bpf_helpers.h>
++
++bool started[2];
++
++/* The test passes the number of the runner as mark. */
++SEC("tc")
++int mark_started(struct __sk_buff *skb)
++{
++=09__u32 runner =3D skb->mark;
++
++=09if (runner < 2)
++=09=09started[runner] =3D true;
++=09return 0;
++}
++
++char _license[] SEC("license") =3D "GPL";
 
