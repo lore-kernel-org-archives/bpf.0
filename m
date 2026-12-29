@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584878;
-	b=TXqCVH9dhUXZzMCnz6/LskcQyRF9kerLjwsilXBB5DD51vj2SJB1NnVJXLGyjl1hPFcq
-	 J2eyGw0AZU8HLpRTxdllXczd4TDYeNRFhIB9TuSsezIvorSNx2gE8S3QOngUd0ZFfixCZ
-	 BS094/G+K4eYN/k3YYBxwJU8rL6HPNvhshg0wE9rYalf+vKy63jDExasqHI4BcEDCRI9X
-	 ya/jwAWvjBUlIW9vQP7kql+926xBsaduW/xs45yiovc9yaE0tagGcW77bZqC/8FXy8gKC
-	 Ec3GPpL7WbR5UJxYbUdDMo4+xFBYp7YoZy8k3fTgZg4gIopZyPOc4Du3wdyDQb/g1wg==
+	t=1798585207;
+	b=sDLOYm9JyymAfZe8B8xT8/Ii5i3j2oz8ZCO1Oh/ljuTXFsnCrbfutLC3B+Y5y6ruclqO
+	 G61+EyylXs/+xP/6ygqgj6V5tfyU2sE6SG68rlsepK5dzyS39c6KOlMK4xfnRe9s1FODn
+	 a7MfHKuzYynJaOkZnpHL5Q0lT+33bZ94tQ6vYkl68S5jX2P/tAyrXKstNKfs9hkER20Mg
+	 FwYYvXfVjlORQ+hi/cunKLfDqO1rQOZjbqDKjCllATtR2ljWJKMR6oj/53MdomV0Pc9Q2
+	 M6D/4n9vYL9chHTv/CWBI28Aein8TcIxsud09q8/Q96cY6a5EXtvgv+tEwJk+DcmoAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584878;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=X5svHaPOjBXtheZnRq+Qc0ddKFUjren5iqQ/tzfpL0k=;
-	b=YWwA8VdQC+iSU8LX52Yv7K3BDxbZxTNHpdQOsWtftkldV9otxhaf0JiAigEWNkWniW+z
-	 DJkf7gAtwRmD0t9Zz16n04VMYcymd58fIGeQn7Fhcct9F4U31WbekZsGy0WHQepLkq3EQ
-	 Whjmcv6X0fFlZNuyWCOfv7et42Le29uG9Pps3TrRpsMjZOB+EMcm1k3OnHGrNVENcWysm
-	 QsW5VCwPjwXRA2hQGEIt81NNm62MQGUx93fg6r8klLyxNxSsCcJ+rPMMEwe+wpqBpy11g
-	 q86toLce1/F46uuKRDo2PmrN5G8xyEvIwaDKUf+gBVYgGe6JzCyYGqG2QVng9lkR4BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585207;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=1jFpgIWc4gkt7hpbP1ibeMhvsNVwMBzOTbUg49ODhnI=;
+	b=pP+fXakNicJCSIq+8FO3kNXMs04lYk+sZgosLAIUCJ8JhlghNB4+obAUAEX0v76bW7ba
+	 DtR3c4ERG78OK4/YASD4TRtK5ZdCz4EZnr21p9tNqO4dLdi10kWC28kM324/f5eIUXKQT
+	 03sfLM5ekIqMge4J56+N4ydxiZRGNpDpNx2x/PRds+DHH71mZAoxEyWRUPgDQa37K/5lz
+	 jHpFFOY3Kl+GyOLKS0Nexx4ls9d/O6QN33zx4W6hRu13o2Sc/4N5eTvcsm+GwShIGsqvJ
+	 6EQ0SpIPidnR64+/dKtjr+mjFGwNsIrCZTDPrm30SeP3yAiO8HFK1PirJ/hxKmZs4Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtVjeSQG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiUTL+Sg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C03606A31F
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 22:54:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C09606A31F;
+	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtVjeSQG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD53D1F000D9;
-	Tue, 29 Dec 2026 22:54:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiUTL+Sg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772181F000D9;
+	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584877;
-	bh=X5svHaPOjBXtheZnRq+Qc0ddKFUjren5iqQ/tzfpL0k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LtVjeSQG5FzvNgbEp8e4ZQqSf5mS4FoN3eGQsqK9Xxona07uOgJ+DpkI0T4/qBcGL
-	 Vq6hwaKXlA9RM1KNP0pdT/A0enJfW4lqFEDRNHdebL+CJ/VgQFo/6IY+2V07CHo/F+
-	 qwn5IPxz5OpwBsUrEylEwqOqu7WAfEB18glajT4bsi0/IWvtw0MCDEPE9bIfj2QYZj
-	 reZNmnOJOT3VgJf4T9vq8LfJP21JWf91mBNO2/E1PO7+TQOvhQbVe194/H88128AWb
-	 TLpqf/6U+79fn89oMGYdb1UsL4xj9ucr7e6zPzIdkzPmmgFApCNPuKL4bGawVto/bR
-	 ts2OGafl5B6PA==
-Message-ID: <sashiko-outbox-292150@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf 2/3] bpf, powerpc: Fix 64-bit right shifts by the
- same register on PPC32
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Utku Erol" <utkuerol71@gmail.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261229224323.1656722-3-utkuerol71@gmail.com>
-References: <20261229224323.1656722-1-utkuerol71@gmail.com>
- <20261229224323.1656722-3-utkuerol71@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798585206;
+	bh=1jFpgIWc4gkt7hpbP1ibeMhvsNVwMBzOTbUg49ODhnI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=KiUTL+SguwayeZSWRJLWCDJ14+v2HcBrD1mioVZXTHwZKTMTiRa7k4MujLrXx1FMJ
+	 x8D9TJxBhmtn41GkDvu2669vw9GRAO+S5Vo2GFY0edy2WgIeQwcUrjn8N/LTHwIpne
+	 m8z3IcxEZHaJYb4grz55KsuJcTUXRpsJz72wLHjIkiYcLvYNNGd5gXzAL6Dbc4lRZz
+	 xmOeKZsAbx/G555Jqt4Tjkb6LYS3T/CIIdfQPiAEmg/yF3q8s2gkD8isCR4Mtka5ON
+	 WBLh5zEyB8YwFltdtqXVAdUsXeBMOhYV7byPr/kPN0910UyhrIkDCC7tGomDZmX6OT
+	 0/gSHOsZ0GVIw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 67F43380820F;
+	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,57 +53,50 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 22:54:37 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
+ netlink
+ policy
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179858520505.3100008.14667417454640042428.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 23:00:05 +0000
+References: <20261227092827.19088-2-bestswngs@gmail.com>
+In-Reply-To: <20261227092827.19088-2-bestswngs@gmail.com>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: daniel@iogearbox.net, razor@blackwall.org, idosch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, bpf@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
+ stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] bpf, powerpc: undocumented src2_reg_h fix in
-  bpf_jit_build_body()
---
+Hello:
 
-commit 507f8ab72b0fa7f75fbeb3442e2b9c7e0a2b5f22
-Author: Utku Erol <utkuerol71@gmail.com>
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-> bpf, powerpc: Fix 64-bit right shifts by the same register on PPC32
->
-> The 64-bit right shifts by register write the low word of dst before the
-> last use of the shift count. When dst and src are the same register, the
-> count is overwritten and the high word is shifted by a wrong amount. For
-> example, r1 >>=3D r1 with r1 =3D 0x5892c1e70000ffff gives 0x5892c1e700000=
-000
-> instead of 0.
->
-> Write the low word after the last use of the count. The left shift
-> already does that.
->
-> Found using my test setup and fixed with AI assistance (Claude).
-> Tested by comparing the JIT with the interpreter under qemu-system-ppc
-> (mac99) with BPF_JIT_ALWAYS_ON=3Dn, over three boots each: 105 test cases
-> gave a different result than the interpreter before, and none after.
->
-> Fixes: 51c66ad849a7 ("powerpc/bpf: Implement extended BPF on PPC32")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Utku Erol <utkuerol71@gmail.com>
+On Sun, 27 Dec 2026 01:28:28 -0800 you wrote:
+> IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
+> U16_MAX and store it directly in dev->needed_headroom and
+> dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
+> tailroom reservation on every locally generated skb, and when
+> LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
+> IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
+> skb_reset_network_header() truncates the 16-bit skb->network_header
+> offset and leaves skb_network_offset(skb) negative (-65536). In
+> neigh_resolve_output(), __skb_pull() converts that to 0xffff0000 and
+> moves skb->data ~4 GiB past skb->head before dev_hard_header() writes
+> the link-layer header out of bounds:
+> 
+> [...]
 
-[Severity: Low]
-In bpf_jit_build_body(), the BPF_ALU64 | BPF_RSH | BPF_X case also changes
-PPC_RAW_SRW(tmp_reg, dst_reg_h, tmp_reg) to read src2_reg_h instead of
-dst_reg_h.
+Here is the summary with links:
+  - [net,v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
+    https://git.kernel.org/netdev/net/c/a9187d012cab
 
-That fixes a separate bug for three-operand fused shifts (such as
-r1 =3D r2; r1 >>=3D r3) where src2_reg_h differs from dst_reg_h, causing sh=
-ifts
-by 32 or more to shift a stale dst_reg_h.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Commit c88da29b4d2c ("powerpc/bpf/32: introduce a second source register for
-ALU operations") missed updating that operand, and commit 19daf0aef84f
-("powerpc/bpf/32: perform three operands ALU operations") exposed it.
 
-Should the commit message mention this second fix and include:
-
-  Fixes: c88da29b4d2c ("powerpc/bpf/32: introduce a second source register =
-for ALU operations")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229224323.1656=
-722-1-utkuerol71@gmail.com?part=3D2
