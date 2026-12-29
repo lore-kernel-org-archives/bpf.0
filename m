@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546810;
-	b=MzmLigAS1SeJV+dUxtTPPu67tFKT4DOcr/ZIGDzJbay+WBLh5xBCRnP2ykbudg0wT272
-	 8Vx3r2IvtyGAYTmoJV8XmijsZIYvwFiqcSDaDU8S+NKTGAtQpqE3/5oTB6VMDYw1u5LXJ
-	 YyTmshv7JI989n+4S3HzH0R4V8MPEk1GEza0XPBPfg0CEP31rG+pQWmotATjLg8/5Gmt1
-	 bN/5GAUX/Eo2rC8Jb7+au+/AbcvGdoeK8Y5Ry6a6xryE953y8zKXDI/0LbaTDBHJq+ufZ
-	 K8hdCsu6BhKiyTVVfumaH/YA2hUtN0ixpaVC5FOKyPNUqqTDmuztb+m5Mae/CAfLMdg==
+	t=1798548339;
+	b=cJMv17HCCB4jW23Y/QdBBirNa2eK71NusNzSmy/cxnHeHXhYCvFYEhpu6IgZSaNBzcWY
+	 zjssoYLIz3l15loZTekpiUV9eKW4uzeybtTxYD0qLffhbokctv/yWjjI9WKEJm9P/jckd
+	 zkA/V5D5pNgTpIvLW2o/hK9WrZyY3MS1+TAjcTKEFnLNKsgz1ufNrZhqww+uXa1LmwjIv
+	 bc4pSTweipC5270entZDtvT8JyN5t7HO83FRE3lZars5/GLPSok7sKBpIwzxa2O1V5FUP
+	 4+MrkQG0mDCo3gmwCcfxNkEVQYzItAZCFGHhDNGG3SsAEUxorPT98CPmko2gwFYKTHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546810;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rV2BKTRRHhXT24/s/bbzsxBTb88wVhKsUyrhsXQpKdM=;
-	b=isEl+WAVDdNChqbC/caOl+Z7RIxjgbmdAhP3vUav3/ypPEtnhdTztKnEgOErPXkLi9ZS
-	 TyPEOmKkM7KHcvNBKhR4IMML8YSD/UsN0S96y8or9pzZPt5WeCyBBnpd/5LtgfyYwluOg
-	 KnYQhIQlK8d1kY+zVQz9nLGmYv3u2BoYi/ZDwn8dfVFNZpUP7XxhtLzIKbow4TNtY5W2B
-	 mEUeYkPNZIhYWWQ/a571UF61oFG8QzOnw42lL1pDsNdN0lPNrx97n2nUDOe+af8020N+y
-	 jXlYFyKvHI18vWyTOBMvTglIK7LXP8S9DAhceZIX/oZiIqY+nUgTtMEZyuWZDlffv7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548339;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=NSyhkPtAsJH2bA+TRc3F7iZytD2YxSkLwMZI6MM6BwQ=;
+	b=uSH4TqX901iFUMAZ0Cb47D+wVIknvCcRQvDLiF78WOIDEb610FrE/9i+dwphw6MVRGLy
+	 0JhKsgU5SDX8Bzgr2RGiV5aoTcFX5ei82xGWCtX0AQBm7Yug5nf93OMrskAwqC6c0LsTv
+	 dd1qNVbWSXpylZPP0Ap+mi95nkhbAJUqMkQUlG5Io+t/BT9BUZTDg04utSXtTS9VY19x3
+	 SsRXpeiWTuYUIQGjycIfsU3lietrgECgYlPhOaFImVNeLVp4Onfw/5K42J1a4xg9sIMWS
+	 ck9zhtbQYh6C0ef78vJLIVYz3cpbr70uM6tgbDE4xBYmV3M8oEekaL4daC06yJJd4EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJoXF5+O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3XmrXN5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4410A606A31F
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 12:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BA0606A31F;
+	Tue, 29 Dec 2026 12:45:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJoXF5+O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC98B1F000D9;
-	Tue, 29 Dec 2026 12:20:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3XmrXN5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1151F000D9;
+	Tue, 29 Dec 2026 12:45:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798546809;
-	bh=rV2BKTRRHhXT24/s/bbzsxBTb88wVhKsUyrhsXQpKdM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PJoXF5+OS73BoQmsACFlPvgcDZXiUe8jfu4kmFedaxo3pjky7r3+/QnQVpiIMBRhK
-	 Hby6JEx8XNIWOD5i1CsyEmlklomwF6ogobTpMC2FTVBs9W3YDhHOhG9KBVe0p7sgxw
-	 i4rGXkv/7ajlKOQPY6pznDAGxNTwQChWada5Ka3C9qUBU5SuaiCd+Qss6rkUIwhvFH
-	 yx4M61gLXBwqx1YU6rR7MF3AYPRu4VFdN/ZjdbnuVuMyf9Z91NrUpmZJJmOHwF7WfZ
-	 Msrtb+ddUO4FROHbaGpI8clXftUiq9DM2MlGIzbJf/4cawan/5efgDzi1ZKCYMbI/d
-	 scieHZCYRP3Jg==
-Message-ID: <sashiko-outbox-291498@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] xsk: don't expose the TX metadata address as a
- hardware timestamp
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minjun Choi" <sbfmt06@gmail.com>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261228121924.1200-1-sbfmt06@gmail.com>
-References: <20261228121924.1200-1-sbfmt06@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798548339;
+	bh=NSyhkPtAsJH2bA+TRc3F7iZytD2YxSkLwMZI6MM6BwQ=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=R3XmrXN5sdIB1Mpu+jVj6DzI181rOCkj1f/13if6+W/dK5pwQNeK7jlZaSteajDk8
+	 qypI0fc3cNlU/RMSyZf7rAryh4MS5J7CofgqecRPq9jJq6ZpHNcam8xGPLZN1nO1h4
+	 dLgX0vrd0nlnSpV+u6beWuKzhPog7906dQyteK2wVIfy6VI8OAKz2znGTbMlTgyTgq
+	 YrFlY+Qy2wPQjHtmJ6moloT2AnTCuL04g8fcAgeyiEF5MW1tgf4CxCSFngdwcE7kiG
+	 JitmmHv7yzZJgEtOmIatDTJNgZZOMG8rjjQnxJlFH0rrwLpjk/DJJYUfs3OC03l7r/
+	 yQY1azTuqltxQ==
+Content-Type: multipart/mixed; boundary="===============3551767729034503736=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,75 +49,55 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 12:20:09 +0000
+Message-Id: <a764f1e070ef7f29c805a9e31029da27e6abdb58e074477b3762d0aee31bc939@mail.kernel.org>
+In-Reply-To: <20261229120758.854973-1-utkuerol71@gmail.com>
+References: <20261229120758.854973-1-utkuerol71@gmail.com>
+Subject: Re: [PATCH bpf] bpf, arm32: Mask the shift count for register shifts
+From: bot+bpf-ci@kernel.org
+To: utkuerol71@gmail.com,bpf@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org,netdev@vger.kernel.org,linux@armlinux.org.uk,puranjay@kernel.org,illusionist.neo@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,stable@vger.kernel.org,utkuerol71@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue, 29 Dec 2026 12:45:36 +0000 (UTC)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] xsk: per-packet slab alloc and locked free for 64-bit TX
-  timestamp packets
---
+--===============3551767729034503736==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit c6dfff2dc7e88b92112088389156931a64ea4f7b
-Author: Minjun Choi <sbfmt06@gmail.com>
+> bpf, arm32: Mask the shift count for register shifts
 
-xsk: don't expose the TX metadata address as a hardware timestamp
+TL;DR: Commit message only: the rationale for masking at call sites
+(emit_alu_r() can't tell 32-bit from 64-bit shifts) looks inaccurate, since
+64-bit shifts use separate helpers; the review asks for the real reason or
+dropping it.
 
-This commit removes struct xsk_tx_metadata_compl from the skb_shared_info
-union with hwtstamps and stores the TX timestamp pointer in struct xsk_addrs
-instead.
-
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 1e9f243de05e6..c9a9b4e0816a6 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
+> bpf, arm32: Mask the shift count for register shifts
 
 [ ... ]
 
-> @@ -834,18 +835,35 @@ static struct xsk_addrs *xsk_addrs_alloc(struct sk_=
-buff *skb)
->  	return xsk_addr;
->  }
-> =20
-> -static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr)
-> +static int xsk_skb_destructor_set_addr(struct sk_buff *skb, u64 addr,
-> +				       __u64 *tx_timestamp)
->  {
-> -	if (IS_ENABLED(CONFIG_64BIT)) {
-> +	struct xsk_addrs *xsk_addr;
-> +
-> +	if (IS_ENABLED(CONFIG_64BIT) && !tx_timestamp) {
->  		skb_shinfo(skb)->destructor_arg =3D (void *)((uintptr_t)addr | 0x1UL);
->  		return 0;
->  	}
-> =20
-> -	if (unlikely(!__xsk_addrs_alloc(skb, addr)))
-> +	xsk_addr =3D __xsk_addrs_alloc(skb, addr);
-> +	if (unlikely(!xsk_addr))
->  		return -ENOMEM;
-> +
-> +	xsk_addr->tx_timestamp =3D tx_timestamp;
->  	return 0;
->  }
+> The mask is applied at the call sites because emit_alu_r() is also used
+> for the 64-bit ALU operations, so it cannot tell a 32-bit shift from a
+> 64-bit one.
 
-[Severity: Medium]
-Does requiring !tx_timestamp here introduce a per-packet slab allocation
-regression for 64-bit copy-mode AF_XDP sockets using
-XDP_TXMD_FLAGS_TIMESTAMP?
+Is this rationale accurate?  emit_alu_r() has a single caller,
+emit_a32_alu_r64(), and build_insn() sends the 64-bit register shifts to
+their own helpers:
 
-Previously, single-descriptor timestamped packets used the inline
-tagged-pointer fast path in xsk_skb_destructor_set_addr().  Now every
-timestamped packet in __xsk_generic_xmit() allocates and zeroes a 192-byte
-SLAB_HWCACHE_ALIGN struct xsk_addrs via __xsk_addrs_alloc().
+    case BPF_ALU64 | BPF_LSH | BPF_X:
+            emit_a32_lsh_r64(dst, src, ctx);
+            break;
 
-On completion, xsk_destruct_skb() -> xsk_cq_submit_addr_locked() then
-dereferences that object and calls kmem_cache_free() while holding the
-IRQ-disabled pool->cq_prod_lock, increasing lock hold time on every
-timestamped packet.
+so the BPF_LSH/BPF_RSH/BPF_ARSH cases in emit_alu_r() are only reached for
+32-bit shifts.  The is64 argument passed to emit_alu_r() also selects the
+flag-setting add/sub form rather than the BPF operand width.
 
-Moving kmem_cache_free() outside pool->cq_prod_lock would avoid extending
-lock hold time, and encoding a timestamp flag to derive the metadata pointer
-from pool and addr on completion would avoid the per-packet slab allocation.
+Could the paragraph state the actual reason, for example that emit_alu_r()
+has no scratch register to mask src without clobbering a live BPF register,
+or could it be dropped?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228121924.1200=
--1-sbfmt06@gmail.com?part=3D1
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52520334583
+--===============3551767729034503736==--
