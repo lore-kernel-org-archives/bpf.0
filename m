@@ -1,110 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573334;
-	b=NfqU0COc66M0u2t2VR1cqqdTdbmlC4timoT+eiDZKsJcbiJ2KgFrlqsk/PKDaUVt7JS/
-	 QrvgklrJNbvF3xT3OjqVoMCVgEULXfH/yDKLanNNQpLaboq2i7uvkjnNumoEz4kBxgqnl
-	 8kHJ7OPMfAF5H08a4qhvqp4KHsFmGjKOiFgKN6qqwxOq4lEXgu494xhaxyTZOt1JWGg1c
-	 +tsJ+Up7/6erNru6HN599roMa2ikw+ugmNmBfXPot5hLMy44kSXG7lAYeBp83zxJfNtH8
-	 t2BzeAx/wPen1ID10n1T2ALL44P504syv93b+LN7ZHxgRH1Q25TdQSH2lhFwUPgUVgA==
+	t=1798573883;
+	b=CoXNiVo0p//mNbn/8W3WDt4gFXwOGSr4pzaHdugKBG0IWccxpMS2FRLutcaHi1hHbSQ5
+	 VgguCLjW+/Ayqhjvyt9SCwag3BfDeJJQCJKT4yPFoL0vRNxi/BeXBr4vHf6IqloTQ8c7P
+	 sNgPGkGUxoiBxv3oTTGeolCN/3QxtpSJT28nAo06Xxf6XnAjGDZM7HCBvJ6u2ECMj+r6C
+	 GuR0Y1BBL49QeV+c09Y6JwBrLeKJAtx+cdTcM4LsFZjI+26HNoNipIbP+hJDpVU8r4h8a
+	 C9poM7zArLT+4RCdPZSn4Nw7JjAFgDS/vg3O/iBG9P9+KsxioPBnGB1mBmHGjYHSgYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573883;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IkG57Gh7gcd5AiiAlCTWmU+fpV2xlXUR5zsILuTLqCo=;
-	b=StCjTz9HMw8HUE60cmzHFlu5HtGojeRL6HX1zA7zwnZ5SUl/8kBlkihKCXktsClupJnT
-	 +R5bXw7ZjZEdOQOIaDIt9Nga44zJYP9j+7NnTT0BdF72AlNgsNI8CqvlA04+/lzj4noVk
-	 rLGXYDBMm3aINy1O8t6ZlQqmz0Roq9y3e/b0AGs2DLYVaAQ9EGXWu7ngbErsTHYJAS/vB
-	 TVSedOJg8L/4ohbCPibj4+Yts2WtwcJF9xxXhegZd6zGqnU77Vn3jNXShoW0+pG1xvNju
-	 XuDG+hWMG3yQRNJuJlOXbSbMp1m2edN1FFFKdrFH7GkPGGVHmQxvonEV0dViqCGzM/A==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
+	b=2G6HQEBQGyQZex7jxKxDHPgVC6pQYwGX91KiVu05mWpJwCTfkoLVFFTA3j2+J6RuLC7W
+	 zpqD13p/CnqhM/oNOZR0uJ40c+cCpIJR0zrvQUcEry8tQlAaBLDnDVt0IMtrp+DSbLOex
+	 WND7xZkj3TocAXDHCyzqcdrsr1vzvEQrih3+akgQhQ7R3jI29WhBigeVd88hR2NourjMo
+	 IhFUWZmHs76DQLS8aR9RU32uxATOIELx4no0kMFtXiICBNE1/CkGtxH0MWkpYEObDw9bP
+	 mSQEXTgyI4HkVzS2ERGMxIcikFF/Zda+zjh7Ij2rT3YDl95PbeY71Em6v/9xd8Zp9yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wHXetj5L;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la2mz8W1;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED33606A335
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 19:42:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ED33606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B31C606A31F
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 19:51:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B31C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wHXetj5L
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55abbe80d3so926886866b.3
-        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 11:42:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la2mz8W1
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38acbc73b74so6343113eec.0
+        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 11:51:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798573332; x=1799178132; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IkG57Gh7gcd5AiiAlCTWmU+fpV2xlXUR5zsILuTLqCo=;
-        b=wHXetj5LY1jkP68jPahTC+Fxcg/44wv+fI9w+8kbf0MGVpdlbdaPhY0CR32OncCswZ
-         9LW8wPqvM1K7chPrP9GwgTSvclKtl7ICWnkdca1XXAlhuFND3bE4oNHVuLdTkljhzCj0
-         aEFTtpVPsNnKzWLyRQhxbDjbNaDsrv1b9zqdu4rLPlRCGs0zjg0hyit2C8t6XEyBt+HO
-         2Pae/9qqJwi5SDl9aWwxOOqPDKhuPObXZBKBalIZtJVdIQcin8MTL04EdL3UFN67pwGS
-         Z+vvqhEfRRueraN4yHS/SZcnP9iOBY8N7k7cKu7xelrUZM5qgv98SHFzmrmejPpDdDg3
-         CJPw==
+        d=gmail.com; s=20260707; t=1798573882; x=1799178682; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
+        b=la2mz8W1uml7NZeMLmO6D3pZjf5MgJYkrNNnVnW0ZyzWdkr7s0K4XpfHuhOxOmSrPj
+         FotZ1VZZHhJP+gk6n8EK6zv2gGeIEjLJ4jgQA7FsANJfUaEgFmMvT+K7edkkdIX0kgN0
+         wUqWH9qYSt9QRMJ1kOuVcMDP3G5UrXpX5mflPWdvjUN4+p8xZ3cpdTYzRt+givEkNxfi
+         FkWUq3iAZ18DiXiGKuAEfYHrlxYaejZ4MzzCXy73RGUo4oiTXSNovAckAp1gV3aUrDuH
+         2HoKO2UKV4T6XHaODWQIuqpRQBp+g7DrFGiIOyJ1ZezKMzeWZQM4zfM/QzZZGWdOaIwH
+         7zYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798573332; x=1799178132;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IkG57Gh7gcd5AiiAlCTWmU+fpV2xlXUR5zsILuTLqCo=;
-        b=i7jxr4KgjCstIeqj1c1Nby9ezQpXhtRviyVxVOxUkVHm9mg2K+LUkxNKOdAhcH9WJV
-         cJEZeZgwHhG90JtTO7GUkkA0NoLnQPi2ZrvCXE1LddWIChwcG3mF2nfg+sIu75qtes7l
-         B1j4iQQZ7U3b2yeQXY7dkDfK/qgG+xFrNWf8H4o1FmWaKdCa2g8ttYm23BpkFfs1LhOU
-         oM3WJrLvMUH4SNgIErMNosceSBXb+LpBup+W5CbEMg+n6Yb6VOmYMVv72jQ86avu0R18
-         25PVJTQB5y5Uh+KbaqkLokq4aOchbxp+Xnj2ctDMilPsmhGl7gGceCpu5vaeuoClVmO2
-         VWvg==
-X-Forwarded-Encrypted: i=1; AL+hErEU6AJ9bfODDes0Pk6q0a3GsOIopFVyHdOZZsxBZLyqGQ9V9dCMngfMm510H0DU0N4p5wQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqCqgtlDus43B40xcBf28SU2GVLkvSlCAHXhEEAKmZogGxJnA4
-	+zqBlqvtlo6zzX8z4W1Wn2rasnICUnuxWygwQ/O+52dVzQ3O0jyvMVvL
-X-Gm-Gg: AZFdTZerDGbc3gsofs5Eqy5a4ck1tshF/5GQMp23iXVybnghfz95KNtbge5CcHK5g1/
-	qrC/PLYFtR80NeUQFWmVPW0am1HiTvjnNY2mBGCFsc6am1jtUS8TdBzPCi3ek3AyJsTaTtDqk2t
-	/HdyULjdurgoBN++pWZCq5MNlEnWZRkVbzDXyXAYYDRZiPSCBlSseyyawMT7TbPTWNaSrrDvVfI
-	TCio0ZYyfPUiuoDDKTX6n/ZJS9+UJW7mLQJj+gidwR8Pdgk64SMYdKam8T8yfC7TbSupXormmic
-	qab6YCQJvZASGk4hoFWhID7pm3pCtdAJHUIS2m5yU/Lfo2Nztu/rCj+WYZiAkA9ITU5l3Qd9LNX
-	8cphgRV1nSn7HnrZBZpqtc/dJPg17FtNqXEgOXhcVPb+E7q1GEkICLMqyn5lL9TUlBKpbeR5TDb
-	NpQP9lOHBDaRAyugmR1VAcNJdxVKcxR4nuFloOnwAMmRli+weUYalvojhYvd+9QipmVie1Mo33J
-	2v5pioEgM6G0x5dRO0WsNRe6CTQeDSsGwB1FgSI7v0UeQqiq6kdXcXX6vmCIJDan8b60Y7dd7LP
-	eUfuu/B3UbNw2J+hEyUB04aCrWEFwsWfr61pH3KZS93/UqTdwymsl4gdy3O2l12Unv0JCDO5fZX
-	NlYiEBamlaiH2MfePNHU9sAVtp+KZ3CxF5unpkefmq+HEw5VmdYywu9zMiIUBSYNP5MNYpryBwk
-	5gyHLbf4DPZ3tNbQQ18xFeFovXh2wdi9dO7b21cCnB0Swwnkb4DMG+M7abYTYIDQ==
-X-Received: by 2002:a17:907:9605:b0:c56:6835:d7ec with SMTP id a640c23a62f3a-c59ea4d2e75mr1322263466b.0.1798573332296;
-        Tue, 29 Dec 2026 11:42:12 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b54sm884726266b.23.2026.12.29.11.42.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:42:11 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	johan.almbladh@anyfinetworks.com,
-	paulburton@kernel.org,
-	tsbogend@alpha.franken.de
-Cc: martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bpf@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	Utku Erol <utkuerol71@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH bpf v2] mips, bpf: Do not count a NULL-slot tail call in the MIPS32 JIT
-Date: Tue, 29 Dec 2026 22:42:06 +0300
-Message-Id: <20261229194206.1132404-1-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261229193312.1130089-1-utkuerol71@gmail.com>
-References: <20261229193312.1130089-1-utkuerol71@gmail.com>
+        d=1e100.net; s=20260707; t=1798573882; x=1799178682;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
+        b=w43Tq4NEWOZ/6crWtzPnDKHprYxKnMJyV6xKM2zldmhri7+tfuQFEPrZdBGjv0UWYO
+         thw1p5jF3HTCldNle/yFZkzq4OnenXI+/q+JeOm77mdikj+UkK1sML7MpZm26C43BRAv
+         SaIkYJdobQmk+t8AigLi9eER2L2qGzF064Txo5GJlWMHqApaLxdfBOqiqnziuXljwSui
+         tLUh7PT5/yhkPECSP7whnzgQcRwjpWZc5CafImJDDB+8ktO0N8XfmMG7sn/ZTysK2IoB
+         DnMztyID43FeqKIlzqsgxdW8n3J1x2MwhKyRViDFQtY0B/p5xNlks2gW456tyb9g+Snp
+         WVJA==
+X-Forwarded-Encrypted: i=1; AL+hErE8EY40tib4F5Cw+cbjzouJr3rV0Nvwh8pVbuXxBbdEY0WZXcjSkJSq6xR3BNpVZJpvHEY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEXWk+d772ihAOj9chJjfo+aDm3mZxr02bghWBGrRHniBMlIKf
+	+phwcqnLBtSrk7QfFIUcLTCkaE8a/Dmvnm7L1k9g6p5cyE4Y5IDp/WG5
+X-Gm-Gg: AZFdTZf1aAB7Mr4wZXlOaF0521K53DzbBO00Nb4qa5qkM06KjX1jC0/WP9supRXeiJF
+	zeHddhejKyjOxze6bcQjYZD8d9854aiToYEIyfkcLsMbGqvNo48wN56PM6BMmz/IniFhW7dLhmY
+	ZPysditISd83cR+S+rNCzT/bkxapmaD0dovORbku7roaThJSx5UL0Hy7qoVIQKR9cXBF95dUbIp
+	umBD3YjcVm8uS199NAGr854k9B2C7lYYdiGqp+FN+uIAagdLuKtoPy5o2jKftEUWXdgWuk0Ykzk
+	m+NUBMUH5OKwBu2cFnzkfFrwS7uU/GABx6jABi/1zPHz+GONMBUHO5n2xM6GLmiQZzeaewVPVsL
+	u9AhseYipmEwKzhI04FM/STfSGEwZ1e92Wq3oH0z1wm86VDtj/jgSSq3Y5zudMzaysjTJvaOwZT
+	cJhnODi9VDa/K5v04YClRRIQS0AQk/0TENsKV4mWyjTwcjlAS+sMwvLNKeQpR3YxthgfmGW+vGC
+	Me/3uugj/to9IxDZCMfRLIY/dV8INX8gyeiIJqTCGPX0oCUsIqHPCl8X5cgYV2jn+uhm/grtWTK
+	7BJETvcTcnyZ15Nxt9dh3zULQ643PIKjn3A1SP+O/okGradLrTBqhRl7t+SQwsYgnP6OHnLDe/Z
+	/WI/yNmM=
+X-Received: by 2002:a05:693c:2202:20b0:38a:b07b:555 with SMTP id 5a478bee46e88-38ad4a4976bmr27785457eec.4.1798573882298;
+        Tue, 29 Dec 2026 11:51:22 -0800 (PST)
+Received: from ?IPV6:2620:10d:c085:21c1::11d5? ([2620:10d:c090:400::4:aafc])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm95699754c88.5.2026.12.29.11.51.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 11:51:21 -0800 (PST)
+Message-ID: <c7eee567-abf7-435a-96bc-f640751283d6@gmail.com>
+Date: Tue, 29 Dec 2026 11:51:19 -0800
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -114,103 +93,73 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 3/4] veth: turn off the peer's checksum offload while
+ XDP is attached
+To: Valentin D'Emmanuele <valentin@devling.xyz>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
+ Toshiaki Makita <toshiaki.makita1@gmail.com>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org
+References: <20261228224107.3297441-1-valentin@devling.xyz>
+ <20261228224107.3297441-4-valentin@devling.xyz>
+ <0135039f-8bd9-4db4-b5eb-52a062254fb6@gmail.com>
+ <20261229190618.1144434-1-valentin@devling.xyz>
+Content-Language: en-US
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+In-Reply-To: <20261229190618.1144434-1-valentin@devling.xyz>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-emit_tail_call() decrements the tail call counter and writes it back
-before it checks whether the target slot is populated, so a tail call to
-an empty slot still consumes one of MAX_TAIL_CALL_CNT.  The interpreter
-checks the limit first but only counts a tail call once the target
-program is known to be non-NULL (see commit 3733f4be2870 ("bpf: Do not
-increment tailcall count when prog is NULL")).
 
-As a result, after MAX_TAIL_CALL_CNT (33) tail calls to empty slots the
-JIT refuses a subsequent valid tail call that the interpreter still runs.
-After 32 of them both still run it.
 
-Keep the decremented counter in a register and write it back only once
-the target program is known to be non-NULL, so the counter matches the
-interpreter.  Load the program pointer into the other temporary so that
-the counter does not have to be read again.  The same problem was fixed
-in the s390 JIT in commit e4094d56c559 ("s390/bpf: Do not increment
-tailcall count when prog is NULL") and in the powerpc64 JIT in
-commit 521bd39d9d28 ("powerpc64/bpf: do not increment tailcall count
-when prog is NULL").
+On 12/29/26 11:06 AM, Valentin D'Emmanuele wrote:
+> On Tue, 29 Dec 2026 09:27:13 -0800, Mohsin Bashir wrote:
+>> I was wondering that the software cost (as you noted) may be too high
+>> for certain use-cases which may work fine without this fix such as
+>> XDP_PASS. Should this patch be sent as RFC?
+> 
+> Hi Mohsin,
+> 
+> True, a program that only returns XDP_PASS works today and just gets
+> slower. But with XDP_TX or XDP_REDIRECT these packets are dropped, TCP
+> doesn't even connect! And if the program removes an outer header before
+> XDP_PASS, a wrong inner checksum can be accepted. veth can't know the
+> verdict when the peer sends, so the patch does it for every program.
+> 
+> The other way is to complete the checksum in veth, just before the program
+> runs. With XDP_PASS in a KVM guest, compared to net:
+> 
+>                            this patch    in veth
+>    sendfile(), MTU 1500       -41%         -16%
+>    sendfile(), MTU 9000       -32%         -13%
+>    send(), MTU 1500            -3%         -11%
+>    send(), MTU 9000           -16%         -18%
+> 
+> send() gets a bit slower, but the worst case is much better. I'm happy to
+> switch to that one, or to resend as RFC if the maintainers prefer. What do
+> you think?
+> 
+> Valentin
 
-Fixes: eb63cfcd2ee8 ("mips, bpf: Add eBPF JIT for 32-bit MIPS")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
----
-Changes in v2:
- - Keep the decremented counter in t2 and load prog into t1, instead of
-   reading the counter from the stack a second time on the taken path.
-   Suggested by the Sashiko review.
+Hi Valentin,
 
-Tested under QEMU (malta, 32-bit MIPS) with BPF_PROG_TEST_RUN, comparing
-the JIT against the interpreter:
-
-  1 empty-slot tail call:
-         interpreter 0xb1, JIT 0xb1
-  33 empty-slot tail calls, then a valid tail call:
-         interpreter 0xcc, unfixed JIT 0xb2, fixed JIT 0xcc
-  32 empty-slot tail calls, then a valid tail call:
-         interpreter 0xcc, JIT 0xcc
-
-A chain of 40 programs, each tail-calling the next, stops after 33 tail
-calls on both the interpreter and the fixed JIT, so the limit itself is
-unchanged.
-
- arch/mips/net/bpf_jit_comp32.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp32.c
-index 01f1fec7d9b7..5b1e275d2f43 100644
---- a/arch/mips/net/bpf_jit_comp32.c
-+++ b/arch/mips/net/bpf_jit_comp32.c
-@@ -1385,12 +1385,17 @@ static int emit_tail_call(struct jit_context *ctx)
- 	emit(ctx, sltu, t1, ind, t1);            /* t1 = ind < t1            */
- 	emit(ctx, beqz, t1, get_offset(ctx, 1)); /* PC += off(1) if t1 == 0  */
- 						 /* (next insn delay slot)   */
--	/* if (TCC-- <= 0) goto out */
-+	/*
-+	 * if (TCC-- <= 0) goto out
-+	 *
-+	 * Only t2 is decremented here.  It is stored back below, once the
-+	 * target program is known to be non-NULL, so that a tail call to an
-+	 * empty slot does not consume the counter (matching the interpreter).
-+	 */
- 	emit(ctx, lw, t2, ctx->stack_size, MIPS_R_SP);  /* t2 = *(SP + size) */
- 	emit_load_delay(ctx);                     /* Load delay slot         */
- 	emit(ctx, blez, t2, get_offset(ctx, 1));  /* PC += off(1) if t2 <= 0 */
- 	emit(ctx, addiu, t2, t2, -1);             /* t2-- (delay slot)       */
--	emit(ctx, sw, t2, ctx->stack_size, MIPS_R_SP);  /* *(SP + size) = t2 */
- 
- 	/* prog = ary->ptrs[ind] */
- 	off = offsetof(struct bpf_array, ptrs);
-@@ -1398,18 +1403,21 @@ static int emit_tail_call(struct jit_context *ctx)
- 		return -1;
- 	emit(ctx, sll, t1, ind, 2);               /* t1 = ind << 2           */
- 	emit(ctx, addu, t1, t1, ary);             /* t1 += ary               */
--	emit(ctx, lw, t2, off, t1);               /* t2 = *(t1 + off)        */
-+	emit(ctx, lw, t1, off, t1);               /* t1 = *(t1 + off)        */
- 	emit_load_delay(ctx);                     /* Load delay slot         */
- 
- 	/* if (prog == 0) goto out */
--	emit(ctx, beqz, t2, get_offset(ctx, 1));  /* PC += off(1) if t2 == 0 */
-+	emit(ctx, beqz, t1, get_offset(ctx, 1));  /* PC += off(1) if t1 == 0 */
- 	emit(ctx, nop);                           /* Delay slot              */
- 
-+	/* The tail call will be taken, so commit the decremented counter. */
-+	emit(ctx, sw, t2, ctx->stack_size, MIPS_R_SP);  /* *(SP + size) = t2 */
-+
- 	/* func = prog->bpf_func + 8 (prologue skip offset) */
- 	off = offsetof(struct bpf_prog, bpf_func);
- 	if (off > 0x7fff)
- 		return -1;
--	emit(ctx, lw, t1, off, t2);                /* t1 = *(t2 + off)       */
-+	emit(ctx, lw, t1, off, t1);                /* t1 = *(t1 + off)       */
- 	emit_load_delay(ctx);                      /* Load delay slot        */
- 	emit(ctx, addiu, t1, t1, JIT_TCALL_SKIP);  /* t1 += skip (8 or 12)   */
- 
--- 
-2.34.1
-
+Thanks for sharing the details, this is informative. But the original 
+patch is more aligned with the current design where veth already turns 
+off GSO on the peer. I'll wait for other reviewers/maintainers to chime in.
