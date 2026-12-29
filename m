@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798583836;
-	b=MX/uubOLUD8dSwg9GGoMf7FyBs7QjACfopMqGIWU9dF5gFmZgSEmHJFzcmCmI4Z79hDq
-	 P2VwmGVE/yIDKWsLJATuqFpEaB8iotpgsYraeie91fSpqE4hZl/BL/UrmRuYDr1zaO1p7
-	 lT0u86ZvWWi9IrvJdVvSf6isYM68CGEMA8XBCnq4hMGRLh9vH68qukULPm9XjyChZ4Ws8
-	 RI6RAi1L9FzQyAyKoqSTMTfSA2r3U4N3BpYAFSbjjN0/40uMTelcQdGR4kqfVWs6I8TSj
-	 Xtu7njxD0aW0W07tydAuYQjpmYecKjh2RMPAGfzlrdWiRJ0NvXw3yvQRaDdNOcILhrQ==
+	t=1798583841;
+	b=dedI9epPY47Htu3SaEepPcDnLiVO7+QX97k0Gt70N36GXd1lS/iU/arXUeQfDTI18GEP
+	 Wa+qCXBWu6sQqUeWE74Z1epHCyKry8ODN+3zUuQiXozma2qmgfQepNTF1M+Owtjws4WOL
+	 TJuVionTPWKu+LwlZPK+MpgmUiz9oPXkEDVho3Pql3y4lXtZDXkcymfwPFe9J8n7EWwRk
+	 ywIXHwyDdNuCp0Q/Us5RywFhxj/cOns6kI0tLRcEL7y9n0zGOZcLdiShg4zkdRMDu9xCB
+	 umSwTcg/ECR1ramKcGU6u4seDR8/ec4/04bK5kQMxxwp191f1PosuS6GTYXuRJ8KtTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798583836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798583841;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=DfHEh/3YfKxMu0k75OisDqV7GCIU7nBkBsRr7LI+pyU=;
-	b=FBlJ48TRUvE69ufzE1vEtZMcbqY1BInbNq2+bMQiiteuMoC+t6osDIY4nlPd9n/bSsVP
-	 7Q9NDdfrzK/iwbWVnu560+VNaK3BybvDsF/ToPR4LOMPSpsrvEiCA+SlNCIJdcFbq3OMi
-	 JTyXcySF0KgB+sCK62CxdcS0upLJ4L93TZRk3E6+V/DjTjGZNxpfHwpl9bW+SYWivK6RY
-	 yELMvXF70GkbjpijZ/8hlD45qhVtsjsOhvn3rwjQjJsasdlASz1Ww9qk0E3/g0+vQ2Id0
-	 PGp0GrE8+etA/w4IZc0viFocYjuuRyDWpvkoLEFpGtGJOLgdM7Rgd7CA6I8eiDfwlKg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/zqe6wN0zI66rg4j+n6YoraaKZoGoV1FTaj99SztrU8=;
+	b=B7QuvgdIuEPHShMURIZHPHKrRljrZPK/sK5MGL+09L0T6VaIUPM6nmV6xibGICs3JWor
+	 eewEdTMlH5olfERM42hE6AOmKSbNZMsDJ17fRikLe6qvBaqzlEE3fcQlKFAahFfnsWhxU
+	 U4uaxfYDvWhYKptXTSON0Nhsoj36Aw7Hwzh7yLVwPpv8ijD2ihVwz2lo5CW139gDLeHEZ
+	 QYJNnCgjVSU3Uc8fWYG2aoVtfvoKekBeBsvPOtVZwu3+ooKhRSvC2lIdvJWE6j/T0idbT
+	 oYpztV408KAY3YsYI8s1eRJMdd7wrfY2Tp6UcNzZoA0EYGMRaM1uNEGFuoK+w8qkeXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Vbc/GcbW";
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kuynbeOH;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CEB6606A684
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 22:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CEB6606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D38606A31F
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 22:37:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D38606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vbc/GcbW
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c59f95a796eso802865666b.1
-        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 14:37:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kuynbeOH
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5a84b9acfaso85538066b.0
+        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 14:37:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798583834; x=1799188634; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DfHEh/3YfKxMu0k75OisDqV7GCIU7nBkBsRr7LI+pyU=;
-        b=Vbc/GcbWX3jwIXjijZoOtchoIVbk5T2jRLwyLtPfKiF8WNFI6oGo4GBiJ+bUwH4vLA
-         OicMAq4c2UiECSp0WgGsLXMxu1htAZjqHXnBCNJkKawCWm58sTfs/Z+P6AenGdDeNOQR
-         IvDBPkfPM5PoJHn4YmLPDjOx4Vtu+5uDsSYm3jungj6pVvHOc/CYT36fk/XYzs8KtH2A
-         HvGl/KpHQrQf0WXNM6MOxKFSBSCyQdb1Ijrk8lc1AYwQWFp1GjlUyMhk9jHAax4HbIz/
-         0qYgRyaQEi82pz9eCx9O+lgWsmkGcwB8FhYsMWOiv3RtaGXj2lPsK3NP5kRbAC31cuV9
-         XEnw==
+        d=gmail.com; s=20260707; t=1798583840; x=1799188640; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/zqe6wN0zI66rg4j+n6YoraaKZoGoV1FTaj99SztrU8=;
+        b=kuynbeOHDJ8iwk3P/Ssma+gbaCIGQsSZVyeuWVD+cXB3iauBwhdL0dwikZFRhMyNOs
+         uB9FMday4l1Q+eNClKBJ9Uq3Kv7xSv8rlmN93I75li8RIykiAinLOE26RSpR8+zQT8kK
+         Av3viw5w43xOfwd7gkO64DBeq3yJAS+nsIZaEKalnNeLXR71rQpuO5d1sp1juFMDF9el
+         NnI/dY6z3h+2Fk1dLJLfJSnPvrUjut3foeSfjG9bKKfdXfPnBzohGRfsbBoVnQmptNtM
+         Si3hFIzDyThpL10hoAp+sCmo//iAmNFisPP7Y/Y6Zv+ASuUtpfisorSJWc1gSAbEIX30
+         n4xg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798583834; x=1799188634;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DfHEh/3YfKxMu0k75OisDqV7GCIU7nBkBsRr7LI+pyU=;
-        b=CfpyzMIGJoiCwaPok5MWWxFvJ1eByn2Mkk46Rzg55wTLjapuaY/to4tUZfFWOyKtq4
-         Bm72/tNBYRNkDlJHx1nw5U824aeCUzGpiCZeZQqTGPI52NfHdheqrb+CdDzgsd2379Js
-         ppdFJz3lTLyfzfO0Sn6NJNaEJ6gAFt1dSBLC5c0VyrsQU/qjEjQHVfz014Yj7/g0/7mc
-         8oW3k60BjfhjtH7qKZSDknsUOlPi2jRxcfY7kWzXR10JHnnpcVDTMqfWBikqQE4bBGji
-         vVPWxIGgVWC38thfldDRVra1GvWnit6V1mqdKbOsyGRvHPHmoGtXPiCvK8byUPcwJ2Oe
-         AMWA==
-X-Forwarded-Encrypted: i=1; AL+hErFXzEowGOAiYRGWeTng5XRUEscEyvrqCv6jyK+pai3HS/h9ML7HQ8GgLyxhhVkTzTIwxhk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkX4npfr1btyuA7jo5f02YS72y/anf3xOsHIY/kEsDG4fTuVua
-	xhxJYV4c6D8af6EKTwpj/Fl4y6XaTU2cT1su8/8o4Qt6n/jxonvYrxHA
-X-Gm-Gg: AZFdTZeVoWVGBXdvOlH37x/2mkcAouQUF/dwEvIeL4jrBTBf3zHyoSMxyP8D9A5GnnJ
-	SdM2KxqiLSp6++GrrIT7RLeGB0TKmqYZeOSeY6F/23gtiZIoWrMeyMIrItp2rBpLFYcTbB8WTIt
-	xKLPKX1t6dYOobdUkAUXfQM7lFGVXVh+jXakID2gJYAb25ICyzxmlUfHprOXK/MK1G26TpZTici
-	gLPztb3vzjaFs5ehhFBMDktzUKdt5Gn3qP/oidG+DvNwSvnKzm+92n0cM4sMZYKyF9OEDgL1UJG
-	VYR7dRM6rI/gr4R3QnNSVw3GwTZt8tbVAeQGMazAKDEfJ+xtDvzmm1wMspBXb+Rhtea456GMFGO
-	EHVz2v6xc+KtcxXoOFLX508zd2EfsE1FEq4vvulrZCot3tqm02XB71mDPsts4k6teEdXEL3ZL5v
-	QMeyWl9ItfKzGFcGHSr4Qim7emL4hpmihPR3grAS8DKy0957sgPNR6uKkZ5bTXKUzd/TIrx35R/
-	uH+ANZ803mZjALZu/wUuMRwo6SP3WEz/Y4OcN4LomQXq1U3TKl/bctPpAPWW7CfqlK9cIFsk0hz
-	ACRH2Lki+kvVhMCpkxhEIiNS4eHperDzsvRodAxWwtt/ZW+TQnceX6OLXGquy8MTJzFPU2tPxpJ
-	uOURNFORbCggFzLhx626z1L8cR4tseM/heee1RDWlwFrj/+G1NixxvAaWoQnNhM888xMdvxbknp
-	QLLng5DLcKumfqit43wgyJKCXaRUPBT77Sv8ouJNHZ/w==
-X-Received: by 2002:a17:907:dac:b0:c55:7046:e095 with SMTP id a640c23a62f3a-c59ea5fd90bmr1391379366b.2.1798583833624;
-        Tue, 29 Dec 2026 14:37:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798583840; x=1799188640;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/zqe6wN0zI66rg4j+n6YoraaKZoGoV1FTaj99SztrU8=;
+        b=kswKTiVbsYdtna+yLg99pgJMUwXKvj5nFJbxIC0dCALjkKLgRoD827OmutS5zEHbHx
+         IBlvrYLwep+UThXpGpgRHo/CAWLQEaWnF+uGiOyTAynrUrGEZeHOuB9L2XVpQIpfWcOt
+         72LuurEMIxRbjEH7xq7vTK/lwu4Q+BtTDrEg4PCIUAElGYamVr+33acO0mwiIUg0kYWk
+         TzyrdGDmQTUhdP9H9TLGRfAp8e10lMn4AnVGBvIQVBeUhg0ih6nx94CzpLurx7yCiIZn
+         aVDyL8qAPIofcnhPhJ/mqTe8dr8uJXcZaiOGUKD7sLDl7amkCpTFl1tc+2uUabjQYPmz
+         z27w==
+X-Forwarded-Encrypted: i=1; AL+hErEedZN2bgyXHzx4H5dZzRQOzytEe4y5ypZ+st/glChgeFwCsykpuWxKUvgaIiRUjUzC/lw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGuE9GjZM14boAtx9Wx8YvpBDew31ZJJUFbD2USSf3xt+C6u4I
+	B7CAy87YtJQ5GYC/BAYXb1gshTATAO7ePeunsNoADSZcflCE19hb496a
+X-Gm-Gg: AZFdTZcRtTpTXC+nmQHAnH5VpobBNgLFuY2uWLkC4ssCeGWP8XmZ8ADv9KoCPOVD9XI
+	8t2IlzHH7q4QM+6n0oVsqalWzBZUsLnwDXVioU7ftitceWVikyMbxZrXfeLqJm9Cusxhq8XPUrk
+	JExvWMrnoNwh+DjyRRfOjAA0Pc1otq/q3lovx7hKAvet0xV+XWPv0YkdoNx7pJm2QuR/3Q0Zc1J
+	fyqgDLmD2rGn2mkkEgVKwtUVdoiRyJI+s5IIgYei1tjoAUgq031dg6vJD4nmuG9psi+vIbd2G4Y
+	Ee43il3gmasnI2GYLOd6Tf7PzMvPCfTZTwj8bk/khQA8gkPkB8DA4yNNOF4hojK8xVwo7HoKuQI
+	cCVrVsyN3Pd6p+hdtCIL8YGcGtshz6+Wuuy0JKoDsHtJISFB86aRmrMZGSMvd+/mqdCkwXWjWvz
+	zMNuMAPKxElN/LvVC4CYZSI4/sGLjurxDtMb7Blg9beweWMdX2v0sRdl+CPhNQJehAvBPxuV1Ld
+	1DjhGmb57EnN23JfquKcA5EtwRSFBow7GI5thw+M1pA72tDIRgbFQ5qMTrW3Lq6INRz1XGzvePi
+	KIoqhpl0qgbgoUaeKxxFVEmUePi0VspAu1pjPmox6UDkymWf5WUmd4b5Acd2tAf8cvdIhVNQr/u
+	1s1v6KOrvWu1pDizdwpTMlN9Om1CeoKd4VK7fz2faFneSAZFx7CEiYg64xHJwoxomxDwdFiUClT
+	JhMHKT7BBG+m/a3KN0q4uEdjvzMHu2DZe/4w9AhQk2
+X-Received: by 2002:a17:907:2d25:b0:c55:7e1e:c956 with SMTP id a640c23a62f3a-c59ea81981cmr1431530266b.23.1798583839521;
+        Tue, 29 Dec 2026 14:37:19 -0800 (PST)
 Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a3f4116b2sm351434566b.69.2026.12.29.14.37.10
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ec4fsm919004166b.74.2026.12.29.14.37.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:37:12 -0800 (PST)
+        Tue, 29 Dec 2026 14:37:18 -0800 (PST)
 From: Utku Erol <utkuerol71@gmail.com>
 To: ast@kernel.org,
 	daniel@iogearbox.net,
 	andrii@kernel.org,
 	eddyz87@gmail.com,
 	memxor@gmail.com,
-	davem@davemloft.net,
-	andreas@gaisler.com
+	johan.almbladh@anyfinetworks.com,
+	paulburton@kernel.org,
+	tsbogend@alpha.franken.de
 Cc: martin.lau@linux.dev,
 	song@kernel.org,
 	yonghong.song@linux.dev,
@@ -95,15 +95,12 @@ Cc: martin.lau@linux.dev,
 	emil@etsalapatis.com,
 	ihor.solodrai@linux.dev,
 	bpf@vger.kernel.org,
-	sparclinux@vger.kernel.org,
-	Utku Erol <utkuerol71@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH bpf 2/2] bpf, sparc64: Use only the low 32 bits of the tail call index
-Date: Wed, 30 Dec 2026 01:36:56 +0300
-Message-Id: <20261229223656.1655556-3-utkuerol71@gmail.com>
+	linux-mips@vger.kernel.org,
+	Utku Erol <utkuerol71@gmail.com>
+Subject: [PATCH bpf 0/2] bpf, mips: Fix two JIT miscompilations
+Date: Wed, 30 Dec 2026 01:37:12 +0300
+Message-Id: <20261229223714.1655609-1-utkuerol71@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261229223656.1655556-1-utkuerol71@gmail.com>
-References: <20261229223656.1655556-1-utkuerol71@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -115,40 +112,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The index of a tail call is a u32: the interpreter and most other JITs
-ignore the high word of R3. The sparc64 JIT compares the whole register
-with max_entries, so a tail call with a valid index and a non-zero high
-word falls through instead of reaching the target. An out-of-bounds access
-is not possible.
+Two independent fixes for the MIPS BPF JITs, found by differential testing
+of the JIT against the interpreter under QEMU:
 
-Zero extend the index first. R3 is clobbered by the call anyway.
+ - Patch 1 (MIPS32): 64-bit shifts by register overwrite the shift count
+   when dst and src are the same register.
+ - Patch 2 (MIPS64): the tail call index is compared as 64 bits although it
+   is a u32, so a valid index with a non-zero high word is not taken. No
+   out-of-bounds access is possible.
 
-Found using my test setup and fixed with AI assistance (Claude).
-Tested by comparing the JIT with the interpreter under qemu-system-sparc64
-(sun4u) with BPF_JIT_ALWAYS_ON=n: with index 1 and a high word of 1 or
-0xffffffff, the JIT did not reach the target before, and does after.
+Patch 2 touches the same function as "mips, bpf: Do not count untaken tail
+calls in the MIPS64 JIT", which I sent on 2026-12-29. The two apply in
+either order.
 
-Fixes: 7a12b5031c6b ("sparc64: Add eBPF JIT.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
----
- arch/sparc/net/bpf_jit_comp_64.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/arch/sparc/net/bpf_jit_comp_64.c b/arch/sparc/net/bpf_jit_comp_64.c
-index c8760ab98fcc..359578f83cd3 100644
---- a/arch/sparc/net/bpf_jit_comp_64.c
-+++ b/arch/sparc/net/bpf_jit_comp_64.c
-@@ -856,6 +856,9 @@ static void emit_tail_call(struct jit_ctx *ctx)
- 
- 	ctx->saw_tail_call = true;
- 
-+	/* The index is a u32 */
-+	emit_alu3_K(SRL, bpf_index, 0, bpf_index, ctx);
-+
- 	off = offsetof(struct bpf_array, map.max_entries);
- 	emit(LD32 | IMMED | RS1(bpf_array) | S13(off) | RD(tmp), ctx);
- 	emit_cmp(bpf_index, tmp, ctx);
--- 
-2.34.1
-
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
