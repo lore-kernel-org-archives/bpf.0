@@ -1,49 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585207;
-	b=sDLOYm9JyymAfZe8B8xT8/Ii5i3j2oz8ZCO1Oh/ljuTXFsnCrbfutLC3B+Y5y6ruclqO
-	 G61+EyylXs/+xP/6ygqgj6V5tfyU2sE6SG68rlsepK5dzyS39c6KOlMK4xfnRe9s1FODn
-	 a7MfHKuzYynJaOkZnpHL5Q0lT+33bZ94tQ6vYkl68S5jX2P/tAyrXKstNKfs9hkER20Mg
-	 FwYYvXfVjlORQ+hi/cunKLfDqO1rQOZjbqDKjCllATtR2ljWJKMR6oj/53MdomV0Pc9Q2
-	 M6D/4n9vYL9chHTv/CWBI28Aein8TcIxsud09q8/Q96cY6a5EXtvgv+tEwJk+DcmoAg==
+	t=1798586421;
+	b=JcCvsvSUpe2TSlwLKym59K8xo8Wi5VICoETEA/2YvHUbvV/Rz0NEvUp/l9eas2jxzZvX
+	 Pm0AfUVjZc/DEveOMdQgf5lTZSOdU6xOmRUkVNpn1EdklwN9zLejFkz2FokZSVxJBWyj1
+	 3i2/8L5dJpdmpm3i6kfDQ8G7EVzkokXJKC+Gx8mEZKcxG5nJwJa/PMOH2I2dsnG2cJhBY
+	 xAYYrCRmO0WA1nvhG6pyA80AEJQi1nkl6kj9c0uw+/lVS7DIVL5Y/xClex/qXtLAm+Vuc
+	 ZiqhMB9ypjGIx4vCspfv4OjzcPRB4wKb5prV/GqvkJ1sxnK+BucHGRXRviU6sgQGzsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585207;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=1jFpgIWc4gkt7hpbP1ibeMhvsNVwMBzOTbUg49ODhnI=;
-	b=pP+fXakNicJCSIq+8FO3kNXMs04lYk+sZgosLAIUCJ8JhlghNB4+obAUAEX0v76bW7ba
-	 DtR3c4ERG78OK4/YASD4TRtK5ZdCz4EZnr21p9tNqO4dLdi10kWC28kM324/f5eIUXKQT
-	 03sfLM5ekIqMge4J56+N4ydxiZRGNpDpNx2x/PRds+DHH71mZAoxEyWRUPgDQa37K/5lz
-	 jHpFFOY3Kl+GyOLKS0Nexx4ls9d/O6QN33zx4W6hRu13o2Sc/4N5eTvcsm+GwShIGsqvJ
-	 6EQ0SpIPidnR64+/dKtjr+mjFGwNsIrCZTDPrm30SeP3yAiO8HFK1PirJ/hxKmZs4Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798586421;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=EEbVY1Nc+4weQhEpL9C0fxgH+IOo+uYYRbAU3DKmrwA=;
+	b=S4tpiWIUDkpyc5Toxjo2/FcaK0H6p3/wfTpoVhEZWZADnP5RDV0AIfh/eVG/C/oI3RCX
+	 4p1/qji37T26qX9CNn/M4SNQzp/iy5ID4MrT3kxJOa1onhJHeyak7CiwFgg13WkQ7cZiQ
+	 r12+1H1Qdi8zxLBaHd6IFzn4sEo4/B0IYymu9s5xURYfjzLLV/n2+LzURueKSAVc7VIPm
+	 rvmABdQ1xBQ7qh3jS5bMSJCGuUwTWcXdUox1xjhto+mnMxgOBg5ZjkeceUQu4YpOHvNnS
+	 XkYaSXYS0H80lDD5fG5e32HmC/8G3K1RWo25CD+gURbbCSdab8iZW7wdX0aFaiw2+pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiUTL+Sg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9A8ynmr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C09606A31F;
-	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBB3606A682;
+	Tue, 29 Dec 2026 23:20:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiUTL+Sg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772181F000D9;
-	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9A8ynmr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E718A1F000DA;
+	Tue, 29 Dec 2026 23:20:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798585206;
-	bh=1jFpgIWc4gkt7hpbP1ibeMhvsNVwMBzOTbUg49ODhnI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=KiUTL+SguwayeZSWRJLWCDJ14+v2HcBrD1mioVZXTHwZKTMTiRa7k4MujLrXx1FMJ
-	 x8D9TJxBhmtn41GkDvu2669vw9GRAO+S5Vo2GFY0edy2WgIeQwcUrjn8N/LTHwIpne
-	 m8z3IcxEZHaJYb4grz55KsuJcTUXRpsJz72wLHjIkiYcLvYNNGd5gXzAL6Dbc4lRZz
-	 xmOeKZsAbx/G555Jqt4Tjkb6LYS3T/CIIdfQPiAEmg/yF3q8s2gkD8isCR4Mtka5ON
-	 WBLh5zEyB8YwFltdtqXVAdUsXeBMOhYV7byPr/kPN0910UyhrIkDCC7tGomDZmX6OT
-	 0/gSHOsZ0GVIw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 67F43380820F;
-	Tue, 29 Dec 2026 23:00:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798586421;
+	bh=EEbVY1Nc+4weQhEpL9C0fxgH+IOo+uYYRbAU3DKmrwA=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=k9A8ynmrt9x5Tm4DbTRVwonYwIkWmEVQiPt67TvP+Vvz6cB8HaQiizoB6mVnB5JNB
+	 1OP/lA642V+H4SEChGEOVgXjAn3F9GIaHoBQvF9/Ewjk4wixesKr+EA4x0Cuo67AlA
+	 0gn/SVwZdYMBquzKpmRayJlBtw8czEwvua6k5Hjr3qA7gbJQ8Q5XTIQST/lI4UISj3
+	 ls/A5GLCwkm9sMu3ZYHFz5a6CH4kF7jMnX3Zrp7ocTW0VeN6zcwJDgNJs25d41se2p
+	 1+X/6XXSgH1KohqGWMURnyaUVWSKT+Mf6pUGpNhwocnKvLccR8Yc7GYTSKpAbKiY2I
+	 G217VfkQRWhxA==
+Content-Type: multipart/mixed; boundary="===============3688968884939686265=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -53,50 +49,85 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
- netlink
- policy
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179858520505.3100008.14667417454640042428.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 23:00:05 +0000
-References: <20261227092827.19088-2-bestswngs@gmail.com>
-In-Reply-To: <20261227092827.19088-2-bestswngs@gmail.com>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: daniel@iogearbox.net, razor@blackwall.org, idosch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, bpf@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
- stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
+Message-Id: <5a1a937245dd036e9d9fc51242fef9349b2be1dd9c8602f36faa9593bb1c5d28@mail.kernel.org>
+In-Reply-To: <20261229154955.141199-2-moha.bekh.pro@gmail.com>
+References: <20261229154955.141199-2-moha.bekh.pro@gmail.com>
+Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from kmalloc_nolock()
+From: bot+bpf-ci@kernel.org
+To: moha.bekh.pro@gmail.com,hannes@cmpxchg.org,mhocko@kernel.org,roman.gushchin@linux.dev,shakeel.butt@linux.dev,akpm@linux-foundation.org
+Cc: muchun.song@linux.dev,vbabka@kernel.org,harry@kernel.org,hao.li@linux.dev,ast@kernel.org,tj@kernel.org,cgroups@vger.kernel.org,linux-mm@kvack.org,bpf@vger.kernel.org,sched-ext@lists.linux.dev,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue, 29 Dec 2026 23:20:18 +0000 (UTC)
 
-Hello:
+--===============3688968884939686265==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+> mm: memcg: do not drop stock references from kmalloc_nolock()
 
-On Sun, 27 Dec 2026 01:28:28 -0800 you wrote:
-> IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
-> U16_MAX and store it directly in dev->needed_headroom and
-> dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
-> tailroom reservation on every locally generated skb, and when
-> LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
-> IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
-> skb_reset_network_header() truncates the 16-bit skb->network_header
-> offset and leaves skb_network_offset(skb) negative (-65536). In
-> neigh_resolve_output(), __skb_pull() converts that to 0xffff0000 and
-> moves skb->data ~4 GiB past skb->head before dev_hard_header() writes
-> the link-layer header out of bounds:
-> 
-> [...]
+TL;DR:
+- Possible remaining css_put()/wakeup under runqueue lock via
+  free_pages_nolock(), since page uncharge hardcodes true
+- Design question: defer css_release() to irq_work instead, as Roman
+  suggested; unanswered
 
-Here is the summary with links:
-  - [net,v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
-    https://git.kernel.org/netdev/net/c/a9187d012cab
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+[ ... ]
+
+> @@ -3366,7 +3388,7 @@ void __memcg_kmem_uncharge_page(struct page *page, int order)
+>  	if (!objcg)
+>  		return;
+>  
+> -	obj_cgroup_uncharge_pages(objcg, nr_pages);
+> +	obj_cgroup_uncharge_pages(objcg, nr_pages, true);
+>  	page->memcg_data = 0;
+>  	obj_cgroup_put(objcg);
+>  }
+
+This isn't a regression introduced here, but is the hardcoded true correct
+for every caller?
+
+__memcg_kmem_uncharge_page() is also reached from the any-context page free,
+free_pages_nolock():
+
+free_pages_nolock()
+  ___free_pages(..., FPI_NOLOCK)
+    __free_frozen_pages()
+      __free_pages_prepare()
+        if (memcg_kmem_online() && PageMemcgKmem(page))
+            __memcg_kmem_uncharge_page(page, order);
+          obj_cgroup_uncharge_pages(objcg, nr_pages, true)
+            refill_stock(memcg, nr_pages)
+              css_put(&cached->css);
+
+A non-sleepable BPF arena allocation that fails after
+alloc_pages_nolock(__GFP_ACCOUNT) goes through bpf_free_pages() and
+free_pages_nolock(), so it looks like it can still hit the same
+refill_stock() -> css_put() -> css_release() -> queue_work() ->
+try_to_wake_up() sequence with a runqueue lock held.
+
+__free_pages_prepare() has fpi_flags available, but they are not used for
+this call.  Should the FPI_NOLOCK case also pass false, for example by
+handing !(fpi_flags & FPI_NOLOCK) down to the uncharge?  Or should the
+changelog state that the page-level nolock free is out of scope?
+
+Separately, Roman Gushchin replied to this patch with a design concern:
+
+> Good catch! But I believe a better fix would be something like what
+> ac6615d926a5 ("mm/memcontrol: defer obj_cgroup_release() to irq_work")
+> does applied to css_release().
+
+Would deferring the css_release() work to irq_work, as obj_cgroup_release()
+does, be preferable to plumbing allow_spinning through the uncharge and
+stock paths?  I didn't see a reply to that in the thread.
 
 
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52629158748
+--===============3688968884939686265==--
