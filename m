@@ -1,115 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584219;
-	b=gsVJzQGt3uwX5ZnoUIy6Xrfz17q5RcZwcEcfZ0KRc4PKEy0t+kzTUBOPj/s/fCLrP77i
-	 WkaVdiRHy7fyr1fmkkv5ArwGXfg1CML9TSi3nvStTjagP/ia2VEzx/1T5pe/LUBuafXUs
-	 ZJNtCk2U35gMOSbhGWIZ4CFexb5LMc+v/lihx8DfvHob93uQ1Kss1WrLwzEjRJwSQQsrW
-	 dKqLbEQorcRUs71EsEaWZAmPN1uv0xC8o42FOCGA2o07OEwcliynoEcXtZGrGFY0w66ld
-	 BLYICTEZYWh5VjsvEyUfxrfRq6A6T4ZuFAnqLfT+Bm7bOsU9kfd7+hTAYRPNh2qXrng==
+	t=1798584242;
+	b=VcOzzAp/Ns533qP3X9q9tM1So9nRT4bsBHxcUjRZNLTqaen2ZRtrp1LOvJJvcP+972C9
+	 SBWoVoK58GJS+WN5Fy8cpDddrL6cj1B7S7cRF1f0CEC9IheYxQZgz5v76Bfa6YwdGuVem
+	 ZK+Alm5W+nRajQ9mFVhShGd+66MOkiW+ERDW83XYy87xPg5sm16vRmz/CbyQwBWwkHSNy
+	 LVbiyht2eag/h7rYVPyZJI3tlt0qSfmI+XULssmznmcXgnGoKtV1XWmY1pl3FvJLg1VdQ
+	 K4vhVR6H/3EdsGQNeoTH5yRfMr5061nFx8dMLzW/ezYTeTdldFjr77J/IGMSnCVRu6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CybHvfCMPK3bDZ28ERAzxArnM1pzWKNlCjJXb7sf/3k=;
-	b=OCrVzdTy0FJ0dxpm8FphP6mXS8EzCg3u7Sm7CZ41HVCjz39kIBiVz9qwYYPPwRsxDfr6
-	 xJJzuGxHFTAFmJqWwHVbXKlmytCiHRbeGXkUdHWoSPUiBkHKMddP7Aml3ljGIi4EhI8pR
-	 f8yHkDknR3FtJ6pAhxTDWS2E8GRPKxLETSkyoCKjpeBVVrtqHGDqcy4X3qhHocO7wsJnQ
-	 upD6ofViE++YqZkFdL5GYFxWJ+JKReZnYdZ1QzianmCu0J8QIYYEp8He3AlwgQUEYqd+a
-	 ugQMYqKt77b3P3yjwkfkTzozwxoVHwX/a0M+4z5E7DIWfSMRYXD053TRODcK2WMKfAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584242;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YIiFpdWSfciKx/PLcvgGJNwrbTAfMwNgib1NQ3QVIkM=;
+	b=OO4fSGT1t5Wrnqh5iiMXI8EagE/uQJ2HOkc1ewCbX9w9a1KKWVRCzuWl/M3Pm85jKQeg
+	 QLH9Ry4DoSJ0zNqrro24/WZatnSNZgixijaxk+U0s3z5HKlNz18c18969gqB+1BekD4rS
+	 pFPZMbmqfpfAsr1stYR55G7+aTlxjidql2TrH4oijs0rpmDO1Wpo7jgduixLYbquXZCfu
+	 KLKKIB3kw6Ehf3q9gHn2135bnLGl90GyVlRWZnXDCOEBoQN/PNlsWArS+W93eGfk+m8Q8
+	 FnAZFaNEzGtSPWnrCDpGWzW0VbR3BqllMZGlONvjTbVsteM+HhMyxlQc5EF+pT/w72w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x2Cnx8TO;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNRAZEiy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 029D0606A31F
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 22:43:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 029D0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762EE606A31F
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 22:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x2Cnx8TO
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5a84b9acfaso86182766b.0
-        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 14:43:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798584217; x=1799189017; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CybHvfCMPK3bDZ28ERAzxArnM1pzWKNlCjJXb7sf/3k=;
-        b=x2Cnx8TOusy4iW67ln+2eoGKIA9fxq3jkkre2sRb0oLosRt0Oi/JwPcURWGGWwt85L
-         cUOxo9dSxKRDbYe1CiGi0iu5oe0vQ1FBIRyzVizRgThcxC04mZuBsKmze19XMf/3ywDZ
-         qnfiSDytTTPediuFnLascLPu4HzzROhdhtUi4E7jpjx1oU1PnDvNfMLtCAKqVRZrrBdS
-         2b0sGKoAwFk6vXcae65wWSplKx/AGh5+eSQKQs+XI0iFYQVmmABMcuATktRhir9X5/a9
-         /vt56ufmtPmIQF9qN83LiibBlaNHMRTxT+0apt5uuG1OLh4r6+CgsgW3S0MA8BpNkRgx
-         fs6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798584217; x=1799189017;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CybHvfCMPK3bDZ28ERAzxArnM1pzWKNlCjJXb7sf/3k=;
-        b=QFiIlyFuwVJ6P3o5ss3xWU0bY6T7REMgR+Qw/+LkH4pSmlIUsI09PXawmCiIPeE1Cb
-         FTcIlZqoKiBYD4Kmr4iWvQ2/kxMu73317UwfNVD9p6YicqwOMxzjp7MoEaYJbwKZ44xD
-         FaGDfZfUmzcLM/60ZkvGwJzO8JvmmSWAzYgkpnXSdbqf0fmdsfdtJk7XnOSoJUb6X/WP
-         CCumNHfVc77E9iS0SxNU07JSG/g1+ToxtKtoevl2aD2KtlJjQRxJTWclPQEVKOdevCVv
-         4Msn1Z/nmjcHCUVakZMgzxZrcbQ1fanuNt3y0GWchJ6qUmA4kdeAxKoAcCkXQki4Lt4s
-         nJPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHOgnEBc0/LtPwHmQ2UWKa3KIGvzcDsvvKTtqa/U8I1JhfKWsfP/+pe7LC+14gqmVkJOgw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfwuuJwtGV8boU6x50ZUqVgFe7Y6PqEgVHzumdK1DcOjjf+lhi
-	t7TrMl91Qkrjh1KMvwo9/AZPLEeF23lhGzvLKfF61ER3i4QMs1qR15/H
-X-Gm-Gg: AZFdTZdamm1BLsB7EE3Is2GFAXWvVwgdvkXgwLSp369JxLeNCH9pm2BQ1GA61F1R7V5
-	4/meGKeEYWILa/SIwCUvf5tj8faGdMRYxc/bnoMzQmpAt5oE7bUSS8orgeYwmZpSEmV0fv25iZD
-	AdlGnn9J7+aiEpsVL/RD6ZZJl1mXQNhxL90F03ZxTeTnQMUdj+yYSD9R0YebiTlcMGvxja+sYq1
-	nGuChxDz016zopKNnFd+vwezayY38FguWSnuR5/ICKJsddwD1kxKOmZNXrhqEZYJ0UcwBbSr2Qd
-	ptli6kdbdhtwZCvuEU+RhVWnPxuHibIHPlrszSzUj7lbmZNkD3usyhUYcCNq11U0LDKSdHCDpPX
-	qnSROrf4pJ0uyg/LF4mTvhqXQb2tUy9wIFKbX8Ic6aC42UV1mCALcP+9fmsx1Efqcqyk5pfm1g9
-	6teP9ahYbn0px0470e5fM08nY/4kmZD7YKdpsGZbg/VNXKsGEhQoTTen5nGQgWu17Uh2SB485XH
-	spQ+dC1nuPQJ2xDzbYwYHkzpQxtO8A7UoriNGMtSTVdv+uCKNdyC+YczE/Y6eoqEjCG+E8w75yT
-	y8886Z68aW+bYs2rH0QIpiQUYMcW1S7pGoPUtOV4k6MIoi2u12eR5O/lyRDN93pJqsC+RftobCx
-	Sdo271khfoz6QRZLtCZxkDLM6LMTzOazVC7hz3mtbuUu6wr89YABj4DSfcuIvTROS2sLseEUYev
-	e+BOtgrE+dMx8wOMz/z/kphWN0L8oJrjmTZXWt/0Vj
-X-Received: by 2002:a17:907:7904:b0:c52:590f:5919 with SMTP id a640c23a62f3a-c59ea803c29mr1518967366b.13.1798584217237;
-        Tue, 29 Dec 2026 14:43:37 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d02e5279d1sm8084924a12.25.2026.12.29.14.43.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:43:36 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	hbathini@linux.ibm.com,
-	chleroy@kernel.org,
-	naveen@kernel.org
-Cc: martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bpf@vger.kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	linuxppc-dev@lists.ozlabs.org,
-	Utku Erol <utkuerol71@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH bpf 3/3] bpf, powerpc: Always sign extend BPF_MEMSX loads on PPC32
-Date: Wed, 30 Dec 2026 01:43:23 +0300
-Message-Id: <20261229224323.1656722-4-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261229224323.1656722-1-utkuerol71@gmail.com>
-References: <20261229224323.1656722-1-utkuerol71@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNRAZEiy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEF301F000D9;
+	Tue, 29 Dec 2026 22:44:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798584242;
+	bh=YIiFpdWSfciKx/PLcvgGJNwrbTAfMwNgib1NQ3QVIkM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NNRAZEiyhF7LdBxLhJwcuGii7Ahh14w7MXpac/aMBrrorGy0AA9QTAvfmikZMhMRF
+	 oPqVs4ru3lIj9CGhAaXd8rotp1Nah/2R3ON95kvB4+ZlrF2fr9Q9AB5JrQoLhgImKE
+	 f3H9CyabigPzNxe+iaIUawb2q2Ty/bCFarH7lC/vdtg/D1nwWfz9L0oOQ1fXEsSAm2
+	 DTJ+Fd1BkNrqWqb3eyF8n9Xw6CIVNdLgukKm8GHr5Ef4yFXlYvwWUAWM2GJU7xWE7E
+	 /AWI/UoLchywlOHtyPcakFvyYYKv3wFGaacpf8hKrcWAw49a3iz4eO2PomLu3+Hy2e
+	 d+WZcsaw/8ZfQ==
+Message-ID: <sashiko-outbox-292141@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf 1/2] bpf, mips: Fix 64-bit shifts by the same
+ register on MIPS32
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Utku Erol" <utkuerol71@gmail.com>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261229223714.1655609-2-utkuerol71@gmail.com>
+References: <20261229223714.1655609-1-utkuerol71@gmail.com>
+ <20261229223714.1655609-2-utkuerol71@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -119,43 +61,54 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 22:44:01 +0000
 
-The JIT writes the high word of the destination of a sign-extending load
-only if the verifier does not insert zero extensions. But BPF_MEMSX
-defines a 64-bit register, so the verifier never inserts anything for it,
-and the high word keeps its old value.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf: emit_shift_r64() adds avoidable move instead of reordering
+  shifts
+--
 
-Always write the high word.
+commit 757ba302db645a24d1db2215a9b20a134c174202
+Author: Utku Erol <utkuerol71@gmail.com>
 
-Found using my test setup and fixed with AI assistance (Claude).
-Tested by comparing the JIT with the interpreter under qemu-system-ppc
-(mac99) with BPF_JIT_ALWAYS_ON=n, over three boots each: 240 test cases
-gave a different result than the interpreter before, and none after.
-BPF_PROBE_MEMSX was not tested.
+bpf, mips: Fix 64-bit shifts by the same register on MIPS32
 
-Fixes: 8ecf3c1dab1c ("powerpc/bpf/32: Fix failing test_bpf tests")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
----
- arch/powerpc/net/bpf_jit_comp32.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This commit copies the shift count to MIPS_R_T6 in emit_shift_r64() when
+src aliases lo(dst), preventing the low-word shift from overwriting the
+shift count before the high-word shift reads it.
 
-diff --git a/arch/powerpc/net/bpf_jit_comp32.c b/arch/powerpc/net/bpf_jit_comp32.c
-index 3acef5dac17c..856727bf97d1 100644
---- a/arch/powerpc/net/bpf_jit_comp32.c
-+++ b/arch/powerpc/net/bpf_jit_comp32.c
-@@ -1099,8 +1099,8 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
- 					EMIT(PPC_RAW_LWZ(dst_reg, src_reg, off));
- 					break;
- 				}
--				if (!fp->aux->verifier_zext)
--					EMIT(PPC_RAW_SRAWI(dst_reg_h, dst_reg, 31));
-+				/* A 64-bit result: the verifier does not extend it */
-+				EMIT(PPC_RAW_SRAWI(dst_reg_h, dst_reg, 31));
- 
- 			} else {
- 				switch (size) {
--- 
-2.34.1
+> diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp3=
+2.c
+> index 01f1fec7d9b7b..49b74c28b93ac 100644
+> --- a/arch/mips/net/bpf_jit_comp32.c
+> +++ b/arch/mips/net/bpf_jit_comp32.c
+> @@ -433,6 +433,12 @@ static void emit_shift_r64(struct jit_context *ctx,
+>  	u8 t1 =3D MIPS_R_T8;
+>  	u8 t2 =3D MIPS_R_T9;
+> =20
+> +	/* lo(dst) is written before the last use of src */
+> +	if (src =3D=3D lo(dst)) {
+> +		emit(ctx, move, MIPS_R_T6, src);
+> +		src =3D MIPS_R_T6;
+> +	}
+> +
+>  	emit(ctx, andi, t1, src, 32);              /* t1 =3D src & 32          =
+*/
+>  	emit(ctx, beqz, t1, 16);                   /* PC +=3D 16 if t1 =3D=3D 0=
+    */
+>  	emit(ctx, nor, t2, src, MIPS_R_ZERO);      /* t2 =3D ~src (delay slot) =
+*/
 
+[Severity: Low]
+Can emit_shift_r64() avoid this extra move and scratch register by
+shifting hi(dst) before lo(dst) in the shift < 32 paths?
+
+In BPF_LSH, BPF_RSH, and BPF_ARSH, the cross-word bits are already in t1
+before the word shifts run, and the shift >=3D 32 paths read src only once.
+Shifting hi(dst) before lo(dst) makes lo(dst) the last use of src without
+an extra move, MIPS_R_T6, or any change to the branch offsets.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229223714.1655=
+609-1-utkuerol71@gmail.com?part=3D1
