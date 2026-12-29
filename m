@@ -1,89 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573883;
-	b=CoXNiVo0p//mNbn/8W3WDt4gFXwOGSr4pzaHdugKBG0IWccxpMS2FRLutcaHi1hHbSQ5
-	 VgguCLjW+/Ayqhjvyt9SCwag3BfDeJJQCJKT4yPFoL0vRNxi/BeXBr4vHf6IqloTQ8c7P
-	 sNgPGkGUxoiBxv3oTTGeolCN/3QxtpSJT28nAo06Xxf6XnAjGDZM7HCBvJ6u2ECMj+r6C
-	 GuR0Y1BBL49QeV+c09Y6JwBrLeKJAtx+cdTcM4LsFZjI+26HNoNipIbP+hJDpVU8r4h8a
-	 C9poM7zArLT+4RCdPZSn4Nw7JjAFgDS/vg3O/iBG9P9+KsxioPBnGB1mBmHGjYHSgYA==
+	t=1798573911;
+	b=Wt9QnrIR3jTcBlhz0Rh7PSqMuit72PjC3SWDY20uL9z7OAFK/ylcJCMive0PL9Z4W0ns
+	 ogW4xek4GtQpoYpr3D2SduSlJUG2jz7aneWy6LCeVtc1CFL8EQEQMwHE40la0BqSUkCP7
+	 anEtqCZOpdO3xsW4DHtc9t3rIW/Rdl53sGQn6ggTD7GAbEBmiJVhCSxy8fv/k+IF8KI3o
+	 IBWdXQN597Z5XxLcr1byWOUxFV3+ntAmwm9wbzhNVW041ZzF6Umvqj/S7ayYcKPWYCtSY
+	 vQ7IuSbdRrzNtsAYSqI1IsiStJPf3ruEjZiYrqaDpBxAdduvyK4Op6tO8dxYVzl+M7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573911;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
-	b=2G6HQEBQGyQZex7jxKxDHPgVC6pQYwGX91KiVu05mWpJwCTfkoLVFFTA3j2+J6RuLC7W
-	 zpqD13p/CnqhM/oNOZR0uJ40c+cCpIJR0zrvQUcEry8tQlAaBLDnDVt0IMtrp+DSbLOex
-	 WND7xZkj3TocAXDHCyzqcdrsr1vzvEQrih3+akgQhQ7R3jI29WhBigeVd88hR2NourjMo
-	 IhFUWZmHs76DQLS8aR9RU32uxATOIELx4no0kMFtXiICBNE1/CkGtxH0MWkpYEObDw9bP
-	 mSQEXTgyI4HkVzS2ERGMxIcikFF/Zda+zjh7Ij2rT3YDl95PbeY71Em6v/9xd8Zp9yg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fc87qDMCNN/rgJXcf86LBsLCL+42jvvP87/G8QNw5+g=;
+	b=TSl+b7oJNXb6S2hsQ8op/539W4wbO5iH4dABEbs0lSk9txMbGjBIYkHcJtiNwB68OzMM
+	 xfd7BtN/732iBr7ze0lLGnL7OVqHAd5Zdxzxt43arf10RTz6572RyyjSkRdrgKq3gHWt3
+	 Cr8XGtWLtL70wnjbx90XaUelEGwGdg5msiG2fNh+eftfpg6ElXIEtomfsEzL4XdoAKRNr
+	 ZF6yA6XbawotikR5kush+VXMzsmJ26YC5ribPYExNx0Nb2mBOnQpTZzLfLH3ig6UfoDOY
+	 GQqqRox4P56jaLw8h67KonM4Uzw/pWRwOLglMU/cOEDuMxi4WoBlpbKLMb2o4HOgqHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la2mz8W1;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GmQD6qb/";
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B31C606A31F
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 19:51:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B31C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90694606A31F
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 19:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90694606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=la2mz8W1
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38acbc73b74so6343113eec.0
-        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 11:51:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GmQD6qb/
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so7950715a12.2
+        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 11:51:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798573882; x=1799178682; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
-        b=la2mz8W1uml7NZeMLmO6D3pZjf5MgJYkrNNnVnW0ZyzWdkr7s0K4XpfHuhOxOmSrPj
-         FotZ1VZZHhJP+gk6n8EK6zv2gGeIEjLJ4jgQA7FsANJfUaEgFmMvT+K7edkkdIX0kgN0
-         wUqWH9qYSt9QRMJ1kOuVcMDP3G5UrXpX5mflPWdvjUN4+p8xZ3cpdTYzRt+givEkNxfi
-         FkWUq3iAZ18DiXiGKuAEfYHrlxYaejZ4MzzCXy73RGUo4oiTXSNovAckAp1gV3aUrDuH
-         2HoKO2UKV4T6XHaODWQIuqpRQBp+g7DrFGiIOyJ1ZezKMzeWZQM4zfM/QzZZGWdOaIwH
-         7zYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798573882; x=1799178682;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798573910; x=1799178710; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5WgzOVwVWh+iBh9ha7rDrwb1q3GpTNluMhsjv3kO+2s=;
-        b=w43Tq4NEWOZ/6crWtzPnDKHprYxKnMJyV6xKM2zldmhri7+tfuQFEPrZdBGjv0UWYO
-         thw1p5jF3HTCldNle/yFZkzq4OnenXI+/q+JeOm77mdikj+UkK1sML7MpZm26C43BRAv
-         SaIkYJdobQmk+t8AigLi9eER2L2qGzF064Txo5GJlWMHqApaLxdfBOqiqnziuXljwSui
-         tLUh7PT5/yhkPECSP7whnzgQcRwjpWZc5CafImJDDB+8ktO0N8XfmMG7sn/ZTysK2IoB
-         DnMztyID43FeqKIlzqsgxdW8n3J1x2MwhKyRViDFQtY0B/p5xNlks2gW456tyb9g+Snp
-         WVJA==
-X-Forwarded-Encrypted: i=1; AL+hErE8EY40tib4F5Cw+cbjzouJr3rV0Nvwh8pVbuXxBbdEY0WZXcjSkJSq6xR3BNpVZJpvHEY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEXWk+d772ihAOj9chJjfo+aDm3mZxr02bghWBGrRHniBMlIKf
-	+phwcqnLBtSrk7QfFIUcLTCkaE8a/Dmvnm7L1k9g6p5cyE4Y5IDp/WG5
-X-Gm-Gg: AZFdTZf1aAB7Mr4wZXlOaF0521K53DzbBO00Nb4qa5qkM06KjX1jC0/WP9supRXeiJF
-	zeHddhejKyjOxze6bcQjYZD8d9854aiToYEIyfkcLsMbGqvNo48wN56PM6BMmz/IniFhW7dLhmY
-	ZPysditISd83cR+S+rNCzT/bkxapmaD0dovORbku7roaThJSx5UL0Hy7qoVIQKR9cXBF95dUbIp
-	umBD3YjcVm8uS199NAGr854k9B2C7lYYdiGqp+FN+uIAagdLuKtoPy5o2jKftEUWXdgWuk0Ykzk
-	m+NUBMUH5OKwBu2cFnzkfFrwS7uU/GABx6jABi/1zPHz+GONMBUHO5n2xM6GLmiQZzeaewVPVsL
-	u9AhseYipmEwKzhI04FM/STfSGEwZ1e92Wq3oH0z1wm86VDtj/jgSSq3Y5zudMzaysjTJvaOwZT
-	cJhnODi9VDa/K5v04YClRRIQS0AQk/0TENsKV4mWyjTwcjlAS+sMwvLNKeQpR3YxthgfmGW+vGC
-	Me/3uugj/to9IxDZCMfRLIY/dV8INX8gyeiIJqTCGPX0oCUsIqHPCl8X5cgYV2jn+uhm/grtWTK
-	7BJETvcTcnyZ15Nxt9dh3zULQ643PIKjn3A1SP+O/okGradLrTBqhRl7t+SQwsYgnP6OHnLDe/Z
-	/WI/yNmM=
-X-Received: by 2002:a05:693c:2202:20b0:38a:b07b:555 with SMTP id 5a478bee46e88-38ad4a4976bmr27785457eec.4.1798573882298;
-        Tue, 29 Dec 2026 11:51:22 -0800 (PST)
-Received: from ?IPV6:2620:10d:c085:21c1::11d5? ([2620:10d:c090:400::4:aafc])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm95699754c88.5.2026.12.29.11.51.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 11:51:21 -0800 (PST)
-Message-ID: <c7eee567-abf7-435a-96bc-f640751283d6@gmail.com>
-Date: Tue, 29 Dec 2026 11:51:19 -0800
+        bh=fc87qDMCNN/rgJXcf86LBsLCL+42jvvP87/G8QNw5+g=;
+        b=GmQD6qb/w3UmJJZwrkCXdf4jh96OcsSDLuqJokzWKMDQqhYaFMIS/cu/bkKU52+hfO
+         FN9RqsC0Ndb8otMcgHKQvG117wVChrx9ikQOS0G9VduU8G8QiPByeUm2oYaeCNqaJ8uh
+         c468gEDoPtXF2ziksyq4wnrIg5xLiA31IMnqnYsZb6fL7j0uux2+iTSCoGPrYbM3AL4q
+         l6w6bLtZ+xoK556Yk4fxnSSL9TBhJr98kInZdS71SepUbqNvSmFCKIvKIFbEMcCtrWJi
+         wy09pcFKWhLgqPCCRjMV7tMu477YfTEvMwPsPE+Hyw64gFu3Zfug5aqnp3rfOjOj19CC
+         GZmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798573910; x=1799178710;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fc87qDMCNN/rgJXcf86LBsLCL+42jvvP87/G8QNw5+g=;
+        b=dk0H8RJgmjZos4zGfcaXCop0st4/IdhWQP8ru/w+vAsu8MCwM6BJB1P+cUivd+OUOc
+         xIrqIz/8ANExKzlz2EoI1QLao7ow7TpQHTLsiTTPU8aM7SV9oBd988z7FnKvamL+m2Gr
+         E2Fj7v3lwlW0efT5xtLP3wrDkdr/NAPTAcpr440npQzubgR3qVYuu7/Cxv0+9bn7KJSz
+         T8A46B8obNRBk1zbcUZlVhRaSl5jbL8CO9wlSrZuzHeRWPtD70yRSjuOP3haCigXDhxt
+         nXWRsNDFu/qdlWh0GbzwAiKLiq1MImhAeas7iYUJK0aWpWUgH5k9I6ZBDnGOzGly5Bho
+         Hh6A==
+X-Forwarded-Encrypted: i=1; AL+hErEV9yU8rGsM/PeDxDFrOBYo1RSPJ+tt3bDuodcfGcHb8X+00EzU1DrB3IuvNdIT/ygS5TI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyvelGOMtXhjSDUvIesNFo9FU/Gh6wcEKzZmjJbhxLFdsHVaiE
+	bhHtHpJf2uivrN09qb2HYJNpikH1wwWNXUqZcRi7mgnytieu75a0xxBn
+X-Gm-Gg: AZFdTZfdoTMsHh+QVFiba0/jCFqzhfAc8mfSf4WSh9OlIFAtGH83Ah3hetvrim08ioK
+	dg72hI4kH4Y4h5iEHGv4SSabFYplgZZgUeTrg+ZB8ANKeVsdUcBuzdSyxfSe+xJ76oQXf6Js4Rn
+	aU/3iM1sfK0wYFou4bFFAcD9lrt/YQz2pqXRjfkB24R5mQKsEVkPfx0bh6Fvy1tOzYqwPmoy8CE
+	MifwU8HE/5+YyLwOXvdyrjcnwgdo7NHMyoWvCpRirejhsXJvGzQFk3XkbqLlDLmrMeW9JfBr7AQ
+	zdeDAddt4QQqSI2miHbbeGr5qMkGhGk0jrJBqkNQHaOystipsVvJpWPZD0zk0K/dGu6RThzVAk4
+	gmUtDuhz1mHVaWGvX356YZRIXAT06OHQvPH70sWbQ2e+aizNKhX/axQ7NmHqoxhzUi/DAE9gVDr
+	YbcbJwNT2onkbUpHMPyOgoU1gt6KlSQxkIgCvYJukAvaVxgXAmPtVcEuXszHbd24Vmb6GJf3NCw
+	RNOVhoAhoeCi+xcSFZXjJbOkr1W9HRLGRcjmB5V6YhKVYKs7zFpnaiGpq+Cm4h2t+kWDeLhxxX8
+	FutIHxZdxJ9NxhPbokCD2WMzmggbf2snNXszrgB+VJWTOycTzdC7AF/l+XAAW333r24u6LKWdLT
+	+XbVFMTz1PSgSxs1EUVtgoNy5wt41sn/8BwqU1x4af9VHg0k4Wvhgtc04GGxbDnGqdxMheo0p0P
+	35meBBaWDT1AmZZGmDE+G8qmpbt/PTlC2LXPYI5Pio
+X-Received: by 2002:a05:6402:2747:b0:6d5:e968:e11e with SMTP id 4fb4d7f45d1cf-6d5e968e2d1mr7846348a12.16.1798573909662;
+        Tue, 29 Dec 2026 11:51:49 -0800 (PST)
+Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d36dba61c4sm6578157a12.10.2026.12.29.11.51.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 11:51:48 -0800 (PST)
+From: Utku Erol <utkuerol71@gmail.com>
+To: davem@davemloft.net,
+	andreas@gaisler.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com
+Cc: martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	bpf@vger.kernel.org,
+	sparclinux@vger.kernel.org,
+	Utku Erol <utkuerol71@gmail.com>
+Subject: Re: [PATCH bpf] sparc64, bpf: Do not count a NULL-slot tail call in the JIT
+Date: Tue, 29 Dec 2026 22:51:41 +0300
+Message-Id: <20261229195141.1153618-1-utkuerol71@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261229193418.1130257-1-utkuerol71@gmail.com>
+References: <20261229193418.1130257-1-utkuerol71@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,73 +112,33 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 3/4] veth: turn off the peer's checksum offload while
- XDP is attached
-To: Valentin D'Emmanuele <valentin@devling.xyz>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>,
- Toshiaki Makita <toshiaki.makita1@gmail.com>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org
-References: <20261228224107.3297441-1-valentin@devling.xyz>
- <20261228224107.3297441-4-valentin@devling.xyz>
- <0135039f-8bd9-4db4-b5eb-52a062254fb6@gmail.com>
- <20261229190618.1144434-1-valentin@devling.xyz>
-Content-Language: en-US
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-In-Reply-To: <20261229190618.1144434-1-valentin@devling.xyz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+The note in the patch said it was only compile-tested.  I have since run
+it under qemu-system-sparc64 (sun4u, sparc64_defconfig with modules
+disabled), comparing the JIT against the interpreter with
+BPF_PROG_TEST_RUN, three boots each with and without the patch:
 
+  33 empty-slot tail calls, then a valid tail call:
+         interpreter 0xcc, unfixed JIT 0xb2, fixed JIT 0xcc
+  32 empty-slot tail calls, then a valid tail call:
+         interpreter 0xcc, unfixed JIT 0xcc, fixed JIT 0xcc
 
-On 12/29/26 11:06 AM, Valentin D'Emmanuele wrote:
-> On Tue, 29 Dec 2026 09:27:13 -0800, Mohsin Bashir wrote:
->> I was wondering that the software cost (as you noted) may be too high
->> for certain use-cases which may work fine without this fix such as
->> XDP_PASS. Should this patch be sent as RFC?
-> 
-> Hi Mohsin,
-> 
-> True, a program that only returns XDP_PASS works today and just gets
-> slower. But with XDP_TX or XDP_REDIRECT these packets are dropped, TCP
-> doesn't even connect! And if the program removes an outer header before
-> XDP_PASS, a wrong inner checksum can be accepted. veth can't know the
-> verdict when the peer sends, so the patch does it for every program.
-> 
-> The other way is to complete the checksum in veth, just before the program
-> runs. With XDP_PASS in a KVM guest, compared to net:
-> 
->                            this patch    in veth
->    sendfile(), MTU 1500       -41%         -16%
->    sendfile(), MTU 9000       -32%         -13%
->    send(), MTU 1500            -3%         -11%
->    send(), MTU 9000           -16%         -18%
-> 
-> send() gets a bit slower, but the worst case is much better. I'm happy to
-> switch to that one, or to resend as RFC if the maintainers prefer. What do
-> you think?
-> 
-> Valentin
+An out-of-range index does not leak the counter either:
 
-Hi Valentin,
+  33 out-of-range tail calls, then a valid tail call:
+         interpreter 0xcc, unfixed JIT 0xcc, fixed JIT 0xcc
 
-Thanks for sharing the details, this is informative. But the original 
-patch is more aligned with the current design where veth already turns 
-off GSO on the peer. I'll wait for other reviewers/maintainers to chime in.
+0xcc is the return value of the tail call target; 0xb2 means that the
+tail call was refused and the caller fell through.
+
+A chain of 40 programs, each tail-calling the next, stops after 33 tail
+calls on the interpreter and on the JIT with and without the patch, so
+the limit itself is unchanged.
+
+The patch itself is unchanged.
+
+This is emulation only; I have not tested it on real hardware.  The test
+programs are available on request.
+
+Utku
