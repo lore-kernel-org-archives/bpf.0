@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798512517;
-	b=VasHblyPCU2NdrJ2RT1kmXR0AfYnXMSh8k7PBcMrNJ9tz5FBSNtF5jihssdQK9BkKKvW
-	 AatjXX2C03HC31sd4D2tiOyNX5+34PTainzEPM+oN55YZUM2G6fIpgvbpXBNNDy8qOFfO
-	 1YCzQd+er/YKUSpMESMry3kq1CPW/z5W6uGIX9IXHvp0KGx1evd/44+Q7uP0uY7hmYfUj
-	 6hgI0qQrCYlUklImbDoRANP5f0nS2qy7x8YVgAEi4+nc67hHSIZOvqljc8LIB1S44OZsu
-	 /kggRi+GyxYBlScG3VWEturkDunmU8z6uw7HxC2yyhSr+cv5Ru/9c7w6BumnhwyvpxA==
+	b=nBi6mVRsC9+I0uJu3HVrntBT04HT4a6h5CulvgbUcQSyfFu9+CPi3WnJ3B5QdFIthLIV
+	 WAhdVk8SCPHkgwZI3cEGwMYOhMkkcGAyuoASCPdIbVLRtAKQ/2P0EYDRFK8xfKz9+rDOx
+	 EqY0tu7dUVNvWg4kWynUhlUthsGzvs+ZCJdKBhG+cql7rCi3VRM2pb9sJyQo+wzfzwQyJ
+	 lDqhr6CdmimgIWqamSpD1tcHrWCXfkx6FYQOn1Re1aSOH9t75PKk2OvTlw2CT7/P7sHNZ
+	 uvvONG389sJnvmcDUB0rPLj1GKnIRSy51b2ZKsrmUr0dTgywA9sKc47JdE5kem0jhNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798512517;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1FZBKliiJL3765A6rgHdb9FvC9HO9LsdPORbU0NZvlU=;
-	b=g2xgwoRO1ihB3zV7Z0T7rF5XnM4+W3TCoTg5eCvGFmPxtDasjs2EiALnGVVIsCJZY6SE
-	 M4P5kdGwiBo+YMNOyOhJroyTPLNDXnmmkaO9fMIRPZwUC9dt15AEV29xjLvdVacUsZHzD
-	 6cOPZ734/5pdzoUOoziaNSz7/mu1MUNkdqzM0iqShn41g7WhwFPVKqYztMuzjdYpOTvg5
-	 VR4n13tPDG0B+GGu4JfPiwjyw+1mFTrXlQrBoilLgslpq68W5phTlM81O8WcU181qhYQI
-	 m4oTccfdnPw40G9k3oE85euXM7LF87OdiMeL1drWriqKrPWaZBJtXUkGSLbUsFmXdFQ==
+	bh=KDw/YDGICFyMROawtQmEEy5JI+NGNkuxGFERC5OhPuI=;
+	b=Uxov7P5qvNMB6NCFNqhruO4h967e395M8Q5wHl7KXDzBMQmHCoc57toINUFYMsVGNiZJ
+	 03dGW6Mvd0BY3W5od/q7KALAiwqsTTyX+q4H0C5Fmzpw6oTNgH/tTH9NaGRERgbseylDU
+	 2TPwLzT6ykHzgKUYtnM8n6cvcjJ0RIsuXhO+LWR0gvn/51IbXI04doLYLZQZzHRSi2cfR
+	 j6/SmQ3U+se8g/Nf86Hw8AZBqbGMwAgnt7LZfoJElEoHSd2P2Gal5o/4WuQIHwMir0Yob
+	 2CaqIhSx2NkNTbT0N9vtGYcRuHVru8nTUZ32t/1hU13JITiiNT8sMPdtNcfRoSRgIwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=co1Z7W46;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2X6X7eo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351FA606A685
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 02:48:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92937606A689
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 02:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=co1Z7W46
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE631F000D9;
-	Tue, 29 Dec 2026 02:48:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2X6X7eo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514C61F000DA;
+	Tue, 29 Dec 2026 02:48:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798512516;
-	bh=1FZBKliiJL3765A6rgHdb9FvC9HO9LsdPORbU0NZvlU=;
+	s=k20260515; t=1798512517;
+	bh=KDw/YDGICFyMROawtQmEEy5JI+NGNkuxGFERC5OhPuI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=co1Z7W46KZ7Ln9T2nRCFCvd3+05EqOlvmHd2tWEAUVsvdwFpho/0F04CpyKdHyLuy
-	 rnfrE0AhQV+5sYDG/0thi8ANoHqGfEwMpLcEYSKRafepPVdFACh/KvXJq99fXJ1r1S
-	 ayCLyTU6ZDKgHOhVkTdCcIrPafPW3acTzlINWbIB4m98S0NnC4Q8vqQ7AsubsXGXXd
-	 OjlcYAhlxFVfDKYWiVyFC+Qhy8iqFdrAeHegYyy5KSn7ckRZ6wR4GgAtCIf2+hgvSM
-	 e++wRaDLPRF+6gwsQ4V64ZYV9qXp+unozK/EwgdezTSj9CJuz8J2sGns3WEbcKJZF6
-	 PGACqeKad39SA==
-Message-ID: <sashiko-outbox-291110@kernel.org>
+	b=F2X6X7eovU/IUl9hRH7ZmY+jUPqbIm0EApNDJhCrR750Ix5/Y4HZxuOGdmCRNz34F
+	 RHn8AH1Nqji9m+AGV8lvg+nLPvbXNQwHIsdjl0cfSZUCVuFWwCJP9sQNMxGL2BxdaL
+	 ql0djYfblCM6iqDGPxxNVKQqIoxMCKkXSpx9OoqnhPHFD6GEQ8LlBXoJr9x9FPapN3
+	 4hMqKJqt72kqnhlTyYp+0amx1DXWU4LFA9KU5+oBk40YP4XhW9LO6/Iw+YEve2Yic2
+	 Zj+qW/MxvV4SZFS83TFq+t1mjFxXmfWIMIbNDPswpHcaxeCNV9P9TmMGkB3GTgEUrL
+	 XsdZodrrC3NmQ==
+Message-ID: <sashiko-outbox-291111@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v2 3/5] net: leave a disabled UDP checksum
- alone under CHECKSUM_PARTIAL
+Subject: Re: [PATCH RFC net-next v2 4/5] netfilter: nft_payload: fix L4 csum
+ update for CHECKSUM_PARTIAL
 Reply-To: sashiko-reviews@lists.linux.dev
 To: lvjunyu <lvjunyu@cmss.chinamobile.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261228024749.1312869-4-lvjunyu@cmss.chinamobile.com>
+In-Reply-To: <20261228024749.1312869-5-lvjunyu@cmss.chinamobile.com>
 References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
- <20261228024749.1312869-4-lvjunyu@cmss.chinamobile.com>
+ <20261228024749.1312869-5-lvjunyu@cmss.chinamobile.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -63,117 +63,69 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 29 Dec 2026 02:48:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] netfilter: nf_nat_mangle_udp_packet() missed in
-  skb_csum_is_seed() fix
-- [Low] net: commit message misstates pre-patch behavior for pseudohdr
-  true sites
-- [Low] net: skb_csum_is_seed() eagerly loads skb_shinfo()->gso_type on
-  hot paths
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] netfilter: unused skb_copy_bits() in nft_payload_l4csum_update()
 --
 
-commit 7a722d10891853e3bddb70fe0e8e898cf4dbb2ca
+commit 2d3cf6975469c90b49ba818d54827f15006bfe44
 Author: lvjunyu <lvjunyu@cmss.chinamobile.com>
 
-net: leave a disabled UDP checksum alone under CHECKSUM_PARTIAL
+netfilter: nft_payload: fix L4 csum update for CHECKSUM_PARTIAL
 
-This commit replaces skb->ip_summed =3D=3D CHECKSUM_PARTIAL with
-skb_csum_is_seed() when guarding UDP checksum updates in ILA, the netfilter
-flowtable, Open vSwitch, and tc act_nat so disabled zero UDP checksums are
-not overwritten.
+This commit delegates the CHECKSUM_PARTIAL branch of
+nft_payload_l4csum_update() to inet_proto_csum_replace_by_diff() so that
+complete checksums are updated in place while pseudo-header seeds keep the
+seed formula, converting a zeroed complete checksum to CSUM_MANGLED_0.
 
-> Before the previous patch the update
-> itself was skipped for a zero field and only the 0xffff remained; now
-> the delta is written into the field.
-
-[Severity: Low]
-Is this description accurate for the pseudohdr =3D=3D true call sites?
-
-Before commit "net: update complete checksums in inet_proto_csum_replace*()=
-",
-inet_proto_csum_replace4(), inet_proto_csum_replace16(), and
-inet_proto_csum_replace_by_diff() all wrote ~csum_fold(...) unconditionally
-under CHECKSUM_PARTIAL when pseudohdr was true, without skipping a zero
-field.  Six of the seven updated call sites pass pseudohdr =3D true, so only
-nf_flow_nat_port_udp() previously skipped the update and left 0xffff.
-
-[ ... ]
-
-> The other in-tree callers that rewrite a UDP checksum already leave a
-> zero field alone: nf_nat, the UDP GSO segmentation, nft_payload and
-> set_tp_port() in openvswitch.
-
-[Severity: Medium]
-Does nf_nat_mangle_udp_packet() still overwrite a disabled zero UDP checksum
-under CHECKSUM_PARTIAL?
-
-net/netfilter/nf_nat_helper.c:nf_nat_mangle_udp_packet() {
-    ...
-	if (!udph->check && skb->ip_summed !=3D CHECKSUM_PARTIAL)
-		return true;
-
-	nf_nat_csum_recalc(skb, nf_ct_l3num(ct), IPPROTO_UDP,
-			   udph, &udph->check, datalen, oldlen);
-    ...
-}
-
-When a CHECKSUM_PARTIAL packet has a disabled outer UDP checksum and a
-different offload target, a length-changing mangle (such as from nf_nat_sip)
-calls nf_nat_csum_recalc() -> nf_nat_ipv4_csum_recalc() /
-nf_nat_ipv6_csum_recalc() -> inet_proto_csum_replace2(), writing a non-zero
-delta into udph->check so the peer drops the packet.  Should
-nf_nat_mangle_udp_packet() check !skb_csum_is_seed(&udph->check, skb)
-instead of skb->ip_summed !=3D CHECKSUM_PARTIAL, and the commit message be
-updated to match?
-
-[ ... ]
-
-> diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_tab=
-le_ip.c
-> index f120de02e6f5b..d734bb40234ca 100644
-> --- a/net/netfilter/nf_flow_table_ip.c
-> +++ b/net/netfilter/nf_flow_table_ip.c
-> @@ -58,7 +58,7 @@ static void nf_flow_nat_ip_udp(struct sk_buff *skb, uns=
-igned int thoff,
->  	struct udphdr *udph;
-> =20
->  	udph =3D (void *)(skb_network_header(skb) + thoff);
-> -	if (udph->check || skb->ip_summed =3D=3D CHECKSUM_PARTIAL) {
-> +	if (udph->check || skb_csum_is_seed(&udph->check, skb)) {
->  		inet_proto_csum_replace4(&udph->check, skb, addr,
->  					 new_addr, true);
->  		if (!udph->check)
+> diff --git a/net/netfilter/nft_payload.c b/net/netfilter/nft_payload.c
+> index 5b76af68b7049..310b425785fb6 100644
+> --- a/net/netfilter/nft_payload.c
+> +++ b/net/netfilter/nft_payload.c
+> @@ -742,8 +742,32 @@ static int nft_payload_l4csum_update(const struct nf=
+t_pktinfo *pkt,
+>  					      tsum);
+>  		}
+>  	} else {
+> -		sum =3D ~csum_fold(csum_add(csum_sub(csum_unfold(sum), fsum),
+> -					  tsum));
+> +		__sum16 *csump;
+> +
+> +		/* Under CHECKSUM_PARTIAL this is only reached for a network
+> +		 * header rewrite, i.e. a pseudo-header change.  Let the
+> +		 * helper tell the seed at the offload target apart from a
+> +		 * complete checksum (LCO, fraglist GRO).  It writes the
+> +		 * field in place, so make it writable first;
+> +		 * skb_ensure_writable() may move skb->data.
+> +		 */
+> +		if (skb_ensure_writable(skb, l4csum_offset + sizeof(sum)))
+> +			return -1;
+> +
+> +		csump =3D (__sum16 *)(skb->data + l4csum_offset);
+> +		inet_proto_csum_replace_by_diff(csump, skb,
+> +						csum_sub(tsum, fsum),
+> +						true,
+> +						pkt->state->pf =3D=3D NFPROTO_IPV6);
+> +		/* A complete checksum that folds to zero must be stored as
+> +		 * CSUM_MANGLED_0: for IPv6 UDP and UDP-Lite zero is not a
+> +		 * valid checksum, and for IPv4 UDP it would turn a
+> +		 * checksummed packet into a nocheck one.  A seed may
+> +		 * legitimately be zero and must not be mangled.
+> +		 */
+> +		if (*csump =3D=3D 0 && !skb_csum_is_seed(csump, skb))
+> +			*csump =3D CSUM_MANGLED_0;
+> +		return 0;
 
 [Severity: Low]
-Can skb_csum_is_seed() cause an avoidable skb_shinfo(skb) cacheline load on
-these per-packet UDP paths?
+Can skb_copy_bits() move into the non-CHECKSUM_PARTIAL branch?
 
-include/linux/skbuff.h:skb_csum_is_seed() {
-	unsigned char *target =3D skb_checksum_start(skb) + skb->csum_offset;
-	unsigned int gso_type =3D skb_shinfo(skb)->gso_type;
-
-	if (skb->ip_summed !=3D CHECKSUM_PARTIAL)
-		return false;
-
-	if (sum =3D=3D (const __sum16 *)target)
-		return true;
-
-	return (gso_type & (SKB_GSO_UDP_TUNNEL_CSUM | SKB_GSO_PARTIAL)) =3D=3D
-		SKB_GSO_UDP_TUNNEL_CSUM &&
-	       sum < (const __sum16 *)skb_checksum_start(skb);
-}
-
-skb_csum_is_seed() reads skb->csum_start/csum_offset (which alias skb->csum
-when ip_summed !=3D CHECKSUM_PARTIAL) and skb_shinfo(skb)->gso_type before
-checking skb->ip_summed, and tests gso_type before the cheaper
-sum < skb_checksum_start(skb) comparison.  This touches the cold
-skb_shared_info cacheline for CHECKSUM_PARTIAL packets when
-sum >=3D skb_checksum_start(skb) (and under CONFIG_KASAN/CONFIG_KCSAN on ev=
-ery
-zero-checksum UDP packet).  Checking ip_summed and sum < start before
-loading skb_shinfo(skb)->gso_type would avoid both.
+Now that the CHECKSUM_PARTIAL path updates *csump in place and returns earl=
+y,
+the unconditional skb_copy_bits() before the branch copies into an unused s=
+um
+on every CHECKSUM_PARTIAL packet.  skb_ensure_writable() already checks
+packet length and fragment readability before accessing skb->data.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228024749.1312=
-869-1-lvjunyu@cmss.chinamobile.com?part=3D3
+869-1-lvjunyu@cmss.chinamobile.com?part=3D4
