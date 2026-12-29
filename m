@@ -1,173 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.51.77
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798551193;
-	b=u+GrxDhB/RQaXmIJYulPpZZvn/WlYSKCWp4nx0Jq9e/AlyGtn6UBl6HBuh56uD0ScWz2
-	 haB1i2+dwPp1E2nOQfZO6Lv/hA5XGRZToLSx9vWKnx4tjH/B0IWFToNH3UXAbkmf7y36z
-	 FxUuJU/L9kjooNg+k47SycVBNE8RU2vzYETL41gEu2MRMrZDgDq+4XkZn3J6/S+igb3MF
-	 tpLAGl3TyztCoikCi0FaFf6gSj2YlwQXOyQR+b/5TvxJtRfHzKqdE7r56db5wuxW3z0VJ
-	 qyLNkr21fD+st+QGO2rH3drSnbCgAdKJn3NWOgQpPjeKsoTF1MvFBfCt/YR/ZuGZ5ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551193;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=E3e2J/CHK/LZhqYm0ZTWEQbDjr/gwNdA4LGFu6tRayg=;
-	b=M2UVHHSt8bKTZy85oKcHlkZMkew8396zeBmZRVpaV04MPKitoI9avVGrpzeOAPeY/AJV
-	 sCCSOkx5+G+M89dWjMC3pVr/uQ04dGbT1R3xQj3u560hVWpveOKF5uEXV4fsudhmNpWgv
-	 vV+EWYAf1O6i/hZLItTvauNH2oTCcDXlSs7DRhXYwEy8bCWK7uYYfZ+lLrdVx439+uEvf
-	 Q6vn9Sp6aZCaZ/07Hr0HSDcM/NOsfW/lQeNOG4Qhb+AVwLgTWpn0R+14575S/3FPuWqT9
-	 ppsl1UwRAxrYcNvvK787m43zAeQidRNTwaGZ5WBlV2ozu3KnzdLRGyCoPwbwsaYoCSg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=KMBAByOc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.51.77
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazolkn19013077.outbound.protection.outlook.com [52.103.51.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798552875;
+	b=YTCr2Tq7mK3p+fYBAT/eEP8/X/30VQqwIwEx/jF43GITMGQKTAKh0GQuROYEgPiTllVM
+	 lgcVwbRML+mcH2ex5FaxIdDnZTnyhlh3Np4yizYl7HhnPI85ZpLSIOGIB+luQiITw/WJ3
+	 7lJY1TGighAQWUc+NSVdXYSL3RVb3CEP11viDNqvEnka4Zk7011wTm7fob1zHE/yrT8mL
+	 ddk/4HFhv7P+ccJrIG3m8afxVEJMq1P20mXt0Iky5LITUDvPHLB1R64oyU4ZnTFTe2Men
+	 EsjobcAtVIfQf/3+giKsx2RkRWAIDg5EXmvaxspIgfKORv+CmoDMn2GuPYOHZia7HNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552875;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SWs5viHWiABjD1WWDi1A3AAdK9Im6ia9ZL6F1wUus0s=;
+	b=efVi7Q8l5Ce418n1mRBTNQGGBdbiiXsONZT3/AgtB0X1jUS3SZS/TX322Qpj5/qQJYS9
+	 wJDNeCdDRY39NE3hdpQIYIG6PBeTttIEBMWurAf+Vj8l4GHAB2xX3hGsnZ4duMZFN1f7n
+	 Z+LsK97UK98I8+4lL15fTBKWuEAIQjcusPoXRCAgArETgdKEu5HSrzcJq040EYJdlZFqC
+	 VvKTGrN/+Mo6fdIuSHMTVZi4J68buQYP59cKfWw2yzUtHFos8lkqbfd5H73blppttetrI
+	 4ghfyj+RLsly8XM5z7bx0p2aP6HPiKjL2IY9SrhOZil+AEp+PLaW3c73TfoHVhH1z9w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fxFaZUrl;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777B0606A335;
-	Tue, 29 Dec 2026 13:33:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 777B0606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28F9606A683
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 14:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F28F9606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=KMBAByOc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NPGqIR5hqMT+Cp8LnWqzrGKTpgsGPrtXeao9JTNABa4fOs3r3ZbnIHv4x2+WDysiUuaDawS30tZC/Z9gwlmXd3RTIrXs3nATHs7pf5sqFp1qkGPyp03VyH71b2aXWB+530GJiyYtSijqzHVJB3/xYA5djo2byehjNnwxwt2Gr7QvQFo4zsvZXQgbAMciRAF9UB+kwQD9D9LToiiWeFAtW/dHDgf7SyRRwIZLPBKYbpRtRkYdlwFo4GbO3qo+IhA8M8z5m9rmYnWX7zQDQbmXygmfN0riImOBOxxm/TbFzIpUIVl8O79K9GvcrdYGZuPDhzflFDynH7rynEakexWOJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=E3e2J/CHK/LZhqYm0ZTWEQbDjr/gwNdA4LGFu6tRayg=;
- b=tz+OYkRafdDjIs8mQ6fTw/mRcToOLiTefB+aHr/L1sWPTqJJKP/AYt/utK+HSDnc34nngwjTx9CVHlyXc35qk5Vawv8pejAoRy5JNJq5nOAWyV1RI2crzvV48P0TPWhwUN5dK6EFR/NMYziAC8UK5rtHt32CSTn+/WFlV4VktXKKmJboo02f8NeEGB1MkGUCgJABWE36g4wBujiupVtU7+nu7tKXJw0vZih9BQYorIgX5vwY+cJ8+q9zwyUcvBCLzG4WP2Z7XUJ+xgF6Rk/G8CCwdf1iGHhIIgiPARAg5m3WGtAUmSWJ/bLio3sSOZeUHGFaVU3zieSSeVfJj0XkwQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=E3e2J/CHK/LZhqYm0ZTWEQbDjr/gwNdA4LGFu6tRayg=;
- b=KMBAByOcwqCTXcc6vj0TSzSWXpUFREyd5RA5qG10wRZ/SbGBr6eI3ZEN6TthSwSWjdE+pF7s+1yKcoXY14+HBOUdShJeB3dfLC6HdFJvfmAVHDvtFub0WUk/ToTQex5H/izVB2Ho5CfOoJdJ/ddTG7P7J32PNto3dHHsHGn3tuCoJwicFTM8qEsqmdXqv0zXqO5Y9GQoCghklzh8Vt/DJ9y9VtV+4+9rANazMdl+mvpYjt2C7UzPbjiDdYcRaGYFdD8eeyYY/GMQQ2fdXI3EIKaw+qr0nzsaGjuAzo0S49uiYWAXwq+YMlqJnEuftKUnncoeGvyhCv7Y3j+lRMAJjg==
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
- by AM0P194MB2928.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 29 Dec 2026
- 13:33:10 +0000
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 13:33:09 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
-	<horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
-	<daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John
- Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "bpf@vger.kernel.org"
-	<bpf@vger.kernel.org>
-Subject: Re: [PATCH net] net: gro: do not inflate truesize of socket-owned
- skbs
-Thread-Topic: [PATCH net] net: gro: do not inflate truesize of socket-owned
- skbs
-Thread-Index: AQHdl5klrSfrI8TbOEWFV5GOkIkiXw==
-Date: Tue, 29 Dec 2026 13:33:09 +0000
-Message-ID:
- <DU4P194MB2971D45D6EC642B5D8AAEEA7A721A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-References: <20261222-gro-truesize-v1-1-614dfc9f072e@jamessawyer.co.uk>
- <179805179263.179043.13742712197042838189@kernel.org>
-In-Reply-To: <179805179263.179043.13742712197042838189@kernel.org>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: DU4P194MB2971:EE_|AM0P194MB2928:EE_
-x-ms-publictraffictype: Email
-client-request-id: 6e976367-a679-4676-b1dc-8c034c8d161a
-request-id: 28014191-51bf-4dd5-e17b-08df65b04794
-x-ms-office365-filtering-correlation-id: 28014191-51bf-4dd5-e17b-08df65b04794
-x-ms-exchange-slblob-mailprops:
- JXe7TI5Vt+wYF1Du72KGLTOOts9Bq9cVZKsqT5JgnqQa1eNTzHN7XTCCHiKPkdI/YN+llQGz5m88SdV8SIklXv6y4qslFNyYZpnGVCQD/WVYoda9pbjt1N1cdSI8uZdHr8UiZsri4Iv/eFVuqmR1JjkCpKicf2X5IyITngBU0FnAQuk3od8RWRixXWoYnYn8pMzbm2s5ZvoJpcezudJQkvgXV9Y04bg4mup8F90v8T/nkOxsMoPCe0Sg2k2n5DdbKwnllCH7UtMvLAPTXci3iqtYtLD4QUOLolSGz9KTh7DJapRsvVKrlcokfl1zLCGP7d/b8X/wYTG8XyZDq4y8syl5cEI1B1KC7vGiiwLl+7GzLk1KV3qrHIM5fyYNbRraAnIiaNpymuEkD5GJK1L3g75Xi4fl4nO47ZrSapjxbEB2sKjv6HDEv97zqkr6kd7EVz81tuqzYsdHMmuE1N58lATprN+VhMnIEJm2belGfBqv5NNFRJ01tEZbi6sm67fhQ1vRNW5FnoIBATSpTc7VPD1XAIBVSD+zVOjqh9AkF3SymtZB2Jra0d0WhfJBuQTGEw7r0jb4Lzu5lhIH6fn3pFl9KNBErEIvcGs7YS5F18oDzVcjn9Zl2i5OD5UX4CFfPAfe6tGvFCK7Sb+SO+mNNto/XKm/5WjNIg3NT6zTa8KJnU+vKROiBjRo9r3myHKMQ8scxIbxV2llMfjnYRoikP6ooTMZZBlNKlMDCcUksOo=
-x-microsoft-antispam:
- BCL:0;ARA:14566002|12121999013|22091999003|261223233016899003|19110799012|38102599003|8060799015|8062599012|31061999003|15080799012|24021099003|51005399006|55001999006|37011999003|24121999003|25031999004|16051099003|25010399006|440099028|3412199025|102099032|40105399003;
-x-microsoft-antispam-message-info:
- =?utf-8?B?OWtQd2pGZlo3WkM2YWxoM1Nzalk0TVdQOFpZR1QrNW5ESHFMT1JkOWlzdTds?=
- =?utf-8?B?YjNaQklyb01kMms4N2NZYnZ1Y3kySkx2MWhsZjhSQ2hDeG45UTVTRE9RWUQy?=
- =?utf-8?B?QmxrTm9xOW01bW5sUHYvcHFHMEpua05pU0ZZQ3FvdjV3aWdPNURwS09qMTBQ?=
- =?utf-8?B?aUlIMkJmUmwrZy9TRC9tNEsyR3NOR2w0TUdkOGZKZ3ZxV3hTVnZidE50QW55?=
- =?utf-8?B?dmNDcEltZnRXTmtZN0htYXRzZ1A0L0pEdEJvTTlFWUd2ZmNxbE1JaDBvVDJj?=
- =?utf-8?B?UEo2NHlBTlI2cnNadWZTRzZTVkhQR2plNlF2aFQwSnhIdExlZVcwQXJoSGZu?=
- =?utf-8?B?Y01UbHI4QnpTMjNzRlMxVnVaN08wNUQvdk5nTFVlam9mdUdITE1IR1A3TlVW?=
- =?utf-8?B?b2h6UW9DbDZMYWhab2tOWXE2d0EzQVlWN1BXMDU1akx3Vk4yWXlPeStaOXZa?=
- =?utf-8?B?WG0xWGZJSmNuNURaYkhCdkpjd1NNTm1ITGJONVR0d1ljYmNDSDNxZzNlQ3dw?=
- =?utf-8?B?OVBHaXR6NEdYYlRKbDdBNWVCRDlrcjVpOGR6ZERzQkNlcm5QdXgxRTJTQWZ1?=
- =?utf-8?B?WElVWXIrVDBPMXArVDhlYkdoWGpDVTgrZmdMZXFnVlhRcSswMjNDM1BaSklR?=
- =?utf-8?B?b1VYdDB0V2luUG5KQjNHVGFUUlkwTkpMTUZoaE1JbDBLQWpxUU9tdWVFdm1E?=
- =?utf-8?B?RXZkVnpYMFIvcEUvSktPbWo1alJWU0x4T0huR1ZWQkVBbmF4OFFSUmw4dWM4?=
- =?utf-8?B?M3VOdUFCWnF5S2txTmVnWGlwOWNOdjlSRlQwaDRsQXpEMGljQmFGTTJLYzFL?=
- =?utf-8?B?dkVsUFFFalBXVzkvOVBQejNFekY1M21pdmJGTkhWZTUxZXJQU0JxYVQzbWU2?=
- =?utf-8?B?Ti9KbTdrT2xRNVp5MmI5WU5NQk5sanlrNDJUT3VOem5kdU5EZ3FUVkhrZ1RE?=
- =?utf-8?B?VXkzbkVJUEtHbkhxK0dPdGpmeXRnZXFrZlBSWjJtOCsxREZvY1NTK052YnVu?=
- =?utf-8?B?L1dScUJqeFU0MzhBT0RwU0x1VXJYL2szT3hTd0hhemJWQUp3YXpHcklNVEVY?=
- =?utf-8?B?SmNJSnJLT1hzQUtnQTFrOUE4UFhTczVIcHphWDlJeEI1M05DaU9aNW1VTHdl?=
- =?utf-8?B?VHJkallZUVE5SUp6aTczQ1J0TFN3VWhDQlp4NG5yWHNGMVdULytVYzBUL1Qr?=
- =?utf-8?B?enF5WE5ZT3EwTHg5WHhpTzN0dWJERmhjbTZkV3RoU3VkcmZkTTZvZ0JxVFV1?=
- =?utf-8?B?L2QzcVFaN1lMc1dnRW9kS3J1VlJSWUlkaCtramRId1RkZ1duU3AyYnQ5SWdI?=
- =?utf-8?B?Y0RvcS9GZUJldlhVd1Eva3R5bTBMT3NHNzFuTVZGTzQrNHM4emgwZzA2M0E2?=
- =?utf-8?B?V2RaOFlNK2ZndXFLTWZBNytnMDBBdThSalc5VHQxV3JUMWF6Wkp5c1lENFJm?=
- =?utf-8?B?ekVNYTY5UTdWdVFBZndmRzlHSVhwVks2aTZOZDlOOUpqNHpUUzlHWmtjbURj?=
- =?utf-8?B?ak5sVlBVeDBxRHJsT1JUbTh1a3dzUmlRVkV3cEFCM2VheUZNd3hwTzVUODRU?=
- =?utf-8?Q?8E6OJYCJDNPSftoE3279ivpdLLU/GexzVUhKMeYewoXT4x?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?eTFyVUZENG1VRUUyM0F6RE85WGs3eGYrZGdKdDY1MDI1bHFLUEtjczZCanAy?=
- =?utf-8?B?NGZ3NmFUaEFMaFgwVzU4SkdtYmdpQW15WWd6RzlpWnVMRnd1WDRmclZNOVE5?=
- =?utf-8?B?L0p0akQ5MzVSUHZFdUdCbGV5UDRCTVc3Z3ZiMzBrWnRGZzJZUTJyMnJkS0dY?=
- =?utf-8?B?dkQ3Vnk0RVkyTy9GZnU3R0ZYUVZJRGp1TXUwdy9INEkvamxPcGZBUWlGZ3NM?=
- =?utf-8?B?SjRyRVY1N0VjMWZpNjdaNUZ5TVdVMmgwOXRXZDJGYjRIMFlmVGhYbVpEeGpj?=
- =?utf-8?B?N0EveGR0amN2UHQwdjFlaEM0UW9YMDY1RFdTMXNxSm9XeEEwQjh0VTJYbmNH?=
- =?utf-8?B?SDFnbmRvckdGY1Z3OXQ0RXI5ckVjNEZWTlJITTJhYnYwaWVaKzFkcW9NYkgw?=
- =?utf-8?B?MXJCZmJzRVJsSi9CZSszN3NPSFJ4Yk9BNzJtR1VVU1o1YkdURWFxVThXZEM5?=
- =?utf-8?B?QThSUm5hWEU0cHlmdmJDMFYveHc3UGhvRmdIb3FBc2F6WmY3ZDJ2Yng2blJR?=
- =?utf-8?B?bXBQelVVVTFvUUtKTnV1bHMrSFpIbVB4UkdDRWRlU3BPampsdU1odk5KaGM4?=
- =?utf-8?B?NUoyKzJoU0s0QndGdFdQYlVJVEp2QXhKMDA0VmpiOERISlAvT3Fxb2xOWHNE?=
- =?utf-8?B?WjAxRXRNWTNjVkpKQStEemJpQ0g2SjdHNXRmRytvcDd1QUtHTklVN1ZzcFBw?=
- =?utf-8?B?dCt3cW9IYlpvK2RXNmp2SHlLbm9PK0NkODQ4bG1admMzUnNlNURpVTNWdEdL?=
- =?utf-8?B?RkFjRWdvM2taMjZPK3lJVFYxMmVXY0Zpdk5YR09sUlFCMzlWSnJHUEM5aitR?=
- =?utf-8?B?QitRNDB0bmVKdGdUWTRady9WOFdOYk5CWGMrZElyWDBnd0pvQy9XU2ZkN0V4?=
- =?utf-8?B?ZElwMm1YT090OUFremY3eEVPQlAxRjdtRk5KY25MOC9rckJBdXNDZDBTVWdx?=
- =?utf-8?B?SSs2RXhmRWNyRWNOeDkvZ2JRclhlWEhtczB4cHVHQkM2TmJ0dWUzeXhQMHA3?=
- =?utf-8?B?Z2VFR3oveU9YQm4vR2dhSFlLQzdCd2tZd3lYNlpPU0ZraXdHQWFxVlZ4c3V5?=
- =?utf-8?B?SHpua2VlbjR3ZkhVUmx6RXhPLzlWVk1kTlFJSFhSbThmVEhIYU5ZeDlzWVpO?=
- =?utf-8?B?dG9GRmE4b2J6eUJxWFFqa0JaWVlVNWxlK0k0YXNOQU5sb1NkMUJROFBxMWdw?=
- =?utf-8?B?RjdYSEdxWno2UXBWYlBxWWF2VHJHd2JqOGYrc2dYTTZzakZoVUZhQ1lxemRj?=
- =?utf-8?B?bWhSZUhRTTJpckRPUGREc3pMZnFHbDhMam5jSkd2RDZ3d0xQWm92S1RWb3pH?=
- =?utf-8?B?WllsTUxkcHRFTjFkSnMrUTFjMmFoTDhrNVU4ZjBNVDNWY1dwZnlHVFJVK3FG?=
- =?utf-8?B?dTRHK0paam51U2FlSXk4SE9Sc0hyRlp0aUFZQVR3ZlJnMlpNSjhtSDV5UDBr?=
- =?utf-8?B?ZlNEWDZDcGkrdEw3RmVlOWd3M3pBbHVEbEdjZU5EaklSV1plVVR3MkNZZklY?=
- =?utf-8?B?dE5DWW5Rdy9DMzVSeTFVejE0am91eVhnbjBDNE9WVG15bVRRUzVoeTQrSWV5?=
- =?utf-8?B?TGc1ZmtTNTh5UzJzUW41N3B1K2NacTdqeG0vUVFJZVg4MHR6bUtKcDNlemVT?=
- =?utf-8?B?Q29aQ2dFOERDUkVRQk5RRmRVTmJTbTVmVlBNVlBXUno2SnhCSXZ2NmRuNlFy?=
- =?utf-8?B?NjFRL3J5dzBtQUFPc29UdzJJbXFsdXU4MEkwYWNSbGs4RVpZV1NmU0E0Qitu?=
- =?utf-8?B?Z0cveEZpV3B5NWMrVWRVbzNjd2hJTWp3QitUbHprMjF5TVVodmE3ZHNBNXl4?=
- =?utf-8?B?eVE5R0hWcGo3emZnQXNjNTU0d3Z2R05VcVBqN1ArVUxLTTN4SU5YTjE5V1B1?=
- =?utf-8?Q?2qsRnp4Lvw2JS?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <25DACDBDB6A53F40BB8DB730FB968665@EURP194.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fxFaZUrl
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso3298215a12.0
+        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 06:01:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798552874; x=1799157674; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SWs5viHWiABjD1WWDi1A3AAdK9Im6ia9ZL6F1wUus0s=;
+        b=fxFaZUrl3nUpTyvyJShhKDyl/xG0jCetshZxgYo3VGEHW4e/GzuD4S0nvApXN30Wkw
+         bSpXsxw7HHjQfDRwjYUFJaD7PCeDStEVFd1889atpyQfvwuYEEdWnX8mKT24cm3pDYHx
+         YfItr3vtoZ8DGdiHcL4ax1sQUbeWfePUUWJy7ujrWiWjcGUP+Lbywf+dQWen8bkDUCRB
+         ykS+7kV7mm+nW/p2u04EU/UXZ3gdlqk7ugVBPPQZW2UDZ6m3xpqJ9OS4bYpuHc+xIPRH
+         vHUfJHvph6/CCTOFyCDvzCJCyeNkYRsnbL3spgtE9sddwn7evECn0HQOJ0E5gJPvkKBm
+         mQjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798552874; x=1799157674;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SWs5viHWiABjD1WWDi1A3AAdK9Im6ia9ZL6F1wUus0s=;
+        b=WISdvcPm0lz3oUBs852YW946D0sBxReABBF4lCDgrUEWiOsUVWiPMmxgZ0EmpLV6Rk
+         CDBuZnQUokiwrs5QSlzO4qCgjSs9Xx2juvFwqQPZoVuM0rEAks54b0P6sPA0GoYBtUjV
+         kEHbTaeaPwjeE/7C2qNonFScAxmDGmXz05+XVb6S+BtkytGByHpN7/rNgE78DSpHp7+4
+         DPFArqWK/QksWXJcn+BicprFwbW0VSfwcWOXxNCjHKa9Vg4LQQu3R2DEnU9uSYZe3yNB
+         kWzh8wQ+EODs7QjleVVXMOY9BfA5RcDeBLotWzQQC4etoqFgxF74OulGPxF8kRlgglZR
+         W2wg==
+X-Forwarded-Encrypted: i=1; AL+hErHQ7nrlgTmlgYhs0Sn8u/Es08xSyvawomIFcIjs/4kdT2YeAS1CDiqUNHkca9ykiq1NwhY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJDnSxu9VCaAdpE6ou6TeBl1h4ZFXQ7vpK0IDZXH8g7+ULYibV
+	iT5wI6XpQycwkR3Dur+/QslMeUiQoWiXgZQ3yA+4vPAsuMxnAkeJ89QT
+X-Gm-Gg: AZFdTZfClSgzwO0/Z+HuIYg+MfmuKcgbXKF9xQybnos+82eNuP+HFdgA7tsr7zjn7Ky
+	pfAnR2wF1Mx0wk0YJNg6CkY7oYGeNzxTvw0Vy383yhIh3m1kc9t8BGQViq7njooKf++0eWRP5H7
+	SB38Gt3409Z66F5O6JDBbSDWZj/jQRydx8Yu/hUH0Keb3+2ribfdTx2mBJk+AsmLGfPLItt/6lF
+	Kgut3KNkVqvFGdCkDwMdfCNPqANn050UR1szK45rEIvQbAfhu2aaZnG9Z4z4Ds46De3fGJ06xoX
+	InA5/49lMFvFg38jeM/tw+1mlrNeylPUV867T3KCjzQKvLEwevUhXgjzmw6a/J0Du5MeZltHnIl
+	aoEmhh0K+kdN6ufC6WMO3RSPo9gjkz6QdCXTVVDwqqrsW8HwMCKY0HVmeyJd7Kotgs6lqxYjXNF
+	MMoQWb8K+9dr6r6bqy6cwL/j6wcU9MqMNqaRD95bOqIoCW1GtZCzcWYOIOSlxcs/AlpuKJH3chc
+	lnxWcdftFvoyteljQN7j1aHeSNVcxVMpto6KGM3SpYSVDf/OsnfZEv9hmZtDV04Bj3CFY7lFERT
+	5GKQqM2C9ImXnzAhNz7MpaWAupRY0Wir9czgPb2hLdyK4WfBx7zj0jsl6FERtqGs
+X-Received: by 2002:a05:6a21:918f:b0:430:f67:f72b with SMTP id adf61e73a8af0-430dca37bd0mr21321942637.21.1798552874176;
+        Tue, 29 Dec 2026 06:01:14 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce47a0ecf04sm5583962a12.28.2026.12.29.06.01.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 06:01:13 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Nikolay Aleksandrov <razor@blackwall.org>
+Cc: Ido Schimmel <idosch@nvidia.com>,
+	Jay Vosburgh <jv@jvosburgh.net>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	bridge@lists.linux.dev,
+	bpf@vger.kernel.org,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for Ethernet devices
+Date: Tue, 29 Dec 2026 23:01:06 +0900
+Message-ID: <20261229140106.657-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -177,27 +109,132 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 28014191-51bf-4dd5-e17b-08df65b04794
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 13:33:09.9049
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0P194MB2928
+Content-Transfer-Encoding: 8bit
 
-T24gV2VkLCAyMyBEZWMgMjAyNiAxODo0OTo1MiArMDAwMCwgbmV0ZGV2LWJvdCtzYXNoaWtvQGtl
-cm5lbC5vcmcgd3JvdGU6DQo+IFdvdWxkIGl0IG1ha2Ugc2Vuc2UgdG8gYWxzbyB0YWtlIHRoZSBt
-ZXJnZSBwYXRoIHdoZW4NCj4gc2tiLT50cnVlc2l6ZSAtIG5ld190cnVlc2l6ZSBpcyBsZXNzIHRo
-YW4gbGVuLCBpbiBsaW5lIHdpdGggd2hhdA0KPiBza2JfdHJ5X2NvYWxlc2NlKCkgZXhwZWN0cz8N
-Cg0KWWVzLCB0aGlzIGlzIHZhbGlkLiBUaGUgY2hlY2sgaW4gdjEgb25seSBwcmV2ZW50cyB0aGUg
-d3JhcC4gVGhlDQphZ2dyZWdhdGUgY2FuIHN0aWxsIGJlIGNoYXJnZWQgbGVzcyB0aGFuIHRoZSBw
-YXlsb2FkIGl0IHJlY2VpdmVzLCBzbyB0aGUNCmNoYW5nZWxvZyBpcyB3cm9uZyB0byBzYXkgdGhh
-dCBpdHMgdHJ1ZXNpemUgc3RheXMgYWNjdXJhdGUuDQoNCnYyIHdpbGwgdGFrZSB0aGUgbWVyZ2Ug
-cGF0aCB3aGVuIHNrYi0+dHJ1ZXNpemUgPCBuZXdfdHJ1ZXNpemUgKyBsZW4uDQpUaGlzIGlzIGZy
-b20gcmVhZGluZyB0aGUgY29kZS4gSSB3aWxsIHRlc3QgdGhhdCBjYXNlIGJlZm9yZSBJIHNlbmQg
-djIuDQoNCkFuIEFJIGFzc2lzdGFudCAoQ2xhdWRlKSBoZWxwZWQgd2l0aCB0aGUgYW5hbHlzaXMg
-YW5kIHRoaXMgbWFpbC4NCg0KVGhhbmtzLA0KSmFtZXMNCg0KcHctYm90OiBjcg0K
+act_mirred can redirect packets from a device without link layer header,
+for example an ip6gre tunnel, to the ingress of an Ethernet device. The
+MAC header offset is then the start of the payload. The receive handlers
+of the Ethernet device take the payload for the Ethernet header, and don't
+check that it is long enough. Two of them write to it:
+
+ - The ebtables targets snat, dnat and redirect, if the device is a bridge
+   port.
+ - bond_handle_frame(), if the device belongs to a balance-alb bond that is
+   a bridge port.
+
+With a payload of a few bytes that ends at skb->end, a part of the MAC
+address is written to struct skb_shared_info. It can overwrite nr_frags,
+and skb_release_data() then releases whatever is in frags[], which is not
+initialized:
+
+  BUG: kernel NULL pointer dereference, address: 0000000000000008
+  RIP: 0010:skb_release_data+0xc8/0x200
+   consume_skb
+   dummy_xmit
+   dev_hard_start_xmit
+   __dev_queue_xmit
+   br_dev_queue_push_xmit
+   br_forward_finish
+   __br_forward
+   br_flood
+   br_handle_frame_finish
+   br_handle_frame
+   __netif_receive_skb_core
+   netif_receive_skb
+   tcf_mirred_to_dev
+  Kernel panic - not syncing: Fatal exception in interrupt
+
+An unprivileged user can do this in a user and network namespace.
+
+Add an Ethernet header with zero addresses and the protocol of the packet
+in this case. The bridge then drops the packet, because zero is not a valid
+source address.
+
+Dropping these packets in act_mirred would break setups that work today:
+if an L3 tunnel is redirected to the ingress of a dummy device, the packets
+reach the IP stack.
+
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64, with KASAN
+and with PREEMPT_RT: the reproducers for the bridge and for bonding do not
+crash the kernel anymore. Ping still works between bridge ports with a
+redirect to one of them, and from an L3 tunnel that is redirected to a
+dummy device, with and without a macvlan on it.
+
+Fixes: 53592b364001 ("net/sched: act_mirred: Implement ingress actions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+v2:
+ - Fix this in act_mirred instead of the bridge, so that all receive handlers
+   are covered (Nikolay Aleksandrov)
+v1: https://lore.kernel.org/netdev/20261228115219.875-1-sbfmt06@gmail.com/
+    "net: bridge: drop packets without an Ethernet header"
+
+Dropping these packets in the bridge or in bonding is not needed with this
+patch. The transmit side of bonding has the same problem without act_mirred,
+and gets its own patch: "bonding: don't write to a missing Ethernet header"
+
+The reproducers are not posted here. The maintainers of the bridge and of
+bonding have them, and I can send them on request.
+
+ net/sched/act_mirred.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
+index 657dbc86c..01b8f0872 100644
+--- a/net/sched/act_mirred.c
++++ b/net/sched/act_mirred.c
+@@ -17,6 +17,7 @@
+ #include <linux/init.h>
+ #include <linux/gfp.h>
+ #include <linux/if_arp.h>
++#include <linux/etherdevice.h>
+ #include <net/net_namespace.h>
+ #include <net/netlink.h>
+ #include <net/dst.h>
+@@ -251,6 +252,25 @@ tcf_mirred_forward(bool at_ingress, bool want_ingress, struct sk_buff *skb)
+ 	return err;
+ }
+ 
++/* Give a packet from a device without link layer header an empty one */
++static int tcf_mirred_add_eth_header(struct sk_buff *skb)
++{
++	struct ethhdr *eth;
++	int err;
++
++	err = skb_cow_head(skb, ETH_HLEN);
++	if (err)
++		return err;
++
++	eth = __skb_push(skb, ETH_HLEN);
++	eth_zero_addr(eth->h_dest);
++	eth_zero_addr(eth->h_source);
++	eth->h_proto = skb->protocol;
++	skb_reset_mac_header(skb);
++	__skb_pull(skb, ETH_HLEN);
++	return 0;
++}
++
+ static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
+ 			     struct net_device *dev,
+ 			     const bool m_mac_header_xmit, int m_eaction,
+@@ -316,6 +336,15 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
+ 		}
+ 	}
+ 
++	/* Receive handlers of Ethernet devices rely on the Ethernet header */
++	if (want_ingress && dev->type == ARPHRD_ETHER &&
++	    skb_to_send->data - skb_mac_header(skb_to_send) < ETH_HLEN &&
++	    tcf_mirred_add_eth_header(skb_to_send)) {
++		if (skb_to_send != skb)
++			kfree_skb(skb_to_send);
++		goto err_cant_do;
++	}
++
+ 	skb_to_send->skb_iif = skb->dev->ifindex;
+ 	skb_to_send->dev = dev;
+ 
+-- 
+2.43.0
+
