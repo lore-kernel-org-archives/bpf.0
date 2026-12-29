@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584146;
-	b=qnIyhXvly7ixnwnvsgY6jm3y/HhSyVr2t7+oEFxDSjTJO6To3DNlVAG3lwPbRrLnsJ1R
-	 WS+GTWKx77XpBMacByCWq7EdgLQ8A3v69lrDobkQu9cSUydD80fGVoD6UrDRkpQ5Dwni6
-	 92MPOyRG4Pdcxxla8lzN/aAeWyjm39B4CHSEDYGp9WcrO0l9ZS1UbApVK5Rq7pnIk5E8t
-	 IEVeVSvYq46D2iBwtXgX4bSakmkUXjR6vVxLS5npfR1oTGKMAw7IJVORiwICLstkD5Xoh
-	 ctNqguNreyXbyUZ0QuQkNsVFC7ezb+/EIUH51iCqcx6DByKXk3MzRizOfeJ2dggDmHw==
+	t=1798584155;
+	b=FrHPEFQpwNLkudCqbI75YRQB/hubfvw9iNacmcOwQ0Z6aZXP4okcly8vhAJNkJA6vZL+
+	 4L/oRRP5a3PWU/bmFs25qJXti/w8MzW4Ae3jJ7bEGxzN2kEK62xAzuegre3atybVQd3lw
+	 UOgq9SpGFvvNpFjOIItZup2j9bGyLto+tagwsVeERLJX9Rg3m0PqjcHFSIWG3IZf1NqUr
+	 DUZeGZ54Bi+i0CYzAavE7CgjyCqsZQivm+B5ipUXXtNno75Fa6Tq0wMcL08mXzt1QwE+z
+	 TPUPjkTZllMB9aUlg4n6YYoYO145OAfAYS7SsRPsVUc3j94lSbvGJcW2cM1qn8tux7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584146;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=v5qS/ehdU7eewik/2gyjal8i2eGPN9RmprW3xMFQ7gA=;
-	b=0VqeuBz8kpA13bSsCYPTxFmNQdMIKTF01Cn8+TgSE40Kn/BVKhaoW4YMljYd1BOeQYLE
-	 xwSkhIMevj5+yuF+LvRn1Ed58baoL8q6nLp2UzSJuoVK9icbofabST5F4+fvuccnDvFg6
-	 bYsapIB4TCovG6cZOUggFEJSOIDwWfdfZ8leIzkCP3eALECw5bOYEmV4yMpSqLLQOl+rs
-	 RZez5LAuPMmKuiXDuN6vooJv5Qlv9g2ZtwMNLbxpsCB7CJ/b214vlL9AndSe/mEPXr7ZT
-	 ncmFn8l/aTRH7Kx1vM6haBCKyUnB26t9cO+yAf8nkK5CeOCJJYXZflk4UKSXoPwvGEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584155;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=H9SzbIYkC8kZpcO53VVw7mGbYAp5xraZoUVGl6gcbYA=;
+	b=RFlE0xj3Xfj7q47aFvm9nzkRonBctWV0OBdbn0JTiyjDHqslddUkP/t8FFCaCKyKgrRm
+	 mHryrhwiojT3jvSkkPyOHhhYJASVir+Q2Hb9ZKHXBbsk1+rIYPGuTfYHZZZcWkMBKWdmw
+	 RvvZ18076+GUL7vK4eZOioGhWEWLRqS+nCwzPuktPpUWS8PphoHu0FCbOdCn9peZ7u+MW
+	 UKUJCxxZg+eOoqBxknsY98RpzVofKBHXEX0Pfm7eHZwOl80Qkz7k8zLggiicP/OEo/mQK
+	 2p0t69wHq06uKfVZslLJ/uDK7SZIGrkrOge5I3Kwq1gC9QI8SPjIHVWYASGDQgf+dkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbRjhL1k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=jdlwCYn8;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E1DC606A31F
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 22:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F109606A31F;
+	Tue, 29 Dec 2026 22:42:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F109606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbRjhL1k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380A31F000D9;
-	Tue, 29 Dec 2026 22:42:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584146;
-	bh=v5qS/ehdU7eewik/2gyjal8i2eGPN9RmprW3xMFQ7gA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nbRjhL1kokBRau8SZz8+Q7ibdzj2gslcbDwadzmhB6txyRpPrleYienS9y4Epos5e
-	 YzDprJCjWtgxZoF1+lBzc4BEBLmNfOBbk3z8/lIp+uOckFWMT4g7V7C4Yqf+4j+KYI
-	 wb5gERibkDvI0O3TeQ9OJIoNkgg2WNCU/ESFO0WqvpB+g5koJXxp0ekduQyBw8u0qX
-	 j+hypjJIbxDPbYnBtfMgokZ3SjMc9TQf2A7Suh/xYg7uPjYvmxegGkHzbdmiePPcSU
-	 lvCQd4fRBmYi/iE4xbix+ilI3H8YhQdXMFehE+bFhZdDQ36xuLni3LNheGSRQQihwy
-	 CihC+hSGTHI7g==
-Message-ID: <sashiko-outbox-292136@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 2/4] selftests: net: udpgro: do not attach an XDP
- program
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VmFsZW50aW4gRCdFbW1hbnVlbGU=?= <valentin@devling.xyz>
-Cc: bpf@vger.kernel.org
-In-Reply-To: <20261228224107.3297441-3-valentin@devling.xyz>
-References: <20261228224107.3297441-1-valentin@devling.xyz>
- <20261228224107.3297441-3-valentin@devling.xyz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=jdlwCYn8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=H9SzbIYkC8kZpcO53VVw7mGbYAp5xraZoUVGl6gcbYA=; b=jdlwCYn8rpWBPp8c6Ws5hSWohe
+	ChRHsQNXBmA3QilHALXPSCHB1JeJB0/P2/5kOef5/Yc6kx5BEzkK9hCKhyNX1Lnf+0gZCWtoquc5z
+	qvmbhS0phbdnBZ+Yn8bRI6E4i3Y68p/chr4zobCPjfTwrhJ6r+QKNkJhJiiUtcXGZj2w=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xiftd-007W5i-AR; Tue, 29 Dec 2026 23:42:21 +0100
+Date: Tue, 29 Dec 2026 23:42:21 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Minjun Choi <sbfmt06@gmail.com>
+Cc: Nikolay Aleksandrov <razor@blackwall.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+	Ido Schimmel <idosch@nvidia.com>, Jay Vosburgh <jv@jvosburgh.net>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	bridge@lists.linux.dev, bpf@vger.kernel.org
+Subject: Re: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for
+ Ethernet devices
+Message-ID: <b768de97-473c-4e5b-9ab1-324bc57971d0@lunn.ch>
+References: <36937802-dad2-4386-abd3-ae6bda254f4d@lunn.ch>
+ <20261229222317.472-1-sbfmt06@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,40 +72,53 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 22:42:25 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229222317.472-1-sbfmt06@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/net: missing Fixes trailer for commit d7db7775ea2e
---
+On Wed, Dec 30, 2026 at 07:23:17AM +0900, Minjun Choi wrote:
+> On Tue, Dec 29, 2026 at 10:21:20PM +0100, Andrew Lunn wrote:
+> > A one time check in the control
+> > path vs a hot path check for every packet.
+> 
+> I tried it, as a test only: when a filter is added, compare the device types,
+> follow pop_eth and push_eth, and allow ifb. It is cheap and stops the simple
+> setups.
+> 
+> It can't be the only fix, because the bug is not only in one place and
+> act_mirred is only one way to it. The same packet breaks the bridge
+> (ebt_snat), bonding on receive and on transmit, and macsec on transmit. As an
+> unprivileged user in a new user and network namespace:
+> 
+>                                                       with the check
+>  mirred from a tunnel to a bridge port or a bond      rejected
+>  pop_eth on the bridge port or on the bond itself     rejected
+>  nft fwd from a tunnel to a bond (no act_mirred)      still crashes
+>  mirred to a bridge port, filter in a shared block    still crashes
+>  mirred to ifb, and from there to a bridge port       still crashes
+> 
+> nft fwd reads the target from a register, so it is not known when the rule is
+> added. A shared block has no device yet when the filter is added. With 2a)
+> none of these crash.
 
-commit 8cd608cb5c69bca56bfad7ceb17f67cc6b57eafa
-Author: Valentin D'Emmanuele <valentin@devling.xyz>
+My _guess_ is the bridge is used more in the hot path more than ntf
+fwd. So if we do need to add a hot path check it should be in ntf fwd.
 
-> selftests: net: udpgro: do not attach an XDP program
->
-> Since commit d7db7775ea2e ("net: veth: do not manipulate GRO when using
-> XDP"), the program only turns off the sender's segmentation offload. Use
-> ethtool for that, and turn GRO on where the scripts need it.
->
-> With the program, the next patch would let GRO merge the tunnel packets
-> of udpgro_fwd.sh, as with tx-checksumming off. udpgro_frglist.sh would
-> receive nothing: its tc program needs checksum-neutral addresses, and the
-> script uses others.
->
-> This patch was written and tested with the help of an AI coding
-> assistant; I reviewed it.
->
-> Signed-off-by: Valentin D'Emmanuele <valentin@devling.xyz>
+Yes, we are playing wack-a-mole, but there is no point having correct
+code for a corner case which is unlikely if the fix makes all the
+normal cases slow.
 
-[Severity: Low]
-This restores GRO in udpgro_frglist.sh and in the UDP GRO fwd perf test
-of udpgro_fwd.sh, where GRO was elided after commit d7db7775ea2e ("net:
-veth: do not manipulate GRO when using XDP") stopped enabling it on XDP
-attach.  Should this include:
+> > Are the use cases you quote valid?
+> 
+> ifb: I think so. The packet only goes through its qdisc, and then back to the
+> device it came from. sqm-scripts, which OpenWrt uses, does this [1], for
+> example on pppoe-wan.
 
-  Fixes: d7db7775ea2e ("net: veth: do not manipulate GRO when using XDP")
+Does the qdisk look inside the frame? How does it know if there is a
+header? Some qdisk look for flows, so i assume they do look at the
+frame?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228224107.3297=
-441-1-valentin@devling.xyz?part=3D2
+But lets consider PPPOE. What does the OE in PPPOE mean?
+When does the OE bit happen?
+
+	Andrew
