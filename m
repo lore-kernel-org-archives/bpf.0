@@ -1,81 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528556;
-	b=Zo2GgfETZXgPQnsdd5P5B11lAMPdZNsQfKfuDXTL+kHGCoS2Yk3N7GDG5wGbOBoKVXJU
-	 OLwST6TEQThUvmw3tuQA3qY5ru9DMiTiXSSDidFvXhwtKvNkYzn5pivJiZCs8Tbl9s7T3
-	 LBxtxdPSlU02N1vH5Uc5Wynl5JBZKANoojKvKfgCAikyNvbKSqY5n2Ux6DO5DUiMLPfyo
-	 yIPYxFYawZZlaecS6Dy4YU6VHVkYH5IxB3MHjGdXjZF+gTVKwdBlKAYm0byvwv8VV8X1/
-	 ylKVPfP1D36cnUAIBdj2oREb+WsqwT7JC9HDSR6Tb599GTAQJ8ikT/hOXNkHyTk1o7Q==
+	t=1798529499;
+	b=ybHZH3RV6VyLYzQEqoNSqTrNYSOO7fG/kItC/8xEStKl51qlTAcQDjdeGQ8fyaW3y+Gj
+	 EP0yg4mB7Vc0tLXq0OnAUJb0uPALu7FIS1f4mdGOjOyU8Fsa/hQwjonqONXkaJ+nKPUQ2
+	 3Scyrzn8gCu+sjaBuR4NqoPDZqhXFSVXneKlOYQUdKw9lU6pIrYbcnUqxHIlH4fDaQO+R
+	 KwVT7MKETWmVDC22B2FJVsm3EBaKjZw9QOQAsdtcOgGP8R9e/rTL710y/eggdhtpfHZ3j
+	 /PTl8gR3uyUmeWkvRrlZMHEXvN5Nf2ESLrCPLw0PzR8L9kowEA4y4v57M2M2pDyoa/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528556;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=264TU9+ZqU8+voF5YlWEMe89grFyj9Rnow/33ex3B68=;
-	b=4yOggrNS7wksZfHDEFGwNumYJULUj7iGqDsxeTBnNfBaMN05vp2W5VvZOLaAs3BDRMOc
-	 Q1ef9VhzUGBKHXAL7DHZH/cVG9we8lfoH22mGMkae30/jqsaEDUdwWkAYOQlj5gZb3bBv
-	 3sFLOZI40GUGYM/5cKrR0MGFiXjXzv0tRtFbXJl0rZfKwc8PJzE1WjyK3EmlGhp9xarpk
-	 FCljYeN8kU97qlEPNYoTr0Dk4ziTMwCRhzg26cKj9/uOsjX/fAc3M3oqdNYxmqXLUM+7u
-	 w/igu41n7k3KypzCKpfEVPew5vyVyWE5ou1Kef782t63WOmq+rwCtk9QUs15nF1lS4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529499;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YSKijYJ428VxD9/huh2TK2I/Dqb+Bl0dO7pbGJQyABY=;
+	b=FgBY71x1T8tC2pMxDxLg5lYxA4gmLBmjdArPxR3GKBzYvG480HqnqgS7NnbFfsa9NKMU
+	 3BwVmfJoqoTHcaDq+SQKrn1p8R9CRykIMx/Me8//pbft6aax+rD/lG8/4FRhiERayEXKp
+	 /+Te/rXn9aYTxe2CTGU4uF70OqVk3kxIAcjVtkJjR5G+H2mdbaSZB0tYxRWI6OVpKv42Y
+	 8wa5az4i7szII+9V/57bTzSnCZORUsT6LKuDV8YnPiVHP3TkFlE37KC8opZsbKWj6TN0Q
+	 aiLqqqYGAZ6BS2/ykX5XiGGrKJpObZRmiN99XOWB9LNj/upTE5inNQctDsj07NkO7ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pEummfLl;
-	arc=none smtp.remote-ip=95.215.58.211
-Received: from out-211.mta1.migadu.com (out-211.mta1.migadu.com [95.215.58.211])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaHqz1Mh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6145606A31F
-	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 07:15:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6145606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42FBA606A31F
+	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 07:31:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pEummfLl
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=rL35xmaKw9TFSjFVxLbANDh5Eq4jv8vag+USQ3HKkvU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798528553; v=1; x=1799133353;
- b=pEummfLlLLbMtem0ohTRe7Uy8l+mSfzu8XLC3qHUuCxpmqF6KFCVpsM7CrJ1HgAnOiZG1X/c
- H5b1qfjnN1/a/7o1JxrQuxG5WEVNelBktDfneAUEzTvzikK4TNgL7uCYvVktBd+xxG1l+fET0uJ
- ZGgGplLBic+z5UDUO7XFTrD0=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7241f7463c6000ec;
-	Tue, 29 Dec 2026 07:15:53 +0000
-X-Mizu-Trace-ID: 7241f7463c6000ec
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Junzhe Yu <junzheyu1@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrey Ignatov <rdna@fb.com>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH bpf v2] bpf: Fix family mismatch between socket and address in bpf_bind()
-Date: Tue, 29 Dec 2026 15:12:23 +0800
-Message-ID: <20261229071224.326765-1-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaHqz1Mh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF2351F000D9;
+	Tue, 29 Dec 2026 07:31:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798529498;
+	bh=YSKijYJ428VxD9/huh2TK2I/Dqb+Bl0dO7pbGJQyABY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oaHqz1Mh/f0Xlbd8X+rmaVKZvghYWhSGnaRVVN0+0/xsy1fNYZgjuDV2siaMtPfPs
+	 xvnUuRB0M+v9PLoKEps2wMCGCFgZJaLBPHsx8fnc9ug4o4eIVCLp8Wn1S2P0DX4Pca
+	 jL1e8TVxZvEm4ODQ3OtlPPwKl23CZZabvpKcB3QhKcKgw0ZVnFYBOBhYcvoAgaq7YQ
+	 APdoia5tIENnRPIGNv5nFz4zl8NfUBoRmAjQ11nwj0gCpOJLtAB5Wwx11bIam9bj0K
+	 L14C01vCd0aYRIjZGVOn0GhRnDnM+bR8nA0lncGZRJ58DuMgMF4wpwPEpDxFVLbxGe
+	 RLGxbbvbgPp3g==
+Message-ID: <sashiko-outbox-291252@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3 3/3] selftests/bpf: test End.DT6 decapsulation in
+ End.BPF
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Keon-Hyeong" <leegun25@proton.me>
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261228163024.2263747-3-leegun25@proton.me>
+References: <20261228163024.2263747-0-leegun25@proton.me>
+ <20261228163024.2263747-3-leegun25@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -85,94 +61,62 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 07:31:38 +0000
 
-bpf_bind() picks __inet_bind() or __inet6_bind() only by the family of
-the address passed by the prog, and never checks it against the socket.
-bind() from userspace can't do that, since it goes through the ops of
-the socket.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] selftests/bpf: linux/seg6.h included before libc headers
+  breaks musl builds
+- [Low] selftests/bpf: non-conforming multi-line comment style in
+  run_lwt_seg6local()
+--
 
-An AF_INET socket with an AF_INET6 address crashes, since inet6_sk(sk)
-is NULL and __inet6_bind() writes to np->saddr:
+commit 78d22a69c3b940df045cd60d05ba529fc8af05e2
+Author: Lee Keon-Hyeong <leegun25@proton.me>
 
-KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-RIP: 0010:__inet6_bind+0x9d8/0x1a50
-Call Trace:
- <TASK>
- bpf_bind+0xc7/0x1b0
- bpf_prog_0740b31a883f364c+0x4e/0x59
- __cgroup_bpf_run_filter_sock_addr+0x423/0x950
- tcp_v4_pre_connect+0xd4/0x140
- __inet_stream_connect+0x2fd/0xf90
- inet_stream_connect+0x52/0xa0
- __sys_connect+0xfc/0x130
- __x64_sys_connect+0x6d/0xb0
- do_syscall_64+0x10b/0x5f0
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
- </TASK>
+selftests/bpf: test End.DT6 decapsulation in End.BPF
 
-An AF_INET6 TCP socket with a non-wildcard AF_INET address and a
-non-zero port is broken too. __inet_bind() leaves sk_v6_rcv_saddr as ::,
-so the socket is added to the bhash2 bucket of ::. The connect() then
-goes on to a v4-mapped address, sees inet_saddr set, skips
-inet_bhash2_update_saddr() and only changes sk_v6_rcv_saddr.
-__inet_put_port() later locks the wrong bhash2 bucket, the same kind of
-mismatch as in commit 1ab3fb564f20 ("tcp: Don't clear saddr before
-->put_port().").
+This commit adds two local-delivery End.DT6 subtests (end_dt6_local and
+end_dt6_ip6cb) to the lwt_seg6local BPF selftest alongside the existing
+forwarding test.
 
-Make bpf_bind() follow bind() and reject an address whose family does
-not match the socket. A prog that wants an IPv4 source address on an
-AF_INET6 socket has to pass a v4-mapped address, as userspace does.
+> diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c b/too=
+ls/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+> index 1b25d5c5f8fb8..47b9f73b2d7eb 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
 
-This also rejects an AF_INET address on an AF_INET6 socket in the cases
-that worked before, e.g. a connect4 prog running on an AF_INET6 UDP
-socket, which happens when connect() is called with a sockaddr_in.
-bind() rejects it too. The prog can check ctx->family and pass a
-v4-mapped address.
+[ ... ]
 
-Also copy the address first, as bind() does. It can point to a map
-value that is changed concurrently, so sa_family can change after the
-check above. __inet6_bind() also reads sin6_addr more than once, and a
-v4-mapped address that turns into :: in between leaves inet_saddr set
-and sk_v6_rcv_saddr as ::, the same state as above.
+> +#include <linux/seg6.h>
+> +
+>  #include "network_helpers.h"
+>  #include "test_progs.h"
 
-Fixes: d74bad4e74ee ("bpf: Hooks for sys_connect")
-Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
-Reported-by: Junzhe Yu <junzheyu1@gmail.com>
-Closes: https://lore.kernel.org/all/20261227193857.311091553-1-junzheyu1@gmail.com/
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
-Changes in v2:
-- Copy the address before using it (Sashiko).
-v1: https://lore.kernel.org/bpf/20261228084543.312148-1-jiayuan.chen@linux.dev/
----
- net/core/filter.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+[Severity: Medium]
+Does including <linux/seg6.h> before "network_helpers.h" and "test_progs.h"
+break builds against musl libc?
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index a89c777a3da6..51e0af200b61 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -6266,6 +6266,7 @@ BPF_CALL_3(bpf_bind, struct bpf_sock_addr_kern *, ctx, struct sockaddr *, addr,
- 	   int, addr_len)
- {
- #ifdef CONFIG_INET
-+	struct sockaddr_storage sa;
- 	struct sock *sk = ctx->sk;
- 	u32 flags = BIND_FROM_BPF;
- 	int err;
-@@ -6273,6 +6274,11 @@ BPF_CALL_3(bpf_bind, struct bpf_sock_addr_kern *, ctx, struct sockaddr *, addr,
- 	err = -EINVAL;
- 	if (addr_len < offsetofend(struct sockaddr, sa_family))
- 		return err;
-+	addr_len = min_t(int, addr_len, sizeof(sa));
-+	memcpy(&sa, addr, addr_len);
-+	addr = (struct sockaddr *)&sa;
-+	if (addr->sa_family != sk->sk_family)
-+		return -EAFNOSUPPORT;
- 	if (addr->sa_family == AF_INET) {
- 		if (addr_len < sizeof(struct sockaddr_in))
- 			return err;
--- 
-2.43.0
+<linux/seg6.h> pulls in <linux/in6.h> and <linux/libc-compat.h> before
+<arpa/inet.h> and <netinet/in.h> are included by the selftest headers.  On
+musl libc, this causes <linux/in6.h> to define struct in6_addr, struct
+sockaddr_in6, and struct ipv6_mreq before <netinet/in.h> defines them
+unconditionally, failing the build with struct redefinition errors.
 
+Moving #include <linux/seg6.h> after "network_helpers.h" and "test_progs.h"
+avoids the conflict.
+
+[ ... ]
+
+> +	if (test =3D=3D DT6_IP6CB) {
+> +		/* The raw socket may also receive the IPv6 header
+> +		 * if the transport header has not been fixed.
+> +		 */
+
+[Severity: Low]
+BPF code uses the modern kernel multi-line comment style with the opening
+/* on its own line.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228163024.2263=
+747-0-leegun25@proton.me?part=3D3
