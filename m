@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798512516;
-	b=JlbRDq7G/xBFjPolp94uMcLWXpLxJNXNctdwOLbgEbZD1Q8rD3h7l/GanVH65Xt5jKqK
-	 IjpKOO7wrQOUke5MKc+YBBFyWVIWesBxyLRaXstcw7Fl29Q8OpQihTeaFLh6yw5uwfpmw
-	 CwXLcKB7oOwG33D7BQwvHPbmGrOKXbv2BmQM82EhZblW0Z9SAhCGs3Kx37Xu6yz5z3sI0
-	 r2upFf7H/4SCEJT0c25PCZP+RDwVpHcnYu4uimqQ+U/+Xng9pjhfl55f1MrsNPkrIqCUn
-	 /ybPZHpTJjusPLZu5Mil2J/VrZmCCSD1JfsBrKopw4CXWgBA/nOscE+pu4kwbhe2m4g==
+	t=1798512517;
+	b=VasHblyPCU2NdrJ2RT1kmXR0AfYnXMSh8k7PBcMrNJ9tz5FBSNtF5jihssdQK9BkKKvW
+	 AatjXX2C03HC31sd4D2tiOyNX5+34PTainzEPM+oN55YZUM2G6fIpgvbpXBNNDy8qOFfO
+	 1YCzQd+er/YKUSpMESMry3kq1CPW/z5W6uGIX9IXHvp0KGx1evd/44+Q7uP0uY7hmYfUj
+	 6hgI0qQrCYlUklImbDoRANP5f0nS2qy7x8YVgAEi4+nc67hHSIZOvqljc8LIB1S44OZsu
+	 /kggRi+GyxYBlScG3VWEturkDunmU8z6uw7HxC2yyhSr+cv5Ru/9c7w6BumnhwyvpxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798512516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798512517;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kRSBOp6y/ROvHKFDHnld5qxCgQ7U50TL8iqq0MBuhPU=;
-	b=GfHzrTxj+m7GiV/K8np3/9gvAsEyUbIQ1GbLgo+KHxCtczcH0HVxOszG3MLk/eykT9Jj
-	 nvQ7l7l9FdmQcIrx7DchE7/JiXNlx9IFrkdYl6eNHTGeJX4Rjq1Ko7Ko+jtiqgmWh6adv
-	 Uc7OpEYDD/yHyVigyc3k0swfPLE0yaurpFjGfhwY4GpHPx1+djAsFQExQGFWsmYrhgP+0
-	 RabhgdZQgbJRX3fQyMVXrwNkmFKtGDjE7cg7vQrIhd1M/57ZS6NBHHgEtgrYHjSL1inEp
-	 Oncx7WI01ihJPrb58/wtGHRih4qbmzwdI/zg/RYTjDoR9L1Vb2McYYU/5cbCsG/q7kQ==
+	bh=1FZBKliiJL3765A6rgHdb9FvC9HO9LsdPORbU0NZvlU=;
+	b=g2xgwoRO1ihB3zV7Z0T7rF5XnM4+W3TCoTg5eCvGFmPxtDasjs2EiALnGVVIsCJZY6SE
+	 M4P5kdGwiBo+YMNOyOhJroyTPLNDXnmmkaO9fMIRPZwUC9dt15AEV29xjLvdVacUsZHzD
+	 6cOPZ734/5pdzoUOoziaNSz7/mu1MUNkdqzM0iqShn41g7WhwFPVKqYztMuzjdYpOTvg5
+	 VR4n13tPDG0B+GGu4JfPiwjyw+1mFTrXlQrBoilLgslpq68W5phTlM81O8WcU181qhYQI
+	 m4oTccfdnPw40G9k3oE85euXM7LF87OdiMeL1drWriqKrPWaZBJtXUkGSLbUsFmXdFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/I+Focj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=co1Z7W46;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBB8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351FA606A685
 	for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 02:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/I+Focj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36AAC1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=co1Z7W46
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE631F000D9;
 	Tue, 29 Dec 2026 02:48:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798512516;
-	bh=kRSBOp6y/ROvHKFDHnld5qxCgQ7U50TL8iqq0MBuhPU=;
+	bh=1FZBKliiJL3765A6rgHdb9FvC9HO9LsdPORbU0NZvlU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k/I+Focj+KHzB6RjQ6JjQGN9iIgxpSjUj238bdsmuMb9Wuk5JBPVXrOhXyvyt4w5Q
-	 bZHyxyJHekC7xhCbxoQ+VuF/cA230jpmAQTGaMDBs4DSGX/EBjO4/EeDy1YLa8/24L
-	 hC+/GQt+y0UNyqkUu4axz9tilOnolVva/dajziWSE1ilbFJfzpxSqkHgOhJNTJMkbs
-	 WaY0rkiQw6v5DqaEFo4DjLzeFHQl2OB6+8A+LDeOcuUs+54JTxY+CZacaA2f6mH57O
-	 G8b31S/zxjR/fvTvTm266czElQWk/HN7UEa+DeYrRdU57lDXrX7AbgKmPsnsEA6GFZ
-	 4EvykqkDRZPvg==
-Message-ID: <sashiko-outbox-291108@kernel.org>
+	b=co1Z7W46KZ7Ln9T2nRCFCvd3+05EqOlvmHd2tWEAUVsvdwFpho/0F04CpyKdHyLuy
+	 rnfrE0AhQV+5sYDG/0thi8ANoHqGfEwMpLcEYSKRafepPVdFACh/KvXJq99fXJ1r1S
+	 ayCLyTU6ZDKgHOhVkTdCcIrPafPW3acTzlINWbIB4m98S0NnC4Q8vqQ7AsubsXGXXd
+	 OjlcYAhlxFVfDKYWiVyFC+Qhy8iqFdrAeHegYyy5KSn7ckRZ6wR4GgAtCIf2+hgvSM
+	 e++wRaDLPRF+6gwsQ4V64ZYV9qXp+unozK/EwgdezTSj9CJuz8J2sGns3WEbcKJZF6
+	 PGACqeKad39SA==
+Message-ID: <sashiko-outbox-291110@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v2 1/5] net: update complete checksums in
- inet_proto_csum_replace*()
+Subject: Re: [PATCH RFC net-next v2 3/5] net: leave a disabled UDP checksum
+ alone under CHECKSUM_PARTIAL
 Reply-To: sashiko-reviews@lists.linux.dev
 To: lvjunyu <lvjunyu@cmss.chinamobile.com>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261228024749.1312869-2-lvjunyu@cmss.chinamobile.com>
+In-Reply-To: <20261228024749.1312869-4-lvjunyu@cmss.chinamobile.com>
 References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
- <20261228024749.1312869-2-lvjunyu@cmss.chinamobile.com>
+ <20261228024749.1312869-4-lvjunyu@cmss.chinamobile.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,99 +61,119 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 02:48:35 +0000
+Date: Tue, 29 Dec 2026 02:48:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] net: skb_csum_is_seed() misclassifies nested complete
-  checksums before csum_start
-- [Medium] net: skb_csum_is_seed() misses outer UDP seeds on
-  non-CHECKSUM_PARTIAL GSO skbs
-- [Low] net: skb_csum_is_seed() loads skb_shinfo()->gso_type before
-  cheap pointer checks
+- [Medium] netfilter: nf_nat_mangle_udp_packet() missed in
+  skb_csum_is_seed() fix
+- [Low] net: commit message misstates pre-patch behavior for pseudohdr
+  true sites
+- [Low] net: skb_csum_is_seed() eagerly loads skb_shinfo()->gso_type on
+  hot paths
 --
 
-commit e9049e5a2d9711f17c07df0181bb7f14dc8e6920
+commit 7a722d10891853e3bddb70fe0e8e898cf4dbb2ca
 Author: lvjunyu <lvjunyu@cmss.chinamobile.com>
 
-net: update complete checksums in inet_proto_csum_replace*()
+net: leave a disabled UDP checksum alone under CHECKSUM_PARTIAL
 
-This commit adds skb_csum_is_seed() to identify checksum fields that hold
-a pseudo-header seed under CHECKSUM_PARTIAL, and updates
-inet_proto_csum_replace4(), inet_proto_csum_replace16(), and
-inet_proto_csum_replace_by_diff() to update all other checksum fields in
-place as complete checksums.
+This commit replaces skb->ip_summed =3D=3D CHECKSUM_PARTIAL with
+skb_csum_is_seed() when guarding UDP checksum updates in ILA, the netfilter
+flowtable, Open vSwitch, and tc act_nat so disabled zero UDP checksums are
+not overwritten.
 
-> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-> index c609cafc7a14e..23d1675b1e35e 100644
-> --- a/include/linux/skbuff.h
-> +++ b/include/linux/skbuff.h
-> @@ -3265,6 +3265,45 @@ static inline unsigned char *skb_checksum_start(co=
-nst struct sk_buff *skb)
->  	return skb->head + skb->csum_start;
->  }
-> =20
-[ ... ]
-> +static inline bool skb_csum_is_seed(const __sum16 *sum,
-> +				    const struct sk_buff *skb)
-> +{
-> +	unsigned char *target =3D skb_checksum_start(skb) + skb->csum_offset;
-> +	unsigned int gso_type =3D skb_shinfo(skb)->gso_type;
-> +
-> +	if (skb->ip_summed !=3D CHECKSUM_PARTIAL)
-> +		return false;
-
-[Severity: Medium]
-Can an outer UDP tunnel header hold a pseudo-header seed even when
-skb->ip_summed is not CHECKSUM_PARTIAL?
-
-When fraglist GRO aggregates a UDP-encapsulated flow, udp4_gro_complete()
-writes a pseudo-header seed into outer uh->check and sets
-SKB_GSO_UDP_TUNNEL_CSUM, while inner tcp4_gro_complete() sets
-SKB_GSO_FRAGLIST and leaves skb->ip_summed as CHECKSUM_UNNECESSARY.
-
-On egress, __skb_udp_tunnel_segment() still consumes outer uh->check as a
-seed regardless of skb->ip_summed.  Because both skb_csum_is_seed() and
-inet_proto_csum_replace*() treat ip_summed !=3D CHECKSUM_PARTIAL as complet=
-e,
-rewriting the outer IP or port corrupts the checksum and drops the packets.
-
-> +
-> +	if (sum =3D=3D (const __sum16 *)target)
-> +		return true;
-> +
-> +	return (gso_type & (SKB_GSO_UDP_TUNNEL_CSUM | SKB_GSO_PARTIAL)) =3D=3D
-> +		SKB_GSO_UDP_TUNNEL_CSUM &&
-> +	       sum < (const __sum16 *)skb_checksum_start(skb);
-> +}
-
-[Severity: Medium]
-Does checking sum < (const __sum16 *)skb_checksum_start(skb) misclassify
-complete checksums in nested tunnels?
-
-After partial GSO segmentation, __skb_udp_tunnel_segment() turns the inner
-tunnel UDP checksum into a complete checksum and sets SKB_GSO_PARTIAL.
-vxlan_build_skb() then clears SKB_GSO_PARTIAL via
-udp_tunnel_handle_partial() and sets SKB_GSO_UDP_TUNNEL_CSUM.
-
-Both the outermost UDP seed and the middle complete checksum now lie before
-csum_start.  Updating that middle checksum via bpf_l4_csum_replace() ->
-inet_proto_csum_replace*() then treats it as a seed, corrupting or dropping
-the update so the peer drops the packet.
+> Before the previous patch the update
+> itself was skipped for a zero field and only the 0xffff remained; now
+> the delta is written into the field.
 
 [Severity: Low]
-Should the skb_shinfo(skb)->gso_type load be deferred until after the
-pointer comparisons?
+Is this description accurate for the pseudohdr =3D=3D true call sites?
 
-gso_type is read before the ip_summed and sum =3D=3D target checks, and tes=
-ted
-before sum < skb_checksum_start(skb) in the return expression.  That pulls
-the cold skb_shared_info cacheline on CHECKSUM_PARTIAL hot paths where
-sum >=3D csum_start (and on sum =3D=3D target under KASAN/KCSAN).
+Before commit "net: update complete checksums in inet_proto_csum_replace*()=
+",
+inet_proto_csum_replace4(), inet_proto_csum_replace16(), and
+inet_proto_csum_replace_by_diff() all wrote ~csum_fold(...) unconditionally
+under CHECKSUM_PARTIAL when pseudohdr was true, without skipping a zero
+field.  Six of the seven updated call sites pass pseudohdr =3D true, so only
+nf_flow_nat_port_udp() previously skipped the update and left 0xffff.
 
-Checking ip_summed, sum =3D=3D target, and sum < start before reading
-skb_shinfo(skb)->gso_type avoids touching skb_shared_info on those paths.
+[ ... ]
+
+> The other in-tree callers that rewrite a UDP checksum already leave a
+> zero field alone: nf_nat, the UDP GSO segmentation, nft_payload and
+> set_tp_port() in openvswitch.
+
+[Severity: Medium]
+Does nf_nat_mangle_udp_packet() still overwrite a disabled zero UDP checksum
+under CHECKSUM_PARTIAL?
+
+net/netfilter/nf_nat_helper.c:nf_nat_mangle_udp_packet() {
+    ...
+	if (!udph->check && skb->ip_summed !=3D CHECKSUM_PARTIAL)
+		return true;
+
+	nf_nat_csum_recalc(skb, nf_ct_l3num(ct), IPPROTO_UDP,
+			   udph, &udph->check, datalen, oldlen);
+    ...
+}
+
+When a CHECKSUM_PARTIAL packet has a disabled outer UDP checksum and a
+different offload target, a length-changing mangle (such as from nf_nat_sip)
+calls nf_nat_csum_recalc() -> nf_nat_ipv4_csum_recalc() /
+nf_nat_ipv6_csum_recalc() -> inet_proto_csum_replace2(), writing a non-zero
+delta into udph->check so the peer drops the packet.  Should
+nf_nat_mangle_udp_packet() check !skb_csum_is_seed(&udph->check, skb)
+instead of skb->ip_summed !=3D CHECKSUM_PARTIAL, and the commit message be
+updated to match?
+
+[ ... ]
+
+> diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_tab=
+le_ip.c
+> index f120de02e6f5b..d734bb40234ca 100644
+> --- a/net/netfilter/nf_flow_table_ip.c
+> +++ b/net/netfilter/nf_flow_table_ip.c
+> @@ -58,7 +58,7 @@ static void nf_flow_nat_ip_udp(struct sk_buff *skb, uns=
+igned int thoff,
+>  	struct udphdr *udph;
+> =20
+>  	udph =3D (void *)(skb_network_header(skb) + thoff);
+> -	if (udph->check || skb->ip_summed =3D=3D CHECKSUM_PARTIAL) {
+> +	if (udph->check || skb_csum_is_seed(&udph->check, skb)) {
+>  		inet_proto_csum_replace4(&udph->check, skb, addr,
+>  					 new_addr, true);
+>  		if (!udph->check)
+
+[Severity: Low]
+Can skb_csum_is_seed() cause an avoidable skb_shinfo(skb) cacheline load on
+these per-packet UDP paths?
+
+include/linux/skbuff.h:skb_csum_is_seed() {
+	unsigned char *target =3D skb_checksum_start(skb) + skb->csum_offset;
+	unsigned int gso_type =3D skb_shinfo(skb)->gso_type;
+
+	if (skb->ip_summed !=3D CHECKSUM_PARTIAL)
+		return false;
+
+	if (sum =3D=3D (const __sum16 *)target)
+		return true;
+
+	return (gso_type & (SKB_GSO_UDP_TUNNEL_CSUM | SKB_GSO_PARTIAL)) =3D=3D
+		SKB_GSO_UDP_TUNNEL_CSUM &&
+	       sum < (const __sum16 *)skb_checksum_start(skb);
+}
+
+skb_csum_is_seed() reads skb->csum_start/csum_offset (which alias skb->csum
+when ip_summed !=3D CHECKSUM_PARTIAL) and skb_shinfo(skb)->gso_type before
+checking skb->ip_summed, and tests gso_type before the cheaper
+sum < skb_checksum_start(skb) comparison.  This touches the cold
+skb_shared_info cacheline for CHECKSUM_PARTIAL packets when
+sum >=3D skb_checksum_start(skb) (and under CONFIG_KASAN/CONFIG_KCSAN on ev=
+ery
+zero-checksum UDP packet).  Checking ip_summed and sum < start before
+loading skb_shinfo(skb)->gso_type would avoid both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228024749.1312=
-869-1-lvjunyu@cmss.chinamobile.com?part=3D1
+869-1-lvjunyu@cmss.chinamobile.com?part=3D3
