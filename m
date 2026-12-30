@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798606071;
-	b=Y7eyDAkFZqHNtPvciEjvsL0qh1B8PI6r7UCi8itFEGthvUlYWBs9IDxxccAxqdn4HF17
-	 uE7zsvVENy2uvKpxcumPTdtCDFKlxP3a1HFFqOVxqmAOquhOFPGGwEcHkF+KNB0j8L1Mr
-	 8zt8ZzKyy5A48dojzzZFPSRyJ4EZId/Fv3RXMimFjdgARGD4UdoQzegrCEy3EB9loQ59H
-	 M7mBQ50lJIq80T6y7rYAUVJwp1SkpiEY+7QunUI8O486qGgH+MJ5OV+I9hFSbYe0Ewsyb
-	 tLQp3v9lUskAZhFaimRD7aY6K1k0yxcKnUO6muBV1FyhcARFVRG/8daboKgoJufQbbQ==
+	t=1798606070;
+	b=ScfUmv3pPMSgFwdbfezJfQKiBNst7OO5jDTGRFMlTecC64RGBrfbJN59Xs2iIkjvYJUC
+	 SNncRR0l/yh7IrEAL70m1VVdccYpAntlaws5A9VolPThpjNzbcFstPWzIkcceSCp5FsD0
+	 SJByeGK4b4wjdSMMYTBNh83xGZG7uVlnOWRcxF3sgA+fkWAk1s9yVHtrBO1bYOEgQtqhg
+	 JX5zbl+btV9jhxjezbKlrfmR6Ogpe2m5xu67Q/SGQFlgTS6FHsGrMoZITMntjvHtz5804
+	 BpZpNsknUgEONK+S93wB3o4I6wW4TbDB5OzAYsMm87Eqap8ybLCNESM3rxxKJQdoG0g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798606071;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YvnWrC0hPjPuionRG9W3GorMznpw3dYT3xGTrtgjA/M=;
-	b=qUA+Sab/BRsFYo+2sL7k0CzAUy7eEP6EmuG5EjUll0nKV2vwmKQw8O3zlXaThevozqjK
-	 dxXMNomyQJbS6PNexCt1OwYfL15XWE7Xs5tWSDmzy4D6sImBCp0k2H5wd6bRCJ2ucMGfE
-	 8JzGHaCGawZPCMmcz5zBcm1Ud/0+iwvdwfQq3PRMhccOuF/cz0DO9AEeGi4QoQHRc7ZB+
-	 PuhjDvMpIwpYQYHJ+NjcUXfSwEmKsmqC0hVpJOWOmwlyRaOduHM7wDfqApV7Mlc3i9obV
-	 5q60dCOjikknJpJPKsBvXV37QOw0iYXR2dpu4e+CeHntdmrAZQZ3/hc5IRmTe+ySnXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798606070;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=tJbM2iWIJpiLtcsT9NimGaVKQKxXHTDLDrPMv4vp3wc=;
+	b=ryYNlZjiLh4l9RKG0QT+8LF4ASp1j+6wDo55hnbQ88HiqYkb8cGlZIc3w22Focyw8jyy
+	 7+16/ULaLn0RPKzRJRWkwgoUnmK2fLnDpuFVcNviNmdWSeALdGmY78vloRKB9Y/EgP35c
+	 VGfaCJraxUs9TZO7N9diKAPrMCXpSe2o5D01vtVLhIhDWbSZwCde5tOV8TMJ9w1cGw0se
+	 zkPqxnCXslu6XM67f+zWhc2hJeqiAxubvvrZwyjZcqp4AZpFbD4cKfLJFxOo5xYtQo4gZ
+	 tE4VPV1lI/+JCNxN9zH6kn/7Xo8U8fMjKYJS2KgRitDK01PvZMTYIcCqn5KNvqyKjmA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1BvoY9b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ivj6P+qb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51211606A69C;
-	Wed, 30 Dec 2026 04:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D1A606A31F;
+	Wed, 30 Dec 2026 04:47:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1BvoY9b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ivj6P+qb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798606070;
-	b=S7wjPEAj6oJuUPiVu8JBIWpV49AlfFKlfZbqQev5XqGLkyQX7ZFalqgMJZc1MNWmHBW6
-	 TnISVax58trYUg2zZKZza8vf9wnrbkDXvnrxak7aeScBbAVzjilRweAj3+Ni5VdqqWjEg
-	 YnIlo8/Sb9sbUFz6B3ZnLw+VF4kYYJqM5S7fgX0kLSvbFao4xDstZZSSSO3tXeoSiO6ie
-	 tncpebvGfN9LKszKhybeNHcvsCphMno1Pk97s39CNlluvEl6aclSTfOS2JrUCzNN05D2p
-	 HPwnbESF5hg1cQfBNWaO9m2RrP33rqg9/OqGHibEmv6XEMEyN0k8p9VqQAeHq0UFxUg==
+	t=1798606069;
+	b=cctxSd1s2A7eMXDtU9SDVv/oKuarMGRi3l6lzYSxaa9LTCS7zlrOMbjUVMH7AoPTTszV
+	 O9Ps4vykk1b/uGbXCjOhQzH1NbXCDUCpbbgJh4Ng07SarqBRrqr5FsL8HMsmYxl/2tgk7
+	 vH2UCDifTJEg9zyNf9k/3CZE+YTiQix5Bo6M14aqmoMJ014JGPBtQV3MlYVn9byxuOAzi
+	 7vuNk8kRoimnkkYpxrxVmtQaTtMLE71hdma3VLdq5sVZhIPr5NpOhmnuA9/plZ2Nrqdal
+	 hzM+lx+tmoZ6lUcPiwIMIOvTh40Krr6WLgP24Y+PGL7XYxPj6QSZgZkYT1JHKgD5ItA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798606070;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YvnWrC0hPjPuionRG9W3GorMznpw3dYT3xGTrtgjA/M=;
-	b=dxRiuZDumw7SqbrNiDQWVMtoc2pcbbqPzOvOIRNkQcMFrtrCN7jpXb0MUkhhJ4v9mS12
-	 pD+QPpnNuhHZqD2KF6F+FiVJ9hwoCPdoQjl0SU8AbjzwFrLoCwDRPgHr2Ldu31VtQ3Ksr
-	 D7p9LIWhSZ0d6NIPTCPEsAAHK2Fix4aEKl9aOnmGQ9zIsj9YpKhhUkeZ9yZ43BJfiyYVV
-	 87TKjH7cVNq9TKDTNBL/w3z2v8zyLfpziMETKvVaZaSZyJzUfpIIUTAqp7LhviCyZO1Cy
-	 sI9bG57p+EiqOlA94vZsgCJFlIV2wioPck4HZhd8gAOYmdZH5m5IzHx+j0JTVwt/RKg==
+	c=relaxed/relaxed; t=1798606069;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=tJbM2iWIJpiLtcsT9NimGaVKQKxXHTDLDrPMv4vp3wc=;
+	b=BB478BXwE519MGh/jgetHGa7CZWcytXq47n7T63vxDkofS7Hh+dQBH5qKtinUD+zkqx7
+	 48j4RG0ApLkjz8jH94Wflq60AWmcHnrHICfqJAuSVH410w2CWfgYngWOIs6jwJLhjlEBN
+	 dt/inf7TlTWCt1/AZEktl7M+9eEKx5uQke24X50a2o6JcYLYThmQpaHa+VZwz0tASBnBZ
+	 71lJyW3oBYrCupHYq6N/ufuh0+U7pqsNlaUFC0vAI10guNQ6nDmlu9R1CMHa4bYoShiFk
+	 JnMPQKgNmp7zGqfVQ3Z3ZJgfeASfsCOabrQ3WhR8lArWfi2G6oL/R0Sn/5SG10GMfWQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D2EC91F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 123471F000D9;
 	Wed, 30 Dec 2026 04:47:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798606070;
-	bh=YvnWrC0hPjPuionRG9W3GorMznpw3dYT3xGTrtgjA/M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=m1BvoY9bO9oNnRI9IyikNJGhC1iZ8bImSRSASW6mXCzQV0jSM2Zi8gQwj+8smQe8b
-	 WBqH3G2dLi5PGSuJrp2OvAgXoVh0LcaKRzW7HpRY38skIqEiSQcBMB05yTjI1Uhmz3
-	 KJlZ+1I8XIy2ECEb1YrSeJkH8bRqhUcoCeWQquNquKi4uYIbXD2d7TapVvp0BdvzIi
-	 h2/lpj3KpyIfNYcONZ55zFmJrnrXG7N0uGAxEe+kGh04uIyoZXYm8+aATlIS5UCCOp
-	 CCBc/ynnCllE44uw22X/FXiSyLYblt4dJzFX/zSN7dXg2H/cJob7P0PGaBdCCuZV9c
-	 9SbFiXVudu3vQ==
+	s=k20260515; t=1798606069;
+	bh=tJbM2iWIJpiLtcsT9NimGaVKQKxXHTDLDrPMv4vp3wc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ivj6P+qbnyZqoTyuzoN63BIrQ6ridTdhDmhfS7pTWQsf+mY04Rq9TCgCK8JQlWGiq
+	 6yihSjmSWaufGIoj6Eox2DBkc+K/WxBAsBlEX4WlSyZ9UVYL8lkCLXzEBsW05cKUYm
+	 5bGcALc1O2i5KoR6z8HWYRU5l6IVOp22kfXUEdChZ6Nvf+dir1LjrNxzxXdqYWrxEK
+	 tpEDFrcJ5aYiDdU8Ot8dil3HVcAalm9dsmodIYXWApyo+spAJ2MuGBIuhdu5IxRfzm
+	 tf9vX895z+puwRTbR4ONCY9gqELk5Q9FUIr0oKZyLLgWqQi3LiM4ZQA+/T+/3qMzB0
+	 Abcg1HExG0Hfw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 59F5B589CC;
-	Wed, 30 Dec 2026 04:47:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5F1A1589C8;
+	Wed, 30 Dec 2026 04:47:48 +0000 (UTC)
 From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 12:46:34 +0800
-Subject: [PATCH bpf v2 2/2] selftests/bpf: Test tracing helper permissions
+Subject: [PATCH bpf v2 0/2] bpf: Preserve tracing helper restrictions
  across tail calls
+Date: Wed, 30 Dec 2026 12:46:32 +0800
+Message-Id: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-0-d8c26c947e6b@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-2-d8c26c947e6b@gmail.com>
-References: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-0-d8c26c947e6b@gmail.com>
-In-Reply-To: <20261230-patch-fix-kern2-bpf-dpath-tailcall-v2-0-d8c26c947e6b@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOzQ6CMBCEX4Xs2TV0+Qn15HsYDqUstIpA2ko0h
+ He34BN4nJkvM7OCZ2fZwyVZwfFivZ3GKOiUgDZq7BltGzVQSqUgkjiroA129o0PdiNhM3fYRtN
+ gUHbQahhQpCyzKpdVyQSxaHYc+WPkBpGH+mf6V3NnHfb6HTPWh8l9jiuLOOB/VheBKeqcS1WIT
+ CpZXPtnzM56ekK9bdsXhZ/IqesAAAA=
+X-Change-ID: 20261229-patch-fix-kern2-bpf-dpath-tailcall-10e9384986e2
 To: Alexei Starovoitov <ast@kernel.org>, 
  Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
  Eduard Zingerman <eddyz87@gmail.com>, 
@@ -107,552 +111,105 @@ Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-trace-kernel@vger.kernel.org, netdev@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798606066; l=17018;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798606066; l=4721;
  i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=0cIOh2wy/yFR/En5r75MX7K4TJhlLOZettAmNk1KiSY=;
- b=FXB5crUl+8XlMN2FHihCAZFD/XriLtnpaPFfRociPT1NvTo79Lo7jYrjonYJAoj/JKJtUDnyP
- 8ClKKpcInJIBr2PtyyanQKhbLJjOzb90lKoLvwhFe/XVzYQ/uxvC44S
+ bh=HCdiMCmJ2phf+ECr8Fw12fkXGgGtmRfAzDCbiO/mLiY=;
+ b=3aOk+dKRVq61H/6MCLbrmDF1K/7RqLrYlJd+SdmOL9xMghGU8O1nvRCbWZ+s4XaINg6dvIp0H
+ +Xr2jdAVe98DCxRxUs0OFnvnzZLwWR6aor+ql5kTPnKUDmS7Oo9wZNY
 X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
  pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
 X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
  auth_id=1729
 X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
 Reply-To: pavee.zheng@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Pavee Zheng <pavee.zheng@gmail.com>
+Commit 98ff9cff0b94 ("bpf: Compare what a hook tells next to its
+prototype at tail calls") tightened tail-call compatibility via
+bpf_prog_hook_key(), but kernel-targeted non-iterator tracing programs
+still share a single key (0). Two tracing programs attached to different
+kernel functions with the same prototype can therefore still share a
+PROG_ARRAY and bypass attach-target-specific helper restrictions
+enforced by bpf_d_path_allowed() and bpf_sk_storage_tracing_allowed()
+(also noted earlier in [1]).
 
-Add tailcalls subtests verifying that BPF_PROG_TYPE_TRACING programs
-attached to kernel functions with identical prototypes cannot share a
-BPF_MAP_TYPE_PROG_ARRAY when their bpf_d_path() or bpf_sk_storage_*()
-helper permissions differ, and that valid sharing keeps working:
+Patch 1 exports both predicates (with inline stubs for disabled
+Kconfigs), switches them to check the immutable saved_dst_ctx_type
+instead of dst_prog for lockless post-attach safety, and encodes both
+permissions in bpf_prog_hook_key(). Patch 2 adds tailcalls selftests
+covering direct map-update, 2-hop non-calling bridge, reverse load-time
+rejection, valid cross-target sharing, and post-attach/post-detach
+dst_prog hook-key invariance.
 
-- tailcall_tracing_d_path: reject sharing between fexit/filp_close_sync
-  and fexit/filp_close across direct map-update, 2-hop non-calling
-  bridge, and reverse load-time orders, while verifying that
-  fentry/filp_close_sync can still tail-call fentry/filp_close and
-  resolve "/dev/null" via bpf_d_path().
-- tailcall_tracing_sk_storage: reject sharing between
-  fentry/bpf_sk_storage_free and fentry/sk_free across direct
-  map-update, 2-hop non-calling bridge, and reverse load-time orders,
-  while verifying that regular fentry programs with matching permissions
-  (bpf_fentry_test7/bpf_fentry_test8) can still share a PROG_ARRAY and
-  execute.
-- tailcall_tracing_dst_prog: verify that BPF-prog-targeted tracing
-  programs keep an attachment-invariant hook key across attach and
-  detach after dst_prog is cleared.
+[1] https://lore.kernel.org/all/sashiko-outbox-232540@kernel.org/
 
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
+Stable queueing note:
+Per Documentation/bpf/bpf_devel_QA.rst, Cc: stable is omitted from the
+commit message; please consider queuing Patch 1 for stable trees. Note
+that Patch 1 builds on bpf_prog_hook_key() from commit 98ff9cff0b94
+("bpf: Compare what a hook tells next to its prototype at tail calls")
+in v7.4, so older stable branches will need that commit as a
+prerequisite or a small backport adjustment in
+__bpf_prog_map_compatible(), and Patch 2 uses filp_close_sync() from
+commit 3a00ecc89069 ("bpf: Allow bpf_d_path() from filp_close_sync()")
+in v7.4.
+
+Testing & disclosure:
+- Drafted and tested with assistance from an AI coding assistant.
+- Built and booted arm64 in QEMU (CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
+  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_DEBUG_INFO_BTF=y).
+- Unpatched bpf/master (base-commit below) reproduced all 6 negative
+  bypass assertions (direct map-update, 2-hop bridge, and reverse
+  load-time paths for both bpf_d_path and bpf_sk_storage).
+- Patched v2 kernel passed targeted test_progs (-t tailcalls -t d_path
+  -t sk_storage_tracing: 3/50 PASSED, 0 SKIPPED, 0 FAILED) with clean
+  dmesg.
+- Additionally rebuilt fs/open.o with -fno-inline-small-functions
+  -fno-inline-functions (disassembly verified __arm64_sys_close calls
+  out-of-line filp_close_sync()) and re-ran the same targeted test_progs
+  in QEMU (3/50 PASSED, 0 SKIPPED, 0 FAILED, clean dmesg).
+- W=1 clean on kernel/bpf/core.o, kernel/trace/bpf_trace.o, and
+  net/core/bpf_sk_storage.o across full config and 4 Kconfig matrix
+  combinations (CONFIG_BPF_EVENTS=n, CONFIG_NET=n with BPF_EVENTS=y,
+  CONFIG_BPF_SYSCALL=n, and minimal BPF_SYSCALL without NET/BPF_EVENTS).
+- Scope note: only arm64 was built and booted locally, test_progs was
+  built for the three suites above without bpf_testmod.ko (not used by
+  them), and the GCC BPF (bpf-gcc) flavor was not built locally.
+
+Changes in v2:
+- Patch 1: Check immutable prog->aux->saved_dst_ctx_type instead of
+  prog->aux->dst_prog in bpf_d_path_allowed() and
+  bpf_sk_storage_tracing_allowed() to avoid an unlocked read of dst_prog
+  concurrent with bpf_tracing_prog_attach() (reported by Sashiko review).
+- Patch 2: Tighten the my_pid capture window in
+  test_tailcall_tracing_d_path() and clear my_pid before
+  bpf_link__destroy(link) so closing link->fd cannot overwrite d_path_buf
+  when filp_close_sync() is not inlined into close(2) (reported by
+  Sashiko review and observed on s390x CI).
+- Patch 2: Target tc_bpf2bpf / subprog_tc instead of tailcall_bpf2bpf2 /
+  subprog_tail in test_tailcall_tracing_dst_prog() so the subtest loads
+  under the GCC BPF test_progs flavor without LD_ABS in a subprog
+  (reported by BPF CI AI review and observed in GCC BPF CI).
+- Link to v1: https://patch.msgid.link/20261229-patch-fix-kern2-bpf-dpath-tailcall-v1-0-c4e6a5139a95@gmail.com
+
+---
+Pavee Zheng (2):
+      bpf: Include tracing helper permissions in bpf_prog_hook_key()
+      selftests/bpf: Test tracing helper permissions across tail calls
+
+ include/linux/bpf.h                                |  18 ++
+ kernel/bpf/core.c                                  |   9 +-
+ kernel/trace/bpf_trace.c                           |   4 +-
+ net/core/bpf_sk_storage.c                          |   4 +-
  tools/testing/selftests/bpf/prog_tests/tailcalls.c | 329 +++++++++++++++++++++
  .../selftests/bpf/progs/tailcall_tracing_helpers.c | 139 +++++++++
- 2 files changed, 468 insertions(+)
+ 6 files changed, 497 insertions(+), 6 deletions(-)
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261229-patch-fix-kern2-bpf-dpath-tailcall-10e9384986e2
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/tailcalls.c b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-index 88d223110ecd..3f2cf3ee2a52 100644
---- a/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-+++ b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-@@ -1,5 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <unistd.h>
-+#include <fcntl.h>
-+#include <sys/syscall.h>
- #include <test_progs.h>
- #include <network_helpers.h>
- #include "tailcall_poke.skel.h"
-@@ -17,6 +19,15 @@
- #include "tailcall_callback.skel.h"
- #include "tailcall_bpf2bpf2.skel.h"
- #include "tailcall_bpf2bpf_fexit.skel.h"
-+#include "tailcall_tracing_helpers.skel.h"
-+
-+#ifndef __NR_close_range
-+#ifdef __alpha__
-+#define __NR_close_range 546
-+#else
-+#define __NR_close_range 436
-+#endif
-+#endif
- 
- /* test_tailcall_1 checks basic functionality by patching multiple locations
-  * in a single program for a single tail call slot with nop->jmp, jmp->nop
-@@ -2065,6 +2076,318 @@ static void test_tailcall_large_stack(void)
- 	tailcall_large_stack__destroy(skel);
- }
- 
-+static int load_tracing_helper_prog(const char *prog_name, int reuse_map_fd,
-+				    bool use_sk_storage, int tgt_prog_fd,
-+				    const char *tgt_func,
-+				    struct tailcall_tracing_helpers **out_skel,
-+				    struct bpf_program **out_prog)
-+{
-+	struct tailcall_tracing_helpers *skel;
-+	struct bpf_program *prog;
-+	int err;
-+
-+	skel = tailcall_tracing_helpers__open();
-+	if (!ASSERT_OK_PTR(skel, "tracing_helpers_open"))
-+		return -ENOMEM;
-+
-+	prog = bpf_object__find_program_by_name(skel->obj, prog_name);
-+	if (!ASSERT_OK_PTR(prog, prog_name)) {
-+		err = -ENOENT;
-+		goto err_out;
-+	}
-+
-+	bpf_program__set_autoload(prog, true);
-+	if (!use_sk_storage)
-+		bpf_map__set_autocreate(skel->maps.sk_stg_map, false);
-+
-+	if (tgt_prog_fd >= 0) {
-+		err = bpf_program__set_attach_target(prog, tgt_prog_fd, tgt_func);
-+		if (!ASSERT_OK(err, "set_attach_target"))
-+			goto err_out;
-+	}
-+
-+	if (reuse_map_fd >= 0) {
-+		err = bpf_map__reuse_fd(skel->maps.prog_array, reuse_map_fd);
-+		if (!ASSERT_OK(err, "reuse_prog_array"))
-+			goto err_out;
-+	}
-+
-+	err = tailcall_tracing_helpers__load(skel);
-+	if (err)
-+		goto err_out;
-+
-+	*out_skel = skel;
-+	if (out_prog)
-+		*out_prog = prog;
-+	return 0;
-+
-+err_out:
-+	tailcall_tracing_helpers__destroy(skel);
-+	return err;
-+}
-+
-+static void check_tracing_tailcall_mismatch(const char *caller_name,
-+					    const char *callee_name,
-+					    const char *bridge_name,
-+					    bool use_sk_storage)
-+{
-+	struct tailcall_tracing_helpers *caller_skel = NULL, *callee_skel = NULL;
-+	struct tailcall_tracing_helpers *bridge_skel = NULL, *rev_skel = NULL;
-+	struct bpf_program *callee_prog = NULL, *bridge_prog = NULL;
-+	int err, key = 0, map_fd = -1, callee_fd, bridge_fd;
-+
-+	/*
-+	 * Map-update path: caller owns prog_array; inserting a callee with
-+	 * different helper permissions must fail with -EINVAL.
-+	 */
-+	err = load_tracing_helper_prog(caller_name, -1, false, -1, NULL,
-+				       &caller_skel, NULL);
-+	if (!ASSERT_OK(err, "caller_load"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog(callee_name, -1, use_sk_storage, -1, NULL,
-+				       &callee_skel, &callee_prog);
-+	if (!ASSERT_OK(err, "callee_load"))
-+		goto out;
-+
-+	callee_fd = bpf_program__fd(callee_prog);
-+	err = bpf_map_update_elem(bpf_map__fd(caller_skel->maps.prog_array),
-+				  &key, &callee_fd, BPF_ANY);
-+	ASSERT_EQ(err, -EINVAL, "update_mismatch");
-+
-+	/*
-+	 * 2-hop bridge path: bridge owns a second PROG_ARRAY holding callee,
-+	 * does not call the restricted helper itself, and must still be
-+	 * rejected when inserted into caller's PROG_ARRAY.
-+	 */
-+	err = load_tracing_helper_prog(bridge_name, -1, false, -1, NULL,
-+				       &bridge_skel, &bridge_prog);
-+	if (!ASSERT_OK(err, "bridge_load"))
-+		goto out;
-+
-+	err = bpf_map_update_elem(bpf_map__fd(bridge_skel->maps.prog_array),
-+				  &key, &callee_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_bridge_to_callee"))
-+		goto out;
-+
-+	bridge_fd = bpf_program__fd(bridge_prog);
-+	err = bpf_map_update_elem(bpf_map__fd(caller_skel->maps.prog_array),
-+				  &key, &bridge_fd, BPF_ANY);
-+	ASSERT_EQ(err, -EINVAL, "update_bridge_mismatch");
-+
-+	/*
-+	 * Reverse load-time path: callee sets map->owner first, then loading
-+	 * caller reusing that PROG_ARRAY must fail with -EINVAL.
-+	 */
-+	map_fd = bpf_map_create(BPF_MAP_TYPE_PROG_ARRAY, NULL,
-+				sizeof(__u32), sizeof(__u32), 1, NULL);
-+	if (!ASSERT_OK_FD(map_fd, "prog_array_create"))
-+		goto out;
-+
-+	err = bpf_map_update_elem(map_fd, &key, &callee_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_owner_callee"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog(caller_name, map_fd, false, -1, NULL,
-+				       &rev_skel, NULL);
-+	ASSERT_EQ(err, -EINVAL, "load_mismatch");
-+out:
-+	if (map_fd >= 0)
-+		close(map_fd);
-+	tailcall_tracing_helpers__destroy(rev_skel);
-+	tailcall_tracing_helpers__destroy(bridge_skel);
-+	tailcall_tracing_helpers__destroy(callee_skel);
-+	tailcall_tracing_helpers__destroy(caller_skel);
-+}
-+
-+static void test_tailcall_tracing_d_path(void)
-+{
-+	struct tailcall_tracing_helpers *caller_skel = NULL, *callee_skel = NULL;
-+	struct bpf_program *caller_prog = NULL, *callee_prog = NULL;
-+	struct bpf_link *link = NULL;
-+	int err, key = 0, prog_fd, fd = -1;
-+
-+	check_tracing_tailcall_mismatch("fexit_filp_close_sync",
-+					"fexit_filp_close",
-+					"fexit_filp_close_bridge",
-+					false);
-+
-+	/*
-+	 * Positive path: both fentry/filp_close_sync and fentry/filp_close
-+	 * allow bpf_d_path() and share the same prototype, so cross-target
-+	 * tail call must still succeed and return the expected path.
-+	 */
-+	err = load_tracing_helper_prog("fentry_filp_close_sync", -1, false,
-+				       -1, NULL, &caller_skel, &caller_prog);
-+	if (!ASSERT_OK(err, "fentry_caller_load"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog("fentry_filp_close", -1, false,
-+				       -1, NULL, &callee_skel, &callee_prog);
-+	if (!ASSERT_OK(err, "fentry_callee_load"))
-+		goto out;
-+
-+	prog_fd = bpf_program__fd(callee_prog);
-+	err = bpf_map_update_elem(bpf_map__fd(caller_skel->maps.prog_array),
-+				  &key, &prog_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_d_path_match"))
-+		goto out;
-+
-+	link = bpf_program__attach(caller_prog);
-+	if (!ASSERT_OK_PTR(link, "attach_fentry_filp_close_sync"))
-+		goto out;
-+
-+	fd = open("/dev/null", O_RDONLY);
-+	if (!ASSERT_OK_FD(fd, "open_dev_null"))
-+		goto out;
-+
-+	callee_skel->bss->my_pid = getpid();
-+
-+	/*
-+	 * filp_close_sync() may be inlined into close(2), so use
-+	 * close_range(2), which calls it directly.
-+	 */
-+	err = syscall(__NR_close_range, (unsigned int)fd, (unsigned int)fd, 0u);
-+	callee_skel->bss->my_pid = 0;
-+	if (!ASSERT_OK(err, "close_range"))
-+		goto out;
-+	fd = -1;
-+
-+	bpf_link__destroy(link);
-+	link = NULL;
-+
-+	ASSERT_EQ(callee_skel->bss->d_path_ret, sizeof("/dev/null"), "d_path_ret");
-+	ASSERT_STREQ(callee_skel->bss->d_path_buf, "/dev/null", "d_path_buf");
-+out:
-+	bpf_link__destroy(link);
-+	if (fd >= 0)
-+		close(fd);
-+	tailcall_tracing_helpers__destroy(caller_skel);
-+	tailcall_tracing_helpers__destroy(callee_skel);
-+}
-+
-+static void test_tailcall_tracing_sk_storage(void)
-+{
-+	struct tailcall_tracing_helpers *caller_skel = NULL, *callee_skel = NULL;
-+	struct bpf_program *caller_prog = NULL, *callee_prog = NULL;
-+	struct bpf_link *link = NULL;
-+	int err, key = 0, prog_fd;
-+
-+	LIBBPF_OPTS(bpf_test_run_opts, topts);
-+
-+	check_tracing_tailcall_mismatch("fentry_bpf_sk_storage_free",
-+					"fentry_sk_free",
-+					"fentry_sk_free_bridge",
-+					true);
-+
-+	/*
-+	 * Positive path: two regular fentry targets with identical helper
-+	 * permissions and prototype must still be able to share a PROG_ARRAY
-+	 * and execute the tail call.
-+	 */
-+	err = load_tracing_helper_prog("fentry_test7", -1, false,
-+				       -1, NULL, &caller_skel, &caller_prog);
-+	if (!ASSERT_OK(err, "test7_load"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog("fentry_test8", -1, false,
-+				       -1, NULL, &callee_skel, &callee_prog);
-+	if (!ASSERT_OK(err, "test8_load"))
-+		goto out;
-+
-+	prog_fd = bpf_program__fd(callee_prog);
-+	err = bpf_map_update_elem(bpf_map__fd(caller_skel->maps.prog_array),
-+				  &key, &prog_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_regular_fentry_match"))
-+		goto out;
-+
-+	link = bpf_program__attach(caller_prog);
-+	if (!ASSERT_OK_PTR(link, "attach_fentry_test7"))
-+		goto out;
-+
-+	err = bpf_prog_test_run_opts(bpf_program__fd(caller_prog), &topts);
-+	if (!ASSERT_OK(err, "test_run_fentry_test7"))
-+		goto out;
-+
-+	bpf_link__destroy(link);
-+	link = NULL;
-+
-+	ASSERT_EQ(callee_skel->bss->test8_called, 1, "test8_called");
-+out:
-+	bpf_link__destroy(link);
-+	tailcall_tracing_helpers__destroy(caller_skel);
-+	tailcall_tracing_helpers__destroy(callee_skel);
-+}
-+
-+static void test_tailcall_tracing_dst_prog(void)
-+{
-+	struct tailcall_tracing_helpers *caller_skel = NULL, *callee_skel = NULL;
-+	struct tailcall_tracing_helpers *caller2_skel = NULL;
-+	struct bpf_program *callee_prog = NULL;
-+	struct tc_bpf2bpf *skel_tc = NULL;
-+	struct bpf_link *link = NULL;
-+	int err, key = 0, map_fd = -1, tgt_prog_fd, callee_fd;
-+
-+	skel_tc = tc_bpf2bpf__open_and_load();
-+	if (!ASSERT_OK_PTR(skel_tc, "tc_bpf2bpf__open_and_load"))
-+		return;
-+
-+	tgt_prog_fd = bpf_program__fd(skel_tc->progs.entry_tc);
-+
-+	err = load_tracing_helper_prog("fentry_dst_caller", -1, false,
-+				       tgt_prog_fd, "subprog_tc",
-+				       &caller_skel, NULL);
-+	if (!ASSERT_OK(err, "dst_caller_load"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog("fentry_dst_callee", -1, false,
-+				       tgt_prog_fd, "subprog_tc",
-+				       &callee_skel, &callee_prog);
-+	if (!ASSERT_OK(err, "dst_callee_load"))
-+		goto out;
-+
-+	/*
-+	 * Attaching clears callee->aux->dst_prog; its hook_key must stay
-+	 * equal to saved_dst_ctx_type and remain compatible with a pre-attach
-+	 * tracer targeting the same BPF subprog.
-+	 */
-+	link = bpf_program__attach_trace(callee_prog);
-+	if (!ASSERT_OK_PTR(link, "attach_dst_callee"))
-+		goto out;
-+
-+	callee_fd = bpf_program__fd(callee_prog);
-+	err = bpf_map_update_elem(bpf_map__fd(caller_skel->maps.prog_array),
-+				  &key, &callee_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_dst_prog_post_attach"))
-+		goto out;
-+
-+	/* Also verify post-detach reverse load-time compatibility. */
-+	bpf_link__destroy(link);
-+	link = NULL;
-+
-+	map_fd = bpf_map_create(BPF_MAP_TYPE_PROG_ARRAY, NULL,
-+				sizeof(__u32), sizeof(__u32), 1, NULL);
-+	if (!ASSERT_OK_FD(map_fd, "prog_array_create"))
-+		goto out;
-+
-+	err = bpf_map_update_elem(map_fd, &key, &callee_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "update_owner_dst_callee"))
-+		goto out;
-+
-+	err = load_tracing_helper_prog("fentry_dst_caller", map_fd, false,
-+				       tgt_prog_fd, "subprog_tc",
-+				       &caller2_skel, NULL);
-+	ASSERT_OK(err, "load_dst_caller_post_detach");
-+out:
-+	bpf_link__destroy(link);
-+	if (map_fd >= 0)
-+		close(map_fd);
-+	tailcall_tracing_helpers__destroy(caller2_skel);
-+	tailcall_tracing_helpers__destroy(caller_skel);
-+	tailcall_tracing_helpers__destroy(callee_skel);
-+	tc_bpf2bpf__destroy(skel_tc);
-+}
-+
- void test_tailcalls(void)
- {
- 	if (test__start_subtest("tailcall_1"))
-@@ -2138,4 +2461,10 @@ void test_tailcalls(void)
- 		test_tailcall_bpf2bpf_fexit_links();
- 	if (test__start_subtest("tailcall_large_stack"))
- 		test_tailcall_large_stack();
-+	if (test__start_subtest("tailcall_tracing_d_path"))
-+		test_tailcall_tracing_d_path();
-+	if (test__start_subtest("tailcall_tracing_sk_storage"))
-+		test_tailcall_tracing_sk_storage();
-+	if (test__start_subtest("tailcall_tracing_dst_prog"))
-+		test_tailcall_tracing_dst_prog();
- }
-diff --git a/tools/testing/selftests/bpf/progs/tailcall_tracing_helpers.c b/tools/testing/selftests/bpf/progs/tailcall_tracing_helpers.c
-new file mode 100644
-index 000000000000..5a52de02a7ab
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/tailcall_tracing_helpers.c
-@@ -0,0 +1,139 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <vmlinux.h>
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_PROG_ARRAY);
-+	__uint(max_entries, 1);
-+	__uint(key_size, sizeof(__u32));
-+	__uint(value_size, sizeof(__u32));
-+} prog_array SEC(".maps");
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_SK_STORAGE);
-+	__uint(map_flags, BPF_F_NO_PREALLOC);
-+	__type(key, int);
-+	__type(value, int);
-+} sk_stg_map SEC(".maps");
-+
-+pid_t my_pid;
-+char d_path_buf[64];
-+int d_path_ret;
-+int test8_called;
-+
-+/*
-+ * filp_close_sync() allows bpf_d_path() only in fentry, while filp_close()
-+ * allows bpf_d_path() in both fentry and fexit. Both share the same prototype.
-+ */
-+SEC("?fexit/filp_close_sync")
-+int BPF_PROG(fexit_filp_close_sync, struct file *file, void *id, int ret)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+SEC("?fexit/filp_close")
-+int BPF_PROG(fexit_filp_close, struct file *file, void *id, int ret)
-+{
-+	char buf[64] = {};
-+
-+	bpf_d_path(&file->f_path, buf, sizeof(buf));
-+	return 0;
-+}
-+
-+/*
-+ * Bridge candidate on filp_close() that does not call bpf_d_path() itself,
-+ * only forwards via another PROG_ARRAY; must still be rejected to prevent
-+ * 2-hop bypasses.
-+ */
-+SEC("?fexit/filp_close")
-+int BPF_PROG(fexit_filp_close_bridge, struct file *file, void *id, int ret)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry/filp_close_sync")
-+int BPF_PROG(fentry_filp_close_sync, struct file *file, void *id)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry/filp_close")
-+int BPF_PROG(fentry_filp_close, struct file *file, void *id)
-+{
-+	if ((bpf_get_current_pid_tgid() >> 32) != my_pid)
-+		return 0;
-+
-+	d_path_ret = bpf_d_path(&file->f_path, d_path_buf, sizeof(d_path_buf));
-+	return 0;
-+}
-+
-+/*
-+ * bpf_sk_storage_free() forbids bpf_sk_storage_get/delete() to avoid
-+ * recursion, while sk_free() allows them. Both share the same prototype.
-+ */
-+SEC("?fentry/bpf_sk_storage_free")
-+int BPF_PROG(fentry_bpf_sk_storage_free, struct sock *sk)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry/sk_free")
-+int BPF_PROG(fentry_sk_free, struct sock *sk)
-+{
-+	int *val;
-+
-+	val = bpf_sk_storage_get(&sk_stg_map, sk, NULL,
-+				 BPF_SK_STORAGE_GET_F_CREATE);
-+	if (val)
-+		*val = 1;
-+	return 0;
-+}
-+
-+SEC("?fentry/sk_free")
-+int BPF_PROG(fentry_sk_free_bridge, struct sock *sk)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+/*
-+ * Regular tracing targets with identical helper permissions and prototype
-+ * must still be able to share a PROG_ARRAY.
-+ */
-+SEC("?fentry/bpf_fentry_test7")
-+int BPF_PROG(fentry_test7, struct bpf_fentry_test_t *arg)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry/bpf_fentry_test8")
-+int BPF_PROG(fentry_test8, struct bpf_fentry_test_t *arg)
-+{
-+	test8_called = 1;
-+	return 0;
-+}
-+
-+/*
-+ * BPF-prog-targeted tracing programs must keep an attachment-invariant
-+ * hook_key after bpf_tracing_prog_attach() clears dst_prog.
-+ */
-+SEC("?fentry/subprog_tc")
-+int BPF_PROG(fentry_dst_caller, struct sk_buff *skb)
-+{
-+	bpf_tail_call(ctx, &prog_array, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry/subprog_tc")
-+int BPF_PROG(fentry_dst_callee, struct sk_buff *skb)
-+{
-+	return 0;
-+}
-+
-+char _license[] SEC("license") = "GPL";
-
--- 
-Git-157)
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
 
 
