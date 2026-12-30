@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644287;
-	b=ZeI5MIEy8FgQjvEOKR6jeb1C2LwkNfOmGaJ+dmG3KyRqmmlHrDKwCQevAAjtVQCjxKSv
-	 2go6EDkkCZF56PmVVhFfCDcnBqUaktXa1Bl4ajV0ZsgAr3uLMNeVVIVNWTGWvjKMVNuaz
-	 nyFg38dSdXeZQ/62LXFUxdl/PE077tOu6hkAoqMi0mO3RzqEKiVEmqxcGcymblZvmHByQ
-	 CRUdJQwYglmbw/cYvkbwkwo3x2Fn7fpidk7xLn3+HeODcGNkyfU38uxiTt8pkcjY4cPjD
-	 Zx8DytmAO8FDPRLI4mTyOJLVbwwzd1+Uj0ZNX8vbA21WjPYfNZuQCLi5AFAmti8ZrOg==
+	t=1798644565;
+	b=N5pqwMdq2mW9aRzV76NMclvJ48gleiqjSJbO0VIZSZjvrhvOC/2U9UBUo4CmqOmMYumz
+	 mmfqkevfS7mXkf03pRW2OXtfMgCEz2aqwt6brjaKBAO+NvZqaBqZ0Cj4nsI3dnH2ZkCf4
+	 Rdzjf+u215ZoA283vaAZyLpCIprxSqCdeudJ49Xbp/CMgcGq5NRbB5U/RRTo9l5LpbfRt
+	 qigmIAIRu5G/Z5lxZQ+4iVvTxfKjNmbm2g0dVVDS2neAmazN9/pIfm4TqRBQOcMGwjkgg
+	 DDBMe5xaGREQXMLOH7M9a4P+5VPpjbI2v4la9DScOw1e+x7aMuYluSKWP+LK1yO974A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644287;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZEESar3MidsGcS0jDElNq8DVx9wn8yF54IhqSPFdamY=;
-	b=bAjTvcTKE6xiRqzo7pHDEfXbDk/iivKrzJWDVTwooSmbpKD6eAcLBvs9CCZPlEFOfWqg
-	 DUprbHuGA8NERKHeseGlK2a/HGdQeaaxaYY1fYNGe4qIrMDWET+BA5P5dqePYrPJ//Mrb
-	 Gur8uM0GINpCdGhTfQlmhfHoopKcH6IirTPLIpbcCyGMEa9EyYr2BQMsT+Aq5euW/B3Hb
-	 c3B1TJChLUTobNHZq3Nqz9qagpcMq4sbciVwnLZYDTwE3Y9FZXkvMjbSTxUpG6M+43f9b
-	 boVS5KHm5+CnlFmmpOMozKfcVpyXyG313QubtXT1j6jg4KBmaGYxVUcotSvWxrll4Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644565;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=o6qqhL2L6VML6BgNeVjmR6a6znz2um7UaUooZpcWNdE=;
+	b=eWY77+QfnXgjP1mWU9SrgsZf/YrzKG/FDX/F8MJSTxOwGnw7uHNuEJZM+Jzd7vsJg39B
+	 jHEWmsk2RejnsqagB/Fg9B4L+HOxEoSKl0FiRElI5q9Hc46LTfRAcTIhuJCcRhYK4Ymw/
+	 /JnvNnZu2pMW8XAUdfrHX5zLwfON06ocmZXeDRsbjH+RJYR2QVeYwrZS/WoHIlTsLcR4g
+	 DTiFdePXLLqRNmCo1v2wY7ugYMf28WVAoOdY2ItjY7boWcOWZJUgwEYnMempIZ8en6WYp
+	 /30rQZxFrP6YOiaIbHokCzRMfOiYxF0tesUP6AeXjuWF6cGKQWAZNOJlGOUjlfKkFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N9/pW5Nn";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=c5SmaDLd;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FB0606A31F;
-	Wed, 30 Dec 2026 15:24:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB17606A31F;
+	Wed, 30 Dec 2026 15:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB17606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9/pW5Nn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A9341F000D9;
-	Wed, 30 Dec 2026 15:24:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644287;
-	bh=ZEESar3MidsGcS0jDElNq8DVx9wn8yF54IhqSPFdamY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=N9/pW5NneMrLYNbWx1XzTBdE/XEuzmZFjTCkqjUckWS4VFhHtx22JjmyPMswDlwqU
-	 iOmsel3daYwQu/2U5t/at0TO/Dwl5E+IvS/sGYQ98X2zDLTcdqEtFo0F+Cc4BiZ2q0
-	 /HsK4ANBzBZ7M8lKb05nnHdHmbfyp6Z7ELJdmSXrqXOd1S3yD50qtqYoXFpmqOgJhU
-	 XhtgWWdxWhnI848SGFwTLNnPlqVJw/nxTxYI5HePRmytLRt5a6Ms+kOTAxXKhHK8e2
-	 tCHN1rZj/8XF7WE+HCsE06hntkyd3kMchLP1TTvODiMpgLsJnl+OaRN4V5sUQHl1KB
-	 hvZTvyUd1aP6A==
-Date: Wed, 30 Dec 2026 07:24:45 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Gang Yan <gang.yan@linux.dev>
-Cc: Tariq Toukan <tariqt@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, netdev@vger.kernel.org, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
- Starovoitov <ast@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
- bpf@vger.kernel.org, Daniel Borkmann <daniel@iogearbox.net>, Dragos Tatulea
- <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>, Jesper Dangaard
- Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Leon
- Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org, Mark Bloch
- <mbloch@nvidia.com>, Nils Juenemann <nils.juenemann@gmail.com>, Nimrod Oren
- <noren@nvidia.com>, Saeed Mahameed <saeedm@mellanox.com>, Saeed Mahameed
- <saeedm@nvidia.com>, Stanislav Fomichev <sdf@fomichev.me>, Tariq Toukan
- <tariqt@mellanox.com>, William Tu <witu@nvidia.com>
-Subject: Re: [PATCH net] net/mlx5e: kTLS, Prevent RX offload from using
- removed channels
-Message-ID: <20261230072445.19a72fba@kernel.org>
-In-Reply-To: <20261230032430.GA50203@yangang-pc>
-References: <20261218060934.2262413-1-tariqt@nvidia.com>
-	<20261226150808.3597bbc8@kernel.org>
-	<20261230032430.GA50203@yangang-pc>
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=c5SmaDLd
+Received: from [192.168.0.21] (ip-095-090-243-043.vkd79.pools.vodafone-ip.de [95.90.243.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 6BCF64C2C90B58;
+	Wed, 30 Dec 2026 16:28:21 +0100 (CET)
+Message-ID: <97852c11-d8d6-4c57-a195-93ef0d308230@molgen.mpg.de>
+Date: Wed, 30 Dec 2026 16:28:16 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -72,11 +51,55 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] perf: Build SIMD register output only if a PMU driver
+ supports it
+To: bot+bpf-ci@kernel.org
+Cc: peterz@infradead.org, mingo@redhat.com, dapeng1.mi@linux.intel.com,
+ tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ hpa@zytor.com, acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, james.clark@linaro.org,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org,
+ daniel@iogearbox.net, martin.lau@kernel.org, eddyz87@gmail.com,
+ yonghong.song@linux.dev, mason@kernel.org, ihor.solodrai@linux.dev
+References: <20261230141802.549628-1-pmenzel@molgen.mpg.de>
+ <af008378fa066c7fa293a53695bb5740176d18d85c402a873c2836a202a0cb3a@mail.kernel.org>
+Content-Language: en-US
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <af008378fa066c7fa293a53695bb5740176d18d85c402a873c2836a202a0cb3a@mail.kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798644502; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=o6qqhL2L6VML6BgNeVjmR6a6znz2um7UaUooZpcWNdE=; 
+	b=c5SmaDLdi7tXHR3pue/UUfm7spenlXk95sCWGgvkuROOkvjed7Iu8rlPuzos4+J5qqvx2/e//qYR
+	Zeo0UKJidsdwpeNC6HHgYiyKyIWE35N3PN649LTAbvagBy16YRgqpwE1AwX1HC0ua9Es3pjCq0uI79
+	GCweBzQJuI3BaPnN/pNlCZkNQbwjL3XwwM6l7Q2orixmLMhUsXcz/5CObWAFBejMkToKY6kAzfmsg2
+	tBz0TsQLzFvFgrUwFatDA16u003IO0ONqqF0YW76KBH2WMk1pAuAgn+6HASPE9jhxfUDQm9zMuOQ2D
+	Hi+8JS59gXUzu3ZogX82t+qWsCZMwytg==
 
-On Wed, 30 Dec 2026 11:24:30 +0800 Gang Yan wrote:
-> Does this direction looks more acceptable?
+Dear bot,
 
-Certainly looks like a much more obvious fix to the problem
-you describe than blocking all configuration changes..
+
+Am 30.12.26 um 16:13 schrieb bot+bpf-ci@kernel.org:
+>> perf: Build SIMD register output only if a PMU driver supports it
+> 
+> TL;DR: Not a bug, but the weak perf_simd_reg_value() default in
+> kernel/events/core.c may now be unneeded; dropping it or guarding both
+> definitions could turn a silent all-zero SIMD register output into a link
+> error.
+
+[…]
+
+Thank you, good point. Nothing calls perf_simd_reg_value() without 
+HAVE_PERF_SIMD_REGS, so I will guard the x86 version and drop the weak 
+default in v2. This saves another 224 bytes in the i386 configuration 
+without CPU_SUP_INTEL.
+
+
+Kind regards,
+
+Paul
