@@ -1,71 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630813;
-	b=QpH0921gud3qCt6s1SCc+FtC4Gamf2bSux4Ycm2SInwkrx/HPskFqtN2mmwPki8HNQZR
-	 Hi6xvWhTv21bIVwjQPPMOV5oywIqlA/dhgBAdyR82F1NSdxEKWxM9290mnG0OrClDzjyL
-	 92JJKiGnGC9CPfRiONU+aEIeCWFv1SN2FZn24+tPFPn0lr2jXI/PPtalTwh7scdSVgzcs
-	 8M8B+B+TMgp0d49ycFWG1LP5379xvP4GasH+Y7NuOY8rxbfVPSZBuJwgyzznKypaMSf2a
-	 0WYHp7l4wLpRs4JGmSbuyGb7Y8+rDaB+FpaHeF1jzs6z3djGkqRwZBoWG1bJE6Bv6iw==
+	t=1798631713;
+	b=IKsKb9nSR4apIvKE/SOKfDJFSvuAQqWy6D8Kb7FRMbaraBwK0jw6MCdYkQlRSrftqPBo
+	 pautqZgleQKgvObmnwOtdrE76/9rP9/2bUCXLqCGAMK6P2aI/KwaaxSp441rMBn8DG0Xx
+	 qkZX8/Glh9y+6buqi94ITfmL1s3ROK/1oMJ06k4WtKXphLFxnGetGoTwJIgeFWZwSyRUG
+	 EAT1uwEfvRhKdAVScDFaYIcA49IlUfdmzjmnK8RCor4SN7M8IeCScrEGvgoMLeYNYjmgx
+	 4OwpcJUL08cunyKQbBtAHAUYC72l8pM+FQX2/Sz0ITtZ0xKw8RqbkUUXe7RthKmQGVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630813;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=V+G49z+veDpYziCYzSAJQ893GZ+mZXDO85zSVSH9HR0=;
-	b=vREeKPx33qmy5kSIBsIq4z3MVtCYdxQM+3+V8McBFq38u4CjzvtZfUfBAkucp0vfAAAz
-	 1ygBz0B0LMjxXA683pGaLLFOFG4ZOLireKWc6ognDoRj8LDHGlqL1Dzx/NwA7Lgc/RQCj
-	 TmPaOeRAgwu4uPxJqG7c6S1+JaEnW98bNrpxKlImu7O6bvNXzwV1ZIoBwsfdDe2FVW9Iy
-	 eS7DUMaMiUoljJjc1K5wt+Zx5NjstZY+rk9AfntoPERkmXEyIQIr5Dms112ATnNm+zqzw
-	 m5Zkjv2vhf53FuwWhPJLR0VAMPrWDe73A9hjPKfFyeKIi25tyNOxpODFbHnKQNLrRuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631713;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=JhW5KrO18UNrENDOgi+0xP4bhQaX5ntIfKwlIuU6uUY=;
+	b=aaU3dyz2d8LeyPhwm2B3UUz8nOHnHlfshrzg8kFRmXFbsB8/8VkRUoawgcXONq7WMyTH
+	 llEQ0xUmNlsHvuj4N/9oS4tWbZt1IWlyiQgwFJjSjhHOoNoc62gLXNOMZlAXT7P0D9/Vh
+	 ukECDrWrD5DObguP6jDS9tf3hjHNoN11VCVenaiBKe9u4aX3jl83R+wKu3qbT1wXc8I35
+	 K8KHCl0+VdH0QnBAae+36wKBdYVDT21c/0k9NFluwcEREjpIS4gYlRenHR/bqrcyiLkbs
+	 LBlJBmGgNps0bWMDRry0zkvWldRlYVU/r2lpDK56AG3aKHCmQ51eLuV06A9DnDo6POQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="Db/xINS3";
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZicmR/CE";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD97606A31F;
-	Wed, 30 Dec 2026 11:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD97606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B044E606A31F;
+	Wed, 30 Dec 2026 11:55:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=Db/xINS3
-Received: from abreu (ip-095-090-245-133.vkd79.pools.vodafone-ip.de [95.90.245.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 953E94C5E4F559;
-	Wed, 30 Dec 2026 12:39:09 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Anastasios Papagiannis <tasos.papagiannnis@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Jann Horn <jannh@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Alexei Starovoitov <ast@kernel.org>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH] mm: Build remote string copy only with BPF_SYSCALL
-Date: Wed, 30 Dec 2026 12:38:57 +0100
-Message-ID: <20261230113900.536865-1-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZicmR/CE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EAE31F000D9;
+	Wed, 30 Dec 2026 11:55:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798631713;
+	bh=JhW5KrO18UNrENDOgi+0xP4bhQaX5ntIfKwlIuU6uUY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZicmR/CEf3I05T7dpSuH7+wP06BPGYS6AuckMMqQ+0GDHIhYdEN4Ym43nFKM31e48
+	 zp+Z16l306cXwEovZu8HV0rl3M9Ds/DMGAhdbC+yIYivhI0MXQmFzq0L0mPPFAvP4p
+	 b1k9ahJgu3nQf5QsPbMA1jtZMCXUe0UGstzyGOX05m/NKFTOsu8DXQQvIxlyrGIyyD
+	 O5zDEX8Hb8E9L3kZo2LXXKlr0pov3rd2oQIb9Nz9hV6ufQiKrcBIuzWSp+qi4EyEl8
+	 WkKMj18qQ3uJy9cgzWmMJGdS19sbIMpQWjrmLjFne43BjHxVQUKZwe9B4DKVBk844D
+	 5FMyAb2lPJEnw==
+Subject: Re: [PATCH net] net: bridge: drop packets without an Ethernet header
+From: netdev-bot+sashiko@kernel.org
+To: sbfmt06@gmail.com
+Cc: razor@blackwall.org, idosch@nvidia.com, jhs@mojatatu.com, jiri@resnulli.us,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, shmulik.ladkani@gmail.com,
+ bridge@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 11:55:11 +0000
+Message-ID: <179863171188.2435140.12543165480348820645@kernel.org>
+In-Reply-To: <20261228115219.875-1-sbfmt06@gmail.com>
+References: <20261228115219.875-1-sbfmt06@gmail.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -75,131 +64,168 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798630751; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=V+G49z+veDpYziCYzSAJQ893GZ+mZXDO85zSVSH9HR0=; 
-	b=Db/xINS3gV7Zzo+vc9+UxURHjrqUUBUDeEAGJFx5YdL4VSYAZXlIEJgNn2T2RFlqf8vRmCCDv96F
-	Ms/h03WpcBgH/lVf3v8f8SJW+sf+2fKYqbmWPqtllwibuI810wqohTuksMqFz3ovocdhLYlVN4iDdB
-	3jgvBeofiNcEWRf6Glt8j6amKksHl4u4wo1fHRzs2YF0jJ6BKtU2TUTuoqB36UTRvyM0pnFpjIajyk
-	OCRGci+NonnIIPGT033dzD3r51f2kNF3bZ6QtmpsMF7NLAyj2uAziG9u0FoId8MghFZI6IN6iLFo1X
-	3x72u6k0YN6fl+4kfuR0Mtkh1JpS/ClQ==
 
-copy_remote_mm_str() and copy_remote_vm_str() are only used by BPF
-helpers, and copy_remote_vm_str() used to be built only with
-CONFIG_BPF_SYSCALL. The commit adding copy_remote_mm_str() moved the
-code and dropped the guard, so kernels without BPF got unused code.
-There is no other effect.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Restore the guard, and cover the new function and the declarations with
-it.
+Critical: 1 · High: 0 · Medium: 0 · Low: 2
 
-With GCC 12.5.0, this shrinks the text of tinyconfig by 400 bytes on
-i386 and by 512 bytes on x86_64. For use cases like putting Linux in the
-flash ROM chip, that is a win.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 69d38c792c53 ("mm: Add copy_remote_mm_str()")
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+- [Critical] net: sched: incomplete fix leaves act_mirred ingress OOB
+  write/reads open
+- [Low] The commit message justifies the '< ETH_HLEN' comparison in
+  br_handle_frame() with "There can be more, a VLAN device with…
+- [Low] The new drop in br_handle_frame() (net/bridge/br_input.c, lines
+  367-368) jumps to the drop label without setting `reason`, so…
 
-Notes:
-    Claude Code (claude-opus-5-6) found the size increase by comparing v7.3
-    and linux-next tinyconfig builds, and wrote the patch and the commit
-    message.
-    
-    i386 and x86_64 tinyconfig and defconfig build without new warnings, and
-    an i386 kernel with a serial console and an initramfs boots in QEMU. For
-    mm/nommu.c, RISC-V nommu_virt_defconfig builds with clang 23.1.3, with
-    and without BPF_SYSCALL.
-    
-    copy_remote_vm_str() is exported, but has no modular user in the tree.
+--
 
- include/linux/mm.h | 2 ++
- mm/memory.c        | 2 ++
- mm/nommu.c         | 2 ++
- mm/util.c          | 2 ++
- 4 files changed, 8 insertions(+)
+net: bridge: drop packets without an Ethernet header
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index f5c95195de03e..36fbea5da2360 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -3585,10 +3585,12 @@ extern int access_process_vm(struct task_struct *tsk, unsigned long addr,
- extern int access_remote_vm(struct mm_struct *mm, unsigned long addr,
- 		void *buf, int len, unsigned int gup_flags);
- 
-+#ifdef CONFIG_BPF_SYSCALL
- int copy_remote_mm_str(struct mm_struct *mm, unsigned long addr,
- 		void *buf, int len, unsigned int gup_flags);
- int copy_remote_vm_str(struct task_struct *tsk, unsigned long addr,
- 		void *buf, int len, unsigned int gup_flags);
-+#endif
- 
- long get_user_pages_remote(struct mm_struct *mm,
- 			   unsigned long start, unsigned long nr_pages,
-diff --git a/mm/memory.c b/mm/memory.c
-index 642cc61cc496d..f6b970624132b 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -7590,6 +7590,7 @@ int access_process_vm(struct task_struct *tsk, unsigned long addr,
- }
- EXPORT_SYMBOL_GPL(access_process_vm);
- 
-+#ifdef CONFIG_BPF_SYSCALL
- /*
-  * Copy a string from another process's address space as given in mm.
-  * If there is any error return -EFAULT.
-@@ -7670,6 +7671,7 @@ out:
- 		return err;
- 	return buf - old_buf;
- }
-+#endif /* CONFIG_BPF_SYSCALL */
- 
- /*
-  * Print the name of a VMA.
-diff --git a/mm/nommu.c b/mm/nommu.c
-index a971c12f27321..7ac22d3d3af68 100644
---- a/mm/nommu.c
-+++ b/mm/nommu.c
-@@ -1741,6 +1741,7 @@ int access_process_vm(struct task_struct *tsk, unsigned long addr, void *buf, in
- }
- EXPORT_SYMBOL_GPL(access_process_vm);
- 
-+#ifdef CONFIG_BPF_SYSCALL
- /*
-  * Copy a string from another process's address space as given in mm.
-  * If there is any error return -EFAULT.
-@@ -1780,6 +1781,7 @@ out:
- 	mmap_read_unlock(mm);
- 	return ret;
- }
-+#endif /* CONFIG_BPF_SYSCALL */
- 
- /**
-  * nommu_shrink_inode_mappings - Shrink the shared mappings on an inode
-diff --git a/mm/util.c b/mm/util.c
-index 8073af6708fbc..4b521bd1823d8 100644
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -1073,6 +1073,7 @@ out:
- 	return res;
- }
- 
-+#ifdef CONFIG_BPF_SYSCALL
- /**
-  * copy_remote_mm_str - copy a string from a remote address space.
-  * @mm:         the remote address space
-@@ -1132,6 +1133,7 @@ int copy_remote_vm_str(struct task_struct *tsk, unsigned long addr,
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(copy_remote_vm_str);
-+#endif /* CONFIG_BPF_SYSCALL */
- 
- int __weak memcmp_pages(struct page *page1, struct page *page2)
- {
+This commit makes br_handle_frame() drop packets that have fewer than
+ETH_HLEN bytes between the MAC header and skb->data. Such packets can reach a
+bridge port when act_mirred redirects them from a device without a link layer
+header, and the ebtables snat, dnat and redirect targets could then write
+past the end of the payload into struct skb_shared_info.
 
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+> Drop packets with less than ETH_HLEN bytes between the MAC header and
+> skb->data. There can be more, a VLAN device with reorder_hdr off leaves
+> the tag there. bpf_redirect() and generic XDP also check for the header.
+
+[ ... ]
+
+> reproducer does not crash the kernel anymore, and ping still works between
+> bridge ports, with snat and dnat rules, and with a VLAN device as port
+> that has reorder_hdr off.
+
+[Severity: Low]
+This isn't a bug in the code, but does the tested setup reach the case with
+more than ETH_HLEN bytes?
+
+vlan_do_receive() doesn't re-insert the tag when the VLAN device is itself a
+bridge port:
+
+net/8021q/vlan_core.c:vlan_do_receive() {
+    ...
+	if (!(READ_ONCE(vlan_dev_priv(vlan_dev)->flags) & VLAN_FLAG_REORDER_HDR) &&
+	    !netif_is_macvlan_port(vlan_dev) &&
+	    !netif_is_bridge_port(vlan_dev)) {
+    ...
+}
+
+For a VLAN port directly on an Ethernet device, br_handle_frame() would then
+see exactly ETH_HLEN bytes, even with reorder_hdr off.
+
+A larger distance seems to need a stacked setup, where the VLAN device with
+reorder_hdr off sits below the actual bridge port, for example
+VLAN -> bond -> bridge.
+
+The < comparison still looks right. Could the commit message describe the
+stacked setup instead, and could that setup be tested as well?
+
+> diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+> index 74f8436dd905e..4ec5b150ad0cb 100644
+> --- a/net/bridge/br_input.c
+> +++ b/net/bridge/br_input.c
+> @@ -361,6 +361,12 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+>  	if (unlikely(skb->pkt_type == PACKET_LOOPBACK))
+>  		return RX_HANDLER_PASS;
+>  
+> +	/* act_mirred can redirect packets here from devices without an
+> +	 * Ethernet header.
+> +	 */
+> +	if (unlikely(skb->data - skb_mac_header(skb) < ETH_HLEN))
+> +		goto drop;
+
+[Severity: Critical]
+Does this check run early enough, and does it cover the other receive
+handlers that act_mirred can reach?
+
+tcf_mirred_to_dev() still injects the headerless skb into the ingress of
+any Ethernet device, and br_handle_frame() isn't always the first
+handler to touch it. If the bridge port is a balance-alb bond and the
+redirect targets one of the bond slaves, bond_handle_frame() runs first:
+
+drivers/net/bonding/bond_main.c:bond_handle_frame() {
+    ...
+	if (BOND_MODE(bond) == BOND_MODE_ALB &&
+	    netif_is_bridge_port(bond->dev) &&
+	    skb->pkt_type == PACKET_HOST) {
+
+		if (unlikely(skb_cow_head(skb,
+					  skb->data - skb_mac_header(skb)))) {
+			kfree_skb(skb);
+			return RX_HANDLER_CONSUMED;
+		}
+		bond_hw_addr_copy(eth_hdr(skb)->h_dest, bond->dev->dev_addr,
+				  bond->dev->addr_len);
+	}
+    ...
+}
+
+Here skb->data equals skb_mac_header(skb), so skb_cow_head() is asked
+for 0 bytes and succeeds. With a 2-byte payload that ends at skb->end,
+the last four bytes of the bond address land in struct skb_shared_info,
+including nr_frags. The user controls that address.
+
+The skb then goes around again to br_handle_frame(), takes the new drop
+path, and kfree_skb_reason() ends up in skb_release_data() with the
+corrupted nr_frags. That looks like the same crash as in the commit
+message, still reachable from an unprivileged user and network
+namespace.
+
+Other receive paths also assume that the Ethernet header is there:
+
+- netdev_port_receive() in openvswitch calls skb_push_rcsum(skb,
+  ETH_HLEN) for any ARPHRD_ETHER device, which can hit
+  skb_under_panic() if the headroom is too small.
+- hsr_handle_frame() only checks skb_mac_header_was_set(), then reads
+  h_source and h_proto and calls skb_push(skb, ETH_HLEN).
+- macvlan_handle_frame(), ipvlan_handle_mode_l2(), team_handle_frame()
+  and vlan_do_receive() read the Ethernet addresses, which can be past
+  skb->end for a short packet.
+
+The note below the --- line says that act_mirred can't refuse these
+packets because of setups like ppp to ifb. Doesn't that setup use an
+egress redirect into ifb_xmit()? ifb_ri_tasklet() then sets skb->dev
+back to the device from skb->skb_iif before it calls
+netif_receive_skb(), so want_ingress is false in tcf_mirred_to_dev() for
+that case.
+
+Could tcf_mirred_to_dev() check for the Ethernet header only when
+want_ingress is true and the target device has a MAC header
+(m_mac_header_xmit)? That would cover the bridge, the bond case and the
+other handlers in one place. Or is there an ingress redirect setup that
+relies on passing headerless packets to an Ethernet device?
+
+[Severity: Low]
+Should this branch in br_handle_frame() set a drop reason before the goto?
+
+When a packet with fewer than ETH_HLEN bytes between the MAC header and
+skb->data gets here, reason still has its initial value, so
+kfree_skb_reason() reports SKB_DROP_REASON_NOT_SPECIFIED. The other drops in
+this function all set a specific reason.
+
+On the transmit side, br_dev_xmit() in net/bridge/br_device.c gets a specific
+reason for a frame too short to hold an Ethernet header:
+
+	enum skb_drop_reason reason = pskb_may_pull_reason(skb, ETH_HLEN);
+
+which returns SKB_DROP_REASON_PKT_TOO_SMALL when skb->len is less than
+ETH_HLEN.
+
+Would SKB_DROP_REASON_PKT_TOO_SMALL, or a more specific reason, work here
+too?
+
+> +
+>  	if (!is_valid_ether_addr(eth_hdr(skb)->h_source)) {
+>  		reason = SKB_DROP_REASON_MAC_INVALID_SOURCE;
+>  		goto drop;
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228115219.875-1-sbfmt06%40gmail.com
