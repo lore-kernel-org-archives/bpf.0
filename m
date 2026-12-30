@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798671243;
-	b=uxL1T7oMM6YPCGFEKhm6UoKVPEECPOQMntOUcvOvH/d+mvHbFrxg6Ay3kTo04UXzdSWN
-	 /Ap2bbV8SMGaMLgP6nE2r/qLoTndKiwAM5FsDkWpWfhfCWD7HqypUr1FC9+ittx9TrbdO
-	 BYa6oY9TD5A2PWif8HcolOstYLnI17pbBbNeHwQEbYsySRMl98pCFzLJD2SP1uRB2B8NM
-	 H+ceWmKA4LhE+PmuUW5t8Tm+ONZVhx/H7GqNWiAIS5C1aZJedhDHHUdNE4sGpz+O7x/Kk
-	 HQl5Bk1B83YUcIrqlfWA0rU53wgN5E+dDTqMelGzK+qe1hYhy7nNpO8xf82yKI3Hr6g==
+	t=1798671607;
+	b=hOY29UkhibkTU33ay1a4SpI/aOHXY88Gr+EMtxbRitvLx/xWWKI2lEliw1d9flDTEB8t
+	 ymYDMooNw+1Ie4Y6bM26F1/Vz2Y3xvQX8g1ueEKINg9x7l1nKwV0QWEl0uNLPn/lPx9UQ
+	 DHN3XU50nsdAtjhAwORlttNu3Jz0Huud3NFKTexG+6+hcaRVpTaZpUfgKDZOI+L4tG+WW
+	 h4x2QRE0RgGvbKZBnQp/jRRmLRYWZGy8AvKA5iWDdbSVKQk57HXL79neczZ4aMDiEEYNd
+	 RIzpGYxdzb/0Sbdpdx6GOdB2p0JSqge5RjNqdf5vEzRVen0fRgLjMjFS545LRdVtmYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798671243;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3KkPX9vmAycnwV+EQR5uigVNgqVGr2JL7fi7oAwrbBI=;
-	b=IgtqrZGU5FZQ2wF65tVKTB78oUVa/cB9urReFDxqNZMXU3NG4XSiH4Yo2762gvJoKtSa
-	 +5faVmpqFEku6nBY6KRs6XdHgAwLNQsyXouaw3qck5XRrjjZcJWkqlfuj/hILunOunzde
-	 thHAsJVgNDOD4rO2dGg7HrCyvKc33SGapq2udjUc9K+YnmwSP5U0D3EMTb666yK9Bkhpl
-	 Hc6qCrL5Vs+PajTWtZiW3WhpbMF8ITEqxZhmdUnQNsp536HrXqyExS3OuUb7QwQ/kOqzx
-	 Ew/ZPGIFsG6DuuUYlUg153nVSwqccSSuH9shL3iLPla5OBK1UEve1dz+DFsVMxOLHkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798671607;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=NmEFm+Gza1zrRp/NbkZqRgGqAKdX5lEp44cSAiOc7i4=;
+	b=uOKkUGvcpDg1NddnYNgtmrvN4Hi2SyPTfKSDNAn+i8T/dCIhQwuoSURDLsF9OBIp3uxn
+	 GPuvubowiOmhYrX0K7ZRIZdpS9UXNJCbJJFPvTsGT7WK1MKMBuHgxy6cNPywQbawLQc+b
+	 RwJk1d/xwDbTQ0AQZaO9Ol7gjipQ0y9HM311gRlvI7Uwx56FXVYgyyeUJiGm2Xlvd8vAV
+	 vwmQHVliASPVyaje8wibHBfKqReLEo02jQT1c0WF7bH6WQBQSHySzfsQ/gNCJYHHMKkrU
+	 KaDEiZ5iqOO2opMkyVeXldusbS09tzjsw7CGNrLFmQbQsc4izUHDv38rAu2eRwtleSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba3eYUhe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR2BB0OO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE58A606A31F;
-	Wed, 30 Dec 2026 22:54:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D26C606A68C;
+	Wed, 30 Dec 2026 23:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba3eYUhe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05491F000DA;
-	Wed, 30 Dec 2026 22:54:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR2BB0OO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 073391F000DC;
+	Wed, 30 Dec 2026 23:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798671243;
-	bh=3KkPX9vmAycnwV+EQR5uigVNgqVGr2JL7fi7oAwrbBI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ba3eYUheoZmF8mALIgia7XYWnLmYYyDrZARcPw1Revbfv3qaw72zF+XIKPNfJl9oG
-	 kGio5+yJ4A4V0DFzIZFgICZGvc/Izprf6vT3GRZRoPNnOaHMZgHgy2fhv7i80dwB2q
-	 N0G85eow8vX3/+IkVjU96U+nF049N29NDtZnfy83N4Te4uOQMx3mu3k7S6mK9iuLYa
-	 RZmBbjPVriuqQjrxLjesqOmc2j8G679Q25oRElhozHnXNa19Varrz3NMJbkB6UcZxI
-	 dt3jAH8lrBV7X+fQzjBQaoktlbI8j0k9kmJHVNDkKbZURdi8QUwK6wJqL6imD+JHFg
-	 YlNxuKQ3Wv6Fw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH v2 06/26] fprobe: Respect FPROBE_FL_KPROBE_SHARED in exit handler
-Date: Thu, 31 Dec 2026 07:54:00 +0900
-Message-ID: <undine-1798671240217734238-0fdd6eaf799257a9@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <sashiko-outbox-293034@kernel.org>
-References: <20261230150245.82233-1-mhiramat@kernel.org> <20261230150245.82233-7-mhiramat@kernel.org> <sashiko-outbox-293034@kernel.org>
+	s=k20260515; t=1798671607;
+	bh=NmEFm+Gza1zrRp/NbkZqRgGqAKdX5lEp44cSAiOc7i4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=UR2BB0OO55Mt7hI2g5H6QGI9bGP7LnhWGcR8D4uW7KbGHQhV04rSXIUxBU7W4lL99
+	 w09W76+hC6x0Oa/t3n+ChRJ28MtPHjZUD7OBDKVPBeuRLQqEngbFVOTHPqsxloNowQ
+	 DedZqYKPvEYdydKPL542VsBgQcDf3GMC1BrRA75ZiOUyDaXUvq+eAKsmAQBNggUkof
+	 KnXjlqGpMAmuBdD7ZLqhbvy9oWyfR4fTM9PHcUCmccGYIb7XkGw2JvkzyGXEbInPo2
+	 AXSMgYKOBn/fDbuIqScfvC2uN/DebQoBneFJpxfPwjAzUi71pg6lT7AU+iKwL0nsEK
+	 x5GfuziRZyDXA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D29380820F;
+	Wed, 30 Dec 2026 23:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,58 +53,46 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] soreuseport: avoid reallocating skb->head in
+ run_bpf_filter()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179867160553.3726138.10931057697597994253.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 23:00:05 +0000
+References: <20261227085546.4102441-2-bestswngs@gmail.com>
+In-Reply-To: <20261227085546.4102441-2-bestswngs@gmail.com>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
+ willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, co+da31f7d6e2a04cbb@bugs.sh,
+ xmei5@asu.edu, stable@vger.kernel.org
 
-On Wed, 30 Dec 2026 15:53:35 +0000, sashiko-bot@kernel.org <sashiko-bot@kernel.org> wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] fprobe: missing nokprobe_inline on
->   __fprobe_kprobe_exit_handler()
-> --
-> 
-> commit 0784eb9d2826f4f28f6b481baa57036fce0344fe
-> Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> 
-> fprobe: Respect FPROBE_FL_KPROBE_SHARED in exit handler
-> 
-> This commit adds __fprobe_kprobe_exit_handler() to check kprobe_running()
-> and wrap fp->exit_handler() in kprobe_busy_begin()/kprobe_busy_end(), and
-> calls it from fprobe_return() when FPROBE_FL_KPROBE_SHARED is set.
-> 
-> > diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> > index e60b8cbb66448..f050dbd60557a 100644
-> > --- a/kernel/trace/fprobe.c
-> > +++ b/kernel/trace/fprobe.c
-> > @@ -244,6 +244,24 @@ static inline int __fprobe_kprobe_handler(unsigned long ip, unsigned long parent
-> >  	return ret;
-> >  }
-> >  
-> > +static inline void __fprobe_kprobe_exit_handler(unsigned long ip, unsigned long ret_ip,
-> > +						struct fprobe *fp, struct ftrace_regs *fregs,
-> > +						void *data)
-> > +{
-> > +	/*
-> > +	 * Even if the entry handler succeeded, another kprobe may be running
-> > +	 * on return or nest inside this exit handler from interrupt context.
-> > +	 */
-> > +	if (unlikely(kprobe_running())) {
-> > +		fp->nmissed++;
-> > +		return;
-> > +	}
-> > +
-> > +	kprobe_busy_begin();
-> > +	fp->exit_handler(fp, ip, ret_ip, fregs, data);
-> > +	kprobe_busy_end();
-> > +}
-> 
-> [Severity: Low]
-> Should __fprobe_kprobe_exit_handler() be marked nokprobe_inline instead of
-> inline?
+Hello:
 
-OK, let's change it to nokprobe_inline.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Thanks!
+On Sun, 27 Dec 2026 00:55:47 -0800 you wrote:
+> run_bpf_filter() only clones skb when skb_shared(skb) is true before
+> calling pskb_pull(skb, hdr_len). On an unshared, uncloned skb,
+> pskb_pull() can still call pskb_expand_head() and free skb->head when
+> hdr_len > skb_headlen(skb) with insufficient tailroom (or via
+> skb_might_realloc()), invalidating header pointers held across
+> reuseport_select_sock(). For example, ipt_do_table() caches ip_hdr(skb)
+> across matches; if xt_socket hits a SO_REUSEPORT cBPF listener on a
+> non-linear skb and rejects a wildcard match, the next rule reads the
+> freed skb->head:
+> 
+> [...]
 
+Here is the summary with links:
+  - [net] soreuseport: avoid reallocating skb->head in run_bpf_filter()
+    https://git.kernel.org/netdev/net/c/ed8cdad81d73
+
+You are awesome, thank you!
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
