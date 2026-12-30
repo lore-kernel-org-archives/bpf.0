@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798595781;
-	b=0KY6f4HuvjWNvji5TORtYWkg2j+n9q5VpJWu3UsJryDMCBj5Zcsn7Og6/+8NyXOtJF90
-	 +mN4fZoeD/AAWyVGzL1Z4OoVtFp6JxvmGJaFgF5amdWXyO0+ufN5Ayx768rfUnLhcx4nP
-	 BURhbPgL6xKAtWqOFnPR5l3AoHn0GJFle+p2C8ZyfAE28fU7QpqndavKzG+hSOHMUnhV+
-	 8ujt7yEB8oHp8on1tLU+KkJIGtCG4ZhehvlwNYo1C9+A5pIldlC72/1vVptQNoRx+3qr/
-	 EYGJr19HGe0gOvwxtkvif2/4zMu4uk3q2ZyIU4/w6cYxI1BeTm/5mOfceNRH0m1kO0A==
+	b=Feu34J/a3Sp6TaIsPlIma/EM1J9YVSIKUXQojCtnm6UJ75ESpkShfj3sYvQcdp9W8GOz
+	 za1dCY1cPFegrs89NRMSt7fMF0PFmaHHG5BQOfWwqbgRQfwsKbU7LzAAJn7Y3+Em+t48i
+	 JsXqdIEc5KkDo0dGmBZjjWB8NA0NudM/r1BGoujKydoPj3pkdFyHnSrOYYwREt1stEvG3
+	 CaFZxcJtfkoe7ounXchr2fLcTyeydjNYxBWqm5ViSxeglkpA4eruvEsePfr3mkhIlzQnr
+	 boxZeM9G2xn+isaBN2s+MFep8Sgl0yn4N0xF7eW3VoXTE2QIhXCeZVWvF59Svt91k6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798595781;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UZzy5uPjgcQMwSdhUnRlvzvo0GDI3YUrL3UylOQU4V4=;
-	b=0jxCwDiMPfbsqLAyq8nmFUzOILXl4S6BqvzJdpgCdQfJUVTgcnj776ZP1FfiAMrhB9SS
-	 m1VttNbjbU6SqJfnEcGC49DM2rSPRfFgfFevqKWbqWop5ZaYXqoHZWLOvJ41/BqsA77I+
-	 TiStjfVNnsvDQ75Z4EYIs+z0y0SR7MY18PN9K4EktdvxgEfVty11f+eke0kZUoOeM8fvR
-	 PNxTKgYZrpjQJmKwRLTTUomCcvX3U+vtP7x6SKJmFkeUFYF6ofp9dayKCsNUQRdnWHDUn
-	 6vvAGxEZ6LLzOAEI++XhL2vjdVPGD07yOv+iX8uYOs+ynmpq7c7YH5oHoXpfekKViSg==
+	bh=uSk7tr6XOCNA+atcP9BUfvqcQiLZR87mFlvP99M/YDs=;
+	b=a6tc+JsGLIq9PaBMUAVogZrOtqdBS7vn8i6NbudCTXlmNKyElm0FSanST3cX2GwMe7qE
+	 tmDI0mpHCiM3T9T3rSxUFNOZlyrpC0lE4tv+Yc+NUJRml/vH3p2ywrNCxnOVzzoB4W0ld
+	 /QFe6bfpeSxOUqxsFZwZtHhBUnKAkDLhEIOJ0noIFAQj+lUMiPFQk7OYIpI9tQivcy4+G
+	 CNTDw5UJWKpovqcpW7d+JxZZ6Gcl8bcMjWuf+1U3c0NMfJUcat1U82HussiRxir6z0TEO
+	 mn9T89901mYpR+p9p277sL9sZODOf2AHQPhQJJtBOyJNoylPqvdtALxsX+Gt2ZN9g8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdtSiSb0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkJd9nOi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05185606A688;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B92B606A6A1;
 	Wed, 30 Dec 2026 01:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdtSiSb0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA1141F000DB;
-	Wed, 30 Dec 2026 01:56:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkJd9nOi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530D11F000DB;
+	Wed, 30 Dec 2026 01:56:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798595780;
-	bh=UZzy5uPjgcQMwSdhUnRlvzvo0GDI3YUrL3UylOQU4V4=;
+	s=k20260515; t=1798595781;
+	bh=uSk7tr6XOCNA+atcP9BUfvqcQiLZR87mFlvP99M/YDs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZdtSiSb00p+Drk9GNQ6cEWr+KKLJSUWthFrxlxOWiKhx/HdOqTd27musoNMyLNC34
-	 8fo4Z2hwMQZbBIP95vh0pLDUXK3vGFhQlul5h/1C8z8I/Qwfve3LTaejGu3Xr0YYXA
-	 vDNcM6fDdqJCPC8t/NV3P409O/QWtjp0e0dNrtPE26lZkQJ2XTDV/7rtHvTrkzTtxm
-	 fy0VPXYd2NcITzBknX8BiNzGPd7evPmrPqdW4OIFvvzcf/b8I/CW8OV0mbbvAukzEB
-	 ANXpTJ4DrjEfitXrxIo0xd2q5sWodzNE4eQq2wNReICvPIAIVuuxeDDmlvadxnQ7YD
-	 QO+4IsINlgL9A==
-Message-ID: <sashiko-outbox-292239@kernel.org>
+	b=JkJd9nOiZPuvQXgGRysDaJpi8mOvxQ3vJwXMd7au/L2NEuMCaWyo1d80jxTqDXIKO
+	 dsfLzoppcsB5iTzan4hP8ITKOPea7EoFA5mj/JTZiQ5Zhb9EcqoxVrSk1OFSvQDXVz
+	 vN6eX5jYT1mX8B+7A+9cesvBRTj49R86pux3QT7yCHdUBLuW0t27S/+fknnMbEmIhm
+	 mMiwvXGjcayS0WLOtfmwsKvZsTl8uTqN0iZ1o4aTFQJmHC4VtQ8ZQLzJix6n5FzDe/
+	 4jxS73xHia+/GhKwAi6RLG6FbvCQbxyUE3UhTqE9PoK5600pJ4lam0y3Hma+yO90Ws
+	 82MNn/AKIQEsQ==
+Message-ID: <sashiko-outbox-292240@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 06/11] net: enetc: ensure enetc_xdp_xmit() calls
- enetc_update_tx_ring_tail()
+Subject: Re: [PATCH net 07/11] net: enetc: sync XDP_TX buffers for the
+ device
 Reply-To: sashiko-reviews@lists.linux.dev
 To: wei.fang@oss.nxp.com
 Cc: imx@lists.linux.dev, bpf@vger.kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261229020022.2017011-7-wei.fang@oss.nxp.com>
+In-Reply-To: <20261229020022.2017011-8-wei.fang@oss.nxp.com>
 References: <20261229020022.2017011-1-wei.fang@oss.nxp.com>
- <20261229020022.2017011-7-wei.fang@oss.nxp.com>
+ <20261229020022.2017011-8-wei.fang@oss.nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -65,58 +65,45 @@ Date: Wed, 30 Dec 2026 01:56:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] net: enetc: enetc_xdp_xmit() skips TX doorbell on k =3D=3D 0
-  early break
+- [Low] net: enetc: double DMA sync on XDP_TX drops when TX ring is full
 --
 
-commit 83860ba8101cf0f94ce84481d410b26f3dd5357f
+commit e3692b2f9a8fcd897cd2479fedad1640d983f859
 Author: Vladimir Oltean <vladimir.oltean@nxp.com>
 
-net: enetc: ensure enetc_xdp_xmit() calls enetc_update_tx_ring_tail()
+net: enetc: sync XDP_TX buffers for the device
 
-This commit updates the condition for ringing the TX doorbell in
-enetc_xdp_xmit() and removes the redundant xdp_tx_frm_cnt variable.
+This commit adds a dma_sync_single_range_for_device() call in
+enetc_rx_swbd_to_xdp_tx_swbd() so that BPF writes to XDP_TX buffers are
+flushed for the device on non-coherent platforms.
 
 > diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/e=
 thernet/freescale/enetc/enetc.c
-> index 43d07d43c973e..60480ae0d7799 100644
+> index 60480ae0d7799..ffb2e492163a0 100644
 > --- a/drivers/net/ethernet/freescale/enetc/enetc.c
 > +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-
-[ ... ]
-
-> @@ -1910,22 +1910,20 @@ int enetc_xdp_xmit(struct net_device *ndev, int n=
-um_frames,
->  						    &xdp_redirect_arr[i]);
->  			break;
->  		}
-> -
-> -		xdp_tx_frm_cnt++;
->  	}
+> @@ -2010,6 +2010,11 @@ static int enetc_rx_swbd_to_xdp_tx_swbd(struct ene=
+tc_tx_swbd *xdp_tx_arr,
+>  		struct enetc_rx_swbd *rx_swbd =3D &rx_ring->rx_swbd[rx_ring_first];
+>  		struct enetc_tx_swbd *tx_swbd =3D &xdp_tx_arr[n];
 > =20
-> -	if (unlikely((flags & XDP_XMIT_FLUSH) || k !=3D xdp_tx_frm_cnt))
-> +	if (unlikely((flags & XDP_XMIT_FLUSH) || (k && k < num_frames)))
->  		enetc_update_tx_ring_tail(tx_ring);
+> +		/* The BPF program may have written to the buffer */
+> +		dma_sync_single_range_for_device(rx_ring->dev, rx_swbd->dma,
+> +						 rx_swbd->page_offset,
+> +						 rx_swbd->len, rx_swbd->dir);
 
-[Severity: Medium]
-Should the k && guard be dropped so enetc_update_tx_ring_tail() still
-runs when the loop breaks at k =3D=3D 0?
+[Severity: Low]
+Does this cause a double DMA sync when the TX ring is full?
 
-During XDP_REDIRECT via devmap, bq_enqueue() calls bq_xmit_all() with
-flags =3D=3D 0 each time a bulk fills up. If an earlier batch fills tx_ring
-without flushing, the next non-flush batch fails enetc_xdp_tx() on frame
-0 and breaks with k =3D=3D 0.
+enetc_clean_rx_ring_xdp() calls enetc_rx_swbd_to_xdp_tx_swbd() before
+enetc_xdp_tx() checks ring space.  When enetc_xdp_tx() returns false,
+enetc_xdp_drop() -> enetc_put_rx_buff() calls
+dma_sync_single_range_for_device() again on the same buffer.
 
-With k =3D=3D 0, (k && k < num_frames) skips the doorbell, so hardware cann=
-ot
-drain the earlier batch and subsequent non-flush batches keep dropping
-frames. For callers like bond_xdp_xmit() that pass num_frames =3D=3D 1 with
-flags =3D=3D 0, (k && k < num_frames) can never be true at all.
-
-Using (flags & XDP_XMIT_FLUSH) || k < num_frames would flush previously
-queued descriptors on any early break while preserving batching when all
-frames are queued.
+On non-coherent platforms, every XDP_TX drop during TX saturation pays
+two cache maintenance syncs per BD.  Moving the sync into enetc_xdp_tx()
+after the space check would avoid the extra sync on dropped packets.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229020022.2017=
-011-1-wei.fang@oss.nxp.com?part=3D6
+011-1-wei.fang@oss.nxp.com?part=3D7
