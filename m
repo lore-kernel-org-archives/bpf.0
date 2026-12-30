@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647346;
-	b=zlwEpaQYOxedw0EagttjWySDnTXn3Lg6FvyWZfNokblRDzPCuUaq1AFkLMguf/P+2RnX
-	 KtxUyPjaGBrReWhxgDbTC8ToyOkCTgKHgDQ1a3+UigMKRXt2sLaSoBFB8HukIRdUvoRoF
-	 dgUE8+YMYLrO6g2HlzI7zlSztVU+Z9ChGfLnkBU0F00dAtO8NC2MUHqkm6S3t7daeTmPk
-	 ctrM1bohprIG/4JSK4bjrej2AnYJPqC0ZdQ/h59ZilLzzvt2yb67gpeYNqfVUAyMQUQdL
-	 5EPiAw5VfjkEPXLBeFJl+PSvnm8Znn0Fpq8AFma4NShzplepmZ2wYXkOQbsysHzCOyw==
+	t=1798647468;
+	b=r/sW8BPwLplciilNuJuZyk5i647H5mYnJhYaBifN1ixyrhH6saYRXmYWPLoLOTC6jmLd
+	 2YDX3VM5z2Pvr9aLJQPQcYFtkrNMzZWkin+oYJSBaC36PIzzSlTDMVms58WSZgCtGc3Km
+	 FnHdK42Vdwd1riOvdIHnDzW7wsP2gvxfAxDpddTW/xKC2TP2F6YXNKKVIxZd6VWoeIkmH
+	 2tD6ZtPzSIIZQkd+0MZfZWSQQnsI3ZYnS5EhWRMTTLqsBhqvehECf7Xq8PH0nDSxXGQI+
+	 10XVwKD8ngulSxj/idfFoUJJ9NS07zbeV63UcNyGbGyIX9LBl4qeLTCHZhfCg7krwVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647468;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=In15oFnBfIGyfJJqhowAFoP58cw3t+ihDef3lrAv434=;
-	b=Cek0EpZ+SmC4AwnZSX/yJbbrZDUC30E/xk0hW7CrbhHkYiwLl++rnHQpO4spsGz+inzB
-	 U/KlWPvHdP3zefeb/pVMU1VM2VYUBUSQb5W8/Ij5hXUxXpHsVY5AKTjnHLptw0wZfN2eY
-	 ZSRxhcC5J3NoqzOh6ktJJ6ql41w/Rd2CpCnXeg2iHCeMEVmR/cgSgpOEPh4DyGsXwe/Mf
-	 yyAwHfXGnVJs0u0sST2rlcHK5BpbH2cjLUgC1RC4yp3CfLgi+vaH/z5xdpgJ02KqSvPLg
-	 lqRoCmJV4ke9fWsgziZn3W8lkupBR9XTCvhqr2rFqn6qnKygwlC17ekPvViBsSz5vAQ==
+	bh=qOQzGFmpMqRUSUEYprlLrVH5zjZGxktsdcerBDWn3WM=;
+	b=vp33Fwj2oXXrs9fwT5ias2XPWx82YT5CTN5xz2zwMKD2YByNskmM2h6d+hfoUVmSkF/y
+	 JbtIsf1P7SQKa7bwgs0B7ab+uELqmAOevwkunuInu4nTq07HEBgFNdzsSJuo+2uyF9HBY
+	 Tb3OMiicK9gI7yBHOXvFcdzS2ohUHbbGDSmVLveGbgzW38B11XZO/XRYK7wj9GC/M86H1
+	 xsktaHVXdDYNY55SX/AvUWmR4u8J1kjgnL+cyIDtG9xf+sC0TyoS3DyYDEoX01tGuZ1Vu
+	 OIaEoJ/vvM23tubUZ6323QJ1N9WD1LXKbzmX2x+lrMd3iFQ0AHzk4JEGXo9ge+CgIRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpfaKzgm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7MkNKme;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE5C606A31F
-	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 16:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9007606A31F
+	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 16:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpfaKzgm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33531F000D9;
-	Wed, 30 Dec 2026 16:15:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7MkNKme
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415A71F000D9;
+	Wed, 30 Dec 2026 16:17:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647346;
-	bh=In15oFnBfIGyfJJqhowAFoP58cw3t+ihDef3lrAv434=;
+	s=k20260515; t=1798647468;
+	bh=qOQzGFmpMqRUSUEYprlLrVH5zjZGxktsdcerBDWn3WM=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=VpfaKzgm+lGOTcakD4fe+OwllzBZmX22DJ7oIAfdNqiy7xMOXmUjLuBKy8x3/hX0m
-	 pRYlQJK0sW8aG2vmRpMvI1IHgz9y+M259jOjsHTmvuMoAgClYRrzz2dnunlhIhBtNb
-	 GaB1KQ0F8hjJsJ7zghLI+12O8y3muhHd1paobrS6qRM1pU1lCGX5Wj3W40Hrw2DHTa
-	 3+RSKzEJHeF4Y9I9D1YC9HB20bBDOWaGg58VDQRXAxJtEOifG82/xyLtu9s006HAft
-	 qeq8fpxTtHEFEEMcx4aHNsXe7EMwo8sMssL1Xhb56eiEr8LkROOsz8E3LukNQ8b4DG
-	 c2v/AHpinVGGw==
-Message-ID: <sashiko-outbox-293051@kernel.org>
+	b=h7MkNKmezgIVSpQIdJrhJ7nRygx1O+YH49buUbKIuguHfePPM084UGAIG/lgx/F42
+	 mR8cnXax8eeDWJnl2Jjp9xdTGuOeuFeHLUq+dzfUjUIYRclAFukeRSZrQH7SJIbgco
+	 505Vpd9UwxLnwNq3HIvaPMkNeDZzo/ejk2Y3sEJaUq3cKJY1yA+fUM1bSs40aru3vm
+	 PLfWBfC6E3kC225cvGxbuxtFZRtfVGnNCerrBC2qQViAYI3xjkB1eYLvRckOfKP3+T
+	 cHw6vGf/iwcQz/bvy5TBga2gPUmQtOJd3LmQZr7hyGhFmooKFDDQRta9eo1jD7fL/x
+	 bbLBU5l3j+q/w==
+Message-ID: <sashiko-outbox-293052@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v3 10/10] selftests/bpf: Add tests for the ring
- buffer record API
+Subject: Re: [PATCH bpf-next v3 07/10] libbpf: Support overwritable ring
+ buffers in the record API
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-In-Reply-To: <044ec57dcd3ac281bbee35a4a9ae6c6731180e6d.1798645332.git.memxor@gmail.com>
+In-Reply-To: <4e05a3a6cb476401a94f1a06f2d0a61b95ad0c69.1798645332.git.memxor@gmail.com>
 References: <cover.1798645332.git.memxor@gmail.com>
- <044ec57dcd3ac281bbee35a4a9ae6c6731180e6d.1798645332.git.memxor@gmail.com>
+ <4e05a3a6cb476401a94f1a06f2d0a61b95ad0c69.1798645332.git.memxor@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,60 +60,108 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 16:15:45 +0000
+Date: Wed, 30 Dec 2026 16:17:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/bpf: test_ringbuf_rec() fails unconditionally on
-  32-bit userspace
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] libbpf: unbounded retry loop in ringbuf_overwrite_next() can
+  livelock
+- [Low] libbpf: redundant producer_pos acquires and barriers in
+  overwrite mode
 --
 
-commit 05e45daa915ecb0f4b2dab5f75910a1eb71aa813
+commit 3241c825095ef3b530f1b5751c4c19478ccecd93
 Author: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-selftests/bpf: Add tests for the ring buffer record API
+libbpf: Support overwritable ring buffers in the record API
 
-This commit adds BPF selftests covering the libbpf ring buffer record API
-(ring__next(), ring__release(), ring__rewind(), ring__invalidated(),
-ring__new(), ring__free(), and ring_buffer__wait()) for both regular and
-overwritable ring buffers.
+This commit enables the record API (ring__next(), ring__release(), and
+ring__rewind()) for overwritable BPF ring buffers and adds
+ring__invalidated() so callers can check whether a record may have been
+overwritten while it was read.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/ringbuf_rec.c b/tools=
-/testing/selftests/bpf/prog_tests/ringbuf_rec.c
-> new file mode 100644
-> index 0000000000000..eef3c66d02583
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/ringbuf_rec.c
-> @@ -0,0 +1,509 @@
+> diff --git a/tools/lib/bpf/ringbuf.c b/tools/lib/bpf/ringbuf.c
+> index 191f4c8cfe9f3..2e5d52c08834c 100644
+> --- a/tools/lib/bpf/ringbuf.c
+> +++ b/tools/lib/bpf/ringbuf.c
+> @@ -506,11 +506,67 @@ static int ringbuf_validate_rec_api(const struct ri=
+ng *r)
 
 [ ... ]
 
-> +void test_ringbuf_rec(void)
+> +static bool ringbuf_pos_valid(const struct ring *r, unsigned long pos, u=
+nsigned long *prod_pos)
 > +{
-> +	page_size =3D getpagesize();
-> +
-> +	if (test__start_subtest("basic"))
-> +		subtest_basic();
-> +	if (test__start_subtest("rewind_discard"))
-> +		subtest_rewind_discard();
-> +	if (test__start_subtest("manager"))
-> +		subtest_manager();
-> +	if (test__start_subtest("standalone"))
-> +		subtest_standalone();
-> +	if (test__start_subtest("overwrite_basic"))
-> +		subtest_overwrite_basic();
-> +	if (test__start_subtest("overwrite_invalidated"))
-> +		subtest_overwrite_invalidated();
+> +	*prod_pos =3D smp_load_acquire(r->producer_pos);
+> +	return *prod_pos - pos <=3D r->mask;
 > +}
+> +
+> +/* ring__next() for overwritable ring buffers */
+> +static const struct ring_rec *ringbuf_overwrite_next(struct ring *r)
+> +{
+> +	unsigned long pos =3D r->next_pos, prod_pos;
+> +	__u32 *len_ptr, len;
+> +
+> +	prod_pos =3D smp_load_acquire(r->producer_pos);
 
 [Severity: Low]
-Should test_ringbuf_rec() skip on 32-bit userspace builds?
+Can ringbuf_overwrite_next() reuse the cached r->prod_pos instead of
+loading r->producer_pos with smp_load_acquire() on every call?
 
-In libbpf, ringbuf_validate_rec_api() returns -EOPNOTSUPP when
-sizeof(unsigned long) !=3D sizeof(__u64), and ringbuf_map_ring() leaves
-r->overwrite_pos NULL.  All six subtests fail on 32-bit userspace
-instead of skipping with test__skip().
+ringbuf_pos_valid() reloads r->producer_pos before returning a record, so
+this initial load adds an extra read of the contended producer_pos cacheline
+(shared with pending_pos and overwrite_pos in struct bpf_ringbuf) and an
+extra acquire barrier per record.
+
+Reusing r->prod_pos, reloading only when pos =3D=3D prod_pos, and saving
+r->prod_pos =3D prod_pos after ringbuf_pos_valid() would avoid the extra lo=
+ad.
+
+Separately, ring__invalidated() calls smp_rmb() right before
+ringbuf_pos_valid(), which executes another smp_load_acquire(r->producer_po=
+s)
+and discards prod_pos (and similarly in ring__release() after loading len).
+A plain READ_ONCE(*r->producer_pos) suffices there on weakly-ordered CPUs.
+
+> +	for (;;) {
+> +		if (prod_pos - pos > r->mask) {
+> +			/*
+> +			 * The producer lapped us, continue from the oldest record.
+> +			 * overwrite_pos is never ahead of a producer_pos that is
+> +			 * loaded after it.
+> +			 */
+> +			pos =3D smp_load_acquire(r->overwrite_pos);
+> +			prod_pos =3D smp_load_acquire(r->producer_pos);
+> +			continue;
+> +		}
+> +		r->next_pos =3D pos;
+> +		if (pos =3D=3D prod_pos)
+> +			return NULL;
+> +
+> +		len_ptr =3D r->data + (pos & r->mask);
+> +		len =3D smp_load_acquire(len_ptr);
+> +		/* if the producer lapped us, this is not a record header */
+> +		if (!ringbuf_pos_valid(r, pos, &prod_pos))
+> +			continue;
+
+[Severity: Medium]
+Can this unbounded retry loop livelock under high-rate producers?
+
+In kernel/bpf/ringbuf.c, __bpf_ringbuf_reserve() advances rb->overwrite_pos
+only while new_prod_pos - over_pos > rb->mask.  On a full ring buffer,
+overwrite_pos sits at the eviction boundary with at most one record of
+headroom regardless of ring size.
+
+When ringbuf_overwrite_next() restarts from r->overwrite_pos, a single
+concurrent reservation can push producer_pos past pos + r->mask and fail
+ringbuf_pos_valid().  Each retry loads the shared producer_pos/overwrite_pos
+cacheline and the oldest record header in r->data.
+
+Under sustained multi-CPU tracing or XDP traffic, retries can spin
+indefinitely at 100% CPU, wedging the consumer loop while bouncing the
+cacheline dirtied under rb->spinlock.  Bounding the retry count or adding
+backoff would prevent ring__next() from spinning without limit.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798645332.gi=
-t.memxor@gmail.com?part=3D10
+t.memxor@gmail.com?part=3D7
