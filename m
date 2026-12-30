@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643588;
-	b=2DfuDf+rPgrVP2zvDJcHTwT2liTIECN4td8c93apgvlVOdCfXjHcTsDUOEt9HYGclKYF
-	 56EfT0lA+4Z651LPf5u6R5sGckuS4cvu2JnsEW9t+J/frTNT9dKaIocggZyHbwkKzmQdr
-	 fM+5IdzabTqZKWlwzPJ5NyJTrcAvG0uVkHUreno5x4XPzzWrADGPcmpfy2Se66zpHYd9s
-	 tUsbEzBfblRO1rah4eZD3ridIDbKLOvn29oMIGWjSH2kbNLdn5LngjMV5UaA8CNW78D7l
-	 fWrZPVRtjfsq6tsIliWoWRjqSkMcOO8hqgPMvTWGVQ/CmlkUlCUktxB6+Ol0ouT686w==
+	t=1798643877;
+	b=BNOvPsylIaynAdTeDLhZpSEaXeow+SIEBNpM2Rn6QA1VwKDI6fB61QiqTi5A4hIIAZM7
+	 b0say2YPH0Bolxl2pbJv16B4F3LHlPXkA/52tDwJoowpa1H6WPUawZiU4Puykwd/P0sQR
+	 5idybyadGQxW7RaIX0J6Df8PgYI2mFcXMZ5vSd7sixplqdRpRIH1PB9EfZ4GDHuvHOYia
+	 yEioimyvW6PauOT02zmHO8FcAT4JYZOGtuKHdP+ahkUFTgo1blqGkphvsrp/xJ+7BdKFp
+	 mRVjNoIlOr+c+Cm2mSDaQg4KFqv8Rs2dcM4xBBxnldDWcLrMAxXQmPFI8AibIQQQUDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643877;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=UkPxrRAWfHmS/drypIE19a1igjT0AdN6z/nFnimdXI0=;
-	b=cjMnSkCpDnfBkA2yuCzof1IKEJLOpm3W6NJM+UHWYMCCU1QUoKkd99l6TvmsnpW9E9hm
-	 +iMFbzRbfJKW+ZouLT6pfWXghYTD8tCzCd5DogwZnlCNbZXIsVdVXIIYnKFSYd4S9oOKN
-	 OpbgLtzzVh/5I4p69mWg3e3gmYkTpwt4ha/f38OxSZ3UGd/t/eLT3e/Q5DqCTptnHrzN7
-	 arjymNb+Ho8zUXPEF4L0I3l/94sOSx+P51l03RDW0EQCbWVa1EyGUtumvYCtyrN+ouMKU
-	 4P0he9mz00Xa4ae4w+llh87pwNKbQ5oA9tU12MeXt0gdntUOu9QcrBErmgsj1jWpe5g==
+	bh=+7w6u6f3vuEYVPACLtT55tQ1Ba2IEwTfl+xkH+SOdI8=;
+	b=EHn+9e+K/jSNIY4sIgIC4JBBS5e9aj0Xne7x7PLwLEM0TdlBl//CHaJHjQpIdp4qEEcW
+	 hQJE/dhYs0ue9+jwcpDAIh4wQTuoLKPj5H+dwzHgLa2J25vDPvTaimlHVpt27VLskuRMG
+	 q/maqOff9BZnLSXFQCWUrX2L/hnBIuA1FbVkxOXpXv3dynSkuym7G9dQaibM7Ex9P6Hpl
+	 YrCiaMXUgzL2u8cIkHaUhAHwKVEwTXYgOrcOdtknEhyoeMDhWOYkKq52kXX6p+7YwE+Gb
+	 TTJX30QO1JuBgb7IUJ16UfDSTwMwlcL14orX6xOBVkAk74RBFFnZBMOw2oIirHR3ALQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUZTGTOd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LyEgzraX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18BA606A31F;
-	Wed, 30 Dec 2026 15:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93034606A31F;
+	Wed, 30 Dec 2026 15:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUZTGTOd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFD61F000DB;
-	Wed, 30 Dec 2026 15:13:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LyEgzraX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117671F000D9;
+	Wed, 30 Dec 2026 15:17:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643587;
-	bh=UkPxrRAWfHmS/drypIE19a1igjT0AdN6z/nFnimdXI0=;
+	s=k20260515; t=1798643877;
+	bh=+7w6u6f3vuEYVPACLtT55tQ1Ba2IEwTfl+xkH+SOdI8=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=IUZTGTOd8otNdXnM3svtIFm8+mulOy/DdEYCh1edwAQElxY7D34uB0lSJztTb+Tpj
-	 WQkTmZ+p6mRv4I+zNzwIOsHPGrvgEAtaOtQHav4A1DVgQuB7/iYNIHpiQv5deFBR/B
-	 FpwySlhtuEHLRnuJDQtzwLtW+rayXZjssfeM9dlZyr5KVf51zDn/o2ln4EHpZPQ59m
-	 0qDGC1zjbcce6ywC+ChZe9uEKCgBhFFhbEUX/6ZlPJhKe8UkbjygF/pg1Y/zGUTNEl
-	 bcycIxEfo5B3prKCpKW4hVT1yb+J478Cv9my2oWulzV1BBeiD1JX161a2451F5NSO3
-	 q6Wj0iVs4hWVA==
-Content-Type: multipart/mixed; boundary="===============0046631564760971675=="
+	b=LyEgzraXNXQTRFXyGU/y4CLIPkcF7/ZXEf0dRjGapaLcnzcknPSAmvPCb+tHxPm1Z
+	 by4MkwNUQ+b5w5Ceyo8vnLHuJY6cbjSe3tf4YY4NvUoKlHulYMlESHrfTYqvwDy1yR
+	 2k9AfDcuTFxvUuiIyunJ648PLDBrIImwjVKl4LCG0cmJeh0U3t1U4WIbQ0EocYtxNV
+	 bmXcIAcJC1Mqc8uqNzn0wBpXU3DRhz7FMAJY3VPz98JmFDrGl1wK1rSf1v3V4qtVtJ
+	 IS6Y5myKpZ91BPEdUZPO9XZR7CEReHamnXf7LiMI6elGML1ab6dQ3pIF3lPPpqq95T
+	 UQw/iSOSjSthQ==
+Content-Type: multipart/mixed; boundary="===============2359549363948275790=="
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -49,72 +49,71 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <af008378fa066c7fa293a53695bb5740176d18d85c402a873c2836a202a0cb3a@mail.kernel.org>
-In-Reply-To: <20261230141802.549628-1-pmenzel@molgen.mpg.de>
-References: <20261230141802.549628-1-pmenzel@molgen.mpg.de>
-Subject: Re: [PATCH 4/4] perf: Build SIMD register output only if a PMU driver supports it
+Message-Id: <7b5e2131c34913eaa8916f0179a38dd6018831b2270a8531b009aa0aceac0fa3@mail.kernel.org>
+In-Reply-To: <20261230135934.77825-1-moha.bekh.pro@gmail.com>
+References: <20261230135934.77825-1-moha.bekh.pro@gmail.com>
+Subject: Re: [PATCH v3] cgroup: queue css release work from irq_work
 From: bot+bpf-ci@kernel.org
-To: pmenzel@molgen.mpg.de,peterz@infradead.org,mingo@redhat.com,dapeng1.mi@linux.intel.com,tglx@kernel.org,bp@alien8.de,dave.hansen@linux.intel.com,x86@kernel.org,hpa@zytor.com,acme@kernel.org,namhyung@kernel.org,mark.rutland@arm.com,alexander.shishkin@linux.intel.com,jolsa@kernel.org,irogers@google.com,adrian.hunter@intel.com,james.clark@linaro.org
-Cc: pmenzel@molgen.mpg.de,linux-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,bpf@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 30 Dec 2026 15:13:05 +0000 (UTC)
+To: moha.bekh.pro@gmail.com,tj@kernel.org,hannes@cmpxchg.org,mkoutny@suse.com,roman.gushchin@linux.dev
+Cc: mhocko@kernel.org,shakeel.butt@linux.dev,akpm@linux-foundation.org,muchun.song@linux.dev,vbabka@kernel.org,harry@kernel.org,hao.li@linux.dev,ast@kernel.org,cgroups@vger.kernel.org,linux-mm@kvack.org,bpf@vger.kernel.org,sched-ext@lists.linux.dev,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed, 30 Dec 2026 15:17:54 +0000 (UTC)
 
---===============0046631564760971675==
+--===============2359549363948275790==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> perf: Build SIMD register output only if a PMU driver supports it
+> cgroup: queue css release work from irq_work
 
-TL;DR: Not a bug, but the weak perf_simd_reg_value() default in
-kernel/events/core.c may now be unneeded; dropping it or guarding both
-definitions could turn a silent all-zero SIMD register output into a link
-error.
+TL;DR: Commit message only: it describes refill_stock() evicting via
+drain_stock(), which may not match the current tree (ce857f202923 changed
+this). The code change itself looks unaffected.
 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
+>     cgroup: queue css release work from irq_work
+>
+>     kmalloc_nolock() can be called with a raw spinlock held. BPF local
+>     storage uses it, so it runs from sched_ext callbacks and tracepoints
+>     with a runqueue lock held, and charges the map's memcg there.
+>     That charge can drop the last reference of an offline memcg: when the
+>     per-CPU memcg stock is full, refill_stock() evicts another memcg with
+>     drain_stock(), which calls css_put(). An offline memcg can be pinned
+>     only by that stock, for example after a container exits with live
+>     sockets. css_release() then queues css->destroy_work, and waking the
+>     worker takes another CPU's runqueue lock while this CPU holds its own.
+>     [ ... ]
+>       drain_stock+0xaa/0xb0
+>       refill_stock+0xb3/0x1d0
+>       obj_cgroup_uncharge_pages+0x47/0xe0
+>     [ ... ]
 
-[ ... ]
+The changelog says refill_stock() evicts another memcg with drain_stock(),
+and the quoted stack shows a drain_stock frame under refill_stock().  Does
+that match the tree this patch applies to?
 
-> @@ -8606,7 +8606,8 @@ void perf_output_sample(struct perf_output_handle *handle,
->  			perf_output_sample_regs(handle,
->  						data->regs_user.regs,
->  						mask);
-> -			if (abi & PERF_SAMPLE_REGS_ABI_SIMD) {
-> +			if (IS_ENABLED(CONFIG_HAVE_PERF_SIMD_REGS) &&
-> +			    (abi & PERF_SAMPLE_REGS_ABI_SIMD)) {
->  				perf_output_sample_simd_regs(handle, event,
->  							     data->regs_user.regs,
->  							     attr->sample_simd_vec_reg_user,
+Since ce857f202923 ("memcg: uncharge pages outside memcg_stock.lock in
+refill_stock()"), refill_stock() evicts inline and drops the reference
+itself after releasing memcg_stock.lock:
 
-This isn't a bug, but is the weak perf_simd_reg_value() default in
-kernel/events/core.c still needed after this change?
+    local_unlock(&memcg_stock.lock);
 
-Its only caller is perf_output_sample_simd_regs(), which is now reached
-only under IS_ENABLED(CONFIG_HAVE_PERF_SIMD_REGS).  Only x86 with
-CPU_SUP_INTEL selects that option, and there the strong definition in
-arch/x86/kernel/perf_regs.c always replaces the weak one:
+    if (unlikely(cached)) {
+        if (stock_pages)
+            memcg_uncharge(cached, stock_pages);
 
-u64 __weak perf_simd_reg_value(struct pt_regs *regs, int idx,
-			       u16 qwords_idx, bool pred)
-{
-	return 0;
-}
+        css_put(&cached->css);
+    }
 
-With HAVE_PERF_SIMD_REGS=n nothing references the symbol, yet the x86
-perf_simd_reg_value() is still built and linked for x86 kernels without
-CPU_SUP_INTEL, which is the i386 configuration the commit message measures.
+drain_stock() is now called only from drain_stock_fully().
 
-perf_simd_reg_validate() has to stay since perf_copy_attr() still calls it,
-but perf_simd_reg_value() has no such role.  Could both definitions be put
-under CONFIG_HAVE_PERF_SIMD_REGS, or the weak default dropped, so that an
-architecture selecting the option without providing the function fails at
-link time instead of silently emitting zeros for every SIMD register?
+The problem being fixed still exists, since refill_stock() still calls
+css_put() in the kmalloc_nolock() context, so the code change is not
+affected.  Could the changelog describe the current path, or say which
+kernel the trace came from?
 
 
 ---
 AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52775204389
---===============0046631564760971675==--
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52776096601
+--===============2359549363948275790==--
