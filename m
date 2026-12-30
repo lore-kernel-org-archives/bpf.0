@@ -1,101 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644789;
-	b=XLKLtMrIglBT28tUxr+85K9wQTbbwg9lK9vrC7EQz6t0+fLgkvKCFRSQqo+ieDqxJUWv
-	 Cmc2i1BOPhGo1Z9RmMx+k6vs+2wQULAWZ+r2RS36dpORHtynsx7KNDnFoqjjGCzoiX2dx
-	 R5S4EQUXh5KKxlyYrzn0XGglJqUeH5+k+jz9jQ8t/wqC9CZSTXd3j7lNAy8BlrlGOCo5Z
-	 9a2Shm+g40gmSUlh24Y1xMN8wgHiUQLNmxuK5oKIZ1lXQy8ESpN6f7HgWSeFeScfq/VFM
-	 88CGo64D5ht1WWyQhNffNMPdXKqW6aEEMfUUieOJMCzx59rMfNEEOq3J2k7rLPE/Gmg==
+	t=1798644888;
+	b=5O0OOggJdTVJu03xqLDjvSGjweSvCRe8IU3koJL2L301Tjg61eKsg/9i/FDWo4UvKA61
+	 E8ORvfp729opKMnlgYHQkagXQk8v/FUFPSseCRd4qP/0HVSFVyXFZ7lbdUBvimtDCAPVs
+	 TRaDPaKfZ1ESXdzrbXG660X2qZq+xNtf4lQh0fNpZDtVWHy/1GSZG9dMuvEAMsT726GV9
+	 kCbrX5CDdrV1pOkUM60T1kW4djcQNAA4OuTuI/cGyKsTsGGFNCa3P4OQ0lffk7anlqL9S
+	 37tkhIwFZOgYaqSGzXAXdC0xC5qxgh8Cedype/AbDnv/7xQs2maTZVBvie6a/f9y4sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644789;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ThkP14KC8fOjMxTVvpcsmEcxdhrvBzk31+BMSR+O4Hg=;
-	b=p4DV0AjvcxrMt9cosWZFMot7PLGunyqxdybms81UPwue3jkYEQibTzM3Xo/jEmyo2mRv
-	 4Yw4VOa2DeWdWWVUDGPFufmeypklpo3RJVcVqmC8gNf7V21aP40d73Y/C+n5IhpcvHHZu
-	 s56J8kQJbv3T5Zi63tQWUSfhC0rQinatjnrS8jZUNtuMYdnxWMHpBuV1D3oIAF3Qw22Ra
-	 Y+fS93zFCrpAcSJEdequcqTQ9Sq5iSJgiMTeME/Up5hkouNo9WvvE/caVkgQSUw1YoNwo
-	 Jt30k+GHAs63hyFjl2AyNo3Wjy5O+W5/yTuzy1rin7n/9GwNs8hZDqxhYKBgC9yFTqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644888;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=VrdolQ7tNGOM2kLdUewpT9xWq06/IxrfXTXHDIO/77g=;
+	b=NK+SrdEwY1gL3ng2D3/jfCtc/5emM/mXfWfiVbJhTBl65XP3UG5LPfzg1HS0FbQqGU2K
+	 I4Mjf5Mtp4qE9UfGsG+0CHhnnvAxJbWYHBN2yJKTW9qS0TcYCXoCV6OWrQAiV/Uh/BVrt
+	 cvSOWwOEtUHwkcKorZwxVD518hV6OaPehrzyhuQJ3p3P8TdXChIaVPJMilEhl8rJi6Qgi
+	 S/YFF21gfR1+VgTJmsvykQPXHdShW5IeXygr53EJtjBlBlwXG5cdw2oGSLUnotWvegFn6
+	 ci3XyiE+0KwR0AtQS89yvEJfIQWP4zc2mog1hhb+1eZ6/pdDae55idJDlIedhdrMB0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=psiMrdnS;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+hoBKA3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD988606A31F
-	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 15:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD988606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E13C606A31F;
+	Wed, 30 Dec 2026 15:34:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=psiMrdnS
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so52281555e9.0
-        for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 07:33:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798644787; x=1799249587; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ThkP14KC8fOjMxTVvpcsmEcxdhrvBzk31+BMSR+O4Hg=;
-        b=psiMrdnSCkCfx/tPdUgxi9gg5kI0t2kg1fmLW9c01+f8NIgCcPRDXsql9fGLMr3UzM
-         N/V1cYH7m4UsCIbK6Q4gCyjMS7xyooCC1XFtNTkdOqn2IEnDj8bPQ9G/uLu+GRa7eBLj
-         7AOrnrBY1/SHxCpZXS9Yp7PyF7tvYn+W8eVH7rwdhw+U/R5m2bbB8X9kbYqSF028GUON
-         Lie5R/lqtmQipELzcjWTsq1YZ4mX5a/oTeSC6IAChJVl5WLvRb+HrJ8zaArcCfCk0d1Y
-         jkhUieuw6DvrMRKWzXiZA0JdXzAOVAIAwzO32ZYdWwXgtiMFJp8xGhjfrMM7xEoEsnIC
-         /TfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798644787; x=1799249587;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ThkP14KC8fOjMxTVvpcsmEcxdhrvBzk31+BMSR+O4Hg=;
-        b=sVwEQ1X6SZ2U1lz9FFu+oHG0sDlTh7l8kPzZ3HbDvfgRnC46ghblTMmW4pcgzyM6SG
-         SB2r26DUoiGX/zQcN0EskOzpjn/Y55aClaC3jddLNJqtv7c86jLtQy6ZOrM+YoK6i82d
-         izuficNjq/tyG0oU8K9F/3MTjp+GBBFUVlOeuMP8H2AkrrXCVEiurWxOb186uNsCZ7jY
-         RA/qviwdmJU2jLdqEikMAIIvO+VZQVcVWzEtejVyMc/zO8jkwrSfRRmDtbVNqhY7K8TW
-         /iHfQVSoSLeZb0mj+Ik4PWZdt/dGo8jcIYL+2nNL4wWotLrT8dKIKxWbOYNQrMGpujiB
-         XPsw==
-X-Gm-Message-State: AB4q+uGYXvXAD4TDzXFyCOWbYXQapgYQs+chjhNR6ir4oTHSnmQ1Z7Lm
-	4e5tJ7zvQYrqBxyTcKEWIOfxXHWwbfYQCRQZa0qXQH2nKe7J066HeJ9tm2g1Jg==
-X-Gm-Gg: AZFdTZdozXhB3qHUkIs6uwraM1QG1whnEQZuP5vL4PGgjoJ7vRmnUhte/dR91Y3QZoT
-	XcSRuX/mKbhC/KrP85O+IWPPd0dXN6Zy5LuyQi03oxnG7NaOgQ0RzM2yPLbBJxO6qY/7Kj+coX0
-	ghW/cOjc1cwl473AG75BpOp9HvPpRNk7+FcwQZcvoghCxgsiN1XUhio6sWfzdaqeZDDSI8d9GQ8
-	BH33nF/+9ZFwzv4UBLgkevftGt9fw7kPzyVH4h8rl6jtPofI4X1wSb9Bjra2Xa1Hze34jWrvsX3
-	Qmw1EllBJ+lsegebZB1wKgQ1fJHdw0J50weYdeTywOUEQT2fhEqqaYrlU9do3lm6HZ07ACcl/7w
-	Ys+Rkp6XjViVuN63Lv3iaQmBQDTh0NrYbSnKGLMFkCND7iBCyUVqabhxdL7fkYxynDm1IbISvY1
-	IVtBS1/u++Cy8d+qdR8D8EU86vsrA/gsvKA7py96Jm+K7gf6PLtM3HjRUEetdiI8LU5akGXrM7Q
-	7IRbYXOxSbFsFob67Qn6KJC5u6zl/xv6VsHGCQt/NY0fLMyq5ELqT9ef1IoHVdb/+BzyM/LaWki
-	F7X6JRI++BeYGAVYGuO6hbnZFaF4Hoxdz4Tj03hC0fauvvQhWDY8Bg6z5idf5bJSnOb6bumA3R0
-	JdBcpbSNtTtjY9Q==
-X-Received: by 2002:a05:600c:4ecc:b0:4bd:b9c9:557 with SMTP id 5b1f17b1804b1-4bdcf8d71damr422430195e9.23.1798644786987;
-        Wed, 30 Dec 2026 07:33:06 -0800 (PST)
-Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm51949782f8f.7.2026.12.30.07.33.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:33:06 -0800 (PST)
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: bpf@vger.kernel.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	Swarn Priya <priya13swarn@gmail.com>
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH bpf-next] selftests/bpf: Skip bpf_gotox if the kernel has no indirect jumps
-Date: Wed, 30 Dec 2026 15:45:13 +0000
-Message-ID: <20261230154516.153997-1-a.s.protopopov@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+hoBKA3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03BEC1F000D9;
+	Wed, 30 Dec 2026 15:34:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798644887;
+	bh=VrdolQ7tNGOM2kLdUewpT9xWq06/IxrfXTXHDIO/77g=;
+	h=From:To:Cc:Subject:Date;
+	b=e+hoBKA3cQaq4sOGtJFhM3NiHEIvsp9jDlYmccGGe5DtRikYHt5HutKet86gh9pW1
+	 +3hgufYTmwR6HWG8vQvziUsSRDf3aziU6kv/u1ogQvBkI6cfYR6JRzXgzr6EQBqt4L
+	 BJ9fuTdqDZSWKewi4yRZXuDBckkNNwmVlIJJtvKBl1jiVKQLovufnAFeZ0E7PTKGmC
+	 rYfYNK5rhgiltwoLTF4YROdrog6kqUHU/EbSDMSaN4avL3VIZru5smwmA11cfYg+Hw
+	 frHUnaC+vPZuK6r1NdTjhnz+gYhX5z4+LNrhTa8/9hYXcwzmTgllu2Fc+pjjYUHUpw
+	 eW1NBB63MkuZA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: [PATCH v2 00/26] fprobe: Fix registration, module teardown, locking, and parsing bugs
+Date: Thu, 31 Dec 2026 00:34:43 +0900
+Message-ID: <20261230150245.82233-1-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -105,82 +55,92 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-The bpf_gotox test is skipped if the compiler doesn't support
-indirect jumps. This is the case for clang 21, which the BPF CI uses
-now. But clang 22 and later with -mcpu=v4 emits indirect jumps for
-any arch, while only the x86, arm64, powerpc64 and riscv64 JITs
-support them, and the interpreter doesn't. So, with a newer clang, on
-s390x or with the JIT disabled, the skeleton will fail to load with
--ENOTSUPP, and the test will fail instead of being skipped.
+Hi,
 
-Add a helper, is_gotox_supported(), which checks the arch and that
-the JIT is enabled, and skip the test if it returns false. The helper
-is in testing_helpers.c, so that other tests which use indirect jumps
-can use it too.
+Here is the second version of the fprobe bug-fix, cleanup, and test
+series based on linux-trace/probes/fixes (e9178a55763e).
 
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
----
- .../testing/selftests/bpf/prog_tests/bpf_gotox.c  |  6 ++++++
- tools/testing/selftests/bpf/testing_helpers.c     | 15 +++++++++++++++
- tools/testing/selftests/bpf/testing_helpers.h     |  1 +
- 3 files changed, 22 insertions(+)
+Here is the previous version:
+ https://lore.kernel.org/all/20261229155540.78182-1-mhiramat@kernel.org/
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_gotox.c b/tools/testing/selftests/bpf/prog_tests/bpf_gotox.c
-index 73dc63882b7d..5f8d1ebaca77 100644
---- a/tools/testing/selftests/bpf/prog_tests/bpf_gotox.c
-+++ b/tools/testing/selftests/bpf/prog_tests/bpf_gotox.c
-@@ -489,6 +489,12 @@ void test_bpf_gotox(void)
- 	struct bpf_gotox *skel;
- 	int ret;
- 
-+	if (!is_gotox_supported()) {
-+		printf("%s:SKIP:the kernel doesn't support indirect jumps\n", __func__);
-+		test__skip();
-+		return;
-+	}
-+
- 	skel = bpf_gotox__open();
- 	if (!ASSERT_NEQ(skel, NULL, "bpf_gotox__open"))
- 		return;
-diff --git a/tools/testing/selftests/bpf/testing_helpers.c b/tools/testing/selftests/bpf/testing_helpers.c
-index 1e3e31ac36eb..baf4ff393d35 100644
---- a/tools/testing/selftests/bpf/testing_helpers.c
-+++ b/tools/testing/selftests/bpf/testing_helpers.c
-@@ -546,6 +546,21 @@ bool is_jit_enabled(void)
- 	return enabled;
- }
- 
-+/*
-+ * With clang >= 22 and -mcpu=v4, the compiler emits indirect jumps for any
-+ * architecture, but not every kernel setup supports them. Tests which use
-+ * indirect jumps should be skipped if this function returns false.
-+ */
-+bool is_gotox_supported(void)
-+{
-+#if defined(__x86_64__) || defined(__aarch64__) || defined(__powerpc64__) || \
-+	(defined(__riscv) && __riscv_xlen == 64)
-+	return is_jit_enabled();
-+#else
-+	return false;
-+#endif
-+}
-+
- /*
-  * Whether the kernel accepts a program using more than 512 bytes of stack,
-  * which depends on the JIT in use. Probed once with a program that stores
-diff --git a/tools/testing/selftests/bpf/testing_helpers.h b/tools/testing/selftests/bpf/testing_helpers.h
-index 36a75158495b..f02b57d39960 100644
---- a/tools/testing/selftests/bpf/testing_helpers.h
-+++ b/tools/testing/selftests/bpf/testing_helpers.h
-@@ -61,6 +61,7 @@ struct bpf_insn;
- int get_xlated_program(int fd_prog, struct bpf_insn **buf, __u32 *cnt);
- int testing_prog_flags(void);
- bool is_jit_enabled(void);
-+bool is_gotox_supported(void);
- bool is_large_stack_supported(void);
- int stack_mprotect(void);
- 
+Changes in v2:
+ - [06/26] Update Fixes: tag to ab51e15d535e ("fprobe: Introduce
+   FPROBE_FL_KPROBE_SHARED flag for fprobe").
+ - [08/26] Check READ_ONCE(mod->state) != MODULE_STATE_LIVE in
+   __find_tracepoint_module_cb(), require tuser->tpoint == tpoint
+   before returning *pip/*pmod, and scan only mod->tracepoints_ptrs in
+   tprobe_bind_live_module() (skipping non-tracepoint/tainted modules).
+ - [13/26] Check READ_ONCE(mod->state) != MODULE_STATE_LIVE to avoid
+   pinning MODULE_STATE_UNFORMED modules, and clarify the commit
+   message.
+ - [14/26] Retain fprobe_node_cmp() (marked NOKPROBE_SYMBOL) as
+   obj_cmpfn while using the default seeded jhash2(), avoiding
+   out-of-line memcmp() calls under KASAN/FORTIFY_SOURCE.
+ - [20/26] Replace get_unaligned()/put_unaligned() with word-aligned
+   unsigned long helpers (*stack on 64-bit, stack[0]/stack[1] on
+   32-bit) and add Fixes: 9b053c350a4a (without Cc: stable).
+ - [23/26] Reword "Note:" to "Note that" and add "Return:" so
+   kernel-doc keeps the return description out of a Note section.
+ - [25/26] Reload trace-events-sample while kernel probes stay enabled
+   in add_remove_fprobe_module.tc to surface leaked module filter IPs.
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+Tested on x86_64 QEMU with CONFIG_PROVE_LOCKING=y and CONFIG_LOCKDEP=y
+(KUnit fprobe_test 9/9 PASS; ftracetest *fprobe*.tc and *tprobe*.tc
+11/11 PASS; clean dmesg).
+
+Thank you,
+
+Masami Hiramatsu (Google) (26):
+  fprobe: Guard __module_text_address() with RCU in
+    filter_match_callback()
+  fprobe: Retry get_ips_from_filter() when symbol count grows
+  fprobe: Separate ftrace and fgraph IP lists on module unload
+  fprobe: Skip already-removed nodes in unregister_fprobe_nolock()
+  fprobe: Skip exit handler when entry is skipped by kprobe_running()
+  fprobe: Respect FPROBE_FL_KPROBE_SHARED in exit handler
+  tracing/fprobe: Fix tracepoint_user locking and duplicate registration
+    checks
+  tracing/fprobe: Fix module COMING/LIVE races in tracepoint_user lookup
+  fprobe: Initialize fprobe_ip_table in early_initcall
+  fprobe: Fix 64-bit entry_data_size truncation in fprobe_init()
+  fprobe: Avoid modifying fprobe fields on fprobe_init() failure
+  fprobe: Deduplicate ftrace location addresses on registration
+  fprobe: Pin owning modules in register_fprobe_syms()
+  fprobe: Use default rhashtable hash function
+  tracing/fprobe: Accept %return suffix in
+    trace_fprobe_match_command_head()
+  tracing/fprobe: Reject bare %return target in
+    parse_symbol_and_return()
+  tracing/fprobe: Fix $retval detection in parse_symbol_and_return()
+  fprobe: Annotate concurrent accesses to fp->flags and fp->nmissed
+  fprobe: Annotate concurrent accesses to fp->hlist_array
+  fprobe: Avoid unaligned 64-bit shadow stack header accesses
+  fprobe: Use DIV_ROUND_UP() for SIZE_IN_LONG()
+  tracing/fprobe: Clean up unused macro, stale comment, and arg access
+    ifdef
+  fprobe: Document in-place sorting of @syms in register_fprobe_syms()
+  docs: fprobe: Update shadow stack header size and nmissed description
+  selftests/ftrace: Add fprobe module unload filter leak and syntax
+    tests
+  fprobe: Add KUnit tests for duplicate IPs, entry_data_size, and
+    kprobe-shared exit
+
+ Documentation/trace/fprobe.rst                |  19 +-
+ include/linux/fprobe.h                        |   8 +-
+ kernel/trace/bpf_trace.c                      |   4 +-
+ kernel/trace/fprobe.c                         | 381 ++++++++++++------
+ kernel/trace/trace_fprobe.c                   | 229 ++++++++---
+ lib/tests/test_fprobe.c                       | 132 ++++++
+ .../test.d/dynevent/add_remove_fprobe.tc      |   2 +-
+ .../dynevent/add_remove_fprobe_module.tc      |  47 +++
+ .../test.d/dynevent/fprobe_syntax_errors.tc   |   1 +
+ 9 files changed, 617 insertions(+), 206 deletions(-)
+
+
+base-commit: e9178a55763e745f5508d9c20798f9a9128fd71e
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
