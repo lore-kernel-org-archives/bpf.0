@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798616566;
-	b=Od0wAZDoh+4EHR9pKoXG+2LqUY9KJRBzlFhF8DzS2J4Gb4QexSn1MDEBMlw+Fkw6fEQ2
-	 6wztSIkwMvOIoDrrOmhJbSfoBNNeGp006YE4PD0FViuzOnJYbANMyXBaW5rary0ChFO2u
-	 alEP0Rs+5DNKfxMuWJXd2gIE9x5jn7/SzU55wNGejDFwmgN9vNZR2YGKIgYCU3BTxdIPA
-	 mRJNloNE+eX1eVqBtSvaktI7EeyEYsmmDAqBFBNON5pkPPgZHW/w9nFqYrFFddLlOZJjZ
-	 z1ntDeodCaNzizkagOhEPC+br3ZCurBN3vYOVyxorC7yhjLMdQJcmSu3RKmmomgWusg==
+	t=1798617065;
+	b=eSPdKHCZvzM9chQxkiNaVepaUjo7yR/a4QOCZfKiq6CClEi4T2CPjsVM5wll+G4oVPiW
+	 9+V9BnRJXyE7I+PbSJwR4OGEplBtJ5MDGn6zQp+lU81458riwsi1SAtz8lVihWUHA4AHF
+	 7X13QyG6ZLnXGOeNDW3rJVSlsarTRw16dZdJfYh6ncmVY6M2rK9cMJEVgLz9HojlFV8Yg
+	 yqsfvwSzk9kcUQb626zgF2qJYosghVOymJqCaRQOjYZ4tHG3eTneH8L+SOOtEN9t4Jw6R
+	 bXJAD98vFLlxTgiZzuDQvaOOVdKR4uZaUWDCgXqa7X53aaY3GvFEHoOBrEQr5ImpIEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798616566;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WQw2cWQWTcnmlvorO+/Dp22vkU7FtJuPXLiffBHHmfg=;
-	b=njJyTBjiogs7qqmYDVkq49FjrvGi0TBBbe+lzqxqpHmzvenAAw7tHLS9WdaDZCFn23w/
-	 yxeRz9NQ2frJd77x6Ju+ZOyWKZp2k8XGMcyf9/kKF4PO8Jg7W9WRKfgVmPsGij5XcxzKA
-	 x7SpW3mNMuXQs6SGFHFjpgIwpfwxmbxg2wC3iG5eQrt7+d7r3d7t7RYBXj46lQJz0B4Rs
-	 2xoy3YnI5BW1M59urtwfTug1f0quqGoaMYwzfoS+Clog72yJ9y7w0ZvDEs3e4DPtTLRi7
-	 yTYXz77ojmu/xgbOdz1Og3NKm8q3I96yQUiIyMIakHYX79dKsZJMVloSe2SfELrQL4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617065;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ds2LsNRHZssbMcUmVGq8xeE855mGIVhoQfbar9uoLH4=;
+	b=Jxo/hzGAMUWC2jac2Of/hLXvuLADmPOOG/IHF+nel++QoAmERDNzER5ykqbJ9ZJCmvfN
+	 cmPYaP2aoGgA0y7TgZrANHDzWeMUbld8m4FucbVnf6ZaVlKviZyG1DjKLSAtuWP4G2wQg
+	 /Sw0w0Qz95CdGnOjSU1jFArkMF1lj+VIsc5Zu0CguXhqDz9pjn36CX7/8iGmuworkvbhu
+	 RGqQQ6baGk0bGfF1r9DAncagX1dCyxHfoINgcfpej6//2aiC2xWji+fpwbPZqqzdK7ToC
+	 hiTKRdnxe+uDI67gYcnq2XovS+Dxu0UhZq2u5agi1Ufyi4nlxxhO6eKQWnS1nK/Y72A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPPz4O1W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467FA606A31F;
-	Wed, 30 Dec 2026 07:42:46 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=jABWCWHK;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96EA2606A31F;
+	Wed, 30 Dec 2026 07:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96EA2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPPz4O1W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E769D1F000D9;
-	Wed, 30 Dec 2026 07:42:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798616566;
-	bh=WQw2cWQWTcnmlvorO+/Dp22vkU7FtJuPXLiffBHHmfg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cPPz4O1WDPL7vPkl5cjwjlPO91DSOzJuKwZ7wdJ8re4g/25oxEVH/tiaHZwITpn0y
-	 93nrRV7RXeFP+Wckmr9V1C6BKvaPMItzrh4+syDFSpYZ8vLVe+hfFRniU+Z0oHfc1X
-	 2QVal+8OAnHQzQiAAjGESRFV2BQroOFL4Wd4PoLWZjdov4kp11BZeVQwbF8CP6FGN5
-	 62grZsuCEwKaMyfBoVFXX+0KAXaj89MbVyeorzEHRx0qpx3ONUl3zXYu+nMSn3qHMa
-	 jZlo9aAIU+sAha9LUC49m/Qedr1WAJKMLWUNwGAI1n0+iCF6NLjdB1sHWzAkzDT1bI
-	 3qyVxk7E488Sg==
-Message-ID: <sashiko-outbox-292441@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v10 2/2] net: stmmac: fix MAC safety IRQ storm
- before handler registration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261229-stmmac-safety-fixes-v10-2-c83c5d9a2db0@oss.qualcomm.com>
-References: <20261229-stmmac-safety-fixes-v10-0-c83c5d9a2db0@oss.qualcomm.com>
- <20261229-stmmac-safety-fixes-v10-2-c83c5d9a2db0@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=jABWCWHK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=jABWCWHKaFDBKcXriCWPNOYW4Wja1GAfGC6Q5FvBLvj8AW01Dnfl46APa/sxKZlqDGHz68V6nEZBF
+	 RFh6LIfnjOu9cbxkDGXCdtKNByznyci/4S7jcWNKpOQYyHI8TPxWs3F9bNqxB26j9jS+M55ZrUoIeh
+	 mTcBl7t86VkWmI88=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b34b7e4e64-2ad69;
+	Wed, 30 Dec 2026 15:51:00 +0800 (CST)
+X-RM-TRANSID:2ee86b34b7e4e64-2ad69
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from [198.18.0.19] (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b34b7e26f1-8aa42;
+	Wed, 30 Dec 2026 15:51:00 +0800 (CST)
+X-RM-TRANSID:2ee36b34b7e26f1-8aa42
+From: Xia Yan <yanxia@cmss.chinamobile.com>
+To: bpf@vger.kernel.org, Quentin Monnet <qmo@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, "Daniel T. Lee" <danieltimlee@gmail.com>, Gyutae Bae <gyutae.bae@navercorp.com>, Siwan Kim <siwan.kim@navercorp.com>, Tianyi Chen <hi@tychen.cc>, yana06070@163.com
+Subject: [PATCH bpf-next 2/3] bpftool: Add 'before' and 'after' to TCX attach
+In-Reply-To: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
+References: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
+Date: Wed, 30 Dec 2026 15:50:58 +0800
+Message-ID: <20261230075058.e221eceb261d1f51.tcx@cmss.chinamobile.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,201 +69,335 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 07:42:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] net: stmmac: XDP reload cycles safety IRQs and races with
-  mac_link_up()
-- [Medium] net: stmmac: unsynchronized safety status drain races with
-  safety ISR
-- [Medium] net: stmmac: dwxgmac3_safety_feat_config() omits BIT(5) in
-  ECC disable mask
-- [Medium] net: stmmac: __stmmac_open() runs phylink_start() before
-  enabling NAPI/DMA IRQ
---
+If a classifier sets skb->mark and the next program returns TCX_PASS,
+a counter keyed by that mark has to run between the two. bpftool can
+only prepend or append it today.
 
-commit f4bddc2b5935222930d31a1a0995db1f950bdaa9
-Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Add "before id PROG_ID" and "after id PROG_ID" to "bpftool net attach"
+for tcx_ingress and tcx_egress. Pass the reference program's ID in
+relative_id to bpf_prog_attach_opts() with BPF_F_BEFORE or BPF_F_AFTER.
+The reference program can be attached through a BPF link. If the
+program is missing from the selected chain, the command fails
+without changing the chain.
 
-net: stmmac: fix MAC safety IRQ storm before handler registration
+Reject a zero reference ID since it would select the head or tail
+of the chain. Check the range before converting to u32 so that a
+truncated ID can't select a different program.
 
-This commit disables and drains the FuSa safety checkers during
-stmmac_hw_setup() and stmmac_mac_link_down(), re-enables them in
-stmmac_mac_link_up(), and moves phylink_start() after
-stmmac_request_irq() in __stmmac_open().
+Link: https://lore.kernel.org/bpf/545a9978-41fb-485b-8ad8-fe759322d4a4@iogearbox.net/
+Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
+---
+ .../bpf/bpftool/Documentation/bpftool-net.rst |  44 +++++--
+ tools/bpf/bpftool/bash-completion/bpftool     |  18 ++-
+ tools/bpf/bpftool/net.c                       | 113 +++++++++++-------
+ 3 files changed, 123 insertions(+), 52 deletions(-)
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
-/ethernet/stmicro/stmmac/dwxgmac2.h
-> index 0107c15e1d390..331f5eb92ed4c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -279,6 +279,13 @@
->  #define XGMAC_ADDR			GENMASK(9, 0)
->  #define XGMAC_MTL_RXP_IACC_DATA		0x000010b4
->  #define XGMAC_MTL_ECC_CONTROL		0x000010c0
-> +#define XGMAC_MTL_ECC_CONTROL_MTXED	BIT(0)   /* MTL Tx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXED	BIT(1)   /* MTL Rx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MGCLED	BIT(2)   /* MTL GCL ECC Checker Dis=
-able */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXPED	BIT(3)   /* MTL Rx Parser ECC Check=
-er Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_TSOED	BIT(4)   /* TSO Memory ECC Checker D=
-isable */
-> +#define XGMAC_MTL_ECC_CONTROL_HDMAED	BIT(6)   /* HDMA ECC Checker Disabl=
-e */
-> +#define XGMAC_MTL_ECC_CONTROL_RXFED	BIT(16)  /* MAC RXF Memory ECC Check=
-er Disable */
->  #define XGMAC_MTL_SAFETY_INT_STATUS	0x000010c4
->  #define XGMAC_MEUIS			BIT(1)
->  #define XGMAC_MECIS			BIT(0)
+diff --git a/tools/bpf/bpftool/Documentation/bpftool-net.rst b/tools/bpf/bpftool/Documentation/bpftool-net.rst
+index 22da07087e42..18df03854d56 100644
+--- a/tools/bpf/bpftool/Documentation/bpftool-net.rst
++++ b/tools/bpf/bpftool/Documentation/bpftool-net.rst
+@@ -24,12 +24,14 @@ NET COMMANDS
+ ============
+ 
+ | **bpftool** **net** { **show** | **list** } [ **dev** *NAME* ]
+-| **bpftool** **net attach** *ATTACH_TYPE* *PROG* **dev** *NAME* [ **overwrite** | **prepend** ]
++| **bpftool** **net attach** *ATTACH_TYPE* *PROG* **dev** *NAME* [*ATTACH_OPT*]
+ | **bpftool** **net detach** *ATTACH_TYPE* **dev** *NAME*
+ | **bpftool** **net help**
+ |
+ | *PROG* := { **id** *PROG_ID* | **pinned** *FILE* | **tag** *PROG_TAG* | **name** *PROG_NAME* }
+ | *ATTACH_TYPE* := { **xdp** | **xdpgeneric** | **xdpdrv** | **xdpoffload** | **tcx_ingress** | **tcx_egress** }
++| *ATTACH_OPT* := { **overwrite** | **prepend** |
++|     { **before** | **after** } **id** *PROG_ID* }
+ 
+ DESCRIPTION
+ ===========
+@@ -58,7 +60,7 @@ bpftool net { show | list } [ dev *NAME* ]
+     then all bpf programs attached to non clsact qdiscs, and finally all bpf
+     programs attached to root and clsact qdisc.
+ 
+-bpftool net attach *ATTACH_TYPE* *PROG* dev *NAME* [ overwrite | prepend ]
++bpftool net attach *ATTACH_TYPE* *PROG* dev *NAME* [*ATTACH_OPT*]
+     Attach bpf program *PROG* to network interface *NAME* with type specified
+     by *ATTACH_TYPE*.
+ 
+@@ -74,15 +76,23 @@ bpftool net attach *ATTACH_TYPE* *PROG* dev *NAME* [ overwrite | prepend ]
+     **xdpoffload**), the **overwrite** option can be used to replace a
+     previously attached bpf program.
+ 
+-    For **tcx_ingress** and **tcx_egress** attach types, the **prepend** option
+-    can be used to attach the program at the beginning of the chain instead of
+-    at the end.
++    For **tcx_ingress** and **tcx_egress**, the program is appended to the
++    chain by default. Use **prepend** to insert it at the beginning.
++    Use **before id** *PROG_ID* or **after id** *PROG_ID* to insert it
++    immediately before or after another program in the same chain.
++    Use the nonzero **prog_id** shown by **bpftool net show dev** *NAME*
++    for the same interface and direction, even when a **link_id** is also
++    shown. If the reference program is absent from this chain, the command
++    fails without attaching *PROG*.
+ 
+ bpftool net detach *ATTACH_TYPE* dev *NAME*
+     Detach bpf program attached to network interface *NAME* with type specified
+     by *ATTACH_TYPE*. To detach bpf program, same *ATTACH_TYPE* previously used
+     for attach must be specified.
+ 
++    For TCX, this command targets the last program in the chain and fails
++    if that program is attached through a BPF link.
++
+ bpftool net help
+     Print short help message.
+ 
+@@ -186,6 +196,21 @@ EXAMPLES
+ 
+       xdp:
+ 
++Start with an empty TCX ingress chain on **lo**. Attach a single program
++and detach it.
++
++|
++| **# bpftool net attach tcx_ingress name tc_prog dev lo**
++| **# bpftool net detach tcx_ingress dev lo**
++| **# bpftool net**
++|
++
++::
++
++      tc:
++
++Attach two programs to the empty chain and insert a third between them.
++
+ |
+ | **# bpftool net attach tcx_ingress name tc_prog dev lo**
+ | **# bpftool net**
+@@ -208,11 +233,16 @@ EXAMPLES
+       lo(1) tcx/ingress tc_prog prog_id 29
+ 
+ |
+-| **# bpftool net attach tcx_ingress name tc_prog dev lo**
+-| **# bpftool net detach tcx_ingress dev lo**
++| **# bpftool net attach tcx_ingress name tc_prog3 dev lo before id 29**
+ | **# bpftool net**
+ |
+ 
+ ::
+ 
+       tc:
++      lo(1) tcx/ingress tc_prog2 prog_id 30
++      lo(1) tcx/ingress tc_prog3 prog_id 31
++      lo(1) tcx/ingress tc_prog prog_id 29
++
++In this chain, **bpftool net detach** would remove program 29 and leave
++programs 30 and 31 attached.
+diff --git a/tools/bpf/bpftool/bash-completion/bpftool b/tools/bpf/bpftool/bash-completion/bpftool
+index a28af31937ad..8dbe74cb621b 100644
+--- a/tools/bpf/bpftool/bash-completion/bpftool
++++ b/tools/bpf/bpftool/bash-completion/bpftool
+@@ -1155,7 +1155,11 @@ _bpftool()
+                         8)
+                             case ${words[3]} in
+                                 tcx_ingress|tcx_egress)
+-                                    _bpftool_once_attr 'prepend'
++                                    local opt
++                                    for opt in prepend before after; do
++                                        [[ $opt == "$cur"* ]] &&
++                                            COMPREPLY+=("$opt")
++                                    done
+                                     ;;
+                                 *)
+                                     _bpftool_once_attr 'overwrite'
+@@ -1163,6 +1167,18 @@ _bpftool()
+                             esac
+                             return 0
+                             ;;
++                        9|10)
++                            [[ ${words[3]} == tcx_ingress ||
++                               ${words[3]} == tcx_egress ]] || return 0
++                            [[ ${words[8]} == before ||
++                               ${words[8]} == after ]] || return 0
++                            if [[ $cword -eq 9 ]]; then
++                                [[ id == "$cur"* ]] && COMPREPLY=(id)
++                            elif [[ $prev == id ]]; then
++                                _bpftool_get_prog_ids
++                            fi
++                            return 0
++                            ;;
+                     esac
+                     ;;
+                 detach)
+diff --git a/tools/bpf/bpftool/net.c b/tools/bpf/bpftool/net.c
+index 24cdf3bb5b92..9801d3bf6ec3 100644
+--- a/tools/bpf/bpftool/net.c
++++ b/tools/bpf/bpftool/net.c
+@@ -4,8 +4,10 @@
+ #ifndef _GNU_SOURCE
+ #define _GNU_SOURCE
+ #endif
++#include <ctype.h>
+ #include <errno.h>
+ #include <fcntl.h>
++#include <stdint.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <time.h>
+@@ -669,17 +671,54 @@ static int get_tcx_type(enum net_attach_type attach_type)
+ 	}
+ }
+ 
+-static int do_attach_tcx(int progfd, enum net_attach_type attach_type, int ifindex, bool prepend)
++static int parse_tcx_opts(int argc, char **argv,
++			  struct bpf_prog_attach_opts *opts)
+ {
+-	int type = get_tcx_type(attach_type);
++	unsigned long id;
++	char *end;
++
++	if (!argc)
++		return 0;
++
++	if (is_prefix(*argv, "prepend")) {
++		if (argc != 1) {
++			p_err("unexpected argument: '%s'", argv[1]);
++			return -EINVAL;
++		}
++		opts->flags = BPF_F_BEFORE;
++		return 0;
++	}
++
++	if (is_prefix(*argv, "before")) {
++		opts->flags = BPF_F_BEFORE;
++	} else if (is_prefix(*argv, "after")) {
++		opts->flags = BPF_F_AFTER;
++	} else {
++		p_err("expected 'prepend', 'before' or 'after', got: '%s'",
++		      *argv);
++		return -EINVAL;
++	}
++
++	if (argc < 3 || !*argv[1] || !is_prefix(argv[1], "id")) {
++		p_err("expected 'id PROG_ID' after '%s'", *argv);
++		return -EINVAL;
++	}
++	if (argc > 3) {
++		p_err("unexpected argument: '%s'", argv[3]);
++		return -EINVAL;
++	}
+ 
+-	if (prepend) {
+-		LIBBPF_OPTS(bpf_prog_attach_opts, opts,
+-			.flags = BPF_F_BEFORE
+-		);
+-		return bpf_prog_attach_opts(progfd, ifindex, type, &opts);
++	/* A zero relative_id would select the head or tail instead. */
++	errno = 0;
++	id = strtoul(argv[2], &end, 0);
++	if (errno || *end || !isdigit((unsigned char)argv[2][0]) ||
++	    !id || id > UINT32_MAX) {
++		p_err("invalid program ID: '%s'", argv[2]);
++		return -EINVAL;
+ 	}
+-	return bpf_prog_attach(progfd, ifindex, type, 0);
++
++	opts->relative_id = id;
++	return 0;
+ }
+ 
+ static int do_detach_tcx(int targetfd, enum net_attach_type attach_type)
+@@ -693,8 +732,6 @@ static int do_attach(int argc, char **argv)
+ {
+ 	enum net_attach_type attach_type;
+ 	int progfd, ifindex, err = 0;
+-	bool overwrite = false;
+-	bool prepend = false;
+ 
+ 	/* parse attach args */
+ 	if (!REQ_ARGS(5))
+@@ -722,27 +759,14 @@ static int do_attach(int argc, char **argv)
+ 		err = -EINVAL;
+ 		goto cleanup;
+ 	}
+-	if (argc) {
+-		if (is_prefix(*argv, "overwrite")) {
+-			if (attach_type != NET_ATTACH_TYPE_XDP &&
+-			    attach_type != NET_ATTACH_TYPE_XDP_GENERIC &&
+-			    attach_type != NET_ATTACH_TYPE_XDP_DRIVER &&
+-			    attach_type != NET_ATTACH_TYPE_XDP_OFFLOAD) {
+-				p_err("'overwrite' is only supported for xdp types");
+-				err = -EINVAL;
+-				goto cleanup;
+-			}
+-			overwrite = true;
+-		} else if (is_prefix(*argv, "prepend")) {
+-			if (attach_type != NET_ATTACH_TYPE_TCX_INGRESS &&
+-			    attach_type != NET_ATTACH_TYPE_TCX_EGRESS) {
+-				p_err("'prepend' is only supported for tcx_ingress/tcx_egress");
+-				err = -EINVAL;
+-				goto cleanup;
+-			}
+-			prepend = true;
+-		} else {
+-			p_err("expected 'overwrite' or 'prepend', got: '%s'?", *argv);
++
++	switch (attach_type) {
++	case NET_ATTACH_TYPE_XDP:
++	case NET_ATTACH_TYPE_XDP_GENERIC:
++	case NET_ATTACH_TYPE_XDP_DRIVER:
++	case NET_ATTACH_TYPE_XDP_OFFLOAD:
++		if (argc && !is_prefix(*argv, "overwrite")) {
++			p_err("expected 'overwrite', got: '%s'", *argv);
+ 			err = -EINVAL;
+ 			goto cleanup;
+ 		}
+@@ -751,21 +775,20 @@ static int do_attach(int argc, char **argv)
+ 			err = -EINVAL;
+ 			goto cleanup;
+ 		}
+-	}
+-
+-	switch (attach_type) {
+-	/* attach xdp prog */
+-	case NET_ATTACH_TYPE_XDP:
+-	case NET_ATTACH_TYPE_XDP_GENERIC:
+-	case NET_ATTACH_TYPE_XDP_DRIVER:
+-	case NET_ATTACH_TYPE_XDP_OFFLOAD:
+-		err = do_attach_detach_xdp(progfd, attach_type, ifindex, overwrite);
++		err = do_attach_detach_xdp(progfd, attach_type, ifindex,
++					   argc == 1);
+ 		break;
+-	/* attach tcx prog */
+ 	case NET_ATTACH_TYPE_TCX_INGRESS:
+-	case NET_ATTACH_TYPE_TCX_EGRESS:
+-		err = do_attach_tcx(progfd, attach_type, ifindex, prepend);
++	case NET_ATTACH_TYPE_TCX_EGRESS: {
++		LIBBPF_OPTS(bpf_prog_attach_opts, opts);
++
++		err = parse_tcx_opts(argc, argv, &opts);
++		if (err)
++			goto cleanup;
++		err = bpf_prog_attach_opts(progfd, ifindex,
++					   get_tcx_type(attach_type), &opts);
+ 		break;
++	}
+ 	default:
+ 		break;
+ 	}
+@@ -1021,13 +1044,15 @@ static int do_help(int argc, char **argv)
+ 
+ 	fprintf(stderr,
+ 		"Usage: %1$s %2$s { show | list } [dev <devname>]\n"
+-		"       %1$s %2$s attach ATTACH_TYPE PROG dev <devname> [ overwrite | prepend ]\n"
++		"       %1$s %2$s attach ATTACH_TYPE PROG dev <devname> [ ATTACH_OPT ]\n"
+ 		"       %1$s %2$s detach ATTACH_TYPE dev <devname>\n"
+ 		"       %1$s %2$s help\n"
+ 		"\n"
+ 		"       " HELP_SPEC_PROGRAM "\n"
+ 		"       ATTACH_TYPE := { xdp | xdpgeneric | xdpdrv | xdpoffload | tcx_ingress\n"
+ 		"                        | tcx_egress }\n"
++		"       ATTACH_OPT := { overwrite | prepend |\n"
++		"                       { before | after } id PROG_ID }\n"
+ 		"       " HELP_SPEC_OPTIONS " }\n"
+ 		"\n"
+ 		"Note: Only xdp, tcx, tc, netkit, flow_dissector and netfilter attachments\n"
 
-[Severity: Medium]
-Should BIT(5) of XGMAC_MTL_ECC_CONTROL also be set on the disable path
-in dwxgmac3_safety_feat_config() to disable the DMA Descriptor Cache
-ECC checker?
 
-dwxgmac3_safety_feat_config() enables XGMAC_DCEIE right after
-XGMAC_TCEIE, and dwxgmac3_dma_errors[] handles DCES/DAMS/DUES right
-after the TSO errors, which mirrors the BIT(5) gap between TSOED and
-HDMAED.  If BIT(5) controls DCACHE ECC on XGMAC3 cores synthesized with
-it, leaving it cleared keeps that checker active during
-stmmac_hw_setup() and stmmac_mac_link_down(), so an uncorrectable
-DCACHE error can still assert the safety IRQ before stmmac_request_irq()
-or while the link is down.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 725479c0fdc67..77468002d6e05 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
->  static void stmmac_mac_link_down(struct phylink_config *config,
->  				 unsigned int mode, phy_interface_t interface)
->  {
->  	struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev));
-> =20
->  	stmmac_mac_set(priv, priv->ioaddr, false);
-> +
-> +	stmmac_safety_feat_configuration(priv, false);
-> +
->  	if (priv->dma_cap.eee)
->  		stmmac_set_eee_pls(priv, priv->hw, false);
-
-[Severity: Medium]
-Can the write-1-to-clear status drain in dwmac5_safety_feat_config() and
-dwxgmac3_safety_feat_config() race with the safety ISR while IRQs are
-still registered?
-
-CPU0 (kworker / close)            CPU1 (<hardirq>)
-stmmac_mac_link_down()            stmmac_safety_interrupt()
-  stmmac_safety_feat_...()          stmmac_safety_feat_irq_status()
-                                      readl(MTL_SAFETY_INT_STATUS)
-    writel(v, MTL_ECC_INT_STATUS)       /* uncorrectable bit set */
-                                      handle_mtl_err()
-                                        readl(MTL_ECC_INT_STATUS) =3D=3D 0
-                                      return ret |=3D !corr
-                                    stmmac_global_err()  <-- reset
-
-When this happens during __stmmac_release() -> phylink_stop() ->
-stmmac_mac_link_down() (before stmmac_free_irq()), stmmac_global_err()
-schedules stmmac_reset_subtask(), which unconditionally calls
-dev_close() and dev_open() after rtnl_unlock() and reopens a closed
-interface with no error logs or priv->sstats counters.
-
-In the reverse ordering, draining a latched uncorrectable fault before
-the ISR reads the summary register silently drops the error without
-logging or recovery.  Also, returning from stmmac_mac_link_down()
-without synchronize_irq() lets an in-flight safety ISR keep accessing
-safety MMIO registers after stmmac_suspend() gates clocks.
-
-Serializing the status drain against the safety ISR with an IRQ-safe
-spinlock and calling synchronize_irq() after disabling would close
-these races.
-
-> @@ -1190,6 +1218,8 @@ static void stmmac_mac_link_up(struct phylink_confi=
-g *config,
->  				   phy_modes(interface), speed, ERR_PTR(ret));
->  	}
-> =20
-> +	stmmac_safety_feat_configuration(priv, true);
-> +
->  	stmmac_mac_set(priv, priv->ioaddr, true);
->  	if (priv->dma_cap.eee)
->  		stmmac_set_eee_pls(priv, priv->hw, true);
-
-[Severity: Medium]
-Can stmmac_mac_link_up() race with stmmac_xdp_set_prog() and re-arm the
-safety checkers while no safety IRQ handler is registered?
-
-phylink_resolve() invokes stmmac_mac_link_up() without holding
-rtnl_lock(), whereas stmmac_xdp_set_prog() cycles stmmac_xdp_release()
-and stmmac_xdp_open() under rtnl_lock() without stopping phylink:
-
-CPU0 (rtnl_lock)                  CPU1 (phylink_resolve)
-stmmac_xdp_set_prog()
-  stmmac_xdp_release()
-    stmmac_free_irq(...)
-                                  stmmac_mac_link_up()
-                                    stmmac_safety_feat_configuration(true)
-                                      <-- armed with no IRQ handler
-  stmmac_xdp_open()
-    stmmac_request_irq()
-
-Even if the link was down before XDP reconfiguration started, a link-up
-in that window enables the safety checkers while the safety IRQ is
-unregistered, and stmmac_xdp_open() then calls stmmac_request_irq()
-without masking or draining safety status first.
-
-[ ... ]
-
-> @@ -4301,14 +4316,14 @@ static int __stmmac_open(struct net_device *dev,
-> =20
->  	stmmac_init_coalesce(priv);
-> =20
-> -	phylink_start(priv->phylink);
-> -
-> -	stmmac_vlan_restore(priv);
-> -
->  	ret =3D stmmac_request_irq(dev);
->  	if (ret)
->  		goto irq_error;
-> =20
-> +	phylink_start(priv->phylink);
-> +
-> +	stmmac_vlan_restore(priv);
-> +
->  	stmmac_enable_all_queues(priv);
->  	netif_tx_start_all_queues(priv->dev);
->  	stmmac_enable_all_dma_irq(priv);
-
-[Severity: Medium]
-Can moving stmmac_request_irq() ahead of phylink_start() and
-stmmac_vlan_restore() lose RX interrupts on legacy GMAC, MAC100,
-Loongson, and sun8i controllers in single-IRQ mode?
-
-phylink_start() and stmmac_vlan_restore() perform sleeping MDIO
-operations and enable integrated PCS interrupts while NAPI and DMA
-interrupts are still disabled.  If any interrupt fires on dev->irq
-during that window (from a shared IRQ, integrated PCS, or EEE LPI),
-stmmac_interrupt() invokes dwmac_dma_interrupt() (or the Loongson/sun8i
-equivalent), which unconditionally clears DMA_STATUS_RI even when
-DMA_INTR_ENA_RIE or NAPI is disabled.  If incoming traffic fills the RX
-ring during this window, RX reception can wedge permanently as
-described in 087a7b944c5d ("net: stmmac: only enable DMA interrupts
-when ready").
-
-Calling stmmac_vlan_restore() before stmmac_request_irq() and moving
-phylink_start() after stmmac_enable_all_dma_irq() (matching
-stmmac_resume()) keeps phylink_start() after stmmac_request_irq()
-without widening this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-stmmac-saf=
-ety-fixes-v10-0-c83c5d9a2db0@oss.qualcomm.com?part=3D2
