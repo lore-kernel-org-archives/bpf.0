@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798623716;
-	b=SCy7suasaOECl0iCbBaE2hEbDNGyd/Lkouc8LDPOIJes3Ag9zpCPb1sjdXNvtGqcnbkY
-	 uK7XyZB0G8ijDisaVGBn1PKtGChFJxrCdaaV5M/AffsfPU9SmdkPeLBN2nuZVZH4TfsVd
-	 Am8M0QivNh8XMDBetT6vgFkn5WSRowoJLld21EbO6Y3syC1zNu8ugFAB3MvTkQO9GijW0
-	 pJr0bIxhSs/VONrCVWE4FhtlpSQMnwwKFvVwIL27LGIYw8EMJt6meHX09BkCvAYZsxPX2
-	 nkHqM9JJbstIMDOJGbaJNzWQJEzc1f2WP+EJfSplf+ACwBEKGUHiEqeoSTqtqBjL5fA==
+	b=4qELR551LdVCvxw+GrTCgrrcmrurt/U7M8Pa9NsiKRudGyM1iJU7Hcu1ab/HAK2IIATu
+	 0neHWpjM4IKOeH17drZ2Er4BZ1mauD4Dk0Ms3yptlr6IPcm3XFI+sJ3bMMO7Qr2aE+v8x
+	 phMsGZ3hIVk3wDf+1BAgF5pf3P5B0pnB8yqs8yLhSpcUYCw5NJEJ2fLvOqvlOirURaBMy
+	 nJ72SA/8sK91g6EkURobIKBt9Zqoq6Q11dVMBXitkudXMBszFLAqO74UmPJUu/z5Udrwr
+	 FNKYoAPcC9dYLHHyTbbU+tJcycXD3vUJbmBj7N2n4N2clkVDiaGrP9JyQva96vCzzQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798623716;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FCJ6SH5gh8R77LeXepZ1bSkTQdOXwJQ8cOgGYIOF2kQ=;
-	b=C0hACoBsQGgzIQZNh8OrxSpgfHU00aK/GavCCLHgShMpVWvF8y0Hky8hsdFfSfz6/Di8
-	 h4EyYSzCadGPiuMTcf2r+YpOhJwKN66MbQv+O5LGcHghrBkA5FviJ+NAzxCl9AwShTyA6
-	 TA+FAj+kWTslefL8edY7U6altaK5DdVy1R+cgSDGrNWYi1+bIZl01D6psyjnrRswQr8rb
-	 lNQ74wqRdY1ID1Vahyw0YrQyhNhLY+GXJG/Qq69+QcxX2wjtEXB0GofIvxoociXMGYbGC
-	 IusqdlyFSqzptMrvPqZ6oZST3uQqBXUw73YnihQkIXR2Oqm+Z5V86rPPV3PYH0ZFgCA==
+	bh=TEy7Hx897FkfZD0EU4IA5Dl02FR0U9OR/O9QlqkU7Jg=;
+	b=3kB8I1LXJbYoECywvKBxALRJ0Cq3lCvrdyD5gK5ZKdCpLSzU8puAzzNr2GXU5s2NswzO
+	 VtJrEwkd+7nIIMaBW83P6ijnxSw9CoFw5qce/2o+Byzc0+irBDMUKT5VXJONIqfHU+SGu
+	 wrkvUtXon2vcq8dj0c4nB/RJFkjStFcXRfmJ7MNSatX35YJDdn2jjoxyKRDzNHC5phTwB
+	 Z9zkpDL5S6RPI7ceCQEKjzrRkAdR6U1Shv9Pr3j862LBp+PMpPeXs0Xi4Rnq5UWc0IzWU
+	 Ykj0JkGu9IXqNdDsewcOaUqKu4Fwyc5+v0ydnvQFvBO8tKeY7g20DzQk1khCA1LM8tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDjiiRHZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDA2DXy7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E57B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB4A606A683
 	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 09:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDjiiRHZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F401F000D9;
-	Wed, 30 Dec 2026 09:41:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDA2DXy7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 561031F000DB;
+	Wed, 30 Dec 2026 09:41:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798623715;
-	bh=FCJ6SH5gh8R77LeXepZ1bSkTQdOXwJQ8cOgGYIOF2kQ=;
+	s=k20260515; t=1798623716;
+	bh=TEy7Hx897FkfZD0EU4IA5Dl02FR0U9OR/O9QlqkU7Jg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YDjiiRHZXYkuXTkJ8pQN+5MRM+nV+fUCbS42QHpdhe97VkhIEt+sdKZWBRlz5A2hk
-	 1RwcameEEryMw7rmyxVTZjhHVeZULUQwJEKgZ4LgmDU6Jt5hxc/vFUTvIulHy2WJOm
-	 RNo4MP0471tBUfnYqQDL5EaIncb6uQI9Nk6KxIIF7DgARTpDjIsk3JqnWJ5Sq5qKkY
-	 9ummlycZS1yYLFoNuQU9MCKysHFpMNpe7RsyWC5nfqnPVN0+kf++9a3S7V/5/lLrXk
-	 EKjIi8fG5CAkK52trhbcj1St15IeNIGzuE84901IHkh2mgyT3oHEA7rrm9NWVLnkWq
-	 sd2x6tW5sQxLQ==
-Message-ID: <sashiko-outbox-292627@kernel.org>
+	b=KDA2DXy7iklyFq10GslyV6sItwSSDPLOyeNu/Lc521dCNf+VDX80G+qLagPHpV5Jr
+	 z+FxKf0AIPeWaHVaXNRqIb3D0IiW/LjLOBTTgfFBDeMn2bUsvMa1Sr3Hd8e9RLdWk6
+	 VUiL0RkAskMo1gIphctyAz2S4hTDhMfqfLTbLHSCB4VRjelvQBfdMQhVkiw9+Kh/WD
+	 +enIn5PMpuTVJpSUupEQFX6s6j1jNCa1VdNHSEeLJQ8AZHFooyoe4b9+Aq60bFkni6
+	 XF7Fnb+LesB4Cz6suBb6oPkdlfTDWouWIaVg7i3TCkIwGwFai2GmIVlxTDvha2YA5O
+	 LGeneQl03OAmg==
+Message-ID: <sashiko-outbox-292628@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v11 5/6] selftests/bpf: add xdp_shrink_frags
+Subject: Re: [PATCH net v11 6/6] selftests/bpf: Grow test_run and generic
+ XDP frags after a test run
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Slawomir Stepien" <sst@poczta.fm>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261229094117.425334-6-sst@poczta.fm>
+In-Reply-To: <20261229094117.425334-7-sst@poczta.fm>
 References: <20261229094117.425334-1-sst@poczta.fm>
- <20261229094117.425334-6-sst@poczta.fm>
+ <20261229094117.425334-7-sst@poczta.fm>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -60,130 +61,67 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:41:55 +0000
+Date: Wed, 30 Dec 2026 09:41:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] selftests/bpf: run_subtest() executes subtests before checking
-  taint bits
-- [Low] selftests/bpf: test_tun() lacks error branch on writev() failure
-- [Low] selftests/bpf: unconditional 6s ping stall in
-  serial_test_xdp_shrink_frags()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/bpf: silent test__skip() calls in new xdp_adjust_tail
+  subtests
 --
 
-commit 0d1c44366af696ce4f488c3e02a1eb4bcbdc857e
-Author: Jiayuan Chen <jiayuan.chen@linux.dev>
+commit c75bec12779b4abaac866d3026532090c8372ee7
+Author: Slawomir Stepien <sst@poczta.fm>
 
-selftests/bpf: add xdp_shrink_frags
+selftests/bpf: Grow test_run and generic XDP frags after a test run
 
-This commit adds a serial BPF selftest that attaches an xdp.frags program
-shrinking a full fragment on tun and veth paths, checking that
-bpf_xdp_adjust_tail() does not trigger TAINT_BAD_PAGE or TAINT_WARN.
+This commit adds two xdp_adjust_tail subtests to verify frag_size handling
+for test_run with ingress_ifindex set and for generic XDP on lo after a
+test run.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c b/=
-tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c
-> new file mode 100644
-> index 0000000000000..89802e77559c4
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c
+> diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c b/t=
+ools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
+> index 43264347e7d77..c7c803fd9241e 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/xdp_adjust_tail.c
 
 [ ... ]
 
-> +static void run_subtest(void (*fn)(struct xdp_shrink_frags *skel),
-> +			struct xdp_shrink_frags *skel)
+> @@ -355,6 +359,135 @@ static void test_xdp_adjust_frags_tail_grow_64k(voi=
+d)
+
+[ ... ]
+
+> +static void test_xdp_adjust_frags_tail_grow_ingress_ifindex(void)
 > +{
-> +	unsigned long before, after;
-> +
-> +	if (getpagesize() !=3D PAGE_SIZE_4K) {
-> +		printf("%s:SKIP: the packets only leave a frag on 4K pages\n",
-> +		       __func__);
+
+[ ... ]
+
+> +	if (getpagesize() !=3D 4096) {
 > +		test__skip();
 > +		return;
 > +	}
-> +
-> +	if (read_taint(&before)) {
-> +		printf("%s:SKIP: cannot read /proc/sys/kernel/tainted\n",
-> +		       __func__);
-> +		test__skip();
-> +		return;
-> +	}
-> +
-> +	skel->bss->frags_shrunk =3D 0;
-> +
-> +	fn(skel);
-> +
-> +	if (before & TAINT_CHECKED) {
-> +		printf("%s:SKIP: TAINT_BAD_PAGE or TAINT_WARN was set already\n",
-> +		       __func__);
+
+[ ... ]
+
+> +static void test_xdp_adjust_frags_tail_grow_lo_after_test_run(void)
+> +{
+
+[ ... ]
+
+> +	/* larger than the head generic XDP copies the packet into */
+> +	len =3D getpagesize() + 500;
+> +	if (len > (int)sizeof(payload)) {
 > +		test__skip();
 > +		return;
 > +	}
 
 [Severity: Low]
-Should the before & TAINT_CHECKED check happen before calling fn(skel)?
+Should these test__skip() calls print a reason before returning?
 
-Because before is already read and unchanged by fn(skel), a subtest that
-starts with a taint bit set still creates namespaces and interfaces,
-sends traffic, and hits the buggy free path again on an unfixed kernel
-before skipping.
-
-If an assertion inside fn(skel) fails in that case, run_subtest() prints
-a skip message and calls test__skip(), while test__end_subtest() checks
-error_cnt before skipped and reports the subtest as failed.
-
-[ ... ]
-
-> +	n =3D writev(tap_fd, iov, ARRAY_SIZE(iov));
-> +	ASSERT_EQ(n, sizeof(head) + sizeof(frag1) + sizeof(frag2), "writev");
-> +
-> +	wait_for_prog(skel);
-> +	/* the shrink has to free a frag, or the subtest tests nothing */
-> +	ASSERT_GT(skel->bss->frags_shrunk, 0, "frags_shrunk");
-> +
-> +	bpf_xdp_detach(ifindex, 0, NULL);
-
-[Severity: Low]
-Can test_tun() branch past wait_for_prog() when writev() fails?
-
-If writev() fails or writes short, no packet reaches xdp_shrink(), so
-execution falls through into a 10-second poll in wait_for_prog() and a
-redundant frags_shrunk failure.  Jumping past the wait while still
-detaching XDP and cleaning up would fail fast.
-
-[ ... ]
-
-> +static void test_veth(struct xdp_shrink_frags *skel)
-> +{
-
-[ ... ]
-
-> +	SYS_NOFAIL("ip netns exec %s ping -q -s 5000 -c 3 -W 1 %s",
-> +		   ns1.name, VETH_LOCAL_IP);
-
-[ ... ]
-
-> +static void test_veth_tx(struct xdp_shrink_frags *skel)
-> +{
-
-[ ... ]
-
-> +	SYS_NOFAIL("ip netns exec %s ping -q -s 5000 -c 3 -W 1 %s",
-> +		   ns1.name, VETH_LOCAL_IP);
-
-[Severity: Low]
-Does using ping here add about 6 seconds of unconditional idle wait to
-every serial_test_xdp_shrink_frags() run?
-
-Neither subtest can receive a reply: test_veth() truncates packets
-without updating IPv4 tot_len so ip_rcv_core() drops them, and
-test_veth_tx() bounces every packet back to VETH_PEER.  Each ping waits
-through three probes and a timeout in the non-parallel serial phase.
-
-Sending three 5000-byte UDP datagrams directly with socket() and
-sendto() from ns1 (with a static neighbor entry as test_veth_tx()
-already configures) would hit the same skb_pp_cow_data() path in
-veth_convert_skb_to_xdp_buff() without the stall.
+test__skip() only marks the subtest as skipped without printing anything.
+On kernels with non-4K page sizes (such as 64K), both subtests skip silently
+without indicating why.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229094117.4253=
-34-1-sst@poczta.fm?part=3D5
+34-1-sst@poczta.fm?part=3D6
