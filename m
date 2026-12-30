@@ -1,78 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.194
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798600960;
-	b=5nT6fDlZbVYH/UqMOQAfnLozIN+HX21knNI6Vnc5GEF3333D+xZZqNXDhAJOLQj7ESTF
-	 Nhb66ueD8crBmzH513yXI82tv1oL9a4j0U60GYDfuoH4EuMuqZZp4Z5ut8KvLXkgXU5OM
-	 KncWCK6oy8o0xqoBCGj0UuaXyEZosOZpNLOmVUkF6xj89ZXjhQakdL5/lTbSyx6fOgyAA
-	 DGNwIHpbNTDaw8gAU0OACDwPk6ZB0Br8OTIpQqXDsb5XhpBRRFqQY128aS3crSQQN0Ml/
-	 ln4M4wCwRVBVcq0TGGacuxwi9QXrEsBKz3/qOBIEnve4Jin1NX+kKD3DxM+sX3WP/IQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600960;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uGio5Tobe2uSZgMyomgg6Q+UVqqYDPoAVTmmeMSXPw8=;
-	b=Rkk73Qwg+R/bRz1rzhtaTe8UREMKQulUXphKPySfazOD5REETHuu1uwS7tUgx9dyVW/N
-	 b05oKwhZmL3PNov2nWpZ7DLnqJpqI6gIm8lgwvzC979iOnKen2jSpdFrcNvRyzU15CgYa
-	 GhsU2vsMoS0EtKkxhDMEZdC3yjG2xP8irgARHyfqRl05+1ErbfDE6K82WpEPTf4/qTpWI
-	 JeuskJeAAxJI6wnj9OHs0XgI1IRplaCwT0qKbAN3pgis1+Df0EjHb9xRq4UREY2ZGmFim
-	 4Nx5HSR7CMp8kfojv1agRZ1907dzWI/w44P5oEag3q1x9DAjMq2HUrb5GtAVJfCCHIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TZkCPggl;
-	arc=none smtp.remote-ip=95.215.58.194
-Received: from out-194.mta1.migadu.com (out-194.mta1.migadu.com [95.215.58.194])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798601482;
+	b=Xtja+oOIos5sDZO0LCcattqCCK6vqJkCBnJgJFCqN8IcqxZ6m0jKmjhvN9FZVqqZWhdQ
+	 pJHvODzVLqXzpFVcVmTAUMgS8j0pStP/DVf0DQJf9d45524NOjIHj7e/wzjKgRq15klct
+	 5nvlJopOupZOATKvYLqNyTfvvSDEgRrV4eI21/9ts+j8/nvo4XuxDhWmNQOAsqOTf8PW1
+	 l6FGDpcT8S8rZ0+I8Jya4Eg0IDKf3w6v23OXWk7cwaiR8LXmhXuZxvmyYwS2RQSXPLprV
+	 u+wJJ6MOXpXwOU1LAqWMMqOmEo5mG1cL3ihYcstr1PGU69tKZ91k2qhWU0i5romhDjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601482;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=cK3oAdj6VA5G/jePHwVSD5ndAe8jyIVEV500Lt9kMv0=;
+	b=yTU05vyxP1D8Nps0CW5xcLdk54uUuiimU8yHqKOsGxrFEfUhcAQlWvzznxv861A7mkmD
+	 FNwgPA96L0oxQ8awGYQfzfAuqy9GV73H6wQEg45fOBLirZJJeGkWvoDTZc9yn+/Vno4KL
+	 BSA3LlEcBRatDD7SftSvzimmgFT5H8ucBXxlv9SZzbSgaL8jC8ThSy0YuE/4xt0DlZx6A
+	 6z5Uq4eyp6ak7mBS6Gf7oTWXdWFz6K+8+ows0UKkK8FdfRSuEiHgCzZs5Wj26FVycAhdA
+	 DxQLmay+QfUmAeV+rrXNBbOLt3DX9HSq6ZUVpir/fuR5nCnqAtLgBdJb7Ti+LxsI7Ag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EmLkrcpk;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WkGTA0pB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85800606A335
-	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 03:22:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85800606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA93606A683
+	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 03:31:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CA93606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TZkCPggl
-X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zQZy6Sit9kX1o0/iSHXoP/XcKsPpf+2wRnBMy2CMyHI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798600957; v=1; x=1799205757;
- b=TZkCPgglX0baGk8udoT3+HXlXa7Xe8OEE5lPhlBj0op/qKVc6kfn354bIq/S9IdRaVs9+a3P
- fm0aoTL8hZmeTf0qLOfzFS5PM3o4XR7GO7iq7L5wbw4u9Wxa9ewalDFa1nVUjqHv978tnpSFGaf
- cbPPVnXES1B9FJb6xWpknoI0=
-X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3c356e4881ae483a;
-	Wed, 30 Dec 2026 03:22:37 +0000
-X-Mizu-Trace-ID: 3c356e4881ae483a
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 30 Dec 2026 11:24:30 +0800
-From: Gang Yan <gang.yan@linux.dev>
-To: Jakub Kicinski <kuba@kernel.org>, Tariq Toukan <tariqt@nvidia.com>
-Cc: Tariq Toukan <tariqt@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Boris Pismenny <borisp@nvidia.com>, bpf@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
-	Mark Bloch <mbloch@nvidia.com>,
-	Nils Juenemann <nils.juenemann@gmail.com>,
-	Nimrod Oren <noren@nvidia.com>,
-	Saeed Mahameed <saeedm@mellanox.com>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Tariq Toukan <tariqt@mellanox.com>, William Tu <witu@nvidia.com>
-Subject: Re: [PATCH net] net/mlx5e: kTLS, Prevent RX offload from using
- removed channels
-Message-ID: <20261230032430.GA50203@yangang-pc>
-References: <20261218060934.2262413-1-tariqt@nvidia.com>
- <20261226150808.3597bbc8@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EmLkrcpk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WkGTA0pB
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNb9dK3092221
+	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 03:31:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	cK3oAdj6VA5G/jePHwVSD5ndAe8jyIVEV500Lt9kMv0=; b=EmLkrcpk3uleLVNo
+	ik+Iy4hRS7EoO0pbx5XFeW9wQnMVrV2YrnDOwwClrDadLGDCBuAl4K1KL30lNZ5d
+	2lgYMGQ2EA+Ud2wzEF+76P6BTHSMvGwNGCq+qdSBAbVHIGTsZLX+s+rdZnTRylsL
+	mWY89OR60CIxFJJ/u3tQEFShvx/KR6yihZV0FtnIQNMtr/wjbsiS8Z0S1tT78KAY
+	2GPgfcc8dfML8m0Z9L7qhrVzxiqgKQFi1UvIZL6ijPaLvS+G/T0PUKq/K7qq1+po
+	sBm0/Heqp58moZeL3FzWvD42Pu5nsrcAGg6NlKwky6SlB6G7PiCDgg8es2j6NobU
+	m1LAAQ==
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvmawgu2t-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 03:31:20 +0000 (GMT)
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b90fb352c4so68172567b3.2
+        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 19:31:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798601480; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GgO52nrnJBbFR9TPmxfaoAojuSQazDZayTqVYEWE6Aevtoplvu90SnpIYbfaEOKmZr
+         mjgOc9hfhEvU/ZpD3KkUXHP5rh32dlJ63BTdoYqqoTH/4pARlKqYzxJlLMewNCvYT7jf
+         XQUUzVGxXQEls2DpeRl1Yry4srYxKcHKaIUcx6tjWQXSooFFTv8HkI/32nxduzgic6IE
+         5NTAmBD/3dkoMhcxoQJ67/pnuaA1kEMgiEQY+gB8SMiDOTWpFv1iiuo68HkJHp2fcTLk
+         yZQm+b+c//VfEOScVA6THrtXDQhXXjZqnO42MeURFzkWzqlHWzl2Y2jIaedAP11z2l6B
+         0t8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cK3oAdj6VA5G/jePHwVSD5ndAe8jyIVEV500Lt9kMv0=;
+        fh=3vBINrXdRFyiz29539F3dJr0ex/d/CFGtO+Py+yS4ug=;
+        b=cO8aDHxmjdkdIyTOMh2fb5lZ0gk1u+p4hV46VmY77CQ6QFo32YNFPuGNK83Mft8tYJ
+         fr1fVvOqSmCT4/3wDRn951FyVVB7319XgZoLTI8ku/jHT6SUjOfJX/YP4+G2Ew/lGTJC
+         Mf9pW8Qw72ilAQvt24Bv8m6w30JWRtBhaJRI+OPeL03tiKSAcBmU9imXuC5DnYB/h2rd
+         AiDc6qzy48O6jb5ud4kzPCH8sDO9w4RHHCzwlP/H7bbxXUiPBcYnW3m+UgTMTlvpq7l/
+         t7KCETa4ZfSDRKNzF+OYr06VCRj353tCeD/FHjS0IfmEYmUzwvY/Tji9W5EKeIX34MW3
+         BiQw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798601480; x=1799206280; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cK3oAdj6VA5G/jePHwVSD5ndAe8jyIVEV500Lt9kMv0=;
+        b=WkGTA0pBWbJ2bFc7QtKNmmwF+n/d4TEpeBG3L6nE1qECyfsEsISkCjQ/PYbeEmu2K2
+         n4vphI+qTtBhXpHi20V53gJeKSV/G2sdEmcOa4W99v5dmuqnt7Hg4EjXBogsc4daQ1tL
+         wrcB0riP0z/Rf8w6tIDhYQjWq1w2zJiWcDBfnfbCSEYWtDph43W+ib4Z6t3DA9yi8Q5B
+         WZtMPXfa983n5qhLrOtEz4IRpwot5FssfH7BHh2jnshHPG6KlofgE6iiWDvfDGqHeooC
+         f2YujA487osEP+yvww/krXJhki5KUTsnun7+BjD6L7m8q+AY/ahszi26+unlA8HqL8Ys
+         2imQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798601480; x=1799206280;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cK3oAdj6VA5G/jePHwVSD5ndAe8jyIVEV500Lt9kMv0=;
+        b=i/HequKLu1PY2IVnO8Y+UFDE9+f+FbqVhAKXZqf+9WzL7AiFV8sswerKxUTkQKiGZk
+         exkdZmN9JcEs1a4npErqk2rTYMv7thRwOXWzwdndqA/LYnnklCb4YOFZ9LPm/57E4uWi
+         FXXLS5naRrmqqRFY98Uwp0wdz/XldhXch38aihMKFR41gtUfee4xy4v5w7er3VrWn4jg
+         Xssl2u/95aRa+JLzw8bcfkJw/MZJwRw7TkvwuVPTrGAFEqrI5KFMGw2bWhLeCNyGvEqc
+         HtEwjDMBofJ/GWq5DUZ6E0vJGwP7pdFDVySGVEzesVBr8+u294LFn9Lj12vwTNW5sI3R
+         zgDw==
+X-Forwarded-Encrypted: i=1; AL+hErFChu4qAN8fyx3VFi6RRKNY7JseqVCl1o9PL9qfG6SnlV7fO0ZqeMzOrSO+C5UQAaOdS8s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgM4Vie4kU6qs1lxrrU8LExGvWa82hyREtsVrAGSEPNZnrX74I
+	SabbQF0Pfd63Q3xUtn1Apz9NNONQgrGVII2VvaWs0/lydHTT8e4Y0UifoY4VZJXH1YFNhYUYZ+U
+	EVTafYFKGEnh6oj+eKKg+kebRRB1me060joZdjlZ/doLjhjsnh4u1Ijp+RsTDXVmctRWRXBt0hP
+	NjHOY8ws4ZodmUkRAy0TgAWHCNJhSVYQ==
+X-Gm-Gg: AZFdTZfO4zS4roa0cqrFD6pFMkkgJLHMbXN0JR8464E66866y1diNDNDEKZIfB6CMK5
+	IqsTQWWvy3jEgTsvbFh874N6rP3ppX+FigcWWGZiilddpZ9wD/AZ8sWyZU1KSSUD6T1Upr2DYjt
+	ZHslIS9QwN7kvtF99+tFEd9sOoqzyGtVFD3GHadNkb8anV8O8vjB+miplVALbxAy4sjA3c
+X-Received: by 2002:a05:690c:fd1:b0:8b9:263e:350f with SMTP id 00721157ae682-8b9263e3d11mr55538657b3.10.1798601479481;
+        Tue, 29 Dec 2026 19:31:19 -0800 (PST)
+X-Received: by 2002:a05:690c:fd1:b0:8b9:263e:350f with SMTP id
+ 00721157ae682-8b9263e3d11mr55538497b3.10.1798601478909; Tue, 29 Dec 2026
+ 19:31:18 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -82,228 +127,336 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261226150808.3597bbc8@kernel.org>
+References: <20261225-stmmac-safety-fixes-v9-1-5545d6eacf21@oss.qualcomm.com> <179854097889.2435140.13947464375205690153@kernel.org>
+In-Reply-To: <179854097889.2435140.13947464375205690153@kernel.org>
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 11:31:08 +0800
+X-Gm-Features: Aa3M54oX0Ifj3wYyu1KWarp0LfBPyNylgCSMd-Kaa1yBWgPvx463eZkf-5NxWt0
+Message-ID: <CAPTcHHReu3yak4-cZhbSd5oe2=2j8=7K39T9Jh8UPtBhJjMxEw@mail.gmail.com>
+Subject: Re: [PATCH net v9 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+To: netdev-bot+sashiko@kernel.org
+Cc: mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+        maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+        pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+        alexandre.torgue@foss.st.com, brgl@kernel.org, bigeasy@linutronix.de,
+        clrkwllms@kernel.org, rostedt@goodmis.org, linux@armlinux.org.uk,
+        ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+        john.fastabend@gmail.com, sdf@fomichev.me, fancer.lancer@gmail.com,
+        yong.liang.choong@linux.intel.com, vee.khee.wong@linux.intel.com,
+        andrew@lunn.ch, netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+        bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: Xwqd0XW2PLYXNlwtu-SWqPUDYkPthTPL
+X-Proofpoint-ORIG-GUID: Xwqd0XW2PLYXNlwtu-SWqPUDYkPthTPL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAxMyBTYWx0ZWRfX5j7IDBzgDRqM
+ wSVjrybNwwaFQuKthDs1+HMFK5fbkRhw2lsc/It9kCVwq2nA1TXz7E58CnNeZrwkcFsMWDqqsMs
+ v4fk6wA1RmuKiNA2mId4adWhtj7SQI4=
+X-Authority-Analysis: v=2.4 cv=I+/w19gg c=1 sm=1 tr=0 ts=6b347b08 cx=c_pps
+ a=0mLRTIufkjop4KoA/9S1MA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=yx91gb_oNiZeI1HMLzn7:22 a=9R54UkLUAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
+ a=MKB36-VgFaUzJh0R7VwA:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
+ a=WgItmB6HBUc_1uVUp3mg:22 a=YTcpBFlVQWkNscrzJ_Dz:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAxMyBTYWx0ZWRfX7AWUsl+0cduW
+ /DvN30jW4moRSMu4gQ39SowAKsSWqo3tG6QiKrLRsQB0qcKpgX15iwVj/MdSLIDQm4dSH1y49eF
+ vgpaAWQV39KB8wK5oSxw1oO3MOzSWGFwR1bxPD4zUqjKfqqOi3Dpb9V///UTHZmrrSf1S/a6FFa
+ uGkm9RVJvOc7ZSjg188DqGUcH37dOSvV4wUeH2P+wEz4+kNlOdaF+8F1o2cEtsRojppWxkEWu2a
+ g5WcUyybVTRzXXyknjit044dftZnJdr0ZzM//XUqpBX4f03EwioU3dBZUS+039CPyWe0wP4961K
+ eVsIBl+XyGrKrNzoJ4fogcf/2iUOK7N3+M+fMEsvC5fyn26pDOP1j7N4G7HdTqE1AY6p3+2x/28
+ YjmvVoXzkqcyIREFS7cXGDBLvN6DN7FD95y4rhEkpTIP4cPZ3N5tAQ2qFmOSyg5xb0zFaDcb/n2
+ GITFxotDvVfzEz181hg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 phishscore=0
+ lowpriorityscore=0 impostorscore=0 adultscore=0 priorityscore=1501
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300013
 
-> On Sat, Dec 26, 2026 at 03:08:08PM -0800, Jakub Kicinski wrote:
-> On Fri, 18 Dec 2026 08:09:34 +0200 Tariq Toukan wrote:
-> > mlx5e_ktls_add_rx() takes the RX queue of the socket from
-> > sk_rx_queue_get(), and uses it to index priv->channels.c[] and to set
-> > up the TIR of the offload. The resync paths later index
-> > priv->channels.c[] with the same stored queue. The queue is never
-> > checked against the current number of channels:
-> 
-> This fix looks highly unusual, could you spare a paragraph and explain
-> what the internal/device requirements are? I'm guessing the device
-> requires us to use the channel on which the packets are flowing?
-> This should be moot after a restart?
-> Are you also blocking RSS indir table changes?
+On Tue, Dec 29, 2026 at 6:43=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
 >
-Hi, Tariq, Jakub, 
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 (1) =C2=B7 Medium: 0 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> New issues:
+> - [High] The new pre_reset hook can silently skip the loopback it exists
+>   to enable, so the DMA reset timeout this patch claims to fix stays=E2=
+=80=A6
+>
+> Unanswered issues:
+> - [Low] The comment above `plat_dat->clks_config =3D ethqos_clks_config;`
+>   in ethqos_scmi_setup() (dwmac-qcom-ethqos.c:851-862) is out of date=E2=
+=80=A6
+>
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but
+>   stmmac_reset_subtask() consumes STMMAC_RESET_REQUESTED, blocks on=E2=80=
+=A6
+>
+> --
+>
+> net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
+>
+> This commit adds a pre_reset hook to plat_stmmacenet_data, which
+> stmmac_reset() calls right before the DMA soft reset. The Qualcomm ETHQOS
+> glue driver uses it to enable the SGMII loopback and
+> RGMII_CONFIG_FUNC_CLK_EN, so that an RX clock is present when dev_close()=
+ and
+> dev_open() run back to back after a safety error.
+>
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/=
+drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> > index d24509a4b4d7f..7968b6445292d 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> > @@ -632,6 +632,23 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_p=
+riv,
+> >       ethqos_pcs_set_inband(ethqos, interface =3D=3D PHY_INTERFACE_MODE=
+_SGMII);
+> >  }
+> >
+> > +/* The DMA soft reset needs an RX clock. When the external PHY provide=
+s
+> > + * none (e.g. CDR not yet locked right after serdes_powerup()),
+> > + * needs_sgmii_loopback platforms rely on the SGMII TX-to-RX loopback.
+> > + * ethqos_mac_finish_serdes() disables the loopback and only a runtime
+> > + * resume enables it again, which a quick close/open does not go throu=
+gh.
+> > + * Enable it, together with the functional clock, before every DMA res=
+et.
+> > + * On other platforms this only sets RGMII_CONFIG_FUNC_CLK_EN again.
+> > + */
+>
+> [Severity: Low]
+> This isn't a runtime bug, but should the older comment in ethqos_scmi_set=
+up()
+> in dwmac-qcom-ethqos.c be updated to mention pre_reset?
+>
+> That comment sits above the clks_config assignment and describes runtime
+> resume plus one explicit call at probe as the full scheme, with only the =
+very
+> first reset as a gap:
+>
+>          * Register clks_config to run on every subsequent runtime resume=
+,
+>          * which stmmac performs after the power domains are on but befor=
+e
+>          * serdes_powerup() and the DMA reset. This alone isn't enough fo=
+r
+>          * the very first reset done from stmmac_open(), though: probe()
+>         [ ... ]
+>         plat_dat->clks_config =3D ethqos_clks_config;
+>
+> The new comment says a quick close/open does not go through a runtime res=
+ume,
+> so later resets were not covered by that scheme either.
+>
+> The comment in ethqos_clks_config() about preventing the DMA reset timeou=
+t
+> also doesn't mention that pre_reset now sets the same bits.
+>
+> The explicit probe-time call still looks necessary to balance the
+> ethqos_clks_disable() devm action, so only the comments would need to cha=
+nge.
+>
+Acknowdeged, comments only, can refine if there is a v11. (v10[1]
+didn't change this)
 
-We hit the same problem on ConnectX-7 from a different angle, so let me
-add a data point, answer these, and describe a fix that does not have
-to refuse ethtool -L.
+> > +static void qcom_ethqos_dma_pre_reset(struct stmmac_priv *priv)
+> > +{
+> > +     struct plat_stmmacenet_data *plat =3D priv->plat;
+> > +     struct qcom_ethqos *ethqos =3D plat->bsp_priv;
+> > +
+> > +     qcom_ethqos_set_sgmii_loopback(ethqos, true);
+>
+> [Severity: High]
+> Can this call silently do nothing on a needs_sgmii_loopback platform, lea=
+ving
+> the DMA reset timeout reachable?
+>
+> qcom_ethqos_set_sgmii_loopback() in dwmac-qcom-ethqos.c returns early bas=
+ed on
+> ethqos->phy_mode:
+>
+>         if (!ethqos->data->needs_sgmii_loopback ||
+>             (ethqos->phy_mode !=3D PHY_INTERFACE_MODE_2500BASEX &&
+>              ethqos->phy_mode !=3D PHY_INTERFACE_MODE_SGMII))
+>                 return;
+>
+> ethqos_mac_finish_serdes() overwrites that field with whatever interface
+> phylink passes in, without validating it:
+>
+>         ethqos->phy_mode =3D interface;
+>
+> That value can be PHY_INTERFACE_MODE_NA. In
+> drivers/net/phy/aquantia/aquantia_main.c, aqr_gen1_read_status() reports =
+it
+> when the PHY system side still reads off after the poll timeout:
+>
+>         case MDIO_PHYXS_VEND_IF_STATUS_TYPE_OFF:
+>         default:
+>                 phydev->link =3D false;
+>                 interface =3D PHY_INTERFACE_MODE_NA;
+>                 break;
+>
+> If phylink is restarted in that state, for example by a jumbo MTU change,
+> could this happen?
+>
+> stmmac_change_mtu()
+>   __stmmac_open()
+>     phylink_start()
+>       phylink_mac_initial_config()
+>         link_state =3D pl->phy_state;       <- interface is NA
+>         phylink_major_config()
+>           ethqos_mac_finish_serdes()      <- phy_mode becomes NA
+>
+> When the link later returns at 2500BASEX, phylink_resolve() in
+> drivers/net/phy/phylink.c compares against pl->link_config.interface, whi=
+ch
+> never changed from 2500BASEX:
+>
+>         if ((mac_config && link_state.interface !=3D pl->link_config.inte=
+rface) ||
+>             (!disabled && pl->force_major_config)) {
+>
+> So no major config runs and phy_mode stays NA.
+>
+> The next safety error dev_close()/dev_open() would then reach the soft re=
+set
+> without the loopback. If the external PHY gives no RX clock at that point=
+,
+> the reset times out and stmmac_open() fails before phylink_start(), so
+> mac_finish never gets a chance to repair phy_mode.
+>
+> The runtime resume path uses the same helper, so it would skip the loopba=
+ck
+> too.
+>
+> How often the PHY system side reads off at a link transition could not be
+> determined from the source.
+>
+> Would it make sense to gate the loopback on the fixed board interface
+> (plat->phy_interface), or to avoid storing a non-SerDes mode in
+> ethqos_mac_finish_serdes()?
+>
+> > +     ethqos_set_func_clk_en(ethqos);
+> > +}
+>
+This is a valid observation, but it is not specific to the new hook.
+The phy_mode tracking in ethqos_mac_finish_serdes() comes from commit
+05b3ea7346e3 ("net: stmmac: qcom-ethqos: update phy_mode to the resolved
+interface in mac_finish()"), and the existing runtime resume path
+(ethqos_clks_config()) uses the same qcom_ethqos_set_sgmii_loopback()
+gate, so it is affected in the same way today. pre_reset just reuses the
+existing helper.
+Seaprate patch may needed to address this, will cover in this patch.
 
-[1] What we see
+> [ ... ]
+>
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/e=
+thernet/stmicro/stmmac/hwif.c
+> > index c0560109c90a7..0723589664604 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> > @@ -102,6 +102,9 @@ int stmmac_reset(struct stmmac_priv *priv)
+> >       struct plat_stmmacenet_data *plat =3D priv->plat;
+> >       void __iomem *ioaddr =3D priv->ioaddr;
+> >
+> > +     if (plat && plat->pre_reset)
+> > +             plat->pre_reset(priv);
+> > +
+>
+> [Severity: High]
+> This is a pre-existing issue and was not introduced by this patch, but ca=
+n the
+> safety error recovery path that leads here race with an interface down or=
+ a
+> driver unbind?
+>
+> stmmac_reset_subtask() in stmmac_main.c consumes the request bit, waits f=
+or
+> RTNL, and then closes and reopens the device without rechecking its state=
+:
+>
+>         if (!test_and_clear_bit(STMMAC_RESET_REQUESTED, &priv->state))
+>                 return;
+>         [ ... ]
+>         rtnl_lock();
+>         [ ... ]
+>         dev_close(priv->dev);
+>         dev_open(priv->dev, NULL);
+>
+> If another task holding RTNL brings the interface down while the worker i=
+s
+> waiting, dev_close() does nothing and dev_open() brings an administrative=
+ly
+> down interface back up.
+>
+> For driver removal, stmmac_dvr_remove() in stmmac_main.c only drains the =
+work
+> in destroy_workqueue(), after phylink and MDIO are gone:
+>
+>         unregister_netdev(ndev);
+>         [ ... ]
+>         phylink_destroy(priv->phylink);
+>         stmmac_pcs_clean(ndev);
+>         stmmac_mdio_unregister(ndev);
+>         [ ... ]
+>         destroy_workqueue(priv->wq);
+>
+> __dev_open() in net/core/dev.c checks netif_device_present() but not
+> reg_state, so it does not reject the unregistered netdev.
+>
+> Could this sequence then use priv->phylink after it is freed?
+>
+> CPU1 (service_task)                  CPU2 (driver unbind)
+> stmmac_reset_subtask()
+>   clears STMMAC_RESET_REQUESTED
+>                                      stmmac_dvr_remove()
+>                                        unregister_netdev()
+>                                          takes RTNL
+>   rtnl_lock() waits
+>                                          closes device, drops RTNL
+>   dev_close() does nothing
+>   dev_open()
+>     stmmac_open()
+>                                        phylink_destroy()
+>       uses priv->phylink
+>
+> Would a netif_running() check after rtnl_lock(), plus cancelling service_=
+task
+> before phylink_destroy(), close this race?
+>
+> >       if (plat && plat->fix_soc_reset)
+> >               return plat->fix_soc_reset(priv);
+> >
+>
+> [ ... ]
+>
+Agreed this is pre-existing in stmmac_reset_subtask()/stmmac_dvr_remove()
+and unrelated to this series. It can be addressed separately. Will not
+covered in this patch, this patch focus on the DMA reset issue.
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261225-stmmac-safety-fixes-v9-0-5545d6eacf21%40oss.qualcomm.com
 
-Two ports of a ConnectX-7 looped back, 63 combined channels, kTLS RX
-offload enabled, a long lived connection with TLS 1.2 / AES-GCM-128:
-
-  # 1. the stream is offloaded and is received on rx40
-  ethtool -S eth0 | grep -E 'rx[0-9]+_tls'
-  # 2. take that channel away
-  ethtool -L eth0 combined 16
-
-The stream never recovers.  rx_bytes stays at zero, the sender RTO
-backs off to 6.4 s with 120 unacked segments, and the only counter that
-moves is rx_if_down_packets (+125).  No tls error counter is bumped, so
-nothing tells the user why.  A control stream whose recorded queue is
-below 16 keeps flowing through the same reduction, which is what makes
-this look like a driver bug rather than a link problem.
-
-The reason is in the RQT bookkeeping: channels_deactivate() points all
-63 direct RQTs at the drop RQ, and channels_activate() only re-attaches
-[0, 16).  The TIR of an offloaded socket is built on the direct RQT of
-its recorded queue and outlives the channel, so its packets keep
-matching the flow table rule and keep landing in the drop RQ.  Nothing
-re-attaches that RQT unless the channel count grows back past it, and
-since no packet reaches the stack any more, the recorded queue is never
-updated either.
-
-[2] On the device requirements
-
-The device does not need the channel the packets happen to arrive on.
-For kTLS RX, mlx5e installs one flow table rule per offloaded socket
-(mlx5e_accel_fs_add_sk()) whose destination is that socket's TIR, and
-the TIR is built on the direct RQT of the recorded queue.  Packets
-reach their RQ through that rule and not through RSS, so the driver is
-free to point the direct RQT at any live RQ.
-
-So no, an RSS indir table change does not need to be blocked: it moves
-packets between RQs that all still exist.  And yes, this is moot for a
-connection established after the change.  It only affects connections
-that survive the reduction, which for long lived TLS connections is the
-case that matters.
-
-[3] A fix that folds instead of refusing
-
-Two patches, 26 insertions and 11 deletions in total.  Rather than
-attach them, here they are inline.
-
-The first keeps the recorded queue index in range in the three places
-that index priv->channels.c[]:
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
-index bca45679e201..78720befc7a6 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
-@@ -323,6 +323,13 @@ resync_post_get_progress_params(struct mlx5e_icosq *sq,
- 	return err;
- }
- 
-+static struct mlx5e_channel *
-+mlx5e_ktls_rx_channel(struct mlx5e_priv *priv,
-+		      struct mlx5e_ktls_offload_context_rx *priv_rx)
-+{
-+	return priv->channels.c[priv_rx->rxq % priv->channels.num];
-+}
-+
- /* Function is called with elevated refcount.
-  * It decreases it only if no WQE is posted.
-  */
-@@ -343,7 +350,7 @@ static void resync_handle_work(struct work_struct *work)
- 		return;
- 	}
- 
--	c = resync->priv->channels.c[priv_rx->rxq];
-+	c = mlx5e_ktls_rx_channel(resync->priv, priv_rx);
- 	sq = c->async_icosq;
- 
- 	if (resync_post_get_progress_params(sq, priv_rx)) {
-@@ -568,7 +575,7 @@ void mlx5e_ktls_rx_resync(struct net_device *netdev, struct sock *sk,
- 	resync->seq = seq;
- 
- 	priv = netdev_priv(netdev);
--	c = priv->channels.c[priv_rx->rxq];
-+	c = mlx5e_ktls_rx_channel(priv, priv_rx);
- 
- 	resync_handle_seq_match(priv_rx, c);
- }
-@@ -620,12 +627,15 @@ void mlx5e_ktls_handle_ctx_completion(struct mlx5e_icosq_wqe_info *wi)
- 	queue_work(rule->priv->tls->rx_wq, &rule->work);
- }
- 
--static int mlx5e_ktls_sk_get_rxq(struct sock *sk)
-+static int mlx5e_ktls_sk_get_rxq(struct mlx5e_priv *priv, struct sock *sk)
- {
-+	int nch = priv->channels.params.num_channels;
- 	int rxq = sk_rx_queue_get(sk);
- 
- 	if (unlikely(rxq == -1))
- 		rxq = 0;
-+	else if (unlikely(rxq >= nch))
-+		rxq %= nch;
- 
- 	return rxq;
- }
-@@ -673,7 +683,7 @@ int mlx5e_ktls_add_rx(struct net_device *netdev, struct sock *sk,
- 	INIT_LIST_HEAD(&priv_rx->list);
- 	spin_lock_init(&priv_rx->lock);
- 
--	rxq = mlx5e_ktls_sk_get_rxq(sk);
-+	rxq = mlx5e_ktls_sk_get_rxq(priv, sk);
- 	priv_rx->rxq = rxq;
- 	priv_rx->sk = sk;
- 
-
-The second keeps the direct RQTs of the removed channels attached to
-the RQ of the channel they fold into.  Those RQTs are created for
-max_nch at probe time and are never destroyed, so this costs only
-MODIFY_RQT commands, and only on a device whose channel count really
-was reduced:
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-index e940635f5dcb..5f2c88ed5662 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rx_res.c
-@@ -19,6 +19,7 @@ struct mlx5e_rx_res {
- 	u32 *rss_rqns;
- 	u32 *rss_vhca_ids;
- 	unsigned int rss_nch;
-+	unsigned int direct_nch;
- 
- 	struct {
- 		struct mlx5e_rqt direct_rqt;
-@@ -577,8 +578,9 @@ static void mlx5e_rx_res_channel_activate_direct(struct mlx5e_rx_res *res,
- 						 struct mlx5e_channels *chs,
- 						 unsigned int ix)
- {
--	u32 *vhca_id = get_vhca_ids(res, ix);
--	u32 rqn = res->rss_rqns[ix];
-+	unsigned int rq_ix = ix % mlx5e_channels_get_num(chs);
-+	u32 *vhca_id = get_vhca_ids(res, rq_ix);
-+	u32 rqn = res->rss_rqns[rq_ix];
- 	int err;
- 
- 	err = mlx5e_rqt_redirect_direct(&res->channels[ix].direct_rqt, rqn, vhca_id);
-@@ -602,11 +604,9 @@ static void mlx5e_rx_res_channel_deactivate_direct(struct mlx5e_rx_res *res,
- 
- void mlx5e_rx_res_channels_activate(struct mlx5e_rx_res *res, struct mlx5e_channels *chs)
- {
--	unsigned int nch, ix;
-+	unsigned int ix;
- 	int err;
- 
--	nch = mlx5e_channels_get_num(chs);
--
- 	for (ix = 0; ix < chs->num; ix++) {
- 		u32 *vhca_id = get_vhca_ids(res, ix);
- 
-@@ -619,9 +619,14 @@ void mlx5e_rx_res_channels_activate(struct mlx5e_rx_res *res, struct mlx5e_chann
- 
- 	mlx5e_rx_res_rss_enable(res);
- 
--	for (ix = 0; ix < nch; ix++)
-+	for (ix = 0; ix < chs->num; ix++)
- 		mlx5e_rx_res_channel_activate_direct(res, chs, ix);
- 
-+	for (ix = chs->num; ix < res->direct_nch; ix++)
-+		mlx5e_rx_res_channel_activate_direct(res, chs, ix);
-+
-+	res->direct_nch = max(res->direct_nch, chs->num);
-+
- 	if (res->features & MLX5E_RX_RES_FEATURE_PTP) {
- 		u32 rqn;
- 
-@@ -643,7 +648,7 @@ void mlx5e_rx_res_channels_deactivate(struct mlx5e_rx_res *res)
- 
- 	mlx5e_rx_res_rss_disable(res);
- 
--	for (ix = 0; ix < res->rss_nch; ix++)
-+	for (ix = 0; ix < res->direct_nch; ix++)
- 		mlx5e_rx_res_channel_deactivate_direct(res, ix);
- 
- 	if (res->features & MLX5E_RX_RES_FEATURE_PTP) {
-
-With it, a stream received on rx34 keeps flowing at 118-141 MB/s
-through a 63 -> 16 reduction and lands on rx2, with rto unchanged at
-201 ms; a second stream on rx47 lands on rx15.  Opening TLS_RX after
-the reduction, on a socket recorded on rx53, lands on rx5 and passes a
-200 MB CRC check.  Two consecutive reductions (63 -> 16 -> 8) keep
-folding rx41 to rx9 and then to rx1.
-
-[4] The question
-
-Does this direction looks more acceptable?
-
-Looking forward for your reply.
-
-Thanks
-Gang
-
-
-> Other than that sashiko's last comment seems legit.
-> -- 
-> pw-bot: cr
+Best Regards,
+Hongmei Xu
