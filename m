@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632650;
-	b=JVQ9GN6uR6fT8v6Oz+A4eQMILCDQK5EQDVCtr/Zf2WhwfCLLBwJ83t0oE9bsVuFZU1lC
-	 p8Vh8N0nHnL1vgZiLxPV+o+p3ao8aEl1EPz2tDp2Cb/6dnyOwVvva6ega5AsZBnvuZmAf
-	 Fa8QREHay2g7Ywv6w9gZpePdqRS5o3PWLZVQd8yegYMUYPOC0wiQtY9JmTgcRq/o07urA
-	 sG5hvDukeh02TNBaPiJrc0ax1Sx7Dj7y1PEVEpSjaX1ahgqME57qRSvJ3Sj8CJSoIMntU
-	 i2u2t596KEvIErHEvaE6aA3C7EZ5tIHqMct+svP5IJGnJkAFt8ZXqxmgQahxcJ830/g==
+	t=1798635213;
+	b=Ba7VSg834yTrEpvlxxn5TzBofPc2LtVbE5ciFIDR9zYvKa10VRwVkWvEsi3cup7NocaZ
+	 1Z/ULLpNSqres7ha8ye5wAMdd/Uc6EFdJRZUwhtC0dcWoewSrWs83U4KL0suIz4nSgIbD
+	 l8lTln2GpFYnGs4TXii2uL1q+IrmtZQWKuNUDUnRSDgr0IIerLiMJpTMKBwa8CquVRih5
+	 7SOKD5CeE97pmHV0MjxCNrAhvz6ycW9L1VIJeeFBcf7GuM+olRSJUAzLRl7NS5mVqv9wp
+	 oOgxcKNdbBk6kx80btvw94LS5ucxxlPfQM6K5PbZnZ+nd6BCsMz3kgYqppP1A0AJT4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632650;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635213;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UWHe5dmV70Dv5cYxq8GxxGlmoCmdeX7NWhfjzhXbeGQ=;
-	b=wPSpaba3fx/pbZUQ1ZzAcP6fl3giz6UQ5ZDHLPWVsM7TRdtpDYbs9U+ZLRyFyiJb+pG7
-	 lFYPG4xEzeKnEepxARZrepA8iupKZfzL0chLtMQzPNQgHicaMow5xSL21kDAxE7sLW+Or
-	 VkpjJA7XFGDKWyZuAg053tP62V/dwuGm727+OmgxMDigo6gwgON8phxQaOm6PVaCUh8w1
-	 SOPWC6oIf0aSupA1GGbLU28MheeFYmjBnPPfaIS2vkCvWEjS8qQhJDHiasDoid/DltTBD
-	 LEPSjN0bXO3qOM4Ci0JM4I/eavGLHqo7pY2BYSXcx84cl0Nh3zYZ8Sjt2txOgzxCtbQ==
+	bh=9LksXGABTyWwfrCuoh746Tv+jKqNH6hzsX9UTW1c3sA=;
+	b=wi8k6CcThQdEfVYrlPdJwx22rbWi7dyIN3ty/bY7YWR4Gt2l1/XPW0DGkkzRoqcDrzep
+	 HwyP1rIJlPiwLjq6dB8zPOjnWxBtgu37XmBI2fOhW5IJlavUN0pPBq/7IxuWCuA/yMGHT
+	 mSK9IrxWrvmw1DcLPbRn1vZ98/2YMj25s1RQ/awIi3I4Y1mw0dPCi7ZFA37A6sFswCV6T
+	 hUs3cA+DeLXKBg97Sg+vyjrlW2r26H3KSmLzYU6SGWSEKIrEwPQJxTaOxTEWrKNxbFBRw
+	 nCVyerDH+biaIyTIDgWQ7MyIX2/9CiW7iBsPUHH0qBCx+g3mj+/ZjFZTrpWi+SwJxrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBW6IX9D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33FB606A683
-	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 12:10:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B33FB606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 06c8a346044a11f29a56ed5b684f684d-20261230
-X-CTIC-Tags:
-	HR_CTE_8B, HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE
-	HR_FROM_DIGIT_LEN, HR_FROM_NAME, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER
-	HR_SJ_NOR_SYM, HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT
-	HR_TO_DOMAIN_COUNT, HR_TO_NAME, HR_TO_NO_NAME, SA_EXISTED, SN_EXISTED
-	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF
-	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:de8328cf-313f-4175-bfd9-4a5c77ea63b1,IP:-3,
-	URL:0,TC:0,Content:-5,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
-	ION:release,TS:-33
-X-CID-INFO: VERSION:1.3.19,REQID:de8328cf-313f-4175-bfd9-4a5c77ea63b1,IP:-3,UR
-	L:0,TC:0,Content:-5,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:NOTI_GNA5D1EA,ACT
-	ION:release,TS:-33
-X-CID-META: VersionHash:7db8b62,CLOUDID:b3d7bc098ebb9deeb0d22a631b1b36e6,BulkI
-	D:261230201043B27VB6LU,BulkQuantity:0,SF:10|38|66|78|102|127|136|153|850|8
-	65|898,TC:nil,Content:0|15|50|99,EDM:2|-100,IP:nil,URL:0,File:nil,RT:nil,B
-	ulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR
-	:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 06c8a346044a11f29a56ed5b684f684d-20261230
-X-User: lijun01@kylinos.cn
-Received: from localhost.localdomain [(39.156.73.14)] by mailgw.kylinos.cn
-	(envelope-from <lijun01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1388013111; Wed, 30 Dec 2026 20:10:38 +0800
-From: Li Jun <lijun01@kylinos.cn>
-To: lijun01@kylinos.cn,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ilya Leoshkevich <iii@linux.ibm.com>,
-	bpf@vger.kernel.org
-Subject: [PATCH RESEND] libbpf: Support LoongArch in resolve_full_path()
-Date: Wed, 30 Dec 2026 20:10:36 +0800
-Message-Id: <20261230121037.184987-1-lijun01@kylinos.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14578606A682;
+	Wed, 30 Dec 2026 12:53:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBW6IX9D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47E21F000D9;
+	Wed, 30 Dec 2026 12:53:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798635212;
+	bh=9LksXGABTyWwfrCuoh746Tv+jKqNH6hzsX9UTW1c3sA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WBW6IX9DsVFbarvoYd/z/WyT0AS88xS+qEnU8m3L0+GFNsAaWGR/6NOdBc5UrFMdD
+	 +SpQLKVCg4yz/fMJL5tvrL4LbDlI89fHTSNr0/dfeoFzxRmNk/QezWpMYq0sY56E2B
+	 6tWY/WRVPWopi3eI4+k8RW2R6ERaSTBbGNxFrRpwPYZcKNIKS1Bnim/hMZYd+uFGbF
+	 bPIjFGz5lyBX5aQ+bYt0IvLhfzruWKilVyp1nzjqZwA1SI1GePIjrIsPDvkzXvqf/Y
+	 8RqOTTIbnPhCV+jEn1dDg8MnBKkza8P6p+rfXmzZN8oYy6HBa7ShczzrRF6hVKBX9c
+	 C1il16IcFf5WA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH 03/26] fprobe: Separate ftrace and fgraph IP lists on module unload
+Date: Wed, 30 Dec 2026 21:53:29 +0900
+Message-ID: <undine-1798635209794003125-a9c79867ecaaa9db@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <sashiko-outbox-291878@kernel.org>
+References: <20261229155540.78182-1-mhiramat@kernel.org> <20261229155540.78182-4-mhiramat@kernel.org> <sashiko-outbox-291878@kernel.org>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -89,41 +58,69 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-attach_probe/uprobe-lib fails on LoongArch with:
+On Tue, 29 Dec 2026 17:06:01 +0000, sashiko-bot@kernel.org <sashiko-bot@kernel.org> wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] fprobe: split __free(kfree) declaration and init in
+>   fprobe_module_callback()
+> --
+> 
+> commit 23579030a3be1b340e55c2276cfbf11f6c839d79
+> Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> 
+> fprobe: Separate ftrace and fgraph IP lists on module unload
+> 
+> This commit splits module-unload IP tracking in fprobe_module_callback() into
+> separate ftrace and fgraph lists and removes each ops's IPs separately so an
+> IP belonging to only one ops does not abort filter updates on the other.
+> 
+> > diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+> > index 5d7ca66021fc2..3acd33e8f9e8b 100644
+> > --- a/kernel/trace/fprobe.c
+> > +++ b/kernel/trace/fprobe.c
+> 
+> [ ... ]
+> 
+> > @@ -745,7 +739,9 @@ static int fprobe_remove_node_in_module(struct module *mod, struct fprobe_hlist_
+> >  static int fprobe_module_callback(struct notifier_block *nb,
+> >  				  unsigned long val, void *data)
+> >  {
+> > -	struct fprobe_addr_list alist = {.size = FPROBE_IPS_BATCH_INIT};
+> > +	struct fprobe_addr_list ftrace_alist = {.size = FPROBE_IPS_BATCH_INIT};
+> > +	struct fprobe_addr_list fgraph_alist = {.size = FPROBE_IPS_BATCH_INIT};
+> > +	unsigned long *addrs __free(kfree) = NULL;
+> >  	struct fprobe_hlist_node *node;
+> >  	struct rhashtable_iter iter;
+> >  	struct module *mod = data;
+> > @@ -754,26 +750,33 @@ static int fprobe_module_callback(struct notifier_block *nb,
+> >  	if (val != MODULE_STATE_GOING)
+> >  		return NOTIFY_DONE;
+> >  
+> > -	alist.addrs = kzalloc_objs(*alist.addrs, alist.size);
+> > +	addrs = kzalloc_objs(*addrs, FPROBE_IPS_BATCH_INIT * 2);
+> 
+> [Severity: Low]
+> Can addrs be defined and initialized in a single statement right after the
+> MODULE_STATE_GOING check instead of declaring it as NULL at the top of
+> fprobe_module_callback()?
+> 
+> This isn't a bug, but the cleanup.h convention is to define and initialize
+> __free() variables together when doing so gives the right scope.  Moving the
+> declaration to the kzalloc_objs() call after the early return also avoids
+> running the __free(kfree) cleanup on non-MODULE_STATE_GOING notifications.
 
-  libbpf: prog 'handle_uprobe_byname2': failed to resolve full path for 'libc.so.6': -ENOENT
+Yeah, but usually (and in this file) I write definitions of local variables
+at the beginning of a function. So I will keep it as it is.
 
-On LoongArch distributions using the Debian-style multiarch layout,
-libc.so.6 is installed under /lib/loongarch64-linux-gnu. However,
-arch_specific_lib_paths() has no LoongArch entry and returns NULL, so
-resolve_full_path() never searches this directory.
+Thanks,
 
-Add the LoongArch multiarch path, matching the existing entries for
-the other architectures.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261229155540.78182-1-mhiramat@kernel.org?part=3
+>
 
-Fixes: 568189310c20 ("libbpf: Support Debian in resolve_full_path()")
-
-Signed-off-by: Li Jun <lijun01@kylinos.cn>
-Tested-by: Li Jun <lijun01@kylinos.cn>
----
- tools/lib/bpf/libbpf.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 1efdd4bf1a9a..a5b519abc0ed 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -14367,6 +14367,8 @@ static const char *arch_specific_lib_paths(void)
- 	return "/lib/sparc64-linux-gnu";
- #elif defined(__riscv) && __riscv_xlen == 64
- 	return "/lib/riscv64-linux-gnu";
-+#elif defined(__loongarch__) && __loongarch_grlen == 64
-+	return "/lib/loongarch64-linux-gnu";
- #else
- 	return NULL;
- #endif
 -- 
-2.34.1
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
