@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636213;
-	b=Hgec/4KX825NmZbo/WH5G6sUjCiUT3rRlPfCDPl7v+jCcIEBVa7ncM7Tmw/WqW92n8ZF
-	 SaS0ymZjPPz5nVcO+MllcxgzlwK2+OAWe5zVZBmmHQO6DsjWTqLv+qnlocel1KCV5aCXT
-	 d/7YCJaiqYlIixkVbge7+uE3nrgjP6ga6bow22/N146Cue2t6UFgy4j/QgMjkfCR0b5uA
-	 NQ7twfTWW/9oouwJYBi5v37/mHGHgesNDBandKR7dm/7XJ7H4lgxc89SRdOiScnUiL2qO
-	 M61evpYsX3l8pPO5lN0tmfLNVJfQTFA+2bPr3T13OSCyJybBJaSsN6pFCTMOegysyuQ==
+	t=1798636394;
+	b=EZlLY4wv7ofW2G2pIs0GECngXybchfck8fDwWni7wx3pH3m1Yfbh87gkiWfWzXuPDJ53
+	 2pGN74T55mvedO8+yK/9MVh0y5NmsLaJsxxL5UJqlpwjkfdHxLqArjVX+b4ZdR56lWr8r
+	 Y2gEBGuTOQ3m7XNmwC/8czwTn75dEirLZ81dCQwa6CnCW8Qgu8tPZaGgLq+nn+zFwt0nL
+	 NfS9PcB11awfTqYEV6K/MkDg1KiA4mev84jLXj8tyl6wOdnHsvgpC6D35rgfMo8xftcb4
+	 nn8zEw/AJX0OqljggXfiv9hSj6tauEP3G/hupDfYXUKuaIJd14fhB1pWfkAssK/99Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636213;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NZgRK4AXWbVCfdvaxGkHgnbTIx5A5lXs4a2FshK+5CY=;
-	b=hTbhrk0S7qCH2U95YHsGcfbnrWGyxxJvgSzCAEmGpQMH2zsVP0yhyat+S/rZ37BKzqWw
-	 1eyVh/G9vskTRnuiftQAejO8+umpEwJ7u2MUF6uEbjHZ0Q1tqfRbtVj9JzWEDR11wb66m
-	 HxktWWKlpEhpvGUYJOT7WhoWoYuB8yxjWVWdYlh3fUU1GOA8ccaJG1tb87lFUv4HZfor1
-	 56kWEaw9AsqAiUP2UnAUk4M+3Lc8LOkjbHcUy25fPJaCVZd7z+QIONWyF3Q8N4vjjqVbp
-	 VkQhsGjjvLyaYguhuEL2F/AyaSgv9fgLKLpz1eiK8+MEaplGXUNwnSQDsrZyYVkEW0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636394;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oXHqeB5dyA2pMc2iit9wihVSZ++9+pOC5HaI/3VF6Q4=;
+	b=qMfYOnMQ9sD37qbA+E7iQbB7lIRzEQLgyUIRiGwdcZeFThZn+xqFAbKwljlO6ipGYmFU
+	 h/BiA6Z3LiBSc2jYu5YRPHPl/HdD1z6OfTB8GHmPrTr2f5hTjNj332oG0FUy+6bwHgH4K
+	 74Xdkw4djCsuzdaHuAH7rlb0nbyzIkQHx9hZfLLDArzAlMdCsUE3Y7Wk9CaFM7SI87OY/
+	 N6MAn6raV7E4fU+iLwyN0jAC3MWX+GCmdsDOO6PopQL44sVWUWURyxNrhV6ofkwUW3JUg
+	 T0hzoy6vYJ/arq6f9G/P/5uTYXjFaTtg8VZFE6eA7Kju7JmfkfgTOKy3BlK9dL3UIpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7cjifKY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5udSjC6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCA1606A31F;
-	Wed, 30 Dec 2026 13:10:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E508606A31F;
+	Wed, 30 Dec 2026 13:13:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7cjifKY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26B391F000D9;
-	Wed, 30 Dec 2026 13:10:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5udSjC6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B94981F000DA;
+	Wed, 30 Dec 2026 13:13:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798636212;
-	bh=NZgRK4AXWbVCfdvaxGkHgnbTIx5A5lXs4a2FshK+5CY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d7cjifKYE15B80TmyctjUCHok2mJ8k7IofBT6P8uvNbrNfqKiWxle3UvtYr74N8jT
-	 tZXh409zOQ82ZK0LhXnqxq1UvJ1k6L9XUOaQP0n+A7/Rk0TnHAk1qIBSN7TelFamy7
-	 hRYaq9p6G7AJG7zOiOL2Ws2q6ujXTapZvJGV8I4cmojgl28J3gQIpDCK7EyU3cIFxg
-	 IiQfhfJqz9y7/JWKF6DyJRNArtE5BaNYDKbpQgTvGJ3TCM+DTXFBNhrNYcytA9He33
-	 ooQ3TK4UV+9KX78ktUEoBdhESoqjUvOHURTRfD7tzvlh8Ou9qxaaX7wb6mRKPTESgx
-	 vFMhds3n6exsg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH 06/26] fprobe: Respect FPROBE_FL_KPROBE_SHARED in exit handler
-Date: Wed, 30 Dec 2026 22:10:10 +0900
-Message-ID: <undine-1798636210588225285-81364ea31f2980da@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <sashiko-outbox-291887@kernel.org>
-References: <20261229155540.78182-1-mhiramat@kernel.org> <20261229155540.78182-7-mhiramat@kernel.org> <sashiko-outbox-291887@kernel.org>
+	s=k20260515; t=1798636394;
+	bh=oXHqeB5dyA2pMc2iit9wihVSZ++9+pOC5HaI/3VF6Q4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=I5udSjC6iOItWrbhwWYNOaBGTaPtYYEhu8/44NC22V9Ydic2fDvLkWij5MsocQ1Ut
+	 IGNFmI0osE1+19wQ106LL+Mp8hcfkijCyKxjhzDDseGd/nNFzlnk/woV6p0o6IutzM
+	 W0JnGUUXTW95d1nzFmpcvJOrcLEHHAYQHUaqqAQ4H+qJPZaO2b64FW10psm8aj5cjo
+	 Or8Zfm4BsGi8TZFjc0qeDWNpKHv4Xm3YDUshDL+WZgICOZpFANLLeqfH/NI12yTcfu
+	 AekrrMrKHTaowfN/57hEjQUdcJBooPApXeX1P1o9ZhHz1IRpP15hnrwoxoZF2BIrEo
+	 qJk39PYiUFK2g==
+Date: Wed, 30 Dec 2026 13:13:12 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, Muchun Song <muchun.song@linux.dev>, 
+	Vlastimil Babka <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
+	cgroups@vger.kernel.org, linux-mm@kvack.org, bpf@vger.kernel.org, 
+	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] cgroup: queue css release work from irq_work
+Message-ID: <azT8-6jaTkoRqTIr@kernel.org>
+References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
+ <20261229214205.389094-1-moha.bekh.pro@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -58,49 +62,115 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
 
-On Tue, 29 Dec 2026 17:08:22 +0000, sashiko-bot@kernel.org <sashiko-bot@kernel.org> wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] fprobe: Fixes tag cites function-graph rewrite instead of
->   ab51e15d535e
-> --
+On Tue, Dec 29, 2026 at 10:42:05PM +0100, Mohamed Bekheira wrote:
+> kmalloc_nolock() is meant to be callable from any context, including
+> with a raw spinlock held. BPF uses it for local storage, so it runs from
+> sched_ext callbacks and from tracepoints with a runqueue lock held, and
+> charges the map's memory cgroup through __memcg_slab_post_alloc_hook().
 > 
-> commit 606cec2cf5ff3a8863fa39fd568ed4220fd84e3a
-> Author: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> That charge can drop the last css reference of an offline memcg: when
+> the per-CPU memcg stock has no free slot, refill_stock() evicts another
+> memcg with drain_stock(), which does css_put(). A memcg that went
+> offline while it still had live sockets (a container that exits) can be
+> pinned only by that stock slot. css_release() then queues
+> css->destroy_work, which takes the workqueue pool lock and wakes up a
+> worker: try_to_wake_up() takes the runqueue lock of another CPU while
+> this CPU holds its own.
+>
+> This deadlocked a 24-CPU host running a sched_ext scheduler whose
+> ops.running() creates task local storage, with Docker containers being
+> started and stopped. CPU 16 holds its rq lock:
 > 
-> > fprobe: Respect FPROBE_FL_KPROBE_SHARED in exit handler
-> >
-> > FPROBE_FL_KPROBE_SHARED protects callbacks shared with kprobes against
-> > recursive invocation across normal and interrupt contexts using
-> > kprobe_running() and kprobe_busy_begin()/end(). However, fprobe_return()
-> > invoked fp->exit_handler() directly without checking
-> > FPROBE_FL_KPROBE_SHARED, allowing a kprobe and the exit handler to nest
-> > across interrupt context or if another kprobe became active before return.
-> >
-> > Introduce __fprobe_kprobe_exit_handler() to check kprobe_running() and
-> > wrap fp->exit_handler() in kprobe_busy_begin()/kprobe_busy_end(), and
-> > call it from fprobe_return() when FPROBE_FL_KPROBE_SHARED is set.
-> >
-> > Fixes: 4346ba160409 ("fprobe: Rewrite fprobe on function-graph tracer")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+>   raw_spin_rq_lock_nested+0x27/0xb0
+>   try_to_wake_up+0x261/0x860
+>   __queue_work+0x191/0x5c0
+>   queue_work_on+0x91/0xb0
+>   drain_stock+0xaa/0xb0
+>   refill_stock+0xb3/0x1d0
+>   obj_cgroup_uncharge_pages+0x47/0xe0
+>   __memcg_slab_post_alloc_hook+0x405/0x540
+>   __kmalloc_nolock_noprof+0x473/0x4c0
+>   _kmalloc_nolock_noprof+0x4b/0x70
+>   bpf_map_kmalloc_nolock+0x46/0x80
+>   bpf_selem_alloc+0x6e/0x250
+>   bpf_local_storage_update+0x3d0/0x6a0
+>   bpf_task_storage_get+0xb8/0xd0
+>   bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
+>   bpf__sched_ext_ops_running+0x4c/0xac
+>   scx_start_task_running+0x10a/0x130
+>   set_next_task_scx+0x189/0x230
+>   __pick_next_task+0x1b1/0x230
+>   __schedule+0x155/0x17c0
 > 
-> [Severity: Low]
-> Should the Fixes: tag point to ab51e15d535e ("fprobe: Introduce
-> FPROBE_FL_KPROBE_SHARED flag for fprobe") instead of 4346ba160409 ("fprobe:
-> Rewrite fprobe on function-graph tracer")?
+> while CPU 15, holding its own rq lock, waits for CPU 16's in
+> ops.dispatch() -> scx_bpf_dsq_move_to_local() -> switch_rq_lock(), and
+> other CPUs pile up behind both.
+>
+> The same path can be hit without sched_ext: a tp_btf/sched_switch
+> program that creates task storage, with offline memcgs pinned by
+> sockets in the memcg stock of its CPU. In a 4-CPU lockdep VM, this gives
+> on the first trigger:
 > 
-> That commit only applied FPROBE_FL_KPROBE_SHARED to the entry handler,
-> leaving fprobe_exit_handler() calling fp->exit_handler() directly, and the
-> rewrite carried that omission over into fprobe_return().  With Cc: stable,
-> older stable kernels using rethook-based fprobe would look unaffected:
+>   WARNING: possible circular locking dependency detected
+>   memcg_nolock/114 is trying to acquire lock:
+>    (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x110/0x780
+>   but task is already holding lock:
+>    (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
+>   [...]
+>    __queue_work+0x110/0x780
+>    queue_work_on+0x61/0xc0
+>    drain_stock+0x179/0x180
+>    refill_stock+0x1f0/0x360
+>    __refill_obj_stock+0xcf/0x340
+>    __memcg_slab_post_alloc_hook+0x4bc/0x720
+>    __kmalloc_nolock_noprof+0x5bc/0x650
+>    [...]
+>    bpf_task_storage_get+0xaf/0xc0
+>    bpf_prog_2d1adad092bd89be_mnl_switch+0x8f/0xb7
+>    bpf_trace_run4+0x1ce/0x480
+>    __schedule+0x952/0x1d10
 > 
->   Fixes: ab51e15d535e ("fprobe: Introduce FPROBE_FL_KPROBE_SHARED flag for fprobe")
+> and the CPU then hangs in try_to_wake_up() (RCU stall).
+> 
+> Any css_put() from such a context can hit this, not only the memcg
+> stocks. Do what obj_cgroup_release() already does for objcgs: have
+> css_release() add the css to a lockless list and queue an irq_work,
+> which queues css->destroy_work on cgroup_release_wq as before.
+> llist_add() and irq_work_queue() are safe in any context, including NMI.
+> The release work runs one interrupt later; nothing else changes.
+>
+> The deadlock was found while developing a sched_ext scheduler
 
-Indeed. Let me update the tag.
+This is useful, but
+
+> and the
+> analysis, the reproducer and this patch were prepared with the help of
+> Claude (Anthropic's AI coding assistant). I reviewed the change and the
+> test results myself.
+
+I think this part should not be part of the changelog (better to put
+it under --- line).
+
+> Suggested-by: Roman Gushchin <roman.gushchin@linux.dev>
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+> Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+> ---
+
+Personally I don't really enjoy reading AI written changelog
+as it tends to be unnecessarily verbose and less readable.
+
+But this is not too bad.
+
+FWIW, the approach and code looks correct to me, so feel free to add:
+Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+
+Sashiko's comment on v2 (to avoid making the struct larger)
+seems worth addressing, though.
 
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Cheers,
+Harry / Hyeonggon
