@@ -1,57 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798595783;
-	b=LBsD3vSxTtEeuL6uxfjYgQ9pgKhOTFPvKaLElF0FmBAehAwIRP7918GPfVC2y8WoFSz0
-	 MuP1uB4684z2AgLEXsm0l6IGSlB4RKX9+a/cZtAvJnuv1vg6Y1MwwyetYJUZkDuqkl9r2
-	 SmrFbQyZMzf+ZNAAYCMnkWt1zJE8d71dk3zsXXnsyCWXzBDFmILcOAWqv+2j5c8y7bP6j
-	 RSUGvL/RaZZvhOPcvNbG/VMBgbCsG7LS/ZtEYJhCDDWa6Nb5BnNmA3wYwV/NNpK66g0Qu
-	 ir5C6H8JIPtm/ZBHy+C1hmEHuFLYnwZkDaa6AjHUqyS0Oief8yBmhZELUrfuztZdd1A==
+	t=1798596122;
+	b=Nw02ztCtucmrAOQNwGPzgWUpnC0PME59VMskZRAgfe6Favc5eAC1yNHyqBwu9npEuxGU
+	 rcqrbNX+2J00pb4pBc9zcGLMs8vdejS+ySkqCSEVeTMjeLvpGLZB+IRqNkl6I/5oBOO6W
+	 A0+WXYYwIMGpJETWvWElFbP2TQ+zzQoHlEZg2bLqhEs4WH6et4vq0lNCLgBD4YWzs9uMU
+	 HYMDiq3+j+mdCgpqLcuwF09bLmTbKt30/DDwZDSsRV/Tf6r71/WbDuxNRC8ffpde5YE3O
+	 juDxgyCGp1QKsdVSmTA7JVGK8EJO2Nk8R0ltHCry6Cl4QhuRNwH5L/d2j1CXEMNkWkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798595783;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sAnvYDfuEhyaaXi50XrH4iCKe4iAk42GEypQgqKpbCw=;
-	b=EgcDGO3ZdJttUDgVP38TUFuMHcAw7dO/1z9++XPiK2BbwnoWv1Im7GPmDhj4nmzBg5hc
-	 yx9tnlGkoDEMh9z81i+V/T30nfZ0ahxO+tXc9TFwo5zW3G09B3nTruMHL0IRS9N6+GWNW
-	 UfPO7y73YHzm4+fFPswzZLydX9YgUST51zzRxlFWEYhmwv+YYqhNhbAt4yZFDcYCCw/DZ
-	 /AZpBokUbgJHhG4fNwRH4CMHXPaKBVvj5k0FVlXthLveNBzjrVZM0Z8YzNZ1LQFHf4moA
-	 H9Y9NbIrxkb4esxwpC9xN9Oi4R+gddeT+yDw6G3l/iDxB446i9mh4vzUMXKXPt+R/mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798596122;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:To:Cc:Subject:From:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=s3QpltO2mqgEpxh7VCssWwr6u9TZj/Hhg0v+XdOkEkc=;
+	b=Iyfw0IoIzH9qK1I9f6xISTDKdRNk+WMPp3MBoeUnSK3tFrI9l54LHZYE1HlmmSbH39zi
+	 XYdl6hF/QXemDcm8xQD3cSVp7Y+xP3ekOG1pEP0oiRTPGCo+1wY++iRkBsq0+ptFtjcJu
+	 O+ule4ES4KdywNr7u3wuWGsQoXlIQOWp56KGxn/Ju5NSsryzpSgd6iRgPjRIs9OVorNcH
+	 Gt6a0JQtK/qPN6P0hdh9E/l1/1yKtS0YTE7cdgsrfAp3rYTbAFkQY5waM6+A5einSnde+
+	 bsW/uGLx2eVQoBrz0q6vaWGy60WYMhQGWFfPuQt6NQ39QVvi7lCc9vy0JubqA5WxM5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBO2RsW1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z5wTq7lH;
+	arc=none smtp.remote-ip=209.85.221.176
+Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC44606A6AF;
-	Wed, 30 Dec 2026 01:56:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B40606A31F
+	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 02:02:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B40606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBO2RsW1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FDCC1F000D9;
-	Wed, 30 Dec 2026 01:56:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798595783;
-	bh=sAnvYDfuEhyaaXi50XrH4iCKe4iAk42GEypQgqKpbCw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DBO2RsW17BZt608W6It3Qwnz4zhcBd4f0VpL/5haFzXdBQnI8hZLJzEttA1Lwi6J5
-	 AasXWginoK26Gxgpt2FVhTK1IV9fbyIbf3fH9hEgRBKM7h6SGSlDKfhI8TB4gFpzsQ
-	 JPK+agQo2QeT9IifagerPsMrSVwU24gcM91sLOBiaF2K1sfkjnBeVZyUaZjiSNEee7
-	 F+mQ2UB5rQ1cXfrz1SRGiplmM58ACJ3trHRvWeg0LEU/lai8YfWd4q0MFO+jYZYYZp
-	 /SPuQ+PhULC4tD4QQPQo/3lsr8b6Mae5iRx4NBfoNagxXaH/9L3d7M2nhiS5puJGn9
-	 VhHjpOnAVe5yw==
-Message-ID: <sashiko-outbox-292244@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 11/11] net: enetc: forget XDP frags released by the
- BPF program
-Reply-To: sashiko-reviews@lists.linux.dev
-To: wei.fang@oss.nxp.com
-Cc: imx@lists.linux.dev, bpf@vger.kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261229020022.2017011-12-wei.fang@oss.nxp.com>
-References: <20261229020022.2017011-1-wei.fang@oss.nxp.com>
- <20261229020022.2017011-12-wei.fang@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z5wTq7lH
+Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f03ccb1e11so2121875e0c.0
+        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 18:02:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798596121; x=1799200921; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s3QpltO2mqgEpxh7VCssWwr6u9TZj/Hhg0v+XdOkEkc=;
+        b=z5wTq7lHxSkgECLlmOJrOCkm2rZdSsrAWuvcb/dv/KL+6qXe0nZ5Sp+fPSpuonWY9R
+         vZYj43pN8YebnwUbHDb6po9/ih2VYI/7+XpTarM0uWuK3WzYpBuRD16ZGJ5wzVYJodKf
+         2KjpfSNnrmxj8ePCOjN+WxuYvWOv0v+ctS4Hkc65KoKofUrr3EpDTDGL5ev0jzo/EzQO
+         nYFZXTdO2xX7EWJEjG5X7egHFtqqzYxUp4y2ocZqxmgz1v5lr9TvBcK1u05onDh3sywj
+         5IKw5C7b4Xu1lnW1VOE7ZSisGxkHEYJfP23ZfE/O9qHkhIo6wERxJMa2A/dz8y7JT3iv
+         27OA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798596121; x=1799200921;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:from
+         :subject:cc:to:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s3QpltO2mqgEpxh7VCssWwr6u9TZj/Hhg0v+XdOkEkc=;
+        b=tEzHaa0Hr4M2Erdj368/ex6pCP22mnfOmWtora6Kfx0GG9GaWk46ZccTN2SZqQjmJr
+         uPBWIOUBZr80epPWZBJlo2ucNzlNL7AkIiTu/3irN9reXF9C9wclruyxL99qzEyT8vLN
+         ViHxrLrkIOqxNHbSke3vDXMc9vl8Vy/2Y/7i/BD8G5y3TmmHKbqFF3NVCt6OQ51bI+ib
+         fiXd7ZTT1a5nB5wabPF4jgQiLZ3qEPgT+Yb1DzpKcl364pAyCW06I3Ty7CZ6BggHplML
+         weUYFGmxLylqO5v2XXVc/Uis+APx5KPkDVHQs/NW4vZMNaf3Gc0r+duN6Hc+DPxYaRAg
+         gzMw==
+X-Gm-Message-State: AB4q+uFIo3lJiC/CiLLZcjSeoaBMfARBHmX+evUpVg3FKVxKL0YhJavC
+	rPdNrATRJNT4sUaAmtkDlfK5WGVaVKOc2L46n4dR8ouHUiqXycysWGxJ
+X-Gm-Gg: AZFdTZc9dbmMTD9/pWjiHvN7tyUz+KTWoNy5Inxq5w+aU0zTn94iypBo4CWCCGC9Ycs
+	PbwJPf5fCLKHo41gQ/bLpUKwn94PS7vO2oyFoPM4vrnCBoL2P1Bc08NZ2EwI3Qwz0Dyfbl6EmFi
+	qkjtaI3O2rsPrCi1JWONpeygXrEbpLCIR7WFFWC0384CtsqGGa7QPblvjT+Q7CaNRf5T6/4KpxH
+	7tZG1nks1kpf9N3ZLvXwAPbk9Ip0WC31X/O27se9SIZVJydXSmiaPrSIc0y1KNKeCHqARf7ilvK
+	VjqBKH79qkl4ohxOkzMeMr7zKeuU80sOnw3IV+KoSq8BDxRLfFI2qu/fjcYIPINumxYQdsFHlad
+	Sz54sb4ivrIC4M515Gu5zj4sKHQiC9Ikp32a7Rp4Al5KEWdoziBt9c1MdpQa/CwKSBx7zrX4qRH
+	x2o6g3bRvb55f69dsqFomOcjn1M/llWP6SlWlCPYpaedegHCGwZ8z7saNT1L7K5skxFkRTTW7Vv
+	hGR2zy1m/Lic0LrzUppY2hZ+UPSVaF12hod2Abv9W0VsLxxM2bMMYhK2BtQKER2YXSzhXWABgel
+	rf6fnZazoGtK2oI45ipRB3M8H0CNnSSzNe2OkoEqkfMCpOfW0hjnVfPh7yTG9e2vDCpxvO5L7rI
+	pUrRHSMFxb+LeFAUNLwX2GE1dJp6Ia0LKPSe2vjRvUJETK5ldGHGwjvrncnU9TGVLYdlCj7t9Aq
+	g=
+X-Received: by 2002:a05:6122:3291:b0:5f1:cb48:3f54 with SMTP id 71dfb90a1353d-5f1f4be1722mr7880234e0c.16.1798596120983;
+        Tue, 29 Dec 2026 18:02:00 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f20a01da0bsm5006036e0c.10.2026.12.29.18.01.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 18:02:00 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 18:01:57 -0800
+Message-Id: <DNXP41IXUCAG.1ZNI2R9DC4PP8@gmail.com>
+To: "Ruslan Semchenko" <uncleruc2075@gmail.com>, "Quentin Monnet"
+ <qmo@kernel.org>
+Cc: <bpf@vger.kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>
+Subject: Re: [PATCH bpf-next] bpftool: Bound sscanf() field widths in
+ kernel_syms_load()
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+In-Reply-To: <20261229211230.72871-1-uncleruc2075@gmail.com>
+References: <20261229211230.72871-1-uncleruc2075@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -61,108 +107,20 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 01:56:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: enetc: per-frag atomic page refcount ops on 1500B XDP
-  frames
-- [Low] net: enetc: enetc_xdp_put_frags() unmaps and frees reusable
-  pages
---
+On Tue, Dec 29, 2026 at 01:12 PM Ruslan Semchenko <uncleruc2075@gmail.com> wrote:
+> The "%s" and "%[" conversions that parse /proc/kallsyms have no field
+> width. Add widths matching the sizes of kernel_sym::name and
+> kernel_sym::module.
 
-commit f7340a3902a8d4ab03f06af9f6636a74ffe5d41c
-Author: Vladimir Oltean <vladimir.oltean@nxp.com>
+No need. Nothing can overflow here.
+sscanf() copies from buff[256] into name[256].
+module[64] gets at most MODULE_NAME_LEN = 64 - sizeof(long) bytes.
 
-net: enetc: forget XDP frags released by the BPF program
+> While at it, replace the stray 's' after the module scanset with the
+> closing ']' that was meant to be matched.
 
-This commit takes a temporary extra page reference on fragment buffers
-before running an XDP program so fragments released by BPF helpers stay
-alive until the RX ring unmaps and forgets them.
+That changes nothing. The 's' is after the last conversion,
+so sscanf() returns the same value.
 
-> diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/e=
-thernet/freescale/enetc/enetc.c
-> index f71ca8e7612b7..55253b3935bed 100644
-> --- a/drivers/net/ethernet/freescale/enetc/enetc.c
-> +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-
-[ ... ]
-
-> +static void enetc_xdp_put_frags(struct enetc_bdr *rx_ring,
-> +				struct xdp_buff *xdp_buff, int rx_ring_first,
-> +				int rx_ring_last)
-> +{
-> +	struct skb_shared_info *shinfo =3D xdp_get_shared_info_from_buff(xdp_bu=
-ff);
-> +	int f =3D 0, nr_frags =3D enetc_xdp_buff_nr_frags(xdp_buff);
-> +
-> +	/* Skip the head buffer */
-> +	enetc_bdr_idx_inc(rx_ring, &rx_ring_first);
-> +
-> +	while (rx_ring_first !=3D rx_ring_last) {
-> +		struct enetc_rx_swbd *rx_swbd =3D &rx_ring->rx_swbd[rx_ring_first];
-> +
-> +		if (f < nr_frags &&
-> +		    skb_frag_page(&shinfo->frags[f]) =3D=3D rx_swbd->page) {
-> +			page_ref_dec(rx_swbd->page);
-> +			f++;
-> +		} else {
-> +			/* The other half of the page may be owned by the stack */
-> +			dma_unmap_page_attrs(rx_ring->dev, rx_swbd->dma,
-> +					     PAGE_SIZE, rx_swbd->dir,
-> +					     DMA_ATTR_SKIP_CPU_SYNC);
-> +			put_page(rx_swbd->page);
-> +			rx_swbd->page =3D NULL;
-> +		}
-> +
-> +		enetc_bdr_idx_inc(rx_ring, &rx_ring_first);
-> +	}
-> +}
-
-[Severity: Low]
-Can enetc_xdp_put_frags() reuse the page instead of unconditionally
-unmapping and freeing it when enetc_page_reusable(rx_swbd->page) is true?
-
-When the other half of the page is not held by the stack, __xdp_return()
-only drops the temporary reference from enetc_xdp_get_frags(), leaving
-page_ref_count(rx_swbd->page) =3D=3D 1 with the page still DMA-mapped.
-
-Clearing rx_swbd->page forces enetc_refill_rx_ring() to allocate and
-DMA-map a fresh page via enetc_new_page() for every released fragment.
-Recycling reusable pages via enetc_put_rx_buff() would keep them on the
-reuse path.
-
-[ ... ]
-
-> @@ -2131,8 +2215,15 @@ static int enetc_clean_rx_ring_xdp(struct enetc_bd=
-r *rx_ring,
->  			rx_byte_cnt +=3D VLAN_HLEN;
->  		rx_byte_cnt +=3D xdp_get_buff_len(&xdp_buff);
-> =20
-> +		nr_frags =3D enetc_xdp_buff_nr_frags(&xdp_buff);
-> +		if (unlikely(nr_frags))
-> +			enetc_xdp_get_frags(rx_ring, orig_i, i);
-> +
->  		xdp_act =3D bpf_prog_run_xdp(prog, &xdp_buff);
-> =20
-> +		if (unlikely(nr_frags))
-> +			enetc_xdp_put_frags(rx_ring, &xdp_buff, orig_i, i);
-
-[Severity: Medium]
-Does taking and dropping a temporary page reference per fragment in
-enetc_xdp_get_frags() and enetc_xdp_put_frags() introduce a hot-path
-performance regression for standard 1500-byte MTU frames?
-
-On 4 KB-page kernels, ENETC_RXB_DMA_SIZE_XDP is at most 1472 bytes, so
-every full-size 1500-byte Ethernet frame is multi-buffer and hits both
-page_ref_inc() and page_ref_dec() even when the BPF program never releases
-fragments.
-
-This turns XDP_DROP and XDP_TX from zero-atomic-op paths into per-packet
-atomic refcount RMW paths and increases struct page cacheline bouncing on
-half-page flipped frames.  Amortizing page refcount updates with a bulk
-bias (as i40e does) or moving to page_pool would avoid per-packet atomics.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229020022.2017=
-011-1-wei.fang@oss.nxp.com?part=3D11
+pw-bot: cr
