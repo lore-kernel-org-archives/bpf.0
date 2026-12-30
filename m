@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798595783;
-	b=qp8rR69HBp0TeDtJ6KL5WdI+eEoXIzr7L71e/sBr3Jvcvfh+xfYuvWqW/HxXN1yJ/WRI
-	 Acr6hgr5ye5rCNUk/uT7lsCy5dgz8btecO0G1WCWPvbeYU5GKzdmEph95TDkd/LY3Qrim
-	 qp19Tk9ZwAbqi5w3m4nnC430gMZM+G1ETcFFB8yKXVpWrusQjvLh6pmRe7B15ubY/gvZO
-	 o1jOCdFXIkrHt5I6ICfwFc9rhW6AaEp0Q6bWPFGg2QTSYWMKInP6W4pNP57uKU8U5rZ8D
-	 lf9N2hquEYStAp3rlPBgIUs0Qu2xjeIAst50hS6MAitbFpUmj6ikranUhtaq0V2dsJw==
+	b=LBsD3vSxTtEeuL6uxfjYgQ9pgKhOTFPvKaLElF0FmBAehAwIRP7918GPfVC2y8WoFSz0
+	 MuP1uB4684z2AgLEXsm0l6IGSlB4RKX9+a/cZtAvJnuv1vg6Y1MwwyetYJUZkDuqkl9r2
+	 SmrFbQyZMzf+ZNAAYCMnkWt1zJE8d71dk3zsXXnsyCWXzBDFmILcOAWqv+2j5c8y7bP6j
+	 RSUGvL/RaZZvhOPcvNbG/VMBgbCsG7LS/ZtEYJhCDDWa6Nb5BnNmA3wYwV/NNpK66g0Qu
+	 ir5C6H8JIPtm/ZBHy+C1hmEHuFLYnwZkDaa6AjHUqyS0Oief8yBmhZELUrfuztZdd1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798595783;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/fx9KxPMcTgEInOFqwcDlZLnxOq2roBOQBpz4cM7tqM=;
-	b=tE36acQn6yMjNLizaGafzzpKrzfiPHKdCh0oIbnIAia4G9pCiO7R1cwKGUU9T+o/Gnxm
-	 S6izY5NBxQ95ett2TYEpsW607gYEr1HtQVgq4hh+Qr3K9VEYtxTdxf4r4uODPe+bi9PAs
-	 kI1WO1e0F9kOpOkM1c6/953NZqYwcCSIGVa92ZXPY8f7QfkwVp7ABDIgztYwsWHoxd26e
-	 kVTfjfywZ8rBCjH7n0bGxn5OWZRQcqGg5tbsNpELKJLndI8w1Vy0Ufs2BNKbjCb5dLfI/
-	 hB295r+4aD4luXu29a/bFrFl7IzHio2cK+KRbJrlgEi5GBWVgDvw/Jg6vOpQaVvXjQQ==
+	bh=sAnvYDfuEhyaaXi50XrH4iCKe4iAk42GEypQgqKpbCw=;
+	b=EgcDGO3ZdJttUDgVP38TUFuMHcAw7dO/1z9++XPiK2BbwnoWv1Im7GPmDhj4nmzBg5hc
+	 yx9tnlGkoDEMh9z81i+V/T30nfZ0ahxO+tXc9TFwo5zW3G09B3nTruMHL0IRS9N6+GWNW
+	 UfPO7y73YHzm4+fFPswzZLydX9YgUST51zzRxlFWEYhmwv+YYqhNhbAt4yZFDcYCCw/DZ
+	 /AZpBokUbgJHhG4fNwRH4CMHXPaKBVvj5k0FVlXthLveNBzjrVZM0Z8YzNZ1LQFHf4moA
+	 H9Y9NbIrxkb4esxwpC9xN9Oi4R+gddeT+yDw6G3l/iDxB446i9mh4vzUMXKXPt+R/mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W94aOU1c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBO2RsW1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B2CF606A68B;
-	Wed, 30 Dec 2026 01:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC44606A6AF;
+	Wed, 30 Dec 2026 01:56:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W94aOU1c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A341F000DB;
-	Wed, 30 Dec 2026 01:56:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBO2RsW1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FDCC1F000D9;
+	Wed, 30 Dec 2026 01:56:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798595782;
-	bh=/fx9KxPMcTgEInOFqwcDlZLnxOq2roBOQBpz4cM7tqM=;
+	s=k20260515; t=1798595783;
+	bh=sAnvYDfuEhyaaXi50XrH4iCKe4iAk42GEypQgqKpbCw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W94aOU1cOe/BC6Hu6ELAjobH5tOl1hcD3iet0tcgu8gT57wDwFFgwiVzo1B14KlXi
-	 WAdylMUZhLDey8lR9+btpoaR4HZXI5d0cjX9QGf2bbyE2z4JHsm/1Jsg+jgQanh0TL
-	 9psqCoa0UZHcr3bgbPZCjcOPqwQBzCBdXJIJ24rksL29atCZr4ySkh+l+JzidF38B3
-	 jwGsQq31nOgBrezkhOXi9CfxchioFMVUkOGbvHv2FVcvIRJB72o3sbuGgQVw4ZnzbU
-	 dRlGCE2Kkv2OGsBAkiljiN41Om1VgK6cuv4lUyT1kqe7Pa6OwPi20Ec8uw7cx6yOr+
-	 s9lXXEu3AY+iw==
-Message-ID: <sashiko-outbox-292243@kernel.org>
+	b=DBO2RsW17BZt608W6It3Qwnz4zhcBd4f0VpL/5haFzXdBQnI8hZLJzEttA1Lwi6J5
+	 AasXWginoK26Gxgpt2FVhTK1IV9fbyIbf3fH9hEgRBKM7h6SGSlDKfhI8TB4gFpzsQ
+	 JPK+agQo2QeT9IifagerPsMrSVwU24gcM91sLOBiaF2K1sfkjnBeVZyUaZjiSNEee7
+	 F+mQ2UB5rQ1cXfrz1SRGiplmM58ACJ3trHRvWeg0LEU/lai8YfWd4q0MFO+jYZYYZp
+	 /SPuQ+PhULC4tD4QQPQo/3lsr8b6Mae5iRx4NBfoNagxXaH/9L3d7M2nhiS5puJGn9
+	 VhHjpOnAVe5yw==
+Message-ID: <sashiko-outbox-292244@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 10/11] net: enetc: flip RX buffers before
- XDP_REDIRECT, not after
+Subject: Re: [PATCH net 11/11] net: enetc: forget XDP frags released by the
+ BPF program
 Reply-To: sashiko-reviews@lists.linux.dev
 To: wei.fang@oss.nxp.com
 Cc: imx@lists.linux.dev, bpf@vger.kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261229020022.2017011-11-wei.fang@oss.nxp.com>
+In-Reply-To: <20261229020022.2017011-12-wei.fang@oss.nxp.com>
 References: <20261229020022.2017011-1-wei.fang@oss.nxp.com>
- <20261229020022.2017011-11-wei.fang@oss.nxp.com>
+ <20261229020022.2017011-12-wei.fang@oss.nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -63,75 +63,106 @@ Precedence: list
 MIME-Version: 1.0
 Date: Wed, 30 Dec 2026 01:56:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] net: enetc: Fixes tag cites 9d2b68cc108d instead of 628050ec952d
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] net: enetc: per-frag atomic page refcount ops on 1500B XDP
+  frames
+- [Low] net: enetc: enetc_xdp_put_frags() unmaps and frees reusable
+  pages
 --
 
-commit e44706a06fc6ad06d03b70e14c03e92fb3d21991
+commit f7340a3902a8d4ab03f06af9f6636a74ffe5d41c
 Author: Vladimir Oltean <vladimir.oltean@nxp.com>
 
-> net: enetc: flip RX buffers before XDP_REDIRECT, not after
->
-> The RX ring recycles half pages: when a buffer is passed up the stack or
-> redirected, enetc_flip_rx_buff() checks whether the page refcount is 1,
-> and if it is, takes another reference and puts the other half of the
-> page back into the RX ring. A refcount of 1 is interpreted as: the only
-> reference is the one now owned by the consumer of the current buffer,
-> so nobody else is using the other half.
->
-> On XDP_REDIRECT, the flip is done after xdp_do_redirect() returns. That
-> interpretation is only valid while the redirect target still holds its
-> reference, which is not always the case. Some targets consume the
-> buffer synchronously:
->
-> - AF_XDP sockets in copy mode: xsk_rcv() copies the data into the UMEM
->   and calls xdp_return_buff() right away.
-> - devmap broadcast with no destination, for example when using
->   BPF_F_EXCLUDE_INGRESS and the map only contains the ingress port:
->   dev_map_enqueue_multi() calls xdp_return_frame_rx_napi() and returns
->   success.
->
-> For MEM_TYPE_PAGE_SHARED, returning the buffer calls page_frag_free(),
-> which drops the reference. So by the time enetc_bulk_flip_buff() runs,
-> the refcount no longer means what the driver thinks it means:
->
-> - If the other half of the page is held by the network stack, for
->   example by a previous XDP_PASS skb sitting in a socket queue, the
->   refcount is now 1, the page is considered reusable, and the half
->   owned by the skb is put back into the RX ring. The next frame
->   received by ENETC overwrites the skb's data. This is easy to
->   reproduce with an AF_XDP copy mode program which passes the
->   non-matching traffic to the stack.
->
-> - If nobody else held the page, it has already been freed. The flip
->   reads the refcount of a free page and unmaps it. If the page has been
->   reallocated in the meantime with a refcount of 1, ENETC will DMA into
->   memory owned by somebody else.
->
-> Flip the buffers before calling xdp_do_redirect(), like XDP_PASS
-> already does before napi_gro_receive(). As a side effect, the DMA
-> mapping of a non-reusable page is now also removed before the page is
-> handed over, rather than after.
->
-> On redirect failure, the buffers no longer belong to the RX ring, so
-> release them with xdp_return_buff() instead of recycling them with
-> enetc_xdp_drop().
->
-> Fixes: 9d2b68cc108d ("net: enetc: add support for XDP_REDIRECT")
-> Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com>
-> Signed-off-by: Wei Fang <wei.fang@nxp.com>
+net: enetc: forget XDP frags released by the BPF program
+
+This commit takes a temporary extra page reference on fragment buffers
+before running an XDP program so fragments released by BPF helpers stay
+alive until the RX ring unmaps and forgets them.
+
+> diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/e=
+thernet/freescale/enetc/enetc.c
+> index f71ca8e7612b7..55253b3935bed 100644
+> --- a/drivers/net/ethernet/freescale/enetc/enetc.c
+> +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
+
+[ ... ]
+
+> +static void enetc_xdp_put_frags(struct enetc_bdr *rx_ring,
+> +				struct xdp_buff *xdp_buff, int rx_ring_first,
+> +				int rx_ring_last)
+> +{
+> +	struct skb_shared_info *shinfo =3D xdp_get_shared_info_from_buff(xdp_bu=
+ff);
+> +	int f =3D 0, nr_frags =3D enetc_xdp_buff_nr_frags(xdp_buff);
+> +
+> +	/* Skip the head buffer */
+> +	enetc_bdr_idx_inc(rx_ring, &rx_ring_first);
+> +
+> +	while (rx_ring_first !=3D rx_ring_last) {
+> +		struct enetc_rx_swbd *rx_swbd =3D &rx_ring->rx_swbd[rx_ring_first];
+> +
+> +		if (f < nr_frags &&
+> +		    skb_frag_page(&shinfo->frags[f]) =3D=3D rx_swbd->page) {
+> +			page_ref_dec(rx_swbd->page);
+> +			f++;
+> +		} else {
+> +			/* The other half of the page may be owned by the stack */
+> +			dma_unmap_page_attrs(rx_ring->dev, rx_swbd->dma,
+> +					     PAGE_SIZE, rx_swbd->dir,
+> +					     DMA_ATTR_SKIP_CPU_SYNC);
+> +			put_page(rx_swbd->page);
+> +			rx_swbd->page =3D NULL;
+> +		}
+> +
+> +		enetc_bdr_idx_inc(rx_ring, &rx_ring_first);
+> +	}
+> +}
 
 [Severity: Low]
-Should the Fixes tag point to 628050ec952d ("net: enetc: avoid buffer
-leaks on xdp_do_redirect() failure") instead of 9d2b68cc108d ("net:
-enetc: add support for XDP_REDIRECT")?
+Can enetc_xdp_put_frags() reuse the page instead of unconditionally
+unmapping and freeing it when enetc_page_reusable(rx_swbd->page) is true?
 
-Commit 9d2b68cc108d ("net: enetc: add support for XDP_REDIRECT") flipped
-the RX buffers before calling xdp_do_redirect().  It was 628050ec952d
-("net: enetc: avoid buffer leaks on xdp_do_redirect() failure") that
-moved the buffer flip into the post-redirect success path.
+When the other half of the page is not held by the stack, __xdp_return()
+only drops the temporary reference from enetc_xdp_get_frags(), leaving
+page_ref_count(rx_swbd->page) =3D=3D 1 with the page still DMA-mapped.
+
+Clearing rx_swbd->page forces enetc_refill_rx_ring() to allocate and
+DMA-map a fresh page via enetc_new_page() for every released fragment.
+Recycling reusable pages via enetc_put_rx_buff() would keep them on the
+reuse path.
+
+[ ... ]
+
+> @@ -2131,8 +2215,15 @@ static int enetc_clean_rx_ring_xdp(struct enetc_bd=
+r *rx_ring,
+>  			rx_byte_cnt +=3D VLAN_HLEN;
+>  		rx_byte_cnt +=3D xdp_get_buff_len(&xdp_buff);
+> =20
+> +		nr_frags =3D enetc_xdp_buff_nr_frags(&xdp_buff);
+> +		if (unlikely(nr_frags))
+> +			enetc_xdp_get_frags(rx_ring, orig_i, i);
+> +
+>  		xdp_act =3D bpf_prog_run_xdp(prog, &xdp_buff);
+> =20
+> +		if (unlikely(nr_frags))
+> +			enetc_xdp_put_frags(rx_ring, &xdp_buff, orig_i, i);
+
+[Severity: Medium]
+Does taking and dropping a temporary page reference per fragment in
+enetc_xdp_get_frags() and enetc_xdp_put_frags() introduce a hot-path
+performance regression for standard 1500-byte MTU frames?
+
+On 4 KB-page kernels, ENETC_RXB_DMA_SIZE_XDP is at most 1472 bytes, so
+every full-size 1500-byte Ethernet frame is multi-buffer and hits both
+page_ref_inc() and page_ref_dec() even when the BPF program never releases
+fragments.
+
+This turns XDP_DROP and XDP_TX from zero-atomic-op paths into per-packet
+atomic refcount RMW paths and increases struct page cacheline bouncing on
+half-page flipped frames.  Amortizing page refcount updates with a bulk
+bias (as i40e does) or moving to page_pool would avoid per-packet atomics.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229020022.2017=
-011-1-wei.fang@oss.nxp.com?part=3D10
+011-1-wei.fang@oss.nxp.com?part=3D11
