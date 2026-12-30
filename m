@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644976;
-	b=FkPFOCNfUFuNsA77Pselwrlajd9Rd/MKPMN0ODF0RNFJHda6DQ4W46sCERUH66adwu1J
-	 GnPCZNzAMNNCwGLB0Dk4S45EbQXM93yg6zrjcY+s2uuJ7DA3FXC69MP1G3dI+sPlLKbDy
-	 e2IIUqzu+8nM4NYBHAbdhwVEGkps2ej+AsRtwgAAzphJ1dmRs9VlN8HWrzy07Lemp8tM9
-	 bzPJilVrAuHR5xAu5jXoPrzkWsDuhy1gQzftxTKPpiydLakrBk4VVgw6mCeEe/soYZOMq
-	 BeA7vMS2nRlxnp8qSpQ0tdm8Fg4omBi/h+gOoYgQEE4S8s0DpHrnCCc/BzZV8l2Rviw==
+	t=1798644991;
+	b=o797c7EvY5X9P3UzhyHKn5JQ7oBTPCio0rnCwGVgV9+WvZBtZ5B+SQABt40bUJSr1UWs
+	 yaDsLumofAm7b432UwOnbpV101VxN8sWKeofhyYYjPKCJY5h/WflnEmxsoDmCqrWFVnGs
+	 txLGBlAkQg5FItubBGYBcd4KPtYQiCTN7l/QdHUVjQHRhhO2owH6tZtpBc5vLiDjRyS1n
+	 y7Hio/wEtkEWynCJDLFLvyBUur72EGIZk2bbze2TMIU4gr/fbP5ddvEE6IU4PFEUFur+c
+	 TAc5QcYb6rymrFqLx6XSRxc9Bv7/zIhz+CKDv/UZyJISalj0+2xcwv0ug99XnzyOgOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644991;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=leYqqUrddlEd/TT7UsC1NDNzgKWh3ulhsSClR5KjZZE=;
-	b=J1+y1Ajsm/lQdlaoM3Zz/Bk343tWazMpneDIU4AlwLpqIgz87f+Odvqr/iBCVczJHdGc
-	 1prqT7JZIspvgOmrcRkGP/9VY8uoZqpiWPn2I9RkJ3nwgU8KmyjRFjW+Y+Z/XpFZ98tPl
-	 O7q0YvWsv1aRvReoGtJ6ZFyC2V9q0WVpHUOIEccjTX5knkfIK9WKJ6E7eU41W8BnVL+Ed
-	 ghzsKCqseDlStYgi3Qm+7iVyEkC1cfTHiy/5DmoyZDWHpBGoM99Sypf3gIdIZf4I/+8Bw
-	 vwPCiTrs/Vf+Tp5VmhzHWDGEvnRPvKx0L+NwXKOXyqNpjJCzZr0CfQFe95pp75NOsJg==
+	bh=9H/HWmJsCpFYNZdq0fL2LdrG6JVS5Akd8QVfqudNA5A=;
+	b=Cia7mvB588Qb+zlvQCA4Bx0hdaYPTqdgMlNk/wD7omoQHNSxLcE/AA6JrtjZCLKRaf9p
+	 HAx93RcvwBZogbxrVglpJBnptNvD/9P7iGOB+OGUNDwAQgjIn6z1KTa3VE4m76U6BA7RL
+	 3iONJkYdVLY75l4m9kvHwu+PC6qZEKcrpOvEsvaptfCrXxH775LEec3cJQmx/WkTZJP65
+	 0GDwQm2t9XxqJTKOS37M7SpT29kBjfuvRserVkdRACDhSQHzlct7gauWWXIuuXXJZ+miI
+	 SFhG92IrWhClTCJsRPfdvejmFx6dKBxidCEGwijD8+XE2WJ46a1qbWdAJ1rvzudrmPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDALGy7k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGWgqBY7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2627606A684;
-	Wed, 30 Dec 2026 15:36:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C13606A31F;
+	Wed, 30 Dec 2026 15:36:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDALGy7k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7826C1F00AC4;
-	Wed, 30 Dec 2026 15:36:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGWgqBY7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544051F000D9;
+	Wed, 30 Dec 2026 15:36:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644976;
-	bh=leYqqUrddlEd/TT7UsC1NDNzgKWh3ulhsSClR5KjZZE=;
+	s=k20260515; t=1798644990;
+	bh=9H/HWmJsCpFYNZdq0fL2LdrG6JVS5Akd8QVfqudNA5A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XDALGy7kT8rlrqLn15T8be6/VcuZ3fme0vWJPhM0q0ZSNwxDjQpbqNoHuMzrJT8/M
-	 PBrKVRefZLeT+VVUjojZp9hFfMpHQ1NDQsIWS56EeRjlxPnTqAzbQhPIUS9W56hpy9
-	 6pKkMrLspTNOq73wtsxTbRTLMbMskt64Swo2K50cgPQQm6q6rNk9ye+7myECntJNri
-	 NyniCTFCKaGLkLJYUdsaJ84nxHgcUqrCoUIrQeesxXxovAKR9hKld+hIWzKBAAQf1w
-	 8MX5J8LWbIa3NqTh8jaer+F1HPYDnxVg9yBMMz9Q6JEutpzfkh1Yd3mTyIaHbJSqjC
-	 On7tGVCtszo+w==
+	b=lGWgqBY7E7k4SwijP+bJAlGKa48M2hRUxkvlWfTFHb3R0tyw2pxrVOqxMPgeDREqN
+	 vr+AGxjHct27AlIskZYmD4BiXiZlWNGKN2HA8xfb2kGXmEajZwfTZsHOlIKmjMWxdJ
+	 GWjLo44Uw+CJDUIlNZLYMJu8ERCe7YCN5xxoFRpyJptEBCx6OKKNKf8FbGT58wfMf1
+	 9Yq3uBpC94qluIjHAjkBnJC/vhsocf6338qxbGIv0R7+pABtvwpuVZ9e8f/iJNQoXV
+	 PEQ9HyKzPHzHZB3kXkNFmTnu3ON13m6Np9Ltczn3GEtQ70nv70rpywhkRIZKBTlGap
+	 byJqcfPU8Qeig==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v2 13/26] fprobe: Pin owning modules in register_fprobe_syms()
-Date: Thu, 31 Dec 2026 00:36:12 +0900
-Message-ID: <20261230150245.82233-14-mhiramat@kernel.org>
+Subject: [PATCH v2 15/26] tracing/fprobe: Accept %return suffix in trace_fprobe_match_command_head()
+Date: Thu, 31 Dec 2026 00:36:26 +0900
+Message-ID: <20261230150245.82233-16-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261230150245.82233-1-mhiramat@kernel.org>
 References: <20261230150245.82233-1-mhiramat@kernel.org>
@@ -61,76 +61,43 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Unlike register_fprobe(), register_fprobe_syms() passed resolved symbol
-addresses to register_fprobe_ips() without taking references on the
-owning modules, leaving a race with concurrent module unloading.
+trace_fprobe_show() prints return probes as SYM%return, but
+trace_fprobe_match_command_head() only compared argv[0] against SYM,
+causing deletion commands such as '-:GRP/EVT SYM%return' to fail with
+-ENOENT.
 
-Pre-allocate mods[] before lookup, pin owning live modules under RCU
-(rejecting non-live modules with -ENOENT) around register_fprobe_ips(),
-and release the references afterward.
+Allow an optional "%return" suffix when matching return fprobes in
+trace_fprobe_match_command_head().
 
-Fixes: cad9931f64dc ("fprobe: Add ftrace based probe APIs")
+Fixes: 334e5519c375 ("tracing/probes: Add fprobe events for tracing function entry and exit.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
-Changes in v2:
- - Check READ_ONCE(mod->state) != MODULE_STATE_LIVE to avoid pinning
-   MODULE_STATE_UNFORMED modules, and clarify the commit description.
+ kernel/trace/trace_fprobe.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
- kernel/trace/fprobe.c | 31 +++++++++++++++++++++++++++----
- 1 file changed, 27 insertions(+), 4 deletions(-)
-
-diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index 29b1780719eb..e32410724a99 100644
---- a/kernel/trace/fprobe.c
-+++ b/kernel/trace/fprobe.c
-@@ -1143,19 +1143,42 @@ EXPORT_SYMBOL_GPL(register_fprobe_ips);
-  */
- int register_fprobe_syms(struct fprobe *fp, const char **syms, int num)
+diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
+index 61c1d568539e..7faeaeecac43 100644
+--- a/kernel/trace/trace_fprobe.c
++++ b/kernel/trace/trace_fprobe.c
+@@ -270,10 +270,16 @@ static bool trace_fprobe_is_busy(struct dyn_event *ev)
+ static bool trace_fprobe_match_command_head(struct trace_fprobe *tf,
+ 					    int argc, const char **argv)
  {
--	unsigned long *addrs;
--	int ret;
-+	struct module **mods __free(kfree) = NULL;
-+	unsigned long *addrs __free(kfree) = NULL;
-+	int i, ret;
- 
- 	if (!fp || !syms || num <= 0)
- 		return -EINVAL;
- 
-+	mods = kzalloc_objs(*mods, num);
-+	if (!mods)
-+		return -ENOMEM;
++	const char *sym = trace_fprobe_symbol(tf);
++	size_t len = strlen(sym);
 +
- 	addrs = get_ftrace_locations(syms, num);
- 	if (IS_ERR(addrs))
- 		return PTR_ERR(addrs);
+ 	if (!argc)
+ 		return true;
  
--	ret = register_fprobe_ips(fp, addrs, num);
-+	/* Pin owning modules so they cannot unload before registration completes. */
-+	ret = 0;
-+	scoped_guard(rcu) {
-+		for (i = 0; i < num; i++) {
-+			struct module *mod = __module_text_address(addrs[i]);
+-	if (strcmp(trace_fprobe_symbol(tf), argv[0]))
++	if (strncmp(sym, argv[0], len))
++		return false;
++	if (argv[0][len] != '\0' &&
++	    (!trace_fprobe_is_return(tf) || strcmp(argv[0] + len, "%return")))
+ 		return false;
+ 	argc--; argv++;
  
--	kfree(addrs);
-+			if (mod && (READ_ONCE(mod->state) != MODULE_STATE_LIVE ||
-+				    !try_module_get(mod))) {
-+				ret = -ENOENT;
-+				break;
-+			}
-+			mods[i] = mod;
-+		}
-+	}
-+
-+	if (!ret)
-+		ret = register_fprobe_ips(fp, addrs, num);
-+	for (i = 0; i < num; i++) {
-+		if (mods[i])
-+			module_put(mods[i]);
-+	}
- 
- 	return ret;
- }
 -- 
 2.53.0
 
