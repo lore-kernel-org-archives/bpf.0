@@ -1,81 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659240;
-	b=c96bArLBFOaEgOdMyPXlA6JCcQxjuhHWQavJnSO6LuTQi/ueWB1y4uW3BRnNDgT/Ujez
-	 xq3acOy4VOXYlEfe6sc/bHC4y/eDUEv6pNLXu0vRRG9YzrM3fLTPsZdY5qCnD7Zl0bGKJ
-	 7RxxrNMJ+Y7ukuTT1NTc58uANxrRALfpGN6kfktBSu3lW5yOd3XayUR/TxLoi3gwuXA9p
-	 xlbxLZPnJs92oJoMzFOrnLKiZx/o3ll2h2NGB9eMfaT4Ttp9nvTotQZvDC7t9IZzKq3Aw
-	 +oSTF8q5bZX/5ZyIbmmFDBETtBW3bsVZAjXmQKeYh+JxHEXf9vw5qAnRBGJ2fZW05Vg==
+	t=1798659484;
+	b=yN/iocOeFtbpBw1E8GIgn5C1Jk8O5rFVrkFp54W/D/2XKjKqTp1cuiY7tbPnf6Epw3B7
+	 6zb+4WKATfFq0ZvgoV37G7WKy5UJ3BTKsdkbjhMnhQugPRwhKZ2JSuD8uPvhKtXAm+SFI
+	 39gHMLNKxBBz1sWr6NgtaFBL+GCnDdk/aDvuVazWTeMqNP6jUFww7tP5YMordAA+gz2uc
+	 PbgP2DI5/Nwm0Z9XkfNnA+dTBbUfEl88QASKC5SOO3zPKgy+ljyYzkLbOfDzDgh5yrzzx
+	 MiGTNXgNCD74039xUw86KEKcK6e2l5u/J2fQHwnyg9NWGDWJElbeCMX4cgn8pPA3UXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659240;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=iEelI17AmjHEjz2c3KEyaP9m87xcCjg4myZwzHJuQ7M=;
-	b=hB2Tn3WICGzDFtwWXW1Roilz/kjn3Q+BCCMkrkJwHYvj0gkdcu/Rg5C7Teqg6/J/bjMq
-	 zJbooCv+yTS73b/qxwyPVQx3iR+eOkz5uRLVesY3acqoPJphM1JsFQ6zk7waJrVaDRnC3
-	 QePWIfiDYsHiIwoJHBGFFjHOTj5y+9c2Xp476TU8Z4Frp3pFb+oqXwjl9g/ohClGvZgVW
-	 NDcY0IKN1l3/KHw1coy4+/9oyEnYH241NHhOz5im3qnoqC3M4hmsYN7YCLp4rIXvywkhS
-	 uahPuasROd7j0zCurpi/dYiagP4cIj4R6I57cHbIdavFq6wbMWTeNG0J1/78z+7T4Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659484;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A1DvePFXsjl2WcI52a4twTIW3amnSVnxXPs7ptZsxtc=;
+	b=Eaj9eFCIkWUx/3m5JlNG7sZTqKBKMmtQF8EzPocb/xgd0OxXOU0IlP8ZZ4v5i2jVfrpB
+	 xpIfsTJCygeJ9KOmbndh4nCpfpD/SI7Er97O2WP5Tg8zTTGt2o2jEmPplcZOXRNekTWTn
+	 dEfNlYZpJqDsftpFeIELxrzqn3IL2m8vrXUGc9gxG5UQd2cC1v3kPk0A919Fm4rF3G9AD
+	 +1C9n0rV38rXPq4GyQ5bOGYH6HeIQVudtyuX183+4V9H4G3Ps88fHFhUWj5/wgpQOHBrM
+	 d+gdd9TBCpOExO+dB+M8aCgUwwXYCW4Dn3wRv0BFKNizIRITm2NOUP3Lt7qGgNhOxyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=A8r4En7Z;
-	arc=none smtp.remote-ip=198.54.127.74
-Received: from out-zbxj-a74.jellyfish.systems (out-zbxj-a74.jellyfish.systems [198.54.127.74])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foO5+j+I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3EB606A684
-	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 19:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB3EB606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A98606A31F;
+	Wed, 30 Dec 2026 19:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=A8r4En7Z
-Received: from tychen.cc (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4k00cG1pqBz8sWS;
-	Wed, 30 Dec 2026 19:33:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1798659222;
-	bh=iEelI17AmjHEjz2c3KEyaP9m87xcCjg4myZwzHJuQ7M=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=A8r4En7ZZYHFyVL4cjdCwZaDxTSKb7w6n45i9dt5ihi4a2WDPfdUuOU6AvLcwuA/1
-	 0GkLCphiAYwavtjDrIrdIGzMELgy02OnXod0gw+PLdFyqq0VuZNuUq0Tfuv1bJqug4
-	 6AIJhYkMjvEfzEwrIGgjIkv0fTk2T4Zx246CrPcB2Op5CrKAz9zf7HBV4gozhpMrm9
-	 ARfcVfZkVswYOhAiac2iTEZvNyC9zqGqA6XUQNeCHLSyousMmKoWCIptptIXtR0amn
-	 t8M0VPMcj3cCy2wEqRtNHhbaeMJiQZnfh8W2qrzHgg+nhIXJB/0kfPQc6ieJ9FUhM9
-	 JrwJO09a/UwcA==
-From: Tianyi Chen <hi@tychen.cc>
-To: Xia Yan <yanxia@cmss.chinamobile.com>
-Cc: bpf@vger.kernel.org, Quentin Monnet <qmo@kernel.org>,
-    Daniel Borkmann <daniel@iogearbox.net>, netdev@vger.kernel.org,
-    linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
-    Alexei Starovoitov <ast@kernel.org>,
-    Andrii Nakryiko <andrii@kernel.org>,
-    Eduard Zingerman <eddyz87@gmail.com>,
-    Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-    Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-    Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
-    Emil Tsalapatis <emil@etsalapatis.com>,
-    Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
-    "David S. Miller" <davem@davemloft.net>,
-    Jakub Kicinski <kuba@kernel.org>,
-    Jesper Dangaard Brouer <hawk@kernel.org>,
-    John Fastabend <john.fastabend@gmail.com>,
-    Stanislav Fomichev <sdf@fomichev.me>,
-    "Daniel T. Lee" <danieltimlee@gmail.com>,
-    Gyutae Bae <gyutae.bae@navercorp.com>,
-    Siwan Kim <siwan.kim@navercorp.com>, Tianyi Chen <hi@tychen.cc>,
-    yana06070@163.com
-Subject: Re: [PATCH bpf-next 0/3] bpftool: Insert TCX programs before or after a given program
-In-Reply-To: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
-References: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
-Date: Thu, 31 Dec 2026 04:33:33 +0900
-Message-ID: <179865921387.221884.17026784073691919368@tychen.cc>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foO5+j+I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93DE31F000DA;
+	Wed, 30 Dec 2026 19:37:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798659484;
+	bh=A1DvePFXsjl2WcI52a4twTIW3amnSVnxXPs7ptZsxtc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=foO5+j+IqGFbbVgp90PyHAStijWNg1aoGYXQ8NyNG1AYDw+4WrlqB7NPQfDOSc/PE
+	 0nP2QgOiD0AwU2VX7tvvn20pyzCDzufVAG+pmW7ENlsKEDM+w+HzIw3mY9NHpMcx2N
+	 DHj5s9rUPQqDxlL9oN2qPXgEpKsRYweSoWNaXD2OAmS1OGK+TQCEetfb5qi7LYxtkj
+	 7bV+T26j+7eZrqCHdIIxVTOI1L/sZeyg0noBW7Th/DNoR3eZfrTO18t2HX8xtLLxje
+	 xSPzNvX1UbNbvDb8C5T9aiWtS9HpPBdykzGw6thO8KjBG/vKfB94ArP75BRkhQ65ha
+	 z64qA6AcgIW2g==
+Date: Wed, 30 Dec 2026 21:37:56 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Anastasios Papagiannis <tasos.papagiannnis@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Alexei Starovoitov <ast@kernel.org>, linux-mm@kvack.org,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: Re: [PATCH] mm: Build remote string copy only with BPF_SYSCALL
+Message-ID: <azVdlLsVccLE-bxc@kernel.org>
+References: <20261230113900.536865-1-pmenzel@molgen.mpg.de>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -86,24 +71,30 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-Envelope-From: hi@tychen.cc
+Content-Disposition: inline
+In-Reply-To: <20261230113900.536865-1-pmenzel@molgen.mpg.de>
 
-Hi Xia,
+On Wed, Dec 30, 2026 at 12:38:57PM +0100, Paul Menzel wrote:
+> copy_remote_mm_str() and copy_remote_vm_str() are only used by BPF
+> helpers, and copy_remote_vm_str() used to be built only with
+> CONFIG_BPF_SYSCALL. The commit adding copy_remote_mm_str() moved the
+> code and dropped the guard, so kernels without BPF got unused code.
+> There is no other effect.
+> 
+> Restore the guard, and cover the new function and the declarations with
+> it.
+> 
+> With GCC 12.5.0, this shrinks the text of tinyconfig by 400 bytes on
+> i386 and by 512 bytes on x86_64. For use cases like putting Linux in the
+> flash ROM chip, that is a win.
+> 
+> Fixes: 69d38c792c53 ("mm: Add copy_remote_mm_str()")
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 
-"before" and "after" worked for me on both ingress and egress,
-including with a link-attached program.
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-> The first patch fixes two existing bugs in "bpftool net attach".
+> ---
 
-Both fixed here. Turns out "" also works as "dev" though:
-
-  bpftool net attach tcx_ingress id "$p" "" lo prepend
-
-I tried Sashiko's suggestion to handle this in is_prefix().
-That caught this one too, without breaking "pre" or "over".
-
-Tested-by: Tianyi Chen <hi@tychen.cc>
-
-Thanks,
-Tianyi
+-- 
+Sincerely yours,
+Mike.
