@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798668413;
-	b=mm6YTS9E6hzaopXaworjMQHyy8smh2sqfsPUXOmIAGFS7UPiDP417oDijcLdJE41vJa6
-	 0Kxr97TXPqSLuCiiso2PUL5bpgsub9jQgbVYZkPB9Ub1OCtSyTQr6GaEz10GidrooeWbS
-	 w+bMtBTdGk5tO1HH2VMZa4w4nU/32fEHR2ZyBAc/aCru1lq+VdId6w8XW/I/392WMMLZp
-	 bmy/2kcJzgeJNlsXlH+U4zxb1Usw2E7goGo2r04jkp1Qy5kO1C9g2S8fqvdceATfLsTBi
-	 Ol/diXhT6ZygPfhGuqCgXaoJLLSdKgHI0fmuE0LjgSvArHRR1ejBnC91j9QLRYlEtwA==
+	t=1798669757;
+	b=FodbWM9XdPDOZYFw08VQP8SBp0BqLvuNCIx++Jtyuxyby2W+K01EmH6eIUUt725c7AJY
+	 CBjxQ9Qi+u29/VtE5L4Ws6X27UHNTE0V1ToeDBvMztIcjwG5e6DXZT7xqcZGqCHXKovaa
+	 T6UR7mdgHP7YyJWdCDQevckVl2xLGzUnVz/9vvhl/4ZQimLsHyEFX2pzVRjuT5BM7gtSM
+	 qMMm5YZSLMqvUl8KPeYap94TGxoEEVmxb/8aznHqgKZVmsc91l0bgsiwGlpms8Vail/NL
+	 JGlBDBqUtoM1OCcfoi+fX3NK8u37kXYLgdJyZz8soGc2aOSinimdgVgZ4c5aoZz6lzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668413;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=fxBZNaNEhFXKx7PA8onJpzNHnzFkNra8iVz+YcVU89A=;
-	b=dk/s8SttDSosANdG9F8RSxlc7EfKNqhnWIAf8BMgHD7M5w5s69SZxj2u5w0RS2+fhhR6
-	 +nyKIu7VwRrUtA9ozTs+4uKP3FUTFmYNwhkeCvfWmLllUhpScvWqqyxQ3pNsfgc1yXKUt
-	 AojT/BNm3YMZwMNGJ7qjE5gjFvvX9GQXvdAdMeTcFHXqiZUiHdoKtFb090NZerSZu68cn
-	 DDdqK3tl83DZcEbhZy3rZ4t6gGilZXiLWLqT8gvHGg/FnsTrjvX5sJHGUu0sU0e6RONnF
-	 u/oPF5jpZQ7yoxl2EyAFTkrxRHOUkxkr2wUu5agCuLve20C0EDBcfPL4SWgruhIft8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798669757;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HRqDxMpFBLHIr/PwhoyM64H0ETTTp/5BGrwGXb9jvqE=;
+	b=1WBjBJUROalBSo6G3wRj2yVLsPx9etzhaQatNGvtkb/IKnHQvMZ4VkpB7vTU/F+koNNI
+	 RQMZyZnwYDigE6aff23F27iYueLIpE9OA3u8N6/t0ez7I489XI0DKWrYH7AmVh/Y5/MjY
+	 7LAUsmB6hh4GjMmULpOYKY4soBD1ShWs7LZV8wveA/7Gkdisqb9+lJJC9SQhVVWiU19D7
+	 qLyrpkmQZFVBNMvfOUT7Ezkp/mzngW2PgkCDMcMLN3Tqt6lwLkapVnf+dDCYFl1dsfM4N
+	 RQOlPub1+024cQIK10n6ibc9h3zeKjGpDKUnppjGWjqJ3zwMZAHBE6tCtBsRALLas6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEQAWMKS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aA8UHN2V;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF73606A683;
+	Wed, 30 Dec 2026 22:29:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aA8UHN2V
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798669757;
+	b=p+Mjo8YH/jiFRO4ivfN79IXFfpPK1h/kR3U/R0XQi2m+fCSa5GOssdsPRbqGdjxl8o1e
+	 T50OgLkVv9vX5h9KR28wFhSlWRSdDS2D2BMEtHWjItJWEq1s9myl01q8LyfI3YpcHXFlT
+	 2dSj5H7yEuBnDEZSFDGRuYIJvFh7qsuVLbAh7yefFvcyWzGdj8l3fxmaeSJRwjmFW+8fN
+	 vHlfpe2bWdVLcD/gYhu9nScd9EhefwzVnETumUI/5OKMxv3rvMDCEZ4WAWcimnZtUXpjs
+	 y7o6ZUbza6Ffa50lHWw9dXNabwRZgR8yjYBHxsIfQ0lxYyLnNn8bgF+CQPGS8R77OCg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798669757;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HRqDxMpFBLHIr/PwhoyM64H0ETTTp/5BGrwGXb9jvqE=;
+	b=jc3NN3RIO/pG7OUiQttG2+ULEW/JB1d6T/MavxrjXx1QrfhMWwhJdUzUdrCsdEaZidpt
+	 KBuK+PMlwI0Pco1oJFeawhHkf+uMXp7iwB2GZlJE171QWfZEj6YXOJ5k+mGWKcph5SOFQ
+	 iEN/mAFDMl2WFcn0EXKmrEGfRYOQvwnqxiGso3l8Vd4BFnccUCn4GWFn25OQR3kgEshz8
+	 Gyfx86wTngsANZHBwEN6lcCG6bpIPgB3DuRrbA//U71aZc/FXLxYFpC6gh4JNNN5MFB87
+	 FgK+XhV6qnGr3BKDAnXCxPpQrm8s1agRKkszHfubGyxE9dItCquXNW0sMaf57HxNuBg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEC4606A683
-	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 22:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AEC4606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEQAWMKS
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5a82078eb6so226936166b.2
-        for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 14:06:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798668412; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZzlsolIUL/k5vEbUgNXO7Hfw7sLNpqzlL6K4RxZL0KrUeHWocT2RDOrt4MhWERmAbt
-         iEkgnGThHDzu5jFFpa759XdiEj5Vx4trjt8pTTyYCeOfbMdp5E6YKDXudm60+WsVlxR1
-         W4bmK+Bd2jE4no2Oh5QoewfaybgGVhrs/TNkzedVXEeoeK8ohKqFLx+mHsGIjJ95Pveb
-         ziJIjhcWfrFDbPKt6N+kGdtYpSNQFgkwC/lzQh5i2VWCrenPcKZhz2MprUeDBr5IuyZL
-         1qYsmHs4TX0fmederWXqFV3UfAzM2S4YWEyt7BtM/mZw8MJv+lyF/1q9zmDZyOgQGswY
-         QSow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=fxBZNaNEhFXKx7PA8onJpzNHnzFkNra8iVz+YcVU89A=;
-        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
-        b=E8yOy1cUbM3Wb4ibrxlUzjtsNqjQgei4sWLtaO65hFOD58R7IzUuNM66c06CJfJ8gW
-         kKU04cYc+vE10w+CZUXFyFk+GwPXBVCCpLkzUHM63ScfKAee1XQBxrKpXYfUaz4y9u74
-         bnQp+uXpbXMu/6MofhH3ALAghVDmgrUWwu6oxcrvtB9YQ0Lb1n3xg8onZWX7BW4EG1gM
-         4kHO9Wr0MfDASweOIxxDVbT99ssR/RT1CDO0AAOs1lHsMdbP4u0KrLwNQECgerjHm64i
-         l5uPxfnFM7T8sOdka3tMjIfuE7/pkvFFL7O1d/D1469GdaL1BARFQcqJfWfFIOObDuQo
-         55sg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798668412; x=1799273212; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fxBZNaNEhFXKx7PA8onJpzNHnzFkNra8iVz+YcVU89A=;
-        b=IEQAWMKS90fcm1IgiTOPS93V+54mW/hdKJpX36kI8wP6zJtpOSxf0GGeHmNujLhiPT
-         32gbmwyIhsD5j13oeAK+khLV9SW+BKIUr28CaLA0QLdmJIdIXoDl9wxfE6WnyyfB/RTL
-         VaAToDSdaTTt8SU5W77kekNbkdBmWABmNSR6ZzOFEq/z0b0Ufhd+r1mOTkWjAZyL+IUT
-         X0IeHB25G3F1xbKfrw14iOab+uMFLLFa7DrjptKiZ2NPGu8O4pbkGHM9k7+bki6QLFQA
-         hh8q1QcUvDrY+C6144nXuPyLdTjgGKrf6O5bxwyYlxGefPE8/2MIJGvqaVrU1nM9ftFz
-         QJdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798668412; x=1799273212;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fxBZNaNEhFXKx7PA8onJpzNHnzFkNra8iVz+YcVU89A=;
-        b=Ep5LhspxJhYuWAmVk4De37eD2GmfoCG3ZLT/Gvafft4oxhIybEB7xmhExGK4SFzbB2
-         mnax0YtuqmcqLXewXVR0WQ5ZIF1ZiH9UDP1accHjMA3zna4YpwfIQcwlQbHN71Ix0iMo
-         Hipsc17X3PRSqFwo7PsOVoBtSkeKeBcocgcbMLh6xPmDPMuAS0/UM0ln1G8y9zj2wyxL
-         uvBpCyzzcD7RfizQtonNZ1bXG2pwaapQeMjsrQkR5IFbvOHj7pjKvhcgAkT73raunyMl
-         czDaPDiNoO+JPL7mGxSw2O4BmMd7jm5nfXbszfg2on+F4WLlBBtapl2P9Uk0cEmP0Zs2
-         4YYg==
-X-Gm-Message-State: AB4q+uF8gyvaPi5fWpKxKPpMPILG8kUxTLq/qCgVrfM74S1uA8KO0v7o
-	vdo9avMa+VE6wPm38Eae7mv0dpKJwKIabKNKZwEKsPFZRRKSH2DZ/zcM4nhkkOMyWwp7DHN/F+P
-	s6Vr3W0/7YVu+B0QeDYggxhYWKctYLZw=
-X-Gm-Gg: AZFdTZdAYc0PluAmkAJe2gqiz51bqgX+zGFChPLRgBuiVvOYg8xgqgXo53RM1J5Jn5Z
-	eBYcMI+sJcCbyQD8qWv9ju6+TvpZME/09TbbDX6X+SP1bwSk+mUG+w9t6VCW1On0fFoWB+CMwDO
-	EeUTSJsxfst3jtXl7BbRh7IzB7FQILmdri8WgjvDBz1H+BtaCiRGiSIBDsI1UUcFpuIAE7QPRBx
-	QzDDWd4j3FRHdLbra9l01Fdr33L13Hl9LTa5shzIiY4ZbkZiq3hRdkvQwgzjyRwZXr6ra3uK1ia
-	VceXk9+eM45EbVTbVD1EKRlie4kUQOzOkSLj8oo+S+2gqCBz/Fu4MwhTJpDmfb9N6dD8hBjZFw5
-	izEYTlMu8drYvLh/EgqiUtAnYbY+oeFxFfk0SIkjglZaCZIxucrGQs5Ba3w==
-X-Received: by 2002:a17:907:60d0:b0:c59:1ffd:98a3 with SMTP id
- a640c23a62f3a-c59ea9393bamr1681411566b.46.1798668411455; Wed, 30 Dec 2026
- 14:06:51 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id CB4261F000DB;
+	Wed, 30 Dec 2026 22:29:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798669757;
+	bh=HRqDxMpFBLHIr/PwhoyM64H0ETTTp/5BGrwGXb9jvqE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aA8UHN2VK2OciFWtXssjSrsBY1slIcSEKb+Rj4tso24dngXofByjX41Vgi5k9g77T
+	 7pZ48C6j9bzcgBJX05uLyCVy3L3Ke1y1SdtR2Fb7s4PBL1WQ/HZnysagxcaUe9dmhN
+	 thDMzs3tGpdCGJOejic1UWgHYUkFAeva1KFaMd0ZqeV/27v+805G7Wywq/qlys/kmS
+	 YrTPcgTao2gttu8+4a1ZqRJyttQd8ct855DexpDNN+IwGhw4RMDkwm6CVfnH44Pl8Q
+	 soqc9qK4/AjHzdokXLor4+wayEgwxC7H3YKaMc/JkB0W4fov2cLah63uNS9NuoUx6J
+	 v3/Mnohlu/T0w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5922658C99;
+	Wed, 30 Dec 2026 22:29:16 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 22:29:14 +0000
+Subject: [PATCH net 1/2] net: ethernet: mtk_eth_soc: disable clocks on
+ MT7628 reset failure
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -102,27 +83,94 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230-bpf_crypto_kfunc_skb_unclone_20261229-v1-0-cf9b6eb8bce1@gmail.com>
- <20261230-bpf_crypto_kfunc_skb_unclone_20261229-v1-3-cf9b6eb8bce1@gmail.com> <sashiko-outbox-293338@kernel.org>
-In-Reply-To: <sashiko-outbox-293338@kernel.org>
-From: Nicholas Dudar <main.kalliope@gmail.com>
-Date: Wed, 30 Dec 2026 17:06:39 -0500
-X-Gm-Features: Aa3M54rgpmkxGpHtfSiUjWDTS6dL7Tsf5bPLuceWtIlj89jGMXusKqDs08vBvGg
-Message-ID: <CAJZwKkg8FzKY3Ha+49qc+b1gGpm-y_320MzogZB9x2L8ThCqyQ@mail.gmail.com>
-Subject: Re: [PATCH bpf 3/3] selftests/bpf: Test that kfuncs writing to an skb
- dynptr unclone the skb
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-mtk-eth-reset-fixes-v1-1-6c2f84c7ce3a@gmail.com>
+References: <20261230-mtk-eth-reset-fixes-v1-0-6c2f84c7ce3a@gmail.com>
+In-Reply-To: <20261230-mtk-eth-reset-fixes-v1-0-6c2f84c7ce3a@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Russell King <linux@armlinux.org.uk>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>, Sean Wang <sean.wang@mediatek.com>
+Cc: Frank Wunderlich <frank-w@public-files.de>, 
+ =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ John Crispin <john@phrozen.org>, Michael Lee <igvtee@gmail.com>, 
+ Stefan Roese <sr@denx.de>, bpf@vger.kernel.org, 
+ Piotr Kubik <piotr@kubik.pl>, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798669755; l=1877;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=iSb4BCUFGJ5cwCgx/gDRwEY1aYp8TrLNve3/km+Cx0I=;
+ b=zUy2q/jkIxDfwA4w3CYNqaUs2bJBm6xgADWr4bxxmP/2XtZCiRkodHjHsSUav+eoUqaPcWvv4
+ tHQwlaNzd89CUgcdARaI2YvVL4vmOGQLN50jsDnRbe3EhUEAgw3fuFg
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 30, 2026, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Can this bpf_unclone_prologue() __xlated() block be factored into a
-> file-local macro?
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-Fair point. The block is copied from kfunc_packet_write() in the same
-file. I can put it in a macro and use it for all five tests in the next
-version, if one is needed.
+If device_reset() fails during probe, mtk_hw_init() drops the
+runtime PM reference but leaves the clocks enabled. Probe skips
+mtk_hw_deinit() when initialization fails.
 
-Thanks,
-Nicholas
+Unwind the clocks on this path and clear MTK_HW_INIT when undoing
+initialization. mtk_clk_enable() unwinds its own partial failure.
+Leave clocks and runtime PM alone during a running device reset.
+
+This came up during independent review of the MT7620 RFC. OpenAI
+Codex (GPT-6) helped isolate the failure path and prepare the fix.
+
+With stubbed PM and clock operations I injected clock enable and
+reset errors into the probe path. I also checked that a failed
+runtime reset keeps the original resources. I did not test these
+errors on MT7628 hardware or run kernel selftests.
+
+Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 2acadebb036e..d6e9f1b1f23c 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -4178,7 +4178,7 @@ static int mtk_hw_init(struct mtk_eth *eth, bool reset)
+ 		ret = device_reset(eth->dev);
+ 		if (ret) {
+ 			dev_err(eth->dev, "MAC reset failed!\n");
+-			goto err_disable_pm;
++			goto err_disable_clks;
+ 		}
+ 
+ 		/* set interrupt delays based on current Net DIM sample */
+@@ -4336,8 +4336,12 @@ static int mtk_hw_init(struct mtk_eth *eth, bool reset)
+ 
+ 	return 0;
+ 
++err_disable_clks:
++	if (!reset)
++		mtk_clk_disable(eth);
+ err_disable_pm:
+ 	if (!reset) {
++		clear_bit(MTK_HW_INIT, &eth->state);
+ 		pm_runtime_put_sync(eth->dev);
+ 		pm_runtime_disable(eth->dev);
+ 	}
+
+-- 
+2.53.0
+
+
