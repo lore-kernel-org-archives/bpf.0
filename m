@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621952;
-	b=YMWzD5U3Jb1ST27V9+T8uOuNw4xv9L6vxs09H5o5egxPCmz2dhMIypq/4nnKryJ5gPq7
-	 U603WLsRx9LtR0Ii3F4BZ+0kWm5tbqyA5wckCTPPLsTROXkhiutNFnmsL3/iENfTU57rY
-	 wIWM0BQJLlVg+x1qre8/SnLewB4plJxDj6h53jfMZhg1m6AgwS7Fd++HCOQT5NnbTGxE/
-	 zDYgjcwQGVZrAywTdSk1pPN1ZhXs7SFi3ZtYHddkUFbsTaYqaWw68IUYFfgCrQ/XWUswJ
-	 UU+F1Un8xF9ZocFF7UbJSz5PYhB+7kh7KGTrR8Rqkp/XHYTbpORH81fTi7WnZGM/GfQ==
+	t=1798623716;
+	b=SCy7suasaOECl0iCbBaE2hEbDNGyd/Lkouc8LDPOIJes3Ag9zpCPb1sjdXNvtGqcnbkY
+	 uK7XyZB0G8ijDisaVGBn1PKtGChFJxrCdaaV5M/AffsfPU9SmdkPeLBN2nuZVZH4TfsVd
+	 Am8M0QivNh8XMDBetT6vgFkn5WSRowoJLld21EbO6Y3syC1zNu8ugFAB3MvTkQO9GijW0
+	 pJr0bIxhSs/VONrCVWE4FhtlpSQMnwwKFvVwIL27LGIYw8EMJt6meHX09BkCvAYZsxPX2
+	 nkHqM9JJbstIMDOJGbaJNzWQJEzc1f2WP+EJfSplf+ACwBEKGUHiEqeoSTqtqBjL5fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798623716;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YHRQVxRvFilgx8vChhkx8kxZ6i8u2hd3LpAEdIzkEVY=;
-	b=xKZVwgGW3WKodJK/HOdoGSIFC25wChxPj9al1pc/bmNxxVjkJqYRa4w8buANACb44UW6
-	 mIefdhTOgw3GK7VsK7/vZ3e1Uz62V9KyjZxE0mSRF/3B1k8IpXasraR5Tjd94sWMZWMN1
-	 cG+4eBJS1Va+qa+iGZ5k36Fj3d6dVCPM3j7WPVrBhqvnSFB/Qttx93293FZNg0McItSRp
-	 UTIgdwqsZ+shFSsMu00oHGm4EU7Teqf8w9g8albqPjvjmrHcxapFJM1XWia8Ua912Nx+j
-	 +IeNom4pU3+WttjJIP5l9CBHAGmOur1S41JTupDqWClntWqd7cBVDNVYHt9jf1MzUoA==
+	bh=FCJ6SH5gh8R77LeXepZ1bSkTQdOXwJQ8cOgGYIOF2kQ=;
+	b=C0hACoBsQGgzIQZNh8OrxSpgfHU00aK/GavCCLHgShMpVWvF8y0Hky8hsdFfSfz6/Di8
+	 h4EyYSzCadGPiuMTcf2r+YpOhJwKN66MbQv+O5LGcHghrBkA5FviJ+NAzxCl9AwShTyA6
+	 TA+FAj+kWTslefL8edY7U6altaK5DdVy1R+cgSDGrNWYi1+bIZl01D6psyjnrRswQr8rb
+	 lNQ74wqRdY1ID1Vahyw0YrQyhNhLY+GXJG/Qq69+QcxX2wjtEXB0GofIvxoociXMGYbGC
+	 IusqdlyFSqzptMrvPqZ6oZST3uQqBXUw73YnihQkIXR2Oqm+Z5V86rPPV3PYH0ZFgCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EggNTuDM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDjiiRHZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1939D606A31F
-	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 09:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E57B606A31F
+	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 09:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EggNTuDM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91D561F000D9;
-	Wed, 30 Dec 2026 09:12:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDjiiRHZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F401F000D9;
+	Wed, 30 Dec 2026 09:41:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798621951;
-	bh=YHRQVxRvFilgx8vChhkx8kxZ6i8u2hd3LpAEdIzkEVY=;
+	s=k20260515; t=1798623715;
+	bh=FCJ6SH5gh8R77LeXepZ1bSkTQdOXwJQ8cOgGYIOF2kQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EggNTuDMiJXqjaKn8Mi53r2HO/gWOeU02RZxaz1QavGiXQ6t7S6fueLnWyMUzQMjR
-	 uxjjoivB20RY3dUKYpw7jywMG9S61MzIw/LBp/CDibH3a4luINrBtqdX7J7nDEjpJ/
-	 8wuScaEUAELMmLIYriikT3peqxRpVOXGxDXCtzkukOFQ7wVEVDtASXRV8wEmNYz8ub
-	 WrMhYbamIDS7IIOzCooDFMcXvEEBwbDfXtSvFkhj5k5899f7CDf1iwP8ezBFHcHjaS
-	 cEB6OPqxamDlT0FRSN8xLAxISLcFY5uMt7pUopRX6FxcGPAOHMrDZQoTMmNOPi5Tmh
-	 el/GgYnBm9kjQ==
-Message-ID: <sashiko-outbox-292560@kernel.org>
+	b=YDjiiRHZXYkuXTkJ8pQN+5MRM+nV+fUCbS42QHpdhe97VkhIEt+sdKZWBRlz5A2hk
+	 1RwcameEEryMw7rmyxVTZjhHVeZULUQwJEKgZ4LgmDU6Jt5hxc/vFUTvIulHy2WJOm
+	 RNo4MP0471tBUfnYqQDL5EaIncb6uQI9Nk6KxIIF7DgARTpDjIsk3JqnWJ5Sq5qKkY
+	 9ummlycZS1yYLFoNuQU9MCKysHFpMNpe7RsyWC5nfqnPVN0+kf++9a3S7V/5/lLrXk
+	 EKjIi8fG5CAkK52trhbcj1St15IeNIGzuE84901IHkh2mgyT3oHEA7rrm9NWVLnkWq
+	 sd2x6tW5sQxLQ==
+Message-ID: <sashiko-outbox-292627@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v3 1/5] net: update complete checksums in
- inet_proto_csum_replace*()
+Subject: Re: [PATCH net v11 5/6] selftests/bpf: add xdp_shrink_frags
 Reply-To: sashiko-reviews@lists.linux.dev
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: "Slawomir Stepien" <sst@poczta.fm>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20261229091148.1522972-2-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
- <20261229091148.1522972-2-lvjunyu@cmss.chinamobile.com>
+In-Reply-To: <20261229094117.425334-6-sst@poczta.fm>
+References: <20261229094117.425334-1-sst@poczta.fm>
+ <20261229094117.425334-6-sst@poczta.fm>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,86 +60,130 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:12:31 +0000
+Date: Wed, 30 Dec 2026 09:41:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] net: skb_csum_is_seed() misclassifies nested complete tunnel
-  checksums
-- [Medium] net: skb_csum_is_seed() misses outer UDP seeds on non-PARTIAL
-  GSO skbs
+- [Low] selftests/bpf: run_subtest() executes subtests before checking
+  taint bits
+- [Low] selftests/bpf: test_tun() lacks error branch on writev() failure
+- [Low] selftests/bpf: unconditional 6s ping stall in
+  serial_test_xdp_shrink_frags()
 --
 
-commit 9bc29430b12cbd21a2f60e1205abfe604d15a27d
-Author: lvjunyu <lvjunyu@cmss.chinamobile.com>
+commit 0d1c44366af696ce4f488c3e02a1eb4bcbdc857e
+Author: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-net: update complete checksums in inet_proto_csum_replace*()
+selftests/bpf: add xdp_shrink_frags
 
-This commit adds skb_csum_is_seed() to distinguish pseudo-header checksum
-seeds from complete checksums under CHECKSUM_PARTIAL, and updates
-inet_proto_csum_replace4(), inet_proto_csum_replace16(), and
-inet_proto_csum_replace_by_diff() to use it.
+This commit adds a serial BPF selftest that attaches an xdp.frags program
+shrinking a full fragment on tun and veth paths, checking that
+bpf_xdp_adjust_tail() does not trigger TAINT_BAD_PAGE or TAINT_WARN.
 
-> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-> index c609cafc7a14e..ecc01ce2955be 100644
-> --- a/include/linux/skbuff.h
-> +++ b/include/linux/skbuff.h
-> @@ -3265,6 +3265,58 @@ static inline unsigned char *skb_checksum_start(co=
-nst struct sk_buff *skb)
+> diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c b/=
+tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c
+> new file mode 100644
+> index 0000000000000..89802e77559c4
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c
 
 [ ... ]
 
-> +static inline bool skb_csum_is_seed(const struct sk_buff *skb,
-> +				    const __sum16 *sum)
+> +static void run_subtest(void (*fn)(struct xdp_shrink_frags *skel),
+> +			struct xdp_shrink_frags *skel)
 > +{
-> +	const unsigned char *start;
-> +	const unsigned char *p =3D (const unsigned char *)sum;
+> +	unsigned long before, after;
 > +
-> +	if (skb->ip_summed !=3D CHECKSUM_PARTIAL)
-> +		return false;
-
-[Severity: Medium]
-Can an outer UDP GSO tunnel checksum hold a pseudo-header seed when
-skb->ip_summed is not CHECKSUM_PARTIAL?
-
-With NETIF_F_GRO_FRAGLIST on UDP-encapsulated traffic, udp4_gro_complete()
-writes the seed into outer uh->check and sets SKB_GSO_UDP_TUNNEL_CSUM, while
-inner tcp4_gro_complete() calls __skb_incr_checksum_unnecessary() and leaves
-ip_summed as CHECKSUM_UNNECESSARY or CHECKSUM_COMPLETE.
-
-Rewriting the outer IP address or UDP port via inet_proto_csum_replace*()
-then applies the complete-checksum formula to the uncomplemented seed, so
-__skb_udp_tunnel_segment() emits segments with bad outer UDP checksums.
-
-> +	start =3D (const unsigned char *)skb_checksum_start(skb);
-> +	if (p =3D=3D start + skb->csum_offset)
-> +		return true;
+> +	if (getpagesize() !=3D PAGE_SIZE_4K) {
+> +		printf("%s:SKIP: the packets only leave a frag on 4K pages\n",
+> +		       __func__);
+> +		test__skip();
+> +		return;
+> +	}
 > +
-> +	if (p >=3D start)
-> +		return false;
+> +	if (read_taint(&before)) {
+> +		printf("%s:SKIP: cannot read /proc/sys/kernel/tainted\n",
+> +		       __func__);
+> +		test__skip();
+> +		return;
+> +	}
 > +
-> +	return (skb_shinfo(skb)->gso_type &
-> +		(SKB_GSO_UDP_TUNNEL_CSUM | SKB_GSO_PARTIAL)) =3D=3D
-> +		SKB_GSO_UDP_TUNNEL_CSUM;
-> +}
+> +	skel->bss->frags_shrunk =3D 0;
+> +
+> +	fn(skel);
+> +
+> +	if (before & TAINT_CHECKED) {
+> +		printf("%s:SKIP: TAINT_BAD_PAGE or TAINT_WARN was set already\n",
+> +		       __func__);
+> +		test__skip();
+> +		return;
+> +	}
 
-[Severity: Medium]
-Does treating any field before csum_start as a seed misclassify nested
-complete tunnel checksums?
+[Severity: Low]
+Should the before & TAINT_CHECKED check happen before calling fn(skel)?
 
-In VXLAN-in-VXLAN encapsulation, __skb_udp_tunnel_segment() converts the
-middle UDP checksum to a complete checksum with csum_start still at the
-innermost header.  Outer vxlan_build_skb() -> udp_tunnel_handle_partial()
-then clears SKB_GSO_PARTIAL and adds SKB_GSO_UDP_TUNNEL_CSUM.
+Because before is already read and unchanged by fn(skel), a subtest that
+starts with a taint bit set still creates namespaces and interfaces,
+sends traffic, and hits the buggy free path again on an unfixed kernel
+before skipping.
 
-Both the outermost UDP seed and the middle complete checksum now lie before
-csum_start.  If bpf_l4_csum_replace() updates the middle checksum via
-inet_proto_csum_replace*(), skb_csum_is_seed() falsely returns true and
-corrupts it, causing the peer to drop the packet.
+If an assertion inside fn(skel) fails in that case, run_subtest() prints
+a skip message and calls test__skip(), while test__end_subtest() checks
+error_cnt before skipped and reports the subtest as failed.
 
-Matching only the outermost UDP checksum field rather than any p < start
-would avoid this.
+[ ... ]
+
+> +	n =3D writev(tap_fd, iov, ARRAY_SIZE(iov));
+> +	ASSERT_EQ(n, sizeof(head) + sizeof(frag1) + sizeof(frag2), "writev");
+> +
+> +	wait_for_prog(skel);
+> +	/* the shrink has to free a frag, or the subtest tests nothing */
+> +	ASSERT_GT(skel->bss->frags_shrunk, 0, "frags_shrunk");
+> +
+> +	bpf_xdp_detach(ifindex, 0, NULL);
+
+[Severity: Low]
+Can test_tun() branch past wait_for_prog() when writev() fails?
+
+If writev() fails or writes short, no packet reaches xdp_shrink(), so
+execution falls through into a 10-second poll in wait_for_prog() and a
+redundant frags_shrunk failure.  Jumping past the wait while still
+detaching XDP and cleaning up would fail fast.
+
+[ ... ]
+
+> +static void test_veth(struct xdp_shrink_frags *skel)
+> +{
+
+[ ... ]
+
+> +	SYS_NOFAIL("ip netns exec %s ping -q -s 5000 -c 3 -W 1 %s",
+> +		   ns1.name, VETH_LOCAL_IP);
+
+[ ... ]
+
+> +static void test_veth_tx(struct xdp_shrink_frags *skel)
+> +{
+
+[ ... ]
+
+> +	SYS_NOFAIL("ip netns exec %s ping -q -s 5000 -c 3 -W 1 %s",
+> +		   ns1.name, VETH_LOCAL_IP);
+
+[Severity: Low]
+Does using ping here add about 6 seconds of unconditional idle wait to
+every serial_test_xdp_shrink_frags() run?
+
+Neither subtest can receive a reply: test_veth() truncates packets
+without updating IPv4 tot_len so ip_rcv_core() drops them, and
+test_veth_tx() bounces every packet back to VETH_PEER.  Each ping waits
+through three probes and a timeout in the non-parallel serial phase.
+
+Sending three 5000-byte UDP datagrams directly with socket() and
+sendto() from ns1 (with a static neighbor entry as test_veth_tx()
+already configures) would hit the same skb_pp_cow_data() path in
+veth_convert_skb_to_xdp_buff() without the stall.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229091148.1522=
-972-1-lvjunyu@cmss.chinamobile.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229094117.4253=
+34-1-sst@poczta.fm?part=3D5
