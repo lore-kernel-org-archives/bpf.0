@@ -1,65 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617067;
-	b=xEAVjrcUQAEoOPnNGnOQIwcFuGQaNa2iC4qeYbp5TF893EfHmB9Vt49T0R/F8ypZRENb
-	 rnJpzJaeOpnbiTUx4yL45vJpE/gw2f6C7mAeCthOHrX5x/JxqpnYHIKj4Vtw4MUS/dIxX
-	 3V/8+5s9Yeh3CA0ydsUFZcsFO39KV2zOxpRA6zcJB5435zep5AWSaQUwoqsQ37UC6Aobb
-	 wDNE8ydnD00SfWDjtH6rE+V50SJ4pO5BBjEHdJh/ar/EyS1wVrAju0uKnBpnef6HzFnp4
-	 IFMmphBYbKJlssykSGgPmbBXRWMSrFY38RdgRzyS2+Fcwz58052xX3M7updFAfxkmbQ==
+	t=1798617393;
+	b=swue44l3+E7qHi3PfZM9qK6Awhtc+i6ohtqLxKxkvI3DHvvQXlWOYvKniLB7cv2lM8Ny
+	 7HrAx8X8etXLkiKQMAHUhD1NdckIwp0Y/3oiltoW7fUoCG95Fl86SAyx0jWsm3lXLV1FL
+	 DbOokqJM9zBJuGrHwRaKk99EJLJY2ThH4eeoFRt+0I/i1pQTtJUlPouzJ7GZ3bAPPIBVC
+	 /kgAJ/hmfY10OCLs43b54EO/erVrWUTLvTJ2238FJc09/xKMsxvwgQLhXbGQortObEE/p
+	 gB8g4L2Bvdc+0soAbma06x5JqFnSW3cUZl2o5nQfL/ratoxwe88xV5xe+yOCDHNCW1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617067;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=rlYAcwhRchxymUwh2A8pEBsUjWd3spWSZXX4/vLOcDk=;
-	b=ZgqoeLwLSPnamriwAjmmxSdSQZtXMVr1D0PJd5Bkm5vSeicpeOtFOHKVwEaGrB0Job/b
-	 8ApYp9emDAQcKxpj0cFlM7B66oFIJGmZ4wdhL+AqU9iaLDs4rs4gvHm6Xheq5jH24DEFU
-	 A+AwbLCUiu7TnxLLtLUyK9GpQpK47Mm3EI/YNVqdjG7CE4On9MXMXcAtOzMoBWD869EGm
-	 dA6jiNoyIYQzOQEqViFSmFTzgOKZCenjl9ON1HTgwvW1MiK1WF0aOgcX6VWs33c2R/2Ic
-	 4PzmP7fLh7A/1trdgnzv6DTyAVzbR3TLNgLxrJ2MB/nXShqD6jz+GSpnrZV1z7ZkZKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617393;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cWz3kz7KN3xfLpk5A0GePW0U6qTY2kD/44jD7erawQI=;
+	b=YPKjUC8+bRNZHbD2peRyq4LaBps7st1lj+8/Uq+c8ga5i0NPL9L/f/C3K4uo3AKuV4Ko
+	 R7M3j7ybIdobYBvhz15pFADMu4A6glGVk/TAPFkjC1VhQCG4cVxMK27APHcRwyYF5fR5+
+	 xyVSX/ztaGH3vhV/CocikjHXqSyGpswn8gBIImUyO3ixXTGWe5MrpYpQ95+dER3Jn7BJk
+	 eJFcK8ADBN26DUF4VLWL2t8QSwMWu9WcwipWmbYhHBzTUjwmkZoYtW6TEkN24SZ0TPDx1
+	 T91pZlKREoZ+efryFo7TaUh+zCE0Q+cMSkRmL8ZLkOxz5SsQzzbw626IBw694MDQ/vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=rB+hSpcQ;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7B22606A697;
-	Wed, 30 Dec 2026 07:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7B22606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVWTlm5E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A632E606A31F
+	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 07:56:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=rB+hSpcQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=rB+hSpcQk/jvySOA8UUr+cRwixc2O/Ct1h/Zvo07GK6k8yyL75R5wsQGjEpyXHMeKBCpGJGbhpNKH
-	 HT/EmIOALmwqnPvARcV0VAFlnHR5nnspaSgrZzmgQr/rloWTTImQ2i0XpqCfS3G2oERiurTuXWKYDI
-	 18Q28MFUoa7Yb7Ng=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b34b7e261c-8683e;
-	Wed, 30 Dec 2026 15:50:58 +0800 (CST)
-X-RM-TRANSID:2ee56b34b7e261c-8683e
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.19] (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b34b7dfa9d-8d476;
-	Wed, 30 Dec 2026 15:50:58 +0800 (CST)
-X-RM-TRANSID:2ee56b34b7dfa9d-8d476
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: bpf@vger.kernel.org, Quentin Monnet <qmo@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, "Daniel T. Lee" <danieltimlee@gmail.com>, Gyutae Bae <gyutae.bae@navercorp.com>, Siwan Kim <siwan.kim@navercorp.com>, Tianyi Chen <hi@tychen.cc>, yana06070@163.com
-Subject: [PATCH bpf-next 1/3] bpftool: Reject empty options and extra arguments to net attach
-In-Reply-To: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVWTlm5E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9EE91F000D9;
+	Wed, 30 Dec 2026 07:56:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798617393;
+	bh=cWz3kz7KN3xfLpk5A0GePW0U6qTY2kD/44jD7erawQI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=GVWTlm5E9ksci4E8f2y6E0vKzN25T7HqcGtteA7ZblOqgiS7EmaMSJPSg4/hawDEB
+	 AOQ6Ct7kVyFkd6j0LNK6aXLnavbjsBKdedjnqByxJUVikdnoJ2Oqq98Kt5SDnMezFh
+	 aZ+cgwphdOVytOeydcQjS5jsdwCxL9FpS+BG3lqchgE52qmBNNmzEdZSqHBOzztune
+	 8c9rgKHddrIJSKncfuCDDuk4okbO1H+maOq8aJexQoyYeh90GYjNcSenoPvqzMl+Rs
+	 PdXTDUAhxsAcUf6JvOa/059k8HFsXjjhuRXLVx8Kfl37gJqx6/ktRi+ScK/lggItZb
+	 nw5zcAAWDZCtw==
+Message-ID: <sashiko-outbox-292449@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next 1/3] bpftool: Reject empty options and extra
+ arguments to net attach
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xia Yan" <yanxia@cmss.chinamobile.com>, bpf@vger.kernel.org
+In-Reply-To: <20261230075056.e221eceb261d1f51.fix@cmss.chinamobile.com>
 References: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
-Date: Wed, 30 Dec 2026 15:50:56 +0800
-Message-ID: <20261230075056.e221eceb261d1f51.fix@cmss.chinamobile.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+ <20261230075056.e221eceb261d1f51.fix@cmss.chinamobile.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,68 +60,58 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 30 Dec 2026 07:56:32 +0000
 
-Extending do_attach() for TCX exposed two cases where bpftool
-accepts an invalid command and changes the attachment anyway.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpftool: do_attach() empty-string workaround leaves is_prefix()
+  broken
+--
 
-With a generic XDP program attached to lo, either command below
-replaces it. In each case, $xdp is the ID of a different XDP program.
+commit 1dadee78290ec338d934a66d1f97f070df7cb6f9
+Author: Xia Yan <yanxia@cmss.chinamobile.com>
 
-  bpftool net attach xdpgeneric id "$xdp" dev lo ""
-  bpftool net attach xdpgeneric id "$xdp" dev lo overwrite junk
+bpftool: Reject empty options and extra arguments to net attach
 
-is_prefix() matches the empty string against "overwrite", and
-do_attach() ignores any arguments after the first option.
+This commit rejects empty option strings and unexpected trailing arguments
+in bpftool's net attach command before attaching a program.
 
-The same trailing argument bug affects TCX. With a program already
-on the ingress chain, this command prepends a second program ($tc)
-despite the extra argument.
+> diff --git a/tools/bpf/bpftool/net.c b/tools/bpf/bpftool/net.c
+> index dba28755d2849..24cdf3bb5b92e 100644
+> --- a/tools/bpf/bpftool/net.c
+> +++ b/tools/bpf/bpftool/net.c
+> @@ -717,6 +717,11 @@ static int do_attach(int argc, char **argv)
+>  		goto cleanup;
+>  	}
+> =20
+> +	if (argc && !**argv) {
+> +		p_err("empty attach option");
+> +		err =3D -EINVAL;
+> +		goto cleanup;
+> +	}
+>  	if (argc) {
+>  		if (is_prefix(*argv, "overwrite")) {
+>  			if (attach_type !=3D NET_ATTACH_TYPE_XDP &&
 
-  bpftool net attach tcx_ingress id "$tc" dev lo prepend junk
+[Severity: Low]
+Should empty-string rejection be handled in is_prefix() instead of adding a
+local guard in do_attach()?
 
-Reject empty options and trailing arguments before attaching.
+In tools/bpf/bpftool/main.c, is_prefix() only checks !pfx and strlen(str) <
+strlen(pfx) before memcmp(), so an empty string still matches every keyword.
+Even with this patch, a command like:
 
-Reproduced in a fresh network namespace without kernel changes or
-fault injection. With this fix alone, a standalone test confirmed
-that all three commands failed without changing the XDP program ID,
-TCX program order or chain revision. Valid uses of "overwrite" and
-"prepend" still worked, including the "over" and "pre" abbreviations.
-The new TCX selftest passed with the full series applied.
+  bpftool net attach "" id "$xdp" dev lo
 
-Fixes: 04949ccc273e ("tools: bpftool: add net attach command to attach XDP on interface")
-Fixes: 999b2395e3c3 ("bpftool: Add 'prepend' option for tcx attach to insert at chain start")
-Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
----
- tools/bpf/bpftool/net.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+still matches "xdp" in parse_attach_type() and attaches the program, and the
+same issue remains in prog_parse_fds(), net_parse_dev(), do_detach(), and
+other bpftool parsers.
 
-diff --git a/tools/bpf/bpftool/net.c b/tools/bpf/bpftool/net.c
-index dba28755d284..24cdf3bb5b92 100644
---- a/tools/bpf/bpftool/net.c
-+++ b/tools/bpf/bpftool/net.c
-@@ -717,6 +717,11 @@ static int do_attach(int argc, char **argv)
- 		goto cleanup;
- 	}
- 
-+	if (argc && !**argv) {
-+		p_err("empty attach option");
-+		err = -EINVAL;
-+		goto cleanup;
-+	}
- 	if (argc) {
- 		if (is_prefix(*argv, "overwrite")) {
- 			if (attach_type != NET_ATTACH_TYPE_XDP &&
-@@ -741,6 +746,11 @@ static int do_attach(int argc, char **argv)
- 			err = -EINVAL;
- 			goto cleanup;
- 		}
-+		if (argc > 1) {
-+			p_err("unexpected argument: '%s'", argv[1]);
-+			err = -EINVAL;
-+			goto cleanup;
-+		}
- 	}
- 
- 	switch (attach_type) {
+Checking !*pfx in is_prefix() would fix all keyword parsers at once and let
+an empty attach option fall through to the existing error path in do_attach=
+()
+without the extra if (argc && !**argv) block.
 
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230075055.e221=
+eceb261d1f51.cover@cmss.chinamobile.com?part=3D1
