@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646149;
-	b=MdN7HBq7joTnWFG4aw3Zk2i+G2Xx6sKRR5kdRl4Sq1aH2DCLuDLZhxKtmKLP8SuL5GUk
-	 9m2V7rzFMifeeGktobuioZ3qYFkIos3bT+CmMzaZ/VAvajUmLiRCX7aEej/Vl+IJ9BZrU
-	 6BFAhGfA7GnQJDLJKSQPd8ErDMYY/6kOTQGj/YrCmBInLQ6nHtgCmkeHXqTfQRZN154e9
-	 s47sR/CpNCAVJbbmzdS56ksq8htkWoqumEd15y3f6soypvkCxrAl7WJ6Eq0rFjg+udBpJ
-	 UHqudKWGQts1WI+2IvFHeGGEAQi2GdQeDSt6tdzrqVWqBAbl4ZGIvnI6zgsB+cNtEYw==
+	t=1798646264;
+	b=VVBJpKkbLTLoIgwY0k9jdVe0E9JrJ2mBM9Bfn0PPsgjKzLsxicZoTR08b8WqroPtrg5E
+	 W/ou6ocHYEJymlUeHrBEP8N3goKcZUVO9ZzFYaWyrY4RiD9aufyWtcxj5NpdL2We6y8M6
+	 VFD78yYAkGua5pl5p2Jp2QQmZPqvwmg8QaHnTK1kfBHbPiTwAExXTeIzhNojwwCY3k0Oc
+	 KQiAXiJWdlI51fsM2KBx8CnVQ+3JoAQUfb80YB2hN6+0tYS4xJpevd9R09eAZKPU5d5dj
+	 pXydr4QpnRrx6ItfOPX1YgzzN8My4zC/wpZ4u7y+hw7PPaApk/7C0vDqBVFEMnPJW8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646264;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=imJiVQ03jwtZoV1KuWfQ0z77uw9CMa3U6XKYIqnt68U=;
-	b=wyrW4ywrsYGrV4du4pnAAlQhPZAG1B7yv6sRc7vypok+eP0a3CdeVzE0whCtN4XEO4ma
-	 vzWU3dj/1xYJeRWWSyxBuByCzBnUbMLyqgi5SInEIxCblHnNCPfCEhna63JL62HYwPdQX
-	 aS/CGgwZO6uV98UVrcyl1svPFI0WoZhXqMvp3ZSSEX5eJjyVH+A8Ous/3L5JAMrd2RYfS
-	 16iW0f75b3juymSyZRdahK9xi0NGMIN5lVWAIQn+PKdiuMwqrgu40UZPznm133vPvfksp
-	 iPp1ixJ/E0bgRuWkRDzkL1xFiAvl6x4Y61jqmLpJcRl0kX+sHRWSncsL1zQhTeidWWQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
+	 To:Cc:Subject;
+	bh=OibjF+heGrj9CsrMElYOhPJYktBvLreHIcPuXWoEnao=;
+	b=1LwUUbipbGiAqaqJTIIihULlNkhbbZqMhof6DmpFJurlKmG0g9MrsJB8rAw1hR9Pb/3P
+	 52RIRP8omAGvEP0XRXClbUDd2guCuKuFmuiLMbbtnqht1cMrzlhBAvQHBivmsX3SzLF22
+	 8bglTcPRzCc8nzMaAYvMFC93l2sB3aaLwNDmvqfVXvLoOJwg/X3OqQ1T1To3j0D22RdLz
+	 6hAIcs5t4WqsQraYc/0Ifqjw/jshLdynSom3NfSwIBxzEmGYcRvgf8mFOZHi2A/Qub4Lt
+	 L87CQYBy9XEseoGqSd0osbmfBuLEztxaCMLqItgUO65W5BFPjN2h6aSDBmZz+E3EMKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xM6w+59i;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=W9NzMdy9;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F10606A683
-	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 15:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87F10606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C02606A31F
+	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 15:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C02606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xM6w+59i
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f16f23042fso1563796f8f.0
-        for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 07:55:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=W9NzMdy9
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38aa67866a5so979806eec.2
+        for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 07:57:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798646148; x=1799250948; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=imJiVQ03jwtZoV1KuWfQ0z77uw9CMa3U6XKYIqnt68U=;
-        b=xM6w+59iAjNzPRVq8q+QGKR13xsSdcdk1FbEEVLi+q0YKIhn5tIypkN8seSfeUP+gz
-         tXjJwe3obdm5efglLs/yzeEhNz4dimmBKXaSz5i7IWNsZaOBvObN+MUM8Whgcd6hjRkE
-         UTuDWINSDEw+E5XJ+exMOvWoiquiNWKuToX1NUgMuujxiCTvCwDH4esPIgEs9v4AB9eu
-         FiI+BYN3DvNEPgNJbzAE9zHVhydRZmUqkyAl2pPguyZA79OxoCNh4uEd1HFErZBGjLBl
-         wLUesyPTAkc330O7c0V1ooi+GwR5N6/QfPPcFjBRocbe+glLGdljKc0n3lKeZy9ToYX1
-         u9+w==
+        d=asu.edu; s=google; t=1798646263; x=1799251063; darn=vger.kernel.org;
+        h=subject:cc:to:from:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OibjF+heGrj9CsrMElYOhPJYktBvLreHIcPuXWoEnao=;
+        b=W9NzMdy90iwN9mb7izZarw/JBIftDeuHAR5y7g/asGHaXgNyoQrIGbRYriY/fZ5NLf
+         GpYJnZJFAUnwoDkRKVs42JHt/NoGCc06zaRBXX+b7H2dXSZlXt00fdyBIIsAintnRC8A
+         F7/Zp2vd3i2O+VpM9qiXLyXZBZMZM3RKIy1bNTE/uQ31uWxqZErU0iOmomxRrxKgvUSN
+         rY+MlXNOl71v4+3aj8xzthwa+znw65cA7yWklkjLOjFYvq4PhDr6gf/rgB9xkeolheI+
+         IwHMVWJibkxrG1BJwMGICzv3kEgNx5fIVEX/q7WGEgS6t4fzcrmq1Vqn+KV4z/ac3o1t
+         4THQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798646148; x=1799250948;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=imJiVQ03jwtZoV1KuWfQ0z77uw9CMa3U6XKYIqnt68U=;
-        b=p5p0sTPhXsAg/jXuTg3TAb04yF3Osipc7rOnIKeDATs+tze/g2SSp5BeKtCpGsbor8
-         kwvcKQU+ebJ8UEsdJPEtbJYvZfvW19La/Jo91P7/5LYc1HhQr6rPO1SPV+bByYbnRJQW
-         /sjNoclcKwX5kYD+8NH7rNlS1IakAG/WtTc/JxfKD0v1u08eTKdHBHhNgkC903fGflPR
-         7gQQ+kEQFTGxkK9cliBY3VUrMCDDhyK3Rq2PYpC0ME34L8nT/HfIejET0EsDgaZJ/rJB
-         prqeENWPBmkYp42lV6k2IX3RzzwksA0MGEeRfbm6HP7tgxH/js0ftEqjLkbxBkTDiMRA
-         pHHQ==
-X-Gm-Message-State: AB4q+uFe1hnhVRCIgZfi7PfklIX/x79u5kPwDOM+5JMTx2LSegLPKpXf
-	22z3wCvIKjl2m9TGD08BnTDs0AaTKtqKNePZrgfCrlWP+pOan+W7QFSn
-X-Gm-Gg: AZFdTZdTydsxzLuOe86NlFCZ6j5RdiWKIWPHWerkkgQrLGudQPYYvY89iltFwGdoZRg
-	QmTpkykzYM6I9fa+F6TvZTt0Haz6PiBg3QoaYvExADe7bsCpCIy4AyYG7sRVUbTcbgxDHgHAxll
-	OrZntCtpLKGyQzcbBqBEdcoVVRdk5GQdK/Zu1WzCrMon968k8Ig4uXfzaF6nqL1rdoX876k4m7H
-	dpq2c60psN1wU3gnwidgGqUcpNhsx8b20J8k3qx/zzbWCVIpOcdP33d5gOEtsyRVsZMhP6fbiVk
-	ZY+hoAS5dygiFQdbb3rYoq5t0f2+hFzUU39IHTi2aQyIL4ZpkrHbTskK2Jy0E7j5ZmU9OsfXIGl
-	XqqLYZdkezm586NaoTu2Fl8zDjT/jNTHKv5eMGylcaetrf3Qj4Muyx12vZx2rhElNNSqzGm9r/i
-	SvjTAFSaM2WBAYDvqRmMtOfVahXDGoiJp8vAFIVqtFy6L8v/uZpzwa895M3TBDiYSOORsSL33+u
-	e0h5MXmoKkTzknQduMAp6jHsv9SSPQ9HXNZp0EQq8Qufk4WOJFclYEtglfq1GkLlSxXc+AUwSJo
-	5Kc6o+dU2p03v3CYzqFkXVUSMZsmYC1NutuTLnSgZT/gKgi/hjDHn5XNKhW3
-X-Received: by 2002:a05:6000:2906:b0:4f1:6f3f:33c5 with SMTP id ffacd0b85a97d-4f16f3f3ae3mr12394530f8f.1.1798646147708;
-        Wed, 30 Dec 2026 07:55:47 -0800 (PST)
-Received: from mail.gmail.com ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13f133095sm37104744f8f.14.2026.12.30.07.55.46
+        d=1e100.net; s=20260707; t=1798646263; x=1799251063;
+        h=subject:cc:to:from:date:message-id:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OibjF+heGrj9CsrMElYOhPJYktBvLreHIcPuXWoEnao=;
+        b=YtReW4WUxsq9G9YItCvLI6hSx6qWzyodndN8nBvaDdcc11jreoszyv5f/Y0kyhv077
+         8oQFnYZLv5ICJyPmeDX1q1BVHJ0Ii5Cdnttv39zVy8U49rZihy09YeZO1Zqk6dEMxP7W
+         uoZmWQ4R5Vw437IEuKRJvwPW1pW2qxUGfyvy5g3Nrjn8M8mhjLhKRVSoR6h2XDCv1K5k
+         cit9p7HVe9lrvBvcmaUCjyN7eOXdqMOmkhhZgLdQ8b9QMFIZsr3iKwV9e9GzzmpgNyIy
+         Au/iDBD0U8OBWGfRYaQfXIvnNUUN5X8HGwuzDPazxMH6TICQrBwwwuflb30RDyJsy9cM
+         4cjg==
+X-Gm-Message-State: AB4q+uHhBYU3EKwDdfl+wKNqVV2YAr2ehTlQWZp5bViN3QZuJBT2eqwC
+	iWNwkMuDeeT58NrAM3rf4ns+ZYvcsKnf0JTU8ir9LCKZEXm5Nnq2Gl+jxnxtT2NiUw==
+X-Gm-Gg: AZFdTZcJ8mJOA9TtFeOtQ0h6WcYzuDTpjN9k1lvofwQePnryaCp6JgPXwmZSdMU+bAa
+	OyDmah9eVptW2FEzrti0V7o8ixs2WvQIG87Lfdsya/19b9HM0WdROWVlZxlZwDyjprOuXmeUeUU
+	GPol6hGeS/OsQJ1VOY2x23cRhCT5NPEKpCIWQgdRYnPD88m8hgl8TrIMsZOu5ZlATaBSGfCm8gu
+	PpKkCHomXNojuOJflMY+TryyoeQB8XjiYITv0hlxfwp3XQk074im9VPwJ1L9KPn5Zsosb1C5rt5
+	MD5UjbC9StunIdCnyczAccRAys+33R2Wj4+2vJdQletZmiTm6rLp9mzAVQfxowTRBCsXHh3YwP3
+	DWOzw1qLyhm54QzDg+Iqj51668HBYAI128pMrUTzZzxW5MzTwypAqEm6qq5lBpgm/EJpySGAftl
+	cVJn2RQVauwOOEQWbD3KNJVtL9BG8aoPed2JHNFawhDVvRW2bzUCWET3rCm4jGZldtzQxYQszbg
+	5hUNigmWqShpMCxWDBlCI9zL4oaiZAmM/dT7vhMMPgqx6XUD7w6M6KkAqQK3N0cPeE6rXaJN7M6
+	7AnVDFDP8zdMjiCqKbdmih1RT5OSmPxv4Fg=
+X-Received: by 2002:a05:7023:c9d9:10b0:1c6:e976:edb0 with SMTP id a92af1059eb24-1c9b590f6f7mr36701800c88.2.1798646262836;
+        Wed, 30 Dec 2026 07:57:42 -0800 (PST)
+Received: from 25-bpf-unpriv-disabled-lock.eml ([2607:fb91:4185:7cd1:5f20:2b64:a0bc:3a59])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm114659161c88.11.2026.12.30.07.57.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:55:47 -0800 (PST)
-Date: Wed, 30 Dec 2026 16:08:00 +0000
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: Swarn Priya <priya13swarn@gmail.com>
-Cc: bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com,
-	ast@kernel.org, daniel@iogearbox.net, martin.lau@linux.dev,
-	memxor@gmail.com, song@kernel.org, yonghong.song@linux.dev,
-	jolsa@kernel.org, ihor.solodrai@linux.dev, emil@etsalapatis.com,
-	shuah@kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH bpf-next 1/2] libbpf: Adjust jump table entries when
- linking objects
-Message-ID: <azUsYDt3urPVMGVN@mail.gmail.com>
-References: <20261225194432.406225-1-priya13swarn@gmail.com>
- <20261225194432.406225-2-priya13swarn@gmail.com>
+        Wed, 30 Dec 2026 07:57:42 -0800 (PST)
+Message-ID: <6b3529f6.7c78b52d.2de4e7.10ec@mx.google.com>
+Date: Wed, 30 Dec 2026 07:57:42 -0800 (PST)
+From: Rahul Priolkar <rahul.priolkar@asu.edu>
+To: "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "John Fastabend" <john.fastabend@gmail.com>,
+ "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>
+Cc: bpf@vger.kernel.org
+Subject: [BUG] bpf: a successful administrative lock on unprivileged BPF can be lost
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -99,231 +96,72 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225194432.406225-2-priya13swarn@gmail.com>
 
-On 26/12/25 11:44AM, Swarn Priya wrote:
-> With clang 22 and later and -mcpu=v4, a large switch becomes a jump
-> table in .jumptables and an indirect jump. Each entry of the table is
-> the offset of a target from the start of its code section, and clang
-> writes it as a plain number, without a relocation.
-> 
-> The static linker places the sections of the same name from all objects
-> one after another. It moves the symbols of the jump tables, but not
-> their entries, so in code that does not start at offset 0 of its output
-> section the entries point into the code before it, and libbpf refuses
-> to load the linked object:
-> 
->   libbpf: map '.jumptables': invalid jump table value 0x48 at offset 128
-> 
-> The modern probe of falco-libs (github.com/falcosecurity/libs at
-> 0815626f9fe8), 176 files linked with bpftool gen object, loads none of
-> its 206 programs when built with clang 23 and -mcpu=v4. With this patch
-> all 206 load.
-> 
-> For a relocation in a code section against a jump table, add the offset
-> of the code section in its output section to each entry of the table,
-> once per table. An entry with an R_BPF_64_ABS64 relocation against the
-> code section already gets this offset from the existing code, so a table
-> with such relocations is left as it is. Objects built with clang 22 and
-> 23 have no relocations in .jumptables.
-> 
-> Fixes: dd3fd3c96559 ("libbpf: support llvm-generated indirect jumps")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Swarn Priya <priya13swarn@gmail.com>
-> ---
->  tools/lib/bpf/linker.c | 131 ++++++++++++++++++++++++++++++++++++++---
->  1 file changed, 123 insertions(+), 8 deletions(-)
-> 
-> diff --git a/tools/lib/bpf/linker.c b/tools/lib/bpf/linker.c
-> index d537388d495..2505e11e92e 100644
-> --- a/tools/lib/bpf/linker.c
-> +++ b/tools/lib/bpf/linker.c
-> @@ -2209,10 +2209,110 @@ add_sym:
->  	return 0;
->  }
->  
-> +static bool is_jump_table_sym(struct src_obj *obj, Elf64_Sym *sym)
-> +{
-> +	return ELF64_ST_TYPE(sym->st_info) != STT_SECTION &&
-> +	       sym->st_shndx != SHN_UNDEF && sym->st_shndx < SHN_LORESERVE &&
-> +	       strcmp(obj->secs[sym->st_shndx].sec_name, JUMPTABLES_SEC) == 0;
-> +}
-> +
-> +/*
-> + * Whether some entry of the jump table has an R_BPF_64_ABS64 relocation
-> + * against a code section. linker_append_elf_relos() adds the offset of
-> + * that section to such an entry itself.
-> + */
-> +static bool jump_table_is_relocated(struct src_obj *obj, Elf64_Sym *sym)
-> +{
-> +	struct src_sec *symtab = &obj->secs[obj->symtab_sec_idx];
-> +	int i, j, n;
-> +
-> +	for (i = 1; i < obj->sec_cnt; i++) {
-> +		struct src_sec *sec = &obj->secs[i];
-> +		Elf64_Rel *rel;
-> +
-> +		if (!is_relo_sec(sec) ||
-> +		    strcmp(obj->secs[sec->shdr->sh_info].sec_name, JUMPTABLES_SEC) != 0)
-> +			continue;
-> +		rel = sec->data->d_buf;
-> +		n = sec->shdr->sh_size / sec->shdr->sh_entsize;
-> +		for (j = 0; j < n; j++, rel++) {
-> +			Elf64_Sym *rsym = symtab->data->d_buf +
-> +					  sizeof(*rsym) * ELF64_R_SYM(rel->r_info);
-> +
-> +			if (rel->r_offset >= sym->st_value &&
-> +			    rel->r_offset - sym->st_value < sym->st_size &&
-> +			    ELF64_R_TYPE(rel->r_info) == R_BPF_64_ABS64 &&
-> +			    ELF64_ST_TYPE(rsym->st_info) == STT_SECTION &&
-> +			    rsym->st_shndx < SHN_LORESERVE &&
-> +			    (obj->secs[rsym->st_shndx].shdr->sh_flags & SHF_EXECINSTR))
-> +				return true;
-> +		}
-> +	}
-> +	return false;
-> +}
-> +
-> +/*
-> + * A jump table holds the offsets of its targets from the start of their code
-> + * section. Once that section is placed after the code of other objects, add
-> + * its offset in the output section to each entry. A table whose entries
-> + * have R_BPF_64_ABS64 relocations against the code section gets this from
-> + * them.
-> + */
-> +static int linker_fixup_jump_table(struct bpf_linker *linker, struct src_obj *obj,
-> +				   struct src_sec *code_sec, Elf64_Sym *sym)
-> +{
-> +	struct src_sec *jt_sec = &obj->secs[sym->st_shndx];
-> +	struct dst_sec *dst_jt_sec = &linker->secs[jt_sec->dst_id];
-> +	size_t i, n = sym->st_size / sizeof(__u64);
-> +	void *ent;
-> +	__u64 off;
-> +
-> +	if (jt_sec->shdr->sh_type != SHT_PROGBITS || sym->st_size % sizeof(__u64) ||
-> +	    sym->st_size > jt_sec->shdr->sh_size ||
-> +	    sym->st_value > jt_sec->shdr->sh_size - sym->st_size) {
-> +		pr_warn("bad jump table at offset %zu of size %zu in '%s' in %s\n",
-> +			(size_t)sym->st_value, (size_t)sym->st_size, jt_sec->sec_name,
-> +			obj->filename);
-> +		return -EINVAL;
-> +	}
-> +	if (!code_sec->dst_off || jump_table_is_relocated(obj, sym))
-> +		return 0;
-> +
-> +	ent = dst_jt_sec->raw_data + jt_sec->dst_off + sym->st_value;
-> +	for (i = 0; i < n; i++, ent += sizeof(__u64)) {
-> +		memcpy(&off, ent, sizeof(off));
-> +		if (linker->swapped_endian)
-> +			off = bswap_64(off);
-> +		off += code_sec->dst_off;
-> +		if (linker->swapped_endian)
-> +			off = bswap_64(off);
-> +		memcpy(ent, &off, sizeof(off));
-> +	}
-> +	return 0;
-> +}
-> +
-> +static bool has_jump_tables(struct src_obj *obj)
-> +{
-> +	int i;
-> +
-> +	for (i = 1; i < obj->sec_cnt; i++)
-> +		if (strcmp(obj->secs[i].sec_name, JUMPTABLES_SEC) == 0)
-> +			return true;
-> +	return false;
-> +}
-> +
->  static int linker_append_elf_relos(struct bpf_linker *linker, struct src_obj *obj)
->  {
->  	struct src_sec *src_symtab = &obj->secs[obj->symtab_sec_idx];
-> -	int i, err;
-> +	bool *jt_fixed = NULL;
-> +	int i, err = 0;
-> +
-> +	if (has_jump_tables(obj)) {
-> +		jt_fixed = calloc(src_symtab->shdr->sh_size / src_symtab->shdr->sh_entsize,
-> +				  sizeof(*jt_fixed));
-> +		if (!jt_fixed)
-> +			return -ENOMEM;
-> +	}
->  
->  	for (i = 1; i < obj->sec_cnt; i++) {
->  		struct src_sec *src_sec, *src_linked_sec;
-> @@ -2232,16 +2332,19 @@ static int linker_append_elf_relos(struct bpf_linker *linker, struct src_obj *ob
->  		dst_sec = find_dst_sec_by_name(linker, src_sec->sec_name);
->  		if (!dst_sec) {
->  			dst_sec = add_dst_sec(linker, src_sec->sec_name);
-> -			if (!dst_sec)
-> -				return -ENOMEM;
-> +			if (!dst_sec) {
-> +				err = -ENOMEM;
-> +				goto out;
-> +			}
->  			err = init_sec(linker, dst_sec, src_sec);
->  			if (err) {
->  				pr_warn("failed to init section '%s'\n", src_sec->sec_name);
-> -				return err;
-> +				goto out;
->  			}
->  		} else if (!secs_match(dst_sec, src_sec)) {
->  			pr_warn("sections %s are not compatible\n", src_sec->sec_name);
-> -			return -EINVAL;
-> +			err = -EINVAL;
-> +			goto out;
->  		}
->  
->  		/* shdr->sh_link points to SYMTAB */
-> @@ -2254,7 +2357,7 @@ static int linker_append_elf_relos(struct bpf_linker *linker, struct src_obj *ob
->  		src_sec->dst_id = dst_sec->id;
->  		err = extend_sec(linker, dst_sec, src_sec);
->  		if (err)
-> -			return err;
-> +			goto out;
->  
->  		src_rel = src_sec->data->d_buf;
->  		dst_rel = dst_sec->raw_data + src_sec->dst_off;
-> @@ -2271,6 +2374,15 @@ static int linker_append_elf_relos(struct bpf_linker *linker, struct src_obj *ob
->  			sym_type = ELF64_R_TYPE(src_rel->r_info);
->  			dst_rel->r_info = ELF64_R_INFO(dst_sym_idx, sym_type);
->  
-> +			if (jt_fixed && !jt_fixed[src_sym_idx] &&
-> +			    (src_linked_sec->shdr->sh_flags & SHF_EXECINSTR) &&
-> +			    is_jump_table_sym(obj, src_sym)) {
-> +				err = linker_fixup_jump_table(linker, obj, src_linked_sec, src_sym);
-> +				if (err)
-> +					goto out;
-> +				jt_fixed[src_sym_idx] = true;
-> +			}
-> +
->  			if (ELF64_ST_TYPE(src_sym->st_info) == STT_SECTION) {
->  				struct src_sec *sec = &obj->secs[src_sym->st_shndx];
->  				struct bpf_insn *insn;
-> @@ -2312,14 +2424,17 @@ static int linker_append_elf_relos(struct bpf_linker *linker, struct src_obj *ob
->  					memcpy(ptr, &off, sizeof(off));
->  				} else {
->  					pr_warn("relocation against STT_SECTION in non-exec section is not supported!\n");
-> -					return -EINVAL;
-> +					err = -EINVAL;
-> +					goto out;
->  				}
->  			}
->  
->  		}
->  	}
->  
-> -	return 0;
-> +out:
-> +	free(jt_fixed);
-> +	return err;
->  }
->  
->  static Elf64_Sym *find_sym_by_name(struct src_obj *obj, size_t sec_idx,
-> -- 
-> 2.53.0
-> 
+Hello,
 
-Reviewed-by: Anton Protopopov <a.s.protopopov@gmail.com>
+We have identified a race in the kernel.unprivileged_bpf_disabled sysctl.
+Writing 1 is supposed to disable unprivileged BPF until reboot, but a
+concurrent write of 0 can undo a successful write of 1. Both writers
+in our test had CAP_SYS_ADMIN.
+
+bpf_unpriv_handler() reads the current value before parsing the input and
+uses that earlier value to decide whether the setting is locked. It then
+parses the new value into a local copy, checks the stale locked decision,
+and stores the local copy without a lock. A write of 0 that read the old
+value (2) before the write of 1 completed can pass the check and
+overwrite the accepted 1 with 0.
+
+Starting from unprivileged_bpf_disabled = 2:
+
+  T1: write "0"                    T2: write "1"
+    |                                 |
+    |-- locked_state = 0              |
+    |   (from value 2)                |
+    |   parsing ...                   |
+    |                                 |
+    |                                 |-- locked_state = 0
+    |                                 |   (from value 2)
+    |                                 |   unprivileged_bpf_disabled = 1
+    |                                 |   write returns success
+    |                                 |
+    |-- no EPERM                      |
+    |   unprivileged_bpf_disabled = 0
+
+We reproduced the issue on v7.4 (87b69755cfd3) using x86_64 KVM guests.
+On v7.4, one of five concurrent boots showed the data race manifesting:
+the write of 1 was accepted but overwritten before the lock finally
+stuck. The other four boots locked on the first round, and the
+serialized control showed no bypass.
+
+[   15.879114][ T5047] BUG: KCSAN: data-race in bpf_unpriv_handler / bpf_unpriv_handler
+[   15.879128][ T5047] 
+[   15.879131][ T5047] write to 0xffffffff8b69de00 of 4 bytes by task 5046 on cpu 0:
+[   15.879136][ T5047]  bpf_unpriv_handler+0x144/0x1c0
+[   15.879142][ T5047]  proc_sys_call_handler+0x34f/0x580
+[   15.879149][ T5047]  proc_sys_write+0x2c/0x40
+[   15.879154][ T5047]  vfs_write+0x775/0x800
+[   15.879161][ T5047]  __x64_sys_pwrite64+0x137/0x190
+[   15.879168][ T5047]  x64_sys_call+0x2490/0x2660
+[   15.879175][ T5047]  do_syscall_64+0x171/0x590
+[   15.879182][ T5047]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   15.879187][ T5047] 
+[   15.879189][ T5047] write to 0xffffffff8b69de00 of 4 bytes by task 5047 on cpu 3:
+[   15.879193][ T5047]  bpf_unpriv_handler+0x144/0x1c0
+[   15.879197][ T5047]  proc_sys_call_handler+0x34f/0x580
+[   15.879203][ T5047]  proc_sys_write+0x2c/0x40
+[   15.879208][ T5047]  vfs_write+0x775/0x800
+[   15.879214][ T5047]  __x64_sys_pwrite64+0x137/0x190
+[   15.879220][ T5047]  x64_sys_call+0x2490/0x2660
+[   15.879226][ T5047]  do_syscall_64+0x171/0x590
+[   15.879232][ T5047]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   15.879237][ T5047] 
+[   15.879238][ T5047] value changed: 0x00000002 -> 0x00000000
+[   15.879241][ T5047] 
+[   15.879243][ T5047] Reported by Kernel Concurrency Sanitizer on:
+[   15.879248][ T5047] CPU: 3 UID: 0 PID: 5047 Comm: bpf-unpriv-lock Not tainted 7.4.0 #1 PREEMPT(full) 
+[   15.879255][ T5047] Hardware name: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
+
+Could you please confirm this finding with the unprivileged BPF lock?
+
+Thank you,
+Rahul Priolkar
