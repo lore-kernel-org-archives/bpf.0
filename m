@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617393;
-	b=swue44l3+E7qHi3PfZM9qK6Awhtc+i6ohtqLxKxkvI3DHvvQXlWOYvKniLB7cv2lM8Ny
-	 7HrAx8X8etXLkiKQMAHUhD1NdckIwp0Y/3oiltoW7fUoCG95Fl86SAyx0jWsm3lXLV1FL
-	 DbOokqJM9zBJuGrHwRaKk99EJLJY2ThH4eeoFRt+0I/i1pQTtJUlPouzJ7GZ3bAPPIBVC
-	 /kgAJ/hmfY10OCLs43b54EO/erVrWUTLvTJ2238FJc09/xKMsxvwgQLhXbGQortObEE/p
-	 gB8g4L2Bvdc+0soAbma06x5JqFnSW3cUZl2o5nQfL/ratoxwe88xV5xe+yOCDHNCW1g==
+	t=1798617727;
+	b=Ufgg+VpwgKWwAb6dzK9NnMrRSoKX9382i8+D8TAL/UJyu+f4FChV0KfiK6CttdAQedDy
+	 uLhK0za12ryHmm8HYVIfh5q4Ufsj7mLA2fSejdN6BDaZMZOjeGqf+Nf8dsd7tINwascop
+	 QYoCxM1KgYuHvW8agu4gTLbi8hMxdsayes93UCIJIhwwrf775R+98vP61wEl3+J+Rje83
+	 PWRliNGq/GdFVFpfJeHTLk5Shy7vHLrY/RWgJTlLUDrnyH1PYQrhGhTFK6jsw0EWXDvrN
+	 wv2wBlMz/kgL60JgEO15Sk6pAz2fV9moszAMpjcSF1EuJzL+jX4GTJltRINJqDV0Inw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617393;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cWz3kz7KN3xfLpk5A0GePW0U6qTY2kD/44jD7erawQI=;
-	b=YPKjUC8+bRNZHbD2peRyq4LaBps7st1lj+8/Uq+c8ga5i0NPL9L/f/C3K4uo3AKuV4Ko
-	 R7M3j7ybIdobYBvhz15pFADMu4A6glGVk/TAPFkjC1VhQCG4cVxMK27APHcRwyYF5fR5+
-	 xyVSX/ztaGH3vhV/CocikjHXqSyGpswn8gBIImUyO3ixXTGWe5MrpYpQ95+dER3Jn7BJk
-	 eJFcK8ADBN26DUF4VLWL2t8QSwMWu9WcwipWmbYhHBzTUjwmkZoYtW6TEkN24SZ0TPDx1
-	 T91pZlKREoZ+efryFo7TaUh+zCE0Q+cMSkRmL8ZLkOxz5SsQzzbw626IBw694MDQ/vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617727;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rEhJkXT87Ze5x+QRk8CXleBu3r6mW85+czeVlytS01A=;
+	b=FPe/k7zWeh2v90L0yA/kjf8SaghRZUNZbragvHOCxLICtMCC1J3oHJIpL6TX8qRvJO+X
+	 L16t/ys75n6in4yoxbT8cpnC58vK+oG3QelWIa8KuL6zfXSNMMJz3WH9SbucMoc9VdLcV
+	 gsiPeTZ6ZrPjCeHvuR392qsgBorvzlQXHgZzOsOTDB4wWmcfWBuc4X1kCUVKVNFiB5Lgr
+	 iAD0ionyCgOidj5yVSrCW+HCHkhAecTzyWvIId0Uhcalu+2Yglbjc7zJKxbAkXOvHFkm0
+	 cg1XD3I62R7QediLHI8TqNfSRI400k1iUdMpaSl5JXNx5Nu2K5dNGLXNFBmLCY+Wfcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVWTlm5E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=pVR2N6wK;
+	arc=none smtp.remote-ip=109.224.244.17
+Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A632E606A31F
-	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 07:56:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E1B606A31F
+	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 08:02:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64E1B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVWTlm5E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9EE91F000D9;
-	Wed, 30 Dec 2026 07:56:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798617393;
-	bh=cWz3kz7KN3xfLpk5A0GePW0U6qTY2kD/44jD7erawQI=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=GVWTlm5E9ksci4E8f2y6E0vKzN25T7HqcGtteA7ZblOqgiS7EmaMSJPSg4/hawDEB
-	 AOQ6Ct7kVyFkd6j0LNK6aXLnavbjsBKdedjnqByxJUVikdnoJ2Oqq98Kt5SDnMezFh
-	 aZ+cgwphdOVytOeydcQjS5jsdwCxL9FpS+BG3lqchgE52qmBNNmzEdZSqHBOzztune
-	 8c9rgKHddrIJSKncfuCDDuk4okbO1H+maOq8aJexQoyYeh90GYjNcSenoPvqzMl+Rs
-	 PdXTDUAhxsAcUf6JvOa/059k8HFsXjjhuRXLVx8Kfl37gJqx6/ktRi+ScK/lggItZb
-	 nw5zcAAWDZCtw==
-Message-ID: <sashiko-outbox-292449@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 1/3] bpftool: Reject empty options and extra
- arguments to net attach
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xia Yan" <yanxia@cmss.chinamobile.com>, bpf@vger.kernel.org
-In-Reply-To: <20261230075056.e221eceb261d1f51.fix@cmss.chinamobile.com>
-References: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
- <20261230075056.e221eceb261d1f51.fix@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=pVR2N6wK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798617723; x=1798876923;
+	bh=rEhJkXT87Ze5x+QRk8CXleBu3r6mW85+czeVlytS01A=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=pVR2N6wK6qyalm1q7owTmBf3edRm/EGBW5Wfmz/qvMdLat92UIbd583IV/4ALURy2
+	 Cw7T/oICfymqrefRaWs83VeKmdq9gnciCNvj72GAhxD3+DkZU0pENwZ/nOqrNiO9wv
+	 y6yDEkiJpW75NANd8oqZbPxocxSMQq3eFvDfWdkDXUAhj4De2H9d/hT2JcGqErDsL/
+	 waF3YGmLsJeom0gbRAAjYpzyKuzQijjHn6pvxBw0rokJNmnuXN7cMsg9AC9p6YXFk0
+	 WlcjAB7RqQsBtOMReYysVXDMlqAzCJzQW3PRhna36BfR3jZj8kbx/7/e2ewnb2Izki
+	 26QcrKuFke/jw==
+Date: Wed, 30 Dec 2026 08:02:01 +0000
+To: sashiko-reviews@lists.linux.dev
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: bpf@vger.kernel.org
+Subject: Re: [PATCH net v3 3/3] selftests/bpf: test End.DT6 decapsulation in End.BPF
+Message-ID: <sLeaDuQ1ICIzErOYM757L-L-fmHITKAlnpGACzjU7VBIb2lEf2j4cPF8OnSLb9AjPZ-4vJb1qP5cX5NwSBwldiZjU7KXPimHdoGS6q_HFN8=@proton.me>
+In-Reply-To: <sashiko-outbox-291252@kernel.org>
+References: <20261228163024.2263747-0-leegun25@proton.me> <20261228163024.2263747-3-leegun25@proton.me> <sashiko-outbox-291252@kernel.org>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: 8ca899c362548154cb4a25146de39a833ddd31e4
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,58 +64,78 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 07:56:32 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] bpftool: do_attach() empty-string workaround leaves is_prefix()
-  broken
---
+On Tuesday, December 29th, 2026 at 16:31, sashiko-bot@kernel.org <sashiko-b=
+ot@kernel.org> wrote:
 
-commit 1dadee78290ec338d934a66d1f97f070df7cb6f9
-Author: Xia Yan <yanxia@cmss.chinamobile.com>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] selftests/bpf: linux/seg6.h included before libc headers
+>   breaks musl builds
+> - [Low] selftests/bpf: non-conforming multi-line comment style in
+>   run_lwt_seg6local()
+> --
+>=20
+> commit 78d22a69c3b940df045cd60d05ba529fc8af05e2
+> Author: Lee Keon-Hyeong <leegun25@proton.me>
+>=20
+> selftests/bpf: test End.DT6 decapsulation in End.BPF
+>=20
+> This commit adds two local-delivery End.DT6 subtests (end_dt6_local and
+> end_dt6_ip6cb) to the lwt_seg6local BPF selftest alongside the existing
+> forwarding test.
+>=20
+> > diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c b/t=
+ools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+> > index 1b25d5c5f8fb8..47b9f73b2d7eb 100644
+> > --- a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+> > +++ b/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+>=20
+> [ ... ]
+>=20
+> > +#include <linux/seg6.h>
+> > +
+> >  #include "network_helpers.h"
+> >  #include "test_progs.h"
+>=20
+> [Severity: Medium]
+> Does including <linux/seg6.h> before "network_helpers.h" and "test_progs.=
+h"
+> break builds against musl libc?
+>=20
+> <linux/seg6.h> pulls in <linux/in6.h> and <linux/libc-compat.h> before
+> <arpa/inet.h> and <netinet/in.h> are included by the selftest headers.  O=
+n
+> musl libc, this causes <linux/in6.h> to define struct in6_addr, struct
+> sockaddr_in6, and struct ipv6_mreq before <netinet/in.h> defines them
+> unconditionally, failing the build with struct redefinition errors.
+>=20
+> Moving #include <linux/seg6.h> after "network_helpers.h" and "test_progs.=
+h"
+> avoids the conflict.
 
-bpftool: Reject empty options and extra arguments to net attach
+Confirmed with musl 1.2.6. Moving <linux/seg6.h> after the selftest headers=
+ fixes the build.
 
-This commit rejects empty option strings and unexpected trailing arguments
-in bpftool's net attach command before attaching a program.
+I'll address both issues in v4.
 
-> diff --git a/tools/bpf/bpftool/net.c b/tools/bpf/bpftool/net.c
-> index dba28755d2849..24cdf3bb5b92e 100644
-> --- a/tools/bpf/bpftool/net.c
-> +++ b/tools/bpf/bpftool/net.c
-> @@ -717,6 +717,11 @@ static int do_attach(int argc, char **argv)
->  		goto cleanup;
->  	}
-> =20
-> +	if (argc && !**argv) {
-> +		p_err("empty attach option");
-> +		err =3D -EINVAL;
-> +		goto cleanup;
-> +	}
->  	if (argc) {
->  		if (is_prefix(*argv, "overwrite")) {
->  			if (attach_type !=3D NET_ATTACH_TYPE_XDP &&
+pw-bot: cr
 
-[Severity: Low]
-Should empty-string rejection be handled in is_prefix() instead of adding a
-local guard in do_attach()?
-
-In tools/bpf/bpftool/main.c, is_prefix() only checks !pfx and strlen(str) <
-strlen(pfx) before memcmp(), so an empty string still matches every keyword.
-Even with this patch, a command like:
-
-  bpftool net attach "" id "$xdp" dev lo
-
-still matches "xdp" in parse_attach_type() and attaches the program, and the
-same issue remains in prog_parse_fds(), net_parse_dev(), do_detach(), and
-other bpftool parsers.
-
-Checking !*pfx in is_prefix() would fix all keyword parsers at once and let
-an empty attach option fall through to the existing error path in do_attach=
-()
-without the extra if (argc && !**argv) block.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230075055.e221=
-eceb261d1f51.cover@cmss.chinamobile.com?part=3D1
+>=20
+> [ ... ]
+>=20
+> > +=09if (test =3D=3D DT6_IP6CB) {
+> > +=09=09/* The raw socket may also receive the IPv6 header
+> > +=09=09 * if the transport header has not been fixed.
+> > +=09=09 */
+>=20
+> [Severity: Low]
+> BPF code uses the modern kernel multi-line comment style with the opening
+> /* on its own line.
+>=20
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228163024.22=
+63747-0-leegun25@proton.me?part=3D3
+> 
