@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798589846;
-	b=xNQGWTI4qfA2f06yLD34Nl/uApfQ/GrPxTq8xzpTwHm5FJmZe5sfPs+6L6xRNZzhTOP4
-	 HLNBeoTfqT/hTPg0aJyhijBKdqCka/L/wbccuka4zxytcy59zUcOOJEGgdL6DnhhLwv+W
-	 kF/gET1G1Io98fmC+m1nAzVC6TBjl1ETxnbYwgs+9ufzUVwWkGLjAod0gWrcZ/i5FuhYY
-	 3qZh0QMQZscpjxU/OsXOXW1D/dFzfSxZ1qvWeQK7PwRZeo8FO0xKKkqWymnB9qGQLkSRb
-	 YMw8rfCznLyH3+0y5/TlslxBPZF64x3EysbdFqWqRDqe9BNouS0Q+Y8BbfNIFMtS10g==
+	t=1798590866;
+	b=4rw7Yrle64BXsOhrHPkB8jc+gf3x/3bKQ+zewxlYaqEKXPK9TswX04vH06wl9/XRdHXw
+	 QHNRQ8HS+44H3lqv/4LZqTtjkJahOJYTcbTqqkKqCkSJT19XfFW+aLmumK9jjCYFwhL4V
+	 CIV7Rz3qKnuJksuyUkrZ/wQ0AuaMAF6ybprbflKgXETbdcSI/mI7B10SYX3NyRegz4HjF
+	 ogFozGseBhqUiR9uih9fRVPJOHBbSPrkCorOBGgmOXNwFZpfJOhXKiZfb/PClt1t0iX/s
+	 LnZA+dCnORHSL/apR4w7s5z0/Ix2p1tncPIzgP3b76XXJoaCrMlbEBdUovVo2+qLVWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798589846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798590866;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ywO9oPZIw0BKZIJh4PG9PnEHY7QEH69rP8Dar8LEkh8=;
-	b=yTH5t31mDenLhNgpntSyciGUZs6puC79owLFqshafkQBBZLUroUtojkNn9BqqRI3ycXi
-	 GLvz8WYRna5j7CfRfK8qXvGBpsTOJqRBIJhI8OWFsufDBVNqolKRXqeMGH0s3C39PlkT/
-	 mjXK3FKkvpG1KG7RAPbGwmS6goMjh1hXaF+/ElBJJhNw9uWaT8qn3nEqLUZIVOqhGRvuh
-	 J0LCxo4cvF11j5i0HI8H0aPvfpJHtVSTz+uCUDSnNAS46YymkuT76BaXTzt297FtCEkoA
-	 Eh6HdqSXaetWShmPTaiiAcGS5Htbie25ov6yFJ3GyDTzD/YYiVwyD+NMRAplMwHm1xg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=U71AJ86xeQHC3G7ejqbH80gLFUNlFKxIFhk0KGKoEKM=;
+	b=4PhDbntFAW595c32/FWxHq0GXTuzRyXL8Khfhf3bg98y/Arc8s3Yi4+HUlSrh7gfugXD
+	 UYCM0YjP+RPek0wtqSGqe0aRKNvrWgkMDyrot0tgxeglU6knImaZZPHR4b58jHHrgw7+d
+	 avDOqBeffp5I6e2JSI+HzNVOawlcYxIsMfz0xmkud0W4U2OwCAF91864SfL1eDrsxYO15
+	 ZaWwryg3mSH6rQG7r4vE+c91GLtEh8PrH8h/7hk1OgUEnQ+Tw+UTfuc5o0CD/yDrMlbTw
+	 qsRAzBnbS2RXYfXzpS/Zl76b96H6SyObURGc8tuPT+IZqYFzhW2kz5XrS2pfaYVxIHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JCgYAhcQ;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c9JkIU0V;
+	arc=none smtp.remote-ip=209.85.217.47
+Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com [209.85.217.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB2D606A31F
-	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 00:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DB2D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1023606A31F
+	for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 00:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1023606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JCgYAhcQ
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so8186808a12.3
-        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 16:17:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c9JkIU0V
+Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-7db1ef651e3so3495859137.2
+        for <bpf@vger.kernel.org>; Tue, 29 Dec 2026 16:34:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798589844; x=1799194644; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ywO9oPZIw0BKZIJh4PG9PnEHY7QEH69rP8Dar8LEkh8=;
-        b=JCgYAhcQd6iOnVnKsZt4msvCBDjHQ+uoO1Zb6EWOXMnBRDq7kROY/rCCfKHNuJD+/I
-         cgYirXsJn0K5idYsMJq2x/Go8zwr04m9Z4ib7KlnBEwuw62QxBaCoAQQfdY7jm3TMFT0
-         kt3gY7GxLyvnsiEykkQrnDsEvCQw5ToBrVpL9jXOuEnZpbWmBhmKOJDscgHGkTpj9dCq
-         it/nv9WBD/9Od2kxDUdx7UU4ZFIqrwTuZ8GnVDNuTjKv/FlaEUChxyA76vpwdZvUz9EX
-         5XCR0ypVOOhQjf7ou6FX8bELcTac/7Niq8M2fzziToM2VN/t5WPLYAjL1hrzn34IH5Ef
-         JAYw==
+        d=gmail.com; s=20260707; t=1798590865; x=1799195665; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=U71AJ86xeQHC3G7ejqbH80gLFUNlFKxIFhk0KGKoEKM=;
+        b=c9JkIU0VxjGuc/Te3tR4JgIv/7eLBSa6dGVWdRUgw20uid/J5GaEgqV90lrNKYs7D4
+         pfqp0FrFBM+Xh2jrgepPTiIs5DfoI7EB8xbB09mWHtesRHPwe3m7mvinQaauR5VQ8R0T
+         RH2wlN5Hw7A+0HFIGq4Yg/Tg2aR+qbvUste2PujqsGkuyIHVcGhRyx7D0ObMFd+G62dG
+         D/iClIRoVrSD+4OoYUC7Ja9lWj0SqGDte84k9Qa6nehtObVhs8zKqV642NyppyjP/Fe6
+         UofK0LHr32kaXE01Oin1WSsKbPdkebYeDuIthW1RXq60NPWuvXMzUPUDSAGi78oVHdbH
+         jikQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798589844; x=1799194644;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ywO9oPZIw0BKZIJh4PG9PnEHY7QEH69rP8Dar8LEkh8=;
-        b=YmaGj+Tc6SZmwxko01zKbhiiKUzUc08nBarZu6z6AlB8kM82ry7W/L0b8R4qlcYt49
-         49xdEbnOTVgTQw3hWoSrzdexOoWGl9GFmN3BdY8kXwzBKopMJqi7VgIF04s1G4srW3mC
-         Tkj14wfrg1fjT65PcA8JmTNkvJOpGBhXILqOYe3uXH6N4zHW2F/VpiTeDeAjPI7/0D8d
-         M4+MjkB2HAgN8HkTgXdUOGyKnC5OZILuLV+4PC0I8jrR+9oVd7YnnW3RW7QdSRagyT30
-         dDhr7J30Uzp5PMKT18ATJFtbDNXjNLuhoCoE8M3e0VZxmKRVwn2QrVQ0yaEOlY6HkAjv
-         ZIHQ==
-X-Gm-Message-State: AB4q+uFvzUSTvrK5UpMqxUT3ZdXT6wosfPpa0kLR2GNJQJvYd80e1N5P
-	VSrm0AI3dH7NlOxCNwwMB8Y61+LJsoaRtNw4OnBPRNjMjxbS6ntkkcxC
-X-Gm-Gg: AZFdTZdNjUq75qlp4prUWXiJnaTYnja1FHMdlNmzCj/Rz60SMbmvFhNo32Ghbnt57+B
-	hhIVKriW22zYy5EXhbHNOYD6Ai93QxS33qYcjcKOV30Q+zBk3RI2AYXEMUnVhoTc4sDXZxMzLLc
-	tDGyqW6rXLhpfqSi+uNLcln1a0ZoN5LapM+fLrDy7crZQIrOF3fw9CnjKRKobZoTzs8p+60MRJd
-	3Ks2useYxtQYH2gUCZ65nHL0A2+ZhMjoCO4X000yBv3RKiZmVRvEGG2LXoGvUL9gtxFeW5OWjN5
-	wAmLbcd3AwQbiWyRdiq1P3/wsDyioDG+qG2UM6sxT6APCkI+turTILjBI1sSqnGUM0KZPEqBdYq
-	OJ90O1ELcQnL3YtLcPOpWfzEa5hU8a6MOsT+tmVsbp53c71w2p4xwuu82UXVizRqMD31t5RAT36
-	yzqu4wsr6Ql1QkuZhbu6LLrvgtw5N3xmHkWMbkHZr+BlDeulwBYwFQ2yxEm6pM8YFH9gNkFbNsw
-	deShvNcPubDfXZveEtG8ULifxEWWx03PGTGsOhFpMB9Dp+r/Pr5UlKJlJY2J2NYQEAFfAJl7YOv
-	HCTW4v/Yoi8PiG97KiHi1g2nJhgLzG+Fe+s6QZEB20edNJxWbekSsHfdftwANwKQqO3OJvxuZ01
-	onO3igqIGtFEvpnXgCTuaSbLqJERMT3rkDyY3g4FI4jJITJj2sbFLZEDTFRdCW8x8d/HyEj+nP+
-	bgKV7zRceGaQTpbFD+Jf/NkNt/yng6tOS/HCxAgMH4
-X-Received: by 2002:a05:6402:2714:b0:6d4:8ae9:623e with SMTP id 4fb4d7f45d1cf-6d48ae963f8mr10256602a12.6.1798589843843;
-        Tue, 29 Dec 2026 16:17:23 -0800 (PST)
-Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cf94c8ecbesm8602893a12.30.2026.12.29.16.17.21
+        d=1e100.net; s=20260707; t=1798590865; x=1799195665;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U71AJ86xeQHC3G7ejqbH80gLFUNlFKxIFhk0KGKoEKM=;
+        b=EyFgGWvCpdy0cps35txIRdXRFrClf9ZuGV6DPfD5upW0y/n+bV5zHypRkCW8eNqgy7
+         ASuLitqkO2oMisY9JQZBBCYFQpJoPo4hPigERyoCXmcgrGh48tVmSQ6rrStonO9LXz4x
+         kcKFwv9JM/k4ytAnPIeMB6f4F+HRCOvXbOGuXtvelkPhpa3xBD4nc650GxXMuWs5KtOJ
+         h//o0IV0p18xKqS2NquhwUO/mnAubWy7H09jYbdzPbhzCwpneR9tYm3UN9UcAhUHkmip
+         jo1R4xl+4Dso2tNXtHYpPZ42RpWbI7pDeMapXJuQcFAC661WlC+LYSgcZa6YAAPs66tx
+         dZbw==
+X-Gm-Message-State: AB4q+uFQCKnG6JgWFm/MQj4Jqeh1C/7hlw4vMwBrjp8jf3E1IWAreHpL
+	JHsMzu4/iwNO0IC9Dwf6GPpFyRIpN/GbCC3Yt49qwd11B0jlMIFUB6xA59TQxA==
+X-Gm-Gg: AZFdTZea1hqV2l4q+2ArKP8NLB3GOj8l6v0Ys8lXJw31d61zE8uRS28/dAHoml+WO51
+	/lxqdNxzGCv9aBDTMI7FNG9gjZ9GR+llmAjkyW16dJPfOrByLjPk0QzUO0aEgmuguMGzJH7fqSy
+	qOKfFcyOTzY5Nj2MBcHPZtaEdX4GO/lvbXAd8Q+Ia2BtvQo8rwgJ0uXm23mM8LYLq8mw86TuItV
+	GzbXNUQk96DH1EphuZTFTrXZeHlQTvxS/paVhAppkSk7m2JBCej/XaW+e8gx6qRnuHx8kmDlgsl
+	zGCJNmnW/WtVFCW5Wdx6iBT2y0c0k1Ig8j+ZlUhXQdMxMU0B6FGQp9jWdqnuKrClnmkEAl80nOD
+	LqaiTDgLCkYElks4tn6nKSwJfOMu5WWRjOgxqpXxtVKeBBwyeqB1WUjTcIfk7z6vQRYjxUepBPB
+	m9OGGIo5URIlNxutikw/qNF/jckV/BghiOb4MFv7NKU+ryeChcHng250Oi57AdcHjcEAcqzOkfq
+	QBIslmQuzDEtahdeNHmB6sFdAANW9tI6tt6iVHCs49ij2JLoCjscRPOi+6XG1WhpddefX11Dfmy
+	ThX/yMU1JzmIcXXGTp9X2o7dQUecfysX2TXiw+Lsz+k8dhuEuoYvLYhQq1fP78YmOF9Hf4fFTMn
+	a5zI2GxBTAQa8fDCbgDNqsXWeZXKo36NnJUBccrl+jP9fYmP9ErTMw7l/XvL13TYFjU3zI7UwUw
+	==
+X-Received: by 2002:a05:6102:5123:b0:7dd:7b87:214a with SMTP id ada2fe7eead31-7ddbffd9429mr8627426137.9.1798590864663;
+        Tue, 29 Dec 2026 16:34:24 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a35909bb7asm8884282241.0.2026.12.29.16.34.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 16:17:22 -0800 (PST)
-From: Utku Erol <utkuerol71@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>
-Cc: bpf@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH bpf] bpf: xfrm: Fix netns reference imbalance in bpf_xdp_get_xfrm_state()
-Date: Wed, 30 Dec 2026 03:17:16 +0300
-Message-Id: <20261230001716.1777119-1-utkuerol71@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261229233225.1738174-1-utkuerol71@gmail.com>
-References: <20261229233225.1738174-1-utkuerol71@gmail.com>
+        Tue, 29 Dec 2026 16:34:23 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 16:34:19 -0800
+Message-Id: <DNXN8YBBR1ZG.70LB3FECZ2C5@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Utku Erol" <utkuerol71@gmail.com>, "Steffen Klassert"
+ <steffen.klassert@secunet.com>, "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "Daniel Borkmann" <daniel@iogearbox.net>
+Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH bpf] bpf: xfrm: Fix netns reference imbalance in
+ bpf_xdp_get_xfrm_state()
+In-Reply-To: <20261230001716.1777119-1-utkuerol71@gmail.com>
+References: <20261229233225.1738174-1-utkuerol71@gmail.com> <20261230001716.1777119-1-utkuerol71@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -101,56 +102,15 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 
-Follow-up: I have now reproduced this on a live kernel. My original post
-said I had only reasoned about the defect from the source and the conntrack
-precedent; here is the runtime confirmation.
+On Tue, Dec 29, 2026 at 04:17 PM Utku Erol <utkuerol71@gmail.com> wrote:
+> An XDP program calls bpf_xdp_get_xfrm_state() with the opts argument
+> pointing at the value of a BPF_F_MMAPABLE array map. User space mmaps that
+> value and, from a couple of threads, flips opts->netns_id between -1 and 0
+> while the program is driven in a loop with BPF_PROG_TEST_RUN. The loader
 
-Setup
------
-bpf-next at 204d9a62039b, x86_64, CONFIG_KASAN_INLINE=3Dy,
-CONFIG_BUG_ON_DATA_CORRUPTION=3Dy, CONFIG_XFRM=3Dy, CONFIG_DEBUG_INFO_BTF=
-=3Dy,
-run in a throwaway VM.
+Utku,
 
-An XDP program calls bpf_xdp_get_xfrm_state() with the opts argument
-pointing at the value of a BPF_F_MMAPABLE array map. User space mmaps that
-value and, from a couple of threads, flips opts->netns_id between -1 and 0
-while the program is driven in a loop with BPF_PROG_TEST_RUN. The loader
-first does unshare(CLONE_NEWNET) so that dev_net(xdp->rxq->dev) is a fresh
-namespace with a low reference count, which makes an unmatched put_net()
-observable quickly.
-
-The dangerous interleaving is the one described in the patch: the get gate
-reads netns_id < 0 and skips get_net_ns_by_id(), then the put gate reads
-netns_id >=3D 0 and runs put_net() on dev_net() without a matching get.
-
-Result (unpatched), within a few tens of thousands of iterations:
-
-refcount_t: underflow; use-after-free.=0D
-kernel BUG at lib/refcount.c:37!=0D
-Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI=0D
-Call Trace:=0D
- bpf_xdp_get_xfrm_state+0x3a9/0x5c0=0D
- bpf_prog_f1a3ed9161e30e83_getx+0x70/0x89=0D
- bpf_dispatcher_nop_func+0xd/0x20=0D
- bpf_dispatcher_xdp_func+0x12/0x20=0D
- bpf_test_run+0x384/0xac0
-
-The underflow is reached straight from the kfunc: bpf_test_run -> XDP prog
--> bpf_xdp_get_xfrm_state -> put_net -> refcount_warn_saturate.
-
-Controls
---------
-- Same program and kernel, but with the flipping thread disabled (netns_id
-  held at -1): runs to completion, no splat.
-- With this patch applied (the READ_ONCE snapshot) and the flipping thread
-  active: 2,000,000 iterations, no splat, clean exit.
-
-So the bug appears only with the concurrent modification of the map value,
-and the snapshot in the patch closes it. I am happy to share the reproducer
-(a small XDP object plus the loader) off-list or on request.
-
-Thanks,
-Utku
+you've been spamming the list with patches that you don't understand.
+I rejected them all. Pls don't send any more.
+All goes to /dev/null.
