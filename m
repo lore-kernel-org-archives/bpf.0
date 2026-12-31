@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713921;
-	b=VY/ocfz+pev7dYLLSx4ov5aoCUnrDfAKvb75lYRhUGhRXusBmDTdgixgheyaAoAqQ3yj
-	 uwhDJs0pPAxO/7qxC6ktFsrir3GMVfMrSJTNDf2QyHHe1xruTGTeEzlYjs6cU7X5ouXzn
-	 9xC4xD1fTMVnIyrV+mXS5FI9zl0ByeuE6E0TtcMgnxdk4Tg1HfWQ9LxIq4rmAyi/G7lMj
-	 6O0qtAOmzFW0zYOybIaAPu0cJobQ9U6VJfYFXQeUVSDETWPKU+0YAd7tu+dDRA3ybApU4
-	 mdP8n7to4F66XLtrQyUM1xaeaKAUhmlppOOEry6gMZNf/cSYE8kwH/wtn+mbY9wEs7Q==
+	t=1798714074;
+	b=3aCnXEAvftaIJaOsDmPw2FDjqIw+5jrQfoP9dXClt2u/xJFWNuwsD5DAwpVPj55P5klU
+	 FVif22W7HvwXRGfHaWIix6W6CHe936UUcILekJ/l/7r/FXkBMccGa3tAu3q7Vuk5Sbf2O
+	 TuJqWIo1CBlcYXB2bcCAyTqNKnMz/qC5EXa9Mymju/Dh+bZZvnmJUUpT6OfZRZsjRQD1c
+	 UhcBBJ/V/PNhHu6Uo2WWZTP7j/LnZOXcOgx5ZQaHGDwYmM4f654TJOm0zvzUgnNgYYlQT
+	 gbOZYhM3KUhuiaJAXNN8VJahVm6qoZOPzA9mvsk26GazdyLedEz+D21BUbr2S1e9IVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FJSp5VZXQrXqLmq/r5WP45+0gYr6IotWylddWWXecRY=;
-	b=mMZfGJin3rjmBkglVS6eh91VLQqjESF0KsGjyk9PRElfdFnY/A9pucyvmvLtDd7r4TJ+
-	 piNDNlD7D7rjd5T8Xb/sIuxtaLYVKkttL2kk4nqJ7LmzkEmKRE3QYG1DUdQu3XeunvIr4
-	 9K8xeYE8G3ItDorynfU0OkA9OgZdABHNs35SREv+CdABAnaCizPKB2D6btu2ZBLxC1QOi
-	 DueylnR9ScKOPvN/VCroZW4mTd6Ds9iUz5R8hNKQBHshtsI/8cz378IOPdXY7EbYo7Sfg
-	 8IoZQw1UKTk/bbAADiSyDUAeUUO+RxY9E8+AHQ86gTncE98Ai6yBds8GcRU97PxkqZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714074;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xXI7lxUfnrqeOABLM+GyUXFUMM2qKfzVCv12EvSr0/w=;
+	b=SeKKZbd9CcALkgpRatskScpCfpg/VjAAg4hiq4Up2xfJ7qvedQ+pWriciOrpiIGosCqe
+	 WG3YXCvZPV1KFFYeH6Vj6lK4j0mUs2gpwywZKsneSmOK2yUJ340Fws7fA4aNakH9nxuQV
+	 gXutkFnhaHCLmuTm2wWMq/wCTlrgk3cQM2UQ/PkUPHTZJ3D5MnStdj6W4rjsWwizncw1W
+	 yfIDvihWqGof7ZijfsjOddK93qlJfHRFZT+HRtjOUy2HcJE7M1Dzfs9G6Elz3t3F8lvsA
+	 LgYQZbbBJ6iCA6aIR1DPaAXRBv9ppb3iU9/5jPTU9BYK1Tz43yooGQAIYkAT1OAO9xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VcweILyS;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZzrTdu5/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED51D606A684
-	for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 10:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED51D606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4062606A31F;
+	Thu, 31 Dec 2026 10:47:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VcweILyS
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so5544343f8f.2
-        for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 02:45:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798713919; x=1799318719; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FJSp5VZXQrXqLmq/r5WP45+0gYr6IotWylddWWXecRY=;
-        b=VcweILySMcHU4sGc0l1eo4BOaeaFB6pqSZMm0lkgNRa+hI/u1AhOVJOSRkwBZS/7pz
-         rSQLi68m17Y2fW1Jv/kBZdVNkJXFhwjFEoNBCue39sqIcjLaFt3/5EPNx1htIv6BUVrF
-         +u4PfPstYVyP/qSaL/iXSWMIpkgeCrgNoqC24u+f3vHMOVOBHNmB41syvrAf981z/ZYK
-         DiDgE1pQhC3Q7dP1e/0UeUCikkvTddmrjYNfYT5uCJhLpOAwuzN8FlxfDlxM/Okg0aTN
-         W7RDhFPs6/tNFzPQXX7XuTpxn0LvREesMwCKwTwMh/caYVt4PgaTU+y6zA52SXZtn/m6
-         BvCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798713919; x=1799318719;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FJSp5VZXQrXqLmq/r5WP45+0gYr6IotWylddWWXecRY=;
-        b=h8fV0oNa7EhzHLjfs39kJRtw24GSNzy4CBJMPpJO7/SKahOR3MkskzD16JR9NQHU5s
-         6L8MMYSv40hCtWUE9I3ocGil7LkPihLQONRKKIlKm7uGFeod9XMcLVVKad1G88SOEa1u
-         YG4NCowzuDG0SJnx0nxFHf2sfVCOTelWyXbS+rI+b2xCZlWlVVSg8J+N0iGv88r3thNk
-         Ewr5E4yDz264JBIQqlkP6TiP42L4myQEsoJ12qXIS/V7/jz8UUu4yy4jx351zTvoJDow
-         EbTcBtRueQfiJDe7Ea10vjA/nVkh59V3Hfr6uyMcZHKJ/7R5Q9eQ4IpQRjpp6yECyDYR
-         dehw==
-X-Forwarded-Encrypted: i=1; AL+hErGqIbaS2PJlt2+8tPG9ED0xh2+zzoTDTF9brC+tStqMUXsfRLXPP1ztN+9VOnlcqCDR0B8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLg/4Zlkogs3VihTv2vStg+bD5TiMca0v8OcqxWXLXc4XO8sjd
-	l88P6VwK/EEBDEFOJjwRoRgFz13rlurNxJhv+UYcF6B4W+Fp3LfniLfy
-X-Gm-Gg: AZFdTZc2mW3Rq1/KSZMCSL74EiCSXwccJ23S/MRfc6ZbMsGHLBR4cuYuAunSbUJAN1J
-	LnUAHG01dS2HNFcR+IrZgfFza0b5Fwfpr+qkbQKLyadIsXl2VuTramuEioaAZEf7QOmUxVDEalW
-	w2Qn0yE9+NgIOUV83EwdGzz3Vot2WsjEdaJfMbrBrZeqQxtJxaIUyfmcFSQyzTnxybmyIb2XJdk
-	1GnVcVMm84v/UfOgRibKhGIkqc+9Fo+r5KvNSZ3UhcE0WFrckr1oeE+lGero3kv+UWhM5IVWgvs
-	/BSebjKhYWCZePrPehRTI06xna918hSvGhNf2LlaRh0/Lx6M/WVSXVUB1wWiZ9lWal3/8KiXBAJ
-	9NReZLvASAz3LuL+vsMb4cjaI82ioA5feb4+oAoj8sVJqrt9FZvoQ6ecV0+wkR3KmQTQWB1xu/B
-	btOHxCv/ExRSsyI/fFMUZop2NEOkF6pSz7XaVRjsff0nQQHNcDtOpg+svsI7VimbMuw1h29Xhni
-	D5VpAp9I68lT7/JNIZooHutOFiynol8XewK4Lna9LIzrc9pf39kHtXECGZd3loHuffqGoZYNo1K
-	QhSEfg5rxZ88OE4dRUsjRWkjqLwiGARxMXNId1hl8k4KMhGe
-X-Received: by 2002:a05:6000:26ca:b0:4ef:f30f:28df with SMTP id ffacd0b85a97d-4f00def293dmr48561607f8f.56.1798713919068;
-        Thu, 31 Dec 2026 02:45:19 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm62187706f8f.47.2026.12.31.02.45.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 02:45:18 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org
-Subject: [PATCH net] virtio_net: fix use-after-free between XDP xmit and tx ring reset
-Date: Thu, 31 Dec 2026 12:40:41 +0300
-Message-ID: <20261231104504.299749-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzrTdu5/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C4DD1F000DA;
+	Thu, 31 Dec 2026 10:47:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798714074;
+	bh=xXI7lxUfnrqeOABLM+GyUXFUMM2qKfzVCv12EvSr0/w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZzrTdu5/rgEYXthSTDaXu3MPDs+46hFtZOKSmCryCt6kg0k7FQwksVy9zin92YzeR
+	 6loeMmsuuNcSGOAbKHf4EgTDkYxNCdtc6ojn0slR8ZhiDrVN19+p+RMs7vh2WKhx+t
+	 0wyhUfdV3WtSSV4L50yms+mY+Y/uAuc6FMw5AYTvftHF4Bi6E2zZwdwlESdFF+Jw8t
+	 wh6mXM6mmsoJIGhTSmJ3D83vrvFhfTNzkgu8tmKemDcSgohzSXx9dPMtiGS7khogRF
+	 guGScuGBcuIiry3+GCeQXYW3bcV6ytS3mHY11TS1DI/WchvewkIbcwhJisxErLK8Mz
+	 VijnVWRYNkBMQ==
+Message-ID: <46e45123-a45f-4418-8a03-efdaed7c5f10@kernel.org>
+Date: Thu, 31 Dec 2026 11:47:42 +0100
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -109,106 +51,146 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH bpf v3 1/2] bpf, lsm: fix bpf_setsockopt() on a half set
+ up child in inet_csk_clone
+Content-Language: fr
+To: Stanislav Fomichev <sdf.kernel@gmail.com>,
+ Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: bpf@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>,
+ Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
+ Xu Kuohai <xukuohai@huawei.com>, Stanislav Fomichev <sdf@fomichev.me>,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-kselftest@vger.kernel.org
+References: <20261130041156.295524-1-jiayuan.chen@linux.dev>
+ <aw210V3gzbekQ0zu@devvm16445.scu0.facebook.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <aw210V3gzbekQ0zu@devvm16445.scu0.facebook.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-A tx ring resize or an AF_XDP bind frees and reallocates the vring.
-sq->reset only keeps virtnet_poll_cleantx() away from it, so
-virtnet_xdp_xmit() and the XDP_TX kick in virtnet_poll() can still use
-the old vring.
+Hi Stan, Jiayuan,
 
-Check sq->reset in both places. Dedicated XDP queues do not take the tx
-lock, so also wait for a grace period before resetting one of them.
+(sorry for the delay, I missed your question)
 
-Found by Sashiko. Reproduced in QEMU by running
-"ethtool -G" in a loop under XDP_REDIRECT load: KASAN reports
-use-after-free in vring_read_split_used_idx() without this patch. With
-it, 250 resize iterations complete without a report.
+On 30/11/2026 18:45, Stanislav Fomichev wrote:
+> On 11/30, Jiayuan Chen wrote:
+>> security_inet_csk_clone() is called at the end of inet_csk_clone_lock().
+>> The child is locked, which is why the hook is in
+>> bpf_lsm_locked_sockopt_hooks, but it is not set up yet. So
+>> bpf_setsockopt() from a lsm_cgroup prog is wrong there for:
+>>
+>>  - SO_KEEPALIVE, TCP_KEEPIDLE: arm the keepalive timer before
+>>    tcp_init_xmit_timers() sets it up.
+>>  - IPV6_TCLASS: writes to the ipv6_pinfo of the listener.
+>>  - TCP_CONGESTION: puts icsk->icsk_ca_ops, which the child holds no
+>>    reference on.
 
-With dedicated XDP queues (8 queue pairs, 2 CPUs), KASAN also reports
-use-after-free from virtnet_xdp_xmit() without this patch. With it, three
-120 second runs with more than 370 resizes each complete without a report.
-The AF_XDP bind path was not tested.
+(...)
 
-Fixes: ebcce4926365 ("virtio_net: support tx queue resize")
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
-How to test: KASAN, loop "ethtool -G" under XDP_REDIRECT load, also with dedicated XDP queues.
+>> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+>> index 00677fb3efcd..a0fd3ce812c8 100644
+>> --- a/net/mptcp/subflow.c
+>> +++ b/net/mptcp/subflow.c
+>> @@ -1602,6 +1602,10 @@ static void subflow_write_space(struct sock *ssk)
+>>  {
+>>  	struct sock *sk = mptcp_subflow_ctx(ssk)->conn;
+>>  
+>> +	/* bpf_setsockopt() on a passive subflow that has no msk yet */
+> 
+> This one maybe reword to '/* bpf_setsockopt from security_inet_csk_clone */'?
+> (unless MPTCP people have some ideas how to make it work properly)
 
- drivers/net/virtio_net.c | 25 +++++++++++++++++++++----
- 1 file changed, 21 insertions(+), 4 deletions(-)
+@Stan: I don't have a better idea than this NULL check, and I think
+nothing is lost by returning early here, e.g.
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index ac87a87574ef..65516e5d4052 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -1627,6 +1627,12 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
- 		__netif_tx_unlock(txq);                                 \
- }
- 
-+static bool virtnet_sq_in_reset(struct send_queue *sq)
-+{
-+	/* Pairs with smp_store_release() in virtnet_tx_resume() */
-+	return smp_load_acquire(&sq->reset);
-+}
-+
- static int virtnet_xdp_xmit(struct net_device *dev,
- 			    int n, struct xdp_frame **frames, u32 flags)
- {
-@@ -1654,6 +1660,11 @@ static int virtnet_xdp_xmit(struct net_device *dev,
- 		goto out;
- 	}
- 
-+	if (unlikely(virtnet_sq_in_reset(sq))) {
-+		ret = -ENETDOWN;
-+		goto out;
-+	}
-+
- 	/* Free up any pending old buffers before queueing new ones. */
- 	virtnet_free_old_xmit(sq, netdev_get_tx_queue(dev, sq - vi->sq),
- 			      false, &stats);
-@@ -3082,7 +3093,9 @@ static int virtnet_poll(struct napi_struct *napi, int budget)
- 
- 	if (xdp_xmit & VIRTIO_XDP_TX) {
- 		sq = virtnet_xdp_get_sq(vi);
--		if (virtqueue_kick_prepare(sq->vq) && virtqueue_notify(sq->vq)) {
-+		if (!virtnet_sq_in_reset(sq) &&
-+		    virtqueue_kick_prepare(sq->vq) &&
-+		    virtqueue_notify(sq->vq)) {
- 			u64_stats_update_begin(&sq->stats.syncp);
- 			u64_stats_inc(&sq->stats.kicks);
- 			u64_stats_update_end(&sq->stats.syncp);
-@@ -3546,8 +3559,8 @@ static void virtnet_tx_pause(struct virtnet_info *vi, struct send_queue *sq)
- 	 */
- 	__netif_tx_lock_bh(txq);
- 
--	/* Prevent rx poll from accessing sq. */
--	sq->reset = true;
-+	/* Prevent rx poll and XDP xmit from accessing sq. */
-+	WRITE_ONCE(sq->reset, true);
- 
- 	/* Prevent the upper layer from trying to send packets. */
- 	netif_stop_subqueue(vi->dev, qindex);
-@@ -3556,6 +3569,9 @@ static void virtnet_tx_pause(struct virtnet_info *vi, struct send_queue *sq)
- 	u64_stats_update_end(&sq->stats.syncp);
- 
- 	__netif_tx_unlock_bh(txq);
-+
-+	if (is_xdp_raw_buffer_queue(vi, qindex))
-+		synchronize_net();
- }
- 
- static void virtnet_tx_resume(struct virtnet_info *vi, struct send_queue *sq)
-@@ -3569,7 +3585,8 @@ static void virtnet_tx_resume(struct virtnet_info *vi, struct send_queue *sq)
- 	txq = netdev_get_tx_queue(vi->dev, qindex);
- 
- 	__netif_tx_lock_bh(txq);
--	sq->reset = false;
-+	/* Pairs with smp_load_acquire() in virtnet_sq_in_reset() */
-+	smp_store_release(&sq->reset, false);
- 	virtnet_tx_wake_queue(vi, sq);
- 	__netif_tx_unlock_bh(txq);
- 
+- SO_SNDBUF: the value is kept on the subflow, and the msk takes it into
+  account later
+
+- TCP_NOTSENT_LOWAT: sk_write_space() is only called to wake up writers,
+  and there are none yet
+
+Maybe setting "conn" before the LSM hook could help, but I don't think
+it is a good idea: it looks complex and wouldn't fit well here.
+
+(About the comment, I would keep the current one: a BPF CC can also
+reach this check without the LSM hook according to the commit message, no?)
+
+
+@Jiayuan: thank you for this fix! It looks like this NULL deref is a
+different bug, reachable since v5.15 without the LSM hook. Can you
+eventually fix it in a dedicated patch of this series, with only the
+second Fixes tag, please?
+
+That will also help the backports: this check can be applied as is,
+while moving the LSM hook needs more work in the stable versions still
+having DCCP and chtls.
+
+
+BTW, and not for this series: from what I see in the code (not tested),
+a BPF CC can also call bpf_tcp_send_ack() from set_state(), when it is
+called by tcp_ca_openreq_child(). If yes, mptcp_established_options()
+would then use the same NULL msk. But if I'm not mistaken, it doesn't
+look safe with plain TCP either: rcv_mss is still 0, so
+__tcp_select_window() would divide by 0 without window scaling, no?
+Should this helper be refused at this stage?
+
+Cheers,
+Matt
 -- 
-2.43.0
+Sponsored by the NGI0 Core fund.
 
