@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798685851;
-	b=bKBAYPrlH22HEw4BzUOonteLJhwCL3gk4JwZ8Hlx45UWjlXa/FUfP4/OznkpFlAJa57M
-	 QQS8xSImbq7kwYeoUqHQzDXZPhVh71hZzeaXB1ZR3hQtcuPm4RjNkLfFUbBhiMjIxy3h8
-	 wR/f6lt+jY/cYA94e1kMUGLIG+PJH/mc6DEZzvZ4g/qiDHKheKZUs+8RzGGdrSzOlxUil
-	 vtK41a9DQ4GeCZLP6b62rxqXJUZcXdzzyHCooFyD+x9SUGyiqPBVQlbp9KNpsG3823wPZ
-	 n+wY0ZFoynQRlaJIGhUZ9hUvdrQ2uAkPHa8gQDQMVmH2a00OY8ZS2g9vBFD1jfz5kow==
+	t=1798689186;
+	b=yWtTh/1FJeL4dfoEBIPEpTJEaxXCkjl4V1vjCEQwvOHeID632y5I3XDit4i+cVU9Onpf
+	 PoO/u16hkTem6tBMa6XEdja1YEwIMA6yc3Hkj8BSYsc6IGeWkhCoMXwcIWGQe5QiPya1T
+	 2YiQDDP/EEbycNmokbujQg+6Fv9eg4YElJqEsmja5M9VJm29jlHALQv/NPH/DogyjX0Iz
+	 oHi4KOBko4O06iMOaE47caYAhwDnAz0zto+icLZX4nNg38PhAt8D5RNCKYDoKXH1yibwY
+	 E8VgOGAhZ88FcLjj1+u4mTIxrTG/QG/09yESjrOe3kh7mb6nXJ9HFNQqRMiGEI9fBlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798685851;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798689186;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=KG0VDRPSEvleD+08ItCM541txMC+37PSec2hBq68Ubk=;
-	b=JQsNypcmjT0V/ezKJqGcAog3JGpF649x96rq9mFmEpe5ogU6mpfdKsQCEPREpdh4R9qa
-	 zsXeHZcEeaW9XTvkuWu02KZ0DR5FmKr/OO7qN+e6glmTaMcUnNtVOwud6xIEyg9Vypcva
-	 9HPfFY0LrfzE0ZeYDsa3oGz2oehsOT6PfsYdOPZHy73ThOLtfHmZ3b25wnsfNe/f2tKOd
-	 oT4GQidexalGu1/zq29H9QFv82rbLWz74IWGGSiw3T2S5fQVbyeS89d7EBPWBql8KEXRJ
-	 goROKhuUceBTp1grpwRVmuGUG+ehkAx/Q4PTaVsOm1/Gfw12/PTnZZR4M30kEU17nWA==
+	bh=EM5hzMKSK+i6NKJeDSpWE6M1o6uVm7G9B8aR+OffRvc=;
+	b=Yt+GfJ4gjKUeW6GmOAjIQaptwV3FfC3g9X7UEOVC1ypWYeUfoCM6VCdci8wegeit6LU9
+	 dMWwCzYzk7Ijd+JavUcSkh5ZDAMuq52AFMaK2xurFKRScOR6RTAb2ciSKunlHAjU8JGss
+	 fjkZbsFZl/F40W438oO5Ynu7wI8sSbCAsrr+Oh5L242WC+BEIjMEvTe2OnNEj55FURG6L
+	 dUp/qvZgBsBeT0DMnCkQ0E3EKXiLt5c2WaCqMknbuMkrMSrXr/z/Wxl2Vh8avnMKXIkvD
+	 xSPDGM4d++Rl2uZJFmAcj8q7nBaeQFlLsUU9+bLxWRdYlpaEbaD9zsPDhKNwbK5fymQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NlhOSYvT;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ed+LltOb;
+	arc=none smtp.remote-ip=185.70.43.22
+Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E386F606A683;
-	Thu, 31 Dec 2026 02:57:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E386F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA72606A31F;
+	Thu, 31 Dec 2026 03:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DA72606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NlhOSYvT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798685851; x=1830221851;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=TfrJvMTL04RJ4H8QHHPnC9wwPpf90h569adqFZJeTDM=;
-  b=NlhOSYvTlPyi3eVaSjhdEbd5ao0zz6t/eMR1hkKFKPyGCpRrrrUPm7bi
-   yVKGTnFiRwLQroWo1KAi7h/5uxB9EqNS2enogPXtT4ckozb4PYH6+mOYD
-   ck0kyhnsZwZuSKvvWpinmfQsdRBeeORhDmRxBVqHAOTkqajc9ZPuG+KYq
-   J+TdKijQME4CGQc8eroD4XAXvGcywy1JZYn42ML/Fnj4aXCEf2mG0IXsz
-   8j0lT+uNygDbdQSI8J8xg177Eu1L2yMpBbUcO5pcaidszJMnAZ80xuGny
-   8v+6JXRAHPj8XNWmc0igwud3azJ/Zb8+REzTFYrW60dj6NxliSN0z3ZTg
-   A==;
-X-CSE-ConnectionGUID: x7c9yoijTdqfetdW3cJTBw==
-X-CSE-MsgGUID: LwIkJJ/vSLu2mtyz7K9MSg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="411981"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="411981"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:57:30 -0800
-X-CSE-ConnectionGUID: y0oMQroFTf24Uf7+Of2ocw==
-X-CSE-MsgGUID: 7GslV5ngRDaAbYpHCPrhRA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20675632"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:57:29 -0800
-Date: Thu, 31 Dec 2026 10:57:25 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Alexei Starovoitov <ast@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org, yi1.lai@intel.com
-Subject: [linus:master] [bpf]  5aea6a7c18:  stress-ng.bpf.ops_per_sec 61.9%
- improvement
-Message-ID: <20261231035107.feeb9abb-lkp@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ed+LltOb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798689182; x=1798948382;
+	bh=EM5hzMKSK+i6NKJeDSpWE6M1o6uVm7G9B8aR+OffRvc=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ed+LltObBvQLFIvKi/aqXlx8Z5Pt/x9bCThVB+eSOCeXIrr3HQuHOIZrgKSMtlzz1
+	 QvT5Edu6pXTfYmKwfUxw0YeSu71cR4GCcykztLPgsLF5Wlh9YgOuc5n5L4lC6sHIxc
+	 wIkc84pOtQIMN6FtSXGo8zU1ZM6FbKaW+RL9mXaXDDnfCUI+faXUn7UT3nOk9F+RMI
+	 Owhpsruzs7JUNpSGNT33MvWEhTGrBJEq9ZYweNSn/BtTEutiR1ymOK2yZQgRGgGbZ3
+	 sZRfrz398wPHS4e98D3pdOpAG5CSh4xpukORjPjPF4d3PNmAaM2koeI//kEVYnA4hO
+	 pw0SLIWk+MPiQ==
+Date: Thu, 31 Dec 2026 03:52:58 +0000
+To: netdev@vger.kernel.org
+From: Lee Keon-Hyeong <leegun25@proton.me>
+Cc: bpf@vger.kernel.org, Andrea Mayer <andrea.mayer@uniroma2.it>, "David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Stefano Salsano <stefano.salsano@uniroma2.it>, Hangbin Liu <hangbin.liu@linux.dev>
+Subject: [PATCH net v4 0/3] seg6: fix End.DT6 decapsulation in End.BPF
+Message-ID: <20261231125250.989844-0-leegun25@proton.me>
+Feedback-ID: 167971190:user:proton
+X-Pm-Message-ID: 8efaf08e92c29401eb6c821baec59164c283accb
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -78,66 +61,41 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Fix stale IP6CB fields and an incorrect transport header offset
+after End.DT6 decapsulation in End.BPF. Add two local-delivery
+selftests.
+
+The userspace test builds with glibc and musl 1.2.6.
+
+Changes in v4:
+- Limit the TCP GSO description to inner IPv6 packets without
+  extension headers.
+- Use Closes for the report.
+- Disable DAD on veth addresses.
+- Fix the include order for musl.
+- Fix the multi-line comment style.
+
+v3: https://lore.kernel.org/netdev/20261228163024.2263747-0-leegun25@proton=
+.me/
+
+Lee Keon-Hyeong (3):
+  seg6: reset IP6CB after End.BPF decapsulation
+  seg6: fix transport header after End.BPF decapsulation
+  selftests/bpf: test End.DT6 decapsulation in End.BPF
+
+ include/net/seg6_local.h                      |   1 +
+ net/core/filter.c                             |   3 +-
+ net/ipv6/seg6_local.c                         |  25 ++-
+ .../selftests/bpf/prog_tests/lwt_seg6local.c  | 191 ++++++++++++++++--
+ .../selftests/bpf/progs/test_lwt_seg6local.c  |  25 +++
+ 5 files changed, 218 insertions(+), 27 deletions(-)
 
 
-Hello,
-
-kernel test robot noticed a 61.9% improvement of stress-ng.bpf.ops_per_sec on:
-
-
-commit: 5aea6a7c18250f1b9c0cb06abb41e7e1dddcaf1f ("bpf: Make stack liveness faster") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
-
-testcase: stress-ng
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory
-parameters:
-
-	nr_threads: 100%
-	testtime: 60s
-	test: bpf
-	cpufreq_governor: performance
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261231/20261231035107.feeb9abb-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
-  gcc-14/performance/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-icl-2sp8/bpf/stress-ng/60s
-
-commit: 
-  9c8f16ab14 ("bpf: Look for bpf_clone_redirect() once in check_recursion()")
-  5aea6a7c18 ("bpf: Make stack liveness faster")
-
-9c8f16ab14d7f633 5aea6a7c18250f1b9c0cb06abb4
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-    106853           +87.6%     200461        stress-ng.bpf.loaded/verified_BPF_instructions_per_second
-    449505           +61.9%     727744        stress-ng.bpf.ops
-      7491           +61.9%      12129        stress-ng.bpf.ops_per_sec
-    131.67           +28.1%     168.67        stress-ng.bpf.unique_BPF_instructions_used
-    626747           +26.6%     793301        stress-ng.time.involuntary_context_switches
-      3724            -1.7%       3661        stress-ng.time.system_time
-    782.00 ± 17%    +118.9%       1711 ± 10%  stress-ng.time.voluntary_context_switches
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
+--=20
+2.56.1
 
 
