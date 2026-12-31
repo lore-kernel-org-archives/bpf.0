@@ -1,55 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798707447;
-	b=2ojF91MCx/D4jGxssF3ohi81IdNTY4JDfhhwG0YV/UwhxWk+g4gixTLHiyaLunpjsy9N
-	 51LRvPan01Xpi1B+e0SKFGEp9TgR4z+gwVk1RgEu/+nmleJXhTateNASpBK4xhMF5+tVD
-	 QCpIxpD6+asd5C+X/Lvl7HgRECRCSkuYdz6jzDOJj17WZ+F5IkXM51JmecOQe6xLkyDWN
-	 sDSvdo87ffWPRDa5Ehgv4w7pAs0gzlqB+0tVXNHACyv9NCo+jaPy46fLdiL3z0i9OLu0a
-	 ffyFaB8F7Mjaxnpr+6logWGIOONkp2Q2jkJ4y2aaWJ1QwAq3LCF72F0nKtU8KkLDmkQ==
+	t=1798713824;
+	b=gj+M+L5S57fXt6Khgs008hDvarXSpkeSvXN0fTpQ3umlnJ9/7Hra8dB0jEHiLmlxPDJS
+	 GVE6JtIL2Q3f+8QJR9CoWMjpwLCIHhRkd21jfSHgttFYXSSawR9PqKmCmUacJ3cFOXqYz
+	 6hSjpElFGQEFcT1yyE4+a49at7Qf9YwwieD/+LM7VxUKigvGz9+pQXMuUSHK/h6XGxmwo
+	 qKRRzqh25XXh025iIYg0GFFQZt+hHCgJ70w5cWv9s7p8TmYwTu4SoBM53+3KF4FqbGxXI
+	 AQXVq+bWYUewJ21IJ8xnuXW5+9F2870WEvXXv2gWjZkb8bm7Eb21520ypozSwP6LeJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798707447;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=diiDbE3FS0UJrwVB8uba8dYuXkM6bwPLEIeumF67Vjw=;
-	b=WaRHYrT5+xo7828AQ8yaCZ9GoQutVlHBW8zEWWxBcAoPDgVZTNb/p3NTJYARkEUIT7be
-	 OalBpQXZCg645XYcuNkH+NzS6lrdXSTIjk3XG0U7aKUcAmmHCn1Jczey5lcECIOaNote8
-	 lMaDf7Lgbxk1phh0d52HM5X+87dKn4sC2t+qiPdezBIVywuZw6HifG4iFtkh0ndl1y79q
-	 A0xFCwfNpfUNMQBRYLQoYhdLDFctD15oAQMZPElksMlW9iDc4HmCXzSSpX6zwCcEBOVNC
-	 NJYVtv2UthjmhsNDfG89AJqhJMdXoZzZwuLTKL/WPTnoCB/9PL13aU+MpqurRbCeTUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713824;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=im2TmBk3mJ0ZnZaowBVb/gzZAXhDRmnt8jA78Ni+IxI=;
+	b=gJq7KB1qQHO57Xe9fp2zRbBmmWwbzHg5GLhgIGmDnrfS8TtHQWpcvfhc5SwrZsGbhEJZ
+	 5rQ6BET95exJbP4BZNK3V79wK6ZdbMMi45N8Rt02NhL2HiySqFv7iH9wx/hc76EcfGkpw
+	 shRuMuF5BN+rxoWUq076GZMd2JdV3e5ItF2M4FRp8JbT5vgqVrYDSpJvosEkHOk5ctVDy
+	 qSG2QdMpoq+8oGl0Vz68oWH16DF5fDX29YDVYyrkRuVRfcODsxtgfMcat0ae9YjQKYc8g
+	 IGOpl9QiBfH/JGWXBQyN4gaAMGmocgDJWA6Btw2vB6eBvGXC398ChDuAdKDK5jlo4bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/e2rUiW";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXRSMuZd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 109F0606A31F
-	for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 08:57:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1845606A685;
+	Thu, 31 Dec 2026 10:43:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/e2rUiW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9791F000DA;
-	Thu, 31 Dec 2026 08:57:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXRSMuZd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F6271F00936;
+	Thu, 31 Dec 2026 10:43:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798707446;
-	bh=diiDbE3FS0UJrwVB8uba8dYuXkM6bwPLEIeumF67Vjw=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=B/e2rUiWGVKFFiNaL+mk0TioEuXf7xhn8Aj57KPf8JPKeT51J9NyHEmsoYV4aM+Xx
-	 av5lL89GqHjDeJsNYaRGKwxWXVNj9iGN+Irerf0gMDHqXX8AVzFLmtgrRvARjFFXvQ
-	 45qsMZ7D9TBo+OEJoEf3iE2ua8JLNd95zUBNZIkMsggujuNC/PdPd3YJUcAIjHJW6L
-	 OL7T1HLXX7Nan4Rwkb4TM7eVR7xhK34rINTznGCDDHliWnogZFU4Uvnx1PuxXm5dT8
-	 r62zJWfK2jDYOzr8yrTihSGx4ttw5YycUB5Q5qpuuYNspbY+/zRPCab3gfQvih+NjW
-	 K8376YZj2nhRQ==
-Message-ID: <sashiko-outbox-293764@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next] libbpf: Use the local entry point for uprobes
- on PPC64 ELFv2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Saket Kumar Bhaskar" <skb99@linux.ibm.com>, bpf@vger.kernel.org
-In-Reply-To: <20261231084346.1600065-1-skb99@linux.ibm.com>
-References: <20261231084346.1600065-1-skb99@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798713823;
+	bh=im2TmBk3mJ0ZnZaowBVb/gzZAXhDRmnt8jA78Ni+IxI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=MXRSMuZdWkXgqVmWEGuAVRuRj5eoPFv2586PKAFIhglcoL4hacDczzU5P+QnUP2Ga
+	 dECsNtm1GxUjlx0SFnV6dKLys+REqo6v6EMM8+kx+A9vjCZgL9N38sj5uDv5is0aI6
+	 d8V1ruiua4ZCeQQeNUFVovUcsdX/o7rBmjFVs/Xfr5m7Mj9LUzW7Pizs4f+TRSKN1T
+	 ukciptUHd4w6HlQ5E6yhmGw2CT17erQIJFQgeIFcS5AQCbHDQqA3ESfElMeDW46s5o
+	 XE+rimovJbzmjI1f1Onyo4XggkwJAMFWOUx2Vxn8ZDjA3nFlEaTMXpSKC9qVmdHVph
+	 CLliMNVtigRMg==
+Subject:
+ Re: [PATCH net 2/4] selftests: net: udpgro: do not attach an XDP program
+From: netdev-bot+sashiko@kernel.org
+To: valentin@devling.xyz
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+ makita.toshiaki@lab.ntt.co.jp, toshiaki.makita1@gmail.com, lorenzo@kernel.org,
+ tianyi@cloudflare.com, vladimir.oltean@nxp.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, shuah@kernel.org, linux-kselftest@vger.kernel.org
+Date: Thu, 31 Dec 2026 10:43:41 +0000
+Message-ID: <179871382184.2435140.926432096527393434@kernel.org>
+In-Reply-To: <20261228224107.3297441-3-valentin@devling.xyz>
+References: <20261228224107.3297441-3-valentin@devling.xyz>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -59,60 +69,224 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 08:57:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] libbpf: elf_sym_offset() breaks non-zero func_offset uprobes
-  on PPC64 ELFv2
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 (3) · Low: 1 (1)
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] udpgro_bench.sh is the third udpgro script that attaches
+  lib/xdp_dummy.bpf.o to veth1, and this patch neither converts it nor…
+- [Low] The commit message does not say that this patch restores lost
+  test coverage.
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but neither
+  udpgro_frglist.sh nor the "UDP GRO fwd perf" benchmark in…
+- [Medium] This problem wasn't introduced by this patch, but the "UDP GRO
+  fwd perf" benchmark in udpgro_fwd.sh can still run without aggregation…
+- [Medium] This problem wasn't introduced by this patch, but
+  udpgro_frglist.sh can exit 0 when the receiver got no packets or…
+- [Low] This problem wasn't introduced by this patch, but
+  udpgro_frglist.sh uses IPv6 addresses that do not meet the checksum-…
+
 --
 
-commit f317bde98bc0add66f7ee7927fb1e3f3ec5f647c
-Author: Saket Kumar Bhaskar <skb99@linux.ibm.com>
+selftests: net: udpgro: do not attach an XDP program
 
-libbpf: Use the local entry point for uprobes on PPC64 ELFv2
+This commit stops attaching the dummy XDP program in udpgro_frglist.sh and
+udpgro_fwd.sh. It turns off the sender's segmentation offload with ethtool
+instead, and enables GRO explicitly in the frag-list test and in the
+"UDP GRO fwd perf" benchmark.
 
-This commit adjusts elf_sym_offset() on PPC64 ELFv2 to add
-PPC64_LOCAL_ENTRY_OFFSET(sym->sym.st_other) to st_value so that name-based
-uprobes attach at the local entry point rather than the global entry point.
+> Since commit d7db7775ea2e ("net: veth: do not manipulate GRO when using
+> XDP"), the program only turns off the sender's segmentation offload. Use
+> ethtool for that, and turn GRO on where the scripts need it.
 
-> diff --git a/tools/lib/bpf/elf.c b/tools/lib/bpf/elf.c
-> index 2d68d8ae3a8de..3a1febbd6336e 100644
-> --- a/tools/lib/bpf/elf.c
-> +++ b/tools/lib/bpf/elf.c
-> @@ -265,7 +265,19 @@ static bool symbol_match(struct elf_sym_iter *iter, =
-int sh_type, struct elf_sym
->   */
->  static unsigned long elf_sym_offset(struct elf_sym *sym)
->  {
-> -	return sym->sym.st_value - sym->sh.sh_addr + sym->sh.sh_offset;
-> +	unsigned long offset =3D sym->sym.st_value;
-> +
-> +#if defined(__powerpc64__) && defined(_CALL_ELF) && _CALL_ELF =3D=3D 2
-> +	/*
-> +	 * On PPC64 ELFv2, st_value points to the global entry point, which
-> +	 * sets up the TOC pointer (r2) before falling through to the local
-> +	 * entry point. Calls within the same binary branch directly to the
-> +	 * local entry and would bypass a uprobe at the global entry. Use
-> +	 * the local entry so that all callers are intercepted.
-> +	 */
-> +	offset +=3D PPC64_LOCAL_ENTRY_OFFSET(sym->sym.st_other);
-> +#endif
+[Severity: Low]
+This isn't a bug in the code, but could the message say that this patch
+restores lost test coverage?
+
+Since d7db7775ea2e, udpgro_frglist.sh and the "UDP GRO fwd perf" benchmark in
+udpgro_fwd.sh have been running with GRO off. Commit ba5a6476e386 ("selftests:
+net: veth: test the ability to independently manipulate GRO and XDP") added
+explicit generic-receive-offload lines to the other GRO cases in
+udpgro_fwd.sh, but did not touch these two.
+
+Is it also accurate that the program "only turns off the sender's segmentation
+offload"? An attached program makes veth receive through NAPI as well, as the
+comment in veth_xmit() describes:
+
+	/* The napi pointer is available when an XDP program is
+	 * attached or when GRO is enabled
+	 * Don't bother with napi/GRO if the skb can't be aggregated
+	 */
+	use_napi = rcu_access_pointer(rq->napi) &&
+		   veth_skb_is_eligible_for_gro(dev, rcv, skb);
+
+The "UDP fwd perf" baseline runs before GRO is enabled, so it now takes the
+__netif_rx() path and its numbers are not comparable with earlier runs.
+
+Could the message mention the lost coverage and the changed baseline, and
+carry a Fixes: tag if the scripts should be repaired in stable trees?
+
+> diff --git a/tools/testing/selftests/net/udpgro_frglist.sh b/tools/testing/selftests/net/udpgro_frglist.sh
+> index 9a2cfec1153ec..c2e1c46517224 100755
+> --- a/tools/testing/selftests/net/udpgro_frglist.sh
+> +++ b/tools/testing/selftests/net/udpgro_frglist.sh
+
+[ ... ]
+
+> @@ -37,10 +35,10 @@ run_one() {
+>  	ip -netns "${PEER_NS}" addr add dev veth1 192.168.1.1/24
+>  	ip -netns "${PEER_NS}" addr add dev veth1 2001:db8::1/64 nodad
+>  	ip -netns "${PEER_NS}" link set dev veth1 up
+> -	ip netns exec "${PEER_NS}" ethtool -K veth1 rx-gro-list on
+> +	ip netns exec "${PEER_NS}" ethtool -K veth1 gro on rx-gro-list on
+> +	ethtool -K veth0 tso off tx-udp-segmentation off
 
 [Severity: Medium]
-Does adding PPC64_LOCAL_ENTRY_OFFSET() unconditionally in elf_sym_offset()
-shift uprobes that specify a non-zero func_offset?
+Should udpgro_bench.sh get the same conversion? Its run_one() still attaches
+the program, and nothing in that script turns GRO on:
 
-bpf_program__attach_uprobe_opts() resolves the symbol via elf_sym_offset()
-and adds the caller's func_offset to it.  Since disassembly tools report
-intra-function offsets from the global entry point (st_value), probes with
-a non-zero func_offset will land on the wrong instruction.
+	ip -n "${PEER_NS}" link set veth1 xdp object ${BPF_FILE} section xdp
 
-Both perf (arch__fix_tev_from_maps()) and powerpc kprobes
-(kprobe_lookup_name()) only apply the local entry point offset when the
-requested offset is 0.  Should libbpf restrict this adjustment to zero
-func_offset as well?
+veth_disable_gro() clears NETIF_F_GRO when the link is created, and since
+d7db7775ea2e attaching XDP no longer sets it. This case in run_udp() then runs
+with device GRO off, because -G only sets the UDP_GRO socket option:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231084346.1600=
-065-1-skb99@linux.ibm.com?part=3D1
+	echo "udp gso and gro - over veth touching data"
+	run_in_netns ${args} -S 0 rx -G
+
+The attached program also turns off the sender's segmentation offload, so the
+datagrams are segmented before veth and never merged again.
+
+Could the script use gro on for veth1 and tso off tx-udp-segmentation off for
+veth0, as done here? If it is left out on purpose, could the commit message
+say why?
+
+>  
+>  
+> -	ip -n "${PEER_NS}" link set veth1 xdp object ${BPF_FILE} section xdp
+>  	tc -n "${PEER_NS}" qdisc add dev veth1 clsact
+>  	tc -n "${PEER_NS}" filter add dev veth1 ingress prio 4 protocol ipv6 bpf object-file nat6to4.bpf.o section schedcls/ingress6/nat_6  direct-action
+
+[Severity: Low]
+This isn't a bug introduced by this patch, and the commit message mentions it,
+but could udpgro_frglist.sh use addresses that meet the checksum-neutrality
+requirement of this program?
+
+sched_cls_ingress6_nat_6_prog() in nat6to4.bpf.c rewrites
+2001:db8::2 -> 2001:db8::1 to 192.168.1.2 -> 192.168.1.1 and leaves the
+TCP/UDP checksum alone:
+
+	// Note that there is no L4 checksum update: we are relying on the checksum neutrality
+	// of the ipv6 address chosen by netd's ClatdController.
+
+The folded address sums differ: 0x5b75 for the IPv6 pair and 0x8354 for the
+IPv4 pair.
+
+With the current setup the packets arrive as CHECKSUM_PARTIAL, so the mismatch
+is not visible. If the checksum is already complete before the translation,
+for example with tx-checksumming off on veth0, wouldn't it be wrong afterwards
+and the packet be dropped?
+
+>  	tc -n "${PEER_NS}" filter add dev veth1 egress prio 4 protocol ip bpf object-file nat6to4.bpf.o section schedcls/egress4/snat4 direct-action
+
+[Severity: Medium]
+This is a pre-existing issue, but can udpgro_frglist.sh, or the
+"UDP GRO fwd perf" benchmark in udpgro_fwd.sh, detect that GRO merged nothing?
+
+In udpgro_frglist.sh, run_udp() places -S before the rx separator, so it goes
+to the sender only:
+
+	run_in_netns ${args} -S 0 rx -4 -G
+
+The receiver gets no expected GSO size (-S), packet length (-l) or packet
+count (-n). do_flush_udp() in udpgso_bench_rx.c then uses plain recv() and
+does not look at the GSO size.
+
+In udpgro_fwd.sh, run_bench() checks only the two exit codes, while run_test()
+compares packet counters:
+
+	if [ ${rets} -ne 0 ] || [ ${retc} -ne 0 ]; then
+
+Both ran with GRO off after d7db7775ea2e without reporting it. Wouldn't they
+still pass if the newly added gro on had no effect?
+
+> @@ -84,11 +82,6 @@ run_all() {
+>  	run_udp "${ipv6_args}"
+>  }
+
+[Severity: Medium]
+[ ... ]
+
+[Severity: Medium]
+This is a pre-existing issue, but can udpgro_frglist.sh exit 0 when the
+receiver got no packets or failed its data check?
+
+run_one() starts the receiver in the background and never waits for it, so the
+result is the exit status of the sender:
+
+	ip netns exec "${PEER_NS}" ./udpgso_bench_rx ${rx_args} -r &
+
+	wait_local_port_listen "${PEER_NS}" 8000 udp
+	./udpgso_bench_tx ${tx_args}
+
+The status of the tc filter commands in run_one() is not checked either.
+
+run_udp() and run_all() do not accumulate statuses, so only the last
+run_in_netns call decides the exit code of the script.
+
+Could run_one() collect the receiver's status, and the callers keep any
+earlier failure?
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/udpgro_fwd.sh b/tools/testing/selftests/net/udpgro_fwd.sh
+> index 9b722c1e4b0fe..bdd8ab24b1e72 100755
+> --- a/tools/testing/selftests/net/udpgro_fwd.sh
+> +++ b/tools/testing/selftests/net/udpgro_fwd.sh
+
+[ ... ]
+
+> @@ -270,6 +269,7 @@ for family in 4 6; do
+>  
+>  	create_ns
+>  	run_bench "UDP fwd perf" $BM_NET$DST
+> +	ip netns exec $NS_DST ethtool -K veth$DST generic-receive-offload on
+>  	ip netns exec $NS_DST ethtool -K veth$DST rx-udp-gro-forwarding on
+>  	run_bench "UDP GRO fwd perf" $BM_NET$DST
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can the "UDP GRO fwd perf"
+benchmark still run without aggregation after GRO is turned on here?
+
+If a UDP encapsulation socket (for example VXLAN) is active on the machine, in
+any network namespace, udp4_gro_receive() and udp6_gro_receive() look up the
+destination socket:
+
+	if (static_branch_unlikely(&udp_encap_needed_key))
+		sk = udp4_gro_lookup_skb(skb, uh->source, uh->dest);
+
+The benchmark sends directly to $BM_NET$DST, so the lookup finds
+udpgso_bench_rx, which run_bench() starts without -G. udp_gro_receive() then
+does not use NETIF_F_GRO_UDP_FWD, because that needs !sk:
+
+	if ((!sk && (skb->dev->features & NETIF_F_GRO_UDP_FWD)) ||
+	    (sk && udp_test_bit(GRO_ENABLED, sk)) || NAPI_GRO_CB(skb)->is_flist)
+		return call_gro_receive(udp_gro_receive_segment, head, skb);
+
+The "GRO fwd" functional test avoids this with DNAT to a separate address
+("use NAT to circumvent GRO FWD check"). Could the benchmark do the same?
+
+>  	cleanup
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228224107.3297441-1-valentin%40devling.xyz
