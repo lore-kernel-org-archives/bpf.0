@@ -1,89 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739202;
-	b=mLGHt+5vRTdGLPYDpgpkTT21swwxfcm30z4ZxYMBsHL1Q10oQXJ+AH0JQ7zd1RTyOVg9
-	 SAxoMBrxCydurLDGKu0i0G8YG4X2dWEqH6kjr2kB97zerY2mwEQD2GauDnUG8H4zh6Wn5
-	 NrPvlMISNEAjhpSYOtLVt991/VsPXPIUPbUT8sumiDyDBsXXuZURUGmveH625srDIxF0f
-	 ZIr942n9GmZift7NcUZMaq90ZqYolIZESln6qq30tNX9qjyrKJLNzbtwcz+T/VJIu7L8B
-	 YY8D55tVsNkDPtzBj9oTqYzWZ7bU4JAHn6RqBSxhJPvF5eyuNrv9RL6UIUKQhvUKAdQ==
+	t=1798739336;
+	b=HFy626MXWwkX2TTaTUXxAvgSqvvwx0FGBZau08JzYM3Eoqhhp04r2PwXNHbHs8u5QMx5
+	 iX9kop/81QaTjUMcRfUpV7nGw6FoHma7tdisqHoPaEaGKlQxotNGQQnLume90owjiUgTd
+	 /Vzo9Lh/ijrEHba6Bm67f3iYaEcYRQEBThJkDq07Vd6/KVJwOPZ3FfFVz8oJBEsF9sIhr
+	 gwlEUPywf8RWm+t/MVXLNzkpbLo9DexkmqGSd+bGPgiN0Z5NyTwaHnp2NtTj5vw7+NP1h
+	 8N6XiuP9lFDKtZYqzsqaJM8X4ndQwtNZ8DHsuw0q5LAQjdF4viDnKucA4+p6PHCnJlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739202;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EMPjvkxmPNg5nUXebjQQ/pOVltu43f1VY0MISjBujvw=;
-	b=fnE+FZjsJYZaAZx7ibJu8c+K14F0/MHxviahBcLs946aX9LPwB+mB8+OlRG4qNsC+sAz
-	 0ipAEH8xcffITtN8qbxazyIjJq0iyVgAUZErDEUvfUtkJZ1+V7URMrQ3X14KN433AymxQ
-	 MzSzuccIQGcU+AahVNl6IvJSbhqbYUKc/MkLaNYJyWLtZDS4n+jQCrl3LbeL1kY90gHM4
-	 2QDczM3tf8Bo9HhHvv5xSmbJuaoHYLquQpuC47Gx7N00DBmUIDmWFa81eyoBqZNyfLlrQ
-	 91S1QQUyYq3klQ2TuYT5i1JmwjgqcdREIzIOBQ14tZqwA8Ct4wpiyz4vU+LjRJZIUiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739336;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=jqdEJzaa8zQwIPmaK5BMNFKBzKk/BELz7qlCy5N5lZc=;
+	b=noOH3hKbbHvnjuoeNEBIHapcGMOllgYIFGE0h6Vtt21+LfKzcg84NlatmLWYph1CGKHt
+	 fYbLpWqc0MmMbZq68eNBx1oQpOn+H7jT8lnUbWVytFdi9Pj1cONcdq28LwydMZT5vEhrl
+	 wklRfAknzxlhLYvEvw/z/wN3ryFw8QxSHlabrjf5yNrC0SZSiAXqtXdq/CsX0/9ugV/zE
+	 OmV55W07+udE3B2KZPjxpCsn2vlGrp7KN9MZrU666eGMMMjNdzy06S3b068/ob1ddkTCF
+	 mdmHmViG5Gl/2RHWYlAPP6G8cCfipj7UHYcmDtG9WWdjkk9wI5QoYlYIibECk6aIPkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ib68i52v;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ms7YNT6t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12006606A31F
-	for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 17:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12006606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB7CB606A68E;
+	Thu, 31 Dec 2026 17:48:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ib68i52v
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso70680025e9.3
-        for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 09:46:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798739200; x=1799344000; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EMPjvkxmPNg5nUXebjQQ/pOVltu43f1VY0MISjBujvw=;
-        b=Ib68i52vyr4abuAfCfZHSujb7txwwhmJg+ibn1eNgs/MIbO7C56TOD/O0QFRuPrEgc
-         u6sIa+IUeLPwabg0X/TFptlXWppzPSJXSfUkXWLHx2n1fP5ogmuqv92SRNeRs3ogigcR
-         Q8PYZxbJ+EtwfTVnwdJuhO/EoP8DtNql4mrdAKiaH0Qaf5Hyqx5ouMDjSqvnSEMiQkYA
-         pZelK3EuwECvTBRGqbllNtaXSd5n0jogVPENczDvTSJUwlJwaSN1nBriXY/JpULiucd7
-         rK00x4Ny2ywTdiCrmw3rtZhujhaycppQUqNO9gRAR3rAnOkLPjvF87TV4kLBIavOFNXR
-         zJ7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739200; x=1799344000;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EMPjvkxmPNg5nUXebjQQ/pOVltu43f1VY0MISjBujvw=;
-        b=KnYRGEmB8JvV3f0EyA8sjJaVNwATBEPG67l92dgTQ/QXVXuvSb8QRHl4WRSRX/xAqm
-         LS7IirLDO6UKZaVKP+uCFTCPoH7z4OYQ7NL9O6o15dPiYkWPfeQa7b1rc0nFAm0wsPxF
-         gphawoa3a/PqmfjNUdDirb7ksaOwGbnb3WJUzcAUkR8wZ0a9gGpIpH2gvMXJ3dL4RE3h
-         NCJTewH4k3Vbiu+5NBTeccelutXEqCAB+kVLX5CO2T/jWeOM/7twR3GafpHrQH7oM+nD
-         yRcP4wHXFYSvlYcHUuw+IrnYZTNkBvwEmcl/d80ow9qltGlZmS/ip4VoOoX0jmQMSKZo
-         JAEA==
-X-Forwarded-Encrypted: i=1; AL+hErFEL/U3z4+2+Nsdb8qN+mXAMW94KxhzjGj/9CoVGyvhEJR9jKeFWgjHNxc786/Oi+n+m3c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDcle0A2ho2kJo20h63zOqhlUQ890ZSTNJlrwe9nJT4z/PEkwN
-	NaQ2fX6lU1cigY0ZHFiZa+d2eJsKCcCHkLCkbi/0KaOE4EDcHsRitWLx
-X-Gm-Gg: AZFdTZfnYY8Fw1i82PSaZzptI9p2WtNprtZ92DrSGeaKeJcsS5VcUEJ26sJQsqwizVH
-	HLqtIaxAWoeNXmXg3i3YwjgIfTlqdL7IStr32+gj8ad1uUvbHak7iyj46Fn3fxsjUGJZJ+S65Cq
-	W7razB5f4d9aj+cNRhy5HgHrCCeivTjlZggLEVL1rZVYucz+vBcNA000pQ/V+XWrmRS2n8ku93s
-	MzAblQxDKtoS2nGNnzliZp2QtqJOKYjceXStN+ydd0YTP4JIxH7W1GgxWEkSQanVKBDngtMmwad
-	nKlmEzK2BHnuXQUuD4qL3t3MunPh+eGLjIIqP//m7v4GnU03iCiYvN7VBTmnmlUma7MYy33YAE4
-	ZJeoF0oveCRs/8RgpNpfLdXzSRBkRUugijRv5QFyCDKVUR7XFCbh1yUz33S2a7HosuGi1qNeCrN
-	bPRuWRVvBrRUNYHlIbLQYO9vY0JQpR4HYTkdFqfJdaZXC4AjCBd6dwaTm3ML78C7lcKl6JhOUx2
-	bDR6WQDuzFiOGZ/fxrvBiFI/suNuPfVoUwbxmsWsWUQu1LKs8OmiXR+A7hCAMdIlEO9HdB21+iY
-	O6gnah3418DUMps+LPZxReDRPtTya9c+UArl+NOqSC1swX9/LocU5t8VIsimYWs+jfeeS9vCds8
-	rnUQtAg==
-X-Received: by 2002:a05:600c:1d01:b0:4bc:39de:955 with SMTP id 5b1f17b1804b1-4bdcf8d6685mr494757745e9.23.1798739200338;
-        Thu, 31 Dec 2026 09:46:40 -0800 (PST)
-Received: from [192.168.18.21] ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm73469932f8f.21.2026.12.31.09.46.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 09:46:40 -0800 (PST)
-Message-ID: <c7506ae2-85fd-48a0-beb6-528065850fc3@gmail.com>
-Date: Thu, 31 Dec 2026 20:46:37 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ms7YNT6t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE52E1F000C4;
+	Thu, 31 Dec 2026 17:48:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798739336;
+	bh=jqdEJzaa8zQwIPmaK5BMNFKBzKk/BELz7qlCy5N5lZc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Ms7YNT6tPVglLvgY3T1XQOG9uQ1YX2PR6nMXdx4pFGkA0UDn4akABKMuSUzsNAINQ
+	 p5uam67QTRP07NM38WNi2Abpv99ieHZfsq3jsQNFbAcpm7hfQLf5GZZMPlx9pZ7WLg
+	 0pdPu+0ymFysMWNLZzaPm7Ppr1rw6YBv8NgpJ9ThmHG8ngLTUHEn/+lMKHcoXp6Gq6
+	 xcl1UrT7YshMdWrcVBqhZNt7tYF2gH6UDkeuvX5FJ8BieQA7AV49ADPVMqO9Lz18Vd
+	 0hPd+0fPySr4/4RsW/0xsqZS3EKK+4UL42Z2ndn0LxKAjOYM23Q0zscW9UcUSEUpjy
+	 mexj8x/uB/Ivg==
+Subject:
+ Re: [PATCH net v2 2/2] virtio_net: fix out-of-bounds send queue index for XDP
+From: netdev-bot+sashiko@kernel.org
+To: omermetekaya0@gmail.com
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, xuanzhuo@linux.alibaba.com,
+ sdf@fomichev.me, andrew@daynix.com, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev, bpf@vger.kernel.org,
+ dust.li@linux.alibaba.com
+Date: Thu, 31 Dec 2026 17:48:55 +0000
+Message-ID: <179873933535.2435140.9120157343280188851@kernel.org>
+In-Reply-To: <20261229175058.577998-3-omermetekaya0@gmail.com>
+References: <20261229175058.577998-3-omermetekaya0@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -93,109 +67,245 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 1/2] virtio_net: do not count XDP queues without
- VIRTIO_NET_F_MQ
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stanislav Fomichev
- <sdf@fomichev.me>, Andrew Melnychenko <andrew@daynix.com>,
- netdev@vger.kernel.org, virtualization@lists.linux.dev, bpf@vger.kernel.org,
- Dust Li <dust.li@linux.alibaba.com>
-References: <20261229175058.577998-1-omermetekaya0@gmail.com>
- <20261229175058.577998-2-omermetekaya0@gmail.com>
- <OS3PR01MB1025123589AF82B6503B4D6E9E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Language: en-US
-From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
-In-Reply-To: <OS3PR01MB1025123589AF82B6503B4D6E9E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 · High: 1 (1) · Medium: 0 (3) · Low: 0
 
-On 12/31/26 18:30, Jiaming Fan wrote:
->> A device can offer VIRTIO_NET_F_RSS and several queue pairs without
->> VIRTIO_NET_F_MQ. virtnet_set_queues() then returns 0 without changing
->> curr_queue_pairs, but virtnet_xdp_set() still sets xdp_queue_pairs.
->>
->> is_xdp_raw_buffer_queue() then takes regular send queues for XDP queues.
->> They are not cleaned from the RX NAPI and stall: attaching XDP and sending
->> regular traffic triggers the netdev watchdog on queue 0. The next patch
->> selects the XDP send queue by xdp_queue_pairs and would then also skip the
->> tx lock or index sq[] out of bounds.
->>
->> Share the regular queues if the number of queues cannot be changed.
->>
->> Pointed out by Jiaming Fan and Sashiko in review. 
-> 
-> hmmm... What I mean is, that virtnet_set_queues() finds there is no MQ, does nothing, but returns 0.
-> 
-> Maybe this is the root cause, right ?
-> 
-Right, the root cause is in virtnet_set_queues(), I can reproduce
-the ethtool -L problem too: it returns 0, but only 2 queue pairs are used.
-> Why don't we fix it there?
-> 
-> And even v2 applied, on a mq=off,rss=on, ethtool -L has the same problem
-> 
-> eg.
-> - ethtool -L eth0 combined 8 // succeeds
-> - ethtool -l eth0 // combined is still 2
-> 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-will send v3, thanks.
+New issues:
+- [High] The patch makes vi->xdp_queue_pairs the only test for whether
+  dedicated, lock-free XDP send queues exist, but that value goes stale…
 
->> Reproduced in QEMU with
->> mq=off,rss=on, 8 queue pairs and 2 CPUs under XDP_TX, XDP_REDIRECT and
->> regular TX load: the watchdog fires without this patch and stays quiet
->> with it.
->>
->> Fixes: c7114b1249fa ("drivers/net/virtio_net: Added basic RSS support.")
->> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
->> ---
->> New in v2.
->>
->>  drivers/net/virtio_net.c |   10 +++++++---
->>  1 file changed, 7 insertions(+), 3 deletions(-)
->>
->> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
->> index 5eef2c3159..8c805c1f3f 100644
->> --- a/drivers/net/virtio_net.c
->> +++ b/drivers/net/virtio_net.c
->> @@ -6110,7 +6110,7 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
->>  	unsigned int max_sz = PAGE_SIZE - room - ETH_HLEN;
->>  	struct virtnet_info *vi = netdev_priv(dev);
->>  	struct bpf_prog *old_prog;
->> -	u16 xdp_qp = 0, curr_qp;
->> +	u16 xdp_qp = 0, curr_qp, max_qp;
->>  	int i, err;
->>  
->>  	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
->> @@ -6140,10 +6140,14 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
->>  	if (prog)
->>  		xdp_qp = nr_cpu_ids;
->>  
->> +	/* virtnet_set_queues() cannot add queues without VIRTIO_NET_F_MQ */
->> +	max_qp = virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ) ?
->> +		 vi->max_queue_pairs : curr_qp;
->> +
->>  	/* XDP requires extra queues for XDP_TX */
->> -	if (curr_qp + xdp_qp > vi->max_queue_pairs) {
->> +	if (curr_qp + xdp_qp > max_qp) {
->>  		netdev_warn_once(dev, "XDP request %i queues but max is %i. XDP_TX and XDP_REDIRECT will operate in a slower locked tx mode.\n",
->> -				 curr_qp + xdp_qp, vi->max_queue_pairs);
->> +				 curr_qp + xdp_qp, max_qp);
->>  		xdp_qp = 0;
->>  	}
->>  
->> -- 
->> 2.43.0
->>
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the XDP
+  transmit paths can operate on a TX virtqueue while it is being reset…
+- [Medium] This problem wasn't introduced by this patch, but
+  virtnet_xdp_xmit() loses TX statistics for regular skbs when XDP…
+- [Medium] This problem wasn't introduced by this patch, but
+  virtnet_xdp_xmit() reads the XDP queue configuration without ordering…
+- [Medium] This problem wasn't introduced by this patch, but
+  virtnet_probe() and virtnet_restore() ignore the return value of…
 
+--
+
+virtio_net: fix out-of-bounds send queue index for XDP
+
+This commit changes virtnet_xdp_get_sq() and virtnet_xdp_put_sq() to test
+xdp_queue_pairs instead of curr_queue_pairs > nr_cpu_ids when deciding
+whether dedicated XDP send queues exist. The old test could be true while XDP
+was sharing the regular send queues, which gave an index past the end of the
+sq array and skipped the tx lock.
+
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 8c805c1f3f71c..9c20eae72bd6a 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+
+[ ... ]
+
+> @@ -1603,7 +1603,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
+>  	typeof(vi) v = (vi);                                            \
+>  	unsigned int qp;                                                \
+>  									\
+> -	if (v->curr_queue_pairs > nr_cpu_ids) {                         \
+> +	if (v->xdp_queue_pairs) {                                       \
+
+[Severity: High]
+Can xdp_queue_pairs be stale here after a suspend/resume cycle, so that
+virtnet_xdp_get_sq() takes the lock-free branch on send queues owned by the
+stack?
+
+The freeze path drops the XDP programs:
+
+virtnet_freeze()
+  remove_vq_common()
+    _free_receive_bufs()
+      RCU_INIT_POINTER(vi->rq[i].xdp_prog, NULL);
+
+Neither virtnet_freeze() nor virtnet_restore() clears xdp_queue_pairs or
+xdp_enabled. Only virtnet_xdp_set() writes xdp_queue_pairs.
+
+For example, with nr_cpu_ids = 4, max_queue_pairs = 8 and 4 regular pairs:
+
+1. Attaching XDP gives curr_queue_pairs = 8 and xdp_queue_pairs = 4.
+
+2. Suspend and resume clears xdp_prog and leaves both counts unchanged.
+
+3. ethtool -L <dev> combined 4 is accepted, because virtnet_set_channels()
+   only checks rq[0].xdp_prog. Now curr_queue_pairs = 4 and xdp_queue_pairs
+   is still 4.
+
+4. Attaching XDP again runs this in virtnet_xdp_set():
+
+	curr_qp = vi->curr_queue_pairs - vi->xdp_queue_pairs;
+
+   This gives curr_qp = 0 and xdp_qp = 4, so both counts end up as 4.
+
+5. virtnet_xdp_get_sq() returns sq[0 + cpu] with only __netif_tx_acquire(),
+   while the stack transmits on the same sq[0..3] under the real tx lock.
+
+In this state the old test was 4 > 4, which is false, so the tx lock was
+taken. With the new test, could two producers modify the same virtqueue at
+the same time and corrupt the ring state?
+
+A related effect predates this patch. After step 3, is_xdp_raw_buffer_queue()
+returns true for all four stack tx queues, so virtnet_poll_tx() and
+virtnet_poll_cleantx() stop reclaiming completed skbs and tx can stall.
+
+Would it make sense to clear xdp_queue_pairs and xdp_enabled, and reduce
+curr_queue_pairs, when the freeze path drops the programs? Restoring XDP on
+resume would also work.
+
+>  		qp = v->curr_queue_pairs - v->xdp_queue_pairs;          \
+>  		qp += cpu;                                              \
+>  		txq = netdev_get_tx_queue(v->dev, qp);                  \
+
+[Severity: High]
+This is a pre-existing issue, but can the XDP transmit paths use this sq
+while its virtqueue is being resized or reset, leading to a use-after-free of
+the vring?
+
+virtnet_tx_pause() sets the flag under the tx lock and then drops the lock:
+
+	__netif_tx_lock_bh(txq);
+
+	/* Prevent rx poll from accessing sq. */
+	sq->reset = true;
+	...
+	__netif_tx_unlock_bh(txq);
+
+virtnet_tx_resize() then calls virtqueue_resize(), and
+virtnet_sq_bind_xsk_pool() calls virtqueue_reset(), both without the tx lock.
+Exclusion depends on every other user of the sq testing sq->reset.
+
+virtnet_poll_cleantx() does test it. virtnet_xdp_get_sq(), virtnet_xdp_xmit()
+and the XDP_TX kick in virtnet_poll() do not. With dedicated XDP queues there
+is only the __netif_tx_acquire() annotation, so that path does not wait for
+the locked section in virtnet_tx_pause() either.
+
+If XDP_TX or XDP_REDIRECT traffic is flowing on a device with
+VIRTIO_F_RING_RESET, and an administrator runs ethtool -G <dev> tx N or
+binds/unbinds an AF_XDP zero-copy pool, is this sequence possible?
+
+CPU1
+virtnet_set_ringparam()
+  virtnet_tx_resize()
+    virtnet_tx_pause()
+    virtqueue_resize()
+      virtqueue_resize_split()
+        vring_free(&vq->vq);
+
+CPU2
+virtnet_xdp_xmit()
+  virtnet_xdp_get_sq()
+  virtnet_free_old_xmit()
+  __virtnet_xdp_xmit_one()
+    virtnet_add_outbuf()
+
+Checking sq->reset after taking the tx lock would cover shared mode.
+Dedicated mode would also need real synchronization with the reset path.
+
+> @@ -1621,7 +1621,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
+>  	typeof(vi) v = (vi);                                            \
+>  									\
+>  	txq = netdev_get_tx_queue(v->dev, (q) - v->sq);                 \
+> -	if (v->curr_queue_pairs > nr_cpu_ids)                           \
+> +	if (v->xdp_queue_pairs)                                         \
+>  		__netif_tx_release(txq);                                \
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but is there anything ordering
+these reads of xdp_queue_pairs and curr_queue_pairs against the xdp_prog
+check in virtnet_xdp_xmit()?
+
+On attach, virtnet_xdp_set() updates the counts and then publishes the
+program with release semantics:
+
+	vi->xdp_queue_pairs = xdp_qp;
+	...
+	rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
+
+virtnet_xdp_xmit() has no matching acquire:
+
+	xdp_prog = rcu_access_pointer(rq->xdp_prog);
+	if (!xdp_prog)
+		return -ENXIO;
+
+	sq = virtnet_xdp_get_sq(vi);
+
+The control dependency does not order the later plain loads of the counts.
+The memory model permits this reordering, though it has not been shown to
+happen on real hardware.
+
+If ndo_xdp_xmit() races with the first XDP attach on a weakly ordered CPU,
+could virtnet_xdp_get_sq() combine a new xdp_queue_pairs with an old
+curr_queue_pairs? That would select a stack-owned queue without the lock, or
+underflow the unsigned qp when the old count is smaller than xdp_queue_pairs.
+
+Could virtnet_xdp_get_sq() also read a stale 0 and take the tx lock, with
+virtnet_xdp_put_sq() then re-reading a non-zero value? In that case only the
+__netif_tx_release() annotation runs and the spinlock stays held.
+
+An acquire load of xdp_prog would order the count reads. Passing the locking
+decision from get to put would remove the second outcome.
+
+>  	else                                                            \
+>  		__netif_tx_unlock(txq);                                 \
+
+[Severity: Medium]
+This is a pre-existing issue, but does virtnet_xdp_xmit() lose tx statistics
+for regular skbs when XDP shares the send queues with the stack?
+
+With xdp_queue_pairs == 0 and tx NAPI enabled, start_xmit() queues skbs as
+VIRTNET_XMIT_TYPE_SKB on the same send queues that XDP uses. When
+virtnet_xdp_xmit() reaps them through virtnet_free_old_xmit(),
+__free_old_xmit() counts them only in the napi fields:
+
+	stats->napi_packets++;
+	stats->napi_bytes += skb->len;
+
+The exit path of virtnet_xdp_xmit() then adds only the other pair:
+
+	u64_stats_add(&sq->stats.bytes, stats.bytes);
+	u64_stats_add(&sq->stats.packets, stats.packets);
+
+The skbs are already off the virtqueue, so no later path can count them, and
+tx_packets and tx_bytes stay under-reported.
+
+free_old_xmit() adds both pairs:
+
+	u64_stats_add(&sq->stats.bytes, stats.bytes + stats.napi_bytes);
+	u64_stats_add(&sq->stats.packets, stats.packets + stats.napi_packets);
+
+Should virtnet_xdp_xmit() do the same?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should virtnet_probe() and
+virtnet_restore() check the return value of virtnet_set_queues()? Both
+ignore it:
+
+	virtnet_set_queues(vi, vi->curr_queue_pairs);
+
+virtnet_set_queues() returns -EINVAL when the device rejects the RSS or
+VQ_PAIRS_SET command, and -ENOMEM when it cannot allocate the command buffer.
+Both cases leave vi->curr_queue_pairs unchanged.
+
+After a device reset only the first queue pair is active until this command
+succeeds, but curr_queue_pairs already holds the larger probe-time or
+pre-suspend value.
+
+If the command fails, can frames sent on send queues above 0 never complete,
+leading to stuck rings and tx timeouts? XDP in shared mode would be affected
+too, since virtnet_xdp_get_sq() selects sq[cpu % curr_queue_pairs].
+
+Could these callers fall back to one queue pair, or fail the operation?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229175058.577998-1-omermetekaya0%40gmail.com
