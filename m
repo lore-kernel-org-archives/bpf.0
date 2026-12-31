@@ -1,65 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713826;
-	b=VOY1r0mGObMDYkT8SSsoSzY31cH29ETns9Nf6H+xh3gP+cj8tsuujQD9ICSi+l/QCQFe
-	 hUdyeOwUnMA6yBPGFQNeho5JUPSO5TU41ZPaTjfOliHMERnM9u9jJyfU+yQZrXllot4i/
-	 UQofsogA9xl9r8JqHQUP9MWhACjqVi6ELq8VctSr93IDbyBQueq/jlhd38n8Hv4JgigPb
-	 b4lH+3q1zc/Ve6VrxwSYvmLe1+HY2RwBdrzzVUoF5+w1BsM/eyevLYummsUqxuK+bwz2y
-	 zZkli00nWQ29pYQHQ5jqJsMF/2r6ACGwEz3TdQpzVZIFHROTCL2mucX4FhZaPzcib1g==
+	t=1798713921;
+	b=VY/ocfz+pev7dYLLSx4ov5aoCUnrDfAKvb75lYRhUGhRXusBmDTdgixgheyaAoAqQ3yj
+	 uwhDJs0pPAxO/7qxC6ktFsrir3GMVfMrSJTNDf2QyHHe1xruTGTeEzlYjs6cU7X5ouXzn
+	 9xC4xD1fTMVnIyrV+mXS5FI9zl0ByeuE6E0TtcMgnxdk4Tg1HfWQ9LxIq4rmAyi/G7lMj
+	 6O0qtAOmzFW0zYOybIaAPu0cJobQ9U6VJfYFXQeUVSDETWPKU+0YAd7tu+dDRA3ybApU4
+	 mdP8n7to4F66XLtrQyUM1xaeaKAUhmlppOOEry6gMZNf/cSYE8kwH/wtn+mbY9wEs7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713826;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xU4c1mYfqtZg2SIDInoPFW+NFBfUcsSm8jYp2jjVIok=;
-	b=Nu2xRRF5GCGcq4CfK+ybpWmYHlZrs0M5zwpPlTUWcHfMMNkMUUhHQumH4LNt8TleLiQD
-	 438JHMhmYiOGKnuE5cdPelVonyeNpiZGEs01m30AdcgAwZK3FYQXpUBk7wE/Glzj1SURS
-	 O3KiqYkvKeqg93c7Cav0vOO0wBcf46oWBBICpGmHFW+HS8+4LEkmc83sQWKQ28FHKmun1
-	 qlVfuuEcDPhwsMb8EEEEroS2hOyNCHSta77h708eZVtDusarguxfM1EdtUk9kd8+1gtTE
-	 Wq/GcZGTyaYS/VsMtecr1R6Fr7WIorbRnwuaYhgxpM2kiv6sobeE28c35klEjO7ztMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713921;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FJSp5VZXQrXqLmq/r5WP45+0gYr6IotWylddWWXecRY=;
+	b=mMZfGJin3rjmBkglVS6eh91VLQqjESF0KsGjyk9PRElfdFnY/A9pucyvmvLtDd7r4TJ+
+	 piNDNlD7D7rjd5T8Xb/sIuxtaLYVKkttL2kk4nqJ7LmzkEmKRE3QYG1DUdQu3XeunvIr4
+	 9K8xeYE8G3ItDorynfU0OkA9OgZdABHNs35SREv+CdABAnaCizPKB2D6btu2ZBLxC1QOi
+	 DueylnR9ScKOPvN/VCroZW4mTd6Ds9iUz5R8hNKQBHshtsI/8cz378IOPdXY7EbYo7Sfg
+	 8IoZQw1UKTk/bbAADiSyDUAeUUO+RxY9E8+AHQ86gTncE98Ai6yBds8GcRU97PxkqZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIBsNfSx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VcweILyS;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816D3606A687;
-	Thu, 31 Dec 2026 10:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED51D606A684
+	for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 10:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED51D606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIBsNfSx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CCDC1F008B4;
-	Thu, 31 Dec 2026 10:43:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798713826;
-	bh=xU4c1mYfqtZg2SIDInoPFW+NFBfUcsSm8jYp2jjVIok=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gIBsNfSxNBvhWGTaiJvLdyHbnmh8L9Yp6TiCdjhIZKtXwQNpFJUSsi33usNr1dG92
-	 DMBT832pj+J1Fr6B06+PLdfiGzMvakhsqc7whT2cw1hip8KOlYybcxEalMiYmZ8xwR
-	 DAdSJBRm9sSELNl9cS1t05d9yYlKo7u2Bm/vNtteJyVf3X7+z2sp2KLjH0M7TYjusc
-	 hyc+HLZJ4Omf1U5T76ABf+dCGfllstJRXWO95ZkG78yVZY2WT2yYhvrN53YQ0CQlYh
-	 TyhIdfuFv0bBPZSutxewHyU3CxPnSLJLLpDq24tEe6yjz5kCBJ8peuv2p03X1Jiw3J
-	 PaBSmuliDaYQg==
-Subject: Re: [PATCH net 3/4] veth: turn off the peer's checksum offload while
- XDP is attached
-From: netdev-bot+sashiko@kernel.org
-To: valentin@devling.xyz
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- makita.toshiaki@lab.ntt.co.jp, toshiaki.makita1@gmail.com, lorenzo@kernel.org,
- tianyi@cloudflare.com, vladimir.oltean@nxp.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, shuah@kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 31 Dec 2026 10:43:43 +0000
-Message-ID: <179871382393.2435140.10024962244156764464@kernel.org>
-In-Reply-To: <20261228224107.3297441-4-valentin@devling.xyz>
-References: <20261228224107.3297441-4-valentin@devling.xyz>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VcweILyS
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so5544343f8f.2
+        for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 02:45:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798713919; x=1799318719; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FJSp5VZXQrXqLmq/r5WP45+0gYr6IotWylddWWXecRY=;
+        b=VcweILySMcHU4sGc0l1eo4BOaeaFB6pqSZMm0lkgNRa+hI/u1AhOVJOSRkwBZS/7pz
+         rSQLi68m17Y2fW1Jv/kBZdVNkJXFhwjFEoNBCue39sqIcjLaFt3/5EPNx1htIv6BUVrF
+         +u4PfPstYVyP/qSaL/iXSWMIpkgeCrgNoqC24u+f3vHMOVOBHNmB41syvrAf981z/ZYK
+         DiDgE1pQhC3Q7dP1e/0UeUCikkvTddmrjYNfYT5uCJhLpOAwuzN8FlxfDlxM/Okg0aTN
+         W7RDhFPs6/tNFzPQXX7XuTpxn0LvREesMwCKwTwMh/caYVt4PgaTU+y6zA52SXZtn/m6
+         BvCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798713919; x=1799318719;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FJSp5VZXQrXqLmq/r5WP45+0gYr6IotWylddWWXecRY=;
+        b=h8fV0oNa7EhzHLjfs39kJRtw24GSNzy4CBJMPpJO7/SKahOR3MkskzD16JR9NQHU5s
+         6L8MMYSv40hCtWUE9I3ocGil7LkPihLQONRKKIlKm7uGFeod9XMcLVVKad1G88SOEa1u
+         YG4NCowzuDG0SJnx0nxFHf2sfVCOTelWyXbS+rI+b2xCZlWlVVSg8J+N0iGv88r3thNk
+         Ewr5E4yDz264JBIQqlkP6TiP42L4myQEsoJ12qXIS/V7/jz8UUu4yy4jx351zTvoJDow
+         EbTcBtRueQfiJDe7Ea10vjA/nVkh59V3Hfr6uyMcZHKJ/7R5Q9eQ4IpQRjpp6yECyDYR
+         dehw==
+X-Forwarded-Encrypted: i=1; AL+hErGqIbaS2PJlt2+8tPG9ED0xh2+zzoTDTF9brC+tStqMUXsfRLXPP1ztN+9VOnlcqCDR0B8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLg/4Zlkogs3VihTv2vStg+bD5TiMca0v8OcqxWXLXc4XO8sjd
+	l88P6VwK/EEBDEFOJjwRoRgFz13rlurNxJhv+UYcF6B4W+Fp3LfniLfy
+X-Gm-Gg: AZFdTZc2mW3Rq1/KSZMCSL74EiCSXwccJ23S/MRfc6ZbMsGHLBR4cuYuAunSbUJAN1J
+	LnUAHG01dS2HNFcR+IrZgfFza0b5Fwfpr+qkbQKLyadIsXl2VuTramuEioaAZEf7QOmUxVDEalW
+	w2Qn0yE9+NgIOUV83EwdGzz3Vot2WsjEdaJfMbrBrZeqQxtJxaIUyfmcFSQyzTnxybmyIb2XJdk
+	1GnVcVMm84v/UfOgRibKhGIkqc+9Fo+r5KvNSZ3UhcE0WFrckr1oeE+lGero3kv+UWhM5IVWgvs
+	/BSebjKhYWCZePrPehRTI06xna918hSvGhNf2LlaRh0/Lx6M/WVSXVUB1wWiZ9lWal3/8KiXBAJ
+	9NReZLvASAz3LuL+vsMb4cjaI82ioA5feb4+oAoj8sVJqrt9FZvoQ6ecV0+wkR3KmQTQWB1xu/B
+	btOHxCv/ExRSsyI/fFMUZop2NEOkF6pSz7XaVRjsff0nQQHNcDtOpg+svsI7VimbMuw1h29Xhni
+	D5VpAp9I68lT7/JNIZooHutOFiynol8XewK4Lna9LIzrc9pf39kHtXECGZd3loHuffqGoZYNo1K
+	QhSEfg5rxZ88OE4dRUsjRWkjqLwiGARxMXNId1hl8k4KMhGe
+X-Received: by 2002:a05:6000:26ca:b0:4ef:f30f:28df with SMTP id ffacd0b85a97d-4f00def293dmr48561607f8f.56.1798713919068;
+        Thu, 31 Dec 2026 02:45:19 -0800 (PST)
+Received: from metepc ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm62187706f8f.47.2026.12.31.02.45.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 02:45:18 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org
+Subject: [PATCH net] virtio_net: fix use-after-free between XDP xmit and tx ring reset
+Date: Thu, 31 Dec 2026 12:40:41 +0300
+Message-ID: <20261231104504.299749-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,276 +109,106 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+A tx ring resize or an AF_XDP bind frees and reallocates the vring.
+sq->reset only keeps virtnet_poll_cleantx() away from it, so
+virtnet_xdp_xmit() and the XDP_TX kick in virtnet_poll() can still use
+the old vring.
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 2
+Check sq->reset in both places. Dedicated XDP queues do not take the tx
+lock, so also wait for a grace period before resetting one of them.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Found by Sashiko. Reproduced in QEMU by running
+"ethtool -G" in a loop under XDP_REDIRECT load: KASAN reports
+use-after-free in vring_read_split_used_idx() without this patch. With
+it, 250 resize iterations complete without a report.
 
-- [Medium] On XDP attach, veth_xdp_set() makes the program live through
-  veth_enable_xdp() before netdev_update_features(peer) clears…
-- [Medium] Clearing NETIF_F_HW_CSUM on the peer makes skb_checksum_help()
-  run after tc egress on that device.
-- [Medium] The patch makes a new case reachable in which the stack
-  accepts a wrong inner checksum after XDP_PASS.
-- [Medium] The fix does not cover CHECKSUM_COMPLETE skbs, which still
-  reach the veth XDP program.
-- [Low] The changelog's backport note ("Before v6.12 this also needs
-  commit 10154dbded6d ... and commit d96016a764f6") is incomplete.
-- [Low] tools/testing/selftests/net/veth.sh checks how attaching XDP
-  changes the peer's features, but it reads only the GRO and TSO flags.
+With dedicated XDP queues (8 queue pairs, 2 CPUs), KASAN also reports
+use-after-free from virtnet_xdp_xmit() without this patch. With it, three
+120 second runs with more than 370 resizes each complete without a report.
+The AF_XDP bind path was not tested.
 
---
+Fixes: ebcce4926365 ("virtio_net: support tx queue resize")
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+How to test: KASAN, loop "ethtool -G" under XDP_REDIRECT load, also with dedicated XDP queues.
 
-veth: turn off the peer's checksum offload while XDP is attached
+ drivers/net/virtio_net.c | 25 +++++++++++++++++++++----
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
-This patch clears NETIF_F_HW_CSUM and NETIF_F_SCTP_CRC on the veth peer, in
-addition to the software GSO features, while an XDP program is attached. The
-goal is that checksums are completed before the program runs, because an
-xdp_frame cannot carry CHECKSUM_PARTIAL state. The features are restored when
-the program is detached.
-
-> Before v6.12 this also needs commit 10154dbded6d ("udp: Allow GSO
-> transmit from devices with no checksum offload") and commit d96016a764f6
-> ("udp: Compute L4 checksum as usual when not segmenting the skb").
-
-[Severity: Low]
-Is this list of prerequisites complete for stable trees? Three other commits
-look relevant, all of them present in the tree this patch applies to:
-
-- 67b0cca9ba88 ("net: validate xmit skbs in generic_xdp_tx()")
-
-  Without it, generic_xdp_tx() in net/core/dev.c calls netdev_start_xmit()
-  directly. Generic XDP_TX or XDP_REDIRECT into veth can then still deliver a
-  CHECKSUM_PARTIAL skb to a native program on the peer, even though
-  veth_fix_features() cleared the offload.
-
-  That commit is tagged "Cc: stable+noautosel@kernel.org", so stable trees
-  will not pick it up automatically.
-
-- "veth: reset a verified checksum when XDP changes the header length"
-
-  Without this earlier patch of the series, a program on a second veth that
-  removes the outer header can keep the CHECKSUM_UNNECESSARY set by GRO, and
-  hide a wrong inner checksum.
-
-- "selftests: net: udpgro: do not attach an XDP program"
-
-  It has no Fixes: tag, and its own message says udpgro_frglist.sh would
-  receive nothing without it.
-
-Could the note mention these as well?
-
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> index 9dcc723b072ba..ae2f79c550f03 100644
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-> @@ -37,6 +37,10 @@
->  #define VETH_RING_SIZE		256
->  #define VETH_XDP_HEADROOM	(XDP_PACKET_HEADROOM + NET_IP_ALIGN)
->  
-> +/* Off while the peer runs XDP: xdp_frames have no GSO or checksum state */
-> +#define VETH_FEATURES_NO_XDP	(NETIF_F_GSO_SOFTWARE | NETIF_F_HW_CSUM | \
-> +				 NETIF_F_SCTP_CRC)
-> +
-
-[Severity: Medium]
-What happens to CHECKSUM_COMPLETE skbs with this approach? Clearing transmit
-features only affects CHECKSUM_PARTIAL.
-
-An skb redirected from a NIC's tc ingress into veth egress, with
-bpf_redirect() or mirred, keeps CHECKSUM_COMPLETE. __bpf_redirect_common()
-calls bpf_push_mac_rcsum(), and __dev_forward_skb2() uses
-skb_postpull_rcsum(), so neither resets ip_summed.
-
-If the program then moves the head and returns XDP_PASS, veth_xdp_rcv_skb()
-in drivers/net/veth.c does:
-
-	off = orig_data - xdp->data;
-	if (off > 0)
-		__skb_push(skb, off);
-	else if (off < 0)
-		__skb_pull(skb, -off);
-	if (off)
-		__skb_reset_checksum_unnecessary(skb);
-
-This leaves CHECKSUM_COMPLETE in place, with skb->csum still covering the
-removed header bytes. skb->csum is also stale if the program only edits bytes
-without moving the head, and the program has no way to correct it.
-
-For valid traffic, the check against the stale value usually fails. The
-checksum is then recomputed in software and netdev_rx_csum_fault() prints a
-false "hw csum failure", once per boot. If the removed bytes happen to cancel
-the error, a wrong inner checksum is accepted.
-
-The stale skb->csum was there before this patch, but the changelog lists the
-wrong inner checksum after XDP_PASS as one of the problems being fixed. Would
-calling skb_checksum_complete_unset() after the program runs cover this case?
-
->  #define VETH_XDP_TX_BULK_SIZE	16
->  #define VETH_XDP_BATCH		16
->  
-> @@ -1545,7 +1549,7 @@ static netdev_features_t veth_fix_features(struct net_device *dev,
->  		struct veth_priv *peer_priv = netdev_priv(peer);
->  
->  		if (peer_priv->_xdp_prog)
-> -			features &= ~NETIF_F_GSO_SOFTWARE;
-> +			features &= ~VETH_FEATURES_NO_XDP;
-
-[Severity: Medium]
-Can this overwrite the EtherType of packets that a tc program decapsulates at
-this device's egress? With NETIF_F_HW_CSUM cleared in veth_fix_features(),
-skb_checksum_help() now runs after tc egress.
-
-Take an encapsulated packet whose csum_start is the outer UDP header, at
-offset 14 + 20 = 34. If the tc program removes exactly the outer IPv4 and UDP
-headers (28 bytes), bpf_skb_generic_pop() leaves csum_start unchanged and
-relies on skb_postpull_rcsum() in include/linux/skbuff.h:
-
-	else if (skb->ip_summed == CHECKSUM_PARTIAL &&
-		 skb_checksum_start_offset(skb) < 0)
-		skb->ip_summed = CHECKSUM_NONE;
-
-The start offset is now 6, which is not negative, so CHECKSUM_PARTIAL
-survives. skb_checksum_help() in net/core/dev.c then writes the checksum at
-6 + 6 = 12, which is the EtherType of the inner frame:
-
-	*(__sum16 *)(skb->data + offset) = csum_fold(csum) ?: CSUM_MANGLED_0;
-
-Before this patch, skb_csum_hwoffload_help() returned 0 on veth. The Ethernet
-header pull in __dev_forward_skb2() then made the offset -8 and reset the skb
-to CHECKSUM_NONE, so the packet arrived intact.
-
-The changelog says such a program "can damage the packet, as on any device
-without checksum offload". But attaching XDP to one end of the pair now breaks
-a tc program on the other end that worked before. Could the stale
-CHECKSUM_PARTIAL state be handled rather than only documented?
-
-[Severity: Medium]
-Does clearing NETIF_F_HW_CSUM here also open a new way for the stack to accept
-a wrong inner checksum on a second veth? The sequence would be:
-
-  first veth, transmit
-    skb_checksum_help() completes the outer checksum
-  first veth, receive with GRO enabled
-    udp4_gro_receive()
-      __skb_incr_checksum_unnecessary()
-        ip_summed = CHECKSUM_UNNECESSARY
-  skb forwarded to a second veth with XDP
-    veth_xdp_rcv_skb()
-      the program replaces the outer header by one of the same length
-      off == 0, __skb_reset_checksum_unnecessary() is skipped
-  inner L4 receive
-    skb_csum_unnecessary() is true, the checksum is not verified
-
-Before this patch, the skb stayed CHECKSUM_PARTIAL with csum_start at the
-outer L4 header. The start offset was negative at the inner L4 header, so the
-inner checksum was verified.
-
-A program that moves the inner packet down and trims only the tail also ends
-up with off == 0. That variant is mostly not new, although an IPv6 packet
-inside an IPv4 tunnel looks newly affected.
-
-The changelog mentions the same-length case. Is there a way to avoid it, for
-example by not relying only on the head offset to decide when to reset the
-checksum state?
-
->  	}
->  
->  	return features;
-> @@ -1650,7 +1654,7 @@ static int veth_xdp_set(struct net_device *dev, struct bpf_prog *prog,
->  		}
->  
->  		if (!old_prog)
-> -			peer->hw_features &= ~NETIF_F_GSO_SOFTWARE;
-> +			peer->hw_features &= ~VETH_FEATURES_NO_XDP;
-
-[Severity: Medium]
-Can CHECKSUM_PARTIAL skbs still reach the program around the time of attach?
-In veth_xdp_set(), the program goes live before the peer's active features
-change:
-
-  veth_xdp_set()
-    veth_enable_xdp(dev)
-      rcu_assign_pointer(priv->rq[i].xdp_prog, priv->_xdp_prog)
-    peer->hw_features &= ~VETH_FEATURES_NO_XDP
-    ...
-    netdev_update_features(peer)
-
-Nothing afterwards waits for skbs that were validated under the old features,
-and veth_xdp_rcv_skb() does not look at skb->ip_summed before calling
-bpf_prog_run_xdp().
-
-One possible interleaving:
-
-CPU0
-validate_xmit_skb()
-   NETIF_F_HW_CSUM is set, skb stays CHECKSUM_PARTIAL
-
-CPU1
-netdev_update_features(peer)
-
-CPU0
-veth_xmit()
-   veth_skb_is_eligible_for_gro()
-      re-reads dev->features, TSO is now off, returns true
-   skb goes to xdp_ring and the program runs on it
-
-If TSO was already off, or for UDP with NETIF_F_GRO_FRAGLIST or
-NETIF_F_GRO_UDP_FWD on the receiver, the window covers the whole time between
-publishing the program and the feature update.
-
-Two other sources look possible:
-
-- skbs already in xdp_ring, when NAPI was on for GRO before the attach
-
-- skbs parked in a qdisc's gso_skb list, if a qdisc is configured on the peer.
-  dequeue_skb() in net/sched/sch_generic.c does not validate them again:
-
-		/* skb in gso_skb were already validated */
-		*validate = false;
-
-For these packets, XDP_TX and XDP_REDIRECT would still send frames with an
-incomplete checksum, until the in-flight and queued skbs drain. The same
-transition already existed for GSO.
-
-Would handling CHECKSUM_PARTIAL in veth_xdp_rcv_skb() before running the
-program close this?
-
->  		peer->max_mtu = max_mtu;
->  
->  		xdp_features_set_redirect_target(peer, true);
-> @@ -1665,7 +1669,7 @@ static int veth_xdp_set(struct net_device *dev, struct bpf_prog *prog,
->  				veth_disable_xdp(dev);
->  
->  			if (peer) {
-> -				peer->hw_features |= NETIF_F_GSO_SOFTWARE;
-> +				peer->hw_features |= VETH_FEATURES_NO_XDP;
-
-[Severity: Low]
-This isn't a bug, but could tools/testing/selftests/net/veth.sh also check the
-checksum flags that veth_xdp_set() now clears and restores? It reads only the
-GRO and TSO flags of the peer, not tx-checksumming or tx-checksum-sctp.
-
-The "tso flag" check after attach also no longer tests the GSO part of
-VETH_FEATURES_NO_XDP on its own, because netdev_fix_features() drops TSO when
-no checksum feature is set.
-
-NETIF_F_HW_CSUM is mostly covered indirectly. The later patch "selftests/bpf:
-connect with TCP through veth's XDP redirect" exercises the attach side, and
-the existing check that TSO is back on after detach depends on NETIF_F_HW_CSUM
-being restored. That leaves NETIF_F_SCTP_CRC and a direct check of the flags
-untested.
-
->  				peer->max_mtu = ETH_MAX_MTU;
->  			}
->  		}
-
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index ac87a87574ef..65516e5d4052 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -1627,6 +1627,12 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
+ 		__netif_tx_unlock(txq);                                 \
+ }
+ 
++static bool virtnet_sq_in_reset(struct send_queue *sq)
++{
++	/* Pairs with smp_store_release() in virtnet_tx_resume() */
++	return smp_load_acquire(&sq->reset);
++}
++
+ static int virtnet_xdp_xmit(struct net_device *dev,
+ 			    int n, struct xdp_frame **frames, u32 flags)
+ {
+@@ -1654,6 +1660,11 @@ static int virtnet_xdp_xmit(struct net_device *dev,
+ 		goto out;
+ 	}
+ 
++	if (unlikely(virtnet_sq_in_reset(sq))) {
++		ret = -ENETDOWN;
++		goto out;
++	}
++
+ 	/* Free up any pending old buffers before queueing new ones. */
+ 	virtnet_free_old_xmit(sq, netdev_get_tx_queue(dev, sq - vi->sq),
+ 			      false, &stats);
+@@ -3082,7 +3093,9 @@ static int virtnet_poll(struct napi_struct *napi, int budget)
+ 
+ 	if (xdp_xmit & VIRTIO_XDP_TX) {
+ 		sq = virtnet_xdp_get_sq(vi);
+-		if (virtqueue_kick_prepare(sq->vq) && virtqueue_notify(sq->vq)) {
++		if (!virtnet_sq_in_reset(sq) &&
++		    virtqueue_kick_prepare(sq->vq) &&
++		    virtqueue_notify(sq->vq)) {
+ 			u64_stats_update_begin(&sq->stats.syncp);
+ 			u64_stats_inc(&sq->stats.kicks);
+ 			u64_stats_update_end(&sq->stats.syncp);
+@@ -3546,8 +3559,8 @@ static void virtnet_tx_pause(struct virtnet_info *vi, struct send_queue *sq)
+ 	 */
+ 	__netif_tx_lock_bh(txq);
+ 
+-	/* Prevent rx poll from accessing sq. */
+-	sq->reset = true;
++	/* Prevent rx poll and XDP xmit from accessing sq. */
++	WRITE_ONCE(sq->reset, true);
+ 
+ 	/* Prevent the upper layer from trying to send packets. */
+ 	netif_stop_subqueue(vi->dev, qindex);
+@@ -3556,6 +3569,9 @@ static void virtnet_tx_pause(struct virtnet_info *vi, struct send_queue *sq)
+ 	u64_stats_update_end(&sq->stats.syncp);
+ 
+ 	__netif_tx_unlock_bh(txq);
++
++	if (is_xdp_raw_buffer_queue(vi, qindex))
++		synchronize_net();
+ }
+ 
+ static void virtnet_tx_resume(struct virtnet_info *vi, struct send_queue *sq)
+@@ -3569,7 +3585,8 @@ static void virtnet_tx_resume(struct virtnet_info *vi, struct send_queue *sq)
+ 	txq = netdev_get_tx_queue(vi->dev, qindex);
+ 
+ 	__netif_tx_lock_bh(txq);
+-	sq->reset = false;
++	/* Pairs with smp_load_acquire() in virtnet_sq_in_reset() */
++	smp_store_release(&sq->reset, false);
+ 	virtnet_tx_wake_queue(vi, sq);
+ 	__netif_tx_unlock_bh(txq);
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228224107.3297441-1-valentin%40devling.xyz
+2.43.0
+
