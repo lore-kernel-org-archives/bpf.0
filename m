@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798680812;
-	b=4KEjxMSEyHau/ebHKl+Gjs+ZTnyT20S4r0kKvv17MS4dreQU6vdCbD5QoIwZioHjFM3r
-	 LkEyvgm+M8RehBfNCdNFqXtSAlASXzfuSwpUbKojixAQRlQmRXnKeEJNWeIUTGUUqEMj7
-	 38QLStEZ+Jz9M2SLdk/RVka17WcgrQVqJoFgzwjZDU1Mu24N0pkIdJ95XAWvqfCNjIQIF
-	 Db57TwCeo7rAk47yaBVAUMbZi0NjuMMTI7/BCpSlR8x1UD5uJ161x1hqsY/ZXmu5XlGB3
-	 nNZVVip5K8Zo8y3TZPJZgToEMyrovz1nFHxNhOo7PoNXId2tchTo1VQnINHtmXU6MXg==
+	t=1798680814;
+	b=FwI3qvlV59eWbKEOfhr40cipwBG1YneJCapBrFrscmVSD4DqWxK+YgnapX1gQEwQ75WX
+	 mi5qsqJu/RJ/ICkwFPgwVPy9lWJAe65L9OKgVgf8hiccXeCgIX57vdPkYOnKM33rfY4Oe
+	 Nhj6j+eAsXj/MfIrCAObboza1EfxjrkFVMKJ359t2GzJHxqwwoWd0QO0o7qCCYxGZOEq3
+	 sbEtuCaSISuVZBTxlm4KQlXQcZVxUyyCwTqO4G9Oh6KZdRV9UZSmmoJ3OIhcMfmSKnd7R
+	 YS9V/4YThUq8Gb62B+XFgBJDWcX4P+awpfqn3bpF0sG52yx/wTrH7F0Q1qMXSkO4h0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798680812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798680814;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=1Xtom0lqg+1eOR29JylFyiAIl1hr0RkkcMsGIZya3PA=;
-	b=H3PTu42eSunC8+6C2ZBAWZVP7wtt+6xBueC+UADsTR5nsnJfsMB9ILth6s01ZFMGP9kL
-	 YgvFKCoC3WnNEnWrAdfxchgJFJQzMY2WJePeLJafjrv5yfigDSp1iWUxnkkMJUkcWnL62
-	 n5zcuYQ7rlbZGyQTyebnYowGGArJHZkIzFdFCQMcQewjJydNX4Jk35XdjuloS9n5BAH6z
-	 AL/JqM0sGsSWd4sWicdBwLHNR52XspKbhyYB8wTZBZ1q3y265FNfho0ZORq2b6cHQcDvI
-	 b95XAu6mbE2l8k+Jos9bJQuwnGCFkZH6ZsOUv9juNtbPVoqu8M8ZeXvhXXJumMxJV7g==
+	bh=uy8HrcQ/Q81yIlN46tXbVngzmK7+qEz2Bwqro2Fty4Y=;
+	b=BTbf52Wm/wVL9VmppgFIHlNCTkJs5W2AK384Q/Lp/mPCG2rUGT34u8I+ecI6Bbk5WxT2
+	 6/9DRwZcvfj3CbBxVjFvanMq4L4UB+FzvnISYMOkW1aUs07HTB5Eh4C81XTjse4XAQHPE
+	 NfQQ/gY8gRfMDdqQR1xOUcgucAx/U+q+GWHMUMIiWpUCE86VSd1ycPSRO3ke4rDUqxpEW
+	 epeISOAk+1ykcY377ZDh82pX8RAFQHCsv6sjtLA43/sjMP1C1yH6IPxheLymAlLU4eMe1
+	 OHiFxb2n8PDTPv0qL0kpazBTNfVxPAWcA3Dnbo4ZGJGxNt8CttZr73BFl5+EMZUV1eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mh0yTJfi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcirEuz7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0641606A31F;
-	Thu, 31 Dec 2026 01:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F35606A31F;
+	Thu, 31 Dec 2026 01:33:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mh0yTJfi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7F21F000DA;
-	Thu, 31 Dec 2026 01:33:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcirEuz7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 155401F000DB;
+	Thu, 31 Dec 2026 01:33:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798680812;
-	bh=1Xtom0lqg+1eOR29JylFyiAIl1hr0RkkcMsGIZya3PA=;
+	s=k20260515; t=1798680814;
+	bh=uy8HrcQ/Q81yIlN46tXbVngzmK7+qEz2Bwqro2Fty4Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mh0yTJfi6UYmJEvX+Zq3ITtNLMV3jD08tFvjT4pi6TYDd3p1uHNVrdRU//15c//FL
-	 wodpUCjKbhrGhIrSXVJeUtMi+Isey2/KhpBEuA/FA2vhyJZQvDw7jusIqyzkuZKg45
-	 V9PLgK36JDxwKdvRZsFuIoDThP3ytxyPdcXbDMX+kceCCiOxPQ5POn0qjln0sIeANR
-	 FdylqkWMnpEF1i8mBwK/0qLDlx2MV4BtYvdun3x8tLLc1Hya5HVwxQo/vEpCzTHO98
-	 kmHBjMGvkmTbHK5Y0VkVn0REBK1NL4nz8Dv4IRzZBzOe+XjQXYtGRqBE0skyJcRyEt
-	 N2Usmn+AbwCUA==
+	b=WcirEuz78Zd+RktISgc6jv58X06to2mXoBSVwRP2Es8UFXWIF5fi7XK1CBWG6/O6a
+	 dWZVYN+r384d0nkAw8VeTHXNAgg1yZEceT0Bth3qsQzv/KbRvoHOELBTSLnAkDx5Ps
+	 UF9RRcxv1ojRwJv1yl1nNwpptyeWIyEbAMhs8RoypxZm5jiHgYyiIsBRHQJsoJBIT7
+	 eA8nAvQuI+OIAvL+9GtWESv72cMHCCY+UJA+mZZ+wtm9q27XC/zCE7Txj1HhO/PzIS
+	 D82meqMzvnOL2oXPunkKtyKCDYTl+kDh/cbTHlPvFQzmrTRRkQoxv+UHRsPKSfYQEj
+	 bU8N+SZL9acmQ==
 Subject:
- Re: [PATCH net v3 2/3] seg6: fix transport header after End.BPF decapsulation
+ Re: [PATCH net v3 3/3] selftests/bpf: test End.DT6 decapsulation in End.BPF
 From: netdev-bot+sashiko@kernel.org
 To: leegun25@proton.me
 Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrea.mayer@uniroma2.it,
  andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
  john.fastabend@gmail.com, sdf@fomichev.me, stefano.salsano@uniroma2.it,
  hangbin.liu@linux.dev
-Date: Thu, 31 Dec 2026 01:33:31 +0000
-Message-ID: <179868081106.2435140.7235901179119123302@kernel.org>
-In-Reply-To: <20261228163024.2263747-2-leegun25@proton.me>
-References: <20261228163024.2263747-2-leegun25@proton.me>
+Date: Thu, 31 Dec 2026 01:33:32 +0000
+Message-ID: <179868081264.2435140.6820330726680476723@kernel.org>
+In-Reply-To: <20261228163024.2263747-3-leegun25@proton.me>
+References: <20261228163024.2263747-3-leegun25@proton.me>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 (3) · Low: 0 (1)
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,217 +79,169 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [Medium] The commit message says forwarded TCP GSO packets can be
-  dropped with SKB_BAD_GSO after BPF End.DT6 decapsulation, but that…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the
-  SEG6_LOCAL_ACTION_END_DT6 case in bpf_lwt_seg6_action()…
-- [Medium] This problem wasn't introduced by this patch, but the BPF
-  END_DT6 action cannot deliver decapsulated packets to an ordinary…
-- [Medium] This problem wasn't introduced by this patch, but after BPF
-  End.DT6 decapsulation a locally delivered inner IPv6 packet that…
-- [Low] This problem wasn't introduced by this patch, but the uAPI
-  documentation for bpf_lwt_seg6_action() does not list…
+- [Medium] The new end_dt6_ip6cb subtest can fail at sendto() in
+  send_hbh_packet() before End.DT6 is exercised, because nothing ensures…
+- [Low] The new `#include <linux/seg6.h>` is the first include in
+  tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c (line 35),…
+- [Low] selftests/bpf: non-conforming multi-line comment style in
+  run_lwt_seg6local()
 
 --
 
-seg6: fix transport header after End.BPF decapsulation
+selftests/bpf: test End.DT6 decapsulation in End.BPF
 
-This commit changes the End.DT6 action in bpf_lwt_seg6_action() so that the
-transport header is set just after the inner IPv6 base header, instead of at
-the start of the inner IPv6 header. It addresses locally delivered UDP packets
-being dropped and forwarded TCP GSO packets being dropped with SKB_BAD_GSO.
+This commit adds two local-delivery subtests, end_dt6_local and
+end_dt6_ip6cb, alongside the existing forwarding test in lwt_seg6local. The
+first checks UDP payload delivery after End.DT6 decapsulation through a VRF
+local route. The second sends an outer IPv6 packet with a Hop-by-Hop header
+and an SRH to test the IP6CB reset.
 
-Link: https://lore.kernel.org/r/179789762672.3133.8399021972368326013@kernel.org
+> diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c b/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+> index 1b25d5c5f8fb8..47b9f73b2d7eb 100644
+> --- a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 77019262a2126..d226b753a92f3 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -7131,7 +7131,7 @@ BPF_CALL_4(bpf_lwt_seg6_action, struct sk_buff *, skb,
->  		__skb_pull(skb, hdroff);
->  		skb_postpull_rcsum(skb, skb_network_header(skb), hdroff);
->  		skb_reset_network_header(skb);
-> -		skb_reset_transport_header(skb);
-> +		skb_set_transport_header(skb, sizeof(struct ipv6hdr));
+[ ... ]
 
-[Severity: Medium]
-The commit message says:
-
-    Forwarded TCP GSO packets can also be dropped with SKB_BAD_GSO,
-    as noted by Andrea Mayer.
-
-Can that drop still happen when the inner IPv6 packet has an extension header
-in front of TCP?
-
-ipv6_gro_receive() skips Routing, Destination Options and Hop-by-Hop headers
-through ipv6_gro_pull_exthdrs(), so TCP GSO packets with inner extension
-headers can reach bpf_lwt_seg6_action() in net/core/filter.c. The fixed offset
-then points at the extension header, not at TCP.
-
-Since skb->encapsulation is also cleared, the transmit path reads a TCP header
-from that offset:
-
-net/core/dev.c:qdisc_pkt_len_segs_init() {
-	...
-	if (!skb->encapsulation) {
-		...
-		hdr_len = skb_transport_offset(skb);
-	...
-		th = (const struct tcphdr *)(skb->data + hdr_len);
-		tlen = __tcp_hdrlen(th);
-		if (tlen < sizeof(*th))
-			return SKB_DROP_REASON_SKB_BAD_GSO;
-	...
-}
-
-With an inner SRH, the TCP data offset is taken from a byte of segments[0].
-For a segment such as fd00::1 that byte is 0, so tlen is 0 and
-__dev_queue_xmit() drops the packet.
-
-With an 8-byte Destination Options header, the byte comes from the TCP
-sequence number, so the result varies from packet to packet.
-
-The new offset looks right for local delivery, and it matches ip6_rcv_core()
-and the legacy mode of input_action_end_dt6().
-
-Would it make sense to handle the extension headers in the transmit-side
-parsing, or otherwise to limit the GSO statement in the commit message to
-inner packets without extension headers?
-
-[Severity: Medium]
-This is a pre-existing issue, but what happens on local delivery when the
-inner IPv6 packet starts with a Hop-by-Hop Options header?
-
-The transport header now points at the Hop-by-Hop header, and
-input_action_end_bpf() in net/ipv6/seg6_local.c resets IP6CB so that nhoff
-refers to the IPv6 nexthdr field. It then calls dst_input() directly, which
-skips this step:
-
-net/ipv6/ip6_input.c:ip6_rcv_core() {
-	...
-	if (hdr->nexthdr == NEXTHDR_HOP) {
-		if (ipv6_parse_hopopts(skb) < 0) {
-	...
-}
-
-Neither transport_header nor nhoff is moved past the options, so
-ip6_protocol_deliver_rcu() uses NEXTHDR_HOP as the protocol:
-
-net/ipv6/ip6_input.c:ip6_protocol_deliver_rcu() {
-	...
-	nexthdr = skb_network_header(skb)[nhoff];
-	...
-	ipprot = rcu_dereference(inet6_protos[nexthdr]);
-	...
-}
-
-No handler appears to be registered for Hop-by-Hop there. Is the packet then
-discarded with SKB_DROP_REASON_IP_NOPROTO, unless a raw socket accepts it,
-without reaching its upper-layer protocol?
-
-The legacy mode of input_action_end_dt6() also calls dst_input() without
-parsing these options.
-
->  		skb->encapsulation = 0;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should the End.DT6 case in
-bpf_lwt_seg6_action() also clear the tunnel bits in skb_shinfo(skb)->gso_type
-here?
-
-A GRO-aggregated SRv6 packet arrives with those bits set:
-
-net/ipv6/ip6_offload.c:ip6ip6_gro_complete() {
-	skb->encapsulation = 1;
-	skb_shinfo(skb)->gso_type |= SKB_GSO_IPXIP6;
-	...
-}
-
-Only skb->encapsulation is cleared by the helper, so the packet leaves as a
-plain TCPv6 GSO skb that still has SKB_GSO_IPXIP6 set.
-
-On an egress device with TSO6 but without NETIF_F_GSO_IPXIP6, net_gso_ok()
-would then fail and the packet would fall back to software segmentation.
-i40e_tso() and ice_tso() also select tunnel handling from gso_type without
-checking skb->encapsulation.
-
-The native path does this cleanup in decap_and_validate(), in
-net/ipv6/seg6_local.c, by calling iptunnel_pull_offloads():
-
-include/net/ip_tunnels.h:iptunnel_pull_offloads() {
-	if (skb_is_gso(skb)) {
-		...
-		err = skb_unclone(skb, GFP_ATOMIC);
-		if (unlikely(err))
-			return err;
-		skb_shinfo(skb)->gso_type &= ~(NETIF_F_GSO_ENCAP_ALL >>
-					       NETIF_F_GSO_SHIFT);
-	}
-
-	skb->encapsulation = 0;
-	return 0;
-}
-
-Could the BPF path call iptunnel_pull_offloads() as well, and handle its error
-return?
-
->  		srh_state->reset_ip6cb = true;
+> + * The end_dt6_ip6cb test sends an IPv6 packet with a Hop-by-Hop
+> + * header and an SRH from NS4, and verifies delivery of the inner
+> + * packet to a raw socket in NS5.
+>   */
 >  
-
-[Severity: Medium]
-This is a pre-existing issue, but can the BPF End.DT6 action deliver a
-decapsulated packet to an ordinary local address, outside of a VRF?
-
-Just after this hunk, bpf_lwt_seg6_action() does its lookup with:
-
-	return seg6_lookup_nexthop(skb, NULL, *(int *)param);
-
-seg6_lookup_nexthop() in net/ipv6/seg6_local.c always passes false for
-local_delivery, which has this effect:
-
-net/ipv6/seg6_local.c:seg6_lookup_any_nexthop() {
-	...
-	if (!local_delivery)
-		dev_flags |= IFF_LOOPBACK;
-
-	if (dst && (dst_dev(dst)->flags & dev_flags) && !dst->error) {
-		ip6_rt_put_flags(dst_rt6_info(dst), flags);
-		dst = NULL;
-	}
-	...
-}
-
-ip6_rt_get_dev_rcu() returns the loopback device for local routes unless an L3
-master is involved, so the route is replaced by ip6_blk_hole_entry. If the
-program returns BPF_OK, input_action_end_bpf() repeats the lookup through
-seg6_lookup_nexthop_noref(), which also passes false.
-
-The native input_action_end_dt6() passes true instead. The end_dt6_local
-selftest uses a VRF master, so it would not show this difference.
-
-Commit fd1fef0c453d ("seg6: allow local packet processing for SRv6 End.DT6
-behavior") says that DT* should be able to deliver to local addresses. It kept
-seg6_lookup_nexthop() restrictive for compatibility, mentioning DX6 but not
-the BPF helper.
-
-Is the restriction intended for the BPF helper? If so, could it be documented?
+> +#include <linux/seg6.h>
+> +
+>  #include "network_helpers.h"
+>  #include "test_progs.h"
 
 [Severity: Low]
-This isn't a bug introduced by this patch, but the helper documentation for
-bpf_lwt_seg6_action() does not list SEG6_LOCAL_ACTION_END_DT6.
+Can this include order break the build of
+tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c, and so test_progs, on
+musl?
 
-The list following "*action* can be one of:" in include/uapi/linux/bpf.h has
-only END_X, END_T, END_B6 and END_B6_ENCAP. The copy in
-tools/include/uapi/linux/bpf.h has the same omission.
+<linux/seg6.h> is now the first include, so <linux/in6.h> is processed before
+<netinet/in.h>. For C libraries other than glibc,
+include/uapi/linux/libc-compat.h then falls back to enabling the kernel
+definitions:
 
-The action was added by commit 486cdf21583e ("bpf: add End.DT6 action to
-bpf_lwt_seg6_action helper"), and the helper requires param_len to be
-sizeof(int) for it.
+#ifndef __UAPI_DEF_IN6_ADDR
+#define __UAPI_DEF_IN6_ADDR		1
+#endif
 
-Could both copies gain an END_DT6 entry that mentions the decapsulation and
-has "Type of *param*: **int**"?
+The libc header is reached afterwards through network_helpers.h ->
+<arpa/inet.h> -> <netinet/in.h>, and it defines struct in6_addr, struct
+sockaddr_in6 and struct ipv6_mreq a second time. glibc builds are not
+affected.
+
+Commit 16b795cc5952 ("selftests/bpf: Fix redefinition errors compiling
+lwt_reroute.c") fixed the same errors in a sibling test by including
+<netinet/in.h> before any uapi headers.
+
+Could <linux/seg6.h> be moved below network_helpers.h and test_progs.h, or
+<netinet/in.h> be included first?
+
+[ ... ]
+
+> +static int send_hbh_packet(void)
+> +{
+
+[ ... ]
+
+> +	fd = socket(AF_INET6, SOCK_RAW, IPPROTO_RAW);
+> +	if (!ASSERT_OK_FD(fd, "raw socket"))
+> +		goto out;
+> +	err = setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE,
+> +			 "veth7", sizeof("veth7"));
+> +	if (!ASSERT_OK(err, "bind raw device"))
+> +		goto close_fd;
+
+[ ... ]
+
+> +	dst.sin6_addr = pkt.outer.daddr;
+> +	bytes = sendto(fd, &pkt, len, 0, (struct sockaddr *)&dst, sizeof(dst));
+> +	if (ASSERT_EQ(bytes, len, "send HBH packet"))
+> +		ret = 0;
+
+[Severity: Medium]
+Is veth7 in NS4 guaranteed to have a usable IPv6 source address when
+send_hbh_packet() in
+tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c reaches this sendto()?
+
+setup() adds fb00::78 to veth7 without nodad, and nothing waits for duplicate
+address detection to finish:
+
+	SYS(fail, "ip -n %s%d -6 addr add fb00::%d%d/16 dev veth%d scope link",
+	    NETNS_BASE, ns, local_id, peer_id, local_id);
+
+SO_BINDTODEVICE only selects the device. The source address in pkt.outer does
+not help either, because rawv6_sendmsg() does the route and source lookup
+before it handles the supplied header:
+
+rawv6_sendmsg()
+  ip6_dst_lookup_flow()
+    ip6_dst_lookup_tail()
+      ip6_route_get_saddr()
+        ipv6_dev_get_saddr()
+  rawv6_send_hdrinc()
+
+If the test namespaces inherit use_oif_addrs_only=1 and the veth7 addresses
+are still tentative, ipv6_dev_get_saddr() returns -EADDRNOTAVAIL. The "send
+HBH packet" assertion then fails before End.DT6 is exercised.
+
+With the default use_oif_addrs_only=0, the lookup can fall back to fc42::1 on
+lo in NS4, so the default configuration is not affected.
+
+The patch already uses nodad for the NS5 addresses. Could the same be done for
+fb00::78 on veth7?
+
+[ ... ]
+
+> @@ -158,14 +288,28 @@ void test_lwt_seg6local(void)
+>  	if (!ASSERT_EQ(bytes, sizeof(foobar), "send packet"))
+>  		goto close_client;
+>  
+> +receive:
+>  	/* Verify we received all expected bytes */
+>  	bytes = read(sfd, buf, sizeof(buf));
+> -	if (!ASSERT_EQ(bytes, sizeof(buf), "receive packet"))
+> -		goto close_client;
+> -	ASSERT_STREQ(buf, foobar, "check udp packet");
+> +	if (test == DT6_IP6CB) {
+> +		/* The raw socket may also receive the IPv6 header
+> +		 * if the transport header has not been fixed.
+> +		 */
+> +		if (!ASSERT_TRUE(bytes == sizeof(foobar) ||
+> +				 bytes == sizeof(struct ipv6hdr) + sizeof(foobar),
+> +				 "receive raw packet"))
+> +			goto close_client;
+> +		ASSERT_MEMEQ(buf + bytes - sizeof(foobar), foobar,
+> +			     sizeof(foobar), "check raw payload");
+> +	} else {
+> +		if (!ASSERT_EQ(bytes, sizeof(foobar), "receive packet"))
+> +			goto close_client;
+> +		ASSERT_MEMEQ(buf, foobar, sizeof(foobar), "check udp packet");
+> +	}
+>  
+>  close_client:
+> -	close(cfd);
+> +	if (cfd >= 0)
+> +		close(cfd);
+>  close_server:
+>  	close(sfd);
+>  close_netns:
+
+[Severity: Low]
+This isn't a bug, but the new multi-line comment in run_lwt_seg6local()
+puts its text on the same line as the opening /*. The BPF subsystem,
+including tools/testing/selftests/bpf/, uses the regular kernel
+multi-line comment style for new comments, even in files where older
+comments still use the other form:
+
+		/*
+		 * The raw socket may also receive the IPv6 header
+		 * if the transport header has not been fixed.
+		 */
+
+Could the opening /* be moved to its own line if you respin?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228163024.2263747-0-leegun25%40proton.me
