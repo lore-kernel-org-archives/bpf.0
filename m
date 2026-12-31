@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798749647;
-	b=ON5vNH3AK9KW9Df0jiGwJF0G6WPudituNRpkPaXMNuCqn+ZvmfF/Zhxbl60qoiGyaTot
-	 rWoCjfaO93tkZIfhWRKEBvghRmWISN3MMBXks99TTUWWUvz0/dL9lu7ptxlZQbMJxcOAe
-	 oiB60tzOz6Qy944iIHhp6WonvPqqNTMjT4mlS3nvr3HfLymlNnA3GRQeuAKftkbUi7CcC
-	 YzP0GODwCCKpTYYNU85dRKAmZj3ca+/JnKtchLGzrc18E/zhqwhhf3q/Z3fYfB7Mv5Z6z
-	 i88iElZEOpkcfZ3vnJQywrcGj30tLvXmDgtdVlYYF/Q7u7wxargNkThqCfQhVBU7NHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798749647;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798751641;
+	b=Ms31/6hdF5YiOOaoAunXtn/onPRJpzPp2aXaRPlbn166CVoQYSu2YtL9+nEkU+sw0ZIi
+	 SQk1MbsUnXPWexhK1bUNYKF4MIlz3ZN7tNM91LCC+EJG3mgIlsTg3eOPqG+p2OXLAvHAD
+	 LV49kGvXydvq7iymTKzj+PFhSfXM9wpzNporapbkKJlunnSxkDkRDfizEyoWG6sQ2qWQb
+	 d6OieqOMxjM8yNGr/8oOfPdcDDAPna7BNAnzJb4WbaCNwYqujj0Zym0+MTvZOt1o7n5He
+	 zWi6v0vSugsUZxulrYwAULtJtjydYq3B8asoutkfOO3dFlIOpzEsci5qsFHDuaQIhyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798751641;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gsbDqqIBwR1DWXq6vNiXC4NwyeMdHYAdfuD1pFNRNE4=;
-	b=cKkoqlBxKahcwUsd2SZ4uG6haFmDxwSg7UI2bgRJI5USJY35XgTlyuRIHkDjwXFtwQGQ
-	 lbGt1k6Qvb0kHNrFpfzcUufBQ0VtcQglOKR690ekDs6BEKQOj5hG/bCLICVKlY8WYQYfM
-	 CxACONqPy2/7fxlywScx9QEx+gYYj/ZHjbhlcEZpgVNITz3Nq0DSdgekKnZPxW5xkxuh0
-	 sqRBWhzHXD3GFjZQmHv49cnF66GwgjooAI7hIpIjJnGlMDcJ5ykW1bf9AG9VDM4cbDTNK
-	 h7d/9441V6SkE1ACK7UftSvQznixOzFE3aDQ34CKAB/0a17X9YojoI4t3d1MK1nHn9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=TiDxoKvj;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
+	b=R8CgC4FMKQnDpxMmWDCQpimQLjBBbYSGk2/MMXnFVwyQMuKgTTA5IJoiPRcVuJNlPuYj
+	 KZ8nUEPzQwji/HuejIfXdktI2UYKVLeW6aYKHvPneG+w3FQiEdQUfKlKWPSynMWAD1RlV
+	 iFbNj2FkPljqjJXV3TlzF5T29BhBVNulySRS/r+iZgxJAFto8zovQXBWmL9rEsFXQJRZ0
+	 s+ZNEYoofK0Tu3lgfUWzQygWwF226x2DnF1ZEuyKKk1VVo5lJ9NyVvPcCYQKhIKC2SuKI
+	 gSEc6DFxivEclrHTiLXAritVtPvMGCrdC+f+LC9d/DJWCzv3mnZXBfaheGKcILWjHqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yt4HGvBM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2671C606A683
-	for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 20:40:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2671C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A891606A31F
+	for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 21:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A891606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=TiDxoKvj
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so1179045e9.3
-        for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 12:40:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yt4HGvBM
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso59160575e9.0
+        for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 13:14:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798751640; cv=none;
+        d=google.com; s=arc-20260327;
+        b=o3vyG1KQeAZ3MLbss9ljm5/29Z+gYj4l/NqS9eueTHKP4iqLek2sK55G15WtBvf3tm
+         WaUOGUkv81F68IXTRGUxBXVudKrc7nPYBdfhBgRLZJkPxLxc40Po+t5bnaYHiv7AckLh
+         L+HO7xy+ITqoO41M1bTO8r0o+nI3SSbRNeJqXQSmT5kMoblqSTjwR+IDF4PCZoYlOu/9
+         CCUYO7fQWZqgRNxY06FeNjagubURZrM1CHIQHY7dr7L7AsmSZMAFH+KPH1bU9L8AfnDI
+         rROSVKQ1NlxMLKxlBkcBKdRBGFci6Iql8LKx3KzE1zL9qRJA0klbBUu8DNtGyzFs2JJR
+         sXhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
+        fh=6Xeb2vzEuSFZbmdR4q2UrkF8shBFivf10PjXa5APdnk=;
+        b=HkSSQsuL2cJss/YCgn7Ph/o+7F0oMnPIU9UHgPye5XGm2cb4piE86agIcS4pXifZZc
+         ax2Jgwi2VW48rNYOmKGlINCt8ksJXb8sfZwV04F/VL7Um+8GUo83TXcs3URzw9lTJ7f7
+         LJ9SE3feYpYuPM8nC8ban2AMrM87MDuT1DoCPCxIWjfvqkgX++eJc9Ax8lwGYR1rShqp
+         /rrB/ZysvjM3TyTW5i0Uo+UghoVSfbysJu6lBXc2cZqR0luvDPfu0kqHbMpmAypq/fYq
+         aOiqULiFTtEdkY1p+e4pjaw+uWPQHiiwiVbtBRVqARV4iM1LEgyugS/S4k3qzu/fW0K/
+         ASRQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1798749645; x=1799354445; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798751640; x=1799356440; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gsbDqqIBwR1DWXq6vNiXC4NwyeMdHYAdfuD1pFNRNE4=;
-        b=TiDxoKvjUR1UYllhY/OYXBA0S/lVuqFYh0WKAvBIXR3lbrX8i2HxBeCLPCmmbFgFij
-         DlEregck9n0b42U1N8Wp/gsfcfXo6vxyzsAxL+n4MKdL7zAlljCxiWbZ7ej8h7H6Qndh
-         ci1TeQeb5xrlC89rsPI8uFAUYk1eBudLBz7CqjgGTxQW8Vo1aAcDlfIb2vLGPl6EZ866
-         VzWpfnGwenrh7TfhxXrQ3AtHLV3cqGPY5p2rx9ywnH9Pz6dezzr3lcjAY2z9pa87wWjp
-         Wm1gNJWZWc9dKinPSWy/SaTMIHl/mOTLulWzEcu2Y9cXQ4ziDBGRwsw8oZb6//pjb/es
-         tL2A==
+        bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
+        b=Yt4HGvBMe4G696VOIGcVeD3QwTxAQ2u9be64ZKMC1YZdv/6Qv0cT2iYwIFyPCRIWMT
+         TCtitVgVjvBphK4mYn7BAwuNnbChzSRszrZUtRHRd1F+efcjn5nEsWkXxB1klC/cECuq
+         rxaHay1J7BzNi6ls4IKNZ8SXhSABz3Ar9rpWVyrVQ+cUjfoAnYp6RUQ1pvcq8ZDppOTx
+         gUCdHGRz0puYhSCH7MO4Qf/F+txqjfnteOfXO4HBbPLXoC9trquI7oPDyWZLhNFf6PUD
+         dvRDLsNCJci1zqHJRpX/Kycya3jdCit8lOBmxmcNHeDdaqV3u5r8txOMWGYaKiBQhHuv
+         kCoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798749645; x=1799354445;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gsbDqqIBwR1DWXq6vNiXC4NwyeMdHYAdfuD1pFNRNE4=;
-        b=hkhdMn/h/UCKMJgx3ji7wAfrFXysS5sP45Zu1AE70gJyJMGgHsIe4BieV2vChaWwTE
-         CtZRw9Osz9RK0j94EL3V/iLXLvVSknFqeqUbVT04BU+W8ihbOSznatKGUIcPRYln4NMs
-         RI9eY/DPML0JBQc/CDT+3D7Ybm0osg8qZ680TaC0FrsgYDkZTKCEompAjuqKNTgQfUAv
-         LYNV249MH5IdXgSsaY83II57vUWIYt81YXaA5RjQIzGN+TYOUIbXI9WJU1qQ1ESSlLVQ
-         ALTqbHhxEI8ee66/KHv9ok9nNBBB0CXuxrRqJWaUWGsAeFxXJwgQl+xYgMx8tJ47Xr8b
-         VLXg==
-X-Forwarded-Encrypted: i=1; AL+hErGq+3wThnWMiCgCFxmN3n4hxAz0tg3wxRBEYdOCFvuXET0s5JAfvakF8XuSzeuoVYfjEUo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLEYx91iJ2rIuCQiMKYb9YoPmnKDqOG/0ltEtH8UOR6ENG6VIa
-	9jqkcDr0b0Ja8RRjbdzCfOcet8o8QJFq5c1KkqW/XcYOlVLXErtXO6zdtROXViUVano=
-X-Gm-Gg: AZFdTZcVBA0fev71SHL+P6RnBkXenrTZ+n3ML9/bheIEfAkINRNZ1YiDsYfAqWMiMW1
-	wkJP6Js/tyuWf8zenly7xirXUPyEUl/UPLJ2bmb4MluACrnCFvmyL4QgvckniSKGVnQ8JpftxGt
-	FN1oWK1ORQNydJ6lMdPAwviW1lX0q7CFPXjTjZfAIIXahjzkL8zDONKdx8NMuLoj0D1ShJPEn2B
-	FNwFlLdkyFrSyq0vVybTq3TKqPuHQAI+FRBZfMKWrqG6vmkyZ8Q1Glyc8rXhLqe9p/8s6ondYOH
-	DP4eqY8RKbG75+Nq2OFkucBLxSusupRbjtLHUDCe2MulltiG1wYNmTgtyivGIXJdXKWTQzuhGFG
-	rbwi4Pqxu79nJlonbBpnOeUZCGN2FPoi84wpZniv+Q/w5V/AGrr8Reb2nORGK7yTpStiW7WDuAa
-	MOlgbzWrpL/kdL8gAdHrip6qpFcLBr2lCeWqzXXC4K1uZeS9VHWpzVjuEYF6JvbgYxGtr6gBLXv
-	i5ApM16BAZ2z2w79ewnDNj+QEiG0ZqCU5aIGuLh9KS/GXeGyUT3y8F+SZOo0/zP8UipqiFbk/XV
-	aLyjwYKuClg6m1kOFUpSK3KzdAqTSdsTxOF9nR9j6g3tbwop9Ox95Q0=
-X-Received: by 2002:a05:600c:a00e:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bdcf8be546mr480945485e9.28.1798749645147;
-        Thu, 31 Dec 2026 12:40:45 -0800 (PST)
-Received: from [192.168.0.102] ([109.160.72.185])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm600930165e9.0.2026.12.31.12.40.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 12:40:44 -0800 (PST)
-Message-ID: <30ab1e17-0597-4276-9c9d-935571c2e83d@blackwall.org>
-Date: Thu, 31 Dec 2026 22:40:31 +0200
+        d=1e100.net; s=20260707; t=1798751640; x=1799356440;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Lk+kE8+mf5c6cQ1igkdPSDDEX6Bk7u699K5YfS//qMg=;
+        b=0qqKGjDxMMdXyFtJEu4EaRyI14yY3HXuVpmj+JoaCW7LPTC0MyIppkLGn2sFMDsGy7
+         YQ2cWL5cLuOhJ/+G/Zk+wN8KErgZq51ejQknVPRYEiUT20Of7ekuSta70IUptmCbqk+c
+         OqjI08tOFhoZyviIAGdSGktFgV3hw9KtO1Y3J/1oulceYm6zeybyIopXWEH8Py1MrUNe
+         1E7UV4jTrIWtpit3Vww2o8rgy5W9qexzmqHd8j2WkcNAicR/jfv/ccmG8HaNoFfAbRmG
+         lkQT9SSAfOjON5FEo3rxWrstLIu/Al2EgzKPh8myoXdNPMDDyxvKBHwhsfNk/K7ctoN2
+         tNvQ==
+X-Forwarded-Encrypted: i=1; AL+hErGFW5YG92ztRiBLO5hFIcyXkCOJEYAfqC/wMijxtOAIk2fa27P6a9oqPYPZa8+LyMqAOKs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPx/6WSShoI1zlqsHRaDnZ28SSthTgxDOjiuYn32MECkt14yiv
+	fzZEQf3XK7U1icbb/zWnIco3v4P75cKv9C7YUstbgB0pj+1826g0SPW/8sRk5gfnd0tSPgO4jrk
+	1QdTB+8Lu7yRUm78PiN8C9z2vJ2lV9eI=
+X-Gm-Gg: AZFdTZePxH0EvBH/t7E0K6b1RH3i0rW2FeXZhBg0TETlh1smwLyWVAKP7ktTh8wU3W5
+	LTtC+sOytr68ZD8ql2Fk4XhImtwJdY5Jkn9uqf6zUv2RYkfYhDS9hElC1ptp0O5e7dfuV3PcPhu
+	O/XGXdZZ7DbpNa5lA2mvCvCroeFG4upOTJ2xNyrqtHuA0py8jaI4L8um/x4GJGVIUcVkOezArxx
+	fxlYbyerKcVudvC89aMA60mbxwC8yV4wOcEQ25DhCHGHLmP6qLl3robvBDky8Znk4ysZQbPNMgS
+	dRZVyiPogonBryyXSkdGTOh35KqjcwvpKy3FU8kpe7n2/dnle4mvb/DIhlCgAWNTeLIv9KqDSaR
+	A/FXxHrwTXSn9OfXgJcuyRpKNAQKuwzKEpQE0FivuN2VC12G3fpb1HzkrZd/hLnkk+671In9wAI
+	x16j3d+r8t/5k=
+X-Received: by 2002:a05:600c:a0b:b0:4bd:cdfe:375f with SMTP id
+ 5b1f17b1804b1-4bdcf8b1b59mr471307105e9.21.1798751639474; Thu, 31 Dec 2026
+ 13:13:59 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -92,46 +104,40 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: bridge: orphan a prefetched socket before
- forwarding
-To: Nima Shirzady <shirzady.1934@gmail.com>
-Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- bridge@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org
 References: <20261231153734.410780-1-shirzady.1934@gmail.com>
- <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org>
- <CAPHwvGOKPrLfURF1jOge4Y=r8unWVCfnzmZcKjfDLF1whTN3sw@mail.gmail.com>
-Content-Language: en-US
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <CAPHwvGOKPrLfURF1jOge4Y=r8unWVCfnzmZcKjfDLF1whTN3sw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+ <fdb63dbb-05e3-487a-bc67-eff6766707bb@blackwall.org> <CAPHwvGOKPrLfURF1jOge4Y=r8unWVCfnzmZcKjfDLF1whTN3sw@mail.gmail.com>
+ <30ab1e17-0597-4276-9c9d-935571c2e83d@blackwall.org>
+In-Reply-To: <30ab1e17-0597-4276-9c9d-935571c2e83d@blackwall.org>
+From: Nima Shirzady <shirzady.1934@gmail.com>
+Date: Fri, 1 Jan 2027 00:43:48 +0330
+X-Gm-Features: Aa3M54rHJqKIN_QRccIT_DkitODCKmJzTGnASSTQhrQ3s-nz30-981y1ag01CA8
+Message-ID: <CAPHwvGPzKRy1Rhwb=VTj0gdO72jBB=D11BAF_BmhnvjUrFczLA@mail.gmail.com>
+Subject: Re: [PATCH net] net: bridge: orphan a prefetched socket before forwarding
+To: Nikolay Aleksandrov <razor@blackwall.org>
+Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, bridge@lists.linux.dev, 
+	netdev@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/31/26 18:43, Nima Shirzady wrote:
-> On Thu, Dec 31, 2026 at 7:34 PM Nikolay Aleksandrov <razor@blackwall.org> wrote:
->> No, this is *NOT* a bridge bug! Sprinkling these orphans in various
->> drivers is absolutely the wrong thing to do. BPF sk code has no place
->> in the bridge whatsoever, this must be fixed at the root of the
->> problem, go and fix it in bpf_sk_assign. You can check my bpf sk
->> reference patchset, it can be augmented to fix this too.
-> 
-> Ok, the root fix belongs in bpf_sk_assign, not in the bridge. I'll drop
-> this patch, and I won't send the OvS/macvlan/nft ones either.
-> I'll read your sk reference series. Do you want me to try extending it
-> to cover this case, or are you handling the root fix there?
-> I have a KASAN reproducer for the bridge case. I can test your series
-> against it.
+On Fri, Jan 1, 2027 at 12:10 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+> Feel free to take it over and finish it.
+> Note that you might have to go with a simpler approach and always take a
+> ref in the beginning. Also there are many special cases (e.g. GRO clearing
+> skb->sk) that need to be carefully taken care of.
 
-Feel free to take it over and finish it. I'm between multi-user XDP, covid & flu right now, so
-my hands are full. :) In case you don't want to, I'll pick it up later, but it will take me some time
-to finish my current tasks. Note that you might have to go with a simpler approach and always
-take a ref in the beginning. Also there are many special cases (e.g. GRO clearing skb->sk) that
-need to be carefully taken care of.
-Please let me know how you'd like to proceed.
+Thanks, I'll take it over. Get well soon.
 
-Cheers,
- Nik
+I read your series and 7ae215d23c12. The listener ref was dropped on
+purpose to keep bpf_sk_assign() off the refcount path, so always
+taking a ref reverses that.
+The borrow-then-own way has a lot of escapes to cover: the redirect
+and netkit ones in your series, plus act_mirred ingress and egress,
+the forward path, and the GRO/clone/time-wait/syncookie cases. I think
+it's cleaner to just always take the ref so none of them can be
+missed. The cost is one ref on assigned packets, mostly SYNs to a
+shared listener. If you'd rather keep the no-ref fast path, I'll
+extend your borrow-then-own series to the rest instead.
 
+Which do you prefer? I have a KASAN reproducer for the bridge case to
+test either way.
