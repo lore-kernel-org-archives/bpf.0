@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740974;
-	b=KNCHwTZuatNVzuKaD8gEk7o5djh5nbQhiobF+0eXYAhqc4OyHIzINbgpRDtDA3m8SkyB
-	 TPUMPudeal5L3KxVj1Vy5qEU1rD13xcmBRT/VD2ucpgFzdL2ubikmfOLWagBRKCh8E2Rf
-	 2pth53nx2hNaks9hpupTbz1h1wyIhFOtW88dOMyy4/Xvbw9rLGj5N3/goaY3/5xlLn2w5
-	 waXKaidlFdhIA7pNbUnuBjLRLbmEuplJkuiPy+8Z8N2Jh3KIQjNJGQGGMv3DG0oEDkBII
-	 5wiPySGzK5WBjdzAnNoZ6JRbeKWcRKpmpRtrOSEPqeeRFe28yJMH0dH7ZpaZrYwTRPw==
+	t=1798744857;
+	b=RS4UJ3iSMVXb3SPYp7ZMmSw1USMgZkFKGT2maNTJsV5LGxnyIcUrTgKWfRBDo0+H7hae
+	 yXSuUIz6eqksb33ri6/LEtJGBkp4Wi5IttkIclF0FS/Sw0/CoT0Ie7Zmv2o2Kh0fd6GhL
+	 qFY4B9MHvRFUcHFxDZdpb86L4xQJ5UdBgRPyy+quu9CCOsHPl+Cqh7qNMAnP0qV0Djoyy
+	 TeKtUv00fcXIcdccjqxAUZuzT++nIhXSNH0nJx93rvVPTbyL/gFMZ7JCuxPR4ETNffyGj
+	 cn72MU9QGD01ZtgRDYpp06eBIVHv6G0fiZz/eYvwKJrHLTredudbcVRubqH15BbNE9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798744857;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=KDEAkU8o1bHb+OkND717bjLORwidvl3iQeBv3IlxnQQ=;
-	b=0vvhEGfE1KSSnai6hS/7CLZh6Fs2INecy7X6mOHSAARJwfYxhV0tqf2IT5RFD+dhc3rS
-	 vnGxvA4MKVzzgdgKkdpmCAdyaS/WlUi+vZFvpXW9xn7L4YenxzrO+8Kgl3KPKNxelZ5/q
-	 DOU0xSLKbuHpreENjso7shUuXKX8+Rf+uzvzN4JrDHrxkx8nICF5VGDHss4hHS6ZnJefX
-	 OZIJJBkkf4T4iF80m7bwLVBQj7ZfONYXl0EDEPowDaNT/PN6+gGh37nW7V4JVKH2XrlXZ
-	 Geh2hgP+ZBsy39amPDg4dGklQV8uBRLF/XH6+Gx7Jfl3VduSswoG+HKk37N/texqatQ==
+	bh=DwPfVUjekbrLkZYn2Cj0BT9sbdNqwm8T3BQEKoWYfBk=;
+	b=aPxYz3hWD0jw259LD2kYU4C1NXFdZaYzSRof/pSrvRvfdSz8VPWhqOiTKlcjG5yYnyuC
+	 qEQ5pEYMa6jWe73uQJXApr2h0SZTG9Oi6c16PPcosHBmSCljFsBtH3CgS7/HXsaWVzGa4
+	 solQNVdwTqbRReKwMoW7TDGIo5pQHVwp8GhG1kb8Q7Q9gz18DdwKwNWOmr1FBQYh3Are/
+	 T6uykn1Vn9+TmEQl0gkLwhtLa5G9njM9R0MSkr4Mujq8FE9aod0iPa3135Ehqs8zBUBUq
+	 F0gg/RP1mmZQdm5DQbSfiSxQifYCSktHqvJSvwQa9hvYFu6Y7DGQ0Np/U0y9a1IQETQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PA9U8WrT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7tKr1GR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609FD606A31F;
-	Thu, 31 Dec 2026 18:16:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4528606A31F;
+	Thu, 31 Dec 2026 19:20:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PA9U8WrT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9B0C1F000CA;
-	Thu, 31 Dec 2026 18:16:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7tKr1GR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A11B1F000C4;
+	Thu, 31 Dec 2026 19:20:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798740974;
-	bh=KDEAkU8o1bHb+OkND717bjLORwidvl3iQeBv3IlxnQQ=;
+	s=k20260515; t=1798744857;
+	bh=DwPfVUjekbrLkZYn2Cj0BT9sbdNqwm8T3BQEKoWYfBk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PA9U8WrTDrLA5cdWUe3xiLW449kIGtRBikLKKrNu46CcsB2NmHyDaYxBzrJu6Lg4A
-	 StlEEE4+XQqWoFIf4nEJDooQg0wU7SAYeuTK7VSFFfe1oc3RXGtPbnonpElXHiys+1
-	 GeM9LBJyv6Bv1JHXTgb3W9zZzGih70NABGrXPuTC874EMZOkMKV3oJefU92s4zfV59
-	 uUkQJS7nzpqX5PkC7jGWMIgwnWFrPvn4kPSUfqTrUyD+chDvAtfGb4UJX6BWdI8j3I
-	 +Kg/eEvtgX3UC62yy2LyQH8WISyYPu75pBO8J/6/3pj/8BKCgQgAnmkcSqOhfwPNEk
-	 ckirdHeAos1Nw==
-Date: Thu, 31 Dec 2026 10:16:13 -0800
+	b=N7tKr1GRTY6sKdqhTpX7xz4mP2sxTTN8xRWNOMtj9S8WI7lVddpS/sazcATMDCutc
+	 fFfOqedKuCTISeicESwN3RJq1Uda5ZAU6S9s3qfNAWCalPz6NoZtCbzCr9uVv/aLtJ
+	 1vcX7PPo74JMXBn2xWcWseFvuRCzDkJIdLvEMN6L6rU/A2jNnZOySm8+U4tB5b5x+G
+	 WvYFYHNsDTlqSxtGGiFwGMZBU/dM2uk/guXf4xDjMH0bq6YY11L4n24C+TLuJfSkPi
+	 U/sBNDZDMyEsl2grPfiZk9SDsAD9u5bjfjOiafc6s/Ljiy6sxiOemW1MxAnLPTSU5g
+	 /oV3HzRyflQ4g==
+Date: Thu, 31 Dec 2026 11:20:56 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Nima Shirzady <shirzady.1934@gmail.com>
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, daniel@iogearbox.net, razor@blackwall.org,
- ast@kernel.org, netdev@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH net v2] net/sched: act_mirred: orphan a prefetched
- socket before redirect
-Message-ID: <20261231101613.577133dc@kernel.org>
-In-Reply-To: <179858820929.3116484.14807210341904392001.git-patchwork-notify@kernel.org>
-References: <20261219195947.111145-1-shirzady.1934@gmail.com>
-	<179858820929.3116484.14807210341904392001.git-patchwork-notify@kernel.org>
+To: Xiang Mei <xmei5@asu.edu>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, co+b15c0f113eb02dc8@bugs.sh,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net] net: bound the header offset growth in
+ __skb_vlan_pop()
+Message-ID: <20261231112056.1e77e318@kernel.org>
+In-Reply-To: <20261224200247.3827792-1-xmei5@asu.edu>
+References: <20261224200247.3827792-1-xmei5@asu.edu>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -65,10 +65,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 29 Dec 2026 23:50:09 +0000 patchwork-bot+netdevbpf@kernel.org
-wrote:
-> Here is the summary with links:
->   - [net,v2] net/sched: act_mirred: orphan a prefetched socket before redirect
->     https://git.kernel.org/netdev/net/c/47a06e426ed8
+On Thu, 24 Dec 2026 13:02:47 -0700 Xiang Mei wrote:
+> Each __skb_vlan_pop() advances skb->mac_header by VLAN_HLEN, and nothing
+> bounds the number of pops on one skb: ovs_nla_copy_actions() tracks the
+> MPLS label count and rejects an OVS_ACTION_ATTR_POP_MPLS once it hits
+> zero, but it keeps no such state for OVS_ACTION_ATTR_POP_VLAN.
+> mac_header is 16-bit, so at 65536 it wraps to 0 while skb->data still
+> sits 65536 bytes past skb->head. key_extract() then stores the truncated
+> offset and pushes skb->data back to skb->head, so skb->len covers the
+> uninitialised headroom and an OVS_ACTION_ATTR_USERSPACE upcall copies it
+> to userspace.
 
-Dropping this since Nik is planning to address root cause
+Same comment as 
+https://lore.kernel.org/all/20261228181028.072744b5@kernel.org/
