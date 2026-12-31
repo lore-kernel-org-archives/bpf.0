@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713824;
-	b=gj+M+L5S57fXt6Khgs008hDvarXSpkeSvXN0fTpQ3umlnJ9/7Hra8dB0jEHiLmlxPDJS
-	 GVE6JtIL2Q3f+8QJR9CoWMjpwLCIHhRkd21jfSHgttFYXSSawR9PqKmCmUacJ3cFOXqYz
-	 6hSjpElFGQEFcT1yyE4+a49at7Qf9YwwieD/+LM7VxUKigvGz9+pQXMuUSHK/h6XGxmwo
-	 qKRRzqh25XXh025iIYg0GFFQZt+hHCgJ70w5cWv9s7p8TmYwTu4SoBM53+3KF4FqbGxXI
-	 AQXVq+bWYUewJ21IJ8xnuXW5+9F2870WEvXXv2gWjZkb8bm7Eb21520ypozSwP6LeJA==
+	t=1798713822;
+	b=uUysiNSh00D17DyyOAU+hNuXMZajN19t3gKMqhH1to2RT8EgUQk632rwpdl7IdutTpCv
+	 Z71smHDs/Cv8m3tXURUgpw/vNyNq1qmsU2VpHFakXcq/oco8yS+k7As3wT4dKpNjfwRRK
+	 gyoJ+2ZUwotVVp7MYi6uuALQ9nnZsbffm30PBvfKZ9McrUIQQeyFXsFAJ8dCV8wPAoxn/
+	 5qFOIb63VJhhz2nRlL53GnXzya0UF/nidcW/4i8cTXzRaor0OtWFXpnFjJtlxZfCFaa6V
+	 BT9AY64jfSFX8TY4lZ9w/Ynn7mUgRv/g6pAE2uezbZUfALAYy3lzpsfoa5s1cGKYAcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713822;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=im2TmBk3mJ0ZnZaowBVb/gzZAXhDRmnt8jA78Ni+IxI=;
-	b=gJq7KB1qQHO57Xe9fp2zRbBmmWwbzHg5GLhgIGmDnrfS8TtHQWpcvfhc5SwrZsGbhEJZ
-	 5rQ6BET95exJbP4BZNK3V79wK6ZdbMMi45N8Rt02NhL2HiySqFv7iH9wx/hc76EcfGkpw
-	 shRuMuF5BN+rxoWUq076GZMd2JdV3e5ItF2M4FRp8JbT5vgqVrYDSpJvosEkHOk5ctVDy
-	 qSG2QdMpoq+8oGl0Vz68oWH16DF5fDX29YDVYyrkRuVRfcODsxtgfMcat0ae9YjQKYc8g
-	 IGOpl9QiBfH/JGWXBQyN4gaAMGmocgDJWA6Btw2vB6eBvGXC398ChDuAdKDK5jlo4bQ==
+	bh=zdIgxAkSklc71pfzcwvwnib+Mma9bRK2mESie2IuTHY=;
+	b=v8D+lY0pLRem16R4nCHRTKfIHkDUzpi/FARNl6Vr9WyVRZ6ZYzRKjXN22bhgSQeAi/7b
+	 iwsfSoz9dXffBPZLEcPQsLUf0EiTDV4SJrx6EJj3BHoHXZlthlhtFbkpgGtH9FN9lrEsL
+	 MZLfJfPBxUYJMuJDp/Gjntud11W4FyNRYjGxndmcrDSAf6F/bZhKEggChUQAAkGhBmXf0
+	 AL67cdYqjieEsyJUYEyTgKIaXHNR77qJzyYCgojehKTWfZOmn52fiQw0IpjkgfEM3Mx9F
+	 Wcq3bhGGjWVD2+sjM0LXB+tKX3fdMfR9K+pak02A8ZwiY6OKRBpCXpAGh0lCnruh8kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXRSMuZd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu0xKu8G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1845606A685;
-	Thu, 31 Dec 2026 10:43:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DDC606A69F;
+	Thu, 31 Dec 2026 10:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXRSMuZd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F6271F00936;
-	Thu, 31 Dec 2026 10:43:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu0xKu8G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 290351F000E4;
+	Thu, 31 Dec 2026 10:43:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798713823;
-	bh=im2TmBk3mJ0ZnZaowBVb/gzZAXhDRmnt8jA78Ni+IxI=;
+	s=k20260515; t=1798713821;
+	bh=zdIgxAkSklc71pfzcwvwnib+Mma9bRK2mESie2IuTHY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MXRSMuZdWkXgqVmWEGuAVRuRj5eoPFv2586PKAFIhglcoL4hacDczzU5P+QnUP2Ga
-	 dECsNtm1GxUjlx0SFnV6dKLys+REqo6v6EMM8+kx+A9vjCZgL9N38sj5uDv5is0aI6
-	 d8V1ruiua4ZCeQQeNUFVovUcsdX/o7rBmjFVs/Xfr5m7Mj9LUzW7Pizs4f+TRSKN1T
-	 ukciptUHd4w6HlQ5E6yhmGw2CT17erQIJFQgeIFcS5AQCbHDQqA3ESfElMeDW46s5o
-	 XE+rimovJbzmjI1f1Onyo4XggkwJAMFWOUx2Vxn8ZDjA3nFlEaTMXpSKC9qVmdHVph
-	 CLliMNVtigRMg==
-Subject:
- Re: [PATCH net 2/4] selftests: net: udpgro: do not attach an XDP program
+	b=hu0xKu8GoIdezD/GO6tPWodyBJDiKrptXPpFdDGEifR3a1wsiMDQSXYy1a0skTbO7
+	 Z8c7k5eV3ua0OtO7rIj66pMBNZ+xppvMLpGKLDC4BW5wCELBddIJ0GJQqFeACry90z
+	 H52ahmPuQT9rsZfdLeDy0OD5LhGSo7g5MNE8X+H6r2+UkGOsR73sR7MDBoiuamGoFx
+	 Km/fxnbSZruL1ed5zqGpG9uFCqimTc/iv5sNiGPZLJ3YgDPGRmkDZgIJfjJP8WjRNA
+	 qh1Woh0CiMgSzfWArIjtGnv2HPDTRMPRf34WsisCprvwpmzyqLywdfpbGL7v3UFp/u
+	 z5ammz3zbz+aQ==
+Subject: Re: [PATCH net 1/4] veth: reset a verified checksum when XDP changes
+ the header length
 From: netdev-bot+sashiko@kernel.org
 To: valentin@devling.xyz
 Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrew+netdev@lunn.ch,
@@ -53,11 +53,11 @@ Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, andrew+netdev@lunn.ch,
  eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, song@kernel.org,
  yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
  ihor.solodrai@linux.dev, shuah@kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 31 Dec 2026 10:43:41 +0000
-Message-ID: <179871382184.2435140.926432096527393434@kernel.org>
-In-Reply-To: <20261228224107.3297441-3-valentin@devling.xyz>
-References: <20261228224107.3297441-3-valentin@devling.xyz>
-X-sashiko-severity: Medium
+Date: Thu, 31 Dec 2026 10:43:39 +0000
+Message-ID: <179871381972.2435140.1568587232622044105@kernel.org>
+In-Reply-To: <20261228224107.3297441-2-valentin@devling.xyz>
+References: <20261228224107.3297441-2-valentin@devling.xyz>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: bpf@vger.kernel.org
@@ -73,7 +73,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 (3) · Low: 1 (1)
+Critical: 0 (1) · High: 1 · Medium: 0 (1) · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,212 +81,193 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] udpgro_bench.sh is the third udpgro script that attaches
-  lib/xdp_dummy.bpf.o to veth1, and this patch neither converts it nor…
-- [Low] The commit message does not say that this patch restores lost
-  test coverage.
+- [High] The fix keys the reset in veth_xdp_rcv_skb()
+  (drivers/net/veth.c:902-908) only on the net movement of xdp->data, so…
+- [Low] The changelog justifies the reset with "as bpf_skb_adjust_room()
+  does", but that helper lets the program opt out and XDP does not.
 
 Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but neither
-  udpgro_frglist.sh nor the "UDP GRO fwd perf" benchmark in…
-- [Medium] This problem wasn't introduced by this patch, but the "UDP GRO
-  fwd perf" benchmark in udpgro_fwd.sh can still run without aggregation…
+- [Critical] This problem wasn't introduced by this patch, but
+  veth_convert_skb_to_xdp_buff() (drivers/net/veth.c:803-812) can cause…
 - [Medium] This problem wasn't introduced by this patch, but
-  udpgro_frglist.sh can exit 0 when the receiver got no packets or…
-- [Low] This problem wasn't introduced by this patch, but
-  udpgro_frglist.sh uses IPv6 addresses that do not meet the checksum-…
+  veth_xdp_rcv_skb() (drivers/net/veth.c:902-908) also leaves…
 
 --
 
-selftests: net: udpgro: do not attach an XDP program
+veth: reset a verified checksum when XDP changes the header length
 
-This commit stops attaching the dummy XDP program in udpgro_frglist.sh and
-udpgro_fwd.sh. It turns off the sender's segmentation offload with ethtool
-instead, and enables GRO explicitly in the frag-list test and in the
-"UDP GRO fwd perf" benchmark.
+This commit makes veth_xdp_rcv_skb() clear CHECKSUM_UNNECESSARY when an XDP
+program returns XDP_PASS with a moved packet start. The aim is to stop the
+stack from accepting an unverified inner checksum after the outer header has
+been removed.
 
-> Since commit d7db7775ea2e ("net: veth: do not manipulate GRO when using
-> XDP"), the program only turns off the sender's segmentation offload. Use
-> ethtool for that, and turn GRO on where the scripts need it.
+Link: https://lore.kernel.org/20260721183256.6f49d6e1@kernel.org [1]
 
-[Severity: Low]
-This isn't a bug in the code, but could the message say that this patch
-restores lost test coverage?
-
-Since d7db7775ea2e, udpgro_frglist.sh and the "UDP GRO fwd perf" benchmark in
-udpgro_fwd.sh have been running with GRO off. Commit ba5a6476e386 ("selftests:
-net: veth: test the ability to independently manipulate GRO and XDP") added
-explicit generic-receive-offload lines to the other GRO cases in
-udpgro_fwd.sh, but did not touch these two.
-
-Is it also accurate that the program "only turns off the sender's segmentation
-offload"? An attached program makes veth receive through NAPI as well, as the
-comment in veth_xmit() describes:
-
-	/* The napi pointer is available when an XDP program is
-	 * attached or when GRO is enabled
-	 * Don't bother with napi/GRO if the skb can't be aggregated
-	 */
-	use_napi = rcu_access_pointer(rq->napi) &&
-		   veth_skb_is_eligible_for_gro(dev, rcv, skb);
-
-The "UDP fwd perf" baseline runs before GRO is enabled, so it now takes the
-__netif_rx() path and its numbers are not comparable with earlier runs.
-
-Could the message mention the lost coverage and the changed baseline, and
-carry a Fixes: tag if the scripts should be repaired in stable trees?
-
-> diff --git a/tools/testing/selftests/net/udpgro_frglist.sh b/tools/testing/selftests/net/udpgro_frglist.sh
-> index 9a2cfec1153ec..c2e1c46517224 100755
-> --- a/tools/testing/selftests/net/udpgro_frglist.sh
-> +++ b/tools/testing/selftests/net/udpgro_frglist.sh
-
-[ ... ]
-
-> @@ -37,10 +35,10 @@ run_one() {
->  	ip -netns "${PEER_NS}" addr add dev veth1 192.168.1.1/24
->  	ip -netns "${PEER_NS}" addr add dev veth1 2001:db8::1/64 nodad
->  	ip -netns "${PEER_NS}" link set dev veth1 up
-> -	ip netns exec "${PEER_NS}" ethtool -K veth1 rx-gro-list on
-> +	ip netns exec "${PEER_NS}" ethtool -K veth1 gro on rx-gro-list on
-> +	ethtool -K veth0 tso off tx-udp-segmentation off
-
-[Severity: Medium]
-Should udpgro_bench.sh get the same conversion? Its run_one() still attaches
-the program, and nothing in that script turns GRO on:
-
-	ip -n "${PEER_NS}" link set veth1 xdp object ${BPF_FILE} section xdp
-
-veth_disable_gro() clears NETIF_F_GRO when the link is created, and since
-d7db7775ea2e attaching XDP no longer sets it. This case in run_udp() then runs
-with device GRO off, because -G only sets the UDP_GRO socket option:
-
-	echo "udp gso and gro - over veth touching data"
-	run_in_netns ${args} -S 0 rx -G
-
-The attached program also turns off the sender's segmentation offload, so the
-datagrams are segmented before veth and never merged again.
-
-Could the script use gro on for veth1 and tso off tx-udp-segmentation off for
-veth0, as done here? If it is left out on purpose, could the commit message
-say why?
-
->  
->  
-> -	ip -n "${PEER_NS}" link set veth1 xdp object ${BPF_FILE} section xdp
->  	tc -n "${PEER_NS}" qdisc add dev veth1 clsact
->  	tc -n "${PEER_NS}" filter add dev veth1 ingress prio 4 protocol ipv6 bpf object-file nat6to4.bpf.o section schedcls/ingress6/nat_6  direct-action
+> Reset it when the header length changes, as bpf_skb_adjust_room() does. A
+> header replaced by one of the same length goes unnoticed. Other drivers
+> still have this bug [1], and so does generic XDP.
 
 [Severity: Low]
-This isn't a bug introduced by this patch, and the commit message mentions it,
-but could udpgro_frglist.sh use addresses that meet the checksum-neutrality
-requirement of this program?
+Is the comparison with bpf_skb_adjust_room() complete here? In
+net/core/filter.c, that helper lets the program opt out of the reset:
 
-sched_cls_ingress6_nat_6_prog() in nat6to4.bpf.c rewrites
-2001:db8::2 -> 2001:db8::1 to 192.168.1.2 -> 192.168.1.1 and leaves the
-TCP/UDP checksum alone:
+bpf_skb_adjust_room() {
+    ...
+	if (!ret && !(flags & BPF_F_ADJ_ROOM_NO_CSUM_RESET))
+		__skb_reset_checksum_unnecessary(skb);
+    ...
+}
 
-	// Note that there is no L4 checksum update: we are relying on the checksum neutrality
-	// of the ipv6 address chosen by netd's ClatdController.
+A tc program can then fix the level with bpf_csum_level(). An XDP program has
+no equivalent, since bpf_xdp_adjust_head() has no flags argument and
+bpf_csum_level() only takes an sk_buff.
 
-The folded address sums differ: 0x5b75 for the IPv6 pair and 0x8354 for the
-IPv4 pair.
+With this change, a program that only pops or pushes a VLAN tag and returns
+XDP_PASS also loses CHECKSUM_UNNECESSARY in veth_xdp_rcv_skb()
+(drivers/net/veth.c). The verified L4 checksum is still correct in that case,
+and the stack has to checksum the packet again in software.
 
-With the current setup the packets arrive as CHECKSUM_PARTIAL, so the mismatch
-is not visible. If the checksum is already complete before the translation,
-for example with tx-checksumming off on veth0, wouldn't it be wrong afterwards
-and the packet be dropped?
+Could the changelog mention this cost and the missing opt-out, given that the
+Fixes: tag makes a backport likely?
 
->  	tc -n "${PEER_NS}" filter add dev veth1 egress prio 4 protocol ip bpf object-file nat6to4.bpf.o section schedcls/egress4/snat4 direct-action
+> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+> index 482100bce2374..9dcc723b072ba 100644
+> --- a/drivers/net/veth.c
+> +++ b/drivers/net/veth.c
+> @@ -904,6 +904,8 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
 
-[Severity: Medium]
-This is a pre-existing issue, but can udpgro_frglist.sh, or the
-"UDP GRO fwd perf" benchmark in udpgro_fwd.sh, detect that GRO merged nothing?
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can
+veth_convert_skb_to_xdp_buff() in drivers/net/veth.c, called from
+veth_xdp_rcv_skb(), lead to a use-after-free of page_pool pages?
 
-In udpgro_frglist.sh, run_udp() places -S before the rx separator, so it goes
-to the sender only:
+When the skb needs copying, its new head and fragments come from
+rq->page_pool, but the xdp_buff is set up with &rq->xdp_rxq:
 
-	run_in_netns ${args} -S 0 rx -4 -G
+veth_convert_skb_to_xdp_buff() {
+    ...
+		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
+			goto drop;
+    ...
+	xdp_init_buff(xdp, frame_sz, &rq->xdp_rxq);
+    ...
+}
 
-The receiver gets no expected GSO size (-S), packet length (-l) or packet
-count (-n). do_flush_udp() in udpgso_bench_rx.c then uses plain recv() and
-does not look at the GSO size.
+At that point rq->xdp_rxq.mem.type is still MEM_TYPE_PAGE_SHARED, as
+registered in veth_enable_xdp_range(), or a value left behind by
+veth_xdp_rcv_one().
 
-In udpgro_fwd.sh, run_bench() checks only the two exit codes, while run_test()
-compares packet counters:
+If the program then calls bpf_xdp_adjust_tail() with a shrink that consumes a
+whole fragment, the fragment is released using that type:
 
-	if [ ${rets} -ne 0 ] || [ ${retc} -ne 0 ]; then
+xdp_buff_shrink_tail()
+  xdp_frags_shrink_tail()
+    xdp_buff_shrink_data()
+      __xdp_return(netmem, mem_type, false, zc_frag)
+        page_frag_free()
 
-Both ran with GRO off after d7db7775ea2e without reporting it. Wouldn't they
-still pass if the newly added gro on had no effect?
+page_frag_free() in mm/page_frag_cache.c only looks at the page refcount:
 
-> @@ -84,11 +82,6 @@ run_all() {
->  	run_udp "${ipv6_args}"
->  }
+	if (unlikely(put_page_testzero(page)))
+		free_frozen_pages(page, compound_order(page));
 
-[Severity: Medium]
-[ ... ]
+This bypasses pp_ref_count and the inflight accounting of the pool. If the
+fragment was sub-allocated by page_pool_alloc_frag_netmem(), pool->frag_page
+and any other live fragments still point to the freed page.
 
-[Severity: Medium]
-This is a pre-existing issue, but can udpgro_frglist.sh exit 0 when the
-receiver got no packets or failed its data check?
+Should mem.type describe the page_pool memory before bpf_prog_run_xdp() is
+called on the converted skb?
 
-run_one() starts the receiver in the background and never waits for it, so the
-result is the exit status of the sender:
-
-	ip netns exec "${PEER_NS}" ./udpgso_bench_rx ${rx_args} -r &
-
-	wait_local_port_listen "${PEER_NS}" 8000 udp
-	./udpgso_bench_tx ${tx_args}
-
-The status of the tc filter commands in run_one() is not checked either.
-
-run_udp() and run_all() do not accumulate statuses, so only the last
-run_in_netns call decides the exit code of the script.
-
-Could run_one() collect the receiver's status, and the callers keep any
-earlier failure?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/udpgro_fwd.sh b/tools/testing/selftests/net/udpgro_fwd.sh
-> index 9b722c1e4b0fe..bdd8ab24b1e72 100755
-> --- a/tools/testing/selftests/net/udpgro_fwd.sh
-> +++ b/tools/testing/selftests/net/udpgro_fwd.sh
-
-[ ... ]
-
-> @@ -270,6 +269,7 @@ for family in 4 6; do
->  
->  	create_ns
->  	run_bench "UDP fwd perf" $BM_NET$DST
-> +	ip netns exec $NS_DST ethtool -K veth$DST generic-receive-offload on
->  	ip netns exec $NS_DST ethtool -K veth$DST rx-udp-gro-forwarding on
->  	run_bench "UDP GRO fwd perf" $BM_NET$DST
+>  		__skb_push(skb, off);
+>  	else if (off < 0)
+>  		__skb_pull(skb, -off);
 
 [Severity: Medium]
-This isn't a bug introduced by this patch, but can the "UDP GRO fwd perf"
-benchmark still run without aggregation after GRO is turned on here?
+This is a pre-existing issue, but does veth_xdp_rcv_skb() in
+drivers/net/veth.c also leave skb->csum stale for CHECKSUM_COMPLETE packets
+when bpf_xdp_adjust_head() moves the packet start?
 
-If a UDP encapsulation socket (for example VXLAN) is active on the machine, in
-any network namespace, udp4_gro_receive() and udp6_gro_receive() look up the
-destination socket:
+The head is moved with bare __skb_push() and __skb_pull(), and the helper
+added below only handles one state:
 
-	if (static_branch_unlikely(&udp_encap_needed_key))
-		sk = udp4_gro_lookup_skb(skb, uh->source, uh->dest);
+__skb_reset_checksum_unnecessary() {
+	if (skb->ip_summed == CHECKSUM_UNNECESSARY) {
+		skb->ip_summed = CHECKSUM_NONE;
+		skb->csum_level = 0;
+	}
+}
 
-The benchmark sends directly to $BM_NET$DST, so the lookup finds
-udpgso_bench_rx, which run_bench() starts without -G. udp_gro_receive() then
-does not use NETIF_F_GRO_UDP_FWD, because that needs !sk:
+So skb->csum still covers the removed bytes, or lacks the added ones.
 
-	if ((!sk && (skb->dev->features & NETIF_F_GRO_UDP_FWD)) ||
-	    (sk && udp_test_bit(GRO_ENABLED, sk)) || NAPI_GRO_CB(skb)->is_flist)
-		return call_gro_receive(udp_gro_receive_segment, head, skb);
+One way to get here is a CHECKSUM_COMPLETE skb that a tc ingress program
+redirects to veth, where the XDP program strips UDP + VXLAN + inner Ethernet
+and returns XDP_PASS. If the removed bytes don't sum to zero, a valid inner
+packet fails the fast check. The software recomputation then succeeds, and
+netdev_rx_csum_fault() reports a false "hw csum failure".
 
-The "GRO fwd" functional test avoids this with DNAT to a separate address
-("use NAT to circumvent GRO FWD check"). Could the benchmark do the same?
+bpf_skb_adjust_room() avoids this on shrink, because bpf_skb_generic_pop()
+calls skb_postpull_rcsum(). The mlx5 driver disables CHECKSUM_COMPLETE while
+XDP is attached.
 
->  	cleanup
+At this patch, CHECKSUM_PARTIAL has a similar gap when csum_start lies in the
+removed header. The later patch "veth: turn off the peer's checksum offload
+while XDP is attached" resolves that part, but the CHECKSUM_COMPLETE handling
+is unchanged at the end of the series.
+
+Could CHECKSUM_COMPLETE be adjusted or cleared here as well?
+
+> +	if (off)
+> +		__skb_reset_checksum_unnecessary(skb);
+
+[Severity: High]
+Is the net movement of xdp->data enough to detect a removed outer header in
+veth_xdp_rcv_skb() (drivers/net/veth.c)? There seem to be two ways for an XDP
+program to remove one, return XDP_PASS and still have off == 0.
+
+In the first, the program replaces the outer header with one of the same
+length that has no L4 checksum of its own, for example IPv4 + UDP (28 bytes)
+with IPv4 + GRE with a key (28 bytes). The changelog mentions the same-length
+case.
+
+In the second, the program copies the inner packet forward over the outer
+header and trims the end with bpf_xdp_adjust_tail(-N). The packet is shorter,
+but xdp->data has not moved. The changelog doesn't mention this case.
+
+The length change is seen further down in veth_xdp_rcv_skb(), but the
+checksum state isn't touched there:
+
+	off = xdp->data_end - orig_data_end;
+	if (off != 0) {
+		skb_set_tail_pointer(skb, xdp->data_end - xdp->data);
+		skb->len += off; /* positive on grow, negative on shrink */
+	}
+
+The same applies to fragment length changes, which are picked up through
+xdp_frags_size.
+
+In both cases the CHECKSUM_UNNECESSARY mark set for the outer UDP checksum
+survives and is consumed by the inner L4 header:
+
+__skb_checksum_validate_needed() {
+	if (skb_csum_unnecessary(skb) || (zero_okay && !check)) {
+		skb->csum_valid = 1;
+		__skb_decr_checksum_unnecessary(skb);
+		return false;
+	}
+    ...
+}
+
+Doesn't the stack then accept an inner checksum that nobody verified, which
+is the failure described in the changelog?
+
+This code is the same at the end of the series, and the later patch "veth:
+turn off the peer's checksum offload while XDP is attached" itself says that
+a same-length replacement on a second veth, after GRO, hides a wrong inner
+checksum.
+
+Would it work to also reset when the tail or fragment length changes for the
+second case, and to use a reset that doesn't depend on off for the first,
+at the cost of more software checksumming?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228224107.3297441-1-valentin%40devling.xyz
