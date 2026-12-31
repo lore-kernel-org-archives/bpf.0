@@ -1,60 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739151;
-	b=d9Q8erEAZkSNfierkwGuvSnBdoeAC7unPDhxBxeZa8WiCcrniBvgHaxsEHchhFu7t5GD
-	 8lpjXnMbxD58JRTuK2kKtFiFC6ChLgI18+NTWEvcJdoz70nSsQjnjohnEd9y3dWfO/oih
-	 +tFUpcyCf/DfBENT/tTTnT31yzaV2zhv7yL4NJm10D2/KGE/T9n4/YLGcQ6SVbZbua4gA
-	 2LunAnxaAtlCVZqIWaXip6/TjlYhb4duxC7lTHaST9gU3wcepkjRFK79/pP0Hr9w/3STT
-	 cIeGr5kN4VZPfjStYU0gMBT5RObtov9pMRruRx6xluBISuRG7l8JMFYNsg0zIsSw+OA==
+	t=1798739202;
+	b=mLGHt+5vRTdGLPYDpgpkTT21swwxfcm30z4ZxYMBsHL1Q10oQXJ+AH0JQ7zd1RTyOVg9
+	 SAxoMBrxCydurLDGKu0i0G8YG4X2dWEqH6kjr2kB97zerY2mwEQD2GauDnUG8H4zh6Wn5
+	 NrPvlMISNEAjhpSYOtLVt991/VsPXPIUPbUT8sumiDyDBsXXuZURUGmveH625srDIxF0f
+	 ZIr942n9GmZift7NcUZMaq90ZqYolIZESln6qq30tNX9qjyrKJLNzbtwcz+T/VJIu7L8B
+	 YY8D55tVsNkDPtzBj9oTqYzWZ7bU4JAHn6RqBSxhJPvF5eyuNrv9RL6UIUKQhvUKAdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739151;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oRobFvcAiwurvLYz0l6rqO38AmwgnIzxdNMtbQbF+tk=;
-	b=PxesyrzW7Mk73L0703HtqqYVGA92F8w6hJciUgMZKG6i42MMGXRmZxb+hlFXspWpWiFK
-	 HJNWmdLW4xonFPAla4rE79dXy5CmsbRCdXY8uL41kYAE6UReiZPyDKb03JYlo6299I1pl
-	 fQv6ggq+WVRWBvtAY0sQdXq8Y/6aZMB3+R83478tIMxve7UGVzqC4e7fL4GdfAuqcDNe7
-	 rsNSlOUaLaHa4l8mrAHIpuw7SObzIMelMMSxamunj9ujKIFMryBiPhhQh2GZ1tWk/R+/w
-	 o9gthOxTg9y6X/C7snbcHdr6OwaFFfBrt+TYMTTXmpxeNL0x7EX73uOt7aOb00Oj8gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739202;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EMPjvkxmPNg5nUXebjQQ/pOVltu43f1VY0MISjBujvw=;
+	b=fnE+FZjsJYZaAZx7ibJu8c+K14F0/MHxviahBcLs946aX9LPwB+mB8+OlRG4qNsC+sAz
+	 0ipAEH8xcffITtN8qbxazyIjJq0iyVgAUZErDEUvfUtkJZ1+V7URMrQ3X14KN433AymxQ
+	 MzSzuccIQGcU+AahVNl6IvJSbhqbYUKc/MkLaNYJyWLtZDS4n+jQCrl3LbeL1kY90gHM4
+	 2QDczM3tf8Bo9HhHvv5xSmbJuaoHYLquQpuC47Gx7N00DBmUIDmWFa81eyoBqZNyfLlrQ
+	 91S1QQUyYq3klQ2TuYT5i1JmwjgqcdREIzIOBQ14tZqwA8Ct4wpiyz4vU+LjRJZIUiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6Gm50bP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ib68i52v;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D248D606A31F;
-	Thu, 31 Dec 2026 17:45:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12006606A31F
+	for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 17:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12006606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6Gm50bP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FF2F1F000C4;
-	Thu, 31 Dec 2026 17:45:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798739151;
-	bh=oRobFvcAiwurvLYz0l6rqO38AmwgnIzxdNMtbQbF+tk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k6Gm50bPt1qi7Lug3nPuHc2KQsRKo5kaHq920E82QsAg0b6JD3mOymxQ9AWWTyhmc
-	 fyBIcVxpSuMLdqaSHKg6/+1ewGHISI7zyhRo4bO2GkX7pA2AiiGMAH6RWJOWZTz9/E
-	 v7JfY7n3GBpFRIcpypBuOBIdAnLmYHV4GckFwFMCz6sIFcAMUcFCUSdLZiXDEzVNrd
-	 wLak3RdklOQ+8ewObQp00Z36tBKWspPXqS1tqpDJGkj1wf459fDj6I5Gk10z3zwbnS
-	 IP2x/6yTrBF+C0fTTfHXRnKI6KV9hyR5O4pW9TzHrPA99RToG3NJXhUN8y+4ram442
-	 4XaURcmlacxIQ==
-Subject:
- Re: [PATCH net v2] net: gro: do not inflate truesize of socket-owned skbs
-From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, netdev@vger.kernel.org, bpf@vger.kernel.org
-Date: Thu, 31 Dec 2026 17:45:50 +0000
-Message-ID: <179873915018.2435140.7396886698341555945@kernel.org>
-In-Reply-To: <20261229-gro-truesize-v2-1-b507997b07dc@jamessawyer.co.uk>
-References: <20261229-gro-truesize-v2-1-b507997b07dc@jamessawyer.co.uk>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ib68i52v
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso70680025e9.3
+        for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 09:46:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798739200; x=1799344000; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EMPjvkxmPNg5nUXebjQQ/pOVltu43f1VY0MISjBujvw=;
+        b=Ib68i52vyr4abuAfCfZHSujb7txwwhmJg+ibn1eNgs/MIbO7C56TOD/O0QFRuPrEgc
+         u6sIa+IUeLPwabg0X/TFptlXWppzPSJXSfUkXWLHx2n1fP5ogmuqv92SRNeRs3ogigcR
+         Q8PYZxbJ+EtwfTVnwdJuhO/EoP8DtNql4mrdAKiaH0Qaf5Hyqx5ouMDjSqvnSEMiQkYA
+         pZelK3EuwECvTBRGqbllNtaXSd5n0jogVPENczDvTSJUwlJwaSN1nBriXY/JpULiucd7
+         rK00x4Ny2ywTdiCrmw3rtZhujhaycppQUqNO9gRAR3rAnOkLPjvF87TV4kLBIavOFNXR
+         zJ7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798739200; x=1799344000;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EMPjvkxmPNg5nUXebjQQ/pOVltu43f1VY0MISjBujvw=;
+        b=KnYRGEmB8JvV3f0EyA8sjJaVNwATBEPG67l92dgTQ/QXVXuvSb8QRHl4WRSRX/xAqm
+         LS7IirLDO6UKZaVKP+uCFTCPoH7z4OYQ7NL9O6o15dPiYkWPfeQa7b1rc0nFAm0wsPxF
+         gphawoa3a/PqmfjNUdDirb7ksaOwGbnb3WJUzcAUkR8wZ0a9gGpIpH2gvMXJ3dL4RE3h
+         NCJTewH4k3Vbiu+5NBTeccelutXEqCAB+kVLX5CO2T/jWeOM/7twR3GafpHrQH7oM+nD
+         yRcP4wHXFYSvlYcHUuw+IrnYZTNkBvwEmcl/d80ow9qltGlZmS/ip4VoOoX0jmQMSKZo
+         JAEA==
+X-Forwarded-Encrypted: i=1; AL+hErFEL/U3z4+2+Nsdb8qN+mXAMW94KxhzjGj/9CoVGyvhEJR9jKeFWgjHNxc786/Oi+n+m3c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDcle0A2ho2kJo20h63zOqhlUQ890ZSTNJlrwe9nJT4z/PEkwN
+	NaQ2fX6lU1cigY0ZHFiZa+d2eJsKCcCHkLCkbi/0KaOE4EDcHsRitWLx
+X-Gm-Gg: AZFdTZfnYY8Fw1i82PSaZzptI9p2WtNprtZ92DrSGeaKeJcsS5VcUEJ26sJQsqwizVH
+	HLqtIaxAWoeNXmXg3i3YwjgIfTlqdL7IStr32+gj8ad1uUvbHak7iyj46Fn3fxsjUGJZJ+S65Cq
+	W7razB5f4d9aj+cNRhy5HgHrCCeivTjlZggLEVL1rZVYucz+vBcNA000pQ/V+XWrmRS2n8ku93s
+	MzAblQxDKtoS2nGNnzliZp2QtqJOKYjceXStN+ydd0YTP4JIxH7W1GgxWEkSQanVKBDngtMmwad
+	nKlmEzK2BHnuXQUuD4qL3t3MunPh+eGLjIIqP//m7v4GnU03iCiYvN7VBTmnmlUma7MYy33YAE4
+	ZJeoF0oveCRs/8RgpNpfLdXzSRBkRUugijRv5QFyCDKVUR7XFCbh1yUz33S2a7HosuGi1qNeCrN
+	bPRuWRVvBrRUNYHlIbLQYO9vY0JQpR4HYTkdFqfJdaZXC4AjCBd6dwaTm3ML78C7lcKl6JhOUx2
+	bDR6WQDuzFiOGZ/fxrvBiFI/suNuPfVoUwbxmsWsWUQu1LKs8OmiXR+A7hCAMdIlEO9HdB21+iY
+	O6gnah3418DUMps+LPZxReDRPtTya9c+UArl+NOqSC1swX9/LocU5t8VIsimYWs+jfeeS9vCds8
+	rnUQtAg==
+X-Received: by 2002:a05:600c:1d01:b0:4bc:39de:955 with SMTP id 5b1f17b1804b1-4bdcf8d6685mr494757745e9.23.1798739200338;
+        Thu, 31 Dec 2026 09:46:40 -0800 (PST)
+Received: from [192.168.18.21] ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm73469932f8f.21.2026.12.31.09.46.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 09:46:40 -0800 (PST)
+Message-ID: <c7506ae2-85fd-48a0-beb6-528065850fc3@gmail.com>
+Date: Thu, 31 Dec 2026 20:46:37 +0300
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,185 +93,109 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 1/2] virtio_net: do not count XDP queues without
+ VIRTIO_NET_F_MQ
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stanislav Fomichev
+ <sdf@fomichev.me>, Andrew Melnychenko <andrew@daynix.com>,
+ netdev@vger.kernel.org, virtualization@lists.linux.dev, bpf@vger.kernel.org,
+ Dust Li <dust.li@linux.alibaba.com>
+References: <20261229175058.577998-1-omermetekaya0@gmail.com>
+ <20261229175058.577998-2-omermetekaya0@gmail.com>
+ <OS3PR01MB1025123589AF82B6503B4D6E9E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Language: en-US
+From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
+In-Reply-To: <OS3PR01MB1025123589AF82B6503B4D6E9E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [High] The fix is incomplete.
-- [Low] The author knows that the skb_try_coalesce() 'delta < len'
-  warning stays reachable after this patch, but says so only below the…
-- [Low] The debug output quoted in the changelog (truesize=37760
-  new_truesize=65792 skb_end_offset=65216) does not match the packet it…
-
---
-
-net: gro: do not inflate truesize of socket-owned skbs
-
-This commit makes skb_gro_receive() fall back to the frag_list merge path
-when the truesize of an incoming skb does not cover both its head and its
-payload. This can happen when GRO pulls headers into the head of a
-socket-owned skb, because pskb_expand_head() does not update truesize in that
-case. The change avoids a delta_truesize wrap and the resulting sk_wmem_alloc
-underflow.
-
-> net: gro: do not inflate truesize of socket-owned skbs
-
-[ ... ]
-
-> socket. An IPv6 packet carrying a few KB of extension headers, sent
-> from an AF_PACKET socket with a 14 byte linear part over a veth with
-> GRO enabled and a jumbo MTU, gets its extension headers pulled by
-> ipv6_gro_pull_exthdrs() and hits this. A debug print in this branch
-> showed, at MTU 65535:
+On 12/31/26 18:30, Jiaming Fan wrote:
+>> A device can offer VIRTIO_NET_F_RSS and several queue pairs without
+>> VIRTIO_NET_F_MQ. virtnet_set_queues() then returns 0 without changing
+>> curr_queue_pairs, but virtnet_xdp_set() still sets xdp_queue_pairs.
+>>
+>> is_xdp_raw_buffer_queue() then takes regular send queues for XDP queues.
+>> They are not cleaned from the RX NAPI and stall: attaching XDP and sending
+>> regular traffic triggers the netdev watchdog on queue 0. The next patch
+>> selects the XDP send queue by xdp_queue_pairs and would then also skip the
+>> tx lock or index sq[] out of bounds.
+>>
+>> Share the regular queues if the number of queues cannot be changed.
+>>
+>> Pointed out by Jiaming Fan and Sashiko in review. 
 > 
->         truesize=37760 new_truesize=65792 skb_end_offset=65216
+> hmmm... What I mean is, that virtnet_set_queues() finds there is no MQ, does nothing, but returns 0.
+> 
+> Maybe this is the root cause, right ?
+> 
+Right, the root cause is in virtnet_set_queues(), I can reproduce
+the ethtool -L problem too: it returns 0, but only 2 queue pairs are used.
+> Why don't we fix it there?
+> 
+> And even v2 applied, on a mq=off,rss=on, ethtool -L has the same problem
+> 
+> eg.
+> - ethtool -L eth0 combined 8 // succeeds
+> - ethtool -l eth0 // combined is still 2
+> 
 
-[Severity: Low]
-This isn't a bug in the code, but do these numbers match the packet described
-just above them?
+will send v3, thanks.
 
-A skb_end_offset of 65216 is a 64K kmalloc head minus skb_shared_info. For
-__pskb_pull_tail() and pskb_expand_head() to pick that bucket, more than about
-32 KB has to sit between skb->head and the end of the pulled headers, which is
-well beyond a few KB of extension headers.
+>> Reproduced in QEMU with
+>> mq=off,rss=on, 8 queue pairs and 2 CPUs under XDP_TX, XDP_REDIRECT and
+>> regular TX load: the watchdog fires without this patch and stays quiet
+>> with it.
+>>
+>> Fixes: c7114b1249fa ("drivers/net/virtio_net: Added basic RSS support.")
+>> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+>> ---
+>> New in v2.
+>>
+>>  drivers/net/virtio_net.c |   10 +++++++---
+>>  1 file changed, 7 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+>> index 5eef2c3159..8c805c1f3f 100644
+>> --- a/drivers/net/virtio_net.c
+>> +++ b/drivers/net/virtio_net.c
+>> @@ -6110,7 +6110,7 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+>>  	unsigned int max_sz = PAGE_SIZE - room - ETH_HLEN;
+>>  	struct virtnet_info *vi = netdev_priv(dev);
+>>  	struct bpf_prog *old_prog;
+>> -	u16 xdp_qp = 0, curr_qp;
+>> +	u16 xdp_qp = 0, curr_qp, max_qp;
+>>  	int i, err;
+>>  
+>>  	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
+>> @@ -6140,10 +6140,14 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+>>  	if (prog)
+>>  		xdp_qp = nr_cpu_ids;
+>>  
+>> +	/* virtnet_set_queues() cannot add queues without VIRTIO_NET_F_MQ */
+>> +	max_qp = virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ) ?
+>> +		 vi->max_queue_pairs : curr_qp;
+>> +
+>>  	/* XDP requires extra queues for XDP_TX */
+>> -	if (curr_qp + xdp_qp > vi->max_queue_pairs) {
+>> +	if (curr_qp + xdp_qp > max_qp) {
+>>  		netdev_warn_once(dev, "XDP request %i queues but max is %i. XDP_TX and XDP_REDIRECT will operate in a slower locked tx mode.\n",
+>> -				 curr_qp + xdp_qp, vi->max_queue_pairs);
+>> +				 curr_qp + xdp_qp, max_qp);
+>>  		xdp_qp = 0;
+>>  	}
+>>  
+>> -- 
+>> 2.43.0
+>>
 
-A single extension header chain also can't get there on this tree, since
-net/ipv6/ip6_offload.c:ipv6_gro_pull_exthdrs() stops after 12 headers of at
-most 2048 bytes each, or 24576 bytes in total:
-
-	if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
-		break;
-
-Were these values taken on a kernel without that limit, or with nested
-encapsulation? Could the changelog name the kernel and packet layout used, or
-quote values from the current tree?
-
-[ ... ]
-
-> 7.0.0-48-generic kernel as root. With this patch the reproducer gives no
-> refcount warning and no KASAN report, TCP trains of such packets no
-> longer trigger the skb_try_coalesce() warning, and a GRO fuzzer still
-> sees aggregation with all stream data verified. A reproducer is available
-> to the maintainers on request.
-
-[Severity: Low]
-This isn't a bug in the code, but should the commit message also record that
-the skb_try_coalesce() warning can still be reached after this patch?
-
-The note below the --- line says that a single packet whose headers GRO pulls
-while a socket still owns it keeps a truesize that is too small, and that TCP
-then still triggers the delta < len warning, with or without this patch.
-
-That text is dropped when the patch is applied. What stays in git history
-mentions the warning only as resolved, and doesn't say that the underlying
-behaviour in net/core/skbuff.c:pskb_expand_head() is unchanged:
-
-	if (!skb->sk || skb->destructor == sock_edemux)
-		skb->truesize += size - osize;
-
-Could the remaining limitation and its cause be moved into the commit message
-body, so that stable backporters can see it?
-
-> diff --git a/net/core/gro.c b/net/core/gro.c
-> index c093fe388dfe8..a529d2dbec940 100644
-> --- a/net/core/gro.c
-> +++ b/net/core/gro.c
-> @@ -135,6 +135,16 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
->  		if (nr_frags > MAX_SKB_FRAGS)
->  			goto merge;
->  
-> +		/* all fragments truesize : remove (head size + sk_buff) */
-> +		new_truesize = SKB_TRUESIZE(skb_end_offset(skb));
-> +
-> +		/* pskb_expand_head() does not grow the truesize of a socket-owned
-> +		 * skb, so what is left for the frags can be less than their size,
-> +		 * or even negative. Keep the skb and its whole charge then.
-> +		 */
-> +		if (unlikely(skb->truesize < new_truesize + len))
-> +			goto merge;
-> +
-
-[Severity: High]
-Can the aggregate still end up undercharged when the held packet p, rather
-than the incoming skb, is the one whose head was enlarged by the GRO header
-pull?
-
-This check in net/core/gro.c:skb_gro_receive() only looks at the charge of the
-incoming skb. If p already has a truesize that is too small, a correctly
-charged follow-up skb passes the check and its frags are spliced into p. Then
-truesize and len grow together:
-
-	p->truesize += delta_truesize;
-	p->len += len;
-
-so the existing deficit in p can carry over to the aggregate.
-
-A mixed train from one AF_PACKET socket over veth looks like it can do this,
-because net/packet/af_packet.c:packet_snd() takes the linear size from each
-send:
-
-	linear = __virtio16_to_cpu(vio_le(), vnet_hdr.hdr_len);
-	linear = max(linear, min_t(int, len, hard_header_len));
-
-first segment, 14 byte linear part:
-  ipv6_gro_pull_exthdrs()
-    __pskb_pull_tail()
-      pskb_expand_head()
-        head grows, truesize is not updated
-  dev_gro_receive() holds it as p
-
-second segment, hdr_len covering exactly all headers:
-  skb_gro_receive()
-    skb->truesize covers head and payload, so no goto merge
-    frags are moved into p
-
-For example, with 4K pages, four 2048 byte extension headers and a 20 byte TCP
-header, the head of p lands in the 16K bucket and SKB_TRUESIZE(head) is 16640.
-The charge for p is then short by at least about 3.3 KB. If the second payload
-is a multiple of the page size, that deficit is unchanged after the merge.
-
-The resulting aggregate has no frag_list, so the early return for frag_list
-skbs in net/core/skbuff.c:skb_try_coalesce() doesn't apply. Once TCP has
-pulled its header, would tcp_try_coalesce() reach this warning?
-
-	delta = from->truesize - SKB_TRUESIZE(skb_end_offset(from));
-	...
-	if (WARN_ON_ONCE(delta < 0 || delta < len))
-		return false;
-
-The commit message describes this symptom as part of what is being addressed,
-and the note below the --- line says that only packets GRO does not merge
-remain affected. It looks like merged packets can be affected too, and that an
-unprivileged user could trigger this from a user namespace. This comes from
-reading the code and was not reproduced at runtime.
-
-Would it work to charge the head growth to the socket where GRO pulls the
-headers, as net/core/skbuff.c:skb_expand_head() already does for wmem-owned
-skbs?
-
-	if (sk && is_skb_wmem(skb)) {
-		delta = skb_end_offset(skb) - osize;
-		refcount_add(delta, &sk->sk_wmem_alloc);
-		skb->truesize += delta;
-	}
-
-That would cover p, the incoming skb and the single packet case, and the check
-added here might then no longer be needed.
-
->  		offset -= headlen;
->  		pinfo->nr_frags = nr_frags;
->  		skbinfo->nr_frags = 0;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229-gro-truesize-v2-1-b507997b07dc%40jamessawyer.co.uk
