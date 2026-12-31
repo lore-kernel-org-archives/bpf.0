@@ -1,60 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798689217;
-	b=OH+DoLrz1Shap76kdd9a/uS25CMQStgd74oq8pTzOFcZSeddh5V2ThJjI/85CgZVka0U
-	 r24ef6An+oMtLPjZtX8TdZMv7/8I7lUTxKR6PdCs9i6ilJk4aFmNvzSUC6tlooLurj6XZ
-	 jCKWIkXQOGtREmITOibaCvaWQIq1pDWeF45YFhnTRIqj1AN3CE53vWkfEIsbsBs+IAaNF
-	 vtMu1cRFbJZoXvviXVFkzKPv7uf5yTne1gpFMMErscX+2uz3tV1H2/r27zmAzmgCRtFHc
-	 H0F7wJ0tXmgepnUvixV95Ta/eh8V71bJGpztW+SFjBkUuffBzj3PAMZWk0Vfnxg8dAQ==
+	t=1798690351;
+	b=bXqhOS+OScxcOYZpiX7T93BzTWOZp6JobKjBl8Smrhbg6TcoJySaGBSNsBFnDjqQ3rl6
+	 0gEK1qQBK1PJNQJXbDdjBscqG5jE6dWvzEBrTvYnRurbKfESjHHpIAY2y9AYOCUXE1fSE
+	 1U5hmJV0KBoE5jgyvdmd5kQNguRLTGFyKMRmKUwynAQ40DASErZ6LQAqs43nw0VeEu4kT
+	 UfvhVkt+D8SCpTVCJj6Y5fKQvPoxIdykNkBrk7NDLkvMQw+IVNNfhqi4S3vTeCUkwZLgr
+	 1X+4IHAs7TXYinT1FzlteUbkZ6esPdmO9APv7QuNGBrEFoXbN2Ac9XaaVmkfFxdAo4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798689217;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cjpJgU7ouBXsBNTHddlexoAM088harTJpRB2cwFDj24=;
-	b=F+juAcx8TMzAbI19dhnJ7HPucokhQbi19PAu//nkVixpHHZgkwB3O403SW6DyyFBKhqw
-	 3Hj/d6h2KRLkUmkCKL9S+fKpTPpBofhuQ5YXDo2jA1Nypeza4EW+GKg89L3cppe3wQcjX
-	 f7coA/R7nhOl70+Q3ejbADGDZY3PqMfT3bIWBRzoiZlBeGv5SFFHA4IMsJ2CgkO2hRfmi
-	 n+bJiNplSqi1GY6lG+4H2xTeS7PmrqqsXglSLsVmcpMumArwrs/l614ItM/HjWmwOK3EE
-	 gdwAcEqoVh14ApmimcE6VUcM72JqF+FNGzziMGgtiwxcZIgkYKX5xJ8UtpsbZ4Czppg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798690351;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SSJIUPWbmRE/UUEblRlG2sDuxZsqZSqwzs9HgrM1FDg=;
+	b=wDrPJZ1wK3kM+PLXaU49sMa7+p6eVj8Sd8j3atGx8QKJA/tDMGRPp9++HVtPdTCWkVpr
+	 6IBlSUVRtXgo3aRx82BhPUli1xZDyjBMAD/92LwEGQ0z4FFyR3ijMEpOHoAgLEvBF7HXV
+	 TzeK3hV+NExsS1N0i6LACWcjp6lDnOrsBeuyZJWaPoKckI0RYI4lWNp24Xwpilz3iUh1f
+	 IJ7qqtB/LSDzOdx9ODSKmO1DwyD0c46I6w7jdtMXJML29lgH38Lqc8Dbwj+z/zAv49YkZ
+	 DVtILaAbLL8t3gRJdh5/i5jOuYToZu2Zwbewl9kAtw22d0nfZ5N1MMo1XZ5QEn9Z6FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=dqybsjoaa5fyzepvpqubupvxu4.protonmail2 header.b=scyAE7AW;
-	arc=none smtp.remote-ip=79.135.106.31
-Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RJiR1sH;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAD8606A31F;
-	Thu, 31 Dec 2026 03:53:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FAD8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD50B606A684
+	for <bpf@vger.kernel.org>; Thu, 31 Dec 2026 04:12:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD50B606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=dqybsjoaa5fyzepvpqubupvxu4.protonmail2 header.b=scyAE7AW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=dqybsjoaa5fyzepvpqubupvxu4.protonmail2; t=1798689213;
-	x=1798948413; bh=cjpJgU7ouBXsBNTHddlexoAM088harTJpRB2cwFDj24=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=scyAE7AWemkLnsOqkATresi5C1HnCxwCmEftAbKgnwo8W7LfIHAaH7pQu9Dh7UxdJ
-	 Vsbr5rPnQZuseydZTXaPRHQnu5b9tinr1WD8Ft0glRa0iNgnFPsy8QtUa8DqZj7NCC
-	 +HiwSmgYR00QNeyZ4ssp9jMzpIKYeuU3jprnNuDIGpZuJgGLXh1ldg8Lal4WcUr4fD
-	 hBPXnxeqjb+/9NbYxf1PmbUpFc7DYO0oLlU/iBZzYoC4bUhaF3/6fDWgCoPApCIHYV
-	 tZnWk2u1ZSUL8Lr5Wkd+XbwA5TN3NUTXF88S1JLWBe9e0H9SRccNzHTLYq0qpaiaQd
-	 JXnUf9+iYQWLQ==
-Date: Thu, 31 Dec 2026 03:53:26 +0000
-To: netdev@vger.kernel.org
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: bpf@vger.kernel.org, Andrea Mayer <andrea.mayer@uniroma2.it>, "David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, Stefano Salsano <stefano.salsano@uniroma2.it>, Hangbin Liu <hangbin.liu@linux.dev>
-Subject: [PATCH net v4 3/3] selftests/bpf: test End.DT6 decapsulation in End.BPF
-Message-ID: <20261231125250.989844-3-leegun25@proton.me>
-In-Reply-To: <20261231125250.989844-0-leegun25@proton.me>
-References: <20261231125250.989844-0-leegun25@proton.me>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: da545ff44fb2c09dd5bbccd4689365c698eb3450
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RJiR1sH
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f8418cf993so21983175ad.0
+        for <bpf@vger.kernel.org>; Wed, 30 Dec 2026 20:12:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798690350; x=1799295150; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SSJIUPWbmRE/UUEblRlG2sDuxZsqZSqwzs9HgrM1FDg=;
+        b=0RJiR1sHvWV5QeUj/VKEBC/Mfc4EHCcwt7oz8Ljl8/LWZf0LTADCH82jeQU9vVnjz/
+         bASUFT5l3CQMWaAlSnB6tOczU2KqWEmza+AkUbeqbcXD7P80t5fTsOeAxYmdmhNKLpU4
+         3joDHEnl3Bg/33jj3Lrb1QwcrNzuyeLdXU1NOx4lJyiOEJAbUmiFKdFqYzN+VW3uAp1Z
+         imXUC/vypoqnot7KHFBFtAZQli5YkrFB2jmT57mnoY4Y5BFnlFJFowldjfr2by0ghqDk
+         ACRWrybXlkG4mV6T0hXzzyDA6AbHIRy3E8ElyvMYRY92MI+j0PzVCBW6Id4s0Gam2yjv
+         Al6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798690350; x=1799295150;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SSJIUPWbmRE/UUEblRlG2sDuxZsqZSqwzs9HgrM1FDg=;
+        b=hgmtwnPiqpVnqLBLzwW3fPNuD2Qe63iZXkwptiG6SqKhLE2k6tx+y3FMMYPp9hBdyE
+         oU2ab+rAflu78FsfjFqTjjZZsM5rs7euqhjUXJlUFf08jOGgMGlyfoylKWwn5XwISgiW
+         aB2v3HWUJ6crUvVlbYjsZfnSJ4IkHFAz3RhoLnZsTDm3C9gL8UWsQlR+RtROZlH01IzD
+         IMVZtOS6hCYNFsCBUjrYqHWTIrCCSVNvyNc8xNovn7MD3DpyrxBuIUL8glR4xaF3Tue3
+         F1qnyiX/BGll2BKOBabICQzXLHsswjrjX5D7+9Qvx3RRj2RYNNZsUbzEJ9TeqTPtjiht
+         27Zw==
+X-Forwarded-Encrypted: i=1; AL+hErEYh6TlX9o1EQZtNvYmOOjC4iVE7edTkDVX+H/abFAKZc/QQJn4DFSM6cOoJHpM6cQsUx4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+mZzfRVnvTqZoZ5A5LIjyYDASxJqoDSVRX771vPhM2qhv+BXm
+	xeNa0v+PiWPtKL/aUYZZcDoYx8EbK+XN+/nwIh9uRG987apcgr6TpcKk
+X-Gm-Gg: AZFdTZeN1cdYRP1wXW2Rc208/+USYl3qBDAXpXrsqUdp1NMcTmXFhNYYk53o2WyZFuz
+	9ZVRzImVjFf34REcKQKlQcHCySUOrPwHsPH2xcSlvd+EBRGWYhjhU+8CiqvpRad01TCAHQ6/MLe
+	cDum+UQjy2t/vXRFpKRNLwuwVjoyoz+3iXqMU4z1NW4YMKtKgaLX3gUIUR6lxszmYweFOzmyKmU
+	jSjk1VEeDUVo/nyFNyg3aB7a0zfrMpKYGhxMpauKi7Gb+1SU7qWihKNT1zCITozcJS0wrD4buqU
+	vU6yJYQdzHLC88+AvY2TYsXRvhKb09xPFmvPZEAMbFFBi1QhyU/SXMZtLUJZzvJq3G/KhmO8O4b
+	KraUKnQToMZ92x2kVwu8AYlNaEkT/FhRxPZpf5OfiSVLeEdIbZ4ncahoLePtV8Tb3883i97vRe0
+	KfxhgjqK5IjIefXlPV1i15U/s5tCrMUYTZw+22vvTdpoaMpQP3mJYFhmrX2Lddf1qOBbx7ALHcf
+	CkarM3+TC5DO02vZOW9JKst6Uebf33jQtGfSiTs8sX+52h/7PY3Xk2/FjsaDA/wa8VaLm/3GmPX
+	cjBM8rLuCV+5PwB+KmQYLlCFy0wR/WoKcMrteL+6zL9kDy5BO8Hh90x7KhCsahTA
+X-Received: by 2002:a17:903:1cb:b0:2f8:95bf:cac7 with SMTP id d9443c01a7336-2f895bfcf73mr9571955ad.50.1798690349919;
+        Wed, 30 Dec 2026 20:12:29 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72aa4b2aesm217437195ad.36.2026.12.30.20.12.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 20:12:29 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>
+Cc: Ido Schimmel <idosch@nvidia.com>,
+	Jay Vosburgh <jv@jvosburgh.net>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	Shmulik Ladkani <shmulik.ladkani@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	bridge@lists.linux.dev,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v2] net/sched: act_mirred: add an Ethernet header for Ethernet devices
+Date: Thu, 31 Dec 2026 13:12:22 +0900
+Message-ID: <20261231041222.1193-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <c23ea81a-e34d-4934-b495-ca90ca5af7ac@lunn.ch>
+References: <c23ea81a-e34d-4934-b495-ca90ca5af7ac@lunn.ch>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -64,363 +111,48 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Add two local-delivery subtests to lwt_seg6local. Use a VRF
-because seg6_lookup_nexthop() rejects loopback routes.
+On Thu, Dec 31, 2026 at 01:03:21AM +0100, Andrew Lunn wrote:
+> Where did such a packet come from?
+> Is such a packet legitimate?
 
-end_dt6_local checks UDP delivery after decapsulation.
+From a device without Ethernet header, for example a tun device or an
+ip6gre tunnel. It is legitimate there, an IP packet simply starts with
+the IP header. So that device can't drop it. The packet only becomes
+wrong when it is moved to an Ethernet device.
 
-end_dt6_ip6cb sends an outer IPv6 packet with a Hop-by-Hop header
-and an SRH. Without the IP6CB reset, nhoff points into the inner
-payload instead of the IPv6 nexthdr field.
+> When a tunnel decapsulates the packet, does the decapsulated
+> packet have a sensible number of bytes? etc.
 
-Check the raw socket payload with or without the inner IPv6 header
-so the test does not depend on the transport header fix. Write
-to skb->cb to exercise control block save and restore.
+For the devices that carry Ethernet frames, yes. I sent frames of 1 to
+40 bytes into tap, vxlan, geneve, gretap, ip6gretap and L2TP, and all of
+them drop everything that is shorter than an Ethernet header.
 
-Disable DAD on veth addresses to avoid source address selection
-failures. Include linux/seg6.h after the selftest headers to
-avoid IPv6 type redefinitions on musl.
+nft fwd, nft dup and mirred also put packets into an Ethernet device,
+but they don't validate them. bpf_redirect() does it at that point.
 
-Each new subtest failed without its corresponding fix and passed
-with that fix alone. All three subtests pass with both fixes
-applied.
+> But it makes no sense to mirror an L3 device to an L2 device.
 
-Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
----
-Changes in v4:
-- Disable DAD on veth addresses to avoid source address selection
-  failures.
-- Fix the include order for musl builds.
-- Fix the multi-line comment style.
+I agree, unless vlan push_eth adds a header first. Then the check can be
+simpler than what I wrote: always drop the packet, and don't add an empty
+header on ingress. I tried it, as a test only, it is about 30 lines.
 
- .../selftests/bpf/prog_tests/lwt_seg6local.c  | 191 ++++++++++++++++--
- .../selftests/bpf/progs/test_lwt_seg6local.c  |  25 +++
- 2 files changed, 198 insertions(+), 18 deletions(-)
+It would break [1] and [2] from my last mail. They redirect from tun to
+the ingress of eth0 and of lo, and today that works, because IP only
+looks at the network header.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c b/tools=
-/testing/selftests/bpf/prog_tests/lwt_seg6local.c
-index 1b25d5c5f8f..b7470cd4e74 100644
---- a/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
-+++ b/tools/testing/selftests/bpf/prog_tests/lwt_seg6local.c
-@@ -19,16 +19,24 @@
-  * - fd00::3 : apply an End.T action to fd00::4, through routing table 117
-  *
-  * fd00::4 is a simple Segment Routing node decapsulating the inner IPv6 p=
-acket.
-- * Each End.BPF action will validate the operations applied on the SRH by =
-the
-- * previous BPF program in the chain, otherwise the packet is dropped.
-+ * In forwarding, each End.BPF action validates the previous program's SRH
-+ * changes, otherwise the packet is dropped.
-  *
-- * An UDP datagram is sent from fb00::1 to fb00::6. The test succeeds if t=
-his
-- * datagram can be read on NS6 when binding to fb00::6.
-+ * A UDP datagram is sent from fb00::1 to fb00::6. The forwarding test
-+ * receives it in NS6, while end_dt6_local receives it in NS5 via a VRF
-+ * local route after End.DT6 decapsulation. In local-delivery tests, fd00:=
-:3
-+ * runs End.DT6 instead of End.T.
-+ *
-+ * The end_dt6_ip6cb test sends an IPv6 packet with a Hop-by-Hop
-+ * header and an SRH from NS4, and verifies delivery of the inner
-+ * packet to a raw socket in NS5.
-  */
-=20
- #include "network_helpers.h"
- #include "test_progs.h"
-=20
-+#include <linux/seg6.h>
-+
- #define NETNS_BASE "lwt-seg6local-"
- #define BPF_FILE "test_lwt_seg6local.bpf.o"
-=20
-@@ -61,9 +69,9 @@ static int setup(void)
- =09=09SYS(fail, "ip -n %s%d link set dev veth%d up", NETNS_BASE, next_ns, =
-peer_id);
-=20
- =09=09/* All link scope addresses to veths */
--=09=09SYS(fail, "ip -n %s%d -6 addr add fb00::%d%d/16 dev veth%d scope lin=
-k",
-+=09=09SYS(fail, "ip -n %s%d -6 addr add fb00::%d%d/16 dev veth%d scope lin=
-k nodad",
- =09=09    NETNS_BASE, ns, local_id, peer_id, local_id);
--=09=09SYS(fail, "ip -n %s%d -6 addr add fb00::%d%d/16 dev veth%d scope lin=
-k",
-+=09=09SYS(fail, "ip -n %s%d -6 addr add fb00::%d%d/16 dev veth%d scope lin=
-k nodad",
- =09=09    NETNS_BASE, next_ns, peer_id, local_id, peer_id);
- =09}
-=20
-@@ -111,29 +119,151 @@ static int setup(void)
-=20
- #define SERVER_PORT 7330
- #define CLIENT_PORT 2121
--void test_lwt_seg6local(void)
-+#define IP6CB_TEST_PROTO 253
-+
-+static int bind_server_vrf(int fd, void *opts)
- {
-+=09const char *device =3D opts;
-+
-+=09return setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE,
-+=09=09=09  device, strlen(device) + 1);
-+}
-+
-+enum dt6_test {
-+=09FORWARDING,
-+=09DT6_LOCAL,
-+=09DT6_IP6CB,
-+};
-+
-+/* Keep the stale nhoff within the inner packet to avoid relying on KASAN.=
- */
-+static int send_hbh_packet(void)
-+{
-+=09struct {
-+=09=09struct ipv6hdr outer;
-+=09=09struct ipv6_opt_hdr hbh;
-+=09=09__u8 padding[6];
-+=09=09struct ipv6_sr_hdr srh;
-+=09=09struct in6_addr segments[3];
-+=09=09struct ipv6hdr inner;
-+=09=09char payload[7];
-+=09} pkt =3D {};
-+=09struct sockaddr_in6 dst =3D { .sin6_family =3D AF_INET6 };
-+=09size_t len =3D offsetof(typeof(pkt), payload) + sizeof(pkt.payload);
-+=09struct nstoken *nstoken;
-+=09int fd, err, ret =3D -1;
-+=09ssize_t bytes;
-+
-+=09nstoken =3D open_netns(NETNS_BASE "4");
-+=09if (!ASSERT_OK_PTR(nstoken, "open sender ns"))
-+=09=09return -1;
-+
-+=09fd =3D socket(AF_INET6, SOCK_RAW, IPPROTO_RAW);
-+=09if (!ASSERT_OK_FD(fd, "raw socket"))
-+=09=09goto out;
-+=09err =3D setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE,
-+=09=09=09 "veth7", sizeof("veth7"));
-+=09if (!ASSERT_OK(err, "bind raw device"))
-+=09=09goto close_fd;
-+
-+=09pkt.outer.version =3D 6;
-+=09pkt.outer.payload_len =3D htons(len - sizeof(pkt.outer));
-+=09pkt.outer.nexthdr =3D IPPROTO_HOPOPTS;
-+=09pkt.outer.hop_limit =3D 64;
-+=09inet_pton(AF_INET6, "fb00::78", &pkt.outer.saddr);
-+=09inet_pton(AF_INET6, "fb00::87", &pkt.outer.daddr);
-+=09/* Eight-byte HBH header with six Pad1 options. */
-+=09pkt.hbh.nexthdr =3D IPPROTO_ROUTING;
-+=09pkt.srh.nexthdr =3D IPPROTO_IPV6;
-+=09pkt.srh.hdrlen =3D (sizeof(pkt.srh) + sizeof(pkt.segments)) / 8 - 1;
-+=09pkt.srh.type =3D IPV6_SRCRT_TYPE_4;
-+=09/* Three segments, including the initial local destination. */
-+=09pkt.srh.first_segment =3D ARRAY_SIZE(pkt.segments) - 1;
-+=09pkt.srh.segments_left =3D pkt.srh.first_segment;
-+=09inet_pton(AF_INET6, "fd00::4", &pkt.segments[0]);
-+=09inet_pton(AF_INET6, "fd00::3", &pkt.segments[1]);
-+=09pkt.segments[2] =3D pkt.outer.daddr;
-+=09pkt.inner.version =3D 6;
-+=09pkt.inner.payload_len =3D htons(sizeof(pkt.payload));
-+=09pkt.inner.nexthdr =3D IP6CB_TEST_PROTO;
-+=09pkt.inner.hop_limit =3D 64;
-+=09inet_pton(AF_INET6, "fb00::1", &pkt.inner.saddr);
-+=09inet_pton(AF_INET6, "fb00::6", &pkt.inner.daddr);
-+=09memcpy(pkt.payload, "foobar", sizeof(pkt.payload));
-+
-+=09dst.sin6_addr =3D pkt.outer.daddr;
-+=09bytes =3D sendto(fd, &pkt, len, 0, (struct sockaddr *)&dst, sizeof(dst)=
-);
-+=09if (ASSERT_EQ(bytes, len, "send HBH packet"))
-+=09=09ret =3D 0;
-+close_fd:
-+=09close(fd);
-+out:
-+=09close_netns(nstoken);
-+=09return ret;
-+}
-+
-+static void run_lwt_seg6local(enum dt6_test test)
-+{
-+=09struct network_helper_opts server_opts =3D {
-+=09=09.proto =3D test =3D=3D DT6_IP6CB ? IP6CB_TEST_PROTO : 0,
-+=09=09.post_socket_cb =3D bind_server_vrf,
-+=09=09.cb_opts =3D "vrf-dt6",
-+=09};
-+=09bool local_dt6 =3D test !=3D FORWARDING;
- =09struct sockaddr_in6 server_addr =3D {};
- =09const char *ns1 =3D NETNS_BASE "1";
--=09const char *ns6 =3D NETNS_BASE "6";
-+=09const char *server_ns =3D local_dt6 ? NETNS_BASE "5" : NETNS_BASE "6";
- =09struct nstoken *nstoken =3D NULL;
- =09const char foobar[] =3D "foobar";
- =09ssize_t bytes;
--=09int sfd, cfd;
--=09char buf[7];
-+=09int sfd, cfd =3D -1;
-+=09char buf[sizeof(struct ipv6hdr) + sizeof(foobar)];
-=20
- =09if (!ASSERT_OK(setup(), "setup"))
- =09=09goto out;
-=20
--=09nstoken =3D open_netns(ns6);
--=09if (!ASSERT_OK_PTR(nstoken, "open ns6"))
-+=09if (local_dt6) {
-+=09=09SYS(out, "ip -n %s5 link add vrf-dt6 type vrf table 118", NETNS_BASE=
-);
-+=09=09SYS(out, "ip -n %s5 link set dev vrf-dt6 up", NETNS_BASE);
-+=09=09SYS(out, "ip -n %s5 link set dev veth8 master vrf-dt6", NETNS_BASE);
-+=09=09SYS(out, "ip -n %s5 -6 addr replace fb00::87/16 dev veth8 scope link=
- nodad",
-+=09=09    NETNS_BASE);
-+=09=09SYS(out, "ip -n %s5 -6 addr add fb00::6/128 dev vrf-dt6 nodad", NETN=
-S_BASE);
-+=09=09SYS(out,
-+=09=09    "ip -n %s5 -6 route add fd00::3 table 118 encap seg6local action=
- End.BPF endpoint obj %s sec end_dt6 dev veth8",
-+=09=09    NETNS_BASE, BPF_FILE);
-+=09=09if (test =3D=3D DT6_IP6CB) {
-+=09=09=09SYS(out, "ip -n %s4 -6 route add fb00::87 dev veth7", NETNS_BASE)=
-;
-+=09=09=09SYS(out, "ip netns exec %s5 sysctl -wq net.ipv6.conf.all.seg6_ena=
-bled=3D1",
-+=09=09=09    NETNS_BASE);
-+=09=09=09SYS(out, "ip netns exec %s5 sysctl -wq net.ipv6.conf.veth8.seg6_e=
-nabled=3D1",
-+=09=09=09    NETNS_BASE);
-+=09=09=09SYS(out,
-+=09=09=09    "ip netns exec %s5 sysctl -wq net.ipv6.conf.vrf-dt6.seg6_enab=
-led=3D1",
-+=09=09=09    NETNS_BASE);
-+=09=09=09SYS(out,
-+=09=09=09    "ip -n %s5 -6 route replace fd00::3 table 118 encap seg6local=
- action End.BPF endpoint obj %s sec end_dt6_cb dev veth8",
-+=09=09=09    NETNS_BASE, BPF_FILE);
-+=09=09}
-+=09}
-+
-+=09nstoken =3D open_netns(server_ns);
-+=09if (!ASSERT_OK_PTR(nstoken, "open server ns"))
- =09=09goto out;
-=20
--=09sfd =3D start_server_str(AF_INET6, SOCK_DGRAM, "fb00::6", SERVER_PORT, =
-NULL);
-+=09sfd =3D start_server_str(AF_INET6, test =3D=3D DT6_IP6CB ? SOCK_RAW : S=
-OCK_DGRAM,
-+=09=09=09       "fb00::6", test =3D=3D DT6_IP6CB ? 0 : SERVER_PORT,
-+=09=09=09       local_dt6 ? &server_opts : NULL);
- =09if (!ASSERT_OK_FD(sfd, "start server"))
- =09=09goto close_netns;
-=20
- =09close_netns(nstoken);
-+=09nstoken =3D NULL;
-+
-+=09if (test =3D=3D DT6_IP6CB) {
-+=09=09if (!ASSERT_OK(send_hbh_packet(), "send HBH"))
-+=09=09=09goto close_server;
-+=09=09goto receive;
-+=09}
-=20
- =09nstoken =3D open_netns(ns1);
- =09if (!ASSERT_OK_PTR(nstoken, "open ns1"))
-@@ -146,7 +276,7 @@ void test_lwt_seg6local(void)
- =09close_netns(nstoken);
- =09nstoken =3D NULL;
-=20
--=09/* Send a packet larger than MTU */
-+=09/* Send the UDP payload through the SRH processing chain. */
- =09server_addr.sin6_family =3D AF_INET6;
- =09server_addr.sin6_port =3D htons(SERVER_PORT);
- =09if (!ASSERT_EQ(inet_pton(AF_INET6, "fb00::6", &server_addr.sin6_addr), =
-1,
-@@ -158,14 +288,29 @@ void test_lwt_seg6local(void)
- =09if (!ASSERT_EQ(bytes, sizeof(foobar), "send packet"))
- =09=09goto close_client;
-=20
-+receive:
- =09/* Verify we received all expected bytes */
- =09bytes =3D read(sfd, buf, sizeof(buf));
--=09if (!ASSERT_EQ(bytes, sizeof(buf), "receive packet"))
--=09=09goto close_client;
--=09ASSERT_STREQ(buf, foobar, "check udp packet");
-+=09if (test =3D=3D DT6_IP6CB) {
-+=09=09/*
-+=09=09 * The raw socket may also receive the IPv6 header
-+=09=09 * if the transport header has not been fixed.
-+=09=09 */
-+=09=09if (!ASSERT_TRUE(bytes =3D=3D sizeof(foobar) ||
-+=09=09=09=09 bytes =3D=3D sizeof(struct ipv6hdr) + sizeof(foobar),
-+=09=09=09=09 "receive raw packet"))
-+=09=09=09goto close_client;
-+=09=09ASSERT_MEMEQ(buf + bytes - sizeof(foobar), foobar,
-+=09=09=09     sizeof(foobar), "check raw payload");
-+=09} else {
-+=09=09if (!ASSERT_EQ(bytes, sizeof(foobar), "receive packet"))
-+=09=09=09goto close_client;
-+=09=09ASSERT_MEMEQ(buf, foobar, sizeof(foobar), "check udp packet");
-+=09}
-=20
- close_client:
--=09close(cfd);
-+=09if (cfd >=3D 0)
-+=09=09close(cfd);
- close_server:
- =09close(sfd);
- close_netns:
-@@ -174,3 +319,13 @@ void test_lwt_seg6local(void)
- out:
- =09cleanup();
- }
-+
-+void test_lwt_seg6local(void)
-+{
-+=09if (test__start_subtest("forwarding"))
-+=09=09run_lwt_seg6local(FORWARDING);
-+=09if (test__start_subtest("end_dt6_local"))
-+=09=09run_lwt_seg6local(DT6_LOCAL);
-+=09if (test__start_subtest("end_dt6_ip6cb"))
-+=09=09run_lwt_seg6local(DT6_IP6CB);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c b/tools=
-/testing/selftests/bpf/progs/test_lwt_seg6local.c
-index fed66f36adb..27a18a3753a 100644
---- a/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c
-+++ b/tools/testing/selftests/bpf/progs/test_lwt_seg6local.c
-@@ -425,4 +425,29 @@ int __inspect_t(struct __sk_buff *skb)
- =09return BPF_REDIRECT;
- }
-=20
-+static __always_inline int end_dt6(struct __sk_buff *skb)
-+{
-+=09int table =3D 118;
-+
-+=09if (bpf_lwt_seg6_action(skb, SEG6_LOCAL_ACTION_END_DT6,
-+=09=09=09=09&table, sizeof(table)))
-+=09=09return BPF_DROP;
-+
-+=09return BPF_REDIRECT;
-+}
-+
-+SEC("end_dt6")
-+int __end_dt6(struct __sk_buff *skb)
-+{
-+=09return end_dt6(skb);
-+}
-+
-+SEC("end_dt6_cb")
-+int __end_dt6_cb(struct __sk_buff *skb)
-+{
-+=09/* Exercise BPF control block save and restore. */
-+=09skb->cb[0] =3D 0;
-+=09return end_dt6(skb);
-+}
-+
- char __license[] SEC("license") =3D "GPL";
---=20
-2.56.1
+Is that OK for you and Jamal, or do these two have to keep working?
 
+> It would make sense to pass a PPPoE
+> packet to a qdisc, because it has an ethernet header, and the qdisc
+> just processes it as normal.
 
+Yes, that works. When I redirect the Ethernet device below ppp0 to ifb,
+the qdisc gets the whole frame, and fq_codel still finds the flows behind
+the PPPoE header. sqm-scripts on pppoe-wan redirects ppp0 itself, without
+the header. ifb only queues the packet and gives it back, so both are
+fine there and ifb doesn't need the check.
+
+Thanks,
+Minjun
