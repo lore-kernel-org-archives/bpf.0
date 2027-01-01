@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798809564;
-	b=HGpRIZyRm5ykrkD0VxNSrzFtZMbmY7Aa2qCZC8FJzIY5r/6zA6lrYKSGlUfGn/TRcs5f
-	 Wn4GyZVlSV+Np/43xaGxfeJbRZYSjzNgB6HkS9vPPirvGBn8q4SLwkQqkZdVKrSTNpvIB
-	 ONB1jaFs7iyX1qDdI9bmFZluksuzxQkOiV70xQPp3sJ6J2pX+KSEl/sDGjHjYO/bhaCOs
-	 k+XD/i/CCDuV8o/Avt1dAV2atltjuJwdfgWI76aj3DN0jg9YASnVYmqAcWt+skxbWbEqB
-	 CsQsmxt3ee467MdQlmhd1rvrg92kfPtSFWw+RAdV+0rlyG23LIx8KlEDbpmXuZcn3yw==
+	t=1798809842;
+	b=n1BmqOe3qdaHs8gXvq960lhUn+PnXFgyVEnysrSgnir+3/gRZGRQVbAkUAPNJQCatldz
+	 cRI6ZgTcr3ZTQS1BeQ/TZwwNHxBHBTgLzRgMuIHSQHFQnIjlP8eI7VDtHJMUln8+qiaJg
+	 Grq3eGFmgeEbjpdXLX13J0iQg2I7qkOeyGWF7urSuJSWryiyA5/xx+iNTGkC/KZg2oHAn
+	 5rt8zZxBu5OrENdVT7h8ikpeN8wqZLQFCdvtYVBIfK8600yJ4o5c1RZ91Zu6LaFZdwQvo
+	 J7dHPkAxwbXCFxEn2EY+JVeMnduBnld1olRY1eDy63ZGDNRXdOCQ/JVsPlU84TsSI4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798809564;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=DolLz1Xh/M7futk9pOTmb1uyTZ4CrN6vlgocMMunuqc=;
-	b=z+vJOE6olptpfOyOL3H1xwpS2RD+GUtVinr2+vgvrbz83z1LxVJ+8OA5pOjYC9gK2Ddp
-	 iOqv7w4oJHcj33cffV8+a03u1ub3itdRqrQXfKMl8xqXQlYcCsJXRZ8QRkeRWOicFnz1n
-	 eBAp9qA8W1WdXb1lTH6/bWXrb917YidHAyxshCr7NHh/KQyDd4ED02bbTJrQT7vVj3k2J
-	 dvHCnfc3IM3sTJK/dyjmd6Jq5U0z9tY3A+nUKgLLAD181xkLyPjhlw0CKFSJJ9wmBfzEO
-	 1FdAFSQASAPnHehZMupuCKqwdtBXL2scPkDRr7AJG4U/41qByHvoKouELCc7XeWdlgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809842;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VTKjzZWxUpq7cEs3R6FwHH5Vp8Lywltc6Z0b1nOVFjg=;
+	b=sjyB/tFMcCLZEx2lUHvxyNCRXBXLdQZGwlOhKeAvnQyDYo/7OQ6XylqcL09rhQxQLIHT
+	 O+59dnDqrbhyPCTWUmf7mI57z9RMpaIcLiXiKdDJmpGpOI7qqVXFkEO4m0qN2CIUiIcZE
+	 riIfnEHIYHf8GC8Bh/0tpj1nIKqN1cGD2Vn4awNE85t8cmwXf4MSs19piIhQ9AYDDR2pC
+	 BIEoYZs4f9D0kcDJab1ZgGckuE9C+Ua3eRJ5b2qgmcoyVeKLl7cBfNBAv5IQ9Qv/T2UPT
+	 c6Hf6JEJmGRTmiS8SAgGJjW9syLzZkPGLXaZ9Q0qd4BLvPzP+Q+M48kYvB3nLGJr+0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GDxD0P0C;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLje1iWZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662C7606A31F;
-	Fri,  1 Jan 2027 13:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 662C7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC66F606A31F
+	for <bpf@vger.kernel.org>; Fri,  1 Jan 2027 13:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GDxD0P0C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Do
-	lLz1Xh/M7futk9pOTmb1uyTZ4CrN6vlgocMMunuqc=; b=GDxD0P0C67LpLrFf5O
-	qKi8/ESS2vq8dD7/zXGcpOoyAE8IRkyr1fXx0z+m3Xt+RDuV5nEo55uRX2cGKDMZ
-	JZvbhc6kfZZ5EzPLmgSOgAh0CP8AbRN9FezhpFOuMncA61oEN+TiC95/9G5kEPeh
-	tI7rcyLALtN4T7q5t+ZZXyY+U=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3j9Sfpzdrbi3zTA--.21945S2;
-	Fri, 01 Jan 2027 21:18:24 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com
-Cc: john.fastabend@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH bpf] bpf: enforce token attach allowlist for CGROUP_SKB attach
-Date: Fri,  1 Jan 2027 21:18:22 +0800
-Message-ID: <20270101131822.3169263-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLje1iWZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 447D71F000C4;
+	Fri,  1 Jan 2027 13:24:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798809842;
+	bh=VTKjzZWxUpq7cEs3R6FwHH5Vp8Lywltc6Z0b1nOVFjg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=YLje1iWZDFmQ43VCeRDcEeGXIaEpWBL2cytqV3sXMOdgr76gWGj2Yiv3bEUUvuUnd
+	 PfREWkRY/RWBHsoK9o5+pk0tRUR5vQ5SO1Lae8el5uHL5KUcvxCxs498p1X3mZRALT
+	 jWnE+NX1pyz/PZdh6tAjHeaIRiIVmqURqrKN5i2V8aU+f+lqvAtfj075aNnQs2DN21
+	 loGMagNDho0qEgixWayxU+P7VQkOysv3f4y4MCfsA8B33aVz7EuuLFlTcylNXRsfJZ
+	 2EHSsaxmUff8BCxdQRpbLBan9VshkA67I24XsvpUjQ9oO7q7W8rxRtujxudk9o4+Tt
+	 fInvaW8ktjhNw==
+Message-ID: <sashiko-outbox-294727@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf-next v2 1/4] bpftool: Reject empty keywords in net
+ attach and detach
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xia Yan" <yanxia@cmss.chinamobile.com>, bpf@vger.kernel.org
+In-Reply-To: <20270101124819.822fd55ae1d04112.empty@cmss.chinamobile.com>
+References: <20270101124817.822fd55ae1d04112.cover@cmss.chinamobile.com>
+ <20270101124819.822fd55ae1d04112.empty@cmss.chinamobile.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -71,82 +60,104 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3j9Sfpzdrbi3zTA--.21945S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAF47Ww17Gw4rCrWUuw1ftFb_yoW5AFW8pF
-	ykX34jkr1Yqry2gF97G3s7A34UZw4UWrWxKr1DX34ava13Wr40ka45WrWY9F13KFWrJa10
-	vw45uFyDX34DZFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbAwsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gC6C2s3p6C5mAAA3l
+Date: Fri, 01 Jan 2027 13:24:01 +0000
 
-bpf_token_allow_prog_type() checks both token->allowed_progs and
-token->allowed_attachs, but is only called during BPF_PROG_LOAD.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpftool: ad-hoc empty-string checks in net.c instead of fixing
+  is_prefix()
+--
 
-For BPF_PROG_TYPE_CGROUP_SKB, bpf_prog_attach_check_attach_type() checks
-only bpf_token_capable(prog->aux->token, CAP_NET_ADMIN) and that
-attach_type maps to BPF_PROG_TYPE_CGROUP_SKB. Programs that do not use
-egress-specific return codes do not set enforce_expected_attach_type, so
-a user namespace holding a BPF token restricted to
-BPF_CGROUP_INET_INGRESS can still attach a CGROUP_SKB program to
-BPF_CGROUP_INET_EGRESS (or vice versa) through BPF_PROG_ATTACH or
-BPF_LINK_CREATE, bypassing the token's delegate_attachs allowlist.
+commit 008ba452b98ea678504f4fc7e0471efb2f275952
+Author: Xia Yan <yanxia@cmss.chinamobile.com>
 
-Verify bpf_token_allow_prog_type() for the requested attach_type when
-prog->aux->token is set and the caller lacks global CAP_NET_ADMIN or
-CAP_SYS_ADMIN. In bpf_prog_attach(), propagate the error when
-prog->aux->token is set so token permission denials return -EPERM on
-both BPF_PROG_ATTACH and BPF_LINK_CREATE, while preserving the existing
--EINVAL return for non-token attach failures.
+bpftool: Reject empty keywords in net attach and detach
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64 and verified in QEMU (KASAN +
-LOCKDEP, Linux 7.4-rc3): before this change, an unprivileged userns
-holding a BPF token restricted to BPF_CGROUP_INET_INGRESS attached a
-CGROUP_SKB program to BPF_CGROUP_INET_EGRESS (rc=0); after this change,
-BPF_PROG_ATTACH fails with -EPERM. Not tested on real hardware.
+This commit adds empty-string guards in tools/bpf/bpftool/net.c so empty
+arguments are no longer matched by is_prefix() during net attach, detach,
+show, and list parsing.
 
-Fixes: caf8f28e036c ("bpf: Add BPF token support to BPF_PROG_LOAD command")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- kernel/bpf/syscall.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+Link: https://lore.kernel.org/bpf/sashiko-outbox-292449@kernel.org/
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 60c4d84b9aba..e32c1cfa1a89 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -4548,6 +4548,12 @@ static int bpf_prog_attach_check_attach_type(const struct bpf_prog *prog,
- 		if (prog->type != ptype)
- 			return -EINVAL;
- 
-+		if (prog->aux->token &&
-+		    !bpf_token_allow_prog_type(prog->aux->token, prog->type,
-+					       attach_type) &&
-+		    !bpf_token_capable(NULL, CAP_NET_ADMIN))
-+			return -EPERM;
-+
- 		return prog->enforce_expected_attach_type &&
- 			prog->expected_attach_type != attach_type ?
- 			-EINVAL : 0;
-@@ -4661,9 +4667,13 @@ static int bpf_prog_attach(const union bpf_attr *attr)
- 	if (IS_ERR(prog))
- 		return PTR_ERR(prog);
- 
--	if (bpf_prog_attach_check_attach_type(prog, attr->attach_type)) {
-+	ret = bpf_prog_attach_check_attach_type(prog, attr->attach_type);
-+	if (ret) {
-+		/* Preserve legacy -EINVAL for non-token attach failures. */
-+		if (!prog->aux->token)
-+			ret = -EINVAL;
- 		bpf_prog_put(prog);
--		return -EINVAL;
-+		return ret;
- 	}
- 
- 	if (is_cgroup_prog_type(ptype, prog->expected_attach_type, true)) {
+> diff --git a/tools/bpf/bpftool/net.c b/tools/bpf/bpftool/net.c
+> index dba28755d2849..6ea1bfce8a021 100644
+> --- a/tools/bpf/bpftool/net.c
+> +++ b/tools/bpf/bpftool/net.c
+> @@ -93,6 +93,9 @@ static enum net_attach_type parse_attach_type(const cha=
+r *str)
+>  {
+>  	enum net_attach_type type;
+> =20
+> +	if (!*str)
+> +		return net_attach_type_size;
+> +
+>  	for (type =3D 0; type < net_attach_type_size; type++) {
+>  		if (attach_type_strings[type] &&
+>  		    is_prefix(str, attach_type_strings[type]))
+> @@ -622,9 +625,10 @@ static int query_flow_dissector(struct bpf_attach_in=
+fo *attach_info)
+> =20
+>  static int net_parse_dev(int *argc, char ***argv)
+>  {
+> +	const char *arg =3D **argv;
+>  	int ifindex;
+> =20
+> -	if (is_prefix(**argv, "dev")) {
+> +	if (*arg && is_prefix(arg, "dev")) {
+>  		NEXT_ARGP();
+> =20
+>  		ifindex =3D if_nametoindex(**argv);
+> @@ -633,7 +637,7 @@ static int net_parse_dev(int *argc, char ***argv)
+> =20
+>  		NEXT_ARGP();
+>  	} else {
+> -		p_err("expected 'dev', got: '%s'?", **argv);
+> +		p_err("expected 'dev', got: '%s'?", arg);
+>  		return -1;
+>  	}
+> =20
+> @@ -707,6 +711,10 @@ static int do_attach(int argc, char **argv)
+>  	}
+>  	NEXT_ARG();
+> =20
+> +	if (!**argv) {
+> +		p_err("empty program selector");
+> +		return -EINVAL;
+> +	}
+>  	progfd =3D prog_parse_fd(&argc, &argv);
+>  	if (progfd < 0)
+>  		return -EINVAL;
+> @@ -717,6 +725,11 @@ static int do_attach(int argc, char **argv)
+>  		goto cleanup;
+>  	}
+> =20
+> +	if (argc && !**argv) {
+> +		p_err("empty attach option");
+> +		err =3D -EINVAL;
+> +		goto cleanup;
+> +	}
+>  	if (argc) {
+>  		if (is_prefix(*argv, "overwrite")) {
+>  			if (attach_type !=3D NET_ATTACH_TYPE_XDP &&
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
+[Severity: Low]
+Should empty strings be rejected in is_prefix() itself instead of adding
+per-caller guards across net.c?
 
+In tools/bpf/bpftool/main.c, is_prefix() checks !pfx but not !*pfx, so
+an empty string matches whichever keyword is tested first.  None of the
+is_prefix() callers rely on an empty string matching a keyword;
+cmd_select() already handles an omitted subcommand before the loop.
+
+Checking !*pfx in is_prefix() avoids duplicating four guards here and
+keeps the standard expected-keyword error messages in prog_parse_fds()
+and do_attach() instead of adding custom ones.
+
+Leaving is_prefix() unchanged also leaves the same bug active elsewhere:
+"bpftool net ''" still matches "show" in cmd_select(), and "bpftool
+cgroup attach ... ''" still silently sets BPF_F_ALLOW_MULTI in
+tools/bpf/bpftool/cgroup.c:do_attach().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101124817.822f=
+d55ae1d04112.cover@cmss.chinamobile.com?part=3D1
