@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798807727;
-	b=Rt2YU9c/899R8TiPAg9pPa1ljav5koJ38uwAxoX3cBRia+bpuZgz4tteqsoQlei8BrfP
-	 Ceq3Areqdj2HUGMzA2V1GIm6Bi9xQz1IToRttRt9OO1WadJDM1JrbOm5vU88wZ5A174mO
-	 9fqDILYrJ0zoh2WAVaJA+PJhZzDljjvFxwvLRepSmFg23PkPcf/dk82AMIoQpQOWcB3dc
-	 OiQTFk7MYv7LVdq7s0xJYS7fHfJdFg+WTmvxzcHXVVunse+JjW63h6Qa/Z0g84/8BMlF/
-	 uLPTH76KhayUar5AYf3xCjsXIuDsRBK+ZZ8za3Y8AnkV+Bd5SobJRqc3eQtS6xNmn2A==
+	t=1798809564;
+	b=HGpRIZyRm5ykrkD0VxNSrzFtZMbmY7Aa2qCZC8FJzIY5r/6zA6lrYKSGlUfGn/TRcs5f
+	 Wn4GyZVlSV+Np/43xaGxfeJbRZYSjzNgB6HkS9vPPirvGBn8q4SLwkQqkZdVKrSTNpvIB
+	 ONB1jaFs7iyX1qDdI9bmFZluksuzxQkOiV70xQPp3sJ6J2pX+KSEl/sDGjHjYO/bhaCOs
+	 k+XD/i/CCDuV8o/Avt1dAV2atltjuJwdfgWI76aj3DN0jg9YASnVYmqAcWt+skxbWbEqB
+	 CsQsmxt3ee467MdQlmhd1rvrg92kfPtSFWw+RAdV+0rlyG23LIx8KlEDbpmXuZcn3yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798807727;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=x23fGRiurJRvMw+d/jO7WO3NOnqlAtvyvC9w47/LNdk=;
-	b=m7kacZZKEsFDCHHdPfg/DROOep4bLQh9ElsuyLivScDxUNeb8WrTeYE4SYEXAqDzue9W
-	 2ph0bpKgZpmlxbk7Ht6gFlmBQwoo2CIiFk0VAqZlwbrRBcckLyZEAPf6Q3xv1Ryq4hwAp
-	 jER4KzeErXR6im7KCIA1VOGMUDp8gbKba4bMDRCcMWvbrggPWUMhSztmpnIvJ8xwhwGOV
-	 0iJnSMwgTaAEz10Sl9oWLfhQ7phx6Eb66rrAsgWpQlMWfS0HJy0E88alHEW2w6Uo7ww5l
-	 iY1bweAvWdpsdovBDNu2xd5gDKscQo43NkpMO3YGr4w7XF3+OyBGLnER/3hjP1mYRIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809564;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=DolLz1Xh/M7futk9pOTmb1uyTZ4CrN6vlgocMMunuqc=;
+	b=z+vJOE6olptpfOyOL3H1xwpS2RD+GUtVinr2+vgvrbz83z1LxVJ+8OA5pOjYC9gK2Ddp
+	 iOqv7w4oJHcj33cffV8+a03u1ub3itdRqrQXfKMl8xqXQlYcCsJXRZ8QRkeRWOicFnz1n
+	 eBAp9qA8W1WdXb1lTH6/bWXrb917YidHAyxshCr7NHh/KQyDd4ED02bbTJrQT7vVj3k2J
+	 dvHCnfc3IM3sTJK/dyjmd6Jq5U0z9tY3A+nUKgLLAD181xkLyPjhlw0CKFSJJ9wmBfzEO
+	 1FdAFSQASAPnHehZMupuCKqwdtBXL2scPkDRr7AJG4U/41qByHvoKouELCc7XeWdlgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=WuIePJhY;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (unknown [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 054DA606A68E;
-	Fri,  1 Jan 2027 12:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 054DA606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GDxD0P0C;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662C7606A31F;
+	Fri,  1 Jan 2027 13:19:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 662C7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=WuIePJhY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=WuIePJhYuoJs1xCbmGb+f0l0SDJ+VLm/bh/6r+tKcw3OafixwapJzLc/5oGKQcTXcgELkBlQi+7HM
-	 WiZkiZ+dqu6zfQLUv40Dr8SC1mMVqSUCftQvu2kow8z+qb2gziYRGiqb0SU7KUHwWNvb8HtiTyCPHj
-	 d4KI9qaCfNx0OqOs=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b37a099e19-7829a;
-	Fri, 01 Jan 2027 20:48:25 +0800 (CST)
-X-RM-TRANSID:2ee16b37a099e19-7829a
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.60] (unknown[112.23.106.205])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b37a098efb-efd9f;
-	Fri, 01 Jan 2027 20:48:25 +0800 (CST)
-X-RM-TRANSID:2ee16b37a098efb-efd9f
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: bpf@vger.kernel.org, Quentin Monnet <qmo@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, "Daniel T. Lee" <danieltimlee@gmail.com>, Gyutae Bae <gyutae.bae@navercorp.com>, Siwan Kim <siwan.kim@navercorp.com>, Tianyi Chen <hi@tychen.cc>, yana06070@163.com
-Subject: [PATCH bpf-next v2 4/4] selftests/bpf: Check TCX attach order with bpftool
-In-Reply-To: <20270101124817.822fd55ae1d04112.cover@cmss.chinamobile.com>
-References: <20270101124817.822fd55ae1d04112.cover@cmss.chinamobile.com>
-Date: Fri, 01 Jan 2027 20:48:26 +0800
-Message-ID: <20270101124826.822fd55ae1d04112.selftest@cmss.chinamobile.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GDxD0P0C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Do
+	lLz1Xh/M7futk9pOTmb1uyTZ4CrN6vlgocMMunuqc=; b=GDxD0P0C67LpLrFf5O
+	qKi8/ESS2vq8dD7/zXGcpOoyAE8IRkyr1fXx0z+m3Xt+RDuV5nEo55uRX2cGKDMZ
+	JZvbhc6kfZZ5EzPLmgSOgAh0CP8AbRN9FezhpFOuMncA61oEN+TiC95/9G5kEPeh
+	tI7rcyLALtN4T7q5t+ZZXyY+U=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3j9Sfpzdrbi3zTA--.21945S2;
+	Fri, 01 Jan 2027 21:18:24 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com
+Cc: john.fastabend@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH bpf] bpf: enforce token attach allowlist for CGROUP_SKB attach
+Date: Fri,  1 Jan 2027 21:18:22 +0800
+Message-ID: <20270101131822.3169263-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -69,159 +71,82 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3j9Sfpzdrbi3zTA--.21945S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAF47Ww17Gw4rCrWUuw1ftFb_yoW5AFW8pF
+	ykX34jkr1Yqry2gF97G3s7A34UZw4UWrWxKr1DX34ava13Wr40ka45WrWY9F13KFWrJa10
+	vw45uFyDX34DZFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbAwsUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gC6C2s3p6C5mAAA3l
 
-Given a TCX chain A B C, inserting P before C should give A B P C.
-Inserting P after A should give A P B C. Use bpf_prog_query()
-to check both orders on ingress and egress.
+bpf_token_allow_prog_type() checks both token->allowed_progs and
+token->allowed_attachs, but is only called during BPF_PROG_LOAD.
 
-On ingress, first try to insert P before C while C is loaded but
-not yet attached. Verify that the command fails, then attach C
-through a BPF link and retry with the same program ID.
+For BPF_PROG_TYPE_CGROUP_SKB, bpf_prog_attach_check_attach_type() checks
+only bpf_token_capable(prog->aux->token, CAP_NET_ADMIN) and that
+attach_type maps to BPF_PROG_TYPE_CGROUP_SKB. Programs that do not use
+egress-specific return codes do not set enforce_expected_attach_type, so
+a user namespace holding a BPF token restricted to
+BPF_CGROUP_INET_INGRESS can still attach a CGROUP_SKB program to
+BPF_CGROUP_INET_EGRESS (or vice versa) through BPF_PROG_ATTACH or
+BPF_LINK_CREATE, bypassing the token's delegate_attachs allowlist.
 
-Also try an empty string in place of "dev", a zero ID, an ID that
-would truncate to A's ID, and conflicting options. Check the chain
-and the JSON error on failure so a missing bpftool binary can't
-make a negative test pass.
+Verify bpf_token_allow_prog_type() for the requested attach_type when
+prog->aux->token is set and the caller lacks global CAP_NET_ADMIN or
+CAP_SYS_ADMIN. In bpf_prog_attach(), propagate the error when
+prog->aux->token is set so token permission denials return -EPERM on
+both BPF_PROG_ATTACH and BPF_LINK_CREATE, while preserving the existing
+-EINVAL return for non-token attach failures.
 
-Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64 and verified in QEMU (KASAN +
+LOCKDEP, Linux 7.4-rc3): before this change, an unprivileged userns
+holding a BPF token restricted to BPF_CGROUP_INET_INGRESS attached a
+CGROUP_SKB program to BPF_CGROUP_INET_EGRESS (rc=0); after this change,
+BPF_PROG_ATTACH fails with -EPERM. Not tested on real hardware.
+
+Fixes: caf8f28e036c ("bpf: Add BPF token support to BPF_PROG_LOAD command")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- .../selftests/bpf/prog_tests/bpftool_tcx.c    | 128 ++++++++++++++++++
- 1 file changed, 128 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c
+ kernel/bpf/syscall.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c b/tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c
-new file mode 100644
-index 000000000000..3f7018e22f27
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c
-@@ -0,0 +1,128 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <test_progs.h>
-+#include "bpftool_helpers.h"
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 60c4d84b9aba..e32c1cfa1a89 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -4548,6 +4548,12 @@ static int bpf_prog_attach_check_attach_type(const struct bpf_prog *prog,
+ 		if (prog->type != ptype)
+ 			return -EINVAL;
+ 
++		if (prog->aux->token &&
++		    !bpf_token_allow_prog_type(prog->aux->token, prog->type,
++					       attach_type) &&
++		    !bpf_token_capable(NULL, CAP_NET_ADMIN))
++			return -EPERM;
 +
-+#define LOOPBACK 1
-+
-+enum { A, B, C, P, NR_PROGS };
-+
-+static void check_attach(enum bpf_attach_type type, int prog_fd, char *cmd,
-+			 const char *error, const __u32 *expected, __u32 nr)
-+{
-+	__u32 ids[NR_PROGS], count = ARRAY_SIZE(ids);
-+	int err, ret, i;
-+
-+	if (error) {
-+		char output[256] = {};
-+
-+		ret = get_bpftool_command_output(cmd, output, sizeof(output));
-+		ASSERT_NEQ(ret, 0, cmd);
-+		ASSERT_HAS_SUBSTR(output, "\"error\"", cmd);
-+		ASSERT_HAS_SUBSTR(output, error, cmd);
-+	} else {
-+		ret = run_bpftool_command(cmd);
-+		ASSERT_OK(ret, cmd);
-+	}
-+
-+	err = bpf_prog_query(LOOPBACK, type, 0, NULL, ids, &count);
-+	if (ASSERT_OK(err, "prog_query") && ASSERT_EQ(count, nr, cmd)) {
-+		for (i = 0; i < count; i++)
-+			ASSERT_EQ(ids[i], expected[i], cmd);
-+	}
-+
-+	/* Also clean up if an invalid command unexpectedly succeeded. */
-+	if (!ret) {
-+		err = bpf_prog_detach2(prog_fd, LOOPBACK, type);
-+		ASSERT_OK(err, "detach_p");
-+	}
-+}
-+
-+static void test_tcx_attach(enum bpf_attach_type type, const char *name,
-+			    const int *fd, const __u32 *id)
-+{
-+	const __u32 before[] = { id[A], id[B], id[P], id[C] };
-+	const __u32 after[] = { id[A], id[P], id[B], id[C] };
-+	char attach[96], cmd[MAX_BPFTOOL_CMD_LEN];
-+	int link_fd, err;
-+
-+	err = bpf_prog_attach(fd[A], LOOPBACK, type, 0);
-+	if (!ASSERT_OK(err, "attach_a"))
-+		return;
-+	err = bpf_prog_attach(fd[B], LOOPBACK, type, 0);
-+	if (!ASSERT_OK(err, "attach_b"))
-+		goto detach_a;
-+
-+	snprintf(attach, sizeof(attach), "net attach %s id %u dev lo",
-+		 name, id[P]);
-+
-+	/* C is loaded but not yet on the chain. */
-+	if (type == BPF_TCX_INGRESS) {
-+		snprintf(cmd, sizeof(cmd), "-j %s before id %u", attach, id[C]);
-+		check_attach(type, fd[P], cmd, "attach failed", id, 2);
-+	}
-+
-+	/* Refer to C by program ID even though it is attached by link. */
-+	link_fd = bpf_link_create(fd[C], LOOPBACK, type, NULL);
-+	if (!ASSERT_OK_FD(link_fd, "link_c"))
-+		goto detach_b;
-+
-+	snprintf(cmd, sizeof(cmd), "%s before id %u", attach, id[C]);
-+	check_attach(type, fd[P], cmd, NULL, before, ARRAY_SIZE(before));
-+	snprintf(cmd, sizeof(cmd), "%s after id %u", attach, id[A]);
-+	check_attach(type, fd[P], cmd, NULL, after, ARRAY_SIZE(after));
-+
-+	/* Both directions use the same parser. */
-+	if (type == BPF_TCX_INGRESS) {
-+		snprintf(cmd, sizeof(cmd),
-+			 "-j net attach %s id %u '' lo prepend", name, id[P]);
-+		check_attach(type, fd[P], cmd, "expected 'dev'", id, 3);
-+
-+		snprintf(cmd, sizeof(cmd), "-j %s before id 0", attach);
-+		check_attach(type, fd[P], cmd, "invalid program ID", id, 3);
-+
-+		/* Truncating the ID to 32 bits would select A. */
-+		snprintf(cmd, sizeof(cmd), "-j %s after id %llu", attach,
-+			 (1ULL << 32) + id[A]);
-+		check_attach(type, fd[P], cmd, "invalid program ID", id, 3);
-+
-+		snprintf(cmd, sizeof(cmd), "-j %s prepend before id %u",
-+			 attach, id[C]);
-+		check_attach(type, fd[P], cmd, "unexpected argument", id, 3);
-+
-+		snprintf(cmd, sizeof(cmd), "-j %s before id %u prepend",
-+			 attach, id[C]);
-+		check_attach(type, fd[P], cmd, "unexpected argument", id, 3);
-+	}
-+
-+	close(link_fd);
-+detach_b:
-+	ASSERT_OK(bpf_prog_detach2(fd[B], LOOPBACK, type), "detach_b");
-+detach_a:
-+	ASSERT_OK(bpf_prog_detach2(fd[A], LOOPBACK, type), "detach_a");
-+}
-+
-+void test_ns_bpftool_tcx(void)
-+{
-+	const struct bpf_insn insns[] = {
-+		BPF_MOV64_IMM(BPF_REG_0, TCX_NEXT),
-+		BPF_EXIT_INSN(),
-+	};
-+	int fd[NR_PROGS], i;
-+	__u32 id[NR_PROGS];
-+
-+	for (i = 0; i < NR_PROGS; i++) {
-+		fd[i] = bpf_prog_load(BPF_PROG_TYPE_SCHED_CLS, NULL, "GPL",
-+				      insns, ARRAY_SIZE(insns), NULL);
-+		if (!ASSERT_OK_FD(fd[i], "prog_load"))
-+			goto out;
-+		id[i] = id_from_prog_fd(fd[i]);
-+	}
-+
-+	if (test__start_subtest("ingress"))
-+		test_tcx_attach(BPF_TCX_INGRESS, "tcx_ingress", fd, id);
-+	if (test__start_subtest("egress"))
-+		test_tcx_attach(BPF_TCX_EGRESS, "tcx_egress", fd, id);
-+out:
-+	while (i--)
-+		close(fd[i]);
-+}
+ 		return prog->enforce_expected_attach_type &&
+ 			prog->expected_attach_type != attach_type ?
+ 			-EINVAL : 0;
+@@ -4661,9 +4667,13 @@ static int bpf_prog_attach(const union bpf_attr *attr)
+ 	if (IS_ERR(prog))
+ 		return PTR_ERR(prog);
+ 
+-	if (bpf_prog_attach_check_attach_type(prog, attr->attach_type)) {
++	ret = bpf_prog_attach_check_attach_type(prog, attr->attach_type);
++	if (ret) {
++		/* Preserve legacy -EINVAL for non-token attach failures. */
++		if (!prog->aux->token)
++			ret = -EINVAL;
+ 		bpf_prog_put(prog);
+-		return -EINVAL;
++		return ret;
+ 	}
+ 
+ 	if (is_cgroup_prog_type(ptype, prog->expected_attach_type, true)) {
 
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
 
