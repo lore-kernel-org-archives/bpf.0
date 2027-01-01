@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798833456;
-	b=O/e7KQ/c/rAzKQJJXCzktTbK2jyCjBqZTW5hMc+lLwxZzRTpLMkDPdHED09N9y+P3/qM
-	 y2Iln7M6jSIrbSbKv94IB1Ig8M6W2Yth0s/FA6+ANFZgG6PNJPQ/gEDexFzvRKi/nm1LG
-	 732vexo24PH770kzN/0cNDQQX4JA/zh9ZHS1fsXQhST+WcJdUgUasg7RiOocz6pRrbtfq
-	 D0eWeN1tt/38agcS7eN1U4Ja0crrixZcbz26pSRMZxt/aSqcOAR54SJR0LDehl9wGldxS
-	 cKoHuJfqO3V9d1hI1p+LUs8T3/yT/X6/LvGlGdUKeuRV40sWlERwi7kI0qlFWF7Cn6w==
+	t=1798833671;
+	b=VBtlHLRUPse11mf+io8gSVgIYzIPoTh2wBMMWMgkLmaNj23ZWJSjm4156JBnsxepIy7M
+	 Io4BRYe+pOmOzv0EFo+MoGUmLCJuXqiljombI3qZKKRnDkUs77cDfoyNRDXEYciFBfL+Y
+	 KzS3gVjPyN1RgXdZQ97ja/BnFqtruNlVAwMs4z9HAnhAOUmB1vqahsncJU4JDcMRow5QZ
+	 2cgoi+Sp0Hgn24Pk1aV1OI+JcQYR5iG9q1uLnQiHiiUVfWrxO6bbUPrcXYfPmuEqfVKTl
+	 IIhn0v2DvaMUDa07QoAqk3v2TblU3bmGp9NRAdHGoWnisWZQG8gngdXNSsALDY2F1bA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798833456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798833671;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
-	b=oR9uyrO+QQuLm1SNgFhPs6ujTeIZeq9MPA3FtlyHAFa87wjnywsjpjImNwqPK1iatyB+
-	 IqoL3bVleiu2fY0HG6P8XwVD7kUWt4pX1ivDg8+06/LlfSDZCmgtT3RAEKJbH6hdPJ4Yp
-	 ScSYzUFb5B521TDpBA/EoTQ+FfD7PhP5SwfRCfbeLeYr56wNgxAV9SSvvzNS9nRD7xilF
-	 rDn3aAX/HX8UB6kNbGqdYkfn3BHjvOI042agf2gw28D5mGs6THph5CtHztdJ5w6n44tKj
-	 RD3gsY1cXHE3Tca52rkM4r+q4biVgRgoXH+/Jyw01wdVx5TaX2lqE2xu0jVm0aeZ85w==
+	bh=8+p037JoFkoBIyvQmJcgiCwJmuTXEFxBkeUNA/etrkc=;
+	b=lFVhHosySH1SYbf4DqLql60Bg2fSCA2XaOcqkWl2gjoBZRhD/hveCPd+Ukj9yKK/cbUP
+	 IA6JZ0A9xw4OW1XZy6deV8vNhAPRw/fitzKEMJTRhsE8f6Z3YbKGgttPrlb4oyS8ZBAIp
+	 H20QBIy9oqYsURkTxxGa+1omr032/v+z2K31Y3pYvJRAjod2hC2UOsQYxw057djD8WlcU
+	 oScWd7mZRN+NtG6DKfEWfEak8oGtOI0Eebzt1iol0s4EQ9sSWsJGNugyt6BmmBd6nr5Dg
+	 Ya1ILtffVhyrOUkAQ3/nodUPClu+JSR9nrystEDRB9fJca7JhvWx7iJqBBvw37LLvng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=anyfinetworks.com;
 	spf=pass smtp.mailfrom=anyfinetworks.com;
-	dkim=pass header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=ENi8NKbZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.52
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
+	dkim=pass header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=Aqw3Mimq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.176
+Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD06C606A31F
-	for <bpf@vger.kernel.org>; Fri,  1 Jan 2027 19:57:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD06C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F416C606A683
+	for <bpf@vger.kernel.org>; Fri,  1 Jan 2027 20:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F416C606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=anyfinetworks.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=anyfinetworks.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=ENi8NKbZ
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-9a39eaa5751so3974074241.0
-        for <bpf@vger.kernel.org>; Fri, 01 Jan 2027 11:57:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798833455; cv=none;
+	dkim=pass (2048-bit key) header.d=anyfinetworks.com header.i=@anyfinetworks.com header.a=rsa-sha256 header.s=google header.b=Aqw3Mimq
+Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f1d7e6b5f9so4838208e0c.3
+        for <bpf@vger.kernel.org>; Fri, 01 Jan 2027 12:01:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798833670; cv=none;
         d=google.com; s=arc-20260327;
-        b=mMPbT7llYqoLBtt2m2MDpIvvrKZFys0vwkDkO1lrxVtqmursMjLrLCdSOqtPvR55q0
-         vyAVS0KeqiB3Q+aHHizHImGF0usKOQNNnirwvIJkQlwZrKIuYFxAobrvy5sSp9Xc6F8X
-         uL1gM8xRmFLR59ITA1+5wg4na+JsAPKhn4X8/oU8gvhqiA3YnzwofM7EwMd+gwR/VEy7
-         YL7SMk+o1P8hhCfQtilKcjWD8ekaXZqxSP/3dlq4wtrXgpKZy/CGsJAKTLyPJ+IGSKHO
-         0WDpo5fw8Yi8DWwa6EXgAs2PwiG89ooeuPm0y8dgxei6RYFy2LyrtpUNKUxbpETdxngN
-         KRDw==
+        b=BNdFeeWkrU/bfgWHTVQRuwPT/mRqyCKwKbvwPp1pw/mA/cfMHd/AY3dSbVz9MFBk5q
+         tHi6v9Xv4guEM2eNRQK1agflp1JFXVyLj6DgtkHMBh1DoxBCv4Q4ajEXCxuNauarhuRU
+         1PuMr42Np5qxpJbc4pMzBbQ+Io2OAZMJQyRiRvySS8j23PKDlAk3dTrjlWLASiTbNJi+
+         FHusyvp8VmmPBanCMhWab14Mri5m0Dm+WzvG84iCqiP03G1spuXwqiEkC5+5y+tNMSdi
+         UyKnIe4m72XTwIkvo+5KQ81l6FcKJ5XcBHIEyq4axB1EEklk//N7V3QSmWeBqrMVwflI
+         RLDQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
-        fh=ArzoceGgM+VqZx8GG/BPZ/hMXpMyyNdyrhLud9XJAbY=;
-        b=lJhyDw/5K3JRJKT9hgf/MPVWjLZU3QEfGGZLTdHcmjJAcPQNUyH6WyAhRW+5ZQZ7A7
-         ObMnrx/ASRECFHyXo7NJAaryR18DVm9ZJIe786yvKstdMp3VVUQUnDZ4uF3FjCUERv30
-         IyyJ1D6YAAQkNYl6T3Fe5wcy+P4sdsSkBt9+6ZM3SgHYfbCvNAkfiCmRecmhWd/QrS7R
-         kx8gLTZ9bPAFh6k7mfhdzYlxNdcKW0mjHfHOspMH4nakufR2C0+T+WrGUSLNWpON5F4+
-         VFuC5MKpDVUPrHRsJ3BXua5aImc+jenv3IEBwTGiNBu86dsWg/pmkGzPZ4W814VyOkIr
-         kT8Q==;
+        bh=8+p037JoFkoBIyvQmJcgiCwJmuTXEFxBkeUNA/etrkc=;
+        fh=KK75FKwUItEhM/lj+fT9J+HRIPq5JnMnXcXcRX7KYns=;
+        b=GH0A7zweD0z1zSwuQLcC1iDv1ogT5esiYsEyqaNm3HbUimzfYKNEVMazY1/RvngPAF
+         V/1VZrGeTBdpD5Qvu/4McJic6OWrS0crTyOLQ41UIfFB+VdYjOvWlpv9M3sI1y/leGls
+         SP+l7oXw0ZdhQKfafCF2qm8Cv81z7wa8+XVx2qKN8JJmu7PpNLjEhQAlmcrJTy2gzFM0
+         QNlAaHc+R6aY90l/1uRVy8U+G+SPWrJXPdXXbLuHvOHOnPkknG91zrhH1QCts4k7vG0z
+         62Gjg0q0WymqsTIs+a3taxSdTR2XeI85f04UbtJQktzZLGx+uFoAz3inVljRzV/lKl9W
+         ocQw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=anyfinetworks.com; s=google; t=1798833455; x=1799438255; darn=vger.kernel.org;
+        d=anyfinetworks.com; s=google; t=1798833670; x=1799438470; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
-        b=ENi8NKbZEEVYXNRx1Dq9bHZLr8SL/WRqpStMsPYvlNsUhf/OfvQHo2lLrqfnkmi+mv
-         obhjzjhUXQi1S8Terl1NDr47PisKBW6k97fblej+zXJP9VjOUDxjXv17LyU5aZr5SEO6
-         kbQ+U7k4X9dbhfAn4MQYKL6fSpN1QS88g5ADgJYtKqFTK30TH8/3c0VvR/M5uYMfRQun
-         vnVBkqW2xEcBxoqqADI0+52wBi0d7mm9H1kLvDq/YkPb8u0pTsZvkrt6GkTjGOzagoPO
-         EwYGaZjlE8ppIShhhHdZ/RJXMj2jVODa6jUIqy8Lehqn4m/ZVHaRW2ixsWFx6YkP9FMv
-         h/Ww==
+        bh=8+p037JoFkoBIyvQmJcgiCwJmuTXEFxBkeUNA/etrkc=;
+        b=Aqw3Mimqgqu7ME7UkXoPvgVS9FZzGd4RJKS0HoEDdHEnjbLMxRRnZ8EjtLmvrUqlor
+         yISQbg8jNuCPnPP7WCF9ogNDhOY68/q+tyxems3rXsTeyomyjpRjBGEVcKF7NxYKySmH
+         79WSmCyKaz1JOLiB0zjTcpx5zUu7QxT2UnwqQHjqfw2Mw471s2YSOLtwdhoHLgndcQlr
+         hCuhnwh3fCeE5lnozZO31C8zQLcYBQxx3IenSTM7OWLvunDNqj7ZonjrsR9qkn+T4AC+
+         9UB3U3jV/C0Fk1lvA3Zs0auKVGu+GNf+Fwo1+e55rQevpVAGfVbOFXi1n7FyxxaTz8MB
+         4bnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798833455; x=1799438255;
+        d=1e100.net; s=20260707; t=1798833670; x=1799438470;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SYk9FwOAUvkx3smZt9Kb7EIj9Gj9UCbcjxJcs/C31Xo=;
-        b=1eocpOukz9sJADSbF/NJe4/zZH6ahB/LO5jB5k1LaXUUoe8lAuphKQIikoiNKU+3XB
-         /i/3/623Er8jWydtwFkkFtE+GhNesDLI0ZlKHyo1eXvoyDFLP5hVVtJa2FITwzcbyhFv
-         /Bwys/rhRorCWHc4eqc3V9H/u7FWjuVipipiJyV/211hNYWtu/fPdNQoqkax0m3Ou8v3
-         PnYKRWfsX6ZVfORclrx1jx7vXzR9PJKkIYoAgBdDYZxYkyADh7rZ1jlGIrTjn0LiP3Yv
-         I/6IkZSGFvtRA+fX9DcSeg/Rrxft/Be3kmXqyti9VA1/VceZGcU07VQiTqixCzLC67mC
-         K8ew==
-X-Forwarded-Encrypted: i=1; AL+hErEDCBxuW9biiM0qvBd+wja/u88DVPwVKnua7M+2lEnLvGx1v6jPZA2E5bztfx3M0PKvzWI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpqP7z5JK5Rc0S9AoBXK0SrhV/V2DBQk55feNPBN/f3uCtH1iG
-	wXhPlV5uJhazM70L99YSxpJTdCPXPsziNCygOEmxtYwtcgIRGFb5HtbzevZPMdl9U0F9FbGSZ/X
-	aowoLfgxrbjPsoLbKId2EENKJPq6z/oduWyQXlfP1Ow==
-X-Gm-Gg: AZFdTZcfnYRocQotoYtImMpdGARnfUkspsyt+r3uQIhm0o7PjYe2NYlNS6GDKyZylaY
-	iqZo0ZAA36rs5q4j9b8SKP02xXcnswRUtbULTLEsRCxqsvM/qSWDrTBfYqM3fYpNuej1NxZc1eG
-	CMrhdL6isDWbmVkXiKNDlDyzKI+8o0l0X80OBUtV0qvuLZUd7BFYsq46gNCih2qVpBp2E3GHEAu
-	weN6EuPXHgoG5kM2oR3puJhhUPHECIcJretTh9ufoybiJ+UIGHZyR8VypXn0fFM597inXNjyqty
-	3iaDrEFIG+TgdrX4UZ16d/mXmAeIn9DCXE+iAYAZjllErvGGBDoQuAjW//x+2q2WIrF/S3OE25z
-	e3ncC1ejZd7T0zPJf/ZLtqjFNJTD79iLgsokJSEXYpN/pZafXXZLmjD4mig==
-X-Received: by 2002:a05:6102:3f55:b0:7dd:b2b7:3c2 with SMTP id
- ada2fe7eead31-7ddbfca2793mr10737876137.0.1798833454727; Fri, 01 Jan 2027
- 11:57:34 -0800 (PST)
+        bh=8+p037JoFkoBIyvQmJcgiCwJmuTXEFxBkeUNA/etrkc=;
+        b=E8+EUlZTe7AznwLHQQB8XtZBo7cUV3HXJ8Iw4pZ1fDGzXmYi/xS8ogXhgm54Sea0u+
+         ucVx3u10LWwVZjRc0azCz3k68/84ABtKgT8rfAamqeHw14OY3Q2zZ5hIFfRZSxsuSWDo
+         /55WUTExCXvsrXWoy63kptaSEFWw8JrditwkA75KG18KstlPx/Z9VWVX3tq7jMta3BaX
+         h63hrRcDDaWWLe+F14PVRTcWEipK9EzqMXbxnotyM6s/tdPLV/smK6siGe7olJBaI2ka
+         8D9EGYGvyGWsIU84rntW5FTxyXSaRmlpA/y6FfyOlaV/EeFuQeqpv3RTP8dObP5KreEG
+         3VeQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2oWhE9M2Cd/cukinLshGyVe/mIFKDyq56/FmHP7SHsTZWUvQfgfJdd2ubKjW97alVQKs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVxqqWrqyWRT5+o6r1/1Ki691X8MXVGnKpdtrc8BMYQA51BwO6
+	vLDUlu3JG/DvFC2xRJgRy4QEvvOB39zn8P5Qnqe/g8DQADW4sjTYw5geVenLAsDNw99rJ+lGrNN
+	bB2pZFKzHYGIFTBBLpUqd0ImFhobdC76tSh8Vy/7J6w==
+X-Gm-Gg: AZFdTZfu7rEf8XIT3F07GfzaKkGe0lTTndMonMwSq4pvhDInra6Ul2VMDkHzCpstG+T
+	KHh7T4tVA782yYh5eCl4OAoURV2ABhp8zdGKVdjYbCO5j0BPRGZTE9mBwd+xBYeyLagZQ8Mq7uO
+	8Z7GCZfb0O/F7hVowwd8J0nnBmt+ic8wUm05ycssBEyrm7gru2o3N3HNupNJaZz0ZWMN8VqQ6Yf
+	kvrl8d/VI1eluLWkiMybCvHa41SxMFJPqAUwsVlV9h4Xd24arvVWYrjRMr/cpVqFcJ3m18DcGIZ
+	WOJzVJaIbVy5xWgAYPncdA/+LNwbg1/OdqNe45BCZNPBrudFnbsRaLp/kdJX+0JvJ5NGKLC9ZtD
+	IsHonqqp7+ZQc+XnwVlrYST4edFr2zqek2hzvuaoUAMqXcz2TR+kZS3r3JQ==
+X-Received: by 2002:a05:6122:6603:b0:5f3:5bf8:74f4 with SMTP id
+ 71dfb90a1353d-5f35bf8760cmr1447179e0c.23.1798833669941; Fri, 01 Jan 2027
+ 12:01:09 -0800 (PST)
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -104,14 +104,14 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228120155.58498-1-pepe.schlehofer@gmail.com> <20261228120155.58498-3-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261228120155.58498-3-pepe.schlehofer@gmail.com>
+References: <20261228120155.58498-1-pepe.schlehofer@gmail.com> <20261228120155.58498-4-pepe.schlehofer@gmail.com>
+In-Reply-To: <20261228120155.58498-4-pepe.schlehofer@gmail.com>
 From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
-Date: Fri, 1 Jan 2027 20:57:23 +0100
-X-Gm-Features: Aa3M54rayDlG6MEY9SFeB4j4oCIUHyfw068OZqQYv_mTwqeJ1HXP6ujJhQbcWF8
-Message-ID: <CAM1=_QQQVohQ_25mzMKXQGBRt6eK1kXtjRhor-LG-FMhqzkViw@mail.gmail.com>
-Subject: Re: [PATCH bpf 2/3] bpf, mips: Do not use gp as a temporary register
- in the 32-bit JIT
+Date: Fri, 1 Jan 2027 21:00:59 +0100
+X-Gm-Features: Aa3M54pMFq_COLOFhvHDR881n8XoSbcoQ9J11en9JoOHHGRuCIIqH8J1tcWY9X8
+Message-ID: <CAM1=_QSP_67tW-oAQ0ewU5KA9PMz08Zo0KX8K+t_Hk=tXW1ndw@mail.gmail.com>
+Subject: Re: [PATCH bpf 3/3] bpf, mips: Do not write to HI/LO right after mfhi
+ and mflo
 To: Josef Schlehofer <pepe.schlehofer@gmail.com>
 Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Paul Burton <paulburton@kernel.org>, 
@@ -120,47 +120,79 @@ Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
 	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
 	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
 	"Maciej W . Rozycki" <macro@orcam.me.uk>, Nicholas Dudar <main.kalliope@gmail.com>, bpf@vger.kernel.org, 
-	linux-mips@vger.kernel.org, stable@vger.kernel.org
+	linux-mips@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Mon, Dec 28, 2026 at 1:02=E2=80=AFPM Josef Schlehofer
 <pepe.schlehofer@gmail.com> wrote:
+
+> +/* Two instructions between a read of HI/LO and a write, if ISA mandates=
+ it */
+> +static inline void emit_hilo_delay(struct jit_context *ctx)
+> +{
+> +       if (!cpu_has_mips_r) {
+> +               emit(ctx, nop);
+> +               emit(ctx, nop);
+> +       }
+> +}
+> +
+>  /*
+>   * Mark a BPF register as accessed, it needs to be
+>   * initialized by the program if expected, e.g. FP.
+> diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp3=
+2.c
+> index 8f3c556c1252..94a8a34e5d1b 100644
+> --- a/arch/mips/net/bpf_jit_comp32.c
+> +++ b/arch/mips/net/bpf_jit_comp32.c
+> @@ -511,6 +511,7 @@ static void emit_mul_i64(struct jit_context *ctx, con=
+st u8 dst[], s32 imm)
+>                 } else {
+>                         emit(ctx, multu, hi(dst), src);
+>                         emit(ctx, mflo, hi(dst));
+> +                       emit_hilo_delay(ctx);
+>                 }
 >
-> The 32-bit JIT uses the gp register for one half of BPF_REG_AX and
-> restores it only in the epilogue. But the kernel keeps the pointer to the
-> current thread_info in gp. Kernel functions that the program calls use it=
-,
-> and interrupt handlers too, because the exception entry code does not set
-> gp again when it comes from kernel mode. With a wrong pointer the kernel
-> crashes or hangs.
+>                 /* hi(dst) =3D hi(dst) - lo(dst) */
+> @@ -526,6 +527,7 @@ static void emit_mul_i64(struct jit_context *ctx, con=
+st u8 dst[], s32 imm)
+>                         emit(ctx, multu, lo(dst), src);
+>                         emit(ctx, mflo, lo(dst));
+>                         emit(ctx, mfhi, tmp);
+> +                       emit_hilo_delay(ctx);
 
-Thanks for catching this. The JIT does not use $k0 and $k1 for this
-exact reason, but I was not aware that the kernel uses $gp to hold the
-thread_info pointer.
+A single nop is sufficient here, since the addu before the next multu
+fills one hazard slot.
 
-> BPF_REG_AX is used for constant blinding, but also in normal programs. Th=
-e
-> verifier uses it for signed divisions by a register, and also when a tc
-> program reads skb->tstamp. In QEMU, both hang Linux 6.12.122, 6.18.68,
-> 7.3.10 and 7.4 when the program runs many times. With
-> net.core.bpf_jit_harden=3D2, Linux 7.3.10 hangs in one of the first tests=
- of
-> its test_bpf module.
+The two-nop helper is correct, but perhaps emit_hilo_delay() could
+emit a single nop. Then callers can invoke it as needed. This would
+allow existing instructions to fill the hazard slots and save up to
+two nops in each 64-bit multiply sequence.
+
+>                 }
 >
-> Use the ra register instead. The JIT already saves and restores ra when a
-> program changes it, and nothing needs BPF_REG_AX after a call.
-
-The value of AX may still be needed by the BPF program after its own
-function calls. The 32-bit JIT implements some complex 64-bit BPF
-instructions using helper calls, for example 64-bit atomics.
-
-Since $ra is overwritten by jalr and holds the return address after
-the call, isn't the AX value lost in these cases? $ra is marked as
-callee-saved, but nothing saves and restores it around helper calls.
-
-I haven't verified this, but I think adding $ra to JIT_CALLER_REGS
-should be sufficient to preserve AX across such calls.
-
-Thanks,
-Johan
+>                 /* hi(dst) +=3D tmp */
+> @@ -548,6 +550,7 @@ static void emit_mul_r64(struct jit_context *ctx,
+>         } else {
+>                 emit(ctx, multu, hi(dst), lo(src));
+>                 emit(ctx, mflo, acc);
+> +               emit_hilo_delay(ctx);
+>         }
+>
+>         /* tmp =3D lo(dst) * hi(src) */
+> @@ -556,6 +559,7 @@ static void emit_mul_r64(struct jit_context *ctx,
+>         } else {
+>                 emit(ctx, multu, lo(dst), hi(src));
+>                 emit(ctx, mflo, tmp);
+> +               emit_hilo_delay(ctx);
+>         }
+>
+>         /* acc +=3D tmp */
+> @@ -570,6 +574,7 @@ static void emit_mul_r64(struct jit_context *ctx,
+>                 emit(ctx, multu, lo(dst), lo(src));
+>                 emit(ctx, mflo, lo(dst));
+>                 emit(ctx, mfhi, tmp);
+> +               emit_hilo_delay(ctx);
+>         }
+>
+>         /* hi(dst) =3D acc + tmp */
