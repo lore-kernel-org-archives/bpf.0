@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798832804;
-	b=oc2rbE6Imoc+gPVvkhWtTyCyuogZV8L8DOHQsMbzPaZ2i3KrvDQu35gD1m6FWtdMRBN+
-	 WfZpU7qbL6XLRq6CcVvFXJZEOZ9Jm1BD1/vuE/JGWIV1WmwUPQ1knuVz/tBImEBnMg9X+
-	 tR8w34/ZjrkBsrseKzjmSwE/OurMyIVNEVNVGFLQt6G3yyqvhUbY38ZskZHJ3MjapASXf
-	 C408e8GyaUgmDceWtD1aEfXL4W4nmOS5z77GzlLpEXryNVFTfjmLfAz3wkFzboEoxAr6q
-	 acRB3MySvDfe9vpfCDUbVT8F9aXAvsYWFhk7Fnu547kSjr906QZv2dr4/RJxvENoR6Q==
+	t=1798832813;
+	b=l1WyMg38RX4Y41ooDY8ykDoosQ0GQj8lVv+AG4RczKWg+a054HaneIIIQRhjGXCXbjqq
+	 XjbkiMT3zyUg13kuiogiBBcgXPluq7DfglU002414MyXcJgnDY874FAP8mIIsmXgZCw5V
+	 VIJzhRQZx3IZYu2pQEClWi1DecMGsn7bXxlY45vy16J80O+weCz9k/7bkzTP+H0vhttza
+	 sqX/IuHRoFH8hSY9SSwIeOoFSxYmhmXQ3eb3/4iiKrxt+D4y/yBdU1sx5fWkPTjgbDNKv
+	 MUf/2ohSErzB9Cmy/Q3EGYd9p5dRvJ+4nlDJN875D5au0OKjicX+SKIuPlaTmOL8HHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832813;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jy5y1orXpVgPrdNRGe7KGNjnteMP2ViHfEQ4ZLoxr30=;
-	b=IxMDf0annd5UXr9z9AOJfJiZ7JQUIEsQ7nCBdpzzBTYBGtO7HOGfvG5xFcBF3wiBUMOb
-	 xluUxYYR6hTiet+mD/n3O1fmZpC8E1gHoitIfkgyEuLYzPfq88AjFkyDY2LAsC5+MmTj8
-	 0/KTWer1aJaXpOlwhwUjoV5Z2QO9NvM3wffbLCfqV1wozAifYRGi/28YaYmcnESBvFQhr
-	 TR5bEX7OZ8/zVFHbsT9P370BpQHdf8z3c+qYw1f6LO/HGqUfp6Shm38xpCqQ+YHsixstt
-	 xu2oyGfzXmduEofGNGFzDO/zHZHjARLHaF9KtuHJp7sYj2BsBV806quge7pTqc4iSHQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cj8RVelNpfzdwQXoWzh34nzNMBGWSf8uJjukmJFqYiM=;
+	b=vbjUm8hLR8nBW3aBaC4QuDfQBtCor0WtO0tdtiU4loUbTBUY4vZrNntyoIp1piQrbo1E
+	 Mksi3OgEzBDhJcqEESoWbzAZW4tX/78YH6jxZGXWslXFkBAFJtXt+RHmVZpUIKJha9a/n
+	 osnYkaHn6idQyX5el+XSUWacufjm5k+kixWUNXvhrC72bEp7zT0EfgLmPCMARsHj6KyhR
+	 bzanm9C5Ef1YCSeVHUOm98+DJt5dQAeVRMqA88TUyj9lV0v2Fh6TZFQ0ksR6Mv5+rjcO4
+	 N8CP5XXQG5uJBxM+4pzWKEB9wnEbDgv08TMsodSj44pkSJoIIZ2v8xzuak7mq97kzjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rdklXVUo;
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xCS4An//";
+	arc=none smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6F5606A684
-	for <bpf@vger.kernel.org>; Fri,  1 Jan 2027 19:46:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF6F5606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A01606A683
+	for <bpf@vger.kernel.org>; Fri,  1 Jan 2027 19:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5A01606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rdklXVUo
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c5c9d325d1so6461410e87.1
-        for <bpf@vger.kernel.org>; Fri, 01 Jan 2027 11:46:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xCS4An//
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3c4a50a7f89so63689211fa.2
+        for <bpf@vger.kernel.org>; Fri, 01 Jan 2027 11:46:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798832802; x=1799437602; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jy5y1orXpVgPrdNRGe7KGNjnteMP2ViHfEQ4ZLoxr30=;
-        b=rdklXVUoc0XRY7Lbi7TxbS8fRHm7Nuh3BXg1tLEHNciI4+esOxi9mvFprxgEZdE9hA
-         NT4M7l+hwEsUUspOlf+PaJDWKyhSJUuXfph9pakFdNzxI/YOCCuBr5U1ssJIZnMv+4/Q
-         k4X32SK+6XMQC6mvXsu/uyoxFNPIZR7JaMMk2Fl5U4LqL6jL/VO4KYuxV/Avi5pa/3T6
-         xtmR/niNTSJarZfUagFSZEd4NJMh7l6X+zRWum1U+jeQH0HPI369sJ6L8D4h2fC+YF1C
-         uoejfrAc+tE8vGQRpAVdHMGsd3lsq87/gRjtvU0ag0jsa5IpO4ZWo+SHVfL9GvKECtCh
-         /YZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798832802; x=1799437602;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798832811; x=1799437611; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jy5y1orXpVgPrdNRGe7KGNjnteMP2ViHfEQ4ZLoxr30=;
-        b=bqqOqc3yprNLS9DJdqhJ2DyNp5tJHxl+pFpxBAJ3XySErQeggqHqlKjaowpcUpD5l8
-         c7pQcZIy0TZAOhPDfPS7FQLlUbdcafaW+RlAqkd+owzuHpt8mcdSLB8d+WtKRyikSwrg
-         b27rTHooFJ7AbkJWHXWm2pB8kCAWwOfYAfWKuPqGcWgtQCVnb5JdpORvF3OCAe7YKBjv
-         SSQtozJKh0Z0Fe76MTAIZKwPjyAQxfn2fJdxrg2GfyL6ju9u7gaEQZ1nNAqJA8f9ud9V
-         rTHarxOy4tI5DaWL4B8eVTYfxFSuOJDZFXP9gFah0D6d4TLB2m6TpxVfjx4xgXnRrO9E
-         znrw==
-X-Forwarded-Encrypted: i=1; AL+hErFunNK3j1MwKyc6XhNSd5yfk4EcUK8wdrN3OF6R5zQGKWa2J5DjRgb+zDsLt06nNMXVX3M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbU0D7e/4UaTICjNpRqJHcHPSfZB9/oFIo4U/nJuRxav/EuGh5
-	fbPiOEAvdaz2iu94oKhXL3zrD2NBSkTJK+AwPBkw7z0lfvwuO/b3E0P+
-X-Gm-Gg: AZFdTZclAcz2W6gY8tABpvZNCmIyHsaLAOIWtt8grdDHOGXcSDaZhVX9RiErY96SIhd
-	KWYV1yd9OPRUr+NDIWor1mOsM4yqeOf9otS4XLzoWUge1qxQn2Roy41fsI2D63LcxUblaVLngTM
-	Escu+bxqmJIsuu9zKLUWTrXtWunLI0w/Po0LFcfvyDciwWeyVwpyvtDsF020MkWs1I28KK7nXzG
-	pV+t3Kdx+9RBnLNbz/9nnv5NnYfqk5XHaU/QGlV5x5vUzAneKQoaNFmKYb7ohs1eMTgQ6cllrqx
-	z304KMIXXA2/H6+mW6eq69pu1OtWvYofEGWCqBKSp8SVBl3q4noJJKi/fslXytmomKOT1zN8sqQ
-	Q5FnKyrUHkqcudFLgjBZ6r2B7+Kee94wv/dmYM5f0nFlpxZlJlc8Wgs6mvnA0S2s8dlwBQxtRpf
-	TgGFZy52sCdYOuXoTOqL3n3uPJglF7C9KQXd8m2urHFC4a4C4CE+ZuF1M90ZnqzEU8UXTuE6lfV
-	j4lGc9BxJ3vNG5ctIy3tLEo1VHXhaw1z4g7f/Alx3Bx93U8Lkrpzh5BzvYPUADYZJfMoT0rGUQl
-	tGOdzf2YGOXNnm37kwYofYztjRrPYuRjt1rNEfQ8Ry6d/qpzJY8mates+v3/Kxs7n2CHXyVoaWx
-	RQBEqa4r1JCWGdBB5CVdBwacYMEV4i/zDUZ3EziYV9LK6WfjQP4Rto4xYbJjmDUwAE7M=
-X-Received: by 2002:a05:6512:110f:b0:5c5:51ef:285b with SMTP id 2adb3069b0e04-5c5a3ae519cmr7253480e87.4.1798832801597;
-        Fri, 01 Jan 2027 11:46:41 -0800 (PST)
+        bh=cj8RVelNpfzdwQXoWzh34nzNMBGWSf8uJjukmJFqYiM=;
+        b=xCS4An//sjac9bEL3LcCR34k86aeaHJgut9ZGAaSbxVuOY820oGHxjGLkwTpxDGrIP
+         h1QJMgHz2jSZqlf6rlhlV3VetM26eRmaPX4SQWMFjaz32aqwuqWcmpozK2LjVi5wRSN7
+         c2S0CJ+eu8aoVPiyxKmBhJztpLLXS6i3HR7yLnVqEp8aiN6ixqLozlNJm4S8FdgVX7va
+         EuIWe7cf34KPGzvKviyJeXdUtORYwbKQRYCMTiiKRJpGwE+4znn11ll0pdmQtOb4CJx8
+         S4AXsdj24VcmKk4DwR/ftidP1juu1CkN+xJaCY7vzuUZmabLUberw85eM26YM0/GslU8
+         dl6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798832811; x=1799437611;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cj8RVelNpfzdwQXoWzh34nzNMBGWSf8uJjukmJFqYiM=;
+        b=yXTT98ZTgNJMq4V2FHtuWzCpCxbKGcliHhOQWMJ4YnXncz4Er2YPQX+TFB54hBobPe
+         uR229CAITdqMKMqBkOVD/rqR/VlQmqFO6Wuo30EAQvKAX+rNi9TcSx483T/5521XaHDy
+         ja/0EYDPyZV/mq6lCO8SoUjXc8qHYO0g6LUPHJzkXii8duBZhAcLbCsOjF/JYy8dX70D
+         GwLfbh6v2WaY98et8BsssxcMsQWFwqRutesrf84qT/Y9sRZbNbTcbBC6hebTbbXlSxa4
+         ux1tnzUrIYFMandcriI/BpiSij3oiys20u0CMfF0u0Y1MDls56dXy+WmIycSf675yCXh
+         sMew==
+X-Forwarded-Encrypted: i=1; AL+hErFrVVCzD064+Fm8JJBCiaPtwnmbjo6+jdzrpxDGMXlfCS+HE7BXIen/YAclJWd2mhbHhl4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfQmmSKnfX/1fiKJ+EwWoeR0yCn6Qf78EggFA2QFcjzQFGPo8+
+	O6J4zPyPpkzJFNFHEUrxSauqIdLvuJa5WLcdJlFkCd7VZoCVwdBzi+Sw
+X-Gm-Gg: AZFdTZeB7mYSWkIC+Z3/K+5W1mI36SOI69TAWZewVp+TphTcvraOpvXnS0Xi7hi0CoZ
+	0a5r9T7BV1YDvdelXISj7l2eLERkRU7i/L7s49LXzhQo2Sc4xIe7TAJTzr3SikK4K1waFfGX4+X
+	XICGDLh8YL7kZtZi4m/GBdUnVk2qEoy2CWrw0gREegMeGOSp+0IBX9CWBZcdGieEonW1FYXYllD
+	7iC+iSrwan5fN+vw9wZpg0Cz9FgSu8ugNseFIklAPLdqfe1pEUTRYdwGJRvsphHa1qhYWp2z/0j
+	A3pbsItZ9eGqbIbtcRAj3hqnT9XxVjJXIAi7MHDzbo0YT1jOhjXswmsU4kY+Rtx/qGMebVEjNPP
+	EkuYHrGpm89j6ImE/+8uwuf/A+hnbF5bAMm6N2bhTdDLHHDCdfD+0MfxjEfbR2tRE9heTaz2dSf
+	a44rGeu2K1AT6Zw4+Df9kUHpHPUTvKBrJiVwen7/hKdEbCYaiJqcjgfklnC+WAufSn2OvnGZDTp
+	EMAcvteerU+rjpxijoWXzjquoDLsPjyX/rjvg80EXsSQ+rqu6y8pqXz4JrRr8cmgFrlF8TgjKRz
+	AaWDbYAGtxZWsTabf14y7SSH2XJKtSBmVBzpbQlkDG5ljShHJ6thvSo5qNt7bU2prUIaafaxHl/
+	qO3KBSEiUstAWW0V2H0z6ab+BhUD78BOpn5KUQwCRkBAVuoBngLUOfCkIbdF/RidiY98=
+X-Received: by 2002:ac2:51d6:0:b0:5c5:7a60:92ae with SMTP id 2adb3069b0e04-5c5a3d2fc3fmr6467953e87.43.1798832810846;
+        Fri, 01 Jan 2027 11:46:50 -0800 (PST)
 Received: from laptop.tail250202.ts.net ([2a03:ec00:b98a:f004:775e:56ca:ded0:5997])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c7785fcf61sm634446e87.56.2027.01.01.11.46.38
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c7785fcf61sm634446e87.56.2027.01.01.11.46.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 11:46:39 -0800 (PST)
+        Fri, 01 Jan 2027 11:46:49 -0800 (PST)
 From: Janis Edvarts Lacis <janislacis06@gmail.com>
 To: netdev@vger.kernel.org
 Cc: willemdebruijn.kernel@gmail.com,
@@ -101,10 +102,12 @@ Cc: willemdebruijn.kernel@gmail.com,
 	kvm@vger.kernel.org,
 	virtualization@lists.linux.dev,
 	bpf@vger.kernel.org
-Subject: [RFC PATCH net-next 0/8] tun: add AF_XDP TX zerocopy support for tap
-Date: Fri,  1 Jan 2027 21:45:30 +0200
-Message-ID: <20270101194538.934666-1-janislacis06@gmail.com>
+Subject: [RFC PATCH net-next 1/8] xsk: remove DMA requirement on xsk_pool
+Date: Fri,  1 Jan 2027 21:45:31 +0200
+Message-ID: <20270101194538.934666-2-janislacis06@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20270101194538.934666-1-janislacis06@gmail.com>
+References: <20270101194538.934666-1-janislacis06@gmail.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -116,64 +119,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series implements AF_XDP zerocopy support for the tap driver. Some
-inspiration was taken from an old patch (and comments on it) by
-Yunjian Wang <wangyunjian@huawei.com>.
-Link to the patch:
-    https://lore.kernel.org/netdev/1709118356-133960-1-git-send-email-wangyunjian@huawei.com/
+Software devices like tun access UMEM without any DMA mappings.
+pool->dma_pages requirement prevents such devices from supporting AF_XDP
+zerocopy mode.
 
-Performance testing was done on an AMD Ryzen 5 5600X host running
-Linux 7.4.0-rc7+ and QEMU 8.2.2. The guest ran Linux 6.8.0-155-generic
-with two vCPUs and a single virtio_net queue pair.
+Remove this check and leave DMA mapping to the driver.
 
-The host ran xdpsock with the following flags:
+Signed-off-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+---
 
-    `xdpsock --txonly -i <IFACE> -s {64|512|1024} -b <BATCH_SIZE>
-                -N {-z|-c} -d 13`
+Instead of having an exception for software devices, to me it seems like
+having DMA setup is the driver's responsibility and this check is
+redundant. But I may be missing something, if so - please let me know.
 
-The guest ran `xdp-bench <IFACE> drop` to measure pure
-throughput.
+There also was a conversation about this on the 2024 thread but it was
+left undecided. Link:
+    https://lore.kernel.org/netdev/75b6f7686c03519a1aaeb461618070747890143b.camel@redhat.com/
+---
+ net/xdp/xsk_buff_pool.c | 7 -------
+ 1 file changed, 7 deletions(-)
 
-For single-packet batches, zerocopy improves throughput by up to 278%.
-For batch sizes of 32 and above, the improvement ranges from 28% to 44%.
-
-Zerocopy throughput remains relatively insensitive to batch size
-across all tested packet sizes.
-
-Full benchmark result table in Mpps:
-+-------+------+------+-------+------+------+-------+------+------+-------+
-|       |         64 B        |        512 B        |        1024 B       |
-+-------+------+------+-------+------+------+-------+------+------+-------+
-| batch | copy |  zc  | delta | copy |  zc  | delta | copy |  zc  | delta |
-+-------+------+------+-------+------+------+-------+------+------+-------+
-|     1 | 0.82 | 3.02 | +266% | 0.79 | 2.97 | +278% | 0.76 | 2.86 | +277% |
-|     8 | 2.03 | 3.00 |  +48% | 1.88 | 2.96 |  +57% | 1.70 | 2.85 |  +67% |
-|    16 | 2.09 | 2.97 |  +42% | 2.06 | 2.96 |  +44% | 1.93 | 2.85 |  +48% |
-|    32 | 2.20 | 2.96 |  +35% | 2.13 | 2.95 |  +39% | 2.00 | 2.86 |  +43% |
-|    64 | 2.22 | 2.88 |  +30% | 2.12 | 2.96 |  +39% | 2.00 | 2.85 |  +43% |
-|   128 | 2.17 | 2.77 |  +28% | 2.13 | 2.96 |  +39% | 1.99 | 2.86 |  +44% |
-|   256 | 2.16 | 2.95 |  +36% | 2.13 | 2.97 |  +39% | 2.00 | 2.86 |  +43% |
-+-------+------+------+-------+------+------+-------+------+------+-------+
-
-Janis Edvarts Lacis (8):
-  xsk: remove DMA requirement on xsk_pool
-  net: add NETDEV_XSK_POOL_DISABLE notification
-  tun: prepare for xdp descriptors in the ring
-  tun: add XSK descriptor consumption and completion
-  tun: add XSK pool management
-  tun: retry XSK TX when ring space becomes available
-  vhost_net: drop xdp descriptors on pool disable
-  tun: advertise XSK zerocopy
-
- drivers/net/tun.c         | 434 +++++++++++++++++++++++++++++++++++++-
- drivers/vhost/net.c       |  81 ++++++-
- include/linux/if_tun.h    |  50 ++++-
- include/linux/netdevice.h |   1 +
- net/core/dev.c            |   2 +-
- net/core/lock_debug.c     |   1 +
- net/xdp/xsk_buff_pool.c   |   7 -
- 7 files changed, 559 insertions(+), 17 deletions(-)
-
+diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
+index a1951582e5f7..36e5985f25a0 100644
+--- a/net/xdp/xsk_buff_pool.c
++++ b/net/xdp/xsk_buff_pool.c
+@@ -262,17 +262,10 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
+ 	if (err)
+ 		goto err_unreg_pool;
+ 
+-	if (!pool->dma_pages) {
+-		WARN(1, "Driver did not DMA map zero-copy buffers");
+-		err = -EINVAL;
+-		goto err_unreg_xsk;
+-	}
+ 	pool->umem->zc = true;
+ 	pool->xdp_zc_max_segs = netdev->xdp_zc_max_segs;
+ 	return 0;
+ 
+-err_unreg_xsk:
+-	xp_disable_drv_zc(pool);
+ err_unreg_pool:
+ 	if (!force_zc)
+ 		err = 0; /* fallback to copy mode */
 -- 
 2.43.0
 
