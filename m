@@ -1,46 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818163;
-	b=hrxx3rc6KmBwGOhO4FVWAjvnGuYUFPeQXbpbJEqnRVxbNFZmxmGn8pxFiB45lA8tvcP+
-	 SSx+9voOJK5ae6xoqUA+oH4402+XqetpsFAhvpw4ewJIzn83nq0InpvPbGiuHnqV56kP6
-	 w70MBQuqLhiuYWnm+Ytu+149dSZnIPBSRCxAYunkTXuo6HgiqLXuC5juDQolL+wxNaUSi
-	 +H16M7iq0ZqpEvndn5K6pdvRrdSEQRUXOc4Z1wsPNV32PBR+bL9KxbLGC6ixUnk3MDjU4
-	 ILZaL9ynb0fvqJiDEGyVbhKUZoXL3apsM7rkh/MhTODT6YxhZnJRTN55/LxX/pKZ9NA==
+	t=1798822579;
+	b=ixUbA29TL2/yP7d5gGxkdU6c7/NCEBQRMUh2WM2EPp9gRILm9sKySFA3xYZhkriPQOfw
+	 nca0K2dO36Z8xEo8/OQt/WvtRIEWAg5uAO9jm5TMaRlvVDyLEd/6K4Mmt3z8eJ3F2DukY
+	 ZnPrsvOWffhv1E82WSaUm2KaCGUc4dzBVA7QkuYOzxPb/KYNSKZm5iHeDhjUJ53IJNJOK
+	 HKNOTjqBjCpHvnq4K8R7R1HIMJDZdt4IsfHwM/A6/H2CiXREvvrN3YTtYvdE6b+szDAxe
+	 kG8n+MM0ddP75bzBdT05gjRG9qvF9d3ROtvxmilylxjf+At5hwoKo/q2GjFyNfFO8tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818163;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=Ix+22mwHz6k0lSU++KPxVdFpubsjLCck+KPwMXaBDD4=;
-	b=lIjxr9fLUyQT1ldyfFo1RO2zs48ITha8Glt3MhSNXJ6+hQKEXGjvVAcd2Z0tTTGzf7OA
-	 +42uXHo1VXKJA6MuFtsEXlLIYd7uHdAB74AnJ69BdfO034mWqRqDpt7mlNVpnXuF6rO+w
-	 S35txJLw/c3kWVVx0ozpYe0cmd+TqbtVthUxMAJxhuiL/FRVJY5kX8lx6VyLlsySM80yJ
-	 ckJdct2YhF49/jVeIJf0D77N7LV0W27P1cb6B3LPu5BYGKI3kFblZdd4y2dEdO0XppyBQ
-	 lC/BG4oGcG3jUjSnPPTMWQcIsgOk/EjMvJTD8yyYO5WkB2dEqXWuZb/1MIdl82bLrbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798822579;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=67MDMgbJEcWEX/2MPsgr0pfr9S6Cr37Br84StrrvqmE=;
+	b=b3PyxftUIeQL2U56eStocG5Fr+CGhI4d1ljpoOOnWqcbDiop/u2/a0w+W01xwnrGiCfn
+	 oEvpWcXhW9E9a4r6w2vttK5b271c4rwGp/R+B0dI3y751BvIYiQvGvX/thzk/5imncuNM
+	 1n7pAZppTymwS+7bTQjeEz6wU+uQy1DD3YEQ3NVKt+j6TKZcckUEA8s6vuQAHwZcAwijW
+	 915ua9uRStq+aDF2aAwaqMpqUNv2lcMP8aWay4kDVWSxavcCcPCpkVNYL5skisTHbOm+2
+	 BusU1y/MiAYNtlZbasVDdMlF6TqRMb/R2J5/eGf5XicaUfp+td4pKyJTTBQHIcsN1eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MuuFoeQW;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5AD0606A697;
-	Fri,  1 Jan 2027 15:42:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5AD0606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowAB32EFjyTdrgZOWAQ--.28048S7;
-	Fri, 01 Jan 2027 23:42:37 +0800 (CST)
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org
-Cc: memxor@gmail.com,martin.lau@linux.dev,bpf@vger.kernel.org,linux-kernel@vger.kernel.org
-Subject: [PATCH bpf] bpf: add smp_mb() in bpf_async_update_prog_callback()
-Date: Fri, 01 Jan 2027 23:42:27 +0800
-Message-ID: <179881814716.715276.4169575633513060662@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A318606A31F
+	for <bpf@vger.kernel.org>; Fri,  1 Jan 2027 16:56:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A318606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MuuFoeQW
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f7a7d28898so59921265ad.0
+        for <bpf@vger.kernel.org>; Fri, 01 Jan 2027 08:56:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798822578; x=1799427378; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=67MDMgbJEcWEX/2MPsgr0pfr9S6Cr37Br84StrrvqmE=;
+        b=MuuFoeQWcKqhpFVYofVmJpLBSsmyiLobRrIEQ1TW4jD1/Nsfxoow07PKv0J39o/Z11
+         eME1zzM0Co+kByX/hKiyFyjel70yhfv/KdiU23RM66wVxMpjPg3kWPleJ2fOcz5cBkb4
+         OtbpRlcfFYldS/tlzw7W1Mw0OZ51fZt7O9++p19S9ak5u7qzoMTvkfMSk9BavRrxcQnF
+         bqQmN8+BqsLlqgoEKBuf26/He5oaEP5k2309nHEjPc+RrFf8ZyG8tABt4sO8yQ2hFGlQ
+         hnkzxdr/UDAq+XBdotiRgpgXHEHpKBq+xYd6HsZct0w+FxBY3ZTmSSqZg/uPXSyiHZmq
+         JuJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798822578; x=1799427378;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=67MDMgbJEcWEX/2MPsgr0pfr9S6Cr37Br84StrrvqmE=;
+        b=DPPpOuk/rpd6UVDd195ev+prgy59IjIGYidpvJ5egzOczoz9PN+17qnyMC5AOopi0L
+         4vKjnKnX7XzVCZGTLxK8vvoNopYl2gKzcvBOezAr3Ib/MAUv0+V1ZKrnw8NQSPUj2fTW
+         Eg7VsI7f1GJhtMCoafzbKHKwQesf+FwbuxkwseP8WekoO4iuDQw/vSMAp8qt6SOSjptI
+         wqLWHlK46EwYrzyhEUyuXUxNXqxtMx9dbMJLP1gCEqy5dcBHya/qkrf1geXO1kLf8B8N
+         cYHATSxaCjjcBluM3jky9Yo7gaNI35hhjyPDPfL6CvIhg4YPN/b4J7xqvoD02KMmLAqd
+         aBXg==
+X-Gm-Message-State: AB4q+uFBh55N1vec3eIQ9nt2VOjSoOo8+x4+PULeju1NccwYoQazfCSM
+	CH74hQE4yftcALEk8h35YMs/sxvt0YvL2458oOkK6Z7i6/R4MqJpnmBVx4mFLFRfCro=
+X-Gm-Gg: AZFdTZfFHsQOBvx+ViA3SX2OfhtKy6aeG1a/WeM1vOycfxuC9XrrHtlr7giZUsof3gl
+	45IRfwtIFu6zoLS8haMKIWPaDcPE3dyS7cVsR8QbKf3mnDo+/3v8fT6RnirKcoJu+Q4Ie4JR/SB
+	EUe7DOkSRlk63okyfBbkBuwMDo3h8zQyO5kAUw9dNYbbIcx5l42+njsXdQVw8WDEr6MzT19z74l
+	WhluTr7YKm+Cnwu3p4hk5ZRu5c9gOT1BONYbLrHd5BLL7nE2pp/GDYKOZBscdJES69MawR5Ny1M
+	nsbPXrhkeV/bRg0dG8Ey60sYWqhErUvIsg6gqxGQMGRDKAdBYu5qPb/WhkFFak47ndH9kF4lPEP
+	Pk2XKiHx+x9FNdxti9JY4KuKxw76pKrhgFgkrY9N8r9exz/81/XTmUM9A32M2oJwdXG70CUE4Rj
+	CVuuAH7N8qW7nlzJo2pSoBHRpuoRYiXo20e5Tkxr6zrkqSc2VziybulbkfDyOMasBNjO9qnwrSg
+	il/jkeAgAXHshE+Juf0tWoQnI/kzLY14Gf9RjHyT0I1DJW4FC6UXKU2ORKQutMU/IjkMsFfffd7
+	BW5IHMGpiU7eQseShf8gqOZJFUbZludu1X2nOjWQo2lwbCaU1AFftN0rFfSk
+X-Received: by 2002:a17:902:d4c3:b0:2f1:95c8:a723 with SMTP id d9443c01a7336-2f7721482b2mr288231675ad.38.1798822577781;
+        Fri, 01 Jan 2027 08:56:17 -0800 (PST)
+Received: from ubuntu-a.localdomain ([39.118.158.168])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f840ffc8aasm90405155ad.58.2027.01.01.08.56.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 08:56:17 -0800 (PST)
+From: Kiwon Lee <kwl3434@gmail.com>
+To: bpf@vger.kernel.org,
+	netdev@vger.kernel.org
+Cc: john.fastabend@gmail.com,
+	jakub@cloudflare.com,
+	jiayuan.chen@linux.dev,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	Kiwon Lee <kwl3434@gmail.com>
+Subject: [PATCH bpf] bpf, sockmap: detach psock->cork before tcp_bpf_push()
+Date: Sat,  2 Jan 2027 01:56:00 +0900
+Message-ID: <20270101165600.320772-1-kwl3434@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -50,68 +105,132 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowAB32EFjyTdrgZOWAQ--.28048S7
-X-Coremail-Antispam: 1UD129KBjvJXoW7Zr1kKF4UGF48tw4fKw43trb_yoW8uF4fpF
-	Z0qry5Kr40qF1jvanFvr18Cay8ua95Aas8Gr93WFyFkFWY9a1fZa4DKF4ayFZ8Cr45tr4r
-	Zw4jqFZ7AryUZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r1j6r4UM28EF7xvwVC2z280
-	aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
-	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0E
-	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262
-	kKe7AKxVWUAVWUtwCY02Avz4vE14v_XrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
-	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
-	AF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1l
-	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCw
-	CI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnI
-	WIevJa73UjIFyTuYvjxUyOB_DUUUU
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Content-Transfer-Encoding: 8bit
 
-In bpf_async_update_prog_callback(), xchg(&cb->prog, prog) is followed
-by rcu_assign_pointer(cb->callback_fn, callback_fn), which only gives
-store-release ordering. When prev is NULL (for instance on a newly
-initialized or canceled timer or workqueue), the if (prev)
-bpf_prog_put(prev) branch is skipped, leaving no full memory barrier
-between storing cb->callback_fn and re-reading cb->prog and
-cb->callback_fn in the retry condition.
+In tcp_bpf_send_verdict(), the __SK_REDIRECT branch detaches psock->cork
+before dropping the socket lock, and later either restores any remaining
+bytes to psock->cork or frees the detached cork, as done in
+commit 815cfc482e63 ("bpf, sockmap: Check that the redirected message is
+the cork") and commit 13c41b87e4a7 ("bpf, sockmap: Keep the rest of the
+cork after a redirect").
 
-Even on x86-64 TSO, two concurrent callers starting from (NULL, NULL)
-with (P1, F1) and (P2, F2) can terminate with cb->prog == P2 and
-cb->callback_fn == F1: CPU 1 buffers its store of F1 and reads cb->prog
-== P1 before F1 drains, while CPU 2 runs xchg(&cb->prog, P2), stores F2,
-drops P1 via bpf_prog_put(P1), and exits seeing (P2, F2). CPU 1's store
-of F1 then overwrites F2, CPU 1 reads F1 and exits, and drops its own
-guard reference on P1. P1 can be freed while cb->callback_fn still
-points to F1 and cb->prog is P2.
+However, the __SK_PASS branch calls tcp_bpf_push() while leaving
+psock->cork attached.  Because tcp_bpf_push() calls tcp_sendmsg_locked(),
+which can sleep in sk_stream_wait_memory() and temporarily release and
+reacquire the socket lock, another thread calling sendmsg() on the same
+socket can grab the same psock->cork concurrently:
 
-Add an unconditional smp_mb() before the loop condition. Converting the
-pair to an RCU-published immutable struct or guarding updates with a
-lock would also eliminate reader-side tearing in bpf_timer_cb() and
-bpf_wq_work().
+  Thread 1 (__SK_PASS)               Thread 2 (concurrent sendmsg)
+  ------------------------------     ----------------------------------
+  msg = psock->cork
+  tcp_bpf_push(sk, msg, ...)
+    tcp_sendmsg_locked()
+      sk_stream_wait_memory()
+        release_sock(sk)             lock_sock(sk)
+                                     msg_tx = psock->cork
+                                     __SK_REDIRECT:
+                                       psock->cork = NULL
+                                       tcp_bpf_sendmsg_redir(..., msg)
+                                       sk_msg_free(sk, msg)
+                                       kfree(msg)
+                                     release_sock(sk)
+        lock_sock(sk)
+    reads/updates freed msg -> slab-use-after-free / page Oops
 
-Fixes: 8bb1e32b3fac ("bpf: Introduce lock-free bpf_async_update_prog_callback()")
-Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Fix this by detaching psock->cork in the __SK_PASS branch when
+psock->cork == msg before calling tcp_bpf_push(), matching __SK_REDIRECT.
+On error, free the detached cork after sk_msg_free().  On success,
+reattach it to psock->cork if unsent bytes remain and no other thread
+installed a new cork; otherwise free any remaining data and kfree(msg).
+
+Discovery and runtime verification:
+This issue was found via LLM-assisted code audit followed by manual
+locking and object-lifetime inspection of net/ipv4/tcp_bpf.c.  It was
+reproduced and verified at runtime in a local QEMU VM running mainline
+(7.4.0+) with CONFIG_BPF_SYSCALL=y, CONFIG_NET_SOCK_MSG=y, and
+CONFIG_KASAN=y, using a BPF_PROG_TYPE_SK_MSG sockmap program
+(SK_PASS -> SK_PASS -> SK_REDIRECT) and two threads calling sendmsg() on
+the same corked TCP socket.  Because the natural sk_stream_wait_memory()
+race window is narrow, a temporary release_sock() / msleep(100) /
+lock_sock() delay was inserted before tcp_sendmsg_locked() in
+tcp_bpf_push() during testing to widen that existing lock-free window
+(and removed afterward).
+
+Observed on the unpatched kernel (preceded by a WARN in
+skb_splice_from_iter and followed by a page-fault Oops in __sk_msg_free):
+
+  BUG: KASAN: slab-use-after-free in tcp_bpf_push+0x90b/0xb20
+  Read of size 4 at addr ffff888004f9400c by task tcp_bpf_repro/64
+  Call Trace:
+   tcp_bpf_push+0x90b/0xb20
+   tcp_bpf_sendmsg+0x83c/0x1e90
+   __sys_sendto+0x34d/0x3e0
+  Allocated by task 62:
+   __kmalloc_cache_noprof+0x249/0x5e0
+   tcp_bpf_sendmsg+0x1709/0x1e90
+  Freed by task 65:
+   kfree+0x30c/0x540
+   tcp_bpf_sendmsg+0xe34/0x1e90
+  The buggy address belongs to the object at ffff888004f94000
+   which belongs to the cache kmalloc-1k of size 1024
+  The buggy address is located 12 bytes inside of
+   freed 1024-byte region [ffff888004f94000, ffff888004f94400)
+
+On the patched kernel, both the same widened-window test and the
+uninstrumented run completed cleanly with zero KASAN reports, warnings,
+or Oopses.
+
+Fixes: 604326b41a6f ("bpf, sockmap: convert to generic sk_msg interface")
+Signed-off-by: Kiwon Lee <kwl3434@gmail.com>
 ---
-Verified against torvalds/linux 4282ca8931bb and checked the two-caller
-x86-TSO ordering model (before: mismatched (P2, F1) exit reachable;
-after: prevented). Not stress-tested on a live kernel.
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index b35b37c..08a4f95 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -1517,6 +1517,11 @@ static int bpf_async_update_prog_callback(struct bpf_async_cb *cb,
- 		 */
- 		if (prev)
- 			bpf_prog_put(prev);
-+		/*
-+		 * Order the cb->callback_fn store before the retry loads below,
-+		 * including when prev is NULL and bpf_prog_put() is skipped.
-+		 */
-+		smp_mb();
- 
- 	} while (READ_ONCE(cb->prog) != prog ||
- 		 (void __force *)READ_ONCE(cb->callback_fn) != callback_fn);
+ net/ipv4/tcp_bpf.c |   25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index 788ce08eef..c9a63ae279 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -488,6 +488,14 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
+ 		/* The push may sleep without the socket lock, and it may fail */
+ 		if (!psock->apply_bytes)
+ 			psock->eval = __SK_NONE;
++		/*
++		 * Another thread can access or free psock->cork while
++		 * tcp_bpf_push() sleeps without the socket lock.
++		 */
++		if (psock->cork == msg) {
++			cork = true;
++			psock->cork = NULL;
++		}
+ 		origsize = msg->sg.size;
+ 		ret = tcp_bpf_push(sk, msg, tosend, flags, true);
+ 		if (unlikely(ret)) {
+@@ -502,9 +510,26 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
+ 				}
+ 			}
+ 			*copied -= sk_msg_free(sk, msg);
++			if (cork) {
++				kfree(msg);
++				msg = NULL;
++			}
+ 			break;
+ 		}
+ 		sk_msg_apply_bytes(psock, tosend);
++		/*
++		 * The verdict was for tosend bytes. The rest goes back, unless
++		 * another thread made a new cork while the lock was released.
++		 */
++		if (cork && msg->sg.size && !psock->cork) {
++			psock->cork = msg;
++			cork = false;
++		}
++		if (cork) {
++			sk_msg_free(sk, msg);
++			kfree(msg);
++			msg = NULL;
++		}
+ 		break;
+ 	case __SK_REDIRECT:
+ 		redir_ingress = psock->redir_ingress;
+-- 
+2.43.0
