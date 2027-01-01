@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798833302;
-	b=4XXnKSEfLny4uevjKhVAvD2LBErD0S/t7pAt6sGIhjIODSAT+MOUrYus2fYisJgyOmE0
-	 5Te0sFYwsPOzXWkxlbSCYXtDWOcKVc92pr4Cr3OPOFjYTT1MQmHaQKopEHPz7CeKZu0q6
-	 yld40fuztUJ6xorr83wc1yrRSz8U0uOPGk6Mq7ElhW3oF0xOb9hhRrT89/J6vFWde6VbE
-	 5ukH/YqDEGCOiyPjwfEZRVdS9uvaBA9yJ4ibLVNdaKZxRzVrioVbtXKTcTkH488c3yKuu
-	 4ioBDToUzsFX9Q7b37p5yxnFisoJ2/UO0ImS+MMb6IoWr30crsRyyjOceZaxEuToZrQ==
+	b=5Zpgps57W46XqjwYsC8DsqOJyc/EUs+GBTKqLFUBrCVHReCIushCpzBqf56P7PElGGdu
+	 eau4yexgQIqTM8SMz88+mRW/wezxVQGTqkWxONtDQi9YHxN6mCvG/7hXPsPFm7Ka16/XF
+	 wow+7pMiNmx52+u9uqFe5hPwkAGtmfuxOgX0JaWO3MPFZBEOr9ccobyGXrfpPgCyouVCA
+	 rFxJ0QaaVfW7/3LfrghHCMEQheJNEGRg7/IDirJhm5M8Dc3vgVWOeKO6W49wgpyRaNnHK
+	 gonuy4LoZYbjrbmEfp/1PgPGhH/nb8Gco7JQfUelFrvacikwgw1xAtK1DXKzqBpAxtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798833302;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/Wg1zQU24gOBygGTzEP+qTI+MvhpHGQwgEw1EAJJ35s=;
-	b=KXIYBhEeh7hbzzehe2DjQgp9euQpZG5TTmIHeICLJHaHAwq6rW6UwnFiogeY8+Ge0nSm
-	 kze6r3etwveAAquTFjB5YHILRlSutrN7AdopVZ3fo7mPoMza+XAZCOh2QiFV/SBYFbE4w
-	 sTKWgqzEG5N0NnXBlihPM3J/is5ZXG//ZJexsV3gN2Ip5tzF9GQ+cqm76wjSzcqtC178T
-	 ifs7RJXnadmXmMEswhrcMeBlcj176lOb9X2JH5oDRJzD1qrTF2NO3dKptBpUo/1JSIRa0
-	 kDT5a6RVBiPJuA5SKW9WU1Ru+nJsao6AV4RX1tnwGcwl4WpJVa82GFB28nmJGmtbuVg==
+	bh=P6YQU7VZStFDPlkJegBvXuM/I/N06bxyOCexvqpE8CM=;
+	b=5izIC1wjiwHYcl7QgZSb1asL3xuDxLxgfWH0+itT6eU29F/OuXnQpTNT1wv5UeyOELH7
+	 kf4CU5U3+8QYWTpnfxRKgwULxxDN4CH818JoO2rBznXLwqw96a6rsULrecIH6OvaV+85H
+	 FjPmhHDvrkIytyWLZksfeHyizkd8eCfLc4gkAKvGKDZnncRvNApqNHmkvb0kvb+ibpWQ0
+	 +os/LIakXOKeedMMTKNMmlLhWCoiWMxPz8azfM3bvOL+VOY/yPHJrssnjlY2EN6ehyxfV
+	 R0nipsgzxx53Lt5ZZ83IYEfV5GUfcCEGQzv1308m9fPm27e1XvRt+9+M1kzOFQcLFuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbaAeiVQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaLAywsj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1295C606A31F;
-	Fri,  1 Jan 2027 19:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89653606A689;
+	Fri,  1 Jan 2027 19:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbaAeiVQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0931F000C4;
-	Fri,  1 Jan 2027 19:55:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaLAywsj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274521F000D0;
+	Fri,  1 Jan 2027 19:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798833301;
-	bh=/Wg1zQU24gOBygGTzEP+qTI+MvhpHGQwgEw1EAJJ35s=;
+	s=k20260515; t=1798833302;
+	bh=P6YQU7VZStFDPlkJegBvXuM/I/N06bxyOCexvqpE8CM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZbaAeiVQ06qTusyQZO6wJUkGRoQ52ETjYDeKz5APJJqDnXLNgBZX4EkyZYWliomTe
-	 1VzLK3duR2sHgFRgY4pQ9zYT86su2QkWYBRKhT8dCnQ6APOMFBcdYE54wesvPm4lHP
-	 08oxnZl3kAi2D27M6GguWp9bwEyIcN7+hZ8efXpHLW5YaTGdJwkhdEsyXUKdowvOcj
-	 U2MbbRKBiMDEcyzzviIUVwMzZBs2Qgf027dmAIIov2QhJ8+sPmTlaGBGKArcJaXoDk
-	 JDRK6DVmb1y0RZsCu56fyVmLF412H93GPGvEdPlTd6MnCKan8kl7ON+W1HFAbgikNW
-	 uU+mQqdIdqAFg==
-Message-ID: <sashiko-outbox-294986@kernel.org>
+	b=LaLAywsj6EnzCAVX5snWLkojhiNIkN8s4OuvjS+YRJQ++XEOJqa+WWK3zxZomQqIf
+	 2YS2RHhQ4Y5/FVsojF8PhOskavGUCY7h03GURZ/atNMEdiXBSRUAA5w6MiRLru4ZNH
+	 z5DvsrXy2SLKMvNg8DiIA7x/BgupeCB2YlHfzimm+12tkkH23f00YrE/1Q2HjqRIKm
+	 PDhmZ8U3u5Uea0bmRgnhzzZvGIQbtOEbRFMl8m6TC1YokhOUEt1YLFEE9/cPpgr3a8
+	 kWgc4hdUGlWKNyPrh2x/PqNj85utizXJID5hTZrsDL+qA2fEuecfg8Aa9OHDqmrzdz
+	 uFeLGIqCFDZGQ==
+Message-ID: <sashiko-outbox-294987@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 1/3] virtio_net: set the number of queues without
- VIRTIO_NET_F_MQ
+Subject: Re: [PATCH net v3 2/3] virtio_net: release the XDP queues on
+ suspend
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?w5ZtZXIgTWV0ZSBLYXlh?= <omermetekaya0@gmail.com>
 Cc: virtualization@lists.linux.dev, bpf@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261231195354.463712-2-omermetekaya0@gmail.com>
+In-Reply-To: <20261231195354.463712-3-omermetekaya0@gmail.com>
 References: <20261231195354.463712-1-omermetekaya0@gmail.com>
- <20261231195354.463712-2-omermetekaya0@gmail.com>
+ <20261231195354.463712-3-omermetekaya0@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -64,82 +64,62 @@ Precedence: list
 MIME-Version: 1.0
 Date: Fri, 01 Jan 2027 19:55:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] virtio_net: virtnet_set_queues() commits stale RSS table on
-  XDP detach
-- [Medium] virtio_net: virtnet_set_queues() rollback clobbers
-  rss_hash_key_data[0]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] virtio_net: virtnet_freeze() shrinks curr_queue_pairs leaving
+  stale RSS table
 --
 
-commit ad5d408e439c3987170648184a04795f466e6286
+commit f055d28b0d72f15a209b94497ddbb5697ac56efb
 Author: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
 
-virtio_net: set the number of queues without VIRTIO_NET_F_MQ
+virtio_net: release the XDP queues on suspend
 
-This commit updates virtnet_set_queues() to use the RSS control command
-to change the number of queue pairs when VIRTIO_NET_F_MQ is not
-negotiated, including when a user-configured indirection table is in
-place, and returns -EOPNOTSUPP when neither feature is available.  It
-also adjusts virtnet_xdp_set() to use virtnet_can_set_queues() when
-deciding whether dedicated XDP queues can be allocated.
+This commit subtracts vi->xdp_queue_pairs from vi->curr_queue_pairs,
+clears vi->xdp_queue_pairs and vi->xdp_enabled, and updates the real RX
+queue count in virtnet_freeze() after removing the XDP programs.
 
 > diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 0e4e9f471313a..122253fc8fd2c 100644
+> index 122253fc8fd2c..ee09b0ed41e28 100644
 > --- a/drivers/net/virtio_net.c
 > +++ b/drivers/net/virtio_net.c
-
-[ ... ]
-
-> @@ -3821,6 +3827,19 @@ static int virtnet_set_queues(struct virtnet_info =
-*vi, u16 queue_pairs)
->  		goto succ;
->  	}
+> @@ -7313,6 +7313,14 @@ static __maybe_unused int virtnet_freeze(struct vi=
+rtio_device *vdev)
+>  	virtnet_freeze_down(vdev);
+>  	remove_vq_common(vi);
 > =20
-> +	/* Only max_tx_vq changes, the indirection table is set by the user */
-> +	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ)) {
-> +		old_rss_trailer =3D vi->rss_trailer;
-> +		vi->rss_trailer.max_tx_vq =3D cpu_to_le16(queue_pairs);
-> +		if (!virtnet_commit_rss_command(vi)) {
-> +			vi->rss_trailer =3D old_rss_trailer;
+> +	/* The XDP programs are gone, so give their queues back */
+> +	rtnl_lock();
+> +	vi->curr_queue_pairs -=3D vi->xdp_queue_pairs;
+> +	vi->xdp_queue_pairs =3D 0;
+> +	vi->xdp_enabled =3D false;
+> +	netif_set_real_num_rx_queues(vi->dev, vi->curr_queue_pairs);
+> +	rtnl_unlock();
+> +
+>  	return 0;
+>  }
 
 [Severity: Medium]
-Can this whole-struct assignment overwrite vi->rss_hash_key_data[0] with
-unspecified stack padding?
+Can shrinking vi->curr_queue_pairs here leave a user-configured RSS
+indirection table pointing at out-of-range RX queues?
 
-struct virtio_net_rss_config_trailer has 1 byte of tail padding at offset
-3, overlaid by vi->rss_hash_key_data[0] via TRAILING_OVERLAP().  Writing
-old_rss_trailer back on failure clobbers that key byte with unspecified
-padding and may leak a stack byte through virtnet_get_rxfh().
+When XDP is attached with dedicated queues, virtnet_get_rx_ring_count()
+exposes the expanded vi->curr_queue_pairs, so ethtool -X can populate
+vi->rss_hdr->indirection_table[] with queue indices from the XDP range.
 
-Saving and restoring only vi->rss_trailer.max_tx_vq avoids touching
-offset 3 (and fixes the same pattern in the earlier rollback block).
+On resume, virtnet_open() only refills RX queues below the reduced
+vi->curr_queue_pairs, while virtnet_set_queues() skips regenerating the
+indirection table because netif_is_rxfh_configured(dev) is still true.
 
-> +			dev_warn(&dev->dev, "Fail to set num of queue pairs to %d, because co=
-mmitting RSS failed\n",
-> +				 queue_pairs);
-> +			return -EINVAL;
-> +		}
-> +		goto succ;
-> +	}
+On devices without VIRTIO_NET_F_MQ, virtnet_set_queues() then commits
+the stale table, either failing the RSS command (ignored by
+virtnet_restore()) or steering packets to empty RX queues.  Later
+ethtool -L calls can also fail in ethtool_check_max_channel().
 
-[Severity: Medium]
-Does this commit a stale RSS indirection table when XDP is detached?
-
-While XDP is attached with dedicated queues, virtnet_get_rx_ring_count()
-returns the expanded vi->curr_queue_pairs, so ethtool -X can install a
-user indirection table referencing RX queues >=3D curr_qp.
-
-On XDP detach, virtnet_xdp_set() calls virtnet_set_queues(vi, curr_qp)
-without validating the table against curr_qp.  This branch then commits
-max_tx_vq =3D curr_qp while vi->rss_hdr->indirection_table[] still points
-to queues >=3D curr_qp.
-
-If the device rejects entries >=3D max_tx_vq, virtnet_commit_rss_command()
-fails with -EINVAL and XDP cannot be detached.  If it accepts them, flows
-still steer to queues >=3D vi->curr_queue_pairs that virtnet_rx_resume_all()
-and virtnet_open() do not refill, silently dropping packets.
+Calling ethtool_rxfh_indir_lost(vi->dev) when a user-configured table
+references queues above the new vi->curr_queue_pairs would let
+virtnet_set_queues() rebuild a valid table on resume.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231195354.4637=
-12-1-omermetekaya0@gmail.com?part=3D1
+12-1-omermetekaya0@gmail.com?part=3D2
