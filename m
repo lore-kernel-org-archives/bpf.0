@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798809842;
-	b=n1BmqOe3qdaHs8gXvq960lhUn+PnXFgyVEnysrSgnir+3/gRZGRQVbAkUAPNJQCatldz
-	 cRI6ZgTcr3ZTQS1BeQ/TZwwNHxBHBTgLzRgMuIHSQHFQnIjlP8eI7VDtHJMUln8+qiaJg
-	 Grq3eGFmgeEbjpdXLX13J0iQg2I7qkOeyGWF7urSuJSWryiyA5/xx+iNTGkC/KZg2oHAn
-	 5rt8zZxBu5OrENdVT7h8ikpeN8wqZLQFCdvtYVBIfK8600yJ4o5c1RZ91Zu6LaFZdwQvo
-	 J7dHPkAxwbXCFxEn2EY+JVeMnduBnld1olRY1eDy63ZGDNRXdOCQ/JVsPlU84TsSI4g==
+	t=1798810257;
+	b=yd13TrvWWWIxX4KU8Qy03YA0WvxfqYNjFpYk9Zrsw3T+w9xy728v/orR+neKZCtwb1J9
+	 RJSmxL/t6IMcVBcJEcBfutN+99CXBKmf270AHxbQBE0V3mTdUtbLx2yoICbXrZ/CNFw74
+	 f3Sz8RPEsvnfGndunmVV8cYsWq361iHFnKakiSxSkkKUACGu7YwNn2ft3309rYaCcvLe9
+	 2h5zmjlqA6Auj3lIzg89lASzA5NHWPMnrGXYCyoW7mYp2Cb2beZUz0e6mI+2qY38i0N0I
+	 EfezOOigh+XCQ0PdoLOiAk5ySJTAvoxW1I8AcaVZWKS8SUwxFVxCoujJBSV0kjcph6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798809842;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VTKjzZWxUpq7cEs3R6FwHH5Vp8Lywltc6Z0b1nOVFjg=;
-	b=sjyB/tFMcCLZEx2lUHvxyNCRXBXLdQZGwlOhKeAvnQyDYo/7OQ6XylqcL09rhQxQLIHT
-	 O+59dnDqrbhyPCTWUmf7mI57z9RMpaIcLiXiKdDJmpGpOI7qqVXFkEO4m0qN2CIUiIcZE
-	 riIfnEHIYHf8GC8Bh/0tpj1nIKqN1cGD2Vn4awNE85t8cmwXf4MSs19piIhQ9AYDDR2pC
-	 BIEoYZs4f9D0kcDJab1ZgGckuE9C+Ua3eRJ5b2qgmcoyVeKLl7cBfNBAv5IQ9Qv/T2UPT
-	 c6Hf6JEJmGRTmiS8SAgGJjW9syLzZkPGLXaZ9Q0qd4BLvPzP+Q+M48kYvB3nLGJr+0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810257;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kgmJ+KKPO0PKdh9Wefv1UDahQpnao+B1LduaygB8NWM=;
+	b=H8tPuYnfsYcCZYriCgxjAlKUWdNGanyxGYTGnPgc2omYVmzBFaGQ4kJ7nXUKrAf0Dffq
+	 FuLhgN7phQht4VwApY+qazy1GcdcykxBfZuBv+4+U6LgY9yzvYdGEhKrKAjo8yMHuTMGj
+	 aeuoH+tz52RxuQ/iHyNLwTNZyMGfHBvcR13OmAWECP+qTURnMubEQVpsgrzRyA9+Q9E2n
+	 5wWAIozhoSwz5rS/MZpAsyAt+I5AnEY9wO2QkjV1JN842NjQm3LoGD4//tn2+e+Hj3P63
+	 go2FELP30c1dAVzbXnwL0U8N7yz4ZInUniDjCVYiEoNQvFZJLvvKZTTWcTR2z8ePy2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLje1iWZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wc4RArgG;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC66F606A31F
-	for <bpf@vger.kernel.org>; Fri,  1 Jan 2027 13:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E89F606A31F
+	for <bpf@vger.kernel.org>; Fri,  1 Jan 2027 13:30:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E89F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLje1iWZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 447D71F000C4;
-	Fri,  1 Jan 2027 13:24:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798809842;
-	bh=VTKjzZWxUpq7cEs3R6FwHH5Vp8Lywltc6Z0b1nOVFjg=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=YLje1iWZDFmQ43VCeRDcEeGXIaEpWBL2cytqV3sXMOdgr76gWGj2Yiv3bEUUvuUnd
-	 PfREWkRY/RWBHsoK9o5+pk0tRUR5vQ5SO1Lae8el5uHL5KUcvxCxs498p1X3mZRALT
-	 jWnE+NX1pyz/PZdh6tAjHeaIRiIVmqURqrKN5i2V8aU+f+lqvAtfj075aNnQs2DN21
-	 loGMagNDho0qEgixWayxU+P7VQkOysv3f4y4MCfsA8B33aVz7EuuLFlTcylNXRsfJZ
-	 2EHSsaxmUff8BCxdQRpbLBan9VshkA67I24XsvpUjQ9oO7q7W8rxRtujxudk9o4+Tt
-	 fInvaW8ktjhNw==
-Message-ID: <sashiko-outbox-294727@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 1/4] bpftool: Reject empty keywords in net
- attach and detach
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xia Yan" <yanxia@cmss.chinamobile.com>, bpf@vger.kernel.org
-In-Reply-To: <20270101124819.822fd55ae1d04112.empty@cmss.chinamobile.com>
-References: <20270101124817.822fd55ae1d04112.cover@cmss.chinamobile.com>
- <20270101124819.822fd55ae1d04112.empty@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wc4RArgG
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso6107950a12.2
+        for <bpf@vger.kernel.org>; Fri, 01 Jan 2027 05:30:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798810257; x=1799415057; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kgmJ+KKPO0PKdh9Wefv1UDahQpnao+B1LduaygB8NWM=;
+        b=Wc4RArgGh77PAb6dDZWfNKZLwz9MFBH5tDfkOYZkJqVWOhUEcy1rBg4ExCgGmWjo3r
+         h4+BMtS3qiZehLcoazOoH1PyDCTwx78ouAQu6MYkfUee3okDsbSJVUZ6uCLPxxIg02Yy
+         fIBRcbq7R8LnRQByjsJEyoTqxUtZF/ERLIMUq6Uw7UyfyXOVjDjat+jak/ZMDDVkCKgI
+         o8O/VCD2EL58gBTZo5HP6Hnb0FH30xhsakDsTgnwNWhbxGdtKmH6q2WtU6+uQL5/4H8e
+         9mIkFo5cQmZiFhcNKNOqj1e6CGfhrBfDaJrf4aSbLcpCNm81EfKH42wgY0HlQ6HTzJzI
+         o2JA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798810257; x=1799415057;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kgmJ+KKPO0PKdh9Wefv1UDahQpnao+B1LduaygB8NWM=;
+        b=iTLRTQr1k6iuqLok+HtiRzgtjtG+3dQmBaSF2DTxiblXl2anT0/MoP6DSRjpwREghf
+         w8XlmfU1qMEmk/qoWdpMMi1f+LU9bG/xesFNDKzuxdG/uMesrxsynncFuZnqQ8g10CVv
+         lyNo9tHVM3ppslmpLNZJtqZVeL5pYzIZ6rwcxaIzLjHDOMYkXDMeFDiJjf39jWtc5Jke
+         heZfFl8HmhU7Rz3jw4AEX5T05uWRB6nUTyXLoQDE6dYA9+CazRQAxXKP7vMda1sbMx+S
+         UjSGZTVEpLhnRXtp/T5cbsHxQSqO7aCsmWDaG7GTvC3dXxtA1SoSJSjbyb4oElJ/scbJ
+         ZEsg==
+X-Gm-Message-State: AB4q+uEDfCs2bNSeypmmDBY97qTbEec19qfZAlf9g5otPZdhPFVACQKg
+	JNGn0QwWr7aIAGd1Evt/UWb9wT/v2QOht/wyVwtwEpGHXkDP8FT2OyBj
+X-Gm-Gg: AZFdTZePiUOJqCJduSiIk6zSJumb2V7ZhsvQGYAcn72l1NVVX1WuRXn2ICupPGeLwwF
+	q2+gajjbvO0JZMDSkNNhPYr2S94z5F8//mn3NzvfIWzuqN9QtG3x0EUMRSsbmQzZ2rL/dJkbMqc
+	bYwpLNO/X9MTfSm46s90fwrv46Ym3uOsY6obJXGYC/vjtsHRmLI78yy4yagDxojOHYEDy2+okoQ
+	BhKtMz7GBoIObynAcqqIb6SnLhH/Ntlw+OmGF6OQeEQw4OepGGet7B7Ae2UuaYPRRYjZ5x6HDkG
+	gfn+/tGT7KXSOc6TYatXLF5HnbJ0WvveyzXu9tD2mj31dvG0Wv809mexy2EM6Il+TMaO8m5Dt8p
+	glzm10iuwZcOtOP5ibIZCD3VaSJMqaV91V76x0WJjBkVwWj0dRJbrWKtTSzM5dy27AtLs2oQClt
+	dnyBZAXtiNrfLCW65j3qLrxAcKueM/TSfcdNv5NZRZc3xJ47+2/+c9Jz9s3/0j9vT2oz44EYh1I
+	FhxbT3mvNOvCoSJjrkTFF2Kl3Jya7dhn9FxFU+Mo5UFQ+MFBUULrpzLsc6BUmJVBXtmzMU09THJ
+	w/9my3pFQnJf6AuBdN0rRVK5k1KfnBkIUqjD8uC7GpsIFhbpQaIuqxkwiMyg
+X-Received: by 2002:a17:90a:d60e:b0:3bc:be52:4256 with SMTP id 98e67ed59e1d1-3bcbe524427mr7100204a91.23.1798810256608;
+        Fri, 01 Jan 2027 05:30:56 -0800 (PST)
+Received: from vineet-kernel.. ([27.7.107.200])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm53396951a91.13.2027.01.01.05.30.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 05:30:56 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: panweiping <panweiping@bytedance.com>
+Cc: bpf@vger.kernel.org,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: Re: [PATCH bpf] bpf: Fix refcnt leak in prog_array_map_clear()
+Date: Fri,  1 Jan 2027 13:30:48 +0000
+Message-ID: <20270101133048.748223-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261227021412.379994-1-panweiping@bytedance.com>
+References: <20261227021412.379994-1-panweiping@bytedance.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -60,104 +107,42 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 13:24:01 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] bpftool: ad-hoc empty-string checks in net.c instead of fixing
-  is_prefix()
---
+On Sun, Dec 27, 2026 at 10:14:12AM +0800, panweiping wrote:
+> Two increments, one deferred put => one reference is leaked per
+> coalesced clear.
 
-commit 008ba452b98ea678504f4fc7e0471efb2f275952
-Author: Xia Yan <yanxia@cmss.chinamobile.com>
+Reproduced and fixed. Tested on arm64 QEMU with KASAN and lockdep, on
+a79543c10b20.
 
-bpftool: Reject empty keywords in net attach and detach
+To keep the work pending, the test runs as SCHED_FIFO on one CPU while
+it opens the map by ID and closes it N times. It then drops RT, closes
+the program fd and polls BPF_MAP_GET_FD_BY_ID for 5 s.
 
-This commit adds empty-string guards in tools/bpf/bpftool/net.c so empty
-arguments are no longer matched by is_prefix() during net attach, detach,
-show, and list parsing.
+  N        before     after
+  0        freed      freed
+  1        leaked     freed
+  2        leaked     freed
+  100      leaked     freed
+  10000    leaked     freed
 
-Link: https://lore.kernel.org/bpf/sashiko-outbox-292449@kernel.org/
+The fix looks right to me. A false return means an execution is queued
+but has not started, and it will drop the reference taken by the first
+clear. The extra bpf_map_put() cannot be the last one, as
+bpf_map_put_with_uref() still holds its own reference at that point.
 
-> diff --git a/tools/bpf/bpftool/net.c b/tools/bpf/bpftool/net.c
-> index dba28755d2849..6ea1bfce8a021 100644
-> --- a/tools/bpf/bpftool/net.c
-> +++ b/tools/bpf/bpftool/net.c
-> @@ -93,6 +93,9 @@ static enum net_attach_type parse_attach_type(const cha=
-r *str)
->  {
->  	enum net_attach_type type;
-> =20
-> +	if (!*str)
-> +		return net_attach_type_size;
-> +
->  	for (type =3D 0; type < net_attach_type_size; type++) {
->  		if (attach_type_strings[type] &&
->  		    is_prefix(str, attach_type_strings[type]))
-> @@ -622,9 +625,10 @@ static int query_flow_dissector(struct bpf_attach_in=
-fo *attach_info)
-> =20
->  static int net_parse_dev(int *argc, char ***argv)
->  {
-> +	const char *arg =3D **argv;
->  	int ifindex;
-> =20
-> -	if (is_prefix(**argv, "dev")) {
-> +	if (*arg && is_prefix(arg, "dev")) {
->  		NEXT_ARGP();
-> =20
->  		ifindex =3D if_nametoindex(**argv);
-> @@ -633,7 +637,7 @@ static int net_parse_dev(int *argc, char ***argv)
-> =20
->  		NEXT_ARGP();
->  	} else {
-> -		p_err("expected 'dev', got: '%s'?", **argv);
-> +		p_err("expected 'dev', got: '%s'?", arg);
->  		return -1;
->  	}
-> =20
-> @@ -707,6 +711,10 @@ static int do_attach(int argc, char **argv)
->  	}
->  	NEXT_ARG();
-> =20
-> +	if (!**argv) {
-> +		p_err("empty program selector");
-> +		return -EINVAL;
-> +	}
->  	progfd =3D prog_parse_fd(&argc, &argv);
->  	if (progfd < 0)
->  		return -EINVAL;
-> @@ -717,6 +725,11 @@ static int do_attach(int argc, char **argv)
->  		goto cleanup;
->  	}
-> =20
-> +	if (argc && !**argv) {
-> +		p_err("empty attach option");
-> +		err =3D -EINVAL;
-> +		goto cleanup;
-> +	}
->  	if (argc) {
->  		if (is_prefix(*argv, "overwrite")) {
->  			if (attach_type !=3D NET_ATTACH_TYPE_XDP &&
+Two nits, neither blocking:
+- checkpatch reports "Invalid commit separator" for the dashed line in
+  the diagram. git am keeps the message intact here.
+- Reported-by names the author and has no Closes: link, so it could be
+  dropped.
 
-[Severity: Low]
-Should empty strings be rejected in is_prefix() itself instead of adding
-per-caller guards across net.c?
+Not covered: tail calls through the map while it is being cleared, and
+other architectures.
 
-In tools/bpf/bpftool/main.c, is_prefix() checks !pfx but not !*pfx, so
-an empty string matches whichever keyword is tested first.  None of the
-is_prefix() callers rely on an empty string matching a keyword;
-cmd_select() already handles an omitted subcommand before the loop.
+Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
+Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
 
-Checking !*pfx in is_prefix() avoids duplicating four guards here and
-keeps the standard expected-keyword error messages in prog_parse_fds()
-and do_attach() instead of adding custom ones.
-
-Leaving is_prefix() unchanged also leaves the same bug active elsewhere:
-"bpftool net ''" still matches "show" in cmd_select(), and "bpftool
-cgroup attach ... ''" still silently sets BPF_F_ALLOW_MULTI in
-tools/bpf/bpftool/cgroup.c:do_attach().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101124817.822f=
-d55ae1d04112.cover@cmss.chinamobile.com?part=3D1
+Thanks,
+Vineet
