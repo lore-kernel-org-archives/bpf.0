@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798843228;
-	b=EYZM6HvXaeklDVfJTepTWXTvl1yRcHLn3hL4e78tu6jFbqx63id0aVrKnw6ZRRKGe/VM
-	 iQdIsxHu2rPBATO+pXPBvJuDGOwNhDutzsERiKuJsOQIDKxKg1H+0ISFRkfHfOJTzJEa9
-	 lT+vQiHLuQN4DsthoExvpUoIdj5QBHZLWB/XaaBMecDiBPWzXuNYJjbCgx0FmG6GaD2nm
-	 7YILgvQTHH4XNw+Meq0V7ft+7VcFzNrqDGyz5AdY5D3OEn8J74aptBh5WF7ioAjpNm/TY
-	 YfkVlAdi7P750jr6MVv8tUW0ip28MAtVMjJbxBi9/8/AvmeZ94YDTgJHrXJg3sGoIHw==
+	t=1798843633;
+	b=1oLYF1QwmK2V5xs/olEkAJmX5PieYYX+5XmAD9XrK/2+Xf3yxifirMF3Zcbwfh4+Zn4b
+	 JCw1oVI+g8v5hYh5gGJ/BuwaE75u69J5fgq5QiSWEdXJYaPrcnilyHE76bV7dRNRGlkmd
+	 Qytw1pADqn8oKaECELHGJm34iPWCmOAU3PcaZ0AFH9rJO2IjH5vKIy/dFUrsQnZQanewm
+	 wpyLmVNfg6rDJj3/UrzofYhKScY+AV8BAIWLhXILH1ObC3I9uvHXwFsA4nMJySDvu6wv8
+	 4/FrLhYzLkvFK/+9QZ/irS5inlgtYcmz4vTbOYvUAU+YlDmEds5ZeijI107kUMbJxxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798843228;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=G8hr099Z5CrwLZFv0XKwPHD2VMqmEQ2ezS4RZYBtlkA=;
-	b=m06wk/WMRZ54j8XHhxNfIo71UPPwAB/iTruXw0sQKFdjiC0GXUuOmpsBEVJGaEUkZGhL
-	 8jjLZzvlfHTA+/j8xXDb0VC6u9saMQ/iYePGp6dmHy8DcmB4XacsCToc64oSx5530jg6m
-	 +MnRPAR5KXF63q2om6F2lyTqvI2cOLwbO7lAxWUVo0ze4J5FDGktlMI5u3kRfAS8FlLKH
-	 VWx/B04VyxT/tfXFm/raZd/1X1V16Jkl+bficLcwwbOf2uIfnHW8dGsQshhzFGRWvqFAI
-	 WUaJeeEiFbZwX7N4IC6Bi8n4c5dIOGv2KG3eCA9EK7cJG3RICG4ZxdtGtSmHoNQM34w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798843633;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qUvqVstLG1Oo6DDTnT4FhEoL421MLFLyDb9Z1z6ex60=;
+	b=xem3yjVNKRelLf01c5ZAJSLLv2+ghgKJHiixuIm07vFB4KVWoV4u0BkbBn32gy6uc+ah
+	 qHYhioz4TE9iQ4dP2O+K18VG2MZIZSF6ew0kS6E//gJ9p1t6aNxgRWNdKac7ywGSfzxod
+	 kfWw7mWk8VoeeYiOQMA1bdGsvs5oxpbN8xIIg7LYPLCAt5JgvjwcY26HpRssqKg5Ye5Tk
+	 jZfzERkjFWGrZ6O8nN7VvzUQUWLEehbQO3s7EZuauSdvh2u7BCXfC9h+ndoOujyoWac2q
+	 5JqZaWQVnYcTYiIyDTNlUnXrwlQ6n1L7DJMuPokMwGoYZS5hoGjvfSVcUsjJpWnWL3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn9KTCqW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NP/TwMkn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E13FF606A685;
-	Fri,  1 Jan 2027 22:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B536606A31F;
+	Fri,  1 Jan 2027 22:47:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mn9KTCqW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 545CB1F000CA;
-	Fri,  1 Jan 2027 22:40:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NP/TwMkn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B561F000C4;
+	Fri,  1 Jan 2027 22:47:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798843227;
-	bh=G8hr099Z5CrwLZFv0XKwPHD2VMqmEQ2ezS4RZYBtlkA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mn9KTCqWafHvkJ2QB5uGybPS76VZ/JrQTVexzrg62xDUlBWJv3pTrWc4FL11FePoT
-	 tj3gQOrzW54bvD+LzlEztQCzc5MvjIOLnE/HAmSYo8bPCFhXu1aO2mW4msqtngbD6v
-	 aXd7A7ITYSrkW7z/2psfd1O7thVIdQcUVYcNAksGARQu3fYlOtJoXySNxj3i5YGZX2
-	 l0xhuvaaZ/+6DLDY3j46NJcPhXulGJ2d+z+liBQIml1T7nCNwK5VADBKgqeFHeDfSU
-	 oUER8vQhrrkSGFYA+GmHNtLGCk5wZL0Q6+105lf1Mr/oOo7U57RqRR6EQeVLGcBCsr
-	 R4tkBI1I++inw==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH v3 3/3] kbuild: Relink modules when scripts/gen-btf.sh changes
-Date: Fri,  1 Jan 2027 17:40:22 -0500
-Message-ID: <20270101224022.804008-3-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270101224022.804008-1-sashal@kernel.org>
+	s=k20260515; t=1798843633;
+	bh=qUvqVstLG1Oo6DDTnT4FhEoL421MLFLyDb9Z1z6ex60=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NP/TwMknHoiyTlFambQzRIwrDOeoeN/3BYNPPWUxSymHpjzfmt7lJOP/5qs9VVN1z
+	 BKj5twl5sWMls+MzFqm9dxgtwguibGIzvGOcGpMYlZ7Jl6b6HdKX/fe8Ls9/YZZYs1
+	 C3RUE8tfmIR8qFa232RpnEQPLhSAOEBUXr/0Eo/uQT8vuHA1M2JWEnnYaM9pMhLC+p
+	 AyuLxrESreqCj3U8BFgPtCnr+NqOiA/nz6eFdkQzOw2Ys2QPH/g67cO9HFSr9cLf5N
+	 M4pg2eokSpw6hUiNXkRvy7DDoKG4ajqzY4d4q5HFqZVXKqQhb62f8crzaDrvil4DIG
+	 CHbsaCal4O0/A==
+Message-ID: <sashiko-outbox-295070@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/3] kbuild: Relink modules when scripts/gen-btf.sh
+ changes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>
+Cc: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWg=?= <linux@weissschuh.net>, "Petr Pavlu" <petr.pavlu@suse.com>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Alexei Starovoitov" <ast@kernel.org>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, linux-kbuild@vger.kernel.org, bpf@vger.kernel.org
+In-Reply-To: <20270101224022.804008-3-sashal@kernel.org>
 References: <20270101224022.804008-1-sashal@kernel.org>
+ <20270101224022.804008-3-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -68,51 +64,43 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 22:47:10 +0000
 
-scripts/gen-btf.sh generates the BTF of a module, but it is not a
-prerequisite of the module. A full build does not show this: vmlinux
-depends on the script, and the modules depend on vmlinux. A module that
-is built as a single target keeps the BTF that an older version of the
-script generated:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] kbuild: missing Fixes trailer for commit 522397d05e7d
+--
 
-  $ touch scripts/gen-btf.sh
-  $ make V=2 lib/tests/lineinfo_kunit_test.ko
+commit 7dfc20e7799f30929bffcfa4fe74a62840ae1eb7
+Author: Sasha Levin <sashal@kernel.org>
 
-The module is not linked again.
+> kbuild: Relink modules when scripts/gen-btf.sh changes
+>
+> scripts/gen-btf.sh generates the BTF of a module, but it is not a
+> prerequisite of the module. A full build does not show this: vmlinux
+> depends on the script, and the modules depend on vmlinux. A module that
+> is built as a single target keeps the BTF that an older version of the
+> script generated:
+>
+>   $ touch scripts/gen-btf.sh
+>   $ make V=3D2 lib/tests/lineinfo_kunit_test.ko
+>
+> The module is not linked again.
+>
+> Add the script to the prerequisites of a module if module BTF is enabled.
+>
+> Reported-by: Petr Pavlu <petr.pavlu@suse.com>
+> Closes: https://lore.kernel.org/all/0eaf9ad0-4add-4bd5-a652-acc454029f6a@=
+suse.com/
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Add the script to the prerequisites of a module if module BTF is enabled.
+[Severity: Low]
+This fixes a missing build dependency introduced when cmd_btf_ko was
+switched to scripts/gen-btf.sh.  Should this include:
 
-Reported-by: Petr Pavlu <petr.pavlu@suse.com>
-Closes: https://lore.kernel.org/all/0eaf9ad0-4add-4bd5-a652-acc454029f6a@suse.com/
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-v3: The changelog no longer names external modules, the $(wildcard ...) is
-    gone, and the prerequisite goes into the variable of the previous patch
-    (Thomas Weißschuh).
-    Without the wildcard, a tree with module BTF enabled that does not ship
-    scripts/gen-btf.sh cannot link modules: make has no rule for a new one
-    and leaves an existing one as it is. install-extmod-build ships the
-    script.
-v2: https://lore.kernel.org/all/20261231143605.2207987-2-sashal@kernel.org/
+  Fixes: 522397d05e7d ("resolve_btfids: Change in-place update with raw bin=
+ary output")
 
- scripts/Makefile.modfinal | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-index c57e7e1a8c751..a4885a388703b 100644
---- a/scripts/Makefile.modfinal
-+++ b/scripts/Makefile.modfinal
-@@ -77,6 +77,8 @@ quiet_cmd_btf_ko = BTF [M] $@
- 		$(CONFIG_SHELL) $(srctree)/scripts/gen-btf.sh --btf_base $(objtree)/vmlinux $@; \
- 	fi;
- 
-+ko-deps += $(srctree)/scripts/gen-btf.sh
-+
- # Re-generate module BTFs if either module's .ko or vmlinux changed
- ko-deps += $(if $(KBUILD_BUILTIN),$(objtree)/vmlinux)
- endif
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101224022.8040=
+08-1-sashal@kernel.org?part=3D3
