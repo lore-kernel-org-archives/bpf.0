@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798895834;
-	b=DvlFDFvamuZbxkLTowwdfBZZgcscDtZB8BpzuDpBw+BxNgZ82WU3DWY7ZV/uL4q5duou
-	 nmkkC7mvs5RpT37f/FvynRCP8bYNjD57SMaT0MEp0EhhTOLpAzw0pDP03gC9U04nhG2hG
-	 QSQ/KW9av1fG3phdQAN22d7xqTg9fRW0/4azkuylyB4BvG/bnYO0L5xaTpgSMwLqNeSfw
-	 8oby0ANvEHKoxpvZ3+TGlDqaD/35y83QotkCFiuFjUwqufjR7teLgVkZOpC0x2RmuT4f4
-	 UlNH2t+Vk+CC9RbjKzKv+5av7qyckhQzj6A08GRcO4RIq3Ju2RxfiNpf2DKcT2FUozg==
+	t=1798896030;
+	b=XW8ggG+buUFF8OMqIpfGrh1oLjQsPwISUjwHx+cMVbR++9jg1YVWhQb6Qw1oSJqRQbsI
+	 MfivvX6DDziGxtMboGXwOsQi58W/aisOSU/p/OQbr5mDkr/2CJprGTdQ+IoLFpLZCVS+g
+	 l/dvb2jufR45yfgbHEc3eA5zEr2jdf4/wojqGjz2zMGz+b43RHlwJG229oefEcBonPxY+
+	 fkeDHzjeHBrvrlY85joj5BaQt5kx0a7K1Owh76YYUlzTI+6jMYlp+NUmtANQfqs5Fx/2w
+	 I7nO4mAwgsJ3HzC3IhJV1jMaGgqKMGPrFSx7Ezz9TB3wfTgVsL6AWdLZwM265FMbclw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798896030;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YjfXv2kqxdeGKNSAL1d3TZXwzdcCVRgqRIzMG57eyX8=;
-	b=Kw7HTfU/yJyk6npHS7TEc4qDlbU6ZMXfSP/oSi9ekplL2fLogisY/7VREX6/lr4AizCm
-	 ax/WhM0y1bIJmUCKLFE8M+bl6m2Qa2dU2K1HbCSrqsD3gzZlbYq3rO5a8LFr1s0wvjePo
-	 Sk4AvoRmEgrvE3GJULVkJEkoBeuBvf5krwLi70sElXeq5PAH7yCqLdIjbgGsheBG0qbPW
-	 9iO7taYv219/5pSej1epdiVIJtDUmyrJw3gz0CuOrNYZ8Is5gEbqfcOONUg6wzquLKwol
-	 iS7k/XQvlnpDASsLy911hX1FQcBXrG4MO8DB6laz/zwWHaabSSIi8OYAi1+c4spUFkQ==
+	bh=Ckur4hVbocrvcRNset1kfP+G6RjH2Z0bnj+iNl7ecHc=;
+	b=WojBeFYFvtdIznFyJ0YcGD+EbSQO+9SBqTMCVDjohB0R06Fmi/pcnZcOQOCkd09rbAlT
+	 MCN0GBCdsy8MNUEmHPq17G0zbAI6UstKFvyvszrM221jLjr8jRhNw+CnRR3DxaYgK26TT
+	 8zhempmy6uwyCeLWfb5vHia4o34CQGUzv+Xyl3iGfu16RqsomndLLqHwZPZKf2LkAkFN6
+	 7bBEWmckWP/nxzc3ubeqRIvEGEHJtwWmeGvudNHPhthmjDNJ/hdL7/MsXE2rwOaDq6mki
+	 r/hpwun9J4lXmhw8BZRx+kD5TzEkNz1FMl8NpuWq+P+FNRb1QzU06qAjwsiPtVSWN3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYYUng9J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fbST1SlV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BEF606A31F
-	for <bpf@vger.kernel.org>; Sat,  2 Jan 2027 13:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DA6606A31F
+	for <bpf@vger.kernel.org>; Sat,  2 Jan 2027 13:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYYUng9J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BCB41F000C4;
-	Sat,  2 Jan 2027 13:17:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fbST1SlV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7466B1F000CA;
+	Sat,  2 Jan 2027 13:20:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798895833;
-	bh=YjfXv2kqxdeGKNSAL1d3TZXwzdcCVRgqRIzMG57eyX8=;
+	s=k20260515; t=1798896030;
+	bh=Ckur4hVbocrvcRNset1kfP+G6RjH2Z0bnj+iNl7ecHc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HYYUng9JwyIelJ1fZphdNmFPbFoklyMTOgtPj3PNW8sopb0Egzue2+bhGnltlR1+J
-	 qTT4ihnQSeajFuNLnZ+y+ILP9PqyG0UpKQkN56GnIlw4yejg8l+3i3hGGpBDyuI8Cw
-	 gXoqLUyboKXvrJ6h8IfivKOjlgBbS8LPxoh8Ruh2o0PZ5pniI+qEvzdt6ikGG89O2m
-	 y5kidT/9Rt0hDx5S6yFNovb2gDwVALR0Ycyc+ooSzBlcOCEq9SCMblmMiBrc2DmlD7
-	 +D+lZ8qPSMXhEl/agLh5LFtsYrynTkHHzb4RANpMwPgKEh/Oh36h3D9phSMUqGhHRF
-	 Bn0+m2w6HN1Pw==
-Message-ID: <sashiko-outbox-295446@kernel.org>
+	b=fbST1SlVDwTsO+24HKYrfiJkFRrTdPPRiBIfxoo/vxWOa8530fCJ0w/8b+DKp22FT
+	 /VIbQAYmwDUIhl44BaIBjIOFrsuuwaEixU3U+0j/oWqFR3pIWPkPKd1u52rvAKuqqn
+	 iuaVwKMAg0Y+A8ZnPZkVRwdvjEwwq5E+WKNPXMi7qIakjWA5VVff3E3HkIh0bDlehm
+	 wxXNQW82l35GZxuEJ/mQQnhHwtg+Swt2jav5p5uoinSAOV6n1/VHx+TVRrTv4u5ijs
+	 IDgEdBi9K1g10ve37BbWJNC6zmlCQX8ixKSKaaKgOcztj48gK/adrbrv8h6sSKfba7
+	 pOCM9apxDMaQg==
+Message-ID: <sashiko-outbox-295448@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH bpf-next 3/7] resolve_btfids: Fold complementary
- masked selects
+Subject: Re: [RFC PATCH bpf-next 2/7] resolve_btfids: Recognize comparisons
+ with constants in registers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "George Guo" <dongtai.guo@linux.dev>
 Cc: bpf@vger.kernel.org
-In-Reply-To: <20270102130601.362621-4-dongtai.guo@linux.dev>
+In-Reply-To: <20270102130601.362621-3-dongtai.guo@linux.dev>
 References: <20270102130601.362621-1-dongtai.guo@linux.dev>
- <20270102130601.362621-4-dongtai.guo@linux.dev>
+ <20270102130601.362621-3-dongtai.guo@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
@@ -61,66 +61,64 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 13:17:13 +0000
+Date: Sat, 02 Jan 2027 13:20:30 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] bpf: resolve_btfids drops callee retval across mask and
-  masked-select insns
+- [Medium] bpf: text_flow_fold() folds constants across branch targets
+  and noreturn
 --
 
-commit f3ee7f28997c7845b24287a28d2d1bfa5eb875fe
+commit d373572645b8bba8bf34c0b839cc1f24375850f3
 Author: George Guo <guodongtai@kylinos.cn>
 
-resolve_btfids: Fold complementary masked selects
+resolve_btfids: Recognize comparisons with constants in registers
 
-This commit adds TEXT_MASK_EQZ, TEXT_MASK_NEZ, and TEXT_OR_REG
-instruction kinds and folds complementary masked-select sequences into
-TEXT_SELECT inside text_flow_solve().
+This commit tracks register comparisons and conditional branches in text_mc
+and folds known register constants in text_flow_fold(), so IS_ERR() checks
+comparing against a register limit are recognized.
 
 > diff --git a/tools/bpf/resolve_btfids/text_flow.c b/tools/bpf/resolve_btf=
 ids/text_flow.c
-> index cadd12d43113e..01fc1d7d0b036 100644
+> index 921ee6bb4462a..cadd12d43113e 100644
 > --- a/tools/bpf/resolve_btfids/text_flow.c
 > +++ b/tools/bpf/resolve_btfids/text_flow.c
 
 [ ... ]
 
-> @@ -318,6 +356,9 @@ void text_flow_solve(struct text_flow *flow)
->  	u32 i;
-> =20
->  	memset(flow->facts, 0, flow->nr_insns * sizeof(*flow->facts));
-> +	for (i =3D 0; i < flow->nr_insns; i++)
-> +		if (flow->insns[i].kind =3D=3D TEXT_OR_REG && masked_select(flow, i))
-> +			flow->insns[i].kind =3D TEXT_SELECT;
->  	/* Where do the pointers go? A call which gets none is not an effect. T=
-hen the paths */
->  	solve_forward(flow);
->  	for (i =3D 0; i < flow->nr_insns; i++)
+> @@ -74,6 +124,8 @@ void text_flow_fold(struct text_flow *flow)
+>  			insn->imm2 =3D alu(insn, flow->insns[def[insn->src]].imm2);
+>  			insn->imm =3D alu(insn, flow->insns[def[insn->src]].imm);
+>  		}
+> +		if (insn->kind =3D=3D TEXT_CMP || insn->kind =3D=3D TEXT_COND_BRANCH)
+> +			fold_cmp(flow, insn, def);
+>  		if (insn->kind =3D=3D TEXT_BRANCH || insn->kind =3D=3D TEXT_RETURN)
+>  			defs =3D TEXT_ALL_REGS;
+>  		else if (insn->kind =3D=3D TEXT_CALL)
 
 [Severity: Medium]
-Does callee return-value tracking in text_retval.c lose track of errors
-across TEXT_MASK_EQZ, TEXT_MASK_NEZ, and masked selects?
+Can fold_cmp() fold a stale constant from def[] across a branch target?
 
-In fmodret_scan.c:analyze_func(), collect_call_sites() runs
-text_flow_track_retval() -> simulate_insn() before text_flow_solve()
-folds TEXT_OR_REG into TEXT_SELECT, and text_flow_solve() is skipped
-for void or no-entry-nop callers.
+text_flow_fold() only clears def[] at function boundaries and after
+TEXT_BRANCH or TEXT_RETURN, not when the current instruction is an incoming
+branch target.
 
-In text_retval.c:simulate_insn(), none of the three new kinds have
-switch cases, so src_regs stays 0 while dst_regs includes BIT(insn->dst).
-For "return cond ? err : -EINVAL", simulate_insn() clears dst from
-s->retval_regs instead of propagating it, and marks w->use->used =3D true.
+If one branch arm loads -MAX_ERRNO (also PAGE_MASK on 4KB-page kernels) and
+falls through to a join point with a TEXT_CMP or TEXT_COND_BRANCH, fold_cmp=
+()
+sets insn->imm2 even though the constant does not hold on other paths.
+transfer() then kills BIT(insn->src) on all incoming paths and silently dro=
+ps
+valid returned errnos from bpf_fmodret_retval BTF tags.
 
-Because s->retval_regs drops the callee error, call.retval.returned stays
-false at TEXT_RETURN and later comparisons or traps on it are missed.
-fmodret_calls.c:prune_callee() then fails to recursively prune that
-callee when the caller is pruned, leaving unsafe errnos in vmlinux BTF.
+Similarly, a TEXT_CALL with insn->noreturn set only clears
+flow->arch->caller_saved, letting callee-saved constants leak into the
+unrelated basic block immediately after the call.
 
-Folding masked_select() before collect_call_sites() and handling
-TEXT_MASK_EQZ and TEXT_MASK_NEZ in simulate_insn() would keep callee
-return-value tracking consistent.
+Since analyze_func() runs text_flow_resolve_branches() and populates
+insn->noreturn before calling text_flow_fold(), def[] can be cleared at
+branch targets and after noreturn calls.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102130601.3626=
-21-1-dongtai.guo@linux.dev?part=3D3
+21-1-dongtai.guo@linux.dev?part=3D2
