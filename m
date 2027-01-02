@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798895180;
-	b=Bi6RYyA4kskjpXtngbyL0riPMsdeo2s2IbP3QQzLUmbmC8eWa3Fcj6AJq79sYr8Z7R/Q
-	 NS5esmDLdRbM6dNeIRMRZhEvQsG1ncC3NJgtjv1+p8aBUrugDNAWG17m8rhffHNKnB72O
-	 303ZGA0sjwwd3mcw39BDLyxsErQeJiaqVBR027vk2/MeXbzlDi8IHkAhBEdtOiQFMhpaV
-	 a3VngOIkBJL0bB9uSzL7AYXf/Ns6X7vG3rfEiuwgj/lb71/8NBUblrUNmI+l+tlzMxXx9
-	 lFYi7m7xIyXAs5rv4/wOZd3dHWcur1gXmS+aoa9U9/G766QcNZfgJkgs2iDrHZiz76A==
+	t=1798895186;
+	b=yvNZ0YvC/AgXQ0QOMX9qLSJVA+BJLKOhZZPEzDvZU8VwnuLAy9GWudq9q9Z+g6ZQ+jB7
+	 sZ/v39uYH1wBXZMoppkH1nBoX5E05ieYEpKdtCT3DHu6eopleap0Kh9golDv4ZzLHWLyO
+	 ogdyAFgR27sgVg6+31KDspD9rU2cFTrnxtHNqTF1HO2//R59XeturPkaTpqNiAIUc+NWG
+	 z5+H4pfx9EusNj7Ai8/QM/6/JTaSGKQRtJ/FuGEXvMNZFuri+VwtMYYZac4OlRvVgzOtj
+	 RQtoQarbk9h1AtC5l64PH8cAt5gnteM/YTP1txQ/sThcsJSh4abS5v6hG3cvev1sCsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798895186;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=hxdd+DllkOR41ZPbZH+vnDicbYcBhBdpzKFHVi22mzU=;
-	b=pwgnuSZt7m+eH+s8rzx9lNLgHcTiulxkDWqf0T1+yGg83FhfzvIa4KzUGT25I1qtMTPW
-	 Rl//5j4zmBkMHouEDQ7WESWwRua4pcK4Uy1um6Q48OlRTvr0cXej8Plb9NM9RaAhn8ez3
-	 yOXRepmgIlfgoArwWEIbzTZ3EIKt6gCIoZ9aUh5X8OXGi0qQL1v0KAop+MciFKoducrQd
-	 Xsg5bZ/e4FZaqifzGumn9dV97PgbF7hoGH0vxi5Uj5yswoKsj2xzzrabBp6k7olE0SUf7
-	 jhFpQxhgXv6G4qBBkcu/VSEVEUIA3M8mBlsuGGu0GAtN3GsFKHkKjwfa53n6V/8WB/g==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5ws7woyDi03P8CYwySGpl47Zsew639wjgOGRx78L7Xc=;
+	b=IyhYfFFrCr0btIRwqX/EthHgfEfN3+VG8sFa62nzBlIcsfrkkkNhJWsWSBMzqjmQu+iQ
+	 L5h11apG3A9SemVE3F4XyyvSCPRD+HkyhDteo2pIUJpRPaukFnT1QV6aXgBrKcya6QFvW
+	 EJAQZ9snJ3s+w90alyac4Q3jnxLDuTGxLKJ8V7xt9YyHyFqzAGhjBmrDBVo7JjirzTxvS
+	 07/cIJF1HCGKR5bbcyBGCfON6fbyqyYY/5xpvvh2mfakbSHkdv/im/gGH9dygtoSzT7QH
+	 4ktp9fxSyU8twdDebmp70oO8UZcZK0+HGsUyfEA9UiuD9srFFjEa30S/tDYlKblolbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="aEuA/8xE";
-	arc=none smtp.remote-ip=91.218.175.81
-Received: from out-81.mta0.migadu.com (out-81.mta0.migadu.com [91.218.175.81])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vgNbe6wj;
+	arc=none smtp.remote-ip=95.215.58.157
+Received: from out-157.mta1.migadu.com (out-157.mta1.migadu.com [95.215.58.157])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ECD7606A31F
-	for <bpf@vger.kernel.org>; Sat,  2 Jan 2027 13:06:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ECD7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07424606A683
+	for <bpf@vger.kernel.org>; Sat,  2 Jan 2027 13:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07424606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aEuA/8xE
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vgNbe6wj
 X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3sNECm58cwkWMDS+D4KjIENSg1fzSIOU8d1LSs5XIFg=;
+DKIM-Signature: a=rsa-sha256; bh=Nx2u4PrtMtXXtu4UZmJwRdy5i7QYclaJgFaaJ7UR8rU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798895176; v=1; x=1799499976;
- b=aEuA/8xE9GilMVVlGL8HAqdZ/GBOEGkxK37h6gLrawMzNu8lqCFKOL2+0YV1c6DsLMpV0Iwv
- qCYa6SuSiIWdvyw6JVgMbcM/q6kIBGlTE81ft8yHwsQEhSOm1p1I397yTZiNgL4Z/oPNaq0ukwF
- yG7glIRhqC2lCpPhJUilmJ8U=
+ t=1798895184; v=1; x=1799499984;
+ b=vgNbe6wjzci9fL7qRN2PJYL0HXG92Ej5jWIF4HG8G/6AyLlRd5X4dYV78CS0I1fZVKlNGYu1
+ T755jFkzvP9KbFTh7x3mrsgs3VfPwxfTlHh4CeDVTAkaavI79uH4leblgm/hP0xogI5k6YGaXG4
+ WTeGrpareB05NWY3blyq+1ME=
 X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4bf782713dcaa3d0;
-	Sat, 02 Jan 2027 13:06:16 +0000
-X-Mizu-Trace-ID: 4bf782713dcaa3d0
+Received: by smtp.migadu.com with ESMTPS id fec4bff654ea4229;
+	Sat, 02 Jan 2027 13:06:23 +0000
+X-Mizu-Trace-ID: fec4bff654ea4229
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -54,10 +55,12 @@ Cc: hengqi.chen@gmail.com,
 	guodongtai@kylinos.cn,
 	bpf@vger.kernel.org,
 	loongarch@lists.linux.dev
-Subject: [RFC PATCH bpf-next 0/7] resolve_btfids: Add LoongArch support for CONFIG_BPF_FMODRET_SCAN
-Date: Sat,  2 Jan 2027 05:05:53 -0800
-Message-ID: <20270102130601.362621-1-dongtai.guo@linux.dev>
+Subject: [RFC PATCH bpf-next 1/7] resolve_btfids: Allow predicates on return instructions
+Date: Sat,  2 Jan 2027 05:05:54 -0800
+Message-ID: <20270102130601.362621-2-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20270102130601.362621-1-dongtai.guo@linux.dev>
+References: <20270102130601.362621-1-dongtai.guo@linux.dev>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -71,110 +74,92 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-I am working on LoongArch support for CONFIG_BPF_FMODRET_SCAN. I want
-to get feedback on the generic changes before going further.
+LoongArch uses JIRL for returns, indirect calls and indirect jumps.
+The opcode alone cannot tell a return through $ra from a call which
+writes $ra.
 
-This series lets CONFIG_BPF_FMODRET_SCAN be enabled on 64-bit
-LoongArch, so that fmod_ret programs can attach to the functions that
-resolve_btfids tags there, as on x86-64 and arm64. Vincent Li asked
-for this on the LoongArch list [1].
+Keep the return pattern and check its predicates before classifying
+the instruction. Add a predicate for a specific register so the
+decoder can match the link register. The existing x86 and arm64
+return patterns have no conditions and still match unconditionally.
 
-LoongArch code needs a few things from the generic part of the scan
-that x86 and arm64 do not:
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
+---
+ tools/bpf/resolve_btfids/text_mc.cpp | 9 ++++++---
+ tools/bpf/resolve_btfids/text_mc.h   | 5 ++++-
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-  - A return is "jr $ra", which is a JIRL like indirect calls and
-    jumps. Patch 1 lets the return pattern carry predicates, so that
-    the decoder matches only JIRL zero, ra.
-  - IS_ERR() compares with a register that holds -MAX_ERRNO:
-
-	lu12i.w t0, -1
-	sltu    t0, t0, a0
-	masknez a0, a0, t0
-
-    Patch 2 folds a constant in a register into the compare, for
-    sltu and for the branches bltu and bgeu.
-  - "c ? -EFAULT : -ENOSPC" becomes maskeqz, masknez and an OR.
-    Patch 3 follows such an OR as a select. Without it,
-    bpf_testmod_retval_called() has no tag and the fmodret_retval
-    selftest checks nothing.
-  - R0 is the zero register and has to be register 0 to keep the
-    numbers of the ABI. Patch 4 lets a zero register be in the
-    register list, and keeps the condition of "blt a0, zero" (bltz)
-    from being inverted.
-  - LLVM does not say isTrap() of the break instruction. Patch 5 lets
-    a pattern mark "break 1", the BUG() and WARN() of LoongArch, as a
-    trap.
-
-Patch 6 adds the LoongArch decoder, and patch 7 allows the option.
-Nothing changes for x86 and arm64: their self tests pass with LLVM 21
-and 22, as do those of LoongArch.
-
-With GCC 15.2 and LLVM 21 on the build host, the scan of a LoongArch
-kernel (about 2300 modules) reports:
-
-  FMODRET 9092 of 78423 functions are tagged, 0 of the 39614 which were scanned cannot be decoded
-
-and the modules have 20786 tags. The tags of bpf_testmod.ko match the
-table of the fmodret_retval selftest for 54 of its 55 functions,
-including the WARN(), store and spill cases. See the open points for
-the one which does not.
-
-The trampoline of LoongArch sign-extends the low 32 bits of the return
-value of a program for an int function, as check_fmodret_retval()
-expects. For bool, char and short it does not narrow the value yet,
-which "LoongArch: BPF: Fit the return value of a prog to the return
-type" fixes. A v2 of that fix will be sent to the LoongArch tree
-separately [2]. modify_return_width will be enabled for LoongArch once
-that fix is in mainline.
-
-This is an RFC because patches 1 to 5 change the generic decoder, and
-I would like feedback on whether this is the right way for a third arch
-to fit in. Open points:
-
-  - The conditions cover beqz, bnez, bltz and bgez. Other compares of
-    two registers are left without a condition.
-  - "x ? -1 : 0", which is sltu and sub.d, and selects of two
-    constants other than the masked ones above, are not followed. That
-    only loses errors.
-  - bpf_testmod_retval_compared() keeps -ENOENT in its tag. GCC
-    compiles "err == -ENOENT ? 0 : err" in its caller to
-
-	li.w    t0, -2
-	xor     t0, a0, t0
-	maskeqz a0, a0, t0
-
-    which has no compare, so the rule for the errnos a caller tests
-    for does not see it. This only leaves an error in a tag. Should
-    such an xor count as a compare with a constant?
-  - Not yet run in a VM: fmodret_retval and fmodret_untagged are
-    still to be tested at run time.
-
-[1] https://lore.kernel.org/loongarch/c5f9ff8-ecec-e033-a1d8-4fb53392c41f@gmail.com/
-[2] v1: https://lore.kernel.org/loongarch/20261213084828.176663-1-dongtai.guo@linux.dev/
-
-George Guo (7):
-  resolve_btfids: Allow predicates on return instructions
-  resolve_btfids: Recognize comparisons with constants in registers
-  resolve_btfids: Fold complementary masked selects
-  resolve_btfids: Allow a zero register in the register list
-  resolve_btfids: Let a pattern mark a trap
-  resolve_btfids: Add LoongArch64 instruction decoder
-  bpf: Allow CONFIG_BPF_FMODRET_SCAN on LoongArch
-
- kernel/bpf/Kconfig                           |   2 +-
- kernel/bpf/verifier.c                        |   4 +-
- tools/bpf/resolve_btfids/llvm-mc.sh          |   1 +
- tools/bpf/resolve_btfids/text_flow.c         | 101 ++++++++++-
- tools/bpf/resolve_btfids/text_flow.h         |   4 +-
- tools/bpf/resolve_btfids/text_insn.h         |  14 +-
- tools/bpf/resolve_btfids/text_mc.cpp         |  57 ++++--
- tools/bpf/resolve_btfids/text_mc.h           |  19 +-
- tools/bpf/resolve_btfids/text_mc_loongarch.c | 181 +++++++++++++++++++
- 9 files changed, 356 insertions(+), 27 deletions(-)
- create mode 100644 tools/bpf/resolve_btfids/text_mc_loongarch.c
-
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+diff --git a/tools/bpf/resolve_btfids/text_mc.cpp b/tools/bpf/resolve_btfids/text_mc.cpp
+index ecc64502f920..8e573b8b79d4 100644
+--- a/tools/bpf/resolve_btfids/text_mc.cpp
++++ b/tools/bpf/resolve_btfids/text_mc.cpp
+@@ -63,7 +63,8 @@ struct Opcode {
+ 	u32 implicit_defs = 0;
+ 	u32 implicit_uses = 0;
+ 	unsigned int implicit_def = 0, implicit_use = 0;	/* the first ones, LLVM registers */
+-	bool unmodeled = false, is_return = false, sets_flags = false;
++	bool unmodeled = false, sets_flags = false;
++	const mc_pattern *ret = nullptr;	/* of kind TEXT_RETURN */
+ 	const mc_pattern *nop = nullptr, *cond = nullptr, *address = nullptr;
+ 	std::vector<const mc_pattern *> patterns;
+ };
+@@ -215,7 +216,7 @@ bool read_opcodes()
+ 			error() << "no opcode " << pattern->opcode << "\n";
+ 			ok = false;
+ 		} else if (pattern->kind == TEXT_RETURN) {
+-			it->second->is_return = true;
++			it->second->ret = pattern;
+ 		} else if (pattern->cond) {
+ 			it->second->cond = pattern;
+ 		} else if (pattern->scale) {
+@@ -262,6 +263,8 @@ bool holds(const MCInst &inst, const mc_predicate &p)
+ 		return a->isReg() && b->isReg() && a->getReg() == b->getReg();
+ 	case MC_IMM:
+ 		return a->isImm() && a->getImm() == p.b;
++	case MC_REG:
++		return a->isReg() && d.regs[a->getReg()].nr == p.b && d.regs[a->getReg()].bits == 64;
+ 	}
+ 	return false;
+ }
+@@ -327,7 +330,7 @@ void control_flow(const MCInst &inst, const Opcode &o, u64 addr, text_insn *ti)
+ 	const MCInstrAnalysis &MIA = *thread_state().MIA;
+ 	u64 target;
+ 
+-	if (o.is_return)
++	if (o.ret && holds(inst, o.ret->predicates[0]) && holds(inst, o.ret->predicates[1]))
+ 		ti->kind = TEXT_RETURN;
+ 	else if (MIA.isCall(inst))
+ 		ti->kind = TEXT_CALL;
+diff --git a/tools/bpf/resolve_btfids/text_mc.h b/tools/bpf/resolve_btfids/text_mc.h
+index 8a30558dfd53..10d02e911719 100644
+--- a/tools/bpf/resolve_btfids/text_mc.h
++++ b/tools/bpf/resolve_btfids/text_mc.h
+@@ -23,6 +23,7 @@ enum mc_predicate_kind {
+ 	MC_ZERO_REG,	/* operand A is the zero register */
+ 	MC_SAME_REG,	/* operands A and B are the same register */
+ 	MC_IMM,		/* operand A is the immediate B */
++	MC_REG,		/* operand A is register B of text_insn.h */
+ };
+ 
+ struct mc_predicate {
+@@ -34,6 +35,7 @@ struct mc_predicate {
+ #define ZERO_REG(a)	{ MC_ZERO_REG, a, 0 }
+ #define SAME_REG(a, b)	{ MC_SAME_REG, a, b }
+ #define IMM(a, b)	{ MC_IMM, a, b }
++#define REG(a, b)	{ MC_REG, a, b }
+ #define VALUE(v)	.fixed = true, .value = v
+ #define COND(operand)	.cond = true, .imm = operand
+ #define ADDRESS(base, off, n)	.src = base, .imm = off, .scale = n
+@@ -63,7 +65,8 @@ struct mc_predicate {
+  * A pattern of kind TEXT_RETURN names a return to the caller. isReturn() holds
+  * for a return from an exception as well, which does not hand the return value
+  * register to a caller. Without such a pattern it is an opcode like any other,
+- * and LLVM says hasUnmodeledSideEffects() of it.
++ * and LLVM says hasUnmodeledSideEffects() of it. The predicates tell a return from
++ * the other uses of an opcode which is a call or a jump as well.
+  *
+  * A pattern with COND has no kind, and comes on top of the others: the immediate is
+  * the condition code of a branch or a select, if the first predicate holds.
 -- 
 2.53.0
 
