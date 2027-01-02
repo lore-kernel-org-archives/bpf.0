@@ -1,108 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798864782;
-	b=UwFO0/9Bz3ghe5mCP9lmfXbL+Iz70sy9y3ugpFcOVOGi0rRGDzArACu93WdfLNu+upBx
-	 0rsytWdQUFr2VkK9AwEuU7FD0yDvnFdmIgVwXrnSuwipa9R1UO4e+gRsbHzW6yJbV4IO7
-	 s85vvkwMdRnYoFVL3K19xKLVgOCGPNjojYo2j5y1XnYx8HWrxTpp2yqoebqy+Jx6cP9vG
-	 zw0B+4m/0sbRsOIGxFJWP8bzT+LsW+23Blet98ojo/qBClpwpkDBjnjk8F1vsF51Aa+Sw
-	 9yikq+9SQJYcQUqusmJsF8EWCIifN08uJc4vJ9DpkYCMwruYwcA1Ly0E9cBWxqoUY2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798864782;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3Yp6+H1qZQRTngMmNa1sDp7+tbHhVSgrKaZLTkuxoJo=;
-	b=JtmJRphYMpFbW4X3KC8l5JJ1VfAjJGGwPlQfxAt5AGIhYdBSCl4AkTxuqi2j/RRdFSdE
-	 da9NP6Bz+mSQWitoygZjvC4sbj6FADf3QU2CJoU4lWvAgy+apSLiMt/coi0BZp6MshTDL
-	 VsJd3MEHd2jotENFo5Yjv98Ww8MmWHXaM9C1Td60JwC0EdhMfaM4MT9IUBlQphnc+haZy
-	 iQoYxRVwLhsZ7WFALMpYshUPeQTwlDJp6wFBEV9w3HSGakDIEABTcqwP90kBKLqyjEOB1
-	 R8DsL+Jrb+k9aH6i7U+jQUfHfane6+2tl5KxBjajQ4EHU0xuWCvaWPspTID4mv8k2Kg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SnZH5+Ed;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798864924;
+	b=CZ23DIZb+uLqjPCBA4tt6pzL/r+vxm2TYCIpMa44P2vsKQUh/JMpLx1wMVA/70vhXKXL
+	 FE5K1NSLMMC3J0I27KFCtj3Uskur8PfpQCLoyma01F/0QKm8H3kwWZY1wDEkP7nb5llM1
+	 Ybc2k+f7re+FU4NTy8z/n5fZbWASgdsX+qyQsMizo6F8IxiAsZx3Xye3SDzMGWh6osxm5
+	 4li+lKv5LflDhMRwo1XnxeWCaelnPSmSgTD/i5f8mRPub+TOKjeLAWY9YKStmU/Xbm0f6
+	 sPmb37fgPqlMl3tTERsXLHh+/C4iXdJb9TpoginFOFDVkvYKMqCyEVA8rig7a8tV1kg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864924;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hjeO7QF8nIS8KkYSZiqRDOWQYUIqHavUFRhm74ck+j0=;
+	b=tlxz/WUHQe53cGCUhTClt9qaZa1GyOa858gGqRy2zU4QTvrSgTUvZrwlw6SEXSiP0XaY
+	 /dfmfgquiKVRmEIcSuSJCvM5qDAmGP9gidAVyh4yClt97lO4oVPdjBP3EvT9o1fUbUqNQ
+	 4qeZPYuQe+hpFTky5YddO1nPwYvcDMO5yVVqvB2jp4rPZRzn8cfO+0yUxY1qVOd86RUmJ
+	 rwsTyQqeEjukW14qV1jCNIhyCZPn++MuocKHkU9xgRoo8c27mJPKgPpLNHmIMpGxuwLFz
+	 7OsZbyJwzWAYONxHA9QCqQ1W2lfFTvNzNQFUQUzGDpKEROke6gwnC158ig1f1NiOy9A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3KxXgHJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C41606A31F;
+	Sat,  2 Jan 2027 04:42:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3KxXgHJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798864924;
+	b=y08zL2sMC72fzGgdrU84UxvLvbVBoBBa9TNHH3rS/zHLcgV2PjKrxWFtGXs3Uw0G/rAF
+	 NBfgWrSG0nIbiwgk4107EdWsDLEq4ei60z0fmtlK8/lrPOEXW6BodFiDn9sZ9/C0Q3PQ0
+	 ezJzAL/HjbsFAxH2z4sJt/aUB9Kxswd0rpEBV7UbMcX4/iMP3zFOwgVwNN60esWK5D90a
+	 l6cZljS8WGKfEqSeEJSo67zUy31pgtUaySt/hiFMdFaBg9D9/Kt3LHxcfi6vwIBJSM/CB
+	 PDVuZ6DMRIQBMrbK+1bi9tBSsHjG9DkNbSSUAzFN/ngpIBp8nv6vjVkh4Sz6YQ5rusg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798864924;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=hjeO7QF8nIS8KkYSZiqRDOWQYUIqHavUFRhm74ck+j0=;
+	b=REJ+qUOo5C1N7qg0ON8MtE486bYBK6F1Z9IAk5qakjxqnv30cbvpSw5uah56I0gYEavE
+	 I3rDJ6/iTAqqaMOqcRj6cEUpvWCoo1sP4AFKp/pbzOcNYXT52LJpwoYhgAaNTTM4+4XVB
+	 gjC3X6ZsB6vdrIn2rIyCQ8CVERLNjEnOBUYztAGxK+l4piI7nDG1ZuKjEHTMGDCWUmxLI
+	 Y08KtBzwhhuKuaBd19wRLbs/GZsuY1rm6lLnczK4M2lJIOV2/AQEmOAf105aRHnTwoYSK
+	 zQKiV2/YCDfvdnDcFZo3N5FF0jzpbo7c+Mdq3mLziFR1wK/4StcAkA4oXCP9tuD5MVQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14A7606A683
-	for <bpf@vger.kernel.org>; Sat,  2 Jan 2027 04:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14A7606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SnZH5+Ed
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38af265f23cso20370312eec.1
-        for <bpf@vger.kernel.org>; Fri, 01 Jan 2027 20:39:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798864781; x=1799469581; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3Yp6+H1qZQRTngMmNa1sDp7+tbHhVSgrKaZLTkuxoJo=;
-        b=SnZH5+EdO9fNK+uxO34oxLvlVcZkcXPLPN3P0/2Gi+xUBYsxV+6O23OnC6ruQ0iEIc
-         yzKYYYvrelB9N0R0LWM5szTu1ZWQZYjKEdoh2NmPVS4iudm1K73EQQa5VeuPHCNdF3yT
-         wL2UoP7NoXFNq6KN2LY5PNbjoz70howKEN04OsV6ECiyoKyUDNmR46/cgOEVpUD9WhHG
-         jquITU7KxbvtZY1vvE2+phmiTUh5/SB0ZcvgC+rSErBZQHlRgQAwDFdcMpBPksBN/VSK
-         Z106T224K7f8vZs88tOvVVWutL7QXmWBykYHde4hZZuQmo8QnVtFqXrgU27PlRHkKsAA
-         aptQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798864781; x=1799469581;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3Yp6+H1qZQRTngMmNa1sDp7+tbHhVSgrKaZLTkuxoJo=;
-        b=TfPX7IFmH7fox+TPwYWoELBJtrFcSqTwQmakywThjZcG1JJbiRfnPNzx1xeHxxRRDY
-         XvcPtYxj04zUi+1lIRo7D4MrDMKeQzuKcMmazclFE9spJOfs4YEf0jUsphc3U1/re9Ga
-         pdA96aP0Ez81HzWZmq10/yu/luMf7EO8/tnksp+y5aAKVTXeMxR3rJiM7O/KvVNENZqW
-         ohXHUVM+DuENctHcptny4uv3w5OeW+dhviTlnjsn0EGRP16wQJYsstBlsbVfP+9imjTv
-         y0eYRyJpVyrco5Xc+SRF5EDyo6VfbNnoFsMU8+wvF3I7HjAfUlFYQ76TrNdBXx7zUSfX
-         Epaw==
-X-Forwarded-Encrypted: i=1; AL+hErFEeORRDPp4FNfQ0s0h1zO/5WWc25FOxHJi4jG3qT+BZdF17knDXrCq6D8a1bKQ+Hqryrw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3b6y789g52oDiZBsOGHDHJUze/W9vRdf016v9JiCWt6lovcaQ
-	B4jY51vrRV+96m+Mrgrhq2nEUBF1Sbnvl0T3oZ5jkn4Moo9SUjc+bghb
-X-Gm-Gg: AZFdTZfBBqFZTXTIvJVbdy8/HCfzUuz6+LOAGvHNObhBYWE6MHY6oGU1ZIIGqKE0zS+
-	PsoAZwAXqJK1rA/p5RhDu33gk2WiIcpQF0lHVPyfiptrghiQmG58fEdItDxbZRWmHp5S8NJz/ib
-	0bATYPCYpN2ciOcGfArjwfwW1iDG0v9aoDMGSPkceAWFKlrJxIkZ8s/KEXGiaMsXhVgkfQ3E4Kp
-	qbmZAeoV5fr/QcfQDfEUx1NUI39up+lfxrwQsSsAzSXSOJXhE5NVqXm0uHAXq5CuGw9+uw0XaTP
-	4he/oJswRaKA5lzvwqGsoxYcsoZTdbX8cpIORczezI9S88KQ5/p/88a1ad5ai6c6oZlqRY8YkFB
-	yY35JPUJKkJiQlVy6Bz7k2i4qFV0zVOyUKZbkjMdDNhZN40kMJ7PoiQmXprXJPRxyH+9JB8xbil
-	9CECu+44MST4UqctyQJIHPO8MrboIzqGloLnUype+cB4+ELZlKxknI7Pdrw/olf+GflLXoSRlIc
-	JobDJLZ2mjVQTV/tR3cJpMZrFXKobsCldSRpbKteCwskTsPJRIDMizMXWtlGXwr6tMfkx2Cs9Yw
-	d5zhV/Vid5Zp9sJtG6DhVO4H8Z3w26jogkQo4+CQ3OumICnQQAYAMR8cDPUnd7yyDp/EQ84zVRx
-	hzvL/yA4eZTq9RhU9v93teWclj4A=
-X-Received: by 2002:a05:693c:37cb:b0:38d:6a0e:32d4 with SMTP id 5a478bee46e88-38d6a0e3492mr18294371eec.31.1798864780882;
-        Fri, 01 Jan 2027 20:39:40 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm67648468eec.18.2027.01.01.20.39.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 20:39:40 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: John Fastabend <john.fastabend@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf 2/2] selftests/bpf: Test buffer types passed to bpf_dynptr_slice(_rdwr)()
-Date: Sat,  2 Jan 2027 12:39:18 +0800
-Message-Id: <20270102043918.65126-3-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
-In-Reply-To: <20270102043918.65126-1-fanjingbo1@gmail.com>
-References: <20270102043918.65126-1-fanjingbo1@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id A19751F000CA;
+	Sat,  2 Jan 2027 04:42:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798864924;
+	bh=hjeO7QF8nIS8KkYSZiqRDOWQYUIqHavUFRhm74ck+j0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=d3KxXgHJJcde1UJLfnieCgzkb8ILdc4db8eswjcP54LIDRBVLKE0agOBwWngtNWx8
+	 +iFtZlr3+3OfTOdR+XXD+Wm0+H0OERdt39uWBIekoTzbx5KUQIEAeojXtcvYwoKPPo
+	 GqO68Q361gJfnQLla82lTO/AkcwNREIWhQYORiXnqlvjQoWiXv2q+lu/dS4Zkgd2aD
+	 BpnUmHndtWakfmOYhY3sOkCajwcStf0DZZWiN/pcbNsJFfQjawjkKWarPZwkTsDcUM
+	 zN2OdzNFdHva33SYhfjBmSekZNWoBWUwft/HOnbaR6Oyxwrzn+jqq5cyhGIvXtLiKE
+	 OJ9T6GqhDQh8w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2EDF359441;
+	Sat,  2 Jan 2027 04:42:03 +0000 (UTC)
+From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 22:42:03 -0600
+Subject: [PATCH bpf v2] bpf, rhash: drop broken rhtab_hashfn_long() causing
+ -EBUSY and HashDoS
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -112,254 +83,138 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-bpf-rhash-fix-v2-1-95137450dc56@gmail.com>
+X-B4-Tracking: v=1; b=H4sIABqAOGsC/x2MwQqAIBBEfyX23IJaVPQr0UFrzb2YKEQg/ntLl
+ 4E3vJkKhTJTgbWrkOnhwncUMH0HR7DxIuRTGIwys9JKo0sec7AloOcXl3GYnNNaUoFsUiap/78
+ NRIW9tQ/TUMN4ZAAAAA==
+To: daniel@iogearbox.net, andrii@kernel.org, martin.lau@linux.dev, 
+ ast@kernel.org
+Cc: song@kernel.org, yatsenko@meta.com, linux-kernel@vger.kernel.org, 
+ yonghong.song@linux.dev, eddyz87@gmail.com, bpf@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864922; l=4466;
+ i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
+ bh=YuIBtdDxrFHMx8z8R0oqVO7+VAu1LIFXpKW1VUG4iuE=;
+ b=BWDglwjAh5sR7w27J7cmjeZoDsrGURO0W65AHCeT2drfPoLRNxfPFk3TmZigh6CPZ78gdo1pG
+ gEHzeLVquEQA5v/6uJb1B7hjD25kuGuP4Tza73cB0IcLm2tyccCBSMW
+X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
+ pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
+X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
+ auth_id=2089
+X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
+Reply-To: ftruncev@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add load-time verifier selftests in progs/dynptr_fail.c covering
-fallback buffer validation for bpf_dynptr_slice() and
-bpf_dynptr_slice_rdwr():
+From: Fedor Truntsev <ftruncev@gmail.com>
 
-- Reject ringbuf reservations passed to bpf_dynptr_slice(),
-  bpf_dynptr_slice_rdwr(), and file dynptr slices.
-- Reject data slices from a ringbuf dynptr or another skb dynptr whose
-  lifetime does not match the target dynptr.
-- Reject bpf_obj_new() allocations passed as a slice buffer.
-- Accept map values, chained slices of the same dynptr, and direct
-  packet pointers for packet dynptrs.
+BPF_MAP_TYPE_RHASH specializes key_size == sizeof(long) using
+rhtab_hashfn_long():
 
-Compiled dynptr_fail.bpf.o with clang -Wall -Werror
--Wno-compare-distinct-pointer-types and ran all 126 dynptr_fail
-subtests via test_loader.c in QEMU on bpf/bpf (204d9a62039b): before
-patch 1, all 6 new negative tests unexpectedly load (120/126 pass);
-after patch 1, all 126/126 pass.
+    return (u32)(k ^ (k >> 32)) ^ seed;
 
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+Because rhashtable indexes buckets directly via (hash & (size - 1)) with
+no post-mixing, and enforces RHT_ELASTICITY (16) by rehashing with a new
+random seed, XORing seed after folding breaks both hash distribution and
+rehash recovery:
+
+1. Single-threaded bpf_get_current_pid_tgid() keys ((u64)tgid << 32 | pid)
+   have pid == tgid, so (k ^ (k >> 32)) == 0 for every single-threaded
+   process. 100% of these keys hash to the exact same bucket regardless
+   of table size or seed.
+2. Aligned kernel pointers (e.g. 64B-4KB aligned addresses within the
+   same 4 GiB range) share (k >> 32) and have zeroed low bits, similarly
+   collapsing into a single bucket.
+3. Because seed is only XORed after folding, changing tbl->hash_rnd
+   during an elasticity rehash is a bijection on bucket indices that
+   preserves every collision identically across all 2^32 seeds. Once a
+   bucket reaches 16 entries, rhashtable triggers repeated futile
+   elasticity rehashes and concurrent bpf_map_update_elem() calls fail
+   with -EBUSY (as well as enabling trivial unkeyed HashDoS).
+
+Remove rhtab_hashfn_long() and leave .hashfn unset in rhtab_params_long
+(and rhtab_map_alloc()), keeping .key_len = sizeof(long) and
+.obj_cmpfn = rhtab_key_cmp_long. With key_len a compile-time multiple of
+4 and .hashfn == NULL, rht_key_get_hash() still avoids indirect calls by
+constant-folding directly to inlined jhash2(key, sizeof(long) / 4,
+tbl->hash_rnd), matching rhashtable_init()'s slow-path rhashtable_jhash2.
+
+Tested on Linux 7.4.0 x86_64 KVM (AMD Ryzen 9 7950X, 4 vCPU, LOCKDEP=y)
+creating a BPF_MAP_TYPE_RHASH (key_size=8, value_size=8,
+BPF_F_NO_PREALLOC) and inserting 2,000 keys followed by 2,000 lookups:
+
+  Before:
+    pid_tgid (pid == tgid): ok=361,  ebusy=1639 (first fail #66),
+                            insert=33.16 ms, lookup=5.71 ms (found=361)
+    4KB-aligned kptrs:      ok=406,  ebusy=1594 (first fail #68),
+                            insert=35.81 ms, lookup=5.21 ms (found=406)
+
+  After:
+    pid_tgid (pid == tgid): ok=2000, ebusy=0,
+                            insert=11.98 ms, lookup=5.27 ms (found=2000)
+    4KB-aligned kptrs:      ok=2000, ebusy=0,
+                            insert=8.55 ms,  lookup=5.05 ms (found=2000)
+
+Fixes: 9dcbb5045fe5 ("bpf: Optimize word-sized keys for resizable hashtable")
+Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
 ---
- .../testing/selftests/bpf/progs/dynptr_fail.c | 205 ++++++++++++++++++
- 1 file changed, 205 insertions(+)
+Changes since v1:
+- Resend via b4 to prevent Gmail line-wrapping of diff hunk headers.
+---
+ kernel/bpf/hashtab.c | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/progs/dynptr_fail.c b/tools/testing/selftests/bpf/progs/dynptr_fail.c
-index 186be986d..1f85eed07 100644
---- a/tools/testing/selftests/bpf/progs/dynptr_fail.c
-+++ b/tools/testing/selftests/bpf/progs/dynptr_fail.c
-@@ -7,6 +7,7 @@
- #include <linux/bpf.h>
- #include <bpf/bpf_helpers.h>
- #include <bpf/bpf_tracing.h>
-+#include <bpf/bpf_core_read.h>
- #include <linux/if_ether.h>
- #include "bpf_misc.h"
- #include "bpf_kfuncs.h"
-@@ -1559,6 +1560,210 @@ int slice_buf_dynptr_arg(struct __sk_buff *skb)
- 	return slice_buf_global(&ptr);
+diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
+index 5b86366b3..fddd12a85 100644
+--- a/kernel/bpf/hashtab.c
++++ b/kernel/bpf/hashtab.c
+@@ -3026,7 +3026,7 @@ static inline void *rhtab_elem_value(struct rhtab_elem *l, u32 key_size)
+ 	return l->data + round_up(key_size, 8);
  }
  
-+struct slice_buf_obj {
-+	__u64 data;
-+};
-+
-+int bpf_dynptr_file_discard(struct bpf_dynptr *ptr) __weak __ksym;
-+void *bpf_obj_new_impl(__u64 local_type_id, void *meta) __weak __ksym;
-+void bpf_obj_drop_impl(void *kptr, void *meta) __weak __ksym;
-+
-+/* A ringbuf reservation cannot be passed as a dynptr slice fallback buffer */
-+SEC("?tc")
-+__failure __msg("R3 type=ringbuf_mem is not allowed as dynptr slice buffer")
-+int slice_buf_ringbuf(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr ptr;
-+	__u64 *rb, *p;
-+
-+	rb = bpf_ringbuf_reserve(&ringbuf, sizeof(*rb), 0);
-+	if (!rb)
-+		return SK_DROP;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	p = bpf_dynptr_slice(&ptr, 0, rb, sizeof(*rb));
-+	if (p)
-+		val = *p;
-+	bpf_ringbuf_discard(rb, 0);
-+	return SK_PASS;
-+}
-+
-+SEC("?tc")
-+__failure __msg("R3 type=ringbuf_mem is not allowed as dynptr slice buffer")
-+int slice_buf_ringbuf_rdwr(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr ptr;
-+	__u64 *rb, *p;
-+
-+	rb = bpf_ringbuf_reserve(&ringbuf, sizeof(*rb), 0);
-+	if (!rb)
-+		return SK_DROP;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	p = bpf_dynptr_slice_rdwr(&ptr, 0, rb, sizeof(*rb));
-+	if (p)
-+		*p = 1;
-+	bpf_ringbuf_discard(rb, 0);
-+	return SK_PASS;
-+}
-+
-+/* A data slice from a ringbuf dynptr cannot be used as a slice buffer for another dynptr */
-+SEC("?tc")
-+__failure __msg("R3 lifetime does not match dynptr for slice buffer")
-+int slice_buf_ringbuf_dynptr(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr skb_ptr, rb_ptr;
-+	__u64 *rb_data, *p;
-+
-+	if (bpf_ringbuf_reserve_dynptr(&ringbuf, sizeof(*rb_data), 0, &rb_ptr)) {
-+		bpf_ringbuf_discard_dynptr(&rb_ptr, 0);
-+		return SK_DROP;
-+	}
-+
-+	rb_data = bpf_dynptr_data(&rb_ptr, 0, sizeof(*rb_data));
-+	if (!rb_data) {
-+		bpf_ringbuf_discard_dynptr(&rb_ptr, 0);
-+		return SK_DROP;
-+	}
-+
-+	bpf_dynptr_from_skb(skb, 0, &skb_ptr);
-+	p = bpf_dynptr_slice_rdwr(&skb_ptr, 0, rb_data, sizeof(*rb_data));
-+	if (p)
-+		*p = 1;
-+	bpf_ringbuf_discard_dynptr(&rb_ptr, 0);
-+	return SK_PASS;
-+}
-+
-+/* A slice from one skb dynptr cannot be used as the buffer for a different skb dynptr */
-+SEC("?tc")
-+__failure __msg("R3 lifetime does not match dynptr for slice buffer")
-+int slice_buf_other_dynptr(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr ptr1, ptr2;
-+	__u64 buf = 0, *s1, *s2;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr1);
-+	bpf_dynptr_from_skb(skb, 0, &ptr2);
-+
-+	s1 = bpf_dynptr_slice_rdwr(&ptr1, 0, &buf, sizeof(buf));
-+	if (!s1)
-+		return SK_DROP;
-+
-+	s2 = bpf_dynptr_slice_rdwr(&ptr2, 0, s1, sizeof(buf));
-+	if (!s2)
-+		return SK_DROP;
-+
-+	*s2 = 1;
-+	return SK_PASS;
-+}
-+
-+/* A bpf_obj_new() allocation cannot be passed as a dynptr slice fallback buffer */
-+SEC("?tc")
-+__failure __msg("R3 type=ptr_ is not allowed as dynptr slice buffer")
-+int slice_buf_alloc_obj(struct __sk_buff *skb)
-+{
-+	struct slice_buf_obj *obj;
-+	struct bpf_dynptr ptr;
-+	__u64 *p;
-+
-+	obj = bpf_obj_new_impl(bpf_core_type_id_local(struct slice_buf_obj), NULL);
-+	if (!obj)
-+		return SK_DROP;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	p = bpf_dynptr_slice_rdwr(&ptr, 0, obj, sizeof(*obj));
-+	if (p)
-+		*p = 1;
-+	bpf_obj_drop_impl(obj, NULL);
-+	return SK_PASS;
-+}
-+
-+/* A file dynptr slice also rejects ringbuf memory as its fallback buffer */
-+SEC("?lsm.s/file_open")
-+__failure __msg("R3 type=ringbuf_mem is not allowed as dynptr slice buffer")
-+int BPF_PROG(slice_buf_file_ringbuf, struct file *file)
-+{
-+	struct bpf_dynptr ptr;
-+	__u64 *rb, *p;
-+
-+	rb = bpf_ringbuf_reserve(&ringbuf, sizeof(*rb), 0);
-+	if (!rb)
-+		return 0;
-+
-+	bpf_dynptr_from_file(file, 0, &ptr);
-+	p = bpf_dynptr_slice(&ptr, 0, rb, sizeof(*rb));
-+	if (p)
-+		val = *p;
-+	bpf_ringbuf_discard(rb, 0);
-+	bpf_dynptr_file_discard(&ptr);
-+	return 0;
-+}
-+
-+/* A map value is allowed as a dynptr slice fallback buffer */
-+SEC("?tc")
-+__success
-+int slice_buf_map_value(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr ptr;
-+	__u32 key = 0;
-+	__u64 *map_val, *p;
-+
-+	map_val = bpf_map_lookup_elem(&array_map4, &key);
-+	if (!map_val)
-+		return SK_DROP;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	p = bpf_dynptr_slice_rdwr(&ptr, 0, map_val, sizeof(*map_val));
-+	if (!p)
-+		return SK_DROP;
-+
-+	*p = 1;
-+	return SK_PASS;
-+}
-+
-+/* Chaining slices of the same dynptr is allowed */
-+SEC("?tc")
-+__success
-+int slice_buf_same_dynptr(struct __sk_buff *skb)
-+{
-+	struct bpf_dynptr ptr;
-+	__u64 buf = 0, *s1, *s2;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	s1 = bpf_dynptr_slice_rdwr(&ptr, 0, &buf, sizeof(buf));
-+	if (!s1)
-+		return SK_DROP;
-+
-+	s2 = bpf_dynptr_slice_rdwr(&ptr, 0, s1, sizeof(buf));
-+	if (!s2)
-+		return SK_DROP;
-+
-+	*s2 = 1;
-+	return SK_PASS;
-+}
-+
-+/* A direct packet pointer is allowed as a slice buffer for a packet dynptr */
-+SEC("?tc")
-+__success
-+int slice_buf_pkt(struct __sk_buff *skb)
-+{
-+	void *data = (void *)(long)skb->data;
-+	void *data_end = (void *)(long)skb->data_end;
-+	struct bpf_dynptr ptr;
-+	__u64 *p;
-+
-+	if (data + sizeof(*p) > data_end)
-+		return SK_PASS;
-+
-+	bpf_dynptr_from_skb(skb, 0, &ptr);
-+	p = bpf_dynptr_slice(&ptr, 0, data, sizeof(*p));
-+	if (!p)
-+		return SK_DROP;
-+
-+	val = *p;
-+	return SK_PASS;
-+}
-+
- /* Read-only skb data slice is invalidated on write to skb metadata */
- SEC("?tc")
- __failure __msg("invalid mem access 'scalar'")
+-/* Specialize hash function and objcmp for long sized key */
++/* Specialize key_len and obj_cmpfn for long sized key */
+ static __always_inline int rhtab_key_cmp_long(struct rhashtable_compare_arg *arg,
+ 					      const void *ptr)
+ {
+@@ -3036,18 +3036,10 @@ static __always_inline int rhtab_key_cmp_long(struct rhashtable_compare_arg *arg
+ 	return key1 != *(const unsigned long *)key2->data;
+ }
+ 
+-static __always_inline u32 rhtab_hashfn_long(const void *data, u32 len, u32 seed)
+-{
+-	u64 k = *(const unsigned long *)data;
+-
+-	return (u32)(k ^ (k >> 32)) ^ seed;
+-}
+-
+ static const struct rhashtable_params rhtab_params_long = {
+ 	.head_offset = offsetof(struct rhtab_elem, node),
+ 	.key_offset  = offsetof(struct rhtab_elem, data),
+ 	.key_len     = sizeof(long),
+-	.hashfn      = rhtab_hashfn_long,
+ 	.obj_cmpfn   = rhtab_key_cmp_long,
+ };
+ 
+@@ -3076,10 +3068,8 @@ static struct bpf_map *rhtab_map_alloc(union bpf_attr *attr)
+ 	params.nelem_hint = (u32)attr->map_extra;
+ 	params.automatic_shrinking = true;
+ 
+-	if (rhtab->map.key_size == sizeof(long)) {
+-		params.hashfn = rhtab_hashfn_long;
++	if (rhtab->map.key_size == sizeof(long))
+ 		params.obj_cmpfn = rhtab_key_cmp_long;
+-	}
+ 
+ 	err = rhashtable_init(&rhtab->ht, &params);
+ 	if (err)
+
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270101-bpf-rhash-fix-8436bb1136b0
+
+Best regards,
 -- 
-2.53.0
+Fedor Truntsev <ftruncev@gmail.com>
+
 
