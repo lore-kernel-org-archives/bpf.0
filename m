@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798853018;
-	b=p5kq/n+1joUMesu+i5JxjyNR8YGX4zxsLsm4PZA071/wXnOKL4+kaVLyk9EwID881U5s
-	 +wSbPkPhmGtud+YFGdfk1JbbpW09QB0cLxiARNW0L49gAvPrsFmZqkqxj6yM9SKiTcn2D
-	 YW5lxN9uToDrvu430whH2EKXoGiJIbLdVUMoyff4mH1mXELNzIBGx2yiLYv+7ehQv4Agg
-	 tzx41pJwjQeXJMQ1qL6dUejXWpgu0fEVYLFH2dIvRXE3vEPfkchfdaf3IMxzAK22DLFnb
-	 3YRikkbXOGdQ6t1JzdoT1xoVfimZ4w9gYIy9vpK1CBbeFA8i3hYfP4/YfBrBh0TGcaw==
+	b=SrgDe61PVXSOjFf5P/8epeOLg1wnk3vp9RDlmkouAoR9vTdksX2fJlQh0ssiPs0EHXKS
+	 UQoTwmHLasNgrs0lldFpvIBatjvO76FeS6Z8ZQX86noZ7URzoQ5vhwwhitZEpS0p/2gek
+	 VY4rV2Ic/aOuslb3LXkLzV8OXKW1YLLJ/F1sqRBpgIB3e9dBVr0MMfjXfD/HDl4bDXJLH
+	 DWOC5vUE3ysTjQ36VoirhiRA210ZWZBa33ea4SL/IsPOHcKMXUyCzBt2NPkiOCTDxvex9
+	 ZpNzkmAV9Dt821DR3yETweJHpdB2vPeA1FiRNyA5kbiY2svQa+PMBPFX62NkslwAnfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798853018;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n2vbXXQgagRnkF7MAQZBtkQEGHjI3LEglc7fCeprY/0=;
-	b=VUW11rcgfXK0nx+SesAwTnFkG6R0IJHhyHeS4ctkE89fOHFyW3O7xxHQSwUsNrRGchaG
-	 TeLba3JCR/Ihaog7Vf4e46ytG3TVfDo8xzcZy3NEOxXQCEneAmhFxquqPEPHsXTQiWc1X
-	 +xslyuOf0ZxE4df4uTUwq9E6m384A+z5QjNR6dPdl8IaJk4cgKH4c8g4sQ80H4c+R5lBj
-	 aUW0uKAR+Bign1aqMnp2jVYGDWzEKWjFxTM8zRk6sArtATleMw5diBqvvGuIkpYGTNZ1w
-	 Qf4eTqdvJ2HVDIcoDWy/zQ1iD4Zy3Cq46uRa945KXR0QFAOmD2cXoi/dwNY4l7gQ+8w==
+	bh=u8UTGjaCgYI/PwWlsL32jvxRTpOpW5y8Hdg3nBgoB6o=;
+	b=1Xq1XiUooAWzvDqGWXSamXh3CbfQEtumZA82JOjRNlYdlX3TYoE0hszH3D/P3bZX5SZx
+	 mX4AvCoHkIAe0W5Gt6W8M6N5bcKFgiYl+F7p2rvaBhFPA9hJ6QwNn6o63rvfK+EUbWIJY
+	 52d93vJRLUGpptWfCcs6hfSI9NnPNNknLyW4uyu6g6I0eFyjIAt3HNU4qLd4L8fZqn0EO
+	 JvFl2TmW2oHBFq2/m9KliFKoNRq7G09uVvTQSdzwxLwd8sO3+ec0nFJ9jgg9jS9JsxpGS
+	 0azyzLq9nfDvn4aQ2UZgK9geTHwn+/7Lj5+0dZZ6jw3+BdCejsuU0XnYYlgnbztK7mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=D2xFIhiu;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="Soc/4BJO";
 	arc=none smtp.remote-ip=111.22.67.139
 Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEC93606A68C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A6A5606A690;
 	Sat,  2 Jan 2027 01:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEC93606A68C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A6A5606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=D2xFIhiu
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Soc/4BJO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=D2xFIhiunR33nE8pTuYOqC5B78jEZYyxGsbu5HyzNaMyomTgQfbA1I4NIJ+XiT+UokW4O6d9/ndR3
-	 2plhgo/lnbSMyCKn8AGpj+b/zkF7Pq/i8xXlk1KEh92mgpNBkaZWHttYH4xWJuvAPHWoFJMZJASerQ
-	 XYv2fYudPNENtAZY=
+	b=Soc/4BJOOrjWMj9c8yUKS2pMu24oX4goFrWIAJlCm8uP/MyLYNKibNKDmWHMvQVGrxhAKyyl6klm5
+	 S5F5EFoyYCaPov696+AdsEc8xHoviv8oSoC9Pazu0xW31loXKGmrxeWqjl+jZ5b4LDF2E0HkXqzxNs
+	 qA6H6DMms/lC3EKg=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b385196106-7a5b9;
-	Sat, 02 Jan 2027 09:23:35 +0800 (CST)
-X-RM-TRANSID:2ee16b385196106-7a5b9
+	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b3851983af-a36fb;
+	Sat, 02 Jan 2027 09:23:36 +0800 (CST)
+X-RM-TRANSID:2ee96b3851983af-a36fb
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b38518ce4d-ff5db;
-	Sat, 02 Jan 2027 09:23:34 +0800 (CST)
-X-RM-TRANSID:2ee66b38518ce4d-ff5db
+	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b38518ce4d-ff5de;
+	Sat, 02 Jan 2027 09:23:35 +0800 (CST)
+X-RM-TRANSID:2ee66b38518ce4d-ff5de
 From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -68,9 +68,9 @@ Cc: davem@davemloft.net,
 	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net 2/4] ip6_gre: take the checksum flag from the metadata for GSO
-Date: Fri,  1 Jan 2027 17:23:22 -0800
-Message-ID: <20270102012324.87438-3-yanhaishuang@cmss.chinamobile.com>
+Subject: [PATCH net 3/4] gre: accept checksums in collect_md mode
+Date: Fri,  1 Jan 2027 17:23:23 -0800
+Message-ID: <20270102012324.87438-4-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270102012324.87438-1-yanhaishuang@cmss.chinamobile.com>
 References: <20270102012324.87438-1-yanhaishuang@cmss.chinamobile.com>
@@ -85,101 +85,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In collect_md mode, __gre6_xmit() builds the GRE header from the flags in
-the tunnel metadata, but its callers take the GSO type from the flags of
-the device. As in ip_gre, GSO packets with a checksum then go out with
-stale bytes in the checksum field.
+A collect_md device has no flags of its own, so ip_tunnel_rcv() and
+__ip6_tnl_rcv() drop every GRE packet with a checksum as a mismatch.
 
-Call gre_handle_offloads() in __gre6_xmit(), where the flags of the
-header are known.
+gre_parse_header() has already verified the checksum, and the metadata
+reports the flag. Skip the check in this mode.
 
-Found by code review. In a VM, 1.5 s of TCP to a peer that verifies the
-checksum transfers less than 1 MB before and 4.3 GB after.
+Found by code review. In a VM, TCP between two external devices with
+checksums doesn't connect before and works after.
 
+Fixes: 2e15ea390e6f ("ip_gre: Add support to collect tunnel metadata.")
 Fixes: 6712abc168eb ("ip6_gre: add ip6 gre and gretap collect_md mode")
 Cc: stable@vger.kernel.org
 Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
- net/ipv6/ip6_gre.c | 28 +++++++++++++---------------
- 1 file changed, 13 insertions(+), 15 deletions(-)
+ net/ipv4/ip_tunnel.c  | 4 +++-
+ net/ipv6/ip6_tunnel.c | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 3ed1adbcff34..6a01a5ffc94d 100644
---- a/net/ipv6/ip6_gre.c
-+++ b/net/ipv6/ip6_gre.c
-@@ -735,6 +735,7 @@ static netdev_tx_t __gre6_xmit(struct sk_buff *skb,
- 	struct ip6_tnl *tunnel = netdev_priv(dev);
- 	IP_TUNNEL_DECLARE_FLAGS(flags);
- 	__be16 protocol;
-+	int err;
+diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
+index 4f0aafac6a80..87eec91c5ff0 100644
+--- a/net/ipv4/ip_tunnel.c
++++ b/net/ipv4/ip_tunnel.c
+@@ -395,7 +395,9 @@ int ip_tunnel_rcv(struct ip_tunnel *tunnel, struct sk_buff *skb,
+ 	}
+ #endif
  
- 	if (dev->type == ARPHRD_ETHER)
- 		IPCB(skb)->flags = 0;
-@@ -773,6 +774,11 @@ static netdev_tx_t __gre6_xmit(struct sk_buff *skb,
- 		ip_tunnel_flags_and(flags, flags, key->tun_flags);
- 		tun_hlen = gre_calc_hlen(flags);
+-	if (test_bit(IP_TUNNEL_CSUM_BIT, tunnel->parms.i_flags) !=
++	/* a collect_md tunnel reports the flag in the metadata */
++	if (!tunnel->collect_md &&
++	    test_bit(IP_TUNNEL_CSUM_BIT, tunnel->parms.i_flags) !=
+ 	    test_bit(IP_TUNNEL_CSUM_BIT, tpi->flags)) {
+ 		DEV_STATS_INC(tunnel->dev, rx_crc_errors);
+ 		DEV_STATS_INC(tunnel->dev, rx_errors);
+diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
+index d743904425f8..fcc00d75617b 100644
+--- a/net/ipv6/ip6_tunnel.c
++++ b/net/ipv6/ip6_tunnel.c
+@@ -817,7 +817,9 @@ static int __ip6_tnl_rcv(struct ip6_tnl *tunnel, struct sk_buff *skb,
+ 	const struct ipv6hdr *ipv6h;
+ 	int nh, err;
  
-+		err = gre_handle_offloads(skb, test_bit(IP_TUNNEL_CSUM_BIT,
-+							flags));
-+		if (err)
-+			return err;
-+
- 		if (skb_cow_head(skb, dev->needed_headroom ?: tun_hlen + tunnel->encap_hlen))
- 			return -ENOMEM;
- 
-@@ -784,11 +790,16 @@ static netdev_tx_t __gre6_xmit(struct sk_buff *skb,
- 				 0);
- 
- 	} else {
-+		ip_tunnel_flags_copy(flags, tunnel->parms.o_flags);
-+
-+		err = gre_handle_offloads(skb, test_bit(IP_TUNNEL_CSUM_BIT,
-+							flags));
-+		if (err)
-+			return err;
-+
- 		if (skb_cow_head(skb, dev->needed_headroom ?: tunnel->hlen))
- 			return -ENOMEM;
- 
--		ip_tunnel_flags_copy(flags, tunnel->parms.o_flags);
--
- 		gre_build_header(skb, tunnel->tun_hlen, flags,
- 				 protocol, tunnel->parms.o_key,
- 				 test_bit(IP_TUNNEL_SEQ_BIT, flags) ?
-@@ -815,11 +826,6 @@ static inline int ip6gre_xmit_ipv4(struct sk_buff *skb, struct net_device *dev)
- 		prepare_ip6gre_xmit_ipv4(skb, dev, &fl6,
- 					 &dsfield, &encap_limit);
- 
--	err = gre_handle_offloads(skb, test_bit(IP_TUNNEL_CSUM_BIT,
--						t->parms.o_flags));
--	if (err)
--		return -1;
--
- 	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit, &mtu,
- 			  skb->protocol);
- 	if (err != 0) {
-@@ -855,10 +861,6 @@ static inline int ip6gre_xmit_ipv6(struct sk_buff *skb, struct net_device *dev)
- 	    prepare_ip6gre_xmit_ipv6(skb, dev, &fl6, &dsfield, &encap_limit))
- 		return -1;
- 
--	if (gre_handle_offloads(skb, test_bit(IP_TUNNEL_CSUM_BIT,
--					      t->parms.o_flags)))
--		return -1;
--
- 	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit,
- 			  &mtu, skb->protocol);
- 	if (err != 0) {
-@@ -883,10 +885,6 @@ static int ip6gre_xmit_other(struct sk_buff *skb, struct net_device *dev)
- 	    prepare_ip6gre_xmit_other(skb, dev, &fl6, &dsfield, &encap_limit))
- 		return -1;
- 
--	err = gre_handle_offloads(skb, test_bit(IP_TUNNEL_CSUM_BIT,
--						t->parms.o_flags));
--	if (err)
--		return err;
- 	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit, &mtu, skb->protocol);
- 
- 	return err;
+-	if (test_bit(IP_TUNNEL_CSUM_BIT, tunnel->parms.i_flags) !=
++	/* a collect_md tunnel reports the flag in the metadata */
++	if (!tunnel->parms.collect_md &&
++	    test_bit(IP_TUNNEL_CSUM_BIT, tunnel->parms.i_flags) !=
+ 	    test_bit(IP_TUNNEL_CSUM_BIT, tpi->flags)) {
+ 		DEV_STATS_INC(tunnel->dev, rx_crc_errors);
+ 		DEV_STATS_INC(tunnel->dev, rx_errors);
 -- 
 2.43.0
 
