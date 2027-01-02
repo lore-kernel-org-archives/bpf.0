@@ -1,51 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798901495;
-	b=QIPjBL/0DwaM49MhrQT7IEivN5CIoaOvNuqBM/2t/T017LN4NmWmCUttlok+l11Zr6wN
-	 P7qQ7rffXbhC2Eksu+bMC34XlNv9EaX0IV+b2SZXGA9+46iAUruTF0OgcYsOPwZK3GTOs
-	 B4HQw5gp15eF4V1qXFmsKQxRv8Zf3dnVf2oGzeAbeATcNzM/VzJqtS9LjObvFHw13YuZb
-	 XIWgWrt4LP/OUR5OdaUQa+dppZvX+8+jYNx0BWo2HoDkYlSZl2+zRnp0DKc9Xax0RolhO
-	 ngmcTc4+J8DJBNfzdivZGgczWhNCD3YPAjlouFq8nqDGJMZRnL9bNE1RJcTWv8ssLeQ==
+	t=1798902670;
+	b=wmEacb384oWvN4Petye5sakGWg/WsdR4sYiA8wsYlktfpU9G/JBKq1nJHckvpeTifpDE
+	 7wF94R6Krz4ldKwm6/Tom4CH99jpvzqmGkRvVCy6zOjX+olFf2n3lJCUaSpwmZYE8DlRa
+	 lo1BJV4kGtiagORYPhlOQBwGNLOgF8cgovAlq9lw75PC5AbZxaX3TTITuxMoEbBA7kTeX
+	 llrAZtI9Ra29Fnn0FAl+2nS1JGQmhLrlaPPnMjfCnt2T9XQpK3lqaoUy9Rf/b5hTkL3G2
+	 HfYLL9VZ6lmt7BXJk17lJd+YawoI2pUA8StH3lUjEwzEafMne7oAoKpTDnJUmwmi2qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798901495;
-	h=DMARC-Filter:DKIM-Signature:Cc:Mime-Version:X-Original-From:
-	 X-Lms-Return-Path:From:Subject:User-Agent:Content-Type:References:
-	 Message-Id:Content-Transfer-Encoding:In-Reply-To:To:Date;
-	bh=i6s7AL8AdQT6IA0t4VAvCXsTisYwg0Wloq9U0z2TYd0=;
-	b=IiuC+rtxCsyhduOOpB6aGKlo7Yk8N9UUIvbL1q8qxHeBJI338H8xIb8+smd1pT7GFgdp
-	 hzzYgvzzkNNEk/JCSi1WIPpJibpji1hSP4C7/pfpw/gj815BjaRid3lXU0XhX/wKMivHv
-	 gHA172CpBCpHrh4rg4Qjlglfx2gauBKgJMhd8MzZgQ0mFnb3i+UQGkV+MU0+IgXSeT6sB
-	 ZFpF3PQCOO8U9rCODgwULzth0gvqQZ6GkzlGISWs1fMDxeUidNGT8M5ANrkGZMFT9qItG
-	 UKPAMRTZqUlQuYXe8Igo/hEKPPa8B6rogMxjlhe92uEAu0fjUODV4v+UagdbipZHkvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798902670;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fa/wFsCkboRrWulhsKhHNRY8GyvP05vRmTMqYbJmFqU=;
+	b=tQZxwdPPFWRW4aAHYaW5u02zasE1Q39z+CvZJu+JQ3kCh0uexY9Y/cJrs59n/43UMi8N
+	 Nb45KnQQCVmKzz8CoG/KtZ2Sz2Y5eWiQjRIyZ5rggRrSpCO8clECBcS/7ksOZlP9KgPGJ
+	 FPUx5BNJ37m0OCjA2A/js4L2M3ER9iSZEMj0ZgeW+/5dyla6JNk1SLgudq9h5U/oErkDV
+	 wskFyZ//hvc+dECa4nsnwHlzES6qeBoznaYxhFaUyq1Z+FB6KNOEavXwLfnbu/DlW8D14
+	 VCNKpn5pa6a5jQWmV7OxIdTWMmvzfwpQVs+wlqS2cLuwMDJXB1IYHrcgl/wMdCbHxdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LHMpu4+L;
-	arc=none smtp.remote-ip=209.127.230.112
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYCdPhDP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A66F606A31F
-	for <bpf@vger.kernel.org>; Sat,  2 Jan 2027 14:51:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A66F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD462606A31F;
+	Sat,  2 Jan 2027 15:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=LHMpu4+L
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798901489; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=i6s7AL8AdQT6IA0t4VAvCXsTisYwg0Wloq9U0z2TYd0=;
- b=LHMpu4+L8DKRXjHG6FxPNZrF2KoVou35Y1Xgryd1ufKUkT1tllnRx2ySDwkQbApqnzK1Tc
- H5PYoEgKk94+2288bu5VHnexFhJPzAvY/CJCNXmeZVXeUSfqRgX5Cq/8sTzHkHlueg696T
- 6vP5we/iwx8v65AXmIRZLCMNStjPZHf8+K8QOAbOWBN48gdePF4WvgaOQ8otipfQm1RSvN
- 6gKFRuQR8lgOqVfEDcHdagwQYkbJRDCT/DvBVw9D27vKJbB7J9qk1ht8y+e/U3PUWi7KPh
- Kpyzl6lFH3R6jZlir+jQ7QPPoBnipfaKBXfIrZ95fIFEWzBURqKiKQMPRN4Fow==
-Cc: <shakeel.butt@linux.dev>, <jp.kobryn@linux.dev>, <yosry@kernel.org>, 
-	<ast@kernel.org>, <cgroups@vger.kernel.org>, <bpf@vger.kernel.org>, 
-	<oe-kbuild-all@lists.linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYCdPhDP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B01B1F000C4;
+	Sat,  2 Jan 2027 15:11:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798902670;
+	bh=fa/wFsCkboRrWulhsKhHNRY8GyvP05vRmTMqYbJmFqU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QYCdPhDP8jsfiBzC2pE4B1kQ1vv821KgwPbqRdpF2WtBpwxu4q8vlDGskUKb90WQh
+	 svHUddwbDRiLZUXYo3jrhlRz0/CCkTF6qabGtwbtNEq2L7GZtAPh8iNR9JY8QTjFtK
+	 0cUQ4AOHX7D0EzbDDLTqq9W7KP7nlo6HkfRz9tZVyn1bxPSNiBGp10FmQOXH4SmYXH
+	 CbX6uuUP3wYu+8c9U1m+t3+731uurDtJEUyyOD0PqI6wWFAcCwX/XUBD+lin8A94RD
+	 Ei/NytgTHR2MHWAspUdB8FrrVjY+O+esxvmfRIzmAvPSfwYtnsTZu9yCggofFuQF1W
+	 NB0RUddIfTdsg==
+Message-ID: <sashiko-outbox-295554@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2] virtio_net: fix use-after-free between XDP xmit
+ and tx ring reset
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?w5ZtZXIgTWV0ZSBLYXlh?= <omermetekaya0@gmail.com>
+Cc: virtualization@lists.linux.dev, bpf@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20270101151045.568829-1-omermetekaya0@gmail.com>
+References: <20270101151045.568829-1-omermetekaya0@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -54,64 +60,60 @@ List-Subscribe: <mailto:bpf+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b390eef+ccee98+vger.kernel.org+zhouchuyi@bytedance.com>
-From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
-Subject: Re: [PATCH v3 4/5] cgroup/rstat: Use per-CPU locks to build flush lists (fwd)
-User-Agent: Mozilla Thunderbird
-Content-Type: text/plain; charset=UTF-8
-References: <b7e9c5ac-2d23-4aac-cfd3-214edd5893a6@inria.fr>
-Message-Id: <43299cd3-5b1d-4336-9d4b-3c2ccd156264@bytedance.com>
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <b7e9c5ac-2d23-4aac-cfd3-214edd5893a6@inria.fr>
-To: "Julia Lawall" <julia.lawall@inria.fr>, <tj@kernel.org>, 
-	<hannes@cmpxchg.org>, <mkoutny@suse.com>
-Date: Sat, 2 Jan 2027 22:51:08 +0800
+MIME-Version: 1.0
+Date: Sat, 02 Jan 2027 15:11:09 +0000
 
-On 2027-01-02 6:17 p.m., Julia Lawall wrote:
-> Using __must_hold lets clang check callers.
-> 
-> julia
-> 
-> ---------- Forwarded message ----------
-> Date: Sat, 2 Jan 2027 05:15:07 +0100
-> From: kernel test robot <lkp@intel.com>
-> To: oe-kbuild@lists.linux.dev
-> Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-> Subject: Re: [PATCH v3 4/5] cgroup/rstat: Use per-CPU locks to build flush lists
-> 
-> BCC: lkp@intel.com
-> CC: oe-kbuild-all@lists.linux.dev
-> In-Reply-To: <20261223165031.435143-5-zhouchuyi@bytedance.com>
-> References: <20261223165031.435143-5-zhouchuyi@bytedance.com>
-> TO: Chuyi Zhou <zhouchuyi@bytedance.com>
-> TO: tj@kernel.org
-> TO: hannes@cmpxchg.org
-> TO: mkoutny@suse.com
-> CC: shakeel.butt@linux.dev
-> CC: jp.kobryn@linux.dev
-> CC: yosry@kernel.org
-> CC: ast@kernel.org
-> CC: cgroups@vger.kernel.org
-> CC: bpf@vger.kernel.org
-> CC: Chuyi Zhou <zhouchuyi@bytedance.com>
-> 
-> Hi Chuyi,
-> 
-> kernel test robot noticed the following build warnings:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] virtio_net: per-queue synchronize_net() in virtnet_tx_pause()
+  scales O(CPUs)
+--
 
-Hi Julia,
+commit beca617d5c32e48868162f0e4cf3192daef6cd31
+Author: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
 
-Thanks for the suggestion. I'll add the __must_hold() annotations
-in v4.
+virtio_net: fix use-after-free between XDP xmit and tx ring reset
 
-One wrinkle is that the head of the flush list can be a descendant
-of the target css. Clang can't tell that head->ss and css->ss are
-the same, so using head->ss in the annotations results in false
-positives.
+This commit checks sq->reset in virtnet_xdp_xmit() and the XDP_TX kick
+path in virtnet_poll() to prevent XDP from using a send queue during a
+ring reset.  For dedicated XDP queues, virtnet_tx_pause() also waits for
+an RCU grace period with synchronize_net().
 
-I'll pass css->ss explicitly. Clang 23.1.8 is happy with that
-and still warns if either lock is missing.
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 0e4e9f471313a..347c8c45cfa06 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
 
-Thanks
+[ ... ]
+
+> @@ -3555,6 +3569,9 @@ static void virtnet_tx_pause(struct virtnet_info *v=
+i, struct send_queue *sq)
+>  	u64_stats_update_end(&sq->stats.syncp);
+> =20
+>  	__netif_tx_unlock_bh(txq);
+> +
+> +	if (is_xdp_raw_buffer_queue(vi, qindex))
+> +		synchronize_net();
+>  }
+
+[Severity: Medium]
+Can calling synchronize_net() per queue in virtnet_tx_pause() cause an
+IPI storm on TX ring resize?
+
+When XDP is attached with dedicated queues, virtnet_xdp_set() allocates
+nr_cpu_ids of them.  On an ethtool -G TX ring resize,
+virtnet_set_ringparam() loops over all queues and calls
+virtnet_tx_resize() -> virtnet_tx_pause() sequentially under rtnl_lock().
+
+Because rtnl_lock() is held, each synchronize_net() becomes
+synchronize_rcu_expedited(), triggering nr_cpu_ids sequential broadcast
+IPIs across all online CPUs and stalling RTNL operations for the
+duration of the loop.
+
+Pausing the dedicated XDP queues first and calling synchronize_net()
+once outside the loop, as virtnet_xdp_set() does, would avoid scaling
+with CPU count.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101151045.5688=
+29-1-omermetekaya0@gmail.com?part=3D1
