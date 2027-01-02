@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798895211;
-	b=11nEuVy4hH1tkI849OL+qhBgq6FxU8qNwPacwSe/O0L8fujIgawtP9QJfH41lN2nzuy6
-	 hLsZnFEojNcMQKo3ylHgYhe7OpMNoooTggwFbWx9b5V0tNBB6HeZUX1BLCwEqF1FwyMlP
-	 BdEkA0ZwVXF97UEQjX5ZOKZjGb0dN8sK4StRkHmQ3Fq66fTdS14aHR1A4o4GPVapjFB28
-	 W8IXTqj8LM2fiXCrVuSDOXR3z95I2wMrVFQtFD8ysFt8QYMEwFQeLu789Lb4H89Kz99Gi
-	 AD47MU3XCWEQIPhgmw67HhMipEB7mc+QHhwDHIm0q6hLUmWS/S0AXe6Y5Qdrx1rMZiw==
+	t=1798895221;
+	b=uf7mH5bX5oiiuWTeCcGVgr4qzf8yjA02pUa1R3HUn4kblSxKSh5578ix6YvNHbffMKOi
+	 Vg2HMuw8jKXy1pQ8xH1bvzlsUeZy+Lk3SMzYSgj/F8glLfNf0OwMzTtxqNMuy/IiCXPWF
+	 frgmIOTJR/9umMlCdO+WjrdJt3IVpP4XhtPiVEN0SFeH7yxCcHeb4+jKsxC1rh5Qe/vSn
+	 Jy0e+iTNkR9shUhXPj81zOI+KL+7MalI+kNQD6iRpgsbRcDO12uscZpmdCvx+9/58EdVC
+	 pcZ3GDkPv8bRzddl22EL3mfJxU7MTtq5+vQGUzFlKjbWcrQNCotV2qoNfiFbZDVD+kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798895221;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jAIWYHGTRIsDLLnEv7V7BC4LVMkunBaU+SLPz6CPCQ8=;
-	b=FLbdmAN+I34iWZ2St54xLbsNbOZ2R2mnG5TeSIhoNyeVAzc+M64hDNbYzof2Pduo7+Sc
-	 VnXrjMH/cjI3wUjZGrXzM372W6d0uPxCQaDFoz7WNhEbsuj9GpZVwcrWEoCU/uh2iCWST
-	 DVZLbwG60O+94Du1YvFgoswtkkahyi8cp1DgqJ5wohPA8Zr+MCKK6FGlOEdNkoSSbDRxR
-	 DypJ8RnxviVGJcB2uAX0MkEKdaD4PR0qulB0dre/VtWh4kMdJGnUXwZNfpUvAastzdZ3q
-	 5UttupOacDRbPBuPcUEiUtIBPg30NSLbFXcNK1FeKvgCPFZzhiI7tbnhP12mrTiZzfQ==
+	bh=CRzXAN7DiAKMjB79xvkDhElDcOaZ8OTuJNq3AZMWHpk=;
+	b=0PcYkxOtVOL4fUXSkO5kZNrjvtKr7bQOTsx4Q5Ij28yLXayGU6v5JExhQBox94baIKFa
+	 aVzqIzkrF4HEvDsnZfDtv1Pg1lQaIwpGtJRieL+vB2cidB9YUHCKudCzvvy6cY2xOSgkz
+	 GLLMH2OeA+GwLOf2IxC05vMll/iRAp64h+ZgVl5PgDZs8/0BPrNFDg7vUzN3TLsrcmXdc
+	 3IvLYpywfnS8rKrj7X1vMPDc5tHXxcb7mMhYkG8zuSj3gRq9Usl6kBGe7noF+UMsHtioU
+	 TUIxWjTTaqcZ8vbc6LpWhWEcyLHwIbJ8d2sR/IzdjyLinc7Uu9fV8lvNHRKnB33mJQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E5HDjgfV;
-	arc=none smtp.remote-ip=95.215.58.171
-Received: from out-171.mta1.migadu.com (out-171.mta1.migadu.com [95.215.58.171])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wSxr8pQT;
+	arc=none smtp.remote-ip=95.215.58.175
+Received: from out-175.mta1.migadu.com (out-175.mta1.migadu.com [95.215.58.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D78606A685
-	for <bpf@vger.kernel.org>; Sat,  2 Jan 2027 13:06:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4D78606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB52606A31F
+	for <bpf@vger.kernel.org>; Sat,  2 Jan 2027 13:07:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB52606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E5HDjgfV
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wSxr8pQT
 X-Envelope-To: bpf@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RW7e7MzZkVFqGj7WIBY3l4z4wxRIopCv+AN55zb4m+s=;
+DKIM-Signature: a=rsa-sha256; bh=4jsghNC6QuieWA8/SLhvIx63kfx5Zd6JmNEGnapf3iQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798895208; v=1; x=1799500008;
- b=E5HDjgfVcyH2hAHuRJWpTGRNRiZi9zoYOT/Y3ggOt4zOFzszFG4LHVBJyvDjJFtQbLx287Ej
- +odeecMn7lBIqiTYYbgFuV88ivWD8bxPdtiXfgOkadtTQY3RJz6euzUqJ782MOmZdqTq42cPMiW
- HP1K3kuDGekv5D+6/yGGEs8k=
+ t=1798895219; v=1; x=1799500019;
+ b=wSxr8pQTE+KzD6ki49CSqxJdaY/5lkS4wODvFxu07MXdI8pSVm0ZmPWyQYFl06m89Urdk/nM
+ nGtHv+hCaRIgQGDsmlTDnQ3XFA+9P4LtlOpZR04tKwsYYIUqsYibKxccfUteh7fqxOKAPLHQBah
+ AnYBGakzwHSbAFq3cYfn91Rs=
 X-Envelope-To: bpf@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2a1a384904eedf1c;
-	Sat, 02 Jan 2027 13:06:48 +0000
-X-Mizu-Trace-ID: 2a1a384904eedf1c
+Received: by smtp.migadu.com with ESMTPS id b39a7f992e7f7423;
+	Sat, 02 Jan 2027 13:06:58 +0000
+X-Mizu-Trace-ID: b39a7f992e7f7423
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -55,9 +55,9 @@ Cc: hengqi.chen@gmail.com,
 	guodongtai@kylinos.cn,
 	bpf@vger.kernel.org,
 	loongarch@lists.linux.dev
-Subject: [RFC PATCH bpf-next 5/7] resolve_btfids: Let a pattern mark a trap
-Date: Sat,  2 Jan 2027 05:05:58 -0800
-Message-ID: <20270102130601.362621-6-dongtai.guo@linux.dev>
+Subject: [RFC PATCH bpf-next 6/7] resolve_btfids: Add LoongArch64 instruction decoder
+Date: Sat,  2 Jan 2027 05:05:59 -0800
+Message-ID: <20270102130601.362621-7-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102130601.362621-1-dongtai.guo@linux.dev>
 References: <20270102130601.362621-1-dongtai.guo@linux.dev>
@@ -74,76 +74,238 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-The scan takes BUG() and WARN() from MCInstrDesc::isTrap(). LLVM does
-not say isTrap() of the LoongArch break instruction, so a caller which
-checks an error with WARN_ON() looks like one which ignores it, and
-its callee keeps its errors.
+Describe the LoongArch64 register convention and the instructions
+which the scan needs:
 
-Let a TEXT_OTHER pattern say that an instruction is a trap if its
-first predicate holds, as the nop of such a pattern does. An arch can
-then name the break code of BUG() and WARN().
+- Returns. "jr $ra" is a JIRL, as are indirect calls and jumps, so
+  the return pattern matches only JIRL zero, ra.
+- Constants and copies. li.w and li.d, move, addi.d rd, rj, 0, and
+  the lu12i.w and ori which load the limit of IS_ERR().
+- Sign extension. The word instructions sign-extend their result, so
+  addi.w rd, rj, 0 and slli.w rd, rj, 0 are TEXT_SEXT32. LLVM has no
+  32-bit register names for LoongArch, and none is in regs32.
+- Selects. maskeqz, masknez and the OR which combines them.
+- Compares. sltu, bltu and bgeu for IS_ERR(), and the conditions of
+  beqz, bnez, bltz and bgez.
+- Addresses. The loads, the stores and addi.d.
+- Traps. break 1 is BRK_BUG, emitted by BUG() and WARN().
+- Barriers and CSR accesses, which LLVM models as having unknown side
+  effects, but which only write the registers MCInstrDesc lists.
+
+Keep R0 in the register list so that register numbers match the ABI.
+$r21 is the percpu base of the kernel and is not caller saved.
+
+Select the LoongArch LLVM target in llvm-mc.sh. Include decoder tests
+for calls, returns, branches, conditions, addresses, register effects
+and the instructions used by the data flow analysis. They pass with
+LLVM 21 and 22, as do those of x86 and arm64.
 
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- tools/bpf/resolve_btfids/text_mc.cpp | 7 +++++--
- tools/bpf/resolve_btfids/text_mc.h   | 5 ++++-
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ tools/bpf/resolve_btfids/llvm-mc.sh          |   1 +
+ tools/bpf/resolve_btfids/text_mc_loongarch.c | 181 +++++++++++++++++++
+ 2 files changed, 182 insertions(+)
+ create mode 100644 tools/bpf/resolve_btfids/text_mc_loongarch.c
 
-diff --git a/tools/bpf/resolve_btfids/text_mc.cpp b/tools/bpf/resolve_btfids/text_mc.cpp
-index 256b36a03a30..9ac43ca63e6e 100644
---- a/tools/bpf/resolve_btfids/text_mc.cpp
-+++ b/tools/bpf/resolve_btfids/text_mc.cpp
-@@ -65,7 +65,7 @@ struct Opcode {
- 	unsigned int implicit_def = 0, implicit_use = 0;	/* the first ones, LLVM registers */
- 	bool unmodeled = false, sets_flags = false;
- 	const mc_pattern *ret = nullptr;	/* of kind TEXT_RETURN */
--	const mc_pattern *nop = nullptr, *cond = nullptr, *address = nullptr;
-+	const mc_pattern *nop = nullptr, *trap = nullptr, *cond = nullptr, *address = nullptr;
- 	std::vector<const mc_pattern *> patterns;
- };
- 
-@@ -232,6 +232,8 @@ bool read_opcodes()
- 			it->second->implicit_defs |= pattern->defs;
- 			if (pattern->nop)
- 				it->second->nop = pattern;
-+			if (pattern->trap)
-+				it->second->trap = pattern;
- 		}
- 	}
- 	return ok;
-@@ -431,7 +433,8 @@ int decode(const void *code, unsigned int len, u64 addr, text_insn *ti)
- 	ti->defs = defs_of(inst, o);
- 	ti->uses = uses_of(inst, o);
- 	ti->load = d.MII->get(inst.getOpcode()).mayLoad();
--	ti->trap = d.MII->get(inst.getOpcode()).isTrap();
-+	ti->trap = d.MII->get(inst.getOpcode()).isTrap() ||
-+		   (o.trap && holds(inst, o.trap->predicates[0]));
- 	ti->sets_flags = o.sets_flags;
- 	ti->cond = cond_of(inst, o);
- 	if (o.address && holds(inst, o.address->predicates[0])) {
-diff --git a/tools/bpf/resolve_btfids/text_mc.h b/tools/bpf/resolve_btfids/text_mc.h
-index bb2719f0861c..677f819c47c0 100644
---- a/tools/bpf/resolve_btfids/text_mc.h
-+++ b/tools/bpf/resolve_btfids/text_mc.h
-@@ -52,7 +52,9 @@ struct mc_predicate {
-  * how LLVM says that MCInstrDesc does not tell all about an opcode: it writes
-  * TEXT_ALL_REGS, unless such a pattern says that it writes what MCInstrDesc
-  * has, and DEFS.
-- * With NOP the instruction is a nop if the first predicate holds.
-+ * With NOP the instruction is a nop if the first predicate holds, and with TRAP
-+ * it is a trap, as BUG() and WARN() emit, if the first predicate holds. That is
-+ * for an arch whose trap instruction LLVM does not describe with isTrap().
-  *
-  * An opcode which this LLVM does not have is an error, unless the pattern is
-  * OPTIONAL: then it is left out. That is for an opcode which LLVM split off
-@@ -93,6 +95,7 @@ struct mc_pattern {
- 	s64 value;
- 	u32 defs;		/* of TEXT_OTHER */
- 	bool nop;		/* of TEXT_OTHER */
-+	bool trap;		/* of TEXT_OTHER */
- 	bool cond;
- 	u8 scale;
- 	bool optional;		/* the opcode is missing in some LLVM releases */
+diff --git a/tools/bpf/resolve_btfids/llvm-mc.sh b/tools/bpf/resolve_btfids/llvm-mc.sh
+index bc62c4e43406..e78da9ba5ab7 100755
+--- a/tools/bpf/resolve_btfids/llvm-mc.sh
++++ b/tools/bpf/resolve_btfids/llvm-mc.sh
+@@ -22,6 +22,7 @@ die()
+ case "$1" in
+ x86)	target=X86 ;;
+ arm64)	target=AArch64 ;;
++loongarch)	target=LoongArch ;;
+ *)	die "no text_mc_$1.c" ;;
+ esac
+ print=$2
+diff --git a/tools/bpf/resolve_btfids/text_mc_loongarch.c b/tools/bpf/resolve_btfids/text_mc_loongarch.c
+new file mode 100644
+index 000000000000..a831b75226e8
+--- /dev/null
++++ b/tools/bpf/resolve_btfids/text_mc_loongarch.c
+@@ -0,0 +1,181 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* LoongArch64 for text_mc.cpp */
++
++#include <elf.h>
++#include <linux/bits.h>
++
++#include "text_mc.h"
++
++enum {
++	ZERO, RA, TP, SP, A0, A1, A2, A3, A4, A5, A6, A7,
++	T0, T1, T2, T3, T4, T5, T6, T7, T8, U0, FP, S0,
++};
++
++/* The condition codes of the branches which compare a register with 0 */
++enum { EQ, NE, LT, GE };
++
++static const struct mc_pattern loongarch_patterns[] = {
++	/* li.w and li.d of a 12-bit immediate. Both sign extend it */
++	{ "ADDI_W",	TEXT_MOV_IMM, .imm = 2, .predicates = { ZERO_REG(1) } },
++	{ "ADDI_D",	TEXT_MOV_IMM, .imm = 2, .predicates = { ZERO_REG(1) } },
++	/* lu12i.w rd, -1 of IS_ERR(): -MAX_ERRNO - 1, or -MAX_ERRNO with an ori */
++	{ "LU12I_W",	TEXT_MOV_IMM, VALUE(-4096), .predicates = { IMM(1, -1) } },
++	{ "ORI",	TEXT_ALU_IMM, .src = 1, .imm = 2, .op = TEXT_OR },
++	/* move */
++	{ "OR",		TEXT_MOV, .src = 1, .predicates = { ZERO_REG(2) } },
++	{ "OR",		TEXT_MOV, .src = 2, .predicates = { ZERO_REG(1) } },
++	{ "ADDI_D",	TEXT_MOV, .src = 1, .predicates = { IMM(2, 0) } },
++	/* The 32-bit instructions sign extend their result: sext.w of clang and of GCC */
++	{ "ADDI_W",	TEXT_SEXT32, .src = 1, .predicates = { IMM(2, 0) } },
++	{ "SLLI_W",	TEXT_SEXT32, .src = 1, .predicates = { IMM(2, 0) } },
++	/* A masked value, or two complementary masks combined by OR */
++	{ "MASKEQZ",	TEXT_MASK_EQZ, .src = 1, .src2 = 2 },
++	{ "MASKNEZ",	TEXT_MASK_NEZ, .src = 1, .src2 = 2 },
++	{ "OR",		TEXT_OR_REG, .src = 1, .src2 = 2 },
++	/* The compares of IS_ERR(): with a register which holds -MAX_ERRNO or one less */
++	{ "SLTU",	TEXT_CMP, .src = 1, .src2 = 2 },
++	{ "BLTU",	TEXT_COND_BRANCH, .src = 0, .src2 = 1 },
++	{ "BGEU",	TEXT_COND_BRANCH, .src = 0, .src2 = 1 },
++	/* andi $zero, $zero, 0 */
++	{ "ANDI",	TEXT_OTHER, .nop = true, .predicates = { ZERO_REG(0) } },
++	/* beqz, bnez, and blt and bge with the zero register: bltz and bgez */
++	{ "BEQZ", .cond = true, VALUE(EQ) }, { "BNEZ", .cond = true, VALUE(NE) },
++	{ "BLT", .cond = true, VALUE(LT), .predicates = { ZERO_REG(1) } },
++	{ "BGE", .cond = true, VALUE(GE), .predicates = { ZERO_REG(1) } },
++	/* The address of a load, a store, or an addi.d */
++	{ "LD_B", ADDRESS(1, 2, 1) }, { "LD_H", ADDRESS(1, 2, 1) },
++	{ "LD_W", ADDRESS(1, 2, 1) }, { "LD_D", ADDRESS(1, 2, 1) },
++	{ "LD_BU", ADDRESS(1, 2, 1) }, { "LD_HU", ADDRESS(1, 2, 1) },
++	{ "LD_WU", ADDRESS(1, 2, 1) },
++	{ "ST_B", ADDRESS(1, 2, 1) }, { "ST_H", ADDRESS(1, 2, 1) },
++	{ "ST_W", ADDRESS(1, 2, 1) }, { "ST_D", ADDRESS(1, 2, 1) },
++	{ "LDPTR_W", ADDRESS(1, 2, 1) }, { "LDPTR_D", ADDRESS(1, 2, 1) },
++	{ "STPTR_W", ADDRESS(1, 2, 1) }, { "STPTR_D", ADDRESS(1, 2, 1) },
++	{ "ADDI_D", ADDRESS(1, 2, 1) },
++	/* hasUnmodeledSideEffects(), but they write what MCInstrDesc says */
++	{ "DBAR", TEXT_OTHER },
++	/* break BRK_BUG of BUG() and WARN(), which LLVM does not call a trap */
++	{ "BREAK", TEXT_OTHER, .defs = TEXT_ALL_REGS, .trap = true, .predicates = { IMM(0, 1) } },
++	{ "CSRRD", TEXT_OTHER }, { "CSRWR", TEXT_OTHER }, { "CSRXCHG", TEXT_OTHER },
++	/* jr $ra. With other registers JIRL is an indirect call or jump */
++	{ "JIRL",	TEXT_RETURN, .predicates = { ZERO_REG(0), REG(1, RA) } },
++	{}
++};
++
++#define T(code, insn_kind, ...)	{ code, { .kind = insn_kind, __VA_ARGS__ } }
++#define IMMS(a, b)		.imm = a, .imm2 = b
++#define SRC(reg)		.src = reg, .src2 = reg
++
++/* Each pattern, and what must not match it */
++static const struct mc_test loongarch_tests[] = {
++	T("04 a8 bf 02", TEXT_MOV_IMM, .dst = A0, IMMS(-22, -22)),	/* li.w a0, -22 */
++	T("04 a8 ff 02", TEXT_MOV_IMM, .dst = A0, IMMS(-22, -22)),	/* li.d a0, -22 */
++	T("ec ff ff 15", TEXT_MOV_IMM, .dst = T0, IMMS(-4096, -4096)),	/* lu12i.w t0, -1 */
++	T("2c 00 00 14", TEXT_OTHER, .defs = BIT(T0)),			/* lu12i.w t0, 1 */
++	/* ori t0, t0, 1 */
++	T("8c 05 80 03", TEXT_ALU_IMM, .dst = T0, SRC(T0), .op = TEXT_OR, IMMS(1, 1)),
++	T("04 04 80 03", TEXT_OTHER, .defs = BIT(A0)),			/* ori a0, zero, 1 */
++	T("e4 02 15 00", TEXT_MOV, .dst = A0, SRC(S0)),			/* move a0, s0 */
++	T("04 5c 15 00", TEXT_MOV, .dst = A0, SRC(S0)),			/* or a0, zero, s0 */
++	T("a4 18 15 00", TEXT_OR_REG, .dst = A0, .src = A1, .src2 = A2), /* or a0, a1, a2 */
++	T("e4 02 c0 02", TEXT_MOV, .dst = A0, SRC(S0)),			/* addi.d a0, s0, 0 */
++	T("e4 02 80 02", TEXT_SEXT32, .dst = A0, SRC(S0)),		/* addi.w a0, s0, 0 */
++	T("e4 82 40 00", TEXT_SEXT32, .dst = A0, SRC(S0)),		/* slli.w a0, s0, 0 */
++	T("e4 86 40 00", TEXT_OTHER, .defs = BIT(A0)),			/* slli.w a0, s0, 1 */
++	T("e4 aa bf 02", TEXT_OTHER, .defs = BIT(A0)),			/* addi.w a0, s0, -22 */
++	T("84 15 13 00", TEXT_MASK_EQZ, .dst = A0, .src = T0, .src2 = A1), /* maskeqz a0, t0, a1 */
++	T("84 95 13 00", TEXT_MASK_NEZ, .dst = A0, .src = T0, .src2 = A1), /* masknez a0, t0, a1 */
++	T("04 94 13 00", TEXT_OTHER, .defs = BIT(A0)),			/* masknez a0, zero, a1 */
++	T("84 01 13 00", TEXT_OTHER, .defs = BIT(A0)),			/* maskeqz a0, t0, zero */
++	T("a4 94 13 00", TEXT_OTHER, .defs = BIT(A0)),			/* masknez a0, a1, a1 */
++	/* text_flow_fold() makes it a TEXT_CMP_IMM or a TEXT_OTHER */
++	T("8c 91 12 00", TEXT_CMP, .src = T0, .src2 = A0, .defs = BIT(T0)), /* sltu t0, t0, a0 */
++	T("04 94 12 00", TEXT_CMP, SRC(A1), .defs = BIT(A0)),		/* sltu a0, zero, a1 */
++	T("8c 11 12 00", TEXT_OTHER, .defs = BIT(T0)),			/* slt t0, t0, a0 */
++	T("00 00 40 03", TEXT_OTHER, .nop = true),			/* nop */
++	T("a4 00 40 03", TEXT_OTHER, .defs = BIT(A0)),			/* andi a0, a1, 0 */
++	T("00 00 72 38", TEXT_OTHER),					/* dbar 0 */
++	T("04 c0 00 04", TEXT_OTHER, .defs = BIT(A0)),			/* csrrd a0, 0x30 */
++	T("24 c0 00 04", TEXT_OTHER, .defs = BIT(A0)),			/* csrwr a0, 0x30 */
++	T("a4 c0 00 04", TEXT_OTHER, .defs = BIT(A0)),			/* csrxchg a0, a1, 0x30 */
++	/* hasUnmodeledSideEffects() */
++	T("a4 08 48 06", TEXT_OTHER, .defs = TEXT_ALL_REGS),		/* iocsrrd.w a0, a1 */
++	T("00 80 72 38", TEXT_OTHER, .defs = TEXT_ALL_REGS),		/* ibar 0 */
++	/* The break of BUG() has no next instruction. No return value passes a break */
++	T("01 00 2a 00", TEXT_OTHER, .defs = TEXT_ALL_REGS, .trap = true),	/* break 1 */
++	T("00 00 2a 00", TEXT_OTHER, .defs = TEXT_ALL_REGS),		/* break 0 */
++	T("00 00 2b 00", TEXT_OTHER, .defs = TEXT_ALL_REGS),		/* syscall 0 */
++	T("00 80 48 06", TEXT_OTHER, .defs = TEXT_ALL_REGS),		/* idle 0 */
++	/* A write of these which is missed would change the errors of a function in some kernel */
++	T("a4 00 80 28", TEXT_OTHER, .defs = BIT(A0)),			/* ld.w a0, a1, 0 */
++	T("a4 00 00 20", TEXT_OTHER, .defs = BIT(A0)),			/* ll.w a0, a1, 0 */
++	T("a4 00 00 21", TEXT_OTHER, .defs = BIT(A0)),			/* sc.w a0, a1, 0 */
++	T("c4 14 69 38", TEXT_OTHER, .defs = BIT(A0)),			/* amswap_db.w a0, a1, a2 */
++	T("a4 18 10 00", TEXT_OTHER, .defs = BIT(A0)),			/* add.w a0, a1, a2 */
++	T("04 94 11 00", TEXT_OTHER, .defs = BIT(A0)),			/* sub.d a0, zero, a1 */
++	T("a4 fc 49 00", TEXT_OTHER, .defs = BIT(A0)),			/* srai.d a0, a1, 63 */
++	T("a4 5c 00 00", TEXT_OTHER, .defs = BIT(A0)),			/* ext.w.b a0, a1 */
++	T("a4 00 df 00", TEXT_OTHER, .defs = BIT(A0)),			/* bstrpick.d a0,a1,31,0 */
++	T("a4 04 c0 03", TEXT_OTHER, .defs = BIT(A0)),			/* xori a0, a1, 1 */
++	T("a4 fc 43 03", TEXT_OTHER, .defs = BIT(A0)),			/* andi a0, a1, 255 */
++	T("04 00 00 1a", TEXT_OTHER, .defs = BIT(A0)),			/* pcalau12i a0, 0 */
++	/* What is read, and the address */
++	/* addi.d a0, a1, 64 */
++	T("a4 00 c1 02", TEXT_OTHER, .defs = BIT(A0), .uses = BIT(A1), .base = BIT(A1), .off = 64),
++	/* ld.d a0, a1, 64 */
++	T("a4 00 c1 28", TEXT_OTHER, .defs = BIT(A0), .uses = BIT(A1), .load = true,
++	  .base = BIT(A1), .off = 64),
++	/* st.d a0, a1, 0 */
++	T("a4 00 c0 29", TEXT_OTHER, .uses = BIT(A0) | BIT(A1), .base = BIT(A1), .store = true),
++	/* st.w a0, sp, -12 */
++	T("64 d0 bf 29", TEXT_OTHER, .uses = BIT(A0) | BIT(SP), .base = BIT(SP), .off = -12,
++	  .store = true),
++	/* ld.bu a0, a1, 1 */
++	T("a4 04 00 2a", TEXT_OTHER, .defs = BIT(A0), .base = BIT(A1), .off = 1),
++	/* ldptr.d a0, a1, 8 */
++	T("a4 08 00 26", TEXT_OTHER, .defs = BIT(A0), .base = BIT(A1), .off = 8),
++	/* stptr.w a0, a1, 8 */
++	T("a4 08 00 25", TEXT_OTHER, .base = BIT(A1), .off = 8, .store = true),
++	/* The control flow */
++	T("00 40 00 50", TEXT_BRANCH, .imm = MC_TEST_ADDR + 0x40),	/* b */
++	T("00 40 00 54", TEXT_CALL, .defs = BIT(RA), .imm = MC_TEST_ADDR + 0x40), /* bl */
++	T("81 01 00 4c", TEXT_CALL, .defs = BIT(RA)),			/* jirl ra, t0, 0 */
++	T("80 01 00 4c", TEXT_BRANCH),					/* jr t0 */
++	T("20 00 00 4c", TEXT_RETURN),					/* ret */
++	T("00 38 48 06", TEXT_OTHER, .defs = TEXT_ALL_REGS),		/* ertn */
++	/* beqz a0, bnez a0, bltz a0, bgez a0 */
++	T("80 40 00 40", TEXT_COND_BRANCH, .cond = TEXT_EQ, .imm = MC_TEST_ADDR + 0x40),
++	T("80 40 00 44", TEXT_COND_BRANCH, .cond = (u8)~TEXT_EQ, .imm = MC_TEST_ADDR + 0x40),
++	T("80 40 00 60", TEXT_COND_BRANCH, .cond = TEXT_LT, .imm = MC_TEST_ADDR + 0x40),
++	T("80 40 00 64", TEXT_COND_BRANCH, .cond = (u8)~TEXT_LT, .imm = MC_TEST_ADDR + 0x40),
++	/* bgtz a0 = blt zero, a0: no condition */
++	T("04 40 00 60", TEXT_COND_BRANCH, .imm = MC_TEST_ADDR + 0x40),
++	/* bltu t0, a0 */
++	T("84 41 00 68", TEXT_COND_BRANCH, .src = T0, .src2 = A0, .imm = MC_TEST_ADDR + 0x40),
++	/* bgeu a0, t0 */
++	T("8c 40 00 6c", TEXT_COND_BRANCH, .src = A0, .src2 = T0, .imm = MC_TEST_ADDR + 0x40),
++	T("8c 40 00 60", TEXT_COND_BRANCH, .imm = MC_TEST_ADDR + 0x40),	/* blt a0, t0 */
++	T("04 40 00 68", TEXT_COND_BRANCH, .imm = MC_TEST_ADDR + 0x40),	/* bltu zero, a0 */
++	{}
++};
++
++const struct mc_arch mc_arch = {
++	.arch = {
++		.retval = A0,
++		.args = { A0, A1, A2, A3, A4, A5, A6, A7 },
++		.nr_args = 8,
++		/* LP64: $ra, $a0 to $a7 and $t0 to $t8. $r21 is the percpu base of the kernel */
++		.caller_saved = BIT(RA) | GENMASK(T8, A0),
++		.stack_pointer = BIT(SP),
++	},
++	.machine = EM_LOONGARCH,
++	.triple = "loongarch64-unknown-linux-gnu",
++	.features = "",
++	.regs = "R0 R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11 R12 R13 R14 R15 R16 R17 R18 R19 R20 "
++		"R21 R22 R23 R24 R25 R26 R27 R28 R29 R30 R31",
++	.zero_regs = "R0",
++	/* eq, lt. The sign is tested by a compare with 0 */
++	.conds = { TEXT_EQ, TEXT_LT },
++	.patterns = loongarch_patterns,
++	.tests = loongarch_tests,
++};
 -- 
 2.53.0
 
