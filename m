@@ -1,63 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798907428;
-	b=aQ0si4WD2cxMBGJOGiOsU2HyiI6+wYfKmHMmWDkkWCsHeejsYx36dcWgOx8e1U40UV0j
-	 vVagemuudt184sGda5j9yx6S5U4wfjpR9wtN1oP2lsvj0UO+lMZVDwgK5zZq5la4Pj9HZ
-	 WE8C3pw2KlDKwLR/VxqFWbKc2ygxRdsTDvSKRMV19feIejUZ5zfDuJ4COWQmPMvz1bEmt
-	 Yq4Ekb2FN3751e78qN8eULPHczdfjIkM+bPyZStIqWTmelu0Jtw+TRlCzLvjPalNK+ZoC
-	 JkYh/H7Bdv6b2iTbg1UReBi2knd6jshtyfEJQyGqEMZ5qkp1tcbP6WNzL4qaswIv6iA==
+	t=1798908327;
+	b=qkrMEJNUKhc+bVzVOrsRWYe4194fXK0uxrDgSi39SO0jV+F72WeoXHNWwHLSrWrgZ+oP
+	 bCA4JGHf3UWGJghB9Hr4dHJQmP7ErZI8gyUYC9XoQ7t4BlnI4c8kG0kJgPEQ2TEsTUCuE
+	 6Cogb9CN/sX0qI8CN4mtCoauyCtKE+rfETElyl4uWrhIFlCR/pEtbuOcHxkEsz0DNJPxG
+	 Q7d5KXXBPq8DACBPk2TuR09Sy1jZNbLjZ4exQ4Yuv7AFvPmaygouLTNuToaBnxkNpHhH8
+	 8BlQKdwHMXqA8hUKr/B5hchhmXpdYTrPb1DNVV3E+lH2QugbsycUFbxQ25fC9ME+FEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798907428;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FBqFIetKozoZML7oOZKXuzwRNIiEJN0TtKpl4tcsGSw=;
-	b=IrQELlIlDe7iqZmzpP8ZoGcGOAxOWiz9p5M3efXP+1sGL9cB62mtCgHZEkOqIIX82E7H
-	 6r04J7N67eT3GT2e+9itJuOg3phMoWbdrZAqXMI3jNyw288Uq7obCf8fVhr5i6R68+x63
-	 2seh1PJHxzVeQO7OQ7KgDVkiFCj2FvI0huqiSxZroqXRy/FX47D1l7us+WCyma20NdBBC
-	 RIRWtl0AGWS9FIPBJzvPzrDJ4bcWekiUhz3m4TxB9M7oHfUL7aQKmtyLkfv5IogZb88Fc
-	 AJm/ksRZlQnaGMaighNs5oLG5Su8uLKg3M4bUl01mRwjDohEM0UDnQoYKVPKzwPL4Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798908327;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=m0vzxld6W5OpnRlMbss6ONRZopTi99GDhgO5RF6QxSM=;
+	b=LcWXf5rI3TR2M4evYby+AxSMR78GlGoitaLj/I+AtuBl8Jni4IBJPK1/7Qhn8mCSCHQj
+	 We5P8s7nTmr0J5MnzXwqBlAp2UPhTkujj+RJsG+T4qdvN48HeoGRxloGXBvSsPsA4o4PO
+	 KxX5uz6L0oa3q5JOZ1AFq0DFD2ZqZ74Ly/bZElcVufJfUcgHeEA7/+8TCHbF75MvFFjIr
+	 7VwmTmzoJaTAQOzmg7uSz1gN4ybtaUCp+4bKrgLqE0LSwaxh1+Mccxgu1yqnkny2fThKA
+	 eRZC0tdrR9CuIXZw1R+uKID6KmCsrKcUI8VfIhVL88gXZwMzC7tuIfmD29U/bT6bwDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dxjv/Hdp";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=fCCnuCKM;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5622C606A685;
-	Sat,  2 Jan 2027 16:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B333606A31F;
+	Sat,  2 Jan 2027 16:45:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B333606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxjv/Hdp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6ECC1F000D3;
-	Sat,  2 Jan 2027 16:30:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798907427;
-	bh=FBqFIetKozoZML7oOZKXuzwRNIiEJN0TtKpl4tcsGSw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dxjv/HdpXAwbhZUoCo2AmZOH3CcvtBgigGyWcOH7PAPAIsPF8g9GIGmYrtZ2c1qOm
-	 VME+CbLV+bMYjmQABeP6wQgxF9pm69lKURJt26eN39nmTWkp/9glZMgB6bYmBORH7r
-	 0yWlUJCd/HGWUm44XgnBgM0yiSK4Z/EiLzwFN7ZUy6bLZ5PFzVnTNwgimTMxH+xcsg
-	 1T207L8y5PkqzweEu5Fw3dhw2lminNYPmkS1fw2ry9tU0EFjA6IIrw2V5nNMq4UcVB
-	 Z2wyCP6egGjhkCgQ2geiakUoE43Jn6hnJeuTsA92cSzODkJQxsZd/QZZNw/E4DTHd5
-	 tqgXxkrQV6JFw==
-From: Sasha Levin <sashal@kernel.org>
-To: Seke Kazuru <kazuruuni@gmail.com>,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Song Liu <song@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	live-patching@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH 6.1.y] ftrace: Fix BPF fexit with livepatch
-Date: Sat,  2 Jan 2027 11:30:05 -0500
-Message-ID: <2027-01-01-1-daily-reply-0014@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270101082957.105780-1-kazuruuni@gmail.com>
-References: <20270101082957.105780-1-kazuruuni@gmail.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=fCCnuCKM
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=m0vzxld6W5OpnRlMbss6ONRZopTi99GDhgO5RF6QxSM=; b=fCCnuCKMzZ7i6cXonfZT0BoT8f
+	OiC1Ld9U7IqPZqpmLs5u2P0b7yM0rYPmOiZ0vBB45Z/Agr66sZVz3V1rOY4bA66WEezgjiOOa6TcX
+	3jmZmN41IcJvk/qTUwR4m3/ir76+jju321ApIgNYmzn4fAzZPVllWOGTEYkudw4HFbFs=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xk2E7-0080Cv-5g; Sat, 02 Jan 2027 17:45:07 +0100
+Date: Sat, 2 Jan 2027 17:45:07 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: James Sawyer <jamessawyer@outlook.com>
+Cc: Sabrina Dubroca <sd@queasysnail.net>, Minjun Choi <sbfmt06@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Hannes Frederic Sowa <hannes@stressinduktion.org>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"bpf@vger.kernel.org" <bpf@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH net] macsec: drop transmit frames shorter than an
+ Ethernet header
+Message-ID: <06920911-dfb9-45a0-8ac3-e3d5dc1f2a80@lunn.ch>
+References: <20270101-macsec-short-tx-v1-1-9f97a4b40706@jamessawyer.co.uk>
+ <3a2426e8-e593-40c3-aa92-58c53e9cf6e7@lunn.ch>
+ <DU4P194MB2971E0D6FFBB7CB78F8EB942A72DA@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -67,16 +74,22 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DU4P194MB2971E0D6FFBB7CB78F8EB942A72DA@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
 
-On Fri, Jan 01, 2027 at 10:29:57AM +0200, Seke Kazuru wrote:
-> 6.1.160 picked up 3e9a18e1c3e9 ("ftrace: bpf: Fix IPMODIFY + DIRECT in
-> modify_ftrace_direct()"), but not the patch before it, which was only
-> marked for v6.6+. With just the one, attaching a BPF program to a live
-> patched function can turn ftrace off:
+> User space did. In copy mode the frame enters the kernel in
+> xsk_build_skb(), and its length comes from the Tx descriptor. The
+> descriptor checks in net/xdp/xsk_queue.h refuse a length of 0 and nothing
+> else that is too short, so an 11-byte frame is sent to the device as it
+> is. I did not see AF_XDP mentioned in the other thread.
+> 
+> Packet sockets have the same kind of entry point and do check it:
+> dev_validate_header() refuses a frame shorter than dev->min_header_len.
+> 
+> Would the same check in the AF_XDP copy path be right?
 
-Queued for 6.1, thanks.
+Probably. It is a good starting point, and then let the XDP
+Maintainers comment on it.
 
--- 
-Thanks,
-Sasha
+	    Andrew
