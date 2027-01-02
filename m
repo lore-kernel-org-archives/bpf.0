@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798853018;
-	b=SrgDe61PVXSOjFf5P/8epeOLg1wnk3vp9RDlmkouAoR9vTdksX2fJlQh0ssiPs0EHXKS
-	 UQoTwmHLasNgrs0lldFpvIBatjvO76FeS6Z8ZQX86noZ7URzoQ5vhwwhitZEpS0p/2gek
-	 VY4rV2Ic/aOuslb3LXkLzV8OXKW1YLLJ/F1sqRBpgIB3e9dBVr0MMfjXfD/HDl4bDXJLH
-	 DWOC5vUE3ysTjQ36VoirhiRA210ZWZBa33ea4SL/IsPOHcKMXUyCzBt2NPkiOCTDxvex9
-	 ZpNzkmAV9Dt821DR3yETweJHpdB2vPeA1FiRNyA5kbiY2svQa+PMBPFX62NkslwAnfw==
+	t=1798853016;
+	b=vKwhgyoWcdGknimFIDRn61s54VWZAzn+YhCVvSe74xXFKLfEDvVMts1rTVKmd80sr6gE
+	 S7X8vOzNMgNWvpdZ0uIoOEWwCX3cDUw2viDNlz6Nq4Z2gA07UmmCIL26s3sYAa7plam9q
+	 DlOxP6KyP32s51WcJmM8ErV5gsZcZtFftRitGjK3P7q1moNCQ6oPS/yp6uM+26UBudvlH
+	 0VGIiCIw/iemPlj1PMlLNbSklEtQQ6aXQmw4Xa0IculDCcAnZSOFF0rPs3gM7g5WKc8XP
+	 rzB8MbkO7Vz6ekzmXcpfTHFhzoa8d10yCwdQxfBd061Z0Z7p+Kuz7uEf/yfSbCOVmKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798853018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798853016;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=u8UTGjaCgYI/PwWlsL32jvxRTpOpW5y8Hdg3nBgoB6o=;
-	b=1Xq1XiUooAWzvDqGWXSamXh3CbfQEtumZA82JOjRNlYdlX3TYoE0hszH3D/P3bZX5SZx
-	 mX4AvCoHkIAe0W5Gt6W8M6N5bcKFgiYl+F7p2rvaBhFPA9hJ6QwNn6o63rvfK+EUbWIJY
-	 52d93vJRLUGpptWfCcs6hfSI9NnPNNknLyW4uyu6g6I0eFyjIAt3HNU4qLd4L8fZqn0EO
-	 JvFl2TmW2oHBFq2/m9KliFKoNRq7G09uVvTQSdzwxLwd8sO3+ec0nFJ9jgg9jS9JsxpGS
-	 0azyzLq9nfDvn4aQ2UZgK9geTHwn+/7Lj5+0dZZ6jw3+BdCejsuU0XnYYlgnbztK7mg==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5hGJUIKUHgtLrtkPpSwA8pXEGMr8fOtvIluVmUNibsw=;
+	b=VX8jprMjkGLvaSinrhC5s7HRbyQCAqqwVy9KpRB5X5v4mjI9wDM5urWkZUXS0eRXHuX9
+	 kLysfvbK9QC5YlesD6bKhNQYkwvqkmvktlrqTI6+8KO4zrV87CsArsHciR1czqiF6vooU
+	 /3NQWu+2zfYS+tlz251afrIWfsELawZDEkZXRFwHfXMLxiF436hyy5odGvfhfYcx8PGdn
+	 j3+mF/0iV7g5MoNqpAdcwUmErcmKYtOuerTb5WV7sz+he9WLCiEmA0F9SqpombpR2eZ+J
+	 HNSSiTA0Xq93EnNpPWESRAUPZPyOIIN8lf9Y1cs/XhjEeHMiCk16oWaEFJYRiIGum+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="Soc/4BJO";
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A6A5606A690;
-	Sat,  2 Jan 2027 01:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A6A5606A690
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=K9VrH8j6;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 886F5606A31F;
+	Sat,  2 Jan 2027 01:23:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886F5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Soc/4BJO
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=K9VrH8j6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=Soc/4BJOOrjWMj9c8yUKS2pMu24oX4goFrWIAJlCm8uP/MyLYNKibNKDmWHMvQVGrxhAKyyl6klm5
-	 S5F5EFoyYCaPov696+AdsEc8xHoviv8oSoC9Pazu0xW31loXKGmrxeWqjl+jZ5b4LDF2E0HkXqzxNs
-	 qA6H6DMms/lC3EKg=
+	b=K9VrH8j6dP1w1Sgz8sY1I4Ra2Fpystc24SGsYccQDNwrZCG6cTOzA5ayK8M0/PmUe1Xku7fe+Q/0E
+	 F36kEiV9O1idLIPWG4eu1GD3VehwtvJbjYAFdyW7XOpUN7/t6nbCN1s2r89w3a/e7nmzumLMrDDpbl
+	 JSf2Gy6Mu7s2Yj9o=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b3851983af-a36fb;
-	Sat, 02 Jan 2027 09:23:36 +0800 (CST)
-X-RM-TRANSID:2ee96b3851983af-a36fb
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b38519454b-3e3df;
+	Sat, 02 Jan 2027 09:23:32 +0800 (CST)
+X-RM-TRANSID:2ee46b38519454b-3e3df
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b38518ce4d-ff5de;
-	Sat, 02 Jan 2027 09:23:35 +0800 (CST)
-X-RM-TRANSID:2ee66b38518ce4d-ff5de
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b38518ce4d-ff5cd;
+	Sat, 02 Jan 2027 09:23:32 +0800 (CST)
+X-RM-TRANSID:2ee66b38518ce4d-ff5cd
 From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -66,14 +66,11 @@ Cc: davem@davemloft.net,
 	Thomas Graf <tgraf@suug.ch>,
 	Pravin B Shelar <pshelar@ovn.org>,
 	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net 3/4] gre: accept checksums in collect_md mode
-Date: Fri,  1 Jan 2027 17:23:23 -0800
-Message-ID: <20270102012324.87438-4-yanhaishuang@cmss.chinamobile.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 0/4] gre: fix checksums and sequence numbers in collect_md mode
+Date: Fri,  1 Jan 2027 17:23:20 -0800
+Message-ID: <20270102012324.87438-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20270102012324.87438-1-yanhaishuang@cmss.chinamobile.com>
-References: <20270102012324.87438-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -85,54 +82,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A collect_md device has no flags of its own, so ip_tunnel_rcv() and
-__ip6_tnl_rcv() drop every GRE packet with a checksum as a mismatch.
+GRE devices in collect_md ("external") mode mishandle the checksum and
+sequence number flags of the tunnel metadata:
 
-gre_parse_header() has already verified the checksum, and the metadata
-reports the flag. Skip the check in this mode.
+ 1-2. GSO packets with a checksum are sent with stale bytes in the checksum
+      field.
+ 3.   Received packets with a checksum are always dropped.
+ 4.   All segments of a GSO packet get the same sequence number.
 
-Found by code review. In a VM, TCP between two external devices with
-checksums doesn't connect before and works after.
+Checksums are the default of act_tunnel_key and bpf_skb_set_tunnel_key(),
+so two external devices can't talk to each other by default.
 
-Fixes: 2e15ea390e6f ("ip_gre: Add support to collect tunnel metadata.")
-Fixes: 6712abc168eb ("ip6_gre: add ip6 gre and gretap collect_md mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
- net/ipv4/ip_tunnel.c  | 4 +++-
- net/ipv6/ip6_tunnel.c | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+Tested in arm64 and x86 VMs with gre, gretap, ip6gre and ip6gretap over
+veth and an emulated e1000e, also with KASAN and lockdep. gre_gso.sh,
+gre_ipv6_lladdr.sh and the ipip_*_gre*.sh selftests pass.
 
-diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
-index 4f0aafac6a80..87eec91c5ff0 100644
---- a/net/ipv4/ip_tunnel.c
-+++ b/net/ipv4/ip_tunnel.c
-@@ -395,7 +395,9 @@ int ip_tunnel_rcv(struct ip_tunnel *tunnel, struct sk_buff *skb,
- 	}
- #endif
- 
--	if (test_bit(IP_TUNNEL_CSUM_BIT, tunnel->parms.i_flags) !=
-+	/* a collect_md tunnel reports the flag in the metadata */
-+	if (!tunnel->collect_md &&
-+	    test_bit(IP_TUNNEL_CSUM_BIT, tunnel->parms.i_flags) !=
- 	    test_bit(IP_TUNNEL_CSUM_BIT, tpi->flags)) {
- 		DEV_STATS_INC(tunnel->dev, rx_crc_errors);
- 		DEV_STATS_INC(tunnel->dev, rx_errors);
-diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-index d743904425f8..fcc00d75617b 100644
---- a/net/ipv6/ip6_tunnel.c
-+++ b/net/ipv6/ip6_tunnel.c
-@@ -817,7 +817,9 @@ static int __ip6_tnl_rcv(struct ip6_tnl *tunnel, struct sk_buff *skb,
- 	const struct ipv6hdr *ipv6h;
- 	int nh, err;
- 
--	if (test_bit(IP_TUNNEL_CSUM_BIT, tunnel->parms.i_flags) !=
-+	/* a collect_md tunnel reports the flag in the metadata */
-+	if (!tunnel->parms.collect_md &&
-+	    test_bit(IP_TUNNEL_CSUM_BIT, tunnel->parms.i_flags) !=
- 	    test_bit(IP_TUNNEL_CSUM_BIT, tpi->flags)) {
- 		DEV_STATS_INC(tunnel->dev, rx_crc_errors);
- 		DEV_STATS_INC(tunnel->dev, rx_errors);
+The issues were found with the help of an AI coding assistant.
+
+Haishuang Yan (4):
+  ip_gre: take the checksum flag from the metadata for GSO
+  ip6_gre: take the checksum flag from the metadata for GSO
+  gre: accept checksums in collect_md mode
+  gre: don't send GSO packets with a sequence number in collect_md mode
+
+ include/net/gre.h     |  4 ++++
+ net/ipv4/gre_demux.c  | 22 ++++++++++++++++++++++
+ net/ipv4/ip_gre.c     |  4 +++-
+ net/ipv4/ip_tunnel.c  |  4 +++-
+ net/ipv6/ip6_gre.c    | 30 +++++++++++++++---------------
+ net/ipv6/ip6_tunnel.c |  4 +++-
+ 6 files changed, 50 insertions(+), 18 deletions(-)
+
+
+base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
 -- 
 2.43.0
 
