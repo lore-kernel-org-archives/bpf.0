@@ -1,172 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798882560;
-	b=qV9bIyEMOBhH9ShqDF3ymSuhjkcquEGXOTqt3XcxvBkjBaOfypt68hjmzIbpC85fXjz8
-	 QrNlnxeS8fqyxE1p06r3zerQCfw9Cl3dJDec9s5M9i5aH4TYk9FrUZwUF+rn3YyNDkPqA
-	 gT/JdMHgXr5+GUbH8Iaqkc5xzSH+0t5HMMpXy54cm0IWszXr9n3OgruwSSRnwOPGnd6Mx
-	 nUYxz4p8dRwCBOWnIaNg2lKGwx3HFuqX5P3H4jofCdpHOrfEWO6gxEAOikXP6eYRGK8qg
-	 Ci0R7Z41Dmo9oiVaT0IT1H0K5sxk4vAFIFm4F2epd1x+ZsXMiaPKw/iyBDsNBSnKDPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798882560;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=FYfN21vi1pVmel+cq1YkswIgosuDYrZEPS6mP99YXxQ=;
-	b=G0B4j4wzYbkA7gYgjv9wsQxcrChA8h5eb3H9sxndMN4eo2fX6ASPybpeCBoMt1sTjgSm
-	 ISTMuPuBQHVNcFJwsniyo5zZcJd+4HuOSJpUy0Vo0KE2stHyzqMTDtdl52pnPaNJZEnRl
-	 rv81d5hZpRr4tbvixFSBBJ4HXnnLC4/agXpm/G6RQYA75W41LtURFvXvnODgGYwupl27q
-	 Mt8bSqjf6QtOSEUmNUBM+5rm1GNxkmyQWXO3eNu0YhgF1E6sB/NBvof1roQ/s2ib1ydnO
-	 Fog9bOvD4WMUUXHjYYp+ViU8p/fG6pMfkfowmYJDe+b5guvKeIG1X3pGKDONUj7Hsaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=l3sErTaG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.0
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazolkn19010000.outbound.protection.outlook.com [52.103.32.0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798885085;
+	b=lQnjeJOMJRIhIrhIZtyqzIeVIopdNKlfuyQ8/xfTZo/h5uz//mvq0mPEqc7J+aBrVkCt
+	 DC8xUQ8/qbgQBeCN0yHzQHv+p6bFfYtX0amERIhXxX028Ot5LwFHEnmnT1oztVcOBCZ2z
+	 vtdmsKQN/tmHKnw633n8T4VmpnPYeDAij0Gtwd45hC44Jm/hacc1wF8h0jeoqGUVgEW3I
+	 n5typf0uO6r85S3u8shBRLaGFJfmAqXP0qAuOglmnrEp7CKLCmkYwDWSbv+198phKwd4P
+	 IbRRjpbCPj3tKOfjy151QL0hDn9m654XCtDAVLFP25Dvk4L1KafxWS5uoT1dQNrS8jw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798885085;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=WosPnBYxU+bh+KZbeUdCFDdDmB46omO2xo1/GmbASOQ=;
+	b=fC2FONYwgX+iuEv9jWVkbf0UJL7FQiRxs5kz3g6KbbQbSxn6mPBPaXYyfWpe0QXjU05Z
+	 2yYrqb3qmM7P8om7Gs0+ueoEBAXziO2GclaghNp+bj2w+sy6FJpXc9/C6j+axkkLO4c9i
+	 lmix3bzkE0xYVguyXE0jC879g2+dsimhQgQYtGKDY2MAwOrV1LdQUqMRcAlYJPTGouoJu
+	 q5jcabYZKBe5ZtAd6rRiog7N5ZaFBvXVJ+hv2RpgYB0xTIorLeWkeHtKDbXvRo3EwEevZ
+	 zjjAIqXIJyvPpBFkhLRfA7du6IbDuXlBVSyBb90XZvdmfvNYj8L+9Deq7NTaZJgUMig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=pp8BEAHz;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0056E606A31F;
-	Sat,  2 Jan 2027 09:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0056E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1D5606A683;
+	Sat,  2 Jan 2027 10:18:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F1D5606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=l3sErTaG
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JdDIcwi9pnZUahbOP1RSXg1+ykRG2fePcwbn/ooyRjKwIUcVnwpFxF2gHxayTmWuZbLFlxyan0dmC4Ao5s/icpQ/GIy+WKqVVdFMRqKl7CFnXlSOKHY5P+nN9y6cakOSwswzSfWaJlO0eZcAAwf3ip+5aauchucqvW9l/9w30qcl9MeB3xHt8wrGLS8Er85Uuq003iDmF4JV4EWyg3G2OSHvjDN5WsB0ltOehd4rgY8dmcM9k78EFVpoW5AES0bf4GIk8MiIaMeLHrsdDkDK1meoztsAz7FnaYrGp1akbR/lE01cl4mWxP/lHHv0yuKrmuOee6VuYx/qe2av4O6Prg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FYfN21vi1pVmel+cq1YkswIgosuDYrZEPS6mP99YXxQ=;
- b=Dxh8A44J/3ctk7dniArXCcOMYr2wSALOZw4DhUeJ6Xdtgk9wVDCe2juwNL7q6ENgimme0K06jk3md8tAO9Ol70XHEFVlSrwdkdLIbZM39B3coyVEin8JcHNfQOPucd6MwBAtJTfzM9VIpr6huWJVwPppRlKSWZyk8inB3QoBrUBIQHPA1P1s9FQVW55nVaFfTgv5hSuvbknjzXa8maiygpQ00gdGyvxO+ZWb4AMKgm4EH12llZH6Wf7Sgurcf5WjojeLy3fyy8XHbofHbRKD+xtLDgXWbMLkiD6gscKPeF9lfQ81RyuAKAnATTQ3EM6gnco9ZT4jZqwzVIkcBcVuog==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FYfN21vi1pVmel+cq1YkswIgosuDYrZEPS6mP99YXxQ=;
- b=l3sErTaGz52seDo8U3koMg7+y3AtmeBX0ndQiifDnpumh0DmlxI6pYh9p0Hppgt70Cg26lWwlW/sTMbY7IK9TV2YCp3TDomQRQezYY/YV9drBM6ZxsVF2TOyJVo/sXlRF0mWqZ/39RndxjcnClb///Vhxi92xKrMf991t6xELUpVkLBn+51OKbesg/zo2NLEAQNTayPs6NYbqR11+3zvkb6jhldofDdpingH5Dn9/vCxloL50A3Ck3N7pnwc8sVth4XPdaXyWM+yxLvzcmjZ8KAl9jHLtBiAww/dGumGZd4idZDH9uoxYMPcpPDLQk7fS5KeVyEwmhP69n1jVvOT+Q==
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
- by DBBP194MB1019.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Sat, 2 Jan 2027
- 09:35:55 +0000
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0779.012; Sat, 2 Jan 2027
- 09:35:55 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: Andrew Lunn <andrew@lunn.ch>
-CC: Sabrina Dubroca <sd@queasysnail.net>, Minjun Choi <sbfmt06@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Hannes Frederic Sowa
-	<hannes@stressinduktion.org>, Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Stanislav Fomichev
-	<sdf@fomichev.me>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"bpf@vger.kernel.org" <bpf@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH net] macsec: drop transmit frames shorter than an Ethernet
- header
-Thread-Topic: [PATCH net] macsec: drop transmit frames shorter than an
- Ethernet header
-Thread-Index: AQHdmpyqTle4G08S3UCV7hDfxXAjIQ==
-Date: Sat, 2 Jan 2027 09:35:55 +0000
-Message-ID:
- <DU4P194MB2971E0D6FFBB7CB78F8EB942A72DA@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-References: <20270101-macsec-short-tx-v1-1-9f97a4b40706@jamessawyer.co.uk>
- <3a2426e8-e593-40c3-aa92-58c53e9cf6e7@lunn.ch>
-In-Reply-To: <3a2426e8-e593-40c3-aa92-58c53e9cf6e7@lunn.ch>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: DU4P194MB2971:EE_|DBBP194MB1019:EE_
-x-ms-publictraffictype: Email
-client-request-id: c42cf09c-1d4d-4635-a694-9fa2f0b650d4
-request-id: 311d5750-8396-49ea-c75d-08df68b3cced
-x-ms-office365-filtering-correlation-id: 311d5750-8396-49ea-c75d-08df68b3cced
-x-microsoft-antispam:
- BCL:0;ARA:14566002|12121999013|25031999004|261223233016899003|38102599003|31061999003|51005399006|8062599012|19110799012|8060799015|24021099003|55001999006|15080799012|22091999003|37011999003|24121999003|4140399003|25010399006|3412199025|4302099013|440099028|10035399007|102099032|1602099012|40105399003;
-x-microsoft-antispam-message-info:
- =?utf-8?B?U2pGWklJRlhwUXVUajdQeDBWeFhRWUFsbDlDUmRuNVBLaS96VFhKVHJYVkgr?=
- =?utf-8?B?YnFWcFRxdzZBWmdPQ1hTUVpvajBGODlqNGxobVJXS0RZc1ZnT3QzS0RjK09L?=
- =?utf-8?B?RGZNUTlFYnk0bEh0T3ZMcnhkV0VqUy91b1pLUHloV05LWnV3QmtOWmZ1MGwv?=
- =?utf-8?B?Tjh2ZlhnbUpGQWt0Q0lkY25yenliVnFDTnhWMWlVTVdQTlJqbG9TeDlCeGl2?=
- =?utf-8?B?b1kySXhQWlZnOVVsOW5FTm1uVXlRWlRRYUxOeFgxTzlwLzg4cEdoRXFLMUFY?=
- =?utf-8?B?eDRSaHBCMkZuK29qVGduUm1iV0dwYzB6NGtkNE9qMG01cDNCVFBzRlI5emxn?=
- =?utf-8?B?cFhtRFNQNmlMVFZXMDQzV0xqdVZmZXZ1SnFCWVltQS83YiswTjNVNDhYdER0?=
- =?utf-8?B?aEtvb3F3M1d2aE42SnlvS0lnSlppN05kaGFLL3pDdkxrQkZBNlFpOVgvOS9G?=
- =?utf-8?B?QUFIbm03SisxaFFNczZaVTBmeTlUcmtTdWI2N3VjWGpPZXAvTEtIaVFubkNm?=
- =?utf-8?B?bUlKWnNucURQTmw0dEFuc0NSb2J2cWxwc21Eak5oUFNaK2dCejlrQ3VSdDNL?=
- =?utf-8?B?ZmJlN1lWUS9POS84Yy9ieGtlaGRsMmlhTCs1TUZYSW56N25jUFdibG5ZNlRi?=
- =?utf-8?B?QlIyWHd6WVl2bFpCMGc3SUQ2RWtCa0hUZS8wNlJnRUdlSEZVZGxNVEt0cHVU?=
- =?utf-8?B?dnRLdkN6OTBmZXBJR3JheVh2SW4vMGY0Y0FvbU5RMFdWNGREUEt3ZS9mTjlk?=
- =?utf-8?B?NDF5M3BSK293QVp1a0t3UlFTS3RGTXAwNXJ3N0Zxei8rNXpmR3NvazVpTWFN?=
- =?utf-8?B?Tmh2TUlHdWFjelF6Wk94dWM5VkVJV0l4NUlxTVJaOExzdndwRVpBWW9FL0FJ?=
- =?utf-8?B?OTQxSWxCdFBmYmt6c2k5YTArRGpCZzk2alFOcTR6Tlo3VmlGZm9ZcWRVb1k4?=
- =?utf-8?B?dVdhM2l1SG9CdkUyYVJudG1nTjlrcGlxZkRmNmtucFlCSEtlMlM1b3JQUUtU?=
- =?utf-8?B?Nko5WEJmaHk5WTB0c1BLZkdIOGxVbzZlTWxOeTdmK3llamZ0WUtMT1dxMmJk?=
- =?utf-8?B?eTR1dzE2ZXUzZTNCUCtudmZ6bFIyMkxHaHNXT2g1T0hXK213amZhb3FoSEVH?=
- =?utf-8?B?c1FoWGRrOHNCLzF0RHZ5a3NoR0c2a2RQVE5yT1pGZXlkaHhOcmRJeEo4UGpl?=
- =?utf-8?B?ZlNqVlVWd1BsTWkwc3pPRDBRSG5UaW9KbFFrVUJZYTJNTEFXUjRiZFFFSHM5?=
- =?utf-8?B?dTZmTDZzcUY1cUlmVWVzTDFhRnRhcDBxd2NHbnFkY0xZZTZqZ3FnMVBVR1Vw?=
- =?utf-8?B?Ni8rWlhuQmk1Yk5sREhoTkROL3plaGNCZGxNbVNuTHJMRFQyVnZLMGpCK25x?=
- =?utf-8?B?cEkrV3k4OEZzVzNJNmtuMnB2N0g3ZHdiM1d1NTJCRmQ2SzR0NmdYNTFwaDVX?=
- =?utf-8?B?QzZsTDRxSEx4RzJ1OGhPOFZFbjlwRHgxTWUzQVp0OGhRakFxZ3puYW41Qlpt?=
- =?utf-8?B?cGlEVm53bjRlUkRlbGV5d1JZYm1DK3RHSS90NFo5ejY5Zk1pUVp4NFlCR1hV?=
- =?utf-8?B?dHl2K0xZbmVhWnpzbGwrMnJvUjJmMkRRNHFTUnkvYUY3S0tiN2UyenMyRlhr?=
- =?utf-8?B?WUp6RUt6ZWJrbHgrZnMzYmpSb3I2VGc9PQ==?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?UXhKZUhocTNqRFV3M0hEYitsVEpJOXgxSGtsUE13WmNRSjBWVUR5bndiWGQ3?=
- =?utf-8?B?TFRZd3lua3BXWDNkRk9LTW5DSGdtbTRDRzIxZk9UVnp5K1dQM0lMVnNVNmwv?=
- =?utf-8?B?Q3lhZEhlQ0J6SWUrRENXbmt1alhENm4xczBwWUFOZ3NWM3FFNnhwVG5JQlE2?=
- =?utf-8?B?SmRLcWg4ZmZmL0tIVERHTXVWQzVrQlppcEd6Q01teFltV0xld2c1Y20wcE05?=
- =?utf-8?B?cHJPbndDOStYckVINlhySlJ2Q1E2aUdiZXY1cFdCVkdvTlNDRTRpM2pSRFJT?=
- =?utf-8?B?WnBYd25pS1AyMyt2dlpXR094aFNnOUo5dXlGRFJvWDJ2K3FCUTFIZUJGZFhE?=
- =?utf-8?B?Z3d3TTI5c255TFdTS2EwNjBiNlpudEpDclBmdStJblZrdVFuOVliOER6TnNG?=
- =?utf-8?B?a3FVcXkwdXZWek1Odm5CTlMxaUQ5MG10TWRvNWxUa0ZyTGhnNjZFNTlEaFRR?=
- =?utf-8?B?Y3p0Tm9mK293d2RNSS9ieUJZYWxpZ1JhV3ZHY1JneitNVzFDdHYwYVBSQzcv?=
- =?utf-8?B?amJoak9rZ015WkhFWUtrQnZaVVFJYnhNRkt5UE9iT0JuMWV4aTlUcHZOeGcz?=
- =?utf-8?B?RlF6aHdSVlQwU0dVYllUOEprSklHejVZZTQ2WHhHdEVGa043M3owZGsrbmRk?=
- =?utf-8?B?dmp5MXR5S1FXbU5zMlc3MllQV2NEQkJZN2JvbVdBQUR5QXhiWFJWR0FQRXhp?=
- =?utf-8?B?SGQvSklCR21tS1VXY0tvT3pGZ1RGN1BxYUIrMUoyZllaSTlCNmlkZmYxelFr?=
- =?utf-8?B?TkRwbDluQTY4UHYvTzRvZDE3ZXhSYXlDRUdDNVNQM3hzWEpPY2xvSHdUSU1z?=
- =?utf-8?B?TGdmVW5GUzJtSWJsdG5lek81M3hyTytjNEdtYmFSNzNjVGticDdBQ2ZUZEE4?=
- =?utf-8?B?ekR0NU1EaFRlUXFNczZWOHhRNzh5bUl5Q3FsUW5Da1ZLMDR1VGt4eW5BaGhO?=
- =?utf-8?B?RUVQbUN2R3UwMlJhS0YxVElsYll4WWFTd3NjbjQwTHNlcUpxVlRUNFdBZE5l?=
- =?utf-8?B?WEtSeE15Zjk0blNNM2hpUlhTYjh5R1Z3QTJTbDBEZC9vVWxKY1ZxTEVTbFFk?=
- =?utf-8?B?ZzNwOHh4bEpWSWlDbk51SDMvajY3dXlSSUR3UUJHTW0rZEM0bjFzSUNpazFK?=
- =?utf-8?B?YW1saWtGWFBpQzhjTXkvMU9va0VhLzhnVEtjYitHRVNlbG5QbU1uSGd2MEsz?=
- =?utf-8?B?ZGxxcHpqNE9FYkFWb0RpVG1hUGlNcXAxRlZ1MFpWVHZDUGozNE05akp6ZnFL?=
- =?utf-8?B?VXpXTmNyUXhmWStqRDN1VVFURUVUS3dPNnlEV0FxYnVSWXFoS1BjeS9GK29H?=
- =?utf-8?B?ZjJQOWUxYjlWYjl1VGtGTjJ4N0IxY241N0RJbFhwNWxESWJSajZNYXZ2NGdy?=
- =?utf-8?B?NlVSNkRQVEFJSytsNTVna01BRlBacWdYeGNraExhVGpRdjh6WFNEcUFNM0VR?=
- =?utf-8?B?YlU0TUN2OVYzdkNYTXpSNkpqN1JHWDZ0VnVvMUt4b2JPNDJTQ1d4ZHdPdW9O?=
- =?utf-8?B?ckJMYWFjeXZ4eFIzMzJDMkI0bW9ITUZHdlk5SlVtRXZQQU1leUtqay9WamdY?=
- =?utf-8?B?dXpZRjJlcFZHb1MzdzFVdFZMMFI5WCtDWVY2TGdua3BzbDFXZDdZVUtRMlZM?=
- =?utf-8?B?OWhwbmRJWTRLRjZ1UkF3ZEc5dHlBeGwyKzlJZm45UFplakJWUE42N1I1aEFp?=
- =?utf-8?B?cHhTTHMxa2NPSFRzaEpkc3JxVFBYUVBQWmFOTXBqejIwSUZwSUZQRU5mZFF4?=
- =?utf-8?B?cWhndjlyclkvMUt5WUdNVGtVdGZkR04zR1FXWDRQMk5ha2xWaThpWGFyVEVH?=
- =?utf-8?B?MThJZ1UrcE4vNldreEVsUkFrTFpqMkswWVRtcGQyRFZtakxVREh6a2dRbEg0?=
- =?utf-8?Q?/MkrvVlnkSFcJ?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <3C419DCE89E21B49A019E5D395256B26@EURP194.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=pp8BEAHz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=WosPnBYxU+bh+KZbeUdCFDdDmB46omO2xo1/GmbASOQ=;
+  b=pp8BEAHz97hxlwgURaVeaWK1LwZvDFbvDfM+1yBTNe8vscxapXRPo4jy
+   XrJNK0dCXCQAczw1eFGdLWobyG5M/LF98M44shauq7xBk2M5Hfw7I09nV
+   NeeKdGDnV2TtA69LA906GIeItofqvFQK1Nt+ffVbWOc0J+FA12LBLEwlI
+   8=;
+X-CSE-ConnectionGUID: 78Uxvrg1TJO4K0pXVg6K+A==
+X-CSE-MsgGUID: OVYUXS6QRjuJj0ColhhXNQ==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,142,1794870000"; 
+   d="scan'208";a="312471343"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 11:17:56 +0100
+Date: Sat, 2 Jan 2027 11:17:55 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Chuyi Zhou <zhouchuyi@bytedance.com>, tj@kernel.org, hannes@cmpxchg.org, 
+    mkoutny@suse.com
+cc: shakeel.butt@linux.dev, jp.kobryn@linux.dev, yosry@kernel.org, 
+    ast@kernel.org, cgroups@vger.kernel.org, bpf@vger.kernel.org, 
+    Chuyi Zhou <zhouchuyi@bytedance.com>, oe-kbuild-all@lists.linux.dev
+Subject: Re: [PATCH v3 4/5] cgroup/rstat: Use per-CPU locks to build flush
+ lists (fwd)
+Message-ID: <b7e9c5ac-2d23-4aac-cfd3-214edd5893a6@inria.fr>
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -176,43 +66,216 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 311d5750-8396-49ea-c75d-08df68b3cced
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Jan 2027 09:35:55.6290
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBP194MB1019
+Content-Type: text/plain; charset=US-ASCII
 
-T24gU2F0LCBKYW4gMDIsIDIwMjcgYXQgMTI6MTY6MTVBTSArMDEwMCwgQW5kcmV3IEx1bm4gd3Jv
-dGU6DQo+IExldHMgZml4IHRoZXNlIHNlbmRlciwgcmF0aGVyIHRoYW4gcGVuYWxpc2UgYWxsIHRo
-ZSBvdGhlciBwYXJ0cyBvZiB0aGUNCj4ga2VybmVsIHdoaWNoIGdldHMgaXQgY29ycmVjdC4NCg0K
-QWdyZWVkLiBQbGVhc2UgZHJvcCB0aGlzIHBhdGNoLg0KDQo+IFBsZWFzZSBhbHNvIGNoZWNrIHRo
-ZSBtYWlubGluZSBsaXN0LiBJJ20gaGF2aW5nIGEgc2ltaWxhciBkaXNjdXNzaW9uDQo+IHdpdGgg
-c29tZWJvZHkgZWxzZQ0KDQpJIGZvdW5kIGl0LCB0aGFua3MsIGFuZCBJIHNob3VsZCBoYXZlIGZv
-dW5kIGl0IGJlZm9yZSBzZW5kaW5nLiBNaW5qdW4NCkNob2kgKENjJ2QpIHJlcG9ydGVkIHRoZSBt
-YWNzZWMgY3Jhc2ggdGhlcmUgYmVmb3JlIEkgZGlkIFsxXS4gVGhlIG1pcnJlZA0KaGFsZiBvZiBt
-eSByZXBvcnQgYmVsb25ncyBpbiB0aGF0IHRocmVhZCwgc28gSSB3aWxsIG5vdCBzZW5kIGFueXRo
-aW5nIGZvcg0KbWlycmVkLg0KDQo+IElmIEFGX1hEUCBpcyBpbiBjb3B5IG1vZGUsIHdoYXQgcGFz
-c2VkIGl0IGFuIGludmFsaWQgZnJhbWU/IEtlZXANCj4gdHJhY2luZyBiYWNrd2FyZHMgYW5kIGZp
-bmQgdGhlIHBvaW50IHdoZXJlIGl0IGluZ3Jlc3NlcyB0byB0aGUNCj4ga2VybmVsLg0KDQpVc2Vy
-IHNwYWNlIGRpZC4gSW4gY29weSBtb2RlIHRoZSBmcmFtZSBlbnRlcnMgdGhlIGtlcm5lbCBpbg0K
-eHNrX2J1aWxkX3NrYigpLCBhbmQgaXRzIGxlbmd0aCBjb21lcyBmcm9tIHRoZSBUeCBkZXNjcmlw
-dG9yLiBUaGUNCmRlc2NyaXB0b3IgY2hlY2tzIGluIG5ldC94ZHAveHNrX3F1ZXVlLmggcmVmdXNl
-IGEgbGVuZ3RoIG9mIDAgYW5kIG5vdGhpbmcNCmVsc2UgdGhhdCBpcyB0b28gc2hvcnQsIHNvIGFu
-IDExLWJ5dGUgZnJhbWUgaXMgc2VudCB0byB0aGUgZGV2aWNlIGFzIGl0DQppcy4gSSBkaWQgbm90
-IHNlZSBBRl9YRFAgbWVudGlvbmVkIGluIHRoZSBvdGhlciB0aHJlYWQuDQoNClBhY2tldCBzb2Nr
-ZXRzIGhhdmUgdGhlIHNhbWUga2luZCBvZiBlbnRyeSBwb2ludCBhbmQgZG8gY2hlY2sgaXQ6DQpk
-ZXZfdmFsaWRhdGVfaGVhZGVyKCkgcmVmdXNlcyBhIGZyYW1lIHNob3J0ZXIgdGhhbiBkZXYtPm1p
-bl9oZWFkZXJfbGVuLg0KDQpXb3VsZCB0aGUgc2FtZSBjaGVjayBpbiB0aGUgQUZfWERQIGNvcHkg
-cGF0aCBiZSByaWdodD8gSXQgd291bGQgYmUgb25lDQpjb21wYXJpc29uIGZvciBlYWNoIHBhY2tl
-dCBzZW50IHRoYXQgd2F5LCBhbmQgbm8gY29zdCBmb3IgYW55b25lIGVsc2UuIElmDQpzbywgSSB3
-aWxsIHdyaXRlIGFuZCB0ZXN0IGl0LCBhbmQgc2VuZCBpdCBhcyBhIG5ldyBwYXRjaCB0byB0aGUg
-QUZfWERQDQptYWludGFpbmVycy4NCg0KVGhpcyByZXBseSB3YXMgd3JpdHRlbiB3aXRoIHRoZSBo
-ZWxwIG9mIGFuIEFJIGFzc2lzdGFudCAoQ2xhdWRlKS4NCg0KWzFdIGh0dHBzOi8vbG9yZS5rZXJu
-ZWwub3JnL25ldGRldi8yMDI2MTIyOTIwMTgzOC40MTgtMS1zYmZtdDA2QGdtYWlsLmNvbS8NCg0K
-cHctYm90OiBjcg0KDQpUaGFua3MsDQpKYW1lcw0K
+Using __must_hold lets clang check callers.
+
+julia
+
+---------- Forwarded message ----------
+Date: Sat, 2 Jan 2027 05:15:07 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: Re: [PATCH v3 4/5] cgroup/rstat: Use per-CPU locks to build flush lists
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+In-Reply-To: <20261223165031.435143-5-zhouchuyi@bytedance.com>
+References: <20261223165031.435143-5-zhouchuyi@bytedance.com>
+TO: Chuyi Zhou <zhouchuyi@bytedance.com>
+TO: tj@kernel.org
+TO: hannes@cmpxchg.org
+TO: mkoutny@suse.com
+CC: shakeel.butt@linux.dev
+CC: jp.kobryn@linux.dev
+CC: yosry@kernel.org
+CC: ast@kernel.org
+CC: cgroups@vger.kernel.org
+CC: bpf@vger.kernel.org
+CC: Chuyi Zhou <zhouchuyi@bytedance.com>
+
+Hi Chuyi,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 9fabb76e333cde72b4b6de9ec15369399e1e3b1f]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Chuyi-Zhou/cgroup-rstat-Factor-out-__css_rstat_flush/20261224-005027
+base:   9fabb76e333cde72b4b6de9ec15369399e1e3b1f
+patch link:    https://lore.kernel.org/r/20261223165031.435143-5-zhouchuyi%40bytedance.com
+patch subject: [PATCH v3 4/5] cgroup/rstat: Use per-CPU locks to build flush lists
+:::::: branch date: 9 days ago
+:::::: commit date: 9 days ago
+config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102050633.yQzBti1y-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20270102050633.yQzBti1y-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> kernel/cgroup/rstat.c:422:1-20: css_rstat_flush_list() asserts ss_rstat_lock(head->ss) is held but lacks __must_hold(ss_rstat_lock(head->ss)) or __must_hold_shared(ss_rstat_lock(head->ss))
+>> kernel/cgroup/rstat.c:421:1-20: css_rstat_flush_list() asserts &ss_backlog_cpu(head->ss,cpu)->lock is held but lacks __must_hold(&ss_backlog_cpu(head->ss,cpu)->lock) or __must_hold_shared(&ss_backlog_cpu(head->ss,cpu)->lock)
+>> kernel/cgroup/rstat.c:308:1-20: css_rstat_updated_list() asserts &ss_backlog_cpu(root->ss,cpu)->lock is held but lacks __must_hold(&ss_backlog_cpu(root->ss,cpu)->lock) or __must_hold_shared(&ss_backlog_cpu(root->ss,cpu)->lock)
+
+vim +422 kernel/cgroup/rstat.c
+
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  283
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  284  /**
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  285   * css_rstat_updated_list - build a list of updated css's to be flushed
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  286   * @root: root of the css subtree to traverse
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  287   * @cpu: target cpu
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  288   * Return: A singly linked list of css's to be flushed
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  289   *
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  290   * Walks the updated rstat_cpu tree on @cpu from @root.  During traversal,
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  291   * each returned css is unlinked from the updated tree.
+041cd640b2f3c5 kernel/cgroup/stat.c  Tejun Heo              2017-09-25  292   *
+041cd640b2f3c5 kernel/cgroup/stat.c  Tejun Heo              2017-09-25  293   * The only ordering guarantee is that, for a parent and a child pair
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  294   * covered by a given traversal, the child is before its parent in
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  295   * the list.
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  296   *
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  297   * Note that updated_children is self terminated and points to a list of
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  298   * child css's if not empty. Whereas updated_next is like a sibling link
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  299   * within the children list and terminated by the parent css. An exception
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  300   * here is the css root whose updated_next can be self terminated.
+041cd640b2f3c5 kernel/cgroup/stat.c  Tejun Heo              2017-09-25  301   */
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  302  static struct cgroup_subsys_state *css_rstat_updated_list(
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  303  		struct cgroup_subsys_state *root, int cpu)
+041cd640b2f3c5 kernel/cgroup/stat.c  Tejun Heo              2017-09-25  304  {
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  305  	struct css_rstat_cpu *rstatc = css_rstat_cpu(root, cpu);
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  306  	struct cgroup_subsys_state *head = NULL, *parent, *child;
+041cd640b2f3c5 kernel/cgroup/stat.c  Tejun Heo              2017-09-25  307
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24 @308  	lockdep_assert_held(&ss_backlog_cpu(root->ss, cpu)->lock);
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  309
+36df6e3dbd7e7b kernel/cgroup/rstat.c Shakeel Butt           2025-06-17  310  	css_process_update_tree(root->ss, cpu);
+36df6e3dbd7e7b kernel/cgroup/rstat.c Shakeel Butt           2025-06-17  311
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  312  	/* Return NULL if this subtree is not on-list */
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  313  	if (!rstatc->updated_next)
+6af89c6ca71742 kernel/cgroup/rstat.c Shakeel Butt           2025-06-17  314  		return NULL;
+041cd640b2f3c5 kernel/cgroup/stat.c  Tejun Heo              2017-09-25  315
+41b14b60d7ef0f kernel/cgroup/rstat.c Hari Kulendran         2026-12-21  316  	/* Unlink @root from its parent */
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  317  	parent = root->parent;
+dc26532aed0ab2 kernel/cgroup/rstat.c Johannes Weiner        2021-04-29  318  	if (parent) {
+41b14b60d7ef0f kernel/cgroup/rstat.c Hari Kulendran         2026-12-21  319  		struct cgroup_subsys_state **pprev = rstatc->updated_pprev;
+41b14b60d7ef0f kernel/cgroup/rstat.c Hari Kulendran         2026-12-21  320  		struct cgroup_subsys_state *next = rstatc->updated_next;
+041cd640b2f3c5 kernel/cgroup/stat.c  Tejun Heo              2017-09-25  321
+41b14b60d7ef0f kernel/cgroup/rstat.c Hari Kulendran         2026-12-21  322  		*pprev = next;
+41b14b60d7ef0f kernel/cgroup/rstat.c Hari Kulendran         2026-12-21  323  		if (next != parent)
+41b14b60d7ef0f kernel/cgroup/rstat.c Hari Kulendran         2026-12-21  324  			css_rstat_cpu(next, cpu)->updated_pprev = pprev;
+dc26532aed0ab2 kernel/cgroup/rstat.c Johannes Weiner        2021-04-29  325  	}
+9a9e97b2f1f27e kernel/cgroup/rstat.c Tejun Heo              2018-04-26  326
+dc26532aed0ab2 kernel/cgroup/rstat.c Johannes Weiner        2021-04-29  327  	rstatc->updated_next = NULL;
+e76d28bdf9ba53 kernel/cgroup/rstat.c Waiman Long            2023-11-03  328
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  329  	/* Push @root to the list first before pushing the children */
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  330  	head = root;
+0cb2a4c62ac69b kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  331  	rstatc->flush_next = NULL;
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  332  	child = rstatc->updated_children;
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  333  	rstatc->updated_children = root;
+d499fd418fa159 kernel/cgroup/rstat.c Waiman Long            2023-11-30  334  	if (child != root)
+5da3bfa029d680 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  335  		head = css_rstat_push_children(head, child, cpu);
+6af89c6ca71742 kernel/cgroup/rstat.c Shakeel Butt           2025-06-17  336
+e76d28bdf9ba53 kernel/cgroup/rstat.c Waiman Long            2023-11-03  337  	return head;
+041cd640b2f3c5 kernel/cgroup/stat.c  Tejun Heo              2017-09-25  338  }
+041cd640b2f3c5 kernel/cgroup/stat.c  Tejun Heo              2017-09-25  339
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  340  /*
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  341   * A hook for bpf stat collectors to attach to and flush their stats.
+a97915559f5c5f kernel/cgroup/rstat.c JP Kobryn              2025-04-03  342   * Together with providing bpf kfuncs for css_rstat_updated() and
+a97915559f5c5f kernel/cgroup/rstat.c JP Kobryn              2025-04-03  343   * css_rstat_flush(), this enables a complete workflow where bpf progs that
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  344   * collect cgroup stats can integrate with rstat for efficient flushing.
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  345   *
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  346   * A static noinline declaration here could cause the compiler to optimize away
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  347   * the function. A global noinline declaration will keep the definition, but may
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  348   * optimize away the callsite. Therefore, __weak is needed to ensure that the
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  349   * call is still emitted, by telling the compiler that we don't know what the
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  350   * function might eventually be.
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  351   */
+15fb6f2b6c4c3c kernel/cgroup/rstat.c Dave Marchevsky        2023-10-31  352
+15fb6f2b6c4c3c kernel/cgroup/rstat.c Dave Marchevsky        2023-10-31  353  __bpf_hook_start();
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  354
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  355  __weak noinline void bpf_rstat_flush(struct cgroup *cgrp,
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  356  				     struct cgroup *parent, int cpu)
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  357  {
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  358  }
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  359
+15fb6f2b6c4c3c kernel/cgroup/rstat.c Dave Marchevsky        2023-10-31  360  __bpf_hook_end();
+a319185be9f5ad kernel/cgroup/rstat.c Yosry Ahmed            2022-08-24  361
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  362  /*
+748922dcfabdd6 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  363   * Helper functions for locking.
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  364   *
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  365   * This makes it easier to diagnose locking issues and contention in
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  366   * production environments.  The parameter @cpu_in_loop indicate lock
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  367   * was released and re-taken when collection data from the CPUs. The
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  368   * value -1 is used when obtaining the main lock else this is the CPU
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  369   * number processed last.
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  370   */
+a97915559f5c5f kernel/cgroup/rstat.c JP Kobryn              2025-04-03  371  static inline void __css_rstat_lock(struct cgroup_subsys_state *css,
+a97915559f5c5f kernel/cgroup/rstat.c JP Kobryn              2025-04-03  372  		int cpu_in_loop)
+748922dcfabdd6 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  373  	__acquires(ss_rstat_lock(css->ss))
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  374  {
+a97915559f5c5f kernel/cgroup/rstat.c JP Kobryn              2025-04-03  375  	struct cgroup *cgrp = css->cgroup;
+748922dcfabdd6 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  376  	spinlock_t *lock;
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  377  	bool contended;
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  378
+748922dcfabdd6 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  379  	lock = ss_rstat_lock(css->ss);
+748922dcfabdd6 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  380  	contended = !spin_trylock_irq(lock);
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  381  	if (contended) {
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  382  		trace_cgroup_rstat_lock_contended(cgrp, cpu_in_loop, contended);
+748922dcfabdd6 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  383  		spin_lock_irq(lock);
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  384  	}
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  385  	trace_cgroup_rstat_locked(cgrp, cpu_in_loop, contended);
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  386  }
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  387
+a97915559f5c5f kernel/cgroup/rstat.c JP Kobryn              2025-04-03  388  static inline void __css_rstat_unlock(struct cgroup_subsys_state *css,
+a97915559f5c5f kernel/cgroup/rstat.c JP Kobryn              2025-04-03  389  				      int cpu_in_loop)
+748922dcfabdd6 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  390  	__releases(ss_rstat_lock(css->ss))
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  391  {
+a97915559f5c5f kernel/cgroup/rstat.c JP Kobryn              2025-04-03  392  	struct cgroup *cgrp = css->cgroup;
+748922dcfabdd6 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  393  	spinlock_t *lock;
+a97915559f5c5f kernel/cgroup/rstat.c JP Kobryn              2025-04-03  394
+748922dcfabdd6 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  395  	lock = ss_rstat_lock(css->ss);
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  396  	trace_cgroup_rstat_unlock(cgrp, cpu_in_loop, false);
+748922dcfabdd6 kernel/cgroup/rstat.c JP Kobryn              2025-05-14  397  	spin_unlock_irq(lock);
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  398  }
+fc29e04ae1ad4c kernel/cgroup/rstat.c Jesper Dangaard Brouer 2024-04-16  399
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  400  /*
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  401   * Skip this CPU if it has nothing to flush. Use the sequence counter
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  402   * to detect a concurrent flush even when the backlog is empty and
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  403   * the target css is off the update tree.
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  404   */
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  405  static bool css_rstat_can_skip_cpu(struct rstat_backlog *backlog,
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  406  				   struct css_rstat_cpu *rstatc)
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  407  {
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  408  	unsigned int seq;
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  409
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  410  	return raw_seqcount_try_begin(&backlog->seq, seq) &&
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  411  	       llist_empty(&backlog->lhead) &&
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  412  	       !READ_ONCE(rstatc->updated_next) &&
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  413  	       !read_seqcount_retry(&backlog->seq, seq);
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  414  }
+6ec1d8757598fa kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  415
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  416  static void css_rstat_flush_list(struct cgroup_subsys_state *head, int cpu)
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  417  {
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  418  	bool is_self = css_is_self(head);
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  419  	struct cgroup_subsys_state *pos;
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  420
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24 @421  	lockdep_assert_held(&ss_backlog_cpu(head->ss, cpu)->lock);
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24 @422  	lockdep_assert_held(ss_rstat_lock(head->ss));
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  423
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  424  	for (pos = head; pos; pos = css_rstat_cpu(pos, cpu)->flush_next) {
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  425  		if (is_self) {
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  426  			cgroup_base_stat_flush(pos->cgroup, cpu);
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  427  			bpf_rstat_flush(pos->cgroup,
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  428  					cgroup_parent(pos->cgroup), cpu);
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  429  		} else {
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  430  			pos->ss->css_rstat_flush(pos, cpu);
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  431  		}
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  432  	}
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  433  }
+c86ec3a4afecba kernel/cgroup/rstat.c Chuyi Zhou             2026-12-24  434
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
