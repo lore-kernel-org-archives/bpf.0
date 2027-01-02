@@ -1,93 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798896879;
-	b=A+VJOIZDb2jnthlA3YOxUlRlWG1HnVWR2j6pSIG3jyHrnV7yVcxryGUkWGP3I2K1/69J
-	 t2iwykAGLIuxwjCPeps+UvMwaw2i1yq4jYBN8qnvE6zYFTk16D7AzUjp/Ba9dWq1rdkSU
-	 11zw33cmkdRTV5Ib8nnMLkGiQY2C9m6M4JeA7oFlqTavJVw/Y11xB1Lmpmt82aevZCsZK
-	 AoJbSw9JdCUcJ14/6H4ZerXJSuTxBC2tpkszhavsK6HD2ahiG5NnWTa2Fdjk6O+g4GE1J
-	 o04SgrBnnJ9msXWiZVQbfGMcGE6fHvx6bvdNEkj5gPpvc9ra/oOxo99dlaZ59eH7GGQ==
+	t=1798897908;
+	b=RxyvOB83Ji/P+VzMje/UUHAM2hR/DATFeCn0GiX+lL3NCqJBEFdKZ61I3hFpq7VhYiLO
+	 ZJo9HCltdV2u6nClGn3RGkRoH7vsxudZJoiz0RY8kHjGP0v75wMmkzKLymLNKcFhZcp40
+	 mDEkUgMWL1tcfdMy78iAjT3y937szw4QmMLHD42KK1rjBjFok7fossknNte8SCyviJvfm
+	 Mn35DmU7YpHEuhbbo46akC7H5aN9CA16Vj0JXTiwOGJpgk7ofSpb0Z8pFG9HHXb158mEP
+	 mme074r+8GxhO0pfv5Co0eV96qdiSog7ilr55NXcVMcg/frhp0DaGn04PgBVazAOF3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798896879;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=p4JdUfXfH0LJqXgo5elA96j2Qi2kKXRz5ZPQpRCkU5k=;
-	b=d6/wC6i44zaZh5GuCYYtbA1Cg+CVvOtAKyZ35mrWwg16Bjdpwx9CTCc3q7Kg2xpRe+B7
-	 opMRJNH/RQpDfWZg8rhol2R+14qaDNi7L4Xcs89eVjg85LkezkXIG3aqzxjTW1715UFns
-	 aRTlf5vRA1VHHbt18OXRS0wAnOcMCupj8HenRaTVdngxksgHsJG5nKSIZjGu9d/oTbqT2
-	 w/AqjZKALcazHeuoQI/DzceEjEfcaXOLZrioUA7m85hBHpN6it3MJQoiaerqsji17YurJ
-	 j7WofgRxMYVt6gd5+kURl+UIHS4R95AeYYst3Jq3OzdBLlxlhGQFWORB4TcVX1jiKyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798897908;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bPp7D2FgFNM/ea9El4lOAWwNHhKgaUFKHOPeT5pnJdI=;
+	b=aIYWjCd7nX8f0I22VUjLyZSE4TDULwlTJDVJ3N8BUHC3DomhPyMgW5awuscbAQKy5To4
+	 2sRjn1no9ZA1be/wRRY4f4VjtFtl88CXQcHEYYyotNXsEJOW3an+nJo+ESt6jrSyHFtGj
+	 a/jc3ihTUx0pqWH2M5zg5lIKJ1T21QtgTEPdqt0EfUgcOXJDrXy4WwITbcWUyMO4S8LyK
+	 OhxA7Ea0vmfiUysNiNdqKvf59WzhRlI0UbuGtv++NXsQAcxyG/cywegd10WQGWd6LMvNE
+	 clzpy3DLxiRYI7V/nF83rEQMbUd78ijKqdu782vszTjSPlcYZ7tiwWgkume7tC31NrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tGR2dgRx;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMUscAJz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EA7606A683
-	for <bpf@vger.kernel.org>; Sat,  2 Jan 2027 13:34:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9EA7606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A112F606A683
+	for <bpf@vger.kernel.org>; Sat,  2 Jan 2027 13:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tGR2dgRx
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71cb9ffaa52so1379567eaf.1
-        for <bpf@vger.kernel.org>; Sat, 02 Jan 2027 05:34:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798896878; x=1799501678; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=p4JdUfXfH0LJqXgo5elA96j2Qi2kKXRz5ZPQpRCkU5k=;
-        b=tGR2dgRxxJxCduI0gwI105Qn95ER77LUWKm49dlHI4vIj1pFkfEilDnX7nfiwpzqmA
-         Vk0/1+/rmONfqZl2r5dgNWkHDRb48XHDzkHAZBJQNYQyCukluEQArNO2ieX1gbnXvjeC
-         2/hJ9evDo43nJvjRMvbvIzJa3/O21ezHB8YZH7XC0CtOMN19HIuK1Sic8vwreDpGqcNx
-         plAOCBxxIWsc4yId+MXJrRh1GDzJ31Dgr9NNqHwjex+jEdWZ0myER/hOYue4hGagides
-         6bASbqgJgbHXg2O3Yfc12qGss8gZOps+nHrlUYzf5j9066KUcdK0Cld1Dk9mTGiGd70H
-         NaDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798896878; x=1799501678;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p4JdUfXfH0LJqXgo5elA96j2Qi2kKXRz5ZPQpRCkU5k=;
-        b=AKVMPTLd5vwe2MBG585aOG2Oa9QsLCUnC9uANuOhJq/VU2wmyX+ikochgVcADjFjVP
-         K8Du7AirryzaYFEZHaB+2U/AjkTxv7IB3IeAeJ81CJDYLmQ6EJ2BwJpW6H4KSQlWDRkh
-         7t7Ex3dWnMUSqmuKALMVdClx0Ij97+QCvH46aOlT65oHhuOY8lqXLl/5IYTEpuwAL4A1
-         hbTwMHTu4fClkQoJT1TiJY6ZobMtYFG6vlP2f+U4uvG9Jgv9ZK9BiUyrTsptAgDvKjFS
-         QiZQWGvSsE41Bv+d+1ab0TQ8arRTlJfMDEqCvkI/q15sNS+NVyMpDdRVJRKmy1HTbNtv
-         fhqQ==
-X-Gm-Message-State: AB4q+uFrlq4mu9+W0ZcJPkJpChf/Ktk3+Rmel1jyP4AVu26eojcT4wi8
-	9kDzh1YrX0F6mpjmJsliauqT1wluZ0wGrrkKuAZiRbAm0QPbI6MD5dYTibq96YjtSXs=
-X-Gm-Gg: AZFdTZcr1xB+Rm9Z47D7TsUx739fI2M0LA8DrsQw6CikCcYTIl7iHCvryJl60x71gfB
-	lK9M7JTnpuolffxFS5FmsQqmZmlfdCM0MaSs3co04f2y240VYynG5UyQAtjNx0jEX+YTeJ0VE/J
-	fVnq0iUqoTi5jkyzy129k4aodaLSnMBo7kM6IhXJYc8EdFGgXOmDxTWh9Z0vyClx46ITaAwsexx
-	zoY7+Yg5GV25losLR27c5HJUUWmBX3/iWMJWg8HACZx83FDKlO46pOmwt44aRI2QjZoaW0dMv+e
-	yN3TXM89MkJKzgkFyFSw0dGwSa8cwNG6cK/IDXYn0wVH19xkA9dz/bZa3nH93E1NUoX30dwU24Y
-	R5E5MRZsWYIakVRwtXG9KPi7E+LWkPBrCfRKDTTc4AbmRWMbPU+ZIsHLyn0JfSQWAgiXfz1jaus
-	ge3W00Ojcjxwoa0GviMd8B2SoSi5WUro3+guWEexsTszJgxmGUYbSdSfOw5qiLKelsIhf91tGHy
-	wXcyIbbXwIAgGHNjBIkdkgeNXFAeal/fW/DeOMg8ZwfoQ+F+xFWJKoeciQ+KBkudD57gq+ur1dw
-	F61jg0bzHQ4WXLKTYXcxE0sgE/VDC7ymJKmWjK9eDOb2oVtxI0OeTQCVPvSre8aoMez74wYzh4x
-	jVozMy3VkqvJMRMzybV0GWpNWMEGibW9b0XcfrU7tt/BQuDmW6k2xrsycZrY=
-X-Received: by 2002:a05:6820:1347:b0:71b:3f6d:610e with SMTP id 006d021491bc7-73ac61a8205mr26296229eaf.33.1798896877888;
-        Sat, 02 Jan 2027 05:34:37 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:72::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a89f9c8sm32546024eaf.12.2027.01.02.05.34.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 05:34:36 -0800 (PST)
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-To: sashiko-reviews@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMUscAJz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 244151F000CA;
+	Sat,  2 Jan 2027 13:51:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798897908;
+	bh=bPp7D2FgFNM/ea9El4lOAWwNHhKgaUFKHOPeT5pnJdI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nMUscAJzlBtAANzLgpT6+KDLpiEY4HdD/uSOQheTmcWHyJbKeTOqhakswXqexG5/y
+	 n1JJODZ0o2VXZ1KFPl3KQgt0xBxKNfrtzJqxaYWLTo5s6gojfAn6Ztn276MNOWA87k
+	 e5WDsqOOerk7u2UJ6XINPuFSZAnfhDBM7XVqeYsNNwj1Ard9MYO/ajHtMIscMnIZtp
+	 hvnR6Ovq/iTzuUvbkzsIm7S6afIOkDcIq7FJArC6Nn7evafxVnArlwCo/NMuEyIrqf
+	 CpXP+Oh8YEtAc8qbb5SEoRl3lQqe60WtfhW6sjClfbzsQlZXVXX5FLsT13MOqf9Gk1
+	 AdhufxgNcAObg==
+Message-ID: <sashiko-outbox-295492@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net 2/2] net: clear stale skb metadata after generic XDP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?w5ZtZXIgTWV0ZSBLYXlh?= <omermetekaya0@gmail.com>
 Cc: bpf@vger.kernel.org
-Subject: Re: [PATCH bpf-next v3 10/10] selftests/bpf: Add tests for the ring buffer record API
-Date: Sat,  2 Jan 2027 14:34:34 +0100
-Message-ID: <20270102133434.801732-27-memxor@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <sashiko-outbox-293051@kernel.org>
-References: <cover.1798645332.git.memxor@gmail.com> <044ec57dcd3ac281bbee35a4a9ae6c6731180e6d.1798645332.git.memxor@gmail.com> <sashiko-outbox-293051@kernel.org>
+In-Reply-To: <20270101135056.525311-3-omermetekaya0@gmail.com>
+References: <20270101135056.525311-1-omermetekaya0@gmail.com>
+ <20270101135056.525311-3-omermetekaya0@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: bpf@vger.kernel.org
 List-Id: <bpf.vger.kernel.org>
 List-Post: <mailto:bpf@vger.kernel.org>
@@ -97,14 +60,66 @@ List-Unsubscribe: <mailto:bpf+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:bpf+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Sat, 02 Jan 2027 13:51:47 +0000
 
-On Wed Dec 30, 2026 at 5:15 PM CET, sashiko-bot wrote:
-> [...]
-> Should test_ringbuf_rec() skip on 32-bit userspace builds?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] net: stale skb meta_len left intact on XDP_REDIRECT and XDP_TX
+--
 
-Yes, it should, thanks for catching it. v4 skips the test on a 32-bit
-build.
+commit 499a9ae3885e07056e0050320450a3d0ca4f1d0e
+Author: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
 
-> [...]
+net: clear stale skb metadata after generic XDP
+
+This commit calls skb_metadata_set() unconditionally in the XDP_PASS case
+of bpf_prog_run_generic_xdp() so that stale skb metadata length is cleared
+when the program leaves no metadata.
+
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index 307c78b6cd80d..9f60850df3669 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+
+[ ... ]
+
+> @@ -5802,9 +5802,7 @@ u32 bpf_prog_run_generic_xdp(struct sk_buff *skb, s=
+truct xdp_buff *xdp,
+>  		__skb_push(skb, mac_len);
+>  		break;
+>  	case XDP_PASS:
+> -		metalen =3D xdp->data - xdp->data_meta;
+> -		if (metalen)
+> -			skb_metadata_set(skb, metalen);
+> +		skb_metadata_set(skb, xdp->data - xdp->data_meta);
+>  		break;
+>  	}
+
+[Severity: High]
+Does this leave stale skb_shinfo(skb)->meta_len intact on XDP_REDIRECT
+and XDP_TX?
+
+Because xdp_prepare_buff() resets xdp->data_meta to xdp->data,
+bpf_xdp_adjust_head() sees zero metadata and can shrink headroom below
+the stale meta_len.
+
+On XDP_REDIRECT to a cpumap without a program, cpu_map_generic_redirect()
+enqueues the skb with that stale meta_len and cpu_map_kthread_run() hands
+it to GRO and the RX stack.  skb_reorder_vlan_header() and
+__skb_metadata_differs() then access memory before skb->head out of bounds.
+
+On XDP_TX or XDP_REDIRECT to a veth device (including via a devmap with
+no attached program), skb_scrub_packet() in ____dev_forward_skb() also
+leaves meta_len unchanged, allowing the stale metadata to reach the peer
+device and namespace.
+
+Conversely, if the generic XDP program adds metadata with
+bpf_xdp_adjust_meta() before returning XDP_REDIRECT to a cpumap, skipping
+skb_metadata_set() silently drops it.
+
+Updating skb_metadata_set() for XDP_REDIRECT and clearing meta_len on
+XDP_TX would close these paths as well.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101135056.5253=
+11-1-omermetekaya0@gmail.com?part=3D2
